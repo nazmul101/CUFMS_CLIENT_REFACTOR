@@ -3,7 +3,7 @@
 <p align="center">
   <img src="http://cculb.coop/wp-content/uploads/2014/10/306876_268620453163204_1991183593_n-150x150.jpg" alt="angular-logo" width="150px" height="150px"/>
   <br>
-  <i>he Apex organization of Co-operative Credit Unions of Bangladesh is called as The Co-operative Credit Union League of Bangladesh Ltd. in short CCULB, founded in 1979 with participation of eleven (11) primary Credit Unions from the then greater Dhaka district. CCULB registered with Co-operative Department, Ministry of Local Government, Rural Development & Co-operatives, and Government of the Peoples’ Republic of Bangladesh in April, 1986.</i>
+  <i>The Apex organization of Co-operative Credit Unions of Bangladesh is called as The Co-operative Credit Union League of Bangladesh Ltd. in short CCULB, founded in 1979 with participation of eleven (11) primary Credit Unions from the then greater Dhaka district. CCULB registered with Co-operative Department, Ministry of Local Government, Rural Development & Co-operatives, and Government of the Peoples’ Republic of Bangladesh in April, 1986.</i>
   <br>
 </p>
 
