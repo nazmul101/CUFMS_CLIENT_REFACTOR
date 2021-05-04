@@ -1,6 +1,5 @@
 import { Component, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
-import { SeoService } from '@core/services/seo';
 import { ThemeService } from '@core/services/theme';
 import { Path } from '@core/structs';
 import { Observable } from 'rxjs';
@@ -16,13 +15,11 @@ export class AppComponent implements OnInit {
 
   constructor(
     private router: Router,
-    private seoService: SeoService,
     private themeService: ThemeService,
     private authService: AuthService,
   ) {}
 
   ngOnInit(): void {
-    this.seoService.init();
     this.themeService.init();
     this.isLoggedIn$ = this.authService.isLoggedIn$;
   }
