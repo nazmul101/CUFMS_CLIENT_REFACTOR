@@ -1,0 +1,25 @@
+export enum Path {
+  // General containers
+  Home = '',
+  NotFound = '404',
+
+  // Auth
+  SignIn = 'sign-in',
+  ForgotPassword = 'forgot-password',
+  ForgotPasswordEmailSent = 'forgot-password-email-sent',
+  PasswordReset = 'password-reset',
+  PasswordResetFailed = 'password-reset-failed',
+  PasswordResetSucceeded = 'password-reset-succeeded',
+
+  // App base url
+  Dashboard = 'dashboard',
+
+  // Settings
+  Settings = 'settings',
+
+
+  // User
+  Users = 'users',
+  UsersOverview = 'overview',
+  UsersProfile = ':username',
+}
