@@ -1,6 +1,6 @@
 import { NgModule } from '@angular/core';
 import { PreloadAllModules, RouterModule } from '@angular/router';
-import { PRIVATE_ROUTES, PUBLIC_ROUTES, WILDCARD_ROUTE } from './router/index';
+import { PRIVATE_ROUTES,  PUBLIC_ROUTES, WILDCARD_ROUTE, PUBLIC_ROUTING_COMPONENTS } from './router/index';
 
 @NgModule({
   imports: [
@@ -14,3 +14,5 @@ import { PRIVATE_ROUTES, PUBLIC_ROUTES, WILDCARD_ROUTE } from './router/index';
   exports: [RouterModule],
 })
 export class AppRoutingModule {}
+
+export const routingComponents = [PUBLIC_ROUTING_COMPONENTS]

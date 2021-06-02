@@ -19,3 +19,5 @@ export const PUBLIC_ROUTES: Routes = [
     component : ForgotPasswordPageComponent
   },
  ]
+
+ export const PUBLIC_ROUTING_COMPONENTS = [HomePageComponent, SignInPageComponent, ForgotPasswordPageComponent];
