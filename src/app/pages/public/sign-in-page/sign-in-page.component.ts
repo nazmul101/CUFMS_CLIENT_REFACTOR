@@ -1,4 +1,8 @@
 import { Component, OnInit } from '@angular/core';
+import { Router } from '@angular/router';
+import { NgxSpinnerService } from "ngx-spinner";
+import { ToastrService } from 'ngx-toastr';
+import { AuthenticationService } from '../../../services/authentication.service'
 
 @Component({
   selector: 'app-sign-in-page',
@@ -7,9 +11,33 @@ import { Component, OnInit } from '@angular/core';
 })
 export class SignInPageComponent implements OnInit {
 
-  constructor() { }
-
+  constructor(private router: Router, private authenticationService : AuthenticationService, private spinner: NgxSpinnerService, private toastr: ToastrService) { }
+  LoginID:string = "1";
+  Password:string = "AAAAAAAA";
   ngOnInit(): void {
+  }
+
+  submitSignIn=()=>{
+    if(!this.LoginID){
+      this.toastr.info("Username is required field !", "Warning");
+      return;
+    }
+    if(!this.Password){
+      this.toastr.info("Password is required field !", "Warning");
+      return;
+    }
+    let data = {
+      LoginID : this.LoginID,
+      Password : this.Password
+    }
+    this.spinner.show();
+    this.authenticationService.LoginService(data).subscribe((x: any)=>{
+      console.log(x);
+      this.spinner.hide();
+    }, err=>{
+      console.log(err);
+      this.spinner.hide();
+    })
   }
 
 }

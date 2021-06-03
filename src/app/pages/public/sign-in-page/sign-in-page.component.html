@@ -12,12 +12,12 @@
                       <form class="p-2">
                           <div class="form-group">
                               <label for="emailaddress">Email address</label>
-                              <input class="form-control" type="email" id="emailaddress" formControlName="email" required="" placeholder="john@deo.com">
+                              <input class="form-control" type="email"  name="LoginID" [(ngModel)]="LoginID" placeholder="john@deo.com">
                           </div>
                           <div class="form-group">
                               <a href="page-recoverpw.html" class="float-right text-muted">Forgot your password?</a>
                               <label for="password">Password</label>
-                              <input class="form-control" type="password" required="" formControlName="password" id="password" placeholder="Enter your password">
+                              <input class="form-control" type="password" name="Password" [(ngModel)]="Password" placeholder="Enter your password">
                           </div>
 
                           <div class="pb-3 mb-4 form-group">
@@ -27,7 +27,7 @@
                               </div>
                           </div>
                           <div class="mb-3 text-center">
-                              <button class="btn btn-primary btn-block" type="submit"> Sign In </button>
+                              <button class="btn btn-primary btn-block" type="submit" (click)="submitSignIn()"> Sign In </button>
                           </div>
                       </form>
                   </div>
