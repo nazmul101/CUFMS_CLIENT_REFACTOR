@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { Router } from '@angular/router';
+import { Router,ActivatedRoute } from '@angular/router';
 import { NgxSpinnerService } from "ngx-spinner";
 import { ToastrService } from 'ngx-toastr';
 import { AuthenticationService } from '../../../services/authentication.service'
@@ -10,11 +10,19 @@ import { AuthenticationService } from '../../../services/authentication.service'
   styleUrls: ['./sign-in-page.component.css']
 })
 export class SignInPageComponent implements OnInit {
+  returnUrl: string;
 
-  constructor(private router: Router, private authenticationService : AuthenticationService, private spinner: NgxSpinnerService, private toastr: ToastrService) { }
+  constructor(
+    private route: ActivatedRoute,
+    private router: Router, 
+    private authenticationService : AuthenticationService, 
+    private spinner: NgxSpinnerService, 
+    private toastr: ToastrService) { }
   LoginID:string = "1";
   Password:string = "AAAAAAAA";
   ngOnInit(): void {
+    this.authenticationService.Logout();
+    this.returnUrl = this.route.snapshot.queryParams['returnUrl'] || '/';
   }
 
   submitSignIn=()=>{
@@ -32,7 +40,8 @@ export class SignInPageComponent implements OnInit {
     }
     this.spinner.show();
     this.authenticationService.LoginService(data).subscribe((x: any)=>{
-      console.log(x);
+      this.authenticationService.SetTokenToStorage(x);
+      this.router.navigate([this.returnUrl]);
       this.spinner.hide();
     }, err=>{
       console.log(err);

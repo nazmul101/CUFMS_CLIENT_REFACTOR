@@ -1,14 +1,17 @@
 import { Routes } from '@angular/router';
 import { Path } from '../@core/structs/path.enum';
+import { AuthGuard } from '../guard';
 import { HomePageComponent } from '../pages/public/home-page/home-page.component';
 import { SignInPageComponent } from '../pages/public/sign-in-page/sign-in-page.component';
 import { ForgotPasswordPageComponent } from '../pages/public/forgot-password-page/forgot-password-page.component';
 
 
+
 export const PUBLIC_ROUTES: Routes = [
   {
     path: Path.Home,
-    component : HomePageComponent
+    component : HomePageComponent,
+    canActivate: [AuthGuard]
   },
   {
     path: Path.SignIn,

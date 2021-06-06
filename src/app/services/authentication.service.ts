@@ -19,4 +19,24 @@ export class AuthenticationService {
   LoginService(data): Observable<any> {
     return this.httpClient.post<any>(createUrl("Account/login"), data).pipe(retry(1));
   }
+
+  public SetTokenToStorage(token:string)
+  {
+      localStorage.setItem('token',token);
+  }
+
+  public Logout()
+  {
+      localStorage.removeItem('token');
+  }
+
+  public IsAuthenticated()
+  {
+      const token = localStorage.getItem('token');
+      if (token){
+        return true;
+      }
+      return false;
+  }
+
 }

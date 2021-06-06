@@ -17,6 +17,9 @@ export enum Path {
   // Settings
   Settings = 'settings',
 
+  // Modules
+  HouseKeeping = 'housekeeping',
+
 
   // User
   Users = 'users',
