@@ -14,9 +14,9 @@ export class SignInPageComponent implements OnInit {
 
   constructor(
     private route: ActivatedRoute,
-    private router: Router, 
-    private authenticationService : AuthenticationService, 
-    private spinner: NgxSpinnerService, 
+    private router: Router,
+    private authenticationService : AuthenticationService,
+    private spinner: NgxSpinnerService,
     private toastr: ToastrService) { }
   LoginID:string = "1";
   Password:string = "AAAAAAAA";
@@ -41,10 +41,12 @@ export class SignInPageComponent implements OnInit {
     this.spinner.show();
     this.authenticationService.LoginService(data).subscribe((x: any)=>{
       this.authenticationService.SetTokenToStorage(x);
+      this.toastr.success("Authentication Successful !", "Success");
       this.router.navigate([this.returnUrl]);
       this.spinner.hide();
     }, err=>{
       console.log(err);
+      this.toastr.error("Wrong username or password !", "Warning");
       this.spinner.hide();
     })
   }
