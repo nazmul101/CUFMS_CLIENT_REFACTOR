@@ -2,7 +2,16 @@ import { NgModule } from '@angular/core';
 import { RouterModule, Routes } from '@angular/router';
 import { HouseKeepingComponent } from './Home/house-keeping.component';
 
-const routes: Routes = [{ path: '', component: HouseKeepingComponent }];
+
+
+//components
+import { MainWrapperComponent } from '../common/main-wrapper/main-wrapper.component';
+import { NavigationComponent } from '../common/navigation/navigation.component'
+import { FooterComponent } from '../common/footer/footer.component';
+
+const routes: Routes = [
+  { path: '', component: HouseKeepingComponent }
+];
 
 @NgModule({
   imports: [RouterModule.forChild(routes)],
@@ -10,4 +19,4 @@ const routes: Routes = [{ path: '', component: HouseKeepingComponent }];
 })
 export class HouseKeepingRoutingModule { }
 
-export const routingComponents = [HouseKeepingComponent];
+export const routingComponents = [HouseKeepingComponent, MainWrapperComponent, NavigationComponent, FooterComponent];

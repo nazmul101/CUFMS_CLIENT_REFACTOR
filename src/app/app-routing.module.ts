@@ -5,7 +5,7 @@ import { PRIVATE_ROUTES,  PUBLIC_ROUTES, WILDCARD_ROUTE, PUBLIC_ROUTING_COMPONEN
 @NgModule({
   imports: [
     RouterModule.forRoot(
-      [...PUBLIC_ROUTES, ...PRIVATE_ROUTES, WILDCARD_ROUTE ],
+      [...PUBLIC_ROUTES, ...PRIVATE_ROUTES, WILDCARD_ROUTE,],
       {
         preloadingStrategy: PreloadAllModules,
       },
