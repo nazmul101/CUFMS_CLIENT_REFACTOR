@@ -40,7 +40,7 @@ export class SignInPageComponent implements OnInit {
     }
     this.spinner.show();
     this.authenticationService.LoginService(data).subscribe((x: any)=>{
-      this.authenticationService.SetTokenToStorage(x);
+      this.authenticationService.SetTokenToStorage(x.token);
       this.toastr.success("Authentication Successful !", "Success");
       this.router.navigate([this.returnUrl]);
       this.spinner.hide();

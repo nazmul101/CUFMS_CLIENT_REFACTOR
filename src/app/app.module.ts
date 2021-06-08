@@ -16,9 +16,6 @@ import { FooterComponent } from './components/footer/footer.component';
 import { MainWrapperComponent } from './components/main-wrapper/main-wrapper.component';
 
 
-
-
-
 @NgModule({
   declarations: [
     AppComponent,

@@ -22,7 +22,7 @@ export class AuthenticationService {
 
   public SetTokenToStorage(token:string)
   {
-      localStorage.setItem('token',token);
+      localStorage.setItem('token', token);
   }
 
   public Logout()
