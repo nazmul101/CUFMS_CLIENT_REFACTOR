@@ -1,5 +1,5 @@
 ## Development server
 
-Run `ng generate module modules/accounting --route modules/accounting --module app.module` for a dev server. Navigate to `http://localhost:4200/`. The app will automatically reload if you change any of the source files.
+Run `ng generate module modules/accounting --route modules/accounting --module app.module` for a dev server. Official document `https://angular.io/guide/lazy-loading-ngmodules`. To lazy load Angular modules, use loadChildren (instead of component) in your AppRoutingModule routes configuration as follows.
 
 
