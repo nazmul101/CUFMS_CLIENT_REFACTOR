@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, Input } from '@angular/core';
 
 @Component({
   selector: 'app-main-wrapper',
@@ -6,10 +6,12 @@ import { Component, OnInit } from '@angular/core';
   styleUrls: ['./main-wrapper.component.css']
 })
 export class MainWrapperComponent implements OnInit {
+  @Input() module = '';
 
   constructor() { }
 
   ngOnInit(): void {
+    console.log(this.module);
   }
 
 }

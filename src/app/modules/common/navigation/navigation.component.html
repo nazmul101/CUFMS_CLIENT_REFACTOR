@@ -76,13 +76,23 @@
           <div id="navigation">
               <!-- Navigation Menu-->
               <ul class="navigation-menu">
+                <li class="has-submenu" *ngFor="let menu of menuList">
+                    <a href="#"> <i class={{menu.icon}}></i>{{menu.name}}</a>
+                    <ul class="submenu" [hidden]="menu.sub.length < 1">
+                        <li class="has-submenu" *ngFor="let subMenu of menu.sub">
+                            <a href="#">{{subMenu.name}}<div class="arrow-down" [hidden]="subMenu.sub.length < 1"></div></a>
+                            <ul class="submenu" [hidden]="subMenu.sub.length < 1">
+                                <li *ngFor="let sub2Menu of subMenu.sub"><a href="#">{{sub2Menu.name}}</a></li>
+                            </ul>
+                        </li>
+                    </ul>
+                </li>
 
-                  <li class="has-submenu">
+                  <!-- <li class="has-submenu">
                       <a href="index.html">
                           <i class="ti-home"></i>Dashboard
                       </a>
                   </li>
-
                   <li class="has-submenu">
                       <a href="#"> <i class="ti-files"></i>Main Menu</a>
                       <ul class="submenu">
@@ -102,9 +112,8 @@
                           <li><a href="#">Sub Menu</a></li>
                           <li><a href="#">Sub Menu</a></li>
 
-
                       </ul>
-                  </li>
+                  </li> -->
               </ul>
               <!-- End navigation menu -->
 
