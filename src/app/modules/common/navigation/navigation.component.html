@@ -77,12 +77,12 @@
               <!-- Navigation Menu-->
               <ul class="navigation-menu">
                 <li class="has-submenu" *ngFor="let menu of menuList">
-                    <a href="#"> <i class={{menu.icon}}></i>{{menu.name}}</a>
+                    <a [routerLink]="[menu.route]"> <i class={{menu.icon}}></i>{{menu.name}}</a>
                     <ul class="submenu" [hidden]="menu.sub.length < 1">
                         <li class="has-submenu" *ngFor="let subMenu of menu.sub">
-                            <a href="#">{{subMenu.name}}<div class="arrow-down" [hidden]="subMenu.sub.length < 1"></div></a>
+                            <a [routerLink]="[subMenu.route]">{{subMenu.name}}<div class="arrow-down" [hidden]="subMenu.sub.length < 1"></div></a>
                             <ul class="submenu" [hidden]="subMenu.sub.length < 1">
-                                <li *ngFor="let sub2Menu of subMenu.sub"><a href="#">{{sub2Menu.name}}</a></li>
+                                <li *ngFor="let sub2Menu of subMenu.sub"><a [routerLink]="[sub2Menu.route]">{{sub2Menu.name}}</a></li>
                             </ul>
                         </li>
                     </ul>

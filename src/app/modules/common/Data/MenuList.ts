@@ -1,16 +1,16 @@
 export const HouseKeepingModuleMenu = [
   {
     name: 'menu 1',
-    route: '/route',
+    route: '/housekeeping',
     icon: 'ti-home',
     sub: [
       {
-        name: 'sub menu 1',
-        route: '/route',
+        name: 'Code Status',
+        route: '/housekeeping/professional-code',
         sub: [
           {
-            name: 'sub menu 1',
-            route: '/route',
+            name: 'Professional Code',
+            route: '/housekeeping/professional-code',
           }
         ]
       },{
