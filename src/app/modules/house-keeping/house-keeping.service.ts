@@ -9,16 +9,16 @@ import { createUrl } from '../../utility/common'
 })
 export class HouseKeepingService {
   private headers: any = {
-      headers : {
+    headers: {
       "Content-Type": "application/json"
     }
   };
   constructor(private httpClient: HttpClient) { }
 
-  public createHeader(){
+  public createHeader() {
     const token = localStorage.getItem('token');
     return {
-      headers:{
+      headers: {
         "Content-Type": "application/json",
         "Authorization": `Bearer ${token}`
       }
@@ -26,7 +26,11 @@ export class HouseKeepingService {
     console.log(token, this.headers);
   }
 
-  public getReportToken(data){
+  public getReportToken(data) {
     return this.httpClient.get(createUrl(`ReportToken/GetReportDetails?name=${data}`), this.createHeader());
+  }
+
+  public getReportData(data) {
+    return this.httpClient.get(createUrl(`/HouseKeeping/${data}/getall`), this.createHeader());
   }
 }
