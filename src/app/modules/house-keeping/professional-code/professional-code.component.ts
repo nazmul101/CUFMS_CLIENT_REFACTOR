@@ -8,10 +8,9 @@ import { HouseKeepingService } from '../house-keeping.service'
 })
 export class ProfessionalCodeComponent implements OnInit {
 
-  // iframeUrl:String=null;
-
   proData = []
   tableData = []
+  selectedOption: string = '';
 
   constructor(private houseKeepingService: HouseKeepingService) { }
 
@@ -21,11 +20,6 @@ export class ProfessionalCodeComponent implements OnInit {
   getReportToken = () => {
     this.houseKeepingService.getReportToken('ProfessionCode').pipe(first()).subscribe((x: any) => {
       console.log(x);
-
-      // this.iframeUrl ="http://localhost:59108/?id="+x.id+"&token="+x.token;
-      // this.iframeUrl="http://localhost:59108/?id=96A32D64-FC9B-4EC6-869D-4CB787BA9FEB&token=CfDJ8APs9Ur0SUJGr-oHh28e6pL6jXmVEQt9_mLypDsVMdIjCqP4GLtmGTBFCCC_Lc5pAu9oGd5k9shCcVuCXEsl1csQ5XSSuyrNw_anSb0FMIKRwouqRV5QYLQyIimjXmIhLA8ae2OxqHDwQeZbjVMDFj9U4qtdafy6BrDgWvMi2S2dBFfloYLX32cA7tk1US-u4ky5dVkE_ezlqeulnRN5V9GzM2gg2pTbdHfoEE4_pizOgtlIjkamADMFSHruOiDerQ";
-
-      // console.log(this.iframeUrl);
     }, err => {
       console.log(err)
     })
@@ -40,5 +34,9 @@ export class ProfessionalCodeComponent implements OnInit {
     })
   }
   getTableReportData = () => { this.tableData = this.proData }
+
+  selectChangeHandler(event: any) {
+    this.selectedOption = event.target.value;
+  }
 
 }

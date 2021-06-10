@@ -6,7 +6,7 @@
             <input type="text" class="form-control" id="inputProCode">
         </div>
         <div class="form-group col-md-4">
-            <select class="form-control">
+            <select (change)="selectChangeHandler($event)" class="form-control">
                 <option value="0">Select</option>
                 <option *ngFor="let item of proData">{{item.ProfessionDescription}}</option>
             </select>
@@ -15,7 +15,7 @@
     <div class="form-row">
         <label for="inputDesc">Description:</label>
         <div class="form-group col-md-6 pl-2">
-            <input type="text" class="form-control desc-input" id="inputDesc">
+            <input type="text" value={{selectedOption}} class="form-control desc-input" id="inputDesc">
         </div>
     </div>
     <div class="buttons">
@@ -23,7 +23,6 @@
         <button (click)="getTableReportData()" class="btn ml-5">View</button>
     </div>
 </div>
-
 <table *ngIf="tableData.length != 0" class="mt-1 col-md-5 mt-5 mx-auto">
     <table id="Data">
         <tr>
