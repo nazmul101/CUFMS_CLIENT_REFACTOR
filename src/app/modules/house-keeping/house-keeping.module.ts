@@ -1,5 +1,6 @@
 import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 import { HouseKeepingRoutingModule, routingComponents } from './house-keeping-routing.module';
 import { ProfessionalCodeComponent } from './professional-code/professional-code.component';
 
@@ -8,11 +9,12 @@ import { ProfessionalCodeComponent } from './professional-code/professional-code
 @NgModule({
   declarations: [
     routingComponents,
-    ProfessionalCodeComponent
+    ProfessionalCodeComponent,
   ],
   imports: [
     CommonModule,
-    HouseKeepingRoutingModule
+    HouseKeepingRoutingModule,
+    FormsModule,
   ]
 })
 export class HouseKeepingModule { }

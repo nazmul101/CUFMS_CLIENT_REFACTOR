@@ -10,7 +10,9 @@ export class ProfessionalCodeComponent implements OnInit {
 
   proData = []
   tableData = []
-  selectedOption: string = '';
+  selectedOption: any = null;
+  professionCode:any = null;
+  selectedCode:any = null;
 
   constructor(private houseKeepingService: HouseKeepingService) { }
 
@@ -33,10 +35,24 @@ export class ProfessionalCodeComponent implements OnInit {
       console.log(err)
     })
   }
-  getTableReportData = () => { this.tableData = this.proData }
+  getTableReportData = () => {
+    this.tableData = this.proData
+  }
+  submitProfessionCode=()=>{
+    if(this.professionCode){
+      let selectedCode = this.proData.find((x)=> x.ProfessionCode==this.professionCode);
+      if(selectedCode){
+        this.selectedOption = selectedCode.ProfessionDescription;
+        this.selectedCode = selectedCode.ProfessionCode;
+      }
+      console.log(selectedCode);
+    }
+  }
+  // ProfessionCode
 
   selectChangeHandler(event: any) {
-    this.selectedOption = event.target.value;
+    let selectedCode = this.proData.find((x)=> x.ProfessionCode == event.target.value);
+    this.selectedOption = selectedCode.ProfessionDescription;
   }
 
 }
