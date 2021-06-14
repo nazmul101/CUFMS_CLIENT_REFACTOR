@@ -1,28 +1,31 @@
-<div class="mx-auto mt-1 mt-5 border col-md-7 main-container">
+<form [formGroup]='ProfessionCodeForm' (ngSubmit)="submitProfessionCode()" class="mx-auto mt-1 mt-5 border col-md-7 main-container">
     <p class="mt-1 bg-dark title">Profession Code Maintenance</p>
     <div class="form-row">
         <label for="inputProCode">Profession Code:</label>
         <div class="form-group col-md-4">
-            <input type="text" class="form-control" id="professionCode" [(ngModel)]="professionCode" name="professionCode">
+            <input type="text" class="form-control" id="professionCode" formControlName="profession"
+                name="professionCode">
         </div>
         <div class="form-group col-md-4">
-            <select [(ngModel)]="selectedCode" (change)="selectChangeHandler($event)" class="form-control">
-                <option selected >Select</option>
-                <option *ngFor="let item of proData" [value]="item.ProfessionCode">{{item.ProfessionDescription}}</option>
+            <select formControlName="selectedOptionCode" (change)="selectChangeHandler($event)" class="form-control">
+                <option selected value="">Select</option>
+                <option *ngFor="let item of proData" [value]="item.ProfessionCode">{{item.ProfessionDescription}}
+                </option>
             </select>
         </div>
     </div>
     <div class="form-row">
         <label for="inputDesc">Description:</label>
         <div class="pl-2 form-group col-md-6">
-            <input type="text" value={{selectedOption}} class="form-control desc-input" id="inputDesc">
+            <input type="text" formControlName="description" class="form-control desc-input" id="inputDesc">
         </div>
     </div>
     <div class="buttons">
-        <button (click)="submitProfessionCode()" class="btn">Submit</button>
+        <button type="submit" class="btn">Submit</button>
         <button (click)="getTableReportData()" class="ml-5 btn">View</button>
+        <!-- (click)="submitProfessionCode()" -->
     </div>
-</div>
+</form>
 <table *ngIf="tableData.length != 0" class="mx-auto mt-1 mt-5 col-md-5">
     <table id="Data">
         <tr>

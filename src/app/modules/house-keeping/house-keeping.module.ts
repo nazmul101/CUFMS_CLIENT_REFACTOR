@@ -1,8 +1,9 @@
 import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms';
+import { FormsModule,ReactiveFormsModule } from '@angular/forms';
 import { HouseKeepingRoutingModule, routingComponents } from './house-keeping-routing.module';
 import { ProfessionalCodeComponent } from './professional-code/professional-code.component';
+import { NationalityCodeComponent } from './nationality-code/nationality-code.component';
 
 
 
@@ -10,11 +11,13 @@ import { ProfessionalCodeComponent } from './professional-code/professional-code
   declarations: [
     routingComponents,
     ProfessionalCodeComponent,
+    NationalityCodeComponent,
   ],
   imports: [
     CommonModule,
     HouseKeepingRoutingModule,
     FormsModule,
+    ReactiveFormsModule
   ]
 })
 export class HouseKeepingModule { }
