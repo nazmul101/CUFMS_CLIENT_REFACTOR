@@ -11,6 +11,10 @@ export const HouseKeepingModuleMenu = [
           {
             name: 'Profession Code Maintenance',
             route: '/housekeeping/professional-code',
+          },
+          {
+            name: 'Nationality Code Maintenance',
+            route: '/housekeeping/nationality-code',
           }
         ]
       },{
