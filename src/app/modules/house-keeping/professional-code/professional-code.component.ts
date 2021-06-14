@@ -2,6 +2,7 @@ import { Component, HostListener, OnInit } from '@angular/core';
 import { FormControl, FormGroup, Validators } from '@angular/forms';
 import { first } from 'rxjs/operators';
 import { HouseKeepingService } from '../house-keeping.service'
+import { NgxSpinnerService } from "ngx-spinner";
 @Component({
   selector: 'app-professional-code',
   templateUrl: './professional-code.component.html',
@@ -16,7 +17,7 @@ export class ProfessionalCodeComponent implements OnInit {
   selectedCode: any = null;
   ProfessionCodeForm: FormGroup;
 
-  constructor(private houseKeepingService: HouseKeepingService) { }
+  constructor(private houseKeepingService: HouseKeepingService, private spinner : NgxSpinnerService) { }
 
   ngOnInit(): void {
     this.getReportData();
@@ -36,18 +37,18 @@ export class ProfessionalCodeComponent implements OnInit {
   }
   // Professional Code Data
   getReportData = () => {
+    this.spinner.show();
     this.houseKeepingService.getReportData('ProfessionCode').pipe(first()).subscribe((x: any) => {
-      console.log(x);
+      this.spinner.hide();
       this.proData = x;
     }, err => {
-      console.log(err)
+      this.spinner.hide();
     })
   }
   getTableReportData = () => {
     this.tableData = this.proData
   }
   submitProfessionCode = () => {
-    // alert(this.test.get('profession').value)
     if (this.ProfessionCodeForm.get('profession').value) {
       let selectedCode = this.proData.find((x) => x.ProfessionCode == this.ProfessionCodeForm.get('profession').value);
       if (selectedCode) {
@@ -75,8 +76,6 @@ export class ProfessionalCodeComponent implements OnInit {
       }
       console.log(selectedCode);
     }
-    // this.test.patchValue({
-    //   description:selectedCode.ProfessionDescription})
   }
 
 }
