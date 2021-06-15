@@ -78,8 +78,8 @@ export class ProfessionalCodeComponent implements OnInit {
     }
   }
 
-  @HostListener("document:click")
-  clickedOut() {
+  onFocusOutEvent(event: any)
+ {
     this.submitProfessionCode()
   }
 
