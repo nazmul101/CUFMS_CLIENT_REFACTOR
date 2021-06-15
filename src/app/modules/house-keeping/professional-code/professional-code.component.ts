@@ -17,7 +17,7 @@ export class ProfessionalCodeComponent implements OnInit {
   selectedCode: any = null;
   ProfessionCodeForm: FormGroup;
 
-  constructor(private houseKeepingService: HouseKeepingService, private spinner : NgxSpinnerService) { }
+  constructor(private houseKeepingService: HouseKeepingService, private spinner: NgxSpinnerService) { }
 
   ngOnInit(): void {
     this.getReportData();
@@ -76,6 +76,11 @@ export class ProfessionalCodeComponent implements OnInit {
       }
       console.log(selectedCode);
     }
+  }
+
+  @HostListener("document:click")
+  clickedOut() {
+    this.submitProfessionCode()
   }
 
 }
