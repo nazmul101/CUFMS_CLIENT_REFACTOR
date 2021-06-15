@@ -12,6 +12,8 @@ export class ProfessionalCodeComponent implements OnInit {
 
   proData = []
   tableData = []
+  submitButtonText: string ="Submit";
+  submitButtonState: boolean= false;
   // selectedOption: any = null;
   // professionCode:any = null;
   selectedCode: any = null;
@@ -45,10 +47,14 @@ export class ProfessionalCodeComponent implements OnInit {
       this.spinner.hide();
     })
   }
+
+
+
   getTableReportData = () => {
     this.tableData = this.proData
   }
   submitProfessionCode = () => {
+    this.submitButtonState= true;
     if (this.ProfessionCodeForm.get('profession').value) {
       let selectedCode = this.proData.find((x) => x.ProfessionCode == this.ProfessionCodeForm.get('profession').value);
       if (selectedCode) {
@@ -78,8 +84,7 @@ export class ProfessionalCodeComponent implements OnInit {
     }
   }
 
-  onFocusOutEvent(event: any)
- {
+  onFocusOutEvent(event: any) {
     this.submitProfessionCode()
   }
 
