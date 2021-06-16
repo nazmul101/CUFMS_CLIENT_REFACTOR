@@ -53,9 +53,8 @@ export class ProfessionalCodeComponent implements OnInit {
   getTableReportData = () => {
     this.tableData = this.proData
   }
-  submitProfessionCode = () => {
-    this.submitButtonState= true;
-    if (this.ProfessionCodeForm.get('profession').value) {
+  changeSelectValue=(e)=>{
+    if (e.target.value) {
       let selectedCode = this.proData.find((x) => x.ProfessionCode == this.ProfessionCodeForm.get('profession').value);
       if (selectedCode) {
         this.ProfessionCodeForm.patchValue({
@@ -66,6 +65,25 @@ export class ProfessionalCodeComponent implements OnInit {
       }
       console.log(selectedCode);
     }
+  }
+  submitProfessionCode = () => {
+    // if(!this.submitButtonState){
+    //   this.submitButtonState= true;
+    //   if (this.ProfessionCodeForm.get('profession').value) {
+    //     let selectedCode = this.proData.find((x) => x.ProfessionCode == this.ProfessionCodeForm.get('profession').value);
+    //     if (selectedCode) {
+    //       this.ProfessionCodeForm.patchValue({
+    //         selectedOptionCode: selectedCode.ProfessionCode,
+    //         description: selectedCode.ProfessionDescription
+    //       })
+    //       this.selectedCode = selectedCode.ProfessionCode;
+    //     }
+    //     console.log(selectedCode);
+    //   }
+    // }else{
+    //   console.log(this.submitButtonState, "Insert Function")
+    // }
+
   }
   // ProfessionCode
 
