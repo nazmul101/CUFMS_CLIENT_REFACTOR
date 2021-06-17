@@ -33,11 +33,15 @@ export class HouseKeepingService {
 
 // Get data from API
   public getReportData(data) {
-    return this.httpClient.get(createUrl(`/HouseKeeping/${data}/getall`), this.createHeader());
+    return this.httpClient.get(createUrl(`HouseKeeping/${data}/getall`), this.createHeader());
   }
 
-  // public insertReportData(data) {
-  //   return this.httpClient.post(createUrl(`/HouseKeeping/${data}/Insert`), this.createHeader());
-  // }
+  public insert(data) {
+    return this.httpClient.post(createUrl(`/HouseKeeping/${data}/Insert`), this.createHeader());
+  }
+
+  public update(data,body) {
+    return this.httpClient.post(createUrl(`/HouseKeeping/${data}/Update`),body, this.createHeader());
+  }
 
 }

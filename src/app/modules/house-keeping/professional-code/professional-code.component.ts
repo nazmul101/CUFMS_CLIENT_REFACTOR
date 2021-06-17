@@ -3,6 +3,7 @@ import { FormControl, FormGroup, Validators } from '@angular/forms';
 import { first } from 'rxjs/operators';
 import { HouseKeepingService } from '../house-keeping.service'
 import { NgxSpinnerService } from "ngx-spinner";
+import { updateDescriptionBody } from './viewmodel/IprofessioncodeDescription';
 @Component({
   selector: 'app-professional-code',
   templateUrl: './professional-code.component.html',
@@ -12,16 +13,18 @@ export class ProfessionalCodeComponent implements OnInit {
 
   proData = []
   tableData = []
-  submitButtonText: string ="Submit";
-  submitButtonState: boolean= false;
+  submitButtonText: string = "Submit";
+  submitButtonState: boolean = false;
   // selectedOption: any = null;
   // professionCode:any = null;
   selectedCode: any = null;
   ProfessionCodeForm: FormGroup;
+  professionCodeFormBody: updateDescriptionBody;
 
   constructor(private houseKeepingService: HouseKeepingService, private spinner: NgxSpinnerService) { }
 
   ngOnInit(): void {
+    this.submitButtonState = true;
     this.getReportData();
     this.ProfessionCodeForm = new FormGroup({
       profession: new FormControl("", [Validators.required]),
@@ -53,7 +56,7 @@ export class ProfessionalCodeComponent implements OnInit {
   getTableReportData = () => {
     this.tableData = this.proData
   }
-  changeSelectValue=(e)=>{
+  changeSelectValue = (e) => {
     if (e.target.value) {
       let selectedCode = this.proData.find((x) => x.ProfessionCode == this.ProfessionCodeForm.get('profession').value);
       if (selectedCode) {
@@ -85,6 +88,7 @@ export class ProfessionalCodeComponent implements OnInit {
     // }
 
   }
+
   // ProfessionCode
 
   selectChangeHandler(event: any) {
@@ -102,10 +106,44 @@ export class ProfessionalCodeComponent implements OnInit {
     }
   }
 
-  onFocusOutEvent(event: any) {
-    this.submitProfessionCode()
+  // onFocusOutEvent(event: any) {
+  //   this.submitProfessionCode()
+  // }
+
+  insert = () => {
+    // alert("hello world")
   }
 
+  update = () => {
+    this.professionCodeFormBody = {
+      professionCode: this.ProfessionCodeForm.get('profession').value,
+      professionDescription: this.ProfessionCodeForm.get('description').value,
+    }
+    this.spinner.show();
+    this.houseKeepingService.update('ProfessionCode', this.professionCodeFormBody).pipe(first()).subscribe((x) => {
+      this.spinner.hide();
+      var indexvalue = this.proData.findIndex(item => item.ProfessionCode == this.ProfessionCodeForm.get('profession').value)
+      var a = {
+        ProfessionCode: +this.ProfessionCodeForm.get('profession').value,
+        ProfessionDescription: this.ProfessionCodeForm.get('description').value,
+      }
+      this.proData.splice(indexvalue, 1, a)
+      this.ProfessionCodeForm.patchValue({
+        profession: " ",
+        description: " "
+      })
+
+    }, err => {
+      this.spinner.hide();
+    })
+  }
+
+  checkButtonState() {
+    var professionCOdevalue = this.ProfessionCodeForm.get('profession').value;
+    if (professionCOdevalue) {
+      this.submitButtonState = false;
+    }
+  }
 }
 
 
