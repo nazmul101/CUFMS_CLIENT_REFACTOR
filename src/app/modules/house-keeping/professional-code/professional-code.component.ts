@@ -92,7 +92,7 @@ export class ProfessionalCodeComponent implements OnInit {
   // ProfessionCode
 
   selectChangeHandler(event: any) {
-    var ChangeSelectedOption = (event.target.value);
+    let ChangeSelectedOption = (event.target.value);
     if (ChangeSelectedOption) {
       let selectedCode = this.proData.find((x) => x.ProfessionCode == ChangeSelectedOption);
       if (selectedCode) {
@@ -106,10 +106,7 @@ export class ProfessionalCodeComponent implements OnInit {
     }
   }
 
-  // onFocusOutEvent(event: any) {
-  //   this.submitProfessionCode()
-  // }
-
+  
   insert = () => {
     // alert("hello world")
   }
@@ -122,8 +119,8 @@ export class ProfessionalCodeComponent implements OnInit {
     this.spinner.show();
     this.houseKeepingService.update('ProfessionCode', this.professionCodeFormBody).pipe(first()).subscribe((x) => {
       this.spinner.hide();
-      var indexvalue = this.proData.findIndex(item => item.ProfessionCode == this.ProfessionCodeForm.get('profession').value)
-      var a = {
+      let indexvalue = this.proData.findIndex(item => item.ProfessionCode == this.ProfessionCodeForm.get('profession').value)
+      let a = {
         ProfessionCode: +this.ProfessionCodeForm.get('profession').value,
         ProfessionDescription: this.ProfessionCodeForm.get('description').value,
       }
@@ -132,15 +129,15 @@ export class ProfessionalCodeComponent implements OnInit {
         profession: " ",
         description: " "
       })
-
+      this.submitButtonState = true;
     }, err => {
       this.spinner.hide();
     })
   }
 
   checkButtonState() {
-    var professionCOdevalue = this.ProfessionCodeForm.get('profession').value;
-    if (professionCOdevalue) {
+    let professionCodevalue = this.ProfessionCodeForm.get('profession').value;
+    if (professionCodevalue) {
       this.submitButtonState = false;
     }
   }
