@@ -11,82 +11,68 @@ import { updateDescriptionBody } from './viewmodel/IprofessioncodeDescription';
 })
 export class ProfessionalCodeComponent implements OnInit {
 
-  proData = []
-  tableData = []
+  dataList = [];
   submitButtonText: string = "Submit";
   submitButtonState: boolean = false;
-  // selectedOption: any = null;
-  // professionCode:any = null;
+  displayTabularData: boolean =false;
   selectedCode: any = null;
   ProfessionCodeForm: FormGroup;
   professionCodeFormBody: updateDescriptionBody;
+
 
   constructor(private houseKeepingService: HouseKeepingService, private spinner: NgxSpinnerService) { }
 
   ngOnInit(): void {
     this.submitButtonState = true;
-    this.getReportData();
+    this.getDataList();
+   this.initializeForm();
+  }
+
+  private initializeForm(){
+    this.submitButtonText="Submit";
     this.ProfessionCodeForm = new FormGroup({
-      profession: new FormControl("", [Validators.required]),
-      selectedOptionCode: new FormControl(""),
-      description: new FormControl("")
-    })
+      ProfessionCode: new FormControl("", [Validators.required]),
+      selectedOptionCode: new FormControl("0"),
+      ProfessionDescription: new FormControl("")
+    });
   }
 
-  getReportToken = () => {
-    this.houseKeepingService.getReportToken('ProfessionCode').pipe(first()).subscribe((x: any) => {
-      console.log(x);
-    }, err => {
-      console.log(err)
-    })
-  }
   // Professional Code Data
-  getReportData = () => {
+  getDataList = () => {
     this.spinner.show();
-    this.houseKeepingService.getReportData('ProfessionCode').pipe(first()).subscribe((x: any) => {
+    this.houseKeepingService.getDataList('ProfessionCode').pipe(first()).subscribe((x: any) => {
       this.spinner.hide();
-      this.proData = x;
+      this.dataList = x;
     }, err => {
       this.spinner.hide();
     })
   }
 
+public getTableReportData(){
+  this.displayTabularData=true;
+}
 
-
-  getTableReportData = () => {
-    this.tableData = this.proData
-  }
   changeSelectValue = (e) => {
     if (e.target.value) {
-      let selectedCode = this.proData.find((x) => x.ProfessionCode == this.ProfessionCodeForm.get('profession').value);
+      let selectedCode = this.dataList.find((x) => x.ProfessionCode == this.ProfessionCodeForm.get('ProfessionCode').value);
       if (selectedCode) {
         this.ProfessionCodeForm.patchValue({
           selectedOptionCode: selectedCode.ProfessionCode,
-          description: selectedCode.ProfessionDescription
+          ProfessionDescription: selectedCode.ProfessionDescription
         })
         this.selectedCode = selectedCode.ProfessionCode;
+        this.submitButtonText="Update";
+      }
+      else{
+        this.ProfessionCodeForm.patchValue({
+          selectedOptionCode: 0,
+          ProfessionCode:'',
+          ProfessionDescription: ''
+        });
+        this.submitButtonText="Submit";
       }
       console.log(selectedCode);
     }
-  }
-  submitProfessionCode = () => {
-    // if(!this.submitButtonState){
-    //   this.submitButtonState= true;
-    //   if (this.ProfessionCodeForm.get('profession').value) {
-    //     let selectedCode = this.proData.find((x) => x.ProfessionCode == this.ProfessionCodeForm.get('profession').value);
-    //     if (selectedCode) {
-    //       this.ProfessionCodeForm.patchValue({
-    //         selectedOptionCode: selectedCode.ProfessionCode,
-    //         description: selectedCode.ProfessionDescription
-    //       })
-    //       this.selectedCode = selectedCode.ProfessionCode;
-    //     }
-    //     console.log(selectedCode);
-    //   }
-    // }else{
-    //   console.log(this.submitButtonState, "Insert Function")
-    // }
-
   }
 
   // ProfessionCode
@@ -94,53 +80,32 @@ export class ProfessionalCodeComponent implements OnInit {
   selectChangeHandler(event: any) {
     let ChangeSelectedOption = (event.target.value);
     if (ChangeSelectedOption) {
-      let selectedCode = this.proData.find((x) => x.ProfessionCode == ChangeSelectedOption);
-      if (selectedCode) {
-        this.ProfessionCodeForm.patchValue({
-          selectedOptionCode: selectedCode.ProfessionCode,
-          description: selectedCode.ProfessionDescription, profession: selectedCode.ProfessionCode
-        })
-        this.selectedCode = selectedCode.ProfessionCode;
-      }
+      let selectedCode = this.dataList.find((x) => x.ProfessionCode == ChangeSelectedOption);
+      this.ProfessionCodeForm.patchValue({
+        selectedOptionCode: selectedCode.ProfessionCode,
+        ProfessionDescription: selectedCode.ProfessionCode==0?"":selectedCode.ProfessionDescription, 
+        ProfessionCode:selectedCode.ProfessionCode==0?"": selectedCode.ProfessionCode
+      });
+      this.selectedCode = selectedCode.ProfessionCode;
+      this.submitButtonText=selectedCode.ProfessionCode==0?"Submit":"Update";
       console.log(selectedCode);
     }
   }
 
-  
-  insert = () => {
-    // alert("hello world")
-  }
-
-  update = () => {
-    this.professionCodeFormBody = {
-      professionCode: this.ProfessionCodeForm.get('profession').value,
-      professionDescription: this.ProfessionCodeForm.get('description').value,
-    }
+  saveOrUpdate = () => {
     this.spinner.show();
-    this.houseKeepingService.update('ProfessionCode', this.professionCodeFormBody).pipe(first()).subscribe((x) => {
+    var formValue=this.ProfessionCodeForm.value;
+    if(formValue.ProfessionCode=="")
+      formValue.ProfessionCode=0;
+    this.houseKeepingService.insert('ProfessionCode', formValue).pipe(first()).subscribe((x:any) => {
+      this.dataList=x.DataList;
+      this.initializeForm();
       this.spinner.hide();
-      let indexvalue = this.proData.findIndex(item => item.ProfessionCode == this.ProfessionCodeForm.get('profession').value)
-      let a = {
-        ProfessionCode: +this.ProfessionCodeForm.get('profession').value,
-        ProfessionDescription: this.ProfessionCodeForm.get('description').value,
-      }
-      this.proData.splice(indexvalue, 1, a)
-      this.ProfessionCodeForm.patchValue({
-        profession: " ",
-        description: " "
-      })
-      this.submitButtonState = true;
     }, err => {
       this.spinner.hide();
     })
   }
 
-  checkButtonState() {
-    let professionCodevalue = this.ProfessionCodeForm.get('profession').value;
-    if (professionCodevalue) {
-      this.submitButtonState = false;
-    }
-  }
 }
 
 

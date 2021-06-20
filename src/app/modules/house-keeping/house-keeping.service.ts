@@ -32,12 +32,12 @@ export class HouseKeepingService {
 
 
 // Get data from API
-  public getReportData(data) {
+  public getDataList(data) {
     return this.httpClient.get(createUrl(`HouseKeeping/${data}/getall`), this.createHeader());
   }
 
   public insert(data,body) {
-    return this.httpClient.post(createUrl(`/HouseKeeping/${data}/Insert`),body, this.createHeader());
+    return this.httpClient.post(createUrl(`HouseKeeping/${data}/Insert`),body, this.createHeader());
   }
 
   public update(data,body) {
