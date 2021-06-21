@@ -54,7 +54,7 @@ public getTableReportData(){
 
   changeSelectValue = (e) => {
     if (e.target.value) {
-      let selectedCode = this.dataList.find((x) => x.TrnTypeCode == this.TransactionTypeForm.get('TransactionType').value);
+      let selectedCode = this.dataList.find((x) => x.TrnTypeCode == this.TransactionTypeForm.get('TrnTypeCode').value);
       if (selectedCode) {
         this.TransactionTypeForm.patchValue({
           selectedOptionCode: selectedCode.TrnTypeCode,

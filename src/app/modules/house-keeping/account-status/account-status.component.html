@@ -8,6 +8,7 @@
       </div>
       <div class="form-group col-md-4">
           <select formControlName="selectedOptionCode" (change)="selectChangeHandler($event)" class="form-control">
+              <option value="0">-Select-</option>
               <option *ngFor="let item of dataList" [value]="item.AccStatusCode">{{item.AccStatusDescription}}
               </option>
           </select>

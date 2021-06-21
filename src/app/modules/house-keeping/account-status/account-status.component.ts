@@ -53,7 +53,7 @@ public getTableReportData(){
 
   changeSelectValue = (e) => {
     if (e.target.value) {
-      let selectedCode = this.dataList.find((x) => x.AccStatusCode == this.AccountStatusCodeForm.get('AccountStatusCode').value);
+      let selectedCode = this.dataList.find((x) => x.AccStatusCode == this.AccountStatusCodeForm.get('AccStatusCode').value);
       if (selectedCode) {
         this.AccountStatusCodeForm.patchValue({
           selectedOptionCode: selectedCode.AccStatusCode,
