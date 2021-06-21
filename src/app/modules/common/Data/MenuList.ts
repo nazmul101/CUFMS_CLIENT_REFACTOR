@@ -17,10 +17,20 @@ export const HouseKeepingModuleMenu = [
             route: '/housekeeping/nationality-code',
           }
         ]
-      },{
-        name: 'sun menu 1',
+      },
+      {
+        name: 'Code Maintenance - CS - General',
         route: '/route',
-        sub: []
+        sub: [
+          {
+            name: 'Account Status Maintenance',
+            route: '/housekeeping/account-status',
+          },
+          {
+            name: 'Transaction Type Maintenance',
+            route: '/housekeeping/transaction-type',
+          }
+        ]
       }
     ]
   },

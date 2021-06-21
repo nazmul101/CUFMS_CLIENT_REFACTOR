@@ -4,6 +4,7 @@ import { FormsModule,ReactiveFormsModule } from '@angular/forms';
 import { HouseKeepingRoutingModule, routingComponents } from './house-keeping-routing.module';
 import { ProfessionalCodeComponent } from './professional-code/professional-code.component';
 import { NationalityCodeComponent } from './nationality-code/nationality-code.component';
+import { AccountStatusComponent } from './account-status/account-status.component';
 
 
 
@@ -12,6 +13,7 @@ import { NationalityCodeComponent } from './nationality-code/nationality-code.co
     routingComponents,
     ProfessionalCodeComponent,
     NationalityCodeComponent,
+    AccountStatusComponent,
   ],
   imports: [
     CommonModule,
