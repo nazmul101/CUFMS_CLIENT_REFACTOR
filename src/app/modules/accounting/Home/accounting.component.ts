@@ -6,7 +6,6 @@ import { Component, OnInit } from '@angular/core';
   styleUrls: ['./accounting.component.css']
 })
 export class AccountingComponent implements OnInit {
-
   constructor() { }
 
   ngOnInit(): void {
