@@ -9,13 +9,15 @@ import { MainWrapperComponent } from '../common/main-wrapper/main-wrapper.compon
 import { NavigationComponent } from '../common/navigation/navigation.component'
 import { FooterComponent } from '../common/footer/footer.component';
 import { AccountStatusComponent } from './account-status/account-status.component';
+import { TransactionTypeComponent } from './transaction-type/transaction-type.component';
 
 
 const routes: Routes = [
   { path: '', component: HouseKeepingComponent },
   { path: 'professional-code', component: ProfessionalCodeComponent },
   { path: 'nationality-code', component: NationalityCodeComponent },
-  { path: 'account-status', component: AccountStatusComponent }
+  { path: 'account-status', component: AccountStatusComponent },
+  { path: 'transaction-type', component: TransactionTypeComponent }
 ];
 
 @NgModule({
@@ -24,4 +26,4 @@ const routes: Routes = [
 })
 export class HouseKeepingRoutingModule { }
 
-export const routingComponents = [HouseKeepingComponent, MainWrapperComponent, NavigationComponent, FooterComponent,ProfessionalCodeComponent,NationalityCodeComponent,AccountStatusComponent];
+export const routingComponents = [HouseKeepingComponent, MainWrapperComponent, NavigationComponent, FooterComponent,ProfessionalCodeComponent,NationalityCodeComponent,AccountStatusComponent,TransactionTypeComponent];

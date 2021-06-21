@@ -1,0 +1,111 @@
+import { Component, OnInit } from '@angular/core';
+import { FormControl, FormGroup, Validators } from '@angular/forms';
+import { NgxSpinnerService } from 'ngx-spinner';
+import { first } from 'rxjs/operators';
+import { HouseKeepingService } from '../house-keeping.service';
+
+@Component({
+  selector: 'app-transaction-type',
+  templateUrl: './transaction-type.component.html',
+  styleUrls: ['./transaction-type.component.css']
+})
+export class TransactionTypeComponent implements OnInit {
+
+  dataList = [];
+  submitButtonText: string = "Submit";
+  submitButtonState: boolean = false;
+  displayTabularData: boolean =false;
+  selectedCode: any = null;
+  TransactionTypeForm: FormGroup;
+
+
+
+  constructor(private houseKeepingService: HouseKeepingService, private spinner: NgxSpinnerService) { }
+
+  ngOnInit(): void {
+    this.submitButtonState = true;
+    this.getDataList();
+   this.initializeForm();
+  }
+
+  private initializeForm(){
+    this.submitButtonText="Submit";
+    this.TransactionTypeForm = new FormGroup({
+      TrnTypeCode: new FormControl("", [Validators.required]),
+      selectedOptionCode: new FormControl("0"),
+      TrnTypeDescription: new FormControl("")
+    });
+  }
+
+  // Professional Code Data
+  getDataList = () => {
+    this.spinner.show();
+    this.houseKeepingService.getDataList('TransactionType').pipe(first()).subscribe((x: any) => {
+      this.spinner.hide();
+      this.dataList = x;
+    }, err => {
+      this.spinner.hide();
+    })
+  }
+
+public getTableReportData(){
+  this.displayTabularData=true;
+}
+
+  changeSelectValue = (e) => {
+    if (e.target.value) {
+      let selectedCode = this.dataList.find((x) => x.TrnTypeCode == this.TransactionTypeForm.get('TransactionType').value);
+      if (selectedCode) {
+        this.TransactionTypeForm.patchValue({
+          selectedOptionCode: selectedCode.TrnTypeCode,
+          TrnTypeDescription: selectedCode.TrnTypeDescription
+        })
+        this.selectedCode = selectedCode.TrnTypeCode;
+        this.submitButtonText="Update";
+      }
+      else{
+        this.TransactionTypeForm.patchValue({
+          selectedOptionCode: 0,
+          TrnTypeCode:'',
+          TrnTypeDescription: ''
+        });
+        this.submitButtonText="Submit";
+      }
+      console.log(selectedCode);
+    }
+  }
+
+  // TrnTypeCode
+
+  selectChangeHandler(event: any) {
+    let ChangeSelectedOption = (event.target.value);
+    if (ChangeSelectedOption) {
+      let selectedCode = this.dataList.find((x) => x.TrnTypeCode == ChangeSelectedOption);
+      this.TransactionTypeForm.patchValue({
+        selectedOptionCode: selectedCode.TrnTypeCode,
+        TrnTypeDescription: selectedCode.TrnTypeCode==0?"":selectedCode.TrnTypeDescription, 
+        TrnTypeCode:selectedCode.TrnTypeCode==0?"": selectedCode.TrnTypeCode
+      });
+      this.selectedCode = selectedCode.TrnTypeCode;
+      this.submitButtonText=selectedCode.TrnTypeCode==0?"Submit":"Update";
+      console.log(selectedCode);
+    }
+  }
+
+  saveOrUpdate = () => {
+    this.spinner.show();
+    var formValue=this.TransactionTypeForm.value;
+    if(formValue.TrnTypeCode=="")
+      formValue.TrnTypeCode=0;
+    this.houseKeepingService.insert('TransactionType', formValue).pipe(first()).subscribe((x:any) => {
+      this.dataList=x.DataList;
+      this.initializeForm();
+      this.spinner.hide();
+    }, err => {
+      this.spinner.hide();
+    })
+  }
+
+}
+
+
