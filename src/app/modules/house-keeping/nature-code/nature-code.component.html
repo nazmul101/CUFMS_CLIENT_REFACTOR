@@ -1,0 +1,39 @@
+<form [formGroup]='NatureCodeForm' class="mx-auto mt-1 mt-5 border col-md-7 main-container">
+    <p class="mt-1 bg-dark title">Nature Code Maintenance</p>
+    <div class="form-row">
+        <label>Nature Code:</label>
+        <div class="form-group col-md-4">
+            <input type="text" (focusout)="changeSelectValue($event)" class="form-control" id="NatureCode"
+                formControlName="NatureCode" name="NatureCode">
+        </div>
+        <div class="form-group col-md-4">
+            <select formControlName="selectedOptionCode" (change)="selectChangeHandler($event)" class="form-control">
+                <option *ngFor="let item of dataList" [value]="item.NatureCode">{{item.NatureDescription}}
+                </option>
+            </select>
+        </div>
+    </div>
+    <div class="form-row">
+        <label for="inputDesc">Description:</label>
+        <div class="pl-2 form-group col-md-6">
+            <input type="text" formControlName="NatureDescription" class="form-control desc-input" id="inputDesc">
+        </div>
+    </div>
+    <div class="buttons">
+        <button type="button" (click)="saveOrUpdate()" class="btn">{{submitButtonText}}</button>
+        <button (click)="getTableReportData()" class="ml-5 btn">View</button>
+    </div>
+</form>
+
+<div *ngIf="dataList.length != 0 && displayTabularData" class="mx-auto mt-1 mt-5 col-md-5 set-height">
+    <table id="Data">
+        <tr>
+            <th>Code</th>
+            <th>Description</th>
+        </tr>
+        <tr *ngFor="let item of dataList">
+            <td class="text-center">{{item.NatureCode}}</td>
+            <td>{{item.NatureDescription}}</td>
+        </tr>
+    </table>
+</div>

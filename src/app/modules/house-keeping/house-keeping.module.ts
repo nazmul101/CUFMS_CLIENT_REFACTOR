@@ -6,6 +6,8 @@ import { ProfessionalCodeComponent } from './professional-code/professional-code
 import { NationalityCodeComponent } from './nationality-code/nationality-code.component';
 import { AccountStatusComponent } from './account-status/account-status.component';
 import { TransactionTypeComponent } from './transaction-type/transaction-type.component';
+import { NatureCodeComponent } from './nature-code/nature-code.component';
+import { LoanSecurityCodeComponent } from './loan-security-code/loan-security-code.component';
 
 
 
@@ -16,6 +18,8 @@ import { TransactionTypeComponent } from './transaction-type/transaction-type.co
     NationalityCodeComponent,
     AccountStatusComponent,
     TransactionTypeComponent,
+    NatureCodeComponent,
+    LoanSecurityCodeComponent,
   ],
   imports: [
     CommonModule,
