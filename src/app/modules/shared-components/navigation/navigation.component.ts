@@ -11,7 +11,17 @@ import { HouseKeepingService } from '../../house-keeping/house-keeping.service'
 })
 export class NavigationComponent implements OnInit {
   @Input() module = '';
-  menuList: any = []
+  moduleList: any = [
+    {
+      id: "1",
+      name : "accounting"
+    },
+    {
+      id: "3",
+      name : "housekeeping"
+    }
+  ]
+  menuList:any = []
 
   constructor(private houseKeepingService: HouseKeepingService) { }
 
@@ -22,7 +32,6 @@ export class NavigationComponent implements OnInit {
   setMenuList = () => {
     this.houseKeepingService.getMenuList(+this.module).pipe(first()).subscribe((menu: any) => {
       this.menuList = menu;
-      console.log(menu);
     }, err => {
       console.log(err);
     })
@@ -36,12 +45,14 @@ export class NavigationComponent implements OnInit {
   getMenuListParentByIdGetLength = (id) => {
     let list = this.menuList;
     let returnData = list.filter((x) => x.MenuParentNo == id);
-    console.log(returnData.length);
     return returnData.length;
   }
   createRouteName = (nameString) => {
+    let moduleName = this.moduleList.find((x)=> x.id == this.module);
+    let routeName = moduleName.name
     if (nameString) {
-      return nameString.replace(/\s+/g, '-').toLowerCase();
+      let routeString = nameString.replace(/\s+/g, '-').toLowerCase();
+      return `/${moduleName.name}/`+routeString;
     } else {
       return "";
     }
