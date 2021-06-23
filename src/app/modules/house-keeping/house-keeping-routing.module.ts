@@ -16,12 +16,12 @@ import { LoanSecurityCodeComponent } from './loan-security-code/loan-security-co
 
 const routes: Routes = [
   { path: '', component: HouseKeepingComponent },
-  { path: 'professional-code', component: ProfessionalCodeComponent },
-  { path: 'nationality-code', component: NationalityCodeComponent },
-  { path: 'account-status', component: AccountStatusComponent },
-  { path: 'transaction-type', component: TransactionTypeComponent },
-  { path: 'nature-code', component: NatureCodeComponent },
-  { path: 'loan-security-code', component: LoanSecurityCodeComponent }
+  { path: 'profession-code-maintenance', component: ProfessionalCodeComponent },
+  { path: 'nationality-code-maintenance', component: NationalityCodeComponent },
+  { path: 'account-status-maintenance', component: AccountStatusComponent },
+  { path: 'transaction-type-maintenance', component: TransactionTypeComponent },
+  { path: 'nature-code-maintenance', component: NatureCodeComponent },
+  { path: 'loan-security-code-maintenance', component: LoanSecurityCodeComponent }
 ];
 
 @NgModule({

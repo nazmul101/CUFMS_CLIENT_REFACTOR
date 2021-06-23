@@ -6,15 +6,15 @@ export const HouseKeepingModuleMenu = [
     sub: [
       {
         name: 'Code Maintenance - System',
-        route: '/housekeeping/professional-code',
+        route: '/route',
         sub: [
           {
             name: 'Profession Code Maintenance',
-            route: '/housekeeping/professional-code',
+            route: '/housekeeping/profession-code-maintenance',
           },
           {
             name: 'Nationality Code Maintenance',
-            route: '/housekeeping/nationality-code',
+            route: '/housekeeping/nationality-code-maintenance',
           }
         ]
       },
@@ -24,15 +24,15 @@ export const HouseKeepingModuleMenu = [
         sub: [
           {
             name: 'Account Status Maintenance',
-            route: '/housekeeping/account-status',
+            route: '/housekeeping/account-status-maintenance',
           },
           {
             name: 'Transaction Type Maintenance',
-            route: '/housekeeping/transaction-type',
+            route: '/housekeeping/transaction-type-maintenance',
           },
           {
             name: 'Nature Code Maintenance',
-            route: '/housekeeping/nature-code',
+            route: '/housekeeping/nature-code-maintenance',
           }
         ]
       },
@@ -42,7 +42,7 @@ export const HouseKeepingModuleMenu = [
         sub: [
           {
             name: 'Loan Security Code Maintenance',
-            route: '/housekeeping/loan-security-code',
+            route: '/housekeeping/loan-security-code-maintenance',
           }  
         ]
       }

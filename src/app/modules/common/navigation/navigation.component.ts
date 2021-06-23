@@ -47,8 +47,6 @@ export class NavigationComponent implements OnInit {
     }else{
       return "";
     }
-
   }
-
 }
 
