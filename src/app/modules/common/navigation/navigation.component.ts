@@ -23,11 +23,31 @@ export class NavigationComponent implements OnInit {
     this.houseKeepingService.getMenuList().pipe(first()).subscribe((menu: any) => {
       let moduleId = +this.module;
       let menuList = menu.filter((x)=> x.ModuleNo == moduleId);
+      this.menuList = menuList;
      console.log(menuList);
     }, err => {
       console.log(err);
     })
     this.menuList = [];
+  }
+
+  getMenuListParentById=(id)=>{
+    let list = this.menuList;
+    return list.filter((x)=> x.MenuParentNo == id)
+  }
+  getMenuListParentByIdGetLength=(id)=>{
+    let list = this.menuList;
+    let returnData =  list.filter((x)=> x.MenuParentNo == id);
+    console.log(returnData.length);
+    return returnData.length;
+  }
+  createRouteName=(nameString)=>{
+    if(nameString){
+      return nameString.replace(/\s+/g, '-').toLowerCase();
+    }else{
+      return "";
+    }
+
   }
 
 }
