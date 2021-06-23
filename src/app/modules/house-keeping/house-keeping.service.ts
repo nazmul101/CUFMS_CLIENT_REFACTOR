@@ -44,4 +44,8 @@ export class HouseKeepingService {
     return this.httpClient.post(createUrl(`/HouseKeeping/${data}/Update`),body, this.createHeader());
   }
 
+  public getMenuList() {
+    return this.httpClient.get(createUrl(`SystemControl/Menu/GetUserMenuList`), this.createHeader());
+  }
+
 }
