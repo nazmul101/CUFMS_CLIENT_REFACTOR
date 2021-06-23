@@ -1,5 +1,7 @@
 import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
+import { SharedComponentsModule } from '../shared-components/shared-components.module'
+
 import { FormsModule,ReactiveFormsModule } from '@angular/forms';
 import { HouseKeepingRoutingModule, routingComponents } from './house-keeping-routing.module';
 import { ProfessionalCodeComponent } from './professional-code/professional-code.component';
@@ -25,7 +27,8 @@ import { LoanSecurityCodeComponent } from './loan-security-code/loan-security-co
     CommonModule,
     HouseKeepingRoutingModule,
     FormsModule,
-    ReactiveFormsModule
+    ReactiveFormsModule,
+    SharedComponentsModule
   ]
 })
 export class HouseKeepingModule { }

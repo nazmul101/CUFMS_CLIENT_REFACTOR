@@ -5,9 +5,7 @@ import {ProfessionalCodeComponent} from "./professional-code/professional-code.c
 import { NationalityCodeComponent } from './nationality-code/nationality-code.component';
 
 //components
-import { MainWrapperComponent } from '../common/main-wrapper/main-wrapper.component';
-import { NavigationComponent } from '../common/navigation/navigation.component'
-import { FooterComponent } from '../common/footer/footer.component';
+
 import { AccountStatusComponent } from './account-status/account-status.component';
 import { TransactionTypeComponent } from './transaction-type/transaction-type.component';
 import { NatureCodeComponent } from './nature-code/nature-code.component';
@@ -30,4 +28,4 @@ const routes: Routes = [
 })
 export class HouseKeepingRoutingModule { }
 
-export const routingComponents = [HouseKeepingComponent, MainWrapperComponent, NavigationComponent, FooterComponent,ProfessionalCodeComponent,NationalityCodeComponent,AccountStatusComponent,TransactionTypeComponent,NatureCodeComponent,LoanSecurityCodeComponent];
+export const routingComponents = [HouseKeepingComponent,ProfessionalCodeComponent,NationalityCodeComponent,AccountStatusComponent,TransactionTypeComponent,NatureCodeComponent,LoanSecurityCodeComponent];
