@@ -8,7 +8,7 @@ import { HouseKeepingService } from '../house-keeping.service'
   styleUrls: ['./house-keeping.component.css']
 })
 export class HouseKeepingComponent implements OnInit {
-  module:string = "2"
+  module:string = "3"
   constructor(private houseKeepingService: HouseKeepingService) { }
   ngOnInit(): void {
   }

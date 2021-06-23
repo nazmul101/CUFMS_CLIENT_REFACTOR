@@ -19,7 +19,7 @@ export class ProfessionalCodeComponent implements OnInit {
   ProfessionCodeForm: FormGroup;
   professionCodeFormBody: updateDescriptionBody;
 
-  module:string = "2"
+  module:string = "3"
   constructor(private houseKeepingService: HouseKeepingService, private spinner: NgxSpinnerService) { }
 
   ngOnInit(): void {

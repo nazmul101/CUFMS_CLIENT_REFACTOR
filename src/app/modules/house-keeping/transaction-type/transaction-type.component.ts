@@ -19,7 +19,7 @@ export class TransactionTypeComponent implements OnInit {
   TransactionTypeForm: FormGroup;
 
 
-  module:string = "2"
+  module:string = "3"
   constructor(private houseKeepingService: HouseKeepingService, private spinner: NgxSpinnerService) { }
 
   ngOnInit(): void {
