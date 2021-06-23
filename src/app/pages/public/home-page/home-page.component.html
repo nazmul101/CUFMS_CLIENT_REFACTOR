@@ -1,30 +1,11 @@
 <app-main-wrapper>
-  <div class="row">
-      <div class="col-12">
-          <div>
-              <h4 class="header-title mb-3">Welcome !</h4>
-          </div>
-      </div>
-  </div>
-  <div class="row">
-
-    <div class="col-md-4">
-      <a href="javascript:void(0);" [routerLink]="['/housekeeping']" class="dropdown-item notify-item">
-        <span>House Keeping</span>
-    </a>
+  <div class="row flex-column menu">
+    <div *ngFor="let item of dataList" class="col-md-4 mx-auto border mt-5 light">
+      <a href="javascript:void(0);" [routerLink]="item.ModuleNo == 1 ? ['/accounting'] : ['/housekeeping']"  class="dropdown-item notify-item text-center">
+        <p class="p-3">{{item.ModuleName}}</p>
+      </a>
     </div>
-
-    <div class="col-md-4">
-      <a href="javascript:void(0);" [routerLink]="['/accounting']" class="dropdown-item notify-item">
-        <span>Accounting</span>
-    </a>
-    </div>
-
-    <div class="col-md-4">
-      <a href="javascript:void(0);" class="dropdown-item notify-item">
-        <span>Booth</span>
-    </a>
-    </div>
-
   </div>
 </app-main-wrapper>
+
+

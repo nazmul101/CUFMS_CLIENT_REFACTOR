@@ -29,7 +29,21 @@ export const HouseKeepingModuleMenu = [
           {
             name: 'Transaction Type Maintenance',
             route: '/housekeeping/transaction-type',
+          },
+          {
+            name: 'Nature Code Maintenance',
+            route: '/housekeeping/nature-code',
           }
+        ]
+      },
+      {
+        name: 'Code Maintenance - CS - Loan',
+        route: '/route',
+        sub: [
+          {
+            name: 'Loan Security Code Maintenance',
+            route: '/housekeeping/loan-security-code',
+          }  
         ]
       }
     ]
