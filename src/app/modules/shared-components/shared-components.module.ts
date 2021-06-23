@@ -1,6 +1,8 @@
 import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
 
+import { RouterModule } from '@angular/router';
+
 import { MainWrapperComponent } from '../shared-components/main-wrapper/main-wrapper.component';
 import { NavigationComponent } from '../shared-components/navigation/navigation.component'
 import { FooterComponent } from '../shared-components/footer/footer.component';
@@ -14,7 +16,8 @@ import { FooterComponent } from '../shared-components/footer/footer.component';
     FooterComponent
   ],
   imports: [
-    CommonModule
+    CommonModule,
+    RouterModule
   ],
   exports:[
     MainWrapperComponent,
