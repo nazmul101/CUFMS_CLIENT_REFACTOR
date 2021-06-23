@@ -17,8 +17,8 @@ export class NationalityCodeComponent implements OnInit {
   displayTabularData: boolean =false;
   selectedCode: any = null;
   NationalityCodeForm: FormGroup;
-
-
+  
+  module:string = "2"
   constructor(private houseKeepingService: HouseKeepingService, private spinner: NgxSpinnerService) { }
 
   ngOnInit(): void {
