@@ -6,8 +6,8 @@
   display: none;
 }
 .navigation-menu>li>a {
-  font-size: 13px;
-  padding: 25px 5px;
+  font-size: 12px;
+  padding: 25px 2px;
 }
 
 @media screen and (min-width: 1030px) {
