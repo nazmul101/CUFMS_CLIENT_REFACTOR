@@ -17,6 +17,10 @@ export class NavigationComponent implements OnInit {
       name : "accounting"
     },
     {
+      id: "6",
+      name : "booth"
+    },
+    {
       id: "3",
       name : "housekeeping"
     }

@@ -20,6 +20,8 @@ export enum Path {
   // Modules
   HouseKeeping = 'housekeeping',
   Accounting = 'accounting',
+  Booth = 'booth',
+
 
 
   // User
