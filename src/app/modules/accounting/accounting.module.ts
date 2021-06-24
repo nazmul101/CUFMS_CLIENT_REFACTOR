@@ -5,12 +5,13 @@ import { SharedComponentsModule } from '../shared-components/shared-components.m
 
 import { AccountingRoutingModule } from './accounting-routing.module';
 import { AccountingComponent } from './Home/accounting.component';
+import { ChartOfAccountReportComponent } from './chart-of-account-report/chart-of-account-report.component';
 
 
 @NgModule({
   declarations: [
     AccountingComponent,
-
+    ChartOfAccountReportComponent
   ],
   imports: [
     CommonModule,
