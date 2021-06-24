@@ -19,7 +19,7 @@ export class ChartOfAccountReportComponent implements OnInit {
 
  private getReportToken = () => {
     this.spinner.show();
-    this.aService.getReportToken('ChartOfAccount').pipe(first()).subscribe((x: any) => {
+    this.aService.getReportToken('LoanReceived').pipe(first()).subscribe((x: any) => {
       this.spinner.hide();
       console.log(x);
     }, err => {
