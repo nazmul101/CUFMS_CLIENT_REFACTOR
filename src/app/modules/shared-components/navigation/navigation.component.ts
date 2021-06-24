@@ -10,27 +10,30 @@ import { HouseKeepingService } from '../../house-keeping/house-keeping.service'
   styleUrls: ['./navigation.component.css']
 })
 export class NavigationComponent implements OnInit {
+
+  dataList:any;
   @Input() module = '';
   moduleList: any = [
     {
       id: "1",
-      name : "accounting"
+      name: "accounting"
     },
     {
       id: "6",
-      name : "booth"
+      name: "booth"
     },
     {
       id: "3",
-      name : "housekeeping"
+      name: "housekeeping"
     }
   ]
-  menuList:any = []
+  menuList: any = []
 
   constructor(private houseKeepingService: HouseKeepingService) { }
 
   ngOnInit(): void {
     this.setMenuList();
+    this.getUserInfo();
   }
 
   setMenuList = () => {
@@ -52,14 +55,23 @@ export class NavigationComponent implements OnInit {
     return returnData.length;
   }
   createRouteName = (nameString) => {
-    let moduleName = this.moduleList.find((x)=> x.id == this.module);
+    let moduleName = this.moduleList.find((x) => x.id == this.module);
     let routeName = moduleName.name
     if (nameString) {
       let routeString = nameString.replace(/\s+/g, '-').toLowerCase();
-      return `/${moduleName.name}/`+routeString;
+      return `/${moduleName.name}/` + routeString;
     } else {
       return "";
     }
   }
+  getUserInfo = () => {
+    this.houseKeepingService.getUserInfo('GetUserDetails').pipe(first()).subscribe((x: any) => {
+      this.dataList = x;
+      console.log(this.dataList);
+    }, err => {
+      console.log(err)
+    })
+  }
+
 }
 

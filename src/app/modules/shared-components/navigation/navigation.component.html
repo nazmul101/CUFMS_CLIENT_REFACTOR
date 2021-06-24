@@ -1,102 +1,108 @@
 <!-- Navigation Bar-->
 <header id="topnav">
-  <!-- Topbar Start -->
-  <div class="navbar-custom">
-      <div class="container-fluid">
-          <ul class="float-right mb-0 list-unstyled topnav-menu">
+    <!-- Topbar Start -->
+    <div class="navbar-custom">
+        <div class="container-fluid">
+            <ul class="float-right mb-0 list-unstyled topnav-menu">
 
-              <li class="dropdown notification-list">
-                  <!-- Mobile menu toggle-->
-                  <a class="navbar-toggle nav-link">
-                      <div class="lines">
-                          <span></span>
-                          <span></span>
-                          <span></span>
-                      </div>
-                  </a>
-                  <!-- End mobile menu toggle-->
-              </li>
-              <li class="dropdown notification-list">
-                  <a class="mr-0 nav-link dropdown-toggle nav-user" data-toggle="dropdown" href="#" role="button" aria-haspopup="false" aria-expanded="false">
-                      <img src="assets/images/users/avatar-1.jpg" alt="user-image" class="rounded-circle">
-                      <span class="ml-2 pro-user-name d-none d-xl-inline-block">
-                                              Maxine K22  <i class="mdi mdi-chevron-down"></i>
-                                      </span>
-                  </a>
-                  <div class="dropdown-menu dropdown-menu-right profile-dropdown ">
-                      <!-- item-->
-                      <div class="dropdown-header noti-title">
-                          <h6 class="m-0 text-overflow">Welcome !</h6>
-                      </div>
-
-                      <!-- item-->
-                      <a href="javascript:void(0);" class="dropdown-item notify-item">
-                          <i class="mdi mdi-account-outline"></i>
-                          <span>Profile</span>
-                      </a>
-
-                      <!-- item-->
-                      <a href="javascript:void(0);" class="dropdown-item notify-item">
-                          <i class="mdi mdi-settings-outline"></i>
-                          <span>Settings</span>
-                      </a>
-
-                      <!-- item-->
-                      <a href="javascript:void(0);" class="dropdown-item notify-item">
-                          <i class="mdi mdi-lock-outline"></i>
-                          <span>Lock Screen</span>
-                      </a>
-
-                      <div class="dropdown-divider"></div>
-
-                      <!-- item-->
-                      <a href="javascript:void(0);" class="dropdown-item notify-item">
-                          <i class="mdi mdi-logout-variant"></i>
-                          <span>Logout</span>
-                      </a>
-
-                  </div>
-              </li>
-
-              <li class="dropdown notification-list">
-                  <a href="javascript:void(0);" class="nav-link right-bar-toggle">
-                      <i class="mdi mdi-settings-outline noti-icon"></i>
-                  </a>
-              </li>
-
-          </ul>
-
-          <!-- LOGO -->
-          <div class="logo-box">
-              <a href="/" class="text-center logo">
-                <span class="headerLogoText" >CCULB</span>
-              </a>
-          </div>
-
-          <div id="navigation">
-              <!-- Navigation Menu-->
-              <ul class="navigation-menu">
-                <li class="has-submenu" *ngFor="let menu of getMenuListParentById(0)">
-                    <a [routerLink]="[createRouteName(menu.MenuName)]"> <i class={{menu.icon}}></i>{{menu.MenuName}}</a>
-                    <ul class="submenu" [hidden]="getMenuListParentByIdGetLength(menu.MenuNo) < 1">
-                        <li class="has-submenu" *ngFor="let subMenu of getMenuListParentById(menu.MenuNo)">
-                          <a [routerLink]="[createRouteName(subMenu.MenuName)]">{{subMenu.MenuName}}<div class="arrow-down" [hidden]="getMenuListParentByIdGetLength(subMenu.MenuNo) < 1"></div></a>
-                            <ul class="submenu" [hidden]="getMenuListParentByIdGetLength(subMenu.MenuNo) < 1">
-                                <li *ngFor="let sub2Menu of getMenuListParentById(subMenu.MenuNo)"><a [routerLink]="[createRouteName(sub2Menu.MenuName)]">{{sub2Menu.MenuName}}</a></li>
-                            </ul>
-                        </li>
-                    </ul>
+                <li class="dropdown notification-list">
+                    <!-- Mobile menu toggle-->
+                    <a class="navbar-toggle nav-link">
+                        <div class="lines">
+                            <span></span>
+                            <span></span>
+                            <span></span>
+                        </div>
+                    </a>
+                    <!-- End mobile menu toggle-->
                 </li>
-              </ul>
-              <!-- End navigation menu -->
+                <li class="dropdown notification-list">
+                    <a class="mr-0 nav-link dropdown-toggle nav-user" data-toggle="dropdown" href="#" role="button"
+                        aria-haspopup="false" aria-expanded="false">
+                        <img src="assets/images/users/avatar-1.jpg" alt="user-image" class="rounded-circle">
+                        <span class="ml-2 pro-user-name d-none d-xl-inline-block">
+                            {{dataList.IdsName}} <i class="mdi mdi-chevron-down"></i>
+                        </span>
+                    </a>
+                    <div class="dropdown-menu dropdown-menu-right profile-dropdown ">
+                        <!-- item-->
+                        <div class="dropdown-header noti-title">
+                            <h6 class="m-0 text-overflow">Welcome !</h6>
+                        </div>
 
-              <div class="clearfix"></div>
-          </div>
-          <!-- end #navigation -->
+                        <!-- item-->
+                        <a href="javascript:void(0);" class="dropdown-item notify-item">
+                            <i class="mdi mdi-account-outline"></i>
+                            <span>Profile</span>
+                        </a>
 
-          <div class="clearfix"></div>
-      </div>
-  </div>
-  <!-- end Topbar -->
+                        <!-- item-->
+                        <a href="javascript:void(0);" class="dropdown-item notify-item">
+                            <i class="mdi mdi-settings-outline"></i>
+                            <span>Settings</span>
+                        </a>
+
+                        <!-- item-->
+                        <a href="javascript:void(0);" class="dropdown-item notify-item">
+                            <i class="mdi mdi-lock-outline"></i>
+                            <span>Lock Screen</span>
+                        </a>
+
+                        <div class="dropdown-divider"></div>
+
+                        <!-- item-->
+                        <a href="javascript:void(0);" class="dropdown-item notify-item">
+                            <i class="mdi mdi-logout-variant"></i>
+                            <span>Logout</span>
+                        </a>
+
+                    </div>
+                </li>
+
+                <li class="dropdown notification-list">
+                    <a href="javascript:void(0);" class="nav-link right-bar-toggle">
+                        <i class="mdi mdi-settings-outline noti-icon"></i>
+                    </a>
+                </li>
+
+            </ul>
+
+            <!-- LOGO -->
+            <div class="logo-box">
+                <a href="/" class="text-center logo">
+                    <span class="headerLogoText">CCULB</span>
+                </a>
+            </div>
+
+            <div id="navigation">
+                <!-- Navigation Menu-->
+                <ul class="navigation-menu">
+                    <li class="has-submenu" *ngFor="let menu of getMenuListParentById(0)">
+                        <a [routerLink]="[createRouteName(menu.MenuName)]"> <i
+                                class={{menu.icon}}></i>{{menu.MenuName}}</a>
+                        <ul class="submenu" [hidden]="getMenuListParentByIdGetLength(menu.MenuNo) < 1">
+                            <li class="has-submenu" *ngFor="let subMenu of getMenuListParentById(menu.MenuNo)">
+                                <a [routerLink]="[createRouteName(subMenu.MenuName)]">{{subMenu.MenuName}}<div
+                                        class="arrow-down"
+                                        [hidden]="getMenuListParentByIdGetLength(subMenu.MenuNo) < 1"></div></a>
+                                <ul class="submenu" [hidden]="getMenuListParentByIdGetLength(subMenu.MenuNo) < 1">
+                                    <li *ngFor="let sub2Menu of getMenuListParentById(subMenu.MenuNo)"><a
+                                            [routerLink]="[createRouteName(sub2Menu.MenuName)]">{{sub2Menu.MenuName}}</a>
+                                    </li>
+                                </ul>
+                            </li>
+                        </ul>
+                    </li>
+                </ul>
+                <!-- End navigation menu -->
+
+                <div class="clearfix"></div>
+            </div>
+            <!-- end #navigation -->
+
+            <div class="clearfix"></div>
+        </div>
+    </div>
+    <!-- end Topbar -->
 </header>
 <!-- End Navigation Bar-->

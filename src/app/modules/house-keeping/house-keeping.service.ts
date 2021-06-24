@@ -48,4 +48,8 @@ export class HouseKeepingService {
     return this.httpClient.get(createUrl(`SystemControl/Menu/GetUserMenuList?module=${moduleId}`), this.createHeader());
   }
 
+  public getUserInfo(data){
+    return this.httpClient.get(createUrl(`Account/${data}`), this.createHeader());
+  }
+
 }
