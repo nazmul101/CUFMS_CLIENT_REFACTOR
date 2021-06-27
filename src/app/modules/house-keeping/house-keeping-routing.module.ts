@@ -11,6 +11,7 @@ import { TransactionTypeComponent } from './transaction-type/transaction-type.co
 import { NatureCodeComponent } from './nature-code/nature-code.component';
 import { LoanSecurityCodeComponent } from './loan-security-code/loan-security-code.component';
 import { LoanPurposeComponent } from './loan-purpose/loan-purpose.component';
+import { TransactionPayTypeComponent } from './transaction-pay-type/transaction-pay-type.component';
 
 
 const routes: Routes = [
@@ -19,6 +20,7 @@ const routes: Routes = [
   { path: 'nationality-code-maintenance', component: NationalityCodeComponent },
   { path: 'account-status-maintenance', component: AccountStatusComponent },
   { path: 'transaction-type-maintenance', component: TransactionTypeComponent },
+  { path: 'transaction-pay-type-maintenance', component: TransactionPayTypeComponent },
   { path: 'nature-code-maintenance', component: NatureCodeComponent },
   { path: 'loan-security-code-maintenance', component: LoanSecurityCodeComponent },
   { path: 'loan-purpose-code-maintenance', component: LoanPurposeComponent }
