@@ -10,6 +10,7 @@ import { AccountStatusComponent } from './account-status/account-status.componen
 import { TransactionTypeComponent } from './transaction-type/transaction-type.component';
 import { NatureCodeComponent } from './nature-code/nature-code.component';
 import { LoanSecurityCodeComponent } from './loan-security-code/loan-security-code.component';
+import { LoanPurposeComponent } from './loan-purpose/loan-purpose.component';
 
 
 
@@ -22,6 +23,7 @@ import { LoanSecurityCodeComponent } from './loan-security-code/loan-security-co
     TransactionTypeComponent,
     NatureCodeComponent,
     LoanSecurityCodeComponent,
+    LoanPurposeComponent,
   ],
   imports: [
     CommonModule,

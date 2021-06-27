@@ -1,0 +1,109 @@
+import { Component, OnInit } from '@angular/core';
+import { FormControl, FormGroup, Validators } from '@angular/forms';
+import { NgxSpinnerService } from 'ngx-spinner';
+import { first } from 'rxjs/operators';
+import { HouseKeepingService } from '../house-keeping.service';
+
+@Component({
+  selector: 'app-loan-purpose',
+  templateUrl: './loan-purpose.component.html',
+  styleUrls: ['./loan-purpose.component.css']
+})
+export class LoanPurposeComponent implements OnInit {
+  
+  dataList = [];
+  submitButtonText: string = "Submit";
+  submitButtonState: boolean = false;
+  displayTabularData: boolean =false;
+  selectedCode: any = null;
+  LoanPurposeCodeForm: FormGroup;
+
+  module:string = "3"
+  constructor(private houseKeepingService: HouseKeepingService, private spinner: NgxSpinnerService) { }
+
+  ngOnInit(): void {
+    this.submitButtonState = true;
+    this.getDataList();
+   this.initializeForm();
+  }
+
+  private initializeForm(){
+    this.submitButtonText="Submit";
+    this.LoanPurposeCodeForm = new FormGroup({
+      LPurposeCode: new FormControl("", [Validators.required]),
+      selectedOptionCode: new FormControl("0"),
+      LPurposeDescription: new FormControl("")
+    });
+  }
+
+  // Nationality Code Data
+  getDataList = () => {
+    this.spinner.show();
+    this.houseKeepingService.getDataList('LoanPurpose').pipe(first()).subscribe((x: any) => {
+      this.spinner.hide();
+      this.dataList = x;
+      console.log(this.dataList)
+    }, err => {
+      this.spinner.hide();
+    })
+  }
+
+public getTableReportData(){
+  this.displayTabularData=true;
+}
+
+  changeSelectValue = (e) => {
+    if (e.target.value) {
+      let selectedCode = this.dataList.find((x) => x.LPurposeCode == this.LoanPurposeCodeForm.get('LPurposeCode').value);
+      if (selectedCode) {
+        this.LoanPurposeCodeForm.patchValue({
+          selectedOptionCode: selectedCode.LPurposeCode,
+          LPurposeDescription: selectedCode.LPurposeDescription
+        })
+        this.selectedCode = selectedCode.LPurposeCode;
+        this.submitButtonText="Update";
+      }
+      else{
+        this.LoanPurposeCodeForm.patchValue({
+          selectedOptionCode: 0,
+          LPurposeCode:'',
+          LPurposeDescription: ''
+        });
+        this.submitButtonText="Submit";
+      }
+      console.log(selectedCode);
+    }
+  }
+
+  // LPurposeCode
+
+  selectChangeHandler(event: any) {
+    let ChangeSelectedOption = (event.target.value);
+    if (ChangeSelectedOption) {
+      let selectedCode = this.dataList.find((x) => x.LPurposeCode == ChangeSelectedOption);
+      this.LoanPurposeCodeForm.patchValue({
+        selectedOptionCode: selectedCode.LPurposeCode,
+        LPurposeDescription: selectedCode.LPurposeCode==0?"":selectedCode.LPurposeDescription, 
+        LPurposeCode:selectedCode.LPurposeCode==0?"": selectedCode.LPurposeCode
+      });
+      this.selectedCode = selectedCode.LPurposeCode;
+      this.submitButtonText=selectedCode.LPurposeCode==0?"Submit":"Update";
+      console.log(selectedCode);
+    }
+  }
+
+  saveOrUpdate = () => {
+    this.spinner.show();
+    var formValue=this.LoanPurposeCodeForm.value;
+    if(formValue.LPurposeCode=="")
+      formValue.LPurposeCode=0;
+    this.houseKeepingService.insert('LoanPurpose', formValue).pipe(first()).subscribe((x:any) => {
+      this.dataList=x.DataList;
+      this.initializeForm();
+      this.spinner.hide();
+    }, err => {
+      this.spinner.hide();
+    })
+  }
+
+}
