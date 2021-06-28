@@ -1,0 +1,42 @@
+<app-main-wrapper [module]="module">
+    <form [formGroup]='MemberVerifyCodeForm' class="mx-auto mt-1 mt-5 border col-md-7 main-container">
+        <p class="mt-1 bg-dark title">Member Verify Code Maintenance</p>
+        <div class="form-row">
+            <label for="inputProCode">Member Verify Code:</label>
+            <div class="form-group col-md-4">
+                <input type="text" (focusout)="changeSelectValue($event)" class="form-control" id="MVerifyCode"
+                    formControlName="MVerifyCode" name="MVerifyCode">
+            </div>
+            <div class="form-group col-md-4">
+                <select formControlName="selectedOptionCode" (change)="selectChangeHandler($event)" class="form-control">
+                    <option value="0">-Select-</option>
+                    <option *ngFor="let item of dataList" [value]="item.MVerifyCode">{{item.MVerifyDescription}}
+                    </option>
+                </select>
+            </div>
+        </div>
+        <div class="form-row">
+            <label for="inputDesc">Note Description:</label>
+            <div class="pl-2 form-group col-md-6">
+                <textarea formControlName="MVerifyDescription" class="form-control desc-input" id="inputDesc"></textarea>
+            </div>
+        </div>
+        <div class="buttons">
+            <button type="button" (click)="saveOrUpdate()" class="btn">{{submitButtonText}}</button>
+            <button (click)="getTableReportData()" class="ml-5 btn">View</button>
+        </div>
+    </form>
+    
+    <div *ngIf="dataList.length != 0 && displayTabularData" class="mx-auto mt-1 mt-5 col-md-5 set-height">
+        <table id="Data">
+            <tr>
+                <th>Code</th>
+                <th>Description</th>
+            </tr>
+            <tr *ngFor="let item of dataList">
+                <td class="text-center">{{item.MVerifyCode}}</td>
+                <td>{{item.MVerifyDescription}}</td>
+            </tr>
+        </table>
+    </div>
+    </app-main-wrapper>

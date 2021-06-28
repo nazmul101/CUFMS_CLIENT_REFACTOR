@@ -18,6 +18,7 @@ import { LoanRejectedNoteComponent } from './loan-rejected-note/loan-rejected-no
 import { LoanVerifyNoteComponent } from './loan-verify-note/loan-verify-note.component';
 import { LoanApprovedNoteComponent } from './loan-approved-note/loan-approved-note.component';
 import { MemberRejectNoteComponent } from './member-reject-note/member-reject-note.component';
+import { MemberVerifyNoteComponent } from './member-verify-note/member-verify-note.component';
 
 
 const routes: Routes = [
@@ -34,6 +35,7 @@ const routes: Routes = [
   { path: 'loan-verify-note-maintenance', component: LoanVerifyNoteComponent },
   { path: 'loan-approved-note-maintenance', component: LoanApprovedNoteComponent },
   { path: 'member-rejected-note-maintenance', component: MemberRejectNoteComponent },
+  { path: 'member-verify-note-maintenance', component: MemberVerifyNoteComponent },
   { path: 'section-code-maintenance', component: SectionCodeComponent },
   { path: 'department-code-maintenance', component: DepartmentCodeComponent }
 ];
@@ -44,4 +46,4 @@ const routes: Routes = [
 })
 export class HouseKeepingRoutingModule { }
 
-export const routingComponents = [HouseKeepingComponent,ProfessionalCodeComponent,NationalityCodeComponent,AccountStatusComponent,TransactionTypeComponent,NatureCodeComponent,LoanSecurityCodeComponent,LoanPurposeComponent,SectionCodeComponent,DepartmentCodeComponent,LoanRejectedNoteComponent,LoanVerifyNoteComponent,LoanApprovedNoteComponent,MemberRejectNoteComponent];
+export const routingComponents = [HouseKeepingComponent,ProfessionalCodeComponent,NationalityCodeComponent,AccountStatusComponent,TransactionTypeComponent,NatureCodeComponent,LoanSecurityCodeComponent,LoanPurposeComponent,SectionCodeComponent,DepartmentCodeComponent,LoanRejectedNoteComponent,LoanVerifyNoteComponent,LoanApprovedNoteComponent,MemberRejectNoteComponent,MemberVerifyNoteComponent];
