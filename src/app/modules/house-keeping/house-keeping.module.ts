@@ -19,6 +19,7 @@ import { LoanVerifyNoteComponent } from './loan-verify-note/loan-verify-note.com
 import { LoanApprovedNoteComponent } from './loan-approved-note/loan-approved-note.component';
 import { MemberRejectNoteComponent } from './member-reject-note/member-reject-note.component';
 import { MemberVerifyNoteComponent } from './member-verify-note/member-verify-note.component';
+import { MemberApprovedNoteComponent } from './member-approved-note/member-approved-note.component';
 
 
 
@@ -40,6 +41,7 @@ import { MemberVerifyNoteComponent } from './member-verify-note/member-verify-no
     LoanApprovedNoteComponent,
     MemberRejectNoteComponent,
     MemberVerifyNoteComponent,
+    MemberApprovedNoteComponent,
   ],
   imports: [
     CommonModule,
