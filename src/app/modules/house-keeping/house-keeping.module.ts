@@ -14,6 +14,7 @@ import { LoanPurposeComponent } from './loan-purpose/loan-purpose.component';
 import { TransactionPayTypeComponent } from './transaction-pay-type/transaction-pay-type.component';
 import { SectionCodeComponent } from './section-code/section-code.component';
 import { DepartmentCodeComponent } from './department-code/department-code.component';
+import { LoanRejectedNoteComponent } from './loan-rejected-note/loan-rejected-note.component';
 
 
 
@@ -30,6 +31,7 @@ import { DepartmentCodeComponent } from './department-code/department-code.compo
     TransactionPayTypeComponent,
     SectionCodeComponent,
     DepartmentCodeComponent,
+    LoanRejectedNoteComponent,
   ],
   imports: [
     CommonModule,
