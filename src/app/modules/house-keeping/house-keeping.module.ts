@@ -15,6 +15,7 @@ import { TransactionPayTypeComponent } from './transaction-pay-type/transaction-
 import { SectionCodeComponent } from './section-code/section-code.component';
 import { DepartmentCodeComponent } from './department-code/department-code.component';
 import { LoanRejectedNoteComponent } from './loan-rejected-note/loan-rejected-note.component';
+import { LoanVerifyNoteComponent } from './loan-verify-note/loan-verify-note.component';
 
 
 
@@ -32,6 +33,7 @@ import { LoanRejectedNoteComponent } from './loan-rejected-note/loan-rejected-no
     SectionCodeComponent,
     DepartmentCodeComponent,
     LoanRejectedNoteComponent,
+    LoanVerifyNoteComponent,
   ],
   imports: [
     CommonModule,
