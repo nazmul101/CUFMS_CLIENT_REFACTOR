@@ -12,6 +12,8 @@ import { NatureCodeComponent } from './nature-code/nature-code.component';
 import { LoanSecurityCodeComponent } from './loan-security-code/loan-security-code.component';
 import { LoanPurposeComponent } from './loan-purpose/loan-purpose.component';
 import { TransactionPayTypeComponent } from './transaction-pay-type/transaction-pay-type.component';
+import { SectionCodeComponent } from './section-code/section-code.component';
+import { DepartmentCodeComponent } from './department-code/department-code.component';
 
 
 
@@ -26,6 +28,8 @@ import { TransactionPayTypeComponent } from './transaction-pay-type/transaction-
     LoanSecurityCodeComponent,
     LoanPurposeComponent,
     TransactionPayTypeComponent,
+    SectionCodeComponent,
+    DepartmentCodeComponent,
   ],
   imports: [
     CommonModule,

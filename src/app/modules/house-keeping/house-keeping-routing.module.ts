@@ -12,6 +12,8 @@ import { NatureCodeComponent } from './nature-code/nature-code.component';
 import { LoanSecurityCodeComponent } from './loan-security-code/loan-security-code.component';
 import { LoanPurposeComponent } from './loan-purpose/loan-purpose.component';
 import { TransactionPayTypeComponent } from './transaction-pay-type/transaction-pay-type.component';
+import { SectionCodeComponent } from './section-code/section-code.component';
+import { DepartmentCodeComponent } from './department-code/department-code.component';
 
 
 const routes: Routes = [
@@ -23,7 +25,9 @@ const routes: Routes = [
   { path: 'transaction-pay-type-maintenance', component: TransactionPayTypeComponent },
   { path: 'nature-code-maintenance', component: NatureCodeComponent },
   { path: 'loan-security-code-maintenance', component: LoanSecurityCodeComponent },
-  { path: 'loan-purpose-code-maintenance', component: LoanPurposeComponent }
+  { path: 'loan-purpose-code-maintenance', component: LoanPurposeComponent },
+  { path: 'section-code-maintenance', component: SectionCodeComponent },
+  { path: 'department-code-maintenance', component: DepartmentCodeComponent }
 ];
 
 @NgModule({
@@ -32,4 +36,4 @@ const routes: Routes = [
 })
 export class HouseKeepingRoutingModule { }
 
-export const routingComponents = [HouseKeepingComponent,ProfessionalCodeComponent,NationalityCodeComponent,AccountStatusComponent,TransactionTypeComponent,NatureCodeComponent,LoanSecurityCodeComponent,LoanPurposeComponent];
+export const routingComponents = [HouseKeepingComponent,ProfessionalCodeComponent,NationalityCodeComponent,AccountStatusComponent,TransactionTypeComponent,NatureCodeComponent,LoanSecurityCodeComponent,LoanPurposeComponent,SectionCodeComponent,DepartmentCodeComponent];
