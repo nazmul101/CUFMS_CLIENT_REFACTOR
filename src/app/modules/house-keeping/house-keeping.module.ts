@@ -16,6 +16,7 @@ import { SectionCodeComponent } from './section-code/section-code.component';
 import { DepartmentCodeComponent } from './department-code/department-code.component';
 import { LoanRejectedNoteComponent } from './loan-rejected-note/loan-rejected-note.component';
 import { LoanVerifyNoteComponent } from './loan-verify-note/loan-verify-note.component';
+import { LoanApprovedNoteComponent } from './loan-approved-note/loan-approved-note.component';
 
 
 
@@ -34,6 +35,7 @@ import { LoanVerifyNoteComponent } from './loan-verify-note/loan-verify-note.com
     DepartmentCodeComponent,
     LoanRejectedNoteComponent,
     LoanVerifyNoteComponent,
+    LoanApprovedNoteComponent,
   ],
   imports: [
     CommonModule,
