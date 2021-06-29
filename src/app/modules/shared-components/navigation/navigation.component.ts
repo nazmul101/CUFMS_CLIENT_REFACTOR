@@ -59,7 +59,8 @@ export class NavigationComponent implements OnInit {
     let routeName = moduleName.name
     if (nameString) {
       let routeString = nameString.replace(/\s+/g, '-').toLowerCase();
-      return `/${moduleName.name}/` + routeString;
+      let newrouteString = routeString.toString().replace("user's","user")
+      return `/${moduleName.name}/` + newrouteString;
     } else {
       return "";
     }

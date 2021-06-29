@@ -52,4 +52,14 @@ export class HouseKeepingService {
     return this.httpClient.get(createUrl(`Account/${data}`), this.createHeader());
   }
 
+  public GetUserIdLevels(data){
+    return this.httpClient.get(createUrl(`SystemControl/${data}/GetUserIdLevels`), this.createHeader());
+  }
+  public GetGLCashCodeList(data){
+    return this.httpClient.get(createUrl(`SystemControl/${data}/GetGLCashCodeList`), this.createHeader());
+  }
+  public GetUserList(data){
+    return this.httpClient.get(createUrl(`SystemControl/${data}/GetUserList`), this.createHeader());
+  }
+
 }

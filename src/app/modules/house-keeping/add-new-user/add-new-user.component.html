@@ -1,0 +1,117 @@
+<app-main-wrapper [module]="module">
+    <form [formGroup]='AddNewUserForm' class="mx-auto mt-1 mt-5 border col-md-10 main-container">
+        <p class="mt-1 bg-dark title">Add User Id</p>
+        <div class="form-group row">
+            <label for="select" class="col-sm-5 col-form-label">ID Level:</label>
+            <div class="col-sm-7">
+                <select formControlName="selectedOptionCodeLevel" id="select" class="form-control">
+                    <option *ngFor="let item of dataList">{{item.Description}}
+                    </option>
+                </select>
+            </div>
+        </div>
+        <div class="form-group row">
+            <label for="idno" class="col-sm-5 col-form-label">ID No. :</label>
+            <div class="col-sm-7">
+                <input type="text" class="form-control" id="idno" formControlName="IDNO">
+            </div>
+        </div>
+        <div class="form-group row">
+            <label for="username" class="col-sm-5 col-form-label">User Name :</label>
+            <div class="col-sm-7">
+                <input type="text" class="form-control" id="username" formControlName="UserName">
+            </div>
+        </div>
+        <div class="form-row">
+            <label for="glcashcode" class="col-sm-5 col-form-label">GL Cash Code :</label>
+            <div class="form-group col-sm-4">
+                <input type="text" (focusout)="changeSelectValue($event)" class="form-control" id="glcashcode" formControlName="Id"
+                    name="glcashcodeId">
+            </div>
+            <div class="form-group col-sm-3">
+                <select formControlName="selectedOptionCode"  (change)="selectChangeHandler($event)" id="select" class="form-control">
+                    <option value="0">-Select-</option>
+                    <option *ngFor="let item of glcashcodelist" [value]="item.Id">{{item.Description}}
+                    </option>
+                </select>
+            </div>
+        </div>
+        <div class="form-group row">
+            <label for="blankCheckbox" class="col-sm-5 col-form-label">SOD Permission :</label>
+            <div class="col-sm-7">
+                <input class="form-check-input position-static ml-1 checkbox" type="checkbox" id="blankCheckbox" formControlName="SOD">
+            </div>
+        </div>
+        <div class="form-group row">
+            <label for="blankCheckbox" class="col-sm-5 col-form-label">CS Voucher Print :</label>
+            <div class="col-sm-7">
+                <input class="form-check-input position-static ml-1 checkbox" type="checkbox" id="blankCheckbox" formControlName="CSVoucher">
+            </div>
+        </div>
+        <div class="form-group row">
+            <label for="blankCheckbox" class="col-sm-5 col-form-label">GL Voucher Print :</label>
+            <div class="col-sm-7">
+                <input class="form-check-input position-static ml-1 checkbox" type="checkbox" id="blankCheckbox" formControlName="GLVoucher">
+            </div>
+        </div>
+        <div class="form-group row">
+            <label for="blankCheckbox" class="col-sm-5 col-form-label">Generate Auto Voucher No. :</label>
+            <div class="col-sm-7">
+                <input class="form-check-input position-static ml-1 checkbox" type="checkbox" id="blankCheckbox" formControlName="GenerateAutoVoucher">
+            </div>
+        </div>
+        <div class="form-group row">
+            <label for="blankCheckbox" class="col-sm-5 col-form-label">SMS Permission :</label>
+            <div class="col-sm-7">
+                <input class="form-check-input position-static ml-1 checkbox" type="checkbox" id="blankCheckbox" formControlName="SMS">
+            </div>
+        </div>
+        <p class="transaction-limit">Transaction Limit Accessibility ...........</p>
+        <div class="form-group row">
+            <label for="transactionamount" class="col-sm-5 col-form-label">Limit Cash Credit Transaction Amt. :</label>
+            <div class="col-sm-7">
+                <input type="text" class="form-control" id="transactionamount" formControlName="CashCredit">
+            </div>
+        </div>
+        <div class="form-group row">
+            <label for="transactionamount" class="col-sm-5 col-form-label">Limit Cash Debit Transaction Amt. :</label>
+            <div class="col-sm-7">
+                <input type="text" class="form-control" id="transactionamount" formControlName="CashDebit">
+            </div>
+        </div>
+        <div class="form-group row">
+            <label for="transactionamount" class="col-sm-5 col-form-label">Limit Transfer Credit Transaction Amt. :</label>
+            <div class="col-sm-7">
+                <input type="text" class="form-control" id="transactionamount" formControlName="TransferCredit">
+            </div>
+        </div>
+        <div class="form-group row">
+            <label for="transactionamount" class="col-sm-5 col-form-label">Limit Transfer Debit Transaction Amt. :</label>
+            <div class="col-sm-7">
+                <input type="text" class="form-control" id="transactionamount" formControlName="TransferDebit">
+            </div>
+        </div>
+        <div class="buttons">
+            <button type="button" value="submit" class="btn">Add User Id</button>
+            <button (click)="GetUserList()" class="ml-5 btn">Show Id Info</button>
+        </div>
+    </form>
+    <div *ngIf="userlist.length != 0" class="mx-auto mt-1 mt-5 col-md-5 set-height">
+        <table id="Data">
+            <tr>
+                <th>IdsNo</th>
+                <th>IdsName</th>
+                <th>LevelDesc</th>
+                <th>EmpCode</th>
+                <th>GLCashCode</th>
+            </tr>
+            <tr *ngFor="let item of userlist">
+                <td>{{item.IdsNo}}</td>
+                <td>{{item.IdsName}}</td>
+                <td>{{item.LevelDesc}}</td>
+                <td>{{item.EmpCode}}</td>
+                <td>{{item.GLCashCode}}</td>
+            </tr>
+        </table>
+    </div>
+</app-main-wrapper>
