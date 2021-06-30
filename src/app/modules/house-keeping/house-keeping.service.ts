@@ -62,4 +62,8 @@ export class HouseKeepingService {
     return this.httpClient.get(createUrl(`SystemControl/${data}/GetUserList`), this.createHeader());
   }
 
+  public InsertUserInfo(data,body){
+    return this.httpClient.post(createUrl(`SystemControl/${data}/Insert`),body, this.createHeader());
+  }
+
 }

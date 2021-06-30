@@ -77,6 +77,18 @@ export class AddNewUserComponent implements OnInit {
     })
   }
 
+  InsertUserInfo = () => {
+    this.spinner.show();
+    var formValue=this.AddNewUserForm.value;
+    console.log(formValue);
+    this.houseKeepingService.InsertUserInfo('UserMaintenance', formValue).pipe(first()).subscribe((x:any) => {
+      this.initializeForm();
+      this.spinner.hide();
+    }, err => {
+      this.spinner.hide();
+    })
+  }
+
   changeSelectValue = (e) => {
     if (e.target.value) {
       let selectedCode = this.glcashcodelist.find((x) => x.Id == this.AddNewUserForm.get('Id').value);
@@ -109,5 +121,15 @@ export class AddNewUserComponent implements OnInit {
       console.log(selectedCode);
     }
   }
+  
+  keyPress(event: any) {
+    const pattern = /[0-9\+\-\, ]/;
+
+    let inputChar = String.fromCharCode(event.charCode);
+    if (event.keyCode != 8 && !pattern.test(inputChar)) {
+      event.preventDefault();
+    }
+  }
+
 
 }
