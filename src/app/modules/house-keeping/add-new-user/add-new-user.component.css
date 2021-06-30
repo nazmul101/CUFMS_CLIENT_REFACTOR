@@ -35,10 +35,7 @@
     width: 100%;
   }
   
-  .set-height{
-    height: 310px;
-    overflow-x: auto;
-  }
+  
   
   #Data td, #Data th {
     border: 1px solid #ddd;

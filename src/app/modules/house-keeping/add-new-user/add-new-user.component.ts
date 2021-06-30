@@ -27,18 +27,18 @@ export class AddNewUserComponent implements OnInit {
 
   private initializeForm(){
     this.AddNewUserForm = new FormGroup({
-      IDNO: new FormControl("", [Validators.required]),
-      selectedOptionCodeLevel: new FormControl("0",[Validators.required]),
+      IdsNo: new FormControl("", [Validators.required]),
+      IdsLevel: new FormControl("10",[Validators.required]),
       selectedOptionCode: new FormControl("0"),
-      UserName: new FormControl(""),
-      Id: new FormControl("",[Validators.required]),
-      SOD: new FormControl(""),
-      CSVoucher: new FormControl(""),
-      GLVoucher: new FormControl(""),
-      GenerateAutoVoucher: new FormControl(""),
-      SMS: new FormControl(""),
-      CashCredit: new FormControl("",[Validators.required]),
-      CashDebit: new FormControl("",[Validators.required]),
+      IdsName: new FormControl(""),
+      GLCashCode: new FormControl("",[Validators.required]),
+      SODflag: new FormControl(""),
+      CSVPrintflag: new FormControl(""),
+      GLVPrintflag: new FormControl(""),
+      AutoVchflag: new FormControl(""),
+      SMSflag: new FormControl(""),
+      LIdsCashCredit: new FormControl("",[Validators.required]),
+      LIdsCashDebit: new FormControl("",[Validators.required]),
       TransferCredit: new FormControl("",[Validators.required]),
       TransferDebit: new FormControl("",[Validators.required])
     });
@@ -91,7 +91,7 @@ export class AddNewUserComponent implements OnInit {
 
   changeSelectValue = (e) => {
     if (e.target.value) {
-      let selectedCode = this.glcashcodelist.find((x) => x.Id == this.AddNewUserForm.get('Id').value);
+      let selectedCode = this.glcashcodelist.find((x) => x.Id == this.AddNewUserForm.get('GLCashCode').value);
       if (selectedCode) {
         this.AddNewUserForm.patchValue({
           selectedOptionCode: selectedCode.Id,
@@ -101,7 +101,7 @@ export class AddNewUserComponent implements OnInit {
       else{
         this.AddNewUserForm.patchValue({
           selectedOptionCode: 0,
-          Id:'', 
+          GLCashCode:'', 
         });
        
       }
@@ -115,7 +115,7 @@ export class AddNewUserComponent implements OnInit {
       let selectedCode = this.glcashcodelist.find((x) => x.Id == ChangeSelectedOption);
       this.AddNewUserForm.patchValue({
         selectedOptionCode: selectedCode.Id,
-        Id:selectedCode.Id==0?"": selectedCode.Id
+        GLCashCode:selectedCode.Id==0?"": selectedCode.Id
       });
       this.selectedCode = selectedCode.Id;
       console.log(selectedCode);
