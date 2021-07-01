@@ -83,6 +83,7 @@ export class AddNewUserComponent implements OnInit {
     console.log(formValue);
     this.houseKeepingService.InsertUserInfo('UserMaintenance', formValue).pipe(first()).subscribe((x:any) => {
       this.initializeForm();
+      this.GetUserList();
       this.spinner.hide();
     }, err => {
       this.spinner.hide();

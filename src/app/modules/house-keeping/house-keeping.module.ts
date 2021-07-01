@@ -21,6 +21,7 @@ import { MemberRejectNoteComponent } from './member-reject-note/member-reject-no
 import { MemberVerifyNoteComponent } from './member-verify-note/member-verify-note.component';
 import { MemberApprovedNoteComponent } from './member-approved-note/member-approved-note.component';
 import { AddNewUserComponent } from './add-new-user/add-new-user.component';
+import { EditUserIdComponent } from './edit-user-id/edit-user-id.component';
 
 
 
@@ -44,6 +45,7 @@ import { AddNewUserComponent } from './add-new-user/add-new-user.component';
     MemberVerifyNoteComponent,
     MemberApprovedNoteComponent,
     AddNewUserComponent,
+    EditUserIdComponent,
   ],
   imports: [
     CommonModule,

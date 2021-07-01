@@ -1,0 +1,47 @@
+import { Component, OnInit } from '@angular/core';
+import { FormControl, FormGroup, Validators } from '@angular/forms';
+
+@Component({
+  selector: 'app-edit-user-id',
+  templateUrl: './edit-user-id.component.html',
+  styleUrls: ['./edit-user-id.component.css']
+})
+export class EditUserIdComponent implements OnInit {
+  EditUserForm: FormGroup;
+
+  module: string = "3"
+  constructor() { }
+
+  ngOnInit(): void {
+    this.initializeForm();
+    
+  }
+
+  private initializeForm() {
+    this.EditUserForm = new FormGroup({
+      IdsNo: new FormControl("", [Validators.required]),
+      IdsLevel: new FormControl("10", [Validators.required]),
+      selectedOptionCode: new FormControl("0"),
+      IdsName: new FormControl(""),
+      GLCashCode: new FormControl("", [Validators.required]),
+      SODflag: new FormControl(""),
+      CSVPrintflag: new FormControl(""),
+      GLVPrintflag: new FormControl(""),
+      AutoVchflag: new FormControl(""),
+      SMSflag: new FormControl(""),
+      LIdsCashCredit: new FormControl("", [Validators.required]),
+      LIdsCashDebit: new FormControl("", [Validators.required]),
+      TransferCredit: new FormControl("", [Validators.required]),
+      TransferDebit: new FormControl("", [Validators.required])
+    });
+  }
+
+  keyPress(event: any) {
+    const pattern = /[0-9\+\-\, ]/;
+
+    let inputChar = String.fromCharCode(event.charCode);
+    if (event.keyCode != 8 && !pattern.test(inputChar)) {
+      event.preventDefault();
+    }
+  }
+}
