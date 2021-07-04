@@ -1,5 +1,5 @@
 <app-main-wrapper [module]="module">
-    <form [formGroup]='AddNewUserForm' class="mx-auto mt-1 mt-5 border col-md-10 main-container">
+    <form [formGroup]='AddNewUserForm' novalidate class="mx-auto mt-1 mt-5 border col-md-10 main-container">
         <p class="mt-1 bg-dark title">Add User Id</p>
         <div class="form-group row">
             <label for="select" class="col-sm-5 col-form-label">ID Level:</label>
@@ -11,9 +11,10 @@
             </div>
         </div>
         <div class="form-group row">
-            <label for="idno" class="col-sm-5 col-form-label" >ID No. :</label>
+            <label for="idno" class="col-sm-5 col-form-label" ><span class="text-danger">*</span>ID No. :</label>
             <div class="col-sm-7">
                 <input type="text" class="form-control" (keypress)="keyPress($event)" id="idno" formControlName="IdsNo">
+                <div *ngIf="AddNewUserForm.controls['IdsNo'].invalid && AddNewUserForm.controls['IdsNo'].touched" class="text-danger">Required*</div>
             </div>
         </div>
         <div class="form-group row">
@@ -23,10 +24,12 @@
             </div>
         </div>
         <div class="form-row ml-1">
-            <label for="glcashcode" class="col-sm-5 col-form-label">GL Cash Code :</label>
+            <label for="glcashcode" class="col-sm-5 col-form-label"><span class="text-danger">*</span>GL Cash Code :</label>
             <div class="form-group col-sm-4">
                 <input type="text" (focusout)="changeSelectValue($event)" class="form-control" id="glcashcode" formControlName="GLCashCode"
                     name="glcashcodeId">
+                    <div *ngIf="AddNewUserForm.controls['GLCashCode'].invalid && AddNewUserForm.controls['GLCashCode'].touched" class="text-danger">Required*</div>
+
             </div>
             <div class="form-group col-sm-3">
                 <select formControlName="selectedOptionCode"  (change)="selectChangeHandler($event)" id="select" class="form-control">
@@ -68,31 +71,35 @@
         </div>
         <p class="transaction-limit">Transaction Limit Accessibility ...........</p>
         <div class="form-group row">
-            <label for="transactionamount" class="col-sm-5 col-form-label">Limit Cash Credit Transaction Amt. :</label>
+            <label for="transactionamount" class="col-sm-5 col-form-label"><span class="text-danger">*</span>Limit Cash Credit Transaction Amt. :</label>
             <div class="col-sm-7">
                 <input type="text" class="form-control" (keypress)="keyPress($event)"  id="transactionamount" formControlName="LIdsCashCredit">
+                <div *ngIf="AddNewUserForm.controls['LIdsCashCredit'].invalid && AddNewUserForm.controls['LIdsCashCredit'].touched" class="text-danger">Required*</div>
             </div>
         </div>
         <div class="form-group row">
-            <label for="transactionamount" class="col-sm-5 col-form-label">Limit Cash Debit Transaction Amt. :</label>
+            <label for="transactionamount" class="col-sm-5 col-form-label"><span class="text-danger">*</span>Limit Cash Debit Transaction Amt. :</label>
             <div class="col-sm-7">
                 <input type="text" class="form-control" (keypress)="keyPress($event)"  id="transactionamount" formControlName="LIdsCashDebit">
+                <div *ngIf="AddNewUserForm.controls['LIdsCashDebit'].invalid && AddNewUserForm.controls['LIdsCashDebit'].touched" class="text-danger">Required*</div>
             </div>
         </div>
         <div class="form-group row">
-            <label for="transactionamount" class="col-sm-5 col-form-label">Limit Transfer Credit Transaction Amt. :</label>
+            <label for="transactionamount" class="col-sm-5 col-form-label"><span class="text-danger">*</span>Limit Transfer Credit Transaction Amt. :</label>
             <div class="col-sm-7">
                 <input type="text" class="form-control"  (keypress)="keyPress($event)" id="transactionamount" formControlName="LIdsTrfCredit">
+                <div *ngIf="AddNewUserForm.controls['LIdsTrfCredit'].invalid && AddNewUserForm.controls['LIdsTrfCredit'].touched" class="text-danger">Required*</div>
             </div>
         </div>
         <div class="form-group row">
-            <label for="transactionamount" class="col-sm-5 col-form-label">Limit Transfer Debit Transaction Amt. :</label>
+            <label for="transactionamount" class="col-sm-5 col-form-label"><span class="text-danger">*</span>Limit Transfer Debit Transaction Amt. :</label>
             <div class="col-sm-7">
                 <input type="text" class="form-control" (keypress)="keyPress($event)"  id="transactionamount" formControlName="LIdsTrfDebit">
+                <div *ngIf="AddNewUserForm.controls['LIdsTrfDebit'].invalid && AddNewUserForm.controls['LIdsTrfDebit'].touched" class="text-danger">Required*</div>
             </div>
         </div>
         <div class="buttons">
-            <button type="button" (click)="InsertUserInfo()" class="btn">Add User Id</button>
+            <button type="button" (click)="InsertUserInfo()"  [disabled]="!AddNewUserForm.valid" class="btn">Add User Id</button>
             <button (click)="GetUserList()" class="ml-5 btn">Show Id Info</button>
         </div>
     </form>

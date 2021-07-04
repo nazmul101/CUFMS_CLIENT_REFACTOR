@@ -24,6 +24,7 @@ export class AddNewUserComponent implements OnInit {
     this.GetGLCashCodeList();
   this.initializeForm();
   }
+  
 
   private initializeForm(){
     this.AddNewUserForm = new FormGroup({
@@ -39,8 +40,8 @@ export class AddNewUserComponent implements OnInit {
       SMSflag: new FormControl(""),
       LIdsCashCredit: new FormControl("",[Validators.required]),
       LIdsCashDebit: new FormControl("",[Validators.required]),
-      TransferCredit: new FormControl("",[Validators.required]),
-      TransferDebit: new FormControl("",[Validators.required])
+      LIdsTrfCredit: new FormControl("",[Validators.required]),
+      LIdsTrfDebit: new FormControl("",[Validators.required])
     });
   }
 
