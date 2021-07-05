@@ -2,7 +2,8 @@ import { Component, OnInit, Input } from '@angular/core';
 import { HouseKeepingModuleMenu, AccountingModuleMenu } from '../Data/MenuList'
 import { first } from 'rxjs/operators';
 
-import { HouseKeepingService } from '../../house-keeping/house-keeping.service'
+import { HouseKeepingService } from '../../house-keeping/house-keeping.service';
+import { UserMenu } from '../../Models/commonModels';
 
 @Component({
   selector: 'app-navigation',
@@ -27,7 +28,7 @@ export class NavigationComponent implements OnInit {
       name: "housekeeping"
     }
   ]
-  menuList: any = []
+  menuList: UserMenu[] = []
 
   constructor(private houseKeepingService: HouseKeepingService) { }
 
@@ -37,7 +38,7 @@ export class NavigationComponent implements OnInit {
   }
 
   setMenuList = () => {
-    this.houseKeepingService.getMenuList(+this.module).pipe(first()).subscribe((menu: any) => {
+    this.houseKeepingService.getMenuList(+this.module).pipe(first()).subscribe((menu: UserMenu[]) => {
       this.menuList = menu;
     }, err => {
       console.log(err);

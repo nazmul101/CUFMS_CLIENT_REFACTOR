@@ -4,6 +4,7 @@ import { Observable, throwError } from 'rxjs';
 import { retry, catchError } from 'rxjs/operators';
 
 import { createUrl } from '../../utility/common'
+import { UserMenu, userInfo } from '../Models/commonModels'
 @Injectable({
   providedIn: 'root'
 })
@@ -15,55 +16,44 @@ export class HouseKeepingService {
   };
   constructor(private httpClient: HttpClient) { }
 
-  public createHeader() {
-    const token = localStorage.getItem('token');
-    return {
-      headers: {
-        "Content-Type": "application/json",
-        "Authorization": `Bearer ${token}`
-      }
-    }
-    console.log(token, this.headers);
-  }
-
   public getReportToken(data) {
-    return this.httpClient.get(createUrl(`ReportToken/GetReportDetails?name=${data}`), this.createHeader());
+    return this.httpClient.get(createUrl(`ReportToken/GetReportDetails?name=${data}`));
   }
 
 
 // Get data from API
   public getDataList(data) {
-    return this.httpClient.get(createUrl(`HouseKeeping/${data}/getall`), this.createHeader());
+    return this.httpClient.get(createUrl(`HouseKeeping/${data}/getall`));
   }
 
   public insert(data,body) {
-    return this.httpClient.post(createUrl(`HouseKeeping/${data}/Insert`),body, this.createHeader());
+    return this.httpClient.post(createUrl(`HouseKeeping/${data}/Insert`),body);
   }
 
   public update(data,body) {
-    return this.httpClient.post(createUrl(`/HouseKeeping/${data}/Update`),body, this.createHeader());
+    return this.httpClient.post(createUrl(`/HouseKeeping/${data}/Update`),body);
   }
 
   public getMenuList(moduleId) {
-    return this.httpClient.get(createUrl(`SystemControl/Menu/GetUserMenuList?module=${moduleId}`), this.createHeader());
+    return this.httpClient.get<UserMenu[]>(createUrl(`SystemControl/Menu/GetUserMenuList?module=${moduleId}`));
   }
 
   public getUserInfo(data){
-    return this.httpClient.get(createUrl(`Account/${data}`), this.createHeader());
+    return this.httpClient.get(createUrl(`Account/${data}`));
   }
 
   public GetUserIdLevels(data){
-    return this.httpClient.get(createUrl(`SystemControl/${data}/GetUserIdLevels`), this.createHeader());
+    return this.httpClient.get(createUrl(`SystemControl/${data}/GetUserIdLevels`));
   }
   public GetGLCashCodeList(data){
-    return this.httpClient.get(createUrl(`SystemControl/${data}/GetGLCashCodeList`), this.createHeader());
+    return this.httpClient.get(createUrl(`SystemControl/${data}/GetGLCashCodeList`));
   }
   public GetUserList(data){
-    return this.httpClient.get(createUrl(`SystemControl/${data}/GetUserList`), this.createHeader());
+    return this.httpClient.get(createUrl(`SystemControl/${data}/GetUserList`));
   }
 
   public InsertUserInfo(data,body){
-    return this.httpClient.post(createUrl(`SystemControl/${data}/Insert`),body, this.createHeader());
+    return this.httpClient.post(createUrl(`SystemControl/${data}/Insert`),body);
   }
 
 }
