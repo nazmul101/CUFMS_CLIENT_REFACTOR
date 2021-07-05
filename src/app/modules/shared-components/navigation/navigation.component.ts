@@ -3,7 +3,7 @@ import { HouseKeepingModuleMenu, AccountingModuleMenu } from '../Data/MenuList'
 import { first } from 'rxjs/operators';
 
 import { HouseKeepingService } from '../../house-keeping/house-keeping.service';
-import { UserMenu } from '../../Models/commonModels';
+import { UserMenu, UserInfo } from '../../Models/commonModels';
 
 @Component({
   selector: 'app-navigation',
@@ -12,7 +12,7 @@ import { UserMenu } from '../../Models/commonModels';
 })
 export class NavigationComponent implements OnInit {
 
-  dataList:any;
+  dataList:UserInfo;
   @Input() module = '';
   moduleList: any = [
     {
@@ -57,7 +57,6 @@ export class NavigationComponent implements OnInit {
   }
   createRouteName = (nameString) => {
     let moduleName = this.moduleList.find((x) => x.id == this.module);
-    let routeName = moduleName.name
     if (nameString) {
       let routeString = nameString.replace(/\s+/g, '-').toLowerCase();
       let newrouteString = routeString.toString().replace("user's","user")
@@ -67,8 +66,9 @@ export class NavigationComponent implements OnInit {
     }
   }
   getUserInfo = () => {
-    this.houseKeepingService.getUserInfo('GetUserDetails').pipe(first()).subscribe((x: any) => {
+    this.houseKeepingService.getUserInfo('GetUserDetails').pipe(first()).subscribe((x: UserInfo) => {
       this.dataList = x;
+
       console.log(this.dataList);
     }, err => {
       console.log(err)

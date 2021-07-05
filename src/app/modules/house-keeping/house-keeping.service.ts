@@ -4,7 +4,7 @@ import { Observable, throwError } from 'rxjs';
 import { retry, catchError } from 'rxjs/operators';
 
 import { createUrl } from '../../utility/common'
-import { UserMenu, userInfo } from '../Models/commonModels'
+import { UserMenu, UserInfo } from '../Models/commonModels'
 @Injectable({
   providedIn: 'root'
 })

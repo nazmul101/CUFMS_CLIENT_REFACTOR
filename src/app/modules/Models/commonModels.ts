@@ -8,7 +8,7 @@ export interface UserMenu {
 }
 
 
-export interface userInfo{
+export interface UserInfo{
     IdsNo: Number,
     IdsPass: String,
     IdsLevel: Number,
