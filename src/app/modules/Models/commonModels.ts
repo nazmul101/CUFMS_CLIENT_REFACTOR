@@ -37,3 +37,4 @@ export interface UserInfo{
     LIdsTrfCredit: any,
     LIdsTrfDebit: any
 }
+
