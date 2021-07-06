@@ -15,8 +15,7 @@ import * as UserSelectors from '../../selector/user.selectors';
 })
 export class NavigationComponent implements OnInit {
   UserData: UserInfo;
-
-  constructor(private houseKeepingService: HouseKeepingService, private store: Store) {}
+  constructor(private store: Store) {}
 
   ngOnInit(): void {
     this.store.dispatch(new UserActions.LoadUsers());
