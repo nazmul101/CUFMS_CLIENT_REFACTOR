@@ -3,7 +3,7 @@ import { Injectable } from '@angular/core';
 import { createUrl } from '../utility/common';
 
 
-import {UserModule}  from "../Models/CommonModel"
+import {UserModule}  from "../Models/Common.model"
 
 
 @Injectable({

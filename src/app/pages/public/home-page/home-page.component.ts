@@ -3,7 +3,7 @@ import { NgxSpinnerService } from 'ngx-spinner';
 import { first } from 'rxjs/operators';
 import { HomePageService } from 'src/app/services/home-page.service';
 
-import {UserModule} from "../../../Models/CommonModel"
+import {UserModule} from "../../../Models/Common.model"
 
 @Component({
   selector: 'app-home-page',
