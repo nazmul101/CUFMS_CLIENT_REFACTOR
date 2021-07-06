@@ -4,12 +4,12 @@ Run `ng generate module modules/accounting --route modules/accounting --module a
 
 
 
-1. store 
+1. ngrx 
 ng g store State --root --module app.module.ts
 
 
-2. action
+for create new Store 
 ng g action actions/User 
-ng g reducer User --reducers reducers/index.ts
-ng g selector User
-ng g effect User root -m app.module.ts
+ng g reducer reducers/User --reducers reducers/index.ts
+ng g selector selector/User
+ng g effect effects/User --root -m app.module.ts
