@@ -15,17 +15,17 @@ export class HomePageComponent implements OnInit {
 
   constructor(private homePageService: HomePageService, private spinner: NgxSpinnerService) { }
   ngOnInit(): void {
-    // this.getDataList();
+    this.getDataList();
   }
 
-  // getDataList = () => {
-  //   this.spinner.show();
-  //   this.homePageService.getDataList().pipe(first()).subscribe((x: UserModule[]) => {
-  //     this.spinner.hide();
-  //     this.dataList = x;
-  //   }, err => {
-  //     this.spinner.hide();
-  //   })
-  // }
+  getDataList = () => {
+    this.spinner.show();
+    this.homePageService.getDataList().pipe(first()).subscribe((x: UserModule[]) => {
+      this.spinner.hide();
+      this.dataList = x;
+    }, err => {
+      this.spinner.hide();
+    })
+  }
 
 }
