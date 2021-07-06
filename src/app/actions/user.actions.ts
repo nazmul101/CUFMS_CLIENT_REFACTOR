@@ -1,5 +1,5 @@
 import { Action } from '@ngrx/store';
-import {UserInfo} from "../Models/Common.model"
+import { UserInfo } from '../Models/Common.model';
 
 export enum UserActionTypes {
   LoadUsers = '[User] Load Users',
@@ -13,13 +13,12 @@ export class LoadUsers implements Action {
 
 export class LoadUsersSuccess implements Action {
   readonly type = UserActionTypes.LoadUsersSuccess;
-  constructor(public payload: { data: UserInfo }) { }
+  constructor(public payload: { data: UserInfo }) {}
 }
 
 export class LoadUsersFailure implements Action {
   readonly type = UserActionTypes.LoadUsersFailure;
-  constructor(public payload: { error: any }) { }
+  constructor(public payload: { error: any }) {}
 }
 
 export type UserActions = LoadUsers | LoadUsersSuccess | LoadUsersFailure;
-
