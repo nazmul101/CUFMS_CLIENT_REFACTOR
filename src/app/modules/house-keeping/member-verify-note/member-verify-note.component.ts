@@ -1,0 +1,109 @@
+import { Component, OnInit } from '@angular/core';
+import { FormControl, FormGroup, Validators } from '@angular/forms';
+import { NgxSpinnerService } from 'ngx-spinner';
+import { first } from 'rxjs/operators';
+import { HouseKeepingService } from '../house-keeping.service';
+
+@Component({
+  selector: 'app-member-verify-note',
+  templateUrl: './member-verify-note.component.html',
+  styleUrls: ['./member-verify-note.component.css']
+})
+export class MemberVerifyNoteComponent implements OnInit {
+
+  dataList = [];
+  submitButtonText: string = "Submit";
+  submitButtonState: boolean = false;
+  displayTabularData: boolean =false;
+  selectedCode: any = null;
+  MemberVerifyCodeForm: FormGroup;
+
+  module:string = "3"
+  constructor(private houseKeepingService: HouseKeepingService, private spinner: NgxSpinnerService) { }
+
+  ngOnInit(): void {
+    this.submitButtonState = true;
+    this.getDataList();
+   this.initializeForm();
+  }
+
+  private initializeForm(){
+    this.submitButtonText="Submit";
+    this.MemberVerifyCodeForm = new FormGroup({
+      MVerifyCode: new FormControl("", [Validators.required]),
+      selectedOptionCode: new FormControl("0"),
+      MVerifyDescription: new FormControl("")
+    });
+  }
+
+  // Professional Code Data
+  getDataList = () => {
+    this.spinner.show();
+    this.houseKeepingService.getDataList('MemberVerifyCode').pipe(first()).subscribe((x: any) => {
+      this.spinner.hide();
+      this.dataList = x;
+      console.log(this.getDataList);
+    }, err => {
+      this.spinner.hide();
+    })
+  }
+
+public getTableReportData(){
+  this.displayTabularData=true;
+}
+
+  changeSelectValue = (e) => {
+    if (e.target.value) {
+      let selectedCode = this.dataList.find((x) => x.MVerifyCode == this.MemberVerifyCodeForm.get('MVerifyCode').value);
+      if (selectedCode) {
+        this.MemberVerifyCodeForm.patchValue({
+          selectedOptionCode: selectedCode.MVerifyCode,
+          MVerifyDescription: selectedCode.MVerifyDescription
+        })
+        this.selectedCode = selectedCode.MVerifyCode;
+        this.submitButtonText="Update";
+      }
+      else{
+        this.MemberVerifyCodeForm.patchValue({
+          selectedOptionCode: 0,
+          MVerifyCode:'',
+          MVerifyDescription: ''
+        });
+        this.submitButtonText="Submit";
+      }
+      console.log(selectedCode);
+    }
+  }
+
+  // MVerifyCode
+
+  selectChangeHandler(event: any) {
+    let ChangeSelectedOption = (event.target.value);
+    if (ChangeSelectedOption) {
+      let selectedCode = this.dataList.find((x) => x.MVerifyCode == ChangeSelectedOption);
+      this.MemberVerifyCodeForm.patchValue({
+        selectedOptionCode: selectedCode.MVerifyCode,
+        MVerifyDescription: selectedCode.MVerifyCode==0?"":selectedCode.MVerifyDescription, 
+        MVerifyCode:selectedCode.MVerifyCode==0?"": selectedCode.MVerifyCode
+      });
+      this.selectedCode = selectedCode.MVerifyCode;
+      this.submitButtonText=selectedCode.MVerifyCode==0?"Submit":"Update";
+      console.log(selectedCode);
+    }
+  }
+
+  saveOrUpdate = () => {
+    this.spinner.show();
+    var formValue=this.MemberVerifyCodeForm.value;
+    if(formValue.MVerifyCode=="")
+      formValue.MVerifyCode=0;
+    this.houseKeepingService.insert('MemberVerifyCode', formValue).pipe(first()).subscribe((x:any) => {
+      this.dataList=x.DataList;
+      this.initializeForm();
+      this.spinner.hide();
+    }, err => {
+      this.spinner.hide();
+    })
+  }
+
+}

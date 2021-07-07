@@ -1,32 +1,40 @@
-import { HttpClient } from '@angular/common/http';
+import { HttpClient, HttpErrorResponse  } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { createUrl } from '../utility/common';
+
+
+import {UserModule, UserInfo}  from "../Models/Common.model"
+import { Observable, throwError } from 'rxjs';
+import { catchError, tap, map } from 'rxjs/operators';
+
 
 @Injectable({
   providedIn: 'root'
 })
 export class HomePageService {
-  private headers: any = {
-    headers: {
-      "Content-Type": "application/json"
-    }
-  };
 
   constructor(private httpClient: HttpClient) { }
 
-  public createHeader() {
-    const token = localStorage.getItem('token');
-    return {
-      headers: {
-        "Content-Type": "application/json",
-        "Authorization": `Bearer ${token}`
-      }
-    }
-    console.log(token, this.headers);
-  }
 
   // Get data from API
   public getDataList() {
-    return this.httpClient.get(createUrl(`SystemControl/Module/GetUserModules`), this.createHeader());
+    return this.httpClient.get<UserModule[]>(createUrl(`SystemControl/Module/GetUserModules`));
+  }
+  public getUserInformation(): Observable<UserInfo> {
+    return this.httpClient.get<UserInfo>(createUrl(`Account/GetUserDetails`)).pipe(
+        catchError(this.handleError)
+      );;
+  }
+
+
+  private handleError(err: HttpErrorResponse) {
+    let errorMessage = '';
+    if (err.error instanceof ErrorEvent) {
+      errorMessage = `An error occurred: ${err.error.message}`;
+    } else {
+      errorMessage = `Server returned code: ${err.status}, error message is: ${err.message}`;
+    }
+    console.error(errorMessage);
+    return throwError(errorMessage);
   }
 }

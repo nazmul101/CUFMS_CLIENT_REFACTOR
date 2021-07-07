@@ -5,22 +5,24 @@ import { HomePageComponent } from '../pages/public/home-page/home-page.component
 import { SignInPageComponent } from '../pages/public/sign-in-page/sign-in-page.component';
 import { ForgotPasswordPageComponent } from '../pages/public/forgot-password-page/forgot-password-page.component';
 
-
-
 export const PUBLIC_ROUTES: Routes = [
   {
     path: Path.Home,
-    component : HomePageComponent,
-    canActivate: [AuthGuard]
+    component: HomePageComponent,
+    canActivate: [AuthGuard],
   },
   {
     path: Path.SignIn,
-    component : SignInPageComponent
+    component: SignInPageComponent,
   },
   {
     path: Path.ForgotPassword,
-    component : ForgotPasswordPageComponent
+    component: ForgotPasswordPageComponent,
   },
- ]
+];
 
- export const PUBLIC_ROUTING_COMPONENTS = [HomePageComponent, SignInPageComponent, ForgotPasswordPageComponent];
+export const PUBLIC_ROUTING_COMPONENTS = [
+  HomePageComponent,
+  SignInPageComponent,
+  ForgotPasswordPageComponent,
+];

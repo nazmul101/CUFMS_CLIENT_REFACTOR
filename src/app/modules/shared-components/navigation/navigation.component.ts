@@ -2,7 +2,8 @@ import { Component, OnInit, Input } from '@angular/core';
 import { HouseKeepingModuleMenu, AccountingModuleMenu } from '../Data/MenuList'
 import { first } from 'rxjs/operators';
 
-import { HouseKeepingService } from '../../house-keeping/house-keeping.service'
+import { HouseKeepingService } from '../../house-keeping/house-keeping.service';
+import { UserMenu, UserInfo } from '../../Models/commonModels';
 
 @Component({
   selector: 'app-navigation',
@@ -11,7 +12,7 @@ import { HouseKeepingService } from '../../house-keeping/house-keeping.service'
 })
 export class NavigationComponent implements OnInit {
 
-  dataList:any;
+  dataList:UserInfo;
   @Input() module = '';
   moduleList: any = [
     {
@@ -27,7 +28,7 @@ export class NavigationComponent implements OnInit {
       name: "housekeeping"
     }
   ]
-  menuList: any = []
+  menuList: UserMenu[] = []
 
   constructor(private houseKeepingService: HouseKeepingService) { }
 
@@ -37,7 +38,7 @@ export class NavigationComponent implements OnInit {
   }
 
   setMenuList = () => {
-    this.houseKeepingService.getMenuList(+this.module).pipe(first()).subscribe((menu: any) => {
+    this.houseKeepingService.getMenuList(+this.module).pipe(first()).subscribe((menu: UserMenu[]) => {
       this.menuList = menu;
     }, err => {
       console.log(err);
@@ -56,17 +57,18 @@ export class NavigationComponent implements OnInit {
   }
   createRouteName = (nameString) => {
     let moduleName = this.moduleList.find((x) => x.id == this.module);
-    let routeName = moduleName.name
     if (nameString) {
       let routeString = nameString.replace(/\s+/g, '-').toLowerCase();
-      return `/${moduleName.name}/` + routeString;
+      let newrouteString = routeString.toString().replace("user's","user")
+      return `/${moduleName.name}/` + newrouteString;
     } else {
       return "";
     }
   }
   getUserInfo = () => {
-    this.houseKeepingService.getUserInfo('GetUserDetails').pipe(first()).subscribe((x: any) => {
+    this.houseKeepingService.getUserInfo('GetUserDetails').pipe(first()).subscribe((x: UserInfo) => {
       this.dataList = x;
+
       console.log(this.dataList);
     }, err => {
       console.log(err)

@@ -1,0 +1,124 @@
+<app-main-wrapper [module]="module">
+    <form [formGroup]='AddNewUserForm' novalidate class="mx-auto mt-1 mt-5 border col-md-10 main-container">
+        <p class="mt-1 bg-dark title">Add User Id</p>
+        <div class="form-group row">
+            <label for="select" class="col-sm-5 col-form-label">ID Level:</label>
+            <div class="col-sm-7">
+                <select formControlName="IdsLevel" id="select" class="form-control">
+                    <option *ngFor="let item of dataList" [value]="item.Id">{{item.Description}}
+                    </option>
+                </select>
+            </div>
+        </div>
+        <div class="form-group row">
+            <label for="idno" class="col-sm-5 col-form-label" ><span class="text-danger">*</span>ID No. :</label>
+            <div class="col-sm-7">
+                <input type="text" class="form-control" (keypress)="keyPress($event)" id="idno" formControlName="IdsNo">
+                <div *ngIf="AddNewUserForm.controls['IdsNo'].invalid && AddNewUserForm.controls['IdsNo'].touched" class="text-danger">Required*</div>
+            </div>
+        </div>
+        <div class="form-group row">
+            <label for="username" class="col-sm-5 col-form-label">User Name :</label>
+            <div class="col-sm-7">
+                <input type="text" class="form-control" id="username" formControlName="IdsName">
+            </div>
+        </div>
+        <div class="form-row ml-1">
+            <label for="glcashcode" class="col-sm-5 col-form-label"><span class="text-danger">*</span>GL Cash Code :</label>
+            <div class="form-group col-sm-4">
+                <input type="text" (focusout)="changeSelectValue($event)" class="form-control" id="glcashcode" formControlName="GLCashCode"
+                    name="glcashcodeId">
+                    <div *ngIf="AddNewUserForm.controls['GLCashCode'].invalid && AddNewUserForm.controls['GLCashCode'].touched" class="text-danger">Required*</div>
+
+            </div>
+            <div class="form-group col-sm-3">
+                <select formControlName="selectedOptionCode"  (change)="selectChangeHandler($event)" id="select" class="form-control">
+                    <option value="0">-Select-</option>
+                    <option *ngFor="let item of glcashcodelist" [value]="item.Id">{{item.Description}}
+                    </option>
+                </select>
+            </div>
+        </div>
+        <div class="form-group row">
+            <label for="blankCheckbox" class="col-sm-5 col-form-label">SOD Permission :</label>
+            <div class="col-sm-7">
+                <input class="form-check-input position-static ml-1 checkbox" type="checkbox" id="blankCheckbox" formControlName="SODflag">
+            </div>
+        </div>
+        <div class="form-group row">
+            <label for="blankCheckbox" class="col-sm-5 col-form-label">CS Voucher Print :</label>
+            <div class="col-sm-7">
+                <input class="form-check-input position-static ml-1 checkbox" type="checkbox" id="blankCheckbox" formControlName="CSVPrintflag">
+            </div>
+        </div>
+        <div class="form-group row">
+            <label for="blankCheckbox" class="col-sm-5 col-form-label">GL Voucher Print :</label>
+            <div class="col-sm-7">
+                <input class="form-check-input position-static ml-1 checkbox" type="checkbox" id="blankCheckbox" formControlName="GLVPrintflag">
+            </div>
+        </div>
+        <div class="form-group row">
+            <label for="blankCheckbox" class="col-sm-5 col-form-label">Generate Auto Voucher No. :</label>
+            <div class="col-sm-7">
+                <input class="form-check-input position-static ml-1 checkbox" type="checkbox" id="blankCheckbox" formControlName="AutoVchflag">
+            </div>
+        </div>
+        <div class="form-group row">
+            <label for="blankCheckbox" class="col-sm-5 col-form-label">SMS Permission :</label>
+            <div class="col-sm-7">
+                <input class="form-check-input position-static ml-1 checkbox" type="checkbox" id="blankCheckbox" formControlName="SMSflag">
+            </div>
+        </div>
+        <p class="transaction-limit">Transaction Limit Accessibility ...........</p>
+        <div class="form-group row">
+            <label for="transactionamount" class="col-sm-5 col-form-label"><span class="text-danger">*</span>Limit Cash Credit Transaction Amt. :</label>
+            <div class="col-sm-7">
+                <input type="text" class="form-control" (keypress)="keyPress($event)"  id="transactionamount" formControlName="LIdsCashCredit">
+                <div *ngIf="AddNewUserForm.controls['LIdsCashCredit'].invalid && AddNewUserForm.controls['LIdsCashCredit'].touched" class="text-danger">Required*</div>
+            </div>
+        </div>
+        <div class="form-group row">
+            <label for="transactionamount" class="col-sm-5 col-form-label"><span class="text-danger">*</span>Limit Cash Debit Transaction Amt. :</label>
+            <div class="col-sm-7">
+                <input type="text" class="form-control" (keypress)="keyPress($event)"  id="transactionamount" formControlName="LIdsCashDebit">
+                <div *ngIf="AddNewUserForm.controls['LIdsCashDebit'].invalid && AddNewUserForm.controls['LIdsCashDebit'].touched" class="text-danger">Required*</div>
+            </div>
+        </div>
+        <div class="form-group row">
+            <label for="transactionamount" class="col-sm-5 col-form-label"><span class="text-danger">*</span>Limit Transfer Credit Transaction Amt. :</label>
+            <div class="col-sm-7">
+                <input type="text" class="form-control"  (keypress)="keyPress($event)" id="transactionamount" formControlName="LIdsTrfCredit">
+                <div *ngIf="AddNewUserForm.controls['LIdsTrfCredit'].invalid && AddNewUserForm.controls['LIdsTrfCredit'].touched" class="text-danger">Required*</div>
+            </div>
+        </div>
+        <div class="form-group row">
+            <label for="transactionamount" class="col-sm-5 col-form-label"><span class="text-danger">*</span>Limit Transfer Debit Transaction Amt. :</label>
+            <div class="col-sm-7">
+                <input type="text" class="form-control" (keypress)="keyPress($event)"  id="transactionamount" formControlName="LIdsTrfDebit">
+                <div *ngIf="AddNewUserForm.controls['LIdsTrfDebit'].invalid && AddNewUserForm.controls['LIdsTrfDebit'].touched" class="text-danger">Required*</div>
+            </div>
+        </div>
+        <div class="buttons">
+            <button type="button" (click)="InsertUserInfo()"  [disabled]="!AddNewUserForm.valid" class="btn">Add User Id</button>
+            <button (click)="GetUserList()" class="ml-5 btn">Show Id Info</button>
+        </div>
+    </form>
+    <div *ngIf="userlist.length != 0" class="mx-auto mt-1 mt-5 col-md-5">
+        <table id="Data">
+            <tr>
+                <th>IdsNo</th>
+                <th>IdsName</th>
+                <th>LevelDesc</th>
+                <th>EmpCode</th>
+                <th>GLCashCode</th>
+            </tr>
+            <tr *ngFor="let item of userlist">
+                <td>{{item.IdsNo}}</td>
+                <td>{{item.IdsName}}</td>
+                <td>{{item.LevelDesc}}</td>
+                <td>{{item.EmpCode}}</td>
+                <td>{{item.GLCashCode}}</td>
+            </tr>
+        </table>
+    </div>
+</app-main-wrapper>

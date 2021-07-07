@@ -4,6 +4,10 @@ import { first } from 'rxjs/operators';
 import { HouseKeepingService } from '../house-keeping.service'
 import { NgxSpinnerService } from "ngx-spinner";
 import { updateDescriptionBody } from './viewmodel/IprofessioncodeDescription';
+
+
+//Model
+import { ProfessionalCode } from "../../Models/HoseKeepingModel";
 @Component({
   selector: 'app-professional-code',
   templateUrl: './professional-code.component.html',
@@ -11,7 +15,7 @@ import { updateDescriptionBody } from './viewmodel/IprofessioncodeDescription';
 })
 export class ProfessionalCodeComponent implements OnInit {
 
-  dataList = [];
+  dataList:ProfessionalCode[] = [];
   submitButtonText: string = "Submit";
   submitButtonState: boolean = false;
   displayTabularData: boolean =false;
@@ -40,7 +44,7 @@ export class ProfessionalCodeComponent implements OnInit {
   // Professional Code Data
   getDataList = () => {
     this.spinner.show();
-    this.houseKeepingService.getDataList('ProfessionCode').pipe(first()).subscribe((x: any) => {
+    this.houseKeepingService.getDataList('ProfessionCode').pipe(first()).subscribe((x: ProfessionalCode[]) => {
       this.spinner.hide();
       this.dataList = x;
     }, err => {
@@ -83,7 +87,7 @@ public getTableReportData(){
       let selectedCode = this.dataList.find((x) => x.ProfessionCode == ChangeSelectedOption);
       this.ProfessionCodeForm.patchValue({
         selectedOptionCode: selectedCode.ProfessionCode,
-        ProfessionDescription: selectedCode.ProfessionCode==0?"":selectedCode.ProfessionDescription, 
+        ProfessionDescription: selectedCode.ProfessionCode==0?"":selectedCode.ProfessionDescription,
         ProfessionCode:selectedCode.ProfessionCode==0?"": selectedCode.ProfessionCode
       });
       this.selectedCode = selectedCode.ProfessionCode;

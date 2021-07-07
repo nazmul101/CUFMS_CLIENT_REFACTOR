@@ -18,8 +18,8 @@ export class SignInPageComponent implements OnInit {
     private authenticationService : AuthenticationService,
     private spinner: NgxSpinnerService,
     private toastr: ToastrService) { }
-  LoginID:string = "1";
-  Password:string = "AAAAAAAA";
+    LoginID:string = "1";
+    Password:string = "AAAAAAAA";
   ngOnInit(): void {
     this.authenticationService.Logout();
     this.returnUrl = this.route.snapshot.queryParams['returnUrl'] || '/';

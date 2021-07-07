@@ -1,0 +1,162 @@
+import { Component, OnInit } from '@angular/core';
+import { FormControl, FormGroup, Validators } from '@angular/forms';
+import { NgxSpinnerService } from 'ngx-spinner';
+import { first } from 'rxjs/operators';
+import { HouseKeepingService } from '../house-keeping.service';
+
+@Component({
+  selector: 'app-add-new-user',
+  templateUrl: './add-new-user.component.html',
+  styleUrls: ['./add-new-user.component.css'],
+})
+export class AddNewUserComponent implements OnInit {
+  dataList = [];
+  glcashcodelist = [];
+  userlist = [];
+  AddNewUserForm: FormGroup;
+  selectedCode: any = null;
+
+  module: string = '3';
+  constructor(
+    private houseKeepingService: HouseKeepingService,
+    private spinner: NgxSpinnerService
+  ) {}
+
+  ngOnInit(): void {
+    this.GetUserIdLevels();
+    this.GetGLCashCodeList();
+    this.initializeForm();
+  }
+
+  private initializeForm() {
+    this.AddNewUserForm = new FormGroup({
+      IdsNo: new FormControl('', [Validators.required]),
+      IdsLevel: new FormControl('10', [Validators.required]),
+      selectedOptionCode: new FormControl('0'),
+      IdsName: new FormControl(''),
+      GLCashCode: new FormControl('', [Validators.required]),
+      SODflag: new FormControl(''),
+      CSVPrintflag: new FormControl(''),
+      GLVPrintflag: new FormControl(''),
+      AutoVchflag: new FormControl(''),
+      SMSflag: new FormControl(''),
+      LIdsCashCredit: new FormControl('', [Validators.required]),
+      LIdsCashDebit: new FormControl('', [Validators.required]),
+      LIdsTrfCredit: new FormControl('', [Validators.required]),
+      LIdsTrfDebit: new FormControl('', [Validators.required]),
+    });
+  }
+
+  GetUserIdLevels = () => {
+    this.spinner.show();
+    this.houseKeepingService
+      .GetUserIdLevels('UserMaintenance')
+      .pipe(first())
+      .subscribe(
+        (x: any) => {
+          this.spinner.hide();
+          this.dataList = x;
+          console.log(this.dataList);
+        },
+        (err) => {
+          this.spinner.hide();
+        }
+      );
+  };
+
+  GetGLCashCodeList = () => {
+    this.spinner.show();
+    this.houseKeepingService
+      .GetGLCashCodeList('UserMaintenance')
+      .pipe(first())
+      .subscribe(
+        (x: any) => {
+          this.spinner.hide();
+          this.glcashcodelist = x;
+          console.log(this.glcashcodelist);
+        },
+        (err) => {
+          this.spinner.hide();
+        }
+      );
+  };
+  GetUserList = () => {
+    this.spinner.show();
+    this.houseKeepingService
+      .GetUserList('UserMaintenance')
+      .pipe(first())
+      .subscribe(
+        (x: any) => {
+          this.spinner.hide();
+          this.userlist = x;
+          console.log(this.userlist);
+        },
+        (err) => {
+          this.spinner.hide();
+        }
+      );
+  };
+
+  InsertUserInfo = () => {
+    this.spinner.show();
+    var formValue = this.AddNewUserForm.value;
+    console.log(formValue);
+    this.houseKeepingService
+      .InsertUserInfo('UserMaintenance', formValue)
+      .pipe(first())
+      .subscribe(
+        (x: any) => {
+          this.initializeForm();
+          this.GetUserList();
+          this.spinner.hide();
+        },
+        (err) => {
+          this.spinner.hide();
+        }
+      );
+  };
+
+  changeSelectValue = (e) => {
+    if (e.target.value) {
+      let selectedCode = this.glcashcodelist.find(
+        (x) => x.Id == this.AddNewUserForm.get('GLCashCode').value
+      );
+      if (selectedCode) {
+        this.AddNewUserForm.patchValue({
+          selectedOptionCode: selectedCode.Id,
+        });
+        this.selectedCode = selectedCode.Id;
+      } else {
+        this.AddNewUserForm.patchValue({
+          selectedOptionCode: 0,
+          GLCashCode: '',
+        });
+      }
+      console.log(selectedCode);
+    }
+  };
+
+  selectChangeHandler(event: any) {
+    let ChangeSelectedOption = event.target.value;
+    if (ChangeSelectedOption) {
+      let selectedCode = this.glcashcodelist.find(
+        (x) => x.Id == ChangeSelectedOption
+      );
+      this.AddNewUserForm.patchValue({
+        selectedOptionCode: selectedCode.Id,
+        GLCashCode: selectedCode.Id == 0 ? '' : selectedCode.Id,
+      });
+      this.selectedCode = selectedCode.Id;
+      console.log(selectedCode);
+    }
+  }
+
+  keyPress(event: any) {
+    const pattern = /[0-9\+\-\, ]/;
+
+    let inputChar = String.fromCharCode(event.charCode);
+    if (event.keyCode != 8 && !pattern.test(inputChar)) {
+      event.preventDefault();
+    }
+  }
+}

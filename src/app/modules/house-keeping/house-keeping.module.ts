@@ -15,6 +15,16 @@ import { NatureCodeComponent } from './nature-code/nature-code.component';
 import { LoanSecurityCodeComponent } from './loan-security-code/loan-security-code.component';
 import { LoanPurposeComponent } from './loan-purpose/loan-purpose.component';
 import { TransactionPayTypeComponent } from './transaction-pay-type/transaction-pay-type.component';
+import { SectionCodeComponent } from './section-code/section-code.component';
+import { DepartmentCodeComponent } from './department-code/department-code.component';
+import { LoanRejectedNoteComponent } from './loan-rejected-note/loan-rejected-note.component';
+import { LoanVerifyNoteComponent } from './loan-verify-note/loan-verify-note.component';
+import { LoanApprovedNoteComponent } from './loan-approved-note/loan-approved-note.component';
+import { MemberRejectNoteComponent } from './member-reject-note/member-reject-note.component';
+import { MemberVerifyNoteComponent } from './member-verify-note/member-verify-note.component';
+import { MemberApprovedNoteComponent } from './member-approved-note/member-approved-note.component';
+import { AddNewUserComponent } from './add-new-user/add-new-user.component';
+import { EditUserIdComponent } from './edit-user-id/edit-user-id.component';
 import { ParameterSlabReportComponent } from './parameter-slab-report/parameter-slab-report.component';
 
 @NgModule({
@@ -28,6 +38,16 @@ import { ParameterSlabReportComponent } from './parameter-slab-report/parameter-
     LoanSecurityCodeComponent,
     LoanPurposeComponent,
     TransactionPayTypeComponent,
+    SectionCodeComponent,
+    DepartmentCodeComponent,
+    LoanRejectedNoteComponent,
+    LoanVerifyNoteComponent,
+    LoanApprovedNoteComponent,
+    MemberRejectNoteComponent,
+    MemberVerifyNoteComponent,
+    MemberApprovedNoteComponent,
+    AddNewUserComponent,
+    EditUserIdComponent,
     ParameterSlabReportComponent,
   ],
   imports: [

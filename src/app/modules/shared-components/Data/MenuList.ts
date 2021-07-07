@@ -43,7 +43,11 @@ export const HouseKeepingModuleMenu = [
           {
             name: 'Loan Security Code Maintenance',
             route: '/housekeeping/loan-security-code-maintenance',
-          }  
+          },
+          {
+            name: 'Loan Purpose Code Maintenance',
+            route: '/housekeeping/loan-purpose-code-maintenance',
+          }   
         ]
       }
     ]
