@@ -1,9 +1,12 @@
 import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { SharedComponentsModule } from '../shared-components/shared-components.module'
+import { SharedComponentsModule } from '../shared-components/shared-components.module';
 
-import { FormsModule,ReactiveFormsModule } from '@angular/forms';
-import { HouseKeepingRoutingModule, routingComponents } from './house-keeping-routing.module';
+import { FormsModule, ReactiveFormsModule } from '@angular/forms';
+import {
+  HouseKeepingRoutingModule,
+  routingComponents,
+} from './house-keeping-routing.module';
 import { ProfessionalCodeComponent } from './professional-code/professional-code.component';
 import { NationalityCodeComponent } from './nationality-code/nationality-code.component';
 import { AccountStatusComponent } from './account-status/account-status.component';
@@ -12,8 +15,7 @@ import { NatureCodeComponent } from './nature-code/nature-code.component';
 import { LoanSecurityCodeComponent } from './loan-security-code/loan-security-code.component';
 import { LoanPurposeComponent } from './loan-purpose/loan-purpose.component';
 import { TransactionPayTypeComponent } from './transaction-pay-type/transaction-pay-type.component';
-
-
+import { ParameterSlabReportComponent } from './parameter-slab-report/parameter-slab-report.component';
 
 @NgModule({
   declarations: [
@@ -26,13 +28,14 @@ import { TransactionPayTypeComponent } from './transaction-pay-type/transaction-
     LoanSecurityCodeComponent,
     LoanPurposeComponent,
     TransactionPayTypeComponent,
+    ParameterSlabReportComponent,
   ],
   imports: [
     CommonModule,
     HouseKeepingRoutingModule,
     FormsModule,
     ReactiveFormsModule,
-    SharedComponentsModule
-  ]
+    SharedComponentsModule,
+  ],
 })
-export class HouseKeepingModule { }
+export class HouseKeepingModule {}

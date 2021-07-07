@@ -1,7 +1,7 @@
 import { NgModule } from '@angular/core';
 import { RouterModule, Routes } from '@angular/router';
 import { HouseKeepingComponent } from './Home/house-keeping.component';
-import {ProfessionalCodeComponent} from "./professional-code/professional-code.component"
+import { ProfessionalCodeComponent } from './professional-code/professional-code.component';
 import { NationalityCodeComponent } from './nationality-code/nationality-code.component';
 
 //components
@@ -12,7 +12,7 @@ import { NatureCodeComponent } from './nature-code/nature-code.component';
 import { LoanSecurityCodeComponent } from './loan-security-code/loan-security-code.component';
 import { LoanPurposeComponent } from './loan-purpose/loan-purpose.component';
 import { TransactionPayTypeComponent } from './transaction-pay-type/transaction-pay-type.component';
-
+import { ParameterSlabReportComponent } from './parameter-slab-report/parameter-slab-report.component';
 
 const routes: Routes = [
   { path: '', component: HouseKeepingComponent },
@@ -20,16 +20,33 @@ const routes: Routes = [
   { path: 'nationality-code-maintenance', component: NationalityCodeComponent },
   { path: 'account-status-maintenance', component: AccountStatusComponent },
   { path: 'transaction-type-maintenance', component: TransactionTypeComponent },
-  { path: 'transaction-pay-type-maintenance', component: TransactionPayTypeComponent },
+  {
+    path: 'transaction-pay-type-maintenance',
+    component: TransactionPayTypeComponent,
+  },
   { path: 'nature-code-maintenance', component: NatureCodeComponent },
-  { path: 'loan-security-code-maintenance', component: LoanSecurityCodeComponent },
-  { path: 'loan-purpose-code-maintenance', component: LoanPurposeComponent }
+  {
+    path: 'loan-security-code-maintenance',
+    component: LoanSecurityCodeComponent,
+  },
+  { path: 'loan-purpose-code-maintenance', component: LoanPurposeComponent },
+  { path: 'parameter-slab-reports', component: ParameterSlabReportComponent },
 ];
 
 @NgModule({
   imports: [RouterModule.forChild(routes)],
-  exports: [RouterModule]
+  exports: [RouterModule],
 })
-export class HouseKeepingRoutingModule { }
+export class HouseKeepingRoutingModule {}
 
-export const routingComponents = [HouseKeepingComponent,ProfessionalCodeComponent,NationalityCodeComponent,AccountStatusComponent,TransactionTypeComponent,NatureCodeComponent,LoanSecurityCodeComponent,LoanPurposeComponent];
+export const routingComponents = [
+  HouseKeepingComponent,
+  ProfessionalCodeComponent,
+  NationalityCodeComponent,
+  AccountStatusComponent,
+  TransactionTypeComponent,
+  NatureCodeComponent,
+  LoanSecurityCodeComponent,
+  LoanPurposeComponent,
+  ParameterSlabReportComponent,
+];
