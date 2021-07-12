@@ -51,6 +51,19 @@ export class UserModuleControlComponent implements OnInit {
         (x: any) => {
           this.spinner.hide();
           this.allModuleList = x;
+          let data = [];
+          this.allModuleList.map((module: Module) => {
+            let checkModule = this.selectedUserModule.find(
+              (x) => x.ModuleNo == module.Id
+            );
+            if (checkModule) {
+              module['permission'] = true;
+            } else {
+              module['permission'] = false;
+            }
+            data.push(module);
+          });
+          this.selectedUserModulePermissionList = data;
         },
         (err) => {
           this.spinner.hide();
@@ -88,10 +101,6 @@ export class UserModuleControlComponent implements OnInit {
             data.push(module);
           });
           this.selectedUserModulePermissionList = data;
-          console.log(
-            this.selectedUserModulePermissionList,
-            this.selectedUserModule
-          );
         },
         (err) => {
           this.spinner.hide();
