@@ -4,6 +4,9 @@ import { NgxSpinnerService } from 'ngx-spinner';
 import { first } from 'rxjs/operators';
 import { HouseKeepingService } from '../house-keeping.service';
 
+//Model
+import { LoanSecurityCode } from '../../Models/HoseKeepingModel';
+
 @Component({
   selector: 'app-loan-security-code',
   templateUrl: './loan-security-code.component.html',
@@ -11,7 +14,7 @@ import { HouseKeepingService } from '../house-keeping.service';
 })
 export class LoanSecurityCodeComponent implements OnInit {
   
-  dataList = [];
+  dataList:LoanSecurityCode[] = [];
   submitButtonText: string = "Submit";
   submitButtonState: boolean = false;
   displayTabularData: boolean =false;
@@ -36,10 +39,10 @@ export class LoanSecurityCodeComponent implements OnInit {
     });
   }
 
-  // Nationality Code Data
+  // Loan Security Code Data
   getDataList = () => {
     this.spinner.show();
-    this.houseKeepingService.getDataList('LoanSecurityCode').pipe(first()).subscribe((x: any) => {
+    this.houseKeepingService.getDataList('LoanSecurityCode').pipe(first()).subscribe((x: LoanSecurityCode[]) => {
       this.spinner.hide();
       this.dataList = x;
     }, err => {
@@ -91,13 +94,15 @@ public getTableReportData(){
     }
   }
 
+  //Insert and Update Loan Security code data
+  
   saveOrUpdate = () => {
     this.spinner.show();
     var formValue=this.LoanSecurityCodeForm.value;
     if(formValue.LSecurityCode=="")
       formValue.LSecurityCode=0;
-    this.houseKeepingService.insert('LoanSecurityCode', formValue).pipe(first()).subscribe((x:any) => {
-      this.dataList=x.DataList;
+    this.houseKeepingService.insert('LoanSecurityCode', formValue).pipe(first()).subscribe((x:LoanSecurityCode[]) => {
+      this.getDataList();
       this.initializeForm();
       this.spinner.hide();
     }, err => {

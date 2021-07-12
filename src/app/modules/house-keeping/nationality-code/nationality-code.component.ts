@@ -4,6 +4,8 @@ import { NgxSpinnerService } from 'ngx-spinner';
 import { first } from 'rxjs/operators';
 import { HouseKeepingService } from '../house-keeping.service';
 
+//Model 
+import { NationalityCode } from '../../Models/HoseKeepingModel'; 
 @Component({
   selector: 'app-nationality-code',
   templateUrl: './nationality-code.component.html',
@@ -11,7 +13,7 @@ import { HouseKeepingService } from '../house-keeping.service';
 })
 export class NationalityCodeComponent implements OnInit {
   
-  dataList = [];
+  dataList:NationalityCode[] = [];
   submitButtonText: string = "Submit";
   submitButtonState: boolean = false;
   displayTabularData: boolean =false;
@@ -39,7 +41,7 @@ export class NationalityCodeComponent implements OnInit {
   // Nationality Code Data
   getDataList = () => {
     this.spinner.show();
-    this.houseKeepingService.getDataList('NationalityCode').pipe(first()).subscribe((x: any) => {
+    this.houseKeepingService.getDataList('NationalityCode').pipe(first()).subscribe((x: NationalityCode[]) => {
       this.spinner.hide();
       this.dataList = x;
     }, err => {
@@ -91,13 +93,14 @@ public getTableReportData(){
     }
   }
 
+  //Insert and Update Nationality code
   saveOrUpdate = () => {
     this.spinner.show();
     var formValue=this.NationalityCodeForm.value;
     if(formValue.NationalityCode=="")
       formValue.NationalityCode=0;
-    this.houseKeepingService.insert('NationalityCode', formValue).pipe(first()).subscribe((x:any) => {
-      this.dataList=x.DataList;
+    this.houseKeepingService.insert('NationalityCode', formValue).pipe(first()).subscribe((x:NationalityCode[]) => {
+      this.getDataList();
       this.initializeForm();
       this.spinner.hide();
     }, err => {

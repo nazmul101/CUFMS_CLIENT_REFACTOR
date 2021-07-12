@@ -26,6 +26,10 @@ import { MemberApprovedNoteComponent } from './member-approved-note/member-appro
 import { AddNewUserComponent } from './add-new-user/add-new-user.component';
 import { EditUserIdComponent } from './edit-user-id/edit-user-id.component';
 import { ParameterSlabReportComponent } from './parameter-slab-report/parameter-slab-report.component';
+import { GenerateUserMenuAccessibilityComponent } from './generate-user-menu-accessibility/generate-user-menu-accessibility.component';
+import { InitializeUserIdComponent } from './initialize-user-id/initialize-user-id.component';
+import { ResetUserPasswardComponent } from './reset-user-passward/reset-user-passward.component';
+import { UserTransactionLimitAccessibilityComponent } from './user-transaction-limit-accessibility/user-transaction-limit-accessibility.component';
 
 @NgModule({
   declarations: [
@@ -49,6 +53,10 @@ import { ParameterSlabReportComponent } from './parameter-slab-report/parameter-
     AddNewUserComponent,
     EditUserIdComponent,
     ParameterSlabReportComponent,
+    GenerateUserMenuAccessibilityComponent,
+    InitializeUserIdComponent,
+    ResetUserPasswardComponent,
+    UserTransactionLimitAccessibilityComponent,
   ],
   imports: [
     CommonModule,

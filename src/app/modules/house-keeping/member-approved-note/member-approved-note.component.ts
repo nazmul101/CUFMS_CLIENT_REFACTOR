@@ -2,6 +2,7 @@ import { Component, OnInit } from '@angular/core';
 import { FormControl, FormGroup, Validators } from '@angular/forms';
 import { NgxSpinnerService } from 'ngx-spinner';
 import { first } from 'rxjs/operators';
+import { MemberApprovedCode } from '../../Models/HoseKeepingModel';
 import { HouseKeepingService } from '../house-keeping.service';
 
 @Component({
@@ -11,7 +12,7 @@ import { HouseKeepingService } from '../house-keeping.service';
 })
 export class MemberApprovedNoteComponent implements OnInit {
 
-  dataList = [];
+  dataList:MemberApprovedCode[] = [];
   submitButtonText: string = "Submit";
   submitButtonState: boolean = false;
   displayTabularData: boolean =false;
@@ -39,7 +40,7 @@ export class MemberApprovedNoteComponent implements OnInit {
   // Professional Code Data
   getDataList = () => {
     this.spinner.show();
-    this.houseKeepingService.getDataList('MemberApproveCode').pipe(first()).subscribe((x: any) => {
+    this.houseKeepingService.getDataList('MemberApproveCode').pipe(first()).subscribe((x: MemberApprovedCode[]) => {
       this.spinner.hide();
       this.dataList = x;
       console.log(this.getDataList);
@@ -97,8 +98,8 @@ public getTableReportData(){
     var formValue=this.MemberApprovedCodeForm.value;
     if(formValue.MApproveCode=="")
       formValue.MApproveCode=0;
-    this.houseKeepingService.insert('MemberApproveCode', formValue).pipe(first()).subscribe((x:any) => {
-      this.dataList=x.DataList;
+    this.houseKeepingService.insert('MemberApproveCode', formValue).pipe(first()).subscribe((x:MemberApprovedCode[]) => {
+      this.getDataList();
       this.initializeForm();
       this.spinner.hide();
     }, err => {

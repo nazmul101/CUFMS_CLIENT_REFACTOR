@@ -23,6 +23,11 @@ import { MemberVerifyNoteComponent } from './member-verify-note/member-verify-no
 import { MemberApprovedNoteComponent } from './member-approved-note/member-approved-note.component';
 import { AddNewUserComponent } from './add-new-user/add-new-user.component';
 import { EditUserIdComponent } from './edit-user-id/edit-user-id.component';
+import { UserModuleControlComponent } from './user-module-control/user-module-control.component';
+import { GenerateUserMenuAccessibilityComponent } from './generate-user-menu-accessibility/generate-user-menu-accessibility.component';
+import { InitializeUserIdComponent } from './initialize-user-id/initialize-user-id.component';
+import { ResetUserPasswardComponent } from './reset-user-passward/reset-user-passward.component';
+import { UserTransactionLimitAccessibilityComponent } from './user-transaction-limit-accessibility/user-transaction-limit-accessibility.component';
 
 const routes: Routes = [
   { path: '', component: HouseKeepingComponent },
@@ -67,6 +72,12 @@ const routes: Routes = [
   { path: 'department-code-maintenance', component: DepartmentCodeComponent },
   { path: 'add-new-user', component: AddNewUserComponent },
   { path: 'edit-user-id', component: EditUserIdComponent },
+  { path: 'user-module-control', component: UserModuleControlComponent },
+  { path: 'generate-user-menu-accessibility', component: GenerateUserMenuAccessibilityComponent },
+  { path: 'initialize-user-id', component: InitializeUserIdComponent },
+  { path: 'reset-user-passward', component: ResetUserPasswardComponent },
+  { path: 'reset-user-passward', component: ResetUserPasswardComponent },
+  { path: 'user-transaction-limit-accessibility', component: UserTransactionLimitAccessibilityComponent },
 ];
 
 @NgModule({
@@ -95,4 +106,9 @@ export const routingComponents = [
   AddNewUserComponent,
   EditUserIdComponent,
   ParameterSlabReportComponent,
+  UserModuleControlComponent,
+  GenerateUserMenuAccessibilityComponent,
+  InitializeUserIdComponent,
+  ResetUserPasswardComponent,
+  UserTransactionLimitAccessibilityComponent,
 ];

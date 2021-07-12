@@ -2,6 +2,7 @@ import { Component, OnInit } from '@angular/core';
 import { FormControl, FormGroup, Validators } from '@angular/forms';
 import { NgxSpinnerService } from 'ngx-spinner';
 import { first } from 'rxjs/operators';
+import { SectionCode } from '../../Models/HoseKeepingModel';
 import { HouseKeepingService } from '../house-keeping.service';
 
 @Component({
@@ -11,7 +12,7 @@ import { HouseKeepingService } from '../house-keeping.service';
 })
 export class SectionCodeComponent implements OnInit {
 
-  dataList = [];
+  dataList:SectionCode[] = [];
   submitButtonText: string = "Submit";
   submitButtonState: boolean = false;
   displayTabularData: boolean =false;
@@ -36,10 +37,10 @@ export class SectionCodeComponent implements OnInit {
     });
   }
 
-  // Professional Code Data
+  // Section Code Data
   getDataList = () => {
     this.spinner.show();
-    this.houseKeepingService.getDataList('SectionCode').pipe(first()).subscribe((x: any) => {
+    this.houseKeepingService.getDataList('SectionCode').pipe(first()).subscribe((x: SectionCode[]) => {
       this.spinner.hide();
       this.dataList = x;
       console.log(this.getDataList);
@@ -97,8 +98,8 @@ public getTableReportData(){
     var formValue=this.SectionCodeForm.value;
     if(formValue.SectionCode=="")
       formValue.SectionCode=0;
-    this.houseKeepingService.insert('SectionCode', formValue).pipe(first()).subscribe((x:any) => {
-      this.dataList=x.DataList;
+    this.houseKeepingService.insert('SectionCode', formValue).pipe(first()).subscribe((x:SectionCode[]) => {
+      this.getDataList();
       this.initializeForm();
       this.spinner.hide();
     }, err => {

@@ -1,0 +1,20 @@
+<app-main-wrapper [module]="module">
+    <form [formGroup]='UserInitializeControlForm' class="mx-auto  mt-5 border col-md-8 main-container">
+        <p class="mt-1 bg-dark title">User Initialize</p>
+        <div class="form-row">
+            <label>ID No.</label>
+            <div class="form-group col-md-4">
+                <input type="text"  class="form-control" id="ID Nummber"
+                    formControlName="IDNumber" name="IDNumber">
+            </div>
+            <div class="form-group col-md-6">
+                <select formControlName="selectedOptionCode"  class="form-control">
+                    <option value="0">-Select-</option>
+                </select>
+            </div>
+        </div>
+        
+        <div class="buttons">           
+            <button type="button" class="ml-5 btn">Remove User Lock</button>
+        </div>
+    </form>

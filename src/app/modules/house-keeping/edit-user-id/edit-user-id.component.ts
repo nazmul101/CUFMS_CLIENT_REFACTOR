@@ -1,5 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { FormControl, FormGroup, Validators } from '@angular/forms';
+import { first } from 'rxjs/operators';
 
 @Component({
   selector: 'app-edit-user-id',
@@ -8,8 +9,10 @@ import { FormControl, FormGroup, Validators } from '@angular/forms';
 })
 export class EditUserIdComponent implements OnInit {
   EditUserForm: FormGroup;
-
+  dataList =[];
   module: string = "3"
+  spinner: any;
+  houseKeepingService: any;
   constructor() { }
 
   ngOnInit(): void {
@@ -34,6 +37,16 @@ export class EditUserIdComponent implements OnInit {
       TransferCredit: new FormControl("", [Validators.required]),
       TransferDebit: new FormControl("", [Validators.required])
     });
+  }
+  GetUserInformation = () => {
+    this.spinner.show();
+    this.houseKeepingService.GetUserInformationbyId('').pipe(first()).subscribe((x: any) => {
+      this.spinner.hide();
+      this.dataList = x;
+      console.log(this.dataList)
+    }, err => {
+      this.spinner.hide();
+    })
   }
 
   keyPress(event: any) {

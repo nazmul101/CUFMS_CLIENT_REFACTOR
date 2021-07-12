@@ -1,0 +1,49 @@
+.main-container {
+  padding: 25px;
+}
+
+.title {
+  background: #0069aa !important;
+  color: #fff;
+  font-weight: 600;
+  padding: 8px !important;
+}
+input {
+  box-shadow: none !important;
+}
+.buttons {
+  margin-left: 30px;
+}
+.btn {
+  padding: 8px 30px !important;
+  border-radius: 37px !important;
+  transition: 0.7s ease-in;
+  background: #0069aa;
+  color: #fff;
+  margin-left: 10px;
+  margin-bottom: 10px;
+}
+
+.btn:focus {
+  outline: none !important;
+  box-shadow: none !important;
+}
+.id__input {
+  margin-left: 12px;
+}
+@media screen and (max-width: 768px) {
+  .btn {
+    padding: 8px 30px !important;
+    margin-left: 5px;
+    margin-bottom: 10px;
+    font-size: 12px;
+  }
+  .buttons {
+    margin-left: 0px;
+  }
+}
+@media screen and (max-width: 762px) {
+  .id__input {
+    margin-left: 0px !important;
+  }
+}

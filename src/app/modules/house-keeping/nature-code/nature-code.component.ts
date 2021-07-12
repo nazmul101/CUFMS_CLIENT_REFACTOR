@@ -4,6 +4,9 @@ import { NgxSpinnerService } from 'ngx-spinner';
 import { first } from 'rxjs/operators';
 import { HouseKeepingService } from '../house-keeping.service';
 
+//Model 
+import { NatureCode } from '../../Models/HoseKeepingModel';
+
 @Component({
   selector: 'app-nature-code',
   templateUrl: './nature-code.component.html',
@@ -11,7 +14,7 @@ import { HouseKeepingService } from '../house-keeping.service';
 })
 export class NatureCodeComponent implements OnInit {
   
-  dataList = [];
+  dataList:NatureCode[] = [];
   submitButtonText: string = "Submit";
   submitButtonState: boolean = false;
   displayTabularData: boolean =false;
@@ -36,10 +39,10 @@ export class NatureCodeComponent implements OnInit {
     });
   }
 
-  // Nationality Code Data
+  // Get Nature Code Data
   getDataList = () => {
     this.spinner.show();
-    this.houseKeepingService.getDataList('NatureCode').pipe(first()).subscribe((x: any) => {
+    this.houseKeepingService.getDataList('NatureCode').pipe(first()).subscribe((x: NatureCode[]) => {
       this.spinner.hide();
       this.dataList = x;
     }, err => {
@@ -91,13 +94,15 @@ public getTableReportData(){
     }
   }
 
+  //Insert and Update Nature code data 
+
   saveOrUpdate = () => {
     this.spinner.show();
     var formValue=this.NatureCodeForm.value;
     if(formValue.NatureCode=="")
       formValue.NatureCode=0;
-    this.houseKeepingService.insert('NatureCode', formValue).pipe(first()).subscribe((x:any) => {
-      this.dataList=x.DataList;
+    this.houseKeepingService.insert('NatureCode', formValue).pipe(first()).subscribe((x:NatureCode[]) => {
+      this.getDataList();
       this.initializeForm();
       this.spinner.hide();
     }, err => {

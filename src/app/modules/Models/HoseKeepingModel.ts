@@ -2,3 +2,70 @@ export interface ProfessionalCode {
   ProfessionCode: Number,
   ProfessionDescription: String
 }
+
+export interface NationalityCode {
+  NationalityCode: Number,
+  NationalityDescription: String
+}
+
+export interface AccountStatusCode {
+  AccStatusCode: Number,
+  AccStatusDescription: String
+}
+
+export interface TransactionType {
+  TrnTypeCode: Number,
+  TrnTypeDescription: String
+}
+
+export interface NatureCode {
+  NatureCode: Number,
+  NatureDescription: String
+}
+
+export interface LoanSecurityCode {
+  LSecurityCode: Number,
+  LSecurityDescription: String
+}
+export interface LoanPurposeCode {
+  LPurposeCode: Number,
+  LPurposeDescription: String
+}
+export interface LoanRejectedCode {
+  LRejectCode: Number,
+  LRejectDescription: String
+}
+export interface LoanApproveCode {
+  LApproveCode: Number,
+  LApproveDescription: String
+}
+
+export interface LoanVerifyCode {
+  LVerifyCode: Number,
+  LVerifyDescription: String
+}
+
+export interface MemberRejectedCode {
+  MRejectCode: Number,
+  MRejectDescription: String
+}
+
+export interface MemberVerifyCode {
+  MVerifyCode: Number,
+  MVerifyDescription: String
+}
+
+export interface MemberApprovedCode {
+  MApproveCode: Number,
+  MApproveDescription: String
+}
+
+export interface SectionCode {
+  SectionCode: Number,
+  SectionName: String
+}
+
+export interface DepartmentCode {
+  DepartmentCode: Number,
+  DepartmentName: String
+}

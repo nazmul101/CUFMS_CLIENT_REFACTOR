@@ -4,6 +4,9 @@ import { NgxSpinnerService } from 'ngx-spinner';
 import { first } from 'rxjs/operators';
 import { HouseKeepingService } from '../house-keeping.service';
 
+//Model
+import { TransactionType } from '../../Models/HoseKeepingModel';
+
 @Component({
   selector: 'app-transaction-type',
   templateUrl: './transaction-type.component.html',
@@ -11,7 +14,7 @@ import { HouseKeepingService } from '../house-keeping.service';
 })
 export class TransactionTypeComponent implements OnInit {
 
-  dataList = [];
+  dataList:TransactionType[] = [];
   submitButtonText: string = "Submit";
   submitButtonState: boolean = false;
   displayTabularData: boolean =false;
@@ -37,10 +40,10 @@ export class TransactionTypeComponent implements OnInit {
     });
   }
 
-  // Professional Code Data
+  // Transaction type Code Data
   getDataList = () => {
     this.spinner.show();
-    this.houseKeepingService.getDataList('TransactionType').pipe(first()).subscribe((x: any) => {
+    this.houseKeepingService.getDataList('TransactionType').pipe(first()).subscribe((x: TransactionType[]) => {
       this.spinner.hide();
       this.dataList = x;
     }, err => {
@@ -92,13 +95,14 @@ public getTableReportData(){
     }
   }
 
+  //Insert Update Transaction type data 
   saveOrUpdate = () => {
     this.spinner.show();
     var formValue=this.TransactionTypeForm.value;
     if(formValue.TrnTypeCode=="")
       formValue.TrnTypeCode=0;
-    this.houseKeepingService.insert('TransactionType', formValue).pipe(first()).subscribe((x:any) => {
-      this.dataList=x.DataList;
+    this.houseKeepingService.insert('TransactionType', formValue).pipe(first()).subscribe((x:TransactionType[]) => {
+      this.getDataList();
       this.initializeForm();
       this.spinner.hide();
     }, err => {

@@ -4,6 +4,9 @@ import { NgxSpinnerService } from 'ngx-spinner';
 import { first } from 'rxjs/operators';
 import { HouseKeepingService } from '../house-keeping.service';
 
+//Model 
+import { MemberVerifyCode } from '../../Models/HoseKeepingModel';
+
 @Component({
   selector: 'app-member-verify-note',
   templateUrl: './member-verify-note.component.html',
@@ -11,7 +14,7 @@ import { HouseKeepingService } from '../house-keeping.service';
 })
 export class MemberVerifyNoteComponent implements OnInit {
 
-  dataList = [];
+  dataList:MemberVerifyCode[] = [];
   submitButtonText: string = "Submit";
   submitButtonState: boolean = false;
   displayTabularData: boolean =false;
@@ -36,10 +39,10 @@ export class MemberVerifyNoteComponent implements OnInit {
     });
   }
 
-  // Professional Code Data
+  // Get Member verify note  Data
   getDataList = () => {
     this.spinner.show();
-    this.houseKeepingService.getDataList('MemberVerifyCode').pipe(first()).subscribe((x: any) => {
+    this.houseKeepingService.getDataList('MemberVerifyCode').pipe(first()).subscribe((x: MemberVerifyCode[]) => {
       this.spinner.hide();
       this.dataList = x;
       console.log(this.getDataList);
@@ -97,8 +100,8 @@ public getTableReportData(){
     var formValue=this.MemberVerifyCodeForm.value;
     if(formValue.MVerifyCode=="")
       formValue.MVerifyCode=0;
-    this.houseKeepingService.insert('MemberVerifyCode', formValue).pipe(first()).subscribe((x:any) => {
-      this.dataList=x.DataList;
+    this.houseKeepingService.insert('MemberVerifyCode', formValue).pipe(first()).subscribe((x:MemberVerifyCode[]) => {
+      this.getDataList();
       this.initializeForm();
       this.spinner.hide();
     }, err => {

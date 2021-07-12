@@ -101,8 +101,8 @@ public getTableReportData(){
     var formValue=this.ProfessionCodeForm.value;
     if(formValue.ProfessionCode=="")
       formValue.ProfessionCode=0;
-    this.houseKeepingService.insert('ProfessionCode', formValue).pipe(first()).subscribe((x:any) => {
-      this.dataList=x.DataList;
+    this.houseKeepingService.insert('ProfessionCode', formValue).pipe(first()).subscribe((x:ProfessionalCode[]) => {
+      this.getDataList();
       this.initializeForm();
       this.spinner.hide();
     }, err => {

@@ -4,6 +4,10 @@ import { NgxSpinnerService } from 'ngx-spinner';
 import { first } from 'rxjs/operators';
 import { HouseKeepingService } from '../house-keeping.service';
 
+
+//Model 
+import { AccountStatusCode } from '../../Models/HoseKeepingModel';
+
 @Component({
   selector: 'app-account-status',
   templateUrl: './account-status.component.html',
@@ -11,7 +15,7 @@ import { HouseKeepingService } from '../house-keeping.service';
 })
 export class AccountStatusComponent implements OnInit {
   
-  dataList = [];
+  dataList:AccountStatusCode[] = [];
   submitButtonText: string = "Submit";
   submitButtonState: boolean = false;
   displayTabularData: boolean =false;
@@ -36,10 +40,10 @@ export class AccountStatusComponent implements OnInit {
     });
   }
 
-  // Nationality Code Data
+  // Account Status Code Data
   getDataList = () => {
     this.spinner.show();
-    this.houseKeepingService.getDataList('AccountStatusCode').pipe(first()).subscribe((x: any) => {
+    this.houseKeepingService.getDataList('AccountStatusCode').pipe(first()).subscribe((x: AccountStatusCode[]) => {
       this.spinner.hide();
       this.dataList = x;
     }, err => {
@@ -91,13 +95,16 @@ public getTableReportData(){
     }
   }
 
+
+  //Insert and Update data 
+  
   saveOrUpdate = () => {
     this.spinner.show();
     var formValue=this.AccountStatusCodeForm.value;
     if(formValue.AccStatusCode=="")
       formValue.AccStatusCode=0;
-    this.houseKeepingService.insert('AccountStatusCode', formValue).pipe(first()).subscribe((x:any) => {
-      this.dataList=x.DataList;
+    this.houseKeepingService.insert('AccountStatusCode', formValue).pipe(first()).subscribe((x:AccountStatusCode[]) => {
+      this.getDataList();
       this.initializeForm();
       this.spinner.hide();
     }, err => {

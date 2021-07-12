@@ -4,6 +4,9 @@ import { NgxSpinnerService } from 'ngx-spinner';
 import { first } from 'rxjs/operators';
 import { HouseKeepingService } from '../house-keeping.service';
 
+//Model 
+import { MemberRejectedCode } from '../../Models/HoseKeepingModel';
+
 @Component({
   selector: 'app-member-reject-note',
   templateUrl: './member-reject-note.component.html',
@@ -11,7 +14,7 @@ import { HouseKeepingService } from '../house-keeping.service';
 })
 export class MemberRejectNoteComponent implements OnInit {
 
-  dataList = [];
+  dataList:MemberRejectedCode[] = [];
   submitButtonText: string = "Submit";
   submitButtonState: boolean = false;
   displayTabularData: boolean =false;
@@ -36,10 +39,10 @@ export class MemberRejectNoteComponent implements OnInit {
     });
   }
 
-  // Professional Code Data
+  // Get Member rejeted note Data
   getDataList = () => {
     this.spinner.show();
-    this.houseKeepingService.getDataList('MemberRejectCode').pipe(first()).subscribe((x: any) => {
+    this.houseKeepingService.getDataList('MemberRejectCode').pipe(first()).subscribe((x: MemberRejectedCode[]) => {
       this.spinner.hide();
       this.dataList = x;
       console.log(this.getDataList);
@@ -92,13 +95,14 @@ public getTableReportData(){
     }
   }
 
+  // Insert and Update Member reject note data 
   saveOrUpdate = () => {
     this.spinner.show();
     var formValue=this.MemberRejectedCodeForm.value;
     if(formValue.MRejectCode=="")
       formValue.MRejectCode=0;
-    this.houseKeepingService.insert('MemberRejectCode', formValue).pipe(first()).subscribe((x:any) => {
-      this.dataList=x.DataList;
+    this.houseKeepingService.insert('MemberRejectCode', formValue).pipe(first()).subscribe((x:MemberRejectedCode[]) => {
+      this.getDataList();
       this.initializeForm();
       this.spinner.hide();
     }, err => {

@@ -1,0 +1,36 @@
+.main-container {
+  padding: 25px;
+}
+
+.title {
+  background: #0069aa !important;
+  color: #fff;
+  font-weight: 600;
+  padding: 8px !important;
+}
+input {
+  box-shadow: none !important;
+}
+.buttons {
+  text-align: center;
+  margin-left: 32px;
+}
+.btn {
+  padding: 8px 30px !important;
+  border-radius: 37px !important;
+  transition: 0.7s ease-in;
+  background: #0069aa;
+  color: #fff;
+  margin-left: 10px;
+  margin-bottom: 10px;
+}
+
+.btn:focus {
+  outline: none !important;
+  box-shadow: none !important;
+}
+@media screen and (max-width: 570px) {
+  .buttons {
+    margin-left: 0px;
+  }
+}
