@@ -1,6 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { FormControl, FormGroup, Validators } from '@angular/forms';
 import { NgxSpinnerService } from 'ngx-spinner';
+import { first } from 'rxjs/operators';
 import { HouseKeepingService } from '../house-keeping.service';
 
 @Component({
@@ -9,6 +10,7 @@ import { HouseKeepingService } from '../house-keeping.service';
   styleUrls: ['./generate-user-menu-accessibility.component.css'],
 })
 export class GenerateUserMenuAccessibilityComponent implements OnInit {
+  userlist =[];
   MenuAccessibilityControlForm: FormGroup;
 
   module: string = '3';
@@ -18,9 +20,9 @@ export class GenerateUserMenuAccessibilityComponent implements OnInit {
   ) {}
 
   ngOnInit(): void {
-    this.initializeForm();
+    this.GetUserList();
+   this.initializeForm()
   }
-
   private initializeForm() {
     this.MenuAccessibilityControlForm = new FormGroup({
       IDNumber: new FormControl('', [Validators.required]),
@@ -28,4 +30,22 @@ export class GenerateUserMenuAccessibilityComponent implements OnInit {
       selectedModule: new FormControl('0'),
     });
   }
+
+  //Get user data
+  GetUserList = () => {
+    this.spinner.show();
+    this.houseKeepingService
+      .GetUserList('UserMaintenance')
+      .pipe(first())
+      .subscribe(
+        (x: any) => {
+          this.spinner.hide();
+          this.userlist = x;
+          console.log(this.userlist);
+        },
+        (err) => {
+          this.spinner.hide();
+        }
+      );
+  };
 }

@@ -18,6 +18,9 @@
       <div class="form-group col-md-6">
         <select formControlName="selectedOptionCode" class="form-control">
           <option value="0">-Select-</option>
+          <option *ngFor="let item of userlist" [value]="item.Id">
+            {{ item.IdsName }}
+          </option>
         </select>
       </div>
     </div>
