@@ -87,9 +87,9 @@ export class HouseKeepingService {
   public GetAllModule(){
     return this.httpClient.get(createUrl(`SystemControl/Module/GetAllModule`));
   }
-  public AssignModuleToUser(data){
+  public AssignModuleToUser(data, url){
     return this.httpClient.post(
-      createUrl(`SystemControl/Module/AssignedModules`),
+      createUrl(`SystemControl/Module/AssignedModules?userId=${url}`),
       data
     );
   }

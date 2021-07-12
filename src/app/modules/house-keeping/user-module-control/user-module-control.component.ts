@@ -138,13 +138,10 @@ export class UserModuleControlComponent implements OnInit {
       this.toastr.warning("No User is selected !", "Warning");
       return;
     }
-    let formData = {
-      userId: Number(this.selectedUser),
-      data: this.selectedUserModulePermissionList.filter((x)=>x.permission==true),
-    };
+    let formData = this.selectedUserModulePermissionList.filter((x)=>x.permission==true);
 
     this.spinner.show();
-    this.houseKeepingService.AssignModuleToUser(formData).pipe(first())
+    this.houseKeepingService.AssignModuleToUser(formData, Number(this.selectedUser)).pipe(first())
     .subscribe(
       (x: any) => {
         this.spinner.hide();
