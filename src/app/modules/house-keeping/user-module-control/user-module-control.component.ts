@@ -3,60 +3,150 @@ import { FormControl, FormGroup, Validators } from '@angular/forms';
 import { NgxSpinnerService } from 'ngx-spinner';
 import { first } from 'rxjs/operators';
 import { HouseKeepingService } from '../house-keeping.service';
+import { ToastrService } from 'ngx-toastr';
+
+import { ModuleListByUser, Module } from '../../Models/HoseKeepingModel';
 
 @Component({
   selector: 'app-user-module-control',
   templateUrl: './user-module-control.component.html',
-  styleUrls: ['./user-module-control.component.css']
+  styleUrls: ['./user-module-control.component.css'],
 })
 export class UserModuleControlComponent implements OnInit {
-  dataList =[];
+  allModuleList: Module[] = [];
   userlist = [];
+  selectedUser: any = null;
+  selectedUserModule: ModuleListByUser[] = [];
+  selectedUserModulePermissionList: any = [];
 
   ModuleControlForm: FormGroup;
-  module:string = "3"
-  constructor(private houseKeepingService: HouseKeepingService, private spinner: NgxSpinnerService) { }
+  module: string = '3';
+  constructor(
+    private houseKeepingService: HouseKeepingService,
+    private spinner: NgxSpinnerService,
+    private toastr: ToastrService
+  ) {}
 
   ngOnInit(): void {
     // this.getModuleList();
+    this.GetAllModule();
     this.GetUserList();
-   this.initializeForm()
+    this.initializeForm();
   }
 
-  private initializeForm(){
+  private initializeForm() {
     this.ModuleControlForm = new FormGroup({
-      IDNumber: new FormControl("", [Validators.required]),
-      selectedOptionCode: new FormControl("0"),
+      IDNumber: new FormControl('', [Validators.required]),
+      selectedOptionCode: new FormControl('0'),
     });
   }
 
-//Get the all Module Name 
-  // getModuleList = () => {
-  //   this.spinner.show();
-  //   this.houseKeepingService.GetAllModule('Module').pipe(first()).subscribe((x: any) => {
-  //     this.spinner.hide();
-  //     this.dataList = x;
-  //   }, err => {
-  //     this.spinner.hide();
-  //   })
-  // }
+  //Get the all Module Name
+  GetAllModule = () => {
+    this.spinner.show();
+    this.houseKeepingService
+      .GetAllModule()
+      .pipe(first())
+      .subscribe(
+        (x: any) => {
+          this.spinner.hide();
+          this.allModuleList = x;
+        },
+        (err) => {
+          this.spinner.hide();
+        }
+      );
+  };
 
-// Get User Information List 
-GetUserList = () => {
-  this.spinner.show();
-  this.houseKeepingService
-    .GetUserList('UserMaintenance')
-    .pipe(first())
+  // Get User Information List
+  //SystemControl/Module/GetModulesByUserId?userId=2
+
+  onOptionsSelected = (event) => {
+    const value = event.target.value;
+    this.selectedUser = value;
+    this.getModulesByUser(this.selectedUser);
+  };
+  getModulesByUser = (user) => {
+    this.spinner.show();
+    this.houseKeepingService
+      .GetModulesByUserId(user)
+      .pipe(first())
+      .subscribe(
+        (x: any) => {
+          this.spinner.hide();
+          this.selectedUserModule = x;
+          let data = [];
+          this.allModuleList.map((module: Module) => {
+            let checkModule = this.selectedUserModule.find(
+              (x) => x.ModuleNo == module.Id
+            );
+            if (checkModule) {
+              module['permission'] = true;
+            } else {
+              module['permission'] = false;
+            }
+            data.push(module);
+          });
+          this.selectedUserModulePermissionList = data;
+          console.log(
+            this.selectedUserModulePermissionList,
+            this.selectedUserModule
+          );
+        },
+        (err) => {
+          this.spinner.hide();
+        }
+      );
+  };
+  permissionChange = (value) => {
+    let list = this.selectedUserModulePermissionList;
+    let toBeUpdated = [];
+    list.map((x) => {
+      if (x.Id == value.Id) {
+        x.permission = !x.permission;
+      }
+      toBeUpdated.push(x);
+    });
+    this.selectedUserModulePermissionList = toBeUpdated;
+  };
+  GetUserList = () => {
+    this.spinner.show();
+    this.houseKeepingService
+      .GetUserList('UserMaintenance')
+      .pipe(first())
+      .subscribe(
+        (x: any) => {
+          this.spinner.hide();
+          this.userlist = x;
+        },
+        (err) => {
+          this.spinner.hide();
+        }
+      );
+  };
+  updatePermission = () => {
+    if(!this.selectedUser){
+      this.toastr.warning("No User is selected !", "Warning");
+      return;
+    }
+    let formData = {
+      userId: Number(this.selectedUser),
+      data: this.selectedUserModulePermissionList.filter((x)=>x.permission==true),
+    };
+
+    this.spinner.show();
+    this.houseKeepingService.AssignModuleToUser(formData).pipe(first())
     .subscribe(
       (x: any) => {
         this.spinner.hide();
-        this.userlist = x;
-        console.log(this.userlist);
+        this.toastr.success("Permission Updated !", "Success");
       },
       (err) => {
         this.spinner.hide();
       }
     );
-};
 
+
+    console.log(formData);
+  };
 }

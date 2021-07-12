@@ -79,4 +79,21 @@ export class HouseKeepingService {
       body
     );
   }
+
+  public GetModulesByUserId(data) {
+    return this.httpClient.get(createUrl(`SystemControl/Module/GetModulesByUserId?userId=${data}`));
+  }
+
+  public GetAllModule(){
+    return this.httpClient.get(createUrl(`SystemControl/Module/GetAllModule`));
+  }
+  public AssignModuleToUser(data){
+    return this.httpClient.post(
+      createUrl(`SystemControl/Module/AssignedModules`),
+      data
+    );
+  }
+
+
+
 }

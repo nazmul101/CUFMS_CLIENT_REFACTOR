@@ -8,19 +8,20 @@
                     formControlName="IDNumber" name="IDNumber">
             </div>
             <div class="form-group col-md-6">
-                <select formControlName="selectedOptionCode"  class="form-control">
+                <select formControlName="selectedOptionCode"  class="form-control"[(ngModel)]="selectedUser"
+                (change)='onOptionsSelected($event)'>
                     <option value="0">-Select-</option>
-                    <option *ngFor="let item of userlist" [value]="item.Id">{{item.IdsName}}
+                    <option *ngFor="let item of userlist" [value]="item.IdsNo">{{item.IdsName}}
                     </option>
                 </select>
             </div>
         </div>
-        
-        <div class="buttons">           
-            <button type="button" class="ml-5 btn">Save</button>
+
+        <div class="buttons">
+            <button type="button" class="ml-5 btn" (click)="updatePermission()">Save</button>
         </div>
     </form>
-    
+
     <div  class="mx-auto mt-1 mt-5 col-md-5 set-height">
         <table id="Data">
             <tr>
@@ -28,8 +29,8 @@
                 <th>ModuleNo</th>
                 <th>ModuleName</th>
             </tr>
-            <tr *ngFor="let item of dataList">
-                <td><Input type="checkbox"/></td>
+            <tr *ngFor="let item of selectedUserModulePermissionList">
+                <td><Input type="checkbox" [checked]="item.permission" (change)="permissionChange(item)"/></td>
                 <td>{{item.Id}}</td>
                 <td>{{item.Description}}</td>
             </tr>
