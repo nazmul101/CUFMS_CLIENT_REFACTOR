@@ -30,6 +30,7 @@ import { GenerateUserMenuAccessibilityComponent } from './generate-user-menu-acc
 import { InitializeUserIdComponent } from './initialize-user-id/initialize-user-id.component';
 import { ResetUserPasswardComponent } from './reset-user-passward/reset-user-passward.component';
 import { UserTransactionLimitAccessibilityComponent } from './user-transaction-limit-accessibility/user-transaction-limit-accessibility.component';
+import { AccountTypeMaintenanceComponent } from './account-type-maintenance/account-type-maintenance.component';
 
 @NgModule({
   declarations: [
@@ -57,6 +58,7 @@ import { UserTransactionLimitAccessibilityComponent } from './user-transaction-l
     InitializeUserIdComponent,
     ResetUserPasswardComponent,
     UserTransactionLimitAccessibilityComponent,
+    AccountTypeMaintenanceComponent,
   ],
   imports: [
     CommonModule,

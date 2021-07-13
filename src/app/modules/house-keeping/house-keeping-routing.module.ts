@@ -28,6 +28,7 @@ import { GenerateUserMenuAccessibilityComponent } from './generate-user-menu-acc
 import { InitializeUserIdComponent } from './initialize-user-id/initialize-user-id.component';
 import { ResetUserPasswardComponent } from './reset-user-passward/reset-user-passward.component';
 import { UserTransactionLimitAccessibilityComponent } from './user-transaction-limit-accessibility/user-transaction-limit-accessibility.component';
+import { AccountTypeMaintenanceComponent } from './account-type-maintenance/account-type-maintenance.component';
 
 const routes: Routes = [
   { path: '', component: HouseKeepingComponent },
@@ -78,6 +79,7 @@ const routes: Routes = [
   { path: 'reset-user-passward', component: ResetUserPasswardComponent },
   { path: 'reset-user-passward', component: ResetUserPasswardComponent },
   { path: 'user-transaction-limit-accessibility', component: UserTransactionLimitAccessibilityComponent },
+  { path: 'account-type-maintenance', component: AccountTypeMaintenanceComponent },
 ];
 
 @NgModule({
