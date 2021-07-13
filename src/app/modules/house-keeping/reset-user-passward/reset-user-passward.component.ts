@@ -3,6 +3,7 @@ import { FormControl, FormGroup, Validators } from '@angular/forms';
 import { NgxSpinnerService } from 'ngx-spinner';
 import { first } from 'rxjs/operators';
 import { HouseKeepingService } from '../house-keeping.service';
+import { ToastrService } from 'ngx-toastr';
 
 @Component({
   selector: 'app-reset-user-passward',
@@ -11,18 +12,18 @@ import { HouseKeepingService } from '../house-keeping.service';
 })
 export class ResetUserPasswardComponent implements OnInit {
   userlist = [];
-  password =[];
+  password = [];
   ResetPasswordControlForm: FormGroup;
   selectedCode: any = null;
   module: string = '3';
   constructor(
     private houseKeepingService: HouseKeepingService,
-    private spinner: NgxSpinnerService
+    private spinner: NgxSpinnerService,
   ) {}
 
   ngOnInit(): void {
     this.GetUserList();
-   this.initializeForm()
+    this.initializeForm();
   }
 
   private initializeForm() {
@@ -59,8 +60,7 @@ export class ResetUserPasswardComponent implements OnInit {
       .subscribe(
         (x: any) => {
           this.spinner.hide();
-          this.password = x;
-          console.log(this.password);
+          console.log("------->",x);
         },
         (err) => {
           this.spinner.hide();
@@ -68,41 +68,43 @@ export class ResetUserPasswardComponent implements OnInit {
       );
   };
 
-  
   changeSelectValue = (e) => {
     if (e.target.value) {
-      let selectedCode = this.userlist.find((x) => x.IdsNo == this.ResetPasswordControlForm.get('IdsNo').value);
+      let selectedCode = this.userlist.find(
+        (x) => x.IdsNo == this.ResetPasswordControlForm.get('IdsNo').value
+      );
       if (selectedCode) {
         this.ResetPasswordControlForm.patchValue({
           selectedOptionCode: selectedCode.IdsNo,
-        })
+        });
         this.selectedCode = selectedCode.IdsNo;
-      }
-      else{
+      } else {
         this.ResetPasswordControlForm.patchValue({
           selectedOptionCode: 0,
-          IdsNo:'',         
+          IdsNo: '',
         });
-        
       }
       console.log(selectedCode);
     }
-  }
+  };
 
-  // Select Change Handler 
+  // Select Change Handler
 
   selectChangeHandler(event: any) {
-    let ChangeSelectedOption = (event.target.value);
+    let ChangeSelectedOption = event.target.value;
     if (ChangeSelectedOption) {
-      let selectedCode = this.userlist.find((x) => x.IdsNo == ChangeSelectedOption);
+      let selectedCode = this.userlist.find(
+        (x) => x.IdsNo == ChangeSelectedOption
+      );
       this.ResetPasswordControlForm.patchValue({
         selectedOptionCode: selectedCode.IdsNo,
-        IdsNo:selectedCode.IdsNo==0?"": selectedCode.IdsNo
+        IdsNo: selectedCode.IdsNo == 0 ? '' : selectedCode.IdsNo,
       });
       this.selectedCode = selectedCode.IdsNo;
-      console.log(selectedCode);
     }
   }
-  
 
+  resetPassword = () => {
+    this.GetUserPassword(this.selectedCode)
+  };
 }
