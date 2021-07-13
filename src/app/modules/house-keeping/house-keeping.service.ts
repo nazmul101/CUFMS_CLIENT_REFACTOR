@@ -94,6 +94,7 @@ export class HouseKeepingService {
     );
   }
 
-
-
+  public GetUserPassword(user) {
+    return this.httpClient.get(createUrl(`SystemControl/UserMaintenance/UserResetPassword?userId=${user}`));
+  }
 }

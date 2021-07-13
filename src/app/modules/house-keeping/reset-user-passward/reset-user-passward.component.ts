@@ -11,6 +11,7 @@ import { HouseKeepingService } from '../house-keeping.service';
 })
 export class ResetUserPasswardComponent implements OnInit {
   userlist = [];
+  password =[];
   ResetPasswordControlForm: FormGroup;
   selectedCode: any = null;
   module: string = '3';
@@ -49,22 +50,38 @@ export class ResetUserPasswardComponent implements OnInit {
       );
   };
 
+  //Reset password
+  GetUserPassword = (user) => {
+    this.spinner.show();
+    this.houseKeepingService
+      .GetUserPassword(user)
+      .pipe(first())
+      .subscribe(
+        (x: any) => {
+          this.spinner.hide();
+          this.password = x;
+          console.log(this.password);
+        },
+        (err) => {
+          this.spinner.hide();
+        }
+      );
+  };
+
+  
   changeSelectValue = (e) => {
     if (e.target.value) {
       let selectedCode = this.userlist.find((x) => x.IdsNo == this.ResetPasswordControlForm.get('IdsNo').value);
       if (selectedCode) {
         this.ResetPasswordControlForm.patchValue({
           selectedOptionCode: selectedCode.IdsNo,
-          
         })
         this.selectedCode = selectedCode.IdsNo;
-       
       }
       else{
         this.ResetPasswordControlForm.patchValue({
           selectedOptionCode: 0,
-          IdsNo:'',
-          
+          IdsNo:'',         
         });
         
       }
@@ -72,7 +89,7 @@ export class ResetUserPasswardComponent implements OnInit {
     }
   }
 
-  // IdsNo
+  // Select Change Handler 
 
   selectChangeHandler(event: any) {
     let ChangeSelectedOption = (event.target.value);
