@@ -11,14 +11,15 @@
           type="text"
           class="form-control"
           id="ID Nummber"
-          formControlName="IDNumber"
+          formControlName="IdsNo"
           name="IDNumber"
+          (focusout)="changeSelectValue($event)"
         />
       </div>
       <div class="form-group col-md-6">
-        <select formControlName="selectedOptionCode" class="form-control">
+        <select formControlName="selectedOptionCode"  (change)="selectChangeHandler($event)" class="form-control">
           <option value="0">-Select-</option>
-          <option *ngFor="let item of userlist" [value]="item.Id">
+          <option *ngFor="let item of userlist" [value]="item.IdsNo">
             {{ item.IdsName }}
           </option>
         </select>
