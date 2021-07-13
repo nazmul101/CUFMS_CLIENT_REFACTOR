@@ -64,6 +64,14 @@ input {
   background-color: #ddd;
 }
 
+.iframeStyle{
+    height: 1842px;
+    width: 100%;
+    z-index: 20;
+    position: relative;
+    margin-top: 50px;
+}
+
 #Data th {
   padding-top: 12px;
   padding-bottom: 12px;
