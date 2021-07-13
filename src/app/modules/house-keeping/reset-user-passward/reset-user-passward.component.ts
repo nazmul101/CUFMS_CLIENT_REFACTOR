@@ -12,6 +12,7 @@ import { HouseKeepingService } from '../house-keeping.service';
 export class ResetUserPasswardComponent implements OnInit {
   userlist = [];
   ResetPasswordControlForm: FormGroup;
+  selectedCode: any = null;
   module: string = '3';
   constructor(
     private houseKeepingService: HouseKeepingService,
@@ -25,7 +26,7 @@ export class ResetUserPasswardComponent implements OnInit {
 
   private initializeForm() {
     this.ResetPasswordControlForm = new FormGroup({
-      IDNumber: new FormControl('', [Validators.required]),
+      IdsNo: new FormControl('', [Validators.required]),
       selectedOptionCode: new FormControl('0'),
     });
   }
@@ -47,4 +48,44 @@ export class ResetUserPasswardComponent implements OnInit {
         }
       );
   };
+
+  changeSelectValue = (e) => {
+    if (e.target.value) {
+      let selectedCode = this.userlist.find((x) => x.IdsNo == this.ResetPasswordControlForm.get('IdsNo').value);
+      if (selectedCode) {
+        this.ResetPasswordControlForm.patchValue({
+          selectedOptionCode: selectedCode.IdsNo,
+          
+        })
+        this.selectedCode = selectedCode.IdsNo;
+       
+      }
+      else{
+        this.ResetPasswordControlForm.patchValue({
+          selectedOptionCode: 0,
+          IdsNo:'',
+          
+        });
+        
+      }
+      console.log(selectedCode);
+    }
+  }
+
+  // IdsNo
+
+  selectChangeHandler(event: any) {
+    let ChangeSelectedOption = (event.target.value);
+    if (ChangeSelectedOption) {
+      let selectedCode = this.userlist.find((x) => x.IdsNo == ChangeSelectedOption);
+      this.ResetPasswordControlForm.patchValue({
+        selectedOptionCode: selectedCode.IdsNo,
+        IdsNo:selectedCode.IdsNo==0?"": selectedCode.IdsNo
+      });
+      this.selectedCode = selectedCode.IdsNo;
+      console.log(selectedCode);
+    }
+  }
+  
+
 }
