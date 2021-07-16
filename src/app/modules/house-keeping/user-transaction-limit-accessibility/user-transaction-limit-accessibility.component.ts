@@ -10,6 +10,7 @@ import { HouseKeepingService } from '../house-keeping.service';
   styleUrls: ['./user-transaction-limit-accessibility.component.css'],
 })
 export class UserTransactionLimitAccessibilityComponent implements OnInit {
+  transactionamount:String = ""
   userlist = [];
   datalist = [];
   transactionControlForm: FormGroup;
@@ -94,6 +95,7 @@ export class UserTransactionLimitAccessibilityComponent implements OnInit {
       });
       this.selectedCode = selectedCode.IdsNo;
       this.submitButtonText = selectedCode.IdsNo == 0 ? 'Submit' : 'Update';
+      this.transactionLimit()
     }
     console.log(this.selectedCode);
   }
@@ -107,6 +109,7 @@ export class UserTransactionLimitAccessibilityComponent implements OnInit {
         (x: any) => {
           this.spinner.hide();
           this.datalist = x;
+          this.transactionamount = x.LIdsCashCredit;
           console.log('------>', this.datalist);
         },
         (err) => {
@@ -117,6 +120,5 @@ export class UserTransactionLimitAccessibilityComponent implements OnInit {
 
   transactionLimit = () => {
     this.GetTransactionLimit(this.selectedCode);
-    console.log(this.selectedCode);
   };
 }
