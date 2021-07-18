@@ -3,6 +3,7 @@ import { FormControl, FormGroup, Validators } from '@angular/forms';
 import { NgxSpinnerService } from 'ngx-spinner';
 import { first } from 'rxjs/operators';
 import { HouseKeepingService } from '../house-keeping.service';
+import { ToastrService } from 'ngx-toastr';
 
 @Component({
   selector: 'app-user-transaction-limit-accessibility',
@@ -10,9 +11,7 @@ import { HouseKeepingService } from '../house-keeping.service';
   styleUrls: ['./user-transaction-limit-accessibility.component.css'],
 })
 export class UserTransactionLimitAccessibilityComponent implements OnInit {
-  transactionamount:String = ""
   userlist = [];
-  datalist = [];
   transactionControlForm: FormGroup;
   selectedCode: any = null;
   transaction: any = null;
@@ -21,13 +20,14 @@ export class UserTransactionLimitAccessibilityComponent implements OnInit {
   module: string = '3';
   constructor(
     private houseKeepingService: HouseKeepingService,
-    private spinner: NgxSpinnerService
-  ) {}
+    private spinner: NgxSpinnerService,
+    private toastr: ToastrService
+  ) { }
 
   ngOnInit(): void {
     this.GetUserList();
-    this.transactionLimit();
-   this.initializeForm();
+    this.GetTransactionLimit(this.selectedCode);
+    this.initializeForm();
   }
   private initializeForm() {
     this.submitButtonText = 'Submit';
@@ -69,6 +69,7 @@ export class UserTransactionLimitAccessibilityComponent implements OnInit {
         });
         this.selectedCode = selectedCode.IdsNo;
         this.submitButtonText = 'Update';
+        this.GetTransactionLimit(this.selectedCode);
       } else {
         this.transactionControlForm.patchValue({
           selectedOptionCode: 0,
@@ -95,10 +96,12 @@ export class UserTransactionLimitAccessibilityComponent implements OnInit {
       });
       this.selectedCode = selectedCode.IdsNo;
       this.submitButtonText = selectedCode.IdsNo == 0 ? 'Submit' : 'Update';
-      this.transactionLimit()
+      this.GetTransactionLimit(this.selectedCode);
     }
     console.log(this.selectedCode);
   }
+
+  // Get Infromation by UserID 
 
   GetTransactionLimit = (user) => {
     this.spinner.show();
@@ -108,9 +111,12 @@ export class UserTransactionLimitAccessibilityComponent implements OnInit {
       .subscribe(
         (x: any) => {
           this.spinner.hide();
-          this.datalist = x;
-          this.transactionamount = x.LIdsCashCredit;
-          console.log('------>', this.datalist);
+          this.transactionControlForm.patchValue({
+            LIdsCashCredit: x.LIdsCashCredit,
+            LIdsCashDebit: x.LIdsCashDebit,
+            LIdsTrfCredit: x.LIdsTrfCredit,
+            LIdsTrfDebit: x.LIdsTrfDebit,
+          });
         },
         (err) => {
           this.spinner.hide();
@@ -118,7 +124,20 @@ export class UserTransactionLimitAccessibilityComponent implements OnInit {
       );
   };
 
-  transactionLimit = () => {
-    this.GetTransactionLimit(this.selectedCode);
-  };
+
+  // Update User Transaction Limit 
+
+  UpdateUserTransactionLimit = () => {
+    this.spinner.show();
+    var formValue=this.transactionControlForm.value;
+    var test;
+    this.houseKeepingService.UpdateTransactionLimit(test).pipe(first()).subscribe((x:any) => {
+      this.initializeForm();
+      this.spinner.hide();
+      this.toastr.success("Information Updated !", "Success");
+    }, err => {
+      this.spinner.hide();
+      this.toastr.error("Something Went Wrong !", "Error");
+    })
+  }
 }

@@ -81,3 +81,8 @@ export interface Module {
   Id: Number;
   Description: String;
 }
+
+export interface UserTransactionLimit{
+  IdsNo: Number;
+  
+}

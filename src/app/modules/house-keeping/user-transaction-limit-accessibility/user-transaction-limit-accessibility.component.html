@@ -3,7 +3,8 @@
     [formGroup]="transactionControlForm"
     class="mx-auto mt-5 border col-md-10 main-container"
   >
-    <p class="mt-1 bg-dark title">User Initialize</p>
+    <p class="mt-1 bg-dark title">
+      Transaction Limit</p>
     <div class="ml-1 form-row">
       <label for="IdsNo" class="col-sm-5 col-form-label">Ids No:</label>
       <div class="form-group col-sm-4">
@@ -31,7 +32,6 @@
       >
       <div class="col-sm-7">
         <input
-          [(ngModel)]="transactionamount"
           type="text"
           class="form-control"
           id="transactionamount"
@@ -79,8 +79,7 @@
       </div>
     </div>
     <div class="buttons col-md-12">
-      <button type="button" class="btn">{{submitButtonText}}</button>
-      <button type="button"  class="btn">All</button>
+      <button type="button" (click)="UpdateUserTransactionLimit()" class="btn">{{submitButtonText}}</button>
     </div>
   </form>
 </app-main-wrapper>
