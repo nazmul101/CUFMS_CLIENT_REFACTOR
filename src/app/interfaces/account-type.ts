@@ -2,10 +2,10 @@
 import { IdDescription } from "./id-description";
 
 export class ShowHideAccountTypeField{
-    ShowAccountType:boolean;
-    ShowDepositMode:boolean;
-    ShowWeeklyDay:boolean;
-    ShowFineMode:boolean;
+    ShowAccountType:boolean=true;
+    ShowDepositMode:boolean=false;
+    ShowWeeklyDay:boolean=false;
+    ShowFineMode:boolean=false;
     ShowUpdateButton:boolean;
 }
 
@@ -18,12 +18,14 @@ export class AccountTypeInputHelp extends ShowHideAccountTypeField{
     AccountModeList: IdDescription[];
     AccountClassList: IdDescription[];
     ProvisionList: IdDescription[];
-    TransactionTypeList: IdDescription[]
+    TransactionTypeList: IdDescription[];
+    PaymentModeList: IdDescription[];
+    FineModeList: IdDescription[];
 }
 
 export class AccountTypeViewModel extends ShowHideAccountTypeField{
 
-    Details:AccountTypeDetailsModel;
+    Details:AccountTypeDetailsModel=new AccountTypeDetailsModel();
     MendatoryDepartmentFlag:string;
     ProductGLDesc:string;
     ProvisionGLDesc:string;
@@ -42,42 +44,40 @@ export class AccountTypeViewModel extends ShowHideAccountTypeField{
     ErrorMessage:string;
 }
 
-export interface AccountTypeDetailsModel{
-    AccTypeCode:number;
+export class AccountTypeDetailsModel{
+    AccTypeCode:number=0;
     AccTypeGuaranty:number;
-    AccCorrType:number;
+    AccCorrType:number=0;
     AccTypeDescription:string;
     AccTypeShortDescription:string;
-    AccTypeClass:number;
+    AccTypeClass:number=0;
     AccTypeClassDesc:string;
-    AccFlag:number;
-    AccTypeMode:number;
+    AccFlag:number=0;
+    AccTypeMode:number=0;
     AccCertNo:number;
     AccessT1:number;
     AccessT2:number;
     AccessT3:number;
-    AccProvisionMode:number;
+    AccProvisionMode:number=0;
     AccDepositMode:number;
     AccDepositModeDesc:string;
-
-    AccWeeklyDay:number;
+    AccExpenseMode:number=0;
+    AccWeeklyDay:number=0;
     AccDepRoundingBy:number;
+    AccFineMode:number=0;
+
     AccProductGLCode:number;
     AccProvisionGLCode:number;
     AccInterestGLCode:number;
     AccExcessIntGLCode:number;
     AccExpenseGLCode:number;
     AccFineGLCode:number;
-
     AccClosingFeeGLCode:number;
     AccProcessFeeGLCode:number;
     AccDepositFeeGLCode:number;
     AccBonusGLCode:number;
     AccSuretyGLCode:number;
     AccSuretyIntGLCode:number;
-    AccFineMode:number;
-    AccExpenseMode:number;
-
 }
 
 export interface AccountTypeDisplayModel{
@@ -88,4 +88,20 @@ export interface AccountTypeDisplayModel{
 
 export interface AccountTypeGLDetailsModel extends IdDescription{
     Message:string;
+    Invalid:boolean;
+}
+
+export enum AccountTypeGLType{
+        ProductGLCode=1,
+        ProvisionGLCode=2,
+        InterestGLCode=3,
+        ExcessIntGLCode=4,
+        ExpenseGLCode=5,
+        SuretyGLCode=6,
+        SuretyIntGLCode=7,
+        BonusGLCode=8,
+        FineGLCode=9,
+        ClosingFeeGLCode=10,
+        ProcessFeeGLCode=11,
+        DepositFeeGLCode=12
 }

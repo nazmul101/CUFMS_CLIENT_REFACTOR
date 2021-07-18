@@ -2,8 +2,10 @@ import { Component, OnInit, OnDestroy } from '@angular/core';
 import { Subject } from 'rxjs';
 import { takeUntil } from 'rxjs/operators';
 import { FormControl, FormGroup, Validators } from '@angular/forms';
-import { AccountTypeDisplayModel, AccountTypeInputHelp, AccountTypeViewModel } from 'src/app/interfaces/account-type';
+import { AccountTypeDisplayModel, AccountTypeGLDetailsModel, AccountTypeGLType, AccountTypeInputHelp, AccountTypeViewModel } from 'src/app/interfaces/account-type';
 import { AccountTypeService } from 'src/app/services/account-type.service';
+import { NgxSpinnerService } from 'ngx-spinner';
+import { ToastrService } from 'ngx-toastr';
 
 @Component({
   selector: 'app-account-type-maintenance',
@@ -11,47 +13,152 @@ import { AccountTypeService } from 'src/app/services/account-type.service';
   styleUrls: ['./account-type-maintenance.component.css']
 })
 export class AccountTypeMaintenanceComponent implements OnInit, OnDestroy {
-  module:string = "3";
+  module: string = "3";
   private destroy$: Subject<void> = new Subject<void>();
-  public inputHelpData: AccountTypeInputHelp=new AccountTypeInputHelp();
-  public dataList: AccountTypeDisplayModel[]=[];
-  public detailsData: AccountTypeViewModel=new AccountTypeViewModel();
+  public inputHelpData: AccountTypeInputHelp = new AccountTypeInputHelp();
+  public dataList: AccountTypeDisplayModel[] = [];
+  public detailsData: AccountTypeViewModel = new AccountTypeViewModel();
   accountTypeForm: FormGroup;
 
-  constructor(private accountTypeService:AccountTypeService) {
-
-   }
+  constructor(private accountTypeService: AccountTypeService,
+    private spinner: NgxSpinnerService,
+    private toaster: ToastrService) {
+  }
 
   ngOnInit(): void {
     this.initializeForm();
     this.accountTypeService.getInputHelp().pipe(takeUntil(this.destroy$)).subscribe(data => {
-      this.inputHelpData=data;
-  });
-  }
-
-  private initializeForm(){
-    this.accountTypeForm = new FormGroup({
-      AccTypeCode: new FormControl("", [Validators.required]),
-      AccTypeDescription: new FormControl("")
+      this.inputHelpData = data;
     });
   }
 
-  public loadAllData(){
-    this.accountTypeService.getViewDisplayList().pipe(takeUntil(this.destroy$)).subscribe(data => {
-      this.dataList=data;
-  });
+  private initializeForm() {
+    var data = this.detailsData;
+    this.accountTypeForm = new FormGroup({
+      AccTypeCode: new FormControl(data.Details.AccTypeCode, [Validators.required]),
+      AccTypeDescription: new FormControl(data.Details.AccTypeDescription),
+      AccTypeShortDescription: new FormControl(data.Details.AccTypeShortDescription),
+      AccTypeClass: new FormControl(data.Details.AccTypeClass),
+      AccTypeClassDesc: new FormControl(data.Details.AccTypeClassDesc),
+      AccFlag: new FormControl(data.Details.AccFlag),
+      AccTypeMode: new FormControl(data.Details.AccTypeMode),
+      AccCorrType: new FormControl(data.Details.AccCorrType),
+      AccDepRoundingBy: new FormControl(data.Details.AccDepRoundingBy),
+      AccProvisionMode: new FormControl(data.Details.AccProvisionMode),
+      AccExpenseMode: new FormControl(data.Details.AccExpenseMode),
+      AccWeeklyDay: new FormControl(data.Details.AccWeeklyDay),
+      AccFineMode: new FormControl(data.Details.AccFineMode),
+
+      AccProductGLCode: new FormControl(data.Details.AccProductGLCode),
+      AccProvisionGLCode: new FormControl(data.Details.AccProvisionGLCode),
+      AccInterestGLCode: new FormControl(data.Details.AccInterestGLCode),
+      AccExcessIntGLCode: new FormControl(data.Details.AccExcessIntGLCode),
+      AccExpenseGLCode: new FormControl(data.Details.AccExpenseGLCode),
+      AccSuretyGLCode: new FormControl(data.Details.AccSuretyGLCode),
+      AccSuretyIntGLCode: new FormControl(data.Details.AccSuretyIntGLCode),
+      AccBonusGLCode: new FormControl(data.Details.AccBonusGLCode),
+      AccFineGLCode: new FormControl(data.Details.AccFineGLCode),
+      AccClosingFeeGLCode: new FormControl(data.Details.AccClosingFeeGLCode),
+      AccProcessFeeGLCode: new FormControl(data.Details.AccProcessFeeGLCode),
+      AccDepositFeeGLCode: new FormControl(data.Details.AccDepositFeeGLCode)
+    });
   }
 
-  public getDetails(){
-    var fValue=this.accountTypeForm.value;
+  public loadAllData() {
+    this.accountTypeService.getViewDisplayList().pipe(takeUntil(this.destroy$)).subscribe(data => {
+      this.dataList = data;
+    });
+  }
+
+  public onGetDetails() {
+    this.spinner.show();
+    var fValue = this.accountTypeForm.value;
     this.accountTypeService.GetDetails(fValue.AccTypeCode).pipe(takeUntil(this.destroy$)).subscribe(data => {
-      this.detailsData=data;
-  });
+      this.detailsData = data;
+      this.initializeForm();
+      this.spinner.hide();
+    });
+  }
+
+  public onGetGlDetails(code: number, typeId: number) {
+    this.accountTypeService.getGLDetails(code, typeId).pipe(takeUntil(this.destroy$)).subscribe(data => {
+      if (data.Invalid) {
+        this.toaster.error(data.Message, "Error");
+      }
+      this.setGlControlValue(typeId, data);
+    });
+  }
+
+  private setGlControlValue(typeId: AccountTypeGLType, data: AccountTypeGLDetailsModel) {
+    switch (typeId) {
+      case AccountTypeGLType.ProductGLCode:
+        this.accountTypeForm.controls['AccProductGLCode'].setValue(data.Id);
+        this.detailsData.ProductGLDesc = data.Description;
+        break;
+      case AccountTypeGLType.ProvisionGLCode:
+        this.accountTypeForm.controls['AccProvisionGLCode'].setValue(data.Id);
+        this.detailsData.ProvisionGLDesc = data.Description;
+        break;
+      case AccountTypeGLType.InterestGLCode:
+        this.accountTypeForm.controls['AccInterestGLCode'].setValue(data.Id);
+        this.detailsData.InterestGLDesc = data.Description;
+        break;
+      case AccountTypeGLType.ExcessIntGLCode:
+        this.accountTypeForm.controls['AccExcessIntGLCode'].setValue(data.Id);
+        this.detailsData.ExcessIntGLDesc = data.Description;
+        break;
+      case AccountTypeGLType.ExpenseGLCode:
+        this.accountTypeForm.controls['AccExpenseGLCode'].setValue(data.Id);
+        this.detailsData.ExpenseGLDesc = data.Description;
+        break;
+      case AccountTypeGLType.SuretyGLCode:
+        this.accountTypeForm.controls['AccSuretyGLCode'].setValue(data.Id);
+        this.detailsData.AccSuretyGLDesc = data.Description;
+        break;
+      case AccountTypeGLType.SuretyIntGLCode:
+        this.accountTypeForm.controls['AccSuretyIntGLCode'].setValue(data.Id);
+        this.detailsData.AccSuretyIntGLDesc = data.Description;
+        break;
+      case AccountTypeGLType.BonusGLCode:
+        this.accountTypeForm.controls['AccBonusGLCode'].setValue(data.Id);
+        this.detailsData.AccBonusGLDesc = data.Description;
+        break;
+      case AccountTypeGLType.FineGLCode:
+        this.accountTypeForm.controls['AccFineGLCode'].setValue(data.Id);
+        this.detailsData.AccFineGLDesc = data.Description;
+        break;
+      case AccountTypeGLType.ClosingFeeGLCode:
+        this.accountTypeForm.controls['AccClosingFeeGLCode'].setValue(data.Id);
+        this.detailsData.AccClosingFeeGLDesc = data.Description;
+        break;
+      case AccountTypeGLType.ProcessFeeGLCode:
+        this.accountTypeForm.controls['AccProcessFeeGLCode'].setValue(data.Id);
+        this.detailsData.AccProcessFeeGLDesc = data.Description;
+        break;
+      case AccountTypeGLType.DepositFeeGLCode:
+        this.accountTypeForm.controls['AccDepositFeeGLCode'].setValue(data.Id);
+        this.detailsData.AccDepositFeeGLDesc = data.Description;
+        break;
+    }
+  }
+
+  public onUpdate() {
+    this.spinner.show();
+    var fValue = this.accountTypeForm.value;
+    this.accountTypeService.update(fValue).pipe(takeUntil(this.destroy$)).subscribe(res => {
+      if (res.Success) {
+        this.spinner.hide();
+        this.toaster.success("Information Updated !", "Success");
+      }
+    }, err => {
+      this.spinner.hide();
+      this.toaster.error("Something Went Wrong !", "Error");
+    });
   }
 
   ngOnDestroy(): void {
     this.destroy$.next();
     this.destroy$.complete();
-}
+  }
 
 }

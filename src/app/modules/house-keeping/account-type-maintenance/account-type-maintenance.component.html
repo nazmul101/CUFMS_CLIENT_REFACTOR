@@ -1,21 +1,21 @@
 <app-main-wrapper [module]="module">
 
   <div class="col-xl-8 col-md-8">
-    <div class="card">
-      <div class="card-header bg-primary">
-        <h3 class="card-title text-white mb-0">Account Type Maintenance</h3>
-      </div>
-      <div class="card-body">
-
-        <form [formGroup]='accountTypeForm' class="form-horizontal">
+    <form [formGroup]='accountTypeForm' class="form-horizontal">
+      <div class="card">
+        <div class="card-header bg-primary">
+          <h3 class="card-title text-white mb-0">Account Type Maintenance</h3>
+        </div>
+        <div class="card-body">
 
           <div class="form-group row">
             <label class="col-md-3 col-form-label">Account Type Code:</label>
             <div class="col-md-4">
-              <input type="text" class="form-control" name="AccTypeCode">
+              <input type="text" class="form-control" (change)="onGetDetails()"  formControlName="AccTypeCode">
+              <input type="text" class="form-control" style="display:none;" formControlName="AccTypeClassDesc">
             </div>
-            <div class="col-md-4">
-              <select class="form-control"  formControlName="AccTypeCode" (change)="getDetails()">
+            <div class="col-md-5">
+              <select class="form-control" formControlName="AccTypeCode" (change)="onGetDetails()">
                 <option value="0">-Select-</option>
                 <option *ngFor="let item of inputHelpData.AccountTypeList" [value]="item.Id">{{item.Description}}
                 </option>
@@ -24,28 +24,28 @@
           </div>
           <div class="form-group row">
             <label class="col-md-3 col-form-label">Description:</label>
-            <div class="col-md-8">
+            <div class="col-md-9">
               <input type="text" formControlName="AccTypeDescription" class="form-control">
             </div>
           </div>
           <div class="form-group row">
             <label class="col-md-3 col-form-label">Short Description:</label>
             <div class="col-md-3">
-              <input type="text" class="form-control">
+              <input type="text" class="form-control" formControlName="AccTypeShortDescription">
             </div>
           </div>
           <div class="form-group row">
-            <label class="col-md-3 col-form-label" >Account Type Class:</label>
+            <label class="col-md-3 col-form-label">Account Type Class:</label>
             <div class="col-md-3">
-              <select class="form-control" disabled>
+              <select class="form-control" disabled formControlName="AccTypeClass">
                 <option value="0">-Select-</option>
                 <option *ngFor="let item of inputHelpData.AccountClassList" [value]="item.Id">{{item.Description}}
                 </option>
               </select>
             </div>
             <label class="col-md-2 col-form-label">Account Flag:</label>
-            <div class="col-md-3">
-              <select class="form-control">
+            <div class="col-md-4">
+              <select class="form-control" formControlName="AccFlag">
                 <option value="0">-Select-</option>
                 <option *ngFor="let item of inputHelpData.AccountFlagList" [value]="item.Id">{{item.Description}}
                 </option>
@@ -56,15 +56,15 @@
           <div class="form-group row">
             <label class="col-md-3 col-form-label">Account Mode:</label>
             <div class="col-md-3">
-              <select class="form-control">
+              <select class="form-control" formControlName="AccTypeMode">
                 <option value="0">-Select-</option>
                 <option *ngFor="let item of inputHelpData.AccountModeList" [value]="item.Id">{{item.Description}}
                 </option>
               </select>
             </div>
             <label class="col-md-2 col-form-label">Corr. A/c Type:</label>
-            <div class="col-md-3">
-              <select class="form-control">
+            <div class="col-md-4">
+              <select class="form-control" formControlName="AccCorrType">
                 <option value="0">-Select-</option>
                 <option *ngFor="let item of inputHelpData.CorrAccountTypeList" [value]="item.Id">{{item.Description}}
                 </option>
@@ -75,12 +75,11 @@
           <div class="form-group row">
             <label class="col-md-3 col-form-label">Deposit Rounding By:</label>
             <div class="col-md-3">
-              <input type="text" class="form-control">
+              <input type="text" class="form-control" formControlName="AccDepRoundingBy">
             </div>
             <label class="col-md-2 col-form-label">Provision:</label>
-            <div class="col-md-3">
-              <select class="form-control">
-                <option value="0">-Select-</option>
+            <div class="col-md-4">
+              <select class="form-control" formControlName="AccProvisionMode">
                 <option *ngFor="let item of inputHelpData.ProvisionList" [value]="item.Id">{{item.Description}}
                 </option>
               </select>
@@ -88,26 +87,172 @@
 
           </div>
           <div class="form-group row">
+            <label class="col-md-3 col-form-label" *ngIf="detailsData.ShowWeeklyDay">Payment Mode:</label>
+            <div class="col-md-3" *ngIf="detailsData.ShowWeeklyDay">
+              <select class="form-control" formControlName="AccWeeklyDay">
+                <option value="0">-Select-</option>
+                <option *ngFor="let item of inputHelpData.PaymentModeList" [value]="item.Id">{{item.Description}}
+                </option>
+              </select>
+            </div>
+
             <label class="col-md-3 col-form-label">Expense Transaction:</label>
             <div class="col-md-3">
-              <select class="form-control">
-                <option value="0">-Select-</option>
+              <select class="form-control" formControlName="AccExpenseMode">
                 <option *ngFor="let item of inputHelpData.TransactionTypeList" [value]="item.Id">{{item.Description}}
                 </option>
               </select>
             </div>
           </div>
 
+          <div class="form-group row" *ngIf="detailsData.ShowFineMode">
+            <label class="col-md-3 col-form-label">Fine Mode:</label>
+            <div class="col-md-3">
+              <select class="form-control" formControlName="AccFineMode">
+                <option *ngFor="let item of inputHelpData.FineModeList" [value]="item.Id">{{item.Description}}
+                </option>
+              </select>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h4 class="card-title mb-0">GL Code Setup Maintenance</h4>
+        </div>
+        <div class="card-body">
+          <div class="form-group row">
+            <label class="col-md-4 col-form-label">Product GL Code :</label>
+            <div class="col-md-3">
+              <input type="text" class="form-control" (change)="onGetGlDetails(accountTypeForm.value.AccProductGLCode,1)" formControlName="AccProductGLCode">
+            </div>
+            <div class="col-md-5">
+              <div>{{detailsData.ProductGLDesc}}</div>
+            </div>
+          </div>
+
+          <div class="form-group row">
+            <label class="col-md-4 col-form-label">Provision GL Code :</label>
+            <div class="col-md-3">
+              <input type="text" class="form-control" (change)="onGetGlDetails(accountTypeForm.value.AccProvisionGLCode,2)" formControlName="AccProvisionGLCode">
+            </div>
+            <div class="col-md-5">
+              <div>{{detailsData.ProvisionGLDesc}}</div>
+            </div>
+          </div>
+
+          <div class="form-group row">
+            <label class="col-md-4 col-form-label">Interest GL Code :</label>
+            <div class="col-md-3">
+              <input type="text" class="form-control" (change)="onGetGlDetails(accountTypeForm.value.AccInterestGLCode,3)" formControlName="AccInterestGLCode">
+            </div>
+            <div class="col-md-5">
+              <div>{{detailsData.InterestGLDesc}}</div>
+            </div>
+          </div>
+
+          <div class="form-group row">
+            <label class="col-md-4 col-form-label">Excess Int. GL Code :</label>
+            <div class="col-md-3">
+              <input type="text" class="form-control" (change)="onGetGlDetails(accountTypeForm.value.AccExcessIntGLCode,4)" formControlName="AccExcessIntGLCode">
+            </div>
+            <div class="col-md-5">
+              <div>{{detailsData.ExcessIntGLDesc}}</div>
+            </div>
+          </div>
+
+          <div class="form-group row">
+            <label class="col-md-4 col-form-label">Expense GL Code :</label>
+            <div class="col-md-3">
+              <input type="text" class="form-control" (change)="onGetGlDetails(accountTypeForm.value.AccExpenseGLCode,5)" formControlName="AccExpenseGLCode">
+            </div>
+            <div class="col-md-5">
+              <div>{{detailsData.ExpenseGLDesc}}</div>
+            </div>
+          </div>
+
+          <div class="form-group row">
+            <label class="col-md-4 col-form-label">Loan Surety GL Code :</label>
+            <div class="col-md-3">
+              <input type="text" class="form-control" (change)="onGetGlDetails(accountTypeForm.value.AccSuretyGLCode,6)" formControlName="AccSuretyGLCode">
+            </div>
+            <div class="col-md-5">
+              <div>{{detailsData.AccSuretyGLDesc}}</div>
+            </div>
+          </div>
+
+          <div class="form-group row">
+            <label class="col-md-4 col-form-label">Loan Surety Int. GL Code :</label>
+            <div class="col-md-3">
+              <input type="text" class="form-control" (change)="onGetGlDetails(accountTypeForm.value.AccSuretyIntGLCode,7)" formControlName="AccSuretyIntGLCode">
+            </div>
+            <div class="col-md-5">
+              <div>{{detailsData.AccSuretyIntGLDesc}}</div>
+            </div>
+          </div>
+
+          <div class="form-group row">
+            <label class="col-md-4 col-form-label">Bonus GL Code :</label>
+            <div class="col-md-3">
+              <input type="text" class="form-control" (change)="onGetGlDetails(accountTypeForm.value.AccBonusGLCode,8)" formControlName="AccBonusGLCode">
+            </div>
+            <div class="col-md-5">
+              <div>{{detailsData.AccBonusGLDesc}}</div>
+            </div>
+          </div>
+
+          <div class="form-group row">
+            <label class="col-md-4 col-form-label">Fine GL Code :</label>
+            <div class="col-md-3">
+              <input type="text" class="form-control" (change)="onGetGlDetails(accountTypeForm.value.AccFineGLCode,9)" formControlName="AccFineGLCode">
+            </div>
+            <div class="col-md-5">
+              <div>{{detailsData.AccFineGLDesc}}</div>
+            </div>
+          </div>
+
+          <div class="form-group row">
+            <label class="col-md-4 col-form-label">Closing Fee GL Code :</label>
+            <div class="col-md-3">
+              <input type="text" class="form-control" (change)="onGetGlDetails(accountTypeForm.value.AccClosingFeeGLCode,10)" formControlName="AccClosingFeeGLCode">
+            </div>
+            <div class="col-md-5">
+              <div>{{detailsData.AccClosingFeeGLDesc}}</div>
+            </div>
+          </div>
+
+          <div class="form-group row">
+            <label class="col-md-4 col-form-label">Process Fee GL Code :</label>
+            <div class="col-md-3">
+              <input type="text" class="form-control" (change)="onGetGlDetails(accountTypeForm.value.AccProcessFeeGLCode,11)" formControlName="AccProcessFeeGLCode">
+            </div>
+            <div class="col-md-5">
+              <div>{{detailsData.AccProcessFeeGLDesc}}</div>
+            </div>
+          </div>
+
+          <div class="form-group row">
+            <label class="col-md-4 col-form-label">Auto Deposit Fee :</label>
+            <div class="col-md-3">
+              <input type="text" class="form-control" (change)="onGetGlDetails(accountTypeForm.value.AccDepositFeeGLCode,12)" formControlName="AccDepositFeeGLCode">
+            </div>
+            <div class="col-md-5">
+              <div>{{detailsData.AccDepositFeeGLDesc}}</div>
+            </div>
+          </div>
+
           <div class="form-group row">
             <div class="col-md-8"></div>
-              <div class="col-md-4">
-                <button type="button" class="btn btn-primary">Update</button>
-                <button (click)="loadAllData()" class="ml-5 btn btn-success">View</button>
-              </div>
+            <div class="col-md-4">
+              <button type="button" class="btn btn-primary" (click)="onUpdate()" *ngIf="detailsData.Details.AccTypeCode>0">Update</button>
+              <button (click)="loadAllData()" class="ml-5 btn btn-success">View</button>
+            </div>
           </div>
-        </form>
+        </div>
       </div>
-    </div>
+    </form>
     <div *ngIf="dataList.length>=0" class="table-responsive ">
       <table class="table table-bordered m-0">
         <thead>

@@ -1,44 +1,46 @@
 import { HttpClient, HttpErrorResponse  } from '@angular/common/http';
 import { Injectable } from '@angular/core';
-import { createUrl } from '../utility/common';
 import { Observable, throwError } from 'rxjs';
 import { retry, catchError, tap, map } from 'rxjs/operators';
 import { AccountTypeDisplayModel, AccountTypeGLDetailsModel, AccountTypeInputHelp, AccountTypeViewModel } from '../interfaces/account-type';
 import { ApiResponse } from '../interfaces/api-response';
+import { environment } from 'src/environments/environment';
+
 
 @Injectable({
   providedIn: 'root'
 })
 export class AccountTypeService {
-
+  readonly apiAction=environment.baseUrl+"SystemControl/AccountTypeMaintenance/";
+  
   constructor(private httpClient: HttpClient) { }
 
   public getInputHelp() {
-    return this.httpClient.get<AccountTypeInputHelp>(createUrl(`SystemControl/AccountTypeMaintenance/GetInputHelp`));
+    return this.httpClient.get<AccountTypeInputHelp>(this.apiAction+"GetInputHelp");
   }
   
   public GetDetails(id: number): Observable<AccountTypeViewModel> {
-    return this.httpClient.get<AccountTypeViewModel>(createUrl(`SystemControl/AccountTypeMaintenance/GetDetails?id=`+id)).pipe(
+    return this.httpClient.get<AccountTypeViewModel>(this.apiAction+`GetDetails?id=`+id).pipe(
         catchError(this.handleError)
       );;
   }
 
   public getGLDetails(glCode: number,type:number): Observable<AccountTypeGLDetailsModel> {
-    return this.httpClient.get<AccountTypeGLDetailsModel>(createUrl(`SystemControl/AccountTypeMaintenance/GetGLDetails?glCode=`+glCode+'&type='+type)).pipe(
+    return this.httpClient.get<AccountTypeGLDetailsModel>(this.apiAction+`GetGLDetails?glCode=`+glCode+'&type='+type).pipe(
         catchError(this.handleError)
       );;
   }
 
   public getViewDisplayList() {
-    return this.httpClient.get<AccountTypeDisplayModel[]>(createUrl(`SystemControl/AccountTypeMaintenance/GetViewDisplayList`));
+    return this.httpClient.get<AccountTypeDisplayModel[]>(this.apiAction+`GetViewDisplayList`);
   }
 
   update(data:any): Observable<ApiResponse> {
-    return this.httpClient.post<ApiResponse>(createUrl("SystemControl/AccountTypeMaintenance/Update"), data).pipe(retry(1));
+    return this.httpClient.post<ApiResponse>(this.apiAction+"Update", data).pipe(retry(1));
   }
 
   public updateMiscellaneousAcc() {
-    return this.httpClient.get<ApiResponse>(createUrl(`SystemControl/AccountTypeMaintenance/UpdateMisellaneousAcc`));
+    return this.httpClient.get<ApiResponse>(this.apiAction+`UpdateMisellaneousAcc`);
   }
 
 
