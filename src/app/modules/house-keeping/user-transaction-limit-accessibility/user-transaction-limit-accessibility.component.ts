@@ -128,10 +128,9 @@ export class UserTransactionLimitAccessibilityComponent implements OnInit {
   // Update User Transaction Limit 
 
   UpdateUserTransactionLimit = () => {
-    this.spinner.show();
+    // this.spinner.show();
     var formValue=this.transactionControlForm.value;
-    var test;
-    this.houseKeepingService.UpdateTransactionLimit(test).pipe(first()).subscribe((x:any) => {
+    this.houseKeepingService.UpdateTransactionLimit(formValue).pipe(first()).subscribe((x:any) => {
       this.initializeForm();
       this.spinner.hide();
       this.toastr.success("Information Updated !", "Success");

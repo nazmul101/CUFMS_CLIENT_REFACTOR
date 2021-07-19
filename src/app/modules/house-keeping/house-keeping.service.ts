@@ -108,4 +108,10 @@ export class HouseKeepingService {
       body
     );
   }
+
+  // {{baseUrl}}/SystemControl/UserMaintenance/GetUserInformation?userId=1
+  public GetUserInformationById(user) {
+    return this.httpClient.get(createUrl(`SystemControl/UserMaintenance/GetUserInformation?userId=${user}`));
+  }
+
 } 
