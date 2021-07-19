@@ -3,22 +3,24 @@
     [formGroup]="transactionControlForm"
     class="mx-auto mt-5 border col-md-10 main-container"
   >
-    <p class="mt-1 bg-dark title">User Initialize</p>
-    <div class="form-row ml-1">
+    <p class="mt-1 bg-dark title">
+      Transaction Limit</p>
+    <div class="ml-1 form-row">
       <label for="IdsNo" class="col-sm-5 col-form-label">Ids No:</label>
       <div class="form-group col-sm-4">
         <input
           type="text"
           class="form-control"
-          id="IdsNo"
+          id="IDNumber"
           formControlName="IdsNo"
-          name="IdsNo"
+          name="IDNumber"
+          (focusout)="changeSelectValue($event)"
         />
       </div>
       <div class="form-group col-sm-3">
-        <select formControlName="selectedOptionCode" class="form-control">
+        <select formControlName="selectedOptionCode"  (change)="selectChangeHandler($event)" class="form-control">
           <option value="0">-Select-</option>
-          <option *ngFor="let item of userlist" [value]="item.Id">
+          <option *ngFor="let item of userlist" [value]="item.IdsNo">
             {{ item.IdsName }}
           </option>
         </select>
@@ -77,8 +79,7 @@
       </div>
     </div>
     <div class="buttons col-md-12">
-      <button type="button" class="btn">Submit</button>
-      <button type="button" class="btn">All</button>
+      <button type="button" (click)="UpdateUserTransactionLimit()" class="btn">{{submitButtonText}}</button>
     </div>
   </form>
 </app-main-wrapper>

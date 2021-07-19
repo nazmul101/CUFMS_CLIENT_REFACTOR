@@ -1,4 +1,5 @@
-const baseUrl = "https://cculbdevapi.azurewebsites.net/"
-// const baseUrl = "http://localhost:58310/"
+
+import { environment } from "src/environments/environment";
+ const baseUrl = environment.baseUrl;
 
 export {baseUrl}

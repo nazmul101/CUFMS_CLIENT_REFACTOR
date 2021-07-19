@@ -14,7 +14,7 @@ export class HouseKeepingService {
       'Content-Type': 'application/json',
     },
   };
-  constructor(private httpClient: HttpClient) {}
+  constructor(private httpClient: HttpClient) { }
 
   public getReportToken(data) {
     return this.httpClient.get(
@@ -84,10 +84,10 @@ export class HouseKeepingService {
     return this.httpClient.get(createUrl(`SystemControl/Module/GetModulesByUserId?userId=${data}`));
   }
 
-  public GetAllModule(){
+  public GetAllModule() {
     return this.httpClient.get(createUrl(`SystemControl/Module/GetAllModule`));
   }
-  public AssignModuleToUser(data, url){
+  public AssignModuleToUser(data, url) {
     return this.httpClient.post(
       createUrl(`SystemControl/Module/AssignedModules?userId=${url}`),
       data
@@ -97,4 +97,21 @@ export class HouseKeepingService {
   public GetUserPassword(user) {
     return this.httpClient.get(createUrl(`SystemControl/UserMaintenance/UserResetPassword?userId=${user}`));
   }
-}
+
+  public GetTransactionLimit(user) {
+    return this.httpClient.get(createUrl(`SystemControl/TransactionLimit/GetTransactionLimit?userId=${user}`));
+  }
+
+  public UpdateTransactionLimit(body) {
+    return this.httpClient.post(
+      createUrl(`/SystemControl/TransactionLimit/Update`),
+      body
+    );
+  }
+
+  // {{baseUrl}}/SystemControl/UserMaintenance/GetUserInformation?userId=1
+  public GetUserInformationById(user) {
+    return this.httpClient.get(createUrl(`SystemControl/UserMaintenance/GetUserInformation?userId=${user}`));
+  }
+
+} 
