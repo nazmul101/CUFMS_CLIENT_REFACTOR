@@ -32,6 +32,8 @@ export class EditUserIdComponent implements OnInit {
       GLVPrintflag: new FormControl(""),
       AutoVchflag: new FormControl(""),
       SMSflag: new FormControl(""),
+      LIdsTrfDebit: new FormControl(""),
+      LIdsTrfCredit: new FormControl(""),
       LIdsCashCredit: new FormControl("", [Validators.required]),
       LIdsCashDebit: new FormControl("", [Validators.required]),
       TransferCredit: new FormControl("", [Validators.required]),
