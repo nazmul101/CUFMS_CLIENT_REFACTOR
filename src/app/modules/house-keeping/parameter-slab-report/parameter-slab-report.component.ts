@@ -1,5 +1,10 @@
 import { Component, HostListener, OnInit } from '@angular/core';
-import { FormControl, FormGroup, Validators } from '@angular/forms';
+import {
+  FormBuilder,
+  FormControl,
+  FormGroup,
+  Validators,
+} from '@angular/forms';
 import { NgxSpinnerService } from 'ngx-spinner';
 import { first } from 'rxjs/operators';
 import { HouseKeepingService } from '../house-keeping.service';
@@ -20,10 +25,15 @@ export class ParameterSlabReportComponent implements OnInit {
 
   displayIFrame = false;
   constructor(
+    public fb: FormBuilder,
     private sanitizer: DomSanitizer,
     private spinner: NgxSpinnerService,
     private aService: HouseKeepingService
-  ) {}
+  ) {
+    this.ParameterSlabReportForm = this.fb.group({
+      parameterReportCtl: [''],
+    });
+  }
   // id=0AF3D89E-D216-4D8D-BB72-294676D32281&token=CfDJ8GA7LDynn0xEijnTeyE-aNCknf03Zo0tos4ObxGSYifW5GEAieP_4M87f_raxoHDLfT1XKAP9LlI2_umEZjFuQ2v7MfVf7JLL1sVmZaHy11KcYcYyM88FdvptKprgUPqKgoLOvQX7YiNcwq7iQVxN7um42LZzt43d_7MBNKioZQYc078skbkh4kSof2JfAUPHxWLZJGkp6xGtqj8ULZr6qqav4vYL3KZ_reO9QV7yn_Sj2wMlwTvWRe-CRjIfVty2g
   onOpenIFrame(): void {
     this.getReportToken();
@@ -61,6 +71,18 @@ export class ParameterSlabReportComponent implements OnInit {
           console.log(x);
           console.log(x.id);
 
+          // var formData: any = new FormData();
+          // formData.append(
+          //   'parameterReportCtl',
+          //   this.ParameterSlabReportForm.get('parameterReportCtl').value
+          // );
+
+          var frame = document.querySelector('iframe');
+
+          var json = { payload: 'Hello Data' };
+          // frame.contentWindow.postMessage(JSON.stringify(json), '*');
+          frame.contentWindow.postMessage('Hello data from Homepage', '*');
+
           var iFramePath =
             environment.reportUrl + 'id=' + x.id + environment.tokenString;
 
@@ -91,4 +113,7 @@ export class ParameterSlabReportComponent implements OnInit {
         }
       );
   };
+
+  // submit formdata
+  submitForm() {}
 }
