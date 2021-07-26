@@ -4,11 +4,11 @@
 
 export const environment = {
   production: false,
-  //baseUrl : "http://localhost:58310/",
-  baseUrl : "https://cculbdevapi.azurewebsites.net/",
+  baseUrl : "http://localhost:58310/",
+  //baseUrl : "https://cculbdevapi.azurewebsites.net/",
   reportUrl: 'http://localhost:59108/?',
   tokenString:
-    '&token=CfDJ8GA7LDynn0xEijnTeyE-aNCknf03Zo0tos4ObxGSYifW5GEAieP_4M87f_raxoHDLfT1XKAP9LlI2_umEZjFuQ2v7MfVf7JLL1sVmZaHy11KcYcYyM88FdvptKprgUPqKgoLOvQX7YiNcwq7iQVxN7um42LZzt43d_7MBNKioZQYc078skbkh4kSof2JfAUPHxWLZJGkp6xGtqj8ULZr6qqav4vYL3KZ_reO9QV7yn_Sj2wMlwTvWRe-CRjIfVty2g',
+    'CfDJ8Mjff93gNPZOjDmRBsPpDn7huVdkVgWIqCAGfZFgIaMARn-RFJwfCcqKbOZ6v49D8qCZrfb-L29ZyPYFeNJUA0hlVPH624l_G2PSRiVLPYRRy_fjiiCws8YQXDqalTLUVLQDo_oqNqGQwuB0D0zGjAsMzeIgSSWD-ItBht7PHxSyzV2GDO0PbSez2aPFtjRHv78HX1qr50RnsabSX_q02RUcvvimJ1v1S2pkK1iUaShUbP97Jn_w5ZEb5XmwFu_2kPuG5o-aFaTjKVXQ4w8OPmk',
 };
 
 /*
