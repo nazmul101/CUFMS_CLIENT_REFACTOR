@@ -102,9 +102,9 @@ export class HouseKeepingService {
     return this.httpClient.get(createUrl(`SystemControl/TransactionLimit/GetTransactionLimit?userId=${user}`));
   }
 
-  public UpdateTransactionLimit(body) {
+  public UserInfoUpdate(data,body) {
     return this.httpClient.post(
-      createUrl(`/SystemControl/TransactionLimit/Update`),
+      createUrl(`/SystemControl/${data}/Update`),
       body
     );
   }
@@ -113,5 +113,16 @@ export class HouseKeepingService {
   public GetUserInformationById(user) {
     return this.httpClient.get(createUrl(`SystemControl/UserMaintenance/GetUserInformation?userId=${user}`));
   }
+
+  //upade user information 
+
+  //{{baseUrl}}/SystemControl/UserMaintenance/Update
+
+  // public UpdateUserInfo(body) {
+  //   return this.httpClient.post(
+  //     createUrl(`/SystemControl/UserMaintenance/Update`),
+  //     body
+  //   );
+  // }
 
 } 

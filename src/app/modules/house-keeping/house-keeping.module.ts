@@ -24,13 +24,13 @@ import { MemberRejectNoteComponent } from './member-reject-note/member-reject-no
 import { MemberVerifyNoteComponent } from './member-verify-note/member-verify-note.component';
 import { MemberApprovedNoteComponent } from './member-approved-note/member-approved-note.component';
 import { AddNewUserComponent } from './add-new-user/add-new-user.component';
-import { EditUserIdComponent } from './edit-user-id/edit-user-id.component';
 import { ParameterSlabReportComponent } from './parameter-slab-report/parameter-slab-report.component';
 import { GenerateUserMenuAccessibilityComponent } from './generate-user-menu-accessibility/generate-user-menu-accessibility.component';
 import { InitializeUserIdComponent } from './initialize-user-id/initialize-user-id.component';
 import { ResetUserPasswardComponent } from './reset-user-passward/reset-user-passward.component';
 import { UserTransactionLimitAccessibilityComponent } from './user-transaction-limit-accessibility/user-transaction-limit-accessibility.component';
 import { AccountTypeMaintenanceComponent } from './account-type-maintenance/account-type-maintenance.component';
+import { EditUserIdComponent } from './edit-user-id/edit-user-id.component';
 
 @NgModule({
   declarations: [
@@ -52,13 +52,13 @@ import { AccountTypeMaintenanceComponent } from './account-type-maintenance/acco
     MemberVerifyNoteComponent,
     MemberApprovedNoteComponent,
     AddNewUserComponent,
-    EditUserIdComponent,
     ParameterSlabReportComponent,
     GenerateUserMenuAccessibilityComponent,
     InitializeUserIdComponent,
     ResetUserPasswardComponent,
     UserTransactionLimitAccessibilityComponent,
     AccountTypeMaintenanceComponent,
+    EditUserIdComponent,
   ],
   imports: [
     CommonModule,

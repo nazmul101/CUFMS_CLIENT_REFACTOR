@@ -1,28 +1,32 @@
-.title {
-    background: #0069AA !important;
+.main-container {
+    padding: 25px;
+  }
+  
+  .title {
+    background: #0069aa !important;
     color: #fff;
     font-weight: 600;
-    padding: 18px 0px !important;
-    text-align: center;
+    padding: 8px !important;
   }
-  .checkbox{
-    margin-top: 12px;
+  input {
+    box-shadow: none !important;
+  }
+  .buttons {
+    text-align: center;
+    margin-left: 32px;
   }
   .transaction-limit{
     color: red;
     font-weight: bold;
   }
-  .buttons {
-    margin-left: 600px;
-    margin-bottom: 10px;
-  }
-  
   .btn {
-    padding: 8px 35px !important;
+    padding: 8px 30px !important;
     border-radius: 37px !important;
     transition: 0.7s ease-in;
-    background: #0069AA;
+    background: #0069aa;
     color: #fff;
+    margin-left: 10px;
+    margin-bottom: 10px;
   }
   
   .btn:focus {
@@ -35,7 +39,10 @@
     width: 100%;
   }
   
-  
+  .set-height{
+    height: 310px;
+    overflow-x: auto;
+  }
   
   #Data td, #Data th {
     border: 1px solid #ddd;
@@ -58,33 +65,9 @@
     color: white;
     text-align: center;
   }
+  @media screen and (max-width: 570px) {
+    .buttons {
+      margin-left: 0px;
+    }
+  }
   
-  @media screen and (max-width: 1400px) {
-    .buttons {
-      margin-left: 400px;
-      margin-bottom: 10px;
-    }
-    
-  }
-  @media screen and (max-width: 990px) {
-    .buttons {
-      margin-left: 192px;
-      margin-bottom: 10px;
-    }
-    
-  }
-  @media screen and (max-width: 665px) {
-    .buttons {
-      margin-left: 50px;
-      margin-bottom: 10px;
-    }
-    
-  }
-  @media screen and (max-width: 520px) {
-    .buttons {
-      display: inline-block;
-    }
-    .btn{
-      margin-top: 10px;
-    }
-  }

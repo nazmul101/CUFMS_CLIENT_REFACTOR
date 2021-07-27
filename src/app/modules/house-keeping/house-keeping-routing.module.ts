@@ -22,13 +22,13 @@ import { MemberRejectNoteComponent } from './member-reject-note/member-reject-no
 import { MemberVerifyNoteComponent } from './member-verify-note/member-verify-note.component';
 import { MemberApprovedNoteComponent } from './member-approved-note/member-approved-note.component';
 import { AddNewUserComponent } from './add-new-user/add-new-user.component';
-import { EditUserIdComponent } from './edit-user-id/edit-user-id.component';
 import { UserModuleControlComponent } from './user-module-control/user-module-control.component';
 import { GenerateUserMenuAccessibilityComponent } from './generate-user-menu-accessibility/generate-user-menu-accessibility.component';
 import { InitializeUserIdComponent } from './initialize-user-id/initialize-user-id.component';
 import { ResetUserPasswardComponent } from './reset-user-passward/reset-user-passward.component';
 import { UserTransactionLimitAccessibilityComponent } from './user-transaction-limit-accessibility/user-transaction-limit-accessibility.component';
 import { AccountTypeMaintenanceComponent } from './account-type-maintenance/account-type-maintenance.component';
+import { EditUserIdComponent } from './edit-user-id/edit-user-id.component';
 
 const routes: Routes = [
   { path: '', component: HouseKeepingComponent },

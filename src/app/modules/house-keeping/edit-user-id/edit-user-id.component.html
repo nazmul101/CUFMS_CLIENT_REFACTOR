@@ -1,24 +1,27 @@
 <app-main-wrapper [module]="module">
-    <form [formGroup]='EditUserForm' class="mx-auto mt-1 mt-5 border col-md-10 main-container">
-        <p class="mt-1 bg-dark title">Edit User Id</p>
-        <div class="form-group row">
-            <label for="idno" class="col-sm-5 col-form-label" >ID No. :</label>
-            <div class="col-sm-7">
-                <input type="text" class="form-control" (keypress)="keyPress($event)" id="idno" formControlName="IdsNo">
+    <form [formGroup]="EditUserForm" class="mx-auto mt-5 border col-md-10 main-container">
+        <p class="mt-1 bg-dark title">
+            Edit User Id</p>
+        <div class="ml-1 form-row">
+            <label for="IdsNo" class="col-sm-5 col-form-label">Ids No:</label>
+            <div class="form-group col-sm-4">
+                <input type="text" class="form-control" id="IDNumber" formControlName="IdsNo" name="IDNumber"
+                    (focusout)="changeSelectValue($event)" />
             </div>
         </div>
         <div class="form-group row">
             <label for="select" class="col-sm-5 col-form-label">ID Level:</label>
             <div class="col-sm-7">
                 <select formControlName="IdsLevel" id="select" class="form-control">
-                    <option selected>-Select-</option>
+                    <option value="0">-Select-</option>
+                    
                 </select>
             </div>
         </div>
         <div class="form-group row">
-            <label for="username" class="col-sm-5 col-form-label">User Name :</label>
+            <label for="transactionamount" class="col-sm-5 col-form-label">User Name :</label>
             <div class="col-sm-7">
-                <input type="text" class="form-control" id="username" formControlName="IdsName">
+                <input type="text" class="form-control" id="transactionamount" formControlName="IdsName" />
             </div>
         </div>
         <div class="form-row ml-1">
@@ -26,10 +29,11 @@
             <div class="form-group col-sm-4">
                 <input type="text" class="form-control" id="glcashcode" formControlName="GLCashCode"
                     name="glcashcodeId">
+
             </div>
             <div class="form-group col-sm-3">
-                <select  id="select" class="form-control">
-                    <option selected>-Select-</option>
+                <select formControlName="GLCashCodeDescription"  id="select" class="form-control">
+                    <option value="0">-Select-</option>
                 </select>
             </div>
         </div>
@@ -67,30 +71,44 @@
         <div class="form-group row">
             <label for="transactionamount" class="col-sm-5 col-form-label">Limit Cash Credit Transaction Amt. :</label>
             <div class="col-sm-7">
-                <input type="text" class="form-control" (keypress)="keyPress($event)"  id="transactionamount" formControlName="LIdsCashCredit">
+                <input type="text" class="form-control" id="transactionamount" formControlName="LIdsCashCredit" />
             </div>
         </div>
         <div class="form-group row">
             <label for="transactionamount" class="col-sm-5 col-form-label">Limit Cash Debit Transaction Amt. :</label>
             <div class="col-sm-7">
-                <input type="text" class="form-control" (keypress)="keyPress($event)"  id="transactionamount" formControlName="LIdsCashDebit">
+                <input type="text" class="form-control" id="transactionamount" formControlName="LIdsCashDebit" />
             </div>
         </div>
         <div class="form-group row">
-            <label for="transactionamount" class="col-sm-5 col-form-label">Limit Transfer Credit Transaction Amt. :</label>
+            <label for="transactionamount" class="col-sm-5 col-form-label">Limit Transfer Credit Transaction Amt.
+                :</label>
             <div class="col-sm-7">
-                <input type="text" class="form-control"  (keypress)="keyPress($event)" id="transactionamount" formControlName="LIdsTrfCredit">
+                <input type="text" class="form-control" id="transactionamount" formControlName="LIdsTrfCredit" />
             </div>
         </div>
         <div class="form-group row">
-            <label for="transactionamount" class="col-sm-5 col-form-label">Limit Transfer Debit Transaction Amt. :</label>
+            <label for="transactionamount" class="col-sm-5 col-form-label">Limit Transfer Debit Transaction Amt.
+                :</label>
             <div class="col-sm-7">
-                <input type="text" class="form-control" (keypress)="keyPress($event)"  id="transactionamount" formControlName="LIdsTrfDebit">
+                <input type="text" class="form-control" id="transactionamount" formControlName="LIdsTrfDebit" />
             </div>
         </div>
-        <div class="buttons">
-            <button type="button"  class="btn">Update Info</button>
-            <button  class="ml-5 btn">Show Id Info</button>
+        <div class="buttons col-md-12">
+            <button type="button" (click)="UpdateUserInfo()"  class="btn">Update Info</button>
+            <button type="button" (click)="moduleList()"  class="btn">Show Id Info</button>
         </div>
     </form>
+    <div *ngIf="modulelist.length != 0" class="mx-auto mt-1 mt-5 col-md-5 set-height">
+        <table id="Data">
+            <tr>
+                <th>Code</th>
+                <th>Description</th>
+            </tr>
+            <tr *ngFor="let item of modulelist">
+                <td class="text-center">{{item.ModuleNo}}</td>
+                <td>{{item.ModuleName}}</td>
+            </tr>
+        </table>
+    </div>
 </app-main-wrapper>
