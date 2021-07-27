@@ -11,9 +11,9 @@
 
 
           <div class="form-group row">
-            <label class="col-md-4 col-form-label">Application Date:</label>
+            <label class="col-md-4 col-form-label">Application Date:<span class="text-danger">*</span></label>
             <div class="col-md-3">
-              <input type="text" class="form-control" formControlName="ApplicationDate">
+              <input type="text" class="form-control" formControlName="OpenDate">
             </div>
             <label class="col-md-4 col-form-label">Last Application No.: {{inputHelpData.LastApplicationNo}}</label>
           </div>
@@ -25,7 +25,7 @@
               <input type="text" class="form-control">
             </div>
             <div class="col-md-5">
-              <select class="form-control">
+              <select class="form-control" formControlName="MemType">
                 <option value="0">-Select-</option>
                 <option *ngFor="let item of inputHelpData.MemberType" [value]="item.Id">{{item.Description}}
                 </option>
@@ -35,59 +35,59 @@
 
 
           <div class="form-group row">
-            <label class="col-md-4 col-form-label">Member Name - English:</label>
+            <label class="col-md-4 col-form-label">Member Name - English:<span class="text-danger">*</span></label>
             <div class="col-md-8">
-              <input type="text" class="form-control">
+              <input type="text" class="form-control" formControlName="MemberName" required>
             </div>
           </div>
 
           <div class="form-group row">
             <label class="col-md-4 col-form-label">Member Name - Bangla:</label>
             <div class="col-md-8">
-              <input type="text" class="form-control">
+              <input type="text" class="form-control" formControlName="MemberNameBang" required>
             </div>
           </div>
 
           <div class="form-group row">
-            <label class="col-md-4 col-form-label">Father's Name:</label>
+            <label class="col-md-4 col-form-label">Father's Name:<span class="text-danger">*</span></label>
             <div class="col-md-8">
-              <input type="text" class="form-control">
+              <input type="text" class="form-control" formControlName="FatherName" required>
             </div>
           </div>
 
           <div class="form-group row">
-            <label class="col-md-4 col-form-label">Mother's Name:</label>
+            <label class="col-md-4 col-form-label">Mother's Name:<span class="text-danger">*</span></label>
             <div class="col-md-8">
-              <input type="text" class="form-control">
+              <input type="text" class="form-control" formControlName="MotherName" required>
             </div>
           </div>
 
           <div class="form-group row">
-            <label class="col-md-4 col-form-label">Spouse's Name:</label>
+            <label class="col-md-4 col-form-label">Spouse's Name:<span class="text-danger">*</span></label>
             <div class="col-md-8">
-              <input type="text" class="form-control">
+              <input type="text" class="form-control" formControlName="SpouseName" required>
             </div>
           </div>
 
           <div class="form-group row">
             <label class="col-md-4 col-form-label">Date of Birth:</label>
             <div class="col-md-3">
-              <input type="text" class="form-control">
+              <input type="text" class="form-control" formControlName="DateOfBirth">
             </div>
             <label class="col-md-2 col-form-label">Age:</label>
             <div class="col-md-3">
-              <input type="text" class="form-control">
+              <input type="text" class="form-control" formControlName="Age">
             </div>
           </div>
 
           <div class="form-group row">
-            <label class="col-md-4 col-form-label">Group:</label>
+            <label class="col-md-4 col-form-label">Group:<span class="text-danger">*</span></label>
             <div class="col-md-3">
-              <input type="text" class="form-control">
+              <input type="text" class="form-control" required>
             </div>
             <div class="col-md-5">
-              <select class="form-control">
-                <option value="0">-Select-</option>
+              <select class="form-control" formControlName="RegionId">
+                <option value="">-Select-</option>
                 <option *ngFor="let item of inputHelpData.Regions" [value]="item.Id">{{item.Description}}
                 </option>
               </select>
@@ -100,12 +100,12 @@
         <div class="col-xl-5 col-md-5">
 
           <div class="form-group row">
-            <label class="col-md-5 col-form-label">Gender:</label>
+            <label class="col-md-5 col-form-label">Gender:<span class="text-danger">*</span></label>
             <div class="col-md-4">
-              <input type="text" class="form-control">
+              <input type="text" class="form-control" required>
             </div>
             <div class="col-md-3">
-              <select class="form-control">
+              <select class="form-control" formControlName="Gender">
                 <option value="0">-Select-</option>
                 <option *ngFor="let item of inputHelpData.Gender" [value]="item.Id">{{item.Description}}
                 </option>
@@ -114,12 +114,12 @@
           </div>
 
           <div class="form-group row">
-            <label class="col-md-5 col-form-label">Religion:</label>
+            <label class="col-md-5 col-form-label">Religion:<span class="text-danger">*</span></label>
             <div class="col-md-4">
-              <input type="text" class="form-control">
+              <input type="text" class="form-control" required>
             </div>
             <div class="col-md-3">
-              <select class="form-control">
+              <select class="form-control" formControlName="Religion">
                 <option *ngFor="let item of inputHelpData.Religion" [value]="item.Id">{{item.Description}}
                 </option>
               </select>
@@ -127,12 +127,12 @@
           </div>
 
           <div class="form-group row">
-            <label class="col-md-5 col-form-label">Marital Status:</label>
+            <label class="col-md-5 col-form-label">Marital Status:<span class="text-danger">*</span></label>
             <div class="col-md-4">
-              <input type="text" class="form-control">
+              <input type="text" class="form-control" required>
             </div>
             <div class="col-md-3">
-              <select class="form-control">
+              <select class="form-control" formControlName="MaritalStatus">
                 <option value="0">-Select-</option>
                 <option *ngFor="let item of inputHelpData.MaritalStatus" [value]="item.Id">{{item.Description}}
                 </option>
@@ -143,7 +143,7 @@
           <div class="form-group row">
             <label class="col-md-5 col-form-label">Place of Birth:</label>
             <div class="col-md-4">
-              <select class="form-control">
+              <select class="form-control" formControlName="PlaceofBirth">
                 <option value="0">-Select-</option>
                 <option *ngFor="let item of inputHelpData.BirthPlace" [value]="item.Id">{{item.Description}}
                 </option>
@@ -154,14 +154,14 @@
           <div class="form-group row">
             <label class="col-md-5 col-form-label"> Introduce Mem. No. - 1:</label>
             <div class="col-md-4">
-              <input type="text" class="form-control">
+              <input type="text" class="form-control" formControlName="MemIntroMemNo">
             </div>
           </div>
 
           <div class="form-group row">
             <label class="col-md-5 col-form-label">Introduce Mem. No. - 2:</label>
             <div class="col-md-4">
-              <input type="text" class="form-control">
+              <input type="text" class="form-control" formControlName="MemIntroMemNo2">
             </div>
           </div>
 
@@ -201,7 +201,7 @@
             <div class="form-group row">
               <label class="col-md-2 col-form-label">Address Line:</label>
               <div class="col-md-6">
-                <input type="text" class="form-control">
+                <input type="text" class="form-control" formControlName="PreAddressLine1">
               </div>
             </div>
 
@@ -211,7 +211,7 @@
                 <input type="text" class="form-control">
               </div>
               <div class="col-md-3">
-                <select class="form-control">
+                <select class="form-control" formControlName="PreVillage">
                   <option value="0">-Select-</option>
                   <option *ngFor="let item of inputHelpData.VillageList" [value]="item.Id">{{item.Description}}
                   </option>
@@ -222,47 +222,47 @@
             <div class="form-group row">
               <label class="col-md-2 col-form-label">Post Office:</label>
               <div class="col-md-3">
-                <input type="text" class="form-control">
+                <input type="text" class="form-control" disabled>
               </div>
             </div>
 
             <div class="form-group row">
               <label class="col-md-2 col-form-label">Division:</label>
               <div class="col-md-3">
-                <input type="text" class="form-control">
+                <input type="text" class="form-control" disabled>
               </div>
             </div>
 
             <div class="form-group row">
               <label class="col-md-2 col-form-label">District:</label>
               <div class="col-md-3">
-                <input type="text" class="form-control">
+                <input type="text" class="form-control" disabled>
               </div>
               <label class="col-md-2 col-form-label">Telephone:</label>
               <div class="col-md-3">
-                <input type="text" class="form-control">
+                <input type="text" class="form-control" formControlName="PreTelephone">
               </div>
             </div>
 
             <div class="form-group row">
               <label class="col-md-2 col-form-label">Upazila:</label>
               <div class="col-md-3">
-                <input type="text" class="form-control">
+                <input type="text" class="form-control" disabled>
               </div>
               <label class="col-md-2 col-form-label">Mobile No:</label>
               <div class="col-md-3">
-                <input type="text" class="form-control">
+                <input type="text" class="form-control" formControlName="PreMobile">
               </div>
             </div>
 
             <div class="form-group row">
               <label class="col-md-2 col-form-label">Thana:</label>
               <div class="col-md-3">
-                <input type="text" class="form-control">
+                <input type="text" class="form-control" disabled>
               </div>
               <label class="col-md-2 col-form-label">Email:</label>
               <div class="col-md-3">
-                <input type="text" class="form-control">
+                <input type="text" class="form-control" formControlName="PreEmail">
               </div>
             </div>
 
@@ -271,7 +271,7 @@
             <div class="form-group row">
               <label class="col-md-2 col-form-label">Address Line:</label>
               <div class="col-md-6">
-                <input type="text" class="form-control">
+                <input type="text" class="form-control" formControlName="PerAddressLine1">
               </div>
             </div>
 
@@ -281,7 +281,7 @@
                 <input type="text" class="form-control">
               </div>
               <div class="col-md-4">
-                <select class="form-control">
+                <select class="form-control" formControlName="PerVillage">
                   <option value="0">-Select-</option>
                  
                 </select>
@@ -291,35 +291,35 @@
             <div class="form-group row">
               <label class="col-md-2 col-form-label">Post Office:</label>
               <div class="col-md-4">
-                <input type="text" class="form-control">
+                <input type="text" class="form-control" disabled>
               </div>
             </div>
 
             <div class="form-group row">
               <label class="col-md-2 col-form-label">Division:</label>
               <div class="col-md-4">
-                <input type="text" class="form-control">
+                <input type="text" class="form-control" disabled>
               </div>
             </div>
 
             <div class="form-group row">
               <label class="col-md-2 col-form-label">District:</label>
               <div class="col-md-4">
-                <input type="text" class="form-control">
+                <input type="text" class="form-control" disabled>
               </div>
             </div>
 
             <div class="form-group row">
               <label class="col-md-2 col-form-label">Upazila:</label>
               <div class="col-md-4">
-                <input type="text" class="form-control">
+                <input type="text" class="form-control" disabled>
               </div>
             </div>
 
             <div class="form-group row">
               <label class="col-md-2 col-form-label">Thana:</label>
               <div class="col-md-4">
-                <input type="text" class="form-control">
+                <input type="text" class="form-control" disabled>
               </div>
             </div>
           </div>
@@ -330,35 +330,35 @@
                 <div class="form-group row">
                   <label class="col-md-5 col-form-label">National Id No:</label>
                   <div class="col-md-7">
-                    <input type="text" class="form-control">
+                    <input type="text" class="form-control" formControlName="NationalIdNo">
                   </div>
                 </div>
 
                 <div class="form-group row">
                   <label class="col-md-5 col-form-label">Passport No:</label>
                   <div class="col-md-7">
-                    <input type="text" class="form-control">
+                    <input type="text" class="form-control" formControlName="PassportNo">
                   </div>
                 </div>
 
                 <div class="form-group row">
                   <label class="col-md-5 col-form-label">Passport Issue Place:</label>
                   <div class="col-md-7">
-                    <input type="text" class="form-control">
+                    <input type="text" class="form-control" formControlName="PassportIssuePlace">
                   </div>
                 </div>
 
                 <div class="form-group row">
                   <label class="col-md-5 col-form-label">TIN:</label>
                   <div class="col-md-7">
-                    <input type="text" class="form-control">
+                    <input type="text" class="form-control" formControlName="TIN">
                   </div>
                 </div>
 
                 <div class="form-group row">
                   <label class="col-md-5 col-form-label">Blood Group:</label>
                   <div class="col-md-7">
-                    <select class="form-control">
+                    <select class="form-control" formControlName="MemBloodGroup">
                       <option value="0">-Select-</option>
                       <option *ngFor="let item of inputHelpData.BloodGroup" [value]="item.Id">{{item.Description}}
                       </option>
@@ -372,35 +372,35 @@
                 <div class="form-group row">
                   <label class="col-md-5 col-form-label">ID Card Issue Date:</label>
                   <div class="col-md-7">
-                    <input type="text" class="form-control">
+                    <input type="text" class="form-control" formControlName="IDIssueDt">
                   </div>
                 </div>
 
                 <div class="form-group row">
                   <label class="col-md-5 col-form-label">Passport Issue Date:</label>
                   <div class="col-md-7">
-                    <input type="text" class="form-control">
+                    <input type="text" class="form-control" formControlName="PassportIssueDate">
                   </div>
                 </div>
 
                 <div class="form-group row">
                   <label class="col-md-5 col-form-label">Passport Exp.Date:</label>
                   <div class="col-md-7">
-                    <input type="text" class="form-control">
+                    <input type="text" class="form-control" formControlName="PassportExpiryDate">
                   </div>
                 </div>
 
                 <div class="form-group row">
                   <label class="col-md-5 col-form-label">Last Tax Pay Date:</label>
                   <div class="col-md-7">
-                    <input type="text" class="form-control">
+                    <input type="text" class="form-control" formControlName="LastTaxPayDate">
                   </div>
                 </div>
 
                 <div class="form-group row">
                   <label class="col-md-5 col-form-label">	Date of Anniversary:</label>
                   <div class="col-md-7">
-                    <input type="text" class="form-control">
+                    <input type="text" class="form-control" formControlName="MemAnniversaryDate">
                   </div>
                 </div>
 
@@ -410,21 +410,21 @@
                 <div class="form-group row">
                   <label class="col-md-5 col-form-label">Employer:</label>
                   <div class="col-md-7">
-                    <input type="text" class="form-control">
+                    <input type="text" class="form-control" formControlName="EmployerName">
                   </div>
                 </div>
 
                 <div class="form-group row">
                   <label class="col-md-5 col-form-label">Address:</label>
                   <div class="col-md-7">
-                    <input type="text" class="form-control">
+                    <input type="text" class="form-control" formControlName="EmployerAddress">
                   </div>
                 </div>
 
                 <div class="form-group row">
                   <label class="col-md-5 col-form-label">Occupation:</label>
                   <div class="col-md-7">
-                    <select class="form-control">
+                    <select class="form-control" formControlName="Occupation">
                       <option value="0">-Select-</option>
                       <option *ngFor="let item of inputHelpData.Occupation" [value]="item.Id">{{item.Description}}
                       </option>
@@ -435,7 +435,7 @@
                 <div class="form-group row">
                   <label class="col-md-5 col-form-label">Nationality:</label>
                   <div class="col-md-7">
-                    <select class="form-control">
+                    <select class="form-control" formControlName="Nationality">
                       <option value="0">-Select-</option>
                       <option *ngFor="let item of inputHelpData.Nationality" [value]="item.Id">{{item.Description}}
                       </option>
@@ -446,7 +446,7 @@
                 <div class="form-group row">
                   <label class="col-md-5 col-form-label">Educational Qualification:</label>
                   <div class="col-md-7">
-                    <input type="text" class="form-control">
+                    <input type="text" class="form-control" formControlName="EducationalQualification">
                   </div>
                 </div>
 
@@ -454,6 +454,13 @@
             </div>
           </div>
 
+        </div>
+      </div>
+
+      <div class="form-group row">
+        <div class="col-md-8"></div>
+        <div class="col-md-4">
+          <button type="button" class="btn btn-primary" (click)="onCreate()">Submit</button>
         </div>
       </div>
 

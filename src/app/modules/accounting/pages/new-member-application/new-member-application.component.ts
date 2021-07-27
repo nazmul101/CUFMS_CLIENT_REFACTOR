@@ -1,0 +1,106 @@
+import { Component, OnInit, OnDestroy } from '@angular/core';
+import { Subject } from 'rxjs';
+import { takeUntil } from 'rxjs/operators';
+import { FormControl, FormGroup, Validators } from '@angular/forms';
+import { MemberApplicationService } from 'src/app/services/member-application.service';
+import { NgxSpinnerService } from 'ngx-spinner';
+import { ToastrService } from 'ngx-toastr';
+import { MemberApplicationInputHelp, MemberApplicationModel } from 'src/app/modules/accounting/models/member-application.model';
+
+@Component({
+  selector: 'app-new-member-application',
+  templateUrl: './new-member-application.component.html',
+  styleUrls: ['./new-member-application.component.css']
+})
+export class NewMemberApplicationComponent implements OnInit {
+  module:string = "1";
+  private destroy$: Subject<void> = new Subject<void>();
+  public inputHelpData: MemberApplicationInputHelp = new MemberApplicationInputHelp();
+  public detailsData: MemberApplicationModel = new MemberApplicationModel();
+  memberApplicationForm: FormGroup;
+
+  constructor(private applicationService: MemberApplicationService,
+    private spinner: NgxSpinnerService,
+    private toaster: ToastrService) {
+  }
+
+  ngOnInit(): void {
+    this.initializeForm();
+    this.spinner.show();
+    this.applicationService.getInputHelp().pipe(takeUntil(this.destroy$)).subscribe(data => {
+      this.inputHelpData = data;
+      this.memberApplicationForm.controls['OpenDate'].setValue(data.ApplicationDate);
+      this.spinner.hide();
+    });
+  }
+
+  private initializeForm() {
+    this.memberApplicationForm = new FormGroup({
+      OpenDate: new FormControl(''),
+      MemType: new FormControl(null),
+      MemberName: new FormControl('', [Validators.required]),
+      MemberNameBang: new FormControl(''),
+      FatherName: new FormControl('', [Validators.required]),
+      MotherName: new FormControl('', [Validators.required]),
+      SpouseName: new FormControl('', [Validators.required]),
+      DateOfBirth: new FormControl(''),
+      Age: new FormControl(null),
+      RegionId: new FormControl(null, [Validators.required]),
+      Gender: new FormControl('', [Validators.required]),
+      Religion: new FormControl('', [Validators.required]),
+      MaritalStatus: new FormControl('', [Validators.required]),
+      PlaceofBirth: new FormControl(''),
+      MemIntroMemNo: new FormControl(''),
+      MemIntroMemNo2: new FormControl(''),
+      PreAddressLine1: new FormControl(''),
+      PreVillage: new FormControl(''),
+      PreTelephone: new FormControl(''),
+      PreMobile: new FormControl(''),
+      PreEmail: new FormControl(null),
+      PerAddressLine1: new FormControl(''),
+      PerVillage: new FormControl(''),
+      NationalIdNo: new FormControl(''),
+      PassportNo: new FormControl(''),
+      PassportIssuePlace: new FormControl(''),
+      TIN: new FormControl(''),
+      MemBloodGroup: new FormControl(''),
+      IDIssueDt: new FormControl(''),
+      PassportIssueDate: new FormControl(''),
+      PassportExpiryDate: new FormControl(''),
+      LastTaxPayDate: new FormControl(''),
+      MemAnniversaryDate: new FormControl(''),
+      EmployerName: new FormControl(''),
+      EmployerAddress: new FormControl(''),
+      Occupation: new FormControl(''),
+      Nationality: new FormControl(''),
+      EducationalQualification: new FormControl(''),
+      
+    });
+  }
+  
+  ngOnDestroy(): void {
+    this.destroy$.next();
+    this.destroy$.complete();
+  }
+
+  onCreate():void{
+    if (this.memberApplicationForm.invalid){
+      this.toaster.warning('Please fill all the required field !');
+      return;
+    }
+
+    this.spinner.show();
+    var fValue = this.memberApplicationForm.value;
+    console.log(fValue);
+    this.applicationService.Insert(fValue).pipe(takeUntil(this.destroy$)).subscribe(res => {
+      if (res.Success) {
+        this.spinner.hide();
+        this.toaster.success("Generated New Application No "+ this.inputHelpData.LastApplicationNo, "Success");
+      }
+    }, err => {
+      this.spinner.hide();
+      this.toaster.error("Something Went Wrong !", "Error");
+    });
+  }
+
+}

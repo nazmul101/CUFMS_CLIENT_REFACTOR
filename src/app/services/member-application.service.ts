@@ -4,8 +4,7 @@ import { Observable, throwError } from 'rxjs';
 import { retry, catchError, tap, map } from 'rxjs/operators';
 import { ApiResponse } from '../interfaces/api-response';
 import { environment } from 'src/environments/environment';
-import { MemberApplicationInputHelp } from '../interfaces/member-application';
-
+import { MemberApplicationInputHelp } from '../modules/accounting/models/member-application.model';
 
 @Injectable({
   providedIn: 'root'
