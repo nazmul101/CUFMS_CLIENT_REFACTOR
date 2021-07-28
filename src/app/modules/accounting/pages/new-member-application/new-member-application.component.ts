@@ -29,15 +29,15 @@ export class NewMemberApplicationComponent implements OnInit {
     this.spinner.show();
     this.applicationService.getInputHelp().pipe(takeUntil(this.destroy$)).subscribe(data => {
       this.inputHelpData = data;
-      this.memberApplicationForm.controls['OpenDate'].setValue(data.ApplicationDate);
+      this.memberApplicationForm.controls['ApplicationDate'].setValue(data.ApplicationDate);
       this.spinner.hide();
     });
   }
 
   private initializeForm() {
     this.memberApplicationForm = new FormGroup({
-      OpenDate: new FormControl(''),
-      MemType: new FormControl(null),
+      ApplicationDate: new FormControl(''),
+      MemType: new FormControl('0'),
       MemberName: new FormControl('', [Validators.required]),
       MemberNameBang: new FormControl(''),
       FatherName: new FormControl('', [Validators.required]),
@@ -45,20 +45,20 @@ export class NewMemberApplicationComponent implements OnInit {
       SpouseName: new FormControl('', [Validators.required]),
       DateOfBirth: new FormControl(''),
       Age: new FormControl(null),
-      RegionId: new FormControl(null, [Validators.required]),
-      Gender: new FormControl('', [Validators.required]),
-      Religion: new FormControl('', [Validators.required]),
-      MaritalStatus: new FormControl('', [Validators.required]),
-      PlaceofBirth: new FormControl(''),
+      RegionId: new FormControl('0', [Validators.required]),
+      Gender: new FormControl('0', [Validators.required]),
+      Religion: new FormControl('0', [Validators.required]),
+      MaritalStatus: new FormControl('0', [Validators.required]),
+      PlaceofBirth: new FormControl('0'),
       MemIntroMemNo: new FormControl(''),
       MemIntroMemNo2: new FormControl(''),
       PreAddressLine1: new FormControl(''),
-      PreVillage: new FormControl(''),
+      PreVillage: new FormControl('0'),
       PreTelephone: new FormControl(''),
       PreMobile: new FormControl(''),
       PreEmail: new FormControl(null),
       PerAddressLine1: new FormControl(''),
-      PerVillage: new FormControl(''),
+      PerVillage: new FormControl('0'),
       NationalIdNo: new FormControl(''),
       PassportNo: new FormControl(''),
       PassportIssuePlace: new FormControl(''),
@@ -73,7 +73,7 @@ export class NewMemberApplicationComponent implements OnInit {
       EmployerAddress: new FormControl(''),
       Occupation: new FormControl(''),
       Nationality: new FormControl(''),
-      EducationalQualification: new FormControl(''),
+      MemEduQualification: new FormControl(''),
       
     });
   }
@@ -96,6 +96,8 @@ export class NewMemberApplicationComponent implements OnInit {
       if (res.Success) {
         this.spinner.hide();
         this.toaster.success("Generated New Application No "+ this.inputHelpData.LastApplicationNo, "Success");
+        this.initializeForm();
+        this.inputHelpData.LastApplicationNo=res.LastApplicationNo;
       }
     }, err => {
       this.spinner.hide();

@@ -2,7 +2,7 @@ import { HttpClient, HttpErrorResponse  } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { Observable, throwError } from 'rxjs';
 import { retry, catchError, tap, map } from 'rxjs/operators';
-import { ApiResponse } from '../interfaces/api-response';
+import { MemberCreateResponse } from '../interfaces/api-response';
 import { environment } from 'src/environments/environment';
 import { MemberApplicationInputHelp } from '../modules/accounting/models/member-application.model';
 
@@ -24,8 +24,8 @@ export class MemberApplicationService {
       );;
   }
 
-  Insert(data:any): Observable<ApiResponse> {
-    return this.httpClient.post<ApiResponse>(this.apiAction+"Insert", data).pipe(retry(1));
+  Insert(data:any): Observable<MemberCreateResponse> {
+    return this.httpClient.post<MemberCreateResponse>(this.apiAction+"Insert", data).pipe(retry(1));
   }
 
   private handleError(err: HttpErrorResponse) {

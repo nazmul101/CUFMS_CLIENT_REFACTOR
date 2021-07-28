@@ -21,7 +21,7 @@ export class MemberApplicationInputHelp{
 
 export class MemberApplicationModel{
     ID:number=0;
-    OpenDate?:Date;
+    ApplicationDate:string;
     MemType?:number;
     MemberName:string;
     MemberNameBang:string;
@@ -62,6 +62,7 @@ export class MemberApplicationModel{
     Occupation?:number;
     Nationality?:number;
 
-    EducationalQualification:string;
+    MemEduQualification:string;
 
 }
+

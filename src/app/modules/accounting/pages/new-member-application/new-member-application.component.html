@@ -13,7 +13,7 @@
           <div class="form-group row">
             <label class="col-md-4 col-form-label">Application Date:<span class="text-danger">*</span></label>
             <div class="col-md-3">
-              <input type="text" class="form-control" formControlName="OpenDate">
+              <input type="text" class="form-control" formControlName="ApplicationDate">
             </div>
             <label class="col-md-4 col-form-label">Last Application No.: {{inputHelpData.LastApplicationNo}}</label>
           </div>
@@ -87,7 +87,7 @@
             </div>
             <div class="col-md-5">
               <select class="form-control" formControlName="RegionId">
-                <option value="">-Select-</option>
+                <option value="0">-Select-</option>
                 <option *ngFor="let item of inputHelpData.Regions" [value]="item.Id">{{item.Description}}
                 </option>
               </select>
@@ -283,7 +283,8 @@
               <div class="col-md-4">
                 <select class="form-control" formControlName="PerVillage">
                   <option value="0">-Select-</option>
-                 
+                  <option *ngFor="let item of inputHelpData.VillageList" [value]="item.Id">{{item.Description}}
+                  </option>
                 </select>
               </div>
             </div>
@@ -446,7 +447,7 @@
                 <div class="form-group row">
                   <label class="col-md-5 col-form-label">Educational Qualification:</label>
                   <div class="col-md-7">
-                    <input type="text" class="form-control" formControlName="EducationalQualification">
+                    <input type="text" class="form-control" formControlName="MemEduQualification">
                   </div>
                 </div>
 
