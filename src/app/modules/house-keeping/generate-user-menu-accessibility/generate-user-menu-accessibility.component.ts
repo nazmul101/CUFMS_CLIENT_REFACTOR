@@ -10,10 +10,12 @@ import { HouseKeepingService } from '../house-keeping.service';
   styleUrls: ['./generate-user-menu-accessibility.component.css'],
 })
 export class GenerateUserMenuAccessibilityComponent implements OnInit {
-  userlist =[];
+  userlist = [];
+  modulelist = [];
+  selectedCode: any = null;
+  module: string = '3';
   MenuAccessibilityControlForm: FormGroup;
 
-  module: string = '3';
   constructor(
     private houseKeepingService: HouseKeepingService,
     private spinner: NgxSpinnerService
@@ -25,8 +27,8 @@ export class GenerateUserMenuAccessibilityComponent implements OnInit {
   }
   private initializeForm() {
     this.MenuAccessibilityControlForm = new FormGroup({
-      IDNumber: new FormControl('', [Validators.required]),
-      selectedUser: new FormControl('0'),
+      IdsNo: new FormControl('', [Validators.required]),
+      selectedOptionCode: new FormControl('0'),
       selectedModule: new FormControl('0'),
     });
   }
@@ -48,4 +50,69 @@ export class GenerateUserMenuAccessibilityComponent implements OnInit {
         }
       );
   };
+  changeSelectValue = (e) => {
+    if (e.target.value) {
+      let selectedCode = this.userlist.find(
+        (x) => x.IdsNo == this.MenuAccessibilityControlForm.get('IdsNo').value
+      );
+      if (selectedCode) {
+        this.MenuAccessibilityControlForm.patchValue({
+          selectedOptionCode: selectedCode.IdsNo,
+        });
+        this.selectedCode = selectedCode.IdsNo;
+        this.test();
+      } else {
+        this.MenuAccessibilityControlForm.patchValue({
+          selectedOptionCode: 0,
+          IdsNo: '',
+        });
+      }
+      console.log(selectedCode);
+    }
+  };
+
+    // Select Change Handler
+
+  selectChangeHandler(event: any) {
+    let ChangeSelectedOption = event.target.value;
+    if (ChangeSelectedOption) {
+      let selectedCode = this.userlist.find(
+        (x) => x.IdsNo == ChangeSelectedOption
+      );
+      this.MenuAccessibilityControlForm.patchValue({
+        selectedOptionCode: selectedCode.IdsNo,
+        IdsNo: selectedCode.IdsNo == 0 ? '' : selectedCode.IdsNo,
+      });
+      this.selectedCode = selectedCode.IdsNo;
+      this.test();
+    }
+    console.log(this.selectedCode);
+  }
+
+    // Get module list by Id
+
+    GetModulesByUserId = (user) => {
+      this.spinner.show();
+      this.houseKeepingService
+        .GetModulesByUserId(user)
+        .pipe(first())
+        .subscribe(
+          (x: any) => {
+            this.spinner.hide();
+            this.modulelist = x;
+            console.log(this.modulelist);
+          },
+          (err) => {
+            this.spinner.hide();
+          }
+        );
+    };
+
+    test (){
+      this.GetModulesByUserId(this.selectedCode);
+      // console.log("userid:",this.selectedCode)
+    }
+  
+  
+
 }

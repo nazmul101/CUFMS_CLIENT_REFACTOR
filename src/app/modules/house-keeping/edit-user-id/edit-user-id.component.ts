@@ -13,6 +13,8 @@ import { HouseKeepingService } from '../house-keeping.service';
 export class EditUserIdComponent implements OnInit {
   userlist = [];
   modulelist = [];
+  dataList = [];
+  glcashcodelist = [];
   EditUserForm: FormGroup;
   selectedCode: any = null;
   module: string = '3';
@@ -25,11 +27,14 @@ export class EditUserIdComponent implements OnInit {
   ngOnInit(): void {
     this.GetUserList();
     this.GetUserInformationById(this.selectedCode);
+    this.GetUserIdLevels();
+    this.GetGLCashCodeList();
     this.initializeForm();
   }
   private initializeForm() {
     this.EditUserForm = new FormGroup({
       IdsNo: new FormControl('', [Validators.required]),
+      IdsLevel: new FormControl('0', [Validators.required]),
       selectedOptionCode: new FormControl('0'),
       LIdsCashCredit: new FormControl(''),
       LIdsCashDebit: new FormControl(''),
@@ -63,6 +68,44 @@ export class EditUserIdComponent implements OnInit {
         }
       );
   };
+
+  // Get User level 
+
+  GetUserIdLevels = () => {
+    this.spinner.show();
+    this.houseKeepingService
+      .GetUserIdLevels('UserMaintenance')
+      .pipe(first())
+      .subscribe(
+        (x: any) => {
+          this.spinner.hide();
+          this.dataList = x;
+          console.log(this.dataList);
+        },
+        (err) => {
+          this.spinner.hide();
+        }
+      );
+  };
+
+  // GL Cash Code
+  GetGLCashCodeList = () => {
+    this.spinner.show();
+    this.houseKeepingService
+      .GetGLCashCodeList('UserMaintenance')
+      .pipe(first())
+      .subscribe(
+        (x: any) => {
+          this.spinner.hide();
+          this.glcashcodelist = x;
+          console.log(this.glcashcodelist);
+        },
+        (err) => {
+          this.spinner.hide();
+        }
+      );
+  };
+
   changeSelectValue = (e) => {
     if (e.target.value) {
       let selectedCode = this.userlist.find(
@@ -70,6 +113,7 @@ export class EditUserIdComponent implements OnInit {
       );
       this.selectedCode = selectedCode.IdsNo;
       this.GetUserInformationById(this.selectedCode);
+      this.GetTransactionLimit(this.selectedCode);
       // this.GetModulesByUserId(this.selectedCode);
       console.log(selectedCode);
     }
@@ -85,10 +129,6 @@ export class EditUserIdComponent implements OnInit {
         (x: any) => {
           this.spinner.hide();
           this.EditUserForm.patchValue({
-            LIdsCashCredit: x.LIdsCashCredit,
-            LIdsCashDebit: x.LIdsCashDebit,
-            LIdsTrfCredit: x.LIdsTrfCredit,
-            LIdsTrfDebit: x.LIdsTrfDebit,
             GLCashCode: x.GLCashCode,
             IdsName: x.IdsName,
             SODflag: x.SODflag,
@@ -125,17 +165,42 @@ export class EditUserIdComponent implements OnInit {
         }
       );
   };
+  
   moduleList() {
     this.GetModulesByUserId(this.selectedCode);
   }
 
+
+  // Get Infromation by UserID 
+
+  GetTransactionLimit = (user) => {
+    this.spinner.show();
+    this.houseKeepingService
+      .GetTransactionLimit(user)
+      .pipe(first())
+      .subscribe(
+        (x: any) => {
+          this.spinner.hide();
+          this.EditUserForm.patchValue({
+            LIdsCashCredit: x.LIdsCashCredit,
+            LIdsCashDebit: x.LIdsCashDebit,
+            LIdsTrfCredit: x.LIdsTrfCredit,
+            LIdsTrfDebit: x.LIdsTrfDebit,
+          });
+        },
+        (err) => {
+          this.spinner.hide();
+        }
+      );
+  };
+
   //update User information 
 
-  
+
   UpdateUserInfo = () => {
     // this.spinner.show();
-    var formValue=this.EditUserForm.value;
-    this.houseKeepingService.UserInfoUpdate('UserMaintenance',formValue).pipe(first()).subscribe((x:any) => {
+    var formValue = this.EditUserForm.value;
+    this.houseKeepingService.UserInfoUpdate('UserMaintenance', formValue).pipe(first()).subscribe((x: any) => {
       this.initializeForm();
       this.spinner.hide();
       this.toastr.success("Information Updated !", "Success");
