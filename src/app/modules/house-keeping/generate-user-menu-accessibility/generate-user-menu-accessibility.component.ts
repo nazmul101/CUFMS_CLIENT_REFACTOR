@@ -19,11 +19,11 @@ export class GenerateUserMenuAccessibilityComponent implements OnInit {
   constructor(
     private houseKeepingService: HouseKeepingService,
     private spinner: NgxSpinnerService
-  ) {}
+  ) { }
 
   ngOnInit(): void {
     this.GetUserList();
-   this.initializeForm()
+    this.initializeForm()
   }
   private initializeForm() {
     this.MenuAccessibilityControlForm = new FormGroup({
@@ -60,7 +60,7 @@ export class GenerateUserMenuAccessibilityComponent implements OnInit {
           selectedOptionCode: selectedCode.IdsNo,
         });
         this.selectedCode = selectedCode.IdsNo;
-        this.test();
+        this.GetModulesByUserId(this.selectedCode);
       } else {
         this.MenuAccessibilityControlForm.patchValue({
           selectedOptionCode: 0,
@@ -71,7 +71,7 @@ export class GenerateUserMenuAccessibilityComponent implements OnInit {
     }
   };
 
-    // Select Change Handler
+  // Select Change Handler
 
   selectChangeHandler(event: any) {
     let ChangeSelectedOption = event.target.value;
@@ -84,35 +84,31 @@ export class GenerateUserMenuAccessibilityComponent implements OnInit {
         IdsNo: selectedCode.IdsNo == 0 ? '' : selectedCode.IdsNo,
       });
       this.selectedCode = selectedCode.IdsNo;
-      this.test();
+      this.GetModulesByUserId(this.selectedCode);
     }
     console.log(this.selectedCode);
   }
 
-    // Get module list by Id
+  // Get module list by Id
 
-    GetModulesByUserId = (user) => {
-      this.spinner.show();
-      this.houseKeepingService
-        .GetModulesByUserId(user)
-        .pipe(first())
-        .subscribe(
-          (x: any) => {
-            this.spinner.hide();
-            this.modulelist = x;
-            console.log(this.modulelist);
-          },
-          (err) => {
-            this.spinner.hide();
-          }
-        );
-    };
+  GetModulesByUserId = (user) => {
+    this.spinner.show();
+    this.houseKeepingService
+      .GetModulesByUserId(user)
+      .pipe(first())
+      .subscribe(
+        (x: any) => {
+          this.spinner.hide();
+          this.modulelist = x;
+          console.log(this.modulelist);
+        },
+        (err) => {
+          this.spinner.hide();
+        }
+      );
+  };
 
-    test (){
-      this.GetModulesByUserId(this.selectedCode);
-      // console.log("userid:",this.selectedCode)
-    }
-  
-  
+
+
 
 }

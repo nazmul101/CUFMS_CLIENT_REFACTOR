@@ -133,11 +133,11 @@ export class EditUserIdComponent implements OnInit {
             IdsName: x.IdsName,
             SODflag: x.SODflag,
             IdsLevel: x.IdsLevel,
-            GLCashCodeDescription: x.GLCashCodeDescription,
             CSVPrintflag: x.CSVPrintflag,
             GLVPrintflag: x.GLVPrintflag,
             AutoVchflag: x.AutoVchflag,
             SMSflag: x.SMSflag,
+            GLCashCodeDescription: x.GLCashCode,
           });
 
         },
@@ -165,7 +165,7 @@ export class EditUserIdComponent implements OnInit {
         }
       );
   };
-  
+
   moduleList() {
     this.GetModulesByUserId(this.selectedCode);
   }
@@ -209,6 +209,5 @@ export class EditUserIdComponent implements OnInit {
       this.toastr.error("Something Went Wrong !", "Error");
     })
   }
-
 
 }
