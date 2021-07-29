@@ -30,7 +30,7 @@ export class MemberApplicationModel{
     SpouseName:string;
     DateOfBirth?:Date;
     Age?:number;
-    RegionId?:number;
+    MemRegNo?:number;
     Gender?:number;
     Religion?:number;
     MaritalStatus?:number;

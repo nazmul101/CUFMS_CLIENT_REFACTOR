@@ -86,7 +86,7 @@
               <input type="text" class="form-control" required>
             </div>
             <div class="col-md-5">
-              <select class="form-control" formControlName="RegionId">
+              <select class="form-control" formControlName="MemRegNo">
                 <option value="0">-Select-</option>
                 <option *ngFor="let item of inputHelpData.Regions" [value]="item.Id">{{item.Description}}
                 </option>
@@ -426,7 +426,6 @@
                   <label class="col-md-5 col-form-label">Occupation:</label>
                   <div class="col-md-7">
                     <select class="form-control" formControlName="Occupation">
-                      <option value="0">-Select-</option>
                       <option *ngFor="let item of inputHelpData.Occupation" [value]="item.Id">{{item.Description}}
                       </option>
                     </select>
@@ -437,7 +436,6 @@
                   <label class="col-md-5 col-form-label">Nationality:</label>
                   <div class="col-md-7">
                     <select class="form-control" formControlName="Nationality">
-                      <option value="0">-Select-</option>
                       <option *ngFor="let item of inputHelpData.Nationality" [value]="item.Id">{{item.Description}}
                       </option>
                     </select>
