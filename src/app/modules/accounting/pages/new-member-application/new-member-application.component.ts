@@ -45,7 +45,7 @@ export class NewMemberApplicationComponent implements OnInit {
       SpouseName: new FormControl('', [Validators.required]),
       DateOfBirth: new FormControl(''),
       Age: new FormControl(null),
-      RegionId: new FormControl('0', [Validators.required]),
+      MemRegNo: new FormControl('0', [Validators.required]),
       Gender: new FormControl('0', [Validators.required]),
       Religion: new FormControl('0', [Validators.required]),
       MaritalStatus: new FormControl('0', [Validators.required]),
@@ -63,7 +63,7 @@ export class NewMemberApplicationComponent implements OnInit {
       PassportNo: new FormControl(''),
       PassportIssuePlace: new FormControl(''),
       TIN: new FormControl(''),
-      MemBloodGroup: new FormControl(''),
+      MemBloodGroup: new FormControl('0'),
       IDIssueDt: new FormControl(''),
       PassportIssueDate: new FormControl(''),
       PassportExpiryDate: new FormControl(''),
@@ -72,7 +72,7 @@ export class NewMemberApplicationComponent implements OnInit {
       EmployerName: new FormControl(''),
       EmployerAddress: new FormControl(''),
       Occupation: new FormControl(''),
-      Nationality: new FormControl(''),
+      Nationality: new FormControl('0'),
       MemEduQualification: new FormControl(''),
       
     });
