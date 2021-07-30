@@ -10,6 +10,9 @@ import { HouseKeepingService } from '../house-keeping.service';
   styleUrls: ['./generate-user-menu-accessibility.component.css'],
 })
 export class GenerateUserMenuAccessibilityComponent implements OnInit {
+
+  allMenuList: any = [];
+  allUserMenuList: any = [];
   userlist = [];
   modulelist = [];
   selectedCode: any = null;
@@ -19,11 +22,11 @@ export class GenerateUserMenuAccessibilityComponent implements OnInit {
   constructor(
     private houseKeepingService: HouseKeepingService,
     private spinner: NgxSpinnerService
-  ) { }
+  ) {}
 
   ngOnInit(): void {
     this.GetUserList();
-    this.initializeForm()
+    this.initializeForm();
   }
   private initializeForm() {
     this.MenuAccessibilityControlForm = new FormGroup({
@@ -33,6 +36,49 @@ export class GenerateUserMenuAccessibilityComponent implements OnInit {
     });
   }
 
+  //getAllMenuList
+  GetAllMenuListByModule = (module) => {
+    this.houseKeepingService
+      .AllMenuListByModule(module)
+      .pipe(first())
+      .subscribe(
+        (x: any) => {
+          this.spinner.hide();
+          this.allMenuList = x;
+          this.GetAllUserMenuList(module);
+          console.log("this.allMenuList ----- >",this.allMenuList);
+        },
+        (err) => {
+          this.spinner.hide();
+        }
+      );
+  };
+
+  //get user Menu List
+  GetAllUserMenuList = (module) => {
+    this.houseKeepingService
+      .getMenuList(module)
+      .pipe(first())
+      .subscribe(
+        (x: any) => {
+          this.spinner.hide();
+          this.allUserMenuList = x;
+          console.log("this.allUserMenuList ----- >",this.allUserMenuList);
+        },
+        (err) => {
+          this.spinner.hide();
+        }
+      );
+  };
+
+  //getMenuList
+
+  //module select handler
+  selectModuleHandler=(e)=>{
+    let target = e.target.value;
+    this.GetAllMenuListByModule(target);
+    console.log(target);
+  }
   //Get user data
   GetUserList = () => {
     this.spinner.show();
@@ -107,8 +153,4 @@ export class GenerateUserMenuAccessibilityComponent implements OnInit {
         }
       );
   };
-
-
-
-
 }

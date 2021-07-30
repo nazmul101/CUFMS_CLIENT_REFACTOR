@@ -19,9 +19,9 @@
     <div class="form-group row">
       <label for="select" class="col-form-label">Module:</label>
       <div class="col-sm-7">
-        <select formControlName="selectedModule" id="select" class="form-control">
+        <select formControlName="selectedModule" id="select" class="form-control" (change)="selectModuleHandler($event)">
           <option value="0">-Select-</option>
-          <option *ngFor="let item of modulelist" [value]="item.Id">
+          <option *ngFor="let item of modulelist" [value]="item.ModuleNo">
             {{ item.ModuleName }}
           </option>
         </select>

@@ -114,7 +114,17 @@ export class HouseKeepingService {
     return this.httpClient.get(createUrl(`SystemControl/UserMaintenance/GetUserInformation?userId=${user}`));
   }
 
-  //upade user information 
+
+
+
+  //Module wise menu by user
+  public AllMenuListByModule(module) {
+    console.log(createUrl(`SystemControl/Menu/GetModuleMenuList?module=${module}`))
+    return this.httpClient.get(createUrl(`SystemControl/Menu/GetModuleMenuList?module=${module}`));
+  }
+
+
+  //upade user information
 
   //{{baseUrl}}/SystemControl/UserMaintenance/Update
 
@@ -125,4 +135,4 @@ export class HouseKeepingService {
   //   );
   // }
 
-} 
+}
