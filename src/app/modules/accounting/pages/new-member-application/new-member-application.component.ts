@@ -5,7 +5,8 @@ import { FormControl, FormGroup, Validators } from '@angular/forms';
 import { MemberApplicationService } from 'src/app/services/member-application.service';
 import { NgxSpinnerService } from 'ngx-spinner';
 import { ToastrService } from 'ngx-toastr';
-import { MemberApplicationInputHelp, MemberApplicationModel } from 'src/app/modules/accounting/models/member-application.model';
+import { IVillageDetails, MemberApplicationInputHelp, MemberApplicationModel } from 'src/app/modules/accounting/models/member-application.model';
+import { CreateMemberDdlService } from '../../services/member-create-service';
 
 @Component({
   selector: 'app-new-member-application',
@@ -18,10 +19,14 @@ export class NewMemberApplicationComponent implements OnInit {
   public inputHelpData: MemberApplicationInputHelp = new MemberApplicationInputHelp();
   public detailsData: MemberApplicationModel = new MemberApplicationModel();
   memberApplicationForm: FormGroup;
+  public presentVillage:IVillageDetails;
+  public permanentVillage:IVillageDetails;
 
   constructor(private applicationService: MemberApplicationService,
     private spinner: NgxSpinnerService,
     private toaster: ToastrService) {
+      this.presentVillage={VillageCode:0};
+      this.permanentVillage={VillageCode:0};
   }
 
   ngOnInit(): void {
@@ -38,6 +43,7 @@ export class NewMemberApplicationComponent implements OnInit {
     this.memberApplicationForm = new FormGroup({
       ApplicationDate: new FormControl(''),
       MemType: new FormControl('0'),
+      MemTypeCode: new FormControl(''),
       MemberName: new FormControl('', [Validators.required]),
       MemberNameBang: new FormControl(''),
       FatherName: new FormControl('', [Validators.required]),
@@ -47,6 +53,7 @@ export class NewMemberApplicationComponent implements OnInit {
       Age: new FormControl(null),
       MemRegNo: new FormControl('0', [Validators.required]),
       Gender: new FormControl('0', [Validators.required]),
+      GenderCode: new FormControl(''),
       Religion: new FormControl('0', [Validators.required]),
       MaritalStatus: new FormControl('0', [Validators.required]),
       PlaceofBirth: new FormControl('0'),
@@ -59,7 +66,7 @@ export class NewMemberApplicationComponent implements OnInit {
       PreEmail: new FormControl(null),
       PerAddressLine1: new FormControl(''),
       PerVillage: new FormControl('0'),
-      NationalIdNo: new FormControl(''),
+      NationalIdNo: new FormControl('0'),
       PassportNo: new FormControl(''),
       PassportIssuePlace: new FormControl(''),
       TIN: new FormControl(''),
@@ -83,15 +90,37 @@ export class NewMemberApplicationComponent implements OnInit {
     this.destroy$.complete();
   }
 
+  
+  onPreVillage():any{
+    var fValue = this.memberApplicationForm.value;
+    this.applicationService.GetVillageDetails(fValue.PreVillage).pipe(takeUntil(this.destroy$)).subscribe(res => {
+      this.presentVillage=res;
+    });
+  }
+
+  onPerVillage():any{
+    var fValue = this.memberApplicationForm.value;
+    this.applicationService.GetVillageDetails(fValue.PerVillage).pipe(takeUntil(this.destroy$)).subscribe(res => {
+      this.permanentVillage=res;
+    });
+  }
+
+  onMemberTypeChange(value:number):any{
+    new CreateMemberDdlService(this.memberApplicationForm,this.inputHelpData).setMemberType(value);
+   }
+
+   onGenderChange(value:number):any{
+    new CreateMemberDdlService(this.memberApplicationForm,this.inputHelpData).setGender(value);
+   }
+
   onCreate():void{
     if (this.memberApplicationForm.invalid){
-      this.toaster.warning('Please fill all the required field !');
+      this.toaster.warning('Please fill all the required field!');
       return;
     }
 
     this.spinner.show();
     var fValue = this.memberApplicationForm.value;
-    console.log(fValue);
     this.applicationService.Insert(fValue).pipe(takeUntil(this.destroy$)).subscribe(res => {
       if (res.Success) {
         this.spinner.hide();

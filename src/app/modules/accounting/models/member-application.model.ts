@@ -1,3 +1,4 @@
+import { AbstractClassPart } from "@angular/compiler/src/output/output_ast";
 import { IdDescription } from "../../../interfaces/id-description";
 
 
@@ -40,6 +41,7 @@ export class MemberApplicationModel{
 
     PreAddressLine1:string;
     PreVillage?:number;
+    PreVillageCode?:number;
     PreTelephone:string;
     PreMobile:string;
     PreEmail:string;
@@ -65,4 +67,21 @@ export class MemberApplicationModel{
     MemEduQualification:string;
 
 }
+
+export interface IVillageDetails{
+    VillageCode:number,
+    VillageName?:string,
+    PostOfficeCode?:number,
+    DivisionCode?:number,
+    DistrictCode?:number,
+    UpzilaCode?:number,
+    ThanaCode?:number,
+    PostOfficeName?:string,
+    DivisionName?:string,
+    DistrictName?:string,
+    UpzilaName?:string,
+    ThanaName?:string
+}
+
+
 

@@ -22,10 +22,10 @@
           <div class="form-group row">
             <label class="col-md-4 col-form-label">Member Type:</label>
             <div class="col-md-3">
-              <input type="text" class="form-control">
+              <input type="text" class="form-control" formControlName="MemTypeCode" (change)="onMemberTypeChange(memberApplicationForm.value.MemTypeCode)">
             </div>
             <div class="col-md-5">
-              <select class="form-control" formControlName="MemType">
+              <select class="form-control" formControlName="MemType" (change)="onMemberTypeChange(memberApplicationForm.value.MemType)">
                 <option value="0">-Select-</option>
                 <option *ngFor="let item of inputHelpData.MemberType" [value]="item.Id">{{item.Description}}
                 </option>
@@ -102,10 +102,10 @@
           <div class="form-group row">
             <label class="col-md-5 col-form-label">Gender:<span class="text-danger">*</span></label>
             <div class="col-md-4">
-              <input type="text" class="form-control" required>
+              <input type="text" class="form-control" formControlName="GenderCode"  (change)="onGenderChange(memberApplicationForm.value.GenderCode)" required>
             </div>
             <div class="col-md-3">
-              <select class="form-control" formControlName="Gender">
+              <select class="form-control" formControlName="Gender"  (change)="onGenderChange(memberApplicationForm.value.Gender)">
                 <option value="0">-Select-</option>
                 <option *ngFor="let item of inputHelpData.Gender" [value]="item.Id">{{item.Description}}
                 </option>
@@ -211,7 +211,7 @@
                 <input type="text" class="form-control">
               </div>
               <div class="col-md-3">
-                <select class="form-control" formControlName="PreVillage">
+                <select class="form-control" formControlName="PreVillage" (change)="onPreVillage()">
                   <option value="0">-Select-</option>
                   <option *ngFor="let item of inputHelpData.VillageList" [value]="item.Id">{{item.Description}}
                   </option>
@@ -222,21 +222,21 @@
             <div class="form-group row">
               <label class="col-md-2 col-form-label">Post Office:</label>
               <div class="col-md-3">
-                <input type="text" class="form-control" disabled>
+                <div>{{presentVillage.PostOfficeName}}</div>
               </div>
             </div>
 
             <div class="form-group row">
               <label class="col-md-2 col-form-label">Division:</label>
               <div class="col-md-3">
-                <input type="text" class="form-control" disabled>
+                <div>{{presentVillage.DivisionName}}</div>
               </div>
             </div>
 
             <div class="form-group row">
               <label class="col-md-2 col-form-label">District:</label>
               <div class="col-md-3">
-                <input type="text" class="form-control" disabled>
+                <div>{{presentVillage.DistrictName}}</div>
               </div>
               <label class="col-md-2 col-form-label">Telephone:</label>
               <div class="col-md-3">
@@ -247,7 +247,7 @@
             <div class="form-group row">
               <label class="col-md-2 col-form-label">Upazila:</label>
               <div class="col-md-3">
-                <input type="text" class="form-control" disabled>
+                <div>{{presentVillage.UpzilaName}}</div>
               </div>
               <label class="col-md-2 col-form-label">Mobile No:</label>
               <div class="col-md-3">
@@ -258,7 +258,7 @@
             <div class="form-group row">
               <label class="col-md-2 col-form-label">Thana:</label>
               <div class="col-md-3">
-                <input type="text" class="form-control" disabled>
+                <div>{{presentVillage.ThanaName}}</div>
               </div>
               <label class="col-md-2 col-form-label">Email:</label>
               <div class="col-md-3">
@@ -281,7 +281,7 @@
                 <input type="text" class="form-control">
               </div>
               <div class="col-md-4">
-                <select class="form-control" formControlName="PerVillage">
+                <select class="form-control" formControlName="PerVillage" (change)="onPerVillage()">
                   <option value="0">-Select-</option>
                   <option *ngFor="let item of inputHelpData.VillageList" [value]="item.Id">{{item.Description}}
                   </option>
@@ -292,35 +292,35 @@
             <div class="form-group row">
               <label class="col-md-2 col-form-label">Post Office:</label>
               <div class="col-md-4">
-                <input type="text" class="form-control" disabled>
+                <div>{{permanentVillage.PostOfficeName}}</div>
               </div>
             </div>
 
             <div class="form-group row">
               <label class="col-md-2 col-form-label">Division:</label>
               <div class="col-md-4">
-                <input type="text" class="form-control" disabled>
+                <div>{{permanentVillage.DivisionName}}</div>
               </div>
             </div>
 
             <div class="form-group row">
               <label class="col-md-2 col-form-label">District:</label>
               <div class="col-md-4">
-                <input type="text" class="form-control" disabled>
+                <div>{{permanentVillage.DistrictName}}</div>
               </div>
             </div>
 
             <div class="form-group row">
               <label class="col-md-2 col-form-label">Upazila:</label>
               <div class="col-md-4">
-                <input type="text" class="form-control" disabled>
+                <div>{{permanentVillage.UpzilaName}}</div>
               </div>
             </div>
 
             <div class="form-group row">
               <label class="col-md-2 col-form-label">Thana:</label>
               <div class="col-md-4">
-                <input type="text" class="form-control" disabled>
+                <div>{{permanentVillage.ThanaName}}</div>
               </div>
             </div>
           </div>
