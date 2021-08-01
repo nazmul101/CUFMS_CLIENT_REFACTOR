@@ -19,7 +19,8 @@
     <div class="form-group row">
       <label for="select" class="col-form-label">Module:</label>
       <div class="col-sm-7">
-        <select formControlName="selectedModule" id="select" class="form-control" (change)="selectModuleHandler($event)">
+        <select formControlName="selectedModule" id="select" class="form-control"
+          (change)="selectModuleHandler($event)">
           <option value="0">-Select-</option>
           <option *ngFor="let item of modulelist" [value]="item.ModuleNo">
             {{ item.ModuleName }}
@@ -33,4 +34,22 @@
       <button type="button" class="btn">All Un-Mark</button>
     </div>
   </form>
+  <div *ngIf="allMenuList.length != 0 " class="mx-auto mt-1 mt-5 col-md-5 set-height">
+    <p class="mt-1 bg-dark title">Module Title Information</p>
+    <table id="Data">
+      <tr>
+        <th>Select</th>
+        <th>MenuName</th>
+        <th>MenuNo</th>
+        <th>MenuParentNo</th>
+        <th>UserId</th>
+      </tr>
+      <tr *ngFor="let item of allMenuList">
+        <td><Input type="checkbox" /></td>
+        <td>{{item.MenuName}}</td>
+        <td>{{item.MenuNo}}</td>
+        <td>{{item.MenuParentNo}}</td>
+      </tr>
+    </table>
+  </div>
 </app-main-wrapper>

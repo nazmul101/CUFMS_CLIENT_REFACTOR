@@ -45,7 +45,7 @@ export class GenerateUserMenuAccessibilityComponent implements OnInit {
         (x: any) => {
           this.spinner.hide();
           this.allMenuList = x;
-          this.GetAllUserMenuList(module);
+          // this.GetAllUserMenuList(module);
           console.log("this.allMenuList ----- >",this.allMenuList);
         },
         (err) => {
@@ -55,21 +55,21 @@ export class GenerateUserMenuAccessibilityComponent implements OnInit {
   };
 
   //get user Menu List
-  GetAllUserMenuList = (module) => {
-    this.houseKeepingService
-      .getMenuList(module)
-      .pipe(first())
-      .subscribe(
-        (x: any) => {
-          this.spinner.hide();
-          this.allUserMenuList = x;
-          console.log("this.allUserMenuList ----- >",this.allUserMenuList);
-        },
-        (err) => {
-          this.spinner.hide();
-        }
-      );
-  };
+  // GetAllUserMenuList = (module) => {
+  //   this.houseKeepingService
+  //     .getMenuList(module)
+  //     .pipe(first())
+  //     .subscribe(
+  //       (x: any) => {
+  //         this.spinner.hide();
+  //         this.allUserMenuList = x;
+  //         console.log("this.allUserMenuList ----- >",this.allUserMenuList);
+  //       },
+  //       (err) => {
+  //         this.spinner.hide();
+  //       }
+  //     );
+  // };
 
   //getMenuList
 

@@ -119,8 +119,7 @@ export class HouseKeepingService {
 
   //Module wise menu by user
   public AllMenuListByModule(module) {
-    console.log(createUrl(`SystemControl/Menu/GetModuleMenuList?module=${module}`))
-    return this.httpClient.get(createUrl(`SystemControl/Menu/GetModuleMenuList?module=${module}`));
+    return this.httpClient.get(createUrl(`SystemControl/Menu/GetModuleMenuList?moduleId=${module}`));
   }
 
 
