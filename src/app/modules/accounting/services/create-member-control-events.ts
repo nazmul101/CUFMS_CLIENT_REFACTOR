@@ -33,6 +33,27 @@ export class CreateMemberDdlService implements IMemberDdlSelectionService{
         this.memberApplicationForm.controls['GenderCode'].setValue(this.inputFieldValue);
     }
 
+    public setReligion(value:number){
+        var item= new SelectListFilter().getItem(this.inputHelpData.Religion,value);
+        this.checkAndSetValue(item);
+        this.memberApplicationForm.controls['Religion'].setValue(this.ddlValue);
+        this.memberApplicationForm.controls['ReligionCode'].setValue(this.inputFieldValue);
+    }
+
+    public setMaritalStatus(value:number){
+        var item= new SelectListFilter().getItem(this.inputHelpData.MaritalStatus,value);
+        this.checkAndSetValue(item);
+        this.memberApplicationForm.controls['MaritalStatus'].setValue(this.ddlValue);
+        this.memberApplicationForm.controls['MaritalStatusCode'].setValue(this.inputFieldValue);
+    }
+
+    public setMemberGroup(value:number){
+        var item= new SelectListFilter().getItem(this.inputHelpData.Regions,value);
+        this.checkAndSetValue(item);
+        this.memberApplicationForm.controls['MemRegNo'].setValue(this.ddlValue);
+        this.memberApplicationForm.controls['MemRegNoCode'].setValue(this.inputFieldValue);
+    }
+
     private checkAndSetValue(item:IdDescription){
         this.ddlValue=item!=null?item.Id:0;
         this.inputFieldValue=item!=null?item.Id.toString():'';
