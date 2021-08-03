@@ -29,6 +29,7 @@ import { ResetUserPasswardComponent } from './reset-user-passward/reset-user-pas
 import { UserTransactionLimitAccessibilityComponent } from './user-transaction-limit-accessibility/user-transaction-limit-accessibility.component';
 import { AccountTypeMaintenanceComponent } from './account-type-maintenance/account-type-maintenance.component';
 import { EditUserIdComponent } from './edit-user-id/edit-user-id.component';
+import { ParameterMaintenanceGLComponent } from './parameter-maintenance-gl/parameter-maintenance-gl.component';
 
 const routes: Routes = [
   { path: '', component: HouseKeepingComponent },
@@ -74,12 +75,25 @@ const routes: Routes = [
   { path: 'add-new-user', component: AddNewUserComponent },
   { path: 'edit-user-id', component: EditUserIdComponent },
   { path: 'user-module-control', component: UserModuleControlComponent },
-  { path: 'generate-user-menu-accessibility', component: GenerateUserMenuAccessibilityComponent },
+  {
+    path: 'generate-user-menu-accessibility',
+    component: GenerateUserMenuAccessibilityComponent,
+  },
   { path: 'initialize-user-id', component: InitializeUserIdComponent },
   { path: 'reset-user-passward', component: ResetUserPasswardComponent },
   { path: 'reset-user-passward', component: ResetUserPasswardComponent },
-  { path: 'user-transaction-limit-accessibility', component: UserTransactionLimitAccessibilityComponent },
-  { path: 'account-type-maintenance', component: AccountTypeMaintenanceComponent },
+  {
+    path: 'user-transaction-limit-accessibility',
+    component: UserTransactionLimitAccessibilityComponent,
+  },
+  {
+    path: 'account-type-maintenance',
+    component: AccountTypeMaintenanceComponent,
+  },
+  {
+    path: 'parameter-maintenance---general',
+    component: ParameterMaintenanceGLComponent,
+  },
 ];
 
 @NgModule({
@@ -113,4 +127,5 @@ export const routingComponents = [
   InitializeUserIdComponent,
   ResetUserPasswardComponent,
   UserTransactionLimitAccessibilityComponent,
+  ParameterMaintenanceGLComponent,
 ];

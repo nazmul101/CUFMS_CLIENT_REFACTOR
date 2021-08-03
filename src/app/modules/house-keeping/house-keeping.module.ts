@@ -31,6 +31,7 @@ import { ResetUserPasswardComponent } from './reset-user-passward/reset-user-pas
 import { UserTransactionLimitAccessibilityComponent } from './user-transaction-limit-accessibility/user-transaction-limit-accessibility.component';
 import { AccountTypeMaintenanceComponent } from './account-type-maintenance/account-type-maintenance.component';
 import { EditUserIdComponent } from './edit-user-id/edit-user-id.component';
+import { ParameterMaintenanceGLComponent } from './parameter-maintenance-gl/parameter-maintenance-gl.component';
 
 @NgModule({
   declarations: [
@@ -59,6 +60,7 @@ import { EditUserIdComponent } from './edit-user-id/edit-user-id.component';
     UserTransactionLimitAccessibilityComponent,
     AccountTypeMaintenanceComponent,
     EditUserIdComponent,
+    ParameterMaintenanceGLComponent,
   ],
   imports: [
     CommonModule,

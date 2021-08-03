@@ -1,0 +1,216 @@
+<app-main-wrapper [module]="module">
+  <form
+    [formGroup]="parameterMaintenanceGLControlForm"
+    class="mx-auto mt-5 border col-md-10 main-container"
+  >
+    <p class="mt-1 bg-dark title">Parameter Maintenance - General</p>
+    <div class="ml-1 form-row">
+      <label for="ColMaintenance" class="col-sm-5 col-form-label"
+        >Collector Maintenance :</label
+      >
+
+      <div class="form-group col-sm-3">
+        <select formControlName="ddlCollMaint" class="form-control">
+          <option value="0">-Select-</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="ml-1 form-row">
+      <label for="GroupMaintenance" class="col-sm-5 col-form-label"
+        >Group Maintenance :</label
+      >
+
+      <div class="form-group col-sm-3">
+        <select formControlName="ddlGrpMaint" class="form-control">
+          <option value="0">-Select-</option>
+        </select>
+      </div>
+    </div>
+    <div class="ml-1 form-row">
+      <label for="OldAccNo" class="col-sm-5 col-form-label"
+        >Old Account No. :</label
+      >
+
+      <div class="form-group col-sm-3">
+        <select formControlName="ddlOldAccNo" class="form-control">
+          <option value="0">-Select-</option>
+        </select>
+      </div>
+    </div>
+    <div class="ml-1 form-row">
+      <label for="HOMemberApp" class="col-sm-5 col-form-label"
+        >H/O Member Application :</label
+      >
+
+      <div class="form-group col-sm-3">
+        <select formControlName="ddlHOMemberApp" class="form-control">
+          <option value="0">-Select-</option>
+        </select>
+      </div>
+    </div>
+    <div class="ml-1 form-row">
+      <label for="BoothMemberApp" class="col-sm-5 col-form-label"
+        >Booth Member Application :</label
+      >
+
+      <div class="form-group col-sm-3">
+        <select formControlName="ddlBoothMemberApp" class="form-control">
+          <option value="0">-Select-</option>
+        </select>
+      </div>
+    </div>
+    <div class="ml-1 form-row">
+      <label for="HOLoanApp" class="col-sm-5 col-form-label"
+        >H/O Loan Application :</label
+      >
+
+      <div class="form-group col-sm-3">
+        <select formControlName="ddlHOLoanApp" class="form-control">
+          <option value="0">-Select-</option>
+        </select>
+      </div>
+    </div>
+    <div class="ml-1 form-row">
+      <label for="BoothLoanApp" class="col-sm-5 col-form-label"
+        >Booth Loan Application :</label
+      >
+
+      <div class="form-group col-sm-3">
+        <select formControlName="ddlBoothLoanApp" class="form-control">
+          <option value="0">-Select-</option>
+        </select>
+      </div>
+    </div>
+    <div class="ml-1 form-row">
+      <label for="CorrAccType" class="col-sm-5 col-form-label"
+        >Trf. Corr. Account Type :</label
+      >
+
+      <div class="form-group col-sm-3">
+        <select formControlName="ddlCorrAccType" class="form-control">
+          <option value="0">-Select-</option>
+        </select>
+      </div>
+    </div>
+    <div class="ml-1 form-row">
+      <label for="SmsFontType" class="col-sm-5 col-form-label"
+        >SMS Service Font Type :</label
+      >
+
+      <div class="form-group col-sm-3">
+        <select formControlName="ddlSMSFontType" class="form-control">
+          <option value="0">-Select-</option>
+        </select>
+      </div>
+    </div>
+    <div class="ml-1 form-row">
+      <label for="CsAutoVch" class="col-sm-5 col-form-label"
+        >CS Auto Vch. Control By :</label
+      >
+
+      <div class="form-group col-sm-3">
+        <select formControlName="ddlCSAutoVchCtrl" class="form-control">
+          <option value="0">-Select-</option>
+        </select>
+      </div>
+    </div>
+    <div class="ml-1 form-row">
+      <label for="GLAutoVch" class="col-sm-5 col-form-label"
+        >GL Auto Vch. Control By :</label
+      >
+
+      <div class="form-group col-sm-3">
+        <select formControlName="ddlGLAutoVchCtrl" class="form-control">
+          <option value="0">-Select-</option>
+        </select>
+      </div>
+    </div>
+    <div class="ml-1 form-row">
+      <label for="InzCsAutoVch" class="col-sm-5 col-form-label"
+        >Initialized CS Auto Vch. No. :</label
+      >
+
+      <div class="form-group col-sm-3">
+        <select
+          formControlName="ddlInitializedCSAutoVchNo"
+          class="form-control"
+        >
+          <option value="0">-Select-</option>
+        </select>
+      </div>
+    </div>
+    <div class="ml-1 form-row">
+      <label for="InzGLAutoVch" class="col-sm-5 col-form-label"
+        >Initialized GL Auto Vch. No. :</label
+      >
+
+      <div class="form-group col-sm-3">
+        <select
+          formControlName="ddlInitializedGLAutoVchNo"
+          class="form-control"
+        >
+          <option value="0">-Select-</option>
+        </select>
+      </div>
+    </div>
+    <div class="buttons col-md-12">
+      <button type="button" class="btn">Update</button>
+    </div>
+    <!-- <div class="form-group row">
+      <label for="transactionamount" class="col-sm-5 col-form-label"
+        >Limit Cash Credit Transaction Amt. :</label
+      >
+      <div class="col-sm-7">
+        <input
+          type="text"
+          class="form-control"
+          id="transactionamount"
+          formControlName="LIdsCashCredit"
+        />
+      </div>
+    </div>
+    <div class="form-group row">
+      <label for="transactionamount" class="col-sm-5 col-form-label"
+        >Limit Cash Debit Transaction Amt. :</label
+      >
+      <div class="col-sm-7">
+        <input
+          type="text"
+          class="form-control"
+          id="transactionamount"
+          formControlName="LIdsCashDebit"
+        />
+      </div>
+    </div>
+    <div class="form-group row">
+      <label for="transactionamount" class="col-sm-5 col-form-label"
+        >Limit Transfer Credit Transaction Amt. :</label
+      >
+      <div class="col-sm-7">
+        <input
+          type="text"
+          class="form-control"
+          id="transactionamount"
+          formControlName="LIdsTrfCredit"
+        />
+      </div>
+    </div>
+    <div class="form-group row">
+      <label for="transactionamount" class="col-sm-5 col-form-label"
+        >Limit Transfer Debit Transaction Amt. :</label
+      >
+      <div class="col-sm-7">
+        <input
+          type="text"
+          class="form-control"
+          id="transactionamount"
+          formControlName="LIdsTrfDebit"
+        />
+      </div>
+    </div>
+    <div class="buttons col-md-12">
+      <button type="button" (click)="UpdateUserTransactionLimit()" class="btn">{{submitButtonText}}</button>
+    </div> -->
+  </form>
+</app-main-wrapper>
