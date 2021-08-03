@@ -6,14 +6,14 @@ import { MemberApplicationService } from 'src/app/services/member-application.se
 import { NgxSpinnerService } from 'ngx-spinner';
 import { ToastrService } from 'ngx-toastr';
 import { IVillageDetails, MemberApplicationInputHelp, MemberApplicationModel } from 'src/app/modules/accounting/models/member-application.model';
-import { CreateMemberDdlService } from '../../services/member-create-service';
+import { CreateMemberDdlService } from '../../services/create-member-control-events';
 
 @Component({
   selector: 'app-new-member-application',
   templateUrl: './new-member-application.component.html',
   styleUrls: ['./new-member-application.component.css']
 })
-export class NewMemberApplicationComponent implements OnInit {
+export class NewMemberApplicationComponent implements OnInit, OnDestroy {
   module:string = "1";
   private destroy$: Subject<void> = new Subject<void>();
   public inputHelpData: MemberApplicationInputHelp = new MemberApplicationInputHelp();
@@ -52,21 +52,26 @@ export class NewMemberApplicationComponent implements OnInit {
       DateOfBirth: new FormControl(''),
       Age: new FormControl(null),
       MemRegNo: new FormControl('0', [Validators.required]),
+      MemRegNoCode: new FormControl(''),
       Gender: new FormControl('0', [Validators.required]),
       GenderCode: new FormControl(''),
       Religion: new FormControl('0', [Validators.required]),
+      ReligionCode: new FormControl(''),
       MaritalStatus: new FormControl('0', [Validators.required]),
+      MaritalStatusCode: new FormControl(''),
       PlaceofBirth: new FormControl('0'),
       MemIntroMemNo: new FormControl(''),
       MemIntroMemNo2: new FormControl(''),
       PreAddressLine1: new FormControl(''),
       PreVillage: new FormControl('0'),
+      PreVillageCode: new FormControl(''),
       PreTelephone: new FormControl(''),
       PreMobile: new FormControl(''),
       PreEmail: new FormControl(null),
       PerAddressLine1: new FormControl(''),
       PerVillage: new FormControl('0'),
-      NationalIdNo: new FormControl('0'),
+      PerVillageCode: new FormControl(''),
+      NationalIdNo: new FormControl(''),
       PassportNo: new FormControl(''),
       PassportIssuePlace: new FormControl(''),
       TIN: new FormControl(''),
@@ -78,7 +83,7 @@ export class NewMemberApplicationComponent implements OnInit {
       MemAnniversaryDate: new FormControl(''),
       EmployerName: new FormControl(''),
       EmployerAddress: new FormControl(''),
-      Occupation: new FormControl(''),
+      Occupation: new FormControl('0'),
       Nationality: new FormControl('0'),
       MemEduQualification: new FormControl(''),
       
@@ -91,17 +96,19 @@ export class NewMemberApplicationComponent implements OnInit {
   }
 
   
-  onPreVillage():any{
-    var fValue = this.memberApplicationForm.value;
-    this.applicationService.GetVillageDetails(fValue.PreVillage).pipe(takeUntil(this.destroy$)).subscribe(res => {
+  onPreVillage(value:number):any{
+    this.applicationService.GetVillageDetails(value).pipe(takeUntil(this.destroy$)).subscribe(res => {
       this.presentVillage=res;
+      this.memberApplicationForm.controls['PreVillageCode'].setValue(this.presentVillage.VillageCode);
+      this.memberApplicationForm.controls['PreVillage'].setValue(this.presentVillage.VillageCode);
     });
   }
 
-  onPerVillage():any{
-    var fValue = this.memberApplicationForm.value;
-    this.applicationService.GetVillageDetails(fValue.PerVillage).pipe(takeUntil(this.destroy$)).subscribe(res => {
+  onPerVillage(value:number):any{
+    this.applicationService.GetVillageDetails(value).pipe(takeUntil(this.destroy$)).subscribe(res => {
       this.permanentVillage=res;
+      this.memberApplicationForm.controls['PerVillageCode'].setValue(this.permanentVillage.VillageCode);
+      this.memberApplicationForm.controls['PerVillage'].setValue(this.permanentVillage.VillageCode);
     });
   }
 
@@ -111,6 +118,18 @@ export class NewMemberApplicationComponent implements OnInit {
 
    onGenderChange(value:number):any{
     new CreateMemberDdlService(this.memberApplicationForm,this.inputHelpData).setGender(value);
+   }
+
+   onReligionChange(value:number):any{
+    new CreateMemberDdlService(this.memberApplicationForm,this.inputHelpData).setReligion(value);
+   }
+
+   onMaritalStatusChange(value:number):any{
+    new CreateMemberDdlService(this.memberApplicationForm,this.inputHelpData).setMaritalStatus(value);
+   }
+
+   onGroupChange(value:number):any{
+    new CreateMemberDdlService(this.memberApplicationForm,this.inputHelpData).setMemberGroup(value);
    }
 
   onCreate():void{
