@@ -32,6 +32,7 @@ import { UserTransactionLimitAccessibilityComponent } from './user-transaction-l
 import { AccountTypeMaintenanceComponent } from './account-type-maintenance/account-type-maintenance.component';
 import { EditUserIdComponent } from './edit-user-id/edit-user-id.component';
 import { ParameterMaintenanceGLComponent } from './parameter-maintenance-gl/parameter-maintenance-gl.component';
+import { ServiceTypeCodeMaintenanceComponent } from './service-type-code-maintenance/service-type-code-maintenance.component';
 
 @NgModule({
   declarations: [
@@ -61,6 +62,7 @@ import { ParameterMaintenanceGLComponent } from './parameter-maintenance-gl/para
     AccountTypeMaintenanceComponent,
     EditUserIdComponent,
     ParameterMaintenanceGLComponent,
+    ServiceTypeCodeMaintenanceComponent,
   ],
   imports: [
     CommonModule,
