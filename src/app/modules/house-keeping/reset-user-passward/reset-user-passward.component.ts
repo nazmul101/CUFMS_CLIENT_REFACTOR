@@ -19,7 +19,7 @@ export class ResetUserPasswardComponent implements OnInit {
   constructor(
     private houseKeepingService: HouseKeepingService,
     private spinner: NgxSpinnerService,
-  ) {}
+  ) { }
 
   ngOnInit(): void {
     this.GetUserList();
@@ -60,7 +60,7 @@ export class ResetUserPasswardComponent implements OnInit {
       .subscribe(
         (x: any) => {
           this.spinner.hide();
-          console.log("------->",x);
+          console.log("Request Success...", x);
         },
         (err) => {
           this.spinner.hide();
@@ -105,6 +105,9 @@ export class ResetUserPasswardComponent implements OnInit {
   }
 
   resetPassword = () => {
-    this.GetUserPassword(this.selectedCode)
+    if (confirm("Are you sure you want Reset User Passward??")) {
+      this.GetUserPassword(this.selectedCode)
+    }
+
   };
 }
