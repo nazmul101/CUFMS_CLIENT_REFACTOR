@@ -11,7 +11,13 @@
 
       <div class="form-group col-sm-3">
         <select formControlName="ddlCollMaint" class="form-control">
-          <option value="0">-Select-</option>
+          <!-- <option value="0">-Select-</option> -->
+          <option
+            *ngFor="let item of inputHelpData.YesNoList"
+            [value]="item.Id"
+          >
+            {{ item.Description }}
+          </option>
         </select>
       </div>
     </div>
@@ -23,7 +29,12 @@
 
       <div class="form-group col-sm-3">
         <select formControlName="ddlGrpMaint" class="form-control">
-          <option value="0">-Select-</option>
+          <option
+            *ngFor="let item of inputHelpData.YesNoList"
+            [value]="item.Id"
+          >
+            {{ item.Description }}
+          </option>
         </select>
       </div>
     </div>
@@ -34,7 +45,12 @@
 
       <div class="form-group col-sm-3">
         <select formControlName="ddlOldAccNo" class="form-control">
-          <option value="0">-Select-</option>
+          <option
+            *ngFor="let item of inputHelpData.YesNoList"
+            [value]="item.Id"
+          >
+            {{ item.Description }}
+          </option>
         </select>
       </div>
     </div>
@@ -45,7 +61,12 @@
 
       <div class="form-group col-sm-3">
         <select formControlName="ddlHOMemberApp" class="form-control">
-          <option value="0">-Select-</option>
+          <option
+            *ngFor="let item of inputHelpData.YesNoList"
+            [value]="item.Id"
+          >
+            {{ item.Description }}
+          </option>
         </select>
       </div>
     </div>
@@ -56,7 +77,12 @@
 
       <div class="form-group col-sm-3">
         <select formControlName="ddlBoothMemberApp" class="form-control">
-          <option value="0">-Select-</option>
+          <option
+            *ngFor="let item of inputHelpData.YesNoList"
+            [value]="item.Id"
+          >
+            {{ item.Description }}
+          </option>
         </select>
       </div>
     </div>
@@ -67,7 +93,12 @@
 
       <div class="form-group col-sm-3">
         <select formControlName="ddlHOLoanApp" class="form-control">
-          <option value="0">-Select-</option>
+          <option
+            *ngFor="let item of inputHelpData.YesNoList"
+            [value]="item.Id"
+          >
+            {{ item.Description }}
+          </option>
         </select>
       </div>
     </div>
@@ -78,7 +109,12 @@
 
       <div class="form-group col-sm-3">
         <select formControlName="ddlBoothLoanApp" class="form-control">
-          <option value="0">-Select-</option>
+          <option
+            *ngFor="let item of inputHelpData.YesNoList"
+            [value]="item.Id"
+          >
+            {{ item.Description }}
+          </option>
         </select>
       </div>
     </div>
@@ -89,7 +125,13 @@
 
       <div class="form-group col-sm-3">
         <select formControlName="ddlCorrAccType" class="form-control">
-          <option value="0">-Select-</option>
+          <!-- <option value="0">-Select-</option> -->
+          <option
+            *ngFor="let item of inputHelpData.CorrAccountTypeList"
+            [value]="item.Id"
+          >
+            {{ item.Description }}
+          </option>
         </select>
       </div>
     </div>
@@ -100,7 +142,12 @@
 
       <div class="form-group col-sm-3">
         <select formControlName="ddlSMSFontType" class="form-control">
-          <option value="0">-Select-</option>
+          <option
+            *ngFor="let item of inputHelpData.SMSFontTypeList"
+            [value]="item.Id"
+          >
+            {{ item.Description }}
+          </option>
         </select>
       </div>
     </div>
@@ -110,8 +157,17 @@
       >
 
       <div class="form-group col-sm-3">
-        <select formControlName="ddlCSAutoVchCtrl" class="form-control">
-          <option value="0">-Select-</option>
+        <select
+          formControlName="ddlCSAutoVchCtrl"
+          class="form-control"
+          disabled="inputHelpData.ShowCSAutoVch === 'false'? 'true':'false'"
+        >
+          <option
+            *ngFor="let item of inputHelpData.CSAutoVchList"
+            [value]="item.Id"
+          >
+            {{ item.Description }}
+          </option>
         </select>
       </div>
     </div>
@@ -121,8 +177,17 @@
       >
 
       <div class="form-group col-sm-3">
-        <select formControlName="ddlGLAutoVchCtrl" class="form-control">
-          <option value="0">-Select-</option>
+        <select
+          formControlName="ddlGLAutoVchCtrl"
+          class="form-control"
+          disabled="inputHelpData.ShowCSAutoVch === 'false'? 'true':'false'"
+        >
+          <option
+            *ngFor="let item of inputHelpData.GLAutoVchList"
+            [value]="item.Id"
+          >
+            {{ item.Description }}
+          </option>
         </select>
       </div>
     </div>
@@ -135,8 +200,14 @@
         <select
           formControlName="ddlInitializedCSAutoVchNo"
           class="form-control"
+          disabled="inputHelpData.ShowCSAutoVch === 'false'? 'true':'false'"
         >
-          <option value="0">-Select-</option>
+          <option
+            *ngFor="let item of inputHelpData.InitializedAutoVchCSGLList"
+            [value]="item.Id"
+          >
+            {{ item.Description }}
+          </option>
         </select>
       </div>
     </div>
@@ -149,8 +220,14 @@
         <select
           formControlName="ddlInitializedGLAutoVchNo"
           class="form-control"
+          disabled="inputHelpData.ShowCSAutoVch === 'false'? 'true':'false'"
         >
-          <option value="0">-Select-</option>
+          <option
+            *ngFor="let item of inputHelpData.InitializedAutoVchCSGLList"
+            [value]="item.Id"
+          >
+            {{ item.Description }}
+          </option>
         </select>
       </div>
     </div>
