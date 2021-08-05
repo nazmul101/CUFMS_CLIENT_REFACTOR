@@ -30,6 +30,7 @@ import { UserTransactionLimitAccessibilityComponent } from './user-transaction-l
 import { AccountTypeMaintenanceComponent } from './account-type-maintenance/account-type-maintenance.component';
 import { EditUserIdComponent } from './edit-user-id/edit-user-id.component';
 import { ParameterMaintenanceGLComponent } from './parameter-maintenance-gl/parameter-maintenance-gl.component';
+import { ServiceTypeCodeMaintenanceComponent } from './service-type-code-maintenance/service-type-code-maintenance.component';
 
 const routes: Routes = [
   { path: '', component: HouseKeepingComponent },
@@ -72,6 +73,7 @@ const routes: Routes = [
   },
   { path: 'section-code-maintenance', component: SectionCodeComponent },
   { path: 'department-code-maintenance', component: DepartmentCodeComponent },
+  { path: 'service-type-code-maintenance', component: ServiceTypeCodeMaintenanceComponent },
   { path: 'add-new-user', component: AddNewUserComponent },
   { path: 'edit-user-id', component: EditUserIdComponent },
   { path: 'user-module-control', component: UserModuleControlComponent },
