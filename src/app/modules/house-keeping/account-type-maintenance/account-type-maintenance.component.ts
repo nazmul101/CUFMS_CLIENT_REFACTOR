@@ -48,6 +48,8 @@ export class AccountTypeMaintenanceComponent implements OnInit, OnDestroy {
       AccExpenseMode: new FormControl(data.Details.AccExpenseMode),
       AccWeeklyDay: new FormControl(data.Details.AccWeeklyDay),
       AccFineMode: new FormControl(data.Details.AccFineMode),
+      AccCertNo: new FormControl(data.Details.AccCertNo == 1?true:false),
+      AccDivident: new FormControl(data.Details.AccDivident),
 
       AccProductGLCode: new FormControl(data.Details.AccProductGLCode),
       AccProvisionGLCode: new FormControl(data.Details.AccProvisionGLCode),
@@ -146,6 +148,19 @@ export class AccountTypeMaintenanceComponent implements OnInit, OnDestroy {
     this.spinner.show();
     var fValue = this.accountTypeForm.value;
     this.accountTypeService.update(fValue).pipe(takeUntil(this.destroy$)).subscribe(res => {
+      if (res.Success) {
+        this.spinner.hide();
+        this.toaster.success("Information Updated !", "Success");
+      }
+    }, err => {
+      this.spinner.hide();
+      this.toaster.error("Something Went Wrong !", "Error");
+    });
+  }
+
+  public updateMiscellaneousAcc() {
+    this.spinner.show();
+    this.accountTypeService.updateMiscellaneousAcc().pipe(takeUntil(this.destroy$)).subscribe(res => {
       if (res.Success) {
         this.spinner.hide();
         this.toaster.success("Information Updated !", "Success");
