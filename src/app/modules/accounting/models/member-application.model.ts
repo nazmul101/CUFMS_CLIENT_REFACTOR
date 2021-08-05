@@ -22,6 +22,7 @@ export class MemberApplicationInputHelp{
 
 export class MemberApplicationModel{
     ID:number=0;
+    MemApplicationNo?:number
     ApplicationDate:string;
     MemType?:number;
     MemberName:string;

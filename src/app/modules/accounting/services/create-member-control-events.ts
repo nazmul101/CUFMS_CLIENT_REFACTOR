@@ -1,7 +1,7 @@
 import { FormGroup } from "@angular/forms";
 import { SelectListFilter } from "src/app/filters/select-list-filter";
 import { IdDescription } from "src/app/interfaces/id-description";
-import { MemberApplicationInputHelp } from "../models/member-application.model";
+import { MemberApplicationInputHelp, MemberApplicationModel } from "../models/member-application.model";
 
 export interface IMemberDdlSelectionService{
     setMemberType(value:number):void;
@@ -58,4 +58,5 @@ export class CreateMemberDdlService implements IMemberDdlSelectionService{
         this.ddlValue=item!=null?item.Id:0;
         this.inputFieldValue=item!=null?item.Id.toString():'';
     }
+
 }
