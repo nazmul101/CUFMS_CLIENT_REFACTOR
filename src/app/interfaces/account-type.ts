@@ -54,8 +54,8 @@ export class AccountTypeDetailsModel{
     AccTypeClassDesc:string;
     AccFlag:number=0;
     AccTypeMode:number=0;
-    AccCertNo:number;
-    AccDivident: number;
+    AccCertNo:any=0;
+    AccDivident: any=0;
     AccessT1:number;
     AccessT2:number;
     AccessT3:number;
