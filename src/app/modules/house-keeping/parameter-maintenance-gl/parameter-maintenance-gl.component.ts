@@ -33,40 +33,18 @@ export class ParameterMaintenanceGLComponent implements OnInit {
   ) {}
 
   ngOnInit(): void {
+    this.initializeForm();
     this.parameterMainGLService
       .getParameter()
       .pipe(takeUntil(this.destroy$))
       .subscribe((data) => {
         this.inputHelpData = data;
+        this.parameterMaintenanceGLControlForm.patchValue(this.inputHelpData.a2zcsparamdto);
       });
-    debugger;
-    this.initializeForm();
   }
   private initializeForm() {
-    // var data = this.detailsData;
-    var data = this.inputHelpData;
-    debugger;
     this.parameterMaintenanceGLControlForm = new FormGroup({
-      ddlCollMaint: new FormControl(data.a2zcsparamdto.MemCollectorFlag, [
-        Validators.required,
-      ]),
-
-      ddlGrpMaint: new FormControl(data.a2zcsparamdto.MemGroupFlag),
-      ddlOldAccNo: new FormControl(data.a2zcsparamdto.OldAccNoFlag),
-      ddlHOMemberApp: new FormControl(data.a2zcsparamdto.PrmMemApplication1),
-      ddlBoothMemberApp: new FormControl(data.a2zcsparamdto.PrmMemApplication2),
-      ddlHOLoanApp: new FormControl(data.a2zcsparamdto.PrmLoanApplication1),
-      ddlBoothLoanApp: new FormControl(data.a2zcsparamdto.PrmLoanApplication2),
-      ddlCorrAccType: new FormControl(data.a2zcsparamdto.PrmCorrAccType),
-      ddlSMSFontType: new FormControl(data.a2zcsparamdto.PrmSMSFont),
-      ddlCSAutoVchCtrl: new FormControl(data.a2zcsparamdto.PrmCSAutoVchCtrl),
-      ddlGLAutoVchCtrl: new FormControl(data.a2zcsparamdto.PrmGLAutoVchCtrl),
-      ddlInitializedCSAutoVchNo: new FormControl(
-        data.a2zcsparamdto.PrmAutoVchInitializedCS
-      ),
-      ddlInitializedGLAutoVchNo: new FormControl(
-        data.a2zcsparamdto.PrmAutoVchInitializedGL
-      ),
+      MemGroupFlag: new FormControl('0')
     });
   }
 }

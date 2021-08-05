@@ -10,7 +10,7 @@
       >
 
       <div class="form-group col-sm-3">
-        <select formControlName="ddlCollMaint" class="form-control">
+        <select class="form-control">
           <!-- <option value="0">-Select-</option> -->
           <option
             *ngFor="let item of inputHelpData.YesNoList"
@@ -28,7 +28,7 @@
       >
 
       <div class="form-group col-sm-3">
-        <select formControlName="ddlGrpMaint" class="form-control">
+        <select formControlName="MemGroupFlag" class="form-control">
           <option
             *ngFor="let item of inputHelpData.YesNoList"
             [value]="item.Id"
@@ -44,7 +44,7 @@
       >
 
       <div class="form-group col-sm-3">
-        <select formControlName="ddlOldAccNo" class="form-control">
+        <select  class="form-control">
           <option
             *ngFor="let item of inputHelpData.YesNoList"
             [value]="item.Id"
@@ -60,7 +60,7 @@
       >
 
       <div class="form-group col-sm-3">
-        <select formControlName="ddlHOMemberApp" class="form-control">
+        <select class="form-control">
           <option
             *ngFor="let item of inputHelpData.YesNoList"
             [value]="item.Id"
@@ -76,7 +76,7 @@
       >
 
       <div class="form-group col-sm-3">
-        <select formControlName="ddlBoothMemberApp" class="form-control">
+        <select  class="form-control">
           <option
             *ngFor="let item of inputHelpData.YesNoList"
             [value]="item.Id"
@@ -92,7 +92,7 @@
       >
 
       <div class="form-group col-sm-3">
-        <select formControlName="ddlHOLoanApp" class="form-control">
+        <select class="form-control">
           <option
             *ngFor="let item of inputHelpData.YesNoList"
             [value]="item.Id"
@@ -108,7 +108,7 @@
       >
 
       <div class="form-group col-sm-3">
-        <select formControlName="ddlBoothLoanApp" class="form-control">
+        <select class="form-control">
           <option
             *ngFor="let item of inputHelpData.YesNoList"
             [value]="item.Id"
@@ -124,7 +124,7 @@
       >
 
       <div class="form-group col-sm-3">
-        <select formControlName="ddlCorrAccType" class="form-control">
+        <select class="form-control">
           <!-- <option value="0">-Select-</option> -->
           <option
             *ngFor="let item of inputHelpData.CorrAccountTypeList"
@@ -141,7 +141,7 @@
       >
 
       <div class="form-group col-sm-3">
-        <select formControlName="ddlSMSFontType" class="form-control">
+        <select class="form-control">
           <option
             *ngFor="let item of inputHelpData.SMSFontTypeList"
             [value]="item.Id"
@@ -158,7 +158,6 @@
 
       <div class="form-group col-sm-3">
         <select
-          formControlName="ddlCSAutoVchCtrl"
           class="form-control"
           disabled="inputHelpData.ShowCSAutoVch === 'false'? 'true':'false'"
         >
@@ -178,7 +177,6 @@
 
       <div class="form-group col-sm-3">
         <select
-          formControlName="ddlGLAutoVchCtrl"
           class="form-control"
           disabled="inputHelpData.ShowCSAutoVch === 'false'? 'true':'false'"
         >
@@ -198,7 +196,6 @@
 
       <div class="form-group col-sm-3">
         <select
-          formControlName="ddlInitializedCSAutoVchNo"
           class="form-control"
           disabled="inputHelpData.ShowCSAutoVch === 'false'? 'true':'false'"
         >
@@ -218,7 +215,6 @@
 
       <div class="form-group col-sm-3">
         <select
-          formControlName="ddlInitializedGLAutoVchNo"
           class="form-control"
           disabled="inputHelpData.ShowCSAutoVch === 'false'? 'true':'false'"
         >
