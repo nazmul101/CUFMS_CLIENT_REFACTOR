@@ -147,8 +147,8 @@ export class AccountTypeMaintenanceComponent implements OnInit, OnDestroy {
   public onUpdate() {
     this.spinner.show();
     var fValue = this.accountTypeForm.value;
-    fValue.AccCertNo=fValue.AccCertNo?1:false;
-    fValue.AccDivident=fValue.AccDivident?1:false;
+    fValue.AccCertNo=fValue.AccCertNo?1:0;
+    fValue.AccDivident=fValue.AccDivident?1:0;
     this.accountTypeService.update(fValue).pipe(takeUntil(this.destroy$)).subscribe(res => {
       if (res.Success) {
         this.spinner.hide();
