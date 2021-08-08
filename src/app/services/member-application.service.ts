@@ -34,6 +34,10 @@ export class MemberApplicationService {
     return this.httpClient.post<MemberCreateResponse>(this.apiAction+"Insert", data).pipe(retry(1));
   }
 
+  Update(data:any): Observable<MemberCreateResponse> {
+    return this.httpClient.post<MemberCreateResponse>(this.apiAction+"Update", data).pipe(retry(1));
+  }
+
   private handleError(err: HttpErrorResponse) {
     let errorMessage = '';
     if (err.error instanceof ErrorEvent) {
