@@ -29,7 +29,7 @@ export class ParameterMaintenanceGLComponent implements OnInit {
     private parameterMainGLService: ParameterMainGLService,
     private houseKeepingService: HouseKeepingService,
     private spinner: NgxSpinnerService,
-    private toastr: ToastrService
+    private toaster: ToastrService
   ) {}
 
   ngOnInit(): void {
@@ -39,12 +39,47 @@ export class ParameterMaintenanceGLComponent implements OnInit {
       .pipe(takeUntil(this.destroy$))
       .subscribe((data) => {
         this.inputHelpData = data;
-        this.parameterMaintenanceGLControlForm.patchValue(this.inputHelpData.a2zcsparamdto);
+        this.parameterMaintenanceGLControlForm.patchValue(
+          this.inputHelpData.a2zcsparamdto
+        );
       });
   }
   private initializeForm() {
     this.parameterMaintenanceGLControlForm = new FormGroup({
-      MemGroupFlag: new FormControl('0')
+      MemCollectorFlag: new FormControl('0'),
+      MemGroupFlag: new FormControl('0'),
+      OldAccNoFlag: new FormControl('0'),
+      PrmMemApplication1: new FormControl('0'),
+      PrmMemApplication2: new FormControl('0'),
+      PrmLoanApplication1: new FormControl('0'),
+      PrmLoanApplication2: new FormControl('0'),
+      PrmCorrAccType: new FormControl('0'),
+      PrmSMSFont: new FormControl('0'),
+      PrmCSAutoVchCtrl: new FormControl('0'),
+      PrmGLAutoVchCtrl: new FormControl('0'),
+      PrmAutoVchInitializedCS: new FormControl('0'),
+      PrmAutoVchInitializedGL: new FormControl('0'),
     });
+  }
+
+  public onUpdate() {
+    this.spinner.show();
+    var fValue = this.parameterMaintenanceGLControlForm.value;
+
+    this.parameterMainGLService
+      .update(fValue)
+      .pipe(takeUntil(this.destroy$))
+      .subscribe(
+        (res) => {
+          if (res.Success) {
+            this.spinner.hide();
+            this.toaster.success('Information Updated !', 'Success');
+          }
+        },
+        (err) => {
+          this.spinner.hide();
+          this.toaster.error('Something Went Wrong !', 'Error');
+        }
+      );
   }
 }

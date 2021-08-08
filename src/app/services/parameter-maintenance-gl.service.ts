@@ -24,29 +24,11 @@ export class ParameterMainGLService {
     );
   }
 
-  // public GetDetails(id: number): Observable<AccountTypeViewModel> {
-  //   return this.httpClient.get<AccountTypeViewModel>(this.apiAction+`GetDetails?id=`+id).pipe(
-  //       catchError(this.handleError)
-  //     );;
-  // }
-
-  // public getGLDetails(glCode: number,type:number): Observable<AccountTypeGLDetailsModel> {
-  //   return this.httpClient.get<AccountTypeGLDetailsModel>(this.apiAction+`GetGLDetails?glCode=`+glCode+'&type='+type).pipe(
-  //       catchError(this.handleError)
-  //     );;
-  // }
-
-  // public getViewDisplayList() {
-  //   return this.httpClient.get<AccountTypeDisplayModel[]>(this.apiAction+`GetViewDisplayList`);
-  // }
-
-  // update(data:any): Observable<ApiResponse> {
-  //   return this.httpClient.post<ApiResponse>(this.apiAction+"Update", data).pipe(retry(1));
-  // }
-
-  // public updateMiscellaneousAcc() {
-  //   return this.httpClient.get<ApiResponse>(this.apiAction+`UpdateMisellaneousAcc`);
-  // }
+  update(data: any): Observable<ApiResponse> {
+    return this.httpClient
+      .post<ApiResponse>(this.apiAction + 'Update', data)
+      .pipe(retry(1));
+  }
 
   private handleError(err: HttpErrorResponse) {
     let errorMessage = '';
