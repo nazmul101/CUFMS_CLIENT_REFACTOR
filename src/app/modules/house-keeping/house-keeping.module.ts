@@ -33,6 +33,7 @@ import { AccountTypeMaintenanceComponent } from './account-type-maintenance/acco
 import { EditUserIdComponent } from './edit-user-id/edit-user-id.component';
 import { ParameterMaintenanceGLComponent } from './parameter-maintenance-gl/parameter-maintenance-gl.component';
 import { ServiceTypeCodeMaintenanceComponent } from './service-type-code-maintenance/service-type-code-maintenance.component';
+import { ParameterMaintenanceSysComponent } from './parameter-maintenance-sys/parameter-maintenance-sys.component';
 
 @NgModule({
   declarations: [
@@ -63,6 +64,7 @@ import { ServiceTypeCodeMaintenanceComponent } from './service-type-code-mainten
     EditUserIdComponent,
     ParameterMaintenanceGLComponent,
     ServiceTypeCodeMaintenanceComponent,
+    ParameterMaintenanceSysComponent,
   ],
   imports: [
     CommonModule,

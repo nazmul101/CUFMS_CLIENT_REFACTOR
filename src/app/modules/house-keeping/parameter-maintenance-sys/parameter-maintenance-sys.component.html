@@ -1,0 +1,127 @@
+<app-main-wrapper [module]="module">
+  <form
+    [formGroup]="parameterMaintenanceSysControlForm"
+    class="mx-auto mt-5 border col-md-10 main-container"
+  >
+    <p class="mt-1 bg-dark title">Parameter Maintenance - System</p>
+    <div class="form-group row">
+      <label class="col-md-3 col-form-label">Name :</label>
+      <div class="col-md-9">
+        <input type="text" formControlName="PrmUnitName" class="form-control" />
+      </div>
+    </div>
+    <div class="form-group row">
+      <label class="col-md-3 col-form-label">Short Name :</label>
+      <div class="col-md-9">
+        <input
+          type="text"
+          formControlName="PrmUnitShortName"
+          class="form-control"
+        />
+      </div>
+    </div>
+    <div class="form-group row">
+      <label class="col-md-3 col-form-label">Address Line1 :</label>
+      <div class="col-md-9">
+        <input type="text" formControlName="PrmUnitAdd1" class="form-control" />
+      </div>
+    </div>
+    <div class="form-group row">
+      <label class="col-md-3 col-form-label">Address Line2 :</label>
+      <div class="col-md-9">
+        <input type="text" formControlName="PrmUnitAdd2" class="form-control" />
+      </div>
+    </div>
+    <div class="form-group row">
+      <label class="col-md-3 col-form-label">Address Line3 :</label>
+      <div class="col-md-9">
+        <input type="text" formControlName="PrmUnitAdd3" class="form-control" />
+      </div>
+    </div>
+    <div class="form-group row">
+      <label class="col-md-3 col-form-label">Telephone No :</label>
+      <div class="col-md-9">
+        <input
+          type="text"
+          formControlName="PrmUnitPhone"
+          class="form-control"
+        />
+      </div>
+    </div>
+    <div class="form-group row">
+      <label class="col-md-3 col-form-label">System Path :</label>
+      <div class="col-md-9">
+        <input
+          type="text"
+          formControlName="PrmSystemPath"
+          class="form-control"
+        />
+      </div>
+    </div>
+    <div class="form-group row">
+      <label class="col-md-3 col-form-label">Backup Path :</label>
+      <div class="col-md-9">
+        <input
+          type="text"
+          formControlName="PrmBackUpPath"
+          class="form-control"
+        />
+      </div>
+    </div>
+    <div class="form-group row">
+      <label class="col-md-3 col-form-label">Data Path :</label>
+      <div class="col-md-9">
+        <input type="text" formControlName="PrmDataPath" class="form-control" />
+      </div>
+    </div>
+    <div class="form-group row">
+      <label class="col-md-3 col-form-label">Email Data Path :</label>
+      <div class="col-md-9">
+        <input
+          type="text"
+          formControlName="PrmEmailDataPath"
+          class="form-control"
+        />
+      </div>
+    </div>
+    <div class="form-group row">
+      <label class="col-md-3 col-form-label">Out Data Path :</label>
+      <div class="col-md-9">
+        <input
+          type="text"
+          formControlName="PrmOutDataPath"
+          class="form-control"
+        />
+      </div>
+    </div>
+    <div class="form-group row">
+      <label class="col-md-3 col-form-label">In Data Path :</label>
+      <div class="col-md-9">
+        <input
+          type="text"
+          formControlName="PrmInDataPath"
+          class="form-control"
+        />
+      </div>
+    </div>
+    <div class="form-group row">
+      <label class="col-md-3 col-form-label">Picture Path :</label>
+      <div class="col-md-9">
+        <input
+          type="text"
+          formControlName="PrmPicturePath"
+          class="form-control"
+        />
+      </div>
+    </div>
+    <div class="form-group row">
+      <label class="col-md-3 col-form-label">System TimeOut :</label>
+      <div class="col-md-9">
+        <input type="text" formControlName="PrmTimeOut" class="form-control" />
+      </div>
+    </div>
+    <div class="buttons col-md-12">
+      <button type="button" class="btn" (click)="onUpdate()">Update</button>
+    </div>
+  </form>
+</app-main-wrapper>

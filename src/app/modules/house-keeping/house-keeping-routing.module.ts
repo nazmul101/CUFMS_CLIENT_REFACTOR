@@ -31,6 +31,7 @@ import { AccountTypeMaintenanceComponent } from './account-type-maintenance/acco
 import { EditUserIdComponent } from './edit-user-id/edit-user-id.component';
 import { ParameterMaintenanceGLComponent } from './parameter-maintenance-gl/parameter-maintenance-gl.component';
 import { ServiceTypeCodeMaintenanceComponent } from './service-type-code-maintenance/service-type-code-maintenance.component';
+import { ParameterMaintenanceSysComponent } from './parameter-maintenance-sys/parameter-maintenance-sys.component';
 
 const routes: Routes = [
   { path: '', component: HouseKeepingComponent },
@@ -73,7 +74,10 @@ const routes: Routes = [
   },
   { path: 'section-code-maintenance', component: SectionCodeComponent },
   { path: 'department-code-maintenance', component: DepartmentCodeComponent },
-  { path: 'service-type-code-maintenance', component: ServiceTypeCodeMaintenanceComponent },
+  {
+    path: 'service-type-code-maintenance',
+    component: ServiceTypeCodeMaintenanceComponent,
+  },
   { path: 'add-new-user', component: AddNewUserComponent },
   { path: 'edit-user-id', component: EditUserIdComponent },
   { path: 'user-module-control', component: UserModuleControlComponent },
@@ -95,6 +99,10 @@ const routes: Routes = [
   {
     path: 'parameter-maintenance---general',
     component: ParameterMaintenanceGLComponent,
+  },
+  {
+    path: 'parameter-maintenance---system',
+    component: ParameterMaintenanceSysComponent,
   },
 ];
 
@@ -130,4 +138,5 @@ export const routingComponents = [
   ResetUserPasswardComponent,
   UserTransactionLimitAccessibilityComponent,
   ParameterMaintenanceGLComponent,
+  ParameterMaintenanceSysComponent,
 ];
