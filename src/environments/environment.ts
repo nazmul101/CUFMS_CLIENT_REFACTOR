@@ -4,10 +4,10 @@
 
 export const environment = {
   production: false,
-  //baseUrl : "http://localhost:58310/",
-  baseUrl : "https://cculbdevapi.azurewebsites.net/",
-  //reportUrl: 'http://localhost:59108/?'
-  reportUrl: 'https://cculb.azurewebsites.net/report/?'
+  baseUrl : "http://localhost:58310/",
+  //baseUrl : "https://cculbdevapi.azurewebsites.net/",
+  reportUrl: 'http://localhost:59108/?'
+  //reportUrl: 'https://cculbreport.azurewebsites.net/?'
 };
 
 /*
