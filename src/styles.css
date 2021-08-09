@@ -1,2 +1,12 @@
 /* You can add global styles to this file, and also import other style files */
 @import '~ngx-toastr/toastr';
+
+.navbar-custom{
+    background-color: #007bff!important;
+}
+.navigation-menu>li>a{
+    color: #fff!important;
+}
+.card-body{font-size: 14px!important;}
+.form-control{height: calc(1.50em + 0.5rem + 0px)!important;}
+.form-group{margin-bottom: 0.50rem!important;}
