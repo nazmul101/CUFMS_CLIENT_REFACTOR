@@ -83,8 +83,8 @@ export class ParameterSlabReportComponent implements OnInit {
           // frame.contentWindow.postMessage(JSON.stringify(json), '*');
           frame.contentWindow.postMessage('Hello data from Homepage', '*');
 
-          var iFramePath =
-            environment.reportUrl + 'id=' + x.id + environment.tokenString;
+          var iFramePath ="";
+            //environment.reportUrl + 'id=' + x.id + environment.tokenString;
 
           console.log(iFramePath);
 
