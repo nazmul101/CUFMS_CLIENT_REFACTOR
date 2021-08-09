@@ -54,6 +54,13 @@ export class CreateMemberDdlService implements IMemberDdlSelectionService{
         this.memberApplicationForm.controls['MemRegNoCode'].setValue(this.inputFieldValue);
     }
 
+    public setAge(value:any){
+        const convertAge = new Date(value);
+        const timeDiff = Math.abs(Date.now() - (convertAge.getTime()));
+        const showAge = Math.floor((timeDiff / (1000 * 3600 * 24))/365);
+        this.memberApplicationForm.controls['Age'].setValue(showAge);
+    }
+
     private checkAndSetValue(item:IdDescription){
         this.ddlValue=item!=null?item.Id:0;
         this.inputFieldValue=item!=null?item.Id.toString():'';

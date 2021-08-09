@@ -132,6 +132,10 @@ export class NewMemberApplicationComponent implements OnInit, OnDestroy {
     new CreateMemberDdlService(this.memberApplicationForm,this.inputHelpData).setMemberGroup(value);
    }
 
+   onBirthDateChange(value:Date){
+    new CreateMemberDdlService(this.memberApplicationForm,this.inputHelpData).setAge(value);
+   }
+
   onCreate():void{
     if (this.memberApplicationForm.invalid){
       this.toaster.warning('Please fill all the required field!');
