@@ -32,6 +32,7 @@ import { EditUserIdComponent } from './edit-user-id/edit-user-id.component';
 import { ParameterMaintenanceGLComponent } from './parameter-maintenance-gl/parameter-maintenance-gl.component';
 import { ServiceTypeCodeMaintenanceComponent } from './service-type-code-maintenance/service-type-code-maintenance.component';
 import { ParameterMaintenanceSysComponent } from './parameter-maintenance-sys/parameter-maintenance-sys.component';
+import { ParameterMaintenanceGledgerComponent } from './parameter-maintenance-gledger/parameter-maintenance-gledger.component';
 
 const routes: Routes = [
   { path: '', component: HouseKeepingComponent },
@@ -104,6 +105,10 @@ const routes: Routes = [
     path: 'parameter-maintenance---system',
     component: ParameterMaintenanceSysComponent,
   },
+  {
+    path: 'parameter-maintenance---general-ledger',
+    component: ParameterMaintenanceGledgerComponent,
+  },
 ];
 
 @NgModule({
@@ -139,4 +144,5 @@ export const routingComponents = [
   UserTransactionLimitAccessibilityComponent,
   ParameterMaintenanceGLComponent,
   ParameterMaintenanceSysComponent,
+  ParameterMaintenanceGledgerComponent,
 ];

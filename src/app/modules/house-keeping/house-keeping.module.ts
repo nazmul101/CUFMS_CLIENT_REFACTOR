@@ -34,6 +34,7 @@ import { EditUserIdComponent } from './edit-user-id/edit-user-id.component';
 import { ParameterMaintenanceGLComponent } from './parameter-maintenance-gl/parameter-maintenance-gl.component';
 import { ServiceTypeCodeMaintenanceComponent } from './service-type-code-maintenance/service-type-code-maintenance.component';
 import { ParameterMaintenanceSysComponent } from './parameter-maintenance-sys/parameter-maintenance-sys.component';
+import { ParameterMaintenanceGledgerComponent } from './parameter-maintenance-gledger/parameter-maintenance-gledger.component';
 
 @NgModule({
   declarations: [
@@ -65,6 +66,7 @@ import { ParameterMaintenanceSysComponent } from './parameter-maintenance-sys/pa
     ParameterMaintenanceGLComponent,
     ServiceTypeCodeMaintenanceComponent,
     ParameterMaintenanceSysComponent,
+    ParameterMaintenanceGledgerComponent,
   ],
   imports: [
     CommonModule,
