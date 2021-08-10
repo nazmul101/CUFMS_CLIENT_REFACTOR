@@ -34,10 +34,11 @@ export class ParameterMainGLService {
     data: any
   ): Observable<ParameterMainGLViewModel> {
     return this.httpClient
-      .get<ParameterMainGLViewModel>(
-        this.apiAction + `GetIndexChangeDetails?data=` + data
+      .post<ParameterMainGLViewModel>(
+        this.apiAction + 'GetIndexChangeDetails',
+        data
       )
-      .pipe(catchError(this.handleError));
+      .pipe(retry(1));
   }
 
   private handleError(err: HttpErrorResponse) {
