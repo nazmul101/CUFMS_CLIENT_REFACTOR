@@ -10,7 +10,11 @@
       >
 
       <div class="form-group col-sm-3">
-        <select formControlName="MemCollectorFlag" class="form-control">
+        <select
+          formControlName="MemCollectorFlag"
+          class="form-control"
+          (change)="onGetIndexChangeDetails()"
+        >
           <!-- <option value="0">-Select-</option> -->
           <option
             *ngFor="let item of inputHelpData.YesNoList"
@@ -28,7 +32,11 @@
       >
 
       <div class="form-group col-sm-3">
-        <select formControlName="MemGroupFlag" class="form-control">
+        <select
+          formControlName="MemGroupFlag"
+          class="form-control"
+          (change)="onGetIndexChangeDetails()"
+        >
           <option
             *ngFor="let item of inputHelpData.YesNoList"
             [value]="item.Id"
@@ -161,6 +169,7 @@
           formControlName="PrmCSAutoVchCtrl"
           class="form-control"
           disabled="inputHelpData.ShowCSAutoVch === 'false'? 'true':'false'"
+          (change)="onGetIndexChangeDetails()"
         >
           <option
             *ngFor="let item of inputHelpData.CSAutoVchList"

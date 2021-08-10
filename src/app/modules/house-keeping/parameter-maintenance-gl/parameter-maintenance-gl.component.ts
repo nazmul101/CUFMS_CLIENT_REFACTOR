@@ -82,4 +82,20 @@ export class ParameterMaintenanceGLComponent implements OnInit {
         }
       );
   }
+  public onGetIndexChangeDetails() {
+    this.spinner.show();
+    var fValue = this.parameterMaintenanceGLControlForm.value;
+    debugger;
+    this.parameterMainGLService
+      .GetIndexChangeDetails(fValue)
+      .pipe(takeUntil(this.destroy$))
+      .subscribe((data) => {
+        this.detailsData = data;
+        debugger;
+        this.parameterMaintenanceGLControlForm.patchValue({
+          PrmCSAutoVchCtrl: this.detailsData.PrmCSAutoVchCtrl,
+        });
+        this.spinner.hide();
+      });
+  }
 }

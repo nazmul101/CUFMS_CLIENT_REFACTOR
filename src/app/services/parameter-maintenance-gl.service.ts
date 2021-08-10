@@ -30,6 +30,16 @@ export class ParameterMainGLService {
       .pipe(retry(1));
   }
 
+  public GetIndexChangeDetails(
+    data: any
+  ): Observable<ParameterMainGLViewModel> {
+    return this.httpClient
+      .get<ParameterMainGLViewModel>(
+        this.apiAction + `GetIndexChangeDetails?data=` + data
+      )
+      .pipe(catchError(this.handleError));
+  }
+
   private handleError(err: HttpErrorResponse) {
     let errorMessage = '';
     if (err.error instanceof ErrorEvent) {
