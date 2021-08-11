@@ -2,6 +2,7 @@ import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { SharedComponentsModule } from '../shared-components/shared-components.module'
+import {DatePipe} from '@angular/common';
 
 import { AccountingRoutingModule } from './accounting-routing.module';
 import { AccountingComponent } from './Home/accounting.component';
@@ -41,6 +42,9 @@ import { ChequeBookRegisterComponent } from './pages/reports/cheque-book-registe
     FormsModule,
     ReactiveFormsModule,
     SharedComponentsModule
+  ],
+  providers: [
+   DatePipe
   ]
 })
 export class AccountingModule { }

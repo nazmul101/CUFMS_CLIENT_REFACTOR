@@ -7,7 +7,7 @@ import { FormControl, FormGroup, Validators } from '@angular/forms';
 import { LoanApplicationService } from 'src/app/services/loan-application.service';
 import { LoanApplicationInputHelp } from '../../models/loan-application.model';
 import { LoanApplicationEventService } from '../../services/loan-application-event-service';
-
+import { DatePipe } from '@angular/common';
 
 @Component({
   selector: 'app-new-loan-application',
@@ -77,6 +77,7 @@ export class NewLoanApplicationComponent implements OnInit , OnDestroy{
   public onLoanPurposeChange(value:number):void{
     new LoanApplicationEventService(this.loanApplicationForm,this.inputHelpData).setLoanPurpose(value);
   }
+
 
   public onCreate():void{
 
