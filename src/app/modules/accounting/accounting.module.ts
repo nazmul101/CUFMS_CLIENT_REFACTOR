@@ -5,9 +5,18 @@ import { SharedComponentsModule } from '../shared-components/shared-components.m
 
 import { AccountingRoutingModule } from './accounting-routing.module';
 import { AccountingComponent } from './Home/accounting.component';
-import { ChartOfAccountReportComponent } from './chart-of-account-report/chart-of-account-report.component';
 import { NewMemberApplicationComponent } from './pages/new-member-application/new-member-application.component';
 import { EditMemberApplicationComponent } from './pages/edit-member-application/edit-member-application.component';
+import { AccountOpeningMaintenanceComponent } from './pages/account-opening-maintenance/account-opening-maintenance.component';
+import { NewLoanApplicationComponent } from './pages/new-loan-application/new-loan-application.component';
+import { ChartOfAccountReportComponent } from './pages/reports/chart-of-account-report/chart-of-account-report.component';
+import { LoanReceivableAmountReportComponent } from './pages/reports/loan-receivable-amount-report/loan-receivable-amount-report.component';
+import { MemberRegisterReportComponent } from './pages/reports/member-register-report/member-register-report.component';
+import { MemberRegisterReportByAccountComponent } from './pages/reports/member-register-report-by-account/member-register-report-by-account.component';
+import { GuarantorSurityReportComponent } from './pages/reports/guarantor-surity-report/guarantor-surity-report.component';
+import { GenerateNewMemberNumberListComponent } from './pages/reports/generate-new-member-number-list/generate-new-member-number-list.component';
+import { LoanInformationReportComponent } from './pages/reports/loan-information-report/loan-information-report.component';
+import { ChequeBookRegisterComponent } from './pages/reports/cheque-book-register/cheque-book-register.component';
 
 
 @NgModule({
@@ -15,7 +24,16 @@ import { EditMemberApplicationComponent } from './pages/edit-member-application/
     AccountingComponent,
     ChartOfAccountReportComponent,
     NewMemberApplicationComponent,
-    EditMemberApplicationComponent
+    EditMemberApplicationComponent,
+    AccountOpeningMaintenanceComponent,
+    NewLoanApplicationComponent,
+    LoanReceivableAmountReportComponent,
+    MemberRegisterReportComponent,
+    MemberRegisterReportByAccountComponent,
+    GuarantorSurityReportComponent,
+    GenerateNewMemberNumberListComponent,
+    LoanInformationReportComponent,
+    ChequeBookRegisterComponent
   ],
   imports: [
     CommonModule,

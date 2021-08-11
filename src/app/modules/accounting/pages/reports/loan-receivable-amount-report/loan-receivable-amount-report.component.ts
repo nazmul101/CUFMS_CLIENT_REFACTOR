@@ -1,17 +1,20 @@
-import { Component, OnInit } from '@angular/core';
+
+import { Component, OnDestroy, OnInit } from '@angular/core';
 import { NgxSpinnerService } from 'ngx-spinner';
-import { first } from 'rxjs/operators';
-import { AccountingService } from '../accounting.service';
+import { first, takeUntil } from 'rxjs/operators';
 import { SafeResourceUrl, DomSanitizer } from '@angular/platform-browser';
 import { environment } from 'src/environments/environment';
+import { AccountingService } from '../../../accounting.service';
+import { Subject } from 'rxjs';
 
 @Component({
-  selector: 'app-chart-of-account-report',
-  templateUrl: './chart-of-account-report.component.html',
-  styleUrls: ['./chart-of-account-report.component.css']
+  selector: 'app-loan-receivable-amount-report',
+  templateUrl: './loan-receivable-amount-report.component.html',
+  styleUrls: ['./loan-receivable-amount-report.component.css']
 })
-export class ChartOfAccountReportComponent implements OnInit {
+export class LoanReceivableAmountReportComponent implements OnInit, OnDestroy  {
   module:string = "1";
+  private destroy$: Subject<void> = new Subject<void>();
   iFrameUrl: SafeResourceUrl;
   displayIFrame = false;
   constructor(private spinner: NgxSpinnerService,
@@ -23,12 +26,16 @@ export class ChartOfAccountReportComponent implements OnInit {
     this.displayIFrame = true;
   }
 
+  ngOnDestroy(): void {
+    this.destroy$.next();
+    this.destroy$.complete();
+  }
+
  private getReportToken = () => {
     this.spinner.show();
-    this.aService.getReportToken('ChartOfAccount').pipe(first()).subscribe((x: any) => {
-      this.spinner.hide();
-      console.log(x);
+      this.aService.getReportToken('LoanReceived').pipe(takeUntil(this.destroy$)).subscribe(x => {
       this.setIframe(x);
+      this.spinner.hide();
     }, err => {
       this.spinner.hide();
     })
