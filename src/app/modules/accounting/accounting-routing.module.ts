@@ -1,11 +1,19 @@
 import { NgModule } from '@angular/core';
 import { RouterModule, Routes } from '@angular/router';
 import { AccountingComponent } from './Home/accounting.component';
-import { ChartOfAccountReportComponent } from './chart-of-account-report/chart-of-account-report.component';
+
 import { NewMemberApplicationComponent } from './pages/new-member-application/new-member-application.component';
 import { EditMemberApplicationComponent } from './pages/edit-member-application/edit-member-application.component';
 import { AccountOpeningMaintenanceComponent } from './pages/account-opening-maintenance/account-opening-maintenance.component';
 import { NewLoanApplicationComponent } from './pages/new-loan-application/new-loan-application.component';
+import { ChartOfAccountReportComponent } from './pages/reports/chart-of-account-report/chart-of-account-report.component';
+import { LoanReceivableAmountReportComponent } from './pages/reports/loan-receivable-amount-report/loan-receivable-amount-report.component';
+import { MemberRegisterReportComponent } from './pages/reports/member-register-report/member-register-report.component';
+import { MemberRegisterReportByAccountComponent } from './pages/reports/member-register-report-by-account/member-register-report-by-account.component';
+import { GuarantorSurityReportComponent } from './pages/reports/guarantor-surity-report/guarantor-surity-report.component';
+import { GenerateNewMemberNumberListComponent } from './pages/reports/generate-new-member-number-list/generate-new-member-number-list.component';
+import { LoanInformationReportComponent } from './pages/reports/loan-information-report/loan-information-report.component';
+import { ChequeBookRegisterComponent } from './pages/reports/cheque-book-register/cheque-book-register.component';
 
 const routes: Routes = [
   { path: '', component: AccountingComponent },
@@ -14,6 +22,13 @@ const routes: Routes = [
   { path: 'edit-member-application', component: EditMemberApplicationComponent },
   { path: 'account-opening-maintenance', component: AccountOpeningMaintenanceComponent },
   { path: 'new-loan-application', component: NewLoanApplicationComponent },
+  { path: 'loan-receivable-amount-report', component: LoanReceivableAmountReportComponent },
+  { path: 'member-register-report', component: MemberRegisterReportComponent },
+  { path: 'member-register-report-by-account', component: MemberRegisterReportByAccountComponent },
+  { path: 'guarantor-surity-report', component: GuarantorSurityReportComponent },
+  { path: 'generate-new-member-number-list', component: GenerateNewMemberNumberListComponent },
+  { path: 'loan-information-report', component: LoanInformationReportComponent },
+  { path: 'cheque-book-register', component: ChequeBookRegisterComponent },
 ];
 
 @NgModule({
