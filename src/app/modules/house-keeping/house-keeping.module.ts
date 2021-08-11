@@ -35,6 +35,7 @@ import { ParameterMaintenanceGLComponent } from './parameter-maintenance-gl/para
 import { ServiceTypeCodeMaintenanceComponent } from './service-type-code-maintenance/service-type-code-maintenance.component';
 import { ParameterMaintenanceSysComponent } from './parameter-maintenance-sys/parameter-maintenance-sys.component';
 import { ParameterMaintenanceGledgerComponent } from './parameter-maintenance-gledger/parameter-maintenance-gledger.component';
+import { ParameterMaintenanceEmailComponent } from './parameter-maintenance-email/parameter-maintenance-email.component';
 
 @NgModule({
   declarations: [
@@ -67,6 +68,7 @@ import { ParameterMaintenanceGledgerComponent } from './parameter-maintenance-gl
     ServiceTypeCodeMaintenanceComponent,
     ParameterMaintenanceSysComponent,
     ParameterMaintenanceGledgerComponent,
+    ParameterMaintenanceEmailComponent,
   ],
   imports: [
     CommonModule,

@@ -1,0 +1,66 @@
+<app-main-wrapper [module]="module">
+  <form
+    [formGroup]="parameterMaintenanceEmailControlForm1"
+    class="mx-auto mt-5 border col-md-10 main-container"
+  >
+    <p class="mt-1 bg-dark title">Email From Address</p>
+
+    <div class="form-group row">
+      <label for="transactionamount" class="col-sm-5 col-form-label"
+        >Email :</label
+      >
+      <div class="col-sm-7">
+        <input
+          type="text"
+          class="form-control"
+          formControlName="FinancialMonth"
+        />
+      </div>
+    </div>
+
+    <div class="form-group row">
+      <label for="transactionamount" class="col-sm-5 col-form-label"
+        >Password :</label
+      >
+      <div class="col-sm-7">
+        <input type="text" class="form-control" formControlName="PLCode" />
+      </div>
+    </div>
+
+    <div class="buttons col-md-12">
+      <button type="button" class="btn">Update</button>
+    </div>
+  </form>
+  <form
+    [formGroup]="parameterMaintenanceEmailControlForm2"
+    class="mx-auto mt-5 border col-md-10 main-container"
+  >
+    <p class="mt-1 bg-dark title">Email To Address</p>
+
+    <div class="form-group row">
+      <label for="transactionamount" class="col-sm-5 col-form-label"
+        >Email :</label
+      >
+      <div class="col-sm-7">
+        <input
+          type="text"
+          class="form-control"
+          formControlName="FinancialMonth"
+        />
+      </div>
+    </div>
+
+    <div class="form-group row">
+      <label for="transactionamount" class="col-sm-5 col-form-label"
+        >Password :</label
+      >
+      <div class="col-sm-7">
+        <input type="text" class="form-control" formControlName="PLCode" />
+      </div>
+    </div>
+
+    <div class="buttons col-md-12">
+      <button type="button" class="btn">Insert</button>
+    </div>
+  </form>
+</app-main-wrapper>

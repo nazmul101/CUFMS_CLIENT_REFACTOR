@@ -33,6 +33,7 @@ import { ParameterMaintenanceGLComponent } from './parameter-maintenance-gl/para
 import { ServiceTypeCodeMaintenanceComponent } from './service-type-code-maintenance/service-type-code-maintenance.component';
 import { ParameterMaintenanceSysComponent } from './parameter-maintenance-sys/parameter-maintenance-sys.component';
 import { ParameterMaintenanceGledgerComponent } from './parameter-maintenance-gledger/parameter-maintenance-gledger.component';
+import { ParameterMaintenanceEmailComponent } from './parameter-maintenance-email/parameter-maintenance-email.component';
 
 const routes: Routes = [
   { path: '', component: HouseKeepingComponent },
@@ -109,6 +110,10 @@ const routes: Routes = [
     path: 'parameter-maintenance---general-ledger',
     component: ParameterMaintenanceGledgerComponent,
   },
+  {
+    path: 'parameter-maintenance---email-control',
+    component: ParameterMaintenanceEmailComponent,
+  },
 ];
 
 @NgModule({
@@ -145,4 +150,5 @@ export const routingComponents = [
   ParameterMaintenanceGLComponent,
   ParameterMaintenanceSysComponent,
   ParameterMaintenanceGledgerComponent,
+  ParameterMaintenanceEmailComponent,
 ];
