@@ -1,5 +1,6 @@
 <app-main-wrapper [module]="module">
 
+  <button class="btn btn-success" (click)="getReportToken()">Preview</button>
     <iframe
     [src]="iFrameUrl"
     *ngIf="displayIFrame"

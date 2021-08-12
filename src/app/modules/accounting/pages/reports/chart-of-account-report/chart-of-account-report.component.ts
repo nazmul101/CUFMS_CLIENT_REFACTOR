@@ -3,8 +3,10 @@ import { NgxSpinnerService } from 'ngx-spinner';
 import { first, takeUntil } from 'rxjs/operators';
 import { SafeResourceUrl, DomSanitizer } from '@angular/platform-browser';
 import { environment } from 'src/environments/environment';
-import { AccountingService } from '../../../accounting.service';
 import { Subject } from 'rxjs';
+import { ReportCommonService } from 'src/app/services/report-common.service';
+import { ReportCommonModel, ReportKeyValue } from 'src/app/Models/report-common.model';
+import { ReportEnum } from 'src/app/enums/report-enum';
 
 @Component({
   selector: 'app-chart-of-account-report',
@@ -15,14 +17,17 @@ export class ChartOfAccountReportComponent implements OnInit, OnDestroy  {
   module:string = "1";
   iFrameUrl: SafeResourceUrl;
   displayIFrame = false;
+  private reportModel: ReportCommonModel=new ReportCommonModel();
   private destroy$: Subject<void> = new Subject<void>();
   constructor(private spinner: NgxSpinnerService,
     private sanitizer: DomSanitizer,
-    private aService:AccountingService) { }
+    private aService:ReportCommonService) {
+      this.reportModel.ReportName="ChartOfAccount";
+      this.reportModel.Values=[]; 
+     }
 
   ngOnInit(): void {
-    this.getReportToken();
-    this.displayIFrame = true;
+    this.setParameter();
   }
 
   ngOnDestroy(): void {
@@ -30,10 +35,17 @@ export class ChartOfAccountReportComponent implements OnInit, OnDestroy  {
     this.destroy$.complete();
   }
 
+  private setParameter():void{
+    this.reportModel.Values.push(new ReportKeyValue("Head","All"));
+    this.reportModel.Values.push(new ReportKeyValue("MainHead","All"));
+    this.reportModel.Values.push(new ReportKeyValue("SubHead","All"));
+  }
 
- private getReportToken = () => {
+ public getReportToken = () => {
     this.spinner.show();
-    this.aService.getReportToken('ChartOfAccount').pipe(takeUntil(this.destroy$)).subscribe(x => {
+    this.displayIFrame = true;
+    console.log(this.reportModel);
+    this.aService.getReportToken(this.reportModel).pipe(takeUntil(this.destroy$)).subscribe(x => {
       this.setIframe(x);
       this.spinner.hide();
     }, err => {
