@@ -6,7 +6,9 @@ import { environment } from 'src/environments/environment';
 import { Subject } from 'rxjs';
 import { ReportCommonService } from 'src/app/services/report-common.service';
 import { ReportCommonModel, ReportKeyValue } from 'src/app/Models/report-common.model';
-import { ReportEnum } from 'src/app/enums/report-enum';
+import { FormControl, FormGroup } from '@angular/forms';
+import { CoaReportInputHelp } from 'src/app/Models/coa-report.module';
+import { CoaReportService } from 'src/app/services/coa-report.service';
 
 @Component({
   selector: 'app-chart-of-account-report',
@@ -19,15 +21,33 @@ export class ChartOfAccountReportComponent implements OnInit, OnDestroy  {
   displayIFrame = false;
   private reportModel: ReportCommonModel=new ReportCommonModel();
   private destroy$: Subject<void> = new Subject<void>();
+  coaReportForm: FormGroup;
+  public inputHelpData:CoaReportInputHelp=new CoaReportInputHelp();
+
   constructor(private spinner: NgxSpinnerService,
     private sanitizer: DomSanitizer,
+    private coaReportService: CoaReportService,
     private aService:ReportCommonService) {
       this.reportModel.ReportName="ChartOfAccount";
       this.reportModel.Values=[]; 
      }
 
   ngOnInit(): void {
-    this.setParameter();
+    this.initializeForm();
+    this.spinner.show();
+    this.coaReportService.getInputHelp().pipe(takeUntil(this.destroy$)).subscribe(data => {
+      this.inputHelpData = data;
+      this.spinner.hide();
+    });
+  }
+  
+
+  private initializeForm() {
+    this.coaReportForm = new FormGroup({
+      HeadId: new FormControl('0'),
+      MainHeadId: new FormControl('0'),
+      SubHeadId: new FormControl('0')
+    });
   }
 
   ngOnDestroy(): void {
@@ -36,12 +56,14 @@ export class ChartOfAccountReportComponent implements OnInit, OnDestroy  {
   }
 
   private setParameter():void{
-    this.reportModel.Values.push(new ReportKeyValue("Head","All"));
-    this.reportModel.Values.push(new ReportKeyValue("MainHead","All"));
-    this.reportModel.Values.push(new ReportKeyValue("SubHead","All"));
+    var fValue=this.coaReportForm.value;
+    this.reportModel.Values.push(new ReportKeyValue("Head",fValue.HeadId));
+    this.reportModel.Values.push(new ReportKeyValue("MainHead",fValue.MainHeadId));
+    this.reportModel.Values.push(new ReportKeyValue("SubHead",fValue.SubHeadId));
   }
 
  public getReportToken = () => {
+    this.setParameter();
     this.spinner.show();
     this.displayIFrame = true;
     console.log(this.reportModel);
