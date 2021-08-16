@@ -34,6 +34,7 @@ import { ServiceTypeCodeMaintenanceComponent } from './service-type-code-mainten
 import { ParameterMaintenanceSysComponent } from './parameter-maintenance-sys/parameter-maintenance-sys.component';
 import { ParameterMaintenanceGledgerComponent } from './parameter-maintenance-gledger/parameter-maintenance-gledger.component';
 import { ParameterMaintenanceEmailComponent } from './parameter-maintenance-email/parameter-maintenance-email.component';
+import { FieldsSetupMaintenanceComponent } from './fields-setup-maintenance/fields-setup-maintenance.component';
 
 const routes: Routes = [
   { path: '', component: HouseKeepingComponent },
@@ -114,6 +115,10 @@ const routes: Routes = [
     path: 'parameter-maintenance---email-control',
     component: ParameterMaintenanceEmailComponent,
   },
+  {
+    path: 'fields-setup-maintenance',
+    component: FieldsSetupMaintenanceComponent,
+  },
 ];
 
 @NgModule({
@@ -151,4 +156,5 @@ export const routingComponents = [
   ParameterMaintenanceSysComponent,
   ParameterMaintenanceGledgerComponent,
   ParameterMaintenanceEmailComponent,
+  FieldsSetupMaintenanceComponent,
 ];
