@@ -1,5 +1,53 @@
 <app-main-wrapper [module]="module">
 
+  <form [formGroup]='coaReportForm' class="form-horizontal">
+
+    <div class="col-md-8">
+    <div class="form-group row">
+      <label class="col-md-3 col-form-label">All Header</label>
+      <div class="col-md-3">
+        <select class="form-control" formControlName="HeadId">
+          <option value="0">-Select-</option>
+          <option *ngFor="let item of inputHelpData.HeadList" [value]="item.Id">{{item.Description}}
+          </option>
+        </select>
+      </div>
+    </div>
+
+    <div class="form-group row">
+      <label class="col-md-3 col-form-label">All Main Head</label>
+      <div class="col-md-3">
+        <select class="form-control" formControlName="MainHeadId">
+          <option value="0">-Select-</option>
+          <option *ngFor="let item of inputHelpData.MainHeadList" [value]="item.Id">{{item.Description}}
+          </option>
+        </select>
+      </div>
+    </div>
+
+    <div class="form-group row">
+      <label class="col-md-3 col-form-label">All Sub Head</label>
+      <div class="col-md-3">
+        <select class="form-control" formControlName="SubHeadId">
+          <option value="0">-Select-</option>
+          <option *ngFor="let item of inputHelpData.SubHeadList" [value]="item.Id">{{item.Description}}
+          </option>
+        </select>
+      </div>
+    </div>
+
+
+    <div class="form-group row">
+      <label class="col-md-3 col-form-label"></label>
+      <div class="col-md-3">
+        <button class="btn btn-success" (click)="getReportToken()">Preview/Print</button>
+      </div>
+    </div>
+  </div>
+    
+  </form>
+
+ 
     <iframe
     [src]="iFrameUrl"
     *ngIf="displayIFrame"

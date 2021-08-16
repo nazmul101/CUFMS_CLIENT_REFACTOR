@@ -3,8 +3,12 @@ import { NgxSpinnerService } from 'ngx-spinner';
 import { first, takeUntil } from 'rxjs/operators';
 import { SafeResourceUrl, DomSanitizer } from '@angular/platform-browser';
 import { environment } from 'src/environments/environment';
-import { AccountingService } from '../../../accounting.service';
 import { Subject } from 'rxjs';
+import { ReportCommonService } from 'src/app/services/report-common.service';
+import { ReportCommonModel, ReportKeyValue } from 'src/app/Models/report-common.model';
+import { FormControl, FormGroup } from '@angular/forms';
+import { CoaReportInputHelp } from 'src/app/Models/coa-report.module';
+import { CoaReportService } from 'src/app/services/coa-report.service';
 
 @Component({
   selector: 'app-chart-of-account-report',
@@ -15,14 +19,35 @@ export class ChartOfAccountReportComponent implements OnInit, OnDestroy  {
   module:string = "1";
   iFrameUrl: SafeResourceUrl;
   displayIFrame = false;
+  private reportModel: ReportCommonModel=new ReportCommonModel();
   private destroy$: Subject<void> = new Subject<void>();
+  coaReportForm: FormGroup;
+  public inputHelpData:CoaReportInputHelp=new CoaReportInputHelp();
+
   constructor(private spinner: NgxSpinnerService,
     private sanitizer: DomSanitizer,
-    private aService:AccountingService) { }
+    private coaReportService: CoaReportService,
+    private aService:ReportCommonService) {
+      this.reportModel.ReportName="ChartOfAccount";
+      this.reportModel.Values=[]; 
+     }
 
   ngOnInit(): void {
-    this.getReportToken();
-    this.displayIFrame = true;
+    this.initializeForm();
+    this.spinner.show();
+    this.coaReportService.getInputHelp().pipe(takeUntil(this.destroy$)).subscribe(data => {
+      this.inputHelpData = data;
+      this.spinner.hide();
+    });
+  }
+  
+
+  private initializeForm() {
+    this.coaReportForm = new FormGroup({
+      HeadId: new FormControl('0'),
+      MainHeadId: new FormControl('0'),
+      SubHeadId: new FormControl('0')
+    });
   }
 
   ngOnDestroy(): void {
@@ -30,10 +55,19 @@ export class ChartOfAccountReportComponent implements OnInit, OnDestroy  {
     this.destroy$.complete();
   }
 
+  private setParameter():void{
+    var fValue=this.coaReportForm.value;
+    this.reportModel.Values.push(new ReportKeyValue("Head",fValue.HeadId));
+    this.reportModel.Values.push(new ReportKeyValue("MainHead",fValue.MainHeadId));
+    this.reportModel.Values.push(new ReportKeyValue("SubHead",fValue.SubHeadId));
+  }
 
- private getReportToken = () => {
+ public getReportToken = () => {
+    this.setParameter();
     this.spinner.show();
-    this.aService.getReportToken('ChartOfAccount').pipe(takeUntil(this.destroy$)).subscribe(x => {
+    this.displayIFrame = true;
+    console.log(this.reportModel);
+    this.aService.getReportToken(this.reportModel).pipe(takeUntil(this.destroy$)).subscribe(x => {
       this.setIframe(x);
       this.spinner.hide();
     }, err => {

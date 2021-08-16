@@ -4,7 +4,7 @@
   
       <div class="card">
         <div class="card-header bg-primary">
-          <h3 class="card-title text-white mb-0">New Member Application</h3>
+          <h3 class="card-title text-white mb-0">Edit Member Application</h3>
         </div>
         <div class="row card-body">
           <div class="col-xl-7 col-md-7">
@@ -80,11 +80,11 @@
             <div class="form-group row">
               <label class="col-md-4 col-form-label">Date of Birth:</label>
               <div class="col-md-3">
-                <input type="date" class="form-control" formControlName="DateOfBirth">
+                <input type="date" class="form-control" formControlName="DateOfBirth" (change)="onBirthDateChange(memberApplicationForm.value.DateOfBirth)">
               </div>
               <label class="col-md-2 col-form-label">Age:</label>
               <div class="col-md-3">
-                <input type="text" class="form-control" formControlName="Age">
+                <input type="text" class="form-control" formControlName="Age" (change)="onBirthDateChange(memberApplicationForm.value.Age)" disabled>
               </div>
             </div>
   
