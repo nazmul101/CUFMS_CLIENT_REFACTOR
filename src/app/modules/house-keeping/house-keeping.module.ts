@@ -36,6 +36,7 @@ import { ServiceTypeCodeMaintenanceComponent } from './service-type-code-mainten
 import { ParameterMaintenanceSysComponent } from './parameter-maintenance-sys/parameter-maintenance-sys.component';
 import { ParameterMaintenanceGledgerComponent } from './parameter-maintenance-gledger/parameter-maintenance-gledger.component';
 import { ParameterMaintenanceEmailComponent } from './parameter-maintenance-email/parameter-maintenance-email.component';
+import { FieldsSetupMaintenanceComponent } from './fields-setup-maintenance/fields-setup-maintenance.component';
 import { RecordsControlMaintenanceComponent } from './records-control-maintenance/records-control-maintenance.component';
 
 @NgModule({
@@ -71,6 +72,7 @@ import { RecordsControlMaintenanceComponent } from './records-control-maintenanc
     ParameterMaintenanceGledgerComponent,
     ParameterMaintenanceEmailComponent,
     RecordsControlMaintenanceComponent,
+    FieldsSetupMaintenanceComponent,
   ],
   imports: [
     CommonModule,
