@@ -94,6 +94,7 @@ export class HouseKeepingService {
     );
   }
 
+  // Get User Reset Password
   public GetUserPassword(user) {
     return this.httpClient.get(createUrl(`SystemControl/UserMaintenance/UserResetPassword?userId=${user}`));
   }
@@ -102,20 +103,17 @@ export class HouseKeepingService {
     return this.httpClient.get(createUrl(`SystemControl/TransactionLimit/GetTransactionLimit?userId=${user}`));
   }
 
-  public UserInfoUpdate(data,body) {
+  public UserInfoUpdate(data, body) {
     return this.httpClient.post(
       createUrl(`/SystemControl/${data}/Update`),
       body
     );
   }
 
-  // {{baseUrl}}/SystemControl/UserMaintenance/GetUserInformation?userId=1
+
   public GetUserInformationById(user) {
     return this.httpClient.get(createUrl(`SystemControl/UserMaintenance/GetUserInformation?userId=${user}`));
   }
-
-
-
 
   //Module wise menu by user
   public AllMenuListByModule(module) {
@@ -123,15 +121,19 @@ export class HouseKeepingService {
   }
 
 
-  //upade user information
+  // Get All Record Control Maintenance Data 
+  public GetAllInformation() {
+    return this.httpClient.get(createUrl(`HouseKeeping/SystemControl/RecordControl/GetAll`));
+  }
 
-  //{{baseUrl}}/SystemControl/UserMaintenance/Update
+  // Insert Data In Record Control Maintenance
+  public InsertRecordControl(body) {
+    return this.httpClient.post(createUrl(`/HouseKeeping/SystemControl/RecordControl/Insert`), body);
+  }
 
-  // public UpdateUserInfo(body) {
-  //   return this.httpClient.post(
-  //     createUrl(`/SystemControl/UserMaintenance/Update`),
-  //     body
-  //   );
-  // }
+  // Update Data In Record Control Maintenance
+  public UpdateRecordControl(body) {
+    return this.httpClient.post(createUrl(`/HouseKeeping/SystemControl/RecordControl/Update`), body);
+  }
 
 }
