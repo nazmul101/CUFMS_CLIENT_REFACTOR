@@ -82,7 +82,11 @@ export interface Module {
   Description: String;
 }
 
-export interface UserTransactionLimit{
+export interface UserTransactionLimit {
   IdsNo: Number;
-  
+}
+
+export interface FieldsSetupCode {
+  Code: Number;
+  Description: String;
 }

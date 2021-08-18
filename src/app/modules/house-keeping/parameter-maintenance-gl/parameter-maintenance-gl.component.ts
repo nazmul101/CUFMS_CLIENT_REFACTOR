@@ -11,6 +11,7 @@ import {
   ParameterMainGLViewModel,
 } from 'src/app/interfaces/parameter-maintenance-gl';
 import { ParameterMainGLService } from 'src/app/services/parameter-maintenance-gl.service';
+import { createOfflineCompileUrlResolver } from '@angular/compiler';
 
 @Component({
   selector: 'app-parameter-maintenance-gl',
@@ -39,6 +40,7 @@ export class ParameterMaintenanceGLComponent implements OnInit {
       .pipe(takeUntil(this.destroy$))
       .subscribe((data) => {
         this.inputHelpData = data;
+        console.log(this.inputHelpData);
         this.parameterMaintenanceGLControlForm.patchValue(
           this.inputHelpData.a2zcsparamdto
         );

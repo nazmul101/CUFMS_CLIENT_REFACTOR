@@ -1,6 +1,6 @@
 <app-main-wrapper [module]="module">
   <form
-    [formGroup]="ProfessionCodeForm"
+    [formGroup]="FieldsSetupMaintenanceForm"
     class="mx-auto mt-1 mt-5 border col-md-7 main-container"
   >
     <p class="mt-1 bg-dark title">Fields Setup Maintenance</p>
@@ -8,8 +8,13 @@
     <div class="form-group row">
       <label class="col-md-3 col-form-label">Fields Flag:</label>
       <div class="col-md-5">
-        <select class="form-control" formControlName="AccTypeCode">
-          <option value="0">-Select-</option>
+        <select class="form-control" formControlName="Flag">
+          <option
+            *ngFor="let item of inputHelpData.FieldsFlagList"
+            [value]="item.Id"
+          >
+            {{ item.Description }}
+          </option>
         </select>
       </div>
     </div>
@@ -17,82 +22,24 @@
     <div class="form-group row">
       <label class="col-md-3 col-form-label">Code:</label>
       <div class="col-md-4">
-        <input type="text" class="form-control" formControlName="AccTypeCode" />
-        <input
-          type="text"
-          class="form-control"
-          style="display: none"
-          formControlName="AccTypeClassDesc"
-        />
+        <input type="text" class="form-control" formControlName="Code" />
       </div>
       <div class="col-md-5">
-        <select class="form-control" formControlName="AccTypeCode">
+        <select class="form-control" formControlName="selectedOptionCode">
           <option value="0">-Select-</option>
+          <option *ngFor="let item of dataList" [value]="item.Code">
+            {{ item.Description }}
+          </option>
         </select>
       </div>
     </div>
     <div class="form-group row">
       <label class="col-md-3 col-form-label">Description:</label>
       <div class="col-md-9">
-        <input
-          type="text"
-          formControlName="AccTypeDescription"
-          class="form-control"
-        />
+        <input type="text" formControlName="Description" class="form-control" />
       </div>
     </div>
 
-    <!-- <div class="form-row">
-      <label for="inputProCode">Fields Flag:</label>
-
-      <div class="form-group col-md-4">
-        <select
-          formControlName="selectedOptionCode"
-          (change)="selectChangeHandler($event)"
-          class="form-control"
-        >
-          <option *ngFor="let item of dataList" [value]="item.ProfessionCode">
-            {{ item.ProfessionDescription }}
-          </option>
-        </select>
-      </div>
-    </div>
-
-    <div class="form-row">
-      <label for="inputProCode">Code:</label>
-      <div class="form-group col-md-4">
-        <input
-          type="text"
-          (focusout)="changeSelectValue($event)"
-          class="form-control"
-          id="professionCode"
-          formControlName="ProfessionCode"
-          name="professionCode"
-        />
-      </div>
-      <div class="form-group col-md-4">
-        <select
-          formControlName="selectedOptionCode"
-          (change)="selectChangeHandler($event)"
-          class="form-control"
-        >
-          <option *ngFor="let item of dataList" [value]="item.ProfessionCode">
-            {{ item.ProfessionDescription }}
-          </option>
-        </select>
-      </div>
-    </div>
-    <div class="form-row">
-      <label for="inputDesc">Description:</label>
-      <div class="pl-2 form-group col-md-6">
-        <input
-          type="text"
-          formControlName="ProfessionDescription"
-          class="form-control desc-input"
-          id="inputDesc"
-        />
-      </div>
-    </div> -->
     <div class="buttons">
       <button type="button" (click)="saveOrUpdate()" class="btn">
         {{ submitButtonText }}

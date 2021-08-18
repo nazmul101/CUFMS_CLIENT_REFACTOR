@@ -1,11 +1,17 @@
 import { Component, HostListener, OnInit } from '@angular/core';
 import { FormControl, FormGroup, Validators } from '@angular/forms';
-import { first } from 'rxjs/operators';
+import { first, takeUntil } from 'rxjs/operators';
 import { HouseKeepingService } from '../house-keeping.service';
 import { NgxSpinnerService } from 'ngx-spinner';
-
-import { ProfessionalCode } from '../../Models/HoseKeepingModel';
-import { updateDescriptionBody } from '../professional-code/viewmodel/IprofessioncodeDescription';
+import { FieldsSetupCode } from '../../Models/HoseKeepingModel';
+import { updateFieldsSetupDescriptionBody } from '../professional-code/viewmodel/IfieldsetupDescription';
+import {
+  FieldsSetupMainInputHelp,
+  FieldsSetupMainViewModel,
+} from 'src/app/interfaces/fields-setup-maintenance';
+import { Subject } from 'rxjs';
+import { ToastrService } from 'ngx-toastr';
+import { FieldsSetupMainService } from 'src/app/services/fields-setup-maintenance.service';
 
 @Component({
   selector: 'app-fields-setup-maintenance',
@@ -13,44 +19,65 @@ import { updateDescriptionBody } from '../professional-code/viewmodel/Iprofessio
   styleUrls: ['./fields-setup-maintenance.component.css'],
 })
 export class FieldsSetupMaintenanceComponent implements OnInit {
-  dataList: ProfessionalCode[] = [];
+  dataList: FieldsSetupCode[] = [];
+
   submitButtonText: string = 'Submit';
   submitButtonState: boolean = false;
   displayTabularData: boolean = false;
   selectedCode: any = null;
-  ProfessionCodeForm: FormGroup;
-  professionCodeFormBody: updateDescriptionBody;
+
+  FieldsSetupMaintenanceForm: FormGroup;
+
+  FieldsSetupMaintenanceFormBody: updateFieldsSetupDescriptionBody;
 
   module: string = '3';
+  private destroy$: Subject<void> = new Subject<void>();
+  public inputHelpData: FieldsSetupMainInputHelp = new FieldsSetupMainInputHelp();
+  public detailsData: FieldsSetupMainViewModel = new FieldsSetupMainViewModel();
 
   constructor(
+    private fieldsSetupMainService: FieldsSetupMainService,
     private houseKeepingService: HouseKeepingService,
-    private spinner: NgxSpinnerService
+    private spinner: NgxSpinnerService,
+    private toaster: ToastrService
   ) {}
 
   ngOnInit(): void {
     this.submitButtonState = true;
+
+    this.fieldsSetupMainService
+      .getAll()
+      .pipe(takeUntil(this.destroy$))
+      .subscribe((data) => {
+        this.inputHelpData = data;
+        debugger;
+        console.log(this.inputHelpData);
+      });
+
     this.getDataList();
+
     this.initializeForm();
   }
 
   private initializeForm() {
     this.submitButtonText = 'Submit';
-    this.ProfessionCodeForm = new FormGroup({
-      ProfessionCode: new FormControl('', [Validators.required]),
+    this.FieldsSetupMaintenanceForm = new FormGroup({
+      Flag: new FormControl('', [Validators.required]),
+      Code: new FormControl('', [Validators.required]),
       selectedOptionCode: new FormControl('0'),
-      ProfessionDescription: new FormControl(''),
+      Description: new FormControl(''),
     });
   }
 
-  // Professional Code Data
+  // FieldsSetupCode Data
   getDataList = () => {
+    debugger;
     this.spinner.show();
     this.houseKeepingService
-      .getDataList('ProfessionCode')
+      .getDataList('FieldsSetupMaintenance')
       .pipe(first())
       .subscribe(
-        (x: ProfessionalCode[]) => {
+        (x: FieldsSetupCode[]) => {
           this.spinner.hide();
           this.dataList = x;
         },
@@ -67,22 +94,20 @@ export class FieldsSetupMaintenanceComponent implements OnInit {
   changeSelectValue = (e) => {
     if (e.target.value) {
       let selectedCode = this.dataList.find(
-        (x) =>
-          x.ProfessionCode ==
-          this.ProfessionCodeForm.get('ProfessionCode').value
+        (x) => x.Code == this.FieldsSetupMaintenanceForm.get('Code').value
       );
       if (selectedCode) {
-        this.ProfessionCodeForm.patchValue({
-          selectedOptionCode: selectedCode.ProfessionCode,
-          ProfessionDescription: selectedCode.ProfessionDescription,
+        this.FieldsSetupMaintenanceForm.patchValue({
+          selectedOptionCode: selectedCode.Code,
+          ProfessionDescription: selectedCode.Description,
         });
-        this.selectedCode = selectedCode.ProfessionCode;
+        this.selectedCode = selectedCode.Code;
         this.submitButtonText = 'Update';
       } else {
-        this.ProfessionCodeForm.patchValue({
+        this.FieldsSetupMaintenanceForm.patchValue({
           selectedOptionCode: 0,
-          ProfessionCode: '',
-          ProfessionDescription: '',
+          Code: '',
+          Description: '',
         });
         this.submitButtonText = 'Submit';
       }
@@ -90,39 +115,34 @@ export class FieldsSetupMaintenanceComponent implements OnInit {
     }
   };
 
-  // ProfessionCode
+  // Code
 
   selectChangeHandler(event: any) {
     let ChangeSelectedOption = event.target.value;
     if (ChangeSelectedOption) {
       let selectedCode = this.dataList.find(
-        (x) => x.ProfessionCode == ChangeSelectedOption
+        (x) => x.Code == ChangeSelectedOption
       );
-      this.ProfessionCodeForm.patchValue({
-        selectedOptionCode: selectedCode.ProfessionCode,
-        ProfessionDescription:
-          selectedCode.ProfessionCode == 0
-            ? ''
-            : selectedCode.ProfessionDescription,
-        ProfessionCode:
-          selectedCode.ProfessionCode == 0 ? '' : selectedCode.ProfessionCode,
+      this.FieldsSetupMaintenanceForm.patchValue({
+        selectedOptionCode: selectedCode.Code,
+        Description: selectedCode.Code == 0 ? '' : selectedCode.Description,
+        Code: selectedCode.Code == 0 ? '' : selectedCode.Code,
       });
-      this.selectedCode = selectedCode.ProfessionCode;
-      this.submitButtonText =
-        selectedCode.ProfessionCode == 0 ? 'Submit' : 'Update';
+      this.selectedCode = selectedCode.Code;
+      this.submitButtonText = selectedCode.Code == 0 ? 'Submit' : 'Update';
       console.log(selectedCode);
     }
   }
 
   saveOrUpdate = () => {
     this.spinner.show();
-    var formValue = this.ProfessionCodeForm.value;
-    if (formValue.ProfessionCode == '') formValue.ProfessionCode = 0;
+    var formValue = this.FieldsSetupMaintenanceForm.value;
+    if (formValue.Code == '') formValue.Code = 0;
     this.houseKeepingService
-      .insert('ProfessionCode', formValue)
+      .insert('FieldsSetupMaintenance', formValue)
       .pipe(first())
       .subscribe(
-        (x: ProfessionalCode[]) => {
+        (x: FieldsSetupCode[]) => {
           this.getDataList();
           this.initializeForm();
           this.spinner.hide();
