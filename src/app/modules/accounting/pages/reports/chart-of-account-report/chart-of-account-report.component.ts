@@ -7,7 +7,7 @@ import { Subject } from 'rxjs';
 import { ReportCommonService } from 'src/app/services/report-common.service';
 import { ReportCommonModel, ReportKeyValue } from 'src/app/Models/report-common.model';
 import { FormControl, FormGroup } from '@angular/forms';
-import { CoaReportInputHelp } from 'src/app/Models/coa-report.module';
+import { CoaReportInputHelp } from 'src/app/Models/coa-report.model';
 import { CoaReportService } from 'src/app/services/coa-report.service';
 
 @Component({
@@ -29,7 +29,6 @@ export class ChartOfAccountReportComponent implements OnInit, OnDestroy  {
     private coaReportService: CoaReportService,
     private aService:ReportCommonService) {
       this.reportModel.ReportName="ChartOfAccount";
-      this.reportModel.Values=[]; 
      }
 
   ngOnInit(): void {
@@ -57,6 +56,7 @@ export class ChartOfAccountReportComponent implements OnInit, OnDestroy  {
 
   private setParameter():void{
     var fValue=this.coaReportForm.value;
+    this.reportModel.Values=[];
     this.reportModel.Values.push(new ReportKeyValue("Head",fValue.HeadId));
     this.reportModel.Values.push(new ReportKeyValue("MainHead",fValue.MainHeadId));
     this.reportModel.Values.push(new ReportKeyValue("SubHead",fValue.SubHeadId));
