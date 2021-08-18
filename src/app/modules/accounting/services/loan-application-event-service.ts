@@ -30,6 +30,13 @@ export class LoanApplicationEventService{
         this.loanApplicationForm.controls['LoanPurposeCode'].setValue(this.inputFieldValue);
     }
 
+    public setLoanCalMethod(value:number){
+        var item= new SelectListFilter().getItem(this.inputHelpData.LoanPurposeList,value);
+        this.checkAndSetValue(item);
+        this.loanApplicationForm.controls['LoanInterestCalMethod'].setValue(this.ddlValue);
+        this.loanApplicationForm.controls['LoanInterestCalMethodCode'].setValue(this.inputFieldValue);
+    }
+
     private checkAndSetValue(item:IdDescription){
         this.ddlValue=item!=null?item.Id:0;
         this.inputFieldValue=item!=null?item.Id.toString():'';

@@ -19,6 +19,7 @@ export class NewLoanApplicationComponent implements OnInit , OnDestroy{
   private destroy$: Subject<void> = new Subject<void>();
   public inputHelpData:LoanApplicationInputHelp=new LoanApplicationInputHelp();
   loanApplicationForm: FormGroup;
+  private loanAppEventService: LoanApplicationEventService;
   
   constructor(private applicationService: LoanApplicationService,
     private spinner: NgxSpinnerService,
@@ -27,10 +28,15 @@ export class NewLoanApplicationComponent implements OnInit , OnDestroy{
 
   ngOnInit(): void {
     this.initializeForm();
+    this.setDefaultOptions();
+  }
+
+  private setDefaultOptions():void{
     this.spinner.show();
     this.applicationService.getInputHelp().pipe(takeUntil(this.destroy$)).subscribe(data => {
       this.inputHelpData = data;
       this.loanApplicationForm.controls['ApplicationDate'].setValue(data.ApplicationDate);
+      this.loanAppEventService=new LoanApplicationEventService(this.loanApplicationForm,this.inputHelpData);
       this.spinner.hide();
     });
   }
@@ -71,13 +77,16 @@ export class NewLoanApplicationComponent implements OnInit , OnDestroy{
   }
 
   public onAccountTypeChange(value:number):void{
-    new LoanApplicationEventService(this.loanApplicationForm,this.inputHelpData).setAccountType(value);
+    this.loanAppEventService.setAccountType(value);
   }
 
   public onLoanPurposeChange(value:number):void{
-    new LoanApplicationEventService(this.loanApplicationForm,this.inputHelpData).setLoanPurpose(value);
+    this.loanAppEventService.setLoanPurpose(value);
   }
 
+  public onLoanCalMethodChange(value:number):void{
+    this.loanAppEventService.setLoanCalMethod(value);
+  }
 
   public onCreate():void{
 
