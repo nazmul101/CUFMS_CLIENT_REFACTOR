@@ -1,7 +1,5 @@
 <app-main-wrapper [module]="module">
-
-    <form [formGroup]='loanApplicationForm' class="form-horizontal">
-  
+  <ng-container [formGroup]="loanApplicationForm">
       <div class="card">
         <div class="card-header bg-primary">
           <h3 class="card-title text-white mb-0">New Loan Application</h3>
@@ -34,161 +32,11 @@
                     <span class="d-none d-sm-block">Property Guarantor</span>
                 </a>
             </li>
-          </ul>
+            </ul>
 
           <div class="tab-content" style="margin-top: 20px;">
             <div class="tab-pane active" id="loan-application-b1">
-              <div class="form-group row">
-                <label class="col-md-3 col-form-label">Application Date:<span class="text-danger">*</span></label>
-                <div class="col-md-3">
-                  <input type="text" class="form-control" formControlName="ApplicationDate">
-                </div>
-                <label class="col-md-4 col-form-label">Last Application No.: {{inputHelpData.LastApplicationNo}}</label>
-              </div>
-    
-    
-              <div class="form-group row">
-                <label class="col-md-3 col-form-label">Loan A/C Type:<span class="text-danger">*</span></label>
-                <div class="col-md-4">
-                  <input type="text" class="form-control" formControlName="LoanAccountTypeCode" (change)="onAccountTypeChange(loanApplicationForm.value.LoanAccountTypeCode)">
-                </div>
-                <div class="col-md-5">
-                  <select class="form-control" formControlName="LoanAccountType" (change)="onAccountTypeChange(loanApplicationForm.value.LoanAccountType)">
-                    <option value="0">-Select-</option>
-                    <option *ngFor="let item of inputHelpData.AccountTypeList" [value]="item.Id">{{item.Description}}
-                    </option>
-                  </select>
-                </div>
-              </div>
-    
-    
-              <div class="form-group row">
-                <label class="col-md-3 col-form-label">Member No.:<span class="text-danger">*</span></label>
-                <div class="col-md-4">
-                  <input type="text" class="form-control" formControlName="LoanMemberNo" required>
-                </div>
-              </div>
-    
-              <div class="form-group row">
-                <label class="col-md-3 col-form-label">Application Amount:</label>
-                <div class="col-md-4">
-                  <input type="text" class="form-control" formControlName="LoanApplicationAmount" required>
-                </div>
-                <label class="col-md-3 col-form-label">Loan Grace Month:</label>
-                <div class="col-md-2">
-                  <input type="text" class="form-control" formControlName="LoanGracePeriod">
-                </div>
-              </div>
-    
-              <div class="form-group row">
-                <label class="col-md-3 col-form-label">Interest Rate:</label>
-                <div class="col-md-4">
-                  <input type="text" class="form-control" formControlName="LoanInterestRate">
-                </div>
-                <label class="col-md-3 col-form-label">No Of Installment:</label>
-                <div class="col-md-2">
-                  <input type="text" class="form-control" formControlName="LoanNoInstallment">
-                </div>
-              </div>
-    
-              <div class="form-group row">
-                <label class="col-md-3 col-form-label">Loan Category:</label>
-                <div class="col-md-2">
-                  <input type="text" class="form-control" formControlName="LoanCategoryCode">
-                </div>
-                <div class="col-md-2">
-                  <select class="form-control" formControlName="LoanCategory">
-                    <option value="0">-Select-</option>
-                    <option *ngFor="let item of inputHelpData.LoanCategoryList" [value]="item.Id">{{item.Description}}
-                  </option>
-                  </select>
-                </div>
-                <label class="col-md-3 col-form-label">Installment Amount:</label>
-                <div class="col-md-2">
-                  <input type="text" class="form-control" formControlName="LoanInstallmentAmount">
-                </div>
-  
-              </div>
-    
-              <div class="form-group row">
-                <label class="col-md-3 col-form-label">Loan Expire Date:</label>
-                <div class="col-md-4">
-                  <input type="date" class="form-control" formControlName="LoanExpDate">
-                </div>
-                <label class="col-md-3 col-form-label">Last Installment Amount:</label>
-                <div class="col-md-2">
-                  <input type="text" class="form-control" formControlName="LoanLastInstallmentAmount">
-                </div>
-              </div>
-    
-              <div class="form-group row">
-                <label class="col-md-3 col-form-label">Loan Purpose:</label>
-                <div class="col-md-2">
-                  <input type="text"  class="form-control" formControlName="LoanPurposeCode" (change)="onLoanPurposeChange(loanApplicationForm.value.LoanPurposeCode)">
-                </div>
-                <div class="col-md-3">
-                  <select class="form-control" formControlName="LoanPurpose" (change)="onLoanPurposeChange(loanApplicationForm.value.LoanPurpose)">
-                    <option value="0">-Select-</option>
-                    <option *ngFor="let item of inputHelpData.LoanPurposeList" [value]="item.Id">{{item.Description}}
-                    </option>
-                  </select>
-                </div>
-               
-              </div>
-  
-              <div class="form-group row">
-                  <label class="col-md-3 col-form-label"> Loan Cal. Method:</label>
-                  <div class="col-md-2">
-                    <input type="text"  class="form-control" formControlName="LoanInterestCalMethodCode" (change)="onLoanCalMethodChange(loanApplicationForm.value.LoanInterestCalMethodCode)">
-                  </div>
-                  <div class="col-md-3">
-                    <select class="form-control" formControlName="LoanInterestCalMethod" (change)="onLoanCalMethodChange(loanApplicationForm.value.LoanInterestCalMethod)">
-                      <option value="0">-Select-</option>
-                      <option *ngFor="let item of inputHelpData.LoanCalculationMethodList" [value]="item.Id">{{item.Description}}
-                      </option>
-                    </select>
-                  </div>
-                 
-                </div>
-    
-              <div class="form-group row">
-                  <label class="col-md-3 col-form-label">Loan Surety Member No:</label>
-                  <div class="col-md-3">
-                    <input type="text"  class="form-control" formControlName="LoanSuretyMemNo">
-                  </div>
-              </div>
-  
-              <div class="form-group row">
-                  <label class="col-md-3 col-form-label">1st Installment Date:</label>
-                  <div class="col-md-3">
-                    <input type="date"  class="form-control" formControlName="LoanFirstInstallmentdate">
-                  </div>
-              </div>
-  
-              <div class="form-group row">
-                  <label class="col-md-3 col-form-label">OD Period:</label>
-                  <div class="col-md-3">
-                    <input type="text"  class="form-control" formControlName="AccPeriod">
-                  </div>
-              </div>
-  
-              <div class="form-group row">
-                  <label class="col-md-3 col-form-label">Steps of Loan:</label>
-                  <div class="col-md-3">
-                    <input type="text"  class="form-control" formControlName="StepsOfLoan">
-                  </div>
-                  <label class="col-md-3 col-form-label">Previous Performance:</label>
-                  <div class="col-md-3">
-                    <input type="text"  class="form-control" formControlName="LoanPerformance">
-                  </div>
-              </div>
-  
-              <div class="form-group row">
-                  <label class="col-md-3 col-form-label">Total Deposits :</label>
-                  <div class="col-md-3">
-                    <input type="text"  class="form-control" formControlName="TotalDepAmount">
-                  </div>
-              </div>
+              <app-loan-application-info formGroupName="loanInfo"></app-loan-application-info>
             </div>
             <div class="tab-pane" id="share-guarantor-b1">
               
@@ -201,12 +49,14 @@
             </div>
           </div>
 
+
+          <div>
+            <button type="button" class="btn btn-success" (click)="onCreate()">Save</button>
+          </div>
           </div>
 
         </div>
       </div>
-
-    </form>
-  
-  </app-main-wrapper>
+  </ng-container>
+</app-main-wrapper>
   

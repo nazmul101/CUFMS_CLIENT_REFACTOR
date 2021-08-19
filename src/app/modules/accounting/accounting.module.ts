@@ -18,6 +18,10 @@ import { GuarantorSurityReportComponent } from './pages/reports/guarantor-surity
 import { GenerateNewMemberNumberListComponent } from './pages/reports/generate-new-member-number-list/generate-new-member-number-list.component';
 import { LoanInformationReportComponent } from './pages/reports/loan-information-report/loan-information-report.component';
 import { ChequeBookRegisterComponent } from './pages/reports/cheque-book-register/cheque-book-register.component';
+import { LoanApplicationInfoComponent } from './pages/new-loan-application/loan-application-info/loan-application-info.component';
+import { LoanShareGuarantorComponent } from './pages/new-loan-application/loan-share-guarantor/loan-share-guarantor.component';
+import { LoanDepositGuarantorComponent } from './pages/new-loan-application/loan-deposit-guarantor/loan-deposit-guarantor.component';
+import { LoanPropertyGuarantorComponent } from './pages/new-loan-application/loan-property-guarantor/loan-property-guarantor.component';
 
 
 @NgModule({
@@ -34,7 +38,11 @@ import { ChequeBookRegisterComponent } from './pages/reports/cheque-book-registe
     GuarantorSurityReportComponent,
     GenerateNewMemberNumberListComponent,
     LoanInformationReportComponent,
-    ChequeBookRegisterComponent
+    ChequeBookRegisterComponent,
+    LoanApplicationInfoComponent,
+    LoanShareGuarantorComponent,
+    LoanDepositGuarantorComponent,
+    LoanPropertyGuarantorComponent
   ],
   imports: [
     CommonModule,
