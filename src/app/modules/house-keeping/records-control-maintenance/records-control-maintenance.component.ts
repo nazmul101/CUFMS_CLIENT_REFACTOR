@@ -127,6 +127,7 @@ export class RecordsControlMaintenanceComponent implements OnInit {
 
   //Insert Data 
   InsertData = () => {
+    if (confirm("Are you sure you want to save information?")){
     this.spinner.show();
     var formValue = this.RecordsControlForm.value;
     this.houseKeepingService.InsertRecordControl(formValue).pipe(first()).subscribe((x: any[]) => {
@@ -139,9 +140,11 @@ export class RecordsControlMaintenanceComponent implements OnInit {
       this.toastr.error("Something Went Wrong !", "Error");
     })
   }
+  }
 
   //Update Data 
   UpdateData = () => {
+    if (confirm("Are you sure you want to Update information?")){
     this.spinner.show();
     var formValue = this.RecordsControlForm.value;
     this.houseKeepingService.UpdateRecordControl(formValue).pipe(first()).subscribe((x: any[]) => {
@@ -154,4 +157,5 @@ export class RecordsControlMaintenanceComponent implements OnInit {
       this.toastr.error("Something Went Wrong !", "Error");
     })
   }
+}
 }

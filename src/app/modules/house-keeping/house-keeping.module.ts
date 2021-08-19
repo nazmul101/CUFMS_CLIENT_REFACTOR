@@ -38,6 +38,7 @@ import { ParameterMaintenanceGledgerComponent } from './parameter-maintenance-gl
 import { ParameterMaintenanceEmailComponent } from './parameter-maintenance-email/parameter-maintenance-email.component';
 import { FieldsSetupMaintenanceComponent } from './fields-setup-maintenance/fields-setup-maintenance.component';
 import { RecordsControlMaintenanceComponent } from './records-control-maintenance/records-control-maintenance.component';
+import { AccountOpenControlMaintenanceComponent } from './account-open-control-maintenance/account-open-control-maintenance.component';
 
 @NgModule({
   declarations: [
@@ -73,6 +74,7 @@ import { RecordsControlMaintenanceComponent } from './records-control-maintenanc
     ParameterMaintenanceEmailComponent,
     RecordsControlMaintenanceComponent,
     FieldsSetupMaintenanceComponent,
+    AccountOpenControlMaintenanceComponent,
   ],
   imports: [
     CommonModule,
