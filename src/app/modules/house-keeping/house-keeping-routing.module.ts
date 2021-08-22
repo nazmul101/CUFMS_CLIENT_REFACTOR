@@ -34,7 +34,9 @@ import { ServiceTypeCodeMaintenanceComponent } from './service-type-code-mainten
 import { ParameterMaintenanceSysComponent } from './parameter-maintenance-sys/parameter-maintenance-sys.component';
 import { ParameterMaintenanceGledgerComponent } from './parameter-maintenance-gledger/parameter-maintenance-gledger.component';
 import { ParameterMaintenanceEmailComponent } from './parameter-maintenance-email/parameter-maintenance-email.component';
+import { RecordsControlMaintenanceComponent } from './records-control-maintenance/records-control-maintenance.component';
 import { FieldsSetupMaintenanceComponent } from './fields-setup-maintenance/fields-setup-maintenance.component';
+import { AccountOpenControlMaintenanceComponent } from './account-open-control-maintenance/account-open-control-maintenance.component';
 
 const routes: Routes = [
   { path: '', component: HouseKeepingComponent },
@@ -114,6 +116,15 @@ const routes: Routes = [
   {
     path: 'parameter-maintenance---email-control',
     component: ParameterMaintenanceEmailComponent,
+  },
+  {
+    path: 'account-open-control-maintenance',
+    component: AccountOpenControlMaintenanceComponent,
+  },
+  {
+    path: 'records-control-maintenance',
+    component: RecordsControlMaintenanceComponent,
+
   },
   {
     path: 'fields-setup-maintenance',
