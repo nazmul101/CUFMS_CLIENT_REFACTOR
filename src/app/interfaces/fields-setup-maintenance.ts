@@ -7,6 +7,12 @@ export class FieldsSetupMainInputHelp {
 
 export class FieldsSetupMainViewModel {
   Flag: number;
+  Code: number;
+  Description: String;
+}
+
+export class FieldsSetupDetailsCode {
+  Flag: Number;
   Code: Number;
   Description: String;
 }

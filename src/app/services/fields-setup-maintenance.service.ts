@@ -8,6 +8,7 @@ import {
 } from 'src/app/interfaces/fields-setup-maintenance';
 import { ApiResponse } from '../interfaces/api-response';
 import { environment } from 'src/environments/environment';
+import { createUrl } from '../utility/common';
 
 @Injectable({
   providedIn: 'root',
@@ -24,9 +25,33 @@ export class FieldsSetupMainService {
     );
   }
 
+  public GetFieldList(data) {
+    return this.httpClient.get(
+      createUrl(`SystemControl/FieldSetup/GetFieldList?flagId=${data}`)
+    );
+  }
+
+  public GetAllList() {
+    return this.httpClient.get(createUrl(`SystemControl/FieldSetup/GetAll`));
+  }
+
+  public GetFieldDetails(cdata: any, fdata: any) {
+    return this.httpClient.get(
+      createUrl(
+        `SystemControl/FieldSetup/GetFieldDetails?fieldId=${cdata}&flagId=${fdata}`
+      )
+    );
+  }
+
   insert(data: any): Observable<ApiResponse> {
     return this.httpClient
       .post<ApiResponse>(this.apiAction + 'Insert', data)
+      .pipe(retry(1));
+  }
+
+  submit(data: any): Observable<ApiResponse> {
+    return this.httpClient
+      .post<ApiResponse>(this.apiAction + 'Submit', data)
       .pipe(retry(1));
   }
 

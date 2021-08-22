@@ -87,6 +87,18 @@ export interface UserTransactionLimit {
 }
 
 export interface FieldsSetupCode {
+  Flag: Number;
+  Code: Number;
+  Description: String;
+}
+
+export interface FieldsSetupCode2 {
+  Id: Number;
+  Description: String;
+}
+
+export interface FieldsSetupDetailsCode {
+  Flag: Number;
   Code: Number;
   Description: String;
 }
