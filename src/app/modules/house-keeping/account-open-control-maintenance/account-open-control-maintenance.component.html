@@ -4,17 +4,37 @@
         <div class="form-row">
             <label>Account Class :</label>
             <div class="form-group col-md-5">
-                <input type="text" class="form-control" id="AccClass" formControlName="AccClass" name="AccClass">
+                <input type="text" class="form-control" id="AccClass" formControlName="AccountTypeClass"
+                    name="AccClass">
             </div>
             <div class="form-group col-md-4">
                 <select formControlName="selectedOptionCode" class="form-control">
                     <option value="0">-Select-</option>
+                    <option *ngFor="let item of dataList" [value]="item.AccountTypeClass"
+                        (change)="selectChangeHandler($event)">{{item.ClassDescription}}
+                    </option>
                 </select>
             </div>
         </div>
-
-        <div class="col-md-11 mx-auto mt-3 buttons">
-            <button type="button" class="ml-5 btn">Submit</button>
-        </div>
     </form>
+
+    <div class="mx-auto mt-1 mt-5 col-md-5 set-height">
+        <table id="Data">
+            <tr>
+                <th>Code</th>
+                <th>Description</th>
+                <th>Select</th>
+                <th>Read Only</th>
+            </tr>
+            <tr *ngFor="let item of infoList">
+                <td class="text-center">{{item.RecordCode}}</td>
+                <td>{{item.Description}}</td>
+                <td><input type="checkbox"></td>
+                <td><input type="checkbox"></td>
+            </tr>
+        </table>
+    </div>
+    <div class="col-md-6 mx-auto mt-3 buttons">
+        <button type="button" class="ml-5 btn">Submit</button>
+    </div>
 </app-main-wrapper>
