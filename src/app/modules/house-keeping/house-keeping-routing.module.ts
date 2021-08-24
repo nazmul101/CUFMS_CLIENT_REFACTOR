@@ -37,6 +37,7 @@ import { ParameterMaintenanceEmailComponent } from './parameter-maintenance-emai
 import { RecordsControlMaintenanceComponent } from './records-control-maintenance/records-control-maintenance.component';
 import { FieldsSetupMaintenanceComponent } from './fields-setup-maintenance/fields-setup-maintenance.component';
 import { AccountOpenControlMaintenanceComponent } from './account-open-control-maintenance/account-open-control-maintenance.component';
+import { TransactionCodeMaintenanceComponent } from './transaction-code-maintenance/transaction-code-maintenance.component';
 
 const routes: Routes = [
   { path: '', component: HouseKeepingComponent },
@@ -130,6 +131,10 @@ const routes: Routes = [
     path: 'fields-setup-maintenance',
     component: FieldsSetupMaintenanceComponent,
   },
+  {
+    path: 'transaction-code-maintenance',
+    component: TransactionCodeMaintenanceComponent,
+  },
 ];
 
 @NgModule({
@@ -168,4 +173,5 @@ export const routingComponents = [
   ParameterMaintenanceGledgerComponent,
   ParameterMaintenanceEmailComponent,
   FieldsSetupMaintenanceComponent,
+  TransactionCodeMaintenanceComponent,
 ];
