@@ -19,6 +19,7 @@ export class LoanApplicationInfoComponent implements OnInit , OnDestroy {
   loanInfoForm: FormGroup;
   private loanAppEventService: LoanApplicationEventService;
   private destroy$: Subject<void> = new Subject<void>();
+  public hideShowModel={ShowCorrAccNo:false,ShowInstallment:false,ShowLoanGraceMonth:false};
   
   constructor(private rootFormGroup: FormGroupDirective,
     private applicationService: LoanApplicationService,
@@ -58,5 +59,24 @@ export class LoanApplicationInfoComponent implements OnInit , OnDestroy {
     this.loanAppEventService.setLoanCalMethod(value);
   }
 
+  public onMemberNoChange():void{
+    var fValue=this.loanInfoForm.value;
+    if(fValue.LoanAccountTypeCode.length<=0){
+      this.toaster.warning('Please Select Loan A/C Type!');
+      this.loanInfoForm.controls['LoanMemberNo'].setValue('');
+      return;
+    }
+
+    this.spinner.show();
+    this.applicationService.getLoanMemberDetails(fValue.LoanMemberNo,fValue.LoanAccountTypeCode,112).pipe(takeUntil(this.destroy$)).subscribe(data => {
+      this.loanAppEventService.setLoanMemberDetails(data);
+      this.hideShowModel.ShowCorrAccNo=data.ShowCorrAccNo;
+      if(!data.Success){
+        this.toaster.warning(data.Message);
+      }
+      this.spinner.hide();
+    });
+
+  }
 
 }

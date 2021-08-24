@@ -5,7 +5,7 @@ import { Observable, throwError } from 'rxjs';
 import { retry, catchError, tap, map } from 'rxjs/operators';
 import { MemberCreateResponse } from '../interfaces/api-response';
 import { environment } from 'src/environments/environment';
-import { LoanApplicationInputHelp, LoanApplicationModel } from '../modules/accounting/models/loan-application.model';
+import { LoanApplicationInputHelp, LoanApplicationModel, LoanMemberViewModel } from '../modules/accounting/models/loan-application.model';
 
 
 
@@ -29,15 +29,9 @@ import { LoanApplicationInputHelp, LoanApplicationModel } from '../modules/accou
       return this.httpClient.post<MemberCreateResponse>(this.apiAction+"Update", data).pipe(retry(1));
     }
   
-    private handleError(err: HttpErrorResponse) {
-      let errorMessage = '';
-      if (err.error instanceof ErrorEvent) {
-        errorMessage = `An error occurred: ${err.error.message}`;
-      } else {
-        errorMessage = `Server returned code: ${err.status}, error message is: ${err.message}`;
-      }
-      console.error(errorMessage);
-      return throwError(errorMessage);
+    public getLoanMemberDetails(memNo:number,accTypeId:number,accCorrType:number) {
+      return this.httpClient.get<LoanMemberViewModel>(this.apiAction+"GetLoanMemberDetails?memNo="+memNo+"&accTypeId="+accTypeId+"&accCorrType="+accCorrType);
     }
+    
   }
   
