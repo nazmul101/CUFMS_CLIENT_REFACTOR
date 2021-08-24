@@ -44,7 +44,7 @@ export class HouseKeepingService {
 
   public update(data, body) {
     return this.httpClient.post(
-      createUrl(`/HouseKeeping/${data}/Update`),
+      createUrl(`HouseKeeping/${data}/Update`),
       body
     );
   }
@@ -105,7 +105,7 @@ export class HouseKeepingService {
 
   public UserInfoUpdate(data, body) {
     return this.httpClient.post(
-      createUrl(`/SystemControl/${data}/Update`),
+      createUrl(`SystemControl/${data}/Update`),
       body
     );
   }
@@ -128,12 +128,25 @@ export class HouseKeepingService {
 
   // Insert Data In Record Control Maintenance
   public InsertRecordControl(body) {
-    return this.httpClient.post(createUrl(`/HouseKeeping/SystemControl/RecordControl/Insert`), body);
+    return this.httpClient.post(createUrl(`HouseKeeping/SystemControl/RecordControl/Insert`), body);
   }
 
   // Update Data In Record Control Maintenance
   public UpdateRecordControl(body) {
-    return this.httpClient.post(createUrl(`/HouseKeeping/SystemControl/RecordControl/Update`), body);
+    return this.httpClient.post(createUrl(`HouseKeeping/SystemControl/RecordControl/Update`), body);
   }
+
+
+  // Get dropdown value
+  public getdropdownvalue() {
+    return this.httpClient.get(createUrl(`HouseKeeping/SystemControl/AccTypeControl/GetAccTypeClassDescDropdown`));
+  }
+
+  // Get All information of Account type ctrl 
+  public getAllinfo() {
+    return this.httpClient.get(createUrl(`HouseKeeping/SystemControl/AccTypeControl/GetAll`));
+  }
+
+
 
 }
