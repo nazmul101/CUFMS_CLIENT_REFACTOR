@@ -3,9 +3,9 @@ import { FormControl, FormGroup, Validators } from '@angular/forms';
 import { first } from 'rxjs/operators';
 import { HouseKeepingService } from '../house-keeping.service'
 import { NgxSpinnerService } from "ngx-spinner";
-
+import { ToastrService } from 'ngx-toastr';
 //Model
-import { TransactionCode } from '../../Models/HoseKeepingModel';
+import { TransactionCode,AccType } from '../../Models/HoseKeepingModel';
 
 @Component({
   selector: 'app-transaction-code-maintenance',
@@ -14,15 +14,18 @@ import { TransactionCode } from '../../Models/HoseKeepingModel';
 })
 export class TransactionCodeMaintenanceComponent implements OnInit {
   dataList:TransactionCode[] = [];
+  dataListAccTypeMode: AccType[] = [];
   submitButtonState: boolean = false;
   displayTabularData: boolean =false;
   selectedCode: any = null;
   TransactionCodeForm: FormGroup;
+  AccTypeModeForm: FormGroup;
   submitOk: boolean = true;
   updateOk: boolean = false;
 
   module:string = "3"
-  constructor(private houseKeepingService: HouseKeepingService, private spinner: NgxSpinnerService) { }
+
+  constructor(private houseKeepingService: HouseKeepingService, private spinner: NgxSpinnerService, private toastr: ToastrService) { }
 
   ngOnInit(): void {
     this.submitButtonState = true;
@@ -34,7 +37,12 @@ export class TransactionCodeMaintenanceComponent implements OnInit {
       TrnCode: new FormControl("", [Validators.required]),
       selectedOptionCode: new FormControl("0"),
       TrnDescription: new FormControl(""),
-      AccType: new FormControl("")
+      AccType: new FormControl(""),
+      AccTypeMode: new FormControl(""),
+    });
+    this.AccTypeModeForm = new FormGroup({
+      AccTypeCode: new FormControl(""),
+      AccTypeMode: new FormControl(""),
     });
   }
 
@@ -47,7 +55,16 @@ export class TransactionCodeMaintenanceComponent implements OnInit {
     }, err => {
       this.spinner.hide();
     })
+    this.houseKeepingService.getAccType('TransactionCode').pipe(first()).subscribe((x: AccType[]) => {
+      this.spinner.hide();
+      this.dataListAccTypeMode = x;
+      console.log(this.dataListAccTypeMode);
+    }, err => {
+      this.spinner.hide();
+    })
   }
+
+
 public getTableReportData(){
   this.displayTabularData=true;
 }
@@ -55,11 +72,13 @@ public getTableReportData(){
   changeSelectValue = (e) => {
     if (e.target.value) {
       let selectedCode = this.dataList.find((x) => x.TrnCode == this.TransactionCodeForm.get('TrnCode').value);
+      let selectAcc = this.dataListAccTypeMode.find((x)=> x.AccTypeCode == this.TransactionCodeForm. get('AccType').value);
       if (selectedCode) {
         this.TransactionCodeForm.patchValue({
           selectedOptionCode: selectedCode.TrnCode,
           TrnDescription: selectedCode.TrnDescription,
-          AccType: selectedCode.AccType
+          AccType: selectedCode.AccType,
+          AccTypeMode: selectAcc.AccTypeMode
         })
         this.selectedCode = selectedCode.TrnCode;
         this.submitOk = false;
@@ -83,13 +102,16 @@ public getTableReportData(){
     let ChangeSelectedOption = (event.target.value);
     if (ChangeSelectedOption!=0) {
       let selectedCode = this.dataList.find((x) => x.TrnCode == ChangeSelectedOption);
+      let selectAcc = this.dataListAccTypeMode.find((x)=> x.AccTypeCode == selectedCode.AccType);
       this.TransactionCodeForm.patchValue({
         selectedOptionCode: selectedCode.TrnCode,
         TrnDescription: selectedCode.TrnCode==0?"":selectedCode.TrnDescription, 
         TrnCode:selectedCode.TrnCode==0?"": selectedCode.TrnCode,
-        AccType:selectedCode.TrnCode==0?"": selectedCode.AccType
+        AccType:selectedCode.TrnCode==0?"": selectedCode.AccType,
+        AccTypeMode: selectAcc.AccTypeMode
       });
       this.selectedCode = selectedCode.TrnCode;
+      
       if(selectedCode.TrnCode==0){
         this.submitOk = true;
         this.updateOk = false;
@@ -114,31 +136,48 @@ public getTableReportData(){
   insertData = () => {
     this.spinner.show();
     var formValue=this.TransactionCodeForm.value;
-    if(formValue.TrnCode=="")
-      formValue.TrnCode=0;
-    console.log(formValue);
-    this.houseKeepingService.insert('TransactionCode', formValue).pipe(first()).subscribe((x:TransactionCode[]) => {
-      this.getDataList();
-      this.initializeForm();
+    let selectAcc = this.dataListAccTypeMode.find((x)=> x.AccTypeCode == formValue.AccType);
+    if(selectAcc){
+      formValue.AccTypeMode = selectAcc.AccTypeMode;
+      this.houseKeepingService.insert('TransactionCode', formValue).pipe(first()).subscribe((x:TransactionCode[]) => {
+        this.getDataList();
+        this.initializeForm();
+        this.spinner.hide();
+      }, err => {
+        this.spinner.hide();
+      })
+    }
+    else{
+      this.TransactionCodeForm.patchValue({
+        AccType:''
+      });
       this.spinner.hide();
-    }, err => {
-      this.spinner.hide();
-    })
+      this.toastr.error("Invalid Account Type!", "Error");
+    }
+    
   }
 
   updateData = () => {
     this.spinner.show();
     var formValue=this.TransactionCodeForm.value;
-    if(formValue.TrnCode=="")
-      formValue.TrnCode=0;
-    console.log(formValue);
-    this.houseKeepingService.update('TransactionCode', formValue).pipe(first()).subscribe((x:TransactionCode[]) => {
-      this.getDataList();
-      this.initializeForm();
+    let selectAcc = this.dataListAccTypeMode.find((x)=> x.AccTypeCode == formValue.AccType);
+    if(selectAcc){
+      this.houseKeepingService.update('TransactionCode', formValue).pipe(first()).subscribe((x:TransactionCode[]) => {
+        this.getDataList();
+        this.initializeForm();
+        this.spinner.hide();
+      }, err => {
+        this.spinner.hide();
+      })
+    }
+    else{
+      this.TransactionCodeForm.patchValue({
+        AccType:''
+      });
       this.spinner.hide();
-    }, err => {
-      this.spinner.hide();
-    })
+      this.toastr.error("Invalid Account Type!", "Error");
+    }
+    
   }
 
 }
