@@ -5,7 +5,7 @@ import { ToastrService } from 'ngx-toastr';
 import { Subject } from 'rxjs';
 import { takeUntil } from 'rxjs/operators';
 import { LoanApplicationService } from 'src/app/services/loan-application.service';
-import { LoanApplicationInputHelp } from '../../../models/loan-application.model';
+import { LoanAccountTypeViewModel, LoanApplicationInputHelp } from '../../../models/loan-application.model';
 import { LoanApplicationEventService } from '../../../services/loan-application-event-service';
 
 @Component({
@@ -19,7 +19,8 @@ export class LoanApplicationInfoComponent implements OnInit , OnDestroy {
   loanInfoForm: FormGroup;
   private loanAppEventService: LoanApplicationEventService;
   private destroy$: Subject<void> = new Subject<void>();
-  public hideShowModel={ShowCorrAccNo:false,ShowInstallment:false,ShowLoanGraceMonth:false};
+  public hideShowModel={ShowCorrAccNo:false,ShowInstallment:false,ShowLoanGraceMonth:false,ShowPeriod:false};
+  public accountTypeDetails:LoanAccountTypeViewModel=new LoanAccountTypeViewModel();
   
   constructor(private rootFormGroup: FormGroupDirective,
     private applicationService: LoanApplicationService,
@@ -48,7 +49,21 @@ export class LoanApplicationInfoComponent implements OnInit , OnDestroy {
   }
 
   public onAccountTypeChange(value:number):void{
+    this.spinner.show();
     this.loanAppEventService.setAccountType(value);
+    this.applicationService.getLoanAccountTypeDetails(value).pipe(takeUntil(this.destroy$)).subscribe(data => {
+      this.spinner.hide();
+      this.accountTypeDetails=data;
+      if(!data.Success){
+        this.toaster.warning(data.Message);
+        return;
+      }
+      this.hideShowModel.ShowCorrAccNo=data.ShowCorrAccNo;
+      this.hideShowModel.ShowInstallment=data.ShowInstallment;
+      this.hideShowModel.ShowLoanGraceMonth=data.ShowLoanGraceMonth;
+      this.hideShowModel.ShowPeriod=data.ShowPeriod;
+      this.loanAppEventService.setAccountTypeDetails(data);
+    });
   }
 
   public onLoanPurposeChange(value:number):void{
@@ -68,7 +83,7 @@ export class LoanApplicationInfoComponent implements OnInit , OnDestroy {
     }
 
     this.spinner.show();
-    this.applicationService.getLoanMemberDetails(fValue.LoanMemberNo,fValue.LoanAccountTypeCode,112).pipe(takeUntil(this.destroy$)).subscribe(data => {
+    this.applicationService.getLoanMemberDetails(fValue.LoanMemberNo,fValue.LoanAccountTypeCode).pipe(takeUntil(this.destroy$)).subscribe(data => {
       this.loanAppEventService.setLoanMemberDetails(data);
       this.hideShowModel.ShowCorrAccNo=data.ShowCorrAccNo;
       if(!data.Success){

@@ -5,7 +5,7 @@ import { Observable, throwError } from 'rxjs';
 import { retry, catchError, tap, map } from 'rxjs/operators';
 import { MemberCreateResponse } from '../interfaces/api-response';
 import { environment } from 'src/environments/environment';
-import { LoanApplicationInputHelp, LoanApplicationModel, LoanMemberViewModel } from '../modules/accounting/models/loan-application.model';
+import { LoanAccountTypeViewModel, LoanApplicationInputHelp, LoanApplicationModel, LoanMemberViewModel } from '../modules/accounting/models/loan-application.model';
 
 
 
@@ -29,8 +29,12 @@ import { LoanApplicationInputHelp, LoanApplicationModel, LoanMemberViewModel } f
       return this.httpClient.post<MemberCreateResponse>(this.apiAction+"Update", data).pipe(retry(1));
     }
   
-    public getLoanMemberDetails(memNo:number,accTypeId:number,accCorrType:number) {
-      return this.httpClient.get<LoanMemberViewModel>(this.apiAction+"GetLoanMemberDetails?memNo="+memNo+"&accTypeId="+accTypeId+"&accCorrType="+accCorrType);
+    public getLoanMemberDetails(memNo:number,accTypeId:number) {
+      return this.httpClient.get<LoanMemberViewModel>(this.apiAction+"GetLoanMemberDetails?memNo="+memNo+"&accTypeId="+accTypeId);
+    }
+
+    public getLoanAccountTypeDetails(accTypeId:number) {
+      return this.httpClient.get<LoanAccountTypeViewModel>(this.apiAction+"GetLoanAccountTypeDetails?accTypeId="+accTypeId);
     }
     
   }

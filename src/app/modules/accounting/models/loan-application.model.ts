@@ -19,6 +19,7 @@ export class LoanApplicationModel{
     LoanAccCorrType?:number; //for hidden field on Acc Type change event
     CorrAccountNo:string;
     CorrAccountTitle:string;
+    IsAutoTrfCorrAccount:boolean=false;
     LoanMemberNo?:number;
     LoanMemberName:string;
     LoanApplicationAmount?:number;
@@ -63,4 +64,37 @@ export interface LoanMemberViewModel{
     IsLoanDefaulter:boolean;
     PrevLoanRecord:string;
     TotalDeposit?:number;
+}
+
+
+
+export class LoanAccountTypeViewModel{
+    Success:boolean;
+    Message:string;
+    ShowPeriod?:boolean;
+    ShowInstallment?:boolean;
+    ShowCorrAccNo?:boolean;
+    ShowLoanGraceMonth?:boolean;
+
+    AccTypeCode:number;
+    AccTypeClass:number;
+    AccDepositMode?:number;
+    AccDepositModeDesc:string;
+    AccTypeGuaranty?:number;
+    AccTypeMode?:number;
+    AccCorrType?:number;
+    InterestRate?:number;
+    LoanCalculationMethod?:number;
+    ShareGuaranteeMonth?:number;
+    ShareGuaranteeNo?:number;
+    MinAgeLoanOpen?:number;
+    MaxAgeLoanOpen?:number;
+    MinAgeLoanGuarantee?:number;
+    MaxAgeLoanGuarantee?:number;
+    GraceFlag?:number;
+    GraceMonth?:number;
+    Period?:number;
+    PrmLoanGuarantyAmtPerc?:number;
+    LoanAppDate:string;
+    LoanExpDate:string;
 }
