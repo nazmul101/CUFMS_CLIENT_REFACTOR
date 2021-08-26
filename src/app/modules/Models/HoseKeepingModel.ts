@@ -17,6 +17,18 @@ export interface TransactionType {
   TrnTypeCode: Number;
   TrnTypeDescription: String;
 }
+export interface TransactionCode {
+  TrnCode: Number;
+  TrnDescription: String;
+  AccType: Number;
+  AccTypeMode: Number;
+  PayType: Number;
+}
+
+export interface AccType {
+  AccTypeCode: Number;
+  AccTypeMode: Number;
+}
 
 export interface NatureCode {
   NatureCode: Number;

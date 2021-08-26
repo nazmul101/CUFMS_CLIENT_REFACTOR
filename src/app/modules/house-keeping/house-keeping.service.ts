@@ -34,6 +34,10 @@ export class HouseKeepingService {
     return this.httpClient.get(createUrl(`InputHelp/${url}`));
   }
 
+  public getAccType(data){
+    return this.httpClient.get(createUrl(`HouseKeeping/${data}/GetAllAcc`));
+  }
+
   public getDataList(data) {
     return this.httpClient.get(createUrl(`HouseKeeping/${data}/getall`));
   }
