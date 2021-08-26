@@ -147,6 +147,15 @@ export class HouseKeepingService {
     return this.httpClient.get(createUrl(`HouseKeeping/SystemControl/AccTypeControl/GetAll`));
   }
 
+  // Dropdown value for perameter control 
+  public getparameterdropdownvalue() {
+    return this.httpClient.get(createUrl(`HouseKeeping/SystemControl/ParameterControl/GetAccTypeClassDescDropdown`));
+  }
+  // Get All information of Parameter type ctrl 
+  public ParameterCtrlgetAllinfo() {
+    return this.httpClient.get(createUrl(`HouseKeeping/SystemControl/ParameterControl/GetAll`));
+  }
+
 
 
 }
