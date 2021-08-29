@@ -67,6 +67,11 @@ export class TransactionPayTypeComponent implements OnInit {
       },err => {
         this.spinner.hide();
       });
+      this.TransactionPayTypeMaintenanceForm.patchValue({
+        PayTypeDescription:'',
+        PayTypeCode: '',
+        PayMode: ''
+      });
       this.showPayType = true;
     }
     else{
