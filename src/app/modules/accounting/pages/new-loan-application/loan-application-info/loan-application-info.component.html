@@ -10,17 +10,21 @@
 
     <div class="form-group row">
       <label class="col-md-3 col-form-label">Loan A/C Type:<span class="text-danger">*</span></label>
-      <div class="col-md-4">
+      <div class="col-md-2">
         <input type="text" class="form-control" formControlName="LoanAccountTypeCode"
           (change)="onAccountTypeChange(loanInfoForm.value.LoanAccountTypeCode)">
       </div>
-      <div class="col-md-5">
+      <div class="col-md-4">
         <select class="form-control" formControlName="LoanAccountType"
           (change)="onAccountTypeChange(loanInfoForm.value.LoanAccountType)">
           <option value="0">-Select-</option>
           <option *ngFor="let item of inputHelpData.AccountTypeList" [value]="item.Id">{{item.Description}}
           </option>
         </select>
+       
+      </div>
+      <div class="col-md-2" *ngIf="accountTypeDetails.AccDepositMode>0">
+        <label>{{accountTypeDetails.AccDepositModeDesc}}</label>
       </div>
     </div>
 
@@ -79,7 +83,7 @@
     <div class="form-group row">
       <label class="col-md-3 col-form-label">Loan Expire Date:</label>
       <div class="col-md-4">
-        <input type="date" class="form-control" formControlName="LoanExpDate">
+        <input type="text" class="form-control" formControlName="LoanExpDate">
       </div>
       <label class="col-md-3 col-form-label"  *ngIf="hideShowModel.ShowInstallment">Last Installment Amount:</label>
       <div class="col-md-2"  *ngIf="hideShowModel.ShowInstallment">
@@ -149,6 +153,13 @@
       </div>
       <div class="col-md-3">
         <input type="text" disabled class="form-control" formControlName="CorrAccountTitle">
+      </div>
+    </div>
+
+    <div class="form-group row" *ngIf="hideShowModel.ShowCorrAccNo">
+      <label class="col-md-3 col-form-label">Auto Trf. Corr. A/c:</label>
+      <div class="col-md-1">
+        <input type="checkbox" class="form-control" formControlName="IsAutoTrfCorrAccount">
       </div>
     </div>
 

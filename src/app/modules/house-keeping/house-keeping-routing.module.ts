@@ -37,6 +37,7 @@ import { ParameterMaintenanceEmailComponent } from './parameter-maintenance-emai
 import { RecordsControlMaintenanceComponent } from './records-control-maintenance/records-control-maintenance.component';
 import { FieldsSetupMaintenanceComponent } from './fields-setup-maintenance/fields-setup-maintenance.component';
 import { AccountOpenControlMaintenanceComponent } from './account-open-control-maintenance/account-open-control-maintenance.component';
+import { ParameterControlMaintenanceComponent } from './parameter-control-maintenance/parameter-control-maintenance.component';
 import { TransactionCodeMaintenanceComponent } from './transaction-code-maintenance/transaction-code-maintenance.component';
 
 const routes: Routes = [
@@ -123,9 +124,12 @@ const routes: Routes = [
     component: AccountOpenControlMaintenanceComponent,
   },
   {
+    path: 'parameter-control-maintenance',
+    component: ParameterControlMaintenanceComponent,
+  },
+  {
     path: 'records-control-maintenance',
     component: RecordsControlMaintenanceComponent,
-
   },
   {
     path: 'fields-setup-maintenance',

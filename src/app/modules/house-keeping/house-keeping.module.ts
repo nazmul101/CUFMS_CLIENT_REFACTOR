@@ -40,6 +40,7 @@ import { FieldsSetupMaintenanceComponent } from './fields-setup-maintenance/fiel
 import { RecordsControlMaintenanceComponent } from './records-control-maintenance/records-control-maintenance.component';
 import { AccountOpenControlMaintenanceComponent } from './account-open-control-maintenance/account-open-control-maintenance.component';
 import { TransactionCodeMaintenanceComponent } from './transaction-code-maintenance/transaction-code-maintenance.component';
+import { ParameterControlMaintenanceComponent } from './parameter-control-maintenance/parameter-control-maintenance.component';
 
 @NgModule({
   declarations: [
@@ -76,6 +77,7 @@ import { TransactionCodeMaintenanceComponent } from './transaction-code-maintena
     RecordsControlMaintenanceComponent,
     FieldsSetupMaintenanceComponent,
     AccountOpenControlMaintenanceComponent,
+    ParameterControlMaintenanceComponent,
     TransactionCodeMaintenanceComponent,
   ],
   imports: [

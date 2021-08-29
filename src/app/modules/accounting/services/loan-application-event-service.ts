@@ -1,7 +1,7 @@
 import { FormGroup } from "@angular/forms";
 import { SelectListFilter } from "src/app/filters/select-list-filter";
 import { IdDescription } from "src/app/interfaces/id-description";
-import { LoanApplicationInputHelp, LoanMemberViewModel } from "../models/loan-application.model";
+import { LoanAccountTypeViewModel, LoanApplicationInputHelp, LoanMemberViewModel } from "../models/loan-application.model";
 
 
 export class LoanApplicationEventService{
@@ -50,6 +50,13 @@ export class LoanApplicationEventService{
         this.loanApplicationForm.controls['TotalDepAmount'].setValue(item.TotalDeposit);
         this.loanApplicationForm.controls['CorrAccountNo'].setValue(item.CorrAccountNo);
         this.loanApplicationForm.controls['CorrAccountTitle'].setValue(item.CorrAccountTitle);
+    }
+
+    public setAccountTypeDetails(item:LoanAccountTypeViewModel):void{
+        this.loanApplicationForm.controls['LoanInterestRate'].setValue(item.InterestRate);
+        this.loanApplicationForm.controls['LoanExpDate'].setValue(item.LoanExpDate);
+        this.loanApplicationForm.controls['AccPeriod'].setValue(item.Period);
+       
     }
 
 }
