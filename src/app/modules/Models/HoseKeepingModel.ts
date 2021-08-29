@@ -114,3 +114,15 @@ export interface FieldsSetupDetailsCode {
   Code: Number;
   Description: String;
 }
+
+export interface AccountTypeClassModel{
+  Id: Number;
+  Description: String;
+}
+
+export interface TransactionPayTypeMaintenanceModel{
+  AccTypeClass: Number;
+  PayTypeCode: Number;
+  PayTypeDescription: String;
+  PayMode: Number;
+}

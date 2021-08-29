@@ -53,6 +53,18 @@ export class HouseKeepingService {
     );
   }
 
+  public getAccountTypeList(data){
+    return this.httpClient.get(createUrl(`HouseKeeping/${data}/GetAccountTypeList`));
+  }
+  
+  public getTransactionPayTypeList(data){
+    return this.httpClient.get(createUrl(`HouseKeeping/PayTypeMaintenance/GetAll?id=${data}`));
+  }
+
+  public getAllAccount(){
+    return this.httpClient.get(createUrl(`HouseKeeping/PayTypeMaintenance/GetAllAcc`));
+  }
+
   public getMenuList(moduleId) {
     return this.httpClient.get<UserMenu[]>(
       createUrl(`SystemControl/Menu/GetUserMenuList?module=${moduleId}`)
@@ -151,6 +163,7 @@ export class HouseKeepingService {
     return this.httpClient.get(createUrl(`HouseKeeping/SystemControl/AccTypeControl/GetAll`));
   }
 
+  
 
 
 }
