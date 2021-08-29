@@ -14,6 +14,7 @@ import { VerifyMemberApplicationService } from '../../services/verify-member-app
 export class VerifyMemberApplicationComponent implements OnInit {
   module: string = "1";
   memberVerifyForm: FormGroup;
+  memberAlldataForm: FormGroup;
   dataList: MemberVerifyCode[] = [];
   RdataList: MemberRejectedCode[] = [];
   applicationList= [];
@@ -101,7 +102,21 @@ getMemberApplicationData = () => {
 }
 
 VerifyInfo(){
-  console.log(this.dataList);
+  //console.log(this.dataList);
+  this.memberAlldataForm = new FormGroup({
+    applicationNoVerify: new FormControl(""),
+    MVerifyCode: new FormControl(""),
+    MVerifyDescription: new FormControl("")
+  });
+  let dataCheck = this.memberAlldataForm.value;
+  let verifyData = this.memberVerifyForm.value;
+  if(verifyData.selectedVerifyCode=='1'){
+    dataCheck.applicationNoVerify = this.applicationNoVerify;
+    dataCheck.MVerifyCode = verifyData.selectedVerifyCode;
+    dataCheck.MVerifyDescription = 'verifyed';
+
+  }
+  console.log(dataCheck);
 }
 RejectInfo(){
   console.log(this.RdataList);
