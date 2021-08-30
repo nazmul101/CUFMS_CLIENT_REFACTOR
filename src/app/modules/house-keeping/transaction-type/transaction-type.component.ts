@@ -15,11 +15,12 @@ import { TransactionType } from '../../Models/HoseKeepingModel';
 export class TransactionTypeComponent implements OnInit {
 
   dataList:TransactionType[] = [];
-  submitButtonText: string = "Submit";
   submitButtonState: boolean = false;
   displayTabularData: boolean =false;
   selectedCode: any = null;
   TransactionTypeForm: FormGroup;
+  submitOk: boolean = true;
+  updateOk: boolean = false;
 
 
   module:string = "3"
@@ -32,7 +33,6 @@ export class TransactionTypeComponent implements OnInit {
   }
 
   private initializeForm(){
-    this.submitButtonText="Submit";
     this.TransactionTypeForm = new FormGroup({
       TrnTypeCode: new FormControl("", [Validators.required]),
       selectedOptionCode: new FormControl("0"),
@@ -64,15 +64,16 @@ public getTableReportData(){
           TrnTypeDescription: selectedCode.TrnTypeDescription
         })
         this.selectedCode = selectedCode.TrnTypeCode;
-        this.submitButtonText="Update";
+        this.submitOk = false;
+        this.updateOk = true;
       }
       else{
         this.TransactionTypeForm.patchValue({
           selectedOptionCode: 0,
-          TrnTypeCode:'',
           TrnTypeDescription: ''
         });
-        this.submitButtonText="Submit";
+        this.submitOk = true;
+        this.updateOk = false;
       }
       console.log(selectedCode);
     }
@@ -90,18 +91,39 @@ public getTableReportData(){
         TrnTypeCode:selectedCode.TrnTypeCode==0?"": selectedCode.TrnTypeCode
       });
       this.selectedCode = selectedCode.TrnTypeCode;
-      this.submitButtonText=selectedCode.TrnTypeCode==0?"Submit":"Update";
+      if(selectedCode.TrnTypeCode==0){
+        this.submitOk = true;
+        this.updateOk = false;
+      }
+      else{
+        this.submitOk = false;
+        this.updateOk = true;
+      }
       console.log(selectedCode);
     }
   }
 
   //Insert Update Transaction type data 
-  saveOrUpdate = () => {
+  insertData = () => {
     this.spinner.show();
     var formValue=this.TransactionTypeForm.value;
     if(formValue.TrnTypeCode=="")
       formValue.TrnTypeCode=0;
     this.houseKeepingService.insert('TransactionType', formValue).pipe(first()).subscribe((x:TransactionType[]) => {
+      this.getDataList();
+      this.initializeForm();
+      this.spinner.hide();
+    }, err => {
+      this.spinner.hide();
+    })
+  }
+
+  updateData = () => {
+    this.spinner.show();
+    var formValue=this.TransactionTypeForm.value;
+    if(formValue.TrnTypeCode=="")
+      formValue.TrnTypeCode=0;
+    this.houseKeepingService.update('TransactionType', formValue).pipe(first()).subscribe((x:TransactionType[]) => {
       this.getDataList();
       this.initializeForm();
       this.spinner.hide();

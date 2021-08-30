@@ -14,12 +14,14 @@ import { GuarantorSurityReportComponent } from './pages/reports/guarantor-surity
 import { GenerateNewMemberNumberListComponent } from './pages/reports/generate-new-member-number-list/generate-new-member-number-list.component';
 import { LoanInformationReportComponent } from './pages/reports/loan-information-report/loan-information-report.component';
 import { ChequeBookRegisterComponent } from './pages/reports/cheque-book-register/cheque-book-register.component';
+import { VerifyMemberApplicationComponent } from './pages/verify-member-application/verify-member-application.component';
 
 const routes: Routes = [
   { path: '', component: AccountingComponent },
   { path: 'chart-of-account-report', component: ChartOfAccountReportComponent },
   { path: 'new-member-application', component: NewMemberApplicationComponent },
   { path: 'edit-member-application', component: EditMemberApplicationComponent },
+  { path: 'verify-member-application', component: VerifyMemberApplicationComponent },
   { path: 'account-opening-maintenance', component: AccountOpeningMaintenanceComponent },
   { path: 'new-loan-application', component: NewLoanApplicationComponent },
   { path: 'loan-receivable-amount-report', component: LoanReceivableAmountReportComponent },

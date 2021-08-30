@@ -22,6 +22,7 @@ import { LoanApplicationInfoComponent } from './pages/new-loan-application/loan-
 import { LoanShareGuarantorComponent } from './pages/new-loan-application/loan-share-guarantor/loan-share-guarantor.component';
 import { LoanDepositGuarantorComponent } from './pages/new-loan-application/loan-deposit-guarantor/loan-deposit-guarantor.component';
 import { LoanPropertyGuarantorComponent } from './pages/new-loan-application/loan-property-guarantor/loan-property-guarantor.component';
+import { VerifyMemberApplicationComponent } from './pages/verify-member-application/verify-member-application.component';
 
 
 @NgModule({
@@ -42,7 +43,8 @@ import { LoanPropertyGuarantorComponent } from './pages/new-loan-application/loa
     LoanApplicationInfoComponent,
     LoanShareGuarantorComponent,
     LoanDepositGuarantorComponent,
-    LoanPropertyGuarantorComponent
+    LoanPropertyGuarantorComponent,
+    VerifyMemberApplicationComponent
   ],
   imports: [
     CommonModule,

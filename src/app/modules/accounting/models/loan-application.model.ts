@@ -15,12 +15,20 @@ export class LoanApplicationModel{
     MemApplicationNo?:number;
     ApplicationDate:string;
     LoanAccountType?:number;
+    LoanAccountTypeCode?:number;
+    LoanAccCorrType?:number; //for hidden field on Acc Type change event
+    CorrAccountNo:string;
+    CorrAccountTitle:string;
+    IsAutoTrfCorrAccount:boolean=false;
     LoanMemberNo?:number;
+    LoanMemberName:string;
     LoanApplicationAmount?:number;
     LoanInterestRate?:number;
+    LoanCategoryCode?:number;
     LoanCategory?:number;
     LoanExpDate?:Date;
     LoanPurpose?:number;
+    LoanInterestCalMethodCode?:number;
     LoanInterestCalMethod?:number;
     LoanSuretyMemNo?:number;
     AccPeriod?:number;
@@ -33,6 +41,60 @@ export class LoanApplicationModel{
     LoanLastInstallmentAmount?:number;
     LoanFirstInstallmentdate?:Date;
     LoanGracePeriod?:number;
+    
+}
+
+export interface LoanMemberViewModel{
+    Success:boolean;
+    Message:string;
+    MemType?:number;
+    MemberNo:string;
+    MemberName:string;
+    MemberAge?:number;
+    MinAgeLoanOpen:string;
+    MaxAgeLoanOpen:string;
+    AccFlag:string;
+    AccessT1:string;
+    AccessT2:string;
+    AccessT3:string;
+    ShowCorrAccNo:boolean;
+    CorrAccountNo:string;
+    CorrAccountTitle:string;
+    StepNoLoan?:number;
+    IsLoanDefaulter:boolean;
+    PrevLoanRecord:string;
+    TotalDeposit?:number;
+}
 
 
+
+export class LoanAccountTypeViewModel{
+    Success:boolean;
+    Message:string;
+    ShowPeriod?:boolean;
+    ShowInstallment?:boolean;
+    ShowCorrAccNo?:boolean;
+    ShowLoanGraceMonth?:boolean;
+
+    AccTypeCode:number;
+    AccTypeClass:number;
+    AccDepositMode?:number;
+    AccDepositModeDesc:string;
+    AccTypeGuaranty?:number;
+    AccTypeMode?:number;
+    AccCorrType?:number;
+    InterestRate?:number;
+    LoanCalculationMethod?:number;
+    ShareGuaranteeMonth?:number;
+    ShareGuaranteeNo?:number;
+    MinAgeLoanOpen?:number;
+    MaxAgeLoanOpen?:number;
+    MinAgeLoanGuarantee?:number;
+    MaxAgeLoanGuarantee?:number;
+    GraceFlag?:number;
+    GraceMonth?:number;
+    Period?:number;
+    PrmLoanGuarantyAmtPerc?:number;
+    LoanAppDate:string;
+    LoanExpDate:string;
 }

@@ -1,5 +1,7 @@
 import { Component, OnInit,AfterViewChecked, ChangeDetectorRef } from '@angular/core';
-import { FormBuilder, FormControl, FormGroup } from '@angular/forms';
+import { FormBuilder, FormControl, FormGroup, Validators } from '@angular/forms';
+import { ToastrService } from 'ngx-toastr';
+import { NgxSpinnerService } from 'ngx-spinner';
 
 @Component({
   selector: 'app-new-loan-application',
@@ -11,6 +13,8 @@ export class NewLoanApplicationComponent implements OnInit, AfterViewChecked {
   loanApplicationForm:FormGroup;
 
   constructor(private fb: FormBuilder,
+    private toaster: ToastrService,
+    private spinner: NgxSpinnerService,
     private readonly changeDetectorRef: ChangeDetectorRef) {
   }
 
@@ -27,18 +31,23 @@ export class NewLoanApplicationComponent implements OnInit, AfterViewChecked {
       loanInfo: this.fb.group({
                 ApplicationDate: new FormControl(''),
                 MemType: new FormControl('0'),
-                LoanAccountTypeCode:new FormControl(''),
+                LoanAccountTypeCode:new FormControl('', [Validators.required]),
                 LoanAccountType: new FormControl('0'),
-                LoanMemberNo: new FormControl(''),
-                LoanApplicationAmount: new FormControl(''),
+                LoanAccCorrType: new FormControl(null), //as a hidden for correct account type get
+                CorrAccountNo:new FormControl(''),
+                CorrAccountTitle:new FormControl(''),
+                IsAutoTrfCorrAccount:new FormControl(false),
+                LoanMemberNo: new FormControl('',[Validators.required]),
+                LoanMemberName:new FormControl('', [Validators.required]),
+                LoanApplicationAmount: new FormControl('', [Validators.required]),
                 LoanInterestRate: new FormControl(''),
-                LoanCategoryCode: new FormControl(''),
-                LoanCategory: new FormControl('0'),
+                LoanCategoryCode: new FormControl('1'),
+                LoanCategory: new FormControl('1'),
                 LoanExpDate: new FormControl(''),
                 LoanPurposeCode:new FormControl(''),
                 LoanPurpose: new FormControl('0'),
-                LoanInterestCalMethodCode:new FormControl(''),
-                LoanInterestCalMethod: new FormControl('0'),
+                LoanInterestCalMethodCode:new FormControl('1'),
+                LoanInterestCalMethod: new FormControl('1'),
                 LoanSuretyMemNo: new FormControl(''),
                 AccPeriod: new FormControl(''),
                 StepsOfLoan: new FormControl(''),
@@ -68,6 +77,10 @@ export class NewLoanApplicationComponent implements OnInit, AfterViewChecked {
 
 
   public onCreate():void{
+    if (this.loanApplicationForm.invalid){
+      this.toaster.warning('Please fill all the required field!');
+      return;
+    }
     var fv=this.loanApplicationForm.value;
     console.log(fv);
   }

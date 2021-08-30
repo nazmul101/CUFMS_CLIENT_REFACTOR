@@ -11,6 +11,8 @@ import { HouseKeepingService } from '../house-keeping.service';
 })
 export class AccountOpenControlMaintenanceComponent implements OnInit {
   module: string = "3"
+  submitButtonText: string = "Submit";
+  submitButtonState: boolean = false;
   AccountOpenControlForm: FormGroup;
   dataList = [];
   infoList = [];
@@ -43,14 +45,6 @@ export class AccountOpenControlMaintenanceComponent implements OnInit {
     })
   }
 
-
-  selectChangeHandler(event: any) {
-    console.log(event.target.value)
-
-    console.log("hello")
-  }
-
-
   //Get all information Account type Control
 
   GetallAcctypeCtrl = () => {
@@ -63,5 +57,40 @@ export class AccountOpenControlMaintenanceComponent implements OnInit {
       this.spinner.hide();
     })
   }
-}
+  changeSelectValue = (e) => {
+    if (this.AccountOpenControlForm.value) {
+      let selectedCode = this.dataList.find((x) => x.AccountTypeClass == this.AccountOpenControlForm.get('AccountTypeClass').value);
+      if (selectedCode) {
+        this.AccountOpenControlForm.patchValue({
+          selectedOptionCode: selectedCode.AccountTypeClass,
+        })
+        this.selectedCode = selectedCode.AccountTypeClass;
+        this.submitButtonText = "Update";
+      }
+      else {
+        this.AccountOpenControlForm.patchValue({
+          selectedOptionCode: 0,
+          AccountTypeClass: '',
+        });
+        this.submitButtonText = "Submit";
+      }
+      console.log(selectedCode);
+    }
+  }
 
+
+  selectChangeHandler(event: any) {
+    let ChangeSelectedOption = (this.AccountOpenControlForm.value);
+    console.log(ChangeSelectedOption)
+    if (ChangeSelectedOption) {
+      let selectedCode = this.dataList.find(
+        (x) => x.AccountTypeClass == ChangeSelectedOption
+      );
+      this.AccountOpenControlForm.patchValue({
+        selectedOptionCode: selectedCode.AccountTypeClass,
+        AccountTypeClass: selectedCode.AccountTypeClass == 0 ? '' : selectedCode.AccountTypeClass,
+      });
+      this.selectedCode = selectedCode.AccountTypeClass;
+    }
+  }
+}
