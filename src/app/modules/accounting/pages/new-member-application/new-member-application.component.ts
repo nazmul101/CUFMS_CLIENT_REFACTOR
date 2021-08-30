@@ -8,6 +8,7 @@ import { ToastrService } from 'ngx-toastr';
 import { IVillageDetails, MemberApplicationInputHelp, MemberApplicationModel } from 'src/app/modules/accounting/models/member-application.model';
 import { CreateMemberDdlService } from '../../services/create-member-control-events';
 
+
 @Component({
   selector: 'app-new-member-application',
   templateUrl: './new-member-application.component.html',

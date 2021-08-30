@@ -110,15 +110,18 @@ VerifyInfo(){
   });
   let dataCheck = this.memberAlldataForm.value;
   let verifyData = this.memberVerifyForm.value;
+  let selectedCode = this.dataList.find((x) => x.MVerifyCode == verifyData.selectedVerifyCode);
   if(verifyData.selectedVerifyCode=='1'){
     dataCheck.applicationNoVerify = this.applicationNoVerify;
     dataCheck.MVerifyCode = verifyData.selectedVerifyCode;
-    dataCheck.MVerifyDescription = 'verifyed';
-
+    dataCheck.MVerifyDescription = selectedCode.MVerifyDescription;
   }
   console.log(dataCheck);
 }
+
+
 RejectInfo(){
   console.log(this.RdataList);
 }
+ 
 }
