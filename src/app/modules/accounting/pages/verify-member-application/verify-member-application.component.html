@@ -1,4 +1,5 @@
 <app-main-wrapper [module]="module" [formGroup]='memberVerifyForm'>
+    <h4 class="border p-3 text-center">Verify Member Application</h4>
     <form class="mx-auto mt-1 mt-5 border col-md-12 main-container">
         <h5 class="text-center p-1">Verify - Spooler</h5>
         <div class="mx-auto  mt-5 mb-3 col-md-12 infoTable">
@@ -42,7 +43,7 @@
             </div>
         </div>
         <div class="col-md-6 mb-3 mx-auto  buttons">
-            <button class="btn" (click)="VerifyInfo()" type="button">Verify</button>
+            <button class="btn" (click)="verifyInfo()" type="button">Verify</button>
             <button (click)="closeVerifyOption()" class="ml-5 btn">Cancel</button>
         </div>
     </div>
@@ -60,7 +61,7 @@
             </div>
         </div>
         <div class="col-md-6 mb-3 mx-auto  buttons">
-            <button class="btn" (click)="RejectInfo()">Reject</button>
+            <button class="btn" (click)="rejectInfo()">Reject</button>
             <button (click)="closeRejectOption()" class="ml-5 btn">Cancel</button>
         </div>
     </div>

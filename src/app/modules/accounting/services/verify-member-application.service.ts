@@ -12,4 +12,12 @@ export class VerifyMemberApplicationService {
   public getMemberApplicationInfo() {
     return this.httpClient.get(createUrl(`Accounting/MemberApplicationVerify/GetMemberApplicationDetails`));
   }
+
+  public verifyMember(body) {
+    return this.httpClient.post(createUrl(`Accounting/MemberApplicationVerify/MemberApplicationVerify`), body);
+  }
+
+  public rejectMember(body) {
+    return this.httpClient.post(createUrl(`Accounting/MemberApplicationVerify/MemberApplicationReject`), body);
+  }
 }
