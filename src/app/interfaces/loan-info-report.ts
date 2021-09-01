@@ -14,4 +14,6 @@ import { IdDescription } from './id-description';
 export class MemberDetailsCode {
   MemberNo: Number;
   MemberName: String;
+  BranchNo: Number;
+  MemType: Number;
 }

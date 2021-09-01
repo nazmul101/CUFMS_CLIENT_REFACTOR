@@ -13,6 +13,7 @@ import { ReportEnum } from 'src/app/enums/report-enum';
 import { FormGroup, FormControl } from '@angular/forms';
 import { LoanInfoReportService } from 'src/app/services/loan-info-report.service';
 import { MemberDetailsCode } from 'src/app/interfaces/loan-info-report';
+import { ToastrService } from 'ngx-toastr';
 
 @Component({
   selector: 'app-loan-information-report',
@@ -32,7 +33,8 @@ export class LoanInformationReportComponent implements OnInit, OnDestroy {
     private spinner: NgxSpinnerService,
     private sanitizer: DomSanitizer,
     private loanInfoReportService: LoanInfoReportService,
-    private aService: ReportCommonService
+    private aService: ReportCommonService,
+    private toastr: ToastrService
   ) {
     this.reportModel.ReportName = 'LoanInformation';
     this.reportModel.Values = [];
@@ -73,23 +75,13 @@ export class LoanInformationReportComponent implements OnInit, OnDestroy {
     this.reportModel.Values.push(
       new ReportKeyValue('MemberNumber', fValue.MemNo)
     );
+    this.reportModel.Values.push(
+      new ReportKeyValue('BranchNo', this.MemberDetailsList.BranchNo.toString())
+    );
+    this.reportModel.Values.push(
+      new ReportKeyValue('MemType', this.MemberDetailsList.MemType.toString())
+    );
   }
-
-  // private getReportToken = () => {
-  //   this.spinner.show();
-  //   this.aService
-  //     .getReportToken(this.reportModel)
-  //     .pipe(takeUntil(this.destroy$))
-  //     .subscribe(
-  //       (x) => {
-  //         this.setIframe(x);
-  //         this.spinner.hide();
-  //       },
-  //       (err) => {
-  //         this.spinner.hide();
-  //       }
-  //     );
-  // };
 
   public getReportToken = () => {
     this.setParameter();
@@ -124,9 +116,13 @@ export class LoanInformationReportComponent implements OnInit, OnDestroy {
           (x: any) => {
             this.spinner.hide();
             this.MemberDetailsList = x;
+            // invalid memberno
+            if (this.MemberDetailsList.MemberNo == 0) {
+              this.toastr.error('Invalid Member No!', 'Error');
+            }
             if (this.MemberDetailsList.MemberName) {
               this.loanInfoReportForm.patchValue({
-                //MemNo: this.MemberDetailsList.MemberNumber,
+                //MemNo: this.MemberDetailsList.MemberNo,
                 MemName: this.MemberDetailsList.MemberName,
               });
             }
