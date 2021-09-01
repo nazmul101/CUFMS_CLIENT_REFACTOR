@@ -1,7 +1,7 @@
 import { FormGroup } from "@angular/forms";
 import { SelectListFilter } from "src/app/filters/select-list-filter";
 import { IdDescription } from "src/app/interfaces/id-description";
-import { LoanAccountTypeViewModel, LoanApplicationInputHelp, LoanMemberViewModel } from "../models/loan-application.model";
+import { LoanAccountTypeViewModel, LoanAmountViewModel, LoanApplicationInputHelp, LoanMemberViewModel } from "../models/loan-application.model";
 
 
 export class LoanApplicationEventService{
@@ -56,7 +56,25 @@ export class LoanApplicationEventService{
         this.loanApplicationForm.controls['LoanInterestRate'].setValue(item.InterestRate);
         this.loanApplicationForm.controls['LoanExpDate'].setValue(item.LoanExpDate);
         this.loanApplicationForm.controls['AccPeriod'].setValue(item.Period);
+        this.loanApplicationForm.controls['LoanApplicationAmount'].setValue(null);
+        this.loanApplicationForm.controls['LoanMemberNo'].setValue(null);
+        this.loanApplicationForm.controls['LoanMemberName'].setValue(null);
        
+    }
+
+    public setLoanDetails(item:LoanAmountViewModel):void{
+        this.loanApplicationForm.controls['LoanApplicationAmount'].setValue(item.LoanApplicationAmount);
+        this.loanApplicationForm.controls['LoanNoInstallment'].setValue(item.LoanNoInstallment);
+        this.loanApplicationForm.controls['LoanInstallmentAmount'].setValue(item.LoanInstallmentAmount);
+        this.loanApplicationForm.controls['LoanLastInstallmentAmount'].setValue(item.LoanLastInstallmentAmount);
+        this.loanApplicationForm.controls['LoanFirstInstallmentdate'].setValue(item.LoanFirstInstallmentdate);
+    }
+
+    public setDetailsByInstallmentNo(item:LoanAmountViewModel):void{
+        this.loanApplicationForm.controls['LoanInstallmentAmount'].setValue(item.LoanInstallmentAmount);
+        this.loanApplicationForm.controls['LoanLastInstallmentAmount'].setValue(item.LoanLastInstallmentAmount);
+        this.loanApplicationForm.controls['LoanFirstInstallmentdate'].setValue(item.LoanFirstInstallmentdate);
+        this.loanApplicationForm.controls['LoanExpDate'].setValue(item.LoanExpDate);
     }
 
 }

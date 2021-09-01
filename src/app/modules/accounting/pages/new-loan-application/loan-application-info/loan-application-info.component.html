@@ -40,9 +40,9 @@
     </div>
 
     <div class="form-group row">
-      <label class="col-md-3 col-form-label">Application Amount:</label>
+      <label class="col-md-3 col-form-label">Application Amount:<span class="text-danger">*</span></label>
       <div class="col-md-4">
-        <input type="text" class="form-control" formControlName="LoanApplicationAmount" required>
+        <input type="text" class="form-control" (change)="onLoanAmountEvent()" formControlName="LoanApplicationAmount" required>
       </div>
       <label class="col-md-3 col-form-label" *ngIf="hideShowModel.ShowLoanGraceMonth">Loan Grace Month:</label>
       <div class="col-md-2">
@@ -57,7 +57,7 @@
       </div>
       <label class="col-md-3 col-form-label"  *ngIf="hideShowModel.ShowInstallment">No Of Installment:</label>
       <div class="col-md-2"  *ngIf="hideShowModel.ShowInstallment">
-        <input type="text" class="form-control" formControlName="LoanNoInstallment">
+        <input type="text" class="form-control" formControlName="LoanNoInstallment"  (change)="onLoanNoEvent()">
       </div>
     </div>
 
@@ -75,7 +75,7 @@
       </div>
       <label class="col-md-3 col-form-label"  *ngIf="hideShowModel.ShowInstallment">Installment Amount:</label>
       <div class="col-md-2"  *ngIf="hideShowModel.ShowInstallment">
-        <input type="text" class="form-control" formControlName="LoanInstallmentAmount">
+        <input type="text" class="form-control" formControlName="LoanInstallmentAmount"  (change)="onLoanAmountEvent()">
       </div>
 
     </div>
@@ -87,7 +87,7 @@
       </div>
       <label class="col-md-3 col-form-label"  *ngIf="hideShowModel.ShowInstallment">Last Installment Amount:</label>
       <div class="col-md-2"  *ngIf="hideShowModel.ShowInstallment">
-        <input type="text" class="form-control" formControlName="LoanLastInstallmentAmount">
+        <input type="text" class="form-control" disabled formControlName="LoanLastInstallmentAmount">
       </div>
     </div>
 
@@ -134,11 +134,11 @@
     <div class="form-group row"  *ngIf="hideShowModel.ShowInstallment">
       <label class="col-md-3 col-form-label">1st Installment Date:</label>
       <div class="col-md-3">
-        <input type="date" class="form-control" formControlName="LoanFirstInstallmentdate">
+        <input type="text" class="form-control" formControlName="LoanFirstInstallmentdate">
       </div>
     </div>
 
-    <div class="form-group row">
+    <div class="form-group row" *ngIf="hideShowModel.ShowPeriod">
       <label class="col-md-3 col-form-label">OD Period:</label>
       <div class="col-md-3">
         <input type="text" class="form-control" formControlName="AccPeriod">
@@ -178,6 +178,9 @@
       <label class="col-md-3 col-form-label">Total Deposits :</label>
       <div class="col-md-3">
         <input type="text" class="form-control" disabled formControlName="TotalDepAmount">
+      </div>
+      <div class="col-md-1">
+        <button type="button" value="Details" class="btn btn-primary">Details</button>
       </div>
     </div>
 
