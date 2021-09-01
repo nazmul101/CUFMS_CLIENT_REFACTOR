@@ -37,7 +37,7 @@ export class MemberApprovedNoteComponent implements OnInit {
     });
   }
 
-  // Professional Code Data
+  //Member Approved note Data
   getDataList = () => {
     this.spinner.show();
     this.houseKeepingService.getDataList('MemberApproveCode').pipe(first()).subscribe((x: MemberApprovedCode[]) => {

@@ -24,6 +24,7 @@ import { LoanDepositGuarantorComponent } from './pages/new-loan-application/loan
 import { LoanPropertyGuarantorComponent } from './pages/new-loan-application/loan-property-guarantor/loan-property-guarantor.component';
 import { VerifyMemberApplicationComponent } from './pages/verify-member-application/verify-member-application.component';
 import { BsDatepickerModule } from 'ngx-bootstrap/datepicker';
+import { ApproveMemberApplicationComponent } from './pages/approve-member-application/approve-member-application.component';
 
 
 @NgModule({
@@ -45,7 +46,8 @@ import { BsDatepickerModule } from 'ngx-bootstrap/datepicker';
     LoanShareGuarantorComponent,
     LoanDepositGuarantorComponent,
     LoanPropertyGuarantorComponent,
-    VerifyMemberApplicationComponent
+    VerifyMemberApplicationComponent,
+    ApproveMemberApplicationComponent
   ],
   imports: [
     CommonModule,

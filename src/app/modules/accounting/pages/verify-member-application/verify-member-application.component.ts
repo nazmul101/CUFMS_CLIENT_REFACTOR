@@ -17,18 +17,18 @@ export class VerifyMemberApplicationComponent implements OnInit {
   memberAlldataForm: FormGroup;
   dataList: MemberVerifyCode[] = [];
   RdataList: MemberRejectedCode[] = [];
-  applicationList= [];
+  applicationList = [];
   displayVerifyData: boolean = false;
   displayRejectData: boolean = false;
-  applicationNoVerify: any;
-  applicationNoReject: any;
-  constructor(private houseKeepingService: HouseKeepingService, private verifyMemberApplicationService:VerifyMemberApplicationService, private spinner: NgxSpinnerService) { }
+  ApplicationNoVerify: any;
+  ApplicationNoReject: any;
+  constructor(private houseKeepingService: HouseKeepingService, private verifyMemberApplicationService: VerifyMemberApplicationService, private spinner: NgxSpinnerService) { }
 
   ngOnInit(): void {
     this.getVerifyDataList();
     this.getRejectDataList();
     this.getMemberApplicationData();
-   this.initializeForm();
+    this.initializeForm();
   }
   private initializeForm() {
     this.memberVerifyForm = new FormGroup({
@@ -37,30 +37,74 @@ export class VerifyMemberApplicationComponent implements OnInit {
     });
   }
 
+  // Get Member Application information 
+
+  getMemberApplicationData = () => {
+    this.spinner.show();
+    this.verifyMemberApplicationService.getMemberApplicationInfo().pipe(first()).subscribe((x: any[]) => {
+      this.spinner.hide();
+      this.applicationList = x;
+      console.log(this.applicationList);
+    }, err => {
+      this.spinner.hide();
+    })
+  }
+
   // Get Member verify note  Data
   getVerifyDataList = () => {
     this.spinner.show();
     this.houseKeepingService.getDataList('MemberVerifyCode').pipe(first()).subscribe((x: MemberVerifyCode[]) => {
       this.spinner.hide();
-      this.dataList = x; 
+      this.dataList = x;
     }, err => {
       this.spinner.hide();
     })
   }
 
   // Show Verify Application Screen 
-  displayVerifyOption(event:any) {
-    this.applicationNoVerify = event.target.value;
-    console.log(this.applicationNoVerify)
+  displayVerifyOption(event: any) {
+    this.ApplicationNoVerify = event.target.value;
+    console.log(this.ApplicationNoVerify)
     this.initializeForm();
     this.displayVerifyData = true;
     this.displayRejectData = false;
   }
 
   // Close Verify Application Screen 
-  closeVerifyOption(){
+  closeVerifyOption() {
     this.displayVerifyData = false;
   }
+  // Member Verify data pass 
+  verifyInfo() {
+    this.memberAlldataForm = new FormGroup({
+      ApplicationNoVerify: new FormControl(""),
+      MVerifyCode: new FormControl(""),
+      MVerifyDescription: new FormControl("")
+    });
+    let dataCheck = this.memberAlldataForm.value;
+    let verifyData = this.memberVerifyForm.value;
+    let selectedCode = this.dataList.find((x) => x.MVerifyCode == verifyData.selectedVerifyCode);
+    if (verifyData.selectedVerifyCode != '0') {
+      dataCheck.ApplicationNoVerify = this.ApplicationNoVerify;
+      dataCheck.MVerifyCode = verifyData.selectedVerifyCode;
+      dataCheck.MVerifyDescription = selectedCode.MVerifyDescription;
+      this.verifyMemberApplication(dataCheck);
+    }
+    console.log(dataCheck);
+  }
+
+  // Member Verify API Calling 
+  verifyMemberApplication(data) {
+    this.spinner.show();
+    this.verifyMemberApplicationService.verifyMember(data).pipe(first()).subscribe((x: any[]) => {
+      this.getMemberApplicationData();
+      this.initializeForm();
+      this.spinner.hide();
+    }, err => {
+      this.spinner.hide();
+    })
+  }
+
 
   // Get Member rejeted note Data
   getRejectDataList = () => {
@@ -74,54 +118,49 @@ export class VerifyMemberApplicationComponent implements OnInit {
     })
   }
 
-// Show Reject Application Screen 
-  displayRejectOption(event:any) {
-    this.applicationNoReject = event.target.value;
-    console.log(this.applicationNoReject)
+  // Show Reject Application Screen 
+  displayRejectOption(event: any) {
+    this.ApplicationNoReject = event.target.value;
+    console.log(this.ApplicationNoReject)
     this.initializeForm();
     this.displayRejectData = true;
     this.displayVerifyData = false;
   }
-// Close Reject Application Screen 
-  closeRejectOption(){
+  // Close Reject Application Screen 
+  closeRejectOption() {
     this.displayRejectData = false;
   }
 
-
-// Get Member Application information 
-
-getMemberApplicationData = () => {
-  this.spinner.show();
-  this.verifyMemberApplicationService.getMemberApplicationInfo().pipe(first()).subscribe((x: any[]) => {
-    this.spinner.hide();
-    this.applicationList = x;
-    console.log(this.applicationList);
-  }, err => {
-    this.spinner.hide();
-  })
-}
-
-VerifyInfo(){
-  //console.log(this.dataList);
-  this.memberAlldataForm = new FormGroup({
-    applicationNoVerify: new FormControl(""),
-    MVerifyCode: new FormControl(""),
-    MVerifyDescription: new FormControl("")
-  });
-  let dataCheck = this.memberAlldataForm.value;
-  let verifyData = this.memberVerifyForm.value;
-  let selectedCode = this.dataList.find((x) => x.MVerifyCode == verifyData.selectedVerifyCode);
-  if(verifyData.selectedVerifyCode=='1'){
-    dataCheck.applicationNoVerify = this.applicationNoVerify;
-    dataCheck.MVerifyCode = verifyData.selectedVerifyCode;
-    dataCheck.MVerifyDescription = selectedCode.MVerifyDescription;
+  // Member Reject data pass 
+  rejectInfo() {
+    this.memberAlldataForm = new FormGroup({
+      ApplicationNoReject: new FormControl(""),
+      MRejectCode: new FormControl(""),
+      MRejectDescription: new FormControl("")
+    });
+    let dataCheck = this.memberAlldataForm.value;
+    let rejectData = this.memberVerifyForm.value;
+    let selectedCode = this.RdataList.find((x) => x.MRejectCode == rejectData.selectedRejectCode);
+    if (rejectData.selectedRejectCode != '0') {
+      dataCheck.ApplicationNoReject = this.ApplicationNoReject;
+      dataCheck.MRejectCode = rejectData.selectedRejectCode;
+      dataCheck.MRejectDescription = selectedCode.MRejectDescription;
+      this.rejectMemberApplication(dataCheck);
+    }
+    console.log(dataCheck);
   }
-  console.log(dataCheck);
-}
 
+  // Member Reject API Calling 
 
-RejectInfo(){
-  console.log(this.RdataList);
-}
- 
+  rejectMemberApplication(data) {
+    this.spinner.show();
+    this.verifyMemberApplicationService.rejectMember(data).pipe(first()).subscribe((x: any[]) => {
+      this.getMemberApplicationData();
+      this.initializeForm();
+      this.spinner.hide();
+    }, err => {
+      this.spinner.hide();
+    })
+  }
+
 }

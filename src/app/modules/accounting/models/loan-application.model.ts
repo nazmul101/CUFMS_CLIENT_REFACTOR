@@ -10,7 +10,13 @@ export class LoanApplicationInputHelp{
     LoanCalculationMethodList:IdDescription[];
 }
 
-export class LoanApplicationModel{
+export interface MemberNameModel{
+    Success:boolean;
+    MemberNo:number;
+    FullName:string;
+}
+
+export class LoanApplicationCreateModel{
     ID:number=0;
     MemApplicationNo?:number;
     ApplicationDate:string;
@@ -41,10 +47,15 @@ export class LoanApplicationModel{
     LoanLastInstallmentAmount?:number;
     LoanFirstInstallmentdate?:Date;
     LoanGracePeriod?:number;
-    
+
+    //below properties for internal calculation purpose
+    AccountClassId?:number;
+    MemType?:number;
+    GraceFlag?:number;
+    DepositMode?:number;
 }
 
-export interface LoanMemberViewModel{
+export class LoanMemberViewModel{
     Success:boolean;
     Message:string;
     MemType?:number;
@@ -97,4 +108,17 @@ export class LoanAccountTypeViewModel{
     PrmLoanGuarantyAmtPerc?:number;
     LoanAppDate:string;
     LoanExpDate:string;
+}
+
+export class LoanAmountViewModel{
+    Success:boolean;
+    Message:string;
+    LoanApplicationAmount?:number;
+    LoanInterestRate?:number;
+    LoanNoInstallment?:number;
+    LoanExpDate:string;
+    LoanFirstInstallmentdate:string;
+    LoanInstallmentAmount?:number;
+    LoanLastInstallmentAmount?:number;
+    LoanSecondInstallmentDate:string;
 }

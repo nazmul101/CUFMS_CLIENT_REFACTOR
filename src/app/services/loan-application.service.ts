@@ -5,9 +5,7 @@ import { Observable, throwError } from 'rxjs';
 import { retry, catchError, tap, map } from 'rxjs/operators';
 import { MemberCreateResponse } from '../interfaces/api-response';
 import { environment } from 'src/environments/environment';
-import { LoanAccountTypeViewModel, LoanApplicationInputHelp, LoanApplicationModel, LoanMemberViewModel } from '../modules/accounting/models/loan-application.model';
-
-
+import { LoanAccountTypeViewModel, LoanAmountViewModel, LoanApplicationCreateModel, LoanApplicationInputHelp, LoanMemberViewModel, MemberNameModel } from '../modules/accounting/models/loan-application.model';
 
 @Injectable({
     providedIn: 'root'
@@ -17,24 +15,36 @@ import { LoanAccountTypeViewModel, LoanApplicationInputHelp, LoanApplicationMode
     
     constructor(private httpClient: HttpClient) { }
   
-    public getInputHelp() {
+    public GetInputHelp() {
       return this.httpClient.get<LoanApplicationInputHelp>(this.apiAction+"GetInputHelpData");
     }
     
-    Insert(data:LoanApplicationModel): Observable<MemberCreateResponse> {
+    Insert(data:LoanApplicationCreateModel): Observable<MemberCreateResponse> {
       return this.httpClient.post<MemberCreateResponse>(this.apiAction+"Insert", data).pipe(retry(1));
     }
   
-    Update(data:LoanApplicationModel): Observable<MemberCreateResponse> {
+    Update(data:LoanApplicationCreateModel): Observable<MemberCreateResponse> {
       return this.httpClient.post<MemberCreateResponse>(this.apiAction+"Update", data).pipe(retry(1));
     }
   
-    public getLoanMemberDetails(memNo:number,accTypeId:number) {
+    public GetLoanMemberDetails(memNo:number,accTypeId:number) {
       return this.httpClient.get<LoanMemberViewModel>(this.apiAction+"GetLoanMemberDetails?memNo="+memNo+"&accTypeId="+accTypeId);
     }
 
-    public getLoanAccountTypeDetails(accTypeId:number) {
+    public GetLoanAccountTypeDetails(accTypeId:number) {
       return this.httpClient.get<LoanAccountTypeViewModel>(this.apiAction+"GetLoanAccountTypeDetails?accTypeId="+accTypeId);
+    }
+
+    public CalculateInstallmentDetails(data:LoanApplicationCreateModel): Observable<LoanAmountViewModel> {
+      return this.httpClient.post<LoanAmountViewModel>(this.apiAction+"CalculateInstallmentDetails", data).pipe(retry(1));
+    }
+
+    public CalculateByNoOfLoan(data:LoanApplicationCreateModel): Observable<LoanAmountViewModel> {
+      return this.httpClient.post<LoanAmountViewModel>(this.apiAction+"CalculateByNoOfLoan", data).pipe(retry(1));
+    }
+
+    public GetMemberByMemNo(memNo:number) {
+      return this.httpClient.get<MemberNameModel>(this.apiAction+"GetMemberByMemNo?memNo="+memNo);
     }
     
   }

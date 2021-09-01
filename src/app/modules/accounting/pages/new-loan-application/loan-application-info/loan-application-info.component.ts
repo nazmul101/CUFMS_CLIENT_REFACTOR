@@ -1,11 +1,11 @@
 import { Component, Input, OnDestroy, OnInit } from '@angular/core';
-import { FormControl, FormGroup, FormGroupDirective } from '@angular/forms';
+import { FormGroup, FormGroupDirective } from '@angular/forms';
 import { NgxSpinnerService } from 'ngx-spinner';
 import { ToastrService } from 'ngx-toastr';
 import { Subject } from 'rxjs';
 import { takeUntil } from 'rxjs/operators';
 import { LoanApplicationService } from 'src/app/services/loan-application.service';
-import { LoanAccountTypeViewModel, LoanApplicationInputHelp } from '../../../models/loan-application.model';
+import { LoanAccountTypeViewModel, LoanApplicationInputHelp, LoanMemberViewModel } from '../../../models/loan-application.model';
 import { LoanApplicationEventService } from '../../../services/loan-application-event-service';
 
 @Component({
@@ -19,8 +19,9 @@ export class LoanApplicationInfoComponent implements OnInit , OnDestroy {
   loanInfoForm: FormGroup;
   private loanAppEventService: LoanApplicationEventService;
   private destroy$: Subject<void> = new Subject<void>();
-  public hideShowModel={ShowCorrAccNo:false,ShowInstallment:false,ShowLoanGraceMonth:false,ShowPeriod:false};
+  public hideShowModel={ShowCorrAccNo:false,ShowInstallment:false,ShowLoanGraceMonth:false,ShowPeriod:true};
   public accountTypeDetails:LoanAccountTypeViewModel=new LoanAccountTypeViewModel();
+  public memberDetails: LoanMemberViewModel=new LoanMemberViewModel();
   
   constructor(private rootFormGroup: FormGroupDirective,
     private applicationService: LoanApplicationService,
@@ -40,7 +41,7 @@ export class LoanApplicationInfoComponent implements OnInit , OnDestroy {
 
   private setDefaultOptions():void{
     this.spinner.show();
-    this.applicationService.getInputHelp().pipe(takeUntil(this.destroy$)).subscribe(data => {
+    this.applicationService.GetInputHelp().pipe(takeUntil(this.destroy$)).subscribe(data => {
       this.inputHelpData = data;
       this.loanInfoForm.controls['ApplicationDate'].setValue(data.ApplicationDate);
       this.loanAppEventService=new LoanApplicationEventService(this.loanInfoForm,this.inputHelpData);
@@ -51,7 +52,7 @@ export class LoanApplicationInfoComponent implements OnInit , OnDestroy {
   public onAccountTypeChange(value:number):void{
     this.spinner.show();
     this.loanAppEventService.setAccountType(value);
-    this.applicationService.getLoanAccountTypeDetails(value).pipe(takeUntil(this.destroy$)).subscribe(data => {
+    this.applicationService.GetLoanAccountTypeDetails(value).pipe(takeUntil(this.destroy$)).subscribe(data => {
       this.spinner.hide();
       this.accountTypeDetails=data;
       if(!data.Success){
@@ -63,6 +64,7 @@ export class LoanApplicationInfoComponent implements OnInit , OnDestroy {
       this.hideShowModel.ShowLoanGraceMonth=data.ShowLoanGraceMonth;
       this.hideShowModel.ShowPeriod=data.ShowPeriod;
       this.loanAppEventService.setAccountTypeDetails(data);
+      this.memberDetails=new LoanMemberViewModel();
     });
   }
 
@@ -83,8 +85,9 @@ export class LoanApplicationInfoComponent implements OnInit , OnDestroy {
     }
 
     this.spinner.show();
-    this.applicationService.getLoanMemberDetails(fValue.LoanMemberNo,fValue.LoanAccountTypeCode).pipe(takeUntil(this.destroy$)).subscribe(data => {
+    this.applicationService.GetLoanMemberDetails(fValue.LoanMemberNo,fValue.LoanAccountTypeCode).pipe(takeUntil(this.destroy$)).subscribe(data => {
       this.loanAppEventService.setLoanMemberDetails(data);
+      this.memberDetails=data;
       this.hideShowModel.ShowCorrAccNo=data.ShowCorrAccNo;
       if(!data.Success){
         this.toaster.warning(data.Message);
@@ -92,6 +95,43 @@ export class LoanApplicationInfoComponent implements OnInit , OnDestroy {
       this.spinner.hide();
     });
 
+  }
+
+private getCreateModel():any{
+  var fValue=this.loanInfoForm.value;
+  fValue.AccountClassId=this.accountTypeDetails.AccTypeClass;
+  fValue.MemType=this.memberDetails.MemType;
+  fValue.DepositMode=this.accountTypeDetails.AccDepositMode;
+  fValue.GraceFlag=this.accountTypeDetails.GraceFlag;
+  return fValue;
+}
+
+  public onLoanAmountEvent():void{
+    this.spinner.show();
+    this.applicationService.CalculateInstallmentDetails(this.getCreateModel()).pipe(takeUntil(this.destroy$)).subscribe(data => {
+      this.loanAppEventService.setLoanDetails(data);
+      if(!data.Success){
+        this.toaster.warning(data.Message);
+      }
+      this.spinner.hide();
+    });
+  }
+
+  public onLoanNoEvent():void{
+    this.spinner.show();
+    this.applicationService.CalculateByNoOfLoan(this.getCreateModel()).pipe(takeUntil(this.destroy$)).subscribe(data => {
+      this.loanAppEventService.setDetailsByInstallmentNo(data);
+      if(!data.Success){
+        this.toaster.warning(data.Message);
+      }
+      this.spinner.hide();
+    });
+  }
+
+  public onSuretyMemberNo():void{
+    this.applicationService.GetMemberByMemNo(this.loanInfoForm.value.LoanSuretyMemNo).pipe(takeUntil(this.destroy$)).subscribe(data => {
+      this.loanAppEventService.setSuretyMemberName(data);
+    });
   }
 
 }
