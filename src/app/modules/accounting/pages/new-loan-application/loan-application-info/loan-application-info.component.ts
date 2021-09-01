@@ -128,4 +128,10 @@ private getCreateModel():any{
     });
   }
 
+  public onSuretyMemberNo():void{
+    this.applicationService.GetMemberByMemNo(this.loanInfoForm.value.LoanSuretyMemNo).pipe(takeUntil(this.destroy$)).subscribe(data => {
+      this.loanAppEventService.setSuretyMemberName(data);
+    });
+  }
+
 }

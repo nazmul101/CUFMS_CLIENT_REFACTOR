@@ -127,7 +127,10 @@
     <div class="form-group row">
       <label class="col-md-3 col-form-label">Loan Surety Member No:</label>
       <div class="col-md-3">
-        <input type="text" class="form-control" formControlName="LoanSuretyMemNo">
+        <input type="text" class="form-control" formControlName="LoanSuretyMemNo" (change)="onSuretyMemberNo()">
+      </div>
+      <div class="col-md-3">
+        <input type="text" disabled class="form-control" formControlName="LoanSuretyMemName">
       </div>
     </div>
 

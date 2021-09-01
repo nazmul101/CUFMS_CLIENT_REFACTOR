@@ -10,6 +10,12 @@ export class LoanApplicationInputHelp{
     LoanCalculationMethodList:IdDescription[];
 }
 
+export interface MemberNameModel{
+    Success:boolean;
+    MemberNo:number;
+    FullName:string;
+}
+
 export class LoanApplicationCreateModel{
     ID:number=0;
     MemApplicationNo?:number;
