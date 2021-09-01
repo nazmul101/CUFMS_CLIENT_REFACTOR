@@ -23,6 +23,7 @@ import { LoanShareGuarantorComponent } from './pages/new-loan-application/loan-s
 import { LoanDepositGuarantorComponent } from './pages/new-loan-application/loan-deposit-guarantor/loan-deposit-guarantor.component';
 import { LoanPropertyGuarantorComponent } from './pages/new-loan-application/loan-property-guarantor/loan-property-guarantor.component';
 import { VerifyMemberApplicationComponent } from './pages/verify-member-application/verify-member-application.component';
+import { BsDatepickerModule } from 'ngx-bootstrap/datepicker';
 
 
 @NgModule({
@@ -51,10 +52,12 @@ import { VerifyMemberApplicationComponent } from './pages/verify-member-applicat
     AccountingRoutingModule,
     FormsModule,
     ReactiveFormsModule,
-    SharedComponentsModule
+    SharedComponentsModule,
+    BsDatepickerModule.forRoot(),
   ],
   providers: [
    DatePipe
-  ]
+  ],
+  bootstrap: [NewMemberApplicationComponent]
 })
 export class AccountingModule { }

@@ -10,6 +10,7 @@ import { ToastrService } from 'ngx-toastr';
 import { IVillageDetails, MemberApplicationInputHelp, MemberApplicationModel } from 'src/app/modules/accounting/models/member-application.model';
 import { CreateMemberDdlService } from '../../services/create-member-control-events';
 import { EditMemberApplicationService } from '../../services/edit-member-application-service';
+import { DatePipe } from '@angular/common'
 
 @Component({
   selector: 'app-edit-member-application',
@@ -25,7 +26,7 @@ export class EditMemberApplicationComponent implements OnInit, OnDestroy {
   public presentVillage:IVillageDetails;
   public permanentVillage:IVillageDetails;
 
-  constructor(private applicationService: MemberApplicationService,
+  constructor(private applicationService: MemberApplicationService, public datepipe: DatePipe,
     private spinner: NgxSpinnerService,
     private toaster: ToastrService) {
       this.presentVillage={VillageCode:0};
@@ -37,7 +38,7 @@ export class EditMemberApplicationComponent implements OnInit, OnDestroy {
     this.spinner.show();
     this.applicationService.getInputHelp().pipe(takeUntil(this.destroy$)).subscribe(data => {
       this.inputHelpData = data;
-      this.memberApplicationForm.controls['ApplicationDate'].setValue(data.ApplicationDate);
+      this.memberApplicationForm.controls['MemApplicationDate'].setValue(data.ApplicationDate);
       this.spinner.hide();
     });
   }
@@ -45,7 +46,7 @@ export class EditMemberApplicationComponent implements OnInit, OnDestroy {
   private initializeForm() {
     this.memberApplicationForm = new FormGroup({
       ApplicationNo:new FormControl(''),
-      ApplicationDate: new FormControl(''),
+      MemApplicationDate: new FormControl(''),
       MemType: new FormControl('0'),
       MemTypeCode: new FormControl(''),
       MemberName: new FormControl('', [Validators.required]),
@@ -97,6 +98,9 @@ export class EditMemberApplicationComponent implements OnInit, OnDestroy {
   onApplicationNoChange():void{
     this.applicationService.GetApplicationDetails(this.memberApplicationForm.value.ApplicationNo).pipe(takeUntil(this.destroy$)).subscribe(res => {
       new EditMemberApplicationService(this.memberApplicationForm,this.inputHelpData).setApplicationDetails(res);
+      let dat = this.memberApplicationForm.value.DateOfBirth;
+      this.onBirthDateChange(this.memberApplicationForm.value.DateOfBirth);
+      console.log(this.memberApplicationForm.value);
       this.onPreVillage(res.PreVillage);
       this.onPerVillage(res.PerVillage);
     });
@@ -138,7 +142,7 @@ export class EditMemberApplicationComponent implements OnInit, OnDestroy {
     new CreateMemberDdlService(this.memberApplicationForm,this.inputHelpData).setMemberGroup(value);
    }
    
-   onBirthDateChange(value:Date){
+   onBirthDateChange(value:string){
     new CreateMemberDdlService(this.memberApplicationForm,this.inputHelpData).setAge(value);
    }
 

@@ -14,7 +14,7 @@ export class CreateMemberDdlService implements IMemberDdlSelectionService{
     inputFieldValue:string='';
     ddlValue:number=0;
 
-    constructor(_memberApplicationForm: FormGroup,_inputHelp:MemberApplicationInputHelp){
+    constructor(_memberApplicationForm: FormGroup,_inputHelp:MemberApplicationInputHelp,){
         this.inputHelpData=_inputHelp;
         this.memberApplicationForm=_memberApplicationForm;
     }
@@ -55,7 +55,13 @@ export class CreateMemberDdlService implements IMemberDdlSelectionService{
     }
 
     public setAge(value:any){
-        const convertAge = new Date(value);
+        let num = value;
+        num = num.split("-");
+        let date = num[0];
+        let month = num[1];
+        let year = num[2];
+        let result = month + "-" + date + "-" + year;
+        let convertAge = new Date(result);
         const timeDiff = Math.abs(Date.now() - (convertAge.getTime()));
         const showAge = Math.floor((timeDiff / (1000 * 3600 * 24))/365);
         this.memberApplicationForm.controls['Age'].setValue(showAge);
