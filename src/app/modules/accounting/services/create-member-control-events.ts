@@ -56,10 +56,11 @@ export class CreateMemberDdlService implements IMemberDdlSelectionService{
 
     public setAge(value:any){
         let num = value;
+        num = num.toString();
         num = num.split("-");
         let date = num[0];
         let month = num[1];
-        let year = num[2];
+        let year = num[2]; 
         let result = month + "-" + date + "-" + year;
         let convertAge = new Date(result);
         const timeDiff = Math.abs(Date.now() - (convertAge.getTime()));

@@ -13,7 +13,7 @@
           <div class="form-group row">
             <label class="col-md-4 col-form-label">Application Date:<span class="text-danger">*</span></label>
             <div class="col-md-3">
-              <input type="text" class="form-control" formControlName="ApplicationDate">
+              <input type="text" class="form-control" formControlName="ApplicationDate" readonly>
             </div>
             <label class="col-md-4 col-form-label">Last Application No.: {{inputHelpData.LastApplicationNo}}</label>
           </div>
@@ -113,7 +113,7 @@
             <div class="col-md-4">
               <input type="text" class="form-control" formControlName="GenderCode"  (change)="onGenderChange(memberApplicationForm.value.GenderCode)" required>
             </div>
-            <div class="col-md-3">
+            <div class="col-md-3 pl-0 pr-1">
               <select class="form-control pt-0" formControlName="Gender"  (change)="onGenderChange(memberApplicationForm.value.Gender)">
                 <option value="0">-Select-</option>
                 <option *ngFor="let item of inputHelpData.Gender" [value]="item.Id">{{item.Description}}
@@ -127,7 +127,7 @@
             <div class="col-md-4">
               <input type="text" class="form-control" formControlName="ReligionCode" (change)="onReligionChange(memberApplicationForm.value.ReligionCode)" required>
             </div>
-            <div class="col-md-3">
+            <div class="col-md-3 pl-0 pr-1">
               <select class="form-control pt-0" formControlName="Religion" (change)="onReligionChange(memberApplicationForm.value.Religion)">
                 <option *ngFor="let item of inputHelpData.Religion" [value]="item.Id">{{item.Description}}
                 </option>
@@ -140,7 +140,7 @@
             <div class="col-md-4">
               <input type="text" class="form-control" formControlName="MaritalStatusCode" (change)="onMaritalStatusChange(memberApplicationForm.value.MaritalStatusCode)" required>
             </div>
-            <div class="col-md-3">
+            <div class="col-md-3 pl-0 pr-1">
               <select class="form-control pt-0" formControlName="MaritalStatus" (change)="onMaritalStatusChange(memberApplicationForm.value.MaritalStatus)">
                 <option value="0">-Select-</option>
                 <option *ngFor="let item of inputHelpData.MaritalStatus" [value]="item.Id">{{item.Description}}
@@ -228,24 +228,24 @@
               </div>
             </div>
 
-            <div class="form-group row">
+            <div class="form-group row pr-3 mr-5">
               <label class="col-md-2 col-form-label">Post Office:</label>
-              <div class="col-md-3">
-                <div>{{presentVillage.PostOfficeName}}</div>
+              <div class="col-md-3 mt-1 pt-1 pl-4 ml-1">
+                <div class="form-control pt-0">{{presentVillage.PostOfficeName}}</div>
               </div>
             </div>
 
-            <div class="form-group row">
+            <div class="form-group row pr-3 mr-5">
               <label class="col-md-2 col-form-label">Division:</label>
-              <div class="col-md-3">
-                <div>{{presentVillage.DivisionName}}</div>
+              <div class="col-md-3 mt-1 pt-1 pl-4 ml-1">
+                <div class="form-control pt-0">{{presentVillage.DivisionName}}</div>
               </div>
             </div>
 
-            <div class="form-group row">
+            <div class="form-group row pr-3 mr-5">
               <label class="col-md-2 col-form-label">District:</label>
-              <div class="col-md-3">
-                <div>{{presentVillage.DistrictName}}</div>
+              <div class="col-md-3 mt-1 pt-1 pl-4 ml-1">
+                <div class="form-control pt-0">{{presentVillage.DistrictName}}</div>
               </div>
               <label class="col-md-2 col-form-label">Telephone:</label>
               <div class="col-md-3">
@@ -253,10 +253,10 @@
               </div>
             </div>
 
-            <div class="form-group row">
+            <div class="form-group row pr-3 mr-5">
               <label class="col-md-2 col-form-label">Upazila:</label>
-              <div class="col-md-3">
-                <div>{{presentVillage.UpzilaName}}</div>
+              <div class="col-md-3 mt-1 pt-1 pl-4 ml-1">
+                <div class="form-control pt-0">{{presentVillage.UpzilaName}}</div>
               </div>
               <label class="col-md-2 col-form-label">Mobile No:</label>
               <div class="col-md-3">
@@ -264,10 +264,10 @@
               </div>
             </div>
 
-            <div class="form-group row">
+            <div class="form-group row pr-3 mr-5">
               <label class="col-md-2 col-form-label">Thana:</label>
-              <div class="col-md-3">
-                <div>{{presentVillage.ThanaName}}</div>
+              <div class="col-md-3 mt-1 pt-1 pl-4 ml-1">
+                <div class="form-control pt-0">{{presentVillage.ThanaName}}</div>
               </div>
               <label class="col-md-2 col-form-label">Email:</label>
               <div class="col-md-3">

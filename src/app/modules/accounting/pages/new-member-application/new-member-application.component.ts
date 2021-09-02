@@ -7,7 +7,7 @@ import { NgxSpinnerService } from 'ngx-spinner';
 import { ToastrService } from 'ngx-toastr';
 import { IVillageDetails, MemberApplicationInputHelp, MemberApplicationModel } from 'src/app/modules/accounting/models/member-application.model';
 import { CreateMemberDdlService } from '../../services/create-member-control-events';
-
+import { DatePipe } from '@angular/common';
 
 @Component({
   selector: 'app-new-member-application',
@@ -23,19 +23,22 @@ export class NewMemberApplicationComponent implements OnInit, OnDestroy {
   public presentVillage:IVillageDetails;
   public permanentVillage:IVillageDetails;
 
-  constructor(private applicationService: MemberApplicationService,
+  constructor(private applicationService: MemberApplicationService, public datepipe: DatePipe,
     private spinner: NgxSpinnerService,
     private toaster: ToastrService) {
       this.presentVillage={VillageCode:0};
       this.permanentVillage={VillageCode:0};
   }
-
+  
   ngOnInit(): void {
     this.initializeForm();
     this.spinner.show();
     this.applicationService.getInputHelp().pipe(takeUntil(this.destroy$)).subscribe(data => {
       this.inputHelpData = data;
-      this.memberApplicationForm.controls['ApplicationDate'].setValue(data.ApplicationDate);
+      let date = data.ApplicationDate.split('-');
+      let result = date[0] + '/' + date[1] + '/' + date[2];
+      this.inputHelpData.ApplicationDate = result;
+      this.memberApplicationForm.controls['ApplicationDate'].setValue(result);
       this.spinner.hide();
     });
   }
@@ -89,6 +92,7 @@ export class NewMemberApplicationComponent implements OnInit, OnDestroy {
       MemEduQualification: new FormControl(''),
       
     });
+    this.memberApplicationForm.controls['ApplicationDate'].setValue(this.inputHelpData.ApplicationDate);
   }
   
   ngOnDestroy(): void {
@@ -133,7 +137,8 @@ export class NewMemberApplicationComponent implements OnInit, OnDestroy {
     new CreateMemberDdlService(this.memberApplicationForm,this.inputHelpData).setMemberGroup(value);
    }
 
-   onBirthDateChange(value:Date){
+   onBirthDateChange(value:string){
+    value = this.datepipe.transform(value, 'dd-MM-yyyy');
     new CreateMemberDdlService(this.memberApplicationForm,this.inputHelpData).setAge(value);
    }
 
@@ -148,7 +153,8 @@ export class NewMemberApplicationComponent implements OnInit, OnDestroy {
     this.applicationService.Insert(fValue).pipe(takeUntil(this.destroy$)).subscribe(res => {
       if (res.Success) {
         this.spinner.hide();
-        this.toaster.success("Generated New Application No "+ this.inputHelpData.LastApplicationNo, "Success");
+        let number = this.inputHelpData.LastApplicationNo + 1;
+        this.toaster.success("Generated New Application No "+ number , "Success");
         this.initializeForm();
         this.inputHelpData.LastApplicationNo=res.LastApplicationNo;
       }
