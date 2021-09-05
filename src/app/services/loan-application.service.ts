@@ -46,6 +46,10 @@ import { LoanAccountTypeViewModel, LoanAmountViewModel, LoanApplicationCreateMod
     public GetMemberByMemNo(memNo:number) {
       return this.httpClient.get<MemberNameModel>(this.apiAction+"GetMemberByMemNo?memNo="+memNo);
     }
+
+    public GetDepositAccountList() {
+      return this.httpClient.get<any>(this.apiAction+"GetDepositAccountList");
+    }
     
   }
   

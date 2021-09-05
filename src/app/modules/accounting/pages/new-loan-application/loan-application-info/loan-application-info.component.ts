@@ -4,9 +4,11 @@ import { NgxSpinnerService } from 'ngx-spinner';
 import { ToastrService } from 'ngx-toastr';
 import { Subject } from 'rxjs';
 import { takeUntil } from 'rxjs/operators';
+import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { LoanApplicationService } from 'src/app/services/loan-application.service';
 import { LoanAccountTypeViewModel, LoanApplicationInputHelp, LoanMemberViewModel } from '../../../models/loan-application.model';
 import { LoanApplicationEventService } from '../../../services/loan-application-event-service';
+import { DepositAccountListComponent } from '../deposit-account-list/deposit-account-list.component';
 
 @Component({
   selector: 'app-loan-application-info',
@@ -26,6 +28,7 @@ export class LoanApplicationInfoComponent implements OnInit , OnDestroy {
   constructor(private rootFormGroup: FormGroupDirective,
     private applicationService: LoanApplicationService,
     private spinner: NgxSpinnerService,
+    private modalService: NgbModal,
     private toaster: ToastrService) { 
   }
 
@@ -132,6 +135,11 @@ private getCreateModel():any{
     this.applicationService.GetMemberByMemNo(this.loanInfoForm.value.LoanSuretyMemNo).pipe(takeUntil(this.destroy$)).subscribe(data => {
       this.loanAppEventService.setSuretyMemberName(data);
     });
+  }
+
+  public OpenDepositAccountPoUp():void{
+    const modalRef = this.modalService.open(DepositAccountListComponent,
+      { size: 'lg', backdrop: 'static', keyboard: false });
   }
 
 }
