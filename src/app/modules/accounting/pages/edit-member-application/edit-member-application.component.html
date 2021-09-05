@@ -7,10 +7,10 @@
           <h3 class="card-title text-white mb-0">Edit Member Application</h3>
         </div>
         <div class="row card-body">
-          <div class="col-xl-7 col-md-7">
+          <div class="col-xl-6 col-md-7">
   
             <div class="form-group row">
-                <label class="col-md-4 col-form-label">Application No:<span class="text-danger">*</span></label>
+                <label class="col-md-3 col-form-label">Application No:<span class="text-danger">*</span></label>
                 <div class="col-md-3">
                   <input type="text" class="form-control" formControlName="ApplicationNo" (change)="onApplicationNoChange()">
                 </div>
@@ -19,13 +19,13 @@
 
   
             <div class="form-group row">
-              <label class="col-md-4 col-form-label">Application Date:<span class="text-danger">*</span></label>
+              <label class="col-md-3 col-form-label">Application Date:<span class="text-danger">*</span></label>
               <div class="col-md-3">
                 <input type="text" class="form-control" formControlName="MemApplicationDate" readonly>
               </div>
             </div>
             <div class="form-group row">
-              <label class="col-md-4 col-form-label">Member Type:</label>
+              <label class="col-md-3 col-form-label">Member Type:</label>
               <div class="col-md-3">
                 <input type="text" class="form-control" formControlName="MemTypeCode" (change)="onMemberTypeChange(memberApplicationForm.value.MemTypeCode)">
               </div>
@@ -40,42 +40,42 @@
   
   
             <div class="form-group row">
-              <label class="col-md-4 col-form-label">Member Name - English:<span class="text-danger">*</span></label>
+              <label class="col-md-3 col-form-label">Member Name - English:<span class="text-danger">*</span></label>
               <div class="col-md-8">
                 <input type="text" class="form-control" formControlName="MemberName" required>
               </div>
             </div>
   
             <div class="form-group row">
-              <label class="col-md-4 col-form-label">Member Name - Bangla:</label>
+              <label class="col-md-3 col-form-label">Member Name - Bangla:</label>
               <div class="col-md-8">
                 <input type="text" class="form-control" formControlName="MemberNameBang" required>
               </div>
             </div>
   
             <div class="form-group row">
-              <label class="col-md-4 col-form-label">Father's Name:<span class="text-danger">*</span></label>
+              <label class="col-md-3 col-form-label">Father's Name:<span class="text-danger">*</span></label>
               <div class="col-md-8">
                 <input type="text" class="form-control" formControlName="FatherName" required>
               </div>
             </div>
   
             <div class="form-group row">
-              <label class="col-md-4 col-form-label">Mother's Name:<span class="text-danger">*</span></label>
+              <label class="col-md-3 col-form-label">Mother's Name:<span class="text-danger">*</span></label>
               <div class="col-md-8">
                 <input type="text" class="form-control" formControlName="MotherName" required>
               </div>
             </div>
   
             <div class="form-group row">
-              <label class="col-md-4 col-form-label">Spouse's Name:<span class="text-danger">*</span></label>
+              <label class="col-md-3 col-form-label">Spouse's Name:<span class="text-danger">*</span></label>
               <div class="col-md-8">
                 <input type="text" class="form-control" formControlName="SpouseName" required>
               </div>
             </div>
   
             <div class="form-group row">
-              <label class="col-md-4 col-form-label">Date of Birth:</label>
+              <label class="col-md-3 col-form-label">Date of Birth:</label>
               <div class="col-md-3">
                 <input id="dateFormat" type="text"
                   placeholder="DD/MM/YYYY"
@@ -93,7 +93,7 @@
             </div>
   
             <div class="form-group row">
-              <label class="col-md-4 col-form-label">Group:<span class="text-danger">*</span></label>
+              <label class="col-md-3 col-form-label">Group:<span class="text-danger">*</span></label>
               <div class="col-md-3">
                 <input type="text" class="form-control" formControlName="MemRegNoCode" (change)="onGroupChange(memberApplicationForm.value.MemRegNoCode)" required>
               </div>
@@ -109,10 +109,10 @@
           </div>
   
   
-          <div class="col-xl-5 col-md-5">
+          <div class="col-xl-6 col-md-5">
   
             <div class="form-group row">
-              <label class="col-md-5 col-form-label">Gender:<span class="text-danger">*</span></label>
+              <label class="col-md-4 col-form-label">Gender:<span class="text-danger">*</span></label>
               <div class="col-md-4">
                 <input type="text" class="form-control" formControlName="GenderCode"  (change)="onGenderChange(memberApplicationForm.value.GenderCode)" required>
               </div>
@@ -126,7 +126,7 @@
             </div>
   
             <div class="form-group row">
-              <label class="col-md-5 col-form-label">Religion:<span class="text-danger">*</span></label>
+              <label class="col-md-4 col-form-label">Religion:<span class="text-danger">*</span></label>
               <div class="col-md-4">
                 <input type="text" class="form-control" formControlName="ReligionCode" (change)="onReligionChange(memberApplicationForm.value.ReligionCode)" required>
               </div>
@@ -139,7 +139,7 @@
             </div>
   
             <div class="form-group row">
-              <label class="col-md-5 col-form-label">Marital Status:<span class="text-danger">*</span></label>
+              <label class="col-md-4 col-form-label">Marital Status:<span class="text-danger">*</span></label>
               <div class="col-md-4">
                 <input type="text" class="form-control" formControlName="MaritalStatusCode" (change)="onMaritalStatusChange(memberApplicationForm.value.MaritalStatusCode)" required>
               </div>
@@ -153,8 +153,8 @@
             </div>
   
             <div class="form-group row">
-              <label class="col-md-5 col-form-label">Place of Birth:</label>
-              <div class="col-md-4">
+              <label class="col-md-4 col-form-label">Place of Birth:</label>
+              <div class="col-md-6">
                 <select class="form-control pt-0" formControlName="PlaceofBirth">
                   <option value="0">-Select-</option>
                   <option *ngFor="let item of inputHelpData.BirthPlace" [value]="item.Id">{{item.Description}}
@@ -164,17 +164,19 @@
             </div>
   
             <div class="form-group row">
-              <label class="col-md-5 col-form-label"> Introduce Mem. No. - 1:</label>
+              <label class="col-md-4 col-form-label"> Introduce Mem. No. - 1:</label>
               <div class="col-md-4">
-                <input type="text" class="form-control" formControlName="MemIntroMemNo">
+                <input type="text" class="form-control" formControlName="MemIntroMemNo" (change)="getOldMemberInfo1(memberApplicationForm.value.MemIntroMemNo)">
               </div>
+              <label class="col-md-4 col-from-label">{{memberName1}}</label>
             </div>
   
             <div class="form-group row">
-              <label class="col-md-5 col-form-label">Introduce Mem. No. - 2:</label>
+              <label class="col-md-4 col-form-label">Introduce Mem. No. - 2:</label>
               <div class="col-md-4">
-                <input type="text" class="form-control" formControlName="MemIntroMemNo2">
+                <input type="text" class="form-control" formControlName="MemIntroMemNo2" (change)="getOldMemberInfo2(memberApplicationForm.value.MemIntroMemNo2)">
               </div>
+              <label class="col-md-4 col-from-label">{{memberName2}}</label>
             </div>
   
           </div>

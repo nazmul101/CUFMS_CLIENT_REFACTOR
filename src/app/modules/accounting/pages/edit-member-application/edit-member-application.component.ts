@@ -25,6 +25,8 @@ export class EditMemberApplicationComponent implements OnInit, OnDestroy {
   memberApplicationForm: FormGroup;
   public presentVillage:IVillageDetails;
   public permanentVillage:IVillageDetails;
+  public memberName1:string;
+  public memberName2:string;
 
   constructor(private applicationService: MemberApplicationService, public datepipe: DatePipe,
     private spinner: NgxSpinnerService,
@@ -119,6 +121,30 @@ export class EditMemberApplicationComponent implements OnInit, OnDestroy {
       this.permanentVillage=res;
       this.memberApplicationForm.controls['PerVillageCode'].setValue(this.permanentVillage.VillageCode);
       this.memberApplicationForm.controls['PerVillage'].setValue(this.permanentVillage.VillageCode);
+    });
+  }
+
+  getOldMemberInfo1(value:number):any{
+    this.applicationService.GetOldMemberInfo(value).pipe(takeUntil(this.destroy$)).subscribe(res=>{
+      if(res.MemberName!=null){
+        this.memberName1 = res.MemberName;
+      }
+      else{
+        this.memberApplicationForm.controls['MemIntroMemNo'].setValue("");
+        this.memberName1 = "";
+      }
+    });
+  }
+
+  getOldMemberInfo2(value:number):any{
+    this.applicationService.GetOldMemberInfo(value).pipe(takeUntil(this.destroy$)).subscribe(res=>{
+      if(res.MemberName!=null){
+        this.memberName2 = res.MemberName;
+      }
+      else{
+        this.memberApplicationForm.controls['MemIntroMemNo2'].patchValue("");
+        this.memberName2 = "";
+      }
     });
   }
 

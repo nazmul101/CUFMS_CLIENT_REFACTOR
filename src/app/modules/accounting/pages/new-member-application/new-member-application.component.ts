@@ -5,7 +5,7 @@ import { FormControl, FormGroup, Validators } from '@angular/forms';
 import { MemberApplicationService } from 'src/app/services/member-application.service';
 import { NgxSpinnerService } from 'ngx-spinner';
 import { ToastrService } from 'ngx-toastr';
-import { IVillageDetails, MemberApplicationInputHelp, MemberApplicationModel } from 'src/app/modules/accounting/models/member-application.model';
+import { IVillageDetails, MemberApplicationInputHelp, MemberApplicationModel, OldMemberInfo } from 'src/app/modules/accounting/models/member-application.model';
 import { CreateMemberDdlService } from '../../services/create-member-control-events';
 import { DatePipe } from '@angular/common';
 
@@ -22,6 +22,9 @@ export class NewMemberApplicationComponent implements OnInit, OnDestroy {
   memberApplicationForm: FormGroup;
   public presentVillage:IVillageDetails;
   public permanentVillage:IVillageDetails;
+  public OldMemberInfo:OldMemberInfo;
+  public memberName1:string;
+  public memberName2:string;
 
   constructor(private applicationService: MemberApplicationService, public datepipe: DatePipe,
     private spinner: NgxSpinnerService,
@@ -106,6 +109,30 @@ export class NewMemberApplicationComponent implements OnInit, OnDestroy {
       this.presentVillage=res;
       this.memberApplicationForm.controls['PreVillageCode'].setValue(this.presentVillage.VillageCode);
       this.memberApplicationForm.controls['PreVillage'].setValue(this.presentVillage.VillageCode);
+    });
+  }
+
+  getOldMemberInfo1(value:number):any{
+    this.applicationService.GetOldMemberInfo(value).pipe(takeUntil(this.destroy$)).subscribe(res=>{
+      if(res.MemberName!=null){
+        this.memberName1 = res.MemberName;
+      }
+      else{
+        this.memberApplicationForm.controls['MemIntroMemNo'].setValue("");
+        this.memberName1 = "";
+      }
+    });
+  }
+
+  getOldMemberInfo2(value:number):any{
+    this.applicationService.GetOldMemberInfo(value).pipe(takeUntil(this.destroy$)).subscribe(res=>{
+      if(res.MemberName!=null){
+        this.memberName2 = res.MemberName;
+      }
+      else{
+        this.memberApplicationForm.controls['MemIntroMemNo2'].patchValue("");
+        this.memberName2 = "";
+      }
     });
   }
 

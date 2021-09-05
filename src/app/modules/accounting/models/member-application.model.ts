@@ -20,9 +20,14 @@ export class MemberApplicationInputHelp{
     VillageList:IdDescription[];
 }
 
+export class OldMemberInfo{
+    MemberNo:number;
+    MemberName: string;
+}
+
 export class MemberApplicationModel{
     ID:number=0;
-    MemApplicationNo?:number
+    MemApplicationNo?:number;
     MemApplicationDate:string;
     MemType?:number;
     MemberName:string;

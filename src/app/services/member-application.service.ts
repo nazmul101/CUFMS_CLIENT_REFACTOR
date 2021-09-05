@@ -4,7 +4,7 @@ import { Observable, throwError } from 'rxjs';
 import { retry, catchError, tap, map } from 'rxjs/operators';
 import { MemberCreateResponse } from '../interfaces/api-response';
 import { environment } from 'src/environments/environment';
-import { IVillageDetails, MemberApplicationInputHelp, MemberApplicationModel } from '../modules/accounting/models/member-application.model';
+import { IVillageDetails, MemberApplicationInputHelp, MemberApplicationModel, OldMemberInfo } from '../modules/accounting/models/member-application.model';
 
 @Injectable({
   providedIn: 'root'
@@ -22,6 +22,12 @@ export class MemberApplicationService {
     return this.httpClient.get<MemberApplicationModel>(this.apiAction+`GetInformationMemNo?memNo=`+memNo).pipe(
         catchError(this.handleError)
       );;
+  }
+
+  public GetOldMemberInfo(id:number):Observable<OldMemberInfo>{
+    return this.httpClient.get<OldMemberInfo>(this.apiAction+`GetInfoOldMember?memNo=`+id).pipe(
+      catchError(this.handleError)
+    );
   }
 
   public GetVillageDetails(villageCode: number): Observable<IVillageDetails> {
