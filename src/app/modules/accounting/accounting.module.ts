@@ -23,7 +23,9 @@ import { LoanShareGuarantorComponent } from './pages/new-loan-application/loan-s
 import { LoanDepositGuarantorComponent } from './pages/new-loan-application/loan-deposit-guarantor/loan-deposit-guarantor.component';
 import { LoanPropertyGuarantorComponent } from './pages/new-loan-application/loan-property-guarantor/loan-property-guarantor.component';
 import { VerifyMemberApplicationComponent } from './pages/verify-member-application/verify-member-application.component';
+import { BsDatepickerModule } from 'ngx-bootstrap/datepicker';
 import { ApproveMemberApplicationComponent } from './pages/approve-member-application/approve-member-application.component';
+import { DepositAccountListComponent } from './pages/new-loan-application/deposit-account-list/deposit-account-list.component';
 
 
 @NgModule({
@@ -46,17 +48,20 @@ import { ApproveMemberApplicationComponent } from './pages/approve-member-applic
     LoanDepositGuarantorComponent,
     LoanPropertyGuarantorComponent,
     VerifyMemberApplicationComponent,
-    ApproveMemberApplicationComponent
+    ApproveMemberApplicationComponent,
+    DepositAccountListComponent
   ],
   imports: [
     CommonModule,
     AccountingRoutingModule,
     FormsModule,
     ReactiveFormsModule,
-    SharedComponentsModule
+    SharedComponentsModule,
+    BsDatepickerModule.forRoot(),
   ],
   providers: [
    DatePipe
-  ]
+  ],
+  bootstrap: [NewMemberApplicationComponent]
 })
 export class AccountingModule { }
