@@ -96,7 +96,7 @@
                         </select></td>
                     <td><input type="text"></td>
                     <td>{{item.NewAccNo}}</td>
-                    <td><button *ngIf="item.NewAccNo!=0" class="btn nominee__btn">Nominee</button></td>
+                    <td><button *ngIf="item.NewAccNo!=0" class="btn nominee__btn" (click)="viewNominee()">Nominee</button></td>
                 </tr>
             </table>
         </div>

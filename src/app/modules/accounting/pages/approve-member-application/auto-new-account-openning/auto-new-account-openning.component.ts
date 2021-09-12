@@ -1,5 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
+import { Router } from '@angular/router'
 import { NgxSpinnerService } from 'ngx-spinner';
 import { first } from 'rxjs/operators';
 import { IdDescription } from 'src/app/interfaces/id-description';
@@ -29,7 +30,7 @@ export class AutoNewAccountOpenningComponent implements OnInit {
   accTypeDataList: MemberAutoAccountOpeningModel[] = [];
   sentInfoData: MemberInfoForAccountOpeningModel = new MemberInfoForAccountOpeningModel();
 
-  constructor(private route: ActivatedRoute, private approveMemberApplicationService: ApproveMemberApplicationService, private spinner: NgxSpinnerService,) { }
+  constructor(private route: ActivatedRoute, private approveMemberApplicationService: ApproveMemberApplicationService, private spinner: NgxSpinnerService,private router: Router) { }
 
   ngOnInit(): void {
     // this.test();
@@ -146,6 +147,10 @@ export class AutoNewAccountOpenningComponent implements OnInit {
         this.spinner.hide();
       })
     }
+  }
+
+  viewNominee (){
+      this.router.navigate(['accounting/add-nominee-maintenance']);
   }
 
 }
