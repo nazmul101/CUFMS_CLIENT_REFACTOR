@@ -7,10 +7,10 @@
           <h3 class="card-title text-white mb-0">Edit Member Application</h3>
         </div>
         <div class="row card-body">
-          <div class="col-xl-7 col-md-7">
+          <div class="col-xl-6 col-md-7">
   
             <div class="form-group row">
-                <label class="col-md-4 col-form-label">Application No:<span class="text-danger">*</span></label>
+                <label class="col-md-3 col-form-label">Application No:<span class="text-danger">*</span></label>
                 <div class="col-md-3">
                   <input type="text" class="form-control" formControlName="ApplicationNo" (change)="onApplicationNoChange()">
                 </div>
@@ -19,21 +19,18 @@
 
   
             <div class="form-group row">
-              <label class="col-md-4 col-form-label">Application Date:<span class="text-danger">*</span></label>
+              <label class="col-md-3 col-form-label">Application Date:<span class="text-danger">*</span></label>
               <div class="col-md-3">
-                <input type="text" class="form-control" formControlName="ApplicationDate">
+                <input type="text" class="form-control" formControlName="MemApplicationDate" readonly>
               </div>
-             
             </div>
-  
-  
             <div class="form-group row">
-              <label class="col-md-4 col-form-label">Member Type:</label>
+              <label class="col-md-3 col-form-label">Member Type:</label>
               <div class="col-md-3">
                 <input type="text" class="form-control" formControlName="MemTypeCode" (change)="onMemberTypeChange(memberApplicationForm.value.MemTypeCode)">
               </div>
               <div class="col-md-5">
-                <select class="form-control" formControlName="MemType" (change)="onMemberTypeChange(memberApplicationForm.value.MemType)">
+                <select class="form-control pt-0" formControlName="MemType" (change)="onMemberTypeChange(memberApplicationForm.value.MemType)">
                   <option value="0">-Select-</option>
                   <option *ngFor="let item of inputHelpData.MemberType" [value]="item.Id">{{item.Description}}
                   </option>
@@ -43,44 +40,51 @@
   
   
             <div class="form-group row">
-              <label class="col-md-4 col-form-label">Member Name - English:<span class="text-danger">*</span></label>
+              <label class="col-md-3 col-form-label">Member Name - English:<span class="text-danger">*</span></label>
               <div class="col-md-8">
                 <input type="text" class="form-control" formControlName="MemberName" required>
               </div>
             </div>
   
             <div class="form-group row">
-              <label class="col-md-4 col-form-label">Member Name - Bangla:</label>
+              <label class="col-md-3 col-form-label">Member Name - Bangla:</label>
               <div class="col-md-8">
                 <input type="text" class="form-control" formControlName="MemberNameBang" required>
               </div>
             </div>
   
             <div class="form-group row">
-              <label class="col-md-4 col-form-label">Father's Name:<span class="text-danger">*</span></label>
+              <label class="col-md-3 col-form-label">Father's Name:<span class="text-danger">*</span></label>
               <div class="col-md-8">
                 <input type="text" class="form-control" formControlName="FatherName" required>
               </div>
             </div>
   
             <div class="form-group row">
-              <label class="col-md-4 col-form-label">Mother's Name:<span class="text-danger">*</span></label>
+              <label class="col-md-3 col-form-label">Mother's Name:<span class="text-danger">*</span></label>
               <div class="col-md-8">
                 <input type="text" class="form-control" formControlName="MotherName" required>
               </div>
             </div>
   
             <div class="form-group row">
-              <label class="col-md-4 col-form-label">Spouse's Name:<span class="text-danger">*</span></label>
+              <label class="col-md-3 col-form-label">Spouse's Name:<span class="text-danger">*</span></label>
               <div class="col-md-8">
                 <input type="text" class="form-control" formControlName="SpouseName" required>
               </div>
             </div>
   
             <div class="form-group row">
-              <label class="col-md-4 col-form-label">Date of Birth:</label>
+              <label class="col-md-3 col-form-label">Date of Birth:</label>
               <div class="col-md-3">
-                <input type="date" class="form-control" formControlName="DateOfBirth" (change)="onBirthDateChange(memberApplicationForm.value.DateOfBirth)">
+                <input id="dateFormat" type="text"
+                  placeholder="DD/MM/YYYY"
+                  class="form-control"
+                  bsDatepicker 
+                  formControlName="DateOfBirth"
+                  (ngModelChange)="onBirthDateChange(memberApplicationForm.value.DateOfBirth)"
+                  [bsConfig]="{ dateInputFormat: 'DD/MM/YYYY' }"
+                >
               </div>
               <label class="col-md-2 col-form-label">Age:</label>
               <div class="col-md-3">
@@ -89,12 +93,12 @@
             </div>
   
             <div class="form-group row">
-              <label class="col-md-4 col-form-label">Group:<span class="text-danger">*</span></label>
+              <label class="col-md-3 col-form-label">Group:<span class="text-danger">*</span></label>
               <div class="col-md-3">
                 <input type="text" class="form-control" formControlName="MemRegNoCode" (change)="onGroupChange(memberApplicationForm.value.MemRegNoCode)" required>
               </div>
               <div class="col-md-5">
-                <select class="form-control" formControlName="MemRegNo" (change)="onGroupChange(memberApplicationForm.value.MemRegNo)">
+                <select class="form-control pt-0" formControlName="MemRegNo" (change)="onGroupChange(memberApplicationForm.value.MemRegNo)">
                   <option value="0">-Select-</option>
                   <option *ngFor="let item of inputHelpData.Regions" [value]="item.Id">{{item.Description}}
                   </option>
@@ -105,15 +109,15 @@
           </div>
   
   
-          <div class="col-xl-5 col-md-5">
+          <div class="col-xl-6 col-md-5">
   
             <div class="form-group row">
-              <label class="col-md-5 col-form-label">Gender:<span class="text-danger">*</span></label>
+              <label class="col-md-4 col-form-label">Gender:<span class="text-danger">*</span></label>
               <div class="col-md-4">
                 <input type="text" class="form-control" formControlName="GenderCode"  (change)="onGenderChange(memberApplicationForm.value.GenderCode)" required>
               </div>
-              <div class="col-md-3">
-                <select class="form-control" formControlName="Gender"  (change)="onGenderChange(memberApplicationForm.value.Gender)">
+              <div class="col-md-3 pl-0 pr-1">
+                <select class="form-control pt-0" formControlName="Gender"  (change)="onGenderChange(memberApplicationForm.value.Gender)">
                   <option value="0">-Select-</option>
                   <option *ngFor="let item of inputHelpData.Gender" [value]="item.Id">{{item.Description}}
                   </option>
@@ -122,12 +126,12 @@
             </div>
   
             <div class="form-group row">
-              <label class="col-md-5 col-form-label">Religion:<span class="text-danger">*</span></label>
+              <label class="col-md-4 col-form-label">Religion:<span class="text-danger">*</span></label>
               <div class="col-md-4">
                 <input type="text" class="form-control" formControlName="ReligionCode" (change)="onReligionChange(memberApplicationForm.value.ReligionCode)" required>
               </div>
-              <div class="col-md-3">
-                <select class="form-control" formControlName="Religion" (change)="onReligionChange(memberApplicationForm.value.Religion)">
+              <div class="col-md-3 pl-0 pr-1">
+                <select class="form-control pt-0" formControlName="Religion" (change)="onReligionChange(memberApplicationForm.value.Religion)">
                   <option *ngFor="let item of inputHelpData.Religion" [value]="item.Id">{{item.Description}}
                   </option>
                 </select>
@@ -135,12 +139,12 @@
             </div>
   
             <div class="form-group row">
-              <label class="col-md-5 col-form-label">Marital Status:<span class="text-danger">*</span></label>
+              <label class="col-md-4 col-form-label">Marital Status:<span class="text-danger">*</span></label>
               <div class="col-md-4">
                 <input type="text" class="form-control" formControlName="MaritalStatusCode" (change)="onMaritalStatusChange(memberApplicationForm.value.MaritalStatusCode)" required>
               </div>
-              <div class="col-md-3">
-                <select class="form-control" formControlName="MaritalStatus" (change)="onMaritalStatusChange(memberApplicationForm.value.MaritalStatus)">
+              <div class="col-md-3 pl-0 pr-1">
+                <select class="form-control pt-0" formControlName="MaritalStatus" (change)="onMaritalStatusChange(memberApplicationForm.value.MaritalStatus)">
                   <option value="0">-Select-</option>
                   <option *ngFor="let item of inputHelpData.MaritalStatus" [value]="item.Id">{{item.Description}}
                   </option>
@@ -149,9 +153,9 @@
             </div>
   
             <div class="form-group row">
-              <label class="col-md-5 col-form-label">Place of Birth:</label>
-              <div class="col-md-4">
-                <select class="form-control" formControlName="PlaceofBirth">
+              <label class="col-md-4 col-form-label">Place of Birth:</label>
+              <div class="col-md-6">
+                <select class="form-control pt-0" formControlName="PlaceofBirth">
                   <option value="0">-Select-</option>
                   <option *ngFor="let item of inputHelpData.BirthPlace" [value]="item.Id">{{item.Description}}
                   </option>
@@ -160,17 +164,19 @@
             </div>
   
             <div class="form-group row">
-              <label class="col-md-5 col-form-label"> Introduce Mem. No. - 1:</label>
+              <label class="col-md-4 col-form-label"> Introduce Mem. No. - 1:</label>
               <div class="col-md-4">
-                <input type="text" class="form-control" formControlName="MemIntroMemNo">
+                <input type="text" class="form-control" formControlName="MemIntroMemNo" (change)="getOldMemberInfo1(memberApplicationForm.value.MemIntroMemNo)">
               </div>
+              <label class="col-md-4 col-from-label">{{memberName1}}</label>
             </div>
   
             <div class="form-group row">
-              <label class="col-md-5 col-form-label">Introduce Mem. No. - 2:</label>
+              <label class="col-md-4 col-form-label">Introduce Mem. No. - 2:</label>
               <div class="col-md-4">
-                <input type="text" class="form-control" formControlName="MemIntroMemNo2">
+                <input type="text" class="form-control" formControlName="MemIntroMemNo2" (change)="getOldMemberInfo2(memberApplicationForm.value.MemIntroMemNo2)">
               </div>
+              <label class="col-md-4 col-from-label">{{memberName2}}</label>
             </div>
   
           </div>
@@ -219,7 +225,7 @@
                   <input type="text" class="form-control" formControlName="PreVillageCode" (change)="onPreVillage(memberApplicationForm.value.PreVillageCode)">
                 </div>
                 <div class="col-md-3">
-                  <select class="form-control" formControlName="PreVillage" (change)="onPreVillage(memberApplicationForm.value.PreVillage)">
+                  <select class="form-control pt-0" formControlName="PreVillage" (change)="onPreVillage(memberApplicationForm.value.PreVillage)">
                     <option value="0">-Select-</option>
                     <option *ngFor="let item of inputHelpData.VillageList" [value]="item.Id">{{item.Description}}
                     </option>
@@ -227,24 +233,24 @@
                 </div>
               </div>
   
-              <div class="form-group row">
+              <div class="form-group row pr-3 mr-5">
                 <label class="col-md-2 col-form-label">Post Office:</label>
-                <div class="col-md-3">
-                  <div>{{presentVillage.PostOfficeName}}</div>
+                <div class="col-md-3 mt-1 pt-1 pl-4 ml-1">
+                  <div class="form-control pt-0">{{presentVillage.PostOfficeName}}</div>
                 </div>
               </div>
   
-              <div class="form-group row">
+              <div class="form-group row pr-3 mr-5">
                 <label class="col-md-2 col-form-label">Division:</label>
-                <div class="col-md-3">
-                  <div>{{presentVillage.DivisionName}}</div>
+                <div class="col-md-3 mt-1 pt-1 pl-4 ml-1">
+                  <div class="form-control pt-0">{{presentVillage.DivisionName}}</div>
                 </div>
               </div>
   
-              <div class="form-group row">
+              <div class="form-group row pr-3 mr-5">
                 <label class="col-md-2 col-form-label">District:</label>
-                <div class="col-md-3">
-                  <div>{{presentVillage.DistrictName}}</div>
+                <div class="col-md-3 mt-1 pt-1 pl-4 ml-1">
+                  <div class="form-control pt-0">{{presentVillage.DistrictName}}</div>
                 </div>
                 <label class="col-md-2 col-form-label">Telephone:</label>
                 <div class="col-md-3">
@@ -252,10 +258,10 @@
                 </div>
               </div>
   
-              <div class="form-group row">
+              <div class="form-group row pr-3 mr-5">
                 <label class="col-md-2 col-form-label">Upazila:</label>
-                <div class="col-md-3">
-                  <div>{{presentVillage.UpzilaName}}</div>
+                <div class="col-md-3 mt-1 pt-1 pl-4 ml-1">
+                  <div class="form-control pt-0">{{presentVillage.UpzilaName}}</div>
                 </div>
                 <label class="col-md-2 col-form-label">Mobile No:</label>
                 <div class="col-md-3">
@@ -263,10 +269,10 @@
                 </div>
               </div>
   
-              <div class="form-group row">
+              <div class="form-group row pr-3 mr-5">
                 <label class="col-md-2 col-form-label">Thana:</label>
-                <div class="col-md-3">
-                  <div>{{presentVillage.ThanaName}}</div>
+                <div class="col-md-3 mt-1 pt-1 pl-4 ml-1">
+                  <div class="form-control pt-0">{{presentVillage.ThanaName}}</div>
                 </div>
                 <label class="col-md-2 col-form-label">Email:</label>
                 <div class="col-md-3">
@@ -289,7 +295,7 @@
                   <input type="text" class="form-control" formControlName="PerVillageCode" (change)="onPerVillage(memberApplicationForm.value.PerVillageCode)">
                 </div>
                 <div class="col-md-4">
-                  <select class="form-control" formControlName="PerVillage" (change)="onPerVillage(memberApplicationForm.value.PerVillage)">
+                  <select class="form-control pt-0" formControlName="PerVillage" (change)="onPerVillage(memberApplicationForm.value.PerVillage)">
                     <option value="0">-Select-</option>
                     <option *ngFor="let item of inputHelpData.VillageList" [value]="item.Id">{{item.Description}}
                     </option>
@@ -367,7 +373,7 @@
                   <div class="form-group row">
                     <label class="col-md-5 col-form-label">Blood Group:</label>
                     <div class="col-md-7">
-                      <select class="form-control" formControlName="MemBloodGroup">
+                      <select class="form-control pt-0" formControlName="MemBloodGroup">
                         <option value="0">-Select-</option>
                         <option *ngFor="let item of inputHelpData.BloodGroup" [value]="item.Id">{{item.Description}}
                         </option>
@@ -381,35 +387,70 @@
                   <div class="form-group row">
                     <label class="col-md-5 col-form-label">ID Card Issue Date:</label>
                     <div class="col-md-7">
-                      <input type="date" class="form-control" formControlName="IDIssueDt">
+                      <input id="dateFormat" type="text"
+                        placeholder="DD/MM/YYYY"
+                        class="form-control"
+                        bsDatepicker 
+                        formControlName="IDIssueDt"
+                        autocomplete="off"
+                        [bsConfig]="{ dateInputFormat: 'DD/MM/YYYY' }"
+                      >
                     </div>
                   </div>
   
                   <div class="form-group row">
                     <label class="col-md-5 col-form-label">Passport Issue Date:</label>
                     <div class="col-md-7">
-                      <input type="date" class="form-control" formControlName="PassportIssueDate">
+                      <input id="dateFormat" type="text"
+                        placeholder="DD/MM/YYYY"
+                        class="form-control"
+                        bsDatepicker 
+                        formControlName="PassportIssueDate"
+                        autocomplete="off"
+                        [bsConfig]="{ dateInputFormat: 'DD/MM/YYYY' }"
+                      >
                     </div>
                   </div>
   
                   <div class="form-group row">
                     <label class="col-md-5 col-form-label">Passport Exp.Date:</label>
                     <div class="col-md-7">
-                      <input type="date" class="form-control" formControlName="PassportExpiryDate">
+                      <input id="dateFormat" type="text"
+                        placeholder="DD/MM/YYYY"
+                        class="form-control"
+                        bsDatepicker 
+                        formControlName="PassportExpiryDate"
+                        autocomplete="off"
+                        [bsConfig]="{ dateInputFormat: 'DD/MM/YYYY' }"
+                      >
                     </div>
                   </div>
   
                   <div class="form-group row">
                     <label class="col-md-5 col-form-label">Last Tax Pay Date:</label>
                     <div class="col-md-7">
-                      <input type="date" class="form-control" formControlName="LastTaxPayDate">
+                      <input id="dateFormat" type="text"
+                        placeholder="DD/MM/YYYY"
+                        class="form-control"
+                        bsDatepicker 
+                        formControlName="LastTaxPayDate"
+                        autocomplete="off"
+                        [bsConfig]="{ dateInputFormat: 'DD/MM/YYYY' }"
+                      >
                     </div>
                   </div>
   
                   <div class="form-group row">
                     <label class="col-md-5 col-form-label">	Date of Anniversary:</label>
                     <div class="col-md-7">
-                      <input type="date" class="form-control" formControlName="MemAnniversaryDate">
+                      <input id="dateFormat" type="text"
+                        placeholder="DD/MM/YYYY"
+                        class="form-control"
+                        bsDatepicker 
+                        formControlName="MemAnniversaryDate"
+                        autocomplete="off"
+                        [bsConfig]="{ dateInputFormat: 'DD/MM/YYYY' }"
+                      >
                     </div>
                   </div>
   
@@ -433,7 +474,7 @@
                   <div class="form-group row">
                     <label class="col-md-5 col-form-label">Occupation:</label>
                     <div class="col-md-7">
-                      <select class="form-control" formControlName="Occupation">
+                      <select class="form-control pt-0" formControlName="Occupation">
                         <option *ngFor="let item of inputHelpData.Occupation" [value]="item.Id">{{item.Description}}
                         </option>
                       </select>
@@ -443,7 +484,7 @@
                   <div class="form-group row">
                     <label class="col-md-5 col-form-label">Nationality:</label>
                     <div class="col-md-7">
-                      <select class="form-control" formControlName="Nationality">
+                      <select class="form-control pt-0" formControlName="Nationality">
                         <option *ngFor="let item of inputHelpData.Nationality" [value]="item.Id">{{item.Description}}
                         </option>
                       </select>

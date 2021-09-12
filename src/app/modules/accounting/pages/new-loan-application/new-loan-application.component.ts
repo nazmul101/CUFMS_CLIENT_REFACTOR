@@ -49,6 +49,7 @@ export class NewLoanApplicationComponent implements OnInit, AfterViewChecked {
                 LoanInterestCalMethodCode:new FormControl('1'),
                 LoanInterestCalMethod: new FormControl('1'),
                 LoanSuretyMemNo: new FormControl(''),
+                LoanSuretyMemName:new FormControl(''),
                 AccPeriod: new FormControl(''),
                 StepsOfLoan: new FormControl(''),
                 LoanPerformance: new FormControl(''),

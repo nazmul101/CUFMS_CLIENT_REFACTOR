@@ -5,9 +5,7 @@ import { Observable, throwError } from 'rxjs';
 import { retry, catchError, tap, map } from 'rxjs/operators';
 import { MemberCreateResponse } from '../interfaces/api-response';
 import { environment } from 'src/environments/environment';
-import { LoanAccountTypeViewModel, LoanAmountViewModel, LoanApplicationCreateModel, LoanApplicationInputHelp, LoanMemberViewModel } from '../modules/accounting/models/loan-application.model';
-
-
+import { LoanAccountTypeViewModel, LoanAmountViewModel, LoanApplicationCreateModel, LoanApplicationInputHelp, LoanMemberViewModel, MemberNameModel } from '../modules/accounting/models/loan-application.model';
 
 @Injectable({
     providedIn: 'root'
@@ -43,6 +41,14 @@ import { LoanAccountTypeViewModel, LoanAmountViewModel, LoanApplicationCreateMod
 
     public CalculateByNoOfLoan(data:LoanApplicationCreateModel): Observable<LoanAmountViewModel> {
       return this.httpClient.post<LoanAmountViewModel>(this.apiAction+"CalculateByNoOfLoan", data).pipe(retry(1));
+    }
+
+    public GetMemberByMemNo(memNo:number) {
+      return this.httpClient.get<MemberNameModel>(this.apiAction+"GetMemberByMemNo?memNo="+memNo);
+    }
+
+    public GetDepositAccountList() {
+      return this.httpClient.get<any>(this.apiAction+"GetDepositAccountList");
     }
     
   }

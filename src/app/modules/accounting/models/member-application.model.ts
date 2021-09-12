@@ -20,17 +20,22 @@ export class MemberApplicationInputHelp{
     VillageList:IdDescription[];
 }
 
+export class OldMemberInfo{
+    MemberNo:number;
+    MemberName: string;
+}
+
 export class MemberApplicationModel{
     ID:number=0;
-    MemApplicationNo?:number
-    ApplicationDate:string;
+    MemApplicationNo?:number;
+    MemApplicationDate:string;
     MemType?:number;
     MemberName:string;
     MemberNameBang:string;
     FatherName:string;
     MotherName:string;
     SpouseName:string;
-    DateOfBirth?:Date;
+    DateOfBirth?:string;
     Age?:number;
     MemRegNo?:number;
     Gender?:number;
@@ -55,11 +60,11 @@ export class MemberApplicationModel{
     PassportIssuePlace:string;
     TIN:string;
     MemBloodGroup?:number;
-    IDIssueDt?:Date;
-    PassportIssueDate?:Date;
-    PassportExpiryDate?:Date;
-    LastTaxPayDate?:Date;
-    MemAnniversaryDate?:Date;
+    IDIssueDt?:string;
+    PassportIssueDate?:string;
+    PassportExpiryDate?:string;
+    LastTaxPayDate?:string;
+    MemAnniversaryDate?:string;
     EmployerName:string;
     EmployerAddress:string;
     Occupation?:number;
