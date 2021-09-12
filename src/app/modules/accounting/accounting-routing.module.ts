@@ -16,6 +16,7 @@ import { LoanInformationReportComponent } from './pages/reports/loan-information
 import { ChequeBookRegisterComponent } from './pages/reports/cheque-book-register/cheque-book-register.component';
 import { VerifyMemberApplicationComponent } from './pages/verify-member-application/verify-member-application.component';
 import { ApproveMemberApplicationComponent } from './pages/approve-member-application/approve-member-application.component';
+import { AutoNewAccountOpenningComponent } from './pages/approve-member-application/auto-new-account-openning/auto-new-account-openning.component';
 
 const routes: Routes = [
   { path: '', component: AccountingComponent },
@@ -24,6 +25,7 @@ const routes: Routes = [
   { path: 'edit-member-application', component: EditMemberApplicationComponent },
   { path: 'verify-member-application', component: VerifyMemberApplicationComponent },
   { path: 'approve-member-application', component: ApproveMemberApplicationComponent },
+  { path: 'auto-new-account-openning/:source', component: AutoNewAccountOpenningComponent },
   { path: 'account-opening-maintenance', component: AccountOpeningMaintenanceComponent },
   { path: 'new-loan-application', component: NewLoanApplicationComponent },
   { path: 'loan-receivable-amount-report', component: LoanReceivableAmountReportComponent },

@@ -1,11 +1,12 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, Output } from '@angular/core';
+import { Router } from '@angular/router'
 import { FormControl, FormGroup } from '@angular/forms';
 import { NgxSpinnerService } from 'ngx-spinner';
 import { first } from 'rxjs/operators';
 import { HouseKeepingService } from 'src/app/modules/house-keeping/house-keeping.service';
 import { MemberApprovedCode, MemberRejectedCode } from 'src/app/modules/Models/HoseKeepingModel';
 import { ApproveMemberApplicationService } from '../../services/approve-member-application.service';
-
+import { ToastrService } from 'ngx-toastr';
 
 @Component({
   selector: 'app-approve-member-application',
@@ -21,9 +22,9 @@ export class ApproveMemberApplicationComponent implements OnInit {
   RdataList = [];
   displayApproveData: boolean = false;
   displayRejectData: boolean = false;
-  ApplicationNoApprove: any;
+  @Output()ApplicationNoApprove: any;
   ApplicationNoReject: any;
-  constructor(private houseKeepingService: HouseKeepingService, private approveMemberApplicationService: ApproveMemberApplicationService, private spinner: NgxSpinnerService) { }
+  constructor(private houseKeepingService: HouseKeepingService, private approveMemberApplicationService: ApproveMemberApplicationService, private spinner: NgxSpinnerService, private toastr: ToastrService, private router: Router) { }
 
   ngOnInit(): void {
     this.getMemberApproveApplicationData();
@@ -93,6 +94,7 @@ export class ApproveMemberApplicationComponent implements OnInit {
       dataCheck.MApproveCode = approveData.selectedApproveCode;
       dataCheck.MApproveDescription = selectedCode.MApproveDescription;
       this.approveMemberApplication(dataCheck);
+      console.log("This is data check",selectedCode);
     }
     console.log(dataCheck);
   }
@@ -104,6 +106,15 @@ export class ApproveMemberApplicationComponent implements OnInit {
       this.getMemberApproveApplicationData();
       this.initializeForm();
       this.spinner.hide();
+      let selectedCode = this.applicationList.find((x) => x.MemApplicationNo == this.ApplicationNoApprove);
+      this.approveMemberApplicationService.setMemberInformation(selectedCode);
+      console.log("This is selected code vlaue", selectedCode);
+      console.log("This is Application List value", this.applicationList)
+      setTimeout(() => {
+        this.router.navigate(['accounting/auto-new-account-openning/'+this.ApplicationNoApprove]);
+      },
+        1000);
+
     }, err => {
       this.spinner.hide();
     })
@@ -147,7 +158,9 @@ export class ApproveMemberApplicationComponent implements OnInit {
       dataCheck.ApplicationNoReject = this.ApplicationNoReject;
       dataCheck.MRejectCode = rejectData.selectedRejectCode;
       dataCheck.MRejectDescription = selectedCode.MRejectDescription;
-      this.rejectMemberApplication(dataCheck);
+      if (confirm("Do you want to Reject Application??")) {
+        this.rejectMemberApplication(dataCheck);
+      }
     }
     console.log(dataCheck);
   }
@@ -160,6 +173,7 @@ export class ApproveMemberApplicationComponent implements OnInit {
       this.getMemberApproveApplicationData();
       this.initializeForm();
       this.spinner.hide();
+      this.toastr.error("Rejected Application No " + this.ApplicationNoReject, "Warning");
     }, err => {
       this.spinner.hide();
     })

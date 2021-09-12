@@ -84,5 +84,21 @@ export interface IVillageDetails{
     ThanaName?:string
 }
 
+export interface MemberAutoAccountOpeningModel{
+    AccType: number;
+    Description: string;
+}
 
+
+export class  MemberInfoForAccountOpeningModel{
+    MemType: number;
+    MemNo: number;
+    AccType: number;
+}
+
+export class GenerateNewAccountModel{
+    AccType: number;
+    Description: string;
+    NewAccNo: number;
+}
 
