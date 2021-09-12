@@ -2,7 +2,7 @@
     <h4 class="border p-3 text-center">Approve Member Application</h4>
     <form class="mx-auto mt-1 mt-5 border col-md-12 main-container">
         <p class="text-center">Select Auto New Account Opening</p>
-        <div class="mx-auto   mb-3 col-md-12 infoTable">
+        <div class="mx-auto  mb-3 col-md-12 infoTable">
             <table *ngIf="accTypeMemberInfo.length != 0 && !updateCLick" id="Data">
                 <tr>
                     <th>Check/Uncheck</th>
@@ -96,11 +96,12 @@
                         </select></td>
                     <td><input type="text"></td>
                     <td>{{item.NewAccNo}}</td>
-                    <td><button *ngIf="item.NewAccNo!=0">test</button></td>
+                    <td><button *ngIf="item.NewAccNo!=0" class="btn nominee__btn">Nominee</button></td>
                 </tr>
             </table>
         </div>
 
-        <button (click)="postAllMeminfo()">Update</button>
+        <button *ngIf="showUpdateBtn" (click)="postAllMeminfo()" class="btn my-3 ml-3 update__btn"
+            [disabled]="newAccTypeMemberInfo.length != 0 && updateCLick">Update</button>
     </form>
 </app-main-wrapper>

@@ -6,7 +6,7 @@
   
   #Data td, #Data th {
     border: 1px solid #ddd;
-    padding: 8px;
+    padding: 5px;
     text-align: center;
   }
   
@@ -23,4 +23,28 @@
     background-color: #0069AA;
     color: white;
     text-align: center;
+  }
+
+  .update__btn {
+    padding: 8px 35px !important;
+    border-radius: 37px !important;
+    background: #0069AA;
+    color: #fff;
+  }
+  
+  .update__btn:focus {
+    outline: none !important;
+    box-shadow: none !important;
+  }
+
+  .nominee__btn {
+    padding: 5px 15px !important;
+    border-radius: 37px !important;
+    background: green;
+    color: #fff;
+  }
+  
+  .nominee__btn:focus {
+    outline: none !important;
+    box-shadow: none !important;
   }

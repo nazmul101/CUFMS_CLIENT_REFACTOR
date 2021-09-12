@@ -14,6 +14,7 @@ import { GenerateNewAccountModel, MemberAutoAccountOpeningModel, MemberInfoForAc
 export class AutoNewAccountOpenningComponent implements OnInit {
   module: string = "1";
   updateCLick: boolean = false;
+  showUpdateBtn: boolean = false;
   applicationNo: any;
   applicationList = [];
   approveMemberInfo = [];
@@ -102,6 +103,7 @@ export class AutoNewAccountOpenningComponent implements OnInit {
   // Sent Acctype data 
 
   postAcctype(data: any) {
+    this.showUpdateBtn = true;
     this.newAccType = data;
     let selectedCode = this.accTypeDataList.find((x) => x.AccType == data.AccType);
     if (!selectedCode) {
