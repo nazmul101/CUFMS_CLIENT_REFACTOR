@@ -27,6 +27,7 @@ import { BsDatepickerModule } from 'ngx-bootstrap/datepicker';
 import { ApproveMemberApplicationComponent } from './pages/approve-member-application/approve-member-application.component';
 import { AutoNewAccountOpenningComponent } from './pages/approve-member-application/auto-new-account-openning/auto-new-account-openning.component';
 import { DepositAccountListComponent } from './pages/new-loan-application/deposit-account-list/deposit-account-list.component';
+import { AddNomineeComponent } from './pages/approve-member-application/auto-new-account-openning/add-nominee/add-nominee.component';
 
 
 @NgModule({
@@ -51,7 +52,8 @@ import { DepositAccountListComponent } from './pages/new-loan-application/deposi
     VerifyMemberApplicationComponent,
     ApproveMemberApplicationComponent,
     AutoNewAccountOpenningComponent,
-    DepositAccountListComponent
+    DepositAccountListComponent,
+    AddNomineeComponent
   ],
   imports: [
     CommonModule,
