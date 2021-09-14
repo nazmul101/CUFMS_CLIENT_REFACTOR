@@ -1,107 +1,259 @@
 <app-main-wrapper [module]="module">
-    <h4 class="border p-3 text-center">Approve Member Application</h4>
-    <form class="mx-auto mt-1 mt-5 border col-md-12 main-container">
-        <p class="text-center">Select Auto New Account Opening</p>
-        <div class="mx-auto  mb-3 col-md-12 infoTable">
-            <table *ngIf="accTypeMemberInfo.length != 0 && !updateCLick" id="Data">
-                <tr>
-                    <th>Check/Uncheck</th>
-                    <th>A/c Type</th>
-                    <th>A/c Title</th>
-                    <th>Int.Calculation</th>
-                    <th>SMS Service</th>
-                    <th>Old A/c No.</th>
-                    <th>New Account No.</th>
-                    <th>Select</th>
-                </tr>
-                <tr *ngFor="let item of accTypeMemberInfo">
-                    <td><input type="checkbox" (change)="postAcctype(item)"></td>
-                    <td>{{item.AccType}}</td>
-                    <td>{{item.Description}}</td>
-                    <td>
-                        <select>
-                            <option *ngFor="let itemOfInt of intCalculationInfo" [value]="itemOfInt.Id">
-                                {{itemOfInt.Description}}</option>
-                        </select>
-                    </td>
-                    <td>
-                        <select>
-                            <option value="0">No</option>
-                            <option value="1">Yes</option>
-                        </select>
-                    </td>
-                    <td><input type="text"></td>
-                    <td></td>
-                    <td></td>
-                </tr>
-            </table>
-            <!-- Non Member  -->
-            <table *ngIf="accTypeNonMemberInfo.length != 0 && !updateCLick" id="Data">
-                <tr>
-                    <th>Check/Uncheck</th>
-                    <th>A/c Type</th>
-                    <th>A/c Title</th>
-                    <th>Int.Calculation</th>
-                    <th>SMS Service</th>
-                    <th>Old A/c No.</th>
-                    <th>New Account No.</th>
-                    <th>Select</th>
-                </tr>
-                <tr *ngFor="let item of accTypeNonMemberInfo">
-                    <td><input type="checkbox" (change)="postAcctype(item)"></td>
-                    <td>{{item.AccType}}</td>
-                    <td>{{item.Description}}</td>
-                    <td>
-                        <select>
-                            <option *ngFor="let itemOfInt of intCalculationInfo" [value]="itemOfInt.Id">
-                                {{itemOfInt.Description}}</option>
-                        </select>
-                    </td>
-                    <td> <select>
-                            <option selected>No</option>
-                            <option value="">Yes</option>
-                        </select></td>
-                    <td><input type="text"></td>
-                    <td></td>
-                    <td></td>
-                </tr>
-            </table>
-            <!-- New table -->
+  <h4 class="border p-3 text-center">Approve Member Application</h4>
+  <form class="mx-auto mt-1 mt-5 border col-md-12 main-container">
+    <p class="text-center">Select Auto New Account Opening</p>
+    <div class="mx-auto mb-3 col-md-12 infoTable">
+      <table *ngIf="accTypeMemberInfo.length != 0 && !updateCLick" id="Data">
+        <tr>
+          <th>Check/Uncheck</th>
+          <th>A/c Type</th>
+          <th>A/c Title</th>
+          <th>Int.Calculation</th>
+          <th>SMS Service</th>
+          <th>Old A/c No.</th>
+          <th>New Account No.</th>
+          <th>Select</th>
+        </tr>
+        <tr *ngFor="let item of accTypeMemberInfo">
+          <td><input type="checkbox" (change)="postAcctype(item)" /></td>
+          <td>{{ item.AccType }}</td>
+          <td>{{ item.Description }}</td>
+          <td>
+            <select>
+              <option
+                *ngFor="let itemOfInt of intCalculationInfo"
+                [value]="itemOfInt.Id"
+              >
+                {{ itemOfInt.Description }}
+              </option>
+            </select>
+          </td>
+          <td>
+            <select>
+              <option value="0">No</option>
+              <option value="1">Yes</option>
+            </select>
+          </td>
+          <td><input type="text" /></td>
+          <td></td>
+          <td></td>
+        </tr>
+      </table>
+      <!-- Non Member  -->
+      <table *ngIf="accTypeNonMemberInfo.length != 0 && !updateCLick" id="Data">
+        <tr>
+          <th>Check/Uncheck</th>
+          <th>A/c Type</th>
+          <th>A/c Title</th>
+          <th>Int.Calculation</th>
+          <th>SMS Service</th>
+          <th>Old A/c No.</th>
+          <th>New Account No.</th>
+          <th>Select</th>
+        </tr>
+        <tr *ngFor="let item of accTypeNonMemberInfo">
+          <td><input type="checkbox" (change)="postAcctype(item)" /></td>
+          <td>{{ item.AccType }}</td>
+          <td>{{ item.Description }}</td>
+          <td>
+            <select>
+              <option
+                *ngFor="let itemOfInt of intCalculationInfo"
+                [value]="itemOfInt.Id"
+              >
+                {{ itemOfInt.Description }}
+              </option>
+            </select>
+          </td>
+          <td>
+            <select>
+              <option selected>No</option>
+              <option value="">Yes</option>
+            </select>
+          </td>
+          <td><input type="text" /></td>
+          <td></td>
+          <td></td>
+        </tr>
+      </table>
+      <!-- New table -->
 
-            <table *ngIf="newAccTypeMemberInfo.length != 0 && updateCLick" id="Data">
-                <tr>
-                    <th>Check/Uncheck</th>
-                    <th>A/c Type</th>
-                    <th>A/c Title</th>
-                    <th>Int.Calculation</th>
-                    <th>SMS Service</th>
-                    <th>Old A/c No.</th>
-                    <th>New Account No.</th>
-                    <th>Select</th>
-                </tr>
-                <tr *ngFor="let item of newAccTypeMemberInfo">
-                    <td *ngIf="item.NewAccNo!=0"><input type="checkbox" checked></td>
-                    <td *ngIf="item.NewAccNo==0"><input type="checkbox"></td>
-                    <td>{{item.AccType}}</td>
-                    <td>{{item.Description}}</td>
-                    <td>
-                        <select>
-                            <option *ngFor="let itemOfInt of intCalculationInfo" [value]="itemOfInt.Id">
-                                {{itemOfInt.Description}}</option>
-                        </select>
-                    </td>
-                    <td> <select>
-                            <option selected>No</option>
-                            <option value="">Yes</option>
-                        </select></td>
-                    <td><input type="text"></td>
-                    <td>{{item.NewAccNo}}</td>
-                    <td><button *ngIf="item.NewAccNo!=0" class="btn nominee__btn" (click)="viewNominee()">Nominee</button></td>
-                </tr>
-            </table>
+      <table *ngIf="newAccTypeMemberInfo.length != 0 && updateCLick" id="Data">
+        <tr>
+          <th>Check/Uncheck</th>
+          <th>A/c Type</th>
+          <th>A/c Title</th>
+          <th>Int.Calculation</th>
+          <th>SMS Service</th>
+          <th>Old A/c No.</th>
+          <th>New Account No.</th>
+          <th>Select</th>
+        </tr>
+        <tr *ngFor="let item of newAccTypeMemberInfo">
+          <td *ngIf="item.NewAccNo != 0">
+            <input
+              type="checkbox"
+              checked
+              [disabled]="newAccTypeMemberInfo.length != 0"
+            />
+          </td>
+          <td *ngIf="item.NewAccNo == 0"><input type="checkbox" /></td>
+          <td>{{ item.AccType }}</td>
+          <td>{{ item.Description }}</td>
+          <td>
+            <select disabled>
+              <option
+                *ngFor="let itemOfInt of intCalculationInfo"
+                [value]="itemOfInt.Id"
+              >
+                {{ itemOfInt.Description }}
+              </option>
+            </select>
+          </td>
+          <td>
+            <select disabled  >
+              <option selected>No</option>
+              <option value="">Yes</option>
+            </select>
+          </td>
+          <td><input type="text" disabled /></td>
+          <td>{{ item.NewAccNo }}</td>
+          <td>
+            <button
+              *ngIf="item.NewAccNo != 0"
+              class="btn nominee__btn"
+              data-toggle="modal"
+              data-target="#exampleModal"
+              type="button"
+            >
+              Nominee
+            </button>
+          </td>
+        </tr>
+      </table>
+    </div>
+
+    <button
+      *ngIf="accTypeDataList.length != 0"
+      (click)="postAllMeminfo()"
+      class="btn my-3 ml-3 update__btn"
+      [disabled]="newAccTypeMemberInfo.length != 0 && updateCLick"
+    
+    >
+      Update
+    </button>
+  </form>
+
+  <!-- Modal -->
+
+  <div
+    class="modal fade bd-example-modal-lg"
+    id="exampleModal"
+    tabindex="-1"
+    role="dialog"
+    aria-labelledby="exampleModalLabel"
+    aria-hidden="true"
+  >
+    <div class="modal-dialog modal-lg" role="document">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="exampleModalLabel">Add Nominee</h5>
+          <button
+            type="button"
+            class="close"
+            data-dismiss="modal"
+            aria-label="Close"
+          >
+            <span aria-hidden="true">&times;</span>
+          </button>
         </div>
-
-        <button *ngIf="showUpdateBtn" (click)="postAllMeminfo()" class="btn my-3 ml-3 update__btn"
-            [disabled]="newAccTypeMemberInfo.length != 0 && updateCLick">Update</button>
-    </form>
+        <div class="modal-body">
+          <div class="col-md-12">
+            <div class="form-group row">
+              <label class="col-md-3 col-form-label">Nominee Name:</label>
+              <div class="col-md-9">
+                <input type="text" class="form-control" />
+              </div>
+            </div>
+            <div class="form-group row">
+              <label class="col-md-3 col-form-label">Address Line1:</label>
+              <div class="col-md-9">
+                <input type="text" class="form-control" />
+              </div>
+            </div>
+            <div class="form-group row">
+              <label class="col-md-3 col-form-label">Village/Native:</label>
+              <div class="col-md-4">
+                <input type="text" class="form-control" />
+              </div>
+              <div class="col-md-5">
+                <select class="form-control">
+                  <option value="0">-Select-</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-group row">
+              <label class="col-md-3 col-form-label">Post Office:</label>
+              <div class="col-md-4">
+                <input type="text" class="form-control" />
+              </div>
+            </div>
+            <div class="form-group row">
+              <label class="col-md-3 col-form-label">Division:</label>
+              <div class="col-md-3">
+                <input type="text" class="form-control" />
+              </div>
+              <label class="col-md-2 col-form-label">Relation:</label>
+              <div class="col-md-4">
+                <input type="text" class="form-control" />
+              </div>
+            </div>
+            <div class="form-group row">
+              <label class="col-md-3 col-form-label">District:</label>
+              <div class="col-md-3">
+                <input type="text" class="form-control" />
+              </div>
+              <label class="col-md-2 col-form-label">Telephone No:</label>
+              <div class="col-md-4">
+                <input type="text" class="form-control" />
+              </div>
+            </div>
+            <div class="form-group row">
+              <label class="col-md-3 col-form-label">Upzila:</label>
+              <div class="col-md-3">
+                <input type="text" class="form-control" />
+              </div>
+              <label class="col-md-2 col-form-label">Mobile No:</label>
+              <div class="col-md-4">
+                <input type="text" class="form-control" />
+              </div>
+            </div>
+            <div class="form-group row">
+              <label class="col-md-3 col-form-label">Thana:</label>
+              <div class="col-md-3">
+                <input type="text" class="form-control" />
+              </div>
+              <label class="col-md-2 col-form-label">E-mail:</label>
+              <div class="col-md-4">
+                <input type="text" class="form-control" />
+              </div>
+            </div>
+            <div class="form-group row">
+              <label class="col-md-3 col-form-label">Share Percentage(%):</label>
+              <div class="col-md-3">
+                <input type="text" class="form-control" />
+              </div>
+              
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-dismiss="modal">
+            Close
+          </button>
+          <button type="button" class="btn btn-primary">Save changes</button>
+        </div>
+      </div>
+    </div>
+  </div>
 </app-main-wrapper>
