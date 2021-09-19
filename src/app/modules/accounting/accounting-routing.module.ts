@@ -20,6 +20,7 @@ import { AutoNewAccountOpenningComponent } from './pages/approve-member-applicat
 import { AddNomineeComponent } from './pages/approve-member-application/auto-new-account-openning/add-nominee/add-nominee.component';
 import { PostOfficeCodeMaintenanceComponent } from './pages/post-office-code-maintenance/post-office-code-maintenance.component';
 import { EditMemberInformationsComponent } from './pages/edit-member-informations/edit-member-informations.component';
+import { PaymentTransactionWithdrawalComponent } from './pages/payment-transaction-withdrawal/payment-transaction-withdrawal.component';
 
 const routes: Routes = [
   { path: '', component: AccountingComponent },
@@ -41,6 +42,7 @@ const routes: Routes = [
   { path: 'cheque-book-register', component: ChequeBookRegisterComponent },
   { path: 'post-office-code-maintenance', component: PostOfficeCodeMaintenanceComponent },
   { path: 'edit-member-informations', component: EditMemberInformationsComponent },
+  { path: 'withdrawal', component: PaymentTransactionWithdrawalComponent },
 ];
 
 @NgModule({
