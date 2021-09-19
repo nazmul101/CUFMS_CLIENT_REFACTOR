@@ -18,6 +18,8 @@ import { VerifyMemberApplicationComponent } from './pages/verify-member-applicat
 import { ApproveMemberApplicationComponent } from './pages/approve-member-application/approve-member-application.component';
 import { AutoNewAccountOpenningComponent } from './pages/approve-member-application/auto-new-account-openning/auto-new-account-openning.component';
 import { AddNomineeComponent } from './pages/approve-member-application/auto-new-account-openning/add-nominee/add-nominee.component';
+import { PostOfficeCodeMaintenanceComponent } from './pages/post-office-code-maintenance/post-office-code-maintenance.component';
+import { EditMemberInformationsComponent } from './pages/edit-member-informations/edit-member-informations.component';
 
 const routes: Routes = [
   { path: '', component: AccountingComponent },
@@ -37,6 +39,8 @@ const routes: Routes = [
   { path: 'generate-new-member-number-list', component: GenerateNewMemberNumberListComponent },
   { path: 'loan-information-report', component: LoanInformationReportComponent },
   { path: 'cheque-book-register', component: ChequeBookRegisterComponent },
+  { path: 'post-office-code-maintenance', component: PostOfficeCodeMaintenanceComponent },
+  { path: 'edit-member-informations', component: EditMemberInformationsComponent },
 ];
 
 @NgModule({

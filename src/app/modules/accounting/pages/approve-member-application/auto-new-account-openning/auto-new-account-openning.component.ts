@@ -1,23 +1,31 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, HostListener, OnInit } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { Router } from '@angular/router';
 import { NgxSpinnerService } from 'ngx-spinner';
-import { first } from 'rxjs/operators';
+import { first, takeUntil } from 'rxjs/operators';
 import { IdDescription } from 'src/app/interfaces/id-description';
 import { ApproveMemberApplicationService } from '../../../services/approve-member-application.service';
 import {
   GenerateNewAccountModel,
+  IVillageDetails,
+  MemberApplicationInputHelp,
   MemberAutoAccountOpeningModel,
   MemberInfoForAccountOpeningModel,
 } from '../../../models/member-application.model';
+import { FormGroup } from '@angular/forms';
+import { MemberApplicationService } from 'src/app/services/member-application.service';
+import { Subject } from 'rxjs';
 
 @Component({
   selector: 'app-auto-new-account-openning',
   templateUrl: './auto-new-account-openning.component.html',
   styleUrls: ['./auto-new-account-openning.component.css'],
 })
+
+
 export class AutoNewAccountOpenningComponent implements OnInit {
   module: string = '1';
+  public inputHelpData: MemberApplicationInputHelp = new MemberApplicationInputHelp();
   updateCLick: boolean = false;
   showUpdateBtn: boolean = false;
   applicationNo: any;
@@ -31,25 +39,50 @@ export class AutoNewAccountOpenningComponent implements OnInit {
   smsServiceInfo = [];
   getMemInfo: any;
   newAccType: any;
+  nomineeForm: FormGroup;
   accTypeDataList: MemberAutoAccountOpeningModel[] = [];
   sentInfoData: MemberInfoForAccountOpeningModel =
     new MemberInfoForAccountOpeningModel();
+  private destroy$: Subject<void> = new Subject<void>();
+  public nomineeVillage:IVillageDetails;
 
   constructor(
     private route: ActivatedRoute,
     private approveMemberApplicationService: ApproveMemberApplicationService,
     private spinner: NgxSpinnerService,
-    private router: Router
+    private router: Router,
+    private applicationService: MemberApplicationService,
   ) {}
 
   ngOnInit(): void {
     // this.test();
+    this.applicationService.getInputHelp().pipe(takeUntil(this.destroy$)).subscribe(data => {
+      this.inputHelpData = data;
+      console.log("this is value of line 63",data)
+    });
     this.getIntCalculationDes();
     this.applicationNo = this.route.snapshot.paramMap.get('source');
     this.getApprovedMemberApplication();
     this.findMemberType();
+ 
   }
 
+// Prevent for reload and close screen
+  @HostListener("window:beforeunload", ["$event"])
+  beforeUnloadHander(event) {
+      this.codeINeedToRun();
+
+      //failed attempts to prevent popup =>
+      event.preventDefault();
+      event.returnValue = null;
+      window.onbeforeunload = function () {
+          return null;
+      };
+      event.stopPropagation();
+  }
+  codeINeedToRun(){
+    console.log("Hello");
+  }
   // Get Member Approve Application information
   getApprovedMemberApplication = () => {
     this.spinner.show();
@@ -194,7 +227,13 @@ export class AutoNewAccountOpenningComponent implements OnInit {
     }
   }
 
-  // viewNominee() {
-  //    this.router.navigate(['accounting/add-nominee-maintenance']);
-  // }
+  onVillage(value:number):any{
+    this.applicationService.GetVillageDetails(value).pipe(takeUntil(this.destroy$)).subscribe(res => {
+      this.nomineeVillage=res;
+      console.log("This is village details", this.nomineeVillage);
+      this.nomineeForm.controls['NomineeVillageCode'].setValue(this.nomineeVillage.VillageCode);
+      this.nomineeForm.controls['NomineeVillage'].setValue(this.nomineeVillage.VillageName);
+    });
+  }
+
 }

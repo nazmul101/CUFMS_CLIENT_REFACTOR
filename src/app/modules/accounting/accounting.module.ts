@@ -28,6 +28,8 @@ import { ApproveMemberApplicationComponent } from './pages/approve-member-applic
 import { AutoNewAccountOpenningComponent } from './pages/approve-member-application/auto-new-account-openning/auto-new-account-openning.component';
 import { DepositAccountListComponent } from './pages/new-loan-application/deposit-account-list/deposit-account-list.component';
 import { AddNomineeComponent } from './pages/approve-member-application/auto-new-account-openning/add-nominee/add-nominee.component';
+import { PostOfficeCodeMaintenanceComponent } from './pages/post-office-code-maintenance/post-office-code-maintenance.component';
+import { EditMemberInformationsComponent } from './pages/edit-member-informations/edit-member-informations.component';
 
 
 @NgModule({
@@ -53,7 +55,9 @@ import { AddNomineeComponent } from './pages/approve-member-application/auto-new
     ApproveMemberApplicationComponent,
     AutoNewAccountOpenningComponent,
     DepositAccountListComponent,
-    AddNomineeComponent
+    AddNomineeComponent,
+    PostOfficeCodeMaintenanceComponent,
+    EditMemberInformationsComponent
   ],
   imports: [
     CommonModule,
