@@ -25,7 +25,11 @@ import { LoanPropertyGuarantorComponent } from './pages/new-loan-application/loa
 import { VerifyMemberApplicationComponent } from './pages/verify-member-application/verify-member-application.component';
 import { BsDatepickerModule } from 'ngx-bootstrap/datepicker';
 import { ApproveMemberApplicationComponent } from './pages/approve-member-application/approve-member-application.component';
+import { AutoNewAccountOpenningComponent } from './pages/approve-member-application/auto-new-account-openning/auto-new-account-openning.component';
 import { DepositAccountListComponent } from './pages/new-loan-application/deposit-account-list/deposit-account-list.component';
+import { AddNomineeComponent } from './pages/approve-member-application/auto-new-account-openning/add-nominee/add-nominee.component';
+import { PostOfficeCodeMaintenanceComponent } from './pages/post-office-code-maintenance/post-office-code-maintenance.component';
+import { EditMemberInformationsComponent } from './pages/edit-member-informations/edit-member-informations.component';
 
 
 @NgModule({
@@ -49,7 +53,11 @@ import { DepositAccountListComponent } from './pages/new-loan-application/deposi
     LoanPropertyGuarantorComponent,
     VerifyMemberApplicationComponent,
     ApproveMemberApplicationComponent,
-    DepositAccountListComponent
+    AutoNewAccountOpenningComponent,
+    DepositAccountListComponent,
+    AddNomineeComponent,
+    PostOfficeCodeMaintenanceComponent,
+    EditMemberInformationsComponent
   ],
   imports: [
     CommonModule,
