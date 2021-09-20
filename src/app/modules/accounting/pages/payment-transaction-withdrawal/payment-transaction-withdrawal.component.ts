@@ -5,7 +5,7 @@ import { ToastrService } from 'ngx-toastr';
 import { Subject } from 'rxjs';
 import { takeUntil } from 'rxjs/operators';
 import { PaymentWithdrawalService } from 'src/app/services/payment-withdrawal.service';
-import { IAccountDetails, WithdrawalViewModel } from '../../models/payment-withdrawal.model';
+import { IAccountDetails, WithdrawalInputHelpViewModel } from '../../models/payment-withdrawal.model';
 import { PaymentWithdrawalEventService } from '../../services/payment-withdrawal-event-service';
 
 @Component({
@@ -17,7 +17,7 @@ export class PaymentTransactionWithdrawalComponent implements OnInit , OnDestroy
   module:string = "1";
   paymentWithdrawalForm:FormGroup;
   private destroy$: Subject<void> = new Subject<void>();
-  public viewData:WithdrawalViewModel=new WithdrawalViewModel();
+  public viewData:WithdrawalInputHelpViewModel=new WithdrawalInputHelpViewModel();
   public detailsData:IAccountDetails; 
   
   constructor(private fb: FormBuilder,
@@ -25,7 +25,7 @@ export class PaymentTransactionWithdrawalComponent implements OnInit , OnDestroy
     private pService: PaymentWithdrawalService,
     private spinner: NgxSpinnerService) {
       this.detailsData={
-        Success:false
+        Success:true
       }
   }
 
@@ -46,7 +46,6 @@ export class PaymentTransactionWithdrawalComponent implements OnInit , OnDestroy
       OldAccountNo: new FormControl(''),
       ManualAccountNo: new FormControl(''),
       MemberNo: new FormControl(''),
-      AccountNo: new FormControl(''),
       TransactionTypeCode: new FormControl(''),
       TransactionType: new FormControl('0'),
       VoucherOrChqNo: new FormControl(''),
@@ -71,6 +70,9 @@ export class PaymentTransactionWithdrawalComponent implements OnInit , OnDestroy
 
   onMemberChange():void{
     this.spinner.show();
+    var fValue=this.paymentWithdrawalForm.value;
+    this.viewData.AccountTypeId=fValue.AccountType;
+    this.viewData.MemberNo=fValue.MemberNo;
     this.pService.GetDetailsByMember(this.viewData).pipe(takeUntil(this.destroy$)).subscribe(data => {
       this.spinner.hide();
       this.detailsData=data;

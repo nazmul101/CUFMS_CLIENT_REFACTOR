@@ -1,5 +1,6 @@
 import { IdDescription } from "src/app/interfaces/id-description";
 
+
 export class WithdrawalViewModel{
     ShowGLBankCode:boolean;
     ShowChqNo:boolean;
@@ -26,11 +27,15 @@ export class WithdrawalViewModel{
     StepsFlag:string;
     AccountTypeId?:number;
     MemberNo?:number;
-    
-    AccountTypeList: IdDescription[];
-    TransactionTypeList:IdDescription[];
+
     AccountDetails: IAccountDetails;
 }
+
+export class WithdrawalInputHelpViewModel extends WithdrawalViewModel{
+    AccountTypeList: IdDescription[];
+    TransactionTypeList:IdDescription[];
+}
+
 
 export interface IAccountDetails{
     Success:boolean;

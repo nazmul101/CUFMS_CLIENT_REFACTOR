@@ -4,7 +4,7 @@ import { Injectable } from '@angular/core';
 import { Observable, throwError } from 'rxjs';
 import { retry, catchError, tap, map } from 'rxjs/operators';
 import { environment } from 'src/environments/environment';
-import { IAccountDetails, WithdrawalViewModel } from '../modules/accounting/models/payment-withdrawal.model';
+import { IAccountDetails, WithdrawalInputHelpViewModel, WithdrawalViewModel } from '../modules/accounting/models/payment-withdrawal.model';
 
 @Injectable({
     providedIn: 'root'
@@ -15,7 +15,7 @@ import { IAccountDetails, WithdrawalViewModel } from '../modules/accounting/mode
     constructor(private httpClient: HttpClient) { }
   
     public GetInputHelp() {
-      return this.httpClient.get<WithdrawalViewModel>(this.apiAction+"GetInputHelpData");
+      return this.httpClient.get<WithdrawalInputHelpViewModel>(this.apiAction+"GetInputHelpData");
     }
     
     

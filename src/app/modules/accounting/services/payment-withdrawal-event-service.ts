@@ -1,17 +1,17 @@
 import { FormGroup } from "@angular/forms";
 import { SelectListFilter } from "src/app/filters/select-list-filter";
 import { IdDescription } from "src/app/interfaces/id-description";
-import { WithdrawalViewModel } from "../models/payment-withdrawal.model";
+import { WithdrawalInputHelpViewModel } from "../models/payment-withdrawal.model";
 
 
 export class PaymentWithdrawalEventService{
 
-    private readonly inputHelpData:WithdrawalViewModel;
+    private readonly inputHelpData:WithdrawalInputHelpViewModel;
     paymentWithdrawalForm: FormGroup;
     inputFieldValue:string='';
     ddlValue:number=0;
 
-    constructor(_paymentWithdrawalForm: FormGroup,_inputHelp:WithdrawalViewModel){
+    constructor(_paymentWithdrawalForm: FormGroup,_inputHelp:WithdrawalInputHelpViewModel){
         this.inputHelpData=_inputHelp;
         this.paymentWithdrawalForm=_paymentWithdrawalForm;
     }
