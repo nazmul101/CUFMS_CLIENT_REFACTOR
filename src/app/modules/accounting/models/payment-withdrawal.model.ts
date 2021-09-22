@@ -50,7 +50,40 @@ export interface IAccountDetails{
     ShowDepositTransactionPanel?:boolean;
     ShowGroupAccInfo?:boolean;
     AccountNo?:string;
-    GroupAccountList?:WithdrawGroupAccountModel []
+    GroupAccountList?:WithdrawGroupAccountModel [],
+
+    CtrlAccType?:number;
+    AccStatus?:string;
+    AccAtyClass?:string;
+    OldAccountNo?:string;
+    LadgerBalance?:string;
+    HoldBalanceDr?:string;
+    HoldBalanceCr?:string;
+    Balance?:string;
+    LienAmt?:string;
+    SancAmount?:string;
+    AvailLimit?:string;
+    DisbAmt?:string;
+    IntRate?:string;
+    InstlAmt?:string;
+    NoInstl?:string;
+    CertNo?:string;
+    DepositAmount?:string;
+    TotalDeposit?:string;
+    Period?:string;
+    AccEffectDate?:string;
+    OpenDate?:string;
+    LastTrnDate?:string;
+    MatruityDate?:string;
+    AccDepRoundingBy?:string;
+    OrgTrnCode?:string;
+    RoundFlag?:number;
+    MinBalanceAmt?:number;
+    CorrAccType?:number;
+    CorrAccNo?:number;
+    SpInstruction?:string;
+    CorrTrnCode?:string;
+    TrfBalance?:string;
 }
 
 export interface WithdrawGroupAccountModel{

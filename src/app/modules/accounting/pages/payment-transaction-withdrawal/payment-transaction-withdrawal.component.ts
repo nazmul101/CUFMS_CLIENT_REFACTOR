@@ -76,6 +76,7 @@ export class PaymentTransactionWithdrawalComponent implements OnInit , OnDestroy
     this.pService.GetDetailsByMember(this.viewData).pipe(takeUntil(this.destroy$)).subscribe(data => {
       this.spinner.hide();
       this.detailsData=data;
+      this.paymentWithdrawalForm.controls['OldAccountNo'].setValue(data.OldAccountNo);
       if(!data.Success){
         this.toaster.warning(data.Message);
       }
