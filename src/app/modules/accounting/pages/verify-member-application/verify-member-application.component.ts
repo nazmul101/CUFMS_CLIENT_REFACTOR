@@ -5,6 +5,7 @@ import { first } from 'rxjs/operators';
 import { HouseKeepingService } from 'src/app/modules/house-keeping/house-keeping.service';
 import { MemberRejectedCode, MemberVerifyCode } from 'src/app/modules/Models/HoseKeepingModel';
 import { VerifyMemberApplicationService } from '../../services/verify-member-application.service';
+import { ToastrService } from 'ngx-toastr';
 
 @Component({
   selector: 'app-verify-member-application',
@@ -22,7 +23,7 @@ export class VerifyMemberApplicationComponent implements OnInit {
   displayRejectData: boolean = false;
   ApplicationNoVerify: any;
   ApplicationNoReject: any;
-  constructor(private houseKeepingService: HouseKeepingService, private verifyMemberApplicationService: VerifyMemberApplicationService, private spinner: NgxSpinnerService) { }
+  constructor(private houseKeepingService: HouseKeepingService, private verifyMemberApplicationService: VerifyMemberApplicationService, private spinner: NgxSpinnerService, private toastr: ToastrService) { }
 
   ngOnInit(): void {
     this.getVerifyDataList();
@@ -88,7 +89,10 @@ export class VerifyMemberApplicationComponent implements OnInit {
       dataCheck.ApplicationNoVerify = this.ApplicationNoVerify;
       dataCheck.MVerifyCode = verifyData.selectedVerifyCode;
       dataCheck.MVerifyDescription = selectedCode.MVerifyDescription;
-      this.verifyMemberApplication(dataCheck);
+      if (confirm("Do you want to Verify Application??")) {
+        this.verifyMemberApplication(dataCheck);
+      }
+
     }
     console.log(dataCheck);
   }
@@ -100,6 +104,7 @@ export class VerifyMemberApplicationComponent implements OnInit {
       this.getMemberApplicationData();
       this.initializeForm();
       this.spinner.hide();
+      this.toastr.success("Verifiyed Application No " + this.ApplicationNoVerify, "Success");
     }, err => {
       this.spinner.hide();
     })
@@ -145,7 +150,9 @@ export class VerifyMemberApplicationComponent implements OnInit {
       dataCheck.ApplicationNoReject = this.ApplicationNoReject;
       dataCheck.MRejectCode = rejectData.selectedRejectCode;
       dataCheck.MRejectDescription = selectedCode.MRejectDescription;
-      this.rejectMemberApplication(dataCheck);
+      if (confirm("Do you want to Reject Member Application??")) {
+        this.rejectMemberApplication(dataCheck);
+      }
     }
     console.log(dataCheck);
   }
@@ -158,6 +165,7 @@ export class VerifyMemberApplicationComponent implements OnInit {
       this.getMemberApplicationData();
       this.initializeForm();
       this.spinner.hide();
+      this.toastr.error("Reject Applicayion No " + this.ApplicationNoReject, "Warning");
     }, err => {
       this.spinner.hide();
     })

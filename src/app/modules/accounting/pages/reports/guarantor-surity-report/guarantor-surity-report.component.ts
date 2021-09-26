@@ -1,4 +1,3 @@
-
 import { Component, OnDestroy, OnInit } from '@angular/core';
 import { NgxSpinnerService } from 'ngx-spinner';
 import { first, takeUntil } from 'rxjs/operators';
@@ -7,30 +6,109 @@ import { environment } from 'src/environments/environment';
 
 import { Subject } from 'rxjs';
 import { ReportCommonService } from 'src/app/services/report-common.service';
-import { ReportCommonModel } from 'src/app/Models/report-common.model';
+import {
+  ReportCommonModel,
+  ReportKeyValue,
+} from 'src/app/Models/report-common.model';
 import { ReportEnum } from 'src/app/enums/report-enum';
+import { FormGroup, FormControl } from '@angular/forms';
+import { LoanInfoReportService } from 'src/app/services/loan-info-report.service';
+import { MemberDetailsCode } from 'src/app/interfaces/loan-info-report';
+import { ToastrService } from 'ngx-toastr';
 
 @Component({
   selector: 'app-guarantor-surity-report',
   templateUrl: './guarantor-surity-report.component.html',
-  styleUrls: ['./guarantor-surity-report.component.css']
+  styleUrls: ['./guarantor-surity-report.component.css'],
 })
-export class GuarantorSurityReportComponent implements OnInit, OnDestroy  {
-  module:string = "1";
+export class GuarantorSurityReportComponent implements OnInit, OnDestroy {
+  module: string = '1';
   iFrameUrl: SafeResourceUrl;
   displayIFrame = false;
+  LoanGurantorReportForm: FormGroup;
   private destroy$: Subject<void> = new Subject<void>();
-  private reportModel: ReportCommonModel=new ReportCommonModel();
-  constructor(private spinner: NgxSpinnerService,
+  private reportModel: ReportCommonModel = new ReportCommonModel();
+  public MemberDetailsList: MemberDetailsCode = new MemberDetailsCode();
+  constructor(
+    private spinner: NgxSpinnerService,
     private sanitizer: DomSanitizer,
-    private aService:ReportCommonService) { 
-      this.reportModel.ReportName="LoanGurantor";
-      this.reportModel.Values=[]; 
-    }
+    private loanInfoReportService: LoanInfoReportService,
+    private aService: ReportCommonService,
+    private toastr: ToastrService
+  ) {
+    this.reportModel.ReportName = 'LoanGurantor';
+    this.reportModel.Values = [];
+  }
 
   ngOnInit(): void {
-    this.getReportToken();
-    this.displayIFrame = true;
+    this.initializeForm();
+  }
+
+  private initializeForm() {
+    this.LoanGurantorReportForm = new FormGroup({
+      MemNo: new FormControl(''),
+      MemName: new FormControl(''),
+      IsOldMem: new FormControl(false),
+      IsClosedAcc: new FormControl(false),
+      BranchNo: new FormControl('0'),
+      rbShare: new FormControl('1'),
+      rbGiven: new FormControl('1'),
+    });
+  }
+
+  private setParameter(): void {
+    var fValue = this.LoanGurantorReportForm.value;
+    this.reportModel.Values = [];
+    this.reportModel.Values.push(
+      new ReportKeyValue('MemberNumber', fValue.MemNo)
+    );
+    this.reportModel.Values.push(
+      new ReportKeyValue('BranchNo', this.MemberDetailsList.BranchNo.toString())
+    );
+    this.reportModel.Values.push(
+      new ReportKeyValue('MemType', this.MemberDetailsList.MemType.toString())
+    );
+    this.reportModel.Values.push(
+      new ReportKeyValue('IsClosedAcc', fValue.IsClosedAcc ? '1' : '0')
+    );
+    this.reportModel.Values.push(new ReportKeyValue('rbShare', fValue.rbShare));
+    this.reportModel.Values.push(new ReportKeyValue('rbGiven', fValue.rbGiven));
+  }
+
+  onChangeMemNo(event: any) {
+    let IsOldCheck = this.LoanGurantorReportForm.controls['IsOldMem'].value;
+    console.log(IsOldCheck);
+    let MemNoId = this.LoanGurantorReportForm.controls['MemNo'].value;
+    console.log(MemNoId);
+    if (MemNoId) {
+      this.spinner.show();
+      this.loanInfoReportService
+        .GetMemberDetails(IsOldCheck, MemNoId)
+        .pipe(first())
+        .subscribe(
+          (x: any) => {
+            this.spinner.hide();
+            this.MemberDetailsList = x;
+            // invalid memberno
+            if (this.MemberDetailsList.MemberNo == 0) {
+              this.toastr.error('Invalid Member No!', 'Error');
+            }
+            if (this.MemberDetailsList.MemberName) {
+              this.LoanGurantorReportForm.patchValue({
+                //MemNo: this.MemberDetailsList.MemberNo,
+                MemName: this.MemberDetailsList.MemberName,
+              });
+            }
+            console.log(this.MemberDetailsList);
+            console.log(this.MemberDetailsList.MemberName);
+          },
+          (err) => {
+            this.spinner.hide();
+          }
+        );
+    } else {
+      this.MemberDetailsList = null;
+    }
   }
 
   ngOnDestroy(): void {
@@ -38,26 +116,47 @@ export class GuarantorSurityReportComponent implements OnInit, OnDestroy  {
     this.destroy$.complete();
   }
 
+  // private getReportToken = () => {
+  //   this.spinner.show();
+  //   this.aService
+  //     .getReportToken(this.reportModel)
+  //     .pipe(takeUntil(this.destroy$))
+  //     .subscribe(
+  //       (x) => {
+  //         this.setIframe(x);
+  //         this.spinner.hide();
+  //       },
+  //       (err) => {
+  //         this.spinner.hide();
+  //       }
+  //     );
+  // };
 
- private getReportToken = () => {
+  public getReportToken = () => {
+    this.setParameter();
     this.spinner.show();
-    this.aService.getReportToken(this.reportModel).pipe(takeUntil(this.destroy$)).subscribe(x => {
-      this.setIframe(x);
-      this.spinner.hide();
-    }, err => {
-      this.spinner.hide();
-    })
-  }
+    this.displayIFrame = true;
+    console.log(this.reportModel);
+    this.aService
+      .getReportToken(this.reportModel)
+      .pipe(takeUntil(this.destroy$))
+      .subscribe(
+        (x) => {
+          this.setIframe(x);
+          this.spinner.hide();
+        },
+        (err) => {
+          this.spinner.hide();
+        }
+      );
+  };
 
-  private setIframe=(x:any)=>{
+  private setIframe = (x: any) => {
     var frame = document.querySelector('iframe');
-    frame.contentWindow.postMessage("message", '*');
+    frame.contentWindow.postMessage('message', '*');
 
-    var iFramePath =environment.reportUrl + 'id=' + x.id +'&token=' + x.token;
+    var iFramePath = environment.reportUrl + 'id=' + x.id + '&token=' + x.token;
 
-    this.iFrameUrl = this.sanitizer.bypassSecurityTrustResourceUrl(
-      iFramePath
-    );
-  }
-
+    this.iFrameUrl = this.sanitizer.bypassSecurityTrustResourceUrl(iFramePath);
+  };
 }
