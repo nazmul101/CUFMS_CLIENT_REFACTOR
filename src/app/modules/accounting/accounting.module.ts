@@ -55,17 +55,14 @@ import { PaymentTransactionWithdrawalComponent } from './pages/payment-transacti
     LoanPropertyGuarantorComponent,
     VerifyMemberApplicationComponent,
     ApproveMemberApplicationComponent,
-<<<<<<< HEAD
     DepositAccountListComponent,
     OnlyNumberDirective,
-=======
     AutoNewAccountOpenningComponent,
     DepositAccountListComponent,
     AddNomineeComponent,
     PostOfficeCodeMaintenanceComponent,
     EditMemberInformationsComponent,
     PaymentTransactionWithdrawalComponent
->>>>>>> 34760cdc33c573235b027939f7bc25a1eb336217
   ],
   imports: [
     CommonModule,
