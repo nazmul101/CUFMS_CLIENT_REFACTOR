@@ -5,15 +5,24 @@ import { Observable, throwError } from 'rxjs';
 import { retry, catchError, tap, map } from 'rxjs/operators';
 import { MemberCreateResponse } from '../interfaces/api-response';
 import { environment } from 'src/environments/environment';
-import { LoanAccountTypeViewModel, LoanAmountViewModel, LoanApplicationCreateModel, LoanApplicationInputHelp, LoanMemberViewModel, MemberNameModel } from '../modules/accounting/models/loan-application.model';
+import { ShareGuarantorDetailsModel,LoanAccountTypeViewModel, LoanAmountViewModel, LoanApplicationCreateModel, LoanApplicationInputHelp, LoanMemberViewModel, MemberNameModel } from '../modules/accounting/models/loan-application.model';
 
 @Injectable({
     providedIn: 'root'
   })
   export class LoanApplicationService {
+
+    shareData:any;
+
     readonly apiAction=environment.baseUrl+"Accounting/LoanApplication/";
     
     constructor(private httpClient: HttpClient) { }
+    public setShareData(data){
+      this.shareData = data;
+    }
+    public getShareData(){
+      return this.shareData;
+    }
   
     public GetInputHelp() {
       return this.httpClient.get<LoanApplicationInputHelp>(this.apiAction+"GetInputHelpData");
@@ -36,6 +45,7 @@ import { LoanAccountTypeViewModel, LoanAmountViewModel, LoanApplicationCreateMod
     }
 
     public CalculateInstallmentDetails(data:LoanApplicationCreateModel): Observable<LoanAmountViewModel> {
+      console.log("service data", data);
       return this.httpClient.post<LoanAmountViewModel>(this.apiAction+"CalculateInstallmentDetails", data).pipe(retry(1));
     }
 
@@ -51,5 +61,16 @@ import { LoanAccountTypeViewModel, LoanAmountViewModel, LoanApplicationCreateMod
       return this.httpClient.get<any>(this.apiAction+"GetDepositAccountList");
     }
     
+    public GetShareGuarantorDetails(data:LoanAccountTypeViewModel, memNo:number): Observable<ShareGuarantorDetailsModel>{
+      return this.httpClient.post<ShareGuarantorDetailsModel>(this.apiAction+"GetShareGuarantorDetails?memNo="+memNo,data)
+    }
+
+    public GetDepositGuarantorDetails(memNo:number){
+      return this.httpClient.get<any>(this.apiAction+"GetDepositGuarantorDetails?memNo="+memNo);
+    }
+    
+    public GetDepositAccountAll(BranchNo:number, MemNo:number, MemType: number, AccType:number){
+      return this.httpClient.get<any>(this.apiAction+"GetDepositAccountAll?BranchNo="+BranchNo+"&MemNo="+MemNo+"&MemType="+MemType+"&AccType="+AccType);
+    }
   }
   

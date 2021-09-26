@@ -26,7 +26,7 @@ import { VerifyMemberApplicationComponent } from './pages/verify-member-applicat
 import { BsDatepickerModule } from 'ngx-bootstrap/datepicker';
 import { ApproveMemberApplicationComponent } from './pages/approve-member-application/approve-member-application.component';
 import { DepositAccountListComponent } from './pages/new-loan-application/deposit-account-list/deposit-account-list.component';
-
+import { OnlyNumberDirective } from './services/only-number.directive';
 
 @NgModule({
   declarations: [
@@ -49,7 +49,8 @@ import { DepositAccountListComponent } from './pages/new-loan-application/deposi
     LoanPropertyGuarantorComponent,
     VerifyMemberApplicationComponent,
     ApproveMemberApplicationComponent,
-    DepositAccountListComponent
+    DepositAccountListComponent,
+    OnlyNumberDirective,
   ],
   imports: [
     CommonModule,

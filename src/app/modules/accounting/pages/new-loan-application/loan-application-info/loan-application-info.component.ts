@@ -46,6 +46,7 @@ export class LoanApplicationInfoComponent implements OnInit , OnDestroy {
     this.spinner.show();
     this.applicationService.GetInputHelp().pipe(takeUntil(this.destroy$)).subscribe(data => {
       this.inputHelpData = data;
+      console.log("input help", data);
       this.loanInfoForm.controls['ApplicationDate'].setValue(data.ApplicationDate);
       this.loanAppEventService=new LoanApplicationEventService(this.loanInfoForm,this.inputHelpData);
       this.spinner.hide();
@@ -58,6 +59,8 @@ export class LoanApplicationInfoComponent implements OnInit , OnDestroy {
     this.applicationService.GetLoanAccountTypeDetails(value).pipe(takeUntil(this.destroy$)).subscribe(data => {
       this.spinner.hide();
       this.accountTypeDetails=data;
+      console.log("loan acc type details", data);
+      this.applicationService.setShareData(data);
       if(!data.Success){
         this.toaster.warning(data.Message);
         return;
@@ -91,6 +94,7 @@ export class LoanApplicationInfoComponent implements OnInit , OnDestroy {
     this.applicationService.GetLoanMemberDetails(fValue.LoanMemberNo,fValue.LoanAccountTypeCode).pipe(takeUntil(this.destroy$)).subscribe(data => {
       this.loanAppEventService.setLoanMemberDetails(data);
       this.memberDetails=data;
+      console.log("loan member details", data);
       this.hideShowModel.ShowCorrAccNo=data.ShowCorrAccNo;
       if(!data.Success){
         this.toaster.warning(data.Message);
@@ -113,6 +117,7 @@ private getCreateModel():any{
     this.spinner.show();
     this.applicationService.CalculateInstallmentDetails(this.getCreateModel()).pipe(takeUntil(this.destroy$)).subscribe(data => {
       this.loanAppEventService.setLoanDetails(data);
+      console.log("calculate installment details", data);
       if(!data.Success){
         this.toaster.warning(data.Message);
       }
@@ -124,6 +129,7 @@ private getCreateModel():any{
     this.spinner.show();
     this.applicationService.CalculateByNoOfLoan(this.getCreateModel()).pipe(takeUntil(this.destroy$)).subscribe(data => {
       this.loanAppEventService.setDetailsByInstallmentNo(data);
+      console.log("calculate by no of loan", data);
       if(!data.Success){
         this.toaster.warning(data.Message);
       }
@@ -134,6 +140,7 @@ private getCreateModel():any{
   public onSuretyMemberNo():void{
     this.applicationService.GetMemberByMemNo(this.loanInfoForm.value.LoanSuretyMemNo).pipe(takeUntil(this.destroy$)).subscribe(data => {
       this.loanAppEventService.setSuretyMemberName(data);
+      console.log("get member by mem no", data);
     });
   }
 

@@ -5,9 +5,9 @@
           <h3 class="card-title text-white mb-0">New Loan Application</h3>
         </div>
         <div class="row card-body">
-          <div class="col-xl-8 col-md-8">
+          <div class="col-md-12 col-xl-12">
   
-            <ul class="nav nav-pills navtab-bg nav-justified">
+            <ul class="nav nav-pills navtab-bg nav-justified col-md-8">
               <li class="nav-item">
                   <a href="#loan-application-b1" data-toggle="tab" aria-expanded="false" class="nav-link active">
                       <span class="d-block d-sm-none"><i class="mdi mdi-home-variant-outline font-18"></i></span>
@@ -35,25 +35,29 @@
             </ul>
 
           <div class="tab-content" style="margin-top: 20px;">
-            <div class="tab-pane active" id="loan-application-b1">
+            <div class="tab-pane active col-md-8" id="loan-application-b1">
               <app-loan-application-info formGroupName="loanInfo"></app-loan-application-info>
             </div>
             <div class="tab-pane" id="share-guarantor-b1">
-              
+              <app-loan-share-guarantor formGroupName="shareGuarantorInfo" (callParentFunction)="parentFunction($event)"></app-loan-share-guarantor>
             </div>
             <div class="tab-pane" id="deposit-guarantor-b1">
-              
+              <app-loan-deposit-guarantor formGroupName = "depositGuarantorInfo" (callParentFunction)="parentFunction($event)"></app-loan-deposit-guarantor>
             </div>
             <div class="tab-pane" id="property-guarantor-b1">
-              
+              <app-loan-property-guarantor formGroupName = "propertyGuarantorInfo"  (callParentFunction)="parentFunction($event)"></app-loan-property-guarantor>
             </div>
           </div>
-
           <div class="row">
           <div class="col-md-3">&nbsp;</div>
-          <div class="col-md-3">
+          <div class="col-md-3 pt-4">
             <button type="button" class="btn btn-success" (click)="onCreate()">Submit</button>
           </div>
+          </div>
+          <div class="row m-3">
+            <div class="h3 mx-auto">
+              Total Gauranty: {{totalGuaranty}}
+            </div>
           </div>
         </div>
         </div>
