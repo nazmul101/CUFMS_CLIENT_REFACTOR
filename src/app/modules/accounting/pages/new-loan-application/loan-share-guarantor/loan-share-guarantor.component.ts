@@ -24,6 +24,7 @@ export class LoanShareGuarantorComponent implements OnInit {
   public accountTypeDetails:LoanAccountTypeViewModel=new LoanAccountTypeViewModel();
   public dataList:ShareGuarantorDetailsModel[] = [];
   public totalShare:number = 0;
+  loanMemberNo:string;
 
   constructor(private rootFormGroup: FormGroupDirective,
     private applicationService: LoanApplicationService,
@@ -32,6 +33,8 @@ export class LoanShareGuarantorComponent implements OnInit {
     private toaster: ToastrService) { }
 
   ngOnInit(): void {
+    this.applicationService.currentLoanMemberNo.subscribe(data=> this.dataList = data);
+    this.applicationService.currentTotalShare.subscribe(data=> this.totalShare = data);
     this.parentForm = this.rootFormGroup.control.get(this.formGroupName) as FormGroup;
     this.shareGuarantorInfoForm = new FormGroup({
       MemberNo: new FormControl(''),
@@ -47,11 +50,13 @@ export class LoanShareGuarantorComponent implements OnInit {
   }
 
   public onMemberNoChange():void{
+    console.log(this.dataList);
     var fValue = this.shareGuarantorInfoForm.value;
     this.accountTypeDetails = this.applicationService.getShareData();
     if(this.accountTypeDetails){
       this.applicationService.GetShareGuarantorDetails(this.accountTypeDetails,fValue.MemberNo).pipe(takeUntil(this.destroy$)).subscribe(data=>{
         this.memberDetails = data;
+        console.log(data);
         if(this.memberDetails.Success==false){
           this.toaster.warning(data.Message);
           this.loanShareGuarantorService.setShareGuarantorDetails(data);
@@ -66,8 +71,6 @@ export class LoanShareGuarantorComponent implements OnInit {
       var data = new ShareGuarantorDetailsModel();
       this.loanShareGuarantorService.setShareGuarantorDetails(data);
     }
-    
-
   }
   public addShareData():void{
     if(this.shareGuarantorInfoForm.value.MemberNo == this.memberDetails.MemberNo){

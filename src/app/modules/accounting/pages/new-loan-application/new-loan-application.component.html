@@ -36,7 +36,7 @@
 
           <div class="tab-content" style="margin-top: 20px;">
             <div class="tab-pane active col-md-8" id="loan-application-b1">
-              <app-loan-application-info formGroupName="loanInfo"></app-loan-application-info>
+              <app-loan-application-info formGroupName="loanInfo" (callParentFunction)="parentFunction($event)"></app-loan-application-info>
             </div>
             <div class="tab-pane" id="share-guarantor-b1">
               <app-loan-share-guarantor formGroupName="shareGuarantorInfo" (callParentFunction)="parentFunction($event)"></app-loan-share-guarantor>

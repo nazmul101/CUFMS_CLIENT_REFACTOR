@@ -17,7 +17,11 @@ export class DepositAccountListComponent implements OnInit, OnDestroy {
 
   ngOnInit(): void {
     this.applicationService.GetDepositAccountList().pipe(takeUntil(this.destroy$)).subscribe(data => {
-      this.itemList=data;
+      for(let i=0;i<data.length;i++){
+        if(data[i].AccType!='111'){
+          this.itemList.push(data[i]);
+        }
+      }
     });
   }
   ngOnDestroy(): void {

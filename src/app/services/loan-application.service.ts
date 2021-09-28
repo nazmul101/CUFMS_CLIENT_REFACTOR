@@ -1,7 +1,7 @@
 
 import { HttpClient, HttpErrorResponse  } from '@angular/common/http';
 import { Injectable } from '@angular/core';
-import { Observable, throwError } from 'rxjs';
+import { Observable, throwError, Subject, BehaviorSubject } from 'rxjs';
 import { retry, catchError, tap, map } from 'rxjs/operators';
 import { MemberCreateResponse } from '../interfaces/api-response';
 import { environment } from 'src/environments/environment';
@@ -12,11 +12,27 @@ import { ShareGuarantorDetailsModel,LoanAccountTypeViewModel, LoanAmountViewMode
   })
   export class LoanApplicationService {
 
+     
+    public dataList = new BehaviorSubject<[]>([]);
+    currentLoanMemberNo = this.dataList.asObservable(); 
+
+    public totalShare = new BehaviorSubject<number>(0);
+    currentTotalShare = this.totalShare.asObservable();
+
     shareData:any;
 
     readonly apiAction=environment.baseUrl+"Accounting/LoanApplication/";
     
     constructor(private httpClient: HttpClient) { }
+
+    changeLoanMemberNo(member:any){
+      this.dataList.next(member);
+    }
+
+    changeTotalShare(data:number){
+      this.totalShare.next(data);
+    }
+
     public setShareData(data){
       this.shareData = data;
     }
@@ -36,8 +52,8 @@ import { ShareGuarantorDetailsModel,LoanAccountTypeViewModel, LoanAmountViewMode
       return this.httpClient.post<MemberCreateResponse>(this.apiAction+"Update", data).pipe(retry(1));
     }
   
-    public GetLoanMemberDetails(memNo:number,accTypeId:number) {
-      return this.httpClient.get<LoanMemberViewModel>(this.apiAction+"GetLoanMemberDetails?memNo="+memNo+"&accTypeId="+accTypeId);
+    public GetLoanMemberDetails(memNo:number,accTypeId:number,shareGuaranteeNo:number, shareGuaranteeMonth:number) {
+      return this.httpClient.get<LoanMemberViewModel>(this.apiAction+"GetLoanMemberDetails?memNo="+memNo+"&accTypeId="+accTypeId+"&shareGuranteeNo="+shareGuaranteeNo+"&shareGuranteeMonth="+shareGuaranteeMonth);
     }
 
     public GetLoanAccountTypeDetails(accTypeId:number) {

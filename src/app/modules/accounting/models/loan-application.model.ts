@@ -92,6 +92,7 @@ export class LoanMemberViewModel{
     IsLoanDefaulter:boolean;
     PrevLoanRecord:string;
     TotalDeposit?:number;
+    ShareGuarantorData: ShareGuarantorDetailsModel;
 }
 
 

@@ -86,6 +86,7 @@ export class LoanDepositGuarantorComponent implements OnInit {
             this.depositGuarantorInfoForm.controls['AccountType'].setValue('');
           }
           else{
+            console.log(data);
             this.depositGuarantorInfoForm.controls['AccountTypeDescription'].setValue(data.AccountTypeDescription);
             this.depositGuarantorInfoForm.controls['AccountNo'].setValue(data.AccountNo);
             this.depositGuarantorInfoForm.controls['TotalLienAmount'].setValue(data.TotalLienAmount);
