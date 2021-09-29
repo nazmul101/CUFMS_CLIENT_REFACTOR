@@ -83,6 +83,7 @@
                   bsDatepicker 
                   formControlName="DateOfBirth"
                   (ngModelChange)="onBirthDateChange(memberApplicationForm.value.DateOfBirth)"
+                  autocomplete="off"
                   [bsConfig]="{ dateInputFormat: 'DD/MM/YYYY' }"
                 >
               </div>

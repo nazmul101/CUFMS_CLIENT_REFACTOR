@@ -31,10 +31,16 @@
             <input appOnlyNumber  type="text" class="form-control desc-input" (change)="onMemberNoChange()" formControlName="MemberNo">
         </div>
         <div class="col-md-1 mt-2 pr-1 mr-0 pl-0 ml-0">
-            <input appOnlyNumber type="text" class="form-control desc-input" (change)="onAccountNoChange()" formControlName="AccountType">
+            <input appOnlyNumber type="text" class="form-control desc-input" (change)="onAccountTypeChange()" formControlName="AccountType">
         </div>
         <div class="col-md-2 mt-2 ml-1 pr-1 mr-0 pl-0 ml-0">
-            <input appOnlyNumber type="text" class="form-control desc-input" formControlName="AccountNo">
+            <input *ngIf="depositData.length<=1" type="text" class="form-control desc-input" formControlName="AccountNo">
+            <select *ngIf="depositData.length>1" appOnlyNumber class="form-control pt-0" formControlName="AccountNo"
+                (change)="onAccountNoChange(depositGuarantorInfoForm.value.AccountNo)">
+                <option value="0">-Select-</option>
+                <option *ngFor="let item of depositData" [value]="item.AccountNo">{{item.AccountNo}}
+                </option>
+            </select>
         </div>
         <div class="col-md-2 mt-2 ml-1 pr-1 mr-0 pl-0 ml-0">
             <input appOnlyNumber type="text" class="form-control desc-input" (change)="onLienAmountChange()" formControlName="LienAmount">

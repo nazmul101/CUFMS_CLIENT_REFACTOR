@@ -9,7 +9,7 @@ export class NewLoanApplicationService {
 
   constructor() { } 
 
-  public setNewLoanApplication(data){
+  public setNewLoanApplication(data:any){
     this.newLoanApplication.ApplicationDate = data.loanInfo.ApplicationDate;
     this.newLoanApplication.MemType = data.loanInfo.MemType;
     this.newLoanApplication.LoanAccountTypeCode = data.loanInfo.LoanAccountTypeCode;
