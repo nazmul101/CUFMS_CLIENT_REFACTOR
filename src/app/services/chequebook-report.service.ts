@@ -5,6 +5,7 @@ import { environment } from 'src/environments/environment';
 import {
   ChequeBookReportInputHelp,
   ChequeBookReportAccTypeDetails,
+  ChequeBookReportAccNoDetails,
 } from '../Models/chequebook-report.model';
 import { createUrl } from '../utility/common';
 
@@ -30,6 +31,17 @@ export class ChequeBookReportService {
       //   '${data}'
       createUrl(
         `Reports/ChequeBookReport/GetAccountTypeDetails?accTypeCode=${data}`
+      )
+    );
+  }
+
+  getAccountNo(
+    memdata: any,
+    accdata: any
+  ): Observable<ChequeBookReportAccNoDetails> {
+    return this.httpClient.get<ChequeBookReportAccNoDetails>(
+      createUrl(
+        `Reports/ChequeBookReport/GetAccountNo?MemNo=${memdata}&accTypeCode=${accdata}`
       )
     );
   }
