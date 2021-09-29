@@ -16,6 +16,7 @@ import { MemberDetailsCode } from 'src/app/interfaces/loan-info-report';
 import {
   ChequeBookReportInputHelp,
   ChequeBookReportAccTypeDetails,
+  ChequeBookReportAccNoDetails,
 } from 'src/app/Models/chequebook-report.model';
 import { ToastrService } from 'ngx-toastr';
 import { DatePipe } from '@angular/common';
@@ -31,9 +32,12 @@ export class ChequeBookRegisterComponent implements OnInit, OnDestroy {
   displayIFrame = false;
   chbIsAllMemberStatus: any;
   chbIsAllDateStatus: any;
+  IsAccNoCodeDisabled: any;
+  IsAccNoDisabled: any;
   ChequeBookReportByGroupForm: FormGroup;
   public inputHelpData: ChequeBookReportInputHelp = new ChequeBookReportInputHelp();
   public inputHelpDetails: ChequeBookReportAccTypeDetails = new ChequeBookReportAccTypeDetails();
+  public inputHelpAccNoDetails: ChequeBookReportAccNoDetails = new ChequeBookReportAccNoDetails();
   private destroy$: Subject<void> = new Subject<void>();
   private reportModel: ReportCommonModel = new ReportCommonModel();
   constructor(
@@ -45,6 +49,7 @@ export class ChequeBookRegisterComponent implements OnInit, OnDestroy {
     public datepipe: DatePipe
   ) {
     this.reportModel.ReportName = 'ChequeBookReportByGroup';
+    //this.reportModel.ReportName = 'ChequeBookReportList';
     this.reportModel.Values = [];
   }
 
@@ -83,6 +88,9 @@ export class ChequeBookRegisterComponent implements OnInit, OnDestroy {
   private initializeForm() {
     this.chbIsAllMemberStatus = true;
     this.chbIsAllDateStatus = true;
+    // this.IsAccNoCodeDisabled = true;
+    this.IsAccNoDisabled = true;
+
     this.ChequeBookReportByGroupForm = new FormGroup({
       IsAllMember: new FormControl('true'),
       MemNo: new FormControl(''),
@@ -91,6 +99,8 @@ export class ChequeBookRegisterComponent implements OnInit, OnDestroy {
       IsAllDate: new FormControl('true'),
       IssueFromDate: new FormControl(''),
       IssueToDate: new FormControl(''),
+
+      AccNo: new FormControl('0'),
     });
   }
 
@@ -99,9 +109,17 @@ export class ChequeBookRegisterComponent implements OnInit, OnDestroy {
     if (e) {
       this.chbIsAllMemberStatus = true;
       this.ChequeBookReportByGroupForm.get('MemNo').disable();
+      this.IsAccNoDisabled = true;
+      this.chbIsAllMemberStatus = true;
+      this.chbIsAllDateStatus = true;
+      this.ChequeBookReportByGroupForm.controls['MemNo'].setValue('');
+      this.ChequeBookReportByGroupForm.controls['AccNo'].setValue('0');
     } else {
       this.chbIsAllMemberStatus = false;
+
       this.ChequeBookReportByGroupForm.get('MemNo').enable();
+      this.ChequeBookReportByGroupForm.get('AccNo').enable();
+      this.IsAccNoDisabled = false;
     }
   }
   checkIsAllDateValue(e) {
@@ -139,6 +157,12 @@ export class ChequeBookRegisterComponent implements OnInit, OnDestroy {
     this.reportModel.Values.push(
       new ReportKeyValue('IssueToDate', fValue.IssueToDate)
     );
+    this.reportModel.Values.push(new ReportKeyValue('AccNo', fValue.AccNo));
+    if (fValue.IsAllMember) {
+      this.reportModel.ReportName = 'ChequeBookReportByGroup';
+    } else {
+      this.reportModel.ReportName = 'ChequeBookReportList';
+    }
   }
 
   public getReportToken = () => {
@@ -173,6 +197,45 @@ export class ChequeBookRegisterComponent implements OnInit, OnDestroy {
       this.ChequeBookReportByGroupForm.patchValue({
         AccTypeCode: AccTypeId,
       });
+    }
+  }
+
+  onChangeMemNo(event: any) {
+    let memNumber = this.ChequeBookReportByGroupForm.controls['MemNo'].value;
+    let AccTypeCodeId = this.ChequeBookReportByGroupForm.controls['AccTypeCode']
+      .value;
+    console.log(memNumber);
+    console.log(AccTypeCodeId);
+    if (memNumber && AccTypeCodeId) {
+      this.spinner.show();
+      this.chequeBookReportService
+        .getAccountNo(memNumber, AccTypeCodeId)
+        .pipe(takeUntil(this.destroy$))
+        .subscribe((data) => {
+          if (data.AccountNoList.length == 0) {
+            this.spinner.hide();
+            this.toastr.error('Invalid Account Type or Member No!', 'Error');
+            this.ChequeBookReportByGroupForm.patchValue({
+              AccType: 0,
+              AccTypeCode: '',
+              MemNo: '',
+            });
+          } else {
+            this.inputHelpAccNoDetails = data;
+            console.log(this.inputHelpAccNoDetails);
+            this.ChequeBookReportByGroupForm.patchValue({
+              AccNo: this.inputHelpAccNoDetails.AccountNoList[0].Description,
+            });
+
+            this.spinner.hide();
+          }
+
+          (err) => {
+            this.spinner.hide();
+          };
+        });
+    } else {
+      this.toastr.error('Invalid Account Type or Member No!', 'Error');
     }
   }
 

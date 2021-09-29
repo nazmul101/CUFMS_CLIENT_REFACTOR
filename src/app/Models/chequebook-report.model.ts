@@ -8,3 +8,7 @@ export class ChequeBookReportInputHelp {
 export class ChequeBookReportAccTypeDetails {
   AccountTypeDetails: IdDescription[];
 }
+
+export class ChequeBookReportAccNoDetails {
+  AccountNoList: IdDescription[];
+}
