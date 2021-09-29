@@ -32,6 +32,7 @@ import { AddNomineeComponent } from './pages/approve-member-application/auto-new
 import { PostOfficeCodeMaintenanceComponent } from './pages/post-office-code-maintenance/post-office-code-maintenance.component';
 import { EditMemberInformationsComponent } from './pages/edit-member-informations/edit-member-informations.component';
 import { PaymentTransactionWithdrawalComponent } from './pages/payment-transaction-withdrawal/payment-transaction-withdrawal.component';
+import { CashDepositComponent } from './pages/cash-deposit/cash-deposit.component';
 
 
 @NgModule({
@@ -62,7 +63,8 @@ import { PaymentTransactionWithdrawalComponent } from './pages/payment-transacti
     AddNomineeComponent,
     PostOfficeCodeMaintenanceComponent,
     EditMemberInformationsComponent,
-    PaymentTransactionWithdrawalComponent
+    PaymentTransactionWithdrawalComponent,
+    CashDepositComponent
   ],
   imports: [
     CommonModule,
