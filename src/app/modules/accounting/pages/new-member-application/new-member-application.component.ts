@@ -44,6 +44,18 @@ export class NewMemberApplicationComponent implements OnInit, OnDestroy {
   ngOnInit(): void {
     this.initializeForm();
     this.spinner.show();
+    this.applicationService.getInputHelp().pipe(takeUntil(this.destroy$)).subscribe(data => {
+      this.inputHelpData = data;
+      let formateDate = new Date(data.ApplicationDate);
+      console.log(formateDate);
+      let result2 = formateDate.getDay() + '/' + formateDate.getMonth() + '/' + formateDate.getFullYear();
+      console.log(result2);
+      let date = data.ApplicationDate.split('-');
+      let result = `${date[0]}/${date[1]}/${date[2]}`;
+      this.inputHelpData.ApplicationDate = result;
+      this.memberApplicationForm.controls['ApplicationDate'].setValue(result);
+      this.spinner.hide();
+    });
     this.applicationService
       .getInputHelp()
       .pipe(takeUntil(this.destroy$))

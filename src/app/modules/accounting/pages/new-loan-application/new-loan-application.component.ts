@@ -1,21 +1,30 @@
-import { Component, OnInit,AfterViewChecked, ChangeDetectorRef } from '@angular/core';
+import { Component, OnInit,AfterViewChecked, ChangeDetectorRef, Directive } from '@angular/core';
 import { FormBuilder, FormControl, FormGroup, Validators } from '@angular/forms';
 import { ToastrService } from 'ngx-toastr';
 import { NgxSpinnerService } from 'ngx-spinner';
-
+import { LoanApplicationService } from 'src/app/services/loan-application.service';
+import { LoanApplicationCreateModel } from '../../models/loan-application.model';
+import { NewLoanApplicationService } from '../../services/loan-application.service';
+import { takeUntil } from 'rxjs/operators';
+import { Subject } from 'rxjs';
 @Component({
   selector: 'app-new-loan-application',
   templateUrl: './new-loan-application.component.html',
   styleUrls: ['./new-loan-application.component.css']
 })
+
 export class NewLoanApplicationComponent implements OnInit, AfterViewChecked {
   module:string = "1";
   loanApplicationForm:FormGroup;
-
+  totalGuaranty:number = 0;
+  newLoanApplication: LoanApplicationCreateModel;
+  private destroy$: Subject<void> = new Subject<void>();
   constructor(private fb: FormBuilder,
     private toaster: ToastrService,
     private spinner: NgxSpinnerService,
-    private readonly changeDetectorRef: ChangeDetectorRef) {
+    private readonly changeDetectorRef: ChangeDetectorRef,
+    private applicationService: LoanApplicationService,
+    private newLoanApplicationService: NewLoanApplicationService) {
   }
 
   ngAfterViewChecked(): void {
@@ -28,6 +37,7 @@ export class NewLoanApplicationComponent implements OnInit, AfterViewChecked {
 
   private initializeForm() {
     this.loanApplicationForm = this.fb.group({
+      TotalGaurantyAmount : new FormControl(''),
       loanInfo: this.fb.group({
                 ApplicationDate: new FormControl(''),
                 MemType: new FormControl('0'),
@@ -59,19 +69,23 @@ export class NewLoanApplicationComponent implements OnInit, AfterViewChecked {
                 LoanInstallmentAmount: new FormControl(''),
                 LoanLastInstallmentAmount: new FormControl(''),
                 LoanFirstInstallmentdate: new FormControl(''),
-                LoanGracePeriod:new FormControl('')
+                LoanGracePeriod:new FormControl(''),
+                AccTypeMode: new FormControl(''),
+                LoanSecondInstallmentdate: new FormControl(''),
+                LoanSuretyMemType: new FormControl(''),
+                DepositMode: new FormControl(''),
         }),
       shareGuarantorInfo: this.fb.group({
-        MemberNo: new FormControl(''),
-        MemberName: new FormControl('')
+        DataShareList: [],
+        TotalShareGuarantorAmount: new FormControl(''),
       }),
       depositGuarantorInfo: this.fb.group({
-        MemberNo: new FormControl(''),
-        MemberName: new FormControl('')
+        DataDepositList:[],
+        TotalDepositGuarantorAmount: new FormControl(''),
       }),
       propertyGuarantorInfo: this.fb.group({
-        MemberNo: new FormControl(''),
-        MemberName: new FormControl('')
+        DataPropertyList:[],
+        TotalPropertyGuarantorAmount: new FormControl(''),
       })
     });
   }
@@ -83,7 +97,16 @@ export class NewLoanApplicationComponent implements OnInit, AfterViewChecked {
       return;
     }
     var fv=this.loanApplicationForm.value;
-    console.log(fv);
+    this.newLoanApplication = this.newLoanApplicationService.setNewLoanApplication(fv);    
+    console.log(this.newLoanApplication);
+    this.applicationService.Insert(this.newLoanApplication).pipe(takeUntil(this.destroy$)).subscribe(data=>{
+    });
+  }
+
+  parentFunction(data){
+    data = Number(data);
+    this.totalGuaranty+=data;
+    this.loanApplicationForm.controls['TotalGaurantyAmount'].setValue(this.totalGuaranty);
   }
 
 }
