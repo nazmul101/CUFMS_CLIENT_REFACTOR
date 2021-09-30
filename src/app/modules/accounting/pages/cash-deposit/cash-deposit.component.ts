@@ -1,8 +1,8 @@
 import { Component, OnDestroy, OnInit } from '@angular/core';
-import { FormBuilder, FormControl, FormGroup, Validators } from '@angular/forms';
+import { FormArray, FormBuilder, FormControl, FormGroup, Validators } from '@angular/forms';
 import { Subject } from 'rxjs';
 import { ToastrService } from 'ngx-toastr';
-import { ICashDepositDetails,CashDepositInputHelpViewModel } from '../../models/cash-deposit.model';
+import { ICashDepositDetails,CashDepositInputHelpViewModel, CashDepositedAccountModel } from '../../models/cash-deposit.model';
 import { NgxSpinnerService } from 'ngx-spinner';
 import { CashDepositService } from 'src/app/services/cash-deposit.service';
 import { takeUntil } from 'rxjs/operators';
@@ -19,7 +19,7 @@ export class CashDepositComponent implements OnInit , OnDestroy   {
   private destroy$: Subject<void> = new Subject<void>();
   public viewData:CashDepositInputHelpViewModel=new CashDepositInputHelpViewModel();
   public detailsData:ICashDepositDetails; 
-  
+  public DepositedAccountList: FormArray;
 
   constructor(private fb: FormBuilder,
     private toaster: ToastrService,
@@ -42,14 +42,16 @@ export class CashDepositComponent implements OnInit , OnDestroy   {
 
   private initializeForm() {
     this.cashDepositForm = this.fb.group({
-      AccountTypeCode:new FormControl('', [Validators.required]),
+      AccountTypeCode:new FormControl(''),
       AccountType: new FormControl('0'),
       OldAccountNo: new FormControl(''),
       ManualAccountNo: new FormControl(''),
-      MemberNo: new FormControl(''),
+      MemberNo: new FormControl('', [Validators.required]),
       VoucherNo: new FormControl(''),
       SpecialInstruction: new FormControl(''),
+      DepositedAccountList: this.fb.array([])
     });
+    this.addItem(new CashDepositedAccountModel());
   }
 
   private getInputHelp():void{
@@ -62,6 +64,22 @@ export class CashDepositComponent implements OnInit , OnDestroy   {
 
   onAccountTypeChange(value:number):void{
     new CashDepositEventService(this.cashDepositForm,this.viewData).setAccountType(value);
+  }
+
+  public addItem(x:CashDepositedAccountModel): void {
+    this.DepositedAccountList = this.cashDepositForm.get('DepositedAccountList') as FormArray;
+    this.DepositedAccountList.push(this.AddToDepositedAccount(x));
+  }
+
+  private AddToDepositedAccount(x:CashDepositedAccountModel): FormGroup {
+    return this.fb.group({
+      GLCode: [x.GLCode],
+      AccountDescription: [x.AccountDescription],
+      Amount: [x.Amount],
+      AccountType: [x.AccountType],
+      AccountNo: [x.AccountNo],
+      AccountBalance: [x.AccountBalance]
+    });
   }
 
   onMemberChange():void{

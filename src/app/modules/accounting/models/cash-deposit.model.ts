@@ -1,6 +1,15 @@
 import { IdDescription } from "src/app/interfaces/id-description";
 
 
+export class CashDepositedAccountModel{
+    GLCode:string;
+    AccountDescription:string;
+    Amount?:number=0;
+    AccountType:string;
+    AccountNo:string;
+    AccountBalance?:number=0;
+}
+
 export class CashDepositViewModel{
     UserCashCode:string;
     FuncOpt:string;
