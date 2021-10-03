@@ -1,30 +1,43 @@
 import { IdDescription } from "src/app/interfaces/id-description";
 
 
-export class CashDepositedAccountModel{
-    GLCode:string;
-    AccountDescription:string;
-    Amount?:number=0;
-    AccountType:string;
-    AccountNo:string;
-    AccountBalance?:number=0;
-}
 
 export class CashDepositViewModel{
-    UserCashCode:string;
+    Success:false;
+    Message:string;
+    MemberNo?:number;
+    MemType?:number;
+    MemRegNo?:number;
+    MemSubRegNo?:number;
+    PreMobile:string;
+    MemberName:string;
+
+    
     FuncOpt:string;
     AccountTypeId?:number;
-    MemberNo?:number;
     VoucherNo?:number;
-    CashDepositDetails: ICashDepositDetails;
+    AccountGroupList: MemberGroupAccount []
 }
 
-export class CashDepositInputHelpViewModel extends CashDepositViewModel{
+export class MemberGroupAccount{
+    AccType?:string;
+    TrnCodeDesc?:string;
+    AccNo?:string;
+    AccOldNumber?:string;
+    AccPrevNumber?:string;
+    TrnCode?:string;
+    AccBalance?:number;
+    Amount?:number;
+
+}
+
+export class CashDepositInputHelp{
+    UserCashCode:string;
     AccountTypeList: IdDescription[];
 }
 
 
-export interface ICashDepositDetails{
+export interface ICashDepositAccountDetails{
     Success:boolean;
     Message?:string;
     MemberNo?:number;
