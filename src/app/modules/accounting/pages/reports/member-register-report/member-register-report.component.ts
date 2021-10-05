@@ -66,8 +66,8 @@ export class MemberRegisterReportComponent implements OnInit, OnDestroy {
   ngOnInit(): void {
     this.initializeForm();
     this.setDefaultOptions();
-    this.getReportToken();
-    this.displayIFrame = true;
+    // this.getReportToken();
+    // this.displayIFrame = true;
   }
   private initializeForm() {
     this.chbIsAllMemberTypeStatus = true;
@@ -248,20 +248,110 @@ this.chbIsAllMobileStatus=true;
     this.destroy$.complete();
   }
 
-  public getReportToken = () => {
-    this.spinner.show();
-    this.aService
-      .getReportToken(this.reportModel)
-      .pipe(takeUntil(this.destroy$))
-      .subscribe(
-        (x) => {
-          this.setIframe(x);
-          this.spinner.hide();
-        },
-        (err) => {
-          this.spinner.hide();
-        }
+  private setParameter(): void {
+    var fValue = this.MemberRegisterReportForm.value;
+    this.reportModel.Values = [];
+
+    this.reportModel.Values.push(new ReportKeyValue('MemberType', fValue.MemberType));
+    this.reportModel.Values.push(new ReportKeyValue('Gender', fValue.Gender));
+    this.reportModel.Values.push(
+      new ReportKeyValue('Religion', fValue.Religion)
+    );
+    this.reportModel.Values.push(
+      new ReportKeyValue('BloodGroup', fValue.BloodGroup)
+    );
+    this.reportModel.Values.push(new ReportKeyValue('Group', fValue.Group));
+    this.reportModel.Values.push(
+      new ReportKeyValue('Collector', fValue.Collector)
+    );
+    this.reportModel.Values.push(new ReportKeyValue('Mobile', fValue.Mobile));
+    this.reportModel.Values.push(new ReportKeyValue('Status', fValue.Status));
+    this.reportModel.Values.push(
+      new ReportKeyValue('FormOpenDate', fValue.FormOpenDate)
+    );
+
+    this.reportModel.Values.push(new ReportKeyValue('Age', fValue.Age));
+    this.reportModel.Values.push(
+      new ReportKeyValue('AgeEqual', fValue.AgeEqual)
+    );
+    this.reportModel.Values.push(
+      new ReportKeyValue('IsAllDate', fValue.IsAllDate ? '1' : '0')
+    );
+    this.reportModel.Values.push(
+      new ReportKeyValue('IsAllAge', fValue.IsAllAge ? '1' : '0')
+    );
+
+    if(this.chbIsAllMemberTypeStatus){
+      this.reportModel.Values.push(
+        new ReportKeyValue('MemberTypeDesc', '‎All Member Type')
       );
+    }
+    else{
+      this.reportModel.Values.push(
+        new ReportKeyValue(
+          'MemberTypeDesc',
+          this.getSelectedItemText(
+            fValue.MemberType,
+            this.inputHelpData.MemberTypeList
+          )
+        )
+      );
+    }
+    
+    if (this.chbIsAllGroupStatus) {
+      this.reportModel.Values.push(
+        new ReportKeyValue('GroupDesc', 'All Group')
+      );
+    } else {
+      this.reportModel.Values.push(
+        new ReportKeyValue(
+          'GroupDesc',
+          this.getSelectedItemText(fValue.Group, this.inputHelpData.GroupList)
+        )
+      );
+    }
+    //start
+    if (this.chbIsAllCollectorStatus) {
+      this.reportModel.Values.push(
+        new ReportKeyValue('CollectorDesc', 'All Collector')
+      );
+    } else {
+      this.reportModel.Values.push(
+        new ReportKeyValue(
+          'CollectorDesc',
+          this.getSelectedItemText(
+            fValue.Collector,
+            this.inputHelpData.CollectorList
+          )
+        )
+      );
+    }
+    //end
+  }
+
+  public getSelectedItemText(value: any, collection: IdDescription[]): string {
+    let selected = collection.find((x) => x.Id == value);
+    return selected.Description;
+  }
+
+  public getReportToken = () => {
+      this.setParameter();
+      this.spinner.show();
+      this.displayIFrame = true;
+      console.log(this.reportModel);
+      this.aService
+        .getReportToken(this.reportModel)
+        .pipe(takeUntil(this.destroy$))
+        .subscribe(
+          (x) => {
+            this.setIframe(x);
+            this.spinner.hide();
+          },
+          (err) => {
+            this.spinner.hide();
+          }
+        );
+    
   };
 
   private setIframe = (x: any) => {
