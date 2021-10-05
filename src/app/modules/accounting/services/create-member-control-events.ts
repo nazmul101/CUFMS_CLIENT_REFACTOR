@@ -55,6 +55,7 @@ export class CreateMemberDdlService implements IMemberDdlSelectionService{
     }
 
     public setAge(value:any){
+        console.log(value);
         let num = value;
         num = num.toString();
         num = num.split("-");

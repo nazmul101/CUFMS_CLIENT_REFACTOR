@@ -1,0 +1,207 @@
+<app-main-wrapper [module]="module">
+
+  <form [formGroup]="cashDepositForm" class="form-horizontal">
+    <div class="row">
+      <div class="col-xl-8 col-md-8">
+        <div class="card">
+          <div class="card-header bg-primary">
+            <h4 class="card-title text-white mb-0">Cash Transaction - DEPOSIT</h4>
+          </div>
+          <div class="card-body">
+            <div class="form-group row">
+              <label class="col-md-3 col-form-label">A/C Type:</label>
+              <div class="col-md-2">
+                <input type="text" class="form-control" formControlName="AccountTypeCode"
+                  (change)="onAccountTypeChange(cashDepositForm.value.AccountTypeCode)">
+              </div>
+              <div class="col-md-4">
+                <select class="form-control" formControlName="AccountType"
+                  (change)="onAccountTypeChange(cashDepositForm.value.AccountType)">
+                  <option value="0">-Select-</option>
+                  <option *ngFor="let item of viewData.AccountTypeList" [value]="item.Id">{{item.Description}}
+                  </option>
+                </select>
+
+              </div>
+            </div>
+            <div class="form-group row">
+              <label class="col-md-3 col-form-label">Old A/c No.:</label>
+              <div class="col-md-2">
+                <input type="text" class="form-control" formControlName="OldAccountNo">
+              </div>
+              <label class="col-md-2 col-form-label">Manual A/c No.:</label>
+              <div class="col-md-2">
+                <input type="text" class="form-control" formControlName="ManualAccountNo">
+              </div>
+            </div>
+
+            <div class="form-group row">
+              <label class="col-md-3 col-form-label">Member No. :<span class="text-danger">*</span></label>
+              <div class="col-md-2">
+                <input type="text" class="form-control" formControlName="MemberNo" (change)="onMemberChange()">
+              </div>
+              <label class="col-md-4 col-form-label">{{detailsData.MemberName}}</label>
+            </div>
+
+            <div class="form-group row">
+              <label class="col-md-3 col-form-label">Voucher No. :</label>
+              <div class="col-md-2">
+                <input type="text" class="form-control" formControlName="VoucherNo">
+              </div>
+              <div class="checkbox">
+                <input id="checkbox0" type="checkbox" formControlName="GLCodeHelp" (change)="onGLCodeHelp()">
+                <label for="checkbox0">
+                  GL Code Help
+                </label>
+              </div>
+
+              <label class="col-md-3 col-form-label">User Cash Code :{{viewData.UserCashCode}}</label>
+            </div>
+
+
+            <div *ngIf="!cashDepositForm.value.GLCodeHelp" class="row d-block topSection f-ss-14px">
+              <div class="d-flex deposit-account-list-header">
+                <div class="col-md-2">GL Code</div>
+                <div class="col-md-2">Description</div>
+                <div class="col-md-2">Amount</div>
+                <div class="col-md-2">A/c Type</div>
+                <div class="col-md-2">A/C No.</div>
+                <div class="col-md-2">A/C Balance</div>
+              </div>
+
+              <div style="margin-bottom: 10px;" formArrayName="DepositedAccountList"
+                *ngFor="let item of cashDepositForm.get('DepositedAccountList')['controls']; let i = index;">
+
+                  <div class="row" [formGroupName]="i">
+
+                    <div class="col-md-2">
+                      <input class="form-control" formControlName="TrnCode">
+                    </div>
+                    <div class="col-md-2">
+                      <input class="form-control" readonly formControlName="TrnCodeDesc">
+                    </div>
+                    <div class="col-md-2">
+                      <input class="form-control" type="text" formControlName="Amount">
+                    </div>
+                    <div class="col-md-2">
+                      <input class="form-control" readonly type="text" formControlName="AccType">
+                    </div>
+                    <div class="col-md-2">
+                      <input class="form-control" readonly type="text" formControlName="AccNo">
+                    </div>
+                    <div class="col-md-2">
+                      <input class="form-control" style="width: 80%;float: left;" readonly type="text" formControlName="AccountBalance">
+                      <i class="mdi mdi-delete-alert-outline" style="cursor: pointer;"></i>
+                    </div>
+
+                  </div>
+               
+              </div>
+            </div>
+
+
+            <table class="table" *ngIf="cashDepositForm.value.GLCodeHelp">
+              <tr  style="background-color: YellowGreen;">
+                <td>A/c Type</td>
+                <td>A/c Title</td>
+                <td>A/c No.</td>
+                <td>Old A/c</td>
+                <td>Manual A/c</td>
+                <td>GL Code</td>
+                <td></td>
+              </tr>
+              <tr *ngFor="let item of detailsData.AccountGroupList; let i = index;">
+                <td>{{item.AccType}}</td>
+                <td>{{item.TrnCodeDesc}}</td>
+                <td>{{item.AccNo}}</td>
+                <td>{{item.AccOldNumber}}</td>
+                <td>{{item.AccPrevNumber}}</td>
+                <td>{{item.TrnCode}}</td>
+                <td style="color: blue;text-decoration: underline;cursor: pointer;" (click)="addItem(item)">Select</td>
+              </tr>
+            </table>
+          </div>
+        </div>
+        <div class="card" style="margin-top: 30px;">
+          <div class="card-body">
+            <div class="form-group row">
+              <label class="col-md-3 col-form-label">Special Instruction :</label>
+              <div class="col-md-8">
+                <div class="col-form-label">
+                  <input type="text" class="form-control" formControlName="SpecialInstruction">
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+      <div class="col-xl-4 col-md-4">
+        <div class="card">
+          <div class="card-header bg-primary">
+            <h4 class="card-title text-white mb-0">A/C Information</h4>
+          </div>
+          <div class="card-body">
+            <div class="form-group row">
+              <label class="col-md-6 col-form-label">Account No. :</label>
+              <div class="col-md-6">
+                <div class="col-form-label">{{accountDetailsData.AccountNo}}</div>
+              </div>
+            </div>
+            <div class="form-group row">
+              <label class="col-md-6 col-form-label">Ledger Balance :</label>
+              <div class="col-md-6">
+                <div class="col-form-label">{{accountDetailsData.LadgerBalance}}</div>
+              </div>
+            </div>
+            <div class="form-group row">
+              <label class="col-md-6 col-form-label">Hold Balance Dr. :</label>
+              <div class="col-md-6">
+                <div class="col-form-label">{{accountDetailsData.HoldBalanceDr}}</div>
+              </div>
+            </div>
+            <div class="form-group row">
+              <label class="col-md-6 col-form-label">Hold Balance Cr. :</label>
+              <div class="col-md-6">
+                <div class="col-form-label">{{accountDetailsData.HoldBalanceCr}}</div>
+              </div>
+            </div>
+            <div class="form-group row">
+              <label class="col-md-6 col-form-label">Open Date :</label>
+              <div class="col-md-6">
+                <div class="col-form-label">{{accountDetailsData.OpenDate}}</div>
+              </div>
+            </div>
+            <div class="form-group row">
+              <label class="col-md-6 col-form-label">Last Transaction Date :</label>
+              <div class="col-md-6">
+                <div class="col-form-label">{{accountDetailsData.LastTrnDate}}</div>
+              </div>
+            </div>
+            <div class="form-group row">
+              <label class="col-md-6 col-form-label">Lien Amount :</label>
+              <div class="col-md-6">
+                <div class="col-form-label">{{accountDetailsData.LienAmt}}</div>
+              </div>
+            </div>
+
+            <div class="form-group row">
+              <label class="col-md-6 col-form-label">&nbsp;</label>
+              <div class="col-md-6">
+                <div class="col-form-label"></div>
+              </div>
+            </div>
+            <div class="form-group row">
+              <label class="col-md-6 col-form-label">&nbsp;</label>
+              <div class="col-md-6">
+                <div class="col-form-label"></div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </form>
+</app-main-wrapper>

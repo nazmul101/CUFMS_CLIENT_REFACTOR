@@ -23,6 +23,7 @@ export class LoanDepositGuarantorComponent implements OnInit {
   public depositGuarantorDetails: DepositGuarantorDetailsModel = new DepositGuarantorDetailsModel();
   private destroy$: Subject<void> = new Subject<void>();
   parentForm: FormGroup;
+  public depositData = [];
   constructor(private rootFormGroup: FormGroupDirective,
     private applicationService: LoanApplicationService,
     private spinner: NgxSpinnerService,
@@ -57,6 +58,7 @@ export class LoanDepositGuarantorComponent implements OnInit {
         this.depositGuarantorInfoForm.controls['TotalLienAmount'].setValue('');
         this.depositGuarantorInfoForm.controls['LedgerBalance'].setValue('');
         this.depositGuarantorInfoForm.controls['AccountTypeDescription'].setValue('');
+        this.depositData = [];
       }
       else{
         this.toaster.warning("Invalid Member No.");
@@ -65,7 +67,7 @@ export class LoanDepositGuarantorComponent implements OnInit {
     });
   }
 
-  public onAccountNoChange(){
+  public onAccountTypeChange(){
     if(this.depositGuarantorDetails.MemberNo!=null){
       let selectAcc = this.dataList.find((x)=> x.MemberNo == this.depositGuarantorInfoForm.value.MemberNo && x.AccountType == this.depositGuarantorInfoForm.value.AccountType);
       if(Number(this.depositGuarantorInfoForm.value.AccountType)==111){
@@ -87,10 +89,17 @@ export class LoanDepositGuarantorComponent implements OnInit {
           }
           else{
             console.log(data);
-            this.depositGuarantorInfoForm.controls['AccountTypeDescription'].setValue(data.AccountTypeDescription);
-            this.depositGuarantorInfoForm.controls['AccountNo'].setValue(data.AccountNo);
-            this.depositGuarantorInfoForm.controls['TotalLienAmount'].setValue(data.TotalLienAmount);
-            this.depositGuarantorInfoForm.controls['LedgerBalance'].setValue(data.LedgerBalance);
+            this.depositData = data;
+            console.log(this.depositData);
+            if(this.depositData.length==1){
+              this.depositGuarantorInfoForm.controls['AccountTypeDescription'].setValue(data[0].AccountTypeDescription);
+              this.depositGuarantorInfoForm.controls['AccountNo'].setValue(data[0].AccountNo);
+              this.depositGuarantorInfoForm.controls['TotalLienAmount'].setValue(data[0].TotalLienAmount);
+              this.depositGuarantorInfoForm.controls['LedgerBalance'].setValue(data[0].LedgerBalance);
+            }
+            else{
+              this.depositGuarantorInfoForm.controls['AccountNo'].setValue(0);
+            }
           }
         });
       }
@@ -98,6 +107,44 @@ export class LoanDepositGuarantorComponent implements OnInit {
     else{
       this.toaster.warning("Please input the Member No.");
       this.depositGuarantorInfoForm.controls['AccountType'].setValue('');
+    }
+  }
+
+  public onAccountNoChange(data){
+    if(data==0){
+      this.depositGuarantorInfoForm.controls['AccountTypeDescription'].setValue('');
+      this.depositGuarantorInfoForm.controls['TotalLienAmount'].setValue('');
+      this.depositGuarantorInfoForm.controls['LedgerBalance'].setValue('');
+    }
+    else{
+      if(this.depositData.length==1){
+        if(data==this.depositData[0].AccountNo){
+          this.depositGuarantorInfoForm.controls['AccountTypeDescription'].setValue(this.depositData[0].AccountTypeDescription);
+          this.depositGuarantorInfoForm.controls['AccountNo'].setValue(this.depositData[0].AccountNo);
+          this.depositGuarantorInfoForm.controls['TotalLienAmount'].setValue(this.depositData[0].TotalLienAmount);
+          this.depositGuarantorInfoForm.controls['LedgerBalance'].setValue(this.depositData[0].LedgerBalance);
+        }
+        else{
+          this.toaster.warning("Account Type not found.");
+          this.depositGuarantorInfoForm.controls['AccountTypeDescription'].setValue('');
+          this.depositGuarantorInfoForm.controls['TotalLienAmount'].setValue('');
+          this.depositGuarantorInfoForm.controls['LedgerBalance'].setValue('');
+        }
+      }
+      else{
+        let selectAcc = this.depositData.find((x)=> x.AccountNo == data);
+        if(selectAcc!=null){
+          this.depositGuarantorInfoForm.controls['AccountTypeDescription'].setValue(selectAcc.AccountTypeDescription);
+          this.depositGuarantorInfoForm.controls['TotalLienAmount'].setValue(selectAcc.TotalLienAmount);
+          this.depositGuarantorInfoForm.controls['LedgerBalance'].setValue(selectAcc.LedgerBalance);
+        }
+        else{
+          this.toaster.warning("Account Type not found.");
+          this.depositGuarantorInfoForm.controls['AccountTypeDescription'].setValue('');
+          this.depositGuarantorInfoForm.controls['TotalLienAmount'].setValue('');
+          this.depositGuarantorInfoForm.controls['LedgerBalance'].setValue('');
+        }
+      }
     }
   }
 
@@ -141,6 +188,7 @@ export class LoanDepositGuarantorComponent implements OnInit {
     this.depositGuarantorInfoForm.controls['TotalLienAmount'].setValue('');
     this.depositGuarantorInfoForm.controls['LedgerBalance'].setValue('');
     this.depositGuarantorInfoForm.controls['AccountTypeDescription'].setValue('');
+    this.depositData = [];
   }
 
   onlyNumberKey(evt) {
