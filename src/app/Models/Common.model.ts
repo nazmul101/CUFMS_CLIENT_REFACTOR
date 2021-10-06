@@ -34,3 +34,10 @@ export interface UserInfo {
   LIdsTrfCredit: any;
   LIdsTrfDebit: any;
 }
+
+export interface MenuList {
+  ModuleNo: Number,
+  MenuNo: Number,
+  MenuName: String,
+  MenuParentNo: Number
+}

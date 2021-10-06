@@ -39,6 +39,7 @@ export class NavigationComponent implements OnInit {
 
   setMenuList = () => {
     this.houseKeepingService.getMenuList(+this.module).pipe(first()).subscribe((menu: UserMenu[]) => {
+      console.log('menu -->', menu)
       this.menuList = menu;
     }, err => {
       console.log(err);

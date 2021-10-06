@@ -11,7 +11,7 @@ export class MainWrapperComponent implements OnInit {
   constructor() { }
 
   ngOnInit(): void {
-    console.log(this.module);
+    console.log("=---",this.module);
   }
 
 }
