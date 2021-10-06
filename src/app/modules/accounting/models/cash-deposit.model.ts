@@ -34,6 +34,20 @@ export class MemberGroupAccount{
 export class CashDepositInputHelp{
     UserCashCode:string;
     AccountTypeList: IdDescription[];
+    DepositTransactions: ICashDepositTransactionModel[];
+}
+
+export interface ICashDepositTransactionModel{
+    Id:number;
+    GLAccNo?:number;
+    GLAccDesc?:string;
+    TrnAmount?:number;
+    AccType?:number;
+    AccNo?:number;
+    AccBalance?:number;
+    MarkRecord?:number;
+    PayTypeCode?:number;
+    LoanPrincFlag?:number;
 }
 
 

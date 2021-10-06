@@ -2,7 +2,7 @@ import { Component, OnDestroy, OnInit } from '@angular/core';
 import { FormArray, FormBuilder, FormControl, FormGroup, Validators } from '@angular/forms';
 import { Subject } from 'rxjs';
 import { ToastrService } from 'ngx-toastr';
-import { CashDepositViewModel,CashDepositInputHelp,  ICashDepositAccountDetails, MemberGroupAccount } from '../../models/cash-deposit.model';
+import { CashDepositViewModel,CashDepositInputHelp,  ICashDepositAccountDetails, MemberGroupAccount, ICashDepositTransactionModel } from '../../models/cash-deposit.model';
 import { NgxSpinnerService } from 'ngx-spinner';
 import { CashDepositService } from 'src/app/services/cash-deposit.service';
 import { takeUntil } from 'rxjs/operators';
@@ -18,7 +18,7 @@ export class CashDepositComponent implements OnInit , OnDestroy   {
   cashDepositForm:FormGroup;
   private destroy$: Subject<void> = new Subject<void>();
   public viewData:CashDepositInputHelp=new CashDepositInputHelp();
-  public detailsData:CashDepositViewModel; 
+  public detailsData:CashDepositViewModel=new CashDepositViewModel(); 
   public accountDetailsData:ICashDepositAccountDetails; 
   public DepositedAccountList: FormArray;
 
@@ -60,30 +60,34 @@ export class CashDepositComponent implements OnInit , OnDestroy   {
     this.spinner.show();
     this.pService.GetInputHelp().pipe(takeUntil(this.destroy$)).subscribe(data => {
       this.viewData = data;
+      data.DepositTransactions.forEach(x => {
+        this.addItem(x);
+      });
       this.spinner.hide();
     });
-  }
-
-  onGLCodeHelp():void{
-    var fValue=this.cashDepositForm.value;
-    console.log(fValue);
   }
 
   onAccountTypeChange(value:number):void{
     new CashDepositEventService(this.cashDepositForm,this.viewData).setAccountType(value);
   }
 
-  public addItem(x:MemberGroupAccount): void {
+  public addItem(x:ICashDepositTransactionModel): void {
+    //TODO: check duplication GLCode and AccNo
     this.cashDepositForm.controls['GLCodeHelp'].setValue(false);
     this.DepositedAccountList = this.cashDepositForm.get('DepositedAccountList') as FormArray;
     this.DepositedAccountList.push(this.AddToDepositedAccount(x));
+    //this.getAccountDetails(x.AccNo);
   }
 
-  private AddToDepositedAccount(x:MemberGroupAccount): FormGroup {
+  public deleteItem(i:number){
+    this.DepositedAccountList.removeAt(i);
+  }
+
+  private AddToDepositedAccount(x:ICashDepositTransactionModel): FormGroup {
     return this.fb.group({
-      TrnCode: [x.TrnCode],
-      TrnCodeDesc: [x.TrnCodeDesc],
-      Amount: [x.Amount],
+      GLAccNo: [x.GLAccNo],
+      GLAccDesc: [x.GLAccDesc],
+      TrnAmount: [x.TrnAmount],
       AccType: [x.AccType],
       AccNo: [x.AccNo],
       AccountBalance: [x.AccBalance]
@@ -102,8 +106,15 @@ export class CashDepositComponent implements OnInit , OnDestroy   {
     });
   }
 
-  onCreate():void{
+  private getAccountDetails(accNo:string):void{
+    this.pService.GetAccountDetails(accNo).pipe(takeUntil(this.destroy$)).subscribe(data => {
+      this.accountDetailsData=data;
+    });
+  }
 
+
+  onCreate():void{
+    var fValue=this.cashDepositForm.value;
   }
 
 }
