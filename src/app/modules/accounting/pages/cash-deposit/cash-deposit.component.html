@@ -49,7 +49,7 @@
                 <input type="text" class="form-control" formControlName="VoucherNo">
               </div>
               <div class="checkbox">
-                <input id="checkbox0" type="checkbox" formControlName="GLCodeHelp" (change)="onGLCodeHelp()">
+                <input id="checkbox0" type="checkbox" formControlName="GLCodeHelp">
                 <label for="checkbox0">
                   GL Code Help
                 </label>
@@ -75,13 +75,13 @@
                   <div class="row" [formGroupName]="i">
 
                     <div class="col-md-2">
-                      <input class="form-control" formControlName="TrnCode">
+                      <input class="form-control" formControlName="GLAccNo">
                     </div>
                     <div class="col-md-2">
-                      <input class="form-control" readonly formControlName="TrnCodeDesc">
+                      <input class="form-control" readonly formControlName="GLAccDesc">
                     </div>
                     <div class="col-md-2">
-                      <input class="form-control" type="text" formControlName="Amount">
+                      <input class="form-control" type="text" formControlName="TrnAmount">
                     </div>
                     <div class="col-md-2">
                       <input class="form-control" readonly type="text" formControlName="AccType">
@@ -91,7 +91,7 @@
                     </div>
                     <div class="col-md-2">
                       <input class="form-control" style="width: 80%;float: left;" readonly type="text" formControlName="AccountBalance">
-                      <i class="mdi mdi-delete-alert-outline" style="cursor: pointer;"></i>
+                      <i class="mdi mdi-delete-alert-outline" style="cursor: pointer;" (click)="deleteItem(i)"></i>
                     </div>
 
                   </div>
