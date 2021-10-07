@@ -41,9 +41,9 @@ export class HomePageComponent implements OnInit {
       this.spinner.hide();
       if(module.ModuleNo==1){
         this.router.navigate(['/accounting']);
-      }else if(module.ModuleNo==2){
-        this.router.navigate(['/booth']);
       }else if(module.ModuleNo==3){
+        this.router.navigate(['/booth']);
+      }else if(module.ModuleNo==2){
         this.router.navigate(['/housekeeping']);
       }
       this.store.dispatch(new UserActions.LoadMenuListsSuccess({data : menu}))
