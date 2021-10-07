@@ -5,14 +5,27 @@ import { mergeMap, map, catchError } from 'rxjs/operators';
 import { Action } from '@ngrx/store';
 import * as UserActions from '../actions/user.actions';
 import { HomePageService } from '../services/home-page.service';
+import { HouseKeepingService } from '../modules/house-keeping/house-keeping.service'
 import { UserInfo } from '../modules/Models/commonModels';
 
 @Injectable()
 export class UserEffects {
-  constructor(private actions$: Actions, private service: HomePageService) {}
+  constructor(private actions$: Actions, private service: HomePageService, private houseKeepingService : HouseKeepingService) {}
 
   @Effect()
   loadUser$: Observable<Action> = this.actions$.pipe(
+    ofType(UserActions.UserActionTypes.LoadUsers),
+    mergeMap((action) =>
+      this.service.getUserInformation().pipe(
+        map((user) => new UserActions.LoadUsersSuccess({ data: user })),
+        catchError((err) =>
+          of(new UserActions.LoadUsersFailure({ error: err }))
+        )
+      )
+    )
+  );
+
+  loadMenuList$:Observable<Action> = this.actions$.pipe(
     ofType(UserActions.UserActionTypes.LoadUsers),
     mergeMap((action) =>
       this.service.getUserInformation().pipe(

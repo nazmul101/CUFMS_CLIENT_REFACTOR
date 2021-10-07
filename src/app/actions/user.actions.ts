@@ -5,7 +5,7 @@ export enum UserActionTypes {
   LoadUsers = '[User] Load Users',
   LoadUsersSuccess = '[User] Load Users Success',
   LoadUsersFailure = '[User] Load Users Failure',
-  LoadMenuList= "LOAD_USER_MENU_LIST",
+  LoadMenuLists= "LOAD_USER_MENU_LIST",
   LoadMenuListsSuccess = 'LOAD_USER_MENU_LIST_SUCCESS',
   LoadMenuListFailure = 'LOAD_USER_MENU_LIST_FAILURE',
 
@@ -26,8 +26,9 @@ export class LoadUsersFailure implements Action {
 }
 
 
-export class LoadMenuList implements Action {
-  readonly type = UserActionTypes.LoadMenuList;
+export class LoadMenuLists implements Action {
+  readonly type = UserActionTypes.LoadMenuLists;
+  constructor(public payload: { data: number }) {}
 }
 
 export class LoadMenuListsSuccess implements Action {
@@ -40,4 +41,4 @@ export class LoadMenuListFailure implements Action {
   constructor(public payload: { error: any }) {}
 }
 
-export type UserActions = LoadUsers | LoadUsersSuccess | LoadUsersFailure | LoadMenuList | LoadMenuListsSuccess | LoadMenuListFailure;
+export type UserActions = LoadUsers | LoadUsersSuccess | LoadUsersFailure | LoadMenuLists | LoadMenuListsSuccess | LoadMenuListFailure;

@@ -4,6 +4,8 @@ import { first } from 'rxjs/operators';
 import { HomePageService } from 'src/app/services/home-page.service';
 
 import {UserModule} from "../../../Models/Common.model"
+import { HouseKeepingService } from '../../../modules/house-keeping/house-keeping.service';
+import { UserMenu, UserInfo } from '../../../modules/Models/commonModels';
 
 @Component({
   selector: 'app-home-page',
@@ -13,7 +15,7 @@ import {UserModule} from "../../../Models/Common.model"
 export class HomePageComponent implements OnInit {
   dataList:UserModule[] = [];
 
-  constructor(private homePageService: HomePageService, private spinner: NgxSpinnerService) { }
+  constructor(private homePageService: HomePageService, private spinner: NgxSpinnerService, private houseKeepingService :HouseKeepingService) { }
   ngOnInit(): void {
     this.getDataList();
   }
@@ -25,6 +27,16 @@ export class HomePageComponent implements OnInit {
       this.dataList = x;
     }, err => {
       this.spinner.hide();
+    })
+  }
+
+  getMenuListModule=(moduleId)=>{
+    this.spinner.show();
+    this.houseKeepingService.getMenuList(moduleId).pipe(first()).subscribe((menu: UserMenu[]) => {
+      console.log('menu -->', menu)
+      // this.menuList = menu;
+    }, err => {
+      console.log(err);
     })
   }
 

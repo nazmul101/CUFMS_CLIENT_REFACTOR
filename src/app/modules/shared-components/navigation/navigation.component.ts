@@ -3,7 +3,7 @@ import { HouseKeepingModuleMenu, AccountingModuleMenu } from '../Data/MenuList'
 import { first } from 'rxjs/operators';
 
 import { HouseKeepingService } from '../../house-keeping/house-keeping.service';
-import { UserMenu, UserInfo } from '../../Models/commonModels';
+import { UserMenu, UserInfo } from '../../Models/commonModels'
 
 @Component({
   selector: 'app-navigation',

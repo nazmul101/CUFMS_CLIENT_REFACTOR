@@ -24,6 +24,12 @@ export function reducer(state = initialState, action: UserActions): State {
       return { ...state, userInfo: action.payload.data, error: '' };
     case UserActionTypes.LoadUsersFailure:
       return { ...state, userInfo: null, error: action.payload.error };
+    case UserActionTypes.LoadMenuLists:
+      return { ...state };
+    case UserActionTypes.LoadMenuListsSuccess:
+      return { ...state, MenuList: action.payload.data };
+    case UserActionTypes.LoadUsersFailure:
+      return { ...state, userInfo: null, error: action.payload.error };
     default:
       return state;
   }
