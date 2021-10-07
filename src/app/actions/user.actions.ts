@@ -28,7 +28,7 @@ export class LoadUsersFailure implements Action {
 
 export class LoadMenuLists implements Action {
   readonly type = UserActionTypes.LoadMenuLists;
-  constructor(public payload: { data: number }) {}
+  constructor(public payload: { data: string }) {}
 }
 
 export class LoadMenuListsSuccess implements Action {

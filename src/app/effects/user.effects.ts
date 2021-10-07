@@ -26,10 +26,10 @@ export class UserEffects {
   );
 
   loadMenuList$:Observable<Action> = this.actions$.pipe(
-    ofType(UserActions.UserActionTypes.LoadUsers),
+    ofType(UserActions.UserActionTypes.LoadMenuLists),
     mergeMap((action) =>
-      this.service.getUserInformation().pipe(
-        map((user) => new UserActions.LoadUsersSuccess({ data: user })),
+      this.houseKeepingService.getMenuList(action, "state").pipe(
+        map((menuList) => new UserActions.LoadMenuListsSuccess({ data: menuList })),
         catchError((err) =>
           of(new UserActions.LoadUsersFailure({ error: err }))
         )
