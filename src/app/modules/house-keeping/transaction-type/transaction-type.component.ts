@@ -22,8 +22,6 @@ export class TransactionTypeComponent implements OnInit {
   submitOk: boolean = true;
   updateOk: boolean = false;
 
-
-  module:string = "3"
   constructor(private houseKeepingService: HouseKeepingService, private spinner: NgxSpinnerService) { }
 
   ngOnInit(): void {

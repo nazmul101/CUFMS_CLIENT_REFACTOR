@@ -22,7 +22,6 @@ export class AccountStatusComponent implements OnInit {
   selectedCode: any = null;
   AccountStatusCodeForm: FormGroup;
 
-  module:string = "3"
   constructor(private houseKeepingService: HouseKeepingService, private spinner: NgxSpinnerService) { }
 
   ngOnInit(): void {

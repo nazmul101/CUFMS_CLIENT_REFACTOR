@@ -21,7 +21,6 @@ export class NatureCodeComponent implements OnInit {
   selectedCode: any = null;
   NatureCodeForm: FormGroup;
 
-  module:string = "3"
   constructor(private houseKeepingService: HouseKeepingService, private spinner: NgxSpinnerService) { }
 
   ngOnInit(): void {
