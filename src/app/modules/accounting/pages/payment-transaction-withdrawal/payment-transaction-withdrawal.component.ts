@@ -1,0 +1,90 @@
+import { Component, OnDestroy, OnInit } from '@angular/core';
+import { FormBuilder, FormControl, FormGroup, Validators } from '@angular/forms';
+import { NgxSpinnerService } from 'ngx-spinner';
+import { ToastrService } from 'ngx-toastr';
+import { Subject } from 'rxjs';
+import { takeUntil } from 'rxjs/operators';
+import { PaymentWithdrawalService } from 'src/app/services/payment-withdrawal.service';
+import { IAccountDetails, WithdrawalInputHelpViewModel } from '../../models/payment-withdrawal.model';
+import { PaymentWithdrawalEventService } from '../../services/payment-withdrawal-event-service';
+
+@Component({
+  selector: 'app-payment-transaction-withdrawal',
+  templateUrl: './payment-transaction-withdrawal.component.html',
+  styleUrls: ['./payment-transaction-withdrawal.component.css']
+})
+export class PaymentTransactionWithdrawalComponent implements OnInit , OnDestroy  {
+  module:string = "1";
+  paymentWithdrawalForm:FormGroup;
+  private destroy$: Subject<void> = new Subject<void>();
+  public viewData:WithdrawalInputHelpViewModel=new WithdrawalInputHelpViewModel();
+  public detailsData:IAccountDetails; 
+  
+  constructor(private fb: FormBuilder,
+    private toaster: ToastrService,
+    private pService: PaymentWithdrawalService,
+    private spinner: NgxSpinnerService) {
+      this.detailsData={
+        Success:true
+      }
+  }
+
+  ngOnInit(): void {
+    this.initializeForm();
+    this.getInputHelp();
+  }
+
+  ngOnDestroy(): void {
+    this.destroy$.next();
+    this.destroy$.complete();
+  }
+
+  private initializeForm() {
+    this.paymentWithdrawalForm = this.fb.group({
+      AccountTypeCode:new FormControl('', [Validators.required]),
+      AccountType: new FormControl('0'),
+      OldAccountNo: new FormControl(''),
+      ManualAccountNo: new FormControl(''),
+      MemberNo: new FormControl(''),
+      TransactionTypeCode: new FormControl(''),
+      TransactionType: new FormControl('0'),
+      VoucherOrChqNo: new FormControl(''),
+    });
+  }
+
+  private getInputHelp():void{
+    this.spinner.show();
+    this.pService.GetInputHelp().pipe(takeUntil(this.destroy$)).subscribe(data => {
+      this.viewData = data;
+      this.spinner.hide();
+    });
+  }
+
+  onAccountTypeChange(value:number):void{
+    new PaymentWithdrawalEventService(this.paymentWithdrawalForm,this.viewData).setAccountType(value);
+  }
+
+  onTransactionTypeChange(value:number):void{
+    new PaymentWithdrawalEventService(this.paymentWithdrawalForm,this.viewData).setTransactionType(value);
+  }
+
+  onMemberChange():void{
+    this.spinner.show();
+    var fValue=this.paymentWithdrawalForm.value;
+    this.viewData.AccountTypeId=fValue.AccountType;
+    this.viewData.MemberNo=fValue.MemberNo;
+    this.pService.GetDetailsByMember(this.viewData).pipe(takeUntil(this.destroy$)).subscribe(data => {
+      this.spinner.hide();
+      this.detailsData=data;
+      this.paymentWithdrawalForm.controls['OldAccountNo'].setValue(data.OldAccountNo);
+      if(!data.Success){
+        this.toaster.warning(data.Message);
+      }
+    });
+  }
+
+  onCreate():void{
+
+  }
+
+}

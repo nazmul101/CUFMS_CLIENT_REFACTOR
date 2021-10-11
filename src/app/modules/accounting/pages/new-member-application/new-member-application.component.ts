@@ -5,45 +5,70 @@ import { FormControl, FormGroup, Validators } from '@angular/forms';
 import { MemberApplicationService } from 'src/app/services/member-application.service';
 import { NgxSpinnerService } from 'ngx-spinner';
 import { ToastrService } from 'ngx-toastr';
-import { IVillageDetails, MemberApplicationInputHelp, MemberApplicationModel, OldMemberInfo } from 'src/app/modules/accounting/models/member-application.model';
+import {
+  IVillageDetails,
+  MemberApplicationInputHelp,
+  MemberApplicationModel,
+  OldMemberInfo,
+} from 'src/app/modules/accounting/models/member-application.model';
 import { CreateMemberDdlService } from '../../services/create-member-control-events';
 import { DatePipe } from '@angular/common';
 
 @Component({
   selector: 'app-new-member-application',
   templateUrl: './new-member-application.component.html',
-  styleUrls: ['./new-member-application.component.css']
+  styleUrls: ['./new-member-application.component.css'],
 })
 export class NewMemberApplicationComponent implements OnInit, OnDestroy {
-  module:string = "1";
+  module: string = '1';
   private destroy$: Subject<void> = new Subject<void>();
   public inputHelpData: MemberApplicationInputHelp = new MemberApplicationInputHelp();
   public detailsData: MemberApplicationModel = new MemberApplicationModel();
   memberApplicationForm: FormGroup;
-  public presentVillage:IVillageDetails;
-  public permanentVillage:IVillageDetails;
-  public OldMemberInfo:OldMemberInfo;
-  public memberName1:string;
-  public memberName2:string;
+  public presentVillage: IVillageDetails;
+  public permanentVillage: IVillageDetails;
+  public OldMemberInfo: OldMemberInfo;
+  public memberName1: string;
+  public memberName2: string;
 
-  constructor(private applicationService: MemberApplicationService, public datepipe: DatePipe,
+  constructor(
+    private applicationService: MemberApplicationService,
+    public datepipe: DatePipe,
     private spinner: NgxSpinnerService,
-    private toaster: ToastrService) {
-      this.presentVillage={VillageCode:0};
-      this.permanentVillage={VillageCode:0};
+    private toaster: ToastrService
+  ) {
+    this.presentVillage = { VillageCode: 0 };
+    this.permanentVillage = { VillageCode: 0 };
   }
-  
+
   ngOnInit(): void {
     this.initializeForm();
     this.spinner.show();
     this.applicationService.getInputHelp().pipe(takeUntil(this.destroy$)).subscribe(data => {
       this.inputHelpData = data;
       let date = data.ApplicationDate.split('-');
-      let result = date[0] + '/' + date[1] + '/' + date[2];
+      let result;
+      if(date[1]==null){
+        result = date;
+      }
+      else{
+        result = `${date[0]}/${date[1]}/${date[2]}`;
+      }
       this.inputHelpData.ApplicationDate = result;
       this.memberApplicationForm.controls['ApplicationDate'].setValue(result);
       this.spinner.hide();
     });
+    this.applicationService
+      .getInputHelp()
+      .pipe(takeUntil(this.destroy$))
+      .subscribe((data) => {
+        this.inputHelpData = data;
+        let date = data.ApplicationDate.split('-');
+        let result = date[0] + '/' + date[1] + '/' + date[2];
+        this.inputHelpData.ApplicationDate = result;
+        this.memberApplicationForm.controls['ApplicationDate'].setValue(result);
+        this.spinner.hide();
+      });
   }
 
   private initializeForm() {
@@ -93,102 +118,147 @@ export class NewMemberApplicationComponent implements OnInit, OnDestroy {
       Occupation: new FormControl('0'),
       Nationality: new FormControl('0'),
       MemEduQualification: new FormControl(''),
-      
     });
-    this.memberApplicationForm.controls['ApplicationDate'].setValue(this.inputHelpData.ApplicationDate);
+    this.memberApplicationForm.controls['ApplicationDate'].setValue(
+      this.inputHelpData.ApplicationDate
+    );
   }
-  
+
   ngOnDestroy(): void {
     this.destroy$.next();
     this.destroy$.complete();
   }
 
-  
-  onPreVillage(value:number):any{
-    this.applicationService.GetVillageDetails(value).pipe(takeUntil(this.destroy$)).subscribe(res => {
-      this.presentVillage=res;
-      this.memberApplicationForm.controls['PreVillageCode'].setValue(this.presentVillage.VillageCode);
-      this.memberApplicationForm.controls['PreVillage'].setValue(this.presentVillage.VillageCode);
-    });
+  onPreVillage(value: number): any {
+    this.applicationService
+      .GetVillageDetails(value)
+      .pipe(takeUntil(this.destroy$))
+      .subscribe((res) => {
+        this.presentVillage = res;
+        this.memberApplicationForm.controls['PreVillageCode'].setValue(
+          this.presentVillage.VillageCode
+        );
+        this.memberApplicationForm.controls['PreVillage'].setValue(
+          this.presentVillage.VillageCode
+        );
+      });
   }
 
-  getOldMemberInfo1(value:number):any{
-    this.applicationService.GetOldMemberInfo(value).pipe(takeUntil(this.destroy$)).subscribe(res=>{
-      if(res.MemberName!=null){
-        this.memberName1 = res.MemberName;
-      }
-      else{
-        this.memberApplicationForm.controls['MemIntroMemNo'].setValue("");
-        this.memberName1 = "";
-      }
-    });
+  getOldMemberInfo1(value: number): any {
+    this.applicationService
+      .GetOldMemberInfo(value)
+      .pipe(takeUntil(this.destroy$))
+      .subscribe((res) => {
+        if (res.MemberName != null) {
+          this.memberName1 = res.MemberName;
+        } else {
+          this.memberApplicationForm.controls['MemIntroMemNo'].setValue('');
+          this.memberName1 = '';
+        }
+      });
   }
 
-  getOldMemberInfo2(value:number):any{
-    this.applicationService.GetOldMemberInfo(value).pipe(takeUntil(this.destroy$)).subscribe(res=>{
-      if(res.MemberName!=null){
-        this.memberName2 = res.MemberName;
-      }
-      else{
-        this.memberApplicationForm.controls['MemIntroMemNo2'].patchValue("");
-        this.memberName2 = "";
-      }
-    });
+  getOldMemberInfo2(value: number): any {
+    this.applicationService
+      .GetOldMemberInfo(value)
+      .pipe(takeUntil(this.destroy$))
+      .subscribe((res) => {
+        if (res.MemberName != null) {
+          this.memberName2 = res.MemberName;
+        } else {
+          this.memberApplicationForm.controls['MemIntroMemNo2'].patchValue('');
+          this.memberName2 = '';
+        }
+      });
   }
 
-  onPerVillage(value:number):any{
-    this.applicationService.GetVillageDetails(value).pipe(takeUntil(this.destroy$)).subscribe(res => {
-      this.permanentVillage=res;
-      this.memberApplicationForm.controls['PerVillageCode'].setValue(this.permanentVillage.VillageCode);
-      this.memberApplicationForm.controls['PerVillage'].setValue(this.permanentVillage.VillageCode);
-    });
+  onPerVillage(value: number): any {
+    this.applicationService
+      .GetVillageDetails(value)
+      .pipe(takeUntil(this.destroy$))
+      .subscribe((res) => {
+        this.permanentVillage = res;
+        this.memberApplicationForm.controls['PerVillageCode'].setValue(
+          this.permanentVillage.VillageCode
+        );
+        this.memberApplicationForm.controls['PerVillage'].setValue(
+          this.permanentVillage.VillageCode
+        );
+      });
   }
 
-  onMemberTypeChange(value:number):any{
-    new CreateMemberDdlService(this.memberApplicationForm,this.inputHelpData).setMemberType(value);
-   }
+  onMemberTypeChange(value: number): any {
+    new CreateMemberDdlService(
+      this.memberApplicationForm,
+      this.inputHelpData
+    ).setMemberType(value);
+  }
 
-   onGenderChange(value:number):any{
-    new CreateMemberDdlService(this.memberApplicationForm,this.inputHelpData).setGender(value);
-   }
+  onGenderChange(value: number): any {
+    new CreateMemberDdlService(
+      this.memberApplicationForm,
+      this.inputHelpData
+    ).setGender(value);
+  }
 
-   onReligionChange(value:number):any{
-    new CreateMemberDdlService(this.memberApplicationForm,this.inputHelpData).setReligion(value);
-   }
+  onReligionChange(value: number): any {
+    new CreateMemberDdlService(
+      this.memberApplicationForm,
+      this.inputHelpData
+    ).setReligion(value);
+  }
 
-   onMaritalStatusChange(value:number):any{
-    new CreateMemberDdlService(this.memberApplicationForm,this.inputHelpData).setMaritalStatus(value);
-   }
+  onMaritalStatusChange(value: number): any {
+    new CreateMemberDdlService(
+      this.memberApplicationForm,
+      this.inputHelpData
+    ).setMaritalStatus(value);
+  }
 
-   onGroupChange(value:number):any{
-    new CreateMemberDdlService(this.memberApplicationForm,this.inputHelpData).setMemberGroup(value);
-   }
+  onGroupChange(value: number): any {
+    new CreateMemberDdlService(
+      this.memberApplicationForm,
+      this.inputHelpData
+    ).setMemberGroup(value);
+  }
 
-   onBirthDateChange(value:string){
+  onBirthDateChange(value: string) {
     value = this.datepipe.transform(value, 'dd-MM-yyyy');
-    new CreateMemberDdlService(this.memberApplicationForm,this.inputHelpData).setAge(value);
-   }
+    new CreateMemberDdlService(
+      this.memberApplicationForm,
+      this.inputHelpData
+    ).setAge(value);
+  }
 
-  onCreate():void{
-    if (this.memberApplicationForm.invalid){
+  onCreate(): void {
+    if (this.memberApplicationForm.invalid) {
       this.toaster.warning('Please fill all the required field!');
       return;
     }
 
     this.spinner.show();
     var fValue = this.memberApplicationForm.value;
-    this.applicationService.Insert(fValue).pipe(takeUntil(this.destroy$)).subscribe(res => {
-      if (res.Success) {
-        this.spinner.hide();
-        let number = this.inputHelpData.LastApplicationNo + 1;
-        this.toaster.success("Generated New Application No "+ number , "Success");
-        this.initializeForm();
-        this.inputHelpData.LastApplicationNo=res.LastApplicationNo;
-      }
-    }, err => {
-      this.spinner.hide();
-      this.toaster.error("Something Went Wrong !", "Error");
-    });
+    console.log(fValue);
+    this.applicationService
+      .Insert(fValue)
+      .pipe(takeUntil(this.destroy$))
+      .subscribe(
+        (res) => {
+          if (res.Success) {
+            this.spinner.hide();
+            let number = this.inputHelpData.LastApplicationNo + 1;
+            this.toaster.success(
+              'Generated New Application No ' + number,
+              'Success'
+            );
+            this.initializeForm();
+            this.inputHelpData.LastApplicationNo = res.LastApplicationNo;
+          }
+        },
+        (err) => {
+          this.spinner.hide();
+          this.toaster.error('Something Went Wrong !', 'Error');
+        }
+      );
   }
-
 }

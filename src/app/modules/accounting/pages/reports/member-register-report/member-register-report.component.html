@@ -1,6 +1,327 @@
 <app-main-wrapper [module]="module">
+  <form
+    [formGroup]="MemberRegisterReportForm"
+    class="mx-auto mt-1 mt-5 border col-md-7 main-container"
+  >
+    <p class="mt-1 bg-dark title">Member Register Report</p>
 
-    <iframe
+    <div class="form-group row">
+      <input
+        [(ngModel)]="chbIsAllMemberTypeStatus"
+        (ngModelChange)="checkIsAllMemberTypeValue($event)"
+        class="form-check-input ml-1 checkbox"
+        style="margin: 0.8rem"
+        type="checkbox"
+        id="IsAllMemberTypeCheckbox"
+        formControlName="IsAllMemberType"
+      />
+      <label style="margin-left: 0.6rem" class="col-md-1 col-form-label"
+        >All</label
+      >
+      <label class="col-md-3 col-form-label">Member Type :</label>
+
+      <div class="col-md-7">
+        <select
+          disabled="IsMemberTypeDisabled"
+          class="form-control"
+          formControlName="MemberType"
+        >
+          <option value="0">-Select-</option>
+          <option
+            *ngFor="let item of inputHelpData.MemberTypeList"
+            [value]="item.Id"
+          >
+            {{ item.Description }}
+          </option>
+        </select>
+      </div>
+    </div>
+
+    <div class="form-group row">
+      <input
+        [(ngModel)]="chbIsAllCollectorStatus"
+        (ngModelChange)="checkIsAllCollectorValue($event)"
+        class="form-check-input ml-1 checkbox"
+        style="margin: 0.8rem"
+        type="checkbox"
+        id="IsAllCollectorCheckbox"
+        formControlName="IsAllCollector"
+      />
+      <label style="margin-left: 0.6rem" class="col-md-1 col-form-label"
+        >All</label
+      >
+      <label class="col-md-3 col-form-label">Collector :</label>
+
+      <div class="col-md-7">
+        <select
+          disabled="IsCollectorDisabled"
+          class="form-control"
+          formControlName="Collector"
+        >
+          <option value="0">-Select-</option>
+          <option
+            *ngFor="let item of inputHelpData.CollectorList"
+            [value]="item.Id"
+          >
+            {{ item.Description }}
+          </option>
+        </select>
+      </div>
+    </div>
+
+    <div class="form-group row">
+      <input
+        [(ngModel)]="chbIsAllGroupStatus"
+        (ngModelChange)="checkIsAllGroupValue($event)"
+        class="form-check-input ml-1 checkbox"
+        style="margin: 0.8rem"
+        type="checkbox"
+        id="IsAllGroup"
+        formControlName="IsAllGroup"
+      />
+      <label style="margin-left: 0.6rem" class="col-md-1 col-form-label"
+        >All</label
+      >
+      <label class="col-md-3 col-form-label">Group :</label>
+      <div class="col-md-7">
+        <select
+          disabled="IsGroupDisabled"
+          class="form-control"
+          formControlName="Group"
+        >
+          <option value="0">-Select-</option>
+          <option
+            *ngFor="let item of inputHelpData.GroupList"
+            [value]="item.Id"
+          >
+            {{ item.Description }}
+          </option>
+        </select>
+      </div>
+    </div>
+
+    <div class="form-group row">
+      <input
+        [(ngModel)]="chbIsAllGenderStatus"
+        (ngModelChange)="checkIsAllGenderValue($event)"
+        class="form-check-input ml-1 checkbox"
+        style="margin: 0.8rem"
+        type="checkbox"
+        id="IsAllGender"
+        formControlName="IsAllGender"
+      />
+      <label style="margin-left: 0.6rem" class="col-md-1 col-form-label"
+        >All</label
+      >
+      <label class="col-md-3 col-form-label">Gender :</label>
+      <div class="col-md-7">
+        <select
+          disabled="IsGenderDisabled"
+          class="form-control"
+          formControlName="Gender"
+        >
+          <option value="0">-Select-</option>
+          <option
+            *ngFor="let item of inputHelpData.GenderList"
+            [value]="item.Id"
+          >
+            {{ item.Description }}
+          </option>
+        </select>
+      </div>
+    </div>
+
+    <div class="form-group row">
+      <input
+        [(ngModel)]="chbIsAllReligionStatus"
+        (ngModelChange)="checkIsAllReligionValue($event)"
+        class="form-check-input ml-1 checkbox"
+        style="margin: 0.8rem"
+        type="checkbox"
+        id="IsAllReligion"
+        formControlName="IsAllReligion"
+      />
+      <label style="margin-left: 0.6rem" class="col-md-1 col-form-label"
+        >All</label
+      >
+      <label class="col-md-3 col-form-label">Religion :</label>
+      <div class="col-md-7">
+        <select
+          disabled="IsReligionDisabled"
+          class="form-control"
+          formControlName="Religion"
+        >
+          <option value="0">-Select-</option>
+          <option
+            *ngFor="let item of inputHelpData.ReligionList"
+            [value]="item.Id"
+          >
+            {{ item.Description }}
+          </option>
+        </select>
+      </div>
+    </div>
+
+    <div class="form-group row">
+      <input
+        [(ngModel)]="chbIsAllBloodGroupStatus"
+        (ngModelChange)="checkIsAllBloodGroupValue($event)"
+        class="form-check-input ml-1 checkbox"
+        style="margin: 0.8rem"
+        type="checkbox"
+        id="IsAllBloodGroup"
+        formControlName="IsAllBloodGroup"
+      />
+      <label style="margin-left: 0.6rem" class="col-md-1 col-form-label"
+        >All</label
+      >
+      <label class="col-md-3 col-form-label">Blood Group :</label>
+      <div class="col-md-7">
+        <select
+          disabled="IsBloodGroupDisabled"
+          class="form-control"
+          formControlName="BloodGroup"
+        >
+          <option value="0">-Select-</option>
+          <option
+            *ngFor="let item of inputHelpData.BloodGroupList"
+            [value]="item.Id"
+          >
+            {{ item.Description }}
+          </option>
+        </select>
+      </div>
+    </div>
+
+    <div class="form-group row">
+      <input
+        [(ngModel)]="chbIsAllMobileStatus"
+        (ngModelChange)="checkIsAllMobileValue($event)"
+        class="form-check-input ml-1 checkbox"
+        style="margin: 0.8rem"
+        type="checkbox"
+        id="IsAllMobileCheckbox"
+        formControlName="IsAllMobile"
+      />
+      <label style="margin-left: 0.6rem" class="col-md-1 col-form-label"
+        >All</label
+      >
+      <label class="col-md-3 col-form-label">Mobile No. :</label>
+
+      <div class="col-md-7">
+        <select
+          disabled="IsMobileDisabled"
+          class="form-control"
+          formControlName="Mobile"
+        >
+          <option value="0">-Select-</option>
+          <option
+            *ngFor="let item of inputHelpData.MobileList"
+            [value]="item.Id"
+          >
+            {{ item.Description }}
+          </option>
+        </select>
+      </div>
+    </div>
+
+    <div class="form-group row">
+      <input
+        [(ngModel)]="chbIsAllStatusStatus"
+        (ngModelChange)="checkIsAllStatusValue($event)"
+        class="form-check-input ml-1 checkbox"
+        style="margin: 0.8rem"
+        type="checkbox"
+        id="IsAllStatus"
+        formControlName="IsAllStatus"
+      />
+      <label style="margin-left: 0.6rem" class="col-md-1 col-form-label"
+        >All</label
+      >
+      <label class="col-md-3 col-form-label">Status :</label>
+      <div class="col-md-7">
+        <select
+          disabled="IsStatusDisabled"
+          class="form-control"
+          formControlName="Status"
+        >
+          <option value="0">-Select-</option>
+          <option value="1">Active</option>
+          <option value="2">Transfered</option>
+          <option value="3">Close</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="form-group row">
+      <input
+        [(ngModel)]="chbIsAllDateStatus"
+        (ngModelChange)="checkIsAllDateValue($event)"
+        class="form-check-input ml-1 checkbox"
+        style="margin: 0.8rem"
+        type="checkbox"
+        id="IsAllDate"
+        formControlName="IsAllDate"
+      />
+      <label style="margin-left: 0.6rem" class="col-md-1 col-form-label"
+        >All</label
+      >
+      <label class="col-md-3 col-form-label">From Open Date :</label>
+      <div class="col-md-4">
+        <input
+          id="dateFormat"
+          type="text"
+          placeholder="DD/MM/YYYY"
+          class="form-control"
+          bsDatepicker
+          formControlName="FormOpenDate"
+          autocomplete="off"
+          [bsConfig]="{ dateInputFormat: 'DD/MM/YYYY' }"
+        />
+      </div>
+    </div>
+
+    <div class="form-group row">
+      <input
+        [(ngModel)]="chbIsAllAgeStatus"
+        (ngModelChange)="checkIsAllAgeValue($event)"
+        class="form-check-input ml-1 checkbox"
+        style="margin: 0.8rem"
+        type="checkbox"
+        id="IsAllAge"
+        formControlName="IsAllAge"
+      />
+      <label style="margin-left: 0.6rem" class="col-md-1 col-form-label"
+        >All</label
+      >
+      <label class="col-md-3 col-form-label">Age :</label>
+      <div class="col-md-4">
+        <input
+          type="text"
+          class="form-control"
+          id="Age"
+          formControlName="Age"
+          name="Age"
+        />
+      </div>
+      <div class="col-md-3">
+        <select class="form-control" formControlName="AgeEqual">
+          <option value="0">-Select-</option>
+          <option value="1">Equal Age</option>
+          <option value="2">Less Age</option>
+          <option value="3">Greater Age</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="buttons">
+      <button class="btn btn-success" (click)="getReportToken()">
+        Preview/Print
+      </button>
+    </div>
+  </form>
+
+  <iframe
     [src]="iFrameUrl"
     *ngIf="displayIFrame"
     class="iframeStyle"
@@ -9,5 +330,4 @@
   >
     >
   </iframe>
-  
 </app-main-wrapper>

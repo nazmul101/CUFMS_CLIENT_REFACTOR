@@ -1,6 +1,151 @@
 <app-main-wrapper [module]="module">
+  <form
+    [formGroup]="ChequeBookReportByGroupForm"
+    class="mx-auto mt-1 mt-5 border col-md-7 main-container"
+  >
+    <p class="mt-1 bg-dark title">Cheque Book Register</p>
 
-    <iframe
+    <div class="form-group row">
+      <label class="col-md-3 col-form-label">Account Type:</label>
+      <div class="col-md-3">
+        <input
+          type="text"
+          class="form-control"
+          id="CodeNumber"
+          formControlName="AccTypeCode"
+          name="CodeNumber"
+          (focusout)="onChangeAccTypeCode($event)"
+        />
+      </div>
+      <div class="col-md-6">
+        <select
+          class="form-control"
+          formControlName="AccType"
+          (change)="onChangeAccType($event)"
+        >
+          <option value="0">-Select-</option>
+          <option
+            *ngFor="let item of inputHelpData.AccountTypeList"
+            [value]="item.Id"
+          >
+            {{ item.Description }}
+          </option>
+        </select>
+      </div>
+    </div>
+
+    <div class="form-group row">
+      <label for="blankCheckbox" class="col-md-3 col-form-label"
+        >All Member :</label
+      >
+      <div class="col-md-3">
+        <input
+          [(ngModel)]="chbIsAllMemberStatus"
+          (ngModelChange)="checkIsAllMemberValue($event)"
+          class="form-check-input position-static ml-1 checkbox"
+          type="checkbox"
+          id="IsAllMemberCheckbox"
+          formControlName="IsAllMember"
+        />
+      </div>
+    </div>
+
+    <div class="form-group row">
+      <label class="col-md-3 col-form-label">Member No :</label>
+      <div class="col-md-3">
+        <input
+          type="text"
+          class="form-control"
+          id="MemNo"
+          formControlName="MemNo"
+          name="MemNo"
+          (focusout)="onChangeMemNo($event)"
+        />
+      </div>
+    </div>
+
+    <!-- (focusout)="onChangeAccTypeCode($event)" -->
+    <div class="form-group row">
+      <label class="col-md-3 col-form-label">Account No:</label>
+      <!-- <div class="col-md-3">
+        <input
+          disabled="IsAccNoCodeDisabled"
+          type="text"
+          class="form-control"
+          id="AccNoCode"
+          formControlName="AccNoCode"
+          name="AccNoCode"
+        />
+      </div> -->
+
+      <!-- (change)="onChangeAccType($event)" -->
+      <div class="col-md-9">
+        <select
+          disabled="IsAccNoDisabled"
+          class="form-control"
+          formControlName="AccNo"
+        >
+          <option value="0">-Select-</option>
+          <option
+            *ngFor="let item of inputHelpAccNoDetails.AccountNoList"
+            [value]="item.Description"
+          >
+            {{ item.Description }}
+          </option>
+        </select>
+      </div>
+    </div>
+
+    <div class="form-group row">
+      <label for="blankCheckbox" class="col-md-3 col-form-label"
+        >All Date :</label
+      >
+      <div class="col-md-3">
+        <input
+          [(ngModel)]="chbIsAllDateStatus"
+          (ngModelChange)="checkIsAllDateValue($event)"
+          class="form-check-input position-static ml-1 checkbox"
+          type="checkbox"
+          id="IsAllDateCheckbox"
+          formControlName="IsAllDate"
+        />
+      </div>
+    </div>
+
+    <div class="form-group row">
+      <label class="col-md-3 col-form-label">Issue From date:</label>
+      <div class="col-md-3">
+        <input
+          id="dateFormat"
+          type="text"
+          class="form-control"
+          bsDatepicker
+          formControlName="IssueFromDate"
+          [bsConfig]="{ dateInputFormat: 'DD/MM/YYYY' }"
+          autocomplete="off"
+        />
+      </div>
+      <label class="col-md-3 col-form-label">Issue To date:</label>
+      <div class="col-md-3">
+        <input
+          id="dateFormat"
+          type="text"
+          class="form-control"
+          bsDatepicker
+          formControlName="IssueToDate"
+          [bsConfig]="{ dateInputFormat: 'DD/MM/YYYY' }"
+          autocomplete="off"
+        />
+      </div>
+    </div>
+
+    <div class="buttons">
+      <button class="btn btn-success" (click)="getReportToken()">
+        Preview/Print
+      </button>
+    </div>
+  </form>
+  <iframe
     [src]="iFrameUrl"
     *ngIf="displayIFrame"
     class="iframeStyle"
@@ -9,5 +154,4 @@
   >
     >
   </iframe>
-  
 </app-main-wrapper>

@@ -25,6 +25,9 @@ import { VillageCodeMaintenanceComponent } from './pages/village-code-maintenanc
 import { DistrictCodeMaintenanceComponent } from './pages/district-code-maintenance/district-code-maintenance.component';
 import { UpazilaCodeMaintenanceComponent } from './pages/upazila-code-maintenance/upazila-code-maintenance.component';
 import { ThanaCodeMaintenanceComponent } from './pages/thana-code-maintenance/thana-code-maintenance.component';
+import { PaymentTransactionWithdrawalComponent } from './pages/payment-transaction-withdrawal/payment-transaction-withdrawal.component';
+import { LoanReturnScheduleComponent } from './pages/new-loan-application/loan-return-schedule/loan-return-schedule.component';
+import { CashDepositComponent } from './pages/cash-deposit/cash-deposit.component';
 
 const routes: Routes = [
   { path: '', component: AccountingComponent },
@@ -51,6 +54,9 @@ const routes: Routes = [
   { path: 'district-code-maintenance', component: DistrictCodeMaintenanceComponent },
   { path: 'upzila-code-maintenance', component: UpazilaCodeMaintenanceComponent },
   { path: 'thana-code-maintenance', component: ThanaCodeMaintenanceComponent },
+  { path: 'withdrawal', component: PaymentTransactionWithdrawalComponent },
+  { path: 'loan-return-schedule', component: LoanReturnScheduleComponent },
+  { path: 'cash-deposit', component: CashDepositComponent },
 ];
 
 @NgModule({
@@ -58,4 +64,7 @@ const routes: Routes = [
   exports: [RouterModule]
 })
 export class AccountingRoutingModule { }
-export const routingComponents = [ChartOfAccountReportComponent];
+export const routingComponents = [
+  ChartOfAccountReportComponent,
+  LoanReturnScheduleComponent,
+];

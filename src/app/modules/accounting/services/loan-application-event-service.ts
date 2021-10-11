@@ -10,6 +10,7 @@ export class LoanApplicationEventService{
     loanApplicationForm: FormGroup;
     inputFieldValue:string='';
     ddlValue:number=0;
+    
 
     constructor(_loanApplicationForm: FormGroup,_inputHelp:LoanApplicationInputHelp){
         this.inputHelpData=_inputHelp;
@@ -56,6 +57,9 @@ export class LoanApplicationEventService{
         this.loanApplicationForm.controls['LoanInterestRate'].setValue(item.InterestRate);
         this.loanApplicationForm.controls['LoanExpDate'].setValue(item.LoanExpDate);
         this.loanApplicationForm.controls['AccPeriod'].setValue(item.Period);
+        this.loanApplicationForm.controls['LoanGracePeriod'].setValue(item.GraceMonth);
+        this.loanApplicationForm.controls['AccTypeMode'].setValue(item.AccTypeMode);
+        this.loanApplicationForm.controls['DepositMode'].setValue(item.AccDepositMode);
         this.loanApplicationForm.controls['LoanApplicationAmount'].setValue(null);
         this.loanApplicationForm.controls['LoanMemberNo'].setValue(null);
         this.loanApplicationForm.controls['LoanMemberName'].setValue(null);
@@ -68,6 +72,8 @@ export class LoanApplicationEventService{
         this.loanApplicationForm.controls['LoanInstallmentAmount'].setValue(item.LoanInstallmentAmount);
         this.loanApplicationForm.controls['LoanLastInstallmentAmount'].setValue(item.LoanLastInstallmentAmount);
         this.loanApplicationForm.controls['LoanFirstInstallmentdate'].setValue(item.LoanFirstInstallmentdate);
+        this.loanApplicationForm.controls['LoanExpDate'].setValue(item.LoanExpDate);
+        this.loanApplicationForm.controls['LoanSecondInstallmentdate'].setValue(item.LoanSecondInstallmentDate);
     }
 
     public setDetailsByInstallmentNo(item:LoanAmountViewModel):void{
@@ -84,6 +90,7 @@ export class LoanApplicationEventService{
         }
         else{
             this.loanApplicationForm.controls['LoanSuretyMemName'].setValue(item.FullName);
+            this.loanApplicationForm.controls['LoanSuretyMemType'].setValue(item.LoanSuretyMemType)
         }
     }
 

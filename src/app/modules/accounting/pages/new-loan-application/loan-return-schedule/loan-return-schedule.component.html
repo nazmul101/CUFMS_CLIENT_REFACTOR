@@ -1,0 +1,63 @@
+<!-- [formGroup]='propertyGuarantorInfoForm' -->
+<app-main-wrapper [module]="module">
+<form   class="mx-auto  mt-3  col-md-10 main-container">
+    <div class="mx-auto mt-1  border col-md-10 main-container">    
+        <p class="mt-1 bg-dark title pl-0 ml-0">
+            Loan Payment Schedule</p>
+        <div class="form-row pl-2">
+            <label>Member No:</label>
+            <div class="form-group col-md-2 pl-4 ml-3">
+                <input type="text"  class="form-control pl-2 ml-2" id="MemberNo"
+                    value="{{loanDataForHelp.LoanMemberNo}}" name="MemberNo" disabled>
+            </div>
+            <div class="form-group col-md-4 mt-0 pl-2 ml-2">
+                <label class="pl-2 ml-2 mt-0 pt-0">{{loanDataForHelp.LoanMemberName}}</label>
+            </div>
+        </div>
+        <div class="form-row pl-2">
+            <label class="mr-1">Loan A/C Type:</label>
+            <div class="form-group col-md-4 ml-3">
+                <input type="text"  class="form-control pl-2 ml-2" id="LoanAccountType"
+                value="{{loanDataForHelp.LoanAccountTypeTitle}}" name="LoanAccountType" disabled>
+            </div>
+        </div>
+        <div class="form-row pl-2">
+            <label>Application Date:</label>
+            <div class="pl-2 form-group col-md-2 pl-2 ml-2">
+                <input type="text" value="{{loanDataForHelp.LoanApplicationDate}}" class="form-control desc-input" id="ApplicationDate" disabled>
+            </div>
+            <div class="col-md-2 mr-5"></div>
+            <label class="mt-1" *ngIf="loanDataForHelp.LoanGracePeriod">Grace Month:</label>
+            <div class="pl-2 form-group col-md-2 pl-2 ml-2" *ngIf="loanDataForHelp.LoanGracePeriod">
+                <input type="text" value="{{loanDataForHelp.LoanGracePeriod}}" class="form-control desc-input" id="ApplicationDate" disabled>
+            </div>
+        </div>
+    </div>
+
+    <div  class="mx-auto mt-1 mt-5 col-md-10 set-height">
+        <table id="Data" class="col-md-12">
+            <tr>
+                <th>Srl. No</th>
+                <th>Date</th>
+                <th>Installment Amt</th>
+                <th>Loan Amount</th>
+                <th>Interest Amount</th>
+                <th>Loan Payable Amt</th>
+            </tr>
+            
+            <tr *ngFor="let item of dataList">
+                <td class="text-center">{{item.ID}}</td>
+                <td class="text-center">{{item.LoanMthDate}}</td>
+                <td class="text-center">{{item.InstlAmt}}</td>
+                <td class="text-center">{{item.LoanAmt}}</td>
+                <td class="text-center">{{item.IntAmt}}</td>
+                <td class="text-center">{{item.LoanPayable}}</td>
+            </tr>
+        </table>
+    </div>
+    <div class="buttons mx-auto mt-1 mt-5 col-md-5">
+        <button  type="button"  class="btn mr-5 pr-5 ml-5 pl-5" (click)="closeThisPage()">Exit</button>
+        <button type="button"  class="btn mr-5 pr-5 ml-5 pl-5">Print</button>
+    </div>
+</form>
+</app-main-wrapper>

@@ -1,4 +1,4 @@
-import { Component, Input, OnDestroy, OnInit } from '@angular/core';
+import { Component, EventEmitter, Input, OnDestroy, OnInit, Output } from '@angular/core';
 import { FormGroup, FormGroupDirective } from '@angular/forms';
 import { NgxSpinnerService } from 'ngx-spinner';
 import { ToastrService } from 'ngx-toastr';
@@ -16,6 +16,7 @@ import { DepositAccountListComponent } from '../deposit-account-list/deposit-acc
   styleUrls: ['./loan-application-info.component.css']
 })
 export class LoanApplicationInfoComponent implements OnInit , OnDestroy {
+  @Output() callParentFunction:EventEmitter<any> = new EventEmitter<any>();
   @Input() formGroupName: string;
   public inputHelpData:LoanApplicationInputHelp=new LoanApplicationInputHelp();
   loanInfoForm: FormGroup;
@@ -24,7 +25,9 @@ export class LoanApplicationInfoComponent implements OnInit , OnDestroy {
   public hideShowModel={ShowCorrAccNo:false,ShowInstallment:false,ShowLoanGraceMonth:false,ShowPeriod:true};
   public accountTypeDetails:LoanAccountTypeViewModel=new LoanAccountTypeViewModel();
   public memberDetails: LoanMemberViewModel=new LoanMemberViewModel();
-  
+  public shareGuaranteeMonth: number;
+  public shareGuranteeNo:number;
+  public shareAmountNow:number = 0;
   constructor(private rootFormGroup: FormGroupDirective,
     private applicationService: LoanApplicationService,
     private spinner: NgxSpinnerService,
@@ -46,6 +49,7 @@ export class LoanApplicationInfoComponent implements OnInit , OnDestroy {
     this.spinner.show();
     this.applicationService.GetInputHelp().pipe(takeUntil(this.destroy$)).subscribe(data => {
       this.inputHelpData = data;
+      console.log("input help", data);
       this.loanInfoForm.controls['ApplicationDate'].setValue(data.ApplicationDate);
       this.loanAppEventService=new LoanApplicationEventService(this.loanInfoForm,this.inputHelpData);
       this.spinner.hide();
@@ -58,6 +62,10 @@ export class LoanApplicationInfoComponent implements OnInit , OnDestroy {
     this.applicationService.GetLoanAccountTypeDetails(value).pipe(takeUntil(this.destroy$)).subscribe(data => {
       this.spinner.hide();
       this.accountTypeDetails=data;
+      console.log("loan acc type details", data);
+      var accountTypeTitle = this.inputHelpData.AccountTypeList.filter(item=> item.Id==value);
+      localStorage.setItem('accountTypeTitle',JSON.stringify(accountTypeTitle[0].Description));
+      this.applicationService.setShareData(data);
       if(!data.Success){
         this.toaster.warning(data.Message);
         return;
@@ -66,6 +74,8 @@ export class LoanApplicationInfoComponent implements OnInit , OnDestroy {
       this.hideShowModel.ShowInstallment=data.ShowInstallment;
       this.hideShowModel.ShowLoanGraceMonth=data.ShowLoanGraceMonth;
       this.hideShowModel.ShowPeriod=data.ShowPeriod;
+      this.shareGuaranteeMonth = data.ShareGuaranteeMonth;
+      this.shareGuranteeNo = data.ShareGuaranteeNo;
       this.loanAppEventService.setAccountTypeDetails(data);
       this.memberDetails=new LoanMemberViewModel();
     });
@@ -88,7 +98,20 @@ export class LoanApplicationInfoComponent implements OnInit , OnDestroy {
     }
 
     this.spinner.show();
-    this.applicationService.GetLoanMemberDetails(fValue.LoanMemberNo,fValue.LoanAccountTypeCode).pipe(takeUntil(this.destroy$)).subscribe(data => {
+    this.applicationService.GetLoanMemberDetails(fValue.LoanMemberNo,fValue.LoanAccountTypeCode,this.shareGuranteeNo,this.shareGuaranteeMonth).pipe(takeUntil(this.destroy$)).subscribe(data => {
+      if(data.ShareGuarantorData!=null){
+        this.applicationService.changeLoanMemberNo(data.ShareGuarantorData);
+        this.applicationService.changeTotalShare(Number(data.ShareGuarantorData[0].ShareAmount));
+        data.TotalDeposit = (Number(data.TotalDeposit) - Number(data.ShareGuarantorData[0].ShareAmount));
+        if(this.shareAmountNow!=0){
+          this.callParentFunction.emit(this.shareAmountNow * -1);
+        }
+        this.shareAmountNow = Number(data.ShareGuarantorData[0].ShareAmount);
+        this.callParentFunction.emit(data.ShareGuarantorData[0].ShareAmount);
+      }
+      else{
+        this.toaster.warning(data.ShareGuarantorData.Message);
+      }
       this.loanAppEventService.setLoanMemberDetails(data);
       this.memberDetails=data;
       this.hideShowModel.ShowCorrAccNo=data.ShowCorrAccNo;
@@ -113,6 +136,7 @@ private getCreateModel():any{
     this.spinner.show();
     this.applicationService.CalculateInstallmentDetails(this.getCreateModel()).pipe(takeUntil(this.destroy$)).subscribe(data => {
       this.loanAppEventService.setLoanDetails(data);
+      console.log("calculate installment details", data);
       if(!data.Success){
         this.toaster.warning(data.Message);
       }
@@ -124,6 +148,7 @@ private getCreateModel():any{
     this.spinner.show();
     this.applicationService.CalculateByNoOfLoan(this.getCreateModel()).pipe(takeUntil(this.destroy$)).subscribe(data => {
       this.loanAppEventService.setDetailsByInstallmentNo(data);
+      console.log("calculate by no of loan", data);
       if(!data.Success){
         this.toaster.warning(data.Message);
       }
@@ -134,6 +159,7 @@ private getCreateModel():any{
   public onSuretyMemberNo():void{
     this.applicationService.GetMemberByMemNo(this.loanInfoForm.value.LoanSuretyMemNo).pipe(takeUntil(this.destroy$)).subscribe(data => {
       this.loanAppEventService.setSuretyMemberName(data);
+      console.log("get member by mem no", data);
     });
   }
 

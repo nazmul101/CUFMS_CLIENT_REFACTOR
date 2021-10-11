@@ -15,7 +15,7 @@
           (change)="onAccountTypeChange(loanInfoForm.value.LoanAccountTypeCode)">
       </div>
       <div class="col-md-4">
-        <select class="form-control" formControlName="LoanAccountType"
+        <select class="form-control pt-0" formControlName="LoanAccountType"
           (change)="onAccountTypeChange(loanInfoForm.value.LoanAccountType)">
           <option value="0">-Select-</option>
           <option *ngFor="let item of inputHelpData.AccountTypeList" [value]="item.Id">{{item.Description}}
@@ -67,7 +67,7 @@
         <input type="text" class="form-control" formControlName="LoanCategoryCode">
       </div>
       <div class="col-md-2">
-        <select class="form-control" formControlName="LoanCategory">
+        <select class="form-control pt-0" formControlName="LoanCategory">
           <option value="0">-Select-</option>
           <option *ngFor="let item of inputHelpData.LoanCategoryList" [value]="item.Id">{{item.Description}}
           </option>
@@ -98,7 +98,7 @@
           (change)="onLoanPurposeChange(loanInfoForm.value.LoanPurposeCode)">
       </div>
       <div class="col-md-3">
-        <select class="form-control" formControlName="LoanPurpose"
+        <select class="form-control pt-0" formControlName="LoanPurpose"
           (change)="onLoanPurposeChange(loanInfoForm.value.LoanPurpose)">
           <option *ngFor="let item of inputHelpData.LoanPurposeList" [value]="item.Id">{{item.Description}}
           </option>
@@ -114,7 +114,7 @@
           (change)="onLoanCalMethodChange(loanInfoForm.value.LoanInterestCalMethodCode)">
       </div>
       <div class="col-md-3">
-        <select class="form-control" disabled formControlName="LoanInterestCalMethod"
+        <select class="form-control pt-0" disabled formControlName="LoanInterestCalMethod"
           (change)="onLoanCalMethodChange(loanInfoForm.value.LoanInterestCalMethod)">
           <option value="0">-Select-</option>
           <option *ngFor="let item of inputHelpData.LoanCalculationMethodList" [value]="item.Id">{{item.Description}}

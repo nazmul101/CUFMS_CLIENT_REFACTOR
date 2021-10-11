@@ -14,6 +14,7 @@ export interface MemberNameModel{
     Success:boolean;
     MemberNo:number;
     FullName:string;
+    LoanSuretyMemType:number;
 }
 
 export class LoanApplicationCreateModel{
@@ -53,6 +54,22 @@ export class LoanApplicationCreateModel{
     MemType?:number;
     GraceFlag?:number;
     DepositMode?:number;
+
+    DataShareList?: [];
+    DataPropertyList?: [];
+    DataDepositList?: [];
+
+    LoanSuretyMemName?: string;
+    LoanPurposeCode?: number;
+
+    TotalDepositGuarantorAmount?:number;
+    TotalShareGuarantorAmount?:number;
+    TotalPropertyGuarantorAmount?:number;
+
+    TotalGaurantyAmount?:number;
+    AccTypeMode?:number;
+    LoanSecondInstallmentdate: string;
+    LoanSuretyMemType?: number;
 }
 
 export class LoanMemberViewModel{
@@ -75,6 +92,7 @@ export class LoanMemberViewModel{
     IsLoanDefaulter:boolean;
     PrevLoanRecord:string;
     TotalDeposit?:number;
+    ShareGuarantorData: ShareGuarantorDetailsModel;
 }
 
 
@@ -121,4 +139,94 @@ export class LoanAmountViewModel{
     LoanInstallmentAmount?:number;
     LoanLastInstallmentAmount?:number;
     LoanSecondInstallmentDate:string;
+}
+
+export class ShareGuarantorDetailsModel{
+    Success:boolean;
+    Message:string;
+    MemberNo:number;
+    MemberName:string;
+    MemberType:number;
+    NoOfGuarantor:number;
+    AccountType:number;
+    AccountNo:number;
+    ShareAmount:number;
+    BranchNo:number;
+    AccStatus:string;
+    MemberOpenMth:string;
+    MemberAge:number;
+}
+
+export class PropertyGuarantorDetailsModel{
+    SerialNo: number;
+    NameOfProperty: string;
+    FileNo: number;
+    Description: string;
+    Amount: number;
+}
+
+export class DepositDisplayModel{
+    AccType: number;
+    TrnCodeDesc: string;
+    AccNo: string;
+    AccOldNumber: string;
+    AccBalance: number;
+    AccStatusDesc: string;
+}
+
+export class DepositGuarantorDetailsModel{
+    Success: boolean;
+    Message: string;
+    MemberNo: number;
+    BranchNo: number;
+    MemType: number;
+    MemberName: string;
+}
+
+export class DepositGuarantorDisplayModel{
+    MemberNo: number;
+    AccountType: number;
+    AccountNumber: number;
+    LienAmount: number;
+    TotalLienAmount: number;
+    LedgerBalance: number;
+    MemberName: string;
+    AccountTypeDescription: string;
+}
+
+export class ReturnScheduleHelpDataModel{
+    LoanApplicationAmount?:number;
+    LoanNoInstallment?:number;
+    LoanInterestRate?:number;
+    LoanInstallmentAmount?:number;
+    LoanLastInstallmentAmount?:number;
+    DepositMode?:number;
+    WeeklyDay?:number;
+    LoanGracePeriod?:number;
+    LoanFirstInstallmentDate:string;
+    LoanSecondInstallmentDate: string;
+    LoanMemberNo: number;
+    LoanMemberName: string;
+    LoanAccountTypeTitle: string;
+    LoanApplicationDate: string;
+    LoanCalMethod: number;
+}
+
+export class ReturnScheduleViewModel{
+    SchduleLoan: number;
+    NoInstl: number;
+    IntRate: number;
+    PaymentMode: number;
+    PaymentModeDesc: string;
+    WeekDays: number;
+    instlAmt: number;
+    LastInstlAmt: number;
+    TotalIntAmount: number;
+    NetPayable: number;
+    LoanMth: number;
+    LoanMthDate: string;
+    InstlAmt: number;
+    LoanAmt: number;
+    IntAmt: number;
+    LoanPayable: number;
 }

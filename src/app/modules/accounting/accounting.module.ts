@@ -27,6 +27,7 @@ import { BsDatepickerModule } from 'ngx-bootstrap/datepicker';
 import { ApproveMemberApplicationComponent } from './pages/approve-member-application/approve-member-application.component';
 import { AutoNewAccountOpenningComponent } from './pages/approve-member-application/auto-new-account-openning/auto-new-account-openning.component';
 import { DepositAccountListComponent } from './pages/new-loan-application/deposit-account-list/deposit-account-list.component';
+import { OnlyNumberDirective } from './services/only-number.directive';
 import { AddNomineeComponent } from './pages/approve-member-application/auto-new-account-openning/add-nominee/add-nominee.component';
 import { PostOfficeCodeMaintenanceComponent } from './pages/post-office-code-maintenance/post-office-code-maintenance.component';
 import { EditMemberInformationsComponent } from './pages/edit-member-informations/edit-member-informations.component';
@@ -35,6 +36,9 @@ import { VillageCodeMaintenanceComponent } from './pages/village-code-maintenanc
 import { DistrictCodeMaintenanceComponent } from './pages/district-code-maintenance/district-code-maintenance.component';
 import { UpazilaCodeMaintenanceComponent } from './pages/upazila-code-maintenance/upazila-code-maintenance.component';
 import { ThanaCodeMaintenanceComponent } from './pages/thana-code-maintenance/thana-code-maintenance.component';
+import { PaymentTransactionWithdrawalComponent } from './pages/payment-transaction-withdrawal/payment-transaction-withdrawal.component';
+import { LoanReturnScheduleComponent } from './pages/new-loan-application/loan-return-schedule/loan-return-schedule.component';
+import { CashDepositComponent } from './pages/cash-deposit/cash-deposit.component';
 
 
 @NgModule({
@@ -58,6 +62,8 @@ import { ThanaCodeMaintenanceComponent } from './pages/thana-code-maintenance/th
     LoanPropertyGuarantorComponent,
     VerifyMemberApplicationComponent,
     ApproveMemberApplicationComponent,
+    DepositAccountListComponent,
+    OnlyNumberDirective,
     AutoNewAccountOpenningComponent,
     DepositAccountListComponent,
     AddNomineeComponent,
@@ -68,6 +74,9 @@ import { ThanaCodeMaintenanceComponent } from './pages/thana-code-maintenance/th
     DistrictCodeMaintenanceComponent,
     UpazilaCodeMaintenanceComponent,
     ThanaCodeMaintenanceComponent,
+    PaymentTransactionWithdrawalComponent,
+    LoanReturnScheduleComponent,
+    CashDepositComponent,
   ],
   imports: [
     CommonModule,

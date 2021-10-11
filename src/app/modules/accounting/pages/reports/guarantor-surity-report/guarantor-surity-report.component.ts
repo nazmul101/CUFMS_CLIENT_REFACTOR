@@ -42,8 +42,6 @@ export class GuarantorSurityReportComponent implements OnInit, OnDestroy {
 
   ngOnInit(): void {
     this.initializeForm();
-    this.getReportToken();
-    this.displayIFrame = true;
   }
 
   private initializeForm() {
