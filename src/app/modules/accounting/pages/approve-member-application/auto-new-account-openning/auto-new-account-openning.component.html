@@ -1,6 +1,6 @@
 <app-main-wrapper [module]="module">
   <h4 class="border p-3 text-center">Approve Member Application</h4>
-  <form class="mx-auto mt-1 mt-5 border col-md-12 main-container">
+  <div class="mx-auto mt-1 mt-5 border col-md-12 main-container" [formGroup]='autoAccForm'>
     <p class="text-center">Select Auto New Account Opening</p>
     <div class="mx-auto mb-3 col-md-12 infoTable">
       <table *ngIf="accTypeMemberInfo.length != 0 && !updateCLick" id="Data">
@@ -19,7 +19,7 @@
           <td>{{ item.AccType }}</td>
           <td>{{ item.Description }}</td>
           <td>
-            <select>
+            <select formControlName="intFlag">
               <option
                 *ngFor="let itemOfInt of intCalculationInfo"
                 [value]="itemOfInt.Id"
@@ -29,12 +29,12 @@
             </select>
           </td>
           <td>
-            <select>
+            <select formControlName="smsFlag">
               <option value="0">No</option>
               <option value="1">Yes</option>
             </select>
           </td>
-          <td><input type="text" /></td>
+          <td><input  formControlName="oldAcc" type="text" /></td>
           <td></td>
           <td></td>
         </tr>
@@ -111,7 +111,7 @@
             </select>
           </td>
           <td>
-            <select disabled  >
+            <select disabled>
               <option selected>No</option>
               <option value="">Yes</option>
             </select>
@@ -125,6 +125,8 @@
               data-toggle="modal"
               data-target="#exampleModal"
               type="button"
+              value="{{ item.NewAccNo }}"
+              (click)="test($event)"
             >
               Nominee
             </button>
@@ -138,126 +140,197 @@
       (click)="postAllMeminfo()"
       class="btn my-3 ml-3 update__btn"
       [disabled]="newAccTypeMemberInfo.length != 0 && updateCLick"
-    
     >
       Update
     </button>
-  </form>
+  </div>
 
   <!-- Modal -->
-  <form [formGroup]='nomineeForm'>
-  <div
-    class="modal fade bd-example-modal-lg"
-    id="exampleModal"
-    tabindex="-1"
-    role="dialog"
-    aria-labelledby="exampleModalLabel"
-    aria-hidden="true"
-   >
-    <div class="modal-dialog modal-lg" role="document">
-      <div class="modal-content">
-        <div class="modal-header">
-          <h5 class="modal-title" id="exampleModalLabel">Add Nominee</h5>
-          <button
-            type="button"
-            class="close"
-            data-dismiss="modal"
-            aria-label="Close"
-          >
-            <span aria-hidden="true">&times;</span>
-          </button>
-        </div>
-        <div class="modal-body">
-          <div class="col-md-12">
-            <div class="form-group row">
-              <label class="col-md-3 col-form-label">Nominee Name:</label>
-              <div class="col-md-9">
-                <input type="text" class="form-control" formControlName="nomineeName"/>
+  <form [formGroup]="nomineeForm">
+    <div
+      class="modal fade bd-example-modal-lg"
+      id="exampleModal"
+      tabindex="-1"
+      role="dialog"
+      aria-labelledby="exampleModalLabel"
+      aria-hidden="true"
+    >
+      <div class="modal-dialog modal-lg" role="document">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title" id="exampleModalLabel">Add Nominee</h5>
+            <button
+              type="button"
+              class="close"
+              data-dismiss="modal"
+              aria-label="Close"
+            >
+              <span aria-hidden="true">&times;</span>
+            </button>
+          </div>
+          <div class="modal-body">
+            <div class="col-md-12">
+              <div class="form-group row">
+                <label class="col-md-3 col-form-label">Nominee Name:</label>
+                <div class="col-md-9">
+                  <input
+                    type="text"
+                    class="form-control"
+                    formControlName="NomineeName"
+                  />
+                </div>
               </div>
-            </div>
-            <div class="form-group row">
-              <label class="col-md-3 col-form-label">Address Line1:</label>
-              <div class="col-md-9">
-                <input type="text" class="form-control" formControlName="Address"/>
+              <div class="form-group row">
+                <label class="col-md-3 col-form-label">Address Line1:</label>
+                <div class="col-md-9">
+                  <input
+                    type="text"
+                    class="form-control"
+                    formControlName="Address"
+                    formControlName="PreAddressLine1"
+                  />
+                </div>
               </div>
-            </div>
-            <div class="form-group row">
-              <label class="col-md-3 col-form-label">Village/Native:</label>
-              <div class="col-md-4">
-                <input type="text" class="form-control" formControlName="NomineeVillageCode" (change)="onVillage(nomineeForm.value.VillageCode)"/>
+              <div class="form-group row">
+                <label class="col-md-3 col-form-label">Village/Native:</label>
+                <div class="col-md-4">
+                  <input
+                    type="text"
+                    class="form-control"
+                    formControlName="PreVillageCode"
+                    (change)="onPreVillage(nomineeForm.value.PreVillageCode)"
+                  />
+                </div>
+                <div class="col-md-5">
+                  <select
+                    class="form-control"
+                    formControlName="PreVillage"
+                    (change)="onPreVillage(nomineeForm.value.PreVillage)"
+                  >
+                    <option value="0">-Select-</option>
+                    <option
+                      *ngFor="let item of inputHelpData.VillageList"
+                      [value]="item.Id"
+                    >
+                      {{ item.Description }}
+                    </option>
+                  </select>
+                </div>
               </div>
-              <div class="col-md-5">
-                <select class="form-control" formControlName="NomineeVillage" (change)="onVillage(nomineeForm.value.VillageCode)">
-                  <option value="0">-Select-</option>
-                  <option *ngFor="let item of inputHelpData.VillageList" [value]="item.Id">{{item.Description}}
-                  </option>
-                </select>
+              <div class="form-group row">
+                <label class="col-md-3 col-form-label">Post Office:</label>
+                <div class="col-md-4">
+                  <div class="form-control pt-0" >
+                    {{ nomineeVillage.PostOfficeName }}
+                  </div>
+                </div>
               </div>
-            </div>
-            <div class="form-group row">
-              <label class="col-md-3 col-form-label">Post Office:</label>
-              <div class="col-md-4">
-                <input type="text" class="form-control" />
+              <div class="form-group row">
+                <label class="col-md-3 col-form-label">Division:</label>
+                <div class="col-md-3">
+                  <div class="form-control pt-0">
+                    {{ nomineeVillage.DivisionName }}
+                  </div>
+                </div>
+                <label class="col-md-2 col-form-label">Relation:</label>
+                <div class="col-md-4">
+                  <input type="text" class="form-control" formControlName="Relation"/>
+                </div>
               </div>
-            </div>
-            <div class="form-group row">
-              <label class="col-md-3 col-form-label">Division:</label>
-              <div class="col-md-3">
-                <input type="text" class="form-control" />
+              <div class="form-group row">
+                <label class="col-md-3 col-form-label">District:</label>
+                <div class="col-md-3">
+                  <div class="form-control pt-0">
+                    {{ nomineeVillage.DistrictName }}
+                  </div>
+                </div>
+                <label class="col-md-2 col-form-label">Telephone No:</label>
+                <div class="col-md-4">
+                  <input
+                    type="text"
+                    class="form-control"
+                    formControlName="PreTelephone"
+                  />
+                </div>
               </div>
-              <label class="col-md-2 col-form-label">Relation:</label>
-              <div class="col-md-4">
-                <input type="text" class="form-control" />
+              <div class="form-group row">
+                <label class="col-md-3 col-form-label">Upzila:</label>
+                <div class="col-md-3">
+                  <div class="form-control pt-0">
+                    {{ nomineeVillage.UpzilaName }}
+                  </div>
+                </div>
+                <label class="col-md-2 col-form-label">Mobile No:</label>
+                <div class="col-md-4">
+                  <input
+                    type="text"
+                    class="form-control"
+                    formControlName="PreMobile"
+                  />
+                </div>
               </div>
-            </div>
-            <div class="form-group row">
-              <label class="col-md-3 col-form-label">District:</label>
-              <div class="col-md-3">
-                <input type="text" class="form-control" />
+              <div class="form-group row">
+                <label class="col-md-3 col-form-label">Thana:</label>
+                <div class="col-md-3">
+                  <div class="form-control pt-0">
+                    {{ nomineeVillage.ThanaName }}
+                  </div>
+                </div>
+                <label class="col-md-2 col-form-label">E-mail:</label>
+                <div class="col-md-4">
+                  <input
+                    type="text"
+                    class="form-control"
+                    formControlName="PreEmail"
+                  />
+                </div>
               </div>
-              <label class="col-md-2 col-form-label">Telephone No:</label>
-              <div class="col-md-4">
-                <input type="text" class="form-control" formControlName="PreTelephone"/>
+              <div class="form-group row">
+                <label class="col-md-3 col-form-label"
+                  >Share Percentage(%):</label
+                >
+                <div class="col-md-3">
+                  <input type="text" class="form-control" formControlName="SharePer"/>
+                </div>
               </div>
-            </div>
-            <div class="form-group row">
-              <label class="col-md-3 col-form-label">Upzila:</label>
-              <div class="col-md-3">
-                <input type="text" class="form-control" />
-              </div>
-              <label class="col-md-2 col-form-label">Mobile No:</label>
-              <div class="col-md-4">
-                <input type="text" class="form-control" formControlName="PreMobile"/>
-              </div>
-            </div>
-            <div class="form-group row">
-              <label class="col-md-3 col-form-label">Thana:</label>
-              <div class="col-md-3">
-                <input type="text" class="form-control" />
-              </div>
-              <label class="col-md-2 col-form-label">E-mail:</label>
-              <div class="col-md-4">
-                <input type="text" class="form-control" />
-              </div>
-            </div>
-            <div class="form-group row">
-              <label class="col-md-3 col-form-label">Share Percentage(%):</label>
-              <div class="col-md-3">
-                <input type="text" class="form-control" />
-              </div>
-              
             </div>
           </div>
-        </div>
-        <div class="modal-footer">
-          <button type="button" class="btn btn-secondary" data-dismiss="modal">
-            Close
-          </button>
-          <button type="button" class="btn btn-primary">Save changes</button>
+
+          <div class="border" *ngIf="nomineeList.length != 0">
+            <table id="Data">
+              <tr>
+                <th>Nominee Name</th>
+                <th>Address1</th>
+                <th>Tele. No.</th>
+                <th>Mobile</th>
+                <th>Relation</th>
+                <th>Share(%)</th>
+                <th>Action</th>
+              </tr>
+              <tr *ngFor="let item of nomineeList">
+                <td>{{ item.NomineeName }}</td>
+                <td>{{ item.PreAddressLine1 }}</td>
+                <td>{{ item.PreTelephone }}</td>
+                <td>{{ item.PreMobile }}</td>
+                <td>{{ item.Relation }}</td>
+                <td>{{ item.SharePer }}</td>
+                <td><button (click)="patchNomineeValue()">Select</button></td>
+              </tr>
+            </table>
+          </div>
+          <div class="modal-footer">
+            <button
+              type="button"
+              class="btn btn-secondary"
+              data-dismiss="modal"
+            >
+              Close
+            </button>
+            <button *ngIf="updateButtonState" type="button" class="btn btn-primary" (click)="updateNomineeee()" >Update</button>
+            <button *ngIf="submitButtonState" type="button" class="btn btn-primary" (click)="saveNominee()">Save changes</button>
+          </div>
         </div>
       </div>
-   
     </div>
-  </div>
   </form>
 </app-main-wrapper>

@@ -20,6 +20,11 @@ import { AutoNewAccountOpenningComponent } from './pages/approve-member-applicat
 import { AddNomineeComponent } from './pages/approve-member-application/auto-new-account-openning/add-nominee/add-nominee.component';
 import { PostOfficeCodeMaintenanceComponent } from './pages/post-office-code-maintenance/post-office-code-maintenance.component';
 import { EditMemberInformationsComponent } from './pages/edit-member-informations/edit-member-informations.component';
+import { DivisionCodeMaintenanceComponent } from './pages/division-code-maintenance/division-code-maintenance.component';
+import { VillageCodeMaintenanceComponent } from './pages/village-code-maintenance/village-code-maintenance.component';
+import { DistrictCodeMaintenanceComponent } from './pages/district-code-maintenance/district-code-maintenance.component';
+import { UpazilaCodeMaintenanceComponent } from './pages/upazila-code-maintenance/upazila-code-maintenance.component';
+import { ThanaCodeMaintenanceComponent } from './pages/thana-code-maintenance/thana-code-maintenance.component';
 
 const routes: Routes = [
   { path: '', component: AccountingComponent },
@@ -41,6 +46,11 @@ const routes: Routes = [
   { path: 'cheque-book-register', component: ChequeBookRegisterComponent },
   { path: 'post-office-code-maintenance', component: PostOfficeCodeMaintenanceComponent },
   { path: 'edit-member-informations', component: EditMemberInformationsComponent },
+  { path: 'division-code-maintenance', component: DivisionCodeMaintenanceComponent },
+  { path: 'village/area-code-maintenance', component: VillageCodeMaintenanceComponent },
+  { path: 'district-code-maintenance', component: DistrictCodeMaintenanceComponent },
+  { path: 'upzila-code-maintenance', component: UpazilaCodeMaintenanceComponent },
+  { path: 'thana-code-maintenance', component: ThanaCodeMaintenanceComponent },
 ];
 
 @NgModule({

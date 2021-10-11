@@ -99,6 +99,10 @@ export class  MemberInfoForAccountOpeningModel{
     MemType: number;
     MemNo: number;
     AccType: number;
+    MemApplicationDate: string;
+    OldAccNo: string;
+    IntFlag: number;
+    SmsFlag: boolean;
 }
 
 export class GenerateNewAccountModel{
@@ -107,3 +111,85 @@ export class GenerateNewAccountModel{
     NewAccNo: number;
 }
 
+export class NomineeDataModel{
+    NomineeName: string;
+    PreAddressLine1: string;
+    PreVillage: string;
+    PreVillageCode: number;
+    PreTelephone: string;
+    PreMobile: string;
+    PreEmail: string;
+    SharePer: number;
+    Relation: string;
+    AccNo: string;
+}
+
+export class VillageCodeModel{
+    DistrictCode:number;
+    DivisionCode:number;
+    PostOfficeCode:number;
+    ThanaCode:number;
+    UpzilaCode:number;
+    VillageCode:number;
+    VillageName:string;
+}
+
+
+export class UpizilaDataRecModel{
+    Divicode: number;
+    Distcode: number;
+}
+export class ThanaDataRecModel{
+    DivisionCode: number;
+    DistrictCode: number;
+    UpzilaCode: number;
+    ThanaCode: number;
+    ThanaDescription: number;
+}
+
+export class EditMemberInformationModel{
+     MemberNo: number; 
+     MemberName: string; 
+     MemberNameBang: string; 
+     FatherName: string; 
+     MotherName: string; 
+     SpouseName: string; 
+     OpenDate: string; 
+     DateOfBirth: string; 
+     MemType: number; 
+     Gender: number; 
+     Religion: number; 
+     MaritalStatus: number; 
+     PlaceofBirth: string; 
+     PreAddressLine1: string; 
+     PreVillage: number; 
+     PreTelephone: string; 
+     PreMobile: string; 
+     PreEmail: string; 
+     PerAddressLine1: string; 
+     PerVillage: number; 
+     NationalIdNo: string; 
+     PassportNo: string; 
+     PassportIssuePlace: string; 
+     TIN: string; 
+     MemBloodGroup: number; 
+     Nature: number; 
+     IDIssueDt: string; 
+     PassportIssueDate: string; 
+     PassportExpiryDate : string;
+     LastTaxPayDate: string; 
+     MemAnniversaryDate: string; 
+     EmployerName: string; 
+     EmployerAddress: string; 
+     Occupation: number; 
+     Nationality: number; 
+     MemRegNo:number;
+     MemIntroMemNo: number;
+     MemIntroMemNo2: number;
+     MemEduQualification:string;
+}
+
+export class RelationshipModel{
+    MemType: number;
+    MemNo: number;
+}

@@ -1,0 +1,115 @@
+<app-main-wrapper [module]="module">
+  <form
+    [formGroup]="VillageCodeForm"
+    class="mx-auto mt-1 mt-5 border col-md-7 main-container"
+  >
+    <p class="mt-1 bg-dark title">Village/Area Code Maintenance</p>
+    <div class="form-row">
+      <label>Village/Area Code:</label>
+      <div class="form-group col-md-4">
+        <input
+          type="text"
+          class="form-control"
+          id="VillageCode"
+          formControlName="VillageCode"
+          name="VillageCode"
+        />
+      </div>
+      <div class="form-group col-md-4">
+        <select formControlName="Village" class="form-control" (change)="sentVillageCode()">
+          <option value="0">Select</option>
+          <option *ngFor="let item of villageList" [value]="item.VillageCode">
+            {{ item.VillageName }}
+          </option>
+        </select>
+      </div>
+    </div>
+    <div class="form-row">
+      <label class="col-md-3" for="inputDesc">Description:</label>
+      <div class="pl-2 form-group col-md-6">
+        <input
+          type="text"
+          formControlName="VillageDescription"
+          class="form-control"
+          id="inputDesc"
+        />
+      </div>
+    </div>
+    <div class="form-row">
+      <label class="col-md-3">Post Office :</label>
+      <div class="form-group col-md-6">
+        <select formControlName="PostOfficeName" class="form-control">
+          <option value="0">Select</option>
+          <option
+            *ngFor="let item of postOfficeList"
+            [value]="item.PostOfficeCode"
+          >
+            {{ item.PostOfficeName }}
+          </option>
+        </select>
+      </div>
+    </div>
+    <div class="form-row">
+      <label class="col-md-3">Thana Code:</label>
+      <div class="form-group col-md-6">
+        <select formControlName="ThanaName" class="form-control">
+          <option value="0">Select</option>
+          <option *ngFor="let item of thanaList" [value]="item.ThanaOrgCode">
+            {{ item.ThanaDescription }}
+          </option>
+        </select>
+      </div>
+    </div>
+    <div class="form-row">
+      <label class="col-md-3">Upzila Code:</label>
+      <div class="form-group col-md-6">
+        <select formControlName="UpzilaDescription" class="form-control">
+          <option value="0">Select</option>
+          <option *ngFor="let item of upzilaList" [value]="item.UpzilaOrgCode">
+            {{ item.UpzilaDescription }}
+          </option>
+        </select>
+      </div>
+    </div>
+    <div class="form-row">
+      <label class="col-md-3">District Code:</label>
+      <div class="form-group col-md-6">
+        <select formControlName="DistDescription" class="form-control">
+          <option value="0">Select</option>
+          <option *ngFor="let item of distList" [value]="item.DistOrgCode">
+            {{ item.DistDescription }}
+          </option>
+        </select>
+      </div>
+    </div>
+    <div class="form-row">
+      <label class="col-md-3">Division Code:</label>
+      <div class="form-group col-md-6">
+        <select formControlName="DivisionDescription" class="form-control">
+          <option *ngFor="let item of divisionList" [value]="item.DivisionCode">
+            {{ item.DivisionDescription }}
+          </option>
+        </select>
+      </div>
+    </div>
+    <div class="buttons">
+      <button type="button" class="btn">Submit</button>
+      <button class="ml-5 btn">View</button>
+    </div>
+  </form>
+  <!-- <div
+    *ngIf="dataList.length != 0 && displayTabularData"
+    class="mx-auto mt-1 mt-5 col-md-5 set-height"
+  >
+    <table id="Data">
+      <tr>
+        <th>Code</th>
+        <th>Description</th>
+      </tr>
+      <tr *ngFor="let item of dataList">
+        <td class="text-center">{{ item.DivisionCode }}</td>
+        <td>{{ item.DivisionDescription }}</td>
+      </tr>
+    </table>
+  </div> -->
+</app-main-wrapper>
