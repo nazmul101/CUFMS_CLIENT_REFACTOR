@@ -194,3 +194,39 @@ export class DepositGuarantorDisplayModel{
     AccountTypeDescription: string;
 }
 
+export class ReturnScheduleHelpDataModel{
+    LoanApplicationAmount?:number;
+    LoanNoInstallment?:number;
+    LoanInterestRate?:number;
+    LoanInstallmentAmount?:number;
+    LoanLastInstallmentAmount?:number;
+    DepositMode?:number;
+    WeeklyDay?:number;
+    LoanGracePeriod?:number;
+    LoanFirstInstallmentDate:string;
+    LoanSecondInstallmentDate: string;
+    LoanMemberNo: number;
+    LoanMemberName: string;
+    LoanAccountTypeTitle: string;
+    LoanApplicationDate: string;
+    LoanCalMethod: number;
+}
+
+export class ReturnScheduleViewModel{
+    SchduleLoan: number;
+    NoInstl: number;
+    IntRate: number;
+    PaymentMode: number;
+    PaymentModeDesc: string;
+    WeekDays: number;
+    instlAmt: number;
+    LastInstlAmt: number;
+    TotalIntAmount: number;
+    NetPayable: number;
+    LoanMth: number;
+    LoanMthDate: string;
+    InstlAmt: number;
+    LoanAmt: number;
+    IntAmt: number;
+    LoanPayable: number;
+}

@@ -63,6 +63,8 @@ export class LoanApplicationInfoComponent implements OnInit , OnDestroy {
       this.spinner.hide();
       this.accountTypeDetails=data;
       console.log("loan acc type details", data);
+      var accountTypeTitle = this.inputHelpData.AccountTypeList.filter(item=> item.Id==value);
+      localStorage.setItem('accountTypeTitle',JSON.stringify(accountTypeTitle[0].Description));
       this.applicationService.setShareData(data);
       if(!data.Success){
         this.toaster.warning(data.Message);

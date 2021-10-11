@@ -21,6 +21,7 @@ import { AddNomineeComponent } from './pages/approve-member-application/auto-new
 import { PostOfficeCodeMaintenanceComponent } from './pages/post-office-code-maintenance/post-office-code-maintenance.component';
 import { EditMemberInformationsComponent } from './pages/edit-member-informations/edit-member-informations.component';
 import { PaymentTransactionWithdrawalComponent } from './pages/payment-transaction-withdrawal/payment-transaction-withdrawal.component';
+import { LoanReturnScheduleComponent } from './pages/new-loan-application/loan-return-schedule/loan-return-schedule.component';
 
 const routes: Routes = [
   { path: '', component: AccountingComponent },
@@ -43,6 +44,7 @@ const routes: Routes = [
   { path: 'post-office-code-maintenance', component: PostOfficeCodeMaintenanceComponent },
   { path: 'edit-member-informations', component: EditMemberInformationsComponent },
   { path: 'withdrawal', component: PaymentTransactionWithdrawalComponent },
+  { path: 'loan-return-schedule', component: LoanReturnScheduleComponent },
 ];
 
 @NgModule({
@@ -50,4 +52,7 @@ const routes: Routes = [
   exports: [RouterModule]
 })
 export class AccountingRoutingModule { }
-export const routingComponents = [ChartOfAccountReportComponent];
+export const routingComponents = [
+  ChartOfAccountReportComponent,
+  LoanReturnScheduleComponent,
+];
