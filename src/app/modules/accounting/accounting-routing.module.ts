@@ -22,6 +22,7 @@ import { PostOfficeCodeMaintenanceComponent } from './pages/post-office-code-mai
 import { EditMemberInformationsComponent } from './pages/edit-member-informations/edit-member-informations.component';
 import { PaymentTransactionWithdrawalComponent } from './pages/payment-transaction-withdrawal/payment-transaction-withdrawal.component';
 import { LoanReturnScheduleComponent } from './pages/new-loan-application/loan-return-schedule/loan-return-schedule.component';
+import { CashDepositComponent } from './pages/cash-deposit/cash-deposit.component';
 
 const routes: Routes = [
   { path: '', component: AccountingComponent },
@@ -45,6 +46,7 @@ const routes: Routes = [
   { path: 'edit-member-informations', component: EditMemberInformationsComponent },
   { path: 'withdrawal', component: PaymentTransactionWithdrawalComponent },
   { path: 'loan-return-schedule', component: LoanReturnScheduleComponent },
+  { path: 'cash-deposit', component: CashDepositComponent },
 ];
 
 @NgModule({

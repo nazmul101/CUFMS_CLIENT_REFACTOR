@@ -1,7 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { first } from 'rxjs/operators';
-import { HouseKeepingService } from 'src/app/modules/house-keeping/house-keeping.service';
-import { UserInfo } from '../../Models/Common.model';
+import { UserInfo, MenuList } from '../../Models/Common.model';
 
 //ngrx
 import { Store, select } from '@ngrx/store';
@@ -15,6 +13,7 @@ import * as UserSelectors from '../../selector/user.selectors';
 })
 export class NavigationComponent implements OnInit {
   UserData: UserInfo;
+  menuList : MenuList[]
   constructor(private store: Store) {}
 
   ngOnInit(): void {
