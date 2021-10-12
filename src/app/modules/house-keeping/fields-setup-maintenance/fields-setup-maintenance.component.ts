@@ -34,7 +34,6 @@ export class FieldsSetupMaintenanceComponent implements OnInit {
 
   FieldsSetupMaintenanceFormBody: updateFieldsSetupDescriptionBody;
 
-  module: string = '3';
   private destroy$: Subject<void> = new Subject<void>();
   public inputHelpData: FieldsSetupMainInputHelp = new FieldsSetupMainInputHelp();
   public detailsData: FieldsSetupMainViewModel = new FieldsSetupMainViewModel();
