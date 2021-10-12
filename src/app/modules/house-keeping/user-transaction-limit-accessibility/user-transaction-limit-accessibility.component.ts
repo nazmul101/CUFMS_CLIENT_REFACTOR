@@ -17,7 +17,7 @@ export class UserTransactionLimitAccessibilityComponent implements OnInit {
   transaction: any = null;
   submitButtonText: string = 'Submit';
   submitButtonState: boolean = false;
-  module: string = '3';
+
   constructor(
     private houseKeepingService: HouseKeepingService,
     private spinner: NgxSpinnerService,

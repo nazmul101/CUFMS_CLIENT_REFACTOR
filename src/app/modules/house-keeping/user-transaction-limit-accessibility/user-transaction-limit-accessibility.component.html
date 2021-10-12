@@ -1,4 +1,4 @@
-<app-main-wrapper [module]="module">
+<app-house-keeping-wrapper>
   <form
     [formGroup]="transactionControlForm"
     class="mx-auto mt-5 border col-md-10 main-container"
@@ -18,7 +18,7 @@
         />
       </div>
       <div class="form-group col-sm-3">
-        <select formControlName="selectedOptionCode"  (change)="selectChangeHandler($event)" class="form-control">
+        <select formControlName="selectedOptionCode"  (change)="selectChangeHandler($event)" class="form-control pt-1">
           <option value="0">-Select-</option>
           <option *ngFor="let item of userlist" [value]="item.IdsNo">
             {{ item.IdsName }}
@@ -82,4 +82,4 @@
       <button type="button" (click)="UpdateUserTransactionLimit()" class="btn">{{submitButtonText}}</button>
     </div>
   </form>
-</app-main-wrapper>
+</app-house-keeping-wrapper>
