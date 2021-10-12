@@ -26,12 +26,12 @@ import { CashDepositInputHelp, CashDepositViewModel, ICashDepositAccountDetails,
       return this.httpClient.get<CashDepositViewModel>(this.apiAction+"GetDetailsByMember?memNo="+memNo).pipe(retry(1));
     }
 
-    public GetAccountDetails(accountNo:string): Observable<ICashDepositAccountDetails> {
+    public GetAccountDetails(accountNo:number): Observable<ICashDepositAccountDetails> {
       return this.httpClient.get<ICashDepositAccountDetails>(this.apiAction+"GetAccountDetails?accountNo="+accountNo).pipe(retry(1));
     }
 
-    public SelectAccountFromHelp(data:ICashDepositTransactionModel): Observable<ICashDepositAccountDetails []> {
-      return this.httpClient.post<ICashDepositAccountDetails []>(this.apiAction+"SelectAccountFromHelp",data).pipe(retry(1));
+    public SelectAccountFromHelp(data:CashDepositViewModel): Observable<ICashDepositTransactionModel []> {
+      return this.httpClient.post<ICashDepositTransactionModel []>(this.apiAction+"SelectAccountFromHelp",data).pipe(retry(1));
     }
     
   }
