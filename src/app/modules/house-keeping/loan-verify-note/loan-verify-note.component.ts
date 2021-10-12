@@ -21,7 +21,6 @@ export class LoanVerifyNoteComponent implements OnInit {
   selectedCode: any = null;
   VerifyCodeForm: FormGroup;
 
-  module:string = "3"
   constructor(private houseKeepingService: HouseKeepingService, private spinner: NgxSpinnerService) { }
 
   ngOnInit(): void {
