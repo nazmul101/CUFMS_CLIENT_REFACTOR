@@ -15,7 +15,7 @@ import { ParameterMainGLedgerService } from 'src/app/services/parameter-maintena
   styleUrls: ['./parameter-maintenance-email.component.css'],
 })
 export class ParameterMaintenanceEmailComponent implements OnInit {
-  module: string = '3';
+
   private destroy$: Subject<void> = new Subject<void>();
   public inputHelpData: ParameterMainGLedgerInputHelp = new ParameterMainGLedgerInputHelp();
   parameterMaintenanceEmailControlForm1: FormGroup;

@@ -18,7 +18,7 @@ import { environment } from '../../../../environments/environment';
 })
 export class ParameterSlabReportComponent implements OnInit {
   dataList = [];
-  module: string = '3';
+
   ParameterSlabReportForm: FormGroup;
   iFrameUrl: SafeResourceUrl;
   selectedCode: any = null;
