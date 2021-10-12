@@ -18,7 +18,7 @@ import { DatePipe } from '@angular/common'
   styleUrls: ['./edit-member-application.component.css']
 })
 export class EditMemberApplicationComponent implements OnInit, OnDestroy {
-  module:string = "1";
+
   private destroy$: Subject<void> = new Subject<void>();
   public inputHelpData: MemberApplicationInputHelp = new MemberApplicationInputHelp();
   public detailsData: MemberApplicationModel = new MemberApplicationModel();

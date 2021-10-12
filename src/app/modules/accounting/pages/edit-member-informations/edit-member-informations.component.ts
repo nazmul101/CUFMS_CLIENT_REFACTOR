@@ -22,7 +22,6 @@ import { EditMemberApplicationService } from '../../services/edit-member-applica
   styleUrls: ['./edit-member-informations.component.css'],
 })
 export class EditMemberInformationsComponent implements OnInit {
-  module: string = '1';
   memberInfo: EditMemberInformationModel;
   editMemberInformationsForm: FormGroup;
   private destroy$: Subject<void> = new Subject<void>();

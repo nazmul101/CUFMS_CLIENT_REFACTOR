@@ -13,7 +13,7 @@ import { ToastrService } from 'ngx-toastr';
   styleUrls: ['./verify-member-application.component.css']
 })
 export class VerifyMemberApplicationComponent implements OnInit {
-  module: string = "1";
+
   memberVerifyForm: FormGroup;
   memberAlldataForm: FormGroup;
   dataList: MemberVerifyCode[] = [];

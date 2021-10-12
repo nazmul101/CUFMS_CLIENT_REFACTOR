@@ -14,7 +14,6 @@ import { ToastrService } from 'ngx-toastr';
   styleUrls: ['./approve-member-application.component.css']
 })
 export class ApproveMemberApplicationComponent implements OnInit {
-  module: string = "1";
   memberApproveForm: FormGroup;
   memberAlldataForm: FormGroup;
   applicationList = [];
