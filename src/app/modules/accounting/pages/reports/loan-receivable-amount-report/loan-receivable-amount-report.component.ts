@@ -284,22 +284,28 @@ export class LoanReceivableAmountReportComponent implements OnInit, OnDestroy {
   }
 
   public getReportToken = () => {
-    this.setParameter();
-    this.spinner.show();
-    this.displayIFrame = true;
-    console.log(this.reportModel);
-    this.aService
-      .getReportToken(this.reportModel)
-      .pipe(takeUntil(this.destroy$))
-      .subscribe(
-        (x) => {
-          this.setIframe(x);
-          this.spinner.hide();
-        },
-        (err) => {
-          this.spinner.hide();
-        }
-      );
+    let AccType = this.LoanReceivedForm.controls['AccType'].value;
+    console.log(AccType);
+    if (AccType == 0) {
+      this.toastr.error('Please Select Account Type!', 'Error');
+    } else {
+      this.setParameter();
+      this.spinner.show();
+      this.displayIFrame = true;
+      console.log(this.reportModel);
+      this.aService
+        .getReportToken(this.reportModel)
+        .pipe(takeUntil(this.destroy$))
+        .subscribe(
+          (x) => {
+            this.setIframe(x);
+            this.spinner.hide();
+          },
+          (err) => {
+            this.spinner.hide();
+          }
+        );
+    }
   };
 
   private setIframe = (x: any) => {
