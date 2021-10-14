@@ -20,7 +20,6 @@ export class LoanRejectedNoteComponent implements OnInit {
   selectedCode: any = null;
   RejectedCodeForm: FormGroup;
 
-  module:string = "3"
   constructor(private houseKeepingService: HouseKeepingService, private spinner: NgxSpinnerService) { }
 
   ngOnInit(): void {

@@ -5,9 +5,10 @@ import { LoanApplicationCreateModel } from '../models/loan-application.model';
 })
 export class NewLoanApplicationService {
  
-  newLoanApplication = new LoanApplicationCreateModel();
-
+  public newLoanApplication = new LoanApplicationCreateModel();
+  public returnData:any;
   constructor() { } 
+
 
   public setNewLoanApplication(data:any){
     this.newLoanApplication.ApplicationDate = data.loanInfo.ApplicationDate;

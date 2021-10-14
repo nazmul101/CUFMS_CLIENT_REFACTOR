@@ -56,7 +56,7 @@ export class HouseKeepingService {
   public getAccountTypeList(data){
     return this.httpClient.get(createUrl(`HouseKeeping/${data}/GetAccountTypeList`));
   }
-  
+
   public getTransactionPayTypeList(data){
     return this.httpClient.get(createUrl(`HouseKeeping/PayTypeMaintenance/GetAll?id=${data}`));
   }
@@ -65,7 +65,7 @@ export class HouseKeepingService {
     return this.httpClient.get(createUrl(`HouseKeeping/PayTypeMaintenance/GetAllAcc`));
   }
 
-  public getMenuList(moduleId) {
+  public getMenuList(moduleId, from?) {
     return this.httpClient.get<UserMenu[]>(
       createUrl(`SystemControl/Menu/GetUserMenuList?module=${moduleId}`)
     );
@@ -148,7 +148,7 @@ export class HouseKeepingService {
   }
 
 
-  // Get All Record Control Maintenance Data 
+  // Get All Record Control Maintenance Data
   public GetAllInformation() {
     return this.httpClient.get(createUrl(`HouseKeeping/SystemControl/RecordControl/GetAll`));
   }
@@ -169,17 +169,17 @@ export class HouseKeepingService {
     return this.httpClient.get(createUrl(`HouseKeeping/SystemControl/AccTypeControl/GetAccTypeClassDescDropdown`));
   }
 
-  // Get All information of Account type ctrl 
+  // Get All information of Account type ctrl
   public getAllinfo() {
     return this.httpClient.get(createUrl(`HouseKeeping/SystemControl/AccTypeControl/GetAll`));
   }
 
-  
-  // Dropdown value for perameter control 
+
+  // Dropdown value for perameter control
   public getparameterdropdownvalue() {
     return this.httpClient.get(createUrl(`HouseKeeping/SystemControl/ParameterControl/GetAccTypeClassDescDropdown`));
   }
-  // Get All information of Parameter type ctrl 
+  // Get All information of Parameter type ctrl
   public ParameterCtrlgetAllinfo() {
     return this.httpClient.get(createUrl(`HouseKeeping/SystemControl/ParameterControl/GetAll`));
   }

@@ -11,7 +11,7 @@ import { HouseKeepingService } from '../house-keeping.service';
 export class InitializeUserIdComponent implements OnInit {
 
   UserInitializeControlForm: FormGroup;
-  module:string = "3"
+
   constructor(private houseKeepingService: HouseKeepingService, private spinner: NgxSpinnerService) { }
 
 

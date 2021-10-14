@@ -7,6 +7,7 @@ import { LoanApplicationCreateModel } from '../../models/loan-application.model'
 import { NewLoanApplicationService } from '../../services/loan-application.service';
 import { takeUntil } from 'rxjs/operators';
 import { Subject } from 'rxjs';
+import { Router } from '@angular/router';
 @Component({
   selector: 'app-new-loan-application',
   templateUrl: './new-loan-application.component.html',
@@ -24,7 +25,8 @@ export class NewLoanApplicationComponent implements OnInit, AfterViewChecked {
     private spinner: NgxSpinnerService,
     private readonly changeDetectorRef: ChangeDetectorRef,
     private applicationService: LoanApplicationService,
-    private newLoanApplicationService: NewLoanApplicationService) {
+    private newLoanApplicationService: NewLoanApplicationService,
+    private router: Router) {
   }
 
   ngAfterViewChecked(): void {
@@ -74,6 +76,7 @@ export class NewLoanApplicationComponent implements OnInit, AfterViewChecked {
                 LoanSecondInstallmentdate: new FormControl(''),
                 LoanSuretyMemType: new FormControl(''),
                 DepositMode: new FormControl(''),
+                LoanCalculationMethod: new FormControl(''),
         }),
       shareGuarantorInfo: this.fb.group({
         DataShareList: [],
@@ -107,6 +110,35 @@ export class NewLoanApplicationComponent implements OnInit, AfterViewChecked {
     data = Number(data);
     this.totalGuaranty+=data;
     this.loanApplicationForm.controls['TotalGaurantyAmount'].setValue(this.totalGuaranty);
+  }
+
+  onReturnSchedule(){
+    let checkData = this.loanApplicationForm.value;
+    if(checkData.loanInfo.LoanAccountTypeCode!=''){
+      if(checkData.loanInfo.LoanAccountTypeCode=='670'){
+        this.toaster.warning('Return Schedule is not possible on Credit Celling Loan Type.');
+      }
+      else{
+        if(checkData.loanInfo.LoanApplicationAmount==''){
+          this.toaster.warning('Please Input Loan Application Amount');
+        }
+        else if(checkData.loanInfo.LoanNoInstallment==''){
+          this.toaster.warning('Please Input No of Insatallment.');
+        }
+        else if(checkData.loanInfo.LoanInterestRate==''){
+          this.toaster.warning('Please Input Interest Rate.')
+        }
+        else{
+          localStorage.setItem('returnScheduleData',JSON.stringify(this.loanApplicationForm.value));
+          const url: string = String(this.router.createUrlTree(['accounting/loan-return-schedule']));
+          window.open(url,'_blank');
+        }
+      }
+    }
+    else{
+      this.toaster.warning('Please Select Loan A/C Type');
+    }
+    
   }
 
 }

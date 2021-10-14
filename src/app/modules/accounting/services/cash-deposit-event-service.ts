@@ -1,17 +1,17 @@
 import { FormGroup } from "@angular/forms";
 import { SelectListFilter } from "src/app/filters/select-list-filter";
 import { IdDescription } from "src/app/interfaces/id-description";
-import { CashDepositInputHelpViewModel } from "../models/cash-deposit.model";
+import { CashDepositInputHelp } from "../models/cash-deposit.model";
 
 
 export class CashDepositEventService{
 
-    private readonly inputHelpData:CashDepositInputHelpViewModel;
+    private readonly inputHelpData:CashDepositInputHelp;
     depositForm: FormGroup;
     inputFieldValue:string='';
     ddlValue:number=0;
 
-    constructor(_paymentWithdrawalForm: FormGroup,_inputHelp:CashDepositInputHelpViewModel){
+    constructor(_paymentWithdrawalForm: FormGroup,_inputHelp:CashDepositInputHelp){
         this.inputHelpData=_inputHelp;
         this.depositForm=_paymentWithdrawalForm;
     }

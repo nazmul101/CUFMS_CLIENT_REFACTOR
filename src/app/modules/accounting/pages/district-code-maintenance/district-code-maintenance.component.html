@@ -1,0 +1,81 @@
+<app-main-wrapper [module]="module">
+  <form
+    [formGroup]="DistrictCodeForm"
+    class="mx-auto mt-1 mt-5 border col-md-7 main-container"
+  >
+    <p class="mt-1 bg-dark title">District Code Maintenance</p>
+    <div class="form-row">
+      <label class="col-md-3">Division Code:</label>
+      <div class="form-group col-md-4">
+        <input
+          type="text"
+          class="form-control"
+          id="DivisionCode"
+          formControlName="DivisionCode"
+          name="DivisionCode"
+          (focusout)="changeSelectValue($event)"
+        />
+      </div>
+      <div class="form-group col-md-4">
+        <select
+          formControlName="DivisionDescription"
+          (change)="selectChangeHandler($event)"
+          class="form-control pt-0"
+        >
+          <option *ngFor="let item of divisionList" [value]="item.DivisionCode">
+            {{ item.DivisionDescription }}
+          </option>
+        </select>
+      </div>
+    </div>
+
+    <div class="form-row">
+      <label class="col-md-3">District Code:</label>
+      <div class="form-group col-md-6">
+        <select
+          formControlName="DistrictCode"
+          class="form-control pt-0"
+          (change)="viewDescription()"
+        >
+          <option value="0">-Select-</option>
+          <option *ngFor="let item of districtList" [value]="item.DistrictCode">
+            {{ item.DestrictDiscription }}
+          </option>
+        </select>
+      </div>
+    </div>
+    <div class="form-row">
+      <label class="col-md-3" for="inputDesc">Description:</label>
+      <div class="pl-2 form-group col-md-6">
+        <input
+          type="text"
+          formControlName="DistrictDescription"
+          class="form-control"
+          id="inputDesc"
+          required
+        />
+      </div>
+    </div>
+    <div class="buttons">
+      <button type="button" class="btn" (click)="saveOrUpdate()">{{submitButtonText}}</button>
+      <button class="ml-5 btn" (click)="viewDetails()">View</button>
+    </div>
+  </form>
+  <div
+      *ngIf="viewTableData.length != 0"
+      class="mx-auto mt-1 mt-5 col-md-5 set-height"
+    >
+      <table id="Data">
+        <tr>
+          <th>Divi Code</th>
+          <th>Dist Code</th>
+          <th>Description</th>
+        </tr>
+        <tr *ngFor="let item of viewTableData">
+          <td class="text-center">{{ item.DivisionCode }}</td>
+          <td>{{ item.DistrictCode }}</td>
+          <td>{{ item.DestrictDiscription }}</td>
+        </tr>
+      </table>
+    </div>
+</app-main-wrapper>

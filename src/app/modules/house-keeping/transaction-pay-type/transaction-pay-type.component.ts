@@ -19,7 +19,6 @@ export class TransactionPayTypeComponent implements OnInit {
   dataAccountTypeCode: AccountTypeClassModel[] = [];
   dataTransactionPayType: TransactionPayTypeMaintenanceModel[] = [];
   dataTransactionPayShow: TransactionPayTypeMaintenanceModel[] = [];
-  module:string = "3"
   showPayType:boolean = false;
   showSubmit:boolean = true;
   showUpdate:boolean = false;

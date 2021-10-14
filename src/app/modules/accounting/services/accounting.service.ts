@@ -17,4 +17,78 @@ export class AccountingService {
       body
     );
   }
+  public getDivisionCodeInfo() {
+    return this.httpClient.get(createUrl(`Accounting/DivisionCode/GetAll`));
+  }
+
+  public insertDivi(body) {
+    return this.httpClient.post(
+      createUrl(`Accounting/DivisionCode/Insert`),
+      body
+    );
+  }
+
+  public getVillageCodeInfo() {
+    return this.httpClient.get(createUrl(`Accounting/VillageCode/GetVillageDetails`));
+  }
+
+  public getDistCodeInfo() {
+    return this.httpClient.get(createUrl(`Accounting/VillageCode/GetDistrictDetails`));
+  }
+
+  public getUpzilaCodeInfo() {
+    return this.httpClient.get(createUrl(`Accounting/VillageCode/GetUpzilaDetails`));
+  }
+
+  public getThanaCodeInfo() {
+    return this.httpClient.get(createUrl(`Accounting/VillageCode/GetThanaDetails`));
+  }
+
+  public sentVillageCode(body) {
+    return this.httpClient.post(createUrl(`Accounting/VillageCode/GetInfoByVillageCode?villageCode=`+body),body);
+  }
+
+  public sentDiviCode(body) {
+    return this.httpClient.post(createUrl(`Accounting/District/GetInfoByDiviCode?divicode=`+body),body);
+  }
+
+  public getUpizila (body){
+    console.log("This is service", body)
+    return this.httpClient.post(createUrl(`Accounting/Upizila/GetInfoByCode`), body);
+  }
+
+  public getMemberInformation(body) {
+    console.log("Body of memberinfo", body);
+    return this.httpClient.post(createUrl(`Accounting/EditMember/GetMemberInfo?Memno=`+body),body);
+  }
+
+  public editMemberInformation(body) {
+    console.log("Body of memberinfo", body);
+    return this.httpClient.post(createUrl(`Accounting/EditMember/UpdateMemberInfo`),body);
+  }
+  public getRelationInfo(body) {
+    console.log("Body of memberinfo", body);
+    return this.httpClient.post(createUrl(`Accounting/EditMember/GetRelationInfo`),body);
+  }
+  public getmemInfo(body) {
+   return  this.httpClient.get(createUrl(`Accounting/EditMember/GetMemInfo?MemNo=`+body));;
+  }
+
+  public insertInfo(body) {
+    return this.httpClient.post(createUrl(`Accounting/District/Insert`), body);
+  }
+
+  public insertUpzilizaInfo(body) {
+    return this.httpClient.post(createUrl(`Accounting/Upizila/Insert`), body);
+  }
+
+  public getThana (body){
+    console.log("This is service", body)
+    return this.httpClient.post(createUrl(`Accounting/Thana/GetInfoByCode`), body);
+  }
+  public insertThanaInfo (body){
+    console.log("This is service", body)
+    return this.httpClient.post(createUrl(`Accounting/Thana/Insert`), body);
+  }
+
 }

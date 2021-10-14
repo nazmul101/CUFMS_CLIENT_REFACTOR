@@ -15,7 +15,6 @@ import { ParameterMainGLedgerService } from 'src/app/services/parameter-maintena
   styleUrls: ['./parameter-maintenance-gledger.component.css'],
 })
 export class ParameterMaintenanceGledgerComponent implements OnInit {
-  module: string = '3';
   private destroy$: Subject<void> = new Subject<void>();
   public inputHelpData: ParameterMainGLedgerInputHelp = new ParameterMainGLedgerInputHelp();
   parameterMaintenanceGLedgerControlForm: FormGroup;

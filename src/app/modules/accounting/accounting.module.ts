@@ -31,7 +31,13 @@ import { OnlyNumberDirective } from './services/only-number.directive';
 import { AddNomineeComponent } from './pages/approve-member-application/auto-new-account-openning/add-nominee/add-nominee.component';
 import { PostOfficeCodeMaintenanceComponent } from './pages/post-office-code-maintenance/post-office-code-maintenance.component';
 import { EditMemberInformationsComponent } from './pages/edit-member-informations/edit-member-informations.component';
+import { DivisionCodeMaintenanceComponent } from './pages/division-code-maintenance/division-code-maintenance.component';
+import { VillageCodeMaintenanceComponent } from './pages/village-code-maintenance/village-code-maintenance.component';
+import { DistrictCodeMaintenanceComponent } from './pages/district-code-maintenance/district-code-maintenance.component';
+import { UpazilaCodeMaintenanceComponent } from './pages/upazila-code-maintenance/upazila-code-maintenance.component';
+import { ThanaCodeMaintenanceComponent } from './pages/thana-code-maintenance/thana-code-maintenance.component';
 import { PaymentTransactionWithdrawalComponent } from './pages/payment-transaction-withdrawal/payment-transaction-withdrawal.component';
+import { LoanReturnScheduleComponent } from './pages/new-loan-application/loan-return-schedule/loan-return-schedule.component';
 import { CashDepositComponent } from './pages/cash-deposit/cash-deposit.component';
 
 
@@ -63,8 +69,14 @@ import { CashDepositComponent } from './pages/cash-deposit/cash-deposit.componen
     AddNomineeComponent,
     PostOfficeCodeMaintenanceComponent,
     EditMemberInformationsComponent,
+    DivisionCodeMaintenanceComponent,
+    VillageCodeMaintenanceComponent,
+    DistrictCodeMaintenanceComponent,
+    UpazilaCodeMaintenanceComponent,
+    ThanaCodeMaintenanceComponent,
     PaymentTransactionWithdrawalComponent,
-    CashDepositComponent
+    LoanReturnScheduleComponent,
+    CashDepositComponent,
   ],
   imports: [
     CommonModule,

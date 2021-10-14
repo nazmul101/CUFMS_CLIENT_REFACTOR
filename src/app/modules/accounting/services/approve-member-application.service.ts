@@ -54,5 +54,22 @@ export class ApproveMemberApplicationService {
     return this.httpClient.post(createUrl(`Accounting/MemberApplicationApprove/MemberAccType`), body);
   }
 
+  public saveAccData (body){
+    console.log("Coming here");
+    return this.httpClient.post(createUrl(`Accounting/MemberApplicationApprove/SaveAccData`), body);
+  }
 
+  public nomineeAdd (body){
+    console.log("Coming here");
+    return this.httpClient.post(createUrl(`Accounting/MemberApplicationApprove/NomineeAdd`), body);
+  }
+
+
+  public getNomineeInfo() {
+    return this.httpClient.get(createUrl(`Accounting/MemberApplicationApprove/GetNomineeList`));
+  }
+
+  public updateNomineeInfo(body){
+    return this.httpClient.post(createUrl(`Accounting/MemberApplicationApprove/NomineeUpdate`), body);
+  }
 }

@@ -10,7 +10,6 @@ import { HouseKeepingService } from '../house-keeping.service';
   styleUrls: ['./account-open-control-maintenance.component.css']
 })
 export class AccountOpenControlMaintenanceComponent implements OnInit {
-  module: string = "3"
   submitButtonText: string = "Submit";
   submitButtonState: boolean = false;
   AccountOpenControlForm: FormGroup;

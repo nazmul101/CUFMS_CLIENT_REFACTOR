@@ -6,6 +6,8 @@ import { RouterModule } from '@angular/router';
 import { MainWrapperComponent } from '../shared-components/main-wrapper/main-wrapper.component';
 import { NavigationComponent } from '../shared-components/navigation/navigation.component'
 import { FooterComponent } from '../shared-components/footer/footer.component';
+import { HouseKeepingWrapperComponent } from './house-keeping-wrapper/house-keeping-wrapper.component';
+import { AccountingWrapperComponent } from './accounting-wrapper/accounting-wrapper.component';
 
 
 
@@ -13,7 +15,9 @@ import { FooterComponent } from '../shared-components/footer/footer.component';
   declarations: [
     MainWrapperComponent,
     NavigationComponent,
-    FooterComponent
+    FooterComponent,
+    HouseKeepingWrapperComponent,
+    AccountingWrapperComponent
   ],
   imports: [
     CommonModule,
@@ -22,7 +26,9 @@ import { FooterComponent } from '../shared-components/footer/footer.component';
   exports:[
     MainWrapperComponent,
     NavigationComponent,
-    FooterComponent
+    FooterComponent,
+    HouseKeepingWrapperComponent,
+    AccountingWrapperComponent
   ]
 })
 export class SharedComponentsModule { }

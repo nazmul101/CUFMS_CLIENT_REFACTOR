@@ -19,7 +19,6 @@ export class DepartmentCodeComponent implements OnInit {
   selectedCode: any = null;
   DepartmentCodeForm: FormGroup;
 
-  module:string = "3"
   constructor(private houseKeepingService: HouseKeepingService, private spinner: NgxSpinnerService) { }
 
   ngOnInit(): void {

@@ -6,6 +6,9 @@ const getUserInfoFeatureState = createFeatureSelector<State>('user');
 export const getUserInfo = createSelector(
   getUserInfoFeatureState, state => state.userInfo
 )
+export const getMenuList = createSelector(
+  getUserInfoFeatureState, state => state.MenuList
+)
 export const getUserInfoError = createSelector(
   getUserInfoFeatureState, state => state.error
 )

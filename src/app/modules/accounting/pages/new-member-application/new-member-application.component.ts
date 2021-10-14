@@ -20,7 +20,7 @@ import { DatePipe } from '@angular/common';
   styleUrls: ['./new-member-application.component.css'],
 })
 export class NewMemberApplicationComponent implements OnInit, OnDestroy {
-  module: string = '1';
+ 
   private destroy$: Subject<void> = new Subject<void>();
   public inputHelpData: MemberApplicationInputHelp = new MemberApplicationInputHelp();
   public detailsData: MemberApplicationModel = new MemberApplicationModel();
