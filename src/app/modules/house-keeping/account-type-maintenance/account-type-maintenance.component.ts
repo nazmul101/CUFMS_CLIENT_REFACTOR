@@ -13,7 +13,7 @@ import { ToastrService } from 'ngx-toastr';
   styleUrls: ['./account-type-maintenance.component.css']
 })
 export class AccountTypeMaintenanceComponent implements OnInit, OnDestroy {
-  module: string = "3";
+
   private destroy$: Subject<void> = new Subject<void>();
   public inputHelpData: AccountTypeInputHelp = new AccountTypeInputHelp();
   public dataList: AccountTypeDisplayModel[] = [];

@@ -19,7 +19,7 @@ import { createOfflineCompileUrlResolver } from '@angular/compiler';
   styleUrls: ['./parameter-maintenance-gl.component.css'],
 })
 export class ParameterMaintenanceGLComponent implements OnInit {
-  module: string = '3';
+
   private destroy$: Subject<void> = new Subject<void>();
   public inputHelpData: ParameterMainGLInputHelp = new ParameterMainGLInputHelp();
   public detailsData: ParameterMainGLViewModel = new ParameterMainGLViewModel();

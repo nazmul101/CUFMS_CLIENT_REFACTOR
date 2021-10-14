@@ -18,7 +18,6 @@ export class ServiceTypeCodeMaintenanceComponent implements OnInit {
   selectedCode: any = null;
   ServiceTypeCodeForm: FormGroup;
 
-  module:string = "3"
   constructor(private houseKeepingService: HouseKeepingService, private spinner: NgxSpinnerService) { }
 
   ngOnInit(): void {

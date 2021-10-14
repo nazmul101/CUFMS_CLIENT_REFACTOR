@@ -10,7 +10,7 @@ import { HouseKeepingService } from '../house-keeping.service';
   styleUrls: ['./records-control-maintenance.component.css']
 })
 export class RecordsControlMaintenanceComponent implements OnInit {
-  module: string = '3';
+
   glcashcodelist = [];
   dataList = [];
   displayTabularData: boolean = false;

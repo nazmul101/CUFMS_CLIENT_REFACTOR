@@ -1,18 +1,421 @@
+import { DatePipe } from '@angular/common';
 import { Component, OnInit } from '@angular/core';
-import { FormGroup } from '@angular/forms';
+import { FormControl, FormGroup, Validators } from '@angular/forms';
+import { NgxSpinnerService } from 'ngx-spinner';
+import { ToastrService } from 'ngx-toastr';
+import { Subject } from 'rxjs';
+import { first, takeUntil } from 'rxjs/operators';
+import { MemberApplicationService } from 'src/app/services/member-application.service';
+import {
+  EditMemberInformationModel,
+  IVillageDetails,
+  MemberApplicationInputHelp,
+  RelationshipModel,
+} from '../../models/member-application.model';
+import { AccountingService } from '../../services/accounting.service';
+import { CreateMemberDdlService } from '../../services/create-member-control-events';
+import { EditMemberApplicationService } from '../../services/edit-member-application-service';
 
 @Component({
   selector: 'app-edit-member-informations',
   templateUrl: './edit-member-informations.component.html',
-  styleUrls: ['./edit-member-informations.component.css']
+  styleUrls: ['./edit-member-informations.component.css'],
 })
 export class EditMemberInformationsComponent implements OnInit {
-  module:string = "1";
+  memberInfo: EditMemberInformationModel;
   editMemberInformationsForm: FormGroup;
+  private destroy$: Subject<void> = new Subject<void>();
+  public inputHelpData: MemberApplicationInputHelp =
+    new MemberApplicationInputHelp();
+  public presentVillage: IVillageDetails;
+  public permanentVillage: IVillageDetails;
+  public memberName1: string;
+  public memberName2: string;
+  accountingService: any;
+  relationInfo = [];
+  tabularData: boolean = false;
 
-  constructor() { }
-
-  ngOnInit(): void {
+  constructor(
+    private applicationService: MemberApplicationService,
+    private accountingservice: AccountingService,
+    public datepipe: DatePipe,
+    private spinner: NgxSpinnerService,
+    private toaster: ToastrService
+  ) {
+    this.presentVillage = { VillageCode: 0 };
+    this.permanentVillage = { VillageCode: 0 };
   }
 
+  ngOnInit(): void {
+    this.initializeForm();
+    this.spinner.show();
+    this.applicationService
+      .getInputHelp()
+      .pipe(takeUntil(this.destroy$))
+      .subscribe((data) => {
+        this.inputHelpData = data;
+        console.log('This is InputData', this.inputHelpData);
+        this.editMemberInformationsForm.controls['MemApplicationDate'].setValue(
+          data.ApplicationDate
+        );
+        this.spinner.hide();
+      });
+
+    this.getRelationInformation();
+  }
+
+  private initializeForm() {
+    this.editMemberInformationsForm = new FormGroup({
+      MemberNo: new FormControl(''),
+      MemType: new FormControl('0'),
+      MemberName: new FormControl('', [Validators.required]),
+      MemberNameBang: new FormControl(''),
+      FatherName: new FormControl('', [Validators.required]),
+      MotherName: new FormControl('', [Validators.required]),
+      SpouseName: new FormControl('', [Validators.required]),
+      MemApplicationDate: new FormControl(''),
+      DateOfBirth: new FormControl(''),
+      Age: new FormControl(null),
+      MemRegNo: new FormControl('0', [Validators.required]),
+      MemRegNoCode: new FormControl(''),
+      Gender: new FormControl('0', [Validators.required]),
+      GenderCode: new FormControl(''),
+      Religion: new FormControl('0', [Validators.required]),
+      ReligionCode: new FormControl(''),
+      MaritalStatus: new FormControl('0', [Validators.required]),
+      MaritalStatusCode: new FormControl(''),
+      PlaceofBirth: new FormControl('0'),
+      MemIntroMemNo: new FormControl(''),
+      MemIntroMemNo2: new FormControl(''),
+      PreAddressLine1: new FormControl(''),
+      PreVillage: new FormControl('0'),
+      PreVillageCode: new FormControl(''),
+      PreTelephone: new FormControl(''),
+      PreMobile: new FormControl(''),
+      PreEmail: new FormControl(null),
+      PerAddressLine1: new FormControl(''),
+      PerVillage: new FormControl('0'),
+      PerVillageCode: new FormControl(''),
+      NationalIdNo: new FormControl(''),
+      PassportNo: new FormControl(''),
+      PassportIssuePlace: new FormControl(''),
+      TIN: new FormControl(''),
+      MemBloodGroup: new FormControl('0'),
+      IDIssueDt: new FormControl(''),
+      PassportIssueDate: new FormControl(''),
+      PassportExpiryDate: new FormControl(''),
+      LastTaxPayDate: new FormControl(''),
+      MemAnniversaryDate: new FormControl(''),
+      EmployerName: new FormControl(''),
+      EmployerAddress: new FormControl(''),
+      Occupation: new FormControl('0'),
+      Nationality: new FormControl('0'),
+      MemEduQualification: new FormControl(''),
+      MemRelation: new FormControl('0'),
+      Nature: new FormControl('0'),
+      RelationMemberNo: new FormControl('')
+    });
+  }
+
+  onPreVillage(value: number): any {
+    this.applicationService
+      .GetVillageDetails(value)
+      .pipe(takeUntil(this.destroy$))
+      .subscribe((res) => {
+        this.presentVillage = res;
+        this.editMemberInformationsForm.controls['PreVillageCode'].setValue(
+          this.presentVillage.VillageCode
+        );
+        this.editMemberInformationsForm.controls['PreVillage'].setValue(
+          this.presentVillage.VillageCode
+        );
+      });
+  }
+
+  onPerVillage(value: number): any {
+    this.applicationService
+      .GetVillageDetails(value)
+      .pipe(takeUntil(this.destroy$))
+      .subscribe((res) => {
+        this.permanentVillage = res;
+        this.editMemberInformationsForm.controls['PerVillageCode'].setValue(
+          this.permanentVillage.VillageCode
+        );
+        this.editMemberInformationsForm.controls['PerVillage'].setValue(
+          this.permanentVillage.VillageCode
+        );
+      });
+  }
+  onGenderChange(value: number): any {
+    new CreateMemberDdlService(
+      this.editMemberInformationsForm,
+      this.inputHelpData
+    ).setGender(value);
+  }
+  onReligionChange(value: number): any {
+    new CreateMemberDdlService(
+      this.editMemberInformationsForm,
+      this.inputHelpData
+    ).setReligion(value);
+  }
+  onMaritalStatusChange(value: number): any {
+    new CreateMemberDdlService(
+      this.editMemberInformationsForm,
+      this.inputHelpData
+    ).setMaritalStatus(value);
+  }
+
+  onGroupChange(value: number): any {
+    new CreateMemberDdlService(
+      this.editMemberInformationsForm,
+      this.inputHelpData
+    ).setMemberGroup(value);
+  }
+
+  onBirthDateChange(value:string){
+    value = this.datepipe.transform(value, 'dd-MM-yyyy');
+    new CreateMemberDdlService(this.editMemberInformationsForm,this.inputHelpData).setAge(value);
+   }
+
+  getMemberInformation = () => {
+    this.spinner.show();
+    this.accountingservice
+      .getMemberInformation(this.editMemberInformationsForm.value.MemberNo)
+      .pipe(first())
+      .subscribe(
+        (x: EditMemberInformationModel) => {
+          this.memberInfo = x;
+          console.log('This is member information', this.memberInfo);
+          this.spinner.hide();
+          this.editMemberInformationsForm.controls['MemType'].setValue(
+            this.memberInfo.MemType
+          );
+          this.editMemberInformationsForm.controls['MemberName'].setValue(
+            this.memberInfo.MemberName
+          );
+          this.editMemberInformationsForm.controls['MemberNameBang'].setValue(
+            this.memberInfo.MemberNameBang
+          );
+          this.editMemberInformationsForm.controls['FatherName'].setValue(
+            this.memberInfo.FatherName
+          );
+          this.editMemberInformationsForm.controls['MotherName'].setValue(
+            this.memberInfo.MotherName
+          );
+          this.editMemberInformationsForm.controls['SpouseName'].setValue(
+            this.memberInfo.SpouseName
+          );
+          this.editMemberInformationsForm.controls[
+            'MemApplicationDate'
+          ].setValue(this.memberInfo.OpenDate);
+          this.editMemberInformationsForm.controls['DateOfBirth'].setValue(
+            this.memberInfo.DateOfBirth
+          );
+          this.editMemberInformationsForm.controls['MemRegNo'].setValue(
+            this.memberInfo.MemRegNo
+          );
+          this.editMemberInformationsForm.controls['Gender'].setValue(
+            this.memberInfo.Gender
+          );
+          this.editMemberInformationsForm.controls['Religion'].setValue(
+            this.memberInfo.Religion
+          );
+          this.editMemberInformationsForm.controls['MaritalStatus'].setValue(
+            this.memberInfo.MaritalStatus
+          );
+          this.editMemberInformationsForm.controls['PlaceofBirth'].setValue(
+            this.memberInfo.PlaceofBirth
+          );
+          this.editMemberInformationsForm.controls['PreAddressLine1'].setValue(
+            this.memberInfo.PreAddressLine1
+          );
+          this.editMemberInformationsForm.controls['PreVillage'].setValue(
+            this.memberInfo.PreVillage
+          );
+          this.editMemberInformationsForm.controls['PreTelephone'].setValue(
+            this.memberInfo.PreTelephone
+          );
+          this.editMemberInformationsForm.controls['PreMobile'].setValue(
+            this.memberInfo.PreMobile
+          );
+          this.editMemberInformationsForm.controls['PreEmail'].setValue(
+            this.memberInfo.PreEmail
+          );
+          this.editMemberInformationsForm.controls['PerAddressLine1'].setValue(
+            this.memberInfo.PerAddressLine1
+          );
+          this.editMemberInformationsForm.controls['PerVillage'].setValue(
+            this.memberInfo.PerVillage
+          );
+          this.editMemberInformationsForm.controls['MemIntroMemNo'].setValue(
+            this.memberInfo.MemIntroMemNo
+          );
+          this.editMemberInformationsForm.controls['MemIntroMemNo2'].setValue(
+            this.memberInfo.MemIntroMemNo2
+          );
+          this.editMemberInformationsForm.controls['NationalIdNo'].setValue(
+            this.memberInfo.NationalIdNo
+          );
+          this.editMemberInformationsForm.controls['PassportNo'].setValue(
+            this.memberInfo.PassportNo
+          );
+          this.editMemberInformationsForm.controls[
+            'PassportIssuePlace'
+          ].setValue(this.memberInfo.PassportIssuePlace);
+          this.editMemberInformationsForm.controls['TIN'].setValue(
+            this.memberInfo.TIN
+          );
+          this.editMemberInformationsForm.controls['MemBloodGroup'].setValue(
+            this.memberInfo.MemBloodGroup
+          );
+          this.editMemberInformationsForm.controls['Nature'].setValue(
+            this.memberInfo.Nature
+          );
+          this.editMemberInformationsForm.controls['IDIssueDt'].setValue(
+            this.memberInfo.IDIssueDt
+          );
+          this.editMemberInformationsForm.controls[
+            'PassportIssueDate'
+          ].setValue(this.memberInfo.PassportIssueDate);
+          if(this.memberInfo.PassportExpiryDate == "01/01/0001"){
+            this.memberInfo.PassportExpiryDate = "";
+          }
+          this.editMemberInformationsForm.controls[
+            'PassportExpiryDate'
+          ].setValue(this.memberInfo.PassportExpiryDate);
+          this.editMemberInformationsForm.controls['LastTaxPayDate'].setValue(
+            this.memberInfo.LastTaxPayDate
+          );
+          this.editMemberInformationsForm.controls[
+            'MemAnniversaryDate'
+          ].setValue(this.memberInfo.MemAnniversaryDate);
+          this.editMemberInformationsForm.controls['EmployerName'].setValue(
+            this.memberInfo.EmployerName
+          );
+          this.editMemberInformationsForm.controls['EmployerAddress'].setValue(
+            this.memberInfo.EmployerAddress
+          );
+          this.editMemberInformationsForm.controls['Occupation'].setValue(
+            this.memberInfo.Occupation
+          );
+          this.editMemberInformationsForm.controls['Nationality'].setValue(
+            this.memberInfo.Nationality
+          );
+          this.editMemberInformationsForm.controls[
+            'MemEduQualification'
+          ].setValue(this.memberInfo.MemEduQualification);
+          this.onPreVillage(this.memberInfo.PreVillage);
+          this.onPerVillage(this.memberInfo.PerVillage);
+          this.onGenderChange(this.memberInfo.Gender);
+          this.onReligionChange(this.memberInfo.Religion);
+          this.onMaritalStatusChange(this.memberInfo.MaritalStatus);
+          this.onGroupChange(this.memberInfo.MemRegNo);
+          this.onBirthDateChange(this.memberInfo.DateOfBirth);
+        },
+        (err) => {
+          this.spinner.hide();
+        }
+      );
+  };
+
+  updateMember = () => {
+    var mem = new EditMemberInformationModel();
+    mem.MemberNo = this.editMemberInformationsForm.value.MemberNo;
+    mem.MemType = this.editMemberInformationsForm.value.MemType;
+    mem.MemberName = this.editMemberInformationsForm.value.MemberName;
+    mem.MemberNameBang = this.editMemberInformationsForm.value.MemberNameBang;
+    mem.FatherName = this.editMemberInformationsForm.value.FatherName;
+    mem.MotherName = this.editMemberInformationsForm.value.MotherName;
+    mem.SpouseName = this.editMemberInformationsForm.value.SpouseName;
+    mem.Gender = this.editMemberInformationsForm.value.Gender;
+    mem.Religion = this.editMemberInformationsForm.value.Religion;
+    mem.MaritalStatus = this.editMemberInformationsForm.value.MaritalStatus;
+    mem.PlaceofBirth = this.editMemberInformationsForm.value.PlaceofBirth;
+    mem.PreAddressLine1 = this.editMemberInformationsForm.value.PreAddressLine1;
+    mem.PreVillage = this.editMemberInformationsForm.value.PreVillage;
+    console.log("THis is village",mem.PreVillage);
+    mem.PerAddressLine1 = this.editMemberInformationsForm.value.PerAddressLine1;
+    mem.PerVillage = this.editMemberInformationsForm.value.PerVillage;
+    mem.PreTelephone = this.editMemberInformationsForm.value.PreTelephone;
+    mem.PreMobile = this.editMemberInformationsForm.value.PreMobile;
+    mem.PreEmail = this.editMemberInformationsForm.value.PreEmail;
+    mem.NationalIdNo = this.editMemberInformationsForm.value.NationalIdNo;
+    mem.PassportNo = this.editMemberInformationsForm.value.PassportNo;
+    mem.PassportIssuePlace =
+      this.editMemberInformationsForm.value.PassportIssuePlace;
+    mem.TIN = this.editMemberInformationsForm.value.TIN;
+    mem.MemBloodGroup = this.editMemberInformationsForm.value.MemBloodGroup;
+    mem.Nature = this.editMemberInformationsForm.value.Nature;
+    mem.IDIssueDt = this.editMemberInformationsForm.value.IDIssueDt;
+    mem.PassportIssueDate =
+      this.editMemberInformationsForm.value.PassportIssueDate;
+    mem.PassportExpiryDate =
+      this.editMemberInformationsForm.value.PassportExpiryDate;
+    mem.LastTaxPayDate = this.editMemberInformationsForm.value.LastTaxPayDate;
+    mem.MemAnniversaryDate =
+      this.editMemberInformationsForm.value.MemAnniversaryDate;
+    mem.EmployerName = this.editMemberInformationsForm.value.EmployerName;
+    mem.EmployerAddress = this.editMemberInformationsForm.value.EmployerAddress;
+    mem.Occupation = this.editMemberInformationsForm.value.Occupation;
+    mem.Nationality = this.editMemberInformationsForm.value.Nationality;
+    mem.MemRegNo = this.editMemberInformationsForm.value.MemRegNo;
+    mem.MemIntroMemNo = this.editMemberInformationsForm.value.MemIntroMemNo;
+    mem.MemIntroMemNo2 = this.editMemberInformationsForm.value.MemIntroMemNo2;
+    mem.MemEduQualification =
+      this.editMemberInformationsForm.value.MemEduQualification;
+    this.spinner.show();
+    this.accountingservice
+      .editMemberInformation(mem)
+      .pipe(first())
+      .subscribe(
+        (x: any[]) => {
+          this.toaster.success('Information Updated !', 'Success');
+          this.presentVillage = { VillageCode: 0 };
+          this.permanentVillage = { VillageCode: 0 };
+          this.initializeForm();
+          this.spinner.hide();
+        },
+        (err) => {
+          this.spinner.hide();
+        }
+      );
+
+  };
+
+  getRelationInformation = () => {
+    this.tabularData = true;
+    var rela = new RelationshipModel();
+    rela.MemNo = this.editMemberInformationsForm.value.MemberNo;
+    rela.MemType = this.editMemberInformationsForm.value.MemType;
+    this.spinner.show();
+    this.accountingservice
+      .getRelationInfo(rela)
+      .pipe(first())
+      .subscribe(
+        (x: any[]) => {
+          this.relationInfo = x;
+          console.log('This is relation information', this.relationInfo);
+          this.spinner.hide();
+        },
+        (err) => {
+          this.spinner.hide();
+        }
+      );
+  };
+
+  getMemInformation = () => {
+    this.spinner.show();
+    this.accountingservice
+      .getmemInfo(this.editMemberInformationsForm.value.RelationMemberNo)
+      .pipe(first())
+      .subscribe(
+        x => {
+          console.log('This is mem information', x);
+          this.spinner.hide();
+        },
+        (err) => {
+          this.spinner.hide();
+        }
+      );
+  };
 }

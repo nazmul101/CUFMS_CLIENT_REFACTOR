@@ -21,7 +21,6 @@ export class MemberVerifyNoteComponent implements OnInit {
   selectedCode: any = null;
   MemberVerifyCodeForm: FormGroup;
 
-  module:string = "3"
   constructor(private houseKeepingService: HouseKeepingService, private spinner: NgxSpinnerService) { }
 
   ngOnInit(): void {

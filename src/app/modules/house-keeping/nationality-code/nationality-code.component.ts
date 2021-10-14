@@ -19,7 +19,6 @@ export class NationalityCodeComponent implements OnInit {
   selectedCode: any = null;
   NationalityCodeForm: FormGroup;
 
-  module: string = '3';
   constructor(
     private houseKeepingService: HouseKeepingService,
     private spinner: NgxSpinnerService

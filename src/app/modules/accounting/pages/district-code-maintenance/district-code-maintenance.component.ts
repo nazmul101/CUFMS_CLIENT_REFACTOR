@@ -1,0 +1,157 @@
+import { Component, OnInit } from '@angular/core';
+import { FormControl, FormGroup, Validators } from '@angular/forms';
+import { NgxSpinnerService } from 'ngx-spinner';
+import { first } from 'rxjs/operators';
+import { AccountingService } from '../../services/accounting.service';
+
+@Component({
+  selector: 'app-district-code-maintenance',
+  templateUrl: './district-code-maintenance.component.html',
+  styleUrls: ['./district-code-maintenance.component.css'],
+})
+export class DistrictCodeMaintenanceComponent implements OnInit {
+  module: string = '1';
+  submitButtonText: string = "Submit";
+  displayTabularData: boolean =false;
+  divisionList = [];
+  districtList = [];
+  viewTableData = [];
+  selectedCode: any = null;
+  DistrictCodeForm: FormGroup;
+  constructor(
+    private accountingService: AccountingService,
+    private spinner: NgxSpinnerService
+  ) {}
+
+  ngOnInit(): void {
+    this.getDivisionList();
+    this.viewDetails();
+    this.initializeForm();
+  }
+
+  private initializeForm() {
+    this.submitButtonText="Submit";
+    this.DistrictCodeForm = new FormGroup({
+      DivisionCode: new FormControl(''),
+      DistrictDescription: new FormControl('',[Validators.required]),
+      DivisionDescription: new FormControl('0'),
+      DistrictCode: new FormControl('0')
+    });
+  }
+
+  public getTableReportData(){
+    console.log("This is table")
+    this.displayTabularData=true;
+  }
+
+  // Get All Division  Code Data
+  getDivisionList = () => {
+    this.spinner.show();
+    this.accountingService
+      .getDivisionCodeInfo()
+      .pipe(first())
+      .subscribe(
+        (x: any[]) => {
+          this.spinner.hide();
+          this.divisionList = x;
+        },
+        (err) => {
+          this.spinner.hide();
+        }
+      );
+  };
+
+  sentDiviCode = () => {
+    console.log(
+      'This is form data',
+      this.DistrictCodeForm.value.DivisionDescription
+    );
+    this.spinner.show();
+    this.accountingService
+      .sentDiviCode(this.DistrictCodeForm.value.DivisionDescription)
+      .pipe(first())
+      .subscribe(
+        (x: any) => {
+          this.spinner.hide();
+          this.districtList = x;
+          console.log('This is response', this.districtList);
+        },
+        (err) => {
+          this.spinner.hide();
+        }
+      );
+  };
+
+
+  changeSelectValue = (e) => {
+    if (e.target.value) {
+      let selectedCode = this.divisionList.find((x) => x.DivisionCode == this.DistrictCodeForm.get('DivisionCode').value);
+      if (selectedCode) {
+        this.DistrictCodeForm.patchValue({
+          DivisionDescription: selectedCode.DivisionCode,
+        })
+        this.selectedCode = selectedCode.DivisionCode;
+      }
+      else{
+        this.DistrictCodeForm.patchValue({
+          DivisionDescription: 0,
+          DivisionCode:'',
+        });
+      }
+      console.log(selectedCode);
+    }
+  }
+
+  selectChangeHandler(event: any) {
+    this.sentDiviCode();
+    let ChangeSelectedOption = (event.target.value);
+    if (ChangeSelectedOption) {
+      let selectedCode = this.divisionList.find((x) => x.DivisionCode == ChangeSelectedOption);
+      this.DistrictCodeForm.patchValue({
+        DivisionDescription: selectedCode.DivisionCode,
+        DivisionCode:selectedCode.DivisionCode==0?"": selectedCode.DivisionCode,
+        DistrictDescription:""
+      });
+      this.selectedCode = selectedCode.DivisionCode;
+      console.log(selectedCode);
+    }
+  }
+
+viewDescription(){
+  let selectedCode = this.districtList.find((x) => x.DistrictCode == this.DistrictCodeForm.get('DistrictCode').value);
+  if (selectedCode) {
+    this.DistrictCodeForm.patchValue({
+      DistrictDescription: selectedCode.DestrictDiscription,
+    })
+    this.submitButtonText="Update";
+  }
+  else{
+    this.DistrictCodeForm.patchValue({
+      DistrictDescription:'',
+    });
+    this.submitButtonText="Submit";
+  }
+
+}
+
+viewDetails(){
+  console.log("This is details", this.districtList)
+  this.viewTableData = this.districtList;
+}
+
+saveOrUpdate = () => {
+  this.spinner.show();
+  var formValue=this.DistrictCodeForm.value;
+  console.log("This is district code", formValue)
+  if(formValue.DistrictCode=="")
+    formValue.DistrictCode=0;
+  this.accountingService.insertInfo(formValue).pipe(first()).subscribe((x:any[]) => {
+    this.initializeForm();
+    this.viewDetails();
+    this.spinner.hide();
+  }, err => {
+    this.spinner.hide();
+  })
+}
+
+}

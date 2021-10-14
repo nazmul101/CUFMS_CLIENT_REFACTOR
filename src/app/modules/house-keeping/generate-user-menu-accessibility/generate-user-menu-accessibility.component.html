@@ -29,12 +29,12 @@
       </div>
     </div>
     <div class="buttons col-md-11">
-      <button type="button" class="btn">Save</button>
-      <button type="button" class="btn">All Mark</button>
-      <button type="button" class="btn">All Un-Mark</button>
+      <button type="button" class="btn" (click)="updateHandler()">{{submitButtonText}}</button>
+      <button type="button" class="btn" (click)="allMarkHandler()">All Mark</button>
+      <button type="button" class="btn" (click)="allUnMarkHandler()">All Un-Mark</button>
     </div>
   </form>
-  <div *ngIf="allMenuList.length != 0 " class="mx-auto mt-1 mt-5 col-md-5 set-height">
+  <div *ngIf="allMenuList.length != 0 " class="mx-auto mt-1 mt-5 col-md-8 set-height">
     <p class="mt-1 bg-dark title">Module Title Information</p>
     <table id="Data">
       <tr>
@@ -45,10 +45,11 @@
         <th>UserId</th>
       </tr>
       <tr *ngFor="let item of allMenuList">
-        <td><Input type="checkbox" /></td>
+        <td><Input type="checkbox" [checked]="item.IsAssigned" class="checkBtnSize" (change)="checkHandler(item)"/></td>
         <td>{{item.MenuName}}</td>
         <td>{{item.MenuNo}}</td>
         <td>{{item.MenuParentNo}}</td>
+        <td>{{item.UserId}}</td>
       </tr>
     </table>
   </div>

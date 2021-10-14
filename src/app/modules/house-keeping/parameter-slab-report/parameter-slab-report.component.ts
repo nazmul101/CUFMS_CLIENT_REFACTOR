@@ -29,12 +29,12 @@ import { IdDescription } from 'src/app/interfaces/id-description';
   templateUrl: './parameter-slab-report.component.html',
   styleUrls: ['./parameter-slab-report.component.css'],
 })
-export class ParameterSlabReportComponent implements OnInit, OnDestroy {
-  module: string = '3';
-  iFrameUrl: SafeResourceUrl;
-  displayIFrame = false;
+export class ParameterSlabReportComponent implements OnInit {
+  dataList = [];
 
   ParameterSlabReportForm: FormGroup;
+  iFrameUrl: SafeResourceUrl;
+  displayIFrame = false;
 
   public inputHelpData: LoanReceivedReportInputHelp = new LoanReceivedReportInputHelp();
   private destroy$: Subject<void> = new Subject<void>();

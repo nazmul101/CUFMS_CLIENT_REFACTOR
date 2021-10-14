@@ -20,7 +20,7 @@ export class UserModuleControlComponent implements OnInit {
   selectedUserModulePermissionList: any = [];
 
   ModuleControlForm: FormGroup;
-  module: string = '3';
+
   constructor(
     private houseKeepingService: HouseKeepingService,
     private spinner: NgxSpinnerService,

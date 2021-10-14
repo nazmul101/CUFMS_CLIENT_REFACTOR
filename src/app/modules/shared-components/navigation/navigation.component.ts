@@ -3,7 +3,12 @@ import { HouseKeepingModuleMenu, AccountingModuleMenu } from '../Data/MenuList'
 import { first } from 'rxjs/operators';
 
 import { HouseKeepingService } from '../../house-keeping/house-keeping.service';
-import { UserMenu, UserInfo } from '../../Models/commonModels';
+import { UserMenu, UserInfo } from '../../Models/commonModels'
+
+//ngrx
+import { Store, select } from '@ngrx/store';
+import * as UserActions from '../../../actions/user.actions';
+import * as UserSelectors from '../../../selector/user.selectors';
 
 @Component({
   selector: 'app-navigation',
@@ -30,15 +35,29 @@ export class NavigationComponent implements OnInit {
   ]
   menuList: UserMenu[] = []
 
-  constructor(private houseKeepingService: HouseKeepingService) { }
+  constructor(private houseKeepingService: HouseKeepingService, private store: Store) { }
 
   ngOnInit(): void {
-    this.setMenuList();
-    this.getUserInfo();
+    this.store.pipe(select(UserSelectors.getUserInfo)).subscribe((userInfo: UserInfo)=>{
+      if(userInfo){
+        this.dataList = userInfo;
+      }else{
+        this.getUserInfo();
+      }
+    })
+    this.store.pipe(select(UserSelectors.getMenuList)).subscribe((menuList: UserMenu[])=>{
+      if(menuList.length > 0){
+        this.menuList = menuList;
+      }else{
+        this.setMenuList();
+      }
+    })
+    this.store.dispatch(new UserActions.LoadMenuLists({data : this.module}));
   }
 
   setMenuList = () => {
     this.houseKeepingService.getMenuList(+this.module).pipe(first()).subscribe((menu: UserMenu[]) => {
+      new UserActions.LoadMenuListsSuccess({ data: menu })
       this.menuList = menu;
     }, err => {
       console.log(err);
@@ -68,8 +87,7 @@ export class NavigationComponent implements OnInit {
   getUserInfo = () => {
     this.houseKeepingService.getUserInfo('GetUserDetails').pipe(first()).subscribe((x: UserInfo) => {
       this.dataList = x;
-
-      console.log(this.dataList);
+      this.store.dispatch(new UserActions.LoadUsers());
     }, err => {
       console.log(err)
     })

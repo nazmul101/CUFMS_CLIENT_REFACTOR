@@ -5,7 +5,7 @@ import { Observable, throwError, Subject, BehaviorSubject } from 'rxjs';
 import { retry, catchError, tap, map } from 'rxjs/operators';
 import { MemberCreateResponse } from '../interfaces/api-response';
 import { environment } from 'src/environments/environment';
-import { ShareGuarantorDetailsModel,LoanAccountTypeViewModel, LoanAmountViewModel, LoanApplicationCreateModel, LoanApplicationInputHelp, LoanMemberViewModel, MemberNameModel } from '../modules/accounting/models/loan-application.model';
+import { ReturnScheduleHelpDataModel, ShareGuarantorDetailsModel,LoanAccountTypeViewModel, LoanAmountViewModel, LoanApplicationCreateModel, LoanApplicationInputHelp, LoanMemberViewModel, MemberNameModel } from '../modules/accounting/models/loan-application.model';
 
 @Injectable({
     providedIn: 'root'
@@ -88,5 +88,9 @@ import { ShareGuarantorDetailsModel,LoanAccountTypeViewModel, LoanAmountViewMode
     public GetDepositAccountAll(BranchNo:number, MemNo:number, MemType: number, AccType:number){
       return this.httpClient.get<any>(this.apiAction+"GetDepositAccountAll?BranchNo="+BranchNo+"&MemNo="+MemNo+"&MemType="+MemType+"&AccType="+AccType);
     }
+
+    public ReturnScheduleData(model:ReturnScheduleHelpDataModel){
+      console.log(model);
+      return this.httpClient.post<any>(this.apiAction+"ReturnScheduleData",model);
+    }
   }
-  

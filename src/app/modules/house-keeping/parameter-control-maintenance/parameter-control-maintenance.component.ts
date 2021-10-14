@@ -10,7 +10,7 @@ import { HouseKeepingService } from '../house-keeping.service';
   styleUrls: ['./parameter-control-maintenance.component.css']
 })
 export class ParameterControlMaintenanceComponent implements OnInit {
-  module: string = "3"
+  
   PerameterControlForm: FormGroup;
   dataList = [];
   infoList = [];

@@ -20,7 +20,13 @@ import { AutoNewAccountOpenningComponent } from './pages/approve-member-applicat
 import { AddNomineeComponent } from './pages/approve-member-application/auto-new-account-openning/add-nominee/add-nominee.component';
 import { PostOfficeCodeMaintenanceComponent } from './pages/post-office-code-maintenance/post-office-code-maintenance.component';
 import { EditMemberInformationsComponent } from './pages/edit-member-informations/edit-member-informations.component';
+import { DivisionCodeMaintenanceComponent } from './pages/division-code-maintenance/division-code-maintenance.component';
+import { VillageCodeMaintenanceComponent } from './pages/village-code-maintenance/village-code-maintenance.component';
+import { DistrictCodeMaintenanceComponent } from './pages/district-code-maintenance/district-code-maintenance.component';
+import { UpazilaCodeMaintenanceComponent } from './pages/upazila-code-maintenance/upazila-code-maintenance.component';
+import { ThanaCodeMaintenanceComponent } from './pages/thana-code-maintenance/thana-code-maintenance.component';
 import { PaymentTransactionWithdrawalComponent } from './pages/payment-transaction-withdrawal/payment-transaction-withdrawal.component';
+import { LoanReturnScheduleComponent } from './pages/new-loan-application/loan-return-schedule/loan-return-schedule.component';
 import { CashDepositComponent } from './pages/cash-deposit/cash-deposit.component';
 import { RiskyNonriskyLoanReportComponent } from './pages/reports/risky-nonrisky-loan-report/risky-nonrisky-loan-report.component';
 import { EstimatedMaturityIntReportComponent } from './pages/reports/estimated-maturity-int-report/estimated-maturity-int-report.component';
@@ -81,7 +87,33 @@ const routes: Routes = [
     path: 'edit-member-informations',
     component: EditMemberInformationsComponent,
   },
+  {
+    path: 'post-office-code-maintenance',
+    component: PostOfficeCodeMaintenanceComponent,
+  },
+  {
+    path: 'edit-member-informations',
+    component: EditMemberInformationsComponent,
+  },
+  {
+    path: 'division-code-maintenance',
+    component: DivisionCodeMaintenanceComponent,
+  },
+  {
+    path: 'village/area-code-maintenance',
+    component: VillageCodeMaintenanceComponent,
+  },
+  {
+    path: 'district-code-maintenance',
+    component: DistrictCodeMaintenanceComponent,
+  },
+  {
+    path: 'upzila-code-maintenance',
+    component: UpazilaCodeMaintenanceComponent,
+  },
+  { path: 'thana-code-maintenance', component: ThanaCodeMaintenanceComponent },
   { path: 'withdrawal', component: PaymentTransactionWithdrawalComponent },
+  { path: 'loan-return-schedule', component: LoanReturnScheduleComponent },
   { path: 'cash-deposit', component: CashDepositComponent },
   {
     path: 'loan-risky/non-risky-balance-report',
@@ -98,4 +130,7 @@ const routes: Routes = [
   exports: [RouterModule],
 })
 export class AccountingRoutingModule {}
-export const routingComponents = [ChartOfAccountReportComponent];
+export const routingComponents = [
+  ChartOfAccountReportComponent,
+  LoanReturnScheduleComponent,
+];

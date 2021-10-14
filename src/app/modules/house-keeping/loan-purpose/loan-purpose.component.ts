@@ -21,7 +21,7 @@ export class LoanPurposeComponent implements OnInit {
   selectedCode: any = null;
   LoanPurposeCodeForm: FormGroup;
 
-  module:string = "3"
+ 
   constructor(private houseKeepingService: HouseKeepingService, private spinner: NgxSpinnerService) { }
 
   ngOnInit(): void {

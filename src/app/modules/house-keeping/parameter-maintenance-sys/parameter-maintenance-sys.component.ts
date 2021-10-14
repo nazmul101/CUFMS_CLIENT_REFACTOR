@@ -15,7 +15,6 @@ import { ParameterMainSysService } from 'src/app/services/parameter-maintenance-
   styleUrls: ['./parameter-maintenance-sys.component.css'],
 })
 export class ParameterMaintenanceSysComponent implements OnInit {
-  module: string = '3';
   private destroy$: Subject<void> = new Subject<void>();
   public inputHelpData: ParameterMainSysInputHelp = new ParameterMainSysInputHelp();
   parameterMaintenanceSysControlForm: FormGroup;

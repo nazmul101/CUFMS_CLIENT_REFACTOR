@@ -1,4 +1,4 @@
-<app-main-wrapper [module]="module">
+<app-house-keeping-wrapper>
 <form [formGroup]='AccountStatusCodeForm' class="mx-auto mt-1 mt-5 border col-md-7 main-container">
   <p class="mt-1 bg-dark title"> Account Status Maintenance</p>
   <div class="form-row">
@@ -8,7 +8,7 @@
               formControlName="AccStatusCode" name="AccStatusCode">
       </div>
       <div class="form-group col-md-4">
-          <select formControlName="selectedOptionCode" (change)="selectChangeHandler($event)" class="form-control">
+          <select formControlName="selectedOptionCode" (change)="selectChangeHandler($event)" class="form-control pt-1">
               <option value="0">-Select-</option>
               <option *ngFor="let item of dataList" [value]="item.AccStatusCode">{{item.AccStatusDescription}}
               </option>
@@ -39,4 +39,4 @@
       </tr>
   </table>
 </div>
-</app-main-wrapper>
+</app-house-keeping-wrapper>
