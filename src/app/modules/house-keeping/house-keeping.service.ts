@@ -100,6 +100,17 @@ export class HouseKeepingService {
     return this.httpClient.get(createUrl(`SystemControl/Module/GetModulesByUserId?userId=${data}`));
   }
 
+  public GetSelectedMenuesByModuleId(id) {
+    return this.httpClient.get(createUrl(`SystemControl/Menu/GetAssignedMenuListByModuleId?moduleId=${id}`));
+  }
+
+  public AssignMenuToUser(data, url,mid) {
+    return this.httpClient.post(
+      createUrl(`SystemControl/Menu/AssignMenuToUser?userId=${url}&&moduleId=${mid}`),
+      data
+    );
+  }
+
   public GetAllModule() {
     return this.httpClient.get(createUrl(`SystemControl/Module/GetAllModule`));
   }
