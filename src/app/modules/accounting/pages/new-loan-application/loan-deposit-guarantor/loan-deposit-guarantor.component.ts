@@ -82,6 +82,7 @@ export class LoanDepositGuarantorComponent implements OnInit {
         this.depositGuarantorInfoForm.controls['AccountType'].setValue('');
       }
       else{
+        this.spinner.show();
         this.applicationService.GetDepositAccountAll(this.depositGuarantorDetails.BranchNo,this.depositGuarantorDetails.MemberNo,this.depositGuarantorDetails.MemType,this.depositGuarantorInfoForm.value.AccountType).pipe(takeUntil(this.destroy$)).subscribe(data=>{
           if(Number(data.AccountNo)==0){
             this.toaster.warning("Account not in File");
@@ -90,6 +91,7 @@ export class LoanDepositGuarantorComponent implements OnInit {
           else{
             console.log(data);
             this.depositData = data;
+            this.spinner.hide();
             console.log(this.depositData);
             if(this.depositData.length==1){
               this.depositGuarantorInfoForm.controls['AccountTypeDescription'].setValue(data[0].AccountTypeDescription);
