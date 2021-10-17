@@ -1,8 +1,8 @@
 import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
-import { SharedComponentsModule } from '../shared-components/shared-components.module'
-import {DatePipe} from '@angular/common';
+import { SharedComponentsModule } from '../shared-components/shared-components.module';
+import { DatePipe } from '@angular/common';
 
 import { AccountingRoutingModule } from './accounting-routing.module';
 import { AccountingComponent } from './Home/accounting.component';
@@ -42,6 +42,8 @@ import { CashDepositComponent } from './pages/cash-deposit/cash-deposit.componen
 import { NewGroupMaintenaceComponent } from './pages/new-group-maintenace/new-group-maintenace.component';
 import { NewCollectorMaintenanceComponent } from './pages/new-collector-maintenance/new-collector-maintenance.component';
 
+import { RiskyNonriskyLoanReportComponent } from './pages/reports/risky-nonrisky-loan-report/risky-nonrisky-loan-report.component';
+import { EstimatedMaturityIntReportComponent } from './pages/reports/estimated-maturity-int-report/estimated-maturity-int-report.component';
 
 @NgModule({
   declarations: [
@@ -77,6 +79,9 @@ import { NewCollectorMaintenanceComponent } from './pages/new-collector-maintena
     UpazilaCodeMaintenanceComponent,
     ThanaCodeMaintenanceComponent,
     PaymentTransactionWithdrawalComponent,
+    CashDepositComponent,
+    RiskyNonriskyLoanReportComponent,
+    EstimatedMaturityIntReportComponent,
     LoanReturnScheduleComponent,
     CashDepositComponent,
     NewGroupMaintenaceComponent,
@@ -90,9 +95,7 @@ import { NewCollectorMaintenanceComponent } from './pages/new-collector-maintena
     SharedComponentsModule,
     BsDatepickerModule.forRoot(),
   ],
-  providers: [
-   DatePipe
-  ],
-  bootstrap: [NewMemberApplicationComponent]
+  providers: [DatePipe],
+  bootstrap: [NewMemberApplicationComponent],
 })
-export class AccountingModule { }
+export class AccountingModule {}

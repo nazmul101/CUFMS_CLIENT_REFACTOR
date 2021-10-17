@@ -18,7 +18,7 @@
                 <select class="form-control" formControlName="AccountType"
                   (change)="onAccountTypeChange(cashDepositForm.value.AccountType)">
                   <option value="0">-Select-</option>
-                  <option *ngFor="let item of viewData.AccountTypeList" [value]="item.Id">{{item.Description}}
+                  <option *ngFor="let item of inputHelpData.AccountTypeList" [value]="item.Id">{{item.Description}}
                   </option>
                 </select>
 
@@ -55,7 +55,7 @@
                 </label>
               </div>
 
-              <label class="col-md-3 col-form-label">User Cash Code :{{viewData.UserCashCode}}</label>
+              <label class="col-md-3 col-form-label">User Cash Code :{{inputHelpData.UserCashCode}}</label>
             </div>
 
 
@@ -90,7 +90,7 @@
                       <input class="form-control" readonly type="text" formControlName="AccNo">
                     </div>
                     <div class="col-md-2">
-                      <input class="form-control" style="width: 80%;float: left;" readonly type="text" formControlName="AccountBalance">
+                      <input class="form-control" style="width: 80%;float: left;" readonly type="text" formControlName="AccBalance">
                       <i class="mdi mdi-delete-alert-outline" style="cursor: pointer;" (click)="deleteItem(i)"></i>
                     </div>
 
@@ -112,12 +112,12 @@
               </tr>
               <tr *ngFor="let item of detailsData.AccountGroupList; let i = index;">
                 <td>{{item.AccType}}</td>
-                <td>{{item.TrnCodeDesc}}</td>
+                <td>{{item.GLAccDesc}}</td>
                 <td>{{item.AccNo}}</td>
                 <td>{{item.AccOldNumber}}</td>
                 <td>{{item.AccPrevNumber}}</td>
-                <td>{{item.TrnCode}}</td>
-                <td class="gl-help-list-link" (click)="addItem(item)">Select</td>
+                <td>{{item.GLAccNo}}</td>
+                <td class="gl-help-list-link" (click)="setFromGlHelp(item)">Select</td>
               </tr>
             </table>
           </div>

@@ -11,25 +11,15 @@ export class CashDepositViewModel{
     MemSubRegNo?:number;
     PreMobile:string;
     MemberName:string;
-
+    GLCashCode:string;
     
     FuncOpt:string;
     AccountTypeId?:number;
     VoucherNo?:number;
-    AccountGroupList: MemberGroupAccount []
+    AccountGroupList: ICashDepositTransactionModel [];
+    DepositTransactions: ICashDepositTransactionModel[];
 }
 
-export class MemberGroupAccount{
-    AccType?:string;
-    TrnCodeDesc?:string;
-    AccNo?:string;
-    AccOldNumber?:string;
-    AccPrevNumber?:string;
-    TrnCode?:string;
-    AccBalance?:number;
-    Amount?:number;
-
-}
 
 export class CashDepositInputHelp{
     UserCashCode:string;
@@ -48,6 +38,9 @@ export interface ICashDepositTransactionModel{
     MarkRecord?:number;
     PayTypeCode?:number;
     LoanPrincFlag?:number;
+    AccOldNumber?:string;
+    AccPrevNumber?:string;
+    Selected?:boolean;
 }
 
 

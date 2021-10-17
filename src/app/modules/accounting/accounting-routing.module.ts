@@ -30,44 +30,110 @@ import { LoanReturnScheduleComponent } from './pages/new-loan-application/loan-r
 import { CashDepositComponent } from './pages/cash-deposit/cash-deposit.component';
 import { NewGroupMaintenaceComponent } from './pages/new-group-maintenace/new-group-maintenace.component';
 import { NewCollectorMaintenanceComponent } from './pages/new-collector-maintenance/new-collector-maintenance.component';
+import { RiskyNonriskyLoanReportComponent } from './pages/reports/risky-nonrisky-loan-report/risky-nonrisky-loan-report.component';
+import { EstimatedMaturityIntReportComponent } from './pages/reports/estimated-maturity-int-report/estimated-maturity-int-report.component';
 
 const routes: Routes = [
   { path: '', component: AccountingComponent },
   { path: 'chart-of-account-report', component: ChartOfAccountReportComponent },
   { path: 'new-member-application', component: NewMemberApplicationComponent },
-  { path: 'edit-member-application', component: EditMemberApplicationComponent },
-  { path: 'verify-member-application', component: VerifyMemberApplicationComponent },
-  { path: 'approve-member-application', component: ApproveMemberApplicationComponent },
-  { path: 'auto-new-account-openning/:source', component: AutoNewAccountOpenningComponent },
+  {
+    path: 'edit-member-application',
+    component: EditMemberApplicationComponent,
+  },
+  {
+    path: 'verify-member-application',
+    component: VerifyMemberApplicationComponent,
+  },
+  {
+    path: 'approve-member-application',
+    component: ApproveMemberApplicationComponent,
+  },
+  {
+    path: 'auto-new-account-openning/:source',
+    component: AutoNewAccountOpenningComponent,
+  },
   { path: 'add-nominee-maintenance', component: AddNomineeComponent },
-  { path: 'account-opening-maintenance', component: AccountOpeningMaintenanceComponent },
+  {
+    path: 'account-opening-maintenance',
+    component: AccountOpeningMaintenanceComponent,
+  },
   { path: 'new-loan-application', component: NewLoanApplicationComponent },
-  { path: 'loan-receivable-amount-report', component: LoanReceivableAmountReportComponent },
+  {
+    path: 'loan-receivable-amount-report',
+    component: LoanReceivableAmountReportComponent,
+  },
   { path: 'member-register-report', component: MemberRegisterReportComponent },
-  { path: 'member-register-report-by-account', component: MemberRegisterReportByAccountComponent },
-  { path: 'guarantor-surity-report', component: GuarantorSurityReportComponent },
-  { path: 'generate-new-member-number-list', component: GenerateNewMemberNumberListComponent },
-  { path: 'loan-information-report', component: LoanInformationReportComponent },
+  {
+    path: 'member-register-report-by-account',
+    component: MemberRegisterReportByAccountComponent,
+  },
+  {
+    path: 'guarantor-surity-report',
+    component: GuarantorSurityReportComponent,
+  },
+  {
+    path: 'generate-new-member-number-list',
+    component: GenerateNewMemberNumberListComponent,
+  },
+  {
+    path: 'loan-information-report',
+    component: LoanInformationReportComponent,
+  },
   { path: 'cheque-book-register', component: ChequeBookRegisterComponent },
-  { path: 'post-office-code-maintenance', component: PostOfficeCodeMaintenanceComponent },
-  { path: 'edit-member-informations', component: EditMemberInformationsComponent },
-  { path: 'division-code-maintenance', component: DivisionCodeMaintenanceComponent },
-  { path: 'village/area-code-maintenance', component: VillageCodeMaintenanceComponent },
-  { path: 'district-code-maintenance', component: DistrictCodeMaintenanceComponent },
-  { path: 'upzila-code-maintenance', component: UpazilaCodeMaintenanceComponent },
+  {
+    path: 'post-office-code-maintenance',
+    component: PostOfficeCodeMaintenanceComponent,
+  },
+  {
+    path: 'edit-member-informations',
+    component: EditMemberInformationsComponent,
+  },
+  {
+    path: 'post-office-code-maintenance',
+    component: PostOfficeCodeMaintenanceComponent,
+  },
+  {
+    path: 'edit-member-informations',
+    component: EditMemberInformationsComponent,
+  },
+  {
+    path: 'division-code-maintenance',
+    component: DivisionCodeMaintenanceComponent,
+  },
+  {
+    path: 'village/area-code-maintenance',
+    component: VillageCodeMaintenanceComponent,
+  },
+  {
+    path: 'district-code-maintenance',
+    component: DistrictCodeMaintenanceComponent,
+  },
+  {
+    path: 'upzila-code-maintenance',
+    component: UpazilaCodeMaintenanceComponent,
+  },
   { path: 'thana-code-maintenance', component: ThanaCodeMaintenanceComponent },
   { path: 'withdrawal', component: PaymentTransactionWithdrawalComponent },
   { path: 'loan-return-schedule', component: LoanReturnScheduleComponent },
   { path: 'cash-deposit', component: CashDepositComponent },
   { path: 'new-group-maintenance', component: NewGroupMaintenaceComponent },
   { path: 'new-collector-maintenance', component: NewCollectorMaintenanceComponent },
+  {
+    path: 'loan-risky/non-risky-balance-report',
+    component: RiskyNonriskyLoanReportComponent,
+  },
+  {
+    path: 'estimated-maturity-int.-report',
+    component: EstimatedMaturityIntReportComponent,
+  },
 ];
 
 @NgModule({
   imports: [RouterModule.forChild(routes)],
-  exports: [RouterModule]
+  exports: [RouterModule],
 })
-export class AccountingRoutingModule { }
+export class AccountingRoutingModule {}
 export const routingComponents = [
   ChartOfAccountReportComponent,
   LoanReturnScheduleComponent,

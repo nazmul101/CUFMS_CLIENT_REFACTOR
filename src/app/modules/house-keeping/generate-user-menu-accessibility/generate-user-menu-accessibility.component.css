@@ -56,6 +56,10 @@ input {
 #Data tr:hover {
   background-color: #ddd;
 }
+#Data .checkBtnSize{
+  width: 18px;
+  height: 18px;
+}
 
 #Data th {
   padding-top: 12px;
