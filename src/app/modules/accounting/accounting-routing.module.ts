@@ -28,6 +28,8 @@ import { ThanaCodeMaintenanceComponent } from './pages/thana-code-maintenance/th
 import { PaymentTransactionWithdrawalComponent } from './pages/payment-transaction-withdrawal/payment-transaction-withdrawal.component';
 import { LoanReturnScheduleComponent } from './pages/new-loan-application/loan-return-schedule/loan-return-schedule.component';
 import { CashDepositComponent } from './pages/cash-deposit/cash-deposit.component';
+import { NewGroupMaintenaceComponent } from './pages/new-group-maintenace/new-group-maintenace.component';
+import { NewCollectorMaintenanceComponent } from './pages/new-collector-maintenance/new-collector-maintenance.component';
 
 const routes: Routes = [
   { path: '', component: AccountingComponent },
@@ -57,6 +59,8 @@ const routes: Routes = [
   { path: 'withdrawal', component: PaymentTransactionWithdrawalComponent },
   { path: 'loan-return-schedule', component: LoanReturnScheduleComponent },
   { path: 'cash-deposit', component: CashDepositComponent },
+  { path: 'new-group-maintenance', component: NewGroupMaintenaceComponent },
+  { path: 'new-collector-maintenance', component: NewCollectorMaintenanceComponent },
 ];
 
 @NgModule({

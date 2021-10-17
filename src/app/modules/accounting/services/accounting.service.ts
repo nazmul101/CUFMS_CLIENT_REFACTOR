@@ -91,4 +91,20 @@ export class AccountingService {
     return this.httpClient.post(createUrl(`Accounting/Thana/Insert`), body);
   }
 
+  // Get Collectors 
+  
+  public getCollectors() {
+    return this.httpClient.get(createUrl(`Accounting/GroupCode/GetCollectors`));
+  }
+
+  // Get group info
+  public getGroupInfo(body) {
+    return  this.httpClient.get(createUrl(`Accounting/GroupCode/GetGroupInfo?RegNo=`+body));;
+   }
+
+   public insertUpdate(body) {
+    return  this.httpClient.post(createUrl(`Accounting/GroupCode/Insert`),body);;
+   }
+
+
 }

@@ -1,0 +1,176 @@
+<app-accounting-wrapper>
+  <form
+    [formGroup]="CollectorCodeForm"
+    class="mx-auto mt-3 border col-md-12 main-container"
+  >
+    <p class="bg-dark title">Collector Code Maintenance</p>
+    <div class="form-row mx-auto">
+      <label class="col-md-2">Collector No:</label>
+      <div class="form-group col-md-4">
+        <input
+          type="text"
+          class="form-control ml-2"
+          id="CollectorNo"
+          formControlName="CollectorNo"
+          name="CollectorNo"
+        />
+      </div>
+      <div class="form-group col-md-4">
+        <select formControlName="desc" class="form-control pt-1 ml-2">
+          <option selected>-Select-</option>
+        </select>
+      </div>
+    </div>
+    <div class="form-row">
+        <label for="inputDesc" class="col-md-2">Collector Name:</label>
+        <div class="pl-2 form-group col-md-4">
+          <input
+            type="text"
+            formControlName="CollectorName"
+            class="form-control ml-2 desc-input"
+            id="inputDesc"
+          />
+        </div>
+      </div>
+      <div class="form-row">
+        <label for="inputDesc" class="col-md-2">National ID No:</label>
+        <div class="pl-2 form-group col-md-4">
+          <input
+            type="text"
+            formControlName="NationalId"
+            class="form-control ml-2 desc-input"
+            id="inputDesc"
+          />
+        </div>
+      </div>
+      <div class="form-row">
+        <label for="inputDesc" class="col-md-2">Address Line1:</label>
+        <div class="pl-2 form-group col-md-4">
+          <input
+            type="text"
+            formControlName="AddressL1"
+            class="form-control ml-2 desc-input"
+            id="inputDesc"
+          />
+        </div>
+      </div>
+      <div class="form-row">
+        <label for="inputDesc" class="col-md-2">Address Line2:</label>
+        <div class="pl-2 form-group col-md-4">
+          <input
+            type="text"
+            formControlName="AddressL2"
+            class="form-control ml-2 desc-input"
+            id="inputDesc"
+          />
+        </div>
+      </div>
+      <div class="form-row">
+        <label for="inputDesc" class="col-md-2">Address Line3:</label>
+        <div class="pl-2 form-group col-md-4">
+          <input
+            type="text"
+            formControlName="AddressL3"
+            class="form-control ml-2 desc-input"
+            id="inputDesc"
+          />
+        </div>
+      </div>
+      <div class="form-row">
+        <label for="inputDesc" class="col-md-2 mt-1">Division:</label>
+        <div class="pl-2 form-group col-md-2">
+          <select
+            formControlName="Division"
+            class="form-control pt-1 ml-2"
+          >
+          <!-- <option *ngFor="let item of divisionList" [value]="item.DivisionCode">
+              {{ item.DivisionDescription }}
+            </option> -->
+          </select>
+        </div>
+  
+        <label for="inputDesc" class="ml-4 mt-1 col-md-2">District:</label>
+        <div class="pl-2 form-group col-md-2">
+          <select
+            formControlName="District"
+            class="form-control pt-1 ml-2"
+          >
+          <option value="0">-Select-</option>
+          <!-- <option *ngFor="let item of districtList" [value]="item.DistrictCode">
+            {{ item.DestrictDiscription }}
+          </option> -->
+          </select>
+        </div>
+    </div>
+    <div class="form-row">
+        <label for="inputDesc" class="col-md-2">Upazila:</label>
+        <div class="pl-2 form-group col-md-2">
+          <select
+            formControlName="UpZila"
+            class="form-control pt-1 ml-2"
+          >
+          <option value="0">-Select-</option>
+          <!-- <option *ngFor="let item of upzilaList" [value]="item.UpzilaCode">
+            {{ item.UpzilaDescription }}
+          </option> -->
+          </select>
+        </div>
+        <label for="inputDesc" class="col-md-2 ml-4 mt-1">Thana:</label>
+        <div class="pl-2 form-group col-md-2">
+          <select
+            formControlName="Thana"
+            class="form-control pt-1 ml-2"
+          >
+          <option value="0">-Select-</option>
+          <!-- <option *ngFor="let item of thanaList" [value]="item.ThanaCode">
+            {{ item.ThanaDescription }}
+          </option> -->
+          </select>
+        </div>
+      </div>
+      <div class="form-row">
+        <label for="inputDesc" class="col-md-2">Telephone No:</label>
+        <div class="pl-2 form-group col-md-4">
+          <input
+            type="text"
+            formControlName="Telephone"
+            class="form-control ml-2 desc-input"
+            id="inputDesc"
+          />
+        </div>
+      </div>
+      <div class="form-row">
+        <label for="inputDesc" class="col-md-2">Mobile No:</label>
+        <div class="pl-2 form-group col-md-4">
+          <input
+            type="text"
+            formControlName="MobileNo"
+            class="form-control ml-2 desc-input"
+            id="inputDesc"
+          />
+        </div>
+      </div>
+      <div class="form-row">
+        <label for="inputDesc" class="col-md-2">Fax:</label>
+        <div class="pl-2 form-group col-md-4">
+          <input
+            type="text"
+            formControlName="Fax"
+            class="form-control ml-2 desc-input"
+            id="inputDesc"
+          />
+        </div>
+      </div>
+      <div class="form-row">
+        <label for="inputDesc" class="col-md-2">E-mail:</label>
+        <div class="pl-2 form-group col-md-4">
+          <input
+            type="text"
+            formControlName="Email"
+            class="form-control ml-2 desc-input"
+            id="inputDesc"
+          />
+        </div>
+      </div>
+  </form>
+</app-accounting-wrapper>

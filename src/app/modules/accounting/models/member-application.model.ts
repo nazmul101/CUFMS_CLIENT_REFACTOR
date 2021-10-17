@@ -193,3 +193,17 @@ export class RelationshipModel{
     MemType: number;
     MemNo: number;
 }
+
+
+export class GroupModel{
+    AddressL1: string;
+    AddressL2: string;
+    AddressL3: string;
+    CollNo: number;
+    RegName: string;
+    RegNo: number;
+    Division: number;
+    District: number;
+    UpZila: number;
+    Thana: number;
+}

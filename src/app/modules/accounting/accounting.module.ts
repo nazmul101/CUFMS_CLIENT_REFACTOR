@@ -39,6 +39,8 @@ import { ThanaCodeMaintenanceComponent } from './pages/thana-code-maintenance/th
 import { PaymentTransactionWithdrawalComponent } from './pages/payment-transaction-withdrawal/payment-transaction-withdrawal.component';
 import { LoanReturnScheduleComponent } from './pages/new-loan-application/loan-return-schedule/loan-return-schedule.component';
 import { CashDepositComponent } from './pages/cash-deposit/cash-deposit.component';
+import { NewGroupMaintenaceComponent } from './pages/new-group-maintenace/new-group-maintenace.component';
+import { NewCollectorMaintenanceComponent } from './pages/new-collector-maintenance/new-collector-maintenance.component';
 
 
 @NgModule({
@@ -77,6 +79,8 @@ import { CashDepositComponent } from './pages/cash-deposit/cash-deposit.componen
     PaymentTransactionWithdrawalComponent,
     LoanReturnScheduleComponent,
     CashDepositComponent,
+    NewGroupMaintenaceComponent,
+    NewCollectorMaintenanceComponent,
   ],
   imports: [
     CommonModule,
