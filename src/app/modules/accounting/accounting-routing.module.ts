@@ -29,7 +29,6 @@ import { PaymentTransactionWithdrawalComponent } from './pages/payment-transacti
 import { LoanReturnScheduleComponent } from './pages/new-loan-application/loan-return-schedule/loan-return-schedule.component';
 import { CashDepositComponent } from './pages/cash-deposit/cash-deposit.component';
 import { NewGroupMaintenaceComponent } from './pages/new-group-maintenace/new-group-maintenace.component';
-import { NewCollectorMaintenanceComponent } from './pages/new-collector-maintenance/new-collector-maintenance.component';
 import { RiskyNonriskyLoanReportComponent } from './pages/reports/risky-nonrisky-loan-report/risky-nonrisky-loan-report.component';
 import { EstimatedMaturityIntReportComponent } from './pages/reports/estimated-maturity-int-report/estimated-maturity-int-report.component';
 
@@ -118,7 +117,7 @@ const routes: Routes = [
   { path: 'loan-return-schedule', component: LoanReturnScheduleComponent },
   { path: 'cash-deposit', component: CashDepositComponent },
   { path: 'new-group-maintenance', component: NewGroupMaintenaceComponent },
-  { path: 'new-collector-maintenance', component: NewCollectorMaintenanceComponent },
+
   {
     path: 'loan-risky/non-risky-balance-report',
     component: RiskyNonriskyLoanReportComponent,

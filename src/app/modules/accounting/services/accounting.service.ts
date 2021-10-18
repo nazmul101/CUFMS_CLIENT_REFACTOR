@@ -105,6 +105,11 @@ export class AccountingService {
    public insertUpdate(body) {
     return  this.httpClient.post(createUrl(`Accounting/GroupCode/Insert`),body);;
    }
-
+   
+     // Get Collectors Info  
+  
+  public getCollectorsinfo() {
+    return this.httpClient.get(createUrl(`Accounting/Collector/GetCollectorsInfo`));
+  }
 
 }

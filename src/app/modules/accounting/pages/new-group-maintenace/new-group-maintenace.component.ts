@@ -171,6 +171,7 @@ export class NewGroupMaintenaceComponent implements OnInit {
     this.GroupCodeForm.controls['UpZila'].setValue(this.groupInfo.UpZila);
     this.GroupCodeForm.controls['Thana'].setValue(this.groupInfo.Thana);
     this.sentDiviCode();
+    this.getUpizila();
     this.getThana();
   }
   // Get All Division  Code Data
@@ -265,6 +266,7 @@ export class NewGroupMaintenaceComponent implements OnInit {
           this.getCollectors();
           this.initializeForm();
           this.sentDiviCode();
+          this.getUpizila();
           this.getThana();
           this.spinner.hide();
         },
