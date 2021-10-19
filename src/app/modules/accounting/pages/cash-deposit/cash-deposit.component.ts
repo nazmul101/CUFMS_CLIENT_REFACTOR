@@ -100,7 +100,7 @@ export class CashDepositComponent implements OnInit , OnDestroy   {
   }
 
   public deleteItem(i:number){
-    this.DepositedAccountList.removeAt(i);
+   // this.DepositedAccountList.removeAt(i);
     //TODO: need to delete from Database temporary table and reload from database
 
   }
@@ -124,6 +124,24 @@ export class CashDepositComponent implements OnInit , OnDestroy   {
       this.detailsData=data;
       if(!data.Success){
         this.toaster.warning(data.Message);
+      }
+    });
+  }
+
+  onGLCode(i:number,x: FormGroup):void{
+    var item =x.value as ICashDepositTransactionModel;
+    this.detailsData.DepositTransactions[i].Selected=true;
+    this.detailsData.DepositTransactions[i].GLAccNo=item.GLAccNo;
+    this.detailsData.GLCashCode=this.inputHelpData.UserCashCode;
+    this.pService.GLCodeChange(this.detailsData).pipe(takeUntil(this.destroy$)).subscribe(r => {
+      if(r.Success){
+        this.detailsData.DepositTransactions=r.Data;
+        this.ReloadRepositList(r.Data);
+        this.getAccountDetails(this.detailsData.DepositTransactions[i].AccNo);
+      }
+      else
+      {
+        this.toaster.warning(r.Message);
       }
     });
   }

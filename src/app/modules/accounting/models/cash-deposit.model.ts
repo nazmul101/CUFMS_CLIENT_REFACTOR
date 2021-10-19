@@ -43,6 +43,12 @@ export interface ICashDepositTransactionModel{
     Selected?:boolean;
 }
 
+export interface IGLCodeChangeResponse{
+    Success:boolean
+    Message:string
+    Data:ICashDepositTransactionModel[]
+}
+
 
 export interface ICashDepositAccountDetails{
     Success:boolean;

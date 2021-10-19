@@ -75,7 +75,7 @@
                   <div class="row" [formGroupName]="i">
 
                     <div class="col-md-2">
-                      <input class="form-control" formControlName="GLAccNo">
+                      <input class="form-control" formControlName="GLAccNo" (change)="onGLCode(i,item)">
                     </div>
                     <div class="col-md-2">
                       <input class="form-control" readonly formControlName="GLAccDesc">
