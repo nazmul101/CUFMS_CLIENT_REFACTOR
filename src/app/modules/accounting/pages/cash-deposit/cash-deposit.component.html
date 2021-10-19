@@ -81,7 +81,7 @@
                       <input class="form-control" readonly formControlName="GLAccDesc">
                     </div>
                     <div class="col-md-2">
-                      <input class="form-control" type="text" formControlName="TrnAmount">
+                      <input class="form-control" type="text" formControlName="TrnAmount" (change)="onAmountChange(i,item)">
                     </div>
                     <div class="col-md-2">
                       <input class="form-control" readonly type="text" formControlName="AccType">

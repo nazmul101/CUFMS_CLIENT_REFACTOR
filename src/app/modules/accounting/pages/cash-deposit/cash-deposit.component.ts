@@ -146,6 +146,23 @@ export class CashDepositComponent implements OnInit , OnDestroy   {
     });
   }
 
+  onAmountChange(i:number,x: FormGroup):void{
+    var item =x.value as ICashDepositTransactionModel;
+    this.detailsData.DepositTransactions[i].Selected=true;
+    this.detailsData.DepositTransactions[i].TrnAmount=item.TrnAmount;
+    this.detailsData.GLCashCode=this.inputHelpData.UserCashCode;
+    this.pService.onAmountChange(this.detailsData).pipe(takeUntil(this.destroy$)).subscribe(r => {
+      if(r.Success){
+        this.detailsData.DepositTransactions=r.Data;
+        this.ReloadRepositList(r.Data);
+      }
+      else
+      {
+        this.toaster.warning(r.Message);
+      }
+    });
+  }
+
   private getAccountDetails(accNo:number):void{
     this.pService.GetAccountDetails(accNo).pipe(takeUntil(this.destroy$)).subscribe(data => {
       this.accountDetailsData=data;

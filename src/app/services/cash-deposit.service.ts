@@ -37,6 +37,10 @@ import { CashDepositInputHelp, CashDepositViewModel, ICashDepositAccountDetails,
     public GLCodeChange(data:CashDepositViewModel): Observable<IGLCodeChangeResponse> {
       return this.httpClient.post<IGLCodeChangeResponse>(this.apiAction+"GLCodeChange",data).pipe(retry(1));
     }
+
+    public onAmountChange(data:CashDepositViewModel): Observable<IGLCodeChangeResponse> {
+      return this.httpClient.post<IGLCodeChangeResponse>(this.apiAction+"onAmountChange",data).pipe(retry(1));
+    }
     
   }
   
