@@ -14,7 +14,6 @@ import { CashDepositEventService } from '../../services/cash-deposit-event-servi
   styleUrls: ['./cash-deposit.component.css']
 })
 export class CashDepositComponent implements OnInit , OnDestroy   {
-  module:string = "1";
   cashDepositForm:FormGroup;
   private destroy$: Subject<void> = new Subject<void>();
   public inputHelpData:CashDepositInputHelp=new CashDepositInputHelp();
