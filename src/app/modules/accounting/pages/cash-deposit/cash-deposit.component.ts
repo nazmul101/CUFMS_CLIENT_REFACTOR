@@ -48,9 +48,12 @@ export class CashDepositComponent implements OnInit , OnDestroy   {
       OldAccountNo: new FormControl(''),
       ManualAccountNo: new FormControl(''),
       MemberNo: new FormControl('', [Validators.required]),
-      VoucherNo: new FormControl(''),
+      VoucherNo: new FormControl('', [Validators.required]),
       SpecialInstruction: new FormControl(''),
       GLCodeHelp:new FormControl(false),
+      TotalAmount:new FormControl(0),
+      AmountReceived:new FormControl(0),
+      RefundAmount:new FormControl(0),
       DepositedAccountList: this.fb.array([])
     });
    // this.addItem(new MemberGroupAccount());
@@ -97,6 +100,24 @@ export class CashDepositComponent implements OnInit , OnDestroy   {
     data.forEach(x => {
       this.addItem(x);
     });
+    this.CalculateAmount();
+  }
+
+  private CalculateAmount():void{
+    let totalAmount=0;
+    this.detailsData.DepositTransactions.forEach(x => {
+      totalAmount+=x.TrnAmount;
+    });
+    this.detailsData.TotalAmount=totalAmount;
+    this.detailsData.AmountReceived=totalAmount;
+    this.cashDepositForm.controls['TotalAmount'].setValue(totalAmount);
+    this.cashDepositForm.controls['AmountReceived'].setValue(totalAmount);
+  }
+
+  public onAmountReceived():void{
+    var fValue=this.cashDepositForm.value;
+    let refundAmount=fValue.AmountReceived- fValue.TotalAmount;
+    this.cashDepositForm.controls['RefundAmount'].setValue(refundAmount);
   }
 
   public deleteItem(i:number){
@@ -169,9 +190,17 @@ export class CashDepositComponent implements OnInit , OnDestroy   {
     });
   }
 
-
   onCreate():void{
+    if (this.cashDepositForm.invalid) {
+      this.toaster.warning('Please fill all the required field!');
+      return;
+    }
+    this.spinner.show();
     var fValue=this.cashDepositForm.value;
+    fValue.DepositedAccountList=this.detailsData.DepositTransactions;
+    this.pService.SubmitDeposit(fValue).pipe(takeUntil(this.destroy$)).subscribe(data => {
+      this.spinner.hide();
+    });
   }
 
 }

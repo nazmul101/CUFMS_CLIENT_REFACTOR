@@ -12,6 +12,9 @@ export class CashDepositViewModel{
     PreMobile:string;
     MemberName:string;
     GLCashCode:string;
+    TotalAmount?:number;
+    AmountReceived?:number;
+    RefundAmount?:number;
     
     FuncOpt:string;
     AccountTypeId?:number;

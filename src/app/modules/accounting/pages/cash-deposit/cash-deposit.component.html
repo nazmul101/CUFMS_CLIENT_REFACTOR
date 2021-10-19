@@ -1,5 +1,5 @@
-<app-main-wrapper [module]="module">
 
+  <app-accounting-wrapper>
   <form [formGroup]="cashDepositForm" class="form-horizontal">
     <div class="row">
       <div class="col-xl-8 col-md-8">
@@ -44,7 +44,7 @@
             </div>
 
             <div class="form-group row">
-              <label class="col-md-3 col-form-label">Voucher No. :</label>
+              <label class="col-md-3 col-form-label">Voucher No. :<span class="text-danger">*</span></label>
               <div class="col-md-2">
                 <input type="text" class="form-control" formControlName="VoucherNo">
               </div>
@@ -132,7 +132,31 @@
                 </div>
               </div>
             </div>
-
+            <div class="form-group row">
+              <label class="col-md-3 col-form-label">Total Amount :</label>
+              <div class="col-md-2">
+                <div class="col-form-label">
+                  <input type="text" class="form-control" disabled formControlName="TotalAmount">
+                </div>
+              </div>
+            </div>
+            <div class="form-group row">
+              <label class="col-md-3 col-form-label">Amount Received :</label>
+              <div class="col-md-2">
+                <div class="col-form-label">
+                  <input type="text" class="form-control" formControlName="AmountReceived" (change)="onAmountReceived()">
+                </div>
+              </div>
+              <label class="col-md-2 col-form-label">Refund :</label>
+              <div class="col-md-2">
+                <div class="col-form-label">
+                  <input type="text" class="form-control" disabled formControlName="RefundAmount">
+                </div>
+              </div>
+              <div class="col-md-2">
+                <button type="button" class="btn btn-primary" (click)="onCreate()">Submit</button>
+              </div>
+            </div>
           </div>
         </div>
       </div>
@@ -204,4 +228,4 @@
     </div>
 
   </form>
-</app-main-wrapper>
+</app-accounting-wrapper>
