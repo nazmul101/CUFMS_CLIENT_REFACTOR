@@ -1,4 +1,5 @@
 import { AbstractClassPart } from "@angular/compiler/src/output/output_ast";
+import { NgbPaginationNumber } from "@ng-bootstrap/ng-bootstrap";
 import { IdDescription } from "../../../interfaces/id-description";
 
 
@@ -206,4 +207,22 @@ export class GroupModel{
     District: number;
     UpZila: number;
     Thana: number;
+}
+
+export class CollectorsModel{
+    CollectorNo: number;
+    Collectordesc: number;
+    CollectorName: string;
+    NationalIdNo: string;
+    AddressL1: string;
+    AddressL2: string;
+    AddressL3: string;
+    Division: number;
+    District: number;
+    UpZila: number;
+    Thana: number;
+    TelephoneNo: string;
+    MobileNo: string;
+    Fax: string;
+    email: string;
 }

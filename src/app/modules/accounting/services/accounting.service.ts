@@ -29,49 +29,79 @@ export class AccountingService {
   }
 
   public getVillageCodeInfo() {
-    return this.httpClient.get(createUrl(`Accounting/VillageCode/GetVillageDetails`));
+    return this.httpClient.get(
+      createUrl(`Accounting/VillageCode/GetVillageDetails`)
+    );
   }
 
   public getDistCodeInfo() {
-    return this.httpClient.get(createUrl(`Accounting/VillageCode/GetDistrictDetails`));
+    return this.httpClient.get(
+      createUrl(`Accounting/VillageCode/GetDistrictDetails`)
+    );
   }
 
   public getUpzilaCodeInfo() {
-    return this.httpClient.get(createUrl(`Accounting/VillageCode/GetUpzilaDetails`));
+    return this.httpClient.get(
+      createUrl(`Accounting/VillageCode/GetUpzilaDetails`)
+    );
   }
 
   public getThanaCodeInfo() {
-    return this.httpClient.get(createUrl(`Accounting/VillageCode/GetThanaDetails`));
+    return this.httpClient.get(
+      createUrl(`Accounting/VillageCode/GetThanaDetails`)
+    );
   }
 
   public sentVillageCode(body) {
-    return this.httpClient.post(createUrl(`Accounting/VillageCode/GetInfoByVillageCode?villageCode=`+body),body);
+    return this.httpClient.post(
+      createUrl(
+        `Accounting/VillageCode/GetInfoByVillageCode?villageCode=` + body
+      ),
+      body
+    );
   }
 
   public sentDiviCode(body) {
-    return this.httpClient.post(createUrl(`Accounting/District/GetInfoByDiviCode?divicode=`+body),body);
+    return this.httpClient.post(
+      createUrl(`Accounting/District/GetInfoByDiviCode?divicode=` + body),
+      body
+    );
   }
 
-  public getUpizila (body){
-    console.log("This is service", body)
-    return this.httpClient.post(createUrl(`Accounting/Upizila/GetInfoByCode`), body);
+  public getUpizila(body) {
+    console.log('This is service', body);
+    return this.httpClient.post(
+      createUrl(`Accounting/Upizila/GetInfoByCode`),
+      body
+    );
   }
 
   public getMemberInformation(body) {
-    console.log("Body of memberinfo", body);
-    return this.httpClient.post(createUrl(`Accounting/EditMember/GetMemberInfo?Memno=`+body),body);
+    console.log('Body of memberinfo', body);
+    return this.httpClient.post(
+      createUrl(`Accounting/EditMember/GetMemberInfo?Memno=` + body),
+      body
+    );
   }
 
   public editMemberInformation(body) {
-    console.log("Body of memberinfo", body);
-    return this.httpClient.post(createUrl(`Accounting/EditMember/UpdateMemberInfo`),body);
+    console.log('Body of memberinfo', body);
+    return this.httpClient.post(
+      createUrl(`Accounting/EditMember/UpdateMemberInfo`),
+      body
+    );
   }
   public getRelationInfo(body) {
-    console.log("Body of memberinfo", body);
-    return this.httpClient.post(createUrl(`Accounting/EditMember/GetRelationInfo`),body);
+    console.log('Body of memberinfo', body);
+    return this.httpClient.post(
+      createUrl(`Accounting/EditMember/GetRelationInfo`),
+      body
+    );
   }
   public getmemInfo(body) {
-   return  this.httpClient.get(createUrl(`Accounting/EditMember/GetMemInfo?MemNo=`+body));;
+    return this.httpClient.get(
+      createUrl(`Accounting/EditMember/GetMemInfo?MemNo=` + body)
+    );
   }
 
   public insertInfo(body) {
@@ -82,34 +112,53 @@ export class AccountingService {
     return this.httpClient.post(createUrl(`Accounting/Upizila/Insert`), body);
   }
 
-  public getThana (body){
-    console.log("This is service", body)
-    return this.httpClient.post(createUrl(`Accounting/Thana/GetInfoByCode`), body);
+  public getThana(body) {
+    console.log('This is service', body);
+    return this.httpClient.post(
+      createUrl(`Accounting/Thana/GetInfoByCode`),
+      body
+    );
   }
-  public insertThanaInfo (body){
-    console.log("This is service", body)
+  public insertThanaInfo(body) {
+    console.log('This is service', body);
     return this.httpClient.post(createUrl(`Accounting/Thana/Insert`), body);
   }
 
-  // Get Collectors 
-  
+  // Get Collectors
+
   public getCollectors() {
     return this.httpClient.get(createUrl(`Accounting/GroupCode/GetCollectors`));
   }
 
   // Get group info
   public getGroupInfo(body) {
-    return  this.httpClient.get(createUrl(`Accounting/GroupCode/GetGroupInfo?RegNo=`+body));;
-   }
-
-   public insertUpdate(body) {
-    return  this.httpClient.post(createUrl(`Accounting/GroupCode/Insert`),body);;
-   }
-   
-     // Get Collectors Info  
-  
-  public getCollectorsinfo() {
-    return this.httpClient.get(createUrl(`Accounting/Collector/GetCollectorsInfo`));
+    return this.httpClient.get(
+      createUrl(`Accounting/GroupCode/GetGroupInfo?RegNo=` + body)
+    );
   }
 
+  public insertUpdate(body) {
+    return this.httpClient.post(createUrl(`Accounting/GroupCode/Insert`), body);
+  }
+
+  // Get Collectors Info
+
+  public getCollectorsinfo() {
+    return this.httpClient.get(
+      createUrl(`Accounting/Collector/GetCollectorsInfo`)
+    );
+  }
+
+  // Get All  info of collectors
+  public getAllCollectorsinfo(body) {
+    return this.httpClient.get(
+      createUrl(`Accounting/Collector/GetAllInfo?CollectorNo=` + body)
+    );
+  }
+
+  //Collectors Insert update
+
+  public collectorsInsertUpdate(body) {
+    return this.httpClient.post(createUrl(`Accounting/Collector/Insert`), body);
+  }
 }

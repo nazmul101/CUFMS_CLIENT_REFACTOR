@@ -251,7 +251,7 @@ export class NewGroupMaintenaceComponent implements OnInit {
       );
   }
 
-  //Insert and Update Division code data
+  //Insert and Update  data
   
   saveOrUpdate = () => {
     console.log("clicked");
