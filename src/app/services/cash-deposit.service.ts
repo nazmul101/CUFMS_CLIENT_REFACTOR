@@ -4,7 +4,7 @@ import { Injectable } from '@angular/core';
 import { Observable, throwError } from 'rxjs';
 import { retry, catchError, tap, map } from 'rxjs/operators';
 import { environment } from 'src/environments/environment';
-import { CashDepositInputHelp, CashDepositViewModel, ICashDepositAccountDetails, ICashDepositTransactionModel } from '../modules/accounting/models/cash-deposit.model';
+import { CashDepositInputHelp, CashDepositViewModel, ICashDepositAccountDetails, ICashDepositTransactionModel, IGLCodeChangeResponse } from '../modules/accounting/models/cash-deposit.model';
 
 @Injectable({
     providedIn: 'root'
@@ -32,6 +32,10 @@ import { CashDepositInputHelp, CashDepositViewModel, ICashDepositAccountDetails,
 
     public SelectAccountFromHelp(data:CashDepositViewModel): Observable<ICashDepositTransactionModel []> {
       return this.httpClient.post<ICashDepositTransactionModel []>(this.apiAction+"SelectAccountFromHelp",data).pipe(retry(1));
+    }
+
+    public GLCodeChange(data:CashDepositViewModel): Observable<IGLCodeChangeResponse> {
+      return this.httpClient.post<IGLCodeChangeResponse>(this.apiAction+"GLCodeChange",data).pipe(retry(1));
     }
     
   }
