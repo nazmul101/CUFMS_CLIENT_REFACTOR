@@ -176,15 +176,27 @@
       </div>
     </div>
 
-    <div class="col-md-8 mx-auto mt-5">
+    <div class="col-md-8 mx-auto mt-2">
       <button type="button" class="btn mt-3" (click)="saveOrUpdate()">{{ submitButtonText }}</button>
       <button
         type="button"
         class="btn mt-3 ml-5"
-        (click)="getAllCollectorsinfo()"
+        (click)="getTableReportData()"
       >
         View
       </button>
     </div>
   </form>
+  <div *ngIf="collectorList.length != 0 && displayTabularData" class="mx-auto mt-1 mt-5 col-md-8 set-height">
+    <table id="Data">
+        <tr>
+            <th>Code</th>
+            <th>Description</th>
+        </tr>
+        <tr *ngFor="let item of collectorList">
+            <td>{{item.CollectorNo}}</td>
+            <td>{{item.CollectorName}}</td>
+        </tr>
+    </table>
+</div>
 </app-accounting-wrapper>

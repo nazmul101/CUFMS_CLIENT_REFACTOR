@@ -17,7 +17,7 @@
     <div class="form-row">
         <span class="text-danger">*</span><label for="inputDesc">Description:</label>
         <div class="pl-2 form-group col-md-6">
-            <input type="text" formControlName="ProfessionDescription" class="form-control desc-input" id="inputDesc" autofocus >
+            <input type="text" formControlName="ProfessionDescription" class="form-control desc-input" id="inputDesc" >
             <div *ngIf="ProfessionCodeForm.controls['ProfessionDescription'].invalid && ProfessionCodeForm.controls['ProfessionDescription'].touched" class="text-danger ml-4">Required*</div>
 
         </div>

@@ -25,6 +25,7 @@ export class NewCollectorsMaintenanceComponent implements OnInit {
   selectedCode: any;
   submitButtonText: string = 'Submit';
   CollectorsCodeForm: FormGroup;
+  displayTabularData: boolean = false;
   constructor(
     private accountingService: AccountingService,
     private spinner: NgxSpinnerService,
@@ -74,7 +75,9 @@ export class NewCollectorsMaintenanceComponent implements OnInit {
         }
       );
   };
-
+  public getTableReportData() {
+    this.displayTabularData = true;
+  }
   // Change Handler
   changeSelectValue = (e) => {
     this.getAllCollectorsinfobyColNO();
