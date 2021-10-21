@@ -199,6 +199,8 @@ export class CashDepositComponent implements OnInit , OnDestroy   {
     fValue.DepositedAccountList=this.detailsData.DepositTransactions;
     this.pService.SubmitDeposit(fValue).pipe(takeUntil(this.destroy$)).subscribe(data => {
       this.spinner.hide();
+      this.toaster.warning("Transaction Successfully posted");
+      location.reload();
     });
   }
 
