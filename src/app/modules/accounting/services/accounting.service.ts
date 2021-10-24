@@ -161,4 +161,21 @@ export class AccountingService {
   public collectorsInsertUpdate(body) {
     return this.httpClient.post(createUrl(`Accounting/Collector/Insert`), body);
   }
+
+  //Get ChequeBook Counter Data
+
+  public GetChequeBookDetails() {
+    return this.httpClient.get(
+      createUrl(`Accounting/ChequeBookCounter/GetAllInfo`)
+    );
+  }
+
+  //inter cheque book counter details
+
+  public InsertChequeBookDetails(body) {
+    return this.httpClient.post(
+      createUrl(`Accounting/ChequeBookCounter/InsertData`),
+      body
+    );
+  }
 }

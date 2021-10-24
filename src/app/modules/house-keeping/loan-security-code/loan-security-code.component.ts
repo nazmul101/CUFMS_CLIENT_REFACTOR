@@ -6,6 +6,7 @@ import { HouseKeepingService } from '../house-keeping.service';
 
 //Model
 import { LoanSecurityCode } from '../../Models/HoseKeepingModel';
+import { ToastrService } from 'ngx-toastr';
 
 @Component({
   selector: 'app-loan-security-code',
@@ -21,7 +22,7 @@ export class LoanSecurityCodeComponent implements OnInit {
   selectedCode: any = null;
   LoanSecurityCodeForm: FormGroup;
 
-  constructor(private houseKeepingService: HouseKeepingService, private spinner: NgxSpinnerService) { }
+  constructor(private houseKeepingService: HouseKeepingService, private spinner: NgxSpinnerService,private toastr: ToastrService) { }
 
   ngOnInit(): void {
     this.submitButtonState = true;
@@ -32,9 +33,9 @@ export class LoanSecurityCodeComponent implements OnInit {
   private initializeForm(){
     this.submitButtonText="Submit";
     this.LoanSecurityCodeForm = new FormGroup({
-      LSecurityCode: new FormControl("", [Validators.required]),
+      LSecurityCode: new FormControl(""),
       selectedOptionCode: new FormControl("0"),
-      LSecurityDescription: new FormControl("")
+      LSecurityDescription: new FormControl("", [Validators.required])
     });
   }
 
@@ -96,6 +97,9 @@ public getTableReportData(){
   //Insert and Update Loan Security code data
   
   saveOrUpdate = () => {
+    if (this.LoanSecurityCodeForm.value.LSecurityDescription == '') {
+      this.toastr.warning('You Must Fillup Description Field !', 'Warning');
+    } else{
     this.spinner.show();
     var formValue=this.LoanSecurityCodeForm.value;
     if(formValue.LSecurityCode=="")
@@ -108,5 +112,5 @@ public getTableReportData(){
       this.spinner.hide();
     })
   }
-
+}
 }

@@ -6,6 +6,7 @@ import { HouseKeepingService } from '../house-keeping.service';
 
 // Model
 import { LoanPurposeCode } from '../../Models/HoseKeepingModel';
+import { ToastrService } from 'ngx-toastr';
 
 @Component({
   selector: 'app-loan-purpose',
@@ -22,7 +23,7 @@ export class LoanPurposeComponent implements OnInit {
   LoanPurposeCodeForm: FormGroup;
 
  
-  constructor(private houseKeepingService: HouseKeepingService, private spinner: NgxSpinnerService) { }
+  constructor(private houseKeepingService: HouseKeepingService, private spinner: NgxSpinnerService,private toastr: ToastrService) { }
 
   ngOnInit(): void {
     this.submitButtonState = true;
@@ -33,9 +34,9 @@ export class LoanPurposeComponent implements OnInit {
   private initializeForm(){
     this.submitButtonText="Submit";
     this.LoanPurposeCodeForm = new FormGroup({
-      LPurposeCode: new FormControl("", [Validators.required]),
+      LPurposeCode: new FormControl(""),
       selectedOptionCode: new FormControl("0"),
-      LPurposeDescription: new FormControl("")
+      LPurposeDescription: new FormControl("", [Validators.required])
     });
   }
 
@@ -96,6 +97,9 @@ public getTableReportData(){
   }
 //Insert and Update Loan Purpose code maintenance
   saveOrUpdate = () => {
+    if (this.LoanPurposeCodeForm.value.LPurposeDescription == '') {
+      this.toastr.warning('You Must Fillup Description Field !', 'Warning');
+    } else{
     this.spinner.show();
     var formValue=this.LoanPurposeCodeForm.value;
     if(formValue.LPurposeCode=="")
@@ -108,5 +112,6 @@ public getTableReportData(){
       this.spinner.hide();
     })
   }
+}
 
 }

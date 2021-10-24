@@ -44,9 +44,9 @@ export class NewCollectorsMaintenanceComponent implements OnInit {
       Collectordesc: new FormControl('0'),
       CollectorName: new FormControl(''),
       NationalIdNo: new FormControl('0'),
-      AddressL1: new FormControl('0'),
-      AddressL2: new FormControl('0'),
-      AddressL3: new FormControl('0'),
+      AddressL1: new FormControl(''),
+      AddressL2: new FormControl(''),
+      AddressL3: new FormControl(''),
       Division: new FormControl('0'),
       District: new FormControl('0'),
       UpZila: new FormControl('0'),
@@ -54,7 +54,7 @@ export class NewCollectorsMaintenanceComponent implements OnInit {
       TelephoneNo: new FormControl('0'),
       MobileNo: new FormControl('0'),
       Fax: new FormControl('0'),
-      email: new FormControl('0'),
+      email: new FormControl(''),
     });
   }
 
