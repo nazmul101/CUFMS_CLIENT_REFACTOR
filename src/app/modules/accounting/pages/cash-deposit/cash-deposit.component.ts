@@ -14,7 +14,6 @@ import { CashDepositEventService } from '../../services/cash-deposit-event-servi
   styleUrls: ['./cash-deposit.component.css']
 })
 export class CashDepositComponent implements OnInit , OnDestroy   {
-  module:string = "1";
   cashDepositForm:FormGroup;
   private destroy$: Subject<void> = new Subject<void>();
   public inputHelpData:CashDepositInputHelp=new CashDepositInputHelp();
@@ -48,9 +47,12 @@ export class CashDepositComponent implements OnInit , OnDestroy   {
       OldAccountNo: new FormControl(''),
       ManualAccountNo: new FormControl(''),
       MemberNo: new FormControl('', [Validators.required]),
-      VoucherNo: new FormControl(''),
+      VoucherNo: new FormControl('', [Validators.required]),
       SpecialInstruction: new FormControl(''),
       GLCodeHelp:new FormControl(false),
+      TotalAmount:new FormControl(0),
+      AmountReceived:new FormControl(0),
+      RefundAmount:new FormControl(0),
       DepositedAccountList: this.fb.array([])
     });
    // this.addItem(new MemberGroupAccount());
@@ -97,6 +99,24 @@ export class CashDepositComponent implements OnInit , OnDestroy   {
     data.forEach(x => {
       this.addItem(x);
     });
+    this.CalculateAmount();
+  }
+
+  private CalculateAmount():void{
+    let totalAmount=0;
+    this.detailsData.DepositTransactions.forEach(x => {
+      totalAmount+=x.TrnAmount;
+    });
+    this.detailsData.TotalAmount=totalAmount;
+    this.detailsData.AmountReceived=totalAmount;
+    this.cashDepositForm.controls['TotalAmount'].setValue(totalAmount);
+    this.cashDepositForm.controls['AmountReceived'].setValue(totalAmount);
+  }
+
+  public onAmountReceived():void{
+    var fValue=this.cashDepositForm.value;
+    let refundAmount=fValue.AmountReceived- fValue.TotalAmount;
+    this.cashDepositForm.controls['RefundAmount'].setValue(refundAmount);
   }
 
   public deleteItem(i:number){
@@ -146,15 +166,42 @@ export class CashDepositComponent implements OnInit , OnDestroy   {
     });
   }
 
+  onAmountChange(i:number,x: FormGroup):void{
+    var item =x.value as ICashDepositTransactionModel;
+    this.detailsData.DepositTransactions[i].Selected=true;
+    this.detailsData.DepositTransactions[i].TrnAmount=item.TrnAmount;
+    this.detailsData.GLCashCode=this.inputHelpData.UserCashCode;
+    this.pService.onAmountChange(this.detailsData).pipe(takeUntil(this.destroy$)).subscribe(r => {
+      if(r.Success){
+        this.detailsData.DepositTransactions=r.Data;
+        this.ReloadRepositList(r.Data);
+      }
+      else
+      {
+        this.toaster.warning(r.Message);
+      }
+    });
+  }
+
   private getAccountDetails(accNo:number):void{
     this.pService.GetAccountDetails(accNo).pipe(takeUntil(this.destroy$)).subscribe(data => {
       this.accountDetailsData=data;
     });
   }
 
-
   onCreate():void{
+    if (this.cashDepositForm.invalid) {
+      this.toaster.warning('Please fill all the required field!');
+      return;
+    }
+    this.spinner.show();
     var fValue=this.cashDepositForm.value;
+    fValue.DepositedAccountList=this.detailsData.DepositTransactions;
+    this.pService.SubmitDeposit(fValue).pipe(takeUntil(this.destroy$)).subscribe(data => {
+      this.spinner.hide();
+      this.toaster.warning("Transaction Successfully posted");
+      location.reload();
+    });
   }
 
 }
