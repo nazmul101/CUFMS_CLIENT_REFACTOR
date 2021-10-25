@@ -56,3 +56,8 @@
     color: white;
     text-align: center;
   }
+
+  #Data .checkBtnSize{
+    width: 18px;
+    height: 18px;
+  }
