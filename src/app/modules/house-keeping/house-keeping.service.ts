@@ -184,6 +184,12 @@ export class HouseKeepingService {
     return this.httpClient.get(createUrl(`HouseKeeping/SystemControl/ParameterControl/GetAll`));
   }
 
+  public GetPerameterControlCustomerServiceInputHelpData(){
+    return this.httpClient.get(createUrl(`HouseKeeping/ParameterMaintenanceCustomerService/GetInputHelpData`));
+  }
+  public GetPerameterControlCustomerServiceAccTypeData(data:any){
+    return this.httpClient.get(createUrl(`HouseKeeping/ParameterMaintenanceCustomerService/GetAccTypeData?accTypeCode=`+data));
+  }
 
 
 }
