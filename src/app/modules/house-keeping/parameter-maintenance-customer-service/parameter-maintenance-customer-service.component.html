@@ -22,8 +22,7 @@
                 <!-- (change)="selectChangeHandler($event)" -->
                 <select formControlName="CalculationPeriod" class="form-control  mt-0 pt-0">
                     <option value="0" class="mt-0 pt-0">-Select-</option>
-                    <!-- *ngFor="let item of dataList"  [value]="item.AccTypeCode"  // {{item.AccTypeDescription}}" -->
-                    <option  class="mt-0 pt-0"> 
+                    <option *ngFor="let item of enumData.PaymentModeEnum"  [value]="item.Id" class="mt-0 pt-0"> {{item.Description}}
                     </option>
                 </select>
             </div>
@@ -34,8 +33,7 @@
                 <!-- (change)="selectChangeHandler($event)" -->
                 <select formControlName="CalculationMethod"  class="form-control  mt-0 pt-0">
                     <option value="0" class="mt-0 pt-0">-Select-</option>
-                    <!-- *ngFor="let item of dataList"  [value]="item.AccTypeCode"  // {{item.AccTypeDescription}}" -->
-                    <option class="mt-0 pt-0"> 
+                    <option *ngFor="let item of enumData.CalculationMethodEnum"  [value]="item.Id" class="mt-0 pt-0"> {{item.Description}}
                     </option>
                 </select>
             </div>
@@ -46,8 +44,7 @@
                 <!-- (change)="selectChangeHandler($event)" -->
                 <select formControlName="LoanCalculationMethod"  class="form-control  mt-0 pt-0">
                     <option value="0" class="mt-0 pt-0">-Select-</option>
-                    <!-- *ngFor="let item of dataList"  [value]="item.AccTypeCode"  // {{item.AccTypeDescription}}" -->
-                    <option class="mt-0 pt-0"> 
+                    <option *ngFor="let item of enumData.LoanCalculationMethodEnum"  [value]="item.Id" class="mt-0 pt-0"> {{item.Description}}
                     </option>
                 </select>
             </div>
@@ -70,8 +67,7 @@
                 <!-- (change)="selectChangeHandler($event)" -->
                 <select formControlName="ProductCondition" class="form-control  mt-0 pt-0">
                     <option value="0" class="mt-0 pt-0">-Select-</option>
-                    <!-- *ngFor="let item of dataList"  [value]="item.AccTypeCode"  // {{item.AccTypeDescription}}" -->
-                    <option class="mt-0 pt-0"> 
+                    <option *ngFor="let item of enumData.ProductConditionEnum"  [value]="item.Id" class="mt-0 pt-0"> {{item.Description}}
                     </option>
                 </select>
             </div>
@@ -82,8 +78,7 @@
                 <!-- (change)="selectChangeHandler($event)" -->
                 <select formControlName="ProductInterestType" class="form-control  mt-0 pt-0">
                     <option value="0" class="mt-0 pt-0">-Select-</option>
-                    <!-- *ngFor="let item of dataList"  [value]="item.AccTypeCode"  // {{item.AccTypeDescription}}" -->
-                    <option class="mt-0 pt-0"> 
+                    <option *ngFor="let item of enumData.ProductInterestType"  [value]="item.Id" class="mt-0 pt-0"> {{item.Description}} 
                     </option>
                 </select>
             </div>
@@ -100,8 +95,7 @@
                 <!-- (change)="selectChangeHandler($event)" -->
                 <select formControlName="RoundFlag" class="form-control  mt-0 pt-0">
                     <option value="0" class="mt-0 pt-0">-Select-</option>
-                    <!-- *ngFor="let item of dataList"  [value]="item.AccTypeCode"  // {{item.AccTypeDescription}}" -->
-                    <option class="mt-0 pt-0"> 
+                    <option *ngFor="let item of enumData.RoundFlagEnum"  [value]="item.Id" class="mt-0 pt-0"> {{item.Description}} 
                     </option>
                 </select>
             </div>
@@ -124,8 +118,7 @@
                 <!-- (change)="selectChangeHandler($event)" -->
                 <select formControlName="AccProcFlag" class="form-control  mt-0 pt-0">
                     <option value="0" class="mt-0 pt-0">-Select-</option>
-                    <!-- *ngFor="let item of dataList"  [value]="item.AccTypeCode"  // {{item.AccTypeDescription}}" -->
-                    <option class="mt-0 pt-0"> 
+                    <option *ngFor="let item of enumData.YesNoEnum"  [value]="item.Id" class="mt-0 pt-0"> {{item.Description}} 
                     </option>
                 </select>
             </div>
@@ -154,8 +147,7 @@
                 <!-- (change)="selectChangeHandler($event)" -->
                 <select formControlName="BenefitBy" class="form-control  mt-0 pt-0">
                     <option value="0" class="mt-0 pt-0">-Select-</option>
-                    <!-- *ngFor="let item of dataList"  [value]="item.AccTypeCode"  // {{item.AccTypeDescription}}" -->
-                    <option class="mt-0 pt-0"> 
+                    <option *ngFor="let item of enumData.BenefitByEnum"  [value]="item.Id" class="mt-0 pt-0"> {{item.Description}} 
                     </option>
                 </select>
             </div>
@@ -166,8 +158,7 @@
                 <!-- (change)="selectChangeHandler($event)" -->
                 <select formControlName="MandatoryDepFlag" class="form-control  mt-0 pt-0">
                     <option value="0" class="mt-0 pt-0">-Select-</option>
-                    <!-- *ngFor="let item of dataList"  [value]="item.AccTypeCode"  // {{item.AccTypeDescription}}" -->
-                    <option class="mt-0 pt-0"> 
+                    <option *ngFor="let item of enumData.YesNoEnum"  [value]="item.Id" class="mt-0 pt-0"> {{item.Description}}
                     </option>
                 </select>
             </div>
@@ -178,8 +169,7 @@
                 <!-- (change)="selectChangeHandler($event)" -->
                 <select formControlName="AutoDepositFlag" class="form-control  mt-0 pt-0">
                     <option value="0" class="mt-0 pt-0">-Select-</option>
-                    <!-- *ngFor="let item of dataList"  [value]="item.AccTypeCode"  // {{item.AccTypeDescription}}" -->
-                    <option class="mt-0 pt-0"> 
+                    <option *ngFor="let item of enumData.YesNoEnum"  [value]="item.Id" class="mt-0 pt-0"> {{item.Description}}
                     </option>
                 </select>
             </div>
@@ -208,8 +198,7 @@
                 <!-- (change)="selectChangeHandler($event)" -->
                 <select formControlName="BenefitWBy" class="form-control  mt-0 pt-0">
                     <option value="0" class="mt-0 pt-0">-Select-</option>
-                    <!-- *ngFor="let item of dataList"  [value]="item.AccTypeCode"  // {{item.AccTypeDescription}}" -->
-                    <option class="mt-0 pt-0"> 
+                    <option *ngFor="let item of enumData.BenefitWithdrawalByEnum"  [value]="item.Id" class="mt-0 pt-0"> {{item.Description}}
                     </option>
                 </select>
             </div>
@@ -247,8 +236,7 @@
                 <!-- (change)="selectChangeHandler($event)" -->
                 <select formControlName="SurityPictureFrom" class="form-control  mt-0 pt-0">
                     <option value="0" class="mt-0 pt-0">-Select-</option>
-                    <!-- *ngFor="let item of dataList"  [value]="item.AccTypeCode"  // {{item.AccTypeDescription}}" -->
-                    <option class="mt-0 pt-0"> 
+                    <option *ngFor="let item of enumData.LoanPictureFromEnum"  [value]="item.Id" class="mt-0 pt-0"> {{item.Description}}
                     </option>
                 </select>
             </div>
@@ -295,8 +283,7 @@
                 <!-- (change)="selectChangeHandler($event)" -->
                 <select formControlName="GraceFlag" class="form-control  mt-0 pt-0">
                     <option value="0" class="mt-0 pt-0">-Select-</option>
-                    <!-- *ngFor="let item of dataList"  [value]="item.AccTypeCode"  // {{item.AccTypeDescription}}" -->
-                    <option class="mt-0 pt-0"> 
+                    <option *ngFor="let item of enumData.YesNoEnum"  [value]="item.Id" class="mt-0 pt-0"> {{item.Description}}
                     </option>
                 </select>
             </div>

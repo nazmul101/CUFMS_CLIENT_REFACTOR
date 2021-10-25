@@ -197,6 +197,8 @@ export class HouseKeepingService {
   public GetPerameterControlCustomerServiceAccTypeData(data:any){
     return this.httpClient.get(createUrl(`HouseKeeping/ParameterMaintenanceCustomerService/GetAccTypeData?accTypeCode=`+data));
   }
-
+  public GetPerameterControlCustomerServiceEnumData(){
+    return this.httpClient.get(createUrl(`HouseKeeping/ParameterMaintenanceCustomerService/GetEnumData`));
+  }
 
 }
