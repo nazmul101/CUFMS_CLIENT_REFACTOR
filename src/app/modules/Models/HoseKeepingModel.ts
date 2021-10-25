@@ -132,6 +132,17 @@ export interface ParameterMaintenanceCustomerServiceDataTypeModel{
   AccTypeDescription: string;
 }
 
+export class ParameterMaintenanceCustomerServiceEnumModel{
+  CalculationMethodEnum:AccountTypeClassModel[] = [];
+  LoanCalculationMethodEnum:AccountTypeClassModel[] = [];
+  ProductConditionEnum:AccountTypeClassModel[] = [];
+  ProductInterestType:AccountTypeClassModel[] = [];
+  RoundFlagEnum:AccountTypeClassModel[] = [];
+  YesNoEnum:AccountTypeClassModel[] = [];
+  BenefitByEnum:AccountTypeClassModel[] = [];
+  BenefitWithdrawalByEnum:AccountTypeClassModel[] = [];
+  LoanPictureFromEnum:AccountTypeClassModel[] = [];
+}
 export class ParameterMaintenanceCustomerServiceGetDataTypeModel{
   AccClosingFees: number;
   AccClosingFeesVisible: boolean = false;

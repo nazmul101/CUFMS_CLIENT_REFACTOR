@@ -2,7 +2,7 @@ import { Component, OnInit } from '@angular/core';
 import { FormControl, FormGroup } from '@angular/forms';
 import { NgxSpinnerService } from 'ngx-spinner';
 import { first } from 'rxjs/operators';
-import { ParameterMaintenanceCustomerServiceDataTypeModel, ParameterMaintenanceCustomerServiceGetDataTypeModel } from '../../Models/HoseKeepingModel';
+import { AccountTypeClassModel, ParameterMaintenanceCustomerServiceDataTypeModel, ParameterMaintenanceCustomerServiceEnumModel, ParameterMaintenanceCustomerServiceGetDataTypeModel } from '../../Models/HoseKeepingModel';
 import { HouseKeepingService } from '../house-keeping.service';
 
 @Component({
@@ -15,10 +15,13 @@ export class ParameterMaintenanceCustomerServiceComponent implements OnInit {
   dataList:ParameterMaintenanceCustomerServiceDataTypeModel[] =[];
   accTypeData:ParameterMaintenanceCustomerServiceGetDataTypeModel = new ParameterMaintenanceCustomerServiceGetDataTypeModel();
   CustomerServiceForm: FormGroup;
+  enumData:ParameterMaintenanceCustomerServiceEnumModel = new ParameterMaintenanceCustomerServiceEnumModel();
+  
   constructor(private houseKeepingService: HouseKeepingService,private spinner: NgxSpinnerService,) { }
 
   ngOnInit(): void {
     this.getInputHelpData();
+    this.getEnumData();
     this.initializeForm();
   }
   initializeForm(){
@@ -79,6 +82,16 @@ export class ParameterMaintenanceCustomerServiceComponent implements OnInit {
     this.houseKeepingService.GetPerameterControlCustomerServiceInputHelpData().pipe(first()).subscribe((x: any) => {
       this.spinner.hide();
       this.dataList = x;
+    }, err => {
+      this.spinner.hide();
+    })
+  }
+  getEnumData(){
+    this.spinner.show();
+    this.houseKeepingService.GetPerameterControlCustomerServiceEnumData().pipe(first()).subscribe((x: any) => {
+      this.spinner.hide();
+      this.enumData = x;
+      console.log(this.enumData);
     }, err => {
       this.spinner.hide();
     })
