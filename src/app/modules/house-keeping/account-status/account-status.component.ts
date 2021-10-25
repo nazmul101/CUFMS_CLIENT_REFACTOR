@@ -7,6 +7,7 @@ import { HouseKeepingService } from '../house-keeping.service';
 
 //Model 
 import { AccountStatusCode } from '../../Models/HoseKeepingModel';
+import { ToastrService } from 'ngx-toastr';
 
 @Component({
   selector: 'app-account-status',
@@ -22,7 +23,7 @@ export class AccountStatusComponent implements OnInit {
   selectedCode: any = null;
   AccountStatusCodeForm: FormGroup;
 
-  constructor(private houseKeepingService: HouseKeepingService, private spinner: NgxSpinnerService) { }
+  constructor(private houseKeepingService: HouseKeepingService, private spinner: NgxSpinnerService, private toastr: ToastrService) { }
 
   ngOnInit(): void {
     this.submitButtonState = true;
@@ -33,9 +34,9 @@ export class AccountStatusComponent implements OnInit {
   private initializeForm(){
     this.submitButtonText="Submit";
     this.AccountStatusCodeForm = new FormGroup({
-      AccStatusCode: new FormControl("", [Validators.required]),
+      AccStatusCode: new FormControl(""),
       selectedOptionCode: new FormControl("0"),
-      AccStatusDescription: new FormControl("")
+      AccStatusDescription: new FormControl("", [Validators.required])
     });
   }
 
@@ -98,6 +99,9 @@ public getTableReportData(){
   //Insert and Update data 
   
   saveOrUpdate = () => {
+    if (this.AccountStatusCodeForm.value.AccStatusDescription == '') {
+      this.toastr.warning('You Must Fillup Description Field !', 'Warning');
+    } else{
     this.spinner.show();
     var formValue=this.AccountStatusCodeForm.value;
     if(formValue.AccStatusCode=="")
@@ -109,6 +113,7 @@ public getTableReportData(){
     }, err => {
       this.spinner.hide();
     })
+  }
   }
 
 }

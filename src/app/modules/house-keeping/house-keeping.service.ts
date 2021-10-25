@@ -100,8 +100,8 @@ export class HouseKeepingService {
     return this.httpClient.get(createUrl(`SystemControl/Module/GetModulesByUserId?userId=${data}`));
   }
 
-  public GetSelectedMenuesByModuleId(id) {
-    return this.httpClient.get(createUrl(`SystemControl/Menu/GetAssignedMenuListByModuleId?moduleId=${id}`));
+  public GetSelectedMenuesByModuleId(uid,mid) {
+    return this.httpClient.get(createUrl(`SystemControl/Menu/GetAssignedMenuListByModuleId?sUserId=${uid}&&moduleId=${mid}`));
   }
 
   public AssignMenuToUser(data, url,mid) {
@@ -174,6 +174,13 @@ export class HouseKeepingService {
     return this.httpClient.get(createUrl(`HouseKeeping/SystemControl/AccTypeControl/GetAll`));
   }
 
+  // Get All information of Account type ctrl
+  public getAllAssignedSelectedAndReadonlyinfo(id) {
+    return this.httpClient.get(createUrl(`HouseKeeping/SystemControl/AccTypeControl/GetAssignedSelectedAndReadonlyList?accountId=${id}`));
+  }
+  public UpdateSelectedAndReadOnlyList(data) {
+    return this.httpClient.post(createUrl(`HouseKeeping/SystemControl/AccTypeControl/UpdateInfo`), data);
+  }
 
   // Dropdown value for perameter control
   public getparameterdropdownvalue() {

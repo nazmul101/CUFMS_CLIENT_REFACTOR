@@ -7,7 +7,7 @@
                 <input type="text" class="form-control" id="AccClass" formControlName="AccountTypeClass"
                     name="AccClass" (focusout)="changeSelectValue($event)">
             </div>
-            <div class="form-group col-md-4">
+            <div class="form-group col-md-5">
                 <select formControlName="selectedOptionCode" class="form-control" (change)="selectChangeHandler($event)">
                     <option value="0">-Select-</option>
                     <option *ngFor="let item of dataList" [value]="item.AccountTypeClass"
@@ -18,7 +18,7 @@
         </div>
     </form>
 
-    <div class="mx-auto mt-1 mt-5 col-md-5 set-height">
+    <div class="mx-auto mt-1 mt-5 col-md-8 set-height">
         <table id="Data">
             <tr>
                 <th>Code</th>
@@ -29,12 +29,12 @@
             <tr *ngFor="let item of infoList">
                 <td class="text-center">{{item.RecordCode}}</td>
                 <td>{{item.Description}}</td>
-                <td><input type="checkbox"></td>
-                <td><input type="checkbox"></td>
+                <td><Input type="checkbox"  class="checkBtnSize" [checked]="item.RecordFlag" (change)="RecordFlagCheckHandler(item)" /></td>
+                <td><Input type="checkbox"  class="checkBtnSize" [checked]="item.FuncFlag" (change)="FuncFlagCheckHandler(item)"/></td>
             </tr>
         </table>
     </div>
     <div class="mx-auto mt-3 col-md-6 buttons">
-        <button type="button" class="ml-5 btn">Submit</button>
+        <button type="button" class="ml-5 btn" (click)="updateHandler()">{{submitButtonText}}</button>
     </div>
-</app-house-keeping-wrapper>
+</app-house-keeping-wrapper> 

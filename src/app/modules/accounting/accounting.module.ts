@@ -39,12 +39,14 @@ import { ThanaCodeMaintenanceComponent } from './pages/thana-code-maintenance/th
 import { PaymentTransactionWithdrawalComponent } from './pages/payment-transaction-withdrawal/payment-transaction-withdrawal.component';
 import { LoanReturnScheduleComponent } from './pages/new-loan-application/loan-return-schedule/loan-return-schedule.component';
 import { CashDepositComponent } from './pages/cash-deposit/cash-deposit.component';
+import { AccountStatusChangeComponent } from './pages/account-status-change/account-status-change.component';
 import { NewGroupMaintenaceComponent } from './pages/new-group-maintenace/new-group-maintenace.component';
 
 import { RiskyNonriskyLoanReportComponent } from './pages/reports/risky-nonrisky-loan-report/risky-nonrisky-loan-report.component';
 import { EstimatedMaturityIntReportComponent } from './pages/reports/estimated-maturity-int-report/estimated-maturity-int-report.component';
 import { NewCollectorsMaintenanceComponent } from './pages/new-collectors-maintenance/new-collectors-maintenance.component';
 import { CounterChequeBookComponent } from './pages/counter-cheque-book/counter-cheque-book.component';
+import { ChequeBookIssueComponent } from './pages/cheque-book-issue/cheque-book-issue.component';
 
 @NgModule({
   declarations: [
@@ -85,9 +87,11 @@ import { CounterChequeBookComponent } from './pages/counter-cheque-book/counter-
     EstimatedMaturityIntReportComponent,
     LoanReturnScheduleComponent,
     CashDepositComponent,
+    AccountStatusChangeComponent,
     NewGroupMaintenaceComponent,
     NewCollectorsMaintenanceComponent,
     CounterChequeBookComponent,
+    ChequeBookIssueComponent,
   ],
   imports: [
     CommonModule,

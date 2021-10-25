@@ -1,6 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { FormControl, FormGroup, Validators } from '@angular/forms';
 import { NgxSpinnerService } from 'ngx-spinner';
+import { ToastrService } from 'ngx-toastr';
 import { first } from 'rxjs/operators';
 import { DepartmentCode } from '../../Models/HoseKeepingModel';
 import { HouseKeepingService } from '../house-keeping.service';
@@ -19,7 +20,7 @@ export class DepartmentCodeComponent implements OnInit {
   selectedCode: any = null;
   DepartmentCodeForm: FormGroup;
 
-  constructor(private houseKeepingService: HouseKeepingService, private spinner: NgxSpinnerService) { }
+  constructor(private houseKeepingService: HouseKeepingService, private spinner: NgxSpinnerService,private toastr: ToastrService) { }
 
   ngOnInit(): void {
     this.submitButtonState = true;
@@ -30,9 +31,9 @@ export class DepartmentCodeComponent implements OnInit {
   private initializeForm(){
     this.submitButtonText="Submit";
     this.DepartmentCodeForm = new FormGroup({
-      DepartmentCode: new FormControl("", [Validators.required]),
+      DepartmentCode: new FormControl(""),
       selectedOptionCode: new FormControl("0"),
-      DepartmentName: new FormControl("")
+      DepartmentName: new FormControl("", [Validators.required])
     });
   }
 
@@ -93,6 +94,10 @@ public getTableReportData(){
   }
 
   saveOrUpdate = () => {
+    if (this.DepartmentCodeForm.value.DepartmentName == '') {
+      this.toastr.warning('You Must Fillup Description Field !', 'Warning');
+    } else{
+
     this.spinner.show();
     var formValue=this.DepartmentCodeForm.value;
     if(formValue.DepartmentCode=="")
@@ -105,5 +110,6 @@ public getTableReportData(){
       this.spinner.hide();
     })
   }
-
+      
+}
 }

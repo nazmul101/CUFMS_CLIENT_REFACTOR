@@ -1,5 +1,5 @@
 <app-house-keeping-wrapper>
-<form [formGroup]='AccountStatusCodeForm' class="mx-auto mt-1 mt-5 border col-md-7 main-container">
+<form [formGroup]='AccountStatusCodeForm' novalidate class="mx-auto mt-1 mt-5 border col-md-7 main-container">
   <p class="mt-1 bg-dark title"> Account Status Maintenance</p>
   <div class="form-row">
       <label>Account Status Code:</label>
@@ -19,7 +19,9 @@
       <label for="inputDesc">Description:</label>
       <div class="pl-2 form-group col-md-6">
           <input type="text" formControlName="AccStatusDescription" class="form-control desc-input" id="inputDesc">
-      </div>
+          <div *ngIf="AccountStatusCodeForm.controls['AccStatusDescription'].invalid && AccountStatusCodeForm.controls['AccStatusDescription'].touched" class="text-danger ml-4">Required*</div>
+
+        </div>
   </div>
   <div class="buttons">
       <button type="button" (click)="saveOrUpdate()" class="btn">{{submitButtonText}}</button>

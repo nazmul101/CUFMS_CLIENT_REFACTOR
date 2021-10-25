@@ -6,6 +6,7 @@ import { HouseKeepingService } from '../house-keeping.service';
 
 //Model
 import { TransactionType } from '../../Models/HoseKeepingModel';
+import { ToastrService } from 'ngx-toastr';
 
 @Component({
   selector: 'app-transaction-type',
@@ -22,7 +23,7 @@ export class TransactionTypeComponent implements OnInit {
   submitOk: boolean = true;
   updateOk: boolean = false;
 
-  constructor(private houseKeepingService: HouseKeepingService, private spinner: NgxSpinnerService) { }
+  constructor(private houseKeepingService: HouseKeepingService, private spinner: NgxSpinnerService,private toastr: ToastrService) { }
 
   ngOnInit(): void {
     this.submitButtonState = true;
@@ -32,9 +33,9 @@ export class TransactionTypeComponent implements OnInit {
 
   private initializeForm(){
     this.TransactionTypeForm = new FormGroup({
-      TrnTypeCode: new FormControl("", [Validators.required]),
+      TrnTypeCode: new FormControl(""),
       selectedOptionCode: new FormControl("0"),
-      TrnTypeDescription: new FormControl("")
+      TrnTypeDescription: new FormControl("", [Validators.required])
     });
   }
 
@@ -103,6 +104,9 @@ public getTableReportData(){
 
   //Insert Update Transaction type data 
   insertData = () => {
+    if (this.TransactionTypeForm.value.TrnTypeDescription == '') {
+      this.toastr.warning('You Must Fillup Description Field !', 'Warning');
+    }else{
     this.spinner.show();
     var formValue=this.TransactionTypeForm.value;
     if(formValue.TrnTypeCode=="")
@@ -115,8 +119,12 @@ public getTableReportData(){
       this.spinner.hide();
     })
   }
+  }
 
   updateData = () => {
+    if (this.TransactionTypeForm.value.TrnTypeDescription == '') {
+      this.toastr.warning('You Must Fillup Description Field !', 'Warning');
+    } else{
     this.spinner.show();
     var formValue=this.TransactionTypeForm.value;
     if(formValue.TrnTypeCode=="")
@@ -129,6 +137,7 @@ public getTableReportData(){
       this.spinner.hide();
     })
   }
+}
 
 }
 
