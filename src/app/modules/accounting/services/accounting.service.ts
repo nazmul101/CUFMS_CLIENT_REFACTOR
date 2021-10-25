@@ -124,6 +124,20 @@ export class AccountingService {
     return this.httpClient.post(createUrl(`Accounting/Thana/Insert`), body);
   }
 
+  // Special Function
+
+  public getAccountTypeListInfo() {
+    return this.httpClient.get(createUrl(`Accounting/AccountStatusChange/AccountType`));
+  }
+
+  public getAccountStatusListInfo() {
+    return this.httpClient.get(createUrl(`Accounting/AccountStatusChange/AccountStatus`));
+  }
+
+  public GetMemberInformation(id) {
+    return this.httpClient.get(createUrl(`Accounting/AccountStatusChange/MemberName?MemNo=${id}`));
+  }
+
   // Get Collectors
 
   public getCollectors() {

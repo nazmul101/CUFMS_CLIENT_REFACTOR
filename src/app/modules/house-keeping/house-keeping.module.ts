@@ -41,6 +41,7 @@ import { RecordsControlMaintenanceComponent } from './records-control-maintenanc
 import { AccountOpenControlMaintenanceComponent } from './account-open-control-maintenance/account-open-control-maintenance.component';
 import { TransactionCodeMaintenanceComponent } from './transaction-code-maintenance/transaction-code-maintenance.component';
 import { ParameterControlMaintenanceComponent } from './parameter-control-maintenance/parameter-control-maintenance.component';
+import { ParameterMaintenanceCustomerServiceComponent } from './parameter-maintenance-customer-service/parameter-maintenance-customer-service.component';
 
 @NgModule({
   declarations: [
@@ -79,6 +80,7 @@ import { ParameterControlMaintenanceComponent } from './parameter-control-mainte
     AccountOpenControlMaintenanceComponent,
     ParameterControlMaintenanceComponent,
     TransactionCodeMaintenanceComponent,
+    ParameterMaintenanceCustomerServiceComponent,
   ],
   imports: [
     CommonModule,

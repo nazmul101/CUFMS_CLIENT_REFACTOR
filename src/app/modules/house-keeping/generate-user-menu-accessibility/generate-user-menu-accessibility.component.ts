@@ -62,7 +62,7 @@ export class GenerateUserMenuAccessibilityComponent implements OnInit {
   GetSelectedMenuesByModuleId = (id) => {
     this.spinner.show();
     this.houseKeepingService
-      .GetSelectedMenuesByModuleId(id)
+      .GetSelectedMenuesByModuleId(this.selectedCode,id)
       .pipe(first())
       .subscribe(
         (x: any) => {
