@@ -6,6 +6,7 @@ import { HouseKeepingService } from '../house-keeping.service';
 
 //Model 
 import { MemberRejectedCode } from '../../Models/HoseKeepingModel';
+import { ToastrService } from 'ngx-toastr';
 
 @Component({
   selector: 'app-member-reject-note',
@@ -21,7 +22,7 @@ export class MemberRejectNoteComponent implements OnInit {
   selectedCode: any = null;
   MemberRejectedCodeForm: FormGroup;
 
-  constructor(private houseKeepingService: HouseKeepingService, private spinner: NgxSpinnerService) { }
+  constructor(private houseKeepingService: HouseKeepingService, private spinner: NgxSpinnerService,private toastr: ToastrService) { }
 
   ngOnInit(): void {
     this.submitButtonState = true;
@@ -32,9 +33,9 @@ export class MemberRejectNoteComponent implements OnInit {
   private initializeForm(){
     this.submitButtonText="Submit";
     this.MemberRejectedCodeForm = new FormGroup({
-      MRejectCode: new FormControl("", [Validators.required]),
+      MRejectCode: new FormControl(""),
       selectedOptionCode: new FormControl("0"),
-      MRejectDescription: new FormControl("")
+      MRejectDescription: new FormControl("", [Validators.required])
     });
   }
 
@@ -96,6 +97,10 @@ public getTableReportData(){
 
   // Insert and Update Member reject note data 
   saveOrUpdate = () => {
+    if (this.MemberRejectedCodeForm.value.MRejectDescription == '') {
+      this.toastr.warning('You Must Fillup Description Field !', 'Warning');
+    } else{
+
     this.spinner.show();
     var formValue=this.MemberRejectedCodeForm.value;
     if(formValue.MRejectCode=="")
@@ -108,5 +113,6 @@ public getTableReportData(){
       this.spinner.hide();
     })
   }
-
+      
+}
 }

@@ -1,3 +1,6 @@
+.ng-invalid.ng-dirty:not(form), .ng-invalid:not(form).form-submitted {
+  border: solid 2px red;
+}
 .main-container {
   padding: 25px;
 }
@@ -15,7 +18,7 @@ input {
 
 
 .desc-input {
-  margin-left: 30px !important;
+  margin-left: 25px !important;
 }
 
 .buttons {

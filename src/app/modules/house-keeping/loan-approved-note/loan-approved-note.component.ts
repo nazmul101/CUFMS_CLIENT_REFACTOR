@@ -6,6 +6,7 @@ import { HouseKeepingService } from '../house-keeping.service';
 
 //Model 
 import { LoanApproveCode } from '../../Models/HoseKeepingModel';
+import { ToastrService } from 'ngx-toastr';
 
 @Component({
   selector: 'app-loan-approved-note',
@@ -21,7 +22,7 @@ export class LoanApprovedNoteComponent implements OnInit {
   selectedCode: any = null;
   ApproveCodeForm: FormGroup;
 
-  constructor(private houseKeepingService: HouseKeepingService, private spinner: NgxSpinnerService) { }
+  constructor(private houseKeepingService: HouseKeepingService, private spinner: NgxSpinnerService,private toastr: ToastrService) { }
 
   ngOnInit(): void {
     this.submitButtonState = true;
@@ -32,9 +33,9 @@ export class LoanApprovedNoteComponent implements OnInit {
   private initializeForm(){
     this.submitButtonText="Submit";
     this.ApproveCodeForm = new FormGroup({
-      LApproveCode: new FormControl("", [Validators.required]),
+      LApproveCode: new FormControl(""),
       selectedOptionCode: new FormControl("0"),
-      LApproveDescription: new FormControl("")
+      LApproveDescription: new FormControl("",[Validators.required])
     });
   }
 
@@ -95,6 +96,11 @@ public getTableReportData(){
   }
 
   saveOrUpdate = () => {
+    if (this.ApproveCodeForm.value.LApproveDescription == '') {
+      this.toastr.warning('You Must Fillup Description Field !', 'Warning');
+    } else{
+
+   
     this.spinner.show();
     var formValue=this.ApproveCodeForm.value;
     if(formValue.LApproveCode=="")
@@ -107,5 +113,5 @@ public getTableReportData(){
       this.spinner.hide();
     })
   }
-
+}
 }

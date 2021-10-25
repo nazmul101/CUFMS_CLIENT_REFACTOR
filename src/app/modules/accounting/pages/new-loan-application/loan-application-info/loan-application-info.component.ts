@@ -102,7 +102,6 @@ export class LoanApplicationInfoComponent implements OnInit , OnDestroy {
       if(data.ShareGuarantorData!=null){
         this.applicationService.changeLoanMemberNo(data.ShareGuarantorData);
         this.applicationService.changeTotalShare(Number(data.ShareGuarantorData[0].ShareAmount));
-        data.TotalDeposit = (Number(data.TotalDeposit) - Number(data.ShareGuarantorData[0].ShareAmount));
         if(this.shareAmountNow!=0){
           this.callParentFunction.emit(this.shareAmountNow * -1);
         }

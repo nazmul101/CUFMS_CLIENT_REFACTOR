@@ -1,0 +1,152 @@
+import { Component, OnInit } from '@angular/core';
+import { FormControl, FormGroup } from '@angular/forms';
+import { NgxSpinnerService } from 'ngx-spinner';
+import { first } from 'rxjs/operators';
+import { ParameterMaintenanceCustomerServiceDataTypeModel, ParameterMaintenanceCustomerServiceGetDataTypeModel } from '../../Models/HoseKeepingModel';
+import { HouseKeepingService } from '../house-keeping.service';
+
+@Component({
+  selector: 'app-parameter-maintenance-customer-service',
+  templateUrl: './parameter-maintenance-customer-service.component.html',
+  styleUrls: ['./parameter-maintenance-customer-service.component.css']
+})
+export class ParameterMaintenanceCustomerServiceComponent implements OnInit {
+
+  dataList:ParameterMaintenanceCustomerServiceDataTypeModel[] =[];
+  accTypeData:ParameterMaintenanceCustomerServiceGetDataTypeModel = new ParameterMaintenanceCustomerServiceGetDataTypeModel();
+  CustomerServiceForm: FormGroup;
+  constructor(private houseKeepingService: HouseKeepingService,private spinner: NgxSpinnerService,) { }
+
+  ngOnInit(): void {
+    this.getInputHelpData();
+    this.initializeForm();
+  }
+  initializeForm(){
+    this.CustomerServiceForm = new FormGroup({
+      AccClosingFees: new FormControl(""),
+      AccProcFees: new FormControl(""),
+      AccProcFlag: new FormControl(""),
+      AccType: new FormControl(""),
+      AccTypeClass: new FormControl(""),
+      AccTypeCode: new FormControl(""),
+      AnniversaryFlag: new FormControl(""),
+      AutoDepositFees: new FormControl(""),
+      AutoDepositFlag: new FormControl(""),
+      BenefitBy: new FormControl(""),
+      BenefitWBy: new FormControl(""),
+      CalculationMethod: new FormControl(""),
+      CalculationPeriod: new FormControl(""),
+      FundRate: new FormControl(""),
+      GraceFlag: new FormControl(""),
+      GraceMonth: new FormControl(""),
+      IntWithdrDays: new FormControl(""),
+      InterestRate: new FormControl(""),
+      LoanCalculationMethod: new FormControl(""),
+      LoanGuarantyAmtPerc: new FormControl(""),
+      LoanPenaltyAmtPerc: new FormControl(""),
+      MandatoryDepFlag: new FormControl(""),
+      MaxAgeLoanGuarantee: new FormControl(""),
+      MaxAgeLoanOpen: new FormControl(""),
+      MaxPenalAmount: new FormControl(""),
+      MinAgeLoanGuarantee: new FormControl(""),
+      MinAgeLoanOpen: new FormControl(""),
+      MinBalanceAmt: new FormControl(""),
+      MinDepositAmt: new FormControl(""),
+      NoDouble: new FormControl(""),
+      PenalAmount: new FormControl(""),
+      Period: new FormControl(""),
+      PeriodSlab: new FormControl(""),
+      PrmLoanGuarantyAmtPerc: new FormControl(""),
+      PrmLoanPenaltyAmtPerc: new FormControl(""),
+      PrmMutualAidFixedAmt: new FormControl(""),
+      PrmMutualAidMaxBalance: new FormControl(""),
+      PrmMutualAidMinBalance: new FormControl(""),
+      ProductCondition: new FormControl(""),
+      ProductInterestType: new FormControl(""),
+      ProvBegDate: new FormControl(""),
+      ProvBegNullDate: new FormControl(""),
+      ProvisionFlag: new FormControl(""),
+      RecordFlag: new FormControl(""),
+      RenewalFlag: new FormControl(""),
+      RoundFlag: new FormControl(""),
+      ShareGuaranteeMonth: new FormControl(""),
+      ShareGuaranteeNo: new FormControl(""),
+      SurityPictureFrom: new FormControl(""),
+    });
+  }
+  getInputHelpData(){
+    this.spinner.show();
+    this.houseKeepingService.GetPerameterControlCustomerServiceInputHelpData().pipe(first()).subscribe((x: any) => {
+      this.spinner.hide();
+      this.dataList = x;
+    }, err => {
+      this.spinner.hide();
+    })
+  }
+  selectChangeHandler(event:any){
+    console.log('here is coming');
+    console.log(event.target.value);
+    this.spinner.show();
+    this.houseKeepingService.GetPerameterControlCustomerServiceAccTypeData(event.target.value).pipe(first()).subscribe((x: any) => {
+      this.spinner.hide();
+      this.accTypeData = x;
+      console.log(this.accTypeData);
+      this.setSelectValues(event.target.value);
+    }, err => {
+      this.spinner.hide();
+    })
+  }
+
+  setSelectValues(accType:number){
+    this.CustomerServiceForm.controls['AccClosingFees'].setValue(this.accTypeData.AccClosingFees);
+    this.CustomerServiceForm.controls['AccProcFees'].setValue(this.accTypeData.AccProcFees);
+    this.CustomerServiceForm.controls['AccProcFlag'].setValue(this.accTypeData.AccProcFlag);
+    this.CustomerServiceForm.controls['AccType'].setValue(this.accTypeData.AccType);
+    this.CustomerServiceForm.controls['AccTypeClass'].setValue(this.accTypeData.AccTypeClass);
+    this.CustomerServiceForm.controls['AccTypeCode'].setValue(this.accTypeData.AccTypeCode);
+    this.CustomerServiceForm.controls['AnniversaryFlag'].setValue(this.accTypeData.AnniversaryFlag);
+    this.CustomerServiceForm.controls['AutoDepositFees'].setValue(this.accTypeData.AutoDepositFees);
+    this.CustomerServiceForm.controls['AutoDepositFlag'].setValue(this.accTypeData.AutoDepositFlag);
+    this.CustomerServiceForm.controls['BenefitBy'].setValue(this.accTypeData.BenefitBy);
+    this.CustomerServiceForm.controls['BenefitWBy'].setValue(this.accTypeData.BenefitWBy);
+    this.CustomerServiceForm.controls['CalculationMethod'].setValue(this.accTypeData.CalculationMethod);
+    this.CustomerServiceForm.controls['CalculationPeriod'].setValue(this.accTypeData.CalculationPeriod);
+    this.CustomerServiceForm.controls['FundRate'].setValue(this.accTypeData.FundRate);
+    this.CustomerServiceForm.controls['GraceFlag'].setValue(this.accTypeData.GraceFlag);
+    this.CustomerServiceForm.controls['GraceMonth'].setValue(this.accTypeData.GraceMonth);
+    this.CustomerServiceForm.controls['IntWithdrDays'].setValue(this.accTypeData.IntWithdrDays);
+    this.CustomerServiceForm.controls['InterestRate'].setValue(this.accTypeData.InterestRate);
+    this.CustomerServiceForm.controls['LoanCalculationMethod'].setValue(this.accTypeData.LoanCalculationMethod);
+    this.CustomerServiceForm.controls['LoanGuarantyAmtPerc'].setValue(this.accTypeData.LoanGuarantyAmtPerc);
+    this.CustomerServiceForm.controls['LoanPenaltyAmtPerc'].setValue(this.accTypeData.LoanPenaltyAmtPerc);
+    this.CustomerServiceForm.controls['MandatoryDepFlag'].setValue(this.accTypeData.MandatoryDepFlag);
+    this.CustomerServiceForm.controls['MaxAgeLoanGuarantee'].setValue(this.accTypeData.MaxAgeLoanGuarantee);
+    this.CustomerServiceForm.controls['MaxAgeLoanOpen'].setValue(this.accTypeData.MaxAgeLoanOpen);
+    this.CustomerServiceForm.controls['MaxPenalAmount'].setValue(this.accTypeData.MaxPenalAmount);
+    this.CustomerServiceForm.controls['MinAgeLoanGuarantee'].setValue(this.accTypeData.MinAgeLoanGuarantee);
+    this.CustomerServiceForm.controls['MinAgeLoanOpen'].setValue(this.accTypeData.MinAgeLoanOpen);
+    this.CustomerServiceForm.controls['MinBalanceAmt'].setValue(this.accTypeData.MinBalanceAmt);
+    this.CustomerServiceForm.controls['MinDepositAmt'].setValue(this.accTypeData.MinDepositAmt);
+    this.CustomerServiceForm.controls['NoDouble'].setValue(this.accTypeData.NoDouble);
+    this.CustomerServiceForm.controls['PenalAmount'].setValue(this.accTypeData.PenalAmount);
+    this.CustomerServiceForm.controls['Period'].setValue(this.accTypeData.Period);
+    this.CustomerServiceForm.controls['PeriodSlab'].setValue(this.accTypeData.PeriodSlab);
+    this.CustomerServiceForm.controls['PrmLoanGuarantyAmtPerc'].setValue(this.accTypeData.PrmLoanGuarantyAmtPerc);
+    this.CustomerServiceForm.controls['PrmLoanPenaltyAmtPerc'].setValue(this.accTypeData.PrmLoanPenaltyAmtPerc);
+    this.CustomerServiceForm.controls['PrmMutualAidFixedAmt'].setValue(this.accTypeData.PrmMutualAidFixedAmt);
+    this.CustomerServiceForm.controls['PrmMutualAidMaxBalance'].setValue(this.accTypeData.PrmMutualAidMaxBalance);
+    this.CustomerServiceForm.controls['PrmMutualAidMinBalance'].setValue(this.accTypeData.PrmMutualAidMinBalance);
+    this.CustomerServiceForm.controls['ProductCondition'].setValue(this.accTypeData.ProductCondition);
+    this.CustomerServiceForm.controls['ProductInterestType'].setValue(this.accTypeData.ProductInterestType);
+    this.CustomerServiceForm.controls['ProvBegDate'].setValue(this.accTypeData.ProvBegDate);
+    this.CustomerServiceForm.controls['ProvBegNullDate'].setValue(this.accTypeData.ProvBegNullDate);
+    this.CustomerServiceForm.controls['ProvisionFlag'].setValue(this.accTypeData.ProvisionFlag);
+    this.CustomerServiceForm.controls['RecordFlag'].setValue(this.accTypeData.RecordFlag);
+    this.CustomerServiceForm.controls['RenewalFlag'].setValue(this.accTypeData.RenewalFlag);
+    this.CustomerServiceForm.controls['RoundFlag'].setValue(this.accTypeData.RoundFlag);
+    this.CustomerServiceForm.controls['ShareGuaranteeMonth'].setValue(this.accTypeData.ShareGuaranteeMonth);
+    this.CustomerServiceForm.controls['ShareGuaranteeNo'].setValue(this.accTypeData.ShareGuaranteeNo);
+    this.CustomerServiceForm.controls['SurityPictureFrom'].setValue(this.accTypeData.SurityPictureFrom);
+  }
+
+}

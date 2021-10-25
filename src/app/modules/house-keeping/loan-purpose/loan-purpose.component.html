@@ -1,5 +1,5 @@
 <app-house-keeping-wrapper>
-    <form [formGroup]='LoanPurposeCodeForm' class="mx-auto mt-1 mt-5 border col-md-7 main-container">
+    <form [formGroup]='LoanPurposeCodeForm' novalidate class="mx-auto mt-1 mt-5 border col-md-7 main-container">
         <p class="mt-1 bg-dark title">
             Loan Purpose Code Maintenance</p>
         <div class="form-row">
@@ -20,6 +20,8 @@
             <label for="inputDesc">Description:</label>
             <div class="pl-2 form-group col-md-6">
                 <input type="text" formControlName="LPurposeDescription" class="form-control desc-input" id="inputDesc">
+                <div *ngIf="LoanPurposeCodeForm.controls['LPurposeDescription'].invalid && LoanPurposeCodeForm.controls['LPurposeDescription'].touched" class="text-danger ml-4">Required*</div>
+
             </div>
         </div>
         <div class="buttons">

@@ -1,5 +1,5 @@
 <app-house-keeping-wrapper>
-<form [formGroup]='ProfessionCodeForm' class="mx-auto mt-1 mt-5 border col-md-7 main-container">
+<form [formGroup]='ProfessionCodeForm' novalidate class="mx-auto mt-1 mt-5 border col-md-7 main-container">
     <p class="mt-1 bg-dark title">Profession Code Maintenance</p>
     <div class="form-row">
         <label for="inputProCode">Profession Code:</label>
@@ -15,9 +15,11 @@
         </div>
     </div>
     <div class="form-row">
-        <label for="inputDesc">Description:</label>
+        <span class="text-danger">*</span><label for="inputDesc">Description:</label>
         <div class="pl-2 form-group col-md-6">
-            <input type="text" formControlName="ProfessionDescription" class="form-control desc-input" id="inputDesc">
+            <input type="text" formControlName="ProfessionDescription" class="form-control desc-input" id="inputDesc" >
+            <div *ngIf="ProfessionCodeForm.controls['ProfessionDescription'].invalid && ProfessionCodeForm.controls['ProfessionDescription'].touched" class="text-danger ml-4">Required*</div>
+
         </div>
     </div>
     <div class="buttons">

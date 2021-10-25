@@ -39,6 +39,7 @@ import { FieldsSetupMaintenanceComponent } from './fields-setup-maintenance/fiel
 import { AccountOpenControlMaintenanceComponent } from './account-open-control-maintenance/account-open-control-maintenance.component';
 import { ParameterControlMaintenanceComponent } from './parameter-control-maintenance/parameter-control-maintenance.component';
 import { TransactionCodeMaintenanceComponent } from './transaction-code-maintenance/transaction-code-maintenance.component';
+import { ParameterMaintenanceCustomerServiceComponent } from './parameter-maintenance-customer-service/parameter-maintenance-customer-service.component'
 
 const routes: Routes = [
   { path: '', component: HouseKeepingComponent },
@@ -139,6 +140,10 @@ const routes: Routes = [
     path: 'transaction-code-maintenance',
     component: TransactionCodeMaintenanceComponent,
   },
+  {
+    path:'parameter-maintenance---customer-service',
+    component: ParameterMaintenanceCustomerServiceComponent,
+  }
 ];
 
 @NgModule({
