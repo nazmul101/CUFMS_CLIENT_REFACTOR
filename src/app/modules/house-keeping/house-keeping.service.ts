@@ -200,5 +200,7 @@ export class HouseKeepingService {
   public GetPerameterControlCustomerServiceEnumData(){
     return this.httpClient.get(createUrl(`HouseKeeping/ParameterMaintenanceCustomerService/GetEnumData`));
   }
-
+  public PerameterControlCustomerServiceUpdate(data:any){
+    return this.httpClient.post(createUrl(`HouseKeeping/ParameterMaintenanceCustomerService/UpdateData`), data);
+  }
 }

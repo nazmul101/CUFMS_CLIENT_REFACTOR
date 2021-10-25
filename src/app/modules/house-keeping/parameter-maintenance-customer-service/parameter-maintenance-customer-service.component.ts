@@ -1,6 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { FormControl, FormGroup } from '@angular/forms';
 import { NgxSpinnerService } from 'ngx-spinner';
+import { ToastrService } from 'ngx-toastr';
 import { first } from 'rxjs/operators';
 import { AccountTypeClassModel, ParameterMaintenanceCustomerServiceDataTypeModel, ParameterMaintenanceCustomerServiceEnumModel, ParameterMaintenanceCustomerServiceGetDataTypeModel } from '../../Models/HoseKeepingModel';
 import { HouseKeepingService } from '../house-keeping.service';
@@ -17,7 +18,7 @@ export class ParameterMaintenanceCustomerServiceComponent implements OnInit {
   CustomerServiceForm: FormGroup;
   enumData:ParameterMaintenanceCustomerServiceEnumModel = new ParameterMaintenanceCustomerServiceEnumModel();
   
-  constructor(private houseKeepingService: HouseKeepingService,private spinner: NgxSpinnerService,) { }
+  constructor(private houseKeepingService: HouseKeepingService,private spinner: NgxSpinnerService, private toastr: ToastrService) { }
 
   ngOnInit(): void {
     this.getInputHelpData();
@@ -96,9 +97,8 @@ export class ParameterMaintenanceCustomerServiceComponent implements OnInit {
       this.spinner.hide();
     })
   }
+
   selectChangeHandler(event:any){
-    console.log('here is coming');
-    console.log(event.target.value);
     this.spinner.show();
     this.houseKeepingService.GetPerameterControlCustomerServiceAccTypeData(event.target.value).pipe(first()).subscribe((x: any) => {
       this.spinner.hide();
@@ -160,6 +160,27 @@ export class ParameterMaintenanceCustomerServiceComponent implements OnInit {
     this.CustomerServiceForm.controls['ShareGuaranteeMonth'].setValue(this.accTypeData.ShareGuaranteeMonth);
     this.CustomerServiceForm.controls['ShareGuaranteeNo'].setValue(this.accTypeData.ShareGuaranteeNo);
     this.CustomerServiceForm.controls['SurityPictureFrom'].setValue(this.accTypeData.SurityPictureFrom);
+    if(accType==0){
+      this.accTypeData.BtnUpdate = false;
+      this.CustomerServiceForm.controls['AccTypeCode'].setValue("");
+    }
   }
-
+  updateData(){
+    if(this.CustomerServiceForm.value.AccType!=""){
+      console.log(this.CustomerServiceForm.value);
+      this.houseKeepingService.PerameterControlCustomerServiceUpdate(this.CustomerServiceForm.value).pipe(first()).subscribe((x:any) => {
+        console.log(x);
+        if(x==1){
+          this.toastr.success("Data Updated Successfully.!", "Success");
+        }
+        else{
+          this.toastr.error("Error Data didn't updated!", "Error");
+        }
+        this.ngOnInit();
+        this.spinner.hide();
+      }, err => {
+        this.spinner.hide();
+      })
+    }
+  }
 }
