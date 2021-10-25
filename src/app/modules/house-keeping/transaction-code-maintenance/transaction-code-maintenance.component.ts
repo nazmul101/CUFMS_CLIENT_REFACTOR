@@ -32,9 +32,9 @@ export class TransactionCodeMaintenanceComponent implements OnInit {
   }
   private initializeForm(){
     this.TransactionCodeForm = new FormGroup({
-      TrnCode: new FormControl("", [Validators.required]),
+      TrnCode: new FormControl(""),
       selectedOptionCode: new FormControl("0"),
-      TrnDescription: new FormControl(""),
+      TrnDescription: new FormControl("", [Validators.required]),
       AccType: new FormControl(""),
       AccTypeMode: new FormControl(""),
     });
@@ -132,6 +132,9 @@ public getTableReportData(){
 
   //Insert Update Transaction type data 
   insertData = () => {
+    if (this.TransactionCodeForm.value.TrnDescription == '') {
+      this.toastr.warning('You Must Fillup Description Field !', 'Warning');
+    } else {
     this.spinner.show();
     var formValue=this.TransactionCodeForm.value;
     let selectAcc = this.dataListAccTypeMode.find((x)=> x.AccTypeCode == formValue.AccType);
@@ -144,6 +147,7 @@ public getTableReportData(){
       }, err => {
         this.spinner.hide();
       })
+      
     }
     else{
       this.TransactionCodeForm.patchValue({
@@ -152,10 +156,13 @@ public getTableReportData(){
       this.spinner.hide();
       this.toastr.error("Invalid Account Type!", "Error");
     }
-    
+  }
   }
 
   updateData = () => {
+    if (this.TransactionCodeForm.value.TrnDescription == '') {
+      this.toastr.warning('You Must Fillup Description Field !', 'Warning');
+    } else{
     this.spinner.show();
     var formValue=this.TransactionCodeForm.value;
     let selectAcc = this.dataListAccTypeMode.find((x)=> x.AccTypeCode == formValue.AccType);
@@ -177,5 +184,5 @@ public getTableReportData(){
     }
     
   }
-
+}
 }

@@ -1,0 +1,88 @@
+<app-accounting-wrapper>
+  <form
+    [formGroup]="ChequeCounterForm"
+    class="mx-auto mt-3 border col-md-12 main-container"
+  >
+    <p class="bg-dark title">Counter Cheque Book Issue</p>
+    <div class="form-row">
+      <label for="inputDesc" class="col-md-2">Cheque Prefix:</label>
+      <div class="pl-2 form-group col-md-4">
+        <input
+          type="text"
+          formControlName="ChqeFx"
+          class="form-control"
+          id="inputDesc"
+        />
+      </div>
+    </div>
+    <div class="form-row">
+      <label for="inputDesc" class="col-md-2">Number Of Pages :</label>
+      <div class="pl-2 form-group col-md-4">
+        <input
+          type="text"
+          formControlName="ChqbPage"
+          class="form-control"
+          id="inputDesc"
+        />
+      </div>
+    </div>
+    <div class="form-row">
+      <label for="inputDesc" class="col-md-2">Beginning No:</label>
+      <div class="pl-2 form-group col-md-4">
+        <input
+          type="text"
+          formControlName="BeginNo"
+          class="form-control"
+          id="inputDesc"
+        />
+      </div>
+    </div>
+    <div class="form-row">
+      <label for="inputDesc" class="col-md-2">Ending No :</label>
+      <div class="pl-2 form-group col-md-4">
+        <input
+          type="text"
+          formControlName="EndNo"
+          class="form-control"
+          id="inputDesc"
+        />
+      </div>
+    </div>
+    <div class="form-group row">
+      <label class="col-md-2 col-form-label">Issue Date :</label>
+      <div class="col-md-4">
+        <input
+          id="dateFormat"
+          type="text"
+          placeholder="DD/MM/YYYY"
+          class="form-control"
+          bsDatepicker
+          formControlName="ChqBIssDt"
+          [bsConfig]="{ dateInputFormat: 'DD/MM/YYYY' }"
+        />
+      </div>
+    </div>
+    <div class="col-md-8 mx-auto mt-5">
+      <button type="button" class="btn mt-3" (click)="insertDetails()">Submit</button>
+      <button type="button" class="btn mt-3 ml-5" (click)="getTableReportData()">View</button>
+    </div>
+  </form>
+  <div *ngIf="chequeDetails.length != 0 && displayTabularData" class="mx-auto mt-1 mt-5 col-md-8 set-height">
+    <table id="Data">
+        <tr>
+            <th>Chq. Prefix</th>
+            <th>Chq.No.</th>
+            <th>Issue Date</th>
+            <th>Chq.Status</th>
+            <th>Status Date</th>
+        </tr>
+        <tr *ngFor="let item of chequeDetails">
+            <td>{{item.ChqeFx}}</td>
+            <td>{{item.ChqSlNo}}</td>
+            <td>{{item.ChqBIssDt}}</td>
+            <td>{{item.ChqPStatDesc}}</td>
+            <td></td>
+        </tr>
+    </table>
+</div>
+</app-accounting-wrapper>

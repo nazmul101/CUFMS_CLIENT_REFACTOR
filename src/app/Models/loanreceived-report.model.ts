@@ -5,4 +5,13 @@ export class LoanReceivedReportInputHelp {
 
   CollectorList: IdDescription[];
   GroupList: IdDescription[];
+  ApplicationDate: string;
+
+  emIntAccountTypeList: IdDescription[];
+
+  pmSlabAccountTypeList: IdDescription[];
+}
+
+export class EstIntDetailsReportAccNoDetails {
+  AccountNoList: IdDescription[];
 }

@@ -6,6 +6,7 @@ import { HouseKeepingService } from '../house-keeping.service';
 
 //Model
 import { NationalityCode } from '../../Models/HoseKeepingModel';
+import { ToastrService } from 'ngx-toastr';
 @Component({
   selector: 'app-nationality-code',
   templateUrl: './nationality-code.component.html',
@@ -21,7 +22,8 @@ export class NationalityCodeComponent implements OnInit {
 
   constructor(
     private houseKeepingService: HouseKeepingService,
-    private spinner: NgxSpinnerService
+    private spinner: NgxSpinnerService,
+    private toastr: ToastrService
   ) {}
 
   ngOnInit(): void {
@@ -33,9 +35,9 @@ export class NationalityCodeComponent implements OnInit {
   private initializeForm() {
     this.submitButtonText = 'Submit';
     this.NationalityCodeForm = new FormGroup({
-      NationalityCode: new FormControl('', [Validators.required]),
+      NationalityCode: new FormControl(''),
       selectedOptionCode: new FormControl('0'),
-      NationalityDescription: new FormControl(''),
+      NationalityDescription: new FormControl('',[Validators.required]),
     });
   }
 
@@ -112,6 +114,9 @@ export class NationalityCodeComponent implements OnInit {
 
   //Insert and Update Nationality code
   saveOrUpdate = () => {
+    if (this.NationalityCodeForm.value.NationalityDescription == '') {
+      this.toastr.warning('You Must Fillup Description Field !', 'Warning');
+    } else{
     this.spinner.show();
     var formValue = this.NationalityCodeForm.value;
     if (formValue.NationalityCode == '') formValue.NationalityCode = 0;
@@ -128,5 +133,6 @@ export class NationalityCodeComponent implements OnInit {
           this.spinner.hide();
         }
       );
+    }
   };
 }

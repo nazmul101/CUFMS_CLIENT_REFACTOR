@@ -6,6 +6,7 @@ import { HouseKeepingService } from '../house-keeping.service';
 
 //Model 
 import { NatureCode } from '../../Models/HoseKeepingModel';
+import { ToastrService } from 'ngx-toastr';
 
 @Component({
   selector: 'app-nature-code',
@@ -21,7 +22,7 @@ export class NatureCodeComponent implements OnInit {
   selectedCode: any = null;
   NatureCodeForm: FormGroup;
 
-  constructor(private houseKeepingService: HouseKeepingService, private spinner: NgxSpinnerService) { }
+  constructor(private houseKeepingService: HouseKeepingService, private spinner: NgxSpinnerService,private toastr: ToastrService) { }
 
   ngOnInit(): void {
     this.submitButtonState = true;
@@ -32,9 +33,9 @@ export class NatureCodeComponent implements OnInit {
   private initializeForm(){
     this.submitButtonText="Submit";
     this.NatureCodeForm = new FormGroup({
-      NatureCode: new FormControl("", [Validators.required]),
+      NatureCode: new FormControl(""),
       selectedOptionCode: new FormControl("0"),
-      NatureDescription: new FormControl("")
+      NatureDescription: new FormControl("", [Validators.required])
     });
   }
 
@@ -96,6 +97,9 @@ public getTableReportData(){
   //Insert and Update Nature code data 
 
   saveOrUpdate = () => {
+    if (this.NatureCodeForm.value.NatureDescription == '') {
+      this.toastr.warning('You Must Fillup Description Field !', 'Warning');
+    } else{
     this.spinner.show();
     var formValue=this.NatureCodeForm.value;
     if(formValue.NatureCode=="")
@@ -108,5 +112,5 @@ public getTableReportData(){
       this.spinner.hide();
     })
   }
-
+}
 }

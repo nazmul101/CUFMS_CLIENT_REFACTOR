@@ -6,6 +6,7 @@ import { HouseKeepingService } from '../house-keeping.service';
 
 //Model
 import { LoanVerifyCode } from '../../Models/HoseKeepingModel';
+import { ToastrService } from 'ngx-toastr';
 
 @Component({
   selector: 'app-loan-verify-note',
@@ -21,7 +22,7 @@ export class LoanVerifyNoteComponent implements OnInit {
   selectedCode: any = null;
   VerifyCodeForm: FormGroup;
 
-  constructor(private houseKeepingService: HouseKeepingService, private spinner: NgxSpinnerService) { }
+  constructor(private houseKeepingService: HouseKeepingService, private spinner: NgxSpinnerService,private toastr: ToastrService) { }
 
   ngOnInit(): void {
     this.submitButtonState = true;
@@ -32,9 +33,9 @@ export class LoanVerifyNoteComponent implements OnInit {
   private initializeForm(){
     this.submitButtonText="Submit";
     this.VerifyCodeForm = new FormGroup({
-      LVerifyCode: new FormControl("", [Validators.required]),
+      LVerifyCode: new FormControl(""),
       selectedOptionCode: new FormControl("0"),
-      LVerifyDescription: new FormControl("")
+      LVerifyDescription: new FormControl("", [Validators.required])
     });
   }
 
@@ -96,6 +97,10 @@ public getTableReportData(){
 
   //Insert and Update loan verfy note data 
   saveOrUpdate = () => {
+    if (this.VerifyCodeForm.value.LVerifyDescription == '') {
+      this.toastr.warning('You Must Fillup Description Field !', 'Warning');
+    }else{
+
     this.spinner.show();
     var formValue=this.VerifyCodeForm.value;
     if(formValue.LVerifyCode=="")
@@ -108,5 +113,6 @@ public getTableReportData(){
       this.spinner.hide();
     })
   }
-
+      
+}
 }

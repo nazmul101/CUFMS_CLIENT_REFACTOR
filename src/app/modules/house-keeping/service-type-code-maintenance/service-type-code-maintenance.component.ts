@@ -1,6 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { FormControl, FormGroup, Validators } from '@angular/forms';
 import { NgxSpinnerService } from 'ngx-spinner';
+import { ToastrService } from 'ngx-toastr';
 import { first } from 'rxjs/operators';
 import { HouseKeepingService } from '../house-keeping.service';
 
@@ -18,7 +19,7 @@ export class ServiceTypeCodeMaintenanceComponent implements OnInit {
   selectedCode: any = null;
   ServiceTypeCodeForm: FormGroup;
 
-  constructor(private houseKeepingService: HouseKeepingService, private spinner: NgxSpinnerService) { }
+  constructor(private houseKeepingService: HouseKeepingService, private spinner: NgxSpinnerService,private toastr: ToastrService) { }
 
   ngOnInit(): void {
     this.submitButtonState = true;
@@ -29,9 +30,9 @@ export class ServiceTypeCodeMaintenanceComponent implements OnInit {
   private initializeForm(){
     this.submitButtonText="Submit";
     this.ServiceTypeCodeForm = new FormGroup({
-      ServiceType: new FormControl("", [Validators.required]),
+      ServiceType: new FormControl(""),
       selectedOptionCode: new FormControl("0"),
-      ServiceName: new FormControl("")
+      ServiceName: new FormControl("", [Validators.required])
     });
   }
 
@@ -92,6 +93,10 @@ public getTableReportData(){
   }
 
   saveOrUpdate = () => {
+    if (this.ServiceTypeCodeForm.value.ServiceName == '') {
+      this.toastr.warning('You Must Fillup Description Field !', 'Warning');
+    } else{
+
     this.spinner.show();
     var formValue=this.ServiceTypeCodeForm.value;
     if(formValue.ServiceType=="")
@@ -105,4 +110,5 @@ public getTableReportData(){
     })
   }
 
+}
 }

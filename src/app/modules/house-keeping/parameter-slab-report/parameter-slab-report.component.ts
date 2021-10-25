@@ -1,15 +1,28 @@
-import { Component, HostListener, OnInit } from '@angular/core';
+import { Component, OnDestroy, OnInit } from '@angular/core';
 import {
   FormBuilder,
   FormControl,
   FormGroup,
   Validators,
 } from '@angular/forms';
-import { NgxSpinnerService } from 'ngx-spinner';
-import { first } from 'rxjs/operators';
+
 import { HouseKeepingService } from '../house-keeping.service';
+import { NgxSpinnerService } from 'ngx-spinner';
+import { first, takeUntil } from 'rxjs/operators';
 import { SafeResourceUrl, DomSanitizer } from '@angular/platform-browser';
-import { environment } from '../../../../environments/environment';
+import { environment } from 'src/environments/environment';
+import { Subject } from 'rxjs';
+import { ReportCommonService } from 'src/app/services/report-common.service';
+import {
+  ReportCommonModel,
+  ReportKeyValue,
+} from 'src/app/Models/report-common.model';
+
+import { LoanReceivedReportService } from 'src/app/services/loanreceived-report.service';
+import { LoanReceivedReportInputHelp } from 'src/app/Models/loanreceived-report.model';
+import { ToastrService } from 'ngx-toastr';
+
+import { IdDescription } from 'src/app/interfaces/id-description';
 
 @Component({
   selector: 'app-parameter-slab-report',
@@ -21,99 +34,139 @@ export class ParameterSlabReportComponent implements OnInit {
 
   ParameterSlabReportForm: FormGroup;
   iFrameUrl: SafeResourceUrl;
-  selectedCode: any = null;
-
   displayIFrame = false;
+
+  public inputHelpData: LoanReceivedReportInputHelp = new LoanReceivedReportInputHelp();
+  private destroy$: Subject<void> = new Subject<void>();
+  private reportModel: ReportCommonModel = new ReportCommonModel();
+
   constructor(
-    public fb: FormBuilder,
-    private sanitizer: DomSanitizer,
     private spinner: NgxSpinnerService,
-    private aService: HouseKeepingService
+    private sanitizer: DomSanitizer,
+    private loanReceivedReportService: LoanReceivedReportService,
+    private aService: ReportCommonService,
+    private toastr: ToastrService
   ) {
-    this.ParameterSlabReportForm = this.fb.group({
-      parameterReportCtl: [''],
-    });
-  }
-  // id=0AF3D89E-D216-4D8D-BB72-294676D32281&token=CfDJ8GA7LDynn0xEijnTeyE-aNCknf03Zo0tos4ObxGSYifW5GEAieP_4M87f_raxoHDLfT1XKAP9LlI2_umEZjFuQ2v7MfVf7JLL1sVmZaHy11KcYcYyM88FdvptKprgUPqKgoLOvQX7YiNcwq7iQVxN7um42LZzt43d_7MBNKioZQYc078skbkh4kSof2JfAUPHxWLZJGkp6xGtqj8ULZr6qqav4vYL3KZ_reO9QV7yn_Sj2wMlwTvWRe-CRjIfVty2g
-  onOpenIFrame(): void {
-    this.getReportToken();
-    this.displayIFrame = true;
-    this.getDataList();
+    this.reportModel.ReportName = 'HouseKeepingParameterReport';
+    this.reportModel.Values = [];
   }
 
   ngOnInit(): void {
-    this.getReportToken();
-    this.getDataList();
     this.initializeForm();
+    this.setDefaultOptions();
   }
-
-  resizeIframe(obj): void {
-    obj.style.height =
-      obj.contentWindow.document.documentElement.scrollHeight + 'px';
-  }
-
   private initializeForm() {
     this.ParameterSlabReportForm = new FormGroup({
-      ParameterSlabReport: new FormControl('', [Validators.required]),
-      selectedOptionCode: new FormControl('0'),
-      AccTypeDescription: new FormControl(''),
+      AccTypeCode: new FormControl(''),
+      AccType: new FormControl('0'),
     });
   }
-
-  private getReportToken = () => {
+  private setDefaultOptions(): void {
     this.spinner.show();
-    this.aService
-      .getReportToken('HouseKeepingParameterReport')
-      .pipe(first())
-      .subscribe(
-        (x: any) => {
-          this.spinner.hide();
-          console.log(x);
-          console.log(x.id);
+    this.loanReceivedReportService
+      .getInputHelp()
+      .pipe(takeUntil(this.destroy$))
+      .subscribe((data) => {
+        this.inputHelpData = data;
+        console.log(this.inputHelpData);
+        this.spinner.hide();
+      });
+  }
+  public getSelectedItemText(value: any, collection: IdDescription[]): string {
+    let selected = collection.find((x) => x.Id == value);
+    return selected.Description;
+  }
+  public getSelectedItemIDAccType(
+    value: any,
+    collection: IdDescription[]
+  ): number {
+    let selected = collection.find((x) => x.Id == value);
+    if (selected != undefined) {
+      return selected.Id;
+    } else {
+      this.toastr.error('Invalid Account Type!', 'Error');
+      this.ParameterSlabReportForm.patchValue({
+        AccType: 0,
+        AccTypeCode: '',
+      });
+    }
+    return selected.Id;
+  }
+  onChangeAccTypeCode(event: any) {
+    let AccTypeCodeId = this.ParameterSlabReportForm.controls['AccTypeCode']
+      .value;
+    console.log(AccTypeCodeId);
+    if (AccTypeCodeId) {
+      this.ParameterSlabReportForm.patchValue({
+        AccType: this.getSelectedItemIDAccType(
+          AccTypeCodeId,
+          this.inputHelpData.pmSlabAccountTypeList
+        ),
+      });
+    }
+  }
+  onChangeAccType(event: any) {
+    let AccTypeId = this.ParameterSlabReportForm.controls['AccType'].value;
+    console.log(AccTypeId);
+    if (AccTypeId) {
+      this.ParameterSlabReportForm.patchValue({
+        AccTypeCode: AccTypeId,
+      });
+    }
+  }
+  ngOnDestroy(): void {
+    this.destroy$.next();
+    this.destroy$.complete();
+  }
 
-          // var formData: any = new FormData();
-          // formData.append(
-          //   'parameterReportCtl',
-          //   this.ParameterSlabReportForm.get('parameterReportCtl').value
-          // );
+  private setParameter(): void {
+    var fValue = this.ParameterSlabReportForm.value;
+    this.reportModel.Values = [];
 
-          var frame = document.querySelector('iframe');
+    this.reportModel.Values.push(new ReportKeyValue('AccType', fValue.AccType));
 
-          var json = { payload: 'Hello Data' };
-          // frame.contentWindow.postMessage(JSON.stringify(json), '*');
-          frame.contentWindow.postMessage('Hello data from Homepage', '*');
+    this.reportModel.Values.push(
+      new ReportKeyValue(
+        'AccTypeDesc',
+        this.getSelectedItemText(
+          fValue.AccType,
+          this.inputHelpData.pmSlabAccountTypeList
+        )
+      )
+    );
+  }
 
-          var iFramePath ="";
-            //environment.reportUrl + 'id=' + x.id + environment.tokenString;
-
-          console.log(iFramePath);
-
-          this.iFrameUrl = this.sanitizer.bypassSecurityTrustResourceUrl(
-            iFramePath
-          );
-        },
-        (err) => {
-          this.spinner.hide();
-        }
-      );
+  public getReportToken = () => {
+    let AccType = this.ParameterSlabReportForm.controls['AccType'].value;
+    console.log(AccType);
+    if (AccType == 0) {
+      this.toastr.error('Please Select Account Type!', 'Error');
+    } else {
+      this.setParameter();
+      this.spinner.show();
+      this.displayIFrame = true;
+      console.log(this.reportModel);
+      this.aService
+        .getReportToken(this.reportModel)
+        .pipe(takeUntil(this.destroy$))
+        .subscribe(
+          (x) => {
+            this.setIframe(x);
+            this.spinner.hide();
+          },
+          (err) => {
+            this.spinner.hide();
+          }
+        );
+    }
   };
 
-  getDataList = () => {
-    this.spinner.show();
-    this.aService
-      .getAccTypes('GetAccountTypes')
-      .pipe(first())
-      .subscribe(
-        (x: any) => {
-          this.spinner.hide();
-          this.dataList = x;
-        },
-        (err) => {
-          this.spinner.hide();
-        }
-      );
-  };
+  private setIframe = (x: any) => {
+    var frame = document.querySelector('iframe');
+    frame.contentWindow.postMessage('message', '*');
 
-  // submit formdata
-  submitForm() {}
+    var iFramePath = environment.reportUrl + 'id=' + x.id + '&token=' + x.token;
+
+    this.iFrameUrl = this.sanitizer.bypassSecurityTrustResourceUrl(iFramePath);
+  };
 }

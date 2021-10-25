@@ -6,6 +6,7 @@ import { HouseKeepingService } from '../house-keeping.service';
 
 //Model 
 import { LoanRejectedCode } from '../../Models/HoseKeepingModel';
+import { ToastrService } from 'ngx-toastr';
 @Component({
   selector: 'app-loan-rejected-note',
   templateUrl: './loan-rejected-note.component.html',
@@ -20,7 +21,7 @@ export class LoanRejectedNoteComponent implements OnInit {
   selectedCode: any = null;
   RejectedCodeForm: FormGroup;
 
-  constructor(private houseKeepingService: HouseKeepingService, private spinner: NgxSpinnerService) { }
+  constructor(private houseKeepingService: HouseKeepingService, private spinner: NgxSpinnerService,private toastr: ToastrService) { }
 
   ngOnInit(): void {
     this.submitButtonState = true;
@@ -31,9 +32,9 @@ export class LoanRejectedNoteComponent implements OnInit {
   private initializeForm(){
     this.submitButtonText="Submit";
     this.RejectedCodeForm = new FormGroup({
-      LRejectCode: new FormControl("", [Validators.required]),
+      LRejectCode: new FormControl(""),
       selectedOptionCode: new FormControl("0"),
-      LRejectDescription: new FormControl("")
+      LRejectDescription: new FormControl("", [Validators.required])
     });
   }
 
@@ -95,6 +96,9 @@ public getTableReportData(){
 
   // Loan Rejected Note data Insert and Update 
   saveOrUpdate = () => {
+    if (this.RejectedCodeForm.value.LRejectDescription == '') {
+      this.toastr.warning('You Must Fillup Description Field !', 'Warning');
+    }else{
     this.spinner.show();
     var formValue=this.RejectedCodeForm.value;
     if(formValue.LRejectCode=="")
@@ -107,5 +111,5 @@ public getTableReportData(){
       this.spinner.hide();
     })
   }
-
+}
 }

@@ -1,0 +1,202 @@
+<app-accounting-wrapper>
+  <form
+    [formGroup]="CollectorsCodeForm"
+    class="mx-auto mt-3 border col-md-12 main-container"
+  >
+    <p class="bg-dark title">Collector Code Maintenance</p>
+    <div class="form-row mx-auto">
+      <label class="col-md-2">Group Code :</label>
+      <div class="form-group col-md-4">
+        <input
+          type="text"
+          class="form-control"
+          id="CollectorNo"
+          formControlName="CollectorNo"
+          name="CollectorNo"
+          (focusout)="changeSelectValue($event)"
+        />
+      </div>
+      <div class="form-group col-md-4">
+        <select formControlName="Collectordesc" class="form-control pt-1 ml-2"   (change)="selectChangeHandler($event)">
+          <option value="0">-Select-</option>
+          <option *ngFor="let item of collectorList" [value]="item.CollectorNo">
+            {{ item.CollectorName }}
+          </option>
+        </select>
+      </div>
+    </div>
+    <div class="form-row">
+      <label for="inputDesc" class="col-md-2">Collector Name:</label>
+      <div class="pl-2 form-group col-md-4">
+        <input
+          type="text"
+          formControlName="CollectorName"
+          class="form-control"
+          id="inputDesc"
+        />
+      </div>
+    </div>
+    <div class="form-row">
+      <label for="inputDesc" class="col-md-2">National ID No:</label>
+      <div class="pl-2 form-group col-md-4">
+        <input
+          type="text"
+          formControlName="NationalIdNo"
+          class="form-control"
+          id="inputDesc"
+        />
+      </div>
+    </div>
+    <div class="form-row">
+      <label for="inputDesc" class="col-md-2">Address Line1:</label>
+      <div class="pl-2 form-group col-md-4">
+        <input
+          type="text"
+          formControlName="AddressL1"
+          class="form-control"
+          id="inputDesc"
+        />
+      </div>
+    </div>
+    <div class="form-row">
+      <label for="inputDesc" class="col-md-2">Address Line2:</label>
+      <div class="pl-2 form-group col-md-4">
+        <input
+          type="text"
+          formControlName="AddressL2"
+          class="form-control"
+          id="inputDesc"
+        />
+      </div>
+    </div>
+    <div class="form-row">
+      <label for="inputDesc" class="col-md-2">Address Line3:</label>
+      <div class="pl-2 form-group col-md-4">
+        <input
+          type="text"
+          formControlName="AddressL3"
+          class="form-control"
+          id="inputDesc"
+        />
+      </div>
+    </div>
+    <div class="form-row">
+      <label for="inputDesc" class="col-md-1 mt-1 col-md-1">Division:</label>
+      <div class="pl-2 form-group col-md-2">
+        <select
+          formControlName="Division"
+          class="form-control pt-1"
+          (change)="sentDiviCode()"
+        >
+          <option *ngFor="let item of divisionList" [value]="item.DivisionCode">
+            {{ item.DivisionDescription }}
+          </option>
+        </select>
+      </div>
+
+      <label for="inputDesc" class="ml-4 mt-1">District:</label>
+      <div class="pl-2 form-group col-md-2">
+        <select
+          formControlName="District"
+          class="form-control pt-1"
+          (change)="getUpizila()"
+        >
+          <option value="0">-Select-</option>
+          <option *ngFor="let item of districtList" [value]="item.DistrictCode">
+            {{ item.DestrictDiscription }}
+          </option>
+        </select>
+      </div>
+      <label for="inputDesc" class="ml-3 mt-1">Upazila:</label>
+      <div class="pl-2 form-group col-md-2">
+        <select
+          formControlName="UpZila"
+          class="form-control pt-1"
+          (change)="getThana()"
+        >
+          <option value="0">-Select-</option>
+          <option *ngFor="let item of upzilaList" [value]="item.UpzilaCode">
+            {{ item.UpzilaDescription }}
+          </option>
+        </select>
+      </div>
+      <label for="inputDesc" class="ml-3 mt-1">Thana:</label>
+      <div class="pl-2 form-group col-md-2">
+        <select formControlName="Thana" class="form-control pt-1">
+          <option value="0">-Select-</option>
+          <option *ngFor="let item of thanaList" [value]="item.ThanaCode">
+            {{ item.ThanaDescription }}
+          </option>
+        </select>
+      </div>
+    </div>
+    <div class="form-row">
+      <label for="inputDesc" class="col-md-2">Telephone No:</label>
+      <div class="pl-2 form-group col-md-4">
+        <input
+          type="text"
+          formControlName="TelephoneNo"
+          class="form-control"
+          id="inputDesc"
+        />
+      </div>
+    </div>
+    <div class="form-row">
+      <label for="inputDesc" class="col-md-2">Mobile No:</label>
+      <div class="pl-2 form-group col-md-4">
+        <input
+          type="text"
+          formControlName="MobileNo"
+          class="form-control"
+          id="inputDesc"
+        />
+      </div>
+    </div>
+
+    <div class="form-row">
+      <label for="inputDesc" class="col-md-2">Fax:</label>
+      <div class="pl-2 form-group col-md-4">
+        <input
+          type="text"
+          formControlName="Fax"
+          class="form-control"
+          id="inputDesc"
+        />
+      </div>
+    </div>
+    <div class="form-row">
+      <label for="inputDesc" class="col-md-2">E-mail:</label>
+      <div class="pl-2 form-group col-md-4">
+        <input
+          type="text"
+          formControlName="email"
+          class="form-control"
+          id="inputDesc"
+        />
+      </div>
+    </div>
+
+    <div class="col-md-8 mx-auto mt-2">
+      <button type="button" class="btn mt-3" (click)="saveOrUpdate()">{{ submitButtonText }}</button>
+      <button
+        type="button"
+        class="btn mt-3 ml-5"
+        (click)="getTableReportData()"
+      >
+        View
+      </button>
+    </div>
+  </form>
+  <div *ngIf="collectorList.length != 0 && displayTabularData" class="mx-auto mt-1 mt-5 col-md-8 set-height">
+    <table id="Data">
+        <tr>
+            <th>Code</th>
+            <th>Description</th>
+        </tr>
+        <tr *ngFor="let item of collectorList">
+            <td>{{item.CollectorNo}}</td>
+            <td>{{item.CollectorName}}</td>
+        </tr>
+    </table>
+</div>
+</app-accounting-wrapper>

@@ -1,6 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { FormControl, FormGroup, Validators } from '@angular/forms';
 import { NgxSpinnerService } from 'ngx-spinner';
+import { ToastrService } from 'ngx-toastr';
 import { first } from 'rxjs/operators';
 import { MemberApprovedCode } from '../../Models/HoseKeepingModel';
 import { HouseKeepingService } from '../house-keeping.service';
@@ -19,7 +20,7 @@ export class MemberApprovedNoteComponent implements OnInit {
   selectedCode: any = null;
   MemberApprovedCodeForm: FormGroup;
 
-  constructor(private houseKeepingService: HouseKeepingService, private spinner: NgxSpinnerService) { }
+  constructor(private houseKeepingService: HouseKeepingService, private spinner: NgxSpinnerService,private toastr: ToastrService) { }
 
   ngOnInit(): void {
     this.submitButtonState = true;
@@ -30,9 +31,9 @@ export class MemberApprovedNoteComponent implements OnInit {
   private initializeForm(){
     this.submitButtonText="Submit";
     this.MemberApprovedCodeForm = new FormGroup({
-      MApproveCode: new FormControl("", [Validators.required]),
+      MApproveCode: new FormControl(""),
       selectedOptionCode: new FormControl("0"),
-      MApproveDescription: new FormControl("")
+      MApproveDescription: new FormControl("", [Validators.required])
     });
   }
 
@@ -93,6 +94,9 @@ public getTableReportData(){
   }
 
   saveOrUpdate = () => {
+    if (this.MemberApprovedCodeForm.value.MApproveDescription == '') {
+      this.toastr.warning('You Must Fillup Description Field !', 'Warning');
+    } else{
     this.spinner.show();
     var formValue=this.MemberApprovedCodeForm.value;
     if(formValue.MApproveCode=="")
@@ -105,5 +109,5 @@ public getTableReportData(){
       this.spinner.hide();
     })
   }
-
+}
 }

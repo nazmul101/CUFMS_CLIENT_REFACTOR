@@ -6,6 +6,7 @@ import { HouseKeepingService } from '../house-keeping.service';
 
 //Model 
 import { MemberVerifyCode } from '../../Models/HoseKeepingModel';
+import { ToastrService } from 'ngx-toastr';
 
 @Component({
   selector: 'app-member-verify-note',
@@ -21,7 +22,7 @@ export class MemberVerifyNoteComponent implements OnInit {
   selectedCode: any = null;
   MemberVerifyCodeForm: FormGroup;
 
-  constructor(private houseKeepingService: HouseKeepingService, private spinner: NgxSpinnerService) { }
+  constructor(private houseKeepingService: HouseKeepingService, private spinner: NgxSpinnerService, private toastr: ToastrService) { }
 
   ngOnInit(): void {
     this.submitButtonState = true;
@@ -32,9 +33,9 @@ export class MemberVerifyNoteComponent implements OnInit {
   private initializeForm(){
     this.submitButtonText="Submit";
     this.MemberVerifyCodeForm = new FormGroup({
-      MVerifyCode: new FormControl("", [Validators.required]),
+      MVerifyCode: new FormControl(""),
       selectedOptionCode: new FormControl("0"),
-      MVerifyDescription: new FormControl("")
+      MVerifyDescription: new FormControl("", [Validators.required])
     });
   }
 
@@ -95,6 +96,10 @@ public getTableReportData(){
   }
 
   saveOrUpdate = () => {
+    if (this.MemberVerifyCodeForm.value.MVerifyDescription == '') {
+      this.toastr.warning('You Must Fillup Description Field !', 'Warning');
+    } else{
+
     this.spinner.show();
     var formValue=this.MemberVerifyCodeForm.value;
     if(formValue.MVerifyCode=="")
@@ -107,5 +112,6 @@ public getTableReportData(){
       this.spinner.hide();
     })
   }
-
+      
+}
 }

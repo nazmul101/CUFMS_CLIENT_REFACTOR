@@ -12,6 +12,9 @@ export class CashDepositViewModel{
     PreMobile:string;
     MemberName:string;
     GLCashCode:string;
+    TotalAmount?:number;
+    AmountReceived?:number;
+    RefundAmount?:number;
     
     FuncOpt:string;
     AccountTypeId?:number;
@@ -41,6 +44,12 @@ export interface ICashDepositTransactionModel{
     AccOldNumber?:string;
     AccPrevNumber?:string;
     Selected?:boolean;
+}
+
+export interface IGLCodeChangeResponse{
+    Success:boolean
+    Message:string
+    Data:ICashDepositTransactionModel[]
 }
 
 
