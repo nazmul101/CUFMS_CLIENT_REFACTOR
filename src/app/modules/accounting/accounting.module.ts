@@ -44,6 +44,8 @@ import { NewGroupMaintenaceComponent } from './pages/new-group-maintenace/new-gr
 
 import { RiskyNonriskyLoanReportComponent } from './pages/reports/risky-nonrisky-loan-report/risky-nonrisky-loan-report.component';
 import { EstimatedMaturityIntReportComponent } from './pages/reports/estimated-maturity-int-report/estimated-maturity-int-report.component';
+import { DailyTransactionSummaryReportComponent } from './pages/reports/daily-transaction-summary-report/daily-transaction-summary-report.component';
+import { CashDisbursementReportComponent } from './pages/reports/cash-disbursement-report/cash-disbursement-report.component';
 import { NewCollectorsMaintenanceComponent } from './pages/new-collectors-maintenance/new-collectors-maintenance.component';
 import { CounterChequeBookComponent } from './pages/counter-cheque-book/counter-cheque-book.component';
 import { TransferDepositComponent } from './pages/transfer-deposit/transfer-deposit/transfer-deposit.component';
@@ -88,6 +90,8 @@ import { ChequeBookIssueComponent } from './pages/cheque-book-issue/cheque-book-
     EstimatedMaturityIntReportComponent,
     LoanReturnScheduleComponent,
     CashDepositComponent,
+    DailyTransactionSummaryReportComponent,
+    CashDisbursementReportComponent,
     AccountStatusChangeComponent,
     NewGroupMaintenaceComponent,
     NewCollectorsMaintenanceComponent,
