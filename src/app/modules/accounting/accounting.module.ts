@@ -45,6 +45,7 @@ import { RiskyNonriskyLoanReportComponent } from './pages/reports/risky-nonrisky
 import { EstimatedMaturityIntReportComponent } from './pages/reports/estimated-maturity-int-report/estimated-maturity-int-report.component';
 import { NewCollectorsMaintenanceComponent } from './pages/new-collectors-maintenance/new-collectors-maintenance.component';
 import { CounterChequeBookComponent } from './pages/counter-cheque-book/counter-cheque-book.component';
+import { TransferDepositComponent } from './pages/transfer-deposit/transfer-deposit/transfer-deposit.component';
 
 @NgModule({
   declarations: [
@@ -88,6 +89,7 @@ import { CounterChequeBookComponent } from './pages/counter-cheque-book/counter-
     NewGroupMaintenaceComponent,
     NewCollectorsMaintenanceComponent,
     CounterChequeBookComponent,
+    TransferDepositComponent,
   ],
   imports: [
     CommonModule,
