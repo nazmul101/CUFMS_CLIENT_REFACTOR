@@ -41,6 +41,8 @@ import { LoanReturnScheduleComponent } from './pages/new-loan-application/loan-r
 import { CashDepositComponent } from './pages/cash-deposit/cash-deposit.component';
 import { RiskyNonriskyLoanReportComponent } from './pages/reports/risky-nonrisky-loan-report/risky-nonrisky-loan-report.component';
 import { EstimatedMaturityIntReportComponent } from './pages/reports/estimated-maturity-int-report/estimated-maturity-int-report.component';
+import { DailyTransactionSummaryReportComponent } from './pages/reports/daily-transaction-summary-report/daily-transaction-summary-report.component';
+import { CashDisbursementReportComponent } from './pages/reports/cash-disbursement-report/cash-disbursement-report.component';
 
 @NgModule({
   declarations: [
@@ -81,6 +83,8 @@ import { EstimatedMaturityIntReportComponent } from './pages/reports/estimated-m
     EstimatedMaturityIntReportComponent,
     LoanReturnScheduleComponent,
     CashDepositComponent,
+    DailyTransactionSummaryReportComponent,
+    CashDisbursementReportComponent,
   ],
   imports: [
     CommonModule,
