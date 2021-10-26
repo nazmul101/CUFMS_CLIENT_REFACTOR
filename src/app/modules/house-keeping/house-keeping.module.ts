@@ -42,6 +42,7 @@ import { AccountOpenControlMaintenanceComponent } from './account-open-control-m
 import { TransactionCodeMaintenanceComponent } from './transaction-code-maintenance/transaction-code-maintenance.component';
 import { ParameterControlMaintenanceComponent } from './parameter-control-maintenance/parameter-control-maintenance.component';
 import { ParameterMaintenanceCustomerServiceComponent } from './parameter-maintenance-customer-service/parameter-maintenance-customer-service.component';
+import { BsDatepickerModule } from 'ngx-bootstrap/datepicker';
 
 @NgModule({
   declarations: [
@@ -88,6 +89,7 @@ import { ParameterMaintenanceCustomerServiceComponent } from './parameter-mainte
     FormsModule,
     ReactiveFormsModule,
     SharedComponentsModule,
+    BsDatepickerModule.forRoot(),
   ],
 })
 export class HouseKeepingModule {}
