@@ -42,9 +42,17 @@ export interface ITransferDepositTransactionModel{
     Selected?:boolean;
 }
 
+export interface TransferDepositAccountViewModel{
+    Success?:boolean
+    Message?:string
+    AccTypeCode?:number
+    AccProductGLCode?:number
+    AccTypeClass?:number
+    AccountDetails?:ITransferDepositAccountDetails
+}
 
 export interface ITransferDepositAccountDetails{
-    Success:boolean;
+    Success?:boolean;
     Message?:string;
     MemberNo?:number;
     MemType?:number;
@@ -92,5 +100,12 @@ export interface ITransferDepositAccountDetails{
     CalculationPeriod?:number;
     MandatoryDepFlag?:number;
     SpInstruction?:string;
+
+    CorrAccountNo?:string
+    CorrAccountBalance?:string
+    CorrAccountHoldBalanceDr?:string
+    CorrAccountHoldBalanceCr?:string
+    CorrAccountLienAmount?:string
+
 }
 
