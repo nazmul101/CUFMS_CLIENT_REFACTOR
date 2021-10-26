@@ -327,7 +327,7 @@
         </div>
         <div *ngIf="accTypeData.BtnSlabVisible" class="form-row ml-0 mt-2">
             <label class="col-md-3 ml-2 mr-4" for="inputDesc">Period Slab:</label>
-            <button class="mt-0" type="button">Slab Maintain</button>
+            <button class="mt-0" (click)="slabData()" type="button">Slab Maintain</button>
         </div>
         
         <div class="buttons">

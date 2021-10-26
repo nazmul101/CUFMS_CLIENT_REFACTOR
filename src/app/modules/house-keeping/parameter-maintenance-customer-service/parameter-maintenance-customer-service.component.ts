@@ -1,5 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { FormControl, FormGroup } from '@angular/forms';
+import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { NgxSpinnerService } from 'ngx-spinner';
 import { ToastrService } from 'ngx-toastr';
 import { first } from 'rxjs/operators';
@@ -18,7 +19,12 @@ export class ParameterMaintenanceCustomerServiceComponent implements OnInit {
   CustomerServiceForm: FormGroup;
   enumData:ParameterMaintenanceCustomerServiceEnumModel = new ParameterMaintenanceCustomerServiceEnumModel();
   
-  constructor(private houseKeepingService: HouseKeepingService,private spinner: NgxSpinnerService, private toastr: ToastrService) { }
+  constructor(
+    private houseKeepingService: HouseKeepingService,
+    private spinner: NgxSpinnerService, 
+    private toastr: ToastrService,
+    private modalService: NgbModal,
+    ) { }
 
   ngOnInit(): void {
     this.getInputHelpData();
@@ -181,6 +187,19 @@ export class ParameterMaintenanceCustomerServiceComponent implements OnInit {
       }, err => {
         this.spinner.hide();
       })
+    }
+  }
+
+  slabData(){
+    console.log(this.accTypeData.AccTypeClass," ", this.accTypeData.BenefitBy);
+    if(this.accTypeData.AccTypeClass==5 && this.accTypeData.BenefitBy==2){
+
+    }
+    else if(this.accTypeData.AccTypeClass==7){
+      
+    }
+    else{
+
     }
   }
 }
