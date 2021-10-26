@@ -5,7 +5,7 @@ import { Observable, throwError } from 'rxjs';
 import { retry, catchError, tap, map } from 'rxjs/operators';
 import { environment } from 'src/environments/environment';
 import { ApiResponse } from '../interfaces/api-response';
-import { TransferDepositInputHelp, TransferDepositViewModel, ITransferDepositAccountDetails } from '../modules/accounting/models/transfer-deposit.model';
+import { TransferDepositInputHelp, TransferDepositViewModel, TransferDepositAccountViewModel } from '../modules/accounting/models/transfer-deposit.model';
 
 @Injectable({
     providedIn: 'root'
@@ -23,11 +23,11 @@ import { TransferDepositInputHelp, TransferDepositViewModel, ITransferDepositAcc
       return this.httpClient.get<TransferDepositViewModel>(this.apiAction+"GetDetailsByMember?memNo="+memNo).pipe(retry(1));
     }
 
-    public GetAccountDetails(accountNo:number): Observable<ITransferDepositAccountDetails> {
-      return this.httpClient.get<ITransferDepositAccountDetails>(this.apiAction+"GetAccountDetails?accountNo="+accountNo).pipe(retry(1));
+    public OnAccountTypeChange(data:TransferDepositViewModel): Observable<TransferDepositAccountViewModel> {
+      return this.httpClient.post<TransferDepositAccountViewModel>(this.apiAction+"OnAccountTypeChange",data).pipe(retry(1));
     }
 
-    public SubmitDeposit(data:TransferDepositViewModel): Observable<ApiResponse> {
+      public SubmitDeposit(data:TransferDepositViewModel): Observable<ApiResponse> {
       return this.httpClient.post<ApiResponse>(this.apiAction+"SubmitDeposit",data).pipe(retry(1));
     }
     
