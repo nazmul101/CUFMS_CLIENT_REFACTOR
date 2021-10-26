@@ -1,0 +1,35 @@
+
+import { HttpClient, HttpErrorResponse  } from '@angular/common/http';
+import { Injectable } from '@angular/core';
+import { Observable, throwError } from 'rxjs';
+import { retry, catchError, tap, map } from 'rxjs/operators';
+import { environment } from 'src/environments/environment';
+import { ApiResponse } from '../interfaces/api-response';
+import { TransferDepositInputHelp, TransferDepositViewModel, ITransferDepositAccountDetails } from '../modules/accounting/models/transfer-deposit.model';
+
+@Injectable({
+    providedIn: 'root'
+  })
+  export class TransferDepositService {
+    readonly apiAction=environment.baseUrl+"Accounting/TransferDeposit/";
+    
+    constructor(private httpClient: HttpClient) { }
+  
+    public GetInputHelp() {
+      return this.httpClient.get<TransferDepositInputHelp>(this.apiAction+"GetInputHelpData");
+    }
+    
+    public GetDetailsByMember(memNo:number): Observable<TransferDepositViewModel> {
+      return this.httpClient.get<TransferDepositViewModel>(this.apiAction+"GetDetailsByMember?memNo="+memNo).pipe(retry(1));
+    }
+
+    public GetAccountDetails(accountNo:number): Observable<ITransferDepositAccountDetails> {
+      return this.httpClient.get<ITransferDepositAccountDetails>(this.apiAction+"GetAccountDetails?accountNo="+accountNo).pipe(retry(1));
+    }
+
+    public SubmitDeposit(data:TransferDepositViewModel): Observable<ApiResponse> {
+      return this.httpClient.post<ApiResponse>(this.apiAction+"SubmitDeposit",data).pipe(retry(1));
+    }
+    
+  }
+  

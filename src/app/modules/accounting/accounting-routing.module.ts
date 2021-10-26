@@ -28,11 +28,15 @@ import { ThanaCodeMaintenanceComponent } from './pages/thana-code-maintenance/th
 import { PaymentTransactionWithdrawalComponent } from './pages/payment-transaction-withdrawal/payment-transaction-withdrawal.component';
 import { LoanReturnScheduleComponent } from './pages/new-loan-application/loan-return-schedule/loan-return-schedule.component';
 import { CashDepositComponent } from './pages/cash-deposit/cash-deposit.component';
+import { AccountStatusChangeComponent } from './pages/account-status-change/account-status-change.component';
 import { NewGroupMaintenaceComponent } from './pages/new-group-maintenace/new-group-maintenace.component';
 import { RiskyNonriskyLoanReportComponent } from './pages/reports/risky-nonrisky-loan-report/risky-nonrisky-loan-report.component';
 import { EstimatedMaturityIntReportComponent } from './pages/reports/estimated-maturity-int-report/estimated-maturity-int-report.component';
+import { DailyTransactionSummaryReportComponent } from './pages/reports/daily-transaction-summary-report/daily-transaction-summary-report.component';
+import { CashDisbursementReportComponent } from './pages/reports/cash-disbursement-report/cash-disbursement-report.component';
 import { NewCollectorsMaintenanceComponent } from './pages/new-collectors-maintenance/new-collectors-maintenance.component';
 import { CounterChequeBookComponent } from './pages/counter-cheque-book/counter-cheque-book.component';
+import { TransferDepositComponent } from './pages/transfer-deposit/transfer-deposit/transfer-deposit.component';
 import { ChequeBookIssueComponent } from './pages/cheque-book-issue/cheque-book-issue.component';
 
 const routes: Routes = [
@@ -119,8 +123,13 @@ const routes: Routes = [
   { path: 'withdrawal', component: PaymentTransactionWithdrawalComponent },
   { path: 'loan-return-schedule', component: LoanReturnScheduleComponent },
   { path: 'cash-deposit', component: CashDepositComponent },
+  { path: 'transfer-deposit', component: TransferDepositComponent },
+  { path: 'account-status-change', component: AccountStatusChangeComponent },
   { path: 'new-group-maintenance', component: NewGroupMaintenaceComponent },
-  { path: 'new-collector-maintenance', component: NewCollectorsMaintenanceComponent },
+  {
+    path: 'new-collector-maintenance',
+    component: NewCollectorsMaintenanceComponent,
+  },
   { path: 'counter-cheque-book', component: CounterChequeBookComponent },
   { path: 'cheque-book-issue', component: ChequeBookIssueComponent },
 
@@ -131,6 +140,14 @@ const routes: Routes = [
   {
     path: 'estimated-maturity-int.-report',
     component: EstimatedMaturityIntReportComponent,
+  },
+  {
+    path: 'daily-transaction-summary-report',
+    component: DailyTransactionSummaryReportComponent,
+  },
+  {
+    path: 'cash-disbursement/payment-report',
+    component: CashDisbursementReportComponent,
   },
 ];
 
