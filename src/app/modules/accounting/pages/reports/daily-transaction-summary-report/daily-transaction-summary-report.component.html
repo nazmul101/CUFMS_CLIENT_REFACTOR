@@ -1,0 +1,50 @@
+<app-accounting-wrapper>
+  <form
+    [formGroup]="DailyTransactionSummaryListForm"
+    class="mx-auto mt-1 mt-5 border col-md-7 main-container"
+  >
+    <p class="mt-1 bg-dark title">Daily Transaction Summary Report</p>
+
+    <div class="form-group row">
+      <label class="col-md-3 col-form-label">From date:</label>
+      <div class="col-md-3">
+        <input
+          id="dateFormat"
+          type="text"
+          class="form-control"
+          bsDatepicker
+          formControlName="IssueFromDate"
+          [bsConfig]="{ dateInputFormat: 'DD/MM/YYYY' }"
+          autocomplete="off"
+        />
+      </div>
+      <label class="col-md-3 col-form-label">To date:</label>
+      <div class="col-md-3">
+        <input
+          id="dateFormat"
+          type="text"
+          class="form-control"
+          bsDatepicker
+          formControlName="IssueToDate"
+          [bsConfig]="{ dateInputFormat: 'DD/MM/YYYY' }"
+          autocomplete="off"
+        />
+      </div>
+    </div>
+
+    <div class="buttons">
+      <button class="btn btn-success" (click)="getReportToken()">
+        Preview/Print
+      </button>
+    </div>
+  </form>
+  <iframe
+    [src]="iFrameUrl"
+    *ngIf="displayIFrame"
+    class="iframeStyle"
+    id="reportIFrame"
+    scrolling="no"
+  >
+    >
+  </iframe>
+</app-accounting-wrapper>

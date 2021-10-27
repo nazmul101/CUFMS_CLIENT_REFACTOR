@@ -116,7 +116,15 @@ export class CashDepositComponent implements OnInit , OnDestroy   {
   public onAmountReceived():void{
     var fValue=this.cashDepositForm.value;
     let refundAmount=fValue.AmountReceived- fValue.TotalAmount;
-    this.cashDepositForm.controls['RefundAmount'].setValue(refundAmount);
+    if(refundAmount<0){
+      alert("Invalid Amount Input")
+      this.cashDepositForm.controls['AmountReceived'].setValue('');
+      this.cashDepositForm.controls['RefundAmount'].setValue('');
+    }
+    else{
+      this.cashDepositForm.controls['RefundAmount'].setValue(refundAmount);
+    }
+    
   }
 
   public deleteItem(i:number){

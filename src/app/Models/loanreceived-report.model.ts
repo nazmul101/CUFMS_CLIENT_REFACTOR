@@ -10,6 +10,10 @@ export class LoanReceivedReportInputHelp {
   emIntAccountTypeList: IdDescription[];
 
   pmSlabAccountTypeList: IdDescription[];
+
+  cashDisbAccountTypeList: IdDescription[];
+
+  cashDisbTellerList: IdDescription[];
 }
 
 export class EstIntDetailsReportAccNoDetails {
