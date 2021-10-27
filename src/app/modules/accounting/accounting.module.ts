@@ -47,6 +47,7 @@ import { EstimatedMaturityIntReportComponent } from './pages/reports/estimated-m
 import { NewCollectorsMaintenanceComponent } from './pages/new-collectors-maintenance/new-collectors-maintenance.component';
 import { CounterChequeBookComponent } from './pages/counter-cheque-book/counter-cheque-book.component';
 import { ChequeBookIssueComponent } from './pages/cheque-book-issue/cheque-book-issue.component';
+import { MemberStatusChangeComponent } from './pages/member-status-change/member-status-change.component';
 
 @NgModule({
   declarations: [
@@ -92,6 +93,7 @@ import { ChequeBookIssueComponent } from './pages/cheque-book-issue/cheque-book-
     NewCollectorsMaintenanceComponent,
     CounterChequeBookComponent,
     ChequeBookIssueComponent,
+    MemberStatusChangeComponent,
   ],
   imports: [
     CommonModule,
