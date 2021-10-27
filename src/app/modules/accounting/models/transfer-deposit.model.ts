@@ -3,20 +3,25 @@ import { IdDescription } from "src/app/interfaces/id-description";
 
 
 export class TransferDepositViewModel{
-    Success:false;
-    Message:string;
-    MemberNo?:number;
-    MemType?:number;
-    MemRegNo?:number;
-    MemSubRegNo?:number;
-    PreMobile:string;
-    MemberName:string;
-    GLCashCode:string;
-    TotalAmount?:number;
-    FuncOpt:string;
-    AccountTypeId?:number;
-    VoucherNo?:number;
-    DepositTransactions: ITransferDepositTransactionModel[];
+    Success:false
+    Message:string
+    MemberNo?:number
+    MemType?:number
+    MemRegNo?:number
+    MemSubRegNo?:number
+    PreMobile:string
+    MemberName:string
+    GLCashCode:string
+    TotalAmount?:number
+    FuncOpt:string
+    AccountTypeId?:number
+    VoucherNo?:number
+    AccProductGLCode?:number
+    AccTypeClass?:number
+    AccountNo?:string
+    CorrAccountNo?:string
+    DepositTransactions: ITransferDepositTransactionModel[]
+    AccountDetails?:ITransferDepositAccountDetails
 }
 
 
@@ -40,6 +45,21 @@ export interface ITransferDepositTransactionModel{
     AccOldNumber?:string;
     AccPrevNumber?:string;
     Selected?:boolean;
+}
+
+export interface TransferDepositAccountViewModel{
+    Success?:boolean
+    Message?:string
+    AccTypeCode?:number
+    AccProductGLCode?:number
+    AccTypeClass?:number
+    AccountDetails?:ITransferDepositAccountDetails
+}
+
+export interface TransferDepositVoucherEventModel{
+    Success?:boolean
+    Message?:string
+    DepositTransactions: ITransferDepositTransactionModel[]
 }
 
 export interface TransferDepositAccountViewModel{
