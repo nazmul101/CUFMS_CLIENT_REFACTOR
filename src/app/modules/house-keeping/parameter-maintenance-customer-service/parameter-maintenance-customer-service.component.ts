@@ -4,8 +4,11 @@ import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { NgxSpinnerService } from 'ngx-spinner';
 import { ToastrService } from 'ngx-toastr';
 import { first } from 'rxjs/operators';
-import { AccountTypeClassModel, ParameterMaintenanceCustomerServiceDataTypeModel, ParameterMaintenanceCustomerServiceEnumModel, ParameterMaintenanceCustomerServiceGetDataTypeModel } from '../../Models/HoseKeepingModel';
+import { ParameterMaintenanceCustomerServiceDataTypeModel, ParameterMaintenanceCustomerServiceEnumModel, ParameterMaintenanceCustomerServiceGetDataTypeModel } from '../../Models/HoseKeepingModel';
 import { HouseKeepingService } from '../house-keeping.service';
+import { SlabMaintainService } from '../services/slab-maintain.service';
+import { SlabMaintainDepositAndSchemeComponent } from '../slab-maintain/slab-maintain-deposit-and-scheme/slab-maintain-deposit-and-scheme.component';
+import { SlabMaintainLoanComponent } from '../slab-maintain/slab-maintain-loan/slab-maintain-loan.component';
 
 @Component({
   selector: 'app-parameter-maintenance-customer-service',
@@ -24,6 +27,7 @@ export class ParameterMaintenanceCustomerServiceComponent implements OnInit {
     private spinner: NgxSpinnerService, 
     private toastr: ToastrService,
     private modalService: NgbModal,
+    private slabService: SlabMaintainService,
     ) { }
 
   ngOnInit(): void {
@@ -166,6 +170,11 @@ export class ParameterMaintenanceCustomerServiceComponent implements OnInit {
     this.CustomerServiceForm.controls['ShareGuaranteeMonth'].setValue(this.accTypeData.ShareGuaranteeMonth);
     this.CustomerServiceForm.controls['ShareGuaranteeNo'].setValue(this.accTypeData.ShareGuaranteeNo);
     this.CustomerServiceForm.controls['SurityPictureFrom'].setValue(this.accTypeData.SurityPictureFrom);
+    var title = this.dataList.find(x=> x.AccTypeCode == this.accTypeData.AccTypeCode).AccTypeDescription;
+    this.slabService.data.AccountTitle = title;
+    this.slabService.data.BenefitBy = this.accTypeData.BenefitBy;
+    this.slabService.data.TypeClass = this.accTypeData.AccTypeClass;
+    this.slabService.data.TypeCode = this.accTypeData.AccTypeCode;
     if(accType==0){
       this.accTypeData.BtnUpdate = false;
       this.CustomerServiceForm.controls['AccTypeCode'].setValue("");
@@ -192,14 +201,13 @@ export class ParameterMaintenanceCustomerServiceComponent implements OnInit {
 
   slabData(){
     console.log(this.accTypeData.AccTypeClass," ", this.accTypeData.BenefitBy);
-    if(this.accTypeData.AccTypeClass==5 && this.accTypeData.BenefitBy==2){
-
-    }
-    else if(this.accTypeData.AccTypeClass==7){
-      
+    if(this.accTypeData.AccTypeClass==7){
+      const modalRef = this.modalService.open(SlabMaintainLoanComponent,
+        { size: 'lg', backdrop: 'static', keyboard: false, windowClass:'my-modal' });
     }
     else{
-
+      const modalRef = this.modalService.open(SlabMaintainDepositAndSchemeComponent,
+        { size: 'lg', backdrop: 'static', keyboard: false, windowClass:'my-modal2' });
     }
   }
 }

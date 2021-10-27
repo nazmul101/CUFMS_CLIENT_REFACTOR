@@ -203,4 +203,21 @@ export class HouseKeepingService {
   public PerameterControlCustomerServiceUpdate(data:any){
     return this.httpClient.post(createUrl(`HouseKeeping/ParameterMaintenanceCustomerService/UpdateData`), data);
   }
+  public SlabMaintainHelpDataGet(data:any){
+    console.log(data);
+    return this.httpClient.post(createUrl(`HouseKeeping/SlabMaintain/GetInputHelpData`), data);
+  }
+  public SubmitSlabData(data:any){
+    console.log(data);
+    return this.httpClient.post(createUrl(`HouseKeeping/SlabMaintain/SubmitSlabData`), data);
+  }
+  public UpdateSlabData(data:any){
+    console.log(data);
+    return this.httpClient.post(createUrl(`HouseKeeping/SlabMaintain/UpdateSlabData`), data);
+  }
+  public DeleteSlabData(data:any){
+    console.log(data);
+    return this.httpClient.post(createUrl(`HouseKeeping/SlabMaintain/DeleteSlabData`), data);
+  }
 }
+
