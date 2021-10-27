@@ -126,6 +126,7 @@ export class AccountingService {
 
   // Special Function
 
+  // Account Status
   public getAccountTypeListInfo() {
     return this.httpClient.get(createUrl(`Accounting/AccountStatusChange/AccountType`));
   }
@@ -137,6 +138,30 @@ export class AccountingService {
   public GetMemberInformation(id) {
     return this.httpClient.get(createUrl(`Accounting/AccountStatusChange/MemberName?MemNo=${id}`));
   }
+
+  public GetAccountNumber(MemType,MemId,AccType) {
+    return this.httpClient.get(createUrl(`Accounting/AccountStatusChange/AccountNo?MemType=${MemType}&&MemId=${MemId}&&AccType=${AccType}`));
+  }
+
+  public GetAccountInfo(Id) {
+    return this.httpClient.get(createUrl(`Accounting/AccountStatusChange/AccountInfo?AccountNo=${Id}`));
+  }
+
+  public UpdateAccountStatus(data) {
+    return this.httpClient.post(createUrl(`Accounting/AccountStatusChange/UpdateAccountStatus`),data);
+  }
+
+  // Member Status
+
+  public getMemberTypeListInfo() {
+    return this.httpClient.get(createUrl(`Accounting/MemberStatusChange/MemberStatus`));
+  }
+
+  public UpdateMemberStatus(data) {
+    return this.httpClient.post(createUrl(`Accounting/MemberStatusChange/UpdateMemberStatus`),data);
+  }
+
+  // Special Function End
 
   // Get Collectors
 

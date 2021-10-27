@@ -38,6 +38,7 @@ import { NewCollectorsMaintenanceComponent } from './pages/new-collectors-mainte
 import { CounterChequeBookComponent } from './pages/counter-cheque-book/counter-cheque-book.component';
 import { TransferDepositComponent } from './pages/transfer-deposit/transfer-deposit/transfer-deposit.component';
 import { ChequeBookIssueComponent } from './pages/cheque-book-issue/cheque-book-issue.component';
+import { MemberStatusChangeComponent } from './pages/member-status-change/member-status-change.component';
 
 const routes: Routes = [
   { path: '', component: AccountingComponent },
@@ -125,6 +126,7 @@ const routes: Routes = [
   { path: 'cash-deposit', component: CashDepositComponent },
   { path: 'transfer-deposit', component: TransferDepositComponent },
   { path: 'account-status-change', component: AccountStatusChangeComponent },
+  { path: 'member-status-change', component: MemberStatusChangeComponent },
   { path: 'new-group-maintenance', component: NewGroupMaintenaceComponent },
   {
     path: 'new-collector-maintenance',
@@ -132,7 +134,6 @@ const routes: Routes = [
   },
   { path: 'counter-cheque-book', component: CounterChequeBookComponent },
   { path: 'cheque-book-issue', component: ChequeBookIssueComponent },
-
   {
     path: 'loan-risky/non-risky-balance-report',
     component: RiskyNonriskyLoanReportComponent,

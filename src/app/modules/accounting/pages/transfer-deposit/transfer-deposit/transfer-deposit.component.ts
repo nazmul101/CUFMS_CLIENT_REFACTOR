@@ -54,6 +54,8 @@ export class TransferDepositComponent implements OnInit , OnDestroy   {
       VoucherNo: new FormControl('', [Validators.required]),
       TotalAmount:new FormControl(0),
       MemType: new FormControl('0'),
+      AccProductGLCode: new FormControl('0'),
+      AccTypeClass: new FormControl('0'),
       DepositedAccountList: this.fb.array([])
     });
   }
@@ -95,6 +97,8 @@ export class TransferDepositComponent implements OnInit , OnDestroy   {
       this.accountViewModel=data;
       this.accountDetailsData=data.AccountDetails;
       this.cashDepositForm.controls['AccountNo'].setValue(data.AccountDetails.AccountNo);
+      this.cashDepositForm.controls['AccProductGLCode'].setValue(data.AccProductGLCode);
+      this.cashDepositForm.controls['AccTypeClass'].setValue(data.AccTypeClass);
       if(!data.Success){
         this.toaster.warning(data.Message);
         this.cashDepositForm.controls['AccountTypeId'].setValue(0);
@@ -102,6 +106,20 @@ export class TransferDepositComponent implements OnInit , OnDestroy   {
       }
       console.log(data);
       });
+  }
+
+
+  OnVoucherNoChange():void{
+    this.spinner.show();
+    var fValue=this.cashDepositForm.value as TransferDepositViewModel;
+    fValue.AccountDetails=this.accountDetailsData;
+    this.pService.OnVoucherNoChange(fValue).pipe(takeUntil(this.destroy$)).subscribe(data => {
+      this.spinner.hide();
+      console.log(data);
+      if(!data.Success){
+        this.toaster.warning(data.Message);
+      }
+    });
   }
 
   public addItem(x:ITransferDepositTransactionModel): void {
