@@ -4,7 +4,7 @@ import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
 import { NgxSpinnerService } from 'ngx-spinner';
 import { ToastrService } from 'ngx-toastr';
 import { first } from 'rxjs/operators';
-import { SlabGvDetails52Model, SlabGvDetailsModel, SlabMaintainDepositAndSchemeLoadDataModel, SlabMaintainInsertDataModel, SlabMaintainPrematureInsertDataModel } from 'src/app/modules/Models/HoseKeepingModel';
+import { AccountTypeClassModel, SlabGvDetails52Model, SlabGvDetailsModel, SlabMaintainDepositAndSchemeLoadDataModel, SlabMaintainInsertDataModel, SlabMaintainPrematureInsertDataModel } from 'src/app/modules/Models/HoseKeepingModel';
 import { HouseKeepingService } from '../../house-keeping.service';
 import { SlabMaintainService } from '../../services/slab-maintain.service';
 
@@ -21,6 +21,7 @@ export class SlabMaintainDepositAndSchemeComponent implements OnInit {
   btnUpdatePre:boolean =  false;
   btnDelete:boolean = false;
   SlabMaintainLoanForm: FormGroup;
+  memberTypeEnum:AccountTypeClassModel[]=[];
   slabMaintainLoadData:SlabMaintainDepositAndSchemeLoadDataModel=new SlabMaintainDepositAndSchemeLoadDataModel();
   constructor(
     public activeModal: NgbActiveModal,
@@ -62,6 +63,9 @@ export class SlabMaintainDepositAndSchemeComponent implements OnInit {
       console.log(this.slabMaintainLoadData);
     }, err => {
       this.spinner.hide();
+    })
+    this.houseKeepingService.SlabMaintainEnumData().pipe(first()).subscribe((x:any)=>{
+      this.memberTypeEnum = x;
     })
   }
   submitSlabData(){

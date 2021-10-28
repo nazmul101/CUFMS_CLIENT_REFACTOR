@@ -4,7 +4,7 @@ import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
 import { NgxSpinnerService } from 'ngx-spinner';
 import { ToastrService } from 'ngx-toastr';
 import { first } from 'rxjs/operators';
-import { SlabGvDetails7Model, SlabMaintainHelpModel } from 'src/app/modules/Models/HoseKeepingModel';
+import { AccountTypeClassModel, SlabGvDetails7Model, SlabMaintainHelpModel } from 'src/app/modules/Models/HoseKeepingModel';
 import { HouseKeepingService } from '../../house-keeping.service';
 import { SlabMaintainService } from '../../services/slab-maintain.service';
 
@@ -19,6 +19,7 @@ export class SlabMaintainLoanComponent implements OnInit {
   btnUpdate:boolean =  false;
   btnDelete:boolean = false;
   SlabMaintainLoanForm: FormGroup;
+  memberTypeEnum:AccountTypeClassModel[]=[];
   constructor( 
     public activeModal: NgbActiveModal,
     private slabService: SlabMaintainService,
@@ -37,6 +38,9 @@ export class SlabMaintainLoanComponent implements OnInit {
       this.dataList = x.GvDetails7;
     }, err => {
       this.spinner.hide();
+    })
+    this.houseKeepingService.SlabMaintainEnumData().pipe(first()).subscribe((x:any)=>{
+      this.memberTypeEnum = x;
     })
   }
   initializeForm(){

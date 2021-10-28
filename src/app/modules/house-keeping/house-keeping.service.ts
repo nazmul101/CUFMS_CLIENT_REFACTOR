@@ -225,5 +225,8 @@ export class HouseKeepingService {
   public UpdatePrematureSlabData(data:any){
     return this.httpClient.post(createUrl(`HouseKeeping/SlabMaintain/UpdatePrematureSlabData`), data);
   }
+  public SlabMaintainEnumData(){
+    return this.httpClient.get(createUrl(`HouseKeeping/SlabMaintain/SlabMaintainEnumData`));
+  }
 }
 

@@ -296,7 +296,6 @@ export class SlabMaintainDepositAndSchemeLoadDataModel{
   GvDetails7: SlabGvDetails7Model[]=[];
   GvDetails52: SlabGvDetails52Model[]=[];
   InterestRateVisible: boolean = false;
-  MemberTypeEnum: null;
   MonthBelow: number;
   MonthBelowVisible: boolean = false;
   PenalAmount: number;

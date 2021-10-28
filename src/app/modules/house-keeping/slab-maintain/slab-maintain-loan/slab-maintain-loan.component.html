@@ -21,10 +21,8 @@
         <div class="col-md-3 mt-2">
             <select formControlName="SlabFlag" class="form-control  mt-0 pt-0">
                 <option value="0" class="mt-0 pt-0">-Select-</option>
-                <option value="1" class="mt-0 pt-0">Member</option>
-                <option value="2" class="mt-0 pt-0">Non Member</option>
-                <!-- <option *ngFor="let item of dataList" [value]="item.AccTypeCode"  class="mt-0 pt-0"> {{item.AccTypeDescription}}
-                </option> -->
+                <option *ngFor="let item of memberTypeEnum" [value]="item.Id"  class="mt-0 pt-0"> {{item.Description}}
+                </option>
             </select>
         </div>
         <div  class="col-md-3 mt-2">
