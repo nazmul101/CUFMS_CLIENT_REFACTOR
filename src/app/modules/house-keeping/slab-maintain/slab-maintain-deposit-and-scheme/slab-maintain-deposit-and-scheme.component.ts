@@ -21,7 +21,7 @@ export class SlabMaintainDepositAndSchemeComponent implements OnInit {
   btnUpdatePre:boolean =  false;
   btnDelete:boolean = false;
   SlabMaintainLoanForm: FormGroup;
-  slabMaintainLoadData:SlabMaintainDepositAndSchemeLoadDataModel;
+  slabMaintainLoadData:SlabMaintainDepositAndSchemeLoadDataModel=new SlabMaintainDepositAndSchemeLoadDataModel();
   constructor(
     public activeModal: NgbActiveModal,
     private slabService: SlabMaintainService,
@@ -65,140 +65,230 @@ export class SlabMaintainDepositAndSchemeComponent implements OnInit {
     })
   }
   submitSlabData(){
-    var data = new SlabMaintainInsertDataModel();
-    data.BenefitAmount = this.SlabMaintainLoanForm.value.BenefitAmount;
-    data.BonusAmount = this.SlabMaintainLoanForm.value.BonusAmount;
-    data.PenalAmount = this.SlabMaintainLoanForm.value.PenalAmount;
-    data.PensionInterestRate = this.SlabMaintainLoanForm.value.PensionInterestRate;
-    data.PensionRecord = this.SlabMaintainLoanForm.value.PensionRecord;
-    data.PeriodMonth = this.SlabMaintainLoanForm.value.PeriodMonth;
-    data.SlabFlag = this.SlabMaintainLoanForm.value.SlabFlag;
-    data.TypeClass = this.SlabMaintainLoanForm.value.TypeClass;
-    data.TypeCode = this.SlabMaintainLoanForm.value.TypeCode;
-    if(this.dataList.length!=0){
-      var selectedCode = this.dataList.find(x=> x.AtyFlag==data.SlabFlag && x.AtyIntRate==data.PensionInterestRate && x.AtyPeriod==data.PeriodMonth )
-      if(selectedCode){
-        this.toastr.error("This data is already in the list!", "Error");
-      }
-      else{
-        this.houseKeepingService.SubmitSlabData(data).pipe(first()).subscribe((x: any) => {
-          console.log(x);
-          if(x==1){
-            this.toastr.success("Data submitted successfully!", "Success");
-            this.loadData();
-            this.initializeForm();
-          }
-          else{
-            this.toastr.error("Error Data didn't submit!", "Error");
-          }
-        }, err => {
-          this.spinner.hide();
-        })
-      }
+    if(this.SlabMaintainLoanForm.value.SlabFlag=="" || this.SlabMaintainLoanForm.value.SlabFlag=="0"){
+      this.toastr.error("Please Select Member Type!", "Error");
     }
     else{
-      var selectedCode2 = this.dataList52.find(x=> x.AtyFlag==data.SlabFlag && x.AtyIntRate==data.PensionInterestRate && x.AtyPeriod==data.PeriodMonth )
-      if(selectedCode2){
-        this.toastr.error("This data is already in the list!", "Error");
-      }
-      else{
-        this.houseKeepingService.SubmitSlabData(data).pipe(first()).subscribe((x: any) => {
-          console.log(x);
-          if(x==1){
-            this.toastr.success("Data submitted successfully!", "Success");
-            this.loadData();
-            this.initializeForm();
+      if(confirm("Are you you want to save information?")){
+        var data = new SlabMaintainInsertDataModel();
+        data.BenefitAmount = this.SlabMaintainLoanForm.value.BenefitAmount;
+        data.BonusAmount = this.SlabMaintainLoanForm.value.BonusAmount;
+        data.PenalAmount = this.SlabMaintainLoanForm.value.PenalAmount;
+        data.PensionInterestRate = this.SlabMaintainLoanForm.value.PensionInterestRate;
+        data.PensionRecord = this.SlabMaintainLoanForm.value.PensionRecord;
+        data.PeriodMonth = this.SlabMaintainLoanForm.value.PeriodMonth;
+        data.SlabFlag = this.SlabMaintainLoanForm.value.SlabFlag;
+        data.TypeClass = this.SlabMaintainLoanForm.value.TypeClass;
+        data.TypeCode = this.SlabMaintainLoanForm.value.TypeCode;
+        if(this.dataList.length!=0){
+          var selectedCode = this.dataList.find(x=> x.AtyFlag==data.SlabFlag && x.AtyIntRate==data.PensionInterestRate && x.AtyPeriod==data.PeriodMonth )
+          if(selectedCode){
+            this.toastr.error("This data is already in the list!", "Error");
           }
           else{
-            this.toastr.error("Error Data didn't submit!", "Error");
+            this.houseKeepingService.SubmitSlabData(data).pipe(first()).subscribe((x: any) => {
+              console.log(x);
+              if(x==1){
+                this.toastr.success("Data submitted successfully!", "Success");
+                this.loadData();
+                this.initializeForm();
+              }
+              else{
+                this.toastr.error("Error Data didn't submit!", "Error");
+              }
+            }, err => {
+              this.spinner.hide();
+            })
           }
-        }, err => {
-          this.spinner.hide();
-        })
+        }
+        else{
+          var selectedCode2 = this.dataList52.find(x=> x.AtyFlag==data.SlabFlag && x.AtyIntRate==data.PensionInterestRate && x.AtyPeriod==data.PeriodMonth )
+          if(selectedCode2){
+            this.toastr.error("This data is already in the list!", "Error");
+          }
+          else{
+            this.houseKeepingService.SubmitSlabData(data).pipe(first()).subscribe((x: any) => {
+              console.log(x);
+              if(x==1){
+                this.toastr.success("Data submitted successfully!", "Success");
+                this.loadData();
+                this.initializeForm();
+              }
+              else{
+                this.toastr.error("Error Data didn't submit!", "Error");
+              }
+            }, err => {
+              this.spinner.hide();
+            })
+          }
+        }
       }
     }
   }
 
   setUpdateData(data:any){
     console.log(data);
-    this.SlabMaintainLoanForm.controls['SlabFlag'].setValue(data.AtyFlag);
-    this.SlabMaintainLoanForm.controls['PensionRecord'].setValue(data.AtyRecords);
-    this.SlabMaintainLoanForm.controls['PeriodMonth'].setValue(data.AtyPeriod);
-    this.SlabMaintainLoanForm.controls['BenefitAmount'].setValue(data.AtyMatureAmt);
-    this.SlabMaintainLoanForm.controls['PensionInterestRate'].setValue(data.AtyIntRate);
-    this.SlabMaintainLoanForm.controls['PenalAmount'].setValue(data.AtyPenalAmt);
-    this.SlabMaintainLoanForm.controls['BonusAmount'].setValue(data.AtyBonusAmt);
-    this.btnUpdate = true;
+    
+    if(Number(data.AtyRecords)==99){
+      this.SlabMaintainLoanForm.controls['InterestRate'].setValue(data.AtyIntRate);
+      this.SlabMaintainLoanForm.controls['MonthBelow'].setValue(data.AtyPeriod);
+      this.SlabMaintainLoanForm.controls['SlabFlag'].setValue(data.AtyFlag);
+
+      this.SlabMaintainLoanForm.controls['InterestRate'].enable();
+
+      this.SlabMaintainLoanForm.controls['SlabFlag'].disable();
+      this.SlabMaintainLoanForm.controls['PensionRecord'].disable();
+      this.SlabMaintainLoanForm.controls['PeriodMonth'].disable();
+      this.SlabMaintainLoanForm.controls['BenefitAmount'].disable();
+      this.SlabMaintainLoanForm.controls['PenalAmount'].disable();
+      this.SlabMaintainLoanForm.controls['BonusAmount'].disable();
+      this.SlabMaintainLoanForm.controls['MonthBelow'].disable();
+      this.SlabMaintainLoanForm.controls['PensionInterestRate'].disable();
+      this.btnUpdatePre = true;
+    }
+    else{
+      this.SlabMaintainLoanForm.controls['SlabFlag'].setValue(data.AtyFlag);
+      this.SlabMaintainLoanForm.controls['PensionRecord'].setValue(data.AtyRecords);
+      this.SlabMaintainLoanForm.controls['PeriodMonth'].setValue(data.AtyPeriod);
+      this.SlabMaintainLoanForm.controls['BenefitAmount'].setValue(data.AtyMatureAmt);
+      this.SlabMaintainLoanForm.controls['PenalAmount'].setValue(data.AtyPenalAmt);
+      this.SlabMaintainLoanForm.controls['BonusAmount'].setValue(data.AtyBonusAmt);
+
+      this.SlabMaintainLoanForm.controls['PensionInterestRate'].setValue(data.AtyIntRate);
+      this.SlabMaintainLoanForm.controls['PensionInterestRate'].enable();
+
+      this.SlabMaintainLoanForm.controls['SlabFlag'].disable();
+      this.SlabMaintainLoanForm.controls['PensionRecord'].disable();
+      this.SlabMaintainLoanForm.controls['PeriodMonth'].disable();
+      this.SlabMaintainLoanForm.controls['BenefitAmount'].disable();
+      this.SlabMaintainLoanForm.controls['PenalAmount'].disable();
+      this.SlabMaintainLoanForm.controls['BonusAmount'].disable();
+      this.SlabMaintainLoanForm.controls['MonthBelow'].disable();
+      this.SlabMaintainLoanForm.controls['InterestRate'].disable();
+      this.btnUpdate = true;
+    }
+    
   }
 
   deleteSlabData(value:any){
-    console.log("this is value", value);
-    var data = new SlabMaintainInsertDataModel();
-    data.BenefitAmount = value.AtyMatureAmt;
-    data.BonusAmount = value.AtyBonusAmt;
-    data.PenalAmount = value.AtyPenalAmt;
-    data.PensionInterestRate = value.AtyIntRate;
-    data.PensionRecord = value.AtyRecords;
-    data.PeriodMonth = value.AtyPeriod;
-    data.SlabFlag = value.AtyFlag;
-    data.TypeClass = this.slabService.data.TypeClass;
-    data.TypeCode = this.slabService.data.TypeCode;
-    this.houseKeepingService.DeleteSlabData(data).pipe(first()).subscribe((x: any) => {
-      console.log(x);
-      if(x==1){
-        this.toastr.success("Data deleted successfully!", "Success");
-        this.loadData();
-        this.initializeForm();
-      }
-      else{
-        this.toastr.error("Error Data didn't deleted!", "Error");
-      }
-    }, err => {
-      this.spinner.hide();
-    })
+    if(confirm("Are you you want to delete information?")){
+      var data = new SlabMaintainInsertDataModel();
+      data.BenefitAmount = value.AtyMatureAmt;
+      data.BonusAmount = value.AtyBonusAmt;
+      data.PenalAmount = value.AtyPenalAmt;
+      data.PensionInterestRate = value.AtyIntRate;
+      data.PensionRecord = value.AtyRecords;
+      data.PeriodMonth = value.AtyPeriod;
+      data.SlabFlag = value.AtyFlag;
+      data.TypeClass = this.slabService.data.TypeClass;
+      data.TypeCode = this.slabService.data.TypeCode;
+      this.houseKeepingService.DeleteSlabData(data).pipe(first()).subscribe((x: any) => {
+        console.log("this is x",x);
+        if(x==1){
+          this.toastr.success("Data deleted successfully!", "Success");
+          this.loadData();
+          this.initializeForm();
+        }
+        else{
+          this.toastr.error("Error Data didn't deleted!", "Error");
+        }
+      }, err => {
+        this.spinner.hide();
+      })
+    }
   }
 
   updateSlabData(){
-    var data = new SlabMaintainInsertDataModel();
-    console.log(this.SlabMaintainLoanForm.value);
-    data.BenefitAmount = this.SlabMaintainLoanForm.value.BenefitAmount;
-    data.BonusAmount = this.SlabMaintainLoanForm.value.BonusAmount;
-    data.PenalAmount = this.SlabMaintainLoanForm.value.PenalAmount;
-    data.PensionInterestRate = this.SlabMaintainLoanForm.value.PensionInterestRate;
-    data.PensionRecord = this.SlabMaintainLoanForm.value.PensionRecord;
-    data.PeriodMonth = this.SlabMaintainLoanForm.value.PeriodMonth;
-    data.SlabFlag = this.SlabMaintainLoanForm.value.SlabFlag;
-    data.TypeClass = this.SlabMaintainLoanForm.value.TypeClass;
-    data.TypeCode = this.SlabMaintainLoanForm.value.TypeCode;
-    this.houseKeepingService.UpdateSlabData(data).pipe(first()).subscribe((x: any) => {
-      console.log(x);
-      if(x==1){
-        this.toastr.success("Data updated successfully!", "Success");
-        this.loadData();
-        this.initializeForm();
-        this.btnUpdate = false;
+    if(this.SlabMaintainLoanForm.value.SlabFlag=="" || this.SlabMaintainLoanForm.value.SlabFlag=="0"){
+      this.toastr.error("Please Select Member Type!", "Error");
+    }
+    else{
+      if(confirm("Are you you want to save information?")){
+        var data = new SlabMaintainInsertDataModel();
+        console.log(this.SlabMaintainLoanForm.value);
+        data.BenefitAmount = this.SlabMaintainLoanForm.value.BenefitAmount;
+        data.BonusAmount = this.SlabMaintainLoanForm.value.BonusAmount;
+        data.PenalAmount = this.SlabMaintainLoanForm.value.PenalAmount;
+        data.PensionInterestRate = this.SlabMaintainLoanForm.value.PensionInterestRate;
+        data.PensionRecord = this.SlabMaintainLoanForm.value.PensionRecord;
+        data.PeriodMonth = this.SlabMaintainLoanForm.value.PeriodMonth;
+        data.SlabFlag = this.SlabMaintainLoanForm.value.SlabFlag;
+        data.TypeClass = this.SlabMaintainLoanForm.value.TypeClass;
+        data.TypeCode = this.SlabMaintainLoanForm.value.TypeCode;
+        this.houseKeepingService.UpdateSlabData(data).pipe(first()).subscribe((x: any) => {
+          console.log(x);
+          if(x==1){
+            this.toastr.success("Data updated successfully!", "Success");
+            this.loadData();
+            this.initializeForm();
+            this.btnUpdate = false;
+            this.btnUpdatePre = false;
+          }
+          else{
+            this.toastr.error("Error Data didn't updated!", "Error");
+          }
+        }, err => {
+          this.spinner.hide();
+        })
       }
-      else{
-        this.toastr.error("Error Data didn't updated!", "Error");
-      }
-    }, err => {
-      this.spinner.hide();
-    })
+    }
+    
   }
 
   submitPrematureData(){
-    var data = new SlabMaintainPrematureInsertDataModel();
-    data.InterestRate = this.SlabMaintainLoanForm.value.InterestRate;
-    data.MonthBelow = this.SlabMaintainLoanForm.value.MonthBelow;
-    data.SlabFlag = this.SlabMaintainLoanForm.value.SlabFlag;
-    data.TypeCode = this.slabService.data.TypeCode;
+    if(this.SlabMaintainLoanForm.value.SlabFlag=="" || this.SlabMaintainLoanForm.value.SlabFlag=="0"){
+      this.toastr.error("Please Select Member Type!", "Error");
+    }
+    else{
+      if(confirm("Are you you want to save information?")){
+        var data = new SlabMaintainPrematureInsertDataModel();
+        data.InterestRate = this.SlabMaintainLoanForm.value.InterestRate;
+        data.MonthBelow = this.SlabMaintainLoanForm.value.MonthBelow;
+        data.SlabFlag = this.SlabMaintainLoanForm.value.SlabFlag;
+        data.TypeCode = this.slabService.data.TypeCode;
+        this.houseKeepingService.SubmitPrematureSlabData(data).pipe(first()).subscribe((x: any) => {
+          if(x==1){
+            this.toastr.success("Data submitted successfully!", "Success");
+            this.loadData();
+            this.initializeForm();
+          }
+          else{
+            this.toastr.error("Error Data didn't submit!", "Error");
+          }
+        }, err => {
+          this.spinner.hide();
+        })
+      }
+    }
   }
 
   updatePrematureData(){
-    var data = new SlabMaintainPrematureInsertDataModel();
-    data.InterestRate = this.SlabMaintainLoanForm.value.InterestRate;
-    data.MonthBelow = this.SlabMaintainLoanForm.value.MonthBelow;
-    data.SlabFlag = this.SlabMaintainLoanForm.value.SlabFlag;
-    data.TypeCode = this.slabService.data.TypeCode;
+    if(this.SlabMaintainLoanForm.value.SlabFlag=="" || this.SlabMaintainLoanForm.value.SlabFlag=="0"){
+      this.toastr.error("Please Select Member Type!", "Error");
+    }
+    else{
+      if(confirm("Are you you want to save information?")){
+        var data = new SlabMaintainPrematureInsertDataModel();
+        data.InterestRate = this.SlabMaintainLoanForm.value.InterestRate;
+        data.MonthBelow = this.SlabMaintainLoanForm.value.MonthBelow;
+        data.SlabFlag = this.SlabMaintainLoanForm.value.SlabFlag;
+        data.TypeCode = this.slabService.data.TypeCode;
+        this.houseKeepingService.UpdatePrematureSlabData(data).pipe(first()).subscribe((x: any) => {
+          if(x==1){
+            this.toastr.success("Data updated successfully!", "Success");
+            this.loadData();
+            this.initializeForm();
+            this.btnUpdate = false;
+            this.btnUpdatePre = false;
+          }
+          else{
+            this.toastr.error("Error Data didn't submit!", "Error");
+          }
+        }, err => {
+          this.spinner.hide();
+        })
+      }
+      
+    }
   }
 }

@@ -219,5 +219,11 @@ export class HouseKeepingService {
     console.log(data);
     return this.httpClient.post(createUrl(`HouseKeeping/SlabMaintain/DeleteSlabData`), data);
   }
+  public SubmitPrematureSlabData(data:any){
+    return this.httpClient.post(createUrl(`HouseKeeping/SlabMaintain/SubmitPrematureSlabData`), data);
+  }
+  public UpdatePrematureSlabData(data:any){
+    return this.httpClient.post(createUrl(`HouseKeeping/SlabMaintain/UpdatePrematureSlabData`), data);
+  }
 }
 

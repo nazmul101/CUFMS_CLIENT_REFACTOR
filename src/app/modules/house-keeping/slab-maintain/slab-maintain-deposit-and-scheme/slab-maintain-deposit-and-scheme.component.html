@@ -10,7 +10,7 @@
         <div class="col-md-2 mt-2">
             <label class="h6">Mem. Type</label>
         </div>
-        <div class="col-md-1 mt-2 ml-0 pl-0">
+        <div *ngIf="slabMaintainLoadData.RecordVisible" class="col-md-1 mt-2 ml-0 pl-0">
             <label class="h6">Deposit</label>
         </div>
         <div class="col-md-1 mt-2 ml-1 pl-0">
@@ -19,13 +19,13 @@
         <div class="col-md-1 mt-2 ml-1 pl-0">
             <label class="h6">Int.Rate</label>
         </div>
-        <div class="col-md-1 mt-2 ml-0 pl-0 pr-0 mr-0">
-            <label class="h6">Benefit Amt</label>
+        <div *ngIf="slabMaintainLoadData.BenefitAmountVisible" class="col-md-1 mt-2 ml-0 pl-0 pr-0 mr-0">
+            <label class="h6">Maturity Amt</label>
         </div>
-        <div class="col-md-1 mt-2 ml-1 pl-0 pr-0 mr-0">
+        <div *ngIf="slabMaintainLoadData.PenalAmountVisible" class="col-md-1 mt-2 ml-1 pl-0 pr-0 mr-0">
             <label class="h6">Penal Amt</label>
         </div>
-        <div class="col-md-1 mt-2 ml-0 pl-0 pr-0 mr-0">
+        <div *ngIf="slabMaintainLoadData.BonusAmountVisible" class="col-md-1 mt-2 ml-0 pl-0 pr-0 mr-0">
             <label class="h6">Bonus Amt</label>
         </div>
     </div>
@@ -39,7 +39,7 @@
                 </option> -->
             </select>
         </div>
-        <div  class="col-md-1 mt-2 ml-0 pl-0 mr-0 pr-0">
+        <div *ngIf="slabMaintainLoadData.RecordVisible" class="col-md-1 mt-2 ml-0 pl-0 mr-0 pr-0">
             <input formControlName="PensionRecord" type="text" class="form-control desc-input" >
         </div>
         <div class="col-md-1 mt-2 ml-1 pl-0 mr-0 pr-0">
@@ -48,13 +48,13 @@
         <div class="col-md-1 mt-2 ml-1 pl-0 mr-0 pr-0">
             <input formControlName="PensionInterestRate" appOnlyNumber type="text" class="form-control desc-input" >
         </div>
-        <div class="col-md-1 mt-2 ml-1 pl-0 mr-0 pr-0">
+        <div *ngIf="slabMaintainLoadData.BenefitAmountVisible" class="col-md-1 mt-2 ml-1 pl-0 mr-0 pr-0">
             <input formControlName="BenefitAmount" appOnlyNumber type="text" class="form-control desc-input" >
         </div>
-        <div class="col-md-1 mt-2 ml-1 pl-0 mr-0 pr-0">
+        <div *ngIf="slabMaintainLoadData.PenalAmountVisible" class="col-md-1 mt-2 ml-1 pl-0 mr-0 pr-0">
             <input formControlName="PenalAmount" appOnlyNumber type="text" class="form-control desc-input" >
         </div>
-        <div class="col-md-1 mt-2 ml-1 pl-0 mr-0 pr-0">
+        <div *ngIf="slabMaintainLoadData.BonusAmountVisible" class="col-md-1 mt-2 ml-1 pl-0 mr-0 pr-0">
             <input formControlName="BonusAmount" appOnlyNumber type="text" class="form-control desc-input" >
         </div>
         <div *ngIf="!btnUpdate" class="col-md-1 pt-0">
@@ -83,10 +83,10 @@
                 <input formControlName="InterestRate" appOnlyNumber type="text" class="form-control desc-input" >
             </div>
             <div *ngIf="!btnUpdatePre" class="col-md-2 pt-0">
-                <button class="btn btn-primary pt-1">Submit</button>
+                <button (click)="submitPrematureData()"  class="btn btn-primary pt-1">Submit</button>
             </div>
             <div *ngIf="btnUpdatePre" class="col-md-1 pt-0">
-                <button  class="btn btn-primary pt-1">Update</button>
+                <button (click)="updatePrematureData()"  class="btn btn-primary pt-1">Update</button>
             </div>
         </div>
     </div>
@@ -112,8 +112,8 @@
                 <td class="text-center">{{item.AtyIntRate}}</td>
                 <td class="text-center">{{item.AtyPenalAmt}}</td>
                 <td class="text-center">{{item.AtyBonusAmt}}</td>
-                <td class="text-center"><button (click)="setUpdateData(item)" style='font-size:16px' class='far mx-auto'>&#xf044;</button></td>
-                <td class="pl-0 ml-0"><button (click)="deleteSlabData(item)" type="button" class="close ml-0 pl-0" aria-label="Close">&times;</button></td>
+                <td class="text-center"><button (click)="setUpdateData(item)"  style='font-size:16px' class='far mx-auto'>&#xf044;</button></td>
+                <td class="pl-0 ml-0"><button (click)="deleteSlabData(item)"  type="button" class="close ml-0 pl-0" aria-label="Close">&times;</button></td>
             </tr>
         </table>
     </div>

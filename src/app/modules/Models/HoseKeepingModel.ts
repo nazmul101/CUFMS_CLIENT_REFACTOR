@@ -283,38 +283,38 @@ export class SlabGvDetails7Model{
 
 export class SlabMaintainDepositAndSchemeLoadDataModel{
   BenefitAmount: string;
-  BenefitAmountVisible: boolean;
+  BenefitAmountVisible: boolean = false;
   BonusAmount: number;
-  BonusAmountVisible: boolean;
-  BtnDelete: boolean;
-  BtnPreDelete: boolean;
-  BtnPreSubmit: boolean;
-  BtnPreUpdate: boolean;
-  BtnSubmit: boolean;
-  BtnUpdate: boolean;
+  BonusAmountVisible: boolean = false;
+  BtnDelete: boolean = false;
+  BtnPreDelete: boolean = false;
+  BtnPreSubmit: boolean = false;
+  BtnPreUpdate: boolean = false;
+  BtnSubmit: boolean = false;
+  BtnUpdate: boolean = false;
   GvDetails: SlabGvDetailsModel[]=[];
   GvDetails7: SlabGvDetails7Model[]=[];
   GvDetails52: SlabGvDetails52Model[]=[];
-  InterestRateVisible: boolean
-  MemberTypeEnum: null
+  InterestRateVisible: boolean = false;
+  MemberTypeEnum: null;
   MonthBelow: number;
-  MonthBelowVisible: boolean;
+  MonthBelowVisible: boolean = false;
   PenalAmount: number;
-  PenalAmountVisible: boolean;
+  PenalAmountVisible: boolean = false;
   PensionInterestRate: number;
-  PensionInterestRateVisible: boolean;
+  PensionInterestRateVisible: boolean = false;
   PensionRecord: number;
-  PensionRecordVisible: boolean;
+  PensionRecordVisible: boolean = false;
   PeriodMonth: number;
-  PeriodMonthVisible: boolean;
+  PeriodMonthVisible: boolean = false;
   PreInterestRate: number;
-  PreInterestRateVisible: boolean;
-  PrematureHeadVisible: boolean;
-  PrematureVisible: boolean;
+  PreInterestRateVisible: boolean = false;
+  PrematureHeadVisible: boolean = false;
+  PrematureVisible: boolean = false;
   Record: number;
-  RecordVisible: boolean;
+  RecordVisible: boolean = false;
   SlabFlag: number;
-  SlabFlagVisible: boolean;
+  SlabFlagVisible: boolean = false;
 }
 
 export class SlabMaintainInsertDataModel{
