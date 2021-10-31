@@ -14,6 +14,8 @@ export class LoanReceivedReportInputHelp {
   cashDisbAccountTypeList: IdDescription[];
 
   cashDisbTellerList: IdDescription[];
+
+  frmDateMemStat: string;
 }
 
 export class EstIntDetailsReportAccNoDetails {
