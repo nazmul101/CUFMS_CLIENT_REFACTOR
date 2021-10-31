@@ -6,10 +6,12 @@ import { ToastrService } from 'ngx-toastr';
 import { TransferDepositViewModel,
           TransferDepositInputHelp,  
           ITransferDepositAccountDetails, 
-          ITransferDepositTransactionModel } from '../../../models/transfer-deposit.model';
+          ITransferDepositTransactionModel, 
+          TransferDepositAccountViewModel} from '../../../models/transfer-deposit.model';
 import { NgxSpinnerService } from 'ngx-spinner';
 import { TransferDepositService } from 'src/app/services/transfer-deposit.service';
 import { takeUntil } from 'rxjs/operators';
+import { SelectListFilter } from 'src/app/filters/select-list-filter';
 
 
 @Component({
@@ -22,16 +24,15 @@ export class TransferDepositComponent implements OnInit , OnDestroy   {
   private destroy$: Subject<void> = new Subject<void>();
   public inputHelpData:TransferDepositInputHelp=new TransferDepositInputHelp();
   public detailsData:TransferDepositViewModel=new TransferDepositViewModel(); 
-  public accountDetailsData:ITransferDepositAccountDetails; 
+  public accountViewModel:TransferDepositAccountViewModel; 
+  public accountDetailsData: ITransferDepositAccountDetails;
   public DepositedAccountList: FormArray;
 
   constructor(private fb: FormBuilder,
     private toaster: ToastrService,
     private pService: TransferDepositService,
     private spinner: NgxSpinnerService) {
-      this.accountDetailsData={
-        Success:true
-      }
+      this.accountDetailsData={Success:true};
   }
 
   ngOnInit(): void {
@@ -47,11 +48,14 @@ export class TransferDepositComponent implements OnInit , OnDestroy   {
   private initializeForm() {
     this.cashDepositForm = this.fb.group({
       AccountTypeCode:new FormControl('', [Validators.required]),
-      AccountType: new FormControl('0'),
+      AccountTypeId: new FormControl('0'),
       AccountNo: new FormControl(''),
       MemberNo: new FormControl('', [Validators.required]),
       VoucherNo: new FormControl('', [Validators.required]),
       TotalAmount:new FormControl(0),
+      MemType: new FormControl('0'),
+      AccProductGLCode: new FormControl('0'),
+      AccTypeClass: new FormControl('0'),
       DepositedAccountList: this.fb.array([])
     });
   }
@@ -67,8 +71,72 @@ export class TransferDepositComponent implements OnInit , OnDestroy   {
     });
   }
 
-  onAccountTypeChange(value:number):void{
   
+  onMemberChange():void{
+    this.spinner.show();
+    var fValue=this.cashDepositForm.value;
+    this.pService.GetDetailsByMember(fValue.MemberNo).pipe(takeUntil(this.destroy$)).subscribe(data => {
+      this.spinner.hide();
+      this.detailsData=data;
+      this.cashDepositForm.controls['MemType'].setValue(data.MemType);
+      if(!data.Success){
+        this.toaster.warning(data.Message);
+      }
+    });
+  }
+
+
+  onAccountTypeChange(value:number):void{
+    var item= new SelectListFilter().getItem(this.inputHelpData.AccountTypeList,value);
+    this.cashDepositForm.controls['AccountTypeId'].setValue(item!=null?item.Id:0);
+    this.cashDepositForm.controls['AccountTypeCode'].setValue(item!=null?item.Id.toString():'');
+
+    var fValue=this.cashDepositForm.value;
+    this.pService.OnAccountTypeChange(fValue).pipe(takeUntil(this.destroy$)).subscribe(data => {
+      this.spinner.hide();
+      this.accountViewModel=data;
+      this.accountDetailsData=data.AccountDetails;
+      this.cashDepositForm.controls['AccountNo'].setValue(data.AccountDetails.AccountNo);
+      this.cashDepositForm.controls['AccProductGLCode'].setValue(data.AccProductGLCode);
+      this.cashDepositForm.controls['AccTypeClass'].setValue(data.AccTypeClass);
+      if(!data.Success){
+        this.toaster.warning(data.Message);
+        this.cashDepositForm.controls['AccountTypeId'].setValue(0);
+        this.cashDepositForm.controls['AccountTypeCode'].setValue('');
+      }
+      });
+  }
+
+
+  OnVoucherNoChange():void{
+    this.spinner.show();
+    var fValue=this.cashDepositForm.value as TransferDepositViewModel;
+    fValue.AccountDetails=this.accountDetailsData;
+    this.pService.OnVoucherNoChange(fValue).pipe(takeUntil(this.destroy$)).subscribe(data => {
+      this.spinner.hide();
+      this.detailsData.DepositTransactions=data.DepositTransactions;
+      this.ReloadRepositList(data.DepositTransactions);
+      if(!data.Success){
+        this.toaster.warning(data.Message);
+      }
+    });
+  }
+
+  onAmountChange(i:number,x: FormGroup):void{
+    var item =x.value as ITransferDepositTransactionModel;
+    this.detailsData.DepositTransactions[i].Selected=true;
+    this.detailsData.DepositTransactions[i].TrnAmount=item.TrnAmount;
+    console.log(this.detailsData);
+    this.pService.onAmountChange(this.detailsData).pipe(takeUntil(this.destroy$)).subscribe(r => {
+      if(r.Success){
+        this.detailsData.DepositTransactions=r.DepositTransactions;
+         this.ReloadRepositList(r.DepositTransactions);
+       }
+       else
+       {
+        this.toaster.warning(r.Message);
+       }
+    });
   }
 
   public addItem(x:ITransferDepositTransactionModel): void {
@@ -100,42 +168,9 @@ export class TransferDepositComponent implements OnInit , OnDestroy   {
     return this.fb.group({
       GLAccNo: [x.GLAccNo],
       GLAccDesc: [x.GLAccDesc],
-      Description: [x.Description],
-      TrnAmount: [x.TrnAmount]
-    });
-  }
-
-  onMemberChange():void{
-    this.spinner.show();
-    var fValue=this.cashDepositForm.value;
-    this.pService.GetDetailsByMember(fValue.MemberNo).pipe(takeUntil(this.destroy$)).subscribe(data => {
-      this.spinner.hide();
-      this.detailsData=data;
-      if(!data.Success){
-        this.toaster.warning(data.Message);
-      }
-    });
-  }
-
-  onAmountChange(i:number,x: FormGroup):void{
-    var item =x.value as ITransferDepositTransactionModel;
-    this.detailsData.DepositTransactions[i].Selected=true;
-    this.detailsData.DepositTransactions[i].TrnAmount=item.TrnAmount;
-    // this.pService.onAmountChange(this.detailsData).pipe(takeUntil(this.destroy$)).subscribe(r => {
-    //   if(r.Success){
-    //     this.detailsData.DepositTransactions=r.Data;
-    //     this.ReloadRepositList(r.Data);
-    //   }
-    //   else
-    //   {
-    //     this.toaster.warning(r.Message);
-    //   }
-    // });
-  }
-
-  private getAccountDetails(accNo:number):void{
-    this.pService.GetAccountDetails(accNo).pipe(takeUntil(this.destroy$)).subscribe(data => {
-      this.accountDetailsData=data;
+      PayTypeDes: [x.PayTypeDes],
+      TrnAmount: [x.TrnAmount],
+      MarkRecord: [x.MarkRecord]
     });
   }
 

@@ -51,6 +51,7 @@ import { CounterChequeBookComponent } from './pages/counter-cheque-book/counter-
 import { TransferDepositComponent } from './pages/transfer-deposit/transfer-deposit/transfer-deposit.component';
 import { ChequeBookIssueComponent } from './pages/cheque-book-issue/cheque-book-issue.component';
 import { MemberStatementReportComponent } from './pages/reports/member-statement-report/member-statement-report.component';
+import { MemberStatusChangeComponent } from './pages/member-status-change/member-status-change.component';
 
 @NgModule({
   declarations: [
@@ -100,6 +101,7 @@ import { MemberStatementReportComponent } from './pages/reports/member-statement
     TransferDepositComponent,
     ChequeBookIssueComponent,
     MemberStatementReportComponent,
+    MemberStatusChangeComponent,
   ],
   imports: [
     CommonModule,

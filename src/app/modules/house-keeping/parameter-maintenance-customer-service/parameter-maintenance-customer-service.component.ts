@@ -1,9 +1,14 @@
 import { Component, OnInit } from '@angular/core';
 import { FormControl, FormGroup } from '@angular/forms';
+import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { NgxSpinnerService } from 'ngx-spinner';
+import { ToastrService } from 'ngx-toastr';
 import { first } from 'rxjs/operators';
-import { AccountTypeClassModel, ParameterMaintenanceCustomerServiceDataTypeModel, ParameterMaintenanceCustomerServiceEnumModel, ParameterMaintenanceCustomerServiceGetDataTypeModel } from '../../Models/HoseKeepingModel';
+import { ParameterMaintenanceCustomerServiceDataTypeModel, ParameterMaintenanceCustomerServiceEnumModel, ParameterMaintenanceCustomerServiceGetDataTypeModel } from '../../Models/HoseKeepingModel';
 import { HouseKeepingService } from '../house-keeping.service';
+import { SlabMaintainService } from '../services/slab-maintain.service';
+import { SlabMaintainDepositAndSchemeComponent } from '../slab-maintain/slab-maintain-deposit-and-scheme/slab-maintain-deposit-and-scheme.component';
+import { SlabMaintainLoanComponent } from '../slab-maintain/slab-maintain-loan/slab-maintain-loan.component';
 
 @Component({
   selector: 'app-parameter-maintenance-customer-service',
@@ -17,7 +22,13 @@ export class ParameterMaintenanceCustomerServiceComponent implements OnInit {
   CustomerServiceForm: FormGroup;
   enumData:ParameterMaintenanceCustomerServiceEnumModel = new ParameterMaintenanceCustomerServiceEnumModel();
   
-  constructor(private houseKeepingService: HouseKeepingService,private spinner: NgxSpinnerService,) { }
+  constructor(
+    private houseKeepingService: HouseKeepingService,
+    private spinner: NgxSpinnerService, 
+    private toastr: ToastrService,
+    private modalService: NgbModal,
+    private slabService: SlabMaintainService,
+    ) { }
 
   ngOnInit(): void {
     this.getInputHelpData();
@@ -96,9 +107,8 @@ export class ParameterMaintenanceCustomerServiceComponent implements OnInit {
       this.spinner.hide();
     })
   }
+
   selectChangeHandler(event:any){
-    console.log('here is coming');
-    console.log(event.target.value);
     this.spinner.show();
     this.houseKeepingService.GetPerameterControlCustomerServiceAccTypeData(event.target.value).pipe(first()).subscribe((x: any) => {
       this.spinner.hide();
@@ -160,6 +170,44 @@ export class ParameterMaintenanceCustomerServiceComponent implements OnInit {
     this.CustomerServiceForm.controls['ShareGuaranteeMonth'].setValue(this.accTypeData.ShareGuaranteeMonth);
     this.CustomerServiceForm.controls['ShareGuaranteeNo'].setValue(this.accTypeData.ShareGuaranteeNo);
     this.CustomerServiceForm.controls['SurityPictureFrom'].setValue(this.accTypeData.SurityPictureFrom);
+    var title = this.dataList.find(x=> x.AccTypeCode == this.accTypeData.AccTypeCode).AccTypeDescription;
+    this.slabService.data.AccountTitle = title;
+    this.slabService.data.BenefitBy = this.accTypeData.BenefitBy;
+    this.slabService.data.TypeClass = this.accTypeData.AccTypeClass;
+    this.slabService.data.TypeCode = this.accTypeData.AccTypeCode;
+    if(accType==0){
+      this.accTypeData.BtnUpdate = false;
+      this.CustomerServiceForm.controls['AccTypeCode'].setValue("");
+    }
+  }
+  updateData(){
+    if(this.CustomerServiceForm.value.AccType!=""){
+      console.log(this.CustomerServiceForm.value);
+      this.houseKeepingService.PerameterControlCustomerServiceUpdate(this.CustomerServiceForm.value).pipe(first()).subscribe((x:any) => {
+        console.log(x);
+        if(x==1){
+          this.toastr.success("Data Updated Successfully.!", "Success");
+        }
+        else{
+          this.toastr.error("Error Data didn't updated!", "Error");
+        }
+        this.ngOnInit();
+        this.spinner.hide();
+      }, err => {
+        this.spinner.hide();
+      })
+    }
   }
 
+  slabData(){
+    console.log(this.accTypeData.AccTypeClass," ", this.accTypeData.BenefitBy);
+    if(this.accTypeData.AccTypeClass==7){
+      const modalRef = this.modalService.open(SlabMaintainLoanComponent,
+        { size: 'lg', backdrop: 'static', keyboard: false, windowClass:'my-modal' });
+    }
+    else{
+      const modalRef = this.modalService.open(SlabMaintainDepositAndSchemeComponent,
+        { size: 'lg', backdrop: 'static', keyboard: false, windowClass:'my-modal2' });
+    }
+  }
 }

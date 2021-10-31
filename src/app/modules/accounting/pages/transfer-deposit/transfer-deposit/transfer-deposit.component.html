@@ -23,8 +23,8 @@
                     (change)="onAccountTypeChange(cashDepositForm.value.AccountTypeCode)">
                 </div>
                 <div class="col-md-4">
-                  <select class="form-control" formControlName="AccountType"
-                    (change)="onAccountTypeChange(cashDepositForm.value.AccountType)">
+                  <select class="form-control" formControlName="AccountTypeId"
+                    (change)="onAccountTypeChange(cashDepositForm.value.AccountTypeId)">
                     <option value="0">-Select-</option>
                     <option *ngFor="let item of inputHelpData.AccountTypeList" [value]="item.Id">{{item.Description}}
                     </option>
@@ -35,7 +35,7 @@
               <div class="form-group row">
                 <label class="col-md-3 col-form-label">Account No.:</label>
                 <div class="col-md-4">
-                  <input type="text" class="form-control" formControlName="AccountNo">
+                  <input type="text" class="form-control" formControlName="AccountNo" disabled>
                 </div>
               </div>
   
@@ -43,7 +43,7 @@
               <div class="form-group row">
                 <label class="col-md-3 col-form-label">Voucher No. :<span class="text-danger">*</span></label>
                 <div class="col-md-2">
-                  <input type="text" class="form-control" formControlName="VoucherNo">
+                  <input type="text" class="form-control" formControlName="VoucherNo" (change)="OnVoucherNoChange()">
                 </div>
               </div>
   
@@ -68,7 +68,7 @@
                         <input class="form-control" readonly formControlName="GLAccDesc">
                       </div>
                       <div class="col-md-4">
-                        <input class="form-control" readonly formControlName="Description">
+                        <input class="form-control" readonly formControlName="PayTypeDes">
                       </div>
                       <div class="col-md-2">
                         <input class="form-control" type="text" formControlName="TrnAmount" (change)="onAmountChange(i,item)">
@@ -146,6 +146,38 @@
                 <label class="col-md-6 col-form-label">Lien Amount :</label>
                 <div class="col-md-6">
                   <div class="col-form-label">{{accountDetailsData.LienAmt}}</div>
+                </div>
+              </div>
+
+
+              <div class="form-group row">
+                <label class="col-md-6 col-form-label">Corr. Account No. :</label>
+                <div class="col-md-6">
+                  <div class="col-form-label">{{accountDetailsData.CorrAccountNo}}</div>
+                </div>
+              </div>
+              <div class="form-group row">
+                <label class="col-md-6 col-form-label">Corr. Account Balance :</label>
+                <div class="col-md-6">
+                  <div class="col-form-label">{{accountDetailsData.CorrAccountBalance}}</div>
+                </div>
+              </div>
+              <div class="form-group row">
+                <label class="col-md-6 col-form-label">Corr. Hold Balance Dr. :</label>
+                <div class="col-md-6">
+                  <div class="col-form-label">{{accountDetailsData.CorrAccountHoldBalanceDr}}</div>
+                </div>
+              </div>
+              <div class="form-group row">
+                <label class="col-md-6 col-form-label">Corr. Hold Balance Cr. :</label>
+                <div class="col-md-6">
+                  <div class="col-form-label">{{accountDetailsData.CorrAccountHoldBalanceCr}}</div>
+                </div>
+              </div>
+              <div class="form-group row">
+                <label class="col-md-6 col-form-label">Corr. A/C Lien Amount :</label>
+                <div class="col-md-6">
+                  <div class="col-form-label">{{accountDetailsData.CorrAccountLienAmount}}</div>
                 </div>
               </div>
   

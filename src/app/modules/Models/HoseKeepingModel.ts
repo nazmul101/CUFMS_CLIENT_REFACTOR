@@ -248,3 +248,89 @@ export class ParameterMaintenanceCustomerServiceGetDataTypeModel{
   UserId: number;
   UserIdVisible: boolean = false;
 }
+
+export class SlabMaintainHelpModel{
+  TypeClass: number;
+  TypeCode: number;
+  BenefitBy: number;
+  AccountTitle: string;
+}
+
+export class SlabGvDetailsModel{
+  AtyDate: string;
+  AtyAccType: number;
+  AtyFlag: number;
+  AtyRecords: number;
+  AtyPeriod: number;
+  AtyMatureAmt: number;
+  AtyIntRate: number;
+  AtyPenalAmt: number;
+  AtyBonusAmt: number;
+}
+
+export class SlabGvDetails52Model{
+  AtyAccType: number;
+  AtyFlag: number;
+  AtyPeriod: number;
+  AtyIntRate: number;
+}
+export class SlabGvDetails7Model{
+  AtyAccType: number;
+  AtyFlag: number;
+  AtyRecords: number;
+  AtyPeriod: number;
+}
+
+export class SlabMaintainDepositAndSchemeLoadDataModel{
+  BenefitAmount: string;
+  BenefitAmountVisible: boolean = false;
+  BonusAmount: number;
+  BonusAmountVisible: boolean = false;
+  BtnDelete: boolean = false;
+  BtnPreDelete: boolean = false;
+  BtnPreSubmit: boolean = false;
+  BtnPreUpdate: boolean = false;
+  BtnSubmit: boolean = false;
+  BtnUpdate: boolean = false;
+  GvDetails: SlabGvDetailsModel[]=[];
+  GvDetails7: SlabGvDetails7Model[]=[];
+  GvDetails52: SlabGvDetails52Model[]=[];
+  InterestRateVisible: boolean = false;
+  MonthBelow: number;
+  MonthBelowVisible: boolean = false;
+  PenalAmount: number;
+  PenalAmountVisible: boolean = false;
+  PensionInterestRate: number;
+  PensionInterestRateVisible: boolean = false;
+  PensionRecord: number;
+  PensionRecordVisible: boolean = false;
+  PeriodMonth: number;
+  PeriodMonthVisible: boolean = false;
+  PreInterestRate: number;
+  PreInterestRateVisible: boolean = false;
+  PrematureHeadVisible: boolean = false;
+  PrematureVisible: boolean = false;
+  Record: number;
+  RecordVisible: boolean = false;
+  SlabFlag: number;
+  SlabFlagVisible: boolean = false;
+}
+
+export class SlabMaintainInsertDataModel{
+  TypeClass:number;
+  TypeCode:number;
+  SlabFlag:number;
+  PensionRecord:number;
+  PeriodMonth:number;
+  BenefitAmount:number;
+  PensionInterestRate:number;
+  PenalAmount:number;
+  BonusAmount:number;
+}
+
+export class SlabMaintainPrematureInsertDataModel{
+  TypeCode: number;
+  SlabFlag: number;
+  MonthBelow: number;
+  InterestRate: number;
+}

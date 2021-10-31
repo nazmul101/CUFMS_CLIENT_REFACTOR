@@ -173,7 +173,7 @@ export class AccountOpenControlMaintenanceComponent implements OnInit {
       x.ProductCode = this.selectedCode
       data.push(x);
     });
-
+    this.spinner.show();
     this.houseKeepingService.UpdateSelectedAndReadOnlyList(data).pipe(first())
     .subscribe(
       (x: any) => {
