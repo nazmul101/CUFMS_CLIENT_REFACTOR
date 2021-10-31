@@ -40,7 +40,7 @@ import { AccountOpenControlMaintenanceComponent } from './account-open-control-m
 import { ParameterControlMaintenanceComponent } from './parameter-control-maintenance/parameter-control-maintenance.component';
 import { TransactionCodeMaintenanceComponent } from './transaction-code-maintenance/transaction-code-maintenance.component';
 import { ParameterMaintenanceCustomerServiceComponent } from './parameter-maintenance-customer-service/parameter-maintenance-customer-service.component'
-
+import { ParameterMaintenanceLoanSuretyComponent } from './parameter-maintenance-loan-surety/parameter-maintenance-loan-surety.component';
 const routes: Routes = [
   { path: '', component: HouseKeepingComponent },
   { path: 'profession-code-maintenance', component: ProfessionalCodeComponent },
@@ -143,6 +143,10 @@ const routes: Routes = [
   {
     path:'parameter-maintenance---customer-service',
     component: ParameterMaintenanceCustomerServiceComponent,
+  },
+  {
+    path:'parameter-maintenance---loan-surety',
+    component: ParameterMaintenanceLoanSuretyComponent,
   }
 ];
 

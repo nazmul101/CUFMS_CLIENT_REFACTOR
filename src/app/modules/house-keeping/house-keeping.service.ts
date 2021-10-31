@@ -204,19 +204,15 @@ export class HouseKeepingService {
     return this.httpClient.post(createUrl(`HouseKeeping/ParameterMaintenanceCustomerService/UpdateData`), data);
   }
   public SlabMaintainHelpDataGet(data:any){
-    console.log(data);
     return this.httpClient.post(createUrl(`HouseKeeping/SlabMaintain/GetInputHelpData`), data);
   }
   public SubmitSlabData(data:any){
-    console.log(data);
     return this.httpClient.post(createUrl(`HouseKeeping/SlabMaintain/SubmitSlabData`), data);
   }
   public UpdateSlabData(data:any){
-    console.log(data);
     return this.httpClient.post(createUrl(`HouseKeeping/SlabMaintain/UpdateSlabData`), data);
   }
   public DeleteSlabData(data:any){
-    console.log(data);
     return this.httpClient.post(createUrl(`HouseKeeping/SlabMaintain/DeleteSlabData`), data);
   }
   public SubmitPrematureSlabData(data:any){
@@ -227,6 +223,13 @@ export class HouseKeepingService {
   }
   public SlabMaintainEnumData(){
     return this.httpClient.get(createUrl(`HouseKeeping/SlabMaintain/SlabMaintainEnumData`));
+  }
+  public LoanSuretyHelpData(){
+    return this.httpClient.get(createUrl(`HouseKeeping/ParameterMaintenanceLoanSurety/GetInputHelpData`));
+  }
+  public LoanSuretyUpdateData(data:any){
+    console.log(data);
+    return this.httpClient.post(createUrl(`HouseKeeping/ParameterMaintenanceLoanSurety/UpdateData`),data);
   }
 }
 

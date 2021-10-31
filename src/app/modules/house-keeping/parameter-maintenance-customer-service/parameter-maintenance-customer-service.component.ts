@@ -183,6 +183,12 @@ export class ParameterMaintenanceCustomerServiceComponent implements OnInit {
   updateData(){
     if(this.CustomerServiceForm.value.AccType!=""){
       console.log(this.CustomerServiceForm.value);
+      this.CustomerServiceForm.controls['rbtMethod1'].setValue(Boolean(this.CustomerServiceForm.value.rbtMethod1));
+      this.CustomerServiceForm.controls['InterestCalculation'].setValue(Number(this.CustomerServiceForm.value.InterestCalculation));
+      this.CustomerServiceForm.controls['InterestRate'].setValue(Number(this.CustomerServiceForm.value.InterestRate));
+      this.CustomerServiceForm.controls['Penalty'].setValue(Number(this.CustomerServiceForm.value.Penalty));
+      this.CustomerServiceForm.controls['SuretyAccType'].setValue(Number(this.CustomerServiceForm.value.SuretyAccType));
+      this.CustomerServiceForm.controls['CorrAccType'].setValue(Number(this.CustomerServiceForm.value.CorrAccType));
       this.houseKeepingService.PerameterControlCustomerServiceUpdate(this.CustomerServiceForm.value).pipe(first()).subscribe((x:any) => {
         console.log(x);
         if(x==1){
