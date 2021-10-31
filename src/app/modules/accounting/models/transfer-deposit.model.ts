@@ -31,20 +31,20 @@ export class TransferDepositInputHelp{
 }
 
 export interface ITransferDepositTransactionModel{
-    Id:number;
-    GLAccNo?:number;
-    GLAccDesc?:string;
-    Description?:string;
-    TrnAmount?:number;
-    AccType?:number;
-    AccNo?:number;
-    AccBalance?:number;
-    MarkRecord?:number;
-    PayTypeCode?:number;
-    LoanPrincFlag?:number;
-    AccOldNumber?:string;
-    AccPrevNumber?:string;
-    Selected?:boolean;
+    Id:number
+    GLAccNo?:number
+    GLAccDesc?:string
+    TrnAmount?:number
+    AccType?:number
+    AccNo?:number
+    AccBalance?:number
+    MarkRecord?:number
+    PayTypeCode?:number
+    PayTypeDes?:string
+    LoanPrincFlag?:number
+    AccOldNumber?:string
+    AccPrevNumber?:string
+    Selected?:boolean
 }
 
 export interface TransferDepositAccountViewModel{
@@ -56,7 +56,7 @@ export interface TransferDepositAccountViewModel{
     AccountDetails?:ITransferDepositAccountDetails
 }
 
-export interface TransferDepositVoucherEventModel{
+export interface TransferDepositResponseModel{
     Success?:boolean
     Message?:string
     DepositTransactions: ITransferDepositTransactionModel[]

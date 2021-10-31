@@ -38,6 +38,7 @@ import { NewCollectorsMaintenanceComponent } from './pages/new-collectors-mainte
 import { CounterChequeBookComponent } from './pages/counter-cheque-book/counter-cheque-book.component';
 import { TransferDepositComponent } from './pages/transfer-deposit/transfer-deposit/transfer-deposit.component';
 import { ChequeBookIssueComponent } from './pages/cheque-book-issue/cheque-book-issue.component';
+import { MemberStatementReportComponent } from './pages/reports/member-statement-report/member-statement-report.component';
 import { MemberStatusChangeComponent } from './pages/member-status-change/member-status-change.component';
 
 const routes: Routes = [
@@ -149,6 +150,10 @@ const routes: Routes = [
   {
     path: 'cash-disbursement/payment-report',
     component: CashDisbursementReportComponent,
+  },
+  {
+    path: 'member-statement',
+    component: MemberStatementReportComponent,
   },
 ];
 
