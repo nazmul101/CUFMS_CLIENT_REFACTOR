@@ -7,7 +7,8 @@ import { TransferDepositViewModel,
           TransferDepositInputHelp,  
           ITransferDepositAccountDetails, 
           ITransferDepositTransactionModel, 
-          TransferDepositAccountViewModel} from '../../../models/transfer-deposit.model';
+          TransferDepositAccountViewModel,
+          TransferDepositCreateModel} from '../../../models/transfer-deposit.model';
 import { NgxSpinnerService } from 'ngx-spinner';
 import { TransferDepositService } from 'src/app/services/transfer-deposit.service';
 import { takeUntil } from 'rxjs/operators';
@@ -180,12 +181,18 @@ export class TransferDepositComponent implements OnInit , OnDestroy   {
       return;
     }
     this.spinner.show();
-    var fValue=this.cashDepositForm.value;
+    var fValue=this.cashDepositForm.value as TransferDepositCreateModel;
     fValue.DepositedAccountList=this.detailsData.DepositTransactions;
      this.pService.SubmitDeposit(fValue).pipe(takeUntil(this.destroy$)).subscribe(data => {
        this.spinner.hide();
-       this.toaster.warning("Transaction Successfully posted");
-       location.reload();
+       if(data.Success){
+        this.toaster.success("Transaction Successfully posted");
+        location.reload();
+       }
+       else{
+        this.toaster.warning(data.Message);
+       }
+       
      });
   }
 
