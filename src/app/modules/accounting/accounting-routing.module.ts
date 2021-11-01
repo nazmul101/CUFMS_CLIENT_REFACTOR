@@ -40,6 +40,7 @@ import { TransferDepositComponent } from './pages/transfer-deposit/transfer-depo
 import { ChequeBookIssueComponent } from './pages/cheque-book-issue/cheque-book-issue.component';
 import { MemberStatementReportComponent } from './pages/reports/member-statement-report/member-statement-report.component';
 import { MemberStatusChangeComponent } from './pages/member-status-change/member-status-change.component';
+import { GroupSummaryStatementReportComponent } from './pages/reports/group-summary-statement-report/group-summary-statement-report.component';
 
 const routes: Routes = [
   { path: '', component: AccountingComponent },
@@ -154,6 +155,10 @@ const routes: Routes = [
   {
     path: 'member-statement',
     component: MemberStatementReportComponent,
+  },
+  {
+    path: 'group-summary-statement',
+    component: GroupSummaryStatementReportComponent,
   },
 ];
 
