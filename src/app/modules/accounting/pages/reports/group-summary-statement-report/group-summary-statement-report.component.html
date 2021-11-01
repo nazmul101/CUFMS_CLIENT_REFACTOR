@@ -1,0 +1,64 @@
+<app-accounting-wrapper>
+  <form
+    [formGroup]="GroupSummaryStatementForm"
+    class="mx-auto mt-1 mt-5 border col-md-7 main-container"
+  >
+    <p class="mt-1 bg-dark title">Group Summary Statement Report</p>
+
+    <div class="form-group row">
+      <label class="col-md-3 col-form-label"
+        >Member No :<span class="text-danger">*</span></label
+      >
+
+      <div class="col-md-3">
+        <input
+          (focusout)="onChangeMemNo($event)"
+          type="text"
+          class="form-control"
+          id="MemNo"
+          formControlName="MemNo"
+          name="MemNo"
+        />
+      </div>
+
+      <div class="col-md-6">
+        <input
+          type="text"
+          formControlName="MemName"
+          class="form-control"
+          disabled="true"
+        />
+      </div>
+    </div>
+
+    <div class="form-group row">
+      <label class="col-md-3 col-form-label">Account Status :</label>
+      <div class="col-md-3">
+        <select class="form-control" formControlName="AccStatus">
+          <option
+            *ngFor="let item of inputHelpData.grpSummaryAccountTypeList"
+            [value]="item.Id"
+          >
+            {{ item.Description }}
+          </option>
+        </select>
+      </div>
+    </div>
+
+    <div class="buttons">
+      <button class="btn btn-success" (click)="getReportToken()">
+        Preview/Print
+      </button>
+    </div>
+  </form>
+
+  <iframe
+    [src]="iFrameUrl"
+    *ngIf="displayIFrame"
+    class="iframeStyle"
+    id="reportIFrame"
+    scrolling="no"
+  >
+    >
+  </iframe>
+</app-accounting-wrapper>

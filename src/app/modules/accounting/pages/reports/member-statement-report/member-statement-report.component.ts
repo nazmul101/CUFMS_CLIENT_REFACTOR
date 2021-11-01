@@ -153,22 +153,28 @@ export class MemberStatementReportComponent implements OnInit, OnDestroy {
   }
 
   public getReportToken = () => {
-    this.setParameter();
-    this.spinner.show();
-    this.displayIFrame = true;
-    console.log(this.reportModel);
-    this.aService
-      .getReportToken(this.reportModel)
-      .pipe(takeUntil(this.destroy$))
-      .subscribe(
-        (x) => {
-          this.setIframe(x);
-          this.spinner.hide();
-        },
-        (err) => {
-          this.spinner.hide();
-        }
-      );
+    let memNo = this.MemberStatementForm.controls['MemNo'].value;
+    console.log(memNo);
+    if (memNo == '') {
+      this.toastr.error('Please Input Member No!', 'Error');
+    } else {
+      this.setParameter();
+      this.spinner.show();
+      this.displayIFrame = true;
+      console.log(this.reportModel);
+      this.aService
+        .getReportToken(this.reportModel)
+        .pipe(takeUntil(this.destroy$))
+        .subscribe(
+          (x) => {
+            this.setIframe(x);
+            this.spinner.hide();
+          },
+          (err) => {
+            this.spinner.hide();
+          }
+        );
+    }
   };
 
   private setIframe = (x: any) => {
