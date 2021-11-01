@@ -34,7 +34,8 @@ export interface TransferDepositCreateModel{
     MemType?:number
     AccProductGLCode?:number
     AccTypeClass?:number
-    DepositedAccountList: ITransferDepositTransactionModel[]
+    DepositedAccountList: ITransferDepositTransactionModel[],
+    AccountDetails?:ITransferDepositAccountDetails
 }
 
 
