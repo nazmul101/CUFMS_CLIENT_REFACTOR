@@ -228,8 +228,16 @@ export class HouseKeepingService {
     return this.httpClient.get(createUrl(`HouseKeeping/ParameterMaintenanceLoanSurety/GetInputHelpData`));
   }
   public LoanSuretyUpdateData(data:any){
-    console.log(data);
     return this.httpClient.post(createUrl(`HouseKeeping/ParameterMaintenanceLoanSurety/UpdateData`),data);
+  }
+  public MutualAidServiceHelpData(){
+    return this.httpClient.get(createUrl(`HouseKeeping/ParameterMaintenanceMutualAidService/GetInputHelpData`));
+  }
+  public MutualAidServiceAccTypeTextChange(data:any){
+    return this.httpClient.get(createUrl(`HouseKeeping/ParameterMaintenanceMutualAidService/AccTypeTextChange?accType=`+data));
+  }
+  public MutualAidServiceSubmitData(data:any){
+    return this.httpClient.post(createUrl(`HouseKeeping/ParameterMaintenanceMutualAidService/SubmitData`),data);
   }
 }
 

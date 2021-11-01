@@ -46,6 +46,7 @@ import { BsDatepickerModule } from 'ngx-bootstrap/datepicker';
 import { SlabMaintainLoanComponent } from './slab-maintain/slab-maintain-loan/slab-maintain-loan.component';
 import { SlabMaintainDepositAndSchemeComponent } from './slab-maintain/slab-maintain-deposit-and-scheme/slab-maintain-deposit-and-scheme.component';
 import { ParameterMaintenanceLoanSuretyComponent } from './parameter-maintenance-loan-surety/parameter-maintenance-loan-surety.component';
+import { ParameterMaintenanceMutualAidServiceComponent } from './parameter-maintenance-mutual-aid-service/parameter-maintenance-mutual-aid-service.component';
 
 @NgModule({
   declarations: [
@@ -88,6 +89,7 @@ import { ParameterMaintenanceLoanSuretyComponent } from './parameter-maintenance
     SlabMaintainLoanComponent,
     SlabMaintainDepositAndSchemeComponent,
     ParameterMaintenanceLoanSuretyComponent,
+    ParameterMaintenanceMutualAidServiceComponent,
   ],
   imports: [
     CommonModule,
