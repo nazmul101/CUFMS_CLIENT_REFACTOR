@@ -19,7 +19,6 @@
         <div *ngIf="accTypeData.CalculationPeriodVisible" class="form-row ml-0 mt-2">
             <label class="col-md-3" class="col-md-3">Calculation Period:</label>
             <div class=" form-group ml-4 pl-2  col-md-6">
-                <!-- (change)="selectChangeHandler($event)" -->
                 <select formControlName="CalculationPeriod" class="form-control  mt-0 pt-0">
                     <option value="0" class="mt-0 pt-0">-Select-</option>
                     <option *ngFor="let item of enumData.PaymentModeEnum"  [value]="item.Id" class="mt-0 pt-0"> {{item.Description}}
