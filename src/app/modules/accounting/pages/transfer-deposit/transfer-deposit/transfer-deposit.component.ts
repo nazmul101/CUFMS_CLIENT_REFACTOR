@@ -182,11 +182,11 @@ export class TransferDepositComponent implements OnInit , OnDestroy   {
     this.spinner.show();
     var fValue=this.cashDepositForm.value;
     fValue.DepositedAccountList=this.detailsData.DepositTransactions;
-    // this.pService.SubmitDeposit(fValue).pipe(takeUntil(this.destroy$)).subscribe(data => {
-    //   this.spinner.hide();
-    //   this.toaster.warning("Transaction Successfully posted");
-    //   location.reload();
-    // });
+     this.pService.SubmitDeposit(fValue).pipe(takeUntil(this.destroy$)).subscribe(data => {
+       this.spinner.hide();
+       this.toaster.warning("Transaction Successfully posted");
+       location.reload();
+     });
   }
 
 }
