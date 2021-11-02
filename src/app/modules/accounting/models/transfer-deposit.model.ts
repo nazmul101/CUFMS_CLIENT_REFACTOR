@@ -3,20 +3,39 @@ import { IdDescription } from "src/app/interfaces/id-description";
 
 
 export class TransferDepositViewModel{
-    Success:false;
-    Message:string;
-    MemberNo?:number;
-    MemType?:number;
-    MemRegNo?:number;
-    MemSubRegNo?:number;
-    PreMobile:string;
-    MemberName:string;
-    GLCashCode:string;
-    TotalAmount?:number;
-    FuncOpt:string;
-    AccountTypeId?:number;
-    VoucherNo?:number;
-    DepositTransactions: ITransferDepositTransactionModel[];
+    Success:false
+    Message:string
+    MemberNo?:number
+    MemType?:number
+    MemRegNo?:number
+    MemSubRegNo?:number
+    PreMobile:string
+    MemberName:string
+    GLCashCode:string
+    TotalAmount?:number
+    FuncOpt:string
+    AccountTypeId?:number
+    VoucherNo?:number
+    AccProductGLCode?:number
+    AccTypeClass?:number
+    AccountNo?:string
+    CorrAccountNo?:string
+    DepositTransactions: ITransferDepositTransactionModel[]
+    AccountDetails?:ITransferDepositAccountDetails
+}
+
+export interface TransferDepositCreateModel{
+    AccountTypeCode?:string
+    AccountTypeId?:number
+    AccountNo?:string
+    MemberNo?:string
+    VoucherNo?:string
+    TotalAmount?:number
+    MemType?:number
+    AccProductGLCode?:number
+    AccTypeClass?:number
+    DepositedAccountList: ITransferDepositTransactionModel[],
+    AccountDetails?:ITransferDepositAccountDetails
 }
 
 
@@ -26,25 +45,48 @@ export class TransferDepositInputHelp{
 }
 
 export interface ITransferDepositTransactionModel{
-    Id:number;
-    GLAccNo?:number;
-    GLAccDesc?:string;
-    Description?:string;
-    TrnAmount?:number;
-    AccType?:number;
-    AccNo?:number;
-    AccBalance?:number;
-    MarkRecord?:number;
-    PayTypeCode?:number;
-    LoanPrincFlag?:number;
-    AccOldNumber?:string;
-    AccPrevNumber?:string;
-    Selected?:boolean;
+    Id:number
+    GLAccNo?:number
+    GLAccDesc?:string
+    TrnAmount?:number
+    AccType?:number
+    AccNo?:number
+    AccBalance?:number
+    MarkRecord?:number
+    PayTypeCode?:number
+    PayTypeDes?:string
+    LoanPrincFlag?:number
+    AccOldNumber?:string
+    AccPrevNumber?:string
+    Selected?:boolean
 }
 
+export interface TransferDepositAccountViewModel{
+    Success?:boolean
+    Message?:string
+    AccTypeCode?:number
+    AccProductGLCode?:number
+    AccTypeClass?:number
+    AccountDetails?:ITransferDepositAccountDetails
+}
+
+export interface TransferDepositResponseModel{
+    Success?:boolean
+    Message?:string
+    DepositTransactions: ITransferDepositTransactionModel[]
+}
+
+export interface TransferDepositAccountViewModel{
+    Success?:boolean
+    Message?:string
+    AccTypeCode?:number
+    AccProductGLCode?:number
+    AccTypeClass?:number
+    AccountDetails?:ITransferDepositAccountDetails
+}
 
 export interface ITransferDepositAccountDetails{
-    Success:boolean;
+    Success?:boolean;
     Message?:string;
     MemberNo?:number;
     MemType?:number;
@@ -92,5 +134,12 @@ export interface ITransferDepositAccountDetails{
     CalculationPeriod?:number;
     MandatoryDepFlag?:number;
     SpInstruction?:string;
+
+    CorrAccountNo?:string
+    CorrAccountBalance?:string
+    CorrAccountHoldBalanceDr?:string
+    CorrAccountHoldBalanceCr?:string
+    CorrAccountLienAmount?:string
+
 }
 

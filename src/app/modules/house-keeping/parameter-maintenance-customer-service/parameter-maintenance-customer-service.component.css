@@ -77,3 +77,12 @@
       margin-left: 0px;
     }
   }
+
+::ng-deep .my-modal .modal-dialog { 
+    max-width: 60%;
+    width: 60%;
+}
+::ng-deep .my-modal2 .modal-dialog { 
+  max-width: 70%;
+  width: 70%;
+}

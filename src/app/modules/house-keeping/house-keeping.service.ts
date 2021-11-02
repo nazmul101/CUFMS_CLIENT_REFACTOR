@@ -203,4 +203,48 @@ export class HouseKeepingService {
   public PerameterControlCustomerServiceUpdate(data:any){
     return this.httpClient.post(createUrl(`HouseKeeping/ParameterMaintenanceCustomerService/UpdateData`), data);
   }
+  public SlabMaintainHelpDataGet(data:any){
+    return this.httpClient.post(createUrl(`HouseKeeping/SlabMaintain/GetInputHelpData`), data);
+  }
+  public SubmitSlabData(data:any){
+    return this.httpClient.post(createUrl(`HouseKeeping/SlabMaintain/SubmitSlabData`), data);
+  }
+  public UpdateSlabData(data:any){
+    return this.httpClient.post(createUrl(`HouseKeeping/SlabMaintain/UpdateSlabData`), data);
+  }
+  public DeleteSlabData(data:any){
+    return this.httpClient.post(createUrl(`HouseKeeping/SlabMaintain/DeleteSlabData`), data);
+  }
+  public SubmitPrematureSlabData(data:any){
+    return this.httpClient.post(createUrl(`HouseKeeping/SlabMaintain/SubmitPrematureSlabData`), data);
+  }
+  public UpdatePrematureSlabData(data:any){
+    return this.httpClient.post(createUrl(`HouseKeeping/SlabMaintain/UpdatePrematureSlabData`), data);
+  }
+  public SlabMaintainEnumData(){
+    return this.httpClient.get(createUrl(`HouseKeeping/SlabMaintain/SlabMaintainEnumData`));
+  }
+  public LoanSuretyHelpData(){
+    return this.httpClient.get(createUrl(`HouseKeeping/ParameterMaintenanceLoanSurety/GetInputHelpData`));
+  }
+  public LoanSuretyUpdateData(data:any){
+    return this.httpClient.post(createUrl(`HouseKeeping/ParameterMaintenanceLoanSurety/UpdateData`),data);
+  }
+  public MutualAidServiceHelpData(){
+    return this.httpClient.get(createUrl(`HouseKeeping/ParameterMaintenanceMutualAidService/GetInputHelpData`));
+  }
+  public MutualAidServiceAccTypeTextChange(data:any){
+    return this.httpClient.get(createUrl(`HouseKeeping/ParameterMaintenanceMutualAidService/AccTypeTextChange?accType=`+data));
+  }
+  public MutualAidServiceSubmitData(data:any){
+    return this.httpClient.post(createUrl(`HouseKeeping/ParameterMaintenanceMutualAidService/SubmitData`),data);
+  }
+  public SMSControlHelpData(){
+    return this.httpClient.get(createUrl(`HouseKeeping/ParameterMaintenanceSMSControl/LoadData`));
+  }
+  public SMSControlSubmitData(data:any){
+    return this.httpClient.post(createUrl(`HouseKeeping/ParameterMaintenanceSMSControl/SubmitData`),data);
+  }
+
 }
+
