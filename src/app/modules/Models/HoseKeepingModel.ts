@@ -334,3 +334,13 @@ export class SlabMaintainPrematureInsertDataModel{
   MonthBelow: number;
   InterestRate: number;
 }
+
+export class SMSControlGridModel{
+  CheckBox: boolean;
+  FuncOpt: number;
+  Flag: number;
+  FuncOptDesc: string;
+  AccType: number;
+  AccTypeDesc: string;
+  RowFlag: number;
+}
