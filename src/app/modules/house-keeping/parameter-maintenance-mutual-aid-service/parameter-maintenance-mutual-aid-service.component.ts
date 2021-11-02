@@ -47,7 +47,6 @@ export class ParameterMaintenanceMutualAidServiceComponent implements OnInit {
     }) 
   }
   insertData(){
-    console.log("coming here");
     if(this.MutualAidServiceForm.value.AccTypeCode==""){
       this.toastr.error("Enter Account Type!", "Error");
     }
@@ -74,15 +73,19 @@ export class ParameterMaintenanceMutualAidServiceComponent implements OnInit {
   }
   selectChangeHandler(event: any) {
     this.houseKeepingService.MutualAidServiceAccTypeTextChange(event.target.value).pipe(first()).subscribe((x: any) => {
-      console.log(x);
       if(x.CheckData==true){
         this.MutualAidServiceForm.controls['AccTypeCode'].setValue(event.target.value);
+        this.MutualAidServiceForm.controls['AccType'].setValue(event.target.value);
         this.MutualAidServiceForm.controls['MutualAidMinBalance'].setValue(x.MutualAidMinBalance);
         this.MutualAidServiceForm.controls['MutualAidMaxBalance'].setValue(x.MutualAidMaxBalance);
         this.MutualAidServiceForm.controls['MutualAidFixBalance'].setValue(x.MutualAidFixBalance);
       }
       else{
         this.toastr.error(x.Message, "Error");
+        this.MutualAidServiceForm.controls['AccTypeCode'].setValue("");
+        this.MutualAidServiceForm.controls['MutualAidMinBalance'].setValue("");
+        this.MutualAidServiceForm.controls['MutualAidMaxBalance'].setValue("");
+        this.MutualAidServiceForm.controls['MutualAidFixBalance'].setValue("");
       }
       this.spinner.hide();
     }, err => {

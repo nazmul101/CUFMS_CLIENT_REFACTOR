@@ -239,5 +239,12 @@ export class HouseKeepingService {
   public MutualAidServiceSubmitData(data:any){
     return this.httpClient.post(createUrl(`HouseKeeping/ParameterMaintenanceMutualAidService/SubmitData`),data);
   }
+  public SMSControlHelpData(){
+    return this.httpClient.get(createUrl(`HouseKeeping/ParameterMaintenanceSMSControl/LoadData`));
+  }
+  public SMSControlSubmitData(data:any){
+    return this.httpClient.post(createUrl(`HouseKeeping/ParameterMaintenanceSMSControl/SubmitData`),data);
+  }
+
 }
 

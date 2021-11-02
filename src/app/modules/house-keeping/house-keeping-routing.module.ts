@@ -42,6 +42,7 @@ import { TransactionCodeMaintenanceComponent } from './transaction-code-maintena
 import { ParameterMaintenanceCustomerServiceComponent } from './parameter-maintenance-customer-service/parameter-maintenance-customer-service.component'
 import { ParameterMaintenanceLoanSuretyComponent } from './parameter-maintenance-loan-surety/parameter-maintenance-loan-surety.component';
 import { ParameterMaintenanceMutualAidServiceComponent } from './parameter-maintenance-mutual-aid-service/parameter-maintenance-mutual-aid-service.component';
+import { ParameterMaintenanceSmsControlComponent } from './parameter-maintenance-sms-control/parameter-maintenance-sms-control.component';
 const routes: Routes = [
   { path: '', component: HouseKeepingComponent },
   { path: 'profession-code-maintenance', component: ProfessionalCodeComponent },
@@ -152,6 +153,10 @@ const routes: Routes = [
   {
     path:'parameter-maintenance---mutual-aid-service',
     component: ParameterMaintenanceMutualAidServiceComponent,
+  },
+  {
+    path:'parameter-maintenance---sms-control',
+    component: ParameterMaintenanceSmsControlComponent,
   },
 ];
 
