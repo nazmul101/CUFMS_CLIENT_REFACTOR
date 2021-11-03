@@ -270,6 +270,7 @@ export class CashDepositComponent implements OnInit, OnDestroy {
   modalNo(){
     this.showModal = false;
     this.cashDepositForm.controls['VoucherNo'].setValue('');
+    this.toaster.warning('Please Input Another Voucher No.');
   }
 
   private getAccountDetails(accNo: number): void {
