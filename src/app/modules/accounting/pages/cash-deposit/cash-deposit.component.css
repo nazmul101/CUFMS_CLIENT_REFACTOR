@@ -7,3 +7,17 @@
 .gl-help-list-link{
     color: blue;text-decoration: underline;cursor: pointer;
 }
+
+.modal_alert{
+    background-color: #E9E9E9;
+    height: 200px;
+    width: 500px;
+    position: absolute;
+    top: 20%;
+    left: 20%;
+    
+}
+
+.buttons button{
+    padding: 3px 25px;
+}

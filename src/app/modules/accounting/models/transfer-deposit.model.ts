@@ -24,6 +24,20 @@ export class TransferDepositViewModel{
     AccountDetails?:ITransferDepositAccountDetails
 }
 
+export interface TransferDepositCreateModel{
+    AccountTypeCode?:string
+    AccountTypeId?:number
+    AccountNo?:string
+    MemberNo?:string
+    VoucherNo?:string
+    TotalAmount?:number
+    MemType?:number
+    AccProductGLCode?:number
+    AccTypeClass?:number
+    DepositedAccountList: ITransferDepositTransactionModel[],
+    AccountDetails?:ITransferDepositAccountDetails
+}
+
 
 export class TransferDepositInputHelp{
     AccountTypeList: IdDescription[];

@@ -75,12 +75,13 @@ export class ParameterMaintenanceLoanSuretyComponent implements OnInit {
     this.LoanSuretyForm.controls['CorrAccType'].setValue(Number(this.LoanSuretyForm.value.CorrAccType));
     this.houseKeepingService.LoanSuretyUpdateData(this.LoanSuretyForm.value).pipe(first()).subscribe((x: any) => {
       if(x==1){
+        this.router.navigate(['housekeeping/']);
         this.toastr.success("Data Updated Successfully.!", "Success");
       }
       else{
         this.toastr.error("Error Data didn't updated!", "Error");
       }
-      this.router.navigate(['housekeeping/']);
+      
       this.spinner.hide();
     }, err => {
       this.spinner.hide();
