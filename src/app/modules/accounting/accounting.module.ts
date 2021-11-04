@@ -53,6 +53,8 @@ import { ChequeBookIssueComponent } from './pages/cheque-book-issue/cheque-book-
 import { MemberStatementReportComponent } from './pages/reports/member-statement-report/member-statement-report.component';
 import { MemberStatusChangeComponent } from './pages/member-status-change/member-status-change.component';
 import { GroupSummaryStatementReportComponent } from './pages/reports/group-summary-statement-report/group-summary-statement-report.component';
+import { DepositMaturityReportComponent } from './pages/reports/deposit-maturity-report/deposit-maturity-report.component';
+import { AccountTransferReportComponent } from './pages/reports/account-transfer-report/account-transfer-report.component';
 
 @NgModule({
   declarations: [
@@ -104,6 +106,8 @@ import { GroupSummaryStatementReportComponent } from './pages/reports/group-summ
     MemberStatementReportComponent,
     MemberStatusChangeComponent,
     GroupSummaryStatementReportComponent,
+    DepositMaturityReportComponent,
+    AccountTransferReportComponent,
   ],
   imports: [
     CommonModule,

@@ -18,6 +18,8 @@ export class LoanReceivedReportInputHelp {
   frmDateMemStat: string;
 
   grpSummaryAccountTypeList: IdDescription[];
+
+  accTransferAccountTypeList: IdDescription[];
 }
 
 export class EstIntDetailsReportAccNoDetails {
