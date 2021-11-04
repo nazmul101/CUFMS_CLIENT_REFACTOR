@@ -245,6 +245,17 @@ export class HouseKeepingService {
   public SMSControlSubmitData(data:any){
     return this.httpClient.post(createUrl(`HouseKeeping/ParameterMaintenanceSMSControl/SubmitData`),data);
   }
-
+  public EmailControlHelpData(){
+    return this.httpClient.get(createUrl(`HouseKeeping/ParameterMaintenanceEmailControl/LoadData`));
+  }
+  public SubmitEmailToAddressData(data:any){
+    return this.httpClient.post(createUrl(`HouseKeeping/ParameterMaintenanceEmailControl/SubmitData`),data);
+  }
+  public UpdateEmailFromAddressData(data:any){
+    return this.httpClient.post(createUrl(`HouseKeeping/ParameterMaintenanceEmailControl/UpdateData`),data);
+  }
+  public DeleteEmailData(data:any){
+    return this.httpClient.get(createUrl(`HouseKeeping/ParameterMaintenanceEmailControl/DeleteData?id=`+data));
+  }
 }
 

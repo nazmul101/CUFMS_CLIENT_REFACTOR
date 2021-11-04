@@ -344,3 +344,9 @@ export class SMSControlGridModel{
   AccTypeDesc: string;
   RowFlag: number;
 }
+
+export class EmailControlDataListModel{
+  Id: number;
+  Email: string;
+  Name: string;
+}

@@ -73,6 +73,7 @@ export class ParameterMaintenanceSmsControlComponent implements OnInit {
       SMSPortNo:this.smsPortNo,
       SMSControlGrid:this.dataList,
     }
+    this.spinner.show();
     this.houseKeepingService.SMSControlSubmitData(data).pipe(first()).subscribe((x: any) => {
       if(x==1){
         this.ngOnInit();
