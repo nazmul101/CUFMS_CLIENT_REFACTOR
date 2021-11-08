@@ -257,5 +257,14 @@ export class HouseKeepingService {
   public DeleteEmailData(data:any){
     return this.httpClient.get(createUrl(`HouseKeeping/ParameterMaintenanceEmailControl/DeleteData?id=`+data));
   }
+  public InterestCalculationLoadData(){
+    return this.httpClient.get(createUrl(`HouseKeeping/ParameterMaintenanceInterestCalculation/LoadData`));
+  }
+  public InterestCalculationAccTypeData(data:number){
+    return this.httpClient.get(createUrl(`HouseKeeping/ParameterMaintenanceInterestCalculation/AccTypeChange?accType=`+data));
+  }
+  public InsertInterestCalculationData(data:any){
+    return this.httpClient.post(createUrl(`HouseKeeping/ParameterMaintenanceInterestCalculation/SubmitData`),data);
+  }
 }
 

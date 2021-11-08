@@ -1,5 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { FormControl, FormGroup } from '@angular/forms';
+import { Router } from '@angular/router';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { NgxSpinnerService } from 'ngx-spinner';
 import { ToastrService } from 'ngx-toastr';
@@ -28,6 +29,7 @@ export class ParameterMaintenanceCustomerServiceComponent implements OnInit {
     private toastr: ToastrService,
     private modalService: NgbModal,
     private slabService: SlabMaintainService,
+    private router: Router,
     ) { }
 
   ngOnInit(): void {
@@ -215,5 +217,8 @@ export class ParameterMaintenanceCustomerServiceComponent implements OnInit {
       const modalRef = this.modalService.open(SlabMaintainDepositAndSchemeComponent,
         { size: 'lg', backdrop: 'static', keyboard: false, windowClass:'my-modal2' });
     }
+  }
+  exitPage(){
+    this.router.navigate(['housekeeping/']);
   }
 }
