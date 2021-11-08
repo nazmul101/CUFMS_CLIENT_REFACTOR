@@ -332,7 +332,7 @@
         <div class="buttons">
             <button *ngIf="!accTypeData.BtnUpdate" type="button"  class="btn">Submit</button>
             <button *ngIf="accTypeData.BtnUpdate" (click)="updateData()" type="button" class="btn">Update</button>
-            <button type="button" class="ml-5 btn">Exit</button>
+            <button type="button" (click)="exitPage()" class="ml-5 btn">Exit</button>
         </div>
     </form>
 </app-house-keeping-wrapper>
