@@ -36,7 +36,6 @@ export class ParameterMaintenanceEmailComponent implements OnInit {
     this.spinner.show();
     this.houseKeepingService.EmailControlHelpData().pipe(first()).subscribe((x: any) => {
       this.dataList = x.MailLoadData;
-      console.log(this.dataList);
       this.spinner.hide();
     }, err => {
       this.spinner.hide();

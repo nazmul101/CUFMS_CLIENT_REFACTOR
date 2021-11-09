@@ -67,7 +67,6 @@ export class SlabMaintainLoanComponent implements OnInit {
     }
     else{
       this.houseKeepingService.SubmitSlabData(this.SlabMaintainLoanForm.value).pipe(first()).subscribe((x: any) => {
-        console.log(x);
         if(x==1){
           var data = new SlabGvDetails7Model();
           data.AtyAccType = this.SlabMaintainLoanForm.value.TypeCode;
@@ -96,7 +95,6 @@ export class SlabMaintainLoanComponent implements OnInit {
   }
   onUpdateClick(){
     this.houseKeepingService.UpdateSlabData(this.SlabMaintainLoanForm.value).pipe(first()).subscribe((x: any) => {
-      console.log(x);
       if(x==1){
         var data = new SlabGvDetails7Model();
         data.AtyAccType = this.SlabMaintainLoanForm.value.TypeCode;
@@ -122,7 +120,6 @@ export class SlabMaintainLoanComponent implements OnInit {
     this.SlabMaintainLoanForm.value.PeriodMonth = value.AtyPeriod;
     this.SlabMaintainLoanForm.value.PensionRecord = value.AtyRecords;
     this.houseKeepingService.DeleteSlabData(this.SlabMaintainLoanForm.value).pipe(first()).subscribe((x: any) => {
-      console.log(x);
       if(x==1){
         var data = new SlabGvDetails7Model();
         data.AtyAccType = this.SlabMaintainLoanForm.value.TypeCode;

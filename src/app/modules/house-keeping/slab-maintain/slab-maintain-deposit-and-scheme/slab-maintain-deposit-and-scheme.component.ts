@@ -30,7 +30,7 @@ export class SlabMaintainDepositAndSchemeComponent implements OnInit {
     private spinner: NgxSpinnerService,
     private toastr: ToastrService,
   ) { }
-
+c
   ngOnInit(): void {
     this.initializeForm();
     this.titleOftheSlab = this.slabService.data.AccountTitle;
@@ -60,7 +60,6 @@ export class SlabMaintainDepositAndSchemeComponent implements OnInit {
         this.dataList = x.GvDetails;
       }
       this.slabMaintainLoadData = x;
-      console.log(this.slabMaintainLoadData);
     }, err => {
       this.spinner.hide();
     })
@@ -91,7 +90,6 @@ export class SlabMaintainDepositAndSchemeComponent implements OnInit {
           }
           else{
             this.houseKeepingService.SubmitSlabData(data).pipe(first()).subscribe((x: any) => {
-              console.log(x);
               if(x==1){
                 this.toastr.success("Data submitted successfully!", "Success");
                 this.loadData();
@@ -112,7 +110,6 @@ export class SlabMaintainDepositAndSchemeComponent implements OnInit {
           }
           else{
             this.houseKeepingService.SubmitSlabData(data).pipe(first()).subscribe((x: any) => {
-              console.log(x);
               if(x==1){
                 this.toastr.success("Data submitted successfully!", "Success");
                 this.loadData();
@@ -131,8 +128,6 @@ export class SlabMaintainDepositAndSchemeComponent implements OnInit {
   }
 
   setUpdateData(data:any){
-    console.log(data);
-    
     if(Number(data.AtyRecords)==99){
       this.SlabMaintainLoanForm.controls['InterestRate'].setValue(data.AtyIntRate);
       this.SlabMaintainLoanForm.controls['MonthBelow'].setValue(data.AtyPeriod);
@@ -187,7 +182,6 @@ export class SlabMaintainDepositAndSchemeComponent implements OnInit {
       data.TypeClass = this.slabService.data.TypeClass;
       data.TypeCode = this.slabService.data.TypeCode;
       this.houseKeepingService.DeleteSlabData(data).pipe(first()).subscribe((x: any) => {
-        console.log("this is x",x);
         if(x==1){
           this.toastr.success("Data deleted successfully!", "Success");
           this.loadData();
@@ -209,7 +203,6 @@ export class SlabMaintainDepositAndSchemeComponent implements OnInit {
     else{
       if(confirm("Are you you want to save information?")){
         var data = new SlabMaintainInsertDataModel();
-        console.log(this.SlabMaintainLoanForm.value);
         data.BenefitAmount = this.SlabMaintainLoanForm.value.BenefitAmount;
         data.BonusAmount = this.SlabMaintainLoanForm.value.BonusAmount;
         data.PenalAmount = this.SlabMaintainLoanForm.value.PenalAmount;
@@ -220,7 +213,6 @@ export class SlabMaintainDepositAndSchemeComponent implements OnInit {
         data.TypeClass = this.SlabMaintainLoanForm.value.TypeClass;
         data.TypeCode = this.SlabMaintainLoanForm.value.TypeCode;
         this.houseKeepingService.UpdateSlabData(data).pipe(first()).subscribe((x: any) => {
-          console.log(x);
           if(x==1){
             this.toastr.success("Data updated successfully!", "Success");
             this.loadData();
