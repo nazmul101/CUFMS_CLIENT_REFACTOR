@@ -244,7 +244,6 @@ export class NewMemberApplicationComponent implements OnInit, OnDestroy {
 
     this.spinner.show();
     var fValue = this.memberApplicationForm.value;
-    console.log(fValue);
     this.applicationService
       .Insert(fValue)
       .pipe(takeUntil(this.destroy$))

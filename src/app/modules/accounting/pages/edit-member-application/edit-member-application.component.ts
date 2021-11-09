@@ -102,7 +102,6 @@ export class EditMemberApplicationComponent implements OnInit, OnDestroy {
       new EditMemberApplicationService(this.memberApplicationForm,this.inputHelpData).setApplicationDetails(res);
       let dat = this.memberApplicationForm.value.DateOfBirth;
       this.onBirthDateChange(this.memberApplicationForm.value.DateOfBirth);
-      console.log(this.memberApplicationForm.value);
       this.onPreVillage(res.PreVillage);
       this.onPerVillage(res.PerVillage);
     });
