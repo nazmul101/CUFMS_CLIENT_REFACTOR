@@ -43,6 +43,7 @@ import { MemberStatusChangeComponent } from './pages/member-status-change/member
 import { GroupSummaryStatementReportComponent } from './pages/reports/group-summary-statement-report/group-summary-statement-report.component';
 import { DepositMaturityReportComponent } from './pages/reports/deposit-maturity-report/deposit-maturity-report.component';
 import { AccountTransferReportComponent } from './pages/reports/account-transfer-report/account-transfer-report.component';
+import { ProvisionBalanceReportComponent } from './pages/reports/provision-balance-report/provision-balance-report.component';
 import { NewFixedDepositComponent } from './pages/new-fixed-deposit/new-fixed-deposit.component';
 
 const routes: Routes = [
@@ -170,6 +171,10 @@ const routes: Routes = [
   {
     path: 'account-transfer-report',
     component: AccountTransferReportComponent,
+  },
+  {
+    path: 'provision-balance-report',
+    component: ProvisionBalanceReportComponent,
   },
   {
     path: 'new-fixed-deposit',
