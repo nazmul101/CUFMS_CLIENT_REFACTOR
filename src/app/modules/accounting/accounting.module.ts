@@ -56,6 +56,7 @@ import { GroupSummaryStatementReportComponent } from './pages/reports/group-summ
 import { DepositMaturityReportComponent } from './pages/reports/deposit-maturity-report/deposit-maturity-report.component';
 import { AccountTransferReportComponent } from './pages/reports/account-transfer-report/account-transfer-report.component';
 import { ProvisionBalanceReportComponent } from './pages/reports/provision-balance-report/provision-balance-report.component';
+import { NewFixedDepositComponent } from './pages/new-fixed-deposit/new-fixed-deposit.component';
 
 @NgModule({
   declarations: [
@@ -110,6 +111,7 @@ import { ProvisionBalanceReportComponent } from './pages/reports/provision-balan
     DepositMaturityReportComponent,
     AccountTransferReportComponent,
     ProvisionBalanceReportComponent,
+    NewFixedDepositComponent,
   ],
   imports: [
     CommonModule,

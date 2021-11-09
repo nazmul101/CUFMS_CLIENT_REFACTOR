@@ -1,3 +1,41 @@
-<app-main-wrapper [module]="module">
-sdsd
-</app-main-wrapper>
+<app-accounting-wrapper>
+  <form [formGroup]="accountOpenForm" class="form-horizontal">
+    <div class="row">
+      <div class="col-xl-8 col-md-8">
+        <div class="card">
+          <div class="card-header bg-primary">
+            <h4 class="card-title text-white mb-0">
+              Account Opening maintenance
+            </h4>
+          </div>
+          <div class="card-body">
+            <div class="form-group row">
+              <label class="col-md-3 col-form-label">A/C Type:</label>
+              <div class="col-md-2">
+                <input type="text" class="form-control" formControlName="AccountTypeCode" (change)="
+                      onAccountTypeChange(accountOpenForm.value.AccountTypeCode)
+                    " />
+              </div>
+              <div class="col-md-4">
+                <select class="form-control pt-1" formControlName="AccountTypeId" (change)="
+                      onAccountTypeChange(accountOpenForm.value.AccountTypeId)
+                    ">
+                  <option value="0">-Select-</option>
+                  <option *ngFor="let item of inputHelpData.AccountTypeList" [value]="item.Id">
+                    {{ item.Description }}
+                  </option>
+                </select>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+      <div class="col-xl-4 col-md-4">
+
+      </div>
+    </div>
+
+  </form>
+</app-accounting-wrapper>

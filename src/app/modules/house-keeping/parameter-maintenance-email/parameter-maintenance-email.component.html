@@ -10,11 +10,7 @@
         >Email :</label
       >
       <div class="col-sm-7">
-        <input
-          type="text"
-          class="form-control"
-          formControlName="FinancialMonth"
-        />
+        <input type="text" class="form-control" formControlName="Email">
       </div>
     </div>
 
@@ -23,44 +19,59 @@
         >Password :</label
       >
       <div class="col-sm-7">
-        <input type="text" class="form-control" formControlName="PLCode" />
+        <input type="text" class="form-control" formControlName="Password">
       </div>
     </div>
 
     <div class="buttons col-md-12">
-      <button type="button" class="btn">Update</button>
+      <button type="button" (click)="updateData()"  class="btn">Update</button>
     </div>
   </form>
   <form
-    [formGroup]="parameterMaintenanceEmailControlForm2"
-    class="mx-auto mt-5 border col-md-10 main-container"
+  [formGroup]="parameterMaintenanceEmailControlForm2"
+  class="mx-auto mt-5 border col-md-10 main-container"
   >
+    <div class=" pt-5 mt-5">  </div>
     <p class="mt-1 bg-dark title">Email To Address</p>
+
+    <div class="form-group row">
+      <label for="transactionamount" class="col-sm-5 col-form-label"
+        >Name :</label
+      >
+      <div class="col-sm-7">
+        <input
+          type="text"
+          class="form-control"
+          formControlName="Name"
+        >
+      </div>
+    </div>
 
     <div class="form-group row">
       <label for="transactionamount" class="col-sm-5 col-form-label"
         >Email :</label
       >
       <div class="col-sm-7">
-        <input
-          type="text"
-          class="form-control"
-          formControlName="FinancialMonth"
-        />
-      </div>
-    </div>
-
-    <div class="form-group row">
-      <label for="transactionamount" class="col-sm-5 col-form-label"
-        >Password :</label
-      >
-      <div class="col-sm-7">
-        <input type="text" class="form-control" formControlName="PLCode" />
+        <input type="text" class="form-control" formControlName="Email">
       </div>
     </div>
 
     <div class="buttons col-md-12">
-      <button type="button" class="btn">Insert</button>
+      <button type="button" (click)="insertData()" class="btn">Insert</button>
     </div>
   </form>
+
+  <div *ngIf="dataList.length != 0"  class="mx-auto mt-1 mt-5 col-md-7 set-height">
+    <table id="Data">
+        <tr>
+            <th>Name</th>
+            <th>Email</th>
+        </tr>
+        <tr *ngFor="let item of dataList">
+            <td class="text-center">{{item.Name}}</td>
+            <td>{{item.Email}}</td>
+            <td class="pl-0 ml-0 text-center"><button (click)="deleteData(item)"  type="button" class="close ml-0 pl-0 text-center" aria-label="Close">&times;</button></td>
+        </tr>
+    </table>
+  </div>
 </app-house-keeping-wrapper>

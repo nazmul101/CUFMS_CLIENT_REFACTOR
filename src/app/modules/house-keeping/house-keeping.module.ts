@@ -48,6 +48,7 @@ import { SlabMaintainDepositAndSchemeComponent } from './slab-maintain/slab-main
 import { ParameterMaintenanceLoanSuretyComponent } from './parameter-maintenance-loan-surety/parameter-maintenance-loan-surety.component';
 import { ParameterMaintenanceMutualAidServiceComponent } from './parameter-maintenance-mutual-aid-service/parameter-maintenance-mutual-aid-service.component';
 import { ParameterMaintenanceSmsControlComponent } from './parameter-maintenance-sms-control/parameter-maintenance-sms-control.component';
+import { ParameterMaintenanceInterestCalculationComponent } from './parameter-maintenance-interest-calculation/parameter-maintenance-interest-calculation.component';
 
 @NgModule({
   declarations: [
@@ -92,6 +93,7 @@ import { ParameterMaintenanceSmsControlComponent } from './parameter-maintenance
     ParameterMaintenanceLoanSuretyComponent,
     ParameterMaintenanceMutualAidServiceComponent,
     ParameterMaintenanceSmsControlComponent,
+    ParameterMaintenanceInterestCalculationComponent,
   ],
   imports: [
     CommonModule,

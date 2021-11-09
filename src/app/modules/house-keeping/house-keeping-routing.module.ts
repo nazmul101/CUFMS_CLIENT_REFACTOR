@@ -43,6 +43,7 @@ import { ParameterMaintenanceCustomerServiceComponent } from './parameter-mainte
 import { ParameterMaintenanceLoanSuretyComponent } from './parameter-maintenance-loan-surety/parameter-maintenance-loan-surety.component';
 import { ParameterMaintenanceMutualAidServiceComponent } from './parameter-maintenance-mutual-aid-service/parameter-maintenance-mutual-aid-service.component';
 import { ParameterMaintenanceSmsControlComponent } from './parameter-maintenance-sms-control/parameter-maintenance-sms-control.component';
+import { ParameterMaintenanceInterestCalculationComponent } from './parameter-maintenance-interest-calculation/parameter-maintenance-interest-calculation.component';
 const routes: Routes = [
   { path: '', component: HouseKeepingComponent },
   { path: 'profession-code-maintenance', component: ProfessionalCodeComponent },
@@ -157,6 +158,10 @@ const routes: Routes = [
   {
     path:'parameter-maintenance---sms-control',
     component: ParameterMaintenanceSmsControlComponent,
+  },
+  {
+    path:'parameter-maintenance---interest-cal.',
+    component:ParameterMaintenanceInterestCalculationComponent,
   },
 ];
 

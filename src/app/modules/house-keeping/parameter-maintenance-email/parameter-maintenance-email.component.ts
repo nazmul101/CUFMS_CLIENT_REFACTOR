@@ -8,6 +8,7 @@ import { HouseKeepingService } from '../house-keeping.service';
 import { ToastrService } from 'ngx-toastr';
 import { ParameterMainGLedgerInputHelp } from 'src/app/interfaces/parameter-maintenance-gledger';
 import { ParameterMainGLedgerService } from 'src/app/services/parameter-maintenance-gledger.service';
+import { EmailControlDataListModel } from '../../Models/HoseKeepingModel';
 
 @Component({
   selector: 'app-parameter-maintenance-email',
@@ -15,17 +16,104 @@ import { ParameterMainGLedgerService } from 'src/app/services/parameter-maintena
   styleUrls: ['./parameter-maintenance-email.component.css'],
 })
 export class ParameterMaintenanceEmailComponent implements OnInit {
-
   private destroy$: Subject<void> = new Subject<void>();
   public inputHelpData: ParameterMainGLedgerInputHelp = new ParameterMainGLedgerInputHelp();
   parameterMaintenanceEmailControlForm1: FormGroup;
   parameterMaintenanceEmailControlForm2: FormGroup;
+  dataList:EmailControlDataListModel[]=[];
   constructor(
     private parameterMainGLedgerService: ParameterMainGLedgerService,
     private houseKeepingService: HouseKeepingService,
     private spinner: NgxSpinnerService,
-    private toaster: ToastrService
+    private toastr: ToastrService,
   ) {}
 
-  ngOnInit(): void {}
+  ngOnInit(): void {
+    this.loadHelpData();
+    this.initializeForm();
+  }
+  loadHelpData(){
+    this.spinner.show();
+    this.houseKeepingService.EmailControlHelpData().pipe(first()).subscribe((x: any) => {
+      this.dataList = x.MailLoadData;
+      console.log(this.dataList);
+      this.spinner.hide();
+    }, err => {
+      this.spinner.hide();
+    }) 
+  }
+  initializeForm(){
+    this.parameterMaintenanceEmailControlForm1 = new FormGroup({
+      Email: new FormControl(""),
+      Password:new FormControl(""),
+    });
+    this.parameterMaintenanceEmailControlForm2 = new FormGroup({
+      Name: new FormControl(""),
+      Email: new FormControl(""),
+    });
+  }
+  insertData(){
+    this.spinner.show();
+    if(this.parameterMaintenanceEmailControlForm2.value.Name=="" || this.parameterMaintenanceEmailControlForm2.value.Email==""){
+      this.toastr.error("Pleaser Provide all data in Email to Address", "Error");
+    }
+    else{
+      let selectedCode = this.dataList.find(x=>x.Email==this.parameterMaintenanceEmailControlForm2.value.Email);
+      if(selectedCode){
+        this.spinner.hide();
+        this.toastr.error("This Email is already exist", "Error");
+        this.initializeForm();
+      }
+      else{
+        this.houseKeepingService.SubmitEmailToAddressData(this.parameterMaintenanceEmailControlForm2.value).pipe(first()).subscribe((x: any) => {
+          if(x==1){
+            this.ngOnInit();
+            this.toastr.success("Data Submitted Successfully.!", "Success");
+          }
+          else{
+            this.toastr.error("Error Data didn't submitted!", "Error");
+          }
+          this.spinner.hide();
+        }, err => {
+          this.spinner.hide();
+        }) 
+      }
+    }
+  }
+  updateData(){
+    this.spinner.show();
+    if(this.parameterMaintenanceEmailControlForm1.value.Name="" || this.parameterMaintenanceEmailControlForm1.value.Password==""){
+      this.toastr.error("Pleaser Provide all data in Email to Address", "Error");
+    }
+    else{
+      this.houseKeepingService.UpdateEmailFromAddressData(this.parameterMaintenanceEmailControlForm1.value).pipe(first()).subscribe((x: any) => {
+        if(x==1){
+          this.ngOnInit();
+          this.toastr.success("Data Submitted Successfully.!", "Success");
+        }
+        else{
+          this.toastr.error("Error Data didn't submitted!", "Error");
+        }
+        this.spinner.hide();
+      }, err => {
+        this.spinner.hide();
+      }) 
+    }
+  }
+  deleteData(item:any){
+    if(confirm("Are you you want to delete information?")){
+      this.houseKeepingService.DeleteEmailData(item.Id).pipe(first()).subscribe((x: any) => {
+        if(x==1){
+          this.ngOnInit();
+          this.toastr.success("Data Submitted Successfully.!", "Success");
+        }
+        else{
+          this.toastr.error("Error Data didn't submitted!", "Error");
+        }
+        this.spinner.hide();
+      }, err => {
+        this.spinner.hide();
+      }) 
+    }
+  }
 }
