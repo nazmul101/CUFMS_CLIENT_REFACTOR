@@ -66,12 +66,12 @@ export class NewMemberApplicationComponent implements OnInit, OnDestroy {
         let date = data.ApplicationDate.split('-');
         let result;
         if(date[1]==null){
-          result = date;
+          result = date[0];
         }
         else{
           result = `${date[0]}/${date[1]}/${date[2]}`;
         }
-        this.inputHelpData.ApplicationDate = result;
+        this.inputHelpData.ApplicationDate = result.toString();
         this.memberApplicationForm.controls['ApplicationDate'].setValue(result);
         this.spinner.hide();
       });

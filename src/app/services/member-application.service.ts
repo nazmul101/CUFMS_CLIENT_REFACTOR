@@ -38,6 +38,7 @@ export class MemberApplicationService {
   }
 
   Insert(data:any): Observable<MemberCreateResponse> {
+    console.log(data);
     return this.httpClient.post<MemberCreateResponse>(this.apiAction+"Insert", data).pipe(retry(1));
   }
 
