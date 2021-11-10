@@ -28,6 +28,118 @@
               </div>
             </div>
 
+            <div class="form-group row">
+              <label class="col-md-3 col-form-label">Member No:</label>
+              <div class="col-md-2">
+                <input type="text" class="form-control" formControlName="MemberNo"  (change)="onMemberChange(accountOpenForm.value.MemberNo)"/>
+              </div>
+              <div class="col-md-2">
+                <select class="form-control pt-1" formControlName="MemberId" (change)="onMemberChange(accountOpenForm.value.MemberId)">
+                  <option value="0">-Select-</option>
+                  <option *ngFor="let item of inputHelpData.MemberList" [value]="item.Id">
+                    {{ item.Description }}
+                  </option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-group row">
+              <label class="col-md-3 col-form-label">Open Date:</label>
+              <div class="col-md-4">
+                <input type="text" class="form-control" disabled formControlName="OpenDate" />
+              </div>
+            </div>
+
+            <div class="form-group row">
+              <label class="col-md-3 col-form-label">Deposit Amount:</label>
+              <div class="col-md-4">
+                <input type="text" class="form-control" formControlName="DepositAmount" />
+              </div>
+            </div>
+
+
+            <div class="form-group row">
+              <label class="col-md-3 col-form-label">WithdrawalA/C:</label>
+              <div class="col-md-4">
+                <select class="form-control pt-1" formControlName="WithdrawalAccountTypeId">
+                  <option value="0">-Select-</option>
+                  <option *ngFor="let item of inputHelpData.WithdrawalAccountTypeList" [value]="item.Id">
+                    {{ item.Description }}
+                  </option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-group row">
+              <label class="col-md-3 col-form-label">Interest Calculation:</label>
+              <div class="col-md-4">
+                <select class="form-control pt-1" formControlName="InterestCalculationId">
+                  <option value="0">-Select-</option>
+                  <option *ngFor="let item of inputHelpData.InterestCalculationTypeList" [value]="item.Id">
+                    {{ item.Description }}
+                  </option>
+                </select>
+              </div>
+            </div>
+
+
+            <div class="form-group row">
+              <label class="col-md-3 col-form-label">Special Instruction:</label>
+              <div class="col-md-6">
+                <input type="text" class="form-control" formControlName="SpecialInstruction" />
+              </div>
+            </div>
+
+
+            <div class="form-group row">
+              <label class="col-md-3 col-form-label">Corr. Account No.:</label>
+              <div class="col-md-4">
+                <input type="text" class="form-control" formControlName="CorrAccountNo" />
+              </div>
+            </div>
+
+            <div class="form-group row">
+              <label class="col-md-3 col-form-label">Auto Trf. Corr. A/c:</label>
+              <div class="col-md-4">
+                <input type="checkbox" class="form-control" formControlName="IsAutoTransCorrAccount" />
+              </div>
+            </div>
+
+            <div class="form-group row">
+              <label class="col-md-3 col-form-label">Old Account No:</label>
+              <div class="col-md-4">
+                <input type="text" class="form-control" formControlName="OldAccountNo" />
+              </div>
+            </div>
+
+            <div class="form-group row">
+              <label class="col-md-3 col-form-label">SMS Service:</label>
+              <div class="col-md-4">
+                <select class="form-control pt-1" formControlName="SmsService">
+                  <option *ngFor="let item of inputHelpData.SmsServiceList" [value]="item.Id">
+                    {{ item.Description }}
+                  </option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-group row">
+              <label class="col-md-3 col-form-label">Share Status</label>
+              <div class="col-md-4">
+                <select class="form-control pt-1" formControlName="ShareStatusId">
+                  <option *ngFor="let item of inputHelpData.ShareStatusList" [value]="item.Id">
+                    {{ item.Description }}
+                  </option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-group row">
+              <div class="col-md-2">
+                <button type="button" class="btn btn-primary" (click)="onCreate()">Submit</button>
+              </div>
+            </div>
+
           </div>
         </div>
 
