@@ -5,7 +5,7 @@ import { Observable, throwError } from 'rxjs';
 import { retry, catchError, tap, map } from 'rxjs/operators';
 import { environment } from 'src/environments/environment';
 import { ApiResponse } from '../interfaces/api-response';
-import { AccountOpenInputHelp, IAccountOpenViewModel } from '../modules/accounting/models/account-open.model';
+import { AccountOpenInputHelp, IAccountOpenCreate, IAccountOpenViewModel } from '../modules/accounting/models/account-open.model';
 
 @Injectable({
     providedIn: 'root'
@@ -23,5 +23,9 @@ import { AccountOpenInputHelp, IAccountOpenViewModel } from '../modules/accounti
       return this.httpClient.get<IAccountOpenViewModel>(this.apiAction+"OnAccountTypeChange?accTypeId="+accTypeId);
     }
     
+    public Submit(data:IAccountOpenCreate): Observable<ApiResponse> {
+      return this.httpClient.post<ApiResponse>(this.apiAction+"Submit",data).pipe(retry(1));
+    }
+
   }
   

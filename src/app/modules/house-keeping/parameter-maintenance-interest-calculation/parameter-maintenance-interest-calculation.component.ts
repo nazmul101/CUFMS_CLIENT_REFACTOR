@@ -46,7 +46,6 @@ export class ParameterMaintenanceInterestCalculationComponent implements OnInit 
   initializeForm(){
     this.InterestCalculationForm = new FormGroup({
       AccTypeCode: new FormControl(""),
-      rbtMethod1: new FormControl(""), // need to remove
       PrmCalStartDay: new FormControl(""),
       PrmCalEndDay: new FormControl(""),
       PrmNoticeAmt: new FormControl(""),
