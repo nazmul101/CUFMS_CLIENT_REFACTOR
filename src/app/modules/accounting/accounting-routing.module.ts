@@ -45,6 +45,7 @@ import { DepositMaturityReportComponent } from './pages/reports/deposit-maturity
 import { AccountTransferReportComponent } from './pages/reports/account-transfer-report/account-transfer-report.component';
 import { ProvisionBalanceReportComponent } from './pages/reports/provision-balance-report/provision-balance-report.component';
 import { NewFixedDepositComponent } from './pages/new-fixed-deposit/new-fixed-deposit.component';
+import { LoanExpiryReportComponent } from './pages/reports/loan-expiry-report/loan-expiry-report.component';
 
 const routes: Routes = [
   { path: '', component: AccountingComponent },
@@ -179,6 +180,10 @@ const routes: Routes = [
   {
     path: 'new-fixed-deposit',
     component: NewFixedDepositComponent,
+  },
+  {
+    path: 'loan-expiry-report',
+    component: LoanExpiryReportComponent,
   },
 ];
 

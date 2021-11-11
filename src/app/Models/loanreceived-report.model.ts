@@ -20,8 +20,14 @@ export class LoanReceivedReportInputHelp {
   grpSummaryAccountTypeList: IdDescription[];
 
   accTransferAccountTypeList: IdDescription[];
+
+  loanExpAccountTypeList: IdDescription[];
 }
 
 export class EstIntDetailsReportAccNoDetails {
   AccountNoList: IdDescription[];
+}
+
+export class AccClassDetails {
+  AccTypeClass: number;
 }
