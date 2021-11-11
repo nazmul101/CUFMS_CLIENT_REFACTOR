@@ -266,5 +266,11 @@ export class HouseKeepingService {
   public InsertInterestCalculationData(data:any){
     return this.httpClient.post(createUrl(`HouseKeeping/ParameterMaintenanceInterestCalculation/SubmitData`),data);
   }
+  public DividendCalculationLoadData(){
+    return this.httpClient.get(createUrl(`HouseKeeping/ParameterMaintenanceDividendCalculation/LoadData`));
+  }
+  public ShareProtGLCodeChange(data:any){
+    return this.httpClient.get(createUrl(`HouseKeeping/ParameterMaintenanceDividendCalculation/ChangeShareProtection?protectionCode=`+data));
+  }
 }
 

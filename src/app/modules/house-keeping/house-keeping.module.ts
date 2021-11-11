@@ -49,6 +49,7 @@ import { ParameterMaintenanceLoanSuretyComponent } from './parameter-maintenance
 import { ParameterMaintenanceMutualAidServiceComponent } from './parameter-maintenance-mutual-aid-service/parameter-maintenance-mutual-aid-service.component';
 import { ParameterMaintenanceSmsControlComponent } from './parameter-maintenance-sms-control/parameter-maintenance-sms-control.component';
 import { ParameterMaintenanceInterestCalculationComponent } from './parameter-maintenance-interest-calculation/parameter-maintenance-interest-calculation.component';
+import { ParameterMaintenanceDividendCalculationComponent } from './parameter-maintenance-dividend-calculation/parameter-maintenance-dividend-calculation.component';
 
 @NgModule({
   declarations: [
@@ -94,6 +95,7 @@ import { ParameterMaintenanceInterestCalculationComponent } from './parameter-ma
     ParameterMaintenanceMutualAidServiceComponent,
     ParameterMaintenanceSmsControlComponent,
     ParameterMaintenanceInterestCalculationComponent,
+    ParameterMaintenanceDividendCalculationComponent,
   ],
   imports: [
     CommonModule,
