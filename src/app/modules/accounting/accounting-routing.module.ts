@@ -41,6 +41,11 @@ import { ChequeBookIssueComponent } from './pages/cheque-book-issue/cheque-book-
 import { MemberStatementReportComponent } from './pages/reports/member-statement-report/member-statement-report.component';
 import { MemberStatusChangeComponent } from './pages/member-status-change/member-status-change.component';
 import { GroupSummaryStatementReportComponent } from './pages/reports/group-summary-statement-report/group-summary-statement-report.component';
+import { DepositMaturityReportComponent } from './pages/reports/deposit-maturity-report/deposit-maturity-report.component';
+import { AccountTransferReportComponent } from './pages/reports/account-transfer-report/account-transfer-report.component';
+import { ProvisionBalanceReportComponent } from './pages/reports/provision-balance-report/provision-balance-report.component';
+import { NewFixedDepositComponent } from './pages/new-fixed-deposit/new-fixed-deposit.component';
+import { LoanExpiryReportComponent } from './pages/reports/loan-expiry-report/loan-expiry-report.component';
 
 const routes: Routes = [
   { path: '', component: AccountingComponent },
@@ -159,6 +164,26 @@ const routes: Routes = [
   {
     path: 'group-summary-statement',
     component: GroupSummaryStatementReportComponent,
+  },
+  {
+    path: 'deposit-maturity-report',
+    component: DepositMaturityReportComponent,
+  },
+  {
+    path: 'account-transfer-report',
+    component: AccountTransferReportComponent,
+  },
+  {
+    path: 'provision-balance-report',
+    component: ProvisionBalanceReportComponent,
+  },
+  {
+    path: 'new-fixed-deposit',
+    component: NewFixedDepositComponent,
+  },
+  {
+    path: 'loan-expiry-report',
+    component: LoanExpiryReportComponent,
   },
 ];
 

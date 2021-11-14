@@ -1,0 +1,9 @@
+.deposit-account-list-header{
+    color: White;
+    background-color: #000084;
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+.gl-help-list-link{
+    color: blue;text-decoration: underline;cursor: pointer;
+}

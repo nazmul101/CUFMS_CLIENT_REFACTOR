@@ -1,3 +1,5 @@
+import { NgbDate } from "@ng-bootstrap/ng-bootstrap";
+
 export interface ProfessionalCode {
   ProfessionCode: Number;
   ProfessionDescription: String;
@@ -343,4 +345,119 @@ export class SMSControlGridModel{
   AccType: number;
   AccTypeDesc: string;
   RowFlag: number;
+}
+
+export class EmailControlDataListModel{
+  Id: number;
+  Email: string;
+  Name: string;
+}
+
+export class InterestCalculationLoadDataModel{
+  AccType:number;
+  PrmCalPeriod: number;
+  PrmCalMethod: number;
+  PrmCalStartDay: number;
+  PrmCalEndDay: number;
+  PrmGiveInt25Cons: number;
+  PrmCheckNotice: number;
+  PrmNoticeAmt: number;
+  PrmSpeIntFlag: number;
+  PrmSpeIntRate1: number;
+  PrmSpeIntRate2: number;
+  PrmGiveIntOver25: number;
+  PrmMinBalForInt: number;
+  PrmMaxBalForInt: number;
+  PrmMinIntAmt: number;
+  PrmMaxIntAmt: number;
+  IntRateJul: number;
+  IntRateAug: number;
+  IntRateSep: number;
+  IntRateOct: number;
+  IntRateNov: number;
+  IntRateDec: number;
+  IntRateJan: number;
+  IntRateFeb: number;
+  IntRateMar: number;
+  IntRateApr: number;
+  IntRateMay: number;
+  IntRateJun: number;
+  IntPostFlag: number;
+  IntPostDate: string;
+  PrmRoundFlag: number;
+  TargetAccType: number;
+  PrmInterestType: number;
+  PrmCalculateFY: number;
+  PrmShareValueFlag: number;
+  PrmShareValue: number;
+  PrmLastOpenDate: string;
+  PrmIntRate: number;
+  TotalNoOfBranch: number;
+  GlDebitCode: number;
+  GlCreditCode: number;
+  GlDebitCodeDesc:string;
+  GlCreditCodeDesc: string;
+  PrmAccProcFees: number;
+  PrmAccProcFeesFlag: number;
+  SCGlDebitCode: number;
+  SCGlCreditCode: number;
+  SCGlDebitCodeDesc: string;
+  SCGlCreditCodeDesc: string;
+  TargetAccTypeDesc: string;
+  ShareProtDeductAccType: number;
+  ShareProtMinBalance: number;
+  ShareProtMaxBalance: number;
+  ShareProtIntRate: number;
+  ShareProtFixedAmt: number;
+  SPGlDebitCode: number;
+  SPGlCreditCode: string;
+  SPGlDebitCodeDesc: string;
+  SPGlCreditCodeDesc: string;
+  ShareProtDeductAccTypeDesc: string;
+  ShareProtGLCode: number;
+  ShareProtGLDesc: string;
+}
+
+export class InterestCalculationInputDataModel{
+  AccType: number;
+  PrmCalPeriod: number;
+  PrmCalMethod: number;
+  PrmCalStartDay: number;
+  PrmCalEndDay: number;
+  PrmGiveInt25Cons: number;
+  PrmCheckNotice: number;
+  PrmSpeIntFlag: number;
+  PrmNoticeAmt: number;
+  PrmSpeIntRate1: number;
+  PrmSpeIntRate2: number;
+  PrmGiveIntOver25: number;
+  PrmMinBalForInt: number;
+  PrmMaxBalForInt: number;
+  PrmMinIntAmt: number;
+  PrmMaxIntAmt: number;
+  IntRateJul: number;
+  IntRateAug: number;
+  IntRateSep: number;
+  IntRateOct: number;
+  IntRateNov: number;
+  IntRateDec: number;
+  IntRateJan: number;
+  IntRateFeb: number;
+  IntRateMar: number;
+  IntRateApr: number;
+  IntRateMay: number;
+  IntRateJun: number;
+  TargetAccType: number;
+  PrmInterestType: number;
+  PrmCalculateFY: number;
+  PrmShareValueFlag: number;
+  PrmShareValue: number;
+  PrmLastOpenDate: string;
+  PrmIntRate: number;
+  ShareProtDeductAccType: number;
+  ShareProtMinBalance: number;
+  ShareProtMaxBalance: number;
+  ShareProtIntRate: number;
+  ShareProtFixedAmt: number;
+  ShareProtGLCode: number;
 }
