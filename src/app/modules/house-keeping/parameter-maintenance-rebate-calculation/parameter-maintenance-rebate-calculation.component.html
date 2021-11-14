@@ -1,0 +1,231 @@
+<app-house-keeping-wrapper>
+    <!-- [formGroup]='DividendCalculationForm' -->
+    <form >
+        <div class="mx-auto mt-1 mt-5 border col-md-11 main-container">
+            <p class="mt-1 bg-dark title">
+                Rebate Calculation Parameter</p>
+            <div class="form-row ml-0 mt-2">
+                <label class="col-md-3" class="col-md-3 mr-1 pr-0">Account Type:</label>
+                <div class="form-group ml-3 pl-3 col-md-3 mt-0 pt-0">
+                    <!-- formControlName="AccType"  -->
+                    <input type="text"  class="form-control mt-0 pt-0" id="TrnCode"
+                        name="TrnCode" readonly>
+                </div>
+                <div class="form-group col-md-4">
+                    <!-- formControlName="AccType" (change)="selectChangeHandler($event)"  -->
+                    <select class="form-control  mt-0 pt-0">
+                        <option value="0" class="mt-0 pt-0">-Select-</option>
+                        <option *ngFor="let item of dataList" [value]="item.AccTypeCode"  class="mt-0 pt-0"> {{item.AccTypeDescription}}
+                        </option>
+                    </select>
+                </div>
+            </div>
+        </div>
+        <div class="mx-auto mt-1 mt-5 border col-md-12 main-container">
+            <table id="Data">
+                <tr>
+                    <td>1. Rebate Calculation For</td>
+                    <td>
+                        <input type="radio"  value="3" name="rbIntCalMethod" Checked="true">
+                        <label class="ml-2">Current Financial Year</label>
+                    </td>
+                    <td>
+                        <input type="radio" value="10" name="rbIntCalMethod" >
+                        <label class="ml-2">Previous Financial Year</label><br>
+                    </td>
+                    <td></td>
+                    <td></td>
+                </tr>
+                <tr>
+                    <td>2. Rate of Rebate</td>
+                    <td>
+                        <input type="text" class="form-control mt-0 pt-0">
+                    </td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                </tr>
+                <tr>
+                    <td>3. Rebate for Re-Schedule A/C?</td>
+                    <td>
+                        <input type="radio"  value="1" name="rbFY"  Checked="true"  >
+                        <label class="ml-2">No</label>
+                    </td>
+                    <td>
+                        <input type="radio" value="2" name="rbFY" >
+                        <label class="ml-2">Yes</label><br>
+                    </td>
+                    <td></td>
+                    <td></td>
+                </tr>
+                <tr>
+                    <td></td>
+                    <td> <u>Rebate Calculation for T/A</u></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                </tr>
+                <tr>
+                    <td>4.Rebate for T/A?</td>
+                    <td>
+                        <input type="radio"  value="1" name="rbFY"  Checked="true"  >
+                        <label class="ml-2">No</label>
+                    </td>
+                    <td>
+                        <input type="radio" value="2" name="rbFY" >
+                        <label class="ml-2">Yes</label><br>
+                    </td>
+                    <td></td>
+                    <td></td>
+                </tr>
+
+                <tr>
+                    <td>4-A Rebate will not Get for T/A <br> if Principal Paid Less Than</td>
+                    <td>
+                        <input type="text" class="form-control mt-0 pt-0" maxlength="2">
+                    </td>
+                    <td>4-B Rebate will not Get <br> if T/A more Than</td>
+                    <td>
+                        <input type="text" class="form-control mt-0 pt-0" maxlength="1">
+                    </td>
+                    <td></td>
+                </tr>
+
+                <tr>
+                    <td></td>
+                    <td><u>Rebate for Regular Account</u></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                </tr>
+
+                <tr>
+                    <td>5.One Month Not Paid (Defaulter) or <br> Paymnet < Install Amt. But Next Month <br> Full Paid Get Rebate?</td>
+                    <td>
+                        <input type="radio"  value="1" name="rbFY"  Checked="true"  >
+                        <label class="ml-2">No</label>
+                    </td>
+                    <td>
+                        <input type="radio" value="2" name="rbFY" >
+                        <label class="ml-2">Yes</label><br>
+                    </td>
+                    <td></td>
+                    <td></td>
+                </tr>
+
+                <tr>
+                    <td>5-A Number 5 Facility Only For</td>
+                    <td>
+                        <input type="text"  class="form-control mt-0 pt-0">
+                    </td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                </tr>
+
+                <tr>
+                    <td>6. If Monthly Installment is paid by Multiple <br>  Deposit in Same Month Will Get Rebate?</td>
+                    <td>
+                        <input type="radio"  value="1" name="rbFY"  Checked="true"  >
+                        <label class="ml-2">No</label>
+                    </td>
+                    <td>
+                        <input type="radio" value="2" name="rbFY" >
+                        <label class="ml-2">Yes</label><br>
+                    </td>
+                    <td></td>
+                    <td></td>
+                </tr>
+                
+                <tr>
+                    <td>7. There are 2 (Two) Loan A/C In Same Financial <br>  Year 1 is Regular and  another is Defaulter Will <br> Get Rebate for Regular Account?</td>
+                    <td>
+                        <input type="radio"  value="1" name="rbFY"  Checked="true"  >
+                        <label class="ml-2">No</label>
+                    </td>
+                    <td>
+                        <input type="radio" value="2" name="rbFY" >
+                        <label class="ml-2">Yes</label><br>
+                    </td>
+                    <td></td>
+                    <td></td>
+                </tr>
+
+                <tr>
+                    <td>Note : If Yes then only regular account will <br> get Rebate  If No then both account will Not <br> get Rebate</td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                </tr>
+
+                <tr>
+                    <td>8.Rebate Will not Get if Last Payment Date <br> is Expired?</td>
+                    <td>
+                        <input type="radio"  value="1" name="rbFY"  Checked="true"  >
+                        <label class="ml-2">No</label>
+                    </td>
+                    <td>
+                        <input type="radio" value="2" name="rbFY" >
+                        <label class="ml-2">Yes</label><br>
+                    </td>
+                    <td></td>
+                    <td></td>
+                </tr>
+
+                <tr>
+                    <td>9. Rebate will be Transferred to the Target <br> Account Type</td>
+                    <td>
+                        <input type="text" class="form-control mt-0 pt-0">
+                    </td>
+                    <td>10. Rebate Debit GL Code</td>
+                    <td>
+                        <input type="text" class="form-control mt-0 pt-0" >
+                    </td>
+                    <td>
+                        <input type="text" class="form-control mt-0 pt-0"  readonly>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td>11. Rebate Calculation Type</td>
+                    <td>
+                        <!-- formControlName="ShareProtDeductAccType"  (change)="shareProtDeductAccTypeChange($event)" -->
+                        <select class="form-control  mt-0 pt-0">
+                            <option value="0" class="mt-0 pt-0">-Select-</option>
+                            <option *ngFor="let item of targetDataList" [value]="item.AccTypeCode"  class="mt-0 pt-0"> {{item.AccTypeDescription}}
+                            </option>
+                        </select>
+                    </td>
+                    <td>
+                        12. Upto Months
+                    </td>
+                    <td>
+                        <select class="form-control  mt-0 pt-0">
+                            <option value="0" class="mt-0 pt-0">-Select-</option>
+                            <option *ngFor="let item of targetDataList" [value]="item.AccTypeCode"  class="mt-0 pt-0"> {{item.AccTypeDescription}}
+                            </option>
+                        </select>
+                    </td>
+                    <td>
+                        <div class="d-flex">
+                            <p class="pr-2">13. Rest Months</p>
+                            <select class="form-control col-md-6  mt-0 pt-0">
+                                <option value="0" class="mt-0 pt-0">-Select-</option>
+                                <option *ngFor="let item of targetDataList" [value]="item.AccTypeCode"  class="mt-0 pt-0"> {{item.AccTypeDescription}}
+                                </option>
+                            </select>
+                        </div>
+                    </td>
+                </tr>
+
+            </table>
+            
+            <div class="buttons mx-auto d-flex justify-content-center mt-3">
+                <!-- (click)="submitData()" -->
+                <button type="button" (click)="submitData()" class="btn">Submit</button>
+                <button type="button" (click)="exitPage()" class="btn ml-5">Exit</button>
+            </div>
+        </div>
+    </form>
+</app-house-keeping-wrapper>

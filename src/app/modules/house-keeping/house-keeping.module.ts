@@ -50,6 +50,7 @@ import { ParameterMaintenanceMutualAidServiceComponent } from './parameter-maint
 import { ParameterMaintenanceSmsControlComponent } from './parameter-maintenance-sms-control/parameter-maintenance-sms-control.component';
 import { ParameterMaintenanceInterestCalculationComponent } from './parameter-maintenance-interest-calculation/parameter-maintenance-interest-calculation.component';
 import { ParameterMaintenanceDividendCalculationComponent } from './parameter-maintenance-dividend-calculation/parameter-maintenance-dividend-calculation.component';
+import { ParameterMaintenanceRebateCalculationComponent } from './parameter-maintenance-rebate-calculation/parameter-maintenance-rebate-calculation.component';
 
 @NgModule({
   declarations: [
@@ -96,6 +97,7 @@ import { ParameterMaintenanceDividendCalculationComponent } from './parameter-ma
     ParameterMaintenanceSmsControlComponent,
     ParameterMaintenanceInterestCalculationComponent,
     ParameterMaintenanceDividendCalculationComponent,
+    ParameterMaintenanceRebateCalculationComponent,
   ],
   imports: [
     CommonModule,

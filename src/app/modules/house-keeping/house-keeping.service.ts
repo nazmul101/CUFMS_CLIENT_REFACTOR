@@ -272,5 +272,8 @@ export class HouseKeepingService {
   public ShareProtGLCodeChange(data:any){
     return this.httpClient.get(createUrl(`HouseKeeping/ParameterMaintenanceDividendCalculation/ChangeShareProtection?protectionCode=`+data));
   }
+  public RebateCalculationLoadData(){
+    return this.httpClient.get(createUrl(`HouseKeeping/ParameterMaintenanceRebateCalculation/LoadData`));
+  }
 }
 
