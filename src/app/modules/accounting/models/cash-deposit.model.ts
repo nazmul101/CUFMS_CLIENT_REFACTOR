@@ -24,6 +24,7 @@ export class CashDepositViewModel{
 }
 
 
+
 export class CashDepositInputHelp{
     UserCashCode:string;
     AccountTypeList: IdDescription[];
