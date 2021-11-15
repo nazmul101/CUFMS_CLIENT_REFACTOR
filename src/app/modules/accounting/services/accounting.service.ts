@@ -161,6 +161,53 @@ export class AccountingService {
     return this.httpClient.post(createUrl(`Accounting/MemberStatusChange/UpdateMemberStatus`),data);
   }
 
+  // Auto Renewal Process
+
+  public getAccountTypeForAutoRenewal() {
+    return this.httpClient.get(createUrl(`Accounting/AutoProcessing/AccountType`));
+  }
+
+ 
+
+  public GetAccountInfoForAutoRenewal(id) {
+    return this.httpClient.get(createUrl(`Accounting/AutoProcessing/AccountInfo?Id=${id}`));
+  }
+
+  // Auto Provision Process
+
+  public getAccountTypeForAutoProvision() {
+    return this.httpClient.get(createUrl(`Accounting/AutoProcessing/AccountTypeProvision`));
+  }
+
+  // Auto Anniversary Process
+
+  public getAccountTypeForAutoAnniversary() {
+    return this.httpClient.get(createUrl(`Accounting/AutoProcessing/AccountTypeAnniversary`));
+  }
+
+  // Auto Instruction Deposit Process
+
+  public getAccountTypeForAutoInstruction() {
+    return this.httpClient.get(createUrl(`Accounting/AutoTransferTransaction/AccountTypeInstruction`));
+  }
+
+  public GetInstructionDepositList(ClassType,AccType) {
+    return this.httpClient.get(createUrl(`Accounting/AutoTransferTransaction/InstructionDepositList?ClassType=${ClassType}&&AccType=${AccType}`));
+  }
+
+  public CalculateInstructionDepositList(data) {
+    return this.httpClient.post(createUrl(`Accounting/AutoTransferTransaction/CalculateInstructionDeposit`),data);
+  }
+
+  public PostDeposit(data) {
+    return this.httpClient.post(createUrl(`Accounting/AutoTransferTransaction/PostDeposit`),data);
+  }
+
+  public DeleteInstructionAccount(Id) {
+    return this.httpClient.get(createUrl(`Accounting/AutoTransferTransaction/DeleteInstructionAccount?Id=${Id}`));
+  }
+
+
   // Special Function End
 
   // Get Collectors

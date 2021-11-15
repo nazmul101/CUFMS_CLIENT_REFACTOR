@@ -65,7 +65,7 @@ export class MemberStatusChangeComponent implements OnInit {
         let status = this.memStatusList.find((i) => i.Id == x.MemStatus)
         this.MemberStatusChangeForm.patchValue({
           CurrentStatus: status.Description,
-          Since: new Date(x.MemStatusDt).toLocaleDateString(),
+          Since: new Date(x.MemStatusDt).toLocaleString(),
         });
       }
 

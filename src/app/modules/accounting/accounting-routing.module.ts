@@ -39,6 +39,10 @@ import { CounterChequeBookComponent } from './pages/counter-cheque-book/counter-
 import { TransferDepositComponent } from './pages/transfer-deposit/transfer-deposit/transfer-deposit.component';
 import { ChequeBookIssueComponent } from './pages/cheque-book-issue/cheque-book-issue.component';
 import { MemberStatusChangeComponent } from './pages/member-status-change/member-status-change.component';
+import { AutoRenewalProcessComponent } from './pages/auto-renewal-process/auto-renewal-process.component';
+import { AutoProvisionProcessComponent } from './pages/auto-provision-process/auto-provision-process.component';
+import { AutoAnniversaryProcessingComponent } from './pages/auto-anniversary-processing/auto-anniversary-processing.component';
+import { AutoInstructionDepositProcessComponent } from './pages/auto-instruction-deposit-process/auto-instruction-deposit-process.component';
 
 const routes: Routes = [
   { path: '', component: AccountingComponent },
@@ -127,6 +131,10 @@ const routes: Routes = [
   { path: 'transfer-deposit', component: TransferDepositComponent },
   { path: 'account-status-change', component: AccountStatusChangeComponent },
   { path: 'member-status-change', component: MemberStatusChangeComponent },
+  { path: 'auto-renewal-process', component: AutoRenewalProcessComponent },
+  { path: 'auto-provision-process', component: AutoProvisionProcessComponent },
+  { path: 'auto-anniversary-process', component: AutoAnniversaryProcessingComponent },
+  { path: 'auto-instruction-deposit-process', component: AutoInstructionDepositProcessComponent },
   { path: 'new-group-maintenance', component: NewGroupMaintenaceComponent },
   {
     path: 'new-collector-maintenance',

@@ -51,6 +51,10 @@ import { CounterChequeBookComponent } from './pages/counter-cheque-book/counter-
 import { TransferDepositComponent } from './pages/transfer-deposit/transfer-deposit/transfer-deposit.component';
 import { ChequeBookIssueComponent } from './pages/cheque-book-issue/cheque-book-issue.component';
 import { MemberStatusChangeComponent } from './pages/member-status-change/member-status-change.component';
+import { AutoRenewalProcessComponent } from './pages/auto-renewal-process/auto-renewal-process.component';
+import { AutoProvisionProcessComponent } from './pages/auto-provision-process/auto-provision-process.component';
+import { AutoAnniversaryProcessingComponent } from './pages/auto-anniversary-processing/auto-anniversary-processing.component';
+import { AutoInstructionDepositProcessComponent } from './pages/auto-instruction-deposit-process/auto-instruction-deposit-process.component';
 
 @NgModule({
   declarations: [
@@ -100,6 +104,10 @@ import { MemberStatusChangeComponent } from './pages/member-status-change/member
     TransferDepositComponent,
     ChequeBookIssueComponent,
     MemberStatusChangeComponent,
+    AutoRenewalProcessComponent,
+    AutoProvisionProcessComponent,
+    AutoAnniversaryProcessingComponent,
+    AutoInstructionDepositProcessComponent,
   ],
   imports: [
     CommonModule,
