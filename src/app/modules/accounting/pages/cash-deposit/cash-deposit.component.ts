@@ -1,8 +1,19 @@
 import { Component, OnDestroy, OnInit } from '@angular/core';
-import { FormArray, FormBuilder, FormControl, FormGroup, Validators } from '@angular/forms';
+import {
+  FormArray,
+  FormBuilder,
+  FormControl,
+  FormGroup,
+  Validators,
+} from '@angular/forms';
 import { Subject } from 'rxjs';
 import { ToastrService } from 'ngx-toastr';
-import { CashDepositViewModel,CashDepositInputHelp,  ICashDepositAccountDetails, ICashDepositTransactionModel } from '../../models/cash-deposit.model';
+import {
+  CashDepositViewModel,
+  CashDepositInputHelp,
+  ICashDepositAccountDetails,
+  ICashDepositTransactionModel,
+} from '../../models/cash-deposit.model';
 import { NgxSpinnerService } from 'ngx-spinner';
 import { CashDepositService } from 'src/app/services/cash-deposit.service';
 import { takeUntil } from 'rxjs/operators';
@@ -11,28 +22,33 @@ import { CashDepositEventService } from '../../services/cash-deposit-event-servi
 @Component({
   selector: 'app-cash-deposit',
   templateUrl: './cash-deposit.component.html',
-  styleUrls: ['./cash-deposit.component.css']
+  styleUrls: ['./cash-deposit.component.css'],
 })
-export class CashDepositComponent implements OnInit , OnDestroy   {
-  cashDepositForm:FormGroup;
+export class CashDepositComponent implements OnInit, OnDestroy {
+  cashDepositForm: FormGroup;
   private destroy$: Subject<void> = new Subject<void>();
-  public inputHelpData:CashDepositInputHelp=new CashDepositInputHelp();
-  public detailsData:CashDepositViewModel=new CashDepositViewModel(); 
-  public accountDetailsData:ICashDepositAccountDetails; 
+  public inputHelpData: CashDepositInputHelp = new CashDepositInputHelp();
+  public detailsData: CashDepositViewModel = new CashDepositViewModel();
+  public accountDetailsData: ICashDepositAccountDetails;
   public DepositedAccountList: FormArray;
+  showModal: boolean = false;
+  
 
-  constructor(private fb: FormBuilder,
+  constructor(
+    private fb: FormBuilder,
     private toaster: ToastrService,
     private pService: CashDepositService,
-    private spinner: NgxSpinnerService) {
-      this.accountDetailsData={
-        Success:true
-      }
+    private spinner: NgxSpinnerService
+  ) {
+    this.accountDetailsData = {
+      Success: true,
+    };
   }
 
   ngOnInit(): void {
     this.initializeForm();
     this.getInputHelp();
+  
   }
 
   ngOnDestroy(): void {
@@ -42,174 +58,277 @@ export class CashDepositComponent implements OnInit , OnDestroy   {
 
   private initializeForm() {
     this.cashDepositForm = this.fb.group({
-      AccountTypeCode:new FormControl(''),
+      AccountTypeCode: new FormControl(''),
       AccountType: new FormControl('0'),
       OldAccountNo: new FormControl(''),
       ManualAccountNo: new FormControl(''),
       MemberNo: new FormControl('', [Validators.required]),
       VoucherNo: new FormControl('', [Validators.required]),
       SpecialInstruction: new FormControl(''),
-      GLCodeHelp:new FormControl(false),
-      TotalAmount:new FormControl(0),
-      AmountReceived:new FormControl(0),
-      RefundAmount:new FormControl(0),
-      DepositedAccountList: this.fb.array([])
+      GLCodeHelp: new FormControl(false),
+      TotalAmount: new FormControl(0),
+      AmountReceived: new FormControl(0),
+      RefundAmount: new FormControl(0),
+      TrnMode: new FormControl(0),
+      DepositedAccountList: this.fb.array([]),
     });
-   // this.addItem(new MemberGroupAccount());
+    // this.addItem(new MemberGroupAccount());
   }
 
-  private getInputHelp():void{
+  private getInputHelp(): void {
     this.spinner.show();
-    this.pService.GetInputHelp().pipe(takeUntil(this.destroy$)).subscribe(data => {
-      this.inputHelpData = data;
-      data.DepositTransactions.forEach(x => {
-        this.addItem(x);
+    this.pService
+      .GetInputHelp()
+      .pipe(takeUntil(this.destroy$))
+      .subscribe((data) => {
+        this.inputHelpData = data;
+        data.DepositTransactions.forEach((x) => {
+          this.addItem(x);
+        });
+        this.spinner.hide();
       });
-      this.spinner.hide();
-    });
   }
 
-  onAccountTypeChange(value:number):void{
-    new CashDepositEventService(this.cashDepositForm,this.inputHelpData).setAccountType(value);
+  onAccountTypeChange(value: number): void {
+    new CashDepositEventService(
+      this.cashDepositForm,
+      this.inputHelpData
+    ).setAccountType(value);
   }
 
-  public addItem(x:ICashDepositTransactionModel): void {
-    this.DepositedAccountList = this.cashDepositForm.get('DepositedAccountList') as FormArray;
+  public addItem(x: ICashDepositTransactionModel): void {
+    this.DepositedAccountList = this.cashDepositForm.get(
+      'DepositedAccountList'
+    ) as FormArray;
     this.DepositedAccountList.push(this.AddToDepositedAccount(x));
     //this.getAccountDetails(x.AccNo);
   }
 
-  public setFromGlHelp(x:ICashDepositTransactionModel):void{
-    x.Selected=true;
+  public setFromGlHelp(x: ICashDepositTransactionModel): void {
+    console.log("This is account info", this.detailsData.AccountGroupList)
+    x.Selected = true;
     this.cashDepositForm.controls['GLCodeHelp'].setValue(false);
-    this.detailsData.GLCashCode=this.inputHelpData.UserCashCode;
-    this.pService.SelectAccountFromHelp(this.detailsData).pipe(takeUntil(this.destroy$)).subscribe(data => {
-      this.detailsData.DepositTransactions=data;
-      this.ReloadRepositList(data);
-      this.getAccountDetails(x.AccNo);
-      x.Selected=false;
-    });
+    this.detailsData.GLCashCode = this.inputHelpData.UserCashCode;
+    this.pService
+      .SelectAccountFromHelp(this.detailsData)
+      .pipe(takeUntil(this.destroy$))
+      .subscribe((data) => {
+        this.detailsData.DepositTransactions = data;
+        console.log('This is data', data);
+
+                // //variables for dup check
+                let isDup = false;
+                var uniq_values =[];
+                // //iterate the source data
+                for (let x of data) {
+                  if (uniq_values.indexOf(x.AccNo) != -1) {
+                    isDup = true;
+                    console.log('This is unique value', uniq_values);
+                    // this.uniq_values = [];
+                    
+                    break;
+                  } else {
+                    uniq_values.push(x.AccNo);
+                  }
+                }
+                if (isDup == false) {
+                  this.ReloadRepositList(data);
+                  this.getAccountDetails(x.AccNo);
+                  x.Selected = false;
+                } else {
+                  alert('Duplicate Account No.');
+                }
+              });
+       
   }
 
-  public ReloadRepositList(data:ICashDepositTransactionModel []):void{
-    this.DepositedAccountList = this.cashDepositForm.get('DepositedAccountList') as FormArray;
+  public ReloadRepositList(data: ICashDepositTransactionModel[]): void {
+    this.DepositedAccountList = this.cashDepositForm.get(
+      'DepositedAccountList'
+    ) as FormArray;
     while (this.DepositedAccountList.length !== 0) {
-      this.DepositedAccountList.removeAt(0)
+      this.DepositedAccountList.removeAt(0);
     }
-    data.forEach(x => {
+    data.forEach((x) => {
       this.addItem(x);
     });
     this.CalculateAmount();
   }
 
-  private CalculateAmount():void{
-    let totalAmount=0;
-    this.detailsData.DepositTransactions.forEach(x => {
-      totalAmount+=x.TrnAmount;
+  private CalculateAmount(): void {
+    let totalAmount = 0;
+    this.detailsData.DepositTransactions.forEach((x) => {
+      totalAmount += x.TrnAmount;
     });
-    this.detailsData.TotalAmount=totalAmount;
-    this.detailsData.AmountReceived=totalAmount;
+    this.detailsData.TotalAmount = totalAmount;
+    this.detailsData.AmountReceived = totalAmount;
     this.cashDepositForm.controls['TotalAmount'].setValue(totalAmount);
     this.cashDepositForm.controls['AmountReceived'].setValue(totalAmount);
   }
 
-  public onAmountReceived():void{
-    var fValue=this.cashDepositForm.value;
-    let refundAmount=fValue.AmountReceived- fValue.TotalAmount;
-    if(refundAmount<0){
-      alert("Invalid Amount Input")
+  public onAmountReceived(): void {
+    var fValue = this.cashDepositForm.value;
+    let refundAmount = fValue.AmountReceived - fValue.TotalAmount;
+    if (refundAmount < 0) {
+      alert('Invalid Amount Input');
       this.cashDepositForm.controls['AmountReceived'].setValue('');
       this.cashDepositForm.controls['RefundAmount'].setValue('');
-    }
-    else{
+    } else {
       this.cashDepositForm.controls['RefundAmount'].setValue(refundAmount);
     }
-    
   }
 
-  public deleteItem(i:number){
-   // this.DepositedAccountList.removeAt(i);
+  public deleteItem(data: any) {
+    console.log("This is data", data)
+    // this.pService
+    // .DeleteTran()
+    // .pipe(takeUntil(this.destroy$))
+    // .subscribe((r) => {
+    //   alert("Delete?");
+    //   (err) => {
+    //     this.spinner.hide();
+    //   }
+    // });
+    // this.DepositedAccountList.removeAt(i);
     //TODO: need to delete from Database temporary table and reload from database
-
   }
 
-  private AddToDepositedAccount(x:ICashDepositTransactionModel): FormGroup {
+  private AddToDepositedAccount(x: ICashDepositTransactionModel): FormGroup {
     return this.fb.group({
       GLAccNo: [x.GLAccNo],
       GLAccDesc: [x.GLAccDesc],
       TrnAmount: [x.TrnAmount],
       AccType: [x.AccType],
       AccNo: [x.AccNo],
-      AccBalance: [x.AccBalance]
+      AccBalance: [x.AccBalance],
+      Id : [x.Id]
     });
   }
 
-  onMemberChange():void{
+  onMemberChange(): void {
     this.spinner.show();
-    var fValue=this.cashDepositForm.value;
-    this.pService.GetDetailsByMember(fValue.MemberNo).pipe(takeUntil(this.destroy$)).subscribe(data => {
-      this.spinner.hide();
-      this.detailsData=data;
-      if(!data.Success){
-        this.toaster.warning(data.Message);
-      }
-    });
+    var fValue = this.cashDepositForm.value;
+    this.pService
+      .GetDetailsByMember(fValue.MemberNo)
+      .pipe(takeUntil(this.destroy$))
+      .subscribe((data) => {
+        this.spinner.hide();
+        this.detailsData = data;
+        if (!data.Success) {
+          this.toaster.warning(data.Message);
+        }
+      });
   }
 
-  onGLCode(i:number,x: FormGroup):void{
-    var item =x.value as ICashDepositTransactionModel;
-    this.detailsData.DepositTransactions[i].Selected=true;
-    this.detailsData.DepositTransactions[i].GLAccNo=item.GLAccNo;
-    this.detailsData.GLCashCode=this.inputHelpData.UserCashCode;
-    this.pService.GLCodeChange(this.detailsData).pipe(takeUntil(this.destroy$)).subscribe(r => {
-      if(r.Success){
-        this.detailsData.DepositTransactions=r.Data;
+  onGLCode(i: number, x: FormGroup): void {
+    var item = x.value as ICashDepositTransactionModel;
+    this.detailsData.DepositTransactions[i].Selected = true;
+    this.detailsData.DepositTransactions[i].GLAccNo = item.GLAccNo;
+    this.detailsData.GLCashCode = this.inputHelpData.UserCashCode;
+    this.pService
+      .GLCodeChange(this.detailsData)
+      .pipe(takeUntil(this.destroy$))
+      .subscribe((r) => {
+        this.detailsData.DepositTransactions = r.Data;
         this.ReloadRepositList(r.Data);
-        this.getAccountDetails(this.detailsData.DepositTransactions[i].AccNo);
-      }
-      else
-      {
-        this.toaster.warning(r.Message);
-      }
-    });
+        if (r.Success) {
+          this.getAccountDetails(this.detailsData.DepositTransactions[i].AccNo);
+        } else {
+          this.toaster.warning(r.Message);
+        }
+      });
   }
 
-  onAmountChange(i:number,x: FormGroup):void{
-    var item =x.value as ICashDepositTransactionModel;
-    this.detailsData.DepositTransactions[i].Selected=true;
-    this.detailsData.DepositTransactions[i].TrnAmount=item.TrnAmount;
-    this.detailsData.GLCashCode=this.inputHelpData.UserCashCode;
-    this.pService.onAmountChange(this.detailsData).pipe(takeUntil(this.destroy$)).subscribe(r => {
-      if(r.Success){
-        this.detailsData.DepositTransactions=r.Data;
-        this.ReloadRepositList(r.Data);
-      }
-      else
-      {
-        this.toaster.warning(r.Message);
-      }
-    });
+  onAmountChange(i: number, x: FormGroup): void {
+    var item = x.value as ICashDepositTransactionModel;
+    this.detailsData.DepositTransactions[i].Selected = true;
+    this.detailsData.DepositTransactions[i].TrnAmount = item.TrnAmount;
+    this.detailsData.GLCashCode = this.inputHelpData.UserCashCode;
+    console.log("This is details data", this.detailsData)
+    this.pService
+      .onAmountChange(this.detailsData)
+      .pipe(takeUntil(this.destroy$))
+      .subscribe((r) => {
+        if (r.Success) {
+          this.detailsData.DepositTransactions = r.Data;
+          this.ReloadRepositList(r.Data);
+        } else {
+          this.toaster.warning(r.Message);
+        }
+      });
   }
 
-  private getAccountDetails(accNo:number):void{
-    this.pService.GetAccountDetails(accNo).pipe(takeUntil(this.destroy$)).subscribe(data => {
-      this.accountDetailsData=data;
-    });
+  onVchNoChange() {
+    if (this.cashDepositForm.value.MemberNo == '') {
+      alert('Please Enter the Member No');
+      this.cashDepositForm.controls['VoucherNo'].setValue('');
+    } else {
+      var fValue = this.cashDepositForm.value;
+      this.pService
+        .CheckVchNo(fValue)
+        .pipe(takeUntil(this.destroy$))
+        .subscribe((r: any) => {
+          if (r != 0 && this.cashDepositForm.value.MemberNo == r) {
+            this.showModal = true;
+          } else if (this.cashDepositForm.value.MemberNo != r && r != 0) {
+            alert('Voucher Already Used by Member No. :' + r);
+            this.cashDepositForm.controls['VoucherNo'].setValue('');
+          } else {
+          }
+        });
+    }
   }
 
-  onCreate():void{
+  modalNo() {
+    this.showModal = false;
+    this.cashDepositForm.controls['VoucherNo'].setValue('');
+    this.toaster.warning('Please Input Another Voucher No.');
+  }
+
+  modalYes() {
+    this.cashDepositForm.controls['TrnMode'].setValue(1);
+    var fValue = this.cashDepositForm.value;
+    // fValue.DepositedAccountList = this.detailsData.DepositTransactions;
+    this.pService
+      .InsertVch(fValue)
+      .pipe(takeUntil(this.destroy$))
+      .subscribe(
+        (r: any) => {
+          this.showModal = false;
+          this.detailsData.DepositTransactions = r;
+          this.ReloadRepositList(r);
+        },
+        (err) => {
+          this.spinner.hide();
+        }
+      );
+  }
+
+  private getAccountDetails(accNo: number): void {
+    this.pService
+      .GetAccountDetails(accNo)
+      .pipe(takeUntil(this.destroy$))
+      .subscribe((data) => {
+        this.accountDetailsData = data;
+      });
+  }
+
+  onCreate(): void {
     if (this.cashDepositForm.invalid) {
       this.toaster.warning('Please fill all the required field!');
       return;
     }
     this.spinner.show();
-    var fValue=this.cashDepositForm.value;
-    fValue.DepositedAccountList=this.detailsData.DepositTransactions;
-    this.pService.SubmitDeposit(fValue).pipe(takeUntil(this.destroy$)).subscribe(data => {
-      this.spinner.hide();
-      this.toaster.warning("Transaction Successfully posted");
-      location.reload();
-    });
+    
+    var fValue = this.cashDepositForm.value;
+    fValue.DepositedAccountList = this.detailsData.DepositTransactions;
+    this.pService
+      .SubmitDeposit(fValue)
+      .pipe(takeUntil(this.destroy$))
+      .subscribe((data) => {
+        this.spinner.hide();
+        this.toaster.warning('Transaction Successfully posted');
+        location.reload();
+      });
   }
-
 }

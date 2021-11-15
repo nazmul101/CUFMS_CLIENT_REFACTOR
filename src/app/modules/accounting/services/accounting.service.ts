@@ -69,7 +69,6 @@ export class AccountingService {
   }
 
   public getUpizila(body) {
-    console.log('This is service', body);
     return this.httpClient.post(
       createUrl(`Accounting/Upizila/GetInfoByCode`),
       body
@@ -77,7 +76,6 @@ export class AccountingService {
   }
 
   public getMemberInformation(body) {
-    console.log('Body of memberinfo', body);
     return this.httpClient.post(
       createUrl(`Accounting/EditMember/GetMemberInfo?Memno=` + body),
       body
@@ -85,14 +83,12 @@ export class AccountingService {
   }
 
   public editMemberInformation(body) {
-    console.log('Body of memberinfo', body);
     return this.httpClient.post(
       createUrl(`Accounting/EditMember/UpdateMemberInfo`),
       body
     );
   }
   public getRelationInfo(body) {
-    console.log('Body of memberinfo', body);
     return this.httpClient.post(
       createUrl(`Accounting/EditMember/GetRelationInfo`),
       body
@@ -113,14 +109,12 @@ export class AccountingService {
   }
 
   public getThana(body) {
-    console.log('This is service', body);
     return this.httpClient.post(
       createUrl(`Accounting/Thana/GetInfoByCode`),
       body
     );
   }
   public insertThanaInfo(body) {
-    console.log('This is service', body);
     return this.httpClient.post(createUrl(`Accounting/Thana/Insert`), body);
   }
 

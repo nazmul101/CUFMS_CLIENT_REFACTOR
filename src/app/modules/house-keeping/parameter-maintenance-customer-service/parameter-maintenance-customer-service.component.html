@@ -19,7 +19,6 @@
         <div *ngIf="accTypeData.CalculationPeriodVisible" class="form-row ml-0 mt-2">
             <label class="col-md-3" class="col-md-3">Calculation Period:</label>
             <div class=" form-group ml-4 pl-2  col-md-6">
-                <!-- (change)="selectChangeHandler($event)" -->
                 <select formControlName="CalculationPeriod" class="form-control  mt-0 pt-0">
                     <option value="0" class="mt-0 pt-0">-Select-</option>
                     <option *ngFor="let item of enumData.PaymentModeEnum"  [value]="item.Id" class="mt-0 pt-0"> {{item.Description}}
@@ -326,14 +325,14 @@
             </div>
         </div>
         <div *ngIf="accTypeData.BtnSlabVisible" class="form-row ml-0 mt-2">
-            <label class="col-md-3 ml-2 mr-4" for="inputDesc">Period Slab:</label>
-            <button class="mt-0" (click)="slabData()" type="button">Slab Maintain</button>
+            <label class="col-md-3 ml-0 pr-3 mr-4" for="inputDesc">Period Slab:</label>
+            <button class="mt-0 pl-2 ml-2 btn" (click)="slabData()" type="button">Slab Maintain</button>
         </div>
         
         <div class="buttons">
             <button *ngIf="!accTypeData.BtnUpdate" type="button"  class="btn">Submit</button>
             <button *ngIf="accTypeData.BtnUpdate" (click)="updateData()" type="button" class="btn">Update</button>
-            <button type="button" class="ml-5 btn">Exit</button>
+            <button type="button" (click)="exitPage()" class="ml-5 btn">Exit</button>
         </div>
     </form>
 </app-house-keeping-wrapper>

@@ -203,4 +203,86 @@ export class HouseKeepingService {
   public PerameterControlCustomerServiceUpdate(data:any){
     return this.httpClient.post(createUrl(`HouseKeeping/ParameterMaintenanceCustomerService/UpdateData`), data);
   }
+  public SlabMaintainHelpDataGet(data:any){
+    return this.httpClient.post(createUrl(`HouseKeeping/SlabMaintain/GetInputHelpData`), data);
+  }
+  public SubmitSlabData(data:any){
+    return this.httpClient.post(createUrl(`HouseKeeping/SlabMaintain/SubmitSlabData`), data);
+  }
+  public UpdateSlabData(data:any){
+    return this.httpClient.post(createUrl(`HouseKeeping/SlabMaintain/UpdateSlabData`), data);
+  }
+  public DeleteSlabData(data:any){
+    return this.httpClient.post(createUrl(`HouseKeeping/SlabMaintain/DeleteSlabData`), data);
+  }
+  public SubmitPrematureSlabData(data:any){
+    return this.httpClient.post(createUrl(`HouseKeeping/SlabMaintain/SubmitPrematureSlabData`), data);
+  }
+  public UpdatePrematureSlabData(data:any){
+    return this.httpClient.post(createUrl(`HouseKeeping/SlabMaintain/UpdatePrematureSlabData`), data);
+  }
+  public SlabMaintainEnumData(){
+    return this.httpClient.get(createUrl(`HouseKeeping/SlabMaintain/SlabMaintainEnumData`));
+  }
+  public LoanSuretyHelpData(){
+    return this.httpClient.get(createUrl(`HouseKeeping/ParameterMaintenanceLoanSurety/GetInputHelpData`));
+  }
+  public LoanSuretyUpdateData(data:any){
+    return this.httpClient.post(createUrl(`HouseKeeping/ParameterMaintenanceLoanSurety/UpdateData`),data);
+  }
+  public MutualAidServiceHelpData(){
+    return this.httpClient.get(createUrl(`HouseKeeping/ParameterMaintenanceMutualAidService/GetInputHelpData`));
+  }
+  public MutualAidServiceAccTypeTextChange(data:any){
+    return this.httpClient.get(createUrl(`HouseKeeping/ParameterMaintenanceMutualAidService/AccTypeTextChange?accType=`+data));
+  }
+  public MutualAidServiceSubmitData(data:any){
+    return this.httpClient.post(createUrl(`HouseKeeping/ParameterMaintenanceMutualAidService/SubmitData`),data);
+  }
+  public SMSControlHelpData(){
+    return this.httpClient.get(createUrl(`HouseKeeping/ParameterMaintenanceSMSControl/LoadData`));
+  }
+  public SMSControlSubmitData(data:any){
+    return this.httpClient.post(createUrl(`HouseKeeping/ParameterMaintenanceSMSControl/SubmitData`),data);
+  }
+  public EmailControlHelpData(){
+    return this.httpClient.get(createUrl(`HouseKeeping/ParameterMaintenanceEmailControl/LoadData`));
+  }
+  public SubmitEmailToAddressData(data:any){
+    return this.httpClient.post(createUrl(`HouseKeeping/ParameterMaintenanceEmailControl/SubmitData`),data);
+  }
+  public UpdateEmailFromAddressData(data:any){
+    return this.httpClient.post(createUrl(`HouseKeeping/ParameterMaintenanceEmailControl/UpdateData`),data);
+  }
+  public DeleteEmailData(data:any){
+    return this.httpClient.get(createUrl(`HouseKeeping/ParameterMaintenanceEmailControl/DeleteData?id=`+data));
+  }
+  public InterestCalculationLoadData(){
+    return this.httpClient.get(createUrl(`HouseKeeping/ParameterMaintenanceInterestCalculation/LoadData`));
+  }
+  public InterestCalculationAccTypeData(data:number){
+    return this.httpClient.get(createUrl(`HouseKeeping/ParameterMaintenanceInterestCalculation/AccTypeChange?accType=`+data));
+  }
+  public InsertInterestCalculationData(data:any){
+    return this.httpClient.post(createUrl(`HouseKeeping/ParameterMaintenanceInterestCalculation/SubmitData`),data);
+  }
+  public DividendCalculationLoadData(){
+    return this.httpClient.get(createUrl(`HouseKeeping/ParameterMaintenanceDividendCalculation/LoadData`));
+  }
+  public ShareProtGLCodeChange(data:any){
+    return this.httpClient.get(createUrl(`HouseKeeping/ParameterMaintenanceDividendCalculation/ChangeShareProtection?protectionCode=`+data));
+  }
+  public RebateCalculationLoadData(){
+    return this.httpClient.get(createUrl(`HouseKeeping/ParameterMaintenanceRebateCalculation/LoadData`));
+  }
+  public RebateCalculationAccTypeData(data:number){
+    return this.httpClient.get(createUrl(`HouseKeeping/ParameterMaintenanceRebateCalculation/GetRebateParameterData?accType=`+data));
+  }
+  public RebateCalculationUpdateData(data:any){
+    return this.httpClient.post(createUrl(`HouseKeeping/ParameterMaintenanceRebateCalculation/UpdateData`),data);
+  }
+  public RebateGLCodeChange(data:any){
+    return this.httpClient.get(createUrl(`HouseKeeping/ParameterMaintenanceRebateCalculation/GLCodeChange?glCode=`+data));
+  }
 }
+

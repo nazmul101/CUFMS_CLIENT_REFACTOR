@@ -45,6 +45,12 @@ import { ParameterMaintenanceCustomerServiceComponent } from './parameter-mainte
 import { BsDatepickerModule } from 'ngx-bootstrap/datepicker';
 import { SlabMaintainLoanComponent } from './slab-maintain/slab-maintain-loan/slab-maintain-loan.component';
 import { SlabMaintainDepositAndSchemeComponent } from './slab-maintain/slab-maintain-deposit-and-scheme/slab-maintain-deposit-and-scheme.component';
+import { ParameterMaintenanceLoanSuretyComponent } from './parameter-maintenance-loan-surety/parameter-maintenance-loan-surety.component';
+import { ParameterMaintenanceMutualAidServiceComponent } from './parameter-maintenance-mutual-aid-service/parameter-maintenance-mutual-aid-service.component';
+import { ParameterMaintenanceSmsControlComponent } from './parameter-maintenance-sms-control/parameter-maintenance-sms-control.component';
+import { ParameterMaintenanceInterestCalculationComponent } from './parameter-maintenance-interest-calculation/parameter-maintenance-interest-calculation.component';
+import { ParameterMaintenanceDividendCalculationComponent } from './parameter-maintenance-dividend-calculation/parameter-maintenance-dividend-calculation.component';
+import { ParameterMaintenanceRebateCalculationComponent } from './parameter-maintenance-rebate-calculation/parameter-maintenance-rebate-calculation.component';
 
 @NgModule({
   declarations: [
@@ -86,6 +92,12 @@ import { SlabMaintainDepositAndSchemeComponent } from './slab-maintain/slab-main
     ParameterMaintenanceCustomerServiceComponent,
     SlabMaintainLoanComponent,
     SlabMaintainDepositAndSchemeComponent,
+    ParameterMaintenanceLoanSuretyComponent,
+    ParameterMaintenanceMutualAidServiceComponent,
+    ParameterMaintenanceSmsControlComponent,
+    ParameterMaintenanceInterestCalculationComponent,
+    ParameterMaintenanceDividendCalculationComponent,
+    ParameterMaintenanceRebateCalculationComponent,
   ],
   imports: [
     CommonModule,

@@ -1,0 +1,42 @@
+<app-house-keeping-wrapper>
+    
+    <form novalidate [formGroup]='MutualAidServiceForm' autocomplete="off" class="mx-auto mt-1 mt-5 border col-md-7 main-container">
+        <p class="mt-1 bg-dark title">
+            Mutual Aid Service Parameter</p>
+        <div class="form-row ml-2 mt-2">
+            <label class="col-md-3">Account Type:</label>
+            <div class="form-group col-md-4 ml-3 pl-3 mt-0 pt-0">
+                <input type="text" (change)="selectChangeHandler($event)" formControlName="AccTypeCode" class="form-control mt-0 pt-0" id="TrnCode" name="TrnCode" required>
+            </div>
+            <div class="form-group col-md-4">
+                <select formControlName="AccType" (change)="selectChangeHandler($event)"  class="form-control  mt-0 pt-0">
+                    <option value="0" class="mt-0 pt-0">-Select-</option>
+                    <option  *ngFor="let item of dataList" [value]="item.AccTypeCode" class="mt-0 pt-0">{{item.AccTypeDescription}}
+                    </option>
+                </select>
+            </div>
+        </div>
+        <div class="form-row ml-2 mt-2">
+            <label class="col-md-3 ml-0 pl-0" for="inputDesc">Minimum Balance:</label>
+            <div class="form-group col-md-6 pl-0 ml-0 pr-4">
+                <input formControlName="MutualAidMinBalance"  type="text"  class="form-control desc-input mt-0 pt-0" id="inputDesc" required>
+            </div>
+        </div>
+        <div class="form-row ml-2 mt-2">
+            <label class="col-md-3 ml-0 pl-0" for="inputDesc">Maximum Balance:</label>
+            <div class="pl-0 ml-0 form-group col-md-6 mr-0 pr-4">
+                <input formControlName="MutualAidMaxBalance"  type="text" class="form-control desc-input mt-0 pt-0" id="inputDesc" required>
+            </div>
+        </div>
+        <div class="form-row ml-2 mt-2">
+            <label for="inputDesc">Fixed Amount(Per Thousand):</label>
+            <div class="pl-3 form-group col-md-6 pr-2">
+                <input formControlName="MutualAidFixBalance"  type="text" class="form-control desc-input mt-0 pt-0" id="inputDesc" required>
+            </div>
+        </div>
+        <div class="buttons">
+            <button  type="button" (click)="insertData()" class="btn">Submit</button>
+            <button type="button"(click)="exitPage()" class="ml-5 btn">Exit</button>
+        </div>
+    </form>
+</app-house-keeping-wrapper>

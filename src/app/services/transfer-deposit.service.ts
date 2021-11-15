@@ -5,7 +5,7 @@ import { Observable, throwError } from 'rxjs';
 import { retry, catchError, tap, map } from 'rxjs/operators';
 import { environment } from 'src/environments/environment';
 import { ApiResponse } from '../interfaces/api-response';
-import { TransferDepositInputHelp, TransferDepositViewModel, TransferDepositAccountViewModel, TransferDepositVoucherEventModel } from '../modules/accounting/models/transfer-deposit.model';
+import { TransferDepositInputHelp, TransferDepositViewModel, TransferDepositAccountViewModel, TransferDepositResponseModel, TransferDepositCreateModel } from '../modules/accounting/models/transfer-deposit.model';
 
 @Injectable({
     providedIn: 'root'
@@ -27,11 +27,15 @@ import { TransferDepositInputHelp, TransferDepositViewModel, TransferDepositAcco
       return this.httpClient.post<TransferDepositAccountViewModel>(this.apiAction+"OnAccountTypeChange",data).pipe(retry(1));
     }
 
-    public OnVoucherNoChange(data:TransferDepositViewModel): Observable<TransferDepositVoucherEventModel> {
-      return this.httpClient.post<TransferDepositVoucherEventModel>(this.apiAction+"OnVoucherNoChange",data).pipe(retry(1));
+    public OnVoucherNoChange(data:TransferDepositViewModel): Observable<TransferDepositResponseModel> {
+      return this.httpClient.post<TransferDepositResponseModel>(this.apiAction+"OnVoucherNoChange",data).pipe(retry(1));
     }
 
-      public SubmitDeposit(data:TransferDepositViewModel): Observable<ApiResponse> {
+    public onAmountChange(data:TransferDepositViewModel): Observable<TransferDepositResponseModel> {
+      return this.httpClient.post<TransferDepositResponseModel>(this.apiAction+"onAmountChange",data).pipe(retry(1));
+    }
+
+      public SubmitDeposit(data:TransferDepositCreateModel): Observable<ApiResponse> {
       return this.httpClient.post<ApiResponse>(this.apiAction+"SubmitDeposit",data).pipe(retry(1));
     }
     
