@@ -181,7 +181,6 @@ export class ParameterMaintenanceCustomerServiceComponent implements OnInit {
     }
   }
   updateData(){
-    console.log('হেরে', this.CustomerServiceForm.value);
     if(this.CustomerServiceForm.value.AccType!=""){
       this.houseKeepingService.PerameterControlCustomerServiceUpdate(this.CustomerServiceForm.value).pipe(first()).subscribe((x:any) => {
         if(x==1){
