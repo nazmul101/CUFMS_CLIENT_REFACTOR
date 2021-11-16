@@ -42,19 +42,41 @@
               <div class="form-group row">
                 <label class="col-md-3 col-form-label">Voucher No. :<span class="text-danger">*</span></label>
                 <div class="col-md-2">
-                  <input type="text" class="form-control" formControlName="VoucherNo">
+                  <input type="text" class="form-control" formControlName="VoucherNo" (change)="OnVoucherNoChange()">
                 </div>
               </div>
   
               <div class="form-group row">
                 <label class="col-md-3 col-form-label">Transaction Type:</label>
                 <div class="col-md-2">
-                  <input type="text" class="form-control" formControlName="TransactionTypeCode">
+                  <input type="text" class="form-control" formControlName="TransactionTypeCode"  (change)="onTransTypeChange(fixedDepositForm.value.TransactionTypeCode)">
                 </div>
                 <div class="col-md-4">
-                  <select class="form-control" formControlName="TransactionTypeId">
+                  <select class="form-control" formControlName="TransactionTypeId"  (change)="onTransTypeChange(fixedDepositForm.value.TransactionTypeId)">
                     <option value="0">-Select-</option>
                     <option *ngFor="let item of inputHelpData.TransactionTypeList" [value]="item.Id">{{item.Description}}
+                    </option>
+                  </select>
+  
+                </div>
+              </div>
+
+              <div class="form-group row" *ngIf="fixedDepositForm.value.TransactionTypeId==48">
+                <label class="col-md-3 col-form-label">Bank Chq. No. :</label>
+                <div class="col-md-2">
+                  <input type="text" class="form-control" formControlName="BankChequeNo">
+                </div>
+              </div>
+
+              <div class="form-group row" *ngIf="fixedDepositForm.value.TransactionTypeId==48">
+                <label class="col-md-3 col-form-label">GL Bank Code:</label>
+                <div class="col-md-2">
+                  <input type="text" class="form-control" formControlName="BankCode"  (change)="onBankChange(fixedDepositForm.value.BankCode)">
+                </div>
+                <div class="col-md-6">
+                  <select class="form-control" formControlName="BankId"  (change)="onBankChange(fixedDepositForm.value.BankId)">
+                    <option value="0">-Select-</option>
+                    <option *ngFor="let item of inputHelpData.BankList" [value]="item.Id">{{item.Description}}
                     </option>
                   </select>
   
@@ -139,18 +161,23 @@
                 </div>
               </div>
               <div class="form-group row">
-                <label class="col-md-6 col-form-label">Last Transaction Date :</label>
+                <label class="col-md-6 col-form-label">Period(Month) :</label>
                 <div class="col-md-6">
-                  <div class="col-form-label">{{accountDetailsData.LastTrnDate}}</div>
+                  <div class="col-form-label">{{accountDetailsData.Period}}</div>
                 </div>
               </div>
               <div class="form-group row">
-                <label class="col-md-6 col-form-label">Lien Amount :</label>
+                <label class="col-md-6 col-form-label">Maturity Date :</label>
                 <div class="col-md-6">
-                  <div class="col-form-label">{{accountDetailsData.LienAmt}}</div>
+                  <div class="col-form-label">{{accountDetailsData.MatruityDate}}</div>
                 </div>
               </div>
-
+              <div class="form-group row">
+                <label class="col-md-6 col-form-label">Certificate No. :</label>
+                <div class="col-md-6">
+                  <div class="col-form-label">{{accountDetailsData.CertNo}}</div>
+                </div>
+              </div>
 
               <div class="form-group row">
                 <label class="col-md-6 col-form-label">Corr. Account No. :</label>
