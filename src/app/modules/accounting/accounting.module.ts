@@ -52,6 +52,10 @@ import { TransferDepositComponent } from './pages/transfer-deposit/transfer-depo
 import { ChequeBookIssueComponent } from './pages/cheque-book-issue/cheque-book-issue.component';
 import { MemberStatementReportComponent } from './pages/reports/member-statement-report/member-statement-report.component';
 import { MemberStatusChangeComponent } from './pages/member-status-change/member-status-change.component';
+import { AutoRenewalProcessComponent } from './pages/auto-renewal-process/auto-renewal-process.component';
+import { AutoProvisionProcessComponent } from './pages/auto-provision-process/auto-provision-process.component';
+import { AutoAnniversaryProcessingComponent } from './pages/auto-anniversary-processing/auto-anniversary-processing.component';
+import { AutoInstructionDepositProcessComponent } from './pages/auto-instruction-deposit-process/auto-instruction-deposit-process.component';
 import { GroupSummaryStatementReportComponent } from './pages/reports/group-summary-statement-report/group-summary-statement-report.component';
 import { DepositMaturityReportComponent } from './pages/reports/deposit-maturity-report/deposit-maturity-report.component';
 import { AccountTransferReportComponent } from './pages/reports/account-transfer-report/account-transfer-report.component';
@@ -109,6 +113,10 @@ import { LoanTimeAllotmentReportComponent } from './pages/reports/loan-time-allo
     ChequeBookIssueComponent,
     MemberStatementReportComponent,
     MemberStatusChangeComponent,
+    AutoRenewalProcessComponent,
+    AutoProvisionProcessComponent,
+    AutoAnniversaryProcessingComponent,
+    AutoInstructionDepositProcessComponent,
     GroupSummaryStatementReportComponent,
     DepositMaturityReportComponent,
     AccountTransferReportComponent,

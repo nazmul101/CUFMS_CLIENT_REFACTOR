@@ -31,8 +31,8 @@ export class CashDepositComponent implements OnInit, OnDestroy {
   public detailsData: CashDepositViewModel = new CashDepositViewModel();
   public accountDetailsData: ICashDepositAccountDetails;
   public DepositedAccountList: FormArray;
-  showModal:boolean = false;
-  uniq_values = [];
+  showModal: boolean = false;
+  
 
   constructor(
     private fb: FormBuilder,
@@ -48,6 +48,7 @@ export class CashDepositComponent implements OnInit, OnDestroy {
   ngOnInit(): void {
     this.initializeForm();
     this.getInputHelp();
+  
   }
 
   ngOnDestroy(): void {
@@ -68,6 +69,7 @@ export class CashDepositComponent implements OnInit, OnDestroy {
       TotalAmount: new FormControl(0),
       AmountReceived: new FormControl(0),
       RefundAmount: new FormControl(0),
+      TrnMode: new FormControl(0),
       DepositedAccountList: this.fb.array([]),
     });
     // this.addItem(new MemberGroupAccount());
@@ -103,6 +105,7 @@ export class CashDepositComponent implements OnInit, OnDestroy {
   }
 
   public setFromGlHelp(x: ICashDepositTransactionModel): void {
+    console.log("This is account info", this.detailsData.AccountGroupList)
     x.Selected = true;
     this.cashDepositForm.controls['GLCodeHelp'].setValue(false);
     this.detailsData.GLCashCode = this.inputHelpData.UserCashCode;
@@ -112,29 +115,31 @@ export class CashDepositComponent implements OnInit, OnDestroy {
       .subscribe((data) => {
         this.detailsData.DepositTransactions = data;
         console.log('This is data', data);
-        // //variables for dup check
-        let isDup = false;
-        this.uniq_values =[];
-        // //iterate the source data
-        for (let x of data) {
-          if (this.uniq_values.indexOf(x.AccNo) != -1) {
-            isDup = true;
-            console.log('This is unique value', this.uniq_values);
-            // this.uniq_values = [];
-            
-            break;
-          } else {
-            this.uniq_values.push(x.AccNo);
-          }
-        }
-        if (isDup == false) {
-          this.ReloadRepositList(data);
-          this.getAccountDetails(x.AccNo);
-          x.Selected = false;
-        } else {
-          alert('Duplicate Account No.');
-        }
-      });
+
+                // //variables for dup check
+                let isDup = false;
+                var uniq_values =[];
+                // //iterate the source data
+                for (let x of data) {
+                  if (uniq_values.indexOf(x.AccNo) != -1) {
+                    isDup = true;
+                    console.log('This is unique value', uniq_values);
+                    // this.uniq_values = [];
+                    
+                    break;
+                  } else {
+                    uniq_values.push(x.AccNo);
+                  }
+                }
+                if (isDup == false) {
+                  this.ReloadRepositList(data);
+                  this.getAccountDetails(x.AccNo);
+                  x.Selected = false;
+                } else {
+                  alert('Duplicate Account No.');
+                }
+              });
+       
   }
 
   public ReloadRepositList(data: ICashDepositTransactionModel[]): void {
@@ -173,7 +178,17 @@ export class CashDepositComponent implements OnInit, OnDestroy {
     }
   }
 
-  public deleteItem(i: number) {
+  public deleteItem(data: any) {
+    console.log("This is data", data)
+    // this.pService
+    // .DeleteTran()
+    // .pipe(takeUntil(this.destroy$))
+    // .subscribe((r) => {
+    //   alert("Delete?");
+    //   (err) => {
+    //     this.spinner.hide();
+    //   }
+    // });
     // this.DepositedAccountList.removeAt(i);
     //TODO: need to delete from Database temporary table and reload from database
   }
@@ -186,6 +201,7 @@ export class CashDepositComponent implements OnInit, OnDestroy {
       AccType: [x.AccType],
       AccNo: [x.AccNo],
       AccBalance: [x.AccBalance],
+      Id : [x.Id]
     });
   }
 
@@ -228,6 +244,7 @@ export class CashDepositComponent implements OnInit, OnDestroy {
     this.detailsData.DepositTransactions[i].Selected = true;
     this.detailsData.DepositTransactions[i].TrnAmount = item.TrnAmount;
     this.detailsData.GLCashCode = this.inputHelpData.UserCashCode;
+    console.log("This is details data", this.detailsData)
     this.pService
       .onAmountChange(this.detailsData)
       .pipe(takeUntil(this.destroy$))
@@ -241,36 +258,50 @@ export class CashDepositComponent implements OnInit, OnDestroy {
       });
   }
 
-  onVchNoChange(){
-    if(this.cashDepositForm.value.MemberNo == ''){
-      alert("Please Enter the Member No")
+  onVchNoChange() {
+    if (this.cashDepositForm.value.MemberNo == '') {
+      alert('Please Enter the Member No');
       this.cashDepositForm.controls['VoucherNo'].setValue('');
-    }
-    else{
+    } else {
       var fValue = this.cashDepositForm.value;
       this.pService
-      .CheckVchNo(fValue)
-      .pipe(takeUntil(this.destroy$))
-      .subscribe((r:any) => {
-        if (r != 0 && this.cashDepositForm.value.MemberNo == r) {
-          this.showModal = true;
-          
-        } 
-        else if(this.cashDepositForm.value.MemberNo != r && r!=0){
-          alert("Voucher Already Used by Member No. :" + r)
-          this.cashDepositForm.controls['VoucherNo'].setValue('');
-        }
-        else {
-          
-        }
-      });
+        .CheckVchNo(fValue)
+        .pipe(takeUntil(this.destroy$))
+        .subscribe((r: any) => {
+          if (r != 0 && this.cashDepositForm.value.MemberNo == r) {
+            this.showModal = true;
+          } else if (this.cashDepositForm.value.MemberNo != r && r != 0) {
+            alert('Voucher Already Used by Member No. :' + r);
+            this.cashDepositForm.controls['VoucherNo'].setValue('');
+          } else {
+          }
+        });
     }
   }
 
-  modalNo(){
+  modalNo() {
     this.showModal = false;
     this.cashDepositForm.controls['VoucherNo'].setValue('');
     this.toaster.warning('Please Input Another Voucher No.');
+  }
+
+  modalYes() {
+    this.cashDepositForm.controls['TrnMode'].setValue(1);
+    var fValue = this.cashDepositForm.value;
+    // fValue.DepositedAccountList = this.detailsData.DepositTransactions;
+    this.pService
+      .InsertVch(fValue)
+      .pipe(takeUntil(this.destroy$))
+      .subscribe(
+        (r: any) => {
+          this.showModal = false;
+          this.detailsData.DepositTransactions = r;
+          this.ReloadRepositList(r);
+        },
+        (err) => {
+          this.spinner.hide();
+        }
+      );
   }
 
   private getAccountDetails(accNo: number): void {
@@ -282,14 +313,13 @@ export class CashDepositComponent implements OnInit, OnDestroy {
       });
   }
 
-
-
   onCreate(): void {
     if (this.cashDepositForm.invalid) {
       this.toaster.warning('Please fill all the required field!');
       return;
     }
     this.spinner.show();
+    
     var fValue = this.cashDepositForm.value;
     fValue.DepositedAccountList = this.detailsData.DepositTransactions;
     this.pService

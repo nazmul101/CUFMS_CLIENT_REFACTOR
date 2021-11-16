@@ -1,0 +1,53 @@
+<app-accounting-wrapper>
+    <form [formGroup]="AutoProvisionProcessForm">
+        <div class="mx-auto mt-1 mt-5 border col-md-7 main-container">
+            <p class="mt-1 bg-dark title">Auto Provision Processing</p>
+            <div class="form-row">
+                <label class="col-md-2 col-form-label">Account Type:</label>
+                <div class="form-group col-md-4">
+                    <input (focusout)="changeAccountTypeHandler($event)" type="text" class="form-control"
+                        id="AccountType" formControlName="AccountType" name="AccountType" />
+                </div>
+                <div class="form-group col-md-6">
+                    <select formControlName="SelectedAccountType" (change)="selectAccountTypeChangeHandler($event)"
+                        class="form-control">
+                        <option value="0">-Select-</option>
+                        <option *ngFor="let item of accTypeList" [value]="item.Id">
+                            {{ item.Description }}
+                        </option>
+                    </select>
+                </div>
+            </div>
+
+            
+            <div class="buttons col-md-11">
+                <button type="button" class="btn" >Calculate</button>
+                <button type="button" class="btn" >Print</button>
+              </div>
+        </div>
+
+        <div class="mx-auto mt-1 col-md-7 main-container">
+            <div class="form-row">
+                <label class="col-md-3 col-form-label">Provision Debit Code:</label>
+                <div class="form-group col-md-4">
+                    <input  type="text" class="form-control"
+                        id="AccountType" formControlName="DebitCode" name="AccountType" />
+                </div>
+                <div *ngIf="accInfoList.length != 0" class="form-group col-md-5">
+                    <p>{{AccPaidDescription}}</p>
+                </div>
+            </div>
+            <div class="form-row">
+                <label class="col-md-3 col-form-label">Provision Credit Code:</label>
+                <div class="form-group col-md-4">
+                    <input  type="text" class="form-control"
+                        id="AccountType" formControlName="ProvisionCode" name=" " />
+                </div>
+                <div *ngIf="accInfoList.length != 0" class="form-group col-md-5">
+                    <p>{{AccPayableDescription}}</p>
+                </div>
+            </div>
+        </div>
+
+    </form>
+</app-accounting-wrapper>

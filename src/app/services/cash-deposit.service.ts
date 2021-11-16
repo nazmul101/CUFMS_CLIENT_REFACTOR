@@ -50,5 +50,12 @@ import { CashDepositInputHelp, CashDepositViewModel, ICashDepositAccountDetails,
      public CheckVchNo(data:CashDepositViewModel): Observable<ApiResponse> {
       return this.httpClient.post<ApiResponse>(this.apiAction+"CheckVch",data).pipe(retry(1));
     }
+    public InsertVch(data:CashDepositViewModel): Observable<ApiResponse> {
+      return this.httpClient.post<ApiResponse>(this.apiAction+"InserVch",data).pipe(retry(1));
+    }
+
+    public DeleteTran(data:CashDepositViewModel): Observable<ApiResponse> {
+      return this.httpClient.post<ApiResponse>(this.apiAction+"DeleteTran",data).pipe(retry(1));
+    }
   }
   

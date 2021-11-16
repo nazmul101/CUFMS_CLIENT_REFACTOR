@@ -1,0 +1,34 @@
+.main-container {
+    padding: 25px;
+}
+  
+.title {
+    background: #0069AA !important;
+    color: #fff;
+    font-weight: 600;
+    padding: 8px !important;
+}
+
+input {
+    box-shadow: none !important;
+}
+
+.buttons {
+    margin-left: 118px;
+    margin-top:8px;
+}
+  
+.btn {
+    padding: 8px 35px !important;
+    border-radius: 30px !important;
+    transition: 0.7s ease-in;
+    background: #0069AA;
+    color: #fff;
+    margin-left: 10px;
+    margin-bottom: 10px;
+}
+  
+.btn:focus {
+    outline: none !important;
+    box-shadow: none !important;
+}

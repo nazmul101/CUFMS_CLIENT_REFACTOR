@@ -37,7 +37,6 @@ export class ParameterMaintenanceDividendCalculationComponent implements OnInit 
     this.spinner.show();
     this.houseKeepingService.DividendCalculationLoadData().pipe(first()).subscribe((x: any) => {
       this.spinner.hide();
-      console.log(x);
       this.dataList = x.AccTypeDropDown;
       this.targetDataList = x.TargetTypeDropDown;
     }, err => {
@@ -78,7 +77,6 @@ export class ParameterMaintenanceDividendCalculationComponent implements OnInit 
     this.DividendCalculationForm.controls['AccType'].setValue(data.target.value);
     this.spinner.show();
     this.houseKeepingService.InterestCalculationAccTypeData(data.target.value).pipe(first()).subscribe((x:any)=>{
-      console.log(x);
       this.loadData = x;
       this.DividendCalculationForm.controls['PrmIntRate'].setValue(x.PrmIntRate);
       this.DividendCalculationForm.controls['PrmMinBalForInt'].setValue(x.PrmMinBalForInt);
@@ -107,7 +105,6 @@ export class ParameterMaintenanceDividendCalculationComponent implements OnInit 
     })
   }
   changeShareProtectionCode(){
-    console.log(this.DividendCalculationForm.value.ShareProtGLCode);
     this.houseKeepingService.ShareProtGLCodeChange(this.DividendCalculationForm.value.ShareProtGLCode).pipe(takeUntil(this.destroy$)).subscribe((x:any)=>{
       console.log(x.Description);
       if(x.Description=="" || x.Description==null){
