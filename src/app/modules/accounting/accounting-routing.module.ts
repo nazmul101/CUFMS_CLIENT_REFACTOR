@@ -51,6 +51,7 @@ import { ProvisionBalanceReportComponent } from './pages/reports/provision-balan
 import { NewFixedDepositComponent } from './pages/new-fixed-deposit/new-fixed-deposit.component';
 import { LoanExpiryReportComponent } from './pages/reports/loan-expiry-report/loan-expiry-report.component';
 import { BudgetParameterMaintenanceComponent } from './pages/budget-parameter-maintenance/budget-parameter-maintenance.component';
+import { LoanTimeAllotmentReportComponent } from './pages/reports/loan-time-allotment-report/loan-time-allotment-report.component';
 
 const routes: Routes = [
   { path: '', component: AccountingComponent },
@@ -198,7 +199,10 @@ const routes: Routes = [
     path: 'input-budget',
     component: BudgetParameterMaintenanceComponent,
   },
-  
+  {
+    path: 'loan-time-allotment-report',
+    component: LoanTimeAllotmentReportComponent,
+  },
 ];
 
 @NgModule({

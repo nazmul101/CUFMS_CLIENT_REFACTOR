@@ -64,6 +64,7 @@ import { NewFixedDepositComponent } from './pages/new-fixed-deposit/new-fixed-de
 import { LoanExpiryReportComponent } from './pages/reports/loan-expiry-report/loan-expiry-report.component';
 import { BudgetParameterMaintenanceComponent } from './pages/budget-parameter-maintenance/budget-parameter-maintenance.component';
 import { OnlyNumberWithoutDecimalDirective } from './services/only-number-without-decimal.directive';
+import { LoanTimeAllotmentReportComponent } from './pages/reports/loan-time-allotment-report/loan-time-allotment-report.component';
 
 @NgModule({
   declarations: [
@@ -126,6 +127,7 @@ import { OnlyNumberWithoutDecimalDirective } from './services/only-number-withou
     LoanExpiryReportComponent,
     BudgetParameterMaintenanceComponent,
     OnlyNumberWithoutDecimalDirective,
+    LoanTimeAllotmentReportComponent,
   ],
   imports: [
     CommonModule,
