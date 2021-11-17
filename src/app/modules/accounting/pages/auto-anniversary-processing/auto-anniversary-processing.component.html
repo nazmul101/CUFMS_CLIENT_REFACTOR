@@ -1,0 +1,26 @@
+<app-accounting-wrapper>
+    <form [formGroup]="AutoAnniversaryProcessForm">
+        <div class="mx-auto mt-1 mt-5 border col-md-6 main-container">
+            <p class="mt-1 bg-dark title">Auto Anniversary Processing</p>
+            <div class="form-row">
+                <label class="col-md-2 col-form-label">Account Type:</label>
+                <div class="form-group col-md-10">
+                    <select formControlName="SelectedAccountType" (change)="selectAccountTypeChangeHandler($event)"
+                        class="form-control">
+                        <option value="0">-Select-</option>
+                        <option *ngFor="let item of accTypeList" [value]="item.Id">
+                            {{ item.Description }}
+                        </option>
+                    </select>
+                </div>
+            </div>
+
+            
+            <div class="buttons col-md-11">
+                <button type="button" class="btn" >Calculate</button>
+                <button type="button" class="btn" >Print</button>
+              </div>
+        </div>
+
+    </form>
+</app-accounting-wrapper>

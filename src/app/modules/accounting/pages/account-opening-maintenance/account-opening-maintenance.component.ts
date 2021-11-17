@@ -105,7 +105,7 @@ export class AccountOpeningMaintenanceComponent implements OnInit,OnDestroy {
        this.pService.Submit(fValue).pipe(takeUntil(this.destroy$)).subscribe(data => {
          this.spinner.hide();
          if(data.Success){
-          this.toaster.success("Transaction Successfully posted");
+          this.toaster.success(data.Message);
           location.reload();
          }
          else{

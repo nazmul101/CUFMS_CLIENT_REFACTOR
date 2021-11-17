@@ -272,5 +272,17 @@ export class HouseKeepingService {
   public ShareProtGLCodeChange(data:any){
     return this.httpClient.get(createUrl(`HouseKeeping/ParameterMaintenanceDividendCalculation/ChangeShareProtection?protectionCode=`+data));
   }
+  public RebateCalculationLoadData(){
+    return this.httpClient.get(createUrl(`HouseKeeping/ParameterMaintenanceRebateCalculation/LoadData`));
+  }
+  public RebateCalculationAccTypeData(data:number){
+    return this.httpClient.get(createUrl(`HouseKeeping/ParameterMaintenanceRebateCalculation/GetRebateParameterData?accType=`+data));
+  }
+  public RebateCalculationUpdateData(data:any){
+    return this.httpClient.post(createUrl(`HouseKeeping/ParameterMaintenanceRebateCalculation/UpdateData`),data);
+  }
+  public RebateGLCodeChange(data:any){
+    return this.httpClient.get(createUrl(`HouseKeeping/ParameterMaintenanceRebateCalculation/GLCodeChange?glCode=`+data));
+  }
 }
 

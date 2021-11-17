@@ -5,7 +5,7 @@ import { ToastrService } from 'ngx-toastr';
 import { NgxSpinnerService } from 'ngx-spinner';
 import { takeUntil } from 'rxjs/operators';
 import { SelectListFilter } from 'src/app/filters/select-list-filter';
-import { FixedDepositAccountViewModel, FixedDepositCreateModel, FixedDepositDataModel, FixedDepositInputHelp, IFixedDepositAccountDetails } from '../../models/fixed-deposit.model';
+import { FixedDepositAccountViewModel, FixedDepositCreateModel, FixedDepositDataModel, FixedDepositInputHelp, IFixedDepositAccountDetails, IFixedDepositTransactionModel } from '../../models/fixed-deposit.model';
 import { FixedDepositService } from 'src/app/services/fixed-deposit.service';
 
 @Component({
@@ -46,6 +46,9 @@ export class NewFixedDepositComponent implements OnInit, OnDestroy {
       AccountNo: new FormControl(''),
       MemberNo: new FormControl('', [Validators.required]),
       VoucherNo: new FormControl('', [Validators.required]),
+      BankChequeNo:new FormControl(),
+      BankCode:new FormControl(''),
+      BankId:new FormControl('0'),
       TransactionTypeCode:new FormControl(''),
       TransactionTypeId:new FormControl('0'),
       TotalAmount:new FormControl(0),
@@ -77,8 +80,20 @@ export class NewFixedDepositComponent implements OnInit, OnDestroy {
     });
   }
 
+  OnVoucherNoChange():void{
+    this.spinner.show();
+    var fValue=this.fixedDepositForm.value as FixedDepositDataModel;
+    fValue.AccountDetails=this.accountDetailsData;
+    this.pService.OnVoucherNoChange(fValue).pipe(takeUntil(this.destroy$)).subscribe(data => {
+      this.spinner.hide();
+      if(!data.Success){
+        this.toaster.warning(data.Message);
+      }
+    });
+  }
 
   onAccountTypeChange(value:number):void{
+    this.spinner.show();
     var item= new SelectListFilter().getItem(this.inputHelpData.AccountTypeList,value);
     this.fixedDepositForm.controls['AccountTypeId'].setValue(item!=null?item.Id:0);
     this.fixedDepositForm.controls['AccountTypeCode'].setValue(item!=null?item.Id.toString():'');
@@ -99,7 +114,71 @@ export class NewFixedDepositComponent implements OnInit, OnDestroy {
       });
   }
 
+  onTransTypeChange(value:number):void{
 
+    var item= new SelectListFilter().getItem(this.inputHelpData.TransactionTypeList,value);
+    this.fixedDepositForm.controls['TransactionTypeId'].setValue(item!=null?item.Id:0);
+    this.fixedDepositForm.controls['TransactionTypeCode'].setValue(item!=null?item.Id.toString():'');
+    var fValue=this.getFormValue();
+    if(fValue.TransactionTypeCode==48)
+      return;
+    this.spinner.show();
+    this.pService.OnTransTypeChange(fValue).pipe(takeUntil(this.destroy$)).subscribe(data => {
+      this.spinner.hide();
+      this.detailsData.DepositTransactions=data.DepositTransactions;
+      this.ReloadRepositList(data.DepositTransactions);
+      if(!data.Success){
+        this.toaster.warning(data.Message);
+      }
+      });
+  }
+
+  private getFormValue():FixedDepositCreateModel{
+    var fValue=this.fixedDepositForm.value as FixedDepositCreateModel;
+    fValue.DepositedAccountList=this.detailsData.DepositTransactions;
+    fValue.AccountDetails=this.accountDetailsData;
+    return fValue;
+  }
+
+  onBankChange(value:number):void{
+    var item= new SelectListFilter().getItem(this.inputHelpData.BankList,value);
+    this.fixedDepositForm.controls['BankId'].setValue(item!=null?item.Id:0);
+    this.fixedDepositForm.controls['BankCode'].setValue(item!=null?item.Id.toString():'');
+  }
+
+  public addItem(x:IFixedDepositTransactionModel): void {
+    this.DepositedAccountList = this.fixedDepositForm.get('DepositedAccountList') as FormArray;
+    this.DepositedAccountList.push(this.AddToDepositedAccount(x));
+  }
+
+  public ReloadRepositList(data:IFixedDepositTransactionModel []):void{
+    this.DepositedAccountList = this.fixedDepositForm.get('DepositedAccountList') as FormArray;
+    while (this.DepositedAccountList.length !== 0) {
+      this.DepositedAccountList.removeAt(0)
+    }
+    data.forEach(x => {
+      this.addItem(x);
+    });
+    this.CalculateAmount();
+  }
+
+  private CalculateAmount():void{
+    let totalAmount=0;
+    this.detailsData.DepositTransactions.forEach(x => {
+      totalAmount+=x.TrnAmount;
+    });
+    this.detailsData.TotalAmount=totalAmount;
+    this.fixedDepositForm.controls['TotalAmount'].setValue(totalAmount);
+  }
+
+  private AddToDepositedAccount(x:IFixedDepositTransactionModel): FormGroup {
+    return this.fb.group({
+      GLAccNo: [x.GLAccNo],
+      GLAccDesc: [x.GLAccDesc],
+      PayTypeDes: [x.PayTypeDes],
+      TrnAmount: [x.TrnAmount]
+    });
+  }
 
   onCreate():void{
     if (this.fixedDepositForm.invalid) {
@@ -107,9 +186,7 @@ export class NewFixedDepositComponent implements OnInit, OnDestroy {
       return;
     }
     this.spinner.show();
-    var fValue=this.fixedDepositForm.value as FixedDepositCreateModel;
-    fValue.DepositedAccountList=this.detailsData.DepositTransactions;
-    fValue.AccountDetails=this.accountDetailsData;
+    var fValue=this.getFormValue();
      this.pService.SubmitDeposit(fValue).pipe(takeUntil(this.destroy$)).subscribe(data => {
        this.spinner.hide();
        if(data.Success){
