@@ -1,0 +1,194 @@
+import { Component, OnInit } from '@angular/core';
+import { FormControl, FormGroup } from '@angular/forms';
+import { Router } from '@angular/router';
+import { NgxSpinnerService } from 'ngx-spinner';
+import { ToastrService } from 'ngx-toastr';
+import { first } from 'rxjs/operators';
+import { BudgetInputLoadModel } from '../../models/accounting-input-budget.model';
+import { BudgetParameterService } from '../../services/accounting module/budget-parameter.service';
+
+@Component({
+  selector: 'app-budget-parameter-maintenance',
+  templateUrl: './budget-parameter-maintenance.component.html',
+  styleUrls: ['./budget-parameter-maintenance.component.css']
+})
+export class BudgetParameterMaintenanceComponent implements OnInit {
+
+  loadData: BudgetInputLoadModel = new BudgetInputLoadModel();
+  BudgetParameterForm: FormGroup
+  submitBtn: boolean = false;
+  updateBtn: boolean = false;
+  constructor(
+    private budgetParameterService: BudgetParameterService,
+    private spinner: NgxSpinnerService,
+    private toastr: ToastrService,
+    private router: Router,
+  ) { }
+
+  ngOnInit(): void {
+    this.initializeForm();
+  }
+  initializeForm(){
+    this.BudgetParameterForm = new FormGroup({
+      GlCode: new FormControl("0"),
+      JulyCr: new FormControl(""),
+      AugustCr: new FormControl(""),
+      SeptemberCr: new FormControl(""),
+      OctoberCr: new FormControl(""),
+      NovemberCr: new FormControl(""),
+      DecemberCr: new FormControl(""),
+      JanuaryCr: new FormControl(""),
+      FebruaryCr: new FormControl(""),
+      MarchCr: new FormControl(""),
+      AprilCr: new FormControl(""),
+      MayCr: new FormControl(""),
+      JuneCr: new FormControl(""),
+      JulyDr: new FormControl(""),
+      AugustDr: new FormControl(""),
+      SeptemberDr: new FormControl(""),
+      OctoberDr: new FormControl(""),
+      NovemberDr: new FormControl(""),
+      DecemberDr: new FormControl(""),
+      JanuaryDr: new FormControl(""),
+      FebruaryDr: new FormControl(""),
+      MarchDr: new FormControl(""),
+      AprilDr: new FormControl(""),
+      MayDr: new FormControl(""),
+      JuneDr: new FormControl(""),
+      BgtAmtCr: new FormControl(""),
+      BgtAmtDr: new FormControl(""),
+    });
+    this.inputLoadData();
+  }
+  inputLoadData(){
+    this.spinner.show();
+    this.budgetParameterService.GetBudgetParameterLoadData().pipe(first()).subscribe((x: any) => {
+      this.spinner.hide();
+      this.loadData = x;
+      console.log(this.loadData);
+    }, err => {
+      this.spinner.hide();
+    })
+  }
+  submitData(){
+    if(this.BudgetParameterForm.value.GlCode==0||this.BudgetParameterForm.value.GlCode==null){
+      this.toastr.error("Please Select Account Type!", "Error");
+    }
+    else{
+      if(confirm("Are you you want to submit information?")){
+        this.budgetParameterService.InsertBudgetParameterData(this.BudgetParameterForm.value).pipe(first()).subscribe((x:any)=>{
+          if(x==1){
+            this.ngOnInit();
+            this.toastr.success("Data Submitted Successfully.!", "Success");
+          }
+          else{
+            this.toastr.error("Error Data didn't submitted!", "Error");
+          }
+        })
+      }
+    }
+  }
+  exitPage(){
+    this.router.navigate(['accounting/']);
+  }
+
+  selectChangeHandler(data:any){
+    let selectedCode = this.loadData.AccTypeList.find(x=> x.AccTypeCode==data.target.value);
+    if(selectedCode){
+      this.BudgetParameterForm.controls['GlCode'].setValue(data.target.value);
+      this.budgetParameterService.GetBudgetParameterAccTypeChangeData(data.target.value).pipe(first()).subscribe((x:any)=>{
+        console.log(x);
+        this.BudgetParameterForm.controls['GlCode'].setValue(x.GlCode);
+        this.BudgetParameterForm.controls['JulyCr'].setValue(x.JulyCr);
+        this.BudgetParameterForm.controls['AugustCr'].setValue(x.AugustCr);
+        this.BudgetParameterForm.controls['SeptemberCr'].setValue(x.SeptemberCr);
+        this.BudgetParameterForm.controls['OctoberCr'].setValue(x.OctoberCr);
+        this.BudgetParameterForm.controls['NovemberCr'].setValue(x.NovemberCr);
+        this.BudgetParameterForm.controls['DecemberCr'].setValue(x.DecemberCr);
+        this.BudgetParameterForm.controls['JanuaryCr'].setValue(x.JanuaryCr);
+        this.BudgetParameterForm.controls['FebruaryCr'].setValue(x.FebruaryCr);
+        this.BudgetParameterForm.controls['MarchCr'].setValue(x.MarchCr);
+        this.BudgetParameterForm.controls['AprilCr'].setValue(x.AprilCr);
+        this.BudgetParameterForm.controls['MayCr'].setValue(x.MayCr);
+        this.BudgetParameterForm.controls['JuneCr'].setValue(x.JuneCr);
+        this.BudgetParameterForm.controls['JulyDr'].setValue(x.JulyDr);
+        this.BudgetParameterForm.controls['AugustDr'].setValue(x.AugustDr);
+        this.BudgetParameterForm.controls['SeptemberDr'].setValue(x.SeptemberDr);
+        this.BudgetParameterForm.controls['OctoberDr'].setValue(x.OctoberDr);
+        this.BudgetParameterForm.controls['NovemberDr'].setValue(x.NovemberDr);
+        this.BudgetParameterForm.controls['DecemberDr'].setValue(x.DecemberDr);
+        this.BudgetParameterForm.controls['JanuaryDr'].setValue(x.JanuaryDr);
+        this.BudgetParameterForm.controls['FebruaryDr'].setValue(x.FebruaryDr);
+        this.BudgetParameterForm.controls['MarchDr'].setValue(x.MarchDr);
+        this.BudgetParameterForm.controls['AprilDr'].setValue(x.AprilDr);
+        this.BudgetParameterForm.controls['MayDr'].setValue(x.MayDr);
+        this.BudgetParameterForm.controls['JuneDr'].setValue(x.JuneDr);
+        this.BudgetParameterForm.controls['BgtAmtCr'].setValue(x.BgtAmtCr);
+        this.BudgetParameterForm.controls['BgtAmtDr'].setValue(x.BgtAmtDr);
+        this.submitBtn = x.Insert;
+        this.updateBtn = x.Update;
+        var s = x.GlCode.toString();
+        if(s[0]=='4'){
+          this.BudgetParameterForm.controls['BgtAmtDr'].disable();
+          this.BudgetParameterForm.controls['BgtAmtCr'].enable();
+        }
+        else if(s[0]=='5'){
+          this.BudgetParameterForm.controls['BgtAmtCr'].disable();
+          this.BudgetParameterForm.controls['BgtAmtDr'].enable();
+        }
+        else{
+          this.BudgetParameterForm.controls['BgtAmtDr'].enable();
+          this.BudgetParameterForm.controls['BgtAmtCr'].enable();
+        }
+      })
+    }
+    else{
+      if(data.target.value!='') this.toastr.error("GL Code is not valid!", "Error");
+    }
+  }
+
+  changeBgtAmtCr(){
+    if(this.BudgetParameterForm.value.GlCode==0 || this.BudgetParameterForm.value.GlCode==null){
+      this.toastr.error("Please Select Account Type!", "Error");
+    }
+    else{
+      this.budgetParameterService.ChangeBgtAmtCr(this.BudgetParameterForm.value.BgtAmtCr).pipe(first()).subscribe((x:any)=>{
+        this.BudgetParameterForm.controls['JulyCr'].setValue(x.JulyCr);
+        this.BudgetParameterForm.controls['AugustCr'].setValue(x.AugustCr);
+        this.BudgetParameterForm.controls['SeptemberCr'].setValue(x.SeptemberCr);
+        this.BudgetParameterForm.controls['OctoberCr'].setValue(x.OctoberCr);
+        this.BudgetParameterForm.controls['NovemberCr'].setValue(x.NovemberCr);
+        this.BudgetParameterForm.controls['DecemberCr'].setValue(x.DecemberCr);
+        this.BudgetParameterForm.controls['JanuaryCr'].setValue(x.JanuaryCr);
+        this.BudgetParameterForm.controls['FebruaryCr'].setValue(x.FebruaryCr);
+        this.BudgetParameterForm.controls['MarchCr'].setValue(x.MarchCr);
+        this.BudgetParameterForm.controls['AprilCr'].setValue(x.AprilCr);
+        this.BudgetParameterForm.controls['MayCr'].setValue(x.MayCr);
+        this.BudgetParameterForm.controls['JuneCr'].setValue(x.JuneCr);
+        this.BudgetParameterForm.controls['BgtAmtCr'].setValue(x.BgtAmtCr);
+      })
+    }
+  }
+  changeBgtAmtDr(){
+    if(this.BudgetParameterForm.value.GlCode==0 || this.BudgetParameterForm.value.GlCode==null){
+      this.toastr.error("Please Select Account Type!", "Error");
+    }
+    else{
+      this.budgetParameterService.ChangeBgtAmtDr(this.BudgetParameterForm.value.BgtAmtDr).pipe(first()).subscribe((x:any)=>{
+        this.BudgetParameterForm.controls['JulyDr'].setValue(x.JulyDr);
+        this.BudgetParameterForm.controls['AugustDr'].setValue(x.AugustDr);
+        this.BudgetParameterForm.controls['SeptemberDr'].setValue(x.SeptemberDr);
+        this.BudgetParameterForm.controls['OctoberDr'].setValue(x.OctoberDr);
+        this.BudgetParameterForm.controls['NovemberDr'].setValue(x.NovemberDr);
+        this.BudgetParameterForm.controls['DecemberDr'].setValue(x.DecemberDr);
+        this.BudgetParameterForm.controls['JanuaryDr'].setValue(x.JanuaryDr);
+        this.BudgetParameterForm.controls['FebruaryDr'].setValue(x.FebruaryDr);
+        this.BudgetParameterForm.controls['MarchDr'].setValue(x.MarchDr);
+        this.BudgetParameterForm.controls['AprilDr'].setValue(x.AprilDr);
+        this.BudgetParameterForm.controls['MayDr'].setValue(x.MayDr);
+        this.BudgetParameterForm.controls['JuneDr'].setValue(x.JuneDr);
+        this.BudgetParameterForm.controls['BgtAmtDr'].setValue(x.BgtAmtDr);
+      })
+    }
+  }
+}
