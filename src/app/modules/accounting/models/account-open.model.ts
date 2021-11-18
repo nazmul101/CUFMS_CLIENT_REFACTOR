@@ -4,7 +4,6 @@ import { IdDescription } from "src/app/interfaces/id-description";
 export class AccountOpenInputHelp{
     OpenDate:string;
     AccountTypeList: IdDescription[];
-    MemberList: IdDescription[];
     WithdrawalAccountTypeList: IdDescription[];
     InterestCalculationTypeList: IdDescription[];
     SmsServiceList: IdDescription[];
@@ -15,6 +14,7 @@ export interface IAccountOpenCreate{
     AccountTypeCode?:string
     AccountTypeId?:number
     MemberNo?:number
+    MemberName?:string
     OpenDate?:string
     DepositAmount?:number
     WithdrawalAccountTypeId?:number
@@ -26,6 +26,17 @@ export interface IAccountOpenCreate{
     SmsService?:number
     ShareStatusId?:number
     
+}
+
+export interface IAccountOpenMemberDetails{
+    Success?:boolean
+    Message?:string
+    MemberName?:string
+    MemberNo?:number
+    MemType?:number
+    MemRegNo?:number
+    MemSubRegNo?:number
+    MemColCode?:number
 }
 
 export interface IAccountOpenViewModel{

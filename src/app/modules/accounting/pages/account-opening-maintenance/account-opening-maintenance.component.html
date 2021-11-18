@@ -33,13 +33,8 @@
               <div class="col-md-2">
                 <input type="text" class="form-control" formControlName="MemberNo"  (change)="onMemberChange(accountOpenForm.value.MemberNo)"/>
               </div>
-              <div class="col-md-2">
-                <select class="form-control pt-1" formControlName="MemberId" (change)="onMemberChange(accountOpenForm.value.MemberId)">
-                  <option value="0">-Select-</option>
-                  <option *ngFor="let item of inputHelpData.MemberList" [value]="item.Id">
-                    {{ item.Description }}
-                  </option>
-                </select>
+              <div class="col-md-4">
+                <input type="text" class="form-control" disabled formControlName="MemberName" />
               </div>
             </div>
 
