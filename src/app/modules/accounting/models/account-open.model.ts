@@ -25,7 +25,10 @@ export interface IAccountOpenCreate{
     OldAccountNo?:string
     SmsService?:number
     ShareStatusId?:number
-    
+    FixedDeposit?:number
+    Period?:number
+    MaturityDate?:string
+    InterestBenefits?:number
 }
 
 export interface IAccountOpenMemberDetails{
