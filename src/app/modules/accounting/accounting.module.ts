@@ -62,6 +62,8 @@ import { AccountTransferReportComponent } from './pages/reports/account-transfer
 import { ProvisionBalanceReportComponent } from './pages/reports/provision-balance-report/provision-balance-report.component';
 import { NewFixedDepositComponent } from './pages/new-fixed-deposit/new-fixed-deposit.component';
 import { LoanExpiryReportComponent } from './pages/reports/loan-expiry-report/loan-expiry-report.component';
+import { BudgetParameterMaintenanceComponent } from './pages/budget-parameter-maintenance/budget-parameter-maintenance.component';
+import { OnlyNumberWithoutDecimalDirective } from './services/only-number-without-decimal.directive';
 import { LoanTimeAllotmentReportComponent } from './pages/reports/loan-time-allotment-report/loan-time-allotment-report.component';
 import { MemberNomineeStatementReportComponent } from './pages/reports/member-nominee-statement-report/member-nominee-statement-report.component';
 
@@ -124,6 +126,8 @@ import { MemberNomineeStatementReportComponent } from './pages/reports/member-no
     ProvisionBalanceReportComponent,
     NewFixedDepositComponent,
     LoanExpiryReportComponent,
+    BudgetParameterMaintenanceComponent,
+    OnlyNumberWithoutDecimalDirective,
     LoanTimeAllotmentReportComponent,
     MemberNomineeStatementReportComponent,
   ],

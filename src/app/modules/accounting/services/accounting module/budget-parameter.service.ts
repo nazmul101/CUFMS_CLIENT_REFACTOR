@@ -1,0 +1,37 @@
+import { HttpClient } from '@angular/common/http';
+import { Injectable } from '@angular/core';
+import { Observable, throwError } from 'rxjs';
+import { retry, catchError, tap, map } from 'rxjs/operators';
+import { environment } from 'src/environments/environment';
+
+import { createUrl } from '../../../../utility/common';
+import { UserMenu, UserInfo } from '../../../Models/commonModels';
+
+@Injectable({
+  providedIn: 'root'
+})
+export class BudgetParameterService {
+  private headers: any = {
+    headers: {
+      'Content-Type': 'application/json',
+    },
+  };
+  constructor(
+    private httpClient: HttpClient
+  ) { }
+  public GetBudgetParameterLoadData(){
+    return this.httpClient.get(createUrl(`Accounting/BudgetParameterMaintenance/LoadData`));
+  }
+  public GetBudgetParameterAccTypeChangeData(data:any){
+    return this.httpClient.get(createUrl(`Accounting/BudgetParameterMaintenance/AccTypeChangeData?glCode=`+data));
+  }
+  public ChangeBgtAmtDr(data:any){
+    return this.httpClient.get(createUrl(`Accounting/BudgetParameterMaintenance/BgtAmtDrChange?bgtAmtDr=`+data));
+  }
+  public ChangeBgtAmtCr(data:any){
+    return this.httpClient.get(createUrl(`Accounting/BudgetParameterMaintenance/BgtAmtCrChange?bgtAmtCr=`+data));
+  }
+  public InsertBudgetParameterData(data:any){
+    return this.httpClient.post(createUrl(`Accounting/BudgetParameterMaintenance/InsertData`),data);
+  }
+}

@@ -54,8 +54,8 @@ import { CashDepositInputHelp, CashDepositViewModel, ICashDepositAccountDetails,
       return this.httpClient.post<ApiResponse>(this.apiAction+"InserVch",data).pipe(retry(1));
     }
 
-    public DeleteTran(data:CashDepositViewModel): Observable<ApiResponse> {
-      return this.httpClient.post<ApiResponse>(this.apiAction+"DeleteTran",data).pipe(retry(1));
+    public DeleteTran(id:Number): Observable<IGLCodeChangeResponse> {
+      return this.httpClient.get<IGLCodeChangeResponse>(this.apiAction+"DeleteTran?id="+id).pipe(retry(1));
     }
   }
   

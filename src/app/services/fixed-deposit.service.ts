@@ -5,7 +5,7 @@ import { Observable, throwError } from 'rxjs';
 import { retry, catchError, tap, map } from 'rxjs/operators';
 import { environment } from 'src/environments/environment';
 import { ApiResponse } from '../interfaces/api-response';
-import { FixedDepositInputHelp, FixedDepositDataModel, FixedDepositAccountViewModel, FixedDepositResponseModel, FixedDepositCreateModel } from '../modules/accounting/models/fixed-deposit.model';
+import { FixedDepositInputHelp, FixedDepositDataModel, FixedDepositAccountViewModel, FixedDepositCreateModel, FixedDepositTransTypeResponseModel } from '../modules/accounting/models/fixed-deposit.model';
 
 @Injectable({
     providedIn: 'root'
@@ -27,8 +27,12 @@ import { FixedDepositInputHelp, FixedDepositDataModel, FixedDepositAccountViewMo
       return this.httpClient.post<FixedDepositAccountViewModel>(this.apiAction+"OnAccountTypeChange",data).pipe(retry(1));
     }
 
-    public OnVoucherNoChange(data:FixedDepositDataModel): Observable<FixedDepositResponseModel> {
-      return this.httpClient.post<FixedDepositResponseModel>(this.apiAction+"OnVoucherNoChange",data).pipe(retry(1));
+    public OnVoucherNoChange(data:FixedDepositDataModel): Observable<ApiResponse> {
+      return this.httpClient.post<ApiResponse>(this.apiAction+"OnVoucherNoChange",data).pipe(retry(1));
+    }
+
+    public OnTransTypeChange(data:FixedDepositCreateModel): Observable<FixedDepositTransTypeResponseModel> {
+      return this.httpClient.post<FixedDepositTransTypeResponseModel>(this.apiAction+"OnTransTypeChange",data).pipe(retry(1));
     }
 
       public SubmitDeposit(data:FixedDepositCreateModel): Observable<ApiResponse> {
