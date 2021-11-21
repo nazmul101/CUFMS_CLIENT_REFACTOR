@@ -186,7 +186,8 @@ export class NewFixedDepositComponent implements OnInit, OnDestroy {
       return;
     }
     this.spinner.show();
-    var fValue=this.getFormValue();
+    var fValue=this.getFormValue() as FixedDepositCreateModel;
+    fValue.AccountDetails=this.accountDetailsData;
      this.pService.SubmitDeposit(fValue).pipe(takeUntil(this.destroy$)).subscribe(data => {
        this.spinner.hide();
        if(data.Success){
