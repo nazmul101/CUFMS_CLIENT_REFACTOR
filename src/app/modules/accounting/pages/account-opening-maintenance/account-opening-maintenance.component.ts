@@ -1,10 +1,8 @@
 import { Component, OnDestroy, OnInit } from '@angular/core';
 import {
-  FormArray,
   FormBuilder,
   FormControl,
-  FormGroup,
-  Validators,
+  FormGroup
 } from '@angular/forms';
 import { Subject } from 'rxjs';
 import { ToastrService } from 'ngx-toastr';
@@ -45,9 +43,13 @@ export class AccountOpeningMaintenanceComponent implements OnInit,OnDestroy {
         AccountTypeCode: new FormControl(''),
         AccountTypeId: new FormControl('0'),
         MemberNo: new FormControl(''),
-        MemberId:new FormControl(null),
+        MemberName:new FormControl(''),
         OpenDate: new FormControl(''),
         DepositAmount: new FormControl(''),
+        FixedDeposit: new FormControl(''),
+        Period: new FormControl(''),
+        MaturityDate: new FormControl(''),
+        InterestBenefits: new FormControl(''),
         WithdrawalAccountTypeId: new FormControl('0'),
         InterestCalculationId: new FormControl('0'),
         SpecialInstruction: new FormControl(''),
@@ -72,9 +74,15 @@ export class AccountOpeningMaintenanceComponent implements OnInit,OnDestroy {
     }
 
     onMemberChange(value:number):void{
-      var item= new SelectListFilter().getItem(this.inputHelpData.MemberList,value);
-      this.accountOpenForm.controls['MemberId'].setValue(item!=null?item.Id:0);
-      this.accountOpenForm.controls['MemberNo'].setValue(item!=null?item.Id.toString():'');
+      this.spinner.show();
+       var fValue=this.accountOpenForm.value;
+      this.pService.GetDetailsByMember(fValue.MemberNo).pipe(takeUntil(this.destroy$)).subscribe(data => {
+      this.spinner.hide();
+      this.accountOpenForm.controls['MemberName'].setValue(data.MemberName);
+      if(!data.Success){
+        this.toaster.warning(data.Message);
+      }
+    });
     }
 
     onAccountTypeChange(value: number): void {

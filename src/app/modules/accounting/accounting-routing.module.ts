@@ -51,6 +51,9 @@ import { ProvisionBalanceReportComponent } from './pages/reports/provision-balan
 import { NewFixedDepositComponent } from './pages/new-fixed-deposit/new-fixed-deposit.component';
 import { LoanExpiryReportComponent } from './pages/reports/loan-expiry-report/loan-expiry-report.component';
 import { AutoBenefitTransferComponent } from './pages/auto-benefit-transfer/auto-benefit-transfer.component';
+import { BudgetParameterMaintenanceComponent } from './pages/budget-parameter-maintenance/budget-parameter-maintenance.component';
+import { LoanTimeAllotmentReportComponent } from './pages/reports/loan-time-allotment-report/loan-time-allotment-report.component';
+import { MemberNomineeStatementReportComponent } from './pages/reports/member-nominee-statement-report/member-nominee-statement-report.component';
 
 const routes: Routes = [
   { path: '', component: AccountingComponent },
@@ -100,6 +103,7 @@ const routes: Routes = [
     component: LoanInformationReportComponent,
   },
   { path: 'cheque-book-register', component: ChequeBookRegisterComponent },
+
   {
     path: 'post-office-code-maintenance',
     component: PostOfficeCodeMaintenanceComponent,
@@ -144,6 +148,14 @@ const routes: Routes = [
   { path: 'auto-anniversary-process', component: AutoAnniversaryProcessingComponent },
   { path: 'auto-instruction-deposit-process', component: AutoInstructionDepositProcessComponent },
   { path: 'auto-benefit-transfer', component: AutoBenefitTransferComponent },
+  {
+    path: 'auto-anniversary-process',
+    component: AutoAnniversaryProcessingComponent,
+  },
+  {
+    path: 'auto-instruction-deposit-process',
+    component: AutoInstructionDepositProcessComponent,
+  },
   { path: 'new-group-maintenance', component: NewGroupMaintenaceComponent },
   {
     path: 'new-collector-maintenance',
@@ -194,6 +206,18 @@ const routes: Routes = [
   {
     path: 'loan-expiry-report',
     component: LoanExpiryReportComponent,
+  },
+  {
+    path: 'input-budget',
+    component: BudgetParameterMaintenanceComponent,
+  },
+  {
+    path: 'loan-time-allotment-report',
+    component: LoanTimeAllotmentReportComponent,
+  },
+  {
+    path: 'member-wise-nominee-information-report',
+    component: MemberNomineeStatementReportComponent,
   },
 ];
 

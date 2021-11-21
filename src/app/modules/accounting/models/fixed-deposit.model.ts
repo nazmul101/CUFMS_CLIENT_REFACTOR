@@ -34,7 +34,9 @@ export interface FixedDepositCreateModel{
     MemType?:number
     AccProductGLCode?:number
     AccTypeClass?:number
-    TransactionTypeCode:number
+    TransactionTypeCode?:number
+    BankChequeNo?:string
+    BankCode?:number
     DepositedAccountList: IFixedDepositTransactionModel[],
     AccountDetails?:IFixedDepositAccountDetails
 }
@@ -43,6 +45,7 @@ export interface FixedDepositCreateModel{
 export class FixedDepositInputHelp{
     AccountTypeList: IdDescription[];
     TransactionTypeList: IdDescription[];
+    BankList:IdDescription[];
     DepositTransactions: IFixedDepositTransactionModel[];
 }
 
@@ -63,6 +66,12 @@ export interface IFixedDepositTransactionModel{
     Selected?:boolean
 }
 
+
+export interface FixedDepositTransTypeResponseModel{
+    Success?:boolean
+    Message?:string
+    DepositTransactions?:IFixedDepositTransactionModel[];
+}
 export interface FixedDepositAccountViewModel{
     Success?:boolean
     Message?:string
@@ -70,12 +79,6 @@ export interface FixedDepositAccountViewModel{
     AccProductGLCode?:number
     AccTypeClass?:number
     AccountDetails?:IFixedDepositAccountDetails
-}
-
-export interface FixedDepositResponseModel{
-    Success?:boolean
-    Message?:string
-    DepositTransactions: IFixedDepositTransactionModel[]
 }
 
 export interface FixedDepositAccountViewModel{
@@ -90,6 +93,7 @@ export interface FixedDepositAccountViewModel{
 export interface IFixedDepositAccountDetails{
     Success?:boolean;
     Message?:string;
+
     MemberNo?:number;
     MemType?:number;
     BranchNo?:number;
@@ -104,39 +108,11 @@ export interface IFixedDepositAccountDetails{
     AccAtyClass?:string;
     OldAccountNo?:string;
     LadgerBalance?:string;
-    HoldBalanceDr?:string;
-    HoldBalanceCr?:string;
-    Balance?:string;
-    LienAmt?:string;
-    SancAmount?:string;
-    AvailLimit?:string;
-    DisbAmt?:string;
-    IntRate?:string;
-    InstlAmt?:string;
-    NoInstl?:string;
-    CertNo?:string;
-    DepositAmount?:string;
-    TotalDeposit?:string;
-    Period?:string;
-    AccEffectDate?:string;
     OpenDate?:string;
-    LastTrnDate?:string;
-    LastIntDate?:string;
-
+    Period?:string;
     MatruityDate?:string;
-    AccLoanExpiryDate?:string;
-
-    AccDepRoundingBy?:number;
-    AccDepositMode?:number;
-    AccDivident?:number;
-
-    OrgTrnCode?:string;
-    RoundFlag?:number;
-    MinDepositAmt?:number;
-    CalculationPeriod?:number;
-    MandatoryDepFlag?:number;
-    SpInstruction?:string;
-
+    CertNo?:string;
+    
     CorrAccountNo?:string
     CorrAccountBalance?:string
     CorrAccountHoldBalanceDr?:string

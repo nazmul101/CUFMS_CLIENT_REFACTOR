@@ -63,6 +63,10 @@ import { ProvisionBalanceReportComponent } from './pages/reports/provision-balan
 import { NewFixedDepositComponent } from './pages/new-fixed-deposit/new-fixed-deposit.component';
 import { LoanExpiryReportComponent } from './pages/reports/loan-expiry-report/loan-expiry-report.component';
 import { AutoBenefitTransferComponent } from './pages/auto-benefit-transfer/auto-benefit-transfer.component';
+import { BudgetParameterMaintenanceComponent } from './pages/budget-parameter-maintenance/budget-parameter-maintenance.component';
+import { OnlyNumberWithoutDecimalDirective } from './services/only-number-without-decimal.directive';
+import { LoanTimeAllotmentReportComponent } from './pages/reports/loan-time-allotment-report/loan-time-allotment-report.component';
+import { MemberNomineeStatementReportComponent } from './pages/reports/member-nominee-statement-report/member-nominee-statement-report.component';
 
 @NgModule({
   declarations: [
@@ -124,6 +128,10 @@ import { AutoBenefitTransferComponent } from './pages/auto-benefit-transfer/auto
     NewFixedDepositComponent,
     LoanExpiryReportComponent,
     AutoBenefitTransferComponent,
+    BudgetParameterMaintenanceComponent,
+    OnlyNumberWithoutDecimalDirective,
+    LoanTimeAllotmentReportComponent,
+    MemberNomineeStatementReportComponent,
   ],
   imports: [
     CommonModule,
