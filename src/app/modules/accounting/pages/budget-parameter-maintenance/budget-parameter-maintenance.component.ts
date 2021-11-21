@@ -78,8 +78,8 @@ export class BudgetParameterMaintenanceComponent implements OnInit {
       if(confirm("Are you you want to submit information?")){
         this.budgetParameterService.InsertBudgetParameterData(this.BudgetParameterForm.value).pipe(first()).subscribe((x:any)=>{
           if(x==1){
-            this.ngOnInit();
             this.toastr.success("Data Submitted Successfully.!", "Success");
+            this.ngOnInit();
           }
           else{
             this.toastr.error("Error Data didn't submitted!", "Error");

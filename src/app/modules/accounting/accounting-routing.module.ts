@@ -52,6 +52,7 @@ import { NewFixedDepositComponent } from './pages/new-fixed-deposit/new-fixed-de
 import { LoanExpiryReportComponent } from './pages/reports/loan-expiry-report/loan-expiry-report.component';
 import { BudgetParameterMaintenanceComponent } from './pages/budget-parameter-maintenance/budget-parameter-maintenance.component';
 import { LoanTimeAllotmentReportComponent } from './pages/reports/loan-time-allotment-report/loan-time-allotment-report.component';
+import { ProfitLossAppropriationComponent } from './pages/profit-loss-appropriation/profit-loss-appropriation.component';
 
 const routes: Routes = [
   { path: '', component: AccountingComponent },
@@ -202,6 +203,10 @@ const routes: Routes = [
   {
     path: 'loan-time-allotment-report',
     component: LoanTimeAllotmentReportComponent,
+  },
+  {
+    path: 'profit-&-loss-appropriation-transaction',
+    component: ProfitLossAppropriationComponent,
   },
 ];
 

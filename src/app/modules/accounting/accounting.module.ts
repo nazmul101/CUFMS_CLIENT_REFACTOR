@@ -65,6 +65,7 @@ import { LoanExpiryReportComponent } from './pages/reports/loan-expiry-report/lo
 import { BudgetParameterMaintenanceComponent } from './pages/budget-parameter-maintenance/budget-parameter-maintenance.component';
 import { OnlyNumberWithoutDecimalDirective } from './services/only-number-without-decimal.directive';
 import { LoanTimeAllotmentReportComponent } from './pages/reports/loan-time-allotment-report/loan-time-allotment-report.component';
+import { ProfitLossAppropriationComponent } from './pages/profit-loss-appropriation/profit-loss-appropriation.component';
 
 @NgModule({
   declarations: [
@@ -128,6 +129,7 @@ import { LoanTimeAllotmentReportComponent } from './pages/reports/loan-time-allo
     BudgetParameterMaintenanceComponent,
     OnlyNumberWithoutDecimalDirective,
     LoanTimeAllotmentReportComponent,
+    ProfitLossAppropriationComponent,
   ],
   imports: [
     CommonModule,
