@@ -12,6 +12,9 @@
 input {
     box-shadow: none !important;
 }
+.editable{
+  width: 60px;
+}
 
 .buttons {
     margin-left: 118px;

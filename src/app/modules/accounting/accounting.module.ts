@@ -62,6 +62,7 @@ import { AccountTransferReportComponent } from './pages/reports/account-transfer
 import { ProvisionBalanceReportComponent } from './pages/reports/provision-balance-report/provision-balance-report.component';
 import { NewFixedDepositComponent } from './pages/new-fixed-deposit/new-fixed-deposit.component';
 import { LoanExpiryReportComponent } from './pages/reports/loan-expiry-report/loan-expiry-report.component';
+import { AutoBenefitTransferComponent } from './pages/auto-benefit-transfer/auto-benefit-transfer.component';
 
 @NgModule({
   declarations: [
@@ -122,6 +123,7 @@ import { LoanExpiryReportComponent } from './pages/reports/loan-expiry-report/lo
     ProvisionBalanceReportComponent,
     NewFixedDepositComponent,
     LoanExpiryReportComponent,
+    AutoBenefitTransferComponent,
   ],
   imports: [
     CommonModule,

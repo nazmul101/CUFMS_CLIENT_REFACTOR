@@ -50,6 +50,7 @@ import { AccountTransferReportComponent } from './pages/reports/account-transfer
 import { ProvisionBalanceReportComponent } from './pages/reports/provision-balance-report/provision-balance-report.component';
 import { NewFixedDepositComponent } from './pages/new-fixed-deposit/new-fixed-deposit.component';
 import { LoanExpiryReportComponent } from './pages/reports/loan-expiry-report/loan-expiry-report.component';
+import { AutoBenefitTransferComponent } from './pages/auto-benefit-transfer/auto-benefit-transfer.component';
 
 const routes: Routes = [
   { path: '', component: AccountingComponent },
@@ -142,6 +143,7 @@ const routes: Routes = [
   { path: 'auto-provision-process', component: AutoProvisionProcessComponent },
   { path: 'auto-anniversary-process', component: AutoAnniversaryProcessingComponent },
   { path: 'auto-instruction-deposit-process', component: AutoInstructionDepositProcessComponent },
+  { path: 'auto-benefit-transfer', component: AutoBenefitTransferComponent },
   { path: 'new-group-maintenance', component: NewGroupMaintenaceComponent },
   {
     path: 'new-collector-maintenance',
