@@ -178,19 +178,17 @@ export class CashDepositComponent implements OnInit, OnDestroy {
     }
   }
 
-  public deleteItem(data: any) {
-    console.log("This is data", data)
-    // this.pService
-    // .DeleteTran()
-    // .pipe(takeUntil(this.destroy$))
-    // .subscribe((r) => {
-    //   alert("Delete?");
-    //   (err) => {
-    //     this.spinner.hide();
-    //   }
-    // });
-    // this.DepositedAccountList.removeAt(i);
-    //TODO: need to delete from Database temporary table and reload from database
+  public deleteItem(i: number, x: FormGroup) {
+    //var item = x.value as ICashDepositTransactionModel;
+    var id = this.detailsData.DepositTransactions[i].Id;
+    this.pService
+    .DeleteTran(id)
+    .pipe(takeUntil(this.destroy$))
+    .subscribe((r) => {
+      console.log("This is after delete data", r)
+      this.detailsData.DepositTransactions = r.Data;
+      this.ReloadRepositList(r.Data);
+    });
   }
 
   private AddToDepositedAccount(x: ICashDepositTransactionModel): FormGroup {

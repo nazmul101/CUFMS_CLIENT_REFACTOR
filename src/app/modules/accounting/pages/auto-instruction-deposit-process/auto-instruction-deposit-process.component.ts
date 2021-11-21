@@ -126,5 +126,27 @@ export class AutoInstructionDepositProcessComponent implements OnInit {
       this.spinner.hide();
     });
   }
+  UpdateItem = (item:any) =>{
+    let UpdateFormData = {
+      Id: item.Id,
+      AccTransDepAmt: item.AccTransDepAmt,
+      AccTransPenaltyAmt: item.AccTransPenaltyAmt,
+      AccNetTransAmt: item.AccNetTransAmt,
+      AccCorrAccBalance: item.AccCorrAccBalance,
+      ProcFlag: item.ProcFlag == true ? 1 : 0,
+      ClassType: +this.AccTypeClass
+    }
+    console.log('StatusFormData====',UpdateFormData)
+
+    this.spinner.show();
+    this.AccountingService.UpdateDeposit(UpdateFormData).pipe(first()).subscribe((x: any) => {
+      // this.initializeForm();
+      this.spinner.hide();
+      this.toastr.success("Updated Sucessfully !", "Success");
+      console.log('update res===', x);
+    }, err => {
+      this.spinner.hide();
+    });
+  }
 
 }
