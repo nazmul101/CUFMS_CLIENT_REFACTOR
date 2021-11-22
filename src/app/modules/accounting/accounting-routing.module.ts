@@ -53,6 +53,7 @@ import { LoanExpiryReportComponent } from './pages/reports/loan-expiry-report/lo
 import { BudgetParameterMaintenanceComponent } from './pages/budget-parameter-maintenance/budget-parameter-maintenance.component';
 import { LoanTimeAllotmentReportComponent } from './pages/reports/loan-time-allotment-report/loan-time-allotment-report.component';
 import { MemberNomineeStatementReportComponent } from './pages/reports/member-nominee-statement-report/member-nominee-statement-report.component';
+import { PreviousTransactionTransferReportComponent } from './pages/reports/previous-transaction-transfer-report/previous-transaction-transfer-report.component';
 
 const routes: Routes = [
   { path: '', component: AccountingComponent },
@@ -214,6 +215,10 @@ const routes: Routes = [
   {
     path: 'member-wise-nominee-information-report',
     component: MemberNomineeStatementReportComponent,
+  },
+  {
+    path: 'prevoius-transaction-transfer-reports',
+    component: PreviousTransactionTransferReportComponent,
   },
 ];
 

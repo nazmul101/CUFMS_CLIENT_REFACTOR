@@ -66,6 +66,7 @@ import { BudgetParameterMaintenanceComponent } from './pages/budget-parameter-ma
 import { OnlyNumberWithoutDecimalDirective } from './services/only-number-without-decimal.directive';
 import { LoanTimeAllotmentReportComponent } from './pages/reports/loan-time-allotment-report/loan-time-allotment-report.component';
 import { MemberNomineeStatementReportComponent } from './pages/reports/member-nominee-statement-report/member-nominee-statement-report.component';
+import { PreviousTransactionTransferReportComponent } from './pages/reports/previous-transaction-transfer-report/previous-transaction-transfer-report.component';
 
 @NgModule({
   declarations: [
@@ -130,6 +131,7 @@ import { MemberNomineeStatementReportComponent } from './pages/reports/member-no
     OnlyNumberWithoutDecimalDirective,
     LoanTimeAllotmentReportComponent,
     MemberNomineeStatementReportComponent,
+    PreviousTransactionTransferReportComponent,
   ],
   imports: [
     CommonModule,
