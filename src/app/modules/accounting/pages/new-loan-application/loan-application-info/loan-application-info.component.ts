@@ -6,7 +6,7 @@ import { Subject } from 'rxjs';
 import { takeUntil } from 'rxjs/operators';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { LoanApplicationService } from 'src/app/services/loan-application.service';
-import { LoanAccountTypeViewModel, LoanApplicationInputHelp, LoanMemberViewModel } from '../../../models/loan-application.model';
+import { LoanAccountTypeViewModel, LoanApplicationInputHelp, LoanMemberViewModel, ShareGuarantorDetailsModel } from '../../../models/loan-application.model';
 import { LoanApplicationEventService } from '../../../services/loan-application-event-service';
 import { DepositAccountListComponent } from '../deposit-account-list/deposit-account-list.component';
 
@@ -17,6 +17,7 @@ import { DepositAccountListComponent } from '../deposit-account-list/deposit-acc
 })
 export class LoanApplicationInfoComponent implements OnInit , OnDestroy {
   @Output() callParentFunction:EventEmitter<any> = new EventEmitter<any>();
+  @Output() parentFunctionShare:EventEmitter<any> = new EventEmitter<any>();
   @Input() formGroupName: string;
   public inputHelpData:LoanApplicationInputHelp=new LoanApplicationInputHelp();
   loanInfoForm: FormGroup;
@@ -25,6 +26,7 @@ export class LoanApplicationInfoComponent implements OnInit , OnDestroy {
   public hideShowModel={ShowCorrAccNo:false,ShowInstallment:false,ShowLoanGraceMonth:false,ShowPeriod:true};
   public accountTypeDetails:LoanAccountTypeViewModel=new LoanAccountTypeViewModel();
   public memberDetails: LoanMemberViewModel=new LoanMemberViewModel();
+  public shareDataList:ShareGuarantorDetailsModel[] = [];
   public shareGuaranteeMonth: number;
   public shareGuranteeNo:number;
   public shareAmountNow:number = 0;
@@ -102,11 +104,20 @@ export class LoanApplicationInfoComponent implements OnInit , OnDestroy {
       if(data.ShareGuarantorData!=null){
         this.applicationService.changeLoanMemberNo(data.ShareGuarantorData);
         this.applicationService.changeTotalShare(Number(data.ShareGuarantorData[0].ShareAmount));
+        this.shareDataList.push(data.ShareGuarantorData);
         if(this.shareAmountNow!=0){
-          this.callParentFunction.emit(this.shareAmountNow * -1);
+          let sendData = {
+            singleValue:1,
+            Data:this.shareAmountNow * -1,
+          }
+          this.callParentFunction.emit();
         }
         this.shareAmountNow = Number(data.ShareGuarantorData[0].ShareAmount);
-        this.callParentFunction.emit(data.ShareGuarantorData[0].ShareAmount);
+        let sendData = {
+          singleValue:0,
+          Data:data.ShareGuarantorData,
+        }
+        this.callParentFunction.emit(sendData);
       }
       else{
         this.toaster.warning(data.ShareGuarantorData.Message);

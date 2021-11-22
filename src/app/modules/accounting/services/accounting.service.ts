@@ -197,10 +197,18 @@ export class AccountingService {
     return this.httpClient.post(createUrl(`Accounting/AutoTransferTransaction/PostDeposit`),data);
   }
 
+  public UpdateDeposit(data) {
+    return this.httpClient.post(createUrl(`Accounting/AutoTransferTransaction/UpdateInstructionDeposit`),data);
+  }
+
   public DeleteInstructionAccount(Id) {
     return this.httpClient.get(createUrl(`Accounting/AutoTransferTransaction/DeleteInstructionAccount?Id=${Id}`));
   }
 
+  // Auto Benefit Deposit Process
+  public getAccountTypeForAutoBenefit() {
+    return this.httpClient.get(createUrl(`Accounting/AutoTransferTransaction/AccountTypeBenefit`));
+  }
 
   // Special Function End
 

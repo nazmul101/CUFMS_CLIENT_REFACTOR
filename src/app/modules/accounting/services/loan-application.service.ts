@@ -42,10 +42,19 @@ export class NewLoanApplicationService {
     this.newLoanApplication.LoanFirstInstallmentdate   = data.loanInfo.LoanFirstInstallmentdate;
     this.newLoanApplication.LoanGracePeriod   = data.loanInfo.LoanGracePeriod;
     this.newLoanApplication.DataShareList = data.shareGuarantorInfo.DataShareList;
+    if(data.shareGuarantorInfo.DataShareList==null){
+      this.newLoanApplication.DataShareList = [];
+    }
     this.newLoanApplication.TotalShareGuarantorAmount = data.shareGuarantorInfo.TotalShareGuarantorAmount;
     this.newLoanApplication.DataDepositList = data.depositGuarantorInfo.DataDepositList;
+    if(data.shareGuarantorInfo.DataDepositList==null){
+      this.newLoanApplication.DataDepositList = [];
+    }
     this.newLoanApplication.TotalDepositGuarantorAmount = data.depositGuarantorInfo.TotalDepositGuarantorAmount;
     this.newLoanApplication.DataPropertyList = data.propertyGuarantorInfo.DataPropertyList;
+    if(data.shareGuarantorInfo.DataPropertyList==null){
+      this.newLoanApplication.DataPropertyList = [];
+    }
     this.newLoanApplication.TotalPropertyGuarantorAmount = data.propertyGuarantorInfo.TotalPropertyGuarantorAmount;
     this.newLoanApplication.TotalGaurantyAmount = data.TotalGaurantyAmount;
     this.newLoanApplication.AccTypeMode = data.loanInfo.AccTypeMode;

@@ -3,7 +3,7 @@ import { FormBuilder, FormControl, FormGroup, Validators } from '@angular/forms'
 import { ToastrService } from 'ngx-toastr';
 import { NgxSpinnerService } from 'ngx-spinner';
 import { LoanApplicationService } from 'src/app/services/loan-application.service';
-import { LoanApplicationCreateModel } from '../../models/loan-application.model';
+import { LoanApplicationCreateModel, ShareGuarantorDetailsModel } from '../../models/loan-application.model';
 import { NewLoanApplicationService } from '../../services/loan-application.service';
 import { takeUntil } from 'rxjs/operators';
 import { Subject } from 'rxjs';
@@ -100,6 +100,7 @@ export class NewLoanApplicationComponent implements OnInit, AfterViewChecked {
       return;
     }
     var fv=this.loanApplicationForm.value;
+    console.log('this is fv value',fv);
     this.newLoanApplication = this.newLoanApplicationService.setNewLoanApplication(fv);    
     console.log(this.newLoanApplication);
     this.applicationService.Insert(this.newLoanApplication).pipe(takeUntil(this.destroy$)).subscribe(data=>{
@@ -107,9 +108,16 @@ export class NewLoanApplicationComponent implements OnInit, AfterViewChecked {
   }
 
   parentFunction(data){
-    data = Number(data);
-    this.totalGuaranty+=data;
-    this.loanApplicationForm.controls['TotalGaurantyAmount'].setValue(this.totalGuaranty);
+    if(data.singleValue==0){
+      this.totalGuaranty+=Number(data.Data[0].ShareAmount);
+      this.loanApplicationForm.controls['TotalGaurantyAmount'].setValue(this.totalGuaranty);
+      this.loanApplicationForm.value.shareGuarantorInfo.DataShareList = data.Data;
+      this.loanApplicationForm.value.TotalShareGuarantorAmount = data.Data[0].ShareAmount;
+    }
+    else{
+      this.totalGuaranty+=Number(data.Data);
+      this.loanApplicationForm.controls['TotalGaurantyAmount'].setValue(this.totalGuaranty);
+    }
   }
 
   onReturnSchedule(){

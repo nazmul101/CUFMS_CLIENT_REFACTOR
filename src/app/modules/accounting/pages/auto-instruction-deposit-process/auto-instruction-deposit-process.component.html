@@ -36,7 +36,7 @@
 
   </form>
 
-  <div *ngIf="InstructionDepositList.length != 0 " class="mx-auto mt-1 mt-5 col-md-9 set-height">
+  <div *ngIf="InstructionDepositList.length != 0 " class="mx-auto mt-1 mt-5 col-md-10 set-height">
     <p class="mt-1 bg-dark title">Verify - Auto Instruction Claculation Sheet</p>
     <table id="Data">
       <tr>
@@ -52,12 +52,19 @@
       <tr *ngFor="let item of InstructionDepositList">
         <td>{{item.MemNumber}}</td>
         <td>{{item.AccNo}}</td>
-        <td>{{item.AccTransDepAmt}}</td>
-        <td>{{item.AccTransPenaltyAmt}}</td>
+        <td>
+          <input type="number" class="form-control"  [(ngModel)]="item.AccTransDepAmt" />
+        </td>
+        <td>
+          <input type="number" class="form-control"  [(ngModel)]="item.AccTransPenaltyAmt" />
+        </td>
         <td>{{item.AccNetTransAmt}}</td>
         <td>{{item.AccCorrAccNo}}</td>
         <td>{{item.AccCorrAccBalance}}</td>
-        <td><span class="mdi mdi-delete"></span></td>
+        <td>
+          <span class="mdi mdi-pencil-box-outline" (click)="UpdateItem(item)"></span>
+          <span class="mdi mdi-delete" (click)="DeleteInstructionDepositAccount(item.Id)"></span>
+        </td>
       </tr>
     </table>
   </div>

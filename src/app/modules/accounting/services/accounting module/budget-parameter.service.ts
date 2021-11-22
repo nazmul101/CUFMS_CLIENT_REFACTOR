@@ -34,4 +34,13 @@ export class BudgetParameterService {
   public InsertBudgetParameterData(data:any){
     return this.httpClient.post(createUrl(`Accounting/BudgetParameterMaintenance/InsertData`),data);
   }
+  public GetProfitLossLoadData(){
+    return this.httpClient.get(createUrl(`Accounting/ProfitLossAppropriationTransaction/LoadData`)); 
+  }
+  public CheckProfitLossProcessData(data:any){
+    return this.httpClient.post(createUrl(`Accounting/ProfitLossAppropriationTransaction/CheckData`),data);
+  }
+  public ProfitLossInsertData(data:any){
+    return this.httpClient.post(createUrl(`Accounting/ProfitLossAppropriationTransaction/InsertData`),data);
+  }
 }
