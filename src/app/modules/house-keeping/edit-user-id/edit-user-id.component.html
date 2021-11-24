@@ -2,17 +2,18 @@
     <form [formGroup]="EditUserForm" class="mx-auto mt-5 border col-md-10 main-container">
         <p class="mt-1 bg-dark title">
             Edit User Id</p>
-        <div class="ml-1 form-row">
+        <div class="form-row">
             <label for="IdsNo" class="col-sm-5 col-form-label">Ids No:</label>
             <div class="form-group col-sm-4">
-                <input type="text" class="form-control" id="IDNumber" formControlName="IdsNo" name="IDNumber"
+                <input type="text" class="form-control ml-2" id="IDNumber" formControlName="IdsNo" name="IDNumber"
                     (focusout)="changeSelectValue($event)" />
             </div>
         </div>
         <div class="form-group row">
             <label for="select" class="col-sm-5 col-form-label">ID Level:</label>
             <div class="col-sm-7">
-                <select formControlName="IdsLevel" id="select" class="form-control">
+                <select formControlName="IdsLevel" id="select" class="form-control pt-1">
+                    <option value="0">-Select-</option>
                     <option *ngFor="let item of dataList" [value]="item.Id">{{item.Description}}
                     </option>
                 </select>
@@ -24,15 +25,15 @@
                 <input type="text" class="form-control" id="transactionamount" formControlName="IdsName" />
             </div>
         </div>
-        <div class="form-row ml-1">
+        <div class="form-row">
             <label for="glcashcode" class="col-sm-5 col-form-label">GL Cash Code :</label>
             <div class="form-group col-sm-4">
-                <input type="text" class="form-control" id="glcashcode" formControlName="GLCashCode"
+                <input type="text" class="form-control ml-2" id="glcashcode" formControlName="GLCashCode"
                     name="glcashcodeId">
 
             </div>
             <div class="form-group col-sm-3">
-                <select formControlName="GLCashCodeDescription" id="select" class="form-control">
+                <select formControlName="GLCashCodeDescription" id="select" class="form-control pt-1">
                     <option value="0">-Select-</option>
                     <option *ngFor="let item of glcashcodelist" [value]="item.Id">{{item.Description}}
                     </option>
@@ -101,7 +102,7 @@
                 <input type="text" class="form-control" id="transactionamount" formControlName="LIdsTrfDebit" />
             </div>
         </div>
-        <div class="buttons col-md-12">
+        <div class="buttons col-md-7 ml-auto mt-4">
             <button type="button" (click)="UpdateUserInfo()" class="btn">Update Info</button>
             <button type="button" (click)="moduleList()" class="btn">Show Id Info</button>
         </div>
