@@ -1,6 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { FormControl, FormGroup, Validators } from '@angular/forms';
 import { NgxSpinnerService } from 'ngx-spinner';
+import { ToastrService } from 'ngx-toastr';
 import { first } from 'rxjs/operators';
 import { AccountingService } from '../../services/accounting.service';
 
@@ -20,7 +21,8 @@ export class PostOfficeCodeMaintenanceComponent implements OnInit {
 
   constructor(
     private accountingService: AccountingService,
-    private spinner: NgxSpinnerService
+    private spinner: NgxSpinnerService,
+    private toastr: ToastrService
   ) {}
 
   ngOnInit(): void {
@@ -34,7 +36,7 @@ export class PostOfficeCodeMaintenanceComponent implements OnInit {
     this.PostOfficeCodeForm = new FormGroup({
       PostOfficeCode: new FormControl('', [Validators.required]),
       selectedOptionCode: new FormControl('0'),
-      PostOfficeName: new FormControl(''),
+      PostOfficeName: new FormControl('',[Validators.required]),
     });
   }
   // Get All post office  Code Data
@@ -77,7 +79,9 @@ export class PostOfficeCodeMaintenanceComponent implements OnInit {
           selectedOptionCode: 0,
           PostOfficeCode: '',
           PostOfficeName: '',
+          
         });
+        this.toastr.warning('Please give the valid Post office code !', 'Warning');
         this.submitButtonText = 'Submit';
       }
       console.log(selectedCode);
@@ -88,27 +92,40 @@ export class PostOfficeCodeMaintenanceComponent implements OnInit {
 
   selectChangeHandler(event: any) {
     let ChangeSelectedOption = event.target.value;
+    console.log(ChangeSelectedOption)
     if (ChangeSelectedOption) {
       let selectedCode = this.dataList.find(
         (x) => x.PostOfficeCode == ChangeSelectedOption
       );
-      this.PostOfficeCodeForm.patchValue({
-        selectedOptionCode: selectedCode.PostOfficeCode,
-        PostOfficeName:
-          selectedCode.PostOfficeCode == 0 ? '' : selectedCode.PostOfficeName,
-        PostOfficeCode:
-          selectedCode.PostOfficeCode == 0 ? '' : selectedCode.PostOfficeCode,
-      });
-      this.selectedCode = selectedCode.PostOfficeCode;
-      this.submitButtonText =
-        selectedCode.PostOfficeCode == 0 ? 'Submit' : 'Update';
-      console.log(selectedCode);
+      if(selectedCode){
+        this.PostOfficeCodeForm.patchValue({
+          selectedOptionCode: selectedCode.PostOfficeCode,
+          PostOfficeName:
+            selectedCode.PostOfficeCode == 0 ? '' : selectedCode.PostOfficeName,
+          PostOfficeCode:
+            selectedCode.PostOfficeCode == 0 ? '' : selectedCode.PostOfficeCode,
+        });
+        this.selectedCode = selectedCode.PostOfficeCode;
+        this.submitButtonText =
+          selectedCode.PostOfficeCode == 0 ? 'Submit' : 'Update';
+      }
+      else{
+        this.PostOfficeCodeForm.patchValue({
+          PostOfficeName: '',
+          PostOfficeCode: '',
+        });
+        this.submitButtonText = 'Submit';
+      }
+
     }
   }
 
   //Insert and Update Post office code data
 
   saveOrUpdate = () => {
+    if (this.PostOfficeCodeForm.value.PostOfficeName == '') {
+      this.toastr.warning('You Must Fillup Description Field !', 'Warning');
+    }else{
     console.log("clicked");
     this.spinner.show();
     var formValue = this.PostOfficeCodeForm.value;
@@ -122,10 +139,12 @@ export class PostOfficeCodeMaintenanceComponent implements OnInit {
           this.getDataList();
           this.initializeForm();
           this.spinner.hide();
+          this.toastr.success('Data Submitted Successfully !',);
         },
         (err) => {
           this.spinner.hide();
         }
       );
+  }
   };
 }
