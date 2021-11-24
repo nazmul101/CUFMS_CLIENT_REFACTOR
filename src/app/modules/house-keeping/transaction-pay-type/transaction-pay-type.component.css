@@ -18,14 +18,7 @@ input {
 }
 
 
-.desc-input {
-  margin-left: 30px !important;
-}
 
-.buttons {
-  margin-top: 15px;
-  margin-left: 145px;
-}
 
 .btn {
   padding: 8px 35px !important;
@@ -73,11 +66,3 @@ input {
   text-align: center;
 }
 
-@media screen and (max-width: 762px) {
-  .desc-input {
-    margin-left: 0px !important;
-  }
-  .buttons {
-    margin-left: 0px;
-  }
-}

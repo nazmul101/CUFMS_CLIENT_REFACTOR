@@ -20,9 +20,7 @@
     margin-left: 64px !important;
   }
   
-  .buttons {
-    margin-left: 118px;
-  }
+
   
   .btn {
     padding: 8px 35px !important;
@@ -73,7 +71,5 @@
     .desc-input {
       margin-left: 0px !important;
     }
-    .buttons {
-      margin-left: 0px;
-    }
+
   }  
