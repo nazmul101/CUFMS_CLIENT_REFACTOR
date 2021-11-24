@@ -258,4 +258,12 @@ export class AccountingService {
       body
     );
   }
+
+  // Get Account Information for Cheque book Issue 
+  public GetChequeBookIssueAccDetails() {
+    return this.httpClient.get(
+      createUrl(`Accounting/ChequeBookIssue/GetAccInfo`)
+    );
+  }
+
 }
