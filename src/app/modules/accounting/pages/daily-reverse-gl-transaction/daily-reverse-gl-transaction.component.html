@@ -12,13 +12,13 @@
                     <td>
                         <input type="text" formControlName="VoucherNo" class="form-control mt-0 pt-0">
                     </td>
-                    <td><button  type="button" (click)="onSearch()"  class="btn">Search</button></td>
+                    <td><button  type="button" (click)="onSearch()"  [disabled]="!searchBtnDis" class="btn">Search</button></td>
                 </tr>
             </table>
             
             <div class="buttons mx-auto d-flex justify-content-center mt-3">
                 <button *ngIf="showDelete" type="button" (click)="onDelete()" class="btn">Reverse</button>
-                <button type="button" (click)="exitPage()" class="btn ml-5">Exit</button>
+                <button type="button" (click)="exitPage()" class="btn ml-5" >Exit</button>
             </div>
 
             <div *ngIf="showOk" class="mt-3 pt-3">

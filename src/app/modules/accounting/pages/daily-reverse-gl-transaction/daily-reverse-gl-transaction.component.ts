@@ -16,6 +16,7 @@ export class DailyReverseGlTransactionComponent implements OnInit {
   DailyReverseGlTrnForm: FormGroup;
   showOk: boolean = false;
   showDelete: boolean = false;
+  searchBtnDis: boolean = true;
   constructor(
     private budgetParameterService: BudgetParameterService,
     private spinner: NgxSpinnerService,
@@ -27,6 +28,7 @@ export class DailyReverseGlTransactionComponent implements OnInit {
     this.initializeForm();
     this.showOk = false;
     this.showDelete = false;
+    this.searchBtnDis = true;
   }
   initializeForm(){
     this.DailyReverseGlTrnForm = new FormGroup({
@@ -48,6 +50,7 @@ export class DailyReverseGlTransactionComponent implements OnInit {
     })
     if(this.showOk==true){
       this.DailyReverseGlTrnForm.controls['VoucherNo'].disable();
+      this.searchBtnDis = false;
     }
   }
   exitPage(){
