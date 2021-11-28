@@ -70,6 +70,7 @@ import { ProfitLossAppropriationComponent } from './pages/profit-loss-appropriat
 import { MemberNomineeStatementReportComponent } from './pages/reports/member-nominee-statement-report/member-nominee-statement-report.component';
 import { PreviousTransactionTransferReportComponent } from './pages/reports/previous-transaction-transfer-report/previous-transaction-transfer-report.component';
 import { ReceivedPaymentRegisterByidReportComponent } from './pages/reports/received-payment-register-byid-report/received-payment-register-byid-report.component';
+import { DailyReverseGlTransactionComponent } from './pages/daily-reverse-gl-transaction/daily-reverse-gl-transaction.component';
 
 @NgModule({
   declarations: [
@@ -138,6 +139,7 @@ import { ReceivedPaymentRegisterByidReportComponent } from './pages/reports/rece
     MemberNomineeStatementReportComponent,
     PreviousTransactionTransferReportComponent,
     ReceivedPaymentRegisterByidReportComponent,
+    DailyReverseGlTransactionComponent,
   ],
   imports: [
     CommonModule,

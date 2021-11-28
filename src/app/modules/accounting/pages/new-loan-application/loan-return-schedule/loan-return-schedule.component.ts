@@ -3,6 +3,7 @@ import { LoanApplicationCreateModel,ReturnScheduleHelpDataModel,ReturnScheduleVi
 import { LoanApplicationService } from 'src/app/services/loan-application.service';
 import { takeUntil } from 'rxjs/operators';
 import { Subject } from 'rxjs';
+import { DatePipe } from '@angular/common';
 
 @Component({
   selector: 'app-loan-return-schedule',
@@ -17,6 +18,7 @@ export class LoanReturnScheduleComponent implements OnInit {
   dataList:ReturnScheduleViewModel[]=[];
   constructor(
     private loanApplicationService:LoanApplicationService,
+    public datepipe: DatePipe,
     ) { }
 
   ngOnInit(): void {
@@ -46,6 +48,11 @@ export class LoanReturnScheduleComponent implements OnInit {
     console.log(this.loanDataForHelp);
     this.loanApplicationService.ReturnScheduleData(this.loanDataForHelp).pipe(takeUntil(this.destroy$)).subscribe(data=>{
       this.dataList = data;
+      for(var i=0;i<this.dataList.length;i++){
+        let dateString = this.dataList[i].LoanMthDate;
+        let momentVariable = this.datepipe.transform(dateString, 'dd-MM-yyyy');;
+        this.dataList[i].LoanMthDate = momentVariable;
+      }
       console.log(this.dataList);
     });
   }

@@ -103,8 +103,18 @@ export class NewLoanApplicationComponent implements OnInit, AfterViewChecked {
     console.log('this is fv value',fv);
     this.newLoanApplication = this.newLoanApplicationService.setNewLoanApplication(fv);    
     console.log(this.newLoanApplication);
-    this.applicationService.Insert(this.newLoanApplication).pipe(takeUntil(this.destroy$)).subscribe(data=>{
-    });
+    if(confirm("Are you you want to submit information?")){
+      this.applicationService.Insert(this.newLoanApplication).pipe(takeUntil(this.destroy$)).subscribe(data=>{
+        if(data.Success){
+          this.toaster.success(data.Message + data.LastApplicationNo, "Success");
+          this.ngOnInit();
+        }
+        else{
+          this.toaster.error(data.Message, "Error");
+        }
+      });
+    }
+    
   }
 
   parentFunction(data){

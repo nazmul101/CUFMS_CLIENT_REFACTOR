@@ -15,7 +15,7 @@ import { BudgetParameterService } from '../../services/accounting module/budget-
 export class BudgetParameterMaintenanceComponent implements OnInit {
 
   loadData: BudgetInputLoadModel = new BudgetInputLoadModel();
-  BudgetParameterForm: FormGroup
+  BudgetParameterForm: FormGroup;
   submitBtn: boolean = false;
   updateBtn: boolean = false;
   constructor(

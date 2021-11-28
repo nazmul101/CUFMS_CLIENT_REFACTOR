@@ -11,10 +11,7 @@
   input {
     box-shadow: none !important;
   }
-  .buttons {
-    text-align: center;
-    margin-left: 32px;
-  }
+
   .transaction-limit{
     color: red;
     font-weight: bold;
@@ -65,9 +62,4 @@
     color: white;
     text-align: center;
   }
-  @media screen and (max-width: 570px) {
-    .buttons {
-      margin-left: 0px;
-    }
-  }
-  
+ 

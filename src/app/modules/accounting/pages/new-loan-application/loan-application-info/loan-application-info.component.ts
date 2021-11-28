@@ -110,7 +110,7 @@ export class LoanApplicationInfoComponent implements OnInit , OnDestroy {
             singleValue:1,
             Data:this.shareAmountNow * -1,
           }
-          this.callParentFunction.emit();
+          this.callParentFunction.emit(sendData);
         }
         this.shareAmountNow = Number(data.ShareGuarantorData[0].ShareAmount);
         let sendData = {

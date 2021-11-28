@@ -8,7 +8,7 @@ import { HouseKeepingService } from '../house-keeping.service';
 @Component({
   selector: 'app-edit-user-id',
   templateUrl: './edit-user-id.component.html',
-  styleUrls: ['./edit-user-id.component.css']
+  styleUrls: ['./edit-user-id.component.css'],
 })
 export class EditUserIdComponent implements OnInit {
   userlist = [];
@@ -17,19 +17,19 @@ export class EditUserIdComponent implements OnInit {
   glcashcodelist = [];
   EditUserForm: FormGroup;
   selectedCode: any = null;
-  
+
   constructor(
     private houseKeepingService: HouseKeepingService,
     private spinner: NgxSpinnerService,
     private toastr: ToastrService
-  ) { }
+  ) {}
 
   ngOnInit(): void {
+    this.initializeForm();
     this.GetUserList();
-    this.GetUserInformationById(this.selectedCode);
+    //this.GetUserInformationById(this.selectedCode);
     this.GetUserIdLevels();
     this.GetGLCashCodeList();
-    this.initializeForm();
   }
   private initializeForm() {
     this.EditUserForm = new FormGroup({
@@ -69,7 +69,7 @@ export class EditUserIdComponent implements OnInit {
       );
   };
 
-  // Get User level 
+  // Get User level
 
   GetUserIdLevels = () => {
     this.spinner.show();
@@ -119,7 +119,7 @@ export class EditUserIdComponent implements OnInit {
     }
   };
 
-  // Get Infromation by UserID 
+  // Get Infromation by UserID
   GetUserInformationById = (user) => {
     this.spinner.show();
     this.houseKeepingService
@@ -132,14 +132,13 @@ export class EditUserIdComponent implements OnInit {
             GLCashCode: x.GLCashCode,
             IdsName: x.IdsName,
             SODflag: x.SODflag,
-            IdsLevel: x.IdsLevel,
+            IdsLevel: x.IdsLevel == null ? '0' : x.IdsLevel,
             CSVPrintflag: x.CSVPrintflag,
             GLVPrintflag: x.GLVPrintflag,
             AutoVchflag: x.AutoVchflag,
             SMSflag: x.SMSflag,
             GLCashCodeDescription: x.GLCashCode,
           });
-
         },
         (err) => {
           this.spinner.hide();
@@ -167,11 +166,14 @@ export class EditUserIdComponent implements OnInit {
   };
 
   moduleList() {
-    this.GetModulesByUserId(this.selectedCode);
+    if (this.EditUserForm.value.IdsNo == '') {
+      alert('Please Input the Ids no first');
+    } else {
+      this.GetModulesByUserId(this.selectedCode);
+    }
   }
 
-
-  // Get Infromation by UserID 
+  // Get Infromation by UserID
 
   GetTransactionLimit = (user) => {
     this.spinner.show();
@@ -194,20 +196,28 @@ export class EditUserIdComponent implements OnInit {
       );
   };
 
-  //update User information 
-
+  //update User information
 
   UpdateUserInfo = () => {
-    // this.spinner.show();
-    var formValue = this.EditUserForm.value;
-    this.houseKeepingService.UserInfoUpdate('UserMaintenance', formValue).pipe(first()).subscribe((x: any) => {
-      this.initializeForm();
-      this.spinner.hide();
-      this.toastr.success("Information Updated !", "Success");
-    }, err => {
-      this.spinner.hide();
-      this.toastr.error("Something Went Wrong !", "Error");
-    })
-  }
-
+    if (this.EditUserForm.value.IdsNo == '') {
+      alert('Please Input the Ids no first');
+    } else {
+      // this.spinner.show();
+      var formValue = this.EditUserForm.value;
+      this.houseKeepingService
+        .UserInfoUpdate('UserMaintenance', formValue)
+        .pipe(first())
+        .subscribe(
+          (x: any) => {
+            this.initializeForm();
+            this.spinner.hide();
+            this.toastr.success('Information Updated !', 'Success');
+          },
+          (err) => {
+            this.spinner.hide();
+            this.toastr.error('Something Went Wrong !', 'Error');
+          }
+        );
+    }
+  };
 }
