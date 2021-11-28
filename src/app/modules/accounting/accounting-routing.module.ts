@@ -56,6 +56,7 @@ import { LoanTimeAllotmentReportComponent } from './pages/reports/loan-time-allo
 import { ProfitLossAppropriationComponent } from './pages/profit-loss-appropriation/profit-loss-appropriation.component';
 import { MemberNomineeStatementReportComponent } from './pages/reports/member-nominee-statement-report/member-nominee-statement-report.component';
 import { PreviousTransactionTransferReportComponent } from './pages/reports/previous-transaction-transfer-report/previous-transaction-transfer-report.component';
+import { ReceivedPaymentRegisterByidReportComponent } from './pages/reports/received-payment-register-byid-report/received-payment-register-byid-report.component';
 
 const routes: Routes = [
   { path: '', component: AccountingComponent },
@@ -147,8 +148,14 @@ const routes: Routes = [
   { path: 'member-status-change', component: MemberStatusChangeComponent },
   { path: 'auto-renewal-process', component: AutoRenewalProcessComponent },
   { path: 'auto-provision-process', component: AutoProvisionProcessComponent },
-  { path: 'auto-anniversary-process', component: AutoAnniversaryProcessingComponent },
-  { path: 'auto-instruction-deposit-process', component: AutoInstructionDepositProcessComponent },
+  {
+    path: 'auto-anniversary-process',
+    component: AutoAnniversaryProcessingComponent,
+  },
+  {
+    path: 'auto-instruction-deposit-process',
+    component: AutoInstructionDepositProcessComponent,
+  },
   { path: 'auto-benefit-transfer', component: AutoBenefitTransferComponent },
   {
     path: 'auto-anniversary-process',
@@ -228,6 +235,10 @@ const routes: Routes = [
   {
     path: 'prevoius-transaction-transfer-reports',
     component: PreviousTransactionTransferReportComponent,
+  },
+  {
+    path: 'received-&-payment-register-by-id.',
+    component: ReceivedPaymentRegisterByidReportComponent,
   },
 ];
 
