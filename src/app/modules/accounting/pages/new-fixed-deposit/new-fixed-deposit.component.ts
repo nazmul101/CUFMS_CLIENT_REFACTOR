@@ -126,11 +126,23 @@ export class NewFixedDepositComponent implements OnInit, OnDestroy {
     this.pService.OnTransTypeChange(fValue).pipe(takeUntil(this.destroy$)).subscribe(data => {
       this.spinner.hide();
       this.detailsData.DepositTransactions=data.DepositTransactions;
-      this.ReloadRepositList(data.DepositTransactions);
       if(!data.Success){
         this.toaster.warning(data.Message);
+        return;
       }
+      this.ReloadRepositList(data.DepositTransactions);
+     
       });
+  }
+
+  onAccountNoSelect(value:string):void{
+    this.spinner.show();
+    this.pService.GetAccountDetails(value).pipe(takeUntil(this.destroy$)).subscribe(data => {
+      this.spinner.hide();
+      this.accountDetailsData=data;
+      this.fixedDepositForm.controls['AccountNo'].setValue(data.AccountNo);
+      this.accountViewModel.HasMultipleAccount=false;
+    });
   }
 
   private getFormValue():FixedDepositCreateModel{
