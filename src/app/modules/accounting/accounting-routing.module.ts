@@ -54,6 +54,8 @@ import { AutoBenefitTransferComponent } from './pages/auto-benefit-transfer/auto
 import { BudgetParameterMaintenanceComponent } from './pages/budget-parameter-maintenance/budget-parameter-maintenance.component';
 import { LoanTimeAllotmentReportComponent } from './pages/reports/loan-time-allotment-report/loan-time-allotment-report.component';
 import { MemberNomineeStatementReportComponent } from './pages/reports/member-nominee-statement-report/member-nominee-statement-report.component';
+import { AccountTransferComponent } from './pages/account-transfer/account-transfer.component';
+import { AccountBalanceTransferComponent } from './pages/account-balance-transfer/account-balance-transfer.component';
 
 const routes: Routes = [
   { path: '', component: AccountingComponent },
@@ -148,6 +150,8 @@ const routes: Routes = [
   { path: 'auto-anniversary-process', component: AutoAnniversaryProcessingComponent },
   { path: 'auto-instruction-deposit-process', component: AutoInstructionDepositProcessComponent },
   { path: 'auto-benefit-transfer', component: AutoBenefitTransferComponent },
+  { path: 'account-transfer', component: AccountTransferComponent },
+  { path: 'a/c-to-a/c-balance-transfer', component: AccountBalanceTransferComponent },
   {
     path: 'auto-anniversary-process',
     component: AutoAnniversaryProcessingComponent,
