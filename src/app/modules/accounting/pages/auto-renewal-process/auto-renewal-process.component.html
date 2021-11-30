@@ -68,13 +68,17 @@
                 <th>Rate</th>
                 <th>Interest</th>
               </tr>
-              <!-- <tr *ngFor="let item of accInfoList">
+              <tr *ngFor="let item of accInfoList">
                 <td><Input type="checkbox" [checked]="item.IsAssigned" class="checkBtnSize" (change)="checkHandler(item)"/></td>
-                <td>{{item.MenuName}}</td>
-                <td>{{item.MenuNo}}</td>
-                <td>{{item.MenuParentNo}}</td>
-                <td>{{item.UserId}}</td>
-              </tr> -->
+                <td>{{item.MemNo}}</td>
+                <td>{{item.MemName}}</td>
+                <td>{{item.AccNo}}</td>
+                <td>{{item.AccOldNumber}}</td>
+                <td>{{item.AccPeriodMonths}}</td>
+                <td>{{item.FDAmount}}</td>
+                <td>{{item.AccIntRate}}</td>
+                <td>{{item.CalInterest}}</td>
+              </tr>
             </table>
           </div>
 
