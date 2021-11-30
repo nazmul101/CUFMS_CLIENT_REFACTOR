@@ -50,7 +50,11 @@ export class LoanPropertyGuarantorComponent implements OnInit {
         this.parentForm.controls['DataPropertyList'].setValue(this.dataList);
         this.totalProperty += Number(this.propertyGuarantorInfoForm.value.Amount);
         this.parentForm.controls['TotalPropertyGuarantorAmount'].setValue(this.totalProperty);
-        this.callParentFunction.emit(this.propertyGuarantorInfoForm.value.Amount);
+        let sendData = {
+          singleValue:1,
+          Data:this.propertyGuarantorInfoForm.value.Amount,
+        }
+        this.callParentFunction.emit(sendData);
         this.clearForm();
       }
       else{
@@ -68,7 +72,11 @@ export class LoanPropertyGuarantorComponent implements OnInit {
     this.totalProperty -= data.Amount;
     data.Amount = Number(data.Amount) * -1;
     this.parentForm.controls['TotalPropertyGuarantorAmount'].setValue(this.totalProperty);
-    this.callParentFunction.emit(data.Amount);
+    let sendData = {
+      singleValue:1,
+      Data:data.Amount,
+    }
+    this.callParentFunction.emit(sendData);
   }
 
   clearForm():void{

@@ -161,6 +161,10 @@ export class AccountingService {
     return this.httpClient.get(createUrl(`Accounting/AutoProcessing/AccountType`));
   }
 
+  public getAutoRenewalList(ClassType,AccType) {
+    return this.httpClient.get(createUrl(`Accounting/AutoProcessing/RenewalList?ClassType=${ClassType}&&AccType=${AccType}`));
+  }
+
  
 
   public GetAccountInfoForAutoRenewal(id) {
@@ -297,4 +301,12 @@ export class AccountingService {
       body
     );
   }
+
+  // Get Account Information for Cheque book Issue 
+  public GetChequeBookIssueAccDetails() {
+    return this.httpClient.get(
+      createUrl(`Accounting/ChequeBookIssue/GetAccInfo`)
+    );
+  }
+
 }

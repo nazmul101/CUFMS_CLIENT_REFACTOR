@@ -11,9 +11,7 @@
 input {
   box-shadow: none !important;
 }
-.buttons {
-  margin-left: 30px;
-}
+
 .btn {
   padding: 8px 30px !important;
   border-radius: 37px !important;
@@ -27,9 +25,6 @@ input {
 .btn:focus {
   outline: none !important;
   box-shadow: none !important;
-}
-.id__input {
-  margin-left: 12px;
 }
 
 #Data {
@@ -78,10 +73,5 @@ input {
   }
   .buttons {
     margin-left: 0px;
-  }
-}
-@media screen and (max-width: 762px) {
-  .id__input {
-    margin-left: 0px !important;
   }
 }

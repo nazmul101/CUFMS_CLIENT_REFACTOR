@@ -7,6 +7,8 @@ import {
   AccClassDetails,
 } from '../Models/loanreceived-report.model';
 import { createUrl } from '../utility/common';
+import { UserModule, UserInfo } from '../Models/Common.model';
+import { catchError, tap, map } from 'rxjs/operators';
 
 @Injectable({
   providedIn: 'root',
@@ -15,6 +17,12 @@ export class LoanReceivedReportService {
   readonly apiAction = environment.baseUrl + 'Reports/LoanReceived/';
 
   constructor(private httpClient: HttpClient) {}
+
+  public getUserInformation(): Observable<UserInfo> {
+    return this.httpClient
+      .get<UserInfo>(createUrl(`Account/GetUserDetails`))
+      .pipe(catchError(this.handleError));
+  }
 
   getInputHelp(): Observable<LoanReceivedReportInputHelp> {
     return this.httpClient.get<LoanReceivedReportInputHelp>(
@@ -31,5 +39,16 @@ export class LoanReceivedReportService {
       //   '${data}'
       createUrl(`Reports/LoanReceived/GetAccTypeClass?accTypeCode=${data}`)
     );
+  }
+
+  private handleError(err: HttpErrorResponse) {
+    let errorMessage = '';
+    if (err.error instanceof ErrorEvent) {
+      errorMessage = `An error occurred: ${err.error.message}`;
+    } else {
+      errorMessage = `Server returned code: ${err.status}, error message is: ${err.message}`;
+    }
+    console.error(errorMessage);
+    return throwError(errorMessage);
   }
 }

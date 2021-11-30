@@ -16,6 +16,7 @@ export class AutoRenewalProcessComponent implements OnInit {
   accInfoList = [];
   AccType: string = '';
   AccShortDescription: string = '';
+  AccTypeClass: string = '';
   showCorresButton: boolean = false;
   showVoucherField: boolean = false;
   constructor(
@@ -58,7 +59,8 @@ export class AutoRenewalProcessComponent implements OnInit {
       this.spinner.hide();
       console.log('GetAccountInfoForAutoRenewal=====',x );
       console.log('========',x.AccTypeClass );
-      this.accInfoList = x;
+      //this.accInfoList = x;
+      this.AccTypeClass = x.AccTypeClass;
       if(x.AccTypeDescription == 'Long Term Savings Deposit'){
         this.AccShortDescription = 'Interest Payable on L.T.S.D'
       }else if(x.AccTypeDescription == '3 Month Savings Scheme'){
@@ -87,6 +89,16 @@ export class AutoRenewalProcessComponent implements OnInit {
         GLDebitCodeType: x.AccProvisionMode == 0 ? 'Expense' : 'Provision',
         GLDebitCode: (x.AccTypeCode == 522 || x.AccTypeCode == 545) ? x.AccExpenseGLCode : x.AccProvisionGLCode,
       });
+    }, err => {
+      this.spinner.hide();
+    });
+  }
+
+  CalculateHandler = () =>{
+    this.spinner.show();
+    this.AccountingService.getAutoRenewalList(+this.AccTypeClass,+this.AccType).pipe(first()).subscribe((x: any) => {
+      this.spinner.hide();
+      this.accInfoList = x;
     }, err => {
       this.spinner.hide();
     });

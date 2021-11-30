@@ -1,11 +1,11 @@
 <app-main-wrapper [module]="module">
   <form
     [formGroup]="UpzilaCodeForm"
-    class="mx-auto mt-1 mt-5 border col-md-7 main-container"
+    class="mx-auto mt-1 mt-5 border col-md-8 main-container"
   >
     <p class="mt-1 bg-dark title">Upzila Code Maintenance</p>
     <div class="form-row">
-      <label class="col-md-3">Division Code:</label>
+      <label class="col-md-2">Division Code:</label>
       <div class="form-group col-md-4">
         <input
           type="text"
@@ -29,7 +29,7 @@
       </div>
     </div>
     <div class="form-row">
-      <label class="col-md-3">District Code:</label>
+      <label class="col-md-2">District Code:</label>
       <div class="form-group col-md-4">
         <input
           type="text"
@@ -54,7 +54,7 @@
       </div>
     </div>
     <div class="form-row">
-      <label class="col-md-3">Upzila Code:</label>
+      <label class="col-md-2">Upzila Code:</label>
       <div class="form-group col-md-4">
         <select
           formControlName="UpzilaCode"
@@ -69,7 +69,7 @@
       </div>
     </div>
     <div class="form-row">
-      <label class="col-md-3">Description:</label>
+      <label class="col-md-2">Description:</label>
       <div class="form-group col-md-4">
         <input
           type="text"
@@ -81,8 +81,8 @@
       </div>
     </div>
 
-    <div class="buttons">
-      <button type="button" class="btn" (click)="saveOrUpdate()">{{submitButtonText}}</button>
+    <div class="buttons col-md-9 mt-3 mx-auto">
+      <button type="button" class="btn ml-3" (click)="saveOrUpdate()">{{submitButtonText}}</button>
       <button class="ml-5 btn" (click)="viewTabularData()">View</button>
     </div>
   </form>

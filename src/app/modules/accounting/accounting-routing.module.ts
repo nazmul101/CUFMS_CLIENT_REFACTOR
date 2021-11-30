@@ -53,9 +53,13 @@ import { LoanExpiryReportComponent } from './pages/reports/loan-expiry-report/lo
 import { AutoBenefitTransferComponent } from './pages/auto-benefit-transfer/auto-benefit-transfer.component';
 import { BudgetParameterMaintenanceComponent } from './pages/budget-parameter-maintenance/budget-parameter-maintenance.component';
 import { LoanTimeAllotmentReportComponent } from './pages/reports/loan-time-allotment-report/loan-time-allotment-report.component';
+import { ProfitLossAppropriationComponent } from './pages/profit-loss-appropriation/profit-loss-appropriation.component';
 import { MemberNomineeStatementReportComponent } from './pages/reports/member-nominee-statement-report/member-nominee-statement-report.component';
 import { AccountTransferComponent } from './pages/account-transfer/account-transfer.component';
 import { AccountBalanceTransferComponent } from './pages/account-balance-transfer/account-balance-transfer.component';
+import { PreviousTransactionTransferReportComponent } from './pages/reports/previous-transaction-transfer-report/previous-transaction-transfer-report.component';
+import { ReceivedPaymentRegisterByidReportComponent } from './pages/reports/received-payment-register-byid-report/received-payment-register-byid-report.component';
+import { DailyReverseGlTransactionComponent } from './pages/daily-reverse-gl-transaction/daily-reverse-gl-transaction.component';
 
 const routes: Routes = [
   { path: '', component: AccountingComponent },
@@ -147,8 +151,14 @@ const routes: Routes = [
   { path: 'member-status-change', component: MemberStatusChangeComponent },
   { path: 'auto-renewal-process', component: AutoRenewalProcessComponent },
   { path: 'auto-provision-process', component: AutoProvisionProcessComponent },
-  { path: 'auto-anniversary-process', component: AutoAnniversaryProcessingComponent },
-  { path: 'auto-instruction-deposit-process', component: AutoInstructionDepositProcessComponent },
+  {
+    path: 'auto-anniversary-process',
+    component: AutoAnniversaryProcessingComponent,
+  },
+  {
+    path: 'auto-instruction-deposit-process',
+    component: AutoInstructionDepositProcessComponent,
+  },
   { path: 'auto-benefit-transfer', component: AutoBenefitTransferComponent },
   { path: 'account-transfer', component: AccountTransferComponent },
   { path: 'a/c-to-a/c-balance-transfer', component: AccountBalanceTransferComponent },
@@ -220,8 +230,24 @@ const routes: Routes = [
     component: LoanTimeAllotmentReportComponent,
   },
   {
+    path: 'profit-&-loss-appropriation-transaction',
+    component: ProfitLossAppropriationComponent,
+  },
+  {
     path: 'member-wise-nominee-information-report',
     component: MemberNomineeStatementReportComponent,
+  },
+  {
+    path: 'prevoius-transaction-transfer-reports',
+    component: PreviousTransactionTransferReportComponent,
+  },
+  {
+    path: 'received-&-payment-register-by-id.',
+    component: ReceivedPaymentRegisterByidReportComponent,
+  },
+  {
+    path: 'daily-reverse-gl-transactions',
+    component: DailyReverseGlTransactionComponent,
   },
 ];
 
