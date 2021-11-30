@@ -27,3 +27,13 @@ export class BudgetParameterDataList{
     Amount: number;
     For: string;
 }
+
+export class ProfitLossGridModel{
+    Id: number;
+    ExpCode:number;
+    ExpCodeDesc:string;
+    ProvCode:number;
+    ProvCodeDesc:string;
+    Rate:number;
+    Amount:number;
+}

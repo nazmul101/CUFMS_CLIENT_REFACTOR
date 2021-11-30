@@ -6,6 +6,7 @@ import { retry, catchError, tap, map } from 'rxjs/operators';
 import { MemberCreateResponse } from '../interfaces/api-response';
 import { environment } from 'src/environments/environment';
 import { ReturnScheduleHelpDataModel, ShareGuarantorDetailsModel,LoanAccountTypeViewModel, LoanAmountViewModel, LoanApplicationCreateModel, LoanApplicationInputHelp, LoanMemberViewModel, MemberNameModel } from '../modules/accounting/models/loan-application.model';
+import { FormGroupDirective } from '@angular/forms';
 
 @Injectable({
     providedIn: 'root'
@@ -23,9 +24,12 @@ import { ReturnScheduleHelpDataModel, ShareGuarantorDetailsModel,LoanAccountType
 
     readonly apiAction=environment.baseUrl+"Accounting/LoanApplication/";
     
-    constructor(private httpClient: HttpClient) { }
+    constructor(
+      private httpClient: HttpClient,
+      ) { }
 
     changeLoanMemberNo(member:any){
+      console.log(member);
       this.dataList.next(member);
     }
 

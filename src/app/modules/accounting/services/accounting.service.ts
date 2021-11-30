@@ -118,7 +118,7 @@ export class AccountingService {
     return this.httpClient.post(createUrl(`Accounting/Thana/Insert`), body);
   }
 
-  // Special Function
+  // ***************Special Function***************
 
   // Account Status
   public getAccountTypeListInfo() {
@@ -161,6 +161,10 @@ export class AccountingService {
     return this.httpClient.get(createUrl(`Accounting/AutoProcessing/AccountType`));
   }
 
+  public getAutoRenewalList(ClassType,AccType) {
+    return this.httpClient.get(createUrl(`Accounting/AutoProcessing/RenewalList?ClassType=${ClassType}&&AccType=${AccType}`));
+  }
+
  
 
   public GetAccountInfoForAutoRenewal(id) {
@@ -197,12 +201,51 @@ export class AccountingService {
     return this.httpClient.post(createUrl(`Accounting/AutoTransferTransaction/PostDeposit`),data);
   }
 
+  public UpdateDeposit(data) {
+    return this.httpClient.post(createUrl(`Accounting/AutoTransferTransaction/UpdateInstructionDeposit`),data);
+  }
+
   public DeleteInstructionAccount(Id) {
     return this.httpClient.get(createUrl(`Accounting/AutoTransferTransaction/DeleteInstructionAccount?Id=${Id}`));
   }
 
+  // Auto Benefit Deposit Process
+  public getAccountTypeForAutoBenefit() {
+    return this.httpClient.get(createUrl(`Accounting/AutoTransferTransaction/AccountTypeBenefit`));
+  }
 
-  // Special Function End
+  // Account Transfer
+  public getMemberInfo(id) {
+    return this.httpClient.get(createUrl(`Accounting/TransferFunction/MemberInfo?Id=${id}`));
+  }
+
+  public GetAccountTypeForAccountTransfer(MemType,MemNo) {
+    return this.httpClient.get(createUrl(`Accounting/TransferFunction/AccountType?MemType=${MemType}&&MemNo=${MemNo}`));
+  }
+
+  // Account Balance Transfer
+  public getAccountTypeForBalanceTransfer() {
+    return this.httpClient.get(createUrl(`Accounting/TransferFunction/AccountTypeForBalanceTransfer`));
+  }
+
+  public GetGLDebitCode(Id) {
+    return this.httpClient.get(createUrl(`Accounting/TransferFunction/GLCode?AccType=${Id}`));
+  }
+
+  public GetParameterValue() {
+    return this.httpClient.get(createUrl(`HouseKeeping/ParameterMainGLedger/GetParameterValue`));
+  }
+
+  public ProcessAccountBalanceTransfer(data) {
+    return this.httpClient.post(createUrl(`Accounting/TransferFunction/ProcessAccountBalanceTransfer`),data);
+  }
+  public PostAccountBalanceTransfer(data) {
+    return this.httpClient.post(createUrl(`Accounting/TransferFunction/PostAccountBalanceTransfer`),data);
+  }
+  public ReverseAccountBalanceTransfer(data) {
+    return this.httpClient.post(createUrl(`Accounting/TransferFunction/ReverseAccountBalanceTransfer`),data);
+  }
+  // *****************Special Function End********************
 
   // Get Collectors
 
@@ -258,4 +301,12 @@ export class AccountingService {
       body
     );
   }
+
+  // Get Account Information for Cheque book Issue 
+  public GetChequeBookIssueAccDetails() {
+    return this.httpClient.get(
+      createUrl(`Accounting/ChequeBookIssue/GetAccInfo`)
+    );
+  }
+
 }

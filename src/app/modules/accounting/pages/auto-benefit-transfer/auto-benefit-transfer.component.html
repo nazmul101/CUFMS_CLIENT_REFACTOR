@@ -1,0 +1,66 @@
+<app-accounting-wrapper>
+    <form [formGroup]="AutoBenefitTransferForm">
+      <div class="mx-auto mt-1 mt-5 border col-md-7 main-container">
+        <p class="mt-1 bg-dark title">Auto Benefit Processing</p>
+        <div class="form-row">
+          <label class="col-md-2 col-form-label">Account Type:</label>
+          <div class="form-group col-md-10">
+            <select formControlName="SelectedAccountType" (change)="selectAccountTypeChangeHandler($event)"
+              class="form-control">
+              <option value="0">-Select-</option>
+              <option *ngFor="let item of accTypeList" [value]="item.Id">
+                {{ item.Description }}
+              </option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-row">
+            <label class="col-md-2 col-form-label" for="DebitCode">GL Debit Code:</label>
+            <div class="pl-2 form-group col-md-3">
+                <input type="text" formControlName="GLDebitCodeType" class="form-control" id="DebitCode"
+                    disabled />
+            </div>
+            <div class="pl-2 form-group col-md-2">
+                <input type="text" formControlName="GLDebitCode" class="form-control" id="GLDebitCode" disabled />
+            </div>
+            <div *ngIf="accInfoList.length != 0" class="form-group col-md-5">
+                <p>{{AccShortDescription}}</p>
+            </div>
+        </div>
+  
+        <div class="buttons col-md-11">
+          <button *ngIf="accInfoList.length != 0" type="button" class="btn" >Calculate</button>
+          <!-- <button *ngIf="InstructionDepositList.length != 0 " type="button" class="btn" (click)="PostDepositList()">Post</button> -->
+          <!-- <button type="button" class="btn">Print</button> -->
+  
+        </div>
+      </div>
+    </form>
+  
+    <!-- <div *ngIf="InstructionDepositList.length != 0 " class="mx-auto mt-1 mt-5 col-md-9 set-height">
+      <p class="mt-1 bg-dark title">Verify - Auto Instruction Claculation Sheet</p>
+      <table id="Data">
+        <tr>
+          <th>Member</th>
+          <th>A/c No.</th>
+          <th>Deposit Amt.</th>
+          <th>Penalty</th>
+          <th>Net Amount</th>
+          <th>Corr. A/c</th>
+          <th>Corr.A/c Bal.</th>
+          <th>Action</th>
+        </tr>
+        <tr *ngFor="let item of InstructionDepositList">
+          <td>{{item.MemNumber}}</td>
+          <td>{{item.AccNo}}</td>
+          <td>{{item.AccTransDepAmt}}</td>
+          <td>{{item.AccTransPenaltyAmt}}</td>
+          <td>{{item.AccNetTransAmt}}</td>
+          <td>{{item.AccCorrAccNo}}</td>
+          <td>{{item.AccCorrAccBalance}}</td>
+          <td><span class="mdi mdi-delete"></span></td>
+        </tr>
+      </table>
+    </div> -->
+  </app-accounting-wrapper>

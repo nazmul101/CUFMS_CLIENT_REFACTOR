@@ -70,7 +70,7 @@ export interface IFixedDepositTransactionModel{
 export interface FixedDepositTransTypeResponseModel{
     Success?:boolean
     Message?:string
-    DepositTransactions?:IFixedDepositTransactionModel[];
+    DepositTransactions?:IFixedDepositTransactionModel[]
 }
 export interface FixedDepositAccountViewModel{
     Success?:boolean
@@ -78,7 +78,9 @@ export interface FixedDepositAccountViewModel{
     AccTypeCode?:number
     AccProductGLCode?:number
     AccTypeClass?:number
+    HasMultipleAccount?:boolean
     AccountDetails?:IFixedDepositAccountDetails
+    GroupAccounts?:IFixedDepositTransactionModel[]
 }
 
 export interface FixedDepositAccountViewModel{

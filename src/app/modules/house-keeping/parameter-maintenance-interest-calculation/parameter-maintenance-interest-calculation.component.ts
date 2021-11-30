@@ -31,6 +31,10 @@ export class ParameterMaintenanceInterestCalculationComponent implements OnInit 
   ) { }
 
   ngOnInit(): void {
+    this.showAll = false;
+    this.showSeven = false;
+    this.showOver25 = false;
+    this.showSpecialInterest = false;
     this.initializeForm();
   }
   inputLoadData(){

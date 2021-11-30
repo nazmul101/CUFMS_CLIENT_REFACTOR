@@ -165,7 +165,11 @@ export class LoanDepositGuarantorComponent implements OnInit {
     else{
       this.totalLien+=Number(this.depositGuarantorInfoForm.value.LienAmount);
       this.parentForm.controls['TotalDepositGuarantorAmount'].setValue(this.totalLien);
-      this.callParentFunction.emit(Number(this.depositGuarantorInfoForm.value.LienAmount));
+      let sendData = {
+        singleValue:1,
+        Data:Number(this.depositGuarantorInfoForm.value.LienAmount),
+      }
+      this.callParentFunction.emit(sendData);
       this.dataList.push(this.depositGuarantorInfoForm.value);
       this.parentForm.controls['DataDepositList'].setValue(this.dataList);
       this.removeShareData();
@@ -178,7 +182,11 @@ export class LoanDepositGuarantorComponent implements OnInit {
     this.totalLien -= Number(data.LienAmount);
     data.LienAmount = Number(data.LienAmount) * -1;
     this.parentForm.controls['TotalDepositGuarantorAmount'].setValue(this.totalLien);
-    this.callParentFunction.emit(data.LienAmount);
+    let sendData = {
+      singleValue:1,
+      Data:data.LienAmount,
+    }
+    this.callParentFunction.emit(sendData);
   }
 
   public removeShareData(){

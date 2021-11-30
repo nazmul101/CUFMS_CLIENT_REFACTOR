@@ -45,6 +45,9 @@ export class VerifyMemberApplicationComponent implements OnInit {
     this.verifyMemberApplicationService.getMemberApplicationInfo().pipe(first()).subscribe((x: any[]) => {
       this.spinner.hide();
       this.applicationList = x;
+      if(this.applicationList.length==0){
+        alert("There is no application to verify!!")
+      }
       console.log(this.applicationList);
     }, err => {
       this.spinner.hide();
