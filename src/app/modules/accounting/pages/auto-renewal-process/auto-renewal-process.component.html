@@ -39,7 +39,7 @@
                 </div>
             </div>
             <div class="buttons col-md-11">
-                <button type="button" class="btn" (Click)="CalculateHandler()">Calculate</button>
+                <button type="button" class="btn" (click)="CalculateHandler()">Calculate</button>
                 <button type="button" class="btn" >Print</button>
                 <button type="button" class="btn" >All Mark</button>
                 <button type="button" class="btn" >All Un-Mark</button>
@@ -70,10 +70,13 @@
               </tr>
               <tr *ngFor="let item of accInfoList">
                 <td><Input type="checkbox" [checked]="item.IsAssigned" class="checkBtnSize" (change)="checkHandler(item)"/></td>
+                <td><Input type="checkbox" [checked]="item.IsAssigned" class="checkBtnSize" (change)="checkHandler(item)"/></td>
                 <td>{{item.MemNo}}</td>
                 <td>{{item.MemName}}</td>
                 <td>{{item.AccNo}}</td>
                 <td>{{item.AccOldNumber}}</td>
+                <td>{{item.AccOldNumber}}</td>
+                <td>{{item.AccPeriodMonths}}</td>
                 <td>{{item.AccPeriodMonths}}</td>
                 <td>{{item.FDAmount}}</td>
                 <td>{{item.AccIntRate}}</td>
