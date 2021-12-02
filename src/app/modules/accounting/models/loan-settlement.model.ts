@@ -120,6 +120,7 @@ export interface ILoanSettlementAccountDetails{
     SancAmount?:string
     LastTrnDate?:string
     AccLoanExpiryDate?:string
+    RoundFlag?:number
 
     CalInterestAmt?:string
     DuePrincipalAmt?:string
@@ -131,6 +132,7 @@ export interface ILoanSettlementAccountDetails{
     CorrAccountHoldBalanceDr?:string
     CorrAccountHoldBalanceCr?:string
     CorrAccountLienAmount?:string
+    CalculationPeriod?:number
 
 }
 
