@@ -144,7 +144,6 @@ import { LoanSettlementComponent } from './pages/loan-settlement/loan-settlement
     AccountTransferComponent,
     AccountBalanceTransferComponent,
     PreviousTransactionTransferReportComponent,
-    ChequeStatusChangeComponent,
     ReceivedPaymentRegisterByidReportComponent,
     DailyReverseGlTransactionComponent,
     LoanSettlementComponent,
