@@ -56,6 +56,7 @@ import { LoanTimeAllotmentReportComponent } from './pages/reports/loan-time-allo
 import { ProfitLossAppropriationComponent } from './pages/profit-loss-appropriation/profit-loss-appropriation.component';
 import { MemberNomineeStatementReportComponent } from './pages/reports/member-nominee-statement-report/member-nominee-statement-report.component';
 import { PreviousTransactionTransferReportComponent } from './pages/reports/previous-transaction-transfer-report/previous-transaction-transfer-report.component';
+import { ChequeStatusChangeComponent } from './pages/cheque-status-change/cheque-status-change.component';
 
 const routes: Routes = [
   { path: '', component: AccountingComponent },
@@ -228,6 +229,10 @@ const routes: Routes = [
   {
     path: 'prevoius-transaction-transfer-reports',
     component: PreviousTransactionTransferReportComponent,
+  },
+  {
+    path: 'cheque-status-change',
+    component: ChequeStatusChangeComponent,
   },
 ];
 

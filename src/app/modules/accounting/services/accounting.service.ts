@@ -274,4 +274,44 @@ export class AccountingService {
     );
   }
 
+  //Get Member Information with old AccNo
+  public GetMemberInfoByOldAcc(body) {
+    return this.httpClient.post(createUrl(`Accounting/ChequeBookIssue/GetMemAccInfo`), body);
+  }
+
+  // Get Cheque Information 
+
+  public ChequeInformation(body) {
+    return this.httpClient.post(createUrl(`Accounting/ChequeBookIssue/ChequeDetails`), body);
+  }
+
+
+  public PreviousChqBook(body) {
+    return this.httpClient.post(createUrl(`Accounting/ChequeBookIssue/PreviousAccNo`), body);
+  }
+
+  public CheckBtnState(body) {
+    return this.httpClient.post(createUrl(`Accounting/ChequeBookIssue/CheckBtnValue`), body);
+  }
+
+  public BeginNoChk(body) {
+    console.log("THis is api")
+    return this.httpClient.post(createUrl(`Accounting/ChequeBookIssue/CheckBeginningNo`), body);
+  }
+
+
+
+  //Cheque book status change
+
+  public GetMemInformation(body) {
+    return this.httpClient.get(
+      createUrl(`Accounting/ChequeBookStatusChange/GetMemInfo?MemNo=` + body)
+    );
+  }
+
+  public AccTypeChanged(body) {
+    console.log("THis is api")
+    return this.httpClient.post(createUrl(`Accounting/ChequeBookStatusChange/AccTypeChanged`), body);
+  }
+
 }
