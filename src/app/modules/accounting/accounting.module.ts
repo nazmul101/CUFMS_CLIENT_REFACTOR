@@ -71,10 +71,10 @@ import { MemberNomineeStatementReportComponent } from './pages/reports/member-no
 import { AccountTransferComponent } from './pages/account-transfer/account-transfer.component';
 import { AccountBalanceTransferComponent } from './pages/account-balance-transfer/account-balance-transfer.component';
 import { PreviousTransactionTransferReportComponent } from './pages/reports/previous-transaction-transfer-report/previous-transaction-transfer-report.component';
-import { ChequeStatusChangeComponent } from './pages/cheque-status-change/cheque-status-change.component';
 import { ReceivedPaymentRegisterByidReportComponent } from './pages/reports/received-payment-register-byid-report/received-payment-register-byid-report.component';
 import { DailyReverseGlTransactionComponent } from './pages/daily-reverse-gl-transaction/daily-reverse-gl-transaction.component';
 import { LoanSettlementComponent } from './pages/loan-settlement/loan-settlement.component';
+import { ChequeStatusChangeComponent } from './pages/cheque-status-change/cheque-status-change.component';
 
 @NgModule({
   declarations: [
@@ -147,6 +147,7 @@ import { LoanSettlementComponent } from './pages/loan-settlement/loan-settlement
     ReceivedPaymentRegisterByidReportComponent,
     DailyReverseGlTransactionComponent,
     LoanSettlementComponent,
+    ChequeStatusChangeComponent,
   ],
   imports: [
     CommonModule,

@@ -26,7 +26,6 @@ export class ChequeStatusChangeComponent implements OnInit {
     this.initializeForm();
     this.getAccInfoDataList();
   }
-
   private initializeForm() {
     this.ChequeBookStatusForm = new FormGroup({
       AccType: new FormControl(''),
@@ -35,7 +34,6 @@ export class ChequeStatusChangeComponent implements OnInit {
       AccNo: new FormControl(''),
     });
   }
-
   // Get Account info
   getAccInfoDataList = () => {
     this.spinner.show();
@@ -52,11 +50,9 @@ export class ChequeStatusChangeComponent implements OnInit {
         }
       );
   };
-
   // Change Select Value
 
   changeSelectValue = (e) => {
-    
     if (e.target.value) {
       let selectedCode = this.dataList.find(
         (x) => x.AccTypeCode == this.ChequeBookStatusForm.get('AccType').value
@@ -123,7 +119,6 @@ export class ChequeStatusChangeComponent implements OnInit {
         }
       );
   };
-
   GetAccNo = () => {
     let data = {
       AccTypeCode: this.ChequeBookStatusForm.value.selectedOptionCode,
