@@ -68,8 +68,13 @@ import { OnlyNumberWithoutDecimalDirective } from './services/only-number-withou
 import { LoanTimeAllotmentReportComponent } from './pages/reports/loan-time-allotment-report/loan-time-allotment-report.component';
 import { ProfitLossAppropriationComponent } from './pages/profit-loss-appropriation/profit-loss-appropriation.component';
 import { MemberNomineeStatementReportComponent } from './pages/reports/member-nominee-statement-report/member-nominee-statement-report.component';
+import { AccountTransferComponent } from './pages/account-transfer/account-transfer.component';
+import { AccountBalanceTransferComponent } from './pages/account-balance-transfer/account-balance-transfer.component';
 import { PreviousTransactionTransferReportComponent } from './pages/reports/previous-transaction-transfer-report/previous-transaction-transfer-report.component';
 import { ChequeStatusChangeComponent } from './pages/cheque-status-change/cheque-status-change.component';
+import { ReceivedPaymentRegisterByidReportComponent } from './pages/reports/received-payment-register-byid-report/received-payment-register-byid-report.component';
+import { DailyReverseGlTransactionComponent } from './pages/daily-reverse-gl-transaction/daily-reverse-gl-transaction.component';
+import { LoanSettlementComponent } from './pages/loan-settlement/loan-settlement.component';
 
 @NgModule({
   declarations: [
@@ -136,8 +141,13 @@ import { ChequeStatusChangeComponent } from './pages/cheque-status-change/cheque
     LoanTimeAllotmentReportComponent,
     ProfitLossAppropriationComponent,
     MemberNomineeStatementReportComponent,
+    AccountTransferComponent,
+    AccountBalanceTransferComponent,
     PreviousTransactionTransferReportComponent,
     ChequeStatusChangeComponent,
+    ReceivedPaymentRegisterByidReportComponent,
+    DailyReverseGlTransactionComponent,
+    LoanSettlementComponent,
   ],
   imports: [
     CommonModule,

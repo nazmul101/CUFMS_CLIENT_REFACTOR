@@ -1,0 +1,218 @@
+import { Component, OnDestroy, OnInit } from '@angular/core';
+import { FormArray, FormBuilder, FormControl, FormGroup, Validators } from '@angular/forms';
+import { Subject } from 'rxjs';
+import { ToastrService } from 'ngx-toastr';
+import { NgxSpinnerService } from 'ngx-spinner';
+import { takeUntil } from 'rxjs/operators';
+import { SelectListFilter } from 'src/app/filters/select-list-filter';
+import { 
+  LoanSettlementAccountViewModel, 
+  LoanSettlementCreateModel, 
+  LoanSettlementDataModel, 
+  LoanSettlementInputHelp, 
+  ILoanSettlementAccountDetails, 
+  ILoanSettlementTransactionModel } from '../../models/loan-settlement.model';
+import { LoanSettlementService } from 'src/app/services/loan-settlement.service';
+
+@Component({
+  selector: 'app-loan-settlement',
+  templateUrl: './loan-settlement.component.html',
+  styleUrls: ['./loan-settlement.component.css']
+})
+export class LoanSettlementComponent implements OnInit, OnDestroy {
+  loanSettlementForm:FormGroup;
+  private destroy$: Subject<void> = new Subject<void>();
+  public inputHelpData:LoanSettlementInputHelp=new LoanSettlementInputHelp();
+  public detailsData:LoanSettlementDataModel=new LoanSettlementDataModel(); 
+  public accountViewModel:LoanSettlementAccountViewModel; 
+  public accountDetailsData: ILoanSettlementAccountDetails;
+  public DepositedAccountList: FormArray;
+
+  constructor(private fb: FormBuilder,
+    private toaster: ToastrService,
+    private pService: LoanSettlementService,
+    private spinner: NgxSpinnerService) {
+      this.accountDetailsData={Success:true};
+  }
+
+  ngOnInit(): void {
+    this.initializeForm();
+    this.getInputHelp();
+  }
+
+  ngOnDestroy(): void {
+    this.destroy$.next();
+    this.destroy$.complete();
+  }
+
+  private initializeForm() {
+    this.loanSettlementForm = this.fb.group({
+      AccountTypeCode:new FormControl('', [Validators.required]),
+      AccountTypeId: new FormControl('0'),
+      AccountNo: new FormControl(''),
+      MemberNo: new FormControl('', [Validators.required]),
+      VoucherNo: new FormControl('', [Validators.required]),
+      BankChequeNo:new FormControl(),
+      BankCode:new FormControl(''),
+      BankId:new FormControl('0'),
+      TransactionTypeCode:new FormControl(''),
+      TransactionTypeId:new FormControl('0'),
+      TotalAmount:new FormControl(0),
+      MemType: new FormControl('0'),
+      AccTypeClass: new FormControl('0'),
+      AccProductGLCode: new FormControl('0'),
+      DepositedAccountList: this.fb.array([])
+    });
+  }
+
+  private getInputHelp():void{
+    this.spinner.show();
+    this.pService.GetInputHelp().pipe(takeUntil(this.destroy$)).subscribe(data => {
+      this.inputHelpData = data;
+      this.spinner.hide();
+    });
+  }
+
+  onMemberChange():void{
+    this.spinner.show();
+    var fValue=this.loanSettlementForm.value;
+    this.pService.GetDetailsByMember(fValue.MemberNo).pipe(takeUntil(this.destroy$)).subscribe(data => {
+      this.spinner.hide();
+      this.detailsData=data;
+      this.loanSettlementForm.controls['MemType'].setValue(data.MemType);
+      if(!data.Success){
+        this.toaster.warning(data.Message);
+      }
+    });
+  }
+
+  OnVoucherNoChange():void{
+    this.spinner.show();
+    var fValue=this.loanSettlementForm.value as LoanSettlementDataModel;
+    fValue.AccountDetails=this.accountDetailsData;
+    this.pService.OnVoucherNoChange(fValue).pipe(takeUntil(this.destroy$)).subscribe(data => {
+      this.spinner.hide();
+      if(!data.Success){
+        this.toaster.warning(data.Message);
+      }
+    });
+  }
+
+  onAccountTypeChange(value:number):void{
+    this.spinner.show();
+    var item= new SelectListFilter().getItem(this.inputHelpData.AccountTypeList,value);
+    this.loanSettlementForm.controls['AccountTypeId'].setValue(item!=null?item.Id:0);
+    this.loanSettlementForm.controls['AccountTypeCode'].setValue(item!=null?item.Id.toString():'');
+
+    var fValue=this.loanSettlementForm.value;
+    this.pService.OnAccountTypeChange(fValue).pipe(takeUntil(this.destroy$)).subscribe(data => {
+      this.spinner.hide();
+      this.accountViewModel=data;
+      this.accountDetailsData=data.AccountDetails;
+      this.loanSettlementForm.controls['AccountNo'].setValue(data.AccountDetails.AccountNo);
+      this.loanSettlementForm.controls['AccProductGLCode'].setValue(data.AccProductGLCode);
+      this.loanSettlementForm.controls['AccTypeClass'].setValue(data.AccTypeClass);
+      if(!data.Success){
+        this.toaster.warning(data.Message);
+        this.loanSettlementForm.controls['AccountTypeId'].setValue(0);
+        this.loanSettlementForm.controls['AccountTypeCode'].setValue('');
+      }
+      });
+  }
+
+  onTransTypeChange(value:number):void{
+
+    var item= new SelectListFilter().getItem(this.inputHelpData.TransactionTypeList,value);
+    this.loanSettlementForm.controls['TransactionTypeId'].setValue(item!=null?item.Id:0);
+    this.loanSettlementForm.controls['TransactionTypeCode'].setValue(item!=null?item.Id.toString():'');
+    var fValue=this.getFormValue();
+    if(fValue.TransactionTypeCode==48)
+      return;
+    this.spinner.show();
+    this.pService.OnTransTypeChange(fValue).pipe(takeUntil(this.destroy$)).subscribe(data => {
+      this.spinner.hide();
+      this.detailsData.DepositTransactions=data.DepositTransactions;
+      if(!data.Success){
+        this.toaster.warning(data.Message);
+        return;
+      }
+      this.ReloadRepositList(data.DepositTransactions);
+     
+      });
+  }
+
+  onAccountNoSelect(value:string):void{
+    this.spinner.show();
+    this.pService.GetAccountDetails(value).pipe(takeUntil(this.destroy$)).subscribe(data => {
+      this.spinner.hide();
+      this.accountDetailsData=data;
+      this.loanSettlementForm.controls['AccountNo'].setValue(data.AccountNo);
+      this.accountViewModel.HasMultipleAccount=false;
+    });
+  }
+
+  private getFormValue():LoanSettlementCreateModel{
+    var fValue=this.loanSettlementForm.value as LoanSettlementCreateModel;
+    fValue.DepositedAccountList=this.detailsData.DepositTransactions;
+    fValue.AccountDetails=this.accountDetailsData;
+    return fValue;
+  }
+
+
+  public addItem(x:ILoanSettlementTransactionModel): void {
+    this.DepositedAccountList = this.loanSettlementForm.get('DepositedAccountList') as FormArray;
+    this.DepositedAccountList.push(this.AddToDepositedAccount(x));
+  }
+
+  public ReloadRepositList(data:ILoanSettlementTransactionModel []):void{
+    this.DepositedAccountList = this.loanSettlementForm.get('DepositedAccountList') as FormArray;
+    while (this.DepositedAccountList.length !== 0) {
+      this.DepositedAccountList.removeAt(0)
+    }
+    data.forEach(x => {
+      this.addItem(x);
+    });
+    this.CalculateAmount();
+  }
+
+  private CalculateAmount():void{
+    let totalAmount=0;
+    this.detailsData.DepositTransactions.forEach(x => {
+      totalAmount+=x.TrnAmount;
+    });
+    this.detailsData.TotalAmount=totalAmount;
+    this.loanSettlementForm.controls['TotalAmount'].setValue(totalAmount);
+  }
+
+  private AddToDepositedAccount(x:ILoanSettlementTransactionModel): FormGroup {
+    return this.fb.group({
+      GLAccNo: [x.GLAccNo],
+      GLAccDesc: [x.GLAccDesc],
+      PayTypeDes: [x.PayTypeDes],
+      TrnAmount: [x.TrnAmount]
+    });
+  }
+
+  onCreate():void{
+    if (this.loanSettlementForm.invalid) {
+      this.toaster.warning('Please fill all the required field!');
+      return;
+    }
+    this.spinner.show();
+    var fValue=this.getFormValue() as LoanSettlementCreateModel;
+    fValue.AccountDetails=this.accountDetailsData;
+     this.pService.SubmitDeposit(fValue).pipe(takeUntil(this.destroy$)).subscribe(data => {
+       this.spinner.hide();
+       if(data.Success){
+        this.toaster.success("Transaction Successfully posted");
+        location.reload();
+       }
+       else{
+        this.toaster.warning(data.Message);
+       }
+       
+     });
+  }
+
+
+}

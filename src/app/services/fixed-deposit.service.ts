@@ -5,7 +5,7 @@ import { Observable, throwError } from 'rxjs';
 import { retry, catchError, tap, map } from 'rxjs/operators';
 import { environment } from 'src/environments/environment';
 import { ApiResponse } from '../interfaces/api-response';
-import { FixedDepositInputHelp, FixedDepositDataModel, FixedDepositAccountViewModel, FixedDepositCreateModel, FixedDepositTransTypeResponseModel } from '../modules/accounting/models/fixed-deposit.model';
+import { FixedDepositInputHelp, FixedDepositDataModel, FixedDepositAccountViewModel, FixedDepositCreateModel, FixedDepositTransTypeResponseModel, IFixedDepositAccountDetails } from '../modules/accounting/models/fixed-deposit.model';
 
 @Injectable({
     providedIn: 'root'
@@ -25,6 +25,10 @@ import { FixedDepositInputHelp, FixedDepositDataModel, FixedDepositAccountViewMo
 
     public OnAccountTypeChange(data:FixedDepositDataModel): Observable<FixedDepositAccountViewModel> {
       return this.httpClient.post<FixedDepositAccountViewModel>(this.apiAction+"OnAccountTypeChange",data).pipe(retry(1));
+    }
+
+    public GetAccountDetails(accNo:string): Observable<IFixedDepositAccountDetails> {
+      return this.httpClient.get<IFixedDepositAccountDetails>(this.apiAction+"GetAccountDetails?accNo="+accNo).pipe(retry(1));
     }
 
     public OnVoucherNoChange(data:FixedDepositDataModel): Observable<ApiResponse> {

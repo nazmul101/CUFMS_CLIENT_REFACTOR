@@ -1,0 +1,225 @@
+<app-accounting-wrapper>
+  <form
+    [formGroup]="ReceivedPaymentRegisterByUnitForm"
+    class="mx-auto mt-1 mt-5 border col-md-7 main-container"
+  >
+    <p class="mt-1 bg-dark title">Id Wise Received and Payment Register</p>
+
+    <div class="form-group row" *ngIf="ShowWhenUserlvl40">
+      <div class="col-md-1">
+        <input
+          [(ngModel)]="chbIsAllBranchStatus"
+          (ngModelChange)="checkIsAllBranchValue($event)"
+          class="form-check-input ml-1 checkbox"
+          style="margin: 0.8rem"
+          type="checkbox"
+          id="IsAllBranchCheckbox"
+          formControlName="IsAllBranch"
+        />
+      </div>
+      <!-- style="margin-left: 0.6rem" -->
+      <label class="col-md-3 col-form-label">All - Unit Code</label>
+      <div class="col-md-3">
+        <input
+          (focusout)="onChangeBranchCode($event)"
+          type="text"
+          class="form-control"
+          id="BranchCodeNumber"
+          formControlName="BranchCode"
+          name="BranchCodeNumber"
+        />
+      </div>
+
+      <div class="col-md-5">
+        <select
+          disabled="IsBranchDisabled"
+          class="form-control"
+          formControlName="Branch"
+          (change)="onChangeBranch($event)"
+        >
+          <option value="0">-Select-</option>
+          <option
+            *ngFor="let item of inputHelpData.branchList"
+            [value]="item.Id"
+          >
+            {{ item.Description }}
+          </option>
+        </select>
+      </div>
+    </div>
+
+    <div class="form-group row">
+      <div class="col-md-1">
+        <input
+          [(ngModel)]="chbIsAllTellerStatus"
+          (ngModelChange)="checkIsAllTellerValue($event)"
+          class="form-check-input ml-1 checkbox"
+          style="margin: 0.8rem"
+          type="checkbox"
+          id="IsAllTellerCheckbox"
+          formControlName="IsAllTeller"
+        />
+      </div>
+      <!-- style="margin-left: 0.6rem" -->
+      <label class="col-md-3 col-form-label">All - User Id.</label>
+      <div class="col-md-3">
+        <input
+          (focusout)="onChangeTellerCode($event)"
+          type="text"
+          class="form-control"
+          id="CodeNumber"
+          formControlName="TellerCode"
+          name="CodeNumber"
+        />
+      </div>
+
+      <div class="col-md-5">
+        <select
+          disabled="IsTellerDisabled"
+          class="form-control"
+          formControlName="Teller"
+          (change)="onChangeTeller($event)"
+        >
+          <option value="0">-Select-</option>
+          <option
+            *ngFor="let item of inputHelpData.cashDisbTellerList"
+            [value]="item.Id"
+          >
+            {{ item.Description }}
+          </option>
+        </select>
+      </div>
+    </div>
+
+    <div class="form-group row">
+      <div class="col-md-1">
+        <input
+          [(ngModel)]="chbIsAllTrnStatus"
+          (ngModelChange)="checkIsAllTrnValue($event)"
+          class="form-check-input ml-1 checkbox"
+          style="margin: 0.8rem"
+          type="checkbox"
+          id="IsAllTrnCheckbox"
+          formControlName="IsAllTrn"
+        />
+      </div>
+      <!-- style="margin-left: 0.6rem" -->
+      <label class="col-md-3 col-form-label">All - Trn.Type</label>
+      <div class="col-md-3">
+        <input
+          (focusout)="onChangeTrnCode($event)"
+          type="text"
+          class="form-control"
+          id="TrnCodeNumber"
+          formControlName="TrnCode"
+          name="TrnCodeNumber"
+        />
+      </div>
+
+      <div class="col-md-5">
+        <select
+          disabled="IsTrnDisabled"
+          class="form-control"
+          formControlName="Trn"
+          (change)="onChangeTrn($event)"
+        >
+          <option value="0">-Select-</option>
+          <option
+            *ngFor="let item of inputHelpData.recAndPayRegTrnTypeList"
+            [value]="item.Id"
+          >
+            {{ item.Description }}
+          </option>
+        </select>
+      </div>
+    </div>
+
+    <div class="form-group row">
+      <label class="col-md-4 col-form-label">From date:</label>
+      <div class="col-md-3">
+        <input
+          id="dateFormat"
+          type="text"
+          class="form-control"
+          bsDatepicker
+          formControlName="IssueFromDate"
+          [bsConfig]="{ dateInputFormat: 'DD/MM/YYYY' }"
+          autocomplete="off"
+        />
+      </div>
+      <label class="col-md-2 col-form-label">To date:</label>
+      <div class="col-md-3">
+        <input
+          id="dateFormat"
+          type="text"
+          class="form-control"
+          bsDatepicker
+          formControlName="IssueToDate"
+          [bsConfig]="{ dateInputFormat: 'DD/MM/YYYY' }"
+          autocomplete="off"
+        />
+      </div>
+    </div>
+
+    <div class="form-group row" *ngIf="ShowWhenUserlvlNot40">
+      <div class="col-md-3">
+        <input
+          type="radio"
+          class="form-check-input position-static ml-1 checkbox"
+          value="1"
+          name="rbConsolidated"
+          formControlName="rbConsolidated"
+        />
+        <label class="col-md-2 col-form-label">Consolidated</label>
+      </div>
+
+      <div class="col-md-3">
+        <input
+          type="radio"
+          value="0"
+          name="rbConsolidated"
+          formControlName="rbConsolidated"
+        />
+        <label class="col-md-2 col-form-label">DateWise</label>
+      </div>
+    </div>
+
+    <div class="form-group row" *ngIf="ShowWhenUserlvl40">
+      <div class="col-md-3">
+        <input
+          type="radio"
+          class="form-check-input position-static ml-1 checkbox"
+          value="1"
+          name="rbOptConsolidated"
+          formControlName="rbOptConsolidated"
+        />
+        <label class="col-md-2 col-form-label">Consolidated</label>
+      </div>
+
+      <div class="col-md-3">
+        <input
+          type="radio"
+          value="0"
+          name="rbOptConsolidated"
+          formControlName="rbOptConsolidated"
+        />
+        <label class="col-md-2 col-form-label">Details</label>
+      </div>
+    </div>
+
+    <div class="buttons">
+      <button class="btn btn-success" (click)="getReportToken()">
+        Preview/Print
+      </button>
+    </div>
+  </form>
+  <iframe
+    [src]="iFrameUrl"
+    *ngIf="displayIFrame"
+    class="iframeStyle"
+    id="reportIFrame"
+    scrolling="no"
+  >
+    >
+  </iframe>
+</app-accounting-wrapper>
