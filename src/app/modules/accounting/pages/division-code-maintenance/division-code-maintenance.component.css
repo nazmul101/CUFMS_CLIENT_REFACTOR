@@ -1,3 +1,6 @@
+.ng-invalid.ng-dirty:not(form), .ng-invalid:not(form).form-submitted {
+  border: solid 2px red;
+}
 .main-container {
     padding: 25px;
   }
@@ -12,14 +15,8 @@
     box-shadow: none !important;
   }
   
-  
-  .desc-input {
-    margin-left: 15px !important;
-  }
-  
-  .buttons {
-    margin-left: 118px;
-  }
+
+
   
   .btn {
     padding: 8px 35px !important;
@@ -66,11 +63,3 @@
     text-align: center;
   }
   
-  @media screen and (max-width: 762px) {
-    .desc-input {
-      margin-left: 0px !important;
-    }
-    .buttons {
-      margin-left: 0px;
-    }
-  }  

@@ -13,7 +13,7 @@
         <div class="form-group row">
             <label for="idno" class="col-sm-5 col-form-label" >ID No. : <span class="text-danger">*</span></label>
             <div class="col-sm-7">
-                <input type="text" class="form-control" (keypress)="keyPress($event)" id="idno" formControlName="IdsNo">
+                <input type="text" class="form-control" (keypress)="keyPress($event)" id="idno" formControlName="IdsNo" maxlength="4">
                 <div *ngIf="AddNewUserForm.controls['IdsNo'].invalid && AddNewUserForm.controls['IdsNo'].touched" class="text-danger">Required*</div>
             </div>
         </div>
