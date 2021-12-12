@@ -184,33 +184,33 @@ export class ReverseChequeBookComponent implements OnInit {
       );
   };
 
-  selectedItemList(data: any){
-    let check = this.selectedItem.find(x => x==data);
-    if(!check){
-      this.selectedItem.push(data);
-      console.log("This is selected data", this.selectedItem)
-    }
-    else{
-      let index = this.selectedItem.indexOf(data);
-      let temp = [];
-      var i=0;
-      while(i<this.selectedItem.length){
-        if(i!=index){
-          temp.push(this.selectedItem[i]);
-        }
-        i++;
-      }
-      this.selectedItem = temp;
-      console.log(this.selectedItem);
-      console.log("this is scc",this.AccNo[0].AccNo);
-    }
-  }
-  updateSelect(){
-    console.log(this.AccNo);
-    // var data:any = {
-    //   AccNo: this.AccNo[0].AccNo,
-    //   SelectedValueList: this.selectedItem,
-    // }
-    // console.log(data);
-  }
+  // selectedItemList(data: any){
+  //   let check = this.selectedItem.find(x => x==data);
+  //   if(!check){
+  //     this.selectedItem.push(data);
+  //     console.log("This is selected data", this.selectedItem)
+  //   }
+  //   else{
+  //     let index = this.selectedItem.indexOf(data);
+  //     let temp = [];
+  //     var i=0;
+  //     while(i<this.selectedItem.length){
+  //       if(i!=index){
+  //         temp.push(this.selectedItem[i]);
+  //       }
+  //       i++;
+  //     }
+  //     this.selectedItem = temp;
+  //     console.log(this.selectedItem);
+  //     console.log("this is scc",this.AccNo[0].AccNo);
+  //   }
+  // }
+  // updateSelect(){
+  //   console.log(this.AccNo);
+  //   // var data:any = {
+  //   //   AccNo: this.AccNo[0].AccNo,
+  //   //   SelectedValueList: this.selectedItem,
+  //   // }
+  //   // console.log(data);
+  // }
 }

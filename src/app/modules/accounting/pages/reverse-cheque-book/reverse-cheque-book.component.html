@@ -69,20 +69,22 @@
   >
     <table id="Data">
       <tr>
+        <th>Action</th>
         <th>Chq. Prefix</th>
         <th>Beg.SL. No.</th>
         <th>End SL. No.</th>
         <th>Issue Date</th>
         <th>Chq.Book Status</th>
-        <th>Action</th>
+   
       </tr>
       <tr *ngFor="let item of ChequeGridInfo">
+        <td><input type="checkbox"></td>
         <td>{{ item.ChqeFx }}</td>
         <td>{{ item.ChqSlNo }}</td>
         <td>{{ item.EndSlNo }}</td>
         <td>{{ item.ChqBIssDt }}</td>
         <td>{{item.ChqBStatDesc}}</td>
-        <td><button (click)="selectedItemList(item.BookCount)">Select</button></td>
+     
       </tr>
     </table>
   </div>
