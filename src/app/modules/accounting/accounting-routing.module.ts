@@ -57,6 +57,8 @@ import { ProfitLossAppropriationComponent } from './pages/profit-loss-appropriat
 import { MemberNomineeStatementReportComponent } from './pages/reports/member-nominee-statement-report/member-nominee-statement-report.component';
 import { PreviousTransactionTransferReportComponent } from './pages/reports/previous-transaction-transfer-report/previous-transaction-transfer-report.component';
 import { DailyReverseGlTransactionComponent } from './pages/daily-reverse-gl-transaction/daily-reverse-gl-transaction.component';
+import { GlVerifyDailyTransactionComponent } from './pages/gl-verify-daily-transaction/gl-verify-daily-transaction.component';
+import { GeneralJournalTransactionComponent } from './pages/general-journal-transaction/general-journal-transaction.component';
 
 const routes: Routes = [
   { path: '', component: AccountingComponent },
@@ -233,6 +235,14 @@ const routes: Routes = [
   {
     path:'daily-reverse-gl-transactions',
     component:DailyReverseGlTransactionComponent,
+  },
+  {
+    path:"verify-daily-gl-transaction",
+    component:GlVerifyDailyTransactionComponent,
+  },
+  {
+    path:"general-journal-transactions",
+    component:GeneralJournalTransactionComponent,
   },
 ];
 
