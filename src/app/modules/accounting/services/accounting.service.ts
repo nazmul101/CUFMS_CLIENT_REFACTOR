@@ -349,4 +349,9 @@ export class AccountingService {
     return this.httpClient.post(createUrl(`Accounting/ChequeBookStatusChange/AccTypeChanged`), body);
   }
 
+  // Cheque Book Reverse 
+  public GetChequeInfoGrid(body) {
+    return this.httpClient.post(createUrl(`Accounting/ChequeBookReverse/GetChequeGridInfo`), body);
+  }
+
 }

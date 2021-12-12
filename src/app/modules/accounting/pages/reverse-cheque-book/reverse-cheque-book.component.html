@@ -1,0 +1,89 @@
+<app-accounting-wrapper>
+  <form
+    [formGroup]="ChequeBookReverseForm"
+    class="mx-auto mt-3 border col-md-7 main-container"
+  >
+    <p class="mt-1 bg-dark title">Reverse Cheque Book</p>
+    <div class="form-row">
+      <label for="MemNo" class="col-md-3">Member No:</label>
+      <div class="pl-2 form-group col-md-4">
+        <input
+          type="text"
+          formControlName="MemNo"
+          class="form-control"
+          id="MemNo"
+          (focusout)="GetMemInformation()"
+        />
+      </div>
+      <label *ngFor="let item of memInfo">{{ item.MemName }}</label>
+    </div>
+    <div class="form-row mx-auto">
+      <label for="AccType" class="col-md-3">Account Type:</label>
+      <div class="form-group col-md-3">
+        <input
+          type="text"
+          class="form-control"
+          id="AccType"
+          formControlName="AccType"
+          name="AccType"
+          (focusout)="changeSelectValue($event)"
+        />
+      </div>
+      <div class="form-group col-md-4">
+        <select
+          formControlName="selectedOptionCode"
+          (change)="selectChangeHandler($event)"
+          class="form-control pt-1"
+        >
+          <option value="0">-Select-</option>
+          <option *ngFor="let item of dataList" [value]="item.AccTypeCode">
+            {{ item.AccTypeDescription }}
+          </option>
+        </select>
+      </div>
+    </div>
+    <div class="form-row">
+      <label for="AccNo" class="col-md-3">Account No:</label>
+      <div class="pl-2 form-group col-md-4">
+        <input
+          type="text"
+          formControlName="AccNo"
+          class="form-control"
+          id="AccNo"
+        />
+      </div>
+      <div class="col-md-6 mx-auto mt-2">
+        <button
+          type="button"
+          class="btn mt-3"
+          
+        >
+          Reverse
+        </button>
+      </div>
+    </div>
+  </form>
+  <div
+    *ngIf="ChequeGridInfo.length != 0"
+    class="mx-auto mt-1 mt-5 col-md-8 set-height"
+  >
+    <table id="Data">
+      <tr>
+        <th>Chq. Prefix</th>
+        <th>Beg.SL. No.</th>
+        <th>End SL. No.</th>
+        <th>Issue Date</th>
+        <th>Chq.Book Status</th>
+        <th>Action</th>
+      </tr>
+      <tr *ngFor="let item of ChequeGridInfo">
+        <td>{{ item.ChqeFx }}</td>
+        <td>{{ item.ChqSlNo }}</td>
+        <td>{{ item.EndSlNo }}</td>
+        <td>{{ item.ChqBIssDt }}</td>
+        <td>{{item.ChqBStatDesc}}</td>
+        <td><button (click)="selectedItemList(item.BookCount)">Select</button></td>
+      </tr>
+    </table>
+  </div>
+</app-accounting-wrapper>

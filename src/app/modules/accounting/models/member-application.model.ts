@@ -235,3 +235,12 @@ export class CheckBookIssueModel {
   MemType: number;
   ChkButtonState: number;
 }
+
+export class CheckBookModel {
+  AccNo: number;
+  AccTypeCode: number;
+  MemNo: number;
+  MemNum: number;
+  MemType: number;
+  Message: string;
+}

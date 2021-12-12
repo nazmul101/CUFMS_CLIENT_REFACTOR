@@ -63,6 +63,7 @@ import { ReceivedPaymentRegisterByidReportComponent } from './pages/reports/rece
 import { DailyReverseGlTransactionComponent } from './pages/daily-reverse-gl-transaction/daily-reverse-gl-transaction.component';
 import { LoanSettlementComponent } from './pages/loan-settlement/loan-settlement.component';
 import { ChequeStatusChangeComponent } from './pages/cheque-status-change/cheque-status-change.component';
+import { ReverseChequeBookComponent } from './pages/reverse-cheque-book/reverse-cheque-book.component';
 
 const routes: Routes = [
   { path: '', component: AccountingComponent },
@@ -259,6 +260,10 @@ const routes: Routes = [
   {
     path: 'loan-settlement',
     component: LoanSettlementComponent,
+  },
+  {
+    path: 'reverse-cheque-book',
+    component: ReverseChequeBookComponent,
   }
 ];
 
