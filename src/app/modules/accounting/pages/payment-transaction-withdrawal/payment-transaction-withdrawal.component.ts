@@ -4,6 +4,7 @@ import { NgxSpinnerService } from 'ngx-spinner';
 import { ToastrService } from 'ngx-toastr';
 import { Subject } from 'rxjs';
 import { takeUntil } from 'rxjs/operators';
+import { SelectListFilter } from 'src/app/filters/select-list-filter';
 import { PaymentWithdrawalService } from 'src/app/services/payment-withdrawal.service';
 import { IAccountDetails, WithdrawalInputHelpViewModel } from '../../models/payment-withdrawal.model';
 import { PaymentWithdrawalEventService } from '../../services/payment-withdrawal-event-service';
@@ -14,7 +15,7 @@ import { PaymentWithdrawalEventService } from '../../services/payment-withdrawal
   styleUrls: ['./payment-transaction-withdrawal.component.css']
 })
 export class PaymentTransactionWithdrawalComponent implements OnInit , OnDestroy  {
-  module:string = "1";
+
   paymentWithdrawalForm:FormGroup;
   private destroy$: Subject<void> = new Subject<void>();
   public viewData:WithdrawalInputHelpViewModel=new WithdrawalInputHelpViewModel();
@@ -49,6 +50,9 @@ export class PaymentTransactionWithdrawalComponent implements OnInit , OnDestroy
       TransactionTypeCode: new FormControl(''),
       TransactionType: new FormControl('0'),
       VoucherOrChqNo: new FormControl(''),
+      BankChequeNo:new FormControl(''),
+      BankCode:new FormControl(''),
+      BankId:new FormControl('0')
     });
   }
 
@@ -81,6 +85,12 @@ export class PaymentTransactionWithdrawalComponent implements OnInit , OnDestroy
         this.toaster.warning(data.Message);
       }
     });
+  }
+
+  onBankChange(value:number):void{
+    var item= new SelectListFilter().getItem(this.viewData.BankList,value);
+    this.paymentWithdrawalForm.controls['BankId'].setValue(item!=null?item.Id:0);
+    this.paymentWithdrawalForm.controls['BankCode'].setValue(item!=null?item.Id.toString():'');
   }
 
   onCreate():void{

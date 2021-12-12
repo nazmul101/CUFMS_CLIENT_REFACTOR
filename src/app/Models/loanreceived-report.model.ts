@@ -22,6 +22,10 @@ export class LoanReceivedReportInputHelp {
   accTransferAccountTypeList: IdDescription[];
 
   loanExpAccountTypeList: IdDescription[];
+
+  recAndPayRegTrnTypeList: IdDescription[];
+
+  branchList: IdDescription[];
 }
 
 export class EstIntDetailsReportAccNoDetails {

@@ -1,4 +1,4 @@
-<app-main-wrapper [module]="module">
+<app-accounting-wrapper>
 
 <form  [formGroup]="paymentWithdrawalForm" class="form-horizontal">
     <div class="row">
@@ -64,6 +64,29 @@
              
             </div>
           </div>
+
+          <div class="form-group row" *ngIf="paymentWithdrawalForm.value.TransactionType==48">
+            <label class="col-md-3 col-form-label">Bank Chq. No. :</label>
+            <div class="col-md-2">
+              <input type="text" class="form-control" formControlName="BankChequeNo">
+            </div>
+          </div>
+
+          <div class="form-group row" *ngIf="paymentWithdrawalForm.value.TransactionType==48">
+            <label class="col-md-3 col-form-label">GL Bank Code:</label>
+            <div class="col-md-2">
+              <input type="text" class="form-control" formControlName="BankCode"  (change)="onBankChange(paymentWithdrawalForm.value.BankCode)">
+            </div>
+            <div class="col-md-6">
+              <select class="form-control" formControlName="BankId"  (change)="onBankChange(paymentWithdrawalForm.value.BankId)">
+                <option value="0">-Select-</option>
+                <option *ngFor="let item of viewData.BankList" [value]="item.Id">{{item.Description}}
+                </option>
+              </select>
+
+            </div>
+          </div>
+
 
           <div class="form-group row">
             <label class="col-md-3 col-form-label">Vch./Chq. Number :</label>
@@ -162,4 +185,4 @@
     </div>
 
 </form>
-</app-main-wrapper>
+</app-accounting-wrapper>
