@@ -46,13 +46,15 @@ export class PaymentTransactionWithdrawalComponent implements OnInit , OnDestroy
       AccountType: new FormControl('0'),
       OldAccountNo: new FormControl(''),
       ManualAccountNo: new FormControl(''),
+      AccountNo: new FormControl(''),
       MemberNo: new FormControl(''),
       TransactionTypeCode: new FormControl(''),
       TransactionType: new FormControl('0'),
       VoucherOrChqNo: new FormControl(''),
       BankChequeNo:new FormControl(''),
       BankCode:new FormControl(''),
-      BankId:new FormControl('0')
+      BankId:new FormControl('0'),
+      SpInstruction: new FormControl('')
     });
   }
 
@@ -81,6 +83,7 @@ export class PaymentTransactionWithdrawalComponent implements OnInit , OnDestroy
       this.spinner.hide();
       this.detailsData=data;
       this.paymentWithdrawalForm.controls['OldAccountNo'].setValue(data.OldAccountNo);
+      this.paymentWithdrawalForm.controls['AccountNo'].setValue(data.AccountNo);
       if(!data.Success){
         this.toaster.warning(data.Message);
       }
