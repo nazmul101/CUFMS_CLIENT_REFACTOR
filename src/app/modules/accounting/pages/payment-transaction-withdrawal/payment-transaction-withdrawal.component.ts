@@ -54,7 +54,8 @@ export class PaymentTransactionWithdrawalComponent implements OnInit , OnDestroy
       BankChequeNo:new FormControl(''),
       BankCode:new FormControl(''),
       BankId:new FormControl('0'),
-      SpInstruction: new FormControl('')
+      SpInstruction: new FormControl(''),
+      TotalAmount:new FormControl(0)
     });
   }
 
