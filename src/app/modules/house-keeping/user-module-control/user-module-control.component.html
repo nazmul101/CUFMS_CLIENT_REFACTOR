@@ -8,7 +8,7 @@
                     formControlName="IDNumber" name="IDNumber">
             </div>
             <div class="form-group col-md-6">
-                <select formControlName="selectedOptionCode"  class="form-control" [(ngModel)]="selectedUser"
+                <select formControlName="selectedOptionCode"  class="form-control pt-1" [(ngModel)]="selectedUser"
                 (change)='onOptionsSelected($event)'>
                     <option value="0">-Select-</option>
                     <option *ngFor="let item of userlist" [value]="item.IdsNo">{{item.IdsName}}

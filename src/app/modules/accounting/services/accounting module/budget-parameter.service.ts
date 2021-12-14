@@ -52,4 +52,10 @@ export class BudgetParameterService {
   public DeleteDailyReverseGlTrnData(data:any){
     return this.httpClient.get(createUrl(`Accounting/DailyReverseGLTransactions/DeleteData?vchNo=`+data));
   }
+  public GetVerifyGLDailyTrnVchData(){
+    return this.httpClient.get(createUrl(`Accounting/GLVerifyDailyTransaction/LoadData`));
+  }
+  public GetVerifyGLDailySelectVchData(data:any){
+    return this.httpClient.post(createUrl(`Accounting/DailyReverseGLTransactions/SelectVch`),data);
+  }
 }

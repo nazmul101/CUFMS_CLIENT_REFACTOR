@@ -1,6 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { FormControl, FormGroup, Validators } from '@angular/forms';
 import { NgxSpinnerService } from 'ngx-spinner';
+import { ToastrService } from 'ngx-toastr';
 import { first } from 'rxjs/operators';
 import { AccountingService } from '../../services/accounting.service';
 
@@ -20,7 +21,8 @@ export class DivisionCodeMaintenanceComponent implements OnInit {
 
   constructor(
     private accountingService: AccountingService,
-    private spinner: NgxSpinnerService
+    private spinner: NgxSpinnerService,
+    private toastr: ToastrService
   ) {}
 
   ngOnInit(): void {
@@ -32,9 +34,10 @@ export class DivisionCodeMaintenanceComponent implements OnInit {
   private initializeForm() {
     this.submitButtonText = 'Submit';
     this.DivisionCodeForm = new FormGroup({
-      DivisionCode: new FormControl('', [Validators.required]),
+      DivisionCode: new FormControl(''),
       selectedOptionCode: new FormControl('0'),
-      DivisionDescription: new FormControl(''),
+      DivisionDescription: new FormControl('' , [Validators.required]),
+      PostOfficeNameBang: new FormControl('')
     });
   }
 
@@ -65,6 +68,7 @@ export class DivisionCodeMaintenanceComponent implements OnInit {
             x.DivisionCode ==
             this.DivisionCodeForm.get('DivisionCode').value
         );
+        console.log("This is if")
         if (selectedCode) {
           this.DivisionCodeForm.patchValue({
             selectedOptionCode: selectedCode.DivisionCode,
@@ -73,6 +77,8 @@ export class DivisionCodeMaintenanceComponent implements OnInit {
           this.selectedCode = selectedCode.DivisionCode;
           this.submitButtonText = 'Update';
         } else {
+          console.log("Invalid")
+          this.toastr.error('Invalid District Code !', 'Warning');
           this.DivisionCodeForm.patchValue({
             selectedOptionCode: 0,
             DivisionCode: '',
@@ -109,6 +115,9 @@ export class DivisionCodeMaintenanceComponent implements OnInit {
     //Insert and Update Division code data
   
     saveOrUpdate = () => {
+      if (this.DivisionCodeForm.value.DivisionDescription == '') {
+        this.toastr.warning('You Must Fillup Description Field !', 'Warning');
+      }else{
       console.log("clicked");
       this.spinner.show();
       var formValue = this.DivisionCodeForm.value;
@@ -127,5 +136,6 @@ export class DivisionCodeMaintenanceComponent implements OnInit {
             this.spinner.hide();
           }
         );
+      }
     };
 }

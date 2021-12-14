@@ -8,6 +8,7 @@ import { MemberAutoAccountOpeningModel } from '../models/member-application.mode
 })
 export class ApproveMemberApplicationService {
   memberInformation = [];
+  nomineeAccNo:string;
 
   constructor(private httpClient: HttpClient) { }
 

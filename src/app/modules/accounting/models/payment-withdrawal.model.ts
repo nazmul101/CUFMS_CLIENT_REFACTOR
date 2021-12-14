@@ -32,8 +32,9 @@ export class WithdrawalViewModel{
 }
 
 export class WithdrawalInputHelpViewModel extends WithdrawalViewModel{
-    AccountTypeList: IdDescription[];
-    TransactionTypeList:IdDescription[];
+    AccountTypeList: IdDescription[]
+    TransactionTypeList:IdDescription[]
+    BankList:IdDescription[]
 }
 
 

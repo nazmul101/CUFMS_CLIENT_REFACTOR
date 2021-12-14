@@ -1,6 +1,7 @@
 import { Component, OnInit } from '@angular/core';
-import { FormControl, FormGroup } from '@angular/forms';
+import { FormControl, FormGroup, Validators } from '@angular/forms';
 import { NgxSpinnerService } from 'ngx-spinner';
+import { ToastrService } from 'ngx-toastr';
 import { first } from 'rxjs/operators';
 import {
   GroupModel,
@@ -26,7 +27,8 @@ export class NewGroupMaintenaceComponent implements OnInit {
   submitButtonText: string = 'Submit';
   constructor(
     private accountingService: AccountingService,
-    private spinner: NgxSpinnerService
+    private spinner: NgxSpinnerService,
+    private toastr: ToastrService
   ) {}
 
   ngOnInit(): void {
@@ -44,7 +46,7 @@ export class NewGroupMaintenaceComponent implements OnInit {
       AddressL1: new FormControl(''),
       AddressL2: new FormControl(''),
       AddressL3: new FormControl(''),
-      RegNo: new FormControl(''),
+      RegNo: new FormControl('', [Validators.required]),
       Regdesc: new FormControl('0'),
       RegName: new FormControl(''),
     });
@@ -193,6 +195,8 @@ export class NewGroupMaintenaceComponent implements OnInit {
 
   // Get District List
   sentDiviCode = () => {
+    this.getUpizila();
+    this.getThana();
     console.log('This is form data', this.GroupCodeForm.value.Division);
     this.spinner.show();
     this.accountingService
@@ -212,6 +216,7 @@ export class NewGroupMaintenaceComponent implements OnInit {
 
   // Get Upazila List
   getUpizila() {
+    this.getThana();
     var n = new UpizilaDataRecModel();
     n.Divicode = this.GroupCodeForm.value.Division;
     n.Distcode = this.GroupCodeForm.value.District;
@@ -254,6 +259,9 @@ export class NewGroupMaintenaceComponent implements OnInit {
   //Insert and Update  data
   
   saveOrUpdate = () => {
+    if (this.GroupCodeForm.value.RegNo == '') {
+      this.toastr.warning('You Must Fillup Group Code Field !', 'Warning');
+    }else{
     console.log("clicked");
     this.spinner.show();
     var formValue = this.GroupCodeForm.value;
@@ -274,5 +282,6 @@ export class NewGroupMaintenaceComponent implements OnInit {
           this.spinner.hide();
         }
       );
+    }
   };
 }

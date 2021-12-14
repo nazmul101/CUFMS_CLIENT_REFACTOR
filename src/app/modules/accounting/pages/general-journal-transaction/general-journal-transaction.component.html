@@ -1,0 +1,156 @@
+<app-accounting-wrapper>  
+    <form [formGroup]='grneralJournalTransactionForm'>
+        <div class="mx-auto mt-1 mt-5 border col-md-10 main-container">
+            <div class="mt-1 bg-dark title row-md-12 d-flex">
+                <div class="col-md-9 ml-0 pl-0">General Journal Transaction</div>
+            </div>
+
+            <div class="form-row ml-2 mt-2">
+                <label>Transaction Type:</label>
+                <div class="form-group col-md-2 ml-2 mt-0 pt-0">
+                    <input type="text" formControlName="TransactionType" (focusout)="changeTrnType($event)" class="form-control mt-0 pt-0" required>
+                </div>
+                <div class="form-group col-md-3">
+                    <select formControlName="TransactionType" (change)="changeTrnType($event)" class="form-control  mt-0 pt-0">
+                        <option value="0" class="mt-0 pt-0">-Select-</option>
+                        <option  *ngFor="let item of TransactionTypeEnum" [value]="item.Id" class="mt-0 pt-0">{{item.Description}}
+                        </option>
+                    </select>
+                </div>
+                <div *ngIf="showCash" class="form-group col-md-3 ml-2 mt-0 pt-0">
+                    <input type="text" formControlName="GLCashCode"  class="form-control mt-0 pt-0" readonly>
+                </div>
+            </div>
+
+            <div *ngIf="showBank" class="form-row ml-2 mt-2">
+                <label>Bank Type:</label>
+                <div class="form-group col-md-1 ml-2 mt-0 pt-0">
+                    <input (focusout)="changeBankCode($event)" type="text" formControlName="BankType" class="form-control mt-0 pt-0">
+                </div>
+                <div class="form-group col-md-4">
+                    
+                    <select (change)="changeBankCode($event)" formControlName="BankType"  class="form-control  mt-0 pt-0">
+                        <option value="0" class="mt-0 pt-0">-Select-</option>
+                        <option  *ngFor="let item of GLBankCodeDropDown" [value]="item.GLAccNo" class="mt-0 pt-0">{{item.GLAccDesc}}
+                        </option>
+                    </select>
+                </div>
+                <label>Cheque No:</label>
+                <div class="form-group col-md-2 ml-2 mt-0 pt-0">
+                    <input type="text" formControlName="ChequeNo" class="form-control mt-0 pt-0">
+                </div>
+                <label>Description:</label>
+                <div class="form-group col-md-2 ml-2 mt-0 pt-0">
+                    <input type="text" formControlName="ChequeDescription" class="form-control mt-0 pt-0">
+                </div>
+            </div>
+
+            <div class="form-row ml-2 mt-2">
+                <label>Voucher No:</label>
+                <div class="form-group col-md-2 ml-2 mt-0 pt-0">
+                    <input type="text" formControlName="VoucherNo" (focusout)="checkVoucher($event)" class="form-control mt-0 pt-0" required>
+                </div>
+                <div class="form-group col-md-6">
+                    <select  formControlName="GLCodeDropDown" class="form-control  mt-0 pt-0" (change)="selectChangeHandler($event)">
+                        <option value="0" class="mt-0 pt-0">-Select-</option>
+                        <option  *ngFor="let item of GLCodeDropDown" [value]="item.GLAccNo" class="mt-0 pt-0">{{item.GLAccDescAll}}
+                        </option>
+                    </select>
+                </div>
+                <input type="checkbox" (change)="duplicateChange()" class="ml-3 mt-2 pt-3">
+                <label class="pt-1 ml-2">Duplicate GL Code</label>
+            </div>
+
+            <div class="d-flex deposit-account-list-header">
+              <div class="col-md-2">GL Code</div>
+              <div class="col-md-4 ml-0 pl-1">Name Of Account Head</div>
+              <div class="col-md-2">Description</div>
+              <div class="col-md-2">Debit</div>
+              <div class="col-md-2">Credit</div>
+            </div>
+
+              <div
+                style="margin-bottom: 10px"
+                formArrayName="VoucherList"
+                *ngFor="
+                  let item of grneralJournalTransactionForm.get('VoucherList')[
+                    'controls'
+                  ];
+                  let i = index
+                "
+              >
+                <div class="row" [formGroupName]="i">
+                  <div class="col-md-2">
+                    <input
+                      class="form-control"
+                      formControlName="GLAccNo"
+                    />
+                  </div>
+                  <div class="col-md-4">
+                    <input
+                      class="form-control"
+                      readonly
+                      formControlName="GLAccDesc"
+                    />
+                  </div>
+                  <div class="col-md-2">
+                    <input
+                      class="form-control"
+                      type="text"
+                      formControlName="TrnDesc"
+                      (change)="onChangeDesc(i, item)"
+                    />
+                  </div>
+                  <div class="col-md-2">
+                    <input
+                      class="form-control"
+                      type="text"
+                      formControlName="GLDebitAmt"
+                      (change)="onChangeDebit(i, item)"
+                    />
+                  </div>
+                  <div class="col-md-2">
+                    <input
+                      class="form-control"
+                      type="text"
+                      formControlName="GLCreditAmt"
+                      (change)="onChangeCredit(i, item)"
+                    />
+                  </div>
+                  
+                </div>
+              </div>
+        </div>
+        <div class="mx-auto mt-1 mt-5  col-md-10">
+          <div class="d-flex ">
+            <div class="col-md-2">
+              <button type="button" (click)="allUpdate()"  class="btn ml-5">Update</button>
+            </div>
+            <div class="col-md-2 ml-0 pl-1">
+              <button type="button" class="btn ml-5">Cancel</button>
+            </div>
+            <div class="col-md-2 ml-0 pl-1">
+              <button type="button" (click)="exitPage()" class="btn ml-5">Exit</button>
+            </div>
+            <div class="col-md-2 mt-2">Total Amount: </div>
+            <div class="col-md-2">
+              <input type="text" formControlName="TotalDebitAmount" class="form-control mt-1 pt-0" required>
+            </div>
+            <div class="col-md-2">
+              <input type="text" formControlName="TotalCreditAmount" class="form-control mt-1 pt-0" required>
+            </div>
+          </div>
+        </div>
+
+        <div *ngIf= "showEdit" class="modal_alert py-5">
+          <p class="text-center">Voucher Already Exist</p>
+          <p class="text-center">Wish to Edit Voucher Information ?</p>
+          <div class="col-md-6 mx-auto d-flex justify-content-between buttons">
+            <button class="btn btn-primary" (click)="modalYes()">Yes</button>
+            <button class="btn btn-danger" (click)="modalNo()">No</button>
+          </div>
+        </div>
+    </form>
+    
+    
+</app-accounting-wrapper>

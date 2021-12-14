@@ -58,8 +58,14 @@ import { MemberNomineeStatementReportComponent } from './pages/reports/member-no
 import { AccountTransferComponent } from './pages/account-transfer/account-transfer.component';
 import { AccountBalanceTransferComponent } from './pages/account-balance-transfer/account-balance-transfer.component';
 import { PreviousTransactionTransferReportComponent } from './pages/reports/previous-transaction-transfer-report/previous-transaction-transfer-report.component';
+//import { ChequeStatusChangeComponent } from './pages/cheque-status-change/cheque-status-change.component';
 import { ReceivedPaymentRegisterByidReportComponent } from './pages/reports/received-payment-register-byid-report/received-payment-register-byid-report.component';
 import { DailyReverseGlTransactionComponent } from './pages/daily-reverse-gl-transaction/daily-reverse-gl-transaction.component';
+import { GlVerifyDailyTransactionComponent } from './pages/gl-verify-daily-transaction/gl-verify-daily-transaction.component';
+import { GeneralJournalTransactionComponent } from './pages/general-journal-transaction/general-journal-transaction.component';
+import { LoanSettlementComponent } from './pages/loan-settlement/loan-settlement.component';
+import { ChequeStatusChangeComponent } from './pages/cheque-status-change/cheque-status-change.component';
+import { ReverseChequeBookComponent } from './pages/reverse-cheque-book/reverse-cheque-book.component';
 
 const routes: Routes = [
   { path: '', component: AccountingComponent },
@@ -242,6 +248,18 @@ const routes: Routes = [
     component: PreviousTransactionTransferReportComponent,
   },
   {
+    path: 'cheque-status-change',
+    component: ChequeStatusChangeComponent,
+  },
+  {
+    path:"verify-daily-gl-transaction",
+    component:GlVerifyDailyTransactionComponent,
+  },
+  {
+    path:"general-journal-transactions",
+    component:GeneralJournalTransactionComponent,
+  },
+  {
     path: 'received-&-payment-register-by-id.',
     component: ReceivedPaymentRegisterByidReportComponent,
   },
@@ -249,6 +267,14 @@ const routes: Routes = [
     path: 'daily-reverse-gl-transactions',
     component: DailyReverseGlTransactionComponent,
   },
+  {
+    path: 'loan-settlement',
+    component: LoanSettlementComponent,
+  },
+  {
+    path: 'reverse-cheque-book',
+    component: ReverseChequeBookComponent,
+  }
 ];
 
 @NgModule({

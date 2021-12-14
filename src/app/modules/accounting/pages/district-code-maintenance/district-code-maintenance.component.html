@@ -45,20 +45,32 @@
       </div>
     </div>
     <div class="form-row">
-      <label class="col-md-3" for="inputDesc">Description:</label>
-      <div class="pl-2 form-group col-md-6">
+      <label class="col-md-3" for="inputDesc">Description: <span class="text-danger">*</span></label>
+      <div class=" form-group col-md-6">
         <input
           type="text"
           formControlName="DistrictDescription"
           class="form-control"
           id="inputDesc"
-          required
+        />
+      </div>
+      <div *ngIf="DistrictCodeForm.controls['DistrictDescription'].invalid && DistrictCodeForm.controls['DistrictDescription'].touched" class="text-danger ml-5">Required*</div>
+
+    </div>
+    <div class="form-row">
+      <label for="inputDesc" class="col-md-3">Description - Bangla:</label>
+      <div class="form-group col-md-6">
+        <input
+          type="text"
+          formControlName="DistrictDescriptionBang"
+          class="form-control"
+          id="inputDesc"
         />
       </div>
     </div>
-    <div class="buttons">
-      <button type="button" class="btn" (click)="saveOrUpdate()">{{submitButtonText}}</button>
-      <button class="ml-5 btn" (click)="viewDetails()">View</button>
+    <div class="buttons col-md-7 mt-3 mx-auto">
+      <button type="button" class="btn ml-3" (click)="saveOrUpdate()">{{submitButtonText}}</button>
+      <button class="ml-3 btn" (click)="viewDetails()">View</button>
     </div>
   </form>
   <div

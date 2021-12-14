@@ -36,8 +36,8 @@ export class UserModuleControlComponent implements OnInit {
 
   private initializeForm() {
     this.ModuleControlForm = new FormGroup({
-      IDNumber: new FormControl('', [Validators.required]),
-      selectedOptionCode: new FormControl('0'),
+      IDNumber: new FormControl(''),
+      selectedOptionCode: new FormControl("0"),
     });
   }
 
@@ -78,6 +78,7 @@ export class UserModuleControlComponent implements OnInit {
     const value = event.target.value;
     this.selectedUser = value;
     this.getModulesByUser(this.selectedUser);
+    
   };
   getModulesByUser = (user) => {
     this.spinner.show();
@@ -146,6 +147,7 @@ export class UserModuleControlComponent implements OnInit {
       (x: any) => {
         this.spinner.hide();
         this.toastr.success("Permission Updated !", "Success");
+        
       },
       (err) => {
         this.spinner.hide();
