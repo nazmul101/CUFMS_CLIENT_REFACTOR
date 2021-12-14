@@ -28,7 +28,7 @@
               </div>
             </div>
 
-            <div class="form-group row">
+            <div *ngIf="accountViewModel.ShowMemberNo" class="form-group row">
               <label class="col-md-3 col-form-label">Member No:</label>
               <div class="col-md-2">
                 <input type="text" class="form-control" formControlName="MemberNo"  (change)="onMemberChange(accountOpenForm.value.MemberNo)"/>
@@ -38,48 +38,61 @@
               </div>
             </div>
 
-            <div class="form-group row">
+            <div *ngIf="accountViewModel.ShowOpenDate" class="form-group row">
               <label class="col-md-3 col-form-label">Open Date:</label>
               <div class="col-md-4">
                 <input type="text" class="form-control" disabled formControlName="OpenDate" />
               </div>
             </div>
 
-            <div class="form-group row">
+            <div *ngIf="accountViewModel.ShowDepositAmount" class="form-group row">
               <label class="col-md-3 col-form-label">Deposit Amount:</label>
               <div class="col-md-4">
-                <input type="text" class="form-control" formControlName="DepositAmount" />
+                <input type="text" class="form-control" formControlName="DepositAmount" (focusout)="changeDepositAmountHandler($event)"/>
               </div>
             </div>
 
-            <div class="form-group row">
+            <div *ngIf="accountViewModel.ShowFixedDepositAmount" class="form-group row">
               <label class="col-md-3 col-form-label">Fixed Deposit:</label>
               <div class="col-md-4">
-                <input type="text" class="form-control" formControlName="FixedDeposit" />
+                <input type="text" class="form-control" formControlName="FixedDeposit" (focusout)="changeFixedDepositAmountHandler($event)"/>
               </div>
             </div>
 
-            <div class="form-group row">
+            <div *ngIf="accountViewModel.ShowPeriod" class="form-group row">
               <label class="col-md-3 col-form-label">Period(Month):</label>
               <div class="col-md-4">
-                <input type="text" class="form-control" formControlName="Period" />
+                <input type="text" class="form-control" formControlName="Period" (focusout)="changePeriodHandler($event)"/>
               </div>
             </div>
 
-            <div class="form-group row">
+            <div *ngIf="accountViewModel.ShowInterestRate" class="form-group row">
+              <label class="col-md-3 col-form-label">Interest Rate:</label>
+              <div class="col-md-4">
+                <input type="text" class="form-control" formControlName="InterestRate"/>
+              </div>
+            </div>
+
+            <div *ngIf="accountViewModel.ShowMatrutiyDate" class="form-group row">
               <label class="col-md-3 col-form-label">Maturity Date:</label>
               <div class="col-md-4">
                 <input type="text" class="form-control" formControlName="MaturityDate" />
               </div>
             </div>
-            <div class="form-group row">
+            <div *ngIf="accountViewModel.ShowMatrutiyAmount" class="form-group row">
+              <label class="col-md-3 col-form-label">Maturity Amount:</label>
+              <div class="col-md-4">
+                <input type="text" class="form-control" formControlName="MaturityAmount" />
+              </div>
+            </div>
+            <div *ngIf="accountViewModel.ShowFixedMthInt" class="form-group row">
               <label class="col-md-3 col-form-label">Interest Benefits:</label>
               <div class="col-md-4">
                 <input type="text" class="form-control" formControlName="InterestBenefits" />
               </div>
             </div>
 
-            <div class="form-group row">
+            <div *ngIf="accountViewModel.ShowWithdrawalAC" class="form-group row">
               <label class="col-md-3 col-form-label">WithdrawalA/C:</label>
               <div class="col-md-4">
                 <select class="form-control pt-1" formControlName="WithdrawalAccountTypeId">
@@ -91,7 +104,7 @@
               </div>
             </div>
 
-            <div class="form-group row">
+            <div *ngIf="accountViewModel.ShowInterestCalculation" class="form-group row">
               <label class="col-md-3 col-form-label">Interest Calculation:</label>
               <div class="col-md-4">
                 <select class="form-control pt-1" formControlName="InterestCalculationId">
@@ -103,37 +116,56 @@
               </div>
             </div>
 
+            <div *ngIf="accountViewModel.ShowAutoRenewal" class="form-group row">
+              <label class="col-md-3 col-form-label">Auto Renewal:</label>
+              <div class="col-md-4">
+                <select class="form-control pt-1" formControlName="AutoRenewalId">
+                  <option value="0">-Select-</option>
+                  <option *ngFor="let item of inputHelpData.AutoRenewalTypeList" [value]="item.Id">
+                    {{ item.Description }}
+                  </option>
+                </select>
+              </div>
+            </div>
 
-            <div class="form-group row">
+
+            <div *ngIf="accountViewModel.ShowSpInstruction" class="form-group row">
               <label class="col-md-3 col-form-label">Special Instruction:</label>
               <div class="col-md-6">
                 <input type="text" class="form-control" formControlName="SpecialInstruction" />
               </div>
             </div>
 
+            <div *ngIf="accountViewModel.ShowContraInt" class="form-group row">
+              <label class="col-md-3 col-form-label">Contract Int:</label>
+              <div class="col-md-4">
+                <input type="checkbox" class="form-control" formControlName="IsContractInt" />
+              </div>
+            </div>
 
-            <div class="form-group row">
+
+            <div *ngIf="accountViewModel.ShowCorrAccount" class="form-group row">
               <label class="col-md-3 col-form-label">Corr. Account No.:</label>
               <div class="col-md-4">
                 <input type="text" class="form-control" formControlName="CorrAccountNo" />
               </div>
             </div>
 
-            <div class="form-group row">
+            <div *ngIf="accountViewModel.ShowAutoTrfCorrAcc" class="form-group row">
               <label class="col-md-3 col-form-label">Auto Trf. Corr. A/c:</label>
               <div class="col-md-4">
                 <input type="checkbox" class="form-control" formControlName="IsAutoTransCorrAccount" />
               </div>
             </div>
 
-            <div class="form-group row">
+            <div *ngIf="accountViewModel.ShowOldAccNo" class="form-group row">
               <label class="col-md-3 col-form-label">Old Account No:</label>
               <div class="col-md-4">
                 <input type="text" class="form-control" formControlName="OldAccountNo" />
               </div>
             </div>
 
-            <div class="form-group row">
+            <div *ngIf="accountViewModel.ShowSMSService" class="form-group row">
               <label class="col-md-3 col-form-label">SMS Service:</label>
               <div class="col-md-4">
                 <select class="form-control pt-1" formControlName="SmsService">
@@ -144,7 +176,7 @@
               </div>
             </div>
 
-            <div class="form-group row">
+            <div *ngIf="accountViewModel.ShowShareStatus" class="form-group row">
               <label class="col-md-3 col-form-label">Share Status</label>
               <div class="col-md-4">
                 <select class="form-control pt-1" formControlName="ShareStatusId">

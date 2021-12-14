@@ -41,9 +41,9 @@
             <div class="buttons col-md-11">
                 <button type="button" class="btn" (click)="CalculateHandler()">Calculate</button>
                 <button type="button" class="btn" >Print</button>
+                <button type="button" class="btn" (click)="PostHandler()">Post</button>
                 <button type="button" class="btn" >All Mark</button>
                 <button type="button" class="btn" >All Un-Mark</button>
-                <button type="button" class="btn" >Post</button>
               </div>
               <div *ngIf="showCorresButton == true" class="buttons col-md-11">
                 <button type="button" class="btn" >All CorrMark</button>
@@ -69,8 +69,8 @@
                 <th>Interest</th>
               </tr>
               <tr *ngFor="let item of accInfoList">
-                <td><Input type="checkbox" [checked]="item.IsAssigned" class="checkBtnSize" (change)="checkHandler(item)"/></td>
-                <td><Input type="checkbox" [checked]="item.IsAssigned" class="checkBtnSize" (change)="checkHandler(item)"/></td>
+                <td><Input type="checkbox" class="checkBtnSize" (change)="checkHandler(item)"/></td>
+                <td><Input type="checkbox" class="checkBtnSize" disabled/></td>
                 <td>{{item.MemNo}}</td>
                 <td>{{item.MemName}}</td>
                 <td>{{item.AccNo}}</td>
@@ -84,40 +84,19 @@
               </tr>
             </table>
           </div>
-
-        
-        <!-- <div class="mx-auto mt-1 mt-5 border col-md-6 main-container">
-            <div class="form-row">
-                <label class="col-md-2 col-form-label" for="ChangeStatus">Change Status:</label>
-                <div class="form-group col-md-6">
-                    <select formControlName="SelectedChangeStatus" class="form-control">
-                        <option value="0">-Select-</option>
-                        <option *ngFor="let item of memStatusList" [value]="item.Id">
-                            {{ item.Description }}
-                        </option>
-                    </select>
-                </div>
-            </div>
-
-            <div class="form-row">
-                <label class="col-md-2 col-form-label" for="CurrentStatus">Status Date:</label>
-                <div class="col-md-3">
-                    <input id="dateFormat" type="text"
-                      placeholder="DD/MM/YYYY"
-                      class="form-control"
-                      bsDatepicker 
-                      formControlName="StatusDate"
-                      [bsConfig]="{ dateInputFormat: 'DD/MM/YYYY' }"
-                      autocomplete="off"
-                    >
-                  </div>
-            </div>
-
-            <div class="buttons">
-                <button type="button" class="btn" (click)="UpdateMemberStatus()">
-                    {{updateButtonText}}
-                </button>
-            </div>
-        </div> -->
+          <div *ngIf="accInfoList.length != 0 " class="mx-auto mt-1 mt-5 col-md-7 set-height">
+            <table id="Data">
+              <tr>
+                <th>INTEREST CORR.AMOUNT</th>
+                <th>INTEREST NON-CORR. AMOUNT</th>
+                <th>TOTAL INTEREST AMOUNT </th>
+              </tr>
+              <tr>
+                <td>0.0</td>
+                <td>0.0</td>
+                <td>0.0</td>
+              </tr>
+            </table>
+          </div>
     </form>
 </app-accounting-wrapper>

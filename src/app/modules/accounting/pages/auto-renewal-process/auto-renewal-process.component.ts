@@ -14,9 +14,12 @@ export class AutoRenewalProcessComponent implements OnInit {
   AutoRenewalProcessForm: FormGroup;
   accTypeList = [];
   accInfoList = [];
+  checkList = [];
   AccType: string = '';
   AccShortDescription: string = '';
   AccTypeClass: string = '';
+  VoucherNo: string = '';
+  GlCode: string = '';
   showCorresButton: boolean = false;
   showVoucherField: boolean = false;
   constructor(
@@ -36,6 +39,7 @@ export class AutoRenewalProcessComponent implements OnInit {
       SelectedAccountType: new FormControl('0'),
       GLDebitCodeType: new FormControl(''),
       GLDebitCode: new FormControl(''),
+      VoucherNo: new FormControl(''),
     });
   }
 
@@ -55,6 +59,7 @@ export class AutoRenewalProcessComponent implements OnInit {
 
   selectAccountTypeChangeHandler = (e) => {
     this.AccType = e.target.value
+    this.accInfoList = [] // empty the list onChange
     this.AccountingService.GetAccountInfoForAutoRenewal(+this.AccType).pipe(first()).subscribe((x: any) => {
       this.spinner.hide();
       console.log('GetAccountInfoForAutoRenewal=====',x );
@@ -75,7 +80,7 @@ export class AutoRenewalProcessComponent implements OnInit {
 
       if(x.AccTypeClass == 3){
         this.showCorresButton  = true
-        this.showVoucherField  = false
+        this.showVoucherField  = true
       }else if(x.AccTypeClass == 4){
         this.showCorresButton  = false
         this.showVoucherField  = false
@@ -83,7 +88,7 @@ export class AutoRenewalProcessComponent implements OnInit {
         this.showCorresButton  = false
         this.showVoucherField  = true
       }
-
+      x.AccProvisionMode == 0 ? this.GlCode = x.AccExpenseGLCode : x.AccProvisionGLCode;
       this.AutoRenewalProcessForm.patchValue({
         AccountType: x.AccTypeCode,
         GLDebitCodeType: x.AccProvisionMode == 0 ? 'Expense' : 'Provision',
@@ -99,6 +104,39 @@ export class AutoRenewalProcessComponent implements OnInit {
     this.AccountingService.getAutoRenewalList(+this.AccTypeClass,+this.AccType).pipe(first()).subscribe((x: any) => {
       this.spinner.hide();
       this.accInfoList = x;
+    }, err => {
+      this.spinner.hide();
+    });
+  }
+
+  checkHandler = (item) =>{
+    // console.log('=======', this.checkList?.length)
+    item.RecordMark ? item.RecordMark = false : item.RecordMark = true
+    this.spinner.show();
+    this.AccountingService.UpdateRenewal(+this.AccTypeClass,+item.Id,item.RecordMark ? 1 : 0).pipe(first()).subscribe((x: any) => {
+      this.spinner.hide();
+    }, err => {
+      this.spinner.hide();
+    });
+  }
+
+  PostHandler = () => {
+    this.VoucherNo = this.AutoRenewalProcessForm.value.VoucherNo
+    if (!this.VoucherNo) {
+      this.toastr.warning("Please Insert Voucher No!", "Warning");
+      return;
+    }
+    this.spinner.show();
+    this.AccountingService.Post(+this.AccTypeClass,+this.VoucherNo,+this.AccType,+this.GlCode).pipe(first()).subscribe((x: any) => {
+      this.spinner.hide();
+      console.log('post update', x)
+      if (x.Success) {
+        this.toastr.success(x.Message);
+        location.reload();
+      }
+      else {
+        this.toastr.warning(x.Message);
+      }
     }, err => {
       this.spinner.hide();
     });
