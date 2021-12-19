@@ -78,6 +78,7 @@ import { GeneralJournalTransactionComponent } from './pages/general-journal-tran
 import { LoanSettlementComponent } from './pages/loan-settlement/loan-settlement.component';
 import { ChequeStatusChangeComponent } from './pages/cheque-status-change/cheque-status-change.component';
 import { ReverseChequeBookComponent } from './pages/reverse-cheque-book/reverse-cheque-book.component';
+import { MemberCardAuthorizationComponent } from './pages/member-card-authorization/member-card-authorization.component';
 
 @NgModule({
   declarations: [
@@ -154,6 +155,7 @@ import { ReverseChequeBookComponent } from './pages/reverse-cheque-book/reverse-
     LoanSettlementComponent,
     ChequeStatusChangeComponent,
     ReverseChequeBookComponent,
+    MemberCardAuthorizationComponent,
   ],
   imports: [
     CommonModule,
