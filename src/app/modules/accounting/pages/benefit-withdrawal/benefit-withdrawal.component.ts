@@ -1,0 +1,221 @@
+import { Component, OnDestroy, OnInit } from '@angular/core';
+import { FormArray, FormBuilder, FormControl, FormGroup, Validators } from '@angular/forms';
+import { Subject } from 'rxjs';
+import { ToastrService } from 'ngx-toastr';
+import { NgxSpinnerService } from 'ngx-spinner';
+import { takeUntil } from 'rxjs/operators';
+import { SelectListFilter } from 'src/app/filters/select-list-filter';
+import { InterestWithdrawalService } from 'src/app/services/interest-withdrawal.service';
+import { IInterestAccountDetails, IInterestTransactionModel, InterestAccountViewModel, InterestWithdrawCreateModel, InterestWithdrawDataModel, InterestWithdrawInputHelp } from '../../models/interest-withdrawal.model';
+
+
+@Component({
+  selector: 'app-benefit-withdrawal',
+  templateUrl: './benefit-withdrawal.component.html',
+  styleUrls: ['./benefit-withdrawal.component.css']
+})
+
+  export class BenefitWithdrawalComponent implements OnInit , OnDestroy  {
+
+    interestWithdrawalForm:FormGroup;
+  private destroy$: Subject<void> = new Subject<void>();
+  public inputHelpData:InterestWithdrawInputHelp=new InterestWithdrawInputHelp();
+  public detailsData:InterestWithdrawDataModel=new InterestWithdrawDataModel(); 
+  public accountViewModel:InterestAccountViewModel; 
+  public accountDetailsData: IInterestAccountDetails;
+  public Transactions: FormArray;
+
+  constructor(private fb: FormBuilder,
+    private toaster: ToastrService,
+    private pService: InterestWithdrawalService,
+    private spinner: NgxSpinnerService) {
+      this.accountDetailsData={Success:true};
+  }
+
+  ngOnInit(): void {
+    this.initializeForm();
+    this.getInputHelp();
+  }
+
+  ngOnDestroy(): void {
+    this.destroy$.next();
+    this.destroy$.complete();
+  }
+
+  private initializeForm() {
+    this.interestWithdrawalForm = this.fb.group({
+      AccountTypeCode:new FormControl('', [Validators.required]),
+      AccountTypeId: new FormControl('0'),
+      AccountNo: new FormControl(''),
+      OldAccountNo:new FormControl(''),
+      ManualAccountNo:new FormControl(''),
+      MemberNo: new FormControl('', [Validators.required]),
+      VoucherNo: new FormControl('', [Validators.required]),
+      BankChequeNo:new FormControl(),
+      BankCode:new FormControl(''),
+      BankId:new FormControl('0'),
+      TransactionTypeCode:new FormControl(''),
+      TransactionTypeId:new FormControl('0'),
+      TotalAmount:new FormControl(0),
+      MemType: new FormControl('0'),
+      AccTypeClass: new FormControl('0'),
+      AccProductGLCode: new FormControl('0'),
+      Transactions: this.fb.array([])
+    });
+  }
+
+  private getInputHelp():void{
+    this.spinner.show();
+    this.pService.GetInputHelp().pipe(takeUntil(this.destroy$)).subscribe(data => {
+      this.inputHelpData = data;
+      this.spinner.hide();
+    });
+  }
+
+  onMemberChange():void{
+    this.spinner.show();
+    var fValue=this.interestWithdrawalForm.value;
+    this.pService.GetDetailsByMember(fValue).pipe(takeUntil(this.destroy$)).subscribe(data => {
+      this.spinner.hide();
+      this.detailsData=data;
+      this.ReloadTransactions(data.GroupAccounts);
+      this.interestWithdrawalForm.controls['MemType'].setValue(data.MemType);
+      if(!data.Success){
+        this.toaster.warning(data.Message);
+      }
+    });
+  }
+
+  OnVoucherNoChange():void{
+    this.spinner.show();
+    var fValue=this.interestWithdrawalForm.value as InterestWithdrawDataModel;
+    this.pService.OnVoucherNoChange(fValue).pipe(takeUntil(this.destroy$)).subscribe(data => {
+      this.spinner.hide();
+      if(!data.Success){
+        this.toaster.warning(data.Message);
+      }
+    });
+  }
+
+  onAccountTypeChange(value:number):void{
+    this.spinner.show();
+    var item= new SelectListFilter().getItem(this.inputHelpData.AccountTypeList,value);
+    this.interestWithdrawalForm.controls['AccountTypeId'].setValue(item!=null?item.Id:0);
+    this.interestWithdrawalForm.controls['AccountTypeCode'].setValue(item!=null?item.Id.toString():'');
+
+    var fValue=this.interestWithdrawalForm.value;
+    this.pService.OnAccountTypeChange(fValue).pipe(takeUntil(this.destroy$)).subscribe(data => {
+      this.spinner.hide();
+      this.accountViewModel=data;
+      this.interestWithdrawalForm.controls['AccProductGLCode'].setValue(data.AccProductGLCode);
+      this.interestWithdrawalForm.controls['AccTypeClass'].setValue(data.AccTypeClass);
+      if(!data.Success){
+        this.toaster.warning(data.Message);
+        this.interestWithdrawalForm.controls['AccountTypeId'].setValue(0);
+        this.interestWithdrawalForm.controls['AccountTypeCode'].setValue('');
+      }
+      });
+  }
+
+  onTransTypeChange(value:number):void{
+
+    var item= new SelectListFilter().getItem(this.inputHelpData.TransactionTypeList,value);
+    this.interestWithdrawalForm.controls['TransactionTypeId'].setValue(item!=null?item.Id:0);
+    this.interestWithdrawalForm.controls['TransactionTypeCode'].setValue(item!=null?item.Id.toString():'');
+    var fValue=this.getFormValue();
+    if(fValue.TransactionTypeCode==48)
+      return;
+    this.spinner.show();
+    this.pService.OnTransTypeChange(fValue).pipe(takeUntil(this.destroy$)).subscribe(data => {
+      this.spinner.hide();
+      this.detailsData.Transactions=data.Transactions;
+      if(!data.Success){
+        this.toaster.warning(data.Message);
+        return;
+      }
+      this.ReloadTransactions(data.Transactions);
+     
+      });
+  }
+
+  onAccountNoSelect(value:string):void{
+    this.spinner.show();
+    this.pService.GetAccountDetails(value).pipe(takeUntil(this.destroy$)).subscribe(data => {
+      this.spinner.hide();
+      this.accountDetailsData=data;
+      this.interestWithdrawalForm.controls['AccountNo'].setValue(data.AccountNo);
+      this.detailsData.HasMultipleAccount=false;
+    });
+  }
+
+  private getFormValue():InterestWithdrawCreateModel{
+    var fValue=this.interestWithdrawalForm.value as InterestWithdrawCreateModel;
+    fValue.Transactions=this.detailsData.Transactions;
+    fValue.AccountDetails=this.accountDetailsData;
+    return fValue;
+  }
+
+  onBankChange(value:number):void{
+    var item= new SelectListFilter().getItem(this.inputHelpData.BankList,value);
+    this.interestWithdrawalForm.controls['BankId'].setValue(item!=null?item.Id:0);
+    this.interestWithdrawalForm.controls['BankCode'].setValue(item!=null?item.Id.toString():'');
+  }
+
+  public addItem(x:IInterestTransactionModel): void {
+    this.Transactions = this.interestWithdrawalForm.get('Transactions') as FormArray;
+    this.Transactions.push(this.AddToTransactions(x));
+  }
+
+  public ReloadTransactions(data:IInterestTransactionModel []):void{
+    this.Transactions = this.interestWithdrawalForm.get('Transactions') as FormArray;
+    while (this.Transactions.length !== 0) {
+      this.Transactions.removeAt(0)
+    }
+    data.forEach(x => {
+      this.addItem(x);
+    });
+    this.CalculateAmount();
+  }
+
+  private CalculateAmount():void{
+    let totalAmount=0;
+    this.detailsData.Transactions.forEach(x => {
+      totalAmount+=x.TrnAmount;
+    });
+    this.detailsData.TotalAmount=totalAmount;
+    this.interestWithdrawalForm.controls['TotalAmount'].setValue(totalAmount);
+  }
+
+  private AddToTransactions(x:IInterestTransactionModel): FormGroup {
+    return this.fb.group({
+      GLAccNo: [x.GLAccNo],
+      GLAccDesc: [x.GLAccDesc],
+      PayTypeDes: [x.PayTypeDes],
+      TrnAmount: [x.TrnAmount]
+    });
+  }
+
+  onCreate():void{
+    if (this.interestWithdrawalForm.invalid) {
+      this.toaster.warning('Please fill all the required field!');
+      return;
+    }
+    this.spinner.show();
+    var fValue=this.getFormValue() as InterestWithdrawCreateModel;
+    fValue.AccountDetails=this.accountDetailsData;
+     this.pService.SubmitDeposit(fValue).pipe(takeUntil(this.destroy$)).subscribe(data => {
+       this.spinner.hide();
+       if(data.Success){
+        this.toaster.success("Transaction Successfully posted");
+        location.reload();
+       }
+       else{
+        this.toaster.warning(data.Message);
+       }
+       
+     });
+  }
+
+  
+  }
+  

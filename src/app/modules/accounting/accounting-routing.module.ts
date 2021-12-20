@@ -67,6 +67,8 @@ import { LoanSettlementComponent } from './pages/loan-settlement/loan-settlement
 import { ChequeStatusChangeComponent } from './pages/cheque-status-change/cheque-status-change.component';
 import { ReverseChequeBookComponent } from './pages/reverse-cheque-book/reverse-cheque-book.component';
 import { MemberCardAuthorizationComponent } from './pages/member-card-authorization/member-card-authorization.component';
+import { BenefitWithdrawalComponent } from './pages/benefit-withdrawal/benefit-withdrawal.component';
+
 
 const routes: Routes = [
   { path: '', component: AccountingComponent },
@@ -279,6 +281,10 @@ const routes: Routes = [
   {
     path: 'member-card-authorization',
     component: MemberCardAuthorizationComponent,
+  },
+  {
+    path: 'interest-benefit-withdrawal',
+    component: BenefitWithdrawalComponent,
   }
 ];
 
