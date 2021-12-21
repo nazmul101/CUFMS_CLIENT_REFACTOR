@@ -66,6 +66,7 @@ import { GeneralJournalTransactionComponent } from './pages/general-journal-tran
 import { LoanSettlementComponent } from './pages/loan-settlement/loan-settlement.component';
 import { ChequeStatusChangeComponent } from './pages/cheque-status-change/cheque-status-change.component';
 import { ReverseChequeBookComponent } from './pages/reverse-cheque-book/reverse-cheque-book.component';
+import { AccountEditMaintenanceComponent } from './pages/account-edit-maintenance/account-edit-maintenance.component';
 
 const routes: Routes = [
   { path: '', component: AccountingComponent },
@@ -91,6 +92,10 @@ const routes: Routes = [
   {
     path: 'account-opening-maintenance',
     component: AccountOpeningMaintenanceComponent,
+  },
+  {
+    path: 'account-edit-maintenance',
+    component: AccountEditMaintenanceComponent,
   },
   { path: 'new-loan-application', component: NewLoanApplicationComponent },
   {
