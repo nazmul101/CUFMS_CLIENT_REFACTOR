@@ -136,7 +136,7 @@ export class ReceivedPaymentRegisterByidReportComponent
         console.log(this.UserData);
 
         // test for lvl40 user START
-        this.UserData.IdsFlag = 40;
+        // this.UserData.IdsFlag = 40;
         // test for lvl40 user END
 
         if (this.UserData.IdsFlag != 40) {
@@ -610,8 +610,9 @@ export class ReceivedPaymentRegisterByidReportComponent
     // if (mNo === '') {
     //   this.toastr.error('Please Input Member!', 'Error');
     // } else {
-    this.setParameter();
     this.spinner.show();
+    this.setParameter();
+    //this.spinner.show();
     this.displayIFrame = true;
     console.log(this.reportModel);
     this.aService

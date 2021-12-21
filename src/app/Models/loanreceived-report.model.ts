@@ -35,3 +35,7 @@ export class EstIntDetailsReportAccNoDetails {
 export class AccClassDetails {
   AccTypeClass: number;
 }
+
+export class AccNoDetails {
+  AccountNoList: IdDescription[];
+}

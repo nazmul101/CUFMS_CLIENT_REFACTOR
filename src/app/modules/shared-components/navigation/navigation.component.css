@@ -1,24 +1,24 @@
-.headerLogoText{
+.headerLogoText {
   color: #fff;
-  font-size: 25px;
+  font-size: 20px;
 }
-.dropdown-toggle::after{
+.dropdown-toggle::after {
   display: none;
 }
-.navigation-menu>li>a {
+.navigation-menu > li > a {
   font-size: 12px;
   padding: 25px 2px;
 }
 
 @media screen and (min-width: 1030px) {
-  .navigation-menu>li>a {
+  .navigation-menu > li > a {
     font-size: 12px;
     padding: 25px 8px;
-}
+  }
 }
 @media screen and (min-width: 1500px) {
-  .navigation-menu>li>a {
+  .navigation-menu > li > a {
     font-size: 16px;
     padding: 25px 15px;
-}
+  }
 }
