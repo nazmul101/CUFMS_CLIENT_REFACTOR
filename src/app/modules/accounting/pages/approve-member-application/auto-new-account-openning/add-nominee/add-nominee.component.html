@@ -1,1 +1,190 @@
-<p>add-nominee works!</p>
+<div class="modal-header">
+  <h4 class="modal-title">Add Nominee</h4>
+  <button type="button" class="close" (click)="activeModal.dismiss()" aria-label="Close">
+    <span aria-hidden="true">&times;</span>
+  </button>
+</div>
+<form [formGroup]="nomineeForm">
+  <div
+    class="mx-auto mt-1 mt-5  mb-5 pb-5 col-md-11 main-container"
+
+  >
+          <div class="col-md-12">
+            <div class="form-group row">
+              <label class="col-md-3 col-form-label">Nominee Name:</label>
+              <div class="col-md-9">
+                <input
+                  type="text"
+                  class="form-control"
+                  formControlName="NomineeName"
+                />
+              </div>
+            </div>
+            <div class="form-group row">
+              <label class="col-md-3 col-form-label">Address Line1:</label>
+              <div class="col-md-9">
+                <input
+                  type="text"
+                  class="form-control"
+                  formControlName="Address"
+                  formControlName="PreAddressLine1"
+                />
+              </div>
+            </div>
+            <div class="form-group row">
+              <label class="col-md-3 col-form-label">Village/Native:</label>
+              <div class="col-md-4">
+                <input
+                  type="text"
+                  class="form-control"
+                  formControlName="PreVillageCode"
+                  (change)="onPreVillage(nomineeForm.value.PreVillageCode)"
+                />
+              </div>
+              <div class="col-md-5">
+                <select
+                  class="form-control pt-1"
+                  formControlName="PreVillage"
+                  (change)="onPreVillage(nomineeForm.value.PreVillage)"
+                >
+                  <option value="0">-Select-</option>
+                  <option
+                    *ngFor="let item of inputHelpData.VillageList"
+                    [value]="item.Id"
+                  >
+                    {{ item.Description }}
+                  </option>
+                </select>
+              </div>
+            </div>
+            <div class="form-group row">
+              <label class="col-md-3 col-form-label">Post Office:</label>
+              <div class="col-md-4">
+                <div class="form-control pt-0">
+                  {{ nomineeVillage.PostOfficeName }}
+                </div>
+              </div>
+            </div>
+            <div class="form-group row">
+              <label class="col-md-3 col-form-label">Division:</label>
+              <div class="col-md-3">
+                <div class="form-control pt-0">
+                  {{ nomineeVillage.DivisionName }}
+                </div>
+              </div>
+              <label class="col-md-2 col-form-label">Relation:</label>
+              <div class="col-md-4">
+                <input
+                  type="text"
+                  class="form-control"
+                  formControlName="Relation"
+                />
+              </div>
+            </div>
+            <div class="form-group row">
+              <label class="col-md-3 col-form-label">District:</label>
+              <div class="col-md-3">
+                <div class="form-control pt-0">
+                  {{ nomineeVillage.DistrictName }}
+                </div>
+              </div>
+              <label class="col-md-2 col-form-label">Telephone No:</label>
+              <div class="col-md-4">
+                <input
+                  type="text"
+                  class="form-control"
+                  formControlName="PreTelephone"
+                />
+              </div>
+            </div>
+            <div class="form-group row">
+              <label class="col-md-3 col-form-label">Upzila:</label>
+              <div class="col-md-3">
+                <div class="form-control pt-0">
+                  {{ nomineeVillage.UpzilaName }}
+                </div>
+              </div>
+              <label class="col-md-2 col-form-label">Mobile No:</label>
+              <div class="col-md-4">
+                <input
+                  type="text"
+                  class="form-control"
+                  formControlName="PreMobile"
+                />
+              </div>
+            </div>
+            <div class="form-group row">
+              <label class="col-md-3 col-form-label">Thana:</label>
+              <div class="col-md-3">
+                <div class="form-control pt-0">
+                  {{ nomineeVillage.ThanaName }}
+                </div>
+              </div>
+              <label class="col-md-2 col-form-label">E-mail:</label>
+              <div class="col-md-4">
+                <input
+                  type="text"
+                  class="form-control"
+                  formControlName="PreEmail"
+                />
+              </div>
+            </div>
+            <div class="form-group row">
+              <label class="col-md-3 col-form-label"
+                >Share Percentage(%):</label
+              >
+              <div class="col-md-3">
+                <input
+                  type="text"
+                  class="form-control"
+                  formControlName="SharePer"
+                />
+              </div>
+            </div>
+          </div>
+        
+
+        <div class="border" *ngIf="nomineeList.length != 0">
+          <table id="Data">
+            <tr>
+              <th>Nominee Name</th>
+              <th>Address1</th>
+              <th>Tele. No.</th>
+              <th>Mobile</th>
+              <th>Relation</th>
+              <th>Share(%)</th>
+              <th>Action</th>
+            </tr>
+            <tr *ngFor="let item of nomineeList">
+              <td>{{ item.NomineeName }}</td>
+              <td>{{ item.PreAddressLine1 }}</td>
+              <td>{{ item.PreTelephone }}</td>
+              <td>{{ item.PreMobile }}</td>
+              <td>{{ item.Relation }}</td>
+              <td>{{ item.SharePer }}</td>
+              <td><button (click)="patchNomineeValue()"  class="btn nominee__btn">Select</button></td>
+            </tr>
+          </table>
+        </div>
+        <div class="modal-footer">
+          <button
+            *ngIf="updateButtonState"
+            type="button"
+            class="btn btn-primary"
+            (click)="updateNomineeee()"
+          >
+            Update
+          </button>
+          <button
+            *ngIf="submitButtonState"
+            type="button"
+            class="btn btn-primary"
+            (click)="saveNominee()"
+          >
+            Submit
+          </button>
+        </div>
+    
+    
+  </div>
+</form>

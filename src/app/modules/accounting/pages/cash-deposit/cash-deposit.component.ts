@@ -105,7 +105,7 @@ export class CashDepositComponent implements OnInit, OnDestroy {
   }
 
   public setFromGlHelp(x: ICashDepositTransactionModel): void {
-    console.log("This is account info", this.detailsData.AccountGroupList)
+    console.log("This is account info",  this.accountDetailsData)
     x.Selected = true;
     this.cashDepositForm.controls['GLCodeHelp'].setValue(false);
     this.detailsData.GLCashCode = this.inputHelpData.UserCashCode;

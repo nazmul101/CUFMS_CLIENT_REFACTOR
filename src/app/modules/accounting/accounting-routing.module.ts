@@ -55,10 +55,20 @@ import { BudgetParameterMaintenanceComponent } from './pages/budget-parameter-ma
 import { LoanTimeAllotmentReportComponent } from './pages/reports/loan-time-allotment-report/loan-time-allotment-report.component';
 import { ProfitLossAppropriationComponent } from './pages/profit-loss-appropriation/profit-loss-appropriation.component';
 import { MemberNomineeStatementReportComponent } from './pages/reports/member-nominee-statement-report/member-nominee-statement-report.component';
+import { AccountTransferComponent } from './pages/account-transfer/account-transfer.component';
+import { AccountBalanceTransferComponent } from './pages/account-balance-transfer/account-balance-transfer.component';
 import { PreviousTransactionTransferReportComponent } from './pages/reports/previous-transaction-transfer-report/previous-transaction-transfer-report.component';
+//import { ChequeStatusChangeComponent } from './pages/cheque-status-change/cheque-status-change.component';
 import { ReceivedPaymentRegisterByidReportComponent } from './pages/reports/received-payment-register-byid-report/received-payment-register-byid-report.component';
 import { DailyReverseGlTransactionComponent } from './pages/daily-reverse-gl-transaction/daily-reverse-gl-transaction.component';
 import { AccountStatementReportComponent } from './pages/reports/account-statement-report/account-statement-report.component';
+import { GlVerifyDailyTransactionComponent } from './pages/gl-verify-daily-transaction/gl-verify-daily-transaction.component';
+import { GeneralJournalTransactionComponent } from './pages/general-journal-transaction/general-journal-transaction.component';
+import { LoanSettlementComponent } from './pages/loan-settlement/loan-settlement.component';
+import { ChequeStatusChangeComponent } from './pages/cheque-status-change/cheque-status-change.component';
+import { ReverseChequeBookComponent } from './pages/reverse-cheque-book/reverse-cheque-book.component';
+import { MemberCardAuthorizationComponent } from './pages/member-card-authorization/member-card-authorization.component';
+import { BenefitWithdrawalComponent } from './pages/benefit-withdrawal/benefit-withdrawal.component';
 
 const routes: Routes = [
   { path: '', component: AccountingComponent },
@@ -159,6 +169,11 @@ const routes: Routes = [
     component: AutoInstructionDepositProcessComponent,
   },
   { path: 'auto-benefit-transfer', component: AutoBenefitTransferComponent },
+  { path: 'account-transfer', component: AccountTransferComponent },
+  {
+    path: 'a/c-to-a/c-balance-transfer',
+    component: AccountBalanceTransferComponent,
+  },
   {
     path: 'auto-anniversary-process',
     component: AutoAnniversaryProcessingComponent,
@@ -239,6 +254,18 @@ const routes: Routes = [
     component: PreviousTransactionTransferReportComponent,
   },
   {
+    path: 'cheque-status-change',
+    component: ChequeStatusChangeComponent,
+  },
+  {
+    path: 'verify-daily-gl-transaction',
+    component: GlVerifyDailyTransactionComponent,
+  },
+  {
+    path: 'general-journal-transactions',
+    component: GeneralJournalTransactionComponent,
+  },
+  {
     path: 'received-&-payment-register-by-id.',
     component: ReceivedPaymentRegisterByidReportComponent,
   },
@@ -249,6 +276,19 @@ const routes: Routes = [
   {
     path: 'account-statement',
     component: AccountStatementReportComponent,
+  },
+  { path: 'loan-settlement', component: LoanSettlementComponent },
+  {
+    path: 'reverse-cheque-book',
+    component: ReverseChequeBookComponent,
+  },
+  {
+    path: 'member-card-authorization',
+    component: MemberCardAuthorizationComponent,
+  },
+  {
+    path: 'interest-benefit-withdrawal',
+    component: BenefitWithdrawalComponent,
   },
 ];
 

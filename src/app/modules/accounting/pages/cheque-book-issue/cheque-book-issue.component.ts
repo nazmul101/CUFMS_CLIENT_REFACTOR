@@ -4,7 +4,10 @@ import { NgxSpinnerService } from 'ngx-spinner';
 import { Subject } from 'rxjs';
 import { first, takeUntil } from 'rxjs/operators';
 import { MemberApplicationService } from 'src/app/services/member-application.service';
-import { MemberApplicationInputHelp } from '../../models/member-application.model';
+import {
+  CheckBookIssueModel,
+  MemberApplicationInputHelp,
+} from '../../models/member-application.model';
 import { AccountingService } from '../../services/accounting.service';
 
 @Component({
@@ -14,11 +17,17 @@ import { AccountingService } from '../../services/accounting.service';
 })
 export class ChequeBookIssueComponent implements OnInit {
   ChequeBookIssueForm: FormGroup;
-  dataList=[];
+  dataList = [];
+  memInfoList = [];
+  chequeInfo = [];
+
   selectedCode: any = null;
+  displayTabularData: boolean = false;
+  showViewbtn: boolean = false;
+  showModal: boolean = false;
   private destroy$: Subject<void> = new Subject<void>();
   public inputHelpData: MemberApplicationInputHelp =
-  new MemberApplicationInputHelp();
+    new MemberApplicationInputHelp();
   constructor(
     private accountingService: AccountingService,
     private applicationService: MemberApplicationService,
@@ -27,19 +36,21 @@ export class ChequeBookIssueComponent implements OnInit {
 
   ngOnInit(): void {
     this.initializeForm();
+    this.showViewbtn = false;
     this.applicationService
-    .getInputHelp()
-    .pipe(takeUntil(this.destroy$))
-    .subscribe((data) => {
-      this.inputHelpData = data;
-      console.log('This is application date');
-      console.log('This is InputData', this.inputHelpData);
-      this.ChequeBookIssueForm.controls['IssuDt'].setValue(
-        data.ApplicationDate
-      );
-      this.spinner.hide();
-    });
+      .getInputHelp()
+      .pipe(takeUntil(this.destroy$))
+      .subscribe((data) => {
+        this.inputHelpData = data;
+        console.log('This is application date');
+        console.log('This is InputData', this.inputHelpData);
+        this.ChequeBookIssueForm.controls['IssuDt'].setValue(
+          data.ApplicationDate
+        );
+        this.spinner.hide();
+      });
     this.getAccInfoDataList();
+    // this.chequeInformation();
   }
 
   private initializeForm() {
@@ -52,64 +63,60 @@ export class ChequeBookIssueComponent implements OnInit {
       ChkPre: new FormControl(''),
       NoOfPages: new FormControl(''),
       BeginNo: new FormControl(''),
-      EndNo:new FormControl(''),
+      EndNo: new FormControl(''),
       IssuDt: new FormControl(''),
     });
   }
 
-  // Change Ending page automatically 
-  getEndingpage(){
-    if(this.ChequeBookIssueForm.value.NoOfPages!=''){
-      this.ChequeBookIssueForm.controls['EndNo'].setValue(this.ChequeBookIssueForm.value.NoOfPages);
+  // Change Ending page automatically
+  getEndingpage() {
+    if (this.ChequeBookIssueForm.value.NoOfPages != '') {
+      this.ChequeBookIssueForm.controls['EndNo'].setValue(
+        this.ChequeBookIssueForm.value.NoOfPages
+      );
     }
   }
 
-    // Professional Code Data
-    getAccInfoDataList = () => {
-      this.spinner.show();
-      this.accountingService
-        .GetChequeBookIssueAccDetails()
-        .pipe(first())
-        .subscribe(
-          (x:any) => {
-            this.spinner.hide();
-            this.dataList = x;
-          },
-          (err) => {
-            this.spinner.hide();
-          }
-        );
-    };
-
-
-    // Change Select Value 
-
-    changeSelectValue = (e) => {
-      if (e.target.value) {
-        let selectedCode = this.dataList.find(
-          (x) =>
-            x.AccTypeCode ==
-            this.ChequeBookIssueForm.get('AccType').value
-        );
-        if (selectedCode) {
-          this.ChequeBookIssueForm.patchValue({
-            selectedOptionCode: selectedCode.AccTypeCode,
-          });
-          this.selectedCode = selectedCode.AccTypeCode;
-       
-        } else {
-          this.ChequeBookIssueForm.patchValue({
-            selectedOptionCode: 0,
-            AccType: '',
-           
-          });
-        
+  // Professional Code Data
+  getAccInfoDataList = () => {
+    this.spinner.show();
+    this.accountingService
+      .GetChequeBookIssueAccDetails()
+      .pipe(first())
+      .subscribe(
+        (x: any) => {
+          this.spinner.hide();
+          this.dataList = x;
+        },
+        (err) => {
+          this.spinner.hide();
         }
-        console.log(selectedCode);
-      }
-    };
+      );
+  };
 
-      // Select handler 
+  // Change Select Value
+
+  changeSelectValue = (e) => {
+    if (e.target.value) {
+      let selectedCode = this.dataList.find(
+        (x) => x.AccTypeCode == this.ChequeBookIssueForm.get('AccType').value
+      );
+      if (selectedCode) {
+        this.ChequeBookIssueForm.patchValue({
+          selectedOptionCode: selectedCode.AccTypeCode,
+        });
+        this.selectedCode = selectedCode.AccTypeCode;
+      } else {
+        this.ChequeBookIssueForm.patchValue({
+          selectedOptionCode: 0,
+          AccType: '',
+        });
+      }
+      console.log(selectedCode);
+    }
+  };
+
+  // Select handler
 
   selectChangeHandler(event: any) {
     let ChangeSelectedOption = event.target.value;
@@ -119,12 +126,166 @@ export class ChequeBookIssueComponent implements OnInit {
       );
       this.ChequeBookIssueForm.patchValue({
         selectedOptionCode: selectedCode.AccTypeCode,
-        AccType:
-          selectedCode.AccType == 0 ? '' : selectedCode.AccTypeCode,
+        AccType: selectedCode.AccType == 0 ? '' : selectedCode.AccTypeCode,
       });
       this.selectedCode = selectedCode.AccTypeCode;
 
       console.log(selectedCode);
     }
   }
+
+  // Get Member information using old acc no
+
+  changeOldAccNo = () => {
+    if (this.ChequeBookIssueForm.value.AccType == '') {
+      alert('Please Select the Account Type');
+      this.ChequeBookIssueForm.controls['OldAccNO'].setValue('');
+    } else {
+      let data = {
+        OldAcc: this.ChequeBookIssueForm.value.OldAccNO,
+        AccTypeCode: this.ChequeBookIssueForm.value.AccType,
+      };
+      this.showViewbtn = true;
+      console.log(data);
+      this.spinner.show();
+      this.accountingService
+        .GetMemberInfoByOldAcc(data)
+        .pipe(first())
+        .subscribe(
+          (x: any) => {
+            this.spinner.hide();
+            this.memInfoList = x;
+            console.log('This is memberInfoList', this.memInfoList);
+            this.ChequeBookIssueForm.patchValue({
+              MemNo: this.memInfoList[0].MemNo,
+              AccNo: this.memInfoList[0].AccNo,
+              //ProfessionDescription: selectedCode.ProfessionDescription,
+            });
+          },
+          (err) => {
+            this.spinner.hide();
+          }
+        );
+    }
+  };
+
+  chequeInformation = () => {
+    let data = new CheckBookIssueModel();
+    data.MemType = this.memInfoList[0].MemType;
+    data.MemNo = this.memInfoList[0].MemNo;
+    data.AccTypeCode = this.ChequeBookIssueForm.value.AccType;
+    data.AccNo = this.ChequeBookIssueForm.value.AccNo;
+
+    this.spinner.show();
+    this.accountingService
+      .ChequeInformation(data)
+      .pipe(first())
+      .subscribe(
+        (x: any) => {
+          this.spinner.hide();
+          this.chequeInfo = x;
+          console.log('This is memberInfoList', this.chequeInfo);
+        },
+        (err) => {
+          this.spinner.hide();
+        }
+      );
+  };
+
+  PreviousChqBook = () => {
+    let data = new CheckBookIssueModel();
+    data.MemType = this.memInfoList[0].MemType;
+    data.MemNo = this.memInfoList[0].MemNo;
+    data.AccTypeCode = this.ChequeBookIssueForm.value.AccType;
+    data.AccNo = this.ChequeBookIssueForm.value.AccNo;
+    data.OldAccNO = this.ChequeBookIssueForm.value.OldAccNO;
+    data.ChkPre = this.ChequeBookIssueForm.value.ChkPre;
+    data.NoOfPages = this.ChequeBookIssueForm.value.NoOfPages;
+    data.BeginNo = this.ChequeBookIssueForm.value.BeginNo;
+    data.EndNo = this.ChequeBookIssueForm.value.EndNo;
+    data.IssuDt = this.ChequeBookIssueForm.value.IssuDt;
+
+    this.spinner.show();
+    this.accountingService
+      .PreviousChqBook(data)
+      .pipe(first())
+      .subscribe(
+        (x: any) => {
+          this.spinner.hide();
+          if (x == 1) {
+            this.showModal = true;
+          } else {
+            this.showModal = false;
+          }
+          console.log('This is member info for x', x);
+        },
+        (err) => {
+          this.spinner.hide();
+        }
+      );
+  };
+
+  CheckBtnState = (event: any) => {
+    this.showModal = false;
+    console.log(event.target.value);
+    let data = new CheckBookIssueModel();
+    data.MemType = this.memInfoList[0].MemType;
+    data.MemNo = this.memInfoList[0].MemNo;
+    data.AccTypeCode = this.ChequeBookIssueForm.value.AccType;
+    data.AccNo = this.ChequeBookIssueForm.value.AccNo;
+    data.OldAccNO = this.ChequeBookIssueForm.value.OldAccNO;
+    data.ChkPre = this.ChequeBookIssueForm.value.ChkPre;
+    data.NoOfPages = this.ChequeBookIssueForm.value.NoOfPages;
+    data.BeginNo = this.ChequeBookIssueForm.value.BeginNo;
+    data.EndNo = this.ChequeBookIssueForm.value.EndNo;
+    data.IssuDt = this.ChequeBookIssueForm.value.IssuDt;
+    data.ChkButtonState = event.target.value;
+    this.spinner.show();
+    this.accountingService
+      .CheckBtnState(data)
+      .pipe(first())
+      .subscribe(
+        (x: any) => {
+          this.spinner.hide();
+          console.log('This is member info for x', x);
+        },
+        (err) => {
+          this.spinner.hide();
+        }
+      );
+  };
+
+  BeginNoChk = () => {
+    this.getEndingpage();
+    let data = new CheckBookIssueModel();
+    data.MemType = this.memInfoList[0].MemType;
+    data.MemNo = this.memInfoList[0].MemNo;
+    data.AccTypeCode = this.ChequeBookIssueForm.value.AccType;
+    data.AccNo = this.ChequeBookIssueForm.value.AccNo;
+    data.OldAccNO = this.ChequeBookIssueForm.value.OldAccNO;
+    data.ChkPre = this.ChequeBookIssueForm.value.ChkPre;
+    data.NoOfPages = this.ChequeBookIssueForm.value.NoOfPages;
+    data.BeginNo = this.ChequeBookIssueForm.value.BeginNo;
+    data.EndNo = this.ChequeBookIssueForm.value.EndNo;
+    data.IssuDt = this.ChequeBookIssueForm.value.IssuDt;
+
+    this.spinner.show();
+    this.accountingService
+      .BeginNoChk(data)
+      .pipe(first())
+      .subscribe(
+        (x: any) => {
+          console.log(x);
+          this.spinner.hide();
+          if (x.Success == false) {
+            alert(x.Message);
+            this.ChequeBookIssueForm.controls['BeginNo'].setValue("");
+            this.ChequeBookIssueForm.controls['EndNo'].setValue("");
+          }
+        },
+        (err) => {
+          this.spinner.hide();
+        }
+      );
+  };
 }

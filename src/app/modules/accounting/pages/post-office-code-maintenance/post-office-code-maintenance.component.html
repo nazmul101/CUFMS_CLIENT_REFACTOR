@@ -62,16 +62,18 @@
   </form>
   <div
     *ngIf="dataList.length != 0 && displayTabularData"
-    class="mx-auto mt-1 mt-5 col-md-5 set-height"
+    class="mx-auto mt-1 mt-5 col-md-7 set-height"
   >
     <table id="Data">
       <tr>
         <th>Code</th>
         <th>Description</th>
+        <th>Description-Bangla</th>
       </tr>
       <tr *ngFor="let item of dataList">
         <td class="text-center">{{ item.PostOfficeCode }}</td>
         <td>{{ item.PostOfficeName }}</td>
+        <td></td>
       </tr>
     </table>
   </div>

@@ -118,7 +118,7 @@ export class AccountingService {
     return this.httpClient.post(createUrl(`Accounting/Thana/Insert`), body);
   }
 
-  // Special Function
+  // ***************Special Function***************
 
   // Account Status
   public getAccountTypeListInfo() {
@@ -159,6 +159,18 @@ export class AccountingService {
 
   public getAccountTypeForAutoRenewal() {
     return this.httpClient.get(createUrl(`Accounting/AutoProcessing/AccountType`));
+  }
+
+  public getAutoRenewalList(ClassType,AccType) {
+    return this.httpClient.get(createUrl(`Accounting/AutoProcessing/RenewalList?ClassType=${ClassType}&&AccType=${AccType}`));
+  }
+
+  public UpdateRenewal(ClassType,Id,RecordMark) {
+    return this.httpClient.get(createUrl(`Accounting/AutoProcessing/UpdateRenewal?ClassType=${ClassType}&&Id=${Id}&&RecordMark=${RecordMark}`));
+  }
+
+  public Post(ClassType,VchNo,AccType,GlCode) {
+    return this.httpClient.get(createUrl(`Accounting/AutoProcessing/PostRenewal?ClassType=${ClassType}&&VchNo=${VchNo}&&AccType=${AccType}&&GlCode=${GlCode}`));
   }
 
  
@@ -210,7 +222,38 @@ export class AccountingService {
     return this.httpClient.get(createUrl(`Accounting/AutoTransferTransaction/AccountTypeBenefit`));
   }
 
-  // Special Function End
+  // Account Transfer
+  public getMemberInfo(id) {
+    return this.httpClient.get(createUrl(`Accounting/TransferFunction/MemberInfo?Id=${id}`));
+  }
+
+  public GetAccountTypeForAccountTransfer(MemType,MemNo) {
+    return this.httpClient.get(createUrl(`Accounting/TransferFunction/AccountType?MemType=${MemType}&&MemNo=${MemNo}`));
+  }
+
+  // Account Balance Transfer
+  public getAccountTypeForBalanceTransfer() {
+    return this.httpClient.get(createUrl(`Accounting/TransferFunction/AccountTypeForBalanceTransfer`));
+  }
+
+  public GetGLDebitCode(Id) {
+    return this.httpClient.get(createUrl(`Accounting/TransferFunction/GLCode?AccType=${Id}`));
+  }
+
+  public GetParameterValue() {
+    return this.httpClient.get(createUrl(`HouseKeeping/ParameterMainGLedger/GetParameterValue`));
+  }
+
+  public ProcessAccountBalanceTransfer(data) {
+    return this.httpClient.post(createUrl(`Accounting/TransferFunction/ProcessAccountBalanceTransfer`),data);
+  }
+  public PostAccountBalanceTransfer(data) {
+    return this.httpClient.post(createUrl(`Accounting/TransferFunction/PostAccountBalanceTransfer`),data);
+  }
+  public ReverseAccountBalanceTransfer(data) {
+    return this.httpClient.post(createUrl(`Accounting/TransferFunction/ReverseAccountBalanceTransfer`),data);
+  }
+  // *****************Special Function End********************
 
   // Get Collectors
 
@@ -272,6 +315,51 @@ export class AccountingService {
     return this.httpClient.get(
       createUrl(`Accounting/ChequeBookIssue/GetAccInfo`)
     );
+  }
+
+  //Get Member Information with old AccNo
+  public GetMemberInfoByOldAcc(body) {
+    return this.httpClient.post(createUrl(`Accounting/ChequeBookIssue/GetMemAccInfo`), body);
+  }
+
+  // Get Cheque Information 
+
+  public ChequeInformation(body) {
+    return this.httpClient.post(createUrl(`Accounting/ChequeBookIssue/ChequeDetails`), body);
+  }
+
+
+  public PreviousChqBook(body) {
+    return this.httpClient.post(createUrl(`Accounting/ChequeBookIssue/PreviousAccNo`), body);
+  }
+
+  public CheckBtnState(body) {
+    return this.httpClient.post(createUrl(`Accounting/ChequeBookIssue/CheckBtnValue`), body);
+  }
+
+  public BeginNoChk(body) {
+    console.log("THis is api")
+    return this.httpClient.post(createUrl(`Accounting/ChequeBookIssue/CheckBeginningNo`), body);
+  }
+
+
+
+  //Cheque book status change
+
+  public GetMemInformation(body) {
+    return this.httpClient.get(
+      createUrl(`Accounting/ChequeBookStatusChange/GetMemInfo?MemNo=` + body)
+    );
+  }
+
+  public AccTypeChanged(body) {
+    console.log("THis is api")
+    return this.httpClient.post(createUrl(`Accounting/ChequeBookStatusChange/AccTypeChanged`), body);
+  }
+
+  // Cheque Book Reverse 
+  public GetChequeInfoGrid(body) {
+    return this.httpClient.post(createUrl(`Accounting/ChequeBookReverse/GetChequeGridInfo`), body);
   }
 
 }

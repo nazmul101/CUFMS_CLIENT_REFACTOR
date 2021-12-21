@@ -1,0 +1,116 @@
+import { IdDescription } from "src/app/interfaces/id-description";
+
+
+export class InterestWithdrawInputHelp{
+    AccountTypeList: IdDescription[];
+    TransactionTypeList: IdDescription[];
+    BankList:IdDescription[];
+    Transactions: IInterestTransactionModel[];
+}
+
+
+export class InterestWithdrawDataModel{
+    Success:false
+    Message:string
+    MemberNo?:number
+    MemType?:number
+    MemRegNo?:number
+    MemSubRegNo?:number
+    PreMobile:string
+    MemberName:string
+    GLCashCode:string
+    TotalAmount?:number
+    FuncOpt:string
+    AccountTypeId?:number
+    VoucherNo?:number
+    AccProductGLCode?:number
+    AccTypeClass?:number
+    AccountNo?:string
+    CorrAccountNo?:string
+    Transactions?: IInterestTransactionModel[]
+    HasMultipleAccount?:boolean
+    AccountDetails?:IInterestAccountDetails
+    GroupAccounts?:IInterestTransactionModel[]
+}
+
+export interface InterestWithdrawCreateModel{
+    AccountTypeCode?:string
+    AccountTypeId?:number
+    AccountNo?:string
+    MemberNo?:string
+    VoucherNo?:string
+    TotalAmount?:number
+    MemType?:number
+    AccProductGLCode?:number
+    AccTypeClass?:number
+    TransactionTypeCode?:number
+    BankChequeNo?:string
+    BankCode?:number
+    Transactions: IInterestTransactionModel[],
+    AccountDetails?:IInterestAccountDetails
+}
+
+
+export interface IInterestTransactionModel{
+    Id:number
+    GLAccNo?:number
+    GLAccDesc?:string
+    TrnAmount?:number
+    AccType?:number
+    AccNo?:number
+    AccBalance?:number
+    MarkRecord?:number
+    PayTypeCode?:number
+    PayTypeDes?:string
+    LoanPrincFlag?:number
+    AccOldNumber?:string
+    AccPrevNumber?:string
+    Selected?:boolean
+}
+
+
+export interface TransTypeResponseModel{
+    Success?:boolean
+    Message?:string
+    Transactions?:IInterestTransactionModel[]
+}
+export interface InterestAccountViewModel{
+    Success?:boolean
+    Message?:string
+    AccTypeCode?:number
+    AccProductGLCode?:number
+    AccTypeClass?:number
+
+}
+
+export interface IInterestAccountDetails{
+    Success?:boolean;
+    Message?:string;
+
+    MemberNo?:number;
+    MemType?:number;
+    BranchNo?:number;
+    MemRegNo?:number;
+    MemSubRegNo?:number;
+    PreMobile?:string;
+    MemberName?:string;
+    AccountNo?:string;
+
+    CtrlAccType?:number;
+    AccStatus?:string;
+    AccAtyClass?:string;
+    OldAccountNo?:string;
+    LadgerBalance?:string;
+    OpenDate?:string;
+    Period?:string;
+    MatruityDate?:string;
+    CertNo?:string;
+    
+    CorrAccountNo?:string
+    CorrAccountBalance?:string
+    CorrAccountHoldBalanceDr?:string
+    CorrAccountHoldBalanceCr?:string
+    CorrAccountLienAmount?:string
+
+}
+
