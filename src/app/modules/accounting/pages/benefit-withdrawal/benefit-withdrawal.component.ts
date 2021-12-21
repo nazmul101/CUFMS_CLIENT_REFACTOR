@@ -78,8 +78,9 @@ import { IInterestAccountDetails, IInterestTransactionModel, InterestAccountView
     this.pService.GetDetailsByMember(fValue).pipe(takeUntil(this.destroy$)).subscribe(data => {
       this.spinner.hide();
       this.detailsData=data;
-      this.ReloadTransactions(data.GroupAccounts);
       this.interestWithdrawalForm.controls['MemType'].setValue(data.MemType);
+      this.accountDetailsData=data.AccountDetails;
+      this.interestWithdrawalForm.controls['AccountNo'].setValue(data.AccountDetails.AccountNo);
       if(!data.Success){
         this.toaster.warning(data.Message);
       }
