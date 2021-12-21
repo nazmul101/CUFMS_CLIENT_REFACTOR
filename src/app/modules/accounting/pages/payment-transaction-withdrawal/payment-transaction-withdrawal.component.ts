@@ -6,7 +6,7 @@ import { Subject } from 'rxjs';
 import { takeUntil } from 'rxjs/operators';
 import { SelectListFilter } from 'src/app/filters/select-list-filter';
 import { PaymentWithdrawalService } from 'src/app/services/payment-withdrawal.service';
-import { IAccountDetails, WithdrawalInputHelpViewModel } from '../../models/payment-withdrawal.model';
+import { IAccountDetails, IWithdrawCreate, WithdrawalInputHelpViewModel } from '../../models/payment-withdrawal.model';
 import { PaymentWithdrawalEventService } from '../../services/payment-withdrawal-event-service';
 
 @Component({
@@ -97,8 +97,30 @@ export class PaymentTransactionWithdrawalComponent implements OnInit , OnDestroy
     this.paymentWithdrawalForm.controls['BankCode'].setValue(item!=null?item.Id.toString():'');
   }
 
-  onCreate():void{
+  private getFormValue():IWithdrawCreate{
+    var fValue=this.paymentWithdrawalForm.value as IWithdrawCreate;
+    fValue.AccountDetails=this.detailsData;
+    return fValue;
+  }
 
+  onCreate():void{
+    if (this.paymentWithdrawalForm.invalid) {
+      this.toaster.warning('Please fill all the required field!');
+      return;
+    }
+    this.spinner.show();
+    var fValue=this.getFormValue();
+     this.pService.Submit(fValue).pipe(takeUntil(this.destroy$)).subscribe(data => {
+       this.spinner.hide();
+       if(data.Success){
+        this.toaster.success("Transaction Successfully posted");
+        location.reload();
+       }
+       else{
+        this.toaster.warning(data.Message);
+       }
+       
+     });
   }
 
 }

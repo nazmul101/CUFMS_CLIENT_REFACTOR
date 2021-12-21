@@ -2,33 +2,33 @@ import { IdDescription } from "src/app/interfaces/id-description";
 
 
 export class WithdrawalViewModel{
-    ShowGLBankCode:boolean;
-    ShowChqNo:boolean;
-    ShowLoanDefaulter:boolean;
-    ShowVoucherNo:boolean;
-    ShowDivUpdateMSG:boolean;
-    ShowDivChqBookMSG:boolean;
-    IsLockAllButton:boolean;
-    ShowOldAccount:boolean;
-    PrmUnitFlag:string;
-    PrmAutoVchFlag:string;
-    CSVPrintflag:string;
-    ProcessDate:string;
-    FuncOpt:string;
-    EndFlag:string;
-    TrnMode:string;
-    WriteFlag:string;
-    AcceptFlag:string;
-    VPrintFOptFlag:string;
-    OldAccNo:string;
-    PrmCSAutoVchCtrl:string;
-    ProgFlag:string;
-    Help1Flag:string;
-    StepsFlag:string;
-    AccountTypeId?:number;
-    MemberNo?:number;
+    ShowGLBankCode:boolean
+    ShowChqNo:boolean
+    ShowLoanDefaulter:boolean
+    ShowVoucherNo:boolean
+    ShowDivUpdateMSG:boolean
+    ShowDivChqBookMSG:boolean
+    IsLockAllButton:boolean
+    ShowOldAccount:boolean
+    PrmUnitFlag:string
+    PrmAutoVchFlag:string
+    CSVPrintflag:string
+    ProcessDate:string
+    FuncOpt:string
+    EndFlag:string
+    TrnMode:string
+    WriteFlag:string
+    AcceptFlag:string
+    VPrintFOptFlag:string
+    OldAccNo:string
+    PrmCSAutoVchCtrl:string
+    ProgFlag:string
+    Help1Flag:string
+    StepsFlag:string
+    AccountTypeId?:number
+    MemberNo?:number
 
-    AccountDetails: IAccountDetails;
+    AccountDetails: IAccountDetails
 }
 
 export class WithdrawalInputHelpViewModel extends WithdrawalViewModel{
@@ -39,59 +39,77 @@ export class WithdrawalInputHelpViewModel extends WithdrawalViewModel{
 
 
 export interface IAccountDetails{
-    Success:boolean;
-    Message?:string;
-    MemberNo?:number;
-    MemType?:number;
-    BranchNo?:number;
-    MemRegNo?:number;
-    MemSubRegNo?:number;
+    Success:boolean
+    Message?:string
+    MemberNo?:number
+    MemType?:number
+    BranchNo?:number
+    MemRegNo?:number
+    MemSubRegNo?:number
     PreMobile?:string;
-    MemberName?:string;
-    ShowDepositTransactionPanel?:boolean;
-    ShowGroupAccInfo?:boolean;
-    AccountNo?:string;
-    GroupAccountList?:WithdrawGroupAccountModel [],
+    MemberName?:string
+    ShowDepositTransactionPanel?:boolean
+    ShowGroupAccInfo?:boolean
+    AccountNo?:string
+    GroupAccountList?:WithdrawGroupAccountModel []
 
-    CtrlAccType?:number;
-    AccStatus?:string;
-    AccAtyClass?:string;
-    OldAccountNo?:string;
-    LadgerBalance?:string;
-    HoldBalanceDr?:string;
-    HoldBalanceCr?:string;
-    Balance?:string;
-    LienAmt?:string;
-    SancAmount?:string;
-    AvailLimit?:string;
-    DisbAmt?:string;
-    IntRate?:string;
-    InstlAmt?:string;
-    NoInstl?:string;
-    CertNo?:string;
-    DepositAmount?:string;
-    TotalDeposit?:string;
-    Period?:string;
-    AccEffectDate?:string;
-    OpenDate?:string;
-    LastTrnDate?:string;
-    MatruityDate?:string;
-    AccDepRoundingBy?:string;
-    OrgTrnCode?:string;
-    RoundFlag?:number;
-    MinBalanceAmt?:number;
-    CorrAccType?:number;
-    CorrAccNo?:number;
-    SpInstruction?:string;
-    CorrTrnCode?:string;
-    TrfBalance?:string;
+    CtrlAccType?:number
+    AccStatus?:string
+    AccAtyClass?:string
+    OldAccountNo?:string
+    LadgerBalance?:string
+    HoldBalanceDr?:string
+    HoldBalanceCr?:string
+    Balance?:string
+    LienAmt?:string
+    SancAmount?:string
+    AvailLimit?:string
+    DisbAmt?:string
+    IntRate?:string
+    InstlAmt?:string
+    NoInstl?:string
+    CertNo?:string
+    DepositAmount?:string
+    TotalDeposit?:string
+    Period?:string
+    AccEffectDate?:string
+    OpenDate?:string
+    LastTrnDate?:string
+    MatruityDate?:string
+    AccDepRoundingBy?:string
+    OrgTrnCode?:string
+    RoundFlag?:number
+    MinBalanceAmt?:number
+    CorrAccType?:number
+    CorrAccNo?:number
+    SpInstruction?:string
+    CorrTrnCode?:string
+    TrfBalance?:string
 }
 
 export interface WithdrawGroupAccountModel{
-    AccType?:number;
-    TrnCodeDesc:string;
-    AccNo:string;
-    AccOldNumber:string;
-    AccPrevNumber:string;
-    TrnCode:string;
+    AccType?:number
+    TrnCodeDesc:string
+    AccNo:string
+    AccOldNumber:string
+    AccPrevNumber:string
+    TrnCode:string
+}
+
+export interface IWithdrawCreate{
+    AccountTypeCode?:string
+    AccountType?:number
+    OldAccountNo?:number
+    ManualAccountNo?:number
+    AccountNo?:number
+    MemberNo?:number
+    TransactionTypeCode?:string
+    TransactionType?:number
+    VoucherOrChqNo?:string
+    BankChequeNo?:string
+    BankCode?:number
+    BankId?:number
+    SpInstruction?:string
+    TotalAmount?:number
+    AccountDetails?:IAccountDetails
 }

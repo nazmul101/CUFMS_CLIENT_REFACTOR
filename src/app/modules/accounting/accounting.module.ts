@@ -73,12 +73,15 @@ import { AccountBalanceTransferComponent } from './pages/account-balance-transfe
 import { PreviousTransactionTransferReportComponent } from './pages/reports/previous-transaction-transfer-report/previous-transaction-transfer-report.component';
 import { ReceivedPaymentRegisterByidReportComponent } from './pages/reports/received-payment-register-byid-report/received-payment-register-byid-report.component';
 import { DailyReverseGlTransactionComponent } from './pages/daily-reverse-gl-transaction/daily-reverse-gl-transaction.component';
+import { AccountStatementReportComponent } from './pages/reports/account-statement-report/account-statement-report.component';
 import { GlVerifyDailyTransactionComponent } from './pages/gl-verify-daily-transaction/gl-verify-daily-transaction.component';
 import { GeneralJournalTransactionComponent } from './pages/general-journal-transaction/general-journal-transaction.component';
 import { LoanSettlementComponent } from './pages/loan-settlement/loan-settlement.component';
 import { ChequeStatusChangeComponent } from './pages/cheque-status-change/cheque-status-change.component';
 import { ReverseChequeBookComponent } from './pages/reverse-cheque-book/reverse-cheque-book.component';
 import { AccountEditMaintenanceComponent } from './pages/account-edit-maintenance/account-edit-maintenance.component';
+import { MemberCardAuthorizationComponent } from './pages/member-card-authorization/member-card-authorization.component';
+import { BenefitWithdrawalComponent } from './pages/benefit-withdrawal/benefit-withdrawal.component';
 
 @NgModule({
   declarations: [
@@ -150,12 +153,15 @@ import { AccountEditMaintenanceComponent } from './pages/account-edit-maintenanc
     PreviousTransactionTransferReportComponent,
     ReceivedPaymentRegisterByidReportComponent,
     DailyReverseGlTransactionComponent,
+    AccountStatementReportComponent,
     GlVerifyDailyTransactionComponent,
     GeneralJournalTransactionComponent,
     LoanSettlementComponent,
     ChequeStatusChangeComponent,
     ReverseChequeBookComponent,
     AccountEditMaintenanceComponent,
+    MemberCardAuthorizationComponent,
+    BenefitWithdrawalComponent,
   ],
   imports: [
     CommonModule,
