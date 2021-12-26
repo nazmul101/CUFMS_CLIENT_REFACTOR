@@ -13,8 +13,9 @@ import { AccountingService } from './../../services/accounting.service';
 export class AutoRenewalProcessComponent implements OnInit {
   AutoRenewalProcessForm: FormGroup;
   accTypeList = [];
+  accInfoListTypeThree = [];
   accInfoList = [];
-  checkList = [];
+  TotalInterest: number = 0.0;
   AccType: string = '';
   AccShortDescription: string = '';
   AccTypeClass: string = '';
@@ -60,33 +61,34 @@ export class AutoRenewalProcessComponent implements OnInit {
   selectAccountTypeChangeHandler = (e) => {
     this.AccType = e.target.value
     this.accInfoList = [] // empty the list onChange
+    this.accInfoListTypeThree = [] // empty the list onChange
     this.AccountingService.GetAccountInfoForAutoRenewal(+this.AccType).pipe(first()).subscribe((x: any) => {
       this.spinner.hide();
-      console.log('GetAccountInfoForAutoRenewal=====',x );
-      console.log('========',x.AccTypeClass );
+      console.log('GetAccountInfoForAutoRenewal=====', x);
+      console.log('========', x.AccTypeClass);
       //this.accInfoList = x;
       this.AccTypeClass = x.AccTypeClass;
-      if(x.AccTypeDescription == 'Long Term Savings Deposit'){
+      if (x.AccTypeDescription == 'Long Term Savings Deposit') {
         this.AccShortDescription = 'Interest Payable on L.T.S.D'
-      }else if(x.AccTypeDescription == '3 Month Savings Scheme'){
+      } else if (x.AccTypeDescription == '3 Month Savings Scheme') {
         this.AccShortDescription = 'Interest Paid on 3Month FDR'
-      }else if(x.AccTypeDescription == '1 Month Benefit Scheme'){
+      } else if (x.AccTypeDescription == '1 Month Benefit Scheme') {
         this.AccShortDescription = 'Interest Paid on MMS (Monthly)'
-      }else if(x.AccTypeDescription == 'Double Deposit Scheme'){
+      } else if (x.AccTypeDescription == 'Double Deposit Scheme') {
         this.AccShortDescription = 'Int.Payable On Double Deposit Scheme'
-      }else if(x.AccTypeDescription == 'Triple Benefit Scheme'){
+      } else if (x.AccTypeDescription == 'Triple Benefit Scheme') {
         this.AccShortDescription = 'Int.Payable On Triple Benefit Scheme'
       }
 
-      if(x.AccTypeClass == 3){
-        this.showCorresButton  = true
-        this.showVoucherField  = true
-      }else if(x.AccTypeClass == 4){
-        this.showCorresButton  = false
-        this.showVoucherField  = false
-      }else if(x.AccTypeClass == 5){
-        this.showCorresButton  = false
-        this.showVoucherField  = true
+      if (x.AccTypeClass == 3) {
+        this.showCorresButton = true
+        this.showVoucherField = true
+      } else if (x.AccTypeClass == 4) {
+        this.showCorresButton = false
+        this.showVoucherField = false
+      } else if (x.AccTypeClass == 5) {
+        this.showCorresButton = false
+        this.showVoucherField = true
       }
       x.AccProvisionMode == 0 ? this.GlCode = x.AccExpenseGLCode : x.AccProvisionGLCode;
       this.AutoRenewalProcessForm.patchValue({
@@ -99,25 +101,88 @@ export class AutoRenewalProcessComponent implements OnInit {
     });
   }
 
-  CalculateHandler = () =>{
+  CalculateHandler = () => {
     this.spinner.show();
-    this.AccountingService.getAutoRenewalList(+this.AccTypeClass,+this.AccType).pipe(first()).subscribe((x: any) => {
+    this.AccountingService.getAutoRenewalList(+this.AccTypeClass, +this.AccType).pipe(first()).subscribe((x: any) => {
       this.spinner.hide();
-      this.accInfoList = x;
+      if (+this.AccTypeClass == 3) {
+        this.accInfoListTypeThree = x;
+        this.accInfoList = [];
+      } else {
+        this.accInfoList = x;
+        this.accInfoListTypeThree = [];
+      }
+
     }, err => {
       this.spinner.hide();
     });
   }
 
-  checkHandler = (item) =>{
-    // console.log('=======', this.checkList?.length)
+  checkHandler = (item) => {
     item.RecordMark ? item.RecordMark = false : item.RecordMark = true
+    item.RecordMark ? this.TotalInterest += item.CalInterest : this.TotalInterest -= item.CalInterest;
     this.spinner.show();
-    this.AccountingService.UpdateRenewal(+this.AccTypeClass,+item.Id,item.RecordMark ? 1 : 0).pipe(first()).subscribe((x: any) => {
+    this.AccountingService.UpdateRenewal(+this.AccTypeClass, +item.Id, item.RecordMark ? 1 : 0).pipe(first()).subscribe((x: any) => {
       this.spinner.hide();
     }, err => {
       this.spinner.hide();
     });
+  }
+
+  AllMarkHandler = () => {
+    let data = [];
+    if (+this.AccTypeClass == 3) {
+      this.accInfoListTypeThree.map((module: any) => {
+        module['RecordMark'] = true;
+        data.push(module);
+      });
+      this.accInfoListTypeThree = data;
+    } else {
+      let data = [];
+      this.accInfoList.map((module: any) => {
+        module['RecordMark'] = true;
+        data.push(module);
+      });
+      this.accInfoList = data;
+    }
+
+    this.spinner.show();
+    this.AccountingService.BulkUpdateRenewal(data, +this.AccTypeClass).pipe(first())
+    .subscribe(
+      (x: any) => {
+        this.spinner.hide();
+      },
+      (err) => {
+        this.spinner.hide();
+      }
+    );
+  }
+  AllUnMarkHandler = () => {
+    let data = [];
+    if (+this.AccTypeClass == 3) {
+      this.accInfoListTypeThree.map((module: any) => {
+        module['RecordMark'] = false;
+        data.push(module);
+      });
+      this.accInfoListTypeThree = data;
+    } else {
+      let data = [];
+      this.accInfoList.map((module: any) => {
+        module['RecordMark'] = false;
+        data.push(module);
+      });
+      this.accInfoList = data;
+    }
+    this.spinner.show();
+    this.AccountingService.BulkUpdateRenewal(data, +this.AccTypeClass).pipe(first())
+    .subscribe(
+      (x: any) => {
+        this.spinner.hide();
+      },
+      (err) => {
+        this.spinner.hide();
+      }
+    );
   }
 
   PostHandler = () => {
@@ -127,7 +192,7 @@ export class AutoRenewalProcessComponent implements OnInit {
       return;
     }
     this.spinner.show();
-    this.AccountingService.Post(+this.AccTypeClass,+this.VoucherNo,+this.AccType,+this.GlCode).pipe(first()).subscribe((x: any) => {
+    this.AccountingService.Post(+this.AccTypeClass, +this.VoucherNo, +this.AccType, +this.GlCode).pipe(first()).subscribe((x: any) => {
       this.spinner.hide();
       console.log('post update', x)
       if (x.Success) {

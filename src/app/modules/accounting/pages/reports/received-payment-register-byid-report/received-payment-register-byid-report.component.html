@@ -213,13 +213,15 @@
       </button>
     </div>
   </form>
-  <iframe
-    [src]="iFrameUrl"
-    *ngIf="displayIFrame"
-    class="iframeStyle"
-    id="reportIFrame"
-    scrolling="no"
-  >
+  <div class="holds-the-iframe">
+    <iframe
+      [src]="iFrameUrl"
+      *ngIf="displayIFrame"
+      class="iframeStyle"
+      id="reportIFrame"
+      scrolling="no"
     >
-  </iframe>
+      >
+    </iframe>
+  </div>
 </app-accounting-wrapper>

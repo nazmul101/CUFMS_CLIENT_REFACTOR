@@ -24,4 +24,36 @@ export class LoanInfoReportService {
       )
     );
   }
+
+  public GetMemberDetailsByOldAccNo(cdata: any, mdata: any, idata: any) {
+    return this.httpClient.get(
+      createUrl(
+        `Reports/LoanInfoReport/GetMemberDetailsByOldAccNo?AccType=${cdata}&AccOldNumber=${mdata}&IsActive=${idata}`
+      )
+    );
+  }
+
+  public GetMemberDetailsByAccNo(cdata: any, mdata: any, idata: any) {
+    return this.httpClient.get(
+      createUrl(
+        `Reports/LoanInfoReport/GetMemberDetailsByAccNo?AccType=${cdata}&AccNumber=${mdata}&IsActive=${idata}`
+      )
+    );
+  }
+
+  public GetMemberDetailsByMemNo(cdata: any, mdata: any, idata: any) {
+    return this.httpClient.get(
+      createUrl(
+        `Reports/LoanInfoReport/GetMemberDetailsByMemNo?AccType=${cdata}&MemNumber=${mdata}&IsActive=${idata}`
+      )
+    );
+  }
+
+  public GetAccountInfo(cdata: any, mdata: any, idata: any) {
+    return this.httpClient.get(
+      createUrl(
+        `Reports/LoanInfoReport/GetAccountInfo?AccType=${cdata}&MemNumber=${mdata}&IsActive=${idata}`
+      )
+    );
+  }
 }

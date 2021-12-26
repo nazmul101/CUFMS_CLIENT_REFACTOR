@@ -61,12 +61,15 @@ import { PreviousTransactionTransferReportComponent } from './pages/reports/prev
 //import { ChequeStatusChangeComponent } from './pages/cheque-status-change/cheque-status-change.component';
 import { ReceivedPaymentRegisterByidReportComponent } from './pages/reports/received-payment-register-byid-report/received-payment-register-byid-report.component';
 import { DailyReverseGlTransactionComponent } from './pages/daily-reverse-gl-transaction/daily-reverse-gl-transaction.component';
+import { AccountStatementReportComponent } from './pages/reports/account-statement-report/account-statement-report.component';
 import { GlVerifyDailyTransactionComponent } from './pages/gl-verify-daily-transaction/gl-verify-daily-transaction.component';
 import { GeneralJournalTransactionComponent } from './pages/general-journal-transaction/general-journal-transaction.component';
 import { LoanSettlementComponent } from './pages/loan-settlement/loan-settlement.component';
 import { ChequeStatusChangeComponent } from './pages/cheque-status-change/cheque-status-change.component';
 import { ReverseChequeBookComponent } from './pages/reverse-cheque-book/reverse-cheque-book.component';
+import { AccountEditMaintenanceComponent } from './pages/account-edit-maintenance/account-edit-maintenance.component';
 import { MemberCardAuthorizationComponent } from './pages/member-card-authorization/member-card-authorization.component';
+import { BenefitWithdrawalComponent } from './pages/benefit-withdrawal/benefit-withdrawal.component';
 
 const routes: Routes = [
   { path: '', component: AccountingComponent },
@@ -92,6 +95,10 @@ const routes: Routes = [
   {
     path: 'account-opening-maintenance',
     component: AccountOpeningMaintenanceComponent,
+  },
+  {
+    path: 'account-edit-maintenance',
+    component: AccountEditMaintenanceComponent,
   },
   { path: 'new-loan-application', component: NewLoanApplicationComponent },
   {
@@ -168,7 +175,10 @@ const routes: Routes = [
   },
   { path: 'auto-benefit-transfer', component: AutoBenefitTransferComponent },
   { path: 'account-transfer', component: AccountTransferComponent },
-  { path: 'a/c-to-a/c-balance-transfer', component: AccountBalanceTransferComponent },
+  {
+    path: 'a/c-to-a/c-balance-transfer',
+    component: AccountBalanceTransferComponent,
+  },
   {
     path: 'auto-anniversary-process',
     component: AutoAnniversaryProcessingComponent,
@@ -253,12 +263,12 @@ const routes: Routes = [
     component: ChequeStatusChangeComponent,
   },
   {
-    path:"verify-daily-gl-transaction",
-    component:GlVerifyDailyTransactionComponent,
+    path: 'verify-daily-gl-transaction',
+    component: GlVerifyDailyTransactionComponent,
   },
   {
-    path:"general-journal-transactions",
-    component:GeneralJournalTransactionComponent,
+    path: 'general-journal-transactions',
+    component: GeneralJournalTransactionComponent,
   },
   {
     path: 'received-&-payment-register-by-id.',
@@ -269,9 +279,10 @@ const routes: Routes = [
     component: DailyReverseGlTransactionComponent,
   },
   {
-    path: 'loan-settlement',
-    component: LoanSettlementComponent,
+    path: 'account-statement',
+    component: AccountStatementReportComponent,
   },
+  { path: 'loan-settlement', component: LoanSettlementComponent },
   {
     path: 'reverse-cheque-book',
     component: ReverseChequeBookComponent,
@@ -279,7 +290,11 @@ const routes: Routes = [
   {
     path: 'member-card-authorization',
     component: MemberCardAuthorizationComponent,
-  }
+  },
+  {
+    path: 'interest-benefit-withdrawal',
+    component: BenefitWithdrawalComponent,
+  },
 ];
 
 @NgModule({
