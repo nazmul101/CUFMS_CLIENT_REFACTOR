@@ -165,6 +165,18 @@ export class AccountingService {
     return this.httpClient.get(createUrl(`Accounting/AutoProcessing/RenewalList?ClassType=${ClassType}&&AccType=${AccType}`));
   }
 
+  public UpdateRenewal(ClassType,Id,RecordMark) {
+    return this.httpClient.get(createUrl(`Accounting/AutoProcessing/UpdateRenewal?ClassType=${ClassType}&&Id=${Id}&&RecordMark=${RecordMark}`));
+  }
+
+  public Post(ClassType,VchNo,AccType,GlCode) {
+    return this.httpClient.get(createUrl(`Accounting/AutoProcessing/PostRenewal?ClassType=${ClassType}&&VchNo=${VchNo}&&AccType=${AccType}&&GlCode=${GlCode}`));
+  }
+
+  public BulkUpdateRenewal(data, ClassType) {
+    return this.httpClient.post(createUrl(`Accounting/AutoProcessing/BulkUpdateRenewal?ClassType=${ClassType}`),data);
+  }
+
  
 
   public GetAccountInfoForAutoRenewal(id) {

@@ -10,7 +10,13 @@ import { AccountOpenInputHelp, IAccountOpenCreate, IAccountOpenMemberDetails, IA
 @Injectable({
     providedIn: 'root'
   })
+ 
   export class AccountOpenService {
+    MemNo: number;
+    AccNo: string;
+    MemType: number;
+    AccType : number;
+    checkTemp: boolean = false;
     readonly apiAction=environment.baseUrl+"Accounting/AccountOpenMaintenance/";
     
     constructor(private httpClient: HttpClient) { }
@@ -23,12 +29,24 @@ import { AccountOpenInputHelp, IAccountOpenCreate, IAccountOpenMemberDetails, IA
       return this.httpClient.get<IAccountOpenViewModel>(this.apiAction+"OnAccountTypeChange?accTypeId="+accTypeId);
     }
 
+    public EditAccountTypeChange(accTypeId:number,MemNo:number,MemType:number) {
+      return this.httpClient.get<IAccountOpenViewModel>(this.apiAction+`OnEditAccountTypeChange?accTypeId=${+accTypeId}&&MemNo=${MemNo}&&MemType=${MemType}`);
+    }
+
     public GetDetailsByMember(memNo:number): Observable<IAccountOpenMemberDetails> {
       return this.httpClient.get<IAccountOpenMemberDetails>(this.apiAction+"GetDetailsByMember?memNo="+memNo).pipe(retry(1));
     }
     
     public Submit(data:IAccountOpenCreate): Observable<ApiResponse> {
       return this.httpClient.post<ApiResponse>(this.apiAction+"Submit",data).pipe(retry(1));
+    }
+
+    public OnDepositAmountChange(data) {
+      return this.httpClient.post<any>(this.apiAction+"OnDepositAmountChange",data).pipe(retry(1));
+    }
+
+    public OnPeriodChange(data) {
+      return this.httpClient.post<any>(this.apiAction+"OnPeriodChange",data).pipe(retry(1));
     }
 
   }

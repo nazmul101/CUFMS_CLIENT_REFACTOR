@@ -8,6 +8,7 @@ import { MemberAutoAccountOpeningModel } from '../models/member-application.mode
 })
 export class ApproveMemberApplicationService {
   memberInformation = [];
+  nomineeAccNo:string;
 
   constructor(private httpClient: HttpClient) { }
 
@@ -64,6 +65,10 @@ export class ApproveMemberApplicationService {
     return this.httpClient.post(createUrl(`Accounting/MemberApplicationApprove/NomineeAdd`), body);
   }
 
+  public nomineeAddTemp (body){
+    console.log("Coming here");
+    return this.httpClient.post(createUrl(`Accounting/MemberApplicationApprove/TempNomineeAdd`), body);
+  }
 
   public getNomineeInfo() {
     return this.httpClient.get(createUrl(`Accounting/MemberApplicationApprove/GetNomineeList`));

@@ -63,26 +63,37 @@
       </div>
     </div>
     <div class="col-md-8 mx-auto mt-5">
-      <button type="button" class="btn mt-3" (click)="insertDetails()">Submit</button>
-      <button type="button" class="btn mt-3 ml-5" (click)="getTableReportData()">View</button>
+      <button type="button" class="btn mt-3" (click)="insertDetails()">
+        Submit
+      </button>
+      <button
+        type="button"
+        class="btn mt-3 ml-5"
+        (click)="getTableReportData()"
+      >
+        View
+      </button>
     </div>
   </form>
-  <div *ngIf="chequeDetails.length != 0 && displayTabularData" class="mx-auto mt-1 mt-5 col-md-8 set-height">
+  <div
+    *ngIf="chequeDetails.length != 0 && displayTabularData"
+    class="mx-auto mt-1 mt-5 col-md-8 set-height"
+  >
     <table id="Data">
-        <tr>
-            <th>Chq. Prefix</th>
-            <th>Chq.No.</th>
-            <th>Issue Date</th>
-            <th>Chq.Status</th>
-            <th>Status Date</th>
-        </tr>
-        <tr *ngFor="let item of chequeDetails">
-            <td>{{item.ChqeFx}}</td>
-            <td>{{item.ChqSlNo}}</td>
-            <td>{{item.ChqBIssDt}}</td>
-            <td>{{item.ChqPStatDesc}}</td>
-            <td></td>
-        </tr>
+      <tr>
+        <th>Chq. Prefix</th>
+        <th>Chq.No.</th>
+        <th>Issue Date</th>
+        <th>Chq.Status</th>
+        <th>Status Date</th>
+      </tr>
+      <tr *ngFor="let item of chequeDetails">
+        <td>{{ item.ChqeFx }}</td>
+        <td>{{ item.ChqSlNo }}</td>
+        <td>{{ item.ChqBIssDt }}</td>
+        <td>{{ item.ChqPStatDesc }}</td>
+        <td></td>
+      </tr>
     </table>
-</div>
+  </div>
 </app-accounting-wrapper>

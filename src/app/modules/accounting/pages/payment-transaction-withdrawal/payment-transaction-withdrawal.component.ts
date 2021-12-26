@@ -1,13 +1,16 @@
 import { Component, OnDestroy, OnInit } from '@angular/core';
 import { FormBuilder, FormControl, FormGroup, Validators } from '@angular/forms';
+import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { NgxSpinnerService } from 'ngx-spinner';
 import { ToastrService } from 'ngx-toastr';
 import { Subject } from 'rxjs';
 import { takeUntil } from 'rxjs/operators';
 import { SelectListFilter } from 'src/app/filters/select-list-filter';
 import { PaymentWithdrawalService } from 'src/app/services/payment-withdrawal.service';
-import { IAccountDetails, WithdrawalInputHelpViewModel } from '../../models/payment-withdrawal.model';
+import { IAccountDetails, IWithdrawCreate, WithdrawalInputHelpViewModel } from '../../models/payment-withdrawal.model';
 import { PaymentWithdrawalEventService } from '../../services/payment-withdrawal-event-service';
+import { AddNomineeComponent } from '../approve-member-application/auto-new-account-openning/add-nominee/add-nominee.component';
+import { CounterChequeBookComponent } from '../counter-cheque-book/counter-cheque-book.component';
 
 @Component({
   selector: 'app-payment-transaction-withdrawal',
@@ -24,6 +27,7 @@ export class PaymentTransactionWithdrawalComponent implements OnInit , OnDestroy
   constructor(private fb: FormBuilder,
     private toaster: ToastrService,
     private pService: PaymentWithdrawalService,
+    private modalService: NgbModal,
     private spinner: NgxSpinnerService) {
       this.detailsData={
         Success:true
@@ -46,13 +50,16 @@ export class PaymentTransactionWithdrawalComponent implements OnInit , OnDestroy
       AccountType: new FormControl('0'),
       OldAccountNo: new FormControl(''),
       ManualAccountNo: new FormControl(''),
+      AccountNo: new FormControl(''),
       MemberNo: new FormControl(''),
       TransactionTypeCode: new FormControl(''),
       TransactionType: new FormControl('0'),
       VoucherOrChqNo: new FormControl(''),
       BankChequeNo:new FormControl(''),
       BankCode:new FormControl(''),
-      BankId:new FormControl('0')
+      BankId:new FormControl('0'),
+      SpInstruction: new FormControl(''),
+      TotalAmount:new FormControl(0)
     });
   }
 
@@ -81,6 +88,7 @@ export class PaymentTransactionWithdrawalComponent implements OnInit , OnDestroy
       this.spinner.hide();
       this.detailsData=data;
       this.paymentWithdrawalForm.controls['OldAccountNo'].setValue(data.OldAccountNo);
+      this.paymentWithdrawalForm.controls['AccountNo'].setValue(data.AccountNo);
       if(!data.Success){
         this.toaster.warning(data.Message);
       }
@@ -93,8 +101,37 @@ export class PaymentTransactionWithdrawalComponent implements OnInit , OnDestroy
     this.paymentWithdrawalForm.controls['BankCode'].setValue(item!=null?item.Id.toString():'');
   }
 
-  onCreate():void{
-
+  private getFormValue():IWithdrawCreate{
+    var fValue=this.paymentWithdrawalForm.value as IWithdrawCreate;
+    fValue.AccountDetails=this.detailsData;
+    return fValue;
   }
+
+  onCreate():void{
+    if (this.paymentWithdrawalForm.invalid) {
+      this.toaster.warning('Please fill all the required field!');
+      return;
+    }
+    this.spinner.show();
+    var fValue=this.getFormValue();
+     this.pService.Submit(fValue).pipe(takeUntil(this.destroy$)).subscribe(data => {
+       this.spinner.hide();
+       if(data.Success){
+        this.toaster.success("Transaction Successfully posted");
+        location.reload();
+       }
+       else{
+        this.toaster.warning(data.Message);
+       }
+       
+     });
+  }
+  
+  callChequebookModal() {
+    alert("Here")
+     const modalRef = this.modalService.open(AddNomineeComponent,
+       { size: 'lg', backdrop: 'static', keyboard: false, windowClass:'my-modal' });
+   }
+ 
 
 }
