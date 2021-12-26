@@ -66,6 +66,7 @@ import { GeneralJournalTransactionComponent } from './pages/general-journal-tran
 import { LoanSettlementComponent } from './pages/loan-settlement/loan-settlement.component';
 import { ChequeStatusChangeComponent } from './pages/cheque-status-change/cheque-status-change.component';
 import { ReverseChequeBookComponent } from './pages/reverse-cheque-book/reverse-cheque-book.component';
+import { YeGeneralJournalTransactionComponent } from './pages/ye-general-journal-transaction/ye-general-journal-transaction.component';
 
 const routes: Routes = [
   { path: '', component: AccountingComponent },
@@ -274,6 +275,10 @@ const routes: Routes = [
   {
     path: 'reverse-cheque-book',
     component: ReverseChequeBookComponent,
+  },
+  {
+    path:'ye-general-journal-transactions',
+    component:YeGeneralJournalTransactionComponent,
   }
 ];
 

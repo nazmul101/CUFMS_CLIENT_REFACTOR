@@ -127,7 +127,7 @@
               <button type="button" (click)="allUpdate()"  class="btn ml-5">Update</button>
             </div>
             <div class="col-md-2 ml-0 pl-1">
-              <button type="button" class="btn ml-5">Cancel</button>
+              <button type="button" (click)="cancelPage()" class="btn ml-5">Cancel</button>
             </div>
             <div class="col-md-2 ml-0 pl-1">
               <button type="button" (click)="exitPage()" class="btn ml-5">Exit</button>
@@ -150,6 +150,30 @@
             <button class="btn btn-danger" (click)="modalNo()">No</button>
           </div>
         </div>
+
+        <div *ngIf="TransactionGridViewInfo.length != 0" class="mx-auto mt-1 mt-5 col-md-10 set-height">
+          <table id="Data">
+              <tr>
+                  <th>Vch.No.</th>
+                  <th>GL Code</th>
+                  <th class="text-left">Name of Account Head</th>
+                  <th class="text-left">Description</th>
+                  <th class="text-right">Debit</th>
+                  <th class="text-right">Credit</th>
+                  <th>Trn.Type</th>
+              </tr>
+              <tr *ngFor="let item of TransactionGridViewInfo">
+                  <td class="text-center">{{item.VchNo}}</td>
+                  <td class="text-center">{{item.GLAccNo}}</td>
+                  <td>{{item.GLAccDesc}}</td>
+                  <td>{{item.TrnDesc}}</td>
+                  <td class="text-right">{{item.GLDebitAmt}}</td>
+                  <td class="text-right">{{item.GLCreditAmt}}</td>
+                  <td class="text-center">{{item.TrnTypeDes}}</td>
+              </tr>
+          </table>
+        </div>
+
     </form>
     
     
