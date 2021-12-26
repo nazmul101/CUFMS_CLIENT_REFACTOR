@@ -1,5 +1,6 @@
 import { Component, OnDestroy, OnInit } from '@angular/core';
 import { FormBuilder, FormControl, FormGroup, Validators } from '@angular/forms';
+import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { NgxSpinnerService } from 'ngx-spinner';
 import { ToastrService } from 'ngx-toastr';
 import { Subject } from 'rxjs';
@@ -8,6 +9,8 @@ import { SelectListFilter } from 'src/app/filters/select-list-filter';
 import { PaymentWithdrawalService } from 'src/app/services/payment-withdrawal.service';
 import { IAccountDetails, IWithdrawCreate, WithdrawalInputHelpViewModel } from '../../models/payment-withdrawal.model';
 import { PaymentWithdrawalEventService } from '../../services/payment-withdrawal-event-service';
+import { AddNomineeComponent } from '../approve-member-application/auto-new-account-openning/add-nominee/add-nominee.component';
+import { CounterChequeBookComponent } from '../counter-cheque-book/counter-cheque-book.component';
 
 @Component({
   selector: 'app-payment-transaction-withdrawal',
@@ -24,6 +27,7 @@ export class PaymentTransactionWithdrawalComponent implements OnInit , OnDestroy
   constructor(private fb: FormBuilder,
     private toaster: ToastrService,
     private pService: PaymentWithdrawalService,
+    private modalService: NgbModal,
     private spinner: NgxSpinnerService) {
       this.detailsData={
         Success:true
@@ -122,5 +126,12 @@ export class PaymentTransactionWithdrawalComponent implements OnInit , OnDestroy
        
      });
   }
+  
+  callChequebookModal() {
+    alert("Here")
+     const modalRef = this.modalService.open(AddNomineeComponent,
+       { size: 'lg', backdrop: 'static', keyboard: false, windowClass:'my-modal' });
+   }
+ 
 
 }

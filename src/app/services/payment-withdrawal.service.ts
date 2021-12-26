@@ -27,6 +27,10 @@ import { IAccountDetails, IWithdrawCreate, WithdrawalInputHelpViewModel, Withdra
     public Submit(data:IWithdrawCreate): Observable<ApiResponse> {
       return this.httpClient.post<ApiResponse>(this.apiAction+"Submit",data).pipe(retry(1));
     }
+    
+    public onVoucherNoChange(data:WithdrawalViewModel): Observable<ApiResponse> {
+      return this.httpClient.post<ApiResponse>(this.apiAction+"OnVoucherChange",data).pipe(retry(1));
+    }
 
   }
   
