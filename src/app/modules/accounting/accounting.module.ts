@@ -82,6 +82,7 @@ import { ReverseChequeBookComponent } from './pages/reverse-cheque-book/reverse-
 import { AccountEditMaintenanceComponent } from './pages/account-edit-maintenance/account-edit-maintenance.component';
 import { MemberCardAuthorizationComponent } from './pages/member-card-authorization/member-card-authorization.component';
 import { BenefitWithdrawalComponent } from './pages/benefit-withdrawal/benefit-withdrawal.component';
+import { ChequeBookCounterComponent } from './pages/counter-cheque-book/cheque-book-counter/cheque-book-counter.component';
 
 @NgModule({
   declarations: [
@@ -162,6 +163,7 @@ import { BenefitWithdrawalComponent } from './pages/benefit-withdrawal/benefit-w
     AccountEditMaintenanceComponent,
     MemberCardAuthorizationComponent,
     BenefitWithdrawalComponent,
+    ChequeBookCounterComponent,
   ],
   imports: [
     CommonModule,

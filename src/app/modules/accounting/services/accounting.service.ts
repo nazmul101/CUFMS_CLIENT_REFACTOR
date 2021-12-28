@@ -6,6 +6,8 @@ import { HttpClient } from '@angular/common/http';
   providedIn: 'root',
 })
 export class AccountingService {
+  showHideDiv: boolean = true;
+  showDiv:boolean = false;
   constructor(private httpClient: HttpClient) {}
 
   public getPostOfficeInfo() {
