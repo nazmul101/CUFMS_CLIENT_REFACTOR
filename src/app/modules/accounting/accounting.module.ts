@@ -84,6 +84,7 @@ import { AccountEditMaintenanceComponent } from './pages/account-edit-maintenanc
 import { MemberCardAuthorizationComponent } from './pages/member-card-authorization/member-card-authorization.component';
 import { BenefitWithdrawalComponent } from './pages/benefit-withdrawal/benefit-withdrawal.component';
 import { MemberPersonnalLedgerDetailReportComponent } from './pages/reports/member-personnal-ledger-detail-report/member-personnal-ledger-detail-report.component';
+import { MemberRelationInformationReportComponent } from './pages/reports/member-relation-information-report/member-relation-information-report.component';
 
 @NgModule({
   declarations: [
@@ -166,6 +167,7 @@ import { MemberPersonnalLedgerDetailReportComponent } from './pages/reports/memb
     MemberCardAuthorizationComponent,
     BenefitWithdrawalComponent,
     MemberPersonnalLedgerDetailReportComponent,
+    MemberRelationInformationReportComponent,
   ],
   imports: [
     CommonModule,
