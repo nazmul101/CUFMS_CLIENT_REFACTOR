@@ -69,6 +69,7 @@ import { ChequeStatusChangeComponent } from './pages/cheque-status-change/cheque
 import { ReverseChequeBookComponent } from './pages/reverse-cheque-book/reverse-cheque-book.component';
 import { MemberCardAuthorizationComponent } from './pages/member-card-authorization/member-card-authorization.component';
 import { BenefitWithdrawalComponent } from './pages/benefit-withdrawal/benefit-withdrawal.component';
+import { MemberPersonnalLedgerDetailReportComponent } from './pages/reports/member-personnal-ledger-detail-report/member-personnal-ledger-detail-report.component';
 
 const routes: Routes = [
   { path: '', component: AccountingComponent },
@@ -289,6 +290,10 @@ const routes: Routes = [
   {
     path: 'interest-benefit-withdrawal',
     component: BenefitWithdrawalComponent,
+  },
+  {
+    path: 'member-personnal-ledger-detail',
+    component: MemberPersonnalLedgerDetailReportComponent,
   },
 ];
 
