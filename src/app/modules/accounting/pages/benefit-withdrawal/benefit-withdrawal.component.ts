@@ -78,8 +78,9 @@ import { IInterestAccountDetails, IInterestTransactionModel, InterestAccountView
     this.pService.GetDetailsByMember(fValue).pipe(takeUntil(this.destroy$)).subscribe(data => {
       this.spinner.hide();
       this.detailsData=data;
-      this.ReloadTransactions(data.GroupAccounts);
       this.interestWithdrawalForm.controls['MemType'].setValue(data.MemType);
+      this.accountDetailsData=data.AccountDetails;
+      this.interestWithdrawalForm.controls['AccountNo'].setValue(data.AccountDetails.AccountNo);
       if(!data.Success){
         this.toaster.warning(data.Message);
       }
@@ -195,6 +196,26 @@ import { IInterestAccountDetails, IInterestTransactionModel, InterestAccountView
     });
   }
 
+  onAmountChange(i: number, x: FormGroup): void {
+    var fValue=this.getFormValue() as InterestWithdrawCreateModel;
+    fValue.AccountDetails=this.accountDetailsData;
+    var item = x.value as IInterestTransactionModel;
+    fValue.Transactions[i].Selected = true;
+    fValue.Transactions[i].TrnAmount = item.TrnAmount;
+    this.pService
+      .OnAmountChange(fValue)
+      .pipe(takeUntil(this.destroy$))
+      .subscribe((r) => {
+        if (r.Success) {
+          this.detailsData.Transactions = r.Transactions;
+          this.ReloadTransactions(r.Transactions);
+        } else {
+          this.toaster.warning(r.Message);
+        }
+      });
+  }
+
+  
   onCreate():void{
     if (this.interestWithdrawalForm.invalid) {
       this.toaster.warning('Please fill all the required field!');

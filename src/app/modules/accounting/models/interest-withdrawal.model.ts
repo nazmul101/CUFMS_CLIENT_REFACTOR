@@ -112,5 +112,11 @@ export interface IInterestAccountDetails{
     CorrAccountHoldBalanceCr?:string
     CorrAccountLienAmount?:string
 
+    AccBenefitDate?:string
+    MonthlyBenefit?:string
+    FixedDepositAmount?:string
+    NoOfBenefit?:string
+    AvailableBenefit?:string
+
 }
 

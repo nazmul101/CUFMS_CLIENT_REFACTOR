@@ -11,6 +11,8 @@ import { takeUntil } from 'rxjs/operators';
 import { AccountOpenInputHelp, IAccountOpenCreate, IAccountOpenViewModel } from '../../models/account-open.model';
 import { AccountOpenService } from 'src/app/services/account-open.service';
 import { SelectListFilter } from 'src/app/filters/select-list-filter';
+import { AddNomineeComponent } from '../approve-member-application/auto-new-account-openning/add-nominee/add-nominee.component';
+import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 
 @Component({
   selector: 'app-account-opening-maintenance',
@@ -23,10 +25,12 @@ export class AccountOpeningMaintenanceComponent implements OnInit, OnDestroy {
   public inputHelpData: AccountOpenInputHelp = new AccountOpenInputHelp();
   public accountViewModel: IAccountOpenViewModel = new IAccountOpenViewModel();
   MemType: any = '';
+  showNomiBtn: boolean = false;
 
   constructor(private fb: FormBuilder,
     private toaster: ToastrService,
     private pService: AccountOpenService,
+    private modalService: NgbModal,
     private spinner: NgxSpinnerService) { }
 
   ngOnInit(): void {
@@ -83,6 +87,7 @@ export class AccountOpeningMaintenanceComponent implements OnInit, OnDestroy {
     var fValue = this.accountOpenForm.value;
     this.pService.GetDetailsByMember(fValue.MemberNo).pipe(takeUntil(this.destroy$)).subscribe(data => {
       this.spinner.hide();
+      console.log("this is data", data)
       this.accountOpenForm.controls['MemberName'].setValue(data.MemberName);
       this.MemType = data.MemType;
       if (!data.Success) {
@@ -93,6 +98,7 @@ export class AccountOpeningMaintenanceComponent implements OnInit, OnDestroy {
 
   onAccountTypeChange(value: number): void {
     this.spinner.show();
+    this.showNomiBtn = true;
     var item = new SelectListFilter().getItem(this.inputHelpData.AccountTypeList, value);
     this.accountOpenForm.controls['AccountTypeId'].setValue(item != null ? item.Id : 0);
     this.accountOpenForm.controls['AccountTypeCode'].setValue(item != null ? item.Id.toString() : '');
@@ -218,5 +224,15 @@ export class AccountOpeningMaintenanceComponent implements OnInit, OnDestroy {
     });
   }
 
+  callNomineeModal(event:any) {
+   this.pService.checkTemp = true;
+   this.pService.MemNo = this.accountOpenForm.value.MemberNo;
+   this.pService.AccNo = this.accountOpenForm.value.CorrAccountNo;
+   this.pService.MemType = this.MemType;
+   this.pService.AccType = this.accountOpenForm.value.AccountTypeCode;
+
+    const modalRef = this.modalService.open(AddNomineeComponent,
+      { size: 'lg', backdrop: 'static', keyboard: false, windowClass:'my-modal' });
+  }
 
 }

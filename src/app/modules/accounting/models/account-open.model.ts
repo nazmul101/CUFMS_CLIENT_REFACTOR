@@ -62,6 +62,11 @@ export class IAccountOpenViewModel {
     AccessT3?: number
     MemberNo?: number
     OpenDate?: string
+    AccountNo?: string
+    Status?: string
+    CorrAccountNo?: string
+    CorrAccountTitle?: string
+    OldAccountNo?: string
 
     ShowMemberNo?: boolean = false
     ShowOpenDate?: boolean = false

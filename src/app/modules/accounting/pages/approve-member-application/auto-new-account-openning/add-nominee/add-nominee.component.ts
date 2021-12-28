@@ -8,6 +8,7 @@ import { Subject } from 'rxjs';
 import { first, takeUntil } from 'rxjs/operators';
 import { GenerateNewAccountModel, IVillageDetails, MemberApplicationInputHelp, NomineeDataModel } from 'src/app/modules/accounting/models/member-application.model';
 import { ApproveMemberApplicationService } from 'src/app/modules/accounting/services/approve-member-application.service';
+import { AccountOpenService } from 'src/app/services/account-open.service';
 import { MemberApplicationService } from 'src/app/services/member-application.service';
 
 @Component({
@@ -30,9 +31,11 @@ export class AddNomineeComponent implements OnInit {
   updateButtonState: boolean = false;
   submitButtonState: boolean = true;
 
+
   constructor(
     private route: ActivatedRoute,
     private approveMemberApplicationService: ApproveMemberApplicationService,
+    private accountOpenService: AccountOpenService,
     private spinner: NgxSpinnerService,
     private router: Router,
     private applicationService: MemberApplicationService,
@@ -53,6 +56,7 @@ export class AddNomineeComponent implements OnInit {
       this.inputHelpData = data;
       console.log('this is value of line 63', data);
     });
+ 
   }
   private initializeForm() {
     (this.nomineeForm = new FormGroup({
@@ -85,6 +89,10 @@ export class AddNomineeComponent implements OnInit {
   }
 
   saveNominee = () => {
+    if(this.accountOpenService.checkTemp){
+      this.saveNomineeTemp();
+    }
+    console.log("This is nominee");
     var n = new NomineeDataModel();
     n.AccNo = this.approveMemberApplicationService.nomineeAccNo;
     n.NomineeName = this.nomineeForm.value.NomineeName;
@@ -203,6 +211,43 @@ export class AddNomineeComponent implements OnInit {
           }
         );
     }
+  };
+
+  saveNomineeTemp = () => {
+   console.log("this is temp nominee");
+    var n = new NomineeDataModel();
+    n.AccNo = this.accountOpenService.AccNo;
+    n.MemNo = this.accountOpenService.MemNo;
+    n.AccType = this.accountOpenService.AccType;
+    n.MemType = this.accountOpenService.MemType;
+    n.NomineeName = this.nomineeForm.value.NomineeName;
+    n.PreAddressLine1 = this.nomineeForm.value.PreAddressLine1;
+    n.PreVillage = this.nomineeForm.value.PreVillage;
+    n.PreVillageCode = this.nomineeForm.value.PreVillageCode;
+    n.PreTelephone = this.nomineeForm.value.PreTelephone;
+    n.PreMobile = this.nomineeForm.value.PreMobile;
+    n.PreEmail = this.nomineeForm.value.PreEmail;
+    n.SharePer = this.nomineeForm.value.SharePer;
+    n.Relation = this.nomineeForm.value.Relation;
+    this.submitButtonState = false;
+    this.updateButtonState = true;
+    this.spinner.show();
+    this.approveMemberApplicationService
+      .nomineeAddTemp(n)
+      .pipe(first())
+      .subscribe(
+        (x: any[]) => {
+          this.initializeForm();
+          this.nomineeVillage = { VillageCode: 0 };
+         // this.getNomineeList();
+          this.spinner.hide();
+          this.toastr.success('Nominee Information Saved !', 'Success');
+        },
+        (err) => {
+          this.spinner.hide();
+          this.toastr.error('Something Went Wrong !', 'Error');
+        }
+      );
   };
     
 }

@@ -117,7 +117,7 @@
                         <input class="form-control" readonly formControlName="PayTypeDes">
                       </div>
                       <div class="col-md-2">
-                        <input class="form-control" readonly type="text" formControlName="TrnAmount">
+                        <input class="form-control" type="text" formControlName="TrnAmount" (change)="onAmountChange(i, item)">
                       </div>
                       
                     </div>
@@ -197,55 +197,55 @@
                     <div class="form-group row">
                         <label class="col-md-6 col-form-label">Maturity Date :</label>
                         <div class="col-md-6">
-                           <div class="col-form-label">{{accountDetailsData.OpenDate}}</div>
+                           <div class="col-form-label">{{accountDetailsData.MatruityDate}}</div>
                         </div>
                     </div>
                     <div class="form-group row">
                         <label class="col-md-6 col-form-label">Benefit Date :</label>
                         <div class="col-md-6">
-                           <div class="col-form-label">{{accountDetailsData.OpenDate}}</div>
+                           <div class="col-form-label">{{accountDetailsData.AccBenefitDate}}</div>
                         </div>
                     </div>
                     <div class="form-group row">
                         <label class="col-md-6 col-form-label">Fixed Deposit Amount :</label>
                         <div class="col-md-6">
-                           <div class="col-form-label"></div>
+                           <div class="col-form-label">{{accountDetailsData.FixedDepositAmount}}</div>
                         </div>
                     </div>
                     <div class="form-group row">
                         <label class="col-md-6 col-form-label">No. of Benefit :</label>
                         <div class="col-md-6">
-                           <div class="col-form-label"></div>
+                           <div class="col-form-label">{{accountDetailsData.NoOfBenefit}}</div>
                         </div>
                     </div>
                     <div class="form-group row">
                         <label class="col-md-6 col-form-label">Monthly Benefit :</label>
                         <div class="col-md-6">
-                           <div class="col-form-label"></div>
+                           <div class="col-form-label">{{accountDetailsData.MonthlyBenefit}}</div>
                         </div>
                     </div>
                     <div class="form-group row">
                         <label class="col-md-6 col-form-label">Available Benefit :</label>
                         <div class="col-md-6">
-                           <div class="col-form-label"></div>
+                           <div class="col-form-label">{{accountDetailsData.AvailableBenefit}}</div>
                         </div>
                     </div>
                     <div class="form-group row">
                         <label class="col-md-6 col-form-label">Corr. Account No. :</label>
                         <div class="col-md-6">
-                           <div class="col-form-label"></div>
+                           <div class="col-form-label">{{accountDetailsData.CorrAccountNo}}</div>
                         </div>
                     </div>
                     <div class="form-group row">
                         <label class="col-md-6 col-form-label">Corr. Account Balance :</label>
                         <div class="col-md-6">
-                           <div class="col-form-label"></div>
+                           <div class="col-form-label">{{accountDetailsData.CorrAccountBalance}}</div>
                         </div>
                     </div>
                     <div class="form-group row">
                         <label class="col-md-6 col-form-label">Corr. A/C Lien Amount :</label>
                         <div class="col-md-6">
-                           <div class="col-form-label"></div>
+                           <div class="col-form-label">{{accountDetailsData.CorrAccountLienAmount}}</div>
                         </div>
                     </div>
                     <div class="form-group row">

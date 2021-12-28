@@ -79,6 +79,8 @@ import { GeneralJournalTransactionComponent } from './pages/general-journal-tran
 import { LoanSettlementComponent } from './pages/loan-settlement/loan-settlement.component';
 import { ChequeStatusChangeComponent } from './pages/cheque-status-change/cheque-status-change.component';
 import { ReverseChequeBookComponent } from './pages/reverse-cheque-book/reverse-cheque-book.component';
+import { YeGeneralJournalTransactionComponent } from './pages/ye-general-journal-transaction/ye-general-journal-transaction.component';
+import { AccountEditMaintenanceComponent } from './pages/account-edit-maintenance/account-edit-maintenance.component';
 import { MemberCardAuthorizationComponent } from './pages/member-card-authorization/member-card-authorization.component';
 import { BenefitWithdrawalComponent } from './pages/benefit-withdrawal/benefit-withdrawal.component';
 import { MemberPersonnalLedgerDetailReportComponent } from './pages/reports/member-personnal-ledger-detail-report/member-personnal-ledger-detail-report.component';
@@ -159,6 +161,8 @@ import { MemberPersonnalLedgerDetailReportComponent } from './pages/reports/memb
     LoanSettlementComponent,
     ChequeStatusChangeComponent,
     ReverseChequeBookComponent,
+    YeGeneralJournalTransactionComponent,
+    AccountEditMaintenanceComponent,
     MemberCardAuthorizationComponent,
     BenefitWithdrawalComponent,
     MemberPersonnalLedgerDetailReportComponent,

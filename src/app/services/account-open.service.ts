@@ -10,7 +10,13 @@ import { AccountOpenInputHelp, IAccountOpenCreate, IAccountOpenMemberDetails, IA
 @Injectable({
     providedIn: 'root'
   })
+ 
   export class AccountOpenService {
+    MemNo: number;
+    AccNo: string;
+    MemType: number;
+    AccType : number;
+    checkTemp: boolean = false;
     readonly apiAction=environment.baseUrl+"Accounting/AccountOpenMaintenance/";
     
     constructor(private httpClient: HttpClient) { }
@@ -21,6 +27,10 @@ import { AccountOpenInputHelp, IAccountOpenCreate, IAccountOpenMemberDetails, IA
 
     public OnAccountTypeChange(accTypeId:number) {
       return this.httpClient.get<IAccountOpenViewModel>(this.apiAction+"OnAccountTypeChange?accTypeId="+accTypeId);
+    }
+
+    public EditAccountTypeChange(accTypeId:number,MemNo:number,MemType:number) {
+      return this.httpClient.get<IAccountOpenViewModel>(this.apiAction+`OnEditAccountTypeChange?accTypeId=${+accTypeId}&&MemNo=${MemNo}&&MemType=${MemType}`);
     }
 
     public GetDetailsByMember(memNo:number): Observable<IAccountOpenMemberDetails> {

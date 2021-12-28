@@ -30,7 +30,27 @@ export class WithdrawalViewModel{
 
     AccountDetails: IAccountDetails
 }
-
+export class WithdrawalDataModel{
+    Success:false
+    Message:string
+    MemberNo?:number
+    MemType?:number
+    MemRegNo?:number
+    MemSubRegNo?:number
+    PreMobile:string
+    MemberName:string
+    GLCashCode:string
+    TotalAmount?:number
+    FuncOpt:string
+    AccountTypeId?:number
+    VoucherNo?:number
+    AccProductGLCode?:number
+    AccTypeClass?:number
+    AccountNo?:string
+    CorrAccountNo?:string
+    DepositTransactions: IWithdrawTransactionModel[]
+    AccountDetails?:IAccountDetails[]
+}
 export class WithdrawalInputHelpViewModel extends WithdrawalViewModel{
     AccountTypeList: IdDescription[]
     TransactionTypeList:IdDescription[]
@@ -112,4 +132,22 @@ export interface IWithdrawCreate{
     SpInstruction?:string
     TotalAmount?:number
     AccountDetails?:IAccountDetails
+    DepositedAccountList: IWithdrawTransactionModel[],
+}
+
+export interface IWithdrawTransactionModel{
+    Id:number
+    GLAccNo?:number
+    GLAccDesc?:string
+    TrnAmount?:number
+    AccType?:number
+    AccNo?:number
+    AccBalance?:number
+    MarkRecord?:number
+    PayTypeCode?:number
+    PayTypeDes?:string
+    LoanPrincFlag?:number
+    AccOldNumber?:string
+    AccPrevNumber?:string
+    Selected?:boolean
 }

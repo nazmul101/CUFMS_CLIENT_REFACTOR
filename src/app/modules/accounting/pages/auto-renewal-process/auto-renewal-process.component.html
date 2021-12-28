@@ -28,7 +28,7 @@
                 <div class="pl-2 form-group col-md-2">
                     <input type="text" formControlName="GLDebitCode" class="form-control" id="GLDebitCode" disabled />
                 </div>
-                <div *ngIf="accInfoList.length != 0" class="form-group col-md-5">
+                <div *ngIf="accInfoListTypeThree.length != 0 || accInfoList.length != 0" class="form-group col-md-5">
                     <p>{{AccShortDescription}}</p>
                 </div>
             </div>
@@ -42,8 +42,8 @@
                 <button type="button" class="btn" (click)="CalculateHandler()">Calculate</button>
                 <button type="button" class="btn" >Print</button>
                 <button type="button" class="btn" (click)="PostHandler()">Post</button>
-                <button type="button" class="btn" >All Mark</button>
-                <button type="button" class="btn" >All Un-Mark</button>
+                <button type="button" class="btn" (click)="AllMarkHandler()">All Mark</button>
+                <button type="button" class="btn" (click)="AllUnMarkHandler()">All Un-Mark</button>
               </div>
               <div *ngIf="showCorresButton == true" class="buttons col-md-11">
                 <button type="button" class="btn" >All CorrMark</button>
@@ -51,7 +51,7 @@
               </div>
         </div>
 
-        <div *ngIf="accInfoList.length != 0 " class="mx-auto mt-1 mt-5 col-md-9 set-height">
+        <div *ngIf="accInfoListTypeThree.length != 0 " class="mx-auto mt-1 mt-5 col-md-9 set-height">
             <p class="mt-1 bg-dark title">Module Title Information</p>
             <table id="Data">
               <tr>
@@ -68,23 +68,48 @@
                 <th>Rate</th>
                 <th>Interest</th>
               </tr>
-              <tr *ngFor="let item of accInfoList">
-                <td><Input type="checkbox" class="checkBtnSize" (change)="checkHandler(item)"/></td>
+              <tr *ngFor="let item of accInfoListTypeThree">
+                <td><Input [checked]="item.RecordMark" type="checkbox" class="checkBtnSize" (change)="checkHandler(item)"/></td>
                 <td><Input type="checkbox" class="checkBtnSize" disabled/></td>
                 <td>{{item.MemNo}}</td>
                 <td>{{item.MemName}}</td>
                 <td>{{item.AccNo}}</td>
                 <td>{{item.AccOldNumber}}</td>
-                <td>{{item.AccOldNumber}}</td>
+                <td>{{item.CalFromDate}}</td>
                 <td>{{item.AccPeriodMonths}}</td>
-                <td>{{item.AccPeriodMonths}}</td>
+                <td>{{item.AccMatureDate}}</td>
                 <td>{{item.FDAmount}}</td>
                 <td>{{item.AccIntRate}}</td>
                 <td>{{item.CalInterest}}</td>
               </tr>
             </table>
           </div>
-          <div *ngIf="accInfoList.length != 0 " class="mx-auto mt-1 mt-5 col-md-7 set-height">
+          <div *ngIf="accInfoList.length != 0 " class="mx-auto mt-1 mt-5 col-md-9 set-height">
+            <p class="mt-1 bg-dark title">Module Title Information</p>
+            <table id="Data">
+              <tr>
+                <th>Select</th>
+                <th>Memno</th>
+                <th>Name</th>
+                <th>AccNo</th>
+                <th>Open/Rnw.Date</th>
+                <th>Period</th>
+                <th>Maturity Date</th>
+                <th>FD Amount</th>
+              </tr>
+              <tr *ngFor="let item of accInfoList">
+                <td><Input [checked]="item.RecordMark" type="checkbox" class="checkBtnSize" (change)="checkHandler(item)"/></td>
+                <td>{{item.MemNo}}</td>
+                <td>{{item.MemName}}</td>
+                <td>{{item.AccNo}}</td>
+                <td>{{item.CalFromDate}}</td>
+                <td>{{item.AccPeriodMonths}}</td>
+                <td>{{item.AccMatureDate}}</td>
+                <td>{{item.FDAmount}}</td>
+              </tr>
+            </table>
+          </div>
+          <div *ngIf="accInfoListTypeThree.length != 0 || accInfoList.length != 0" class="mx-auto mt-1 mt-5 col-md-7 set-height">
             <table id="Data">
               <tr>
                 <th>INTEREST CORR.AMOUNT</th>
@@ -92,9 +117,9 @@
                 <th>TOTAL INTEREST AMOUNT </th>
               </tr>
               <tr>
-                <td>0.0</td>
-                <td>0.0</td>
-                <td>0.0</td>
+                <td>0</td>
+                <td>{{this.TotalInterest}}</td>
+                <td>{{this.TotalInterest}}</td>
               </tr>
             </table>
           </div>

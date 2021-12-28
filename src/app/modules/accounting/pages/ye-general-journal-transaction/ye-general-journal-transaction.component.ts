@@ -1,0 +1,368 @@
+import { Component, OnInit } from '@angular/core';
+import { FormArray, FormBuilder, FormControl, FormGroup, Validators } from '@angular/forms';
+import { Router } from '@angular/router';
+import { NgxSpinnerService } from 'ngx-spinner';
+import { ToastrService } from 'ngx-toastr';
+import { first } from 'rxjs/operators';
+import { IdDescription } from 'src/app/interfaces/id-description';
+import { YeGeneralJournalTransactionService } from 'src/app/services/ye-general-journal-transaction.service';
+import { CashDataModel } from '../../models/general-journal-transaction.model';
+import { GLCatagoryModel, YeGeneralJounalTrnDepositTrnModel, YeGeneralJournalTrnSavedData } from '../../models/ye-general-journal-transaction.model';
+
+@Component({
+  selector: 'app-ye-general-journal-transaction',
+  templateUrl: './ye-general-journal-transaction.component.html',
+  styleUrls: ['./ye-general-journal-transaction.component.css']
+})
+export class YeGeneralJournalTransactionComponent implements OnInit {
+  totalCreditAmount:number = 0;
+  totalDebitAmount:number = 0;
+  CashDataAll:CashDataModel;
+  showEdit:boolean = false;
+  yeGrneralJournalTransactionForm:FormGroup;
+  public DepositTransactions: FormArray;
+  TransactionTypeEnum: IdDescription[] = [];
+  SavedTransactions: YeGeneralJournalTrnSavedData[] = [];
+  BankCodeList: IdDescription[] = [];
+  GLCatagory: GLCatagoryModel[] = [];
+  GLCodeList: GLCatagoryModel[] = [];
+  DepositTransactionData: YeGeneralJounalTrnDepositTrnModel[] = [];
+  showGLCatagory: boolean = false;
+  backGLCode: number = 0;
+  showForm:boolean = true;
+  showGLCode:boolean = false;
+  showBank: boolean =  false;
+  temporary:YeGeneralJounalTrnDepositTrnModel = new YeGeneralJounalTrnDepositTrnModel();
+  constructor(
+    private yeGeneralJournalTrnService: YeGeneralJournalTransactionService,
+    private fb: FormBuilder,
+    private toaster: ToastrService,
+    private spinner: NgxSpinnerService,
+    private router: Router,
+  ) { }
+
+  ngOnInit(): void {
+    this.showBank = false;
+    this.showEdit = false;
+    this.showGLCatagory = false;
+    this.backGLCode = 0;
+    this.showGLCode = false;
+    this.initializeForm();
+  }
+
+  initializeForm(){
+    this.yeGrneralJournalTransactionForm = this.fb.group({
+      TrnMode: new FormControl('0'),
+      CashCode: new FormControl(''),
+      CashCodeDesc: new FormControl(''),
+      CtrlProcDate: new FormControl(''),
+      CtrlPrmGLAutoVchCtrl: new FormControl(''),
+      CtrlPrmAutoVchFlag: new FormControl(''),
+      TransactionType: new FormControl('0'),
+      BankType: new FormControl('0'),
+      ChequeNo: new FormControl(''),
+      ChequeDescription: new FormControl(''),
+      VoucherNo: new FormControl('', [Validators.required]),
+      TotalDebitAmount: new FormControl(''),
+      TotalCreditAmount: new FormControl(''),
+      DepositTransactions: this.fb.array([]),
+      VoucherDate: new FormControl(''),
+    });
+    this.onPageLoad();
+  }
+  onPageLoad(){
+    this.yeGeneralJournalTrnService.generalJournalTrnPageLoad().pipe(first()).subscribe((x:any)=>{
+      console.log(x);
+      this.TransactionTypeEnum = x.TransactionType;
+      this.BankCodeList = x.BankCodeList;
+      this.DepositTransactionData = x.DepositTransactions;
+      this.yeGrneralJournalTransactionForm.controls['VoucherDate'].setValue(x.VoucherDate);
+      x.DepositTransactions.forEach((data) => {
+        this.addItem(data);
+      });
+      this.GLCatagory = x.GLCatagory;
+      this.CashDataAll = x.CashDataAll;
+      this.SavedTransactions = x.SavedTransactions;
+      console.log(this.SavedTransactions);
+    })
+  }
+
+  public addItem(x: YeGeneralJounalTrnDepositTrnModel): void {
+    this.DepositTransactions = this.yeGrneralJournalTransactionForm.get(
+      'DepositTransactions'
+    ) as FormArray;
+    this.DepositTransactions.push(this.AddToDepositedAccount(x)); 
+    //this.getAccountDetails(x.AccNo);
+  }
+
+  private AddToDepositedAccount(x: YeGeneralJounalTrnDepositTrnModel): FormGroup {
+    return this.fb.group({
+      GLAccNo: [x.GLAccNo==0?"":x.GLAccNo],
+      GLAccDesc: [x.GLAccDesc],
+      GLCreditAmt: [x.GLAccNo==0?"":x.GLCreditAmt],
+      GLDebitAmt: [x.GLAccNo==0?"":x.GLDebitAmt],
+      MarkRecord: [x.MarkRecord],
+      TrnDesc: [x.TrnDesc],
+      Id : [x.Id],
+    });
+  }
+
+  showGLCodePress(){
+    this.showGLCatagory = true;
+    this.showForm = false;
+    this.backGLCode += 1;
+  }
+  backGLCodePress(){
+    console.log(this.backGLCode);
+    if(this.backGLCode==1){
+      this.showGLCatagory = false;
+      this.showForm = true;
+      this.backGLCode -= 1;
+    }
+    else{
+      this.showGLCode = false;
+      this.showGLCatagory = true;
+      this.backGLCode -= 1;
+    }
+  }
+  slectedCatagory(data:any){
+    //console.log(data);
+    this.yeGeneralJournalTrnService.generalJournalGLCodeFind(data).pipe(first()).subscribe((x:any)=>{
+      console.log(x);
+      this.GLCodeList = x;
+      this.showGLCode = true;
+      this.showGLCatagory = false;
+      this.backGLCode += 1;
+    })
+  }
+
+  changeTrnType(event:any){
+    let selectedCode = this.TransactionTypeEnum.find(x=> x.Id==event.target.value);
+    if(!selectedCode){
+      this.toaster.error("Please Enter a valid Transaction Type", "Error");
+    } 
+    else{
+      if(event.target.value=='48'){
+        this.showBank = true;
+      }
+      else{
+        this.showBank = false;
+      }
+      this.yeGrneralJournalTransactionForm.controls['TransactionType'].setValue(event.target.value);
+    }
+  }
+
+  addToDepositTemp(data:any){
+    console.log(data);
+    this.showForm = true;
+    this.showGLCatagory = false;
+    this.showGLCode = false;
+    console.log(this.yeGrneralJournalTransactionForm.value.TransactionType);
+    if(this.yeGrneralJournalTransactionForm.value.TransactionType=='0'){
+      this.toaster.error("Please Enter Transaction Type", "Error");
+    }
+    else{
+      this.addToTable(data);
+    }
+    
+  }
+
+  addToTable(data:any){
+    console.log(data);
+    let selectedCode = this.GLCodeList.find(x=> x.GLAccNo == data.GLAccNo);
+    console.log(selectedCode);
+    this.DepositTransactions = this.yeGrneralJournalTransactionForm.get(
+      'DepositTransactions'
+    ) as FormArray;
+    var temp = this.DepositTransactions.value[this.DepositTransactions.length-1];
+    this.DepositTransactions.removeAt(this.DepositTransactions.length-1);
+    
+    this.temporary.GLAccNo = selectedCode.GLAccNo;
+    this.temporary.GLAccDesc =  selectedCode.GLAccDesc;
+    this.temporary.GLCreditAmt = 0;
+    this.temporary.GLDebitAmt = 0;
+    this.temporary.MarkRecord = temp.MarkRecord;
+    this.temporary.TrnDesc = temp.TrnDesc;
+    this.temporary.Id = temp.Id;
+    this.addItem(this.temporary);
+  }
+
+
+  onChangeDesc(i:number,x:FormGroup){
+    if(x.value.TrnDesc==""){
+      this.toaster.error("Please give the description", "Error");
+    }
+    else{
+      if(x.value.GLDebitAmt!=""){
+        this.onChangeDebit(i,x);
+      } else if(x.value.GLCreditAmt!=""){
+        this.onChangeCredit(i,x);
+      }
+    }
+  }
+
+  onChangeDebit(i:number, x:FormGroup){
+    var item = x.value as YeGeneralJounalTrnDepositTrnModel;
+    if(this.yeGrneralJournalTransactionForm.value.DepositTransactions[i].TrnDesc==""){
+      this.toaster.error("Please give the description", "Error");
+    }
+    else if(i!=0){
+      if((this.yeGrneralJournalTransactionForm.value.DepositTransactions[i-1].GLDebitAmt==0 || this.yeGrneralJournalTransactionForm.value.DepositTransactions[i-1].GLDebitAmt=="") && (this.yeGrneralJournalTransactionForm.value.TransactionType!="3" || this.yeGrneralJournalTransactionForm.value.TransactionType!="4")){
+        this.toaster.error("Not Allowed Debit Transaction", "Error");
+        x.controls['GLCreditAmt'].setValue('0');
+      }
+      else{
+        this.addToTempData(i,x);
+      }
+    }
+    else{
+      this.addToTempData(i,x);
+    }
+  }
+  onChangeCredit(i:number, x:FormGroup){
+    console.log("here", i);
+    var item = x.value as YeGeneralJounalTrnDepositTrnModel;
+    if(this.yeGrneralJournalTransactionForm.value.DepositTransactions[i].TrnDesc==""){
+      this.toaster.error("Please give the description", "Error");
+    }
+    else if(i!=0){
+      console.log("coming here");
+      console.log(this.yeGrneralJournalTransactionForm.value.DepositTransactions[i].GLCreditAmt);
+      if((this.yeGrneralJournalTransactionForm.value.DepositTransactions[i-1].GLCreditAmt=="0" || this.yeGrneralJournalTransactionForm.value.DepositTransactions[i-1].GLCreditAmt=="") && (this.yeGrneralJournalTransactionForm.value.TransactionType!="3" || this.yeGrneralJournalTransactionForm.value.TransactionType!="4")){
+        this.toaster.error("Not Allowed Credit Transaction", "Error");
+      }
+      else{
+        this.addToTempData(i,x);
+      }
+    }
+    else{
+      this.addToTempData(i,x);
+    }
+  }
+  addToTempData(i:number,x:FormGroup){
+    var item = x.value as YeGeneralJounalTrnDepositTrnModel;
+    var data = {
+      Id:this.yeGrneralJournalTransactionForm.value.DepositTransactions[i].Id,
+      CtrlProcDate:this.CashDataAll.CtrlProcDate,
+      TrnTypeDes:this.yeGrneralJournalTransactionForm.value.TransactionType,
+      GLAccNo: this.yeGrneralJournalTransactionForm.value.DepositTransactions[i].GLAccNo,
+      TrnDesc: this.yeGrneralJournalTransactionForm.value.DepositTransactions[i].TrnDesc,
+      GLAccDesc: this.yeGrneralJournalTransactionForm.value.DepositTransactions[i].GLAccDesc,
+      GLDebitAmt: this.yeGrneralJournalTransactionForm.value.DepositTransactions[i].GLDebitAmt,
+      GLCreditAmt: this.yeGrneralJournalTransactionForm.value.DepositTransactions[i].GLCreditAmt,
+      MarkRecord: this.yeGrneralJournalTransactionForm.value.DepositTransactions[i].MarkRecord,
+      CashCode: this.CashDataAll.CashCode,
+      IsUpdateSelf: (i==this.DepositTransactions.length-1)?false:true,
+    }
+    console.log(data);
+    this.yeGeneralJournalTrnService.generalJournalAddAndGetTempData(data).pipe(first()).subscribe((x:any)=>{
+      this.DepositTransactionData = x;
+      console.log(x);
+      this.DepositTransactions = this.yeGrneralJournalTransactionForm.get(
+        'DepositTransactions'
+      ) as FormArray;
+      while (this.DepositTransactions.length !== 0) {
+        this.DepositTransactions.removeAt(0);
+      }
+      this.totalCreditAmount = 0;
+      this.totalDebitAmount = 0;
+      this.DepositTransactionData.forEach((data) => {
+        this.totalCreditAmount+= data.GLCreditAmt;
+        this.totalDebitAmount+= data.GLDebitAmt;
+        this.yeGrneralJournalTransactionForm.controls['TotalDebitAmount'].setValue(this.totalDebitAmount);
+        this.yeGrneralJournalTransactionForm.controls['TotalCreditAmount'].setValue(this.totalCreditAmount);
+        this.addItem(data);
+      });
+    })
+  }
+
+  updateVerify(){
+    if(this.yeGrneralJournalTransactionForm.value.TransactionType=='0' || this.yeGrneralJournalTransactionForm.value.TransactionType==''){
+      this.toaster.error("Please Enter Transaction Type", "Error");
+    }
+    else if(this.yeGrneralJournalTransactionForm.value.VoucherNo==''){
+      this.toaster.error("Please Enter Voucher No", "Error");
+    }
+    else if(this.yeGrneralJournalTransactionForm.value.TransactionType=='48'){
+      if(this.yeGrneralJournalTransactionForm.value.BankType==''||this.yeGrneralJournalTransactionForm.value.BankType=='0'){
+        this.toaster.error("Please Enter Bank Type", "Error");
+      }
+      else if(this.yeGrneralJournalTransactionForm.value.ChequeNo==''){
+        this.toaster.error("Please Enter Cheque No", "Error");
+      }
+      else if(this.yeGrneralJournalTransactionForm.value.Description==''){
+        this.toaster.error("Please Enter Cheque Description", "Error");
+      }
+      else{
+        this.updateData();
+      }
+    }
+    else{
+      this.updateData();
+    }
+  }
+  updateData(){
+    this.yeGrneralJournalTransactionForm.controls['CashCode'].setValue(this.CashDataAll.CashCode);
+    this.yeGrneralJournalTransactionForm.controls['CashCodeDesc'].setValue(this.CashDataAll.CashCodeDesc);
+    this.yeGrneralJournalTransactionForm.controls['CtrlPrmAutoVchFlag'].setValue(this.CashDataAll.CtrlPrmAutoVchFlag);
+    this.yeGrneralJournalTransactionForm.controls['CtrlPrmGLAutoVchCtrl'].setValue(this.CashDataAll.CtrlPrmGLAutoVchCtrl);
+    this.yeGrneralJournalTransactionForm.controls['CtrlProcDate'].setValue(this.CashDataAll.CtrlProcDate);
+
+    console.log(this.yeGrneralJournalTransactionForm.value);
+    this.yeGeneralJournalTrnService.generalJournalFinalUpdateData(this.yeGrneralJournalTransactionForm.value).pipe(first()).subscribe((x:any)=>{
+      if(x==1){
+        this.toaster.success("Data updated successfully.", "Success");
+        this.ngOnInit();
+      }
+      else{
+        this.toaster.error("Data did not updated.", "Error");
+      }
+    })
+  }
+
+  checkVoucher(event:any){
+    if(this.yeGrneralJournalTransactionForm.value.TransactionType=='0' || this.yeGrneralJournalTransactionForm.value.TransactionType==''){
+      this.toaster.error("Please Enter Transaction Type", "Error");
+      this.yeGrneralJournalTransactionForm.controls['VoucherNo'].setValue('');
+    }
+    else{
+      let selectedCode = this.SavedTransactions.find(x=> x.VchNo==event.target.value);
+      if(selectedCode){
+        this.showEdit = true;
+      }
+      else{
+        this.showEdit = false;
+      }
+    }
+  }
+  modalYes(){
+    this.showEdit = false;
+    console.log('coming here');
+    this.DepositTransactions = this.yeGrneralJournalTransactionForm.get(
+      'DepositTransactions'
+    ) as FormArray;
+    while (this.DepositTransactions.length !== 0) {
+      this.DepositTransactions.removeAt(0);
+    }
+    this.yeGeneralJournalTrnService.generalJournalEditVoucharData(this.yeGrneralJournalTransactionForm.value.VoucherNo).pipe(first()).subscribe((x:any)=>{
+      console.log(x);
+      x.forEach((data) => {
+        this.addItem(data);
+      });
+      this.SavedTransactions = x;
+      console.log(this.SavedTransactions);
+    })
+
+  }
+  modalNo(){
+    this.showEdit = false;
+    this.yeGrneralJournalTransactionForm.controls['VoucherNo'].setValue('');
+  }
+
+  exitPage(){
+    this.router.navigate(['accounting/']);
+  }
+  cancelPage(){
+    this.ngOnInit();
+  }
+}
