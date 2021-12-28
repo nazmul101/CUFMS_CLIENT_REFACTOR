@@ -263,6 +263,7 @@ export class GeneralJournalTransactionComponent implements OnInit {
     else if(i!=0){
       if((this.grneralJournalTransactionForm.value.VoucherList[i-1].GLDebitAmt==0 || this.grneralJournalTransactionForm.value.VoucherList[i-1].GLDebitAmt=="") && this.grneralJournalTransactionForm.value.TransactionType!="3"){
         this.toaster.error("Not Allowed Debit Transaction", "Error");
+        x.controls['GLCreditAmt'].setValue('0');
       }
       else{
         this.addToTempData(i,x);
@@ -294,8 +295,6 @@ export class GeneralJournalTransactionComponent implements OnInit {
   }
   addToTempData(i:number,x:FormGroup){
     var item = x.value as GvDepositTrnInfoModel;
-    console.log(item);
-    this.temporary.MarkRecord
     var data = {
       Id:this.grneralJournalTransactionForm.value.VoucherList[i].Id,
       CtrlProcDate:this.CashDataAll.CtrlProcDate,
@@ -376,10 +375,28 @@ export class GeneralJournalTransactionComponent implements OnInit {
       this.showEdit = false;
     }
   }
-  modelYes(){
-    //console.log(data);
+  modalYes(){
+    this.showEdit = false;
+    console.log('coming here');
+    this.VoucherList = this.grneralJournalTransactionForm.get(
+      'VoucherList'
+    ) as FormArray;
+    while (this.VoucherList.length !== 0) {
+      this.VoucherList.removeAt(0);
+    }
+    this.generalJournalTrnService.generalJournalEditVoucharData(this.grneralJournalTransactionForm.value.VoucherNo).pipe(first()).subscribe((x:any)=>{
+      console.log(x);
+      x.forEach((data) => {
+        this.addItem(data);
+      });
+      this.VoucherList = x;
+    })
   }
   modalNo(){
+    this.showEdit = false;
     this.grneralJournalTransactionForm.controls['VoucherNo'].setValue('');
+  }
+  cancelPage(){
+    this.ngOnInit();
   }
 }

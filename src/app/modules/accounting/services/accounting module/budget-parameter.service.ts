@@ -56,6 +56,12 @@ export class BudgetParameterService {
     return this.httpClient.get(createUrl(`Accounting/GLVerifyDailyTransaction/LoadData`));
   }
   public GetVerifyGLDailySelectVchData(data:any){
-    return this.httpClient.post(createUrl(`Accounting/DailyReverseGLTransactions/SelectVch`),data);
+    return this.httpClient.post(createUrl(`Accounting/GLVerifyDailyTransaction/SelectVch`),data);
+  }
+  public GetGLViewDailyTrnLoadData(data:any){
+    return this.httpClient.get(createUrl(`Accounting/GLViewDailyTransaction/LoadData?vchNo=`+data));
+  }
+  public GLViewDailyTrnVerifyData(data:any){
+    return this.httpClient.get(createUrl(`Accounting/GLViewDailyTransaction/VerifyData?vchNo=`+data));
   }
 }

@@ -4,6 +4,7 @@ import { Router } from '@angular/router';
 import { NgxSpinnerService } from 'ngx-spinner';
 import { ToastrService } from 'ngx-toastr';
 import { first } from 'rxjs/operators';
+import { GridDataModel } from '../../models/gl-verify-daily-transaction.model';
 import { BudgetParameterService } from '../../services/accounting module/budget-parameter.service';
 
 @Component({
@@ -13,8 +14,15 @@ import { BudgetParameterService } from '../../services/accounting module/budget-
 })
 export class GlVerifyDailyTransactionComponent implements OnInit {
   GLVerifyDailyTrnForm: FormGroup;
-  dataList:[];
+  dataList:GridDataModel[] = [];
   showOther: boolean = true;
+  cashCode: number;
+  ctrlModule: number;
+  voucherNo:number;
+  transactionDate:string;
+  verifyDataList:[];
+  totalAmount:number;
+  showVerifyDataList: boolean;
   constructor(
     private budgetParameterService: BudgetParameterService,
     private spinner: NgxSpinnerService,
@@ -23,6 +31,7 @@ export class GlVerifyDailyTransactionComponent implements OnInit {
   ) { }
 
   ngOnInit(): void {
+    this.showVerifyDataList = false;
     this.showOther = true;
     this.initializeForm();
     this.onSearch();
@@ -35,8 +44,10 @@ export class GlVerifyDailyTransactionComponent implements OnInit {
   }
   onSearch(){
     this.spinner.show();
-    this.budgetParameterService.GetDailyReverseGlTrnLoadData().pipe(first()).subscribe((x: any) => {
-      this.dataList = x;
+    this.budgetParameterService.GetVerifyGLDailyTrnVchData().pipe(first()).subscribe((x: any) => {
+      this.cashCode = x.CashCode;
+      this.ctrlModule = x.CtrlModule;
+      this.dataList = x.GridData;
       if(this.dataList.length>0){
         this.showOther = false;
       }
@@ -49,14 +60,42 @@ export class GlVerifyDailyTransactionComponent implements OnInit {
     this.router.navigate(['accounting/']);
   }
   onSelect(item:any){
-    this.budgetParameterService.GetVerifyGLDailySelectVchData(item).pipe(first()).subscribe((x: any) => {
+    //console.log(item);
+    let selectedCode =  this.dataList.find(x=>x.VchNo==item);
+    this.budgetParameterService.GetVerifyGLDailySelectVchData(selectedCode).pipe(first()).subscribe((x: any) => {
+      console.log(x);
       if(x.Success){
-
+        this.vchLoadData(item);
       }
       else{
         this.toastr.error(x.Message, "Error");
       }
     }, err => {
-    })
+    });
+  }
+  vchLoadData(item:any){
+    this.spinner.show();
+    this.budgetParameterService.GetGLViewDailyTrnLoadData(item).pipe(first()).subscribe((x: any) => {
+      console.log(x);
+      this.spinner.hide();
+      this.verifyDataList = x.DataList;
+      this.totalAmount = x.TotalAmt;
+      this.transactionDate = x.TranDate;
+      this.voucherNo = item;
+      this.showVerifyDataList = true;      
+    }, err => {
+    });
+  }
+  verifyData(){
+    this.budgetParameterService.GLViewDailyTrnVerifyData(this.voucherNo).pipe(first()).subscribe((x: any) => {
+      if(x==1){
+        this.toastr.success("Data Verified Successfully.!", "Success");
+        this.ngOnInit();
+      }
+      else{
+        this.toastr.error("Data Verified not possible.!", "Error");
+      }     
+    }, err => {
+    });
   }
 }

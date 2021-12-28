@@ -56,4 +56,12 @@ export class LoanInfoReportService {
       )
     );
   }
+
+  public GetAccountInfoLedger(mdata: any, idata: any) {
+    return this.httpClient.get(
+      createUrl(
+        `Reports/LoanInfoReport/GetAccountInfoLedger?MemNumber=${mdata}&WithCloseAc=${idata}`
+      )
+    );
+  }
 }
