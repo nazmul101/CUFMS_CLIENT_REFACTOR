@@ -73,6 +73,7 @@ import { MemberCardAuthorizationComponent } from './pages/member-card-authorizat
 import { BenefitWithdrawalComponent } from './pages/benefit-withdrawal/benefit-withdrawal.component';
 import { MemberPersonnalLedgerDetailReportComponent } from './pages/reports/member-personnal-ledger-detail-report/member-personnal-ledger-detail-report.component';
 import { SearchChequeBookComponent } from './pages/search-cheque-book/search-cheque-book.component';
+import { MemberRelationInformationReportComponent } from './pages/reports/member-relation-information-report/member-relation-information-report.component';
 
 const routes: Routes = [
   { path: '', component: AccountingComponent },
@@ -295,8 +296,8 @@ const routes: Routes = [
     component: ReverseChequeBookComponent,
   },
   {
-    path:'ye-general-journal-transactions',
-    component:YeGeneralJournalTransactionComponent,
+    path: 'ye-general-journal-transactions',
+    component: YeGeneralJournalTransactionComponent,
   },
   {
     path: 'member-card-authorization',
@@ -309,6 +310,10 @@ const routes: Routes = [
   {
     path: 'member-personnal-ledger-detail',
     component: MemberPersonnalLedgerDetailReportComponent,
+  },
+  {
+    path: 'member-relation-information',
+    component: MemberRelationInformationReportComponent,
   },
 ];
 
