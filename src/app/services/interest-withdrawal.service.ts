@@ -39,8 +39,8 @@ import { IInterestAccountDetails, InterestAccountViewModel, InterestWithdrawCrea
       return this.httpClient.post<TransTypeResponseModel>(this.apiAction+"OnTransTypeChange",data).pipe(retry(1));
     }
 
-    public OnAmountChange(data:InterestWithdrawCreateModel): Observable<TransTypeResponseModel> {
-      return this.httpClient.post<TransTypeResponseModel>(this.apiAction+"OnAmountChange",data).pipe(retry(1));
+    public onItemChange(data:InterestWithdrawCreateModel): Observable<TransTypeResponseModel> {
+      return this.httpClient.post<TransTypeResponseModel>(this.apiAction+"OnItemChange",data).pipe(retry(1));
     }
 
       public SubmitDeposit(data:InterestWithdrawCreateModel): Observable<ApiResponse> {
