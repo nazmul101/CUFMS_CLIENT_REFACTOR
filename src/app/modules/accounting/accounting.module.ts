@@ -85,6 +85,7 @@ import { MemberCardAuthorizationComponent } from './pages/member-card-authorizat
 import { BenefitWithdrawalComponent } from './pages/benefit-withdrawal/benefit-withdrawal.component';
 import { ChequeBookCounterComponent } from './pages/counter-cheque-book/cheque-book-counter/cheque-book-counter.component';
 import { MemberPersonnalLedgerDetailReportComponent } from './pages/reports/member-personnal-ledger-detail-report/member-personnal-ledger-detail-report.component';
+import { SearchChequeBookComponent } from './pages/search-cheque-book/search-cheque-book.component';
 
 @NgModule({
   declarations: [
@@ -168,6 +169,7 @@ import { MemberPersonnalLedgerDetailReportComponent } from './pages/reports/memb
     BenefitWithdrawalComponent,
     ChequeBookCounterComponent,
     MemberPersonnalLedgerDetailReportComponent,
+    SearchChequeBookComponent,
   ],
   imports: [
     CommonModule,

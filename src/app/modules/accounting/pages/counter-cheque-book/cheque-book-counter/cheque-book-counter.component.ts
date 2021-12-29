@@ -1,6 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { FormControl, FormGroup } from '@angular/forms';
-import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
+// import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
 import { NgxSpinnerService } from 'ngx-spinner';
 import { Subject } from 'rxjs';
 import { first, takeUntil } from 'rxjs/operators';
@@ -27,7 +27,7 @@ export class ChequeBookCounterComponent implements OnInit {
     private accountingService: AccountingService,
     private applicationService: MemberApplicationService,
     private spinner: NgxSpinnerService,
-    public activeModal: NgbActiveModal,
+    // public activeModal: NgbActiveModal,
   ) { }
 
   ngOnInit(): void {

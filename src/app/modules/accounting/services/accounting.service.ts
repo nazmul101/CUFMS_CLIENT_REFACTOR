@@ -368,4 +368,10 @@ export class AccountingService {
     return this.httpClient.post(createUrl(`Accounting/ChequeBookReverse/GetChequeGridInfo`), body);
   }
 
+
+  // Check book Search
+  public GetChequeDetails(body) {
+    return this.httpClient.post(createUrl(`Accounting/SearchChequeNumber/ChequeInfo`), body);
+  }
+
 }

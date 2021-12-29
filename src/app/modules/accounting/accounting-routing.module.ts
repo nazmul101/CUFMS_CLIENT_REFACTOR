@@ -72,6 +72,7 @@ import { AccountEditMaintenanceComponent } from './pages/account-edit-maintenanc
 import { MemberCardAuthorizationComponent } from './pages/member-card-authorization/member-card-authorization.component';
 import { BenefitWithdrawalComponent } from './pages/benefit-withdrawal/benefit-withdrawal.component';
 import { MemberPersonnalLedgerDetailReportComponent } from './pages/reports/member-personnal-ledger-detail-report/member-personnal-ledger-detail-report.component';
+import { SearchChequeBookComponent } from './pages/search-cheque-book/search-cheque-book.component';
 
 const routes: Routes = [
   { path: '', component: AccountingComponent },
@@ -147,7 +148,7 @@ const routes: Routes = [
     component: DivisionCodeMaintenanceComponent,
   },
   {
-    path: 'village/area-code-maintenance',
+    path: 'village-area-code-maintenance',
     component: VillageCodeMaintenanceComponent,
   },
   {
@@ -263,6 +264,10 @@ const routes: Routes = [
   {
     path: 'cheque-status-change',
     component: ChequeStatusChangeComponent,
+  },
+  {
+    path: 'search-cheque-number',
+    component: SearchChequeBookComponent,
   },
   {
     path: 'verify-daily-gl-transaction',
