@@ -51,9 +51,18 @@
   
               <div *ngIf="accountViewModel.ShowOpenDate" class="form-group row">
                 <label class="col-md-3 col-form-label">Open Date:</label>
-                <div class="col-md-4">
-                  <input type="text" class="form-control" disabled formControlName="OpenDate" />
+                  <!-- <input type="text" class="form-control" disabled formControlName="OpenDate" /> -->
+                  <div class="col-md-3">
+                    <input id="dateFormat" type="text"
+                      placeholder="DD/MM/YYYY"
+                      class="form-control"
+                      bsDatepicker 
+                      formControlName="OpenDate"
+                      [bsConfig]="{ dateInputFormat: 'DD/MM/YYYY' }"
+                      autocomplete="off"
+                    >
                 </div>
+                
               </div>
   
               <div *ngIf="accountViewModel.ShowDepositAmount" class="form-group row">

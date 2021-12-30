@@ -120,6 +120,8 @@ export class AccountEditMaintenanceComponent implements OnInit {
       this.accountEditForm.controls['IsAutoTransCorrAccount'].setValue(data.IsAutoTransCorrAccount ? true : false);
       this.accountEditForm.controls['InterestRate'].setValue(data.InterestRate);
       this.accountEditForm.controls['MaturityDate'].setValue(data.MaturityDate);
+      this.accountEditForm.controls['FixedDeposit'].setValue(data.FixedDeposit);
+      this.accountEditForm.controls['InterestBenefits'].setValue(data.InterestBenefits);
       if (!data.Success) {
         this.toaster.warning(data.Message);
         this.accountEditForm.controls['AccountTypeId'].setValue(0);
@@ -187,20 +189,26 @@ export class AccountEditMaintenanceComponent implements OnInit {
 
   }
   changeFixedDepositAmountHandler = (e) => {
-    let DepositValidationData = {
-      AccTypeClass: this.accountViewModel.AccountClassId,
-      MinDepositAmt: this.accountViewModel.MinDepositAmt,
-      DepositAmount: e.target.value,
-      Period: this.accountEditForm.value.Period ?? 0,
-      MemType: this.MemType,
-      AccountTypeId: this.accountViewModel.AccountTypeId,
-    }
-    this.spinner.show();
-    console.log('=====send data', DepositValidationData )
-    this.pService.OnDepositAmountChange(DepositValidationData).pipe(takeUntil(this.destroy$)).subscribe(data => {
-      this.spinner.hide();
-      console.log('=========res data',data)
-    });
+    // let DepositValidationData = {
+    //   AccTypeClass: this.accountViewModel.AccountClassId,
+    //   MinDepositAmt: this.accountViewModel.MinDepositAmt,
+    //   DepositAmount: e.target.value,
+    //   Period: this.accountEditForm.value.Period ?? 0,
+    //   MemType: this.MemType,
+    //   AccountTypeId: this.accountViewModel.AccountTypeId,
+    // }
+    // this.spinner.show();
+    // console.log('=====send data', DepositValidationData )
+    // this.pService.OnDepositAmountChange(DepositValidationData).pipe(takeUntil(this.destroy$)).subscribe(data => {
+    //   this.spinner.hide();
+    //   console.log('=========res data',data)
+    // });
+  }
+  convertDateToString(str) {
+    var date = new Date(str),
+      mnth = ("0" + (date.getMonth() + 1)).slice(-2),
+      day = ("0" + date.getDate()).slice(-2);
+    return [day,mnth,date.getFullYear()].join("/");
   }
   
   changePeriodHandler = (e) => {
@@ -212,7 +220,7 @@ export class AccountEditMaintenanceComponent implements OnInit {
       DepositAmount: this.accountEditForm.value.DepositAmount,
       FixedDeposit: this.accountEditForm.value.FixedDeposit,
       Period: this.accountEditForm.value.Period ?? 0,
-      OpenDate: this.accountEditForm.value.OpenDate,
+      OpenDate: typeof this.accountEditForm.value.OpenDate == 'string' ? this.accountEditForm.value.OpenDate : this.convertDateToString(this.accountEditForm.value.OpenDate),
       MemType: this.MemType,
       AccountTypeId: this.accountViewModel.AccountTypeId,
       BenefitBy: this.accountViewModel.BenefitBy,

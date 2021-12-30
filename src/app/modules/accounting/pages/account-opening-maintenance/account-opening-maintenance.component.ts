@@ -25,6 +25,7 @@ export class AccountOpeningMaintenanceComponent implements OnInit, OnDestroy {
   public inputHelpData: AccountOpenInputHelp = new AccountOpenInputHelp();
   public accountViewModel: IAccountOpenViewModel = new IAccountOpenViewModel();
   MemType: any = '';
+  AccTypeClass: number;
   showNomiBtn: boolean = false;
 
   constructor(private fb: FormBuilder,
@@ -107,6 +108,7 @@ export class AccountOpeningMaintenanceComponent implements OnInit, OnDestroy {
       this.spinner.hide();
       this.accountViewModel = data;
       console.log('=========', this.accountViewModel)
+      this.AccTypeClass = this.accountViewModel.AccountClassId
       this.accountOpenForm.controls['DepositAmount'].setValue(data.DepositAmount);
       if (!data.Success) {
         this.toaster.warning(data.Message);
@@ -121,8 +123,9 @@ export class AccountOpeningMaintenanceComponent implements OnInit, OnDestroy {
       this.toaster.warning('Please fill all the required field!');
       return;
     }
-    this.spinner.show();
     var fValue = this.accountOpenForm.value as IAccountOpenCreate;
+    fValue.AccTypeClass = this.AccTypeClass
+    this.spinner.show();
     this.pService.Submit(fValue).pipe(takeUntil(this.destroy$)).subscribe(data => {
       this.spinner.hide();
       if (data.Success) {
@@ -132,7 +135,6 @@ export class AccountOpeningMaintenanceComponent implements OnInit, OnDestroy {
       else {
         this.toaster.warning(data.Message);
       }
-
     });
   }
 
@@ -175,20 +177,26 @@ export class AccountOpeningMaintenanceComponent implements OnInit, OnDestroy {
 
   }
   changeFixedDepositAmountHandler = (e) => {
-    let DepositValidationData = {
-      AccTypeClass: this.accountViewModel.AccountClassId,
-      MinDepositAmt: this.accountViewModel.MinDepositAmt,
-      DepositAmount: e.target.value,
-      Period: this.accountOpenForm.value.Period ?? 0,
-      MemType: this.MemType,
-      AccountTypeId: this.accountViewModel.AccountTypeId,
-    }
-    this.spinner.show();
-    console.log('=====send data', DepositValidationData )
-    this.pService.OnDepositAmountChange(DepositValidationData).pipe(takeUntil(this.destroy$)).subscribe(data => {
-      this.spinner.hide();
-      console.log('=========res data',data)
-    });
+    // let DepositValidationData = {
+    //   AccTypeClass: this.accountViewModel.AccountClassId,
+    //   MinDepositAmt: this.accountViewModel.MinDepositAmt,
+    //   DepositAmount: e.target.value,
+    //   Period: this.accountOpenForm.value.Period ?? 0,
+    //   MemType: this.MemType,
+    //   AccountTypeId: this.accountViewModel.AccountTypeId,
+    // }
+    // this.spinner.show();
+    // console.log('=====send data', DepositValidationData )
+    // this.pService.OnDepositAmountChange(DepositValidationData).pipe(takeUntil(this.destroy$)).subscribe(data => {
+    //   this.spinner.hide();
+    //   console.log('=========res data',data)
+    // });
+  }
+  convertDateToString(str) {
+    var date = new Date(str),
+      mnth = ("0" + (date.getMonth() + 1)).slice(-2),
+      day = ("0" + date.getDate()).slice(-2);
+    return [day,mnth,date.getFullYear()].join("/");
   }
   
   changePeriodHandler = (e) => {
@@ -200,7 +208,7 @@ export class AccountOpeningMaintenanceComponent implements OnInit, OnDestroy {
       DepositAmount: this.accountOpenForm.value.DepositAmount,
       FixedDeposit: this.accountOpenForm.value.FixedDeposit,
       Period: this.accountOpenForm.value.Period ?? 0,
-      OpenDate: this.accountOpenForm.value.OpenDate,
+      OpenDate: typeof this.accountOpenForm.value.OpenDate == 'string' ? this.accountOpenForm.value.OpenDate : this.convertDateToString(this.accountOpenForm.value.OpenDate),
       MemType: this.MemType,
       AccountTypeId: this.accountViewModel.AccountTypeId,
       BenefitBy: this.accountViewModel.BenefitBy,

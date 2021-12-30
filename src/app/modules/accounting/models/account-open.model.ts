@@ -29,6 +29,7 @@ export interface IAccountOpenCreate {
     Period?: number
     MaturityDate?: string
     InterestBenefits?: number
+    AccTypeClass?: number
 }
 
 export interface IAccountOpenMemberDetails {
@@ -74,6 +75,8 @@ export class IAccountOpenViewModel {
     Period?: number
     InterestRate?: number
     MaturityDate?: number
+    FixedDeposit?: number
+    InterestBenefits?: number
 
     ShowMemberNo?: boolean = false
     ShowOpenDate?: boolean = false
