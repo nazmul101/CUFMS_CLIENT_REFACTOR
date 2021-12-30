@@ -64,7 +64,12 @@ export class AccountEditMaintenanceComponent implements OnInit {
       IsContractInt: new FormControl(false),
       OldAccountNo: new FormControl(''),
       SmsService: new FormControl('0'),
-      ShareStatusId: new FormControl('0')
+      ShareStatusId: new FormControl('0'),
+      OriginalAmount: new FormControl(''),
+      PrincipalAmount: new FormControl(''),
+      AnniversaryDate: new FormControl(''),
+      LastRenewalDate: new FormControl(''),
+      RenewalAmount: new FormControl(''),
     });
   }
 
@@ -105,9 +110,16 @@ export class AccountEditMaintenanceComponent implements OnInit {
       this.accountEditForm.controls['DepositAmount'].setValue(data.DepositAmount);
       this.accountEditForm.controls['AccountNo'].setValue(data.AccountNo);
       this.accountEditForm.controls['Status'].setValue(data.Status);
+      this.accountEditForm.controls['Period'].setValue(data.Period);
       this.accountEditForm.controls['CorrAccountNo'].setValue(data.CorrAccountNo);
       this.accountEditForm.controls['CorrAccountTitle'].setValue(data.CorrAccountTitle);
       this.accountEditForm.controls['OldAccountNo'].setValue(data.OldAccountNo);
+      this.accountEditForm.controls['SpecialInstruction'].setValue(data.SpecialInstruction);
+      this.accountEditForm.controls['InterestCalculationId'].setValue(data.InterestCalculation);
+      this.accountEditForm.controls['WithdrawalAccountTypeId'].setValue(data.WithdrawalAccountTypeId);
+      this.accountEditForm.controls['IsAutoTransCorrAccount'].setValue(data.IsAutoTransCorrAccount ? true : false);
+      this.accountEditForm.controls['InterestRate'].setValue(data.InterestRate);
+      this.accountEditForm.controls['MaturityDate'].setValue(data.MaturityDate);
       if (!data.Success) {
         this.toaster.warning(data.Message);
         this.accountEditForm.controls['AccountTypeId'].setValue(0);
@@ -116,18 +128,18 @@ export class AccountEditMaintenanceComponent implements OnInit {
     });
   }
 
-  onCreate(): void {
+  onUpdate(): void {
     if (this.accountEditForm.invalid) {
       this.toaster.warning('Please fill all the required field!');
       return;
     }
     this.spinner.show();
     var fValue = this.accountEditForm.value as IAccountOpenCreate;
-    this.pService.Submit(fValue).pipe(takeUntil(this.destroy$)).subscribe(data => {
+    this.pService.Update(fValue).pipe(takeUntil(this.destroy$)).subscribe(data => {
       this.spinner.hide();
       if (data.Success) {
         this.toaster.success(data.Message);
-        location.reload();
+        //location.reload();
       }
       else {
         this.toaster.warning(data.Message);
@@ -175,20 +187,20 @@ export class AccountEditMaintenanceComponent implements OnInit {
 
   }
   changeFixedDepositAmountHandler = (e) => {
-    // let DepositValidationData = {
-    //   AccTypeClass: this.accountViewModel.AccountClassId,
-    //   MinDepositAmt: this.accountViewModel.MinDepositAmt,
-    //   DepositAmount: e.target.value,
-    //   Period: this.accountOpenForm.value.Period ?? 0,
-    //   MemType: this.MemType,
-    //   AccountTypeId: this.accountViewModel.AccountTypeId,
-    // }
-    // this.spinner.show();
-    // console.log('=====send data', DepositValidationData )
-    // this.pService.OnDepositAmountChange(DepositValidationData).pipe(takeUntil(this.destroy$)).subscribe(data => {
-    //   this.spinner.hide();
-    //   console.log('=========res data',data)
-    // });
+    let DepositValidationData = {
+      AccTypeClass: this.accountViewModel.AccountClassId,
+      MinDepositAmt: this.accountViewModel.MinDepositAmt,
+      DepositAmount: e.target.value,
+      Period: this.accountEditForm.value.Period ?? 0,
+      MemType: this.MemType,
+      AccountTypeId: this.accountViewModel.AccountTypeId,
+    }
+    this.spinner.show();
+    console.log('=====send data', DepositValidationData )
+    this.pService.OnDepositAmountChange(DepositValidationData).pipe(takeUntil(this.destroy$)).subscribe(data => {
+      this.spinner.hide();
+      console.log('=========res data',data)
+    });
   }
   
   changePeriodHandler = (e) => {

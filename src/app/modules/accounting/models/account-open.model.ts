@@ -67,6 +67,13 @@ export class IAccountOpenViewModel {
     CorrAccountNo?: string
     CorrAccountTitle?: string
     OldAccountNo?: string
+    SpecialInstruction?: string
+    InterestCalculation?: string
+    WithdrawalAccountTypeId?: string
+    IsAutoTransCorrAccount?: number
+    Period?: number
+    InterestRate?: number
+    MaturityDate?: number
 
     ShowMemberNo?: boolean = false
     ShowOpenDate?: boolean = false
@@ -97,6 +104,11 @@ export class IAccountOpenViewModel {
     ShowAutoTrfCorrAcc?: boolean = false
     ShowOldAccNo?: boolean = false
     ShowSMSService?: boolean = false
+    ShowOriginalAmount?: boolean = false
+    ShowPrincipalAmount?: boolean = false
+    ShowAnniversaryDate?: boolean = false
+    ShowRenewalAmount?: boolean = false
+    ShowLastRenewalDate?: boolean = false
 
     DisableDepositAmount?: boolean
     DisableFixedDepositAmount?: boolean

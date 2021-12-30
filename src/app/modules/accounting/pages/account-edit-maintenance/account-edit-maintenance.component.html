@@ -200,10 +200,59 @@
                   </select>
                 </div>
               </div>
+
+              <div *ngIf="accountViewModel.ShowOriginalAmount" class="form-group row">
+                <label class="col-md-3 col-form-label">Orginal Amount:</label>
+                <div class="col-md-4">
+                  <input type="text" class="form-control" formControlName="OriginalAmount" />
+                </div>
+              </div>
+
+              <div *ngIf="accountViewModel.ShowPrincipalAmount" class="form-group row">
+                <label class="col-md-3 col-form-label">Principal Amount:</label>
+                <div class="col-md-4">
+                  <input type="text" class="form-control" formControlName="PrincipalAmount" />
+                </div>
+              </div>
+
+              <div *ngIf="accountViewModel.ShowAnniversaryDate" class="form-group row">
+                <label class="col-md-3 col-form-label" for="CurrentStatus">Anniversary Date:</label>
+                <div class="col-md-3">
+                    <input id="dateFormat" type="text"
+                      placeholder="DD/MM/YYYY"
+                      class="form-control"
+                      bsDatepicker 
+                      formControlName="AnniversaryDate"
+                      [bsConfig]="{ dateInputFormat: 'DD/MM/YYYY' }"
+                      autocomplete="off"
+                    >
+                </div>
+              </div>
+
+              <div *ngIf="accountViewModel.ShowLastRenewalDate" class="form-group row">
+                <label class="col-md-3 col-form-label" for="CurrentStatus">Last Renewal Date:</label>
+                <div class="col-md-3">
+                    <input id="dateFormat" type="text"
+                      placeholder="DD/MM/YYYY"
+                      class="form-control"
+                      bsDatepicker 
+                      formControlName="LastRenewalDate"
+                      [bsConfig]="{ dateInputFormat: 'DD/MM/YYYY' }"
+                      autocomplete="off"
+                    >
+                </div>
+              </div>
+
+              <div *ngIf="accountViewModel.ShowRenewalAmount" class="form-group row">
+                <label class="col-md-3 col-form-label">Renewal Amount:</label>
+                <div class="col-md-4">
+                  <input type="text" class="form-control" formControlName="RenewalAmount" />
+                </div>
+              </div>
   
               <div class="form-group row">
                 <div class="col-md-2">
-                  <button type="button" class="btn btn-primary" (click)="onCreate()">Submit</button>
+                  <button type="button" class="btn btn-primary" (click)="onUpdate()">Update</button>
                 </div>
               </div>
   

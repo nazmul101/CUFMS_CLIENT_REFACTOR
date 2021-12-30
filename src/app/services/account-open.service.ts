@@ -35,6 +35,10 @@ import { AccountOpenInputHelp, IAccountOpenCreate, IAccountOpenMemberDetails, IA
       return this.httpClient.post<ApiResponse>(this.apiAction+"Submit",data).pipe(retry(1));
     }
 
+    public Update(data:IAccountOpenCreate): Observable<ApiResponse> {
+      return this.httpClient.post<ApiResponse>(this.apiAction+"Update",data).pipe(retry(1));
+    }
+
     public OnDepositAmountChange(data) {
       return this.httpClient.post<any>(this.apiAction+"OnDepositAmountChange",data).pipe(retry(1));
     }

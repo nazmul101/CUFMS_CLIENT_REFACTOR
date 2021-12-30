@@ -169,20 +169,20 @@ export class AccountOpeningMaintenanceComponent implements OnInit, OnDestroy {
 
   }
   changeFixedDepositAmountHandler = (e) => {
-    // let DepositValidationData = {
-    //   AccTypeClass: this.accountViewModel.AccountClassId,
-    //   MinDepositAmt: this.accountViewModel.MinDepositAmt,
-    //   DepositAmount: e.target.value,
-    //   Period: this.accountOpenForm.value.Period ?? 0,
-    //   MemType: this.MemType,
-    //   AccountTypeId: this.accountViewModel.AccountTypeId,
-    // }
-    // this.spinner.show();
-    // console.log('=====send data', DepositValidationData )
-    // this.pService.OnDepositAmountChange(DepositValidationData).pipe(takeUntil(this.destroy$)).subscribe(data => {
-    //   this.spinner.hide();
-    //   console.log('=========res data',data)
-    // });
+    let DepositValidationData = {
+      AccTypeClass: this.accountViewModel.AccountClassId,
+      MinDepositAmt: this.accountViewModel.MinDepositAmt,
+      DepositAmount: e.target.value,
+      Period: this.accountOpenForm.value.Period ?? 0,
+      MemType: this.MemType,
+      AccountTypeId: this.accountViewModel.AccountTypeId,
+    }
+    this.spinner.show();
+    console.log('=====send data', DepositValidationData )
+    this.pService.OnDepositAmountChange(DepositValidationData).pipe(takeUntil(this.destroy$)).subscribe(data => {
+      this.spinner.hide();
+      console.log('=========res data',data)
+    });
   }
   
   changePeriodHandler = (e) => {
