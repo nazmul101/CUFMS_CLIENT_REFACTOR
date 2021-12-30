@@ -88,6 +88,8 @@ import { ChequeBookCounterComponent } from './pages/counter-cheque-book/cheque-b
 import { MemberPersonnalLedgerDetailReportComponent } from './pages/reports/member-personnal-ledger-detail-report/member-personnal-ledger-detail-report.component';
 import { SearchChequeBookComponent } from './pages/search-cheque-book/search-cheque-book.component';
 import { MemberRelationInformationReportComponent } from './pages/reports/member-relation-information-report/member-relation-information-report.component';
+import { IbwAccountDetailsLongTermComponent } from './pages/benefit-withdrawal/ibw-account-details-long-term/ibw-account-details-long-term.component';
+import { IbwAccountDetailsShortTermComponent } from './pages/benefit-withdrawal/ibw-account-details-short-term/ibw-account-details-short-term.component';
 
 @NgModule({
   declarations: [
@@ -174,6 +176,8 @@ import { MemberRelationInformationReportComponent } from './pages/reports/member
     MemberPersonnalLedgerDetailReportComponent,
     SearchChequeBookComponent,
     MemberRelationInformationReportComponent,
+    IbwAccountDetailsLongTermComponent,
+    IbwAccountDetailsShortTermComponent,
   ],
   imports: [
     CommonModule,
