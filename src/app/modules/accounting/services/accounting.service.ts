@@ -6,6 +6,8 @@ import { HttpClient } from '@angular/common/http';
   providedIn: 'root',
 })
 export class AccountingService {
+  showHideDiv: boolean = true;
+  showDiv:boolean = false;
   constructor(private httpClient: HttpClient) {}
 
   public getPostOfficeInfo() {
@@ -376,6 +378,12 @@ export class AccountingService {
   // Cheque Book Reverse 
   public GetChequeInfoGrid(body) {
     return this.httpClient.post(createUrl(`Accounting/ChequeBookReverse/GetChequeGridInfo`), body);
+  }
+
+
+  // Check book Search
+  public GetChequeDetails(body) {
+    return this.httpClient.post(createUrl(`Accounting/SearchChequeNumber/ChequeInfo`), body);
   }
 
 }

@@ -93,7 +93,7 @@
           <div class="form-group row">
             <label class="col-md-3 col-form-label">Vch./Chq. Number :</label>
             <div class="col-md-2">
-                <input type="text" class="form-control" formControlName="VoucherOrChqNo">
+                <input type="text" class="form-control" formControlName="VoucherOrChqNo" (change)="onVoucherChange()">
               </div>
           </div>
 
@@ -106,7 +106,38 @@
           </div>
 
           </div>
+          <div class="row d-block topSection f-ss-14px col-md-11 mx-auto" >
+            <div class="d-flex deposit-account-list-header">
+              <div class="col-md-2">GL Code</div>
+              <div class="col-md-4">Name of Account Head</div>
+              <div class="col-md-4">Description</div>
+              <div class="col-md-2">Amount</div>
+            </div>
+  
+            <div style="margin-bottom: 10px;"  
+             >
+  
+                <div class="row" >
+  
+                  <div class="col-md-2">
+                    <input class="form-control" formControlName="GLAccNo" disabled>
+                  </div>
+                  <div class="col-md-4">
+                    <input class="form-control" readonly formControlName="GLAccDesc">
+                  </div>
+                  <div class="col-md-4">
+                    <input class="form-control" readonly formControlName="PayTypeDes">
+                  </div>
+                  <div class="col-md-2">
+                    <input class="form-control" readonly type="text" formControlName="TrnAmount">
+                  </div>
+                  
+                </div>
+             
+            </div>
+          </div>
         </div>
+
         <div class="card" style="margin-top: 30px;">
           <div class="card-body">
            
@@ -121,6 +152,7 @@
             <div class="form-group row">
               <div class="col-md-2">
                 <button type="button" class="btn btn-primary" (click)="onCreate()">Submit</button>
+                <button type="button" class="btn btn-primary" (click)="callChequebookModal()">Test</button>
               </div>
             </div>
           </div>

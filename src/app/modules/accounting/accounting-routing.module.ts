@@ -67,10 +67,14 @@ import { GeneralJournalTransactionComponent } from './pages/general-journal-tran
 import { LoanSettlementComponent } from './pages/loan-settlement/loan-settlement.component';
 import { ChequeStatusChangeComponent } from './pages/cheque-status-change/cheque-status-change.component';
 import { ReverseChequeBookComponent } from './pages/reverse-cheque-book/reverse-cheque-book.component';
+import { YeGeneralJournalTransactionComponent } from './pages/ye-general-journal-transaction/ye-general-journal-transaction.component';
 import { AccountEditMaintenanceComponent } from './pages/account-edit-maintenance/account-edit-maintenance.component';
 import { MemberCardAuthorizationComponent } from './pages/member-card-authorization/member-card-authorization.component';
 import { BenefitWithdrawalComponent } from './pages/benefit-withdrawal/benefit-withdrawal.component';
 import { ModifyChartOfAccountComponent } from './pages/modify-chart-of-account/modify-chart-of-account.component';
+import { MemberPersonnalLedgerDetailReportComponent } from './pages/reports/member-personnal-ledger-detail-report/member-personnal-ledger-detail-report.component';
+import { SearchChequeBookComponent } from './pages/search-cheque-book/search-cheque-book.component';
+import { MemberRelationInformationReportComponent } from './pages/reports/member-relation-information-report/member-relation-information-report.component';
 
 const routes: Routes = [
   { path: '', component: AccountingComponent },
@@ -150,7 +154,7 @@ const routes: Routes = [
     component: DivisionCodeMaintenanceComponent,
   },
   {
-    path: 'village/area-code-maintenance',
+    path: 'village-area-code-maintenance',
     component: VillageCodeMaintenanceComponent,
   },
   {
@@ -268,6 +272,10 @@ const routes: Routes = [
     component: ChequeStatusChangeComponent,
   },
   {
+    path: 'search-cheque-number',
+    component: SearchChequeBookComponent,
+  },
+  {
     path: 'verify-daily-gl-transaction',
     component: GlVerifyDailyTransactionComponent,
   },
@@ -293,12 +301,24 @@ const routes: Routes = [
     component: ReverseChequeBookComponent,
   },
   {
+    path: 'ye-general-journal-transactions',
+    component: YeGeneralJournalTransactionComponent,
+  },
+  {
     path: 'member-card-authorization',
     component: MemberCardAuthorizationComponent,
   },
   {
     path: 'interest-benefit-withdrawal',
     component: BenefitWithdrawalComponent,
+  },
+  {
+    path: 'member-personnal-ledger-detail',
+    component: MemberPersonnalLedgerDetailReportComponent,
+  },
+  {
+    path: 'member-relation-information',
+    component: MemberRelationInformationReportComponent,
   },
 ];
 

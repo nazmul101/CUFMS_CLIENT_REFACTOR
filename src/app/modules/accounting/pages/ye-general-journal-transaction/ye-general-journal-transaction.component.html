@@ -1,0 +1,220 @@
+<app-accounting-wrapper>  
+    <form [formGroup]='yeGrneralJournalTransactionForm'>
+        <div class="mx-auto mt-1 mt-5 border col-md-10 main-container">
+            <div class="mt-1 bg-dark title row-md-12 d-flex">
+                <div class="col-md-9 ml-0 pl-0">Year End General Journal Transaction</div>
+            </div>
+
+            <div class="form-row ml-2 mt-2">
+                <label>Transaction Type:</label>
+                <div class="form-group col-md-2 ml-2 mt-0 pt-0">
+                    <input type="text" formControlName="TransactionType" (change)="changeTrnType($event)" class="form-control mt-0 pt-0" required>
+                </div>
+                <div class="form-group col-md-3">
+                    <select formControlName="TransactionType" (change)="changeTrnType($event)"  class="form-control  mt-0 pt-0">
+                        <option value="0" class="mt-0 pt-0">-Select-</option>
+                        <option  *ngFor="let item of TransactionTypeEnum" [value]="item.Id" class="mt-0 pt-0">{{item.Description}}
+                        </option>
+                    </select>
+                </div>
+                <div  class="form-group d-flex col-md-4 ml-2 mt-0 pt-0">
+                    <label class="col-md-4">Voucher Date:</label>
+                    <input type="text" formControlName="VoucherDate"  class="form-control mt-0 pt-0 col-md-5" readonly>
+                </div>
+            </div>
+            
+            <div *ngIf="showBank" class="form-row ml-2 mt-2">
+                <label>Bank Type:</label>
+                <div class="form-group col-md-1 ml-2 mt-0 pt-0">
+                    <!-- (focusout)="changeBankCode($event)" -->
+                    <input  type="text" formControlName="BankType" class="form-control mt-0 pt-0">
+                </div>
+                <div class="form-group col-md-4">
+                    <!-- (change)="changeBankCode($event)" -->
+                    <select  formControlName="BankType"  class="form-control  mt-0 pt-0">
+                        <option value="0" class="mt-0 pt-0">-Select-</option>
+                        <option  *ngFor="let item of BankCodeList" [value]="item.Id" class="mt-0 pt-0">{{item.Description}}
+                        </option>
+                    </select>
+                </div>
+                <label>Cheque No:</label>
+                <div class="form-group col-md-2 ml-2 mt-0 pt-0">
+                    <input type="text" formControlName="ChequeNo" class="form-control mt-0 pt-0">
+                </div>
+                <label>Description:</label>
+                <div class="form-group col-md-2 ml-2 mt-0 pt-0">
+                    <input type="text" formControlName="ChequeDescription" class="form-control mt-0 pt-0">
+                </div>
+            </div>
+
+            <div class="form-row ml-2 mt-2">
+                <label>Voucher No:</label>
+                <div class="form-group col-md-2 ml-2 mt-0 pt-0">
+                    <input type="text" formControlName="VoucherNo" (focusout)="checkVoucher($event)" class="form-control mt-0 pt-0" required>
+                </div>
+                <!-- (change)="duplicateChange()" -->
+                <input *ngIf="showForm" (change)="showGLCodePress()" type="checkbox"  class="ml-3 mt-2 pt-3">
+                <label *ngIf="showForm" class="pt-1 ml-2">Help GL Code</label>
+
+                <input *ngIf="showGLCatagory" (change)="backGLCodePress()" type="checkbox"  class="ml-3 mt-2 pt-3">
+                <label *ngIf="showGLCatagory" class="pt-1 ml-2">Back GL Code</label>
+
+                <input *ngIf="showGLCode" (change)="backGLCodePress()" type="checkbox"  class="ml-3 mt-2 pt-3">
+                <label *ngIf="showGLCode" class="pt-1 ml-2">Back GL Code</label>
+            </div>
+
+            <div *ngIf="GLCatagory.length != 0 && showGLCatagory" class="mx-auto mt-1 mt-5 col-md-10 set-height">
+              <table id="Data">
+                  <tr>
+                      <th>GL Code</th>
+                      <th>Name of Account Head</th>
+                      <th>Action</th>
+                  </tr>
+                  <tr *ngFor="let item of GLCatagory">
+                      <td class="text-center">{{item.GLAccNo}}</td>
+                      <td class="text-left">{{item.GLAccDesc}}</td>
+                      <td><button (click)="slectedCatagory(item.GLAccNo)">Select</button></td>
+                  </tr>
+              </table>
+            </div>
+
+            <div *ngIf="GLCodeList.length != 0 && showGLCode" class="mx-auto mt-1 mt-5 col-md-10 set-height">
+              <table id="Data">
+                  <tr>
+                      <th>GL Code</th>
+                      <th>Name of Account Head</th>
+                      <th>Action</th>
+                  </tr>
+                  <tr *ngFor="let item of GLCodeList">
+                      <td class="text-center">{{item.GLAccNo}}</td>
+                      <td class="text-left">{{item.GLAccDesc}}</td>
+                      <td><button (click)="addToDepositTemp(item)">Select</button></td>
+                  </tr>
+              </table>
+            </div>
+
+            <div *ngIf="showForm">
+              <div class="d-flex deposit-account-list-header">
+                <div class="col-md-2">GL Code</div>
+                <div class="col-md-4 ml-0 pl-1">Name Of Account Head</div>
+                <div class="col-md-2">Description</div>
+                <div class="col-md-2 ml-1">Debit</div>
+                <div class="col-md-2 ml-2">Credit</div>
+              </div>
+  
+                <div
+                  style="margin-bottom: 10px"
+                  formArrayName="DepositTransactions"
+                  *ngFor="
+                    let item of yeGrneralJournalTransactionForm.get('DepositTransactions')[
+                      'controls'
+                    ];
+                    let i = index
+                  "
+                >
+                  <div class="row" [formGroupName]="i">
+                    <div class="col-md-2">
+                      <input
+                        class="form-control"
+                        formControlName="GLAccNo"
+                      />
+                    </div>
+                    <div class="col-md-4">
+                      <input
+                        class="form-control"
+                        readonly
+                        formControlName="GLAccDesc"
+                      />
+                    </div>
+                    
+                    <div class="col-md-2">
+                      <input
+                        class="form-control"
+                        type="text"
+                        formControlName="TrnDesc"
+                        (change)="onChangeDesc(i, item)"
+                      />
+                    </div>
+                    
+                    <div class="col-md-2">
+                      <input
+                        class="form-control"
+                        type="text"
+                        formControlName="GLDebitAmt"
+                        (change)="onChangeDebit(i, item)"
+                      />
+                    </div>
+                    <div class="col-md-2">
+                      
+                      <input
+                        class="form-control"
+                        type="text"
+                        formControlName="GLCreditAmt"
+                        (change)="onChangeCredit(i, item)"
+                      />
+                    </div>
+                    
+                  </div>
+                </div>
+            </div>
+        </div>
+        <div class="mx-auto mt-1 mt-5  col-md-10">
+          <div class="d-flex ">
+            <div class="col-md-2">
+              <button type="button" (click)="updateVerify()"  class="btn ml-5">Update</button>
+            </div>
+            <div class="col-md-2 ml-0 pl-1">
+              <button type="button" (click)="cancelPage()" class="btn ml-5">Cancel</button>
+            </div>
+            <div class="col-md-2 ml-0 pl-1">
+              <button type="button" (click)="exitPage()" class="btn ml-5">Exit</button>
+            </div>
+            <div class="col-md-2 mt-2">Total Amount: </div>
+            <div class="col-md-2">
+              <input type="text" formControlName="TotalDebitAmount" class="form-control mt-1 pt-0" required>
+            </div>
+            <div class="col-md-2">
+              <input type="text" formControlName="TotalCreditAmount" class="form-control mt-1 pt-0" required>
+            </div>
+          </div>
+        </div>
+
+        <div *ngIf= "showEdit" class="modal_alert py-5">
+          <p class="text-center">Voucher Already Exist</p>
+          <p class="text-center">Wish to Edit Voucher Information ?</p>
+          <div class="col-md-6 mx-auto d-flex justify-content-between buttons">
+            
+            <button (click)="modalYes()" class="btn btn-primary" >Yes</button>
+            
+            <button (click)="modalNo()" class="btn btn-danger" >No</button>
+          </div>
+        </div>
+
+
+        <div *ngIf="SavedTransactions.length != 0" class="mx-auto mt-1 mt-5 col-md-10 set-height">
+          <table id="Data">
+              <tr>
+                  <th>Vch.No.</th>
+                  <th>GL Code</th>
+                  <th class="text-left">Name of Account Head</th>
+                  <th class="text-left">Description</th>
+                  <th class="text-right">Debit</th>
+                  <th class="text-right">Credit</th>
+                  <th>Trn.Type</th>
+              </tr>
+              <tr *ngFor="let item of SavedTransactions">
+                  <td class="text-center">{{item.VchNo}}</td>
+                  <td class="text-center">{{item.GLAccNo}}</td>
+                  <td>{{item.GLAccDesc}}</td>
+                  <td>{{item.TrnDesc}}</td>
+                  <td class="text-right">{{item.GLDebitAmt}}</td>
+                  <td class="text-right">{{item.GLCreditAmt}}</td>
+                  <td class="text-center">{{item.TrnTypeDes}}</td>
+              </tr>
+          </table>
+        </div>
+
+    </form>
+    
+    
+</app-accounting-wrapper>

@@ -10,7 +10,14 @@ import { AccountOpenInputHelp, IAccountOpenCreate, IAccountOpenMemberDetails, IA
 @Injectable({
     providedIn: 'root'
   })
+ 
   export class AccountOpenService {
+    MemNo: number;
+    AccNo: string;
+    MemType: number;
+    AccType : number;
+    checkTemp: boolean = false;
+
     readonly apiAction=environment.baseUrl+"Accounting/AccountOpenMaintenance/";
     
     constructor(private httpClient: HttpClient) { }

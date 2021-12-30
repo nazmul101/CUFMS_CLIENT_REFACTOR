@@ -21,4 +21,7 @@ export class GeneralJournalTransactionService {
   public generalJournalFinalUpdateData(data:any){
     return this.httpClient.post(createUrl(`Accounting/GLDailyJournalTransaction/FinalUpdateData`),data);
   }
+  public generalJournalEditVoucharData(data:any){
+    return this.httpClient.get(createUrl(`Accounting/GLDailyJournalTransaction/EditVoucherData?voucherNo=`+data));
+  }
 }

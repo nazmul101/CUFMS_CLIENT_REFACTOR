@@ -196,6 +196,27 @@ import { IInterestAccountDetails, IInterestTransactionModel, InterestAccountView
     });
   }
 
+  onItemChange(i: number, x: FormGroup): void {
+    var fValue=this.getFormValue() as InterestWithdrawCreateModel;
+    fValue.AccountDetails=this.accountDetailsData;
+    var item = x.value as IInterestTransactionModel;
+    fValue.Transactions[i].Selected = true;
+    fValue.Transactions[i].PayTypeDes = item.PayTypeDes;
+    fValue.Transactions[i].TrnAmount = item.TrnAmount;
+    this.pService
+      .onItemChange(fValue)
+      .pipe(takeUntil(this.destroy$))
+      .subscribe((r) => {
+        if (r.Success) {
+          this.detailsData.Transactions = r.Transactions;
+          this.ReloadTransactions(r.Transactions);
+        } else {
+          this.toaster.warning(r.Message);
+        }
+      });
+  }
+
+  
   onCreate():void{
     if (this.interestWithdrawalForm.invalid) {
       this.toaster.warning('Please fill all the required field!');

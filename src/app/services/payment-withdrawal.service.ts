@@ -5,7 +5,7 @@ import { Observable, throwError } from 'rxjs';
 import { retry, catchError, tap, map } from 'rxjs/operators';
 import { environment } from 'src/environments/environment';
 import { ApiResponse } from '../interfaces/api-response';
-import { IAccountDetails, IWithdrawCreate, WithdrawalInputHelpViewModel, WithdrawalViewModel } from '../modules/accounting/models/payment-withdrawal.model';
+import { IAccountDetails, IWithdrawCreate, VoucherChangeViewModel, WithdrawalInputHelpViewModel, WithdrawalViewModel } from '../modules/accounting/models/payment-withdrawal.model';
 
 @Injectable({
     providedIn: 'root'
@@ -26,6 +26,10 @@ import { IAccountDetails, IWithdrawCreate, WithdrawalInputHelpViewModel, Withdra
     
     public Submit(data:IWithdrawCreate): Observable<ApiResponse> {
       return this.httpClient.post<ApiResponse>(this.apiAction+"Submit",data).pipe(retry(1));
+    }
+    
+    public onVoucherNoChange(data:WithdrawalViewModel): Observable<VoucherChangeViewModel> {
+      return this.httpClient.post<VoucherChangeViewModel>(this.apiAction+"OnVoucherChange",data).pipe(retry(1));
     }
 
   }
