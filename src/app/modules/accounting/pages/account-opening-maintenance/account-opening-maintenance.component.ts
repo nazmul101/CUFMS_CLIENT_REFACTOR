@@ -8,7 +8,7 @@ import { Subject } from 'rxjs';
 import { ToastrService } from 'ngx-toastr';
 import { NgxSpinnerService } from 'ngx-spinner';
 import { takeUntil } from 'rxjs/operators';
-import { AccountOpenInputHelp, IAccountOpenCreate, IAccountOpenViewModel } from '../../models/account-open.model';
+import { AccountOpenInputHelp, IAccountOpenCreate, IAccountOpenPeriodSlab, IAccountOpenViewModel } from '../../models/account-open.model';
 import { AccountOpenService } from 'src/app/services/account-open.service';
 import { SelectListFilter } from 'src/app/filters/select-list-filter';
 import { AddNomineeComponent } from '../approve-member-application/auto-new-account-openning/add-nominee/add-nominee.component';
@@ -27,12 +27,14 @@ export class AccountOpeningMaintenanceComponent implements OnInit, OnDestroy {
   MemType: any = '';
   AccTypeClass: number;
   showNomiBtn: boolean = false;
-
+  public slabDetails: IAccountOpenPeriodSlab;
+  
   constructor(private fb: FormBuilder,
     private toaster: ToastrService,
     private pService: AccountOpenService,
     private modalService: NgbModal,
-    private spinner: NgxSpinnerService) { }
+    private spinner: NgxSpinnerService) { 
+    }
 
   ngOnInit(): void {
     this.initializeForm();
@@ -124,7 +126,8 @@ export class AccountOpeningMaintenanceComponent implements OnInit, OnDestroy {
       return;
     }
     var fValue = this.accountOpenForm.value as IAccountOpenCreate;
-    fValue.AccTypeClass = this.AccTypeClass
+    fValue.AccTypeClass = this.AccTypeClass;
+    fValue.SlabDetails=this.slabDetails;
     this.spinner.show();
     this.pService.Submit(fValue).pipe(takeUntil(this.destroy$)).subscribe(data => {
       this.spinner.hide();
@@ -218,6 +221,7 @@ export class AccountOpeningMaintenanceComponent implements OnInit, OnDestroy {
     console.log('=====send data', PeriodValidationData)
     this.pService.OnPeriodChange(PeriodValidationData).pipe(takeUntil(this.destroy$)).subscribe(data => {
       this.spinner.hide();
+      this.slabDetails=data;
       if (data.Success) {
         console.log('data', data);
         this.accountOpenForm.controls['MaturityDate'].setValue(data.MaturityDate);

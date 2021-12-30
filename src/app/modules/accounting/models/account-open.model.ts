@@ -30,6 +30,7 @@ export interface IAccountOpenCreate {
     MaturityDate?: string
     InterestBenefits?: number
     AccTypeClass?: number
+    SlabDetails: IAccountOpenPeriodSlab
 }
 
 export interface IAccountOpenMemberDetails {
@@ -132,5 +133,23 @@ export class IAccountOpenViewModel {
     DisableAutoTrfCorrAcc?: boolean
     DisableOldAccNo?: boolean
     DisableSMSService?: boolean
+
+}
+
+export interface IAccountOpenPeriodSlab{
+
+    Success?:boolean
+    Message?:string
+    AccountTypeId?:number
+    AccTypeClass?:number
+    CtrlBenefitDate?:string
+    Period?:number
+    MaturityDate?:string
+    InterestRate?:number
+    MaturedAmount?:number
+    InterestBenefits?:number
+    MinDepositAmt?:number
+    DepositAmount?:number
+    FixedDeposit?:number
 
 }

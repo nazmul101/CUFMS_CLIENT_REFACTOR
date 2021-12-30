@@ -5,7 +5,7 @@ import { Observable, throwError } from 'rxjs';
 import { retry, catchError, tap, map } from 'rxjs/operators';
 import { environment } from 'src/environments/environment';
 import { ApiResponse } from '../interfaces/api-response';
-import { AccountOpenInputHelp, IAccountOpenCreate, IAccountOpenMemberDetails, IAccountOpenViewModel } from '../modules/accounting/models/account-open.model';
+import { AccountOpenInputHelp, IAccountOpenCreate, IAccountOpenMemberDetails, IAccountOpenPeriodSlab, IAccountOpenViewModel } from '../modules/accounting/models/account-open.model';
 
 @Injectable({
     providedIn: 'root'
@@ -50,8 +50,8 @@ import { AccountOpenInputHelp, IAccountOpenCreate, IAccountOpenMemberDetails, IA
       return this.httpClient.post<any>(this.apiAction+"OnDepositAmountChange",data).pipe(retry(1));
     }
 
-    public OnPeriodChange(data) {
-      return this.httpClient.post<any>(this.apiAction+"OnPeriodChange",data).pipe(retry(1));
+    public OnPeriodChange(data:any):Observable<IAccountOpenPeriodSlab> {
+      return this.httpClient.post<IAccountOpenPeriodSlab>(this.apiAction+"OnPeriodChange",data).pipe(retry(1));
     }
 
   }
