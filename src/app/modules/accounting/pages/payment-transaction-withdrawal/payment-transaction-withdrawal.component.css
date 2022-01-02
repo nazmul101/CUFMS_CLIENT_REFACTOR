@@ -7,3 +7,12 @@
 .gl-help-list-link{
     color: blue;text-decoration: underline;cursor: pointer;
 }
+.popup{
+    background-color: #E9E9E9;
+    position: absolute;
+    top: 20%;
+    left: 20%;
+}
+.popup__btn{
+    padding: 5px 22px;
+}

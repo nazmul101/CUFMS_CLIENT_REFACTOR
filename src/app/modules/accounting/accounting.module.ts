@@ -83,6 +83,8 @@ import { YeGeneralJournalTransactionComponent } from './pages/ye-general-journal
 import { AccountEditMaintenanceComponent } from './pages/account-edit-maintenance/account-edit-maintenance.component';
 import { MemberCardAuthorizationComponent } from './pages/member-card-authorization/member-card-authorization.component';
 import { BenefitWithdrawalComponent } from './pages/benefit-withdrawal/benefit-withdrawal.component';
+import { EditLoanAccountComponent } from './pages/edit-loan-account/edit-loan-account.component';
+import { EditLoanAccountInfoComponent } from './pages/edit-loan-account/edit-loan-account-info/edit-loan-account-info.component';
 import { ModifyChartOfAccountComponent } from './pages/modify-chart-of-account/modify-chart-of-account.component';
 import { ChequeBookCounterComponent } from './pages/counter-cheque-book/cheque-book-counter/cheque-book-counter.component';
 import { MemberPersonnalLedgerDetailReportComponent } from './pages/reports/member-personnal-ledger-detail-report/member-personnal-ledger-detail-report.component';
@@ -171,6 +173,8 @@ import { IbwAccountDetailsShortTermComponent } from './pages/benefit-withdrawal/
     AccountEditMaintenanceComponent,
     MemberCardAuthorizationComponent,
     BenefitWithdrawalComponent,
+    EditLoanAccountComponent,
+    EditLoanAccountInfoComponent,
     ModifyChartOfAccountComponent,
     ChequeBookCounterComponent,
     MemberPersonnalLedgerDetailReportComponent,

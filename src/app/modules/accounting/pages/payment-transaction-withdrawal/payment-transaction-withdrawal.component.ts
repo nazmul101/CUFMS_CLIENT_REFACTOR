@@ -1,5 +1,7 @@
+import { TransactionCode } from './../../../Models/HoseKeepingModel';
 import { Component, OnDestroy, OnInit } from '@angular/core';
 import {
+  FormArray,
   FormBuilder,
   FormControl,
   FormGroup,
@@ -13,6 +15,7 @@ import { takeUntil } from 'rxjs/operators';
 import { SelectListFilter } from 'src/app/filters/select-list-filter';
 import { PaymentWithdrawalService } from 'src/app/services/payment-withdrawal.service';
 import {
+  DepositTransformationModel,
   IAccountDetails,
   IWithdrawCreate,
   VoucherChangeViewModel,
@@ -39,6 +42,8 @@ export class PaymentTransactionWithdrawalComponent
     new WithdrawalInputHelpViewModel();
   public detailsData: IAccountDetails;
   hideDiv: boolean = false;
+  showModal: boolean = false;
+  public DepositTransactions: FormArray;
 
   public withdrawalViewModel = new WithdrawalViewModel();
   constructor(
@@ -80,9 +85,30 @@ export class PaymentTransactionWithdrawalComponent
       BankId: new FormControl('0'),
       SpInstruction: new FormControl(''),
       TotalAmount: new FormControl(0),
+      DepositTransactions: this.fb.array([]),
     });
   }
+  public addItem(x: DepositTransformationModel): void {
+    this.DepositTransactions = this.paymentWithdrawalForm.get(
+      'DepositTransactions'
+    ) as FormArray;
+    this.DepositTransactions.push(this.AddToDepositedAccount(x)); 
+    //this.getAccountDetails(x.AccNo);
+  }
 
+  private AddToDepositedAccount(x: DepositTransformationModel): FormGroup {
+    return this.fb.group({
+      GLAccNo: [x.GLAccNo==0?"":x.GLAccNo],
+      GLAccDesc: [x.GLAccDesc],
+      TrnDesc: [x.GLAccNo==0?"":x.TrnDesc],
+      TrnAmount: [x.GLAccNo==0?"":x.TrnAmount],
+      MarkRecord: [x.MarkRecord],
+      PayTypeCode: [x.PayTypeCode],
+      ReadOnlyFlag: [x.ReadOnlyFlag],
+      StepsFlag: [x.StepsFlag],
+      ID : [x.ID],
+    });
+  }
   private getInputHelp(): void {
     this.spinner.show();
     this.pService
@@ -174,29 +200,39 @@ export class PaymentTransactionWithdrawalComponent
     this.withdrawalViewModel.MemberNo = this.paymentWithdrawalForm.value.MemberNo;
     this.withdrawalViewModel.OldAccNo = this.paymentWithdrawalForm.value.OldAccountNo;
     this.withdrawalViewModel.TransactionTypeId = this.paymentWithdrawalForm.value.TransactionTypeCode;
+    this.withdrawalViewModel.TransactionType = this.paymentWithdrawalForm.value.TransactionCode;
     this.withdrawalViewModel.AccountNo = this.paymentWithdrawalForm.value.AccountNo;
     this.withdrawalViewModel.MemType = this.detailsData.MemType;
     this.withdrawalViewModel.VoucherNo = this.paymentWithdrawalForm.value.VoucherOrChqNo;
+    this.withdrawalViewModel.Contracode = this.paymentWithdrawalForm.value.BankCode;
  
     this.spinner.show();
   //  var fValue = this.getFormValue();
     this.pService
       .onVoucherNoChange(this.withdrawalViewModel)
       .pipe(takeUntil(this.destroy$))
-      .subscribe((data:VoucherChangeViewModel) => {
+      .subscribe((data:any) => {
         this.spinner.hide();
         console.log("This is response data", data);
         if (data.DivChqBookMSG) {
-          this.callChequebookModal()
+          this.showModal = true;
+          // this.callChequebookModal()
         } else {
           alert("This is false")
         }
       });
   }
   callChequebookModal() {
+    this.showModal = false;
     this.aService.showHideDiv = false;
     this.aService.showDiv = true;
     const modalRef = this.modalService.open(ChequeBookCounterComponent,
       { size: 'lg', backdrop: 'static', keyboard: false, windowClass:'my-modal' });
-    }
+  }
+
+  hideModal(){
+    this.showModal = false;
+    this.paymentWithdrawalForm.controls["VoucherOrChqNo"].setValue('');
+    
+  }
 }

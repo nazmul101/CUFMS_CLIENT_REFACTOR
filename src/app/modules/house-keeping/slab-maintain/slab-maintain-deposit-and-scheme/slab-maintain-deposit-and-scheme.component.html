@@ -16,11 +16,12 @@
         <div class="col-md-1 mt-2 ml-1 pl-0">
             <label class="h6">Period(Mth)</label>
         </div>
-        <div class="col-md-1 mt-2 ml-1 pl-0">
+        <div *ngIf="slabMaintainLoadData.PensionInterestRateVisible" class="col-md-1 mt-2 ml-1 pl-0">
             <label class="h6">Int.Rate</label>
         </div>
         <div *ngIf="slabMaintainLoadData.BenefitAmountVisible" class="col-md-1 mt-2 ml-0 pl-0 pr-0 mr-0">
-            <label class="h6">Maturity Amt</label>
+            <label class="h6" *ngIf="slabMaintainLoadData.BonusAmountVisible">Maturity Amt</label>
+            <label class="h6" *ngIf="!slabMaintainLoadData.BonusAmountVisible">Benefit Amt</label>
         </div>
         <div *ngIf="slabMaintainLoadData.PenalAmountVisible" class="col-md-1 mt-2 ml-1 pl-0 pr-0 mr-0">
             <label class="h6">Penal Amt</label>
@@ -43,7 +44,7 @@
         <div class="col-md-1 mt-2 ml-1 pl-0 mr-0 pr-0">
             <input formControlName="PeriodMonth" appOnlyNumber type="text" class="form-control desc-input" >
         </div>
-        <div class="col-md-1 mt-2 ml-1 pl-0 mr-0 pr-0">
+        <div *ngIf="slabMaintainLoadData.PensionInterestRateVisible" class="col-md-1 mt-2 ml-1 pl-0 mr-0 pr-0">
             <input formControlName="PensionInterestRate" appOnlyNumber type="text" class="form-control desc-input" >
         </div>
         <div *ngIf="slabMaintainLoadData.BenefitAmountVisible" class="col-md-1 mt-2 ml-1 pl-0 mr-0 pr-0">

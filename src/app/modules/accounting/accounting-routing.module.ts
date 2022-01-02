@@ -71,6 +71,7 @@ import { YeGeneralJournalTransactionComponent } from './pages/ye-general-journal
 import { AccountEditMaintenanceComponent } from './pages/account-edit-maintenance/account-edit-maintenance.component';
 import { MemberCardAuthorizationComponent } from './pages/member-card-authorization/member-card-authorization.component';
 import { BenefitWithdrawalComponent } from './pages/benefit-withdrawal/benefit-withdrawal.component';
+import { EditLoanAccountComponent } from './pages/edit-loan-account/edit-loan-account.component';
 import { ModifyChartOfAccountComponent } from './pages/modify-chart-of-account/modify-chart-of-account.component';
 import { MemberPersonnalLedgerDetailReportComponent } from './pages/reports/member-personnal-ledger-detail-report/member-personnal-ledger-detail-report.component';
 import { SearchChequeBookComponent } from './pages/search-cheque-book/search-cheque-book.component';
@@ -311,6 +312,10 @@ const routes: Routes = [
   {
     path: 'interest-benefit-withdrawal',
     component: BenefitWithdrawalComponent,
+  },
+  {
+    path: 'edit-loan-account-informations',
+    component: EditLoanAccountComponent,
   },
   {
     path: 'member-personnal-ledger-detail',

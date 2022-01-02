@@ -28,9 +28,11 @@ export class WithdrawalViewModel{
     AccountTypeId?:number
     MemberNo?:number
     TransactionTypeId?:number
+    TransactionType:number;
     AccountNo: string;
     MemType?: number;
     VoucherNo: string;
+    Contracode: string;
     AccountDetails: IAccountDetails;
 }
 export class WithdrawalDataModel{
@@ -167,4 +169,16 @@ export class VoucherChangeViewModel
     VoucherNo:string;
     ChqPageStat:string;
     DivChqBookMSG:boolean;
+}
+
+export class DepositTransformationModel{
+    ID:number;
+    GLAccNo:number;
+    GLAccDesc:string;
+    TrnDesc:string;
+    TrnAmount:number;
+    MarkRecord:number;
+    PayTypeCode:number;
+    ReadOnlyFlag:number;
+    StepsFlag:number;
 }
