@@ -114,10 +114,10 @@
                         <input class="form-control" readonly formControlName="GLAccDesc">
                       </div>
                       <div class="col-md-4">
-                        <input class="form-control" readonly formControlName="PayTypeDes">
+                        <input class="form-control" formControlName="PayTypeDes" (change)="onItemChange(i, item)">
                       </div>
                       <div class="col-md-2">
-                        <input class="form-control" type="text" formControlName="TrnAmount" (change)="onAmountChange(i, item)">
+                        <input class="form-control" type="text" formControlName="TrnAmount" (change)="onItemChange(i, item)">
                       </div>
                       
                     </div>
@@ -175,93 +175,9 @@
               <div class="card-header bg-primary">
                 <h4 class="card-title text-white mb-0">A/C Information</h4>
               </div>
-                <div class="card-body">
-                    <div class="form-group row">
-                        <label class="col-md-6 col-form-label">Account No. :</label>
-                        <div class="col-md-6">
-                           <div class="col-form-label">{{accountDetailsData.AccountNo}}</div>
-                        </div>
-                    </div>
-                    <div class="form-group row">
-                        <label class="col-md-6 col-form-label">Ledger Balance :</label>
-                        <div class="col-md-6">
-                           <div class="col-form-label">{{accountDetailsData.LadgerBalance}}</div>
-                        </div>
-                    </div>
-                    <div class="form-group row">
-                        <label class="col-md-6 col-form-label">Open Date :</label>
-                        <div class="col-md-6">
-                           <div class="col-form-label">{{accountDetailsData.OpenDate}}</div>
-                        </div>
-                    </div>
-                    <div class="form-group row">
-                        <label class="col-md-6 col-form-label">Maturity Date :</label>
-                        <div class="col-md-6">
-                           <div class="col-form-label">{{accountDetailsData.MatruityDate}}</div>
-                        </div>
-                    </div>
-                    <div class="form-group row">
-                        <label class="col-md-6 col-form-label">Benefit Date :</label>
-                        <div class="col-md-6">
-                           <div class="col-form-label">{{accountDetailsData.AccBenefitDate}}</div>
-                        </div>
-                    </div>
-                    <div class="form-group row">
-                        <label class="col-md-6 col-form-label">Fixed Deposit Amount :</label>
-                        <div class="col-md-6">
-                           <div class="col-form-label">{{accountDetailsData.FixedDepositAmount}}</div>
-                        </div>
-                    </div>
-                    <div class="form-group row">
-                        <label class="col-md-6 col-form-label">No. of Benefit :</label>
-                        <div class="col-md-6">
-                           <div class="col-form-label">{{accountDetailsData.NoOfBenefit}}</div>
-                        </div>
-                    </div>
-                    <div class="form-group row">
-                        <label class="col-md-6 col-form-label">Monthly Benefit :</label>
-                        <div class="col-md-6">
-                           <div class="col-form-label">{{accountDetailsData.MonthlyBenefit}}</div>
-                        </div>
-                    </div>
-                    <div class="form-group row">
-                        <label class="col-md-6 col-form-label">Available Benefit :</label>
-                        <div class="col-md-6">
-                           <div class="col-form-label">{{accountDetailsData.AvailableBenefit}}</div>
-                        </div>
-                    </div>
-                    <div class="form-group row">
-                        <label class="col-md-6 col-form-label">Corr. Account No. :</label>
-                        <div class="col-md-6">
-                           <div class="col-form-label">{{accountDetailsData.CorrAccountNo}}</div>
-                        </div>
-                    </div>
-                    <div class="form-group row">
-                        <label class="col-md-6 col-form-label">Corr. Account Balance :</label>
-                        <div class="col-md-6">
-                           <div class="col-form-label">{{accountDetailsData.CorrAccountBalance}}</div>
-                        </div>
-                    </div>
-                    <div class="form-group row">
-                        <label class="col-md-6 col-form-label">Corr. A/C Lien Amount :</label>
-                        <div class="col-md-6">
-                           <div class="col-form-label">{{accountDetailsData.CorrAccountLienAmount}}</div>
-                        </div>
-                    </div>
-                    <div class="form-group row">
-                        <label class="col-md-6 col-form-label">&nbsp;</label>
-                        <div class="col-md-6">
-                           <div class="col-form-label"></div>
-                        </div>
-                    </div>
-                    <div class="form-group row">
-                        <label class="col-md-6 col-form-label">&nbsp;</label>
-                        <div class="col-md-6">
-                           <div class="col-form-label"></div>
-                        </div>
-                    </div>
-    
-                </div>
+              <app-ibw-account-details-short-term *ngIf="interestWithdrawalForm.value.AccountTypeId!=315" [aData]="accountDetailsData"></app-ibw-account-details-short-term>
+              <app-ibw-account-details-long-term  *ngIf="interestWithdrawalForm.value.AccountTypeId==315" [aData]="accountDetailsData"></app-ibw-account-details-long-term>
+               
             </div>
           </div>
         </div>

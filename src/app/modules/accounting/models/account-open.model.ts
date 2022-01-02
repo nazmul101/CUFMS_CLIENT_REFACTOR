@@ -29,6 +29,8 @@ export interface IAccountOpenCreate {
     Period?: number
     MaturityDate?: string
     InterestBenefits?: number
+    AccTypeClass?: number
+    SlabDetails: IAccountOpenPeriodSlab
 }
 
 export interface IAccountOpenMemberDetails {
@@ -67,6 +69,15 @@ export class IAccountOpenViewModel {
     CorrAccountNo?: string
     CorrAccountTitle?: string
     OldAccountNo?: string
+    SpecialInstruction?: string
+    InterestCalculation?: string
+    WithdrawalAccountTypeId?: string
+    IsAutoTransCorrAccount?: number
+    Period?: number
+    InterestRate?: number
+    MaturityDate?: number
+    FixedDeposit?: number
+    InterestBenefits?: number
 
     ShowMemberNo?: boolean = false
     ShowOpenDate?: boolean = false
@@ -97,6 +108,11 @@ export class IAccountOpenViewModel {
     ShowAutoTrfCorrAcc?: boolean = false
     ShowOldAccNo?: boolean = false
     ShowSMSService?: boolean = false
+    ShowOriginalAmount?: boolean = false
+    ShowPrincipalAmount?: boolean = false
+    ShowAnniversaryDate?: boolean = false
+    ShowRenewalAmount?: boolean = false
+    ShowLastRenewalDate?: boolean = false
 
     DisableDepositAmount?: boolean
     DisableFixedDepositAmount?: boolean
@@ -117,5 +133,23 @@ export class IAccountOpenViewModel {
     DisableAutoTrfCorrAcc?: boolean
     DisableOldAccNo?: boolean
     DisableSMSService?: boolean
+
+}
+
+export interface IAccountOpenPeriodSlab{
+
+    Success?:boolean
+    Message?:string
+    AccountTypeId?:number
+    AccTypeClass?:number
+    CtrlBenefitDate?:string
+    Period?:number
+    MaturityDate?:string
+    InterestRate?:number
+    MaturedAmount?:number
+    InterestBenefits?:number
+    MinDepositAmt?:number
+    DepositAmount?:number
+    FixedDeposit?:number
 
 }
