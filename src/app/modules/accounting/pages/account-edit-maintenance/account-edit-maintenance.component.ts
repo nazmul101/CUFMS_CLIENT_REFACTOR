@@ -8,7 +8,7 @@ import { Subject } from 'rxjs';
 import { ToastrService } from 'ngx-toastr';
 import { NgxSpinnerService } from 'ngx-spinner';
 import { takeUntil } from 'rxjs/operators';
-import { AccountOpenInputHelp, IAccountOpenCreate, IAccountOpenViewModel } from '../../models/account-open.model';
+import { AccountOpenInputHelp, IAccountOpenCreate,IAccountOpenPeriodSlab, IAccountOpenViewModel } from '../../models/account-open.model';
 import { AccountOpenService } from 'src/app/services/account-open.service';
 import { SelectListFilter } from 'src/app/filters/select-list-filter';
 
@@ -23,6 +23,7 @@ export class AccountEditMaintenanceComponent implements OnInit {
   public inputHelpData: AccountOpenInputHelp = new AccountOpenInputHelp();
   public accountViewModel: IAccountOpenViewModel = new IAccountOpenViewModel();
   MemType: any = '';
+  public slabDetails: IAccountOpenPeriodSlab;
   constructor(private fb: FormBuilder,
     private toaster: ToastrService,
     private pService: AccountOpenService,
@@ -137,6 +138,7 @@ export class AccountEditMaintenanceComponent implements OnInit {
     }
     this.spinner.show();
     var fValue = this.accountEditForm.value as IAccountOpenCreate;
+    fValue.SlabDetails=this.slabDetails;
     this.pService.Update(fValue).pipe(takeUntil(this.destroy$)).subscribe(data => {
       this.spinner.hide();
       if (data.Success) {
@@ -230,6 +232,7 @@ export class AccountEditMaintenanceComponent implements OnInit {
     console.log('=====send data', PeriodValidationData)
     this.pService.OnPeriodChange(PeriodValidationData).pipe(takeUntil(this.destroy$)).subscribe(data => {
       this.spinner.hide();
+      this.slabDetails=data
       if (data.Success) {
         console.log('data', data);
         this.accountEditForm.controls['MaturityDate'].setValue(data.MaturityDate);
