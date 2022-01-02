@@ -72,6 +72,10 @@ import { AccountEditMaintenanceComponent } from './pages/account-edit-maintenanc
 import { MemberCardAuthorizationComponent } from './pages/member-card-authorization/member-card-authorization.component';
 import { BenefitWithdrawalComponent } from './pages/benefit-withdrawal/benefit-withdrawal.component';
 import { EditLoanAccountComponent } from './pages/edit-loan-account/edit-loan-account.component';
+import { ModifyChartOfAccountComponent } from './pages/modify-chart-of-account/modify-chart-of-account.component';
+import { MemberPersonnalLedgerDetailReportComponent } from './pages/reports/member-personnal-ledger-detail-report/member-personnal-ledger-detail-report.component';
+import { SearchChequeBookComponent } from './pages/search-cheque-book/search-cheque-book.component';
+import { MemberRelationInformationReportComponent } from './pages/reports/member-relation-information-report/member-relation-information-report.component';
 
 const routes: Routes = [
   { path: '', component: AccountingComponent },
@@ -101,6 +105,10 @@ const routes: Routes = [
   {
     path: 'account-edit-maintenance',
     component: AccountEditMaintenanceComponent,
+  },
+  {
+    path: 'modify-chart-of-account',
+    component: ModifyChartOfAccountComponent,
   },
   { path: 'new-loan-application', component: NewLoanApplicationComponent },
   {
@@ -147,7 +155,7 @@ const routes: Routes = [
     component: DivisionCodeMaintenanceComponent,
   },
   {
-    path: 'village/area-code-maintenance',
+    path: 'village-area-code-maintenance',
     component: VillageCodeMaintenanceComponent,
   },
   {
@@ -265,6 +273,10 @@ const routes: Routes = [
     component: ChequeStatusChangeComponent,
   },
   {
+    path: 'search-cheque-number',
+    component: SearchChequeBookComponent,
+  },
+  {
     path: 'verify-daily-gl-transaction',
     component: GlVerifyDailyTransactionComponent,
   },
@@ -290,8 +302,8 @@ const routes: Routes = [
     component: ReverseChequeBookComponent,
   },
   {
-    path:'ye-general-journal-transactions',
-    component:YeGeneralJournalTransactionComponent,
+    path: 'ye-general-journal-transactions',
+    component: YeGeneralJournalTransactionComponent,
   },
   {
     path: 'member-card-authorization',
@@ -304,6 +316,14 @@ const routes: Routes = [
   {
     path: 'edit-loan-account-informations',
     component: EditLoanAccountComponent,
+  },
+  {
+    path: 'member-personnal-ledger-detail',
+    component: MemberPersonnalLedgerDetailReportComponent,
+  },
+  {
+    path: 'member-relation-information',
+    component: MemberRelationInformationReportComponent,
   },
 ];
 
