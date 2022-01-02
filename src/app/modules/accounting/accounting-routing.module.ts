@@ -71,6 +71,7 @@ import { YeGeneralJournalTransactionComponent } from './pages/ye-general-journal
 import { AccountEditMaintenanceComponent } from './pages/account-edit-maintenance/account-edit-maintenance.component';
 import { MemberCardAuthorizationComponent } from './pages/member-card-authorization/member-card-authorization.component';
 import { BenefitWithdrawalComponent } from './pages/benefit-withdrawal/benefit-withdrawal.component';
+import { EditLoanAccountComponent } from './pages/edit-loan-account/edit-loan-account.component';
 
 const routes: Routes = [
   { path: '', component: AccountingComponent },
@@ -299,6 +300,10 @@ const routes: Routes = [
   {
     path: 'interest-benefit-withdrawal',
     component: BenefitWithdrawalComponent,
+  },
+  {
+    path: 'edit-loan-account-informations',
+    component: EditLoanAccountComponent,
   },
 ];
 

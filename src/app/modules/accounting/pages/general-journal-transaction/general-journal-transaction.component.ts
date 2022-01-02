@@ -48,12 +48,6 @@ export class GeneralJournalTransactionComponent implements OnInit {
   }
   onPageLoad(){
     this.spinner.show();
-    this.generalJournalTrnService.generalJournalTrnPageLoad().pipe(first()).subscribe((x:any)=>{
-      console.log(x);
-      this.TransactionTypeEnum = x.TrancsactionTypeDropDown;
-      this.GLCodeDropDown = x.GLCodeDropDown;
-    })
-
     this.generalJournalTrnService.generalJournalTrnPageNewLoad().pipe(first()).subscribe((x:any)=>{
       console.log(x);
       this.TransactionTypeEnum = x.TrancsactionTypeDropDown;
