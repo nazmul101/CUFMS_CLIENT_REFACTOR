@@ -18,16 +18,16 @@
   
   
   .desc-input {
-    margin-left: 42px !important;
+    margin-left: 39px !important;
   }
   
   .buttons {
-    margin-left: 118px;
+    margin-top: 10px;
+    margin-left: 132px;
   }
   
   .btn {
     padding: 8px 35px !important;
-    border-radius: 37px !important;
     transition: 0.7s ease-in;
     background: #0069AA;
     color: #fff;
