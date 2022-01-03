@@ -17,6 +17,7 @@ export class DailyReverseGlTransactionComponent implements OnInit {
   showOk: boolean = false;
   showDelete: boolean = false;
   searchBtnDis: boolean = true;
+  DataList:any[]=[];
   constructor(
     private budgetParameterService: BudgetParameterService,
     private spinner: NgxSpinnerService,
@@ -64,11 +65,16 @@ export class DailyReverseGlTransactionComponent implements OnInit {
       console.log(this.DailyReverseGlTrnForm.value);
       this.budgetParameterService.FindDailyReverseGlTrnData(this.DailyReverseGlTrnForm.value).pipe(first()).subscribe((x: any) => {
         this.spinner.hide();
+        console.log(x);
         if(x.Success==false){
           this.toastr.error(x.Message, "Error");
           this.DailyReverseGlTrnForm.controls['VoucherNo'].setValue('');
         }
         else{
+          for(var i=0;i<x.GridViewData.length;i++)
+          {
+            this.DataList.push(x.GridViewData[i]);
+          }
           this.showDelete = true;
         }
       }, err => {

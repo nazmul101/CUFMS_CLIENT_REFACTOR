@@ -1,6 +1,6 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
-import { AccNoDataModel, MemberNoDataModel } from '../modules/accounting/models/edit-loan-account.model';
+import { AccNoDataModel, AccTypeDataModel, MemberNoDataModel } from '../modules/accounting/models/edit-loan-account.model';
 import { createUrl } from '../utility/common';
 
 @Injectable({
@@ -44,6 +44,68 @@ export class EditLoanAccountService {
     return data;
   }
   
+  public setAccTypeData(x:any){
+    var data = new AccTypeDataModel();
+    data.AccCorrType = x.AccCorrType;
+    data.AutoTrf = x.AutoTrf;
+    data.Balance = x.Balance;
+    data.CalculationPeriod = x.CalculationPeriod;
+    data.Cls = x.Cls;
+    data.CorrAccNo = x.CorrAccNo;
+    data.CorrAccNoVisible = x.CorrAccNoVisible;
+    data.CorrAccTitle = x.CorrAccTitle;
+    data.CtrlAccStatus = x.CtrlAccStatus;
+    data.CtrlBranchNo = x.CtrlBranchNo;
+    data.CtrlMsgFlag = x.CtrlMsgFlag;
+    data.DepositMode = x.DepositMode;
+    data.DisbAmount = x.DisbAmount;
+    data.DisbDate = x.DisbDate;
+    data.DueInt = x.DueInt;
+    data.DuePrinc = x.DuePrinc;
+    data.EffectDate = x.EffectDate;
+    data.FirstInstlDt = x.FirstInstlDt;
+    data.FirstInstlDtVisible = x.FirstInstlDtVisible;
+    data.GraceFlag = x.GraceFlag;
+    data.ID = x.ID;
+    data.InstlAmount = x.InstlAmount;
+    data.IntRate = x.IntRate;
+    data.LastInstlAmount = x.LastInstlAmount;
+    data.LastTrnDate = x.LastTrnDate;
+    data.LoanAppNo = x.LoanAppNo;
+    data.LoanCalMethod = x.LoanCalMethod;
+    data.LoanExpiryDate = x.LoanExpiryDate;
+    data.LoanFirstInstlDt = x.LoanFirstInstlDt;
+    data.LoanGrace = x.LoanGrace;
+    data.LoanGraceVisible = x.LoanGraceVisible;
+    data.LoanSecondInstlDt = x.LoanSecondInstlDt;
+    data.MemName = x.MemName;
+    data.MemType = x.MemType;
+    data.NextEffectDate = x.NextEffectDate;
+    data.NoInstl = x.NoInstl;
+    data.ODIDueIntAmt = x.ODIDueIntAmt;
+    data.ODIntDate = x.ODIntDate;
+    data.OldAccNo = x.OldAccNo;
+    data.OpenDate = x.OpenDate;
+    data.PaidIntAmt = x.PaidIntAmt;
+    data.PaidPrincAmt = x.PaidPrincAmt;
+    data.Period = x.Period;
+    data.PrmCorrType = x.PrmCorrType;
+    data.RebatePaid = x.RebatePaid;
+    data.SMSService = x.SMSService;
+    data.SancAmount = x.SancAmount;
+    data.SancDate = x.SancDate;
+    data.SecondInstlDt = x.SecondInstlDt;
+    data.SecondInstlDtText = x.SecondInstlDtText;
+    data.SecondInstlDtVisible = x.SecondInstlDtVisible;
+    data.Stat = x.Stat;
+    data.SuretyMemName = x.SuretyMemName;
+    data.SuretyMemNo = x.SuretyMemNo;
+    data.SuretyMemType = x.SuretyMemType;
+    data.WeeklyDay = x.WeeklyDay;
+    data.WeeklyDayVisible = x.WeeklyDayVisible;
+    return data;
+  }
+
   public editLoanAccLoadData(){
     return this.httpClient.get(createUrl(`Accounting/EditLoanAccountMaintenance/LoadData`));
   }
