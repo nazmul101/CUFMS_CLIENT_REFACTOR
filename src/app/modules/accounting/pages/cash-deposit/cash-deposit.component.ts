@@ -32,7 +32,8 @@ export class CashDepositComponent implements OnInit, OnDestroy {
   public accountDetailsData: ICashDepositAccountDetails;
   public DepositedAccountList: FormArray;
   showModal: boolean = false;
-  
+  uniq_values =[];
+  orginal_data:any[]=[];
 
   constructor(
     private fb: FormBuilder,
@@ -105,42 +106,45 @@ export class CashDepositComponent implements OnInit, OnDestroy {
   }
 
   public setFromGlHelp(x: ICashDepositTransactionModel): void {
+
     console.log("This is account info",  this.accountDetailsData)
     x.Selected = true;
+    console.log(x);
     this.cashDepositForm.controls['GLCodeHelp'].setValue(false);
     this.detailsData.GLCashCode = this.inputHelpData.UserCashCode;
     this.detailsData.VoucherNo = this.cashDepositForm.value.VoucherNo;
-    this.pService
+    var isDup = false;
+    if(this.detailsData.DepositTransactions.length>1)
+    {
+      var selectedCode = this.uniq_values.find(p=>p.AccNo==x.AccNo);
+      if(!selectedCode){
+        this.uniq_values.push(this.detailsData.DepositTransactions[this.detailsData.DepositTransactions.length-2]);
+      }
+      else{
+        isDup = true;
+        x.Selected = false;
+      }
+      
+    }
+    debugger;
+    debugger;
+    if (isDup == false) {
+      this.pService
       .SelectAccountFromHelp(this.detailsData)
       .pipe(takeUntil(this.destroy$))
       .subscribe((data) => {
         this.detailsData.DepositTransactions = data;
+        debugger;
         console.log('This is data', data);
-
                 // //variables for dup check
-                let isDup = false;
-                var uniq_values =[];
-                // //iterate the source data
-                for (let x of data) {
-                  if (uniq_values.indexOf(x.AccNo) != -1) {
-                    isDup = true;
-                    console.log('This is unique value', uniq_values);
-                    // this.uniq_values = [];
-                    
-                    break;
-                  } else {
-                    uniq_values.push(x.AccNo);
-                  }
-                }
-                if (isDup == false) {
-                  this.ReloadRepositList(data);
+                this.ReloadRepositList(data);
                   this.getAccountDetails(x.AccNo);
-                  x.Selected = false;
-                } else {
-                  alert('Duplicate Account No.');
-                }
-              });
-       
+              });  
+      x.Selected = false;
+    } else {
+      alert('Duplicate Account No.');
+    }
+        
   }
 
   public ReloadRepositList(data: ICashDepositTransactionModel[]): void {
