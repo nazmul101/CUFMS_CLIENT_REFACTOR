@@ -113,11 +113,12 @@ export class ApproveMemberApplicationComponent implements OnInit {
       this.approveMemberApplicationService.setMemberInformation(selectedCode);
       console.log("This is selected code vlaue", selectedCode);
       console.log("This is Application List value", this.applicationList)
-      this.toastr.success("New MemNo No " + x.NewMemNo ,"Success");
+      
       setTimeout(() => {
         this.router.navigate(['accounting/auto-new-account-openning/'+this.ApplicationNoApprove]);
       },
         1000);
+      this.toastr.success("New MemNo No " + x.NewMemNo ,"Success");
       
         
     }, err => {
