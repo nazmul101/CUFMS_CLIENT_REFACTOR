@@ -241,9 +241,9 @@ export class NewMemberApplicationComponent implements OnInit, OnDestroy {
       this.toaster.warning('Please fill all the required field!');
       return;
     }
-
     this.spinner.show();
     var fValue = this.memberApplicationForm.value;
+    console.log(fValue);
     this.applicationService
       .Insert(fValue)
       .pipe(takeUntil(this.destroy$))
