@@ -330,8 +330,12 @@ export class CashDepositComponent implements OnInit, OnDestroy {
       .pipe(takeUntil(this.destroy$))
       .subscribe((data) => {
         this.spinner.hide();
-        this.toaster.warning('Transaction Successfully posted');
-        location.reload();
+        this.toaster.success('Transaction Successfully posted');
+        setTimeout(() => {
+          location.reload();
+        },
+          1000);
+        
       });
   }
 }
