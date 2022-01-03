@@ -109,6 +109,7 @@ export class CashDepositComponent implements OnInit, OnDestroy {
     x.Selected = true;
     this.cashDepositForm.controls['GLCodeHelp'].setValue(false);
     this.detailsData.GLCashCode = this.inputHelpData.UserCashCode;
+    this.detailsData.VoucherNo = this.cashDepositForm.value.VoucherNo;
     this.pService
       .SelectAccountFromHelp(this.detailsData)
       .pipe(takeUntil(this.destroy$))
