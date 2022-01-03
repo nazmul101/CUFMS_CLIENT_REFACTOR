@@ -10,7 +10,7 @@ import { LoanAccountTypeViewModel, LoanApplicationInputHelp, LoanMemberViewModel
 import { LoanApplicationEventService } from '../../../services/loan-application-event-service';
 import { EditLoanAccountService } from 'src/app/services/edit-loan-account.service';
 import { IdDescription } from 'src/app/interfaces/id-description';
-import { AccNoDataModel, AccTypeDataDropDown, EditLoanAccLoadModel, MemberNoDataModel } from '../../../models/edit-loan-account.model';
+import { AccNoDataModel, AccTypeDataDropDown, AccTypeDataModel, EditLoanAccLoadModel, MemberNoDataModel } from '../../../models/edit-loan-account.model';
 
 
 @Component({
@@ -41,6 +41,8 @@ export class EditLoanAccountInfoComponent implements OnInit {
   MemberNoData: MemberNoDataModel = new MemberNoDataModel();
   AccNoDropdown:number[]=[];
   AccNoData: AccNoDataModel = new AccNoDataModel();
+  AccTypeData: AccTypeDataModel = new AccTypeDataModel();
+
   constructor(
     private rootFormGroup: FormGroupDirective,
     private applicationService: LoanApplicationService,
@@ -127,8 +129,42 @@ export class EditLoanAccountInfoComponent implements OnInit {
     }
     this.editAccountService.editLoanAccNoChangeData(data).pipe(first()).subscribe((x:any)=>{
       console.log(x);
-      
+      this.AccTypeData = this.editAccountService.setAccTypeData(x);
+      this.setFormData();
     });
+  }
+  setFormData(){
+    this.editLoanAccountForm.controls['Status'].setValue(this.AccTypeData.Stat);
+    this.editLoanAccountForm.controls['LedgerBalance'].setValue(this.AccTypeData.Balance);
+    this.editLoanAccountForm.controls['SanctionDate'].setValue(this.AccTypeData.SancDate);
+    this.editLoanAccountForm.controls['DisbursementDate'].setValue(this.AccTypeData.DisbDate);
+    this.editLoanAccountForm.controls['SanctionAmount'].setValue(this.AccTypeData.SancAmount);
+    this.editLoanAccountForm.controls['LoanExpiryDate'].setValue(this.AccTypeData.LoanExpiryDate);
+    this.editLoanAccountForm.controls['LoanGraceMonth'].setValue(this.AccTypeData.LoanGrace);
+    this.editLoanAccountForm.controls['DisburesementAmount'].setValue(this.AccTypeData.DisbAmount);
+    this.editLoanAccountForm.controls['LastTransactionDate'].setValue(this.AccTypeData.LastTrnDate);
+    this.editLoanAccountForm.controls['NoOfInstallment'].setValue(this.AccTypeData.NoInstl);
+    this.editLoanAccountForm.controls['InterestRate'].setValue(this.AccTypeData.IntRate);
+    this.editLoanAccountForm.controls['InstallmentAmount'].setValue(this.AccTypeData.InstlAmount);
+    this.editLoanAccountForm.controls['LoanCalMethod'].setValue(this.AccTypeData.LoanCalMethod);
+    this.editLoanAccountForm.controls['LastInstallmentAmount'].setValue(this.AccTypeData.LastInstlAmount);
+    this.editLoanAccountForm.controls['FirstInstallmentDate'].setValue(this.AccTypeData.FirstInstlDt);
+    this.editLoanAccountForm.controls['SecondInstallmentDate'].setValue(this.AccTypeData.SecondInstlDt);
+    this.editLoanAccountForm.controls['CurrentEffectingDate'].setValue(this.AccTypeData.EffectDate);
+    this.editLoanAccountForm.controls['NextEffectingDate'].setValue(this.AccTypeData.NextEffectDate);
+    this.editLoanAccountForm.controls['ODIntPostDate'].setValue(this.AccTypeData.ODIntDate);
+    this.editLoanAccountForm.controls['DueODInterestAmt'].setValue(this.AccTypeData.ODIDueIntAmt);
+    this.editLoanAccountForm.controls['ODPeriod'].setValue(this.AccTypeData.Period);
+    this.editLoanAccountForm.controls['LoanSuretyMemberNo'].setValue(this.AccTypeData.SuretyMemNo);
+    this.editLoanAccountForm.controls['CurrPrincipalDue'].setValue(this.AccTypeData.DuePrinc);
+    this.editLoanAccountForm.controls['CurrInterestDue'].setValue(this.AccTypeData.DueInt);
+    this.editLoanAccountForm.controls['CorrAccountNo'].setValue(this.AccTypeData.CorrAccNo);
+    this.editLoanAccountForm.controls['AutoTrfCorrAC'].setValue(this.AccTypeData.AutoTrf);
+    this.editLoanAccountForm.controls['OldAccountNo'].setValue(this.AccTypeData.OldAccNo);
+    this.editLoanAccountForm.controls['SMSService'].setValue(this.AccTypeData.SMSService);
+    this.editLoanAccountForm.controls['RepatePaid'].setValue(this.AccTypeData.RebatePaid);
+    this.AccNoData.FirstInstlDtVisible = this.AccTypeData.FirstInstlDtVisible;
+    this.AccNoData.SecondInstlDtVisible = this.AccTypeData.SecondInstlDtVisible;
   }
   // public onAccountTypeChange(value:number):void{
   //   this.spinner.show();
