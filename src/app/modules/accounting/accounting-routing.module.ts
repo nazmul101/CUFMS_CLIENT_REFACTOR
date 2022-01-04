@@ -76,6 +76,8 @@ import { ModifyChartOfAccountComponent } from './pages/modify-chart-of-account/m
 import { MemberPersonnalLedgerDetailReportComponent } from './pages/reports/member-personnal-ledger-detail-report/member-personnal-ledger-detail-report.component';
 import { SearchChequeBookComponent } from './pages/search-cheque-book/search-cheque-book.component';
 import { MemberRelationInformationReportComponent } from './pages/reports/member-relation-information-report/member-relation-information-report.component';
+import { LoanDisbursementComponent } from './pages/loan-disbursement/loan-disbursement.component';
+import { LoanDisbursementReportComponent } from './pages/reports/loan-disbursement-report/loan-disbursement-report.component';
 
 const routes: Routes = [
   { path: '', component: AccountingComponent },
@@ -217,7 +219,7 @@ const routes: Routes = [
     component: DailyTransactionSummaryReportComponent,
   },
   {
-    path: 'cash-disbursement/payment-report',
+    path: 'cash-disbursement-payment-report',
     component: CashDisbursementReportComponent,
   },
   {
@@ -324,6 +326,13 @@ const routes: Routes = [
   {
     path: 'member-relation-information',
     component: MemberRelationInformationReportComponent,
+  },
+  {
+    path: 'loan-disbursement',
+    component: LoanDisbursementComponent,
+  },{
+    path: 'loan-disbursement-report',
+    component: LoanDisbursementReportComponent,
   },
 ];
 
