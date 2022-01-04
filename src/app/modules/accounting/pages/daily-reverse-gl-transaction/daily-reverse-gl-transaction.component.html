@@ -29,20 +29,24 @@
             </div>
         </div>
     </form>
-    <!-- <div *ngIf="loadData.DataList.length != 0" class="mx-auto mt-1 mt-5 col-md-7 set-height">
+    <div *ngIf="DataList.length != 0" class="mx-auto mt-1 mt-5 col-md-7 set-height">
         <table id="Data" class="col-md-12">
             <tr>
-                <th>Year</th>
+                <th>Vch. No</th>
                 <th>GL Code</th>
-                <th>Amount</th>
-                <th>For</th>
+                <th>GL Code Name</th>
+                <th>Description</th>
+                <th>Debit</th>
+                <th>Credit</th>
             </tr>
-            <tr *ngFor="let item of loadData.DataList">
-                <td class="text-center">{{item.BudgetYear}}</td>
-                <td class="text-center">{{item.GLCode}}</td>
-                <td class="text-center">{{item.Amount}}</td>
-                <td class="text-center">{{item.For}}</td>
+            <tr *ngFor="let item of DataList">
+                <td class="text-center">{{item.VchNo}}</td>
+                <td class="text-center">{{item.GLAccNo}}</td>
+                <td class="text-center">{{item.GlAccDesc}}</td>
+                <td class="text-center">{{item.TrnDesc}}</td>
+                <td class="text-center">{{item.GLDebitAmt}}</td>
+                <td class="text-center">{{item.GLCreditAmt}}</td>
             </tr>
         </table>
-    </div> -->
+    </div>
 </app-accounting-wrapper>

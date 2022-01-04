@@ -119,6 +119,18 @@ export class AccountingService {
   public insertThanaInfo(body) {
     return this.httpClient.post(createUrl(`Accounting/Thana/Insert`), body);
   }
+  // GL Code Maintenance
+  // Get GLCodeList
+  public getGlCodeList() {
+    return this.httpClient.get(createUrl(`Accounting/GLCodeMaintenance/GLCode`));
+  }
+  public getGlCodeDetails(id) {
+    return this.httpClient.get(createUrl(`Accounting/GLCodeMaintenance/OnGLCodeChange?GLCode=${id}`));
+  }
+  public UpdateGLCode(data) {
+    return this.httpClient.post(createUrl(`Accounting/GLCodeMaintenance/Update`),data);
+  }
+  //
 
   // ***************Special Function***************
 
@@ -366,6 +378,12 @@ export class AccountingService {
   // Cheque Book Reverse 
   public GetChequeInfoGrid(body) {
     return this.httpClient.post(createUrl(`Accounting/ChequeBookReverse/GetChequeGridInfo`), body);
+  }
+
+
+  // Check book Search
+  public GetChequeDetails(body) {
+    return this.httpClient.post(createUrl(`Accounting/SearchChequeNumber/ChequeInfo`), body);
   }
 
 }

@@ -8,7 +8,7 @@ import { Subject } from 'rxjs';
 import { ToastrService } from 'ngx-toastr';
 import { NgxSpinnerService } from 'ngx-spinner';
 import { takeUntil } from 'rxjs/operators';
-import { AccountOpenInputHelp, IAccountOpenCreate, IAccountOpenViewModel } from '../../models/account-open.model';
+import { AccountOpenInputHelp, IAccountOpenCreate,IAccountOpenPeriodSlab, IAccountOpenViewModel } from '../../models/account-open.model';
 import { AccountOpenService } from 'src/app/services/account-open.service';
 import { SelectListFilter } from 'src/app/filters/select-list-filter';
 
@@ -23,6 +23,7 @@ export class AccountEditMaintenanceComponent implements OnInit {
   public inputHelpData: AccountOpenInputHelp = new AccountOpenInputHelp();
   public accountViewModel: IAccountOpenViewModel = new IAccountOpenViewModel();
   MemType: any = '';
+  public slabDetails: IAccountOpenPeriodSlab;
   constructor(private fb: FormBuilder,
     private toaster: ToastrService,
     private pService: AccountOpenService,
@@ -64,7 +65,12 @@ export class AccountEditMaintenanceComponent implements OnInit {
       IsContractInt: new FormControl(false),
       OldAccountNo: new FormControl(''),
       SmsService: new FormControl('0'),
-      ShareStatusId: new FormControl('0')
+      ShareStatusId: new FormControl('0'),
+      OriginalAmount: new FormControl(''),
+      PrincipalAmount: new FormControl(''),
+      AnniversaryDate: new FormControl(''),
+      LastRenewalDate: new FormControl(''),
+      RenewalAmount: new FormControl(''),
     });
   }
 
@@ -105,9 +111,18 @@ export class AccountEditMaintenanceComponent implements OnInit {
       this.accountEditForm.controls['DepositAmount'].setValue(data.DepositAmount);
       this.accountEditForm.controls['AccountNo'].setValue(data.AccountNo);
       this.accountEditForm.controls['Status'].setValue(data.Status);
+      this.accountEditForm.controls['Period'].setValue(data.Period);
       this.accountEditForm.controls['CorrAccountNo'].setValue(data.CorrAccountNo);
       this.accountEditForm.controls['CorrAccountTitle'].setValue(data.CorrAccountTitle);
       this.accountEditForm.controls['OldAccountNo'].setValue(data.OldAccountNo);
+      this.accountEditForm.controls['SpecialInstruction'].setValue(data.SpecialInstruction);
+      this.accountEditForm.controls['InterestCalculationId'].setValue(data.InterestCalculation);
+      this.accountEditForm.controls['WithdrawalAccountTypeId'].setValue(data.WithdrawalAccountTypeId);
+      this.accountEditForm.controls['IsAutoTransCorrAccount'].setValue(data.IsAutoTransCorrAccount ? true : false);
+      this.accountEditForm.controls['InterestRate'].setValue(data.InterestRate);
+      this.accountEditForm.controls['MaturityDate'].setValue(data.MaturityDate);
+      this.accountEditForm.controls['FixedDeposit'].setValue(data.FixedDeposit);
+      this.accountEditForm.controls['InterestBenefits'].setValue(data.InterestBenefits);
       if (!data.Success) {
         this.toaster.warning(data.Message);
         this.accountEditForm.controls['AccountTypeId'].setValue(0);
@@ -116,18 +131,19 @@ export class AccountEditMaintenanceComponent implements OnInit {
     });
   }
 
-  onCreate(): void {
+  onUpdate(): void {
     if (this.accountEditForm.invalid) {
       this.toaster.warning('Please fill all the required field!');
       return;
     }
     this.spinner.show();
     var fValue = this.accountEditForm.value as IAccountOpenCreate;
-    this.pService.Submit(fValue).pipe(takeUntil(this.destroy$)).subscribe(data => {
+    fValue.SlabDetails=this.slabDetails;
+    this.pService.Update(fValue).pipe(takeUntil(this.destroy$)).subscribe(data => {
       this.spinner.hide();
       if (data.Success) {
         this.toaster.success(data.Message);
-        location.reload();
+        //location.reload();
       }
       else {
         this.toaster.warning(data.Message);
@@ -179,7 +195,7 @@ export class AccountEditMaintenanceComponent implements OnInit {
     //   AccTypeClass: this.accountViewModel.AccountClassId,
     //   MinDepositAmt: this.accountViewModel.MinDepositAmt,
     //   DepositAmount: e.target.value,
-    //   Period: this.accountOpenForm.value.Period ?? 0,
+    //   Period: this.accountEditForm.value.Period ?? 0,
     //   MemType: this.MemType,
     //   AccountTypeId: this.accountViewModel.AccountTypeId,
     // }
@@ -189,6 +205,12 @@ export class AccountEditMaintenanceComponent implements OnInit {
     //   this.spinner.hide();
     //   console.log('=========res data',data)
     // });
+  }
+  convertDateToString(str) {
+    var date = new Date(str),
+      mnth = ("0" + (date.getMonth() + 1)).slice(-2),
+      day = ("0" + date.getDate()).slice(-2);
+    return [day,mnth,date.getFullYear()].join("/");
   }
   
   changePeriodHandler = (e) => {
@@ -200,7 +222,7 @@ export class AccountEditMaintenanceComponent implements OnInit {
       DepositAmount: this.accountEditForm.value.DepositAmount,
       FixedDeposit: this.accountEditForm.value.FixedDeposit,
       Period: this.accountEditForm.value.Period ?? 0,
-      OpenDate: this.accountEditForm.value.OpenDate,
+      OpenDate: typeof this.accountEditForm.value.OpenDate == 'string' ? this.accountEditForm.value.OpenDate : this.convertDateToString(this.accountEditForm.value.OpenDate),
       MemType: this.MemType,
       AccountTypeId: this.accountViewModel.AccountTypeId,
       BenefitBy: this.accountViewModel.BenefitBy,
@@ -210,6 +232,7 @@ export class AccountEditMaintenanceComponent implements OnInit {
     console.log('=====send data', PeriodValidationData)
     this.pService.OnPeriodChange(PeriodValidationData).pipe(takeUntil(this.destroy$)).subscribe(data => {
       this.spinner.hide();
+      this.slabDetails=data
       if (data.Success) {
         console.log('data', data);
         this.accountEditForm.controls['MaturityDate'].setValue(data.MaturityDate);

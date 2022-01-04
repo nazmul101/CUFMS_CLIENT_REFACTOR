@@ -60,6 +60,7 @@ c
         this.dataList = x.GvDetails;
       }
       this.slabMaintainLoadData = x;
+      console.log(this.slabMaintainLoadData);
     }, err => {
       this.spinner.hide();
     })

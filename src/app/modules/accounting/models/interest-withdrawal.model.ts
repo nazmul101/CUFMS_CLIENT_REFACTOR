@@ -118,5 +118,9 @@ export interface IInterestAccountDetails{
     NoOfBenefit?:string
     AvailableBenefit?:string
 
+    AccOrgAmt?:string
+    IntRate?:string
+    AccRenwlDate?:string
+
 }
 

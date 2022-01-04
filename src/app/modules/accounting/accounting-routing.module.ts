@@ -71,7 +71,10 @@ import { YeGeneralJournalTransactionComponent } from './pages/ye-general-journal
 import { AccountEditMaintenanceComponent } from './pages/account-edit-maintenance/account-edit-maintenance.component';
 import { MemberCardAuthorizationComponent } from './pages/member-card-authorization/member-card-authorization.component';
 import { BenefitWithdrawalComponent } from './pages/benefit-withdrawal/benefit-withdrawal.component';
+import { EditLoanAccountComponent } from './pages/edit-loan-account/edit-loan-account.component';
+import { ModifyChartOfAccountComponent } from './pages/modify-chart-of-account/modify-chart-of-account.component';
 import { MemberPersonnalLedgerDetailReportComponent } from './pages/reports/member-personnal-ledger-detail-report/member-personnal-ledger-detail-report.component';
+import { SearchChequeBookComponent } from './pages/search-cheque-book/search-cheque-book.component';
 import { MemberRelationInformationReportComponent } from './pages/reports/member-relation-information-report/member-relation-information-report.component';
 import { LoanDisbursementReportComponent } from './pages/reports/loan-disbursement-report/loan-disbursement-report.component';
 
@@ -103,6 +106,10 @@ const routes: Routes = [
   {
     path: 'account-edit-maintenance',
     component: AccountEditMaintenanceComponent,
+  },
+  {
+    path: 'modify-chart-of-account',
+    component: ModifyChartOfAccountComponent,
   },
   { path: 'new-loan-application', component: NewLoanApplicationComponent },
   {
@@ -149,7 +156,7 @@ const routes: Routes = [
     component: DivisionCodeMaintenanceComponent,
   },
   {
-    path: 'village/area-code-maintenance',
+    path: 'village-area-code-maintenance',
     component: VillageCodeMaintenanceComponent,
   },
   {
@@ -267,6 +274,10 @@ const routes: Routes = [
     component: ChequeStatusChangeComponent,
   },
   {
+    path: 'search-cheque-number',
+    component: SearchChequeBookComponent,
+  },
+  {
     path: 'verify-daily-gl-transaction',
     component: GlVerifyDailyTransactionComponent,
   },
@@ -302,6 +313,10 @@ const routes: Routes = [
   {
     path: 'interest-benefit-withdrawal',
     component: BenefitWithdrawalComponent,
+  },
+  {
+    path: 'edit-loan-account-informations',
+    component: EditLoanAccountComponent,
   },
   {
     path: 'member-personnal-ledger-detail',

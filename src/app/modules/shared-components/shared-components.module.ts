@@ -17,7 +17,8 @@ import { AccountingWrapperComponent } from './accounting-wrapper/accounting-wrap
     NavigationComponent,
     FooterComponent,
     HouseKeepingWrapperComponent,
-    AccountingWrapperComponent
+    AccountingWrapperComponent,
+    
   ],
   imports: [
     CommonModule,

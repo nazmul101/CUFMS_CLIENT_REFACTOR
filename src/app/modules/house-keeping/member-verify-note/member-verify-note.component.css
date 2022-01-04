@@ -16,18 +16,17 @@
     box-shadow: none !important;
   }
   .desc-input{
-      margin-left: 25px;
+      margin-left: 19px;
   }
   
 
-  
   .buttons {
-    margin-left: 118px;
+    margin-top: 10px;
+    margin-left: 153px;
   }
   
   .btn {
     padding: 8px 35px !important;
-    border-radius: 37px !important;
     transition: 0.7s ease-in;
     background: #0069AA;
     color: #fff;

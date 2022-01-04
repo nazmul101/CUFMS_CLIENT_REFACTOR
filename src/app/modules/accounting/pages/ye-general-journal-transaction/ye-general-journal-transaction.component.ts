@@ -71,6 +71,7 @@ export class YeGeneralJournalTransactionComponent implements OnInit {
     this.onPageLoad();
   }
   onPageLoad(){
+    this.spinner.show();
     this.yeGeneralJournalTrnService.generalJournalTrnPageLoad().pipe(first()).subscribe((x:any)=>{
       console.log(x);
       this.TransactionTypeEnum = x.TransactionType;
@@ -84,6 +85,7 @@ export class YeGeneralJournalTransactionComponent implements OnInit {
       this.CashDataAll = x.CashDataAll;
       this.SavedTransactions = x.SavedTransactions;
       console.log(this.SavedTransactions);
+      this.spinner.hide();
     })
   }
 

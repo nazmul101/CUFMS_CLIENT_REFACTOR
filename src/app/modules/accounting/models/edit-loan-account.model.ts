@@ -1,0 +1,97 @@
+export class EditLoanAccLoadModel{
+    OpenDate: string;
+    ProcDate: string;
+}
+
+export class AccTypeDataDropDown{
+    AccType: number;
+    AccTypeDescription: string;
+}
+
+export class MemberNoDataModel{
+    CtrlBranchNo: number;
+    MemName: string;
+    MemType: number;
+}
+
+export class AccNoDataModel{
+    AtyClass: number;
+    PrmCorrType: number;
+    AccDepRoundingBy: number;
+    CalculationPeriod: number;
+    FirstInstlDtVisible: boolean = false;
+    SecondInstlDtVisible: boolean = false;
+    DisbDateVisible: boolean = false;
+    DisbAmtVisible: boolean = false;
+    NoInstlVisible: boolean = false;
+    InstlAmountVisible: boolean = false;
+    LastInstlAmtVisible: boolean = false;
+    DuePrincVisible: boolean = false;
+    DueIntVisible: boolean = false;
+    ODIntDateVisible: boolean = false;
+    ODIDueIntAmtVisible: boolean = false;
+    PeriodVisible: boolean = false;
+    DepositMode: number;
+    WeeklyDay: number;
+}
+
+export class AccTypeDataModel{
+    AccCorrType: number;
+    AutoTrf: number;
+    Balance: number;
+    CalculationPeriod: number;
+    Cls: number;
+    CorrAccNo: number;
+    CorrAccNoVisible: boolean = false;
+    CorrAccTitle: string;
+    CtrlAccStatus: number;
+    CtrlBranchNo: number;
+    CtrlMsgFlag: number;
+    DepositMode: number;
+    DisbAmount: number;
+    DisbDate: string;
+    DueInt: number;
+    DuePrinc: number;
+    EffectDate: string;
+    FirstInstlDt: string;
+    FirstInstlDtText: string;
+    FirstInstlDtVisible: boolean = false;
+    GraceFlag: number;
+    ID: number;
+    InstlAmount: number;
+    IntRate: number;
+    LastInstlAmount: number;
+    LastTrnDate: string;
+    LoanAppNo: number;
+    LoanCalMethod: number;
+    LoanExpiryDate: string;
+    LoanFirstInstlDt: string;
+    LoanGrace: number;
+    LoanGraceVisible: boolean = false;
+    LoanSecondInstlDt: string;
+    MemName: string;
+    MemType: number;
+    NextEffectDate: string;
+    NoInstl: number;
+    ODIDueIntAmt: number;
+    ODIntDate: string;
+    OldAccNo: number;
+    OpenDate: string;
+    PaidIntAmt: number;
+    PaidPrincAmt: number;
+    Period: number;
+    PrmCorrType: number;
+    RebatePaid: number;
+    SMSService: number;
+    SancAmount: number;
+    SancDate: string;
+    SecondInstlDt: string;
+    SecondInstlDtText: string;
+    SecondInstlDtVisible: boolean = false;
+    Stat: string;
+    SuretyMemName: string;
+    SuretyMemNo: number;
+    SuretyMemType: number;
+    WeeklyDay: number;
+    WeeklyDayVisible: boolean = false;
+}

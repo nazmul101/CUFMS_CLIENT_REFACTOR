@@ -83,10 +83,16 @@ import { YeGeneralJournalTransactionComponent } from './pages/ye-general-journal
 import { AccountEditMaintenanceComponent } from './pages/account-edit-maintenance/account-edit-maintenance.component';
 import { MemberCardAuthorizationComponent } from './pages/member-card-authorization/member-card-authorization.component';
 import { BenefitWithdrawalComponent } from './pages/benefit-withdrawal/benefit-withdrawal.component';
+import { EditLoanAccountComponent } from './pages/edit-loan-account/edit-loan-account.component';
+import { EditLoanAccountInfoComponent } from './pages/edit-loan-account/edit-loan-account-info/edit-loan-account-info.component';
+import { ModifyChartOfAccountComponent } from './pages/modify-chart-of-account/modify-chart-of-account.component';
 import { ChequeBookCounterComponent } from './pages/counter-cheque-book/cheque-book-counter/cheque-book-counter.component';
 import { MemberPersonnalLedgerDetailReportComponent } from './pages/reports/member-personnal-ledger-detail-report/member-personnal-ledger-detail-report.component';
+import { SearchChequeBookComponent } from './pages/search-cheque-book/search-cheque-book.component';
 import { MemberRelationInformationReportComponent } from './pages/reports/member-relation-information-report/member-relation-information-report.component';
 import { LoanDisbursementReportComponent } from './pages/reports/loan-disbursement-report/loan-disbursement-report.component';
+import { IbwAccountDetailsLongTermComponent } from './pages/benefit-withdrawal/ibw-account-details-long-term/ibw-account-details-long-term.component';
+import { IbwAccountDetailsShortTermComponent } from './pages/benefit-withdrawal/ibw-account-details-short-term/ibw-account-details-short-term.component';
 
 @NgModule({
   declarations: [
@@ -168,10 +174,16 @@ import { LoanDisbursementReportComponent } from './pages/reports/loan-disburseme
     AccountEditMaintenanceComponent,
     MemberCardAuthorizationComponent,
     BenefitWithdrawalComponent,
+    EditLoanAccountComponent,
+    EditLoanAccountInfoComponent,
+    ModifyChartOfAccountComponent,
     ChequeBookCounterComponent,
     MemberPersonnalLedgerDetailReportComponent,
+    SearchChequeBookComponent,
     MemberRelationInformationReportComponent,
     LoanDisbursementReportComponent,
+    IbwAccountDetailsLongTermComponent,
+    IbwAccountDetailsShortTermComponent,
   ],
   imports: [
     CommonModule,

@@ -13,8 +13,8 @@ input {
 }
 
 .btn {
+  margin-top: 10px;
   padding: 8px 30px !important;
-  border-radius: 37px !important;
   transition: 0.7s ease-in;
   background: #0069aa;
   color: #fff;
