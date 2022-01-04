@@ -92,6 +92,8 @@ import { SearchChequeBookComponent } from './pages/search-cheque-book/search-che
 import { MemberRelationInformationReportComponent } from './pages/reports/member-relation-information-report/member-relation-information-report.component';
 import { IbwAccountDetailsLongTermComponent } from './pages/benefit-withdrawal/ibw-account-details-long-term/ibw-account-details-long-term.component';
 import { IbwAccountDetailsShortTermComponent } from './pages/benefit-withdrawal/ibw-account-details-short-term/ibw-account-details-short-term.component';
+import { LoanDisbursementComponent } from './pages/loan-disbursement/loan-disbursement.component';
+import { LoanDisbursementAccountDetailsComponent } from './pages/loan-disbursement/loan-disbursement-account-details/loan-disbursement-account-details.component';
 
 @NgModule({
   declarations: [
@@ -182,6 +184,8 @@ import { IbwAccountDetailsShortTermComponent } from './pages/benefit-withdrawal/
     MemberRelationInformationReportComponent,
     IbwAccountDetailsLongTermComponent,
     IbwAccountDetailsShortTermComponent,
+    LoanDisbursementComponent,
+    LoanDisbursementAccountDetailsComponent,
   ],
   imports: [
     CommonModule,

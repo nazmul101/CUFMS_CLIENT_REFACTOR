@@ -76,6 +76,7 @@ import { ModifyChartOfAccountComponent } from './pages/modify-chart-of-account/m
 import { MemberPersonnalLedgerDetailReportComponent } from './pages/reports/member-personnal-ledger-detail-report/member-personnal-ledger-detail-report.component';
 import { SearchChequeBookComponent } from './pages/search-cheque-book/search-cheque-book.component';
 import { MemberRelationInformationReportComponent } from './pages/reports/member-relation-information-report/member-relation-information-report.component';
+import { LoanDisbursementComponent } from './pages/loan-disbursement/loan-disbursement.component';
 
 const routes: Routes = [
   { path: '', component: AccountingComponent },
@@ -325,6 +326,10 @@ const routes: Routes = [
     path: 'member-relation-information',
     component: MemberRelationInformationReportComponent,
   },
+  {
+    path: 'loan-disbursement',
+    component: LoanDisbursementComponent,
+  }
 ];
 
 @NgModule({
