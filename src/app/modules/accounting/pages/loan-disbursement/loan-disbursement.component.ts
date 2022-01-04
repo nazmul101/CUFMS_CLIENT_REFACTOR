@@ -242,5 +242,9 @@ onCreate():void{
    });
 }
 
+onCancel():void{
+  location.reload();
+}
+
 }
 

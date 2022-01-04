@@ -12,27 +12,27 @@
                 <div class="form-group row">
                   <label class="col-md-3 col-form-label">Application No.:</label>
                   <div class="col-md-2">
-                      <input type="text" class="form-control" formControlName="ApplicationNo">
+                      <input type="text" class="form-control" [readonly]="isDisabled" formControlName="ApplicationNo">
                   </div>
                   <label class="col-md-2 col-form-label">Application Date:</label>
                   <div class="col-md-2">
-                      <input type="text" class="form-control" readonly formControlName="ApplicationDate">
+                      <input type="text" class="form-control" [readonly]="isDisabled" readonly formControlName="ApplicationDate">
                   </div>
                 </div>
                 <div class="form-group row">
                     <label class="col-md-3 col-form-label">Member No. :<span class="text-danger">*</span></label>
                     <div class="col-md-2">
-                      <input type="text" class="form-control" formControlName="MemberNo" (change)="onMemberChange()">
+                      <input type="text" class="form-control" [readonly]="isDisabled" formControlName="MemberNo" (change)="onMemberChange()">
                     </div>
                     <label class="col-md-4 col-form-label">{{detailsData.MemberName}}</label>
                   </div>
                   <div class="form-group row">
                     <label class="col-md-3 col-form-label">A/C Type:<span class="text-danger">*</span></label>
                     <div class="col-md-2">
-                      <input type="text" class="form-control" formControlName="AccountTypeCode" (change)="onAccountTypeChange(loanDisbursementForm.value.AccountTypeCode)">
+                      <input type="text" class="form-control" [readonly]="isDisabled" formControlName="AccountTypeCode" (change)="onAccountTypeChange(loanDisbursementForm.value.AccountTypeCode)">
                     </div>
                     <div class="col-md-4">
-                      <select class="form-control" formControlName="AccountTypeId"
+                      <select class="form-control" [attr.disabled]="isDisabled ? '' : null"  formControlName="AccountTypeId"
                       (change)="onAccountTypeChange(loanDisbursementForm.value.AccountTypeId)">
                         <option value="0">-Select-</option>
                         <option *ngFor="let item of inputHelpData.AccountTypeList" [value]="item.Id">{{item.Description}}
@@ -60,10 +60,10 @@
               <div class="form-group row">
                 <label class="col-md-3 col-form-label">Transaction Type:</label>
                 <div class="col-md-2">
-                  <input type="text" class="form-control" [disabled]="isDisabled" formControlName="TransactionTypeCode"  (change)="onTransTypeChange(loanDisbursementForm.value.TransactionTypeCode)">
+                  <input type="text" class="form-control" [readonly]="isDisabled" formControlName="TransactionTypeCode"  (change)="onTransTypeChange(loanDisbursementForm.value.TransactionTypeCode)">
                 </div>
                 <div class="col-md-4">
-                  <select class="form-control" formControlName="TransactionTypeId"  (change)="onTransTypeChange(loanDisbursementForm.value.TransactionTypeId)">
+                  <select class="form-control"  [attr.disabled]="isDisabled ? '' : null" formControlName="TransactionTypeId"  (change)="onTransTypeChange(loanDisbursementForm.value.TransactionTypeId)">
                     <option value="0">-Select-</option>
                     <option *ngFor="let item of inputHelpData.TransactionTypeList" [value]="item.Id">{{item.Description}}
                     </option>
@@ -141,6 +141,9 @@
                 <div class="form-group row">
                   <div class="col-md-2">
                     <button type="button" class="btn btn-primary" (click)="onCreate()">Disbursement</button>
+                  </div>
+                  <div class="col-md-1">
+                    <button type="button" class="btn btn-primary" (click)="onCancel()">Cancel</button>
                   </div>
                 </div>
               </div>
