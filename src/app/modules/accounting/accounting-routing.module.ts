@@ -78,6 +78,7 @@ import { SearchChequeBookComponent } from './pages/search-cheque-book/search-che
 import { MemberRelationInformationReportComponent } from './pages/reports/member-relation-information-report/member-relation-information-report.component';
 import { LoanDisbursementComponent } from './pages/loan-disbursement/loan-disbursement.component';
 import { LoanDisbursementReportComponent } from './pages/reports/loan-disbursement-report/loan-disbursement-report.component';
+import { JournalReportComponent } from './pages/reports/journal-report/journal-report.component';
 
 const routes: Routes = [
   { path: '', component: AccountingComponent },
@@ -330,9 +331,14 @@ const routes: Routes = [
   {
     path: 'loan-disbursement',
     component: LoanDisbursementComponent,
-  },{
+  },
+  {
     path: 'loan-disbursement-report',
     component: LoanDisbursementReportComponent,
+  },
+  {
+    path: 'journal-reports',
+    component: JournalReportComponent,
   },
 ];
 

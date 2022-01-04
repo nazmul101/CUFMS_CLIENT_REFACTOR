@@ -95,6 +95,7 @@ import { IbwAccountDetailsLongTermComponent } from './pages/benefit-withdrawal/i
 import { IbwAccountDetailsShortTermComponent } from './pages/benefit-withdrawal/ibw-account-details-short-term/ibw-account-details-short-term.component';
 import { LoanDisbursementComponent } from './pages/loan-disbursement/loan-disbursement.component';
 import { LoanDisbursementAccountDetailsComponent } from './pages/loan-disbursement/loan-disbursement-account-details/loan-disbursement-account-details.component';
+import { JournalReportComponent } from './pages/reports/journal-report/journal-report.component';
 
 @NgModule({
   declarations: [
@@ -188,6 +189,7 @@ import { LoanDisbursementAccountDetailsComponent } from './pages/loan-disburseme
     IbwAccountDetailsShortTermComponent,
     LoanDisbursementComponent,
     LoanDisbursementAccountDetailsComponent,
+    JournalReportComponent,
   ],
   imports: [
     CommonModule,
