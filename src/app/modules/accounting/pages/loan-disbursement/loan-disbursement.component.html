@@ -60,7 +60,7 @@
               <div class="form-group row">
                 <label class="col-md-3 col-form-label">Transaction Type:</label>
                 <div class="col-md-2">
-                  <input type="text" class="form-control" formControlName="TransactionTypeCode"  (change)="onTransTypeChange(loanDisbursementForm.value.TransactionTypeCode)">
+                  <input type="text" class="form-control" [disabled]="isDisabled" formControlName="TransactionTypeCode"  (change)="onTransTypeChange(loanDisbursementForm.value.TransactionTypeCode)">
                 </div>
                 <div class="col-md-4">
                   <select class="form-control" formControlName="TransactionTypeId"  (change)="onTransTypeChange(loanDisbursementForm.value.TransactionTypeId)">

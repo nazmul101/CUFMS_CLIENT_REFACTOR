@@ -51,7 +51,7 @@ export interface LoanDisbursementCreateModel{
 
 
 export interface IDisbursementTransactionModel{
-    Id:number
+    Id?:number
     GLAccNo?:number
     GLAccDesc?:string
     TrnAmount?:number
