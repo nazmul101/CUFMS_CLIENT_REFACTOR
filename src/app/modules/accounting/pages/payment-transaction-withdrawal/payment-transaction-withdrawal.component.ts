@@ -18,6 +18,7 @@ import {
   DepositTransformationModel,
   IAccountDetails,
   IWithdrawCreate,
+  IWithdrawTransactionModel,
   VoucherChangeViewModel,
   WithdrawalInputHelpViewModel,
   WithdrawalViewModel,
@@ -43,7 +44,7 @@ export class PaymentTransactionWithdrawalComponent
   public detailsData: IAccountDetails;
   hideDiv: boolean = false;
   showModal: boolean = false;
-  public DepositTransactions: FormArray;
+  public Transactions: FormArray;
 
   public withdrawalViewModel = new WithdrawalViewModel();
   constructor(
@@ -85,28 +86,24 @@ export class PaymentTransactionWithdrawalComponent
       BankId: new FormControl('0'),
       SpInstruction: new FormControl(''),
       TotalAmount: new FormControl(0),
-      DepositTransactions: this.fb.array([]),
+      Transactions: this.fb.array([]),
     });
   }
-  public addItem(x: DepositTransformationModel): void {
-    this.DepositTransactions = this.paymentWithdrawalForm.get(
-      'DepositTransactions'
+  public addItem(x: IWithdrawTransactionModel): void {
+    this.Transactions = this.paymentWithdrawalForm.get(
+      'Transactions'
     ) as FormArray;
-    this.DepositTransactions.push(this.AddToDepositedAccount(x)); 
+    this.Transactions.push(this.AddToDepositedAccount(x)); 
     //this.getAccountDetails(x.AccNo);
   }
 
-  private AddToDepositedAccount(x: DepositTransformationModel): FormGroup {
+  private AddToDepositedAccount(x: IWithdrawTransactionModel): FormGroup {
     return this.fb.group({
-      GLAccNo: [x.GLAccNo==0?"":x.GLAccNo],
+      GLAccNo: [x.GLAccNo],
       GLAccDesc: [x.GLAccDesc],
-      TrnDesc: [x.GLAccNo==0?"":x.TrnDesc],
-      TrnAmount: [x.GLAccNo==0?"":x.TrnAmount],
-      MarkRecord: [x.MarkRecord],
-      PayTypeCode: [x.PayTypeCode],
-      ReadOnlyFlag: [x.ReadOnlyFlag],
-      StepsFlag: [x.StepsFlag],
-      ID : [x.ID],
+      PayTypeDes: [x.PayTypeDes],
+      TrnAmount: [x.TrnAmount],
+      Id : [x.Id]
     });
   }
   private getInputHelp(): void {
@@ -116,6 +113,9 @@ export class PaymentTransactionWithdrawalComponent
       .pipe(takeUntil(this.destroy$))
       .subscribe((data) => {
         this.viewData = data;
+        data.Transactions.forEach((x) => {
+          this.addItem(x);
+        });
         this.spinner.hide();
       });
   }
@@ -172,6 +172,10 @@ export class PaymentTransactionWithdrawalComponent
     var fValue = this.paymentWithdrawalForm.value as IWithdrawCreate;
     fValue.AccountDetails = this.detailsData;
     return fValue;
+  }
+
+  onItemChange(i: number, x: FormGroup): void {
+    
   }
 
   onCreate(): void {
