@@ -90,6 +90,7 @@ import { ChequeBookCounterComponent } from './pages/counter-cheque-book/cheque-b
 import { MemberPersonnalLedgerDetailReportComponent } from './pages/reports/member-personnal-ledger-detail-report/member-personnal-ledger-detail-report.component';
 import { SearchChequeBookComponent } from './pages/search-cheque-book/search-cheque-book.component';
 import { MemberRelationInformationReportComponent } from './pages/reports/member-relation-information-report/member-relation-information-report.component';
+import { LoanDisbursementReportComponent } from './pages/reports/loan-disbursement-report/loan-disbursement-report.component';
 import { IbwAccountDetailsLongTermComponent } from './pages/benefit-withdrawal/ibw-account-details-long-term/ibw-account-details-long-term.component';
 import { IbwAccountDetailsShortTermComponent } from './pages/benefit-withdrawal/ibw-account-details-short-term/ibw-account-details-short-term.component';
 import { LoanDisbursementComponent } from './pages/loan-disbursement/loan-disbursement.component';
@@ -182,6 +183,7 @@ import { LoanDisbursementAccountDetailsComponent } from './pages/loan-disburseme
     MemberPersonnalLedgerDetailReportComponent,
     SearchChequeBookComponent,
     MemberRelationInformationReportComponent,
+    LoanDisbursementReportComponent,
     IbwAccountDetailsLongTermComponent,
     IbwAccountDetailsShortTermComponent,
     LoanDisbursementComponent,
