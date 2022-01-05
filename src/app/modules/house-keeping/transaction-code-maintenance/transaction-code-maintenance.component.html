@@ -17,8 +17,8 @@
             </div>
         </div>
         <div class="form-row ml-2 mt-2">
-            <label for="inputDesc">Description:</label>
-            <div class="pl-2 form-group col-md-6 ml-3">
+            <label for="inputDesc">Description:</label><span class="text-danger">*</span>
+            <div class="form-group col-md-6 ml-3">
                 <input type="text" formControlName="TrnDescription" class="form-control desc-input mt-0 pt-0" id="inputDesc" required>
                 <div *ngIf="TransactionCodeForm.controls['TrnDescription'].invalid && TransactionCodeForm.controls['TrnDescription'].touched" class="text-danger ml-4">Required*</div>
 
@@ -26,7 +26,7 @@
         </div>
         <div class="form-row ml-2 mt-2">
             <label for="inputDesc">Account Type:</label>
-            <div class="pl-2 form-group col-md-6">
+            <div class="form-group col-md-6 ml-2">
                 <input type="text" formControlName="AccType" name="AccType" class="form-control desc-input mt-0 pt-0" id="inputDesc" required>
             </div>
         </div>

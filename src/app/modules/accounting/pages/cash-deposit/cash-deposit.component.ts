@@ -32,7 +32,8 @@ export class CashDepositComponent implements OnInit, OnDestroy {
   public accountDetailsData: ICashDepositAccountDetails;
   public DepositedAccountList: FormArray;
   showModal: boolean = false;
-  
+  uniq_values = [];
+  orginal_data: any[] = [];
 
   constructor(
     private fb: FormBuilder,
@@ -48,7 +49,6 @@ export class CashDepositComponent implements OnInit, OnDestroy {
   ngOnInit(): void {
     this.initializeForm();
     this.getInputHelp();
-  
   }
 
   ngOnDestroy(): void {
@@ -105,42 +105,41 @@ export class CashDepositComponent implements OnInit, OnDestroy {
   }
 
   public setFromGlHelp(x: ICashDepositTransactionModel): void {
-    console.log("This is account info",  this.accountDetailsData)
+    console.log('This is account info', this.accountDetailsData);
     x.Selected = true;
+    console.log(x);
     this.cashDepositForm.controls['GLCodeHelp'].setValue(false);
     this.detailsData.GLCashCode = this.inputHelpData.UserCashCode;
     this.detailsData.VoucherNo = this.cashDepositForm.value.VoucherNo;
-    this.pService
-      .SelectAccountFromHelp(this.detailsData)
-      .pipe(takeUntil(this.destroy$))
-      .subscribe((data) => {
-        this.detailsData.DepositTransactions = data;
-        console.log('This is data', data);
-
-                // //variables for dup check
-                let isDup = false;
-                var uniq_values =[];
-                // //iterate the source data
-                for (let x of data) {
-                  if (uniq_values.indexOf(x.AccNo) != -1) {
-                    isDup = true;
-                    console.log('This is unique value', uniq_values);
-                    // this.uniq_values = [];
-                    
-                    break;
-                  } else {
-                    uniq_values.push(x.AccNo);
-                  }
-                }
-                if (isDup == false) {
-                  this.ReloadRepositList(data);
-                  this.getAccountDetails(x.AccNo);
-                  x.Selected = false;
-                } else {
-                  alert('Duplicate Account No.');
-                }
-              });
-       
+    var isDup = false;
+    if (this.detailsData.DepositTransactions.length > 1) {
+      var selectedCode = this.uniq_values.find((p) => p.AccNo == x.AccNo);
+      if (!selectedCode) {
+        this.uniq_values.push(
+          this.detailsData.DepositTransactions[
+            this.detailsData.DepositTransactions.length - 2
+          ]
+        );
+      } else {
+        isDup = true;
+        x.Selected = false;
+      }
+    }
+    if (isDup == false) {
+      this.pService
+        .SelectAccountFromHelp(this.detailsData)
+        .pipe(takeUntil(this.destroy$))
+        .subscribe((data) => {
+          this.detailsData.DepositTransactions = data;
+          console.log('This is data', data);
+          // //variables for dup check
+          this.ReloadRepositList(data);
+          this.getAccountDetails(x.AccNo);
+        });
+      x.Selected = false;
+    } else {
+      alert('Duplicate Account No.');
+    }
   }
 
   public ReloadRepositList(data: ICashDepositTransactionModel[]): void {
@@ -183,13 +182,13 @@ export class CashDepositComponent implements OnInit, OnDestroy {
     //var item = x.value as ICashDepositTransactionModel;
     var id = this.detailsData.DepositTransactions[i].Id;
     this.pService
-    .DeleteTran(id)
-    .pipe(takeUntil(this.destroy$))
-    .subscribe((r) => {
-      console.log("This is after delete data", r)
-      this.detailsData.DepositTransactions = r.Data;
-      this.ReloadRepositList(r.Data);
-    });
+      .DeleteTran(id)
+      .pipe(takeUntil(this.destroy$))
+      .subscribe((r) => {
+        console.log('This is after delete data', r);
+        this.detailsData.DepositTransactions = r.Data;
+        this.ReloadRepositList(r.Data);
+      });
   }
 
   private AddToDepositedAccount(x: ICashDepositTransactionModel): FormGroup {
@@ -200,7 +199,7 @@ export class CashDepositComponent implements OnInit, OnDestroy {
       AccType: [x.AccType],
       AccNo: [x.AccNo],
       AccBalance: [x.AccBalance],
-      Id : [x.Id]
+      Id: [x.Id],
     });
   }
 
@@ -243,7 +242,7 @@ export class CashDepositComponent implements OnInit, OnDestroy {
     this.detailsData.DepositTransactions[i].Selected = true;
     this.detailsData.DepositTransactions[i].TrnAmount = item.TrnAmount;
     this.detailsData.GLCashCode = this.inputHelpData.UserCashCode;
-    console.log("This is details data", this.detailsData)
+    console.log('This is details data', this.detailsData);
     this.pService
       .onAmountChange(this.detailsData)
       .pipe(takeUntil(this.destroy$))
@@ -318,7 +317,7 @@ export class CashDepositComponent implements OnInit, OnDestroy {
       return;
     }
     this.spinner.show();
-    
+
     var fValue = this.cashDepositForm.value;
     fValue.DepositedAccountList = this.detailsData.DepositTransactions;
     this.pService
@@ -326,8 +325,10 @@ export class CashDepositComponent implements OnInit, OnDestroy {
       .pipe(takeUntil(this.destroy$))
       .subscribe((data) => {
         this.spinner.hide();
-        this.toaster.warning('Transaction Successfully posted');
-        location.reload();
+        this.toaster.success('Transaction Successfully posted');
+        setTimeout(() => {
+          location.reload();
+        }, 1000);
       });
   }
 }

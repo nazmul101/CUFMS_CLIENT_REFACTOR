@@ -16,13 +16,13 @@
     font-weight: bold;
   }
   .buttons {
-    margin-left: 600px;
+    margin-top: 10px;
+    margin-left: 454px;
     margin-bottom: 10px;
   }
   
   .btn {
     padding: 8px 35px !important;
-    border-radius: 37px !important;
     transition: 0.7s ease-in;
     background: #0069AA;
     color: #fff;

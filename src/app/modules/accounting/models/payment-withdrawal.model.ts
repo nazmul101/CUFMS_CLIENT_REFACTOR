@@ -53,13 +53,14 @@ export class WithdrawalDataModel{
     AccTypeClass?:number
     AccountNo?:string
     CorrAccountNo?:string
-    DepositTransactions: IWithdrawTransactionModel[]
+    Transactions: IWithdrawTransactionModel[]
     AccountDetails?:IAccountDetails[]
 }
 export class WithdrawalInputHelpViewModel extends WithdrawalViewModel{
     AccountTypeList: IdDescription[]
     TransactionTypeList:IdDescription[]
     BankList:IdDescription[]
+    Transactions: IWithdrawTransactionModel[]
 }
 
 
