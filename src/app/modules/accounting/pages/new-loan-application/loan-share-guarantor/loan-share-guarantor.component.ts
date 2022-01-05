@@ -127,6 +127,10 @@ export class LoanShareGuarantorComponent implements OnInit {
     this.totalShare -= data.ShareAmount;
     data.ShareAmount = Number(data.ShareAmount) * -1;
     this.parentForm.controls['TotalShareGuarantorAmount'].setValue(this.totalShare);
-    this.callParentFunction.emit(data.ShareAmount);
+    let sendData = {
+      singleValue:1,
+      Data:data.ShareAmount,
+    }
+    this.callParentFunction.emit(sendData);
   }
 }
