@@ -46,6 +46,7 @@ export interface InterestWithdrawCreateModel{
     TransactionTypeCode?:number
     BankChequeNo?:string
     BankCode?:number
+    AccProvisionMode?:number
     Transactions: IInterestTransactionModel[],
     AccountDetails?:IInterestAccountDetails
 }
@@ -80,7 +81,7 @@ export interface InterestAccountViewModel{
     AccTypeCode?:number
     AccProductGLCode?:number
     AccTypeClass?:number
-
+    AccProvisionMode?:number
 }
 
 export interface IInterestAccountDetails{
