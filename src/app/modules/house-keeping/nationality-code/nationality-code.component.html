@@ -15,8 +15,8 @@
         </div>
     </div>
     <div class="form-row">
-        <label for="inputDesc">Description:</label>
-        <div class="pl-2 form-group col-md-6">
+        <label for="inputDesc">Description:</label><span class="text-danger">*</span>
+        <div class="form-group col-md-6">
             <input type="text" formControlName="NationalityDescription" class="form-control desc-input" id="inputDesc">
             <div *ngIf="NationalityCodeForm.controls['NationalityDescription'].invalid && NationalityCodeForm.controls['NationalityDescription'].touched" class="text-danger ml-4">Required*</div>
 

@@ -7,7 +7,7 @@
                 <input type="text" (focusout)="changeSelectValue($event)" class="form-control" id="GlCashCode" formControlName="GLCashCode" name="GlCashCode">
             </div>
             <div class="form-group col-md-4">
-                <select formControlName="selectedOptionCode"  (change)="selectChangeHandler($event)" id="select" class="form-control">
+                <select formControlName="selectedOptionCode"  (change)="selectChangeHandler($event)" id="select" class="form-control pt-1">
                     <option value="0">-Select-</option>
                     <option *ngFor="let item of glcashcodelist" [value]="item.Id">{{item.Description}}
                     </option>

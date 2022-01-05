@@ -3,7 +3,7 @@
         <p class="mt-1 bg-dark title">Loan Verify Code Maintenance</p>
         <div class="form-row">
             <label for="inputProCode">Loan Verify Code:</label>
-            <div class="form-group col-md-4">
+            <div class="form-group col-md-4 pl-2">
                 <input type="text" (focusout)="changeSelectValue($event)" class="form-control" id="LVerifyCode"
                     formControlName="LVerifyCode" name="LVerifyCode">
             </div>
@@ -16,8 +16,8 @@
             </div>
         </div>
         <div class="form-row">
-            <label for="inputDesc">Note Description:</label>
-            <div class="pl-2 form-group col-md-6">
+            <label for="inputDesc">Note Description:</label><span class="text-danger">*</span>
+            <div class="form-group col-md-6">
                 <textarea formControlName="LVerifyDescription" class="form-control desc-input" id="inputDesc"></textarea>
                 <div *ngIf="VerifyCodeForm.controls['LVerifyDescription'].invalid && VerifyCodeForm.controls['LVerifyDescription'].touched" class="text-danger ml-4">Required*</div>
 

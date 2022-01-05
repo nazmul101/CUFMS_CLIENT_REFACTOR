@@ -2,18 +2,18 @@
 <header id="topnav">
       <!-- sub header -->
 
-      <div class="row p-1 pb-2" style="background-color: gray!important;" [hidden]="!UserData">
+      <div class="row p-1" style="background-color: rgba(231, 227, 227, 0.966)!important;" [hidden]="!UserData">
         <div class="col-4">
-          <p class="mb-0 text-white">Process Date : 23rd January 2021</p>
+          <p class="mb-0 text-dark">Process Date : 23rd January 2021</p>
         </div>
         <div class="col-4  text-center">
-          <p class="mb-0 bold text-white fs-6" style="font-size: 18px;">ImpleVista BD Ltd</p>
+          <p class="mb-0 bold text-dark fs-6" style="font-size: 18px;">ImpleVista BD Ltd</p>
         </div>
         <div class="dropdown notification-list col-4 ">
           <a class="mr-0 nav-link dropdown-toggle nav-user d-flex flex-row justify-content-end" data-toggle="dropdown" href="#" role="button"
               aria-haspopup="false" aria-expanded="false">
               <!-- <img src="assets/images/users/avatar-1.jpg" alt="user-image" class="rounded-circle"> -->
-              <span class="ml-2 pro-user-name d-none d-xl-inline-block text-white" >
+              <span class="ml-2 pro-user-name d-none d-xl-inline-block text-dark" >
                   {{UserData ? UserData?.IdsName : ''}} <i class="mdi mdi-chevron-down"></i>
               </span>
           </a>

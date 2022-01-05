@@ -19,6 +19,7 @@ export class ApproveMemberApplicationComponent implements OnInit {
   applicationList = [];
   dataList = [];
   RdataList = [];
+  NewMemNo=[];
   displayApproveData: boolean = false;
   displayRejectData: boolean = false;
   @Output()ApplicationNoApprove: any;
@@ -92,6 +93,7 @@ export class ApproveMemberApplicationComponent implements OnInit {
       dataCheck.ApplicationNoApprove = this.ApplicationNoApprove;
       dataCheck.MApproveCode = approveData.selectedApproveCode;
       dataCheck.MApproveDescription = selectedCode.MApproveDescription;
+      dataCheck.Memtype = this.applicationList[0].MemType;
       this.approveMemberApplication(dataCheck);
       console.log("This is data check",selectedCode);
     }
@@ -101,7 +103,9 @@ export class ApproveMemberApplicationComponent implements OnInit {
   // Member Approve API Calling 
   approveMemberApplication(data) {
     this.spinner.show();
-    this.approveMemberApplicationService.approveMember(data).pipe(first()).subscribe((x: any[]) => {
+    this.approveMemberApplicationService.approveMember(data).pipe(first()).subscribe((x: any) => {
+      console.log("this is data for data", x)
+      this.NewMemNo = x;
       this.getMemberApproveApplicationData();
       this.initializeForm();
       this.spinner.hide();
@@ -109,11 +113,14 @@ export class ApproveMemberApplicationComponent implements OnInit {
       this.approveMemberApplicationService.setMemberInformation(selectedCode);
       console.log("This is selected code vlaue", selectedCode);
       console.log("This is Application List value", this.applicationList)
+      
       setTimeout(() => {
         this.router.navigate(['accounting/auto-new-account-openning/'+this.ApplicationNoApprove]);
       },
         1000);
-
+      this.toastr.success("New MemNo No " + x.NewMemNo ,"Success");
+      
+        
     }, err => {
       this.spinner.hide();
     })

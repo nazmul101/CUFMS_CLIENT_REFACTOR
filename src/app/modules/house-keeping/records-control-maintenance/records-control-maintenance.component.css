@@ -17,11 +17,11 @@
 }
 
 .buttons {
-  margin-left: 80px;
+  margin-top: 10px;
+  margin-left: 85px;
 }
 .btn {
   padding: 8px 30px !important;
-  border-radius: 37px !important;
   transition: 0.7s ease-in;
   background: #0069aa;
   color: #fff;

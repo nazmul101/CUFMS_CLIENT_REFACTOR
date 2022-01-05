@@ -13,12 +13,13 @@
   }
   .btn {
     padding: 8px 35px !important;
-    border-radius: 37px !important;
     transition: 0.7s ease-in;
     background: #0069AA;
     color: #fff;
   }
-  
+  .buttons{
+    margin-left: 170px;
+  }
   .btn:focus {
     outline: none !important;
     box-shadow: none !important;

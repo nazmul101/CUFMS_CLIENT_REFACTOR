@@ -18,7 +18,7 @@ export class CashDepositViewModel{
     
     FuncOpt:string;
     AccountTypeId?:number;
-    VoucherNo?:number;
+    VoucherNo:string;
     AccountGroupList: ICashDepositTransactionModel [];
     DepositTransactions: ICashDepositTransactionModel[];
 }
