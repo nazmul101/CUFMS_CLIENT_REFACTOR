@@ -14,11 +14,11 @@
       <label class="col-md-3 col-form-label">Account Type:<span class="text-danger">*</span></label>
       <div class="col-md-4">
         <input type="text" class="form-control" formControlName="AccountType"
-          (change)="onAccountTypeChange($event)">
+          (change)="onAccountTypeChange()">
       </div>
       <div class="col-md-4">
         <select class="form-control pt-0" formControlName="AccountType"
-          (change)="onAccountTypeChange($event)">
+          (change)="onAccountTypeChange()">
           <option value="0">-Select-</option>
           <option *ngFor="let item of AccTypeDataDropDown" [value]="item.AccType">{{item.AccTypeDescription}}
           </option>
@@ -46,7 +46,7 @@
       <label class="col-md-3 col-form-label">Account No.:</label>
       <div class="col-md-4">
         <select class="form-control pt-0" formControlName="AccountNo"
-          (change)="onAccountNoChange($event)">
+          (change)="onAccountNoChange()">
           <option value="0">-Select-</option>
           <option *ngFor="let item of AccNoDropdown" [value]="item">{{item}}
           </option>
@@ -245,7 +245,6 @@
         <div class="col-md-4">
           <select class="form-control pt-0"  formControlName="SMSService">
             <!-- (change)="onLoanCalMethodChange(editLoanAccountForm.value.LoanInterestCalMethod)" -->
-            <option value="0">-Select-</option>
             <option *ngFor="let item of YesNoEnum" [value]="item.Id">{{item.Description}}
             </option>
           </select>
@@ -257,7 +256,6 @@
         <div class="col-md-4">
           <select class="form-control pt-0"  formControlName="RepatePaid">
             <!-- (change)="onLoanCalMethodChange(editLoanAccountForm.value.LoanInterestCalMethod)" -->
-            <option value="0">-Select-</option>
             <option *ngFor="let item of YesNoEnum" [value]="item.Id">{{item.Description}}
             </option>
           </select>

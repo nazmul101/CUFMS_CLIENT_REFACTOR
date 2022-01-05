@@ -15,6 +15,7 @@ import { Router } from '@angular/router';
   styleUrls: ['./edit-loan-account.component.css']
 })
 export class EditLoanAccountComponent implements OnInit {
+  showOtherComponent:boolean = false;
   loanApplicationForm:FormGroup;
   totalGuaranty:number = 0;
   newLoanApplication: LoanApplicationCreateModel;
@@ -40,7 +41,6 @@ export class EditLoanAccountComponent implements OnInit {
 
   private initializeForm() {
     this.loanApplicationForm = this.fb.group({
-      TotalGaurantyAmount : new FormControl(''),
       editLoanAccountForm: this.fb.group({
           MemberNo: new FormControl(''),
           AccountType: new FormControl('0'),
@@ -72,10 +72,10 @@ export class EditLoanAccountComponent implements OnInit {
           CurrPrincipalDue: new FormControl(''),
           CurrInterestDue: new FormControl(''),
           CorrAccountNo: new FormControl(''),
-          AutoTrfCorrAC: new FormControl('1'),
+          AutoTrfCorrAC: new FormControl('0'),
           OldAccountNo: new FormControl(''),
           SMSService: new FormControl('0'),
-          RepatePaid:new FormControl('0'),
+          RepatePaid:new FormControl('1'),
         }),
       shareGuarantorInfo: this.fb.group({
         DataShareList: [],
@@ -100,23 +100,24 @@ export class EditLoanAccountComponent implements OnInit {
     }
     var fv=this.loanApplicationForm.value;
     console.log('this is fv value',fv);
-    this.newLoanApplication = this.newLoanApplicationService.setNewLoanApplication(fv);    
-    console.log(this.newLoanApplication);
-    if(confirm("Are you you want to submit information?")){
-      this.applicationService.Insert(this.newLoanApplication).pipe(takeUntil(this.destroy$)).subscribe(data=>{
-        if(data.Success){
-          this.toaster.success(data.Message + data.LastApplicationNo, "Success");
-          this.ngOnInit();
-        }
-        else{
-          this.toaster.error(data.Message, "Error");
-        }
-      });
-    }
+    // this.newLoanApplication = this.newLoanApplicationService.setNewLoanApplication(fv);    
+    // console.log(this.newLoanApplication);
+    // if(confirm("Are you you want to submit information?")){
+    //   this.applicationService.Insert(this.newLoanApplication).pipe(takeUntil(this.destroy$)).subscribe(data=>{
+    //     if(data.Success){
+    //       this.toaster.success(data.Message + data.LastApplicationNo, "Success");
+    //       this.ngOnInit();
+    //     }
+    //     else{
+    //       this.toaster.error(data.Message, "Error");
+    //     }
+    //   });
+    // }
     
   }
 
   parentFunction(data){
+    this.showOtherComponent = true;
     if(data.singleValue==0){
       this.totalGuaranty+=Number(data.Data[0].ShareAmount);
       this.loanApplicationForm.controls['TotalGaurantyAmount'].setValue(this.totalGuaranty);
@@ -129,33 +130,8 @@ export class EditLoanAccountComponent implements OnInit {
     }
   }
 
-  onReturnSchedule(){
-    let checkData = this.loanApplicationForm.value;
-    if(checkData.loanInfo.LoanAccountTypeCode!=''){
-      if(checkData.loanInfo.LoanAccountTypeCode=='670'){
-        this.toaster.warning('Return Schedule is not possible on Credit Celling Loan Type.');
-      }
-      else{
-        if(checkData.loanInfo.LoanApplicationAmount==''){
-          this.toaster.warning('Please Input Loan Application Amount');
-        }
-        else if(checkData.loanInfo.LoanNoInstallment==''){
-          this.toaster.warning('Please Input No of Insatallment.');
-        }
-        else if(checkData.loanInfo.LoanInterestRate==''){
-          this.toaster.warning('Please Input Interest Rate.')
-        }
-        else{
-          localStorage.setItem('returnScheduleData',JSON.stringify(this.loanApplicationForm.value));
-          const url: string = String(this.router.createUrlTree(['accounting/loan-return-schedule']));
-          window.open(url,'_blank');
-        }
-      }
-    }
-    else{
-      this.toaster.warning('Please Select Loan A/C Type');
-    }
-    
+  exitPage(){
+    this.router.navigate(['accounting/']);
   }
 
 }
