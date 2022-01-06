@@ -19,7 +19,7 @@ export class PaymentWithdrawalEventService{
     public setAccountType(value:number){
         var item= new SelectListFilter().getItem(this.inputHelpData.AccountTypeList,value);
         this.checkAndSetValue(item);
-        this.paymentWithdrawalForm.controls['AccountType'].setValue(this.ddlValue);
+        this.paymentWithdrawalForm.controls['AccountTypeId'].setValue(this.ddlValue);
         this.paymentWithdrawalForm.controls['AccountTypeCode'].setValue(this.inputFieldValue);
     }
 
