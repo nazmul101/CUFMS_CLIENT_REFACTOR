@@ -20,6 +20,7 @@ import {
   IWithdrawCreate,
   IWithdrawTransactionModel,
   VoucherChangeViewModel,
+  WithdrawAccountViewModel,
   WithdrawalInputHelpViewModel,
   WithdrawalViewModel,
 } from '../../models/payment-withdrawal.model';
@@ -39,9 +40,11 @@ export class PaymentTransactionWithdrawalComponent
 {
   paymentWithdrawalForm: FormGroup;
   private destroy$: Subject<void> = new Subject<void>();
+
   public viewData: WithdrawalInputHelpViewModel =
     new WithdrawalInputHelpViewModel();
   public detailsData: IAccountDetails;
+  public accountViewModel:WithdrawAccountViewModel; 
   hideDiv: boolean = false;
   showModal: boolean = false;
   public Transactions: FormArray;
@@ -73,7 +76,7 @@ export class PaymentTransactionWithdrawalComponent
   private initializeForm() {
     this.paymentWithdrawalForm = this.fb.group({
       AccountTypeCode: new FormControl('', [Validators.required]),
-      AccountType: new FormControl('0'),
+      AccountTypeId: new FormControl('0'),
       OldAccountNo: new FormControl(''),
       ManualAccountNo: new FormControl(''),
       AccountNo: new FormControl(''),
@@ -86,6 +89,10 @@ export class PaymentTransactionWithdrawalComponent
       BankId: new FormControl('0'),
       SpInstruction: new FormControl(''),
       TotalAmount: new FormControl(0),
+      MemType: new FormControl('0'),
+      AccTypeClass: new FormControl('0'),
+      AccProductGLCode: new FormControl('0'),
+      VoucherNo: new FormControl('', [Validators.required]),
       Transactions: this.fb.array([]),
     });
   }
@@ -125,6 +132,31 @@ export class PaymentTransactionWithdrawalComponent
       this.paymentWithdrawalForm,
       this.viewData
     ).setAccountType(value);
+
+    var fValue=this.paymentWithdrawalForm.value;
+    console.log("this is form value", fValue)
+    this.pService.OnAccountTypeChange(fValue).pipe(takeUntil(this.destroy$)).subscribe(data => {
+      this.spinner.hide();
+      this.accountViewModel=data;
+      console.log("This is account view", data)
+      this.paymentWithdrawalForm.controls['AccProductGLCode'].setValue(data.AccProductGLCode);
+      this.paymentWithdrawalForm.controls['AccTypeClass'].setValue(data.AccTypeClass);
+      if(!data.Success){
+        this.toaster.warning(data.Message);
+        this.paymentWithdrawalForm.controls['AccountTypeId'].setValue(0);
+        this.paymentWithdrawalForm.controls['AccountTypeCode'].setValue('');
+      }
+      });
+  }
+
+  onAccountNoSelect(value:string):void{
+    this.spinner.show();
+    this.pService.GetAccountDetails(value).pipe(takeUntil(this.destroy$)).subscribe(data => {
+      this.spinner.hide();
+      this.detailsData=data;
+      this.paymentWithdrawalForm.controls['AccountNo'].setValue(data.AccountNo);
+      this.detailsData.HasMultipleAccount=false;
+    });
   }
 
   onTransactionTypeChange(value: number): void {
@@ -137,13 +169,13 @@ export class PaymentTransactionWithdrawalComponent
   onMemberChange(): void {
     this.spinner.show();
     var fValue = this.paymentWithdrawalForm.value;
-    this.viewData.AccountTypeId = fValue.AccountType;
+    this.viewData.AccountTypeId = fValue.AccountTypeId;
     this.viewData.MemberNo = fValue.MemberNo;
     this.pService
       .GetDetailsByMember(this.viewData)
       .pipe(takeUntil(this.destroy$))
       .subscribe((data) => {
-        console.log("this is data", data);
+        console.log("this is member change response", data);
         this.spinner.hide();
         this.detailsData = data;
         this.paymentWithdrawalForm.controls['OldAccountNo'].setValue(
@@ -199,28 +231,22 @@ export class PaymentTransactionWithdrawalComponent
       });
   }
 
+  
   onVoucherChange(): void {
-    this.withdrawalViewModel.AccountTypeId = this.paymentWithdrawalForm.value.AccountTypeCode;
-    this.withdrawalViewModel.MemberNo = this.paymentWithdrawalForm.value.MemberNo;
-    this.withdrawalViewModel.OldAccNo = this.paymentWithdrawalForm.value.OldAccountNo;
-    this.withdrawalViewModel.TransactionTypeId = this.paymentWithdrawalForm.value.TransactionTypeCode;
-    this.withdrawalViewModel.TransactionType = this.paymentWithdrawalForm.value.TransactionCode;
-    this.withdrawalViewModel.AccountNo = this.paymentWithdrawalForm.value.AccountNo;
-    this.withdrawalViewModel.MemType = this.detailsData.MemType;
-    this.withdrawalViewModel.VoucherNo = this.paymentWithdrawalForm.value.VoucherOrChqNo;
-    this.withdrawalViewModel.Contracode = this.paymentWithdrawalForm.value.BankCode;
- 
+    var fValue = this.paymentWithdrawalForm.value as IWithdrawCreate;
+    fValue.AccountDetails = this.detailsData;
+    fValue.MemType = this.detailsData.MemType;
     this.spinner.show();
   //  var fValue = this.getFormValue();
+    console.log("This is voucher change value", fValue)
     this.pService
-      .onVoucherNoChange(this.withdrawalViewModel)
+      .onVoucherNoChange(fValue)
       .pipe(takeUntil(this.destroy$))
       .subscribe((data:any) => {
         this.spinner.hide();
         console.log("This is response data", data);
         if (data.DivChqBookMSG) {
           this.showModal = true;
-          // this.callChequebookModal()
         } else {
           alert("This is false")
         }

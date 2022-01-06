@@ -38,6 +38,9 @@ import { FixedDepositInputHelp, FixedDepositDataModel, FixedDepositAccountViewMo
     public OnTransTypeChange(data:FixedDepositCreateModel): Observable<FixedDepositTransTypeResponseModel> {
       return this.httpClient.post<FixedDepositTransTypeResponseModel>(this.apiAction+"OnTransTypeChange",data).pipe(retry(1));
     }
+    public onAmountChange(data:FixedDepositCreateModel): Observable<FixedDepositTransTypeResponseModel> {
+      return this.httpClient.post<FixedDepositTransTypeResponseModel>(this.apiAction+"OnAmountChange",data).pipe(retry(1));
+    }
 
       public SubmitDeposit(data:FixedDepositCreateModel): Observable<ApiResponse> {
       return this.httpClient.post<ApiResponse>(this.apiAction+"SubmitDeposit",data).pipe(retry(1));

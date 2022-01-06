@@ -21,7 +21,6 @@ export class NewFixedDepositComponent implements OnInit, OnDestroy {
   public accountViewModel:FixedDepositAccountViewModel; 
   public accountDetailsData: IFixedDepositAccountDetails;
   public DepositedAccountList: FormArray;
-
   constructor(private fb: FormBuilder,
     private toaster: ToastrService,
     private pService: FixedDepositService,
@@ -190,6 +189,26 @@ export class NewFixedDepositComponent implements OnInit, OnDestroy {
       PayTypeDes: [x.PayTypeDes],
       TrnAmount: [x.TrnAmount]
     });
+  }
+
+  onAmountChange(i: number, x: FormGroup): void {
+    var fValue=this.getFormValue() as FixedDepositCreateModel;
+    fValue.AccountDetails=this.accountDetailsData;
+    var item = x.value as IFixedDepositTransactionModel;
+    fValue.DepositedAccountList[i].Selected = true;
+    fValue.DepositedAccountList[i].TrnAmount = item.TrnAmount;
+    this.pService
+      .onAmountChange(fValue)
+      .pipe(takeUntil(this.destroy$))
+      .subscribe((r) => {
+        console.log("=====rrrr",r)
+        if (r.Success) {
+          this.detailsData.DepositTransactions = r.DepositTransactions;
+          this.ReloadRepositList(r.DepositTransactions);
+        } else {
+          this.toaster.warning(r.Message);
+        }
+      });
   }
 
   onCreate():void{

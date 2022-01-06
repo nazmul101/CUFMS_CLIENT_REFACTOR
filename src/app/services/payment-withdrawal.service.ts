@@ -5,7 +5,8 @@ import { Observable, throwError } from 'rxjs';
 import { retry, catchError, tap, map } from 'rxjs/operators';
 import { environment } from 'src/environments/environment';
 import { ApiResponse } from '../interfaces/api-response';
-import { IAccountDetails, IWithdrawCreate, VoucherChangeViewModel, WithdrawalInputHelpViewModel, WithdrawalViewModel } from '../modules/accounting/models/payment-withdrawal.model';
+import { InterestWithdrawDataModel } from '../modules/accounting/models/interest-withdrawal.model';
+import { IAccountDetails, IWithdrawCreate, VoucherChangeViewModel, WithdrawAccountViewModel, WithdrawalDataModel, WithdrawalInputHelpViewModel, WithdrawalViewModel } from '../modules/accounting/models/payment-withdrawal.model';
 
 @Injectable({
     providedIn: 'root'
@@ -19,16 +20,23 @@ import { IAccountDetails, IWithdrawCreate, VoucherChangeViewModel, WithdrawalInp
       return this.httpClient.get<WithdrawalInputHelpViewModel>(this.apiAction+"GetInputHelpData");
     }
     
-    
-    public GetDetailsByMember(data:WithdrawalViewModel): Observable<IAccountDetails> {
-      return this.httpClient.post<IAccountDetails>(this.apiAction+"GetDetailsByMember", data).pipe(retry(1));
+    public OnAccountTypeChange(data:WithdrawalDataModel): Observable<WithdrawAccountViewModel> {
+      return this.httpClient.post<WithdrawAccountViewModel>(this.apiAction+"OnAccountTypeChange",data).pipe(retry(1));
+    }
+
+    public GetAccountDetails(accNo:string): Observable<IAccountDetails> {
+      return this.httpClient.get<IAccountDetails>(this.apiAction+"GetAccountDetails?accNo="+accNo).pipe(retry(1));
+    }
+
+    public GetDetailsByMember(data:WithdrawalViewModel): Observable<WithdrawalDataModel> {
+      return this.httpClient.post<WithdrawalDataModel>(this.apiAction+"GetDetailsByMember", data).pipe(retry(1));
     }
     
     public Submit(data:IWithdrawCreate): Observable<ApiResponse> {
       return this.httpClient.post<ApiResponse>(this.apiAction+"Submit",data).pipe(retry(1));
     }
     
-    public onVoucherNoChange(data:WithdrawalViewModel): Observable<VoucherChangeViewModel> {
+    public onVoucherNoChange(data:IWithdrawCreate): Observable<VoucherChangeViewModel> {
       return this.httpClient.post<VoucherChangeViewModel>(this.apiAction+"OnVoucherChange",data).pipe(retry(1));
     }
 

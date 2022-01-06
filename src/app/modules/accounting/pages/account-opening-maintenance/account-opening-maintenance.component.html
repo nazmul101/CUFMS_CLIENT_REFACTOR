@@ -10,7 +10,7 @@
           </div>
           <div class="card-body">
             <div class="form-group row">
-              <label class="col-md-3 col-form-label">A/C Type:</label>
+              <label class="col-md-3 col-form-label">A/C Type:<span class="text-danger">*</span></label>
               <div class="col-md-2">
                 <input type="text" class="form-control" formControlName="AccountTypeCode" (change)="
                       onAccountTypeChange(accountOpenForm.value.AccountTypeCode)
@@ -29,7 +29,7 @@
             </div>
 
             <div *ngIf="accountViewModel.ShowMemberNo" class="form-group row">
-              <label class="col-md-3 col-form-label">Member No:</label>
+              <label class="col-md-3 col-form-label">Member No:<span class="text-danger">*</span></label>
               <div class="col-md-2">
                 <input type="text" class="form-control" formControlName="MemberNo"  (change)="onMemberChange(accountOpenForm.value.MemberNo)"/>
               </div>
@@ -61,14 +61,14 @@
             </div>
 
             <div *ngIf="accountViewModel.ShowFixedDepositAmount" class="form-group row">
-              <label class="col-md-3 col-form-label">Fixed Deposit:</label>
+              <label class="col-md-3 col-form-label">Fixed Deposit:<span class="text-danger">*</span></label>
               <div class="col-md-4">
                 <input type="text" class="form-control" formControlName="FixedDeposit" (focusout)="changeFixedDepositAmountHandler($event)"/>
               </div>
             </div>
 
             <div *ngIf="accountViewModel.ShowPeriod" class="form-group row">
-              <label class="col-md-3 col-form-label">Period(Month):</label>
+              <label class="col-md-3 col-form-label">Period(Month):<span class="text-danger">*</span></label>
               <div class="col-md-4">
                 <input type="text" class="form-control" formControlName="Period" (focusout)="changePeriodHandler($event)"/>
               </div>

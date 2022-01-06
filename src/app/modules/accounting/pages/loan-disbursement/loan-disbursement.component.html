@@ -12,7 +12,7 @@
                 <div class="form-group row">
                   <label class="col-md-3 col-form-label">Application No.:</label>
                   <div class="col-md-2">
-                      <input type="text" class="form-control" [readonly]="isDisabled" formControlName="ApplicationNo">
+                      <input type="text" class="form-control"  (change)="onApplicationChange()" [readonly]="isDisabled" formControlName="ApplicationNo">
                   </div>
                   <label class="col-md-2 col-form-label">Application Date:</label>
                   <div class="col-md-2">

@@ -72,6 +72,7 @@ export class IAccountOpenViewModel {
     SpecialInstruction?: string
     InterestCalculation?: string
     WithdrawalAccountTypeId?: string
+    ShareStatusId?: string
     IsAutoTransCorrAccount?: number
     Period?: number
     InterestRate?: number

@@ -105,8 +105,11 @@
                       <div class="col-md-4">
                         <input class="form-control" readonly formControlName="PayTypeDes">
                       </div>
-                      <div class="col-md-2">
-                        <input class="form-control" readonly type="text" formControlName="TrnAmount">
+                      <div class="col-md-2" *ngIf="fixedDepositForm.value.AccountTypeId == 315">
+                        <input class="form-control"  type="text" formControlName="TrnAmount" (change)="onAmountChange(i, item)">
+                      </div>
+                      <div class="col-md-2" *ngIf="fixedDepositForm.value.AccountTypeId != 315">
+                        <input class="form-control" disabled type="text" formControlName="TrnAmount">
                       </div>
                       
                     </div>

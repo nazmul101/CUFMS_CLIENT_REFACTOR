@@ -7,6 +7,7 @@ import { environment } from 'src/environments/environment';
 import { ApiResponse } from '../interfaces/api-response';
 import { DisbursementAccountViewModel, 
   IDisbursementAccountDetails, 
+  ILoanDisbursementApplication, 
   LoanDisbursementCreateModel, 
   LoanDisbursementDataModel, 
   LoanDisbursementInputHelp, 
@@ -22,6 +23,10 @@ import { DisbursementAccountViewModel,
   
     public GetInputHelp() {
       return this.httpClient.get<LoanDisbursementInputHelp>(this.apiAction+"GetInputHelpData");
+    }
+
+    public GetApplicationDetails(applicationNo:string) {
+      return this.httpClient.get<ILoanDisbursementApplication>(this.apiAction+"GetApplicationDetails?applicationNo="+applicationNo);
     }
     
     public GetDetailsByMember(data:LoanDisbursementCreateModel): Observable<LoanDisbursementDataModel> {
