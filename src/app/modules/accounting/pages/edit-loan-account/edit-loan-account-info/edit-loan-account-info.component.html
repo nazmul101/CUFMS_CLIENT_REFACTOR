@@ -67,6 +67,7 @@
                 class="form-control"
                 bsDatepicker 
                 formControlName="OpenDate"
+                (ngModelChange)="openDateChange()"
                 [bsConfig]="{ dateInputFormat: 'DD/MM/YYYY' }"
                 autocomplete="off"
               >
@@ -80,7 +81,15 @@
     <div class="form-group row">
       <label class="col-md-3 col-form-label">Sanction Date:</label>
       <div class="col-md-4">
-        <input type="text" class="form-control" formControlName="SanctionDate">
+        <input id="dateFormat" type="text"
+                placeholder="DD/MM/YYYY"
+                class="form-control"
+                bsDatepicker 
+                formControlName="SanctionDate"
+                (ngModelChange)="sanctionDateChange()"
+                [bsConfig]="{ dateInputFormat: 'DD/MM/YYYY' }"
+                autocomplete="off"
+              >
       </div>
       <label *ngIf="AccTypeData.LoanGraceVisible" class="col-md-2 col-form-label">Loan Grace Month:</label>
       <div *ngIf="AccTypeData.LoanGraceVisible" class="col-md-3">
@@ -91,7 +100,15 @@
     <div  *ngIf="AccNoData.DisbAmtVisible" class="form-group row">
         <label  class="col-md-3 col-form-label">Disbursemnet Date:</label>
         <div class="col-md-4">
-          <input type="text" class="form-control" formControlName="DisbursementDate">
+          <input id="dateFormat" type="text"
+                placeholder="DD/MM/YYYY"
+                class="form-control"
+                bsDatepicker 
+                formControlName="DisbursementDate"
+                (ngModelChange)="disbursementDateChange()"
+                [bsConfig]="{ dateInputFormat: 'DD/MM/YYYY' }"
+                autocomplete="off"
+              >
         </div>
         <label class="col-md-2 col-form-label">Sanction Amount:</label>
         <div class="col-md-3">
@@ -109,7 +126,15 @@
     <div class="form-group row">
         <label class="col-md-3 col-form-label">Loan Expiry Date:</label>
         <div class="col-md-4">
-          <input type="text" class="form-control" formControlName="LoanExpiryDate">
+          <input id="dateFormat" type="text"
+                placeholder="DD/MM/YYYY"
+                class="form-control"
+                bsDatepicker 
+                formControlName="LoanExpiryDate"
+                (ngModelChange)="loanExpiryDateChange()"
+                [bsConfig]="{ dateInputFormat: 'DD/MM/YYYY' }"
+                autocomplete="off"
+              >
         </div>
         <label *ngIf="AccNoData.DisbAmtVisible" class="col-md-2 col-form-label">Disbursement Amount:</label>
         <div *ngIf="AccNoData.DisbAmtVisible" class="col-md-3">
@@ -120,7 +145,15 @@
     <div class="form-group row">
         <label class="col-md-3 col-form-label">Last Transaction Date:</label>
         <div class="col-md-4">
-          <input type="text" class="form-control" formControlName="LastTransactionDate">
+          <input id="dateFormat" type="text"
+                placeholder="DD/MM/YYYY"
+                class="form-control"
+                bsDatepicker 
+                formControlName="LastTransactionDate"
+                (ngModelChange)="lastTransactionDateChange()"
+                [bsConfig]="{ dateInputFormat: 'DD/MM/YYYY' }"
+                autocomplete="off"
+              >
         </div>
         <label *ngIf="AccNoData.NoInstlVisible" class="col-md-2 col-form-label">No. Of Installment:</label>
         <div *ngIf="AccNoData.NoInstlVisible" class="col-md-3">
@@ -158,10 +191,27 @@
     <div class="form-group row">
       <label *ngIf="AccNoData.FirstInstlDtVisible" class="col-md-3 col-form-label">First Installment Date</label>
       <div *ngIf="AccNoData.FirstInstlDtVisible" class="col-md-4">
-          <input type="text" class="form-control" formControlName="FirstInstallmentDate">
+        <input id="dateFormat" type="text"
+                placeholder="DD/MM/YYYY"
+                class="form-control"
+                bsDatepicker 
+                formControlName="FirstInstallmentDate"
+                (ngModelChange)="firstInstallmentDateChange()"
+                [bsConfig]="{ dateInputFormat: 'DD/MM/YYYY' }"
+                autocomplete="off"
+              >
       </div>
       <label *ngIf="AccNoData.SecondInstlDtVisible" class="col-md-2 col-form-label">Second Installment Date</label>
       <div *ngIf="AccNoData.SecondInstlDtVisible" class="col-md-3">
+        <input id="dateFormat" type="text"
+                placeholder="DD/MM/YYYY"
+                class="form-control"
+                bsDatepicker 
+                formControlName="SecondInstallmentDate"
+                (ngModelChange)="secondInstallmentDateChange()"
+                [bsConfig]="{ dateInputFormat: 'DD/MM/YYYY' }"
+                autocomplete="off"
+              >
         <input type="text" class="form-control" formControlName="SecondInstallmentDate">
       </div>
   </div>
@@ -169,18 +219,42 @@
     <div class="form-group row">
         <label class="col-md-3 col-form-label">Current Effecting Date:</label>
         <div class="col-md-4">
-          <input type="text" class="form-control" formControlName="CurrentEffectingDate">
+          <input id="dateFormat" type="text"
+                placeholder="DD/MM/YYYY"
+                class="form-control"
+                bsDatepicker 
+                formControlName="CurrentEffectingDate"
+                (ngModelChange)="currentEffectingDateChange()"
+                [bsConfig]="{ dateInputFormat: 'DD/MM/YYYY' }"
+                autocomplete="off"
+              >
         </div>
         <label class="col-md-2 col-form-label">Next Effecting Date:</label>
         <div class="col-md-3">
-          <input type="text" class="form-control" formControlName="NextEffectingDate">
+          <input id="dateFormat" type="text"
+                placeholder="DD/MM/YYYY"
+                class="form-control"
+                bsDatepicker 
+                formControlName="NextEffectingDate"
+                (ngModelChange)="nextEffectingDateChange()"
+                [bsConfig]="{ dateInputFormat: 'DD/MM/YYYY' }"
+                autocomplete="off"
+              >
         </div>
     </div>
 
     <div *ngIf="AccNoData.ODIntDateVisible" class="form-group row">
         <label class="col-md-3 col-form-label">OD Int. Post Date:</label>
         <div class="col-md-4">
-          <input type="text" class="form-control" formControlName="ODIntPostDate">
+          <input id="dateFormat" type="text"
+                placeholder="DD/MM/YYYY"
+                class="form-control"
+                bsDatepicker 
+                formControlName="ODIntPostDate"
+                (ngModelChange)="oDIntPostDateChange()"
+                [bsConfig]="{ dateInputFormat: 'DD/MM/YYYY' }"
+                autocomplete="off"
+              >
         </div>
     </div>
 
@@ -254,7 +328,7 @@
     <div class="form-group row">
         <label class="col-md-3 col-form-label">Rebate Paid:</label>
         <div class="col-md-4">
-          <select class="form-control pt-0"  formControlName="RepatePaid">
+          <select class="form-control pt-0"  formControlName="RebatePaid">
             <!-- (change)="onLoanCalMethodChange(editLoanAccountForm.value.LoanInterestCalMethod)" -->
             <option *ngFor="let item of YesNoEnum" [value]="item.Id">{{item.Description}}
             </option>

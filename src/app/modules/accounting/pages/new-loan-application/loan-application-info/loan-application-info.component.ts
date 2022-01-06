@@ -101,32 +101,35 @@ export class LoanApplicationInfoComponent implements OnInit , OnDestroy {
 
     this.spinner.show();
     this.applicationService.GetLoanMemberDetails(fValue.LoanMemberNo,fValue.LoanAccountTypeCode,this.shareGuranteeNo,this.shareGuaranteeMonth).pipe(takeUntil(this.destroy$)).subscribe(data => {
-      if(data.ShareGuarantorData!=null){
-        this.applicationService.changeLoanMemberNo(data.ShareGuarantorData);
-        this.applicationService.changeTotalShare(Number(data.ShareGuarantorData[0].ShareAmount));
-        this.shareDataList.push(data.ShareGuarantorData);
-        if(this.shareAmountNow!=0){
+      console.log(data);
+      if(!data.Success){
+        this.toaster.warning(data.Message);
+      }
+      else{
+        if(data.ShareGuarantorData!=null){
+          this.applicationService.changeLoanMemberNo(data.ShareGuarantorData);
+          this.applicationService.changeTotalShare(Number(data.ShareGuarantorData[0].ShareAmount));
+          this.shareDataList.push(data.ShareGuarantorData);
+          if(this.shareAmountNow!=0){
+            let sendData = {
+              singleValue:1,
+              Data:this.shareAmountNow * -1,
+            }
+            this.callParentFunction.emit(sendData);
+          }
+          this.shareAmountNow = Number(data.ShareGuarantorData[0].ShareAmount);
           let sendData = {
-            singleValue:1,
-            Data:this.shareAmountNow * -1,
+            singleValue:0,
+            Data:data.ShareGuarantorData,
           }
           this.callParentFunction.emit(sendData);
         }
-        this.shareAmountNow = Number(data.ShareGuarantorData[0].ShareAmount);
-        let sendData = {
-          singleValue:0,
-          Data:data.ShareGuarantorData,
+        else{
+          this.toaster.warning(data.ShareGuarantorData.Message);
         }
-        this.callParentFunction.emit(sendData);
-      }
-      else{
-        this.toaster.warning(data.ShareGuarantorData.Message);
-      }
-      this.loanAppEventService.setLoanMemberDetails(data);
-      this.memberDetails=data;
-      this.hideShowModel.ShowCorrAccNo=data.ShowCorrAccNo;
-      if(!data.Success){
-        this.toaster.warning(data.Message);
+        this.loanAppEventService.setLoanMemberDetails(data);
+        this.memberDetails=data;
+        this.hideShowModel.ShowCorrAccNo=data.ShowCorrAccNo;
       }
       this.spinner.hide();
     });
