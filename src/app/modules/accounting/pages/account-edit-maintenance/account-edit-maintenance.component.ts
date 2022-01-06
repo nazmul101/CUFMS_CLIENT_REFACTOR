@@ -118,6 +118,7 @@ export class AccountEditMaintenanceComponent implements OnInit {
       this.accountEditForm.controls['SpecialInstruction'].setValue(data.SpecialInstruction);
       this.accountEditForm.controls['InterestCalculationId'].setValue(data.InterestCalculation);
       this.accountEditForm.controls['WithdrawalAccountTypeId'].setValue(data.WithdrawalAccountTypeId);
+      this.accountEditForm.controls['ShareStatusId'].setValue(data.ShareStatusId);
       this.accountEditForm.controls['IsAutoTransCorrAccount'].setValue(data.IsAutoTransCorrAccount ? true : false);
       this.accountEditForm.controls['InterestRate'].setValue(data.InterestRate);
       this.accountEditForm.controls['MaturityDate'].setValue(data.MaturityDate);

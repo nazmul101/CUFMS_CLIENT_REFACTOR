@@ -95,3 +95,11 @@ export class AccTypeDataModel{
     WeeklyDay: number;
     WeeklyDayVisible: boolean = false;
 }
+
+export class EditLoanAccShareMemDetails{
+    AccAmount: number;
+    AccNo: number;
+    AccType: number;
+    Id: number;
+    MemNo: number;
+}

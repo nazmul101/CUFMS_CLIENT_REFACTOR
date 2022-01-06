@@ -93,6 +93,9 @@ import { MemberRelationInformationReportComponent } from './pages/reports/member
 import { LoanDisbursementReportComponent } from './pages/reports/loan-disbursement-report/loan-disbursement-report.component';
 import { IbwAccountDetailsLongTermComponent } from './pages/benefit-withdrawal/ibw-account-details-long-term/ibw-account-details-long-term.component';
 import { IbwAccountDetailsShortTermComponent } from './pages/benefit-withdrawal/ibw-account-details-short-term/ibw-account-details-short-term.component';
+import { EditLoanAccShareGuarantorComponent } from './pages/edit-loan-account/edit-loan-acc-share-guarantor/edit-loan-acc-share-guarantor.component';
+import { EditLoanAccDepositGuarantorComponent } from './pages/edit-loan-account/edit-loan-acc-deposit-guarantor/edit-loan-acc-deposit-guarantor.component';
+import { EditLoanAccPropertyGuarantorComponent } from './pages/edit-loan-account/edit-loan-acc-property-guarantor/edit-loan-acc-property-guarantor.component';
 import { LoanDisbursementComponent } from './pages/loan-disbursement/loan-disbursement.component';
 import { LoanDisbursementAccountDetailsComponent } from './pages/loan-disbursement/loan-disbursement-account-details/loan-disbursement-account-details.component';
 import { JournalReportComponent } from './pages/reports/journal-report/journal-report.component';
@@ -187,6 +190,9 @@ import { JournalReportComponent } from './pages/reports/journal-report/journal-r
     LoanDisbursementReportComponent,
     IbwAccountDetailsLongTermComponent,
     IbwAccountDetailsShortTermComponent,
+    EditLoanAccShareGuarantorComponent,
+    EditLoanAccDepositGuarantorComponent,
+    EditLoanAccPropertyGuarantorComponent,
     LoanDisbursementComponent,
     LoanDisbursementAccountDetailsComponent,
     JournalReportComponent,

@@ -7,11 +7,18 @@ import { createUrl } from '../utility/common';
   providedIn: 'root'
 })
 export class EditLoanAccountService {
-
+  public loanApplicationNo: number;
   constructor(
     private httpClient: HttpClient,
   ) { }
 
+  public setLoanApplicationNo(data:number){
+    this.loanApplicationNo = data;
+  }
+
+  public getLoanApplicationNo(){
+    return this.loanApplicationNo;
+  }
 
   public setMemberNoData(x:any){
     var data = new MemberNoDataModel();
@@ -121,4 +128,26 @@ export class EditLoanAccountService {
   public editLoanAccNoChangeData(data:any){
     return this.httpClient.post(createUrl(`Accounting/EditLoanAccountMaintenance/AccNoChange`),data);
   }
+  public editLoanAccShareMemberData(data:any){
+    return this.httpClient.get(createUrl(`Accounting/EditLoanAccountMaintenance/GetShareMemberData?MemberNo=`+data));
+  }
+  public editLoanAccAddAndGetShareDataToTemp(data:any){
+    return this.httpClient.post(createUrl(`Accounting/EditLoanAccountMaintenance/AddAndGetShareDataToTemp`),data);
+  }
+  public editLoanRemoveAndGetShareDataToTemp(data:any, data2:any){
+    return this.httpClient.get(createUrl(`Accounting/EditLoanAccountMaintenance/RemoveAndGetShareDataToTemp?ShareDataId=`+data+`&LoanApplicationNo=`+data2));
+  }
+  public editLoanAccAddAndGetDepositDataToTemp(data:any){
+    return this.httpClient.post(createUrl(`Accounting/EditLoanAccountMaintenance/AddAndGetDepositDataToTemp`),data);
+  }
+  public editLoanRemoveAndGetDepositDataToTemp(data:any){
+    return this.httpClient.post(createUrl(`Accounting/EditLoanAccountMaintenance/RemoveAndGetDepositDataToTemp`),data);
+  }
+  public AddAndGetPropertyDataToTemp(data:any){
+    return this.httpClient.post(createUrl(`Accounting/EditLoanAccountMaintenance/AddAndGetPropertyDataToTemp`),data);
+  }
+  public RemoveAndGetPropertyDataToTemp(data:any, data2:any){
+    return this.httpClient.get(createUrl(`Accounting/EditLoanAccountMaintenance/RemoveAndGetPropertyDataToTemp?propertyId=`+data+`&loanApplicationNo=`+data2));
+  }
+
 }

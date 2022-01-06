@@ -23,6 +23,8 @@ export interface CashDataModel{
     CtrlProcDate: string;
     CtrlPrmGLAutoVchCtrl: number;
     CtrlPrmAutoVchFlag: number;
+    VPrintFlag: number;
+    VPrintFOptFlag: number;
 }
 
 export class TransactionGridViewInfoModel{
