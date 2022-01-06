@@ -8,6 +8,22 @@ export class LoanDisbursementInputHelp{
     Transactions: IDisbursementTransactionModel[];
 }
 
+export interface ILoanDisbursementApplication{
+    Success?:false
+    Message?:string
+    MemberDetails?:LoanDisbursementDataModel
+    AccountInfo?:DisbursementAccountViewModel
+}
+
+export interface DisbursementAccountViewModel{
+    Success?:boolean
+    Message?:string
+    AccTypeCode?:number
+    AccProductGLCode?:number
+    AccTypeClass?:number
+    AccountDetails?:IDisbursementAccountDetails
+}
+
 
 export class LoanDisbursementDataModel{
     Success:false
@@ -72,14 +88,6 @@ export interface TransResponseModel{
     Success?:boolean
     Message?:string
     Transactions?:IDisbursementTransactionModel[]
-}
-export interface DisbursementAccountViewModel{
-    Success?:boolean
-    Message?:string
-    AccTypeCode?:number
-    AccProductGLCode?:number
-    AccTypeClass?:number
-    AccountDetails?:IDisbursementAccountDetails
 }
 
 export interface IDisbursementAccountDetails{

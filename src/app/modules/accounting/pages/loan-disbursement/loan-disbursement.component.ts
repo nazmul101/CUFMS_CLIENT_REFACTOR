@@ -77,6 +77,35 @@ private getInputHelp():void{
   });
 }
 
+onApplicationChange():void{
+  this.spinner.show();
+  var fValue=this.loanDisbursementForm.value as LoanDisbursementCreateModel;
+  this.pService.GetApplicationDetails(fValue.ApplicationNo).pipe(takeUntil(this.destroy$)).subscribe(data => {
+    this.spinner.hide();
+    if(!data.Success){
+      this.toaster.warning(data.Message);
+    }
+    else{
+      this.accountDetailsData=data.AccountInfo.AccountDetails;
+      this.accountViewModel=data.AccountInfo;
+      this.detailsData=data.MemberDetails;
+      this.setApplicationData();
+    }
+  });
+}
+
+setApplicationData():void{
+  this.loanDisbursementForm.controls['MemType'].setValue(this.detailsData.MemType);
+  this.loanDisbursementForm.controls['AccProductGLCode'].setValue(this.accountViewModel.AccProductGLCode);
+  this.loanDisbursementForm.controls['MemberNo'].setValue(this.detailsData.MemberNo);
+  this.loanDisbursementForm.controls['AccountTypeCode'].setValue(this.accountViewModel.AccTypeCode.toString());
+  this.loanDisbursementForm.controls['AccountTypeId'].setValue(this.accountViewModel.AccTypeCode.toString());
+  this.loanDisbursementForm.controls['AccTypeClass'].setValue(this.accountViewModel.AccTypeClass);
+  this.loanDisbursementForm.controls['AccountNo'].setValue(this.accountDetailsData.AccountNo);
+  this.loanDisbursementForm.controls['ApplicationDate'].setValue(this.accountDetailsData.AccLoanAppDate);
+
+}
+
 onMemberChange():void{
   this.spinner.show();
   var fValue=this.loanDisbursementForm.value;
