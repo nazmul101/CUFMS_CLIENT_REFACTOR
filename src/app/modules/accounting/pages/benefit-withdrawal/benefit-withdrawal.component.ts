@@ -151,6 +151,7 @@ import { IInterestAccountDetails, IInterestTransactionModel, InterestAccountView
 
   private getFormValue():InterestWithdrawCreateModel{
     var fValue=this.interestWithdrawalForm.value as InterestWithdrawCreateModel;
+    fValue.AccProvisionMode = this.accountViewModel.AccProvisionMode
     fValue.Transactions=this.detailsData.Transactions;
     fValue.AccountDetails=this.accountDetailsData;
     return fValue;

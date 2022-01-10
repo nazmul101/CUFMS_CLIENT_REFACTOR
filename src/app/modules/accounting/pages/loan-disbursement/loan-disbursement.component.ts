@@ -16,13 +16,15 @@ import { DisbursementAccountViewModel, IDisbursementAccountDetails, IDisbursemen
 
 export class LoanDisbursementComponent implements OnInit , OnDestroy  {
 
-  loanDisbursementForm:FormGroup;
+loanDisbursementForm:FormGroup;
 private destroy$: Subject<void> = new Subject<void>();
 public inputHelpData:LoanDisbursementInputHelp=new LoanDisbursementInputHelp();
 public detailsData:LoanDisbursementDataModel=new LoanDisbursementDataModel(); 
 public accountViewModel:DisbursementAccountViewModel; 
 public accountDetailsData: IDisbursementAccountDetails;
 public Transactions: FormArray;
+public transactionList: IDisbursementTransactionModel[];
+public isDisabled:boolean=false;
 
 constructor(private fb: FormBuilder,
   private toaster: ToastrService,
@@ -67,11 +69,41 @@ private getInputHelp():void{
   this.spinner.show();
   this.pService.GetInputHelp().pipe(takeUntil(this.destroy$)).subscribe(data => {
     this.inputHelpData = data;
+    this.transactionList=data.Transactions;
     data.Transactions.forEach((x) => {
       this.addItem(x);
     });
     this.spinner.hide();
   });
+}
+
+onApplicationChange():void{
+  this.spinner.show();
+  var fValue=this.loanDisbursementForm.value as LoanDisbursementCreateModel;
+  this.pService.GetApplicationDetails(fValue.ApplicationNo).pipe(takeUntil(this.destroy$)).subscribe(data => {
+    this.spinner.hide();
+    if(!data.Success){
+      this.toaster.warning(data.Message);
+    }
+    else{
+      this.accountDetailsData=data.AccountInfo.AccountDetails;
+      this.accountViewModel=data.AccountInfo;
+      this.detailsData=data.MemberDetails;
+      this.setApplicationData();
+    }
+  });
+}
+
+setApplicationData():void{
+  this.loanDisbursementForm.controls['MemType'].setValue(this.detailsData.MemType);
+  this.loanDisbursementForm.controls['AccProductGLCode'].setValue(this.accountViewModel.AccProductGLCode);
+  this.loanDisbursementForm.controls['MemberNo'].setValue(this.detailsData.MemberNo);
+  this.loanDisbursementForm.controls['AccountTypeCode'].setValue(this.accountViewModel.AccTypeCode.toString());
+  this.loanDisbursementForm.controls['AccountTypeId'].setValue(this.accountViewModel.AccTypeCode.toString());
+  this.loanDisbursementForm.controls['AccTypeClass'].setValue(this.accountViewModel.AccTypeClass);
+  this.loanDisbursementForm.controls['AccountNo'].setValue(this.accountDetailsData.AccountNo);
+  this.loanDisbursementForm.controls['ApplicationDate'].setValue(this.accountDetailsData.AccLoanAppDate);
+
 }
 
 onMemberChange():void{
@@ -133,20 +165,20 @@ onTransTypeChange(value:number):void{
   this.spinner.show();
   this.pService.OnTransTypeChange(fValue).pipe(takeUntil(this.destroy$)).subscribe(data => {
     this.spinner.hide();
-    this.detailsData.Transactions=data.Transactions;
+    this.transactionList=data.Transactions;
     if(!data.Success){
       this.toaster.warning(data.Message);
       return;
     }
     this.ReloadTransactions(data.Transactions);
-   
+    this.isDisabled=true;
     });
 }
 
 
 private getFormValue():LoanDisbursementCreateModel{
   var fValue=this.loanDisbursementForm.value as LoanDisbursementCreateModel;
-  //fValue.Transactions=this.detailsData.Transactions;
+  fValue.Transactions=this.transactionList;
   fValue.AccountDetails=this.accountDetailsData;
   return fValue;
 }
@@ -155,6 +187,18 @@ onBankChange(value:number):void{
   var item= new SelectListFilter().getItem(this.inputHelpData.BankList,value);
   this.loanDisbursementForm.controls['BankId'].setValue(item!=null?item.Id:0);
   this.loanDisbursementForm.controls['BankCode'].setValue(item!=null?item.Id.toString():'');
+  this.spinner.show();
+  var fValue=this.getFormValue();
+  this.pService.OnTransTypeChange(fValue).pipe(takeUntil(this.destroy$)).subscribe(data => {
+    this.spinner.hide();
+    this.transactionList=data.Transactions;
+    if(!data.Success){
+      this.toaster.warning(data.Message);
+      return;
+    }
+    this.ReloadTransactions(data.Transactions);
+    this.isDisabled=true;
+    });
 }
 
 public addItem(x:IDisbursementTransactionModel): void {
@@ -175,7 +219,7 @@ public ReloadTransactions(data:IDisbursementTransactionModel []):void{
 
 private CalculateAmount():void{
   let totalAmount=0;
-  this.detailsData.Transactions.forEach(x => {
+  this.transactionList.forEach(x => {
     totalAmount+=x.TrnAmount;
   });
   this.detailsData.TotalAmount=totalAmount;
@@ -193,21 +237,16 @@ private AddToTransactions(x:IDisbursementTransactionModel): FormGroup {
 
 onItemChange(i: number, x: FormGroup): void {
   var fValue=this.getFormValue() as LoanDisbursementCreateModel;
-  fValue.AccountDetails=this.accountDetailsData;
   var item = x.value as IDisbursementTransactionModel;
   fValue.Transactions[i].Selected = true;
   fValue.Transactions[i].PayTypeDes = item.PayTypeDes;
   fValue.Transactions[i].TrnAmount = item.TrnAmount;
-  this.pService
-    .onItemChange(fValue)
-    .pipe(takeUntil(this.destroy$))
-    .subscribe((r) => {
-      if (r.Success) {
-        this.detailsData.Transactions = r.Transactions;
-        this.ReloadTransactions(r.Transactions);
-      } else {
+  this.pService.onItemChange(fValue).pipe(takeUntil(this.destroy$)).subscribe((r) => {
+      if (!r.Success) {
         this.toaster.warning(r.Message);
-      }
+      } 
+      this.transactionList = r.Transactions;
+      this.ReloadTransactions(r.Transactions);
     });
 }
 
@@ -219,7 +258,6 @@ onCreate():void{
   }
   this.spinner.show();
   var fValue=this.getFormValue() as LoanDisbursementCreateModel;
-  fValue.AccountDetails=this.accountDetailsData;
    this.pService.Submit(fValue).pipe(takeUntil(this.destroy$)).subscribe(data => {
      this.spinner.hide();
      if(data.Success){
@@ -231,6 +269,10 @@ onCreate():void{
      }
      
    });
+}
+
+onCancel():void{
+  location.reload();
 }
 
 }

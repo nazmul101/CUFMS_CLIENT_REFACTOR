@@ -95,3 +95,61 @@ export class AccTypeDataModel{
     WeeklyDay: number;
     WeeklyDayVisible: boolean = false;
 }
+
+export class EditLoanAccShareMemDetails{
+    AccAmount: number;
+    AccNo: number;
+    AccType: number;
+    Id: number;
+    MemNo: number;
+}
+
+
+export class EditLoanAccFullUpdateModel{
+    MemberNo?: number;
+    AccountType?: number;
+    WeeklyDay?: number;
+    AccountNo?: number;
+    Status: string;
+    OpenDate: string;
+    LedgerBalance?: number;
+    SanctionDate: string;
+    LoanGraceMonth?: number;
+    DisbursementDate: string;
+    SanctionAmount?:number;
+    LoanExpiryDate:string;
+    DisburesementAmount?:number;
+    LastTransactionDate:string
+    NoOfInstallment?: number;
+    InterestRate?: number;
+    InstallmentAmount?: number;
+    LoanCalMethod?: number;
+    LastInstallmentAmount?: number;
+    FirstInstallmentDate: string;
+    SecondInstallmentDate: string;
+    CurrentEffectingDate: string;
+    NextEffectingDate: string;
+    ODIntPostDate: string;
+    DueODInterestAmt?: number;
+    ODPeriod?: number;
+    LoanSuretyMemberNo?: number;
+    LoanSuretyMemberType?: number;
+    CurrPrincipalDue?: number;
+    CurrInterestDue?: number;
+    CorrAccountNo?: number;
+    AutoTrfCorrAC?: number;
+    OldAccountNo?: number;
+    SMSService?: number;
+    RebatePaid?: number;
+    MemberType?: number;
+    LoanFirstInstlDt: string;
+    LoanSecondInstlDt: string;
+    AccCorrType?: number;
+    ProcDate: string;
+    EffectDate: string;
+    PaidPrincAmt?: number;
+    PaidIntAmt?: number;
+    ID?: number;
+    LoanAppNo?: number;
+    AtyClass?: number;
+}

@@ -22,6 +22,7 @@ export class FixedDepositDataModel{
     CorrAccountNo?:string
     DepositTransactions: IFixedDepositTransactionModel[]
     AccountDetails?:IFixedDepositAccountDetails
+    Transactions?: IFixedDepositTransactionModel[]
 }
 
 export interface FixedDepositCreateModel{
@@ -38,6 +39,7 @@ export interface FixedDepositCreateModel{
     BankChequeNo?:string
     BankCode?:number
     DepositedAccountList: IFixedDepositTransactionModel[],
+    DepositTransactions: IFixedDepositTransactionModel[],
     AccountDetails?:IFixedDepositAccountDetails
 }
 
@@ -71,6 +73,7 @@ export interface FixedDepositTransTypeResponseModel{
     Success?:boolean
     Message?:string
     DepositTransactions?:IFixedDepositTransactionModel[]
+    //Transactions?:IFixedDepositTransactionModel[]
 }
 export interface FixedDepositAccountViewModel{
     Success?:boolean

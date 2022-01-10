@@ -1,7 +1,7 @@
 <app-accounting-wrapper>
   <form
     [formGroup]="CollectorsCodeForm"
-    class="mx-auto mt-3 border col-md-12 main-container"
+    class="mx-auto mt-3 border col-md-10 main-container"
   >
     <p class="bg-dark title">Collector Code Maintenance</p>
     <div class="form-row mx-auto">
@@ -16,8 +16,12 @@
           (focusout)="changeSelectValue($event)"
         />
       </div>
-      <div class="form-group col-md-4">
-        <select formControlName="Collectordesc" class="form-control pt-1 ml-2"   (change)="selectChangeHandler($event)">
+      <div class="form-group col-md-2">
+        <select
+          formControlName="Collectordesc"
+          class="form-control pt-1 ml-2"
+          (change)="selectChangeHandler($event)"
+        >
           <option value="0">-Select-</option>
           <option *ngFor="let item of collectorList" [value]="item.CollectorNo">
             {{ item.CollectorName }}
@@ -82,10 +86,10 @@
     </div>
     <div class="form-row">
       <label for="inputDesc" class="mt-1 col-md-2">Division:</label>
-      <div class="pl-2 form-group col-md-2">
+      <div class="pl-2 form-group col-md-4">
         <select
           formControlName="Division"
-          class="form-control pt-1"
+          class="form-control pt-1 "
           (change)="sentDiviCode()"
         >
           <option *ngFor="let item of divisionList" [value]="item.DivisionCode">
@@ -94,8 +98,8 @@
         </select>
       </div>
 
-      <label for="inputDesc" class="ml-4 mt-1 col-md-2">District:</label>
-      <div class="pl-2 form-group col-md-2">
+      <label for="inputDesc" class="ml-3 mt-1 col-md-1">District:</label>
+      <div class="form-group col-md-3">
         <select
           formControlName="District"
           class="form-control pt-1"
@@ -107,7 +111,9 @@
           </option>
         </select>
       </div>
-      <label for="inputDesc" class="ml-3 mt-1">Upazila:</label>
+    </div>
+    <div class="form-row">
+      <label for="inputDesc" class="mt-1 col-md-2">Upazila:</label>
       <div class="pl-2 form-group col-md-2">
         <select
           formControlName="UpZila"
@@ -120,8 +126,8 @@
           </option>
         </select>
       </div>
-      <label for="inputDesc" class="ml-3 mt-1">Thana:</label>
-      <div class="pl-2 form-group col-md-2">
+      <label for="inputDesc" class="ml-3 mt-1 col-md-1">Thana:</label>
+      <div class="form-group col-md-2">
         <select formControlName="Thana" class="form-control pt-1">
           <option value="0">-Select-</option>
           <option *ngFor="let item of thanaList" [value]="item.ThanaCode">
@@ -130,6 +136,7 @@
         </select>
       </div>
     </div>
+
     <div class="form-row">
       <label for="inputDesc" class="col-md-2">Telephone No:</label>
       <div class="pl-2 form-group col-md-4">
@@ -177,7 +184,9 @@
     </div>
 
     <div class="col-md-8 mx-auto mt-2">
-      <button type="button" class="btn mt-3" (click)="saveOrUpdate()">{{ submitButtonText }}</button>
+      <button type="button" class="btn mt-3" (click)="saveOrUpdate()">
+        {{ submitButtonText }}
+      </button>
       <button
         type="button"
         class="btn mt-3 ml-5"
@@ -187,16 +196,19 @@
       </button>
     </div>
   </form>
-  <div *ngIf="collectorList.length != 0 && displayTabularData" class="mx-auto mt-1 mt-5 col-md-8 set-height">
+  <div
+    *ngIf="collectorList.length != 0 && displayTabularData"
+    class="mx-auto mt-1 mt-5 col-md-8 set-height"
+  >
     <table id="Data">
-        <tr>
-            <th>Code</th>
-            <th>Description</th>
-        </tr>
-        <tr *ngFor="let item of collectorList">
-            <td>{{item.CollectorNo}}</td>
-            <td>{{item.CollectorName}}</td>
-        </tr>
+      <tr>
+        <th>Code</th>
+        <th>Description</th>
+      </tr>
+      <tr *ngFor="let item of collectorList">
+        <td>{{ item.CollectorNo }}</td>
+        <td>{{ item.CollectorName }}</td>
+      </tr>
     </table>
-</div>
+  </div>
 </app-accounting-wrapper>

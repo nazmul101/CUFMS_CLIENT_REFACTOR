@@ -33,6 +33,7 @@ export class WithdrawalViewModel{
     MemType?: number;
     VoucherNo: string;
     Contracode: string;
+    AccProductGLCode?:number
     AccountDetails: IAccountDetails;
 }
 export class WithdrawalDataModel{
@@ -53,13 +54,15 @@ export class WithdrawalDataModel{
     AccTypeClass?:number
     AccountNo?:string
     CorrAccountNo?:string
-    DepositTransactions: IWithdrawTransactionModel[]
+    OldAccountNo?:string;
+    Transactions: IWithdrawTransactionModel[]
     AccountDetails?:IAccountDetails[]
 }
 export class WithdrawalInputHelpViewModel extends WithdrawalViewModel{
     AccountTypeList: IdDescription[]
     TransactionTypeList:IdDescription[]
     BankList:IdDescription[]
+    Transactions: IWithdrawTransactionModel[]
 }
 
 
@@ -76,6 +79,7 @@ export interface IAccountDetails{
     ShowDepositTransactionPanel?:boolean
     ShowGroupAccInfo?:boolean
     AccountNo?:string
+    HasMultipleAccount?:boolean
     GroupAccountList?:WithdrawGroupAccountModel []
 
     CtrlAccType?:number
@@ -128,6 +132,7 @@ export interface IWithdrawCreate{
     ManualAccountNo?:number
     AccountNo?:number
     MemberNo?:number
+    MemType?:number;
     TransactionTypeCode?:string
     TransactionType?:number
     VoucherOrChqNo?:string
@@ -137,7 +142,8 @@ export interface IWithdrawCreate{
     SpInstruction?:string
     TotalAmount?:number
     AccountDetails?:IAccountDetails
-    DepositedAccountList: IWithdrawTransactionModel[],
+    AccProductGLCode?:number
+    Transactions: IWithdrawTransactionModel[],
 }
 
 export interface IWithdrawTransactionModel{
@@ -181,4 +187,13 @@ export class DepositTransformationModel{
     PayTypeCode:number;
     ReadOnlyFlag:number;
     StepsFlag:number;
+}
+
+export interface WithdrawAccountViewModel{
+    Success?:boolean
+    Message?:string
+    AccTypeCode?:number
+    AccProductGLCode?:number
+    AccTypeClass?:number
+
 }

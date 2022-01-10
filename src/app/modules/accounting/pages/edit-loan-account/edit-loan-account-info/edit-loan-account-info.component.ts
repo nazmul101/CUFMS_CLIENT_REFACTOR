@@ -6,11 +6,12 @@ import { Subject } from 'rxjs';
 import { first, takeUntil } from 'rxjs/operators';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { LoanApplicationService } from 'src/app/services/loan-application.service';
-import { LoanAccountTypeViewModel, LoanApplicationInputHelp, LoanMemberViewModel, ShareGuarantorDetailsModel } from '../../../models/loan-application.model';
+import { DepositGuarantorDetailsModel, LoanAccountTypeViewModel, LoanApplicationInputHelp, LoanMemberViewModel, PropertyGuarantorDetailsModel, ShareGuarantorDetailsModel } from '../../../models/loan-application.model';
 import { LoanApplicationEventService } from '../../../services/loan-application-event-service';
 import { EditLoanAccountService } from 'src/app/services/edit-loan-account.service';
 import { IdDescription } from 'src/app/interfaces/id-description';
 import { AccNoDataModel, AccTypeDataDropDown, AccTypeDataModel, EditLoanAccLoadModel, MemberNoDataModel } from '../../../models/edit-loan-account.model';
+import { DatePipe } from '@angular/common';
 
 
 @Component({
@@ -30,6 +31,8 @@ export class EditLoanAccountInfoComponent implements OnInit {
   public accountTypeDetails:LoanAccountTypeViewModel=new LoanAccountTypeViewModel();
   public memberDetails: LoanMemberViewModel=new LoanMemberViewModel();
   public shareDataList:ShareGuarantorDetailsModel[] = [];
+  public depositDataList:DepositGuarantorDetailsModel[] = [];
+  public propertyDataList:PropertyGuarantorDetailsModel[] = [];
   public shareGuaranteeMonth: number;
   public shareGuranteeNo:number;
   public shareAmountNow:number = 0;
@@ -49,18 +52,13 @@ export class EditLoanAccountInfoComponent implements OnInit {
     private editAccountService: EditLoanAccountService,
     private spinner: NgxSpinnerService,
     private modalService: NgbModal,
-    private toaster: ToastrService
+    private toaster: ToastrService,
+    public datepipe: DatePipe,
   ) { }
 
   ngOnInit(): void {
     this.editLoanAccountForm = this.rootFormGroup.control.get(this.formGroupName) as FormGroup;
     this.pageLoadData();
-    //this.setDefaultOptions();
-  }
-
-  ngOnDestroy(): void {
-    this.destroy$.next();
-    this.destroy$.complete();
   }
 
   pageLoadData(){
@@ -81,27 +79,26 @@ export class EditLoanAccountInfoComponent implements OnInit {
     this.editAccountService.editLoanAccMemNoChangeData(this.editLoanAccountForm.value.MemberNo).pipe(first()).subscribe((x:any)=>{
       this.spinner.hide();
       console.log(x);
-      this.AccTypeDataDropDown = x.AccTypeData;
-      this.MemberNoData = this.editAccountService.setMemberNoData(x);
-    })
-  }
-
-  private setDefaultOptions():void{
-    this.spinner.show();
-    this.applicationService.GetInputHelp().pipe(takeUntil(this.destroy$)).subscribe(data => {
-      this.inputHelpData = data;
-      console.log("input help", data);
-      this.editLoanAccountForm.controls['ApplicationDate'].setValue(data.ApplicationDate);
-      this.loanAppEventService=new LoanApplicationEventService(this.editLoanAccountForm,this.inputHelpData);
-      this.spinner.hide();
+      if(x.Success){
+        this.AccTypeDataDropDown = x.AccTypeData;
+        this.MemberNoData = this.editAccountService.setMemberNoData(x);
+        if(this.AccTypeDataDropDown.length==1){
+          this.editLoanAccountForm.controls['AccountType'].setValue(this.AccTypeDataDropDown[0].AccType);
+          this.onAccountTypeChange();
+        }
+      }else{
+        this.toaster.error(x.Message,"Error");
+        this.editLoanAccountForm.controls['MemberNo'].setValue('');
+      }
     });
   }
-
-  onAccountTypeChange(event:any){
-    console.log(event.target.value);
-    let selectedCode = this.AccTypeDataDropDown.find(x=>x.AccType==event.target.value);
+  
+  onAccountTypeChange(){
+    //console.log(event.target.value);
+    var val = this.editLoanAccountForm.value.AccountType;
+    let selectedCode = this.AccTypeDataDropDown.find(x=>x.AccType==val);
     if(selectedCode){
-      this.editLoanAccountForm.controls['AccountType'].setValue(event.target.value);
+      this.editLoanAccountForm.controls['AccountType'].setValue(val);
       let data = {
         MemType:this.MemberNoData.MemType,
         MemNo:this.editLoanAccountForm.value.MemberNo,
@@ -113,24 +110,78 @@ export class EditLoanAccountInfoComponent implements OnInit {
         console.log(x);
         this.AccNoDropdown = x.AccountNo;
         this.AccNoData = this.editAccountService.setLoanAccTypeChangeData(x);
+        if(this.AccNoDropdown.length==1){
+          this.editLoanAccountForm.controls['AccountNo'].setValue(this.AccNoDropdown[0]);
+          this.onAccountNoChange();
+        }
       });
     }
     else{
       this.toaster.error("Not Allowed Open an Account","Error");
+      this.editLoanAccountForm.controls['AccountType'].setValue('0');
     }
   }
 
-  onAccountNoChange(event:any){
-    console.log(event.target.value);
+  onAccountNoChange(){
+    var val = this.editLoanAccountForm.value.AccountNo;
     let data = {
-      AccountNo: event.target.value,
+      AccountNo: val,
       AccType: this.editLoanAccountForm.value.AccountType,
       MemberNo: this.editLoanAccountForm.value.MemberNo,
     }
+    this.spinner.show();
     this.editAccountService.editLoanAccNoChangeData(data).pipe(first()).subscribe((x:any)=>{
       console.log(x);
       this.AccTypeData = this.editAccountService.setAccTypeData(x);
+      this.editAccountService.setLoanApplicationNo(this.AccTypeData.LoanAppNo);
       this.setFormData();
+      this.spinner.hide();
+      if(x.ShareGuarantorList!=null){
+        this.applicationService.changeLoanMemberNo(x.ShareGuarantorList);
+        var tot = 0;
+        for(var i=0;i<x.ShareGuarantorList.length;i++)
+        {
+          tot+=Number(x.ShareGuarantorList[i].AccAmount);
+        }
+        this.applicationService.changeTotalShare(tot);
+        this.shareDataList.push(x.ShareGuarantorList);
+        if(this.shareAmountNow!=0){
+          let sendData = {
+            singleValue:1,
+            Data:this.shareAmountNow * -1,
+          }
+          this.callParentFunction.emit(sendData);
+        }
+        this.shareAmountNow = Number(tot);
+        let sendData = {
+          singleValue:0,
+          Data:x.ShareGuarantorList,
+        }
+        this.callParentFunction.emit(sendData);
+      }
+
+      if(x.DepositGuarantorList!=null){
+        this.applicationService.changeDepositData(x.DepositGuarantorList);
+        var tot = 0;
+        for(var i=0;i<x.DepositGuarantorList.length;i++)
+        {
+          tot+=Number(x.DepositGuarantorList[i].AccAmount);
+        }
+        this.applicationService.changeTotalDeposit(tot);
+        this.depositDataList.push(x.DepositGuarantorList);
+      }
+
+      if(x.PropertyGuarantorList!=null){
+        this.applicationService.changePropertyData(x.PropertyGuarantorList);
+        var tot = 0;
+        for(var i=0;i<x.PropertyGuarantorList.length;i++)
+        {
+          tot+=Number(x.PropertyGuarantorList[i].AccAmount);
+        }
+        this.applicationService.changeTotalProperty(tot);
+        this.propertyDataList.push(x.PropertyGuarantorList);
+      }
+
     });
   }
   setFormData(){
@@ -162,124 +213,81 @@ export class EditLoanAccountInfoComponent implements OnInit {
     this.editLoanAccountForm.controls['AutoTrfCorrAC'].setValue(this.AccTypeData.AutoTrf);
     this.editLoanAccountForm.controls['OldAccountNo'].setValue(this.AccTypeData.OldAccNo);
     this.editLoanAccountForm.controls['SMSService'].setValue(this.AccTypeData.SMSService);
-    this.editLoanAccountForm.controls['RepatePaid'].setValue(this.AccTypeData.RebatePaid);
+    this.editLoanAccountForm.controls['RebatePaid'].setValue(this.AccTypeData.RebatePaid);
+    this.editLoanAccountForm.controls['MemberType'].setValue(this.AccTypeData.MemType);
+    this.editLoanAccountForm.controls['LoanFirstInstlDt'].setValue(this.AccTypeData.LoanFirstInstlDt);
+    this.editLoanAccountForm.controls['LoanSecondInstlDt'].setValue(this.AccTypeData.LoanSecondInstlDt);
+    this.editLoanAccountForm.controls['AccCorrType'].setValue(this.AccTypeData.AccCorrType);
+    this.editLoanAccountForm.controls['ProcDate'].setValue(this.EditLoanAccLoadData.ProcDate);
+    this.editLoanAccountForm.controls['EffectDate'].setValue(this.AccTypeData.EffectDate);
+    this.editLoanAccountForm.controls['PaidPrincAmt'].setValue(this.AccTypeData.PaidPrincAmt);
+    this.editLoanAccountForm.controls['PaidIntAmt'].setValue(this.AccTypeData.PaidIntAmt);
+    this.editLoanAccountForm.controls['ID'].setValue(this.AccTypeData.ID);
+    this.editLoanAccountForm.controls['LoanAppNo'].setValue(this.AccTypeData.LoanAppNo);
+    this.editLoanAccountForm.controls['AtyClass'].setValue(this.AccNoData.AtyClass);
+    this.editLoanAccountForm.controls['LoanSuretyMemberType'].setValue(this.AccTypeData.SuretyMemType);
     this.AccNoData.FirstInstlDtVisible = this.AccTypeData.FirstInstlDtVisible;
     this.AccNoData.SecondInstlDtVisible = this.AccTypeData.SecondInstlDtVisible;
   }
-  // public onAccountTypeChange(value:number):void{
-  //   this.spinner.show();
-  //   this.loanAppEventService.setAccountType(value);
-  //   this.applicationService.GetLoanAccountTypeDetails(value).pipe(takeUntil(this.destroy$)).subscribe(data => {
-  //     this.spinner.hide();
-  //     this.accountTypeDetails=data;
-  //     console.log("loan acc type details", data);
-  //     var accountTypeTitle = this.inputHelpData.AccountTypeList.filter(item=> item.Id==value);
-  //     localStorage.setItem('accountTypeTitle',JSON.stringify(accountTypeTitle[0].Description));
-  //     this.applicationService.setShareData(data);
-  //     if(!data.Success){
-  //       this.toaster.warning(data.Message);
-  //       return;
-  //     }
-  //     this.hideShowModel.ShowCorrAccNo=data.ShowCorrAccNo;
-  //     this.hideShowModel.ShowInstallment=data.ShowInstallment;
-  //     this.hideShowModel.ShowLoanGraceMonth=data.ShowLoanGraceMonth;
-  //     this.hideShowModel.ShowPeriod=data.ShowPeriod;
-  //     this.shareGuaranteeMonth = data.ShareGuaranteeMonth;
-  //     this.shareGuranteeNo = data.ShareGuaranteeNo;
-  //     this.loanAppEventService.setAccountTypeDetails(data);
-  //     this.memberDetails=new LoanMemberViewModel();
-  //   });
-  // }
-
-  public onLoanPurposeChange(value:number):void{
-    this.loanAppEventService.setLoanPurpose(value);
+  
+  openDateChange(){
+    console.log(this.editLoanAccountForm.value.OpenDate)
+    var fv = this.editLoanAccountForm.value;
+    var value = this.datepipe.transform(fv.OpenDate, 'dd-MM-yyyy');
+    fv.OpenDate = this.editAccountService.convertDateToString(value);
   }
 
-  public onLoanCalMethodChange(value:number):void{
-    this.loanAppEventService.setLoanCalMethod(value);
+  sanctionDateChange(){
+    var fv = this.editLoanAccountForm.value;
+    var value = this.datepipe.transform(fv.SanctionDate, 'dd-MM-yyyy');
+    fv.SanctionDate = this.editAccountService.convertDateToString(value);
   }
 
-  // public onMemberNoChange():void{
-  //   var fValue=this.loanInfoForm.value;
-  //   if(fValue.LoanAccountTypeCode.length<=0){
-  //     this.toaster.warning('Please Select Loan A/C Type!');
-  //     this.loanInfoForm.controls['LoanMemberNo'].setValue('');
-  //     return;
-  //   }
-
-  //   this.spinner.show();
-  //   this.applicationService.GetLoanMemberDetails(fValue.LoanMemberNo,fValue.LoanAccountTypeCode,this.shareGuranteeNo,this.shareGuaranteeMonth).pipe(takeUntil(this.destroy$)).subscribe(data => {
-  //     if(data.ShareGuarantorData!=null){
-  //       this.applicationService.changeLoanMemberNo(data.ShareGuarantorData);
-  //       this.applicationService.changeTotalShare(Number(data.ShareGuarantorData[0].ShareAmount));
-  //       this.shareDataList.push(data.ShareGuarantorData);
-  //       if(this.shareAmountNow!=0){
-  //         let sendData = {
-  //           singleValue:1,
-  //           Data:this.shareAmountNow * -1,
-  //         }
-  //         this.callParentFunction.emit(sendData);
-  //       }
-  //       this.shareAmountNow = Number(data.ShareGuarantorData[0].ShareAmount);
-  //       let sendData = {
-  //         singleValue:0,
-  //         Data:data.ShareGuarantorData,
-  //       }
-  //       this.callParentFunction.emit(sendData);
-  //     }
-  //     else{
-  //       this.toaster.warning(data.ShareGuarantorData.Message);
-  //     }
-  //     this.loanAppEventService.setLoanMemberDetails(data);
-  //     this.memberDetails=data;
-  //     this.hideShowModel.ShowCorrAccNo=data.ShowCorrAccNo;
-  //     if(!data.Success){
-  //       this.toaster.warning(data.Message);
-  //     }
-  //     this.spinner.hide();
-  //   });
-
-  // }
-
-private getCreateModel():any{
-  var fValue=this.editLoanAccountForm.value;
-  fValue.AccountClassId=this.accountTypeDetails.AccTypeClass;
-  fValue.MemType=this.memberDetails.MemType;
-  fValue.DepositMode=this.accountTypeDetails.AccDepositMode;
-  fValue.GraceFlag=this.accountTypeDetails.GraceFlag;
-  return fValue;
-}
-
-  public onLoanAmountEvent():void{
-    this.spinner.show();
-    this.applicationService.CalculateInstallmentDetails(this.getCreateModel()).pipe(takeUntil(this.destroy$)).subscribe(data => {
-      this.loanAppEventService.setLoanDetails(data);
-      console.log("calculate installment details", data);
-      if(!data.Success){
-        this.toaster.warning(data.Message);
-      }
-      this.spinner.hide();
-    });
+  disbursementDateChange(){
+    var fv = this.editLoanAccountForm.value;
+    var value = this.datepipe.transform(fv.DisbursementDate, 'dd-MM-yyyy');
+    fv.DisbursementDate = this.editAccountService.convertDateToString(value);
   }
 
-  public onLoanNoEvent():void{
-    this.spinner.show();
-    this.applicationService.CalculateByNoOfLoan(this.getCreateModel()).pipe(takeUntil(this.destroy$)).subscribe(data => {
-      this.loanAppEventService.setDetailsByInstallmentNo(data);
-      console.log("calculate by no of loan", data);
-      if(!data.Success){
-        this.toaster.warning(data.Message);
-      }
-      this.spinner.hide();
-    });
+  loanExpiryDateChange(){
+    var fv = this.editLoanAccountForm.value;
+    var value = this.datepipe.transform(fv.LoanExpiryDate, 'dd-MM-yyyy');
+    fv.LoanExpiryDate = this.editAccountService.convertDateToString(value);
   }
 
-  public onSuretyMemberNo():void{
-    this.applicationService.GetMemberByMemNo(this.editLoanAccountForm.value.LoanSuretyMemNo).pipe(takeUntil(this.destroy$)).subscribe(data => {
-      this.loanAppEventService.setSuretyMemberName(data);
-      console.log("get member by mem no", data);
-    });
+  lastTransactionDateChange(){
+    var fv = this.editLoanAccountForm.value;
+    var value = this.datepipe.transform(fv.LastTransactionDate, 'dd-MM-yyyy');
+    fv.LastTransactionDate = this.editAccountService.convertDateToString(value);
   }
 
+  currentEffectingDateChange(){
+    var fv = this.editLoanAccountForm.value;
+    var value = this.datepipe.transform(fv.CurrentEffectingDate, 'dd-MM-yyyy');
+    fv.CurrentEffectingDate = this.editAccountService.convertDateToString(value);
+  }
 
+  nextEffectingDateChange(){
+    var fv = this.editLoanAccountForm.value;
+    var value = this.datepipe.transform(fv.NextEffectingDate, 'dd-MM-yyyy');
+    fv.NextEffectingDate = this.editAccountService.convertDateToString(value);
+  }
+
+  firstInstallmentDateChange(){
+    var fv = this.editLoanAccountForm.value;
+    var value = this.datepipe.transform(fv.FirstInstallmentDate, 'dd-MM-yyyy');
+    fv.FirstInstallmentDate = this.editAccountService.convertDateToString(value);
+  }
+
+  secondInstallmentDateChange(){
+    var fv = this.editLoanAccountForm.value;
+    var value = this.datepipe.transform(fv.SecondInstallmentDate, 'dd-MM-yyyy');
+    fv.SecondInstallmentDate = this.editAccountService.convertDateToString(value);
+  }
+
+  oDIntPostDateChange(){
+    var fv = this.editLoanAccountForm.value;
+    var value = this.datepipe.transform(fv.ODIntPostDate, 'dd-MM-yyyy');
+    fv.ODIntPostDate = this.editAccountService.convertDateToString(value);
+  }
 }

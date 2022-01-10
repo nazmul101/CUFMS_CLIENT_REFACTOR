@@ -9,25 +9,25 @@
             <div class="col-md-12 col-xl-12">
     
               <ul class="nav nav-pills navtab-bg nav-justified col-md-8">
-                <li class="nav-item">
+                <li class="nav-item col-md-3">
                     <a href="#loan-application-b1" data-toggle="tab" aria-expanded="false" class="nav-link active">
                         <span class="d-block d-sm-none"><i class="mdi mdi-home-variant-outline font-18"></i></span>
                         <span class="d-none d-sm-block">Edit Loan Account</span>
                     </a>
                 </li>
-                <li class="nav-item">
+                <li class="nav-item" *ngIf="showOtherComponent">
                     <a href="#share-guarantor-b1" data-toggle="tab" aria-expanded="true" class="nav-link">
                         <span class="d-block d-sm-none"><i class="mdi mdi-account-outline font-18"></i></span>
                         <span class="d-none d-sm-block">Share Guarantor</span>
                     </a>
                 </li>
-                <li class="nav-item">
+                <li class="nav-item" *ngIf="showOtherComponent">
                     <a href="#deposit-guarantor-b1" data-toggle="tab" aria-expanded="false" class="nav-link">
                         <span class="d-block d-sm-none"><i class="mdi mdi-email-outline font-18"></i></span>
                         <span class="d-none d-sm-block">Deposit Guarantor</span>
                     </a>
                 </li>
-                <li class="nav-item">
+                <li class="nav-item" *ngIf="showOtherComponent">
                   <a href="#property-guarantor-b1" data-toggle="tab" aria-expanded="false" class="nav-link">
                       <span class="d-block d-sm-none"><i class="mdi mdi-email-outline font-18"></i></span>
                       <span class="d-none d-sm-block">Property Guarantor</span>
@@ -39,21 +39,21 @@
               <div class="tab-pane active col-md-8" id="loan-application-b1">
                 <app-edit-loan-account-info formGroupName="editLoanAccountForm" (callParentFunction)="parentFunction($event)"></app-edit-loan-account-info>
               </div>
-              <div class="tab-pane" id="share-guarantor-b1">
-                <app-loan-share-guarantor formGroupName="shareGuarantorInfo" (callParentFunction)="parentFunction($event)"></app-loan-share-guarantor>
+              <div *ngIf="showOtherComponent" class="tab-pane" id="share-guarantor-b1">
+                <app-edit-loan-acc-share-guarantor formGroupName="shareGuarantorInfo" (callParentFunction)="parentFunction($event)"></app-edit-loan-acc-share-guarantor>
               </div>
-              <div class="tab-pane" id="deposit-guarantor-b1">
-                <app-loan-deposit-guarantor formGroupName = "depositGuarantorInfo" (callParentFunction)="parentFunction($event)"></app-loan-deposit-guarantor>
+              <div *ngIf="showOtherComponent" class="tab-pane" id="deposit-guarantor-b1">
+                <app-edit-loan-acc-deposit-guarantor formGroupName = "depositGuarantorInfo" (callParentFunction)="parentFunction($event)"></app-edit-loan-acc-deposit-guarantor>
               </div>
-              <div class="tab-pane" id="property-guarantor-b1">
-                <app-loan-property-guarantor formGroupName = "propertyGuarantorInfo"  (callParentFunction)="parentFunction($event)"></app-loan-property-guarantor>
+              <div *ngIf="showOtherComponent" class="tab-pane" id="property-guarantor-b1">
+                <app-edit-loan-acc-property-guarantor formGroupName = "propertyGuarantorInfo"  (callParentFunction)="parentFunction($event)"></app-edit-loan-acc-property-guarantor>
               </div>
             </div>
             <div class="row">
             <div class="col-md-3">&nbsp;</div>
             <div class="col-md-3 pt-4">
               <button type="button" class="btn btn-success mr-4 pr-2" (click)="onCreate()">Update</button>
-              <button type="button" class="btn btn-success mr-4 pr-2">Exit</button>
+              <button type="button" class="btn btn-success mr-4 pr-2" (click)="exitPage()">Exit</button>
             </div>
             </div>
           </div>

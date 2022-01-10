@@ -15,12 +15,26 @@ import { FormGroupDirective } from '@angular/forms';
 
      
     public dataList = new BehaviorSubject<[]>([]);
-    currentLoanMemberNo = this.dataList.asObservable(); 
+    currentLoanMemberNo = this.dataList.asObservable();
+    
+    public dataListDeposit = new BehaviorSubject<[]>([]);
+    currentDeposit = this.dataListDeposit.asObservable();
+
+    public dataListProperty = new BehaviorSubject<[]>([]);
+    currentProperty = this.dataListProperty.asObservable();
 
     public totalShare = new BehaviorSubject<number>(0);
     currentTotalShare = this.totalShare.asObservable();
 
+    public totalDeposit = new BehaviorSubject<number>(0);
+    currentTotalDeposit = this.totalDeposit.asObservable();
+
+    public totalProperty = new BehaviorSubject<number>(0);
+    currentTotalProperty = this.totalProperty.asObservable();
+
     shareData:any;
+    depositData:any;
+    propertyData:any;
 
     readonly apiAction=environment.baseUrl+"Accounting/LoanApplication/";
     
@@ -33,6 +47,16 @@ import { FormGroupDirective } from '@angular/forms';
       this.dataList.next(member);
     }
 
+    changeDepositData(member:any){
+      console.log(member);
+      this.dataListDeposit.next(member);
+    }
+
+    changePropertyData(member:any){
+      console.log(member);
+      this.dataListProperty.next(member);
+    }
+
     changeTotalShare(data:number){
       this.totalShare.next(data);
     }
@@ -43,7 +67,29 @@ import { FormGroupDirective } from '@angular/forms';
     public getShareData(){
       return this.shareData;
     }
-  
+
+    changeTotalDeposit(data:number){
+      this.totalDeposit.next(data);
+    }
+
+    public setDepositData(data){
+      this.depositData = data;
+    }
+    public getDepositData(){
+      return this.depositData;
+    }
+    
+    changeTotalProperty(data:number){
+      this.totalProperty.next(data);
+    }
+
+    public setPropertyData(data){
+      this.propertyData = data;
+    }
+    public getPropertyData(){
+      return this.propertyData;
+    }
+
     public GetInputHelp() {
       return this.httpClient.get<LoanApplicationInputHelp>(this.apiAction+"GetInputHelpData");
     }
@@ -82,6 +128,7 @@ import { FormGroupDirective } from '@angular/forms';
     }
     
     public GetShareGuarantorDetails(data:LoanAccountTypeViewModel, memNo:number): Observable<ShareGuarantorDetailsModel>{
+      console.log(data, " hudai " ,memNo);
       return this.httpClient.post<ShareGuarantorDetailsModel>(this.apiAction+"GetShareGuarantorDetails?memNo="+memNo,data)
     }
 

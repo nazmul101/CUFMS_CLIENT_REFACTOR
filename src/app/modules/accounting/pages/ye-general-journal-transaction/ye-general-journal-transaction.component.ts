@@ -84,7 +84,7 @@ export class YeGeneralJournalTransactionComponent implements OnInit {
       this.GLCatagory = x.GLCatagory;
       this.CashDataAll = x.CashDataAll;
       this.SavedTransactions = x.SavedTransactions;
-      console.log(this.SavedTransactions);
+      console.log(this.CashDataAll);
       this.spinner.hide();
     })
   }
