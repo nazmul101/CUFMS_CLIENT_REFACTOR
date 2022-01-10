@@ -99,6 +99,8 @@ import { EditLoanAccPropertyGuarantorComponent } from './pages/edit-loan-account
 import { LoanDisbursementComponent } from './pages/loan-disbursement/loan-disbursement.component';
 import { LoanDisbursementAccountDetailsComponent } from './pages/loan-disbursement/loan-disbursement-account-details/loan-disbursement-account-details.component';
 import { JournalReportComponent } from './pages/reports/journal-report/journal-report.component';
+import { AdjustmentTransactionsComponent } from './pages/adjustment-transactions/adjustment-transactions.component';
+import { AdjustmentAccountDetailsComponent } from './pages/adjustment-transactions/adjustment-account-details/adjustment-account-details.component';
 
 @NgModule({
   declarations: [
@@ -196,6 +198,8 @@ import { JournalReportComponent } from './pages/reports/journal-report/journal-r
     LoanDisbursementComponent,
     LoanDisbursementAccountDetailsComponent,
     JournalReportComponent,
+    AdjustmentTransactionsComponent,
+    AdjustmentAccountDetailsComponent,
   ],
   imports: [
     CommonModule,
