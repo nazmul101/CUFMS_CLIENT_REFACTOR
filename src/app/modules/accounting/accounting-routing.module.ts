@@ -79,6 +79,7 @@ import { MemberRelationInformationReportComponent } from './pages/reports/member
 import { LoanDisbursementComponent } from './pages/loan-disbursement/loan-disbursement.component';
 import { LoanDisbursementReportComponent } from './pages/reports/loan-disbursement-report/loan-disbursement-report.component';
 import { JournalReportComponent } from './pages/reports/journal-report/journal-report.component';
+import { ProfitAndLossAppropriationComponent } from './pages/profit-and-loss-appropriation/profit-and-loss-appropriation.component';
 
 const routes: Routes = [
   { path: '', component: AccountingComponent },
@@ -339,6 +340,10 @@ const routes: Routes = [
   {
     path: 'journal-reports',
     component: JournalReportComponent,
+  },
+  {
+    path: 'profit-&-loss-appropriation-maint.',
+    component: ProfitAndLossAppropriationComponent,
   },
 ];
 

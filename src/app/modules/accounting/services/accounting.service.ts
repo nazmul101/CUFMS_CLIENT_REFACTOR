@@ -386,4 +386,27 @@ export class AccountingService {
     return this.httpClient.post(createUrl(`Accounting/SearchChequeNumber/ChequeInfo`), body);
   }
 
+  // Profit Loos Maintenance
+
+  // GLProvCode
+  public GetGlProvCode() {
+    return this.httpClient.get(
+      createUrl(`Accounting/ProvLoss/GetGlProvCode`)
+    );
+  }
+  
+  // GLProvCode
+  public GetGlExpCode() {
+    return this.httpClient.get(
+      createUrl(`Accounting/ProvLoss/GetGlExpCode`)
+    );
+  }
+
+  // Insert Profit loss info
+  public SaveInfo(body) {
+    return this.httpClient.post(createUrl(`Accounting/ProvLoss/InsertInfo`), body);
+  }
+
+
+
 }
