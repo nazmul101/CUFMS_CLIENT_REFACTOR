@@ -1,13 +1,16 @@
-import { Component, OnInit,AfterViewChecked, ChangeDetectorRef, Directive } from '@angular/core';
-import { FormBuilder, FormControl, FormGroup, Validators } from '@angular/forms';
+import { Component, OnInit, ChangeDetectorRef } from '@angular/core';
+import { FormBuilder, FormControl, FormGroup } from '@angular/forms';
 import { ToastrService } from 'ngx-toastr';
 import { NgxSpinnerService } from 'ngx-spinner';
 import { LoanApplicationService } from 'src/app/services/loan-application.service';
-import { LoanApplicationCreateModel, ShareGuarantorDetailsModel } from '../../models/loan-application.model';
-import { NewLoanApplicationService } from '../../services/loan-application.service';
+import { LoanApplicationCreateModel } from '../../models/loan-application.model';
 import { takeUntil } from 'rxjs/operators';
 import { Subject } from 'rxjs';
 import { Router } from '@angular/router';
+import { EditLoanAccountService } from 'src/app/services/edit-loan-account.service';
+import { EditLoanAccFullUpdateModel } from '../../models/edit-loan-account.model';
+import { DatePipe } from '@angular/common';
+
 
 @Component({
   selector: 'app-edit-loan-account',
@@ -26,8 +29,9 @@ export class EditLoanAccountComponent implements OnInit {
     private spinner: NgxSpinnerService,
     private readonly changeDetectorRef: ChangeDetectorRef,
     private applicationService: LoanApplicationService,
-    private newLoanApplicationService: NewLoanApplicationService,
-    private router: Router
+    private editAccountService: EditLoanAccountService,
+    private router: Router,
+    public datepipe: DatePipe,
   ) { }
 
 
@@ -72,10 +76,22 @@ export class EditLoanAccountComponent implements OnInit {
           CurrPrincipalDue: new FormControl(''),
           CurrInterestDue: new FormControl(''),
           CorrAccountNo: new FormControl(''),
-          AutoTrfCorrAC: new FormControl('0'),
+          AutoTrfCorrAC: new FormControl(false),
           OldAccountNo: new FormControl(''),
           SMSService: new FormControl('0'),
-          RepatePaid:new FormControl('1'),
+          RebatePaid:new FormControl('1'),
+          MemberType: new FormControl(''),
+          LoanFirstInstlDt: new FormControl(''),
+          LoanSecondInstlDt: new FormControl(''),
+          AccCorrType: new FormControl(''),
+          ProcDate: new FormControl(''),
+          EffectDate: new FormControl(''),
+          PaidPrincAmt: new FormControl(''),
+          PaidIntAmt: new FormControl(''),
+          ID: new FormControl(''),
+          LoanAppNo: new FormControl(''),
+          AtyClass: new FormControl(''),
+          LoanSuretyMemberType: new FormControl(''),
         }),
       shareGuarantorInfo: this.fb.group({
         DataShareList: [],
@@ -94,12 +110,30 @@ export class EditLoanAccountComponent implements OnInit {
 
 
   public onCreate():void{
-    if (this.loanApplicationForm.invalid){
-      this.toaster.warning('Please fill all the required field!');
-      return;
-    }
-    var fv=this.loanApplicationForm.value;
+
+    var fv=this.loanApplicationForm.value.editLoanAccountForm;
     console.log('this is fv value',fv);
+    if(fv.MemberNo==""||fv.AccountType==0||fv.AccountNo==0){
+      this.toaster.error("Please fillup all the required filed.", "Error");
+    }
+    else{
+      this.spinner.show();
+      var data = new EditLoanAccFullUpdateModel();
+      data = this.editAccountService.UpdateDataSet(fv);
+      console.log(data);
+      this.editAccountService.UpdateData(data).pipe(takeUntil(this.destroy$)).subscribe((x:any)=>{
+        this.spinner.hide();
+        if(x==1){
+          this.toaster.success("Data Updated Successfully.", "Success");
+          location.reload();
+        }
+        else{
+          this.toaster.error("Data did not updated.", "Error");
+        }
+        this.spinner.hide();
+      });
+    }
+    
     // this.newLoanApplication = this.newLoanApplicationService.setNewLoanApplication(fv);    
     // console.log(this.newLoanApplication);
     // if(confirm("Are you you want to submit information?")){
@@ -119,14 +153,12 @@ export class EditLoanAccountComponent implements OnInit {
   parentFunction(data){
     this.showOtherComponent = true;
     if(data.singleValue==0){
-      this.totalGuaranty+=Number(data.Data[0].ShareAmount);
-      this.loanApplicationForm.controls['TotalGaurantyAmount'].setValue(this.totalGuaranty);
       this.loanApplicationForm.value.shareGuarantorInfo.DataShareList = data.Data;
       this.loanApplicationForm.value.TotalShareGuarantorAmount = data.Data[0].ShareAmount;
     }
     else{
       this.totalGuaranty+=Number(data.Data);
-      this.loanApplicationForm.controls['TotalGaurantyAmount'].setValue(this.totalGuaranty);
+      //this.loanApplicationForm.controls['TotalGaurantyAmount'].setValue(this.totalGuaranty);
     }
   }
 

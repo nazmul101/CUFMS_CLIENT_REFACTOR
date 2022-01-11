@@ -11,6 +11,7 @@ import { LoanApplicationEventService } from '../../../services/loan-application-
 import { EditLoanAccountService } from 'src/app/services/edit-loan-account.service';
 import { IdDescription } from 'src/app/interfaces/id-description';
 import { AccNoDataModel, AccTypeDataDropDown, AccTypeDataModel, EditLoanAccLoadModel, MemberNoDataModel } from '../../../models/edit-loan-account.model';
+import { DatePipe } from '@angular/common';
 
 
 @Component({
@@ -51,7 +52,8 @@ export class EditLoanAccountInfoComponent implements OnInit {
     private editAccountService: EditLoanAccountService,
     private spinner: NgxSpinnerService,
     private modalService: NgbModal,
-    private toaster: ToastrService
+    private toaster: ToastrService,
+    public datepipe: DatePipe,
   ) { }
 
   ngOnInit(): void {
@@ -86,6 +88,7 @@ export class EditLoanAccountInfoComponent implements OnInit {
         }
       }else{
         this.toaster.error(x.Message,"Error");
+        this.editLoanAccountForm.controls['MemberNo'].setValue('');
       }
     });
   }
@@ -115,6 +118,7 @@ export class EditLoanAccountInfoComponent implements OnInit {
     }
     else{
       this.toaster.error("Not Allowed Open an Account","Error");
+      this.editLoanAccountForm.controls['AccountType'].setValue('0');
     }
   }
 
@@ -209,9 +213,81 @@ export class EditLoanAccountInfoComponent implements OnInit {
     this.editLoanAccountForm.controls['AutoTrfCorrAC'].setValue(this.AccTypeData.AutoTrf);
     this.editLoanAccountForm.controls['OldAccountNo'].setValue(this.AccTypeData.OldAccNo);
     this.editLoanAccountForm.controls['SMSService'].setValue(this.AccTypeData.SMSService);
-    this.editLoanAccountForm.controls['RepatePaid'].setValue(this.AccTypeData.RebatePaid);
+    this.editLoanAccountForm.controls['RebatePaid'].setValue(this.AccTypeData.RebatePaid);
+    this.editLoanAccountForm.controls['MemberType'].setValue(this.AccTypeData.MemType);
+    this.editLoanAccountForm.controls['LoanFirstInstlDt'].setValue(this.AccTypeData.LoanFirstInstlDt);
+    this.editLoanAccountForm.controls['LoanSecondInstlDt'].setValue(this.AccTypeData.LoanSecondInstlDt);
+    this.editLoanAccountForm.controls['AccCorrType'].setValue(this.AccTypeData.AccCorrType);
+    this.editLoanAccountForm.controls['ProcDate'].setValue(this.EditLoanAccLoadData.ProcDate);
+    this.editLoanAccountForm.controls['EffectDate'].setValue(this.AccTypeData.EffectDate);
+    this.editLoanAccountForm.controls['PaidPrincAmt'].setValue(this.AccTypeData.PaidPrincAmt);
+    this.editLoanAccountForm.controls['PaidIntAmt'].setValue(this.AccTypeData.PaidIntAmt);
+    this.editLoanAccountForm.controls['ID'].setValue(this.AccTypeData.ID);
+    this.editLoanAccountForm.controls['LoanAppNo'].setValue(this.AccTypeData.LoanAppNo);
+    this.editLoanAccountForm.controls['AtyClass'].setValue(this.AccNoData.AtyClass);
+    this.editLoanAccountForm.controls['LoanSuretyMemberType'].setValue(this.AccTypeData.SuretyMemType);
     this.AccNoData.FirstInstlDtVisible = this.AccTypeData.FirstInstlDtVisible;
     this.AccNoData.SecondInstlDtVisible = this.AccTypeData.SecondInstlDtVisible;
   }
- 
+  
+  openDateChange(){
+    console.log(this.editLoanAccountForm.value.OpenDate)
+    var fv = this.editLoanAccountForm.value;
+    var value = this.datepipe.transform(fv.OpenDate, 'dd-MM-yyyy');
+    fv.OpenDate = this.editAccountService.convertDateToString(value);
+  }
+
+  sanctionDateChange(){
+    var fv = this.editLoanAccountForm.value;
+    var value = this.datepipe.transform(fv.SanctionDate, 'dd-MM-yyyy');
+    fv.SanctionDate = this.editAccountService.convertDateToString(value);
+  }
+
+  disbursementDateChange(){
+    var fv = this.editLoanAccountForm.value;
+    var value = this.datepipe.transform(fv.DisbursementDate, 'dd-MM-yyyy');
+    fv.DisbursementDate = this.editAccountService.convertDateToString(value);
+  }
+
+  loanExpiryDateChange(){
+    var fv = this.editLoanAccountForm.value;
+    var value = this.datepipe.transform(fv.LoanExpiryDate, 'dd-MM-yyyy');
+    fv.LoanExpiryDate = this.editAccountService.convertDateToString(value);
+  }
+
+  lastTransactionDateChange(){
+    var fv = this.editLoanAccountForm.value;
+    var value = this.datepipe.transform(fv.LastTransactionDate, 'dd-MM-yyyy');
+    fv.LastTransactionDate = this.editAccountService.convertDateToString(value);
+  }
+
+  currentEffectingDateChange(){
+    var fv = this.editLoanAccountForm.value;
+    var value = this.datepipe.transform(fv.CurrentEffectingDate, 'dd-MM-yyyy');
+    fv.CurrentEffectingDate = this.editAccountService.convertDateToString(value);
+  }
+
+  nextEffectingDateChange(){
+    var fv = this.editLoanAccountForm.value;
+    var value = this.datepipe.transform(fv.NextEffectingDate, 'dd-MM-yyyy');
+    fv.NextEffectingDate = this.editAccountService.convertDateToString(value);
+  }
+
+  firstInstallmentDateChange(){
+    var fv = this.editLoanAccountForm.value;
+    var value = this.datepipe.transform(fv.FirstInstallmentDate, 'dd-MM-yyyy');
+    fv.FirstInstallmentDate = this.editAccountService.convertDateToString(value);
+  }
+
+  secondInstallmentDateChange(){
+    var fv = this.editLoanAccountForm.value;
+    var value = this.datepipe.transform(fv.SecondInstallmentDate, 'dd-MM-yyyy');
+    fv.SecondInstallmentDate = this.editAccountService.convertDateToString(value);
+  }
+
+  oDIntPostDateChange(){
+    var fv = this.editLoanAccountForm.value;
+    var value = this.datepipe.transform(fv.ODIntPostDate, 'dd-MM-yyyy');
+    fv.ODIntPostDate = this.editAccountService.convertDateToString(value);
+  }
 }

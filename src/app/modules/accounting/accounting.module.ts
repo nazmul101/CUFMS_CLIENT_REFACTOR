@@ -100,6 +100,8 @@ import { LoanDisbursementComponent } from './pages/loan-disbursement/loan-disbur
 import { LoanDisbursementAccountDetailsComponent } from './pages/loan-disbursement/loan-disbursement-account-details/loan-disbursement-account-details.component';
 import { JournalReportComponent } from './pages/reports/journal-report/journal-report.component';
 import { ProfitAndLossAppropriationComponent } from './pages/profit-and-loss-appropriation/profit-and-loss-appropriation.component';
+import { AdjustmentTransactionsComponent } from './pages/adjustment-transactions/adjustment-transactions.component';
+import { AdjustmentAccountDetailsComponent } from './pages/adjustment-transactions/adjustment-account-details/adjustment-account-details.component';
 
 @NgModule({
   declarations: [
@@ -198,6 +200,8 @@ import { ProfitAndLossAppropriationComponent } from './pages/profit-and-loss-app
     LoanDisbursementAccountDetailsComponent,
     JournalReportComponent,
     ProfitAndLossAppropriationComponent,
+    AdjustmentTransactionsComponent,
+    AdjustmentAccountDetailsComponent,
   ],
   imports: [
     CommonModule,

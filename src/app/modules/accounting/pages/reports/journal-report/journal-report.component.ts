@@ -12,10 +12,12 @@ import {
 import { ReportEnum } from 'src/app/enums/report-enum';
 import { FormGroup, FormControl } from '@angular/forms';
 import { LoanReceivedReportService } from 'src/app/services/loanreceived-report.service';
+import { JournalReportService } from 'src/app/services/journal-report.service';
 import {
   LoanReceivedReportInputHelp,
   AccClassDetails,
 } from 'src/app/Models/loanreceived-report.model';
+import { JournalReportInputHelp } from 'src/app/Models/journal-report.model';
 import { ToastrService } from 'ngx-toastr';
 import { DatePipe } from '@angular/common';
 import { IdDescription } from 'src/app/interfaces/id-description';
@@ -26,10 +28,11 @@ import { UserModule, UserInfo } from 'src/app/Models/Common.model';
 @Component({
   selector: 'app-journal-report',
   templateUrl: './journal-report.component.html',
-  styleUrls: ['./journal-report.component.css']
+  styleUrls: ['./journal-report.component.css'],
 })
 export class JournalReportComponent implements OnInit, OnDestroy {
   public inputHelpData: LoanReceivedReportInputHelp = new LoanReceivedReportInputHelp();
+  public inputHelpData2: JournalReportInputHelp = new JournalReportInputHelp();
   UserData: UserInfo;
   public accTypeClassData: AccClassDetails = new AccClassDetails();
   private destroy$: Subject<void> = new Subject<void>();
@@ -54,6 +57,7 @@ export class JournalReportComponent implements OnInit, OnDestroy {
   IsPurposeDisabled: any;
   IsGenderDisabled: any;
   IsDisburseDisabled: any;
+  IsVchNoDisabled: any;
 
   LoanDisbursementForm: FormGroup;
 
@@ -61,18 +65,20 @@ export class JournalReportComponent implements OnInit, OnDestroy {
     private spinner: NgxSpinnerService,
     private sanitizer: DomSanitizer,
     private loanReceivedReportService: LoanReceivedReportService,
+    private journalReportService: JournalReportService,
     private aService: ReportCommonService,
     private toastr: ToastrService,
     public datepipe: DatePipe,
     private loanInfoReportService: LoanInfoReportService
   ) {
-    this.reportModel.ReportName = 'LoanDisbursement';
+    this.reportModel.ReportName = 'GLTransactionDetailList';
     this.reportModel.Values = [];
   }
 
   ngOnInit(): void {
     this.initializeForm();
     this.setDefaultOptions();
+    this.setDefaultOptions2();
   }
 
   private initializeForm() {
@@ -94,6 +100,7 @@ export class JournalReportComponent implements OnInit, OnDestroy {
     this.IsPurposeDisabled = true;
     this.IsGenderDisabled = true;
     this.IsDisburseDisabled = true;
+    this.IsVchNoDisabled = true;
 
     this.LoanDisbursementForm = new FormGroup({
       IsOldMem: new FormControl(false),
@@ -114,11 +121,11 @@ export class JournalReportComponent implements OnInit, OnDestroy {
 
       IsAllPurpose: new FormControl('true'),
       PurposeCode: new FormControl(''),
-      Purpose: new FormControl('0'),
+      // Purpose: new FormControl('0'),
 
       IsAllMember: new FormControl('true'),
       MemNo: new FormControl(''),
-      MemName: new FormControl(''),
+      // MemName: new FormControl(''),
 
       IsAllGender: new FormControl('true'),
       Gender: new FormControl('0'),
@@ -126,14 +133,16 @@ export class JournalReportComponent implements OnInit, OnDestroy {
       IsAllDisburse: new FormControl('true'),
       Disburse: new FormControl('0'),
 
+      rbCollection: new FormControl('0'),
+
       IssueFromDate: new FormControl(''),
       IssueToDate: new FormControl(''),
-      chbSkipLoanPurpose: new FormControl('true'),
-      rbAccNoWise: new FormControl('1'),
+      // chbSkipLoanPurpose: new FormControl('true'),
+      rbReportName: new FormControl('1'),
     });
   }
 
-  //events AccType
+  //events GL Code
   checkIsAllAccTypeValue(e) {
     console.log(e);
     if (e) {
@@ -154,7 +163,7 @@ export class JournalReportComponent implements OnInit, OnDestroy {
       this.LoanDisbursementForm.patchValue({
         AccType: this.getSelectedItemIDAccType(
           AccTypeCodeId,
-          this.inputHelpData.loanDisbAccountTypeList
+          this.inputHelpData2.GLcodeList
         ),
       });
     }
@@ -167,7 +176,7 @@ export class JournalReportComponent implements OnInit, OnDestroy {
     if (selected != undefined) {
       return selected.Id;
     } else {
-      this.toastr.error('Invalid Account Type!', 'Error');
+      this.toastr.error('Invalid GL Code!', 'Error');
       this.LoanDisbursementForm.patchValue({
         AccType: 0,
         AccTypeCode: '',
@@ -186,7 +195,7 @@ export class JournalReportComponent implements OnInit, OnDestroy {
     }
   }
 
-  // events Collector
+  // events Trn.Type
   checkIsAllCollectorValue(e) {
     console.log(e);
     if (e) {
@@ -208,7 +217,7 @@ export class JournalReportComponent implements OnInit, OnDestroy {
       this.LoanDisbursementForm.patchValue({
         Collector: this.getSelectedItemIDCollector(
           CollectorCodeId,
-          this.inputHelpData.CollectorList
+          this.inputHelpData2.TrnTypeList
         ),
       });
     }
@@ -222,7 +231,7 @@ export class JournalReportComponent implements OnInit, OnDestroy {
     if (selected != undefined) {
       return selected.Id;
     } else {
-      this.toastr.error('Invalid Collector !', 'Error');
+      this.toastr.error('Invalid Trn.Type !', 'Error');
       this.LoanDisbursementForm.patchValue({
         Collector: 0,
         CollectorCode: '',
@@ -241,7 +250,7 @@ export class JournalReportComponent implements OnInit, OnDestroy {
     }
   }
 
-  // events Group
+  // events Trn.Mode
   checkIsAllGroupValue(e) {
     console.log(e);
     if (e) {
@@ -261,7 +270,7 @@ export class JournalReportComponent implements OnInit, OnDestroy {
       this.LoanDisbursementForm.patchValue({
         Group: this.getSelectedItemIDGroup(
           GroupCodeId,
-          this.inputHelpData.GroupList
+          this.inputHelpData2.TrnModeList
         ),
       });
     }
@@ -274,7 +283,7 @@ export class JournalReportComponent implements OnInit, OnDestroy {
     if (selected != undefined) {
       return selected.Id;
     } else {
-      this.toastr.error('Invalid Group !', 'Error');
+      this.toastr.error('Invalid Trn.Mode !', 'Error');
       this.LoanDisbursementForm.patchValue({
         Group: 0,
         GroupCode: '',
@@ -293,55 +302,23 @@ export class JournalReportComponent implements OnInit, OnDestroy {
     }
   }
 
-  // events Member
+  // events Vch.No.
   checkIsAllMemberValue(e) {
     console.log(e);
     if (e) {
       this.chbIsAllMemberStatus = true;
-      this.MemberDetailsList = null;
+      this.IsVchNoDisabled = true;
+      // this.MemberDetailsList = null;
       this.LoanDisbursementForm.controls['MemNo'].setValue('');
-      this.LoanDisbursementForm.controls['MemName'].setValue('');
+      // this.LoanDisbursementForm.controls['MemName'].setValue('');
     } else {
       this.chbIsAllMemberStatus = false;
+      this.IsVchNoDisabled = false;
+      this.LoanDisbursementForm.get('MemNo').enable();
     }
   }
 
-  onChangeMemNo(event: any) {
-    let IsOldCheck = this.LoanDisbursementForm.controls['IsOldMem'].value;
-    console.log(IsOldCheck);
-    let MemNoId = this.LoanDisbursementForm.controls['MemNo'].value;
-    console.log(MemNoId);
-    if (MemNoId) {
-      this.spinner.show();
-      this.loanInfoReportService
-        .GetMemberDetails(IsOldCheck, MemNoId)
-        .pipe(first())
-        .subscribe(
-          (x: any) => {
-            this.spinner.hide();
-            this.MemberDetailsList = x;
-            // invalid memberno
-            if (this.MemberDetailsList.MemberNo == 0) {
-              this.toastr.error('Invalid Member No!', 'Error');
-            }
-            if (this.MemberDetailsList.MemberName) {
-              this.LoanDisbursementForm.patchValue({
-                MemName: this.MemberDetailsList.MemberName,
-              });
-            }
-            console.log(this.MemberDetailsList);
-            console.log(this.MemberDetailsList.MemberName);
-          },
-          (err) => {
-            this.spinner.hide();
-          }
-        );
-    } else {
-      this.MemberDetailsList = null;
-    }
-  }
-
-  // events Gender
+  // events TransactionType
   checkIsAllGenderValue(e) {
     console.log(e);
     if (e) {
@@ -355,7 +332,7 @@ export class JournalReportComponent implements OnInit, OnDestroy {
     }
   }
 
-  // events Disburse
+  // events Normal Transaction
   checkIsAllDisburseValue(e) {
     console.log(e);
     if (e) {
@@ -422,47 +399,18 @@ export class JournalReportComponent implements OnInit, OnDestroy {
     }
   }
 
-  // events Purpose
+  // events Transaction Amount
   checkIsAllPurposeValue(e) {
     console.log(e);
     if (e) {
       this.chbIsAllPurposeStatus = true;
       this.IsPurposeDisabled = true;
-      this.LoanDisbursementForm.controls['Purpose'].setValue('0');
+      // this.LoanDisbursementForm.controls['Purpose'].setValue('0');
       this.LoanDisbursementForm.controls['PurposeCode'].setValue('');
     } else {
       this.chbIsAllPurposeStatus = false;
-      this.LoanDisbursementForm.get('Purpose').enable();
+      this.LoanDisbursementForm.get('PurposeCode').enable();
     }
-  }
-  onChangePurposeCode(event: any) {
-    let PurposeCodeId = this.LoanDisbursementForm.controls['PurposeCode'].value;
-    console.log(PurposeCodeId);
-    if (PurposeCodeId) {
-      this.LoanDisbursementForm.patchValue({
-        Purpose: this.getSelectedItemIDPurpose(
-          PurposeCodeId,
-          this.inputHelpData.LPurposeList
-        ),
-      });
-    }
-  }
-
-  public getSelectedItemIDPurpose(
-    value: any,
-    collection: IdDescription[]
-  ): number {
-    let selected = collection.find((x) => x.Id == value);
-    if (selected != undefined) {
-      return selected.Id;
-    } else {
-      this.toastr.error('Invalid Loan Purpose !', 'Error');
-      this.LoanDisbursementForm.patchValue({
-        Purpose: 0,
-        PurposeCode: '',
-      });
-    }
-    return selected.Id;
   }
 
   onChangePurpose(event: any) {
@@ -498,6 +446,19 @@ export class JournalReportComponent implements OnInit, OnDestroy {
       });
   }
 
+  private setDefaultOptions2(): void {
+    this.spinner.show();
+    this.journalReportService
+      .getInputHelp()
+      .pipe(takeUntil(this.destroy$))
+      .subscribe((data) => {
+        this.inputHelpData2 = data;
+        console.log(this.inputHelpData2);
+
+        this.spinner.hide();
+      });
+  }
+
   ngOnDestroy(): void {
     this.destroy$.next();
     this.destroy$.complete();
@@ -509,21 +470,29 @@ export class JournalReportComponent implements OnInit, OnDestroy {
 
     // report Name
 
-    if (fValue.chbSkipLoanPurpose) {
-      this.reportModel.ReportName = 'LoanDisbursement';
-    } else {
-      this.reportModel.ReportName = 'LoanDisbursementWithPurpose';
-    }
-
-    // if (fValue.rbAccNoWise === '1') {
-    //   this.reportModel.ReportName = 'LoanDisbursement';
+    // if (fValue.chbSkipLoanPurpose) {
+    //   this.reportModel.ReportName = 'GLTransactionDetailList';
     // } else {
-    //   this.reportModel.ReportName = 'LoanDisbursement';
+    //   this.reportModel.ReportName = 'GLTransactionDetailList';
     // }
+
+    if (fValue.rbReportName === '1') {
+      this.reportModel.ReportName = 'GLTransactionDetailList';
+    } else if (fValue.rbReportName === '2') {
+      this.reportModel.ReportName = 'GLTransactionSummaryList';
+    } else if (fValue.rbReportName === '3') {
+      this.reportModel.ReportName = 'GLTransactionSummaryListByGLCode';
+    } else {
+      this.reportModel.ReportName = 'GLTransactionDetailListByVch';
+    }
     // report Name
 
+    // this.reportModel.Values.push(
+    //   new ReportKeyValue('rbAccNoWise', fValue.rbAccNoWise)
+    // );
+
     this.reportModel.Values.push(
-      new ReportKeyValue('rbAccNoWise', fValue.rbAccNoWise)
+      new ReportKeyValue('rbCollection', fValue.rbCollection)
     );
 
     this.reportModel.Values.push(
@@ -533,80 +502,90 @@ export class JournalReportComponent implements OnInit, OnDestroy {
       new ReportKeyValue('IssueToDate', fValue.IssueToDate)
     );
 
-    this.reportModel.Values.push(new ReportKeyValue('AccType', fValue.AccType));
+    this.reportModel.Values.push(new ReportKeyValue('GLCode', fValue.AccType));
     this.reportModel.Values.push(
-      new ReportKeyValue('Collector', fValue.Collector)
+      new ReportKeyValue('Trn.Type', fValue.Collector)
     );
-    this.reportModel.Values.push(new ReportKeyValue('Group', fValue.Group));
-    this.reportModel.Values.push(new ReportKeyValue('Gender', fValue.Gender));
+    this.reportModel.Values.push(new ReportKeyValue('Trn.Mode', fValue.Group));
+    this.reportModel.Values.push(
+      new ReportKeyValue('TransactionType', fValue.Gender)
+    );
     this.reportModel.Values.push(new ReportKeyValue('Teller', fValue.Teller));
     this.reportModel.Values.push(
-      new ReportKeyValue('Disburse', fValue.Disburse)
+      new ReportKeyValue('NormalTransactionType', fValue.Disburse)
     );
-    this.reportModel.Values.push(new ReportKeyValue('Purpose', fValue.Purpose));
 
-    this.reportModel.Values.push(new ReportKeyValue('MemNo', fValue.MemNo));
-    //start Member
-    if (this.chbIsAllMemberStatus) {
+    // start Transaction Amount
+    if (this.chbIsAllPurposeStatus) {
       this.reportModel.Values.push(
-        new ReportKeyValue('MemberDesc', 'All Member')
+        new ReportKeyValue('TransactionAmount', '0')
       );
     } else {
-      var mName = this.MemberDetailsList.MemberName;
-      this.reportModel.Values.push(new ReportKeyValue('MemberDesc', mName));
+      this.reportModel.Values.push(
+        new ReportKeyValue('TransactionAmount', fValue.PurposeCode)
+      );
     }
-    //  end Member
 
-    //start AccType
+    // start vch no
+    if (this.chbIsAllMemberStatus) {
+      this.reportModel.Values.push(new ReportKeyValue('Vch.No.', '0'));
+    } else {
+      this.reportModel.Values.push(new ReportKeyValue('Vch.No.', fValue.MemNo));
+    }
+
+    //start GL Code
     if (this.chbIsAllAccTypeStatus) {
       this.reportModel.Values.push(
-        new ReportKeyValue('AccTypeDesc', 'All AccType')
+        new ReportKeyValue('GLCodeDesc', 'All GLCode')
       );
     } else {
       this.reportModel.Values.push(
         new ReportKeyValue(
-          'AccTypeDesc',
+          'GlCodeDesc',
           this.getSelectedItemText(
             fValue.AccType,
-            this.inputHelpData.loanDisbAccountTypeList
+            this.inputHelpData2.GLcodeList
           )
         )
       );
     }
-    // end AccType
+    // end GL Code
 
-    // start Group
+    // start Trn.Mode
     if (this.chbIsAllGroupStatus) {
       this.reportModel.Values.push(
-        new ReportKeyValue('GroupDesc', 'All Group')
+        new ReportKeyValue('Trn.ModeDesc', 'All Trn.Mode')
       );
     } else {
       this.reportModel.Values.push(
         new ReportKeyValue(
-          'GroupDesc',
-          this.getSelectedItemText(fValue.Group, this.inputHelpData.GroupList)
-        )
-      );
-    }
-    // end Group
-
-    //start Collector
-    if (this.chbIsAllCollectorStatus) {
-      this.reportModel.Values.push(
-        new ReportKeyValue('CollectorDesc', 'All Collector')
-      );
-    } else {
-      this.reportModel.Values.push(
-        new ReportKeyValue(
-          'CollectorDesc',
+          'Trn.ModeDesc',
           this.getSelectedItemText(
-            fValue.Collector,
-            this.inputHelpData.CollectorList
+            fValue.Group,
+            this.inputHelpData2.TrnModeList
           )
         )
       );
     }
-    //end Collector
+    // end Trn.Mode
+
+    //start Trn.Type
+    if (this.chbIsAllCollectorStatus) {
+      this.reportModel.Values.push(
+        new ReportKeyValue('Trn.TypeDesc', 'All Trn.Type')
+      );
+    } else {
+      this.reportModel.Values.push(
+        new ReportKeyValue(
+          'Trn.TypeDesc',
+          this.getSelectedItemText(
+            fValue.Collector,
+            this.inputHelpData2.TrnTypeList
+          )
+        )
+      );
+    }
+    //end Trn.Type
 
     //start Teller
     if (this.chbIsAllTellerStatus) {
@@ -626,170 +605,41 @@ export class JournalReportComponent implements OnInit, OnDestroy {
     }
     // end Teller
 
-    //start Gender
+    //start TransactionType
     if (this.chbIsAllGenderStatus) {
       this.reportModel.Values.push(
-        new ReportKeyValue('GenderDesc', 'All Gender')
+        new ReportKeyValue('TransactionTypeDesc', 'All TransactionType')
       );
     } else {
       this.reportModel.Values.push(
         new ReportKeyValue(
-          'GenderDesc',
+          'TransactionTypeDesc',
           this.getSelectedItemText(
             fValue.Gender,
-            this.inputHelpData.loanDisbGenderList
+            this.inputHelpData2.TransactionTypeList
           )
         )
       );
     }
-    // end Gender
+    // end TransactionType
 
-    //start Disburse
+    //start Normal Transaction
     if (this.chbIsAllDisburseStatus) {
       this.reportModel.Values.push(
-        new ReportKeyValue('DisburseDesc', 'All Disburse')
+        new ReportKeyValue('NormalTransactionDesc', 'All Normal Transaction')
       );
     } else {
       this.reportModel.Values.push(
         new ReportKeyValue(
-          'DisburseDesc',
+          'NormalTransactionTypeDesc',
           this.getSelectedItemText(
             fValue.Disburse,
-            this.inputHelpData.loanDisbDisburseTypeList
+            this.inputHelpData2.NormalTransactionTypeList
           )
         )
       );
     }
-    // end Disburse
-
-    //start Purpose
-    if (this.chbIsAllPurposeStatus) {
-      this.reportModel.Values.push(
-        new ReportKeyValue('PurposeDesc', 'All Purpose')
-      );
-    } else {
-      this.reportModel.Values.push(
-        new ReportKeyValue(
-          'PurposeDesc',
-          this.getSelectedItemText(
-            fValue.Purpose,
-            this.inputHelpData.LPurposeList
-          )
-        )
-      );
-    }
-    //console.log('Loan Purpose List :', this.inputHelpData.LPurposeList);
-    // end Purpose
-
-    // if (this.UserData.IdsFlag != 40) {
-    //   // common for all user lvls start
-
-    //   this.reportModel.Values.push(new ReportKeyValue('Trn', fValue.Trn));
-
-    //   // this.reportModel.Values.push(
-    //   //   new ReportKeyValue('rbConsolidated', fValue.rbConsolidated)
-    //   // );
-
-    //   //start Trn
-    //   // if (this.chbIsAllTrnStatus) {
-    //   //   this.reportModel.Values.push(
-    //   //     new ReportKeyValue('TrnDesc', 'All Trn.Type')
-    //   //   );
-    //   // } else {
-    //   //   this.reportModel.Values.push(
-    //   //     new ReportKeyValue(
-    //   //       'TrnDesc',
-    //   //       this.getSelectedItemText(
-    //   //         fValue.Trn,
-    //   //         this.inputHelpData.recAndPayRegTrnTypeList
-    //   //       )
-    //   //     )
-    //   //   );
-    //   // }
-    //   // end Trn
-    //   // common for all user lvls end
-    // } else {
-    // report Name
-    // if (fValue.rbOptConsolidated === '1') {
-    //   this.reportModel.ReportName = 'ReceivedPaymentRegisterById02';
-    // } else {
-    //   this.reportModel.ReportName = 'ReceivedPaymentRegisterByUnit';
-    // }
-    // report Name
-
-    // // common for all user lvls start
-    // this.reportModel.Values.push(new ReportKeyValue('Teller', fValue.Teller));
-    // this.reportModel.Values.push(new ReportKeyValue('Trn', fValue.Trn));
-    // this.reportModel.Values.push(
-    //   new ReportKeyValue('IssueFromDate', fValue.IssueFromDate)
-    // );
-    // this.reportModel.Values.push(
-    //   new ReportKeyValue('IssueToDate', fValue.IssueToDate)
-    // );
-    //start Teller
-    // if (this.chbIsAllTellerStatus) {
-    //   this.reportModel.Values.push(
-    //     new ReportKeyValue('TellerDesc', 'All Teller')
-    //   );
-    // } else {
-    //   this.reportModel.Values.push(
-    //     new ReportKeyValue(
-    //       'TellerDesc',
-    //       this.getSelectedItemText(
-    //         fValue.Teller,
-    //         this.inputHelpData.cashDisbTellerList
-    //       )
-    //     )
-    //   );
-    // }
-    // end Teller
-
-    //start Trn
-    // if (this.chbIsAllTrnStatus) {
-    //   this.reportModel.Values.push(
-    //     new ReportKeyValue('TrnDesc', 'All Trn.Type')
-    //   );
-    // } else {
-    //   this.reportModel.Values.push(
-    //     new ReportKeyValue(
-    //       'TrnDesc',
-    //       this.getSelectedItemText(
-    //         fValue.Trn,
-    //         this.inputHelpData.recAndPayRegTrnTypeList
-    //       )
-    //     )
-    //   );
-    // }
-    // end Trn
-    // common for all user lvls end
-
-    //  this.reportModel.Values.push(new ReportKeyValue('Branch', fValue.Branch));
-    //start Branch
-    // if (this.chbIsAllBranchStatus) {
-    //   this.reportModel.Values.push(
-    //     new ReportKeyValue('BranchDesc', 'All Branch')
-    //   );
-    // } else {
-    //   this.reportModel.Values.push(
-    //     new ReportKeyValue(
-    //       'BranchDesc',
-    //       this.getSelectedItemText(
-    //         fValue.Branch,
-    //         this.inputHelpData.branchList
-    //       )
-    //     )
-    //   );
-    // }
-    // end Branch
-    //    }
-
-    // this.reportModel.Values.push(
-    //   new ReportKeyValue('ExpiryDate', fValue.ExpiryDate)
-    // );
-    //  this.reportModel.Values.push(new ReportKeyValue('AccType', fValue.AccType));
-    // this.reportModel.Values.push(
-    //   new ReportKeyValue('ShowZeroBalance', fValue.ShowZeroBalance ? '1' : '0')
-    // );
+    // end Normal Transaction
   }
 
   public getReportToken = () => {

@@ -1,6 +1,6 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
-import { AccNoDataModel, AccTypeDataModel, MemberNoDataModel } from '../modules/accounting/models/edit-loan-account.model';
+import { AccNoDataModel, AccTypeDataModel, MemberNoDataModel, EditLoanAccFullUpdateModel } from '../modules/accounting/models/edit-loan-account.model';
 import { createUrl } from '../utility/common';
 
 @Injectable({
@@ -26,6 +26,18 @@ export class EditLoanAccountService {
     data.MemName = x.MemName;
     data.MemType = x.MemType;
     return data;
+  }
+
+  public convertDateToString(value:any){
+    if(value==null) return;
+    let num = value;
+    num = num.toString();
+    num = num.split("-");
+    let date = num[0];
+    let month = num[1];
+    let year = num[2]; 
+    let result = date + "/" + month + "/" + year;
+    return result;
   }
 
   public setLoanAccTypeChangeData(x:any){
@@ -113,6 +125,58 @@ export class EditLoanAccountService {
     return data;
   }
 
+  public UpdateDataSet(data:any){
+    var x = new EditLoanAccFullUpdateModel();
+    x.MemberNo= Number(data.MemberNo);
+    x.AccountType= Number(data.AccountType);
+    x.WeeklyDay= Number(data.WeeklyDay);
+    x.AccountNo= Number(data.AccountNo);
+    x.Status= data.Status;
+    x.OpenDate= data.OpenDate;
+    x.LedgerBalance= Number(data.LedgerBalance);
+    x.SanctionDate= data.SanctionDate;
+    x.LoanGraceMonth= Number(data.LoanGraceMonth);
+    x.DisbursementDate= data.DisbursementDate;
+    x.SanctionAmount=Number(data.SanctionAmount);
+    x.LoanExpiryDate=data.LoanExpiryDate;
+    x.DisburesementAmount=Number(data.DisburesementAmount);
+    x.LastTransactionDate=data.LastTransactionDate;
+    x.NoOfInstallment= Number(data.NoOfInstallment);
+    x.InterestRate= Number(data.InterestRate);
+    x.InstallmentAmount= Number(data.InstallmentAmount);
+    x.LoanCalMethod= Number(data.LoanCalMethod);
+    x.LastInstallmentAmount= Number(data.LastInstallmentAmount);
+    x.FirstInstallmentDate= data.FirstInstallmentDate;
+    x.SecondInstallmentDate= data.SecondInstallmentDate;
+    x.CurrentEffectingDate= data.CurrentEffectingDate;
+    x.NextEffectingDate= data.NextEffectingDate;
+    x.ODIntPostDate= data.ODIntPostDate;
+    x.DueODInterestAmt= Number(data.DueODInterestAmt);
+    x.ODPeriod= Number(data.ODPeriod);
+    x.LoanSuretyMemberNo= Number(data.LoanSuretyMemberNo);
+    x.LoanSuretyMemberType= Number(data.LoanSuretyMemberType);
+    x.CurrPrincipalDue= Number(data.CurrPrincipalDue);
+    x.CurrInterestDue= Number(data.CurrInterestDue);
+    x.CorrAccountNo= Number(data.CorrAccountNo);
+    x.AutoTrfCorrAC= Number(data.AutoTrfCorrAC);
+    x.OldAccountNo= Number(data.OldAccountNo);
+    x.SMSService= Number(data.SMSService);
+    x.RebatePaid= Number(data.RebatePaid);
+    x.MemberType= Number(data.MemberType);
+    x.LoanFirstInstlDt= data.LoanFirstInstlDt;
+    x.LoanSecondInstlDt= data.LoanSecondInstlDt;
+    x.AccCorrType= Number(data.AccCorrType);
+    x.ProcDate= data.ProcDate;
+    x.EffectDate= data.EffectDate;
+    x.PaidPrincAmt= Number(data.PaidPrincAmt);
+    x.PaidIntAmt= Number(data.PaidIntAmt);
+    x.ID= Number(data.ID);
+    x.LoanAppNo= Number(data.LoanAppNo);
+    x.AtyClass= Number(data.AtyClass);
+    return x;
+  }
+
+
   public editLoanAccLoadData(){
     return this.httpClient.get(createUrl(`Accounting/EditLoanAccountMaintenance/LoadData`));
   }
@@ -149,5 +213,8 @@ export class EditLoanAccountService {
   public RemoveAndGetPropertyDataToTemp(data:any, data2:any){
     return this.httpClient.get(createUrl(`Accounting/EditLoanAccountMaintenance/RemoveAndGetPropertyDataToTemp?propertyId=`+data+`&loanApplicationNo=`+data2));
   }
-
+  public UpdateData(data:EditLoanAccFullUpdateModel){
+    console.log('this is fv', data)
+    return this.httpClient.post(createUrl(`Accounting/EditLoanAccountMaintenance/UpdateData`),data);
+  }
 }
