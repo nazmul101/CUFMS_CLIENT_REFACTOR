@@ -79,6 +79,7 @@ import { MemberRelationInformationReportComponent } from './pages/reports/member
 import { LoanDisbursementComponent } from './pages/loan-disbursement/loan-disbursement.component';
 import { LoanDisbursementReportComponent } from './pages/reports/loan-disbursement-report/loan-disbursement-report.component';
 import { JournalReportComponent } from './pages/reports/journal-report/journal-report.component';
+import { EncashmentComponent } from './pages/encashment/encashment.component';
 
 const routes: Routes = [
   { path: '', component: AccountingComponent },
@@ -178,6 +179,7 @@ const routes: Routes = [
   { path: 'member-status-change', component: MemberStatusChangeComponent },
   { path: 'auto-renewal-process', component: AutoRenewalProcessComponent },
   { path: 'auto-provision-process', component: AutoProvisionProcessComponent },
+  { path: 'encashment', component: EncashmentComponent },
   {
     path: 'auto-anniversary-process',
     component: AutoAnniversaryProcessingComponent,
