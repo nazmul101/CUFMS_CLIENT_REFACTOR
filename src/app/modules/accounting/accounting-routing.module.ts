@@ -79,6 +79,8 @@ import { MemberRelationInformationReportComponent } from './pages/reports/member
 import { LoanDisbursementComponent } from './pages/loan-disbursement/loan-disbursement.component';
 import { LoanDisbursementReportComponent } from './pages/reports/loan-disbursement-report/loan-disbursement-report.component';
 import { JournalReportComponent } from './pages/reports/journal-report/journal-report.component';
+import { EncashmentComponent } from './pages/encashment/encashment.component';
+import { CashBookReportComponent } from './pages/reports/cash-book-report/cash-book-report.component';
 import { ProfitAndLossAppropriationComponent } from './pages/profit-and-loss-appropriation/profit-and-loss-appropriation.component';
 import { AdjustmentTransactionsComponent } from './pages/adjustment-transactions/adjustment-transactions.component';
 
@@ -180,6 +182,7 @@ const routes: Routes = [
   { path: 'member-status-change', component: MemberStatusChangeComponent },
   { path: 'auto-renewal-process', component: AutoRenewalProcessComponent },
   { path: 'auto-provision-process', component: AutoProvisionProcessComponent },
+  { path: 'encashment', component: EncashmentComponent },
   {
     path: 'auto-anniversary-process',
     component: AutoAnniversaryProcessingComponent,
@@ -343,13 +346,17 @@ const routes: Routes = [
     component: JournalReportComponent,
   },
   {
+    path: 'cash-book-report',
+    component: CashBookReportComponent,
+  },
+  {
     path: 'profit-&-loss-appropriation-maint.',
     component: ProfitAndLossAppropriationComponent,
   },
   {
     path: 'adjustment-transactions',
     component: AdjustmentTransactionsComponent,
-  }
+  },
 ];
 
 @NgModule({
