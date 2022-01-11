@@ -80,6 +80,9 @@ import { LoanDisbursementComponent } from './pages/loan-disbursement/loan-disbur
 import { LoanDisbursementReportComponent } from './pages/reports/loan-disbursement-report/loan-disbursement-report.component';
 import { JournalReportComponent } from './pages/reports/journal-report/journal-report.component';
 import { EncashmentComponent } from './pages/encashment/encashment.component';
+import { CashBookReportComponent } from './pages/reports/cash-book-report/cash-book-report.component';
+import { ProfitAndLossAppropriationComponent } from './pages/profit-and-loss-appropriation/profit-and-loss-appropriation.component';
+import { AdjustmentTransactionsComponent } from './pages/adjustment-transactions/adjustment-transactions.component';
 
 const routes: Routes = [
   { path: '', component: AccountingComponent },
@@ -341,6 +344,18 @@ const routes: Routes = [
   {
     path: 'journal-reports',
     component: JournalReportComponent,
+  },
+  {
+    path: 'cash-book-report',
+    component: CashBookReportComponent,
+  },
+  {
+    path: 'profit-&-loss-appropriation-maint.',
+    component: ProfitAndLossAppropriationComponent,
+  },
+  {
+    path: 'adjustment-transactions',
+    component: AdjustmentTransactionsComponent,
   },
 ];
 
