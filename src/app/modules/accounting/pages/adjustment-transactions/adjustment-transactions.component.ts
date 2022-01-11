@@ -64,7 +64,8 @@ private initializeForm() {
     BankId:new FormControl('0'),
     TransactionTypeCode:new FormControl(''),
     TransactionTypeId:new FormControl('0'),
-    TotalAmount:new FormControl(0),
+    TotalDrAmount:new FormControl(0),
+    TotalCrAmount:new FormControl(0),
     MemType: new FormControl('0'),
     AccTypeClass: new FormControl('0'),
     AccProductGLCode: new FormControl('0'),
@@ -91,7 +92,10 @@ onMemberChange():void{
   this.pService.GetDetailsByMember(fValue).pipe(takeUntil(this.destroy$)).subscribe(data => {
     this.spinner.hide();
     this.detailsData=data;
+    this.accountDetailsData=data.AccountDetails;
     this.adjustmentForm.controls['MemType'].setValue(data.MemType);
+    this.adjustmentForm.controls['AccountNo'].setValue(this.accountDetailsData.AccountNo);
+    this.adjustmentForm.controls['OldAccountNo'].setValue(this.accountDetailsData.OldAccountNo);
     if(!data.Success){
       this.toaster.warning(data.Message);
     }
@@ -119,12 +123,9 @@ onAccountTypeChange(value:number):void{
   this.pService.OnAccountTypeChange(fValue).pipe(takeUntil(this.destroy$)).subscribe(data => {
     this.spinner.hide();
     this.accountViewModel=data;
-    this.accountDetailsData=data.AccountDetails;
     this.adjustmentForm.controls['AccProductGLCode'].setValue(data.AccProductGLCode);
     this.adjustmentForm.controls['AccTypeClass'].setValue(data.AccTypeClass);
-    this.adjustmentForm.controls['AccountNo'].setValue(this.accountDetailsData.AccountNo);
-    this.adjustmentForm.controls['ApplicationNo'].setValue(this.accountDetailsData.AccLoanAppNo);
-    this.adjustmentForm.controls['ApplicationDate'].setValue(this.accountDetailsData.AccLoanAppDate);
+    
     if(!data.Success){
       this.toaster.warning(data.Message);
       this.adjustmentForm.controls['AccountTypeId'].setValue(0);
@@ -193,24 +194,26 @@ public ReloadTransactions(data:IAdjustmentTransactionModel []):void{
   data.forEach(x => {
     this.addItem(x);
   });
-  this.CalculateAmount();
+ // this.CalculateAmount();
 }
 
-private CalculateAmount():void{
-  let totalAmount=0;
-  this.transactionList.forEach(x => {
-    totalAmount+=x.TrnAmount;
-  });
-  this.detailsData.TotalAmount=totalAmount;
-  this.adjustmentForm.controls['TotalAmount'].setValue(totalAmount);
-}
+// private CalculateAmount():void{
+//   let totalAmount=0;
+//   this.transactionList.forEach(x => {
+//     totalAmount+=x.DebitAmount;
+//   });
+//   this.detailsData.TotalDrAmount=totalAmount;
+//   this.adjustmentForm.controls['TotalDrAmount'].setValue(totalAmount);
+// }
 
 private AddToTransactions(x:IAdjustmentTransactionModel): FormGroup {
+  console.log(x);
   return this.fb.group({
     GLAccNo: [x.GLAccNo],
     GLAccDesc: [x.GLAccDesc],
     PayTypeDes: [x.PayTypeDes],
-    TrnAmount: [x.TrnAmount]
+    DebitAmount: [x.DebitAmount],
+    CreditAmount: [x.CreditAmount]
   });
 }
 
@@ -219,7 +222,9 @@ onItemChange(i: number, x: FormGroup): void {
   var item = x.value as IAdjustmentTransactionModel;
   fValue.Transactions[i].Selected = true;
   fValue.Transactions[i].PayTypeDes = item.PayTypeDes;
-  fValue.Transactions[i].TrnAmount = item.TrnAmount;
+  fValue.Transactions[i].DebitAmount = item.DebitAmount;
+  fValue.Transactions[i].CreditAmount = item.CreditAmount;
+
   this.pService.onItemChange(fValue).pipe(takeUntil(this.destroy$)).subscribe((r) => {
       if (!r.Success) {
         this.toaster.warning(r.Message);

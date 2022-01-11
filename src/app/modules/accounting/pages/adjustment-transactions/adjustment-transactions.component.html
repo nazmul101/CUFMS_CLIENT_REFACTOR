@@ -2,7 +2,7 @@
 
     <form  [formGroup]="adjustmentForm" class="form-horizontal">
         <div class="row">
-          <div class="col-xl-8 col-md-8">
+          <div class="col-xl-9 col-md-9">
             <div class="card">
               <div class="card-header bg-primary">
                 <h4 class="card-title text-white mb-0">Adjustment Transactions</h4>
@@ -86,7 +86,7 @@
               </div>
 
               <div class="form-group row" *ngIf="adjustmentForm.value.TransactionTypeId==48">
-                <label class="col-md-3 col-form-label">GL Bank Code:</label>
+                <label class="col-md-3 col-form-label">GL Contra Code:</label>
                 <div class="col-md-2">
                   <input type="text" class="form-control" formControlName="BankCode"  (change)="onBankChange(adjustmentForm.value.BankCode)">
                 </div>
@@ -105,7 +105,8 @@
                   <div class="col-md-2">GL Code</div>
                   <div class="col-md-4">Name of Account Head</div>
                   <div class="col-md-4">Description</div>
-                  <div class="col-md-2">Amount</div>
+                  <div class="col-md-1">Debit</div>
+                  <div class="col-md-1">Credit</div>
                 </div>
   
                 <div style="margin-bottom: 10px;" formArrayName="Transactions"
@@ -122,8 +123,11 @@
                       <div class="col-md-4">
                         <input class="form-control" formControlName="PayTypeDes" (change)="onItemChange(i, item)">
                       </div>
-                      <div class="col-md-2">
-                        <input class="form-control" type="text" formControlName="TrnAmount" (change)="onItemChange(i, item)">
+                      <div class="col-md-1">
+                        <input class="form-control" type="text" formControlName="DebitAmount" (change)="onItemChange(i, item)">
+                      </div>
+                      <div class="col-md-1">
+                        <input class="form-control" type="text" formControlName="CreditAmount" (change)="onItemChange(i, item)">
                       </div>
                       
                     </div>
@@ -137,16 +141,8 @@
               <div class="card-body">
                
                 <div class="form-group row">
-                  <label class="col-md-2 col-form-label">Total Amount :</label>
                   <div class="col-md-2">
-                    <div class="col-form-label">
-                      <input type="text" class="form-control" disabled formControlName="TotalAmount">
-                    </div>
-                  </div>
-                </div>
-                <div class="form-group row">
-                  <div class="col-md-2">
-                    <button type="button" class="btn btn-primary" (click)="onCreate()">Disbursement</button>
+                    <button type="button" class="btn btn-primary" (click)="onCreate()">Update</button>
                   </div>
                   <div class="col-md-1">
                     <button type="button" class="btn btn-primary" (click)="onCancel()">Cancel</button>
@@ -155,7 +151,7 @@
               </div>
             </div>
           </div>
-          <div class="col-xl-4 col-md-4">
+          <div class="col-xl-3 col-md-3">
             <div class="card">
               <div class="card-header bg-primary">
                 <h4 class="card-title text-white mb-0">A/C Information</h4>
