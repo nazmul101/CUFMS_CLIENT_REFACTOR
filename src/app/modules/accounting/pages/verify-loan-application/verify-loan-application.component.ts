@@ -1,0 +1,264 @@
+import { Component, OnInit } from '@angular/core';
+import { FormGroup, FormControl } from '@angular/forms';
+import { NgxSpinnerService } from 'ngx-spinner';
+import { ToastrService } from 'ngx-toastr';
+import { first } from 'rxjs/operators';
+import { HouseKeepingService } from 'src/app/modules/house-keeping/house-keeping.service';
+import { MemberVerifyCode, MemberRejectedCode } from 'src/app/modules/Models/HoseKeepingModel';
+import { SelectedLoanGetModel } from '../../models/verify-loan-application.model';
+import { VerifyMemberApplicationService } from '../../services/verify-member-application.service';
+import { VerifyNewLoanApplicationService } from '../../services/verify-new-loan-application.service';
+
+@Component({
+  selector: 'app-verify-loan-application',
+  templateUrl: './verify-loan-application.component.html',
+  styleUrls: ['./verify-loan-application.component.css']
+})
+export class VerifyLoanApplicationComponent implements OnInit {
+
+
+  memberVerifyForm: FormGroup;
+  dataList: MemberVerifyCode[] = [];
+  RdataList: MemberRejectedCode[] = [];
+  applicationList = [];
+  displayVerifyData: boolean = false;
+  displayRejectData: boolean = false;
+  ApplicationNoVerify: any;
+  ApplicationNoReject: any;
+
+  BranchCodeDropDown: any[]=[];
+  BranchNoVisible: boolean = false;
+  CashCode: number;
+  IDName: string;
+  ProcDate: string;
+  RejectCodeDropDown: any[]=[];
+  UnitNoVisible: boolean = false;
+  UserLevel: number;
+  UserPermission: number;
+  VerifyCodeDropDown:any[] = [];
+  VerifyDataList: any[] = [];
+  UserLoanAccountData: any[] = [];
+  SelectedLoanData: SelectedLoanGetModel = new SelectedLoanGetModel();
+  constructor(
+    private verifyMemberApplicationService: VerifyMemberApplicationService,
+    private verifyLoanApplicationService: VerifyNewLoanApplicationService, 
+    private spinner: NgxSpinnerService, 
+    private toastr: ToastrService
+    ) { }
+
+  ngOnInit(): void {
+    this.getLoanApplicationData();
+    this.initializeForm();
+  }
+  private initializeForm() {
+    this.memberVerifyForm = new FormGroup({
+      selectedVerifyCode: new FormControl("0"),
+      selectedRejectCode: new FormControl("0"),
+      stepOfLoan: new FormControl({value:"", disabled:true}),
+      previousPerformence: new FormControl({value:"", disabled:true}),
+      totalDeposit: new FormControl({value:"", disabled:true}),
+      verifyAmount: new FormControl(""),
+      noOfInstallment: new FormControl(""),
+      installmentAmount: new FormControl(""),
+      lastInstallmentAmount: new FormControl({value:"", disabled:true}),
+      description: new FormControl(""),
+      applicationNo: new FormControl(""),
+      accountType: new FormControl(""),
+    });
+  }
+
+  // Get Member Application information 
+
+  getLoanApplicationData = () => {
+    this.spinner.show();
+    this.verifyLoanApplicationService.getLoanApplicationInfo().pipe(first()).subscribe((x: any) => {
+      this.spinner.hide();
+      console.log(x);
+      this.BranchCodeDropDown = x.BranchCodeDropDown;
+      this.BranchNoVisible = x.BranchNoVisible;
+      this.CashCode = x.CashCode;
+      this.IDName = x.IDName;
+      this.ProcDate = x.ProcDate;
+      this.RejectCodeDropDown = x.RejectCodeDropDown;
+      this.UnitNoVisible = x.UnitNoVisible;
+      this.UserLevel = x.UserLevel;
+      this.UserPermission = x.UserPermission;
+      this.VerifyCodeDropDown = x.VerifyCodeDropDown;
+      this.VerifyDataList = x.VerifyDataList;
+    }, err => {
+      this.spinner.hide();
+    })
+  }
+
+
+
+  // Show Verify Application Screen 
+  displayVerifyOption(event: any) {
+    console.log(event);
+    this.initializeForm();
+    this.spinner.show();
+    this.verifyLoanApplicationService.getSelectDataInfo(event).pipe(first()).subscribe((x:any)=>{
+      console.log(x);
+      this.SelectedLoanData = x;
+      this.memberVerifyForm.controls['stepOfLoan'].setValue(x.StepOfLoan);
+      this.memberVerifyForm.controls['previousPerformence'].setValue(x.PreviousPerformence);
+      this.memberVerifyForm.controls['totalDeposit'].setValue(x.TotalDeposit);
+      this.memberVerifyForm.controls['verifyAmount'].setValue(x.SacnAmount);
+      this.memberVerifyForm.controls['noOfInstallment'].setValue(x.NoOfInstallment);
+      this.memberVerifyForm.controls['installmentAmount'].setValue(x.InstallmentAmount);
+      this.memberVerifyForm.controls['lastInstallmentAmount'].setValue(x.LastInstallmentAmount);
+      this.memberVerifyForm.controls['applicationNo'].setValue(event.LoanApplicationNo);
+      this.memberVerifyForm.controls['accountType'].setValue(event.AccType);
+      this.spinner.hide();
+      this.UserLoanAccountData = x.UserLoanAccountData;
+    })
+    this.displayVerifyData = true;
+    this.displayRejectData = false;
+  }
+
+  // Close Verify Application Screen 
+  closeVerifyOption() {
+    this.displayVerifyData = false;
+  }
+  // Member Verify data pass 
+  verifyInfo() {
+    if(this.memberVerifyForm.value.selectedVerifyCode==0){
+      this.toastr.warning('Please select verify type.!');
+    }
+    else if(this.memberVerifyForm.value.description==""){
+      this.toastr.warning('Please enter verify description.');
+    }
+    else{
+      let data = {
+        ApplicationNo: this.memberVerifyForm.value.applicationNo,
+        SancAmount: this.memberVerifyForm.value.verifyAmount,
+        NoteNo: this.memberVerifyForm.value.selectedVerifyCode,
+        NoteDesc: this.memberVerifyForm.value.description,
+        NoOfInstallment: this.memberVerifyForm.value.noOfInstallment,
+        InstallmentAmount: this.memberVerifyForm.value.installmentAmount,
+        LastInstallmentAmount: this.memberVerifyForm.value.lastInstallmentAmount,
+      }
+      this.spinner.show();
+      this.verifyLoanApplicationService.VerifyLoanApplication(data).pipe(first()).subscribe((x:any)=>{
+        if(x==0){
+          this.toastr.error('Application didn\'t verified..!');
+        }
+        else{
+          this.toastr.success('Application verified successfully..!');
+          this.ngOnInit();
+        }
+        this.spinner.hide();
+      })
+    }
+  }
+
+  // Member Verify API Calling 
+  verifyMemberApplication(data) {
+    this.spinner.show();
+    this.verifyMemberApplicationService.verifyMember(data).pipe(first()).subscribe((x: any[]) => {
+      this.initializeForm();
+      this.spinner.hide();
+      this.toastr.success("Verifiyed Application No " + this.ApplicationNoVerify, "Success");
+    }, err => {
+      this.spinner.hide();
+    })
+  }
+
+
+
+  // Show Reject Application Screen 
+  displayRejectOption(event: any) {
+    this.initializeForm();
+    this.displayRejectData = true;
+    this.displayVerifyData = false;
+    this.memberVerifyForm.controls['applicationNo'].setValue(event.LoanApplicationNo);
+  }
+  // Close Reject Application Screen 
+  closeRejectOption() {
+    this.displayRejectData = false;
+  }
+
+  // Member Reject data pass 
+  rejectInfo() {
+    if(this.memberVerifyForm.value.selectedRejectCode==0){
+      this.toastr.warning('Please select reject type.!');
+    }
+    else if(this.memberVerifyForm.value.description==""){
+      this.toastr.warning('Please enter rejcet description.');
+    }
+    else{
+      let data = {
+        NoteNo: this.memberVerifyForm.value.selectedRejectCode,
+        NoteDesc: this.memberVerifyForm.value.description,
+        ApplicationNo: this.memberVerifyForm.value.applicationNo,
+      }
+      this.spinner.show();
+      this.verifyLoanApplicationService.RejectLoanApplication(data).pipe(first()).subscribe((x:any)=>{
+        if(x==0){
+          this.toastr.error('Application didn\'t rejected..!');
+        }
+        else{
+          this.toastr.success('Application rejected successfully..!');
+          this.ngOnInit();
+        }
+        this.spinner.hide();
+      })
+    }
+  }
+
+
+  verifyAmountChange(){
+    if(this.memberVerifyForm.value.verifyAmount==""){
+      this.toastr.warning('Please enter a valid verify Amount.');
+      this.memberVerifyForm.controls['verifyAmount'].setValue(this.SelectedLoanData.SacnAmount);
+    }
+    else if(this.memberVerifyForm.value.verifyAmount>this.SelectedLoanData.SacnAmount){
+      this.toastr.warning('Invalid Sanction Amount.');
+      this.memberVerifyForm.controls['verifyAmount'].setValue(this.SelectedLoanData.SacnAmount);
+    }
+    else{
+      let data = {
+        SancAmount: this.memberVerifyForm.value.verifyAmount,
+        AccountType: this.memberVerifyForm.value.accountType,
+        NoOfInstallment: this.memberVerifyForm.value.noOfInstallment
+      }
+      this.spinner.show();
+      this.verifyLoanApplicationService.SancAmountChangeData(data).pipe(first()).subscribe((x:any)=>{
+        this.memberVerifyForm.controls['installmentAmount'].setValue(x.InstallmentAmount);
+        this.memberVerifyForm.controls['lastInstallmentAmount'].setValue(x.LastInstallmentAmount);
+        this.spinner.hide();
+      })
+    }
+  }
+
+  noOfInstallmentChange(){
+    if(this.memberVerifyForm.value.noOfInstallment==""){
+      this.toastr.warning('Please enter a valid No of Installment.');
+      this.memberVerifyForm.controls['verifyAmount'].setValue(this.SelectedLoanData.SacnAmount);
+    }
+    else{
+      let data = {
+        SancAmount: this.memberVerifyForm.value.verifyAmount,
+        AccountType: this.memberVerifyForm.value.accountType,
+        NoOfInstallment: this.memberVerifyForm.value.noOfInstallment
+      }
+      this.spinner.show();
+      this.verifyLoanApplicationService.SancAmountChangeData(data).pipe(first()).subscribe((x:any)=>{
+        this.memberVerifyForm.controls['installmentAmount'].setValue(x.InstallmentAmount);
+        this.memberVerifyForm.controls['lastInstallmentAmount'].setValue(x.LastInstallmentAmount);
+        this.spinner.hide();
+      })
+    }
+  }
+
+  installmentAmountChange(){
+    var check = Number(this.memberVerifyForm.value.verifyAmount) - (Number(this.memberVerifyForm.value.installmentAmount)*(Number(this.memberVerifyForm.value.noOfInstallment)-1));
+    if(check<0){
+      this.toastr.error('Invalid Installment Amount.!');
+      this.memberVerifyForm.controls['installmentAmount'].setValue(this.SelectedLoanData.InstallmentAmount);
+    }else{
+      this.memberVerifyForm.controls['lastInstallmentAmount'].setValue(check);
+    }
+  }
+
+}
