@@ -17,7 +17,7 @@ import { IInterestAccountDetails, IInterestTransactionModel, InterestAccountView
 
   export class BenefitWithdrawalComponent implements OnInit , OnDestroy  {
 
-    interestWithdrawalForm:FormGroup;
+    interestWithdrawalForm:FormGroup; 
   private destroy$: Subject<void> = new Subject<void>();
   public inputHelpData:InterestWithdrawInputHelp=new InterestWithdrawInputHelp();
   public detailsData:InterestWithdrawDataModel=new InterestWithdrawDataModel(); 

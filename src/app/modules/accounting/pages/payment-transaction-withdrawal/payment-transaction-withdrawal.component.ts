@@ -248,7 +248,7 @@ export class PaymentTransactionWithdrawalComponent
         if (data.DivChqBookMSG) {
           this.showModal = true;
         } else {
-          alert("This is false")
+          
         }
       });
   }

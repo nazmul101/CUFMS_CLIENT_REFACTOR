@@ -1,0 +1,184 @@
+<app-accounting-wrapper>
+    <form  [formGroup]="EncashmentForm" class="form-horizontal">
+        <div class="row">
+          <div class="col-xl-8 col-md-8">
+            <div class="card">
+              <div class="card-header bg-primary">
+                <h4 class="card-title text-white mb-0">Encashment Transaction</h4>
+              </div>
+              <div class="card-body">
+                <div class="form-group row">
+                  <label class="col-md-3 col-form-label">A/C Type:<span class="text-danger">*</span></label>
+                  <div class="col-md-2">
+                    <input type="text" class="form-control" formControlName="AccountTypeCode" (change)="onAccountTypeChange(EncashmentForm.value.AccountTypeCode)">
+                  </div>
+                  <div class="col-md-4">
+                    <select class="form-control" formControlName="AccountTypeId"
+                    (change)="onAccountTypeChange(EncashmentForm.value.AccountTypeId)">
+                      <option value="0">-Select-</option>
+                      <option *ngFor="let item of inputHelpData.AccountTypeList" [value]="item.Id">{{item.Description}}
+                      </option>
+                    </select>
+    
+                  </div>
+                </div>
+                <div class="form-group row">
+                  <label class="col-md-3 col-form-label">Old A/c No.:</label>
+                  <div class="col-md-2">
+                      <input type="text" class="form-control" formControlName="OldAccountNo">
+                  </div>
+                  <label class="col-md-2 col-form-label">Manual A/c No.:</label>
+                  <div class="col-md-2">
+                      <input type="text" class="form-control" formControlName="ManualAccountNo">
+                  </div>
+                </div>
+                <div class="form-group row">
+                    <label class="col-md-3 col-form-label">Member No. :<span class="text-danger">*</span></label>
+                    <div class="col-md-2">
+                      <input type="text" class="form-control" formControlName="MemberNo" (change)="onMemberChange()">
+                    </div>
+                    <!-- <label class="col-md-4 col-form-label">{{detailsData.MemberName}}</label> -->
+                  </div>
+      
+            
+              <div class="form-group row">
+                <label class="col-md-3 col-form-label">Account No.:</label>
+                <div class="col-md-4">
+                  <input type="text" class="form-control" formControlName="AccountNo" disabled>
+                </div>
+              </div>
+  
+            
+              <div class="form-group row">
+                <label class="col-md-3 col-form-label">Voucher No. :<span class="text-danger">*</span></label>
+                <div class="col-md-2">
+                  <input type="text" class="form-control" formControlName="VoucherNo" (change)="OnVoucherNoChange()">
+                </div>
+              </div>
+  
+              <div class="form-group row">
+                <label class="col-md-3 col-form-label">Transaction Type:</label>
+                <div class="col-md-2">
+                  <input type="text" class="form-control" formControlName="TransactionTypeCode"  (change)="onTransTypeChange(EncashmentForm.value.TransactionTypeCode)">
+                </div>
+                <div class="col-md-4">
+                  <select class="form-control" formControlName="TransactionTypeId"  (change)="onTransTypeChange(EncashmentForm.value.TransactionTypeId)">
+                    <option value="0">-Select-</option>
+                    <option *ngFor="let item of inputHelpData.TransactionTypeList" [value]="item.Id">{{item.Description}}
+                    </option>
+                  </select>
+  
+                </div>
+              </div>
+
+              <div class="form-group row" *ngIf="EncashmentForm.value.TransactionTypeId==48">
+                <label class="col-md-3 col-form-label">Bank Chq. No. :</label>
+                <div class="col-md-2">
+                  <input type="text" class="form-control" formControlName="BankChequeNo">
+                </div>
+              </div>
+
+              <div class="form-group row" *ngIf="EncashmentForm.value.TransactionTypeId==48">
+                <label class="col-md-3 col-form-label">GL Bank Code:</label>
+                <div class="col-md-2">
+                  <input type="text" class="form-control" formControlName="BankCode"  (change)="onBankChange(EncashmentForm.value.BankCode)">
+                </div>
+                <div class="col-md-6">
+                  <select class="form-control" formControlName="BankId"  (change)="onBankChange(EncashmentForm.value.BankId)">
+                    <option value="0">-Select-</option>
+                    <option *ngFor="let item of inputHelpData.BankList" [value]="item.Id">{{item.Description}}
+                    </option>
+                  </select>
+  
+                </div>
+              </div>
+  
+              <div class="row d-block topSection f-ss-14px" *ngIf="!detailsData?.HasMultipleAccount">
+                <div class="d-flex deposit-account-list-header">
+                  <div class="col-md-2">GL Code</div>
+                  <div class="col-md-4">Name of Account Head</div>
+                  <div class="col-md-4">Description</div>
+                  <div class="col-md-2">Amount</div>
+                </div>
+  
+                <div style="margin-bottom: 10px;" formArrayName="Transactions"
+                  *ngFor="let item of EncashmentForm.get('Transactions')['controls']; let i = index;">
+  
+                    <div class="row" [formGroupName]="i">
+  
+                      <div class="col-md-2">
+                        <input class="form-control" formControlName="GLAccNo" disabled>
+                      </div>
+                      <div class="col-md-4">
+                        <input class="form-control" readonly formControlName="GLAccDesc">
+                      </div>
+                      <div class="col-md-4">
+                        <input class="form-control" formControlName="PayTypeDes" (change)="onItemChange(i, item)">
+                      </div>
+                      <div class="col-md-2">
+                        <input class="form-control" type="text" formControlName="TrnAmount" (change)="onItemChange(i, item)">
+                      </div>
+                      
+                    </div>
+                 
+                </div>
+              </div>
+
+              <table class="table"  *ngIf="detailsData?.HasMultipleAccount">
+                <tr style="background-color: YellowGreen">
+                  <td>A/c Type</td>
+                  <td>A/c Title</td>
+                  <td>A/c No.</td>
+                  <td>Old A/c</td>
+                  <td>Manual A/c</td>
+                  <td>GL Code</td>
+                  <td></td>
+                </tr>
+                <tr
+                  *ngFor="let item of detailsData.GroupAccounts; let i = index"
+                >
+                  <td>{{ item.AccType }}</td>
+                  <td>{{ item.GLAccDesc }}</td>
+                  <td>{{ item.AccNo }}</td>
+                  <td>{{ item.AccOldNumber }}</td>
+                  <td>{{ item.AccPrevNumber }}</td>
+                  <td>{{ item.GLAccNo }}</td>
+                  <td class="gl-help-list-link" (click)="onAccountNoSelect(item.AccNo)">
+                    Select
+                  </td>
+                </tr>
+              </table>
+            </div>
+            </div>
+            <div class="card" style="margin-top: 30px;">
+              <div class="card-body">
+               
+                <div class="form-group row">
+                  <label class="col-md-2 col-form-label">Total Amount :</label>
+                  <div class="col-md-2">
+                    <div class="col-form-label">
+                      <input type="text" class="form-control" disabled formControlName="TotalAmount">
+                    </div>
+                  </div>
+                </div>
+                <div class="form-group row">
+                  <div class="col-md-2">
+                    <button type="button" class="btn btn-primary" (click)="onCreate()">Submit</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <!-- <div class="col-xl-4 col-md-4">
+            <div class="card">
+              <div class="card-header bg-primary">
+                <h4 class="card-title text-white mb-0">A/C Information</h4>
+              </div>
+              <app-ibw-account-details-short-term *ngIf="EncashmentForm.value.AccountTypeId!=315" [aData]="accountDetailsData"></app-ibw-account-details-short-term>
+              <app-ibw-account-details-long-term  *ngIf="EncashmentForm.value.AccountTypeId==315" [aData]="accountDetailsData"></app-ibw-account-details-long-term>
+            </div>
+          </div> -->
+        </div>
+    
+    </form>
+</app-accounting-wrapper>

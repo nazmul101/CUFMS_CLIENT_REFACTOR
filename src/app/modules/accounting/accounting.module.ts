@@ -100,6 +100,11 @@ import { LoanDisbursementComponent } from './pages/loan-disbursement/loan-disbur
 import { LoanDisbursementAccountDetailsComponent } from './pages/loan-disbursement/loan-disbursement-account-details/loan-disbursement-account-details.component';
 import { JournalReportComponent } from './pages/reports/journal-report/journal-report.component';
 import { VerifyLoanApplicationComponent } from './pages/verify-loan-application/verify-loan-application.component';
+import { EncashmentComponent } from './pages/encashment/encashment.component';
+import { CashBookReportComponent } from './pages/reports/cash-book-report/cash-book-report.component';
+import { ProfitAndLossAppropriationComponent } from './pages/profit-and-loss-appropriation/profit-and-loss-appropriation.component';
+import { AdjustmentTransactionsComponent } from './pages/adjustment-transactions/adjustment-transactions.component';
+import { AdjustmentAccountDetailsComponent } from './pages/adjustment-transactions/adjustment-account-details/adjustment-account-details.component';
 
 @NgModule({
   declarations: [
@@ -198,6 +203,11 @@ import { VerifyLoanApplicationComponent } from './pages/verify-loan-application/
     LoanDisbursementAccountDetailsComponent,
     JournalReportComponent,
     VerifyLoanApplicationComponent,
+    CashBookReportComponent,
+    ProfitAndLossAppropriationComponent,
+    AdjustmentTransactionsComponent,
+    AdjustmentAccountDetailsComponent,
+    EncashmentComponent
   ],
   imports: [
     CommonModule,
