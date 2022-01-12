@@ -5,6 +5,7 @@ import { Observable, throwError } from 'rxjs';
 import { retry, catchError, tap, map } from 'rxjs/operators';
 import { environment } from 'src/environments/environment';
 import { ApiResponse } from '../interfaces/api-response';
+import { IdDescription } from '../interfaces/id-description';
 import { AdjustmentAccountViewModel, AdjustmentCreateModel, AdjustmentDataModel, AdjustmentInputHelp, TransResponseModel } from '../modules/accounting/models/adjustment-transaction.model';
 
 @Injectable({
@@ -33,6 +34,14 @@ import { AdjustmentAccountViewModel, AdjustmentCreateModel, AdjustmentDataModel,
 
     public OnTransTypeChange(data:AdjustmentCreateModel): Observable<TransResponseModel> {
       return this.httpClient.post<TransResponseModel>(this.apiAction+"OnTransTypeChange",data).pipe(retry(1));
+    }
+
+    public OnBankChange(data:AdjustmentCreateModel): Observable<TransResponseModel> {
+      return this.httpClient.post<TransResponseModel>(this.apiAction+"OnBankChange",data).pipe(retry(1));
+    }
+
+    public GetTrfHeadDetailCodeList(headCode:number): Observable<IdDescription[]>{
+      return this.httpClient.get<IdDescription[]>(this.apiAction+"GetTrfHeadDetailCodeList?headCode="+headCode);
     }
 
     public onItemChange(data:AdjustmentCreateModel): Observable<TransResponseModel> {
