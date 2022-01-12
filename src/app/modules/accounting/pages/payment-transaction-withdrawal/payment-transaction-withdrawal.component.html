@@ -228,7 +228,7 @@
           </div>
         </div>
 
-        <div class="card" style="margin-top: 30px">
+        <div class="card" style="margin-top: 30px" >
           <div class="card-body">
             <div class="form-group row">
               <label class="col-md-2 col-form-label">Total Amount :</label>
@@ -356,5 +356,29 @@
         <button class="btn btn-danger popup__btn" (click)="hideModal()">No</button>
       </div>
     </div>
+
+    <div
+    *ngIf="trnHistoryData.length != 0"
+    class="mx-auto mt-1 mt-5 col-md-7 set-height"
+  >
+    <table id="Data">
+      <tr>
+        <th>Vch.No.</th>
+        <th>GL Code</th>
+        <th>Name of Account Head</th>
+        <th>Description</th>
+        <th>Debit</th>
+        <th>Trn.Type</th>
+      </tr>
+      <tr *ngFor="let item of trnHistoryData">
+        <td>{{ item.VchNo }}</td>
+        <td>{{ item.GLAccNo }}</td>
+        <td>{{ item.GLAccDesc }}</td>
+        <td>{{ item.TrnType }}</td>
+        <td>{{ item.GLDebitAmt }}</td>
+        <td>{{ item.Discription }}</td>
+      </tr>
+    </table>
+  </div>
   </form>
 </app-accounting-wrapper>
