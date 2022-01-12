@@ -62,6 +62,7 @@ private initializeForm() {
     BankChequeNo:new FormControl(),
     BankCode:new FormControl(''),
     BankId:new FormControl('0'),
+    AccountHeadId:new FormControl('0'),
     TransactionTypeCode:new FormControl(''),
     TransactionTypeId:new FormControl('0'),
     TotalDrAmount:new FormControl(0),
@@ -140,21 +141,37 @@ onTransTypeChange(value:number):void{
   this.adjustmentForm.controls['TransactionTypeId'].setValue(item!=null?item.Id:0);
   this.adjustmentForm.controls['TransactionTypeCode'].setValue(item!=null?item.Id.toString():'');
   var fValue=this.getFormValue();
-  if(fValue.TransactionTypeCode==48)
-    return;
+ 
   this.spinner.show();
   this.pService.OnTransTypeChange(fValue).pipe(takeUntil(this.destroy$)).subscribe(data => {
     this.spinner.hide();
-    this.transactionList=data.Transactions;
+    if(fValue.TransactionTypeCode!=3){
+      this.inputHelpData.BankList=data.GlContraList;
+    }
+    else{
+      this.inputHelpData.BankList=[];
+      this.inputHelpData.AccountHeadList=data.GlContraList;
+    }
+    
     if(!data.Success){
       this.toaster.warning(data.Message);
       return;
     }
+     if(fValue.TransactionTypeCode==48 || fValue.TransactionTypeCode==3)
+      return;
+    this.transactionList=data.Transactions;
     this.ReloadTransactions(data.Transactions);
     this.isDisabled=true;
     });
 }
 
+onAccountHeadChange(value:number):void{
+  this.spinner.show();
+  this.pService.GetTrfHeadDetailCodeList(value).pipe(takeUntil(this.destroy$)).subscribe(data => {
+    this.spinner.hide();
+    this.inputHelpData.BankList=data;
+    });
+}
 
 private getFormValue():AdjustmentCreateModel{
   var fValue=this.adjustmentForm.value as AdjustmentCreateModel;
@@ -169,7 +186,7 @@ onBankChange(value:number):void{
   this.adjustmentForm.controls['BankCode'].setValue(item!=null?item.Id.toString():'');
   this.spinner.show();
   var fValue=this.getFormValue();
-  this.pService.OnTransTypeChange(fValue).pipe(takeUntil(this.destroy$)).subscribe(data => {
+  this.pService.OnBankChange(fValue).pipe(takeUntil(this.destroy$)).subscribe(data => {
     this.spinner.hide();
     this.transactionList=data.Transactions;
     if(!data.Success){

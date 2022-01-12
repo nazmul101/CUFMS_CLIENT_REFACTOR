@@ -2,10 +2,12 @@ import { IdDescription } from "src/app/interfaces/id-description";
 
 
 export class AdjustmentInputHelp{
-    AccountTypeList: IdDescription[];
-    TransactionTypeList: IdDescription[];
-    BankList:IdDescription[];
-    Transactions: IAdjustmentTransactionModel[];
+    UserCashCode?:string
+    AccountTypeList: IdDescription[]
+    TransactionTypeList: IdDescription[]
+    BankList:IdDescription[]
+    AccountHeadList:IdDescription[]
+    Transactions: IAdjustmentTransactionModel[]
 }
 
 
@@ -41,6 +43,7 @@ export class AdjustmentDataModel{
 }
 
 export interface AdjustmentCreateModel{
+    UserCashCode?:string
     AccountTypeCode?:string
     AccountTypeId?:number
     AccountNo?:string
@@ -83,6 +86,7 @@ export interface TransResponseModel{
     Success?:boolean
     Message?:string
     Transactions?:IAdjustmentTransactionModel[]
+    GlContraList?: IdDescription[]
 }
 
 export interface IAdjustmentAccountDetails{

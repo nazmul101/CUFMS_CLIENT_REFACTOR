@@ -30,6 +30,7 @@
                         type="text"
                         class="form-control"
                         formControlName="OldAccountNo"
+                        disabled
                       />
                     </div>
                     <label class="col-md-2 col-form-label">Manual A/c No.:</label>
@@ -38,6 +39,7 @@
                         type="text"
                         class="form-control"
                         formControlName="ManualAccountNo"
+                        disabled
                       />
                     </div>
                   </div>
@@ -78,19 +80,21 @@
                 </div>
               </div>
 
-              <div class="form-group row" *ngIf="adjustmentForm.value.TransactionTypeId==48">
-                <label class="col-md-3 col-form-label">Bank Chq. No. :</label>
-                <div class="col-md-2">
-                  <input type="text" class="form-control" formControlName="BankChequeNo">
-                </div>
-              </div>
 
-              <div class="form-group row" *ngIf="adjustmentForm.value.TransactionTypeId==48">
-                <label class="col-md-3 col-form-label">GL Contra Code:</label>
+              <div class="form-group row">
+                <label class="col-md-3 col-form-label">GL Contra Code:<span class="text-danger">*</span></label>
                 <div class="col-md-2">
                   <input type="text" class="form-control" formControlName="BankCode"  (change)="onBankChange(adjustmentForm.value.BankCode)">
                 </div>
-                <div class="col-md-6">
+                <div class="col-md-2" *ngIf="adjustmentForm.value.TransactionTypeId==3" >
+                  <select class="form-control" formControlName="AccountHeadId"  (change)="onAccountHeadChange(adjustmentForm.value.AccountHeadId)">
+                    <option value="0">-Select Header Code-</option>
+                    <option *ngFor="let item of inputHelpData.AccountHeadList" [value]="item.Id">{{item.Description}}
+                    </option>
+                  </select>
+  
+                </div>
+                <div class="col-md-4">
                   <select class="form-control" formControlName="BankId"  (change)="onBankChange(adjustmentForm.value.BankId)">
                     <option value="0">-Select-</option>
                     <option *ngFor="let item of inputHelpData.BankList" [value]="item.Id">{{item.Description}}
