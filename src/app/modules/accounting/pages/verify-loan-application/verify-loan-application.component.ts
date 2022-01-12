@@ -49,18 +49,20 @@ export class VerifyLoanApplicationComponent implements OnInit {
   ngOnInit(): void {
     this.getLoanApplicationData();
     this.initializeForm();
+    this.displayRejectData = false;
+    this.displayVerifyData = false;
   }
   private initializeForm() {
     this.memberVerifyForm = new FormGroup({
       selectedVerifyCode: new FormControl("0"),
       selectedRejectCode: new FormControl("0"),
-      stepOfLoan: new FormControl({value:"", disabled:true}),
-      previousPerformence: new FormControl({value:"", disabled:true}),
-      totalDeposit: new FormControl({value:"", disabled:true}),
+      stepOfLoan: new FormControl(""),
+      previousPerformence: new FormControl(""),
+      totalDeposit: new FormControl(""),
       verifyAmount: new FormControl(""),
       noOfInstallment: new FormControl(""),
       installmentAmount: new FormControl(""),
-      lastInstallmentAmount: new FormControl({value:"", disabled:true}),
+      lastInstallmentAmount: new FormControl(""),
       description: new FormControl(""),
       applicationNo: new FormControl(""),
       accountType: new FormControl(""),
@@ -145,6 +147,7 @@ export class VerifyLoanApplicationComponent implements OnInit {
         }
         else{
           this.toastr.success('Application verified successfully..!');
+          this.displayVerifyData = false;
           this.ngOnInit();
         }
         this.spinner.hide();
@@ -161,7 +164,7 @@ export class VerifyLoanApplicationComponent implements OnInit {
       this.toastr.success("Verifiyed Application No " + this.ApplicationNoVerify, "Success");
     }, err => {
       this.spinner.hide();
-    })
+    });
   }
 
 

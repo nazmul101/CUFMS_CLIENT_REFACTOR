@@ -44,11 +44,11 @@
             <table id="Data2">
                 <tr>
                     <td>Steps of Loan:</td>
-                    <td> <input class="form-control" formControlName="stepOfLoan" type="text"> </td>
+                    <td> <input class="form-control" formControlName="stepOfLoan" type="text" readonly> </td>
                     <td>Previous Performence:</td>
-                    <td> <input class="form-control" formControlName="previousPerformence" type="text"> </td>
+                    <td> <input class="form-control" formControlName="previousPerformence" type="text" readonly> </td>
                     <td>Total Deposit:</td>
-                    <td> <input class="form-control" formControlName="totalDeposit" type="text"> </td>
+                    <td> <input class="form-control" formControlName="totalDeposit" type="text" readonly> </td>
                     <td>
                         <button class="buttons btn btn-primary" data-toggle="modal" data-target="#exampleModal">Details</button>
                     </td>
@@ -61,7 +61,7 @@
                     <td>Installment Amount:</td>
                     <td> <input class="form-control" formControlName="installmentAmount"(change)="installmentAmountChange()" type="text"> </td>
                     <td>Last Installment Amount:</td>
-                    <td> <input class="form-control" formControlName="lastInstallmentAmount" type="text"> </td>
+                    <td> <input class="form-control" formControlName="lastInstallmentAmount" type="text" readonly> </td>
                 </tr>
             </table>
         </div>
