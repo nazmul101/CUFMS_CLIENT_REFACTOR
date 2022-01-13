@@ -1,9 +1,10 @@
 <app-house-keeping-wrapper>
-    <p class="mt-1 bg-dark title mx-auto col-md-10">
-        SMS Control Information</p>
+
     <!-- [formGroup]='TransactionCodeForm' -->
-    <form  novalidate class="mx-auto mt-1 mt-5 border col-md-9 main-container">
-    <div *ngIf="dataList.length != 0" class="mx-auto mt-1 mt-5 col-md-11">
+    <form  novalidate class="mx-auto  border col-md-7 main-container">
+        <p class="bg-dark mx-auto title col-md-11">
+            SMS Control Information</p>
+    <div *ngIf="dataList.length != 0" class="mx-auto mt-1 col-md-11">
         <table id="Data">
             <tr>
                 <th>Select</th>
@@ -58,7 +59,7 @@
         </table>
     </div>
     <div class="buttons">
-        <button  type="button" (click)="insertData()" class="btn">Save</button>
+        <button  type="button" (click)="insertData()" class="btn ml-5">Save</button>
         <button type="button" (click)="allMark()" class="ml-5 btn">All Mark</button>
         <button type="button" (click)="allUnMark()" class="ml-5 btn">All Un-Mark</button>
         <button type="button" (click)="exitPage()"  class="ml-5 btn">Exit</button>

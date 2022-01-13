@@ -2,7 +2,7 @@
     border: solid 2px red;
   }
   .main-container {
-      padding: 25px;
+      padding: 10px;
     }
     
     .title {
@@ -21,14 +21,9 @@
       margin-left: 30px !important;
     }
     
-    .buttons {
-      margin-top: 15px;
-      margin-left: 145px;
-    }
     
     .btn {
-      padding: 8px 35px !important;
-      border-radius: 37px !important;
+      padding: 4px 30px !important;
       transition: 0.7s ease-in;
       background: #0069AA;
       color: #fff;

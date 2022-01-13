@@ -1,5 +1,5 @@
 <app-house-keeping-wrapper>
-    <form [formGroup]='CustomerServiceForm' class="mx-auto mt-1 mt-5 border col-md-10 main-container">
+    <form [formGroup]='CustomerServiceForm' class="mx-auto border col-md-7 main-container">
         <p class="mt-1 bg-dark title">
             Parameter Maintenance - Customer Service</p>
         <div class="form-row ml-0 mt-2">
@@ -90,9 +90,9 @@
         </div>
         <div *ngIf="accTypeData.RoundFlagVisible" class="form-row ml-0 mt-2">
             <label class="col-md-3">Amount Rounding Flag:</label>
-            <div class=" form-group ml-4 pl-2 col-md-6">
+            <div class="form-group col-md-6">
                 <!-- (change)="selectChangeHandler($event)" -->
-                <select formControlName="RoundFlag" class="form-control  mt-0 pt-0">
+                <select formControlName="RoundFlag" class="form-control  desc-input mt-0 pt-0">
                     <option value="0" class="mt-0 pt-0">-Select-</option>
                     <option *ngFor="let item of enumData.RoundFlagEnum"  [value]="item.Id" class="mt-0 pt-0"> {{item.Description}} 
                     </option>
@@ -106,17 +106,17 @@
             </div>
         </div>
         <div *ngIf="accTypeData.AccProcFeesVisible" class="form-row ml-0 mt-2">
-            <label class="col-md-3 mr-0 pr-0" for="inputDesc">Service Charge Amt.:</label>
-            <div class=" form-group pl-0 ml-1 col-md-6">
+            <label class="col-md-3 " for="inputDesc">Service Charge Amt.:</label>
+            <div class=" form-group pl-0 col-md-6 ml-1">
                 <input formControlName="AccProcFees" type="text"  name="AccType" class="form-control desc-input mt-0 pt-0">
             </div>
         </div>
         <div *ngIf="accTypeData.AccProcFlagVisible" class="form-row ml-0 mt-2">
             <label class="col-md-3">Service Charge Deb. Flag:</label>
-            <div class=" form-group ml-4 pl-2 col-md-6">
+            <div class=" form-group col-md-6">
                 <!-- (change)="selectChangeHandler($event)" -->
-                <select formControlName="AccProcFlag" class="form-control  mt-0 pt-0">
-                    <option value="0" class="mt-0 pt-0">-Select-</option>
+                <select formControlName="AccProcFlag" class="form-control  mt-0 pt-0 desc-input">
+                    <option value="0" class="mt-0 pt-0  ">-Select-</option>
                     <option *ngFor="let item of enumData.YesNoEnum"  [value]="item.Id" class="mt-0 pt-0"> {{item.Description}} 
                     </option>
                 </select>
@@ -153,20 +153,20 @@
         </div>
         <div *ngIf="accTypeData.MandatoryDepFlagVisible" class="form-row ml-0 mt-2">
             <label class="col-md-3">Mandatory Deposit Flag:</label>
-            <div class=" form-group pl-3 ml-3 col-md-6">
+            <div class="form-group col-md-6">
                 <!-- (change)="selectChangeHandler($event)" -->
-                <select formControlName="MandatoryDepFlag" class="form-control  mt-0 pt-0">
+                <select formControlName="MandatoryDepFlag" class="form-control desc-input mt-0 pt-0">
                     <option value="0" class="mt-0 pt-0">-Select-</option>
                     <option *ngFor="let item of enumData.YesNoEnum"  [value]="item.Id" class="mt-0 pt-0"> {{item.Description}}
                     </option>
                 </select>
             </div>
         </div>
-        <div *ngIf="accTypeData.AutoDepositFlagVisible" class="form-row ml-0 mt-2">
+        <div *ngIf="accTypeData.AutoDepositFlagVisible" class="form-row  mt-2">
             <label class="col-md-3">Auto Deposit Flag:</label>
-            <div class=" form-group ml-4 pl-2 col-md-6">
+            <div class=" form-group col-md-6">
                 <!-- (change)="selectChangeHandler($event)" -->
-                <select formControlName="AutoDepositFlag" class="form-control  mt-0 pt-0">
+                <select formControlName="AutoDepositFlag" class="form-control desc-input mt-0 pt-0">
                     <option value="0" class="mt-0 pt-0">-Select-</option>
                     <option *ngFor="let item of enumData.YesNoEnum"  [value]="item.Id" class="mt-0 pt-0"> {{item.Description}}
                     </option>
@@ -329,9 +329,9 @@
             <button class="mt-0 pl-2 ml-2 btn" (click)="slabData()" type="button">Slab Maintain</button>
         </div>
         
-        <div class="buttons">
-            <button *ngIf="!accTypeData.BtnUpdate" type="button"  class="btn">Submit</button>
-            <button *ngIf="accTypeData.BtnUpdate" (click)="updateData()" type="button" class="btn">Update</button>
+        <div class="buttons col-md-6 mx-auto">
+            <button *ngIf="!accTypeData.BtnUpdate" type="button"  class="btn ml-4">Submit</button>
+            <button *ngIf="accTypeData.BtnUpdate" (click)="updateData()" type="button" class="btn ml-4">Update</button>
             <button type="button" (click)="exitPage()" class="ml-5 btn">Exit</button>
         </div>
     </form>

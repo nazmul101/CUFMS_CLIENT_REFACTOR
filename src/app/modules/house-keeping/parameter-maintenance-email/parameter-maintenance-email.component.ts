@@ -104,10 +104,10 @@ export class ParameterMaintenanceEmailComponent implements OnInit {
       this.houseKeepingService.DeleteEmailData(item.Id).pipe(first()).subscribe((x: any) => {
         if(x==1){
           this.ngOnInit();
-          this.toastr.success("Data Submitted Successfully.!", "Success");
+          this.toastr.success("Data Deleted Successfully.!", "Success");
         }
         else{
-          this.toastr.error("Error Data didn't submitted!", "Error");
+          this.toastr.error("Error Data didn't Deleted!", "Error");
         }
         this.spinner.hide();
       }, err => {

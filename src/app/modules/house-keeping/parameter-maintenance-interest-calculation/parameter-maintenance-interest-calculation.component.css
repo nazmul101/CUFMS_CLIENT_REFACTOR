@@ -2,14 +2,14 @@
     border: solid 2px red;
   }
   .main-container {
-      padding: 25px;
+      padding: 10px;
     }
     
     .title {
       background: #0069AA !important;
       color: #fff;
       font-weight: 600;
-      padding: 8px !important;
+      padding: 2px !important;
     }
     
     input {
@@ -22,13 +22,11 @@
     }
     
     .buttons {
-      margin-top: 15px;
-      margin-left: 145px;
+      margin-top: 4px;
     }
     
     .btn {
-      padding: 8px 35px !important;
-      border-radius: 37px !important;
+      padding: 4px 30px !important;
       transition: 0.7s ease-in;
       background: #0069AA;
       color: #fff;
@@ -44,15 +42,11 @@
       border-collapse: collapse;
       width: 100%;
     }
-    
-    .set-height{
-      height: 310px;
-      overflow-x: auto;
-    }
+  
     
     #Data td, #Data th {
       border: 1px solid #ddd;
-      padding: 8px;
+      padding: 4px 3px;
     }
     
     #Data tr:nth-child(even) {

@@ -1,24 +1,28 @@
 .main-container {
-  padding: 25px;
+  padding: 10px;
 }
 
 .title {
   background: #0069aa !important;
   color: #fff;
   font-weight: 600;
-  padding: 8px !important;
+  padding: 2px !important;
+}
+label{
+  padding: 2px !important;
 }
 input {
   box-shadow: none !important;
 }
-
+.btn-first{
+  margin-left: 65px;
+}
 .btn {
-  margin-top: 10px;
-  padding: 8px 30px !important;
+  margin-top: 4px;
+  padding: 4px 30px !important;
   transition: 0.7s ease-in;
   background: #0069aa;
   color: #fff;
-  margin-left: 10px;
   margin-bottom: 10px;
 }
 
@@ -26,7 +30,9 @@ input {
   outline: none !important;
   box-shadow: none !important;
 }
-
+.desc-input{
+  margin-left: 3px;
+}
 #Data {
   font-family: Arial, Helvetica, sans-serif;
   border-collapse: collapse;
@@ -34,13 +40,14 @@ input {
 }
 
 .set-height{
-  height: 450px;
+  height: 310px;
   overflow-x: auto;
+  padding: 0px !important;
 }
 
 #Data td, #Data th {
   border: 1px solid #ddd;
-  padding: 8px;
+  padding: 6px 0px;
   text-align: center;
 }
 
@@ -57,8 +64,8 @@ input {
 }
 
 #Data th {
-  padding-top: 12px;
-  padding-bottom: 12px;
+  padding-top: 5px;
+  padding-bottom: 5px;
   text-align: left;
   background-color: #0069AA;
   color: white;
@@ -66,7 +73,7 @@ input {
 }
 @media screen and (max-width: 768px) {
   .btn {
-    padding: 8px 30px !important;
+    padding: 4px 30px !important;
     margin-left: 5px;
     margin-bottom: 10px;
     font-size: 12px;

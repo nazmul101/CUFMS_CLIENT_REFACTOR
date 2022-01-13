@@ -1,10 +1,10 @@
 <app-house-keeping-wrapper>
-    <form [formGroup]="EditUserForm" class="mx-auto mt-5 border col-md-10 main-container">
+    <form [formGroup]="EditUserForm" class="mx-auto mt-2 border col-md-8 main-container">
         <p class="mt-1 bg-dark title">
             Edit User Id</p>
         <div class="form-row">
             <label for="IdsNo" class="col-sm-5 col-form-label">Ids No:</label>
-            <div class="form-group col-sm-4">
+            <div class="form-group col-sm-6">
                 <input type="text" class="form-control ml-2" id="IDNumber" formControlName="IdsNo" name="IDNumber"
                     (focusout)="changeSelectValue($event)" />
             </div>
@@ -102,12 +102,12 @@
                 <input type="text" class="form-control" id="transactionamount" formControlName="LIdsTrfDebit" />
             </div>
         </div>
-        <div class="buttons col-md-7 ml-auto mt-4">
+        <div class="buttons col-md-7 ml-auto">
             <button type="button" (click)="UpdateUserInfo()" class="btn">Update Info</button>
-            <button type="button" (click)="moduleList()" class="btn">Show Id Info</button>
+            <button type="button" (click)="moduleList()" class="btn ml-3">Show Id Info</button>
         </div>
     </form>
-    <div *ngIf="modulelist.length != 0" class="mx-auto mt-1 mt-5 col-md-5 set-height">
+    <div *ngIf="modulelist.length != 0" class="mx-auto set-height col-md-8 ">
         <table id="Data">
             <tr>
                 <th>Code</th>

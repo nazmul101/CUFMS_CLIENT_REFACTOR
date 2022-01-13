@@ -1,27 +1,30 @@
 .main-container {
-  padding: 25px;
+  padding: 10px;
 }
 
 .title {
-  background: #0069AA !important;
+  background: #0069aa !important;
   color: #fff;
   font-weight: 600;
-  padding: 8px !important;
+  padding: 2px !important;
+}
+label {
+  padding: 2px !important;
 }
 
-.marginLeft__20{
+.marginLeft__20 {
   margin-left: 20px;
 }
-.marginLeft__9{
+.marginLeft__9 {
   margin-left: 9px;
 }
 
 .buttons {
-  margin-top: 10px;
+  margin-top: 4px;
   margin-left: 85px;
 }
 .btn {
-  padding: 8px 30px !important;
+  padding: 4px 30px !important;
   transition: 0.7s ease-in;
   background: #0069aa;
   color: #fff;
@@ -40,14 +43,16 @@
   width: 100%;
 }
 
-.set-height{
+.set-height {
   height: 350px;
   overflow-x: auto;
+  padding: 0px !important;
 }
 
-#Data td, #Data th {
+#Data td,
+#Data th {
   border: 1px solid #ddd;
-  padding: 8px;
+  padding: 6px 0px;
   text-align: center;
 }
 
@@ -60,22 +65,21 @@
 }
 
 #Data th {
-  padding-top: 12px;
-  padding-bottom: 12px;
+  padding-top: 5px;
+  padding-bottom: 5px;
   text-align: left;
-  background-color: #0069AA;
+  background-color: #0069aa;
   color: white;
   text-align: center;
 }
 @media screen and (max-width: 768px) {
   .btn {
-    padding: 8px 20px !important;
-    
-    margin-bottom: 10px;
+    padding: 4px 30px !important;
+
+    margin-bottom: 4px;
     font-size: 12px;
   }
   .buttons {
     margin-left: 0px;
   }
 }
-
