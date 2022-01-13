@@ -1,6 +1,13 @@
 <app-accounting-wrapper [formGroup]='memberVerifyForm'>
     <h4 class="border p-3 text-center">Verify Loan Application</h4>
-    <form class="mx-auto mt-1 mt-5 border col-md-12 main-container">
+    <div *ngIf="!VerifyDataList.length" class="mx-auto mt-1 mt-5 border col-md-12 main-container">
+        <div class="my-5">
+            <h2 class="text-center">
+                No application to verify..!!
+            </h2>
+        </div>
+    </div>
+    <form *ngIf="VerifyDataList.length" class="mx-auto mt-1 mt-5 border col-md-12 main-container">
         <h5 class="text-center p-1">Verify - Spooler</h5>
         <div class="mx-auto  mt-5 mb-3 col-md-12 infoTable">
             <table id="Data">
