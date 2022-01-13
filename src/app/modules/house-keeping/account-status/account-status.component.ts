@@ -34,7 +34,7 @@ export class AccountStatusComponent implements OnInit {
   private initializeForm(){
     this.submitButtonText="Submit";
     this.AccountStatusCodeForm = new FormGroup({
-      AccStatusCode: new FormControl(""),
+      AccStatusCode: new FormControl("", [Validators.required]),
       selectedOptionCode: new FormControl("0"),
       AccStatusDescription: new FormControl("", [Validators.required])
     });
@@ -99,8 +99,8 @@ public getTableReportData(){
   //Insert and Update data 
   
   saveOrUpdate = () => {
-    if (this.AccountStatusCodeForm.value.AccStatusDescription == '') {
-      this.toastr.warning('You Must Fillup Description Field !', 'Warning');
+    if (this.AccountStatusCodeForm.invalid) {
+      this.toastr.warning('You Must Fillup Required Field !', 'Warning');
     } else{
     this.spinner.show();
     var formValue=this.AccountStatusCodeForm.value;

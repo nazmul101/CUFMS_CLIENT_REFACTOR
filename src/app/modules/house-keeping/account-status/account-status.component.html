@@ -2,7 +2,7 @@
 <form [formGroup]='AccountStatusCodeForm' novalidate class="mx-auto  mt-3 border col-md-6 main-container">
   <p class="mt-1 bg-dark title"> Account Status Maintenance</p>
   <div class="form-row">
-      <label>Account Status Code:</label>
+      <label>Account Status Code:</label><span class="text-danger">*</span>
       <div class="form-group col-md-4">
           <input type="text" (focusout)="changeSelectValue($event)" class="form-control" id="AccStatusCode"
               formControlName="AccStatusCode" name="AccStatusCode">
@@ -17,14 +17,14 @@
   </div>
   <div class="form-row">
       <label for="inputDesc">Description:</label><span class="text-danger">*</span>
-      <div class="pl-2 form-group col-md-6">
+      <div class="pl-3 form-group col-md-6">
           <input type="text" formControlName="AccStatusDescription" class="form-control desc-input" id="inputDesc">
           <div *ngIf="AccountStatusCodeForm.controls['AccStatusDescription'].invalid && AccountStatusCodeForm.controls['AccStatusDescription'].touched" class="text-danger ml-4">Required*</div>
 
         </div>
   </div>
-  <div class="buttons col-md-11 mx-auto">
-      <button type="button" (click)="saveOrUpdate()" class="btn">{{submitButtonText}}</button>
+  <div class="buttons col-md-8 mx-auto">
+      <button type="button" (click)="saveOrUpdate()" class="btn ml-4">{{submitButtonText}}</button>
       <button (click)="getTableReportData()" class="ml-5 btn">View</button>
   </div>
 </form>
