@@ -103,7 +103,7 @@
             </div>
         </div>
         <div class="buttons col-md-7 ml-auto">
-            <button type="button" (click)="UpdateUserInfo()" class="btn">Update Info</button>
+            <button type="button" (click)="UpdateUserInfo()" class="btn">Update Info  <i class="fa fa-spinner fa-spin" *ngIf="loading"></i></button>
             <button type="button" (click)="moduleList()" class="btn ml-3">Show Id Info</button>
         </div>
     </form>

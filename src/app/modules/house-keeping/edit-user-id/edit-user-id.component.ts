@@ -17,6 +17,7 @@ export class EditUserIdComponent implements OnInit {
   glcashcodelist = [];
   EditUserForm: FormGroup;
   selectedCode: any = null;
+  public loading: boolean = false;
 
   constructor(
     private houseKeepingService: HouseKeepingService,
@@ -209,12 +210,16 @@ export class EditUserIdComponent implements OnInit {
         .pipe(first())
         .subscribe(
           (x: any) => {
-            this.initializeForm();
-            this.spinner.hide();
-            this.toastr.success('Information Updated !', 'Success');
+            if ((x.Success = true)) {
+              this.initializeForm();
+              this.spinner.hide();
+              this.toastr.success('Information Updated !', 'Success');
+            } else {
+              this.loading = true;
+            }
           },
           (err) => {
-            this.spinner.hide();
+            this.loading = true;
             this.toastr.error('Something Went Wrong !', 'Error');
           }
         );

@@ -2,7 +2,7 @@
   <form [formGroup]="MenuAccessibilityControlForm" class="mx-auto mt-3 border col-md-6 main-container">
     <p class="mt-1 bg-dark title">General User Accessibility</p>
     <div class="form-row">
-      <label class="col-md-2">ID No.</label>
+      <label class="col-md-2">ID No. <span class="text-danger">*</span></label>
       <div class="form-group col-md-4 ml-2">
         <input type="text" class="form-control desc-input" id="IDNumber" formControlName="IdsNo" name="IDNumber"
           (focusout)="changeSelectValue($event)" />

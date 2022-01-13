@@ -1,6 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { FormControl, FormGroup, Validators } from '@angular/forms';
 import { NgxSpinnerService } from 'ngx-spinner';
+import { ToastrService } from 'ngx-toastr';
 import { first } from 'rxjs/operators';
 import { HouseKeepingService } from '../house-keeping.service';
 
@@ -18,7 +19,8 @@ export class AddNewUserComponent implements OnInit {
 
   constructor(
     private houseKeepingService: HouseKeepingService,
-    private spinner: NgxSpinnerService
+    private spinner: NgxSpinnerService,
+    private toastr: ToastrService
   ) {}
 
   ngOnInit(): void {
@@ -107,10 +109,12 @@ export class AddNewUserComponent implements OnInit {
         (x: any) => {
           this.initializeForm();
           this.GetUserList();
+          this.toastr.success('User Added Successfully !', 'Success');
           this.spinner.hide();
         },
         (err) => {
           this.spinner.hide();
+          this.toastr.error('Something Went Wrong !', 'Error');
         }
       );
   };
