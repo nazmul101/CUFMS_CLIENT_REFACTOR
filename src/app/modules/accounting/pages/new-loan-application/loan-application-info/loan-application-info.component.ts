@@ -102,6 +102,7 @@ export class LoanApplicationInfoComponent implements OnInit , OnDestroy {
     this.spinner.show();
     this.applicationService.GetLoanMemberDetails(fValue.LoanMemberNo,fValue.LoanAccountTypeCode,this.shareGuranteeNo,this.shareGuaranteeMonth).pipe(takeUntil(this.destroy$)).subscribe(data => {
       console.log(data);
+      this.loanInfoForm.controls['MemType'].setValue(data.MemType);
       if(!data.Success){
         this.toaster.warning(data.Message);
       }
