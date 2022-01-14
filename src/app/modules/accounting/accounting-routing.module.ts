@@ -82,6 +82,7 @@ import { JournalReportComponent } from './pages/reports/journal-report/journal-r
 import { CashBookReportComponent } from './pages/reports/cash-book-report/cash-book-report.component';
 import { ProfitAndLossAppropriationComponent } from './pages/profit-and-loss-appropriation/profit-and-loss-appropriation.component';
 import { AdjustmentTransactionsComponent } from './pages/adjustment-transactions/adjustment-transactions.component';
+import { DailyTransactionVoucherReportComponent } from './pages/reports/daily-transaction-voucher-report/daily-transaction-voucher-report.component';
 
 const routes: Routes = [
   { path: '', component: AccountingComponent },
@@ -354,6 +355,10 @@ const routes: Routes = [
   {
     path: 'adjustment-transactions',
     component: AdjustmentTransactionsComponent,
+  },
+  {
+    path: 'daily-transaction-voucher-report',
+    component: DailyTransactionVoucherReportComponent,
   },
 ];
 

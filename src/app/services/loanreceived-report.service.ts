@@ -41,6 +41,14 @@ export class LoanReceivedReportService {
     );
   }
 
+  public GetVchInfo(vdata: any, fdata: any, pdata: any) {
+    return this.httpClient.get(
+      createUrl(
+        `Reports/LoanReceived/GetVchInfo?vchNo=${vdata}&vchFlag=${fdata}&processDate=${pdata}`
+      )
+    );
+  }
+
   private handleError(err: HttpErrorResponse) {
     let errorMessage = '';
     if (err.error instanceof ErrorEvent) {
