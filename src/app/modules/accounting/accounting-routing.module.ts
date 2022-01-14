@@ -84,6 +84,7 @@ import { EncashmentComponent } from './pages/encashment/encashment.component';
 import { CashBookReportComponent } from './pages/reports/cash-book-report/cash-book-report.component';
 import { ProfitAndLossAppropriationComponent } from './pages/profit-and-loss-appropriation/profit-and-loss-appropriation.component';
 import { AdjustmentTransactionsComponent } from './pages/adjustment-transactions/adjustment-transactions.component';
+import { ApproveLoanApplicationComponent } from './pages/approve-loan-application/approve-loan-application.component';
 
 const routes: Routes = [
   { path: '', component: AccountingComponent },
@@ -361,6 +362,10 @@ const routes: Routes = [
   {
     path: 'adjustment-transactions',
     component: AdjustmentTransactionsComponent,
+  },
+  {
+    path:'approve-loan-application',
+    component: ApproveLoanApplicationComponent,
   },
 ];
 
