@@ -169,15 +169,14 @@
               </div>
             </div>
           </div>
-          <!-- <div class="col-xl-4 col-md-4">
+          <div class="col-xl-4 col-md-4">
             <div class="card">
               <div class="card-header bg-primary">
                 <h4 class="card-title text-white mb-0">A/C Information</h4>
               </div>
-              <app-ibw-account-details-short-term *ngIf="EncashmentForm.value.AccountTypeId!=315" [aData]="accountDetailsData"></app-ibw-account-details-short-term>
-              <app-ibw-account-details-long-term  *ngIf="EncashmentForm.value.AccountTypeId==315" [aData]="accountDetailsData"></app-ibw-account-details-long-term>
+              <app-encashment-account-info [accInfo]="accountDetailsData"></app-encashment-account-info>
             </div>
-          </div> -->
+          </div>
         </div>
     
     </form>
