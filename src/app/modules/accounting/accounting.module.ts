@@ -105,6 +105,9 @@ import { CashBookReportComponent } from './pages/reports/cash-book-report/cash-b
 import { ProfitAndLossAppropriationComponent } from './pages/profit-and-loss-appropriation/profit-and-loss-appropriation.component';
 import { AdjustmentTransactionsComponent } from './pages/adjustment-transactions/adjustment-transactions.component';
 import { AdjustmentAccountDetailsComponent } from './pages/adjustment-transactions/adjustment-account-details/adjustment-account-details.component';
+import { ApproveLoanApplicationComponent } from './pages/approve-loan-application/approve-loan-application.component';
+import { DailyTransactionVoucherReportComponent } from './pages/reports/daily-transaction-voucher-report/daily-transaction-voucher-report.component';
+import { MemberDepositQueryComponent } from './pages/member-deposit-query/member-deposit-query.component';
 
 @NgModule({
   declarations: [
@@ -207,7 +210,11 @@ import { AdjustmentAccountDetailsComponent } from './pages/adjustment-transactio
     ProfitAndLossAppropriationComponent,
     AdjustmentTransactionsComponent,
     AdjustmentAccountDetailsComponent,
-    EncashmentComponent
+    EncashmentComponent,
+    ApproveLoanApplicationComponent,
+    DailyTransactionVoucherReportComponent,
+    EncashmentComponent,
+    MemberDepositQueryComponent,
   ],
   imports: [
     CommonModule,
