@@ -178,27 +178,27 @@ export class DailyTransactionVoucherReportComponent
     if (vchNo === '') {
       this.toastr.error('Please Input Voucher No!', 'Error');
     } else {
-      // if (this.VoucherDetailsList.MemNo == null) {
-      //   this.toastr.error('Voucher Not Avaiable!', 'Error');
-      // } else {
-      this.spinner.show();
-      this.setParameter();
-      //this.spinner.show();
-      this.displayIFrame = true;
-      console.log(this.reportModel);
-      this.aService
-        .getReportToken(this.reportModel)
-        .pipe(takeUntil(this.destroy$))
-        .subscribe(
-          (x) => {
-            this.setIframe(x);
-            this.spinner.hide();
-          },
-          (err) => {
-            this.spinner.hide();
-          }
-        );
-      //}
+      if (this.VoucherDetailsList.MemNo == null) {
+        this.toastr.error('Voucher Not Avaiable!', 'Error');
+      } else {
+        this.spinner.show();
+        this.setParameter();
+        //this.spinner.show();
+        this.displayIFrame = true;
+        console.log(this.reportModel);
+        this.aService
+          .getReportToken(this.reportModel)
+          .pipe(takeUntil(this.destroy$))
+          .subscribe(
+            (x) => {
+              this.setIframe(x);
+              this.spinner.hide();
+            },
+            (err) => {
+              this.spinner.hide();
+            }
+          );
+      }
     }
   };
 
