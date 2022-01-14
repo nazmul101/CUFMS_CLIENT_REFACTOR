@@ -23,6 +23,7 @@ import { LoanInfoReportService } from 'src/app/services/loan-info-report.service
 import { MemberDetailsCode } from 'src/app/interfaces/loan-info-report';
 import { UserModule, UserInfo } from 'src/app/Models/Common.model';
 import { VoucherDetailsModel } from 'src/app/interfaces/transaction-voucher-report';
+import { EditLoanAccountService } from 'src/app/services/edit-loan-account.service';
 
 @Component({
   selector: 'app-daily-transaction-voucher-report',
@@ -42,6 +43,8 @@ export class DailyTransactionVoucherReportComponent
   displayIFrame = false;
   GLTransactionVchForm: FormGroup;
 
+  defaultDateData: any;
+
   constructor(
     private spinner: NgxSpinnerService,
     private sanitizer: DomSanitizer,
@@ -49,7 +52,8 @@ export class DailyTransactionVoucherReportComponent
     private aService: ReportCommonService,
     private toastr: ToastrService,
     public datepipe: DatePipe,
-    private loanInfoReportService: LoanInfoReportService
+    private loanInfoReportService: LoanInfoReportService,
+    private editAccountService: EditLoanAccountService
   ) {
     this.reportModel.ReportName = 'GLTransactionVch';
     this.reportModel.Values = [];
@@ -78,6 +82,7 @@ export class DailyTransactionVoucherReportComponent
         this.GLTransactionVchForm.controls['ProcessDate'].setValue(
           data.ApplicationDate
         );
+        this.defaultDateData = data.ApplicationDate;
 
         this.spinner.hide();
       });
@@ -86,6 +91,11 @@ export class DailyTransactionVoucherReportComponent
   // event voucher no change
   onChangeVchNo(event: any) {
     let processDate = this.GLTransactionVchForm.controls['ProcessDate'].value;
+
+    // this.editAccountService.convertDateToString(
+    //   this.GLTransactionVchForm.value.ProcessDate
+    // );
+
     console.log(processDate);
     let vchNo = this.GLTransactionVchForm.controls['VoucherNo'].value;
     console.log(vchNo);
@@ -122,6 +132,20 @@ export class DailyTransactionVoucherReportComponent
     }
   }
 
+  // event process date change
+  ProcessDateDateChange() {
+    var fv = this.GLTransactionVchForm.value;
+    var value = this.datepipe.transform(fv.ProcessDate, 'dd-MM-yyyy');
+    this.GLTransactionVchForm.value.ProcessDate = this.editAccountService.convertDateToString(
+      value
+    );
+    console.log(
+      'This is updated process date',
+      this.GLTransactionVchForm.value.ProcessDate
+    );
+    this.inputHelpData.ApplicationDate = this.GLTransactionVchForm.value.ProcessDate;
+  }
+
   ngOnDestroy(): void {
     this.destroy$.next();
     this.destroy$.complete();
@@ -132,16 +156,20 @@ export class DailyTransactionVoucherReportComponent
     this.reportModel.Values = [];
 
     this.reportModel.Values.push(
-      new ReportKeyValue('ProcessDate', fValue.ProcessDate)
+      new ReportKeyValue('ProcessDate', this.inputHelpData.ApplicationDate)
     );
+
     this.reportModel.Values.push(
       new ReportKeyValue('VoucherNo', fValue.VoucherNo)
     );
-    if (fValue.ProcessDate != this.inputHelpData.ApplicationDate) {
+    if (this.defaultDateData != this.inputHelpData.ApplicationDate) {
       this.reportModel.Values.push(new ReportKeyValue('VchFlag', '1'));
     } else {
       this.reportModel.Values.push(new ReportKeyValue('VchFlag', '0'));
     }
+    this.reportModel.Values.push(
+      new ReportKeyValue('TrnDetail', this.VoucherDetailsList.TrnTypeTitle)
+    );
   }
 
   public getReportToken = () => {
@@ -150,27 +178,27 @@ export class DailyTransactionVoucherReportComponent
     if (vchNo === '') {
       this.toastr.error('Please Input Voucher No!', 'Error');
     } else {
-      if (this.VoucherDetailsList.MemNo == null) {
-        this.toastr.error('Voucher Not Avaiable!', 'Error');
-      } else {
-        this.spinner.show();
-        this.setParameter();
-        //this.spinner.show();
-        this.displayIFrame = true;
-        console.log(this.reportModel);
-        this.aService
-          .getReportToken(this.reportModel)
-          .pipe(takeUntil(this.destroy$))
-          .subscribe(
-            (x) => {
-              this.setIframe(x);
-              this.spinner.hide();
-            },
-            (err) => {
-              this.spinner.hide();
-            }
-          );
-      }
+      // if (this.VoucherDetailsList.MemNo == null) {
+      //   this.toastr.error('Voucher Not Avaiable!', 'Error');
+      // } else {
+      this.spinner.show();
+      this.setParameter();
+      //this.spinner.show();
+      this.displayIFrame = true;
+      console.log(this.reportModel);
+      this.aService
+        .getReportToken(this.reportModel)
+        .pipe(takeUntil(this.destroy$))
+        .subscribe(
+          (x) => {
+            this.setIframe(x);
+            this.spinner.hide();
+          },
+          (err) => {
+            this.spinner.hide();
+          }
+        );
+      //}
     }
   };
 
