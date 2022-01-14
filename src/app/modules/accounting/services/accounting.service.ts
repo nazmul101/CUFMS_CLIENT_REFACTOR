@@ -7,7 +7,7 @@ import { HttpClient } from '@angular/common/http';
 })
 export class AccountingService {
   showHideDiv: boolean = true;
-  showDiv:boolean = false;
+  showDiv: boolean = false;
   constructor(private httpClient: HttpClient) {}
 
   public getPostOfficeInfo() {
@@ -122,13 +122,20 @@ export class AccountingService {
   // GL Code Maintenance
   // Get GLCodeList
   public getGlCodeList() {
-    return this.httpClient.get(createUrl(`Accounting/GLCodeMaintenance/GLCode`));
+    return this.httpClient.get(
+      createUrl(`Accounting/GLCodeMaintenance/GLCode`)
+    );
   }
   public getGlCodeDetails(id) {
-    return this.httpClient.get(createUrl(`Accounting/GLCodeMaintenance/OnGLCodeChange?GLCode=${id}`));
+    return this.httpClient.get(
+      createUrl(`Accounting/GLCodeMaintenance/OnGLCodeChange?GLCode=${id}`)
+    );
   }
   public UpdateGLCode(data) {
-    return this.httpClient.post(createUrl(`Accounting/GLCodeMaintenance/Update`),data);
+    return this.httpClient.post(
+      createUrl(`Accounting/GLCodeMaintenance/Update`),
+      data
+    );
   }
   //
 
@@ -136,140 +143,227 @@ export class AccountingService {
 
   // Account Status
   public getAccountTypeListInfo() {
-    return this.httpClient.get(createUrl(`Accounting/AccountStatusChange/AccountType`));
+    return this.httpClient.get(
+      createUrl(`Accounting/AccountStatusChange/AccountType`)
+    );
   }
 
   public getAccountStatusListInfo() {
-    return this.httpClient.get(createUrl(`Accounting/AccountStatusChange/AccountStatus`));
+    return this.httpClient.get(
+      createUrl(`Accounting/AccountStatusChange/AccountStatus`)
+    );
   }
 
   public GetMemberInformation(id) {
-    return this.httpClient.get(createUrl(`Accounting/AccountStatusChange/MemberName?MemNo=${id}`));
+    return this.httpClient.get(
+      createUrl(`Accounting/AccountStatusChange/MemberName?MemNo=${id}`)
+    );
   }
 
-  public GetAccountNumber(MemType,MemId,AccType) {
-    return this.httpClient.get(createUrl(`Accounting/AccountStatusChange/AccountNo?MemType=${MemType}&&MemId=${MemId}&&AccType=${AccType}`));
+  public GetAccountNumber(MemType, MemId, AccType) {
+    return this.httpClient.get(
+      createUrl(
+        `Accounting/AccountStatusChange/AccountNo?MemType=${MemType}&&MemId=${MemId}&&AccType=${AccType}`
+      )
+    );
   }
 
   public GetAccountInfo(Id) {
-    return this.httpClient.get(createUrl(`Accounting/AccountStatusChange/AccountInfo?AccountNo=${Id}`));
+    return this.httpClient.get(
+      createUrl(`Accounting/AccountStatusChange/AccountInfo?AccountNo=${Id}`)
+    );
   }
 
   public UpdateAccountStatus(data) {
-    return this.httpClient.post(createUrl(`Accounting/AccountStatusChange/UpdateAccountStatus`),data);
+    return this.httpClient.post(
+      createUrl(`Accounting/AccountStatusChange/UpdateAccountStatus`),
+      data
+    );
   }
 
   // Member Status
 
   public getMemberTypeListInfo() {
-    return this.httpClient.get(createUrl(`Accounting/MemberStatusChange/MemberStatus`));
+    return this.httpClient.get(
+      createUrl(`Accounting/MemberStatusChange/MemberStatus`)
+    );
   }
 
   public UpdateMemberStatus(data) {
-    return this.httpClient.post(createUrl(`Accounting/MemberStatusChange/UpdateMemberStatus`),data);
+    return this.httpClient.post(
+      createUrl(`Accounting/MemberStatusChange/UpdateMemberStatus`),
+      data
+    );
   }
 
   // Auto Renewal Process
 
   public getAccountTypeForAutoRenewal() {
-    return this.httpClient.get(createUrl(`Accounting/AutoProcessing/AccountType`));
+    return this.httpClient.get(
+      createUrl(`Accounting/AutoProcessing/AccountType`)
+    );
   }
 
-  public getAutoRenewalList(ClassType,AccType) {
-    return this.httpClient.get(createUrl(`Accounting/AutoProcessing/RenewalList?ClassType=${ClassType}&&AccType=${AccType}`));
+  public getAutoRenewalList(ClassType, AccType) {
+    return this.httpClient.get(
+      createUrl(
+        `Accounting/AutoProcessing/RenewalList?ClassType=${ClassType}&&AccType=${AccType}`
+      )
+    );
   }
 
-  public UpdateRenewal(ClassType,Id,RecordMark) {
-    return this.httpClient.get(createUrl(`Accounting/AutoProcessing/UpdateRenewal?ClassType=${ClassType}&&Id=${Id}&&RecordMark=${RecordMark}`));
+  public UpdateRenewal(ClassType, Id, RecordMark) {
+    return this.httpClient.get(
+      createUrl(
+        `Accounting/AutoProcessing/UpdateRenewal?ClassType=${ClassType}&&Id=${Id}&&RecordMark=${RecordMark}`
+      )
+    );
   }
 
-  public Post(ClassType,VchNo,AccType,GlCode) {
-    return this.httpClient.get(createUrl(`Accounting/AutoProcessing/PostRenewal?ClassType=${ClassType}&&VchNo=${VchNo}&&AccType=${AccType}&&GlCode=${GlCode}`));
+  public Post(ClassType, VchNo, AccType, GlCode) {
+    return this.httpClient.get(
+      createUrl(
+        `Accounting/AutoProcessing/PostRenewal?ClassType=${ClassType}&&VchNo=${VchNo}&&AccType=${AccType}&&GlCode=${GlCode}`
+      )
+    );
   }
 
   public BulkUpdateRenewal(data, ClassType) {
-    return this.httpClient.post(createUrl(`Accounting/AutoProcessing/BulkUpdateRenewal?ClassType=${ClassType}`),data);
+    return this.httpClient.post(
+      createUrl(
+        `Accounting/AutoProcessing/BulkUpdateRenewal?ClassType=${ClassType}`
+      ),
+      data
+    );
   }
 
- 
-
   public GetAccountInfoForAutoRenewal(id) {
-    return this.httpClient.get(createUrl(`Accounting/AutoProcessing/AccountInfo?Id=${id}`));
+    return this.httpClient.get(
+      createUrl(`Accounting/AutoProcessing/AccountInfo?Id=${id}`)
+    );
   }
 
   // Auto Provision Process
 
   public getAccountTypeForAutoProvision() {
-    return this.httpClient.get(createUrl(`Accounting/AutoProcessing/AccountTypeProvision`));
+    return this.httpClient.get(
+      createUrl(`Accounting/AutoProcessing/AccountTypeProvision`)
+    );
   }
 
   // Auto Anniversary Process
 
   public getAccountTypeForAutoAnniversary() {
-    return this.httpClient.get(createUrl(`Accounting/AutoProcessing/AccountTypeAnniversary`));
+    return this.httpClient.get(
+      createUrl(`Accounting/AutoProcessing/AccountTypeAnniversary`)
+    );
   }
 
   // Auto Instruction Deposit Process
 
   public getAccountTypeForAutoInstruction() {
-    return this.httpClient.get(createUrl(`Accounting/AutoTransferTransaction/AccountTypeInstruction`));
+    return this.httpClient.get(
+      createUrl(`Accounting/AutoTransferTransaction/AccountTypeInstruction`)
+    );
   }
 
-  public GetInstructionDepositList(ClassType,AccType) {
-    return this.httpClient.get(createUrl(`Accounting/AutoTransferTransaction/InstructionDepositList?ClassType=${ClassType}&&AccType=${AccType}`));
+  public GetInstructionDepositList(ClassType, AccType) {
+    return this.httpClient.get(
+      createUrl(
+        `Accounting/AutoTransferTransaction/InstructionDepositList?ClassType=${ClassType}&&AccType=${AccType}`
+      )
+    );
   }
 
   public CalculateInstructionDepositList(data) {
-    return this.httpClient.post(createUrl(`Accounting/AutoTransferTransaction/CalculateInstructionDeposit`),data);
+    return this.httpClient.post(
+      createUrl(
+        `Accounting/AutoTransferTransaction/CalculateInstructionDeposit`
+      ),
+      data
+    );
   }
 
   public PostDeposit(data) {
-    return this.httpClient.post(createUrl(`Accounting/AutoTransferTransaction/PostDeposit`),data);
+    return this.httpClient.post(
+      createUrl(`Accounting/AutoTransferTransaction/PostDeposit`),
+      data
+    );
   }
 
   public UpdateDeposit(data) {
-    return this.httpClient.post(createUrl(`Accounting/AutoTransferTransaction/UpdateInstructionDeposit`),data);
+    return this.httpClient.post(
+      createUrl(`Accounting/AutoTransferTransaction/UpdateInstructionDeposit`),
+      data
+    );
   }
 
   public DeleteInstructionAccount(Id) {
-    return this.httpClient.get(createUrl(`Accounting/AutoTransferTransaction/DeleteInstructionAccount?Id=${Id}`));
+    return this.httpClient.get(
+      createUrl(
+        `Accounting/AutoTransferTransaction/DeleteInstructionAccount?Id=${Id}`
+      )
+    );
   }
 
   // Auto Benefit Deposit Process
   public getAccountTypeForAutoBenefit() {
-    return this.httpClient.get(createUrl(`Accounting/AutoTransferTransaction/AccountTypeBenefit`));
+    return this.httpClient.get(
+      createUrl(`Accounting/AutoTransferTransaction/AccountTypeBenefit`)
+    );
   }
 
   // Account Transfer
   public getMemberInfo(id) {
-    return this.httpClient.get(createUrl(`Accounting/TransferFunction/MemberInfo?Id=${id}`));
+    return this.httpClient.get(
+      createUrl(`Accounting/TransferFunction/MemberInfo?Id=${id}`)
+    );
   }
 
-  public GetAccountTypeForAccountTransfer(MemType,MemNo) {
-    return this.httpClient.get(createUrl(`Accounting/TransferFunction/AccountType?MemType=${MemType}&&MemNo=${MemNo}`));
+  public GetAccountTypeForAccountTransfer(MemType, MemNo) {
+    return this.httpClient.get(
+      createUrl(
+        `Accounting/TransferFunction/AccountType?MemType=${MemType}&&MemNo=${MemNo}`
+      )
+    );
   }
 
   // Account Balance Transfer
   public getAccountTypeForBalanceTransfer() {
-    return this.httpClient.get(createUrl(`Accounting/TransferFunction/AccountTypeForBalanceTransfer`));
+    return this.httpClient.get(
+      createUrl(`Accounting/TransferFunction/AccountTypeForBalanceTransfer`)
+    );
   }
 
   public GetGLDebitCode(Id) {
-    return this.httpClient.get(createUrl(`Accounting/TransferFunction/GLCode?AccType=${Id}`));
+    return this.httpClient.get(
+      createUrl(`Accounting/TransferFunction/GLCode?AccType=${Id}`)
+    );
   }
 
   public GetParameterValue() {
-    return this.httpClient.get(createUrl(`HouseKeeping/ParameterMainGLedger/GetParameterValue`));
+    return this.httpClient.get(
+      createUrl(`HouseKeeping/ParameterMainGLedger/GetParameterValue`)
+    );
   }
 
   public ProcessAccountBalanceTransfer(data) {
-    return this.httpClient.post(createUrl(`Accounting/TransferFunction/ProcessAccountBalanceTransfer`),data);
+    return this.httpClient.post(
+      createUrl(`Accounting/TransferFunction/ProcessAccountBalanceTransfer`),
+      data
+    );
   }
   public PostAccountBalanceTransfer(data) {
-    return this.httpClient.post(createUrl(`Accounting/TransferFunction/PostAccountBalanceTransfer`),data);
+    return this.httpClient.post(
+      createUrl(`Accounting/TransferFunction/PostAccountBalanceTransfer`),
+      data
+    );
   }
   public ReverseAccountBalanceTransfer(data) {
-    return this.httpClient.post(createUrl(`Accounting/TransferFunction/ReverseAccountBalanceTransfer`),data);
+    return this.httpClient.post(
+      createUrl(`Accounting/TransferFunction/ReverseAccountBalanceTransfer`),
+      data
+    );
   }
   // *****************Special Function End********************
 
@@ -328,7 +422,7 @@ export class AccountingService {
     );
   }
 
-  // Get Account Information for Cheque book Issue 
+  // Get Account Information for Cheque book Issue
   public GetChequeBookIssueAccDetails() {
     return this.httpClient.get(
       createUrl(`Accounting/ChequeBookIssue/GetAccInfo`)
@@ -337,30 +431,42 @@ export class AccountingService {
 
   //Get Member Information with old AccNo
   public GetMemberInfoByOldAcc(body) {
-    return this.httpClient.post(createUrl(`Accounting/ChequeBookIssue/GetMemAccInfo`), body);
+    return this.httpClient.post(
+      createUrl(`Accounting/ChequeBookIssue/GetMemAccInfo`),
+      body
+    );
   }
 
-  // Get Cheque Information 
+  // Get Cheque Information
 
   public ChequeInformation(body) {
-    return this.httpClient.post(createUrl(`Accounting/ChequeBookIssue/ChequeDetails`), body);
+    return this.httpClient.post(
+      createUrl(`Accounting/ChequeBookIssue/ChequeDetails`),
+      body
+    );
   }
 
-
   public PreviousChqBook(body) {
-    return this.httpClient.post(createUrl(`Accounting/ChequeBookIssue/PreviousAccNo`), body);
+    return this.httpClient.post(
+      createUrl(`Accounting/ChequeBookIssue/PreviousAccNo`),
+      body
+    );
   }
 
   public CheckBtnState(body) {
-    return this.httpClient.post(createUrl(`Accounting/ChequeBookIssue/CheckBtnValue`), body);
+    return this.httpClient.post(
+      createUrl(`Accounting/ChequeBookIssue/CheckBtnValue`),
+      body
+    );
   }
 
   public BeginNoChk(body) {
-    console.log("THis is api")
-    return this.httpClient.post(createUrl(`Accounting/ChequeBookIssue/CheckBeginningNo`), body);
+    console.log('THis is api');
+    return this.httpClient.post(
+      createUrl(`Accounting/ChequeBookIssue/CheckBeginningNo`),
+      body
+    );
   }
-
-
 
   //Cheque book status change
 
@@ -371,42 +477,74 @@ export class AccountingService {
   }
 
   public AccTypeChanged(body) {
-    console.log("THis is api")
-    return this.httpClient.post(createUrl(`Accounting/ChequeBookStatusChange/AccTypeChanged`), body);
+    console.log('THis is api');
+    return this.httpClient.post(
+      createUrl(`Accounting/ChequeBookStatusChange/AccTypeChanged`),
+      body
+    );
   }
 
-  // Cheque Book Reverse 
+  // Cheque Book Reverse
   public GetChequeInfoGrid(body) {
-    return this.httpClient.post(createUrl(`Accounting/ChequeBookReverse/GetChequeGridInfo`), body);
+    return this.httpClient.post(
+      createUrl(`Accounting/ChequeBookReverse/GetChequeGridInfo`),
+      body
+    );
   }
-
 
   // Check book Search
   public GetChequeDetails(body) {
-    return this.httpClient.post(createUrl(`Accounting/SearchChequeNumber/ChequeInfo`), body);
+    return this.httpClient.post(
+      createUrl(`Accounting/SearchChequeNumber/ChequeInfo`),
+      body
+    );
   }
 
   // Profit Loos Maintenance
 
   // GLProvCode
   public GetGlProvCode() {
-    return this.httpClient.get(
-      createUrl(`Accounting/ProvLoss/GetGlProvCode`)
-    );
+    return this.httpClient.get(createUrl(`Accounting/ProvLoss/GetGlProvCode`));
   }
-  
+
   // GLProvCode
   public GetGlExpCode() {
-    return this.httpClient.get(
-      createUrl(`Accounting/ProvLoss/GetGlExpCode`)
-    );
+    return this.httpClient.get(createUrl(`Accounting/ProvLoss/GetGlExpCode`));
   }
 
   // Insert Profit loss info
   public SaveInfo(body) {
-    return this.httpClient.post(createUrl(`Accounting/ProvLoss/InsertInfo`), body);
+    return this.httpClient.post(
+      createUrl(`Accounting/ProvLoss/InsertInfo`),
+      body
+    );
   }
 
+  // Get Open Chart Of Account Header Dropdown Information
 
+  public GetHeaderInfo() {
+    return this.httpClient.get(
+      createUrl(`Accounting/OpenChartOfAccount/GetHeaderDetails`)
+    );
+  }
 
+  // Get Open Chart Of Account Main Header Dropdown Information
+
+  public GetMainHeaderInfo(GlAccNo) {
+    return this.httpClient.get(
+      createUrl(
+        `Accounting/OpenChartOfAccount/GetMainHeaderDetails?GlAccNo=${GlAccNo}`
+      )
+    );
+  }
+
+  // Get Open Chart Of Account Sub Header Dropdown Information
+
+  public GetSubHeaderInfo(body) {
+    return this.httpClient.post(
+      createUrl(
+        `Accounting/OpenChartOfAccount/GetSubHeaderDetails`
+      ), body
+    );
+  }
 }
