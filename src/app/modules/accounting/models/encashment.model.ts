@@ -114,3 +114,8 @@ export interface IEncashmentAccountDetails{
     AccRenwlDate?:string
 
 }
+export interface TransTypeResponseModel{
+    Success?:boolean
+    Message?:string
+    Transactions?:IEncashmentTransactionModel[]
+}
