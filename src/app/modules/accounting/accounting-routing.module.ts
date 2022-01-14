@@ -89,6 +89,7 @@ import { ApproveLoanApplicationComponent } from './pages/approve-loan-applicatio
 import { MemberDepositQueryComponent } from './pages/member-deposit-query/member-deposit-query.component';
 
 const routes: Routes = [
+  { path: '', component: AccountingComponent },
   { path: 'chart-of-account-report', component: ChartOfAccountReportComponent },
   { path: 'new-member-application', component: NewMemberApplicationComponent },
   {
