@@ -11,7 +11,6 @@ import { AccountingService } from '../../services/accounting.service';
   styleUrls: ['./post-office-code-maintenance.component.css'],
 })
 export class PostOfficeCodeMaintenanceComponent implements OnInit {
-  module: string = '1';
   dataList = [];
   submitButtonText: string = 'Submit';
   submitButtonState: boolean = false;
@@ -37,6 +36,7 @@ export class PostOfficeCodeMaintenanceComponent implements OnInit {
       PostOfficeCode: new FormControl('', [Validators.required]),
       selectedOptionCode: new FormControl('0'),
       PostOfficeName: new FormControl('',[Validators.required]),
+      PostOfficeNameBang: new FormControl('')
     });
   }
   // Get All post office  Code Data
@@ -49,6 +49,7 @@ export class PostOfficeCodeMaintenanceComponent implements OnInit {
         (x: any[]) => {
           this.spinner.hide();
           this.dataList = x;
+          console.log("Datalist", this.dataList)
         },
         (err) => {
           this.spinner.hide();
@@ -71,6 +72,7 @@ export class PostOfficeCodeMaintenanceComponent implements OnInit {
         this.PostOfficeCodeForm.patchValue({
           selectedOptionCode: selectedCode.PostOfficeCode,
           PostOfficeName: selectedCode.PostOfficeName,
+          PostOfficeNameBang: selectedCode.PostOfficeNameBang
         });
         this.selectedCode = selectedCode.PostOfficeCode;
         this.submitButtonText = 'Update';
@@ -79,6 +81,7 @@ export class PostOfficeCodeMaintenanceComponent implements OnInit {
           selectedOptionCode: 0,
           PostOfficeCode: '',
           PostOfficeName: '',
+          PostOfficeNameBang:''
           
         });
         this.toastr.warning('Please give the valid Post office code !', 'Warning');
@@ -104,6 +107,7 @@ export class PostOfficeCodeMaintenanceComponent implements OnInit {
             selectedCode.PostOfficeCode == 0 ? '' : selectedCode.PostOfficeName,
           PostOfficeCode:
             selectedCode.PostOfficeCode == 0 ? '' : selectedCode.PostOfficeCode,
+          PostOfficeNameBang: selectedCode == 0? '' : selectedCode.PostOfficeNameBang
         });
         this.selectedCode = selectedCode.PostOfficeCode;
         this.submitButtonText =
@@ -113,6 +117,7 @@ export class PostOfficeCodeMaintenanceComponent implements OnInit {
         this.PostOfficeCodeForm.patchValue({
           PostOfficeName: '',
           PostOfficeCode: '',
+          PostOfficeNameBang: ''
         });
         this.submitButtonText = 'Submit';
       }

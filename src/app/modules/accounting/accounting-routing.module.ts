@@ -87,6 +87,7 @@ import { AdjustmentTransactionsComponent } from './pages/adjustment-transactions
 import { DailyTransactionVoucherReportComponent } from './pages/reports/daily-transaction-voucher-report/daily-transaction-voucher-report.component';
 import { ApproveLoanApplicationComponent } from './pages/approve-loan-application/approve-loan-application.component';
 import { MemberDepositQueryComponent } from './pages/member-deposit-query/member-deposit-query.component';
+import { OpenChartOfAccountComponent } from './pages/open-chart-of-account/open-chart-of-account.component';
 
 const routes: Routes = [
   { path: '', component: AccountingComponent },
@@ -374,6 +375,10 @@ const routes: Routes = [
     component: DailyTransactionVoucherReportComponent,
   },
   { path: 'member-deposit-query', component: MemberDepositQueryComponent },
+  {
+    path: 'open-chart-of-account',
+    component: OpenChartOfAccountComponent,
+  },
 ];
 
 @NgModule({
