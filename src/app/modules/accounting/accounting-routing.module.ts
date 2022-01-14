@@ -79,10 +79,15 @@ import { MemberRelationInformationReportComponent } from './pages/reports/member
 import { LoanDisbursementComponent } from './pages/loan-disbursement/loan-disbursement.component';
 import { LoanDisbursementReportComponent } from './pages/reports/loan-disbursement-report/loan-disbursement-report.component';
 import { JournalReportComponent } from './pages/reports/journal-report/journal-report.component';
+import { VerifyLoanApplicationComponent } from './pages/verify-loan-application/verify-loan-application.component';
 import { EncashmentComponent } from './pages/encashment/encashment.component';
 import { CashBookReportComponent } from './pages/reports/cash-book-report/cash-book-report.component';
 import { ProfitAndLossAppropriationComponent } from './pages/profit-and-loss-appropriation/profit-and-loss-appropriation.component';
 import { AdjustmentTransactionsComponent } from './pages/adjustment-transactions/adjustment-transactions.component';
+import { DailyTransactionVoucherReportComponent } from './pages/reports/daily-transaction-voucher-report/daily-transaction-voucher-report.component';
+import { ApproveLoanApplicationComponent } from './pages/approve-loan-application/approve-loan-application.component';
+import { MemberDepositQueryComponent } from './pages/member-deposit-query/member-deposit-query.component';
+import { OpenChartOfAccountComponent } from './pages/open-chart-of-account/open-chart-of-account.component';
 
 const routes: Routes = [
   { path: '', component: AccountingComponent },
@@ -346,6 +351,10 @@ const routes: Routes = [
     component: JournalReportComponent,
   },
   {
+    path: 'verify-loan-application',
+    component: VerifyLoanApplicationComponent,
+  },
+  {
     path: 'cash-book-report',
     component: CashBookReportComponent,
   },
@@ -356,6 +365,19 @@ const routes: Routes = [
   {
     path: 'adjustment-transactions',
     component: AdjustmentTransactionsComponent,
+  },
+  {
+    path:'approve-loan-application',
+    component: ApproveLoanApplicationComponent,
+  },
+  {
+    path: 'daily-transaction-voucher-report',
+    component: DailyTransactionVoucherReportComponent,
+  },
+  { path: 'member-deposit-query', component: MemberDepositQueryComponent },
+  {
+    path: 'open-chart-of-account',
+    component: OpenChartOfAccountComponent,
   },
 ];
 

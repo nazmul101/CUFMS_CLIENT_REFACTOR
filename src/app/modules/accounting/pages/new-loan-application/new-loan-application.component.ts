@@ -108,6 +108,7 @@ export class NewLoanApplicationComponent implements OnInit, AfterViewChecked {
         if(data.Success){
           this.toaster.success(data.Message + data.LastApplicationNo, "Success");
           this.ngOnInit();
+          location.reload();
         }
         else{
           this.toaster.error(data.Message, "Error");

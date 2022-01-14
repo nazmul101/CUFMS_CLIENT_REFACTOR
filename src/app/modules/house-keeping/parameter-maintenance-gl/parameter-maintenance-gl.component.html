@@ -1,7 +1,7 @@
 <app-house-keeping-wrapper>
   <form
     [formGroup]="parameterMaintenanceGLControlForm"
-    class="mx-auto mt-5 border col-md-10 main-container"
+    class="mx-auto border col-md-6 main-container"
   >
     <p class="mt-1 bg-dark title">Parameter Maintenance - General</p>
     <div class="ml-1 form-row">
@@ -132,7 +132,7 @@
       >
 
       <div class="form-group col-sm-3">
-        <select formControlName="PrmCorrAccType" class="form-control">
+        <select formControlName="PrmCorrAccType" class="form-control pt-1">
           <!-- <option value="0">-Select-</option> -->
           <option
             *ngFor="let item of inputHelpData.CorrAccountTypeList"
@@ -149,7 +149,7 @@
       >
 
       <div class="form-group col-sm-3">
-        <select formControlName="PrmSMSFont" class="form-control">
+        <select formControlName="PrmSMSFont" class="form-control pt-1">
           <option
             *ngFor="let item of inputHelpData.SMSFontTypeList"
             [value]="item.Id"

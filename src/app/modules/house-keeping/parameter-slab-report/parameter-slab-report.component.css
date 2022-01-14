@@ -1,13 +1,12 @@
 .main-container {
-  padding: 25px;
+  padding: 10px;
 }
 
 .title {
   background: #0069aa !important;
   color: #fff;
   font-weight: 600;
-  padding: 8px !important;
-  margin-left: 1px !important;
+  padding: 2px !important;
 }
 
 .lblClass1 {
@@ -23,12 +22,11 @@ input {
 }
 
 .buttons {
-  margin-left: 118px;
+  margin-left: 85px;
 }
 
 .btn {
-  padding: 8px 35px !important;
-  border-radius: 37px !important;
+  padding: 4px 30px !important;
   transition: 0.7s ease-in;
   background: #0069aa;
   color: #fff;

@@ -43,16 +43,15 @@ export class ParameterMaintenanceEmailComponent implements OnInit {
   }
   initializeForm(){
     this.parameterMaintenanceEmailControlForm1 = new FormGroup({
-      Email: new FormControl(""),
+      Email: new FormControl("", Validators.email),
       Password:new FormControl(""),
     });
     this.parameterMaintenanceEmailControlForm2 = new FormGroup({
       Name: new FormControl(""),
-      Email: new FormControl(""),
+      Email: new FormControl("", Validators.email),
     });
   }
   insertData(){
-    this.spinner.show();
     if(this.parameterMaintenanceEmailControlForm2.value.Name=="" || this.parameterMaintenanceEmailControlForm2.value.Email==""){
       this.toastr.error("Pleaser Provide all data in Email to Address", "Error");
     }
@@ -64,6 +63,13 @@ export class ParameterMaintenanceEmailComponent implements OnInit {
         this.initializeForm();
       }
       else{
+        if(this.parameterMaintenanceEmailControlForm2.invalid){
+          this.toastr.error("Please input the valid format of email")
+          this.parameterMaintenanceEmailControlForm2.controls['Name'].setValue("");
+          this.parameterMaintenanceEmailControlForm2.controls['Email'].setValue("");
+          return;
+        }
+        else{
         this.houseKeepingService.SubmitEmailToAddressData(this.parameterMaintenanceEmailControlForm2.value).pipe(first()).subscribe((x: any) => {
           if(x==1){
             this.ngOnInit();
@@ -77,37 +83,47 @@ export class ParameterMaintenanceEmailComponent implements OnInit {
           this.spinner.hide();
         }) 
       }
+      }
     }
   }
   updateData(){
-    this.spinner.show();
-    if(this.parameterMaintenanceEmailControlForm1.value.Name="" || this.parameterMaintenanceEmailControlForm1.value.Password==""){
-      this.toastr.error("Pleaser Provide all data in Email to Address", "Error");
+    if(this.parameterMaintenanceEmailControlForm1.invalid){
+      this.toastr.error("Please input the valid format of email")
+      this.parameterMaintenanceEmailControlForm1.controls['Email'].setValue("");
+      this.parameterMaintenanceEmailControlForm1.controls['Password'].setValue("");
+      return;
     }
     else{
-      this.houseKeepingService.UpdateEmailFromAddressData(this.parameterMaintenanceEmailControlForm1.value).pipe(first()).subscribe((x: any) => {
-        if(x==1){
-          this.ngOnInit();
-          this.toastr.success("Data Submitted Successfully.!", "Success");
-        }
-        else{
-          this.toastr.error("Error Data didn't submitted!", "Error");
-        }
-        this.spinner.hide();
-      }, err => {
-        this.spinner.hide();
-      }) 
+      this.spinner.show();
+      if(this.parameterMaintenanceEmailControlForm1.value.Name="" || this.parameterMaintenanceEmailControlForm1.value.Password==""){
+        this.toastr.error("Pleaser Provide all data in Email to Address", "Error");
+      }
+      else{
+        this.houseKeepingService.UpdateEmailFromAddressData(this.parameterMaintenanceEmailControlForm1.value).pipe(first()).subscribe((x: any) => {
+          if(x==1){
+            this.ngOnInit();
+            this.toastr.success("Data Submitted Successfully.!", "Success");
+          }
+          else{
+            this.toastr.error("Error Data didn't submitted!", "Error");
+          }
+          this.spinner.hide();
+        }, err => {
+          this.spinner.hide();
+        }) 
+      }
     }
+  
   }
   deleteData(item:any){
     if(confirm("Are you you want to delete information?")){
       this.houseKeepingService.DeleteEmailData(item.Id).pipe(first()).subscribe((x: any) => {
         if(x==1){
           this.ngOnInit();
-          this.toastr.success("Data Submitted Successfully.!", "Success");
+          this.toastr.success("Data Deleted Successfully.!", "Success");
         }
         else{
-          this.toastr.error("Error Data didn't submitted!", "Error");
+          this.toastr.error("Error Data didn't Deleted!", "Error");
         }
         this.spinner.hide();
       }, err => {

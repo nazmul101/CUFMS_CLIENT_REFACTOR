@@ -99,12 +99,17 @@ import { EditLoanAccPropertyGuarantorComponent } from './pages/edit-loan-account
 import { LoanDisbursementComponent } from './pages/loan-disbursement/loan-disbursement.component';
 import { LoanDisbursementAccountDetailsComponent } from './pages/loan-disbursement/loan-disbursement-account-details/loan-disbursement-account-details.component';
 import { JournalReportComponent } from './pages/reports/journal-report/journal-report.component';
+import { VerifyLoanApplicationComponent } from './pages/verify-loan-application/verify-loan-application.component';
 import { EncashmentComponent } from './pages/encashment/encashment.component';
 import { CashBookReportComponent } from './pages/reports/cash-book-report/cash-book-report.component';
 import { ProfitAndLossAppropriationComponent } from './pages/profit-and-loss-appropriation/profit-and-loss-appropriation.component';
 import { AdjustmentTransactionsComponent } from './pages/adjustment-transactions/adjustment-transactions.component';
 import { AdjustmentAccountDetailsComponent } from './pages/adjustment-transactions/adjustment-account-details/adjustment-account-details.component';
 import { EncashmentAccountInfoComponent } from './pages/encashment/encashment-account-info/encashment-account-info.component';
+import { ApproveLoanApplicationComponent } from './pages/approve-loan-application/approve-loan-application.component';
+import { DailyTransactionVoucherReportComponent } from './pages/reports/daily-transaction-voucher-report/daily-transaction-voucher-report.component';
+import { MemberDepositQueryComponent } from './pages/member-deposit-query/member-deposit-query.component';
+import { OpenChartOfAccountComponent } from './pages/open-chart-of-account/open-chart-of-account.component';
 
 @NgModule({
   declarations: [
@@ -202,12 +207,18 @@ import { EncashmentAccountInfoComponent } from './pages/encashment/encashment-ac
     LoanDisbursementComponent,
     LoanDisbursementAccountDetailsComponent,
     JournalReportComponent,
+    VerifyLoanApplicationComponent,
     CashBookReportComponent,
     ProfitAndLossAppropriationComponent,
     AdjustmentTransactionsComponent,
     AdjustmentAccountDetailsComponent,
     EncashmentComponent,
-    EncashmentAccountInfoComponent
+    EncashmentAccountInfoComponent,
+    ApproveLoanApplicationComponent,
+    DailyTransactionVoucherReportComponent,
+    EncashmentComponent,
+    MemberDepositQueryComponent,
+    OpenChartOfAccountComponent,
   ],
   imports: [
     CommonModule,

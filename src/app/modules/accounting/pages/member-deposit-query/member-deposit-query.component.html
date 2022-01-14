@@ -1,0 +1,121 @@
+<app-accounting-wrapper>
+
+    <form  [formGroup]="depositQueryForm" class="form-horizontal">
+        <div class="row">
+          <div class="col-xl-9 col-md-9">
+            <div class="card">
+              <div class="card-header bg-primary">
+                <h4 class="card-title text-white mb-0">Member Deposit Query</h4>
+              </div>
+              <div class="card-body">
+                  <div class="form-group row">
+                    <label class="col-md-3 col-form-label">A/C Type:</label>
+                    <div class="col-md-2">
+                      <input type="text" class="form-control" [readonly]="isDisabled" formControlName="AccountTypeCode" (change)="onAccountTypeChange(depositQueryForm.value.AccountTypeCode)">
+                    </div>
+                    <div class="col-md-4">
+                      <select class="form-control" [attr.disabled]="isDisabled ? '' : null"  formControlName="AccountTypeId"
+                      (change)="onAccountTypeChange(depositQueryForm.value.AccountTypeId)">
+                        <option value="0">-Select-</option>
+                        <option *ngFor="let item of inputHelpData.AccountTypeList" [value]="item.Id">{{item.Description}}
+                        </option>
+                      </select>
+      
+                    </div>
+                  </div>
+                  <div class="form-group row">
+                    <label class="col-md-3 col-form-label">Old A/c No.:</label>
+                    <div class="col-md-2">
+                      <input
+                        type="text"
+                        class="form-control"
+                        formControlName="OldAccountNo"
+                        disabled
+                      />
+                    </div>
+                    <label class="col-md-2 col-form-label">Manual A/c No.:</label>
+                    <div class="col-md-2">
+                      <input
+                        type="text"
+                        class="form-control"
+                        formControlName="ManualAccountNo"
+                        disabled
+                      />
+                    </div>
+                  </div>
+                  <div class="form-group row">
+                    <label class="col-md-3 col-form-label">Member No. :<span class="text-danger">*</span></label>
+                    <div class="col-md-2">
+                      <input type="text" class="form-control" [readonly]="isDisabled" formControlName="MemberNo" (change)="onMemberChange()">
+                    </div>
+                    <label class="col-md-4 col-form-label"></label>
+                  </div>
+
+              <div class="form-group row">
+                <label class="col-md-3 col-form-label">Voucher No. :<span class="text-danger">*</span></label>
+                <div class="col-md-2">
+                  <input type="text" class="form-control" formControlName="VoucherNo" (change)="OnVoucherNoChange()">
+                </div>
+                <div class="col-md-3">
+                    User Cash Code : {{inputHelpData.UserCashCode}}
+                  </div>
+              </div>
+  
+
+              <div class="row d-block topSection f-ss-14px">
+                <div class="d-flex deposit-account-list-header">
+                  <div class="col-md-2">GL Code</div>
+                  <div class="col-md-2">Description</div>
+                  <div class="col-md-2">Amount</div>
+                  <div class="col-md-2">A/C Type</div>
+                  <div class="col-md-2">A/C No.</div>
+                  <div class="col-md-2">A/C Balance</div>
+                </div>
+                <div style="margin-bottom: 10px;" formArrayName="Transactions"
+                  *ngFor="let item of depositQueryForm.get('Transactions')['controls']; let i = index;">
+  
+                    <div class="row" [formGroupName]="i">
+  
+                      <div class="col-md-2">
+                        <input class="form-control" formControlName="GLAccNo" disabled>
+                      </div>
+                      <div class="col-md-2">
+                        <input class="form-control" disabled formControlName="GLAccDesc">
+                      </div>
+                      <div class="col-md-2">
+                        <input class="form-control"  type="text" formControlName="Amount">
+                      </div>
+                      <div class="col-md-2">
+                        <input class="form-control" disabled type="text" formControlName="AccType">
+                      </div>
+                      <div class="col-md-2">
+                        <input class="form-control" disabled type="text" formControlName="AccNo">
+                      </div>
+                      <div class="col-md-2">
+                        <input class="form-control" disabled type="text" formControlName="AccBalance">
+                      </div>
+                      
+                    </div>
+                 
+                </div>
+              </div>
+
+            </div>
+            </div>
+            <div class="card" style="margin-top: 30px;">
+              <div class="card-body">
+               
+                <div class="form-group row">
+                  <div class="col-md-2">
+                    <button type="button" class="btn btn-primary" (click)="onCreate()">Update</button>
+                  </div>
+                  <div class="col-md-1">
+                    <button type="button" class="btn btn-primary" (click)="onCancel()">Cancel</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+    </form>
+    </app-accounting-wrapper>
