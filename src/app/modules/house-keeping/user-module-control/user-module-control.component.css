@@ -1,19 +1,22 @@
 .main-container {
-    padding: 25px;
+    padding: 10px;
   }
   
   .title {
     background: #0069AA !important;
     color: #fff;
     font-weight: 600;
-    padding: 8px !important;
+    padding: 2px !important;
+  }
+  label{
+    padding: 2px !important;
   }
   input {
     box-shadow: none !important;
   }
   .btn {
-    margin-top: 10px;
-    padding: 8px 35px !important;
+    margin-top: 4px;
+    padding: 4px 30px !important;
     transition: 0.7s ease-in;
     background: #0069AA;
     color: #fff;
@@ -32,11 +35,12 @@
   .set-height{
     height: 310px;
     overflow-x: auto;
+    padding: 0px !important;
   }
   
   #Data td, #Data th {
     border: 1px solid #ddd;
-    padding: 8px;
+    padding: 6px 0px;
     text-align: center;
   }
   
@@ -49,8 +53,8 @@
   }
   
   #Data th {
-    padding-top: 12px;
-    padding-bottom: 12px;
+    padding-top: 5px;
+    padding-bottom: 5px;
     text-align: left;
     background-color: #0069AA;
     color: white;

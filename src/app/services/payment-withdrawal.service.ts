@@ -6,7 +6,7 @@ import { retry, catchError, tap, map } from 'rxjs/operators';
 import { environment } from 'src/environments/environment';
 import { ApiResponse } from '../interfaces/api-response';
 import { InterestWithdrawDataModel } from '../modules/accounting/models/interest-withdrawal.model';
-import { IAccountDetails, IWithdrawCreate, VoucherChangeViewModel, WithdrawAccountViewModel, WithdrawalDataModel, WithdrawalInputHelpViewModel, WithdrawalViewModel } from '../modules/accounting/models/payment-withdrawal.model';
+import { IAccountDetails, IWithdrawCreate, MemberChangeMode, TransactionGridViewModel, VoucherChangeViewModel, WithdrawAccountViewModel, WithdrawalDataModel, WithdrawalInputHelpViewModel, WithdrawalViewModel } from '../modules/accounting/models/payment-withdrawal.model';
 
 @Injectable({
     providedIn: 'root'
@@ -39,6 +39,11 @@ import { IAccountDetails, IWithdrawCreate, VoucherChangeViewModel, WithdrawAccou
     public onVoucherNoChange(data:IWithdrawCreate): Observable<VoucherChangeViewModel> {
       return this.httpClient.post<VoucherChangeViewModel>(this.apiAction+"OnVoucherChange",data).pipe(retry(1));
     }
+
+    public TrnHistory(data:MemberChangeMode): Observable<TransactionGridViewModel> {
+      return this.httpClient.post<TransactionGridViewModel>(this.apiAction+"GetTrnHistory",data).pipe(retry(1));
+    }
+
 
   }
   

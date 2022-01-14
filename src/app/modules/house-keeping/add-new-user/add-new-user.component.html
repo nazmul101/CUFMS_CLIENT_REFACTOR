@@ -1,5 +1,5 @@
 <app-house-keeping-wrapper>
-    <form [formGroup]='AddNewUserForm' novalidate class="mx-auto  mt-5 border col-md-10 main-container">
+    <form [formGroup]='AddNewUserForm' novalidate class="mx-auto  mt-1 border col-md-8 main-container">
         <p class="mt-1 bg-dark title">Add User Id</p>
         <div class="form-group row">
             <label for="select" class="col-sm-5 col-form-label">ID Level:</label>
@@ -103,7 +103,7 @@
             <button (click)="GetUserList()" class="ml-5 btn">Show Id Info</button>
         </div>
     </form>
-    <div *ngIf="userlist.length != 0" class="mx-auto mt-1 mt-5 col-md-5">
+    <div *ngIf="userlist.length != 0" class="mx-auto set-height col-md-8">
         <table id="Data">
             <tr>
                 <th>IdsNo</th>

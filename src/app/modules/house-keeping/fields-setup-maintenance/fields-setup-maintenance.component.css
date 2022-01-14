@@ -1,13 +1,14 @@
 .main-container {
-  padding: 25px;
+  padding: 10px;
 }
 
 .title {
   background: #0069aa !important;
   color: #fff;
   font-weight: 600;
-  padding: 8px !important;
+  padding: 2px !important;
 }
+
 
 input {
   box-shadow: none !important;
@@ -18,11 +19,12 @@ input {
 }
 
 .buttons {
-  margin-left: 180px;
+  margin-top: 4px;
+  margin-left: 185px;
 }
 
 .btn {
-  padding: 8px 35px !important;
+  padding: 4px 30px !important;
   transition: 0.7s ease-in;
   background: #0069aa;
   color: #fff;
@@ -42,12 +44,13 @@ input {
 .set-height {
   height: 310px;
   overflow-x: auto;
+  padding: 0px !important;
 }
 
 #Data td,
 #Data th {
   border: 1px solid #ddd;
-  padding: 8px;
+  padding: 6px 0px;
 }
 
 #Data tr:nth-child(even) {
@@ -59,8 +62,8 @@ input {
 }
 
 #Data th {
-  padding-top: 12px;
-  padding-bottom: 12px;
+  padding-top: 5px;
+  padding-bottom: 5px;
   text-align: left;
   background-color: #0069aa;
   color: white;

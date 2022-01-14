@@ -1,7 +1,7 @@
 <app-house-keeping-wrapper>
   <form
     [formGroup]="parameterMaintenanceEmailControlForm1"
-    class="mx-auto mt-5 border col-md-8 main-container"
+    class="mx-auto  border col-md-6 main-container"
   >
     <p class="mt-1 bg-dark title">Email From Address</p>
 
@@ -23,15 +23,15 @@
       </div>
     </div>
 
-    <div class="buttons col-md-12">
-      <button type="button" (click)="updateData()"  class="btn">Update</button>
+    <div class="buttons col-md-9 mx-auto">
+      <button type="button" (click)="updateData()"  class="btn ml-3">Update</button>
     </div>
   </form>
   <form
   [formGroup]="parameterMaintenanceEmailControlForm2"
-  class="mx-auto mt-5 border col-md-8 main-container"
+  class="mx-auto mt-3 border col-md-6 main-container"
   >
-    <div class=" pt-5 mt-8">  </div>
+
     <p class="mt-1 bg-dark title">Email To Address</p>
 
     <div class="form-group row">
@@ -56,16 +56,18 @@
       </div>
     </div>
 
-    <div class="buttons col-md-12">
-      <button type="button" (click)="insertData()" class="btn">Insert</button>
+    <div class="buttons col-md-9 mx-auto">
+      <button type="button" (click)="insertData()" class="btn ml-3">Insert</button>
     </div>
   </form>
 
-  <div *ngIf="dataList.length != 0"  class="mx-auto mt-1 mt-5 col-md-7 set-height">
+  <div *ngIf="dataList.length != 0"  class="mx-auto mt-1 set-height col-md-6">
     <table id="Data">
+      <span class="text-success">Email List</span>
         <tr>
             <th>Name</th>
             <th>Email</th>
+            <th>Action</th>
         </tr>
         <tr *ngFor="let item of dataList">
             <td class="text-center">{{item.Name}}</td>

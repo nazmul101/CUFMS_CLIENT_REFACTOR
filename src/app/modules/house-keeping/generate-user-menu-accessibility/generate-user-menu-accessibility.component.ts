@@ -19,7 +19,6 @@ export class GenerateUserMenuAccessibilityComponent implements OnInit {
   selectedMenuList = [];
   selectedCode: any = null;
   selectedModule: any = null;
-  module: string = '3';
   MenuAccessibilityControlForm: FormGroup;
   submitButtonText: string = "Update";
 

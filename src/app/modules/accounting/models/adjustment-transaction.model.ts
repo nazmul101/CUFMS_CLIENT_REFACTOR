@@ -2,10 +2,12 @@ import { IdDescription } from "src/app/interfaces/id-description";
 
 
 export class AdjustmentInputHelp{
-    AccountTypeList: IdDescription[];
-    TransactionTypeList: IdDescription[];
-    BankList:IdDescription[];
-    Transactions: IAdjustmentTransactionModel[];
+    UserCashCode?:string
+    AccountTypeList: IdDescription[]
+    TransactionTypeList: IdDescription[]
+    BankList:IdDescription[]
+    AccountHeadList:IdDescription[]
+    Transactions: IAdjustmentTransactionModel[]
 }
 
 
@@ -15,7 +17,6 @@ export interface AdjustmentAccountViewModel{
     AccTypeCode?:number
     AccProductGLCode?:number
     AccTypeClass?:number
-    AccountDetails?:IAdjustmentAccountDetails
 }
 
 
@@ -29,7 +30,8 @@ export class AdjustmentDataModel{
     PreMobile:string
     MemberName:string
     GLCashCode:string
-    TotalAmount?:number
+    TotalDrAmount?:number
+    TotalCrAmount?:number
     FuncOpt:string
     AccountTypeId?:number
     VoucherNo?:number
@@ -37,10 +39,11 @@ export class AdjustmentDataModel{
     AccTypeClass?:number
     AccountNo?:string
     CorrAccountNo?:string
-    Transactions?: IAdjustmentTransactionModel[]
+    AccountDetails?:IAdjustmentAccountDetails
 }
 
 export interface AdjustmentCreateModel{
+    UserCashCode?:string
     AccountTypeCode?:string
     AccountTypeId?:number
     AccountNo?:string
@@ -64,7 +67,8 @@ export interface IAdjustmentTransactionModel{
     Id?:number
     GLAccNo?:number
     GLAccDesc?:string
-    TrnAmount?:number
+    DebitAmount?:number
+    CreditAmount?:number
     AccType?:number
     AccNo?:number
     AccBalance?:number
@@ -82,6 +86,7 @@ export interface TransResponseModel{
     Success?:boolean
     Message?:string
     Transactions?:IAdjustmentTransactionModel[]
+    GlContraList?: IdDescription[]
 }
 
 export interface IAdjustmentAccountDetails{
@@ -108,26 +113,10 @@ export interface IAdjustmentAccountDetails{
     CertNo?:string;
     
 
-    AccOrgAmt?:string
-    
-    AccRenwlDate?:string
+    LienAmt?:string
+    LastTrnDate?:string
 
-    SancAmount?:string
-    SancDate?:string
-    DisbursementAmount?:string
-    DisbursementDate?:string
-    AccLoanExpiryDate?:string
-    IntRate?:string
-    NoInstl?:string
-    InstlAmt?:string
-    AccLoanAppNo?:string
-    AccLoanAppDate?:string
-
-    CorrAccountNo?:string
-    CorrAccountBalance?:string
-    CorrAccountHoldBalanceDr?:string
-    CorrAccountHoldBalanceCr?:string
-    CorrAccountLienAmount?:string
-
+    BalanceAmount?:number
+    LienAmount?:number
 }
 

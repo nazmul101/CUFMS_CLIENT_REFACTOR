@@ -1,9 +1,9 @@
 <app-house-keeping-wrapper>
-<form [formGroup]='TransactionTypeForm' novalidate class="mx-auto mt-1 mt-5 border col-md-7 main-container">
+<form [formGroup]='TransactionTypeForm' novalidate class="mx-auto mt-3 border col-md-6 main-container">
     <p class="mt-1 bg-dark title">
         Transaction Type Code Maintenance</p>
     <div class="form-row">
-        <label>Transaction Type:</label>
+        <label>Transaction Type:</label><span class="text-danger">*</span>
         <div class="form-group col-md-4">
             <input type="text" (focusout)="changeSelectValue($event)" class="form-control" id="TrnTypeCode"
                 formControlName="TrnTypeCode" name="TrnTypeCode" required>
@@ -25,13 +25,13 @@
         </div>
     </div>
     <div class="buttons">
-        <button *ngIf="submitOk" type="button" (click)="insertData()" class="btn">Submit</button>
+        <button *ngIf="submitOk" type="button" (click)="insertData()" class="btn ml-1">Submit</button>
         <button *ngIf="updateOk" type="button" (click)="updateData()" class="btn">Update</button>
         <button (click)="getTableReportData()" class="ml-5 btn">View</button>
     </div>
 </form>
 
-<div *ngIf="dataList.length != 0 && displayTabularData" class="mx-auto mt-1 mt-5 col-md-5 set-height">
+<div *ngIf="dataList.length != 0 && displayTabularData" class="mx-auto set-height col-md-6 ">
     <table id="Data">
         <tr>
             <th>Code</th>

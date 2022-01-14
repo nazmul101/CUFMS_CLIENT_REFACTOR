@@ -1,5 +1,5 @@
 <app-house-keeping-wrapper>
-    <form [formGroup]='AccountOpenControlForm' class="mx-auto mt-4 border col-md-8 main-container">
+    <form [formGroup]='AccountOpenControlForm' class="mx-auto mt-3 border col-md-6 main-container">
         <p class="mt-1 bg-dark title">Account Open Control Setup Maintenance</p>
         <div class="form-row">
             <label>Account Class :</label>
@@ -18,7 +18,7 @@
         </div>
     </form>
 
-    <div class="mx-auto mt-1 mt-5 col-md-8 set-height">
+    <div class="mx-auto set-height border col-md-6 ">
         <table id="Data">
             <tr>
                 <th>Code</th>
@@ -29,12 +29,12 @@
             <tr *ngFor="let item of infoList">
                 <td class="text-center">{{item.RecordCode}}</td>
                 <td>{{item.Description}}</td>
-                <td><Input type="checkbox"  class="checkBtnSize" [checked]="item.RecordFlag" (change)="RecordFlagCheckHandler(item)" /></td>
-                <td><Input type="checkbox"  class="checkBtnSize" [checked]="item.FuncFlag" (change)="FuncFlagCheckHandler(item)"/></td>
+                <td class="text-center"><Input type="checkbox"  class="checkBtnSize" [checked]="item.RecordFlag" (change)="RecordFlagCheckHandler(item)" /></td>
+                <td class="text-center"><Input type="checkbox"  class="checkBtnSize" [checked]="item.FuncFlag" (change)="FuncFlagCheckHandler(item)"/></td>
             </tr>
         </table>
     </div>
-    <div class="mt-4 col-md-5 buttons">
-        <button type="button" class="ml-5 btn" (click)="updateHandler()">{{submitButtonText}}</button>
+    <div class="col-md-6 mx-auto buttons">
+        <button type="button" class="btn" (click)="updateHandler()">{{submitButtonText}}</button>
     </div>
 </app-house-keeping-wrapper> 
