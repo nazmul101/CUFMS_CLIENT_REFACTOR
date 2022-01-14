@@ -1,5 +1,5 @@
 <app-house-keeping-wrapper>
-    <form [formGroup]='RecordsControlForm' class="mx-auto mt-1 mt-5 border col-md-7 main-container">
+    <form [formGroup]='RecordsControlForm' class="mx-auto mt-3 border col-md-6 main-container">
         <p class="mt-1 bg-dark title">Record Control Maintenance</p>
         <div class="form-row">
             <label>GL Cash Code:</label>
@@ -14,13 +14,13 @@
                 </select>
             </div>
         </div>
-        <div class="form-row mt-3">
+        <div class="form-row">
             <label>Record Type:</label>
             <div class="form-group col-md-4 marginLeft__20">
                 <input type="text" (focusout)="changeRecordValue($event)" class="form-control" id="RecType" formControlName="RecType" name="RecType" >
             </div>
         </div>
-        <div class="form-row mt-3">
+        <div class="form-row">
             <label>Last Record No:</label>
             <div class="form-group col-md-4 ">
                 <input type="text" class="form-control" id="RecLastNo" formControlName="RecLastNo"
@@ -28,12 +28,12 @@
             </div>
         </div>
         <div class="buttons col-md-11">
-            <button type="button" (click)="InsertData()" class="btn">Submit</button>
+            <button type="button" (click)="InsertData()" class="btn ml-3">Submit</button>
             <button type="button" (click)="UpdateData()" class="btn">Update</button>
             <button type="button" (click)="getAllData()" class="btn">View</button>
           </div>
     </form>
-    <div *ngIf="dataList.length != 0 && displayTabularData" class="mx-auto mt-1 mt-5 col-md-5 set-height">
+    <div *ngIf="dataList.length != 0 && displayTabularData" class="mx-auto set-height col-md-6">
         <table id="Data">
           <tr>
             <th>Cash Code</th>

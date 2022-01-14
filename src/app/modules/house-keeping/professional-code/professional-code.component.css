@@ -21,12 +21,12 @@ label{
 
 
 .desc-input {
-  margin-left: 28px !important;
+  margin-left: 27px !important;
 }
 
 .buttons {
-  margin-top: 15px;
-  margin-left: 118px;
+  margin-top: 4px;
+  margin-left: 120px;
 }
 
 .btn {
@@ -45,16 +45,18 @@ label{
   font-family: Arial, Helvetica, sans-serif;
   border-collapse: collapse;
   width: 100%;
+  padding: 0px !important;
 }
 
 .set-height{
   height: 300px;
   overflow-x: auto;
+  padding: 0px !important;
 }
 
 #Data td, #Data th {
   border: 1px solid #ddd;
-  padding: 6px;
+  padding: 6px 0px;
   
 }
 

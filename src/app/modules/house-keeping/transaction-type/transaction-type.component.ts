@@ -33,7 +33,7 @@ export class TransactionTypeComponent implements OnInit {
 
   private initializeForm(){
     this.TransactionTypeForm = new FormGroup({
-      TrnTypeCode: new FormControl(""),
+      TrnTypeCode: new FormControl("", [Validators.required]),
       selectedOptionCode: new FormControl("0"),
       TrnTypeDescription: new FormControl("", [Validators.required])
     });
@@ -104,8 +104,8 @@ public getTableReportData(){
 
   //Insert Update Transaction type data 
   insertData = () => {
-    if (this.TransactionTypeForm.value.TrnTypeDescription == '') {
-      this.toastr.warning('You Must Fillup Description Field !', 'Warning');
+    if (this.TransactionTypeForm.invalid) {
+      this.toastr.warning('You Must Fillup Required Field !', 'Warning');
     }else{
     this.spinner.show();
     var formValue=this.TransactionTypeForm.value;

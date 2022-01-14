@@ -1,23 +1,22 @@
 .main-container {
-  padding: 25px;
+  padding: 10px;
 }
 
 .title {
   background: #0069aa !important;
   color: #fff;
   font-weight: 600;
-  padding: 8px !important;
+  padding: 2px !important;
 }
 input {
   box-shadow: none !important;
 }
 .buttons {
   text-align: center;
-  margin-left: 32px;
+  margin-left: 5px;
 }
 .btn {
-  padding: 8px 30px !important;
-  border-radius: 37px !important;
+  padding: 4px 30px !important;
   transition: 0.7s ease-in;
   background: #0069aa;
   color: #fff;

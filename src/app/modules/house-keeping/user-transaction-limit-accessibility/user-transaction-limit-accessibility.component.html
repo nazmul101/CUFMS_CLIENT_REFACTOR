@@ -1,16 +1,16 @@
 <app-house-keeping-wrapper>
   <form
     [formGroup]="transactionControlForm"
-    class="mx-auto mt-5 border col-md-10 main-container"
+    class="mx-auto mt-3 border col-md-7 main-container"
   >
     <p class="mt-1 bg-dark title">
       Transaction Limit</p>
-    <div class="ml-1 form-row">
+    <div class="form-row">
       <label for="IdsNo" class="col-sm-5 col-form-label">Ids No:</label>
       <div class="form-group col-sm-3">
         <input
           type="text"
-          class="form-control"
+          class="form-control ml-3"
           id="IDNumber"
           formControlName="IdsNo"
           name="IDNumber"
@@ -18,7 +18,7 @@
         />
       </div>
       <div class="form-group col-sm-3">
-        <select formControlName="selectedOptionCode"  (change)="selectChangeHandler($event)" class="form-control pt-1">
+        <select formControlName="selectedOptionCode"  (change)="selectChangeHandler($event)" class="form-control pt-1 ml-2">
           <option value="0">-Select-</option>
           <option *ngFor="let item of userlist" [value]="item.IdsNo">
             {{ item.IdsName }}
@@ -27,7 +27,7 @@
       </div>
     </div>
     <div class="form-group row">
-      <label for="transactionamount" class="col-sm-5 col-form-label"
+      <label for="transactionamount" class="col-sm-5 col-form-label ml-2"
         >Limit Cash Credit Transaction Amt. :</label
       >
       <div class="col-sm-6">
@@ -40,7 +40,7 @@
       </div>
     </div>
     <div class="form-group row">
-      <label for="transactionamount" class="col-sm-5 col-form-label"
+      <label for="transactionamount" class="col-sm-5 col-form-label ml-2"
         >Limit Cash Debit Transaction Amt. :</label
       >
       <div class="col-sm-6">
@@ -53,7 +53,7 @@
       </div>
     </div>
     <div class="form-group row">
-      <label for="transactionamount" class="col-sm-5 col-form-label"
+      <label for="transactionamount" class="col-sm-5 col-form-label ml-2"
         >Limit Transfer Credit Transaction Amt. :</label
       >
       <div class="col-sm-6">
@@ -66,7 +66,7 @@
       </div>
     </div>
     <div class="form-group row">
-      <label for="transactionamount" class="col-sm-5 col-form-label"
+      <label for="transactionamount" class="col-sm-5 col-form-label ml-2"
         >Limit Transfer Debit Transaction Amt. :</label
       >
       <div class="col-sm-6">

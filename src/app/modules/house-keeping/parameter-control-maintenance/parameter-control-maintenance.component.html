@@ -1,5 +1,5 @@
 <app-house-keeping-wrapper>
-    <form [formGroup]='PerameterControlForm' class="mx-auto  mt-4 border col-md-8 main-container">
+    <form [formGroup]='PerameterControlForm' class="mx-auto  mt-3 border col-md-6 main-container">
         <p class="mt-1 bg-dark title">Parameter Control Maintenance</p>
         <div class="form-row">
             <label>Account Class :</label>
@@ -18,7 +18,7 @@
         </div>
     </form>
 
-    <div class="mx-auto mt-1 mt-5 col-md-8 set-height">
+    <div class="mx-auto set-height border col-md-6">
         <table id="Data">
             <tr>
                 <th>Code</th>
@@ -28,11 +28,11 @@
             <tr *ngFor="let item of infoList">
                 <td class="text-center">{{item.RecordCode}}</td>
                 <td>{{item.Description}}</td>
-                <td><input type="checkbox"></td>
+                <td class="text-center"><input type="checkbox"></td>
             </tr>
         </table>
     </div>
-    <div class="col-md-7 mt-3 buttons">
+    <div class="col-md-7 mx-auto buttons mt-3">
         <button type="button" class="ml-5 btn">Submit</button>
     </div>
 </app-house-keeping-wrapper>

@@ -1,5 +1,5 @@
 <app-house-keeping-wrapper>
-<form [formGroup]='LoanSecurityCodeForm'novalidate class="mx-auto mt-1 mt-5 border col-md-7 main-container">
+<form [formGroup]='LoanSecurityCodeForm'novalidate class="mx-auto mt-3 border col-md-6 main-container">
     <p class="mt-1 bg-dark title">Loan Security Code Maintenance</p>
     <div class="form-row">
         <label>Loan Security Code:</label>
@@ -28,7 +28,7 @@
     </div>
 </form>
 
-<div *ngIf="dataList.length != 0 && displayTabularData" class="mx-auto mt-1 mt-5 col-md-5 set-height">
+<div *ngIf="dataList.length != 0 && displayTabularData" class="mx-auto set-height col-md-6 ">
     <table id="Data">
         <tr>
             <th>Code</th>

@@ -1,0 +1,162 @@
+
+import { Component, OnDestroy, OnInit } from '@angular/core';
+import { FormArray, FormBuilder, FormControl, FormGroup, Validators } from '@angular/forms';
+import { Subject } from 'rxjs';
+import { ToastrService } from 'ngx-toastr';
+import { NgxSpinnerService } from 'ngx-spinner';
+import { takeUntil } from 'rxjs/operators';
+import { SelectListFilter } from 'src/app/filters/select-list-filter';
+import { DepositQueryService } from 'src/app/services/deposit-query.service';
+import { DepositQueryCreateModel, DepositQueryDataModel, DepositQueryInputHelp, IDepositQueryTransactionModel } from '../../models/deposit-query.model';
+
+
+  @Component({
+    selector: 'app-member-deposit-query',
+    templateUrl: './member-deposit-query.component.html',
+    styleUrls: ['./member-deposit-query.component.css']
+  })
+
+export class MemberDepositQueryComponent implements OnInit , OnDestroy  {
+
+depositQueryForm:FormGroup;
+private destroy$: Subject<void> = new Subject<void>();
+public inputHelpData:DepositQueryInputHelp=new DepositQueryInputHelp();
+public Transactions: FormArray;
+public transactionList: IDepositQueryTransactionModel[];
+public isDisabled:boolean=false;
+
+constructor(private fb: FormBuilder,
+  private toaster: ToastrService,
+  private pService: DepositQueryService,
+  private spinner: NgxSpinnerService) {
+}
+
+ngOnInit(): void {
+  this.initializeForm();
+  this.getInputHelp();
+}
+
+ngOnDestroy(): void {
+  this.destroy$.next();
+  this.destroy$.complete();
+}
+
+private initializeForm() {
+  this.depositQueryForm = this.fb.group({
+    AccountTypeCode:new FormControl(''),
+    AccountTypeId: new FormControl('0'),
+    OldAccountNo: new FormControl(''),
+    ManualAccountNo: new FormControl(''),
+    MemberNo: new FormControl('', [Validators.required]),
+    VoucherNo: new FormControl('', [Validators.required]), 
+    Transactions: this.fb.array([])
+  });
+}
+
+private getInputHelp():void{
+  this.spinner.show();
+  this.pService.GetInputHelp().pipe(takeUntil(this.destroy$)).subscribe(data => {
+    this.inputHelpData = data;
+    this.spinner.hide();
+  });
+}
+
+onMemberChange():void{
+  this.spinner.show();
+  var fValue=this.depositQueryForm.value;
+  this.pService.GetDetailsByMember(fValue).pipe(takeUntil(this.destroy$)).subscribe(data => {
+    this.spinner.hide();
+    if(!data.Success){
+      this.toaster.warning(data.Message);
+    }
+  });
+}
+
+OnVoucherNoChange():void{
+  this.spinner.show();
+  var fValue=this.depositQueryForm.value as DepositQueryDataModel;
+  this.pService.OnVoucherNoChange(fValue).pipe(takeUntil(this.destroy$)).subscribe(data => {
+    this.spinner.hide();
+    if(!data.Success){
+      this.toaster.warning(data.Message);
+    }
+  });
+}
+
+onAccountTypeChange(value:number):void{
+  var item= new SelectListFilter().getItem(this.inputHelpData.AccountTypeList,value);
+  this.depositQueryForm.controls['AccountTypeId'].setValue(item!=null?item.Id:0);
+  this.depositQueryForm.controls['AccountTypeCode'].setValue(item!=null?item.Id.toString():'');
+
+}
+
+private getFormValue():DepositQueryCreateModel{
+  var fValue=this.depositQueryForm.value as DepositQueryCreateModel;
+  fValue.Transactions=this.transactionList;
+  return fValue;
+}
+
+public addItem(x:IDepositQueryTransactionModel): void {
+  this.Transactions = this.depositQueryForm.get('Transactions') as FormArray;
+  this.Transactions.push(this.AddToTransactions(x));
+}
+
+public ReloadTransactions(data:IDepositQueryTransactionModel []):void{
+  this.Transactions = this.depositQueryForm.get('Transactions') as FormArray;
+  while (this.Transactions.length !== 0) {
+    this.Transactions.removeAt(0)
+  }
+  data.forEach(x => {
+    this.addItem(x);
+  });
+ // this.CalculateAmount();
+}
+
+// private CalculateAmount():void{
+//   let totalAmount=0;
+//   this.transactionList.forEach(x => {
+//     totalAmount+=x.DebitAmount;
+//   });
+//   this.detailsData.TotalDrAmount=totalAmount;
+//   this.adjustmentForm.controls['TotalDrAmount'].setValue(totalAmount);
+// }
+
+private AddToTransactions(x:IDepositQueryTransactionModel): FormGroup {
+  console.log(x);
+  return this.fb.group({
+    GLAccNo: [x.GLAccNo],
+    GLAccDesc: [x.GLAccDesc],
+    AccType: [x.AccType],
+    AccNo: [x.AccNo],
+    Amount: [x.Amount],
+    AccBalance: [x.AccBalance]
+  });
+}
+
+onCreate():void{
+  if (this.depositQueryForm.invalid) {
+    this.toaster.warning('Please fill all the required field!');
+    return;
+  }
+  this.spinner.show();
+  var fValue=this.getFormValue() as DepositQueryCreateModel;
+   this.pService.Submit(fValue).pipe(takeUntil(this.destroy$)).subscribe(data => {
+     this.spinner.hide();
+     if(data.Success){
+      this.toaster.success("TRANSACTION SUCCESSFULLY DONE");
+      location.reload();
+     }
+     else{
+      this.toaster.warning(data.Message);
+     }
+     
+   });
+}
+
+onCancel():void{
+  location.reload();
+}
+
+}
+
+
