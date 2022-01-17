@@ -154,7 +154,7 @@ export class EditLoanAccountComponent implements OnInit {
     this.showOtherComponent = true;
     if(data.singleValue==0){
       this.loanApplicationForm.value.shareGuarantorInfo.DataShareList = data.Data;
-      this.loanApplicationForm.value.TotalShareGuarantorAmount = data.Data[0].ShareAmount;
+      this.loanApplicationForm.value.TotalShareGuarantorAmount = (data.Data.Length!=undefined && data.Data.Length!=0)?data.Data[0].ShareAmount:0;
     }
     else{
       this.totalGuaranty+=Number(data.Data);
