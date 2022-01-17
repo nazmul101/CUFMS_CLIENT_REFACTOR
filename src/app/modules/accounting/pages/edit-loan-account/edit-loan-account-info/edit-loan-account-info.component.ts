@@ -290,4 +290,78 @@ export class EditLoanAccountInfoComponent implements OnInit {
     var value = this.datepipe.transform(fv.ODIntPostDate, 'dd-MM-yyyy');
     fv.ODIntPostDate = this.editAccountService.convertDateToString(value);
   }
+
+  noOfInstallmentChange(){
+    let data = {
+      SancAmount: this.editLoanAccountForm.value.SanctionAmount,
+      NoOfInstallment: this.editLoanAccountForm.value.NoOfInstallment,
+      AccountType: this.editLoanAccountForm.value.AccountType,
+      GraceFlag: this.AccTypeData.GraceFlag,
+      LoanGrace: this.AccTypeData.LoanGrace,
+      DisbDate: this.editLoanAccountForm.value.DisbursementDate, 
+      DepositMode: this.AccTypeData.DepositMode, 
+      WeeklyDays: this.AccTypeData.WeeklyDay,
+    }
+    this.spinner.show();
+    this.editAccountService.NoOfInstallmentChange(data).pipe(first()).subscribe((x:any)=>{
+      this.editLoanAccountForm.controls['InstallmentAmount'].setValue(x.InstallmentAmount);
+      this.editLoanAccountForm.controls['LastInstallmentAmount'].setValue(x.LastInstallmentAmount);
+      this.editLoanAccountForm.controls['LoanExpiryDate'].setValue(x.ExpireDate);
+      this.editLoanAccountForm.controls['LoanFirstInstlDt'].setValue(x.FirstInstallmentDate);
+      this.spinner.hide();
+    });
+
+  }
+
+  installmentAmountChange(){
+    let data = {
+      SancAmount: this.editLoanAccountForm.value.SanctionAmount,
+      InstallmentAmount: this.editLoanAccountForm.value.InstallmentAmount,
+      NoOfInstallment: this.editLoanAccountForm.value.NoOfInstallment,
+      GraceFlag: this.AccTypeData.GraceFlag,
+      LoanGrace: this.AccTypeData.LoanGrace,
+      DisbDate: this.editLoanAccountForm.value.DisbursementDate, 
+      DepositMode: this.AccTypeData.DepositMode, 
+      WeeklyDays: this.AccTypeData.WeeklyDay,
+    }
+    this.spinner.show();
+    this.editAccountService.InstallmentAmountChange(data).pipe(first()).subscribe((x:any)=>{
+      this.editLoanAccountForm.controls['InstallmentAmount'].setValue(x.InstallmentAmount);
+      this.editLoanAccountForm.controls['LastInstallmentAmount'].setValue(x.LastInstallmentAmount);
+      this.editLoanAccountForm.controls['LoanExpiryDate'].setValue(x.ExpireDate);
+      this.editLoanAccountForm.controls['LoanFirstInstlDt'].setValue(x.FirstInstallmentDate);
+      this.spinner.hide();
+    });
+  }
+
+  loanSuretyMemberNoChange(){
+    this.spinner.show();
+    this.editAccountService.LoanSuretyMemberNoChange(this.editLoanAccountForm.value.LoanSuretyMemberNo).pipe(first()).subscribe((x:any)=>{
+      if(x.Success){
+        this.AccTypeData.SuretyMemName = x.SuretyMemName;
+      }
+      else{
+        this.toaster.error(x.Message);
+      }
+      this.spinner.hide();
+    });
+  }
+
+  corrAccountNoChange(){
+    let data = {
+      MemberType: this.MemberNoData.MemType,
+      MemberNo: this.editLoanAccountForm.value.MemberNo,
+      AccountNo: this.editLoanAccountForm.value.CorrAccountNo,
+    }
+    this.editAccountService.CorrAccountNoChange(data).pipe(first()).subscribe((x:any)=>{
+      if(x.Success){
+        this.AccTypeData.CorrAccTitle = x.AccountTitile;
+      }
+      else{
+        this.toaster.error(x.Message);
+      }
+      this.spinner.hide();
+    })
+  }
+
 }

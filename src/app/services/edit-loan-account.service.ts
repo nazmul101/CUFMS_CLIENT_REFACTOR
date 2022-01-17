@@ -214,7 +214,18 @@ export class EditLoanAccountService {
     return this.httpClient.get(createUrl(`Accounting/EditLoanAccountMaintenance/RemoveAndGetPropertyDataToTemp?propertyId=`+data+`&loanApplicationNo=`+data2));
   }
   public UpdateData(data:EditLoanAccFullUpdateModel){
-    console.log('this is fv', data)
     return this.httpClient.post(createUrl(`Accounting/EditLoanAccountMaintenance/UpdateData`),data);
+  }
+  public NoOfInstallmentChange(data:any){
+    return this.httpClient.post(createUrl(`Accounting/EditLoanAccountMaintenance/NoOfInstallmentChange`),data);
+  }
+  public InstallmentAmountChange(data:any){
+    return this.httpClient.post(createUrl(`Accounting/EditLoanAccountMaintenance/InstallmentAmountChange`),data);
+  }
+  public CorrAccountNoChange(data:any){
+    return this.httpClient.post(createUrl(`Accounting/EditLoanAccountMaintenance/CorrAccountNoChange`),data);
+  }
+  public LoanSuretyMemberNoChange(data:any){
+    return this.httpClient.get(createUrl(`Accounting/EditLoanAccountMaintenance/LoanSuretyMemberNoChange?suretyMemNo=`+data));
   }
 }

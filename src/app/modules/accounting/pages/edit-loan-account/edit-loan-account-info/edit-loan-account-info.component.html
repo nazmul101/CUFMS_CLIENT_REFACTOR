@@ -54,7 +54,7 @@
       </div>
       <label class="col-md-2 d-flex col-form-label">Status:</label>
       <div class="col-md-3 d-flex">
-        <input type="text" class="form-control" formControlName="Status">
+        <input type="text" class="form-control" formControlName="Status" readonly>
       </div>
     </div>
 
@@ -157,7 +157,7 @@
         </div>
         <label *ngIf="AccNoData.NoInstlVisible" class="col-md-2 col-form-label">No. Of Installment:</label>
         <div *ngIf="AccNoData.NoInstlVisible" class="col-md-3">
-          <input type="text" class="form-control" formControlName="NoOfInstallment">
+          <input type="text" class="form-control" formControlName="NoOfInstallment" (change)="noOfInstallmentChange()">
         </div>
     </div>
 
@@ -168,7 +168,7 @@
         </div>
         <label *ngIf="AccNoData.InstlAmountVisible" class="col-md-2 col-form-label">Installment Amount:</label>
         <div *ngIf="AccNoData.InstlAmountVisible" class="col-md-3">
-          <input type="text" class="form-control"  formControlName="InstallmentAmount">
+          <input type="text" class="form-control"  formControlName="InstallmentAmount" (change)="installmentAmountChange()">
         </div>
     </div>
 
@@ -275,8 +275,9 @@
     <div class="form-group row">
         <label class="col-md-3 col-form-label">Loan Surety Member No:</label>
         <div class="col-md-4">
-          <input type="text" class="form-control" formControlName="LoanSuretyMemberNo">
+          <input type="text" class="form-control" formControlName="LoanSuretyMemberNo" (change)="loanSuretyMemberNoChange()">
         </div>
+        <label class="col-md-2 col-form-label" *ngIf="editLoanAccountForm.value.LoanSuretyMemberNo!=0">{{AccTypeData.SuretyMemName}}</label>
     </div>
 
     <div *ngIf="AccNoData.DuePrincVisible" class="form-group row">
@@ -296,8 +297,9 @@
     <div *ngIf="AccTypeData.CorrAccNoVisible" class="form-group row">
         <label class="col-md-3 col-form-label">Corr. Account No:</label>
         <div class="col-md-4">
-          <input type="text" class="form-control" formControlName="CorrAccountNo">
+          <input type="text" class="form-control" formControlName="CorrAccountNo" (change)="corrAccountNoChange()">
         </div>
+        <label class="col-md-2 col-form-label">{{AccTypeData.CorrAccTitle}}</label>
     </div>
 
     <div class="form-group row">
