@@ -73,6 +73,7 @@ export class LoanApplicationCreateModel{
 }
 
 export class LoanMemberViewModel{
+    AccCorrType: number;
     Success:boolean;
     Message:string;
     MemType?:number;
