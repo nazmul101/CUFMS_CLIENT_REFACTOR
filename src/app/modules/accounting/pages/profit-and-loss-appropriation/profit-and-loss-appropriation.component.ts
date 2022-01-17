@@ -13,8 +13,8 @@ import { AccountingService } from '../../services/accounting.service';
 export class ProfitAndLossAppropriationComponent implements OnInit {
   ProvAndLossForm: FormGroup;
   selectedCode: any = null;
-  glProvCodeList = [];
-  glExpCodeList = [];
+  glProvCodeList:any = [];
+  glExpCodeList:any = [];
 
   constructor(
     private accountingService: AccountingService,
@@ -57,44 +57,27 @@ export class ProfitAndLossAppropriationComponent implements OnInit {
       );
   };
 
-  changeSelectValue = (e) => {
-    console.log(e.target.value);
-    let selectedCode = e.target.value;
-    if (selectedCode) {
-      let selectedCode = this.glProvCodeList.find(
-        (x) => x.GLAccNo == selectedCode
-      );
-      console.log('this is selected code', this.selectedCode);
-
-      if (selectedCode) {
-        this.ProvAndLossForm.patchValue({
-          ProvCodeSelect: selectedCode.ProvCode,
-          ProvCodeDesc: selectedCode.GLAccDesc,
-        });
-        this.selectedCode = selectedCode.ProvCode;
-      } else {
-        this.ProvAndLossForm.patchValue({
-          ProvCodeSelect: 0,
-          ProvCode: '',
-          GLAccDesc: '',
-        });
-      }
+  changeSelectValue = (e:any) => {
+    let ChangeSelectedOption = e.target.value;
+    if (ChangeSelectedOption) {
+      var selectedValue = this.glProvCodeList.find(x=> x.GLAccNo == ChangeSelectedOption);
+      this.ProvAndLossForm.patchValue({
+        ProvCodeSelect: selectedValue.GLAccNo,
+        ProvCodeDesc: selectedValue.Description,
+        ProvCode: selectedValue.GLAccNo == 0 ? '' : selectedValue.GLAccNo,
+      });
     }
-  };
+  }
   selectChangeHandler(event: any) {
     console.log(event.target.value);
     let ChangeSelectedOption = event.target.value;
     if (ChangeSelectedOption) {
-      let selectedCode = this.glProvCodeList.find(
-        (x) => x.GLAccNo == ChangeSelectedOption
-      );
+      var selectedValue = this.glProvCodeList.find(x=> x.GLAccNo == ChangeSelectedOption);
       this.ProvAndLossForm.patchValue({
-        ProvCodeSelect: selectedCode.GLAccNo,
-        ProvCodeDesc: 'test',
-        ProvCode: selectedCode.GLAccNo == 0 ? '' : selectedCode.GLAccNo,
+        ProvCodeSelect: selectedValue.GLAccNo,
+        ProvCodeDesc: selectedValue.Description,
+        ProvCode: selectedValue.GLAccNo == 0 ? '' : selectedValue.GLAccNo,
       });
-      console.log('this is selected code', this.selectedCode);
-      this.selectedCode = selectedCode.ProvCode;
     }
   }
   GetGlExpCode = () => {
@@ -119,16 +102,12 @@ export class ProfitAndLossAppropriationComponent implements OnInit {
     console.log(event.target.value);
     let ChangeSelectedOption = event.target.value;
     if (ChangeSelectedOption) {
-      let selectedCode = this.glExpCodeList.find(
-        (x) => x.GLAccNo == ChangeSelectedOption
-      );
+      let val = this.glExpCodeList.find(x=>x.GLAccNo == ChangeSelectedOption);
       this.ProvAndLossForm.patchValue({
-        ExpCodeSelect: selectedCode.GLAccNo,
-        ExpCodeDesc: 'test',
-        ExpCode: selectedCode.GLAccNo == 0 ? '' : selectedCode.GLAccNo,
+        ExpCodeSelect: val.GLAccNo,
+        ExpCodeDesc: val.Description,
+        ExpCode: val.GLAccNo == 0 ? '' : val.GLAccNo,
       });
-      console.log('this is selected code', this.selectedCode);
-      this.selectedCode = selectedCode.ExpCode;
     }
   }
 
