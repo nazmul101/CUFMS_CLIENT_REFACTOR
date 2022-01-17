@@ -55,7 +55,7 @@
           </select>
         </div>
       </div>
-      <div class="form-row">
+      <div class="form-row" *ngIf="showHeader">
         <label class="col-md-5">New Main Head Code :</label>
         <div class="form-group col-md-4">
           <input
@@ -65,7 +65,7 @@
           />
         </div>
       </div>
-      <div class="form-row">
+      <div class="form-row" *ngIf="showMainHeader">
         <label class="col-md-5">New Sub Head Code :</label>
         <div class="form-group col-md-4">
           <input
@@ -75,7 +75,7 @@
           />
         </div>
       </div>
-      <div class="form-row">
+      <div class="form-row" *ngIf="showSubHeader">
         <label class="col-md-5">New Detail Code :</label>
         <div class="form-group col-md-4">
           <input
@@ -85,19 +85,19 @@
           />
         </div>
       </div>
-      <div class="form-row">
+      <div class="form-row" *ngIf="showHeader">
         <label class="col-md-5">Description - English :</label>
         <div class="form-group col-md-4">
           <input type="text" formControlName="desc" class="form-control" />
         </div>
       </div>
-      <div class="form-row">
-        <label class="col-md-5">Description - Bangla :</label>
+      <div class="form-row" *ngIf="showHeader">
+        <label class="col-md-5" >Description - Bangla :</label>
         <div class="form-group col-md-4">
           <input type="text" formControlName="descBeng" class="form-control" />
         </div>
       </div>
-      <div class="form-row">
+      <div class="form-row" *ngIf="showSubHeader">
         <label class="col-md-5">Transaction Mode :</label>
         <div class="form-group col-md-4">
           <select formControlName="TrnMode" class="form-control mt-0 pt-0">
@@ -105,7 +105,7 @@
           </select>
         </div>
       </div>
-      <div class="form-row mt-3">
+      <div class="form-row mt-3" *ngIf="showSubHeader">
         <label class="form-check-label col-md-5"> Msic. A/C </label>
         <div class="form-group col-md-4">
           <input
