@@ -261,7 +261,7 @@ export class PaymentTransactionWithdrawalComponent
   }
 
   onCreate(): void {
-    console.log(this.paymentWithdrawalForm.value)
+    console.log("This is form value",this.paymentWithdrawalForm.value)
     if (this.paymentWithdrawalForm.invalid) {
       this.toaster.warning('Please fill all the required field!');
       return;

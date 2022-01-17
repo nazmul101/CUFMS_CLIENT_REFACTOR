@@ -1,0 +1,35 @@
+.ng-invalid.ng-dirty:not(form),
+.ng-invalid:not(form).form-submitted {
+  border: solid 2px red;
+}
+.main-container {
+  padding: 10px;
+}
+.ratio {
+  width: 15px !important;
+  height: 15px !important;
+}
+.msic {
+  width: 25px !important;
+  height: 25px !important;
+}
+.title {
+  background: #0069aa !important;
+  color: #fff;
+  font-weight: 600;
+  padding: 2px !important;
+}
+.header {
+  border-bottom: 2px solid #ced4da;
+}
+.btn {
+  padding: 4px 40px !important;
+  transition: 0.7s ease-in;
+  background: #0069aa;
+  color: #fff;
+}
+
+.btn:focus {
+  outline: none !important;
+  box-shadow: none !important;
+}

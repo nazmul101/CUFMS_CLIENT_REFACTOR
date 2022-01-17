@@ -6,7 +6,7 @@ import { NgxSpinnerService } from 'ngx-spinner';
 import { takeUntil } from 'rxjs/operators';
 import { SelectListFilter } from 'src/app/filters/select-list-filter';
 import {EncashmentService} from 'src/app/services/encashment.service'
-import { EncashmentInputHelp, EncashmentAccountViewModel, EncashmentDataModel, IEncashmentAccountDetails } from '../../models/encashment.model';
+import { EncashmentInputHelp, EncashmentAccountViewModel, EncashmentDataModel, IEncashmentAccountDetails, EncashmentCreateModel } from '../../models/encashment.model';
 @Component({
   selector: 'app-encashment',
   templateUrl: './encashment.component.html',
@@ -65,6 +65,13 @@ export class EncashmentComponent implements OnInit {
       this.spinner.hide();
     });
   }
+  private getFormValue():EncashmentCreateModel{
+    var fValue=this.EncashmentForm.value as EncashmentCreateModel;
+    fValue.AccProvisionMode = this.accountViewModel.AccProvisionMode
+    fValue.Transactions=this.detailsData.Transactions;
+    fValue.AccountDetails=this.accountDetailsData;
+    return fValue;
+  }
   onMemberChange():void{
     this.spinner.show();
     var fValue=this.EncashmentForm.value;
@@ -112,34 +119,34 @@ export class EncashmentComponent implements OnInit {
   }
 
   onTransTypeChange(value:number):void{
-
-    // var item= new SelectListFilter().getItem(this.inputHelpData.TransactionTypeList,value);
-    // this.interestWithdrawalForm.controls['TransactionTypeId'].setValue(item!=null?item.Id:0);
-    // this.interestWithdrawalForm.controls['TransactionTypeCode'].setValue(item!=null?item.Id.toString():'');
-    // var fValue=this.getFormValue();
-    // if(fValue.TransactionTypeCode==48)
-    //   return;
-    // this.spinner.show();
-    // this.pService.OnTransTypeChange(fValue).pipe(takeUntil(this.destroy$)).subscribe(data => {
-    //   this.spinner.hide();
-    //   this.detailsData.Transactions=data.Transactions;
-    //   if(!data.Success){
-    //     this.toaster.warning(data.Message);
-    //     return;
-    //   }
-    //   this.ReloadTransactions(data.Transactions);
+    var item= new SelectListFilter().getItem(this.inputHelpData.TransactionTypeList,value);
+    this.EncashmentForm.controls['TransactionTypeId'].setValue(item!=null?item.Id:0);
+    this.EncashmentForm.controls['TransactionTypeCode'].setValue(item!=null?item.Id.toString():'');
+    var fValue=this.getFormValue();
+    if(fValue.TransactionTypeCode==48)
+      return;
+    this.spinner.show();
+    this.pService.OnTransTypeChange(fValue).pipe(takeUntil(this.destroy$)).subscribe(data => {
+      this.spinner.hide();
+      console.log('data====', data)
+      // this.detailsData.Transactions=data.Transactions;
+      // if(!data.Success){
+      //   this.toaster.warning(data.Message);
+      //   return;
+      // }
+      // this.ReloadTransactions(data.Transactions);
      
-    //   });
+       });
   }
 
   onAccountNoSelect(value:string):void{
-    // this.spinner.show();
-    // this.pService.GetAccountDetails(value).pipe(takeUntil(this.destroy$)).subscribe(data => {
-    //   this.spinner.hide();
-    //   this.accountDetailsData=data;
-    //   this.interestWithdrawalForm.controls['AccountNo'].setValue(data.AccountNo);
-    //   this.detailsData.HasMultipleAccount=false;
-    // });
+    this.spinner.show();
+    this.pService.GetAccountDetails(value).pipe(takeUntil(this.destroy$)).subscribe(data => {
+      this.spinner.hide();
+      this.accountDetailsData=data;
+      this.EncashmentForm.controls['AccountNo'].setValue(data.AccountNo);
+      this.detailsData.HasMultipleAccount=false;
+    });
   }
 
   // private getFormValue():InterestWithdrawCreateModel{

@@ -4,7 +4,14 @@ import { Observable, throwError } from 'rxjs';
 import { retry, catchError, tap, map } from 'rxjs/operators';
 import { environment } from 'src/environments/environment';
 import { ApiResponse } from '../interfaces/api-response';
-import { EncashmentInputHelp, EncashmentAccountViewModel, EncashmentDataModel, EncashmentCreateModel } from '../modules/accounting/models/encashment.model'
+import { 
+    EncashmentInputHelp, 
+    EncashmentAccountViewModel, 
+    EncashmentDataModel, 
+    EncashmentCreateModel,
+    IEncashmentAccountDetails,
+    TransTypeResponseModel
+} from '../modules/accounting/models/encashment.model'
 
 
 @Injectable({
@@ -27,6 +34,13 @@ export class EncashmentService {
 
     public OnVoucherNoChange(data:EncashmentDataModel): Observable<ApiResponse> {
         return this.httpClient.post<ApiResponse>(this.apiAction+"OnVoucherNoChange",data).pipe(retry(1));
+    }
+
+    public GetAccountDetails(accNo:string): Observable<IEncashmentAccountDetails> {
+        return this.httpClient.get<IEncashmentAccountDetails>(this.apiAction+"GetAccountDetails?accNo="+accNo).pipe(retry(1));
+    }
+    public OnTransTypeChange(data:EncashmentCreateModel): Observable<TransTypeResponseModel> {
+        return this.httpClient.post<TransTypeResponseModel>(this.apiAction+"OnTransTypeChange",data).pipe(retry(1));
     }
 }
   
