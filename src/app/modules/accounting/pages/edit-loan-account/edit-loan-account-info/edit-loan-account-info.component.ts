@@ -136,7 +136,7 @@ export class EditLoanAccountInfoComponent implements OnInit {
       this.editAccountService.setLoanApplicationNo(this.AccTypeData.LoanAppNo);
       this.setFormData();
       this.spinner.hide();
-      if(x.ShareGuarantorList!=null){
+      if(x.ShareGuarantorList!=null && x.ShareGuarantorList != undefined){
         this.applicationService.changeLoanMemberNo(x.ShareGuarantorList);
         var tot = 0;
         for(var i=0;i<x.ShareGuarantorList.length;i++)
@@ -160,7 +160,7 @@ export class EditLoanAccountInfoComponent implements OnInit {
         this.callParentFunction.emit(sendData);
       }
 
-      if(x.DepositGuarantorList!=null){
+      if(x.DepositGuarantorList!=null && x.DepositGuarantorList != undefined){
         this.applicationService.changeDepositData(x.DepositGuarantorList);
         var tot = 0;
         for(var i=0;i<x.DepositGuarantorList.length;i++)
@@ -171,7 +171,7 @@ export class EditLoanAccountInfoComponent implements OnInit {
         this.depositDataList.push(x.DepositGuarantorList);
       }
 
-      if(x.PropertyGuarantorList!=null){
+      if(x.PropertyGuarantorList!=null && x.PropertyGuarantorList != undefined){
         this.applicationService.changePropertyData(x.PropertyGuarantorList);
         var tot = 0;
         for(var i=0;i<x.PropertyGuarantorList.length;i++)

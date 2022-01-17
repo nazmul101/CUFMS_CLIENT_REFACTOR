@@ -123,7 +123,7 @@ export class NewLoanApplicationComponent implements OnInit, AfterViewChecked {
       this.totalGuaranty+=Number(data.Data[0].ShareAmount);
       this.loanApplicationForm.controls['TotalGaurantyAmount'].setValue(this.totalGuaranty);
       this.loanApplicationForm.value.shareGuarantorInfo.DataShareList = data.Data;
-      this.loanApplicationForm.value.TotalShareGuarantorAmount = data.Data[0].ShareAmount;
+      this.loanApplicationForm.value.TotalShareGuarantorAmount = (data.Data.Length!=undefined && data.Data.Length!=0)?data.Data[0].ShareAmount:0;
     }
     else{
       this.totalGuaranty+=Number(data.Data);
