@@ -248,7 +248,7 @@ export class PaymentTransactionWithdrawalComponent
           this.Transactions.removeAt(0);
           data.Transactions.forEach((x) => {
             this.addItem(x);
-            this.paymentWithdrawalForm.controls['TotalAmount'].setValue([x.TrnAmount]);
+            this.paymentWithdrawalForm.controls['TotalAmount'].setValue(x.TrnAmount);
           });
           if (data.DivChqBookMSG) {
             this.showModal = true;

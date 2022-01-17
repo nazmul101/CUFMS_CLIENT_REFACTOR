@@ -15,8 +15,8 @@ export class OpenChartOfAccountComponent implements OnInit {
   mainHeadList = [];
   subHeadList = [];
   showHeader:boolean= false;
-  showMainHeader:boolean= true;
-  showSubHeader:boolean= true;
+  showMainHeader:boolean= false;
+  showSubHeader:boolean= false;
   constructor(
     private spinner: NgxSpinnerService,
     private accountingService: AccountingService
@@ -53,11 +53,18 @@ export class OpenChartOfAccountComponent implements OnInit {
   }
 
   clickSub(e){
+    alert("Here")
     console.log(e.target.value)
+    if(e.target.value == 2){
+      this.showMainHeader = true;
+    }
   }
 
   clickdts(e){
     console.log(e.target.value)
+    if(e.target.value == 3){
+      this.showSubHeader = true;
+    }
   }
 
   // Get Header Drop down

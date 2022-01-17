@@ -145,6 +145,8 @@ export interface IWithdrawCreate {
   Transactions: IWithdrawTransactionModel[];
 }
 
+
+
 export interface IWithdrawTransactionModel {
   Id: number;
   GLAccNo?: number;
