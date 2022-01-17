@@ -127,9 +127,6 @@ export class LoanApplicationInfoComponent implements OnInit , OnDestroy {
           }
           this.callParentFunction.emit(sendData);
         }
-        else{
-          this.toaster.warning(data.ShareGuarantorData.Message);
-        }
         this.loanAppEventService.setLoanMemberDetails(data);
         this.memberDetails=data;
         this.hideShowModel.ShowCorrAccNo=data.ShowCorrAccNo;
