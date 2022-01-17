@@ -100,14 +100,16 @@ export class LoanApplicationInfoComponent implements OnInit , OnDestroy {
     }
 
     this.spinner.show();
-    this.applicationService.GetLoanMemberDetails(fValue.LoanMemberNo,fValue.LoanAccountTypeCode,this.shareGuranteeNo,this.shareGuaranteeMonth).pipe(takeUntil(this.destroy$)).subscribe(data => {
+    this.applicationService.GetLoanMemberDetails(fValue.LoanMemberNo,fValue.LoanAccountTypeCode,this.shareGuranteeNo,this.shareGuaranteeMonth).pipe(takeUntil(this.destroy$)).subscribe((data:any) => {
       console.log(data);
       this.loanInfoForm.controls['MemType'].setValue(data.MemType);
       if(!data.Success){
         this.toaster.warning(data.Message);
       }
       else{
-        if(data.ShareGuarantorData!=null){
+        let shareData = data.ShareGuarantorData.Length;
+        if(shareData!=0 && shareData!=null && shareData!=undefined){
+          console.log(data.ShareGuarantorData.Length);
           this.applicationService.changeLoanMemberNo(data.ShareGuarantorData);
           this.applicationService.changeTotalShare(Number(data.ShareGuarantorData[0].ShareAmount));
           this.shareDataList.push(data.ShareGuarantorData);
