@@ -66,6 +66,7 @@ onMemberChange():void{
   var fValue=this.depositQueryForm.value;
   this.pService.GetDetailsByMember(fValue).pipe(takeUntil(this.destroy$)).subscribe(data => {
     this.spinner.hide();
+    this.ReloadTransactions(data.Transactions)
     if(!data.Success){
       this.toaster.warning(data.Message);
     }
@@ -74,7 +75,7 @@ onMemberChange():void{
 
 OnVoucherNoChange():void{
   this.spinner.show();
-  var fValue=this.depositQueryForm.value as DepositQueryDataModel;
+  var fValue=this.getFormValue() as DepositQueryCreateModel;
   this.pService.OnVoucherNoChange(fValue).pipe(takeUntil(this.destroy$)).subscribe(data => {
     this.spinner.hide();
     if(!data.Success){
@@ -93,6 +94,7 @@ onAccountTypeChange(value:number):void{
 private getFormValue():DepositQueryCreateModel{
   var fValue=this.depositQueryForm.value as DepositQueryCreateModel;
   fValue.Transactions=this.transactionList;
+  fValue.UserCashCode=this.inputHelpData.UserCashCode;
   return fValue;
 }
 
@@ -139,7 +141,7 @@ onCreate():void{
     return;
   }
   this.spinner.show();
-  var fValue=this.getFormValue() as DepositQueryCreateModel;
+   var fValue=this.getFormValue() as DepositQueryCreateModel;
    this.pService.Submit(fValue).pipe(takeUntil(this.destroy$)).subscribe(data => {
      this.spinner.hide();
      if(data.Success){
