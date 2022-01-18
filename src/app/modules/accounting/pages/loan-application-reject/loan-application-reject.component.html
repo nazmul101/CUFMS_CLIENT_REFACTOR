@@ -8,12 +8,21 @@
         </div>
         <div class="row card-body">
           <div class="col-xl-9 col-md-11 pr-0 mr-0">
-  
+            
+            <div class="form-group row">
+              <label class="col-md-3 col-form-label">Loan Application No:<span class="text-danger">*</span></label>
+              <div class="col-md-4">
+                <input type="text" class="form-control" formControlName="ApplicationNo">
+              </div>
+              <div class="col-md-4">
+                <label></label>
+              </div>
+            </div>
   
             <div class="form-group row">
-                <label class="col-md-3 col-form-label">Member No:<span class="text-danger">*</span></label>
+                <label class="col-md-3 col-form-label">Member No:</label>
                 <div class="col-md-4">
-                  <input type="text" class="form-control" formControlName="MemberNo">
+                  <input type="text" class="form-control" formControlName="MemberNo" readonly> 
                 </div>
                 <div class="col-md-4">
                   <label></label>
@@ -22,12 +31,12 @@
           
           
               <div class="form-group row">
-                <label class="col-md-3 col-form-label">Account Type:<span class="text-danger">*</span></label>
+                <label class="col-md-3 col-form-label">Account Type:</label>
                 <div class="col-md-4">
-                  <input type="text" class="form-control" formControlName="AccountType">
+                  <input type="text" class="form-control" formControlName="AccountType" readonly>
                 </div>
                 <div class="col-md-4">
-                  <select class="form-control pt-0" formControlName="AccountType">
+                  <select class="form-control pt-0" formControlName="AccountType" disabled>
                     <option value="0">-Select-</option>
                     <!-- <option *ngFor="let item of AccTypeDataDropDown" [value]="item.AccType">{{item.AccTypeDescription}}
                     </option> -->
@@ -35,27 +44,13 @@
                  
                 </div>
               </div>
-          
-              <div class="form-group row">
-                <label class="col-md-3 col-form-label">Weekly Day:</label>
-                <div class="col-md-4">
-                  <select class="form-control pt-0" formControlName="WeeklyDay">
-                    <option value="0">-Select-</option>
-                    <!-- <option *ngFor="let item of AccTypeDataDropDown" [value]="item.AccType">{{item.AccTypeDescription}}
-                    </option> -->
-                  </select>
-                </div>
-              </div>
+
           
           
               <div class="form-group row">
                 <label class="col-md-3 col-form-label">Account No.:</label>
                 <div class="col-md-4">
-                  <select class="form-control pt-0" formControlName="AccountNo">
-                    <option value="0">-Select-</option>
-                    <!-- <option *ngFor="let item of AccNoDropdown" [value]="item">{{item}}
-                    </option> -->
-                  </select>
+                  <input type="text" class="form-control" formControlName="AccountNo" readonly>
                 </div>
                 <label class="col-md-2 d-flex col-form-label">Status:</label>
                 <div class="col-md-3 d-flex">
@@ -73,6 +68,7 @@
                           formControlName="OpenDate"
                           [bsConfig]="{ dateInputFormat: 'DD/MM/YYYY' }"
                           autocomplete="off"
+                          readonly
                         >
                 </div>
                 <label class="col-md-2 col-form-label">Ledger Balance:</label>
@@ -91,11 +87,12 @@
                           formControlName="SanctionDate"
                           [bsConfig]="{ dateInputFormat: 'DD/MM/YYYY' }"
                           autocomplete="off"
+                          readonly
                         >
                 </div>
                 <label class="col-md-2 col-form-label">Loan Grace Month:</label>
                 <div  class="col-md-3">
-                  <input type="text" class="form-control" formControlName="LoanGraceMonth">
+                  <input type="text" class="form-control" formControlName="LoanGraceMonth" readonly>
                 </div>
               </div>
           
@@ -109,20 +106,15 @@
                           formControlName="DisbursementDate"
                           [bsConfig]="{ dateInputFormat: 'DD/MM/YYYY' }"
                           autocomplete="off"
+                          readonly
                         >
                   </div>
                   <label class="col-md-2 col-form-label">Sanction Amount:</label>
                   <div class="col-md-3">
-                    <input type="text" class="form-control" formControlName="SanctionAmount">
+                    <input type="text" class="form-control" formControlName="SanctionAmount" readonly>
                   </div>
               </div>
           
-              <div class="form-group row">
-                <label class="col-md-3 col-form-label">Sanction Amount:</label>
-                <div class="col-md-4">
-                  <input type="text" class="form-control"   formControlName="SanctionAmount">
-                </div>
-              </div>
           
               <div class="form-group row">
                   <label class="col-md-3 col-form-label">Loan Expiry Date:</label>
@@ -134,11 +126,12 @@
                           formControlName="LoanExpiryDate"
                           [bsConfig]="{ dateInputFormat: 'DD/MM/YYYY' }"
                           autocomplete="off"
+                          readonly
                         >
                   </div>
                   <label class="col-md-2 col-form-label">Disbursement Amount:</label>
                   <div class="col-md-3">
-                    <input type="text" class="form-control"  formControlName="DisburesementAmount">
+                    <input type="text" class="form-control"  formControlName="DisburesementAmount" readonly>
                   </div>
               </div>
               
@@ -152,22 +145,23 @@
                           formControlName="LastTransactionDate"
                           [bsConfig]="{ dateInputFormat: 'DD/MM/YYYY' }"
                           autocomplete="off"
+                          readonly
                         >
                   </div>
                   <label class="col-md-2 col-form-label">No. Of Installment:</label>
                   <div class="col-md-3">
-                    <input type="text" class="form-control" formControlName="NoOfInstallment" >
+                    <input type="text" class="form-control" formControlName="NoOfInstallment" readonly>
                   </div>
               </div>
           
               <div class="form-group row">
                   <label class="col-md-3 col-form-label">Interest Rate:</label>
                   <div class="col-md-4">
-                    <input type="text" class="form-control" formControlName="InterestRate">
+                    <input type="text" class="form-control" formControlName="InterestRate" readonly>
                   </div>
                   <label class="col-md-2 col-form-label">Installment Amount:</label>
                   <div class="col-md-3">
-                    <input type="text" class="form-control"  formControlName="InstallmentAmount" >
+                    <input type="text" class="form-control"  formControlName="InstallmentAmount" readonly>
                   </div>
               </div>
           
@@ -175,7 +169,7 @@
                   <label class="col-md-3 col-form-label">Loan Cal. Method:</label>
                   <div class="col-md-4">
                       <select class="form-control pt-0"
-                        formControlName="LoanCalMethod">
+                        formControlName="LoanCalMethod" disabled>
                         <option value="0">-Select-</option>
                         <!-- <option *ngFor="let item of LoanCalculationEnum" [value]="item.Id">{{item.Description}}
                         </option> -->
@@ -183,7 +177,7 @@
                     </div>
                   <label class="col-md-2 col-form-label">Last Installment Amt.:</label>
                   <div class="col-md-3">
-                    <input type="text" class="form-control" formControlName="LastInstallmentAmount">
+                    <input type="text" class="form-control" formControlName="LastInstallmentAmount" readonly>
                   </div>
               </div>
           
@@ -197,6 +191,7 @@
                           formControlName="FirstInstallmentDate"
                           [bsConfig]="{ dateInputFormat: 'DD/MM/YYYY' }"
                           autocomplete="off"
+                          readonly
                         >
                 </div>
                 <label class="col-md-2 col-form-label">Second Installment Date</label>
@@ -208,89 +203,31 @@
                           formControlName="SecondInstallmentDate"
                           [bsConfig]="{ dateInputFormat: 'DD/MM/YYYY' }"
                           autocomplete="off"
+                          readonly
                         >
                 </div>
             </div>
           
-              <div class="form-group row">
-                  <label class="col-md-3 col-form-label">Current Effecting Date:</label>
-                  <div class="col-md-4">
-                    <input id="dateFormat" type="text"
-                          placeholder="DD/MM/YYYY"
-                          class="form-control"
-                          bsDatepicker 
-                          formControlName="CurrentEffectingDate"
-                          [bsConfig]="{ dateInputFormat: 'DD/MM/YYYY' }"
-                          autocomplete="off"
-                        >
-                  </div>
-                  <label class="col-md-2 col-form-label">Next Effecting Date:</label>
-                  <div class="col-md-3">
-                    <input id="dateFormat" type="text"
-                          placeholder="DD/MM/YYYY"
-                          class="form-control"
-                          bsDatepicker 
-                          formControlName="NextEffectingDate"
-                          [bsConfig]="{ dateInputFormat: 'DD/MM/YYYY' }"
-                          autocomplete="off"
-                        >
-                  </div>
-              </div>
-          
-              <div class="form-group row">
-                  <label class="col-md-3 col-form-label">OD Int. Post Date:</label>
-                  <div class="col-md-4">
-                    <input id="dateFormat" type="text"
-                          placeholder="DD/MM/YYYY"
-                          class="form-control"
-                          bsDatepicker 
-                          formControlName="ODIntPostDate"
-                          [bsConfig]="{ dateInputFormat: 'DD/MM/YYYY' }"
-                          autocomplete="off"
-                        >
-                  </div>
-              </div>
-          
-              <div class="form-group row">
-                  <label class="col-md-3 col-form-label">Due OD Interest Amt.:</label>
-                  <div class="col-md-4">
-                    <input type="text" class="form-control" formControlName="DueODInterestAmt">
-                  </div>
-              </div>
-          
+              
               <div class="form-group row">
                   <label class="col-md-3 col-form-label">OD Period:</label>
                   <div class="col-md-4">
-                    <input type="text" class="form-control" formControlName="ODPeriod">
+                    <input type="text" class="form-control" formControlName="ODPeriod" readonly>
                   </div>
               </div>
           
               <div class="form-group row">
                   <label class="col-md-3 col-form-label">Loan Surety Member No:</label>
                   <div class="col-md-4">
-                    <input type="text" class="form-control" formControlName="LoanSuretyMemberNo" >
+                    <input type="text" class="form-control" formControlName="LoanSuretyMemberNo" readonly>
                   </div>
                   <label class="col-md-2 col-form-label"></label>
               </div>
           
               <div class="form-group row">
-                  <label  class="col-md-3 col-form-label">Curr. Principal Due:</label>
-                  <div class="col-md-4">
-                    <input type="text" class="form-control" formControlName="CurrPrincipalDue">
-                  </div>
-              </div>
-          
-              <div class="form-group row">
-                  <label class="col-md-3 col-form-label">Curr. Interest Due:</label>
-                  <div  class="col-md-4">
-                    <input type="text" class="form-control" formControlName="CurrInterestDue">
-                  </div>
-              </div>
-          
-              <div class="form-group row">
                   <label class="col-md-3 col-form-label">Corr. Account No:</label>
                   <div class="col-md-4">
-                    <input type="text" class="form-control" formControlName="CorrAccountNo" >
+                    <input type="text" class="form-control" formControlName="CorrAccountNo" readonly>
                   </div>
                   <label class="col-md-2 col-form-label"></label>
               </div>
@@ -298,21 +235,21 @@
               <div class="form-group row">
                   <label class="col-md-3 col-form-label">Auto Trf. Corr. A/c:</label>
                   <div class="col-md-1">
-                    <input type="checkbox" class="form-control" formControlName="AutoTrfCorrAC">
+                    <input type="checkbox" class="form-control" formControlName="AutoTrfCorrAC" disabled>
                   </div>
               </div>
           
               <div class="form-group row">
                   <label class="col-md-3 col-form-label">Old Account No:</label>
                   <div class="col-md-4">
-                    <input type="text" class="form-control" formControlName="OldAccountNo">
+                    <input type="text" class="form-control" formControlName="OldAccountNo" readonly>
                   </div>
               </div>
           
               <div class="form-group row">
                   <label class="col-md-3 col-form-label">SMS Service:</label>
                   <div class="col-md-4">
-                    <select class="form-control pt-0"  formControlName="SMSService">
+                    <select class="form-control pt-0"  formControlName="SMSService" disabled>
                       <!-- <option *ngFor="let item of YesNoEnum" [value]="item.Id">{{item.Description}}
                       </option> -->
                     </select>
@@ -322,7 +259,7 @@
               <div class="form-group row">
                   <label class="col-md-3 col-form-label">Rebate Paid:</label>
                   <div class="col-md-4">
-                    <select class="form-control pt-0"  formControlName="RebatePaid">
+                    <select class="form-control pt-0"  formControlName="RebatePaid" disabled>
                       <!-- <option *ngFor="let item of YesNoEnum" [value]="item.Id">{{item.Description}}
                       </option> -->
                     </select>
