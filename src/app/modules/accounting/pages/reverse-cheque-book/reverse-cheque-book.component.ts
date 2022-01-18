@@ -1,3 +1,4 @@
+import { select } from '@ngrx/store';
 import { Component, OnInit } from '@angular/core';
 import { FormControl, FormGroup } from '@angular/forms';
 import { NgxSpinnerService } from 'ngx-spinner';
@@ -19,6 +20,7 @@ export class ReverseChequeBookComponent implements OnInit {
   ChequeGridInfo = [];
   selectedItem = [];
   selectedCode: any = null;
+  listForDelete: any[] = [];
   constructor(
     private accountingService: AccountingService,
     private applicationService: MemberApplicationService,
@@ -26,6 +28,7 @@ export class ReverseChequeBookComponent implements OnInit {
   ) {}
 
   ngOnInit(): void {
+    this.ChequeGridInfo = [];
     this.initializeForm();
     this.getAccInfoDataList();
   }
@@ -179,7 +182,39 @@ export class ReverseChequeBookComponent implements OnInit {
           this.spinner.hide();
         }
       );
-  };
+  }
+
+
+  addOrDeleteData(item:any){
+    let selectCode = this.listForDelete.find(x=>x.BookCount==item.BookCount);
+    if(selectCode){
+      this.listForDelete = this.listForDelete.filter(x=>x.BookCount!=item.BookCount);
+    }
+    else{
+      this.listForDelete.push(item.BookCount);
+    }
+  }
+
+  reverseButton(){
+    if(this.listForDelete.length>0){
+      let data = {
+        AccNo: this.ChequeBookReverseForm.value.AccNo,
+        SelectedValueList: this.listForDelete,
+      }
+      this.accountingService.ReverseData(data).pipe(first()).subscribe((x:any)=>{
+        if(x==1){
+          alert('data reversed successfully');
+          this.ngOnInit();
+        }
+        else{
+          alert('data didn\'t reverse.');
+        }
+      })
+    }
+    else{
+      alert('please select some data for reverse.');
+    }
+  }
 
   // selectedItemList(data: any){
   //   let check = this.selectedItem.find(x => x==data);

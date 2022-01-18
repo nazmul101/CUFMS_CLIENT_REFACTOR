@@ -547,4 +547,10 @@ export class AccountingService {
       ), body
     );
   }
+
+  //check book reverse service
+  public ReverseData(data:any){
+    console.log(data);
+    return this.httpClient.post(createUrl('Accounting/ChequeBookReverse/Reverse'),data);
+  }
 }
