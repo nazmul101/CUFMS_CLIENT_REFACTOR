@@ -11,7 +11,6 @@ import { AccountingService } from '../../services/accounting.service';
   styleUrls: ['./division-code-maintenance.component.css'],
 })
 export class DivisionCodeMaintenanceComponent implements OnInit {
-  module: string = '1';
   dataList = [];
   submitButtonText: string = 'Submit';
   submitButtonState: boolean = false;
@@ -37,7 +36,7 @@ export class DivisionCodeMaintenanceComponent implements OnInit {
       DivisionCode: new FormControl(''),
       selectedOptionCode: new FormControl('0'),
       DivisionDescription: new FormControl('' , [Validators.required]),
-      PostOfficeNameBang: new FormControl('')
+      DiviDescriptionBang: new FormControl('')
     });
   }
 
@@ -73,6 +72,7 @@ export class DivisionCodeMaintenanceComponent implements OnInit {
           this.DivisionCodeForm.patchValue({
             selectedOptionCode: selectedCode.DivisionCode,
             DivisionDescription: selectedCode.DivisionDescription,
+            DiviDescriptionBang: selectedCode.DiviDescriptionBang
           });
           this.selectedCode = selectedCode.DivisionCode;
           this.submitButtonText = 'Update';
@@ -83,6 +83,7 @@ export class DivisionCodeMaintenanceComponent implements OnInit {
             selectedOptionCode: 0,
             DivisionCode: '',
             DivisionDescription: '',
+            DiviDescriptionBang: ''
           });
           this.submitButtonText = 'Submit';
         }
@@ -104,6 +105,7 @@ export class DivisionCodeMaintenanceComponent implements OnInit {
             selectedCode.DivisionCode == 0 ? '' : selectedCode.DivisionDescription,
             DivisionCode:
             selectedCode.DivisionCode == 0 ? '' : selectedCode.DivisionCode,
+            DiviDescriptionBang: selectedCode.DivisionCode == 0 ? '' : selectedCode.DiviDescriptionBang
         });
         this.selectedCode = selectedCode.DivisionCode;
         this.submitButtonText =

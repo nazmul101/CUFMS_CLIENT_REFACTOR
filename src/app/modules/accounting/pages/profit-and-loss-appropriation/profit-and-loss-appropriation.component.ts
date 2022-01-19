@@ -15,6 +15,7 @@ export class ProfitAndLossAppropriationComponent implements OnInit {
   selectedCode: any = null;
   glProvCodeList:any = [];
   glExpCodeList:any = [];
+  AllData: any = [];
 
   constructor(
     private accountingService: AccountingService,
@@ -26,6 +27,7 @@ export class ProfitAndLossAppropriationComponent implements OnInit {
     this.initializeForm();
     this.GetGlProvCode();
     this.GetGlExpCode();
+    this.GetStoredData();
   }
 
   private initializeForm() {
@@ -134,5 +136,22 @@ export class ProfitAndLossAppropriationComponent implements OnInit {
           }
         );
     }
+  };
+
+  GetStoredData = () => {
+    this.spinner.show();
+    this.accountingService
+      .GetStoredData()
+      .pipe(first())
+      .subscribe(
+        (x: any) => {
+          this.spinner.hide();
+          this.AllData = x;
+          console.log('This is AllData List', this.AllData);
+        },
+        (err) => {
+          this.spinner.hide();
+        }
+      );
   };
 }
