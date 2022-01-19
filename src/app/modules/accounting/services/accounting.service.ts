@@ -54,10 +54,25 @@ export class AccountingService {
     );
   }
 
+  public getDivisionInfo() {
+    return this.httpClient.get(
+      createUrl(`Accounting/VillageCode/GetDivisionDetails`)
+    );
+  }
+
   public sentVillageCode(body) {
     return this.httpClient.post(
       createUrl(
         `Accounting/VillageCode/GetInfoByVillageCode?villageCode=` + body
+      ),
+      body
+    );
+  }
+  // Update and Insert Village Information
+  public insertAndUpdate(body) {
+    return this.httpClient.post(
+      createUrl(
+        `Accounting/VillageCode/Insert`
       ),
       body
     );
@@ -517,6 +532,13 @@ export class AccountingService {
     return this.httpClient.post(
       createUrl(`Accounting/ProvLoss/InsertInfo`),
       body
+    );
+  }
+
+  // Get All Profit Loss stored Data
+  public GetStoredData() {
+    return this.httpClient.get(
+      createUrl(`Accounting/ProvLoss/GetStoredData`)
     );
   }
 
