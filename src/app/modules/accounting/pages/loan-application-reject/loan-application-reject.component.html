@@ -36,12 +36,7 @@
                   <input type="text" class="form-control" formControlName="AccountType" readonly>
                 </div>
                 <div class="col-md-4">
-                  <select class="form-control pt-0" formControlName="AccountType" disabled>
-                    <option value="0">-Select-</option>
-                    <!-- <option *ngFor="let item of AccTypeDataDropDown" [value]="item.AccType">{{item.AccTypeDescription}}
-                    </option> -->
-                  </select>
-                 
+                  <input type="text" class="form-control" formControlName="AccTypeDesc" readonly>
                 </div>
               </div>
 
@@ -61,12 +56,9 @@
               <div class="form-group row">
                 <label class="col-md-3 col-form-label">Open Date:</label>
                 <div class="col-md-4">
-                  <input id="dateFormat" type="text"
-                          placeholder="DD/MM/YYYY"
+                  <input  type="text"
                           class="form-control"
-                          bsDatepicker 
                           formControlName="OpenDate"
-                          [bsConfig]="{ dateInputFormat: 'DD/MM/YYYY' }"
                           autocomplete="off"
                           readonly
                         >
@@ -81,11 +73,8 @@
                 <label class="col-md-3 col-form-label">Sanction Date:</label>
                 <div class="col-md-4">
                   <input id="dateFormat" type="text"
-                          placeholder="DD/MM/YYYY"
                           class="form-control"
-                          bsDatepicker 
                           formControlName="SanctionDate"
-                          [bsConfig]="{ dateInputFormat: 'DD/MM/YYYY' }"
                           autocomplete="off"
                           readonly
                         >
@@ -100,11 +89,8 @@
                   <label  class="col-md-3 col-form-label">Disbursemnet Date:</label>
                   <div class="col-md-4">
                     <input id="dateFormat" type="text"
-                          placeholder="DD/MM/YYYY"
                           class="form-control"
-                          bsDatepicker 
                           formControlName="DisbursementDate"
-                          [bsConfig]="{ dateInputFormat: 'DD/MM/YYYY' }"
                           autocomplete="off"
                           readonly
                         >
@@ -120,11 +106,8 @@
                   <label class="col-md-3 col-form-label">Loan Expiry Date:</label>
                   <div class="col-md-4">
                     <input id="dateFormat" type="text"
-                          placeholder="DD/MM/YYYY"
                           class="form-control"
-                          bsDatepicker 
                           formControlName="LoanExpiryDate"
-                          [bsConfig]="{ dateInputFormat: 'DD/MM/YYYY' }"
                           autocomplete="off"
                           readonly
                         >
@@ -139,11 +122,8 @@
                   <label class="col-md-3 col-form-label">Last Transaction Date:</label>
                   <div class="col-md-4">
                     <input id="dateFormat" type="text"
-                          placeholder="DD/MM/YYYY"
                           class="form-control"
-                          bsDatepicker 
                           formControlName="LastTransactionDate"
-                          [bsConfig]="{ dateInputFormat: 'DD/MM/YYYY' }"
                           autocomplete="off"
                           readonly
                         >
@@ -185,11 +165,8 @@
                 <label class="col-md-3 col-form-label">First Installment Date</label>
                 <div class="col-md-4">
                   <input id="dateFormat" type="text"
-                          placeholder="DD/MM/YYYY"
                           class="form-control"
-                          bsDatepicker 
                           formControlName="FirstInstallmentDate"
-                          [bsConfig]="{ dateInputFormat: 'DD/MM/YYYY' }"
                           autocomplete="off"
                           readonly
                         >
@@ -197,11 +174,8 @@
                 <label class="col-md-2 col-form-label">Second Installment Date</label>
                 <div class="col-md-3">
                   <input id="dateFormat" type="text"
-                          placeholder="DD/MM/YYYY"
                           class="form-control"
-                          bsDatepicker 
                           formControlName="SecondInstallmentDate"
-                          [bsConfig]="{ dateInputFormat: 'DD/MM/YYYY' }"
                           autocomplete="off"
                           readonly
                         >
@@ -221,7 +195,9 @@
                   <div class="col-md-4">
                     <input type="text" class="form-control" formControlName="LoanSuretyMemberNo" readonly>
                   </div>
-                  <label class="col-md-2 col-form-label"></label>
+                  <div class="col-md-4" *ngIf="editLoanAccountForm.value.LoanSuretyMemberNo!=0">
+                    <input type="text" class="form-control" formControlName="SuretyMemName" readonly>
+                  </div>
               </div>
           
               <div class="form-group row">
@@ -284,7 +260,7 @@
                     </div>
                 </div>
                 <div class="col-md-6 mb-3 mx-auto  buttons">
-                    <button class="btn" >Reject</button>
+                    <button class="btn" (click)="rejectLoanAccount()">Reject</button>
                     <button (click)="exitPage()" class="ml-5 btn">Exit</button>
                 </div>
             </div>

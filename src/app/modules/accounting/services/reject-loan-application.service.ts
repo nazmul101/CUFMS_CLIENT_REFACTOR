@@ -17,7 +17,7 @@ export class RejectLoanApplicationService {
     return this.httpClient.get(createUrl(`Accounting/RejectLoanAccount/ApplicationNoChange?applicationNo=`+data));
   }
 
-  public rejectMember(body) {
-    return this.httpClient.post(createUrl(`Accounting/MemberApplicationVerify/MemberApplicationReject`), body);
+  public rejectAccount(body) {
+    return this.httpClient.post(createUrl(`Accounting/RejectLoanAccount/LoanAccountReject`), body);
   }
 }
