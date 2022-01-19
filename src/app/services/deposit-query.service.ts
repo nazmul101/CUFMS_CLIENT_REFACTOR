@@ -24,7 +24,7 @@ import { DepositQueryCreateModel, DepositQueryDataModel, DepositQueryInputHelp }
     }
 
 
-    public OnVoucherNoChange(data:DepositQueryDataModel): Observable<ApiResponse> {
+    public OnVoucherNoChange(data:DepositQueryCreateModel): Observable<ApiResponse> {
       return this.httpClient.post<ApiResponse>(this.apiAction+"OnVoucherNoChange",data).pipe(retry(1));
     }
 
