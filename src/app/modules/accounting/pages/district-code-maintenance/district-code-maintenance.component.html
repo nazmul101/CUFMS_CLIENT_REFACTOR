@@ -1,7 +1,7 @@
-<app-main-wrapper [module]="module">
+<app-accounting-wrapper>
   <form
     [formGroup]="DistrictCodeForm"
-    class="mx-auto mt-1 mt-5 border col-md-7 main-container"
+    class="mx-auto border col-md-6 main-container"
   >
     <p class="mt-1 bg-dark title">District Code Maintenance</p>
     <div class="form-row">
@@ -62,32 +62,34 @@
       <div class="form-group col-md-6">
         <input
           type="text"
-          formControlName="DistrictDescriptionBang"
+          formControlName="DistDescriptionBang"
           class="form-control"
           id="inputDesc"
         />
       </div>
     </div>
-    <div class="buttons col-md-7 mt-3 mx-auto">
+    <div class="buttons col-md-7  mx-auto">
       <button type="button" class="btn ml-3" (click)="saveOrUpdate()">{{submitButtonText}}</button>
       <button class="ml-3 btn" (click)="viewDetails()">View</button>
     </div>
   </form>
   <div
       *ngIf="viewTableData.length != 0"
-      class="mx-auto mt-1 mt-5 col-md-5 set-height"
+      class="mx-auto set-height col-md-6"
     >
       <table id="Data">
         <tr>
           <th>Divi Code</th>
           <th>Dist Code</th>
           <th>Description</th>
+          <th>Description-Bangla</th>
         </tr>
         <tr *ngFor="let item of viewTableData">
           <td class="text-center">{{ item.DivisionCode }}</td>
-          <td>{{ item.DistrictCode }}</td>
+          <td class="text-center">{{ item.DistrictCode }}</td>
           <td>{{ item.DestrictDiscription }}</td>
+          <td>{{item.DistDescriptionBang}}</td>
         </tr>
       </table>
     </div>
-</app-main-wrapper>
+</app-accounting-wrapper>
