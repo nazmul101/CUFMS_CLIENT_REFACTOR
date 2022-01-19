@@ -12,7 +12,7 @@
             <div class="form-group row">
               <label class="col-md-3 col-form-label">Loan Application No:<span class="text-danger">*</span></label>
               <div class="col-md-4">
-                <input type="text" class="form-control" formControlName="ApplicationNo">
+                <input type="text" class="form-control" formControlName="ApplicationNo" (change)="applicationNoChange()">
               </div>
               <div class="col-md-4">
                 <label></label>
@@ -171,8 +171,8 @@
                       <select class="form-control pt-0"
                         formControlName="LoanCalMethod" disabled>
                         <option value="0">-Select-</option>
-                        <!-- <option *ngFor="let item of LoanCalculationEnum" [value]="item.Id">{{item.Description}}
-                        </option> -->
+                        <option *ngFor="let item of LoanCalculationEnum" [value]="item.Id">{{item.Description}}
+                        </option>
                       </select>
                     </div>
                   <label class="col-md-2 col-form-label">Last Installment Amt.:</label>
@@ -250,8 +250,8 @@
                   <label class="col-md-3 col-form-label">SMS Service:</label>
                   <div class="col-md-4">
                     <select class="form-control pt-0"  formControlName="SMSService" disabled>
-                      <!-- <option *ngFor="let item of YesNoEnum" [value]="item.Id">{{item.Description}}
-                      </option> -->
+                      <option *ngFor="let item of YesNoEnum" [value]="item.Id">{{item.Description}}
+                      </option>
                     </select>
                   </div>
               </div>
@@ -260,8 +260,8 @@
                   <label class="col-md-3 col-form-label">Rebate Paid:</label>
                   <div class="col-md-4">
                     <select class="form-control pt-0"  formControlName="RebatePaid" disabled>
-                      <!-- <option *ngFor="let item of YesNoEnum" [value]="item.Id">{{item.Description}}
-                      </option> -->
+                      <option *ngFor="let item of YesNoEnum" [value]="item.Id">{{item.Description}}
+                      </option>
                     </select>
                   </div>
               </div>
@@ -273,8 +273,8 @@
                     <div class="col-md-9 mt-1">
                         <select formControlName="selectedRejectCode" class="form-control pt-0">
                             <option value="0">-Select-</option>
-                            <!-- <option *ngFor="let item of RejectCodeDropDown" [value]="item.Id">{{item.Description}}
-                            </option> -->
+                            <option *ngFor="let item of RejectDropDown" [value]="item.Id">{{item.Description}}
+                            </option>
                         </select>
                     </div> <br>
                 <div class="col-md-1"></div>

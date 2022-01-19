@@ -5,6 +5,9 @@ import { Router, RouterLink } from '@angular/router';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { NgxSpinnerService } from 'ngx-spinner';
 import { ToastrService } from 'ngx-toastr';
+import { first } from 'rxjs/operators';
+import { IdDescription } from 'src/app/interfaces/id-description';
+import { RejectLoanApplicationService } from '../../services/reject-loan-application.service';
 
 @Component({
   selector: 'app-loan-application-reject',
@@ -13,8 +16,9 @@ import { ToastrService } from 'ngx-toastr';
 })
 export class LoanApplicationRejectComponent implements OnInit {
   editLoanAccountForm: FormGroup;
-
-
+  LoanCalculationEnum: IdDescription[] = [];
+  YesNoEnum: IdDescription[] = [];
+  RejectDropDown:IdDescription[] = [];
 
   constructor(
     private fb: FormBuilder,
@@ -23,6 +27,7 @@ export class LoanApplicationRejectComponent implements OnInit {
     private toaster: ToastrService,
     public datepipe: DatePipe,
     private router: Router,
+    private rejectLoanAccService: RejectLoanApplicationService,
   ) { }
 
   ngOnInit(): void {
@@ -30,11 +35,20 @@ export class LoanApplicationRejectComponent implements OnInit {
     this.initializeForm();
   }
 
+  pageLoadData(){
+    this.rejectLoanAccService.pageLoadData().pipe(first()).subscribe((x:any)=>{
+      console.log(x);
+      this.LoanCalculationEnum = x.LoanCalculationEnum;
+      this.YesNoEnum = x.RebatePaidEnum;
+      this.RejectDropDown = x.RejectDropDown
+    })
+  }
+
   initializeForm(){
     this.editLoanAccountForm =  this.fb.group({
+      ApplicationNo: new FormControl(''),
       MemberNo: new FormControl(''),
       AccountType: new FormControl('0'),
-      WeeklyDay: new FormControl('0'),
       AccountNo:new FormControl('0'),
       Status: new FormControl(''),
       OpenDate: new FormControl(''),
@@ -53,35 +67,22 @@ export class LoanApplicationRejectComponent implements OnInit {
       LastInstallmentAmount:new FormControl(''),
       FirstInstallmentDate: new FormControl(''),
       SecondInstallmentDate: new FormControl(''),
-      CurrentEffectingDate: new FormControl(''),
-      NextEffectingDate: new FormControl(''),
-      ODIntPostDate:new FormControl(''),
-      DueODInterestAmt: new FormControl(''),
       ODPeriod: new FormControl(''),
       LoanSuretyMemberNo: new FormControl(''),
-      CurrPrincipalDue: new FormControl(''),
-      CurrInterestDue: new FormControl(''),
       CorrAccountNo: new FormControl(''),
       AutoTrfCorrAC: new FormControl(false),
       OldAccountNo: new FormControl(''),
       SMSService: new FormControl('0'),
       RebatePaid:new FormControl('1'),
-      MemberType: new FormControl(''),
-      LoanFirstInstlDt: new FormControl(''),
-      LoanSecondInstlDt: new FormControl(''),
-      AccCorrType: new FormControl(''),
-      ProcDate: new FormControl(''),
-      EffectDate: new FormControl(''),
-      PaidPrincAmt: new FormControl(''),
-      PaidIntAmt: new FormControl(''),
-      ID: new FormControl(''),
-      LoanAppNo: new FormControl(''),
-      AtyClass: new FormControl(''),
-      LoanSuretyMemberType: new FormControl(''),
+      selectedRejectCode: new FormControl(''),
+      description: new FormControl(''),
     })
   }
 
-  pageLoadData(){
+  applicationNoChange(){
+    this.rejectLoanAccService.applicationNoChange(this.editLoanAccountForm.value.ApplicationNo).pipe(first()).subscribe((x:any)=>{
+      console.log(x);
+    })
   }
 
   exitPage(){
