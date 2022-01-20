@@ -47,12 +47,12 @@ export class NewLoanApplicationService {
     }
     this.newLoanApplication.TotalShareGuarantorAmount = data.shareGuarantorInfo.TotalShareGuarantorAmount;
     this.newLoanApplication.DataDepositList = data.depositGuarantorInfo.DataDepositList;
-    if(data.shareGuarantorInfo.DataDepositList==null){
+    if(data.depositGuarantorInfo.DataDepositList==null){
       this.newLoanApplication.DataDepositList = [];
     }
     this.newLoanApplication.TotalDepositGuarantorAmount = data.depositGuarantorInfo.TotalDepositGuarantorAmount;
     this.newLoanApplication.DataPropertyList = data.propertyGuarantorInfo.DataPropertyList;
-    if(data.shareGuarantorInfo.DataPropertyList==null){
+    if(data.propertyGuarantorInfo.DataPropertyList==null){
       this.newLoanApplication.DataPropertyList = [];
     }
     this.newLoanApplication.TotalPropertyGuarantorAmount = data.propertyGuarantorInfo.TotalPropertyGuarantorAmount;

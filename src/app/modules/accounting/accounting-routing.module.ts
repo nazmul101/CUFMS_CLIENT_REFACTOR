@@ -89,6 +89,7 @@ import { ApproveLoanApplicationComponent } from './pages/approve-loan-applicatio
 import { MemberDepositQueryComponent } from './pages/member-deposit-query/member-deposit-query.component';
 import { OpenChartOfAccountComponent } from './pages/open-chart-of-account/open-chart-of-account.component';
 import { LoanApplicationRejectComponent } from './pages/loan-application-reject/loan-application-reject.component';
+import { EditLoanApplicationComponent } from './pages/edit-loan-application/edit-loan-application.component';
 
 const routes: Routes = [
   { path: '', component: AccountingComponent },
@@ -383,6 +384,10 @@ const routes: Routes = [
   {
     path: 'loan-account-reject',
     component: LoanApplicationRejectComponent,
+  },
+  {
+    path: 'edit-loan-application',
+    component: EditLoanApplicationComponent,
   },
 ];
 
