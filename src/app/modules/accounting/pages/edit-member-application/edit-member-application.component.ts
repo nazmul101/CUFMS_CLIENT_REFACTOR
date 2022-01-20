@@ -93,6 +93,9 @@ export class EditMemberApplicationComponent implements OnInit, OnDestroy {
       Occupation: new FormControl('0'),
       Nationality: new FormControl('0'),
       MemEduQualification: new FormControl(''),
+      MemFNameBang: new FormControl(''),
+      MemMNameBang: new FormControl(''),
+      MemSpouseNameBang: new FormControl('')
       
     });
   }
@@ -100,6 +103,7 @@ export class EditMemberApplicationComponent implements OnInit, OnDestroy {
   onApplicationNoChange():void{
     this.applicationService.GetApplicationDetails(this.memberApplicationForm.value.ApplicationNo).pipe(takeUntil(this.destroy$)).subscribe(res => {
       new EditMemberApplicationService(this.memberApplicationForm,this.inputHelpData).setApplicationDetails(res);
+      console.log("This is response", res)
       let dat = this.memberApplicationForm.value.DateOfBirth;
       this.onBirthDateChange(this.memberApplicationForm.value.DateOfBirth);
       this.onPreVillage(res.PreVillage);
