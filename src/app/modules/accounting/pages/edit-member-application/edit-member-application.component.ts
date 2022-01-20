@@ -187,7 +187,7 @@ export class EditMemberApplicationComponent implements OnInit, OnDestroy {
     this.applicationService.Update(fValue).pipe(takeUntil(this.destroy$)).subscribe(res => {
       if (res.Success) {
         this.spinner.hide();
-        this.toaster.success("Generated New Application No "+ this.inputHelpData.LastApplicationNo, "Success");
+        this.toaster.success("Application Information Updated ", "Success");
         this.initializeForm();
       }
     }, err => {
