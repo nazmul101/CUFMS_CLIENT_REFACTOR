@@ -11,7 +11,7 @@ import { AccountingService } from '../../services/accounting.service';
   styleUrls: ['./thana-code-maintenance.component.css'],
 })
 export class ThanaCodeMaintenanceComponent implements OnInit {
-  module: string = '1';
+
   divisionList = [];
   districtList = [];
   upzilaList = [];
@@ -40,7 +40,8 @@ export class ThanaCodeMaintenanceComponent implements OnInit {
       UpzilaCode: new FormControl(''),
       UpzilaDist: new FormControl('0'),
       ThanaCode: new FormControl('0'),
-      ThanaDescription: new FormControl('')
+      ThanaDescription: new FormControl(''),
+      ThanaDescriptionBang: new FormControl('')
     });
   }
     // Get All Division  Code Data
@@ -238,6 +239,7 @@ export class ThanaCodeMaintenanceComponent implements OnInit {
         console.log("If condition")
         this.ThanaCodeForm.patchValue({
           ThanaDescription: selectedCode.ThanaDescription,
+          ThanaDescriptionBang: selectedCode.ThanaDescriptionBang
         })
         this.submitButtonText="Update";
       }
@@ -246,6 +248,7 @@ export class ThanaCodeMaintenanceComponent implements OnInit {
         this.ThanaCodeForm.patchValue({
           
           ThanaDescription:'',
+          ThanaDescriptionBang: ''
         });
         this.submitButtonText="Submit";
       }

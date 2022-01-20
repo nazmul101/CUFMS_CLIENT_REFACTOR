@@ -1,4 +1,3 @@
-
 import { HttpClient, HttpErrorResponse  } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { Observable, throwError } from 'rxjs';
@@ -33,6 +32,7 @@ import { IAccountDetails, IWithdrawCreate, MemberChangeMode, TransactionGridView
     }
     
     public Submit(data:IWithdrawCreate): Observable<ApiResponse> {
+      console.log(data);
       return this.httpClient.post<ApiResponse>(this.apiAction+"Submit",data).pipe(retry(1));
     }
     

@@ -136,7 +136,7 @@ export class EditLoanAccountInfoComponent implements OnInit {
       this.editAccountService.setLoanApplicationNo(this.AccTypeData.LoanAppNo);
       this.setFormData();
       this.spinner.hide();
-      if(x.ShareGuarantorList!=null){
+      if(x.ShareGuarantorList!=null && x.ShareGuarantorList != undefined){
         this.applicationService.changeLoanMemberNo(x.ShareGuarantorList);
         var tot = 0;
         for(var i=0;i<x.ShareGuarantorList.length;i++)
@@ -160,7 +160,7 @@ export class EditLoanAccountInfoComponent implements OnInit {
         this.callParentFunction.emit(sendData);
       }
 
-      if(x.DepositGuarantorList!=null){
+      if(x.DepositGuarantorList!=null && x.DepositGuarantorList != undefined){
         this.applicationService.changeDepositData(x.DepositGuarantorList);
         var tot = 0;
         for(var i=0;i<x.DepositGuarantorList.length;i++)
@@ -171,7 +171,7 @@ export class EditLoanAccountInfoComponent implements OnInit {
         this.depositDataList.push(x.DepositGuarantorList);
       }
 
-      if(x.PropertyGuarantorList!=null){
+      if(x.PropertyGuarantorList!=null && x.PropertyGuarantorList != undefined){
         this.applicationService.changePropertyData(x.PropertyGuarantorList);
         var tot = 0;
         for(var i=0;i<x.PropertyGuarantorList.length;i++)
@@ -290,4 +290,78 @@ export class EditLoanAccountInfoComponent implements OnInit {
     var value = this.datepipe.transform(fv.ODIntPostDate, 'dd-MM-yyyy');
     fv.ODIntPostDate = this.editAccountService.convertDateToString(value);
   }
+
+  noOfInstallmentChange(){
+    let data = {
+      SancAmount: this.editLoanAccountForm.value.SanctionAmount,
+      NoOfInstallment: this.editLoanAccountForm.value.NoOfInstallment,
+      AccountType: this.editLoanAccountForm.value.AccountType,
+      GraceFlag: this.AccTypeData.GraceFlag,
+      LoanGrace: this.AccTypeData.LoanGrace,
+      DisbDate: this.editLoanAccountForm.value.DisbursementDate, 
+      DepositMode: this.AccTypeData.DepositMode, 
+      WeeklyDays: this.AccTypeData.WeeklyDay,
+    }
+    this.spinner.show();
+    this.editAccountService.NoOfInstallmentChange(data).pipe(first()).subscribe((x:any)=>{
+      this.editLoanAccountForm.controls['InstallmentAmount'].setValue(x.InstallmentAmount);
+      this.editLoanAccountForm.controls['LastInstallmentAmount'].setValue(x.LastInstallmentAmount);
+      this.editLoanAccountForm.controls['LoanExpiryDate'].setValue(x.ExpireDate);
+      this.editLoanAccountForm.controls['LoanFirstInstlDt'].setValue(x.FirstInstallmentDate);
+      this.spinner.hide();
+    });
+
+  }
+
+  installmentAmountChange(){
+    let data = {
+      SancAmount: this.editLoanAccountForm.value.SanctionAmount,
+      InstallmentAmount: this.editLoanAccountForm.value.InstallmentAmount,
+      NoOfInstallment: this.editLoanAccountForm.value.NoOfInstallment,
+      GraceFlag: this.AccTypeData.GraceFlag,
+      LoanGrace: this.AccTypeData.LoanGrace,
+      DisbDate: this.editLoanAccountForm.value.DisbursementDate, 
+      DepositMode: this.AccTypeData.DepositMode, 
+      WeeklyDays: this.AccTypeData.WeeklyDay,
+    }
+    this.spinner.show();
+    this.editAccountService.InstallmentAmountChange(data).pipe(first()).subscribe((x:any)=>{
+      this.editLoanAccountForm.controls['InstallmentAmount'].setValue(x.InstallmentAmount);
+      this.editLoanAccountForm.controls['LastInstallmentAmount'].setValue(x.LastInstallmentAmount);
+      this.editLoanAccountForm.controls['LoanExpiryDate'].setValue(x.ExpireDate);
+      this.editLoanAccountForm.controls['LoanFirstInstlDt'].setValue(x.FirstInstallmentDate);
+      this.spinner.hide();
+    });
+  }
+
+  loanSuretyMemberNoChange(){
+    this.spinner.show();
+    this.editAccountService.LoanSuretyMemberNoChange(this.editLoanAccountForm.value.LoanSuretyMemberNo).pipe(first()).subscribe((x:any)=>{
+      if(x.Success){
+        this.AccTypeData.SuretyMemName = x.SuretyMemName;
+      }
+      else{
+        this.toaster.error(x.Message);
+      }
+      this.spinner.hide();
+    });
+  }
+
+  corrAccountNoChange(){
+    let data = {
+      MemberType: this.MemberNoData.MemType,
+      MemberNo: this.editLoanAccountForm.value.MemberNo,
+      AccountNo: this.editLoanAccountForm.value.CorrAccountNo,
+    }
+    this.editAccountService.CorrAccountNoChange(data).pipe(first()).subscribe((x:any)=>{
+      if(x.Success){
+        this.AccTypeData.CorrAccTitle = x.AccountTitile;
+      }
+      else{
+        this.toaster.error(x.Message);
+      }
+      this.spinner.hide();
+    })
+  }
+
 }

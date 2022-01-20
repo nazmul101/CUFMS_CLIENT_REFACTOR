@@ -51,6 +51,7 @@ export class LoanApplicationEventService{
         this.loanApplicationForm.controls['TotalDepAmount'].setValue(item.TotalDeposit);
         this.loanApplicationForm.controls['CorrAccountNo'].setValue(item.CorrAccountNo);
         this.loanApplicationForm.controls['CorrAccountTitle'].setValue(item.CorrAccountTitle);
+        this.loanApplicationForm.controls['LoanAccCorrType'].setValue(item.AccCorrType);
     }
 
     public setAccountTypeDetails(item:LoanAccountTypeViewModel):void{

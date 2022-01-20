@@ -15,16 +15,10 @@ export class DepositQueryDataModel{
     MemSubRegNo?:number
     PreMobile:string
     MemberName:string
-    GLCashCode:string
-    TotalDrAmount?:number
-    TotalCrAmount?:number
-    FuncOpt:string
-    AccountTypeId?:number
-    VoucherNo?:number
-    AccProductGLCode?:number
-    AccTypeClass?:number
-    AccountNo?:string
-    CorrAccountNo?:string
+
+    GroupAccounts:IDepositQueryTransactionModel[]
+    Transactions?:IDepositQueryTransactionModel[]
+    
 }
 
 export interface DepositQueryCreateModel{
@@ -36,10 +30,6 @@ export interface DepositQueryCreateModel{
     ManualAccountNo?:string
     MemberNo?:string
     VoucherNo?:string
-    BankChequeNo?:string
-    BankCode?:number
-    TransactionTypeCode?:number
-    TotalAmount?:number
     MemType?:number
     AccTypeClass?:number
     AccProductGLCode?:number

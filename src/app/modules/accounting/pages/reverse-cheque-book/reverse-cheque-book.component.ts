@@ -1,3 +1,4 @@
+import { select } from '@ngrx/store';
 import { Component, OnInit } from '@angular/core';
 import { FormControl, FormGroup } from '@angular/forms';
 import { NgxSpinnerService } from 'ngx-spinner';
@@ -19,6 +20,7 @@ export class ReverseChequeBookComponent implements OnInit {
   ChequeGridInfo = [];
   selectedItem = [];
   selectedCode: any = null;
+  listForDelete: any[] = [];
   constructor(
     private accountingService: AccountingService,
     private applicationService: MemberApplicationService,
@@ -26,6 +28,7 @@ export class ReverseChequeBookComponent implements OnInit {
   ) {}
 
   ngOnInit(): void {
+    this.ChequeGridInfo = [];
     this.initializeForm();
     this.getAccInfoDataList();
   }
@@ -179,35 +182,67 @@ export class ReverseChequeBookComponent implements OnInit {
           this.spinner.hide();
         }
       );
-  };
+  }
 
-  selectedItemList(data: any){
-    let check = this.selectedItem.find(x => x==data);
-    if(!check){
-      this.selectedItem.push(data);
-      console.log("This is selected data", this.selectedItem)
+
+  addOrDeleteData(item:any){
+    let selectCode = this.listForDelete.find(x=>x.BookCount==item.BookCount);
+    if(selectCode){
+      this.listForDelete = this.listForDelete.filter(x=>x.BookCount!=item.BookCount);
     }
     else{
-      let index = this.selectedItem.indexOf(data);
-      let temp = [];
-      var i=0;
-      while(i<this.selectedItem.length){
-        if(i!=index){
-          temp.push(this.selectedItem[i]);
-        }
-        i++;
-      }
-      this.selectedItem = temp;
-      console.log(this.selectedItem);
-      console.log("this is scc",this.AccNo[0].AccNo);
+      this.listForDelete.push(item.BookCount);
     }
   }
-  updateSelect(){
-    console.log(this.AccNo);
+
+  reverseButton(){
+    if(this.listForDelete.length>0){
+      let data = {
+        AccNo: this.ChequeBookReverseForm.value.AccNo,
+        SelectedValueList: this.listForDelete,
+      }
+      this.accountingService.ReverseData(data).pipe(first()).subscribe((x:any)=>{
+        if(x==1){
+          alert('data reversed successfully');
+          this.ngOnInit();
+        }
+        else{
+          alert('data didn\'t reverse.');
+        }
+      })
+    }
+    else{
+      alert('please select some data for reverse.');
+    }
+  }
+
+  // selectedItemList(data: any){
+  //   let check = this.selectedItem.find(x => x==data);
+  //   if(!check){
+  //     this.selectedItem.push(data);
+  //     console.log("This is selected data", this.selectedItem)
+  //   }
+  //   else{
+  //     let index = this.selectedItem.indexOf(data);
+  //     let temp = [];
+  //     var i=0;
+  //     while(i<this.selectedItem.length){
+  //       if(i!=index){
+  //         temp.push(this.selectedItem[i]);
+  //       }
+  //       i++;
+  //     }
+  //     this.selectedItem = temp;
+  //     console.log(this.selectedItem);
+  //     console.log("this is scc",this.AccNo[0].AccNo);
+  //   }
+  // }
+  // updateSelect(){
+  //   console.log(this.AccNo);
     // var data:any = {
     //   AccNo: this.AccNo[0].AccNo,
     //   SelectedValueList: this.selectedItem,
     // }
     // console.log(data);
-  }
+  // }
 }

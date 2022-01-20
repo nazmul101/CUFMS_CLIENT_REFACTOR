@@ -110,6 +110,7 @@ import { ApproveLoanApplicationComponent } from './pages/approve-loan-applicatio
 import { DailyTransactionVoucherReportComponent } from './pages/reports/daily-transaction-voucher-report/daily-transaction-voucher-report.component';
 import { MemberDepositQueryComponent } from './pages/member-deposit-query/member-deposit-query.component';
 import { OpenChartOfAccountComponent } from './pages/open-chart-of-account/open-chart-of-account.component';
+import { LoanApplicationRejectComponent } from './pages/loan-application-reject/loan-application-reject.component';
 
 @NgModule({
   declarations: [
@@ -219,6 +220,7 @@ import { OpenChartOfAccountComponent } from './pages/open-chart-of-account/open-
     EncashmentComponent,
     MemberDepositQueryComponent,
     OpenChartOfAccountComponent,
+    LoanApplicationRejectComponent,
   ],
   imports: [
     CommonModule,

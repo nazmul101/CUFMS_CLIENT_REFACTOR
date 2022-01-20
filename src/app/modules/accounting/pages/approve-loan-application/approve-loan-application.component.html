@@ -1,14 +1,14 @@
 <app-accounting-wrapper [formGroup]='memberVerifyForm'>
-    <h4 class="border p-3 text-center">Verify Loan Application</h4>
+    <h4 class="border p-3 text-center">Approve Loan Application</h4>
     <div *ngIf="!VerifyDataList.length" class="mx-auto mt-1 mt-5 border col-md-12 main-container">
         <div class="my-5">
             <h2 class="text-center">
-                No application to verify..!!
+                No application to approve..!!
             </h2>
         </div>
     </div>
     <form *ngIf="VerifyDataList.length" class="mx-auto mt-1 mt-5 border col-md-12 main-container">
-        <h5 class="text-center p-1">Verify - Spooler</h5>
+        <h5 class="text-center p-1">Approve - Spooler</h5>
         <div class="mx-auto  mt-5 mb-3 col-md-12 infoTable">
             <table id="Data">
                 <tr>
@@ -61,7 +61,7 @@
                     </td>
                 </tr>
                 <tr>
-                    <td>Verify Amount:</td>
+                    <td>Approve Amount:</td>
                     <td> <input class="form-control" formControlName="verifyAmount" (change)="verifyAmountChange()" type="text"> </td>
                     <td>No of Installment:</td>
                     <td> <input class="form-control" formControlName="noOfInstallment" (change)="noOfInstallmentChange()" type="text"> </td>
@@ -93,7 +93,7 @@
             </table>
         </div>
         <div class="form-group row  mx-auto col-md-12 main-container p-5">
-            <label for="select" class="col-md-1 col-form-label">Verify Note :</label>
+            <label for="select" class="col-md-1 col-form-label">Approve Note :</label>
             <div class="col-md-10 mt-1">
                 <select formControlName="selectedVerifyCode" id="select" class="form-control pt-0">
                     <option value="0">-Select-</option>
@@ -108,7 +108,7 @@
             </div>
         </div>
         <div class="col-md-6 mb-3 mx-auto  buttons">
-            <button class="btn" (click)="verifyInfo()" type="button">Verify</button>
+            <button class="btn" (click)="verifyInfo()" type="button">Approve</button>
             <button (click)="closeVerifyOption()" class="ml-5 btn">Cancel</button>
         </div>
     </div>

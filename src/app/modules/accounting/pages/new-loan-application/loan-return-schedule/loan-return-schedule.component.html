@@ -1,7 +1,7 @@
 <!-- [formGroup]='propertyGuarantorInfoForm' -->
-<app-main-wrapper [module]="module">
-<form   class="mx-auto  mt-3  col-md-10 main-container">
-    <div class="mx-auto mt-1  border col-md-10 main-container">    
+<app-accounting-wrapper>
+<form   class="mx-auto  col-md-10 main-container">
+    <div class="mx-auto  border col-md-10 main-container">    
         <p class="mt-1 bg-dark title pl-0 ml-0">
             Loan Payment Schedule</p>
         <div class="form-row pl-2">
@@ -34,7 +34,7 @@
         </div>
     </div>
 
-    <div  class="mx-auto mt-1 mt-5 col-md-10 set-height">
+    <div  class="mx-auto col-md-10 set-height border">
         <table id="Data" class="col-md-12">
             <tr>
                 <th>Srl. No</th>
@@ -55,9 +55,9 @@
             </tr>
         </table>
     </div>
-    <div class="buttons mx-auto mt-1 mt-5 col-md-5">
-        <button  type="button"  class="btn mr-5 pr-5 ml-5 pl-5" (click)="closeThisPage()">Exit</button>
-        <button type="button"  class="btn mr-5 pr-5 ml-5 pl-5">Print</button>
+    <div class="buttons col-md-7">
+        <button  type="button"  class="btn" (click)="closeThisPage()">Exit</button>
+        <button type="button"  class="btn ml-3">Print</button>
     </div>
 </form>
-</app-main-wrapper>
+</app-accounting-wrapper>

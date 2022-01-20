@@ -144,9 +144,6 @@ export class ApproveLoanApplicationComponent implements OnInit {
     if(this.memberVerifyForm.value.selectedVerifyCode==0){
       this.toastr.warning('Please select verify type.!');
     }
-    else if(this.memberVerifyForm.value.description==""){
-      this.toastr.warning('Please enter verify description.');
-    }
     else{
       let data = {
         ApplicationNo: this.memberVerifyForm.value.applicationNo,
@@ -212,9 +209,6 @@ export class ApproveLoanApplicationComponent implements OnInit {
   rejectInfo() {
     if(this.memberVerifyForm.value.selectedRejectCode==0){
       this.toastr.warning('Please select reject type.!');
-    }
-    else if(this.memberVerifyForm.value.description==""){
-      this.toastr.warning('Please enter rejcet description.');
     }
     else{
       let data = {

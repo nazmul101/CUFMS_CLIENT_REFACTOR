@@ -2,7 +2,7 @@
   <form
     novalidate
     [formGroup]="PostOfficeCodeForm"
-    class="mx-auto mt-1 mt-5 border col-md-7 main-container"
+    class="mx-auto border col-md-6 main-container"
   >
     <p class="mt-1 bg-dark title">Post Office Code Maintenance</p>
     <div class="form-row">
@@ -53,8 +53,8 @@
         />
       </div>
     </div>
-    <div class="buttons col-md-6 mt-3 mx-auto">
-      <button type="button" (click)="saveOrUpdate()" class="btn">
+    <div class="buttons col-md-7 mx-auto">
+      <button type="button" (click)="saveOrUpdate()" class="btn ml-3">
         {{ submitButtonText }}
       </button>
       <button (click)="getTableReportData()" class="ml-5 btn">View</button>
@@ -62,7 +62,7 @@
   </form>
   <div
     *ngIf="dataList.length != 0 && displayTabularData"
-    class="mx-auto mt-1 mt-5 col-md-7 set-height"
+    class="mx-auto col-md-6 set-height"
   >
     <table id="Data">
       <tr>

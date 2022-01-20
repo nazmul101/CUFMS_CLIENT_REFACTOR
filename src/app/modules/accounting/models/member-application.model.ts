@@ -71,6 +71,9 @@ export class MemberApplicationModel {
   Nationality?: number;
 
   MemEduQualification: string;
+  MemFNameBang: string;
+  MemMNameBang: string;
+  MemSpouseNameBang: string;
 }
 
 export interface IVillageDetails {
@@ -133,6 +136,7 @@ export class VillageCodeModel {
   UpzilaCode: number;
   VillageCode: number;
   VillageName: string;
+  VillageNameBang: string;
 }
 
 export class UpizilaDataRecModel {

@@ -11,7 +11,6 @@ import { AccountingService } from '../../services/accounting.service';
   styleUrls: ['./upazila-code-maintenance.component.css'],
 })
 export class UpazilaCodeMaintenanceComponent implements OnInit {
-  module: string = '1';
   submitButtonText: string = "Submit";
   divisionList = [];
   districtList = [];
@@ -36,6 +35,7 @@ export class UpazilaCodeMaintenanceComponent implements OnInit {
       DistrictCode: new FormControl(''),
       DivisionCode: new FormControl(''),
       UpzilaDescription: new FormControl(''),
+      UpzilaDescriptionBang: new FormControl(''),
       DistDescription: new FormControl('0'),
       DivisionDescription: new FormControl('0'),
       UpzilaCode: new FormControl('0'),
@@ -188,14 +188,15 @@ export class UpazilaCodeMaintenanceComponent implements OnInit {
       console.log("If condition")
       this.UpzilaCodeForm.patchValue({
         UpzilaDescription: selectedCode.UpzilaDescription,
+        UpzilaDescriptionBang: selectedCode.UpzilaDescriptionBang
       })
       this.submitButtonText="Update";
     }
     else{
       console.log("else condition")
       this.UpzilaCodeForm.patchValue({
-        
         UpzilaDescription:'',
+        UpzilaDescriptionBang: ''
       });
       this.submitButtonText="Submit";
     }

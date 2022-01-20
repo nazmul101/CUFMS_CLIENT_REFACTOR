@@ -56,7 +56,7 @@
         <button
           type="button"
           class="btn mt-3"
-          
+          (click)="reverseButton()"
         >
           Reverse
         </button>
@@ -78,7 +78,7 @@
    
       </tr>
       <tr *ngFor="let item of ChequeGridInfo">
-        <td><input type="checkbox"></td>
+        <td><input type="checkbox" (change)="addOrDeleteData(item)"></td>
         <td>{{ item.ChqeFx }}</td>
         <td>{{ item.ChqSlNo }}</td>
         <td>{{ item.EndSlNo }}</td>
