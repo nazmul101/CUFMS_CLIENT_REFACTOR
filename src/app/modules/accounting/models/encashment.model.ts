@@ -118,4 +118,5 @@ export interface TransTypeResponseModel{
     Success?:boolean
     Message?:string
     Transactions?:IEncashmentTransactionModel[]
+    AccountDetails?:IEncashmentAccountDetails
 }
