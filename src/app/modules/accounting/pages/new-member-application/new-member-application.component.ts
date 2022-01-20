@@ -124,6 +124,9 @@ export class NewMemberApplicationComponent implements OnInit, OnDestroy {
       Occupation: new FormControl('0'),
       Nationality: new FormControl('0'),
       MemEduQualification: new FormControl(''),
+      MemFNameBang: new FormControl(''),
+      MemMNameBang: new FormControl(''),
+      MemSpouseNameBang: new FormControl('')
     });
     this.memberApplicationForm.controls['ApplicationDate'].setValue(
       this.inputHelpData.ApplicationDate

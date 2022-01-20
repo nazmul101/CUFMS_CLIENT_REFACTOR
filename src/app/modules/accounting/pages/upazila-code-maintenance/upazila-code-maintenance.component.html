@@ -1,7 +1,7 @@
-<app-main-wrapper [module]="module">
+<app-accounting-wrapper>
   <form
     [formGroup]="UpzilaCodeForm"
-    class="mx-auto mt-1 mt-5 border col-md-8 main-container"
+    class="mx-auto  border col-md-6 main-container"
   >
     <p class="mt-1 bg-dark title">Upzila Code Maintenance</p>
     <div class="form-row">
@@ -81,14 +81,27 @@
       </div>
     </div>
 
-    <div class="buttons col-md-9 mt-3 mx-auto">
+    <div class="form-row">
+      <label class="col-md-2">Description - Bangla:</label>
+      <div class="form-group col-md-4">
+        <input
+          type="text"
+          class="form-control"
+          id="Discription"
+          formControlName="UpzilaDescriptionBang"
+          name="Discription"
+        />
+      </div>
+    </div>
+
+    <div class="buttons col-md-9  mx-auto">
       <button type="button" class="btn ml-3" (click)="saveOrUpdate()">{{submitButtonText}}</button>
       <button class="ml-5 btn" (click)="viewTabularData()">View</button>
     </div>
   </form>
   <div
         *ngIf="viewTableData.length != 0"
-        class="mx-auto mt-1 mt-5 col-md-7 set-height"
+        class="mx-auto set-height col-md-6"
       >
         <table id="Data">
           <tr>
@@ -96,13 +109,15 @@
             <th>Dist Code</th>
             <th>Upzila Code</th>
             <th>Description</th>
+            <th>Description-Bangla</th>
           </tr>
           <tr *ngFor="let item of viewTableData">
             <td>{{ item.DivisionCode }}</td>
             <td>{{ item.DistrictCode }}</td>
             <td>{{ item.UpzilaCode }}</td>
             <td>{{ item.UpzilaDescription }}</td>
+            <td>{{ item.UpzilaDescriptionBang }}</td>
           </tr>
         </table>
       </div>
-</app-main-wrapper>
+</app-accounting-wrapper>

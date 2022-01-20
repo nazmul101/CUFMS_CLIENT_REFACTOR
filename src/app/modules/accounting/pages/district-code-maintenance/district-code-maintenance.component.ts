@@ -38,7 +38,7 @@ export class DistrictCodeMaintenanceComponent implements OnInit {
       DistrictDescription: new FormControl('', [Validators.required]),
       DivisionDescription: new FormControl('0'),
       DistrictCode: new FormControl('0'),
-      DistrictDescriptionBang: new FormControl(''),
+      DistDescriptionBang: new FormControl(''),
     });
   }
 
@@ -65,7 +65,6 @@ export class DistrictCodeMaintenanceComponent implements OnInit {
   };
 
   sentDiviCode = () => {
-    console.log('This is form data', this.DistrictCodeForm.value.DivisionCode);
     this.spinner.show();
     this.accountingService
       .sentDiviCode(this.DistrictCodeForm.value.DivisionCode)
@@ -74,16 +73,17 @@ export class DistrictCodeMaintenanceComponent implements OnInit {
         (x: any) => {
           this.spinner.hide();
           this.districtList = x;
+          return this.districtList;
           console.log('This is response', this.districtList);
         },
         (err) => {
           this.spinner.hide();
         }
       );
+      return this.districtList;
   };
 
   changeSelectValue = (e) => {
-    this.sentDiviCode();
     if (e.target.value) {
       let selectedCode = this.divisionList.find(
         (x) => x.DivisionCode == this.DistrictCodeForm.get('DivisionCode').value
@@ -91,20 +91,22 @@ export class DistrictCodeMaintenanceComponent implements OnInit {
       if (selectedCode) {
         this.DistrictCodeForm.patchValue({
           DivisionDescription: selectedCode.DivisionCode,
+          DistDescriptionBang :  selectedCode.DistDescriptionBang
         });
         this.selectedCode = selectedCode.DivisionCode;
       } else {
         this.DistrictCodeForm.patchValue({
           DivisionDescription: 0,
           DivisionCode: '',
+          DistDescriptionBang: ''
         });
       }
       console.log(selectedCode);
+      this.sentDiviCode();
     }
   };
 
   selectChangeHandler(event: any) {
-    this.sentDiviCode();
     let ChangeSelectedOption = event.target.value;
     if (ChangeSelectedOption) {
       let selectedCode = this.divisionList.find(
@@ -115,9 +117,10 @@ export class DistrictCodeMaintenanceComponent implements OnInit {
         DivisionCode:
           selectedCode.DivisionCode == 0 ? '' : selectedCode.DivisionCode,
         DistrictDescription: '',
+       
       });
       this.selectedCode = selectedCode.DivisionCode;
-      console.log(selectedCode);
+      this.sentDiviCode();
     }
   }
 
@@ -128,11 +131,13 @@ export class DistrictCodeMaintenanceComponent implements OnInit {
     if (selectedCode) {
       this.DistrictCodeForm.patchValue({
         DistrictDescription: selectedCode.DestrictDiscription,
+        DistDescriptionBang: selectedCode.DivisionCode == 0 ?'': selectedCode.DistDescriptionBang
       });
       this.submitButtonText = 'Update';
     } else {
       this.DistrictCodeForm.patchValue({
         DistrictDescription: '',
+        DistDescriptionBang: ''
       });
       this.submitButtonText = 'Submit';
     }
@@ -156,8 +161,8 @@ export class DistrictCodeMaintenanceComponent implements OnInit {
         .pipe(first())
         .subscribe(
           (x: any[]) => {
+            this.getDivisionList();
             this.initializeForm();
-            this.viewDetails();
             this.spinner.hide();
           },
           (err) => {

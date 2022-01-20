@@ -1,21 +1,22 @@
 .main-container {
-    padding: 25px;
+    padding: 10px;
   }
   
 .title {
     background: #0069AA !important;
     color: #fff;
     font-weight: 600;
-    padding: 8px !important;
+    padding: 2px !important;
 }
 
 .buttons {
-    margin-left: 118px;
+    margin-left: 80px;
 }   
 
 
 .btn {
-    border-radius: 37px !important;
+    margin-top: 15px;
+    padding: 4px 30px;
     transition: 0.7s ease-in;
     background: #0069AA;
     color: #fff;
@@ -33,11 +34,12 @@
 .set-height{
   height: 400px;
   overflow-x: auto;
+  padding: 0px !important;
 }
 
 #Data td, #Data th {
   border: 1px solid #ddd;
-  padding: 8px;
+  padding: 6px 0px;
 }
 
 #Data tr:nth-child(even) {
@@ -49,8 +51,8 @@
 }
 
 #Data th {
-  padding-top: 12px;
-  padding-bottom: 12px;
+  padding-top: 5px;
+  padding-bottom: 5px;
   text-align: left;
   background-color: #0069AA;
   color: white;

@@ -113,10 +113,13 @@
                         <input class="form-control" readonly formControlName="GLAccDesc">
                       </div>
                       <div class="col-md-4">
-                        <input class="form-control" formControlName="PayTypeDes" (change)="onItemChange(i, item)">
+                        <input class="form-control" formControlName="PayTypeDes" disabled>
                       </div>
-                      <div class="col-md-2">
+                      <div *ngIf="i == 0 || i == 1 || i ==2" class="col-md-2">
                         <input class="form-control" type="text" formControlName="TrnAmount" (change)="onItemChange(i, item)">
+                      </div>
+                      <div *ngIf="i == 3 || i == 4" class="col-md-2">
+                        <input class="form-control" type="text" formControlName="TrnAmount" disabled>
                       </div>
                       
                     </div>
