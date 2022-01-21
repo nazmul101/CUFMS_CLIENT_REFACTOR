@@ -11,7 +11,7 @@ import { AccountingService } from '../../services/accounting.service';
   styleUrls: ['./upazila-code-maintenance.component.css'],
 })
 export class UpazilaCodeMaintenanceComponent implements OnInit {
-  submitButtonText: string = "Submit";
+  submitButtonText: string = 'Submit';
   divisionList = [];
   districtList = [];
   upzilaList = [];
@@ -30,7 +30,7 @@ export class UpazilaCodeMaintenanceComponent implements OnInit {
   }
 
   private initializeForm() {
-    this.submitButtonText="Submit";
+    this.submitButtonText = 'Submit';
     this.UpzilaCodeForm = new FormGroup({
       DistrictCode: new FormControl(''),
       DivisionCode: new FormControl(''),
@@ -39,6 +39,9 @@ export class UpazilaCodeMaintenanceComponent implements OnInit {
       DistDescription: new FormControl('0'),
       DivisionDescription: new FormControl('0'),
       UpzilaCode: new FormControl('0'),
+      DivisionOrgCode: new FormControl(''),
+      DistrictOrgCode: new FormControl(''),
+      UpzilaOrgCode: new FormControl(''),
     });
   }
 
@@ -52,6 +55,7 @@ export class UpazilaCodeMaintenanceComponent implements OnInit {
         (x: any[]) => {
           this.spinner.hide();
           this.divisionList = x;
+          console.log('this is division list');
         },
         (err) => {
           this.spinner.hide();
@@ -91,9 +95,10 @@ export class UpazilaCodeMaintenanceComponent implements OnInit {
         DivisionDescription: selectedCode.DivisionCode,
         DivisionCode:
           selectedCode.DivisionCode == 0 ? '' : selectedCode.DivisionCode,
-          DistrictCode: "",
-          UpzilaCode: "0",
-          UpzilaDescription: ""
+        DistrictCode: '',
+        UpzilaCode: '0',
+        UpzilaDescription: '',
+        DivisionOrgCode: selectedCode.DivisionOrgCode,
       });
       this.selectedCode = selectedCode.DivisionCode;
       console.log(selectedCode);
@@ -108,6 +113,7 @@ export class UpazilaCodeMaintenanceComponent implements OnInit {
       if (selectedCode) {
         this.UpzilaCodeForm.patchValue({
           DivisionDescription: selectedCode.DivisionCode,
+          DivisionOrgCode: selectedCode.DivisionOrgCode,
         });
         this.selectedCode = selectedCode.DivisionCode;
       } else {
@@ -131,7 +137,9 @@ export class UpazilaCodeMaintenanceComponent implements OnInit {
         DistDescription: selectedCode.DistrictCode,
         DistrictCode:
           selectedCode.DistrictCode == 0 ? '' : selectedCode.DistrictCode,
-          UpzilaDescription:"",
+        UpzilaDescription: '',
+        DistrictOrgCode: selectedCode.DistrictOrgCode,
+        UpzilaOrgCode: selectedCode.UpzilaOrgCode,
       });
       this.selectedCode = selectedCode.DistrictCode;
       console.log(selectedCode);
@@ -146,6 +154,8 @@ export class UpazilaCodeMaintenanceComponent implements OnInit {
       if (selectedCode) {
         this.UpzilaCodeForm.patchValue({
           DistDescription: selectedCode.DistrictCode,
+          DistrictOrgCode: selectedCode.DistrictOrgCode,
+          UpzilaOrgCode: selectedCode.UpzilaOrgCode,
         });
         this.selectedCode = selectedCode.DistrictCode;
       } else {
@@ -178,41 +188,47 @@ export class UpazilaCodeMaintenanceComponent implements OnInit {
       );
   }
 
-  viewTabularData(){
+  viewTabularData() {
     this.viewTableData = this.upzilaList;
   }
-  viewDescription(){
-    console.log("viewDescription Clicked");
-    let selectedCode = this.upzilaList.find((x) => x.UpzilaCode == this.UpzilaCodeForm.get('UpzilaCode').value);
+  viewDescription() {
+    console.log('viewDescription Clicked');
+    let selectedCode = this.upzilaList.find(
+      (x) => x.UpzilaCode == this.UpzilaCodeForm.get('UpzilaCode').value
+    );
     if (selectedCode) {
-      console.log("If condition")
+      console.log('If condition');
       this.UpzilaCodeForm.patchValue({
         UpzilaDescription: selectedCode.UpzilaDescription,
-        UpzilaDescriptionBang: selectedCode.UpzilaDescriptionBang
-      })
-      this.submitButtonText="Update";
-    }
-    else{
-      console.log("else condition")
-      this.UpzilaCodeForm.patchValue({
-        UpzilaDescription:'',
-        UpzilaDescriptionBang: ''
+        UpzilaDescriptionBang: selectedCode.UpzilaDescriptionBang,
+        UpzilaOrgCode: selectedCode.UpzilaOrgCode,
       });
-      this.submitButtonText="Submit";
+      this.submitButtonText = 'Update';
+    } else {
+      console.log('else condition');
+      this.UpzilaCodeForm.patchValue({
+        UpzilaDescription: '',
+        UpzilaDescriptionBang: '',
+      });
+      this.submitButtonText = 'Submit';
     }
-  
   }
   saveOrUpdate = () => {
     this.spinner.show();
-    var formValue=this.UpzilaCodeForm.value;
-    console.log("This is district code", formValue)
-    if(formValue.UpzilaCode=="")
-      formValue.UpzilaCode=0;
-    this.accountingService.insertUpzilizaInfo(formValue).pipe(first()).subscribe((x:any[]) => {
-      this.initializeForm();
-      this.spinner.hide();
-    }, err => {
-      this.spinner.hide();
-    })
-  }
+    var formValue = this.UpzilaCodeForm.value;
+    console.log('This is district code', formValue);
+    if (formValue.UpzilaCode == '') formValue.UpzilaCode = 0;
+    this.accountingService
+      .insertUpzilizaInfo(formValue)
+      .pipe(first())
+      .subscribe(
+        (x: any[]) => {
+          this.initializeForm();
+          this.spinner.hide();
+        },
+        (err) => {
+          this.spinner.hide();
+        }
+      );
+  };
 }

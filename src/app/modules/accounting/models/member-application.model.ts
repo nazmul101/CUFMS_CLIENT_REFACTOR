@@ -89,6 +89,12 @@ export interface IVillageDetails {
   DistrictName?: string;
   UpzilaName?: string;
   ThanaName?: string;
+  VillageNameBang?: string;
+  DiviDescriptionBang?: string;
+  DistDescriptionBang?: string;
+  UpzilaDescriptionBang?: string;
+  ThanaDescriptionBang?: string;
+  PostOfficeNameBang?: string;
 }
 
 export interface MemberAutoAccountOpeningModel {

@@ -69,8 +69,6 @@
             </div>
           </div>
 
-       
-
           <div class="form-group row">
             <label class="col-md-3 col-form-label"
               >Father's Name:<span class="text-danger">*</span></label
@@ -378,7 +376,6 @@
               href="#bangla-information"
               data-toggle="tab"
               aria-expanded="false"
-              class="nav-link"
             >
               <span class="d-block d-sm-none"
                 ><i class="mdi mdi-email-outline font-18"></i
@@ -387,120 +384,176 @@
             </a>
           </li>
         </ul>
-        
 
         <!-- hello -->
         <div class="tab-content" style="margin-top: 20px">
           <div class="tab-pane active" id="present-address-b1">
-            <div class="form-group row">
-              <label class="col-md-2 col-form-label">Address Line:</label>
+            <div class="col-md-12 row">
+              <div class="form-group col-md-6">
+                <div class="form-group row">
+                  <label class="col-md-3 col-form-label">Address Line:</label>
+                  <div class="col-md-8">
+                    <input
+                      type="text"
+                      class="form-control"
+                      formControlName="PreAddressLine1"
+                    />
+                  </div>
+                </div>
+
+                <div class="form-group row">
+                  <label class="col-md-3 col-form-label">Village/Native:</label>
+                  <div class="col-md-2">
+                    <input
+                      type="text"
+                      class="form-control"
+                      formControlName="PreVillageCode"
+                      (change)="
+                        onPreVillage(memberApplicationForm.value.PreVillageCode)
+                      "
+                    />
+                  </div>
+                  <div class="col-md-6">
+                    <select
+                      class="form-control pt-0"
+                      formControlName="PreVillage"
+                      (change)="
+                        onPreVillage(memberApplicationForm.value.PreVillage)
+                      "
+                    >
+                      <option value="0">-Select-</option>
+                      <option
+                        *ngFor="let item of inputHelpData.VillageList"
+                        [value]="item.Id"
+                      >
+                        {{ item.Description }}
+                      </option>
+                    </select>
+                  </div>
+                </div>
+
+                <div class="form-group row">
+                  <label class="col-md-3 col-form-label">Post Office:</label>
+                  <div class="col-md-8">
+                    <div class="form-control pt-0">
+                      {{ presentVillage.PostOfficeName }}
+                    </div>
+                  </div>
+                </div>
+
+                <div class="form-group row">
+                  <label class="col-md-3 col-form-label">Division:</label>
+                  <div class="col-md-8">
+                    <div class="form-control pt-0">
+                      {{ presentVillage.DivisionName }}
+                    </div>
+                  </div>
+                </div>
+
+                <div class="form-group row">
+                  <label class="col-md-3 col-form-label">District:</label>
+                  <div class="col-md-3">
+                    <div class="form-control pt-0">
+                      {{ presentVillage.DistrictName }}
+                    </div>
+                  </div>
+                  <label class="col-md-2 col-form-label">Telephone:</label>
+                  <div class="col-md-3">
+                    <input
+                      type="text"
+                      class="form-control"
+                      formControlName="PreTelephone"
+                    />
+                  </div>
+                </div>
+
+                <div class="form-group row">
+                  <label class="col-md-3 col-form-label">Upazila:</label>
+                  <div class="col-md-3">
+                    <div class="form-control pt-0">
+                      {{ presentVillage.UpzilaName }}
+                    </div>
+                  </div>
+                  <label class="col-md-2 col-form-label">Mobile No:</label>
+                  <div class="col-md-3">
+                    <input
+                      type="text"
+                      class="form-control"
+                      formControlName="PreMobile"
+                    />
+                  </div>
+                </div>
+
+                <div class="form-group row">
+                  <label class="col-md-3 col-form-label">Thana:</label>
+                  <div class="col-md-3">
+                    <div class="form-control pt-0">
+                      {{ presentVillage.ThanaName }}
+                    </div>
+                  </div>
+                  <label class="col-md-2 col-form-label">Email:</label>
+                  <div class="col-md-3">
+                    <input
+                      type="text"
+                      class="form-control"
+                      formControlName="PreEmail"
+                    />
+                  </div>
+                </div>
+              </div>
+              <!-- Right Side start -->
               <div class="col-md-6">
-                <input
-                  type="text"
-                  class="form-control"
-                  formControlName="PreAddressLine1"
-                />
-              </div>
-            </div>
-
-            <div class="form-group row">
-              <label class="col-md-2 col-form-label">Village/Native:</label>
-              <div class="col-md-2">
-                <input
-                  type="text"
-                  class="form-control"
-                  formControlName="PreVillageCode"
-                  (change)="
-                    onPreVillage(memberApplicationForm.value.PreVillageCode)
-                  "
-                />
-              </div>
-              <div class="col-md-3">
-                <select
-                  class="form-control pt-0"
-                  formControlName="PreVillage"
-                  (change)="
-                    onPreVillage(memberApplicationForm.value.PreVillage)
-                  "
-                >
-                  <option value="0">-Select-</option>
-                  <option
-                    *ngFor="let item of inputHelpData.VillageList"
-                    [value]="item.Id"
-                  >
-                    {{ item.Description }}
-                  </option>
-                </select>
-              </div>
-            </div>
-
-            <div class="form-group row pr-3 mr-5">
-              <label class="col-md-2 col-form-label">Post Office:</label>
-              <div class="col-md-3 mt-1 pt-1 pl-4 ml-1">
-                <div class="form-control pt-0">
-                  {{ presentVillage.PostOfficeName }}
+                <p class="text-danger">Bangla Address : -</p>
+                <div class="form-group row">
+                  <label class="col-md-3 col-form-label">Village/Native:</label>
+                  <div class="col-md-8">
+                    <div class="form-control pt-0">
+                      {{ presentVillage.VillageNameBang }}
+                    </div>
+                  </div>
+                </div>
+                <div class="form-group row">
+                  <label class="col-md-3 col-form-label">Post Office:</label>
+                  <div class="col-md-8">
+                    <div class="form-control pt-0">
+                      {{ presentVillage.PostOfficeNameBang }}
+                    </div>
+                  </div>
+                </div>
+                <div class="form-group row">
+                  <label class="col-md-3 col-form-label">Division:</label>
+                  <div class="col-md-8">
+                    <div class="form-control pt-0">
+                      {{ presentVillage.DiviDescriptionBang }}
+                    </div>
+                  </div>
+                </div>
+                <div class="form-group row">
+                  <label class="col-md-3 col-form-label">District:</label>
+                  <div class="col-md-8">
+                    <div class="form-control pt-0">
+                      {{ presentVillage.DistDescriptionBang }}
+                    </div>
+                  </div>
+                </div>
+                <div class="form-group row">
+                  <label class="col-md-3 col-form-label">Upazila:</label>
+                  <div class="col-md-8">
+                    <div class="form-control pt-0">
+                      {{ presentVillage.UpzilaDescriptionBang }}
+                    </div>
+                  </div>
+                </div>
+                <div class="form-group row">
+                  <label class="col-md-3 col-form-label">Thana:</label>
+                  <div class="col-md-8">
+                    <div class="form-control pt-0">
+                      {{ presentVillage.ThanaDescriptionBang }}
+                    </div>
+                  </div>
                 </div>
               </div>
-            </div>
-
-            <div class="form-group row pr-3 mr-5">
-              <label class="col-md-2 col-form-label">Division:</label>
-              <div class="col-md-3 mt-1 pt-1 pl-4 ml-1">
-                <div class="form-control pt-0">
-                  {{ presentVillage.DivisionName }}
-                </div>
-              </div>
-            </div>
-
-            <div class="form-group row pr-3 mr-5">
-              <label class="col-md-2 col-form-label">District:</label>
-              <div class="col-md-3 mt-1 pt-1 pl-4 ml-1">
-                <div class="form-control pt-0">
-                  {{ presentVillage.DistrictName }}
-                </div>
-              </div>
-              <label class="col-md-2 col-form-label">Telephone:</label>
-              <div class="col-md-3">
-                <input
-                  type="text"
-                  class="form-control"
-                  formControlName="PreTelephone"
-                />
-              </div>
-            </div>
-
-            <div class="form-group row pr-3 mr-5">
-              <label class="col-md-2 col-form-label">Upazila:</label>
-              <div class="col-md-3 mt-1 pt-1 pl-4 ml-1">
-                <div class="form-control pt-0">
-                  {{ presentVillage.UpzilaName }}
-                </div>
-              </div>
-              <label class="col-md-2 col-form-label">Mobile No:</label>
-              <div class="col-md-3">
-                <input
-                  type="text"
-                  class="form-control"
-                  formControlName="PreMobile"
-                />
-              </div>
-            </div>
-
-            <div class="form-group row pr-3 mr-5">
-              <label class="col-md-2 col-form-label">Thana:</label>
-              <div class="col-md-3 mt-1 pt-1 pl-4 ml-1">
-                <div class="form-control pt-0">
-                  {{ presentVillage.ThanaName }}
-                </div>
-              </div>
-              <label class="col-md-2 col-form-label">Email:</label>
-              <div class="col-md-3">
-                <input
-                  type="text"
-                  class="form-control"
-                  formControlName="PreEmail"
-                />
-              </div>
+              <!-- Right Side End -->
             </div>
           </div>
           <!-- Bangla -->
@@ -552,8 +605,10 @@
           <!-- bangla -->
           <!-- Hello -->
           <div class="tab-pane" id="permanent-address-b1">
+            <div class="col-md-12 row">
+            <div class="col-md-6">
             <div class="form-group row">
-              <label class="col-md-2 col-form-label">Address Line:</label>
+              <label class="col-md-3 col-form-label">Address Line:</label>
               <div class="col-md-6">
                 <input
                   type="text"
@@ -564,7 +619,7 @@
             </div>
 
             <div class="form-group row">
-              <label class="col-md-2 col-form-label">Village/Native:</label>
+              <label class="col-md-3 col-form-label">Village/Native:</label>
               <div class="col-md-2">
                 <input
                   type="text"
@@ -595,39 +650,94 @@
             </div>
 
             <div class="form-group row">
-              <label class="col-md-2 col-form-label">Post Office:</label>
+              <label class="col-md-3 col-form-label">Post Office:</label>
               <div class="col-md-4">
                 <div>{{ permanentVillage.PostOfficeName }}</div>
               </div>
             </div>
 
             <div class="form-group row">
-              <label class="col-md-2 col-form-label">Division:</label>
+              <label class="col-md-3 col-form-label">Division:</label>
               <div class="col-md-4">
                 <div>{{ permanentVillage.DivisionName }}</div>
               </div>
             </div>
 
             <div class="form-group row">
-              <label class="col-md-2 col-form-label">District:</label>
+              <label class="col-md-3 col-form-label">District:</label>
               <div class="col-md-4">
                 <div>{{ permanentVillage.DistrictName }}</div>
               </div>
             </div>
 
             <div class="form-group row">
-              <label class="col-md-2 col-form-label">Upazila:</label>
+              <label class="col-md-3 col-form-label">Upazila:</label>
               <div class="col-md-4">
                 <div>{{ permanentVillage.UpzilaName }}</div>
               </div>
             </div>
 
             <div class="form-group row">
-              <label class="col-md-2 col-form-label">Thana:</label>
+              <label class="col-md-3 col-form-label">Thana:</label>
               <div class="col-md-4">
                 <div>{{ permanentVillage.ThanaName }}</div>
               </div>
             </div>
+          </div>
+          <!-- right side start -->
+          <div class="col-md-6">
+            <p class="text-danger">Bangla Address : -</p>
+            <div class="form-group row">
+              <label class="col-md-3 col-form-label">Village/Native:</label>
+              <div class="col-md-8">
+                <div class="form-control pt-0">
+                  {{ permanentVillage.VillageNameBang }}
+                </div>
+              </div>
+            </div>
+            <div class="form-group row">
+              <label class="col-md-3 col-form-label">Post Office:</label>
+              <div class="col-md-8">
+                <div class="form-control pt-0">
+                  {{ permanentVillage.PostOfficeNameBang }}
+                </div>
+              </div>
+            </div>
+            <div class="form-group row">
+              <label class="col-md-3 col-form-label">Division:</label>
+              <div class="col-md-8">
+                <div class="form-control pt-0">
+                  {{ permanentVillage.DiviDescriptionBang }}
+                </div>
+              </div>
+            </div>
+            <div class="form-group row">
+              <label class="col-md-3 col-form-label">District:</label>
+              <div class="col-md-8">
+                <div class="form-control pt-0">
+                  {{ permanentVillage.DistDescriptionBang }}
+                </div>
+              </div>
+            </div>
+            <div class="form-group row">
+              <label class="col-md-3 col-form-label">Upazila:</label>
+              <div class="col-md-8">
+                <div class="form-control pt-0">
+                  {{ permanentVillage.UpzilaDescriptionBang }}
+                </div>
+              </div>
+            </div>
+            <div class="form-group row">
+              <label class="col-md-3 col-form-label">Thana:</label>
+              <div class="col-md-8">
+                <div class="form-control pt-0">
+                  {{ permanentVillage.ThanaDescriptionBang }}
+                </div>
+              </div>
+            </div>
+          </div>
+          <!-- right side end -->
+        </div>
           </div>
           <!-- hello -->
           <div class="tab-pane" id="other-information-b1">

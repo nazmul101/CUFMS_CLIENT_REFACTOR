@@ -41,7 +41,11 @@ export class ThanaCodeMaintenanceComponent implements OnInit {
       UpzilaDist: new FormControl('0'),
       ThanaCode: new FormControl('0'),
       ThanaDescription: new FormControl(''),
-      ThanaDescriptionBang: new FormControl('')
+      ThanaDescriptionBang: new FormControl(''),
+      DivisionOrgCode : new FormControl(''),
+      DistrictOrgCode : new FormControl(''),
+      UpzilaOrgCode : new FormControl(''),
+      ThanaOrgCode : new FormControl(''),
     });
   }
     // Get All Division  Code Data
@@ -69,6 +73,7 @@ export class ThanaCodeMaintenanceComponent implements OnInit {
         if (selectedCode) {
           this.ThanaCodeForm.patchValue({
             DivisionDescription: selectedCode.DivisionCode,
+            DivisionOrgCode: selectedCode.DivisionOrgCode
           });
           this.selectedCode = selectedCode.DivisionCode;
         } else {
@@ -92,6 +97,7 @@ export class ThanaCodeMaintenanceComponent implements OnInit {
           DivisionDescription: selectedCode.DivisionCode,
           DivisionCode:
             selectedCode.DivisionCode == 0 ? '' : selectedCode.DivisionCode,
+          DivisionOrgCode: selectedCode.DivisionOrgCode
         });
         this.selectedCode = selectedCode.DivisionCode;
         console.log(selectedCode);
@@ -131,6 +137,7 @@ export class ThanaCodeMaintenanceComponent implements OnInit {
           DistrictCode:
             selectedCode.DistrictCode == 0 ? '' : selectedCode.DistrictCode,
             UpzilaDescription:"",
+          DistrictOrgCode: selectedCode.DistrictOrgCode,
         });
         this.selectedCode = selectedCode.DistrictCode;
         console.log(selectedCode);
@@ -145,6 +152,7 @@ export class ThanaCodeMaintenanceComponent implements OnInit {
         if (selectedCode) {
           this.ThanaCodeForm.patchValue({
             DistDescription: selectedCode.DistrictCode,
+            DistrictOrgCode: selectedCode.DistrictOrgCode,
           });
           this.selectedCode = selectedCode.DistrictCode;
         } else {
@@ -183,6 +191,8 @@ export class ThanaCodeMaintenanceComponent implements OnInit {
         if (selectedCode) {
           this.ThanaCodeForm.patchValue({
             UpzilaDist: selectedCode.UpzilaCode,
+            UpzilaOrgCode: selectedCode.UpzilaOrgCode,
+            ThanaOrgCode: selectedCode.ThanaOrgCode
           });
           this.selectedCode = selectedCode.UpzilaCode;
         } else {
@@ -205,6 +215,8 @@ export class ThanaCodeMaintenanceComponent implements OnInit {
           UpzilaDist: selectedCode.UpzilaCode,
           UpzilaCode:
             selectedCode.UpzilaCode == 0 ? '' : selectedCode.UpzilaCode,
+          UpzilaOrgCode: selectedCode.UpzilaOrgCode,
+          ThanaOrgCode: selectedCode.ThanaOrgCode
          
         });
         this.selectedCode = selectedCode.UpzilaCode;
@@ -239,7 +251,8 @@ export class ThanaCodeMaintenanceComponent implements OnInit {
         console.log("If condition")
         this.ThanaCodeForm.patchValue({
           ThanaDescription: selectedCode.ThanaDescription,
-          ThanaDescriptionBang: selectedCode.ThanaDescriptionBang
+          ThanaDescriptionBang: selectedCode.ThanaDescriptionBang,
+          ThanaOrgCode: selectedCode.ThanaOrgCode
         })
         this.submitButtonText="Update";
       }

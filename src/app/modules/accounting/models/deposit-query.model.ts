@@ -15,6 +15,7 @@ export class DepositQueryDataModel{
     MemSubRegNo?:number
     PreMobile:string
     MemberName:string
+    UserCashCode:string
 
     GroupAccounts:IDepositQueryTransactionModel[]
     Transactions?:IDepositQueryTransactionModel[]
@@ -41,7 +42,7 @@ export interface IDepositQueryTransactionModel{
     Id?:number
     GLAccNo?:number
     GLAccDesc?:string
-    Amount?:number
+    TrnAmount?:number
     AccType?:number
     AccNo?:number
     AccBalance?:number

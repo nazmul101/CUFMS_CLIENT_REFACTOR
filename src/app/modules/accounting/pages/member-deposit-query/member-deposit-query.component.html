@@ -83,7 +83,7 @@
                         <input class="form-control" disabled formControlName="GLAccDesc">
                       </div>
                       <div class="col-md-2">
-                        <input class="form-control"  type="text" formControlName="Amount">
+                        <input class="form-control"  type="text" (change)="onItemChange(i, item)" formControlName="TrnAmount">
                       </div>
                       <div class="col-md-2">
                         <input class="form-control" disabled type="text" formControlName="AccType">

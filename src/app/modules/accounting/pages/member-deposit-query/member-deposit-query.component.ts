@@ -7,7 +7,7 @@ import { NgxSpinnerService } from 'ngx-spinner';
 import { takeUntil } from 'rxjs/operators';
 import { SelectListFilter } from 'src/app/filters/select-list-filter';
 import { DepositQueryService } from 'src/app/services/deposit-query.service';
-import { DepositQueryCreateModel, DepositQueryDataModel, DepositQueryInputHelp, IDepositQueryTransactionModel } from '../../models/deposit-query.model';
+import { DepositQueryCreateModel, DepositQueryInputHelp, IDepositQueryTransactionModel } from '../../models/deposit-query.model';
 
 
   @Component({
@@ -49,6 +49,7 @@ private initializeForm() {
     ManualAccountNo: new FormControl(''),
     MemberNo: new FormControl('', [Validators.required]),
     VoucherNo: new FormControl('', [Validators.required]), 
+    MemType: new FormControl(''),
     Transactions: this.fb.array([])
   });
 }
@@ -66,7 +67,9 @@ onMemberChange():void{
   var fValue=this.depositQueryForm.value;
   this.pService.GetDetailsByMember(fValue).pipe(takeUntil(this.destroy$)).subscribe(data => {
     this.spinner.hide();
-    this.ReloadTransactions(data.Transactions)
+    this.transactionList=data.Transactions;
+    this.depositQueryForm.controls['MemType'].setValue(data.MemType);
+    this.ReloadTransactions(data.Transactions);
     if(!data.Success){
       this.toaster.warning(data.Message);
     }
@@ -130,9 +133,22 @@ private AddToTransactions(x:IDepositQueryTransactionModel): FormGroup {
     GLAccDesc: [x.GLAccDesc],
     AccType: [x.AccType],
     AccNo: [x.AccNo],
-    Amount: [x.Amount],
+    TrnAmount: [x.TrnAmount],
     AccBalance: [x.AccBalance]
   });
+}
+
+
+onItemChange(i: number, x: FormGroup): void {
+  var fValue=this.getFormValue() as DepositQueryCreateModel;
+  var item = x.value as IDepositQueryTransactionModel;
+  fValue.Transactions[i].Selected = true;
+  fValue.Transactions[i].TrnAmount = item.TrnAmount;
+
+  this.pService.OnItemChange(fValue).pipe(takeUntil(this.destroy$)).subscribe((r) => {
+      this.transactionList = r;
+      this.ReloadTransactions(r);
+    });
 }
 
 onCreate():void{
