@@ -76,7 +76,7 @@ onMemberChange():void{
     this.transactionList=data.Transactions;
     this.depositQueryForm.controls['MemType'].setValue(data.MemType);
     this.depositQueryForm.controls['CorrAccountNo'].setValue(data.CorrAccDetails.CorrAccountNo);
-    this.depositQueryForm.controls['CorrAccountBalance'].setValue(data.CorrAccDetails.RemainingBalance);
+    this.depositQueryForm.controls['CorrAccountBalance'].setValue(data.CorrAccDetails.AccBalance);
     this.ReloadTransactions(data.Transactions);
     if(!data.Success){
       this.toaster.warning(data.Message);
