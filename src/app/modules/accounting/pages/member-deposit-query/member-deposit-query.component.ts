@@ -7,7 +7,7 @@ import { NgxSpinnerService } from 'ngx-spinner';
 import { takeUntil } from 'rxjs/operators';
 import { SelectListFilter } from 'src/app/filters/select-list-filter';
 import { DepositQueryService } from 'src/app/services/deposit-query.service';
-import { DepositQueryCreateModel, DepositQueryInputHelp, IDepositQueryTransactionModel } from '../../models/deposit-query.model';
+import { DepositQueryCreateModel, DepositQueryDataModel, DepositQueryInputHelp, IDepositQueryTransactionModel } from '../../models/deposit-query.model';
 
 
   @Component({
@@ -21,6 +21,7 @@ export class MemberDepositQueryComponent implements OnInit , OnDestroy  {
 depositQueryForm:FormGroup;
 private destroy$: Subject<void> = new Subject<void>();
 public inputHelpData:DepositQueryInputHelp=new DepositQueryInputHelp();
+public queryDataDetails:DepositQueryDataModel=new DepositQueryDataModel();
 public Transactions: FormArray;
 public transactionList: IDepositQueryTransactionModel[];
 public isDisabled:boolean=false;
@@ -43,13 +44,17 @@ ngOnDestroy(): void {
 
 private initializeForm() {
   this.depositQueryForm = this.fb.group({
+    IsCashDeposit:new FormControl('true'),
     AccountTypeCode:new FormControl(''),
     AccountTypeId: new FormControl('0'),
     OldAccountNo: new FormControl(''),
     ManualAccountNo: new FormControl(''),
+    CorrAccountNo: new FormControl(''),
+    CorrAccountBalance: new FormControl('0'),
     MemberNo: new FormControl('', [Validators.required]),
     VoucherNo: new FormControl('', [Validators.required]), 
     MemType: new FormControl(''),
+    TotalAmount:new FormControl(0),
     Transactions: this.fb.array([])
   });
 }
@@ -67,8 +72,11 @@ onMemberChange():void{
   var fValue=this.depositQueryForm.value;
   this.pService.GetDetailsByMember(fValue).pipe(takeUntil(this.destroy$)).subscribe(data => {
     this.spinner.hide();
+    this.queryDataDetails=data;
     this.transactionList=data.Transactions;
     this.depositQueryForm.controls['MemType'].setValue(data.MemType);
+    this.depositQueryForm.controls['CorrAccountNo'].setValue(data.CorrAccDetails.CorrAccountNo);
+    this.depositQueryForm.controls['CorrAccountBalance'].setValue(data.CorrAccDetails.RemainingBalance);
     this.ReloadTransactions(data.Transactions);
     if(!data.Success){
       this.toaster.warning(data.Message);
@@ -98,6 +106,7 @@ private getFormValue():DepositQueryCreateModel{
   var fValue=this.depositQueryForm.value as DepositQueryCreateModel;
   fValue.Transactions=this.transactionList;
   fValue.UserCashCode=this.inputHelpData.UserCashCode;
+  fValue.CorrAccDetails=this.queryDataDetails;
   return fValue;
 }
 
@@ -114,17 +123,16 @@ public ReloadTransactions(data:IDepositQueryTransactionModel []):void{
   data.forEach(x => {
     this.addItem(x);
   });
- // this.CalculateAmount();
+  this.CalculateAmount();
 }
 
-// private CalculateAmount():void{
-//   let totalAmount=0;
-//   this.transactionList.forEach(x => {
-//     totalAmount+=x.DebitAmount;
-//   });
-//   this.detailsData.TotalDrAmount=totalAmount;
-//   this.adjustmentForm.controls['TotalDrAmount'].setValue(totalAmount);
-// }
+ private CalculateAmount():void{
+   let totalAmount=0;
+   this.transactionList.forEach(x => {
+     totalAmount+=x.TrnAmount;
+   });
+   this.depositQueryForm.controls['TotalAmount'].setValue(totalAmount);
+ }
 
 private AddToTransactions(x:IDepositQueryTransactionModel): FormGroup {
   console.log(x);

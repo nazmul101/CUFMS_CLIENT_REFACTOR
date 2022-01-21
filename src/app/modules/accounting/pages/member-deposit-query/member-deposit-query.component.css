@@ -7,3 +7,7 @@
 .gl-help-list-link{
     color: blue;text-decoration: underline;cursor: pointer;
 }
+
+.member-no{
+    font-size: 18px;font-weight: bold;
+}
