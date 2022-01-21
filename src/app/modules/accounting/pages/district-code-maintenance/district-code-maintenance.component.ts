@@ -39,6 +39,8 @@ export class DistrictCodeMaintenanceComponent implements OnInit {
       DivisionDescription: new FormControl('0'),
       DistrictCode: new FormControl('0'),
       DistDescriptionBang: new FormControl(''),
+      DivisionOrgCode: new FormControl(''),
+      DistrictOrgCode: new FormControl(''),
     });
   }
 
@@ -57,6 +59,7 @@ export class DistrictCodeMaintenanceComponent implements OnInit {
         (x: any[]) => {
           this.spinner.hide();
           this.divisionList = x;
+          console.log(this.divisionList);
         },
         (err) => {
           this.spinner.hide();
@@ -73,7 +76,6 @@ export class DistrictCodeMaintenanceComponent implements OnInit {
         (x: any) => {
           this.spinner.hide();
           this.districtList = x;
-          return this.districtList;
           console.log('This is response', this.districtList);
         },
         (err) => {
@@ -91,7 +93,8 @@ export class DistrictCodeMaintenanceComponent implements OnInit {
       if (selectedCode) {
         this.DistrictCodeForm.patchValue({
           DivisionDescription: selectedCode.DivisionCode,
-          DistDescriptionBang :  selectedCode.DistDescriptionBang
+          DistDescriptionBang :  selectedCode.DistDescriptionBang,
+          DivisionOrgCode: selectedCode.DivisionOrgCode,
         });
         this.selectedCode = selectedCode.DivisionCode;
       } else {
@@ -117,6 +120,7 @@ export class DistrictCodeMaintenanceComponent implements OnInit {
         DivisionCode:
           selectedCode.DivisionCode == 0 ? '' : selectedCode.DivisionCode,
         DistrictDescription: '',
+        DivisionOrgCode: selectedCode.DivisionOrgCode,
        
       });
       this.selectedCode = selectedCode.DivisionCode;
@@ -129,9 +133,11 @@ export class DistrictCodeMaintenanceComponent implements OnInit {
       (x) => x.DistrictCode == this.DistrictCodeForm.get('DistrictCode').value
     );
     if (selectedCode) {
+      console.log(selectedCode);
       this.DistrictCodeForm.patchValue({
         DistrictDescription: selectedCode.DestrictDiscription,
-        DistDescriptionBang: selectedCode.DivisionCode == 0 ?'': selectedCode.DistDescriptionBang
+        DistDescriptionBang: selectedCode.DivisionCode == 0 ?'': selectedCode.DistDescriptionBang,
+        DistrictOrgCode: selectedCode.DistrictOrgCode,
       });
       this.submitButtonText = 'Update';
     } else {

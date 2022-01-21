@@ -1,575 +1,1010 @@
 <app-accounting-wrapper>
+  <form [formGroup]="memberApplicationForm" class="form-horizontal">
+    <div class="card">
+      <div class="card-header bg-primary">
+        <h3 class="card-title text-white mb-0">Edit Member Application</h3>
+      </div>
+      <div class="row card-body">
+        <div class="col-xl-6 col-md-7">
+          <div class="form-group row">
+            <label class="col-md-3 col-form-label"
+              >Application No:<span class="text-danger">*</span></label
+            >
+            <div class="col-md-3">
+              <input
+                type="text"
+                class="form-control"
+                formControlName="ApplicationNo"
+                (change)="onApplicationNoChange()"
+              />
+            </div>
+            <label class="col-md-4 col-form-label"
+              >Last Application No.:
+              {{ inputHelpData.LastApplicationNo }}</label
+            >
+          </div>
 
-    <form [formGroup]='memberApplicationForm' class="form-horizontal">
-  
-      <div class="card">
-        <div class="card-header bg-primary">
-          <h3 class="card-title text-white mb-0">Edit Member Application</h3>
-        </div>
-        <div class="row card-body">
-          <div class="col-xl-6 col-md-7">
-  
-            <div class="form-group row">
-                <label class="col-md-3 col-form-label">Application No:<span class="text-danger">*</span></label>
-                <div class="col-md-3">
-                  <input type="text" class="form-control" formControlName="ApplicationNo" (change)="onApplicationNoChange()">
-                </div>
-                <label class="col-md-4 col-form-label">Last Application No.: {{inputHelpData.LastApplicationNo}}</label>
-              </div>
-
-  
-            <div class="form-group row">
-              <label class="col-md-3 col-form-label">Application Date:<span class="text-danger">*</span></label>
-              <div class="col-md-3">
-                <input type="text" class="form-control" formControlName="MemApplicationDate" readonly>
-              </div>
+          <div class="form-group row">
+            <label class="col-md-3 col-form-label"
+              >Application Date:<span class="text-danger">*</span></label
+            >
+            <div class="col-md-3">
+              <input
+                type="text"
+                class="form-control"
+                formControlName="MemApplicationDate"
+                readonly
+              />
             </div>
-            <div class="form-group row">
-              <label class="col-md-3 col-form-label">Member Type:</label>
-              <div class="col-md-3">
-                <input type="text" class="form-control" formControlName="MemTypeCode" (change)="onMemberTypeChange(memberApplicationForm.value.MemTypeCode)">
-              </div>
-              <div class="col-md-5">
-                <select class="form-control pt-0" formControlName="MemType" (change)="onMemberTypeChange(memberApplicationForm.value.MemType)">
-                  <option value="0">-Select-</option>
-                  <option *ngFor="let item of inputHelpData.MemberType" [value]="item.Id">{{item.Description}}
-                  </option>
-                </select>
-              </div>
+          </div>
+          <div class="form-group row">
+            <label class="col-md-3 col-form-label">Member Type:</label>
+            <div class="col-md-3">
+              <input
+                type="text"
+                class="form-control"
+                formControlName="MemTypeCode"
+                (change)="
+                  onMemberTypeChange(memberApplicationForm.value.MemTypeCode)
+                "
+              />
             </div>
-  
-  
-            <div class="form-group row">
-              <label class="col-md-3 col-form-label">Member Name - English:<span class="text-danger">*</span></label>
-              <div class="col-md-8">
-                <input type="text" class="form-control" formControlName="MemberName" required>
-              </div>
-            </div>
-  
-            <div class="form-group row">
-              <label class="col-md-3 col-form-label">Member Name - Bangla:</label>
-              <div class="col-md-8">
-                <input type="text" class="form-control" formControlName="MemberNameBang" required>
-              </div>
-            </div>
-  
-            <div class="form-group row">
-              <label class="col-md-3 col-form-label">Father's Name:<span class="text-danger">*</span></label>
-              <div class="col-md-8">
-                <input type="text" class="form-control" formControlName="FatherName" required>
-              </div>
-            </div>
-  
-            <div class="form-group row">
-              <label class="col-md-3 col-form-label">Mother's Name:<span class="text-danger">*</span></label>
-              <div class="col-md-8">
-                <input type="text" class="form-control" formControlName="MotherName" required>
-              </div>
-            </div>
-  
-            <div class="form-group row">
-              <label class="col-md-3 col-form-label">Spouse's Name:<span class="text-danger">*</span></label>
-              <div class="col-md-8">
-                <input type="text" class="form-control" formControlName="SpouseName" required>
-              </div>
-            </div>
-  
-            <div class="form-group row">
-              <label class="col-md-3 col-form-label">Date of Birth:</label>
-              <div class="col-md-3">
-                <input id="dateFormat" type="text"
-                  placeholder="DD/MM/YYYY"
-                  class="form-control"
-                  bsDatepicker 
-                  formControlName="DateOfBirth"
-                  (ngModelChange)="onBirthDateChange(memberApplicationForm.value.DateOfBirth)"
-                  autocomplete="off"
-                  [bsConfig]="{ dateInputFormat: 'DD/MM/YYYY' }"
+            <div class="col-md-5">
+              <select
+                class="form-control pt-0"
+                formControlName="MemType"
+                (change)="
+                  onMemberTypeChange(memberApplicationForm.value.MemType)
+                "
+              >
+                <option value="0">-Select-</option>
+                <option
+                  *ngFor="let item of inputHelpData.MemberType"
+                  [value]="item.Id"
                 >
-              </div>
-              <label class="col-md-2 col-form-label">Age:</label>
-              <div class="col-md-3">
-                <input type="text" class="form-control" formControlName="Age" (change)="onBirthDateChange(memberApplicationForm.value.Age)" disabled>
-              </div>
+                  {{ item.Description }}
+                </option>
+              </select>
             </div>
-  
-            <div class="form-group row">
-              <label class="col-md-3 col-form-label">Group:<span class="text-danger">*</span></label>
-              <div class="col-md-3">
-                <input type="text" class="form-control" formControlName="MemRegNoCode" (change)="onGroupChange(memberApplicationForm.value.MemRegNoCode)" required>
-              </div>
-              <div class="col-md-5">
-                <select class="form-control pt-0" formControlName="MemRegNo" (change)="onGroupChange(memberApplicationForm.value.MemRegNo)">
-                  <option value="0">-Select-</option>
-                  <option *ngFor="let item of inputHelpData.Regions" [value]="item.Id">{{item.Description}}
-                  </option>
-                </select>
-              </div>
-            </div>
-  
           </div>
-  
-  
-          <div class="col-xl-6 col-md-5">
-  
-            <div class="form-group row">
-              <label class="col-md-4 col-form-label">Gender:<span class="text-danger">*</span></label>
-              <div class="col-md-4">
-                <input type="text" class="form-control" formControlName="GenderCode"  (change)="onGenderChange(memberApplicationForm.value.GenderCode)" required>
-              </div>
-              <div class="col-md-3 pl-0 pr-1">
-                <select class="form-control pt-0" formControlName="Gender"  (change)="onGenderChange(memberApplicationForm.value.Gender)">
-                  <option value="0">-Select-</option>
-                  <option *ngFor="let item of inputHelpData.Gender" [value]="item.Id">{{item.Description}}
-                  </option>
-                </select>
-              </div>
+
+          <div class="form-group row">
+            <label class="col-md-3 col-form-label"
+              >Member Name - English:<span class="text-danger">*</span></label
+            >
+            <div class="col-md-8">
+              <input
+                type="text"
+                class="form-control"
+                formControlName="MemberName"
+                required
+              />
             </div>
-  
-            <div class="form-group row">
-              <label class="col-md-4 col-form-label">Religion:<span class="text-danger">*</span></label>
-              <div class="col-md-4">
-                <input type="text" class="form-control" formControlName="ReligionCode" (change)="onReligionChange(memberApplicationForm.value.ReligionCode)" required>
-              </div>
-              <div class="col-md-3 pl-0 pr-1">
-                <select class="form-control pt-0" formControlName="Religion" (change)="onReligionChange(memberApplicationForm.value.Religion)">
-                  <option *ngFor="let item of inputHelpData.Religion" [value]="item.Id">{{item.Description}}
-                  </option>
-                </select>
-              </div>
-            </div>
-  
-            <div class="form-group row">
-              <label class="col-md-4 col-form-label">Marital Status:<span class="text-danger">*</span></label>
-              <div class="col-md-4">
-                <input type="text" class="form-control" formControlName="MaritalStatusCode" (change)="onMaritalStatusChange(memberApplicationForm.value.MaritalStatusCode)" required>
-              </div>
-              <div class="col-md-3 pl-0 pr-1">
-                <select class="form-control pt-0" formControlName="MaritalStatus" (change)="onMaritalStatusChange(memberApplicationForm.value.MaritalStatus)">
-                  <option value="0">-Select-</option>
-                  <option *ngFor="let item of inputHelpData.MaritalStatus" [value]="item.Id">{{item.Description}}
-                  </option>
-                </select>
-              </div>
-            </div>
-  
-            <div class="form-group row">
-              <label class="col-md-4 col-form-label">Place of Birth:</label>
-              <div class="col-md-6">
-                <select class="form-control pt-0" formControlName="PlaceofBirth">
-                  <option value="0">-Select-</option>
-                  <option *ngFor="let item of inputHelpData.BirthPlace" [value]="item.Id">{{item.Description}}
-                  </option>
-                </select>
-              </div>
-            </div>
-  
-            <div class="form-group row">
-              <label class="col-md-4 col-form-label"> Introduce Mem. No. - 1:</label>
-              <div class="col-md-4">
-                <input type="text" class="form-control" formControlName="MemIntroMemNo" (change)="getOldMemberInfo1(memberApplicationForm.value.MemIntroMemNo)">
-              </div>
-              <label class="col-md-4 col-from-label">{{memberName1}}</label>
-            </div>
-  
-            <div class="form-group row">
-              <label class="col-md-4 col-form-label">Introduce Mem. No. - 2:</label>
-              <div class="col-md-4">
-                <input type="text" class="form-control" formControlName="MemIntroMemNo2" (change)="getOldMemberInfo2(memberApplicationForm.value.MemIntroMemNo2)">
-              </div>
-              <label class="col-md-4 col-from-label">{{memberName2}}</label>
-            </div>
-  
           </div>
-  
-  
+
+          <div class="form-group row">
+            <label class="col-md-3 col-form-label">Member Name - Bangla:</label>
+            <div class="col-md-8">
+              <input
+                type="text"
+                class="form-control"
+                formControlName="MemberNameBang"
+                required
+              />
+            </div>
+          </div>
+
+          <div class="form-group row">
+            <label class="col-md-3 col-form-label"
+              >Father's Name:<span class="text-danger">*</span></label
+            >
+            <div class="col-md-8">
+              <input
+                type="text"
+                class="form-control"
+                formControlName="FatherName"
+                required
+              />
+            </div>
+          </div>
+
+          <div class="form-group row">
+            <label class="col-md-3 col-form-label"
+              >Mother's Name:<span class="text-danger">*</span></label
+            >
+            <div class="col-md-8">
+              <input
+                type="text"
+                class="form-control"
+                formControlName="MotherName"
+                required
+              />
+            </div>
+          </div>
+
+          <div class="form-group row">
+            <label class="col-md-3 col-form-label"
+              >Spouse's Name:<span class="text-danger">*</span></label
+            >
+            <div class="col-md-8">
+              <input
+                type="text"
+                class="form-control"
+                formControlName="SpouseName"
+                required
+              />
+            </div>
+          </div>
+
+          <div class="form-group row">
+            <label class="col-md-3 col-form-label">Date of Birth:</label>
+            <div class="col-md-3">
+              <input
+                id="dateFormat"
+                type="text"
+                placeholder="DD/MM/YYYY"
+                class="form-control"
+                bsDatepicker
+                formControlName="DateOfBirth"
+                (ngModelChange)="
+                  onBirthDateChange(memberApplicationForm.value.DateOfBirth)
+                "
+                autocomplete="off"
+                [bsConfig]="{ dateInputFormat: 'DD/MM/YYYY' }"
+              />
+            </div>
+            <label class="col-md-2 col-form-label">Age:</label>
+            <div class="col-md-3">
+              <input
+                type="text"
+                class="form-control"
+                formControlName="Age"
+                (change)="onBirthDateChange(memberApplicationForm.value.Age)"
+                disabled
+              />
+            </div>
+          </div>
+
+          <div class="form-group row">
+            <label class="col-md-3 col-form-label"
+              >Group:<span class="text-danger">*</span></label
+            >
+            <div class="col-md-3">
+              <input
+                type="text"
+                class="form-control"
+                formControlName="MemRegNoCode"
+                (change)="
+                  onGroupChange(memberApplicationForm.value.MemRegNoCode)
+                "
+                required
+              />
+            </div>
+            <div class="col-md-5">
+              <select
+                class="form-control pt-0"
+                formControlName="MemRegNo"
+                (change)="onGroupChange(memberApplicationForm.value.MemRegNo)"
+              >
+                <option value="0">-Select-</option>
+                <option
+                  *ngFor="let item of inputHelpData.Regions"
+                  [value]="item.Id"
+                >
+                  {{ item.Description }}
+                </option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-xl-6 col-md-5">
+          <div class="form-group row">
+            <label class="col-md-4 col-form-label"
+              >Gender:<span class="text-danger">*</span></label
+            >
+            <div class="col-md-4">
+              <input
+                type="text"
+                class="form-control"
+                formControlName="GenderCode"
+                (change)="
+                  onGenderChange(memberApplicationForm.value.GenderCode)
+                "
+                required
+              />
+            </div>
+            <div class="col-md-3 pl-0 pr-1">
+              <select
+                class="form-control pt-0"
+                formControlName="Gender"
+                (change)="onGenderChange(memberApplicationForm.value.Gender)"
+              >
+                <option value="0">-Select-</option>
+                <option
+                  *ngFor="let item of inputHelpData.Gender"
+                  [value]="item.Id"
+                >
+                  {{ item.Description }}
+                </option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-group row">
+            <label class="col-md-4 col-form-label"
+              >Religion:<span class="text-danger">*</span></label
+            >
+            <div class="col-md-4">
+              <input
+                type="text"
+                class="form-control"
+                formControlName="ReligionCode"
+                (change)="
+                  onReligionChange(memberApplicationForm.value.ReligionCode)
+                "
+                required
+              />
+            </div>
+            <div class="col-md-3 pl-0 pr-1">
+              <select
+                class="form-control pt-0"
+                formControlName="Religion"
+                (change)="
+                  onReligionChange(memberApplicationForm.value.Religion)
+                "
+              >
+                <option
+                  *ngFor="let item of inputHelpData.Religion"
+                  [value]="item.Id"
+                >
+                  {{ item.Description }}
+                </option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-group row">
+            <label class="col-md-4 col-form-label"
+              >Marital Status:<span class="text-danger">*</span></label
+            >
+            <div class="col-md-4">
+              <input
+                type="text"
+                class="form-control"
+                formControlName="MaritalStatusCode"
+                (change)="
+                  onMaritalStatusChange(
+                    memberApplicationForm.value.MaritalStatusCode
+                  )
+                "
+                required
+              />
+            </div>
+            <div class="col-md-3 pl-0 pr-1">
+              <select
+                class="form-control pt-0"
+                formControlName="MaritalStatus"
+                (change)="
+                  onMaritalStatusChange(
+                    memberApplicationForm.value.MaritalStatus
+                  )
+                "
+              >
+                <option value="0">-Select-</option>
+                <option
+                  *ngFor="let item of inputHelpData.MaritalStatus"
+                  [value]="item.Id"
+                >
+                  {{ item.Description }}
+                </option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-group row">
+            <label class="col-md-4 col-form-label">Place of Birth:</label>
+            <div class="col-md-6">
+              <select class="form-control pt-0" formControlName="PlaceofBirth">
+                <option value="0">-Select-</option>
+                <option
+                  *ngFor="let item of inputHelpData.BirthPlace"
+                  [value]="item.Id"
+                >
+                  {{ item.Description }}
+                </option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-group row">
+            <label class="col-md-4 col-form-label">
+              Introduce Mem. No. - 1:</label
+            >
+            <div class="col-md-4">
+              <input
+                type="text"
+                class="form-control"
+                formControlName="MemIntroMemNo"
+                (change)="
+                  getOldMemberInfo1(memberApplicationForm.value.MemIntroMemNo)
+                "
+              />
+            </div>
+            <label class="col-md-4 col-from-label">{{ memberName1 }}</label>
+          </div>
+
+          <div class="form-group row">
+            <label class="col-md-4 col-form-label"
+              >Introduce Mem. No. - 2:</label
+            >
+            <div class="col-md-4">
+              <input
+                type="text"
+                class="form-control"
+                formControlName="MemIntroMemNo2"
+                (change)="
+                  getOldMemberInfo2(memberApplicationForm.value.MemIntroMemNo2)
+                "
+              />
+            </div>
+            <label class="col-md-4 col-from-label">{{ memberName2 }}</label>
+          </div>
         </div>
       </div>
-  
-      <div class="col-xl-11">
-  
-        <div class="card-body">
-          <ul class="nav nav-pills navtab-bg nav-justified">
-            <li class="nav-item">
-                <a href="#present-address-b1" data-toggle="tab" aria-expanded="false" class="nav-link active">
-                    <span class="d-block d-sm-none"><i class="mdi mdi-home-variant-outline font-18"></i></span>
-                    <span class="d-none d-sm-block">Present Address</span>
-                </a>
-            </li>
-            <li class="nav-item">
-                <a href="#permanent-address-b1" data-toggle="tab" aria-expanded="true" class="nav-link">
-                    <span class="d-block d-sm-none"><i class="mdi mdi-account-outline font-18"></i></span>
-                    <span class="d-none d-sm-block">Permanent Address</span>
-                </a>
-            </li>
-            <li class="nav-item">
-                <a href="#other-information-b1" data-toggle="tab" aria-expanded="false" class="nav-link">
-                    <span class="d-block d-sm-none"><i class="mdi mdi-email-outline font-18"></i></span>
-                    <span class="d-none d-sm-block">Other Information</span>
-                </a>
-            </li>
-            <li class="nav-item">
-              <a href="#bangla-information" data-toggle="tab" aria-expanded="false" class="nav-link">
-                  <span class="d-block d-sm-none"><i class="mdi mdi-email-outline font-18"></i></span>
-                  <span class="d-none d-sm-block">Bangla Information</span>
-              </a>
+    </div>
+
+    <div class="col-xl-11">
+      <div class="card-body">
+        <ul class="nav nav-pills navtab-bg nav-justified">
+          <li class="nav-item">
+            <a
+              href="#present-address-b1"
+              data-toggle="tab"
+              aria-expanded="false"
+              class="nav-link active"
+            >
+              <span class="d-block d-sm-none"
+                ><i class="mdi mdi-home-variant-outline font-18"></i
+              ></span>
+              <span class="d-none d-sm-block">Present Address</span>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a
+              href="#permanent-address-b1"
+              data-toggle="tab"
+              aria-expanded="true"
+              class="nav-link"
+            >
+              <span class="d-block d-sm-none"
+                ><i class="mdi mdi-account-outline font-18"></i
+              ></span>
+              <span class="d-none d-sm-block">Permanent Address</span>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a
+              href="#other-information-b1"
+              data-toggle="tab"
+              aria-expanded="false"
+              class="nav-link"
+            >
+              <span class="d-block d-sm-none"
+                ><i class="mdi mdi-email-outline font-18"></i
+              ></span>
+              <span class="d-none d-sm-block">Other Information</span>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a
+              href="#bangla-information"
+              data-toggle="tab"
+              aria-expanded="false"
+              class="nav-link"
+            >
+              <span class="d-block d-sm-none"
+                ><i class="mdi mdi-email-outline font-18"></i
+              ></span>
+              <span class="d-none d-sm-block">Bangla Information</span>
+            </a>
           </li>
         </ul>
-  
-          <div class="tab-content" style="margin-top: 20px;">
-            <div class="tab-pane active" id="present-address-b1">
-  
+
+        <div class="tab-content" style="margin-top: 20px">
+          <div class="tab-pane active" id="present-address-b1">
+            <div class="col-md-12 row">
+            <div class="col-md-6">
               <div class="form-group row">
-                <label class="col-md-2 col-form-label">Address Line:</label>
-                <div class="col-md-6">
-                  <input type="text" class="form-control" formControlName="PreAddressLine1">
+                <label class="col-md-3 col-form-label">Address Line:</label>
+                <div class="col-md-8">
+                  <input
+                    type="text"
+                    class="form-control"
+                    formControlName="PreAddressLine1"
+                  />
                 </div>
               </div>
-  
+
               <div class="form-group row">
-                <label class="col-md-2 col-form-label">Village/Native:</label>
+                <label class="col-md-3 col-form-label">Village/Native:</label>
                 <div class="col-md-2">
-                  <input type="text" class="form-control" formControlName="PreVillageCode" (change)="onPreVillage(memberApplicationForm.value.PreVillageCode)">
+                  <input
+                    type="text"
+                    class="form-control"
+                    formControlName="PreVillageCode"
+                    (change)="
+                      onPreVillage(memberApplicationForm.value.PreVillageCode)
+                    "
+                  />
                 </div>
-                <div class="col-md-3">
-                  <select class="form-control pt-0" formControlName="PreVillage" (change)="onPreVillage(memberApplicationForm.value.PreVillage)">
+                <div class="col-md-6">
+                  <select
+                    class="form-control pt-0"
+                    formControlName="PreVillage"
+                    (change)="
+                      onPreVillage(memberApplicationForm.value.PreVillage)
+                    "
+                  >
                     <option value="0">-Select-</option>
-                    <option *ngFor="let item of inputHelpData.VillageList" [value]="item.Id">{{item.Description}}
+                    <option
+                      *ngFor="let item of inputHelpData.VillageList"
+                      [value]="item.Id"
+                    >
+                      {{ item.Description }}
                     </option>
                   </select>
                 </div>
               </div>
-  
-              <div class="form-group row pr-3 mr-5">
-                <label class="col-md-2 col-form-label">Post Office:</label>
-                <div class="col-md-3 mt-1 pt-1 pl-4 ml-1">
-                  <div class="form-control pt-0">{{presentVillage.PostOfficeName}}</div>
+
+              <div class="form-group row ">
+                <label class="col-md-3 col-form-label">Post Office:</label>
+                <div class="col-md-8">
+                  <div class="form-control pt-0">
+                    {{ presentVillage.PostOfficeName }}
+                  </div>
                 </div>
               </div>
-  
-              <div class="form-group row pr-3 mr-5">
-                <label class="col-md-2 col-form-label">Division:</label>
-                <div class="col-md-3 mt-1 pt-1 pl-4 ml-1">
-                  <div class="form-control pt-0">{{presentVillage.DivisionName}}</div>
+
+              <div class="form-group row">
+                <label class="col-md-3 col-form-label">Division:</label>
+                <div class="col-md-8">
+                  <div class="form-control pt-0">
+                    {{ presentVillage.DivisionName }}
+                  </div>
                 </div>
               </div>
-  
-              <div class="form-group row pr-3 mr-5">
-                <label class="col-md-2 col-form-label">District:</label>
-                <div class="col-md-3 mt-1 pt-1 pl-4 ml-1">
-                  <div class="form-control pt-0">{{presentVillage.DistrictName}}</div>
+
+              <div class="form-group row">
+                <label class="col-md-3 col-form-label">District:</label>
+                <div class="col-md-3">
+                  <div class="form-control pt-0">
+                    {{ presentVillage.DistrictName }}
+                  </div>
                 </div>
                 <label class="col-md-2 col-form-label">Telephone:</label>
                 <div class="col-md-3">
-                  <input type="text" class="form-control" formControlName="PreTelephone">
+                  <input
+                    type="text"
+                    class="form-control"
+                    formControlName="PreTelephone"
+                  />
                 </div>
               </div>
-  
-              <div class="form-group row pr-3 mr-5">
-                <label class="col-md-2 col-form-label">Upazila:</label>
-                <div class="col-md-3 mt-1 pt-1 pl-4 ml-1">
-                  <div class="form-control pt-0">{{presentVillage.UpzilaName}}</div>
+
+              <div class="form-group row">
+                <label class="col-md-3 col-form-label">Upazila:</label>
+                <div class="col-md-3">
+                  <div class="form-control pt-0">
+                    {{ presentVillage.UpzilaName }}
+                  </div>
                 </div>
                 <label class="col-md-2 col-form-label">Mobile No:</label>
                 <div class="col-md-3">
-                  <input type="text" class="form-control" formControlName="PreMobile">
+                  <input
+                    type="text"
+                    class="form-control"
+                    formControlName="PreMobile"
+                  />
                 </div>
               </div>
-  
-              <div class="form-group row pr-3 mr-5">
-                <label class="col-md-2 col-form-label">Thana:</label>
-                <div class="col-md-3 mt-1 pt-1 pl-4 ml-1">
-                  <div class="form-control pt-0">{{presentVillage.ThanaName}}</div>
+
+              <div class="form-group row">
+                <label class="col-md-3 col-form-label">Thana:</label>
+                <div class="col-md-3">
+                  <div class="form-control pt-0">
+                    {{ presentVillage.ThanaName }}
+                  </div>
                 </div>
                 <label class="col-md-2 col-form-label">Email:</label>
                 <div class="col-md-3">
-                  <input type="text" class="form-control" formControlName="PreEmail">
+                  <input
+                    type="text"
+                    class="form-control"
+                    formControlName="PreEmail"
+                  />
                 </div>
               </div>
-  
+            </div>
+            <!-- right side start -->
+            <div class="col-md-6">
+              <p class="text-danger">Bangla Address : -</p>
+              <div class="form-group row">
+                <label class="col-md-3 col-form-label">Village/Native:</label>
+                <div class="col-md-8">
+                  <div class="form-control pt-0">
+                    {{ presentVillage.VillageNameBang }}
+                  </div>
+                </div>
+              </div>
+              <div class="form-group row">
+                <label class="col-md-3 col-form-label">Post Office:</label>
+                <div class="col-md-8">
+                  <div class="form-control pt-0">
+                    {{ presentVillage.PostOfficeNameBang }}
+                  </div>
+                </div>
+              </div>
+              <div class="form-group row">
+                <label class="col-md-3 col-form-label">Division:</label>
+                <div class="col-md-8">
+                  <div class="form-control pt-0">
+                    {{ presentVillage.DiviDescriptionBang }}
+                  </div>
+                </div>
+              </div>
+              <div class="form-group row">
+                <label class="col-md-3 col-form-label">District:</label>
+                <div class="col-md-8">
+                  <div class="form-control pt-0">
+                    {{ presentVillage.DistDescriptionBang }}
+                  </div>
+                </div>
+              </div>
+              <div class="form-group row">
+                <label class="col-md-3 col-form-label">Upazila:</label>
+                <div class="col-md-8">
+                  <div class="form-control pt-0">
+                    {{ presentVillage.UpzilaDescriptionBang }}
+                  </div>
+                </div>
+              </div>
+              <div class="form-group row">
+                <label class="col-md-3 col-form-label">Thana:</label>
+                <div class="col-md-8">
+                  <div class="form-control pt-0">
+                    {{ presentVillage.ThanaDescriptionBang }}
+                  </div>
+                </div>
+              </div>
+            </div>
+            <!-- right side end -->
+          </div>
+          </div>
+
+          <!-- bangla start -->
+          <div class="tab-pane" id="bangla-information">
+            <div class="form-group row">
+              <label class="col-md-2 col-form-label">Member Name:</label>
+              <div class="col-md-6">
+                <input
+                  type="text"
+                  class="form-control"
+                  formControlName="MemberNameBang"
+                />
+              </div>
             </div>
 
-            <!-- bangla start -->
-            <div class="tab-pane" id="bangla-information">
-              <div class="form-group row">
-                <label class="col-md-2 col-form-label">Member Name:</label>
-                <div class="col-md-6">
-                  <input
-                    type="text"
-                    class="form-control"
-                    formControlName="MemberNameBang"
-                  />
+            <div class="form-group row">
+              <label class="col-md-2 col-form-label">Father's Name:</label>
+              <div class="col-md-6">
+                <input
+                  type="text"
+                  class="form-control"
+                  formControlName="MemFNameBang"
+                />
+              </div>
+            </div>
+
+            <div class="form-group row">
+              <label class="col-md-2 col-form-label">Monther's Name:</label>
+              <div class="col-md-6">
+                <input
+                  type="text"
+                  class="form-control"
+                  formControlName="MemMNameBang"
+                />
+              </div>
+            </div>
+
+            <div class="form-group row">
+              <label class="col-md-2 col-form-label">Spouse's Name</label>
+              <div class="col-md-6">
+                <input
+                  type="text"
+                  class="form-control"
+                  formControlName="MemSpouseNameBang"
+                />
+              </div>
+            </div>
+          </div>
+          <!-- bangla end -->
+          <div class="tab-pane" id="permanent-address-b1">
+            <div class="col-md-12 row">
+              <div class="col-md-6">
+                <div class="form-group row">
+                  <label class="col-md-2 col-form-label">Address Line:</label>
+                  <div class="col-md-6">
+                    <input
+                      type="text"
+                      class="form-control"
+                      formControlName="PerAddressLine1"
+                    />
+                  </div>
+                </div>
+
+                <div class="form-group row">
+                  <label class="col-md-2 col-form-label">Village/Native:</label>
+                  <div class="col-md-2">
+                    <input
+                      type="text"
+                      class="form-control"
+                      formControlName="PerVillageCode"
+                      (change)="
+                        onPerVillage(memberApplicationForm.value.PerVillageCode)
+                      "
+                    />
+                  </div>
+                  <div class="col-md-4">
+                    <select
+                      class="form-control pt-0"
+                      formControlName="PerVillage"
+                      (change)="
+                        onPerVillage(memberApplicationForm.value.PerVillage)
+                      "
+                    >
+                      <option value="0">-Select-</option>
+                      <option
+                        *ngFor="let item of inputHelpData.VillageList"
+                        [value]="item.Id"
+                      >
+                        {{ item.Description }}
+                      </option>
+                    </select>
+                  </div>
+                </div>
+
+                <div class="form-group row">
+                  <label class="col-md-2 col-form-label">Post Office:</label>
+                  <div class="col-md-4">
+                    <div>{{ permanentVillage.PostOfficeName }}</div>
+                  </div>
+                </div>
+
+                <div class="form-group row">
+                  <label class="col-md-2 col-form-label">Division:</label>
+                  <div class="col-md-4">
+                    <div>{{ permanentVillage.DivisionName }}</div>
+                  </div>
+                </div>
+
+                <div class="form-group row">
+                  <label class="col-md-2 col-form-label">District:</label>
+                  <div class="col-md-4">
+                    <div>{{ permanentVillage.DistrictName }}</div>
+                  </div>
+                </div>
+
+                <div class="form-group row">
+                  <label class="col-md-2 col-form-label">Upazila:</label>
+                  <div class="col-md-4">
+                    <div>{{ permanentVillage.UpzilaName }}</div>
+                  </div>
+                </div>
+
+                <div class="form-group row">
+                  <label class="col-md-2 col-form-label">Thana:</label>
+                  <div class="col-md-4">
+                    <div>{{ permanentVillage.ThanaName }}</div>
+                  </div>
                 </div>
               </div>
-  
-              <div class="form-group row">
-                <label class="col-md-2 col-form-label">Father's Name:</label>
-                <div class="col-md-6">
-                  <input
-                    type="text"
-                    class="form-control"
-                    formControlName="MemFNameBang"
-                  />
+              <!-- right side start -->
+              <div class="col-md-6">
+                <p class="text-danger">Bangla Address : -</p>
+                <div class="form-group row">
+                  <label class="col-md-3 col-form-label">Village/Native:</label>
+                  <div class="col-md-8">
+                    <div class="form-control pt-0">
+                      {{ permanentVillage.VillageNameBang }}
+                    </div>
+                  </div>
+                </div>
+                <div class="form-group row">
+                  <label class="col-md-3 col-form-label">Post Office:</label>
+                  <div class="col-md-8">
+                    <div class="form-control pt-0">
+                      {{ permanentVillage.PostOfficeNameBang }}
+                    </div>
+                  </div>
+                </div>
+                <div class="form-group row">
+                  <label class="col-md-3 col-form-label">Division:</label>
+                  <div class="col-md-8">
+                    <div class="form-control pt-0">
+                      {{ permanentVillage.DiviDescriptionBang }}
+                    </div>
+                  </div>
+                </div>
+                <div class="form-group row">
+                  <label class="col-md-3 col-form-label">District:</label>
+                  <div class="col-md-8">
+                    <div class="form-control pt-0">
+                      {{ permanentVillage.DistDescriptionBang }}
+                    </div>
+                  </div>
+                </div>
+                <div class="form-group row">
+                  <label class="col-md-3 col-form-label">Upazila:</label>
+                  <div class="col-md-8">
+                    <div class="form-control pt-0">
+                      {{ permanentVillage.UpzilaDescriptionBang }}
+                    </div>
+                  </div>
+                </div>
+                <div class="form-group row">
+                  <label class="col-md-3 col-form-label">Thana:</label>
+                  <div class="col-md-8">
+                    <div class="form-control pt-0">
+                      {{ permanentVillage.ThanaDescriptionBang }}
+                    </div>
+                  </div>
                 </div>
               </div>
-  
-              <div class="form-group row">
-                <label class="col-md-2 col-form-label">Monther's Name:</label>
-                <div class="col-md-6">
-                  <input
-                    type="text"
-                    class="form-control"
-                    formControlName="MemMNameBang"
-                  />
+              <!-- right side end -->
+            </div>
+          </div>
+          <div class="tab-pane" id="other-information-b1">
+            <div class="row">
+              <div class="col-xl-4">
+                <div class="form-group row">
+                  <label class="col-md-5 col-form-label">National Id No:</label>
+                  <div class="col-md-7">
+                    <input
+                      type="text"
+                      class="form-control"
+                      formControlName="NationalIdNo"
+                    />
+                  </div>
+                </div>
+
+                <div class="form-group row">
+                  <label class="col-md-5 col-form-label">Passport No:</label>
+                  <div class="col-md-7">
+                    <input
+                      type="text"
+                      class="form-control"
+                      formControlName="PassportNo"
+                    />
+                  </div>
+                </div>
+
+                <div class="form-group row">
+                  <label class="col-md-5 col-form-label"
+                    >Passport Issue Place:</label
+                  >
+                  <div class="col-md-7">
+                    <input
+                      type="text"
+                      class="form-control"
+                      formControlName="PassportIssuePlace"
+                    />
+                  </div>
+                </div>
+
+                <div class="form-group row">
+                  <label class="col-md-5 col-form-label">TIN:</label>
+                  <div class="col-md-7">
+                    <input
+                      type="text"
+                      class="form-control"
+                      formControlName="TIN"
+                    />
+                  </div>
+                </div>
+
+                <div class="form-group row">
+                  <label class="col-md-5 col-form-label">Blood Group:</label>
+                  <div class="col-md-7">
+                    <select
+                      class="form-control pt-0"
+                      formControlName="MemBloodGroup"
+                    >
+                      <option value="0">-Select-</option>
+                      <option
+                        *ngFor="let item of inputHelpData.BloodGroup"
+                        [value]="item.Id"
+                      >
+                        {{ item.Description }}
+                      </option>
+                    </select>
+                  </div>
                 </div>
               </div>
-  
-              <div class="form-group row">
-                <label class="col-md-2 col-form-label">Spouse's Name</label>
-                <div class="col-md-6">
-                  <input
-                    type="text"
-                    class="form-control"
-                    formControlName="MemSpouseNameBang"
-                  />
+              <div class="col-xl-4">
+                <div class="form-group row">
+                  <label class="col-md-5 col-form-label"
+                    >ID Card Issue Date:</label
+                  >
+                  <div class="col-md-7">
+                    <input
+                      id="dateFormat"
+                      type="text"
+                      placeholder="DD/MM/YYYY"
+                      class="form-control"
+                      bsDatepicker
+                      formControlName="IDIssueDt"
+                      autocomplete="off"
+                      [bsConfig]="{ dateInputFormat: 'DD/MM/YYYY' }"
+                    />
+                  </div>
+                </div>
+
+                <div class="form-group row">
+                  <label class="col-md-5 col-form-label"
+                    >Passport Issue Date:</label
+                  >
+                  <div class="col-md-7">
+                    <input
+                      id="dateFormat"
+                      type="text"
+                      placeholder="DD/MM/YYYY"
+                      class="form-control"
+                      bsDatepicker
+                      formControlName="PassportIssueDate"
+                      autocomplete="off"
+                      [bsConfig]="{ dateInputFormat: 'DD/MM/YYYY' }"
+                    />
+                  </div>
+                </div>
+
+                <div class="form-group row">
+                  <label class="col-md-5 col-form-label"
+                    >Passport Exp.Date:</label
+                  >
+                  <div class="col-md-7">
+                    <input
+                      id="dateFormat"
+                      type="text"
+                      placeholder="DD/MM/YYYY"
+                      class="form-control"
+                      bsDatepicker
+                      formControlName="PassportExpiryDate"
+                      autocomplete="off"
+                      [bsConfig]="{ dateInputFormat: 'DD/MM/YYYY' }"
+                    />
+                  </div>
+                </div>
+
+                <div class="form-group row">
+                  <label class="col-md-5 col-form-label"
+                    >Last Tax Pay Date:</label
+                  >
+                  <div class="col-md-7">
+                    <input
+                      id="dateFormat"
+                      type="text"
+                      placeholder="DD/MM/YYYY"
+                      class="form-control"
+                      bsDatepicker
+                      formControlName="LastTaxPayDate"
+                      autocomplete="off"
+                      [bsConfig]="{ dateInputFormat: 'DD/MM/YYYY' }"
+                    />
+                  </div>
+                </div>
+
+                <div class="form-group row">
+                  <label class="col-md-5 col-form-label">
+                    Date of Anniversary:</label
+                  >
+                  <div class="col-md-7">
+                    <input
+                      id="dateFormat"
+                      type="text"
+                      placeholder="DD/MM/YYYY"
+                      class="form-control"
+                      bsDatepicker
+                      formControlName="MemAnniversaryDate"
+                      autocomplete="off"
+                      [bsConfig]="{ dateInputFormat: 'DD/MM/YYYY' }"
+                    />
+                  </div>
+                </div>
+              </div>
+              <div class="col-xl-4">
+                <div class="form-group row">
+                  <label class="col-md-5 col-form-label">Employer:</label>
+                  <div class="col-md-7">
+                    <input
+                      type="text"
+                      class="form-control"
+                      formControlName="EmployerName"
+                    />
+                  </div>
+                </div>
+
+                <div class="form-group row">
+                  <label class="col-md-5 col-form-label">Address:</label>
+                  <div class="col-md-7">
+                    <input
+                      type="text"
+                      class="form-control"
+                      formControlName="EmployerAddress"
+                    />
+                  </div>
+                </div>
+
+                <div class="form-group row">
+                  <label class="col-md-5 col-form-label">Occupation:</label>
+                  <div class="col-md-7">
+                    <select
+                      class="form-control pt-0"
+                      formControlName="Occupation"
+                    >
+                      <option
+                        *ngFor="let item of inputHelpData.Occupation"
+                        [value]="item.Id"
+                      >
+                        {{ item.Description }}
+                      </option>
+                    </select>
+                  </div>
+                </div>
+
+                <div class="form-group row">
+                  <label class="col-md-5 col-form-label">Nationality:</label>
+                  <div class="col-md-7">
+                    <select
+                      class="form-control pt-0"
+                      formControlName="Nationality"
+                    >
+                      <option
+                        *ngFor="let item of inputHelpData.Nationality"
+                        [value]="item.Id"
+                      >
+                        {{ item.Description }}
+                      </option>
+                    </select>
+                  </div>
+                </div>
+
+                <div class="form-group row">
+                  <label class="col-md-5 col-form-label"
+                    >Educational Qualification:</label
+                  >
+                  <div class="col-md-7">
+                    <input
+                      type="text"
+                      class="form-control"
+                      formControlName="MemEduQualification"
+                    />
+                  </div>
                 </div>
               </div>
             </div>
-            <!-- bangla end -->
-            <div class="tab-pane" id="permanent-address-b1">
-              <div class="form-group row">
-                <label class="col-md-2 col-form-label">Address Line:</label>
-                <div class="col-md-6">
-                  <input type="text" class="form-control" formControlName="PerAddressLine1">
-                </div>
-              </div>
-  
-              <div class="form-group row">
-                <label class="col-md-2 col-form-label">Village/Native:</label>
-                <div class="col-md-2">
-                  <input type="text" class="form-control" formControlName="PerVillageCode" (change)="onPerVillage(memberApplicationForm.value.PerVillageCode)">
-                </div>
-                <div class="col-md-4">
-                  <select class="form-control pt-0" formControlName="PerVillage" (change)="onPerVillage(memberApplicationForm.value.PerVillage)">
-                    <option value="0">-Select-</option>
-                    <option *ngFor="let item of inputHelpData.VillageList" [value]="item.Id">{{item.Description}}
-                    </option>
-                  </select>
-                </div>
-              </div>
-  
-              <div class="form-group row">
-                <label class="col-md-2 col-form-label">Post Office:</label>
-                <div class="col-md-4">
-                  <div>{{permanentVillage.PostOfficeName}}</div>
-                </div>
-              </div>
-  
-              <div class="form-group row">
-                <label class="col-md-2 col-form-label">Division:</label>
-                <div class="col-md-4">
-                  <div>{{permanentVillage.DivisionName}}</div>
-                </div>
-              </div>
-  
-              <div class="form-group row">
-                <label class="col-md-2 col-form-label">District:</label>
-                <div class="col-md-4">
-                  <div>{{permanentVillage.DistrictName}}</div>
-                </div>
-              </div>
-  
-              <div class="form-group row">
-                <label class="col-md-2 col-form-label">Upazila:</label>
-                <div class="col-md-4">
-                  <div>{{permanentVillage.UpzilaName}}</div>
-                </div>
-              </div>
-  
-              <div class="form-group row">
-                <label class="col-md-2 col-form-label">Thana:</label>
-                <div class="col-md-4">
-                  <div>{{permanentVillage.ThanaName}}</div>
-                </div>
-              </div>
-            </div>
-            <div class="tab-pane" id="other-information-b1">
-              <div class="row">
-                <div class="col-xl-4">
-  
-                  <div class="form-group row">
-                    <label class="col-md-5 col-form-label">National Id No:</label>
-                    <div class="col-md-7">
-                      <input type="text" class="form-control" formControlName="NationalIdNo">
-                    </div>
-                  </div>
-  
-                  <div class="form-group row">
-                    <label class="col-md-5 col-form-label">Passport No:</label>
-                    <div class="col-md-7">
-                      <input type="text" class="form-control" formControlName="PassportNo">
-                    </div>
-                  </div>
-  
-                  <div class="form-group row">
-                    <label class="col-md-5 col-form-label">Passport Issue Place:</label>
-                    <div class="col-md-7">
-                      <input type="text" class="form-control" formControlName="PassportIssuePlace">
-                    </div>
-                  </div>
-  
-                  <div class="form-group row">
-                    <label class="col-md-5 col-form-label">TIN:</label>
-                    <div class="col-md-7">
-                      <input type="text" class="form-control" formControlName="TIN">
-                    </div>
-                  </div>
-  
-                  <div class="form-group row">
-                    <label class="col-md-5 col-form-label">Blood Group:</label>
-                    <div class="col-md-7">
-                      <select class="form-control pt-0" formControlName="MemBloodGroup">
-                        <option value="0">-Select-</option>
-                        <option *ngFor="let item of inputHelpData.BloodGroup" [value]="item.Id">{{item.Description}}
-                        </option>
-                      </select>
-                    </div>
-                  </div>
-  
-                </div>
-                <div class="col-xl-4">
-  
-                  <div class="form-group row">
-                    <label class="col-md-5 col-form-label">ID Card Issue Date:</label>
-                    <div class="col-md-7">
-                      <input id="dateFormat" type="text"
-                        placeholder="DD/MM/YYYY"
-                        class="form-control"
-                        bsDatepicker 
-                        formControlName="IDIssueDt"
-                        autocomplete="off"
-                        [bsConfig]="{ dateInputFormat: 'DD/MM/YYYY' }"
-                      >
-                    </div>
-                  </div>
-  
-                  <div class="form-group row">
-                    <label class="col-md-5 col-form-label">Passport Issue Date:</label>
-                    <div class="col-md-7">
-                      <input id="dateFormat" type="text"
-                        placeholder="DD/MM/YYYY"
-                        class="form-control"
-                        bsDatepicker 
-                        formControlName="PassportIssueDate"
-                        autocomplete="off"
-                        [bsConfig]="{ dateInputFormat: 'DD/MM/YYYY' }"
-                      >
-                    </div>
-                  </div>
-  
-                  <div class="form-group row">
-                    <label class="col-md-5 col-form-label">Passport Exp.Date:</label>
-                    <div class="col-md-7">
-                      <input id="dateFormat" type="text"
-                        placeholder="DD/MM/YYYY"
-                        class="form-control"
-                        bsDatepicker 
-                        formControlName="PassportExpiryDate"
-                        autocomplete="off"
-                        [bsConfig]="{ dateInputFormat: 'DD/MM/YYYY' }"
-                      >
-                    </div>
-                  </div>
-  
-                  <div class="form-group row">
-                    <label class="col-md-5 col-form-label">Last Tax Pay Date:</label>
-                    <div class="col-md-7">
-                      <input id="dateFormat" type="text"
-                        placeholder="DD/MM/YYYY"
-                        class="form-control"
-                        bsDatepicker 
-                        formControlName="LastTaxPayDate"
-                        autocomplete="off"
-                        [bsConfig]="{ dateInputFormat: 'DD/MM/YYYY' }"
-                      >
-                    </div>
-                  </div>
-  
-                  <div class="form-group row">
-                    <label class="col-md-5 col-form-label">	Date of Anniversary:</label>
-                    <div class="col-md-7">
-                      <input id="dateFormat" type="text"
-                        placeholder="DD/MM/YYYY"
-                        class="form-control"
-                        bsDatepicker 
-                        formControlName="MemAnniversaryDate"
-                        autocomplete="off"
-                        [bsConfig]="{ dateInputFormat: 'DD/MM/YYYY' }"
-                      >
-                    </div>
-                  </div>
-  
-                </div>
-                <div class="col-xl-4">
-  
-                  <div class="form-group row">
-                    <label class="col-md-5 col-form-label">Employer:</label>
-                    <div class="col-md-7">
-                      <input type="text" class="form-control" formControlName="EmployerName">
-                    </div>
-                  </div>
-  
-                  <div class="form-group row">
-                    <label class="col-md-5 col-form-label">Address:</label>
-                    <div class="col-md-7">
-                      <input type="text" class="form-control" formControlName="EmployerAddress">
-                    </div>
-                  </div>
-  
-                  <div class="form-group row">
-                    <label class="col-md-5 col-form-label">Occupation:</label>
-                    <div class="col-md-7">
-                      <select class="form-control pt-0" formControlName="Occupation">
-                        <option *ngFor="let item of inputHelpData.Occupation" [value]="item.Id">{{item.Description}}
-                        </option>
-                      </select>
-                    </div>
-                  </div>
-  
-                  <div class="form-group row">
-                    <label class="col-md-5 col-form-label">Nationality:</label>
-                    <div class="col-md-7">
-                      <select class="form-control pt-0" formControlName="Nationality">
-                        <option *ngFor="let item of inputHelpData.Nationality" [value]="item.Id">{{item.Description}}
-                        </option>
-                      </select>
-                    </div>
-                  </div>
-  
-                  <div class="form-group row">
-                    <label class="col-md-5 col-form-label">Educational Qualification:</label>
-                    <div class="col-md-7">
-                      <input type="text" class="form-control" formControlName="MemEduQualification">
-                    </div>
-                  </div>
-  
-                </div>
-              </div>
-            </div>
-  
           </div>
         </div>
-  
-        <div class="form-group row">
-          <div class="col-md-8"></div>
-          <div class="col-md-4">
-            <button type="button" class="btn btn-primary" (click)="onCreate()">Update</button>
-          </div>
-        </div>
-  
       </div>
-  
-    </form>
-  
-  </app-accounting-wrapper>
-  
+
+      <div class="form-group row">
+        <div class="col-md-8"></div>
+        <div class="col-md-4">
+          <button type="button" class="btn btn-primary" (click)="onCreate()">
+            Update
+          </button>
+        </div>
+      </div>
+    </div>
+  </form>
+</app-accounting-wrapper>

@@ -5,11 +5,12 @@ import { Router } from '@angular/router';
 import { NgxSpinnerService } from 'ngx-spinner';
 import { ToastrService } from 'ngx-toastr';
 import { Subject } from 'rxjs';
-import { takeUntil } from 'rxjs/operators';
+import { first, takeUntil } from 'rxjs/operators';
 import { EditLoanAccountService } from 'src/app/services/edit-loan-account.service';
 import { LoanApplicationService } from 'src/app/services/loan-application.service';
 import { EditLoanAccFullUpdateModel } from '../../models/edit-loan-account.model';
 import { LoanApplicationCreateModel } from '../../models/loan-application.model';
+import { EditLoanApplicationService } from '../../services/edit-loan-application.service';
 
 @Component({
   selector: 'app-edit-loan-application',
@@ -28,6 +29,7 @@ export class EditLoanApplicationComponent implements OnInit {
     private toaster: ToastrService,
     private spinner: NgxSpinnerService,
     private readonly changeDetectorRef: ChangeDetectorRef,
+    private editLoanApplication: EditLoanApplicationService,
     private applicationService: LoanApplicationService,
     private editAccountService: EditLoanAccountService,
     private router: Router,
@@ -74,6 +76,11 @@ export class EditLoanApplicationComponent implements OnInit {
                 StepsOfLoan: new FormControl(''),
                 LoanPerformance: new FormControl(''),
                 TotalDepAmount: new FormControl(''),
+                InputBy: new FormControl('0'),
+                ApproveBy: new FormControl('0'),
+                InputByDate: new FormControl(''),
+                ApproveByDate: new FormControl(''),
+                WeeklyDay: new FormControl(''),
 
                 LoanNoInstallment: new FormControl(''),
                 LoanInstallmentAmount: new FormControl(''),
@@ -104,27 +111,25 @@ export class EditLoanApplicationComponent implements OnInit {
 
   public onCreate():void{
 
-    var fv=this.loanApplicationForm.value.editLoanAccountForm;
+    var fv=this.loanApplicationForm.value.loanInfo;
     console.log('this is fv value',fv);
     if(fv.MemberNo==""||fv.AccountType==0||fv.AccountNo==0){
       this.toaster.error("Please fillup all the required filed.", "Error");
     }
     else{
       this.spinner.show();
-      var data = new EditLoanAccFullUpdateModel();
-      data = this.editAccountService.UpdateDataSet(fv);
+      var data = this.updateDataSet(fv);
       console.log(data);
-      this.editAccountService.UpdateData(data).pipe(takeUntil(this.destroy$)).subscribe((x:any)=>{
+      this.editLoanApplication.editLoanAppUpdate(data).pipe(first()).subscribe((x:any)=>{
         this.spinner.hide();
         if(x==1){
-          this.toaster.success("Data Updated Successfully.", "Success");
+          this.toaster.success('Data Updated Successfully.');
           location.reload();
         }
         else{
-          this.toaster.error("Data did not updated.", "Error");
+          this.toaster.error('Something went wrong.');
         }
-        this.spinner.hide();
-      });
+      })
     }
     
     // this.newLoanApplication = this.newLoanApplicationService.setNewLoanApplication(fv);    
@@ -146,8 +151,8 @@ export class EditLoanApplicationComponent implements OnInit {
   parentFunction(data){
     this.showOtherComponent = true;
     if(data.singleValue==0){
-      this.loanApplicationForm.value.shareGuarantorInfo.DataShareList = data.Data;
-      this.loanApplicationForm.value.TotalShareGuarantorAmount = (data.Data.Length!=undefined && data.Data.Length!=0)?data.Data[0].ShareAmount:0;
+      this.totalGuaranty+=Number(data.Data);
+      this.loanApplicationForm.controls['TotalGaurantyAmount'].setValue(this.totalGuaranty);
     }
     else{
       this.totalGuaranty+=Number(data.Data);
@@ -186,6 +191,46 @@ export class EditLoanApplicationComponent implements OnInit {
       this.toaster.warning('Please Select Loan A/C Type');
     }
     
+  }
+
+  updateDataSet(x:any){
+    let data = {
+      LoanApplicationNo: x.ApplicationNo,
+      ApplicationDate: x.ApplicationDate,
+      MemType: x.MemType,
+      LoanAccountType: x.LoanAccountType,
+      LoanAccCorrType: x.LoanAccCorrType,
+      CorrAccountNo: x.CorrAccountNo,
+      CorrAccountTitle:x.CorrAccountTitle,
+      LoanMemberNo:x.LoanMemberNo,
+      LoanMemberName:x.LoanMemberName,
+      LoanApplicationAmount:x.LoanApplicationAmount,
+      LoanInterestRate:x.LoanInterestRate,
+      LoanCategoryCode:x.LoanCategoryCode,
+      LoanExpDate:x.LoanExpDate,
+      LoanPurposeCode:x.LoanPurposeCode,
+      LoanSuretyMemNo:x.LoanSuretyMemNo,
+      LoanSuretyMemName:x.LoanSuretyMemName,
+      AccPeriod:x.AccPeriod,
+      LoanNoInstallment:x.LoanNoInstallment,
+      LoanInstallmentAmount:x.LoanInstallmentAmount,
+      LoanLastInstallmentAmount:x.LoanLastInstallmentAmount,
+      LoanFirstInstallmentdate:x.LoanFirstInstallmentdate,
+      LoanGracePeriod:x.LoanGracePeriod,
+      LoanSecondInstallmentdate:x.LoanSecondInstallmentdate,
+      LoanSuretyMemType:x.LoanSuretyMemType,
+      DepositMode:x.DepositMode,
+      LoanCalculationMethod:x.LoanCalculationMethod,
+      InputBy:x.InputBy,
+      ApproveBy:x.ApproveBy,
+      InputByDate:x.InputByDate,
+      ApproveByDate:x.ApproveByDate,
+      LoanTotGurarantorAmount: this.loanApplicationForm.value.TotalGaurantyAmount,
+      AutoTrfFlag:x.IsAutoTrfCorrAccount,
+      WeeklyDay: x.WeeklyDay,
+
+    }
+    return data;
   }
 
 }

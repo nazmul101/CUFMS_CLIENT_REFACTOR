@@ -96,6 +96,11 @@ export class EditLoanAccShareGuarantorComponent implements OnInit {
         this.dataList.push(data[i]);
         this.totalShare+=data[i].AccAmount;
       }
+      let sendData = {
+        singleValue:1,
+        Data:this.shareGuarantorInfoForm.value.ShareAmount,
+      }
+      this.callParentFunction.emit(sendData);
       this.initializeForm();
     });
     this.parentForm.controls['DataShareList'].setValue(this.dataList);
@@ -106,7 +111,8 @@ export class EditLoanAccShareGuarantorComponent implements OnInit {
     this.loanShareGuarantorService.setShareGuarantorDetails(fValue);
   }
   public deleteData(data:any):void{
-    this.editAccountService.editLoanRemoveAndGetShareDataToTemp(data,this.editAccountService.getLoanApplicationNo()).pipe(takeUntil(this.destroy$)).subscribe((data:any)=>{
+    var neg = Number(data.AccAmount) * -1;
+    this.editAccountService.editLoanRemoveAndGetShareDataToTemp(data.Id,this.editAccountService.getLoanApplicationNo()).pipe(takeUntil(this.destroy$)).subscribe((data:any)=>{
       console.log(data);
       this.dataList = [];
       this.totalShare = 0;
@@ -115,6 +121,11 @@ export class EditLoanAccShareGuarantorComponent implements OnInit {
         this.totalShare+=data[i].AccAmount;
       }
     });
+    let sendData = {
+      singleValue:1,
+      Data:neg,
+    }
+    this.callParentFunction.emit(sendData);
     this.parentForm.controls['DataShareList'].setValue(this.dataList);
     this.parentForm.controls['TotalShareGuarantorAmount'].setValue(this.totalShare);
   }

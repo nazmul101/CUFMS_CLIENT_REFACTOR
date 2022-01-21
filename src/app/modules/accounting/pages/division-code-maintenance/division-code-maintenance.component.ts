@@ -36,7 +36,8 @@ export class DivisionCodeMaintenanceComponent implements OnInit {
       DivisionCode: new FormControl(''),
       selectedOptionCode: new FormControl('0'),
       DivisionDescription: new FormControl('' , [Validators.required]),
-      DiviDescriptionBang: new FormControl('')
+      DiviDescriptionBang: new FormControl(''),
+      DivisionOrgCode: new FormControl(''),
     });
   }
 
@@ -105,7 +106,8 @@ export class DivisionCodeMaintenanceComponent implements OnInit {
             selectedCode.DivisionCode == 0 ? '' : selectedCode.DivisionDescription,
             DivisionCode:
             selectedCode.DivisionCode == 0 ? '' : selectedCode.DivisionCode,
-            DiviDescriptionBang: selectedCode.DivisionCode == 0 ? '' : selectedCode.DiviDescriptionBang
+            DiviDescriptionBang: selectedCode.DivisionCode == 0 ? '' : selectedCode.DiviDescriptionBang,
+            DivisionOrgCode: selectedCode.DivisionOrgCode==0?'':selectedCode.DivisionOrgCode
         });
         this.selectedCode = selectedCode.DivisionCode;
         this.submitButtonText =
