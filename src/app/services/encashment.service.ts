@@ -36,11 +36,14 @@ export class EncashmentService {
         return this.httpClient.post<ApiResponse>(this.apiAction+"OnVoucherNoChange",data).pipe(retry(1));
     }
 
-    public GetAccountDetails(accNo:string): Observable<IEncashmentAccountDetails> {
-        return this.httpClient.get<IEncashmentAccountDetails>(this.apiAction+"GetAccountDetails?accNo="+accNo).pipe(retry(1));
+    public GetAccountDetails(data:EncashmentCreateModel): Observable<TransTypeResponseModel> {
+        return this.httpClient.post<TransTypeResponseModel>(this.apiAction+"GetAccountDetails",data).pipe(retry(1));
     }
     public OnTransTypeChange(data:EncashmentCreateModel): Observable<TransTypeResponseModel> {
         return this.httpClient.post<TransTypeResponseModel>(this.apiAction+"OnTransTypeChange",data).pipe(retry(1));
     }
+    public onAmountChange(data:EncashmentCreateModel,num:number): Observable<TransTypeResponseModel> {
+        return this.httpClient.post<TransTypeResponseModel>(this.apiAction+"OnAmountChange?num="+num,data).pipe(retry(1));
+      }
 }
   

@@ -5,7 +5,7 @@ import { Observable, throwError } from 'rxjs';
 import { retry, catchError, tap, map } from 'rxjs/operators';
 import { environment } from 'src/environments/environment';
 import { ApiResponse } from '../interfaces/api-response';
-import { DepositQueryCreateModel, DepositQueryDataModel, DepositQueryInputHelp } from '../modules/accounting/models/deposit-query.model';
+import { DepositQueryCreateModel, DepositQueryDataModel, DepositQueryInputHelp, IDepositQueryTransactionModel } from '../modules/accounting/models/deposit-query.model';
 
 @Injectable({
     providedIn: 'root'
@@ -28,6 +28,9 @@ import { DepositQueryCreateModel, DepositQueryDataModel, DepositQueryInputHelp }
       return this.httpClient.post<ApiResponse>(this.apiAction+"OnVoucherNoChange",data).pipe(retry(1));
     }
 
+    public OnItemChange(data:DepositQueryCreateModel): Observable<IDepositQueryTransactionModel[]> {
+      return this.httpClient.post<IDepositQueryTransactionModel[]>(this.apiAction+"OnItemChange",data).pipe(retry(1));
+    }
 
     public Submit(data:DepositQueryCreateModel): Observable<ApiResponse> {
       return this.httpClient.post<ApiResponse>(this.apiAction+"Submit",data).pipe(retry(1));
