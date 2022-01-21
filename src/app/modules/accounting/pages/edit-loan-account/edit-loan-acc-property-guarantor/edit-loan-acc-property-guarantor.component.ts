@@ -71,6 +71,11 @@ export class EditLoanAccPropertyGuarantorComponent implements OnInit {
           this.parentForm.controls['DataPropertyList'].setValue(this.dataList);
           this.parentForm.controls['TotalPropertyGuarantorAmount'].setValue(this.totalProperty);
         });
+        let sendData = {
+          singleValue:1,
+          Data:this.propertyGuarantorInfoForm.value.Amount,
+        }
+        this.callParentFunction.emit(sendData);
         this.clearForm();
       }
       else{
@@ -82,16 +87,22 @@ export class EditLoanAccPropertyGuarantorComponent implements OnInit {
     }
   }
   deleteData(data:any):void{
+    var neg = Number(data.PrAmount) * -1;
     this.dataList = [];
     this.totalProperty = 0;
     this.editAccountService.RemoveAndGetPropertyDataToTemp(data.Id,this.editAccountService.getLoanApplicationNo()).pipe(takeUntil(this.destroy$)).subscribe((x:any)=>{
-      for(var i=0;i<data.length;i++){
-        this.dataList.push(data[i]);
-        this.totalProperty+=data[i].PrAmount;
+      for(var i=0;i<x.length;i++){
+        this.dataList.push(x[i]);
+        this.totalProperty+=x[i].PrAmount;
       }
       this.parentForm.controls['DataPropertyList'].setValue(this.dataList);
       this.parentForm.controls['TotalPropertyGuarantorAmount'].setValue(this.totalProperty);
     });
+    let sendData = {
+      singleValue:1,
+      Data:neg,
+    }
+    this.callParentFunction.emit(sendData);
     this.parentForm.controls['DataPropertyList'].setValue(this.dataList);
     this.parentForm.controls['TotalPropertyGuarantorAmount'].setValue(this.totalProperty);
   }
