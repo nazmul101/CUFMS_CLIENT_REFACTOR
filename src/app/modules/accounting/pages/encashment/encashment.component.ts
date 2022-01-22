@@ -227,24 +227,24 @@ export class EncashmentComponent implements OnInit {
 
 
   onCreate(): void {
-    // if (this.interestWithdrawalForm.invalid) {
-    //   this.toaster.warning('Please fill all the required field!');
-    //   return;
-    // }
-    // this.spinner.show();
-    // var fValue=this.getFormValue() as InterestWithdrawCreateModel;
-    // fValue.AccountDetails=this.accountDetailsData;
-    //  this.pService.SubmitDeposit(fValue).pipe(takeUntil(this.destroy$)).subscribe(data => {
-    //    this.spinner.hide();
-    //    if(data.Success){
-    //     this.toaster.success("TRANSACTION SUCCESSFULLY DONE");
-    //     location.reload();
-    //    }
-    //    else{
-    //     this.toaster.warning(data.Message);
-    //    }
+    if (this.EncashmentForm.invalid) {
+      this.toaster.warning('Please fill all the required field!');
+      return;
+    }
+    //this.spinner.show();
+    var fValue=this.getFormValue() as EncashmentCreateModel;
+    fValue.AccountDetails=this.accountDetailsData;
+     this.pService.SubmitEncashment(fValue).pipe(takeUntil(this.destroy$)).subscribe(data => {
+       this.spinner.hide();
+       if(data.Success){
+        this.toaster.success("TRANSACTION SUCCESSFULLY DONE");
+        location.reload();
+       }
+       else{
+        this.toaster.warning(data.Message);
+       }
 
-    //  });
+     });
   }
 
 }
