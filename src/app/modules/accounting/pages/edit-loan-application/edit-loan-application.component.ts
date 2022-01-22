@@ -49,6 +49,7 @@ export class EditLoanApplicationComponent implements OnInit {
     this.loanApplicationForm = this.fb.group({
       TotalGaurantyAmount : new FormControl(''),
       loanInfo: this.fb.group({
+                ApplicationID: new FormControl(''),
                 ApplicationNo: new FormControl(''),
                 ApplicationDate: new FormControl(''),
                 MemType: new FormControl('0'),
@@ -195,6 +196,7 @@ export class EditLoanApplicationComponent implements OnInit {
 
   updateDataSet(x:any){
     let data = {
+      ApplicationID: x.ApplicationID,
       LoanApplicationNo: x.ApplicationNo,
       ApplicationDate: x.ApplicationDate,
       MemType: x.MemType,

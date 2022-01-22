@@ -44,6 +44,7 @@ export class EditLoanApplicationInfoComponent implements OnInit {
     private editAccountService: EditLoanAccountService,
     private spinner: NgxSpinnerService,
     private modalService: NgbModal,
+    public datepipe: DatePipe,
     private toaster: ToastrService) { 
   }
 
@@ -267,6 +268,7 @@ private getCreateModel():any{
   }
 
   setFormData(x:any){
+    this.loanInfoForm.controls['ApplicationID'].setValue(x.ID);
     this.loanInfoForm.controls['ApplicationDate'].setValue(x.LoanApplicationDate);
     this.loanInfoForm.controls['MemType'].setValue(x.MemType);
     this.loanInfoForm.controls['LoanAccountType'].setValue(x.AccType);
@@ -302,5 +304,24 @@ private getCreateModel():any{
     this.hideShowModel.ShowInstallment = x.FirstInstlDtVisible;
     this.hideShowModel.ShowLoanGraceMonth = x.LoanInstallmentAmountVisible;
     this.hideShowModel.ShowPeriod = x.PeriodVisible;
+  }
+
+  applicationDateChange(){
+    var fv = this.loanInfoForm.value;
+    var value = this.datepipe.transform(fv.ApplicationDate, 'dd-MM-yyyy');
+    this.loanInfoForm.value.ApplicationDate = this.editAccountService.convertDateToString(value);
+    console.log(this.loanInfoForm.value);
+  }
+  loanExpDateChange(){
+    var fv = this.loanInfoForm.value;
+    var value = this.datepipe.transform(fv.LoanExpDate, 'dd-MM-yyyy');
+    this.loanInfoForm.value.LoanExpDate = this.editAccountService.convertDateToString(value);
+    console.log(this.loanInfoForm.value);
+  }
+  loanFirstInstallmentdate(){
+    var fv = this.loanInfoForm.value;
+    var value = this.datepipe.transform(fv.LoanFirstInstallmentdate, 'dd-MM-yyyy');
+    this.loanInfoForm.value.LoanFirstInstallmentdate = this.editAccountService.convertDateToString(value);
+    console.log(this.loanInfoForm.value);
   }
 }
