@@ -45,11 +45,14 @@ export class PaymentTransactionWithdrawalComponent
   public viewData: WithdrawalInputHelpViewModel =
     new WithdrawalInputHelpViewModel();
   public detailsData: IAccountDetails;
-  public accountViewModel:WithdrawAccountViewModel; 
+  public accountViewModel: WithdrawAccountViewModel;
   hideDiv: boolean = false;
   showModal: boolean = false;
   trnHistoryData = [];
-  totalAmount;
+  totalAmount:any;
+  availableAmount:any;
+  ledgerBalance:any;
+
   public Transactions: FormArray;
 
   public withdrawalViewModel = new WithdrawalViewModel();
@@ -86,7 +89,7 @@ export class PaymentTransactionWithdrawalComponent
       MemberNo: new FormControl(''),
       TransactionTypeCode: new FormControl(''),
       TransactionType: new FormControl('0'),
-      VoucherOrChqNo: new FormControl('',[Validators.required]),
+      VoucherOrChqNo: new FormControl('', [Validators.required]),
       BankChequeNo: new FormControl(''),
       BankCode: new FormControl(''),
       BankId: new FormControl('0'),
@@ -103,7 +106,7 @@ export class PaymentTransactionWithdrawalComponent
     this.Transactions = this.paymentWithdrawalForm.get(
       'Transactions'
     ) as FormArray;
-    this.Transactions.push(this.AddToDepositedAccount(x)); 
+    this.Transactions.push(this.AddToDepositedAccount(x));
     //this.getAccountDetails(x.AccNo);
   }
 
@@ -113,8 +116,8 @@ export class PaymentTransactionWithdrawalComponent
       GLAccDesc: [x.GLAccDesc],
       PayTypeDes: [x.PayTypeDes],
       TrnAmount: [x.TrnAmount],
-      Id : [x.Id],  
-    }); 
+      Id: [x.Id],
+    });
   }
 
   private getInputHelp(): void {
@@ -137,30 +140,42 @@ export class PaymentTransactionWithdrawalComponent
       this.viewData
     ).setAccountType(value);
 
-    var fValue=this.paymentWithdrawalForm.value;
-    console.log("this is form value", fValue)
-    this.pService.OnAccountTypeChange(fValue).pipe(takeUntil(this.destroy$)).subscribe(data => {
-      this.spinner.hide();
-      this.accountViewModel=data;
-      console.log("This is account view", data)
-      this.paymentWithdrawalForm.controls['AccProductGLCode'].setValue(data.AccProductGLCode);
-      this.paymentWithdrawalForm.controls['AccTypeClass'].setValue(data.AccTypeClass);
-      if(!data.Success){
-        this.toaster.warning(data.Message);
-        this.paymentWithdrawalForm.controls['AccountTypeId'].setValue(0);
-        this.paymentWithdrawalForm.controls['AccountTypeCode'].setValue('');
-      }
+    var fValue = this.paymentWithdrawalForm.value;
+    console.log('this is form value', fValue);
+    this.pService
+      .OnAccountTypeChange(fValue)
+      .pipe(takeUntil(this.destroy$))
+      .subscribe((data) => {
+        this.spinner.hide();
+        this.accountViewModel = data;
+        console.log('This is account view', data);
+        this.paymentWithdrawalForm.controls['AccProductGLCode'].setValue(
+          data.AccProductGLCode
+        );
+        this.paymentWithdrawalForm.controls['AccTypeClass'].setValue(
+          data.AccTypeClass
+        );
+        if (!data.Success) {
+          this.toaster.warning(data.Message);
+          this.paymentWithdrawalForm.controls['AccountTypeId'].setValue(0);
+          this.paymentWithdrawalForm.controls['AccountTypeCode'].setValue('');
+        }
       });
   }
 
-  onAccountNoSelect(value:string):void{
+  onAccountNoSelect(value: string): void {
     this.spinner.show();
-    this.pService.GetAccountDetails(value).pipe(takeUntil(this.destroy$)).subscribe(data => {
-      this.spinner.hide();
-      this.detailsData=data;
-      this.paymentWithdrawalForm.controls['AccountNo'].setValue(data.AccountNo);
-      this.detailsData.HasMultipleAccount=false;
-    });
+    this.pService
+      .GetAccountDetails(value)
+      .pipe(takeUntil(this.destroy$))
+      .subscribe((data) => {
+        this.spinner.hide();
+        this.detailsData = data;
+        this.paymentWithdrawalForm.controls['AccountNo'].setValue(
+          data.AccountNo
+        );
+        this.detailsData.HasMultipleAccount = false;
+      });
   }
 
   onTransactionTypeChange(value: number): void {
@@ -179,7 +194,7 @@ export class PaymentTransactionWithdrawalComponent
       .GetDetailsByMember(this.viewData)
       .pipe(takeUntil(this.destroy$))
       .subscribe((data) => {
-        console.log("this is member change response", data);
+        console.log('this is member change response', data);
         this.spinner.hide();
         this.detailsData = data;
         this.paymentWithdrawalForm.controls['OldAccountNo'].setValue(
@@ -192,7 +207,7 @@ export class PaymentTransactionWithdrawalComponent
           this.toaster.warning(data.Message);
         }
       });
-      this.TrnHistory();
+    this.TrnHistory();
   }
 
   TrnHistory(): void {
@@ -204,12 +219,11 @@ export class PaymentTransactionWithdrawalComponent
       .TrnHistory(data)
       .pipe(takeUntil(this.destroy$))
       .subscribe((data: any) => {
-        console.log("this is member change response", data);
+        console.log('this is member change response', data);
         this.trnHistoryData = data;
         this.spinner.hide();
       });
   }
-
 
   onBankChange(value: number): void {
     var item = new SelectListFilter().getItem(this.viewData.BankList, value);
@@ -228,102 +242,125 @@ export class PaymentTransactionWithdrawalComponent
   }
 
   onItemChange(i: number, x: IWithdrawTransactionModel): void {
-    // if(this.detailsData.LienAmt > this.detailsData.LadgerBalance){
-    // alert("insufficient Amount") 
-    // }
-    // else{
-      var fValue = this.paymentWithdrawalForm.value as IWithdrawCreate;
-      fValue.AccountDetails = this.detailsData;
-      console.log(fValue);
-      fValue.MemType = this.detailsData.MemType;
-      this.spinner.show();
+    var fValue = this.paymentWithdrawalForm.value as IWithdrawCreate;
+    fValue.AccountDetails = this.detailsData;
+    console.log(fValue);
+    fValue.MemType = this.detailsData.MemType;
+    this.spinner.show();
     //  var fValue = this.getFormValue();
-      console.log("This is voucher change value", fValue)
-      this.pService
-        .onVoucherNoChange(fValue)
-        .pipe(takeUntil(this.destroy$))
-        .subscribe((data:any) => {
-          this.spinner.hide();
-          console.log("This is response data", data);
-          this.Transactions.removeAt(0);
-          data.Transactions.forEach((x) => {
-            this.addItem(x);
-            this.paymentWithdrawalForm.controls['TotalAmount'].setValue(x.TrnAmount);
-          });
-          if (data.DivChqBookMSG) {
-            this.showModal = true;
-          } else {
-            
+    console.log('This is voucher change value', fValue);
+    this.pService
+      .onVoucherNoChange(fValue)
+      .pipe(takeUntil(this.destroy$))
+      .subscribe((data: any) => {
+        this.spinner.hide();
+        console.log('This is response data', data);
+        this.Transactions.removeAt(0);
+        data.Transactions.forEach((x) => {
+          this.addItem(x);
+          this.paymentWithdrawalForm.controls['TotalAmount'].setValue(
+            x.TrnAmount
+          );
+          var temp = '';
+          for (var i = 0; i < this.detailsData.LienAmt.length; i++) {
+            if (this.detailsData.LienAmt[i] != ',') {
+              temp += this.detailsData.LienAmt[i];
+            }
           }
-          console.log(this.Transactions);
+
+          var temp2 = '';
+          for (var i = 0; i < this.detailsData.LadgerBalance.length; i++) {
+            if (this.detailsData.LadgerBalance[i] != ',') {
+              temp2 += this.detailsData.LadgerBalance[i];
+            }
+          }
+          this.ledgerBalance = temp2;
+          this.availableAmount = Number(temp) + Number(x.TrnAmount);
+          if (this.availableAmount > temp2) {
+            alert('Insufficient Balance');
+          } else {
+            if (data.DivChqBookMSG) {
+              this.showModal = true;
+            } else {
+            }
+          }
         });
-    //}
+
+        console.log(this.Transactions);
+      });
   }
 
   onCreate(): void {
-    console.log("This is form value",this.paymentWithdrawalForm.value)
+    console.log('This is form value', this.paymentWithdrawalForm.value);
     if (this.paymentWithdrawalForm.invalid) {
       this.toaster.warning('Please fill all the required field!');
       return;
     }
-    this.spinner.show();
-    var fValue = this.getFormValue();
-    this.pService
-      .Submit(fValue)
-      .pipe(takeUntil(this.destroy$))
-      .subscribe((data) => {
-        this.spinner.hide();
-        if (data.Success) {   
-          this.toaster.success('Transaction Successfully posted');
-          setTimeout(() => {
-            location.reload();
-          },
-            3000);
-
-        } else {
-          alert("Error")
-          this.toaster.warning(data.Message);
-        }
-      });
+    if (this.availableAmount > this.ledgerBalance) {
+      alert('Insufficient Balance');
+    } else {
+      this.spinner.show();
+      var fValue = this.getFormValue();
+      this.pService
+        .Submit(fValue)
+        .pipe(takeUntil(this.destroy$))
+        .subscribe((data) => {
+          this.spinner.hide();
+          if (data.Success) {
+            this.toaster.success('Transaction Successfully posted');
+            setTimeout(() => {
+              location.reload();
+            }, 3000);
+          } else {
+            alert('Error');
+            this.toaster.warning(data.Message);
+          }
+        });
+    }
   }
 
-  
   onVoucherChange(): void {
-    console.log("This is transaction data", this.Transactions)
+    console.log('This is transaction data', this.Transactions);
     var fValue = this.paymentWithdrawalForm.value as IWithdrawCreate;
     fValue.AccountDetails = this.detailsData;
     fValue.MemType = this.detailsData.MemType;
     this.spinner.show();
-  //  var fValue = this.getFormValue();
-    console.log("This is voucher change value", fValue)
+    console.log('This is voucher change value', fValue);
     this.pService
       .onVoucherNoChange(fValue)
       .pipe(takeUntil(this.destroy$))
-      .subscribe((data:any) => {
+      .subscribe((data: any) => {
         this.spinner.hide();
-        console.log("This is response data", data);
-        this.Transactions.removeAt(0);
-        data.Transactions.forEach((x) => {
-          this.addItem(x);
-        });
-        if (data.DivChqBookMSG) {
-          this.showModal = true;
+        console.log('This is response data', data);
+        if (data.Message != null) {
+          alert(data.message);
         } else {
-          
+          this.Transactions.removeAt(0);
+          data.Transactions.forEach((x) => {
+            this.addItem(x);
+          });
+          if (data.DivChqBookMSG) {
+            this.showModal = true;
+          } else {
+          }
+          console.log(this.Transactions);
         }
-        console.log(this.Transactions);
       });
   }
   callChequebookModal() {
     this.showModal = false;
     this.aService.showHideDiv = false;
     this.aService.showDiv = true;
-    const modalRef = this.modalService.open(ChequeBookCounterComponent,
-      { size: 'lg', backdrop: 'static', keyboard: false, windowClass:'my-modal' });
+    const modalRef = this.modalService.open(ChequeBookCounterComponent, {
+      size: 'lg',
+      backdrop: 'static',
+      keyboard: false,
+      windowClass: 'my-modal',
+    });
   }
 
-  hideModal(){
+  hideModal() {
     this.showModal = false;
-    this.paymentWithdrawalForm.controls["VoucherOrChqNo"].setValue('');
+    this.paymentWithdrawalForm.controls['VoucherOrChqNo'].setValue('');
   }
 }
