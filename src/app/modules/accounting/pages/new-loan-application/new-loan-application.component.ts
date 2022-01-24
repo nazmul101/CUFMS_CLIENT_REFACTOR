@@ -19,6 +19,8 @@ export class NewLoanApplicationComponent implements OnInit, AfterViewChecked {
   loanApplicationForm:FormGroup;
   totalGuaranty:number = 0;
   newLoanApplication: LoanApplicationCreateModel;
+  showModal: boolean = false;
+  totalNeed: number;
   private destroy$: Subject<void> = new Subject<void>();
   constructor(private fb: FormBuilder,
     private toaster: ToastrService,
@@ -35,6 +37,7 @@ export class NewLoanApplicationComponent implements OnInit, AfterViewChecked {
 
   ngOnInit(): void {
       this.initializeForm();
+      this.showModal = false;
   }
 
   private initializeForm() {
@@ -77,6 +80,7 @@ export class NewLoanApplicationComponent implements OnInit, AfterViewChecked {
                 LoanSuretyMemType: new FormControl(''),
                 DepositMode: new FormControl(''),
                 LoanCalculationMethod: new FormControl(''),
+                PrmLoanGuarantyAmtPerc: new FormControl(''),
         }),
       shareGuarantorInfo: this.fb.group({
         DataShareList: [],
@@ -94,11 +98,45 @@ export class NewLoanApplicationComponent implements OnInit, AfterViewChecked {
   }
 
 
-  public onCreate():void{
+
+  checkEverything(){
     if (this.loanApplicationForm.invalid){
       this.toaster.warning('Please fill all the required field!');
       return;
     }
+    if(Number(this.loanApplicationForm.value.TotalGaurantyAmount)==0){
+      this.toaster.warning('Please add guarantor info!');
+      return;
+    }
+    var gurantyAmtPerc = Number(this.loanApplicationForm.value.loanInfo.PrmLoanGuarantyAmtPerc); 
+    var loanAppAmount = Number(this.loanApplicationForm.value.loanInfo.LoanApplicationAmount);
+    console.log(gurantyAmtPerc, '  ', loanAppAmount)
+      if (!(gurantyAmtPerc != 0)){
+        this.onCreate();
+      }
+      else{
+        var num4 = loanAppAmount + loanAppAmount * gurantyAmtPerc / 100;
+        if(Number(this.totalGuaranty)<num4){
+          console.log('problem is here need to show modal and verify.')
+          this.totalNeed = num4;
+          this.showModal = true;
+        }
+        else{
+          this.onCreate();
+        }
+      }
+  }
+
+  modalYes(){
+    this.showModal = false;
+    this.onCreate();
+  }
+
+  modalNo(){
+    this.showModal = false;
+  }
+
+  public onCreate():void{
     var fv=this.loanApplicationForm.value;
     console.log('this is fv value',fv);
     this.newLoanApplication = this.newLoanApplicationService.setNewLoanApplication(fv);    
@@ -120,7 +158,11 @@ export class NewLoanApplicationComponent implements OnInit, AfterViewChecked {
 
   parentFunction(data){
     if(data.singleValue==0){
-      this.totalGuaranty+=Number(data.Data[0].ShareAmount);
+      var tot = 0;
+      for(var i=0;i<data.Data.length;i++){
+        tot+=data.Data[0].ShareAmount;
+      }
+      this.totalGuaranty+=Number(tot);
       this.loanApplicationForm.controls['TotalGaurantyAmount'].setValue(this.totalGuaranty);
       this.loanApplicationForm.value.shareGuarantorInfo.DataShareList = data.Data;
       this.loanApplicationForm.value.TotalShareGuarantorAmount = (data.Data.Length!=undefined && data.Data.Length!=0)?data.Data[0].ShareAmount:0;

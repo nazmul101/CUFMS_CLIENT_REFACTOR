@@ -107,11 +107,14 @@ export class LoanApplicationInfoComponent implements OnInit , OnDestroy {
         this.toaster.warning(data.Message);
       }
       else{
-        let shareData = data.ShareGuarantorData.Length;
-        if(shareData!=0 && shareData!=null && shareData!=undefined){
-          console.log(data.ShareGuarantorData.Length);
+        console.log('here is coming');
+        if(data.ShareGuarantorData!=null && data.ShareGuarantorData != undefined){
           this.applicationService.changeLoanMemberNo(data.ShareGuarantorData);
-          this.applicationService.changeTotalShare(Number(data.ShareGuarantorData[0].ShareAmount));
+          var tot = 0;
+          for(var i=0;i<data.ShareGuarantorData.length;i++){
+            tot+=Number(data.ShareGuarantorData[i].ShareAmount);
+          }
+          this.applicationService.changeTotalShare(tot);
           this.shareDataList.push(data.ShareGuarantorData);
           if(this.shareAmountNow!=0){
             let sendData = {
@@ -120,7 +123,7 @@ export class LoanApplicationInfoComponent implements OnInit , OnDestroy {
             }
             this.callParentFunction.emit(sendData);
           }
-          this.shareAmountNow = Number(data.ShareGuarantorData[0].ShareAmount);
+          this.shareAmountNow = tot;
           let sendData = {
             singleValue:0,
             Data:data.ShareGuarantorData,
