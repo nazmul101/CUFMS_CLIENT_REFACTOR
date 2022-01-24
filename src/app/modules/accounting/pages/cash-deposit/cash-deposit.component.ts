@@ -239,21 +239,28 @@ export class CashDepositComponent implements OnInit, OnDestroy {
 
   onAmountChange(i: number, x: FormGroup): void {
     var item = x.value as ICashDepositTransactionModel;
+    console.log(this.detailsData.DepositTransactions[i].TrnAmount )
+    if (item.TrnAmount < this.detailsData.DepositTransactions[i].TrnAmount) {
+      alert('Invalid Amount');
+    } else {
     this.detailsData.DepositTransactions[i].Selected = true;
     this.detailsData.DepositTransactions[i].TrnAmount = item.TrnAmount;
     this.detailsData.GLCashCode = this.inputHelpData.UserCashCode;
     console.log('This is details data', this.detailsData);
-    this.pService
-      .onAmountChange(this.detailsData)
-      .pipe(takeUntil(this.destroy$))
-      .subscribe((r) => {
-        if (r.Success) {
-          this.detailsData.DepositTransactions = r.Data;
-          this.ReloadRepositList(r.Data);
-        } else {
-          this.toaster.warning(r.Message);
-        }
-      });
+    console.log(item.TrnAmount, '||', this.detailsData.DepositTransactions[i].TrnAmount)
+   
+      this.pService
+        .onAmountChange(this.detailsData)
+        .pipe(takeUntil(this.destroy$))
+        .subscribe((r) => {
+          if (r.Success) {
+            this.detailsData.DepositTransactions = r.Data;
+            this.ReloadRepositList(r.Data);
+          } else {
+            this.toaster.warning(r.Message);
+          }
+        });
+    }
   }
 
   onVchNoChange() {
@@ -319,6 +326,7 @@ export class CashDepositComponent implements OnInit, OnDestroy {
     this.spinner.show();
 
     var fValue = this.cashDepositForm.value;
+    console.log("this is submitted value", fValue)
     fValue.DepositedAccountList = this.detailsData.DepositTransactions;
     this.pService
       .SubmitDeposit(fValue)
