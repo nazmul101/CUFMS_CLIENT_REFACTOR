@@ -33,6 +33,8 @@ export class EditLoanApplicationInfoComponent implements OnInit {
   public shareGuaranteeMonth: number;
   public shareGuranteeNo:number;
   public shareAmountNow:number = 0;
+  public depositAmountNow:number = 0;
+  public propertyAmountNow:number = 0;
   public shareDataList:ShareGuarantorDetailsModel[] = [];
   public depositDataList:DepositGuarantorDetailsModel[] = [];
   public propertyDataList:PropertyGuarantorDetailsModel[] = [];
@@ -42,6 +44,7 @@ export class EditLoanApplicationInfoComponent implements OnInit {
     private editAccountService: EditLoanAccountService,
     private spinner: NgxSpinnerService,
     private modalService: NgbModal,
+    public datepipe: DatePipe,
     private toaster: ToastrService) { 
   }
 
@@ -190,6 +193,12 @@ private getCreateModel():any{
         if(x.Success){
           console.log(x);
           this.editAccountService.setLoanApplicationNo(this.loanInfoForm.value.ApplicationNo);
+          
+          // have to do work here
+          console.log('coming here')
+          this.setFormData(x);
+
+
           if(x.ShareGuarantorList!=null && x.ShareGuarantorList != undefined){
             this.applicationService.changeLoanMemberNo(x.ShareGuarantorList);
             var tot = 0;
@@ -209,7 +218,7 @@ private getCreateModel():any{
             this.shareAmountNow = Number(tot);
             let sendData = {
               singleValue:0,
-              Data:x.ShareGuarantorList,
+              Data:this.shareAmountNow,
             }
             this.callParentFunction.emit(sendData);
           }
@@ -223,6 +232,12 @@ private getCreateModel():any{
             }
             this.applicationService.changeTotalDeposit(tot);
             this.depositDataList.push(x.DepositGuarantorList);
+            this.depositAmountNow = Number(tot);
+            let sendData = {
+              singleValue:0,
+              Data:this.depositAmountNow,
+            }
+            this.callParentFunction.emit(sendData);
           }
     
           if(x.PropertyGuarantorList!=null && x.PropertyGuarantorList != undefined){
@@ -230,10 +245,16 @@ private getCreateModel():any{
             var tot = 0;
             for(var i=0;i<x.PropertyGuarantorList.length;i++)
             {
-              tot+=Number(x.PropertyGuarantorList[i].AccAmount);
+              tot+=Number(x.PropertyGuarantorList[i].PrAmount);
             }
             this.applicationService.changeTotalProperty(tot);
             this.propertyDataList.push(x.PropertyGuarantorList);
+            this.propertyAmountNow = Number(tot);
+            let sendData = {
+              singleValue:0,
+              Data:this.propertyAmountNow,
+            }
+            this.callParentFunction.emit(sendData);
           }
     
         }else{
@@ -246,4 +267,61 @@ private getCreateModel():any{
     }
   }
 
+  setFormData(x:any){
+    this.loanInfoForm.controls['ApplicationID'].setValue(x.ID);
+    this.loanInfoForm.controls['ApplicationDate'].setValue(x.LoanApplicationDate);
+    this.loanInfoForm.controls['MemType'].setValue(x.MemType);
+    this.loanInfoForm.controls['LoanAccountType'].setValue(x.AccType);
+    this.loanInfoForm.controls['LoanAccCorrType'].setValue(x.AccCorrType);
+    this.loanInfoForm.controls['CorrAccountNo'].setValue(x.AccCorrNo);
+    this.loanInfoForm.controls['CorrAccountTitle'].setValue(x.AccCorrTitle);
+    this.loanInfoForm.controls['IsAutoTrfCorrAccount'].setValue(x.AutoTrf);
+    this.loanInfoForm.controls['LoanMemberNo'].setValue(x.MemNumber);
+    this.loanInfoForm.controls['LoanMemberName'].setValue(x.MemName);
+    this.loanInfoForm.controls['LoanApplicationAmount'].setValue(x.LoanAppAmount);
+    this.loanInfoForm.controls['LoanInterestRate'].setValue(x.LoanInterestRate);
+    this.loanInfoForm.controls['LoanCategoryCode'].setValue(x.LoanCategory);
+    this.loanInfoForm.controls['LoanExpDate'].setValue(x.LoanExpDate);
+    this.loanInfoForm.controls['LoanPurposeCode'].setValue(x.LoanPurpose);
+    this.loanInfoForm.controls['LoanSuretyMemNo'].setValue(x.SuretyMemNo);
+    if(x.SuretyMemNo>0)this.loanInfoForm.controls['LoanSuretyMemName'].setValue(x.SuretyMemName);
+    this.loanInfoForm.controls['AccPeriod'].setValue(x.Period);
+    this.loanInfoForm.controls['LoanNoInstallment'].setValue(x.NoInstallment);
+    this.loanInfoForm.controls['LoanInstallmentAmount'].setValue(x.LoanInstallmentAmount);
+    this.loanInfoForm.controls['LoanLastInstallmentAmount'].setValue(x.LoanLastInstlAmount);
+    this.loanInfoForm.controls['LoanFirstInstallmentdate'].setValue(x.FirstInstlDt);
+    this.loanInfoForm.controls['LoanGracePeriod'].setValue(x.LoanGrace);
+    this.loanInfoForm.controls['LoanSecondInstallmentdate'].setValue(x.SecondInstlDt);
+    this.loanInfoForm.controls['LoanSuretyMemType'].setValue(x.SuretyMemType);
+    this.loanInfoForm.controls['DepositMode'].setValue(x.DepositMode);
+    this.loanInfoForm.controls['LoanCalculationMethod'].setValue(x.LoanCalMethod);
+    this.loanInfoForm.controls['InputBy'].setValue(x.Input);
+    this.loanInfoForm.controls['InputByDate'].setValue(x.InputDate);
+    this.loanInfoForm.controls['ApproveBy'].setValue(x.Approve);
+    this.loanInfoForm.controls['ApproveByDate'].setValue(x.ApproveDate);
+    this.loanInfoForm.controls['WeeklyDay'].setValue(x.WeeklyDay);
+    this.hideShowModel.ShowCorrAccNo = x.CorrAccNoVisible;
+    this.hideShowModel.ShowInstallment = x.FirstInstlDtVisible;
+    this.hideShowModel.ShowLoanGraceMonth = x.LoanInstallmentAmountVisible;
+    this.hideShowModel.ShowPeriod = x.PeriodVisible;
+  }
+
+  applicationDateChange(){
+    var fv = this.loanInfoForm.value;
+    var value = this.datepipe.transform(fv.ApplicationDate, 'dd-MM-yyyy');
+    this.loanInfoForm.value.ApplicationDate = this.editAccountService.convertDateToString(value);
+    console.log(this.loanInfoForm.value);
+  }
+  loanExpDateChange(){
+    var fv = this.loanInfoForm.value;
+    var value = this.datepipe.transform(fv.LoanExpDate, 'dd-MM-yyyy');
+    this.loanInfoForm.value.LoanExpDate = this.editAccountService.convertDateToString(value);
+    console.log(this.loanInfoForm.value);
+  }
+  loanFirstInstallmentdate(){
+    var fv = this.loanInfoForm.value;
+    var value = this.datepipe.transform(fv.LoanFirstInstallmentdate, 'dd-MM-yyyy');
+    this.loanInfoForm.value.LoanFirstInstallmentdate = this.editAccountService.convertDateToString(value);
+    console.log(this.loanInfoForm.value);
+  }
 }
