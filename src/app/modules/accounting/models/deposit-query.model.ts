@@ -73,3 +73,9 @@ export interface IDepositQueryTransactionModel{
     AccPrevNumber?:string
     Selected?:boolean
 }
+
+export interface IAmountChangeResponse{
+    Success?:boolean
+    Message?:string
+    Transactions?:IDepositQueryTransactionModel[]
+}
