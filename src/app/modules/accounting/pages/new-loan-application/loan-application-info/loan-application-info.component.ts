@@ -114,21 +114,25 @@ export class LoanApplicationInfoComponent implements OnInit , OnDestroy {
           for(var i=0;i<data.ShareGuarantorData.length;i++){
             tot+=Number(data.ShareGuarantorData[i].ShareAmount);
           }
-          this.applicationService.changeTotalShare(tot);
-          this.shareDataList.push(data.ShareGuarantorData);
-          if(this.shareAmountNow!=0){
-            let sendData = {
-              singleValue:1,
-              Data:this.shareAmountNow * -1,
+          if(tot>0){
+            if(data.ShareGuarantorData[0].Success==true){
+              this.applicationService.changeTotalShare(tot);
+              this.shareDataList.push(data.ShareGuarantorData);
+              if(this.shareAmountNow!=0){
+                let sendData = {
+                  singleValue:1,
+                  Data:this.shareAmountNow * -1,
+                }
+                this.callParentFunction.emit(sendData);
+              }
+              this.shareAmountNow = tot;
+              let sendData = {
+                singleValue:0,
+                Data:data.ShareGuarantorData,
+              }
+              this.callParentFunction.emit(sendData);
             }
-            this.callParentFunction.emit(sendData);
           }
-          this.shareAmountNow = tot;
-          let sendData = {
-            singleValue:0,
-            Data:data.ShareGuarantorData,
-          }
-          this.callParentFunction.emit(sendData);
         }
         this.loanAppEventService.setLoanMemberDetails(data);
         this.memberDetails=data;
