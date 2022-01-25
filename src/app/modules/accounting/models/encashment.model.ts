@@ -45,6 +45,7 @@ export interface EncashmentCreateModel{
     BankChequeNo?:string
     BankCode?:number
     AccProvisionMode?:number
+    AccExpenseMode?:number
     Transactions: IEncashmentTransactionModel[],
     AccountDetails?:IEncashmentAccountDetails
 }
@@ -72,6 +73,7 @@ export interface EncashmentAccountViewModel{
     AccProductGLCode?:number
     AccTypeClass?:number
     AccProvisionMode?:number
+    AccExpenseMode?:number
 }
 
 export interface IEncashmentAccountDetails{

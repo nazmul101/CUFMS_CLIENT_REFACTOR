@@ -81,7 +81,7 @@ export class AccountEditMaintenanceComponent implements OnInit {
       .pipe(takeUntil(this.destroy$))
       .subscribe((data) => {
         this.inputHelpData = data;
-        this.accountEditForm.controls['OpenDate'].setValue(data.OpenDate);
+        //this.accountEditForm.controls['OpenDate'].setValue(data.OpenDate);
         this.spinner.hide();
       });
   }
@@ -108,6 +108,7 @@ export class AccountEditMaintenanceComponent implements OnInit {
       this.spinner.hide();
       this.accountViewModel = data;
       console.log('=========', this.accountViewModel)
+      this.accountEditForm.controls['OpenDate'].setValue(data.OpenDate);
       this.accountEditForm.controls['DepositAmount'].setValue(data.DepositAmount);
       this.accountEditForm.controls['AccountNo'].setValue(data.AccountNo);
       this.accountEditForm.controls['Status'].setValue(data.Status);
