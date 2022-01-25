@@ -44,6 +44,9 @@ export class EncashmentService {
     }
     public onAmountChange(data:EncashmentCreateModel,num:number): Observable<TransTypeResponseModel> {
         return this.httpClient.post<TransTypeResponseModel>(this.apiAction+"OnAmountChange?num="+num,data).pipe(retry(1));
-      }
+    }
+    public SubmitEncashment(data:EncashmentCreateModel): Observable<ApiResponse> {
+        return this.httpClient.post<ApiResponse>(this.apiAction+"Submit",data).pipe(retry(1));
+    }
 }
   

@@ -186,6 +186,11 @@ export class EditLoanAccDepositGuarantorComponent implements OnInit {
           this.dataList.push(data[i]);
           this.totalLien+=data[i].AccAmount;
         }
+        let sendData = {
+          singleValue:1,
+          Data:this.depositGuarantorInfoForm.value.LienAmount,
+        }
+        this.callParentFunction.emit(sendData);
       })
       this.parentForm.controls['DataDepositList'].setValue(this.dataList);
       this.parentForm.controls['TotalDepositGuarantorAmount'].setValue(this.totalLien);
@@ -194,6 +199,7 @@ export class EditLoanAccDepositGuarantorComponent implements OnInit {
   }
 
   public deleteData(data:any){
+    var neg = Number(data.AccAmount) * -1;
     console.log(data);
     this.dataList = [];
       this.totalLien = 0;
@@ -210,6 +216,11 @@ export class EditLoanAccDepositGuarantorComponent implements OnInit {
           this.totalLien+=data[i].AccAmount;
         }
       })
+      let sendDataP = {
+        singleValue:1,
+        Data:neg,
+      }
+      this.callParentFunction.emit(sendDataP);
     this.parentForm.controls['DataDepositList'].setValue(this.dataList);
     this.parentForm.controls['TotalDepositGuarantorAmount'].setValue(this.totalLien);
   }

@@ -13,20 +13,37 @@ export class DepositQueryDataModel{
     MemType?:number
     MemRegNo?:number
     MemSubRegNo?:number
-    PreMobile:string
-    MemberName:string
-    UserCashCode:string
-
+    PreMobile?:string
+    MemberName?:string
+    UserCashCode?:string
+    CorrAccDetails?:IDepositQueryCorrAccModel
     GroupAccounts:IDepositQueryTransactionModel[]
     Transactions?:IDepositQueryTransactionModel[]
     
 }
 
+export interface IDepositQueryCorrAccModel{
+    CorrAccountNo?:string
+    CorrAccountBalance?:number
+    MemType?:number
+    MemberNo?:number
+    AccStatus?:number
+    AccBalance?:number
+    AccLienAmt?:number
+    RemainingBalance?:number
+    AccType?:number
+    AccProductGLCode?:number
+
+}
+
 export interface DepositQueryCreateModel{
     UserCashCode?:string
+    IsCashDeposit?:boolean
     AccountTypeCode?:string
     AccountTypeId?:number
     AccountNo?:string
+    CorrAccountNo?:string
+    CorrAccountBalance?:number
     OldAccountNo?:string
     ManualAccountNo?:string
     MemberNo?:string
@@ -34,6 +51,8 @@ export interface DepositQueryCreateModel{
     MemType?:number
     AccTypeClass?:number
     AccProductGLCode?:number
+    TotalAmount?:number
+    CorrAccDetails?:IDepositQueryCorrAccModel
     Transactions: IDepositQueryTransactionModel[]
 }
 
@@ -53,4 +72,10 @@ export interface IDepositQueryTransactionModel{
     AccOldNumber?:string
     AccPrevNumber?:string
     Selected?:boolean
+}
+
+export interface IAmountChangeResponse{
+    Success?:boolean
+    Message?:string
+    Transactions?:IDepositQueryTransactionModel[]
 }
