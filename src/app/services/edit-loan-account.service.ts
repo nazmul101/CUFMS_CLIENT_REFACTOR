@@ -8,10 +8,17 @@ import { createUrl } from '../utility/common';
 })
 export class EditLoanAccountService {
   public loanApplicationNo: number;
+  public accountType: number;
   constructor(
     private httpClient: HttpClient,
   ) { }
 
+  public setAccountType(data:number){
+    this.accountType = data;
+  }
+  public getAccountType(){
+    return this.accountType;
+  }
   public setLoanApplicationNo(data:number){
     this.loanApplicationNo = data;
   }
@@ -192,8 +199,8 @@ export class EditLoanAccountService {
   public editLoanAccNoChangeData(data:any){
     return this.httpClient.post(createUrl(`Accounting/EditLoanAccountMaintenance/AccNoChange`),data);
   }
-  public editLoanAccShareMemberData(data:any){
-    return this.httpClient.get(createUrl(`Accounting/EditLoanAccountMaintenance/GetShareMemberData?MemberNo=`+data));
+  public editLoanAccShareMemberData(data:any,data2:any){
+    return this.httpClient.get(createUrl(`Accounting/EditLoanAccountMaintenance/GetShareMemberData?MemberNo=`+data+`&accountType=`+data2));
   }
   public editLoanAccAddAndGetShareDataToTemp(data:any){
     return this.httpClient.post(createUrl(`Accounting/EditLoanAccountMaintenance/AddAndGetShareDataToTemp`),data);

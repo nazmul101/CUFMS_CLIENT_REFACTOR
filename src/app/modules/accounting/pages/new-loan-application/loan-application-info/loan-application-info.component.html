@@ -32,7 +32,7 @@
     <div class="form-group row">
       <label class="col-md-3 col-form-label">Member No.:<span class="text-danger">*</span></label>
       <div class="col-md-4">
-        <input type="text" class="form-control" (change)="onMemberNoChange()" formControlName="LoanMemberNo" required>
+        <input appOnlyNumber type="text" class="form-control" (change)="onMemberNoChange()" formControlName="LoanMemberNo" required>
       </div>
       <div class="col-md-5">
         <input type="text" class="form-control" disabled formControlName="LoanMemberName">

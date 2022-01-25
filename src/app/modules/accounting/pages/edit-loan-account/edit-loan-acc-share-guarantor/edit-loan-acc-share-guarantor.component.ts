@@ -68,13 +68,19 @@ export class EditLoanAccShareGuarantorComponent implements OnInit {
     else{
       var fValue = this.shareGuarantorInfoForm.value;
       if(fValue.MemberNo!=""){
-        this.editAccountService.editLoanAccShareMemberData(fValue.MemberNo).pipe(takeUntil(this.destroy$)).subscribe((data:any)=>{
+        this.editAccountService.editLoanAccShareMemberData(fValue.MemberNo,this.editAccountService.getAccountType()).pipe(takeUntil(this.destroy$)).subscribe((data:any)=>{
           console.log(data);
-          this.shareGuarantorInfoForm.controls['MemberName'].setValue(data.MemberName);
-          this.shareGuarantorInfoForm.controls['NoOfGuarantor'].setValue(data.NoGuarantor);
-          this.shareGuarantorInfoForm.controls['MemberType'].setValue(data.AccType);
-          this.shareGuarantorInfoForm.controls['AccountNo'].setValue(data.AccNo);
-          this.shareGuarantorInfoForm.controls['ShareAmount'].setValue(data.AccAmount);
+          if(data.Success){
+            this.shareGuarantorInfoForm.controls['MemberName'].setValue(data.MemberName);
+            this.shareGuarantorInfoForm.controls['NoOfGuarantor'].setValue(data.NoGuarantor);
+            this.shareGuarantorInfoForm.controls['MemberType'].setValue(data.AccType);
+            this.shareGuarantorInfoForm.controls['AccountNo'].setValue(data.AccNo);
+            this.shareGuarantorInfoForm.controls['ShareAmount'].setValue(data.AccAmount);
+          }
+          else{
+            this.toaster.error(data.Message);
+            this.initializeForm();
+          }
         });
       }
     }
