@@ -11,7 +11,15 @@
     <div class="form-group row">
       <label class="col-md-3 col-form-label">Application Date:<span class="text-danger">*</span></label>
       <div class="col-md-3">
-        <input type="text" class="form-control" formControlName="ApplicationDate">
+        <input id="dateFormat" type="text"
+                placeholder="DD/MM/YYYY"
+                class="form-control"
+                bsDatepicker 
+                formControlName="ApplicationDate"
+                (ngModelChange)="applicationDateChange()"
+                [bsConfig]="{ dateInputFormat: 'DD/MM/YYYY' }"
+                autocomplete="off"
+              >
       </div>
     </div>
 
@@ -19,7 +27,7 @@
     <div class="form-group row">
       <label class="col-md-3 col-form-label">Loan A/C Type:<span class="text-danger">*</span></label>
       <div class="col-md-4">
-        <select class="form-control pt-0" formControlName="LoanAccountType"
+        <select class="form-control pt-0" formControlName="LoanAccountType" disabled
           (change)="onAccountTypeChange(loanInfoForm.value.LoanAccountType)">
           <option value="0">-Select-</option>
           <option *ngFor="let item of inputHelpData.AccountTypeList" [value]="item.Id">{{item.Description}}
@@ -36,7 +44,7 @@
     <div class="form-group row">
       <label class="col-md-3 col-form-label">Member No.:<span class="text-danger">*</span></label>
       <div class="col-md-4">
-        <input type="text" class="form-control" (change)="onMemberNoChange()" formControlName="LoanMemberNo" required>
+        <input type="text" class="form-control" (change)="onMemberNoChange()" readonly formControlName="LoanMemberNo" required>
       </div>
       <div class="col-md-5">
         <input type="text" class="form-control" disabled formControlName="LoanMemberName">
@@ -47,10 +55,6 @@
       <label class="col-md-3 col-form-label">Application Amount:<span class="text-danger">*</span></label>
       <div class="col-md-4">
         <input type="text" class="form-control" (change)="onLoanAmountEvent()" formControlName="LoanApplicationAmount" required>
-      </div>
-      <label class="col-md-3 col-form-label" *ngIf="hideShowModel.ShowLoanGraceMonth">Loan Grace Month:</label>
-      <div class="col-md-2">
-        <input type="text" class="form-control" *ngIf="hideShowModel.ShowLoanGraceMonth" formControlName="LoanGracePeriod">
       </div>
     </div>
 
@@ -87,11 +91,19 @@
     <div class="form-group row">
       <label class="col-md-3 col-form-label">Loan Expire Date:</label>
       <div class="col-md-4">
-        <input type="text" class="form-control" formControlName="LoanExpDate">
+        <input id="dateFormat" type="text"
+                placeholder="DD/MM/YYYY"
+                class="form-control"
+                bsDatepicker 
+                formControlName="LoanExpDate"
+                (ngModelChange)="loanExpDateChange()"
+                [bsConfig]="{ dateInputFormat: 'DD/MM/YYYY' }"
+                autocomplete="off"
+              >
       </div>
       <label class="col-md-3 col-form-label"  *ngIf="hideShowModel.ShowInstallment">Last Installment Amount:</label>
       <div class="col-md-2"  *ngIf="hideShowModel.ShowInstallment">
-        <input type="text" class="form-control" disabled formControlName="LoanLastInstallmentAmount">
+        <input type="text" class="form-control"  formControlName="LoanLastInstallmentAmount">
       </div>
     </div>
 
@@ -144,7 +156,15 @@
     <div class="form-group row"  *ngIf="hideShowModel.ShowInstallment">
       <label class="col-md-3 col-form-label">1st Installment Date:</label>
       <div class="col-md-3">
-        <input type="text" class="form-control" formControlName="LoanFirstInstallmentdate">
+        <input id="dateFormat" type="text"
+                placeholder="DD/MM/YYYY"
+                class="form-control"
+                bsDatepicker 
+                formControlName="LoanFirstInstallmentdate"
+                (ngModelChange)="loanFirstInstallmentdate()"
+                [bsConfig]="{ dateInputFormat: 'DD/MM/YYYY' }"
+                autocomplete="off"
+              >
       </div>
     </div>
 
@@ -159,7 +179,7 @@
     <div class="form-group row" *ngIf="hideShowModel.ShowCorrAccNo" >
       <label class="col-md-3 col-form-label">Corr. Account No.:</label>
       <div class="col-md-3">
-        <input type="text" disabled class="form-control" formControlName="CorrAccountNo">
+        <input type="text" disabled class="form-control" readonly formControlName="CorrAccountNo">
       </div>
       <div class="col-md-3">
         <input type="text" disabled class="form-control" formControlName="CorrAccountTitle">
