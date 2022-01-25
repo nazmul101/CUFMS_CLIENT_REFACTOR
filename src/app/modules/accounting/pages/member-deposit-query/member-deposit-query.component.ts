@@ -148,14 +148,19 @@ private AddToTransactions(x:IDepositQueryTransactionModel): FormGroup {
 
 
 onItemChange(i: number, x: FormGroup): void {
+  this.spinner.show();
   var fValue=this.getFormValue() as DepositQueryCreateModel;
   var item = x.value as IDepositQueryTransactionModel;
   fValue.Transactions[i].Selected = true;
   fValue.Transactions[i].TrnAmount = item.TrnAmount;
 
   this.pService.OnItemChange(fValue).pipe(takeUntil(this.destroy$)).subscribe((r) => {
-      this.transactionList = r;
-      this.ReloadTransactions(r);
+    if(!r.Success){
+      this.toaster.warning(r.Message);
+    }
+    this.spinner.hide();
+      this.transactionList = r.Transactions;
+      this.ReloadTransactions(r.Transactions);
     });
 }
 
