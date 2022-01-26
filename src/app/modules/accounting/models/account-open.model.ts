@@ -30,6 +30,7 @@ export interface IAccountOpenCreate {
     MaturityDate?: string
     InterestBenefits?: number
     AccTypeClass?: number
+    AccCorrType?: number
     SlabDetails: IAccountOpenPeriodSlab
 }
 
@@ -42,6 +43,8 @@ export interface IAccountOpenMemberDetails {
     MemRegNo?: number
     MemSubRegNo?: number
     MemColCode?: number
+    CorrAccountNo?: string
+    CorrAccountDescriptipn?: string
 }
 
 export class IAccountOpenViewModel {
