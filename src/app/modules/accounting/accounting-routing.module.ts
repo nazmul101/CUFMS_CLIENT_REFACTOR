@@ -91,6 +91,7 @@ import { OpenChartOfAccountComponent } from './pages/open-chart-of-account/open-
 import { LoanApplicationRejectComponent } from './pages/loan-application-reject/loan-application-reject.component';
 import { EditLoanApplicationComponent } from './pages/edit-loan-application/edit-loan-application.component';
 import { BoothGlCodeControlMaintenanceComponent } from './pages/booth-gl-code-control-maintenance/booth-gl-code-control-maintenance.component';
+import { CsVoucherWiseTransactionReportComponent } from './pages/reports/cs-voucher-wise-transaction-report/cs-voucher-wise-transaction-report.component';
 
 const routes: Routes = [
   { path: '', component: AccountingComponent },
@@ -370,7 +371,7 @@ const routes: Routes = [
     component: AdjustmentTransactionsComponent,
   },
   {
-    path:'approve-loan-application',
+    path: 'approve-loan-application',
     component: ApproveLoanApplicationComponent,
   },
   {
@@ -393,6 +394,10 @@ const routes: Routes = [
   {
     path: 'booth-gl-code-control-maintenance',
     component: BoothGlCodeControlMaintenanceComponent,
+  },
+  {
+    path: 'cs-voucher-wise-transaction-list',
+    component: CsVoucherWiseTransactionReportComponent,
   },
 ];
 

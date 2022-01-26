@@ -114,6 +114,7 @@ import { LoanApplicationRejectComponent } from './pages/loan-application-reject/
 import { EditLoanApplicationComponent } from './pages/edit-loan-application/edit-loan-application.component';
 import { EditLoanApplicationInfoComponent } from './pages/edit-loan-application/edit-loan-application-info/edit-loan-application-info.component';
 import { BoothGlCodeControlMaintenanceComponent } from './pages/booth-gl-code-control-maintenance/booth-gl-code-control-maintenance.component';
+import { CsVoucherWiseTransactionReportComponent } from './pages/reports/cs-voucher-wise-transaction-report/cs-voucher-wise-transaction-report.component';
 
 @NgModule({
   declarations: [
@@ -227,6 +228,7 @@ import { BoothGlCodeControlMaintenanceComponent } from './pages/booth-gl-code-co
     EditLoanApplicationComponent,
     EditLoanApplicationInfoComponent,
     BoothGlCodeControlMaintenanceComponent,
+    CsVoucherWiseTransactionReportComponent,
   ],
   imports: [
     CommonModule,

@@ -107,6 +107,7 @@ export class EncashmentComponent implements OnInit {
   private getFormValue(): EncashmentCreateModel {
     var fValue = this.EncashmentForm.value as EncashmentCreateModel;
     fValue.AccProvisionMode = this.accountViewModel.AccProvisionMode
+    fValue.AccExpenseMode = this.accountViewModel.AccExpenseMode
     fValue.Transactions = this.detailsData.Transactions;
     fValue.AccountDetails = this.accountDetailsData;
     return fValue;
@@ -231,9 +232,10 @@ export class EncashmentComponent implements OnInit {
       this.toaster.warning('Please fill all the required field!');
       return;
     }
-    //this.spinner.show();
     var fValue=this.getFormValue() as EncashmentCreateModel;
     fValue.AccountDetails=this.accountDetailsData;
+    console.log('====',fValue)
+    this.spinner.show();
      this.pService.SubmitEncashment(fValue).pipe(takeUntil(this.destroy$)).subscribe(data => {
        this.spinner.hide();
        if(data.Success){
@@ -243,7 +245,6 @@ export class EncashmentComponent implements OnInit {
        else{
         this.toaster.warning(data.Message);
        }
-
      });
   }
 
