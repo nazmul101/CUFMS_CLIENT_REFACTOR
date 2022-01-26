@@ -46,16 +46,7 @@ export class NewMemberApplicationComponent implements OnInit, OnDestroy {
     this.spinner.show();
     this.applicationService.getInputHelp().pipe(takeUntil(this.destroy$)).subscribe(data => {
       this.inputHelpData = data;
-      let date = data.ApplicationDate.split('-');
-      let result;
-      if(date[1]==null){
-        result = date;
-      }
-      else{
-        result = `${date[0]}/${date[1]}/${date[2]}`;
-      }
-      this.inputHelpData.ApplicationDate = result;
-      this.memberApplicationForm.controls['ApplicationDate'].setValue(result);
+      this.memberApplicationForm.controls['ApplicationDate'].setValue(data.ApplicationDate);
       this.spinner.hide();
     });
     this.applicationService
