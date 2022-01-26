@@ -11,7 +11,7 @@
     <div class="form-group row">
       <label class="col-md-3 col-form-label">Loan A/C Type:<span class="text-danger">*</span></label>
       <div class="col-md-2">
-        <input type="text" class="form-control" formControlName="LoanAccountTypeCode"
+        <input type="text" appOnlyNumber class="form-control" formControlName="LoanAccountTypeCode"
           (change)="onAccountTypeChange(loanInfoForm.value.LoanAccountTypeCode)">
       </div>
       <div class="col-md-4">
@@ -32,7 +32,7 @@
     <div class="form-group row">
       <label class="col-md-3 col-form-label">Member No.:<span class="text-danger">*</span></label>
       <div class="col-md-4">
-        <input type="text" class="form-control" (change)="onMemberNoChange()" formControlName="LoanMemberNo" required>
+        <input appOnlyNumber type="text" class="form-control" (change)="onMemberNoChange()" formControlName="LoanMemberNo" required>
       </div>
       <div class="col-md-5">
         <input type="text" class="form-control" disabled formControlName="LoanMemberName">
@@ -42,7 +42,7 @@
     <div class="form-group row">
       <label class="col-md-3 col-form-label">Application Amount:<span class="text-danger">*</span></label>
       <div class="col-md-4">
-        <input type="text" class="form-control" (change)="onLoanAmountEvent()" formControlName="LoanApplicationAmount" required>
+        <input appOnlyNumber type="text" class="form-control" (change)="onLoanAmountEvent()" formControlName="LoanApplicationAmount" required>
       </div>
       <label class="col-md-3 col-form-label" *ngIf="hideShowModel.ShowLoanGraceMonth">Loan Grace Month:</label>
       <div class="col-md-2">

@@ -193,7 +193,7 @@ private getCreateModel():any{
         if(x.Success){
           console.log(x);
           this.editAccountService.setLoanApplicationNo(this.loanInfoForm.value.ApplicationNo);
-          
+          this.editAccountService.setAccountType(x.AccType);
           // have to do work here
           console.log('coming here')
           this.setFormData(x);
