@@ -90,6 +90,7 @@ import { MemberDepositQueryComponent } from './pages/member-deposit-query/member
 import { OpenChartOfAccountComponent } from './pages/open-chart-of-account/open-chart-of-account.component';
 import { LoanApplicationRejectComponent } from './pages/loan-application-reject/loan-application-reject.component';
 import { EditLoanApplicationComponent } from './pages/edit-loan-application/edit-loan-application.component';
+import { BoothGlCodeControlMaintenanceComponent } from './pages/booth-gl-code-control-maintenance/booth-gl-code-control-maintenance.component';
 
 const routes: Routes = [
   { path: '', component: AccountingComponent },
@@ -388,6 +389,10 @@ const routes: Routes = [
   {
     path: 'edit-loan-application',
     component: EditLoanApplicationComponent,
+  },
+  {
+    path: 'booth-gl-code-control-maintenance',
+    component: BoothGlCodeControlMaintenanceComponent,
   },
 ];
 

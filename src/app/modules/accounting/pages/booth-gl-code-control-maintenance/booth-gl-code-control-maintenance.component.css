@@ -1,0 +1,10 @@
+.main-container {
+  padding: 25px;
+}
+
+.title {
+  background: #0069aa !important;
+  color: #fff;
+  font-weight: 600;
+  padding: 8px !important;
+}

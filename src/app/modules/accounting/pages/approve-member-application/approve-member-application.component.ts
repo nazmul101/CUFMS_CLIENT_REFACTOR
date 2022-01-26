@@ -20,6 +20,7 @@ export class ApproveMemberApplicationComponent implements OnInit {
   dataList = [];
   RdataList = [];
   NewMemNo=[];
+  memType:number;
   displayApproveData: boolean = false;
   displayRejectData: boolean = false;
   @Output()ApplicationNoApprove: any;
@@ -66,12 +67,13 @@ export class ApproveMemberApplicationComponent implements OnInit {
   }
 
   // Show Approve Application Screen 
-  displayApproveOption(event: any) {
-    this.ApplicationNoApprove = event.target.value;
-    console.log(this.ApplicationNoApprove)
+  displayApproveOption(data: any) {
+    this.ApplicationNoApprove = data.MemApplicationNo;
+    console.log(data);
     this.initializeForm();
     this.displayApproveData = true;
     this.displayRejectData = false;
+    this.memType = data.MemType;
   }
 
   // Close Verify Application Screen 
@@ -89,11 +91,15 @@ export class ApproveMemberApplicationComponent implements OnInit {
     let dataCheck = this.memberAlldataForm.value;
     let approveData = this.memberApproveForm.value;
     let selectedCode = this.dataList.find((x) => x.MApproveCode == approveData.selectedApproveCode);
+    console.log('this is approve data ',approveData);
+    console.log('this is selected code ', selectedCode);
+    console.log('this is datacheck ', dataCheck);
     if (approveData.selectedApproveCode != '0') {
+      console.log('this is appliction list ', this.applicationList);
       dataCheck.ApplicationNoApprove = this.ApplicationNoApprove;
       dataCheck.MApproveCode = approveData.selectedApproveCode;
       dataCheck.MApproveDescription = selectedCode.MApproveDescription;
-      dataCheck.Memtype = this.applicationList[0].MemType;
+      dataCheck.Memtype = this.memType;
       this.approveMemberApplication(dataCheck);
       console.log("This is data check",selectedCode);
     }
@@ -103,6 +109,7 @@ export class ApproveMemberApplicationComponent implements OnInit {
   // Member Approve API Calling 
   approveMemberApplication(data) {
     this.spinner.show();
+    console.log(data);
     this.approveMemberApplicationService.approveMember(data).pipe(first()).subscribe((x: any) => {
       console.log("this is data for data", x)
       this.NewMemNo = x;

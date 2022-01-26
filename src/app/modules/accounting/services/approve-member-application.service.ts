@@ -55,9 +55,9 @@ export class ApproveMemberApplicationService {
     return this.httpClient.post(createUrl(`Accounting/MemberApplicationApprove/MemberAccType`), body);
   }
 
-  public saveAccData (body){
+  public saveAccData (body:any){
     console.log("Coming here");
-    return this.httpClient.post(createUrl(`Accounting/MemberApplicationApprove/SaveAccData`), body);
+    return this.httpClient.post(createUrl(`Accounting/MemberApplicationApprove/SaveAccInfoData`), body);
   }
 
   public nomineeAdd (body){

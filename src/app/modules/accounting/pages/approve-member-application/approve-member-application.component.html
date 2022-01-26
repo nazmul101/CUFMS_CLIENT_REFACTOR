@@ -16,7 +16,7 @@
                     <th>User Id.</th>
                 </tr>
                 <tr *ngFor="let item of applicationList">
-                    <td><button value="{{item.MemApplicationNo}}" class="btn-verify" (click)="displayApproveOption($event)">Select</button></td>
+                    <td><button value="{{item.MemApplicationNo}}" class="btn-verify" (click)="displayApproveOption(item)">Select</button></td>
                     <td><button value="{{item.MemApplicationNo}}" class="btn-reject" (click)="displayRejectOption($event)">Reject</button></td>
                     <td><button class="btn-print">Print</button></td>
                     <td>{{item.MemApplicationNo}}</td>
