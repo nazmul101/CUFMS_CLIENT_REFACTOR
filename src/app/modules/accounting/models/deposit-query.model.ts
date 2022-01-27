@@ -16,6 +16,7 @@ export class DepositQueryDataModel{
     PreMobile?:string
     MemberName?:string
     UserCashCode?:string
+    CtrlProcDate?:string
     CorrAccDetails?:IDepositQueryCorrAccModel
     GroupAccounts:IDepositQueryTransactionModel[]
     Transactions?:IDepositQueryTransactionModel[]
