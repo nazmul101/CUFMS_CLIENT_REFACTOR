@@ -68,7 +68,7 @@ export interface ICashDepositAccountDetails{
 
     CtrlAccType?:number;
     AccStatus?:string;
-    AccAtyClass?:string;
+    AccAtyClass?:number;
     OldAccountNo?:string;
     LadgerBalance?:string;
     HoldBalanceDr?:string;
@@ -103,5 +103,10 @@ export interface ICashDepositAccountDetails{
     CalculationPeriod?:number;
     MandatoryDepFlag?:number;
     SpInstruction?:string;
+    DuePrincAmt?: number;
+    DueIntAmt?: number;
+    CtrlDuePeriod?: number;
+    UptoDepositDate?:string;
+    UptoDepositPeriod?: number;
 }
 

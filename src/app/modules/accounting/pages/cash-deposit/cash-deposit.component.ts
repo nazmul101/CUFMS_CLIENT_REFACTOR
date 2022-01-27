@@ -34,6 +34,10 @@ export class CashDepositComponent implements OnInit, OnDestroy {
   showModal: boolean = false;
   uniq_values = [];
   orginal_data: any[] = [];
+  atyclass1:boolean = false;
+  atyclass2: boolean = false;
+  atyclass3: boolean = false;
+  atyclass4: boolean = false;
 
   constructor(
     private fb: FormBuilder,
@@ -105,9 +109,11 @@ export class CashDepositComponent implements OnInit, OnDestroy {
   }
 
   public setFromGlHelp(x: ICashDepositTransactionModel): void {
+    console.log("Details Data",this.detailsData);
     console.log('This is account info', this.accountDetailsData);
+ 
     x.Selected = true;
-    console.log(x);
+    console.log("this is details account data",x);
     this.cashDepositForm.controls['GLCodeHelp'].setValue(false);
     this.detailsData.GLCashCode = this.inputHelpData.UserCashCode;
     this.detailsData.VoucherNo = this.cashDepositForm.value.VoucherNo;
@@ -135,6 +141,7 @@ export class CashDepositComponent implements OnInit, OnDestroy {
           // //variables for dup check
           this.ReloadRepositList(data);
           this.getAccountDetails(x.AccNo);
+
         });
       x.Selected = false;
     } else {
@@ -315,6 +322,22 @@ export class CashDepositComponent implements OnInit, OnDestroy {
       .pipe(takeUntil(this.destroy$))
       .subscribe((data) => {
         this.accountDetailsData = data;
+        console.log("this is expected data",data);   
+        if(this.accountDetailsData.AccAtyClass == 1){
+          this.atyclass1 = true;
+        }
+        else if(this.accountDetailsData.AccAtyClass == 2){
+          this.atyclass1 = true;
+          this.atyclass2 = true;
+        }
+        else if(this.accountDetailsData.AccAtyClass == 6){
+          this.atyclass1 = true;
+          this.atyclass3 = true;
+        }
+        else if(this.accountDetailsData.AccAtyClass == 7){
+          this.atyclass1 = true;
+          this.atyclass4 = true;
+        }
       });
   }
 

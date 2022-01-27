@@ -13,10 +13,10 @@
     <div class="form-group row">
       <div class="col-md-1">
         <input
-          type="checkbox"
-          value="0"
-          name="rbCollection"
-          formControlName="rbCollection"
+          type="radio"
+          value="2"
+          name="rbTrnMode"
+          formControlName="rbTrnMode"
         />
       </div>
 
@@ -24,10 +24,10 @@
 
       <div class="col-md-1">
         <input
-          type="checkbox"
+          type="radio"
           value="1"
-          name="rbCollection"
-          formControlName="rbCollection"
+          name="rbTrnMode"
+          formControlName="rbTrnMode"
         />
       </div>
 
@@ -35,10 +35,10 @@
 
       <div class="col-md-1">
         <input
-          type="checkbox"
-          value="2"
-          name="rbCollection"
-          formControlName="rbCollection"
+          type="radio"
+          value="0"
+          name="rbTrnMode"
+          formControlName="rbTrnMode"
         />
       </div>
 
@@ -51,10 +51,10 @@
     <div class="form-group row">
       <div class="col-md-1">
         <input
-          type="checkbox"
-          value="0"
-          name="rbCollection"
-          formControlName="rbCollection"
+          type="radio"
+          value="1"
+          name="rbReportMode"
+          formControlName="rbReportMode"
         />
       </div>
 
@@ -62,10 +62,10 @@
 
       <div class="col-md-1">
         <input
-          type="checkbox"
-          value="1"
-          name="rbCollection"
-          formControlName="rbCollection"
+          type="radio"
+          value="3"
+          name="rbReportMode"
+          formControlName="rbReportMode"
         />
       </div>
 
@@ -73,10 +73,10 @@
 
       <div class="col-md-1">
         <input
-          type="checkbox"
-          value="2"
-          name="rbCollection"
-          formControlName="rbCollection"
+          type="radio"
+          value="0"
+          name="rbReportMode"
+          formControlName="rbReportMode"
         />
       </div>
 
@@ -84,48 +84,8 @@
     </div>
 
     <div class="form-group row">
-      <div class="col-md-1">
-        <input
-          [(ngModel)]="chbIsAllCollectorStatus"
-          (ngModelChange)="checkIsAllCollectorValue($event)"
-          class="form-check-input ml-1 checkbox"
-          style="margin: 0.8rem"
-          type="checkbox"
-          id="IsAllCollector"
-          formControlName="IsAllCollector"
-        />
-      </div>
-      <!-- style="margin-left: 0.6rem" -->
-      <label class="col-md-3 col-form-label">All Collector Code</label>
-      <div class="col-md-3">
-        <input
-          (focusout)="onChangeCollectorCode($event)"
-          type="text"
-          class="form-control"
-          id="CollectorCode"
-          formControlName="CollectorCode"
-          name="CollectorCode"
-        />
-      </div>
-
-      <div class="col-md-5">
-        <select
-          disabled="IsCollectorDisabled"
-          class="form-control"
-          formControlName="Collector"
-          (change)="onChangeCollector($event)"
-        >
-          <option value="0">-Select-</option>
-          <option
-            *ngFor="let item of inputHelpData.CollectorList"
-            [value]="item.Id"
-          >
-            {{ item.Description }}
-          </option>
-        </select>
-      </div>
+      <label class="col-md-4 col-form-label">Teller Mode ...........</label>
     </div>
-
     <div class="form-group row">
       <div class="col-md-1">
         <input
@@ -139,7 +99,7 @@
         />
       </div>
       <!-- style="margin-left: 0.6rem" -->
-      <label class="col-md-3 col-form-label">All Teller</label>
+      <label class="col-md-3 col-form-label">All</label>
       <div class="col-md-3">
         <input
           (focusout)="onChangeTellerCode($event)"
@@ -161,6 +121,52 @@
           <option value="0">-Select-</option>
           <option
             *ngFor="let item of inputHelpData.cashDisbTellerList"
+            [value]="item.Id"
+          >
+            {{ item.Description }}
+          </option>
+        </select>
+      </div>
+    </div>
+
+    <div class="form-group row">
+      <label class="col-md-4 col-form-label">Collector Mode ...........</label>
+    </div>
+    <div class="form-group row">
+      <div class="col-md-1">
+        <input
+          [(ngModel)]="chbIsAllCollectorStatus"
+          (ngModelChange)="checkIsAllCollectorValue($event)"
+          class="form-check-input ml-1 checkbox"
+          style="margin: 0.8rem"
+          type="checkbox"
+          id="IsAllCollector"
+          formControlName="IsAllCollector"
+        />
+      </div>
+      <!-- style="margin-left: 0.6rem" -->
+      <label class="col-md-3 col-form-label">All</label>
+      <div class="col-md-3">
+        <input
+          (focusout)="onChangeCollectorCode($event)"
+          type="text"
+          class="form-control"
+          id="CollectorCode"
+          formControlName="CollectorCode"
+          name="CollectorCode"
+        />
+      </div>
+
+      <div class="col-md-5">
+        <select
+          disabled="IsCollectorDisabled"
+          class="form-control"
+          formControlName="Collector"
+          (change)="onChangeCollector($event)"
+        >
+          <option value="0">-Select-</option>
+          <option
+            *ngFor="let item of inputHelpData.CollectorList"
             [value]="item.Id"
           >
             {{ item.Description }}
@@ -195,7 +201,7 @@
       <div class="col-md-1">
         <input
           type="radio"
-          value="2"
+          value="3"
           name="rbCollection"
           formControlName="rbCollection"
         />
