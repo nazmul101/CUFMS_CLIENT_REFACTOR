@@ -28,6 +28,10 @@ export class TransferDepositComponent implements OnInit , OnDestroy   {
   public accountViewModel:TransferDepositAccountViewModel; 
   public accountDetailsData: ITransferDepositAccountDetails;
   public DepositedAccountList: FormArray;
+  atyclass1:boolean = false;
+  atyclass2: boolean = false;
+  atyclass3: boolean = false;
+  atyclass4: boolean = false;
 
   constructor(private fb: FormBuilder,
     private toaster: ToastrService,
@@ -97,6 +101,22 @@ export class TransferDepositComponent implements OnInit , OnDestroy   {
       this.spinner.hide();
       this.accountViewModel=data;
       this.accountDetailsData=data.AccountDetails;
+      console.log("this is account details",this.accountDetailsData)
+      if(this.accountDetailsData.AccAtyClass == 1){
+        this.atyclass1 = true;
+      }
+      else if(this.accountDetailsData.AccAtyClass == 2){
+        this.atyclass1 = true;
+        this.atyclass2 = true;
+      }
+      else if(this.accountDetailsData.AccAtyClass == 6){
+        this.atyclass1 = true;
+        this.atyclass3 = true;
+      }
+      else if(this.accountDetailsData.AccAtyClass == 7){
+        this.atyclass1 = true;
+        this.atyclass4 = true;
+      }
       this.cashDepositForm.controls['AccountNo'].setValue(data.AccountDetails.AccountNo);
       this.cashDepositForm.controls['AccProductGLCode'].setValue(data.AccProductGLCode);
       this.cashDepositForm.controls['AccTypeClass'].setValue(data.AccTypeClass);
