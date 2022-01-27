@@ -105,6 +105,7 @@ export class EditLoanAccountInfoComponent implements OnInit {
         AccType:this.editLoanAccountForm.value.AccountType, 
       }
       this.spinner.show();
+      this.editAccountService.setAccTypeData(this.editLoanAccountForm.value.AccountType);
       this.editAccountService.editLoanAccTypeChangeData(data).pipe(first()).subscribe((x:any)=>{
         this.spinner.hide();
         console.log(x);

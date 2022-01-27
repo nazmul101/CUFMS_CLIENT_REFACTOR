@@ -102,6 +102,14 @@ export interface MemberAutoAccountOpeningModel {
   Description: string;
 }
 
+export class AccountOpeningModel{
+  AccType: number;
+  AccTitle: string;
+  InterestCalculation: number;
+  SMSService: number;
+  OldAccNo: number;
+}
+
 export class MemberInfoForAccountOpeningModel {
   MemType: number;
   MemNo: number;

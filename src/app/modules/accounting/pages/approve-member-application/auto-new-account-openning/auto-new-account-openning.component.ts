@@ -6,6 +6,7 @@ import { first, takeUntil } from 'rxjs/operators';
 import { IdDescription } from 'src/app/interfaces/id-description';
 import { ApproveMemberApplicationService } from '../../../services/approve-member-application.service';
 import {
+  AccountOpeningModel,
   GenerateNewAccountModel,
   IVillageDetails,
   MemberApplicationInputHelp,
@@ -39,7 +40,7 @@ export class AutoNewAccountOpenningComponent implements OnInit {
   autoAccForm: FormGroup;
   applicationNo: any;
   applicationList = [];
-  approveMemberInfo = [];
+  approveMemberInfo:any;
   accTypeMemberInfo = [];
   nomineeList = [];
   accTypeNonMemberInfo: GenerateNewAccountModel[] = [];
@@ -50,7 +51,7 @@ export class AutoNewAccountOpenningComponent implements OnInit {
   getMemInfo: any;
   newAccType: any;
   nomineeForm: FormGroup;
-  accTypeDataList: MemberAutoAccountOpeningModel[] = [];
+  accTypeDataList: AccountOpeningModel[] = [];
   sentInfoData: MemberInfoForAccountOpeningModel =
     new MemberInfoForAccountOpeningModel();
   private destroy$: Subject<void> = new Subject<void>();
@@ -170,7 +171,7 @@ export class AutoNewAccountOpenningComponent implements OnInit {
         (x: any[]) => {
           this.spinner.hide();
           this.accTypeNonMemberInfo = x;
-          this.newAccTypeMemberInfo = x;
+          //this.newAccTypeMemberInfo = x;
         },
         (err) => {
           this.spinner.hide();
@@ -204,11 +205,18 @@ export class AutoNewAccountOpenningComponent implements OnInit {
     let selectedCode = this.accTypeDataList.find(
       (x) => x.AccType == data.AccType
     );
+    let value = {
+      AccType: Number(data.AccType),
+      AccTitle: data.Description,
+      InterestCalculation: Number(this.autoAccForm.value.intFlag),
+      SMSService: Number(this.autoAccForm.value.smsFlag),
+      OldAccNo: Number(this.autoAccForm.value.oldAcc)
+    }
     if (!selectedCode) {
-      this.accTypeDataList.push(data);
+      this.accTypeDataList.push(value);
     } else {
       this.accTypeDataList = this.accTypeDataList.filter(
-        (item) => item != data
+        (item) => item.AccType != data.AccType
       );
     }
     console.log('This is checked value', this.accTypeDataList);
@@ -223,7 +231,7 @@ export class AutoNewAccountOpenningComponent implements OnInit {
     this.updateCLick = true;
     this.getMemInfo = this.approveMemberApplicationService.getInformation();
     this.SaveData();
-    this.newAccountNumberGenerate();
+    //this.newAccountNumberGenerate();
   }
 
   newAccountNumberGenerate() {
@@ -253,7 +261,7 @@ export class AutoNewAccountOpenningComponent implements OnInit {
                 this.newAccTypeMemberInfo[j].NewAccNo = 0;
               }
             }
-            console.log('This is Account no', x);
+            console.log('This is Account no', this.newAccTypeMemberInfo);
             this.spinner.hide();
           },
           (err) => {
@@ -268,29 +276,58 @@ export class AutoNewAccountOpenningComponent implements OnInit {
   SaveData = () => {
     console.log('This is accountlist', this.accTypeDataList);
     console.log('This is getinfo', this.getMemInfo);
-    for (let i = 0; i < this.accTypeDataList.length; i++) {
-      this.sentInfoData.AccType = this.accTypeDataList[i].AccType;
-      this.sentInfoData.MemNo = this.getMemInfo.MemNo;
-      this.sentInfoData.MemType = this.getMemInfo.MemType;
-      this.sentInfoData.MemApplicationDate = this.getMemInfo.MemApplicationDate;
-      console.log('Sent info Data', this.sentInfoData);
-      // var AccSataSent = new AccDataSentModel();
-      // AccSataSent.AccType = this.accTypeDataList[i].AccType;
-      // AccSataSent.MemNo = this.getMemInfo.MemNo;
-      // AccSataSent.MemType = this.getMemInfo.MemType;
-      this.spinner.show();
+    this.spinner.show();
+    let sentData = {
+      MemType: this.approveMemberInfo.MemType,
+      AccList:this.accTypeDataList
+    }
       this.approveMemberApplicationService
-        .saveAccData(this.sentInfoData)
+        .saveAccData(sentData)
         .pipe(first())
         .subscribe(
           (x: any[]) => {
+            console.log(x);
+            if(this.newAccTypeMemberInfo.length>0){
+              for(var j=0;j<x.length;j++){
+                for(var i=0;i<this.accTypeMemberInfo.length;i++){
+                  if(this.accTypeMemberInfo[i].AccType==x[j].AccType){
+                    this.accTypeMemberInfo[i].NewAccNo = x[j].NewAccNo;
+                    this.newAccTypeMemberInfo = this.accTypeMemberInfo;
+                  }
+                }
+              }
+              for(var i=0;i<this.newAccTypeMemberInfo.length;i++){
+                if(this.newAccTypeMemberInfo[i].NewAccNo>0){}
+                else{
+                  this.newAccTypeMemberInfo[i].NewAccNo = 0;
+                }
+              }
+              console.log('this is sir', this.newAccTypeMemberInfo);
+            }
+            else{
+              for(var j=0;j<x.length;j++){
+                for(var i=0;i<this.accTypeNonMemberInfo.length;i++){
+                  if(this.accTypeNonMemberInfo[i].AccType==x[j].AccType){
+                    this.accTypeNonMemberInfo[i].NewAccNo = x[j].NewAccNo;
+                    this.newAccTypeMemberInfo = this.accTypeNonMemberInfo;
+                  }
+                }
+              }
+              for(var i=0;i<this.newAccTypeMemberInfo.length;i++){
+                if(this.newAccTypeMemberInfo[i].NewAccNo>0){}
+                else{
+                  this.newAccTypeMemberInfo[i].NewAccNo = 0;
+                }
+              }
+              console.log('this is sir', this.newAccTypeMemberInfo);
+            }
             this.spinner.hide();
+            debugger;
           },
           (err) => {
             this.spinner.hide();
           }
         );
-    }
   };
 
   callNomineeModal(event:any) {

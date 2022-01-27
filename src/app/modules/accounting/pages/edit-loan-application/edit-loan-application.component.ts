@@ -117,6 +117,9 @@ export class EditLoanApplicationComponent implements OnInit {
     if(fv.MemberNo==""||fv.AccountType==0||fv.AccountNo==0){
       this.toaster.error("Please fillup all the required filed.", "Error");
     }
+    else if(this.loanApplicationForm.value.TotalGaurantyAmount==0){
+      this.toaster.error("Please add Guarantor Info.", "Error");
+    }
     else{
       this.spinner.show();
       var data = this.updateDataSet(fv);
