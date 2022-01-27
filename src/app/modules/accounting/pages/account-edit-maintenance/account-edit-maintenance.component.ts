@@ -56,15 +56,15 @@ export class AccountEditMaintenanceComponent implements OnInit {
       MaturityAmount: new FormControl(''),
       InterestBenefits: new FormControl(''),
       WithdrawalAccountTypeId: new FormControl('0'),
-      InterestCalculationId: new FormControl('0'),
-      AutoRenewalId: new FormControl('0'),
+      InterestCalculationId: new FormControl('1'),
+      AutoRenewalId: new FormControl('1'),
       SpecialInstruction: new FormControl(''),
       CorrAccountNo: new FormControl(''),
       CorrAccountTitle: new FormControl(''),
       IsAutoTransCorrAccount: new FormControl(false),
       IsContractInt: new FormControl(false),
       OldAccountNo: new FormControl(''),
-      SmsService: new FormControl('0'),
+      SmsService: new FormControl('1'),
       ShareStatusId: new FormControl('0'),
       OriginalAmount: new FormControl(''),
       PrincipalAmount: new FormControl(''),
@@ -88,7 +88,7 @@ export class AccountEditMaintenanceComponent implements OnInit {
   onMemberChange(value: number): void {
     this.spinner.show();
     var fValue = this.accountEditForm.value;
-    this.pService.GetDetailsByMember(fValue.MemberNo).pipe(takeUntil(this.destroy$)).subscribe(data => {
+    this.pService.GetDetailsByMember(fValue.MemberNo,this.accountViewModel.AccCorrType,this.accountViewModel.AccFlag,this.accountViewModel.AccountTypeId).pipe(takeUntil(this.destroy$)).subscribe(data => {
       this.spinner.hide();
       this.accountEditForm.controls['MemberName'].setValue(data.MemberName);
       this.MemType = data.MemType;
