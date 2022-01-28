@@ -115,6 +115,9 @@ export class CsVoucherWiseTransactionReportComponent
 
       // IsAllDisburse: new FormControl('true'),
       // Disburse: new FormControl('0'),
+
+      rbTrnMode: new FormControl('2'),
+      rbReportMode: new FormControl('1'),
       rbCollection: new FormControl('0'),
       IssueFromDate: new FormControl(''),
       IssueToDate: new FormControl(''),
@@ -270,6 +273,14 @@ export class CsVoucherWiseTransactionReportComponent
     this.reportModel.Values = [];
 
     this.reportModel.Values.push(
+      new ReportKeyValue('rbTrnMode', fValue.rbTrnMode)
+    );
+
+    this.reportModel.Values.push(
+      new ReportKeyValue('rbReportMode', fValue.rbReportMode)
+    );
+
+    this.reportModel.Values.push(
       new ReportKeyValue('Collector', fValue.Collector)
     );
 
@@ -321,6 +332,16 @@ export class CsVoucherWiseTransactionReportComponent
       );
     }
     // end Teller
+
+    // report name start
+    if (fValue.rbTrnMode === '2' && fValue.rbReportMode === '1') {
+      this.reportModel.ReportName = 'CsGenerateVchWiseTransaction01';
+      this.reportModel.Values.push(new ReportKeyValue('nFlag', '0'));
+    } else {
+      this.reportModel.ReportName = 'CsGenerateVchWiseTransaction';
+      this.reportModel.Values.push(new ReportKeyValue('nFlag', '1'));
+    }
+    // report name end
   }
 
   public getReportToken = () => {

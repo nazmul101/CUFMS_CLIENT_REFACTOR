@@ -71,9 +71,7 @@ export class AccountingService {
   // Update and Insert Village Information
   public insertAndUpdate(body) {
     return this.httpClient.post(
-      createUrl(
-        `Accounting/VillageCode/Insert`
-      ),
+      createUrl(`Accounting/VillageCode/Insert`),
       body
     );
   }
@@ -537,9 +535,7 @@ export class AccountingService {
 
   // Get All Profit Loss stored Data
   public GetStoredData() {
-    return this.httpClient.get(
-      createUrl(`Accounting/ProvLoss/GetStoredData`)
-    );
+    return this.httpClient.get(createUrl(`Accounting/ProvLoss/GetStoredData`));
   }
 
   // Get Open Chart Of Account Header Dropdown Information
@@ -564,15 +560,35 @@ export class AccountingService {
 
   public GetSubHeaderInfo(body) {
     return this.httpClient.post(
-      createUrl(
-        `Accounting/OpenChartOfAccount/GetSubHeaderDetails`
-      ), body
+      createUrl(`Accounting/OpenChartOfAccount/GetSubHeaderDetails`),
+      body
     );
   }
 
   //check book reverse service
-  public ReverseData(data:any){
+  public ReverseData(data: any) {
     console.log(data);
-    return this.httpClient.post(createUrl('Accounting/ChequeBookReverse/Reverse'),data);
+    return this.httpClient.post(
+      createUrl('Accounting/ChequeBookReverse/Reverse'),
+      data
+    );
+  }
+
+  // Booth GL Code Control Maintenance
+  public GetAllData() {
+    return this.httpClient.get(
+      createUrl(`Accounting/BoothGlControl/GetAllInfo`)
+    );
+  }
+  public GetSelectedItems() {
+    return this.httpClient.get(
+      createUrl(`Accounting/BoothGlControl/GetSelectedValue`)
+    );
+  }
+
+  public Submit(body) {
+    return this.httpClient.post(
+      createUrl(`Accounting/BoothGlControl/Submit`),body
+    );
   }
 }
