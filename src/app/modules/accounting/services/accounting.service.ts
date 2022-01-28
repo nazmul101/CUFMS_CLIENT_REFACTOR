@@ -585,4 +585,10 @@ export class AccountingService {
       createUrl(`Accounting/BoothGlControl/GetSelectedValue`)
     );
   }
+
+  public Submit(body) {
+    return this.httpClient.post(
+      createUrl(`Accounting/BoothGlControl/Submit`),body
+    );
+  }
 }
