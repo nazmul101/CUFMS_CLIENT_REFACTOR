@@ -11,12 +11,18 @@ export class DepositQueryDataModel{
     Message:string
     MemberNo?:number
     MemType?:number
+    BranchNo?:number
     MemRegNo?:number
     MemSubRegNo?:number
     PreMobile?:string
     MemberName?:string
+    MemColCode?:string
+    AccountTypeClassId?:number
+    FuncOpt?:string
+    AccBalance?:number
     UserCashCode?:string
     CtrlProcDate?:string
+    AccEffectDate?:string
     CorrAccDetails?:IDepositQueryCorrAccModel
     GroupAccounts:IDepositQueryTransactionModel[]
     Transactions?:IDepositQueryTransactionModel[]
@@ -53,7 +59,8 @@ export interface DepositQueryCreateModel{
     AccTypeClass?:number
     AccProductGLCode?:number
     TotalAmount?:number
-    CorrAccDetails?:IDepositQueryCorrAccModel
+    CtrlProcDate?:string
+    DepositQueryModel?:DepositQueryDataModel
     Transactions: IDepositQueryTransactionModel[]
 }
 
