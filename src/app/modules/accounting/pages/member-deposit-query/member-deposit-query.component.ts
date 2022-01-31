@@ -106,7 +106,7 @@ private getFormValue():DepositQueryCreateModel{
   var fValue=this.depositQueryForm.value as DepositQueryCreateModel;
   fValue.Transactions=this.transactionList;
   fValue.UserCashCode=this.inputHelpData.UserCashCode;
-  fValue.CorrAccDetails=this.queryDataDetails;
+  fValue.DepositQueryModel=this.queryDataDetails;
   return fValue;
 }
 

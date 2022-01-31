@@ -14,7 +14,13 @@ export class ChequeStatusChangeComponent implements OnInit {
   ChequeBookStatusForm: FormGroup;
   dataList = [];
   memInfo = [];
-  AccNo = [];
+  AccNo:any;
+  infoData:any = [];
+  detailsData:any =[];
+  ChqBStatList = [];
+  ChqPStatList = [];
+  showDetails: boolean =  false;
+  hideDetails: boolean = true;
   selectedCode: any = null;
   constructor(
     private accountingService: AccountingService,
@@ -24,7 +30,8 @@ export class ChequeStatusChangeComponent implements OnInit {
 
   ngOnInit(): void {
     this.initializeForm();
-    this.getAccInfoDataList();
+   this.getAccInfoDataList();
+   this.PageLoad();
   }
   private initializeForm() {
     this.ChequeBookStatusForm = new FormGroup({
@@ -32,8 +39,27 @@ export class ChequeStatusChangeComponent implements OnInit {
       selectedOptionCode: new FormControl('0'),
       MemNo: new FormControl(''),
       AccNo: new FormControl(''),
+      selectedBValue: new FormControl('0'),
+      selectedPValue: new FormControl('0')
     });
   }
+
+  PageLoad = () => {
+    this.spinner.show();
+    this.accountingService
+      .PageLoad()
+      .pipe(first())
+      .subscribe(
+        (x: any) => {
+          this.spinner.hide();
+          this.ChqBStatList = x.ChqBStat;
+          this.ChqPStatList = x.ChqPStat;
+        },
+        (err) => {
+          this.spinner.hide();
+        }
+      );
+  };
   // Get Account info
   getAccInfoDataList = () => {
     this.spinner.show();
@@ -69,6 +95,7 @@ export class ChequeStatusChangeComponent implements OnInit {
           AccType: '',
         });
       }
+      this.MainGrid();
       console.log(selectedCode);
     }
   };
@@ -95,6 +122,7 @@ export class ChequeStatusChangeComponent implements OnInit {
           AccType: '',
         });
       }
+      this.MainGrid();
     }
   }
   // Get Member Info
@@ -152,4 +180,63 @@ export class ChequeStatusChangeComponent implements OnInit {
         }
       );
   };
+
+
+  MainGrid = () => {
+    let data = {
+      AccTypeCode: this.ChequeBookStatusForm.value.selectedOptionCode,
+      MemNo: this.memInfo[0].MemNo,
+      MemNum: this.memInfo[0].MemNum,
+      MemType: this.memInfo[0].MemType,
+    };
+    this.spinner.show();
+    this.accountingService
+      .MainGrid(data)
+      .pipe(first())
+      .subscribe(
+        (x: any) => {
+          this.spinner.hide();
+          this.infoData = x;      
+          console.log('This is info', this.infoData);
+        },
+        (err) => {
+          this.spinner.hide();
+        }
+      );
+  };
+
+
+  SelectedValueDetails = (item) => {
+    this.showDetails = true;
+    this.hideDetails = false;
+    let data = {
+      AccTypeCode: this.ChequeBookStatusForm.value.selectedOptionCode,
+      MemNo: this.memInfo[0].MemNo,
+      MemNum: this.memInfo[0].MemNum,
+      MemType: this.memInfo[0].MemType,
+      AccNo: this.AccNo.AccNo,
+      BookCount: item
+    };
+    console.log("this is data",data)
+    this.spinner.show();
+    this.accountingService
+      .SelectedValue(data)
+      .pipe(first())
+      .subscribe(
+        (x: any) => {
+          this.spinner.hide();
+          this.detailsData = x;
+          this.ChequeBookStatusForm.controls['selectedPValue'].setValue(this.detailsData.ChqPStat)
+          console.log("this is details data", this.detailsData); 
+        },
+        (err) => {
+          this.spinner.hide();
+        }
+      );
+  };
+
+  backButton(){
+    this.showDetails = false;
+    this.hideDetails = true;
+  }
 }
