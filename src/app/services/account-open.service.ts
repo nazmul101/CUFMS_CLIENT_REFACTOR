@@ -33,6 +33,12 @@ import { AccountOpenInputHelp, IAccountOpenCreate, IAccountOpenMemberDetails, IA
     public EditAccountTypeChange(accTypeId:number,MemNo:number,MemType:number) {
       return this.httpClient.get<IAccountOpenViewModel>(this.apiAction+`OnEditAccountTypeChange?accTypeId=${+accTypeId}&&MemNo=${MemNo}&&MemType=${MemType}`);
     }
+    public GetEditDetialsByAccountNo(accTypeId:number,AccNo:string) {
+      return this.httpClient.get<IAccountOpenViewModel>(this.apiAction+`OnAccountNoChange?accTypeId=${+accTypeId}&&AccNo=${AccNo}`);
+    }
+    public GetCorrAccDetailsAccountNo(MemNo:number,MemType:number,AccNo:string) {
+      return this.httpClient.get<any>(this.apiAction+`OnCorrAccChange?MemNo=${+MemNo}&&MemType=${MemType}&&AccNo=${AccNo}`);
+    }
 
     public GetDetailsByMember(memNo:number,AccCorrType:number,AccFlag:number,AccType:number): Observable<IAccountOpenMemberDetails> {
       return this.httpClient.get<IAccountOpenMemberDetails>(this.apiAction+`GetDetailsByMember?memNo=${+memNo}&&AccCorrType=${+AccCorrType}&&AccFlag=${+AccFlag}&&AccType=${AccType}`).pipe(retry(1));

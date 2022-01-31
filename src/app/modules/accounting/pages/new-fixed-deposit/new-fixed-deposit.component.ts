@@ -197,6 +197,10 @@ export class NewFixedDepositComponent implements OnInit, OnDestroy {
     var item = x.value as IFixedDepositTransactionModel;
     fValue.DepositedAccountList[i].Selected = true;
     fValue.DepositedAccountList[i].TrnAmount = item.TrnAmount;
+    fValue.MemRegNo = this.detailsData.MemRegNo
+    fValue.MemSubRegNo = this.detailsData.MemSubRegNo
+    fValue.MemColCode = this.detailsData.MemColCode
+    console.log('=====',this.detailsData)
     this.pService
       .onAmountChange(fValue)
       .pipe(takeUntil(this.destroy$))

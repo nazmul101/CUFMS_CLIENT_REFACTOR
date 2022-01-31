@@ -31,7 +31,7 @@
             <div *ngIf="accountViewModel.ShowMemberNo" class="form-group row">
               <label class="col-md-3 col-form-label">Member No:<span class="text-danger">*</span></label>
               <div class="col-md-2">
-                <input type="text" class="form-control" formControlName="MemberNo"  (change)="onMemberChange(accountOpenForm.value.MemberNo)"/>
+                <input type="number" class="form-control" formControlName="MemberNo"  (change)="onMemberChange(accountOpenForm.value.MemberNo)"/>
               </div>
               <div class="col-md-4">
                 <input type="text" class="form-control" disabled formControlName="MemberName" />
@@ -56,28 +56,28 @@
             <div *ngIf="accountViewModel.ShowDepositAmount" class="form-group row">
               <label class="col-md-3 col-form-label">Deposit Amount:</label>
               <div class="col-md-4">
-                <input type="text" class="form-control" formControlName="DepositAmount" (focusout)="changeDepositAmountHandler($event)"/>
+                <input type="number" class="form-control" formControlName="DepositAmount" (focusout)="changeDepositAmountHandler($event)"/>
               </div>
             </div>
 
             <div *ngIf="accountViewModel.ShowFixedDepositAmount" class="form-group row">
               <label class="col-md-3 col-form-label">Fixed Deposit:<span class="text-danger">*</span></label>
               <div class="col-md-4">
-                <input type="text" class="form-control" formControlName="FixedDeposit" (focusout)="changeFixedDepositAmountHandler($event)"/>
+                <input type="number" class="form-control" formControlName="FixedDeposit" (focusout)="changeFixedDepositAmountHandler($event)"/>
               </div>
             </div>
 
             <div *ngIf="accountViewModel.ShowPeriod" class="form-group row">
               <label class="col-md-3 col-form-label">Period(Month):<span class="text-danger">*</span></label>
               <div class="col-md-4">
-                <input type="text" class="form-control" formControlName="Period" (focusout)="changePeriodHandler($event)"/>
+                <input type="number" class="form-control" formControlName="Period" (focusout)="changePeriodHandler($event)"/>
               </div>
             </div>
 
             <div *ngIf="accountViewModel.ShowInterestRate" class="form-group row">
               <label class="col-md-3 col-form-label">Interest Rate:</label>
               <div class="col-md-4">
-                <input type="text" class="form-control" formControlName="InterestRate"/>
+                <input type="number" class="form-control" formControlName="InterestRate"/>
               </div>
             </div>
 
@@ -90,13 +90,13 @@
             <div *ngIf="accountViewModel.ShowMatrutiyAmount" class="form-group row">
               <label class="col-md-3 col-form-label">Maturity Amount:</label>
               <div class="col-md-4">
-                <input type="text" class="form-control" formControlName="MaturityAmount" />
+                <input type="number" class="form-control" formControlName="MaturityAmount" />
               </div>
             </div>
             <div *ngIf="accountViewModel.ShowFixedMthInt" class="form-group row">
               <label class="col-md-3 col-form-label">Interest Benefits:</label>
               <div class="col-md-4">
-                <input type="text" class="form-control" formControlName="InterestBenefits" />
+                <input type="number" class="form-control" formControlName="InterestBenefits" />
               </div>
             </div>
 
@@ -154,7 +154,7 @@
             <div *ngIf="accountViewModel.ShowCorrAccount" class="form-group row">
               <label class="col-md-3 col-form-label">Corr. Account No.:</label>
               <div class="col-md-4">
-                <input type="text" class="form-control" formControlName="CorrAccountNo" />
+                <input type="text" class="form-control" formControlName="CorrAccountNo" (focusout)="CorrAccChangeHandler($event)"/>
               </div>
               <div class="col-md-4">
                 <input type="text" class="form-control" disabled formControlName="CorrAccountDescriptipn" />
