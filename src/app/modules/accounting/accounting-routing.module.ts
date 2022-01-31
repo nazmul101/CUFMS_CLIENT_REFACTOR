@@ -92,6 +92,7 @@ import { LoanApplicationRejectComponent } from './pages/loan-application-reject/
 import { EditLoanApplicationComponent } from './pages/edit-loan-application/edit-loan-application.component';
 import { BoothGlCodeControlMaintenanceComponent } from './pages/booth-gl-code-control-maintenance/booth-gl-code-control-maintenance.component';
 import { CsVoucherWiseTransactionReportComponent } from './pages/reports/cs-voucher-wise-transaction-report/cs-voucher-wise-transaction-report.component';
+import { LoanPaymentScheduleComponent } from './pages/loan-payment-schedule/loan-payment-schedule.component';
 
 const routes: Routes = [
   { path: '', component: AccountingComponent },
@@ -398,6 +399,10 @@ const routes: Routes = [
   {
     path: 'cs-voucher-wise-transaction-list',
     component: CsVoucherWiseTransactionReportComponent,
+  },
+  {
+    path:'loan-payment-schedule',
+    component:LoanPaymentScheduleComponent, 
   },
 ];
 
