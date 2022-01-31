@@ -138,11 +138,29 @@ export class AccountOpeningMaintenanceComponent implements OnInit, OnDestroy {
       this.spinner.hide();
       if (data.Success) {
         this.toaster.success(data.Message);
-        location.reload();
+        //location.reload();
+        this.initializeForm();
       }
       else {
         this.toaster.warning(data.Message);
       }
+    });
+  }
+  CorrAccChangeHandler = (e)=>{
+    var fValue = this.accountOpenForm.value as IAccountOpenCreate;
+    if (!fValue.MemberNo) {
+      this.toaster.warning('Please Input Member No!');
+      return;
+    }
+    this.pService.GetCorrAccDetailsAccountNo(+fValue.MemberNo,+this.MemType,e.target.value).pipe(takeUntil(this.destroy$)).subscribe(data => {
+      this.spinner.hide();
+      if (!data.Success) {
+        this.toaster.warning(data.Message);
+        this.accountOpenForm.controls['CorrAccountNo'].setValue('');
+        this.accountOpenForm.controls['CorrAccountDescriptipn'].setValue('');
+      }
+      this.accountOpenForm.controls['CorrAccountNo'].setValue(data.CorrAccountNo);
+      this.accountOpenForm.controls['CorrAccountDescriptipn'].setValue(data.CorrAccountDescriptipn);
     });
   }
 
@@ -157,10 +175,8 @@ export class AccountOpeningMaintenanceComponent implements OnInit, OnDestroy {
         AccountTypeId: this.accountViewModel.AccountTypeId,
       }
       this.spinner.show();
-      // console.log('=====send data', DepositValidationData)
       this.pService.OnDepositAmountChange(DepositValidationData).pipe(takeUntil(this.destroy$)).subscribe(data => {
         this.spinner.hide();
-        // console.log('=========res data', data)
       });
     } else if(this.accountViewModel.AccountClassId != 1 && this.accountOpenForm.value.Period) {
       let DepositValidationData = {
