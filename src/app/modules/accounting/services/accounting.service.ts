@@ -497,6 +497,23 @@ export class AccountingService {
     );
   }
 
+  public MainGrid(body){
+    return this.httpClient.post(
+      createUrl(`Accounting/ChequeBookStatusChange/MainGrid`),
+      body
+    );
+  }
+  public SelectedValue(body){
+    return this.httpClient.post(
+      createUrl(`Accounting/ChequeBookStatusChange/SelectedValueDetails`),
+      body
+    );
+  }
+  public PageLoad() {
+    return this.httpClient.get(createUrl(`Accounting/ChequeBookStatusChange/PageLoad`));
+  }
+
+
   // Cheque Book Reverse
   public GetChequeInfoGrid(body) {
     return this.httpClient.post(
