@@ -48,6 +48,8 @@ export interface IAccountOpenMemberDetails {
 }
 
 export class IAccountOpenViewModel {
+    AccountNoList?: IdDescription[]
+    ShowAccountList?: boolean = false
     Success?: boolean
     Message?: string
     AccountTypeId?: number
