@@ -68,7 +68,10 @@
                 <input id="dateFormat" type="text" placeholder="DD/MM/YYYY" class="form-control" bsDatepicker
                   formControlName="OpenDate" [bsConfig]="{ dateInputFormat: 'DD/MM/YYYY' }" autocomplete="off">
               </div>
-
+              <label class=" col-form-label">Ledger Balance:</label>
+              <div class="col-md-2">
+                <input type="text" class="form-control" disabled formControlName="AccBalance" />
+              </div>
             </div>
 
             <div *ngIf="accountViewModel.ShowDepositAmount" class="form-group row">

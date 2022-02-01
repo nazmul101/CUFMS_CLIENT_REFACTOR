@@ -48,6 +48,7 @@ export class AccountEditMaintenanceComponent implements OnInit {
       AccountNo: new FormControl(''),
       Status: new FormControl(''),
       OpenDate: new FormControl(''),
+      AccBalance: new FormControl(''),
       DepositAmount: new FormControl(''),
       FixedDeposit: new FormControl(''),
       Period: new FormControl(''),
@@ -100,6 +101,7 @@ export class AccountEditMaintenanceComponent implements OnInit {
 
   SetEditDetails(data){
       this.accountEditForm.controls['OpenDate'].setValue(data.OpenDate);
+      this.accountEditForm.controls['AccBalance'].setValue(data.AccBalance);
       this.accountEditForm.controls['AnniversaryDate'].setValue(data.AnniversaryDate);
       this.accountEditForm.controls['LastRenewalDate'].setValue(data.LastRenewalDate);
       this.accountEditForm.controls['DepositAmount'].setValue(data.DepositAmount);

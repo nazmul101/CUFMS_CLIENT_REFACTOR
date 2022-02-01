@@ -274,6 +274,11 @@ export class AccountingService {
 
   // Auto Instruction Deposit Process
 
+  public getAccountInfoAndFieldControl(id) {
+    return this.httpClient.get(
+      createUrl(`Accounting/AutoTransferTransaction/AccountInfoControl?AccType=${id}`)
+    );
+  }
   public getAccountTypeForAutoInstruction() {
     return this.httpClient.get(
       createUrl(`Accounting/AutoTransferTransaction/AccountTypeInstruction`)
@@ -300,6 +305,12 @@ export class AccountingService {
   public PostDeposit(data) {
     return this.httpClient.post(
       createUrl(`Accounting/AutoTransferTransaction/PostDeposit`),
+      data
+    );
+  }
+  public ReverseDeposit(data) {
+    return this.httpClient.post(
+      createUrl(`Accounting/AutoTransferTransaction/ReverseDeposit`),
       data
     );
   }

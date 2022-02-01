@@ -13,7 +13,7 @@ import { AccountingService } from './../../services/accounting.service';
 export class AutoInstructionDepositProcessComponent implements OnInit {
   AutoInstructionDepositProcessForm: FormGroup;
   accTypeList = [];
-  accInfoList = [];
+  accInfoList:any = [];
   InstructionDepositList = [];
   AccType: string = '';
   AccTypeClass: string = '';
@@ -48,12 +48,11 @@ export class AutoInstructionDepositProcessComponent implements OnInit {
   selectAccountTypeChangeHandler = (e) => {
     this.spinner.show();
     this.AccType = e.target.value
-    this.AccountingService.GetAccountInfoForAutoRenewal(+this.AccType).pipe(first()).subscribe((x: any) => {
+    this.AccountingService.getAccountInfoAndFieldControl(+this.AccType).pipe(first()).subscribe((x: any) => {
       this.spinner.hide();
-      console.log('GetAccountInfoForAutoRenewal=====',x );
-      console.log('AccTypeClass====',x.AccTypeClass );
       this.AccTypeClass = x.AccTypeClass
       this.accInfoList = x;
+      console.log('this.accInfoList ',this.accInfoList )
     }, err => {
       this.spinner.hide();
     });
@@ -68,9 +67,8 @@ export class AutoInstructionDepositProcessComponent implements OnInit {
     let FormData = {
       AccType: this.AccType,
     }
-    this.AccountingService.UpdateAccountStatus(FormData).pipe(first()).subscribe((x: any) => {
+    this.AccountingService.CalculateInstructionDepositList(FormData).pipe(first()).subscribe((x: any) => {
       this.spinner.hide();
-      this.toastr.success("Calculation Done!", "Success");
       this.InstructionDepositList = [];
     }, err => {
       this.spinner.hide();
@@ -81,7 +79,6 @@ export class AutoInstructionDepositProcessComponent implements OnInit {
     this.spinner.show();
     this.AccountingService.GetInstructionDepositList(+this.AccTypeClass, +this.AccType).pipe(first()).subscribe((x: any) => {
       this.spinner.hide();
-      console.log('GetInstructionDepositList=====',x );
       this.InstructionDepositList = x;
     }, err => {
       this.spinner.hide();
@@ -89,10 +86,6 @@ export class AutoInstructionDepositProcessComponent implements OnInit {
   }
 
   PostDepositList = () =>{
-    // if(!this.MemNo){
-    //   this.toastr.warning("Member Id Not Found!", "Warning");
-    // }
-    
     let FormData = this.AutoInstructionDepositProcessForm.value;
     let StatusFormData = {
       ClassType: +this.AccTypeClass,
@@ -103,13 +96,42 @@ export class AutoInstructionDepositProcessComponent implements OnInit {
       this.toastr.warning("Required Voucher No.!", "Warning");
       return;
     }
-    console.log('update Info====', StatusFormData);
     this.spinner.show();
     this.AccountingService.PostDeposit(StatusFormData).pipe(first()).subscribe((x: any) => {
-      this.initializeForm();
       this.spinner.hide();
-      this.toastr.success("Auto Deposit Posting Sucessfully Done !", "Success");
-      console.log('update res===', x);
+      if (!x.Success) {
+        this.toastr.warning(x.Message);
+        return;
+      }
+      this.InstructionDepositList = [];
+      this.accInfoList = x;
+      this.toastr.success(x.Message);
+    }, err => {
+      this.spinner.hide();
+    });
+  }
+
+  ReverseDepositList = () =>{
+    let FormData = this.AutoInstructionDepositProcessForm.value;
+    let StatusFormData = {
+      ClassType: +this.AccTypeClass,
+      VchNo: FormData.VoucherNo,
+      AccType: +this.AccType,
+    }
+    if(!StatusFormData.VchNo){
+      this.toastr.warning("Required Voucher No.!", "Warning");
+      return;
+    }
+    this.spinner.show();
+    this.AccountingService.ReverseDeposit(StatusFormData).pipe(first()).subscribe((x: any) => {
+      this.spinner.hide();
+      if (!x.Success) {
+        this.toastr.warning(x.Message);
+        return;
+      }
+      this.accInfoList = x;
+      this.AutoInstructionDepositProcessForm.controls['VoucherNo'].setValue('');
+      this.toastr.success(x.Message);
     }, err => {
       this.spinner.hide();
     });
@@ -119,9 +141,7 @@ export class AutoInstructionDepositProcessComponent implements OnInit {
     this.spinner.show();
     this.AccountingService.DeleteInstructionAccount(+Id).pipe(first()).subscribe((x: any) => {
       this.spinner.hide();
-      console.log('Delete Response=====',x );
       this.InstructionDepositList = this.InstructionDepositList?.filter(item=> item.Id !== Id)
-      console.log('this.InstructionDepositList=====',this.InstructionDepositList);
     }, err => {
       this.spinner.hide();
     });
@@ -136,14 +156,10 @@ export class AutoInstructionDepositProcessComponent implements OnInit {
       ProcFlag: item.ProcFlag == true ? 1 : 0,
       ClassType: +this.AccTypeClass
     }
-    console.log('StatusFormData====',UpdateFormData)
-
     this.spinner.show();
     this.AccountingService.UpdateDeposit(UpdateFormData).pipe(first()).subscribe((x: any) => {
-      // this.initializeForm();
       this.spinner.hide();
       this.toastr.success("Updated Sucessfully !", "Success");
-      console.log('update res===', x);
     }, err => {
       this.spinner.hide();
     });
