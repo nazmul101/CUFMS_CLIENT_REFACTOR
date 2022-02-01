@@ -93,6 +93,7 @@ import { EditLoanApplicationComponent } from './pages/edit-loan-application/edit
 import { BoothGlCodeControlMaintenanceComponent } from './pages/booth-gl-code-control-maintenance/booth-gl-code-control-maintenance.component';
 import { CsVoucherWiseTransactionReportComponent } from './pages/reports/cs-voucher-wise-transaction-report/cs-voucher-wise-transaction-report.component';
 import { LoanPaymentScheduleComponent } from './pages/loan-payment-schedule/loan-payment-schedule.component';
+import { CsVerifyDailyTransactionComponent } from './pages/cs-verify-daily-transaction/cs-verify-daily-transaction.component';
 
 const routes: Routes = [
   { path: '', component: AccountingComponent },
@@ -403,6 +404,10 @@ const routes: Routes = [
   {
     path:'loan-payment-schedule',
     component:LoanPaymentScheduleComponent, 
+  },
+  {
+    path:'verify-daily-cs-transactions',
+    component:CsVerifyDailyTransactionComponent,
   },
 ];
 
