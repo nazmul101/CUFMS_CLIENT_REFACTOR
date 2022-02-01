@@ -285,9 +285,11 @@ export class ChequeStatusChangeComponent implements OnInit {
   }
 
   updatePData(){
+    var fvalue= this.ChqPStatChangeList
     console.log(this.ChqPStatChangeList);
   }
   updateBData(){
+    var fvalue = this.ChqBStatChangeList
     console.log(this.ChqBStatChangeList);
   }
 }
