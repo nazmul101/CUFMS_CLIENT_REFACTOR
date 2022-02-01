@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { FormControl, FormGroup } from '@angular/forms';
+import { FormArray, FormBuilder, FormControl, FormGroup } from '@angular/forms';
 import { NgxSpinnerService } from 'ngx-spinner';
 import { first } from 'rxjs/operators';
 import { MemberApplicationService } from 'src/app/services/member-application.service';
@@ -22,10 +22,16 @@ export class ChequeStatusChangeComponent implements OnInit {
   showDetails: boolean =  false;
   hideDetails: boolean = true;
   selectedCode: any = null;
+
+  ChqBStatChangeList:any[] = [];
+  
+  ChqPStatChangeList:any[] = [];
+
   constructor(
     private accountingService: AccountingService,
     private applicationService: MemberApplicationService,
-    private spinner: NgxSpinnerService
+    private spinner: NgxSpinnerService,
+    private fb: FormBuilder,
   ) {}
 
   ngOnInit(): void {
@@ -40,7 +46,9 @@ export class ChequeStatusChangeComponent implements OnInit {
       MemNo: new FormControl(''),
       AccNo: new FormControl(''),
       selectedBValue: new FormControl('0'),
-      selectedPValue: new FormControl('0')
+      selectedPValue: new FormControl('0'),
+      ChqBStatChange: new FormControl(''),
+      ChqPStatChange: new FormControl(''),
     });
   }
 
@@ -76,6 +84,42 @@ export class ChequeStatusChangeComponent implements OnInit {
         }
       );
   };
+
+
+
+  public addItem(x: any): void {
+    this.infoData = this.ChequeBookStatusForm.get(
+      'infoDataList'
+    ) as FormArray;
+    this.infoData.push(this.addInfoData(x)); 
+    //this.getAccountDetails(x.AccNo);
+  }
+
+  private addInfoData(x: any): FormGroup {
+    return this.fb.group({
+      BookCount: [x.GLAccNo],
+      ChqBIssDt: [x.GLAccDesc],
+      ChqBStat: [x.GLAccNo==0?"":x.GLCreditAmt],
+      ChqBStatDt: [x.GLAccNo==0?"":x.GLDebitAmt],
+      MarkRecord: [x.MarkRecord],
+      TrnDesc: [x.TrnDesc],
+      Id : [x.Id],
+    });
+  }
+
+  changePData(item:any){
+    console.log(this.ChequeBookStatusForm.value.ChqPStatChange, ' \n ', item );
+    item.ChqPStat = this.ChequeBookStatusForm.value.ChqPStatChange;
+    this.ChqPStatChangeList.push(item);
+    console.log(this.ChqPStatChangeList);
+  }
+  changeBData(item:any){
+    console.log(this.ChequeBookStatusForm.value.ChqBStatChange, ' \n ', item );
+    item.ChqBStat = this.ChequeBookStatusForm.value.ChqBStatChange;
+    this.ChqBStatChangeList.push(item);
+    console.log(this.ChqBStatChangeList);
+  }
+
   // Change Select Value
 
   changeSelectValue = (e) => {
@@ -238,5 +282,12 @@ export class ChequeStatusChangeComponent implements OnInit {
   backButton(){
     this.showDetails = false;
     this.hideDetails = true;
+  }
+
+  updatePData(){
+    console.log(this.ChqPStatChangeList);
+  }
+  updateBData(){
+    console.log(this.ChqBStatChangeList);
   }
 }
