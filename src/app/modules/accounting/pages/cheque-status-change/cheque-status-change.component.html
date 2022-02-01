@@ -1,7 +1,7 @@
 <app-accounting-wrapper>
   <form [formGroup]="ChequeBookStatusForm">
     <div class="mx-auto border col-md-6 main-container">
-      <p class="mt-1 bg-dark title">Cheque Book Issue</p>
+      <p class="mt-1 bg-dark title">Cheque Status Changes</p>
       <div class="form-row">
         <label for="MemNo" class="col-md-3">Member No:</label>
         <div class="pl-2 form-group col-md-4">
@@ -51,18 +51,10 @@
           />
         </div>
         <div class="col-md-6 mx-auto">
-          <button
-            type="button"
-            class="btn mt-2"
-            *ngIf="hideDetails"
-          >
+          <button type="button" class="btn mt-2" *ngIf="hideDetails">
             Update p
           </button>
-          <button
-            type="button"
-            class="btn mt-2"
-            *ngIf="showDetails"
-          >
+          <button type="button" class="btn mt-2" *ngIf="showDetails">
             Update A
           </button>
           <button
