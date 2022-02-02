@@ -12,13 +12,13 @@ import { AccountingService } from '../../services/accounting.service';
 })
 export class ChequeStatusChangeComponent implements OnInit {
   ChequeBookStatusForm: FormGroup;
-  dataList = [];
+  dataList:any[] = [];
   memInfo = [];
   AccNo:any;
-  infoData:any = [];
+  infoData:any[] = [];
   detailsData:any =[];
-  ChqBStatList = [];
-  ChqPStatList = [];
+  ChqBStatList:any[] = [];
+  ChqPStatList:any[] = [];
   showDetails: boolean =  false;
   hideDetails: boolean = true;
   selectedCode: any = null;
@@ -62,6 +62,8 @@ export class ChequeStatusChangeComponent implements OnInit {
           this.spinner.hide();
           this.ChqBStatList = x.ChqBStat;
           this.ChqPStatList = x.ChqPStat;
+          console.log(this.ChqBStatList);
+          console.log(this.ChqPStatList);
         },
         (err) => {
           this.spinner.hide();
@@ -86,36 +88,17 @@ export class ChequeStatusChangeComponent implements OnInit {
   };
 
 
-
-  public addItem(x: any): void {
-    this.infoData = this.ChequeBookStatusForm.get(
-      'infoDataList'
-    ) as FormArray;
-    this.infoData.push(this.addInfoData(x)); 
-    //this.getAccountDetails(x.AccNo);
-  }
-
-  private addInfoData(x: any): FormGroup {
-    return this.fb.group({
-      BookCount: [x.GLAccNo],
-      ChqBIssDt: [x.GLAccDesc],
-      ChqBStat: [x.GLAccNo==0?"":x.GLCreditAmt],
-      ChqBStatDt: [x.GLAccNo==0?"":x.GLDebitAmt],
-      MarkRecord: [x.MarkRecord],
-      TrnDesc: [x.TrnDesc],
-      Id : [x.Id],
-    });
-  }
-
   changePData(item:any){
     console.log(this.ChequeBookStatusForm.value.ChqPStatChange, ' \n ', item );
     item.ChqPStat = this.ChequeBookStatusForm.value.ChqPStatChange;
+    item.Description = this.ChqPStatList.find(x=>x.Id==this.ChequeBookStatusForm.value.ChqPStatChange).Description;
     this.ChqPStatChangeList.push(item);
     console.log(this.ChqPStatChangeList);
   }
   changeBData(item:any){
     console.log(this.ChequeBookStatusForm.value.ChqBStatChange, ' \n ', item );
     item.ChqBStat = this.ChequeBookStatusForm.value.ChqBStatChange;
+    item.Description = this.ChqBStatList.find(x=>x.Id==this.ChequeBookStatusForm.value.ChqBStatChange).Description;
     this.ChqBStatChangeList.push(item);
     console.log(this.ChqBStatChangeList);
   }
@@ -285,11 +268,31 @@ export class ChequeStatusChangeComponent implements OnInit {
   }
 
   updatePData(){
-    var fvalue= this.ChqPStatChangeList
     console.log(this.ChqPStatChangeList);
   }
   updateBData(){
-    var fvalue = this.ChqBStatChangeList
     console.log(this.ChqBStatChangeList);
+    let data = {
+      MemType: this.memInfo[0].MemType, 
+      MemNo: this.memInfo[0].MemNo,
+      MemNum:this.memInfo[0].MemNum,
+      AccNo: this.AccNo.AccNo,
+      AccTypeCode: this.ChequeBookStatusForm.value.selectedOptionCode,
+      StatusList: this.ChqBStatChangeList,
+    }
+    console.log(data);
+    this.accountingService
+      .updatePValue(data)
+      .pipe(first())
+      .subscribe(
+        (x: any) => {
+          if(x==1){
+            alert('data updated successfully');
+          }
+        },
+        (err) => {
+          this.spinner.hide();
+        }
+      );
   }
 }
