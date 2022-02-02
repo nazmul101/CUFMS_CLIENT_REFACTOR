@@ -22,6 +22,7 @@ export class ChequeStatusChangeComponent implements OnInit {
   showDetails: boolean =  false;
   hideDetails: boolean = true;
   selectedCode: any = null;
+  bookCountofMain: number;
 
   ChqBStatChangeList:any[] = [];
   
@@ -244,6 +245,7 @@ export class ChequeStatusChangeComponent implements OnInit {
       AccNo: this.AccNo.AccNo,
       BookCount: item
     };
+    this.bookCountofMain = item;
     console.log("this is data",data)
     this.spinner.show();
     this.accountingService
@@ -269,6 +271,28 @@ export class ChequeStatusChangeComponent implements OnInit {
 
   updatePData(){
     console.log(this.ChqPStatChangeList);
+    let data = {
+      MemType: this.memInfo[0].MemType, 
+      MemNo: this.memInfo[0].MemNo,
+      MemNum:this.memInfo[0].MemNum,
+      AccNo: this.AccNo.AccNo,
+      AccTypeCode: this.ChequeBookStatusForm.value.selectedOptionCode,
+      BookCountOfMain: this.bookCountofMain,
+      StatusList: this.ChqPStatChangeList,
+    }
+    this.accountingService
+      .updateBValue(data)
+      .pipe(first())
+      .subscribe(
+        (x: any) => {
+          if(x==1){
+            alert('data updated successfully');
+          }
+        },
+        (err) => {
+          this.spinner.hide();
+        }
+      );
   }
   updateBData(){
     console.log(this.ChqBStatChangeList);
