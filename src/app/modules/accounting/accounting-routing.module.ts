@@ -94,6 +94,7 @@ import { BoothGlCodeControlMaintenanceComponent } from './pages/booth-gl-code-co
 import { CsVoucherWiseTransactionReportComponent } from './pages/reports/cs-voucher-wise-transaction-report/cs-voucher-wise-transaction-report.component';
 import { LoanPaymentScheduleComponent } from './pages/loan-payment-schedule/loan-payment-schedule.component';
 import { CsVerifyDailyTransactionComponent } from './pages/cs-verify-daily-transaction/cs-verify-daily-transaction.component';
+import { DailyReverseCsTransactionComponent } from './pages/daily-reverse-cs-transaction/daily-reverse-cs-transaction.component';
 
 const routes: Routes = [
   { path: '', component: AccountingComponent },
@@ -408,6 +409,10 @@ const routes: Routes = [
   {
     path:'verify-daily-cs-transactions',
     component:CsVerifyDailyTransactionComponent,
+  },
+  {
+    path:'daily-reverse-cs-transaction',
+    component:DailyReverseCsTransactionComponent,
   },
 ];
 
