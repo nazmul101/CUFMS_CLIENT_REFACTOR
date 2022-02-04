@@ -174,7 +174,7 @@
                     <i
                       class="mdi mdi-delete-alert-outline"
                       style="cursor: pointer"
-                      (click)="deleteItem(i,item)"
+                      (click)="deleteItem(i, item)"
                     ></i>
                   </div>
                 </div>
@@ -286,7 +286,7 @@
                 </div>
               </div>
             </div>
-            <div class="form-group row">
+            <div class="form-group row" *ngIf="atyclass1">
               <label class="col-md-6 col-form-label">Ledger Balance :</label>
               <div class="col-md-6">
                 <div class="col-form-label">
@@ -295,7 +295,9 @@
               </div>
             </div>
             <div class="form-group row">
-              <label class="col-md-6 col-form-label">Hold Balance Dr. :</label>
+              <label class="col-md-6 col-form-label" *ngIf="atyclass1"
+                >Hold Balance Dr. :</label
+              >
               <div class="col-md-6">
                 <div class="col-form-label">
                   {{ accountDetailsData.HoldBalanceDr }}
@@ -303,7 +305,9 @@
               </div>
             </div>
             <div class="form-group row">
-              <label class="col-md-6 col-form-label">Hold Balance Cr. :</label>
+              <label class="col-md-6 col-form-label" *ngIf="atyclass1"
+                >Hold Balance Cr. :</label
+              >
               <div class="col-md-6">
                 <div class="col-form-label">
                   {{ accountDetailsData.HoldBalanceCr }}
@@ -311,14 +315,24 @@
               </div>
             </div>
             <div class="form-group row">
-              <label class="col-md-6 col-form-label">Open Date :</label>
+              <label class="col-md-6 col-form-label" *ngIf="atyclass1"
+                >Open Date :</label
+              >
               <div class="col-md-6">
                 <div class="col-form-label">
                   {{ accountDetailsData.OpenDate }}
                 </div>
               </div>
             </div>
-            <div class="form-group row">
+            <div class="form-group row" *ngIf="atyclass4">
+              <label class="col-md-6 col-form-label">Loan Expiry Date : </label>
+              <div class="col-md-6">
+                <div class="col-form-label">
+                  {{ accountDetailsData.AccLoanExpiryDate }}
+                </div>
+              </div>
+            </div>
+            <div class="form-group row" *ngIf="atyclass1">
               <label class="col-md-6 col-form-label"
                 >Last Transaction Date :</label
               >
@@ -328,7 +342,7 @@
                 </div>
               </div>
             </div>
-            <!-- <div class="form-group row">
+            <!-- <div class="form-group row" >
               <label class="col-md-6 col-form-label">Lien Amount :</label>
               <div class="col-md-6">
                 <div class="col-form-label">
@@ -336,6 +350,138 @@
                 </div>
               </div>
             </div> -->
+            <div class="form-group row" *ngIf="atyclass2">
+              <label class="col-md-6 col-form-label">Maturity Date :</label>
+              <div class="col-md-6">
+                <div class="col-form-label">
+                  {{ accountDetailsData.MatruityDate }}
+                </div>
+              </div>
+            </div>
+            <div class="form-group row" *ngIf="atyclass2">
+              <label class="col-md-6 col-form-label">Period(Month) :</label>
+              <div class="col-md-6">
+                <div class="col-form-label">
+                  {{ accountDetailsData.Period }}
+                </div>
+              </div>
+            </div>
+            <div class="form-group row" *ngIf="atyclass2">
+              <label class="col-md-6 col-form-label">Deposit Amt. :</label>
+              <div class="col-md-6">
+                <div class="col-form-label">
+                  {{ accountDetailsData.DepositAmount }}
+                </div>
+              </div>
+            </div>
+            <div class="form-group row" *ngIf="atyclass2">
+              <label class="col-md-6 col-form-label"
+                >Total Deposit Amt. :</label
+              >
+              <div class="col-md-6">
+                <div class="col-form-label">
+                  {{ accountDetailsData.TotalDeposit }}
+                </div>
+              </div>
+            </div>
+            <div class="form-group row" *ngIf="atyclass2">
+              <label class="col-md-6 col-form-label">Upto Deposit Date :</label>
+              <div class="col-md-6">
+                <div class="col-form-label">
+                  {{ accountDetailsData.UptoDepositDate }}
+                </div>
+              </div>
+            </div>
+            <div class="form-group row" *ngIf="atyclass2">
+              <label class="col-md-6 col-form-label"
+                >Upto Deposit Period :</label
+              >
+              <div class="col-md-6">
+                <div class="col-form-label">
+                  {{ accountDetailsData.UptoDepositPeriod }}
+                </div>
+              </div>
+            </div>
+            <div class="form-group row" *ngIf="atyclass3 || atyclass4">
+              <label class="col-md-6 col-form-label">Sanction Amount :</label>
+              <div class="col-md-6">
+                <div class="col-form-label">
+                  {{ accountDetailsData.SancAmount }}
+                </div>
+              </div>
+            </div>
+            <div class="form-group row" *ngIf="atyclass4">
+              <label class="col-md-6 col-form-label"
+                >Disbursement Amount :</label
+              >
+              <div class="col-md-6">
+                <div class="col-form-label">
+                  {{ accountDetailsData.DisbAmt }}
+                </div>
+              </div>
+            </div>
+            <div class="form-group row" *ngIf="atyclass3 || atyclass4">
+              <label class="col-md-6 col-form-label">Interest Rate :</label>
+              <div class="col-md-6">
+                <div class="col-form-label">
+                  {{ accountDetailsData.IntRate }}
+                </div>
+              </div>
+            </div>
+            <div class="form-group row" *ngIf="atyclass3">
+              <label class="col-md-6 col-form-label">Last Int. Post Date :</label>
+              <div class="col-md-6">
+                <div class="col-form-label">
+                  0
+                </div>
+              </div>
+            </div>
+            <div class="form-group row" *ngIf="atyclass4">
+              <label class="col-md-6 col-form-label">Installment Amt. :</label>
+              <div class="col-md-6">
+                <div class="col-form-label">
+                  {{ accountDetailsData.InstlAmt }}
+                </div>
+              </div>
+            </div>
+            <div class="form-group row" *ngIf="atyclass4">
+              <label class="col-md-6 col-form-label"
+                >No. of Installment :</label
+              >
+              <div class="col-md-6">
+                <div class="col-form-label">
+                  {{ accountDetailsData.NoInstl }}
+                </div>
+              </div>
+            </div>
+            <div class="form-group row" *ngIf="atyclass4">
+              <label class="col-md-6 col-form-label"
+                >Due Principal Amt. :</label
+              >
+              <div class="col-md-6">
+                <div class="col-form-label">
+                  {{ accountDetailsData.DuePrincAmt }}
+                </div>
+              </div>
+            </div>
+            <div class="form-group row" *ngIf="atyclass3 || atyclass4">
+              <label class="col-md-6 col-form-label">Due Interest Amt. :</label>
+              <div class="col-md-6">
+                <div class="col-form-label">
+                  {{ accountDetailsData.DueIntAmt }}
+                </div>
+              </div>
+            </div>
+            <div class="form-group row" *ngIf="atyclass4">
+              <label class="col-md-6 col-form-label"
+                >No. of Defaulter Period :</label
+              >
+              <div class="col-md-6">
+                <div class="col-form-label">
+                  {{ accountDetailsData.CtrlDuePeriod }}
+                </div>
+              </div>
+            </div>
 
             <div class="form-group row">
               <label class="col-md-6 col-form-label">&nbsp;</label>
@@ -353,7 +499,7 @@
         </div>
       </div>
     </div>
-    <div *ngIf= "showModal" class="modal_alert py-5">
+    <div *ngIf="showModal" class="modal_alert py-5">
       <p class="text-center">Voucher Already Exist</p>
       <p class="text-center">Wish to Edit Voucher Information ?</p>
       <div class="col-md-6 mx-auto d-flex justify-content-between buttons">

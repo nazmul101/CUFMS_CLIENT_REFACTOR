@@ -9,6 +9,7 @@ export class FixedDepositDataModel{
     MemType?:number
     MemRegNo?:number
     MemSubRegNo?:number
+    MemColCode?:number
     PreMobile:string
     MemberName:string
     GLCashCode:string
@@ -38,6 +39,9 @@ export interface FixedDepositCreateModel{
     TransactionTypeCode?:number
     BankChequeNo?:string
     BankCode?:number
+    MemRegNo?:number
+    MemSubRegNo?:number
+    MemColCode?:number
     DepositedAccountList: IFixedDepositTransactionModel[],
     DepositTransactions: IFixedDepositTransactionModel[],
     AccountDetails?:IFixedDepositAccountDetails

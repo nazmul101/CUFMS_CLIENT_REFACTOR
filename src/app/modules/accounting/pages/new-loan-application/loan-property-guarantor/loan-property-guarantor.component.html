@@ -15,12 +15,7 @@
         <div class="col-md-2 mt-2">
             <label class="h6">Amount</label>
         </div>
-        <div class="col-md-1 pt-0">
-            <button (click)="addShareData()" class="btn btn-primary pt-1">Add</button>
-        </div>
-        <div class="col-md-1 mt-1">
-            <button (click)="clearForm()">&#10060;</button>
-        </div>
+        
     </div>
     <div class="container row mb-3 pb-3 mx-auto">
         <div class="col-md-2 mt-2">
@@ -37,6 +32,10 @@
         </div>
         <div class="col-md-2 mt-2 ml-1">
             <input appOnlyNumber type="text" class="form-control desc-input" formControlName="Amount">
+        </div>
+        <div class="col-md-2 pt-0 row">
+            <button (click)="addShareData()" class="btn btn-primary pt-1">Add</button>
+            <button (click)="clearForm()"  class="ml-2">&#10060;</button>
         </div>
     </div>
     

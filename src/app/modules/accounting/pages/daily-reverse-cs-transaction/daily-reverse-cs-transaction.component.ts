@@ -1,0 +1,127 @@
+import { Component, OnInit } from '@angular/core';
+import { FormGroup, FormControl } from '@angular/forms';
+import { Router } from '@angular/router';
+import { NgxSpinnerService } from 'ngx-spinner';
+import { ToastrService } from 'ngx-toastr';
+import { first } from 'rxjs/operators';
+import { DailyReverseCsTransactionService } from 'src/app/services/daily-reverse-cs-transaction.service';
+import { BudgetParameterService } from '../../services/accounting module/budget-parameter.service';
+
+@Component({
+  selector: 'app-daily-reverse-cs-transaction',
+  templateUrl: './daily-reverse-cs-transaction.component.html',
+  styleUrls: ['./daily-reverse-cs-transaction.component.css']
+})
+export class DailyReverseCsTransactionComponent implements OnInit {
+
+  DailyReverseCSTrnForm: FormGroup;
+  showOk: boolean = false;
+  showDelete: boolean = false;
+  searchBtnDis: boolean = true;
+  DataList:any[]=[];
+  ReverseTrnList:any[] = [];
+  ReverseTrnAccList:any[] = [];
+  TrnID:number;
+  AccNo: number;
+  PayType: number;
+  FuncOpt: number;
+  constructor(
+    private budgetParameterService: BudgetParameterService,
+    private dailyReverseCSTrnService: DailyReverseCsTransactionService,
+    private spinner: NgxSpinnerService,
+    private toastr: ToastrService,
+    private router: Router,
+  ) { }
+
+  ngOnInit(): void {
+    this.initializeForm();
+    this.showOk = false;
+    this.showDelete = false;
+    this.searchBtnDis = true;
+    this.ReverseTrnList = [];
+  }
+  initializeForm(){
+    this.DailyReverseCSTrnForm = new FormGroup({
+      VoucherNo: new FormControl(""),
+      TransactionDate: new FormControl(""),
+      UserLevel: new FormControl(""),
+    });
+    this.inputLoadData();
+  }
+  inputLoadData(){
+    this.spinner.show();
+    this.dailyReverseCSTrnService.CSDailyReverseTrnLoadData().pipe(first()).subscribe((x: any) => {
+      this.spinner.hide();
+      console.log(x);
+      this.DailyReverseCSTrnForm.controls['TransactionDate'].setValue(x.TransactionDate);
+      this.DailyReverseCSTrnForm.controls['UserLevel'].setValue(x.UserLevel);
+    }, err => {
+      this.spinner.hide();
+    })
+  }
+  exitPage(){
+    this.router.navigate(['accounting/']);
+  }
+  cancelClick(){
+    this.DailyReverseCSTrnForm.controls['VoucherNo'].enable();
+    this.ngOnInit();
+  }
+  onSearch(){
+    console.log(this.DailyReverseCSTrnForm.value.VoucherNo);
+    if(this.DailyReverseCSTrnForm.value.VoucherNo==""){
+      this.toastr.error("Please input the voucher no.", "Error");
+    }
+    else{
+      this.dailyReverseCSTrnService.FindDailyReverseCSTrnData(this.DailyReverseCSTrnForm.value).pipe(first()).subscribe((x: any) => {
+        this.spinner.hide();
+        console.log(x);
+        if(x.Success==false){
+          this.toastr.error(x.Message, "Error");
+          this.DailyReverseCSTrnForm.controls['VoucherNo'].setValue('');
+          this.ReverseTrnList = [];
+          this.showDelete = false;
+          this.DailyReverseCSTrnForm.controls['VoucherNo'].enable();
+        }
+        else{
+          this.DailyReverseCSTrnForm.controls['VoucherNo'].disable();
+          this.ReverseTrnList = x.ReverseTrnList;
+          if(this.ReverseTrnList.length>0)
+          {
+            this.TrnID = this.ReverseTrnList[0].TrnID;
+            this.AccNo = x.AccountNo;
+            this.PayType = x.PayType;
+            this.FuncOpt = x.FuncOpt;
+            this.showDelete = true;
+          }
+        }
+      }, err => {
+        this.spinner.hide();
+      })
+    }
+  }
+  onDelete(){
+    if(confirm("Are you you want to Delete information?")){
+      let data = {
+        VoucherNo:this.DailyReverseCSTrnForm.value.VoucherNo,
+        ReverseTrnList:this.ReverseTrnList,
+        TrnID:this.TrnID,
+        AccNo:this.AccNo,
+        PayType:this.PayType,
+        FuncOpt:this.FuncOpt,
+      }
+      this.dailyReverseCSTrnService.CSDailyTrnReverseData(data).pipe(first()).subscribe((x: any) => {
+        this.spinner.hide();
+        if(x==0){
+          this.toastr.error('Data reverse not possible.', "Error");
+        }
+        else{
+          this.toastr.success('Data reversed Successfully.', "Success");
+          this.ngOnInit();
+        }
+      }, err => {
+        this.spinner.hide();
+      })
+    }
+  }
+
+}

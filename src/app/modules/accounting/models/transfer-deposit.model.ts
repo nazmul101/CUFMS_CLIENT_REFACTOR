@@ -99,7 +99,7 @@ export interface ITransferDepositAccountDetails{
 
     CtrlAccType?:number;
     AccStatus?:string;
-    AccAtyClass?:string;
+    AccAtyClass?:number;
     OldAccountNo?:string;
     LadgerBalance?:string;
     HoldBalanceDr?:string;
@@ -120,7 +120,9 @@ export interface ITransferDepositAccountDetails{
     OpenDate?:string;
     LastTrnDate?:string;
     LastIntDate?:string;
-
+    DuePrincAmt?:number;
+    DueIntAmt?:number;
+    CtrlDuePeriod?:number;
     MatruityDate?:string;
     AccLoanExpiryDate?:string;
 

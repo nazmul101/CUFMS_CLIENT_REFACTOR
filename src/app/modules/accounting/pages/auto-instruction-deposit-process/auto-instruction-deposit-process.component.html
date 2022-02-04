@@ -15,7 +15,7 @@
         </div>
       </div>
 
-      <div *ngIf="InstructionDepositList.length != 0" class="form-row">
+      <div class="form-row">
         <label class="col-md-2 col-form-label">Voucher No:</label>
         <div class="form-group col-md-5">
           <input type="text" class="form-control" id="VoucherNo" formControlName="VoucherNo" name="VoucherNo"/>
@@ -24,9 +24,10 @@
 
 
       <div class="buttons col-md-11">
-        <button type="button" class="btn" (click)="CalculateInstructionDepositList()">Calculate</button>
+        <button *ngIf="accInfoList.ShowCalculateButton" type="button" class="btn" (click)="CalculateInstructionDepositList()">Calculate</button>
         <button type="button" class="btn" (click)="VerifyCalculateInstructionDepositList()">Verify Calculation</button>
         <button *ngIf="InstructionDepositList.length != 0 " type="button" class="btn" (click)="PostDepositList()">Post</button>
+        <button *ngIf="accInfoList.ShowReverseButton" type="button" class="btn" (click)="ReverseDepositList()">Reverse</button>
         <button type="button" class="btn">Print</button>
 
       </div>

@@ -48,6 +48,7 @@ export class AccountEditMaintenanceComponent implements OnInit {
       AccountNo: new FormControl(''),
       Status: new FormControl(''),
       OpenDate: new FormControl(''),
+      AccBalance: new FormControl(''),
       DepositAmount: new FormControl(''),
       FixedDeposit: new FormControl(''),
       Period: new FormControl(''),
@@ -56,15 +57,15 @@ export class AccountEditMaintenanceComponent implements OnInit {
       MaturityAmount: new FormControl(''),
       InterestBenefits: new FormControl(''),
       WithdrawalAccountTypeId: new FormControl('0'),
-      InterestCalculationId: new FormControl('0'),
-      AutoRenewalId: new FormControl('0'),
+      InterestCalculationId: new FormControl('1'),
+      AutoRenewalId: new FormControl('1'),
       SpecialInstruction: new FormControl(''),
       CorrAccountNo: new FormControl(''),
       CorrAccountTitle: new FormControl(''),
       IsAutoTransCorrAccount: new FormControl(false),
       IsContractInt: new FormControl(false),
       OldAccountNo: new FormControl(''),
-      SmsService: new FormControl('0'),
+      SmsService: new FormControl('1'),
       ShareStatusId: new FormControl('0'),
       OriginalAmount: new FormControl(''),
       PrincipalAmount: new FormControl(''),
@@ -88,7 +89,7 @@ export class AccountEditMaintenanceComponent implements OnInit {
   onMemberChange(value: number): void {
     this.spinner.show();
     var fValue = this.accountEditForm.value;
-    this.pService.GetDetailsByMember(fValue.MemberNo).pipe(takeUntil(this.destroy$)).subscribe(data => {
+    this.pService.GetDetailsByMember(fValue.MemberNo,this.accountViewModel.AccCorrType,this.accountViewModel.AccFlag,this.accountViewModel.AccountTypeId).pipe(takeUntil(this.destroy$)).subscribe(data => {
       this.spinner.hide();
       this.accountEditForm.controls['MemberName'].setValue(data.MemberName);
       this.MemType = data.MemType;
@@ -98,17 +99,11 @@ export class AccountEditMaintenanceComponent implements OnInit {
     });
   }
 
-  onAccountTypeChange(value: number): void {
-    this.spinner.show();
-    var item = new SelectListFilter().getItem(this.inputHelpData.AccountTypeList, value);
-    this.accountEditForm.controls['AccountTypeId'].setValue(item != null ? item.Id : 0);
-    this.accountEditForm.controls['AccountTypeCode'].setValue(item != null ? item.Id.toString() : '');
-    var fValue = this.accountEditForm.value as IAccountOpenCreate;
-    this.pService.EditAccountTypeChange(fValue.AccountTypeId,+fValue.MemberNo,+this.MemType).pipe(takeUntil(this.destroy$)).subscribe(data => {
-      this.spinner.hide();
-      this.accountViewModel = data;
-      console.log('=========', this.accountViewModel)
+  SetEditDetails(data){
       this.accountEditForm.controls['OpenDate'].setValue(data.OpenDate);
+      this.accountEditForm.controls['AccBalance'].setValue(data.AccBalance);
+      this.accountEditForm.controls['AnniversaryDate'].setValue(data.AnniversaryDate);
+      this.accountEditForm.controls['LastRenewalDate'].setValue(data.LastRenewalDate);
       this.accountEditForm.controls['DepositAmount'].setValue(data.DepositAmount);
       this.accountEditForm.controls['AccountNo'].setValue(data.AccountNo);
       this.accountEditForm.controls['Status'].setValue(data.Status);
@@ -119,17 +114,62 @@ export class AccountEditMaintenanceComponent implements OnInit {
       this.accountEditForm.controls['SpecialInstruction'].setValue(data.SpecialInstruction);
       this.accountEditForm.controls['InterestCalculationId'].setValue(data.InterestCalculation);
       this.accountEditForm.controls['WithdrawalAccountTypeId'].setValue(data.WithdrawalAccountTypeId);
+      this.accountEditForm.controls['AutoRenewalId'].setValue(data.AutoRenewalId);
       this.accountEditForm.controls['ShareStatusId'].setValue(data.ShareStatusId);
+      this.accountEditForm.controls['SmsService'].setValue(data.SmsService);
       this.accountEditForm.controls['IsAutoTransCorrAccount'].setValue(data.IsAutoTransCorrAccount ? true : false);
+      this.accountEditForm.controls['IsContractInt'].setValue(data.IsContractInt ? true : false);
       this.accountEditForm.controls['InterestRate'].setValue(data.InterestRate);
       this.accountEditForm.controls['MaturityDate'].setValue(data.MaturityDate);
       this.accountEditForm.controls['FixedDeposit'].setValue(data.FixedDeposit);
       this.accountEditForm.controls['InterestBenefits'].setValue(data.InterestBenefits);
+      this.accountEditForm.controls['OriginalAmount'].setValue(data.OriginalAmount);
+      this.accountEditForm.controls['PrincipalAmount'].setValue(data.PrincipalAmount);
+      this.accountEditForm.controls['RenewalAmount'].setValue(data.RenewalAmount);
+  }
+
+  onAccountTypeChange(value: number): void {
+    var fValue = this.accountEditForm.value as IAccountOpenCreate;
+    if (!fValue.MemberNo) {
+      this.toaster.warning('Please Input Member No!');
+      return;
+    }
+    this.spinner.show();
+    var item = new SelectListFilter().getItem(this.inputHelpData.AccountTypeList, value);
+    this.accountEditForm.controls['AccountTypeId'].setValue(item != null ? item.Id : 0);
+    this.accountEditForm.controls['AccountTypeCode'].setValue(item != null ? item.Id.toString() : '');
+    this.pService.EditAccountTypeChange(fValue.AccountTypeId,+fValue.MemberNo,+this.MemType).pipe(takeUntil(this.destroy$)).subscribe(data => {
+      this.spinner.hide();
       if (!data.Success) {
         this.toaster.warning(data.Message);
         this.accountEditForm.controls['AccountTypeId'].setValue(0);
         this.accountEditForm.controls['AccountTypeCode'].setValue('');
       }
+      this.accountViewModel = data;
+      if(this.accountViewModel.ShowAccountList){
+        this.accountEditForm.controls['Status'].setValue('');
+        return; 
+      }
+      this.SetEditDetails(data);
+    });
+  }
+
+  onAccountNumberChange(e){
+    console.log('acount no=====', typeof e.target.value)
+    var fValue = this.accountEditForm.value as IAccountOpenCreate;
+    this.spinner.show();
+    this.pService.GetEditDetialsByAccountNo(fValue.AccountTypeId,e.target.value).pipe(takeUntil(this.destroy$)).subscribe(data => {
+      this.spinner.hide();
+      if (!data.Success) {
+        this.toaster.warning(data.Message);
+        this.accountEditForm.controls['AccountTypeId'].setValue(0);
+        this.accountEditForm.controls['AccountTypeCode'].setValue('');
+      }
+      console.log('edit details===',data)
+      data.ShowAccountList = true
+      data.AccountNoList = this.accountViewModel.AccountNoList
+      this.accountViewModel = data;
+      this.SetEditDetails(data);
     });
   }
 
@@ -145,12 +185,31 @@ export class AccountEditMaintenanceComponent implements OnInit {
       this.spinner.hide();
       if (data.Success) {
         this.toaster.success(data.Message);
-        //location.reload();
+        location.reload();
       }
       else {
         this.toaster.warning(data.Message);
       }
 
+    });
+  }
+
+  CorrAccChangeHandler = (e)=>{
+    var fValue = this.accountEditForm.value as IAccountOpenCreate;
+    if (!fValue.MemberNo) {
+      this.toaster.warning('Please Input Member No!');
+      return;
+    }
+    this.spinner.show();
+    this.pService.GetCorrAccDetailsAccountNo(+fValue.MemberNo,+this.MemType,e.target.value).pipe(takeUntil(this.destroy$)).subscribe(data => {
+      this.spinner.hide();
+      if (!data.Success) {
+        this.toaster.warning(data.Message);
+        this.accountEditForm.controls['CorrAccountNo'].setValue('');
+        this.accountEditForm.controls['CorrAccountTitle'].setValue('');
+      }
+      this.accountEditForm.controls['CorrAccountNo'].setValue(data.CorrAccountNo);
+      this.accountEditForm.controls['CorrAccountTitle'].setValue(data.CorrAccountDescriptipn);
     });
   }
 
