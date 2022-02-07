@@ -192,7 +192,7 @@ export class AutoRenewalProcessComponent implements OnInit {
       return;
     }
     this.spinner.show();
-    this.AccountingService.Post(+this.AccTypeClass, +this.VoucherNo, +this.AccType, +this.GlCode).pipe(first()).subscribe((x: any) => {
+    this.AccountingService.Post(+this.AccTypeClass, this.VoucherNo, +this.AccType, +this.GlCode).pipe(first()).subscribe((x: any) => {
       this.spinner.hide();
       console.log('post update', x)
       if (x.Success) {

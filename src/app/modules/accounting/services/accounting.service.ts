@@ -263,6 +263,31 @@ export class AccountingService {
       createUrl(`Accounting/AutoProcessing/AccountTypeProvision`)
     );
   }
+  public getAccountInfoAndFieldControlForProvision(id) {
+    return this.httpClient.get(
+      createUrl(`Accounting/AutoProcessing/AccountInfoControl?AccType=${id}`)
+    );
+  }
+  public calculateAndGetProvisionList(data) {
+    return this.httpClient.post(
+      createUrl(
+        `Accounting/AutoProcessing/ProvisionList`
+      ),
+      data
+    );
+  }
+  public PostProvision(data) {
+    return this.httpClient.post(
+      createUrl(`Accounting/AutoProcessing/PostProvision`),
+      data
+    );
+  }
+  public ReverseProvision(data) {
+    return this.httpClient.post(
+      createUrl(`Accounting/AutoProcessing/ReverseProvision`),
+      data
+    );
+  }
 
   // Auto Anniversary Process
 

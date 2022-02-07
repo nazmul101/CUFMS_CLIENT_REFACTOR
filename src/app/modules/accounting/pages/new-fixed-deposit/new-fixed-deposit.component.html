@@ -105,10 +105,10 @@
                       <div class="col-md-4">
                         <input class="form-control" readonly formControlName="PayTypeDes">
                       </div>
-                      <div class="col-md-2" *ngIf="fixedDepositForm.value.AccountTypeId == 315">
+                      <div class="col-md-2" *ngIf="fixedDepositForm.value.AccountTypeId == 315 || fixedDepositForm.value.AccountTypeId == 424 || fixedDepositForm.value.AccountTypeId == 425">
                         <input class="form-control"  type="text" formControlName="TrnAmount" (change)="onAmountChange(i, item)">
                       </div>
-                      <div class="col-md-2" *ngIf="fixedDepositForm.value.AccountTypeId != 315">
+                      <div class="col-md-2" *ngIf="fixedDepositForm.value.AccountTypeId == 522 || fixedDepositForm.value.AccountTypeId == 545">
                         <input class="form-control" disabled type="text" formControlName="TrnAmount">
                       </div>
                       
