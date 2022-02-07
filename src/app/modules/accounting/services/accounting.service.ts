@@ -545,6 +545,18 @@ export class AccountingService {
       body
     );
   }
+  public updatePValue(body){
+    return this.httpClient.post(
+      createUrl(`Accounting/ChequeBookStatusChange/SubmitPValue`),
+      body
+    );
+  }
+  public updateBValue(body){
+    return this.httpClient.post(
+      createUrl(`Accounting/ChequeBookStatusChange/SubmitMain`),
+      body
+    );
+  }
   public PageLoad() {
     return this.httpClient.get(createUrl(`Accounting/ChequeBookStatusChange/PageLoad`));
   }

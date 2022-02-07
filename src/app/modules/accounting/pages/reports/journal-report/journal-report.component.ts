@@ -42,21 +42,21 @@ export class JournalReportComponent implements OnInit, OnDestroy {
   displayIFrame = false;
 
   chbIsAllAccTypeStatus: any;
-  chbIsAllCollectorStatus: any;
-  chbIsAllGroupStatus: any;
+  chbIsAllTrnTypeStatus: any;
+  chbIsAllTrnModeStatus: any;
   chbIsAllTellerStatus: any;
-  chbIsAllMemberStatus: any;
+  chbIsAllVchNoStatus: any;
   chbIsAllPurposeStatus: any;
   chbIsAllGenderStatus: any;
-  chbIsAllDisburseStatus: any;
+  chbIsAllNormalTransactionStatus: any;
 
   IsAccTypeDisabled: any;
-  IsCollectorDisabled: any;
-  IsGroupDisabled: any;
+  IsTrnTypeDisabled: any;
+  IsTrnModeDisabled: any;
   IsTellerDisabled: any;
   IsPurposeDisabled: any;
   IsGenderDisabled: any;
-  IsDisburseDisabled: any;
+  IsNormalTransactionDisabled: any;
   IsVchNoDisabled: any;
 
   LoanDisbursementForm: FormGroup;
@@ -85,21 +85,21 @@ export class JournalReportComponent implements OnInit, OnDestroy {
     this.MemberDetailsList = null;
 
     this.chbIsAllAccTypeStatus = true;
-    this.chbIsAllCollectorStatus = true;
-    this.chbIsAllGroupStatus = true;
+    this.chbIsAllTrnTypeStatus = true;
+    this.chbIsAllTrnModeStatus = true;
     this.chbIsAllTellerStatus = true;
-    this.chbIsAllMemberStatus = true;
+    this.chbIsAllVchNoStatus = true;
     this.chbIsAllPurposeStatus = true;
     this.chbIsAllGenderStatus = true;
-    this.chbIsAllDisburseStatus = true;
+    this.chbIsAllNormalTransactionStatus = true;
 
     this.IsAccTypeDisabled = true;
-    this.IsCollectorDisabled = true;
-    this.IsGroupDisabled = true;
+    this.IsTrnTypeDisabled = true;
+    this.IsTrnModeDisabled = true;
     this.IsTellerDisabled = true;
     this.IsPurposeDisabled = true;
     this.IsGenderDisabled = true;
-    this.IsDisburseDisabled = true;
+    this.IsNormalTransactionDisabled = true;
     this.IsVchNoDisabled = true;
 
     this.LoanDisbursementForm = new FormGroup({
@@ -108,12 +108,12 @@ export class JournalReportComponent implements OnInit, OnDestroy {
       IsAllAccType: new FormControl('true'),
       AccTypeCode: new FormControl(''),
       AccType: new FormControl('0'),
-      IsAllCollector: new FormControl('true'),
-      CollectorCode: new FormControl(''),
-      Collector: new FormControl('0'),
-      IsAllGroup: new FormControl('true'),
-      GroupCode: new FormControl(''),
-      Group: new FormControl('0'),
+      IsAllTrnType: new FormControl('true'),
+      TrnTypeCode: new FormControl(''),
+      TrnType: new FormControl('0'),
+      IsAllTrnMode: new FormControl('true'),
+      TrnModeCode: new FormControl(''),
+      TrnMode: new FormControl('0'),
 
       IsAllTeller: new FormControl('true'),
       TellerCode: new FormControl(''),
@@ -123,15 +123,15 @@ export class JournalReportComponent implements OnInit, OnDestroy {
       PurposeCode: new FormControl(''),
       // Purpose: new FormControl('0'),
 
-      IsAllMember: new FormControl('true'),
-      MemNo: new FormControl(''),
+      IsAllVchNo: new FormControl('true'),
+      VchNo: new FormControl(''),
       // MemName: new FormControl(''),
 
       IsAllGender: new FormControl('true'),
       Gender: new FormControl('0'),
 
-      IsAllDisburse: new FormControl('true'),
-      Disburse: new FormControl('0'),
+      IsAllNormalTransaction: new FormControl('true'),
+      NormalTransaction: new FormControl('0'),
 
       rbCollection: new FormControl('0'),
 
@@ -196,26 +196,26 @@ export class JournalReportComponent implements OnInit, OnDestroy {
   }
 
   // events Trn.Type
-  checkIsAllCollectorValue(e) {
+  checkIsAllTrnTypeValue(e) {
     console.log(e);
     if (e) {
-      this.chbIsAllCollectorStatus = true;
-      this.IsCollectorDisabled = true;
-      this.LoanDisbursementForm.controls['Collector'].setValue('0');
-      this.LoanDisbursementForm.controls['CollectorCode'].setValue('');
+      this.chbIsAllTrnTypeStatus = true;
+      this.IsTrnTypeDisabled = true;
+      this.LoanDisbursementForm.controls['TrnType'].setValue('0');
+      this.LoanDisbursementForm.controls['TrnTypeCode'].setValue('');
     } else {
-      this.chbIsAllCollectorStatus = false;
-      this.LoanDisbursementForm.get('Collector').enable();
+      this.chbIsAllTrnTypeStatus = false;
+      this.LoanDisbursementForm.get('TrnType').enable();
     }
   }
 
-  onChangeCollectorCode(event: any) {
-    let CollectorCodeId = this.LoanDisbursementForm.controls['CollectorCode']
+  onChangeTrnTypeCode(event: any) {
+    let CollectorCodeId = this.LoanDisbursementForm.controls['TrnTypeCode']
       .value;
     console.log(CollectorCodeId);
     if (CollectorCodeId) {
       this.LoanDisbursementForm.patchValue({
-        Collector: this.getSelectedItemIDCollector(
+        TrnType: this.getSelectedItemIDCollector(
           CollectorCodeId,
           this.inputHelpData2.TrnTypeList
         ),
@@ -233,42 +233,42 @@ export class JournalReportComponent implements OnInit, OnDestroy {
     } else {
       this.toastr.error('Invalid Trn.Type !', 'Error');
       this.LoanDisbursementForm.patchValue({
-        Collector: 0,
-        CollectorCode: '',
+        TrnType: 0,
+        TrnTypeCode: '',
       });
     }
     return selected.Id;
   }
 
-  onChangeCollector(event: any) {
-    let CollectorId = this.LoanDisbursementForm.controls['Collector'].value;
+  onChangeTrnType(event: any) {
+    let CollectorId = this.LoanDisbursementForm.controls['TrnType'].value;
     console.log(CollectorId);
     if (CollectorId) {
       this.LoanDisbursementForm.patchValue({
-        CollectorCode: CollectorId,
+        TrnTypeCode: CollectorId,
       });
     }
   }
 
   // events Trn.Mode
-  checkIsAllGroupValue(e) {
+  checkIsAllTrnModeValue(e) {
     console.log(e);
     if (e) {
-      this.chbIsAllGroupStatus = true;
-      this.IsGroupDisabled = true;
-      this.LoanDisbursementForm.controls['Group'].setValue('0');
-      this.LoanDisbursementForm.controls['GroupCode'].setValue('');
+      this.chbIsAllTrnModeStatus = true;
+      this.IsTrnModeDisabled = true;
+      this.LoanDisbursementForm.controls['TrnMode'].setValue('0');
+      this.LoanDisbursementForm.controls['TrnModeCode'].setValue('');
     } else {
-      this.chbIsAllGroupStatus = false;
-      this.LoanDisbursementForm.get('Group').enable();
+      this.chbIsAllTrnModeStatus = false;
+      this.LoanDisbursementForm.get('TrnMode').enable();
     }
   }
-  onChangeGroupCode(event: any) {
-    let GroupCodeId = this.LoanDisbursementForm.controls['GroupCode'].value;
+  onChangeTrnModeCode(event: any) {
+    let GroupCodeId = this.LoanDisbursementForm.controls['TrnModeCode'].value;
     console.log(GroupCodeId);
     if (GroupCodeId) {
       this.LoanDisbursementForm.patchValue({
-        Group: this.getSelectedItemIDGroup(
+        TrnMode: this.getSelectedItemIDGroup(
           GroupCodeId,
           this.inputHelpData2.TrnModeList
         ),
@@ -285,36 +285,36 @@ export class JournalReportComponent implements OnInit, OnDestroy {
     } else {
       this.toastr.error('Invalid Trn.Mode !', 'Error');
       this.LoanDisbursementForm.patchValue({
-        Group: 0,
-        GroupCode: '',
+        TrnMode: 0,
+        TrnModeCode: '',
       });
     }
     return selected.Id;
   }
 
-  onChangeGroup(event: any) {
-    let GroupId = this.LoanDisbursementForm.controls['Group'].value;
+  onChangeTrnMode(event: any) {
+    let GroupId = this.LoanDisbursementForm.controls['TrnMode'].value;
     console.log(GroupId);
     if (GroupId) {
       this.LoanDisbursementForm.patchValue({
-        GroupCode: GroupId,
+        TrnModeCode: GroupId,
       });
     }
   }
 
   // events Vch.No.
-  checkIsAllMemberValue(e) {
+  checkIsAllVchNoValue(e) {
     console.log(e);
     if (e) {
-      this.chbIsAllMemberStatus = true;
+      this.chbIsAllVchNoStatus = true;
       this.IsVchNoDisabled = true;
       // this.MemberDetailsList = null;
-      this.LoanDisbursementForm.controls['MemNo'].setValue('');
+      this.LoanDisbursementForm.controls['VchNo'].setValue('');
       // this.LoanDisbursementForm.controls['MemName'].setValue('');
     } else {
-      this.chbIsAllMemberStatus = false;
+      this.chbIsAllVchNoStatus = false;
       this.IsVchNoDisabled = false;
-      this.LoanDisbursementForm.get('MemNo').enable();
+      this.LoanDisbursementForm.get('VchNo').enable();
     }
   }
 
@@ -333,16 +333,16 @@ export class JournalReportComponent implements OnInit, OnDestroy {
   }
 
   // events Normal Transaction
-  checkIsAllDisburseValue(e) {
+  checkIsAllNormalTransactionValue(e) {
     console.log(e);
     if (e) {
-      this.chbIsAllDisburseStatus = true;
+      this.chbIsAllNormalTransactionStatus = true;
 
-      this.IsDisburseDisabled = true;
-      this.LoanDisbursementForm.controls['Disburse'].setValue('0');
+      this.IsNormalTransactionDisabled = true;
+      this.LoanDisbursementForm.controls['NormalTransaction'].setValue('0');
     } else {
-      this.chbIsAllDisburseStatus = false;
-      this.LoanDisbursementForm.get('Disburse').enable();
+      this.chbIsAllNormalTransactionStatus = false;
+      this.LoanDisbursementForm.get('NormalTransaction').enable();
     }
   }
 
@@ -504,15 +504,17 @@ export class JournalReportComponent implements OnInit, OnDestroy {
 
     this.reportModel.Values.push(new ReportKeyValue('GLCode', fValue.AccType));
     this.reportModel.Values.push(
-      new ReportKeyValue('Trn.Type', fValue.Collector)
+      new ReportKeyValue('Trn.Type', fValue.TrnType)
     );
-    this.reportModel.Values.push(new ReportKeyValue('Trn.Mode', fValue.Group));
+    this.reportModel.Values.push(
+      new ReportKeyValue('Trn.Mode', fValue.TrnMode)
+    );
     this.reportModel.Values.push(
       new ReportKeyValue('TransactionType', fValue.Gender)
     );
     this.reportModel.Values.push(new ReportKeyValue('Teller', fValue.Teller));
     this.reportModel.Values.push(
-      new ReportKeyValue('NormalTransactionType', fValue.Disburse)
+      new ReportKeyValue('NormalTransactionType', fValue.NormalTransaction)
     );
 
     // start Transaction Amount
@@ -527,10 +529,10 @@ export class JournalReportComponent implements OnInit, OnDestroy {
     }
 
     // start vch no
-    if (this.chbIsAllMemberStatus) {
+    if (this.chbIsAllVchNoStatus) {
       this.reportModel.Values.push(new ReportKeyValue('Vch.No.', '0'));
     } else {
-      this.reportModel.Values.push(new ReportKeyValue('Vch.No.', fValue.MemNo));
+      this.reportModel.Values.push(new ReportKeyValue('Vch.No.', fValue.VchNo));
     }
 
     //start GL Code
@@ -552,7 +554,7 @@ export class JournalReportComponent implements OnInit, OnDestroy {
     // end GL Code
 
     // start Trn.Mode
-    if (this.chbIsAllGroupStatus) {
+    if (this.chbIsAllTrnModeStatus) {
       this.reportModel.Values.push(
         new ReportKeyValue('Trn.ModeDesc', 'All Trn.Mode')
       );
@@ -561,7 +563,7 @@ export class JournalReportComponent implements OnInit, OnDestroy {
         new ReportKeyValue(
           'Trn.ModeDesc',
           this.getSelectedItemText(
-            fValue.Group,
+            fValue.TrnMode,
             this.inputHelpData2.TrnModeList
           )
         )
@@ -570,7 +572,7 @@ export class JournalReportComponent implements OnInit, OnDestroy {
     // end Trn.Mode
 
     //start Trn.Type
-    if (this.chbIsAllCollectorStatus) {
+    if (this.chbIsAllTrnTypeStatus) {
       this.reportModel.Values.push(
         new ReportKeyValue('Trn.TypeDesc', 'All Trn.Type')
       );
@@ -579,7 +581,7 @@ export class JournalReportComponent implements OnInit, OnDestroy {
         new ReportKeyValue(
           'Trn.TypeDesc',
           this.getSelectedItemText(
-            fValue.Collector,
+            fValue.TrnType,
             this.inputHelpData2.TrnTypeList
           )
         )
@@ -624,7 +626,7 @@ export class JournalReportComponent implements OnInit, OnDestroy {
     // end TransactionType
 
     //start Normal Transaction
-    if (this.chbIsAllDisburseStatus) {
+    if (this.chbIsAllNormalTransactionStatus) {
       this.reportModel.Values.push(
         new ReportKeyValue('NormalTransactionDesc', 'All Normal Transaction')
       );
@@ -633,7 +635,7 @@ export class JournalReportComponent implements OnInit, OnDestroy {
         new ReportKeyValue(
           'NormalTransactionTypeDesc',
           this.getSelectedItemText(
-            fValue.Disburse,
+            fValue.NormalTransaction,
             this.inputHelpData2.NormalTransactionTypeList
           )
         )

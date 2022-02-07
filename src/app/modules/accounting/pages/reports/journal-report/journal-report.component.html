@@ -51,34 +51,34 @@
     <div class="form-group row">
       <div class="col-md-1">
         <input
-          [(ngModel)]="chbIsAllCollectorStatus"
-          (ngModelChange)="checkIsAllCollectorValue($event)"
+          [(ngModel)]="chbIsAllTrnTypeStatus"
+          (ngModelChange)="checkIsAllTrnTypeValue($event)"
           class="form-check-input ml-1 checkbox"
           style="margin: 0.8rem"
           type="checkbox"
-          id="IsAllCollector"
-          formControlName="IsAllCollector"
+          id="IsAllTrnType"
+          formControlName="IsAllTrnType"
         />
       </div>
       <!-- style="margin-left: 0.6rem" -->
       <label class="col-md-3 col-form-label">All Trn.Type</label>
       <div class="col-md-3">
         <input
-          (focusout)="onChangeCollectorCode($event)"
+          (focusout)="onChangeTrnTypeCode($event)"
           type="text"
           class="form-control"
-          id="CollectorCode"
-          formControlName="CollectorCode"
-          name="CollectorCode"
+          id="TrnTypeCode"
+          formControlName="TrnTypeCode"
+          name="TrnTypeCode"
         />
       </div>
 
       <div class="col-md-5">
         <select
-          disabled="IsCollectorDisabled"
+          disabled="IsTrnTypeDisabled"
           class="form-control"
-          formControlName="Collector"
-          (change)="onChangeCollector($event)"
+          formControlName="TrnType"
+          (change)="onChangeTrnType($event)"
         >
           <option value="0">-Select-</option>
           <option
@@ -94,34 +94,34 @@
     <div class="form-group row">
       <div class="col-md-1">
         <input
-          [(ngModel)]="chbIsAllGroupStatus"
-          (ngModelChange)="checkIsAllGroupValue($event)"
+          [(ngModel)]="chbIsAllTrnModeStatus"
+          (ngModelChange)="checkIsAllTrnModeValue($event)"
           class="form-check-input ml-1 checkbox"
           style="margin: 0.8rem"
           type="checkbox"
-          id="IsAllGroup"
-          formControlName="IsAllGroup"
+          id="IsAllTrnMode"
+          formControlName="IsAllTrnMode"
         />
       </div>
       <!-- style="margin-left: 0.6rem" -->
       <label class="col-md-3 col-form-label">All Trn.Mode</label>
       <div class="col-md-3">
         <input
-          (focusout)="onChangeGroupCode($event)"
+          (focusout)="onChangeTrnModeCode($event)"
           type="text"
           class="form-control"
-          id="GroupCode"
-          formControlName="GroupCode"
-          name="GroupCode"
+          id="TrnModeCode"
+          formControlName="TrnModeCode"
+          name="TrnModeCode"
         />
       </div>
 
       <div class="col-md-5">
         <select
-          disabled="IsGroupDisabled"
+          disabled="IsTrnModeDisabled"
           class="form-control"
-          formControlName="Group"
-          (change)="onChangeGroup($event)"
+          formControlName="TrnMode"
+          (change)="onChangeTrnMode($event)"
         >
           <option value="0">-Select-</option>
           <option
@@ -137,13 +137,13 @@
     <div class="form-group row">
       <div class="col-md-1">
         <input
-          [(ngModel)]="chbIsAllMemberStatus"
-          (ngModelChange)="checkIsAllMemberValue($event)"
+          [(ngModel)]="chbIsAllVchNoStatus"
+          (ngModelChange)="checkIsAllVchNoValue($event)"
           class="form-check-input ml-1 checkbox"
           style="margin: 0.8rem"
           type="checkbox"
-          id="IsAllMember"
-          formControlName="IsAllMember"
+          id="IsAllVchNo"
+          formControlName="IsAllVchNo"
         />
       </div>
       <!-- style="margin-left: 0.6rem" -->
@@ -153,9 +153,9 @@
           disabled="IsVchNoDisabled"
           type="text"
           class="form-control"
-          id="MemNo"
-          formControlName="MemNo"
-          name="MemNo"
+          id="VchNo"
+          formControlName="VchNo"
+          name="VchNo"
         />
       </div>
 
@@ -246,22 +246,22 @@
     <div class="form-group row">
       <div class="col-md-1">
         <input
-          [(ngModel)]="chbIsAllDisburseStatus"
-          (ngModelChange)="checkIsAllDisburseValue($event)"
+          [(ngModel)]="chbIsAllNormalTransactionStatus"
+          (ngModelChange)="checkIsAllNormalTransactionValue($event)"
           class="form-check-input ml-1 checkbox"
           style="margin: 0.8rem"
           type="checkbox"
-          id="IsAllDisburse"
-          formControlName="IsAllDisburse"
+          id="IsAllNormalTransaction"
+          formControlName="IsAllNormalTransaction"
         />
       </div>
       <!-- style="margin-left: 0.6rem" -->
       <label class="col-md-6 col-form-label">All Normal Transaction</label>
       <div class="col-md-5">
         <select
-          disabled="IsDisburseDisabled"
+          disabled="IsNormalTransactionDisabled"
           class="form-control"
-          formControlName="Disburse"
+          formControlName="NormalTransaction"
         >
           <option value="0">-Select-</option>
           <option
