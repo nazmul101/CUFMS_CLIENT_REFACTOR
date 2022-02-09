@@ -15,7 +15,7 @@ import { IDayEndProcessInputHelp } from '../../models/day-end-process.model';
 export class DayEndProcessComponent implements OnInit, OnDestroy {
   private destroy$: Subject<void> = new Subject<void>();
   dayEndProcessForm: FormGroup;
-  public dayEndProcessInputHelp: IDayEndProcessInputHelp;
+  public dayEndProcessInputHelp=new IDayEndProcessInputHelp();
 
   constructor(
     private fb: FormBuilder,
