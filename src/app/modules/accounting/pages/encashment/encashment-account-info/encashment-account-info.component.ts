@@ -1,5 +1,5 @@
 import { Component, OnInit, Input } from '@angular/core';
-import {IEncashmentAccountDetails} from "./../../../models/encashment.model"
+import {IEncashmentAccountDetails, EncashmentAccountViewModel} from "./../../../models/encashment.model"
 
 @Component({
   selector: 'app-encashment-account-info',
@@ -8,6 +8,7 @@ import {IEncashmentAccountDetails} from "./../../../models/encashment.model"
 })
 export class EncashmentAccountInfoComponent implements OnInit {
   @Input() accInfo: IEncashmentAccountDetails;
+  @Input() accView: EncashmentAccountViewModel;
   constructor() { }
 
   ngOnInit(): void {
