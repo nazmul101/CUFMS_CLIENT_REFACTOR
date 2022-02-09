@@ -96,6 +96,7 @@ import { CsDailyTransactionReportComponent } from './pages/reports/cs-daily-tran
 import { LoanPaymentScheduleComponent } from './pages/loan-payment-schedule/loan-payment-schedule.component';
 import { CsVerifyDailyTransactionComponent } from './pages/cs-verify-daily-transaction/cs-verify-daily-transaction.component';
 import { DailyReverseCsTransactionComponent } from './pages/daily-reverse-cs-transaction/daily-reverse-cs-transaction.component';
+import { DayEndProcessComponent } from './pages/day-end-process/day-end-process.component';
 
 const routes: Routes = [
   { path: '', component: AccountingComponent },
@@ -419,6 +420,10 @@ const routes: Routes = [
     path: 'daily-reverse-cs-transaction',
     component: DailyReverseCsTransactionComponent,
   },
+  {
+    path: 'day-end-process',
+    component: DayEndProcessComponent,
+  }
 ];
 
 @NgModule({
