@@ -127,8 +127,6 @@
           <td>{{ items.ChqBIssDt }}</td>
           <td>
             <select (change)=changePData(items) formControlName="ChqPStatChange">
-              <option *ngIf="items.ChqPStat==0" value="0" selected>-Select-</option>
-              <option *ngIf="items.ChqPStat!=0" value="0">-Select-</option>
               <option *ngIf="items.ChqPStat==1" value="1" selected>-Uncashed</option>
               <option *ngIf="items.ChqPStat!=1" value="1">Uncashed</option>
               <option *ngIf="items.ChqPStat==2" value="2" selected>Cashed</option>

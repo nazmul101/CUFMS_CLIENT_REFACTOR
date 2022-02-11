@@ -94,6 +94,7 @@ export class AccountOpeningMaintenanceComponent implements OnInit, OnDestroy {
       console.log("this is data", data)
       if (!data.Success) {
         this.toaster.warning(data.Message);
+        this.accountOpenForm.controls['MemberNo'].setValue('');
       }
       this.accountOpenForm.controls['MemberName'].setValue(data.MemberName);
       this.accountOpenForm.controls['CorrAccountNo'].setValue(data.CorrAccountNo);
@@ -165,6 +166,7 @@ export class AccountOpeningMaintenanceComponent implements OnInit, OnDestroy {
   }
 
   changeDepositAmountHandler = (e) => {
+    console.log('=========',this.accountViewModel.AccountClassId)
     if (this.accountViewModel.AccountClassId == 1) {
       let DepositValidationData = {
         AccTypeClass: this.accountViewModel.AccountClassId,
@@ -178,7 +180,7 @@ export class AccountOpeningMaintenanceComponent implements OnInit, OnDestroy {
       this.pService.OnDepositAmountChange(DepositValidationData).pipe(takeUntil(this.destroy$)).subscribe(data => {
         this.spinner.hide();
       });
-    } else if(this.accountViewModel.AccountClassId != 1 && this.accountOpenForm.value.Period) {
+    } else if(this.accountViewModel.AccountClassId != 1) {
       let DepositValidationData = {
         AccTypeClass: this.accountViewModel.AccountClassId,
         MinDepositAmt: this.accountViewModel.MinDepositAmt,
@@ -191,6 +193,11 @@ export class AccountOpeningMaintenanceComponent implements OnInit, OnDestroy {
       this.spinner.show();
       this.pService.OnDepositAmountChange(DepositValidationData).pipe(takeUntil(this.destroy$)).subscribe(data => {
         this.spinner.hide();
+        if (!data.Success) {
+          this.toaster.warning(data.Message);
+          this.accountOpenForm.controls['DepositAmount'].setValue('');
+          return;
+        }
         this.accountOpenForm.controls['MaturityDate'].setValue(data.MaturityDate);
         this.accountOpenForm.controls['InterestRate'].setValue(data.InterestRate);
         this.accountOpenForm.controls['MaturityAmount'].setValue(data.MaturedAmount);

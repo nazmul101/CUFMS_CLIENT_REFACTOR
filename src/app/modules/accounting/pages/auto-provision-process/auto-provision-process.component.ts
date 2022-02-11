@@ -14,10 +14,12 @@ import { AccountingService } from './../../services/accounting.service';
 export class AutoProvisionProcessComponent implements OnInit {
   AutoProvisionProcessForm: FormGroup;
   accTypeList = [];
-  accInfoList = [];
+  accInfoList:any = [];
+  ProvisionList = [];
   AccType: string = '';
   AccPaidDescription: string = '';
   AccPayableDescription: string = '';
+  AccTypeClass: string = '';
   constructor(
     private AccountingService: AccountingService,
     private spinner: NgxSpinnerService,
@@ -32,6 +34,7 @@ export class AutoProvisionProcessComponent implements OnInit {
   private initializeForm() {
     this.AutoProvisionProcessForm = new FormGroup({
       AccountType: new FormControl(''),
+      VoucherNo: new FormControl(''),
       SelectedAccountType: new FormControl('0'),
       DebitCode: new FormControl(''),
       ProvisionCode: new FormControl(''),
@@ -54,31 +57,81 @@ export class AutoProvisionProcessComponent implements OnInit {
 
   selectAccountTypeChangeHandler = (e) => {
     this.AccType = e.target.value
-    this.AccountingService.GetAccountInfoForAutoRenewal(+this.AccType).pipe(first()).subscribe((x: any) => {
+    this.AccountingService.getAccountInfoAndFieldControlForProvision(+this.AccType).pipe(first()).subscribe((x: any) => {
       this.spinner.hide();
       console.log('GetAccountInfoForAutoRenewal=====',x );
-      // console.log('========',x.AccTypeClass );
-      this.accInfoList = x;
-
-      if(x.AccTypeDescription == 'Long Term Savings Deposit'){
-        this.AccPaidDescription = 'Interest Payable on L.T.S.D'
-      }else if(x.AccTypeDescription == '3 Month Savings Scheme'){
-        this.AccPaidDescription = 'Interest Paid on 3Month FDR'
-      }else if(x.AccTypeDescription == '1 Month Benefit Scheme'){
-        this.AccPaidDescription = 'Interest Paid on MMS (Monthly)'
-      }else if(x.AccTypeDescription == 'Double Deposit Scheme'){
-        this.AccPaidDescription = 'Int.Paid On Double Deposit Scheme'
-        this.AccPayableDescription = 'Int.Payable On Double Deposit Scheme'
-      }else if(x.AccTypeDescription == 'Triple Benefit Scheme'){
-        this.AccPaidDescription = 'Int.Paid On Triple Benefit Scheme'
-        this.AccPayableDescription = 'Int.Payable On Triple Benefit Scheme'
+      if(!x.Success){
+        this.toastr.warning(x.Message);
+        return;
       }
-
+      this.accInfoList = x;
+      this.AccTypeClass = x.AccTypeClass
       this.AutoProvisionProcessForm.patchValue({
         AccountType: x.AccTypeCode,
         DebitCode: x.AccExpenseGLCode,
         ProvisionCode: x.AccProvisionGLCode,
       });
+    }, err => {
+      this.spinner.hide();
+    });
+  }
+  CalculateAndProvisionListHandler = ()=>{
+    var fValue = this.AutoProvisionProcessForm.value;
+    let FormData = {
+      AccType: fValue.AccountType,
+      ClassType: this.AccTypeClass,
+      ProvCrCode: fValue.ProvisionCode,
+      ProvDrCode: fValue.DebitCode
+    }
+    this.spinner.show();
+    this.AccountingService.calculateAndGetProvisionList(FormData).pipe(first()).subscribe((x: any) => {
+      this.spinner.hide();
+      this.ProvisionList = x;
+      console.log('========',x)
+    }, err => {
+      this.spinner.hide();
+    });
+  }
+
+  PostProvision = () =>{
+    let FormData = this.AutoProvisionProcessForm.value;
+    let StatusFormData = {
+      ClassType: +this.AccTypeClass,
+      VchNo: FormData.VoucherNo,
+      AccType: +this.AccType,
+      ProvCrCode: FormData.ProvisionCode,
+      ProvDrCode: FormData.DebitCode
+    }
+    this.spinner.show();
+    this.AccountingService.PostProvision(StatusFormData).pipe(first()).subscribe((x: any) => {
+      this.spinner.hide();
+      if (!x.Success) {
+        this.toastr.warning(x.Message);
+        return;
+      }
+      this.accInfoList = x;
+      this.ProvisionList = []
+      this.toastr.success(x.Message);
+    }, err => {
+      this.spinner.hide();
+    });
+  }
+  ReverseProvision = () =>{
+    let FormData = this.AutoProvisionProcessForm.value;
+    let StatusFormData = {
+      ClassType: +this.AccTypeClass,
+      VchNo: FormData.VoucherNo,
+      AccType: +this.AccType,
+    }
+    this.spinner.show();
+    this.AccountingService.ReverseProvision(StatusFormData).pipe(first()).subscribe((x: any) => {
+      this.spinner.hide();
+      if (!x.Success) {
+        this.toastr.warning(x.Message);
+        return;
+      }
+      this.accInfoList = x;
+      this.toastr.success(x.Message);
     }, err => {
       this.spinner.hide();
     });

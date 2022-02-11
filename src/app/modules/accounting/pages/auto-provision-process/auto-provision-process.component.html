@@ -19,9 +19,18 @@
                 </div>
             </div>
 
+            <div class="form-row">
+                <label class="col-md-2 col-form-label">Voucher No:</label>
+                <div class="form-group col-md-5">
+                  <input type="text" class="form-control" id="VoucherNo" formControlName="VoucherNo" name="VoucherNo"/>
+                </div>
+              </div>
+
             
             <div class="buttons col-md-11">
-                <button type="button" class="btn" >Calculate</button>
+                <button *ngIf="accInfoList.ShowCalculateButton" type="button" class="btn" (click)="CalculateAndProvisionListHandler()">Calculate</button>
+                <button *ngIf="ProvisionList.length != 0 " type="button" class="btn" (click)="PostProvision()">Post</button>
+                <button *ngIf="accInfoList.ShowReverseButton" type="button" class="btn" (click)="ReverseProvision()">Reverse</button>
                 <button type="button" class="btn" >Print</button>
               </div>
         </div>
@@ -34,7 +43,7 @@
                         id="AccountType" formControlName="DebitCode" name="AccountType" />
                 </div>
                 <div *ngIf="accInfoList.length != 0" class="form-group col-md-5">
-                    <p>{{AccPaidDescription}}</p>
+                    <p>Int.Paid On {{accInfoList.AccTypeDescription}}</p>
                 </div>
             </div>
             <div class="form-row">
@@ -44,10 +53,41 @@
                         id="AccountType" formControlName="ProvisionCode" name=" " />
                 </div>
                 <div *ngIf="accInfoList.length != 0" class="form-group col-md-5">
-                    <p>{{AccPayableDescription}}</p>
+                    <p>Int.Payable On {{accInfoList.AccTypeDescription}}</p>
                 </div>
             </div>
         </div>
 
     </form>
+    <div *ngIf="ProvisionList.length != 0 " class="mx-auto mt-1 mt-5 col-md-10 set-height">
+        <!-- <p class="mt-1 bg-dark title">Verify - Auto Instruction Claculation Sheet</p> -->
+        <table id="Data">
+          <tr>
+            <th>Member</th>
+            <th>Name</th>
+            <th>Account No.</th>
+            <th>Balance</th>
+            <th>Cal.Date</th>
+            <th>Days</th>
+            <th>Rate</th>
+            <th>UPTO Last Month</th>
+            <th>Current Month</th>
+            <th>During the Year</th>
+            <th>UPTO Date</th>
+          </tr>
+          <tr *ngFor="let item of ProvisionList">
+            <td>{{item.MemNumber}}</td>
+            <td>{{item.MemName}}</td>
+            <td>{{item.AccNo}}</td>
+            <td>{{item.AccBalance}}</td>
+            <td>{{item.CalFromDate}}</td>
+            <td>{{item.NoDays}}</td>
+            <td>{{item.AccIntRate}}</td>
+            <td>{{item.UptoLastMthProvision}}</td>
+            <td>{{item.CurrMthProvision}}</td>
+            <td>{{item.CalFYProvision}}</td>
+            <td>{{item.UptoMthProvision}}</td>
+          </tr>
+        </table>
+      </div>
 </app-accounting-wrapper>
