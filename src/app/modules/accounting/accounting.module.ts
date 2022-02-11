@@ -118,6 +118,7 @@ import { CsVoucherWiseTransactionReportComponent } from './pages/reports/cs-vouc
 import { LoanPaymentScheduleComponent } from './pages/loan-payment-schedule/loan-payment-schedule.component';
 import { CsVerifyDailyTransactionComponent } from './pages/cs-verify-daily-transaction/cs-verify-daily-transaction.component';
 import { DailyReverseCsTransactionComponent } from './pages/daily-reverse-cs-transaction/daily-reverse-cs-transaction.component';
+import { CsLoanRescheduleComponent } from './pages/cs-loan-reschedule/cs-loan-reschedule.component';
 
 @NgModule({
   declarations: [
@@ -235,6 +236,7 @@ import { DailyReverseCsTransactionComponent } from './pages/daily-reverse-cs-tra
     LoanPaymentScheduleComponent,
     CsVerifyDailyTransactionComponent,
     DailyReverseCsTransactionComponent,
+    CsLoanRescheduleComponent,
   ],
   imports: [
     CommonModule,
