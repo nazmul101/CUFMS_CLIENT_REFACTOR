@@ -22,6 +22,7 @@ import { IDayEndProcessInputHelp } from '../modules/accounting/models/day-end-pr
     public Submit(data:IDayEndProcessInputHelp): Observable<ApiResponse> {
         return this.httpClient.post<ApiResponse>(this.apiAction+"ProcessUpdate",data).pipe(retry(1));
     }
-    
+
+   
   }
   

@@ -137,7 +137,6 @@ export class HouseKeepingService {
     );
   }
 
-
   public GetUserInformationById(user) {
     return this.httpClient.get(createUrl(`SystemControl/UserMaintenance/GetUserInformation?userId=${user}`));
   }
