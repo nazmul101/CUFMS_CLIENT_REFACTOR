@@ -1,28 +1,46 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnDestroy, OnInit } from '@angular/core';
 import { NgxSpinnerService } from 'ngx-spinner';
-import { first } from 'rxjs/operators';
+import { first, takeUntil } from 'rxjs/operators';
 import { HomePageService } from 'src/app/services/home-page.service';
 import { Router } from '@angular/router'
-import {UserModule} from "../../../Models/Common.model"
+import {IProcessStartDateModel, UserModule} from "../../../Models/Common.model"
 import { HouseKeepingService } from '../../../modules/house-keeping/house-keeping.service';
 import { UserMenu, UserInfo } from '../../../modules/Models/commonModels';
+import { ToastrService } from 'ngx-toastr';
+import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 
 //ngrx
 import { Store, select } from '@ngrx/store';
 import * as UserActions from '../../../actions/user.actions';
 import * as UserSelectors from '../../../selector/user.selectors';
+import { Subject } from 'rxjs';
+import { DayStartProcessComponent } from '../day-start-process/day-start-process.component';
+import { DayStartProcessService } from 'src/app/services/day-start-process.service';
 
 @Component({
   selector: 'app-home-page',
   templateUrl: './home-page.component.html',
   styleUrls: ['./home-page.component.css']
 })
-export class HomePageComponent implements OnInit {
+export class HomePageComponent implements OnInit,OnDestroy {
   dataList:UserModule[] = [];
+  private destroy$: Subject<void> = new Subject<void>();
 
-  constructor(private router: Router, private homePageService: HomePageService, private spinner: NgxSpinnerService, private houseKeepingService :HouseKeepingService, private store: Store) { }
+  constructor(private router: Router, 
+    private homePageService: HomePageService, 
+    private spinner: NgxSpinnerService, 
+    private toaster: ToastrService,
+    private houseKeepingService :HouseKeepingService, 
+    private dayStartService: DayStartProcessService, 
+    private modalService: NgbModal,
+    private store: Store) { }
   ngOnInit(): void {
     this.getDataList();
+  }
+
+  ngOnDestroy(): void {
+    this.destroy$.next();
+    this.destroy$.complete();
   }
 
   getDataList = () => {
@@ -35,8 +53,42 @@ export class HomePageComponent implements OnInit {
     })
   }
 
-  getMenuListModule=(module)=>{
+  checkProcessStartDate(module){
     this.spinner.show();
+    this.dayStartService.CheckProcessStartDate(module.ModuleNo).pipe(takeUntil(this.destroy$)).subscribe((data) => {
+      if(data.Success){
+        this.getMenuListModule(module);
+      }
+      else if(!data.Success && !data.OpenPopup){
+        this.toaster.error(data.Message);
+        this.spinner.hide();
+      }
+      else if(!data.Success && data.OpenPopup){
+        //open process start popup
+        this.spinner.hide();
+        this.openProcessStartPopup(data,module);
+      }
+      else{
+        this.getMenuListModule(module);
+      }
+    });
+  }
+
+openProcessStartPopup(data:IProcessStartDateModel,module:any){
+  const modalRef = this.modalService.open(DayStartProcessComponent,
+    { size: 'lg', backdrop: 'static', keyboard: false });
+    (<DayStartProcessComponent>modalRef.componentInstance).itemOb = data;
+    modalRef.result.then((result) =>{
+      if(result){
+        this.getMenuListModule(module);
+      }
+    }).catch((result) =>{
+      console.log(result);
+    });
+}
+
+  getMenuListModule=(module)=>{
+    
     this.houseKeepingService.getMenuList(module.ModuleNo).pipe(first()).subscribe((menu: UserMenu[]) => {
       this.spinner.hide();
       if(module.ModuleNo==1){

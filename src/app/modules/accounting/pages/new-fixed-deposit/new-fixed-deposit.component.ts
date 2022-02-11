@@ -215,6 +215,7 @@ export class NewFixedDepositComponent implements OnInit, OnDestroy {
       });
   }
 
+
   onCreate():void{
     if (this.fixedDepositForm.invalid) {
       this.toaster.warning('Please fill all the required field!');

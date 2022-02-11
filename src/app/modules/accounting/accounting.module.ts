@@ -115,10 +115,13 @@ import { EditLoanApplicationComponent } from './pages/edit-loan-application/edit
 import { EditLoanApplicationInfoComponent } from './pages/edit-loan-application/edit-loan-application-info/edit-loan-application-info.component';
 import { BoothGlCodeControlMaintenanceComponent } from './pages/booth-gl-code-control-maintenance/booth-gl-code-control-maintenance.component';
 import { CsVoucherWiseTransactionReportComponent } from './pages/reports/cs-voucher-wise-transaction-report/cs-voucher-wise-transaction-report.component';
+import { CsDailyTransactionReportComponent } from './pages/reports/cs-daily-transaction-report/cs-daily-transaction-report.component';
 import { LoanPaymentScheduleComponent } from './pages/loan-payment-schedule/loan-payment-schedule.component';
 import { CsVerifyDailyTransactionComponent } from './pages/cs-verify-daily-transaction/cs-verify-daily-transaction.component';
 import { DailyReverseCsTransactionComponent } from './pages/daily-reverse-cs-transaction/daily-reverse-cs-transaction.component';
 import { CsLoanRescheduleComponent } from './pages/cs-loan-reschedule/cs-loan-reschedule.component';
+import { FinalAccountsReportComponent } from './pages/reports/final-accounts-report/final-accounts-report.component';
+import { DayEndProcessComponent } from './pages/day-end-process/day-end-process.component';
 
 @NgModule({
   declarations: [
@@ -233,10 +236,13 @@ import { CsLoanRescheduleComponent } from './pages/cs-loan-reschedule/cs-loan-re
     EditLoanApplicationInfoComponent,
     BoothGlCodeControlMaintenanceComponent,
     CsVoucherWiseTransactionReportComponent,
+    CsDailyTransactionReportComponent,
     LoanPaymentScheduleComponent,
     CsVerifyDailyTransactionComponent,
     DailyReverseCsTransactionComponent,
     CsLoanRescheduleComponent,
+    FinalAccountsReportComponent,
+    DayEndProcessComponent,
   ],
   imports: [
     CommonModule,

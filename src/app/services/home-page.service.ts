@@ -5,7 +5,7 @@ import { createUrl } from '../utility/common';
 
 import {UserModule, UserInfo}  from "../Models/Common.model"
 import { Observable, throwError } from 'rxjs';
-import { catchError, tap, map } from 'rxjs/operators';
+import { catchError, tap, map, retry } from 'rxjs/operators';
 
 
 @Injectable({
@@ -26,6 +26,7 @@ export class HomePageService {
       );;
   }
 
+ 
 
   private handleError(err: HttpErrorResponse) {
     let errorMessage = '';
