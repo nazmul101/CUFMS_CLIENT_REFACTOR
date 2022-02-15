@@ -377,7 +377,6 @@ export class PaymentTransactionWithdrawalComponent
     var fValue=this.getFormValue();
     this.imageService.GetMemberImages(fValue.MemberNo,this.detailsData.MemType).pipe(takeUntil(this.destroy$)).subscribe((data) => {
         this.spinner.hide();
-        console.log(data);
         this.imageUrl=data.ImagePicture;
       });
   }
