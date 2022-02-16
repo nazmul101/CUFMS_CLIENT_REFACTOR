@@ -49,6 +49,7 @@ export class PaymentTransactionWithdrawalComponent
   hideDiv: boolean = false;
   showModal: boolean = false;
   trnHistoryData = [];
+  LoanDefaulterList = [];
   totalAmount:any;
   availableAmount:any;
   ledgerBalance:any;
@@ -197,6 +198,7 @@ export class PaymentTransactionWithdrawalComponent
         console.log('this is member change response', data);
         this.spinner.hide();
         this.detailsData = data;
+        this.LoanDefaulterList = data.LoanDefaulterList ?? [];
         this.paymentWithdrawalForm.controls['OldAccountNo'].setValue(
           data.OldAccountNo
         );
@@ -248,13 +250,16 @@ export class PaymentTransactionWithdrawalComponent
     fValue.MemType = this.detailsData.MemType;
     this.spinner.show();
     //  var fValue = this.getFormValue();
-    console.log('This is voucher change value', fValue);
+    console.log('this.detailsData', this.detailsData);
     this.pService
       .onVoucherNoChange(fValue)
       .pipe(takeUntil(this.destroy$))
       .subscribe((data: any) => {
         this.spinner.hide();
-        console.log('This is response data', data);
+        if(!data.Success){
+          this.toaster.warning(data.Message);
+          return;
+        }
         this.Transactions.removeAt(0);
         data.Transactions.forEach((x) => {
           this.addItem(x);
@@ -276,13 +281,9 @@ export class PaymentTransactionWithdrawalComponent
           }
           this.ledgerBalance = temp2;
           this.availableAmount = Number(temp) + Number(x.TrnAmount);
-          if (this.availableAmount > temp2) {
-            alert('Insufficient Balance');
+          if (data.DivChqBookMSG) {
+            this.showModal = true;
           } else {
-            if (data.DivChqBookMSG) {
-              this.showModal = true;
-            } else {
-            }
           }
         });
 
