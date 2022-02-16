@@ -53,3 +53,19 @@
     font-size: 22px;
     /* color: red; */
   }
+
+.image-popup{
+    background-color: #E9E9E9;
+    position: absolute;
+    top: 50%;
+    left: 30%;
+}
+
+.popup-cross{
+    cursor: pointer;
+    position: absolute;
+    right: 9px;
+    top: 2px;
+    font-weight: bold;
+    color: red;
+}

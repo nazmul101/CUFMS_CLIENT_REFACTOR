@@ -14,6 +14,7 @@ import {
   EncashmentCreateModel,
   IEncashmentTransactionModel
 } from '../../models/encashment.model';
+import { ImageProcessingService } from 'src/app/services/image-processing.service';
 @Component({
   selector: 'app-encashment',
   templateUrl: './encashment.component.html',
@@ -27,10 +28,12 @@ export class EncashmentComponent implements OnInit {
   public detailsData: EncashmentDataModel = new EncashmentDataModel();
   public accountDetailsData: IEncashmentAccountDetails;
   public Transactions: FormArray;
+  imageUrl:string="";
 
   constructor(private fb: FormBuilder,
     private toaster: ToastrService,
     private pService: EncashmentService,
+    private imageService: ImageProcessingService,
     private spinner: NgxSpinnerService) {
     this.accountDetailsData = { Success: true };
   }
@@ -247,5 +250,18 @@ export class EncashmentComponent implements OnInit {
        }
      });
   }
+
+  ViewImage(){
+    this.spinner.show();
+    this.imageService.GetMemberImages(this.detailsData.MemberNo,this.detailsData.MemType).pipe(takeUntil(this.destroy$)).subscribe((data) => {
+        this.spinner.hide();
+        this.imageUrl=data.ImagePicture;
+      });
+  }
+
+  hideImageModal() {
+    this.imageUrl = "";
+  }
+
 
 }

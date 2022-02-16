@@ -30,6 +30,7 @@ import { PaymentWithdrawalEventService } from '../../services/payment-withdrawal
 import { AddNomineeComponent } from '../approve-member-application/auto-new-account-openning/add-nominee/add-nominee.component';
 import { ChequeBookCounterComponent } from '../counter-cheque-book/cheque-book-counter/cheque-book-counter.component';
 import { CounterChequeBookComponent } from '../counter-cheque-book/counter-cheque-book.component';
+import { ImageProcessingService } from 'src/app/services/image-processing.service';
 
 @Component({
   selector: 'app-payment-transaction-withdrawal',
@@ -55,6 +56,7 @@ export class PaymentTransactionWithdrawalComponent
   ledgerBalance:any;
 
   public Transactions: FormArray;
+  imageUrl:string="";
 
   public withdrawalViewModel = new WithdrawalViewModel();
   constructor(
@@ -63,7 +65,8 @@ export class PaymentTransactionWithdrawalComponent
     private pService: PaymentWithdrawalService,
     private modalService: NgbModal,
     private spinner: NgxSpinnerService,
-    private aService: AccountingService
+    private aService: AccountingService,
+    private imageService: ImageProcessingService
   ) {
     this.detailsData = {
       Success: true,
@@ -363,5 +366,19 @@ export class PaymentTransactionWithdrawalComponent
   hideModal() {
     this.showModal = false;
     this.paymentWithdrawalForm.controls['VoucherOrChqNo'].setValue('');
+  }
+
+  hideImageModal() {
+    this.imageUrl = "";
+  }
+
+
+  ViewImage(){
+    this.spinner.show();
+    var fValue=this.getFormValue();
+    this.imageService.GetMemberImages(fValue.MemberNo,this.detailsData.MemType).pipe(takeUntil(this.destroy$)).subscribe((data) => {
+        this.spinner.hide();
+        this.imageUrl=data.ImagePicture;
+      });
   }
 }
