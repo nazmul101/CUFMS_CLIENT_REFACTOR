@@ -100,6 +100,7 @@ import { CsLoanRescheduleComponent } from './pages/cs-loan-reschedule/cs-loan-re
 import { FinalAccountsReportComponent } from './pages/reports/final-accounts-report/final-accounts-report.component';
 import { DayEndProcessComponent } from './pages/day-end-process/day-end-process.component';
 
+
 const routes: Routes = [
   { path: '', component: AccountingComponent },
   { path: 'chart-of-account-report', component: ChartOfAccountReportComponent },
@@ -430,7 +431,7 @@ const routes: Routes = [
     path: 'final-accounts-reports',
     component: FinalAccountsReportComponent,
   },
-  { path: 'day-end-process', component: DayEndProcessComponent },
+  { path: 'day-end-process', component: DayEndProcessComponent }
 ];
 
 @NgModule({

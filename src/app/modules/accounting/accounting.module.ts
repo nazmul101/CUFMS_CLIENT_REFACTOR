@@ -123,6 +123,7 @@ import { CsLoanRescheduleComponent } from './pages/cs-loan-reschedule/cs-loan-re
 import { FinalAccountsReportComponent } from './pages/reports/final-accounts-report/final-accounts-report.component';
 import { DayEndProcessComponent } from './pages/day-end-process/day-end-process.component';
 
+
 @NgModule({
   declarations: [
     AccountingComponent,
@@ -242,7 +243,7 @@ import { DayEndProcessComponent } from './pages/day-end-process/day-end-process.
     DailyReverseCsTransactionComponent,
     CsLoanRescheduleComponent,
     FinalAccountsReportComponent,
-    DayEndProcessComponent,
+    DayEndProcessComponent
   ],
   imports: [
     CommonModule,

@@ -1,0 +1,77 @@
+import { Component, OnInit, OnDestroy } from '@angular/core';
+import { Subject } from 'rxjs';
+import { takeUntil } from 'rxjs/operators';
+import { FormControl, FormGroup, Validators } from '@angular/forms';
+import { NgxSpinnerService } from 'ngx-spinner';
+import { first } from 'rxjs/operators';
+import { HouseKeepingService } from '../../house-keeping.service';
+import { ToastrService } from 'ngx-toastr';
+import { ParameterMainSysInputHelp } from 'src/app/interfaces/parameter-maintenance-sys';
+import { ParameterMainSysService } from 'src/app/services/parameter-maintenance-sys.service';
+
+@Component({
+  selector: 'app-parameter-maintenance-sys',
+  templateUrl: './parameter-maintenance-sys.component.html',
+  styleUrls: ['./parameter-maintenance-sys.component.css'],
+})
+export class ParameterMaintenanceSysComponent implements OnInit {
+  private destroy$: Subject<void> = new Subject<void>();
+  public inputHelpData: ParameterMainSysInputHelp = new ParameterMainSysInputHelp();
+  parameterMaintenanceSysControlForm: FormGroup;
+  constructor(
+    private parameterMainSysService: ParameterMainSysService,
+    private houseKeepingService: HouseKeepingService,
+    private spinner: NgxSpinnerService,
+    private toaster: ToastrService
+  ) {}
+
+  ngOnInit(): void {
+    this.initializeForm();
+    this.parameterMainSysService
+      .getParameter()
+      .pipe(takeUntil(this.destroy$))
+      .subscribe((data) => {
+        this.inputHelpData = data;
+        this.parameterMaintenanceSysControlForm.patchValue(this.inputHelpData);
+      });
+  }
+
+  private initializeForm() {
+    this.parameterMaintenanceSysControlForm = new FormGroup({
+      PrmUnitName: new FormControl(''),
+      PrmUnitShortName: new FormControl(''),
+      PrmUnitAdd1: new FormControl(''),
+      PrmUnitAdd2: new FormControl(''),
+      PrmUnitAdd3: new FormControl(''),
+      PrmUnitPhone: new FormControl(''),
+      PrmSystemPath: new FormControl(''),
+      PrmBackUpPath: new FormControl(''),
+      PrmDataPath: new FormControl(''),
+      PrmEmailDataPath: new FormControl(''),
+      PrmOutDataPath: new FormControl(''),
+      PrmInDataPath: new FormControl(''),
+      PrmPicturePath: new FormControl(''),
+      PrmTimeOut: new FormControl(''),
+    });
+  }
+  public onUpdate() {
+    this.spinner.show();
+    var fValue = this.parameterMaintenanceSysControlForm.value;
+
+    this.parameterMainSysService
+      .update(fValue)
+      .pipe(takeUntil(this.destroy$))
+      .subscribe(
+        (res) => {
+          if (res.Success) {
+            this.spinner.hide();
+            this.toaster.success('Information Updated !', 'Success');
+          }
+        },
+        (err) => {
+          this.spinner.hide();
+          this.toaster.error('Something Went Wrong !', 'Error');
+        }
+      );
+  }
+}
