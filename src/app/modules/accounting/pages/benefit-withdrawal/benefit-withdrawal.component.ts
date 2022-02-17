@@ -80,13 +80,16 @@ import { ImageProcessingService } from 'src/app/services/image-processing.servic
     var fValue=this.interestWithdrawalForm.value;
     this.pService.GetDetailsByMember(fValue).pipe(takeUntil(this.destroy$)).subscribe(data => {
       this.spinner.hide();
+      if(!data.Success){
+        this.toaster.warning(data.Message);
+        this.interestWithdrawalForm.controls['MemberNo'].setValue('');
+        return;
+      }
       this.detailsData=data;
       this.interestWithdrawalForm.controls['MemType'].setValue(data.MemType);
       this.accountDetailsData=data.AccountDetails;
       this.interestWithdrawalForm.controls['AccountNo'].setValue(data.AccountDetails.AccountNo);
-      if(!data.Success){
-        this.toaster.warning(data.Message);
-      }
+      
     });
   }
 

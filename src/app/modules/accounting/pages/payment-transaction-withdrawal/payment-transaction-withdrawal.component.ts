@@ -38,8 +38,7 @@ import { ImageProcessingService } from 'src/app/services/image-processing.servic
   styleUrls: ['./payment-transaction-withdrawal.component.css'],
 })
 export class PaymentTransactionWithdrawalComponent
-  implements OnInit, OnDestroy
-{
+  implements OnInit, OnDestroy {
   paymentWithdrawalForm: FormGroup;
   private destroy$: Subject<void> = new Subject<void>();
 
@@ -51,12 +50,12 @@ export class PaymentTransactionWithdrawalComponent
   showModal: boolean = false;
   trnHistoryData = [];
   LoanDefaulterList = [];
-  totalAmount:any;
-  availableAmount:any;
-  ledgerBalance:any;
+  totalAmount: any;
+  availableAmount: any;
+  ledgerBalance: any;
 
   public Transactions: FormArray;
-  imageUrl:string="";
+  imageUrl: string = "";
 
   public withdrawalViewModel = new WithdrawalViewModel();
   constructor(
@@ -251,16 +250,22 @@ export class PaymentTransactionWithdrawalComponent
     fValue.AccountDetails = this.detailsData;
     console.log(fValue);
     fValue.MemType = this.detailsData.MemType;
+    fValue.CheckTrnWithDrawalValidity = true;
     this.spinner.show();
     //  var fValue = this.getFormValue();
-    console.log('this.detailsData', this.detailsData);
+    console.log('this.detailsData',fValue);
     this.pService
       .onVoucherNoChange(fValue)
       .pipe(takeUntil(this.destroy$))
       .subscribe((data: any) => {
         this.spinner.hide();
-        if(!data.Success){
+        if (!data.Success) {
           this.toaster.warning(data.Message);
+          this.Transactions.removeAt(0);
+          fValue.Transactions.forEach((x) => {
+            x.TrnAmount = 0
+            this.addItem(x);
+          });
           return;
         }
         this.Transactions.removeAt(0);
@@ -324,21 +329,19 @@ export class PaymentTransactionWithdrawalComponent
   }
 
   onVoucherChange(): void {
-    console.log('This is transaction data', this.Transactions);
     var fValue = this.paymentWithdrawalForm.value as IWithdrawCreate;
     fValue.AccountDetails = this.detailsData;
     fValue.MemType = this.detailsData.MemType;
     this.spinner.show();
-    console.log('This is voucher change value', fValue);
     this.pService
       .onVoucherNoChange(fValue)
       .pipe(takeUntil(this.destroy$))
       .subscribe((data: any) => {
         this.spinner.hide();
         console.log('This is response data', data);
-        if (data.Message != null) {
-          alert(data.message);
-        } else {
+        if (!data.Success) {
+          this.toaster.warning(data.Message);
+        }else{
           this.Transactions.removeAt(0);
           data.Transactions.forEach((x) => {
             this.addItem(x);
@@ -373,12 +376,12 @@ export class PaymentTransactionWithdrawalComponent
   }
 
 
-  ViewImage(){
+  ViewImage() {
     this.spinner.show();
-    var fValue=this.getFormValue();
-    this.imageService.GetMemberImages(fValue.MemberNo,this.detailsData.MemType).pipe(takeUntil(this.destroy$)).subscribe((data) => {
-        this.spinner.hide();
-        this.imageUrl=data.ImagePicture;
-      });
+    var fValue = this.getFormValue();
+    this.imageService.GetMemberImages(fValue.MemberNo, this.detailsData.MemType).pipe(takeUntil(this.destroy$)).subscribe((data) => {
+      this.spinner.hide();
+      this.imageUrl = data.ImagePicture;
+    });
   }
 }
