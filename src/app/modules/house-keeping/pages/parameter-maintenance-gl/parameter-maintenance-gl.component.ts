@@ -1,0 +1,103 @@
+import { Component, OnInit, OnDestroy } from '@angular/core';
+import { Subject } from 'rxjs';
+import { takeUntil } from 'rxjs/operators';
+import { FormControl, FormGroup, Validators } from '@angular/forms';
+import { NgxSpinnerService } from 'ngx-spinner';
+import { first } from 'rxjs/operators';
+import { HouseKeepingService } from '../../house-keeping.service';
+import { ToastrService } from 'ngx-toastr';
+import {
+  ParameterMainGLInputHelp,
+  ParameterMainGLViewModel,
+} from 'src/app/interfaces/parameter-maintenance-gl';
+import { ParameterMainGLService } from 'src/app/services/parameter-maintenance-gl.service';
+import { createOfflineCompileUrlResolver } from '@angular/compiler';
+
+@Component({
+  selector: 'app-parameter-maintenance-gl',
+  templateUrl: './parameter-maintenance-gl.component.html',
+  styleUrls: ['./parameter-maintenance-gl.component.css'],
+})
+export class ParameterMaintenanceGLComponent implements OnInit {
+
+  private destroy$: Subject<void> = new Subject<void>();
+  public inputHelpData: ParameterMainGLInputHelp = new ParameterMainGLInputHelp();
+  public detailsData: ParameterMainGLViewModel = new ParameterMainGLViewModel();
+
+  parameterMaintenanceGLControlForm: FormGroup;
+
+  constructor(
+    private parameterMainGLService: ParameterMainGLService,
+    private houseKeepingService: HouseKeepingService,
+    private spinner: NgxSpinnerService,
+    private toaster: ToastrService
+  ) {}
+
+  ngOnInit(): void {
+    this.initializeForm();
+    this.parameterMainGLService
+      .getParameter()
+      .pipe(takeUntil(this.destroy$))
+      .subscribe((data) => {
+        this.inputHelpData = data;
+
+        this.parameterMaintenanceGLControlForm.patchValue(
+          this.inputHelpData.a2zcsparamdto
+        );
+      });
+  }
+  private initializeForm() {
+    this.parameterMaintenanceGLControlForm = new FormGroup({
+      MemCollectorFlag: new FormControl('0'),
+      MemGroupFlag: new FormControl('0'),
+      OldAccNoFlag: new FormControl('0'),
+      PrmMemApplication1: new FormControl('0'),
+      PrmMemApplication2: new FormControl('0'),
+      PrmLoanApplication1: new FormControl('0'),
+      PrmLoanApplication2: new FormControl('0'),
+      PrmCorrAccType: new FormControl('0'),
+      PrmSMSFont: new FormControl('0'),
+      PrmCSAutoVchCtrl: new FormControl('0'),
+      PrmGLAutoVchCtrl: new FormControl('0'),
+      PrmAutoVchInitializedCS: new FormControl('0'),
+      PrmAutoVchInitializedGL: new FormControl('0'),
+    });
+  }
+
+  public onUpdate() {
+    this.spinner.show();
+    var fValue = this.parameterMaintenanceGLControlForm.value;
+
+    this.parameterMainGLService
+      .update(fValue)
+      .pipe(takeUntil(this.destroy$))
+      .subscribe(
+        (res) => {
+          if (res.Success) {
+            this.spinner.hide();
+            this.toaster.success('Information Updated !', 'Success');
+          }
+        },
+        (err) => {
+          this.spinner.hide();
+          this.toaster.error('Something Went Wrong !', 'Error');
+        }
+      );
+  }
+  public onGetIndexChangeDetails() {
+    this.spinner.show();
+    var fValue = this.parameterMaintenanceGLControlForm.value;
+    debugger;
+    this.parameterMainGLService
+      .GetIndexChangeDetails(fValue)
+      .pipe(takeUntil(this.destroy$))
+      .subscribe((data) => {
+        this.detailsData = data;
+        debugger;
+        this.parameterMaintenanceGLControlForm.patchValue({
+          PrmCSAutoVchCtrl: this.detailsData.PrmCSAutoVchCtrl,
+        });
+        this.spinner.hide();
+      });
+  }
+}

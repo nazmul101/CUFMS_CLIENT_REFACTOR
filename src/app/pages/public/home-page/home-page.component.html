@@ -4,7 +4,7 @@
       <!-- <a href="javascript:void(0);" [routerLink]="item.ModuleNo === 1 ? ['/accounting'] : (item.ModuleNo === 3?  ['/booth']:['/housekeeping'])"  class="dropdown-item notify-item text-center">
         <p class="p-3">{{item.ModuleName}}</p>
       </a> -->
-      <a (click)="getMenuListModule(item)"  class="dropdown-item notify-item text-center">
+      <a (click)="checkProcessStartDate(item)"  class="dropdown-item notify-item text-center">
         <p class="p-3">{{item.ModuleName}}</p>
       </a>
     </div>

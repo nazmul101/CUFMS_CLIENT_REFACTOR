@@ -7,7 +7,7 @@ export interface IDayEndProcessUser{
     IdsLogInTable?:string
 }
 
-export interface IDayEndProcessInputHelp{
+export class IDayEndProcessInputHelp{
     ProcessDate?:string
     HasLoggedinUsers?:boolean
     EndOfDay?:string

@@ -168,6 +168,14 @@
                   <div class="col-md-2">
                     <button type="button" class="btn btn-primary" (click)="onCreate()">Submit</button>
                   </div>
+                  <div class="col-md-3">
+                    <button
+                    type="button"
+                    (click)="ViewImage()"
+                    class="btn btn-primary ml-2">
+                    View Image
+                  </button>
+                  </div>
                 </div>
               </div>
             </div>
@@ -177,10 +185,15 @@
               <div class="card-header bg-primary">
                 <h4 class="card-title text-white mb-0">A/C Information</h4>
               </div>
-              <app-encashment-account-info [accInfo]="accountDetailsData"></app-encashment-account-info>
+              <app-encashment-account-info [accInfo]="accountDetailsData" [accView]="accountViewModel"></app-encashment-account-info>
             </div>
           </div>
         </div>
     
+        <div class="image-popup col-md-3 text-center py-4" *ngIf="imageUrl!=''">
+          <span class="popup-cross" (click)="hideImageModal()">X</span>
+          <img height="250" width="200" src={{imageUrl}} />
+        </div>
+        
     </form>
 </app-accounting-wrapper>

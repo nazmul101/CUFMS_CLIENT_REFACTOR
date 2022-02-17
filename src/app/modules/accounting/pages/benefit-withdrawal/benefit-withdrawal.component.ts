@@ -7,6 +7,7 @@ import { takeUntil } from 'rxjs/operators';
 import { SelectListFilter } from 'src/app/filters/select-list-filter';
 import { InterestWithdrawalService } from 'src/app/services/interest-withdrawal.service';
 import { IInterestAccountDetails, IInterestTransactionModel, InterestAccountViewModel, InterestWithdrawCreateModel, InterestWithdrawDataModel, InterestWithdrawInputHelp } from '../../models/interest-withdrawal.model';
+import { ImageProcessingService } from 'src/app/services/image-processing.service';
 
 
 @Component({
@@ -24,10 +25,12 @@ import { IInterestAccountDetails, IInterestTransactionModel, InterestAccountView
   public accountViewModel:InterestAccountViewModel; 
   public accountDetailsData: IInterestAccountDetails;
   public Transactions: FormArray;
+  imageUrl:string="";
 
   constructor(private fb: FormBuilder,
     private toaster: ToastrService,
     private pService: InterestWithdrawalService,
+    private imageService: ImageProcessingService,
     private spinner: NgxSpinnerService) {
       this.accountDetailsData={Success:true};
   }
@@ -238,6 +241,20 @@ import { IInterestAccountDetails, IInterestTransactionModel, InterestAccountView
        
      });
   }
+
+  ViewImage(){
+    this.spinner.show();
+    var fValue=this.getFormValue();
+    this.imageService.GetMemberImages(this.detailsData.MemberNo,this.detailsData.MemType).pipe(takeUntil(this.destroy$)).subscribe((data) => {
+        this.spinner.hide();
+        this.imageUrl=data.ImagePicture;
+      });
+  }
+
+  hideImageModal() {
+    this.imageUrl = "";
+  }
+
 
   
   }

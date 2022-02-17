@@ -110,6 +110,7 @@ export class AutoProvisionProcessComponent implements OnInit {
         return;
       }
       this.accInfoList = x;
+      this.ProvisionList = []
       this.toastr.success(x.Message);
     }, err => {
       this.spinner.hide();

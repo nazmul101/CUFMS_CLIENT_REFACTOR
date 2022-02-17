@@ -56,6 +56,17 @@ export class WithdrawalDataModel {
   OldAccountNo?: string;
   Transactions: IWithdrawTransactionModel[];
   AccountDetails?: IAccountDetails[];
+  LoanDefaulterList?: LoanDetailsModel[];
+}
+
+export class LoanDetailsModel {
+  AccType: number
+  AccTypeDescription: string
+  AccLastTrnDateU: string
+  CurrDuePrincAmt: number
+  CurrDueIntAmt: number
+  CurrPenalAmt: number
+  TotalDueAmt: number
 }
 export class WithdrawalInputHelpViewModel extends WithdrawalViewModel {
   AccountTypeList: IdDescription[];
@@ -141,7 +152,7 @@ export interface IWithdrawCreate {
   TotalAmount?: number;
   AccountDetails?: IAccountDetails;
   AccProductGLCode?: number;
-  TrnAmount?:number;
+  TrnAmount?: number;
   Transactions: IWithdrawTransactionModel[];
 }
 

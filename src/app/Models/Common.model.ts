@@ -41,3 +41,21 @@ export interface MenuList {
   MenuName: String,
   MenuParentNo: Number
 }
+
+
+export interface IProcessStartDateModel{
+  Success?:boolean
+  OpenPopup?:boolean
+  Message?:string
+  LastTransactionDate?:string
+  NewProcessDate?:string
+  LastYear?:number
+  NewYear?:number
+  PrevProcessDate?:string
+  ChangeProcessDate?:string
+  StartOfDay?:string
+  ChangeNotes?:string
+  HolidayType?:number
+  HolidayTypeDescription?:string
+  NewProcessDateShort?:string
+}

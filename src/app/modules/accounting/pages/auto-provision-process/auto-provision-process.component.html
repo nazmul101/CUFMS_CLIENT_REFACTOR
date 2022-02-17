@@ -29,7 +29,7 @@
             
             <div class="buttons col-md-11">
                 <button *ngIf="accInfoList.ShowCalculateButton" type="button" class="btn" (click)="CalculateAndProvisionListHandler()">Calculate</button>
-                <button type="button" class="btn" (click)="PostProvision()">Post</button>
+                <button *ngIf="ProvisionList.length != 0 " type="button" class="btn" (click)="PostProvision()">Post</button>
                 <button *ngIf="accInfoList.ShowReverseButton" type="button" class="btn" (click)="ReverseProvision()">Reverse</button>
                 <button type="button" class="btn" >Print</button>
               </div>

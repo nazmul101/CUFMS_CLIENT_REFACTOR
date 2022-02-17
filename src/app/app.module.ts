@@ -22,6 +22,7 @@ import { StoreDevtoolsModule } from '@ngrx/store-devtools';
 import { environment } from '../environments/environment';
 import { EffectsModule } from '@ngrx/effects';
 import { UserEffects } from './effects/user.effects';
+import { DayStartProcessComponent } from './pages/public/day-start-process/day-start-process.component';
 
 @NgModule({
   declarations: [
@@ -30,6 +31,7 @@ import { UserEffects } from './effects/user.effects';
     NavigationComponent,
     FooterComponent,
     MainWrapperComponent,
+    DayStartProcessComponent,
   ],
   imports: [
     BrowserModule,

@@ -110,6 +110,7 @@ OnVoucherNoChange():void{
     this.spinner.hide();
     if(!data.Success){
       this.toaster.warning(data.Message);
+      this.adjustmentForm.controls['VoucherNo'].setValue('');
     }
   });
 }
@@ -136,6 +137,8 @@ onAccountTypeChange(value:number):void{
 }
 
 onTransTypeChange(value:number):void{
+  console.log("this is transaction type", this.inputHelpData.TransactionTypeList)
+  console.log("Event value", value)
 
   var item= new SelectListFilter().getItem(this.inputHelpData.TransactionTypeList,value);
   this.adjustmentForm.controls['TransactionTypeId'].setValue(item!=null?item.Id:0);
