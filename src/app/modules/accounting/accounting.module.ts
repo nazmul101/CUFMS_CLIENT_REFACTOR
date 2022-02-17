@@ -119,8 +119,10 @@ import { CsDailyTransactionReportComponent } from './pages/reports/cs-daily-tran
 import { LoanPaymentScheduleComponent } from './pages/loan-payment-schedule/loan-payment-schedule.component';
 import { CsVerifyDailyTransactionComponent } from './pages/cs-verify-daily-transaction/cs-verify-daily-transaction.component';
 import { DailyReverseCsTransactionComponent } from './pages/daily-reverse-cs-transaction/daily-reverse-cs-transaction.component';
+import { CsLoanRescheduleComponent } from './pages/cs-loan-reschedule/cs-loan-reschedule.component';
 import { FinalAccountsReportComponent } from './pages/reports/final-accounts-report/final-accounts-report.component';
 import { DayEndProcessComponent } from './pages/day-end-process/day-end-process.component';
+
 
 @NgModule({
   declarations: [
@@ -239,8 +241,9 @@ import { DayEndProcessComponent } from './pages/day-end-process/day-end-process.
     LoanPaymentScheduleComponent,
     CsVerifyDailyTransactionComponent,
     DailyReverseCsTransactionComponent,
+    CsLoanRescheduleComponent,
     FinalAccountsReportComponent,
-    DayEndProcessComponent,
+    DayEndProcessComponent
   ],
   imports: [
     CommonModule,

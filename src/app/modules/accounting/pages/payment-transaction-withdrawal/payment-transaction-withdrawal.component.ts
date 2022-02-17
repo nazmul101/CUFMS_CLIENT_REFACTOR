@@ -30,6 +30,7 @@ import { PaymentWithdrawalEventService } from '../../services/payment-withdrawal
 import { AddNomineeComponent } from '../approve-member-application/auto-new-account-openning/add-nominee/add-nominee.component';
 import { ChequeBookCounterComponent } from '../counter-cheque-book/cheque-book-counter/cheque-book-counter.component';
 import { CounterChequeBookComponent } from '../counter-cheque-book/counter-cheque-book.component';
+import { ImageProcessingService } from 'src/app/services/image-processing.service';
 
 @Component({
   selector: 'app-payment-transaction-withdrawal',
@@ -49,11 +50,13 @@ export class PaymentTransactionWithdrawalComponent
   hideDiv: boolean = false;
   showModal: boolean = false;
   trnHistoryData = [];
+  LoanDefaulterList = [];
   totalAmount:any;
   availableAmount:any;
   ledgerBalance:any;
 
   public Transactions: FormArray;
+  imageUrl:string="";
 
   public withdrawalViewModel = new WithdrawalViewModel();
   constructor(
@@ -62,7 +65,8 @@ export class PaymentTransactionWithdrawalComponent
     private pService: PaymentWithdrawalService,
     private modalService: NgbModal,
     private spinner: NgxSpinnerService,
-    private aService: AccountingService
+    private aService: AccountingService,
+    private imageService: ImageProcessingService
   ) {
     this.detailsData = {
       Success: true,
@@ -197,6 +201,7 @@ export class PaymentTransactionWithdrawalComponent
         console.log('this is member change response', data);
         this.spinner.hide();
         this.detailsData = data;
+        this.LoanDefaulterList = data.LoanDefaulterList ?? [];
         this.paymentWithdrawalForm.controls['OldAccountNo'].setValue(
           data.OldAccountNo
         );
@@ -248,13 +253,16 @@ export class PaymentTransactionWithdrawalComponent
     fValue.MemType = this.detailsData.MemType;
     this.spinner.show();
     //  var fValue = this.getFormValue();
-    console.log('This is voucher change value', fValue);
+    console.log('this.detailsData', this.detailsData);
     this.pService
       .onVoucherNoChange(fValue)
       .pipe(takeUntil(this.destroy$))
       .subscribe((data: any) => {
         this.spinner.hide();
-        console.log('This is response data', data);
+        if(!data.Success){
+          this.toaster.warning(data.Message);
+          return;
+        }
         this.Transactions.removeAt(0);
         data.Transactions.forEach((x) => {
           this.addItem(x);
@@ -276,13 +284,9 @@ export class PaymentTransactionWithdrawalComponent
           }
           this.ledgerBalance = temp2;
           this.availableAmount = Number(temp) + Number(x.TrnAmount);
-          if (this.availableAmount > temp2) {
-            alert('Insufficient Balance');
+          if (data.DivChqBookMSG) {
+            this.showModal = true;
           } else {
-            if (data.DivChqBookMSG) {
-              this.showModal = true;
-            } else {
-            }
           }
         });
 
@@ -362,5 +366,19 @@ export class PaymentTransactionWithdrawalComponent
   hideModal() {
     this.showModal = false;
     this.paymentWithdrawalForm.controls['VoucherOrChqNo'].setValue('');
+  }
+
+  hideImageModal() {
+    this.imageUrl = "";
+  }
+
+
+  ViewImage(){
+    this.spinner.show();
+    var fValue=this.getFormValue();
+    this.imageService.GetMemberImages(fValue.MemberNo,this.detailsData.MemType).pipe(takeUntil(this.destroy$)).subscribe((data) => {
+        this.spinner.hide();
+        this.imageUrl=data.ImagePicture;
+      });
   }
 }

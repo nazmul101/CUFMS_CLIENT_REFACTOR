@@ -61,7 +61,7 @@
             </div>
 
             <div class="form-group row">
-              <label class="col-md-3 col-form-label">Member No. :</label>
+              <label class="col-md-3 col-form-label">Member No. :<span class="text-danger">*</span></label>
               <div class="col-md-2">
                 <input
                   type="text"
@@ -76,7 +76,7 @@
             </div>
 
             <div class="form-group row">
-              <label class="col-md-3 col-form-label">Account No :</label>
+              <label class="col-md-3 col-form-label">Account No :<span class="text-danger">*</span></label>
               <div class="col-md-4">
                 <input
                   type="text"
@@ -254,6 +254,7 @@
                 </button>
                 <button
                 type="button"
+                (click)="ViewImage()"
                 class="btn btn-primary ml-2">
                 View Image
               </button>
@@ -262,6 +263,7 @@
           </div>
         </div>
       </div>
+     
       <div class="col-xl-4 col-md-4">
         <div class="card">
           <div class="card-header bg-primary">
@@ -274,8 +276,16 @@
                 <div class="col-form-label">{{ detailsData.AccountNo }}</div>
               </div>
             </div>
-            <div class="form-group row">
+            <div class="form-group row" *ngIf="accountViewModel?.AccTypeClass == 1">
               <label class="col-md-6 col-form-label">Ledger Balance :</label>
+              <div class="col-md-6">
+                <div class="col-form-label">
+                  {{ detailsData.LadgerBalance }}
+                </div>
+              </div>
+            </div>
+            <div class="form-group row" *ngIf="accountViewModel?.AccTypeClass == 6">
+              <label class="col-md-6 col-form-label">Outstanding Bal :</label>
               <div class="col-md-6">
                 <div class="col-form-label">
                   {{ detailsData.LadgerBalance }}
@@ -304,18 +314,37 @@
                 <div class="col-form-label">{{ detailsData.OpenDate }}</div>
               </div>
             </div>
+            
+            <div class="form-group row" *ngIf="accountViewModel?.AccTypeClass == 6">
+              <label class="col-md-6 col-form-label">Sanction Amount :</label>
+              <div class="col-md-6">
+                <div class="col-form-label">{{ detailsData.LoanAmount }}</div>
+              </div>
+            </div>
+            <div class="form-group row" *ngIf="accountViewModel?.AccTypeClass == 6">
+              <label class="col-md-6 col-form-label">Avaiable Limit Amount :</label>
+              <div class="col-md-6">
+                <div class="col-form-label">{{ detailsData.AvailLimit }}</div>
+              </div>
+            </div>
+            <div class="form-group row" *ngIf="accountViewModel?.AccTypeClass == 6">
+              <label class="col-md-6 col-form-label">Interest Rate :</label>
+              <div class="col-md-6">
+                <div class="col-form-label">{{ detailsData.InterestRate }}</div>
+              </div>
+            </div>
+            <div class="form-group row" *ngIf="accountViewModel?.AccTypeClass == 1">
+              <label class="col-md-6 col-form-label">Lien Amount :</label>
+              <div class="col-md-6">
+                <div class="col-form-label">{{ detailsData.LienAmt }}</div>
+              </div>
+            </div>
             <div class="form-group row">
               <label class="col-md-6 col-form-label"
                 >Last Transaction Date :</label
               >
               <div class="col-md-6">
                 <div class="col-form-label">{{ detailsData.LastTrnDate }}</div>
-              </div>
-            </div>
-            <div class="form-group row">
-              <label class="col-md-6 col-form-label">Lien Amount :</label>
-              <div class="col-md-6">
-                <div class="col-form-label">{{ detailsData.LienAmt }}</div>
               </div>
             </div>
             <div class="form-group row">
@@ -348,6 +377,12 @@
         </div>
       </div>
     </div>
+   
+      <div class="image-popup col-md-3 text-center py-4" *ngIf="imageUrl!=''">
+        <span class="popup-cross" (click)="hideImageModal()">X</span>
+        <img height="250" width="200" src={{imageUrl}} />
+      </div>
+    
     <div class="popup col-md-5 text-center py-4" *ngIf="showModal">
       <p>Cheque No. Not Available</p>
       <p>Do You Want To Issue New Chq. Book ?</p>
@@ -377,6 +412,31 @@
         <td>{{ item.TrnType }}</td>
         <td>{{ item.GLDebitAmt }}</td>
         <td>{{ item.Discription }}</td>
+      </tr>
+    </table>
+  </div>
+  <div
+    *ngIf="LoanDefaulterList.length != 0"
+    class="mx-auto mt-1 mt-5 col-md-7 set-height"
+  >
+    <table id="Data">
+      <tr>
+        <th>A/C Type.</th>
+        <th>Name of A/C Type</th>
+        <th>TrnDate</th>
+        <th>Princ. Amt</th>
+        <th>Int. Amt</th>
+        <th>Penal Amt</th>
+        <th>Total Amt</th>
+      </tr>
+      <tr *ngFor="let item of LoanDefaulterList">
+        <td>{{ item.AccType }}</td>
+        <td>{{ item.AccTypeDescription }}</td>
+        <td>{{ item.AccLastTrnDateU }}</td>
+        <td>{{ item.CurrDuePrincAmt }}</td>
+        <td>{{ item.CurrDueIntAmt }}</td>
+        <td>{{ item.CurrPenalAmt }}</td>
+        <td>{{ item.TotalDueAmt }}</td>
       </tr>
     </table>
   </div>
