@@ -82,14 +82,14 @@ export class FinalAccountsReportComponent implements OnInit, OnDestroy {
 
   private initializeForm() {
     this.FinalAccountsReportForm = new FormGroup({
-      rbLayer: new FormControl('0'),
+      rbLayer: new FormControl('4'),
 
       IssueFromDate: new FormControl(''),
       IssueToDate: new FormControl(''),
 
-      rbReportName: new FormControl(''),
+      rbReportName: new FormControl('1'),
 
-      chbShowZero: new FormControl('true'),
+      chbShowZero: new FormControl(false),
       // rbAccNoWise: new FormControl('1'),
     });
   }

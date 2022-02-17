@@ -7,50 +7,51 @@ import {
   HouseKeepingRoutingModule,
   routingComponents,
 } from './house-keeping-routing.module';
-import { ProfessionalCodeComponent } from './professional-code/professional-code.component';
-import { NationalityCodeComponent } from './nationality-code/nationality-code.component';
-import { AccountStatusComponent } from './account-status/account-status.component';
-import { TransactionTypeComponent } from './transaction-type/transaction-type.component';
-import { NatureCodeComponent } from './nature-code/nature-code.component';
-import { LoanSecurityCodeComponent } from './loan-security-code/loan-security-code.component';
-import { LoanPurposeComponent } from './loan-purpose/loan-purpose.component';
-import { TransactionPayTypeComponent } from './transaction-pay-type/transaction-pay-type.component';
-import { SectionCodeComponent } from './section-code/section-code.component';
-import { DepartmentCodeComponent } from './department-code/department-code.component';
-import { LoanRejectedNoteComponent } from './loan-rejected-note/loan-rejected-note.component';
-import { LoanVerifyNoteComponent } from './loan-verify-note/loan-verify-note.component';
-import { LoanApprovedNoteComponent } from './loan-approved-note/loan-approved-note.component';
-import { MemberRejectNoteComponent } from './member-reject-note/member-reject-note.component';
-import { MemberVerifyNoteComponent } from './member-verify-note/member-verify-note.component';
-import { MemberApprovedNoteComponent } from './member-approved-note/member-approved-note.component';
-import { AddNewUserComponent } from './add-new-user/add-new-user.component';
-import { ParameterSlabReportComponent } from './parameter-slab-report/parameter-slab-report.component';
-import { GenerateUserMenuAccessibilityComponent } from './generate-user-menu-accessibility/generate-user-menu-accessibility.component';
-import { InitializeUserIdComponent } from './initialize-user-id/initialize-user-id.component';
-import { ResetUserPasswardComponent } from './reset-user-passward/reset-user-passward.component';
-import { UserTransactionLimitAccessibilityComponent } from './user-transaction-limit-accessibility/user-transaction-limit-accessibility.component';
-import { AccountTypeMaintenanceComponent } from './account-type-maintenance/account-type-maintenance.component';
-import { EditUserIdComponent } from './edit-user-id/edit-user-id.component';
-import { ParameterMaintenanceGLComponent } from './parameter-maintenance-gl/parameter-maintenance-gl.component';
-import { ServiceTypeCodeMaintenanceComponent } from './service-type-code-maintenance/service-type-code-maintenance.component';
-import { ParameterMaintenanceSysComponent } from './parameter-maintenance-sys/parameter-maintenance-sys.component';
-import { ParameterMaintenanceGledgerComponent } from './parameter-maintenance-gledger/parameter-maintenance-gledger.component';
-import { ParameterMaintenanceEmailComponent } from './parameter-maintenance-email/parameter-maintenance-email.component';
-import { FieldsSetupMaintenanceComponent } from './fields-setup-maintenance/fields-setup-maintenance.component';
-import { RecordsControlMaintenanceComponent } from './records-control-maintenance/records-control-maintenance.component';
-import { AccountOpenControlMaintenanceComponent } from './account-open-control-maintenance/account-open-control-maintenance.component';
-import { TransactionCodeMaintenanceComponent } from './transaction-code-maintenance/transaction-code-maintenance.component';
-import { ParameterControlMaintenanceComponent } from './parameter-control-maintenance/parameter-control-maintenance.component';
-import { ParameterMaintenanceCustomerServiceComponent } from './parameter-maintenance-customer-service/parameter-maintenance-customer-service.component';
+import { ProfessionalCodeComponent } from './pages/professional-code/professional-code.component';
+import { NationalityCodeComponent } from './pages/nationality-code/nationality-code.component';
+import { AccountStatusComponent } from './pages/account-status/account-status.component';
+import { TransactionTypeComponent } from './pages/transaction-type/transaction-type.component';
+import { NatureCodeComponent } from './pages/nature-code/nature-code.component';
+import { LoanSecurityCodeComponent } from './pages/loan-security-code/loan-security-code.component';
+import { LoanPurposeComponent } from './pages/loan-purpose/loan-purpose.component';
+import { TransactionPayTypeComponent } from './pages/transaction-pay-type/transaction-pay-type.component';
+import { SectionCodeComponent } from './pages/section-code/section-code.component';
+import { DepartmentCodeComponent } from './pages/department-code/department-code.component';
+import { LoanRejectedNoteComponent } from './pages/loan-rejected-note/loan-rejected-note.component';
+import { LoanVerifyNoteComponent } from './pages/loan-verify-note/loan-verify-note.component';
+import { LoanApprovedNoteComponent } from './pages/loan-approved-note/loan-approved-note.component';
+import { MemberRejectNoteComponent } from './pages/member-reject-note/member-reject-note.component';
+import { MemberVerifyNoteComponent } from './pages/member-verify-note/member-verify-note.component';
+import { MemberApprovedNoteComponent } from './pages/member-approved-note/member-approved-note.component';
+import { AddNewUserComponent } from './pages/add-new-user/add-new-user.component';
+import { ParameterSlabReportComponent } from './pages/parameter-slab-report/parameter-slab-report.component';
+import { GenerateUserMenuAccessibilityComponent } from './pages/generate-user-menu-accessibility/generate-user-menu-accessibility.component';
+import { InitializeUserIdComponent } from './pages/initialize-user-id/initialize-user-id.component';
+import { ResetUserPasswardComponent } from './pages/reset-user-passward/reset-user-passward.component';
+import { UserTransactionLimitAccessibilityComponent } from './pages/user-transaction-limit-accessibility/user-transaction-limit-accessibility.component';
+import { AccountTypeMaintenanceComponent } from './pages/account-type-maintenance/account-type-maintenance.component';
+import { EditUserIdComponent } from './pages/edit-user-id/edit-user-id.component';
+import { ParameterMaintenanceGLComponent } from './pages/parameter-maintenance-gl/parameter-maintenance-gl.component';
+import { ServiceTypeCodeMaintenanceComponent } from './pages/service-type-code-maintenance/service-type-code-maintenance.component';
+import { ParameterMaintenanceSysComponent } from './pages/parameter-maintenance-sys/parameter-maintenance-sys.component';
+import { ParameterMaintenanceGledgerComponent } from './pages/parameter-maintenance-gledger/parameter-maintenance-gledger.component';
+import { ParameterMaintenanceEmailComponent } from './pages/parameter-maintenance-email/parameter-maintenance-email.component';
+import { FieldsSetupMaintenanceComponent } from './pages/fields-setup-maintenance/fields-setup-maintenance.component';
+import { RecordsControlMaintenanceComponent } from './pages/records-control-maintenance/records-control-maintenance.component';
+import { AccountOpenControlMaintenanceComponent } from './pages/account-open-control-maintenance/account-open-control-maintenance.component';
+import { TransactionCodeMaintenanceComponent } from './pages/transaction-code-maintenance/transaction-code-maintenance.component';
+import { ParameterControlMaintenanceComponent } from './pages/parameter-control-maintenance/parameter-control-maintenance.component';
+import { ParameterMaintenanceCustomerServiceComponent } from './pages/parameter-maintenance-customer-service/parameter-maintenance-customer-service.component';
 import { BsDatepickerModule } from 'ngx-bootstrap/datepicker';
-import { SlabMaintainLoanComponent } from './slab-maintain/slab-maintain-loan/slab-maintain-loan.component';
-import { SlabMaintainDepositAndSchemeComponent } from './slab-maintain/slab-maintain-deposit-and-scheme/slab-maintain-deposit-and-scheme.component';
-import { ParameterMaintenanceLoanSuretyComponent } from './parameter-maintenance-loan-surety/parameter-maintenance-loan-surety.component';
-import { ParameterMaintenanceMutualAidServiceComponent } from './parameter-maintenance-mutual-aid-service/parameter-maintenance-mutual-aid-service.component';
-import { ParameterMaintenanceSmsControlComponent } from './parameter-maintenance-sms-control/parameter-maintenance-sms-control.component';
-import { ParameterMaintenanceInterestCalculationComponent } from './parameter-maintenance-interest-calculation/parameter-maintenance-interest-calculation.component';
-import { ParameterMaintenanceDividendCalculationComponent } from './parameter-maintenance-dividend-calculation/parameter-maintenance-dividend-calculation.component';
-import { ParameterMaintenanceRebateCalculationComponent } from './parameter-maintenance-rebate-calculation/parameter-maintenance-rebate-calculation.component';
+import { SlabMaintainLoanComponent } from './pages/slab-maintain/slab-maintain-loan/slab-maintain-loan.component';
+import { SlabMaintainDepositAndSchemeComponent } from './pages/slab-maintain/slab-maintain-deposit-and-scheme/slab-maintain-deposit-and-scheme.component';
+import { ParameterMaintenanceLoanSuretyComponent } from './pages/parameter-maintenance-loan-surety/parameter-maintenance-loan-surety.component';
+import { ParameterMaintenanceMutualAidServiceComponent } from './pages/parameter-maintenance-mutual-aid-service/parameter-maintenance-mutual-aid-service.component';
+import { ParameterMaintenanceSmsControlComponent } from './pages/parameter-maintenance-sms-control/parameter-maintenance-sms-control.component';
+import { ParameterMaintenanceInterestCalculationComponent } from './pages/parameter-maintenance-interest-calculation/parameter-maintenance-interest-calculation.component';
+import { ParameterMaintenanceDividendCalculationComponent } from './pages/parameter-maintenance-dividend-calculation/parameter-maintenance-dividend-calculation.component';
+import { ParameterMaintenanceRebateCalculationComponent } from './pages/parameter-maintenance-rebate-calculation/parameter-maintenance-rebate-calculation.component';
+import { HolidayTypeComponent } from './pages/holiday-setup/holiday-type/holiday-type.component';
 
 @NgModule({
   declarations: [
@@ -98,6 +99,7 @@ import { ParameterMaintenanceRebateCalculationComponent } from './parameter-main
     ParameterMaintenanceInterestCalculationComponent,
     ParameterMaintenanceDividendCalculationComponent,
     ParameterMaintenanceRebateCalculationComponent,
+    HolidayTypeComponent,
   ],
   imports: [
     CommonModule,
