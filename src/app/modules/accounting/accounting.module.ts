@@ -122,6 +122,7 @@ import { DailyReverseCsTransactionComponent } from './pages/daily-reverse-cs-tra
 import { CsLoanRescheduleComponent } from './pages/cs-loan-reschedule/cs-loan-reschedule.component';
 import { FinalAccountsReportComponent } from './pages/reports/final-accounts-report/final-accounts-report.component';
 import { DayEndProcessComponent } from './pages/day-end-process/day-end-process.component';
+import { LoanTimeAllowanceComponent } from './pages/loan-time-allowance/loan-time-allowance.component';
 import { MemberPictureAuthorizationComponent } from './pages/member-picture-authorization/member-picture-authorization.component';
 import { MemberSignatureAuthorizationComponent } from './pages/member-signature-authorization/member-signature-authorization.component';
 import { MemberReferancePictureAuthorizationComponent } from './pages/member-referance-picture-authorization/member-referance-picture-authorization.component';
@@ -255,6 +256,7 @@ import { VoucherSearchReportComponent } from './pages/reports/voucher-search-rep
     CsLoanRescheduleComponent,
     FinalAccountsReportComponent,
     DayEndProcessComponent,
+    LoanTimeAllowanceComponent,
   ],
   imports: [
     CommonModule,
