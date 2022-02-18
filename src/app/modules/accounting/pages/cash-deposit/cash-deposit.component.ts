@@ -32,6 +32,7 @@ export class CashDepositComponent implements OnInit, OnDestroy {
   public accountDetailsData: ICashDepositAccountDetails;
   public DepositedAccountList: FormArray;
   showModal: boolean = false;
+  showPensionMessage: boolean = false;
   uniq_values = [];
   orginal_data: any[] = [];
   atyclass1: boolean = false;
@@ -137,10 +138,31 @@ export class CashDepositComponent implements OnInit, OnDestroy {
           this.atyclass2 = false;
           this.atyclass3 = false;
           this.atyclass4 = false;
-          this.detailsData.DepositTransactions = data;
+          if (!data.Success) {
+            this.toaster.warning(data.Message);
+            return;
+          }
+          this.detailsData.DepositTransactions = data.DepositTransactions;
+          this.showPensionMessage = data.ShowPensionAdvanceMessage ? true : false;
           // //variables for dup check
-          this.ReloadRepositList(data);
-          this.getAccountDetails(x.AccNo);
+          this.ReloadRepositList(data.DepositTransactions);
+          //this.getAccountDetails(data.AccountDetails);
+          this.accountDetailsData = data.AccountDetails;
+          if (this.accountDetailsData.AccAtyClass == 1) {
+            this.atyclass1 = true;
+          }
+          else if (this.accountDetailsData.AccAtyClass == 2) {
+            this.atyclass1 = true;
+            this.atyclass2 = true;
+          }
+          else if (this.accountDetailsData.AccAtyClass == 6) {
+            this.atyclass1 = true;
+            this.atyclass3 = true;
+          }
+          else if (this.accountDetailsData.AccAtyClass == 7) {
+            this.atyclass1 = true;
+            this.atyclass4 = true;
+          }
 
         });
       x.Selected = false;
@@ -290,12 +312,21 @@ export class CashDepositComponent implements OnInit, OnDestroy {
         });
     }
   }
+  PensionModalYes() {
+    this.showPensionMessage = false;
+  }
+  PensionModalNo() {
+    this.showPensionMessage = false;
+    this.ReloadRepositList([])
+  }
 
   modalNo() {
     this.showModal = false;
     this.cashDepositForm.controls['VoucherNo'].setValue('');
     this.toaster.warning('Please Input Another Voucher No.');
   }
+
+
 
   modalYes() {
     this.cashDepositForm.controls['TrnMode'].setValue(1);
