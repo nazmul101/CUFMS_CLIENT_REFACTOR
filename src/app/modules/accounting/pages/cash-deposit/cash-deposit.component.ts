@@ -34,7 +34,7 @@ export class CashDepositComponent implements OnInit, OnDestroy {
   showModal: boolean = false;
   uniq_values = [];
   orginal_data: any[] = [];
-  atyclass1:boolean = false;
+  atyclass1: boolean = false;
   atyclass2: boolean = false;
   atyclass3: boolean = false;
   atyclass4: boolean = false;
@@ -109,11 +109,8 @@ export class CashDepositComponent implements OnInit, OnDestroy {
   }
 
   public setFromGlHelp(x: ICashDepositTransactionModel): void {
-    console.log("Details Data",this.detailsData);
-    console.log('This is account info', this.accountDetailsData);
- 
+
     x.Selected = true;
-    console.log("this is details account data",x);
     this.cashDepositForm.controls['GLCodeHelp'].setValue(false);
     this.detailsData.GLCashCode = this.inputHelpData.UserCashCode;
     this.detailsData.VoucherNo = this.cashDepositForm.value.VoucherNo;
@@ -123,7 +120,7 @@ export class CashDepositComponent implements OnInit, OnDestroy {
       if (!selectedCode) {
         this.uniq_values.push(
           this.detailsData.DepositTransactions[
-            this.detailsData.DepositTransactions.length - 2
+          this.detailsData.DepositTransactions.length - 2
           ]
         );
       } else {
@@ -136,8 +133,11 @@ export class CashDepositComponent implements OnInit, OnDestroy {
         .SelectAccountFromHelp(this.detailsData)
         .pipe(takeUntil(this.destroy$))
         .subscribe((data) => {
+          this.atyclass1 = false;
+          this.atyclass2 = false;
+          this.atyclass3 = false;
+          this.atyclass4 = false;
           this.detailsData.DepositTransactions = data;
-          console.log('This is data', data);
           // //variables for dup check
           this.ReloadRepositList(data);
           this.getAccountDetails(x.AccNo);
@@ -246,16 +246,16 @@ export class CashDepositComponent implements OnInit, OnDestroy {
 
   onAmountChange(i: number, x: FormGroup): void {
     var item = x.value as ICashDepositTransactionModel;
-    console.log(this.detailsData.DepositTransactions[i].TrnAmount )
+    console.log(this.detailsData.DepositTransactions[i].TrnAmount)
     if (item.TrnAmount < this.detailsData.DepositTransactions[i].TrnAmount) {
       alert('Invalid Amount');
     } else {
-    this.detailsData.DepositTransactions[i].Selected = true;
-    this.detailsData.DepositTransactions[i].TrnAmount = item.TrnAmount;
-    this.detailsData.GLCashCode = this.inputHelpData.UserCashCode;
-    console.log('This is details data', this.detailsData);
-    console.log(item.TrnAmount, '||', this.detailsData.DepositTransactions[i].TrnAmount)
-   
+      this.detailsData.DepositTransactions[i].Selected = true;
+      this.detailsData.DepositTransactions[i].TrnAmount = item.TrnAmount;
+      this.detailsData.GLCashCode = this.inputHelpData.UserCashCode;
+      console.log('This is details data', this.detailsData);
+      console.log(item.TrnAmount, '||', this.detailsData.DepositTransactions[i].TrnAmount)
+
       this.pService
         .onAmountChange(this.detailsData)
         .pipe(takeUntil(this.destroy$))
@@ -322,19 +322,19 @@ export class CashDepositComponent implements OnInit, OnDestroy {
       .pipe(takeUntil(this.destroy$))
       .subscribe((data) => {
         this.accountDetailsData = data;
-        console.log("this is expected data",data);   
-        if(this.accountDetailsData.AccAtyClass == 1){
+        console.log("this is expected data", data);
+        if (this.accountDetailsData.AccAtyClass == 1) {
           this.atyclass1 = true;
         }
-        else if(this.accountDetailsData.AccAtyClass == 2){
+        else if (this.accountDetailsData.AccAtyClass == 2) {
           this.atyclass1 = true;
           this.atyclass2 = true;
         }
-        else if(this.accountDetailsData.AccAtyClass == 6){
+        else if (this.accountDetailsData.AccAtyClass == 6) {
           this.atyclass1 = true;
           this.atyclass3 = true;
         }
-        else if(this.accountDetailsData.AccAtyClass == 7){
+        else if (this.accountDetailsData.AccAtyClass == 7) {
           this.atyclass1 = true;
           this.atyclass4 = true;
         }

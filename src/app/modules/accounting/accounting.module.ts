@@ -123,6 +123,12 @@ import { CsLoanRescheduleComponent } from './pages/cs-loan-reschedule/cs-loan-re
 import { FinalAccountsReportComponent } from './pages/reports/final-accounts-report/final-accounts-report.component';
 import { DayEndProcessComponent } from './pages/day-end-process/day-end-process.component';
 import { LoanTimeAllowanceComponent } from './pages/loan-time-allowance/loan-time-allowance.component';
+import { MemberPictureAuthorizationComponent } from './pages/member-picture-authorization/member-picture-authorization.component';
+import { MemberSignatureAuthorizationComponent } from './pages/member-signature-authorization/member-signature-authorization.component';
+import { MemberReferancePictureAuthorizationComponent } from './pages/member-referance-picture-authorization/member-referance-picture-authorization.component';
+import { VerifyMemberSignatureCardComponent } from './pages/verify-member-signature-card/verify-member-signature-card.component';
+import { VoucherSearchReportComponent } from './pages/reports/voucher-search-report/voucher-search-report.component';
+
 
 @NgModule({
   declarations: [
@@ -241,6 +247,12 @@ import { LoanTimeAllowanceComponent } from './pages/loan-time-allowance/loan-tim
     LoanPaymentScheduleComponent,
     CsVerifyDailyTransactionComponent,
     DailyReverseCsTransactionComponent,
+    DayEndProcessComponent,
+    MemberPictureAuthorizationComponent,
+    MemberSignatureAuthorizationComponent,
+    MemberReferancePictureAuthorizationComponent,
+    VerifyMemberSignatureCardComponent,
+    VoucherSearchReportComponent,
     CsLoanRescheduleComponent,
     FinalAccountsReportComponent,
     DayEndProcessComponent,

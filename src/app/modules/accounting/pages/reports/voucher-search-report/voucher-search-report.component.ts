@@ -1,0 +1,160 @@
+import { Component, OnDestroy, OnInit } from '@angular/core';
+import { NgxSpinnerService } from 'ngx-spinner';
+import { first, takeUntil } from 'rxjs/operators';
+import { SafeResourceUrl, DomSanitizer } from '@angular/platform-browser';
+import { environment } from 'src/environments/environment';
+import { Subject } from 'rxjs';
+import { ReportCommonService } from 'src/app/services/report-common.service';
+import { ReportCommonModel,ReportKeyValue } from 'src/app/Models/report-common.model';
+import { ReportEnum } from 'src/app/enums/report-enum';
+import { FormGroup, FormControl } from '@angular/forms';
+import { VoucherSearchReportComponentService } from 'src/app/services/voucher-search-report.service';
+import { DatePipe } from '@angular/common';
+
+@Component({
+  selector: 'app-voucher-search-report',
+  templateUrl: './voucher-search-report.component.html',
+  styleUrls: ['./voucher-search-report.component.css']
+})
+export class VoucherSearchReportComponent implements OnInit, OnDestroy  {
+  private destroy$: Subject<void> = new Subject<void>();
+  private reportModel: ReportCommonModel=new ReportCommonModel();
+  iFrameUrl: SafeResourceUrl;
+  displayIFrame = false;
+  GLTransactionVchForm: FormGroup;
+  memInfo = [];
+  url: any;
+  msg = '';
+  VoucherReportForm: FormGroup;
+  voucherList:any[];
+
+
+  constructor(private spinner: NgxSpinnerService,
+    private sanitizer: DomSanitizer,
+    public datepipe: DatePipe,
+    private voucherService:VoucherSearchReportComponentService,
+    private aService:ReportCommonService) { 
+      this.reportModel.ReportName="CSVoucherSearchList";
+      this.reportModel.Values=[]; 
+    }
+
+  ngOnInit(): void {
+    this.initializeForm();
+    
+  }
+  private initializeForm() {
+    this.VoucherReportForm = new FormGroup({
+      CustomerServiceRb:new FormControl("1"),
+      
+      VoucherDate: new FormControl(''),
+      VoucherNo: new FormControl('0')
+    });
+  this.pageLoad();
+}
+public searchButtonClick()
+{
+  var fv = this.VoucherReportForm.value;
+  var dataD = this.VoucherReportForm.value.VoucherDate.toString();
+  console.log(dataD.length);
+  if(dataD.length>10){
+    var value = this.datepipe.transform(fv.VoucherDate, 'dd-MM-yyyy');
+    this.VoucherReportForm.value.VoucherDate = this.voucherService.convertDateToString(value);
+    console.log(this.voucherService.convertDateToString(value))
+    dataD = this.voucherService.convertDateToString(value);
+  }
+  this.voucherService.VoucherSearchButton(dataD,this.VoucherReportForm.value.CustomerServiceRb).pipe(first()).subscribe((data:any)=>
+  {
+    console.log(data);
+    this.voucherList = data;
+  })
+}
+public pageLoad()
+{
+  this.voucherService.VoucherSearchReportPageLoad().pipe(first()).subscribe((data:any)=>{
+    console.log(data);
+    this.VoucherReportForm.controls['VoucherDate'].setValue(data.VoucherDate);
+  })
+
+}
+  
+
+
+  ngOnDestroy(): void {
+    this.destroy$.next();
+    this.destroy$.complete();
+  }
+  
+
+  // dateChange(){
+  //   var fv = this.VoucherReportForm.value;
+  //   var value = this.datepipe.transform(fv.ApplicationDate, 'dd-MM-yyyy');
+  //   this.VoucherReportForm.value.ApplicationDate = this.voucherService.convertDateToString(value);
+  //   console.log(this.VoucherReportForm.value);
+  // }
+
+//  public getReportToken = () => {
+//     this.spinner.show();
+//       this.aService.getReportToken(this.reportModel).pipe(takeUntil(this.destroy$)).subscribe(x => {
+//       this.setIframe(x);
+//       this.spinner.hide();
+//     }, err => {
+//       this.spinner.hide();
+//     })
+//   }
+public getReportToken = () => {
+  // let mNo = this.PrevTransTransferListForm.controls['MemNo'].value;
+  // console.log(mNo);
+  // if (mNo === '') {
+  //   this.toastr.error('Please Input Member!', 'Error');
+  // } else {
+  this.spinner.show();
+  this.setParameter();
+  this.displayIFrame = true;
+  console.log(this.reportModel);
+  this.aService
+    .getReportToken(this.reportModel)
+    .pipe(takeUntil(this.destroy$))
+    .subscribe(
+      (x) => {
+        this.setIframe(x);
+        this.spinner.hide();
+      },
+      (err) => {
+        this.spinner.hide();
+      }
+    );
+  // }
+};
+private setParameter(): void {
+  var fValue = this.VoucherReportForm.value;
+  this.reportModel.Values = [];
+
+  this.reportModel.Values.push(
+    new ReportKeyValue('CustomerServiceRb', fValue.CustomerServiceRb)
+  );
+
+  this.reportModel.Values.push(
+    new ReportKeyValue('VoucherDate', fValue.VoucherDate)
+  );
+  this.reportModel.Values.push(
+    new ReportKeyValue('VoucherNo', fValue.VoucherNo)
+  );
+}
+
+  private setIframe=(x:any)=>{
+    var frame = document.querySelector('iframe');
+    frame.contentWindow.postMessage("message", '*');
+
+    var iFramePath =environment.reportUrl + 'id=' + x.id +'&token=' + x.token;
+
+    this.iFrameUrl = this.sanitizer.bypassSecurityTrustResourceUrl(
+      iFramePath
+    );
+  }
+
+  printButtonClick(){
+    this.getReportToken();
+    this.displayIFrame = true;
+  }
+
+}
