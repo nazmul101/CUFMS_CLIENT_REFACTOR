@@ -54,6 +54,8 @@ import { ParameterMaintenanceRebateCalculationComponent } from './pages/paramete
 import { HolidayTypeComponent } from './pages/holiday-setup/holiday-type/holiday-type.component';
 import { NationalHolidayComponent } from './pages/holiday-setup/national-holiday/national-holiday.component';
 import { WeeklyHolidayComponent } from './pages/holiday-setup/weekly-holiday/weekly-holiday.component';
+import { AutoVoucherPrintComponent } from './pages/system-setup/auto-voucher-print/auto-voucher-print.component';
+import { MasterTransactionControlComponent } from './pages/system-setup/master-transaction-control/master-transaction-control.component';
 
 @NgModule({
   declarations: [
@@ -103,7 +105,9 @@ import { WeeklyHolidayComponent } from './pages/holiday-setup/weekly-holiday/wee
     ParameterMaintenanceRebateCalculationComponent,
     HolidayTypeComponent,
     NationalHolidayComponent,
-    WeeklyHolidayComponent
+    WeeklyHolidayComponent,
+    AutoVoucherPrintComponent,
+    MasterTransactionControlComponent
   ],
   imports: [
     CommonModule,

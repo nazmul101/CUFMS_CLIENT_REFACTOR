@@ -49,7 +49,8 @@ import { ParameterMaintenanceRebateCalculationComponent } from './pages/paramete
 import { HolidayTypeComponent } from './pages/holiday-setup/holiday-type/holiday-type.component';
 import { NationalHolidayComponent } from './pages/holiday-setup/national-holiday/national-holiday.component';
 import { WeeklyHolidayComponent } from './pages/holiday-setup/weekly-holiday/weekly-holiday.component';
-
+import { AutoVoucherPrintComponent } from './pages/system-setup/auto-voucher-print/auto-voucher-print.component';
+import { MasterTransactionControlComponent } from './pages/system-setup/master-transaction-control/master-transaction-control.component';
 
 const routes: Routes = [
   { path: '', component: HouseKeepingComponent },
@@ -180,7 +181,9 @@ const routes: Routes = [
   },
   {path:'holidaytype-maintenance',component:HolidayTypeComponent},
   {path:'weekly-holiday-maintenance',component:WeeklyHolidayComponent},
-  {path:'national-holiday-maintenance',component:NationalHolidayComponent}
+  {path:'national-holiday-maintenance',component:NationalHolidayComponent},
+  {path:'auto-voucher-print-control',component:AutoVoucherPrintComponent},
+  {path:'master-transaction-control-setup',component:MasterTransactionControlComponent}
 ];
 
 @NgModule({
