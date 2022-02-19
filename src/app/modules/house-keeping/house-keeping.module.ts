@@ -52,6 +52,8 @@ import { ParameterMaintenanceInterestCalculationComponent } from './pages/parame
 import { ParameterMaintenanceDividendCalculationComponent } from './pages/parameter-maintenance-dividend-calculation/parameter-maintenance-dividend-calculation.component';
 import { ParameterMaintenanceRebateCalculationComponent } from './pages/parameter-maintenance-rebate-calculation/parameter-maintenance-rebate-calculation.component';
 import { HolidayTypeComponent } from './pages/holiday-setup/holiday-type/holiday-type.component';
+import { NationalHolidayComponent } from './pages/holiday-setup/national-holiday/national-holiday.component';
+import { WeeklyHolidayComponent } from './pages/holiday-setup/weekly-holiday/weekly-holiday.component';
 
 @NgModule({
   declarations: [
@@ -100,6 +102,8 @@ import { HolidayTypeComponent } from './pages/holiday-setup/holiday-type/holiday
     ParameterMaintenanceDividendCalculationComponent,
     ParameterMaintenanceRebateCalculationComponent,
     HolidayTypeComponent,
+    NationalHolidayComponent,
+    WeeklyHolidayComponent
   ],
   imports: [
     CommonModule,
