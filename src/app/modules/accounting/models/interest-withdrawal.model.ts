@@ -40,6 +40,7 @@ export interface InterestWithdrawCreateModel{
     MemberNo?:string
     VoucherNo?:string
     TotalAmount?:number
+    TrnAmount?:number
     MemType?:number
     AccProductGLCode?:number
     AccTypeClass?:number

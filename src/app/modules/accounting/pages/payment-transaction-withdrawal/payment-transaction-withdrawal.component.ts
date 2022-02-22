@@ -250,7 +250,6 @@ export class PaymentTransactionWithdrawalComponent
   onItemChange(i: number, x: IWithdrawTransactionModel): void {
     var fValue = this.paymentWithdrawalForm.value as IWithdrawCreate;
     fValue.AccountDetails = this.detailsData;
-    console.log(fValue);
     fValue.MemType = this.detailsData.MemType;
     fValue.CheckTrnWithDrawalValidity = true;
     this.spinner.show();
