@@ -31,13 +31,10 @@ export class AutoVoucherPrintComponent implements OnInit,OnDestroy {
     this.setupForm = this.fb.group({
       selectedItems: this.fb.array([])
     });
-    
   }
 
   public addItem(x: IAutoVoucherModel): void {
-    this.selectedItems = this.setupForm.get(
-      'selectedItems'
-    ) as FormArray;
+    this.selectedItems = this.setupForm.get('selectedItems') as FormArray;
     this.selectedItems.push(this.AddToItems(x));
   }
 
@@ -67,14 +64,18 @@ export class AutoVoucherPrintComponent implements OnInit,OnDestroy {
       });
   }
 
+  SetMark(sValue:boolean):void{
+    this.selectedItems = this.setupForm.get('selectedItems') as FormArray;
+    this.selectedItems.controls.map(value => value.get('IsChecked').setValue(sValue));
+  }
+
   Update():void{
     this.spinner.show();
     var fValue=this.setupForm.value.selectedItems;
     this.pService.UpdateAutoVoucherPrint(fValue).pipe(takeUntil(this.destroy$)).subscribe((data) => {
       this.spinner.hide();
-        this.toaster.success('Data updated successfully');
-      });
+      this.toaster.success('Data updated successfully');
+    });
   }
-
 
 }
