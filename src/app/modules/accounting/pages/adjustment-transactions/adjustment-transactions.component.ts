@@ -72,7 +72,9 @@ export class AdjustmentTransactionsComponent implements OnInit, OnDestroy {
       MemType: new FormControl('0'),
       AccTypeClass: new FormControl('0'),
       AccProductGLCode: new FormControl('0'),
-      Transactions: this.fb.array([])
+      Transactions: this.fb.array([]),
+      DebitAmount: new FormControl(''),
+      CreditAmount: new FormControl(''),
     });
   }
 
@@ -249,11 +251,15 @@ export class AdjustmentTransactionsComponent implements OnInit, OnDestroy {
     fValue.Transactions[i].CreditAmount = item.CreditAmount;
 
     this.pService.onItemChange(fValue).pipe(takeUntil(this.destroy$)).subscribe((r) => {
+      console.log('i am calles', r)
       if (!r.Success) {
         this.toaster.warning(r.Message);
       }
       this.transactionList = r.Transactions;
       this.ReloadTransactions(r.Transactions);
+      let value = r.Transactions[0].DebitAmount ?? r.Transactions[0].CreditAmount
+      this.adjustmentForm.controls['DebitAmount'].setValue(value);
+      this.adjustmentForm.controls['CreditAmount'].setValue(value);
     });
   }
 

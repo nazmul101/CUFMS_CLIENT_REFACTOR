@@ -78,11 +78,14 @@ export class LoanSettlementComponent implements OnInit, OnDestroy {
     var fValue=this.loanSettlementForm.value;
     this.pService.GetDetailsByMember(fValue.MemberNo).pipe(takeUntil(this.destroy$)).subscribe(data => {
       this.spinner.hide();
-      this.detailsData=data;
-      this.loanSettlementForm.controls['MemType'].setValue(data.MemType);
       if(!data.Success){
         this.toaster.warning(data.Message);
+        this.loanSettlementForm.controls['MemType'].setValue('');
+        return;
       }
+      this.detailsData=data;
+      this.loanSettlementForm.controls['MemType'].setValue(data.MemType);
+      
     });
   }
 
