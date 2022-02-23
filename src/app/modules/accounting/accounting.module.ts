@@ -128,6 +128,13 @@ import { MemberSignatureAuthorizationComponent } from './pages/member-signature-
 import { MemberReferancePictureAuthorizationComponent } from './pages/member-referance-picture-authorization/member-referance-picture-authorization.component';
 import { VerifyMemberSignatureCardComponent } from './pages/verify-member-signature-card/verify-member-signature-card.component';
 import { VoucherSearchReportComponent } from './pages/reports/voucher-search-report/voucher-search-report.component';
+import { StandardProcessComponent } from './pages/year-closing-process/standard-process/standard-process.component';
+import { PensionProcessComponent } from './pages/year-closing-process/pension-process/pension-process.component';
+import { TimeDepositProcessComponent } from './pages/year-closing-process/time-deposit-process/time-deposit-process.component';
+import { DividendProcessComponent } from './pages/year-closing-process/dividend-process/dividend-process.component';
+import { ShareProtectionProcessComponent } from './pages/year-closing-process/share-protection-process/share-protection-process.component';
+import { RebateProcessComponent } from './pages/year-closing-process/rebate-process/rebate-process.component';
+import { ServiceChargeProcessComponent } from './pages/year-closing-process/service-charge-process/service-charge-process.component';
 
 
 @NgModule({
@@ -257,6 +264,13 @@ import { VoucherSearchReportComponent } from './pages/reports/voucher-search-rep
     FinalAccountsReportComponent,
     DayEndProcessComponent,
     LoanTimeAllowanceComponent,
+    StandardProcessComponent,
+    PensionProcessComponent,
+    TimeDepositProcessComponent,
+    DividendProcessComponent,
+    ShareProtectionProcessComponent,
+    RebateProcessComponent,
+    ServiceChargeProcessComponent,
   ],
   imports: [
     CommonModule,
