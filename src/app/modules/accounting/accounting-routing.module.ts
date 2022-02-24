@@ -105,6 +105,7 @@ import { MemberSignatureAuthorizationComponent } from './pages/member-signature-
 import { MemberReferancePictureAuthorizationComponent } from './pages/member-referance-picture-authorization/member-referance-picture-authorization.component';
 import { VerifyMemberSignatureCardComponent } from './pages/verify-member-signature-card/verify-member-signature-card.component';
 import { VoucherSearchReportComponent } from './pages/reports/voucher-search-report/voucher-search-report.component';
+import { SuretyReleaseTransactionComponent } from './pages/surety-release-transaction/surety-release-transaction.component';
 
 
 const routes: Routes = [
@@ -468,6 +469,10 @@ const routes: Routes = [
     component: LoanTimeAllowanceComponent,
   },
   { path: 'day-end-process', component: DayEndProcessComponent 
+  },
+  {
+    path:'loan-surety-release',
+    component: SuretyReleaseTransactionComponent,
   }
 ];
 

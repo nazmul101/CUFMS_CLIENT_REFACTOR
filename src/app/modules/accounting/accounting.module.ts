@@ -128,6 +128,7 @@ import { MemberSignatureAuthorizationComponent } from './pages/member-signature-
 import { MemberReferancePictureAuthorizationComponent } from './pages/member-referance-picture-authorization/member-referance-picture-authorization.component';
 import { VerifyMemberSignatureCardComponent } from './pages/verify-member-signature-card/verify-member-signature-card.component';
 import { VoucherSearchReportComponent } from './pages/reports/voucher-search-report/voucher-search-report.component';
+import { SuretyReleaseTransactionComponent } from './pages/surety-release-transaction/surety-release-transaction.component';
 
 
 @NgModule({
@@ -257,6 +258,7 @@ import { VoucherSearchReportComponent } from './pages/reports/voucher-search-rep
     FinalAccountsReportComponent,
     DayEndProcessComponent,
     LoanTimeAllowanceComponent,
+    SuretyReleaseTransactionComponent,
   ],
   imports: [
     CommonModule,
