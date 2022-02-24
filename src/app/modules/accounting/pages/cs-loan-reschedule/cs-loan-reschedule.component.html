@@ -41,13 +41,13 @@
             <div class="form-group row">
                 <label class="col-md-3 col-form-label">Account No.:<span class="text-danger">*</span></label>
                 <div class="col-md-2">
-                    <input appOnlyNumber type="text" class="form-control"  formControlName="AccountNo" required>
+                    <input appOnlyNumber type="text" class="form-control"  formControlName="AccountNo" readonly required>
                 </div>
             </div>
             <div class="form-group row">
                 <label class="col-md-3 col-form-label">Current Loan App. No:<span class="text-danger">*</span></label>
                 <div class="col-md-2">
-                    <input appOnlyNumber type="text" class="form-control" formControlName="LoanAppNo" required>
+                    <input appOnlyNumber type="text" class="form-control" formControlName="LoanAppNo" readonly>
                 </div>
                 <label class="col-md-3 col-form-label"> Loan Cal. Method:</label>
                 <div class="col-md-2">
@@ -64,11 +64,11 @@
             <div class="form-group row">
                 <label class="col-md-3 col-form-label">Loan Balance Amount:</label>
                 <div class="col-md-2">
-                    <input type="text" class="form-control" formControlName="LoanBalanceAmount">
+                    <input type="text" class="form-control" formControlName="LoanBalanceAmount" readonly>
                 </div>
                 <label class="col-md-3 col-form-label" >Installment Amount:</label>
                 <div class="col-md-2" >
-                    <input type="text" class="form-control" formControlName="InstallmentAmount">
+                    <input type="text" class="form-control" formControlName="InstallmentAmount" readonly>
                 </div>
             </div>
             <div class="form-group row d-flex">
@@ -78,23 +78,23 @@
                 </div>
                 <label class="col-md-3 col-form-label" >Last Installment Amt.:</label>
                 <div class="col-md-2" >
-                    <input type="text" class="form-control" formControlName="LastInstallmentAmt">
+                    <input type="text" class="form-control" formControlName="LastInstallmentAmt" readonly>
                 </div>
             </div>
             <div class="form-group row">
                 <label class="col-md-3 col-form-label">Due Penalty Amount:</label>
                 <div class="col-md-2">
-                    <input type="text" class="form-control" formControlName="DuePenaltyAmount" >
+                    <input type="text" class="form-control" formControlName="DuePenaltyAmount" (change)="dueInterestAmtChange()">
                 </div>
                 <label class="col-md-3 col-form-label">No. of Installment:</label>
                 <div class="col-md-2"  >
-                    <input type="text" class="form-control" formControlName="NoOfInstallment"  >
+                    <input type="text" class="form-control" formControlName="NoOfInstallment"  readonly>
                 </div>
             </div>
             <div class="form-group row">
                 <label class="col-md-3 col-form-label">Total Re-Schedule Amount:</label>
                 <div class="col-md-2">
-                    <input type="text" class="form-control"  formControlName="TotalReScheduleAmount">
+                    <input type="text" class="form-control"  formControlName="TotalReScheduleAmount" readonly>
                 </div>
                 <label class="col-md-3 col-form-label">Interest Rate:</label>
                 <div class="col-md-2"  >
@@ -124,24 +124,24 @@
             <div class="form-group row">
                 <label class="col-md-3 col-form-label">Re-Schedule Date:</label>
                 <div class="col-md-2">
-                    <input type="text" class="form-control"  formControlName="ReScheduleDate">
+                    <input type="text" class="form-control"  formControlName="ReScheduleDate" readonly>
                 </div>
                 <label class="col-md-3 col-form-label">Loan Expire Date:</label>
                 <div class="col-md-2"  >
-                    <input type="text" class="form-control"  formControlName="LoanExpireDate">
+                    <input type="text" class="form-control"  formControlName="LoanExpireDate" readonly>
                 </div>
             </div>
             <div class="form-group row">
                 <label class="col-md-3 col-form-label">1st Pay Date(Upto):</label>
                 <div class="col-md-2">
-                    <input type="text" class="form-control"  formControlName="FirstPayDate">
+                    <input type="text" class="form-control"  formControlName="FirstPayDate" readonly >
                 </div>
                 <label class="col-md-3 col-form-label"> Loan Cal. Method:</label>
                 <div class="col-md-2">
-                    <input type="text" class="form-control" formControlName="LoanCalMethod"  >
+                    <input type="text" class="form-control" formControlName="LoanCalMethod" readonly >
                 </div>
                 <div class="col-md-2">
-                    <select class="form-control pt-0"  formControlName="LoanCalMethod">
+                    <select class="form-control pt-0" disabled  formControlName="LoanCalMethod">
                     <option value="0">-Select-</option>
                     <option *ngFor="let item of loanCalMethodList" [value]="item.Id">{{item.Description}}
                     </option>

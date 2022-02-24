@@ -154,6 +154,7 @@ export interface IWithdrawCreate {
   AccProductGLCode?: number;
   TrnAmount?: number;
   Transactions: IWithdrawTransactionModel[];
+  CheckTrnWithDrawalValidity?: boolean;
 }
 
 

@@ -7,12 +7,14 @@ import { NgxSpinnerService } from 'ngx-spinner';
 import { takeUntil } from 'rxjs/operators';
 import { SelectListFilter } from 'src/app/filters/select-list-filter';
 import { AdjustmentService } from 'src/app/services/adjustment-transaction.service';
-import { AdjustmentAccountViewModel, 
-  AdjustmentCreateModel, 
-  AdjustmentDataModel, 
-  AdjustmentInputHelp, 
-  IAdjustmentAccountDetails, 
-  IAdjustmentTransactionModel } from '../../models/adjustment-transaction.model';
+import {
+  AdjustmentAccountViewModel,
+  AdjustmentCreateModel,
+  AdjustmentDataModel,
+  AdjustmentInputHelp,
+  IAdjustmentAccountDetails,
+  IAdjustmentTransactionModel
+} from '../../models/adjustment-transaction.model';
 
 
 @Component({
@@ -21,263 +23,270 @@ import { AdjustmentAccountViewModel,
   styleUrls: ['./adjustment-transactions.component.css']
 })
 
-export class AdjustmentTransactionsComponent implements OnInit , OnDestroy  {
+export class AdjustmentTransactionsComponent implements OnInit, OnDestroy {
 
-adjustmentForm:FormGroup;
-private destroy$: Subject<void> = new Subject<void>();
-public inputHelpData:AdjustmentInputHelp=new AdjustmentInputHelp();
-public detailsData:AdjustmentDataModel=new AdjustmentDataModel(); 
-public accountViewModel:AdjustmentAccountViewModel; 
-public accountDetailsData: IAdjustmentAccountDetails;
-public Transactions: FormArray;
-public transactionList: IAdjustmentTransactionModel[];
-public isDisabled:boolean=false;
+  adjustmentForm: FormGroup;
+  private destroy$: Subject<void> = new Subject<void>();
+  public inputHelpData: AdjustmentInputHelp = new AdjustmentInputHelp();
+  public detailsData: AdjustmentDataModel = new AdjustmentDataModel();
+  public accountViewModel: AdjustmentAccountViewModel;
+  public accountDetailsData: IAdjustmentAccountDetails;
+  public Transactions: FormArray;
+  public transactionList: IAdjustmentTransactionModel[];
+  public isDisabled: boolean = false;
 
-constructor(private fb: FormBuilder,
-  private toaster: ToastrService,
-  private pService: AdjustmentService,
-  private spinner: NgxSpinnerService) {
-    this.accountDetailsData={Success:true};
-}
+  constructor(private fb: FormBuilder,
+    private toaster: ToastrService,
+    private pService: AdjustmentService,
+    private spinner: NgxSpinnerService) {
+    this.accountDetailsData = { Success: true };
+  }
 
-ngOnInit(): void {
-  this.initializeForm();
-  this.getInputHelp();
-}
+  ngOnInit(): void {
+    this.initializeForm();
+    this.getInputHelp();
+  }
 
-ngOnDestroy(): void {
-  this.destroy$.next();
-  this.destroy$.complete();
-}
+  ngOnDestroy(): void {
+    this.destroy$.next();
+    this.destroy$.complete();
+  }
 
-private initializeForm() {
-  this.adjustmentForm = this.fb.group({
-    AccountTypeCode:new FormControl('', [Validators.required]),
-    AccountTypeId: new FormControl('0'),
-    AccountNo: new FormControl(''),
-    OldAccountNo: new FormControl(''),
-    ManualAccountNo: new FormControl(''),
-    MemberNo: new FormControl('', [Validators.required]),
-    VoucherNo: new FormControl('', [Validators.required]),
-    BankChequeNo:new FormControl(),
-    BankCode:new FormControl(''),
-    BankId:new FormControl('0'),
-    AccountHeadId:new FormControl('0'),
-    TransactionTypeCode:new FormControl(''),
-    TransactionTypeId:new FormControl('0'),
-    TotalDrAmount:new FormControl(0),
-    TotalCrAmount:new FormControl(0),
-    MemType: new FormControl('0'),
-    AccTypeClass: new FormControl('0'),
-    AccProductGLCode: new FormControl('0'),
-    Transactions: this.fb.array([])
-  });
-}
+  private initializeForm() {
+    this.adjustmentForm = this.fb.group({
+      AccountTypeCode: new FormControl('', [Validators.required]),
+      AccountTypeId: new FormControl('0'),
+      AccountNo: new FormControl(''),
+      OldAccountNo: new FormControl(''),
+      ManualAccountNo: new FormControl(''),
+      MemberNo: new FormControl('', [Validators.required]),
+      VoucherNo: new FormControl('', [Validators.required]),
+      BankChequeNo: new FormControl(),
+      BankCode: new FormControl(''),
+      BankId: new FormControl('0'),
+      AccountHeadId: new FormControl('0'),
+      TransactionTypeCode: new FormControl(''),
+      TransactionTypeId: new FormControl('0'),
+      TotalDrAmount: new FormControl(0),
+      TotalCrAmount: new FormControl(0),
+      MemType: new FormControl('0'),
+      AccTypeClass: new FormControl('0'),
+      AccProductGLCode: new FormControl('0'),
+      Transactions: this.fb.array([]),
+      DebitAmount: new FormControl(''),
+      CreditAmount: new FormControl(''),
+    });
+  }
 
-private getInputHelp():void{
-  this.spinner.show();
-  this.pService.GetInputHelp().pipe(takeUntil(this.destroy$)).subscribe(data => {
-    this.inputHelpData = data;
-    this.transactionList=data.Transactions;
-    data.Transactions.forEach((x) => {
+  private getInputHelp(): void {
+    this.spinner.show();
+    this.pService.GetInputHelp().pipe(takeUntil(this.destroy$)).subscribe(data => {
+      this.inputHelpData = data;
+      this.transactionList = data.Transactions;
+      data.Transactions.forEach((x) => {
+        this.addItem(x);
+      });
+      this.spinner.hide();
+    });
+  }
+
+
+  onMemberChange(): void {
+    this.spinner.show();
+    var fValue = this.adjustmentForm.value;
+    this.pService.GetDetailsByMember(fValue).pipe(takeUntil(this.destroy$)).subscribe(data => {
+      this.spinner.hide();
+      this.detailsData = data;
+      this.accountDetailsData = data.AccountDetails;
+      this.adjustmentForm.controls['MemType'].setValue(data.MemType);
+      this.adjustmentForm.controls['AccountNo'].setValue(this.accountDetailsData.AccountNo);
+      this.adjustmentForm.controls['OldAccountNo'].setValue(this.accountDetailsData.OldAccountNo);
+      if (!data.Success) {
+        this.toaster.warning(data.Message);
+      }
+    });
+  }
+
+  OnVoucherNoChange(): void {
+    this.spinner.show();
+    var fValue = this.adjustmentForm.value as AdjustmentDataModel;
+    this.pService.OnVoucherNoChange(fValue).pipe(takeUntil(this.destroy$)).subscribe(data => {
+      this.spinner.hide();
+      if (!data.Success) {
+        this.toaster.warning(data.Message);
+        this.adjustmentForm.controls['VoucherNo'].setValue('');
+      }
+    });
+  }
+
+  onAccountTypeChange(value: number): void {
+    this.spinner.show();
+    var item = new SelectListFilter().getItem(this.inputHelpData.AccountTypeList, value);
+    this.adjustmentForm.controls['AccountTypeId'].setValue(item != null ? item.Id : 0);
+    this.adjustmentForm.controls['AccountTypeCode'].setValue(item != null ? item.Id.toString() : '');
+
+    var fValue = this.adjustmentForm.value;
+    this.pService.OnAccountTypeChange(fValue).pipe(takeUntil(this.destroy$)).subscribe(data => {
+      this.spinner.hide();
+      this.accountViewModel = data;
+      this.adjustmentForm.controls['AccProductGLCode'].setValue(data.AccProductGLCode);
+      this.adjustmentForm.controls['AccTypeClass'].setValue(data.AccTypeClass);
+
+      if (!data.Success) {
+        this.toaster.warning(data.Message);
+        this.adjustmentForm.controls['AccountTypeId'].setValue(0);
+        this.adjustmentForm.controls['AccountTypeCode'].setValue('');
+      }
+    });
+  }
+
+  onTransTypeChange(value: number): void {
+    var item = new SelectListFilter().getItem(this.inputHelpData.TransactionTypeList, value);
+    this.adjustmentForm.controls['TransactionTypeId'].setValue(item != null ? item.Id : 0);
+    this.adjustmentForm.controls['TransactionTypeCode'].setValue(item != null ? item.Id.toString() : '');
+    var fValue = this.getFormValue();
+
+    this.spinner.show();
+    this.pService.OnTransTypeChange(fValue).pipe(takeUntil(this.destroy$)).subscribe(data => {
+      this.spinner.hide();
+      if (!data.Success) {
+        this.toaster.warning(data.Message);
+        return;
+      }
+      if (fValue.TransactionTypeCode != 3) {
+        this.inputHelpData.BankList = data.GlContraList;
+        if (fValue.TransactionTypeCode == 1) {
+          var item = new SelectListFilter().getItem(this.inputHelpData.BankList, 10101001);
+          this.adjustmentForm.controls['BankCode'].setValue(item != null ? item.Id : 0);
+          this.adjustmentForm.controls['BankId'].setValue(item != null ? item.Id.toString() : '');
+        }
+      }
+      else {
+        this.inputHelpData.BankList = [];
+        this.inputHelpData.AccountHeadList = data.GlContraList;
+      }
+      if (fValue.TransactionTypeCode == 48 || fValue.TransactionTypeCode == 3)
+        return;
+      this.transactionList = data.Transactions;
+      this.ReloadTransactions(data.Transactions);
+      this.isDisabled = true;
+    });
+  }
+
+  onAccountHeadChange(value: number): void {
+    this.spinner.show();
+    this.pService.GetTrfHeadDetailCodeList(value).pipe(takeUntil(this.destroy$)).subscribe(data => {
+      this.spinner.hide();
+      this.inputHelpData.BankList = data;
+    });
+  }
+
+  private getFormValue(): AdjustmentCreateModel {
+    var fValue = this.adjustmentForm.value as AdjustmentCreateModel;
+    fValue.Transactions = this.transactionList;
+    fValue.AccountDetails = this.accountDetailsData;
+    return fValue;
+  }
+
+  onBankChange(value: number): void {
+    var item = new SelectListFilter().getItem(this.inputHelpData.BankList, value);
+    this.adjustmentForm.controls['BankId'].setValue(item != null ? item.Id : 0);
+    this.adjustmentForm.controls['BankCode'].setValue(item != null ? item.Id.toString() : '');
+    this.spinner.show();
+    var fValue = this.getFormValue();
+    this.pService.OnBankChange(fValue).pipe(takeUntil(this.destroy$)).subscribe(data => {
+      this.spinner.hide();
+      this.transactionList = data.Transactions;
+      if (!data.Success) {
+        this.toaster.warning(data.Message);
+        return;
+      }
+      this.ReloadTransactions(data.Transactions);
+      this.isDisabled = true;
+    });
+  }
+
+  public addItem(x: IAdjustmentTransactionModel): void {
+    this.Transactions = this.adjustmentForm.get('Transactions') as FormArray;
+    this.Transactions.push(this.AddToTransactions(x));
+  }
+
+  public ReloadTransactions(data: IAdjustmentTransactionModel[]): void {
+    this.Transactions = this.adjustmentForm.get('Transactions') as FormArray;
+    while (this.Transactions.length !== 0) {
+      this.Transactions.removeAt(0)
+    }
+    data.forEach(x => {
       this.addItem(x);
     });
-    this.spinner.hide();
-  });
-}
-
-
-onMemberChange():void{
-  this.spinner.show();
-  var fValue=this.adjustmentForm.value;
-  this.pService.GetDetailsByMember(fValue).pipe(takeUntil(this.destroy$)).subscribe(data => {
-    this.spinner.hide();
-    this.detailsData=data;
-    this.accountDetailsData=data.AccountDetails;
-    this.adjustmentForm.controls['MemType'].setValue(data.MemType);
-    this.adjustmentForm.controls['AccountNo'].setValue(this.accountDetailsData.AccountNo);
-    this.adjustmentForm.controls['OldAccountNo'].setValue(this.accountDetailsData.OldAccountNo);
-    if(!data.Success){
-      this.toaster.warning(data.Message);
-    }
-  });
-}
-
-OnVoucherNoChange():void{
-  this.spinner.show();
-  var fValue=this.adjustmentForm.value as AdjustmentDataModel;
-  this.pService.OnVoucherNoChange(fValue).pipe(takeUntil(this.destroy$)).subscribe(data => {
-    this.spinner.hide();
-    if(!data.Success){
-      this.toaster.warning(data.Message);
-      this.adjustmentForm.controls['VoucherNo'].setValue('');
-    }
-  });
-}
-
-onAccountTypeChange(value:number):void{
-  this.spinner.show();
-  var item= new SelectListFilter().getItem(this.inputHelpData.AccountTypeList,value);
-  this.adjustmentForm.controls['AccountTypeId'].setValue(item!=null?item.Id:0);
-  this.adjustmentForm.controls['AccountTypeCode'].setValue(item!=null?item.Id.toString():'');
-
-  var fValue=this.adjustmentForm.value;
-  this.pService.OnAccountTypeChange(fValue).pipe(takeUntil(this.destroy$)).subscribe(data => {
-    this.spinner.hide();
-    this.accountViewModel=data;
-    this.adjustmentForm.controls['AccProductGLCode'].setValue(data.AccProductGLCode);
-    this.adjustmentForm.controls['AccTypeClass'].setValue(data.AccTypeClass);
-    
-    if(!data.Success){
-      this.toaster.warning(data.Message);
-      this.adjustmentForm.controls['AccountTypeId'].setValue(0);
-      this.adjustmentForm.controls['AccountTypeCode'].setValue('');
-    }
-    });
-}
-
-onTransTypeChange(value:number):void{
-  console.log("this is transaction type", this.inputHelpData.TransactionTypeList)
-  console.log("Event value", value)
-
-  var item= new SelectListFilter().getItem(this.inputHelpData.TransactionTypeList,value);
-  this.adjustmentForm.controls['TransactionTypeId'].setValue(item!=null?item.Id:0);
-  this.adjustmentForm.controls['TransactionTypeCode'].setValue(item!=null?item.Id.toString():'');
-  var fValue=this.getFormValue();
- 
-  this.spinner.show();
-  this.pService.OnTransTypeChange(fValue).pipe(takeUntil(this.destroy$)).subscribe(data => {
-    this.spinner.hide();
-    if(fValue.TransactionTypeCode!=3){
-      this.inputHelpData.BankList=data.GlContraList;
-    }
-    else{
-      this.inputHelpData.BankList=[];
-      this.inputHelpData.AccountHeadList=data.GlContraList;
-    }
-    
-    if(!data.Success){
-      this.toaster.warning(data.Message);
-      return;
-    }
-     if(fValue.TransactionTypeCode==48 || fValue.TransactionTypeCode==3)
-      return;
-    this.transactionList=data.Transactions;
-    this.ReloadTransactions(data.Transactions);
-    this.isDisabled=true;
-    });
-}
-
-onAccountHeadChange(value:number):void{
-  this.spinner.show();
-  this.pService.GetTrfHeadDetailCodeList(value).pipe(takeUntil(this.destroy$)).subscribe(data => {
-    this.spinner.hide();
-    this.inputHelpData.BankList=data;
-    });
-}
-
-private getFormValue():AdjustmentCreateModel{
-  var fValue=this.adjustmentForm.value as AdjustmentCreateModel;
-  fValue.Transactions=this.transactionList;
-  fValue.AccountDetails=this.accountDetailsData;
-  return fValue;
-}
-
-onBankChange(value:number):void{
-  var item= new SelectListFilter().getItem(this.inputHelpData.BankList,value);
-  this.adjustmentForm.controls['BankId'].setValue(item!=null?item.Id:0);
-  this.adjustmentForm.controls['BankCode'].setValue(item!=null?item.Id.toString():'');
-  this.spinner.show();
-  var fValue=this.getFormValue();
-  this.pService.OnBankChange(fValue).pipe(takeUntil(this.destroy$)).subscribe(data => {
-    this.spinner.hide();
-    this.transactionList=data.Transactions;
-    if(!data.Success){
-      this.toaster.warning(data.Message);
-      return;
-    }
-    this.ReloadTransactions(data.Transactions);
-    this.isDisabled=true;
-    });
-}
-
-public addItem(x:IAdjustmentTransactionModel): void {
-  this.Transactions = this.adjustmentForm.get('Transactions') as FormArray;
-  this.Transactions.push(this.AddToTransactions(x));
-}
-
-public ReloadTransactions(data:IAdjustmentTransactionModel []):void{
-  this.Transactions = this.adjustmentForm.get('Transactions') as FormArray;
-  while (this.Transactions.length !== 0) {
-    this.Transactions.removeAt(0)
+    // this.CalculateAmount();
   }
-  data.forEach(x => {
-    this.addItem(x);
-  });
- // this.CalculateAmount();
-}
 
-// private CalculateAmount():void{
-//   let totalAmount=0;
-//   this.transactionList.forEach(x => {
-//     totalAmount+=x.DebitAmount;
-//   });
-//   this.detailsData.TotalDrAmount=totalAmount;
-//   this.adjustmentForm.controls['TotalDrAmount'].setValue(totalAmount);
-// }
+  // private CalculateAmount():void{
+  //   let totalAmount=0;
+  //   this.transactionList.forEach(x => {
+  //     totalAmount+=x.DebitAmount;
+  //   });
+  //   this.detailsData.TotalDrAmount=totalAmount;
+  //   this.adjustmentForm.controls['TotalDrAmount'].setValue(totalAmount);
+  // }
 
-private AddToTransactions(x:IAdjustmentTransactionModel): FormGroup {
-  console.log(x);
-  return this.fb.group({
-    GLAccNo: [x.GLAccNo],
-    GLAccDesc: [x.GLAccDesc],
-    PayTypeDes: [x.PayTypeDes],
-    DebitAmount: [x.DebitAmount],
-    CreditAmount: [x.CreditAmount]
-  });
-}
+  private AddToTransactions(x: IAdjustmentTransactionModel): FormGroup {
+    console.log(x);
+    return this.fb.group({
+      GLAccNo: [x.GLAccNo],
+      GLAccDesc: [x.GLAccDesc],
+      PayTypeDes: [x.PayTypeDes],
+      DebitAmount: [x.DebitAmount],
+      CreditAmount: [x.CreditAmount]
+    });
+  }
 
-onItemChange(i: number, x: FormGroup): void {
-  var fValue=this.getFormValue() as AdjustmentCreateModel;
-  var item = x.value as IAdjustmentTransactionModel;
-  fValue.Transactions[i].Selected = true;
-  fValue.Transactions[i].PayTypeDes = item.PayTypeDes;
-  fValue.Transactions[i].DebitAmount = item.DebitAmount;
-  fValue.Transactions[i].CreditAmount = item.CreditAmount;
+  onItemChange(i: number, x: FormGroup): void {
+    var fValue = this.getFormValue() as AdjustmentCreateModel;
+    var item = x.value as IAdjustmentTransactionModel;
+    fValue.Transactions[i].Selected = true;
+    fValue.Transactions[i].PayTypeDes = item.PayTypeDes;
+    fValue.Transactions[i].DebitAmount = item.DebitAmount;
+    fValue.Transactions[i].CreditAmount = item.CreditAmount;
 
-  this.pService.onItemChange(fValue).pipe(takeUntil(this.destroy$)).subscribe((r) => {
+    this.pService.onItemChange(fValue).pipe(takeUntil(this.destroy$)).subscribe((r) => {
+      console.log('i am calles', r)
       if (!r.Success) {
         this.toaster.warning(r.Message);
-      } 
+      }
       this.transactionList = r.Transactions;
       this.ReloadTransactions(r.Transactions);
+      let value = r.Transactions[0].DebitAmount ?? r.Transactions[0].CreditAmount
+      this.adjustmentForm.controls['DebitAmount'].setValue(value);
+      this.adjustmentForm.controls['CreditAmount'].setValue(value);
     });
-}
-
-
-onCreate():void{
-  if (this.adjustmentForm.invalid) {
-    this.toaster.warning('Please fill all the required field!');
-    return;
   }
-  this.spinner.show();
-  var fValue=this.getFormValue() as AdjustmentCreateModel;
-   this.pService.Submit(fValue).pipe(takeUntil(this.destroy$)).subscribe(data => {
-     this.spinner.hide();
-     if(data.Success){
-      this.toaster.success("TRANSACTION SUCCESSFULLY DONE");
-      location.reload();
-     }
-     else{
-      this.toaster.warning(data.Message);
-     }
-     
-   });
-}
 
-onCancel():void{
-  location.reload();
-}
+
+  onCreate(): void {
+    if (this.adjustmentForm.invalid) {
+      this.toaster.warning('Please fill all the required field!');
+      return;
+    }
+    this.spinner.show();
+    var fValue = this.getFormValue() as AdjustmentCreateModel;
+    this.pService.Submit(fValue).pipe(takeUntil(this.destroy$)).subscribe(data => {
+      this.spinner.hide();
+      if (data.Success) {
+        this.toaster.success("TRANSACTION SUCCESSFULLY DONE");
+        location.reload();
+      }
+      else {
+        this.toaster.warning(data.Message);
+      }
+
+    });
+  }
+
+  onCancel(): void {
+    location.reload();
+  }
 
 }
 

@@ -26,6 +26,7 @@ import { ImageProcessingService } from 'src/app/services/image-processing.servic
   public accountDetailsData: IInterestAccountDetails;
   public Transactions: FormArray;
   imageUrl:string="";
+  TrnAmount:number = 0;
 
   constructor(private fb: FormBuilder,
     private toaster: ToastrService,
@@ -80,13 +81,16 @@ import { ImageProcessingService } from 'src/app/services/image-processing.servic
     var fValue=this.interestWithdrawalForm.value;
     this.pService.GetDetailsByMember(fValue).pipe(takeUntil(this.destroy$)).subscribe(data => {
       this.spinner.hide();
+      if(!data.Success){
+        this.toaster.warning(data.Message);
+        this.interestWithdrawalForm.controls['MemberNo'].setValue('');
+        return;
+      }
       this.detailsData=data;
       this.interestWithdrawalForm.controls['MemType'].setValue(data.MemType);
       this.accountDetailsData=data.AccountDetails;
       this.interestWithdrawalForm.controls['AccountNo'].setValue(data.AccountDetails.AccountNo);
-      if(!data.Success){
-        this.toaster.warning(data.Message);
-      }
+      
     });
   }
 
@@ -132,13 +136,14 @@ import { ImageProcessingService } from 'src/app/services/image-processing.servic
     this.spinner.show();
     this.pService.OnTransTypeChange(fValue).pipe(takeUntil(this.destroy$)).subscribe(data => {
       this.spinner.hide();
-      this.detailsData.Transactions=data.Transactions;
       if(!data.Success){
         this.toaster.warning(data.Message);
         return;
       }
+      console.log('amount====',data.Transactions[0].TrnAmount)
+      this.detailsData.Transactions=data.Transactions;
       this.ReloadTransactions(data.Transactions);
-     
+      this.TrnAmount = data.Transactions[0].TrnAmount;
       });
   }
 
@@ -207,6 +212,9 @@ import { ImageProcessingService } from 'src/app/services/image-processing.servic
     fValue.Transactions[i].Selected = true;
     fValue.Transactions[i].PayTypeDes = item.PayTypeDes;
     fValue.Transactions[i].TrnAmount = item.TrnAmount;
+    fValue.TrnAmount = this.TrnAmount;
+    console.log('values===', fValue)
+    console.log('this.detailsData.Transactions===', this.detailsData.Transactions)
     this.pService
       .onItemChange(fValue)
       .pipe(takeUntil(this.destroy$))
@@ -216,6 +224,11 @@ import { ImageProcessingService } from 'src/app/services/image-processing.servic
           this.ReloadTransactions(r.Transactions);
         } else {
           this.toaster.warning(r.Message);
+          this.Transactions.removeAt(0);
+          fValue.Transactions.forEach((x) => {
+            x.TrnAmount = 0
+            this.addItem(x);
+          });
         }
       });
   }
