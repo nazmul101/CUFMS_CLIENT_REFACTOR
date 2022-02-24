@@ -107,6 +107,14 @@ import { VerifyMemberSignatureCardComponent } from './pages/verify-member-signat
 import { VoucherSearchReportComponent } from './pages/reports/voucher-search-report/voucher-search-report.component';
 import { SuretyReleaseTransactionComponent } from './pages/surety-release-transaction/surety-release-transaction.component';
 
+import { StandardProcessComponent } from './pages/year-closing-process/standard-process/standard-process.component';
+import { PensionProcessComponent } from './pages/year-closing-process/pension-process/pension-process.component';
+import { TimeDepositProcessComponent } from './pages/year-closing-process/time-deposit-process/time-deposit-process.component';
+import { DividendProcessComponent } from './pages/year-closing-process/dividend-process/dividend-process.component';
+import { ShareProtectionProcessComponent } from './pages/year-closing-process/share-protection-process/share-protection-process.component';
+import { RebateProcessComponent } from './pages/year-closing-process/rebate-process/rebate-process.component';
+import { ServiceChargeProcessComponent } from './pages/year-closing-process/service-charge-process/service-charge-process.component';
+
 
 const routes: Routes = [
   { path: '', component: AccountingComponent },
@@ -473,7 +481,14 @@ const routes: Routes = [
   {
     path:'loan-surety-release',
     component: SuretyReleaseTransactionComponent,
-  }
+  },
+  { path: 'standerd-int.-process', component: StandardProcessComponent },
+  { path: 'pension-int.-process', component: PensionProcessComponent },
+  { path: 'time-deposit-int.-process', component: TimeDepositProcessComponent },
+  { path: 'dividend-process', component: DividendProcessComponent },
+  { path: 'share-protection-process', component: ShareProtectionProcessComponent },
+  { path: 'rebate-process', component: RebateProcessComponent },
+  { path: 'service-charge-process', component: ServiceChargeProcessComponent },
 ];
 
 @NgModule({

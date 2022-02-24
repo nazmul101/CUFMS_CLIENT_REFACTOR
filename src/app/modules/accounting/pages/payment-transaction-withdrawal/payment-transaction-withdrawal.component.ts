@@ -197,8 +197,12 @@ export class PaymentTransactionWithdrawalComponent
       .GetDetailsByMember(this.viewData)
       .pipe(takeUntil(this.destroy$))
       .subscribe((data) => {
-        console.log('this is member change response', data);
         this.spinner.hide();
+        if (!data.Success) {
+          this.toaster.warning(data.Message);
+          this.paymentWithdrawalForm.controls['MemberNo'].setValue('');
+          return;
+        }
         this.detailsData = data;
         this.LoanDefaulterList = data.LoanDefaulterList ?? [];
         this.paymentWithdrawalForm.controls['OldAccountNo'].setValue(
@@ -207,9 +211,7 @@ export class PaymentTransactionWithdrawalComponent
         this.paymentWithdrawalForm.controls['AccountNo'].setValue(
           data.AccountNo
         );
-        if (!data.Success) {
-          this.toaster.warning(data.Message);
-        }
+        
       });
     this.TrnHistory();
   }
@@ -248,7 +250,6 @@ export class PaymentTransactionWithdrawalComponent
   onItemChange(i: number, x: IWithdrawTransactionModel): void {
     var fValue = this.paymentWithdrawalForm.value as IWithdrawCreate;
     fValue.AccountDetails = this.detailsData;
-    console.log(fValue);
     fValue.MemType = this.detailsData.MemType;
     fValue.CheckTrnWithDrawalValidity = true;
     this.spinner.show();
