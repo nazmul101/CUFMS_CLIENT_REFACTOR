@@ -5,6 +5,7 @@ import { retry, catchError, tap, map } from 'rxjs/operators';
 import { ApiResponse } from 'src/app/interfaces/api-response';
 import { IdDescription } from 'src/app/interfaces/id-description';
 import { environment } from 'src/environments/environment';
+import { InterestParamModel } from '../models/year-closing-process.model';
 
 @Injectable({
   providedIn: 'root'
@@ -15,8 +16,20 @@ export class YearClosingProcessService {
   constructor(private httpClient: HttpClient) { }
 
   
+  public GetBranchList(): Observable<IdDescription[]> {
+    return this.httpClient.get<IdDescription[]>(environment.baseUrl+`InputHelp/GetBranchList`).pipe(
+        catchError(this.handleError)
+      );;
+  }
+
   public GetStandardAccountTypes(): Observable<IdDescription[]> {
-    return this.httpClient.get<IdDescription[]>(environment.baseUrl+`StandardIntProcess/GetAccountTypes`).pipe(
+    return this.httpClient.get<IdDescription[]>(this.apiAction+`StandardIntProcess/GetAccountTypes`).pipe(
+        catchError(this.handleError)
+      );;
+  }
+
+  public GetInterestDetails(accTypeId:number): Observable<InterestParamModel> {
+    return this.httpClient.get<InterestParamModel>(this.apiAction+`StandardIntProcess/GetInterestDetails?accTypeId=`+accTypeId).pipe(
         catchError(this.handleError)
       );;
   }
