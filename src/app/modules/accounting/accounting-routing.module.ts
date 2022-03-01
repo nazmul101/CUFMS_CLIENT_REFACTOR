@@ -105,6 +105,7 @@ import { MemberSignatureAuthorizationComponent } from './pages/member-signature-
 import { MemberReferancePictureAuthorizationComponent } from './pages/member-referance-picture-authorization/member-referance-picture-authorization.component';
 import { VerifyMemberSignatureCardComponent } from './pages/verify-member-signature-card/verify-member-signature-card.component';
 import { VoucherSearchReportComponent } from './pages/reports/voucher-search-report/voucher-search-report.component';
+import { SuretyReleaseTransactionComponent } from './pages/surety-release-transaction/surety-release-transaction.component';
 
 import { StandardProcessComponent } from './pages/year-closing-process/standard-process/standard-process.component';
 import { PensionProcessComponent } from './pages/year-closing-process/pension-process/pension-process.component';
@@ -476,6 +477,10 @@ const routes: Routes = [
     component: LoanTimeAllowanceComponent,
   },
   { path: 'day-end-process', component: DayEndProcessComponent 
+  },
+  {
+    path:'loan-surety-release',
+    component: SuretyReleaseTransactionComponent,
   },
   { path: 'standerd-int.-process', component: StandardProcessComponent },
   { path: 'pension-int.-process', component: PensionProcessComponent },

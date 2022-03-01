@@ -128,6 +128,7 @@ import { MemberSignatureAuthorizationComponent } from './pages/member-signature-
 import { MemberReferancePictureAuthorizationComponent } from './pages/member-referance-picture-authorization/member-referance-picture-authorization.component';
 import { VerifyMemberSignatureCardComponent } from './pages/verify-member-signature-card/verify-member-signature-card.component';
 import { VoucherSearchReportComponent } from './pages/reports/voucher-search-report/voucher-search-report.component';
+import { SuretyReleaseTransactionComponent } from './pages/surety-release-transaction/surety-release-transaction.component';
 import { StandardProcessComponent } from './pages/year-closing-process/standard-process/standard-process.component';
 import { PensionProcessComponent } from './pages/year-closing-process/pension-process/pension-process.component';
 import { TimeDepositProcessComponent } from './pages/year-closing-process/time-deposit-process/time-deposit-process.component';
@@ -264,6 +265,7 @@ import { ServiceChargeProcessComponent } from './pages/year-closing-process/serv
     FinalAccountsReportComponent,
     DayEndProcessComponent,
     LoanTimeAllowanceComponent,
+    SuretyReleaseTransactionComponent,
     StandardProcessComponent,
     PensionProcessComponent,
     TimeDepositProcessComponent,
