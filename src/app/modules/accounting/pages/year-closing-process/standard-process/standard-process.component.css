@@ -74,9 +74,13 @@
 
     .rate-wrapper{
       border: 1px solid #ccc;
-      padding: 20px;
       margin-top: 20px;
       margin-bottom: 30px;
+    }
+
+    .item-line{
+      border-bottom: 1px solid #ccc;
+      padding: 5px;
     }
     
     @media screen and (max-width: 762px) {

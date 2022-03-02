@@ -169,12 +169,39 @@
       </div>
     </div> -->
 
-    <div class="buttons">
-      <button class="btn btn-success" (click)="getReportToken()">
+    <div class="buttons col-md-7 mx-auto">
+      <button class="btn btn-success ml-3" (click)="getReportToken()">
         Preview/Print
+      </button>
+
+      <button class="btn btn-info ml-5" (click)="ShowGrid()">
+        GridView
       </button>
     </div>
   </form>
+  <div *ngIf="Grid1DataList.length != 0 && showGrid1" class="mx-auto mt-1 mt-5 col-md-10 set-height">
+    <table id="Data">
+      <tr>
+        <th>Code</th>
+        <th>Description</th>
+        <th>Opening Balance</th>
+        <th>Debit</th>
+        <th>Credit</th>
+        <th>Closing Balance</th>
+        <th>Action</th>
+      </tr>
+      <tr *ngFor="let item of Grid1DataList">
+            <td class="text-center">{{item.GLAccNo}}</td>
+            <td class="text-left">{{item.GLAccDesc}}</td>
+            <td class="text-left">{{item.GLOpBal}}</td>
+            <td class="text-left">{{item.GLDrSum}}</td>
+            <td class="text-left">{{item.GLCrSum}}</td>
+            <td class="text-left">{{item.GLClBal}}</td>
+            <td><button (click)="ShowGrid2()">Select</button></td>
+        </tr>
+    </table>
+  </div>
+
   <div class="holds-the-iframe">
     <iframe
       [src]="iFrameUrl"
