@@ -108,4 +108,29 @@ export class StandardProcessComponent implements OnInit,OnDestroy {
     }
   }
 
+  onReversePost():void{
+    if (confirm("Are you sure?")){
+      var formValue = this.setupForm.value as ProcessPostModel;
+      if(formValue.VoucherNo==""){
+         this.toaster.warning("Please enter voucher no.");
+         return;
+       }
+       this.spinner.show();
+      formValue.InterestParam=this.interestDetailsData;
+      this.pService.ReverseProcess(formValue).pipe(takeUntil(this.destroy$)).subscribe((res) => {
+        this.calculationStatusList=res.Data;
+        if(res.Success){
+          this.toaster.success("Posting Done"); 
+        }
+        else{
+          this.toaster.error(res.Message); 
+        }
+       
+       this.spinner.hide();
+      }, err => {
+        this.spinner.hide();
+      })
+    }
+  }
+
 }
