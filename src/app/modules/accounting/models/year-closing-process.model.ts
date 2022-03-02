@@ -67,3 +67,17 @@ export class CalculationStatusModel{
     CalStatus?:string
     CalculationDate?:string
 }
+
+export class ProcessPostModel{
+    BranchId?:number
+    BranchCode?:number
+    AccountTypeCode?:number
+    AccountTypeId?:number
+    VoucherNo?:string
+    InterestParam?: InterestParamModel
+}
+
+export interface ProcessResponse{
+    Success?:boolean
+    Data?:CalculationStatusModel []
+}

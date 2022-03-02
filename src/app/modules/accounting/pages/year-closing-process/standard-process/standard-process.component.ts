@@ -6,7 +6,7 @@ import { Subject } from 'rxjs';
 import { takeUntil } from 'rxjs/operators';
 import { SelectListFilter } from 'src/app/filters/select-list-filter';
 import { IdDescription } from 'src/app/interfaces/id-description';
-import { InterestParamModel } from '../../../models/year-closing-process.model';
+import { CalculationStatusModel, InterestParamModel, ProcessPostModel } from '../../../models/year-closing-process.model';
 import { YearClosingProcessService } from '../../../services/year-closing-process.service';
 
 
@@ -21,6 +21,7 @@ export class StandardProcessComponent implements OnInit,OnDestroy {
   setupForm: FormGroup;
   private destroy$: Subject<void> = new Subject<void>();
   public interestDetailsData: InterestParamModel=new InterestParamModel();
+  public calculationStatusList: CalculationStatusModel[]=[];
 
   constructor(private pService: YearClosingProcessService, 
     private spinner: NgxSpinnerService,
@@ -38,7 +39,6 @@ export class StandardProcessComponent implements OnInit,OnDestroy {
       BranchCode: new FormControl(''),
       AccountTypeCode: new FormControl(''),
       AccountTypeId: new FormControl(''),
-
       VoucherNo: new FormControl('')
     });
   }
@@ -75,7 +75,32 @@ export class StandardProcessComponent implements OnInit,OnDestroy {
       this.spinner.show();
       var formValue = this.setupForm.value;
       this.pService.CalculateProcess(formValue.AccountTypeId).pipe(takeUntil(this.destroy$)).subscribe((data) => {
-       console.log(data);
+       this.calculationStatusList=data;
+       this.spinner.hide();
+      }, err => {
+        this.spinner.hide();
+      })
+    }
+  }
+
+  onPost():void{
+    if (confirm("Are you sure?")){
+      var formValue = this.setupForm.value as ProcessPostModel;
+      if(formValue.VoucherNo==""){
+         this.toaster.warning("Please enter voucher no.");
+         return;
+       }
+       this.spinner.show();
+      formValue.InterestParam=this.interestDetailsData;
+      this.pService.PostProcess(formValue).pipe(takeUntil(this.destroy$)).subscribe((res) => {
+        this.calculationStatusList=res.Data;
+        if(res.Success){
+          this.toaster.success("Posting Done"); 
+        }
+        else{
+          this.toaster.error("Voucher Already Exists"); 
+        }
+       
        this.spinner.hide();
       }, err => {
         this.spinner.hide();
