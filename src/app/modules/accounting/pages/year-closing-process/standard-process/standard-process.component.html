@@ -41,98 +41,71 @@
                     </div>
                 </div>
             </div>
-            <div class="col-xl-12 col-md-12">
-                <table id="Data" class="mt-2">
-                    <tr>
-                        <td>July</td>
-                        <td>
-                            <span class="rate-value">{{interestDetailsData.IntRateJul}}</span>
-                        </td>
-                        <td>October</td>
-                        <td>
-                            <span class="rate-value">{{interestDetailsData.IntRateOct}}</span>
-                        </td>
-                        <td>January</td>
-                        <td>
-                            <span class="rate-value">{{interestDetailsData.IntRateJan}}</span>
-                        </td>
-                        <td>April</td>
-                        <td>
-                            <span class="rate-value">{{interestDetailsData.IntRateApr}}</span>
-                        </td>
-                    </tr>
-                    <tr>
-                        <td>August</td>
-                        <td>
-                            <span class="rate-value">{{interestDetailsData.IntRateAug}}</span>
-                        </td>
-                        <td>November</td>
-                        <td>
-                            <span class="rate-value">{{interestDetailsData.IntRateNov}}</span>
-                        </td>
-                        <td>February</td>
-                        <td>
-                            <span class="rate-value">{{interestDetailsData.IntRateFeb}}</span>
-                        </td>
-                        <td>March</td>
-                        <td>
-                            <span class="rate-value">{{interestDetailsData.IntRateMar}}</span>
-                        </td>
-                    </tr>
-                    <tr>
-                        <td>September</td>
-                        <td>
-                            <span class="rate-value">{{interestDetailsData.IntRateSep}}</span>
-                        </td>
-                        <td>December</td>
-                        <td>
-                            <span class="rate-value">{{interestDetailsData.IntRateDec}}</span>
-                        </td>
-                        <td>March</td>
-                        <td>
-                            <span class="rate-value">{{interestDetailsData.IntRateMar}}</span>
-                        </td>
-                        <td>June</td>
-                        <td>
-                            <span class="rate-value">{{interestDetailsData.IntRateJun}}</span>
-                        </td>
-                    </tr>
+            <div class="col-xl-12 col-md-12 rate-wrapper">
 
-                    <tr>
-                        <td></td>
-                        <td></td>
-                        <td>GL Debit Code:</td>
-                        <td>
-                            <span>{{interestDetailsData.GlDebitCode}}</span>
-                        </td>
-                        <td></td>
-                        <td></td>
-                        <td></td>
-                        <td></td>
-                    </tr>
-                    <tr>
-                        <td></td>
-                        <td></td>
-                        <td>GL Credit Code:</td>
-                        <td>
-                            <span>{{interestDetailsData.GlCreditCode}}</span>
-                        </td>
-                        <td></td>
-                        <td></td>
-                        <td></td>
-                        <td></td>
-                    </tr>
-                    <tr>
-                        <td></td>
-                        <td></td>
-                        <td>Input Voucher No:</td>
-                        <td><input type="text" formControlName="VoucherNo" class="form-control mt-0 pt-0"></td>
-                        <td></td>
-                        <td></td>
-                        <td></td>
-                        <td></td>
-                    </tr>
-                </table>
+                <div class="row">
+                    <div class="col-md-2">July : </div>
+                    <div class="col-md-1">{{interestDetailsData.IntRateJul}}</div>
+                    <div class="col-md-2">October : </div>
+                    <div class="col-md-1">{{interestDetailsData.IntRateOct}}</div>
+                    <div class="col-md-2">January : </div>
+                    <div class="col-md-1">{{interestDetailsData.IntRateFeb}}</div>
+                    <div class="col-md-2">March : </div>
+                    <div class="col-md-1">{{interestDetailsData.IntRateMar}}</div>
+                </div>
+                <div class="row">
+                    <div class="col-md-2">August : </div>
+                    <div class="col-md-1">{{interestDetailsData.IntRateAug}}</div>
+                    <div class="col-md-2">November : </div>
+                    <div class="col-md-1">{{interestDetailsData.IntRateNov}}</div>
+                    <div class="col-md-2">February : </div>
+                    <div class="col-md-1">{{interestDetailsData.IntRateFeb}}</div>
+                    <div class="col-md-2">April : </div>
+                    <div class="col-md-1">{{interestDetailsData.IntRateApr}}</div>
+                </div>
+                <div class="row">
+                    <div class="col-md-2">September : </div>
+                    <div class="col-md-1">{{interestDetailsData.IntRateSep}}</div>
+                    <div class="col-md-2">December : </div>
+                    <div class="col-md-1">{{interestDetailsData.IntRateDec}}</div>
+                    <div class="col-md-2">March : </div>
+                    <div class="col-md-1">{{interestDetailsData.IntRateMar}}</div>
+                    <div class="col-md-2">June : </div>
+                    <div class="col-md-1">{{interestDetailsData.IntRateJun}}</div>
+                </div>
+
+                <div class="row">
+                    <div class="col-md-2"></div>
+                    <div class="col-md-1"></div>
+                    <div class="col-md-2">GL Debit Code : </div>
+                    <div class="col-md-1">{{interestDetailsData.GlDebitCode}}</div>
+                    <div class="col-md-2">{{interestDetailsData.GlDebitCodeDesc}}</div>
+                    <div class="col-md-1"></div>
+                    <div class="col-md-2"></div>
+                    <div class="col-md-1"></div>
+                </div>
+
+                <div class="row">
+                    <div class="col-md-2"></div>
+                    <div class="col-md-1"></div>
+                    <div class="col-md-2">GL Credit Code : </div>
+                    <div class="col-md-1">{{interestDetailsData.GlCreditCode}}</div>
+                    <div class="col-md-2">{{interestDetailsData.GlCreditCodeDesc}}</div>
+                    <div class="col-md-1"></div>
+                    <div class="col-md-2"></div>
+                    <div class="col-md-1"></div>
+                </div>
+
+                <div class="row">
+                    <div class="col-md-2"></div>
+                    <div class="col-md-1"></div>
+                    <div class="col-md-2">Input Voucher No : </div>
+                    <div class="col-md-1"><input type="text" formControlName="VoucherNo" class="form-control mt-0 pt-0"></div>
+                    <div class="col-md-2"></div>
+                    <div class="col-md-1"></div>
+                    <div class="col-md-2"></div>
+                    <div class="col-md-1"></div>
+                </div>
             </div>
         </div>
 

@@ -72,8 +72,11 @@
       text-align: center;
     }
 
-    .rate-value{
-      width: 150px;
+    .rate-wrapper{
+      border: 1px solid #ccc;
+      padding: 20px;
+      margin-top: 20px;
+      margin-bottom: 30px;
     }
     
     @media screen and (max-width: 762px) {

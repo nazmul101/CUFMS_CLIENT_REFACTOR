@@ -61,3 +61,9 @@ export class InterestParamModel{
     ShareProtGLCode ?:string
     ShareProtGLDesc ?:string
 }
+
+export class CalculationStatusModel{
+    BranchNo?:number
+    CalStatus?:string
+    CalculationDate?:string
+}
