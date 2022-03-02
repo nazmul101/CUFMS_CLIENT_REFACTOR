@@ -115,5 +115,6 @@ export interface ICashDepositAccountDetails {
     CtrlDuePeriod?: number;
     UptoDepositDate?: string;
     UptoDepositPeriod?: number;
+    DueDepositAmt?: number;
 }
 

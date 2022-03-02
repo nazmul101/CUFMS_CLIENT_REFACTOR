@@ -130,10 +130,12 @@ export class CashDepositComponent implements OnInit, OnDestroy {
       }
     }
     if (isDup == false) {
+      this.spinner.show();
       this.pService
         .SelectAccountFromHelp(this.detailsData)
         .pipe(takeUntil(this.destroy$))
         .subscribe((data) => {
+          this.spinner.hide();
           this.atyclass1 = false;
           this.atyclass2 = false;
           this.atyclass3 = false;

@@ -100,8 +100,15 @@ export class TransferDepositComponent implements OnInit , OnDestroy   {
     this.cashDepositForm.controls['AccountTypeCode'].setValue(item!=null?item.Id.toString():'');
 
     var fValue=this.cashDepositForm.value;
+    this.spinner.show();
     this.pService.OnAccountTypeChange(fValue).pipe(takeUntil(this.destroy$)).subscribe(data => {
       this.spinner.hide();
+      if(!data.Success){
+        this.toaster.warning(data.Message);
+        this.cashDepositForm.controls['AccountTypeId'].setValue(0);
+        this.cashDepositForm.controls['AccountTypeCode'].setValue('');
+        return;
+      }
       this.accountViewModel=data;
       this.accountDetailsData=data.AccountDetails;
       if(this.accountDetailsData.AccAtyClass == 1){
@@ -132,11 +139,7 @@ export class TransferDepositComponent implements OnInit , OnDestroy   {
       this.cashDepositForm.controls['AccountNo'].setValue(data.AccountDetails.AccountNo);
       this.cashDepositForm.controls['AccProductGLCode'].setValue(data.AccProductGLCode);
       this.cashDepositForm.controls['AccTypeClass'].setValue(data.AccTypeClass);
-      if(!data.Success){
-        this.toaster.warning(data.Message);
-        this.cashDepositForm.controls['AccountTypeId'].setValue(0);
-        this.cashDepositForm.controls['AccountTypeCode'].setValue('');
-      }
+      
       });
   }
 
