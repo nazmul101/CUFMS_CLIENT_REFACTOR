@@ -24,6 +24,7 @@ import { IdDescription } from 'src/app/interfaces/id-description';
 import { LoanInfoReportService } from 'src/app/services/loan-info-report.service';
 import { MemberDetailsCode } from 'src/app/interfaces/loan-info-report';
 import { UserModule, UserInfo } from 'src/app/Models/Common.model';
+import { FinalAccountsReportService } from 'src/app/services/final-accounts-report.service';
 
 @Component({
   selector: 'app-final-accounts-report',
@@ -43,6 +44,9 @@ export class FinalAccountsReportComponent implements OnInit, OnDestroy {
 
   FinalAccountsReportForm: FormGroup;
 
+  showGrid1: boolean = false;
+  Grid1DataList = [];
+
   constructor(
     private spinner: NgxSpinnerService,
     private sanitizer: DomSanitizer,
@@ -51,7 +55,8 @@ export class FinalAccountsReportComponent implements OnInit, OnDestroy {
     private aService: ReportCommonService,
     private toastr: ToastrService,
     public datepipe: DatePipe,
-    private loanInfoReportService: LoanInfoReportService
+    private loanInfoReportService: LoanInfoReportService,
+    private finalAccountsReportService: FinalAccountsReportService
   ) {
     this.reportModel.ReportName = 'GLFinalAccIncomeExpenses3rd';
     this.reportModel.Values = [];
@@ -182,5 +187,55 @@ export class FinalAccountsReportComponent implements OnInit, OnDestroy {
     var iFramePath = environment.reportUrl + 'id=' + x.id + '&token=' + x.token;
 
     this.iFrameUrl = this.sanitizer.bypassSecurityTrustResourceUrl(iFramePath);
+  };
+
+  // gridview
+  public ShowGrid = () => {
+    this.showGrid1 = true;
+    this.getGrid1InfoDetails();
+  };
+  public ShowGrid2 = () => {};
+
+  // Grid1 Info table data
+  getGrid1InfoDetails = () => {
+    let rbtOpt = this.FinalAccountsReportForm.controls['rbReportName'].value;
+    console.log(rbtOpt);
+    let fdata = this.FinalAccountsReportForm.controls['IssueFromDate'].value;
+    let tdata = this.FinalAccountsReportForm.controls['IssueToDate'].value;
+
+    console.log(fdata);
+    console.log(tdata);
+
+    if (rbtOpt && fdata) {
+      this.spinner.show();
+      this.finalAccountsReportService
+        .GetGrid1Info(rbtOpt, fdata, tdata)
+        .pipe(first())
+        .subscribe(
+          (x: any[]) => {
+            this.Grid1DataList = x;
+            console.log('This is Grid1Table information', this.Grid1DataList);
+            //show table
+            // console.log(
+            //   'This is Grid1Table.length',
+            //   this.Grid1DataList.length
+            // );
+
+            // if (this.accInfoDetails.length > 0) {
+            //   this.getTableReportData();
+            // } else {
+            //   this.displayTabularData = false;
+            // }
+
+            //show table
+
+            this.spinner.hide();
+          },
+          (err) => {
+            this.spinner.hide();
+            this.toastr.error('Invalid !', 'Error');
+          }
+        );
+    }
   };
 }
