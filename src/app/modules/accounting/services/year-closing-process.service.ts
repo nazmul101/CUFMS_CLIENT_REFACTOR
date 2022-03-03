@@ -47,6 +47,22 @@ export class YearClosingProcessService {
     return this.httpClient.post<ProcessResponse>(this.apiAction+"StandardIntProcess/ReverseProcess",data).pipe(retry(1));
   }
 
+  
+
+  public GetPensionAccountTypes(): Observable<IdDescription[]> {
+    return this.httpClient.get<IdDescription[]>(this.apiAction+`PensionIntProcess/GetAccountTypes`).pipe(
+        catchError(this.handleError)
+      );
+  }
+  public PensionInterestCalculation(accTypeId:number): Observable<CalculationStatusModel[]> {
+    return this.httpClient.get<CalculationStatusModel[]>(this.apiAction+`PensionIntProcess/CalculateProcess?accTypeId=`+accTypeId).pipe(
+        catchError(this.handleError)
+      );
+  }
+  public PostPensionProcess(data:ProcessPostModel): Observable<ProcessResponse> {
+    return this.httpClient.post<ProcessResponse>(this.apiAction+"PensionIntProcess/PostProcess",data).pipe(retry(1));
+  }
+
 
   private handleError(err: HttpErrorResponse) {
     let errorMessage = '';
