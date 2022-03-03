@@ -221,6 +221,8 @@ export class NewMemberApplicationComponent implements OnInit, OnDestroy {
     this.permanentVillage = this.presentVillage;
     this.memberApplicationForm.controls['PerVillageCode'].setValue(this.presentVillage.VillageCode);
     this.memberApplicationForm.controls['PerVillage'].setValue(this.presentVillage.VillageCode);
+    this.memberApplicationForm.controls['PerAddressLine1'].setValue(this.memberApplicationForm.controls['PreAddressLine1'].value ?? '');
+    
   }
 
   onCreate(): void {

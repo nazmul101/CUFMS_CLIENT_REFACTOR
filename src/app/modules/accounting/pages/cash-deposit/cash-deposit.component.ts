@@ -270,16 +270,12 @@ export class CashDepositComponent implements OnInit, OnDestroy {
 
   onAmountChange(i: number, x: FormGroup): void {
     var item = x.value as ICashDepositTransactionModel;
-    console.log(this.detailsData.DepositTransactions[i].TrnAmount)
     if (item.TrnAmount < this.detailsData.DepositTransactions[i].TrnAmount) {
       alert('Invalid Amount');
     } else {
       this.detailsData.DepositTransactions[i].Selected = true;
       this.detailsData.DepositTransactions[i].TrnAmount = item.TrnAmount;
       this.detailsData.GLCashCode = this.inputHelpData.UserCashCode;
-      console.log('This is details data', this.detailsData);
-      console.log(item.TrnAmount, '||', this.detailsData.DepositTransactions[i].TrnAmount)
-
       this.pService
         .onAmountChange(this.detailsData)
         .pipe(takeUntil(this.destroy$))
