@@ -82,11 +82,14 @@ export class TransferDepositComponent implements OnInit , OnDestroy   {
     var fValue=this.cashDepositForm.value;
     this.pService.GetDetailsByMember(fValue.MemberNo).pipe(takeUntil(this.destroy$)).subscribe(data => {
       this.spinner.hide();
-      this.detailsData=data;
-      this.cashDepositForm.controls['MemType'].setValue(data.MemType);
       if(!data.Success){
         this.toaster.warning(data.Message);
+        this.cashDepositForm.controls['MemType'].setValue('');
+        return;
       }
+      this.detailsData=data;
+      this.cashDepositForm.controls['MemType'].setValue(data.MemType);
+      
     });
   }
 
@@ -97,11 +100,17 @@ export class TransferDepositComponent implements OnInit , OnDestroy   {
     this.cashDepositForm.controls['AccountTypeCode'].setValue(item!=null?item.Id.toString():'');
 
     var fValue=this.cashDepositForm.value;
+    this.spinner.show();
     this.pService.OnAccountTypeChange(fValue).pipe(takeUntil(this.destroy$)).subscribe(data => {
       this.spinner.hide();
+      if(!data.Success){
+        this.toaster.warning(data.Message);
+        this.cashDepositForm.controls['AccountTypeId'].setValue(0);
+        this.cashDepositForm.controls['AccountTypeCode'].setValue('');
+        return;
+      }
       this.accountViewModel=data;
       this.accountDetailsData=data.AccountDetails;
-      console.log("this is account details",this.accountDetailsData)
       if(this.accountDetailsData.AccAtyClass == 1){
         this.atyclass1 = true;
         this.atyclass2 = false;
@@ -130,11 +139,7 @@ export class TransferDepositComponent implements OnInit , OnDestroy   {
       this.cashDepositForm.controls['AccountNo'].setValue(data.AccountDetails.AccountNo);
       this.cashDepositForm.controls['AccProductGLCode'].setValue(data.AccProductGLCode);
       this.cashDepositForm.controls['AccTypeClass'].setValue(data.AccTypeClass);
-      if(!data.Success){
-        this.toaster.warning(data.Message);
-        this.cashDepositForm.controls['AccountTypeId'].setValue(0);
-        this.cashDepositForm.controls['AccountTypeCode'].setValue('');
-      }
+      
       });
   }
 
@@ -142,14 +147,16 @@ export class TransferDepositComponent implements OnInit , OnDestroy   {
   OnVoucherNoChange():void{
     this.spinner.show();
     var fValue=this.cashDepositForm.value as TransferDepositViewModel;
-    fValue.AccountDetails=this.accountDetailsData;
+    fValue.AccountDetails = this.accountDetailsData;
     this.pService.OnVoucherNoChange(fValue).pipe(takeUntil(this.destroy$)).subscribe(data => {
       this.spinner.hide();
-      this.detailsData.DepositTransactions=data.DepositTransactions;
-      this.ReloadRepositList(data.DepositTransactions);
       if(!data.Success){
         this.toaster.warning(data.Message);
+        this.cashDepositForm.controls['VoucherNo'].setValue('');
+        return;
       }
+      this.detailsData.DepositTransactions=data.DepositTransactions;
+      this.ReloadRepositList(data.DepositTransactions);
     });
   }
 

@@ -324,7 +324,7 @@
                 </div>
               </div>
             </div>
-            <div class="form-group row" *ngIf="atyclass4">
+            <div class="form-group row" *ngIf="atyclass3 || atyclass4">
               <label class="col-md-6 col-form-label">Loan Expiry Date : </label>
               <div class="col-md-6">
                 <div class="col-form-label">
@@ -388,7 +388,7 @@
               <label class="col-md-6 col-form-label">Upto Deposit Date :</label>
               <div class="col-md-6">
                 <div class="col-form-label">
-                  {{ accountDetailsData.UptoDepositDate }}
+                  {{ accountDetailsData.UptoDate }}
                 </div>
               </div>
             </div>
@@ -398,11 +398,11 @@
               >
               <div class="col-md-6">
                 <div class="col-form-label">
-                  {{ accountDetailsData.UptoDepositPeriod }}
+                  {{ accountDetailsData.UptoPaidNo }}
                 </div>
               </div>
             </div>
-            <div class="form-group row" *ngIf="atyclass2">
+            <div class="form-group row" *ngIf="atyclass2 && accountDetailsData.DueDepositAmt > 0">
               <label class="col-md-6 col-form-label"
                 >Due Deposit Amt. :</label
               >
@@ -412,7 +412,7 @@
                 </div>
               </div>
             </div>
-            <div class="form-group row" *ngIf="atyclass2">
+            <div class="form-group row" *ngIf="atyclass2 && accountDetailsData.DueDepositAmt > 0">
               <label class="col-md-6 col-form-label"
                 >No. of Due Period :</label
               >
@@ -484,6 +484,14 @@
                 </div>
               </div>
             </div>
+            <div class="form-group row" *ngIf="atyclass3">
+              <label class="col-md-6 col-form-label">Curr.Interest Amt. :</label>
+              <div class="col-md-6">
+                <div class="col-form-label">
+                  {{ accountDetailsData.DueIntAmt }}
+                </div>
+              </div>
+            </div>
             <div class="form-group row" *ngIf="atyclass3 || atyclass4">
               <label class="col-md-6 col-form-label">Due Interest Amt. :</label>
               <div class="col-md-6">
@@ -502,6 +510,7 @@
                 </div>
               </div>
             </div>
+
 
             <div class="form-group row">
               <label class="col-md-6 col-form-label">&nbsp;</label>

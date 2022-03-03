@@ -43,6 +43,10 @@ export class YearClosingProcessService {
     return this.httpClient.post<ProcessResponse>(this.apiAction+"StandardIntProcess/PostProcess",data).pipe(retry(1));
   }
 
+  public ReverseProcess(data:ProcessPostModel): Observable<ProcessResponse> {
+    return this.httpClient.post<ProcessResponse>(this.apiAction+"StandardIntProcess/ReverseProcess",data).pipe(retry(1));
+  }
+
 
   private handleError(err: HttpErrorResponse) {
     let errorMessage = '';

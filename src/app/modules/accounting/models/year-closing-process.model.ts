@@ -79,5 +79,6 @@ export class ProcessPostModel{
 
 export interface ProcessResponse{
     Success?:boolean
+    Message?:string
     Data?:CalculationStatusModel []
 }

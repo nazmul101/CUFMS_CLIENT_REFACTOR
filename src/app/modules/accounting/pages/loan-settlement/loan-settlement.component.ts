@@ -134,11 +134,12 @@ export class LoanSettlementComponent implements OnInit, OnDestroy {
     this.spinner.show();
     this.pService.OnTransTypeChange(fValue).pipe(takeUntil(this.destroy$)).subscribe(data => {
       this.spinner.hide();
-      this.detailsData.DepositTransactions=data.DepositTransactions;
       if(!data.Success){
         this.toaster.warning(data.Message);
         return;
       }
+      this.accountDetailsData.CalInterestAmt = data.DepositTransactions[1].TrnAmount.toString();
+      this.detailsData.DepositTransactions=data.DepositTransactions;
       this.ReloadRepositList(data.DepositTransactions);
      
       });
