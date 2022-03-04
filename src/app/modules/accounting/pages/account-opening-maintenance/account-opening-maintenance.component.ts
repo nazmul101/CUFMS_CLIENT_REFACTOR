@@ -114,7 +114,6 @@ export class AccountOpeningMaintenanceComponent implements OnInit, OnDestroy {
     this.pService.OnAccountTypeChange(fValue.AccountTypeId).pipe(takeUntil(this.destroy$)).subscribe(data => {
       this.spinner.hide();
       this.accountViewModel = data;
-      console.log('=========', this.accountViewModel)
       this.AccTypeClass = this.accountViewModel.AccountClassId
       this.accountOpenForm.controls['DepositAmount'].setValue(data.DepositAmount);
       if (!data.Success) {
@@ -166,7 +165,6 @@ export class AccountOpeningMaintenanceComponent implements OnInit, OnDestroy {
   }
 
   changeDepositAmountHandler = (e) => {
-    console.log('=========',this.accountViewModel.AccountClassId)
     if (this.accountViewModel.AccountClassId == 1) {
       let DepositValidationData = {
         AccTypeClass: this.accountViewModel.AccountClassId,
@@ -202,7 +200,6 @@ export class AccountOpeningMaintenanceComponent implements OnInit, OnDestroy {
         this.accountOpenForm.controls['InterestRate'].setValue(data.InterestRate);
         this.accountOpenForm.controls['MaturityAmount'].setValue(data.MaturedAmount);
         this.accountOpenForm.controls['Period'].setValue(data.Period);
-        console.log('=========res data', data)
       });
     }
 
