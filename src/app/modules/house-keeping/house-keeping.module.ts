@@ -56,6 +56,7 @@ import { NationalHolidayComponent } from './pages/holiday-setup/national-holiday
 import { WeeklyHolidayComponent } from './pages/holiday-setup/weekly-holiday/weekly-holiday.component';
 import { AutoVoucherPrintComponent } from './pages/system-setup/auto-voucher-print/auto-voucher-print.component';
 import { MasterTransactionControlComponent } from './pages/system-setup/master-transaction-control/master-transaction-control.component';
+import { CreateLogoImageComponent } from './pages/create-logo-image/create-logo-image.component';
 
 @NgModule({
   declarations: [
@@ -107,7 +108,8 @@ import { MasterTransactionControlComponent } from './pages/system-setup/master-t
     NationalHolidayComponent,
     WeeklyHolidayComponent,
     AutoVoucherPrintComponent,
-    MasterTransactionControlComponent
+    MasterTransactionControlComponent,
+    CreateLogoImageComponent
   ],
   imports: [
     CommonModule,

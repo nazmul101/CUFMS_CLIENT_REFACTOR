@@ -14,7 +14,6 @@ export class ApproveMemberApplicationService {
 
   public setMemberInformation(data: any) {
     this.memberInformation = data;
-    console.log("this is line 16 in service", this.memberInformation)
   }
   public getInformation() {
     return this.memberInformation;
@@ -56,17 +55,14 @@ export class ApproveMemberApplicationService {
   }
 
   public saveAccData (body:any){
-    console.log("Coming here");
     return this.httpClient.post(createUrl(`Accounting/MemberApplicationApprove/SaveAccInfoData`), body);
   }
 
   public nomineeAdd (body){
-    console.log("Coming here");
     return this.httpClient.post(createUrl(`Accounting/MemberApplicationApprove/NomineeAdd`), body);
   }
 
   public nomineeAddTemp (body){
-    console.log("Coming here");
     return this.httpClient.post(createUrl(`Accounting/MemberApplicationApprove/TempNomineeAdd`), body);
   }
 
