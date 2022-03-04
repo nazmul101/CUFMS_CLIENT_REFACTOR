@@ -283,5 +283,11 @@ export class HouseKeepingService {
   public RebateGLCodeChange(data:any){
     return this.httpClient.get(createUrl(`HouseKeeping/ParameterMaintenanceRebateCalculation/GLCodeChange?glCode=`+data));
   }
+  public CreateLogoSubmitData(data) {
+    return this.httpClient.post(
+      createUrl(`ImageProcessing/CreateLogoSubmitData`),
+      data
+    );
+  }
 }
 
