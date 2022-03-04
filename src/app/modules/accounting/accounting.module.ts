@@ -136,6 +136,7 @@ import { DividendProcessComponent } from './pages/year-closing-process/dividend-
 import { ShareProtectionProcessComponent } from './pages/year-closing-process/share-protection-process/share-protection-process.component';
 import { RebateProcessComponent } from './pages/year-closing-process/rebate-process/rebate-process.component';
 import { ServiceChargeProcessComponent } from './pages/year-closing-process/service-charge-process/service-charge-process.component';
+import { SuretyRefundTransactionComponent } from './pages/surety-refund-transaction/surety-refund-transaction.component';
 
 
 @NgModule({
@@ -273,6 +274,7 @@ import { ServiceChargeProcessComponent } from './pages/year-closing-process/serv
     ShareProtectionProcessComponent,
     RebateProcessComponent,
     ServiceChargeProcessComponent,
+    SuretyRefundTransactionComponent,
   ],
   imports: [
     CommonModule,
