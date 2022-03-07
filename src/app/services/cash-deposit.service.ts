@@ -5,7 +5,7 @@ import { Observable, throwError } from 'rxjs';
 import { retry, catchError, tap, map } from 'rxjs/operators';
 import { environment } from 'src/environments/environment';
 import { ApiResponse } from '../interfaces/api-response';
-import { CashDepositInputHelp, CashDepositViewModel, ICashDepositAccountDetails, ICashDepositTransactionModel, IGLCodeChangeResponse, CashDepositCommonoModel } from '../modules/accounting/models/cash-deposit.model';
+import { CashDepositInputHelp, CashDepositViewModel, ICashDepositAccountDetails, ICashDepositTransactionModel, IGLCodeChangeResponse, CashDepositCommonoModel, OldMemberViewModel } from '../modules/accounting/models/cash-deposit.model';
 
 @Injectable({
     providedIn: 'root'
@@ -23,6 +23,10 @@ import { CashDepositInputHelp, CashDepositViewModel, ICashDepositAccountDetails,
       return this.httpClient.get<ICashDepositTransactionModel>(this.apiAction+"GetDepositTransactions");
     }
     
+    public GetDetailsByOldMemberNo(data:OldMemberViewModel): Observable<OldMemberViewModel> {
+      return this.httpClient.post<OldMemberViewModel>(this.apiAction+"GetNewMemberByOldMember",data).pipe(retry(1));
+    }
+
     public GetDetailsByMember(memNo:number): Observable<CashDepositViewModel> {
       return this.httpClient.get<CashDepositViewModel>(this.apiAction+"GetDetailsByMember?memNo="+memNo).pipe(retry(1));
     }

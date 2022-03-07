@@ -23,6 +23,15 @@ export class CashDepositViewModel {
     DepositTransactions: ICashDepositTransactionModel[];
 }
 
+export class OldMemberViewModel {
+    Success: false;
+    Message: string;
+    MemNo?: number;
+    MemType?: number;
+    OldMemNo?: number;
+    AccType?: number
+}
+
 
 
 export class CashDepositInputHelp {
@@ -58,6 +67,15 @@ export interface IGLCodeChangeResponse {
     Success: boolean
     Message: string
     Data: ICashDepositTransactionModel[]
+}
+
+export interface OldMemberViewResponse {
+    Success: boolean;
+    Message: string;
+    MemNo?: number;
+    MemType?: number;
+    OldMemNo?: number;
+    AccType?: number
 }
 
 
