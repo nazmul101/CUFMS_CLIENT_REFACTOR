@@ -77,6 +77,7 @@ export class StandardProcessComponent implements OnInit,OnDestroy {
       this.pService.CalculateProcess(formValue.AccountTypeId).pipe(takeUntil(this.destroy$)).subscribe((data) => {
        this.calculationStatusList=data;
        this.spinner.hide();
+       this.toaster.success("Calculation Done");
       }, err => {
         this.spinner.hide();
       })

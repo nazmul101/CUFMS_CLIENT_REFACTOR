@@ -114,6 +114,7 @@ import { DividendProcessComponent } from './pages/year-closing-process/dividend-
 import { ShareProtectionProcessComponent } from './pages/year-closing-process/share-protection-process/share-protection-process.component';
 import { RebateProcessComponent } from './pages/year-closing-process/rebate-process/rebate-process.component';
 import { ServiceChargeProcessComponent } from './pages/year-closing-process/service-charge-process/service-charge-process.component';
+import { SuretyRefundTransactionComponent } from './pages/surety-refund-transaction/surety-refund-transaction.component';
 
 
 const routes: Routes = [
@@ -465,7 +466,7 @@ const routes: Routes = [
   {
     path:'voucher-search-report',
     component:VoucherSearchReportComponent,
-    
+
   },
   {
     path: 'final-accounts-reports',
@@ -476,7 +477,7 @@ const routes: Routes = [
     path:'loan-time-allowance',
     component: LoanTimeAllowanceComponent,
   },
-  { path: 'day-end-process', component: DayEndProcessComponent 
+  { path: 'day-end-process', component: DayEndProcessComponent
   },
   {
     path:'loan-surety-release',
@@ -489,6 +490,7 @@ const routes: Routes = [
   { path: 'share-protection-process', component: ShareProtectionProcessComponent },
   { path: 'rebate-process', component: RebateProcessComponent },
   { path: 'service-charge-process', component: ServiceChargeProcessComponent },
+  { path: 'loan-surety-refund', component: SuretyRefundTransactionComponent },
 ];
 
 @NgModule({

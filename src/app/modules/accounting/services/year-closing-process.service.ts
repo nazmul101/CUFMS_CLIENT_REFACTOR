@@ -47,6 +47,38 @@ export class YearClosingProcessService {
     return this.httpClient.post<ProcessResponse>(this.apiAction+"StandardIntProcess/ReverseProcess",data).pipe(retry(1));
   }
 
+  
+//Pension interest calculation
+  public GetPensionAccountTypes(): Observable<IdDescription[]> {
+    return this.httpClient.get<IdDescription[]>(this.apiAction+`PensionIntProcess/GetAccountTypes`).pipe(
+        catchError(this.handleError)
+      );
+  }
+  public PensionInterestCalculation(accTypeId:number): Observable<CalculationStatusModel[]> {
+    return this.httpClient.get<CalculationStatusModel[]>(this.apiAction+`PensionIntProcess/CalculateProcess?accTypeId=`+accTypeId).pipe(
+        catchError(this.handleError)
+      );
+  }
+  public PostPensionProcess(data:ProcessPostModel): Observable<ProcessResponse> {
+    return this.httpClient.post<ProcessResponse>(this.apiAction+"PensionIntProcess/PostProcess",data).pipe(retry(1));
+  }
+
+
+  //Time deposit interest calculation
+  public GetTimeDepositAccountTypes(): Observable<IdDescription[]> {
+    return this.httpClient.get<IdDescription[]>(this.apiAction+`TimeDepositIntProcess/GetAccountTypes`).pipe(
+        catchError(this.handleError)
+      );
+  }
+  public TimeDepositInterestCalculation(accTypeId:number): Observable<CalculationStatusModel[]> {
+    return this.httpClient.get<CalculationStatusModel[]>(this.apiAction+`TimeDepositIntProcess/CalculateProcess?accTypeId=`+accTypeId).pipe(
+        catchError(this.handleError)
+      );
+  }
+  public PostTimeDepositProcess(data:ProcessPostModel): Observable<ProcessResponse> {
+    return this.httpClient.post<ProcessResponse>(this.apiAction+"TimeDepositIntProcess/PostProcess",data).pipe(retry(1));
+  }
+
 
   private handleError(err: HttpErrorResponse) {
     let errorMessage = '';

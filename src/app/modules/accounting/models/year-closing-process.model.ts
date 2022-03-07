@@ -1,6 +1,7 @@
 
 export class InterestParamModel{
     AccType?:string
+    CalculationPeriod?:string
     PrmCalPeriod?:string
     PrmCalMethod?:string
     PrmCalStartDay?:string
