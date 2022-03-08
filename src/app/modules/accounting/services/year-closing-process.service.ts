@@ -80,6 +80,20 @@ export class YearClosingProcessService {
   }
 
 
+   //dividend interest calculation
+   public GetDividendAccountTypes(): Observable<IdDescription[]> {
+    return this.httpClient.get<IdDescription[]>(this.apiAction+`DividendIntProcess/GetAccountTypes`).pipe(
+        catchError(this.handleError)
+      );
+  }
+  public CalculateDividendProcess(data:ProcessPostModel): Observable<CalculationStatusModel[]> {
+    return this.httpClient.post<CalculationStatusModel[]>(this.apiAction+"DividendIntProcess/CalculateProcess",data).pipe(retry(1));
+  }
+
+  public PostDividendProcess(data:ProcessPostModel): Observable<ProcessResponse> {
+    return this.httpClient.post<ProcessResponse>(this.apiAction+"DividendIntProcess/PostProcess",data).pipe(retry(1));
+  }
+
   private handleError(err: HttpErrorResponse) {
     let errorMessage = '';
     if (err.error instanceof ErrorEvent) {

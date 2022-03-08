@@ -75,6 +75,7 @@ export class ProcessPostModel{
     AccountTypeCode?:number
     AccountTypeId?:number
     VoucherNo?:string
+    DividendTypeId?:string
     InterestParam?: InterestParamModel
 }
 
