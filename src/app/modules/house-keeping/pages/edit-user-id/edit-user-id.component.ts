@@ -203,7 +203,7 @@ export class EditUserIdComponent implements OnInit {
     if (this.EditUserForm.value.IdsNo == '') {
       alert('Please Input the Ids no first');
     } else {
-      // this.spinner.show();
+       this.spinner.show();
       var formValue = this.EditUserForm.value;
       this.houseKeepingService
         .UserInfoUpdate('UserMaintenance', formValue)
