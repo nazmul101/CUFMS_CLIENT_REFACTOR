@@ -104,6 +104,7 @@ import { MemberSignatureAuthorizationComponent } from './pages/member-signature-
 import { MemberReferancePictureAuthorizationComponent } from './pages/member-referance-picture-authorization/member-referance-picture-authorization.component';
 import { VerifyMemberSignatureCardComponent } from './pages/verify-member-signature-card/verify-member-signature-card.component';
 import { VoucherSearchReportComponent } from './pages/reports/voucher-search-report/voucher-search-report.component';
+import { CashCollectionReportByACTypeComponent } from './pages/reports/cash-collection-report-by-a-c-type/cash-collection-report-by-a-c-type.component';
 
 
 const routes: Routes = [
@@ -462,7 +463,11 @@ const routes: Routes = [
     component: FinalAccountsReportComponent,
   },
   { path: 'day-end-process', component: DayEndProcessComponent 
-  }
+  },
+  {
+    path:'cash-collection-report-by-a-c-type',
+    component:CashCollectionReportByACTypeComponent,
+  },
 ];
 
 @NgModule({

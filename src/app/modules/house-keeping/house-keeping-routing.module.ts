@@ -47,6 +47,9 @@ import { ParameterMaintenanceInterestCalculationComponent } from './pages/parame
 import { ParameterMaintenanceDividendCalculationComponent } from './pages/parameter-maintenance-dividend-calculation/parameter-maintenance-dividend-calculation.component';
 import { ParameterMaintenanceRebateCalculationComponent } from './pages/parameter-maintenance-rebate-calculation/parameter-maintenance-rebate-calculation.component';
 import { HolidayTypeComponent } from './pages/holiday-setup/holiday-type/holiday-type.component';
+import { OthersACCashCollectionReportControlComponent } from './pages/others-a-c-cash-collection-report-control/others-a-c-cash-collection-report-control.component';
+import { SmsMassageMaintenanceControlComponent } from './pages/sms-massage-maintenance-control/sms-massage-maintenance-control.component';
+import { VoucherSignatureMaintenanceControlComponent } from './pages/voucher-signature-maintenance-control/voucher-signature-maintenance-control.component';
 
 const routes: Routes = [
   { path: '', component: HouseKeepingComponent },
@@ -175,7 +178,19 @@ const routes: Routes = [
     path:'parameter-maintenance---rebate-cal.',
     component:ParameterMaintenanceRebateCalculationComponent,
   },
-  {path:'holidaytype-maintenance',component:HolidayTypeComponent}
+  {path:'holidaytype-maintenance',component:HolidayTypeComponent},
+  {
+    path:'others-a-c-cash-collection-report-control',
+    component:OthersACCashCollectionReportControlComponent,
+  },
+  {
+    path:'sms-massage-maintenance-control',
+    component:SmsMassageMaintenanceControlComponent,
+  },
+  {
+    path:'voucher-signature-maintenance-control',
+    component:VoucherSignatureMaintenanceControlComponent,
+  }
 ];
 
 @NgModule({

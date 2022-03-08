@@ -80,7 +80,7 @@ export class CsDailyTransactionReportComponent implements OnInit, OnDestroy {
     public datepipe: DatePipe,
     private loanInfoReportService: LoanInfoReportService
   ) {
-    this.reportModel.ReportName = 'CSTransactionDetailList';
+    this.reportModel.ReportName = 'MCSProductCashCollectionListByCollector';
     this.reportModel.Values = [];
   }
 
@@ -712,6 +712,7 @@ export class CsDailyTransactionReportComponent implements OnInit, OnDestroy {
     } else {
       this.reportModel.ReportName = 'CSTransactionDetailList';
     }
+    
 
     // if (fValue.chbSkipLoanPurpose) {
     //   this.reportModel.ReportName = 'CSTransactionDetailList';
@@ -964,115 +965,7 @@ export class CsDailyTransactionReportComponent implements OnInit, OnDestroy {
     }
     // end Normal Transaction
 
-    // if (this.UserData.IdsFlag != 40) {
-    //   // common for all user lvls start
 
-    //   this.reportModel.Values.push(new ReportKeyValue('Trn', fValue.Trn));
-
-    //   // this.reportModel.Values.push(
-    //   //   new ReportKeyValue('rbConsolidated', fValue.rbConsolidated)
-    //   // );
-
-    //   //start Trn
-    //   // if (this.chbIsAllTrnStatus) {
-    //   //   this.reportModel.Values.push(
-    //   //     new ReportKeyValue('TrnDesc', 'All Trn.Type')
-    //   //   );
-    //   // } else {
-    //   //   this.reportModel.Values.push(
-    //   //     new ReportKeyValue(
-    //   //       'TrnDesc',
-    //   //       this.getSelectedItemText(
-    //   //         fValue.Trn,
-    //   //         this.inputHelpData.recAndPayRegTrnTypeList
-    //   //       )
-    //   //     )
-    //   //   );
-    //   // }
-    //   // end Trn
-    //   // common for all user lvls end
-    // } else {
-    // report Name
-    // if (fValue.rbOptConsolidated === '1') {
-    //   this.reportModel.ReportName = 'ReceivedPaymentRegisterById02';
-    // } else {
-    //   this.reportModel.ReportName = 'ReceivedPaymentRegisterByUnit';
-    // }
-    // report Name
-
-    // // common for all user lvls start
-    // this.reportModel.Values.push(new ReportKeyValue('Teller', fValue.Teller));
-    // this.reportModel.Values.push(new ReportKeyValue('Trn', fValue.Trn));
-    // this.reportModel.Values.push(
-    //   new ReportKeyValue('IssueFromDate', fValue.IssueFromDate)
-    // );
-    // this.reportModel.Values.push(
-    //   new ReportKeyValue('IssueToDate', fValue.IssueToDate)
-    // );
-    //start Teller
-    // if (this.chbIsAllTellerStatus) {
-    //   this.reportModel.Values.push(
-    //     new ReportKeyValue('TellerDesc', 'All Teller')
-    //   );
-    // } else {
-    //   this.reportModel.Values.push(
-    //     new ReportKeyValue(
-    //       'TellerDesc',
-    //       this.getSelectedItemText(
-    //         fValue.Teller,
-    //         this.inputHelpData.cashDisbTellerList
-    //       )
-    //     )
-    //   );
-    // }
-    // end Teller
-
-    //start Trn
-    // if (this.chbIsAllTrnStatus) {
-    //   this.reportModel.Values.push(
-    //     new ReportKeyValue('TrnDesc', 'All Trn.Type')
-    //   );
-    // } else {
-    //   this.reportModel.Values.push(
-    //     new ReportKeyValue(
-    //       'TrnDesc',
-    //       this.getSelectedItemText(
-    //         fValue.Trn,
-    //         this.inputHelpData.recAndPayRegTrnTypeList
-    //       )
-    //     )
-    //   );
-    // }
-    // end Trn
-    // common for all user lvls end
-
-    //  this.reportModel.Values.push(new ReportKeyValue('Branch', fValue.Branch));
-    //start Branch
-    // if (this.chbIsAllBranchStatus) {
-    //   this.reportModel.Values.push(
-    //     new ReportKeyValue('BranchDesc', 'All Branch')
-    //   );
-    // } else {
-    //   this.reportModel.Values.push(
-    //     new ReportKeyValue(
-    //       'BranchDesc',
-    //       this.getSelectedItemText(
-    //         fValue.Branch,
-    //         this.inputHelpData.branchList
-    //       )
-    //     )
-    //   );
-    // }
-    // end Branch
-    //    }
-
-    // this.reportModel.Values.push(
-    //   new ReportKeyValue('ExpiryDate', fValue.ExpiryDate)
-    // );
-    //  this.reportModel.Values.push(new ReportKeyValue('AccType', fValue.AccType));
-    // this.reportModel.Values.push(
-    //   new ReportKeyValue('ShowZeroBalance', fValue.ShowZeroBalance ? '1' : '0')
-    // );
   }
 
   public getReportToken = () => {

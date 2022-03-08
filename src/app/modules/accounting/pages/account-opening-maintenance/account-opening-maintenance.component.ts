@@ -131,6 +131,7 @@ export class AccountOpeningMaintenanceComponent implements OnInit, OnDestroy {
       return;
     }
     var fValue = this.accountOpenForm.value as IAccountOpenCreate;
+    console.log(fValue)
     fValue.AccTypeClass = this.AccTypeClass;
     fValue.SlabDetails=this.slabDetails;
     fValue.AccCorrType=this.accountViewModel.AccCorrType;
