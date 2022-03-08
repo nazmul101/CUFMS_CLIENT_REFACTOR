@@ -1,0 +1,28 @@
+.main-container {
+    padding: 10px;
+  }
+  
+  .title {
+    background: #0069AA !important;
+    color: #fff;
+    font-weight: 600;
+    padding: 2px !important;
+  }
+
+  .div-table-header{
+    background-color: YellowGreen;
+  padding: 5px;
+  margin-bottom: 10px;
+  margin-left: 1px;
+  margin-right: 2px;
+  }
+  .formatting-text-box{
+    margin-bottom: 5px;
+    border: none;
+    background-color: #fff;
+  }
+
+  .formatting-text-box-editable{
+    margin-bottom: 5px;
+  }
+  

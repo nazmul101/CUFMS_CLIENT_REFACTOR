@@ -29,7 +29,7 @@
                 <tr *ngFor="let item of VerifyDataList">
                     <td><button value="{{item.LoanApplicationNo}}" class="btn-verify" (click)="displayVerifyOption(item)" >Select</button></td>
                     <td><button value="{{item.LoanApplicationNo}}" class="btn-reject" (click)="displayRejectOption(item)">Reject</button></td>
-                    <td><button class="btn-print">Print</button></td>
+                    <td><button value="{{item.LoanApplicationNo}}" class="btn-print" (click)="getReportToken(item)">Print</button></td>
                     <td>{{item.MemNo}}</td>
                     <td>{{item.AccType}}</td>
                     <td>{{item.AccTypeDescription}}</td>
@@ -44,6 +44,17 @@
             </table>
         </div>
     </form>
+    <div class="holds-the-iframe">
+        <iframe
+          [src]="iFrameUrl"
+          *ngIf="displayIFrame"
+          class="iframeStyle"
+          id="reportIFrame"
+          scrolling="no"
+        >
+          >
+        </iframe>
+      </div>
 
     <!-- Member Verify Screeen  -->
     <div *ngIf="displayVerifyData" class="border border-success mt-5">

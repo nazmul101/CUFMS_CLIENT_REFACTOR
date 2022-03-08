@@ -13,6 +13,7 @@ import {
   CashDepositInputHelp,
   ICashDepositAccountDetails,
   ICashDepositTransactionModel,
+  OldMemberViewModel,
 } from '../../models/cash-deposit.model';
 import { NgxSpinnerService } from 'ngx-spinner';
 import { CashDepositService } from 'src/app/services/cash-deposit.service';
@@ -32,6 +33,7 @@ export class CashDepositComponent implements OnInit, OnDestroy {
   public accountDetailsData: ICashDepositAccountDetails;
   public DepositedAccountList: FormArray;
   showModal: boolean = false;
+  showPensionMessage: boolean = false;
   uniq_values = [];
   orginal_data: any[] = [];
   atyclass1: boolean = false;
@@ -109,7 +111,6 @@ export class CashDepositComponent implements OnInit, OnDestroy {
   }
 
   public setFromGlHelp(x: ICashDepositTransactionModel): void {
-
     x.Selected = true;
     this.cashDepositForm.controls['GLCodeHelp'].setValue(false);
     this.detailsData.GLCashCode = this.inputHelpData.UserCashCode;
@@ -120,7 +121,7 @@ export class CashDepositComponent implements OnInit, OnDestroy {
       if (!selectedCode) {
         this.uniq_values.push(
           this.detailsData.DepositTransactions[
-          this.detailsData.DepositTransactions.length - 2
+            this.detailsData.DepositTransactions.length - 2
           ]
         );
       } else {
@@ -129,19 +130,40 @@ export class CashDepositComponent implements OnInit, OnDestroy {
       }
     }
     if (isDup == false) {
+      this.spinner.show();
       this.pService
         .SelectAccountFromHelp(this.detailsData)
         .pipe(takeUntil(this.destroy$))
         .subscribe((data) => {
+          this.spinner.hide();
           this.atyclass1 = false;
           this.atyclass2 = false;
           this.atyclass3 = false;
           this.atyclass4 = false;
-          this.detailsData.DepositTransactions = data;
+          if (!data.Success) {
+            this.toaster.warning(data.Message);
+            return;
+          }
+          this.detailsData.DepositTransactions = data.DepositTransactions;
+          this.showPensionMessage = data.ShowPensionAdvanceMessage
+            ? true
+            : false;
           // //variables for dup check
-          this.ReloadRepositList(data);
-          this.getAccountDetails(x.AccNo);
-
+          this.ReloadRepositList(data.DepositTransactions);
+          //this.getAccountDetails(data.AccountDetails);
+          this.accountDetailsData = data.AccountDetails;
+          if (this.accountDetailsData.AccAtyClass == 1) {
+            this.atyclass1 = true;
+          } else if (this.accountDetailsData.AccAtyClass == 2) {
+            this.atyclass1 = true;
+            this.atyclass2 = true;
+          } else if (this.accountDetailsData.AccAtyClass == 6) {
+            this.atyclass1 = true;
+            this.atyclass3 = true;
+          } else if (this.accountDetailsData.AccAtyClass == 7) {
+            this.atyclass1 = true;
+            this.atyclass4 = true;
+          }
         });
       x.Selected = false;
     } else {
@@ -210,6 +232,39 @@ export class CashDepositComponent implements OnInit, OnDestroy {
     });
   }
 
+  onOldAccNoChange(): void {
+    this.spinner.show();
+    var data = {
+      OldMemNo: +this.cashDepositForm.controls['OldAccountNo'].value,
+      AccType: +this.cashDepositForm.controls['AccountTypeCode'].value,
+    };
+    var fValue = data as OldMemberViewModel;
+    this.pService
+      .GetDetailsByOldMemberNo(data as OldMemberViewModel)
+      .pipe(takeUntil(this.destroy$))
+      .subscribe((data) => {
+        this.spinner.hide();
+        if (!data.Success) {
+          this.cashDepositForm.controls['OldAccountNo'].setValue('');
+          this.toaster.warning(data.Message);
+          return;
+        }
+        this.cashDepositForm.controls['MemberNo'].setValue(data.MemNo);
+        this.spinner.show();
+        this.pService
+          .GetDetailsByMember(data.MemNo)
+          .pipe(takeUntil(this.destroy$))
+          .subscribe((data) => {
+            this.spinner.hide();
+            if (!data.Success) {
+              this.toaster.warning(data.Message);
+              return;
+            }
+            this.detailsData = data;
+          });
+      });
+  }
+
   onMemberChange(): void {
     this.spinner.show();
     var fValue = this.cashDepositForm.value;
@@ -246,16 +301,12 @@ export class CashDepositComponent implements OnInit, OnDestroy {
 
   onAmountChange(i: number, x: FormGroup): void {
     var item = x.value as ICashDepositTransactionModel;
-    console.log(this.detailsData.DepositTransactions[i].TrnAmount)
     if (item.TrnAmount < this.detailsData.DepositTransactions[i].TrnAmount) {
       alert('Invalid Amount');
     } else {
       this.detailsData.DepositTransactions[i].Selected = true;
       this.detailsData.DepositTransactions[i].TrnAmount = item.TrnAmount;
       this.detailsData.GLCashCode = this.inputHelpData.UserCashCode;
-      console.log('This is details data', this.detailsData);
-      console.log(item.TrnAmount, '||', this.detailsData.DepositTransactions[i].TrnAmount)
-
       this.pService
         .onAmountChange(this.detailsData)
         .pipe(takeUntil(this.destroy$))
@@ -290,6 +341,13 @@ export class CashDepositComponent implements OnInit, OnDestroy {
         });
     }
   }
+  PensionModalYes() {
+    this.showPensionMessage = false;
+  }
+  PensionModalNo() {
+    this.showPensionMessage = false;
+    this.ReloadRepositList([]);
+  }
 
   modalNo() {
     this.showModal = false;
@@ -322,19 +380,16 @@ export class CashDepositComponent implements OnInit, OnDestroy {
       .pipe(takeUntil(this.destroy$))
       .subscribe((data) => {
         this.accountDetailsData = data;
-        console.log("this is expected data", data);
+        console.log('this is expected data', data);
         if (this.accountDetailsData.AccAtyClass == 1) {
           this.atyclass1 = true;
-        }
-        else if (this.accountDetailsData.AccAtyClass == 2) {
+        } else if (this.accountDetailsData.AccAtyClass == 2) {
           this.atyclass1 = true;
           this.atyclass2 = true;
-        }
-        else if (this.accountDetailsData.AccAtyClass == 6) {
+        } else if (this.accountDetailsData.AccAtyClass == 6) {
           this.atyclass1 = true;
           this.atyclass3 = true;
-        }
-        else if (this.accountDetailsData.AccAtyClass == 7) {
+        } else if (this.accountDetailsData.AccAtyClass == 7) {
           this.atyclass1 = true;
           this.atyclass4 = true;
         }
@@ -349,7 +404,7 @@ export class CashDepositComponent implements OnInit, OnDestroy {
     this.spinner.show();
 
     var fValue = this.cashDepositForm.value;
-    console.log("this is submitted value", fValue)
+    console.log('this is submitted value', fValue);
     fValue.DepositedAccountList = this.detailsData.DepositTransactions;
     this.pService
       .SubmitDeposit(fValue)

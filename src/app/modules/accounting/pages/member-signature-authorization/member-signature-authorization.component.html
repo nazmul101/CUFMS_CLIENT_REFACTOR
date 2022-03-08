@@ -1,6 +1,5 @@
-<app-accounting-wrapper>
-    <form
-      [formGroup]="MemberSignatureAuthorizationForm"
+<app-accounting-wrapper [formGroup]="MemberSignatureAuthorizationForm" >
+    <div   
       class="mx-auto mt-3 border col-md-7 main-container"
     >
       <p class="mt-1 bg-dark title">Signature/Signature Image Authorization</p>
@@ -12,7 +11,7 @@
             formControlName="MemNo"
             class="form-control"
             id="MemNo"
-           
+            (change)="GetMemInformation()"
           />
         </div>
         <label *ngFor="let item of memInfo">{{ item.MemName }}</label>
@@ -22,10 +21,14 @@
         <label class="col-md-3">Upload a Photo:</label>
         <div class="pl-2 form-group col-md-7">
           <input type="file" (change)="selectFile($event)" />
+
+          <button *ngIf="showUpdate && fileHere" type="button" class="btn my-3" (click)="updateBtnClick()">
+            Update Card
+          </button>
         </div>
       </div>
       <div class="img__show"><img [src]="url" *ngIf="url" /></div>
-    </form>
+    </div>
     <div class="mx-auto mt-3 border col-md-7">
       <div class="form-row">
         <label class="col-md-4">Signature Image File Format : </label>
@@ -36,14 +39,14 @@
           <div class="pl-2 form-group col-md-4">
             <input
               type="text"
-              formControlName="folder"
+              formControlName="FolderPath"
               class="form-control"
               id="folder"
             />
           </div>
         </div>
         <div class="col-md-4 mx-auto mt-2">
-          <button type="button" class="btn my-3" >
+          <button type="button" class="btn my-3" (click)="submitBtnClick()">
             Update All Signature
           </button>
         </div>

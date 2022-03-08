@@ -2,111 +2,137 @@ import { IdDescription } from "src/app/interfaces/id-description";
 
 
 
-export class CashDepositViewModel{
-    Success:false;
-    Message:string;
-    MemberNo?:number;
-    MemType?:number;
-    MemRegNo?:number;
-    MemSubRegNo?:number;
-    PreMobile:string;
-    MemberName:string;
-    GLCashCode:string;
-    TotalAmount?:number;
-    AmountReceived?:number;
-    RefundAmount?:number;
-    
-    FuncOpt:string;
-    AccountTypeId?:number;
-    VoucherNo:string;
-    AccountGroupList: ICashDepositTransactionModel [];
+export class CashDepositViewModel {
+    Success: false;
+    Message: string;
+    MemberNo?: number;
+    MemType?: number;
+    MemRegNo?: number;
+    MemSubRegNo?: number;
+    PreMobile: string;
+    MemberName: string;
+    GLCashCode: string;
+    TotalAmount?: number;
+    AmountReceived?: number;
+    RefundAmount?: number;
+
+    FuncOpt: string;
+    AccountTypeId?: number;
+    VoucherNo: string;
+    AccountGroupList: ICashDepositTransactionModel[];
     DepositTransactions: ICashDepositTransactionModel[];
+}
+
+export class OldMemberViewModel {
+    Success: false;
+    Message: string;
+    MemNo?: number;
+    MemType?: number;
+    OldMemNo?: number;
+    AccType?: number
 }
 
 
 
-export class CashDepositInputHelp{
-    UserCashCode:string;
+export class CashDepositInputHelp {
+    UserCashCode: string;
     AccountTypeList: IdDescription[];
     DepositTransactions: ICashDepositTransactionModel[];
 }
-
-export interface ICashDepositTransactionModel{
-    Id:number;
-    GLAccNo?:number;
-    GLAccDesc?:string;
-    TrnAmount?:number;
-    AccType?:number;
-    AccNo?:number;
-    AccBalance?:number;
-    MarkRecord?:number;
-    PayTypeCode?:number;
-    LoanPrincFlag?:number;
-    AccOldNumber?:string;
-    AccPrevNumber?:string;
-    Selected?:boolean;
+export interface CashDepositCommonoModel {
+    Success: boolean;
+    Message: string;
+    ShowPensionAdvanceMessage: boolean;
+    DepositTransactions: ICashDepositTransactionModel[];
+    AccountDetails: ICashDepositAccountDetails;
 }
 
-export interface IGLCodeChangeResponse{
-    Success:boolean
-    Message:string
-    Data:ICashDepositTransactionModel[]
+export interface ICashDepositTransactionModel {
+    Id: number;
+    GLAccNo?: number;
+    GLAccDesc?: string;
+    TrnAmount?: number;
+    AccType?: number;
+    AccNo?: number;
+    AccBalance?: number;
+    MarkRecord?: number;
+    PayTypeCode?: number;
+    LoanPrincFlag?: number;
+    AccOldNumber?: string;
+    AccPrevNumber?: string;
+    Selected?: boolean;
+}
+
+export interface IGLCodeChangeResponse {
+    Success: boolean
+    Message: string
+    Data: ICashDepositTransactionModel[]
+}
+
+export interface OldMemberViewResponse {
+    Success: boolean;
+    Message: string;
+    MemNo?: number;
+    MemType?: number;
+    OldMemNo?: number;
+    AccType?: number
 }
 
 
-export interface ICashDepositAccountDetails{
-    Success:boolean;
-    Message?:string;
-    MemberNo?:number;
-    MemType?:number;
-    BranchNo?:number;
-    MemRegNo?:number;
-    MemSubRegNo?:number;
-    PreMobile?:string;
-    MemberName?:string;
-    AccountNo?:string;
+export interface ICashDepositAccountDetails {
+    Success?: boolean;
+    Message?: string;
+    MemberNo?: number;
+    MemType?: number;
+    BranchNo?: number;
+    MemRegNo?: number;
+    MemSubRegNo?: number;
+    PreMobile?: string;
+    MemberName?: string;
+    AccountNo?: string;
 
-    CtrlAccType?:number;
-    AccStatus?:string;
-    AccAtyClass?:number;
-    OldAccountNo?:string;
-    LadgerBalance?:string;
-    HoldBalanceDr?:string;
-    HoldBalanceCr?:string;
-    Balance?:string;
-    LienAmt?:string;
-    SancAmount?:string;
-    AvailLimit?:string;
-    DisbAmt?:string;
-    IntRate?:string;
-    InstlAmt?:string;
-    NoInstl?:string;
-    CertNo?:string;
-    DepositAmount?:string;
-    TotalDeposit?:string;
-    Period?:string;
-    AccEffectDate?:string;
-    OpenDate?:string;
-    LastTrnDate?:string;
-    LastIntDate?:string;
+    CtrlAccType?: number;
+    AccStatus?: string;
+    AccAtyClass?: number;
+    OldAccountNo?: string;
+    LadgerBalance?: string;
+    HoldBalanceDr?: string;
+    HoldBalanceCr?: string;
+    Balance?: string;
+    LienAmt?: string;
+    SancAmount?: string;
+    AvailLimit?: string;
+    DisbAmt?: string;
+    IntRate?: string;
+    InstlAmt?: string;
+    NoInstl?: string;
+    CertNo?: string;
+    DepositAmount?: string;
+    TotalDeposit?: string;
+    Period?: string;
+    AccEffectDate?: string;
+    OpenDate?: string;
+    LastTrnDate?: string;
+    LastIntDate?: string;
 
-    MatruityDate?:string;
-    AccLoanExpiryDate?:string;
+    MatruityDate?: string;
+    AccLoanExpiryDate?: string;
 
-    AccDepRoundingBy?:number;
-    AccDepositMode?:number;
-    AccDivident?:number;
+    AccDepRoundingBy?: number;
+    AccDepositMode?: number;
+    AccDivident?: number;
 
-    OrgTrnCode?:string;
-    RoundFlag?:number;
-    MinDepositAmt?:number;
-    CalculationPeriod?:number;
-    MandatoryDepFlag?:number;
-    SpInstruction?:string;
+    OrgTrnCode?: string;
+    RoundFlag?: number;
+    MinDepositAmt?: number;
+    CalculationPeriod?: number;
+    MandatoryDepFlag?: number;
+    SpInstruction?: string;
     DuePrincAmt?: number;
     DueIntAmt?: number;
     CtrlDuePeriod?: number;
-    UptoDepositDate?:string;
+    UptoDepositDate?: string;
     UptoDepositPeriod?: number;
+    DueDepositAmt?: number;
 }
 

@@ -122,12 +122,22 @@ import { DailyReverseCsTransactionComponent } from './pages/daily-reverse-cs-tra
 import { CsLoanRescheduleComponent } from './pages/cs-loan-reschedule/cs-loan-reschedule.component';
 import { FinalAccountsReportComponent } from './pages/reports/final-accounts-report/final-accounts-report.component';
 import { DayEndProcessComponent } from './pages/day-end-process/day-end-process.component';
+import { LoanTimeAllowanceComponent } from './pages/loan-time-allowance/loan-time-allowance.component';
 import { MemberPictureAuthorizationComponent } from './pages/member-picture-authorization/member-picture-authorization.component';
 import { MemberSignatureAuthorizationComponent } from './pages/member-signature-authorization/member-signature-authorization.component';
 import { MemberReferancePictureAuthorizationComponent } from './pages/member-referance-picture-authorization/member-referance-picture-authorization.component';
 import { VerifyMemberSignatureCardComponent } from './pages/verify-member-signature-card/verify-member-signature-card.component';
 import { VoucherSearchReportComponent } from './pages/reports/voucher-search-report/voucher-search-report.component';
 import { CashCollectionReportByACTypeComponent } from './pages/reports/cash-collection-report-by-a-c-type/cash-collection-report-by-a-c-type.component';
+import { SuretyReleaseTransactionComponent } from './pages/surety-release-transaction/surety-release-transaction.component';
+import { StandardProcessComponent } from './pages/year-closing-process/standard-process/standard-process.component';
+import { PensionProcessComponent } from './pages/year-closing-process/pension-process/pension-process.component';
+import { TimeDepositProcessComponent } from './pages/year-closing-process/time-deposit-process/time-deposit-process.component';
+import { DividendProcessComponent } from './pages/year-closing-process/dividend-process/dividend-process.component';
+import { ShareProtectionProcessComponent } from './pages/year-closing-process/share-protection-process/share-protection-process.component';
+import { RebateProcessComponent } from './pages/year-closing-process/rebate-process/rebate-process.component';
+import { ServiceChargeProcessComponent } from './pages/year-closing-process/service-charge-process/service-charge-process.component';
+import { SuretyRefundTransactionComponent } from './pages/surety-refund-transaction/surety-refund-transaction.component';
 
 
 @NgModule({
@@ -257,6 +267,16 @@ import { CashCollectionReportByACTypeComponent } from './pages/reports/cash-coll
     FinalAccountsReportComponent,
     DayEndProcessComponent,
     CashCollectionReportByACTypeComponent,
+    LoanTimeAllowanceComponent,
+    SuretyReleaseTransactionComponent,
+    StandardProcessComponent,
+    PensionProcessComponent,
+    TimeDepositProcessComponent,
+    DividendProcessComponent,
+    ShareProtectionProcessComponent,
+    RebateProcessComponent,
+    ServiceChargeProcessComponent,
+    SuretyRefundTransactionComponent,
   ],
   imports: [
     CommonModule,

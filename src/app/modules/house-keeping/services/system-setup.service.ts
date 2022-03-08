@@ -2,28 +2,27 @@ import { HttpClient, HttpErrorResponse  } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { Observable, throwError } from 'rxjs';
 import { retry, catchError, tap, map } from 'rxjs/operators';
+import { ApiResponse } from 'src/app/interfaces/api-response';
 import { environment } from 'src/environments/environment';
-import { IdDescription } from '../interfaces/id-description';
+import { IAutoVoucherModel } from '../models/system-setup-model';
 
 @Injectable({
   providedIn: 'root'
 })
-export class HolidaySetupService {
-  readonly apiAction=environment.baseUrl+"HouseKeeping/HolidaySetup/";
+export class SystemSetupService {
+  readonly apiAction=environment.baseUrl+"HouseKeeping/SystemSetup/";
   
   constructor(private httpClient: HttpClient) { }
 
   
-  public GetHolidayTypes(): Observable<IdDescription[]> {
-    return this.httpClient.get<IdDescription[]>(this.apiAction+`HolidayTypeSetup/GetHolidayTypes`).pipe(
+  public GetFuncOptList(): Observable<IAutoVoucherModel[]> {
+    return this.httpClient.get<IAutoVoucherModel[]>(this.apiAction+`AutoVoucherPrint/GetFuncOptList`).pipe(
         catchError(this.handleError)
       );;
   }
 
-  public GetNationalHolidayTypes(): Observable<IdDescription[]> {
-    return this.httpClient.get<IdDescription[]>(this.apiAction+`NationalHolidaySetup/GetNationalHolidayTypes`).pipe(
-        catchError(this.handleError)
-      );;
+  public UpdateAutoVoucherPrint(data:IAutoVoucherModel[]): Observable<ApiResponse> {
+    return this.httpClient.post<ApiResponse>(this.apiAction+"AutoVoucherPrint/Update",data).pipe(retry(1));
   }
 
 

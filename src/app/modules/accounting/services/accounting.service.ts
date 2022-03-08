@@ -656,4 +656,99 @@ export class AccountingService {
       createUrl(`Accounting/BoothGlControl/Submit`),body
     );
   }
+
+  public PictureCardPageLoad(){
+    return this.httpClient.get(
+      createUrl(`ImageProcessing/PictureCardLoadData`)
+    );
+  }
+
+  public MemberPictureLoadData(){
+    return this.httpClient.get(
+      createUrl(`ImageProcessing/MemberPictureLoadData`)
+    );
+  }
+
+  public MemberSignatureLoadData(){
+    return this.httpClient.get(
+      createUrl(`ImageProcessing/MemberSignatureLoadData`)
+    );
+  }
+
+
+  public PictureCardSubmitData(data) {
+    return this.httpClient.post(
+      createUrl(`ImageProcessing/MemberCardUpload`),
+      data
+    );
+  }
+
+  public PictureCardUpdateData(data) {
+    return this.httpClient.post(
+      createUrl(`ImageProcessing/MemberCardUpdate`),
+      data
+    );
+  }
+
+
+  public MemberPictureSubmitData(data) {
+    return this.httpClient.post(
+      createUrl(`ImageProcessing/MemberPictureUpload`),
+      data
+    );
+  }
+
+  public MemberPictureUpdateData(data) {
+    return this.httpClient.post(
+      createUrl(`ImageProcessing/MemberPictureUpdate`),
+      data
+    );
+  }
+
+  public MemberSignatureSubmitData(data) {
+    return this.httpClient.post(
+      createUrl(`ImageProcessing/MemberSignatureUpload`),
+      data
+    );
+  }
+
+  public MemberSignatureUpdateData(data) {
+    return this.httpClient.post(
+      createUrl(`ImageProcessing/MemberSignatureUpdate`),
+      data
+    );
+  }
+
+  public MemberRefPictureSubmitData(data) {
+    return this.httpClient.post(
+      createUrl(`ImageProcessing/MemberRefPictureUpload`),
+      data
+    );
+  }
+
+  public MemberRefPictureUpdateData(data) {
+    return this.httpClient.post(
+      createUrl(`ImageProcessing/MemberRefPictureUpdate`),
+      data
+    );
+  }
+
+  public VerifyMemSignaturePageLoad(){
+    return this.httpClient.get(
+      createUrl(`ImageProcessing/VerifyMemSignaturePageLoad`)
+    );
+  }
+
+  public VerifyMemSignatureOldAcc(data: any, data2: any){
+    return this.httpClient.get(
+      createUrl(`ImageProcessing/VerifyMemSignatureOldAcc?oldAcc=`+data+`&accType=`+data2)
+    );
+  }
+
+
+  public GetMemberImages(data: any, data2: any){
+    return this.httpClient.get(
+      createUrl(`ImageProcessing/GetMemberImages?memNo=`+data+`&memType=`+data2)
+    );
+  }
 }

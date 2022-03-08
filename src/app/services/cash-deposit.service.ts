@@ -5,7 +5,7 @@ import { Observable, throwError } from 'rxjs';
 import { retry, catchError, tap, map } from 'rxjs/operators';
 import { environment } from 'src/environments/environment';
 import { ApiResponse } from '../interfaces/api-response';
-import { CashDepositInputHelp, CashDepositViewModel, ICashDepositAccountDetails, ICashDepositTransactionModel, IGLCodeChangeResponse } from '../modules/accounting/models/cash-deposit.model';
+import { CashDepositInputHelp, CashDepositViewModel, ICashDepositAccountDetails, ICashDepositTransactionModel, IGLCodeChangeResponse, CashDepositCommonoModel, OldMemberViewModel } from '../modules/accounting/models/cash-deposit.model';
 
 @Injectable({
     providedIn: 'root'
@@ -23,6 +23,10 @@ import { CashDepositInputHelp, CashDepositViewModel, ICashDepositAccountDetails,
       return this.httpClient.get<ICashDepositTransactionModel>(this.apiAction+"GetDepositTransactions");
     }
     
+    public GetDetailsByOldMemberNo(data:OldMemberViewModel): Observable<OldMemberViewModel> {
+      return this.httpClient.post<OldMemberViewModel>(this.apiAction+"GetNewMemberByOldMember",data).pipe(retry(1));
+    }
+
     public GetDetailsByMember(memNo:number): Observable<CashDepositViewModel> {
       return this.httpClient.get<CashDepositViewModel>(this.apiAction+"GetDetailsByMember?memNo="+memNo).pipe(retry(1));
     }
@@ -31,8 +35,8 @@ import { CashDepositInputHelp, CashDepositViewModel, ICashDepositAccountDetails,
       return this.httpClient.get<ICashDepositAccountDetails>(this.apiAction+"GetAccountDetails?accountNo="+accountNo).pipe(retry(1));
     }
 
-    public SelectAccountFromHelp(data:CashDepositViewModel): Observable<ICashDepositTransactionModel []> {
-      return this.httpClient.post<ICashDepositTransactionModel []>(this.apiAction+"SelectAccountFromHelp",data).pipe(retry(1));
+    public SelectAccountFromHelp(data:CashDepositViewModel): Observable<CashDepositCommonoModel> {
+      return this.httpClient.post<CashDepositCommonoModel>(this.apiAction+"SelectAccountFromHelp",data).pipe(retry(1));
     }
 
     public GLCodeChange(data:CashDepositViewModel): Observable<IGLCodeChangeResponse> {

@@ -55,6 +55,11 @@ import { HolidayTypeComponent } from './pages/holiday-setup/holiday-type/holiday
 import { OthersACCashCollectionReportControlComponent } from './pages/others-a-c-cash-collection-report-control/others-a-c-cash-collection-report-control.component';
 import { SmsMassageMaintenanceControlComponent } from './pages/sms-massage-maintenance-control/sms-massage-maintenance-control.component';
 import { VoucherSignatureMaintenanceControlComponent } from './pages/voucher-signature-maintenance-control/voucher-signature-maintenance-control.component';
+import { NationalHolidayComponent } from './pages/holiday-setup/national-holiday/national-holiday.component';
+import { WeeklyHolidayComponent } from './pages/holiday-setup/weekly-holiday/weekly-holiday.component';
+import { AutoVoucherPrintComponent } from './pages/system-setup/auto-voucher-print/auto-voucher-print.component';
+import { MasterTransactionControlComponent } from './pages/system-setup/master-transaction-control/master-transaction-control.component';
+import { CreateLogoImageComponent } from './pages/create-logo-image/create-logo-image.component';
 
 @NgModule({
   declarations: [
@@ -106,6 +111,11 @@ import { VoucherSignatureMaintenanceControlComponent } from './pages/voucher-sig
     OthersACCashCollectionReportControlComponent,
     SmsMassageMaintenanceControlComponent,
     VoucherSignatureMaintenanceControlComponent,
+    NationalHolidayComponent,
+    WeeklyHolidayComponent,
+    AutoVoucherPrintComponent,
+    MasterTransactionControlComponent,
+    CreateLogoImageComponent
   ],
   imports: [
     CommonModule,

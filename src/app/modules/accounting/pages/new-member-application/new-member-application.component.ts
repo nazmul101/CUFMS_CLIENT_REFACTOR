@@ -213,6 +213,17 @@ export class NewMemberApplicationComponent implements OnInit, OnDestroy {
       this.inputHelpData
     ).setAge(value);
   }
+  FillParmanentAddress():void {
+    if(!this.memberApplicationForm.controls['PreVillageCode'].value){
+      this.toaster.warning('Please fill Present Address First!');
+      return;
+    }
+    this.permanentVillage = this.presentVillage;
+    this.memberApplicationForm.controls['PerVillageCode'].setValue(this.presentVillage.VillageCode);
+    this.memberApplicationForm.controls['PerVillage'].setValue(this.presentVillage.VillageCode);
+    this.memberApplicationForm.controls['PerAddressLine1'].setValue(this.memberApplicationForm.controls['PreAddressLine1'].value ?? '');
+    
+  }
 
   onCreate(): void {
     if (this.memberApplicationForm.invalid) {
