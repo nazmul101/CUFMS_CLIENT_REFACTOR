@@ -93,6 +93,27 @@ export class YearClosingProcessService {
   public PostDividendProcess(data:ProcessPostModel): Observable<ProcessResponse> {
     return this.httpClient.post<ProcessResponse>(this.apiAction+"DividendIntProcess/PostProcess",data).pipe(retry(1));
   }
+  public ReverseDividendPosting(data:ProcessPostModel): Observable<ProcessResponse> {
+    return this.httpClient.post<ProcessResponse>(this.apiAction+"DividendIntProcess/ReverseProcess",data).pipe(retry(1));
+  }
+
+
+  //Share Protection interest calculation
+  public GetShareProtectionAccountTypes(): Observable<IdDescription[]> {
+    return this.httpClient.get<IdDescription[]>(this.apiAction+`ShareProtectionIntProcess/GetAccountTypes`).pipe(
+        catchError(this.handleError)
+      );
+  }
+  public CalculateShareProtectionProcess(data:ProcessPostModel): Observable<CalculationStatusModel[]> {
+    return this.httpClient.post<CalculationStatusModel[]>(this.apiAction+"ShareProtectionIntProcess/CalculateProcess",data).pipe(retry(1));
+  }
+
+  public PostShareProtectionProcess(data:ProcessPostModel): Observable<ProcessResponse> {
+    return this.httpClient.post<ProcessResponse>(this.apiAction+"ShareProtectionIntProcess/PostProcess",data).pipe(retry(1));
+  }
+  public ReverseShareProtectionPosting(data:ProcessPostModel): Observable<ProcessResponse> {
+    return this.httpClient.post<ProcessResponse>(this.apiAction+"ShareProtectionIntProcess/ReverseProcess",data).pipe(retry(1));
+  }
 
   private handleError(err: HttpErrorResponse) {
     let errorMessage = '';

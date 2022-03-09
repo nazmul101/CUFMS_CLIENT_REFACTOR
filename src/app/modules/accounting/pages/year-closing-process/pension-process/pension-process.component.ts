@@ -122,7 +122,7 @@ export class PensionProcessComponent implements OnInit,OnDestroy {
       this.pService.ReverseProcess(formValue).pipe(takeUntil(this.destroy$)).subscribe((res) => {
         this.calculationStatusList=res.Data;
         if(res.Success){
-          this.toaster.success("Posting Done"); 
+          this.toaster.success("Reverse Done"); 
         }
         else{
           this.toaster.error(res.Message); 
