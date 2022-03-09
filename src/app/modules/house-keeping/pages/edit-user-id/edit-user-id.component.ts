@@ -176,6 +176,32 @@ export class EditUserIdComponent implements OnInit {
       );
   };
 
+   // AccType DropDownStart
+
+  //  onChangeAccTypeCode() {
+  //   let selectedCode = this.GetInputHelpData.AccountTypeDropDown.find(x=> x.Id == this.CashCollectionReportByAccForm.value.AccTypeCode);
+  //   if(selectedCode){
+  //     this.CashCollectionReportByAccForm.controls['AccType'].setValue( this.CashCollectionReportByAccForm.value.AccTypeCode);
+  //     this.cashCollectionService.AccountClassReturn(this.CashCollectionReportByAccForm.value.AccTypeCode).pipe(first()).subscribe((data:any)=>{
+  //       this.AccountClass=data;
+  //     });
+
+  //   }
+  //   else{
+  //     this.toastr.error('Acc type was not valid.')
+  //     this.CashCollectionReportByAccForm.controls['AccType'].setValue(0);
+  //     this.CashCollectionReportByAccForm.controls['AccTypeCode'].setValue('');
+  //   }
+  // }
+
+  // onChangeAccType() {
+  //   this.CashCollectionReportByAccForm.controls['AccTypeCode'].setValue( this.CashCollectionReportByAccForm.value.AccType);
+  //   this.cashCollectionService.AccountClassReturn(this.CashCollectionReportByAccForm.value.AccType).pipe(first()).subscribe((data:any)=>{
+  //   this.AccountClass=data;
+  //   });
+
+  // }
+
   moduleList() {
     if (this.EditUserForm.value.IdsNo == '') {
       alert('Please Input the Ids no first');
