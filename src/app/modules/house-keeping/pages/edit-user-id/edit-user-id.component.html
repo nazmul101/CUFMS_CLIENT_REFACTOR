@@ -40,21 +40,21 @@
                 </select>
             </div>
         </div>
-        <div class="form-group row">
+        <div class="form-group row" *ngIf="sodStatus">
             <label for="blankCheckbox" class="col-sm-5 col-form-label">SOD Permission :</label>
             <div class="col-sm-7">
                 <input class="form-check-input position-static ml-1 checkbox" type="checkbox" id="blankCheckbox"
                     formControlName="SODflag">
             </div>
         </div>
-        <div class="form-group row">
+        <div class="form-group row" *ngIf="csVoucherStatus">
             <label for="blankCheckbox" class="col-sm-5 col-form-label">CS Voucher Print :</label>
             <div class="col-sm-7">
                 <input class="form-check-input position-static ml-1 checkbox" type="checkbox" id="blankCheckbox"
                     formControlName="CSVPrintflag">
             </div>
         </div>
-        <div class="form-group row">
+        <div class="form-group row" *ngIf="glVoucherStatus">
             <label for="blankCheckbox" class="col-sm-5 col-form-label">GL Voucher Print :</label>
             <div class="col-sm-7">
                 <input class="form-check-input position-static ml-1 checkbox" type="checkbox" id="blankCheckbox"
@@ -68,7 +68,7 @@
                     formControlName="AutoVchflag">
             </div>
         </div>
-        <div class="form-group row">
+        <div class="form-group row" *ngIf="smsStatus">
             <label for="blankCheckbox" class="col-sm-5 col-form-label">SMS Permission :</label>
             <div class="col-sm-7">
                 <input class="form-check-input position-static ml-1 checkbox" type="checkbox" id="blankCheckbox"

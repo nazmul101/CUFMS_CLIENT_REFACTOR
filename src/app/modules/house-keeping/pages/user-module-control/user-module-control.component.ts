@@ -51,6 +51,7 @@ export class UserModuleControlComponent implements OnInit {
         (x: any) => {
           this.spinner.hide();
           this.allModuleList = x;
+          console.log("GetAllModuleList:",this.allModuleList)
           let data = [];
           this.allModuleList.map((module: Module) => {
             let checkModule = this.selectedUserModule.find(
@@ -74,8 +75,19 @@ export class UserModuleControlComponent implements OnInit {
   // Get User Information List
   //SystemControl/Module/GetModulesByUserId?userId=2
 
+  onOptionsSelectedId = (event) => {
+    const value = event.target.value;
+    this.ModuleControlForm.controls['selectedOptionCode'].setValue( this.ModuleControlForm.value.IDNumber);
+    console.log("optionSelectedValue:",value)
+    this.selectedUser = value;
+    this.getModulesByUser(this.selectedUser);
+    
+  };
+
   onOptionsSelected = (event) => {
     const value = event.target.value;
+    this.ModuleControlForm.controls['IDNumber'].setValue( this.ModuleControlForm.value.selectedOptionCode);
+    console.log("optionSelectedValue:",value)
     this.selectedUser = value;
     this.getModulesByUser(this.selectedUser);
     
@@ -89,6 +101,7 @@ export class UserModuleControlComponent implements OnInit {
         (x: any) => {
           this.spinner.hide();
           this.selectedUserModule = x;
+          console.log("GetModuleByUser:",this.selectedUserModule)
           let data = [];
           this.allModuleList.map((module: Module) => {
             let checkModule = this.selectedUserModule.find(
@@ -128,6 +141,7 @@ export class UserModuleControlComponent implements OnInit {
         (x: any) => {
           this.spinner.hide();
           this.userlist = x;
+          console.log("UserList:",this.userlist)
         },
         (err) => {
           this.spinner.hide();

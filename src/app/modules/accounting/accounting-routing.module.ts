@@ -106,7 +106,6 @@ import { MemberReferancePictureAuthorizationComponent } from './pages/member-ref
 import { VerifyMemberSignatureCardComponent } from './pages/verify-member-signature-card/verify-member-signature-card.component';
 import { VoucherSearchReportComponent } from './pages/reports/voucher-search-report/voucher-search-report.component';
 import { SuretyReleaseTransactionComponent } from './pages/surety-release-transaction/surety-release-transaction.component';
-
 import { StandardProcessComponent } from './pages/year-closing-process/standard-process/standard-process.component';
 import { PensionProcessComponent } from './pages/year-closing-process/pension-process/pension-process.component';
 import { TimeDepositProcessComponent } from './pages/year-closing-process/time-deposit-process/time-deposit-process.component';
@@ -115,7 +114,7 @@ import { ShareProtectionProcessComponent } from './pages/year-closing-process/sh
 import { RebateProcessComponent } from './pages/year-closing-process/rebate-process/rebate-process.component';
 import { ServiceChargeProcessComponent } from './pages/year-closing-process/service-charge-process/service-charge-process.component';
 import { SuretyRefundTransactionComponent } from './pages/surety-refund-transaction/surety-refund-transaction.component';
-
+import { CashCollectionReportByACTypeComponent } from './pages/reports/cash-collection-report-by-a-c-type/cash-collection-report-by-a-c-type.component';
 
 const routes: Routes = [
   { path: '', component: AccountingComponent },
@@ -471,6 +470,12 @@ const routes: Routes = [
   {
     path: 'final-accounts-reports',
     component: FinalAccountsReportComponent,
+  },
+  { path: 'day-end-process', component: DayEndProcessComponent 
+  },
+  {
+    path:'cash-collection-report-by-a-c-type',
+    component:CashCollectionReportByACTypeComponent,
   },
   { path: 'day-end-process', component: DayEndProcessComponent },
   {

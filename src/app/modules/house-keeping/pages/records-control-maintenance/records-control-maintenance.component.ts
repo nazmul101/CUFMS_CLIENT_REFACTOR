@@ -62,7 +62,7 @@ export class RecordsControlMaintenanceComponent implements OnInit {
     this.houseKeepingService.GetAllInformation().pipe(first()).subscribe((x: any[]) => {
       this.spinner.hide();
       this.dataList = x;
-      console.log(this.dataList)
+      console.log("GetAllInformation:",this.dataList)
     }, err => {
       this.spinner.hide();
     })
@@ -112,8 +112,9 @@ export class RecordsControlMaintenanceComponent implements OnInit {
   // Record Type focusout event 
   changeRecordValue = (e) => {
     if (e.target.value) {
-      console.log(e.target.value)
+      console.log("TargetValue:",e.target.value)
       let selectedCode = this.dataList.find((x) => x.RecType == this.RecordsControlForm.get('RecType').value);
+      console.log("SelectedCode:",selectedCode)
       if (selectedCode) {
         this.RecordsControlForm.patchValue({
           RecLastNo: selectedCode.RecLastNo,
@@ -121,29 +122,48 @@ export class RecordsControlMaintenanceComponent implements OnInit {
         })
         this.selectedCode = selectedCode.RecType;
       }
-      console.log(selectedCode);
+      else{
+        //this.toastr.console.warning("Record Type is invallid!");
+         this.RecordsControlForm.controls['RecLastNo'].setValue("");
+         return
+        //this.initializeForm();
+      }
+      console.log("selectedCode:",selectedCode);
     }
   }
 
   //Insert Data 
   InsertData = () => {
-    if (confirm("Are you sure you want to save information?")){
-    this.spinner.show();
-    var formValue = this.RecordsControlForm.value;
-    this.houseKeepingService.InsertRecordControl(formValue).pipe(first()).subscribe((x: any[]) => {
-      this.getAllInformation();
-      this.initializeForm();
-      this.spinner.hide();
-      this.toastr.success("Information Updated !", "Success");
-    }, err => {
-      this.spinner.hide();
-      this.toastr.error("Something Went Wrong !", "Error");
-    })
-  }
+    if(this.RecordsControlForm.value.GLCashCode=='' ||this.RecordsControlForm.value.RecLastNo=='' )
+    {
+      this.toastr.warning("Please Fillup The Required Field!")
+      return
+    }
+    else
+    {
+      if (confirm("Are you sure you want to save information?")){
+        this.spinner.show();
+        var formValue = this.RecordsControlForm.value;
+        this.houseKeepingService.InsertRecordControl(formValue).pipe(first()).subscribe((x: any[]) => {
+          this.getAllInformation();
+          this.initializeForm();
+          this.spinner.hide();
+          this.toastr.success("Information Updated !", "Success");
+        }, err => {
+          this.spinner.hide();
+          this.toastr.error("Something Went Wrong !", "Error");
+        })
+      }
+    }
+
+
+    
+
   }
 
   //Update Data 
   UpdateData = () => {
+
     if (confirm("Are you sure you want to Update information?")){
     this.spinner.show();
     var formValue = this.RecordsControlForm.value;

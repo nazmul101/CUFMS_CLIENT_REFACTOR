@@ -163,6 +163,10 @@ export class ParameterMaintenanceInterestCalculationComponent implements OnInit 
     }
   }
   submitData(){
+    if(this.InterestCalculationForm.value.AccTypeCode=='')
+    {
+      this.toastr.warning("Please Select An Account Type!")
+    }
     if(confirm("Are you you want to submit information?")){
       this.inputData.AccType = this.InterestCalculationForm.value.AccTypeCode;
       this.inputData.IntRateApr = this.InterestCalculationForm.value.IntRateApr;

@@ -115,6 +115,7 @@ export class ParameterMaintenanceCustomerServiceComponent implements OnInit {
       this.spinner.hide();
       this.accTypeData = x;
       this.setSelectValues(event.target.value);
+
     }, err => {
       this.spinner.hide();
     })
@@ -175,25 +176,35 @@ export class ParameterMaintenanceCustomerServiceComponent implements OnInit {
     this.slabService.data.BenefitBy = this.accTypeData.BenefitBy;
     this.slabService.data.TypeClass = this.accTypeData.AccTypeClass;
     this.slabService.data.TypeCode = this.accTypeData.AccTypeCode;
+    console.log("AccType:",accType)
     if(accType==0){
+   
       this.accTypeData.BtnUpdate = false;
       this.CustomerServiceForm.controls['AccTypeCode'].setValue("");
     }
   }
   updateData(){
+    
     if(this.CustomerServiceForm.value.AccType!=""){
+      this.spinner.show()
       this.houseKeepingService.PerameterControlCustomerServiceUpdate(this.CustomerServiceForm.value).pipe(first()).subscribe((x:any) => {
         if(x==1){
+          this.spinner.hide();
           this.toastr.success("Data Updated Successfully.!", "Success");
+        
         }
         else{
           this.toastr.error("Error Data didn't updated!", "Error");
         }
+        this.spinner.show()
         this.ngOnInit();
         this.spinner.hide();
       }, err => {
         this.spinner.hide();
       })
+    }
+    else{
+      this.toastr.warning("Please Select An Account Type")
     }
   }
 
@@ -209,5 +220,12 @@ export class ParameterMaintenanceCustomerServiceComponent implements OnInit {
   }
   exitPage(){
     this.router.navigate(['housekeeping/']);
+  }
+  submitData()
+  {
+    if(this.CustomerServiceForm.value.AccTypeCode=='')
+    {
+      this.toastr.warning("Please Select AN Account Type!")
+    }
   }
 }
