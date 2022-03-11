@@ -138,6 +138,7 @@ import { ShareProtectionProcessComponent } from './pages/year-closing-process/sh
 import { RebateProcessComponent } from './pages/year-closing-process/rebate-process/rebate-process.component';
 import { ServiceChargeProcessComponent } from './pages/year-closing-process/service-charge-process/service-charge-process.component';
 import { SuretyRefundTransactionComponent } from './pages/surety-refund-transaction/surety-refund-transaction.component';
+import { YearEndReverseTransactionComponent } from './pages/year-end-reverse-transaction/year-end-reverse-transaction.component';
 
 
 @NgModule({
@@ -277,6 +278,7 @@ import { SuretyRefundTransactionComponent } from './pages/surety-refund-transact
     RebateProcessComponent,
     ServiceChargeProcessComponent,
     SuretyRefundTransactionComponent,
+    YearEndReverseTransactionComponent,
   ],
   imports: [
     CommonModule,
