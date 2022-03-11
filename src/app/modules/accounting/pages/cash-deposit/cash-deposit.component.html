@@ -130,7 +130,8 @@
                     <input
                       class="form-control"
                       formControlName="GLAccNo"
-                      (change)="onGLCode(i, item)"
+                      (change)="onGLCode(i,item)"
+                      (keydown)="onGLAccNoEnterHandler($event,i,item)"
                     />
                   </div>
                   <div class="col-md-2">
@@ -146,6 +147,8 @@
                       type="text"
                       formControlName="TrnAmount"
                       (change)="onAmountChange(i, item)"
+                      onClick="this.setSelectionRange(0, this.value.length)"
+                      (keydown)="onAmountEnterHandler($event,i,item)"
                     />
                   </div>
                   <div class="col-md-2">
