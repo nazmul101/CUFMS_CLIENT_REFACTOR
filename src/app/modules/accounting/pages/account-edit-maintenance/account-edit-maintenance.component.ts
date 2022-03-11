@@ -11,6 +11,8 @@ import { takeUntil } from 'rxjs/operators';
 import { AccountOpenInputHelp, IAccountOpenCreate,IAccountOpenPeriodSlab, IAccountOpenViewModel } from '../../models/account-open.model';
 import { AccountOpenService } from 'src/app/services/account-open.service';
 import { SelectListFilter } from 'src/app/filters/select-list-filter';
+import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
+import { AddNomineeComponent } from '../approve-member-application/auto-new-account-openning/add-nominee/add-nominee.component';
 
 @Component({
   selector: 'app-account-edit-maintenance',
@@ -24,8 +26,10 @@ export class AccountEditMaintenanceComponent implements OnInit {
   public accountViewModel: IAccountOpenViewModel = new IAccountOpenViewModel();
   MemType: any = '';
   public slabDetails: IAccountOpenPeriodSlab;
+  showNomiBtn: boolean = false;
   constructor(private fb: FormBuilder,
     private toaster: ToastrService,
+    private modalService: NgbModal,
     private pService: AccountOpenService,
     private spinner: NgxSpinnerService) { }
 
@@ -129,6 +133,7 @@ export class AccountEditMaintenanceComponent implements OnInit {
   }
 
   onAccountTypeChange(value: number): void {
+    this.showNomiBtn = true;
     var fValue = this.accountEditForm.value as IAccountOpenCreate;
     if (!fValue.MemberNo) {
       this.toaster.warning('Please Input Member No!');
@@ -146,6 +151,7 @@ export class AccountEditMaintenanceComponent implements OnInit {
         this.accountEditForm.controls['AccountTypeCode'].setValue('');
       }
       this.accountViewModel = data;
+
       if(this.accountViewModel.ShowAccountList){
         this.accountEditForm.controls['Status'].setValue('');
         return; 
@@ -307,5 +313,16 @@ export class AccountEditMaintenanceComponent implements OnInit {
       }
     });
   }
+
+  callNomineeModal(event:any) {
+    this.pService.checkTemp = true;
+    this.pService.MemNo = this.accountEditForm.value.MemberNo;
+    this.pService.AccNo = this.accountEditForm.value.CorrAccountNo;
+    this.pService.MemType = this.MemType;
+    this.pService.AccType = this.accountEditForm.value.AccountTypeCode;
+ 
+     const modalRef = this.modalService.open(AddNomineeComponent,
+       { size: 'lg', backdrop: 'static', keyboard: false, windowClass:'my-modal' });
+   }
 
 }

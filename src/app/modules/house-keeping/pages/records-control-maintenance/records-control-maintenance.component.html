@@ -2,7 +2,7 @@
     <form [formGroup]='RecordsControlForm' class="mx-auto mt-3 border col-md-6 main-container">
         <p class="mt-1 bg-dark title">Record Control Maintenance</p>
         <div class="form-row">
-            <label>GL Cash Code:</label>
+            <label>GL Cash Code*:</label>
             <div class="form-group col-md-4 marginLeft__9">
                 <input type="text" (focusout)="changeSelectValue($event)" class="form-control" id="GlCashCode" formControlName="GLCashCode" name="GlCashCode">
             </div>
@@ -15,7 +15,7 @@
             </div>
         </div>
         <div class="form-row">
-            <label>Record Type:</label>
+            <label>Record Type*:</label>
             <div class="form-group col-md-4 marginLeft__20">
                 <input type="text" (focusout)="changeRecordValue($event)" class="form-control" id="RecType" formControlName="RecType" name="RecType" >
             </div>
