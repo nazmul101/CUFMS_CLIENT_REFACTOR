@@ -4,7 +4,13 @@ import { Observable, throwError } from 'rxjs';
 import { retry, catchError, tap, map } from 'rxjs/operators';
 import { IdDescription } from 'src/app/interfaces/id-description';
 import { environment } from 'src/environments/environment';
-import { CalculationStatusModel, InterestParamModel, ProcessPostModel, ProcessResponse } from '../models/year-closing-process.model';
+import { 
+  CalculationStatusModel, 
+  InterestParamModel, 
+  ProcessPostModel, 
+  ProcessResponse, 
+  RebateParameter,
+  RebateProcessPostModel } from '../models/year-closing-process.model';
 
 @Injectable({
   providedIn: 'root'
@@ -92,6 +98,52 @@ export class YearClosingProcessService {
 
   public PostDividendProcess(data:ProcessPostModel): Observable<ProcessResponse> {
     return this.httpClient.post<ProcessResponse>(this.apiAction+"DividendIntProcess/PostProcess",data).pipe(retry(1));
+  }
+  public ReverseDividendPosting(data:ProcessPostModel): Observable<ProcessResponse> {
+    return this.httpClient.post<ProcessResponse>(this.apiAction+"DividendIntProcess/ReverseProcess",data).pipe(retry(1));
+  }
+
+
+  //Share Protection interest calculation
+  public GetShareProtectionAccountTypes(): Observable<IdDescription[]> {
+    return this.httpClient.get<IdDescription[]>(this.apiAction+`ShareProtectionIntProcess/GetAccountTypes`).pipe(
+        catchError(this.handleError)
+      );
+  }
+  public CalculateShareProtectionProcess(data:ProcessPostModel): Observable<CalculationStatusModel[]> {
+    return this.httpClient.post<CalculationStatusModel[]>(this.apiAction+"ShareProtectionIntProcess/CalculateProcess",data).pipe(retry(1));
+  }
+
+  public PostShareProtectionProcess(data:ProcessPostModel): Observable<ProcessResponse> {
+    return this.httpClient.post<ProcessResponse>(this.apiAction+"ShareProtectionIntProcess/PostProcess",data).pipe(retry(1));
+  }
+  public ReverseShareProtectionPosting(data:ProcessPostModel): Observable<ProcessResponse> {
+    return this.httpClient.post<ProcessResponse>(this.apiAction+"ShareProtectionIntProcess/ReverseProcess",data).pipe(retry(1));
+  }
+
+
+  //Rebate interest calculation
+  public GetRebateAccountTypes(): Observable<IdDescription[]> {
+    return this.httpClient.get<IdDescription[]>(this.apiAction+`RebateIntProcess/GetAccountTypes`).pipe(
+        catchError(this.handleError)
+      );
+  }
+
+  public GetRebateParameters(accTypeId:number): Observable<RebateParameter> {
+    return this.httpClient.get<RebateParameter>(this.apiAction+`RebateIntProcess/GetRebateParameters?accTypeId=`+accTypeId).pipe(
+        catchError(this.handleError)
+      );
+  }
+  public CalculateRebateProcess(accTypeId:number): Observable<CalculationStatusModel[]> {
+    return this.httpClient.get<CalculationStatusModel[]>(this.apiAction+`RebateIntProcess/CalculateProcess?accTypeId=`+accTypeId).pipe(
+        catchError(this.handleError)
+      );
+  }
+  public PostRebateProcess(data:RebateProcessPostModel): Observable<ProcessResponse> {
+    return this.httpClient.post<ProcessResponse>(this.apiAction+"RebateIntProcess/PostProcess",data).pipe(retry(1));
+  }
+  public ReverseRebatePosting(data:RebateProcessPostModel): Observable<ProcessResponse> {
+    return this.httpClient.post<ProcessResponse>(this.apiAction+"RebateIntProcess/ReverseProcess",data).pipe(retry(1));
   }
 
   private handleError(err: HttpErrorResponse) {
