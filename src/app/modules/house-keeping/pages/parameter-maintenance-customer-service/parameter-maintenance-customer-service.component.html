@@ -330,7 +330,7 @@
         </div>
         
         <div class="buttons col-md-6 mx-auto">
-            <button *ngIf="!accTypeData.BtnUpdate" type="button"  class="btn ml-4">Submit</button>
+            <button *ngIf="!accTypeData.BtnUpdate" (click)="updateData()" type="button" class="btn ml-4">Submit</button>
             <button *ngIf="accTypeData.BtnUpdate" (click)="updateData()" type="button" class="btn ml-4">Update</button>
             <button type="button" (click)="exitPage()" class="ml-5 btn">Exit</button>
         </div>

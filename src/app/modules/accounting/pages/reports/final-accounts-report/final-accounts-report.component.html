@@ -169,17 +169,100 @@
       </div>
     </div> -->
 
-    <div class="buttons col-md-7 mx-auto">
+    <div class="buttons col-md-9 mx-auto">
       <button class="btn btn-success ml-3" (click)="getReportToken()">
         Preview/Print
       </button>
-
-      <button class="btn btn-info ml-5" (click)="ShowGrid()">
-        GridView
+      <button
+        *ngIf="showBackButton"
+        class="btn btn-info ml-3"
+        (click)="GoBack()"
+      >
+        Back
       </button>
+      <button class="btn btn-info ml-3" (click)="ShowGrid()">GridView</button>
     </div>
   </form>
-  <div *ngIf="Grid1DataList.length != 0 && showGrid1" class="mx-auto mt-1 mt-5 col-md-10 set-height">
+
+  <!-- region selected items tables start -->
+  <div
+    *ngIf="selectedGrid1DataList.length != 0 && showGrid1selected"
+    class="mx-auto mt-1 mt-5 col-md-10 set-height2"
+  >
+    <table id="Data">
+      <tr>
+        <th>Code</th>
+        <th>Description</th>
+        <th>Opening Balance</th>
+        <th>Debit</th>
+        <th>Credit</th>
+        <th>Closing Balance</th>
+      </tr>
+      <tr *ngFor="let item of selectedGrid1DataList">
+        <td class="text-center">{{ item.GLAccNo }}</td>
+        <td class="text-left">{{ item.GLAccDesc }}</td>
+        <td class="text-left">{{ item.GLOpBal }}</td>
+        <td class="text-left">{{ item.GLDrSum }}</td>
+        <td class="text-left">{{ item.GLCrSum }}</td>
+        <td class="text-left">{{ item.GLClBal }}</td>
+      </tr>
+    </table>
+  </div>
+
+  <div
+    *ngIf="selectedGrid2DataList.length != 0 && showGrid2selected"
+    class="mx-auto mt-1 mt-5 col-md-10 set-height2"
+  >
+    <table id="Data">
+      <tr>
+        <th>Code</th>
+        <th>Description</th>
+        <th>Opening Balance</th>
+        <th>Debit</th>
+        <th>Credit</th>
+        <th>Closing Balance</th>
+      </tr>
+      <tr *ngFor="let item of selectedGrid2DataList">
+        <td class="text-center">{{ item.GLAccNo }}</td>
+        <td class="text-left">{{ item.GLAccDesc }}</td>
+        <td class="text-left">{{ item.GLOpBal }}</td>
+        <td class="text-left">{{ item.GLDrSum }}</td>
+        <td class="text-left">{{ item.GLCrSum }}</td>
+        <td class="text-left">{{ item.GLClBal }}</td>
+      </tr>
+    </table>
+  </div>
+
+  <div
+  *ngIf="selectedGrid3DataList.length != 0 && showGrid3selected"
+  class="mx-auto mt-1 mt-5 col-md-10 set-height2"
+>
+  <table id="Data">
+    <tr>
+      <th>Code</th>
+      <th>Description</th>
+      <th>Opening Balance</th>
+      <th>Debit</th>
+      <th>Credit</th>
+      <th>Closing Balance</th>
+    </tr>
+    <tr *ngFor="let item of selectedGrid3DataList">
+      <td class="text-center">{{ item.GLAccNo }}</td>
+      <td class="text-left">{{ item.GLAccDesc }}</td>
+      <td class="text-left">{{ item.GLOpBal }}</td>
+      <td class="text-left">{{ item.GLDrSum }}</td>
+      <td class="text-left">{{ item.GLCrSum }}</td>
+      <td class="text-left">{{ item.GLClBal }}</td>
+    </tr>
+  </table>
+</div>
+
+  <!-- region selected items tables end -->
+
+  <div
+    *ngIf="Grid1DataList.length != 0 && showGrid1"
+    class="mx-auto mt-1 mt-5 col-md-10 set-height"
+  >
     <table id="Data">
       <tr>
         <th>Code</th>
@@ -191,14 +274,90 @@
         <th>Action</th>
       </tr>
       <tr *ngFor="let item of Grid1DataList">
-            <td class="text-center">{{item.GLAccNo}}</td>
-            <td class="text-left">{{item.GLAccDesc}}</td>
-            <td class="text-left">{{item.GLOpBal}}</td>
-            <td class="text-left">{{item.GLDrSum}}</td>
-            <td class="text-left">{{item.GLCrSum}}</td>
-            <td class="text-left">{{item.GLClBal}}</td>
-            <td><button (click)="ShowGrid2()">Select</button></td>
-        </tr>
+        <td class="text-center">{{ item.GLAccNo }}</td>
+        <td class="text-left">{{ item.GLAccDesc }}</td>
+        <td class="text-left">{{ item.GLOpBal }}</td>
+        <td class="text-left">{{ item.GLDrSum }}</td>
+        <td class="text-left">{{ item.GLCrSum }}</td>
+        <td class="text-left">{{ item.GLClBal }}</td>
+        <td><button (click)="ShowGrid2(item)">Select</button></td>
+      </tr>
+    </table>
+  </div>
+
+  <div
+    *ngIf="Grid2DataList.length != 0 && showGrid2"
+    class="mx-auto mt-1 mt-5 col-md-10 set-height"
+  >
+    <table id="Data">
+      <tr>
+        <th>Code</th>
+        <th>Description</th>
+        <th>Opening Balance</th>
+        <th>Debit</th>
+        <th>Credit</th>
+        <th>Closing Balance</th>
+        <th>Action</th>
+      </tr>
+      <tr *ngFor="let item of Grid2DataList">
+        <td class="text-center">{{ item.GLAccNo }}</td>
+        <td class="text-left">{{ item.GLAccDesc }}</td>
+        <td class="text-left">{{ item.GLOpBal }}</td>
+        <td class="text-left">{{ item.GLDrSum }}</td>
+        <td class="text-left">{{ item.GLCrSum }}</td>
+        <td class="text-left">{{ item.GLClBal }}</td>
+        <td><button (click)="ShowGrid3(item)">Select</button></td>
+      </tr>
+    </table>
+  </div>
+
+  <div
+    *ngIf="Grid3DataList.length != 0 && showGrid3"
+    class="mx-auto mt-1 mt-5 col-md-10 set-height"
+  >
+    <table id="Data">
+      <tr>
+        <th>Code</th>
+        <th>Description</th>
+        <th>Opening Balance</th>
+        <th>Debit</th>
+        <th>Credit</th>
+        <th>Closing Balance</th>
+        <th>Action</th>
+      </tr>
+      <tr *ngFor="let item of Grid3DataList">
+        <td class="text-center">{{ item.GLAccNo }}</td>
+        <td class="text-left">{{ item.GLAccDesc }}</td>
+        <td class="text-left">{{ item.GLOpBal }}</td>
+        <td class="text-left">{{ item.GLDrSum }}</td>
+        <td class="text-left">{{ item.GLCrSum }}</td>
+        <td class="text-left">{{ item.GLClBal }}</td>
+        <td><button (click)="ShowGrid4(item)">Statement</button></td>
+      </tr>
+    </table>
+  </div>
+
+  <div
+    *ngIf="Grid4DataList.length != 0 && showGrid4"
+    class="mx-auto mt-1 mt-5 col-md-10 set-height"
+  >
+    <table id="Data">
+      <tr>
+        <th>TrnDate</th>
+        <th>Vch.No.</th>
+        <th>Description</th>
+        <th>Debit</th>
+        <th>Credit</th>
+        <th>Balance</th>
+      </tr>
+      <tr *ngFor="let item of Grid4DataList">
+        <td class="text-center">{{ item.TrnDate }}</td>
+        <td class="text-left">{{ item.VchNo }}</td>
+        <td class="text-left">{{ item.TrnDesc }}</td>
+        <td class="text-left">{{ item.GLDebitAmt }}</td>
+        <td class="text-left">{{ item.GLCreditAmt }}</td>
+        <td class="text-left">{{ item.GLClosingBal }}</td>
+      </tr>
     </table>
   </div>
 

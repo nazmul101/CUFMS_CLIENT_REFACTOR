@@ -128,6 +128,7 @@ import { MemberSignatureAuthorizationComponent } from './pages/member-signature-
 import { MemberReferancePictureAuthorizationComponent } from './pages/member-referance-picture-authorization/member-referance-picture-authorization.component';
 import { VerifyMemberSignatureCardComponent } from './pages/verify-member-signature-card/verify-member-signature-card.component';
 import { VoucherSearchReportComponent } from './pages/reports/voucher-search-report/voucher-search-report.component';
+import { CashCollectionReportByACTypeComponent } from './pages/reports/cash-collection-report-by-a-c-type/cash-collection-report-by-a-c-type.component';
 import { SuretyReleaseTransactionComponent } from './pages/surety-release-transaction/surety-release-transaction.component';
 import { StandardProcessComponent } from './pages/year-closing-process/standard-process/standard-process.component';
 import { PensionProcessComponent } from './pages/year-closing-process/pension-process/pension-process.component';
@@ -137,6 +138,7 @@ import { ShareProtectionProcessComponent } from './pages/year-closing-process/sh
 import { RebateProcessComponent } from './pages/year-closing-process/rebate-process/rebate-process.component';
 import { ServiceChargeProcessComponent } from './pages/year-closing-process/service-charge-process/service-charge-process.component';
 import { SuretyRefundTransactionComponent } from './pages/surety-refund-transaction/surety-refund-transaction.component';
+import { YearEndReverseTransactionComponent } from './pages/year-end-reverse-transaction/year-end-reverse-transaction.component';
 
 
 @NgModule({
@@ -265,6 +267,7 @@ import { SuretyRefundTransactionComponent } from './pages/surety-refund-transact
     CsLoanRescheduleComponent,
     FinalAccountsReportComponent,
     DayEndProcessComponent,
+    CashCollectionReportByACTypeComponent,
     LoanTimeAllowanceComponent,
     SuretyReleaseTransactionComponent,
     StandardProcessComponent,
@@ -275,6 +278,7 @@ import { SuretyRefundTransactionComponent } from './pages/surety-refund-transact
     RebateProcessComponent,
     ServiceChargeProcessComponent,
     SuretyRefundTransactionComponent,
+    YearEndReverseTransactionComponent,
   ],
   imports: [
     CommonModule,

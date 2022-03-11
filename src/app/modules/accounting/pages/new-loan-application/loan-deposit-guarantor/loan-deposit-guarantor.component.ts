@@ -29,7 +29,7 @@ export class LoanDepositGuarantorComponent implements OnInit {
     private spinner: NgxSpinnerService,
     private modalService: NgbModal,
     private toaster: ToastrService) { }
-    
+
 
   ngOnInit(): void {
     this.parentForm = this.rootFormGroup.control.get(this.formGroupName) as FormGroup;
@@ -100,7 +100,8 @@ export class LoanDepositGuarantorComponent implements OnInit {
               this.depositGuarantorInfoForm.controls['LedgerBalance'].setValue(data[0].LedgerBalance);
             }
             else{
-              this.depositGuarantorInfoForm.controls['AccountNo'].setValue(0);
+              this.toaster.warning("Account not in File");
+              this.depositGuarantorInfoForm.controls['AccountType'].setValue('');
             }
           }
         });

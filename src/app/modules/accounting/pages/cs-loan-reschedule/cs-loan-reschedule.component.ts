@@ -63,21 +63,21 @@ export class CsLoanRescheduleComponent implements OnInit {
       LoanAppNo: new FormControl(""),
       LoanCalMethod: new FormControl("0"),
       LoanBalanceAmount: new FormControl(""),
-      InstallmentAmount: new FormControl(""), 
-      DueInterestAmount: new FormControl(""), 
+      InstallmentAmount: new FormControl(""),
+      DueInterestAmount: new FormControl(""),
       LastInstallmentAmt: new FormControl(""),
       DuePenaltyAmount: new FormControl(""),
       NoOfInstallment: new FormControl(""),
-      TotalReScheduleAmount: new FormControl(""), 
-      InterestRate: new FormControl(""), 
-      NewNoOfInstallment: new FormControl(""), 
-      NewInstallmentAmt: new FormControl(""), 
-      NewInterestRate: new FormControl(""), 
-      NewLastInstallmentAmt: new FormControl(""), 
-      ReScheduleDate: new FormControl(""), 
-      LoanExpireDate: new FormControl(""), 
-      FirstPayDate: new FormControl(""), 
-      InputVoucherNo: new FormControl(""), 
+      TotalReScheduleAmount: new FormControl(""),
+      InterestRate: new FormControl(""),
+      NewNoOfInstallment: new FormControl(""),
+      NewInstallmentAmt: new FormControl(""),
+      NewInterestRate: new FormControl(""),
+      NewLastInstallmentAmt: new FormControl(""),
+      ReScheduleDate: new FormControl(""),
+      LoanExpireDate: new FormControl(""),
+      FirstPayDate: new FormControl(""),
+      InputVoucherNo: new FormControl(""),
     });
   }
 
@@ -148,10 +148,10 @@ export class CsLoanRescheduleComponent implements OnInit {
   }
   dueInterestAmtChange(){
     let data = {
-      LoanBalance:this.csLoanReScheduleForm.value.LoanBalanceAmount, 
+      LoanBalance:this.csLoanReScheduleForm.value.LoanBalanceAmount,
       DueIntAmt:Number(this.csLoanReScheduleForm.value.DueInterestAmount),
-      DuePenalAmt:Number(this.csLoanReScheduleForm.value.DuePenaltyAmount), 
-      TotReScheduleAmt:this.csLoanReScheduleForm.value.TotalReScheduleAmount, 
+      DuePenalAmt:Number(this.csLoanReScheduleForm.value.DuePenaltyAmount),
+      TotReScheduleAmt:this.csLoanReScheduleForm.value.TotalReScheduleAmount,
       NoOfInstallment:Number(this.csLoanReScheduleForm.value.NewNoOfInstallment),
       AccType:this.csLoanReScheduleForm.value.AccType,
       ProcDate: this.procDate,
@@ -171,7 +171,7 @@ export class CsLoanRescheduleComponent implements OnInit {
   }
   newNoOfInstlChng(){
     let data = {
-      TotReScheduleAmt:this.csLoanReScheduleForm.value.TotalReScheduleAmount, 
+      TotReScheduleAmt:this.csLoanReScheduleForm.value.TotalReScheduleAmount,
       NoOfInstallment:Number(this.csLoanReScheduleForm.value.NewNoOfInstallment),
       AccType:this.csLoanReScheduleForm.value.AccType,
       ProcDate: this.procDate,
@@ -256,7 +256,9 @@ export class CsLoanRescheduleComponent implements OnInit {
         LoanExpiryDate: this.csLoanReScheduleForm.value.LoanExpireDate,
         LoanCalMethod: this.csLoanReScheduleForm.value.LoanCalMethod,
       }
+      this.spinner.show();
       this.csLoanReScheduleService.ReScheduleApply(data).pipe(first()).subscribe((x:any)=>{
+        this.spinner.hide();
         console.log(x);
         if(x.Success){
           this.NewLoanAccountNo = x.NewLoanAccountNo;

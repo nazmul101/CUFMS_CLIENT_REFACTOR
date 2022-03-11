@@ -18,6 +18,10 @@ export class EditUserIdComponent implements OnInit {
   EditUserForm: FormGroup;
   selectedCode: any = null;
   public loading: boolean = false;
+  sodStatus:boolean=true;
+  csVoucherStatus:boolean=true;
+  glVoucherStatus:boolean=true;
+  smsStatus:boolean=true;
 
   constructor(
     private houseKeepingService: HouseKeepingService,
@@ -62,7 +66,7 @@ export class EditUserIdComponent implements OnInit {
         (x: any) => {
           this.spinner.hide();
           this.userlist = x;
-          console.log(this.userlist);
+          console.log("UserList:",this.userlist);
         },
         (err) => {
           this.spinner.hide();
@@ -81,7 +85,7 @@ export class EditUserIdComponent implements OnInit {
         (x: any) => {
           this.spinner.hide();
           this.dataList = x;
-          console.log(this.dataList);
+          console.log("DataList",this.dataList);
         },
         (err) => {
           this.spinner.hide();
@@ -99,7 +103,7 @@ export class EditUserIdComponent implements OnInit {
         (x: any) => {
           this.spinner.hide();
           this.glcashcodelist = x;
-          console.log(this.glcashcodelist);
+          console.log("gLCashCode",this.glcashcodelist);
         },
         (err) => {
           this.spinner.hide();
@@ -116,7 +120,7 @@ export class EditUserIdComponent implements OnInit {
       this.GetUserInformationById(this.selectedCode);
       this.GetTransactionLimit(this.selectedCode);
       // this.GetModulesByUserId(this.selectedCode);
-      console.log(selectedCode);
+      console.log("ChangeSelectValue:",this.selectedCode);
     }
   };
 
@@ -129,17 +133,23 @@ export class EditUserIdComponent implements OnInit {
       .subscribe(
         (x: any) => {
           this.spinner.hide();
-          this.EditUserForm.patchValue({
-            GLCashCode: x.GLCashCode,
-            IdsName: x.IdsName,
-            SODflag: x.SODflag,
-            IdsLevel: x.IdsLevel == null ? '0' : x.IdsLevel,
-            CSVPrintflag: x.CSVPrintflag,
-            GLVPrintflag: x.GLVPrintflag,
-            AutoVchflag: x.AutoVchflag,
-            SMSflag: x.SMSflag,
-            GLCashCodeDescription: x.GLCashCode,
-          });
+          console.log("GetUserInfo",x);
+          var IdLevel=x.IdsLevel
+          console.log("SelectionId",IdLevel)
+
+            this.EditUserForm.patchValue({
+              GLCashCode: x.GLCashCode,
+              IdsName: x.IdsName,
+              SODflag: x.SODflag,
+              IdsLevel: x.IdsLevel == null ? '0' : x.IdsLevel,
+              CSVPrintflag: x.CSVPrintflag,
+              GLVPrintflag: x.GLVPrintflag,
+              AutoVchflag: x.AutoVchflag,
+              SMSflag: x.SMSflag,
+              GLCashCodeDescription: x.GLCashCode,
+            });
+          
+
         },
         (err) => {
           this.spinner.hide();
@@ -158,13 +168,39 @@ export class EditUserIdComponent implements OnInit {
         (x: any) => {
           this.spinner.hide();
           this.modulelist = x;
-          console.log(this.modulelist);
+          console.log("ModuleList:",this.modulelist);
         },
         (err) => {
           this.spinner.hide();
         }
       );
   };
+
+   // AccType DropDownStart
+
+  //  onChangeAccTypeCode() {
+  //   let selectedCode = this.GetInputHelpData.AccountTypeDropDown.find(x=> x.Id == this.CashCollectionReportByAccForm.value.AccTypeCode);
+  //   if(selectedCode){
+  //     this.CashCollectionReportByAccForm.controls['AccType'].setValue( this.CashCollectionReportByAccForm.value.AccTypeCode);
+  //     this.cashCollectionService.AccountClassReturn(this.CashCollectionReportByAccForm.value.AccTypeCode).pipe(first()).subscribe((data:any)=>{
+  //       this.AccountClass=data;
+  //     });
+
+  //   }
+  //   else{
+  //     this.toastr.error('Acc type was not valid.')
+  //     this.CashCollectionReportByAccForm.controls['AccType'].setValue(0);
+  //     this.CashCollectionReportByAccForm.controls['AccTypeCode'].setValue('');
+  //   }
+  // }
+
+  // onChangeAccType() {
+  //   this.CashCollectionReportByAccForm.controls['AccTypeCode'].setValue( this.CashCollectionReportByAccForm.value.AccType);
+  //   this.cashCollectionService.AccountClassReturn(this.CashCollectionReportByAccForm.value.AccType).pipe(first()).subscribe((data:any)=>{
+  //   this.AccountClass=data;
+  //   });
+
+  // }
 
   moduleList() {
     if (this.EditUserForm.value.IdsNo == '') {
@@ -203,7 +239,12 @@ export class EditUserIdComponent implements OnInit {
     if (this.EditUserForm.value.IdsNo == '') {
       alert('Please Input the Ids no first');
     } else {
-      // this.spinner.show();
+       this.spinner.show();
+       setTimeout(() => {
+        console.log('hello');
+    }, 100);
+
+    
       var formValue = this.EditUserForm.value;
       this.houseKeepingService
         .UserInfoUpdate('UserMaintenance', formValue)
@@ -214,6 +255,7 @@ export class EditUserIdComponent implements OnInit {
               this.initializeForm();
               this.spinner.hide();
               this.toastr.success('Information Updated !', 'Success');
+              
             } else {
               this.loading = true;
             }

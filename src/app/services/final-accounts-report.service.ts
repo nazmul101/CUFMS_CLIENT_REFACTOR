@@ -31,4 +31,25 @@ export class FinalAccountsReportService {
       )
     );
   }
+  public GetGrid2Info(rdata: any, sdata: any) {
+    return this.httpClient.get(
+      createUrl(
+        `Reports/FinalAccountsReport/GetGrid2Info?ReportOpt=${rdata}&selectedGLAccNo=${sdata}`
+      )
+    );
+  }
+  public GetGrid3Info(rdata: any, sdata: any) {
+    return this.httpClient.get(
+      createUrl(
+        `Reports/FinalAccountsReport/GetGrid3Info?ReportOpt=${rdata}&selectedGLAccNo=${sdata}`
+      )
+    );
+  }
+  public GetGrid4Info(sdata: any, fdata: any, tdata: any) {
+    return this.httpClient.get(
+      createUrl(
+        `Reports/FinalAccountsReport/GetGrid4Info?selectedGLAccNo=${sdata}&fDate=${fdata}&tDate=${tdata}`
+      )
+    );
+  }
 }

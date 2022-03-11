@@ -52,6 +52,9 @@ import { ParameterMaintenanceInterestCalculationComponent } from './pages/parame
 import { ParameterMaintenanceDividendCalculationComponent } from './pages/parameter-maintenance-dividend-calculation/parameter-maintenance-dividend-calculation.component';
 import { ParameterMaintenanceRebateCalculationComponent } from './pages/parameter-maintenance-rebate-calculation/parameter-maintenance-rebate-calculation.component';
 import { HolidayTypeComponent } from './pages/holiday-setup/holiday-type/holiday-type.component';
+import { OthersACCashCollectionReportControlComponent } from './pages/others-a-c-cash-collection-report-control/others-a-c-cash-collection-report-control.component';
+import { SmsMassageMaintenanceControlComponent } from './pages/sms-massage-maintenance-control/sms-massage-maintenance-control.component';
+import { VoucherSignatureMaintenanceControlComponent } from './pages/voucher-signature-maintenance-control/voucher-signature-maintenance-control.component';
 import { NationalHolidayComponent } from './pages/holiday-setup/national-holiday/national-holiday.component';
 import { WeeklyHolidayComponent } from './pages/holiday-setup/weekly-holiday/weekly-holiday.component';
 import { AutoVoucherPrintComponent } from './pages/system-setup/auto-voucher-print/auto-voucher-print.component';
@@ -105,6 +108,9 @@ import { CreateLogoImageComponent } from './pages/create-logo-image/create-logo-
     ParameterMaintenanceDividendCalculationComponent,
     ParameterMaintenanceRebateCalculationComponent,
     HolidayTypeComponent,
+    OthersACCashCollectionReportControlComponent,
+    SmsMassageMaintenanceControlComponent,
+    VoucherSignatureMaintenanceControlComponent,
     NationalHolidayComponent,
     WeeklyHolidayComponent,
     AutoVoucherPrintComponent,

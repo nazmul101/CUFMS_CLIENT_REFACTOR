@@ -66,7 +66,7 @@ export class FieldsSetupMaintenanceComponent implements OnInit {
     this.submitButtonText = 'Submit';
     this.FieldsSetupMaintenanceForm = new FormGroup({
       Flag: new FormControl('0', [Validators.required]),
-      Code: new FormControl('0', [Validators.required]),
+      Code: new FormControl('', [Validators.required]),
       selectedOptionCode: new FormControl('0'),
       Description: new FormControl(''),
     });
@@ -137,7 +137,13 @@ export class FieldsSetupMaintenanceComponent implements OnInit {
   // }
 
   saveOrUpdate = () => {
-    if (
+      
+    if(this.FieldsSetupMaintenanceForm.value.Flag == 0 || this.FieldsSetupMaintenanceForm.value.Code=='' || this.FieldsSetupMaintenanceForm.value.Description=='')
+    {
+      this.toaster.warning("Please Select Required Field");
+      return;
+    }
+    else if (
       this.FieldsSetupMaintenanceForm.controls['selectedOptionCode'].value == 0
     ) {
       this.submit();
@@ -150,6 +156,7 @@ export class FieldsSetupMaintenanceComponent implements OnInit {
         .pipe(first())
         .subscribe(
           (x: FieldsSetupCode[]) => {
+            this.toaster.success("Updated Successfully!")
             this.getDataList();
             this.initializeForm();
             this.spinner.hide();
@@ -162,30 +169,38 @@ export class FieldsSetupMaintenanceComponent implements OnInit {
   };
 
   submit = () => {
-    this.spinner.show();
-    var fValue = this.FieldsSetupMaintenanceForm.value;
-
-    this.fieldsSetupMainService
-      .submit(fValue)
-      .pipe(takeUntil(this.destroy$))
-      .subscribe(
-        (res) => {
-          if (res.Success) {
-            this.getDataList();
-            this.initializeForm();
+  
+      this.spinner.show();
+      var fValue = this.FieldsSetupMaintenanceForm.value;
+      console.log("Fvalue:",fValue)
+      this.fieldsSetupMainService
+        .submit(fValue)
+        .pipe(takeUntil(this.destroy$))
+        .subscribe(
+          (res:any) => {
+            console.log("Res:",res)
+            this.spinner.hide();   
+            if (res.Success) {
+              this.getDataList();
+              this.initializeForm();
+              this.spinner.hide();
+              this.toaster.success('Information Submitted !', 'Success');
+            }
+          },
+          (err) => {
             this.spinner.hide();
-            this.toaster.success('Information Submitted !', 'Success');
+            this.toaster.error('Something Went Wrong !', 'Error');
           }
-        },
-        (err) => {
-          this.spinner.hide();
-          this.toaster.error('Something Went Wrong !', 'Error');
-        }
-      );
+        );
+    
+
+
   };
 
   onChangeFlag(FlagId: number) {
+    
     if (FlagId) {
+      console.log("FlagId",FlagId)
       this.spinner.show();
       this.fieldsSetupMainService
         .GetFieldList(FlagId)
@@ -194,7 +209,7 @@ export class FieldsSetupMaintenanceComponent implements OnInit {
           (x: FieldsSetupCode2[]) => {
             this.spinner.hide();
             this.CodeList = x;
-            console.log(this.CodeList);
+            console.log("OnChangeFlag",this.CodeList);
           },
           (err) => {
             this.spinner.hide();
@@ -219,7 +234,7 @@ export class FieldsSetupMaintenanceComponent implements OnInit {
     console.log(flagID);
     let CodeId = this.FieldsSetupMaintenanceForm.controls['selectedOptionCode']
       .value;
-    console.log(CodeId);
+    console.log("CodeId:",CodeId);
 
     if (CodeId) {
       this.spinner.show();
@@ -230,6 +245,7 @@ export class FieldsSetupMaintenanceComponent implements OnInit {
           (x: any) => {
             this.spinner.hide();
             this.CodeDetailsList = x;
+            console.log("CodeDEtailList:",this.CodeDetailsList)
             if (this.CodeDetailsList.Code) {
               this.FieldsSetupMaintenanceForm.patchValue({
                 selectedOptionCode: this.CodeDetailsList.Code,
@@ -246,6 +262,7 @@ export class FieldsSetupMaintenanceComponent implements OnInit {
                 this.CodeDetailsList.Code == 0 ? 'Submit' : 'Update';
             }
 
+
             console.log(this.CodeDetailsList);
             console.log(this.CodeDetailsList.Code);
           },
@@ -254,6 +271,7 @@ export class FieldsSetupMaintenanceComponent implements OnInit {
           }
         );
     } else {
+
       this.CodeDetailsList = null;
     }
   }
@@ -287,15 +305,17 @@ export class FieldsSetupMaintenanceComponent implements OnInit {
               this.submitButtonText = 'Submit';
             }
 
-            console.log(this.CodeDetailsList);
-            console.log(this.CodeDetailsList.Code);
+            console.log("CodeDetailsList:",this.CodeDetailsList);
+            console.log("CodeDetailListCode:",this.CodeDetailsList.Code);
           },
           (err) => {
             this.spinner.hide();
           }
         );
     } else {
+  
       this.CodeDetailsList = null;
+
     }
   }
 }

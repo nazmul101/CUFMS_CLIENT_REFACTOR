@@ -44,8 +44,22 @@ export class FinalAccountsReportComponent implements OnInit, OnDestroy {
 
   FinalAccountsReportForm: FormGroup;
 
+  showBackButton: boolean = false;
+  stage: string = 'stage0';
   showGrid1: boolean = false;
+  showGrid2: boolean = false;
+  showGrid3: boolean = false;
+  showGrid4: boolean = false;
+  showGrid1selected: boolean = false;
+  showGrid2selected: boolean = false;
+  showGrid3selected: boolean = false;
   Grid1DataList = [];
+  Grid2DataList = [];
+  Grid3DataList = [];
+  Grid4DataList = [];
+  selectedGrid1DataList = [];
+  selectedGrid2DataList = [];
+  selectedGrid3DataList = [];
 
   constructor(
     private spinner: NgxSpinnerService,
@@ -109,7 +123,9 @@ export class FinalAccountsReportComponent implements OnInit, OnDestroy {
     this.reportModel.Values = [];
 
     // report Name
-    if (fValue.rbReportName === '4') {
+    if (this.stage === 'stage4') {
+      this.reportModel.ReportName = 'GLAccountStatement';
+    } else if (fValue.rbReportName === '4') {
       this.reportModel.ReportName = 'GLFinalAccTrialBalanceOld';
     } else if (fValue.rbReportName !== '4' && fValue.rbLayer === '1') {
       this.reportModel.ReportName = 'GLFinalAccTrialBalance1st';
@@ -188,13 +204,96 @@ export class FinalAccountsReportComponent implements OnInit, OnDestroy {
 
     this.iFrameUrl = this.sanitizer.bypassSecurityTrustResourceUrl(iFramePath);
   };
+  // Back Button click
+  public GoBack = () => {
+    console.log('curret stage information', this.stage);
+    if (this.stage === 'stage4') {
+      this.goStage3();
+    } else if (this.stage === 'stage3') {
+      this.goStage2();
+    } else if (this.stage === 'stage2') {
+      this.goStage1();
+    }
+  };
+  goStage3 = () => {
+    this.stage = 'stage3';
+    this.showGrid1 = false;
+    this.showGrid2 = false;
+    this.showGrid3 = true;
+    this.showGrid4 = false;
+    this.showGrid1selected = true;
+    this.showGrid2selected = true;
+    this.showGrid3selected = false;
+  };
+  goStage2 = () => {
+    this.stage = 'stage2';
+    this.showGrid1 = false;
+    this.showGrid2 = true;
+    this.showGrid3 = false;
+    this.showGrid4 = false;
+    this.showGrid1selected = true;
+    this.showGrid2selected = false;
+  };
+  goStage1 = () => {
+    this.stage = 'stage1';
+    this.showBackButton = false;
+    this.showGrid1 = true;
+    this.showGrid2 = false;
+    this.showGrid3 = false;
+    this.showGrid4 = false;
+    this.showGrid1selected = false;
+    this.showGrid2selected = false;
+  };
 
   // gridview
   public ShowGrid = () => {
+    this.stage = 'stage1';
     this.showGrid1 = true;
     this.getGrid1InfoDetails();
   };
-  public ShowGrid2 = () => {};
+  public ShowGrid2 = (event: any) => {
+    // show back button
+    this.showBackButton = true;
+    this.stage = 'stage2';
+
+    this.showGrid1 = false;
+    this.showGrid2 = true;
+    this.getGrid2InfoDetails(event);
+    //show selected
+    this.selectedGrid1DataList = [];
+    this.selectedGrid1DataList.push(event);
+    this.showGrid1selected = true;
+  };
+  public ShowGrid3 = (event: any) => {
+    // show back button
+    this.showBackButton = true;
+    this.stage = 'stage3';
+
+    this.showGrid1 = false;
+    this.showGrid2 = false;
+    this.showGrid3 = true;
+    this.getGrid3InfoDetails(event);
+    //show selected
+    this.selectedGrid2DataList = [];
+    this.selectedGrid2DataList.push(event);
+    this.showGrid2selected = true;
+  };
+
+  public ShowGrid4 = (event: any) => {
+    // show back button
+    this.showBackButton = true;
+    this.stage = 'stage4';
+
+    this.showGrid1 = false;
+    this.showGrid2 = false;
+    this.showGrid3 = false;
+    this.showGrid4 = true;
+    this.getGrid4InfoDetails(event);
+    //show selected
+    this.selectedGrid3DataList = [];
+    this.selectedGrid3DataList.push(event);
+    this.showGrid3selected = true;
+  };
 
   // Grid1 Info table data
   getGrid1InfoDetails = () => {
@@ -215,6 +314,100 @@ export class FinalAccountsReportComponent implements OnInit, OnDestroy {
           (x: any[]) => {
             this.Grid1DataList = x;
             console.log('This is Grid1Table information', this.Grid1DataList);
+            //show table
+            // console.log(
+            //   'This is Grid1Table.length',
+            //   this.Grid1DataList.length
+            // );
+
+            // if (this.accInfoDetails.length > 0) {
+            //   this.getTableReportData();
+            // } else {
+            //   this.displayTabularData = false;
+            // }
+
+            //show table
+
+            this.spinner.hide();
+          },
+          (err) => {
+            this.spinner.hide();
+            this.toastr.error('Invalid !', 'Error');
+          }
+        );
+    }
+  };
+  // Grid2 Info table data
+  getGrid2InfoDetails = (event: any) => {
+    let rbtOpt = this.FinalAccountsReportForm.controls['rbReportName'].value;
+    let selectedGLAccNo = event.GLAccNo;
+    console.log(rbtOpt);
+    console.log(selectedGLAccNo);
+
+    if (rbtOpt && selectedGLAccNo) {
+      this.spinner.show();
+      this.finalAccountsReportService
+        .GetGrid2Info(rbtOpt, selectedGLAccNo)
+        .pipe(first())
+        .subscribe(
+          (x: any[]) => {
+            this.Grid2DataList = x;
+            console.log('This is Grid2Table information', this.Grid2DataList);
+
+            this.spinner.hide();
+          },
+          (err) => {
+            this.spinner.hide();
+            this.toastr.error('Invalid !', 'Error');
+          }
+        );
+    }
+  };
+  // Grid3 Info table data
+  getGrid3InfoDetails = (event: any) => {
+    let rbtOpt = this.FinalAccountsReportForm.controls['rbReportName'].value;
+    let selectedGLAccNo = event.GLAccNo;
+    console.log(rbtOpt);
+    console.log(selectedGLAccNo);
+
+    if (rbtOpt && selectedGLAccNo) {
+      this.spinner.show();
+      this.finalAccountsReportService
+        .GetGrid3Info(rbtOpt, selectedGLAccNo)
+        .pipe(first())
+        .subscribe(
+          (x: any[]) => {
+            this.Grid3DataList = x;
+            console.log('This is Grid3Table information', this.Grid3DataList);
+
+            this.spinner.hide();
+          },
+          (err) => {
+            this.spinner.hide();
+            this.toastr.error('Invalid !', 'Error');
+          }
+        );
+    }
+  };
+  // Grid4 Info table data
+  getGrid4InfoDetails = (event: any) => {
+    let selectedGLAccNo = event.GLAccNo;
+    console.log(selectedGLAccNo);
+    let fdata = this.FinalAccountsReportForm.controls['IssueFromDate'].value;
+    let tdata = this.FinalAccountsReportForm.controls['IssueToDate'].value;
+
+    console.log(fdata);
+    console.log(tdata);
+
+    if (selectedGLAccNo && fdata) {
+      this.spinner.show();
+      this.finalAccountsReportService
+        .GetGrid4Info(selectedGLAccNo, fdata, tdata)
+        .pipe(first())
+        .subscribe(
+          (x: any[]) => {
+            this.Grid4DataList = x;
+            console.log('This is Grid4Table information', this.Grid4DataList);
             //show table
             // console.log(
             //   'This is Grid1Table.length',

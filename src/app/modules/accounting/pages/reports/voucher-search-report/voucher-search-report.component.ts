@@ -139,6 +139,7 @@ private setParameter(): void {
   this.reportModel.Values.push(
     new ReportKeyValue('VoucherNo', fValue.VoucherNo)
   );
+  console.log(this.reportModel.Values);
 }
 
   private setIframe=(x:any)=>{

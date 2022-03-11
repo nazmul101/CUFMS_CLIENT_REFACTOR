@@ -75,6 +75,7 @@ export class ProcessPostModel{
     AccountTypeCode?:number
     AccountTypeId?:number
     VoucherNo?:string
+    DividendTypeId?:string
     InterestParam?: InterestParamModel
 }
 
@@ -83,3 +84,38 @@ export interface ProcessResponse{
     Message?:string
     Data?:CalculationStatusModel []
 }
+
+export class RebateParameter{
+    AccType?:string
+    CalculationFor?:number
+    InterestRate?:string
+    RescheduleFlag?:string
+    TAYesNo?:string
+    TAPrincipalPercent?:string
+    TANoOfTimes?:string
+    RebateFullMonthFlag?:string
+    RebateFullMonthFlagTimes?:string
+    MultipleDepositFlag?:string
+    TargetAccType?:string
+    TwoLoanFlag?:string
+    RebateExpireDateFlag?:string
+    PostFlag?:string
+    RebateGlDrCode?:string
+    RebateCalType?:string
+    UptoMthCal?:string
+    RestMthCalType?:string
+    RebateGlCrCode?:string
+    RebateGlCrDesc?:string
+    RebateGlDrDesc?:string
+    CalculationPeriod?:string
+}
+
+export class RebateProcessPostModel{
+    BranchId?:number
+    BranchCode?:number
+    AccountTypeCode?:number
+    AccountTypeId?:number
+    VoucherNo?:string
+    InterestParam?: RebateParameter
+}
+
