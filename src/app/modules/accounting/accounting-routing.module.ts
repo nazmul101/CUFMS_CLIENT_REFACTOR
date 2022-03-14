@@ -116,6 +116,7 @@ import { ServiceChargeProcessComponent } from './pages/year-closing-process/serv
 import { SuretyRefundTransactionComponent } from './pages/surety-refund-transaction/surety-refund-transaction.component';
 import { CashCollectionReportByACTypeComponent } from './pages/reports/cash-collection-report-by-a-c-type/cash-collection-report-by-a-c-type.component';
 import { YearEndReverseTransactionComponent } from './pages/year-end-reverse-transaction/year-end-reverse-transaction.component';
+import { YearEndPostTranscationComponent } from './pages/year-end-post-transcation/year-end-post-transcation.component';
 
 const routes: Routes = [
   { path: '', component: AccountingComponent },
@@ -498,6 +499,7 @@ const routes: Routes = [
   { path: 'service-charge-process', component: ServiceChargeProcessComponent },
   { path: 'loan-surety-refund', component: SuretyRefundTransactionComponent },
   { path: 'reverse-ye-gl-transactions', component:YearEndReverseTransactionComponent},
+  { path:'post-ye-gl-transactions', component:YearEndPostTranscationComponent },
 ];
 
 @NgModule({

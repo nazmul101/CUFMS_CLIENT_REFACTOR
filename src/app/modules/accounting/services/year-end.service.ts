@@ -18,4 +18,12 @@ export class YearEndService {
   public YERevTrnDeleteData(data:any, data2:any){
     return this.httpClient.get(createUrl(`Accounting/GLYearEndReverseTransaction/ReverseData?voucherNo=`+data+`&ctrlTrnDate=`+data2));
   }
+
+  public YEPostTrnLoad(){
+    return this.httpClient.get(createUrl(`Accounting/GLYearEndPostTransaction/LoadData`));
+  }
+
+  public YEPostData(){
+    return this.httpClient.get(createUrl(`Accounting/GLYearEndPostTransaction/ReverseData`));
+  }
 }

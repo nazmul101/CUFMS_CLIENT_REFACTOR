@@ -94,16 +94,15 @@
                 </div>
             
               </div>
-
-
             </div>
           </div>
         </div>
         <div class="col-xl-4 col-md-4">
+          <h5>Calculation Status</h5>
           <table id="Data">
             <tr>
               <th>Branch</th>
-              <th>Calculation Status</th>
+              <th>Cal Status</th>
               <th>Date</th>
               <th>IntPostFlag</th>
             </tr>
@@ -114,16 +113,38 @@
               <td>{{n.IntPostFlag}}</td>
             </tr>
           </table>
+        
         </div>
 
       </div>
   
-  
+
       <div class="buttons">
         <button type="button" (click)="onCalculation()" class="btn btn-primary">Calculation</button>
         <button type="button" (click)="onPost()" class="btn btn-primary" style="margin-left: 20px;">Post</button>
         <button type="button" (click)="onReversePost()" class="btn btn-primary" style="margin-left: 20px;">Post -
           Reverse</button>
+      </div>
+      <br>
+      <div class="row">
+        <div class="col-md-6">
+          <h5>List of Account Without Target Account</h5>
+          <table id="Data">
+            <tr>
+              <th>Branch</th>
+              <th>MemType</th>
+              <th>MemNo</th>
+              <th>AccNo</th>
+            </tr>
+            <tr *ngFor="let n of targetAccountList">
+              <td>{{n.BranchNo}}</td>
+              <td>{{n.MemType}}</td>
+              <td>{{n.MemNo}}</td>
+              <td>{{n.AccNo}}</td>
+            </tr>
+          </table>
+    
+        </div>
       </div>
     </form>
   
