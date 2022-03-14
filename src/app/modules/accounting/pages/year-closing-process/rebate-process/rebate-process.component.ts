@@ -7,7 +7,7 @@ import { Subject } from 'rxjs';
 import { takeUntil } from 'rxjs/operators';
 import { SelectListFilter } from 'src/app/filters/select-list-filter';
 import { IdDescription } from 'src/app/interfaces/id-description';
-import { CalculationStatusModel, InterestParamModel, ProcessPostModel, RebateParameter } from '../../../models/year-closing-process.model';
+import { CalculationStatusModel,  RebateParameter, RebateProcessPostModel } from '../../../models/year-closing-process.model';
 import { YearClosingProcessService } from '../../../services/year-closing-process.service';
 
 
@@ -87,7 +87,7 @@ export class RebateProcessComponent implements OnInit,OnDestroy {
 
   onPost():void{
     if (confirm("Are you sure?")){
-      var formValue = this.setupForm.value as ProcessPostModel;
+      var formValue = this.setupForm.value as RebateProcessPostModel;
       if(formValue.VoucherNo==""){
          this.toaster.warning("Please enter voucher no.");
          return;
@@ -112,7 +112,7 @@ export class RebateProcessComponent implements OnInit,OnDestroy {
 
   onReversePost():void{
     if (confirm("Are you sure?")){
-      var formValue = this.setupForm.value as ProcessPostModel;
+      var formValue = this.setupForm.value as RebateProcessPostModel;
       if(formValue.VoucherNo==""){
          this.toaster.warning("Please enter voucher no.");
          return;

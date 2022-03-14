@@ -67,6 +67,7 @@ export class CalculationStatusModel{
     BranchNo?:number
     CalStatus?:string
     CalculationDate?:string
+    IntPostFlag?:string
 }
 
 export class ProcessPostModel{
