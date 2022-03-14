@@ -299,7 +299,7 @@ export class CashDepositComponent implements OnInit, OnDestroy {
       });
   }
 
-  onGLAccNoEnterHandler(e: KeyboardEvent,i: number, x: FormGroup): void {
+  onGLAccNoEnterHandler(e: KeyboardEvent, i: number, x: FormGroup): void {
     if (e.keyCode != 13) return;
     var item = x.value as ICashDepositTransactionModel;
     this.detailsData.DepositTransactions[i].Selected = true;
@@ -319,8 +319,7 @@ export class CashDepositComponent implements OnInit, OnDestroy {
       });
   }
 
-  onAmountEnterHandler(e: KeyboardEvent,i: number, x: FormGroup) {
-    console.log('==========', e.keyCode);
+  onAmountEnterHandler(e: KeyboardEvent, i: number, x: FormGroup) {
     if (e.keyCode != 13) return;
     var item = x.value as ICashDepositTransactionModel;
     this.detailsData.DepositTransactions[i].Selected = true;
@@ -341,24 +340,20 @@ export class CashDepositComponent implements OnInit, OnDestroy {
 
   onAmountChange(i: number, x: FormGroup): void {
     var item = x.value as ICashDepositTransactionModel;
-    if (item.TrnAmount < this.detailsData.DepositTransactions[i].TrnAmount) {
-      alert('Invalid Amount');
-    } else {
-      this.detailsData.DepositTransactions[i].Selected = true;
-      this.detailsData.DepositTransactions[i].TrnAmount = item.TrnAmount;
-      this.detailsData.GLCashCode = this.inputHelpData.UserCashCode;
-      this.pService
-        .onAmountChange(this.detailsData)
-        .pipe(takeUntil(this.destroy$))
-        .subscribe((r) => {
-          if (r.Success) {
-            this.detailsData.DepositTransactions = r.Data;
-            this.ReloadRepositList(r.Data);
-          } else {
-            this.toaster.warning(r.Message);
-          }
-        });
-    }
+    this.detailsData.DepositTransactions[i].Selected = true;
+    this.detailsData.DepositTransactions[i].TrnAmount = item.TrnAmount;
+    this.detailsData.GLCashCode = this.inputHelpData.UserCashCode;
+    this.pService
+      .onAmountChange(this.detailsData)
+      .pipe(takeUntil(this.destroy$))
+      .subscribe((r) => {
+        if (r.Success) {
+          this.detailsData.DepositTransactions = r.Data;
+          this.ReloadRepositList(r.Data);
+        } else {
+          this.toaster.warning(r.Message);
+        }
+      });
   }
 
   onVchNoChange() {
