@@ -140,6 +140,7 @@ import { ServiceChargeProcessComponent } from './pages/year-closing-process/serv
 import { SuretyRefundTransactionComponent } from './pages/surety-refund-transaction/surety-refund-transaction.component';
 import { YearEndReverseTransactionComponent } from './pages/year-end-reverse-transaction/year-end-reverse-transaction.component';
 import { YearEndPostTranscationComponent } from './pages/year-end-post-transcation/year-end-post-transcation.component';
+import { YeProfitLossAppropriationTransactionComponent } from './pages/ye-profit-loss-appropriation-transaction/ye-profit-loss-appropriation-transaction.component';
 
 
 @NgModule({
@@ -281,6 +282,7 @@ import { YearEndPostTranscationComponent } from './pages/year-end-post-transcati
     SuretyRefundTransactionComponent,
     YearEndReverseTransactionComponent,
     YearEndPostTranscationComponent,
+    YeProfitLossAppropriationTransactionComponent,
   ],
   imports: [
     CommonModule,
