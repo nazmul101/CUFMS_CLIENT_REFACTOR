@@ -9,7 +9,7 @@ import {
   InterestParamModel, 
   ProcessPostModel, 
   ProcessResponse, 
-  RebateParameter,
+  RebateResponse, 
   RebateProcessPostModel } from '../models/year-closing-process.model';
 
 @Injectable({
@@ -129,13 +129,13 @@ export class YearClosingProcessService {
       );
   }
 
-  public GetRebateParameters(accTypeId:number): Observable<RebateParameter> {
-    return this.httpClient.get<RebateParameter>(this.apiAction+`RebateIntProcess/GetRebateParameters?accTypeId=`+accTypeId).pipe(
+  public GetRebateParameters(accTypeId:number): Observable<RebateResponse> {
+    return this.httpClient.get<RebateResponse>(this.apiAction+`RebateIntProcess/GetRebateParameters?accTypeId=`+accTypeId).pipe(
         catchError(this.handleError)
       );
   }
-  public CalculateRebateProcess(accTypeId:number): Observable<CalculationStatusModel[]> {
-    return this.httpClient.get<CalculationStatusModel[]>(this.apiAction+`RebateIntProcess/CalculateProcess?accTypeId=`+accTypeId).pipe(
+  public CalculateRebateProcess(accTypeId:number): Observable<RebateResponse> {
+    return this.httpClient.get<RebateResponse>(this.apiAction+`RebateIntProcess/CalculateProcess?accTypeId=`+accTypeId).pipe(
         catchError(this.handleError)
       );
   }
