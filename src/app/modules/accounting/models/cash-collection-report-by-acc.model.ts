@@ -11,6 +11,8 @@ export class CashCollectionAccPageLoadModel{
     GLCashCode: number;
     CashCodeDesc: number;
     BegFinYear: string = '';
+    IdsNo:number;
+    IdsName:string='';
 
 }
 export class CashCollectionMemberNoChngModel{

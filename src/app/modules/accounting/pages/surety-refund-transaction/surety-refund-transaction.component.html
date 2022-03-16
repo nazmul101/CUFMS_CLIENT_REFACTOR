@@ -1,6 +1,5 @@
 <app-accounting-wrapper>
-  <!-- [formGroup]="suretyReleaseForm" -->
-  <form >
+  <form [formGroup]='suretyRefundForm'>
       <div class="mx-auto border col-md-8 main-container">
           <p class="mt-1 bg-dark title">
               Loan Surety Refund</p>
@@ -8,22 +7,20 @@
               <span class="col-md-2"></span>
               <label class="col-md-2 ml-3 pl-5 pr-0">Surety Member:</label>
               <div class="form-group ml-3 pl-3 col-md-3 mt-0 pt-0">
-                <!-- (change)="suretyMemberNoChange()" -->
-                  <input type="text" formControlName="SuretyMemberNo"   class="form-control mt-0 pt-0">
+                  <input type="text" formControlName="SuretyMemberNo"  (change)="suretyMemberNoChange()" appOnlyNumberWithoutDecimal class="form-control mt-0 pt-0">
               </div>
               <div class="form-group col-md-4">
-                  <!-- <label > {{suretyMemberName}} </label> -->
+                  <label > {{suretyMemberName}} </label>
               </div>
           </div>
           <div class="form-row ml-0 mt-2 mx-auto">
               <span class="col-md-2"></span>
               <label class="col-md-2 ml-3 pl-5 pr-0">Loan Member:</label>
               <div class="form-group ml-3 pl-3 col-md-3 mt-0 pt-0">
-                <!-- (change)="loanMemberNoChange()" -->
-                  <input type="text" formControlName="LoanMemberNo"    class="form-control mt-0 pt-0">
+                  <input type="text" formControlName="LoanMemberNo"  (change)="loanMemberNoChange()" appOnlyNumberWithoutDecimal class="form-control mt-0 pt-0">
               </div>
               <div class="form-group col-md-4">
-                  <!-- <label > {{loanMemberName}} </label> -->
+                  <label > {{loanMemberName}} </label>
               </div>
           </div>
           <div class="buttons col-md-4 mt-3 mx-auto">
@@ -45,7 +42,7 @@
               <tr>
                 <td>Outstanding Balance:</td>
                   <td>
-                      <input type="text" formControlName="AccountNo" readonly class="form-control mt-0 pt-0">
+                      <input type="text" formControlName="OutstandingBalance" readonly class="form-control mt-0 pt-0">
                   </td>
               </tr>
           </table>
@@ -57,27 +54,27 @@
               <tr>
                   <td>Surety Release Amount:</td>
                   <td>
-                      <input type="text" formControlName="GuarantorAmount" readonly class="form-control mt-0 pt-0">
+                      <input type="text" formControlName="SuretyReleaseAmount" readonly class="form-control mt-0 pt-0">
                   </td>
                   <td>Corresponding Account No.:</td>
                   <td>
-                      <input type="text" formControlName="CorrespondingAccountNo" readonly class="form-control mt-0 pt-0">
+                      <input type="text" formControlName="CorrespondingAccNo" readonly class="form-control mt-0 pt-0">
                   </td>
               </tr>
               <tr>
                 <td>Interest Amount:</td>
                 <td>
-                    <input type="text" formControlName="GuarantorAmount" readonly class="form-control mt-0 pt-0">
+                    <input type="text" formControlName="InterestAmount" appOnlyNumber class="form-control mt-0 pt-0">
                 </td>
                 <td>Corresponding Balance:</td>
                 <td>
-                    <input type="text" formControlName="CorrespondingAccountNo" readonly class="form-control mt-0 pt-0">
+                    <input type="text" formControlName="CorrespondingBalance" readonly class="form-control mt-0 pt-0">
                 </td>
             </tr>
               <tr>
                   <td>Total Transaction Amount:</td>
                   <td>
-                      <input type="text" formControlName="DebitTransactionAmount" readonly class="form-control mt-0 pt-0">
+                      <input type="text" formControlName="TotalTransactionAmt" readonly class="form-control mt-0 pt-0">
                   </td>
                   <td>Input Voucher No.:</td>
                   <td>

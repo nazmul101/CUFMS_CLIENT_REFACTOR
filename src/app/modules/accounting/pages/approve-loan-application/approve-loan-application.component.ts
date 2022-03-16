@@ -194,7 +194,7 @@ export class ApproveLoanApplicationComponent implements OnInit {
   // Member Verify data pass
   verifyInfo() {
     if (this.memberVerifyForm.value.selectedVerifyCode == 0) {
-      this.toastr.warning('Please select verify type.!');
+      this.toastr.warning('Please select Approve type.!');
     } else {
       let data = {
         ApplicationNo: this.memberVerifyForm.value.applicationNo,

@@ -67,6 +67,7 @@ export class CalculationStatusModel{
     BranchNo?:number
     CalStatus?:string
     CalculationDate?:string
+    IntPostFlag?:string
 }
 
 export class ProcessPostModel{
@@ -85,6 +86,18 @@ export interface ProcessResponse{
     Data?:CalculationStatusModel []
 }
 
+export interface RebateResponse{
+    StatusData?:CalculationStatusModel[]
+    TargetAccData?:DebateTargetAccount[]
+    Data?: RebateParameter
+}
+
+export class DebateTargetAccount{
+    BranchNo?:number
+    MemType?:string
+    MemNo?:string
+    AccNo?:string
+}
 export class RebateParameter{
     AccType?:string
     CalculationFor?:number

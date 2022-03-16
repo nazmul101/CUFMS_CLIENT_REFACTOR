@@ -7,7 +7,7 @@ import { Subject } from 'rxjs';
 import { takeUntil } from 'rxjs/operators';
 import { SelectListFilter } from 'src/app/filters/select-list-filter';
 import { IdDescription } from 'src/app/interfaces/id-description';
-import { CalculationStatusModel, InterestParamModel, ProcessPostModel, RebateParameter } from '../../../models/year-closing-process.model';
+import { CalculationStatusModel,  DebateTargetAccount,  RebateParameter, RebateProcessPostModel } from '../../../models/year-closing-process.model';
 import { YearClosingProcessService } from '../../../services/year-closing-process.service';
 
 
@@ -23,6 +23,7 @@ export class RebateProcessComponent implements OnInit,OnDestroy {
   private destroy$: Subject<void> = new Subject<void>();
   public interestDetailsData: RebateParameter=new RebateParameter();
   public calculationStatusList: CalculationStatusModel[]=[];
+  public targetAccountList: DebateTargetAccount[]=[];
 
   constructor(private pService: YearClosingProcessService, 
     private spinner: NgxSpinnerService,
@@ -64,10 +65,14 @@ export class RebateProcessComponent implements OnInit,OnDestroy {
   }
 
   onTypeChange(value: number): any {
+    this.spinner.show();
     var item= new SelectListFilter().getItem(this.accountTypeList,value);
     this.setupForm.controls['AccountTypeCode'].setValue(item!=null?item.Id:value);
-    this.pService.GetRebateParameters(value).pipe(takeUntil(this.destroy$)).subscribe((data) => {
-     this.interestDetailsData=data;
+    this.pService.GetRebateParameters(value).pipe(takeUntil(this.destroy$)).subscribe((sResponse) => {
+     this.interestDetailsData=sResponse.Data;
+     this.calculationStatusList=sResponse.StatusData;
+     this.targetAccountList=sResponse.TargetAccData;
+     this.spinner.hide();
     });
   }
 
@@ -75,8 +80,9 @@ export class RebateProcessComponent implements OnInit,OnDestroy {
     if (confirm("Are you sure?")){
       this.spinner.show();
       var formValue = this.setupForm.value;
-      this.pService.CalculateRebateProcess(formValue.AccountTypeId).pipe(takeUntil(this.destroy$)).subscribe((data) => {
-       this.calculationStatusList=data;
+      this.pService.CalculateRebateProcess(formValue.AccountTypeId).pipe(takeUntil(this.destroy$)).subscribe((sResponse) => {
+        this.calculationStatusList=sResponse.StatusData;
+        this.targetAccountList=sResponse.TargetAccData;
        this.spinner.hide();
        this.toaster.success("Calculation Done");
       }, err => {
@@ -87,7 +93,7 @@ export class RebateProcessComponent implements OnInit,OnDestroy {
 
   onPost():void{
     if (confirm("Are you sure?")){
-      var formValue = this.setupForm.value as ProcessPostModel;
+      var formValue = this.setupForm.value as RebateProcessPostModel;
       if(formValue.VoucherNo==""){
          this.toaster.warning("Please enter voucher no.");
          return;
@@ -112,7 +118,7 @@ export class RebateProcessComponent implements OnInit,OnDestroy {
 
   onReversePost():void{
     if (confirm("Are you sure?")){
-      var formValue = this.setupForm.value as ProcessPostModel;
+      var formValue = this.setupForm.value as RebateProcessPostModel;
       if(formValue.VoucherNo==""){
          this.toaster.warning("Please enter voucher no.");
          return;

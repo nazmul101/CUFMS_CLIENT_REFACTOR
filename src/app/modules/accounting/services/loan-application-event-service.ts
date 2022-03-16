@@ -10,7 +10,7 @@ export class LoanApplicationEventService{
     loanApplicationForm: FormGroup;
     inputFieldValue:string='';
     ddlValue:number=0;
-    
+
 
     constructor(_loanApplicationForm: FormGroup,_inputHelp:LoanApplicationInputHelp){
         this.inputHelpData=_inputHelp;
@@ -65,7 +65,7 @@ export class LoanApplicationEventService{
         this.loanApplicationForm.controls['LoanMemberNo'].setValue(null);
         this.loanApplicationForm.controls['LoanMemberName'].setValue(null);
         this.loanApplicationForm.controls['PrmLoanGuarantyAmtPerc'].setValue(item.PrmLoanGuarantyAmtPerc);
-       
+
     }
 
     public setLoanDetails(item:LoanAmountViewModel):void{
@@ -74,7 +74,8 @@ export class LoanApplicationEventService{
         this.loanApplicationForm.controls['LoanInstallmentAmount'].setValue(item.LoanInstallmentAmount);
         this.loanApplicationForm.controls['LoanLastInstallmentAmount'].setValue(item.LoanLastInstallmentAmount);
         this.loanApplicationForm.controls['LoanFirstInstallmentdate'].setValue(item.LoanFirstInstallmentdate);
-        this.loanApplicationForm.controls['LoanExpDate'].setValue(item.LoanExpDate);
+        if(item.LoanExpDate!=null)
+          this.loanApplicationForm.controls['LoanExpDate'].setValue(item.LoanExpDate);
         this.loanApplicationForm.controls['LoanSecondInstallmentdate'].setValue(item.LoanSecondInstallmentDate);
     }
 

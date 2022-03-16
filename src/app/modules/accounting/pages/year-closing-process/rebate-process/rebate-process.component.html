@@ -11,8 +11,8 @@
             </div>
             <div class="card-body">
                 <div class="form-group row">
-                    <label class="col-md-2 col-form-label">Branch:</label>
-                    <div class="form-group col-md-2">
+                    <label class="col-md-3 col-form-label">Branch:</label>
+                    <div class="form-group col-md-3">
                       <input type="text" class="form-control" disabled formControlName="BranchCode">
                     </div>
                     <div class="col-md-5">
@@ -51,26 +51,36 @@
               <div class="form-group row">
                 <label class="col-md-3 col-form-label">GL Debit Code:</label>
                 <div class="form-group col-md-2">
-                    {{interestDetailsData.RebateGlDrCode}}
+                    <div class="form-control mt-0 pt-0">
+                      {{interestDetailsData.RebateGlDrCode}}
+                    </div>  
                 </div>
                 <div class="form-group col-md-6">
-                    {{interestDetailsData.RebateGlDrDesc}}
+                    <div class="form-control mt-0 pt-0">
+                      {{interestDetailsData.RebateGlDrDesc}}
+                    </div>  
                 </div>
               </div>
 
               <div class="form-group row">
                 <label class="col-md-3 col-form-label">GL Credit Code:</label>
-                <div class="form-group col-md-2">
+                <div class="form-group col-md-2 ">
+                  <div class="form-control mt-0 pt-0">
                     {{interestDetailsData.RebateGlCrCode}}
+                  </div>  
                 </div>
                 <div class="form-group col-md-6">
+                  <div class="form-control mt-0 pt-0">
                     {{interestDetailsData.RebateGlCrDesc}}
+                  </div>  
                 </div>
               </div>
               <div class="form-group row">
                 <label class="col-md-3 col-form-label">Target Account Type:</label>
                 <div class="form-group col-md-2">
+                  <div class="form-control mt-0 pt-0">
                     {{interestDetailsData.TargetAccType}}
+                  </div>  
                 </div>
                 <div class="form-group col-md-6">
                    
@@ -84,32 +94,57 @@
                 </div>
             
               </div>
-
-
             </div>
           </div>
         </div>
         <div class="col-xl-4 col-md-4">
+          <h5>Calculation Status</h5>
           <table id="Data">
             <tr>
               <th>Branch</th>
-              <th>Calculation Status</th>
+              <th>Cal Status</th>
+              <th>Date</th>
+              <th>IntPostFlag</th>
             </tr>
             <tr *ngFor="let n of calculationStatusList">
               <td>{{n.BranchNo}}</td>
               <td>{{n.CalStatus}}</td>
+              <td>{{n.CalculationDate}}</td>
+              <td>{{n.IntPostFlag}}</td>
             </tr>
           </table>
+        
         </div>
 
       </div>
   
-  
+
       <div class="buttons">
         <button type="button" (click)="onCalculation()" class="btn btn-primary">Calculation</button>
         <button type="button" (click)="onPost()" class="btn btn-primary" style="margin-left: 20px;">Post</button>
         <button type="button" (click)="onReversePost()" class="btn btn-primary" style="margin-left: 20px;">Post -
           Reverse</button>
+      </div>
+      <br>
+      <div class="row">
+        <div class="col-md-6">
+          <h5>List of Account Without Target Account</h5>
+          <table id="Data">
+            <tr>
+              <th>Branch</th>
+              <th>MemType</th>
+              <th>MemNo</th>
+              <th>AccNo</th>
+            </tr>
+            <tr *ngFor="let n of targetAccountList">
+              <td>{{n.BranchNo}}</td>
+              <td>{{n.MemType}}</td>
+              <td>{{n.MemNo}}</td>
+              <td>{{n.AccNo}}</td>
+            </tr>
+          </table>
+    
+        </div>
       </div>
     </form>
   

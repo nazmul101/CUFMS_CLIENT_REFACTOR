@@ -73,6 +73,8 @@ export class CashCollectionReportByACTypeComponent implements OnInit,OnDestroy {
   TellerCode:any;
   ChangeCollectorCode:any;
   CollectorCodeName:any;
+  IdsNo:any;
+  IdsName:any;
   //IsGenderDisabled: any;
   //IsDisburseDisabled: any;
 
@@ -180,7 +182,10 @@ export class CashCollectionReportByACTypeComponent implements OnInit,OnDestroy {
   public getInputHelpData()
 {
   this.cashCollectionService.GetInputHelpData().pipe(first()).subscribe((data:any)=>{
-    console.log(data);
+    console.log("GetInputHelpData:",data);
+    this.IdsNo=data.IdsNo;
+    this.IdsName=data.IdsName;
+    console.log("IdsName:",this.IdsName);
     this.GetInputHelpData = data;
     this.CashCollectionReportByAccForm.controls['IssueFromDate'].setValue(this.GetInputHelpData.FromDate);
     this.CashCollectionReportByAccForm.controls['IssueToDate'].setValue(this.GetInputHelpData.ToDate);
@@ -550,6 +555,14 @@ export class CashCollectionReportByACTypeComponent implements OnInit,OnDestroy {
     // report Name
     if (fValue.rbReportName === '1') {
       this.reportModel.ReportName = 'MCSProductCashCollectionListByCollector';}
+    else if(fValue.rbReportName=='2')
+    {
+      this.reportModel.ReportName='MCSProductCashCollectionListByID';
+    }
+    else if(fValue.rbReportName=='3')
+    {
+      this.reportModel.ReportName='MCSProductCashCollectionListByMember';
+    }
     else
     {
       this.reportModel.ReportName = 'CSTransactionDetailList';
@@ -567,6 +580,7 @@ export class CashCollectionReportByACTypeComponent implements OnInit,OnDestroy {
     this.reportModel.Values.push(
       new ReportKeyValue('IssueToDate', fValue.IssueToDate)
     );
+    
 
     this.reportModel.Values.push(new ReportKeyValue('AccType', fValue.AccType));
     //this.reportModel.Values.push(new ReportKeyValue('AccClass', this.AccountClass));
@@ -643,6 +657,8 @@ export class CashCollectionReportByACTypeComponent implements OnInit,OnDestroy {
       
      }
      //end Collector
+     this.reportModel.Values.push(new ReportKeyValue('IdsNo', this.IdsNo));
+     this.reportModel.Values.push(new ReportKeyValue('IdsName', this.IdsName));
 
 
       

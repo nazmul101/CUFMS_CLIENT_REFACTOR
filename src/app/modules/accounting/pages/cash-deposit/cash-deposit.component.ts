@@ -1,4 +1,8 @@
-import { Component, OnDestroy, OnInit } from '@angular/core';
+import {
+  Component,
+  OnDestroy,
+  OnInit,
+} from '@angular/core';
 import {
   FormArray,
   FormBuilder,
@@ -107,7 +111,6 @@ export class CashDepositComponent implements OnInit, OnDestroy {
       'DepositedAccountList'
     ) as FormArray;
     this.DepositedAccountList.push(this.AddToDepositedAccount(x));
-    //this.getAccountDetails(x.AccNo);
   }
 
   public setFromGlHelp(x: ICashDepositTransactionModel): void {
@@ -164,6 +167,7 @@ export class CashDepositComponent implements OnInit, OnDestroy {
             this.atyclass1 = true;
             this.atyclass4 = true;
           }
+          setTimeout(()=> document.getElementById(`TrnAmount${0}`).focus(),100)
         });
       x.Selected = false;
     } else {
@@ -289,10 +293,52 @@ export class CashDepositComponent implements OnInit, OnDestroy {
       .GLCodeChange(this.detailsData)
       .pipe(takeUntil(this.destroy$))
       .subscribe((r) => {
+        if (!r.Success) {
+          this.toaster.warning(r.Message);
+          return;
+        }
         this.detailsData.DepositTransactions = r.Data;
         this.ReloadRepositList(r.Data);
+        this.getAccountDetails(this.detailsData.DepositTransactions[i].AccNo);
+        setTimeout(()=> document.getElementById(`TrnAmount${i}`).focus(),100)
+      });
+  }
+
+  onGLAccNoEnterHandler(e: KeyboardEvent, i: number, x: FormGroup): void {
+    if (e.keyCode != 13) return;
+    var item = x.value as ICashDepositTransactionModel;
+    this.detailsData.DepositTransactions[i].Selected = true;
+    this.detailsData.DepositTransactions[i].GLAccNo = item.GLAccNo;
+    this.detailsData.GLCashCode = this.inputHelpData.UserCashCode;
+    this.pService
+      .GLCodeChange(this.detailsData)
+      .pipe(takeUntil(this.destroy$))
+      .subscribe((r) => {
+        if (!r.Success) {
+          this.toaster.warning(r.Message);
+          return;
+        }
+        this.detailsData.DepositTransactions = r.Data;
+        this.ReloadRepositList(r.Data);
+        this.getAccountDetails(this.detailsData.DepositTransactions[i].AccNo);
+        setTimeout(()=> document.getElementById(`TrnAmount${i}`).focus(),100)
+      });
+  }
+
+  onAmountEnterHandler(e: KeyboardEvent, i: number, x: FormGroup) {
+    if (e.keyCode != 13) return;
+    var item = x.value as ICashDepositTransactionModel;
+    this.detailsData.DepositTransactions[i].Selected = true;
+    this.detailsData.DepositTransactions[i].TrnAmount = item.TrnAmount;
+    this.detailsData.GLCashCode = this.inputHelpData.UserCashCode;
+    this.pService
+      .onAmountChange(this.detailsData)
+      .pipe(takeUntil(this.destroy$))
+      .subscribe((r) => {
         if (r.Success) {
-          this.getAccountDetails(this.detailsData.DepositTransactions[i].AccNo);
+          this.detailsData.DepositTransactions = r.Data;
+          this.ReloadRepositList(r.Data);
+          setTimeout(()=> document.getElementById(`GLAccNo${i + 1}`).focus(),100)
         } else {
           this.toaster.warning(r.Message);
         }
@@ -301,24 +347,21 @@ export class CashDepositComponent implements OnInit, OnDestroy {
 
   onAmountChange(i: number, x: FormGroup): void {
     var item = x.value as ICashDepositTransactionModel;
-    if (item.TrnAmount < this.detailsData.DepositTransactions[i].TrnAmount) {
-      alert('Invalid Amount');
-    } else {
-      this.detailsData.DepositTransactions[i].Selected = true;
-      this.detailsData.DepositTransactions[i].TrnAmount = item.TrnAmount;
-      this.detailsData.GLCashCode = this.inputHelpData.UserCashCode;
-      this.pService
-        .onAmountChange(this.detailsData)
-        .pipe(takeUntil(this.destroy$))
-        .subscribe((r) => {
-          if (r.Success) {
-            this.detailsData.DepositTransactions = r.Data;
-            this.ReloadRepositList(r.Data);
-          } else {
-            this.toaster.warning(r.Message);
-          }
-        });
-    }
+    this.detailsData.DepositTransactions[i].Selected = true;
+    this.detailsData.DepositTransactions[i].TrnAmount = item.TrnAmount;
+    this.detailsData.GLCashCode = this.inputHelpData.UserCashCode;
+    this.pService
+      .onAmountChange(this.detailsData)
+      .pipe(takeUntil(this.destroy$))
+      .subscribe((r) => {
+        if (r.Success) {
+          this.detailsData.DepositTransactions = r.Data;
+          this.ReloadRepositList(r.Data);
+          setTimeout(()=> document.getElementById(`GLAccNo${i + 1}`).focus(),100)
+        } else {
+          this.toaster.warning(r.Message);
+        }
+      });
   }
 
   onVchNoChange() {
@@ -380,7 +423,6 @@ export class CashDepositComponent implements OnInit, OnDestroy {
       .pipe(takeUntil(this.destroy$))
       .subscribe((data) => {
         this.accountDetailsData = data;
-        console.log('this is expected data', data);
         if (this.accountDetailsData.AccAtyClass == 1) {
           this.atyclass1 = true;
         } else if (this.accountDetailsData.AccAtyClass == 2) {
@@ -402,9 +444,7 @@ export class CashDepositComponent implements OnInit, OnDestroy {
       return;
     }
     this.spinner.show();
-
     var fValue = this.cashDepositForm.value;
-    console.log('this is submitted value', fValue);
     fValue.DepositedAccountList = this.detailsData.DepositTransactions;
     this.pService
       .SubmitDeposit(fValue)
