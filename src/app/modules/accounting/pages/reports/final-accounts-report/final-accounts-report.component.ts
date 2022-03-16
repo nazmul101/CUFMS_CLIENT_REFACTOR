@@ -119,40 +119,9 @@ export class FinalAccountsReportComponent implements OnInit, OnDestroy {
   }
 
   private setParameter(): void {
+    console.log('stage info', this.stage);
     var fValue = this.FinalAccountsReportForm.value;
     this.reportModel.Values = [];
-
-    // report Name
-    if (this.stage === 'stage4') {
-      this.reportModel.ReportName = 'GLAccountStatement';
-    } else if (fValue.rbReportName === '4') {
-      this.reportModel.ReportName = 'GLFinalAccTrialBalanceOld';
-    } else if (fValue.rbReportName !== '4' && fValue.rbLayer === '1') {
-      this.reportModel.ReportName = 'GLFinalAccTrialBalance1st';
-    } else if (fValue.rbReportName !== '4' && fValue.rbLayer === '2') {
-      this.reportModel.ReportName = 'GLFinalAccTrialBalance2nd';
-    } else if (fValue.rbReportName !== '4' && fValue.rbLayer === '3') {
-      this.reportModel.ReportName = 'GLFinalAccIncomeExpenses3rd';
-    } else if (fValue.rbReportName !== '4' && fValue.rbLayer === '4') {
-      this.reportModel.ReportName = 'GLFinalAccIncomeExpenses4th';
-    }
-
-    // if (fValue.chbShowZero) {
-    //   this.reportModel.ReportName = 'CSTransactionDetailList';
-    // } else {
-    //   this.reportModel.ReportName = 'CSTransactionDetailListByVch';
-    // }
-
-    // if (fValue.rbAccNoWise === '1') {
-    //   this.reportModel.ReportName = 'LoanDisbursement';
-    // } else {
-    //   this.reportModel.ReportName = 'LoanDisbursement';
-    // }
-    // report Name
-
-    // this.reportModel.Values.push(
-    //   new ReportKeyValue('rbAccNoWise', fValue.rbAccNoWise)
-    // );
 
     this.reportModel.Values.push(new ReportKeyValue('rbLayer', fValue.rbLayer));
 
@@ -168,6 +137,184 @@ export class FinalAccountsReportComponent implements OnInit, OnDestroy {
     this.reportModel.Values.push(
       new ReportKeyValue('chbShowZero', fValue.chbShowZero)
     );
+    this.reportModel.Values.push(new ReportKeyValue('stage', this.stage));
+
+    if (this.stage === 'stage0') {
+      // reports when no Grid is present
+      if (fValue.rbReportName === '4') {
+        this.reportModel.ReportName = 'GLFinalAccTrialBalanceOld';
+      } else if (fValue.rbReportName !== '4' && fValue.rbLayer === '1') {
+        this.reportModel.ReportName = 'GLFinalAccTrialBalance1st';
+      } else if (fValue.rbReportName !== '4' && fValue.rbLayer === '2') {
+        this.reportModel.ReportName = 'GLFinalAccTrialBalance2nd';
+      } else if (fValue.rbReportName !== '4' && fValue.rbLayer === '3') {
+        this.reportModel.ReportName = 'GLFinalAccIncomeExpenses3rd';
+      } else if (fValue.rbReportName !== '4' && fValue.rbLayer === '4') {
+        this.reportModel.ReportName = 'GLFinalAccIncomeExpenses4th';
+      }
+    } else {
+      // reports when there is Grid
+      // first Grid start
+      if (this.stage === 'stage1') {
+        this.reportModel.ReportName = 'GLFinalAccTrialBalance2nd';
+        if (fValue.rbReportName === '1') {
+          this.reportModel.Values.push(new ReportKeyValue('CommonNo1', '0'));
+          this.reportModel.Values.push(
+            new ReportKeyValue('CommonName1', 'Trial Balance - [2nd Layer]')
+          );
+        }
+        if (fValue.rbReportName === '2') {
+          this.reportModel.Values.push(new ReportKeyValue('CommonNo1', '2'));
+          this.reportModel.Values.push(
+            new ReportKeyValue('CommonName1', 'Income & Expenses - [2nd Layer]')
+          );
+        }
+        if (fValue.rbReportName === '3') {
+          this.reportModel.Values.push(new ReportKeyValue('CommonNo1', '3'));
+          this.reportModel.Values.push(
+            new ReportKeyValue('CommonName1', 'Balance Sheet - [2nd Layer]')
+          );
+        }
+      }
+      // first Grid end
+
+      // 2nd Grid start
+      if (this.stage === 'stage2') {
+        console.log('rbReportName', fValue.rbReportName);
+        this.reportModel.ReportName = 'GLFinalAccIncomeExpenses3rd';
+
+        if (fValue.rbReportName === '1') {
+          this.reportModel.Values.push(new ReportKeyValue('CommonNo1', '5'));
+
+          this.reportModel.Values.push(
+            new ReportKeyValue('CommonName1', 'Trial Balance - [3rd Layer]')
+          );
+          this.reportModel.Values.push(
+            new ReportKeyValue(
+              'CommonNo2',
+              this.selectedGrid1DataList[0].GLAccNo
+            )
+          );
+        }
+        if (fValue.rbReportName === '2') {
+          this.reportModel.Values.push(new ReportKeyValue('CommonNo1', '5'));
+          this.reportModel.Values.push(
+            new ReportKeyValue('CommonName1', 'Income & Expenses - [3rd Layer]')
+          );
+          this.reportModel.Values.push(
+            new ReportKeyValue(
+              'CommonNo2',
+              this.selectedGrid1DataList[0].GLAccNo
+            )
+          );
+        }
+        if (fValue.rbReportName === '3') {
+          this.reportModel.Values.push(new ReportKeyValue('CommonNo1', '5'));
+          this.reportModel.Values.push(
+            new ReportKeyValue('CommonName1', 'Balance Sheet - [3rd Layer]')
+          );
+          this.reportModel.Values.push(
+            new ReportKeyValue(
+              'CommonNo2',
+              this.selectedGrid1DataList[0].GLAccNo
+            )
+          );
+        }
+      }
+      // 2nd Grid end
+
+      // 3rd Grid start
+      if (this.stage === 'stage3') {
+        console.log('rbReportName', fValue.rbReportName);
+        this.reportModel.ReportName = 'GLFinalAccIncomeExpenses4th';
+        if (fValue.rbReportName === '1') {
+          this.reportModel.Values.push(new ReportKeyValue('CommonNo1', '5'));
+          this.reportModel.Values.push(
+            new ReportKeyValue('CommonName1', 'Trial Balance - [4th Layer]')
+          );
+          this.reportModel.Values.push(
+            new ReportKeyValue(
+              'CommonNo2',
+              this.selectedGrid1DataList[0].GLAccNo
+            )
+          );
+          this.reportModel.Values.push(
+            new ReportKeyValue(
+              'CommonNo3',
+              this.selectedGrid2DataList[0].GLAccNo
+            )
+          );
+        }
+        if (fValue.rbReportName === '2') {
+          this.reportModel.Values.push(new ReportKeyValue('CommonNo1', '5'));
+          this.reportModel.Values.push(
+            new ReportKeyValue('CommonName1', 'Income & Expenses - [4th Layer]')
+          );
+          this.reportModel.Values.push(
+            new ReportKeyValue(
+              'CommonNo2',
+              this.selectedGrid1DataList[0].GLAccNo
+            )
+          );
+          this.reportModel.Values.push(
+            new ReportKeyValue(
+              'CommonNo3',
+              this.selectedGrid2DataList[0].GLAccNo
+            )
+          );
+        }
+        if (fValue.rbReportName === '3') {
+          this.reportModel.Values.push(new ReportKeyValue('CommonNo1', '5'));
+          this.reportModel.Values.push(
+            new ReportKeyValue('CommonName1', 'Balance Sheet - [4th Layer]')
+          );
+          this.reportModel.Values.push(
+            new ReportKeyValue(
+              'CommonNo2',
+              this.selectedGrid1DataList[0].GLAccNo
+            )
+          );
+          this.reportModel.Values.push(
+            new ReportKeyValue(
+              'CommonNo3',
+              this.selectedGrid2DataList[0].GLAccNo
+            )
+          );
+        }
+      }
+      // 3rd Grid end
+
+      // 4th Grid start
+      if (this.stage === 'stage4') {
+        console.log('rbReportName', fValue.rbReportName);
+        this.reportModel.ReportName = 'GLAccountStatement';
+        this.reportModel.Values.push(
+          new ReportKeyValue('CommonNo1', this.selectedGrid3DataList[0].GLAccNo)
+        );
+        this.reportModel.Values.push(
+          new ReportKeyValue(
+            'CommonName1',
+            this.selectedGrid3DataList[0].GLAccDesc
+          )
+        );
+      }
+      // 4th Grid end
+    }
+
+    // report Name
+    // if (this.stage === 'stage4') {
+    //   this.reportModel.ReportName = 'GLAccountStatement';
+    // } else if (fValue.rbReportName === '4') {
+    //   this.reportModel.ReportName = 'GLFinalAccTrialBalanceOld';
+    // } else if (fValue.rbReportName !== '4' && fValue.rbLayer === '1') {
+    //   this.reportModel.ReportName = 'GLFinalAccTrialBalance1st';
+    // } else if (fValue.rbReportName !== '4' && fValue.rbLayer === '2') {
+    //   this.reportModel.ReportName = 'GLFinalAccTrialBalance2nd';
+    // } else if (fValue.rbReportName !== '4' && fValue.rbLayer === '3') {
+    //   this.reportModel.ReportName = 'GLFinalAccIncomeExpenses3rd';
+    // } else if (fValue.rbReportName !== '4' && fValue.rbLayer === '4') {
+    //   this.reportModel.ReportName = 'GLFinalAccIncomeExpenses4th';
+    // }
   }
 
   public getReportToken = () => {
