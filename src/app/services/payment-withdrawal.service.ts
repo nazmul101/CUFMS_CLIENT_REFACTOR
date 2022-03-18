@@ -5,7 +5,7 @@ import { retry, catchError, tap, map } from 'rxjs/operators';
 import { environment } from 'src/environments/environment';
 import { ApiResponse } from '../interfaces/api-response';
 import { InterestWithdrawDataModel } from '../modules/accounting/models/interest-withdrawal.model';
-import { IAccountDetails, IWithdrawCreate, MemberChangeMode, TransactionGridViewModel, VoucherChangeViewModel, WithdrawAccountViewModel, WithdrawalDataModel, WithdrawalInputHelpViewModel, WithdrawalViewModel } from '../modules/accounting/models/payment-withdrawal.model';
+import { IAccountDetails, IWithdrawCreate, MemberChangeMode, TransactionGridViewModel, VoucherChangeViewModel, WithdrawAccountViewModel, WithdrawalDataModel, WithdrawalInputHelpViewModel, WithdrawalViewModel, OldMemberViewModel } from '../modules/accounting/models/payment-withdrawal.model';
 
 @Injectable({
     providedIn: 'root'
@@ -25,6 +25,10 @@ import { IAccountDetails, IWithdrawCreate, MemberChangeMode, TransactionGridView
 
     public GetAccountDetails(accNo:string): Observable<IAccountDetails> {
       return this.httpClient.get<IAccountDetails>(this.apiAction+"GetAccountDetails?accNo="+accNo).pipe(retry(1));
+    }
+
+    public GetDetailsByOldMemberNo(data:OldMemberViewModel): Observable<OldMemberViewModel> {
+      return this.httpClient.post<OldMemberViewModel>(this.apiAction+"GetNewMemberByOldMember",data).pipe(retry(1));
     }
 
     public GetDetailsByMember(data:WithdrawalViewModel): Observable<WithdrawalDataModel> {

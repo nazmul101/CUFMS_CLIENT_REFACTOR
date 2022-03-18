@@ -221,3 +221,12 @@ export class TransactionGridViewModel {
   GLDebitAmt: number;
   Discription: string;
 }
+
+export class OldMemberViewModel {
+  Success: false;
+  Message: string;
+  MemNo?: number;
+  MemType?: number;
+  OldMemNo?: number;
+  AccType?: number
+}

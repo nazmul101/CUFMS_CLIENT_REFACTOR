@@ -9,7 +9,8 @@ import { SelectListFilter } from 'src/app/filters/select-list-filter';
 import { IdDescription } from 'src/app/interfaces/id-description';
 import { CalculationStatusModel,  DebateTargetAccount,  RebateParameter, RebateProcessPostModel } from '../../../models/year-closing-process.model';
 import { YearClosingProcessService } from '../../../services/year-closing-process.service';
-
+import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
+import { RebateVerifyListComponent } from './rebate-verify-list/rebate-verify-list.component';
 
 @Component({
   selector: 'app-rebate-process',
@@ -28,6 +29,7 @@ export class RebateProcessComponent implements OnInit,OnDestroy {
   constructor(private pService: YearClosingProcessService, 
     private spinner: NgxSpinnerService,
     private fb: FormBuilder,
+    private modalService: NgbModal,
     private toaster: ToastrService) { }
 
   ngOnInit(): void {
@@ -39,7 +41,7 @@ export class RebateProcessComponent implements OnInit,OnDestroy {
     this.setupForm = this.fb.group({
       BranchId: new FormControl(''),
       BranchCode: new FormControl(''),
-      AccountTypeCode: new FormControl(''),
+      AccountTypeCode: new FormControl('', [Validators.required]),
       AccountTypeId: new FormControl(''),
       VoucherNo: new FormControl('')
     });
@@ -77,9 +79,13 @@ export class RebateProcessComponent implements OnInit,OnDestroy {
   }
 
   onCalculation():void{
+    if (this.setupForm.invalid) {
+      this.toaster.warning('Please fill all the required field!');
+      return;
+    }
     if (confirm("Are you sure?")){
       this.spinner.show();
-      var formValue = this.setupForm.value;
+      var formValue = this.setupForm.value as RebateProcessPostModel;
       this.pService.CalculateRebateProcess(formValue.AccountTypeId).pipe(takeUntil(this.destroy$)).subscribe((sResponse) => {
         this.calculationStatusList=sResponse.StatusData;
         this.targetAccountList=sResponse.TargetAccData;
@@ -139,6 +145,18 @@ export class RebateProcessComponent implements OnInit,OnDestroy {
         this.spinner.hide();
       })
     }
+  }
+
+  onVerifyList():void{
+    var formValue = this.setupForm.value as RebateProcessPostModel;
+    const modalRef = this.modalService.open(RebateVerifyListComponent,
+      { size: 'xl', backdrop: 'static', keyboard: false, windowClass:'my-modal' });
+      (<RebateVerifyListComponent>modalRef.componentInstance).itemOb = formValue;
+      modalRef.result.then((result) => {
+      
+      }).catch((result) => {
+      
+      });
   }
 
 }
