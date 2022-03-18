@@ -237,12 +237,12 @@ export class CashDepositComponent implements OnInit, OnDestroy {
   }
 
   onOldAccNoChange(): void {
-    this.spinner.show();
     var data = {
       OldMemNo: +this.cashDepositForm.controls['OldAccountNo'].value,
       AccType: +this.cashDepositForm.controls['AccountTypeCode'].value,
     };
     var fValue = data as OldMemberViewModel;
+    this.spinner.show();
     this.pService
       .GetDetailsByOldMemberNo(data as OldMemberViewModel)
       .pipe(takeUntil(this.destroy$))

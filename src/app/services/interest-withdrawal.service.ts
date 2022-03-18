@@ -5,7 +5,7 @@ import { Observable, throwError } from 'rxjs';
 import { retry, catchError, tap, map } from 'rxjs/operators';
 import { environment } from 'src/environments/environment';
 import { ApiResponse } from '../interfaces/api-response';
-import { IInterestAccountDetails, InterestAccountViewModel, InterestWithdrawCreateModel, InterestWithdrawDataModel, InterestWithdrawInputHelp, TransTypeResponseModel } from '../modules/accounting/models/interest-withdrawal.model';
+import { IInterestAccountDetails, InterestAccountViewModel, InterestWithdrawCreateModel, InterestWithdrawDataModel, InterestWithdrawInputHelp, TransTypeResponseModel, OldMemberViewModel } from '../modules/accounting/models/interest-withdrawal.model';
 
 @Injectable({
     providedIn: 'root'
@@ -17,6 +17,10 @@ import { IInterestAccountDetails, InterestAccountViewModel, InterestWithdrawCrea
   
     public GetInputHelp() {
       return this.httpClient.get<InterestWithdrawInputHelp>(this.apiAction+"GetInputHelpData");
+    }
+
+    public GetDetailsByOldMemberNo(data:OldMemberViewModel): Observable<OldMemberViewModel> {
+      return this.httpClient.post<OldMemberViewModel>(this.apiAction+"GetNewMemberByOldMember",data).pipe(retry(1));
     }
     
     public GetDetailsByMember(data:InterestWithdrawCreateModel): Observable<InterestWithdrawDataModel> {

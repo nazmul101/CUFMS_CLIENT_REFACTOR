@@ -13,7 +13,8 @@ import {
   AdjustmentDataModel,
   AdjustmentInputHelp,
   IAdjustmentAccountDetails,
-  IAdjustmentTransactionModel
+  IAdjustmentTransactionModel,
+  OldMemberViewModel
 } from '../../models/adjustment-transaction.model';
 
 
@@ -88,6 +89,40 @@ export class AdjustmentTransactionsComponent implements OnInit, OnDestroy {
       });
       this.spinner.hide();
     });
+  }
+
+  onOldAccNoChange(): void {
+    var data = {
+      OldMemNo: +this.adjustmentForm.controls['OldAccountNo'].value,
+      AccType: +this.adjustmentForm.controls['AccountTypeCode'].value,
+    };
+    var fValue = data as OldMemberViewModel;
+    this.spinner.show();
+    this.pService
+      .GetDetailsByOldMemberNo(data as OldMemberViewModel)
+      .pipe(takeUntil(this.destroy$))
+      .subscribe((data) => {
+        this.spinner.hide();
+        if (!data.Success) {
+          this.adjustmentForm.controls['OldAccountNo'].setValue('');
+          this.toaster.warning(data.Message);
+          return;
+        }
+        this.adjustmentForm.controls['MemberNo'].setValue(data.MemNo);
+        this.spinner.show();
+        var fValue = this.adjustmentForm.value;
+        this.pService.GetDetailsByMember(fValue).pipe(takeUntil(this.destroy$)).subscribe(data => {
+          this.spinner.hide();
+          this.detailsData = data;
+          this.accountDetailsData = data.AccountDetails;
+          this.adjustmentForm.controls['MemType'].setValue(data.MemType);
+          this.adjustmentForm.controls['AccountNo'].setValue(this.accountDetailsData.AccountNo);
+          this.adjustmentForm.controls['OldAccountNo'].setValue(this.accountDetailsData.OldAccountNo);
+          if (!data.Success) {
+            this.toaster.warning(data.Message);
+          }
+        });
+      });
   }
 
 
