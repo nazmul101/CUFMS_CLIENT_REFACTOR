@@ -36,4 +36,12 @@ export class SuretyReleaseTransactionService {
   public loanSuretyRefundData(data1: any, data2: any){
     return this.httpClient.get(createUrl(`Accounting/LoanSuretyRefund/LoanSuretyBtnSubmitData?suretyMemNo=`+data1+`&loanMemberNo=`+data2));
   }
+
+  public loanSuretyRefundPageLoad(){
+    return this.httpClient.get(createUrl(`Accounting/LoanSuretyRefund/LoanSuretyRefundPageLoad`));
+  }
+
+  public loanSuretyRefundUpdateData(data: any){
+    return this.httpClient.post(createUrl(`Accounting/LoanSuretyRefund/LoanSuretyRefundUpdateData`), data);
+  }
 }
