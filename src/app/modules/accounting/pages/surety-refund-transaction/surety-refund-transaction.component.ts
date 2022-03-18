@@ -111,14 +111,16 @@ export class SuretyRefundTransactionComponent implements OnInit {
       this.spinner.show();
       this.suretyReleaseService.loanSuretyRefundData(this.suretyRefundForm.value.SuretyMemberNo, this.suretyRefundForm.value.LoanMemberNo).pipe(first()).subscribe((x:any)=>{
         console.log(x);
-        this.suretyRefundForm.controls['LoanApplicationNo'].setValue(x.LoanApplicationNo);
-        this.suretyRefundForm.controls['OutstandingBalance'].setValue(x.OutstandingBalance);
-        this.suretyRefundForm.controls['SuretyReleaseAmount'].setValue(x.SuretyAmount);
-        this.suretyRefundForm.controls['InterestAmount'].setValue(x.CreditIntAmount);
-        this.suretyRefundForm.controls['CorrespondingAccNo'].setValue(x.SuretyMemAccNo);
-        this.suretyRefundForm.controls['CorrespondingBalance'].setValue(x.SuretyMemAccBalance);
-        this.suretyRefundForm.controls['TotalTransactionAmt'].setValue(x.TotalCreditTrnAmount);
-        this.showMessage = x.ShowMessage;
+        if(x.Success){
+          this.suretyRefundForm.controls['LoanApplicationNo'].setValue(x.LoanApplicationNo);
+          this.suretyRefundForm.controls['OutstandingBalance'].setValue(x.OutstandingBalance);
+          this.suretyRefundForm.controls['SuretyReleaseAmount'].setValue(x.SuretyAmount);
+          this.suretyRefundForm.controls['InterestAmount'].setValue(x.CreditIntAmount);
+          this.suretyRefundForm.controls['CorrespondingAccNo'].setValue(x.SuretyMemAccNo);
+          this.suretyRefundForm.controls['CorrespondingBalance'].setValue(x.SuretyMemAccBalance);
+          this.suretyRefundForm.controls['TotalTransactionAmt'].setValue(x.TotalCreditTrnAmount);
+          this.showMessage = x.ShowMessage;
+        }
         this.spinner.hide();
       })
     }
@@ -133,6 +135,9 @@ export class SuretyRefundTransactionComponent implements OnInit {
     }
     else if(this.suretyRefundForm.value.InputVoucherNo==''){
       this.toaster.error("Please Input the voucher no.")
+    }
+    else if(this.suretyRefundForm.value.TotalTransactionAmt=='' || this.suretyRefundForm.value.TotalTransactionAmt=='0'){
+      this.toaster.error("Wrong Transaction Amount.")
     }
     else{
       let data = {

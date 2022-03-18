@@ -32,6 +32,7 @@ export class SuretyReleaseTransactionComponent implements OnInit {
   DebitTrnAmt: number;
   LoanMemNo: number;
   SuretyMemNo: number;
+  loanApplicationNo: number;
   constructor(
     private spinner: NgxSpinnerService,
     private modalService: NgbModal,
@@ -61,18 +62,18 @@ export class SuretyReleaseTransactionComponent implements OnInit {
       OutstadingBalance: new FormControl(""),
       SanctionAmount: new FormControl(""),
       NoOfDefaulter: new FormControl(""),
-      InterestAmount: new FormControl(""), 
-      LastPaymentDate: new FormControl(""), 
+      InterestAmount: new FormControl(""),
+      LastPaymentDate: new FormControl(""),
       InterestRate: new FormControl(""),
       PenaltyAmount: new FormControl(""),
       TotalGuaranteeAmount: new FormControl(""),
-      PenalInterestRate: new FormControl(""), 
-      TotalOutstandingAmount: new FormControl(""), 
-      GuarantorAmount: new FormControl(""), 
-      CorrespondingAccountNo: new FormControl(""), 
-      CorrespondingBalance: new FormControl(""), 
-      DebitTransactionAmount: new FormControl(""), 
-      InputVoucherNo: new FormControl(""), 
+      PenalInterestRate: new FormControl(""),
+      TotalOutstandingAmount: new FormControl(""),
+      GuarantorAmount: new FormControl(""),
+      CorrespondingAccountNo: new FormControl(""),
+      CorrespondingBalance: new FormControl(""),
+      DebitTransactionAmount: new FormControl(""),
+      InputVoucherNo: new FormControl(""),
       SuretyMemType: new FormControl(""),
       LoanMemType: new FormControl(""),
     });
@@ -126,6 +127,7 @@ export class SuretyReleaseTransactionComponent implements OnInit {
   }
 
   submitBtnClick(){
+    console.log('ghereasdas');
     if(this.suretyReleaseForm.value.SuretyMemberNo==''){
       this.toaster.error('Please enter surety member no.');
     }
@@ -138,6 +140,9 @@ export class SuretyReleaseTransactionComponent implements OnInit {
         console.log(x);
         this.LoanGuarantorAccountInfo = x.LoanGuarantorAccountInfo;
         this.GuaranteeAccountInfo = x.GuaranteeAccountInfo;
+        if(this.GuaranteeAccountInfo.length==0){
+          this.loanSuretyReleaseDataGet();
+        }
         this.spinner.hide();
       })
     }
@@ -169,7 +174,7 @@ export class SuretyReleaseTransactionComponent implements OnInit {
         this.loanSuretyReleaseDataGet();
       });
     }
-    
+
   }
 
   loanSuretyReleaseDataGet(){
@@ -183,6 +188,7 @@ export class SuretyReleaseTransactionComponent implements OnInit {
       this.suretyReleaseForm.controls['SuretyMemberNo'].setValue(x.SuretyMemNo);
       this.suretyReleaseForm.controls['LoanMemberNo'].setValue(x.LoanMemNo);
       this.suretyReleaseForm.controls['LoanApplicationNo'].setValue(x.LoanApplicationNo);
+      this.loanApplicationNo = x.LoanApplicationNo;
       this.suretyReleaseForm.controls['AccountNo'].setValue(x.AccNo);
       this.suretyReleaseForm.controls['OutstadingBalance'].setValue(x.OutstandingBalance);
       this.suretyReleaseForm.controls['SanctionAmount'].setValue(x.DisbursementAmount);
@@ -229,6 +235,7 @@ export class SuretyReleaseTransactionComponent implements OnInit {
         SuretyMemNo: this.SuretyMemNo,
         LoanMemNo: this.LoanMemNo,
         CorrAccNo: this.CorrAccNo,
+        LoanAppNo: this.loanApplicationNo,
         AccNo: this.AccNo,
         VoucherNo: this.suretyReleaseForm.value.InputVoucherNo,
         DebitTrnAmt: this.DebitTrnAmt
