@@ -87,4 +87,22 @@ export class SuretyRefundTransactionComponent implements OnInit {
     }
   }
 
+  submitBtnClick(){
+    if(this.suretyRefundForm.value.SuretyMemberNo==''){
+      this.toaster.error("Enter surety member no.");
+    }
+    else if(this.suretyRefundForm.value.LoanMemberNo==''){
+      this.toaster.error("Enter loan member no.");
+    }
+    else{
+      this.spinner.show();
+      this.suretyReleaseService.loanSuretyRefundData(this.suretyRefundForm.value.SuretyMemberNo, this.suretyRefundForm.value.LoanMemberNo).pipe(first()).subscribe((x:any)=>{
+        console.log(x);
+
+        this.spinner.hide();
+      })
+    }
+  }
+
+
 }
