@@ -26,4 +26,17 @@ export class YearEndService {
   public YEPostData(){
     return this.httpClient.get(createUrl(`Accounting/GLYearEndPostTransaction/ReverseData`));
   }
+
+  public YEProfLossAppTrnLoad(){
+    return this.httpClient.get(createUrl(`Accounting/GLYEProfLossAppTrn/LoadData`));
+  }
+
+  public GLYEProfLossApproProcessData(data:any){
+    return this.httpClient.get(createUrl(`Accounting/GLYEProfLossAppTrn/GLYEProfLossApproProcessData?prmYEDate=`+data));
+  }
+
+  public GLYEPoroLossAppPostData(data:any, data2:any){
+    return this.httpClient.get(createUrl(`Accounting/GLYEProfLossAppTrn/GLYEPoroLossAppPostData?voucherNo=`+data+`&cashCode=`+data2));
+  }
+
 }

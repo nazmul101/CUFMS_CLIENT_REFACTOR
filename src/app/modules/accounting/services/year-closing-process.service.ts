@@ -10,7 +10,8 @@ import {
   ProcessPostModel, 
   ProcessResponse, 
   RebateResponse, 
-  RebateProcessPostModel } from '../models/year-closing-process.model';
+  RebateProcessPostModel, 
+  DebateVerifyAccounts} from '../models/year-closing-process.model';
 
 @Injectable({
   providedIn: 'root'
@@ -136,6 +137,16 @@ export class YearClosingProcessService {
   }
   public CalculateRebateProcess(accTypeId:number): Observable<RebateResponse> {
     return this.httpClient.get<RebateResponse>(this.apiAction+`RebateIntProcess/CalculateProcess?accTypeId=`+accTypeId).pipe(
+        catchError(this.handleError)
+      );
+  }
+  public AllCalculation(accTypeId:number): Observable<RebateResponse> {
+    return this.httpClient.get<RebateResponse>(this.apiAction+`RebateIntProcess/AllCalculation?accTypeId=`+accTypeId).pipe(
+        catchError(this.handleError)
+      );
+  }
+  public GetVerifyList(accTypeId:number): Observable<DebateVerifyAccounts[]> {
+    return this.httpClient.get<DebateVerifyAccounts[]>(this.apiAction+`RebateIntProcess/GetVerifyList?accTypeId=`+accTypeId).pipe(
         catchError(this.handleError)
       );
   }

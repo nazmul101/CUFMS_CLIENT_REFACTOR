@@ -16,16 +16,16 @@
               <tr>
                 <td></td>
                 <td>
-                  <!-- (click)="onDelete()"  *ngIf="showDelete"  -->
-                  <button  type="button" class="btn">Final Post</button>
-                  <!-- (click)="exitPage()" -->
-                  <button type="button"  class="btn ml-5" >Exit</button>
+
+                  <button  type="button" (click)="finalPostBtn()"  class="btn">Final Post</button>
+
+                  <button type="button"  (click)="exitPage()" class="btn ml-5" >Exit</button>
                 </td>
               </tr>
           </table>
       </div>
   </form>
-  <!-- *ngIf="DataList.length != 0" -->
+
   <div  class="mx-auto mt-1 mt-5 col-md-7 set-height">
       <table id="Data" class="col-md-12">
           <tr>
