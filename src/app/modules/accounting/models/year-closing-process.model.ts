@@ -133,7 +133,7 @@ export class RebateProcessPostModel{
 }
 
 export class DebateVerifyAccounts{
-    VerifyFlag?:string
+    VerifyFlag?:boolean
     MemNo?:string
     MemName?:string
     AccNo?:string
