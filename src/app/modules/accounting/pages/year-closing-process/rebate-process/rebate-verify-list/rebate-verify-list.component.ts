@@ -42,7 +42,11 @@ export class RebateVerifyListComponent implements OnInit,OnDestroy {
   }
 
   onVerifyUpdate():void{
-    console.log(this.accountList);
+    this.spinner.show();
+    this.pService.GetVerifyList(this.itemOb.AccountTypeId).pipe(takeUntil(this.destroy$)).subscribe((data) => {
+        this.accountList = data;
+        this.spinner.hide();
+      });
   }
 
 }
