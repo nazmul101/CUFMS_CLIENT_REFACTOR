@@ -157,6 +157,10 @@ export class YearClosingProcessService {
     return this.httpClient.post<ProcessResponse>(this.apiAction+"RebateIntProcess/ReverseProcess",data).pipe(retry(1));
   }
 
+  public VerifyRebateUpdate(data:DebateVerifyAccounts[]): Observable<ProcessResponse> {
+    return this.httpClient.post<ProcessResponse>(this.apiAction+"RebateIntProcess/VerifyRebateUpdate",data).pipe(retry(1));
+  }
+
   private handleError(err: HttpErrorResponse) {
     let errorMessage = '';
     if (err.error instanceof ErrorEvent) {
