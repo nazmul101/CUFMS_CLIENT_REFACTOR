@@ -136,13 +136,13 @@ export class ParameterMaintenanceRebateCalculationComponent implements OnInit {
   }
   changeGLCode(){
     this.houseKeepingService.RebateGLCodeChange(this.RebateCalculationForm.value.RebateGlDrCode).pipe(first()).subscribe((x:any)=>{
-      console.log(x.Description);
-      if(x.Description=="" || x.Description==null){
+      if(x.DebitGLCodeDescription=="" || x.DebitGLCodeDescription==null){
         this.RebateCalculationForm.controls['RebateGlDrDesc'].setValue("");
         this.toastr.error("Invalid GL Code!", "Error");
       }
       else{
-        this.RebateCalculationForm.controls['RebateGlDrDesc'].setValue(x.Description);
+        this.RebateCalculationForm.controls['RebateGlDrCode'].setValue(x.DebitGLCode);
+        this.RebateCalculationForm.controls['RebateGlDrDesc'].setValue(x.DebitGLCodeDescription);
       }
     });
   }

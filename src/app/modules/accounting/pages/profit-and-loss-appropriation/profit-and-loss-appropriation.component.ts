@@ -61,15 +61,28 @@ export class ProfitAndLossAppropriationComponent implements OnInit {
 
   changeSelectValue = (e:any) => {
     let ChangeSelectedOption = e.target.value;
-    if (ChangeSelectedOption) {
+    if(e.target.value.length === 6){
+      var selectedValue = this.glProvCodeList.find(x=> x.GLAccNo.toString().slice(2, 8) == ChangeSelectedOption);
+      this.ProvAndLossForm.patchValue({
+        ProvCodeSelect: selectedValue.GLAccNo,
+        ProvCodeDesc: selectedValue.Description,
+        ProvCode: selectedValue.GLAccNo == 0 ? '' : selectedValue.GLAccNo,
+      });
+    }else if(e.target.value.length === 8){
       var selectedValue = this.glProvCodeList.find(x=> x.GLAccNo == ChangeSelectedOption);
       this.ProvAndLossForm.patchValue({
         ProvCodeSelect: selectedValue.GLAccNo,
         ProvCodeDesc: selectedValue.Description,
         ProvCode: selectedValue.GLAccNo == 0 ? '' : selectedValue.GLAccNo,
       });
+    }else{
+      if(!e.target.value) return;
+      this.toastr.warning('Invalid GL Code !', 'Warning');
+      this.ProvAndLossForm.controls['ProvCode'].setValue('');
     }
+   
   }
+  
   selectChangeHandler(event: any) {
     console.log(event.target.value);
     let ChangeSelectedOption = event.target.value;
@@ -98,7 +111,29 @@ export class ProfitAndLossAppropriationComponent implements OnInit {
         }
       );
   };
-
+  expenseCodeChangeHandler = (e:any) => {
+    let ChangeSelectedOption = e.target.value;
+    if(e.target.value.length === 6){
+      var selectedValue = this.glExpCodeList.find(x=> x.GLAccNo.toString().slice(2, 8) == ChangeSelectedOption);
+      this.ProvAndLossForm.patchValue({
+        ExpCodeSelect: selectedValue.GLAccNo,
+        ExpCodeDesc: selectedValue.Description,
+        ExpCode: selectedValue.GLAccNo == 0 ? '' : selectedValue.GLAccNo,
+      });
+    }else if(e.target.value.length === 8){
+      var selectedValue = this.glExpCodeList.find(x=> x.GLAccNo == ChangeSelectedOption);
+      this.ProvAndLossForm.patchValue({
+        ExpCodeSelect: selectedValue.GLAccNo,
+        ExpCodeDesc: selectedValue.Description,
+        ExpCode: selectedValue.GLAccNo == 0 ? '' : selectedValue.GLAccNo,
+      });
+    }else{
+      if(!e.target.value) return;
+      this.toastr.warning('Invalid GL Code !', 'Warning');
+      this.ProvAndLossForm.controls['ExpCode'].setValue('');
+    }
+   
+  }
   // Select handler Exp code
   selectExpChangeHandler(event: any) {
     console.log(event.target.value);

@@ -205,7 +205,18 @@ export class AdjustmentTransactionsComponent implements OnInit, OnDestroy {
       this.transactionList = data.Transactions;
       this.ReloadTransactions(data.Transactions);
       this.isDisabled = true;
+      setTimeout(()=> document.getElementById(`PayTypeDes${0}`).focus(),100)
     });
+  }
+
+  onPayTypeDesEnterHandler(e: KeyboardEvent, i: number, item: FormGroup){
+    if (e.keyCode != 13) return;
+    setTimeout(() => document.getElementById(`DebitAmount${0}`).focus(), 100);
+  }
+
+  onDebitAmountEnterHandler(e: KeyboardEvent, i: number, item: FormGroup){
+    if (e.keyCode != 13) return;
+    setTimeout(() => document.getElementById(`CreditAmount${0}`).focus(), 100);
   }
 
   onAccountHeadChange(value: number): void {
@@ -286,9 +297,9 @@ export class AdjustmentTransactionsComponent implements OnInit, OnDestroy {
     fValue.Transactions[i].CreditAmount = item.CreditAmount;
 
     this.pService.onItemChange(fValue).pipe(takeUntil(this.destroy$)).subscribe((r) => {
-      console.log('i am calles', r)
       if (!r.Success) {
         this.toaster.warning(r.Message);
+        return;
       }
       this.transactionList = r.Transactions;
       this.ReloadTransactions(r.Transactions);
