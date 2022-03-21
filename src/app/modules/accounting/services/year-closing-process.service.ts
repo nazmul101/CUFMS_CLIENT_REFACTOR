@@ -11,7 +11,8 @@ import {
   ProcessResponse, 
   RebateResponse, 
   RebateProcessPostModel, 
-  DebateVerifyAccounts} from '../models/year-closing-process.model';
+  DebateVerifyAccounts,
+  ServiceChargeResponse} from '../models/year-closing-process.model';
 
 @Injectable({
   providedIn: 'root'
@@ -160,6 +161,31 @@ export class YearClosingProcessService {
   public VerifyRebateUpdate(data:DebateVerifyAccounts[]): Observable<ProcessResponse> {
     return this.httpClient.post<ProcessResponse>(this.apiAction+"RebateIntProcess/VerifyRebateUpdate",data).pipe(retry(1));
   }
+
+   //Service charge interest calculation
+   public GetServiceChargeAccountTypes(): Observable<IdDescription[]> {
+    return this.httpClient.get<IdDescription[]>(this.apiAction+`ServiceChargeIntProcess/GetAccountTypes`).pipe(
+        catchError(this.handleError)
+      );
+  }
+  public GetServiceChargeInterestDetails(accTypeId:number): Observable<ServiceChargeResponse> {
+    return this.httpClient.get<ServiceChargeResponse>(this.apiAction+`ServiceChargeIntProcess/GetInterestDetails?accTypeId=`+accTypeId).pipe(
+        catchError(this.handleError)
+      );
+  }
+  public CalculateServiceChargeProcess(accType:number): Observable<CalculationStatusModel[]> {
+    return this.httpClient.get<CalculationStatusModel[]>(this.apiAction+`ServiceChargeIntProcess/CalculateProcess?accTypeId=`+accType).pipe(
+      catchError(this.handleError)
+    );
+  }
+
+  public PostServiceChargeProcess(data:ProcessPostModel): Observable<ProcessResponse> {
+    return this.httpClient.post<ProcessResponse>(this.apiAction+"ServiceChargeIntProcess/PostProcess",data).pipe(retry(1));
+  }
+  public ReverseServiceChargePosting(data:ProcessPostModel): Observable<ProcessResponse> {
+    return this.httpClient.post<ProcessResponse>(this.apiAction+"ServiceChargeIntProcess/ReverseProcess",data).pipe(retry(1));
+  }
+
 
   private handleError(err: HttpErrorResponse) {
     let errorMessage = '';
