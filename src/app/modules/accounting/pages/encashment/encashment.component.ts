@@ -1,24 +1,31 @@
 import { Component, OnDestroy, OnInit } from '@angular/core';
-import { FormArray, FormBuilder, FormControl, FormGroup, Validators } from '@angular/forms';
+import {
+  FormArray,
+  FormBuilder,
+  FormControl,
+  FormGroup,
+  Validators,
+} from '@angular/forms';
 import { Subject } from 'rxjs';
 import { ToastrService } from 'ngx-toastr';
 import { NgxSpinnerService } from 'ngx-spinner';
 import { takeUntil } from 'rxjs/operators';
 import { SelectListFilter } from 'src/app/filters/select-list-filter';
-import { EncashmentService } from 'src/app/services/encashment.service'
+import { EncashmentService } from 'src/app/services/encashment.service';
 import {
   EncashmentInputHelp,
   EncashmentAccountViewModel,
   EncashmentDataModel,
   IEncashmentAccountDetails,
   EncashmentCreateModel,
-  IEncashmentTransactionModel
+  IEncashmentTransactionModel,
+  OldMemberViewModel
 } from '../../models/encashment.model';
 import { ImageProcessingService } from 'src/app/services/image-processing.service';
 @Component({
   selector: 'app-encashment',
   templateUrl: './encashment.component.html',
-  styleUrls: ['./encashment.component.css']
+  styleUrls: ['./encashment.component.css'],
 })
 export class EncashmentComponent implements OnInit {
   EncashmentForm: FormGroup;
@@ -28,13 +35,15 @@ export class EncashmentComponent implements OnInit {
   public detailsData: EncashmentDataModel = new EncashmentDataModel();
   public accountDetailsData: IEncashmentAccountDetails;
   public Transactions: FormArray;
-  imageUrl:string="";
+  imageUrl: string = '';
 
-  constructor(private fb: FormBuilder,
+  constructor(
+    private fb: FormBuilder,
     private toaster: ToastrService,
     private pService: EncashmentService,
     private imageService: ImageProcessingService,
-    private spinner: NgxSpinnerService) {
+    private spinner: NgxSpinnerService
+  ) {
     this.accountDetailsData = { Success: true };
   }
 
@@ -66,16 +75,19 @@ export class EncashmentComponent implements OnInit {
       MemType: new FormControl('0'),
       AccTypeClass: new FormControl('0'),
       AccProductGLCode: new FormControl('0'),
-      Transactions: this.fb.array([])
+      Transactions: this.fb.array([]),
     });
   }
 
   private getInputHelp(): void {
     this.spinner.show();
-    this.pService.GetInputHelp().pipe(takeUntil(this.destroy$)).subscribe(data => {
-      this.inputHelpData = data;
-      this.spinner.hide();
-    });
+    this.pService
+      .GetInputHelp()
+      .pipe(takeUntil(this.destroy$))
+      .subscribe((data) => {
+        this.inputHelpData = data;
+        this.spinner.hide();
+      });
   }
   public addItem(x: IEncashmentTransactionModel): void {
     this.Transactions = this.EncashmentForm.get('Transactions') as FormArray;
@@ -84,16 +96,16 @@ export class EncashmentComponent implements OnInit {
   public ReloadTransactions(data: IEncashmentTransactionModel[]): void {
     this.Transactions = this.EncashmentForm.get('Transactions') as FormArray;
     while (this.Transactions.length !== 0) {
-      this.Transactions.removeAt(0)
+      this.Transactions.removeAt(0);
     }
-    data.forEach(x => {
+    data.forEach((x) => {
       this.addItem(x);
     });
     this.CalculateAmount();
   }
   private CalculateAmount(): void {
     let totalAmount = 0;
-    this.detailsData.Transactions.forEach(x => {
+    this.detailsData.Transactions.forEach((x) => {
       totalAmount += x.TrnAmount;
     });
     this.detailsData.TotalAmount = totalAmount;
@@ -104,101 +116,173 @@ export class EncashmentComponent implements OnInit {
       GLAccNo: [x.GLAccNo],
       GLAccDesc: [x.GLAccDesc],
       PayTypeDes: [x.PayTypeDes],
-      TrnAmount: [x.TrnAmount]
+      TrnAmount: [x.TrnAmount],
     });
   }
   private getFormValue(): EncashmentCreateModel {
     var fValue = this.EncashmentForm.value as EncashmentCreateModel;
-    fValue.AccProvisionMode = this.accountViewModel.AccProvisionMode
-    fValue.AccExpenseMode = this.accountViewModel.AccExpenseMode
+    fValue.AccProvisionMode = this.accountViewModel.AccProvisionMode;
+    fValue.AccExpenseMode = this.accountViewModel.AccExpenseMode;
     fValue.Transactions = this.detailsData.Transactions;
     fValue.AccountDetails = this.accountDetailsData;
     return fValue;
   }
+
+  onOldAccNoChange(): void {
+    var data = {
+      OldMemNo: +this.EncashmentForm.controls['OldAccountNo'].value,
+      AccType: +this.EncashmentForm.controls['AccountTypeCode'].value,
+    };
+    var fValue = data as OldMemberViewModel;
+    this.spinner.show();
+    this.pService
+      .GetDetailsByOldMemberNo(data as OldMemberViewModel)
+      .pipe(takeUntil(this.destroy$))
+      .subscribe((data) => {
+        this.spinner.hide();
+        if (!data.Success) {
+          this.EncashmentForm.controls['OldAccountNo'].setValue('');
+          this.toaster.warning(data.Message);
+          return;
+        }
+        this.EncashmentForm.controls['MemberNo'].setValue(data.MemNo);
+        this.spinner.show();
+        var fValue = this.EncashmentForm.value;
+        this.pService
+          .GetDetailsByMember(fValue)
+          .pipe(takeUntil(this.destroy$))
+          .subscribe((data) => {
+            this.spinner.hide();
+            this.detailsData = data;
+            this.EncashmentForm.controls['MemType'].setValue(data.MemType);
+            this.accountDetailsData = data.AccountDetails;
+            this.EncashmentForm.controls['AccountNo'].setValue(
+              data.AccountDetails.AccountNo
+            );
+            if (!data.Success) {
+              this.toaster.warning(data.Message);
+            }
+          });
+      });
+  }
+
   onMemberChange(): void {
     this.spinner.show();
     var fValue = this.EncashmentForm.value;
-    this.pService.GetDetailsByMember(fValue).pipe(takeUntil(this.destroy$)).subscribe(data => {
-      this.spinner.hide();
-      this.detailsData = data;
-      this.EncashmentForm.controls['MemType'].setValue(data.MemType);
-      this.accountDetailsData = data.AccountDetails;
-      this.EncashmentForm.controls['AccountNo'].setValue(data.AccountDetails.AccountNo);
-      if (!data.Success) {
-        this.toaster.warning(data.Message);
-      }
-    });
+    this.pService
+      .GetDetailsByMember(fValue)
+      .pipe(takeUntil(this.destroy$))
+      .subscribe((data) => {
+        this.spinner.hide();
+        this.detailsData = data;
+        this.EncashmentForm.controls['MemType'].setValue(data.MemType);
+        this.accountDetailsData = data.AccountDetails;
+        this.EncashmentForm.controls['AccountNo'].setValue(
+          data.AccountDetails.AccountNo
+        );
+        if (!data.Success) {
+          this.toaster.warning(data.Message);
+        }
+      });
   }
 
   OnVoucherNoChange(): void {
     this.spinner.show();
     var fValue = this.EncashmentForm.value as EncashmentDataModel;
-    this.pService.OnVoucherNoChange(fValue).pipe(takeUntil(this.destroy$)).subscribe(data => {
-      this.spinner.hide();
-      if (!data.Success) {
-        this.toaster.warning(data.Message);
-      }
-    });
+    this.pService
+      .OnVoucherNoChange(fValue)
+      .pipe(takeUntil(this.destroy$))
+      .subscribe((data) => {
+        this.spinner.hide();
+        if (!data.Success) {
+          this.toaster.warning(data.Message);
+        }
+      });
   }
 
   onAccountTypeChange(value: number): void {
     this.spinner.show();
-    var item = new SelectListFilter().getItem(this.inputHelpData.AccountTypeList, value);
-    this.EncashmentForm.controls['AccountTypeId'].setValue(item != null ? item.Id : 0);
-    this.EncashmentForm.controls['AccountTypeCode'].setValue(item != null ? item.Id.toString() : '');
+    var item = new SelectListFilter().getItem(
+      this.inputHelpData.AccountTypeList,
+      value
+    );
+    this.EncashmentForm.controls['AccountTypeId'].setValue(
+      item != null ? item.Id : 0
+    );
+    this.EncashmentForm.controls['AccountTypeCode'].setValue(
+      item != null ? item.Id.toString() : ''
+    );
 
     var fValue = this.EncashmentForm.value;
-    this.pService.OnAccountTypeChange(fValue).pipe(takeUntil(this.destroy$)).subscribe(data => {
-      this.spinner.hide();
-      this.accountViewModel = data;
-      this.EncashmentForm.controls['AccProductGLCode'].setValue(data.AccProductGLCode);
-      this.EncashmentForm.controls['AccTypeClass'].setValue(data.AccTypeClass);
-      if (!data.Success) {
-        this.toaster.warning(data.Message);
-        this.EncashmentForm.controls['AccountTypeId'].setValue(0);
-        this.EncashmentForm.controls['AccountTypeCode'].setValue('');
-      }
-    });
+    this.pService
+      .OnAccountTypeChange(fValue)
+      .pipe(takeUntil(this.destroy$))
+      .subscribe((data) => {
+        this.spinner.hide();
+        this.accountViewModel = data;
+        this.EncashmentForm.controls['AccProductGLCode'].setValue(
+          data.AccProductGLCode
+        );
+        this.EncashmentForm.controls['AccTypeClass'].setValue(
+          data.AccTypeClass
+        );
+        if (!data.Success) {
+          this.toaster.warning(data.Message);
+          this.EncashmentForm.controls['AccountTypeId'].setValue(0);
+          this.EncashmentForm.controls['AccountTypeCode'].setValue('');
+        }
+      });
   }
 
   onTransTypeChange(value: number): void {
-    var item = new SelectListFilter().getItem(this.inputHelpData.TransactionTypeList, value);
-    this.EncashmentForm.controls['TransactionTypeId'].setValue(item != null ? item.Id : 0);
-    this.EncashmentForm.controls['TransactionTypeCode'].setValue(item != null ? item.Id.toString() : '');
+    var item = new SelectListFilter().getItem(
+      this.inputHelpData.TransactionTypeList,
+      value
+    );
+    this.EncashmentForm.controls['TransactionTypeId'].setValue(
+      item != null ? item.Id : 0
+    );
+    this.EncashmentForm.controls['TransactionTypeCode'].setValue(
+      item != null ? item.Id.toString() : ''
+    );
     var fValue = this.getFormValue();
-    if (fValue.TransactionTypeCode == 48)
-      return;
+    if (fValue.TransactionTypeCode == 48) return;
     this.spinner.show();
-    this.pService.OnTransTypeChange(fValue).pipe(takeUntil(this.destroy$)).subscribe(data => {
-      this.spinner.hide();
-      console.log('data====', data)
-      this.detailsData.Transactions = data.Transactions;
-      if (!data.Success) {
-        this.toaster.warning(data.Message);
-        return;
-      }
-      this.ReloadTransactions(data.Transactions);
-
-    });
+    this.pService
+      .OnTransTypeChange(fValue)
+      .pipe(takeUntil(this.destroy$))
+      .subscribe((data) => {
+        this.spinner.hide();
+        console.log('data====', data);
+        this.detailsData.Transactions = data.Transactions;
+        if (!data.Success) {
+          this.toaster.warning(data.Message);
+          return;
+        }
+        this.ReloadTransactions(data.Transactions);
+      });
   }
 
   onAccountNoSelect(value: string): void {
     var fValue = this.getFormValue();
-    fValue.AccountNo = value
+    fValue.AccountNo = value;
     this.spinner.show();
-    this.pService.GetAccountDetails(fValue).pipe(takeUntil(this.destroy$)).subscribe(data => {
-      this.spinner.hide();
-      if (!data.Success) {
-        this.toaster.warning(data.Message);
-        return;
-      }
-      this.accountDetailsData = data.AccountDetails;
-      this.EncashmentForm.controls['AccountNo'].setValue(data.AccountDetails.AccountNo);
-      this.detailsData.HasMultipleAccount = false;
-    });
+    this.pService
+      .GetAccountDetails(fValue)
+      .pipe(takeUntil(this.destroy$))
+      .subscribe((data) => {
+        this.spinner.hide();
+        if (!data.Success) {
+          this.toaster.warning(data.Message);
+          return;
+        }
+        this.accountDetailsData = data.AccountDetails;
+        this.EncashmentForm.controls['AccountNo'].setValue(
+          data.AccountDetails.AccountNo
+        );
+        this.detailsData.HasMultipleAccount = false;
+      });
   }
-
-  
 
   // onBankChange(value:number):void{
   //   var item= new SelectListFilter().getItem(this.inputHelpData.BankList,value);
@@ -206,18 +290,14 @@ export class EncashmentComponent implements OnInit {
   //   this.interestWithdrawalForm.controls['BankCode'].setValue(item!=null?item.Id.toString():'');
   // }
 
-
-
-  
-
   onItemChange(i: number, x: FormGroup): void {
-    var fValue=this.getFormValue() as EncashmentCreateModel;
-    fValue.AccountDetails=this.accountDetailsData;
+    var fValue = this.getFormValue() as EncashmentCreateModel;
+    fValue.AccountDetails = this.accountDetailsData;
     var item = x.value as IEncashmentTransactionModel;
     fValue.Transactions[i].Selected = true;
     fValue.Transactions[i].TrnAmount = item.TrnAmount;
     this.pService
-      .onAmountChange(fValue,i)
+      .onAmountChange(fValue, i)
       .pipe(takeUntil(this.destroy$))
       .subscribe((r) => {
         if (r.Success) {
@@ -229,39 +309,41 @@ export class EncashmentComponent implements OnInit {
       });
   }
 
-
   onCreate(): void {
     if (this.EncashmentForm.invalid) {
       this.toaster.warning('Please fill all the required field!');
       return;
     }
-    var fValue=this.getFormValue() as EncashmentCreateModel;
-    fValue.AccountDetails=this.accountDetailsData;
-    console.log('====',fValue)
+    var fValue = this.getFormValue() as EncashmentCreateModel;
+    fValue.AccountDetails = this.accountDetailsData;
+    console.log('====', fValue);
     this.spinner.show();
-     this.pService.SubmitEncashment(fValue).pipe(takeUntil(this.destroy$)).subscribe(data => {
-       this.spinner.hide();
-       if(data.Success){
-        this.toaster.success("TRANSACTION SUCCESSFULLY DONE");
-        location.reload();
-       }
-       else{
-        this.toaster.warning(data.Message);
-       }
-     });
+    this.pService
+      .SubmitEncashment(fValue)
+      .pipe(takeUntil(this.destroy$))
+      .subscribe((data) => {
+        this.spinner.hide();
+        if (data.Success) {
+          this.toaster.success('TRANSACTION SUCCESSFULLY DONE');
+          location.reload();
+        } else {
+          this.toaster.warning(data.Message);
+        }
+      });
   }
 
-  ViewImage(){
+  ViewImage() {
     this.spinner.show();
-    this.imageService.GetMemberImages(this.detailsData.MemberNo,this.detailsData.MemType).pipe(takeUntil(this.destroy$)).subscribe((data) => {
+    this.imageService
+      .GetMemberImages(this.detailsData.MemberNo, this.detailsData.MemType)
+      .pipe(takeUntil(this.destroy$))
+      .subscribe((data) => {
         this.spinner.hide();
-        this.imageUrl=data.ImagePicture;
+        this.imageUrl = data.ImagePicture;
       });
   }
 
   hideImageModal() {
-    this.imageUrl = "";
+    this.imageUrl = '';
   }
-
-
 }

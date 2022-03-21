@@ -10,7 +10,8 @@ import {
     EncashmentDataModel, 
     EncashmentCreateModel,
     IEncashmentAccountDetails,
-    TransTypeResponseModel
+    TransTypeResponseModel,
+    OldMemberViewModel
 } from '../modules/accounting/models/encashment.model'
 
 
@@ -26,6 +27,10 @@ export class EncashmentService {
     }
     public OnAccountTypeChange(data:EncashmentDataModel): Observable<EncashmentAccountViewModel> {
         return this.httpClient.post<EncashmentAccountViewModel>(this.apiAction+"OnAccountTypeChange",data).pipe(retry(1));
+    }
+
+    public GetDetailsByOldMemberNo(data:OldMemberViewModel): Observable<OldMemberViewModel> {
+        return this.httpClient.post<OldMemberViewModel>(this.apiAction+"GetNewMemberByOldMember",data).pipe(retry(1));
     }
 
     public GetDetailsByMember(data:EncashmentCreateModel): Observable<EncashmentDataModel> {

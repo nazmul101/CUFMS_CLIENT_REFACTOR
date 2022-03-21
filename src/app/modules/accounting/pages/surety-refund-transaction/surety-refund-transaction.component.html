@@ -24,8 +24,7 @@
               </div>
           </div>
           <div class="buttons col-md-4 mt-3 mx-auto">
-            <!-- (click)="submitBtnClick()" -->
-              <button type="button" class="btn ml-5"  >Submit</button>
+              <button type="button" class="btn ml-5"  (click)="submitBtnClick()">Submit</button>
               <button type="button"  class="btn ml-5">Exit</button>
           </div>
       </div>
@@ -64,7 +63,7 @@
               <tr>
                 <td>Interest Amount:</td>
                 <td>
-                    <input type="text" formControlName="InterestAmount" appOnlyNumber class="form-control mt-0 pt-0">
+                    <input type="text" formControlName="InterestAmount" (change)="CalculateTotalTransactionAmount()" appOnlyNumber class="form-control mt-0 pt-0">
                 </td>
                 <td>Corresponding Balance:</td>
                 <td>
@@ -83,23 +82,23 @@
               </tr>
 
           </table>
+          <div class="mx-auto mt-5 col-md-7 m-0 p-0">
+            <table  class="col-md-12 mx-auto mt-0">
+                <tr>
+                    <td class="text-center">
+                        {{showMessage}}
+                    </td>
+                </tr>
+            </table>
+        </div>
           <div class="mx-auto  col-md-8 main-container">
             <div class="buttons col-md-4 mt-3 mx-auto">
-              <!-- (click)="submitBtnClick()" -->
-              <button type="button" class="btn ml-5" >Update</button>
+              <button type="button" class="btn ml-5" (click)="btnUpdateClick()">Update</button>
             </div>
           </div>
 
-          <!-- <div *ngIf="showMessageBox" class="mx-auto mt-5 col-md-7 m-0 p-0 border">
-              <table id="Data" class="col-md-12 mx-auto mt-0">
-                  <tr>
-                      <td class="text-center">
-                          {{showMessage}}
-                      </td>
-                  </tr>
-              </table>
-          </div>
-           -->
+
+
       </div>
 
 

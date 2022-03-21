@@ -5,6 +5,7 @@ export class EncashmentInputHelp{
     TransactionTypeList: IdDescription[];
     BankList:IdDescription[];
     Transactions: IEncashmentTransactionModel[];
+    ShowOldAccNo: boolean;
 }
 
 export class EncashmentDataModel{
@@ -122,3 +123,13 @@ export interface TransTypeResponseModel{
     Transactions?:IEncashmentTransactionModel[]
     AccountDetails?:IEncashmentAccountDetails
 }
+
+export class OldMemberViewModel {
+    Success: false;
+    Message: string;
+    MemNo?: number;
+    MemType?: number;
+    OldMemNo?: number;
+    AccType?: number
+  }
+  

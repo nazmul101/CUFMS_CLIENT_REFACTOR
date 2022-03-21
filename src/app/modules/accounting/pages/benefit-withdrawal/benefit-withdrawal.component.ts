@@ -1,39 +1,54 @@
 import { Component, OnDestroy, OnInit } from '@angular/core';
-import { FormArray, FormBuilder, FormControl, FormGroup, Validators } from '@angular/forms';
+import {
+  FormArray,
+  FormBuilder,
+  FormControl,
+  FormGroup,
+  Validators,
+} from '@angular/forms';
 import { Subject } from 'rxjs';
 import { ToastrService } from 'ngx-toastr';
 import { NgxSpinnerService } from 'ngx-spinner';
 import { takeUntil } from 'rxjs/operators';
 import { SelectListFilter } from 'src/app/filters/select-list-filter';
 import { InterestWithdrawalService } from 'src/app/services/interest-withdrawal.service';
-import { IInterestAccountDetails, IInterestTransactionModel, InterestAccountViewModel, InterestWithdrawCreateModel, InterestWithdrawDataModel, InterestWithdrawInputHelp } from '../../models/interest-withdrawal.model';
+import {
+  IInterestAccountDetails,
+  IInterestTransactionModel,
+  InterestAccountViewModel,
+  InterestWithdrawCreateModel,
+  InterestWithdrawDataModel,
+  InterestWithdrawInputHelp,
+  OldMemberViewModel
+} from '../../models/interest-withdrawal.model';
 import { ImageProcessingService } from 'src/app/services/image-processing.service';
-
 
 @Component({
   selector: 'app-benefit-withdrawal',
   templateUrl: './benefit-withdrawal.component.html',
-  styleUrls: ['./benefit-withdrawal.component.css']
+  styleUrls: ['./benefit-withdrawal.component.css'],
 })
-
-  export class BenefitWithdrawalComponent implements OnInit , OnDestroy  {
-
-    interestWithdrawalForm:FormGroup; 
+export class BenefitWithdrawalComponent implements OnInit, OnDestroy {
+  interestWithdrawalForm: FormGroup;
   private destroy$: Subject<void> = new Subject<void>();
-  public inputHelpData:InterestWithdrawInputHelp=new InterestWithdrawInputHelp();
-  public detailsData:InterestWithdrawDataModel=new InterestWithdrawDataModel(); 
-  public accountViewModel:InterestAccountViewModel; 
+  public inputHelpData: InterestWithdrawInputHelp =
+    new InterestWithdrawInputHelp();
+  public detailsData: InterestWithdrawDataModel =
+    new InterestWithdrawDataModel();
+  public accountViewModel: InterestAccountViewModel;
   public accountDetailsData: IInterestAccountDetails;
   public Transactions: FormArray;
-  imageUrl:string="";
-  TrnAmount:number = 0;
+  imageUrl: string = '';
+  TrnAmount: number = 0;
 
-  constructor(private fb: FormBuilder,
+  constructor(
+    private fb: FormBuilder,
     private toaster: ToastrService,
     private pService: InterestWithdrawalService,
     private imageService: ImageProcessingService,
-    private spinner: NgxSpinnerService) {
-      this.accountDetailsData={Success:true};
+    private spinner: NgxSpinnerService
+  ) {
+    this.accountDetailsData = { Success: true };
   }
 
   ngOnInit(): void {
@@ -48,173 +63,267 @@ import { ImageProcessingService } from 'src/app/services/image-processing.servic
 
   private initializeForm() {
     this.interestWithdrawalForm = this.fb.group({
-      AccountTypeCode:new FormControl('', [Validators.required]),
+      AccountTypeCode: new FormControl('', [Validators.required]),
       AccountTypeId: new FormControl('0'),
       AccountNo: new FormControl(''),
-      OldAccountNo:new FormControl(''),
-      ManualAccountNo:new FormControl(''),
+      OldAccountNo: new FormControl(''),
+      ManualAccountNo: new FormControl(''),
       MemberNo: new FormControl('', [Validators.required]),
       VoucherNo: new FormControl('', [Validators.required]),
-      BankChequeNo:new FormControl(),
-      BankCode:new FormControl(''),
-      BankId:new FormControl('0'),
-      TransactionTypeCode:new FormControl(''),
-      TransactionTypeId:new FormControl('0'),
-      TotalAmount:new FormControl(0),
+      BankChequeNo: new FormControl(),
+      BankCode: new FormControl(''),
+      BankId: new FormControl('0'),
+      TransactionTypeCode: new FormControl(''),
+      TransactionTypeId: new FormControl('0'),
+      TotalAmount: new FormControl(0),
       MemType: new FormControl('0'),
       AccTypeClass: new FormControl('0'),
       AccProductGLCode: new FormControl('0'),
-      Transactions: this.fb.array([])
+      Transactions: this.fb.array([]),
     });
   }
 
-  private getInputHelp():void{
+  private getInputHelp(): void {
     this.spinner.show();
-    this.pService.GetInputHelp().pipe(takeUntil(this.destroy$)).subscribe(data => {
-      this.inputHelpData = data;
-      this.spinner.hide();
-    });
-  }
-
-  onMemberChange():void{
-    this.spinner.show();
-    var fValue=this.interestWithdrawalForm.value;
-    this.pService.GetDetailsByMember(fValue).pipe(takeUntil(this.destroy$)).subscribe(data => {
-      this.spinner.hide();
-      if(!data.Success){
-        this.toaster.warning(data.Message);
-        this.interestWithdrawalForm.controls['MemberNo'].setValue('');
-        return;
-      }
-      this.detailsData=data;
-      this.interestWithdrawalForm.controls['MemType'].setValue(data.MemType);
-      this.accountDetailsData=data.AccountDetails;
-      this.interestWithdrawalForm.controls['AccountNo'].setValue(data.AccountDetails.AccountNo);
-      
-    });
-  }
-
-  OnVoucherNoChange():void{
-    this.spinner.show();
-    var fValue=this.interestWithdrawalForm.value as InterestWithdrawDataModel;
-    this.pService.OnVoucherNoChange(fValue).pipe(takeUntil(this.destroy$)).subscribe(data => {
-      this.spinner.hide();
-      if(!data.Success){
-        this.toaster.warning(data.Message);
-      }
-    });
-  }
-
-  onAccountTypeChange(value:number):void{
-    this.spinner.show();
-    var item= new SelectListFilter().getItem(this.inputHelpData.AccountTypeList,value);
-    this.interestWithdrawalForm.controls['AccountTypeId'].setValue(item!=null?item.Id:0);
-    this.interestWithdrawalForm.controls['AccountTypeCode'].setValue(item!=null?item.Id.toString():'');
-
-    var fValue=this.interestWithdrawalForm.value;
-    this.pService.OnAccountTypeChange(fValue).pipe(takeUntil(this.destroy$)).subscribe(data => {
-      this.spinner.hide();
-      this.accountViewModel=data;
-      this.interestWithdrawalForm.controls['AccProductGLCode'].setValue(data.AccProductGLCode);
-      this.interestWithdrawalForm.controls['AccTypeClass'].setValue(data.AccTypeClass);
-      if(!data.Success){
-        this.toaster.warning(data.Message);
-        this.interestWithdrawalForm.controls['AccountTypeId'].setValue(0);
-        this.interestWithdrawalForm.controls['AccountTypeCode'].setValue('');
-      }
+    this.pService
+      .GetInputHelp()
+      .pipe(takeUntil(this.destroy$))
+      .subscribe((data) => {
+        this.inputHelpData = data;
+        this.spinner.hide();
       });
   }
 
-  onTransTypeChange(value:number):void{
-
-    var item= new SelectListFilter().getItem(this.inputHelpData.TransactionTypeList,value);
-    this.interestWithdrawalForm.controls['TransactionTypeId'].setValue(item!=null?item.Id:0);
-    this.interestWithdrawalForm.controls['TransactionTypeCode'].setValue(item!=null?item.Id.toString():'');
-    var fValue=this.getFormValue();
-    if(fValue.TransactionTypeCode==48)
-      return;
+  onOldAccNoChange(): void {
+    var data = {
+      OldMemNo: +this.interestWithdrawalForm.controls['OldAccountNo'].value,
+      AccType: +this.interestWithdrawalForm.controls['AccountTypeCode'].value,
+    };
+    var fValue = data as OldMemberViewModel;
     this.spinner.show();
-    this.pService.OnTransTypeChange(fValue).pipe(takeUntil(this.destroy$)).subscribe(data => {
-      this.spinner.hide();
-      if(!data.Success){
-        this.toaster.warning(data.Message);
-        return;
-      }
-      console.log('amount====',data.Transactions[0].TrnAmount)
-      this.detailsData.Transactions=data.Transactions;
-      this.ReloadTransactions(data.Transactions);
-      this.TrnAmount = data.Transactions[0].TrnAmount;
+    this.pService
+      .GetDetailsByOldMemberNo(data as OldMemberViewModel)
+      .pipe(takeUntil(this.destroy$))
+      .subscribe((data) => {
+        this.spinner.hide();
+        if (!data.Success) {
+          this.interestWithdrawalForm.controls['OldAccountNo'].setValue('');
+          this.toaster.warning(data.Message);
+          return;
+        }
+        this.interestWithdrawalForm.controls['MemberNo'].setValue(data.MemNo);
+        this.spinner.show();
+        var fValue = this.interestWithdrawalForm.value;
+        this.pService
+          .GetDetailsByMember(fValue)
+          .pipe(takeUntil(this.destroy$))
+          .subscribe((data) => {
+            this.spinner.hide();
+            if (!data.Success) {
+              this.toaster.warning(data.Message);
+              this.interestWithdrawalForm.controls['MemberNo'].setValue('');
+              return;
+            }
+            this.detailsData = data;
+            this.interestWithdrawalForm.controls['MemType'].setValue(
+              data.MemType
+            );
+            this.accountDetailsData = data.AccountDetails;
+            this.interestWithdrawalForm.controls['AccountNo'].setValue(
+              data.AccountDetails.AccountNo
+            );
+          });
       });
   }
 
-  onAccountNoSelect(value:string):void{
+  onMemberChange(): void {
     this.spinner.show();
-    this.pService.GetAccountDetails(value).pipe(takeUntil(this.destroy$)).subscribe(data => {
-      this.spinner.hide();
-      this.accountDetailsData=data;
-      this.interestWithdrawalForm.controls['AccountNo'].setValue(data.AccountNo);
-      this.detailsData.HasMultipleAccount=false;
-    });
+    var fValue = this.interestWithdrawalForm.value;
+    this.pService
+      .GetDetailsByMember(fValue)
+      .pipe(takeUntil(this.destroy$))
+      .subscribe((data) => {
+        this.spinner.hide();
+        if (!data.Success) {
+          this.toaster.warning(data.Message);
+          this.interestWithdrawalForm.controls['MemberNo'].setValue('');
+          return;
+        }
+        this.detailsData = data;
+        this.interestWithdrawalForm.controls['MemType'].setValue(data.MemType);
+        this.accountDetailsData = data.AccountDetails;
+        this.interestWithdrawalForm.controls['AccountNo'].setValue(
+          data.AccountDetails.AccountNo
+        );
+      });
   }
 
-  private getFormValue():InterestWithdrawCreateModel{
-    var fValue=this.interestWithdrawalForm.value as InterestWithdrawCreateModel;
-    fValue.AccProvisionMode = this.accountViewModel.AccProvisionMode
-    fValue.Transactions=this.detailsData.Transactions;
-    fValue.AccountDetails=this.accountDetailsData;
+  OnVoucherNoChange(): void {
+    this.spinner.show();
+    var fValue = this.interestWithdrawalForm.value as InterestWithdrawDataModel;
+    this.pService
+      .OnVoucherNoChange(fValue)
+      .pipe(takeUntil(this.destroy$))
+      .subscribe((data) => {
+        this.spinner.hide();
+        if (!data.Success) {
+          this.toaster.warning(data.Message);
+        }
+      });
+  }
+
+  onAccountTypeChange(value: number): void {
+    this.spinner.show();
+    var item = new SelectListFilter().getItem(
+      this.inputHelpData.AccountTypeList,
+      value
+    );
+    this.interestWithdrawalForm.controls['AccountTypeId'].setValue(
+      item != null ? item.Id : 0
+    );
+    this.interestWithdrawalForm.controls['AccountTypeCode'].setValue(
+      item != null ? item.Id.toString() : ''
+    );
+
+    var fValue = this.interestWithdrawalForm.value;
+    this.pService
+      .OnAccountTypeChange(fValue)
+      .pipe(takeUntil(this.destroy$))
+      .subscribe((data) => {
+        this.spinner.hide();
+        this.accountViewModel = data;
+        this.interestWithdrawalForm.controls['AccProductGLCode'].setValue(
+          data.AccProductGLCode
+        );
+        this.interestWithdrawalForm.controls['AccTypeClass'].setValue(
+          data.AccTypeClass
+        );
+        if (!data.Success) {
+          this.toaster.warning(data.Message);
+          this.interestWithdrawalForm.controls['AccountTypeId'].setValue(0);
+          this.interestWithdrawalForm.controls['AccountTypeCode'].setValue('');
+        }
+      });
+  }
+
+  onTransTypeChange(value: number): void {
+    var item = new SelectListFilter().getItem(
+      this.inputHelpData.TransactionTypeList,
+      value
+    );
+    this.interestWithdrawalForm.controls['TransactionTypeId'].setValue(
+      item != null ? item.Id : 0
+    );
+    this.interestWithdrawalForm.controls['TransactionTypeCode'].setValue(
+      item != null ? item.Id.toString() : ''
+    );
+    var fValue = this.getFormValue();
+    if (fValue.TransactionTypeCode == 48) return;
+    this.spinner.show();
+    this.pService
+      .OnTransTypeChange(fValue)
+      .pipe(takeUntil(this.destroy$))
+      .subscribe((data) => {
+        this.spinner.hide();
+        if (!data.Success) {
+          this.toaster.warning(data.Message);
+          return;
+        }
+        console.log('amount====', data.Transactions[0].TrnAmount);
+        this.detailsData.Transactions = data.Transactions;
+        this.ReloadTransactions(data.Transactions);
+        this.TrnAmount = data.Transactions[0].TrnAmount;
+      });
+  }
+
+  onAccountNoSelect(value: string): void {
+    this.spinner.show();
+    this.pService
+      .GetAccountDetails(value)
+      .pipe(takeUntil(this.destroy$))
+      .subscribe((data) => {
+        this.spinner.hide();
+        this.accountDetailsData = data;
+        this.interestWithdrawalForm.controls['AccountNo'].setValue(
+          data.AccountNo
+        );
+        this.detailsData.HasMultipleAccount = false;
+      });
+  }
+
+  private getFormValue(): InterestWithdrawCreateModel {
+    var fValue = this.interestWithdrawalForm
+      .value as InterestWithdrawCreateModel;
+    fValue.AccProvisionMode = this.accountViewModel.AccProvisionMode;
+    fValue.Transactions = this.detailsData.Transactions;
+    fValue.AccountDetails = this.accountDetailsData;
     return fValue;
   }
 
-  onBankChange(value:number):void{
-    var item= new SelectListFilter().getItem(this.inputHelpData.BankList,value);
-    this.interestWithdrawalForm.controls['BankId'].setValue(item!=null?item.Id:0);
-    this.interestWithdrawalForm.controls['BankCode'].setValue(item!=null?item.Id.toString():'');
+  onBankChange(value: number): void {
+    var item = new SelectListFilter().getItem(
+      this.inputHelpData.BankList,
+      value
+    );
+    this.interestWithdrawalForm.controls['BankId'].setValue(
+      item != null ? item.Id : 0
+    );
+    this.interestWithdrawalForm.controls['BankCode'].setValue(
+      item != null ? item.Id.toString() : ''
+    );
   }
 
-  public addItem(x:IInterestTransactionModel): void {
-    this.Transactions = this.interestWithdrawalForm.get('Transactions') as FormArray;
+  public addItem(x: IInterestTransactionModel): void {
+    this.Transactions = this.interestWithdrawalForm.get(
+      'Transactions'
+    ) as FormArray;
     this.Transactions.push(this.AddToTransactions(x));
   }
 
-  public ReloadTransactions(data:IInterestTransactionModel []):void{
-    this.Transactions = this.interestWithdrawalForm.get('Transactions') as FormArray;
+  public ReloadTransactions(data: IInterestTransactionModel[]): void {
+    this.Transactions = this.interestWithdrawalForm.get(
+      'Transactions'
+    ) as FormArray;
     while (this.Transactions.length !== 0) {
-      this.Transactions.removeAt(0)
+      this.Transactions.removeAt(0);
     }
-    data.forEach(x => {
+    data.forEach((x) => {
       this.addItem(x);
     });
     this.CalculateAmount();
   }
 
-  private CalculateAmount():void{
-    let totalAmount=0;
-    this.detailsData.Transactions.forEach(x => {
-      totalAmount+=x.TrnAmount;
+  private CalculateAmount(): void {
+    let totalAmount = 0;
+    this.detailsData.Transactions.forEach((x) => {
+      totalAmount += x.TrnAmount;
     });
-    this.detailsData.TotalAmount=totalAmount;
+    this.detailsData.TotalAmount = totalAmount;
     this.interestWithdrawalForm.controls['TotalAmount'].setValue(totalAmount);
   }
 
-  private AddToTransactions(x:IInterestTransactionModel): FormGroup {
+  private AddToTransactions(x: IInterestTransactionModel): FormGroup {
     return this.fb.group({
       GLAccNo: [x.GLAccNo],
       GLAccDesc: [x.GLAccDesc],
       PayTypeDes: [x.PayTypeDes],
-      TrnAmount: [x.TrnAmount]
+      TrnAmount: [x.TrnAmount],
     });
   }
 
   onItemChange(i: number, x: FormGroup): void {
-    var fValue=this.getFormValue() as InterestWithdrawCreateModel;
-    fValue.AccountDetails=this.accountDetailsData;
+    var fValue = this.getFormValue() as InterestWithdrawCreateModel;
+    fValue.AccountDetails = this.accountDetailsData;
     var item = x.value as IInterestTransactionModel;
     fValue.Transactions[i].Selected = true;
     fValue.Transactions[i].PayTypeDes = item.PayTypeDes;
     fValue.Transactions[i].TrnAmount = item.TrnAmount;
     fValue.TrnAmount = this.TrnAmount;
-    console.log('values===', fValue)
-    console.log('this.detailsData.Transactions===', this.detailsData.Transactions)
+    console.log('values===', fValue);
+    console.log(
+      'this.detailsData.Transactions===',
+      this.detailsData.Transactions
+    );
     this.pService
       .onItemChange(fValue)
       .pipe(takeUntil(this.destroy$))
@@ -226,49 +335,48 @@ import { ImageProcessingService } from 'src/app/services/image-processing.servic
           this.toaster.warning(r.Message);
           this.Transactions.removeAt(0);
           fValue.Transactions.forEach((x) => {
-            x.TrnAmount = 0
+            x.TrnAmount = 0;
             this.addItem(x);
           });
         }
       });
   }
 
-  
-  onCreate():void{
+  onCreate(): void {
     if (this.interestWithdrawalForm.invalid) {
       this.toaster.warning('Please fill all the required field!');
       return;
     }
     this.spinner.show();
-    var fValue=this.getFormValue() as InterestWithdrawCreateModel;
-    fValue.AccountDetails=this.accountDetailsData;
-     this.pService.SubmitDeposit(fValue).pipe(takeUntil(this.destroy$)).subscribe(data => {
-       this.spinner.hide();
-       if(data.Success){
-        this.toaster.success("TRANSACTION SUCCESSFULLY DONE");
-        location.reload();
-       }
-       else{
-        this.toaster.warning(data.Message);
-       }
-       
-     });
+    var fValue = this.getFormValue() as InterestWithdrawCreateModel;
+    fValue.AccountDetails = this.accountDetailsData;
+    this.pService
+      .SubmitDeposit(fValue)
+      .pipe(takeUntil(this.destroy$))
+      .subscribe((data) => {
+        this.spinner.hide();
+        if (data.Success) {
+          this.toaster.success('TRANSACTION SUCCESSFULLY DONE');
+          location.reload();
+        } else {
+          this.toaster.warning(data.Message);
+        }
+      });
   }
 
-  ViewImage(){
+  ViewImage() {
     this.spinner.show();
-    var fValue=this.getFormValue();
-    this.imageService.GetMemberImages(this.detailsData.MemberNo,this.detailsData.MemType).pipe(takeUntil(this.destroy$)).subscribe((data) => {
+    var fValue = this.getFormValue();
+    this.imageService
+      .GetMemberImages(this.detailsData.MemberNo, this.detailsData.MemType)
+      .pipe(takeUntil(this.destroy$))
+      .subscribe((data) => {
         this.spinner.hide();
-        this.imageUrl=data.ImagePicture;
+        this.imageUrl = data.ImagePicture;
       });
   }
 
   hideImageModal() {
-    this.imageUrl = "";
+    this.imageUrl = '';
   }
-
-
-  
-  }
-  
+}

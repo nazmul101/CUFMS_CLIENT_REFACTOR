@@ -1,193 +1,263 @@
-
 import { Component, OnDestroy, OnInit } from '@angular/core';
-import { FormArray, FormBuilder, FormControl, FormGroup, Validators } from '@angular/forms';
+import {
+  FormArray,
+  FormBuilder,
+  FormControl,
+  FormGroup,
+  Validators,
+} from '@angular/forms';
 import { Subject } from 'rxjs';
 import { ToastrService } from 'ngx-toastr';
 import { NgxSpinnerService } from 'ngx-spinner';
 import { takeUntil } from 'rxjs/operators';
 import { SelectListFilter } from 'src/app/filters/select-list-filter';
 import { DepositQueryService } from 'src/app/services/deposit-query.service';
-import { DepositQueryCreateModel, DepositQueryDataModel, DepositQueryInputHelp, IDepositQueryTransactionModel } from '../../models/deposit-query.model';
+import {
+  DepositQueryCreateModel,
+  DepositQueryDataModel,
+  DepositQueryInputHelp,
+  IDepositQueryTransactionModel,
+  OldMemberViewModel
+} from '../../models/deposit-query.model';
 
+@Component({
+  selector: 'app-member-deposit-query',
+  templateUrl: './member-deposit-query.component.html',
+  styleUrls: ['./member-deposit-query.component.css'],
+})
+export class MemberDepositQueryComponent implements OnInit, OnDestroy {
+  depositQueryForm: FormGroup;
+  private destroy$: Subject<void> = new Subject<void>();
+  public inputHelpData: DepositQueryInputHelp = new DepositQueryInputHelp();
+  public queryDataDetails: DepositQueryDataModel = new DepositQueryDataModel();
+  public Transactions: FormArray;
+  public transactionList: IDepositQueryTransactionModel[];
+  public isDisabled: boolean = false;
 
-  @Component({
-    selector: 'app-member-deposit-query',
-    templateUrl: './member-deposit-query.component.html',
-    styleUrls: ['./member-deposit-query.component.css']
-  })
+  constructor(
+    private fb: FormBuilder,
+    private toaster: ToastrService,
+    private pService: DepositQueryService,
+    private spinner: NgxSpinnerService
+  ) {}
 
-export class MemberDepositQueryComponent implements OnInit , OnDestroy  {
-
-depositQueryForm:FormGroup;
-private destroy$: Subject<void> = new Subject<void>();
-public inputHelpData:DepositQueryInputHelp=new DepositQueryInputHelp();
-public queryDataDetails:DepositQueryDataModel=new DepositQueryDataModel();
-public Transactions: FormArray;
-public transactionList: IDepositQueryTransactionModel[];
-public isDisabled:boolean=false;
-
-constructor(private fb: FormBuilder,
-  private toaster: ToastrService,
-  private pService: DepositQueryService,
-  private spinner: NgxSpinnerService) {
-}
-
-ngOnInit(): void {
-  this.initializeForm();
-  this.getInputHelp();
-}
-
-ngOnDestroy(): void {
-  this.destroy$.next();
-  this.destroy$.complete();
-}
-
-private initializeForm() {
-  this.depositQueryForm = this.fb.group({
-    IsCashDeposit:new FormControl('true'),
-    AccountTypeCode:new FormControl(''),
-    AccountTypeId: new FormControl('0'),
-    OldAccountNo: new FormControl(''),
-    ManualAccountNo: new FormControl(''),
-    CorrAccountNo: new FormControl(''),
-    CorrAccountBalance: new FormControl('0'),
-    MemberNo: new FormControl('', [Validators.required]),
-    VoucherNo: new FormControl('', [Validators.required]), 
-    MemType: new FormControl(''),
-    TotalAmount:new FormControl(0),
-    Transactions: this.fb.array([])
-  });
-}
-
-private getInputHelp():void{
-  this.spinner.show();
-  this.pService.GetInputHelp().pipe(takeUntil(this.destroy$)).subscribe(data => {
-    this.inputHelpData = data;
-    this.spinner.hide();
-  });
-}
-
-onMemberChange():void{
-  this.spinner.show();
-  var fValue=this.depositQueryForm.value;
-  this.pService.GetDetailsByMember(fValue).pipe(takeUntil(this.destroy$)).subscribe(data => {
-    this.spinner.hide();
-    this.queryDataDetails=data;
-    this.transactionList=data.Transactions;
-    this.depositQueryForm.controls['MemType'].setValue(data.MemType);
-    this.depositQueryForm.controls['CorrAccountNo'].setValue(data.CorrAccDetails.CorrAccountNo);
-    this.depositQueryForm.controls['CorrAccountBalance'].setValue(data.CorrAccDetails.AccBalance);
-    this.ReloadTransactions(data.Transactions);
-    if(!data.Success){
-      this.toaster.warning(data.Message);
-    }
-  });
-}
-
-OnVoucherNoChange():void{
-  this.spinner.show();
-  var fValue=this.getFormValue() as DepositQueryCreateModel;
-  this.pService.OnVoucherNoChange(fValue).pipe(takeUntil(this.destroy$)).subscribe(data => {
-    this.spinner.hide();
-    if(!data.Success){
-      this.toaster.warning(data.Message);
-    }
-  });
-}
-
-onAccountTypeChange(value:number):void{
-  var item= new SelectListFilter().getItem(this.inputHelpData.AccountTypeList,value);
-  this.depositQueryForm.controls['AccountTypeId'].setValue(item!=null?item.Id:0);
-  this.depositQueryForm.controls['AccountTypeCode'].setValue(item!=null?item.Id.toString():'');
-
-}
-
-private getFormValue():DepositQueryCreateModel{
-  var fValue=this.depositQueryForm.value as DepositQueryCreateModel;
-  fValue.Transactions=this.transactionList;
-  fValue.UserCashCode=this.inputHelpData.UserCashCode;
-  fValue.DepositQueryModel=this.queryDataDetails;
-  return fValue;
-}
-
-public addItem(x:IDepositQueryTransactionModel): void {
-  this.Transactions = this.depositQueryForm.get('Transactions') as FormArray;
-  this.Transactions.push(this.AddToTransactions(x));
-}
-
-public ReloadTransactions(data:IDepositQueryTransactionModel []):void{
-  this.Transactions = this.depositQueryForm.get('Transactions') as FormArray;
-  while (this.Transactions.length !== 0) {
-    this.Transactions.removeAt(0)
+  ngOnInit(): void {
+    this.initializeForm();
+    this.getInputHelp();
   }
-  data.forEach(x => {
-    this.addItem(x);
-  });
-  this.CalculateAmount();
-}
 
- private CalculateAmount():void{
-   let totalAmount=0;
-   this.transactionList.forEach(x => {
-     totalAmount+=x.TrnAmount;
-   });
-   this.depositQueryForm.controls['TotalAmount'].setValue(totalAmount);
- }
+  ngOnDestroy(): void {
+    this.destroy$.next();
+    this.destroy$.complete();
+  }
 
-private AddToTransactions(x:IDepositQueryTransactionModel): FormGroup {
-  console.log(x);
-  return this.fb.group({
-    GLAccNo: [x.GLAccNo],
-    GLAccDesc: [x.GLAccDesc],
-    AccType: [x.AccType],
-    AccNo: [x.AccNo],
-    TrnAmount: [x.TrnAmount],
-    AccBalance: [x.AccBalance]
-  });
-}
-
-
-onItemChange(i: number, x: FormGroup): void {
-  this.spinner.show();
-  var fValue=this.getFormValue() as DepositQueryCreateModel;
-  var item = x.value as IDepositQueryTransactionModel;
-  fValue.Transactions[i].Selected = true;
-  fValue.Transactions[i].TrnAmount = item.TrnAmount;
-
-  this.pService.OnItemChange(fValue).pipe(takeUntil(this.destroy$)).subscribe((r) => {
-    if(!r.Success){
-      this.toaster.warning(r.Message);
-    }
-    this.spinner.hide();
-      this.transactionList = r.Transactions;
-      this.ReloadTransactions(r.Transactions);
+  private initializeForm() {
+    this.depositQueryForm = this.fb.group({
+      IsCashDeposit: new FormControl('true'),
+      AccountTypeCode: new FormControl(''),
+      AccountTypeId: new FormControl('0'),
+      OldAccountNo: new FormControl(''),
+      ManualAccountNo: new FormControl(''),
+      CorrAccountNo: new FormControl(''),
+      CorrAccountBalance: new FormControl('0'),
+      MemberNo: new FormControl('', [Validators.required]),
+      VoucherNo: new FormControl('', [Validators.required]),
+      MemType: new FormControl(''),
+      TotalAmount: new FormControl(0),
+      Transactions: this.fb.array([]),
     });
-}
-
-onCreate():void{
-  if (this.depositQueryForm.invalid) {
-    this.toaster.warning('Please fill all the required field!');
-    return;
   }
-  this.spinner.show();
-   var fValue=this.getFormValue() as DepositQueryCreateModel;
-   this.pService.Submit(fValue).pipe(takeUntil(this.destroy$)).subscribe(data => {
-     this.spinner.hide();
-     if(data.Success){
-      this.toaster.success("TRANSACTION SUCCESSFULLY DONE");
-      location.reload();
-     }
-     else{
-      this.toaster.warning(data.Message);
-     }
-     
-   });
+
+  private getInputHelp(): void {
+    this.spinner.show();
+    this.pService
+      .GetInputHelp()
+      .pipe(takeUntil(this.destroy$))
+      .subscribe((data) => {
+        this.inputHelpData = data;
+        this.spinner.hide();
+      });
+  }
+
+  onOldAccNoChange(): void {
+    var data = {
+      OldMemNo: +this.depositQueryForm.controls['OldAccountNo'].value,
+      AccType: +this.depositQueryForm.controls['AccountTypeCode'].value,
+    };
+    var fValue = data as OldMemberViewModel;
+    this.spinner.show();
+    this.pService
+      .GetDetailsByOldMemberNo(data as OldMemberViewModel)
+      .pipe(takeUntil(this.destroy$))
+      .subscribe((data) => {
+        this.spinner.hide();
+        if (!data.Success) {
+          this.depositQueryForm.controls['OldAccountNo'].setValue('');
+          this.toaster.warning(data.Message);
+          return;
+        }
+        this.depositQueryForm.controls['MemberNo'].setValue(data.MemNo);
+        this.spinner.show();
+        var fValue = this.depositQueryForm.value;
+        this.pService
+          .GetDetailsByMember(fValue)
+          .pipe(takeUntil(this.destroy$))
+          .subscribe((data) => {
+            this.spinner.hide();
+            this.queryDataDetails = data;
+            this.transactionList = data.Transactions;
+            this.depositQueryForm.controls['MemType'].setValue(data.MemType);
+            this.depositQueryForm.controls['CorrAccountNo'].setValue(
+              data.CorrAccDetails.CorrAccountNo
+            );
+            this.depositQueryForm.controls['CorrAccountBalance'].setValue(
+              data.CorrAccDetails.AccBalance
+            );
+            this.ReloadTransactions(data.Transactions);
+            if (!data.Success) {
+              this.toaster.warning(data.Message);
+            }
+          });
+      });
+  }
+
+  onMemberChange(): void {
+    this.spinner.show();
+    var fValue = this.depositQueryForm.value;
+    this.pService
+      .GetDetailsByMember(fValue)
+      .pipe(takeUntil(this.destroy$))
+      .subscribe((data) => {
+        this.spinner.hide();
+        this.queryDataDetails = data;
+        this.transactionList = data.Transactions;
+        this.depositQueryForm.controls['MemType'].setValue(data.MemType);
+        this.depositQueryForm.controls['CorrAccountNo'].setValue(
+          data.CorrAccDetails.CorrAccountNo
+        );
+        this.depositQueryForm.controls['CorrAccountBalance'].setValue(
+          data.CorrAccDetails.AccBalance
+        );
+        this.ReloadTransactions(data.Transactions);
+        if (!data.Success) {
+          this.toaster.warning(data.Message);
+        }
+      });
+  }
+
+  OnVoucherNoChange(): void {
+    this.spinner.show();
+    var fValue = this.getFormValue() as DepositQueryCreateModel;
+    this.pService
+      .OnVoucherNoChange(fValue)
+      .pipe(takeUntil(this.destroy$))
+      .subscribe((data) => {
+        this.spinner.hide();
+        if (!data.Success) {
+          this.toaster.warning(data.Message);
+        }
+      });
+  }
+
+  onAccountTypeChange(value: number): void {
+    var item = new SelectListFilter().getItem(
+      this.inputHelpData.AccountTypeList,
+      value
+    );
+    this.depositQueryForm.controls['AccountTypeId'].setValue(
+      item != null ? item.Id : 0
+    );
+    this.depositQueryForm.controls['AccountTypeCode'].setValue(
+      item != null ? item.Id.toString() : ''
+    );
+  }
+
+  private getFormValue(): DepositQueryCreateModel {
+    var fValue = this.depositQueryForm.value as DepositQueryCreateModel;
+    fValue.Transactions = this.transactionList;
+    fValue.UserCashCode = this.inputHelpData.UserCashCode;
+    fValue.DepositQueryModel = this.queryDataDetails;
+    return fValue;
+  }
+
+  public addItem(x: IDepositQueryTransactionModel): void {
+    this.Transactions = this.depositQueryForm.get('Transactions') as FormArray;
+    this.Transactions.push(this.AddToTransactions(x));
+  }
+
+  public ReloadTransactions(data: IDepositQueryTransactionModel[]): void {
+    this.Transactions = this.depositQueryForm.get('Transactions') as FormArray;
+    while (this.Transactions.length !== 0) {
+      this.Transactions.removeAt(0);
+    }
+    data.forEach((x) => {
+      this.addItem(x);
+    });
+    this.CalculateAmount();
+  }
+
+  private CalculateAmount(): void {
+    let totalAmount = 0;
+    this.transactionList.forEach((x) => {
+      totalAmount += x.TrnAmount;
+    });
+    this.depositQueryForm.controls['TotalAmount'].setValue(totalAmount);
+  }
+
+  private AddToTransactions(x: IDepositQueryTransactionModel): FormGroup {
+    console.log(x);
+    return this.fb.group({
+      GLAccNo: [x.GLAccNo],
+      GLAccDesc: [x.GLAccDesc],
+      AccType: [x.AccType],
+      AccNo: [x.AccNo],
+      TrnAmount: [x.TrnAmount],
+      AccBalance: [x.AccBalance],
+    });
+  }
+
+  onItemChange(i: number, x: FormGroup): void {
+    this.spinner.show();
+    var fValue = this.getFormValue() as DepositQueryCreateModel;
+    var item = x.value as IDepositQueryTransactionModel;
+    fValue.Transactions[i].Selected = true;
+    fValue.Transactions[i].TrnAmount = item.TrnAmount;
+
+    this.pService
+      .OnItemChange(fValue)
+      .pipe(takeUntil(this.destroy$))
+      .subscribe((r) => {
+        if (!r.Success) {
+          this.toaster.warning(r.Message);
+        }
+        this.spinner.hide();
+        this.transactionList = r.Transactions;
+        this.ReloadTransactions(r.Transactions);
+      });
+  }
+
+  onCreate(): void {
+    if (this.depositQueryForm.invalid) {
+      this.toaster.warning('Please fill all the required field!');
+      return;
+    }
+    this.spinner.show();
+    var fValue = this.getFormValue() as DepositQueryCreateModel;
+    this.pService
+      .Submit(fValue)
+      .pipe(takeUntil(this.destroy$))
+      .subscribe((data) => {
+        this.spinner.hide();
+        if (data.Success) {
+          this.toaster.success('TRANSACTION SUCCESSFULLY DONE');
+          location.reload();
+        } else {
+          this.toaster.warning(data.Message);
+        }
+      });
+  }
+
+  onCancel(): void {
+    location.reload();
+  }
 }
-
-onCancel():void{
-  location.reload();
-}
-
-}
-
-

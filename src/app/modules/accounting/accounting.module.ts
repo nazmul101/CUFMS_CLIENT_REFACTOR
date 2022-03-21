@@ -142,6 +142,8 @@ import { YearEndReverseTransactionComponent } from './pages/year-end-reverse-tra
 import { YearEndPostTranscationComponent } from './pages/year-end-post-transcation/year-end-post-transcation.component';
 import { YeProfitLossAppropriationTransactionComponent } from './pages/ye-profit-loss-appropriation-transaction/ye-profit-loss-appropriation-transaction.component';
 import { GlAccountStatementReportsComponent } from './pages/reports/gl-account-statement-reports/gl-account-statement-reports.component';
+import { AccountLedgerBalanceSmsServiceComponent } from './pages/account-ledger-balance-sms-service/account-ledger-balance-sms-service.component';
+import { RebateVerifyListComponent } from './pages/year-closing-process/rebate-process/rebate-verify-list/rebate-verify-list.component';
 
 
 @NgModule({
@@ -285,6 +287,8 @@ import { GlAccountStatementReportsComponent } from './pages/reports/gl-account-s
     YearEndPostTranscationComponent,
     YeProfitLossAppropriationTransactionComponent,
     GlAccountStatementReportsComponent,
+    AccountLedgerBalanceSmsServiceComponent,
+    RebateVerifyListComponent,
   ],
   imports: [
     CommonModule,

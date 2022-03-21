@@ -10,7 +10,8 @@ import {
   ProcessPostModel, 
   ProcessResponse, 
   RebateResponse, 
-  RebateProcessPostModel } from '../models/year-closing-process.model';
+  RebateProcessPostModel, 
+  DebateVerifyAccounts} from '../models/year-closing-process.model';
 
 @Injectable({
   providedIn: 'root'
@@ -139,11 +140,25 @@ export class YearClosingProcessService {
         catchError(this.handleError)
       );
   }
+  public AllCalculation(accTypeId:number): Observable<RebateResponse> {
+    return this.httpClient.get<RebateResponse>(this.apiAction+`RebateIntProcess/AllCalculation?accTypeId=`+accTypeId).pipe(
+        catchError(this.handleError)
+      );
+  }
+  public GetVerifyList(accTypeId:number): Observable<DebateVerifyAccounts[]> {
+    return this.httpClient.get<DebateVerifyAccounts[]>(this.apiAction+`RebateIntProcess/GetVerifyList?accTypeId=`+accTypeId).pipe(
+        catchError(this.handleError)
+      );
+  }
   public PostRebateProcess(data:RebateProcessPostModel): Observable<ProcessResponse> {
     return this.httpClient.post<ProcessResponse>(this.apiAction+"RebateIntProcess/PostProcess",data).pipe(retry(1));
   }
   public ReverseRebatePosting(data:RebateProcessPostModel): Observable<ProcessResponse> {
     return this.httpClient.post<ProcessResponse>(this.apiAction+"RebateIntProcess/ReverseProcess",data).pipe(retry(1));
+  }
+
+  public VerifyRebateUpdate(data:DebateVerifyAccounts[]): Observable<ProcessResponse> {
+    return this.httpClient.post<ProcessResponse>(this.apiAction+"RebateIntProcess/VerifyRebateUpdate",data).pipe(retry(1));
   }
 
   private handleError(err: HttpErrorResponse) {

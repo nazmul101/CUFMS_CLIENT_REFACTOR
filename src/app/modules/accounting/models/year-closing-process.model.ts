@@ -132,3 +132,16 @@ export class RebateProcessPostModel{
     InterestParam?: RebateParameter
 }
 
+export class DebateVerifyAccounts{
+    VerifyFlag?:boolean
+    MemNo?:string
+    MemName?:string
+    AccNo?:string
+    AccDisbDate?:string
+    AccBalance?:number
+    PaidPrincipalAmt?:number
+    AccProduct?:number
+    RebateIntRate?:number
+    AccInterest?:number
+    TargetAccNo?:string
+}
