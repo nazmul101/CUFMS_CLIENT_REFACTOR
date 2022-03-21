@@ -18,6 +18,10 @@ export class SuretyRefundTransactionComponent implements OnInit {
   suretyRefundForm: FormGroup;
   loanMemberName: any;
   suretyMemberName: any;
+  showMessage: string;
+  CashCode: any;
+  CtrlPrmAutoVchFlag: any;
+  CtrlPrmCSAutoVchCtrl:any;
 
   constructor(
     private spinner: NgxSpinnerService,
@@ -30,6 +34,9 @@ export class SuretyRefundTransactionComponent implements OnInit {
 
   ngOnInit(): void {
     this.initializeForm();
+    this.showMessage = '';
+    this.loanMemberName = '';
+    this.suretyMemberName = '';
   }
 
   initializeForm(){
@@ -47,6 +54,12 @@ export class SuretyRefundTransactionComponent implements OnInit {
       SuretyMemType: new FormControl(""),
       LoanMemType: new FormControl(""),
     });
+
+    this.suretyReleaseService.loanSuretyRefundPageLoad().pipe(first()).subscribe((x:any)=>{
+      this.CashCode = x.CashCode;
+      this.CtrlPrmAutoVchFlag = x.CtrlPrmAutoVchFlag;
+      this.CtrlPrmCSAutoVchCtrl = x.CtrlPrmCSAutoVchCtrl;
+    })
   }
 
   loanMemberNoChange(){
@@ -85,6 +98,84 @@ export class SuretyRefundTransactionComponent implements OnInit {
         this.spinner.hide();
       })
     }
+  }
+
+  submitBtnClick(){
+    if(this.suretyRefundForm.value.SuretyMemberNo==''){
+      this.toaster.error("Enter surety member no.");
+    }
+    else if(this.suretyRefundForm.value.LoanMemberNo==''){
+      this.toaster.error("Enter loan member no.");
+    }
+    else{
+      this.spinner.show();
+      this.suretyReleaseService.loanSuretyRefundData(this.suretyRefundForm.value.SuretyMemberNo, this.suretyRefundForm.value.LoanMemberNo).pipe(first()).subscribe((x:any)=>{
+        console.log(x);
+        if(x.Success){
+          this.suretyRefundForm.controls['LoanApplicationNo'].setValue(x.LoanApplicationNo);
+          this.suretyRefundForm.controls['OutstandingBalance'].setValue(x.OutstandingBalance);
+          this.suretyRefundForm.controls['SuretyReleaseAmount'].setValue(x.SuretyAmount);
+          this.suretyRefundForm.controls['InterestAmount'].setValue(x.CreditIntAmount);
+          this.suretyRefundForm.controls['CorrespondingAccNo'].setValue(x.SuretyMemAccNo);
+          this.suretyRefundForm.controls['CorrespondingBalance'].setValue(x.SuretyMemAccBalance);
+          this.suretyRefundForm.controls['TotalTransactionAmt'].setValue(x.TotalCreditTrnAmount);
+          this.showMessage = x.ShowMessage;
+        }
+        this.spinner.hide();
+      })
+    }
+  }
+
+  btnUpdateClick(){
+    if(this.suretyRefundForm.value.SuretyMemberNo==''){
+      this.toaster.error("Enter surety member no.");
+    }
+    else if(this.suretyRefundForm.value.LoanMemberNo==''){
+      this.toaster.error("Enter loan member no.");
+    }
+    else if(this.suretyRefundForm.value.InputVoucherNo==''){
+      this.toaster.error("Please Input the voucher no.")
+    }
+    else if(this.suretyRefundForm.value.TotalTransactionAmt=='' || this.suretyRefundForm.value.TotalTransactionAmt=='0'){
+      this.toaster.error("Wrong Transaction Amount.")
+    }
+    else{
+      let data = {
+        CashCode:this.CashCode,
+        CtrlPrmAutoVchFlag:this.CtrlPrmAutoVchFlag,
+        CtrlPrmCSAutoVchCtrl:this.CtrlPrmCSAutoVchCtrl,
+        VoucherNo:this.suretyRefundForm.value.InputVoucherNo,
+        SuretyMemNo:this.suretyRefundForm.value.SuretyMemberNo,
+        LoanMemNo:this.suretyRefundForm.value.LoanMemberNo,
+        CorrAccNo:this.suretyRefundForm.value.CorrespondingAccNo,
+        LoanApplicationNo:this.suretyRefundForm.value.LoanApplicationNo,
+        SuretyAmount:this.suretyRefundForm.value.SuretyReleaseAmount,
+        CreditIntAmount:this.suretyRefundForm.value.InterestAmount,
+      }
+      this.spinner.show();
+      this.suretyReleaseService.loanSuretyRefundUpdateData(data).pipe(first()).subscribe((x:any)=>{
+        console.log(x);
+        if(x.Success){
+          this.toaster.success(x.Message);
+          this.ngOnInit();
+        }
+        else{
+          this.toaster.error(x.Message);
+        }
+        this.spinner.hide();
+      })
+    }
+  }
+
+  CalculateTotalTransactionAmount() {
+    var amt = 0;
+    var nSuretyAmount = this.suretyRefundForm.value.SuretyReleaseAmount;
+    var nCreditIntAmount = this.suretyRefundForm.value.InterestAmount;
+
+    var nTotalCreditTrnAmount = 0;
+
+    nTotalCreditTrnAmount = parseFloat(nSuretyAmount) + parseFloat(nCreditIntAmount);
+    this.suretyRefundForm.controls['TotalTransactionAmt'].setValue(nTotalCreditTrnAmount);
   }
 
 }

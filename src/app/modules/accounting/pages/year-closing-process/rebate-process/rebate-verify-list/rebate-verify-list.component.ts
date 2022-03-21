@@ -6,6 +6,7 @@ import { takeUntil } from 'rxjs/operators';
 import { DebateVerifyAccounts, RebateProcessPostModel } from 'src/app/modules/accounting/models/year-closing-process.model';
 import { YearClosingProcessService } from 'src/app/modules/accounting/services/year-closing-process.service';
 import { NgxSpinnerService } from 'ngx-spinner';
+import { ToastrService } from 'ngx-toastr';
 
 @Component({
   selector: 'app-rebate-verify-list',
@@ -22,6 +23,7 @@ export class RebateVerifyListComponent implements OnInit,OnDestroy {
   
   constructor(private pService: YearClosingProcessService, 
     private spinner: NgxSpinnerService,
+    private toaster: ToastrService,
     public activeModal: NgbActiveModal) { }
 
   ngOnInit(): void {
@@ -42,7 +44,11 @@ export class RebateVerifyListComponent implements OnInit,OnDestroy {
   }
 
   onVerifyUpdate():void{
-    console.log(this.accountList);
+    this.spinner.show();
+    this.pService.VerifyRebateUpdate(this.accountList).pipe(takeUntil(this.destroy$)).subscribe((data) => {
+      this.toaster.success('Successfully updated!');
+        this.spinner.hide();
+      });
   }
 
 }
