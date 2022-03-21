@@ -118,6 +118,7 @@ import { CashCollectionReportByACTypeComponent } from './pages/reports/cash-coll
 import { YearEndReverseTransactionComponent } from './pages/year-end-reverse-transaction/year-end-reverse-transaction.component';
 import { YearEndPostTranscationComponent } from './pages/year-end-post-transcation/year-end-post-transcation.component';
 import { YeProfitLossAppropriationTransactionComponent } from './pages/ye-profit-loss-appropriation-transaction/ye-profit-loss-appropriation-transaction.component';
+import { GlAccountStatementReportsComponent } from './pages/reports/gl-account-statement-reports/gl-account-statement-reports.component';
 
 const routes: Routes = [
   { path: '', component: AccountingComponent },
@@ -502,6 +503,10 @@ const routes: Routes = [
   { path: 'reverse-ye-gl-transactions', component:YearEndReverseTransactionComponent},
   { path: 'post-ye-gl-transactions', component:YearEndPostTranscationComponent },
   { path: 'ye-profit-&-loss-appropriation-transaction', component:YeProfitLossAppropriationTransactionComponent },
+  {
+    path:'account-statement-reports',
+    component:GlAccountStatementReportsComponent
+  },
 ];
 
 @NgModule({
