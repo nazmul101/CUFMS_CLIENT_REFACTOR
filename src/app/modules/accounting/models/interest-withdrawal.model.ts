@@ -27,6 +27,7 @@ export class InterestWithdrawDataModel{
     AccProductGLCode?:number
     AccTypeClass?:number
     AccountNo?:string
+    OldAccountNo?:number
     CorrAccountNo?:string
     Transactions?: IInterestTransactionModel[]
     HasMultipleAccount?:boolean
