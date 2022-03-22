@@ -84,35 +84,40 @@ export class LoanApplicationRejectComponent implements OnInit {
   applicationNoChange(){
     this.rejectLoanAccService.applicationNoChange(this.editLoanAccountForm.value.ApplicationNo).pipe(first()).subscribe((x:any)=>{
       console.log(x);
-      this.editLoanAccountForm.controls['MemberNo'].setValue(x.MemberNo);
-      this.editLoanAccountForm.controls['AccountType'].setValue(x.AccType);
-      this.editLoanAccountForm.controls['AccTypeDesc'].setValue(x.AccTypeDesc);
-      this.editLoanAccountForm.controls['AccountNo'].setValue(x.AccountNo);
-      this.editLoanAccountForm.controls['OpenDate'].setValue(x.OpenDate);
-      this.editLoanAccountForm.controls['Status'].setValue(x.Stat);
-      this.editLoanAccountForm.controls['LedgerBalance'].setValue(x.Balance);
-      this.editLoanAccountForm.controls['SanctionDate'].setValue(x.SancDate);
-      this.editLoanAccountForm.controls['LoanGraceMonth'].setValue(x.LoanGrace);
-      this.editLoanAccountForm.controls['DisbursementDate'].setValue(x.DisbDate);
-      this.editLoanAccountForm.controls['SanctionAmount'].setValue(x.SancAmount);
-      this.editLoanAccountForm.controls['LoanExpiryDate'].setValue(x.LoanExpiryDate);
-      this.editLoanAccountForm.controls['DisburesementAmount'].setValue(x.DisbAmount);
-      this.editLoanAccountForm.controls['LastTransactionDate'].setValue(x.LastTrnDate);
-      this.editLoanAccountForm.controls['NoOfInstallment'].setValue(x.NoInstl);
-      this.editLoanAccountForm.controls['InterestRate'].setValue(x.IntRate);
-      this.editLoanAccountForm.controls['InstallmentAmount'].setValue(x.InstlAmount);
-      this.editLoanAccountForm.controls['LoanCalMethod'].setValue(x.LoanCalMethod);
-      this.editLoanAccountForm.controls['LastInstallmentAmount'].setValue(x.LastInstlAmount);
-      this.editLoanAccountForm.controls['FirstInstallmentDate'].setValue(x.FirstInstlDate);
-      this.editLoanAccountForm.controls['SecondInstallmentDate'].setValue(x.SecondInstlDate);
-      this.editLoanAccountForm.controls['ODPeriod'].setValue(x.Period);
-      this.editLoanAccountForm.controls['LoanSuretyMemberNo'].setValue(x.SuretyMemNumber);
-      this.editLoanAccountForm.controls['SuretyMemName'].setValue(x.SuretyMemName);
-      this.editLoanAccountForm.controls['CorrAccountNo'].setValue(x.CorrAccNo);
-      this.editLoanAccountForm.controls['AutoTrfCorrAC'].setValue(x.AutoTrf);
-      this.editLoanAccountForm.controls['OldAccountNo'].setValue(x.OldAccountNo);
-      this.editLoanAccountForm.controls['SMSService'].setValue(x.SMSService);
-      this.editLoanAccountForm.controls['RebatePaid'].setValue(x.RebateService);
+      if(x.Success){
+        this.editLoanAccountForm.controls['MemberNo'].setValue(x.MemberNo);
+        this.editLoanAccountForm.controls['AccountType'].setValue(x.AccType);
+        this.editLoanAccountForm.controls['AccTypeDesc'].setValue(x.AccTypeDesc);
+        this.editLoanAccountForm.controls['AccountNo'].setValue(x.AccountNo);
+        this.editLoanAccountForm.controls['OpenDate'].setValue(x.OpenDate);
+        this.editLoanAccountForm.controls['Status'].setValue(x.Stat);
+        this.editLoanAccountForm.controls['LedgerBalance'].setValue(x.Balance);
+        this.editLoanAccountForm.controls['SanctionDate'].setValue(x.SancDate);
+        this.editLoanAccountForm.controls['LoanGraceMonth'].setValue(x.LoanGrace);
+        this.editLoanAccountForm.controls['DisbursementDate'].setValue(x.DisbDate);
+        this.editLoanAccountForm.controls['SanctionAmount'].setValue(x.SancAmount);
+        this.editLoanAccountForm.controls['LoanExpiryDate'].setValue(x.LoanExpiryDate);
+        this.editLoanAccountForm.controls['DisburesementAmount'].setValue(x.DisbAmount);
+        this.editLoanAccountForm.controls['LastTransactionDate'].setValue(x.LastTrnDate);
+        this.editLoanAccountForm.controls['NoOfInstallment'].setValue(x.NoInstl);
+        this.editLoanAccountForm.controls['InterestRate'].setValue(x.IntRate);
+        this.editLoanAccountForm.controls['InstallmentAmount'].setValue(x.InstlAmount);
+        this.editLoanAccountForm.controls['LoanCalMethod'].setValue(x.LoanCalMethod);
+        this.editLoanAccountForm.controls['LastInstallmentAmount'].setValue(x.LastInstlAmount);
+        this.editLoanAccountForm.controls['FirstInstallmentDate'].setValue(x.FirstInstlDate);
+        this.editLoanAccountForm.controls['SecondInstallmentDate'].setValue(x.SecondInstlDate);
+        this.editLoanAccountForm.controls['ODPeriod'].setValue(x.Period);
+        this.editLoanAccountForm.controls['LoanSuretyMemberNo'].setValue(x.SuretyMemNumber);
+        this.editLoanAccountForm.controls['SuretyMemName'].setValue(x.SuretyMemName);
+        this.editLoanAccountForm.controls['CorrAccountNo'].setValue(x.CorrAccNo);
+        this.editLoanAccountForm.controls['AutoTrfCorrAC'].setValue(x.AutoTrf);
+        this.editLoanAccountForm.controls['OldAccountNo'].setValue(x.OldAccountNo);
+        this.editLoanAccountForm.controls['SMSService'].setValue(x.SMSService);
+        this.editLoanAccountForm.controls['RebatePaid'].setValue(x.RebateService);
+      }
+      else{
+        this.toaster.error(x.Message);
+      }
     })
   }
 
@@ -141,5 +146,5 @@ export class LoanApplicationRejectComponent implements OnInit {
   exitPage(){
     this.router.navigate(['accounting/']);
   }
- 
+
 }
