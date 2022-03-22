@@ -27,7 +27,7 @@
             <div class="form-group row">
                 <label class="col-md-3 col-form-label">A/C Type:<span class="text-danger">*</span></label>
                 <div class="col-md-2">
-                    <input type="text" appOnlyNumber class="form-control" formControlName="AccType">
+                    <input type="text" appOnlyNumber class="form-control" (change)="accTypeChange()" formControlName="AccType">
                 </div>
                 <div class="col-md-5">
                     <select class="form-control pt-0" formControlName="AccType" (change)="accTypeChange()">

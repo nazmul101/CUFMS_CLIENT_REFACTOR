@@ -112,8 +112,10 @@ export class YearClosingProcessService {
         catchError(this.handleError)
       );
   }
-  public CalculateShareProtectionProcess(data:ProcessPostModel): Observable<CalculationStatusModel[]> {
-    return this.httpClient.post<CalculationStatusModel[]>(this.apiAction+"ShareProtectionIntProcess/CalculateProcess",data).pipe(retry(1));
+  public CalculateShareProtectionProcess(accType:number): Observable<CalculationStatusModel[]> {
+    return this.httpClient.get<CalculationStatusModel[]>(this.apiAction+`ShareProtectionIntProcess/CalculateProcess?accTypeId=`+accType).pipe(
+      catchError(this.handleError)
+    );
   }
 
   public PostShareProtectionProcess(data:ProcessPostModel): Observable<ProcessResponse> {

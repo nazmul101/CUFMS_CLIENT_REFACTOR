@@ -87,8 +87,8 @@ export class DividendProcessComponent implements OnInit,OnDestroy {
   onCalculation():void{
     if (confirm("Are you sure?")){
       this.spinner.show();
-      var formValue = this.setupForm.value;
-      this.pService.CalculateDividendProcess(formValue.AccountTypeId).pipe(takeUntil(this.destroy$)).subscribe((data) => {
+      var formValue = this.setupForm.value as ProcessPostModel;
+      this.pService.CalculateDividendProcess(formValue).pipe(takeUntil(this.destroy$)).subscribe((data) => {
        this.calculationStatusList=data;
        this.spinner.hide();
        this.toaster.success("Calculation Done");

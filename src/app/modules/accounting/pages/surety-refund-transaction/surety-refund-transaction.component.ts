@@ -1,8 +1,6 @@
 import { DatePipe } from '@angular/common';
 import { Component, OnInit } from '@angular/core';
 import { FormGroup, FormControl } from '@angular/forms';
-import { Router } from '@angular/router';
-import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { NgxSpinnerService } from 'ngx-spinner';
 import { ToastrService } from 'ngx-toastr';
 import { first } from 'rxjs/operators';
@@ -25,9 +23,7 @@ export class SuretyRefundTransactionComponent implements OnInit {
 
   constructor(
     private spinner: NgxSpinnerService,
-    private modalService: NgbModal,
     private toaster: ToastrService,
-    private router: Router,
     private suretyReleaseService: SuretyReleaseTransactionService,
     public datepipe: DatePipe,
   ) { }

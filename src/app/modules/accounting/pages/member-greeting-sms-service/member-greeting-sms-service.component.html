@@ -1,0 +1,49 @@
+<app-accounting-wrapper>
+  <form [formGroup]='greetingSMSForm'>
+      <div class="mx-auto border col-md-7 main-container">
+          <p class="mt-1 bg-dark title">
+            Account Ledger Balance SMS Service</p>
+            <div class="form-row ml-0 mt-2 col-md-11">
+              <input type="checkbox" class="ml-3 pl-5 mt-1" checked (change)="changeCheckCollector()">
+              <label class="col-md-3 pr-0">Collector Code:</label>
+              <div class="form-group col-md-8 d-flex mt-0 pt-0">
+                  <input type="text" formControlName="CollectorCode" (change)="collectorCodeChange()"  appOnlyNumberWithoutDecimal class="form-control mt-0 pt-0">
+                  <select class="form-control pt-0 ml-2 col-md-7" (change)="collectorCodeChange()"  formControlName="CollectorCode">
+                    <option value="0">-Select-</option>
+                    <option *ngFor="let item of collectorCodeList" [value]="item.Id">{{item.Description}}
+                    </option>
+                  </select>
+              </div>
+          </div>
+          <div class="form-row ml-0 mt-2 col-md-11">
+              <input type="checkbox" class="ml-3 pl-5 mt-1" checked (change)="changeCheckCollector()">
+              <label class="col-md-3 pr-0">Collector Code:</label>
+              <div class="form-group col-md-8 d-flex mt-0 pt-0">
+                  <input type="text" formControlName="CollectorCode" (change)="collectorCodeChange()"  appOnlyNumberWithoutDecimal class="form-control mt-0 pt-0">
+                  <select class="form-control pt-0 ml-2 col-md-7" (change)="collectorCodeChange()"  formControlName="CollectorCode">
+                    <option value="0">-Select-</option>
+                    <option *ngFor="let item of collectorCodeList" [value]="item.Id">{{item.Description}}
+                    </option>
+                  </select>
+              </div>
+          </div>
+          <div class="form-row ml-0 mt-2 col-md-11">
+              <input type="checkbox" class="ml-3 pl-5 mt-1" checked (change)="changeCheckGroup()">
+              <label class="col-md-3 pr-0">Group Name:</label>
+              <div class="form-group  col-md-8 d-flex mt-0 pt-0">
+                  <input type="text" formControlName="GroupName" (change)="groupCodeChange()" appOnlyNumberWithoutDecimal class="form-control mt-0 pt-0">
+                  <select class="form-control pt-0 ml-2 col-md-7" (change)="groupCodeChange()" formControlName="GroupName">
+                    <option value="0">-Select-</option>
+                    <option *ngFor="let item of groupNameList" [value]="item.Id">{{item.Description}}
+                    </option>
+                  </select>
+              </div>
+        </div>
+
+      </div>
+
+
+
+
+  </form>
+</app-accounting-wrapper>

@@ -102,6 +102,7 @@ export class CsLoanRescheduleComponent implements OnInit {
     }
   }
   accTypeChange(){
+    console.log('coming to acc type change')
     if(this.csLoanReScheduleForm.value.MemberNo==''){
       this.toaster.error("Please enter Member No.");
     }
@@ -118,26 +119,31 @@ export class CsLoanRescheduleComponent implements OnInit {
           }
           this.csLoanReScheduleService.LoanReScheduleAccTypeChng(val).pipe(first()).subscribe((x:any)=>{
             console.log(x);
-            this.csLoanReScheduleForm.controls['AccountNo'].setValue(x.AccNo);
-            this.csLoanReScheduleForm.controls['LoanAppNo'].setValue(x.AccNoData.AccInfo.LoanAppNo);
-            this.csLoanReScheduleForm.controls['LoanCalMethod'].setValue(x.AccNoData.AccInfo.LoanCalMethod);
-            this.csLoanReScheduleForm.controls['LoanBalanceAmount'].setValue(x.AccNoData.AccInfo.LoanBalance);
-            this.csLoanReScheduleForm.controls['InstallmentAmount'].setValue(x.AccNoData.AccInfo.InstlAmt);
-            this.csLoanReScheduleForm.controls['DueInterestAmount'].setValue(x.AccNoData.DefaulterInfo.DueIntAmt);
-            this.csLoanReScheduleForm.controls['LastInstallmentAmt'].setValue(x.AccNoData.AccInfo.LastInstlAmt);
-            this.csLoanReScheduleForm.controls['DuePenaltyAmount'].setValue(x.AccNoData.DefaulterInfo.DuePenalAmt);
-            this.csLoanReScheduleForm.controls['NoOfInstallment'].setValue(x.AccNoData.AccInfo.NoInstl);
-            this.csLoanReScheduleForm.controls['TotalReScheduleAmount'].setValue(x.AccNoData.TotalReScheduleAmt);
-            this.csLoanReScheduleForm.controls['InterestRate'].setValue(x.AccNoData.AccInfo.InterestRate);
-            //this.csLoanReScheduleForm.controls['NewNoOfInstallment'].setValue(x.AccNoData.AccInfo.NewInterestRate);
-            this.csLoanReScheduleForm.controls['NewInterestRate'].setValue(x.AccNoData.AccInfo.InterestRate);
-            this.csLoanReScheduleForm.controls['ReScheduleDate'].setValue(this.procDate);
-            this.depositGuarantorData = x.AccNoData.DepositGuarantorList;
-            this.shareGuarantorData = x.AccNoData.ShareGuarantorList;
-            this.propertyGuarantorData = x.AccNoData.PropertyGuarantorList;
-            this.depositMode = x.DepositMode;
-            this.weeklyDay = x.WeeklyDay;
-            this.accTypeClass = x.AccTypeClass;
+            if(x.Success){
+              this.csLoanReScheduleForm.controls['AccountNo'].setValue(x.AccNo);
+              this.csLoanReScheduleForm.controls['LoanAppNo'].setValue(x.AccNoData.AccInfo.LoanAppNo);
+              this.csLoanReScheduleForm.controls['LoanCalMethod'].setValue(x.AccNoData.AccInfo.LoanCalMethod);
+              this.csLoanReScheduleForm.controls['LoanBalanceAmount'].setValue(x.AccNoData.AccInfo.LoanBalance);
+              this.csLoanReScheduleForm.controls['InstallmentAmount'].setValue(x.AccNoData.AccInfo.InstlAmt);
+              this.csLoanReScheduleForm.controls['DueInterestAmount'].setValue(x.AccNoData.DefaulterInfo.DueIntAmt);
+              this.csLoanReScheduleForm.controls['LastInstallmentAmt'].setValue(x.AccNoData.AccInfo.LastInstlAmt);
+              this.csLoanReScheduleForm.controls['DuePenaltyAmount'].setValue(x.AccNoData.DefaulterInfo.DuePenalAmt);
+              this.csLoanReScheduleForm.controls['NoOfInstallment'].setValue(x.AccNoData.AccInfo.NoInstl);
+              this.csLoanReScheduleForm.controls['TotalReScheduleAmount'].setValue(x.AccNoData.TotalReScheduleAmt);
+              this.csLoanReScheduleForm.controls['InterestRate'].setValue(x.AccNoData.AccInfo.InterestRate);
+              //this.csLoanReScheduleForm.controls['NewNoOfInstallment'].setValue(x.AccNoData.AccInfo.NewInterestRate);
+              this.csLoanReScheduleForm.controls['NewInterestRate'].setValue(x.AccNoData.AccInfo.InterestRate);
+              this.csLoanReScheduleForm.controls['ReScheduleDate'].setValue(this.procDate);
+              this.depositGuarantorData = x.AccNoData.DepositGuarantorList;
+              this.shareGuarantorData = x.AccNoData.ShareGuarantorList;
+              this.propertyGuarantorData = x.AccNoData.PropertyGuarantorList;
+              this.depositMode = x.DepositMode;
+              this.weeklyDay = x.WeeklyDay;
+              this.accTypeClass = x.AccTypeClass;
+            }
+            else{
+              this.toaster.error(x.Message);
+            }
           })
         }
         else{
