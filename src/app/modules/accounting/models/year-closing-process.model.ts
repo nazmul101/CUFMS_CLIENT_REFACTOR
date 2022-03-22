@@ -42,7 +42,7 @@ export class InterestParamModel{
     GlCreditCode ?:string
     GlDebitCodeDesc?:string
     GlCreditCodeDesc ?:string
-    PrmAccProcFees ?:string
+    PrmAccProcFees ?:number
     PrmAccProcFeesFlag ?:string
     SCGlDebitCode ?:string
     SCGlCreditCode ?:string
@@ -144,4 +144,9 @@ export class DebateVerifyAccounts{
     RebateIntRate?:number
     AccInterest?:number
     TargetAccNo?:string
+}
+
+export interface ServiceChargeResponse{
+    StatusData?:CalculationStatusModel[]
+    Data?: RebateParameter
 }

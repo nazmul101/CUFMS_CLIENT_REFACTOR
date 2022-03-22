@@ -113,6 +113,7 @@ export class ParameterMaintenanceDividendCalculationComponent implements OnInit 
       }
       else{
         this.DividendCalculationForm.controls['ShareProtGLDesc'].setValue(x.Description);
+        this.DividendCalculationForm.controls['ShareProtGLCode'].setValue(x.Id);
       }
     })
   }

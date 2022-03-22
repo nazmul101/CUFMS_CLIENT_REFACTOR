@@ -172,9 +172,14 @@ export class JournalReportComponent implements OnInit, OnDestroy {
     value: any,
     collection: IdDescription[]
   ): number {
-    let selected = collection.find((x) => x.Id == value);
-    if (selected != undefined) {
-      return selected.Id;
+    let selectedCode;
+    if(value.length == 6){
+      selectedCode = collection.find(x=> x.Id.toString().slice(2,8) == value);
+    }else if(value.length == 8){
+      selectedCode = collection.find(x=> x.Id == value);
+    }
+    if (selectedCode != undefined) {
+      return selectedCode.Id;
     } else {
       this.toastr.error('Invalid GL Code!', 'Error');
       this.LoanDisbursementForm.patchValue({
@@ -182,7 +187,7 @@ export class JournalReportComponent implements OnInit, OnDestroy {
         AccTypeCode: '',
       });
     }
-    return selected.Id;
+    return selectedCode.Id;
   }
 
   onChangeAccType(event: any) {

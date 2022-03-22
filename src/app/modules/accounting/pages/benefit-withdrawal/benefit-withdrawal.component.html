@@ -114,10 +114,10 @@
                         <input class="form-control" readonly formControlName="GLAccDesc">
                       </div>
                       <div class="col-md-4">
-                        <input class="form-control" formControlName="PayTypeDes" (change)="onItemChange(i, item)">
+                        <input id="{{ 'PayTypeDes' + i }}" class="form-control" formControlName="PayTypeDes" (change)="onItemChange(i, item)" (keydown)="onPayTypeDesEnterHandler($event,i,item)">
                       </div>
                       <div class="col-md-2">
-                        <input class="form-control" type="text" formControlName="TrnAmount" (change)="onItemChange(i, item)">
+                        <input id="{{ 'TrnAmount' + i }}" class="form-control" type="text" formControlName="TrnAmount" (change)="onItemChange(i, item)">
                       </div>
                       
                     </div>
