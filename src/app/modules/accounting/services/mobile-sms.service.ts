@@ -12,4 +12,17 @@ export class MobileSmsService {
   public SMSMemberBalanceLedgerPageLoad(){
     return this.httpClient.get(createUrl(`Accounting/SMSMemberBalanceLedgerBalance/PageLoad`));
   }
+
+  public accLedBalCollectorCodeChangeData(data:any){
+    return this.httpClient.get(createUrl(`Accounting/SMSMemberBalanceLedgerBalance/AccLedBalCollectorCodeChangeData?collectorCode=`+data));
+  }
+
+  public AccLedBalSMSGenerate(body:any) {
+    return this.httpClient.post(createUrl(`Accounting/SMSMemberBalanceLedgerBalance/AccLedBalSMSGenerate`), body);
+  }
+
+  public AccLedBalSMSSend(data:any) {
+    return this.httpClient.get(createUrl(`Accounting/SMSMemberBalanceLedgerBalance/AccLedBalSMSSend?accountList=`+data));
+    //return this.httpClient.post(createUrl(`Accounting/SMSMemberBalanceLedgerBalance/AccLedBalSMSSend`), body);
+  }
 }
