@@ -147,6 +147,14 @@ export class AccountOpeningMaintenanceComponent implements OnInit, OnDestroy {
       }
     });
   }
+  keyPress(event: any) {
+    const pattern = /[0-9\+\-\, ]/;
+
+    let inputChar = String.fromCharCode(event.charCode);
+    if (event.keyCode != 8 && !pattern.test(inputChar)) {
+      event.preventDefault();
+    }
+  }
   CorrAccChangeHandler = (e)=>{
     var fValue = this.accountOpenForm.value as IAccountOpenCreate;
     if (!fValue.MemberNo) {
