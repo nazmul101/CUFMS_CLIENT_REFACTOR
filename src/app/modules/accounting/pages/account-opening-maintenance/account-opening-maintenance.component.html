@@ -154,7 +154,7 @@
             <div *ngIf="accountViewModel.ShowCorrAccount" class="form-group row">
               <label class="col-md-3 col-form-label">Corr. Account No.:</label>
               <div class="col-md-4">
-                <input type="text" class="form-control" formControlName="CorrAccountNo" (focusout)="CorrAccChangeHandler($event)"/>
+                <input type="text" class="form-control" formControlName="CorrAccountNo" (focusout)="CorrAccChangeHandler($event)" (keypress)="keyPress($event)"/>
               </div>
               <div class="col-md-4">
                 <input type="text" class="form-control" disabled formControlName="CorrAccountDescriptipn" />

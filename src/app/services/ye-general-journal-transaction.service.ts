@@ -15,6 +15,9 @@ export class YeGeneralJournalTransactionService {
   public generalJournalGLCodeFind(data:any){
     return this.httpClient.get(createUrl(`Accounting/SpecialFunction/GLYearEndJournalTransaction/GLAccFind?accNo=`+data));
   }
+  public generalJournalGLCodeInfo(glcode:number){
+    return this.httpClient.get(createUrl(`Accounting/SpecialFunction/GLYearEndJournalTransaction/GetGLAccInfo?GLCode=`+glcode));
+  }
   public generalJournalAddAndGetTempData(data:any){
     return this.httpClient.post(createUrl(`Accounting/SpecialFunction/GLYearEndJournalTransaction/AddAndDepositTrnTempData`),data);
   }

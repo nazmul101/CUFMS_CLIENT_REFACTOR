@@ -158,7 +158,6 @@ export class JournalReportComponent implements OnInit, OnDestroy {
 
   onChangeAccTypeCode(event: any) {
     let AccTypeCodeId = this.LoanDisbursementForm.controls['AccTypeCode'].value;
-    console.log(AccTypeCodeId);
     if (AccTypeCodeId) {
       this.LoanDisbursementForm.patchValue({
         AccType: this.getSelectedItemIDAccType(
@@ -172,22 +171,24 @@ export class JournalReportComponent implements OnInit, OnDestroy {
     value: any,
     collection: IdDescription[]
   ): number {
-    let selected = collection.find((x) => x.Id == value);
-    if (selected != undefined) {
-      return selected.Id;
-    } else {
+    let selectedCode;
+    if(value.length == 6){
+      selectedCode = collection.find(x=> x.Id.toString().slice(2,8) == value);
+    }else if(value.length == 8){
+      selectedCode = collection.find(x=> x.Id == value);
+    }else {
       this.toastr.error('Invalid GL Code!', 'Error');
       this.LoanDisbursementForm.patchValue({
         AccType: 0,
         AccTypeCode: '',
       });
     }
-    return selected.Id;
+    this.LoanDisbursementForm.controls['AccTypeCode'].setValue(selectedCode.Id);
+    return selectedCode.Id;
   }
 
-  onChangeAccType(event: any) {
+  onChangeAccType(event: any) { 
     let AccTypeId = this.LoanDisbursementForm.controls['AccType'].value;
-    console.log(AccTypeId);
     if (AccTypeId) {
       this.LoanDisbursementForm.patchValue({
         AccTypeCode: AccTypeId,
@@ -197,7 +198,6 @@ export class JournalReportComponent implements OnInit, OnDestroy {
 
   // events Trn.Type
   checkIsAllTrnTypeValue(e) {
-    console.log(e);
     if (e) {
       this.chbIsAllTrnTypeStatus = true;
       this.IsTrnTypeDisabled = true;
@@ -212,7 +212,6 @@ export class JournalReportComponent implements OnInit, OnDestroy {
   onChangeTrnTypeCode(event: any) {
     let CollectorCodeId = this.LoanDisbursementForm.controls['TrnTypeCode']
       .value;
-    console.log(CollectorCodeId);
     if (CollectorCodeId) {
       this.LoanDisbursementForm.patchValue({
         TrnType: this.getSelectedItemIDCollector(

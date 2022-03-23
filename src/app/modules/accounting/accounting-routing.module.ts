@@ -120,6 +120,7 @@ import { YearEndPostTranscationComponent } from './pages/year-end-post-transcati
 import { YeProfitLossAppropriationTransactionComponent } from './pages/ye-profit-loss-appropriation-transaction/ye-profit-loss-appropriation-transaction.component';
 import { GlAccountStatementReportsComponent } from './pages/reports/gl-account-statement-reports/gl-account-statement-reports.component';
 import { AccountLedgerBalanceSmsServiceComponent } from './pages/account-ledger-balance-sms-service/account-ledger-balance-sms-service.component';
+import { MemberGreetingSmsServiceComponent } from './pages/member-greeting-sms-service/member-greeting-sms-service.component';
 
 const routes: Routes = [
   { path: '', component: AccountingComponent },
@@ -508,7 +509,8 @@ const routes: Routes = [
     path:'account-statement-reports',
     component:GlAccountStatementReportsComponent
   },
-  { path: 'sms-members-ledger-balance', component:AccountLedgerBalanceSmsServiceComponent }
+  { path: 'sms-members-ledger-balance', component: AccountLedgerBalanceSmsServiceComponent },
+  { path: 'sms-greetings-service', component: MemberGreetingSmsServiceComponent }
 ];
 
 @NgModule({

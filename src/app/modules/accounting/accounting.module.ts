@@ -144,6 +144,7 @@ import { YeProfitLossAppropriationTransactionComponent } from './pages/ye-profit
 import { GlAccountStatementReportsComponent } from './pages/reports/gl-account-statement-reports/gl-account-statement-reports.component';
 import { AccountLedgerBalanceSmsServiceComponent } from './pages/account-ledger-balance-sms-service/account-ledger-balance-sms-service.component';
 import { RebateVerifyListComponent } from './pages/year-closing-process/rebate-process/rebate-verify-list/rebate-verify-list.component';
+import { MemberGreetingSmsServiceComponent } from './pages/member-greeting-sms-service/member-greeting-sms-service.component';
 
 
 @NgModule({
@@ -289,6 +290,7 @@ import { RebateVerifyListComponent } from './pages/year-closing-process/rebate-p
     GlAccountStatementReportsComponent,
     AccountLedgerBalanceSmsServiceComponent,
     RebateVerifyListComponent,
+    MemberGreetingSmsServiceComponent,
   ],
   imports: [
     CommonModule,

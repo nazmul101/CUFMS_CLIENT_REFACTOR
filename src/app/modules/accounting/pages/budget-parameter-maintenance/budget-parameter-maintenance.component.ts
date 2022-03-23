@@ -30,7 +30,8 @@ export class BudgetParameterMaintenanceComponent implements OnInit {
   }
   initializeForm(){
     this.BudgetParameterForm = new FormGroup({
-      GlCode: new FormControl("0"),
+      GlCode: new FormControl(""),
+      GlCodeDesc: new FormControl("0"),
       JulyCr: new FormControl(""),
       AugustCr: new FormControl(""),
       SeptemberCr: new FormControl(""),
@@ -93,10 +94,17 @@ export class BudgetParameterMaintenanceComponent implements OnInit {
   }
 
   selectChangeHandler(data:any){
-    let selectedCode = this.loadData.AccTypeList.find(x=> x.AccTypeCode==data.target.value);
+    let selectedCode;
+    if(data.target.value.length == 6){
+      selectedCode = this.loadData.AccTypeList.find(x=> x.AccTypeCode.toString().slice(2,8) == data.target.value);
+    }else if(data.target.value.length == 8){
+      selectedCode = this.loadData.AccTypeList.find(x=> x.AccTypeCode==data.target.value);
+    }
+    
     if(selectedCode){
-      this.BudgetParameterForm.controls['GlCode'].setValue(data.target.value);
-      this.budgetParameterService.GetBudgetParameterAccTypeChangeData(data.target.value).pipe(first()).subscribe((x:any)=>{
+      this.BudgetParameterForm.controls['GlCode'].setValue(selectedCode.AccTypeCode);
+      this.BudgetParameterForm.controls['GlCodeDesc'].setValue(selectedCode.AccTypeCode);
+      this.budgetParameterService.GetBudgetParameterAccTypeChangeData(selectedCode.AccTypeCode).pipe(first()).subscribe((x:any)=>{
         console.log(x);
         this.BudgetParameterForm.controls['GlCode'].setValue(x.GlCode);
         this.BudgetParameterForm.controls['JulyCr'].setValue(x.JulyCr);
@@ -144,6 +152,7 @@ export class BudgetParameterMaintenanceComponent implements OnInit {
     }
     else{
       if(data.target.value!='') this.toastr.error("GL Code is not valid!", "Error");
+      this.initializeForm();
     }
   }
 

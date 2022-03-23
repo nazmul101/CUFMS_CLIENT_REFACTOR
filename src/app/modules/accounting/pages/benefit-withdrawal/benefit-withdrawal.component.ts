@@ -151,6 +151,7 @@ export class BenefitWithdrawalComponent implements OnInit, OnDestroy {
         }
         this.detailsData = data;
         this.interestWithdrawalForm.controls['MemType'].setValue(data.MemType);
+        this.interestWithdrawalForm.controls['OldAccountNo'].setValue(data.OldAccountNo);
         this.accountDetailsData = data.AccountDetails;
         this.interestWithdrawalForm.controls['AccountNo'].setValue(
           data.AccountDetails.AccountNo
@@ -229,13 +230,17 @@ export class BenefitWithdrawalComponent implements OnInit, OnDestroy {
           this.toaster.warning(data.Message);
           return;
         }
-        console.log('amount====', data.Transactions[0].TrnAmount);
         this.detailsData.Transactions = data.Transactions;
         this.ReloadTransactions(data.Transactions);
         this.TrnAmount = data.Transactions[0].TrnAmount;
+        setTimeout(()=> document.getElementById(`PayTypeDes${0}`).focus(),100)
       });
   }
 
+  onPayTypeDesEnterHandler(e: KeyboardEvent, i: number, item: FormGroup){
+    if (e.keyCode != 13) return;
+    setTimeout(() => document.getElementById(`TrnAmount${0}`).focus(), 100);
+  }
   onAccountNoSelect(value: string): void {
     this.spinner.show();
     this.pService
@@ -244,9 +249,8 @@ export class BenefitWithdrawalComponent implements OnInit, OnDestroy {
       .subscribe((data) => {
         this.spinner.hide();
         this.accountDetailsData = data;
-        this.interestWithdrawalForm.controls['AccountNo'].setValue(
-          data.AccountNo
-        );
+        this.interestWithdrawalForm.controls['AccountNo'].setValue(data.AccountNo);
+        this.interestWithdrawalForm.controls['OldAccountNo'].setValue(data.OldAccountNo);
         this.detailsData.HasMultipleAccount = false;
       });
   }
