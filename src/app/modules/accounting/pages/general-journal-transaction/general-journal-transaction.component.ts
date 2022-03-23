@@ -346,7 +346,7 @@ export class GeneralJournalTransactionComponent implements OnInit {
     else if(i!=0){
       if((this.grneralJournalTransactionForm.value.VoucherList[i-1].GLDebitAmt==0 || this.grneralJournalTransactionForm.value.VoucherList[i-1].GLDebitAmt=="") && this.grneralJournalTransactionForm.value.TransactionType!="3"){
         this.toaster.error("Not Allowed Debit Transaction", "Error");
-        x.controls['GLCreditAmt'].setValue('0');
+        this.reshapeData(i,1);
       }
       else{
         this.addToTempData(i,x);
@@ -371,6 +371,7 @@ export class GeneralJournalTransactionComponent implements OnInit {
       console.log(this.grneralJournalTransactionForm.value.VoucherList[i].GLCreditAmt);
       if((this.grneralJournalTransactionForm.value.VoucherList[i-1].GLCreditAmt=="0" || this.grneralJournalTransactionForm.value.VoucherList[i-1].GLCreditAmt=="") && this.grneralJournalTransactionForm.value.TransactionType!="3"){
         this.toaster.error("Not Allowed Credit Transaction", "Error");
+        this.reshapeData(i,2);
       }
       else{
         this.addToTempData(i,x);
