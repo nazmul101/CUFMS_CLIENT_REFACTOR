@@ -84,9 +84,14 @@
             </div>
 
             <div class=" col-md-1 ">
-                <button class="btn btn-success button2" (onChange)="backButtonPress()">
-                Back
-              </button>
+                <!-- <input *ngIf="showGLCode" (change)="backGLCodePress()" type="checkbox"  class="ml-3 mt-2 pt-3">
+              <label *ngIf="showGLCode" class="pt-1 ml-2">Back GL Code</label> -->
+                <button *ngIf="button1" class="btn btn-success button2" (click)="backButtonPress1()">Back</button>
+                <button *ngIf="button2" class="btn btn-success button2" (click)="backButtonPress2()">Back</button>
+                <button *ngIf="button3" class="btn btn-success button2" (click)="backButtonPress3()">Back</button>
+                <button *ngIf="button4" class="btn btn-success button2" (click)="backButtonPress4()"> Back</button>
+
+
             </div>
 
 
@@ -152,7 +157,7 @@
   
   
       <div class="buttons2 ">
-        <button class="btn btn-success" >
+        <button class="btn btn-success" (click)="getReportToken()" >
           Preview/Print
         </button>
       </div>
