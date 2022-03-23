@@ -93,7 +93,7 @@ export class YeGeneralJournalTransactionComponent implements OnInit {
     this.DepositTransactions = this.yeGrneralJournalTransactionForm.get(
       'DepositTransactions'
     ) as FormArray;
-    this.DepositTransactions.push(this.AddToDepositedAccount(x)); 
+    this.DepositTransactions.push(this.AddToDepositedAccount(x));
     //this.getAccountDetails(x.AccNo);
   }
 
@@ -142,7 +142,7 @@ export class YeGeneralJournalTransactionComponent implements OnInit {
     let selectedCode = this.TransactionTypeEnum.find(x=> x.Id==event.target.value);
     if(!selectedCode){
       this.toaster.error("Please Enter a valid Transaction Type", "Error");
-    } 
+    }
     else{
       if(event.target.value=='48'){
         this.showBank = true;
@@ -166,7 +166,7 @@ export class YeGeneralJournalTransactionComponent implements OnInit {
     else{
       this.addToTable(data);
     }
-    
+
   }
 
   addToTable(data:any){
@@ -178,7 +178,7 @@ export class YeGeneralJournalTransactionComponent implements OnInit {
     ) as FormArray;
     var temp = this.DepositTransactions.value[this.DepositTransactions.length-1];
     this.DepositTransactions.removeAt(this.DepositTransactions.length-1);
-    
+
     this.temporary.GLAccNo = selectedCode.GLAccNo;
     this.temporary.GLAccDesc =  selectedCode.GLAccDesc;
     this.temporary.GLCreditAmt = 0;
@@ -230,6 +230,10 @@ export class YeGeneralJournalTransactionComponent implements OnInit {
   }
 
   onChangeDebit(i:number, x:FormGroup){
+    if(this.yeGrneralJournalTransactionForm.value.VoucherList[i].GLCreditAmt!="0"){
+      this.reshapeData(i,1);
+      return;
+    }
     var item = x.value as YeGeneralJounalTrnDepositTrnModel;
     if(this.yeGrneralJournalTransactionForm.value.DepositTransactions[i].TrnDesc==""){
       this.toaster.error("Please give the description", "Error");
@@ -249,6 +253,10 @@ export class YeGeneralJournalTransactionComponent implements OnInit {
   }
   onChangeCredit(i:number, x:FormGroup){
     console.log("here", i);
+    if(this.yeGrneralJournalTransactionForm.value.VoucherList[i].GLDebitAmt!="0"){
+      this.reshapeData(i,2);
+      return;
+    }
     var item = x.value as YeGeneralJounalTrnDepositTrnModel;
     if(this.yeGrneralJournalTransactionForm.value.DepositTransactions[i].TrnDesc==""){
       this.toaster.error("Please give the description", "Error");
