@@ -117,6 +117,7 @@ export class LoanApplicationRejectComponent implements OnInit {
       }
       else{
         this.toaster.error(x.Message);
+        this.editLoanAccountForm.controls['ApplicationNo'].setValue('');
       }
     })
   }

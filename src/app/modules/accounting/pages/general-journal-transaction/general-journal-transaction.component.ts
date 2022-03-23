@@ -68,7 +68,7 @@ export class GeneralJournalTransactionComponent implements OnInit {
       this.grneralJournalTransactionForm.controls['CtrlPrmAutoVchFlag'].setValue(this.CashDataAll.CtrlPrmAutoVchFlag);
       this.spinner.hide();
     })
-    
+
   }
   initializeForm(){
     this.grneralJournalTransactionForm = this.fb.group({
@@ -96,7 +96,7 @@ export class GeneralJournalTransactionComponent implements OnInit {
     this.VoucherList = this.grneralJournalTransactionForm.get(
       'VoucherList'
     ) as FormArray;
-    this.VoucherList.push(this.AddToDepositedAccount(x)); 
+    this.VoucherList.push(this.AddToDepositedAccount(x));
     //this.getAccountDetails(x.AccNo);
   }
 
@@ -182,7 +182,7 @@ export class GeneralJournalTransactionComponent implements OnInit {
           this.addToTable(event);
         }
     }
-    
+
   }
   GlAccNoChangeHandler(event:any,i:number,item:FormGroup){
     if(!event.target.value) return;
@@ -254,7 +254,7 @@ export class GeneralJournalTransactionComponent implements OnInit {
     ) as FormArray;
     var temp = this.VoucherList.value[this.VoucherList.length-1];
     this.VoucherList.removeAt(this.VoucherList.length-1);
-    
+
     this.temporary.GLAccNo = selectedCode.GLAccNo;
     this.temporary.GLAccDesc =  selectedCode.GLAccDesc;
     this.temporary.GLAccType = temp.GLAccType;
@@ -308,15 +308,45 @@ export class GeneralJournalTransactionComponent implements OnInit {
     }
   }
 
+  reshapeData(index:number, check:number){
+    var tempListAfter = [];
+    for(var i=index+1;i<this.VoucherList.value.length;i++){
+      tempListAfter.push(this.VoucherList.value[i]);
+    }
+    while(this.VoucherList.value.length-1>index){
+      this.VoucherList.removeAt(this.VoucherList.value.length-1);
+    }
+    var temp = this.VoucherList.value[index];
+    //console.log(this.VoucherList.value);
+    this.VoucherList.removeAt(index);
+    //console.log(this.VoucherList.value);
+    this.temporary.GLAccNo = temp.GLAccNo;
+    this.temporary.GLAccDesc =  temp.GLAccDesc;
+    this.temporary.GLCreditAmt = check==1?Number(temp.GLCreditAmt):0;
+    this.temporary.GLDebitAmt = check==2?Number(temp.GLDebitAmt):0;
+    this.temporary.MarkRecord = temp.MarkRecord;
+    this.temporary.TrnDesc = temp.TrnDesc;
+    this.temporary.Id = temp.Id;
+    this.addItem(this.temporary);
+    for(var i=0;i<tempListAfter.length;i++){
+      this.addItem(tempListAfter[i]);
+    }
+  }
+
+
   onChangeDebit(i:number, x:FormGroup){
     var item = x.value as GvDepositTrnInfoModel;
+    if(this.grneralJournalTransactionForm.value.VoucherList[i].GLCreditAmt!="0"){
+      this.reshapeData(i,1);
+      return;
+    }
     if(this.grneralJournalTransactionForm.value.VoucherList[i].TrnDesc==""){
       this.toaster.error("Please give the description", "Error");
     }
     else if(i!=0){
       if((this.grneralJournalTransactionForm.value.VoucherList[i-1].GLDebitAmt==0 || this.grneralJournalTransactionForm.value.VoucherList[i-1].GLDebitAmt=="") && this.grneralJournalTransactionForm.value.TransactionType!="3"){
         this.toaster.error("Not Allowed Debit Transaction", "Error");
-        x.controls['GLCreditAmt'].setValue('0');
+        this.reshapeData(i,1);
       }
       else{
         this.addToTempData(i,x);
@@ -327,6 +357,11 @@ export class GeneralJournalTransactionComponent implements OnInit {
     }
   }
   onChangeCredit(i:number, x:FormGroup){
+    console.log("here", i);
+    if(this.grneralJournalTransactionForm.value.VoucherList[i].GLDebitAmt!="0"){
+      this.reshapeData(i,2);
+      return;
+    }
     var item = x.value as GvDepositTrnInfoModel;
     if(this.grneralJournalTransactionForm.value.VoucherList[i].TrnDesc==""){
       this.toaster.error("Please give the description", "Error");
@@ -336,6 +371,7 @@ export class GeneralJournalTransactionComponent implements OnInit {
       console.log(this.grneralJournalTransactionForm.value.VoucherList[i].GLCreditAmt);
       if((this.grneralJournalTransactionForm.value.VoucherList[i-1].GLCreditAmt=="0" || this.grneralJournalTransactionForm.value.VoucherList[i-1].GLCreditAmt=="") && this.grneralJournalTransactionForm.value.TransactionType!="3"){
         this.toaster.error("Not Allowed Credit Transaction", "Error");
+        this.reshapeData(i,2);
       }
       else{
         this.addToTempData(i,x);
