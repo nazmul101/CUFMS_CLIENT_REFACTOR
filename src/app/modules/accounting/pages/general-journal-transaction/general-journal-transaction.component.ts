@@ -115,7 +115,6 @@ export class GeneralJournalTransactionComponent implements OnInit {
 
   selectChangeHandler(event:any){
     let selectedCode = this.GvDepositTransInformation.find(x=>x.GLAccNo==event.target.value);
-    console.log(selectedCode);
     if(this.grneralJournalTransactionForm.value.TransactionType=="0"){
       this.toaster.error("Please Select Transaction Type", "Error");
       this.grneralJournalTransactionForm.controls['GLCodeDropDown'].setValue('0');
@@ -185,11 +184,71 @@ export class GeneralJournalTransactionComponent implements OnInit {
     }
 
   }
+  GlAccNoChangeHandler(event:any,i:number,item:FormGroup){
+    if(!event.target.value) return;
+    if(this.grneralJournalTransactionForm.value.TransactionType=="0"){
+      this.toaster.error("Please Select Transaction Type", "Error");
+      this.grneralJournalTransactionForm.controls['GLCodeDropDown'].setValue('0');
+      return;
+    } else if(this.grneralJournalTransactionForm.value.TransactionType=="48"){
+        if(this.grneralJournalTransactionForm.value.BankType=="0"){
+          this.toaster.error("Please Select Bank Code", "Error");
+          this.grneralJournalTransactionForm.controls['GLCodeDropDown'].setValue('0');
+          return;
+        }
+        else if(this.grneralJournalTransactionForm.value.ChequeNo==""){
+          this.toaster.error("Please Enter Cheque No", "Error");
+          this.grneralJournalTransactionForm.controls['GLCodeDropDown'].setValue('0');
+          return;
+        }
+        else if(this.grneralJournalTransactionForm.value.ChequeDescription==""){
+          this.toaster.error("Please Enter Cheque Description", "Error");
+          this.grneralJournalTransactionForm.controls['GLCodeDropDown'].setValue('0');
+          return;
+        }
+        else if(this.grneralJournalTransactionForm.value.VoucherNo==""){
+          this.toaster.error("Please Enter Voucher No", "Error");
+          this.grneralJournalTransactionForm.controls['GLCodeDropDown'].setValue('0');
+          return;
+        }
+        else if(this.grneralJournalTransactionForm.value.BankType==event.target.value){
+          this.toaster.error("Not Allowed Bank GL Code", "Error");
+          this.grneralJournalTransactionForm.controls['GLCodeDropDown'].setValue('0');
+          return;
+        }
+    } else if(this.grneralJournalTransactionForm.value.VoucherNo==""){
+      this.toaster.error("Please Enter Voucher No", "Error");
+      this.grneralJournalTransactionForm.controls['GLCodeDropDown'].setValue('0');
+      return;
+    }
+
+    let selectedCode;
+    if(event.target.value.length == 6){
+      selectedCode = this.GLCodeDropDown.find(x=> x.GLAccNo.toString().slice(2,8) == event.target.value);
+    }else if(event.target.value.length == 8){
+      selectedCode = this.GLCodeDropDown.find(x=> x.GLAccNo == event.target.value);
+    }else{
+      if(!event.target.value) this.toaster.error('Invalid GL Code!', 'Error');
+      return;
+    }
+    this.VoucherList = this.grneralJournalTransactionForm.get('VoucherList') as FormArray;
+    var temp = this.VoucherList.value[this.VoucherList.length-1];
+    this.VoucherList.removeAt(this.VoucherList.length-1);
+
+    this.temporary.GLAccNo = selectedCode.GLAccNo;
+    this.temporary.GLAccDesc =  selectedCode.GLAccDesc;
+    this.temporary.GLAccType = temp.GLAccType;
+    this.temporary.GLCreditAmt = 0;
+    this.temporary.GLDebitAmt = 0;
+    this.temporary.MarkRecord = temp.MarkRecord;
+    this.temporary.TrnDesc = temp.TrnDesc;
+    this.temporary.Id = temp.Id;
+
+    this.addItem(this.temporary);
+  }
 
   addToTable(event:any){
-    console.log(event.target.value);
     let selectedCode = this.GLCodeDropDown.find(x=> x.GLAccNo == event.target.value);
-    console.log(selectedCode);
     this.VoucherList = this.grneralJournalTransactionForm.get(
       'VoucherList'
     ) as FormArray;

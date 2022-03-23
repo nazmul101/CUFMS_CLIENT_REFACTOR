@@ -84,7 +84,6 @@ export class YeGeneralJournalTransactionComponent implements OnInit {
       this.GLCatagory = x.GLCatagory;
       this.CashDataAll = x.CashDataAll;
       this.SavedTransactions = x.SavedTransactions;
-      console.log(this.CashDataAll);
       this.spinner.hide();
     })
   }
@@ -154,12 +153,39 @@ export class YeGeneralJournalTransactionComponent implements OnInit {
     }
   }
 
+  GlAccNoChangeHandler(event:any,i:number,item:FormGroup){
+    if(!event.target.value) return;
+    if(this.yeGrneralJournalTransactionForm.value.TransactionType=='0'){
+      this.toaster.error("Please Enter Transaction Type", "Error");
+      return;
+    }
+    this.yeGeneralJournalTrnService.generalJournalGLCodeInfo(+event.target.value).pipe(first()).subscribe((x:any)=>{
+      if(!x.Success){
+        this.toaster.error("Invalid GL Code", "Error");
+        return;
+      }
+      this.DepositTransactions = this.yeGrneralJournalTransactionForm.get(
+        'DepositTransactions'
+      ) as FormArray;
+      var temp = this.DepositTransactions.value[this.DepositTransactions.length-1];
+      this.DepositTransactions.removeAt(this.DepositTransactions.length-1);
+      
+      this.temporary.GLAccNo = x.GLAccNo;
+      this.temporary.GLAccDesc =  x.GLAccDesc;
+      this.temporary.GLCreditAmt = 0;
+      this.temporary.GLDebitAmt = 0;
+      this.temporary.MarkRecord = temp.MarkRecord;
+      this.temporary.TrnDesc = temp.TrnDesc;
+      this.temporary.Id = temp.Id;
+      this.addItem(this.temporary);
+    })
+    
+  }
+
   addToDepositTemp(data:any){
-    console.log(data);
     this.showForm = true;
     this.showGLCatagory = false;
     this.showGLCode = false;
-    console.log(this.yeGrneralJournalTransactionForm.value.TransactionType);
     if(this.yeGrneralJournalTransactionForm.value.TransactionType=='0'){
       this.toaster.error("Please Enter Transaction Type", "Error");
     }
@@ -170,9 +196,7 @@ export class YeGeneralJournalTransactionComponent implements OnInit {
   }
 
   addToTable(data:any){
-    console.log(data);
     let selectedCode = this.GLCodeList.find(x=> x.GLAccNo == data.GLAccNo);
-    console.log(selectedCode);
     this.DepositTransactions = this.yeGrneralJournalTransactionForm.get(
       'DepositTransactions'
     ) as FormArray;
