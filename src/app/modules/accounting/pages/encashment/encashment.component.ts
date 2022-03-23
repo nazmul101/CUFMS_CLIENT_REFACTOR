@@ -174,15 +174,15 @@ export class EncashmentComponent implements OnInit {
       .pipe(takeUntil(this.destroy$))
       .subscribe((data) => {
         this.spinner.hide();
-        this.detailsData = data;
-        this.EncashmentForm.controls['MemType'].setValue(data.MemType);
-        this.accountDetailsData = data.AccountDetails;
-        this.EncashmentForm.controls['AccountNo'].setValue(
-          data.AccountDetails.AccountNo
-        );
         if (!data.Success) {
           this.toaster.warning(data.Message);
+          return;
         }
+        this.detailsData = data;
+        this.accountDetailsData = data.AccountDetails;
+        this.EncashmentForm.controls['MemType'].setValue(data.MemType);
+        this.EncashmentForm.controls['AccountNo'].setValue(data.AccountDetails.AccountNo);
+        this.EncashmentForm.controls['OldAccountNo'].setValue(data.OldAccountNo);
       });
   }
 
@@ -277,9 +277,8 @@ export class EncashmentComponent implements OnInit {
           return;
         }
         this.accountDetailsData = data.AccountDetails;
-        this.EncashmentForm.controls['AccountNo'].setValue(
-          data.AccountDetails.AccountNo
-        );
+        this.EncashmentForm.controls['AccountNo'].setValue(data.AccountDetails.AccountNo);
+        this.EncashmentForm.controls['OldAccountNo'].setValue(data.AccountDetails.OldAccountNo);
         this.detailsData.HasMultipleAccount = false;
       });
   }
