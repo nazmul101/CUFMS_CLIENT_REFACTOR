@@ -28,7 +28,7 @@ import { CashCollectionAccPageLoadModel, CashCollectionMemberNoChngModel } from 
 import { CashCollectionReportByAccService } from 'src/app/services/cash-collection-report-by-acc.service';
 import { GLAccountStatementPageLoadModel } from '../../../models/gl-account-statement-report.model';
 import { GLAccountStatementService } from 'src/app/services/gl-account-statement-report.service';
-
+import { Location } from '@angular/common'
 @Component({
   selector: 'app-gl-account-statement-reports',
   templateUrl: './gl-account-statement-reports.component.html',
@@ -52,9 +52,12 @@ export class GlAccountStatementReportsComponent implements OnInit,OnDestroy {
   detailsCodeValue:any;
   glCodeValue:any;
   accountCode:any;
+  commonName1:any;
+  commonName2:any;
   fDate:any;
   tDate:any;
   nFlag:any;
+  backButton: number = 0;
   mainHeadCode:any[]=[];
   subHeadCode:any[]=[];
   detailsCode:any[]=[];
@@ -63,27 +66,44 @@ export class GlAccountStatementReportsComponent implements OnInit,OnDestroy {
   showSubHeadCode:boolean=false;
   showDetailsCode:boolean=false;
 
+  showHeader:boolean = false;
+  showMainHead: boolean = false;
+  showSubHead:boolean=false;
+  showDetails:boolean=false;
+
   IsAllUnitCodeDisabled: any;
 
   GLAccountStatementReportForm: FormGroup;
 
   GetInputHelpData: GLAccountStatementPageLoadModel = new GLAccountStatementPageLoadModel();
-
+  button1:boolean=false;
+  button2:boolean=false;
+  button3:boolean=false;
+  button4:boolean=false;
   constructor(
     private spinner: NgxSpinnerService,
     private sanitizer: DomSanitizer,
     private toastr: ToastrService,
     public datepipe: DatePipe,
+    private aService: ReportCommonService,
     //private loanInfoReportService: LoanInfoReportService,
     private glAccountStatementService:GLAccountStatementService,
+    private location: Location,
   ) { 
-    this.reportModel.ReportName = 'CashCollectionReportByAcType';
+    this.reportModel.ReportName = 'GLAccountStatementReport';
     this.reportModel.Values = [];
   }
   ngOnInit(): void {
+
+    this.backButton = 0;
     this.initializeForm();
     this.showGLAccount=true;
-    
+    this.showHeader=false;
+    this.showMainHead=false;
+    this.showSubHead=false;
+    this.showDetails=false;
+   
+    this.button1=false;
     //this.setDefaultOptions();
     //this.setDefaultOptions2();
   }
@@ -135,6 +155,8 @@ checkIsAllUnitCode(e) {
 }
 
 onChangeGlAccount() {
+  this.backButton+=1;
+  //this.showMainHead=true;
   //this.GLAccountStatementReportForm.controls['GLAccountCode'].setValue( this.GLAccountStatementReportForm.value.GLAccount);
   this.headerCodeValue=this.GLAccountStatementReportForm.value.GLAccount;
   console.log("headerCodeValue:",this.headerCodeValue);
@@ -144,10 +166,14 @@ onChangeGlAccount() {
    this.showMainHeadCode=true;
    this.showGLAccount=false;
    this.GLAccountStatementReportForm.controls['GLMainCode'].setValue(0);
+   this.button1=true;
   });
 
 }
 onChangeMainHeadCode() {
+  this.backButton+=1;
+  this.button1=false;
+  this.button2=true;
   //this.GLAccountStatementReportForm.controls['GLAccountCode'].setValue( this.GLAccountStatementReportForm.value.GLAccount);
   this.mainHeadCodeValue=this.GLAccountStatementReportForm.value.GLMainCode;
   console.log("MainCodeValue:",this.mainHeadCodeValue);
@@ -163,6 +189,10 @@ onChangeMainHeadCode() {
 }
 
 onChangeSubHeadCode() {
+  this.backButton+=1;
+  this.button1=false;
+  this.button2=false;
+  this.button3=true;
   //this.GLAccountStatementReportForm.controls['GLAccountCode'].setValue( this.GLAccountStatementReportForm.value.GLAccount);
   this.subHeadCodeValue=this.GLAccountStatementReportForm.value.GLSubHeadCode;
   console.log("SubHeadCodeValue:",this.subHeadCodeValue);
@@ -180,8 +210,16 @@ onChangeSubHeadCode() {
 
 onChangeDetailsCode()
 {
+  this.backButton+=1;
+  this.button1=false;
+  this.button2=false;
+  this.button3=false;
+  this.button4=true;
+  console.log("BackButtonValue:",this.backButton)
   this.detailsCodeValue=this.GLAccountStatementReportForm.controls['GLAccountCode'].setValue(this.GLAccountStatementReportForm.value.GLDetailsCode);
-  this.accountCode=this.GLAccountStatementReportForm.value.GLDetailsCode;
+  this.accountCode=this.GLAccountStatementReportForm.value.GLAccountCode;
+  this.commonName2= this.detailsCode.find(x=> x.Id==this.GLAccountStatementReportForm.value.GLDetailsCode);
+  console.log("CommonName2:",this.commonName2.Description)
   console.log("DetailsCodeValue", this.accountCode)
 }
 
@@ -190,13 +228,83 @@ OnChangeGLCode()
   this.glCodeValue=this.GLAccountStatementReportForm.controls['GLDetailsCode'].setValue(this.GLAccountStatementReportForm.value.GLAccountCode);
 }
 
-backButtonPress()
+
+//  //BackButton Start
+
+backButtonPress1()
 {
+  console.log('coming here motivation de1')
+  if(this.backButton==1)
+  {
+    this.showMainHeadCode=false;
+    this.showGLAccount=true;
+    this.backButton-=1;
+    this.GLAccountStatementReportForm.controls['GLAccount'].setValue(0);
+    this.button1=false;
+    
+  }
+
    
 }
 
+backButtonPress2()
+{
+  console.log('coming here motivation de2')
+  if(this.backButton==2)
+  {
+    this.showSubHeadCode=false;
+    this.showMainHeadCode=true;
+    this.backButton-=1;
+    this.GLAccountStatementReportForm.controls['GLMainCode'].setValue(0);
+    this.button1=true;
+    this.button2=false;
+ 
+  }
 
-  
+   
+}
+
+backButtonPress3()
+{
+  console.log('coming here motivation de3')
+  if(this.backButton==3)
+  {
+    this.showDetailsCode=false;
+    this.showSubHeadCode=true;
+    this.backButton-=1;
+    this.GLAccountStatementReportForm.controls['GLSubHeadCode'].setValue(0);
+    this.button1=false;
+    this.button2=true;
+    this.button3=false;
+ 
+  }
+ 
+}
+
+backButtonPress4()
+{
+  console.log('coming here motivation de4')
+  if(this.backButton>=4)
+  {
+    this.showDetailsCode=false;
+    this.showSubHeadCode=true;
+    this.backButton=3;
+    this.GLAccountStatementReportForm.controls['GLSubHeadCode'].setValue(0);
+    this.GLAccountStatementReportForm.controls['GLAccountCode'].setValue('');
+    this.button1=false;
+    this.button2=false;
+    this.button3=true;
+    this.button4=false;
+ 
+  }
+ 
+}
+public getSelectedItemText(value: any, collection: IdDescription[]): string {
+  let selected = collection.find((x) => x.Id == value);
+  return selected.Description;
+}
+
+  //BackButton End
 
   //90
   // private setDefaultOptions(): void {
@@ -242,14 +350,14 @@ backButtonPress()
 
     // report Name
     if (fValue.rbReportName === '1') {
-      this.reportModel.ReportName = 'MCSProductCashCollectionListByCollector';}
+      this.reportModel.ReportName = 'MGLAccountStatement';}
     else if(fValue.rbReportName=='2')
     {
-      this.reportModel.ReportName='MCSProductCashCollectionListByID';
+      this.reportModel.ReportName='MGLAccountStatementByVchWiseConsolidated';
     }
     else if(fValue.rbReportName=='3')
     {
-      this.reportModel.ReportName='MCSProductCashCollectionListByMember';
+      this.reportModel.ReportName='MGLAccountStatementByDateWiseConsolidated';
     }
     else
     {
@@ -269,36 +377,93 @@ backButtonPress()
       new ReportKeyValue('IssueToDate', fValue.IssueToDate)
     );
     
+    //start AccType
+    // if (this.chbIsAllAccTypeStatus) {
+    //   this.reportModel.Values.push(
+    //     new ReportKeyValue('AccTypeDesc', 'All AccType')
+    //   );
+    // } else {
+    //   this.reportModel.Values.push(
+    //     new ReportKeyValue(
+    //       'AccTypeDesc',
+    //       this.getSelectedItemText(
+    //         fValue.AccType,
+    //         this.inputHelpData.loanDisbAccountTypeList
+    //       )
+    //     )
+    //   );
+    // }
+    // end AccType
 
     this.reportModel.Values.push(new ReportKeyValue('accountCode', fValue.GLDetailsCode));
-    this.reportModel.Values.push(new ReportKeyValue('Group', fValue.Group));
-    this.reportModel.Values.push(new ReportKeyValue('MemNo', fValue.MemNo));
-    this.reportModel.Values.push(new ReportKeyValue('HeaderCodeValue', this.headerCodeValue));
+   // this.reportModel.Values.push(new ReportKeyValue('commonName2', this.commonName2));
+    this.reportModel.Values.push(
+      new ReportKeyValue(
+        'commonName2',
+        this.getSelectedItemText(
+          fValue.GLDetailsCode,
+          this.detailsCode
+          
+        )
+      )
+    );
+    if (fValue.rbReportName === '1') 
+      {
+        this.reportModel.Values.push(new ReportKeyValue('nFlag','0'))
+       
+      }
+      else if(fValue.rbReportName==='2')
+      {
+        this.reportModel.Values.push(new ReportKeyValue('nFlag','1'))
+       
+      }
+      else if (fValue.rbReportName==='3')
+      {
+        this.reportModel.Values.push(new ReportKeyValue('nFlag','2'))
+        
+      }
 
+      if(fValue.rbReportName==='2')
+      {
+        this.reportModel.Values.push(new ReportKeyValue('commonName1','By Voucher Wise Consolidated'))
+      }
+      else if(fValue.rbReportName==='3')
+      {
+this.reportModel.Values.push(new ReportKeyValue('commonName1','By Day Wise Consolidated'))
+      }
    
   }
 //okk
-  // public getReportToken = () => {
+  public getReportToken = () => {
+    let glAccNo = this.GLAccountStatementReportForm.controls['GLAccountCode'].value;
+    if(glAccNo=='')
+    {
+      this.toastr.error('Please Input GL Account Code!');
+    }
+    else{
+      
+    this.spinner.show();
+    this.setParameter();
+    //this.spinner.show();
+    this.displayIFrame = true;
+    console.log("ReportModel:",this.reportModel);
+    this.aService
+      .getReportToken(this.reportModel)
+      .pipe(takeUntil(this.destroy$))
+      .subscribe(
+        (x) => {
+          console.log("Value Of X:",x)
+          this.setIframe(x);
+          this.spinner.hide();
+        },
+        (err) => {
+          this.spinner.hide();
+        }
+      );
+    }
 
-  //   this.spinner.show();
-  //   this.setParameter();
-  //   //this.spinner.show();
-  //   this.displayIFrame = true;
-  //   console.log(this.reportModel);
-  //   this.aService
-  //     .getReportToken(this.reportModel)
-  //     .pipe(takeUntil(this.destroy$))
-  //     .subscribe(
-  //       (x) => {
-  //         this.setIframe(x);
-  //         this.spinner.hide();
-  //       },
-  //       (err) => {
-  //         this.spinner.hide();
-  //       }
-  //     );
-  //   // }
-  // };
+     
+  };
 
   private setIframe = (x: any) => {
     var frame = document.querySelector('iframe');
@@ -308,5 +473,10 @@ backButtonPress()
 
     this.iFrameUrl = this.sanitizer.bypassSecurityTrustResourceUrl(iFramePath);
   };
+
+  // Back button function
+  public back=()=> {
+
+  }
 }
 
