@@ -1,3 +1,5 @@
+import { IdDescription } from "../interfaces/id-description";
+
 export interface UserModule {
   Id: Number;
   UserId: Number;
@@ -58,4 +60,17 @@ export interface IProcessStartDateModel{
   HolidayType?:number
   HolidayTypeDescription?:string
   NewProcessDateShort?:string
+}
+
+export class MemberBasicInfo{
+  Success?:boolean
+  Message?:string
+  MemberNo?:number
+  MemType?:number
+  BranchNo?:number
+  MemRegNo?:number
+  MemSubRegNo?:number
+  MemberName:string
+  MemColCode?:number
+  AccountTyeList?: IdDescription[]
 }

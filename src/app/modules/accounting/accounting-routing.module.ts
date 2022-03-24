@@ -56,7 +56,6 @@ import { LoanTimeAllotmentReportComponent } from './pages/reports/loan-time-allo
 import { ProfitLossAppropriationComponent } from './pages/profit-loss-appropriation/profit-loss-appropriation.component';
 import { MemberNomineeStatementReportComponent } from './pages/reports/member-nominee-statement-report/member-nominee-statement-report.component';
 import { AccountTransferComponent } from './pages/account-transfer/account-transfer.component';
-import { AccountBalanceTransferComponent } from './pages/account-balance-transfer/account-balance-transfer.component';
 import { PreviousTransactionTransferReportComponent } from './pages/reports/previous-transaction-transfer-report/previous-transaction-transfer-report.component';
 //import { ChequeStatusChangeComponent } from './pages/cheque-status-change/cheque-status-change.component';
 import { ReceivedPaymentRegisterByidReportComponent } from './pages/reports/received-payment-register-byid-report/received-payment-register-byid-report.component';
@@ -121,6 +120,8 @@ import { YeProfitLossAppropriationTransactionComponent } from './pages/ye-profit
 import { GlAccountStatementReportsComponent } from './pages/reports/gl-account-statement-reports/gl-account-statement-reports.component';
 import { AccountLedgerBalanceSmsServiceComponent } from './pages/account-ledger-balance-sms-service/account-ledger-balance-sms-service.component';
 import { MemberGreetingSmsServiceComponent } from './pages/member-greeting-sms-service/member-greeting-sms-service.component';
+import { AccountToAccountBalanceTransferComponent } from './pages/special-transfer/account-to-account-balance-transfer/account-to-account-balance-transfer.component';
+import { AccountBalanceTransferComponent } from './pages/special-transfer/account-balance-transfer/account-balance-transfer.component';
 
 const routes: Routes = [
   { path: '', component: AccountingComponent },
@@ -233,7 +234,7 @@ const routes: Routes = [
   { path: 'account-transfer', component: AccountTransferComponent },
   {
     path: 'a/c-to-a/c-balance-transfer',
-    component: AccountBalanceTransferComponent,
+    component: AccountToAccountBalanceTransferComponent,
   },
   {
     path: 'auto-anniversary-process',
@@ -510,7 +511,8 @@ const routes: Routes = [
     component:GlAccountStatementReportsComponent
   },
   { path: 'sms-members-ledger-balance', component: AccountLedgerBalanceSmsServiceComponent },
-  { path: 'sms-greetings-service', component: MemberGreetingSmsServiceComponent }
+  { path: 'sms-greetings-service', component: MemberGreetingSmsServiceComponent },
+  { path: 'account-balance-transfer', component: AccountBalanceTransferComponent }
 ];
 
 @NgModule({
