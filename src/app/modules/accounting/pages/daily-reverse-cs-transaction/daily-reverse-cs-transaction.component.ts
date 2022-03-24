@@ -25,6 +25,7 @@ export class DailyReverseCsTransactionComponent implements OnInit {
   AccNo: number;
   PayType: number;
   FuncOpt: number;
+  VoucherNo: string;
   constructor(
     private budgetParameterService: BudgetParameterService,
     private dailyReverseCSTrnService: DailyReverseCsTransactionService,
@@ -83,6 +84,7 @@ export class DailyReverseCsTransactionComponent implements OnInit {
           this.DailyReverseCSTrnForm.controls['VoucherNo'].enable();
         }
         else{
+          this.VoucherNo = this.DailyReverseCSTrnForm.value.VoucherNo;
           this.DailyReverseCSTrnForm.controls['VoucherNo'].disable();
           this.ReverseTrnList = x.ReverseTrnList;
           if(this.ReverseTrnList.length>0)
@@ -102,12 +104,13 @@ export class DailyReverseCsTransactionComponent implements OnInit {
   onDelete(){
     if(confirm("Are you you want to Delete information?")){
       let data = {
-        VoucherNo:this.DailyReverseCSTrnForm.value.VoucherNo,
+        VoucherNo:this.VoucherNo,
         ReverseTrnList:this.ReverseTrnList,
         TrnID:this.TrnID,
         AccNo:this.AccNo,
         PayType:this.PayType,
         FuncOpt:this.FuncOpt,
+        UserLevel: this.DailyReverseCSTrnForm.value.UserLevel
       }
       this.dailyReverseCSTrnService.CSDailyTrnReverseData(data).pipe(first()).subscribe((x: any) => {
         this.spinner.hide();
@@ -116,6 +119,7 @@ export class DailyReverseCsTransactionComponent implements OnInit {
         }
         else{
           this.toastr.success('Data reversed Successfully.', "Success");
+          this.DailyReverseCSTrnForm.controls['VoucherNo'].enable();
           this.ngOnInit();
         }
       }, err => {

@@ -30,6 +30,7 @@ export class DailyReverseGlTransactionComponent implements OnInit {
     this.showOk = false;
     this.showDelete = false;
     this.searchBtnDis = true;
+    this.DataList=[];
   }
   initializeForm(){
     this.DailyReverseGlTrnForm = new FormGroup({
