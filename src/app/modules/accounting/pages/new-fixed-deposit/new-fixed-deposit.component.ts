@@ -86,6 +86,7 @@ export class NewFixedDepositComponent implements OnInit, OnDestroy {
     this.pService.OnVoucherNoChange(fValue).pipe(takeUntil(this.destroy$)).subscribe(data => {
       this.spinner.hide();
       if(!data.Success){
+        this.fixedDepositForm.controls['VoucherNo'].setValue('');
         this.toaster.warning(data.Message);
       }
     });
