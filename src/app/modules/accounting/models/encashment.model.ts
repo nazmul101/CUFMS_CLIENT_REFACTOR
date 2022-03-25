@@ -25,6 +25,7 @@ export class EncashmentDataModel{
     AccProductGLCode?:number
     AccTypeClass?:number
     AccountNo?:string
+    OldAccountNo?:string
     CorrAccountNo?:string
     Transactions?: IEncashmentTransactionModel[]
     HasMultipleAccount?:boolean
