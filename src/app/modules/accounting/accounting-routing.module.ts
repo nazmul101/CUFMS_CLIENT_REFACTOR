@@ -120,6 +120,7 @@ import { YeProfitLossAppropriationTransactionComponent } from './pages/ye-profit
 import { GlAccountStatementReportsComponent } from './pages/reports/gl-account-statement-reports/gl-account-statement-reports.component';
 import { AccountLedgerBalanceSmsServiceComponent } from './pages/account-ledger-balance-sms-service/account-ledger-balance-sms-service.component';
 import { MemberGreetingSmsServiceComponent } from './pages/member-greeting-sms-service/member-greeting-sms-service.component';
+import { BackUpProcessComponent } from './pages/back-up-process/back-up-process.component';
 import { AccountToAccountBalanceTransferComponent } from './pages/special-transfer/account-to-account-balance-transfer/account-to-account-balance-transfer.component';
 import { AccountBalanceTransferComponent } from './pages/special-transfer/account-balance-transfer/account-balance-transfer.component';
 
@@ -512,6 +513,7 @@ const routes: Routes = [
   },
   { path: 'sms-members-ledger-balance', component: AccountLedgerBalanceSmsServiceComponent },
   { path: 'sms-greetings-service', component: MemberGreetingSmsServiceComponent },
+  { path: 'backup-database', component: BackUpProcessComponent  },
   { path: 'account-balance-transfer', component: AccountBalanceTransferComponent }
 ];
 
