@@ -31,6 +31,11 @@ export class CsLoanRescheduleComponent implements OnInit {
   NewLoanAccountNo: number;
   NewLoanApplicationNo: number;
   showModal: boolean = false;
+  gracePeriod: any;
+  firstPayDate: string;
+  applicationAmount: number;
+  totalRescheduleAmount:number;
+  loanCalMethod: number;
   constructor(
     private spinner: NgxSpinnerService,
     private modalService: NgbModal,
@@ -139,7 +144,11 @@ export class CsLoanRescheduleComponent implements OnInit {
               this.propertyGuarantorData = x.AccNoData.PropertyGuarantorList;
               this.depositMode = x.DepositMode;
               this.weeklyDay = x.WeeklyDay;
+              this.gracePeriod = x.GracePeriod;
               this.accTypeClass = x.AccTypeClass;
+              this.applicationAmount =  x.AccNoData.AccInfo.LoanBalance;
+              this.totalRescheduleAmount = x.AccNoData.TotalReScheduleAmt;
+              this.loanCalMethod = x.AccNoData.AccInfo.LoanCalMethod;
             }
             else{
               this.toaster.error(x.Message);
@@ -167,11 +176,13 @@ export class CsLoanRescheduleComponent implements OnInit {
     this.csLoanReScheduleService.LoanReScheduleDueIntAmtChng(data).pipe(first()).subscribe((x:any)=>{
       console.log(x);
       this.csLoanReScheduleForm.controls['TotalReScheduleAmount'].setValue(x.TotalReScheduleAmt);
+      this.totalRescheduleAmount = x.TotalReScheduleAmt;
       if(x.CalculateCheck){
         this.csLoanReScheduleForm.controls['NewInstallmentAmt'].setValue(x.NoOfInstlChng.InstlAmt);
         this.csLoanReScheduleForm.controls['NewLastInstallmentAmt'].setValue(x.NoOfInstlChng.LastInstlAmt);
         this.csLoanReScheduleForm.controls['LoanExpireDate'].setValue(x.LoanExpirycal.LoanExpiryDate);
         this.csLoanReScheduleForm.controls['FirstPayDate'].setValue(x.LoanExpirycal.FirstInstlDate);
+        this.firstPayDate = x.LoanExpirycal.FirstInstlDate;
       }
     });
   }
@@ -190,6 +201,7 @@ export class CsLoanRescheduleComponent implements OnInit {
       this.csLoanReScheduleForm.controls['NewLastInstallmentAmt'].setValue(x.LastInstlAmt);
       this.csLoanReScheduleForm.controls['LoanExpireDate'].setValue(x.LoanExpirycal.LoanExpiryDate);
       this.csLoanReScheduleForm.controls['FirstPayDate'].setValue(x.LoanExpirycal.FirstInstlDate);
+      this.firstPayDate = x.LoanExpirycal.FirstInstlDate;
     })
   }
 
@@ -282,5 +294,41 @@ export class CsLoanRescheduleComponent implements OnInit {
   buttonOkClick(){
     //here we need to work for print report
     this.ngOnInit();
+  }
+
+  onReturnSchedule(){
+    if(this.csLoanReScheduleForm.value.MemberNo==''){
+      this.toaster.error('Please fillup the member no.');
+    }
+    else if(this.csLoanReScheduleForm.value.AccType==''){
+      this.toaster.error('Please fillup the account type.');
+    }
+    else if(this.csLoanReScheduleForm.value.NewNoOfInstallment==''){
+      this.toaster.error('Please fillup the new number of installment.');
+    }
+    else{
+      let selectedCode = this.accTypeList.find(x=>x.AccTypeCode==this.csLoanReScheduleForm.value.AccType);
+      let checkData = {
+        LoanApplicationAmount: this.totalRescheduleAmount,
+        LoanGracePeriod: this.gracePeriod,
+        LoanInstallmentAmount: this.csLoanReScheduleForm.value.NewInstallmentAmt,
+        LoanInterestRate: this.csLoanReScheduleForm.value.NewInterestRate,
+        LoanLastInstallmentAmount: this.csLoanReScheduleForm.value.NewLastInstallmentAmt,
+        LoanNoInstallment: this.csLoanReScheduleForm.value.NewNoOfInstallment,
+        DepositMode: this.depositMode,
+        WeeklyDay: 0,
+        LoanFirstInstallmentdate: this.firstPayDate,
+        LoanSecondInstallmentdate: "",
+        LoanMemberNo: this.csLoanReScheduleForm.value.MemberNo,
+        LoanMemberName: this.memName,
+        ApplicationDate: this.procDate,
+        LoanInterestCalMethod: this.loanCalMethod,
+      }
+      console.log(checkData);
+      localStorage.setItem('accountTypeTitle',JSON.stringify(selectedCode.AccTypeDescription));
+      localStorage.setItem('returnScheduleData',JSON.stringify(checkData));
+      const url: string = String(this.router.createUrlTree(['accounting/loan-return-schedule']));
+      window.open(url,'_blank');
+    }
   }
 }
