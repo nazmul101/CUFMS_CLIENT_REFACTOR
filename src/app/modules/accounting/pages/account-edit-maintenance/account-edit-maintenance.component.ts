@@ -20,6 +20,8 @@ import { AddNomineeComponent } from '../approve-member-application/auto-new-acco
   styleUrls: ['./account-edit-maintenance.component.css']
 })
 export class AccountEditMaintenanceComponent implements OnInit {
+  bsValue = new Date();
+  maxDate = new Date();
   accountEditForm: FormGroup;
   private destroy$: Subject<void> = new Subject<void>();
   public inputHelpData: AccountOpenInputHelp = new AccountOpenInputHelp();
@@ -31,7 +33,9 @@ export class AccountEditMaintenanceComponent implements OnInit {
     private toaster: ToastrService,
     private modalService: NgbModal,
     private pService: AccountOpenService,
-    private spinner: NgxSpinnerService) { }
+    private spinner: NgxSpinnerService) {
+      this.maxDate.setDate(this.maxDate.getDate());
+     }
 
   ngOnInit(): void {
     this.initializeForm();
