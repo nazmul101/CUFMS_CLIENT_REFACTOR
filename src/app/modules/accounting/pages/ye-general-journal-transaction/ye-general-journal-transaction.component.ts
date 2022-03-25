@@ -84,7 +84,6 @@ export class YeGeneralJournalTransactionComponent implements OnInit {
       this.GLCatagory = x.GLCatagory;
       this.CashDataAll = x.CashDataAll;
       this.SavedTransactions = x.SavedTransactions;
-      console.log(this.CashDataAll);
       this.spinner.hide();
     })
   }
@@ -93,7 +92,7 @@ export class YeGeneralJournalTransactionComponent implements OnInit {
     this.DepositTransactions = this.yeGrneralJournalTransactionForm.get(
       'DepositTransactions'
     ) as FormArray;
-    this.DepositTransactions.push(this.AddToDepositedAccount(x)); 
+    this.DepositTransactions.push(this.AddToDepositedAccount(x));
     //this.getAccountDetails(x.AccNo);
   }
 
@@ -142,7 +141,7 @@ export class YeGeneralJournalTransactionComponent implements OnInit {
     let selectedCode = this.TransactionTypeEnum.find(x=> x.Id==event.target.value);
     if(!selectedCode){
       this.toaster.error("Please Enter a valid Transaction Type", "Error");
-    } 
+    }
     else{
       if(event.target.value=='48'){
         this.showBank = true;
@@ -154,31 +153,56 @@ export class YeGeneralJournalTransactionComponent implements OnInit {
     }
   }
 
+  GlAccNoChangeHandler(event:any,i:number,item:FormGroup){
+    if(!event.target.value) return;
+    if(this.yeGrneralJournalTransactionForm.value.TransactionType=='0'){
+      this.toaster.error("Please Enter Transaction Type", "Error");
+      return;
+    }
+    this.yeGeneralJournalTrnService.generalJournalGLCodeInfo(+event.target.value).pipe(first()).subscribe((x:any)=>{
+      if(!x.Success){
+        this.toaster.error("Invalid GL Code", "Error");
+        return;
+      }
+      this.DepositTransactions = this.yeGrneralJournalTransactionForm.get(
+        'DepositTransactions'
+      ) as FormArray;
+      var temp = this.DepositTransactions.value[this.DepositTransactions.length-1];
+      this.DepositTransactions.removeAt(this.DepositTransactions.length-1);
+      
+      this.temporary.GLAccNo = x.GLAccNo;
+      this.temporary.GLAccDesc =  x.GLAccDesc;
+      this.temporary.GLCreditAmt = 0;
+      this.temporary.GLDebitAmt = 0;
+      this.temporary.MarkRecord = temp.MarkRecord;
+      this.temporary.TrnDesc = temp.TrnDesc;
+      this.temporary.Id = temp.Id;
+      this.addItem(this.temporary);
+    })
+    
+  }
+
   addToDepositTemp(data:any){
-    console.log(data);
     this.showForm = true;
     this.showGLCatagory = false;
     this.showGLCode = false;
-    console.log(this.yeGrneralJournalTransactionForm.value.TransactionType);
     if(this.yeGrneralJournalTransactionForm.value.TransactionType=='0'){
       this.toaster.error("Please Enter Transaction Type", "Error");
     }
     else{
       this.addToTable(data);
     }
-    
+
   }
 
   addToTable(data:any){
-    console.log(data);
     let selectedCode = this.GLCodeList.find(x=> x.GLAccNo == data.GLAccNo);
-    console.log(selectedCode);
     this.DepositTransactions = this.yeGrneralJournalTransactionForm.get(
       'DepositTransactions'
     ) as FormArray;
     var temp = this.DepositTransactions.value[this.DepositTransactions.length-1];
     this.DepositTransactions.removeAt(this.DepositTransactions.length-1);
-    
+
     this.temporary.GLAccNo = selectedCode.GLAccNo;
     this.temporary.GLAccDesc =  selectedCode.GLAccDesc;
     this.temporary.GLCreditAmt = 0;
@@ -230,6 +254,10 @@ export class YeGeneralJournalTransactionComponent implements OnInit {
   }
 
   onChangeDebit(i:number, x:FormGroup){
+    if(this.yeGrneralJournalTransactionForm.value.VoucherList[i].GLCreditAmt!="0"){
+      this.reshapeData(i,1);
+      return;
+    }
     var item = x.value as YeGeneralJounalTrnDepositTrnModel;
     if(this.yeGrneralJournalTransactionForm.value.DepositTransactions[i].TrnDesc==""){
       this.toaster.error("Please give the description", "Error");
@@ -249,6 +277,10 @@ export class YeGeneralJournalTransactionComponent implements OnInit {
   }
   onChangeCredit(i:number, x:FormGroup){
     console.log("here", i);
+    if(this.yeGrneralJournalTransactionForm.value.VoucherList[i].GLDebitAmt!="0"){
+      this.reshapeData(i,2);
+      return;
+    }
     var item = x.value as YeGeneralJounalTrnDepositTrnModel;
     if(this.yeGrneralJournalTransactionForm.value.DepositTransactions[i].TrnDesc==""){
       this.toaster.error("Please give the description", "Error");

@@ -108,7 +108,7 @@ export class NewLoanApplicationComponent implements OnInit, AfterViewChecked {
       this.toaster.warning('Please add guarantor info!');
       return;
     }
-    var gurantyAmtPerc = Number(this.loanApplicationForm.value.loanInfo.PrmLoanGuarantyAmtPerc); 
+    var gurantyAmtPerc = Number(this.loanApplicationForm.value.loanInfo.PrmLoanGuarantyAmtPerc);
     var loanAppAmount = Number(this.loanApplicationForm.value.loanInfo.LoanApplicationAmount);
     console.log(gurantyAmtPerc, '  ', loanAppAmount)
       if (!(gurantyAmtPerc != 0)){
@@ -139,7 +139,7 @@ export class NewLoanApplicationComponent implements OnInit, AfterViewChecked {
   public onCreate():void{
     var fv=this.loanApplicationForm.value;
     console.log('this is fv value',fv);
-    this.newLoanApplication = this.newLoanApplicationService.setNewLoanApplication(fv);    
+    this.newLoanApplication = this.newLoanApplicationService.setNewLoanApplication(fv);
     console.log(this.newLoanApplication);
     if(confirm("Are you you want to submit information?")){
       this.applicationService.Insert(this.newLoanApplication).pipe(takeUntil(this.destroy$)).subscribe(data=>{
@@ -153,7 +153,7 @@ export class NewLoanApplicationComponent implements OnInit, AfterViewChecked {
         }
       });
     }
-    
+
   }
 
   parentFunction(data){
@@ -190,7 +190,7 @@ export class NewLoanApplicationComponent implements OnInit, AfterViewChecked {
           this.toaster.warning('Please Input Interest Rate.')
         }
         else{
-          localStorage.setItem('returnScheduleData',JSON.stringify(this.loanApplicationForm.value));
+          localStorage.setItem('returnScheduleData',JSON.stringify(this.loanApplicationForm.value.loanInfo));
           const url: string = String(this.router.createUrlTree(['accounting/loan-return-schedule']));
           window.open(url,'_blank');
         }
@@ -199,7 +199,7 @@ export class NewLoanApplicationComponent implements OnInit, AfterViewChecked {
     else{
       this.toaster.warning('Please Select Loan A/C Type');
     }
-    
+
   }
 
 }

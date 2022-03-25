@@ -11,7 +11,7 @@
                     <input appOnlyNumberWithoutDecimal type="text" formControlName="GlCode" (change)="selectChangeHandler($event)"  class="form-control mt-0 pt-0">
                 </div>
                 <div class="form-group col-md-8">
-                    <select class="form-control  mt-0 pt-0" formControlName="GlCode" (change)="selectChangeHandler($event)" >
+                    <select class="form-control  mt-0 pt-0" formControlName="GlCodeDesc" (change)="selectChangeHandler($event)" >
                         <option value="0" class="mt-0 pt-0">-Select-</option>
                         <option *ngFor="let item of loadData.AccTypeList" [value]="item.AccTypeCode"  class="mt-0 pt-0"> {{item.AccTypeDescription}}
                         </option>

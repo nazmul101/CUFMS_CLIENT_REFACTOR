@@ -10,7 +10,7 @@ export class SuretyReleaseTransactionService {
   constructor(
     private httpClient: HttpClient
   ) { }
-  
+
   public pageLoadData(){
     return this.httpClient.get(createUrl(`Accounting/LoanSuretyRelease/PageLoad`));
   }
@@ -31,5 +31,17 @@ export class SuretyReleaseTransactionService {
 
   public loanSuretyUpdateData(data:any){
     return this.httpClient.post(createUrl(`Accounting/LoanSuretyRelease/LoanSuretyReleaseUpdateData`), data);
+  }
+
+  public loanSuretyRefundData(data1: any, data2: any){
+    return this.httpClient.get(createUrl(`Accounting/LoanSuretyRefund/LoanSuretyBtnSubmitData?suretyMemNo=`+data1+`&loanMemberNo=`+data2));
+  }
+
+  public loanSuretyRefundPageLoad(){
+    return this.httpClient.get(createUrl(`Accounting/LoanSuretyRefund/LoanSuretyRefundPageLoad`));
+  }
+
+  public loanSuretyRefundUpdateData(data: any){
+    return this.httpClient.post(createUrl(`Accounting/LoanSuretyRefund/LoanSuretyRefundUpdateData`), data);
   }
 }

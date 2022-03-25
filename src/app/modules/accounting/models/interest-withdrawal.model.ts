@@ -6,6 +6,7 @@ export class InterestWithdrawInputHelp{
     TransactionTypeList: IdDescription[];
     BankList:IdDescription[];
     Transactions: IInterestTransactionModel[];
+    ShowOldAccNo: boolean;
 }
 
 
@@ -26,6 +27,7 @@ export class InterestWithdrawDataModel{
     AccProductGLCode?:number
     AccTypeClass?:number
     AccountNo?:string
+    OldAccountNo?:number
     CorrAccountNo?:string
     Transactions?: IInterestTransactionModel[]
     HasMultipleAccount?:boolean
@@ -126,3 +128,11 @@ export interface IInterestAccountDetails{
 
 }
 
+export class OldMemberViewModel {
+    Success: false;
+    Message: string;
+    MemNo?: number;
+    MemType?: number;
+    OldMemNo?: number;
+    AccType?: number
+}

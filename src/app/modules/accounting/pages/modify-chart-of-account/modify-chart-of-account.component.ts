@@ -46,7 +46,6 @@ export class ModifyChartOfAccountComponent implements OnInit {
     this.spinner.show();
     this.AccountingService.getGlCodeList().pipe(first()).subscribe((x: any) => {
       this.spinner.hide();
-      console.log('accTypeList', x);
       this.GlCodeList = x;
     }, err => {
       this.spinner.hide();
@@ -54,6 +53,7 @@ export class ModifyChartOfAccountComponent implements OnInit {
   }
 
   onGLCodeChange = (e) => {
+    if(!e.target.value) return;
     this.spinner.show();
     this.AccountingService.getGlCodeDetails(+e.target.value).pipe(first()).subscribe((x: any) => {
       this.spinner.hide();
@@ -63,6 +63,7 @@ export class ModifyChartOfAccountComponent implements OnInit {
       this.GLPrtPos = x.GLPrtPos;
       this.GLRecType = x.GLRecType;
       this.ModifyChartOfAccount.controls['GLCodeId'].setValue(x.GLAccNo);
+      this.ModifyChartOfAccount.controls['GLCodeDescription'].setValue(x.GLAccNo);
       this.ModifyChartOfAccount.controls['GLAccDesc'].setValue(x.GLAccDesc);
       this.ModifyChartOfAccount.controls['GLAccDescB'].setValue(x.GLAccDescB);
       this.ModifyChartOfAccount.controls['GLAccMode'].setValue(x.GLAccMode);

@@ -24,6 +24,7 @@ import {
   WithdrawAccountViewModel,
   WithdrawalInputHelpViewModel,
   WithdrawalViewModel,
+  OldMemberViewModel,
 } from '../../models/payment-withdrawal.model';
 import { AccountingService } from '../../services/accounting.service';
 import { PaymentWithdrawalEventService } from '../../services/payment-withdrawal-event-service';
@@ -38,7 +39,8 @@ import { ImageProcessingService } from 'src/app/services/image-processing.servic
   styleUrls: ['./payment-transaction-withdrawal.component.css'],
 })
 export class PaymentTransactionWithdrawalComponent
-  implements OnInit, OnDestroy {
+  implements OnInit, OnDestroy
+{
   paymentWithdrawalForm: FormGroup;
   private destroy$: Subject<void> = new Subject<void>();
 
@@ -55,7 +57,7 @@ export class PaymentTransactionWithdrawalComponent
   ledgerBalance: any;
 
   public Transactions: FormArray;
-  imageUrl: string = "";
+  imageUrl: string = '';
 
   public withdrawalViewModel = new WithdrawalViewModel();
   constructor(
@@ -188,6 +190,51 @@ export class PaymentTransactionWithdrawalComponent
     ).setTransactionType(value);
   }
 
+  onOldAccNoChange(): void {
+    var data = {
+      OldMemNo: +this.paymentWithdrawalForm.controls['OldAccountNo'].value,
+      AccType: +this.paymentWithdrawalForm.controls['AccountTypeCode'].value,
+    };
+    var fValue = data as OldMemberViewModel;
+    this.spinner.show();
+    this.pService
+      .GetDetailsByOldMemberNo(data as OldMemberViewModel)
+      .pipe(takeUntil(this.destroy$))
+      .subscribe((data) => {
+        this.spinner.hide();
+        if (!data.Success) {
+          this.paymentWithdrawalForm.controls['OldAccountNo'].setValue('');
+          this.toaster.warning(data.Message);
+          return;
+        }
+        this.paymentWithdrawalForm.controls['MemberNo'].setValue(data.MemNo);
+        this.spinner.show();
+        var fValue = this.paymentWithdrawalForm.value;
+        this.viewData.AccountTypeId = fValue.AccountTypeId;
+        this.viewData.MemberNo = fValue.MemberNo;
+        this.pService
+          .GetDetailsByMember(this.viewData)
+          .pipe(takeUntil(this.destroy$))
+          .subscribe((data) => {
+            this.spinner.hide();
+            if (!data.Success) {
+              this.toaster.warning(data.Message);
+              this.paymentWithdrawalForm.controls['MemberNo'].setValue('');
+              return;
+            }
+            this.detailsData = data;
+            this.LoanDefaulterList = data.LoanDefaulterList ?? [];
+            this.paymentWithdrawalForm.controls['OldAccountNo'].setValue(
+              data.OldAccountNo
+            );
+            this.paymentWithdrawalForm.controls['AccountNo'].setValue(
+              data.AccountNo
+            );
+          });
+        this.TrnHistory();
+      });
+  }
+
   onMemberChange(): void {
     this.spinner.show();
     var fValue = this.paymentWithdrawalForm.value;
@@ -211,7 +258,6 @@ export class PaymentTransactionWithdrawalComponent
         this.paymentWithdrawalForm.controls['AccountNo'].setValue(
           data.AccountNo
         );
-        
       });
     this.TrnHistory();
   }
@@ -246,15 +292,63 @@ export class PaymentTransactionWithdrawalComponent
     fValue.AccountDetails = this.detailsData;
     return fValue;
   }
+  onPayTypeDesEnterHandler(e: KeyboardEvent, i: number, item: FormGroup) {
+    if (e.keyCode != 13) return;
+    setTimeout(() => document.getElementById(`TrnAmount${0}`).focus(), 100);
+    // var fValue = this.paymentWithdrawalForm.value as IWithdrawCreate;
+    // fValue.AccountDetails = this.detailsData;
+    // fValue.MemType = this.detailsData.MemType;
+    // fValue.CheckTrnWithDrawalValidity = true;
+    // this.spinner.show();
+    // this.pService
+    //   .onVoucherNoChange(fValue)
+    //   .pipe(takeUntil(this.destroy$))
+    //   .subscribe((data: any) => {
+    //     this.spinner.hide();
+    //     if (!data.Success) {
+    //       this.toaster.warning(data.Message);
+    //       this.Transactions.removeAt(0);
+    //       fValue.Transactions.forEach((x) => {
+    //         x.TrnAmount = 0;
+    //         this.addItem(x);
+    //       });
+    //       return;
+    //     }
+    //     this.Transactions.removeAt(0);
+    //     data.Transactions.forEach((x) => {
+    //       this.addItem(x);
+    //       this.paymentWithdrawalForm.controls['TotalAmount'].setValue(
+    //         x.TrnAmount
+    //       );
+    //       var temp = '';
+    //       for (var i = 0; i < this.detailsData.LienAmt.length; i++) {
+    //         if (this.detailsData.LienAmt[i] != ',') {
+    //           temp += this.detailsData.LienAmt[i];
+    //         }
+    //       }
 
+    //       var temp2 = '';
+    //       for (var i = 0; i < this.detailsData.LadgerBalance.length; i++) {
+    //         if (this.detailsData.LadgerBalance[i] != ',') {
+    //           temp2 += this.detailsData.LadgerBalance[i];
+    //         }
+    //       }
+    //       this.ledgerBalance = temp2;
+    //       this.availableAmount = Number(temp) + Number(x.TrnAmount);
+    //       if (data.DivChqBookMSG) this.showModal = true;
+    //       setTimeout(
+    //         () => document.getElementById(`TrnAmount${0}`).focus(),
+    //         100
+    //       );
+    //     });
+    //   });
+  }
   onItemChange(i: number, x: IWithdrawTransactionModel): void {
     var fValue = this.paymentWithdrawalForm.value as IWithdrawCreate;
     fValue.AccountDetails = this.detailsData;
     fValue.MemType = this.detailsData.MemType;
     fValue.CheckTrnWithDrawalValidity = true;
     this.spinner.show();
-    //  var fValue = this.getFormValue();
-    console.log('this.detailsData',fValue);
     this.pService
       .onVoucherNoChange(fValue)
       .pipe(takeUntil(this.destroy$))
@@ -264,7 +358,7 @@ export class PaymentTransactionWithdrawalComponent
           this.toaster.warning(data.Message);
           this.Transactions.removeAt(0);
           fValue.Transactions.forEach((x) => {
-            x.TrnAmount = 0
+            x.TrnAmount = 0;
             this.addItem(x);
           });
           return;
@@ -295,8 +389,6 @@ export class PaymentTransactionWithdrawalComponent
           } else {
           }
         });
-
-        console.log(this.Transactions);
       });
   }
 
@@ -339,20 +431,19 @@ export class PaymentTransactionWithdrawalComponent
       .pipe(takeUntil(this.destroy$))
       .subscribe((data: any) => {
         this.spinner.hide();
-        console.log('This is response data', data);
         if (!data.Success) {
           this.toaster.warning(data.Message);
-        }else{
-          this.Transactions.removeAt(0);
-          data.Transactions.forEach((x) => {
-            this.addItem(x);
-          });
-          if (data.DivChqBookMSG) {
-            this.showModal = true;
-          } else {
-          }
-          console.log(this.Transactions);
+          return;
         }
+        this.Transactions.removeAt(0);
+        data.Transactions.forEach((x) => {
+          this.addItem(x);
+        });
+        if (data.DivChqBookMSG) this.showModal = true;
+        setTimeout(
+          () => document.getElementById(`PayTypeDes${0}`).focus(),
+          100
+        );
       });
   }
   callChequebookModal() {
@@ -373,16 +464,18 @@ export class PaymentTransactionWithdrawalComponent
   }
 
   hideImageModal() {
-    this.imageUrl = "";
+    this.imageUrl = '';
   }
-
 
   ViewImage() {
     this.spinner.show();
     var fValue = this.getFormValue();
-    this.imageService.GetMemberImages(fValue.MemberNo, this.detailsData.MemType).pipe(takeUntil(this.destroy$)).subscribe((data) => {
-      this.spinner.hide();
-      this.imageUrl = data.ImagePicture;
-    });
+    this.imageService
+      .GetMemberImages(fValue.MemberNo, this.detailsData.MemType)
+      .pipe(takeUntil(this.destroy$))
+      .subscribe((data) => {
+        this.spinner.hide();
+        this.imageUrl = data.ImagePicture;
+      });
   }
 }

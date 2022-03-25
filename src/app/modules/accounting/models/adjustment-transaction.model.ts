@@ -8,6 +8,7 @@ export class AdjustmentInputHelp{
     BankList:IdDescription[]
     AccountHeadList:IdDescription[]
     Transactions: IAdjustmentTransactionModel[]
+    ShowOldAccNo:boolean;
 }
 
 
@@ -119,4 +120,13 @@ export interface IAdjustmentAccountDetails{
     BalanceAmount?:number
     LienAmount?:number
 }
+
+export class OldMemberViewModel {
+    Success: false;
+    Message: string;
+    MemNo?: number;
+    MemType?: number;
+    OldMemNo?: number;
+    AccType?: number
+  }
 
