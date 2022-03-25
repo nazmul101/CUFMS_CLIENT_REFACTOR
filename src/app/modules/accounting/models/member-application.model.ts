@@ -266,3 +266,8 @@ export class CheckBookModel {
   MemType: number;
   Message: string;
 }
+
+export class MemberStatusModel{
+  Id:number;
+  Description: string;
+}

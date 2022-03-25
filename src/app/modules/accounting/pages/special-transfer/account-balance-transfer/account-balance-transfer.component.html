@@ -1,0 +1,198 @@
+<app-accounting-wrapper>
+    <form [formGroup]='setupForm' novalidate class="form-horizontal">
+    <div class="row">
+        <div class="col-xl-8 col-md-8">
+            <div class="card">
+                <div class="card-header bg-primary">
+                    <h6 class="card-title text-white mb-0">
+                        Account Balance Transfer From..........
+                      </h6>
+                </div>
+                <div class="card-body">
+                    <div class="form-group row">
+                        <label class="col-md-3 col-form-label">Member No:</label>
+                        <div class="form-group col-md-2">
+                          <input type="text" class="form-control" (change)="onFromMemberChange(setupForm.value.FromMemberNo)" formControlName="FromMemberNo">
+                        </div>
+                        
+                        <div class="col-md-3 form-control mt-0 pt-0">
+                            {{fromMemberDetails.Member?.MemberName}}
+                        </div>  
+                      </div>
+
+                    <div class="form-group row">
+                        <label class="col-md-3 col-form-label">A/C Type:</label>
+                        <div class="form-group col-md-2">
+                          <input type="text" class="form-control" disabled formControlName="FromAccountTypeCode">
+                        </div>
+                        <div class="col-md-5">
+                          <select formControlName="FromAccountTypeId" class="form-control pt-1"
+                            (change)="onFromTypeChange(setupForm.value.FromAccountTypeId)">
+                            <option value="">-Select-</option>
+                            <option *ngFor="let item of fromAccountTypeList" [value]="item.Id">{{item.Description}}
+                            </option>
+                          </select>
+                        </div>
+                      </div>
+
+                      <div class="form-group row">
+                        <label class="col-md-3 col-form-label">Account No:</label>
+                        <div class="form-group col-md-3">
+                          <div class="form-control mt-0 pt-0">
+                            {{fromMemberDetails.AccountNo}}
+                          </div> 
+                        </div>
+                        
+                      </div>
+
+                      <div class="form-group row">
+                        <label class="col-md-3 col-form-label">Balance:</label>
+                        <div class="form-group col-md-3">
+                          <div class="form-control mt-0 pt-0">
+                            {{fromMemberDetails.Balance}}
+                          </div> 
+                        </div>
+                      </div>
+
+                      <div class="form-group row" *ngIf="fromMemberDetails.AccHoldBalanceDr>0">
+                        <label class="col-md-3 col-form-label">Hold Balance Dr.:</label>
+                        <div class="form-group col-md-3">
+                          <div class="form-control mt-0 pt-0">
+                            {{fromMemberDetails.AccHoldBalanceDr}}
+                          </div> 
+                        </div>
+                      </div>
+                      <div class="form-group row" *ngIf="fromMemberDetails.AccHoldBalanceCr>0">
+                        <label class="col-md-3 col-form-label">Hold Balance Cr.:</label>
+                        <div class="form-group col-md-3">
+                          <div class="form-control mt-0 pt-0">
+                            {{fromMemberDetails.AccHoldBalanceCr}}
+                          </div> 
+                        </div>
+                      </div>
+                      <div class="form-group row" *ngIf="fromMemberDetails.LienAmount>0">
+                        <label class="col-md-3 col-form-label">Lien Amount:</label>
+                        <div class="form-group col-md-3">
+                          <div class="form-control mt-0 pt-0">
+                            {{fromMemberDetails.LienAmount}}
+                          </div> 
+                        </div>
+                      </div>
+
+                      <div class="form-group row" *ngIf="fromMemberDetails.LimitAmount>0">
+                        <label class="col-md-3 col-form-label">Limit Balance:</label>
+                        <div class="form-group col-md-3">
+                          <div class="form-control mt-0 pt-0">
+                            {{fromMemberDetails.LimitAmount}}
+                          </div> 
+                        </div>
+                        
+                      </div>
+
+                </div>    
+            </div>        
+        </div>
+        <div class="col-xl-8 col-md-8">
+            <div class="card">
+                <div class="card-header bg-primary">
+                    <h6 class="card-title text-white mb-0">
+                        Account Balance Transfer To..............
+                      </h6>
+                </div>
+                <div class="card-body">
+                    <div class="form-group row">
+                        <label class="col-md-3 col-form-label">Member No:</label>
+                        <div class="form-group col-md-2">
+                          <input type="text" class="form-control" (change)="onToMemberChange(setupForm.value.ToMemberNo)" formControlName="ToMemberNo">
+                        </div>
+                        <div class="col-md-3 form-control mt-0 pt-0">
+                            {{toMemberDetails.Member?.MemberName}}
+                        </div>  
+                      </div>
+
+                    <div class="form-group row">
+                        <label class="col-md-3 col-form-label">A/C Type:</label>
+                        <div class="form-group col-md-2">
+                          <input type="text" class="form-control" disabled formControlName="ToAccountTypeCode">
+                        </div>
+                        <div class="col-md-5">
+                          <select formControlName="ToAccountTypeId" class="form-control pt-1"
+                            (change)="onToTypeChange(setupForm.value.ToAccountTypeId)">
+                            <option value="">-Select-</option>
+                            <option *ngFor="let item of toAccountTypeList" [value]="item.Id">{{item.Description}}
+                            </option>
+                          </select>
+                        </div>
+                      </div>
+
+                      <div class="form-group row">
+                        <label class="col-md-3 col-form-label">Account No:</label>
+                        <div class="form-group col-md-3">
+                          <div class="form-control mt-0 pt-0">
+                            {{toMemberDetails.AccountNo}}
+                          </div> 
+                        </div>
+                      </div>
+
+                      <div class="form-group row">
+                        <label class="col-md-3 col-form-label">Balance:</label>
+                        <div class="form-group col-md-3">
+                          <div class="form-control mt-0 pt-0">
+                            {{toMemberDetails.Balance}}
+                          </div> 
+                        </div>
+                      </div>
+
+                      <div class="form-group row">
+                        <label class="col-md-3 col-form-label">Vch.No.:</label>
+                        <div class="form-group col-md-3">
+                          <input type="text" class="form-control" formControlName="VoucherNo">
+                        </div>
+                      </div>
+
+                      <div class="form-group row">
+                        <label class="col-md-3 col-form-label">Interest Amount:</label>
+                        <div class="form-group col-md-3">
+                          <input type="text" class="form-control" (change)="calculateTransAmount(setupForm.value.InterestAmount,setupForm.value.PrincipleAmount)" formControlName="InterestAmount">
+                        </div>
+                      </div>
+
+                      <div class="form-group row">
+                        <label class="col-md-3 col-form-label">Principal Amount :</label>
+                        <div class="form-group col-md-3">
+                          <input type="text" class="form-control" (change)="calculateTransAmount(setupForm.value.InterestAmount,setupForm.value.PrincipleAmount)" formControlName="PrincipleAmount">
+                        </div>
+                      </div>
+
+                      <div class="form-group row">
+                        <label class="col-md-3 col-form-label">Transaction Amount :</label>
+                        <div class="form-group col-md-3">
+                          <input type="text" class="form-control" formControlName="TransactionAmount">
+                        </div>
+                      </div>
+
+                      <div class="form-group row">
+                        <label class="col-md-3 col-form-label">From Description :</label>
+                        <div class="form-group col-md-5">
+                          <input type="text" class="form-control" formControlName="FromDescription">
+                        </div>
+                      </div>
+
+                      <div class="form-group row">
+                        <label class="col-md-3 col-form-label">To Description :</label>
+                        <div class="form-group col-md-5">
+                          <input type="text" class="form-control" formControlName="ToDescription">
+                        </div>
+                      </div>
+                     
+
+                      <div class="buttons">
+                        <button type="button" class="btn btn-primary">Transfer</button>
+                      </div>
+
+                </div>      
+            </div>        
+        </div>
+    </div>        
+</form>
+</app-accounting-wrapper>    

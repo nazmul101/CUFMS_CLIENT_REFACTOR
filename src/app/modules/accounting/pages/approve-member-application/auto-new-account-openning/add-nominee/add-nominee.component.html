@@ -110,6 +110,9 @@
                   type="number"
                   class="form-control"
                   formControlName="PreMobile"
+                  (keypress)="keyPress($event)"
+                  (focusout)="validation()"
+                  maxlength="11"
                 />
               </div>
             </div>

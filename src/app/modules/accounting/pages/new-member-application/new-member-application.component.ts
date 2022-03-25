@@ -255,4 +255,23 @@ export class NewMemberApplicationComponent implements OnInit, OnDestroy {
         }
       );
   }
-}
+
+  // Keypress event that only accept number not string 
+
+  keyPress(event: any) {
+    const pattern = /[0-9\, ]/;
+
+    let inputChar = String.fromCharCode(event.charCode);
+    if (event.keyCode != 8 && !pattern.test(inputChar)) {
+      event.preventDefault();
+    }
+  }
+
+  validation(){
+    if(this.memberApplicationForm.controls.PreMobile.value.length<11){
+      this.toaster.error('Invalid Mobile Number !', 'Error');
+      this.memberApplicationForm.controls['PreMobile'].setValue('')
+    }
+  }
+  }
+

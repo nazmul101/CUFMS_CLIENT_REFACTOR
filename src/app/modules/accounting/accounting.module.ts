@@ -69,7 +69,6 @@ import { LoanTimeAllotmentReportComponent } from './pages/reports/loan-time-allo
 import { ProfitLossAppropriationComponent } from './pages/profit-loss-appropriation/profit-loss-appropriation.component';
 import { MemberNomineeStatementReportComponent } from './pages/reports/member-nominee-statement-report/member-nominee-statement-report.component';
 import { AccountTransferComponent } from './pages/account-transfer/account-transfer.component';
-import { AccountBalanceTransferComponent } from './pages/account-balance-transfer/account-balance-transfer.component';
 import { PreviousTransactionTransferReportComponent } from './pages/reports/previous-transaction-transfer-report/previous-transaction-transfer-report.component';
 import { ReceivedPaymentRegisterByidReportComponent } from './pages/reports/received-payment-register-byid-report/received-payment-register-byid-report.component';
 import { DailyReverseGlTransactionComponent } from './pages/daily-reverse-gl-transaction/daily-reverse-gl-transaction.component';
@@ -146,6 +145,8 @@ import { AccountLedgerBalanceSmsServiceComponent } from './pages/account-ledger-
 import { RebateVerifyListComponent } from './pages/year-closing-process/rebate-process/rebate-verify-list/rebate-verify-list.component';
 import { MemberGreetingSmsServiceComponent } from './pages/member-greeting-sms-service/member-greeting-sms-service.component';
 import { BackUpProcessComponent } from './pages/back-up-process/back-up-process.component';
+import { AccountToAccountBalanceTransferComponent } from './pages/special-transfer/account-to-account-balance-transfer/account-to-account-balance-transfer.component';
+import { AccountBalanceTransferComponent } from './pages/special-transfer/account-balance-transfer/account-balance-transfer.component';
 
 
 @NgModule({
@@ -214,7 +215,7 @@ import { BackUpProcessComponent } from './pages/back-up-process/back-up-process.
     ProfitLossAppropriationComponent,
     MemberNomineeStatementReportComponent,
     AccountTransferComponent,
-    AccountBalanceTransferComponent,
+    AccountToAccountBalanceTransferComponent,
     PreviousTransactionTransferReportComponent,
     ReceivedPaymentRegisterByidReportComponent,
     DailyReverseGlTransactionComponent,
@@ -293,6 +294,7 @@ import { BackUpProcessComponent } from './pages/back-up-process/back-up-process.
     RebateVerifyListComponent,
     MemberGreetingSmsServiceComponent,
     BackUpProcessComponent,
+    AccountBalanceTransferComponent,
   ],
   imports: [
     CommonModule,

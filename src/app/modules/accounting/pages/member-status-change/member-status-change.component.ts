@@ -1,9 +1,14 @@
+import { IdDescription } from 'src/app/interfaces/id-description';
 import { Component, OnInit } from '@angular/core';
 import { FormControl, FormGroup, Validators } from '@angular/forms';
 import { ToastrService } from 'ngx-toastr';
 import { NgxSpinnerService } from 'ngx-spinner';
 import { first } from 'rxjs/operators';
 import { AccountingService } from './../../services/accounting.service';
+import { formatDate } from "@angular/common";
+import { MemberStatusModel } from '../../models/member-application.model';
+import { ThrowStmt } from '@angular/compiler';
+
 
 @Component({
   selector: 'app-member-status-change',
@@ -15,8 +20,10 @@ export class MemberStatusChangeComponent implements OnInit {
   updateButtonText: string = 'Update';
   MemNo: string = '';
   MemType: string = '';
-  memStatusList = [];
+  memStatusList:MemberStatusModel[];
   MemInfoList = [];
+  warningValue: number;
+  
   constructor(
     private AccountingService: AccountingService,
     private spinner: NgxSpinnerService,
@@ -40,7 +47,7 @@ export class MemberStatusChangeComponent implements OnInit {
 
   getMemberTypeList = () => {
     this.spinner.show();
-    this.AccountingService.getMemberTypeListInfo().pipe(first()).subscribe((x: any) => {
+    this.AccountingService.getMemberTypeListInfo().pipe(first()).subscribe((x: MemberStatusModel[]) => {
       this.spinner.hide();
       console.log('accTypeList', x);
       this.memStatusList = x;
@@ -50,6 +57,8 @@ export class MemberStatusChangeComponent implements OnInit {
   }
 
   changeMemberInfoHandler = (e) => {
+    const format = 'dd/MM/yyyy';
+    const locale = 'en-US';
     this.MemNo = e.target.value;
     this.spinner.show();
     this.AccountingService.GetMemberInformation(Number(this.MemNo)).pipe(first()).subscribe((x: any) => {
@@ -61,11 +70,15 @@ export class MemberStatusChangeComponent implements OnInit {
         return;
       } else {
         this.MemInfoList = x;
+        console.log("This is data",x)
         this.MemType = x.MemType;
         let status = this.memStatusList.find((i) => i.Id == x.MemStatus)
+        console.log("This is status", status.Description);
+        console.log("This is ID", status.Id);
+        this.warningValue = status.Id;
         this.MemberStatusChangeForm.patchValue({
           CurrentStatus: status.Description,
-          Since: new Date(x.MemStatusDt).toLocaleString(),
+          Since: formatDate(x.MemStatusDt,format,locale),
         });
       }
 
@@ -97,5 +110,10 @@ export class MemberStatusChangeComponent implements OnInit {
       this.spinner.hide();
     });
   }
-
+  statusChangeValidation=()=>{
+    if(this.MemberStatusChangeForm.value.SelectedChangeStatus==this.warningValue){
+      this.toastr.error('Invalid Status Select')
+      this.MemberStatusChangeForm.controls["SelectedChangeStatus"].setValue('0');
+    }
+  }
 }
