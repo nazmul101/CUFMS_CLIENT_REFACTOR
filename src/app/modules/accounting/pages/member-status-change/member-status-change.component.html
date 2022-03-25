@@ -24,7 +24,7 @@
             <div class="form-row">
                 <label class="col-md-2 col-form-label" for="ChangeStatus">Change Status:</label>
                 <div class="form-group col-md-6">
-                    <select formControlName="SelectedChangeStatus" class="form-control" (change)="statusChangeValidation()">
+                    <select formControlName="SelectedChangeStatus" class="form-control pt-1" (change)="statusChangeValidation()">
                         <option value="0">-Select-</option>
                         <option *ngFor="let item of memStatusList" [value]="item.Id">
                             {{ item.Description }}
@@ -43,7 +43,7 @@
                       formControlName="StatusDate"
                       [bsConfig]="{ dateInputFormat: 'DD/MM/YYYY' }"
                       autocomplete="off"
-                      readonly
+                      disabled
                     >
                   </div>
             </div>

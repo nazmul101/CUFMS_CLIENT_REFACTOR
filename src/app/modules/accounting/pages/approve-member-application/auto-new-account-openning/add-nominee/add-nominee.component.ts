@@ -265,5 +265,11 @@ export class AddNomineeComponent implements OnInit {
       this.nomineeForm.controls['PreMobile'].setValue('')
     }
   }
+  deleteNomineeee(){
+    alert('On progress! Nominee Deleted!');
+  }
+  addressPatch(){
+    alert('Address will be patch after clicking this button!');
+  }
     
 }

@@ -47,10 +47,11 @@ export class MemberStatusChangeComponent implements OnInit {
 
   getMemberTypeList = () => {
     this.spinner.show();
-    this.AccountingService.getMemberTypeListInfo().pipe(first()).subscribe((x: MemberStatusModel[]) => {
+    this.AccountingService.getMemberTypeListInfo().pipe(first()).subscribe((x:any) => {
       this.spinner.hide();
       console.log('accTypeList', x);
-      this.memStatusList = x;
+      this.memStatusList = x.IdDescription;
+      this.MemberStatusChangeForm.controls['StatusDate'].setValue(x.StatusDate);
     }, err => {
       this.spinner.hide();
     });
@@ -106,6 +107,7 @@ export class MemberStatusChangeComponent implements OnInit {
       this.spinner.hide();
       this.toastr.success("Status Updated !", "Success");
       console.log('update res===', x);
+      this.ngOnInit();
     }, err => {
       this.spinner.hide();
     });
