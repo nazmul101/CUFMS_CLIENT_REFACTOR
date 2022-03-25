@@ -184,6 +184,11 @@ export class EditMemberInformationsComponent implements OnInit {
       .pipe(first())
       .subscribe(
         (x: EditMemberInformationModel) => {
+          if(x.MemberNo==0){
+            this.toaster.error("This memeber is not available");
+            this.spinner.hide();
+            return;
+          }
           this.memberInfo = x;
           console.log('This is member information', this.memberInfo);
           this.spinner.hide();
@@ -418,4 +423,13 @@ export class EditMemberInformationsComponent implements OnInit {
         }
       );
   };
+
+  keyPress(event: any) {
+    const pattern = /[0-9\+\-\, ]/;
+
+    let inputChar = String.fromCharCode(event.charCode);
+    if (event.keyCode != 8 && !pattern.test(inputChar)) {
+      event.preventDefault();
+    }
+  }
 }

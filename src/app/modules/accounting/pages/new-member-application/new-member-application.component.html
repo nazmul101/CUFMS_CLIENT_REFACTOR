@@ -280,7 +280,7 @@
                   </div>
                   <label class="col-md-2 col-form-label">Telephone:</label>
                   <div class="col-md-3">
-                    <input type="text" class="form-control" formControlName="PreTelephone" />
+                    <input type="text" class="form-control" formControlName="PreTelephone" (keypress)="keyPress($event)"/>
                   </div>
                 </div>
 
@@ -293,7 +293,7 @@
                   </div>
                   <label class="col-md-2 col-form-label">Mobile No:</label>
                   <div class="col-md-3">
-                    <input type="text" class="form-control" formControlName="PreMobile" />
+                    <input type="text" class="form-control" formControlName="PreMobile" (keypress)="keyPress($event)" (focusout)="validation()" maxlength="11"/>
                   </div>
                 </div>
 
