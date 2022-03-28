@@ -140,6 +140,7 @@ import { SuretyRefundTransactionComponent } from './pages/surety-refund-transact
 import { YearEndReverseTransactionComponent } from './pages/year-end-reverse-transaction/year-end-reverse-transaction.component';
 import { YearEndPostTranscationComponent } from './pages/year-end-post-transcation/year-end-post-transcation.component';
 import { YeProfitLossAppropriationTransactionComponent } from './pages/ye-profit-loss-appropriation-transaction/ye-profit-loss-appropriation-transaction.component';
+import { LedgerBalanceReportComponent } from './pages/reports/ledger-balance-report/ledger-balance-report.component';
 import { GlAccountStatementReportsComponent } from './pages/reports/gl-account-statement-reports/gl-account-statement-reports.component';
 import { AccountLedgerBalanceSmsServiceComponent } from './pages/account-ledger-balance-sms-service/account-ledger-balance-sms-service.component';
 import { RebateVerifyListComponent } from './pages/year-closing-process/rebate-process/rebate-verify-list/rebate-verify-list.component';
@@ -147,7 +148,6 @@ import { MemberGreetingSmsServiceComponent } from './pages/member-greeting-sms-s
 import { BackUpProcessComponent } from './pages/back-up-process/back-up-process.component';
 import { AccountToAccountBalanceTransferComponent } from './pages/special-transfer/account-to-account-balance-transfer/account-to-account-balance-transfer.component';
 import { AccountBalanceTransferComponent } from './pages/special-transfer/account-balance-transfer/account-balance-transfer.component';
-
 
 @NgModule({
   declarations: [
@@ -289,6 +289,7 @@ import { AccountBalanceTransferComponent } from './pages/special-transfer/accoun
     YearEndReverseTransactionComponent,
     YearEndPostTranscationComponent,
     YeProfitLossAppropriationTransactionComponent,
+    LedgerBalanceReportComponent,
     GlAccountStatementReportsComponent,
     AccountLedgerBalanceSmsServiceComponent,
     RebateVerifyListComponent,
