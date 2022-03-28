@@ -235,7 +235,7 @@ const routes: Routes = [
   { path: 'auto-benefit-transfer', component: AutoBenefitTransferComponent },
   { path: 'account-transfer', component: AccountTransferComponent },
   {
-    path: 'a/c-to-a/c-balance-transfer',
+    path: 'a-c-to-a-c-balance-transfer',
     component: AccountToAccountBalanceTransferComponent,
   },
   {
