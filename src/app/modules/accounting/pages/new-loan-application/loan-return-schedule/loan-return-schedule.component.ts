@@ -73,21 +73,24 @@ export class LoanReturnScheduleComponent implements OnInit {
     console.log(this.loanData);
     var x = new LoanApplicationCreateModel();
     var accountTypeTitle = JSON.parse(localStorage.getItem('accountTypeTitle'));
-    x = this.loanData.loanInfo;
+    x = this.loanData;
+    console.log(this.loanData);
+    debugger;
     this.loanDataForHelp.LoanApplicationAmount = x.LoanApplicationAmount;
     this.loanDataForHelp.LoanGracePeriod = x.LoanGracePeriod;
     this.loanDataForHelp.LoanInstallmentAmount = x.LoanInstallmentAmount;
     this.loanDataForHelp.LoanInterestRate = x.LoanInterestRate;
-    this.loanDataForHelp.LoanLastInstallmentAmount =
-      x.LoanLastInstallmentAmount;
+    this.loanDataForHelp.LoanLastInstallmentAmount = x.LoanLastInstallmentAmount;
     this.loanDataForHelp.LoanNoInstallment = x.LoanNoInstallment;
     this.loanDataForHelp.DepositMode = x.DepositMode;
     this.loanDataForHelp.WeeklyDay = 0;
-    this.loanDataForHelp.LoanFirstInstallmentDate = x.LoanFirstInstallmentdate.toString();
-    this.loanDataForHelp.LoanSecondInstallmentDate = x.LoanSecondInstallmentdate.toString();
+    this.loanDataForHelp.LoanFirstInstallmentDate = this.loanData.LoanFirstInstallmentdate;
+    debugger;
+    this.loanDataForHelp.LoanSecondInstallmentDate = this.loanData.LoanSecondInstallmentdate;
+    debugger;
     this.loanDataForHelp.LoanMemberNo = x.LoanMemberNo;
     this.loanDataForHelp.LoanMemberName = x.LoanMemberName;
-    this.loanDataForHelp.LoanApplicationDate = x.ApplicationDate;
+    this.loanDataForHelp.LoanApplicationDate = this.loanData.ApplicationDate;
     this.loanDataForHelp.LoanCalMethod = x.LoanInterestCalMethod;
     this.loanDataForHelp.LoanAccountTypeTitle = accountTypeTitle;
     console.log(this.loanDataForHelp);
@@ -113,9 +116,56 @@ export class LoanReturnScheduleComponent implements OnInit {
 
   private setParameter(): void {
     this.reportModel.ReportName = 'CSLoanPaymentScheduleLA';
+    var memNo = this.loanDataForHelp.LoanMemberNo;
+    var accTypeDesc = this.loanDataForHelp.LoanAccountTypeTitle;
+    var LoanAmount = this.loanDataForHelp.LoanApplicationAmount;
+    var NoInstallment = this.loanDataForHelp.LoanNoInstallment;
+    var InterestRate = this.loanDataForHelp.LoanInterestRate;
 
-    //var fValue = this.LoanReturnScheduleForm.value;
+    var OpenDate = this.loanDataForHelp.LoanApplicationDate;
+    var InstallAmt = this.loanDataForHelp.LoanInstallmentAmount;
+    var LastInstallAmt = this.loanDataForHelp.LoanLastInstallmentAmount;
+
+    var memName = this.loanDataForHelp.LoanMemberName;
+    console.log("This is data", LoanAmount)
     this.reportModel.Values = [];
+
+    this.reportModel.Values.push(
+      new ReportKeyValue('MemberNo',  memNo.toString())
+    );
+
+    this.reportModel.Values.push(
+      new ReportKeyValue('Acc Type',  accTypeDesc.toString())
+    );
+
+    this.reportModel.Values.push(
+      new ReportKeyValue('LoanApplicationAmount',  LoanAmount.toString())
+    );
+    this.reportModel.Values.push(
+      new ReportKeyValue('No of Installment',  NoInstallment.toString())
+    );
+    this.reportModel.Values.push(
+      new ReportKeyValue('Interest Rate',  InterestRate.toString())
+    );
+
+      this.reportModel.Values.push(
+      new ReportKeyValue('Application Date',  OpenDate.toString())
+    );
+
+    this.reportModel.Values.push(
+      new ReportKeyValue('Installment Amount',  InstallAmt.toString())
+    );
+
+    this.reportModel.Values.push(
+      new ReportKeyValue('Last Installment Amount',  LastInstallAmt.toString())
+    );
+
+    this.reportModel.Values.push(
+      new ReportKeyValue('Member Name',  memName.toString())
+    );
+
+
+
   }
 
   public getReportToken = () => {

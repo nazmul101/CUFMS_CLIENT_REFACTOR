@@ -18,7 +18,7 @@ export class ParameterMaintenanceMutualAidServiceComponent implements OnInit {
   dataList:ParameterMaintenanceCustomerServiceDataTypeModel[]=[];
   constructor(
     private houseKeepingService: HouseKeepingService,
-    private spinner: NgxSpinnerService, 
+    private spinner: NgxSpinnerService,
     private toastr: ToastrService,
     private modalService: NgbModal,
     private router: Router,
@@ -40,11 +40,12 @@ export class ParameterMaintenanceMutualAidServiceComponent implements OnInit {
   }
   loadHelpData(){
     this.houseKeepingService.MutualAidServiceHelpData().pipe(first()).subscribe((x: any) => {
+      console.log(x);
       this.dataList = x;
       this.spinner.hide();
     }, err => {
       this.spinner.hide();
-    }) 
+    })
   }
   insertData(){
     if(this.MutualAidServiceForm.value.AccTypeCode==""){
@@ -68,11 +69,12 @@ export class ParameterMaintenanceMutualAidServiceComponent implements OnInit {
         this.spinner.hide();
       }, err => {
         this.spinner.hide();
-      }) 
+      })
     }
   }
   selectChangeHandler(event: any) {
     this.houseKeepingService.MutualAidServiceAccTypeTextChange(event.target.value).pipe(first()).subscribe((x: any) => {
+      console.log(x);
       if(x.CheckData==true){
         this.MutualAidServiceForm.controls['AccTypeCode'].setValue(event.target.value);
         this.MutualAidServiceForm.controls['AccType'].setValue(event.target.value);
@@ -83,6 +85,7 @@ export class ParameterMaintenanceMutualAidServiceComponent implements OnInit {
       else{
         this.toastr.error(x.Message, "Error");
         this.MutualAidServiceForm.controls['AccTypeCode'].setValue("");
+        this.MutualAidServiceForm.controls['AccType'].setValue(0);
         this.MutualAidServiceForm.controls['MutualAidMinBalance'].setValue("");
         this.MutualAidServiceForm.controls['MutualAidMaxBalance'].setValue("");
         this.MutualAidServiceForm.controls['MutualAidFixBalance'].setValue("");
@@ -90,7 +93,7 @@ export class ParameterMaintenanceMutualAidServiceComponent implements OnInit {
       this.spinner.hide();
     }, err => {
       this.spinner.hide();
-    }) 
+    })
   }
   exitPage(){
     this.router.navigate(['housekeeping/']);

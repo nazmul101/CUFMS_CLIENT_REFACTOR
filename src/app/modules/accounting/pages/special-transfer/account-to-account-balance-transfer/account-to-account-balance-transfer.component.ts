@@ -3,15 +3,15 @@ import { FormControl, FormGroup } from '@angular/forms';
 import { ToastrService } from 'ngx-toastr';
 import { NgxSpinnerService } from 'ngx-spinner';
 import { first } from 'rxjs/operators';
-import { AccountTypeClassModel } from './../../../Models/HoseKeepingModel';
-import { AccountingService } from './../../services/accounting.service';
+import { AccountTypeClassModel } from './../../../../Models/HoseKeepingModel';
+import { AccountingService } from './../../../services/accounting.service';
 
 @Component({
-  selector: 'app-account-balance-transfer',
-  templateUrl: './account-balance-transfer.component.html',
-  styleUrls: ['./account-balance-transfer.component.css']
+  selector: 'app-account-to-account-balance-transfer',
+  templateUrl: './account-to-account-balance-transfer.component.html',
+  styleUrls: ['./account-to-account-balance-transfer.component.css']
 })
-export class AccountBalanceTransferComponent implements OnInit {
+export class AccountToAccountBalanceTransferComponent implements OnInit {
   AccountBalanceTransfer: FormGroup;
   accTypeList = [];
   FromAccType: string = '';

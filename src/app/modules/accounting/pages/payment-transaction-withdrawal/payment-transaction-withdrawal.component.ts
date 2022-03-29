@@ -433,6 +433,7 @@ export class PaymentTransactionWithdrawalComponent
         this.spinner.hide();
         if (!data.Success) {
           this.toaster.warning(data.Message);
+          this.paymentWithdrawalForm.controls['VoucherNo'].setValue('');
           return;
         }
         this.Transactions.removeAt(0);

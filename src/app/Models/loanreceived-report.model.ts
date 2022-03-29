@@ -34,6 +34,12 @@ export class LoanReceivedReportInputHelp {
   loanDisbDisburseTypeList: IdDescription[];
 
   LPurposeList: IdDescription[];
+
+  BalanceTypeList: IdDescription[];
+
+  MemberStatusList: IdDescription[];
+
+  AccountStatusList: IdDescription[];
 }
 
 export class EstIntDetailsReportAccNoDetails {

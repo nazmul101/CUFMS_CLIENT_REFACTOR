@@ -110,6 +110,9 @@
                   type="number"
                   class="form-control"
                   formControlName="PreMobile"
+                  (keypress)="keyPress($event)"
+                  (focusout)="validation()"
+                  maxlength="11"
                 />
               </div>
             </div>
@@ -140,7 +143,12 @@
                   formControlName="SharePer"
                 />
               </div>
+                <div class="col-md-5">
+                  <button class="btn btn-primary p-1" (click)="addressPatch()">Same as Address</button>
+                </div>
             </div>
+
+            
           </div>
         
 
@@ -167,6 +175,14 @@
           </table>
         </div>
         <div class="modal-footer">
+          <button
+          *ngIf="updateButtonState"
+          type="button"
+          class="btn btn-primary"
+          (click)="deleteNomineeee()"
+        >
+          Delete
+        </button>
           <button
             *ngIf="updateButtonState"
             type="button"

@@ -56,7 +56,6 @@ import { LoanTimeAllotmentReportComponent } from './pages/reports/loan-time-allo
 import { ProfitLossAppropriationComponent } from './pages/profit-loss-appropriation/profit-loss-appropriation.component';
 import { MemberNomineeStatementReportComponent } from './pages/reports/member-nominee-statement-report/member-nominee-statement-report.component';
 import { AccountTransferComponent } from './pages/account-transfer/account-transfer.component';
-import { AccountBalanceTransferComponent } from './pages/account-balance-transfer/account-balance-transfer.component';
 import { PreviousTransactionTransferReportComponent } from './pages/reports/previous-transaction-transfer-report/previous-transaction-transfer-report.component';
 //import { ChequeStatusChangeComponent } from './pages/cheque-status-change/cheque-status-change.component';
 import { ReceivedPaymentRegisterByidReportComponent } from './pages/reports/received-payment-register-byid-report/received-payment-register-byid-report.component';
@@ -118,11 +117,15 @@ import { CashCollectionReportByACTypeComponent } from './pages/reports/cash-coll
 import { YearEndReverseTransactionComponent } from './pages/year-end-reverse-transaction/year-end-reverse-transaction.component';
 import { YearEndPostTranscationComponent } from './pages/year-end-post-transcation/year-end-post-transcation.component';
 import { YeProfitLossAppropriationTransactionComponent } from './pages/ye-profit-loss-appropriation-transaction/ye-profit-loss-appropriation-transaction.component';
+import { LedgerBalanceReportComponent } from './pages/reports/ledger-balance-report/ledger-balance-report.component';
 import { GlAccountStatementReportsComponent } from './pages/reports/gl-account-statement-reports/gl-account-statement-reports.component';
 import { AccountLedgerBalanceSmsServiceComponent } from './pages/account-ledger-balance-sms-service/account-ledger-balance-sms-service.component';
 import { MemberGreetingSmsServiceComponent } from './pages/member-greeting-sms-service/member-greeting-sms-service.component';
 import { CsDailyTransactionVoucherReportComponent } from './pages/reports/cs-daily-transaction-voucher-report/cs-daily-transaction-voucher-report.component';
 import { VoterIdListComponent } from './pages/reports/voter-id-list/voter-id-list.component';
+import { BackUpProcessComponent } from './pages/back-up-process/back-up-process.component';
+import { AccountToAccountBalanceTransferComponent } from './pages/special-transfer/account-to-account-balance-transfer/account-to-account-balance-transfer.component';
+import { AccountBalanceTransferComponent } from './pages/special-transfer/account-balance-transfer/account-balance-transfer.component';
 
 const routes: Routes = [
   { path: '', component: AccountingComponent },
@@ -234,8 +237,8 @@ const routes: Routes = [
   { path: 'auto-benefit-transfer', component: AutoBenefitTransferComponent },
   { path: 'account-transfer', component: AccountTransferComponent },
   {
-    path: 'a/c-to-a/c-balance-transfer',
-    component: AccountBalanceTransferComponent,
+    path: 'a-c-to-a-c-balance-transfer',
+    component: AccountToAccountBalanceTransferComponent,
   },
   {
     path: 'auto-anniversary-process',
@@ -443,8 +446,8 @@ const routes: Routes = [
     component: CsVerifyDailyTransactionComponent,
   },
   {
-    path:'loan-re-schedule',
-    component:CsLoanRescheduleComponent,
+    path: 'loan-re-schedule',
+    component: CsLoanRescheduleComponent,
   },
   {
     path: 'daily-reverse-cs-transaction',
@@ -455,61 +458,87 @@ const routes: Routes = [
     component: DayEndProcessComponent,
   },
   {
-    path:'member-picture-authorization',
-    component:MemberPictureAuthorizationComponent,
+    path: 'member-picture-authorization',
+    component: MemberPictureAuthorizationComponent,
   },
   {
-    path:'member-signature-authorization',
-    component:MemberSignatureAuthorizationComponent,
+    path: 'member-signature-authorization',
+    component: MemberSignatureAuthorizationComponent,
   },
   {
-    path:'member-referance-picture-authorization',
-    component:MemberReferancePictureAuthorizationComponent,
+    path: 'member-referance-picture-authorization',
+    component: MemberReferancePictureAuthorizationComponent,
   },
   {
-    path:'verify-member-signature-card',
-    component:VerifyMemberSignatureCardComponent,
+    path: 'verify-member-signature-card',
+    component: VerifyMemberSignatureCardComponent,
   },
   {
-    path:'voucher-search-report',
-    component:VoucherSearchReportComponent,
-
+    path: 'voucher-search-report',
+    component: VoucherSearchReportComponent,
   },
   {
     path: 'final-accounts-reports',
     component: FinalAccountsReportComponent,
   },
-  { path: 'day-end-process', component: DayEndProcessComponent
-  },
+  { path: 'day-end-process', component: DayEndProcessComponent },
   {
-    path:'cash-collection-report-by-a-c-type',
-    component:CashCollectionReportByACTypeComponent,
+    path: 'cash-collection-report-by-a-c-type',
+    component: CashCollectionReportByACTypeComponent,
   },
   { path: 'day-end-process', component: DayEndProcessComponent },
   {
-    path:'loan-time-allowance',
+    path: 'loan-time-allowance',
     component: LoanTimeAllowanceComponent,
   },
-  { path: 'day-end-process', component: DayEndProcessComponent
-  },
+  { path: 'day-end-process', component: DayEndProcessComponent },
   {
-    path:'loan-surety-release',
+    path: 'loan-surety-release',
     component: SuretyReleaseTransactionComponent,
   },
   { path: 'standerd-int.-process', component: StandardProcessComponent },
   { path: 'pension-int.-process', component: PensionProcessComponent },
   { path: 'time-deposit-int.-process', component: TimeDepositProcessComponent },
   { path: 'dividend-process', component: DividendProcessComponent },
-  { path: 'share-protection-process', component: ShareProtectionProcessComponent },
+  {
+    path: 'share-protection-process',
+    component: ShareProtectionProcessComponent,
+  },
   { path: 'rebate-process', component: RebateProcessComponent },
   { path: 'service-charge-process', component: ServiceChargeProcessComponent },
   { path: 'loan-surety-refund', component: SuretyRefundTransactionComponent },
-  { path: 'reverse-ye-gl-transactions', component:YearEndReverseTransactionComponent},
-  { path: 'post-ye-gl-transactions', component:YearEndPostTranscationComponent },
-  { path: 'ye-profit-&-loss-appropriation-transaction', component:YeProfitLossAppropriationTransactionComponent },
   {
-    path:'account-statement-reports',
-    component:GlAccountStatementReportsComponent
+    path: 'reverse-ye-gl-transactions',
+    component: YearEndReverseTransactionComponent,
+  },
+  {
+    path: 'post-ye-gl-transactions',
+    component: YearEndPostTranscationComponent,
+  },
+  {
+    path: 'ye-profit-&-loss-appropriation-transaction',
+    component: YeProfitLossAppropriationTransactionComponent,
+  },
+  {
+    path: 'ledger-balance-report',
+    component: LedgerBalanceReportComponent,
+  },
+  {
+    path: 'account-statement-reports',
+    component: GlAccountStatementReportsComponent,
+  },
+  {
+    path: 'sms-members-ledger-balance',
+    component: AccountLedgerBalanceSmsServiceComponent,
+  },
+  {
+    path: 'sms-greetings-service',
+    component: MemberGreetingSmsServiceComponent,
+  },
+  { path: 'backup-database', component: BackUpProcessComponent },
+  {
+    path: 'account-balance-transfer',
+    component: AccountBalanceTransferComponent,
   },
   { path: 'sms-members-ledger-balance', component: AccountLedgerBalanceSmsServiceComponent },
   { path: 'sms-greetings-service', component: MemberGreetingSmsServiceComponent },
