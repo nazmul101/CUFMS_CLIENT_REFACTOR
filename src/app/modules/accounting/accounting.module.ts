@@ -145,6 +145,8 @@ import { GlAccountStatementReportsComponent } from './pages/reports/gl-account-s
 import { AccountLedgerBalanceSmsServiceComponent } from './pages/account-ledger-balance-sms-service/account-ledger-balance-sms-service.component';
 import { RebateVerifyListComponent } from './pages/year-closing-process/rebate-process/rebate-verify-list/rebate-verify-list.component';
 import { MemberGreetingSmsServiceComponent } from './pages/member-greeting-sms-service/member-greeting-sms-service.component';
+import { CsDailyTransactionVoucherReportComponent } from './pages/reports/cs-daily-transaction-voucher-report/cs-daily-transaction-voucher-report.component';
+import { VoterIdListComponent } from './pages/reports/voter-id-list/voter-id-list.component';
 
 
 @NgModule({
@@ -291,6 +293,8 @@ import { MemberGreetingSmsServiceComponent } from './pages/member-greeting-sms-s
     AccountLedgerBalanceSmsServiceComponent,
     RebateVerifyListComponent,
     MemberGreetingSmsServiceComponent,
+    CsDailyTransactionVoucherReportComponent,
+    VoterIdListComponent,
   ],
   imports: [
     CommonModule,

@@ -1,12 +1,13 @@
 export class VoucherDetailsModel {
-  VchNo: string;
+  BranchNo: string;
   MemType: string;
   MemNo: string;
   FuncOpt: string;
   TrnType: string;
-  TrnDrCr: string;
   ValueDate: string;
   UserID: string;
+  FromCashCode: string;
+  VchNo: string;
+  GLAccDesc: string;
   IdsName: string;
-  TrnTypeTitle: string;
 }
