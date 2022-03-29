@@ -121,12 +121,12 @@ export class LoanReturnScheduleComponent implements OnInit {
     var LoanAmount = this.loanDataForHelp.LoanApplicationAmount;
     var NoInstallment = this.loanDataForHelp.LoanNoInstallment;
     var InterestRate = this.loanDataForHelp.LoanInterestRate;
-    var payModeValue = this.loanDataForHelp.LoanCalMethod;
+
     var OpenDate = this.loanDataForHelp.LoanApplicationDate;
     var InstallAmt = this.loanDataForHelp.LoanInstallmentAmount;
     var LastInstallAmt = this.loanDataForHelp.LoanLastInstallmentAmount;
 
-
+    var memName = this.loanDataForHelp.LoanMemberName;
     console.log("This is data", LoanAmount)
     this.reportModel.Values = [];
 
@@ -148,7 +148,7 @@ export class LoanReturnScheduleComponent implements OnInit {
       new ReportKeyValue('Interest Rate',  InterestRate.toString())
     );
 
-        this.reportModel.Values.push(
+      this.reportModel.Values.push(
       new ReportKeyValue('Application Date',  OpenDate.toString())
     );
 
@@ -159,8 +159,9 @@ export class LoanReturnScheduleComponent implements OnInit {
     this.reportModel.Values.push(
       new ReportKeyValue('Last Installment Amount',  LastInstallAmt.toString())
     );
+
     this.reportModel.Values.push(
-      new ReportKeyValue('Payment Mode',  payModeValue.toString())
+      new ReportKeyValue('Member Name',  memName.toString())
     );
 
 
