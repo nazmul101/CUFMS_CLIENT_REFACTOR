@@ -116,9 +116,55 @@ export class LoanReturnScheduleComponent implements OnInit {
 
   private setParameter(): void {
     this.reportModel.ReportName = 'CSLoanPaymentScheduleLA';
+    var memNo = this.loanDataForHelp.LoanMemberNo;
+    var accTypeDesc = this.loanDataForHelp.LoanAccountTypeTitle;
+    var LoanAmount = this.loanDataForHelp.LoanApplicationAmount;
+    var NoInstallment = this.loanDataForHelp.LoanNoInstallment;
+    var InterestRate = this.loanDataForHelp.LoanInterestRate;
+    var payModeValue = this.loanDataForHelp.LoanCalMethod;
+    var OpenDate = this.loanDataForHelp.LoanApplicationDate;
+    var InstallAmt = this.loanDataForHelp.LoanInstallmentAmount;
+    var LastInstallAmt = this.loanDataForHelp.LoanLastInstallmentAmount;
 
-    //var fValue = this.LoanReturnScheduleForm.value;
+
+    console.log("This is data", LoanAmount)
     this.reportModel.Values = [];
+
+    this.reportModel.Values.push(
+      new ReportKeyValue('MemberNo',  memNo.toString())
+    );
+
+    this.reportModel.Values.push(
+      new ReportKeyValue('Acc Type',  accTypeDesc.toString())
+    );
+
+    this.reportModel.Values.push(
+      new ReportKeyValue('LoanApplicationAmount',  LoanAmount.toString())
+    );
+    this.reportModel.Values.push(
+      new ReportKeyValue('No of Installment',  NoInstallment.toString())
+    );
+    this.reportModel.Values.push(
+      new ReportKeyValue('Interest Rate',  InterestRate.toString())
+    );
+
+        this.reportModel.Values.push(
+      new ReportKeyValue('Application Date',  OpenDate.toString())
+    );
+
+    this.reportModel.Values.push(
+      new ReportKeyValue('Installment Amount',  InstallAmt.toString())
+    );
+
+    this.reportModel.Values.push(
+      new ReportKeyValue('Last Installment Amount',  LastInstallAmt.toString())
+    );
+    this.reportModel.Values.push(
+      new ReportKeyValue('Payment Mode',  payModeValue.toString())
+    );
+
+
+
   }
 
   public getReportToken = () => {

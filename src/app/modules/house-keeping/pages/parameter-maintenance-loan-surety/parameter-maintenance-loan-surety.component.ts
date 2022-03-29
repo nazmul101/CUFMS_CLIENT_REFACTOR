@@ -21,7 +21,7 @@ export class ParameterMaintenanceLoanSuretyComponent implements OnInit {
   yesNoEnumList:AccountTypeClassModel[] = [];
   constructor(
     private houseKeepingService: HouseKeepingService,
-    private spinner: NgxSpinnerService, 
+    private spinner: NgxSpinnerService,
     private toastr: ToastrService,
     private modalService: NgbModal,
     private router: Router,
@@ -31,6 +31,7 @@ export class ParameterMaintenanceLoanSuretyComponent implements OnInit {
     this.initializeFrom();
   }
   loadHelpData(){
+    console.log('coming here');
     this.houseKeepingService.LoanSuretyHelpData().pipe(first()).subscribe((x: any) => {
       var value = "";
       if(x.rbtMethod1==true){
@@ -51,12 +52,12 @@ export class ParameterMaintenanceLoanSuretyComponent implements OnInit {
       this.spinner.hide();
     }, err => {
       this.spinner.hide();
-    })   
+    })
   }
   initializeFrom(){
     this.spinner.show();
     this.LoanSuretyForm = new FormGroup({
-      rbtMethod1: new FormControl(""),
+      rbtMethod1: new FormControl("1"),
       InterestCalculation: new FormControl("0"),
       InterestRate: new FormControl("0"),
       Penalty: new FormControl("0"),
@@ -77,12 +78,12 @@ export class ParameterMaintenanceLoanSuretyComponent implements OnInit {
       if(x==1){
         //this.router.navigate(['housekeeping/']);
         this.toastr.success("Data Updated Successfully.!", "Success");
-        this.initializeFrom();
+        location.reload();
       }
       else{
         this.toastr.error("Error Data didn't updated!", "Error");
       }
-      
+
       this.spinner.hide();
     }, err => {
       this.spinner.hide();
