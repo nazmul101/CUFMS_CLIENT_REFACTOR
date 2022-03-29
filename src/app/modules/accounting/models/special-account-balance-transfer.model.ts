@@ -22,6 +22,7 @@ export class TransferFromModel{
 
 export class TransferToModel{
     Member?: MemberBasicInfo
+    AccAtyClass?:number
     AccTypeId?:number
     AccountNo?:number
     Balance?:number
@@ -32,4 +33,6 @@ export class TransferToModel{
     ToDescription?:string
     InterestAmount?:number
     PrincipleAmount?:number
+    ShowLoanPanel?:boolean
+    EffectDate?:string
 }

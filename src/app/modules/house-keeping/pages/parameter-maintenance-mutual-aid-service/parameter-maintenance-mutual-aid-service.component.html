@@ -1,10 +1,10 @@
 <app-house-keeping-wrapper>
-    
+
     <form novalidate [formGroup]='MutualAidServiceForm' autocomplete="off" class="mx-auto border col-md-7 main-container">
         <p class="mt-1 bg-dark title">
             Mutual Aid Service Parameter</p>
         <div class="form-row ml-2 mt-2">
-            <label class="col-md-4">Account Type:</label>
+            <label class="col-md-4">Account Type: <span style="color: red;">*</span></label>
             <div class="form-group col-md-4 pl-0 ml-0 pr-2">
                 <input type="text" (change)="selectChangeHandler($event)" formControlName="AccTypeCode" class="form-control mt-0 pt-0" id="TrnCode" name="TrnCode" required>
             </div>

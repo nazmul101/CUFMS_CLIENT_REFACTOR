@@ -1,5 +1,5 @@
 import { Component, OnDestroy, OnInit } from '@angular/core';
-import { FormBuilder, FormControl, FormGroup } from '@angular/forms';
+import { FormBuilder, FormControl, FormGroup, Validators } from '@angular/forms';
 import { Subject } from 'rxjs';
 import { IdDescription } from 'src/app/interfaces/id-description';
 import { NgxSpinnerService } from 'ngx-spinner';
@@ -7,7 +7,8 @@ import { ToastrService } from 'ngx-toastr';
 import { SelectListFilter } from 'src/app/filters/select-list-filter';
 import { takeUntil } from 'rxjs/operators';
 import { ApplicationCommonService } from 'src/app/services/application-common.service';
-import { TransferFromModel, TransferToModel } from '../../../models/special-account-balance-transfer.model';
+import { TransferBalanceViewModel, TransferFromModel, TransferToModel } from '../../../models/special-account-balance-transfer.model';
+import { SpecialBalanceTransferService } from '../../../services/special-balance-transfer.service';
 
 @Component({
   selector: 'app-account-balance-transfer',
@@ -23,10 +24,12 @@ export class AccountBalanceTransferComponent implements OnInit ,OnDestroy{
   public toMemberDetails:TransferToModel=new TransferToModel();
   public fromAccountTypeList: IdDescription[];
   public toAccountTypeList: IdDescription[];
+  public balanceViewModel: TransferBalanceViewModel=new TransferBalanceViewModel();
   
   constructor(private fb: FormBuilder,
     private spinner: NgxSpinnerService,
     private commonService: ApplicationCommonService,
+    private balanceTransferService: SpecialBalanceTransferService,
     private toaster: ToastrService) { }
 
   ngOnInit(): void {
@@ -40,19 +43,19 @@ export class AccountBalanceTransferComponent implements OnInit ,OnDestroy{
 
   private initializeForm() {
     this.setupForm = this.fb.group({
-      FromMemberNo: new FormControl(''),
-      FromAccountTypeCode: new FormControl(''),
+      FromMemberNo: new FormControl('', [Validators.required]),
+      FromAccountTypeCode: new FormControl('', [Validators.required]),
       FromAccountTypeId: new FormControl(''),
-      ToMemberNo: new FormControl(''),
-      ToAccountTypeCode: new FormControl(''),
+      ToMemberNo: new FormControl('', [Validators.required]),
+      ToAccountTypeCode: new FormControl('', [Validators.required]),
       ToAccountTypeId: new FormControl(''),
 
-      VoucherNo: new FormControl(''),
+      VoucherNo: new FormControl('', [Validators.required]),
       InterestAmount: new FormControl(''),
       PrincipleAmount: new FormControl(''),
-      TransactionAmount: new FormControl(''),
-      FromDescription: new FormControl(''),
-      ToDescription: new FormControl('')
+      TransactionAmount: new FormControl('', [Validators.required]),
+      FromDescription: new FormControl('', [Validators.required]),
+      ToDescription: new FormControl('', [Validators.required])
     });
   }
 
@@ -69,9 +72,8 @@ export class AccountBalanceTransferComponent implements OnInit ,OnDestroy{
     this.setupForm.controls['FromAccountTypeCode'].setValue(item!=null?item.Id:value);
     var formValue = this.setupForm.value;
     this.fromMemberDetails.AccTypeId=formValue.FromAccountTypeId;
-    this.commonService.GetFromMemberDetails(this.fromMemberDetails).pipe(takeUntil(this.destroy$)).subscribe((sResponse) => {
+    this.balanceTransferService.GetFromMemberDetails({ data: this.fromMemberDetails }).pipe(takeUntil(this.destroy$)).subscribe((sResponse) => {
       this.fromMemberDetails=sResponse;
-     // this.setupForm.controls['FromAccountTypeId'].setValue(sResponse.AccTypeId);
       this.spinner.hide();
      });
   }
@@ -89,7 +91,7 @@ export class AccountBalanceTransferComponent implements OnInit ,OnDestroy{
     this.setupForm.controls['ToAccountTypeCode'].setValue(item!=null?item.Id:value);
     var formValue = this.setupForm.value;
     this.toMemberDetails.AccTypeId=formValue.ToAccountTypeId;
-    this.commonService.GetToMemberDetails(this.toMemberDetails).pipe(takeUntil(this.destroy$)).subscribe((sResponse) => {
+    this.balanceTransferService.GetToMemberDetails(this.toMemberDetails).pipe(takeUntil(this.destroy$)).subscribe((sResponse) => {
       this.toMemberDetails=sResponse;
       this.spinner.hide();
      });
@@ -100,4 +102,36 @@ export class AccountBalanceTransferComponent implements OnInit ,OnDestroy{
     this.setupForm.controls['TransactionAmount'].setValue(total);
   }
  
+  onSubmit():void{
+   
+    if (this.setupForm.invalid) {
+       this.toaster.warning("Please enter required fields.");
+       return;
+     }
+     this.spinner.show();
+     var formValue = this.setupForm.value;
+     this.balanceViewModel.TransferFrom=this.fromMemberDetails;
+     this.balanceViewModel.TransferTo=this.toMemberDetails;
+     this.balanceViewModel.TransferTo.VoucherNo=formValue.VoucherNo;
+     this.balanceViewModel.TransferTo.TransactionAmount=formValue.TransactionAmount;
+     this.balanceViewModel.TransferTo.FromDescription=formValue.FromDescription;
+     this.balanceViewModel.TransferTo.ToDescription=formValue.ToDescription;
+
+     this.balanceViewModel.TransferTo.InterestAmount=formValue.InterestAmount;
+     this.balanceViewModel.TransferTo.PrincipleAmount=formValue.PrincipleAmount;
+
+     this.balanceTransferService.Transfer(this.balanceViewModel).pipe(takeUntil(this.destroy$)).subscribe((sResponse) => {
+      if(sResponse.Success){
+        this.toaster.success("Account Transfer Successfully Done");
+      }
+      else{
+        this.toaster.error(sResponse.Message);
+      }
+      this.spinner.hide();
+      setTimeout(() => {
+        location.reload();
+      }, 1000);
+     });
+  }
+
 }

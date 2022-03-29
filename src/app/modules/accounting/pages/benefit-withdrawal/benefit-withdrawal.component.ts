@@ -168,6 +168,7 @@ export class BenefitWithdrawalComponent implements OnInit, OnDestroy {
       .subscribe((data) => {
         this.spinner.hide();
         if (!data.Success) {
+          this.interestWithdrawalForm.controls['VoucherNo'].setValue('');
           this.toaster.warning(data.Message);
         }
       });

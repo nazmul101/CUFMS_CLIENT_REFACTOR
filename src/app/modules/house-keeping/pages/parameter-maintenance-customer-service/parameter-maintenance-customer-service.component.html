@@ -3,7 +3,7 @@
         <p class="mt-1 bg-dark title">
             Parameter Maintenance - Customer Service</p>
         <div class="form-row ml-0 mt-2">
-            <label class="col-md-3" class="col-md-3 mr-1 pr-0">Account Type:</label>
+            <label class="col-md-3" class="col-md-3 mr-1 pr-0"> <span style="color: red;">*</span> Account Type:</label>
             <div class="form-group ml-3 pl-3 col-md-3 mt-0 pt-0">
                 <input type="text" (change)="selectChangeHandler($event)" formControlName="AccTypeCode"  class="form-control mt-0 pt-0" id="TrnCode"
                     name="TrnCode" required>
@@ -77,7 +77,7 @@
                 <!-- (change)="selectChangeHandler($event)" -->
                 <select formControlName="ProductInterestType" class="form-control  mt-0 pt-0">
                     <option value="0" class="mt-0 pt-0">-Select-</option>
-                    <option *ngFor="let item of enumData.ProductInterestType"  [value]="item.Id" class="mt-0 pt-0"> {{item.Description}} 
+                    <option *ngFor="let item of enumData.ProductInterestType"  [value]="item.Id" class="mt-0 pt-0"> {{item.Description}}
                     </option>
                 </select>
             </div>
@@ -94,7 +94,7 @@
                 <!-- (change)="selectChangeHandler($event)" -->
                 <select formControlName="RoundFlag" class="form-control  desc-input mt-0 pt-0">
                     <option value="0" class="mt-0 pt-0">-Select-</option>
-                    <option *ngFor="let item of enumData.RoundFlagEnum"  [value]="item.Id" class="mt-0 pt-0"> {{item.Description}} 
+                    <option *ngFor="let item of enumData.RoundFlagEnum"  [value]="item.Id" class="mt-0 pt-0"> {{item.Description}}
                     </option>
                 </select>
             </div>
@@ -117,7 +117,7 @@
                 <!-- (change)="selectChangeHandler($event)" -->
                 <select formControlName="AccProcFlag" class="form-control  mt-0 pt-0 desc-input">
                     <option value="0" class="mt-0 pt-0  ">-Select-</option>
-                    <option *ngFor="let item of enumData.YesNoEnum"  [value]="item.Id" class="mt-0 pt-0"> {{item.Description}} 
+                    <option *ngFor="let item of enumData.YesNoEnum"  [value]="item.Id" class="mt-0 pt-0"> {{item.Description}}
                     </option>
                 </select>
             </div>
@@ -146,7 +146,7 @@
                 <!-- (change)="selectChangeHandler($event)" -->
                 <select formControlName="BenefitBy" class="form-control  mt-0 pt-0">
                     <option value="0" class="mt-0 pt-0">-Select-</option>
-                    <option *ngFor="let item of enumData.BenefitByEnum"  [value]="item.Id" class="mt-0 pt-0"> {{item.Description}} 
+                    <option *ngFor="let item of enumData.BenefitByEnum"  [value]="item.Id" class="mt-0 pt-0"> {{item.Description}}
                     </option>
                 </select>
             </div>
@@ -185,7 +185,7 @@
                 <input id="dateFormat" type="text"
                 placeholder="DD/MM/YYYY"
                 class="form-control"
-                bsDatepicker 
+                bsDatepicker
                 formControlName="ProvBegDate"
                 [bsConfig]="{ dateInputFormat: 'DD/MM/YYYY' }"
                 autocomplete="off"
@@ -235,7 +235,7 @@
         </div>
     <!-- until here  -->
 
-        
+
         <div *ngIf="accTypeData.SurityPictureFromVisible" class="form-row ml-0 mt-2">
             <label class="col-md-3">Loan Surety Picture From:</label>
             <div class=" form-group ml-3 pl-3 col-md-6">
@@ -252,7 +252,7 @@
             <div class=" form-group  col-md-6">
                 <input formControlName="ShareGuaranteeMonth" type="text"  name="AccType" class="form-control desc-input mt-0 pt-0">
             </div>
-        </div>    
+        </div>
         <div *ngIf="accTypeData.ShareGuaranteeNoVisible" class="form-row ml-0 mt-2">
             <label class="col-md-3" for="inputDesc">No. of Share Gurantee:</label>
             <div class=" form-group  col-md-6">
@@ -328,7 +328,7 @@
             <label class="col-md-3 ml-0 pr-3 mr-4" for="inputDesc">Period Slab:</label>
             <button class="mt-0 pl-2 ml-2 btn" (click)="slabData()" type="button">Slab Maintain</button>
         </div>
-        
+
         <div class="buttons col-md-6 mx-auto">
             <button *ngIf="!accTypeData.BtnUpdate" (click)="updateData()" type="button" class="btn ml-4">Submit</button>
             <button *ngIf="accTypeData.BtnUpdate" (click)="updateData()" type="button" class="btn ml-4">Update</button>
