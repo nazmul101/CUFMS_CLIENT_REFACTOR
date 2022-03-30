@@ -53,12 +53,10 @@ export class LoanApplicationReportComponent implements OnInit {
   }
 
   getAcctype(){
-    this.editLoanApplication.getAccTypes().pipe(takeUntil(this.destroy$)).subscribe((data:any)  => {
-      console.log("calculate installment details", data);
+    this.editLoanApplication.getAccTypes().pipe(takeUntil(this.destroy$)).subscribe((data:any) => {
       this.accList = data;
     });
   }
-  
 
   changeLoanAppNo(e: any) {
     if (
@@ -66,7 +64,7 @@ export class LoanApplicationReportComponent implements OnInit {
       this.LoanApplicationReportForm.value.loanAppNo != '0'
     ) {
       this.editLoanApplication
-        .applicationNoChange(this.LoanApplicationReportForm.value.loanAppNo)
+        .applicationNoChange(e.target.value)
         .pipe(first())
         .subscribe((x: any) => {
           if (x.Success) {
@@ -74,7 +72,6 @@ export class LoanApplicationReportComponent implements OnInit {
             this.LoanApplicationDate=x.LoanApplicationDate;
             this.LoanApplicationNo=e.target.value;
             this.AccType=x.AccType;
-        
             this.InputBy=x.Input;
             this.LoanApplicationAmt=x.LoanAppAmount;
             this.LoanIntRate=x.LoanInterestRate;
@@ -104,10 +101,8 @@ export class LoanApplicationReportComponent implements OnInit {
   }
 
   private setParameter(event: any): void {
-    this.changeLoanAppNo(this.LoanApplicationReportForm.value.loanAppNo);
     this.reportModel.ReportName = 'ApproveLoanApplication';
 
-    console.log("This is status",this.AccTypeDescription)
     //var fValue = this.LoanReturnScheduleForm.value;
     this.reportModel.Values = [];
     this.reportModel.Values.push(
