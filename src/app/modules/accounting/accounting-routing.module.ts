@@ -124,6 +124,7 @@ import { MemberGreetingSmsServiceComponent } from './pages/member-greeting-sms-s
 import { BackUpProcessComponent } from './pages/back-up-process/back-up-process.component';
 import { AccountToAccountBalanceTransferComponent } from './pages/special-transfer/account-to-account-balance-transfer/account-to-account-balance-transfer.component';
 import { AccountBalanceTransferComponent } from './pages/special-transfer/account-balance-transfer/account-balance-transfer.component';
+import { LoanApplicationReportComponent } from './pages/reports/loan-application-report/loan-application-report.component';
 
 const routes: Routes = [
   { path: '', component: AccountingComponent },
@@ -537,6 +538,10 @@ const routes: Routes = [
   {
     path: 'account-balance-transfer',
     component: AccountBalanceTransferComponent,
+  },
+  {
+    path: 'loan-application-report',
+    component: LoanApplicationReportComponent,
   },
 ];
 

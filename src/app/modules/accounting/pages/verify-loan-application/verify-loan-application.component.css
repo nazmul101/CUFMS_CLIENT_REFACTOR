@@ -94,3 +94,28 @@
     color: #fff;
     border: none;
   }
+  
+
+  .infoTable .btn-verify {
+    padding: 3px 15px !important;
+    border-radius: 37px !important;
+    transition: 0.7s ease-in;
+    background: #53a653;
+    color: #fff;
+    border: none;
+  }
+  
+
+  
+  .iframeStyle {
+    height: 1500px;
+    width: 100%;
+    z-index: 20;
+    position: relative;
+    margin-top: 50px;
+    border: 0;
+  }
+  
+  .holds-the-iframe {
+    background: url(src\assets\images\loader.gif) top center no-repeat;
+  }

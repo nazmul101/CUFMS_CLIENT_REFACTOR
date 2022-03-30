@@ -1,10 +1,15 @@
 import { Component, OnInit } from '@angular/core';
 import { FormGroup, FormControl } from '@angular/forms';
+import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
 import { NgxSpinnerService } from 'ngx-spinner';
 import { ToastrService } from 'ngx-toastr';
-import { first } from 'rxjs/operators';
+import { Subject } from 'rxjs';
+import { first, takeUntil } from 'rxjs/operators';
+import { ReportCommonModel, ReportKeyValue } from 'src/app/Models/report-common.model';
 import { HouseKeepingService } from 'src/app/modules/house-keeping/house-keeping.service';
 import { MemberVerifyCode, MemberRejectedCode } from 'src/app/modules/Models/HoseKeepingModel';
+import { ReportCommonService } from 'src/app/services/report-common.service';
+import { environment } from 'src/environments/environment';
 import { SelectedLoanGetModel } from '../../models/verify-loan-application.model';
 import { VerifyMemberApplicationService } from '../../services/verify-member-application.service';
 import { VerifyNewLoanApplicationService } from '../../services/verify-new-loan-application.service';
@@ -39,11 +44,17 @@ export class VerifyLoanApplicationComponent implements OnInit {
   VerifyDataList: any[] = [];
   UserLoanAccountData: any[] = [];
   SelectedLoanData: SelectedLoanGetModel = new SelectedLoanGetModel();
+  private destroy$: Subject<void> = new Subject<void>();
+  private reportModel: ReportCommonModel = new ReportCommonModel();
+  iFrameUrl: SafeResourceUrl;
+  displayIFrame = false;
   constructor(
     private verifyMemberApplicationService: VerifyMemberApplicationService,
     private verifyLoanApplicationService: VerifyNewLoanApplicationService, 
     private spinner: NgxSpinnerService, 
-    private toastr: ToastrService
+    private toastr: ToastrService,
+    private aService: ReportCommonService,
+    private sanitizer: DomSanitizer
     ) { }
 
   ngOnInit(): void {
@@ -257,5 +268,68 @@ export class VerifyLoanApplicationComponent implements OnInit {
       this.memberVerifyForm.controls['lastInstallmentAmount'].setValue(check);
     }
   }
+  private setParameter(event: any): void {
+    this.reportModel.ReportName = 'ApproveLoanApplication';
+
+    //var fValue = this.LoanReturnScheduleForm.value;
+    this.reportModel.Values = [];
+    this.reportModel.Values.push(
+      new ReportKeyValue('LoanApplicationDate', event.LoanApplicationDate)
+    );
+    this.reportModel.Values.push(
+      new ReportKeyValue('LoanApplicationNo', event.LoanApplicationNo)
+    );
+    this.reportModel.Values.push(new ReportKeyValue('AccType', event.AccType));
+    this.reportModel.Values.push(
+      new ReportKeyValue('AccTypeDescription', event.AccTypeDescription)
+    );
+    this.reportModel.Values.push(new ReportKeyValue('InputBy', event.InputBy));
+    this.reportModel.Values.push(
+      new ReportKeyValue('LoanApplicationAmt', event.LoanApplicationAmt)
+    );
+    this.reportModel.Values.push(
+      new ReportKeyValue('LoanIntRate', event.LoanIntRate)
+    );
+    this.reportModel.Values.push(
+      new ReportKeyValue('LoanTotGuarantorAmt', event.LoanTotGuarantorAmt)
+    );
+    this.reportModel.Values.push(new ReportKeyValue('MemNo', event.MemNo));
+    this.reportModel.Values.push(new ReportKeyValue('MemType', event.MemType));
+  }
+
+  public getReportToken = (event: any) => {
+    console.log(event);
+    // let mNo = this.PrevTransTransferListForm.controls['MemNo'].value;
+    // console.log(mNo);
+    // if (mNo === '') {
+    //   this.toastr.error('Please Input Member!', 'Error');
+    // } else {
+    this.spinner.show();
+    this.setParameter(event);
+    //this.spinner.show();
+    this.displayIFrame = true;
+    console.log(this.reportModel);
+    this.aService
+      .getReportToken(this.reportModel)
+      .pipe(takeUntil(this.destroy$))
+      .subscribe(
+        (x) => {
+          this.setIframe(x);
+          this.spinner.hide();
+        },
+        (err) => {
+          this.spinner.hide();
+        }
+      );
+    // }
+  };
+  private setIframe = (x: any) => {
+    var frame = document.querySelector('iframe');
+    frame.contentWindow.postMessage('message', '*');
+
+    var iFramePath = environment.reportUrl + 'id=' + x.id + '&token=' + x.token;
+
+    this.iFrameUrl = this.sanitizer.bypassSecurityTrustResourceUrl(iFramePath);
+  };
 
 }
