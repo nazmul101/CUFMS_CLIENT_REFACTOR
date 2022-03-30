@@ -1,6 +1,6 @@
 import { Component, OnInit, Input } from '@angular/core';
 import { HouseKeepingModuleMenu, AccountingModuleMenu } from '../Data/MenuList'
-import { first } from 'rxjs/operators';
+import { first, takeUntil } from 'rxjs/operators';
 
 import { HouseKeepingService } from '../../house-keeping/house-keeping.service';
 import { UserMenu, UserInfo } from '../../Models/commonModels'
@@ -9,6 +9,8 @@ import { UserMenu, UserInfo } from '../../Models/commonModels'
 import { Store, select } from '@ngrx/store';
 import * as UserActions from '../../../actions/user.actions';
 import * as UserSelectors from '../../../selector/user.selectors';
+import { IApplicationCommonModel } from 'src/app/Models/Common.model';
+import { Subject } from 'rxjs';
 
 @Component({
   selector: 'app-navigation',
@@ -16,7 +18,8 @@ import * as UserSelectors from '../../../selector/user.selectors';
   styleUrls: ['./navigation.component.css']
 })
 export class NavigationComponent implements OnInit {
-
+  private destroy$: Subject<void> = new Subject<void>();
+  commonData : IApplicationCommonModel;
   dataList:UserInfo;
   @Input() module = '';
   moduleList: any = [
@@ -35,9 +38,20 @@ export class NavigationComponent implements OnInit {
   ]
   menuList: UserMenu[] = []
 
-  constructor(private houseKeepingService: HouseKeepingService, private store: Store) { }
+  constructor(
+    private houseKeepingService: HouseKeepingService, 
+    private store: Store
+    ) { }
 
   ngOnInit(): void {
+    this.store.pipe(select(UserSelectors.getCommonData)).subscribe((cData: IApplicationCommonModel)=>{
+      if(cData){
+        this.commonData = cData;
+      }else{
+        //this.setMenuList();
+      }
+    })
+    
     this.store.pipe(select(UserSelectors.getUserInfo)).subscribe((userInfo: UserInfo)=>{
       if(userInfo){
         this.dataList = userInfo;

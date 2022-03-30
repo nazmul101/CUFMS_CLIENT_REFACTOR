@@ -1,5 +1,5 @@
 import { Action } from '@ngrx/store';
-import { UserInfo, MenuList } from '../Models/Common.model';
+import { UserInfo, MenuList,IApplicationCommonModel } from '../Models/Common.model';
 
 export enum UserActionTypes {
   LoadUsers = '[User] Load Users',
@@ -8,7 +8,9 @@ export enum UserActionTypes {
   LoadMenuLists= "LOAD_USER_MENU_LIST",
   LoadMenuListsSuccess = 'LOAD_USER_MENU_LIST_SUCCESS',
   LoadMenuListFailure = 'LOAD_USER_MENU_LIST_FAILURE',
-
+  LoadCommonData= "LOAD_COMMON_DATA",
+  LoadCommonDataSuccess = 'LOAD_COMMON_DATA_SUCCESS',
+  LoadCommonDataFailure = 'LOAD_COMMON_DATA_FAILURE',
 }
 
 export class LoadUsers implements Action {
@@ -41,4 +43,18 @@ export class LoadMenuListFailure implements Action {
   constructor(public payload: { error: any }) {}
 }
 
-export type UserActions = LoadUsers | LoadUsersSuccess | LoadUsersFailure | LoadMenuLists | LoadMenuListsSuccess | LoadMenuListFailure;
+export class LoadCommonData implements Action {
+  readonly type = UserActionTypes.LoadCommonData;
+}
+
+export class LoadCommonDataSuccess implements Action {
+  readonly type = UserActionTypes.LoadCommonDataSuccess;
+  constructor(public payload: { data: IApplicationCommonModel }) {}
+}
+
+export class LoadCommonDataFailure implements Action {
+  readonly type = UserActionTypes.LoadCommonDataFailure;
+  constructor(public payload: { error: any }) {}
+}
+
+export type UserActions = LoadUsers | LoadUsersSuccess | LoadUsersFailure | LoadMenuLists | LoadMenuListsSuccess | LoadMenuListFailure | LoadCommonData | LoadCommonDataSuccess| LoadCommonDataFailure;

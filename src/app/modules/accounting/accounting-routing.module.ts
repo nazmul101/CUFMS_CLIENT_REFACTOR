@@ -121,6 +121,8 @@ import { LedgerBalanceReportComponent } from './pages/reports/ledger-balance-rep
 import { GlAccountStatementReportsComponent } from './pages/reports/gl-account-statement-reports/gl-account-statement-reports.component';
 import { AccountLedgerBalanceSmsServiceComponent } from './pages/account-ledger-balance-sms-service/account-ledger-balance-sms-service.component';
 import { MemberGreetingSmsServiceComponent } from './pages/member-greeting-sms-service/member-greeting-sms-service.component';
+import { CsDailyTransactionVoucherReportComponent } from './pages/reports/cs-daily-transaction-voucher-report/cs-daily-transaction-voucher-report.component';
+import { VoterIdListComponent } from './pages/reports/voter-id-list/voter-id-list.component';
 import { BackUpProcessComponent } from './pages/back-up-process/back-up-process.component';
 import { AccountToAccountBalanceTransferComponent } from './pages/special-transfer/account-to-account-balance-transfer/account-to-account-balance-transfer.component';
 import { AccountBalanceTransferComponent } from './pages/special-transfer/account-balance-transfer/account-balance-transfer.component';
@@ -408,7 +410,7 @@ const routes: Routes = [
     component: ApproveLoanApplicationComponent,
   },
   {
-    path: 'daily-transaction-voucher-report',
+    path: 'gldaily-transaction-voucher-report',
     component: DailyTransactionVoucherReportComponent,
   },
   { path: 'member-deposit-query', component: MemberDepositQueryComponent },
@@ -542,6 +544,16 @@ const routes: Routes = [
   {
     path: 'loan-application-report',
     component: LoanApplicationReportComponent,
+  },
+  { path: 'sms-members-ledger-balance', component: AccountLedgerBalanceSmsServiceComponent },
+  { path: 'sms-greetings-service', component: MemberGreetingSmsServiceComponent },
+  {
+    path:'daily-transaction-voucher-report',
+    component:CsDailyTransactionVoucherReportComponent
+  },
+  {
+    path:'voter-id-list',
+    component:VoterIdListComponent
   },
 ];
 

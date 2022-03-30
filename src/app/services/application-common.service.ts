@@ -21,6 +21,5 @@ import { IApplicationCommonModel, MemberBasicInfo } from '../Models/Common.model
     public getApplicationCommonData(): Observable<IApplicationCommonModel> {
       return this.httpClient.get<IApplicationCommonModel>(this.apiAction+"GetApplicationCommonData");
     }
-
   }
   

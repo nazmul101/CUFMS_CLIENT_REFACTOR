@@ -77,6 +77,7 @@ export class MemberBasicInfo{
 
 export interface IApplicationCommonModel{
   ProcessDate?:string
+  FormatProcessDate?:string
   UserCashCode?:number
   UserCashCodeDescription?:string
   PrmCSAutoVchCtrl?:number
