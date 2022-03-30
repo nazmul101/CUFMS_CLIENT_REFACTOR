@@ -3,6 +3,9 @@ import {State} from "../reducers/user.reducer";
 
 const getUserInfoFeatureState = createFeatureSelector<State>('user');
 
+export const getCommonData = createSelector(
+  getUserInfoFeatureState, state => state.commonData
+)
 export const getUserInfo = createSelector(
   getUserInfoFeatureState, state => state.userInfo
 )

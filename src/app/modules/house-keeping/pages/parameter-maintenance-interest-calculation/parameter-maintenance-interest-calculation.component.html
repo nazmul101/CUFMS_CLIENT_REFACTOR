@@ -4,7 +4,7 @@
             <p class="mt-1 bg-dark title">
                 Standard Account - Interest Calculation Parameter</p>
             <div class="form-row ml-0 mt-2">
-                <label class="col-md-3" class="col-md-3 mr-1 pr-0">Account Type:</label>
+                <label class="col-md-3" class="col-md-3 mr-1 pr-0">Account Type:<span style="color: red;">*</span></label>
                 <div class="form-group ml-3 pl-3 col-md-3 mt-0 pt-0">
                     <input type="text" formControlName="AccTypeCode"  class="form-control mt-0 pt-0" id="TrnCode"
                         name="TrnCode" readonly>
@@ -107,7 +107,7 @@
                 <tr>
                     <td>8.Special Interest Calculation?</td>
                     <td>
-                        <input type="radio"  value="1" name="rbSpeInt" formControlName="rbSpeInt" (change)="specialInterest()"> 
+                        <input type="radio"  value="1" name="rbSpeInt" formControlName="rbSpeInt" (change)="specialInterest()">
                         <label class="ml-2">No</label>
                     </td>
                     <td>
@@ -127,7 +127,7 @@
                         <input type="text" formControlName="PrmSpeIntRate2"  class="form-control mt-0 pt-0">
                     </td>
                 </tr>
-                
+
                 <tr>
                     <td>9.Minimum Balance for Interest</td>
                     <td>
@@ -151,7 +151,7 @@
                 <tr>
                     <td>11.Interest Credit Account Type</td>
                     <td>
-                        
+
                         <input type="text" formControlName="TargetAccType" class="form-control mt-0 pt-0" readonly>
                     </td>
                     <td>
@@ -170,66 +170,66 @@
                 <tr>
                     <td>July</td>
                     <td>
-                        
+
                         <input type="text" formControlName="IntRateJul" class="form-control mt-0 pt-0">
                     </td>
                     <td>October</td>
                     <td>
-                        
+
                         <input type="text" formControlName="IntRateOct" class="form-control mt-0 pt-0">
                     </td>
                     <td>January</td>
                     <td>
-                        
+
                         <input type="text" formControlName="IntRateJan" class="form-control mt-0 pt-0">
                     </td>
                     <td>April</td>
                     <td>
-                        
+
                         <input type="text" formControlName="IntRateApr" class="form-control mt-0 pt-0">
                     </td>
                 </tr>
                 <tr>
                     <td>August</td>
                     <td>
-                        
+
                         <input type="text" formControlName="IntRateAug" class="form-control mt-0 pt-0">
                     </td>
                     <td>November</td>
                     <td>
-                        
+
                         <input type="text" formControlName="IntRateNov" class="form-control mt-0 pt-0">
                     </td>
                     <td>February</td>
                     <td>
-                        
+
                         <input type="text" formControlName="IntRateFeb" class="form-control mt-0 pt-0">
                     </td>
                     <td>May</td>
                     <td>
-                        
+
                         <input type="text" formControlName="IntRateMay" class="form-control mt-0 pt-0">
                     </td>
                 </tr>
                 <tr>
                     <td>September</td>
                     <td>
-                        
+
                         <input type="text" formControlName="IntRateSep" class="form-control mt-0 pt-0">
                     </td>
                     <td>December</td>
                     <td>
-                        
+
                         <input type="text" formControlName="IntRateDec" class="form-control mt-0 pt-0">
                     </td>
                     <td>March</td>
                     <td>
-                        
+
                         <input type="text" formControlName="IntRateMar" class="form-control mt-0 pt-0">
                     </td>
                     <td>June</td>
                     <td>
-                        
+
                         <input type="text" formControlName="IntRateJun" class="form-control mt-0 pt-0">
                     </td>
                 </tr>

@@ -72,9 +72,8 @@ export class AccountBalanceTransferComponent implements OnInit ,OnDestroy{
     this.setupForm.controls['FromAccountTypeCode'].setValue(item!=null?item.Id:value);
     var formValue = this.setupForm.value;
     this.fromMemberDetails.AccTypeId=formValue.FromAccountTypeId;
-    this.commonService.GetFromMemberDetails(this.fromMemberDetails).pipe(takeUntil(this.destroy$)).subscribe((sResponse) => {
+    this.balanceTransferService.GetFromMemberDetails({ data: this.fromMemberDetails }).pipe(takeUntil(this.destroy$)).subscribe((sResponse) => {
       this.fromMemberDetails=sResponse;
-     // this.setupForm.controls['FromAccountTypeId'].setValue(sResponse.AccTypeId);
       this.spinner.hide();
      });
   }
@@ -92,7 +91,7 @@ export class AccountBalanceTransferComponent implements OnInit ,OnDestroy{
     this.setupForm.controls['ToAccountTypeCode'].setValue(item!=null?item.Id:value);
     var formValue = this.setupForm.value;
     this.toMemberDetails.AccTypeId=formValue.ToAccountTypeId;
-    this.commonService.GetToMemberDetails(this.toMemberDetails).pipe(takeUntil(this.destroy$)).subscribe((sResponse) => {
+    this.balanceTransferService.GetToMemberDetails(this.toMemberDetails).pipe(takeUntil(this.destroy$)).subscribe((sResponse) => {
       this.toMemberDetails=sResponse;
       this.spinner.hide();
      });

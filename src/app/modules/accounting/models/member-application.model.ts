@@ -271,3 +271,8 @@ export class MemberStatusModel{
   Id:number;
   Description: string;
 }
+
+export class AccTypeModel{
+  Code:number;
+  Name: string;
+}

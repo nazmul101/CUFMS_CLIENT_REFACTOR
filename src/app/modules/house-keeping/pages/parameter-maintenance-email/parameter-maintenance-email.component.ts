@@ -1,6 +1,5 @@
 import { Component, OnInit, OnDestroy } from '@angular/core';
 import { Subject } from 'rxjs';
-import { takeUntil } from 'rxjs/operators';
 import { FormControl, FormGroup, Validators } from '@angular/forms';
 import { NgxSpinnerService } from 'ngx-spinner';
 import { first } from 'rxjs/operators';
@@ -9,7 +8,6 @@ import { ToastrService } from 'ngx-toastr';
 import { ParameterMainGLedgerInputHelp } from 'src/app/interfaces/parameter-maintenance-gledger';
 import { ParameterMainGLedgerService } from 'src/app/services/parameter-maintenance-gledger.service';
 import { EmailControlDataListModel } from '../../../Models/HoseKeepingModel';
-
 @Component({
   selector: 'app-parameter-maintenance-email',
   templateUrl: './parameter-maintenance-email.component.html',
@@ -21,6 +19,10 @@ export class ParameterMaintenanceEmailComponent implements OnInit {
   parameterMaintenanceEmailControlForm1: FormGroup;
   parameterMaintenanceEmailControlForm2: FormGroup;
   dataList:EmailControlDataListModel[]=[];
+  emailMessage1:string = "";
+  emailMessage2:string = "";
+  nameMessage1:string = "";
+  nameMessage2:string = "";
   constructor(
     private parameterMainGLedgerService: ParameterMainGLedgerService,
     private houseKeepingService: HouseKeepingService,
@@ -36,10 +38,12 @@ export class ParameterMaintenanceEmailComponent implements OnInit {
     this.spinner.show();
     this.houseKeepingService.EmailControlHelpData().pipe(first()).subscribe((x: any) => {
       this.dataList = x.MailLoadData;
+      console.log(x);
+      this.parameterMaintenanceEmailControlForm1.controls['Email'].setValue(x.FromEmail);
       this.spinner.hide();
     }, err => {
       this.spinner.hide();
-    }) 
+    })
   }
   initializeForm(){
     this.parameterMaintenanceEmailControlForm1 = new FormGroup({
@@ -81,7 +85,7 @@ export class ParameterMaintenanceEmailComponent implements OnInit {
           this.spinner.hide();
         }, err => {
           this.spinner.hide();
-        }) 
+        })
       }
       }
     }
@@ -110,10 +114,10 @@ export class ParameterMaintenanceEmailComponent implements OnInit {
           this.spinner.hide();
         }, err => {
           this.spinner.hide();
-        }) 
+        })
       }
     }
-  
+
   }
   deleteData(item:any){
     if(confirm("Are you you want to delete information?")){
@@ -128,7 +132,59 @@ export class ParameterMaintenanceEmailComponent implements OnInit {
         this.spinner.hide();
       }, err => {
         this.spinner.hide();
-      }) 
+      })
+    }
+  }
+
+
+  validateEmail1() {
+    console.log('come')
+    var validRegex = /^[a-zA-Z0-9.!#$%&'*+/=?^_`{|}~-]+@[a-zA-Z0-9-]+(?:\.[a-zA-Z0-9-]+)*$/;
+    let data = this.parameterMaintenanceEmailControlForm2.value.Email;
+    if (data.match(validRegex)) {
+      this.emailMessage1 = "";
+    } else {
+      if(this.parameterMaintenanceEmailControlForm2.value.Email==""){
+        this.emailMessage1 = "*Email Required";
+      }
+      else{
+        this.emailMessage1 = "*Email Invalid";
+      }
+    }
+
+  }
+
+  validateEmail2(){
+    var validRegex = /^[a-zA-Z0-9.!#$%&'*+/=?^_`{|}~-]+@[a-zA-Z0-9-]+(?:\.[a-zA-Z0-9-]+)*$/;
+    let data = this.parameterMaintenanceEmailControlForm1.value.Email;
+    console.log(data);
+    if (data.match(validRegex)) {
+      this.emailMessage2 = "";
+    } else {
+      if(this.parameterMaintenanceEmailControlForm2.value.Email==""){
+        this.emailMessage2 = "*Email Required";
+      }
+      else{
+        this.emailMessage2 = "*Email Invalid";
+      }
+    }
+  }
+
+  validateName1(){
+    if(this.parameterMaintenanceEmailControlForm2.value.Name==""){
+      this.nameMessage1 = "*Name Required";
+    }
+    else{
+      this.nameMessage1 = "";
+    }
+  }
+
+  validateName2(){
+    if(this.parameterMaintenanceEmailControlForm1.value.Password==""){
+      this.nameMessage2 = "*Password Required";
+    }
+    else{
+      this.nameMessage2 = "";
     }
   }
 }

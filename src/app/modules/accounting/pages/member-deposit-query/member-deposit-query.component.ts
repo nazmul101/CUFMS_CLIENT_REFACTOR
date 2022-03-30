@@ -154,6 +154,7 @@ export class MemberDepositQueryComponent implements OnInit, OnDestroy {
       .subscribe((data) => {
         this.spinner.hide();
         if (!data.Success) {
+          this.depositQueryForm.controls['VoucherNo'].setValue('');
           this.toaster.warning(data.Message);
         }
       });

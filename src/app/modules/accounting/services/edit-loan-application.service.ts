@@ -18,4 +18,11 @@ export class EditLoanApplicationService {
   public editLoanAppUpdate(body:any) {
     return this.httpClient.post(createUrl(`Accounting/EditLoanApplication/EditLoanAppUpdateData`), body);
   }
+
+  //Get data from API
+  public getAccTypes() {
+    return this.httpClient.get(
+      createUrl(`InputHelp/GetAccountTypes`),
+    );
+  }
 }

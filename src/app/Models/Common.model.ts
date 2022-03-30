@@ -74,3 +74,17 @@ export class MemberBasicInfo{
   MemColCode?:number
   AccountTyeList?: IdDescription[]
 }
+
+export interface IApplicationCommonModel{
+  ProcessDate?:string
+  FormatProcessDate?:string
+  UserCashCode?:number
+  UserCashCodeDescription?:string
+  PrmCSAutoVchCtrl?:number
+  PrmGLAutoVchCtr?:number
+  FinancialMonth?:number
+  FinancialBegYear?:number
+  FinancialEndYear?:number
+  CurrentMonth?:number
+  CurrentYear?:number
+}

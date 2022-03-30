@@ -3,15 +3,14 @@ import { Injectable } from '@angular/core';
 import { Observable, throwError } from 'rxjs';
 import { retry } from 'rxjs/operators';
 import { environment } from 'src/environments/environment';
-import { MemberBasicInfo } from '../Models/Common.model';
-import { TransferFromModel, TransferToModel } from '../modules/accounting/models/special-account-balance-transfer.model';
+import { IApplicationCommonModel, MemberBasicInfo } from '../Models/Common.model';
 
 
 @Injectable({
     providedIn: 'root'
   })
   export class ApplicationCommonService {
-    readonly apiAction=environment.baseUrl+"CommonApplication/";
+    readonly apiAction=environment.baseUrl+"ApplicationCommon/";
     
     constructor(private httpClient: HttpClient) { }
   
@@ -19,13 +18,8 @@ import { TransferFromModel, TransferToModel } from '../modules/accounting/models
       return this.httpClient.get<MemberBasicInfo>(this.apiAction+"GetMemberDetails?memNo="+memNo);
     }
    
-    public GetFromMemberDetails(data:TransferFromModel): Observable<TransferFromModel> {
-      return this.httpClient.post<TransferFromModel>(this.apiAction+"GetFromMemberDetails",data).pipe(retry(1));
+    public getApplicationCommonData(): Observable<IApplicationCommonModel> {
+      return this.httpClient.get<IApplicationCommonModel>(this.apiAction+"GetApplicationCommonData");
     }
-
-    public GetToMemberDetails(data:TransferToModel): Observable<TransferToModel> {
-      return this.httpClient.post<TransferToModel>(this.apiAction+"GetToMemberDetails",data).pipe(retry(1));
-    }
-
   }
   

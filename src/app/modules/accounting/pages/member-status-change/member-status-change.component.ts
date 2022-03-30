@@ -49,7 +49,6 @@ export class MemberStatusChangeComponent implements OnInit {
     this.spinner.show();
     this.AccountingService.getMemberTypeListInfo().pipe(first()).subscribe((x:any) => {
       this.spinner.hide();
-      console.log('accTypeList', x);
       this.memStatusList = x.IdDescription;
       this.MemberStatusChangeForm.controls['StatusDate'].setValue(x.StatusDate);
     }, err => {

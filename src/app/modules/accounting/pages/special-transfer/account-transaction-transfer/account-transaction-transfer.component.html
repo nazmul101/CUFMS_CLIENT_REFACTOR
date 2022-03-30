@@ -1,0 +1,93 @@
+<app-accounting-wrapper>
+  <form [formGroup]='accountTransferTrnForm'>
+      <div class="mx-auto border col-md-6 main-container">
+          <p class="mt-1 bg-dark title">
+              Account Transaction Transfer</p>
+          <div class="form-row ml-0 mt-2 mx-auto">
+              <label class="col-md-3 ml-3 pl-5 pr-0">Transaction Date:</label>
+              <div class="form-group ml-3 pl-3 col-md-4 mt-0 pt-0">
+                <!-- (change)="suretyMemberNoChange()" -->
+                <input id="dateFormat" type="text" placeholder="DD/MM/YYYY" class="form-control" bsDatepicker
+                  formControlName="TransactionDate" [bsConfig]="{ dateInputFormat: 'DD/MM/YYYY' }" autocomplete="off"
+                  (ngModelChange)="transactionDateChange()"
+                />
+              </div>
+          </div>
+          <div class="form-row ml-0 mt-2 mx-auto">
+              <label class="col-md-3 ml-3 pl-5 pr-0">Vch.No.:</label>
+              <div class="form-group ml-3 pl-3 col-md-4 mt-0 pt-0">
+                <!-- (change)="loanMemberNoChange()" -->
+                  <input type="text" formControlName="VoucherNo"  class="form-control mt-0 pt-0">
+              </div>
+          </div>
+      </div>
+
+      <div class="mx-auto border col-md-6 main-container">
+        <p class="mt-1 bg-dark title">
+            Transfer From</p>
+        <div class="form-row ml-0 mt-2 mx-auto">
+            <label class="col-md-3 ml-3 pl-5 pr-0">Member No:</label>
+            <div class="form-group ml-3 pl-3 col-md-4 mt-0 pt-0">
+              <!-- (change)="suretyMemberNoChange()" -->
+                <input type="text" formControlName="MemberNoFrom"  (change)="fromMemNoChange()" appOnlyNumberWithoutDecimal class="form-control mt-0 pt-0">
+            </div>
+            <label class="col-md-3 ml-2 pl-2">{{fromMemNoName}}</label>
+        </div>
+        <div class="form-row ml-0 mt-2 mx-auto">
+          <label class="col-md-3 ml-3 pl-5 pr-0">Account Type:</label>
+          <div class="form-group ml-3 pl-3 col-md-4 mt-0 pt-0">
+            <!-- (change)="suretyMemberNoChange()" -->
+              <input type="text" formControlName="AccountTypeFrom"   appOnlyNumberWithoutDecimal class="form-control mt-0 pt-0">
+          </div>
+        </div>
+
+        <div class="form-row ml-0 mt-2 mx-auto">
+            <label class="col-md-3 ml-3 pl-5 pr-0">Account No.:</label>
+            <div class="form-group ml-3 pl-3 col-md-4 mt-0 pt-0">
+              <!-- (change)="loanMemberNoChange()" -->
+                <input type="text" formControlName="AccountNoFrom" appOnlyNumberWithoutDecimal class="form-control mt-0 pt-0">
+            </div>
+        </div>
+      </div>
+
+      <div class="mx-auto border col-md-6 main-container">
+        <p class="mt-1 bg-dark title">
+            Transfer From</p>
+        <div class="form-row ml-0 mt-2 mx-auto">
+            <label class="col-md-3 ml-3 pl-5 pr-0">Member No:</label>
+            <div class="form-group ml-3 pl-3 col-md-4 mt-0 pt-0">
+              <!-- (change)="suretyMemberNoChange()" -->
+                <input type="text" formControlName="MemberNoTo"   appOnlyNumberWithoutDecimal class="form-control mt-0 pt-0">
+            </div>
+        </div>
+        <div class="form-row ml-0 mt-2 mx-auto">
+          <label class="col-md-3 ml-3 pl-5 pr-0">Account Type:</label>
+          <div class="form-group ml-3 pl-3 col-md-4 mt-0 pt-0">
+            <!-- (change)="suretyMemberNoChange()" -->
+              <input type="text" formControlName="AccountTypeTo"   appOnlyNumberWithoutDecimal class="form-control mt-0 pt-0">
+          </div>
+        </div>
+
+        <div class="form-row ml-0 mt-2 mx-auto">
+            <label class="col-md-3 ml-3 pl-5 pr-0">Account No.:</label>
+            <div class="form-group ml-3 pl-3 col-md-4 mt-0 pt-0">
+              <!-- (change)="loanMemberNoChange()" -->
+                <input type="text" formControlName="AccountNoTo" appOnlyNumberWithoutDecimal class="form-control mt-0 pt-0">
+            </div>
+        </div>
+      </div>
+
+
+      <div>
+        <div class="mx-auto  col-md-8 main-container">
+          <div class="buttons col-md-4 mt-3 mx-auto">
+            <!-- (click)="btnUpdateClick()" -->
+            <button type="button" class="btn ml-5" >Update</button>
+          </div>
+        </div>
+      </div>
+
+
+
+  </form>
+</app-accounting-wrapper>
