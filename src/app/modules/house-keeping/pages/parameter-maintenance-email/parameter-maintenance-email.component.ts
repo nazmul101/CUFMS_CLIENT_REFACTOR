@@ -1,6 +1,5 @@
 import { Component, OnInit, OnDestroy } from '@angular/core';
 import { Subject } from 'rxjs';
-import { takeUntil } from 'rxjs/operators';
 import { FormControl, FormGroup, Validators } from '@angular/forms';
 import { NgxSpinnerService } from 'ngx-spinner';
 import { first } from 'rxjs/operators';
@@ -9,8 +8,6 @@ import { ToastrService } from 'ngx-toastr';
 import { ParameterMainGLedgerInputHelp } from 'src/app/interfaces/parameter-maintenance-gledger';
 import { ParameterMainGLedgerService } from 'src/app/services/parameter-maintenance-gledger.service';
 import { EmailControlDataListModel } from '../../../Models/HoseKeepingModel';
-import { ThrowStmt } from '@angular/compiler';
-
 @Component({
   selector: 'app-parameter-maintenance-email',
   templateUrl: './parameter-maintenance-email.component.html',

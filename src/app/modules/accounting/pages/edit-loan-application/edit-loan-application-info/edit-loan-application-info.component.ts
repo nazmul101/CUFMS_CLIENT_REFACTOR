@@ -45,7 +45,7 @@ export class EditLoanApplicationInfoComponent implements OnInit {
     private spinner: NgxSpinnerService,
     private modalService: NgbModal,
     public datepipe: DatePipe,
-    private toaster: ToastrService) { 
+    private toaster: ToastrService) {
   }
 
   ngOnInit(): void {
@@ -100,6 +100,14 @@ export class EditLoanApplicationInfoComponent implements OnInit {
 
   public onLoanCalMethodChange(value:number):void{
     this.loanAppEventService.setLoanCalMethod(value);
+  }
+
+  loanCatagoryChange(){
+    this.loanInfoForm.controls['LoanCategoryCode'].setValue(this.loanInfoForm.value.LoanCategory)
+  }
+
+  loanCatagoryCodeChange(){
+    this.loanInfoForm.controls['LoanCategory'].setValue(this.loanInfoForm.value.LoanCategoryCode)
   }
 
   public onMemberNoChange():void{
@@ -194,6 +202,7 @@ private getCreateModel():any{
           console.log(x);
           this.editAccountService.setLoanApplicationNo(this.loanInfoForm.value.ApplicationNo);
           this.editAccountService.setAccountType(x.AccType);
+          this.loanInfoForm.controls['LoanAccountTypeCode'].setValue(x.AccType);
           // have to do work here
           console.log('coming here')
           this.setFormData(x);
@@ -222,7 +231,7 @@ private getCreateModel():any{
             }
             this.callParentFunction.emit(sendData);
           }
-    
+
           if(x.DepositGuarantorList!=null && x.DepositGuarantorList != undefined){
             this.applicationService.changeDepositData(x.DepositGuarantorList);
             var tot = 0;
@@ -239,7 +248,7 @@ private getCreateModel():any{
             }
             this.callParentFunction.emit(sendData);
           }
-    
+
           if(x.PropertyGuarantorList!=null && x.PropertyGuarantorList != undefined){
             this.applicationService.changePropertyData(x.PropertyGuarantorList);
             var tot = 0;
@@ -256,7 +265,7 @@ private getCreateModel():any{
             }
             this.callParentFunction.emit(sendData);
           }
-    
+
         }else{
           this.toaster.error(x.Message);
         }
@@ -281,6 +290,7 @@ private getCreateModel():any{
     this.loanInfoForm.controls['LoanApplicationAmount'].setValue(x.LoanAppAmount);
     this.loanInfoForm.controls['LoanInterestRate'].setValue(x.LoanInterestRate);
     this.loanInfoForm.controls['LoanCategoryCode'].setValue(x.LoanCategory);
+    this.loanInfoForm.controls['LoanCategory'].setValue(x.LoanCategory);
     this.loanInfoForm.controls['LoanExpDate'].setValue(x.LoanExpDate);
     this.loanInfoForm.controls['LoanPurposeCode'].setValue(x.LoanPurpose);
     this.loanInfoForm.controls['LoanSuretyMemNo'].setValue(x.SuretyMemNo);
@@ -304,6 +314,8 @@ private getCreateModel():any{
     this.hideShowModel.ShowInstallment = x.FirstInstlDtVisible;
     this.hideShowModel.ShowLoanGraceMonth = x.LoanInstallmentAmountVisible;
     this.hideShowModel.ShowPeriod = x.PeriodVisible;
+    let selectedCode = this.inputHelpData.AccountTypeList.find(p=>p.Id==x.AccType)
+    localStorage.setItem('accountTypeTitle',JSON.stringify(selectedCode.Description));
   }
 
   applicationDateChange(){

@@ -148,6 +148,7 @@ import { MemberGreetingSmsServiceComponent } from './pages/member-greeting-sms-s
 import { BackUpProcessComponent } from './pages/back-up-process/back-up-process.component';
 import { AccountToAccountBalanceTransferComponent } from './pages/special-transfer/account-to-account-balance-transfer/account-to-account-balance-transfer.component';
 import { AccountBalanceTransferComponent } from './pages/special-transfer/account-balance-transfer/account-balance-transfer.component';
+import { AccountTransactionTransferComponent } from './pages/special-transfer/account-transaction-transfer/account-transaction-transfer.component';
 
 @NgModule({
   declarations: [
@@ -296,6 +297,7 @@ import { AccountBalanceTransferComponent } from './pages/special-transfer/accoun
     MemberGreetingSmsServiceComponent,
     BackUpProcessComponent,
     AccountBalanceTransferComponent,
+    AccountTransactionTransferComponent,
   ],
   imports: [
     CommonModule,
