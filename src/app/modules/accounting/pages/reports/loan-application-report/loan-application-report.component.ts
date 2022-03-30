@@ -8,6 +8,7 @@ import { first, takeUntil } from 'rxjs/operators';
 import { ReportCommonModel, ReportKeyValue } from 'src/app/Models/report-common.model';
 import { ReportCommonService } from 'src/app/services/report-common.service';
 import { environment } from 'src/environments/environment';
+import { AccTypeModel } from '../../../models/member-application.model';
 import { EditLoanApplicationService } from '../../../services/edit-loan-application.service';
 
 @Component({
@@ -27,6 +28,7 @@ export class LoanApplicationReportComponent implements OnInit {
   LoanTotGuarantorAmt:any;
   MemNo:any;
   MemType:any;
+  accList:AccTypeModel[];
   private destroy$: Subject<void> = new Subject<void>();
 
   private reportModel: ReportCommonModel = new ReportCommonModel();
@@ -51,8 +53,9 @@ export class LoanApplicationReportComponent implements OnInit {
   }
 
   getAcctype(){
-    this.editLoanApplication.getAccTypes().pipe(takeUntil(this.destroy$)).subscribe(data => {
+    this.editLoanApplication.getAccTypes().pipe(takeUntil(this.destroy$)).subscribe((data:any)  => {
       console.log("calculate installment details", data);
+      this.accList = data;
     });
   }
   
@@ -63,7 +66,7 @@ export class LoanApplicationReportComponent implements OnInit {
       this.LoanApplicationReportForm.value.loanAppNo != '0'
     ) {
       this.editLoanApplication
-        .applicationNoChange(e.target.value)
+        .applicationNoChange(this.LoanApplicationReportForm.value.loanAppNo)
         .pipe(first())
         .subscribe((x: any) => {
           if (x.Success) {
@@ -71,12 +74,15 @@ export class LoanApplicationReportComponent implements OnInit {
             this.LoanApplicationDate=x.LoanApplicationDate;
             this.LoanApplicationNo=e.target.value;
             this.AccType=x.AccType;
-            this.AccTypeDescription="AccTypeDescription";
+        
             this.InputBy=x.Input;
             this.LoanApplicationAmt=x.LoanAppAmount;
             this.LoanIntRate=x.LoanInterestRate;
             this.MemNo=x.MemNumber;
             this.MemType=x.MemType;
+            let status = this.accList.find((i) => i.Code == x.AccType)
+            console.log("This is status",status.Name)
+            this.AccTypeDescription=status.Name;
             if (
               x.ShareGuarantorList != null &&
               x.ShareGuarantorList != undefined
@@ -98,8 +104,10 @@ export class LoanApplicationReportComponent implements OnInit {
   }
 
   private setParameter(event: any): void {
+    this.changeLoanAppNo(this.LoanApplicationReportForm.value.loanAppNo);
     this.reportModel.ReportName = 'ApproveLoanApplication';
 
+    console.log("This is status",this.AccTypeDescription)
     //var fValue = this.LoanReturnScheduleForm.value;
     this.reportModel.Values = [];
     this.reportModel.Values.push(
