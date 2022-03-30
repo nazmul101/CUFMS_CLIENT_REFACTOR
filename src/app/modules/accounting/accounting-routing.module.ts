@@ -126,6 +126,7 @@ import { VoterIdListComponent } from './pages/reports/voter-id-list/voter-id-lis
 import { BackUpProcessComponent } from './pages/back-up-process/back-up-process.component';
 import { AccountToAccountBalanceTransferComponent } from './pages/special-transfer/account-to-account-balance-transfer/account-to-account-balance-transfer.component';
 import { AccountBalanceTransferComponent } from './pages/special-transfer/account-balance-transfer/account-balance-transfer.component';
+import { AccountTransactionTransferComponent } from './pages/special-transfer/account-transaction-transfer/account-transaction-transfer.component';
 import { LoanApplicationReportComponent } from './pages/reports/loan-application-report/loan-application-report.component';
 
 const routes: Routes = [
@@ -540,6 +541,10 @@ const routes: Routes = [
   {
     path: 'account-balance-transfer',
     component: AccountBalanceTransferComponent,
+  },
+  {
+    path: 'account-transaction-transfer',
+    component: AccountTransactionTransferComponent,
   },
   {
     path: 'loan-application-report',

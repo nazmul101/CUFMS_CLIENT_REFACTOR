@@ -151,6 +151,7 @@ import { VoterIdListComponent } from './pages/reports/voter-id-list/voter-id-lis
 import { BackUpProcessComponent } from './pages/back-up-process/back-up-process.component';
 import { AccountToAccountBalanceTransferComponent } from './pages/special-transfer/account-to-account-balance-transfer/account-to-account-balance-transfer.component';
 import { AccountBalanceTransferComponent } from './pages/special-transfer/account-balance-transfer/account-balance-transfer.component';
+import { AccountTransactionTransferComponent } from './pages/special-transfer/account-transaction-transfer/account-transaction-transfer.component';
 import { LoanApplicationReportComponent } from './pages/reports/loan-application-report/loan-application-report.component';
 
 @NgModule({
@@ -302,6 +303,7 @@ import { LoanApplicationReportComponent } from './pages/reports/loan-application
     VoterIdListComponent,
     BackUpProcessComponent,
     AccountBalanceTransferComponent,
+    AccountTransactionTransferComponent,
     LoanApplicationReportComponent,
   ],
   imports: [
