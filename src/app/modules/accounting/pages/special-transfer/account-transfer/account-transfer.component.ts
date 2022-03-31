@@ -120,7 +120,9 @@ export class AccountTransferComponent implements OnInit {
         return;
       }
       this.toastr.success(data.Message)
-      this.initializeForm();
+      setTimeout(() => {
+        location.reload();
+      }, 1000);
      });
   }
 }
