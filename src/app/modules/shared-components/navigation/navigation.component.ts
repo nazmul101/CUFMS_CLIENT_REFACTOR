@@ -1,8 +1,8 @@
 import { Component, OnInit, Input } from '@angular/core';
-import { HouseKeepingModuleMenu, AccountingModuleMenu } from '../Data/MenuList'
 import { first, takeUntil } from 'rxjs/operators';
 
 import { HouseKeepingService } from '../../house-keeping/house-keeping.service';
+import { ApplicationCommonService } from '../../../services/application-common.service'
 import { UserMenu, UserInfo } from '../../Models/commonModels'
 
 //ngrx
@@ -40,6 +40,7 @@ export class NavigationComponent implements OnInit {
 
   constructor(
     private houseKeepingService: HouseKeepingService, 
+    private applicationCommonService: ApplicationCommonService, 
     private store: Store
     ) { }
 
@@ -48,7 +49,7 @@ export class NavigationComponent implements OnInit {
       if(cData){
         this.commonData = cData;
       }else{
-        //this.setMenuList();
+        this.setCommonData();
       }
     })
     
@@ -102,6 +103,14 @@ export class NavigationComponent implements OnInit {
     this.houseKeepingService.getUserInfo('GetUserDetails').pipe(first()).subscribe((x: UserInfo) => {
       this.dataList = x;
       this.store.dispatch(new UserActions.LoadUsers());
+    }, err => {
+      console.log(err)
+    })
+  }
+  setCommonData = () =>{
+    this.applicationCommonService.getApplicationCommonData().pipe(first()).subscribe((x: IApplicationCommonModel) => {
+      this.commonData = x;
+      this.store.dispatch(new UserActions.LoadCommonData());
     }, err => {
       console.log(err)
     })
