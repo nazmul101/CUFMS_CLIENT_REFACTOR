@@ -135,8 +135,8 @@ export class EditLoanApplicationComponent implements OnInit {
         }
       })
     }
-    
-    // this.newLoanApplication = this.newLoanApplicationService.setNewLoanApplication(fv);    
+
+    // this.newLoanApplication = this.newLoanApplicationService.setNewLoanApplication(fv);
     // console.log(this.newLoanApplication);
     // if(confirm("Are you you want to submit information?")){
     //   this.applicationService.Insert(this.newLoanApplication).pipe(takeUntil(this.destroy$)).subscribe(data=>{
@@ -149,7 +149,7 @@ export class EditLoanApplicationComponent implements OnInit {
     //     }
     //   });
     // }
-    
+
   }
 
   parentFunction(data){
@@ -170,6 +170,7 @@ export class EditLoanApplicationComponent implements OnInit {
 
   onReturnSchedule(){
     let checkData = this.loanApplicationForm.value;
+    console.log(checkData)
     if(checkData.loanInfo.LoanAccountTypeCode!=''){
       if(checkData.loanInfo.LoanAccountTypeCode=='670'){
         this.toaster.warning('Return Schedule is not possible on Credit Celling Loan Type.');
@@ -185,7 +186,7 @@ export class EditLoanApplicationComponent implements OnInit {
           this.toaster.warning('Please Input Interest Rate.')
         }
         else{
-          localStorage.setItem('returnScheduleData',JSON.stringify(this.loanApplicationForm.value));
+          localStorage.setItem('returnScheduleData',JSON.stringify(this.loanApplicationForm.value.loanInfo));
           const url: string = String(this.router.createUrlTree(['accounting/loan-return-schedule']));
           window.open(url,'_blank');
         }
@@ -194,7 +195,7 @@ export class EditLoanApplicationComponent implements OnInit {
     else{
       this.toaster.warning('Please Select Loan A/C Type');
     }
-    
+
   }
 
   updateDataSet(x:any){

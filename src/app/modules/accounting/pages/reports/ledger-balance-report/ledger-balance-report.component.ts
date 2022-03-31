@@ -10,7 +10,7 @@ import {
   ReportKeyValue,
 } from 'src/app/Models/report-common.model';
 import { ReportEnum } from 'src/app/enums/report-enum';
-import { FormGroup, FormControl } from '@angular/forms';
+import { FormGroup, FormControl, Validators } from '@angular/forms';
 import { LoanReceivedReportService } from 'src/app/services/loanreceived-report.service';
 import {
   LoanReceivedReportInputHelp,
@@ -104,7 +104,8 @@ export class LedgerBalanceReportComponent implements OnInit, OnDestroy {
 
     this.LedgerBalanceReportForm = new FormGroup({
       BalanceDate: new FormControl(''),
-      AccTypeCode: new FormControl(''),
+
+      AccTypeCode: new FormControl('', [Validators.required]),
       AccType: new FormControl('0'),
       IsAllCollector: new FormControl('true'),
       CollectorCode: new FormControl(''),
@@ -704,6 +705,40 @@ export class LedgerBalanceReportComponent implements OnInit, OnDestroy {
   };
 
   public getReportToken = () => {
+    if (this.LedgerBalanceReportForm.invalid) {
+      this.toastr.warning('Please Input Account Type!');
+      return;
+    }
+    if (
+      !this.chbIsAllCollectorStatus &&
+      this.LedgerBalanceReportForm.controls['CollectorCode'].value == ''
+    ) {
+      this.toastr.warning('Please Select Collector Code!');
+      return;
+    }
+    if (
+      !this.chbIsAllGroupStatus &&
+      this.LedgerBalanceReportForm.controls['GroupCode'].value == ''
+    ) {
+      this.toastr.warning('Please Select Group Code!');
+      return;
+    }
+
+    if (
+      !this.chbIsAllAccStatusStatus &&
+      this.LedgerBalanceReportForm.controls['AccStatus'].value == '0'
+    ) {
+      this.toastr.warning('Please Select A/C. Status!');
+      return;
+    }
+
+    if (
+      !this.chbIsAllBalanceStatus &&
+      this.LedgerBalanceReportForm.controls['Balance'].value == '0'
+    ) {
+      this.toastr.warning('Please Select Balance!');
+      return;
+    }
     this.spinner.show();
     this.setParameter();
 

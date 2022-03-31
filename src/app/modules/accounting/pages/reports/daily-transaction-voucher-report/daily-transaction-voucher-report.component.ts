@@ -91,6 +91,8 @@ export class DailyTransactionVoucherReportComponent
   // event voucher no change
   onChangeVchNo(event: any) {
     let processDate = this.GLTransactionVchForm.controls['ProcessDate'].value;
+    console.log("TestProcessDate:",processDate)
+    console.log('ApplicationDate:',this.inputHelpData.ApplicationDate)
 
     // this.editAccountService.convertDateToString(
     //   this.GLTransactionVchForm.value.ProcessDate
@@ -167,9 +169,9 @@ export class DailyTransactionVoucherReportComponent
     } else {
       this.reportModel.Values.push(new ReportKeyValue('VchFlag', '0'));
     }
-    this.reportModel.Values.push(
-      new ReportKeyValue('TrnDetail', this.VoucherDetailsList.TrnTypeTitle)
-    );
+    // this.reportModel.Values.push(
+    //   new ReportKeyValue('TrnDetail', this.VoucherDetailsList.TrnTypeTitle)
+    // );
   }
 
   public getReportToken = () => {

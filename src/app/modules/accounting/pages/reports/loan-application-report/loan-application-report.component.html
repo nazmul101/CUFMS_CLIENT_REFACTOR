@@ -1,0 +1,36 @@
+<app-accounting-wrapper>
+  <form
+  [formGroup]="LoanApplicationReportForm"
+    class="mx-auto border col-md-7 main-container"
+  >
+    <p class="mt-1 bg-dark title">Loan Application Report</p>
+    <div class="form-group row">
+        <label class="col-md-3 col-form-label">Loan Application No:</label>
+        <div class="col-md-5">
+          <input
+            type="text"
+            class="form-control"
+            id="loanAppNo"
+            name="loanAppNo"
+            formControlName="loanAppNo"
+          />
+        </div>
+      </div>
+      <div class="button d-flex justify-content-md-end col-md-8">
+        <button class="btn btn-success mb-2" (click)="changeLoanAppNo()">
+          Preview/Print
+        </button>
+      </div>
+  </form>
+  <div class="holds-the-iframe">
+    <iframe
+      [src]="iFrameUrl"
+      *ngIf="displayIFrame"
+      class="iframeStyle"
+      id="reportIFrame"
+      scrolling="no"
+    >
+      >
+    </iframe>
+  </div>
+</app-accounting-wrapper>
