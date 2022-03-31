@@ -8,6 +8,7 @@ import { first, takeUntil } from 'rxjs/operators';
 import { ReportCommonModel, ReportKeyValue } from 'src/app/Models/report-common.model';
 import { ReportCommonService } from 'src/app/services/report-common.service';
 import { environment } from 'src/environments/environment';
+import { __await } from 'tslib';
 import { AccTypeModel } from '../../../models/member-application.model';
 import { EditLoanApplicationService } from '../../../services/edit-loan-application.service';
 
@@ -52,25 +53,22 @@ export class LoanApplicationReportComponent implements OnInit {
     });
   }
 
-  getAcctype(){
-    this.editLoanApplication.getAccTypes().pipe(takeUntil(this.destroy$)).subscribe((data:any) => {
-      this.accList = data;
-    });
-  }
 
-  changeLoanAppNo(e: any) {
+
+  changeLoanAppNo() {
+ 
     if (
       this.LoanApplicationReportForm.value.loanAppNo != '' &&
       this.LoanApplicationReportForm.value.loanAppNo != '0'
     ) {
       this.editLoanApplication
-        .applicationNoChange(e.target.value)
+        .applicationNoChange( this.LoanApplicationReportForm.value.loanAppNo)
         .pipe(first())
         .subscribe((x: any) => {
           if (x.Success) {
             console.log("This is api response",x);
             this.LoanApplicationDate=x.LoanApplicationDate;
-            this.LoanApplicationNo=e.target.value;
+            this.LoanApplicationNo= this.LoanApplicationReportForm.value.loanAppNo;
             this.AccType=x.AccType;
             this.InputBy=x.Input;
             this.LoanApplicationAmt=x.LoanAppAmount;
@@ -91,16 +89,41 @@ export class LoanApplicationReportComponent implements OnInit {
               console.log("This is total value", Number(tot));
               this.LoanTotGuarantorAmt=Number(tot);
             }
-          } else {
-            this.toaster.error(x.Message);
           }
         });
     } else {
-      console.log('Else');
+      this.toaster.warning("Application No Not Found!")
     }
+    setTimeout(() => {
+      this.getReportToken();
+    }, 1000);
+
   }
 
-  private setParameter(event: any): void {
+
+
+  getReportToken () {
+    this.setParameter();
+    this.displayIFrame = true;
+    console.log(this.reportModel);
+    this.aService
+      .getReportToken(this.reportModel)
+      .pipe(takeUntil(this.destroy$))
+      .subscribe(
+        (x) => {
+          this.setIframe(x);
+          this.spinner.hide();
+        },
+        (err) => {
+          this.spinner.hide();
+        }
+      );
+  };
+
+
+  
+  private setParameter(): void {
+    console.log("This is loan app no", this.LoanApplicationReportForm.value.loanAppNo)
     this.reportModel.ReportName = 'ApproveLoanApplication';
 
     //var fValue = this.LoanReturnScheduleForm.value;
@@ -109,7 +132,7 @@ export class LoanApplicationReportComponent implements OnInit {
       new ReportKeyValue('LoanApplicationDate', this.LoanApplicationDate)
     );
     this.reportModel.Values.push(
-      new ReportKeyValue('LoanApplicationNo', this.LoanApplicationNo)
+      new ReportKeyValue('LoanApplicationNo', this.LoanApplicationReportForm.value.loanAppNo)
     );
     this.reportModel.Values.push(new ReportKeyValue('AccType', this.AccType));
     this.reportModel.Values.push(
@@ -128,27 +151,6 @@ export class LoanApplicationReportComponent implements OnInit {
     this.reportModel.Values.push(new ReportKeyValue('MemNo', this.MemNo));
     this.reportModel.Values.push(new ReportKeyValue('MemType', this.MemType));
   }
-
-  public getReportToken = (event: any) => {
-    console.log(event);
-    this.spinner.show();
-    this.setParameter(event);
-    this.displayIFrame = true;
-    console.log(this.reportModel);
-    this.aService
-      .getReportToken(this.reportModel)
-      .pipe(takeUntil(this.destroy$))
-      .subscribe(
-        (x) => {
-          this.setIframe(x);
-          this.spinner.hide();
-        },
-        (err) => {
-          this.spinner.hide();
-        }
-      );
-    // }
-  };
   private setIframe = (x: any) => {
     var frame = document.querySelector('iframe');
     frame.contentWindow.postMessage('message', '*');
@@ -157,4 +159,10 @@ export class LoanApplicationReportComponent implements OnInit {
 
     this.iFrameUrl = this.sanitizer.bypassSecurityTrustResourceUrl(iFramePath);
   };
+
+  getAcctype(){
+    this.editLoanApplication.getAccTypes().pipe(takeUntil(this.destroy$)).subscribe((data:any) => {
+      this.accList = data;
+    });
+  }
 }
