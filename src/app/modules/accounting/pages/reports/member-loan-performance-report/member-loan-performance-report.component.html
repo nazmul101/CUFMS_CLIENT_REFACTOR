@@ -1,0 +1,47 @@
+<app-accounting-wrapper>
+  <form
+    [formGroup]="LoanPerformanceReportForm"
+    class="mx-auto mt-1 mt-5 border col-md-7 main-container"
+  >
+    <p class="mt-1 bg-dark title">Member Loan Performance Report</p>
+    <div class="form-group row">
+      <label class="col-md-4 col-form-label"
+        >Member No:<span class="text-danger">*</span></label
+      >
+      <div class="col-md-3">
+        <input
+          (focusout)="onChangeMemNo($event)"
+          type="text"
+          class="form-control"
+          id="MemberNo"
+          formControlName="MemberNo"
+          name="MemberNo"
+        />
+      </div>
+      <div class="col-md-5">
+        <input
+          type="text"
+          formControlName="MemName"
+          class="form-control"
+          disabled="true"
+        />
+      </div>
+    </div>
+    <div class="buttons">
+      <button class="btn btn-success" (click)="getReportToken()">
+        Preview/Print
+      </button>
+    </div>
+  </form>
+  <div class="holds-the-iframe">
+    <iframe
+      [src]="iFrameUrl"
+      *ngIf="displayIFrame"
+      class="iframeStyle"
+      id="reportIFrame"
+      scrolling="no"
+    >
+      >
+    </iframe>
+  </div>
+</app-accounting-wrapper>
