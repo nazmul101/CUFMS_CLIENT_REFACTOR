@@ -8,21 +8,21 @@
                     <input (focusout)="changeMemberNoHandler($event)" type="text" class="form-control"
                         id="MemberNo" formControlName="MemNo" name="MemberNo" />
                 </div>
-                <div *ngIf="MemInfoList.length != 0" class="form-group col-md-4">
-                    <p>{{MemInfoList.MemberName}}</p>
+                <div class="form-group col-md-4">
+                    <p>{{MemAndAccTypeInfo?.MemberName}}</p>
                 </div>
             </div>
             <div class="form-row">
                 <label class="col-md-2 col-form-label">Account Type :</label>
                 <div class="form-group col-md-4">
-                    <input (focusout)="changeAccountTypeHandler($event)" type="text" class="form-control"
+                    <input (focusout)="AccountTypeChangeHandler($event)" type="text" class="form-control"
                         id="AccountType" formControlName="AccountType" name="AccountType" />
                 </div>
                 <div class="form-group col-md-6">
-                    <select formControlName="SelectedAccountType" (change)="selectAccountTypeChangeHandler($event)"
+                    <select formControlName="SelectedAccountType" (change)="AccountTypeChangeHandler($event)"
                         class="form-control">
                         <option value="0">-Select-</option>
-                        <option *ngFor="let item of accTypeList" [value]="item.Id">
+                        <option *ngFor="let item of MemAndAccTypeInfo?.AccountTypeList" [value]="item.Id">
                             {{ item.Description }}
                         </option>
                     </select>
@@ -30,9 +30,18 @@
             </div>
             <div class="form-row">
                 <label class="col-md-2 col-form-label">Account No :</label>
-                <div class="form-group col-md-4">
-                    <input type="text" class="form-control"
+                <div *ngIf="TransferViewModel?.AccList?.length <= 1" class="form-group col-md-4">
+                    <input  type="text" class="form-control"
                         id="AccountNo" formControlName="AccountNo" name="AccountNo" disabled/>
+                </div>
+                <div *ngIf="TransferViewModel?.AccList?.length > 1" class="form-group col-md-4">
+                    <select formControlName="AccountNo" (change)="AccountNoChangeHandler($event)"
+                        class="form-control">
+                        <option value="0">-Select-</option>
+                        <option *ngFor="let item of TransferViewModel.AccList" [value]="item">
+                            {{ item }}
+                        </option>
+                    </select>
                 </div>
                 <label class="col-md-2 col-form-label">Ledger Balance :</label>
                 <div class="form-group col-md-4">
@@ -50,12 +59,15 @@
             <div class="form-row">
                 <label class="col-md-2 col-form-label">Member No :</label>
                 <div class="form-group col-md-4">
-                    <input  type="text" class="form-control"
-                        id="NewMemberNo" formControlName="NewMemNo" name="NewMemberNo" />
+                    <input (focusout)="TrnMemChangeHandler($event)"  type="text" class="form-control"
+                        id="TrnMemberNo" formControlName="TrnMemNo" name="TrnMemberNo" />
+                </div>
+                <div class="form-group col-md-4">
+                    <p>{{TransferViewModel?.TrnMemberName}}</p>
                 </div>
             </div>
             <div class="buttons col-md-11">
-                <button type="button" class="btn" >Transfer</button>
+                <button type="button" class="btn" (click)="Transfer()" >Transfer</button>
               </div>
         </div>
 
