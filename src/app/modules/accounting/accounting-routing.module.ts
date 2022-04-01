@@ -128,6 +128,7 @@ import { AccountToAccountBalanceTransferComponent } from './pages/special-transf
 import { AccountBalanceTransferComponent } from './pages/special-transfer/account-balance-transfer/account-balance-transfer.component';
 import { AccountTransactionTransferComponent } from './pages/special-transfer/account-transaction-transfer/account-transaction-transfer.component';
 import { LoanApplicationReportComponent } from './pages/reports/loan-application-report/loan-application-report.component';
+import { MemberLoanPerformanceReportComponent } from './pages/reports/member-loan-performance-report/member-loan-performance-report.component';
 
 const routes: Routes = [
   { path: '', component: AccountingComponent },
@@ -550,15 +551,25 @@ const routes: Routes = [
     path: 'loan-application-report',
     component: LoanApplicationReportComponent,
   },
-  { path: 'sms-members-ledger-balance', component: AccountLedgerBalanceSmsServiceComponent },
-  { path: 'sms-greetings-service', component: MemberGreetingSmsServiceComponent },
   {
-    path:'daily-transaction-voucher-report',
-    component:CsDailyTransactionVoucherReportComponent
+    path: 'sms-members-ledger-balance',
+    component: AccountLedgerBalanceSmsServiceComponent,
   },
   {
-    path:'voter-id-list',
-    component:VoterIdListComponent
+    path: 'sms-greetings-service',
+    component: MemberGreetingSmsServiceComponent,
+  },
+  {
+    path: 'daily-transaction-voucher-report',
+    component: CsDailyTransactionVoucherReportComponent,
+  },
+  {
+    path: 'voter-id-list',
+    component: VoterIdListComponent,
+  },
+  {
+    path: 'member-loan-performence-report',
+    component: MemberLoanPerformanceReportComponent,
   },
 ];
 

@@ -14,6 +14,10 @@ export class AccountTransactionTransferService {
   public TranDateChange(data:any){
     return this.httpClient.get(createUrl(`Accounting/AccountTransactionTransfer/TranDateChange?tranDate=`+data));
   }
+
+  public FromMemAccTypeInfo(data:any){
+    return this.httpClient.post(createUrl(`Accounting/AccountTransactionTransfer/FromMemAccTypeInfo`),data);
+  }
   // public CSDailyTrnReverseData(data:any){
   //   return this.httpClient.post(createUrl(`Accounting/CSDailyReverseTransaction/ReverseData`),data);
   // }
