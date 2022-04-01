@@ -30,15 +30,15 @@
         </div>
     </div>
     <div class="form-group row" *ngIf="vData?.AccTypeClass == 2 || vData?.AccTypeClass == 3 || vData?.AccTypeClass == 4 || vData?.AccTypeClass == 5">
-        <label class="col-md-6 col-form-label">Period(Month) :</label>
-        <div class="col-md-6">
-           <div class="col-form-label">{{aData.Period}}</div>
-        </div>
-    </div>
-    <div class="form-group row" *ngIf="vData?.AccTypeClass == 2 || vData?.AccTypeClass == 3 || vData?.AccTypeClass == 4 || vData?.AccTypeClass == 5">
         <label class="col-md-6 col-form-label">Maturity Date :</label>
         <div class="col-md-6">
            <div class="col-form-label">{{aData.MatruityDate}}</div>
+        </div>
+    </div>
+    <div class="form-group row" *ngIf="vData?.AccTypeClass == 2 || vData?.AccTypeClass == 3 || vData?.AccTypeClass == 4 || vData?.AccTypeClass == 5">
+        <label class="col-md-6 col-form-label">Period(Month) :</label>
+        <div class="col-md-6">
+           <div class="col-form-label">{{aData.Period}}</div>
         </div>
     </div>
     <div class="form-group row" *ngIf="vData?.AccTypeClass == 2">
