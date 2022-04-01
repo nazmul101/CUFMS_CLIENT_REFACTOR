@@ -68,7 +68,7 @@ export class LoanPaymentScheduleComponent implements OnInit {
       this.spinner.hide();
     })
   }
-  
+
   exitPage(){
     this.router.navigate(['accounting/']);
   }
@@ -126,7 +126,7 @@ export class LoanPaymentScheduleComponent implements OnInit {
       let selectedCode = this.paymentList.find(x=> x.Id == this.LoanScheduleForm.value.PaymentType);
       this.LoanScheduleForm.controls['PaymentTypeDesc'].setValue(selectedCode.Description);
       var data = this.LoanScheduleForm.value;
-      data.FirstInstallmentDate = this.firstInstallmentDateChange();
+      if(data.FirstInstallmentDate.length>10) data.FirstInstallmentDate = this.firstInstallmentDateChange();
       this.loanPaymentScheduleService.loanScheduleCalculate(data).pipe(first()).subscribe((x: any) => {
         this.spinner.hide();
         this.LoanScheduleForm.controls['TotalInterestAmount'].setValue(x.TotalIntAmt);
