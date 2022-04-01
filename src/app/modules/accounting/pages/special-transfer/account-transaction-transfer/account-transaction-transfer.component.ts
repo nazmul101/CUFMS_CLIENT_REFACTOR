@@ -19,6 +19,7 @@ export class AccountTransactionTransferComponent implements OnInit {
   processDate: string;
   fromMemNoName: string;
   fromAccNoName: string;
+  fromMemType: number;
 
   constructor(
     private spinner: NgxSpinnerService,
@@ -72,7 +73,26 @@ export class AccountTransactionTransferComponent implements OnInit {
     this.appCommonService.getMemberDetails(this.accountTransferTrnForm.value.MemberNoFrom).pipe(first()).subscribe((x:any)=>{
       console.log(x);
       this.fromMemNoName = x.MemberName;
+      this.fromMemType = x.MemType;
     })
     this.spinner.hide();
+  }
+
+  fromAccTypeChange(){
+    if(this.accountTransferTrnForm.value.AccountTypeFrom=='') return;
+    if(this.accountTransferTrnForm.value.VoucherNo==''){
+      this.toaster.error('Please enter the voucher No.'); return;
+    }
+    let data = {
+      AccType: this.accountTransferTrnForm.value.AccountTypeFrom,
+      TransactionDate: this.datepipe.transform(this.accountTransferTrnForm.value.TransactionDate , 'dd/MM/yyyy'),
+      VoucherNo: this.accountTransferTrnForm.value.VoucherNo,
+      MemType: this.fromMemType,
+      MemNo: this.accountTransferTrnForm.value.MemberNoFrom,
+      MemberStatus: 1 // this is for a logic check on backend, as it is going through FROM Data so this value is 1.
+    }
+    this.transferService.FromMemAccTypeInfo(data).pipe(first()).subscribe((x:any)=>{
+      console.log(x);
+    })
   }
 }
