@@ -12,6 +12,7 @@ export class MainWrapperComponent implements OnInit {
 
   ngOnInit(): void {
     console.log("Current Module",this.module);
+    window.scrollTo(0,0);
   }
 
 }
