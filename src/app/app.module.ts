@@ -24,6 +24,7 @@ import { EffectsModule } from '@ngrx/effects';
 import { UserEffects } from './effects/user.effects';
 import { DayStartProcessComponent } from './pages/public/day-start-process/day-start-process.component';
 
+
 @NgModule({
   declarations: [
     AppComponent,
