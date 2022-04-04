@@ -151,6 +151,8 @@ import { VoterIdListComponent } from './pages/reports/voter-id-list/voter-id-lis
 import { BackUpProcessComponent } from './pages/back-up-process/back-up-process.component';
 import { AccountToAccountBalanceTransferComponent } from './pages/special-transfer/account-to-account-balance-transfer/account-to-account-balance-transfer.component';
 import { AccountBalanceTransferComponent } from './pages/special-transfer/account-balance-transfer/account-balance-transfer.component';
+import { BudgetReportsComponent } from './pages/reports/budget-reports/budget-reports.component';
+import { IdentityCardListComponent } from './pages/reports/identity-card-list/identity-card-list.component';
 
 @NgModule({
   declarations: [
@@ -301,6 +303,8 @@ import { AccountBalanceTransferComponent } from './pages/special-transfer/accoun
     VoterIdListComponent,
     BackUpProcessComponent,
     AccountBalanceTransferComponent,
+    BudgetReportsComponent,
+    IdentityCardListComponent,
   ],
   imports: [
     CommonModule,
