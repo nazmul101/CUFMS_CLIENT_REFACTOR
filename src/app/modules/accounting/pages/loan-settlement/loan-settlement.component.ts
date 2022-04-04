@@ -80,7 +80,7 @@ export class LoanSettlementComponent implements OnInit, OnDestroy {
       this.spinner.hide();
       if(!data.Success){
         this.toaster.warning(data.Message);
-        this.loanSettlementForm.controls['MemType'].setValue('');
+        this.loanSettlementForm.controls['MemberNo'].setValue('');
         return;
       }
       this.detailsData=data;
