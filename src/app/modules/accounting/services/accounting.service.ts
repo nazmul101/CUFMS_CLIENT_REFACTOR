@@ -362,21 +362,6 @@ export class AccountingService {
     );
   }
 
-  // Account Transfer
-  public getMemberInfo(id) {
-    return this.httpClient.get(
-      createUrl(`Accounting/TransferFunction/MemberInfo?Id=${id}`)
-    );
-  }
-
-  public GetAccountTypeForAccountTransfer(MemType, MemNo) {
-    return this.httpClient.get(
-      createUrl(
-        `Accounting/TransferFunction/AccountType?MemType=${MemType}&&MemNo=${MemNo}`
-      )
-    );
-  }
-
   // Account Balance Transfer
   public getAccountTypeForBalanceTransfer() {
     return this.httpClient.get(

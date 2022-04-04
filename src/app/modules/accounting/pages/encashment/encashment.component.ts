@@ -105,7 +105,7 @@ export class EncashmentComponent implements OnInit {
   }
   private CalculateAmount(): void {
     let totalAmount = 0;
-    totalAmount = this.detailsData.Transactions[4].TrnAmount;
+    totalAmount = this.detailsData.Transactions[3].TrnAmount + this.detailsData.Transactions[4].TrnAmount;
     this.detailsData.TotalAmount = totalAmount;
     this.EncashmentForm.controls['TotalAmount'].setValue(totalAmount);
   }
@@ -131,7 +131,6 @@ export class EncashmentComponent implements OnInit {
       OldMemNo: +this.EncashmentForm.controls['OldAccountNo'].value,
       AccType: +this.EncashmentForm.controls['AccountTypeCode'].value,
     };
-    var fValue = data as OldMemberViewModel;
     this.spinner.show();
     this.pService
       .GetDetailsByOldMemberNo(data as OldMemberViewModel)
@@ -143,23 +142,24 @@ export class EncashmentComponent implements OnInit {
           this.toaster.warning(data.Message);
           return;
         }
-        this.EncashmentForm.controls['MemberNo'].setValue(data.MemNo);
         this.spinner.show();
+        this.EncashmentForm.controls['MemberNo'].setValue(data.MemNo);
         var fValue = this.EncashmentForm.value;
         this.pService
           .GetDetailsByMember(fValue)
           .pipe(takeUntil(this.destroy$))
           .subscribe((data) => {
             this.spinner.hide();
+            if (!data.Success) {
+              this.toaster.warning(data.Message);
+              return;
+            }
             this.detailsData = data;
             this.EncashmentForm.controls['MemType'].setValue(data.MemType);
             this.accountDetailsData = data.AccountDetails;
             this.EncashmentForm.controls['AccountNo'].setValue(
               data.AccountDetails.AccountNo
             );
-            if (!data.Success) {
-              this.toaster.warning(data.Message);
-            }
           });
       });
   }
