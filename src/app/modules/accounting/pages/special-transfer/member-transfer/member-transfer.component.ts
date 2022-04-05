@@ -1,6 +1,8 @@
 import { Component, OnInit } from '@angular/core';
 import { FormControl, FormGroup } from '@angular/forms';
+import { ToastrService } from 'ngx-toastr';
 import { first } from 'rxjs/operators';
+import { MemberTransferService } from '../../../services/member-transfer.service';
 
 @Component({
   selector: 'app-member-transfer',
@@ -10,11 +12,19 @@ import { first } from 'rxjs/operators';
 export class MemberTransferComponent implements OnInit {
 
   memberTransferForm: FormGroup;
-
-  constructor() { }
+  toMemTitle: string;
+  btnProcess: boolean = false;
+  transferMode: string;
+  memberNo: number;
+  constructor(
+    private memberTransferService: MemberTransferService,
+    private toaster: ToastrService,
+  ) { }
 
   ngOnInit(): void {
     this.initializeForm();
+    this.btnProcess = false;
+    this.transferMode = '';
   }
 
   initializeForm(){
@@ -23,4 +33,35 @@ export class MemberTransferComponent implements OnInit {
     });
   }
 
+  btnSearchClick(){
+    if(this.memberTransferForm.value.MemberNo==''){
+      this.toaster.warning('Please Enter the Member No.'); return;
+    }
+    this.memberTransferService.MemberNoChange(this.memberTransferForm.value.MemberNo).pipe(first()).subscribe((x:any)=>{
+      if(!x.Success){
+        this.toaster.error(x.Message);
+        this.memberTransferForm.controls['MemberNo'].setValue('');
+        return;
+      }
+      this.toMemTitle = x.ToMemTitle;
+      this.btnProcess = true;
+      this.transferMode = x.TransferModeText;
+      this.memberNo = this.memberTransferForm.value.MemberNo;
+      this.memberTransferForm.controls['MemberNo'].disable();
+    })
+  }
+
+  btnTransferClick(){
+    if(this.memberTransferForm.value.MemberNo=''){
+      this.toaster.warning('Please Enter the Member No.'); return;
+    }
+    this.memberTransferService.MemberTransferProcess(this.memberNo, this.toMemTitle).pipe(first()).subscribe((x:any)=>{
+      if(!x.Success){
+        this.toaster.error(x.Message);
+        this.memberTransferForm.controls['MemberNo'].setValue('');
+        return;
+      }
+      this.toaster.success(x.Message);
+    })
+  }
 }
