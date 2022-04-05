@@ -22,10 +22,10 @@ export class ParameterMaintenanceCustomerServiceComponent implements OnInit {
   accTypeData:ParameterMaintenanceCustomerServiceGetDataTypeModel = new ParameterMaintenanceCustomerServiceGetDataTypeModel();
   CustomerServiceForm: FormGroup;
   enumData:ParameterMaintenanceCustomerServiceEnumModel = new ParameterMaintenanceCustomerServiceEnumModel();
-  
+
   constructor(
     private houseKeepingService: HouseKeepingService,
-    private spinner: NgxSpinnerService, 
+    private spinner: NgxSpinnerService,
     private toastr: ToastrService,
     private modalService: NgbModal,
     private slabService: SlabMaintainService,
@@ -33,6 +33,7 @@ export class ParameterMaintenanceCustomerServiceComponent implements OnInit {
     ) { }
 
   ngOnInit(): void {
+    window.scrollTo(0,0);
     this.getInputHelpData();
     this.getEnumData();
     this.initializeForm();
@@ -178,26 +179,27 @@ export class ParameterMaintenanceCustomerServiceComponent implements OnInit {
     this.slabService.data.TypeCode = this.accTypeData.AccTypeCode;
     console.log("AccType:",accType)
     if(accType==0){
-   
+
       this.accTypeData.BtnUpdate = false;
       this.CustomerServiceForm.controls['AccTypeCode'].setValue("");
     }
   }
   updateData(){
-    
+
     if(this.CustomerServiceForm.value.AccType!=""){
       this.spinner.show()
       this.houseKeepingService.PerameterControlCustomerServiceUpdate(this.CustomerServiceForm.value).pipe(first()).subscribe((x:any) => {
         if(x==1){
           this.spinner.hide();
           this.toastr.success("Data Updated Successfully.!", "Success");
-        
+
         }
         else{
           this.toastr.error("Error Data didn't updated!", "Error");
         }
         this.spinner.show()
         this.ngOnInit();
+        location.reload();
         this.spinner.hide();
       }, err => {
         this.spinner.hide();

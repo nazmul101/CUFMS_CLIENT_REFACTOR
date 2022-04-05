@@ -151,9 +151,12 @@ import { VoterIdListComponent } from './pages/reports/voter-id-list/voter-id-lis
 import { BackUpProcessComponent } from './pages/back-up-process/back-up-process.component';
 import { AccountToAccountBalanceTransferComponent } from './pages/special-transfer/account-to-account-balance-transfer/account-to-account-balance-transfer.component';
 import { AccountBalanceTransferComponent } from './pages/special-transfer/account-balance-transfer/account-balance-transfer.component';
+import { BudgetReportsComponent } from './pages/reports/budget-reports/budget-reports.component';
+import { IdentityCardListComponent } from './pages/reports/identity-card-list/identity-card-list.component';
 import { AccountTransactionTransferComponent } from './pages/special-transfer/account-transaction-transfer/account-transaction-transfer.component';
 import { LoanApplicationReportComponent } from './pages/reports/loan-application-report/loan-application-report.component';
 import { MemberLoanPerformanceReportComponent } from './pages/reports/member-loan-performance-report/member-loan-performance-report.component';
+import { ReceivedAndPaymentReportsComponent } from './pages/reports/received-and-payment-reports/received-and-payment-reports.component';
 
 @NgModule({
   declarations: [
@@ -304,9 +307,12 @@ import { MemberLoanPerformanceReportComponent } from './pages/reports/member-loa
     VoterIdListComponent,
     BackUpProcessComponent,
     AccountBalanceTransferComponent,
+    BudgetReportsComponent,
+    IdentityCardListComponent,
     AccountTransactionTransferComponent,
     LoanApplicationReportComponent,
     MemberLoanPerformanceReportComponent,
+    ReceivedAndPaymentReportsComponent,
   ],
   imports: [
     CommonModule,

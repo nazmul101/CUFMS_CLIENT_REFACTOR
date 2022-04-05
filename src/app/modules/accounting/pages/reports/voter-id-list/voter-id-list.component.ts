@@ -87,7 +87,7 @@ export class VoterIdListComponent implements OnInit {
     //private dailyCsTransactionVoucherService:DailyCsTransactionVchRptService,
   ) { 
     this.reportModel.ReportName = 'CSVoterIDList';
-    //this.reportModel.Values = [];
+    this.reportModel.Values = [];
   }
 
   ngOnInit(): void {

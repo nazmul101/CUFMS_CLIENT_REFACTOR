@@ -5,10 +5,16 @@
            <div class="col-form-label">{{accInfo.LadgerBalance}}</div>
         </div>
     </div>
-    <div class="form-group row">
+    <div class="form-group row" *ngIf="!accInfo.AccRenwlDate">
         <label class="col-md-6 col-form-label">Open Date :</label>
         <div class="col-md-6">
            <div class="col-form-label">{{accInfo.OpenDate}}</div>
+        </div>
+    </div>
+    <div class="form-group row" *ngIf="accInfo.AccRenwlDate">
+        <label class="col-md-6 col-form-label">Renewal Date :</label>
+        <div class="col-md-6">
+           <div class="col-form-label">{{accInfo.AccRenwlDate}}</div>
         </div>
     </div>
     <div class="form-group row" *ngIf="accView?.AccTypeClass == 2">
