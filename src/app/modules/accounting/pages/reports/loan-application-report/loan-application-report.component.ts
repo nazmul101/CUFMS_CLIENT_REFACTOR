@@ -96,7 +96,7 @@ export class LoanApplicationReportComponent implements OnInit {
     }
     setTimeout(() => {
       this.getReportToken();
-    }, 1000);
+    }, 2000);
 
   }
 

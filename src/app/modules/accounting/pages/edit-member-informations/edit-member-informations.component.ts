@@ -185,7 +185,8 @@ export class EditMemberInformationsComponent implements OnInit {
       .subscribe(
         (x: EditMemberInformationModel) => {
           if(x.MemberNo==0){
-            this.toaster.error("This memeber is not available");
+            this.toaster.error("This member is not available");
+            this.editMemberInformationsForm.controls['MemberNo'].setValue('');
             this.spinner.hide();
             return;
           }
