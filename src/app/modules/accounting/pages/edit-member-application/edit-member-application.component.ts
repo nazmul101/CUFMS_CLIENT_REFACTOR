@@ -172,7 +172,7 @@ export class EditMemberApplicationComponent implements OnInit, OnDestroy {
    }
    
    onBirthDateChange(value:string){
-    value = this.datepipe.transform(value, 'dd-MM-yyyy');
+    //value = this.datepipe.transform(value, 'dd-MM-yyyy');
     new CreateMemberDdlService(this.memberApplicationForm,this.inputHelpData).setAge(value);
    }
 
