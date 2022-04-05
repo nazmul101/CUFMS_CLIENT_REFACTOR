@@ -53,6 +53,7 @@ c
   }
   loadData(){
     this.houseKeepingService.SlabMaintainHelpDataGet(this.slabService.data).pipe(first()).subscribe((x: any) => {
+      console.log(this.slabService.data.BenefitBy);
       if(this.slabService.data.TypeClass==5 && this.slabService.data.BenefitBy==2){
         this.dataList52 = x.GvDetails52;
       }
@@ -167,7 +168,7 @@ c
       this.SlabMaintainLoanForm.controls['InterestRate'].disable();
       this.btnUpdate = true;
     }
-    
+
   }
 
   deleteSlabData(value:any){
@@ -195,6 +196,13 @@ c
         this.spinner.hide();
       })
     }
+  }
+
+  setUpdateData52(data:any){
+    this.SlabMaintainLoanForm.controls['PensionInterestRate'].setValue(data.AtyIntRate);
+    this.SlabMaintainLoanForm.controls['PeriodMonth'].setValue(data.AtyPeriod);
+    this.SlabMaintainLoanForm.controls['SlabFlag'].setValue(data.AtyFlag);
+    this.btnUpdate = true;
   }
 
   updateSlabData(){
@@ -229,7 +237,7 @@ c
         })
       }
     }
-    
+
   }
 
   submitPrematureData(){
@@ -285,7 +293,7 @@ c
           this.spinner.hide();
         })
       }
-      
+
     }
   }
 }
