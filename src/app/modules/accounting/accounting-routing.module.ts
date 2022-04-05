@@ -132,6 +132,7 @@ import { AccountTransactionTransferComponent } from './pages/special-transfer/ac
 import { LoanApplicationReportComponent } from './pages/reports/loan-application-report/loan-application-report.component';
 import { MemberLoanPerformanceReportComponent } from './pages/reports/member-loan-performance-report/member-loan-performance-report.component';
 import { ReceivedAndPaymentReportsComponent } from './pages/reports/received-and-payment-reports/received-and-payment-reports.component';
+import { MemberImageInformationReportComponent } from './pages/reports/member-image-information-report/member-image-information-report.component';
 
 const routes: Routes = [
   { path: '', component: AccountingComponent },
@@ -585,6 +586,10 @@ const routes: Routes = [
   {
     path:'received-and-payment-reports',
     component:ReceivedAndPaymentReportsComponent
+  },
+  {
+    path:'member-image-information-report',
+    component:MemberImageInformationReportComponent
   },
 ];
 

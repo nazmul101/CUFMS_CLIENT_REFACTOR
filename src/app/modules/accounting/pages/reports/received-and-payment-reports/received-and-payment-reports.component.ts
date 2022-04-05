@@ -33,6 +33,7 @@ import { VoterIdListReportService } from 'src/app/services/voter-id-list.service
 import { VoterIdListPageLoadModel } from '../../../models/voter-id-list.model';
 import { PaymentAndReceiveReportPageLoadModel } from '../../../models/payment-and-receive.model';
 import { ReceivedAndPaymentReportService } from 'src/app/services/receive-and-payment-report.service';
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-received-and-payment-reports',
@@ -58,6 +59,7 @@ export class ReceivedAndPaymentReportsComponent implements OnInit {
     private aService: ReportCommonService,
     private toastr: ToastrService,
     public datepipe: DatePipe,
+    private router: Router,
     // private loanInfoReportService: LoanInfoReportService,
      private receivedAndPaymentReportService:ReceivedAndPaymentReportService
   ) { 
@@ -140,6 +142,11 @@ export class ReceivedAndPaymentReportsComponent implements OnInit {
       this.iFrameUrl = this.sanitizer.bypassSecurityTrustResourceUrl(
         iFramePath
       );
+    }
+
+
+    exitPage(){
+      this.router.navigate(['accounting/']);
     }
 
 }

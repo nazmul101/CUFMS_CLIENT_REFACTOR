@@ -13,6 +13,9 @@ import { NgxSpinnerService } from 'ngx-spinner';
 import { TransferDepositService } from 'src/app/services/transfer-deposit.service';
 import { takeUntil } from 'rxjs/operators';
 import { SelectListFilter } from 'src/app/filters/select-list-filter';
+import { UserInfo} from 'src/app/Models/Common.model'
+import { Store, select } from '@ngrx/store';
+import { getUserInfo } from 'src/app/selector/user.selectors';
 
 
 @Component({
@@ -22,6 +25,7 @@ import { SelectListFilter } from 'src/app/filters/select-list-filter';
 })
 export class TransferDepositComponent implements OnInit , OnDestroy   {
   cashDepositForm:FormGroup;
+  UserData: UserInfo;
   private destroy$: Subject<void> = new Subject<void>();
   public inputHelpData:TransferDepositInputHelp=new TransferDepositInputHelp();
   public detailsData:TransferDepositViewModel=new TransferDepositViewModel(); 
@@ -36,11 +40,15 @@ export class TransferDepositComponent implements OnInit , OnDestroy   {
   constructor(private fb: FormBuilder,
     private toaster: ToastrService,
     private pService: TransferDepositService,
-    private spinner: NgxSpinnerService) {
+    private spinner: NgxSpinnerService,
+    private store: Store) {
       this.accountDetailsData={Success:true};
   }
 
   ngOnInit(): void {
+    this.store.pipe(select(getUserInfo)).subscribe((userInfo: UserInfo)=>{
+      this.UserData = userInfo
+    })
     this.initializeForm();
     this.getInputHelp();
   }
@@ -56,7 +64,7 @@ export class TransferDepositComponent implements OnInit , OnDestroy   {
       AccountTypeId: new FormControl('0'),
       AccountNo: new FormControl(''),
       MemberNo: new FormControl('', [Validators.required]),
-      VoucherNo: new FormControl('', [Validators.required]),
+      VoucherNo: new FormControl(''),
       TotalAmount:new FormControl(0),
       MemType: new FormControl('0'),
       AccProductGLCode: new FormControl('0'),
