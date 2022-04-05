@@ -185,7 +185,7 @@ export class EditMemberInformationsComponent implements OnInit {
       .subscribe(
         (x: EditMemberInformationModel) => {
           this.memberInfo = x;
-          if(x.MemberName==null){
+          if(x.MemberNo == null){
             this.toaster.error('Member no not found');
             this.spinner.hide();
             this.editMemberInformationsForm.controls['MemberNo'].setValue(
@@ -193,8 +193,7 @@ export class EditMemberInformationsComponent implements OnInit {
             );
             
             return;
-          }
-          console.log('This is member information', this.memberInfo);
+          }          
           this.spinner.hide();
           this.editMemberInformationsForm.controls['MemType'].setValue(
             this.memberInfo.MemType
