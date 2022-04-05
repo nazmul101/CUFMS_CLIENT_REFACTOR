@@ -1,5 +1,4 @@
 import { IWithdrawCreate } from './../../models/payment-withdrawal.model';
-import { TransactionCode } from './../../../Models/HoseKeepingModel';
 import { Component, OnDestroy, OnInit } from '@angular/core';
 import {
   FormArray,
@@ -16,11 +15,9 @@ import { takeUntil } from 'rxjs/operators';
 import { SelectListFilter } from 'src/app/filters/select-list-filter';
 import { PaymentWithdrawalService } from 'src/app/services/payment-withdrawal.service';
 import {
-  DepositTransformationModel,
   IAccountDetails,
   IWithdrawTransactionModel,
   MemberChangeMode,
-  VoucherChangeViewModel,
   WithdrawAccountViewModel,
   WithdrawalInputHelpViewModel,
   WithdrawalViewModel,
@@ -28,10 +25,11 @@ import {
 } from '../../models/payment-withdrawal.model';
 import { AccountingService } from '../../services/accounting.service';
 import { PaymentWithdrawalEventService } from '../../services/payment-withdrawal-event-service';
-import { AddNomineeComponent } from '../approve-member-application/auto-new-account-openning/add-nominee/add-nominee.component';
 import { ChequeBookCounterComponent } from '../counter-cheque-book/cheque-book-counter/cheque-book-counter.component';
-import { CounterChequeBookComponent } from '../counter-cheque-book/counter-cheque-book.component';
 import { ImageProcessingService } from 'src/app/services/image-processing.service';
+import { UserInfo} from 'src/app/Models/Common.model'
+import { Store, select } from '@ngrx/store';
+import { getUserInfo } from 'src/app/selector/user.selectors';
 
 @Component({
   selector: 'app-payment-transaction-withdrawal',
@@ -55,6 +53,7 @@ export class PaymentTransactionWithdrawalComponent
   totalAmount: any;
   availableAmount: any;
   ledgerBalance: any;
+  UserData: UserInfo;
 
   public Transactions: FormArray;
   imageUrl: string = '';
@@ -67,7 +66,8 @@ export class PaymentTransactionWithdrawalComponent
     private modalService: NgbModal,
     private spinner: NgxSpinnerService,
     private aService: AccountingService,
-    private imageService: ImageProcessingService
+    private imageService: ImageProcessingService,
+    private store: Store
   ) {
     this.detailsData = {
       Success: true,
@@ -75,6 +75,9 @@ export class PaymentTransactionWithdrawalComponent
   }
 
   ngOnInit(): void {
+    this.store.pipe(select(getUserInfo)).subscribe((userInfo: UserInfo)=>{
+      this.UserData = userInfo
+    })
     this.initializeForm();
     this.getInputHelp();
   }
@@ -94,7 +97,7 @@ export class PaymentTransactionWithdrawalComponent
       MemberNo: new FormControl(''),
       TransactionTypeCode: new FormControl(''),
       TransactionType: new FormControl('0'),
-      VoucherOrChqNo: new FormControl('', [Validators.required]),
+      VoucherOrChqNo: new FormControl(''),
       BankChequeNo: new FormControl(''),
       BankCode: new FormControl(''),
       BankId: new FormControl('0'),
@@ -393,7 +396,10 @@ export class PaymentTransactionWithdrawalComponent
   }
 
   onCreate(): void {
-    console.log('This is form value', this.paymentWithdrawalForm.value);
+    if(this.paymentWithdrawalForm.get('VoucherOrChqNo').value == "" && !this.UserData.AutoVchflag){
+      this.toaster.warning('Please fill Voucher!');
+      return;
+    }
     if (this.paymentWithdrawalForm.invalid) {
       this.toaster.warning('Please fill all the required field!');
       return;

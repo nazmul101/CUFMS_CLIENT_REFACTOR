@@ -19,6 +19,9 @@ import {
   IDepositQueryTransactionModel,
   OldMemberViewModel
 } from '../../models/deposit-query.model';
+import { UserInfo } from 'src/app/Models/Common.model'
+import { Store, select } from '@ngrx/store';
+import { getUserInfo } from 'src/app/selector/user.selectors';
 
 @Component({
   selector: 'app-member-deposit-query',
@@ -27,6 +30,7 @@ import {
 })
 export class MemberDepositQueryComponent implements OnInit, OnDestroy {
   depositQueryForm: FormGroup;
+  UserData: UserInfo;
   private destroy$: Subject<void> = new Subject<void>();
   public inputHelpData: DepositQueryInputHelp = new DepositQueryInputHelp();
   public queryDataDetails: DepositQueryDataModel = new DepositQueryDataModel();
@@ -38,10 +42,14 @@ export class MemberDepositQueryComponent implements OnInit, OnDestroy {
     private fb: FormBuilder,
     private toaster: ToastrService,
     private pService: DepositQueryService,
-    private spinner: NgxSpinnerService
+    private spinner: NgxSpinnerService,
+    private store: Store
   ) {}
 
   ngOnInit(): void {
+    this.store.pipe(select(getUserInfo)).subscribe((userInfo: UserInfo)=>{
+      this.UserData = userInfo
+    })
     this.initializeForm();
     this.getInputHelp();
   }
@@ -61,7 +69,7 @@ export class MemberDepositQueryComponent implements OnInit, OnDestroy {
       CorrAccountNo: new FormControl(''),
       CorrAccountBalance: new FormControl('0'),
       MemberNo: new FormControl('', [Validators.required]),
-      VoucherNo: new FormControl('', [Validators.required]),
+      VoucherNo: new FormControl(''),
       MemType: new FormControl(''),
       TotalAmount: new FormControl(0),
       Transactions: this.fb.array([]),
@@ -244,6 +252,8 @@ export class MemberDepositQueryComponent implements OnInit, OnDestroy {
     }
     this.spinner.show();
     var fValue = this.getFormValue() as DepositQueryCreateModel;
+    fValue.MemColCode = this.queryDataDetails.MemColCode;
+    fValue.AutoVchflag = this.UserData.AutoVchflag;
     this.pService
       .Submit(fValue)
       .pipe(takeUntil(this.destroy$))

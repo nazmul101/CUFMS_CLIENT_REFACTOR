@@ -36,6 +36,7 @@ export class InterestWithdrawDataModel{
 }
 
 export interface InterestWithdrawCreateModel{
+    AutoVchflag?:Boolean
     AccountTypeCode?:string
     AccountTypeId?:number
     AccountNo?:string
