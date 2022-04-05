@@ -457,4 +457,8 @@ export class CashDepositComponent implements OnInit, OnDestroy {
         }, 1000);
       });
   }
+
+  viewTransaction(){
+
+  }
 }
