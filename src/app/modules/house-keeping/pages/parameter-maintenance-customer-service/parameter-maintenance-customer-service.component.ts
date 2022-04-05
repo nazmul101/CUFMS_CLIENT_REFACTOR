@@ -211,6 +211,7 @@ export class ParameterMaintenanceCustomerServiceComponent implements OnInit {
   }
 
   slabData(){
+    console.log(this.accTypeData.AccTypeClass);
     if(this.accTypeData.AccTypeClass==7){
       const modalRef = this.modalService.open(SlabMaintainLoanComponent,
         { size: 'lg', backdrop: 'static', keyboard: false, windowClass:'my-modal' });
