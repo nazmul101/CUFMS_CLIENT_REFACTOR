@@ -31,6 +31,7 @@ import { GLAccountStatementService } from 'src/app/services/gl-account-statement
 import { Location } from '@angular/common'
 import { VoterIdListReportService } from 'src/app/services/voter-id-list.service';
 import { VoterIdListPageLoadModel } from '../../../models/voter-id-list.model';
+import { Router } from '@angular/router';
 //import { Console } from 'console';
 
 @Component({
@@ -82,7 +83,8 @@ export class VoterIdListComponent implements OnInit {
     private toastr: ToastrService,
     public datepipe: DatePipe,
     private loanInfoReportService: LoanInfoReportService,
-    private voterIdListReportService:VoterIdListReportService
+    private voterIdListReportService:VoterIdListReportService,
+    private router: Router,
    // private editAccountService: EditLoanAccountService,
     //private dailyCsTransactionVoucherService:DailyCsTransactionVchRptService,
   ) { 
@@ -334,6 +336,10 @@ export class VoterIdListComponent implements OnInit {
       this.iFrameUrl = this.sanitizer.bypassSecurityTrustResourceUrl(
         iFramePath
       );
+    }
+
+    exitPage(){
+      this.router.navigate(['accounting/']);
     }
 
 }
