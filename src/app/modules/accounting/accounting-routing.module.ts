@@ -137,6 +137,7 @@ import { MemberAdmissionFormComponent } from './pages/reports/member-admission-f
 import { AccountOpenAndCloseRegisterComponent } from './pages/reports/account-open-and-close-register/account-open-and-close-register.component';
 import { MemberTransferComponent } from './pages/special-transfer/member-transfer/member-transfer.component';
 import { BlankCollectionSheetComponent } from './pages/reports/blank-collection-sheet/blank-collection-sheet.component';
+import { LoanRecoveryReportComponent } from './pages/reports/loan-recovery-report/loan-recovery-report.component';
 
 const routes: Routes = [
   { path: '', component: AccountingComponent },
@@ -612,6 +613,12 @@ const routes: Routes = [
     path:'blank-collection-sheet',
     component: BlankCollectionSheetComponent,
   },
+  {
+    path:'loan-recovery-report',
+    component:LoanRecoveryReportComponent,
+  },
+
+  
 ];
 
 @NgModule({

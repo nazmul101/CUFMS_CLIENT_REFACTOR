@@ -18,10 +18,7 @@ import {
 import { ToastrService } from 'ngx-toastr';
 import { DatePipe } from '@angular/common';
 import { UserModule, UserInfo } from 'src/app/Models/Common.model';
-import { CashCollectionAccPageLoadModel, CashCollectionMemberNoChngModel } from '../../../models/cash-collection-report-by-acc.model';
 import { Router } from '@angular/router';
-import { AccountOpenCloseReportService } from 'src/app/services/account-open-close-report.service';
-import { AccountOpenCloseReportPageLoadModel } from '../../../models/account-open-close-report.model';
 import { CSBlankSheetReportService } from 'src/app/services/cs-blank-sheet-report.service';
 import { CSBlankSheetReportPageLoadModel } from '../../../models/cs-blank-sheet-report.model';
 
