@@ -96,7 +96,7 @@ export class EditMemberApplicationComponent implements OnInit, OnDestroy {
       MemFNameBang: new FormControl(''),
       MemMNameBang: new FormControl(''),
       MemSpouseNameBang: new FormControl('')
-      
+
     });
   }
   FillParmanentAddress():void {
@@ -111,6 +111,7 @@ export class EditMemberApplicationComponent implements OnInit, OnDestroy {
     
   }
   
+
   onApplicationNoChange():void{
     this.applicationService.GetApplicationDetails(this.memberApplicationForm.value.ApplicationNo).pipe(takeUntil(this.destroy$)).subscribe(res => {
       new EditMemberApplicationService(this.memberApplicationForm,this.inputHelpData).setApplicationDetails(res);
@@ -120,7 +121,7 @@ export class EditMemberApplicationComponent implements OnInit, OnDestroy {
       this.onPreVillage(res.PreVillage);
       this.onPerVillage(res.PerVillage);
     });
-  } 
+  }
 
   onPreVillage(value:number):any{
     this.applicationService.GetVillageDetails(value).pipe(takeUntil(this.destroy$)).subscribe(res => {
@@ -181,9 +182,9 @@ export class EditMemberApplicationComponent implements OnInit, OnDestroy {
    onGroupChange(value:number):any{
     new CreateMemberDdlService(this.memberApplicationForm,this.inputHelpData).setMemberGroup(value);
    }
-   
+
    onBirthDateChange(value:string){
-    //value = this.datepipe.transform(value, 'dd-MM-yyyy');
+    if(value.toString().length>10) value = this.datepipe.transform(value, 'dd/MM/yyyy');
     new CreateMemberDdlService(this.memberApplicationForm,this.inputHelpData).setAge(value);
    }
 

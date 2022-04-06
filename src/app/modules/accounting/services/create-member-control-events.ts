@@ -59,10 +59,11 @@ export class CreateMemberDdlService implements IMemberDdlSelectionService{
         if(value==null) value="";
         let num = value;
         num = num.toString();
-        num = num.split("/");
+        if(num[2]=='/') num = num.split("/");
+        else num = num.split("-");
         let date = num[0];
         let month = num[1];
-        let year = num[2]; 
+        let year = num[2];
         let result = month + "-" + date + "-" + year;
         console.log(result);
         let convertAge = new Date(result);
