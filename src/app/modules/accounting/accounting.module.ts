@@ -158,6 +158,8 @@ import { LoanApplicationReportComponent } from './pages/reports/loan-application
 import { MemberLoanPerformanceReportComponent } from './pages/reports/member-loan-performance-report/member-loan-performance-report.component';
 import { ReceivedAndPaymentReportsComponent } from './pages/reports/received-and-payment-reports/received-and-payment-reports.component';
 import { MemberImageInformationReportComponent } from './pages/reports/member-image-information-report/member-image-information-report.component';
+import { MemberAdmissionFormComponent } from './pages/reports/member-admission-form/member-admission-form.component';
+import { AccountOpenAndCloseRegisterComponent } from './pages/reports/account-open-and-close-register/account-open-and-close-register.component';
 import { MemberTransferComponent } from './pages/special-transfer/member-transfer/member-transfer.component';
 
 @NgModule({
@@ -316,6 +318,8 @@ import { MemberTransferComponent } from './pages/special-transfer/member-transfe
     MemberLoanPerformanceReportComponent,
     ReceivedAndPaymentReportsComponent,
     MemberImageInformationReportComponent,
+    MemberAdmissionFormComponent,
+    AccountOpenAndCloseRegisterComponent,
     MemberTransferComponent,
   ],
   imports: [

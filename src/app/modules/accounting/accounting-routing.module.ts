@@ -133,6 +133,8 @@ import { LoanApplicationReportComponent } from './pages/reports/loan-application
 import { MemberLoanPerformanceReportComponent } from './pages/reports/member-loan-performance-report/member-loan-performance-report.component';
 import { ReceivedAndPaymentReportsComponent } from './pages/reports/received-and-payment-reports/received-and-payment-reports.component';
 import { MemberImageInformationReportComponent } from './pages/reports/member-image-information-report/member-image-information-report.component';
+import { MemberAdmissionFormComponent } from './pages/reports/member-admission-form/member-admission-form.component';
+import { AccountOpenAndCloseRegisterComponent } from './pages/reports/account-open-and-close-register/account-open-and-close-register.component';
 import { MemberTransferComponent } from './pages/special-transfer/member-transfer/member-transfer.component';
 
 const routes: Routes = [
@@ -593,6 +595,15 @@ const routes: Routes = [
     component:MemberImageInformationReportComponent
   },
   {
+    path:'member-admission-form',
+    component:MemberAdmissionFormComponent
+  },
+  {
+    path:'account-open-and-close-register',
+    component:AccountOpenAndCloseRegisterComponent
+  },
+
+{
     path:'member-transfer',
     component: MemberTransferComponent,
   }
