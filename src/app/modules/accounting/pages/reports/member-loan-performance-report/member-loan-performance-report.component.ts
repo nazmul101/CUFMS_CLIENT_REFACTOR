@@ -49,7 +49,7 @@ export class MemberLoanPerformanceReportComponent implements OnInit, OnDestroy {
     public datepipe: DatePipe,
     private loanInfoReportService: LoanInfoReportService
   ) {
-    this.reportModel.ReportName = 'LoanPerformance';
+    this.reportModel.ReportName = 'rptCSMemberLoanPerformance';
     this.reportModel.Values = [];
   }
 
