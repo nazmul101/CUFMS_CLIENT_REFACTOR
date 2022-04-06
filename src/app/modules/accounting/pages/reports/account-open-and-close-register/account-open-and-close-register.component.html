@@ -1,0 +1,141 @@
+<app-accounting-wrapper>
+    <form [formGroup]="AccountOpenCloseForm" class="mx-auto mt-1 mt-5 border col-md-9 main-container">
+        <p class="mt-1 bg-dark title">A/C's Open Close Register</p>
+        <div class="form-group row">
+            <div class="col-md-1 col-form-label">
+
+            </div>
+            <label class="col-md-3 col-form-label">Account Type </label>
+            <div class="col-md-2">
+                <input type="text" class="form-control" id="AccountTypeInput" formControlName="AccountTypeInput" name="AccountTypeInput" (focusout)="AccountCodeChange()" />
+            </div>
+            <div class="col-md-5">
+                <select class="form-control" formControlName="AllAccDdl" (change)="AccountChange()">
+            <option value="0">-Select-</option>
+            <option
+              *ngFor="let item of pageLoadModel.AllAccountDropdown"
+              [value]="item.Id"
+            >
+              {{ item.Description }}
+            </option>
+          </select>
+            </div>
+        </div>
+
+        <div class="form-group row">
+            <div class="col-md-1 col-form-label">
+                <input class="form-check-input ml-1 checkbox" style="margin: 0.8rem" type="checkbox" id="CollectorChb" value="0" formControlName="CollectorChb" (change)="ChbForCollector()" />
+            </div>
+            <label class="col-md-3 col-form-label">All Collector Code </label>
+            <div class="col-md-2">
+                <input type="text" class="form-control" id="AllCollectorCodeInput" formControlName="AllCollectorCodeInput" name="AllCollectorCodeInput" (focusout)="CollectorCodeChange()" />
+            </div>
+            <div class="col-md-5">
+                <select class="form-control" formControlName="AllCollectorDdl" (change)="CollectorDdlChange()">
+            <option value="0">-Select-</option>
+            <option
+              *ngFor="let item of pageLoadModel.AllCollectorCodeDropdown"
+              [value]="item.Id"
+            >
+              {{ item.Description }}
+            </option>
+          </select>
+            </div>
+        </div>
+
+
+        <div class="form-group row">
+            <div class="col-md-1 col-form-label">
+                <input class="form-check-input ml-1 checkbox" style="margin: 0.8rem" type="checkbox" id="GroupChb" value="0" formControlName="GroupChb" (change)="ChbForGroupCode()" />
+            </div>
+            <label class="col-md-3 col-form-label">All Group Code </label>
+            <div class="col-md-2">
+                <input type="text" class="form-control" id="AllGroupCodeInput" formControlName="AllGroupCodeInput" name="AllGroupCodeInput" (focusout)="GroupCodeChange()" />
+            </div>
+            <div class="col-md-5">
+                <select class="form-control" formControlName="AllGroupDdl" (change)="GroupDdlChange()">
+            <option value="0">-Select-</option>
+            <option
+              *ngFor="let item of pageLoadModel.AllGroupCodeDropdown"
+              [value]="item.Id"
+            >
+              {{ item.Description }}
+            </option>
+          </select>
+            </div>
+        </div>
+
+
+
+        <div class="form-group row">
+            <div class="col-md-1 col-form-label">
+                <input class="form-check-input ml-1 checkbox" style="margin: 0.8rem" type="checkbox" id="GenderChb" value="0" formControlName="GenderChb" (change)="ChbForGender()" />
+            </div>
+            <label class="col-md-3 col-form-label">All Gender </label>
+            <div class="col-md-2">
+                <select class="form-control" formControlName="AllGenderDdl">
+            <option value="0">-Select-</option>
+            <option
+              *ngFor="let item of pageLoadModel.AllGenderDropdown"
+              [value]="item.Id"
+            >
+              {{ item.Description }}
+            </option>
+          </select>
+            </div>
+        </div>
+
+        <div class="form-group row">
+
+            <label class="col-md-2 col-form-label">From Date </label>
+            <div class="col-md-2">
+                <input id="dateFormat" type="text" class="form-control" bsDatepicker formControlName="IssueFromDate" [bsConfig]="{ dateInputFormat: 'DD/MM/YYYY' }" autocomplete="off" />
+            </div>
+            <label class="col-md-2 col-form-label">To Date </label>
+            <div class="col-md-2">
+                <input id="dateFormat" type="text" class="form-control" bsDatepicker formControlName="IssueToDate" [bsConfig]="{ dateInputFormat: 'DD/MM/YYYY' }" autocomplete="off" />
+            </div>
+            <div class="col-md-1">
+                <input class="form-check-input ml-1 checkbox" style="margin: 0.8rem" type="checkbox" id="IsZeroCheckbox" value="0" formControlName="IsZero" />
+            </div>
+            <label class="col-md-2 col-form-label">By Date</label>
+        </div>
+
+
+
+        <div class="form-group row">
+
+            <div class="col-md-1">
+                <input checked type="radio" value="0" name="InfoModeRb" formControlName="InfoModeRb" />
+            </div>
+
+            <label class="col-md-3 col-form-label">Open Information</label>
+
+        </div>
+
+        <div class="form-group row">
+            <div class="col-md-1 col-form-label">
+                <input type="radio" value="1" name="InfoModeRb" formControlName="InfoModeRb" />
+            </div>
+
+            <label class="col-md-3 col-form-label">Close Information</label>
+
+        </div>
+
+
+        <div class="buttons" class="col-md-12">
+
+            <div>
+                <button class="btn btn-success" (click)="getReportToken()">
+                    Preview/Print
+                  </button>
+
+                <button class="btn btn-danger" (click)="exitPage()">
+                    Exit
+                  </button>
+
+            </div>
+        </div>
+
+    </form>
+</app-accounting-wrapper>

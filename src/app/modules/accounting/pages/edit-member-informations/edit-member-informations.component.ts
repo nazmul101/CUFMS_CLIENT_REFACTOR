@@ -173,7 +173,7 @@ export class EditMemberInformationsComponent implements OnInit {
   }
 
   onBirthDateChange(value:string){
-    value = this.datepipe.transform(value, 'dd-MM-yyyy');
+    if(value.toString().length>10) value = this.datepipe.transform(value, 'dd/MM/yyyy');
     new CreateMemberDdlService(this.editMemberInformationsForm,this.inputHelpData).setAge(value);
    }
 
@@ -184,14 +184,16 @@ export class EditMemberInformationsComponent implements OnInit {
       .pipe(first())
       .subscribe(
         (x: EditMemberInformationModel) => {
-          if(x.MemberNo==0){
-            this.toaster.error("This member is not available");
-            this.editMemberInformationsForm.controls['MemberNo'].setValue('');
+          this.memberInfo = x;
+          if(x.MemberNo == null){
+            this.toaster.error('Member no not found');
             this.spinner.hide();
+            this.editMemberInformationsForm.controls['MemberNo'].setValue(
+              ''
+            );
+
             return;
           }
-          this.memberInfo = x;
-          console.log('This is member information', this.memberInfo);
           this.spinner.hide();
           this.editMemberInformationsForm.controls['MemType'].setValue(
             this.memberInfo.MemType
