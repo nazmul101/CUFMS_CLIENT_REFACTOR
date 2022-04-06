@@ -8,6 +8,8 @@ import { NewLoanApplicationService } from '../../services/loan-application.servi
 import { takeUntil } from 'rxjs/operators';
 import { Subject } from 'rxjs';
 import { Router } from '@angular/router';
+import { getModuleNo } from 'src/app/selector/user.selectors'
+import { select, Store } from '@ngrx/store';
 @Component({
   selector: 'app-new-loan-application',
   templateUrl: './new-loan-application.component.html',
@@ -28,6 +30,7 @@ export class NewLoanApplicationComponent implements OnInit, AfterViewChecked {
     private readonly changeDetectorRef: ChangeDetectorRef,
     private applicationService: LoanApplicationService,
     private newLoanApplicationService: NewLoanApplicationService,
+    private store: Store,
     private router: Router) {
   }
 
@@ -38,6 +41,9 @@ export class NewLoanApplicationComponent implements OnInit, AfterViewChecked {
   ngOnInit(): void {
       this.initializeForm();
       this.showModal = false;
+      this.store.pipe(select(getModuleNo)).subscribe((x:any)=>{
+        console.log("this is my Allah r name e module no. ",x);
+      })
   }
 
   private initializeForm() {
