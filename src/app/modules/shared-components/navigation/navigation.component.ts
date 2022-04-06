@@ -28,19 +28,19 @@ export class NavigationComponent implements OnInit {
       name: "accounting"
     },
     {
-      id: "6",
+      id: "3",
       name: "booth"
     },
     {
-      id: "3",
+      id: "2",
       name: "housekeeping"
     }
   ]
   menuList: UserMenu[] = []
 
   constructor(
-    private houseKeepingService: HouseKeepingService, 
-    private applicationCommonService: ApplicationCommonService, 
+    private houseKeepingService: HouseKeepingService,
+    private applicationCommonService: ApplicationCommonService,
     private store: Store
     ) { }
 
@@ -52,7 +52,9 @@ export class NavigationComponent implements OnInit {
         this.setCommonData();
       }
     })
-    
+
+    this.store.dispatch(new UserActions.LoadModuleNo({data : +this.module}))
+
     this.store.pipe(select(UserSelectors.getUserInfo)).subscribe((userInfo: UserInfo)=>{
       if(userInfo){
         this.dataList = userInfo;

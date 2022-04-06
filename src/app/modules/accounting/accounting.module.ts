@@ -156,12 +156,15 @@ import { IdentityCardListComponent } from './pages/reports/identity-card-list/id
 import { AccountTransactionTransferComponent } from './pages/special-transfer/account-transaction-transfer/account-transaction-transfer.component';
 import { LoanApplicationReportComponent } from './pages/reports/loan-application-report/loan-application-report.component';
 import { MemberLoanPerformanceReportComponent } from './pages/reports/member-loan-performance-report/member-loan-performance-report.component';
+import { CashCollectionReportComponent } from './pages/reports/cash-collection-report/cash-collection-report.component';
 import { ReceivedAndPaymentReportsComponent } from './pages/reports/received-and-payment-reports/received-and-payment-reports.component';
 import { MemberImageInformationReportComponent } from './pages/reports/member-image-information-report/member-image-information-report.component';
 import { MemberAdmissionFormComponent } from './pages/reports/member-admission-form/member-admission-form.component';
 import { AccountOpenAndCloseRegisterComponent } from './pages/reports/account-open-and-close-register/account-open-and-close-register.component';
 import { MemberTransferComponent } from './pages/special-transfer/member-transfer/member-transfer.component';
 import { BlankCollectionSheetComponent } from './pages/reports/blank-collection-sheet/blank-collection-sheet.component';
+import { LoanRecoveryReportComponent } from './pages/reports/loan-recovery-report/loan-recovery-report.component';
+import { LoanApprovedAndRejectedReportComponent } from './pages/reports/loan-approved-and-rejected-report/loan-approved-and-rejected-report.component';
 
 @NgModule({
   declarations: [
@@ -317,12 +320,15 @@ import { BlankCollectionSheetComponent } from './pages/reports/blank-collection-
     AccountTransactionTransferComponent,
     LoanApplicationReportComponent,
     MemberLoanPerformanceReportComponent,
+    CashCollectionReportComponent,
     ReceivedAndPaymentReportsComponent,
     MemberImageInformationReportComponent,
     MemberAdmissionFormComponent,
     AccountOpenAndCloseRegisterComponent,
     MemberTransferComponent,
     BlankCollectionSheetComponent,
+    LoanRecoveryReportComponent,
+    LoanApprovedAndRejectedReportComponent,
   ],
   imports: [
     CommonModule,

@@ -26,12 +26,12 @@ export class HomePageComponent implements OnInit,OnDestroy {
   dataList:UserModule[] = [];
   private destroy$: Subject<void> = new Subject<void>();
 
-  constructor(private router: Router, 
-    private homePageService: HomePageService, 
-    private spinner: NgxSpinnerService, 
+  constructor(private router: Router,
+    private homePageService: HomePageService,
+    private spinner: NgxSpinnerService,
     private toaster: ToastrService,
-    private houseKeepingService :HouseKeepingService, 
-    private dayStartService: DayStartProcessService, 
+    private houseKeepingService :HouseKeepingService,
+    private dayStartService: DayStartProcessService,
     private modalService: NgbModal,
     private store: Store) { }
   ngOnInit(): void {
@@ -93,12 +93,13 @@ openProcessStartPopup(data:IProcessStartDateModel,module:any){
       this.spinner.hide();
       if(module.ModuleNo==1){
         this.router.navigate(['/accounting']);
-      }else if(module.ModuleNo==6){
+      }else if(module.ModuleNo==3){
         this.router.navigate(['/booth']);
       }else if(module.ModuleNo==2){
         this.router.navigate(['/housekeeping']);
       }
       this.store.dispatch(new UserActions.LoadMenuListsSuccess({data : menu}))
+      this.store.dispatch(new UserActions.LoadModuleNo({data : module.ModuleNo}))
     }, err => {
       this.spinner.hide();
     })

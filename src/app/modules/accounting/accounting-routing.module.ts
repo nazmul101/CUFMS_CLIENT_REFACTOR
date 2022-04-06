@@ -131,12 +131,15 @@ import { IdentityCardListComponent } from './pages/reports/identity-card-list/id
 import { AccountTransactionTransferComponent } from './pages/special-transfer/account-transaction-transfer/account-transaction-transfer.component';
 import { LoanApplicationReportComponent } from './pages/reports/loan-application-report/loan-application-report.component';
 import { MemberLoanPerformanceReportComponent } from './pages/reports/member-loan-performance-report/member-loan-performance-report.component';
+import { CashCollectionReportComponent } from './pages/reports/cash-collection-report/cash-collection-report.component';
 import { ReceivedAndPaymentReportsComponent } from './pages/reports/received-and-payment-reports/received-and-payment-reports.component';
 import { MemberImageInformationReportComponent } from './pages/reports/member-image-information-report/member-image-information-report.component';
 import { MemberAdmissionFormComponent } from './pages/reports/member-admission-form/member-admission-form.component';
 import { AccountOpenAndCloseRegisterComponent } from './pages/reports/account-open-and-close-register/account-open-and-close-register.component';
 import { MemberTransferComponent } from './pages/special-transfer/member-transfer/member-transfer.component';
 import { BlankCollectionSheetComponent } from './pages/reports/blank-collection-sheet/blank-collection-sheet.component';
+import { LoanRecoveryReportComponent } from './pages/reports/loan-recovery-report/loan-recovery-report.component';
+import { LoanApprovedAndRejectedReportComponent } from './pages/reports/loan-approved-and-rejected-report/loan-approved-and-rejected-report.component';
 
 const routes: Routes = [
   { path: '', component: AccountingComponent },
@@ -347,7 +350,7 @@ const routes: Routes = [
     component: GeneralJournalTransactionComponent,
   },
   {
-    path: 'received-&-payment-register-by-id.',
+    path: 'received-and-payment-register-by-id.',
     component: ReceivedPaymentRegisterByidReportComponent,
   },
   {
@@ -580,38 +583,53 @@ const routes: Routes = [
     component: MemberLoanPerformanceReportComponent,
   },
   {
-    path:'budget-reports',
-    component:BudgetReportsComponent
+    path: 'cash-collection-report',
+    component: CashCollectionReportComponent,
   },
   {
-    path:'identity-card-list',
-    component:IdentityCardListComponent
+    path: 'budget-reports',
+    component: BudgetReportsComponent,
   },
   {
-    path:'received-and-payment-reports',
-    component:ReceivedAndPaymentReportsComponent
+    path: 'identity-card-list',
+    component: IdentityCardListComponent,
   },
   {
-    path:'member-image-information-report',
-    component:MemberImageInformationReportComponent
+    path: 'received-and-payment-reports',
+    component: ReceivedAndPaymentReportsComponent,
   },
   {
-    path:'member-admission-form',
-    component:MemberAdmissionFormComponent
+    path: 'member-image-information-report',
+    component: MemberImageInformationReportComponent,
   },
   {
-    path:'account-open-and-close-register',
-    component:AccountOpenAndCloseRegisterComponent
+    path: 'member-admission-form',
+    component: MemberAdmissionFormComponent,
+  },
+  {
+    path: 'account-open-and-close-register',
+    component: AccountOpenAndCloseRegisterComponent,
   },
 
   {
-    path:'member-transfer',
+    path: 'member-transfer',
     component: MemberTransferComponent,
   },
+  { path: 'member-transfer', component: MemberTransferComponent },
   {
-    path:'blank-collection-sheet',
+    path: 'blank-collection-sheet',
     component: BlankCollectionSheetComponent,
   },
+  {
+    path:'loan-recovery-report',
+    component:LoanRecoveryReportComponent,
+  },
+  {
+    path:'loan-approved-and-rejected-report',
+    component:LoanApprovedAndRejectedReportComponent,
+  },
+  
+  
 ];
 
 @NgModule({
