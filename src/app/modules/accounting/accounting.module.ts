@@ -154,6 +154,7 @@ import { AccountBalanceTransferComponent } from './pages/special-transfer/accoun
 import { AccountTransactionTransferComponent } from './pages/special-transfer/account-transaction-transfer/account-transaction-transfer.component';
 import { LoanApplicationReportComponent } from './pages/reports/loan-application-report/loan-application-report.component';
 import { MemberLoanPerformanceReportComponent } from './pages/reports/member-loan-performance-report/member-loan-performance-report.component';
+import { CashCollectionReportComponent } from './pages/reports/cash-collection-report/cash-collection-report.component';
 
 @NgModule({
   declarations: [
@@ -307,6 +308,7 @@ import { MemberLoanPerformanceReportComponent } from './pages/reports/member-loa
     AccountTransactionTransferComponent,
     LoanApplicationReportComponent,
     MemberLoanPerformanceReportComponent,
+    CashCollectionReportComponent,
   ],
   imports: [
     CommonModule,
