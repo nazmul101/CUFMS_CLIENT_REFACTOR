@@ -9,37 +9,17 @@ import {
   ReportCommonModel,
   ReportKeyValue,
 } from 'src/app/Models/report-common.model';
-import { ReportEnum } from 'src/app/enums/report-enum';
 import { FormGroup, FormControl } from '@angular/forms';
 import { LoanReceivedReportService } from 'src/app/services/loanreceived-report.service';
-import { JournalReportService } from 'src/app/services/journal-report.service';
 import {
   LoanReceivedReportInputHelp,
   AccClassDetails,
 } from 'src/app/Models/loanreceived-report.model';
-import { JournalReportInputHelp } from 'src/app/Models/journal-report.model';
 import { ToastrService } from 'ngx-toastr';
 import { DatePipe } from '@angular/common';
-import { IdDescription } from 'src/app/interfaces/id-description';
-import { LoanInfoReportService } from 'src/app/services/loan-info-report.service';
-import { MemberDetailsCode } from 'src/app/interfaces/loan-info-report';
 import { UserModule, UserInfo } from 'src/app/Models/Common.model';
 import { CashCollectionAccPageLoadModel, CashCollectionMemberNoChngModel } from '../../../models/cash-collection-report-by-acc.model';
-import { CashCollectionReportByAccService } from 'src/app/services/cash-collection-report-by-acc.service';
-import { GLAccountStatementPageLoadModel } from '../../../models/gl-account-statement-report.model';
-import { GLAccountStatementService } from 'src/app/services/gl-account-statement-report.service';
-import { Location } from '@angular/common'
-import { VoterIdListReportService } from 'src/app/services/voter-id-list.service';
-import { VoterIdListPageLoadModel } from '../../../models/voter-id-list.model';
-import { PaymentAndReceiveReportPageLoadModel } from '../../../models/payment-and-receive.model';
-import { ReceivedAndPaymentReportService } from 'src/app/services/receive-and-payment-report.service';
 import { Router } from '@angular/router';
-import { MemberImageInfoReportService } from 'src/app/services/member-image-info-report.service';
-import { MemberImageInfoReportPageLoadModel } from '../../../models/member-image-info-report.model';
-import { TouchSequence } from 'selenium-webdriver';
-import { ThisReceiver } from '@angular/compiler';
-import { MemberAdmissionInfoReportService } from 'src/app/services/member-admission-form.service';
-import { MemberAdmissionFormReportPageLoadModel } from '../../../models/member-admission-info-report.model';
 import { AccountOpenCloseReportService } from 'src/app/services/account-open-close-report.service';
 import { AccountOpenCloseReportPageLoadModel } from '../../../models/account-open-close-report.model';
 

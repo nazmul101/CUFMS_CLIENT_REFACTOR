@@ -1,0 +1,235 @@
+.iframeStyle {
+    height: 1500px;
+    width: 100%;
+    z-index: 20;
+    position: relative;
+    margin-top: 50px;
+    border: 0;
+}
+
+.holds-the-iframe {
+    background: url(src\assets\images\loader.gif) top center no-repeat;
+}
+
+.main-container {
+    padding: 25px;
+}
+
+.title {
+    background: #007bff !important;
+    color: #fff;
+    font-weight: 600;
+    padding: 9px !important;
+}
+
+input {
+    box-shadow: none !important;
+}
+
+input[type="radio"] {
+    box-sizing: border-box;
+    padding: 0;
+    margin-top: 1rem;
+}
+
+.desc-input {
+    margin-left: 30px !important;
+}
+
+.buttons {
+    margin-left: 210px;
+}
+
+.btn {
+    padding: 8px 23px !important;
+    border-radius: 0.25rem !important;
+    transition: 0.7s ease-in;
+    /* background: #0069aa; */
+    color: #fff;
+}
+
+.btn:focus {
+    outline: none !important;
+    box-shadow: none !important;
+}
+
+#Data {
+    font-family: Arial, Helvetica, sans-serif;
+    border-collapse: collapse;
+    width: 100%;
+}
+
+.set-height {
+    height: 210px;
+    overflow-x: auto;
+}
+
+#Data td,
+#Data th {
+    border: 1px solid #ddd;
+    padding: 8px;
+}
+
+#Data tr:nth-child(even) {
+    background-color: #f2f2f2;
+}
+
+#Data tr:hover {
+    background-color: #ddd;
+}
+
+#Data th {
+    padding-top: 12px;
+    padding-bottom: 12px;
+    text-align: left;
+    background-color: #0069aa;
+    color: white;
+    text-align: center;
+}
+
+@media screen and (max-width: 762px) {
+    .desc-input {
+        margin-left: 0px !important;
+    }
+    .buttons {
+        margin-left: 0px;
+    }
+}
+
+@media (min-width: 768px) {
+    .col-md-1 {
+        flex: 0 0 8.333333%;
+        max-width: 4.333333%;
+    }
+}
+
+@media (min-width: 768px) {
+    .col-md-5 {
+        flex: 0 0 34.966667%;
+        max-width: 43.666667%;
+    }
+}
+
+button.btn.btn-success.button2 {
+    padding: 3px 23px !important;
+    margin-left: 1px !important;
+}
+
+button.btn.btn-success {
+    margin-left: 250px !important;
+    margin-bottom: 1rem !important;
+    margin-top: 1rem !important;
+}
+
+button.btn.btn-danger {
+    margin-top: 1rem !important;
+}
+
+.col,
+.col-1,
+.col-10,
+.col-11,
+.col-12,
+.col-2,
+.col-3,
+.col-4,
+.col-5,
+.col-6,
+.col-7,
+.col-8,
+.col-9,
+.col-auto,
+.col-lg,
+.col-lg-1,
+.col-lg-10,
+.col-lg-11,
+.col-lg-12,
+.col-lg-2,
+.col-lg-3,
+.col-lg-4,
+.col-lg-5,
+.col-lg-6,
+.col-lg-7,
+.col-lg-8,
+.col-lg-9,
+.col-lg-auto,
+.col-md,
+.col-md-1,
+.col-md-10,
+.col-md-11,
+.col-md-12,
+.col-md-2,
+.col-md-3,
+.col-md-4,
+.col-md-5,
+.col-md-6,
+.col-md-7,
+.col-md-8,
+.col-md-9,
+.col-md-auto,
+.col-sm,
+.col-sm-1,
+.col-sm-10,
+.col-sm-11,
+.col-sm-12,
+.col-sm-2,
+.col-sm-3,
+.col-sm-4,
+.col-sm-5,
+.col-sm-6,
+.col-sm-7,
+.col-sm-8,
+.col-sm-9,
+.col-sm-auto,
+.col-xl,
+.col-xl-1,
+.col-xl-10,
+.col-xl-11,
+.col-xl-12,
+.col-xl-2,
+.col-xl-3,
+.col-xl-4,
+.col-xl-5,
+.col-xl-6,
+.col-xl-7,
+.col-xl-8,
+.col-xl-9,
+.col-xl-auto {
+    position: relative;
+    width: 100%;
+    padding-right: 7px;
+    padding-left: 15px;
+}
+
+label.col-md-2.col-form-label {
+    margin-left: 1rem! important;
+    text-align: center;
+    margin-bottom: 3rem!important;
+}
+
+button.btn.btn-danger {
+    margin-left: 2rem !important;
+    margin-bottom: 1rem!important;
+    width: 8rem !important;
+}
+
+element.style {
+    margin-left: 23rem !important;
+}
+
+.btn btn-success {
+    margin-left: 10rem !important;
+}
+
+.form-group.row {
+    height: 4rem !important;
+}
+
+input#dateFormat {
+    margin-left: 0.7rem !important;
+    width: 8rem !important;
+}
+
+label.col-form-label {
+    margin-left: 2rem !important;
+}
