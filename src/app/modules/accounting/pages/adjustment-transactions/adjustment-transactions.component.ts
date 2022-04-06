@@ -16,6 +16,9 @@ import {
   IAdjustmentTransactionModel,
   OldMemberViewModel
 } from '../../models/adjustment-transaction.model';
+import { UserInfo} from 'src/app/Models/Common.model'
+import { Store, select } from '@ngrx/store';
+import { getUserInfo } from 'src/app/selector/user.selectors';
 
 
 @Component({
@@ -25,7 +28,7 @@ import {
 })
 
 export class AdjustmentTransactionsComponent implements OnInit, OnDestroy {
-
+  UserData: UserInfo;
   adjustmentForm: FormGroup;
   private destroy$: Subject<void> = new Subject<void>();
   public inputHelpData: AdjustmentInputHelp = new AdjustmentInputHelp();
@@ -39,11 +42,15 @@ export class AdjustmentTransactionsComponent implements OnInit, OnDestroy {
   constructor(private fb: FormBuilder,
     private toaster: ToastrService,
     private pService: AdjustmentService,
-    private spinner: NgxSpinnerService) {
+    private spinner: NgxSpinnerService,
+    private store: Store) {
     this.accountDetailsData = { Success: true };
   }
 
   ngOnInit(): void {
+    this.store.pipe(select(getUserInfo)).subscribe((userInfo: UserInfo)=>{
+      this.UserData = userInfo
+    })
     this.initializeForm();
     this.getInputHelp();
   }
@@ -61,7 +68,7 @@ export class AdjustmentTransactionsComponent implements OnInit, OnDestroy {
       OldAccountNo: new FormControl(''),
       ManualAccountNo: new FormControl(''),
       MemberNo: new FormControl('', [Validators.required]),
-      VoucherNo: new FormControl('', [Validators.required]),
+      VoucherNo: new FormControl(''),
       BankChequeNo: new FormControl(),
       BankCode: new FormControl(''),
       BankId: new FormControl('0'),
@@ -317,6 +324,7 @@ export class AdjustmentTransactionsComponent implements OnInit, OnDestroy {
     }
     this.spinner.show();
     var fValue = this.getFormValue() as AdjustmentCreateModel;
+    fValue.AutoVchflag = this.UserData.AutoVchflag;
     this.pService.Submit(fValue).pipe(takeUntil(this.destroy$)).subscribe(data => {
       this.spinner.hide();
       if (data.Success) {

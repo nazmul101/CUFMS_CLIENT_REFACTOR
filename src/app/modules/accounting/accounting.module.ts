@@ -160,6 +160,7 @@ import { ReceivedAndPaymentReportsComponent } from './pages/reports/received-and
 import { MemberImageInformationReportComponent } from './pages/reports/member-image-information-report/member-image-information-report.component';
 import { MemberAdmissionFormComponent } from './pages/reports/member-admission-form/member-admission-form.component';
 import { AccountOpenAndCloseRegisterComponent } from './pages/reports/account-open-and-close-register/account-open-and-close-register.component';
+import { MemberTransferComponent } from './pages/special-transfer/member-transfer/member-transfer.component';
 
 @NgModule({
   declarations: [
@@ -319,6 +320,7 @@ import { AccountOpenAndCloseRegisterComponent } from './pages/reports/account-op
     MemberImageInformationReportComponent,
     MemberAdmissionFormComponent,
     AccountOpenAndCloseRegisterComponent,
+    MemberTransferComponent,
   ],
   imports: [
     CommonModule,

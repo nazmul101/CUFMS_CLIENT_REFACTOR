@@ -43,7 +43,9 @@ export interface IDepositQueryCorrAccModel {
 
 export interface DepositQueryCreateModel {
   UserCashCode?: string;
+  MemColCode?: string;
   IsCashDeposit?: boolean;
+  AutoVchflag?: Boolean;
   AccountTypeCode?: string;
   AccountTypeId?: number;
   AccountNo?: string;

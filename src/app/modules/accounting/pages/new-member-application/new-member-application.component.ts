@@ -20,7 +20,7 @@ import { DatePipe } from '@angular/common';
   styleUrls: ['./new-member-application.component.css'],
 })
 export class NewMemberApplicationComponent implements OnInit, OnDestroy {
- 
+
   private destroy$: Subject<void> = new Subject<void>();
   public inputHelpData: MemberApplicationInputHelp = new MemberApplicationInputHelp();
   public detailsData: MemberApplicationModel = new MemberApplicationModel();
@@ -207,7 +207,7 @@ export class NewMemberApplicationComponent implements OnInit, OnDestroy {
   }
 
   onBirthDateChange(value: string) {
-    value = this.datepipe.transform(value, 'dd-MM-yyyy');
+    value = this.datepipe.transform(value, 'dd/MM/yyyy');
     new CreateMemberDdlService(
       this.memberApplicationForm,
       this.inputHelpData
@@ -222,7 +222,7 @@ export class NewMemberApplicationComponent implements OnInit, OnDestroy {
     this.memberApplicationForm.controls['PerVillageCode'].setValue(this.presentVillage.VillageCode);
     this.memberApplicationForm.controls['PerVillage'].setValue(this.presentVillage.VillageCode);
     this.memberApplicationForm.controls['PerAddressLine1'].setValue(this.memberApplicationForm.controls['PreAddressLine1'].value ?? '');
-    
+
   }
 
   onCreate(): void {
@@ -256,7 +256,7 @@ export class NewMemberApplicationComponent implements OnInit, OnDestroy {
       );
   }
 
-  // Keypress event that only accept number not string 
+  // Keypress event that only accept number not string
 
   keyPress(event: any) {
     const pattern = /[0-9\, ]/;

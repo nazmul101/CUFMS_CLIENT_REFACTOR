@@ -47,6 +47,7 @@ export class AdjustmentDataModel{
 }
 
 export interface AdjustmentCreateModel{
+    AutoVchflag?:Boolean
     UserCashCode?:string
     AccountTypeCode?:string
     AccountTypeId?:number

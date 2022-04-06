@@ -7,6 +7,9 @@ import { takeUntil } from 'rxjs/operators';
 import { SelectListFilter } from 'src/app/filters/select-list-filter';
 import { FixedDepositAccountViewModel, FixedDepositCreateModel, FixedDepositDataModel, FixedDepositInputHelp, IFixedDepositAccountDetails, IFixedDepositTransactionModel } from '../../models/fixed-deposit.model';
 import { FixedDepositService } from 'src/app/services/fixed-deposit.service';
+import { UserInfo} from 'src/app/Models/Common.model'
+import { Store, select } from '@ngrx/store';
+import * as UserSelectors from 'src/app/selector/user.selectors';
 
 @Component({
   selector: 'app-new-fixed-deposit',
@@ -15,6 +18,7 @@ import { FixedDepositService } from 'src/app/services/fixed-deposit.service';
 })
 export class NewFixedDepositComponent implements OnInit, OnDestroy {
   fixedDepositForm:FormGroup;
+  UserData: UserInfo;
   private destroy$: Subject<void> = new Subject<void>();
   public inputHelpData:FixedDepositInputHelp=new FixedDepositInputHelp();
   public detailsData:FixedDepositDataModel=new FixedDepositDataModel(); 
@@ -24,11 +28,15 @@ export class NewFixedDepositComponent implements OnInit, OnDestroy {
   constructor(private fb: FormBuilder,
     private toaster: ToastrService,
     private pService: FixedDepositService,
-    private spinner: NgxSpinnerService) {
+    private spinner: NgxSpinnerService,
+    private store: Store) {
       this.accountDetailsData={Success:true};
   }
 
   ngOnInit(): void {
+    this.store.pipe(select(UserSelectors.getUserInfo)).subscribe((userInfo: UserInfo)=>{
+      this.UserData = userInfo
+    })
     this.initializeForm();
     this.getInputHelp();
   }
@@ -44,7 +52,7 @@ export class NewFixedDepositComponent implements OnInit, OnDestroy {
       AccountTypeId: new FormControl('0'),
       AccountNo: new FormControl(''),
       MemberNo: new FormControl('', [Validators.required]),
-      VoucherNo: new FormControl('', [Validators.required]),
+      VoucherNo: new FormControl(''),
       BankChequeNo:new FormControl(),
       BankCode:new FormControl(''),
       BankId:new FormControl('0'),
@@ -71,11 +79,13 @@ export class NewFixedDepositComponent implements OnInit, OnDestroy {
     var fValue=this.fixedDepositForm.value;
     this.pService.GetDetailsByMember(fValue.MemberNo).pipe(takeUntil(this.destroy$)).subscribe(data => {
       this.spinner.hide();
-      this.detailsData=data;
-      this.fixedDepositForm.controls['MemType'].setValue(data.MemType);
       if(!data.Success){
         this.toaster.warning(data.Message);
+        this.fixedDepositForm.controls['MemberNo'].setValue('');
+        return;
       }
+      this.detailsData=data;
+      this.fixedDepositForm.controls['MemType'].setValue(data.MemType);
     });
   }
 
@@ -222,6 +232,10 @@ export class NewFixedDepositComponent implements OnInit, OnDestroy {
       this.toaster.warning('Please fill all the required field!');
       return;
     }
+    if(this.fixedDepositForm.get('VoucherNo').value == "" && !this.UserData.AutoVchflag){
+      this.toaster.warning('Please fill Voucher!');
+      return;
+    }
     this.spinner.show();
     var fValue=this.getFormValue() as FixedDepositCreateModel;
     fValue.AccountDetails=this.accountDetailsData;
@@ -237,6 +251,4 @@ export class NewFixedDepositComponent implements OnInit, OnDestroy {
        
      });
   }
-
-
 }

@@ -221,10 +221,10 @@ export class ApproveLoanApplicationComponent implements OnInit {
         .ApproveLoanApplication(data)
         .pipe(first())
         .subscribe((x: any) => {
-          if (x == 0) {
+          if (x == -1) {
             this.toastr.error("Application didn't verified..!");
           } else {
-            this.toastr.success('Application approved successfully..!');
+            this.toastr.success('Application approved successfully..! New AccNo:'+x);
             this.displayVerifyData = false;
             this.ngOnInit();
           }

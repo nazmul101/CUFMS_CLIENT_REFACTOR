@@ -6,6 +6,7 @@ import { first } from 'rxjs/operators';
 import { MemberApplicationService } from 'src/app/services/member-application.service';
 import { CheckBookModel } from '../../models/member-application.model';
 import { AccountingService } from '../../services/accounting.service';
+import { ToastrService } from 'ngx-toastr';
 
 @Component({
   selector: 'app-reverse-cheque-book',
@@ -16,15 +17,18 @@ export class ReverseChequeBookComponent implements OnInit {
   ChequeBookReverseForm: FormGroup;
   dataList = [];
   memInfo = [];
-  AccNo:CheckBookModel[] = [];
+  AccNo: CheckBookModel[] = [];
   ChequeGridInfo = [];
   selectedItem = [];
   selectedCode: any = null;
+  check: any = null;
   listForDelete: any[] = [];
+  gridCheck:boolean;
   constructor(
     private accountingService: AccountingService,
     private applicationService: MemberApplicationService,
-    private spinner: NgxSpinnerService
+    private spinner: NgxSpinnerService,
+    private toaster: ToastrService
   ) {}
 
   ngOnInit(): void {
@@ -87,7 +91,18 @@ export class ReverseChequeBookComponent implements OnInit {
 
   selectChangeHandler(event: any) {
     this.GetAccNo();
-    this.getCgequeBookGridInfo();
+    setTimeout(() => {
+      if (this.check != 1) {
+        this.getCgequeBookGridInfo();
+      } else if ((this.check = 1)) {
+        alert('Account not found');
+        this.gridCheck =false;
+        return;
+      } else {
+        return;
+      }
+    }, 100);
+
     let ChangeSelectedOption = event.target.value;
     if (ChangeSelectedOption) {
       let selectedCode = this.dataList.find(
@@ -147,12 +162,14 @@ export class ReverseChequeBookComponent implements OnInit {
           this.spinner.hide();
           this.AccNo = x;
           console.log('This is x', x);
-          if (x.AccNo != '') {
+          if (x.AccNo != null) {
             this.ChequeBookReverseForm.controls['AccNo'].setValue(x.AccNo);
+            console.log('This is if block');
           } else {
-            this.ChequeBookReverseForm.controls['AccNo'].setValue(
-              x.data[0].AccNo
-            );
+            console.log('This is else');
+            this.check = 1;
+            console.log('this is check', this.check);
+            this.ChequeBookReverseForm.controls['AccNo'].setValue('');
           }
           //}
         },
@@ -175,43 +192,51 @@ export class ReverseChequeBookComponent implements OnInit {
       .subscribe(
         (x: any) => {
           this.spinner.hide();
+          console.log('this is response', x);
           this.ChequeGridInfo = x;
-          console.log("This is cheque book grid", this.ChequeGridInfo)
+          this.gridCheck =true;
+          if (this.ChequeGridInfo.length == 0) {
+            this.toaster.error('Cheque Book Not Issued!');
+            this.gridCheck =false;
+          }
         },
         (err) => {
           this.spinner.hide();
         }
       );
-  }
+  };
 
-
-  addOrDeleteData(item:any){
-    let selectCode = this.listForDelete.find(x=>x.BookCount==item.BookCount);
-    if(selectCode){
-      this.listForDelete = this.listForDelete.filter(x=>x.BookCount!=item.BookCount);
-    }
-    else{
+  addOrDeleteData(item: any) {
+    let selectCode = this.listForDelete.find(
+      (x) => x.BookCount == item.BookCount
+    );
+    if (selectCode) {
+      this.listForDelete = this.listForDelete.filter(
+        (x) => x.BookCount != item.BookCount
+      );
+    } else {
       this.listForDelete.push(item.BookCount);
     }
   }
 
-  reverseButton(){
-    if(this.listForDelete.length>0){
+  reverseButton() {
+    if (this.listForDelete.length > 0) {
       let data = {
         AccNo: this.ChequeBookReverseForm.value.AccNo,
         SelectedValueList: this.listForDelete,
-      }
-      this.accountingService.ReverseData(data).pipe(first()).subscribe((x:any)=>{
-        if(x==1){
-          alert('data reversed successfully');
-          this.ngOnInit();
-        }
-        else{
-          alert('data didn\'t reverse.');
-        }
-      })
-    }
-    else{
+      };
+      this.accountingService
+        .ReverseData(data)
+        .pipe(first())
+        .subscribe((x: any) => {
+          if (x == 1) {
+            alert('data reversed successfully');
+            this.ngOnInit();
+          } else {
+            alert("data didn't reverse.");
+          }
+        });
+    } else {
       alert('please select some data for reverse.');
     }
   }
@@ -239,10 +264,10 @@ export class ReverseChequeBookComponent implements OnInit {
   // }
   // updateSelect(){
   //   console.log(this.AccNo);
-    // var data:any = {
-    //   AccNo: this.AccNo[0].AccNo,
-    //   SelectedValueList: this.selectedItem,
-    // }
-    // console.log(data);
+  // var data:any = {
+  //   AccNo: this.AccNo[0].AccNo,
+  //   SelectedValueList: this.selectedItem,
+  // }
+  // console.log(data);
   // }
 }

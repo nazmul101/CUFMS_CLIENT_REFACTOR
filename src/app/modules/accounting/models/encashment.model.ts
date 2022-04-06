@@ -34,6 +34,7 @@ export class EncashmentDataModel{
 }
 
 export interface EncashmentCreateModel{
+    AutoVchflag?:Boolean
     AccountTypeCode?:string
     AccountTypeId?:number
     AccountNo?:string

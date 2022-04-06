@@ -135,6 +135,7 @@ import { ReceivedAndPaymentReportsComponent } from './pages/reports/received-and
 import { MemberImageInformationReportComponent } from './pages/reports/member-image-information-report/member-image-information-report.component';
 import { MemberAdmissionFormComponent } from './pages/reports/member-admission-form/member-admission-form.component';
 import { AccountOpenAndCloseRegisterComponent } from './pages/reports/account-open-and-close-register/account-open-and-close-register.component';
+import { MemberTransferComponent } from './pages/special-transfer/member-transfer/member-transfer.component';
 
 const routes: Routes = [
   { path: '', component: AccountingComponent },
@@ -602,7 +603,10 @@ const routes: Routes = [
     component:AccountOpenAndCloseRegisterComponent
   },
 
-
+{
+    path:'member-transfer',
+    component: MemberTransferComponent,
+  }
 ];
 
 @NgModule({

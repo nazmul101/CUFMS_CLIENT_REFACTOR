@@ -39,7 +39,7 @@ export class LoanPaymentScheduleComponent implements OnInit {
     public datepipe: DatePipe,
     private sanitizer: DomSanitizer,
     private aService: ReportCommonService,
-  ) { 
+  ) {
     this.reportModel.ReportName = 'CSLoanPaymentSchedule';
     this.reportModel.Values = [];
   }
@@ -137,6 +137,7 @@ export class LoanPaymentScheduleComponent implements OnInit {
       this.toastr.warning('Please select payment for Weekly Type.');
     }
     else{
+      this.spinner.show();
       let selectedCode = this.paymentList.find(x=> x.Id == this.LoanScheduleForm.value.PaymentType);
       this.LoanScheduleForm.controls['PaymentTypeDesc'].setValue(selectedCode.Description);
       var data = this.LoanScheduleForm.value;

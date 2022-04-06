@@ -22,6 +22,9 @@ import {
   OldMemberViewModel
 } from '../../models/interest-withdrawal.model';
 import { ImageProcessingService } from 'src/app/services/image-processing.service';
+import { UserInfo} from 'src/app/Models/Common.model'
+import { Store, select } from '@ngrx/store';
+import { getUserInfo } from 'src/app/selector/user.selectors';
 
 @Component({
   selector: 'app-benefit-withdrawal',
@@ -29,6 +32,7 @@ import { ImageProcessingService } from 'src/app/services/image-processing.servic
   styleUrls: ['./benefit-withdrawal.component.css'],
 })
 export class BenefitWithdrawalComponent implements OnInit, OnDestroy {
+  UserData: UserInfo;
   interestWithdrawalForm: FormGroup;
   private destroy$: Subject<void> = new Subject<void>();
   public inputHelpData: InterestWithdrawInputHelp =
@@ -46,12 +50,16 @@ export class BenefitWithdrawalComponent implements OnInit, OnDestroy {
     private toaster: ToastrService,
     private pService: InterestWithdrawalService,
     private imageService: ImageProcessingService,
-    private spinner: NgxSpinnerService
+    private spinner: NgxSpinnerService,
+    private store: Store
   ) {
     this.accountDetailsData = { Success: true };
   }
 
   ngOnInit(): void {
+    this.store.pipe(select(getUserInfo)).subscribe((userInfo: UserInfo)=>{
+      this.UserData = userInfo
+    })
     this.initializeForm();
     this.getInputHelp();
   }
@@ -69,7 +77,7 @@ export class BenefitWithdrawalComponent implements OnInit, OnDestroy {
       OldAccountNo: new FormControl(''),
       ManualAccountNo: new FormControl(''),
       MemberNo: new FormControl('', [Validators.required]),
-      VoucherNo: new FormControl('', [Validators.required]),
+      VoucherNo: new FormControl(''),
       BankChequeNo: new FormControl(),
       BankCode: new FormControl(''),
       BankId: new FormControl('0'),
@@ -355,6 +363,7 @@ export class BenefitWithdrawalComponent implements OnInit, OnDestroy {
     this.spinner.show();
     var fValue = this.getFormValue() as InterestWithdrawCreateModel;
     fValue.AccountDetails = this.accountDetailsData;
+    fValue.AutoVchflag = this.UserData.AutoVchflag;
     this.pService
       .SubmitDeposit(fValue)
       .pipe(takeUntil(this.destroy$))

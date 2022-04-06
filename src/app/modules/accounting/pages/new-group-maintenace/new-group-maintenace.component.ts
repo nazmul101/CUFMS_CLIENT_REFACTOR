@@ -259,9 +259,7 @@ export class NewGroupMaintenaceComponent implements OnInit {
   //Insert and Update  data
   
   saveOrUpdate = () => {
-    if (this.GroupCodeForm.value.RegNo == '') {
-      this.toastr.warning('You Must Fillup Group Code Field !', 'Warning');
-    }else{
+
     console.log("clicked");
     this.spinner.show();
     var formValue = this.GroupCodeForm.value;
@@ -282,6 +280,6 @@ export class NewGroupMaintenaceComponent implements OnInit {
           this.spinner.hide();
         }
       );
-    }
+    
   };
 }

@@ -7,7 +7,9 @@ import { takeUntil } from 'rxjs/operators';
 import { SelectListFilter } from 'src/app/filters/select-list-filter';
 import { LoanDisbursementService } from 'src/app/services/loan-disbursement.service';
 import { DisbursementAccountViewModel, IDisbursementAccountDetails, IDisbursementTransactionModel, LoanDisbursementCreateModel, LoanDisbursementDataModel, LoanDisbursementInputHelp } from '../../models/loan-disbursement.model';
-
+import { UserInfo} from 'src/app/Models/Common.model'
+import { Store, select } from '@ngrx/store';
+import { getUserInfo } from 'src/app/selector/user.selectors';
 @Component({
   selector: 'app-loan-disbursement',
   templateUrl: './loan-disbursement.component.html',
@@ -15,7 +17,7 @@ import { DisbursementAccountViewModel, IDisbursementAccountDetails, IDisbursemen
 })
 
 export class LoanDisbursementComponent implements OnInit , OnDestroy  {
-
+UserData: UserInfo;
 loanDisbursementForm:FormGroup;
 private destroy$: Subject<void> = new Subject<void>();
 public inputHelpData:LoanDisbursementInputHelp=new LoanDisbursementInputHelp();
@@ -29,11 +31,15 @@ public isDisabled:boolean=false;
 constructor(private fb: FormBuilder,
   private toaster: ToastrService,
   private pService: LoanDisbursementService,
-  private spinner: NgxSpinnerService) {
+  private spinner: NgxSpinnerService,
+  private store: Store) {
     this.accountDetailsData={Success:true};
 }
 
 ngOnInit(): void {
+  this.store.pipe(select(getUserInfo)).subscribe((userInfo: UserInfo)=>{
+    this.UserData = userInfo
+  })
   this.initializeForm();
   this.getInputHelp();
 }
@@ -51,7 +57,7 @@ private initializeForm() {
     ApplicationNo:new FormControl(''),
     ApplicationDate:new FormControl(''),
     MemberNo: new FormControl('', [Validators.required]),
-    VoucherNo: new FormControl('', [Validators.required]),
+    VoucherNo: new FormControl(''),
     BankChequeNo:new FormControl(),
     BankCode:new FormControl(''),
     BankId:new FormControl('0'),
@@ -258,6 +264,7 @@ onCreate():void{
   }
   this.spinner.show();
   var fValue=this.getFormValue() as LoanDisbursementCreateModel;
+  fValue.AutoVchflag = this.UserData.AutoVchflag;
    this.pService.Submit(fValue).pipe(takeUntil(this.destroy$)).subscribe(data => {
      this.spinner.hide();
      if(data.Success){
