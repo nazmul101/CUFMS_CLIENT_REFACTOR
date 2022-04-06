@@ -348,7 +348,7 @@ const routes: Routes = [
     component: GeneralJournalTransactionComponent,
   },
   {
-    path: 'received-&-payment-register-by-id.',
+    path: 'received-and-payment-register-by-id.',
     component: ReceivedPaymentRegisterByidReportComponent,
   },
   {
