@@ -81,8 +81,8 @@
                   </div>
 
               <div class="form-group row">
-                <label class="col-md-2 col-form-label">Voucher No. :<span class="text-danger">*</span></label>
-                <div class="col-md-2">
+                <label *ngIf="!UserData?.AutoVchflag" class="col-md-2 col-form-label">Voucher No. :<span class="text-danger">*</span></label>
+                <div *ngIf="!UserData?.AutoVchflag" class="col-md-2">
                   <input type="text" class="form-control" formControlName="VoucherNo" (change)="OnVoucherNoChange()">
                 </div>
                 <div class="col-md-3">

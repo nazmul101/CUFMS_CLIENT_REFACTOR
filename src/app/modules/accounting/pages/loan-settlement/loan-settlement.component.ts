@@ -13,6 +13,9 @@ import {
   ILoanSettlementAccountDetails, 
   ILoanSettlementTransactionModel } from '../../models/loan-settlement.model';
 import { LoanSettlementService } from 'src/app/services/loan-settlement.service';
+import { UserInfo} from 'src/app/Models/Common.model'
+import { Store, select } from '@ngrx/store';
+import { getUserInfo } from 'src/app/selector/user.selectors';
 
 @Component({
   selector: 'app-loan-settlement',
@@ -21,6 +24,7 @@ import { LoanSettlementService } from 'src/app/services/loan-settlement.service'
 })
 export class LoanSettlementComponent implements OnInit, OnDestroy {
   loanSettlementForm:FormGroup;
+  UserData: UserInfo;
   private destroy$: Subject<void> = new Subject<void>();
   public inputHelpData:LoanSettlementInputHelp=new LoanSettlementInputHelp();
   public detailsData:LoanSettlementDataModel=new LoanSettlementDataModel(); 
@@ -31,11 +35,15 @@ export class LoanSettlementComponent implements OnInit, OnDestroy {
   constructor(private fb: FormBuilder,
     private toaster: ToastrService,
     private pService: LoanSettlementService,
-    private spinner: NgxSpinnerService) {
+    private spinner: NgxSpinnerService,
+    private store: Store) {
       this.accountDetailsData={Success:true};
   }
 
   ngOnInit(): void {
+    this.store.pipe(select(getUserInfo)).subscribe((userInfo: UserInfo)=>{
+      this.UserData = userInfo
+    })
     this.initializeForm();
     this.getInputHelp();
   }
@@ -51,7 +59,7 @@ export class LoanSettlementComponent implements OnInit, OnDestroy {
       AccountTypeId: new FormControl('0'),
       AccountNo: new FormControl(''),
       MemberNo: new FormControl('', [Validators.required]),
-      VoucherNo: new FormControl('', [Validators.required]),
+      VoucherNo: new FormControl(''),
       BankChequeNo:new FormControl(),
       BankCode:new FormControl(''),
       BankId:new FormControl('0'),
@@ -80,7 +88,7 @@ export class LoanSettlementComponent implements OnInit, OnDestroy {
       this.spinner.hide();
       if(!data.Success){
         this.toaster.warning(data.Message);
-        this.loanSettlementForm.controls['MemType'].setValue('');
+        this.loanSettlementForm.controls['MemberNo'].setValue('');
         return;
       }
       this.detailsData=data;
@@ -90,6 +98,10 @@ export class LoanSettlementComponent implements OnInit, OnDestroy {
   }
 
   OnVoucherNoChange():void{
+    if(this.loanSettlementForm.get('VoucherNo').value == "" && !this.UserData.AutoVchflag){
+      this.toaster.warning('Please fill Voucher!');
+      return;
+    }
     this.spinner.show();
     var fValue=this.loanSettlementForm.value as LoanSettlementDataModel;
     fValue.AccountDetails=this.accountDetailsData;
@@ -202,6 +214,10 @@ export class LoanSettlementComponent implements OnInit, OnDestroy {
       this.toaster.warning('Please fill all the required field!');
       return;
     }
+    if(this.loanSettlementForm.get('VoucherNo').value == "" && !this.UserData.AutoVchflag){
+      this.toaster.warning('Please fill Voucher!');
+      return;
+    }
     this.spinner.show();
     var fValue=this.getFormValue() as LoanSettlementCreateModel;
     fValue.AccountDetails=this.accountDetailsData;
@@ -217,6 +233,4 @@ export class LoanSettlementComponent implements OnInit, OnDestroy {
        
      });
   }
-
-
 }

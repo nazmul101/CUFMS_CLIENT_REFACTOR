@@ -736,4 +736,20 @@ export class AccountingService {
       createUrl(`ImageProcessing/GetMemberImages?memNo=`+data+`&memType=`+data2)
     );
   }
+
+
+  // Check book Counter
+  public BegNoChanged(data) {
+    return this.httpClient.post(
+      createUrl(`Accounting/ChequeBookCounter/BegNoChanged`),
+      data
+    );
+  }
+
+  // date check 
+  public DateChanged(ChqBIssDt:any) {
+    return this.httpClient.get(
+      createUrl(`Accounting/ChequeBookCounter/DateCheck?ChqBIssDt=`+ChqBIssDt),
+    );
+  }
 }

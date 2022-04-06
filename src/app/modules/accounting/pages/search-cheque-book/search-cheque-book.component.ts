@@ -3,6 +3,7 @@ import { FormControl, FormGroup } from '@angular/forms';
 import { NgxSpinnerService } from 'ngx-spinner';
 import { first } from 'rxjs/operators';
 import { AccountingService } from '../../services/accounting.service';
+import { ToastrService } from 'ngx-toastr';
 
 @Component({
   selector: 'app-search-cheque-book',
@@ -16,6 +17,7 @@ export class SearchChequeBookComponent implements OnInit {
   constructor(
     private spinner: NgxSpinnerService,
     private accountingService: AccountingService,
+    private toaster: ToastrService
   ) { }
 
   ngOnInit(): void {
@@ -48,19 +50,35 @@ export class SearchChequeBookComponent implements OnInit {
           this.spinner.hide();
           console.log('This is response of x', x);
           this.info = x;
+          if(x.length == 0){
+            this.spinner.hide();
+            this.toaster.error("Cheque Not Found!")
+            this.SearchChequeNumber.controls['Chequefx'].setValue('');
+            this.SearchChequeNumber.controls['ChequeNo'].setValue(''); 
+          }
           this.SearchChequeNumber.controls['MemNo'].setValue(x[0].MemNo);
           this.SearchChequeNumber.controls['MemName'].setValue(x[0].MemName);
           this.SearchChequeNumber.controls['AccNo'].setValue(x[0].AccNo);
           this.SearchChequeNumber.controls['AccType'].setValue(x[0].AccTitle);
           this.SearchChequeNumber.controls['ChqSt'].setValue(x[0].ChqPStatDesc);
           this.SearchChequeNumber.controls['Chqdt'].setValue(x[0].ChqPDt);
-          
         },
         (err) => {
           this.spinner.hide();
         }
       );
   };
+
+    // Keypress event that only accept number not string 
+
+    keyPress(event: any) {
+      const pattern = /[0-9\, ]/;
+  
+      let inputChar = String.fromCharCode(event.charCode);
+      if (event.keyCode != 8 && !pattern.test(inputChar)) {
+        event.preventDefault();
+      }
+    }
 }
 
 

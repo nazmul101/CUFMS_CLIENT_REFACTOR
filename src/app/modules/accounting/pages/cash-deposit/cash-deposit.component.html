@@ -43,14 +43,17 @@
               <div class="col-md-2">
                 <input type="text" class="form-control" formControlName="MemberNo" (change)="onMemberChange()" />
               </div>
-              <label class="col-md-4 col-form-label">{{
+              <label class="col-md-3 col-form-label">{{
                 detailsData.MemberName
                 }}</label>
-            </div>
 
+                <div>
+                  <button (click)="viewTransaction()">View Transaction</button>
+                </div>
+            </div>
             <div class="form-group row">
-              <label class="col-md-3 col-form-label">Voucher No. :<span class="text-danger">*</span></label>
-              <div class="col-md-2">
+              <label *ngIf="!UserData?.AutoVchflag" class="col-md-3 col-form-label">Voucher No. :<span class="text-danger">*</span></label>
+              <div *ngIf="!UserData?.AutoVchflag" class="col-md-2">
                 <input type="text" class="form-control" formControlName="VoucherNo" (focusout)="onVchNoChange()" />
               </div>
               <div class="checkbox">
@@ -79,8 +82,8 @@
                 ">
                 <div class="row" [formGroupName]="i">
                   <div class="col-md-2">
-                    <input id="{{ 'GLAccNo' + i }}" class="form-control" formControlName="GLAccNo" (change)="onGLCode(i,item)"
-                      (keydown)="onGLAccNoEnterHandler($event,i,item)"
+                    <input id="{{ 'GLAccNo' + i }}" class="form-control" formControlName="GLAccNo"
+                      (change)="onGLCode(i,item)" (keydown)="onGLAccNoEnterHandler($event,i,item)"
                       onClick="this.setSelectionRange(0, this.value.length)" />
                   </div>
                   <div class="col-md-3">

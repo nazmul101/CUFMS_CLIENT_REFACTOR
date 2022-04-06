@@ -23,6 +23,9 @@ import { NgxSpinnerService } from 'ngx-spinner';
 import { CashDepositService } from 'src/app/services/cash-deposit.service';
 import { takeUntil } from 'rxjs/operators';
 import { CashDepositEventService } from '../../services/cash-deposit-event-service';
+import { IApplicationCommonModel, UserInfo} from 'src/app/Models/Common.model'
+import { Store, select } from '@ngrx/store';
+import { getUserInfo } from 'src/app/selector/user.selectors';
 
 @Component({
   selector: 'app-cash-deposit',
@@ -31,6 +34,8 @@ import { CashDepositEventService } from '../../services/cash-deposit-event-servi
 })
 export class CashDepositComponent implements OnInit, OnDestroy {
   cashDepositForm: FormGroup;
+  commonData : IApplicationCommonModel;
+  UserData: UserInfo;
   private destroy$: Subject<void> = new Subject<void>();
   public inputHelpData: CashDepositInputHelp = new CashDepositInputHelp();
   public detailsData: CashDepositViewModel = new CashDepositViewModel();
@@ -49,7 +54,8 @@ export class CashDepositComponent implements OnInit, OnDestroy {
     private fb: FormBuilder,
     private toaster: ToastrService,
     private pService: CashDepositService,
-    private spinner: NgxSpinnerService
+    private spinner: NgxSpinnerService,
+    private store: Store
   ) {
     this.accountDetailsData = {
       Success: true,
@@ -57,6 +63,9 @@ export class CashDepositComponent implements OnInit, OnDestroy {
   }
 
   ngOnInit(): void {
+    this.store.pipe(select(getUserInfo)).subscribe((userInfo: UserInfo)=>{
+      this.UserData = userInfo
+    })
     this.initializeForm();
     this.getInputHelp();
   }
@@ -73,7 +82,7 @@ export class CashDepositComponent implements OnInit, OnDestroy {
       OldAccountNo: new FormControl(''),
       ManualAccountNo: new FormControl(''),
       MemberNo: new FormControl('', [Validators.required]),
-      VoucherNo: new FormControl('', [Validators.required]),
+      VoucherNo: new FormControl(''),
       SpecialInstruction: new FormControl(''),
       GLCodeHelp: new FormControl(false),
       TotalAmount: new FormControl(0),
@@ -277,10 +286,11 @@ export class CashDepositComponent implements OnInit, OnDestroy {
       .pipe(takeUntil(this.destroy$))
       .subscribe((data) => {
         this.spinner.hide();
-        this.detailsData = data;
         if (!data.Success) {
           this.toaster.warning(data.Message);
+          return;
         }
+        this.detailsData = data;
       });
   }
 
@@ -446,15 +456,25 @@ export class CashDepositComponent implements OnInit, OnDestroy {
     this.spinner.show();
     var fValue = this.cashDepositForm.value;
     fValue.DepositedAccountList = this.detailsData.DepositTransactions;
+    fValue.MemColCode = this.detailsData.MemColCode;
+    fValue.AutoVchflag = this.UserData.AutoVchflag;
     this.pService
       .SubmitDeposit(fValue)
       .pipe(takeUntil(this.destroy$))
       .subscribe((data) => {
         this.spinner.hide();
+        if (!data.Success) {
+          this.toaster.warning(data.Message);
+          return;
+        }
         this.toaster.success('Transaction Successfully posted');
         setTimeout(() => {
           location.reload();
         }, 1000);
       });
+  }
+
+  viewTransaction(){
+
   }
 }

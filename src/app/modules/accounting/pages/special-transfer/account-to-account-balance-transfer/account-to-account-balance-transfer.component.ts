@@ -5,6 +5,10 @@ import { NgxSpinnerService } from 'ngx-spinner';
 import { first } from 'rxjs/operators';
 import { AccountTypeClassModel } from './../../../../Models/HoseKeepingModel';
 import { AccountingService } from './../../../services/accounting.service';
+import { select, Store } from '@ngrx/store';
+import { IApplicationCommonModel } from 'src/app/Models/Common.model';
+import { getCommonData } from 'src/app/selector/user.selectors';
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-account-to-account-balance-transfer',
@@ -17,17 +21,20 @@ export class AccountToAccountBalanceTransferComponent implements OnInit {
   FromAccType: string = '';
   ToAccType: string = '';
   GLDebitCode: string = '';
+  GLCreditCode: string = '';
   ProcessDate: string = '';
+  commonData: IApplicationCommonModel;
   constructor(
     private AccountingService: AccountingService,
     private spinner: NgxSpinnerService,
-    private toastr: ToastrService
+    private toastr: ToastrService,
+    private store: Store,
+    private router: Router,
   ) { }
 
   ngOnInit(): void {
-    this.initializeForm()
-    this.getAccountTypeList()
-    this.GetParameterValue()
+    this.getAccountTypeList();
+    this.initializeForm();
   }
 
   private initializeForm() {
@@ -44,6 +51,14 @@ export class AccountToAccountBalanceTransferComponent implements OnInit {
       VoucherNo: new FormControl(''),
       Description: new FormControl(''),
     });
+    this.store.pipe(select(getCommonData)).subscribe((cData: IApplicationCommonModel)=>{
+      this.commonData = cData;
+      console.log(cData)
+      this.AccountBalanceTransfer.controls['FromLastOpenDate'].setValue(this.commonData?.ProcessDate);
+      this.AccountBalanceTransfer.controls['ToLastOpenDate'].setValue(this.commonData?.ProcessDate);
+
+    })
+
   }
   getAccountTypeList = () => {
     this.spinner.show();
@@ -55,25 +70,19 @@ export class AccountToAccountBalanceTransferComponent implements OnInit {
     });
   }
 
-  GetParameterValue = () => {
-    this.spinner.show();
-    this.AccountingService.GetParameterValue().pipe(first()).subscribe((x: any) => {
-      this.spinner.hide();
-      this.ProcessDate = x.ProcessDate;
-      console.log('this.ProcessDate', this.ProcessDate)
-    }, err => {
-      this.spinner.hide();
-    });
-  }
 
   selectFromAccountTypeChangeHandler = (e)=>{
     this.FromAccType = e.target.value
-    if(this.FromAccType == this.ToAccType){
+    if(this.FromAccType == this.ToAccType && this.FromAccType!='0'){
       this.toastr.warning("Invalid Account Type!", "Warning");
         this.initializeForm();
         return;
     }
-    
+    if(this.FromAccType=='0'){
+      return;
+    }
+
+
     this.spinner.show();
     this.AccountingService.GetGLDebitCode(+this.FromAccType).pipe(first()).subscribe((x: any) => {
       this.spinner.hide();
@@ -95,12 +104,15 @@ export class AccountToAccountBalanceTransferComponent implements OnInit {
   }
   selectToAccountTypeChangeHandler = (e)=>{
     this.ToAccType = e.target.value
-    if(this.FromAccType == this.ToAccType){
+    if(this.FromAccType == this.ToAccType && this.ToAccType!='0'){
       this.toastr.warning("Invalid Account Type!", "Warning");
         this.initializeForm();
         return;
     }
-    
+    if(this.ToAccType=='0'){
+      return;
+    }
+
     this.spinner.show();
     this.AccountingService.GetGLDebitCode(+this.ToAccType).pipe(first()).subscribe((x: any) => {
       this.spinner.hide();
@@ -109,10 +121,10 @@ export class AccountToAccountBalanceTransferComponent implements OnInit {
         // this.initializeForm();
         return;
       } else {
-        this.GLDebitCode = x.GLCode
+        this.GLCreditCode = x.GLCode
         this.AccountBalanceTransfer.patchValue({
           ToAccountTypeId: this.ToAccType,
-          GLCreditCode: this.GLDebitCode,
+          GLCreditCode: this.GLCreditCode,
         });
         console.log('x',x.GLDebitCode)
       }
@@ -146,7 +158,7 @@ export class AccountToAccountBalanceTransferComponent implements OnInit {
       this.spinner.hide();
     });
   }
-  
+
   PostHandler = () =>{
     let FormData = this.AccountBalanceTransfer.value;
     if (!this.FromAccType || !this.ToAccType) {
@@ -157,14 +169,19 @@ export class AccountToAccountBalanceTransferComponent implements OnInit {
     let ProcerssData = {
       VchNo: FormData.VoucherNo,
       Description: FormData.Description,
-      GLDebitCode: FormData.GLDebitCode,
-      GLCreditCode: FormData.GLCreditCode
+      GLDebitCode: this.GLDebitCode,
+      GLCreditCode: this.GLCreditCode,
     }
 
     this.AccountingService.PostAccountBalanceTransfer(ProcerssData).pipe(first()).subscribe((x: any) => {
-      this.initializeForm();
-      console.log('x',x)
-      this.toastr.success("Transaction Succesfully done !", "Success");
+      if(x==1){
+        this.initializeForm();
+        console.log('x',x)
+        this.toastr.success("Transaction Succesfully done !", "Success");
+        this.spinner.hide();
+        return;
+      }
+      this.toastr.error("Transaction error !", "Error");
       this.spinner.hide();
     }, err => {
       this.spinner.hide();
@@ -178,18 +195,27 @@ export class AccountToAccountBalanceTransferComponent implements OnInit {
       return;
     }
     this.spinner.show();
-    
+
     let ReverseData = {
       VchNo: FormData.VoucherNo,
     }
 
     this.AccountingService.ReverseAccountBalanceTransfer(ReverseData).pipe(first()).subscribe((x: any) => {
-      this.initializeForm();
-      console.log('x',x)
-      this.toastr.success("Transaction Reversed !", "Success");
+      if(x==1){
+        this.initializeForm();
+        console.log('x',x)
+        this.toastr.success("Transaction Reversed !", "Success");
+        this.spinner.hide();
+        return;
+      }
+      this.toastr.error("Transaction Reversed didn\'t complete!", "Error");
       this.spinner.hide();
     }, err => {
       this.spinner.hide();
     });
+  }
+
+  exitPage(){
+    this.router.navigate(['accounting/']);
   }
 }

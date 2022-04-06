@@ -47,6 +47,7 @@ export class LoanDisbursementDataModel{
 }
 
 export interface LoanDisbursementCreateModel{
+    AutoVchflag?:Boolean
     AccountTypeCode?:string
     AccountTypeId?:number
     AccountNo?:string

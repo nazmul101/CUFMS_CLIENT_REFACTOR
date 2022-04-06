@@ -151,10 +151,17 @@ import { VoterIdListComponent } from './pages/reports/voter-id-list/voter-id-lis
 import { BackUpProcessComponent } from './pages/back-up-process/back-up-process.component';
 import { AccountToAccountBalanceTransferComponent } from './pages/special-transfer/account-to-account-balance-transfer/account-to-account-balance-transfer.component';
 import { AccountBalanceTransferComponent } from './pages/special-transfer/account-balance-transfer/account-balance-transfer.component';
+import { BudgetReportsComponent } from './pages/reports/budget-reports/budget-reports.component';
+import { IdentityCardListComponent } from './pages/reports/identity-card-list/identity-card-list.component';
 import { AccountTransactionTransferComponent } from './pages/special-transfer/account-transaction-transfer/account-transaction-transfer.component';
 import { LoanApplicationReportComponent } from './pages/reports/loan-application-report/loan-application-report.component';
 import { MemberLoanPerformanceReportComponent } from './pages/reports/member-loan-performance-report/member-loan-performance-report.component';
 import { CashCollectionReportComponent } from './pages/reports/cash-collection-report/cash-collection-report.component';
+import { ReceivedAndPaymentReportsComponent } from './pages/reports/received-and-payment-reports/received-and-payment-reports.component';
+import { MemberImageInformationReportComponent } from './pages/reports/member-image-information-report/member-image-information-report.component';
+import { MemberAdmissionFormComponent } from './pages/reports/member-admission-form/member-admission-form.component';
+import { AccountOpenAndCloseRegisterComponent } from './pages/reports/account-open-and-close-register/account-open-and-close-register.component';
+import { MemberTransferComponent } from './pages/special-transfer/member-transfer/member-transfer.component';
 
 @NgModule({
   declarations: [
@@ -305,10 +312,17 @@ import { CashCollectionReportComponent } from './pages/reports/cash-collection-r
     VoterIdListComponent,
     BackUpProcessComponent,
     AccountBalanceTransferComponent,
+    BudgetReportsComponent,
+    IdentityCardListComponent,
     AccountTransactionTransferComponent,
     LoanApplicationReportComponent,
     MemberLoanPerformanceReportComponent,
     CashCollectionReportComponent,
+    ReceivedAndPaymentReportsComponent,
+    MemberImageInformationReportComponent,
+    MemberAdmissionFormComponent,
+    AccountOpenAndCloseRegisterComponent,
+    MemberTransferComponent,
   ],
   imports: [
     CommonModule,

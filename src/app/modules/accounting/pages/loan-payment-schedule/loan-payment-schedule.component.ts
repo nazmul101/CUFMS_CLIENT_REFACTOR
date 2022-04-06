@@ -1,11 +1,16 @@
 import { DatePipe } from '@angular/common';
 import { Component, OnInit } from '@angular/core';
 import { FormGroup, FormControl } from '@angular/forms';
+import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
 import { Router } from '@angular/router';
 import { NgxSpinnerService } from 'ngx-spinner';
 import { ToastrService } from 'ngx-toastr';
-import { first } from 'rxjs/operators';
+import { Subject } from 'rxjs';
+import { first, takeUntil } from 'rxjs/operators';
 import { IdDescription } from 'src/app/interfaces/id-description';
+import { ReportCommonModel, ReportKeyValue } from 'src/app/Models/report-common.model';
+import { ReportCommonService } from 'src/app/services/report-common.service';
+import { environment } from 'src/environments/environment';
 import { BudgetInputLoadModel } from '../../models/accounting-input-budget.model';
 import { LoanPaymentScheduleService } from '../../services/loan-payment-schedule.service';
 
@@ -22,13 +27,22 @@ export class LoanPaymentScheduleComponent implements OnInit {
   submitBtn: boolean = false;
   updateBtn: boolean = false;
   dataList:any[]=[];
+  private destroy$: Subject<void> = new Subject<void>();
+  private reportModel: ReportCommonModel = new ReportCommonModel();
+  iFrameUrl: SafeResourceUrl;
+  displayIFrame = false;
   constructor(
     private loanPaymentScheduleService: LoanPaymentScheduleService,
     private spinner: NgxSpinnerService,
     private toastr: ToastrService,
     private router: Router,
     public datepipe: DatePipe,
-  ) { }
+    private sanitizer: DomSanitizer,
+    private aService: ReportCommonService,
+  ) {
+    this.reportModel.ReportName = 'CSLoanPaymentSchedule';
+    this.reportModel.Values = [];
+  }
 
   ngOnInit(): void {
     this.initializeForm();
@@ -68,7 +82,7 @@ export class LoanPaymentScheduleComponent implements OnInit {
       this.spinner.hide();
     })
   }
-  
+
   exitPage(){
     this.router.navigate(['accounting/']);
   }
@@ -123,10 +137,11 @@ export class LoanPaymentScheduleComponent implements OnInit {
       this.toastr.warning('Please select payment for Weekly Type.');
     }
     else{
+      this.spinner.show();
       let selectedCode = this.paymentList.find(x=> x.Id == this.LoanScheduleForm.value.PaymentType);
       this.LoanScheduleForm.controls['PaymentTypeDesc'].setValue(selectedCode.Description);
       var data = this.LoanScheduleForm.value;
-      data.FirstInstallmentDate = this.firstInstallmentDateChange();
+      if(data.FirstInstallmentDate.length>10) data.FirstInstallmentDate = this.firstInstallmentDateChange();
       this.loanPaymentScheduleService.loanScheduleCalculate(data).pipe(first()).subscribe((x: any) => {
         this.spinner.hide();
         this.LoanScheduleForm.controls['TotalInterestAmount'].setValue(x.TotalIntAmt);
@@ -142,4 +157,93 @@ export class LoanPaymentScheduleComponent implements OnInit {
     var value = this.datepipe.transform(fv.FirstInstallmentDate, 'dd-MM-yyyy');
     return this.loanPaymentScheduleService.convertDateToString(value);
   }
+
+  private setParameter(): void {
+    this.reportModel.ReportName = 'CSLoanPaymentSchedule';
+    var memNo = "0";
+    var accTypeDesc = "0";
+    var LoanAmount = this.LoanScheduleForm.value.LoanAmount;
+    var NoInstallment = this.LoanScheduleForm.value.NoOfInstallment;
+    var InterestRate = this.LoanScheduleForm.value.InterestRate;
+
+    var OpenDate = "0";
+    var InstallAmt = this.LoanScheduleForm.value.InstallmentAmount;
+    var LastInstallAmt = this.LoanScheduleForm.value.LastInstallmentAmount;
+
+    var memName = "0";
+    console.log("This is data", LoanAmount)
+    this.reportModel.Values = [];
+
+    this.reportModel.Values.push(
+      new ReportKeyValue('MemberNo',  memNo.toString())
+    );
+
+    this.reportModel.Values.push(
+      new ReportKeyValue('Acc Type',  accTypeDesc.toString())
+    );
+
+    this.reportModel.Values.push(
+      new ReportKeyValue('LoanApplicationAmount',  LoanAmount.toString())
+    );
+    this.reportModel.Values.push(
+      new ReportKeyValue('No of Installment',  NoInstallment.toString())
+    );
+    this.reportModel.Values.push(
+      new ReportKeyValue('Interest Rate',  InterestRate.toString())
+    );
+
+      this.reportModel.Values.push(
+      new ReportKeyValue('Application Date',  OpenDate.toString())
+    );
+
+    this.reportModel.Values.push(
+      new ReportKeyValue('Installment Amount',  InstallAmt.toString())
+    );
+
+    this.reportModel.Values.push(
+      new ReportKeyValue('Last Installment Amount',  LastInstallAmt.toString())
+    );
+
+    this.reportModel.Values.push(
+      new ReportKeyValue('Member Name',  memName.toString())
+    );
+
+
+
+  }
+
+  public getReportToken = () => {
+    // let mNo = this.PrevTransTransferListForm.controls['MemNo'].value;
+    // console.log(mNo);
+    // if (mNo === '') {
+    //   this.toastr.error('Please Input Member!', 'Error');
+    // } else {
+    this.spinner.show();
+    this.setParameter();
+    //this.spinner.show();
+    this.displayIFrame = true;
+    console.log(this.reportModel);
+    this.aService
+      .getReportToken(this.reportModel)
+      .pipe(takeUntil(this.destroy$))
+      .subscribe(
+        (x) => {
+          this.setIframe(x);
+          this.spinner.hide();
+        },
+        (err) => {
+          this.spinner.hide();
+        }
+      );
+    // }
+  };
+
+  private setIframe = (x: any) => {
+    var frame = document.querySelector('iframe');
+    frame.contentWindow.postMessage('message', '*');
+
+    var iFramePath = environment.reportUrl + 'id=' + x.id + '&token=' + x.token;
+
+    this.iFrameUrl = this.sanitizer.bypassSecurityTrustResourceUrl(iFramePath);
+  };
 }

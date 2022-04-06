@@ -7,6 +7,7 @@ export class CashDepositViewModel {
     Message: string;
     MemberNo?: number;
     MemType?: number;
+    MemColCode?: number;
     MemRegNo?: number;
     MemSubRegNo?: number;
     PreMobile: string;

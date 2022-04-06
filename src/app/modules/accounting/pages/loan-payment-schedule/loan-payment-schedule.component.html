@@ -92,7 +92,7 @@
                 
                 <div class="buttons mx-auto d-flex justify-content-center mt-3">
                     <button type="button" (click)="calculateSchedule()"  class="btn">Calculate</button>
-                    <button type="button"  class="btn ml-5">Print</button>
+                    <button type="button"  class="btn ml-5" (click)="getReportToken()">Print</button>
                     <button type="button" (click)="exitPage()" class="btn ml-5">Exit</button>
                 </div>
             </div>
@@ -118,4 +118,15 @@
             </tr>
         </table>
     </div>
+    <div class="holds-the-iframe">
+        <iframe
+          [src]="iFrameUrl"
+          *ngIf="displayIFrame"
+          class="iframeStyle"
+          id="reportIFrame"
+          scrolling="no"
+        >
+          >
+        </iframe>
+      </div>
 </app-accounting-wrapper>

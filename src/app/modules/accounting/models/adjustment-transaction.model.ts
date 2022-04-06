@@ -41,9 +41,13 @@ export class AdjustmentDataModel{
     AccountNo?:string
     CorrAccountNo?:string
     AccountDetails?:IAdjustmentAccountDetails
+    Transactions?: IAdjustmentTransactionModel[]
+    HasMultipleAccount?:boolean
+    GroupAccounts?:IAdjustmentTransactionModel[]
 }
 
 export interface AdjustmentCreateModel{
+    AutoVchflag?:Boolean
     UserCashCode?:string
     AccountTypeCode?:string
     AccountTypeId?:number

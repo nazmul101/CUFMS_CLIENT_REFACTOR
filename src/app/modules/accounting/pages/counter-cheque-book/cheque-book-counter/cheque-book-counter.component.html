@@ -39,6 +39,7 @@
           formControlName="BeginNo"
           class="form-control"
           id="inputDesc"
+          (focusout)="begNoChanged()"
         />
       </div>
     </div>
@@ -64,6 +65,7 @@
           bsDatepicker
           formControlName="ChqBIssDt"
           [bsConfig]="{ dateInputFormat: 'DD/MM/YYYY' }"
+          (ngModelChange)="dateChanged()"
         />
       </div>
     </div>

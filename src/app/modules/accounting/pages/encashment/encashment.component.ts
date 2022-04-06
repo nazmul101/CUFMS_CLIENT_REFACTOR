@@ -22,6 +22,9 @@ import {
   OldMemberViewModel
 } from '../../models/encashment.model';
 import { ImageProcessingService } from 'src/app/services/image-processing.service';
+import { UserInfo} from 'src/app/Models/Common.model'
+import { Store, select } from '@ngrx/store';
+import { getUserInfo } from 'src/app/selector/user.selectors';
 @Component({
   selector: 'app-encashment',
   templateUrl: './encashment.component.html',
@@ -29,6 +32,7 @@ import { ImageProcessingService } from 'src/app/services/image-processing.servic
 })
 export class EncashmentComponent implements OnInit {
   EncashmentForm: FormGroup;
+  UserData: UserInfo;
   private destroy$: Subject<void> = new Subject<void>();
   public inputHelpData: EncashmentInputHelp = new EncashmentInputHelp();
   public accountViewModel: EncashmentAccountViewModel;
@@ -42,12 +46,16 @@ export class EncashmentComponent implements OnInit {
     private toaster: ToastrService,
     private pService: EncashmentService,
     private imageService: ImageProcessingService,
-    private spinner: NgxSpinnerService
+    private spinner: NgxSpinnerService,
+    private store: Store
   ) {
     this.accountDetailsData = { Success: true };
   }
 
   ngOnInit(): void {
+    this.store.pipe(select(getUserInfo)).subscribe((userInfo: UserInfo)=>{
+      this.UserData = userInfo
+    })
     this.initializeForm();
     this.getInputHelp();
   }
@@ -65,7 +73,7 @@ export class EncashmentComponent implements OnInit {
       OldAccountNo: new FormControl(''),
       ManualAccountNo: new FormControl(''),
       MemberNo: new FormControl('', [Validators.required]),
-      VoucherNo: new FormControl('', [Validators.required]),
+      VoucherNo: new FormControl(''),
       BankChequeNo: new FormControl(),
       BankCode: new FormControl(''),
       BankId: new FormControl('0'),
@@ -105,7 +113,7 @@ export class EncashmentComponent implements OnInit {
   }
   private CalculateAmount(): void {
     let totalAmount = 0;
-    totalAmount = this.detailsData.Transactions[4].TrnAmount;
+    totalAmount = this.detailsData.Transactions[3].TrnAmount + this.detailsData.Transactions[4].TrnAmount;
     this.detailsData.TotalAmount = totalAmount;
     this.EncashmentForm.controls['TotalAmount'].setValue(totalAmount);
   }
@@ -131,7 +139,6 @@ export class EncashmentComponent implements OnInit {
       OldMemNo: +this.EncashmentForm.controls['OldAccountNo'].value,
       AccType: +this.EncashmentForm.controls['AccountTypeCode'].value,
     };
-    var fValue = data as OldMemberViewModel;
     this.spinner.show();
     this.pService
       .GetDetailsByOldMemberNo(data as OldMemberViewModel)
@@ -143,23 +150,24 @@ export class EncashmentComponent implements OnInit {
           this.toaster.warning(data.Message);
           return;
         }
-        this.EncashmentForm.controls['MemberNo'].setValue(data.MemNo);
         this.spinner.show();
+        this.EncashmentForm.controls['MemberNo'].setValue(data.MemNo);
         var fValue = this.EncashmentForm.value;
         this.pService
           .GetDetailsByMember(fValue)
           .pipe(takeUntil(this.destroy$))
           .subscribe((data) => {
             this.spinner.hide();
+            if (!data.Success) {
+              this.toaster.warning(data.Message);
+              return;
+            }
             this.detailsData = data;
             this.EncashmentForm.controls['MemType'].setValue(data.MemType);
             this.accountDetailsData = data.AccountDetails;
             this.EncashmentForm.controls['AccountNo'].setValue(
               data.AccountDetails.AccountNo
             );
-            if (!data.Success) {
-              this.toaster.warning(data.Message);
-            }
           });
       });
   }
@@ -316,6 +324,7 @@ export class EncashmentComponent implements OnInit {
     }
     var fValue = this.getFormValue() as EncashmentCreateModel;
     fValue.AccountDetails = this.accountDetailsData;
+    fValue.AutoVchflag = this.UserData.AutoVchflag;
     console.log('====', fValue);
     this.spinner.show();
     this.pService
