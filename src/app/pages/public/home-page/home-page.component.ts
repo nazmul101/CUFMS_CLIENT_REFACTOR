@@ -48,6 +48,7 @@ export class HomePageComponent implements OnInit,OnDestroy {
     this.homePageService.getDataList().pipe(first()).subscribe((x: UserModule[]) => {
       this.spinner.hide();
       this.dataList = x;
+      console.log("data", this.dataList)
     }, err => {
       this.spinner.hide();
     })
@@ -88,12 +89,11 @@ openProcessStartPopup(data:IProcessStartDateModel,module:any){
 }
 
   getMenuListModule=(module)=>{
-    
     this.houseKeepingService.getMenuList(module.ModuleNo).pipe(first()).subscribe((menu: UserMenu[]) => {
       this.spinner.hide();
       if(module.ModuleNo==1){
         this.router.navigate(['/accounting']);
-      }else if(module.ModuleNo==3){
+      }else if(module.ModuleNo==6){
         this.router.navigate(['/booth']);
       }else if(module.ModuleNo==2){
         this.router.navigate(['/housekeeping']);
