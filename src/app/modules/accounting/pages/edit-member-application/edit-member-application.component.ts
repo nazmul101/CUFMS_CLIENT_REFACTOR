@@ -52,7 +52,7 @@ export class EditMemberApplicationComponent implements OnInit, OnDestroy {
       MemType: new FormControl('0'),
       MemTypeCode: new FormControl(''),
       MemberName: new FormControl('', [Validators.required]),
-      MemberNameBang: new FormControl(''),
+      // MemberNameBang: new FormControl(''),
       FatherName: new FormControl('', [Validators.required]),
       MotherName: new FormControl('', [Validators.required]),
       SpouseName: new FormControl('', [Validators.required]),
@@ -98,6 +98,17 @@ export class EditMemberApplicationComponent implements OnInit, OnDestroy {
       MemSpouseNameBang: new FormControl('')
       
     });
+  }
+  FillParmanentAddress():void {
+    if(!this.memberApplicationForm.controls['PreVillageCode'].value){
+      this.toaster.warning('Please fill Present Address First!');
+      return;
+    }
+    this.permanentVillage = this.presentVillage;
+    this.memberApplicationForm.controls['PerVillageCode'].setValue(this.presentVillage.VillageCode);
+    this.memberApplicationForm.controls['PerVillage'].setValue(this.presentVillage.VillageCode);
+    this.memberApplicationForm.controls['PerAddressLine1'].setValue(this.memberApplicationForm.controls['PreAddressLine1'].value ?? '');
+    
   }
   
   onApplicationNoChange():void{
