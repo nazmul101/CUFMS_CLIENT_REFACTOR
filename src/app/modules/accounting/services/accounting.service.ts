@@ -747,10 +747,9 @@ export class AccountingService {
   }
 
   // date check 
-  public DateChanged(body) {
+  public DateChanged(ChqBIssDt:any) {
     return this.httpClient.get(
-      createUrl(`Accounting/ChequeBookCounter/DateCheck`),
-      body
+      createUrl(`Accounting/ChequeBookCounter/DateCheck?ChqBIssDt=`+ChqBIssDt),
     );
   }
 }
