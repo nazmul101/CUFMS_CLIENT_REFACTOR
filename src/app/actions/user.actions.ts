@@ -11,6 +11,7 @@ export enum UserActionTypes {
   LoadCommonData= "LOAD_COMMON_DATA",
   LoadCommonDataSuccess = 'LOAD_COMMON_DATA_SUCCESS',
   LoadCommonDataFailure = 'LOAD_COMMON_DATA_FAILURE',
+  LoadModuleNo = 'LOAD_MODULE_NO',
 }
 
 export class LoadUsers implements Action {
@@ -31,6 +32,11 @@ export class LoadUsersFailure implements Action {
 export class LoadMenuLists implements Action {
   readonly type = UserActionTypes.LoadMenuLists;
   constructor(public payload: { data: string }) {}
+}
+
+export class LoadModuleNo implements Action {
+  readonly type = UserActionTypes.LoadModuleNo;
+  constructor(public payload: { data: number }) {}
 }
 
 export class LoadMenuListsSuccess implements Action {
@@ -57,4 +63,4 @@ export class LoadCommonDataFailure implements Action {
   constructor(public payload: { error: any }) {}
 }
 
-export type UserActions = LoadUsers | LoadUsersSuccess | LoadUsersFailure | LoadMenuLists | LoadMenuListsSuccess | LoadMenuListFailure | LoadCommonData | LoadCommonDataSuccess| LoadCommonDataFailure;
+export type UserActions = LoadUsers | LoadUsersSuccess | LoadUsersFailure | LoadMenuLists | LoadMenuListsSuccess | LoadMenuListFailure | LoadCommonData | LoadCommonDataSuccess| LoadCommonDataFailure | LoadModuleNo;
