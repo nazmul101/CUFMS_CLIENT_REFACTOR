@@ -128,6 +128,7 @@ export class EditMemberApplicationComponent implements OnInit, OnDestroy {
       this.presentVillage=res;
       this.memberApplicationForm.controls['PreVillageCode'].setValue(this.presentVillage.VillageCode);
       this.memberApplicationForm.controls['PreVillage'].setValue(this.presentVillage.VillageCode);
+      document.getElementById(`PreTelephone`).focus();
     });
   }
 
@@ -165,27 +166,33 @@ export class EditMemberApplicationComponent implements OnInit, OnDestroy {
 
   onMemberTypeChange(value:number):any{
     new CreateMemberDdlService(this.memberApplicationForm,this.inputHelpData).setMemberType(value);
+    document.getElementById(`MemberName`).focus();
    }
 
    onGenderChange(value:number):any{
     new CreateMemberDdlService(this.memberApplicationForm,this.inputHelpData).setGender(value);
+    document.getElementById(`ReligionCode`).focus();
    }
 
    onReligionChange(value:number):any{
     new CreateMemberDdlService(this.memberApplicationForm,this.inputHelpData).setReligion(value);
+    document.getElementById(`MaritalStatusCode`).focus();
    }
 
    onMaritalStatusChange(value:number):any{
     new CreateMemberDdlService(this.memberApplicationForm,this.inputHelpData).setMaritalStatus(value);
+    document.getElementById(`dateFormat`).focus();
    }
 
    onGroupChange(value:number):any{
     new CreateMemberDdlService(this.memberApplicationForm,this.inputHelpData).setMemberGroup(value);
+    document.getElementById(`PreAddressLine1`).focus(); 
    }
 
    onBirthDateChange(value:string){
     if(value.toString().length>10) value = this.datepipe.transform(value, 'dd/MM/yyyy');
     new CreateMemberDdlService(this.memberApplicationForm,this.inputHelpData).setAge(value);
+    document.getElementById(`PlaceofBirth`).focus(); 
    }
 
   onCreate():void{
@@ -207,10 +214,137 @@ export class EditMemberApplicationComponent implements OnInit, OnDestroy {
       this.toaster.error("Something Went Wrong !", "Error");
     });
   }
+    // Keypress event that only accept number not string
 
-  ngOnDestroy(): void {
-    this.destroy$.next();
-    this.destroy$.complete();
-  }
+    keyPress(event: any) {
+      const pattern = /[0-9\, ]/;
+  
+      let inputChar = String.fromCharCode(event.charCode);
+      if (event.keyCode != 8 && !pattern.test(inputChar)) {
+        event.preventDefault();
+      }
+    }
+  
+    validation() {
+      if (this.memberApplicationForm.controls.PreMobile.value.length < 11) {
+        this.toaster.error('Invalid Mobile Number !', 'Error');
+        this.memberApplicationForm.controls['PreMobile'].setValue('');
+      }
+    }
+
+    // Enter Key Event
+
+    onPOBChange() {
+      document.getElementById(`MemRegNoCode`).focus(); 
+    }
+    onEnterMemNameHandler(e: KeyboardEvent) {
+      if (e.keyCode != 13) return;
+      document.getElementById(`FatherName`).focus();
+    }
+  
+    onEnterFNameHandler(e: KeyboardEvent) {
+      if (e.keyCode != 13) return;
+      document.getElementById(`MotherName`).focus();  
+    }
+  
+    onEnterMNameHandler(e: KeyboardEvent) {
+      if (e.keyCode != 13) return;
+      document.getElementById(`SpouseName`).focus();
+    }
+  
+    onEnterSNameHandler(e: KeyboardEvent) {
+      if (e.keyCode != 13) return;
+      document.getElementById(`GenderCode`).focus();
+    }
+    onEnterGenderHandler(e: KeyboardEvent) {
+      if (e.keyCode != 13) return;
+      document.getElementById(`ReligionCode`).focus();
+    }
+    onEnterReligionHandler(e: KeyboardEvent) {
+      if (e.keyCode != 13) return;
+      document.getElementById(`MaritalStatusCode`).focus();
+    }
+    onEnterMaritalHandler(e: KeyboardEvent) {
+      if (e.keyCode != 13) return;
+      document.getElementById(`dateFormat`).focus();
+    }
+    onEnterDOBHandler(e: KeyboardEvent) {
+      if (e.keyCode != 13) return;
+      document.getElementById(`PlaceofBirth`).focus();
+    }
+  
+    onEnterGHandler(e: KeyboardEvent) {
+      if (e.keyCode != 13) return;
+      document.getElementById(`PreAddressLine1`).focus();
+    }
+  
+    onEnterPreAddressLinelHandler(e: KeyboardEvent) {
+      if (e.keyCode != 13) return;
+      document.getElementById(`PreVillageCode`).focus();
+    }
+  
+    onEnterPreTelephoneHandler(e: KeyboardEvent) {
+      if (e.keyCode != 13) return;
+      document.getElementById(`PreMobile`).focus();
+    }
+  
+    onEnterPreMobileHandler(e: KeyboardEvent) {
+      if (e.keyCode != 13) return;
+      document.getElementById(`PreEmail`).focus();
+    }
+    onEnterPerAddressLine1Handler(e: KeyboardEvent) {
+      if (e.keyCode != 13) return;
+      document.getElementById(`PerVillageCode`).focus();
+    }
+    onEnterMemberNameBangHandler(e: KeyboardEvent) {
+      if (e.keyCode != 13) return;
+      document.getElementById(`MemFNameBang`).focus();
+    }
+    onEnterMemFNameBangHandler(e: KeyboardEvent) {
+      if (e.keyCode != 13) return;
+      document.getElementById(`MemMNameBang`).focus();
+    }
+    onEnterMemMNameBangHandler(e: KeyboardEvent) {
+      if (e.keyCode != 13) return;
+      document.getElementById(`MemSpouseNameBang`).focus();
+    }
+    onEnterIDNoHandler(e: KeyboardEvent) {
+      if (e.keyCode != 13) return;
+      document.getElementById(`PassportNo`).focus();
+    }
+    onEnterPassHandler(e: KeyboardEvent) {
+      if (e.keyCode != 13) return;
+      document.getElementById(`PassportIssuePlace`).focus();
+    }
+    onEnterPassIssPHandler(e: KeyboardEvent) {
+      if (e.keyCode != 13) return;
+      document.getElementById(`TIN`).focus();
+    }
+    onEnterTINHandler(e: KeyboardEvent) {
+      if (e.keyCode != 13) return;
+      document.getElementById(`MemBloodGroup`).focus();
+    }
+  
+    onEnterEmpHandler(e: KeyboardEvent) {
+      if (e.keyCode != 13) return;
+      document.getElementById(`EmployerAddress`).focus();
+    }
+  
+    onEnterEmpAddHandler(e: KeyboardEvent) {
+      if (e.keyCode != 13) return;
+      document.getElementById(`Occupation`).focus();
+    }
+  
+    onAnniversaryDateChange(){
+      document.getElementById(`EmployerName`).focus();
+    }
+    onNationalityChange(){
+      document.getElementById(`MemEduQualification`).focus();
+    }
+
+    ngOnDestroy(): void {
+      this.destroy$.next();
+      this.destroy$.complete();
+    }
 
 }
