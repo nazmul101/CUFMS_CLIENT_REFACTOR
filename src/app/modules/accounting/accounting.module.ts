@@ -165,6 +165,7 @@ import { MemberTransferComponent } from './pages/special-transfer/member-transfe
 import { BlankCollectionSheetComponent } from './pages/reports/blank-collection-sheet/blank-collection-sheet.component';
 import { LoanRecoveryReportComponent } from './pages/reports/loan-recovery-report/loan-recovery-report.component';
 import { LoanApprovedAndRejectedReportComponent } from './pages/reports/loan-approved-and-rejected-report/loan-approved-and-rejected-report.component';
+import { DepositDefaulterReportComponent } from './pages/reports/deposit-defaulter-report/deposit-defaulter-report.component';
 
 @NgModule({
   declarations: [
@@ -329,6 +330,7 @@ import { LoanApprovedAndRejectedReportComponent } from './pages/reports/loan-app
     BlankCollectionSheetComponent,
     LoanRecoveryReportComponent,
     LoanApprovedAndRejectedReportComponent,
+    DepositDefaulterReportComponent,
   ],
   imports: [
     CommonModule,
