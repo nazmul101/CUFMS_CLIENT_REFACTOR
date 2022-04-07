@@ -18,10 +18,7 @@ import {
 import { ToastrService } from 'ngx-toastr';
 import { DatePipe } from '@angular/common';
 import { UserModule, UserInfo } from 'src/app/Models/Common.model';
-import { CashCollectionAccPageLoadModel, CashCollectionMemberNoChngModel } from '../../../models/cash-collection-report-by-acc.model';
 import { Router } from '@angular/router';
-import { AccountOpenCloseReportService } from 'src/app/services/account-open-close-report.service';
-import { AccountOpenCloseReportPageLoadModel } from '../../../models/account-open-close-report.model';
 import { DepositDefaulterReportService } from 'src/app/services/deposit-defaulter-report.service';
 import { DepositDefaulterReportPageLoadModel } from '../../../models/deposit-defaulter-report.model';
 
@@ -131,15 +128,15 @@ export class DepositDefaulterReportComponent implements OnInit {
     this.DepositDefaultForm.controls['AllGroupDdl'].setValue('0');
    }
   }
-  public CollectorOptChange()
+  public AccInput()
   {
-    this.DepositDefaultForm.controls['CollectorCodeInput'].setValue(this.DepositDefaultForm.value.CollectorCodeDdl)
+    this.DepositDefaultForm.controls['AccountDdl'].setValue(this.DepositDefaultForm.value.AccNameInput)
  
   }
 
-  public CollectorInputChange()
+  public AccDDLChange()
   {
-   this.DepositDefaultForm.controls['CollectorCodeDdl'].setValue(this.DepositDefaultForm.value.CollectorCodeInput)
+   this.DepositDefaultForm.controls['AccNameInput'].setValue(this.DepositDefaultForm.value.AccountDdl)
   }
  
   public GroupInputChange()
@@ -150,7 +147,14 @@ export class DepositDefaulterReportComponent implements OnInit {
   {
    this.DepositDefaultForm.controls['GroupNameInput'].setValue(this.DepositDefaultForm.value.AllGroupDdl)
   }
-
+  public CollectorCodeChange()
+  {
+    this.DepositDefaultForm.controls['CollectorCodeDdl'].setValue(this.DepositDefaultForm.value.CollectorCodeInput)
+  }
+  public CollectorCodeDDLChange()
+  {
+    this.DepositDefaultForm.controls['CollectorCodeInput'].setValue(this.DepositDefaultForm.value.CollectorCodeDdl)
+  }
 
 
   public getReportToken = () => {

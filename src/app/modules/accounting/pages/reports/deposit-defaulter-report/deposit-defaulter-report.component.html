@@ -8,10 +8,10 @@
             </div>
             <label class="col-md-3 col-form-label">Account Type</label>
             <div class="col-md-2">
-                <input type="text" class="form-control" id="AccNameInput" formControlName="AccNameInput" name="AccNameInput" />
+                <input type="text" class="form-control" id="AccNameInput" formControlName="AccNameInput" name="AccNameInput" (focusout)="AccInput()" />
             </div>
             <div class="col-md-4">
-                <select class="form-control" formControlName="AccountDdl">
+                <select class="form-control" formControlName="AccountDdl" (change)="AccDDLChange()">
             <option value="0">-Select-</option>
             <option
               *ngFor="let item of pageLoadModel.AllAccountDropdown"
@@ -31,10 +31,10 @@
             </div>
             <label class="col-md-3 col-form-label">All Collector Code </label>
             <div class="col-md-2">
-                <input type="text" class="form-control" id="CollectorCodeInput" formControlName="CollectorCodeInput" name="CollectorCodeInput" />
+                <input type="text" class="form-control" id="CollectorCodeInput" formControlName="CollectorCodeInput" name="CollectorCodeInput" (focusout)="CollectorCodeChange()" />
             </div>
             <div class="col-md-4">
-                <select class="form-control" formControlName="CollectorCodeDdl">
+                <select class="form-control" formControlName="CollectorCodeDdl" (change)="CollectorCodeDDLChange()">
             <option value="0">-Select-</option>
             <option
               *ngFor="let item of pageLoadModel.AllCollectorDropdown"
@@ -52,10 +52,10 @@
             </div>
             <label class="col-md-3 col-form-label">All Group No</label>
             <div class="col-md-2">
-                <input type="text" class="form-control" id="GroupTypeInput" formControlName="GroupNameInput" name="GroupNameInput" />
+                <input type="text" class="form-control" id="GroupTypeInput" formControlName="GroupNameInput" name="GroupNameInput" (focusout)="GroupInputChange()" />
             </div>
             <div class="col-md-4">
-                <select class="form-control" formControlName="AllGroupDdl">
+                <select class="form-control" formControlName="AllGroupDdl" (change)="GroupDDLOptChange()">
             <option value="0">-Select-</option>
             <option
               *ngFor="let item of pageLoadModel.AllGroupDropdown"
