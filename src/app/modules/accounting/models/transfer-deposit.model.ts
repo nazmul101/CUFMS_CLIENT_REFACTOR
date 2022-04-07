@@ -7,6 +7,7 @@ export class TransferDepositViewModel{
     Message:string
     MemberNo?:number
     MemType?:number
+    MemColCode?:number
     MemRegNo?:number
     MemSubRegNo?:number
     PreMobile:string
@@ -25,6 +26,8 @@ export class TransferDepositViewModel{
 }
 
 export interface TransferDepositCreateModel{
+    MemColCode?:number
+    AutoVchflag?:Boolean
     AccountTypeCode?:string
     AccountTypeId?:number
     AccountNo?:string
