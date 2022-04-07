@@ -6,7 +6,7 @@ import { Component, OnInit } from '@angular/core';
   styleUrls: ['./house-keeping-wrapper.component.css']
 })
 export class HouseKeepingWrapperComponent implements OnInit {
-  module: string = "3"
+  module: string = "2"
   constructor() { }
 
   ngOnInit(): void {
