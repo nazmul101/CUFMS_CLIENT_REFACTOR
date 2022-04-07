@@ -1,0 +1,124 @@
+<app-accounting-wrapper>
+    <form [formGroup]="InoperativeOperativeForm" class="mx-auto mt-1 mt-5 border col-md-9 main-container">
+        <p class="mt-1 bg-dark title">Inoperative/Operative Account Reports</p>
+
+        <div class="form-group row">
+            <div class="col-md-1">
+                <input checked type="radio" value="0" name="InoperativeRb" formControlName="InoperativeRb" />
+            </div>
+            <label class="col-md-3 col-form-label">Inoperative A/C  </label>
+            <div class="col-md-1">
+                <input checked type="radio" value="1" name="InoperativeRb" formControlName="InoperativeRb" />
+            </div>
+            <label class="col-md-3 col-form-label">Operative A/C  </label>
+
+        </div>
+
+
+        <div class="form-group row">
+            <div class="col-md-1 col-form-label">
+
+            </div>
+            <label class="col-md-3 col-form-label">Account Type</label>
+            <div class="col-md-2">
+                <input type="text" class="form-control" id="AccNameInput" formControlName="AccNameInput" name="AccNameInput" (focusout)="AccInput()" />
+            </div>
+            <div class="col-md-4">
+                <select class="form-control" formControlName="AccountDdl" (change)="AccDDLChange()">
+            <option value="0">-Select-</option>
+            <option
+              *ngFor="let item of pageLoadModel.AllAccountDropdown"
+              [value]="item.Id"
+            >
+              {{ item.Description }}
+            </option>
+          </select>
+            </div>
+        </div>
+
+
+        <div class="form-group row">
+            <div class="col-md-1 col-form-label">
+                <input class="form-check-input ml-1 checkbox" style="margin: 0.8rem" type="checkbox" id="CollectorChb" value="0" formControlName="CollectorChb" (change)="CollectorChbChange()" />
+            </div>
+            <label class="col-md-3 col-form-label">All Collector Code </label>
+            <div class="col-md-2">
+                <input type="text" class="form-control" id="CollectorCodeInput" formControlName="CollectorCodeInput" name="CollectorCodeInput" (focusout)="CollectorCodeChange()" />
+            </div>
+            <div class="col-md-4">
+                <select class="form-control" formControlName="CollectorCodeDdl" (change)="CollectorCodeDDLChange()">
+            <option value="0">-Select-</option>
+            <option
+              *ngFor="let item of pageLoadModel.AllCollectorDropdown"
+              [value]="item.Id"
+            >
+              {{ item.Description }}
+            </option>
+          </select>
+            </div>
+        </div>
+
+        <div class="form-group row">
+            <div class="col-md-1 col-form-label">
+                <input class="form-check-input ml-1 checkbox" style="margin: 0.8rem" type="checkbox" id="GroupChb" value="0" formControlName="GroupChb" (change)="GroupDDlChb()" />
+            </div>
+            <label class="col-md-3 col-form-label">All Group Name</label>
+            <div class="col-md-2">
+                <input type="text" class="form-control" id="GroupTypeInput" formControlName="GroupNameInput" name="GroupNameInput" (focusout)="GroupInputChange()" />
+            </div>
+            <div class="col-md-4">
+                <select class="form-control" formControlName="AllGroupDdl" (change)="GroupDDLOptChange()">
+            <option value="0">-Select-</option>
+            <option
+              *ngFor="let item of pageLoadModel.AllGroupDropdown"
+              [value]="item.Id"
+            >
+              {{ item.Description }}
+            </option>
+          </select>
+            </div>
+
+        </div>
+
+        <div class="form-group row">
+
+            <label class="col-md-2 col-form-label">From Date </label>
+            <div class="col-md-2">
+                <input id="dateFormat" type="text" class="form-control" bsDatepicker formControlName="IssueFromDate" [bsConfig]="{ dateInputFormat: 'DD/MM/YYYY' }" autocomplete="off" />
+            </div>
+            <label class="col-md-2 col-form-label">Till Date </label>
+            <div class="col-md-2">
+                <input id="dateFormat" type="text" class="form-control" bsDatepicker formControlName="IssueToDate" [bsConfig]="{ dateInputFormat: 'DD/MM/YYYY' }" autocomplete="off" />
+            </div>
+
+        </div>
+        <div>
+
+        </div>
+
+
+
+        <div class="form-group row">
+            <div class="col-md-1 col-form-label">
+                <input class="form-check-input ml-1 checkbox" style="margin: 0.8rem" type="checkbox" id="OldAcWiseChb" value="0" formControlName="OldAcWiseChb" />
+            </div>
+            <label class="col-md-3 col-form-label">Old A/c No. Wise  </label>
+        </div>
+
+        <div class="buttons" class="col-md-12">
+
+            <div>
+                <button class="btn btn-success" (click)="getReportToken()">
+                    Print
+                  </button>
+
+                <button class="btn btn-danger" (click)="exitPage()">
+                    Exit
+                  </button>
+
+            </div>
+        </div>
+
+
+    </form>
+</app-accounting-wrapper>
