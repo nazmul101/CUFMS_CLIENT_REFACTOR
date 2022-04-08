@@ -6,7 +6,7 @@
         </div>
         <div class="row card-body">
           <div class="col-md-12 col-xl-12">
-            
+
             <ul class="nav nav-pills navtab-bg nav-justified col-md-8">
               <li class="nav-item">
                   <a href="#loan-application-b1" data-toggle="tab" aria-expanded="false" class="nav-link active">
@@ -50,7 +50,8 @@
           </div>
           <div class="row">
             <div *ngIf= "showModal" class="modal_alert py-5">
-              <p class="text-center">Guaranty Amount Should Be {{totalNeed}} Amount</p>
+              <p *ngIf="module!='3'" class="text-center">Guaranty Amount Should Be {{totalNeed}} Amount</p>
+              <p *ngIf="module=='3'" class="text-center">Guaranty Amount Should Be {{totalNeed}}% More Than Loan Amount</p>
               <div class="col-md-6 mx-auto d-flex justify-content-between buttons">
                 <button class="btn btn-primary" (click)="modalYes()">Yes</button>
                 <button class="btn btn-danger" (click)="modalNo()">No</button>
@@ -72,7 +73,6 @@
       </div>
 
 
-      
+
   </ng-container>
 </app-main-wrapper>
-  

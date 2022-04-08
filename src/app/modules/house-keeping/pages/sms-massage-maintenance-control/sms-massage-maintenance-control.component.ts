@@ -71,25 +71,49 @@ export class SmsMassageMaintenanceControlComponent implements OnInit {
       return;
     }
     this.smsMessageMaintenanceService.SmsMessageMaintenanceTextData(x).pipe(first()).subscribe((data:any)=>{
-      console.log(data);
-      this.SmsDdlForm.controls['TextMessage1'].setValue(data.SMSData.TextMessage1)
+      console.log("All Data:",data);
+
+      
+      if(data.SMSData.MessageFlag==1)
+      {
+        this.SmsDdlForm.controls['TextMessage1'].setValue(data.SMSData.TextMessage1B)
+        this.SmsDdlForm.controls['TextMessage2'].setValue( data.Message1);
+        this.SmsDdlForm.controls['TextMessage3'].setValue( data.Message2); 
+        this.SmsDdlForm.controls['TextMessage5'].setValue( data.Message3)
+  
+        this.SmsDdlForm.controls['Success'].setValue(data.Success);
+        console.log(this.SmsDdlForm.value)
+        this.text3Status=data.Success; 
+        if(!this.text3Status)
+        {
+          this.SmsDdlForm.controls['TextMessage4'].setValue( data.SMSData.TextMessage2B)
+        }
+        else
+        {
+          this.SmsDdlForm.controls['TextMessage4'].setValue( " ")
+        }
+  
+      }
+      else
+      {      this.SmsDdlForm.controls['TextMessage1'].setValue(data.SMSData.TextMessage1)
       this.SmsDdlForm.controls['TextMessage2'].setValue( data.Message1);
       this.SmsDdlForm.controls['TextMessage3'].setValue( data.Message2); 
       this.SmsDdlForm.controls['TextMessage5'].setValue( data.Message3)
-      this.SmsDdlForm.controls['TextMessage1B'].setValue( data.SMSData.TextMessage1B)
-      this.SmsDdlForm.controls['TextMessage2B'].setValue( data.SMSData.TextMessage2B)
-      this.SmsDdlForm.controls['TextMessage3B'].setValue( data.SMSData.TextMessage3B)
+
       this.SmsDdlForm.controls['Success'].setValue(data.Success);
       console.log(this.SmsDdlForm.value)
       this.text3Status=data.Success; 
       if(!this.text3Status)
       {
-        this.SmsDdlForm.controls['TextMessage4'].setValue( data.Message3)
+        this.SmsDdlForm.controls['TextMessage4'].setValue( data.SMSData.TextMessage2)
       }
       else
       {
         this.SmsDdlForm.controls['TextMessage4'].setValue( " ")
       }
+        
+      }
+
 
       console.log(data.SMSData.TextMessage1)
     })

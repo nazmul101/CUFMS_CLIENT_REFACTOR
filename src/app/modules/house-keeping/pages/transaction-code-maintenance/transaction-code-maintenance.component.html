@@ -3,10 +3,9 @@
         <p class="mt-1 bg-dark title">
             Transaction Code Maintenance</p>
         <div class="form-row ml-2 mt-2">
-            <label>Transaction Code:</label>
+            <label>Transaction Code:<span class="text-danger">*</span></label>
             <div class="form-group col-md-4 ml-2">
-                <input type="text" (focusout)="changeSelectValue($event)" class="form-control mt-0 pt-0" id="TrnCode"
-                    formControlName="TrnCode" name="TrnCode" required>
+                <input type="text" (focusout)="changeSelectValue($event)" class="form-control mt-0 pt-0" id="TrnCode" formControlName="TrnCode" name="TrnCode" required>
             </div>
             <div class="form-group col-md-4">
                 <select formControlName="selectedOptionCode" (change)="selectChangeHandler($event)" class="form-control  mt-0 pt-0">
@@ -36,7 +35,7 @@
             <button (click)="getTableReportData()" class="ml-5 btn">View</button>
         </div>
     </form>
-    
+
     <div *ngIf="dataList.length != 0 && displayTabularData" class="mx-auto set-height col-md-6 ">
         <table id="Data">
             <tr>

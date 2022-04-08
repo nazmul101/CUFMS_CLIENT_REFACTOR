@@ -74,6 +74,7 @@ export class MemberApplicationModel {
   MemFNameBang: string;
   MemMNameBang: string;
   MemSpouseNameBang: string;
+  Msg:string;
 }
 
 export interface IVillageDetails {
