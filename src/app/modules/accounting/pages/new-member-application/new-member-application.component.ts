@@ -20,9 +20,9 @@ import { DatePipe } from '@angular/common';
   styleUrls: ['./new-member-application.component.css'],
 })
 export class NewMemberApplicationComponent implements OnInit, OnDestroy {
-
   private destroy$: Subject<void> = new Subject<void>();
-  public inputHelpData: MemberApplicationInputHelp = new MemberApplicationInputHelp();
+  public inputHelpData: MemberApplicationInputHelp =
+    new MemberApplicationInputHelp();
   public detailsData: MemberApplicationModel = new MemberApplicationModel();
   memberApplicationForm: FormGroup;
   public presentVillage: IVillageDetails;
@@ -44,12 +44,17 @@ export class NewMemberApplicationComponent implements OnInit, OnDestroy {
   ngOnInit(): void {
     this.initializeForm();
     this.spinner.show();
-    this.applicationService.getInputHelp().pipe(takeUntil(this.destroy$)).subscribe(data => {
-      this.inputHelpData = data;
-      console.log(data);
-      this.memberApplicationForm.controls['ApplicationDate'].setValue(data.ApplicationDate);
-      this.spinner.hide();
-    });
+    this.applicationService
+      .getInputHelp()
+      .pipe(takeUntil(this.destroy$))
+      .subscribe((data) => {
+        this.inputHelpData = data;
+        console.log(data);
+        this.memberApplicationForm.controls['ApplicationDate'].setValue(
+          data.ApplicationDate
+        );
+        this.spinner.hide();
+      });
   }
 
   private initializeForm() {
@@ -101,7 +106,7 @@ export class NewMemberApplicationComponent implements OnInit, OnDestroy {
       MemEduQualification: new FormControl(''),
       MemFNameBang: new FormControl(''),
       MemMNameBang: new FormControl(''),
-      MemSpouseNameBang: new FormControl('')
+      MemSpouseNameBang: new FormControl(''),
     });
     this.memberApplicationForm.controls['ApplicationDate'].setValue(
       this.inputHelpData.ApplicationDate
@@ -126,6 +131,7 @@ export class NewMemberApplicationComponent implements OnInit, OnDestroy {
           this.presentVillage.VillageCode
         );
       });
+      document.getElementById(`PreTelephone`).focus();
   }
 
   getOldMemberInfo1(value: number): any {
@@ -169,6 +175,7 @@ export class NewMemberApplicationComponent implements OnInit, OnDestroy {
           this.permanentVillage.VillageCode
         );
       });
+
   }
 
   onMemberTypeChange(value: number): any {
@@ -176,6 +183,7 @@ export class NewMemberApplicationComponent implements OnInit, OnDestroy {
       this.memberApplicationForm,
       this.inputHelpData
     ).setMemberType(value);
+    document.getElementById(`MemberName`).focus();
   }
 
   onGenderChange(value: number): any {
@@ -183,6 +191,7 @@ export class NewMemberApplicationComponent implements OnInit, OnDestroy {
       this.memberApplicationForm,
       this.inputHelpData
     ).setGender(value);
+    document.getElementById(`ReligionCode`).focus();
   }
 
   onReligionChange(value: number): any {
@@ -190,6 +199,7 @@ export class NewMemberApplicationComponent implements OnInit, OnDestroy {
       this.memberApplicationForm,
       this.inputHelpData
     ).setReligion(value);
+    document.getElementById(`MaritalStatusCode`).focus();
   }
 
   onMaritalStatusChange(value: number): any {
@@ -197,6 +207,7 @@ export class NewMemberApplicationComponent implements OnInit, OnDestroy {
       this.memberApplicationForm,
       this.inputHelpData
     ).setMaritalStatus(value);
+    document.getElementById(`dateFormat`).focus();
   }
 
   onGroupChange(value: number): any {
@@ -204,6 +215,7 @@ export class NewMemberApplicationComponent implements OnInit, OnDestroy {
       this.memberApplicationForm,
       this.inputHelpData
     ).setMemberGroup(value);
+    document.getElementById(`PreAddressLine1`).focus(); 
   }
 
   onBirthDateChange(value: string) {
@@ -212,17 +224,26 @@ export class NewMemberApplicationComponent implements OnInit, OnDestroy {
       this.memberApplicationForm,
       this.inputHelpData
     ).setAge(value);
+    document.getElementById(`PlaceofBirth`).focus(); 
   }
-  FillParmanentAddress():void {
-    if(!this.memberApplicationForm.controls['PreVillageCode'].value){
+  onPOBChange() {
+    document.getElementById(`MemRegNoCode`).focus(); 
+  }
+  FillParmanentAddress(): void {
+    if (!this.memberApplicationForm.controls['PreVillageCode'].value) {
       this.toaster.warning('Please fill Present Address First!');
       return;
     }
     this.permanentVillage = this.presentVillage;
-    this.memberApplicationForm.controls['PerVillageCode'].setValue(this.presentVillage.VillageCode);
-    this.memberApplicationForm.controls['PerVillage'].setValue(this.presentVillage.VillageCode);
-    this.memberApplicationForm.controls['PerAddressLine1'].setValue(this.memberApplicationForm.controls['PreAddressLine1'].value ?? '');
-
+    this.memberApplicationForm.controls['PerVillageCode'].setValue(
+      this.presentVillage.VillageCode
+    );
+    this.memberApplicationForm.controls['PerVillage'].setValue(
+      this.presentVillage.VillageCode
+    );
+    this.memberApplicationForm.controls['PerAddressLine1'].setValue(
+      this.memberApplicationForm.controls['PreAddressLine1'].value ?? ''
+    );
   }
 
   onCreate(): void {
@@ -267,11 +288,117 @@ export class NewMemberApplicationComponent implements OnInit, OnDestroy {
     }
   }
 
-  validation(){
-    if(this.memberApplicationForm.controls.PreMobile.value.length<11){
+  validation() {
+    if (this.memberApplicationForm.controls.PreMobile.value.length < 11) {
       this.toaster.error('Invalid Mobile Number !', 'Error');
-      this.memberApplicationForm.controls['PreMobile'].setValue('')
+      this.memberApplicationForm.controls['PreMobile'].setValue('');
     }
   }
+
+  // Enter Key Event
+
+  onEnterMemNameHandler(e: KeyboardEvent) {
+    if (e.keyCode != 13) return;
+    document.getElementById(`FatherName`).focus();
   }
 
+  onEnterFNameHandler(e: KeyboardEvent) {
+    if (e.keyCode != 13) return;
+    document.getElementById(`MotherName`).focus();  
+  }
+
+  onEnterMNameHandler(e: KeyboardEvent) {
+    if (e.keyCode != 13) return;
+    document.getElementById(`SpouseName`).focus();
+  }
+
+  onEnterSNameHandler(e: KeyboardEvent) {
+    if (e.keyCode != 13) return;
+    document.getElementById(`GenderCode`).focus();
+  }
+  onEnterGenderHandler(e: KeyboardEvent) {
+    if (e.keyCode != 13) return;
+    document.getElementById(`ReligionCode`).focus();
+  }
+  onEnterReligionHandler(e: KeyboardEvent) {
+    if (e.keyCode != 13) return;
+    document.getElementById(`MaritalStatusCode`).focus();
+  }
+  onEnterMaritalHandler(e: KeyboardEvent) {
+    if (e.keyCode != 13) return;
+    document.getElementById(`dateFormat`).focus();
+  }
+  onEnterDOBHandler(e: KeyboardEvent) {
+    if (e.keyCode != 13) return;
+    document.getElementById(`PlaceofBirth`).focus();
+  }
+
+  onEnterGHandler(e: KeyboardEvent) {
+    if (e.keyCode != 13) return;
+    document.getElementById(`PreAddressLine1`).focus();
+  }
+
+  onEnterPreAddressLinelHandler(e: KeyboardEvent) {
+    if (e.keyCode != 13) return;
+    document.getElementById(`PreVillageCode`).focus();
+  }
+
+  onEnterPreTelephoneHandler(e: KeyboardEvent) {
+    if (e.keyCode != 13) return;
+    document.getElementById(`PreMobile`).focus();
+  }
+
+  onEnterPreMobileHandler(e: KeyboardEvent) {
+    if (e.keyCode != 13) return;
+    document.getElementById(`PreEmail`).focus();
+  }
+  onEnterPerAddressLine1Handler(e: KeyboardEvent) {
+    if (e.keyCode != 13) return;
+    document.getElementById(`PerVillageCode`).focus();
+  }
+  onEnterMemberNameBangHandler(e: KeyboardEvent) {
+    if (e.keyCode != 13) return;
+    document.getElementById(`MemFNameBang`).focus();
+  }
+  onEnterMemFNameBangHandler(e: KeyboardEvent) {
+    if (e.keyCode != 13) return;
+    document.getElementById(`MemMNameBang`).focus();
+  }
+  onEnterMemMNameBangHandler(e: KeyboardEvent) {
+    if (e.keyCode != 13) return;
+    document.getElementById(`MemSpouseNameBang`).focus();
+  }
+  onEnterIDNoHandler(e: KeyboardEvent) {
+    if (e.keyCode != 13) return;
+    document.getElementById(`PassportNo`).focus();
+  }
+  onEnterPassHandler(e: KeyboardEvent) {
+    if (e.keyCode != 13) return;
+    document.getElementById(`PassportIssuePlace`).focus();
+  }
+  onEnterPassIssPHandler(e: KeyboardEvent) {
+    if (e.keyCode != 13) return;
+    document.getElementById(`TIN`).focus();
+  }
+  onEnterTINHandler(e: KeyboardEvent) {
+    if (e.keyCode != 13) return;
+    document.getElementById(`MemBloodGroup`).focus();
+  }
+
+  onEnterEmpHandler(e: KeyboardEvent) {
+    if (e.keyCode != 13) return;
+    document.getElementById(`EmployerAddress`).focus();
+  }
+
+  onEnterEmpAddHandler(e: KeyboardEvent) {
+    if (e.keyCode != 13) return;
+    document.getElementById(`Occupation`).focus();
+  }
+
+  onAnniversaryDateChange(){
+    document.getElementById(`EmployerAddress`).focus();
+  }
+  onNationalityChange(){
+    document.getElementById(`MemEduQualification`).focus();
+  }
+}
