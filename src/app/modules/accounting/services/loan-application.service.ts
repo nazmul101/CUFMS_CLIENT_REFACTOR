@@ -4,10 +4,10 @@ import { LoanApplicationCreateModel } from '../models/loan-application.model';
   providedIn: 'root'
 })
 export class NewLoanApplicationService {
- 
+
   public newLoanApplication = new LoanApplicationCreateModel();
   public returnData:any;
-  constructor() { } 
+  constructor() { }
 
 
   public setNewLoanApplication(data:any){
@@ -61,6 +61,7 @@ export class NewLoanApplicationService {
     this.newLoanApplication.LoanSecondInstallmentdate = data.loanInfo.LoanSecondInstallmentdate;
     this.newLoanApplication.LoanSuretyMemType = data.loanInfo.LoanSuretyMemType;
     this.newLoanApplication.DepositMode = data.loanInfo.DepositMode;
+    this.newLoanApplication.LoanModule = data.LoanModule;
     return this.newLoanApplication;
   }
 
