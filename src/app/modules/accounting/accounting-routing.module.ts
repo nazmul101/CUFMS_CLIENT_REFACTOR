@@ -141,6 +141,7 @@ import { BlankCollectionSheetComponent } from './pages/reports/blank-collection-
 import { LoanRecoveryReportComponent } from './pages/reports/loan-recovery-report/loan-recovery-report.component';
 import { LoanApprovedAndRejectedReportComponent } from './pages/reports/loan-approved-and-rejected-report/loan-approved-and-rejected-report.component';
 import { DepositDefaulterReportComponent } from './pages/reports/deposit-defaulter-report/deposit-defaulter-report.component';
+import { InoperativeOperativeAccountReportComponent } from './pages/reports/inoperative-operative-account-report/inoperative-operative-account-report.component';
 
 const routes: Routes = [
   { path: '', component: AccountingComponent },
@@ -633,6 +634,11 @@ const routes: Routes = [
     path:'deposit-defaulter-report',
     component:DepositDefaulterReportComponent,
   },
+  {
+    path:'inoperative-operative-account-report',
+    component:InoperativeOperativeAccountReportComponent,
+  },
+  
   
   
 ];

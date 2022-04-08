@@ -1,9 +1,7 @@
 <app-accounting-wrapper>
   <form [formGroup]="memberApplicationForm" class="form-horizontal">
+    <span class="bg-primary text-center">Edit Member Application</span>
     <div class="card">
-      <div class="card-header bg-primary">
-        <h3 class="card-title text-white mb-0">Edit Member Application</h3>
-      </div>
       <div class="row card-body">
         <div class="col-xl-6 col-md-7">
           <div class="form-group row">
@@ -70,14 +68,16 @@
 
           <div class="form-group row">
             <label class="col-md-3 col-form-label"
-              >Member Name - English:<span class="text-danger">*</span></label
+              >Member Name:<span class="text-danger">*</span></label
             >
             <div class="col-md-8">
               <input
+                id="MemberName"
                 type="text"
                 class="form-control"
                 formControlName="MemberName"
                 required
+                (keydown)="onEnterMemNameHandler($event)"
               />
             </div>
           </div>
@@ -99,10 +99,12 @@
             >
             <div class="col-md-8">
               <input
+                id="FatherName"
                 type="text"
                 class="form-control"
                 formControlName="FatherName"
                 required
+                (keydown)="onEnterFNameHandler($event)"
               />
             </div>
           </div>
@@ -113,10 +115,12 @@
             >
             <div class="col-md-8">
               <input
+                id="MotherName"
                 type="text"
                 class="form-control"
                 formControlName="MotherName"
                 required
+                (keydown)="onEnterMNameHandler($event)"
               />
             </div>
           </div>
@@ -127,10 +131,12 @@
             >
             <div class="col-md-8">
               <input
+                id="SpouseName"
                 type="text"
                 class="form-control"
                 formControlName="SpouseName"
                 required
+                (keydown)="onEnterSNameHandler($event)"
               />
             </div>
           </div>
@@ -170,6 +176,7 @@
             >
             <div class="col-md-3">
               <input
+                id="MemRegNoCode"
                 type="text"
                 class="form-control"
                 formControlName="MemRegNoCode"
@@ -177,6 +184,7 @@
                   onGroupChange(memberApplicationForm.value.MemRegNoCode)
                 "
                 required
+                (keydown)="onEnterGHandler($event)"
               />
             </div>
             <div class="col-md-5">
@@ -204,6 +212,7 @@
             >
             <div class="col-md-4">
               <input
+                id="GenderCode"
                 type="text"
                 class="form-control"
                 formControlName="GenderCode"
@@ -211,6 +220,7 @@
                   onGenderChange(memberApplicationForm.value.GenderCode)
                 "
                 required
+                (keydown)="onEnterGenderHandler($event)"
               />
             </div>
             <div class="col-md-3 pl-0 pr-1">
@@ -236,6 +246,7 @@
             >
             <div class="col-md-4">
               <input
+                id="ReligionCode"
                 type="text"
                 class="form-control"
                 formControlName="ReligionCode"
@@ -243,6 +254,7 @@
                   onReligionChange(memberApplicationForm.value.ReligionCode)
                 "
                 required
+                (keydown)="onEnterReligionHandler($event)"
               />
             </div>
             <div class="col-md-3 pl-0 pr-1">
@@ -269,6 +281,7 @@
             >
             <div class="col-md-4">
               <input
+                id="MaritalStatusCode"
                 type="text"
                 class="form-control"
                 formControlName="MaritalStatusCode"
@@ -278,6 +291,7 @@
                   )
                 "
                 required
+                (keydown)="onEnterMaritalHandler($event)"
               />
             </div>
             <div class="col-md-3 pl-0 pr-1">
@@ -304,7 +318,8 @@
           <div class="form-group row">
             <label class="col-md-4 col-form-label">Place of Birth:</label>
             <div class="col-md-6">
-              <select class="form-control pt-0" formControlName="PlaceofBirth">
+              <select class="form-control pt-0" id="PlaceofBirth" formControlName="PlaceofBirth" (change)="
+              onPOBChange()">
                 <option value="0">-Select-</option>
                 <option
                   *ngFor="let item of inputHelpData.BirthPlace"
@@ -418,9 +433,11 @@
                 <label class="col-md-3 col-form-label">Address Line:</label>
                 <div class="col-md-8">
                   <input
+                    id="PreAddressLine1"
                     type="text"
                     class="form-control"
                     formControlName="PreAddressLine1"
+                    (keydown)="onEnterPreAddressLinelHandler($event)"
                   />
                 </div>
               </div>
@@ -429,6 +446,7 @@
                 <label class="col-md-3 col-form-label">Village/Native:</label>
                 <div class="col-md-2">
                   <input
+                    id="PreVillageCode"
                     type="text"
                     class="form-control"
                     formControlName="PreVillageCode"
@@ -484,9 +502,12 @@
                 <label class="col-md-2 col-form-label">Telephone:</label>
                 <div class="col-md-3">
                   <input
+                    id="PreTelephone"
                     type="text"
                     class="form-control"
                     formControlName="PreTelephone"
+                    (keypress)="keyPress($event)"
+                    (keydown)="onEnterPreTelephoneHandler($event)"
                   />
                 </div>
               </div>
@@ -501,9 +522,11 @@
                 <label class="col-md-2 col-form-label">Mobile No:</label>
                 <div class="col-md-3">
                   <input
+                    id="PreMobile"
                     type="text"
                     class="form-control"
                     formControlName="PreMobile"
+                    (keypress)="keyPress($event)" (focusout)="validation()" maxlength="11" (keydown)="onEnterPreMobileHandler($event)"
                   />
                 </div>
               </div>
@@ -518,6 +541,7 @@
                 <label class="col-md-2 col-form-label">Email:</label>
                 <div class="col-md-3">
                   <input
+                    id="PreEmail"
                     type="text"
                     class="form-control"
                     formControlName="PreEmail"
@@ -587,9 +611,11 @@
               <label class="col-md-2 col-form-label">Member Name:</label>
               <div class="col-md-6">
                 <input
+                  id="MemberNameBang"
                   type="text"
                   class="form-control"
                   formControlName="MemberNameBang"
+                  (keydown)="onEnterMemberNameBangHandler($event)"
                 />
               </div>
             </div>
@@ -598,9 +624,11 @@
               <label class="col-md-2 col-form-label">Father's Name:</label>
               <div class="col-md-6">
                 <input
+                  id="MemFNameBang"
                   type="text"
                   class="form-control"
                   formControlName="MemFNameBang"
+                  (keydown)="onEnterMemFNameBangHandler($event)"
                 />
               </div>
             </div>
@@ -609,9 +637,11 @@
               <label class="col-md-2 col-form-label">Monther's Name:</label>
               <div class="col-md-6">
                 <input
+                  id="MemMNameBang"
                   type="text"
                   class="form-control"
                   formControlName="MemMNameBang"
+                  (keydown)="onEnterMemMNameBangHandler($event)"
                 />
               </div>
             </div>
@@ -620,6 +650,7 @@
               <label class="col-md-2 col-form-label">Spouse's Name</label>
               <div class="col-md-6">
                 <input
+                  id="MemSpouseNameBang"
                   type="text"
                   class="form-control"
                   formControlName="MemSpouseNameBang"
@@ -638,6 +669,7 @@
                       type="text"
                       class="form-control"
                       formControlName="PerAddressLine1"
+                      (keydown)="onEnterPerAddressLine1Handler($event)"
                     />
                   </div>
                 </div>
@@ -646,6 +678,7 @@
                   <label class="col-md-2 col-form-label">Village/Native:</label>
                   <div class="col-md-2">
                     <input
+                      id="PerVillageCode"
                       type="text"
                       class="form-control"
                       formControlName="PerVillageCode"
@@ -778,9 +811,11 @@
                   <label class="col-md-5 col-form-label">National Id No:</label>
                   <div class="col-md-7">
                     <input
+                      id="NationalIdNo"
                       type="text"
                       class="form-control"
                       formControlName="NationalIdNo"
+                      (keydown)="onEnterIDNoHandler($event)"
                     />
                   </div>
                 </div>
@@ -789,9 +824,11 @@
                   <label class="col-md-5 col-form-label">Passport No:</label>
                   <div class="col-md-7">
                     <input
+                      id="PassportNo"
                       type="text"
                       class="form-control"
                       formControlName="PassportNo"
+                      (keydown)="onEnterPassHandler($event)"
                     />
                   </div>
                 </div>
@@ -802,9 +839,11 @@
                   >
                   <div class="col-md-7">
                     <input
+                      id="PassportIssuePlace"
                       type="text"
                       class="form-control"
                       formControlName="PassportIssuePlace"
+                      (keydown)="onEnterPassIssPHandler($event)"
                     />
                   </div>
                 </div>
@@ -813,9 +852,11 @@
                   <label class="col-md-5 col-form-label">TIN:</label>
                   <div class="col-md-7">
                     <input
+                      id="TIN"
                       type="text"
                       class="form-control"
                       formControlName="TIN"
+                      (keydown)="onEnterTINHandler($event)"
                     />
                   </div>
                 </div>
@@ -925,6 +966,9 @@
                       formControlName="MemAnniversaryDate"
                       autocomplete="off"
                       [bsConfig]="{ dateInputFormat: 'DD/MM/YYYY' }"
+                      (ngModelChange)="
+                      onAnniversaryDateChange()
+                    " 
                     />
                   </div>
                 </div>
@@ -934,9 +978,11 @@
                   <label class="col-md-5 col-form-label">Employer:</label>
                   <div class="col-md-7">
                     <input
+                      id="EmployerName"
                       type="text"
                       class="form-control"
                       formControlName="EmployerName"
+                      (keydown)="onEnterEmpHandler($event)"
                     />
                   </div>
                 </div>
@@ -945,9 +991,11 @@
                   <label class="col-md-5 col-form-label">Address:</label>
                   <div class="col-md-7">
                     <input
+                      id="EmployerAddress"
                       type="text"
                       class="form-control"
                       formControlName="EmployerAddress"
+                      (keydown)="onEnterEmpAddHandler($event)"
                     />
                   </div>
                 </div>
@@ -975,6 +1023,7 @@
                     <select
                       class="form-control pt-0"
                       formControlName="Nationality"
+                      (change)="onNationalityChange()"
                     >
                       <option
                         *ngFor="let item of inputHelpData.Nationality"
@@ -992,6 +1041,7 @@
                   >
                   <div class="col-md-7">
                     <input
+                      id="MemEduQualification"
                       type="text"
                       class="form-control"
                       formControlName="MemEduQualification"
