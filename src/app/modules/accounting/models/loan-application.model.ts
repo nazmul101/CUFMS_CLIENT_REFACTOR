@@ -70,6 +70,7 @@ export class LoanApplicationCreateModel{
     AccTypeMode?:number;
     LoanSecondInstallmentdate: string;
     LoanSuretyMemType?: number;
+    LoanModule?: number;
 }
 
 export class LoanMemberViewModel{
