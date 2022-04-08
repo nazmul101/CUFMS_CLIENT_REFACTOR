@@ -1,6 +1,7 @@
+import { THIS_EXPR } from '@angular/compiler/src/output/output_ast';
 import { Component, OnInit } from '@angular/core';
 import { FormGroup, FormControl } from '@angular/forms';
-import { Router } from '@angular/router';
+import { ActivatedRoute, ActivatedRouteSnapshot, Router } from '@angular/router';
 import { NgxSpinnerService } from 'ngx-spinner';
 import { ToastrService } from 'ngx-toastr';
 import { first } from 'rxjs/operators';
@@ -13,7 +14,7 @@ import { BudgetParameterService } from '../../services/accounting module/budget-
   styleUrls: ['./daily-reverse-cs-transaction.component.css']
 })
 export class DailyReverseCsTransactionComponent implements OnInit {
-
+  module:string = "1";
   DailyReverseCSTrnForm: FormGroup;
   showOk: boolean = false;
   showDelete: boolean = false;
@@ -32,10 +33,32 @@ export class DailyReverseCsTransactionComponent implements OnInit {
     private spinner: NgxSpinnerService,
     private toastr: ToastrService,
     private router: Router,
+    private route: ActivatedRoute,
   ) { }
+
+
+  getResolvedUrl(route: ActivatedRouteSnapshot): string {
+    let url = route.pathFromRoot.map((v) => v.url.map((segment) => segment.toString()).join('/')).join('/');
+    const queryParam = route.queryParamMap;
+    if (queryParam.keys.length > 0) {
+      url += '?' + queryParam.keys.map(key => queryParam.getAll(key).map(value => key + '=' + value).join('&')).join('&');
+    }
+    return this.getModuleName(url);
+  }
+  getModuleName(urlData:any){
+    console.log(urlData)
+    var result = '';
+    for(var i=1;i<urlData.length;i++){
+      if(urlData[i]=='/') return result;
+      result+=urlData[i];
+    }
+  }
 
   ngOnInit(): void {
     this.initializeForm();
+    var urlData = this.getResolvedUrl(this.route.snapshot);
+    if(urlData=='booth') this.module = '3'
+    else if(urlData=='accounting') this.module = '1';
     this.showOk = false;
     this.showDelete = false;
     this.searchBtnDis = true;
@@ -46,6 +69,7 @@ export class DailyReverseCsTransactionComponent implements OnInit {
       VoucherNo: new FormControl(""),
       TransactionDate: new FormControl(""),
       UserLevel: new FormControl(""),
+      ModuleNo: new FormControl(""),
     });
     this.inputLoadData();
   }
@@ -73,6 +97,7 @@ export class DailyReverseCsTransactionComponent implements OnInit {
       this.toastr.error("Please input the voucher no.", "Error");
     }
     else{
+      this.DailyReverseCSTrnForm.controls['ModuleNo'].setValue(this.module);
       this.dailyReverseCSTrnService.FindDailyReverseCSTrnData(this.DailyReverseCSTrnForm.value).pipe(first()).subscribe((x: any) => {
         this.spinner.hide();
         console.log(x);
@@ -110,7 +135,8 @@ export class DailyReverseCsTransactionComponent implements OnInit {
         AccNo:this.AccNo,
         PayType:this.PayType,
         FuncOpt:this.FuncOpt,
-        UserLevel: this.DailyReverseCSTrnForm.value.UserLevel
+        UserLevel: this.DailyReverseCSTrnForm.value.UserLevel,
+        ModuleNo: this.module,
       }
       this.dailyReverseCSTrnService.CSDailyTrnReverseData(data).pipe(first()).subscribe((x: any) => {
         this.spinner.hide();
