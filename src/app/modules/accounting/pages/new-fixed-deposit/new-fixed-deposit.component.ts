@@ -150,6 +150,13 @@ export class NewFixedDepositComponent implements OnInit, OnDestroy {
       .pipe(takeUntil(this.destroy$))
       .subscribe((data) => {
         this.spinner.hide();
+        if (!data.Success) {
+          this.toaster.warning(data.Message);
+          this.fixedDepositForm.controls['AccountTypeId'].setValue(0);
+          this.fixedDepositForm.controls['AccountTypeCode'].setValue('');
+          return;
+        }
+        if(!data.HasMultipleAccount) document.getElementById(`VoucherNo`).focus();
         this.accountViewModel = data;
         this.accountDetailsData = data.AccountDetails;
         this.fixedDepositForm.controls['AccountNo'].setValue(
@@ -161,11 +168,7 @@ export class NewFixedDepositComponent implements OnInit, OnDestroy {
         this.fixedDepositForm.controls['AccTypeClass'].setValue(
           data.AccTypeClass
         );
-        if (!data.Success) {
-          this.toaster.warning(data.Message);
-          this.fixedDepositForm.controls['AccountTypeId'].setValue(0);
-          this.fixedDepositForm.controls['AccountTypeCode'].setValue('');
-        }
+        
       });
   }
 
@@ -322,7 +325,7 @@ export class NewFixedDepositComponent implements OnInit, OnDestroy {
       });
   }
 
-  onCreate(): void {
+  onUpdate(): void {
     if (this.fixedDepositForm.invalid) {
       this.toaster.warning('Please fill all the required field!');
       return;
