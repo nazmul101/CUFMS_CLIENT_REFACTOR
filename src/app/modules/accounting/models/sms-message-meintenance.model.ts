@@ -8,14 +8,13 @@ export class SmsMessageMaintenancePageLoadModel{
 
 }
 export class SmsMessageMaintenanceTextDataModel{
-    //FunctionTextBox: ApiResponse[]=[];
-    // AllAccountDropdown:IdDescription[] = [];
-    // AllCollectorCodeDropdown:IdDescription[] = [];
-    // AllGroupCodeDropdown:IdDescription[] = [];
-    // AllGenderDropdown:IdDescription[] = [];
-    ProcessDate:string='';
-    FromDate:string='';
-    ToDate:string='';
+
+    Success:boolean;
+    Success2:boolean;
+    Message1:string='';
+    Message2:string='';
+    Message3:string='';
+    WriteFlag:string='';
     MessageFlag:number;
     TextMessage1:string='';
     TextMessage2:string='';
