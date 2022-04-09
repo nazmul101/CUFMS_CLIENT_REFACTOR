@@ -4,7 +4,7 @@ import { IdDescription } from "src/app/interfaces/id-description"
 
 export class SmsMessageMaintenancePageLoadModel{
     FunctionOptionDropDown:IdDescription[] = [];
-
+    LanguageFlag:number;
 
 }
 export class SmsMessageMaintenanceTextDataModel{

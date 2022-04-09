@@ -31,6 +31,7 @@ export class SmsMassageMaintenanceControlComponent implements OnInit {
   text2Status:any;
   text3Status:boolean=true;
   WriteFlag:any=0;
+  IsBangla:boolean=true;
 
   
 
@@ -43,10 +44,13 @@ export class SmsMassageMaintenanceControlComponent implements OnInit {
   ) { }
 
   ngOnInit(): void {
+
     this.initializeForm();
     this.getInputHelpData();
+
   }
   private initializeForm() {
+
     this.text1Status=true;
     this.SmsDdlForm = new FormGroup({
       SelectedOptionCode: new FormControl('0'),
@@ -120,6 +124,13 @@ export class SmsMassageMaintenanceControlComponent implements OnInit {
       this.smsMessageMaintenanceService.SmsMessageMaintenancePageLoad().pipe(first()).subscribe((data:any)=>{
         console.log(data);
         this.GetInputHelpData = data;
+        if(this.GetInputHelpData.LanguageFlag==1)
+        {
+          this.IsBangla=true;
+        }
+        else{
+          this.IsBangla=false;
+        }
 
       })
     
