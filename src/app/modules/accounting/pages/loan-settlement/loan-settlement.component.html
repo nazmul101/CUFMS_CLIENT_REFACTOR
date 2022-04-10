@@ -19,7 +19,7 @@
               <div class="form-group row">
                 <label class="col-md-3 col-form-label">A/C Type:<span class="text-danger">*</span></label>
                 <div class="col-md-2">
-                  <input type="text" class="form-control" formControlName="AccountTypeCode" (change)="onAccountTypeChange(loanSettlementForm.value.AccountTypeCode)">
+                  <input id="AccountTypeCode" type="text" class="form-control" formControlName="AccountTypeCode" (change)="onAccountTypeChange(loanSettlementForm.value.AccountTypeCode)">
                 </div>
                 <div class="col-md-4">
                   <select class="form-control" formControlName="AccountTypeId"
@@ -42,14 +42,14 @@
               <div *ngIf="!UserData?.AutoVchflag" class="form-group row">
                 <label class="col-md-3 col-form-label">Voucher No. :<span class="text-danger">*</span></label>
                 <div class="col-md-2">
-                  <input type="text" class="form-control" formControlName="VoucherNo" (change)="OnVoucherNoChange()">
+                  <input id="VoucherNo" type="text" class="form-control" formControlName="VoucherNo" (change)="OnVoucherNoChange()">
                 </div>
               </div>
   
               <div class="form-group row">
                 <label class="col-md-3 col-form-label">Transaction Type:</label>
                 <div class="col-md-2">
-                  <input type="text" class="form-control" formControlName="TransactionTypeCode"  (change)="onTransTypeChange(loanSettlementForm.value.TransactionTypeCode)">
+                  <input id="TransactionTypeCode" type="text" class="form-control" formControlName="TransactionTypeCode"  (change)="onTransTypeChange(loanSettlementForm.value.TransactionTypeCode)">
                 </div>
                 <div class="col-md-4">
                   <select class="form-control" formControlName="TransactionTypeId"  (change)="onTransTypeChange(loanSettlementForm.value.TransactionTypeId)">

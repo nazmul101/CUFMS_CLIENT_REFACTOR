@@ -93,7 +93,7 @@ export class LoanSettlementComponent implements OnInit, OnDestroy {
       }
       this.detailsData=data;
       this.loanSettlementForm.controls['MemType'].setValue(data.MemType);
-      
+      document.getElementById(`AccountTypeCode`).focus();
     });
   }
 
@@ -109,7 +109,9 @@ export class LoanSettlementComponent implements OnInit, OnDestroy {
       this.spinner.hide();
       if(!data.Success){
         this.toaster.warning(data.Message);
+        return;
       }
+      document.getElementById(`TransactionTypeCode`).focus();
     });
   }
 
@@ -122,16 +124,18 @@ export class LoanSettlementComponent implements OnInit, OnDestroy {
     var fValue=this.loanSettlementForm.value;
     this.pService.OnAccountTypeChange(fValue).pipe(takeUntil(this.destroy$)).subscribe(data => {
       this.spinner.hide();
+      if(!data.Success){
+        this.toaster.warning(data.Message);
+        this.loanSettlementForm.controls['AccountTypeId'].setValue(0);
+        this.loanSettlementForm.controls['AccountTypeCode'].setValue('');
+        return;
+      }
       this.accountViewModel=data;
       this.accountDetailsData=data.AccountDetails;
       this.loanSettlementForm.controls['AccountNo'].setValue(data.AccountDetails.AccountNo);
       this.loanSettlementForm.controls['AccProductGLCode'].setValue(data.AccProductGLCode);
       this.loanSettlementForm.controls['AccTypeClass'].setValue(data.AccTypeClass);
-      if(!data.Success){
-        this.toaster.warning(data.Message);
-        this.loanSettlementForm.controls['AccountTypeId'].setValue(0);
-        this.loanSettlementForm.controls['AccountTypeCode'].setValue('');
-      }
+      if(!data.HasMultipleAccount) document.getElementById(`VoucherNo`).focus();
       });
   }
 
@@ -141,13 +145,16 @@ export class LoanSettlementComponent implements OnInit, OnDestroy {
     this.loanSettlementForm.controls['TransactionTypeId'].setValue(item!=null?item.Id:0);
     this.loanSettlementForm.controls['TransactionTypeCode'].setValue(item!=null?item.Id.toString():'');
     var fValue=this.getFormValue();
-    if(fValue.TransactionTypeCode==48)
-      return;
+    fValue.MemRegNo = this.detailsData.MemRegNo;
+    fValue.MemSubRegNo = this.detailsData.MemSubRegNo;
+    fValue.MemColCode = this.detailsData.MemColCode;
     this.spinner.show();
     this.pService.OnTransTypeChange(fValue).pipe(takeUntil(this.destroy$)).subscribe(data => {
       this.spinner.hide();
       if(!data.Success){
         this.toaster.warning(data.Message);
+        this.loanSettlementForm.controls['TransactionTypeId'].setValue(0);
+        this.loanSettlementForm.controls['TransactionTypeCode'].setValue('');
         return;
       }
       this.accountDetailsData.CalInterestAmt = data.DepositTransactions[1].TrnAmount.toString();
@@ -164,6 +171,7 @@ export class LoanSettlementComponent implements OnInit, OnDestroy {
       this.accountDetailsData=data;
       this.loanSettlementForm.controls['AccountNo'].setValue(data.AccountNo);
       this.accountViewModel.HasMultipleAccount=false;
+      document.getElementById(`VoucherNo`).focus();
     });
   }
 
