@@ -97,6 +97,7 @@ export class VerifyMemberApplicationComponent implements OnInit {
       }
 
     }
+    this.displayVerifyData = false;
     console.log(dataCheck);
   }
 
@@ -107,12 +108,15 @@ export class VerifyMemberApplicationComponent implements OnInit {
       this.getMemberApplicationData();
       this.initializeForm();
       this.spinner.hide();
-      this.toastr.success("Verifiyed Application No " + this.ApplicationNoVerify, "Success");
+      this.toastr.success("Verifiyed Application No " + this.ApplicationNoVerify, "Success",{
+        closeButton: true,
+        timeOut: 0,
+        positionClass: 'toast-center-center',
+      });
     }, err => {
       this.spinner.hide();
     })
   }
-
 
   // Get Member rejeted note Data
   getRejectDataList = () => {
@@ -157,6 +161,7 @@ export class VerifyMemberApplicationComponent implements OnInit {
         this.rejectMemberApplication(dataCheck);
       }
     }
+    this.displayRejectData = false;
     console.log(dataCheck);
   }
 
@@ -168,6 +173,7 @@ export class VerifyMemberApplicationComponent implements OnInit {
       this.getMemberApplicationData();
       this.initializeForm();
       this.spinner.hide();
+      
       this.toastr.error("Reject Applicayion No " + this.ApplicationNoReject, "Warning");
     }, err => {
       this.spinner.hide();

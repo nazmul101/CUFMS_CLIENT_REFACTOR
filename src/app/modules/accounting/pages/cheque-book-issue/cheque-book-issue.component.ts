@@ -6,6 +6,7 @@ import { first, takeUntil } from 'rxjs/operators';
 import { MemberApplicationService } from 'src/app/services/member-application.service';
 import {
   CheckBookIssueModel,
+  CheckBookModel,
   MemberApplicationInputHelp,
 } from '../../models/member-application.model';
 import { AccountingService } from '../../services/accounting.service';
@@ -19,7 +20,9 @@ export class ChequeBookIssueComponent implements OnInit {
   ChequeBookIssueForm: FormGroup;
   dataList = [];
   memInfoList = [];
+  AccNo: CheckBookModel[] = [];
   chequeInfo = [];
+  memInfo = [];
 
   selectedCode: any = null;
   displayTabularData: boolean = false;
@@ -256,7 +259,7 @@ export class ChequeBookIssueComponent implements OnInit {
   };
 
   BeginNoChk = () => {
-    this.getEndingpage();
+   // this.getEndingpage();
     let data = new CheckBookIssueModel();
     data.MemType = this.memInfoList[0].MemType;
     data.MemNo = this.memInfoList[0].MemNo;
@@ -275,7 +278,8 @@ export class ChequeBookIssueComponent implements OnInit {
       .pipe(first())
       .subscribe(
         (x: any) => {
-          console.log(x);
+          console.log("this is return  value",x);
+          this.ChequeBookIssueForm.controls['EndNo'].setValue(x.EndNo);
           this.spinner.hide();
           if (x.Success == false) {
             alert(x.Message);
@@ -288,4 +292,61 @@ export class ChequeBookIssueComponent implements OnInit {
         }
       );
   };
+
+
+    // Get Member Info
+    GetMemInformation = () => {
+      this.spinner.show();
+      this.accountingService
+        .GetMemInformation(this.ChequeBookIssueForm.value.MemNo)
+        .pipe(first())
+        .subscribe(
+          (x: any) => {
+            this.spinner.hide();
+            console.log('This is response of x', x);
+            this.memInfoList = x;
+            this.GetAccNo();
+            this.showViewbtn = true;
+            if (x[0].Message != null) {
+              alert(x[0].Message);
+              this.ChequeBookIssueForm.controls['MemNo'].setValue('');
+            }
+          },
+          (err) => {
+            this.spinner.hide();
+          }
+        );
+    };
+
+    GetAccNo = () => {
+      let data = {
+        AccTypeCode: this.ChequeBookIssueForm.value.selectedOptionCode,
+        MemNo: this.memInfoList[0].MemNo,
+        MemNum: this.memInfoList[0].MemNum,
+        MemType: this.memInfoList[0].MemType,
+      };
+      console.log("this is data", data)
+      this.spinner.show();
+      this.accountingService
+        .AccTypeChanged(data)
+        .pipe(first())
+        .subscribe(
+          (x: any) => {
+            this.spinner.hide();
+            this.AccNo = x;
+            console.log('This is x', x);
+            if (x.AccNo != null) {
+              this.ChequeBookIssueForm.controls['AccNo'].setValue(x.AccNo);
+              console.log('This is if block');
+            } else {
+              console.log('This is else');
+              this.ChequeBookIssueForm.controls['AccNo'].setValue('');
+            }
+            //}
+          },
+          (err) => {
+            this.spinner.hide();
+          }
+        );
+    };
 }
