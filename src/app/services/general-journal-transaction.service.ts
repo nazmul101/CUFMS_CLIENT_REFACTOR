@@ -12,8 +12,8 @@ export class GeneralJournalTransactionService {
   public generalJournalTrnPageLoad(){
     return this.httpClient.get(createUrl(`Accounting/GLDailyJournalTransaction/LoadData`));
   }
-  public generalJournalTrnPageNewLoad(){
-    return this.httpClient.get(createUrl(`Accounting/GLDailyJournalTransaction/NewLoadData`));
+  public generalJournalTrnPageNewLoad(data:any){
+    return this.httpClient.get(createUrl(`Accounting/GLDailyJournalTransaction/NewLoadData?moduleNo=`+data));
   }
   public generalJournalTrnTempDataAdd(data:any){
     return this.httpClient.post(createUrl(`Accounting/GLDailyJournalTransaction/GetAndSetTempUpdate`),data);

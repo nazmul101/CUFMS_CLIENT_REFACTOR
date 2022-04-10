@@ -2,6 +2,7 @@ import { NgModule } from '@angular/core';
 import { RouterModule, Routes } from '@angular/router';
 import { DailyReverseCsTransactionComponent } from '../accounting/pages/daily-reverse-cs-transaction/daily-reverse-cs-transaction.component';
 import { EditLoanApplicationComponent } from '../accounting/pages/edit-loan-application/edit-loan-application.component';
+import { GeneralJournalTransactionComponent } from '../accounting/pages/general-journal-transaction/general-journal-transaction.component';
 import { NewLoanApplicationComponent } from '../accounting/pages/new-loan-application/new-loan-application.component';
 import { BoothComponent } from './Home/booth.component';
 
@@ -15,6 +16,10 @@ const routes: Routes = [
   {
     path: 'daily-reverse-cs-transaction',
     component: DailyReverseCsTransactionComponent,
+  },
+  {
+    path:'general-journal-transactions',
+    component: GeneralJournalTransactionComponent,
   },
 ];
 

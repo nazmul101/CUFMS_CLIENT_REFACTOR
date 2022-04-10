@@ -1,4 +1,4 @@
-<app-accounting-wrapper>  
+<app-main-wrapper [module]="module">
     <form [formGroup]='grneralJournalTransactionForm'>
         <div class="mx-auto mt-1 mt-5 border col-md-10 main-container">
             <div class="mt-1 bg-dark title row-md-12 d-flex">
@@ -7,10 +7,10 @@
 
             <div class="form-row ml-2 mt-2">
                 <label>Transaction Type:</label>
-                <div class="form-group col-md-2 ml-2 mt-0 pt-0">
+                <div class="form-group col-md-1 ml-2 mt-0 pt-0">
                     <input type="text" formControlName="TransactionType" (focusout)="changeTrnType($event)" class="form-control mt-0 pt-0" required>
                 </div>
-                <div class="form-group col-md-3">
+                <div class="form-group col-md-2">
                     <select formControlName="TransactionType" (change)="changeTrnType($event)" class="form-control  mt-0 pt-0">
                         <option value="0" class="mt-0 pt-0">-Select-</option>
                         <option  *ngFor="let item of TransactionTypeEnum" [value]="item.Id" class="mt-0 pt-0">{{item.Description}}
@@ -18,7 +18,10 @@
                     </select>
                 </div>
                 <div *ngIf="showCash" class="form-group col-md-3 ml-2 mt-0 pt-0">
-                    <input type="text" formControlName="GLCashCode"  class="form-control mt-0 pt-0" readonly>
+                    <input type="text" formControlName="GLCashCodeDesc"  class="form-control mt-0 pt-0" readonly>
+                </div>
+                <div class="col-md-3" *ngIf="ctrlVoucherFlag==1 && module=='1'">
+                  <button type="button" (click)="voucherTransactionChange()"  class="btn ml-5 mb-2">Edit Vch. Transaction</button>
                 </div>
             </div>
 
@@ -28,7 +31,7 @@
                     <input (focusout)="changeBankCode($event)" type="text" formControlName="BankType" class="form-control mt-0 pt-0">
                 </div>
                 <div class="form-group col-md-4">
-                    
+
                     <select (change)="changeBankCode($event)" formControlName="BankType"  class="form-control  mt-0 pt-0">
                         <option value="0" class="mt-0 pt-0">-Select-</option>
                         <option  *ngFor="let item of GLBankCodeDropDown" [value]="item.GLAccNo" class="mt-0 pt-0">{{item.GLAccDesc}}
@@ -46,8 +49,8 @@
             </div>
 
             <div class="form-row ml-2 mt-2">
-                <label>Voucher No:</label>
-                <div class="form-group col-md-2 ml-2 mt-0 pt-0">
+                <label *ngIf="showVoucher">Voucher No:</label>
+                <div *ngIf="showVoucher" class="form-group col-md-2 ml-2 mt-0 pt-0">
                     <input type="text" formControlName="VoucherNo" (focusout)="checkVoucher($event)" class="form-control mt-0 pt-0" required>
                 </div>
                 <div class="form-group col-md-6">
@@ -118,7 +121,7 @@
                       (change)="onChangeCredit(i, item)"
                     />
                   </div>
-                  
+
                 </div>
               </div>
         </div>
@@ -176,6 +179,5 @@
         </div>
 
     </form>
-    
-    
-</app-accounting-wrapper>
+
+  </app-main-wrapper>
