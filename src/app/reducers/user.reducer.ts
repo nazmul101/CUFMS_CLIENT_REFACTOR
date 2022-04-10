@@ -9,6 +9,7 @@ export interface State {
   userInfo: UserInfo;
   MenuList: MenuList[];
   error: string;
+  moduleNo: number;
 }
 
 export const initialState: State = {
@@ -16,6 +17,7 @@ export const initialState: State = {
   userInfo: null,
   MenuList: [],
   error: '',
+  moduleNo: null,
 };
 
 export function reducer(state = initialState, action: UserActions): State {
@@ -38,6 +40,8 @@ export function reducer(state = initialState, action: UserActions): State {
       return { ...state, commonData: action.payload.data, error: '' };
     case UserActionTypes.LoadCommonDataFailure:
       return { ...state, commonData: null, error: action.payload.error };
+    case UserActionTypes.LoadModuleNo:
+      return { ...state, moduleNo: action.payload.data  }
     default:
       return state;
   }

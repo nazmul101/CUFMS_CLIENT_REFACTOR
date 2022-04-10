@@ -1,5 +1,3 @@
-
-
 import { Component, OnInit, OnDestroy } from '@angular/core';
 import { Subject } from 'rxjs';
 import { takeUntil } from 'rxjs/operators';
@@ -7,52 +5,64 @@ import { FormControl, FormGroup, Validators } from '@angular/forms';
 import { MemberApplicationService } from 'src/app/services/member-application.service';
 import { NgxSpinnerService } from 'ngx-spinner';
 import { ToastrService } from 'ngx-toastr';
-import { IVillageDetails, MemberApplicationInputHelp, MemberApplicationModel } from 'src/app/modules/accounting/models/member-application.model';
+import {
+  IVillageDetails,
+  MemberApplicationInputHelp,
+  MemberApplicationModel,
+} from 'src/app/modules/accounting/models/member-application.model';
 import { CreateMemberDdlService } from '../../services/create-member-control-events';
 import { EditMemberApplicationService } from '../../services/edit-member-application-service';
-import { DatePipe } from '@angular/common'
+import { DatePipe } from '@angular/common';
 
 @Component({
   selector: 'app-edit-member-application',
   templateUrl: './edit-member-application.component.html',
-  styleUrls: ['./edit-member-application.component.css']
+  styleUrls: ['./edit-member-application.component.css'],
 })
 export class EditMemberApplicationComponent implements OnInit, OnDestroy {
-
   private destroy$: Subject<void> = new Subject<void>();
-  public inputHelpData: MemberApplicationInputHelp = new MemberApplicationInputHelp();
+  public inputHelpData: MemberApplicationInputHelp =
+    new MemberApplicationInputHelp();
   public detailsData: MemberApplicationModel = new MemberApplicationModel();
   memberApplicationForm: FormGroup;
-  public presentVillage:IVillageDetails;
-  public permanentVillage:IVillageDetails;
-  public memberName1:string;
-  public memberName2:string;
+  public presentVillage: IVillageDetails;
+  public permanentVillage: IVillageDetails;
+  public memberName1: string;
+  public memberName2: string;
 
-  constructor(private applicationService: MemberApplicationService, public datepipe: DatePipe,
+  constructor(
+    private applicationService: MemberApplicationService,
+    public datepipe: DatePipe,
     private spinner: NgxSpinnerService,
-    private toaster: ToastrService) {
-      this.presentVillage={VillageCode:0};
-      this.permanentVillage={VillageCode:0};
+    private toaster: ToastrService
+  ) {
+    this.presentVillage = { VillageCode: 0 };
+    this.permanentVillage = { VillageCode: 0 };
   }
 
   ngOnInit(): void {
     this.initializeForm();
     this.spinner.show();
-    this.applicationService.getInputHelp().pipe(takeUntil(this.destroy$)).subscribe(data => {
-      this.inputHelpData = data;
-      this.memberApplicationForm.controls['MemApplicationDate'].setValue(data.ApplicationDate);
-      this.spinner.hide();
-    });
+    this.applicationService
+      .getInputHelp()
+      .pipe(takeUntil(this.destroy$))
+      .subscribe((data) => {
+        this.inputHelpData = data;
+        this.memberApplicationForm.controls['MemApplicationDate'].setValue(
+          data.ApplicationDate
+        );
+        this.spinner.hide();
+      });
   }
 
   private initializeForm() {
     this.memberApplicationForm = new FormGroup({
-      ApplicationNo:new FormControl(''),
+      ApplicationNo: new FormControl(''),
       MemApplicationDate: new FormControl(''),
       MemType: new FormControl('0'),
       MemTypeCode: new FormControl(''),
       MemberName: new FormControl('', [Validators.required]),
-      // MemberNameBang: new FormControl(''),
+      MemberNameBang: new FormControl(''),
       FatherName: new FormControl('', [Validators.required]),
       MotherName: new FormControl('', [Validators.required]),
       SpouseName: new FormControl('', [Validators.required]),
@@ -95,122 +105,315 @@ export class EditMemberApplicationComponent implements OnInit, OnDestroy {
       MemEduQualification: new FormControl(''),
       MemFNameBang: new FormControl(''),
       MemMNameBang: new FormControl(''),
-      MemSpouseNameBang: new FormControl('')
-
+      MemSpouseNameBang: new FormControl(''),
     });
   }
-  FillParmanentAddress():void {
-    if(!this.memberApplicationForm.controls['PreVillageCode'].value){
+  FillParmanentAddress(): void {
+    if (!this.memberApplicationForm.controls['PreVillageCode'].value) {
       this.toaster.warning('Please fill Present Address First!');
       return;
     }
     this.permanentVillage = this.presentVillage;
-    this.memberApplicationForm.controls['PerVillageCode'].setValue(this.presentVillage.VillageCode);
-    this.memberApplicationForm.controls['PerVillage'].setValue(this.presentVillage.VillageCode);
-    this.memberApplicationForm.controls['PerAddressLine1'].setValue(this.memberApplicationForm.controls['PreAddressLine1'].value ?? '');
-    
-  }
-  
-
-  onApplicationNoChange():void{
-    this.applicationService.GetApplicationDetails(this.memberApplicationForm.value.ApplicationNo).pipe(takeUntil(this.destroy$)).subscribe(res => {
-      new EditMemberApplicationService(this.memberApplicationForm,this.inputHelpData).setApplicationDetails(res);
-      console.log("This is response", res)
-      let dat = this.memberApplicationForm.value.DateOfBirth;
-      this.onBirthDateChange(this.memberApplicationForm.value.DateOfBirth);
-      this.onPreVillage(res.PreVillage);
-      this.onPerVillage(res.PerVillage);
-    });
+    this.memberApplicationForm.controls['PerVillageCode'].setValue(
+      this.presentVillage.VillageCode
+    );
+    this.memberApplicationForm.controls['PerVillage'].setValue(
+      this.presentVillage.VillageCode
+    );
+    this.memberApplicationForm.controls['PerAddressLine1'].setValue(
+      this.memberApplicationForm.controls['PreAddressLine1'].value ?? ''
+    );
   }
 
-  onPreVillage(value:number):any{
-    this.applicationService.GetVillageDetails(value).pipe(takeUntil(this.destroy$)).subscribe(res => {
-      this.presentVillage=res;
-      this.memberApplicationForm.controls['PreVillageCode'].setValue(this.presentVillage.VillageCode);
-      this.memberApplicationForm.controls['PreVillage'].setValue(this.presentVillage.VillageCode);
-    });
+  onApplicationNoChange(): void {
+    this.applicationService
+      .GetApplicationDetails(this.memberApplicationForm.value.ApplicationNo)
+      .pipe(takeUntil(this.destroy$))
+      .subscribe((res) => {
+        if (res.MemApplicationNo == null) {
+          alert('Invalid Application No.');
+        } else if (res.Msg != null) {
+          alert(res.Msg);
+          location.reload();
+          return;
+        } else {
+          new EditMemberApplicationService(
+            this.memberApplicationForm,
+            this.inputHelpData
+          ).setApplicationDetails(res);
+          console.log('This is response', res);
+          let dat = this.memberApplicationForm.value.DateOfBirth;
+          this.onBirthDateChange(this.memberApplicationForm.value.DateOfBirth);
+          this.onPreVillage(res.PreVillage);
+          this.onPerVillage(res.PerVillage);
+        }
+      });
   }
 
-  onPerVillage(value:number):any{
-    this.applicationService.GetVillageDetails(value).pipe(takeUntil(this.destroy$)).subscribe(res => {
-      this.permanentVillage=res;
-      this.memberApplicationForm.controls['PerVillageCode'].setValue(this.permanentVillage.VillageCode);
-      this.memberApplicationForm.controls['PerVillage'].setValue(this.permanentVillage.VillageCode);
-    });
+  onPreVillage(value: number): any {
+    this.applicationService
+      .GetVillageDetails(value)
+      .pipe(takeUntil(this.destroy$))
+      .subscribe((res) => {
+        this.presentVillage = res;
+        this.memberApplicationForm.controls['PreVillageCode'].setValue(
+          this.presentVillage.VillageCode
+        );
+        this.memberApplicationForm.controls['PreVillage'].setValue(
+          this.presentVillage.VillageCode
+        );
+        document.getElementById(`PreTelephone`).focus();
+      });
   }
 
-  getOldMemberInfo1(value:number):any{
-    this.applicationService.GetOldMemberInfo(value).pipe(takeUntil(this.destroy$)).subscribe(res=>{
-      if(res.MemberName!=null){
-        this.memberName1 = res.MemberName;
-      }
-      else{
-        this.memberApplicationForm.controls['MemIntroMemNo'].setValue("");
-        this.memberName1 = "";
-      }
-    });
+  onPerVillage(value: number): any {
+    this.applicationService
+      .GetVillageDetails(value)
+      .pipe(takeUntil(this.destroy$))
+      .subscribe((res) => {
+        this.permanentVillage = res;
+        this.memberApplicationForm.controls['PerVillageCode'].setValue(
+          this.permanentVillage.VillageCode
+        );
+        this.memberApplicationForm.controls['PerVillage'].setValue(
+          this.permanentVillage.VillageCode
+        );
+      });
   }
 
-  getOldMemberInfo2(value:number):any{
-    this.applicationService.GetOldMemberInfo(value).pipe(takeUntil(this.destroy$)).subscribe(res=>{
-      if(res.MemberName!=null){
-        this.memberName2 = res.MemberName;
-      }
-      else{
-        this.memberApplicationForm.controls['MemIntroMemNo2'].patchValue("");
-        this.memberName2 = "";
-      }
-    });
+  getOldMemberInfo1(value: number): any {
+    this.applicationService
+      .GetOldMemberInfo(value)
+      .pipe(takeUntil(this.destroy$))
+      .subscribe((res) => {
+        if (res.MemberName != null) {
+          this.memberName1 = res.MemberName;
+        } else {
+          this.memberApplicationForm.controls['MemIntroMemNo'].setValue('');
+          this.memberName1 = '';
+        }
+      });
   }
 
-  onMemberTypeChange(value:number):any{
-    new CreateMemberDdlService(this.memberApplicationForm,this.inputHelpData).setMemberType(value);
-   }
+  getOldMemberInfo2(value: number): any {
+    this.applicationService
+      .GetOldMemberInfo(value)
+      .pipe(takeUntil(this.destroy$))
+      .subscribe((res) => {
+        if (res.MemberName != null) {
+          this.memberName2 = res.MemberName;
+        } else {
+          this.memberApplicationForm.controls['MemIntroMemNo2'].patchValue('');
+          this.memberName2 = '';
+        }
+      });
+  }
 
-   onGenderChange(value:number):any{
-    new CreateMemberDdlService(this.memberApplicationForm,this.inputHelpData).setGender(value);
-   }
+  onMemberTypeChange(value: number): any {
+    new CreateMemberDdlService(
+      this.memberApplicationForm,
+      this.inputHelpData
+    ).setMemberType(value);
+    document.getElementById(`MemberName`).focus();
+  }
 
-   onReligionChange(value:number):any{
-    new CreateMemberDdlService(this.memberApplicationForm,this.inputHelpData).setReligion(value);
-   }
+  onGenderChange(value: number): any {
+    new CreateMemberDdlService(
+      this.memberApplicationForm,
+      this.inputHelpData
+    ).setGender(value);
+    document.getElementById(`ReligionCode`).focus();
+  }
 
-   onMaritalStatusChange(value:number):any{
-    new CreateMemberDdlService(this.memberApplicationForm,this.inputHelpData).setMaritalStatus(value);
-   }
+  onReligionChange(value: number): any {
+    new CreateMemberDdlService(
+      this.memberApplicationForm,
+      this.inputHelpData
+    ).setReligion(value);
+    document.getElementById(`MaritalStatusCode`).focus();
+  }
 
-   onGroupChange(value:number):any{
-    new CreateMemberDdlService(this.memberApplicationForm,this.inputHelpData).setMemberGroup(value);
-   }
+  onMaritalStatusChange(value: number): any {
+    new CreateMemberDdlService(
+      this.memberApplicationForm,
+      this.inputHelpData
+    ).setMaritalStatus(value);
+    document.getElementById(`dateFormat`).focus();
+  }
 
-   onBirthDateChange(value:string){
-    if(value.toString().length>10) value = this.datepipe.transform(value, 'dd/MM/yyyy');
-    new CreateMemberDdlService(this.memberApplicationForm,this.inputHelpData).setAge(value);
-   }
+  onGroupChange(value: number): any {
+    new CreateMemberDdlService(
+      this.memberApplicationForm,
+      this.inputHelpData
+    ).setMemberGroup(value);
+    document.getElementById(`PreAddressLine1`).focus();
+  }
 
-  onCreate():void{
-    if (this.memberApplicationForm.invalid){
+  onBirthDateChange(value: string) {
+    if (value.toString().length > 10)
+      value = this.datepipe.transform(value, 'dd/MM/yyyy');
+    new CreateMemberDdlService(
+      this.memberApplicationForm,
+      this.inputHelpData
+    ).setAge(value);
+    document.getElementById(`PlaceofBirth`).focus();
+  }
+
+  onCreate(): void {
+    if (this.memberApplicationForm.invalid) {
       this.toaster.warning('Please fill all the required field!');
       return;
     }
 
     this.spinner.show();
     var fValue = this.memberApplicationForm.value;
-    this.applicationService.Update(fValue).pipe(takeUntil(this.destroy$)).subscribe(res => {
-      if (res.Success) {
-        this.spinner.hide();
-        this.toaster.success("Application Information Updated ", "Success");
-        this.initializeForm();
-      }
-    }, err => {
-      this.spinner.hide();
-      this.toaster.error("Something Went Wrong !", "Error");
-    });
+    this.applicationService
+      .Update(fValue)
+      .pipe(takeUntil(this.destroy$))
+      .subscribe(
+        (res) => {
+          if (res.Success) {
+            this.spinner.hide();
+            this.toaster.success('Application Information Updated ', 'Success');
+            location.reload();
+          }
+        },
+        (err) => {
+          this.spinner.hide();
+          this.toaster.error('Something Went Wrong !', 'Error');
+        }
+      );
+  }
+  // Keypress event that only accept number not string
+
+  keyPress(event: any) {
+    const pattern = /[0-9\, ]/;
+
+    let inputChar = String.fromCharCode(event.charCode);
+    if (event.keyCode != 8 && !pattern.test(inputChar)) {
+      event.preventDefault();
+    }
+  }
+
+  validation() {
+    if (this.memberApplicationForm.controls.PreMobile.value.length < 11) {
+      this.toaster.error('Invalid Mobile Number !', 'Error');
+      this.memberApplicationForm.controls['PreMobile'].setValue('');
+    }
+  }
+
+  // Enter Key Event
+
+  onPOBChange() {
+    document.getElementById(`MemRegNoCode`).focus();
+  }
+  onEnterMemNameHandler(e: KeyboardEvent) {
+    if (e.keyCode != 13) return;
+    document.getElementById(`FatherName`).focus();
+  }
+
+  onEnterFNameHandler(e: KeyboardEvent) {
+    if (e.keyCode != 13) return;
+    document.getElementById(`MotherName`).focus();
+  }
+
+  onEnterMNameHandler(e: KeyboardEvent) {
+    if (e.keyCode != 13) return;
+    document.getElementById(`SpouseName`).focus();
+  }
+
+  onEnterSNameHandler(e: KeyboardEvent) {
+    if (e.keyCode != 13) return;
+    document.getElementById(`GenderCode`).focus();
+  }
+  onEnterGenderHandler(e: KeyboardEvent) {
+    if (e.keyCode != 13) return;
+    document.getElementById(`ReligionCode`).focus();
+  }
+  onEnterReligionHandler(e: KeyboardEvent) {
+    if (e.keyCode != 13) return;
+    document.getElementById(`MaritalStatusCode`).focus();
+  }
+  onEnterMaritalHandler(e: KeyboardEvent) {
+    if (e.keyCode != 13) return;
+    document.getElementById(`dateFormat`).focus();
+  }
+  onEnterDOBHandler(e: KeyboardEvent) {
+    if (e.keyCode != 13) return;
+    document.getElementById(`PlaceofBirth`).focus();
+  }
+
+  onEnterGHandler(e: KeyboardEvent) {
+    if (e.keyCode != 13) return;
+    document.getElementById(`PreAddressLine1`).focus();
+  }
+
+  onEnterPreAddressLinelHandler(e: KeyboardEvent) {
+    if (e.keyCode != 13) return;
+    document.getElementById(`PreVillageCode`).focus();
+  }
+
+  onEnterPreTelephoneHandler(e: KeyboardEvent) {
+    if (e.keyCode != 13) return;
+    document.getElementById(`PreMobile`).focus();
+  }
+
+  onEnterPreMobileHandler(e: KeyboardEvent) {
+    if (e.keyCode != 13) return;
+    document.getElementById(`PreEmail`).focus();
+  }
+  onEnterPerAddressLine1Handler(e: KeyboardEvent) {
+    if (e.keyCode != 13) return;
+    document.getElementById(`PerVillageCode`).focus();
+  }
+  onEnterMemberNameBangHandler(e: KeyboardEvent) {
+    if (e.keyCode != 13) return;
+    document.getElementById(`MemFNameBang`).focus();
+  }
+  onEnterMemFNameBangHandler(e: KeyboardEvent) {
+    if (e.keyCode != 13) return;
+    document.getElementById(`MemMNameBang`).focus();
+  }
+  onEnterMemMNameBangHandler(e: KeyboardEvent) {
+    if (e.keyCode != 13) return;
+    document.getElementById(`MemSpouseNameBang`).focus();
+  }
+  onEnterIDNoHandler(e: KeyboardEvent) {
+    if (e.keyCode != 13) return;
+    document.getElementById(`PassportNo`).focus();
+  }
+  onEnterPassHandler(e: KeyboardEvent) {
+    if (e.keyCode != 13) return;
+    document.getElementById(`PassportIssuePlace`).focus();
+  }
+  onEnterPassIssPHandler(e: KeyboardEvent) {
+    if (e.keyCode != 13) return;
+    document.getElementById(`TIN`).focus();
+  }
+  onEnterTINHandler(e: KeyboardEvent) {
+    if (e.keyCode != 13) return;
+    document.getElementById(`MemBloodGroup`).focus();
+  }
+
+  onEnterEmpHandler(e: KeyboardEvent) {
+    if (e.keyCode != 13) return;
+    document.getElementById(`EmployerAddress`).focus();
+  }
+
+  onEnterEmpAddHandler(e: KeyboardEvent) {
+    if (e.keyCode != 13) return;
+    document.getElementById(`Occupation`).focus();
+  }
+
+  onAnniversaryDateChange() {
+    document.getElementById(`EmployerName`).focus();
+  }
+  onNationalityChange() {
+    document.getElementById(`MemEduQualification`).focus();
   }
 
   ngOnDestroy(): void {
     this.destroy$.next();
     this.destroy$.complete();
   }
-
 }

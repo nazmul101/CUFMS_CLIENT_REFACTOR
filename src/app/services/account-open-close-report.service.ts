@@ -12,6 +12,5 @@ export class AccountOpenCloseReportService
     public GetInputHelpData(){
         return this.httpClient.get(createUrl(`Reports/AccountOpenCloseReport/GetInputHelpData`));
       }
-
-     
+ 
 }

@@ -50,7 +50,7 @@
           formControlName="MemNo"
           class="form-control"
           id="MemNo"
-       
+          (focusout)="GetMemInformation()"
         />
       </div>
       <label *ngFor="let item of memInfoList">{{ item.MemName }}</label>

@@ -16,3 +16,7 @@ export const getUserInfoError = createSelector(
   getUserInfoFeatureState, state => state.error
 )
 
+export const getModuleNo = createSelector(
+  getUserInfoFeatureState, state => state.moduleNo
+)
+

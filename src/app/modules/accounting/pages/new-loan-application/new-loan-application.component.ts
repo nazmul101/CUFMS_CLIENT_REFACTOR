@@ -7,7 +7,9 @@ import { LoanApplicationCreateModel, ShareGuarantorDetailsModel } from '../../mo
 import { NewLoanApplicationService } from '../../services/loan-application.service';
 import { takeUntil } from 'rxjs/operators';
 import { Subject } from 'rxjs';
-import { Router } from '@angular/router';
+import { ActivatedRoute, ActivatedRouteSnapshot, Router } from '@angular/router';
+import { getModuleNo } from 'src/app/selector/user.selectors'
+import { select, Store } from '@ngrx/store';
 @Component({
   selector: 'app-new-loan-application',
   templateUrl: './new-loan-application.component.html',
@@ -28,6 +30,7 @@ export class NewLoanApplicationComponent implements OnInit, AfterViewChecked {
     private readonly changeDetectorRef: ChangeDetectorRef,
     private applicationService: LoanApplicationService,
     private newLoanApplicationService: NewLoanApplicationService,
+    private route: ActivatedRoute,
     private router: Router) {
   }
 
@@ -35,14 +38,36 @@ export class NewLoanApplicationComponent implements OnInit, AfterViewChecked {
     this.changeDetectorRef.detectChanges();
   }
 
+  getResolvedUrl(route: ActivatedRouteSnapshot): string {
+    let url = route.pathFromRoot.map((v) => v.url.map((segment) => segment.toString()).join('/')).join('/');
+    const queryParam = route.queryParamMap;
+    if (queryParam.keys.length > 0) {
+      url += '?' + queryParam.keys.map(key => queryParam.getAll(key).map(value => key + '=' + value).join('&')).join('&');
+    }
+    return url;
+  }
+  getModuleName(urlData:any){
+    console.log(urlData)
+    var result = '';
+    for(var i=1;i<urlData.length;i++){
+      if(urlData[i]=='/') return result;
+      result+=urlData[i];
+    }
+  }
   ngOnInit(): void {
       this.initializeForm();
       this.showModal = false;
+      var urlData = this.getResolvedUrl(this.route.snapshot);
+      urlData = this.getModuleName(urlData);
+      console.log(urlData)
+      if(urlData=='booth') this.module = '3'
+      else if(urlData=='accounting') this.module = '1';
   }
 
   private initializeForm() {
     this.loanApplicationForm = this.fb.group({
       TotalGaurantyAmount : new FormControl(''),
+      LoanModule: new FormControl(''),
       loanInfo: this.fb.group({
                 ApplicationDate: new FormControl(''),
                 MemType: new FormControl('0'),
@@ -118,7 +143,8 @@ export class NewLoanApplicationComponent implements OnInit, AfterViewChecked {
         var num4 = loanAppAmount + loanAppAmount * gurantyAmtPerc / 100;
         if(Number(this.totalGuaranty)<num4){
           console.log('problem is here need to show modal and verify.')
-          this.totalNeed = num4;
+          if(this.module == '3') this.totalNeed = gurantyAmtPerc;
+          else this.totalNeed = num4;
           this.showModal = true;
         }
         else{
@@ -137,8 +163,9 @@ export class NewLoanApplicationComponent implements OnInit, AfterViewChecked {
   }
 
   public onCreate():void{
+    this.loanApplicationForm.controls['LoanModule'].setValue(this.module);
     var fv=this.loanApplicationForm.value;
-    console.log('this is fv value',fv);
+    console.log('this is fv value',fv)
     this.newLoanApplication = this.newLoanApplicationService.setNewLoanApplication(fv);
     console.log(this.newLoanApplication);
     if(confirm("Are you you want to submit information?")){

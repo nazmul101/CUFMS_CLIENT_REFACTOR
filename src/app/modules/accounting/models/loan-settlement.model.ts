@@ -9,6 +9,7 @@ export class LoanSettlementDataModel{
     MemType?:number
     MemRegNo?:number
     MemSubRegNo?:number
+    MemColCode?:number
     PreMobile:string
     MemberName:string
     GLCashCode:string
@@ -37,6 +38,9 @@ export interface LoanSettlementCreateModel{
     TransactionTypeCode?:number
     BankChequeNo?:string
     BankCode?:number
+    MemRegNo?:number
+    MemSubRegNo?:number
+    MemColCode?:number
     DepositedAccountList: ILoanSettlementTransactionModel[],
     AccountDetails?:ILoanSettlementAccountDetails
 }

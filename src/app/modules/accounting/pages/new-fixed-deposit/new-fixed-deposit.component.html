@@ -19,7 +19,7 @@
               <div class="form-group row">
                 <label class="col-md-3 col-form-label">A/C Type:<span class="text-danger">*</span></label>
                 <div class="col-md-2">
-                  <input type="text" class="form-control" formControlName="AccountTypeCode" (change)="onAccountTypeChange(fixedDepositForm.value.AccountTypeCode)">
+                  <input id="AccountTypeCode" type="text" class="form-control" formControlName="AccountTypeCode" (change)="onAccountTypeChange(fixedDepositForm.value.AccountTypeCode)">
                 </div>
                 <div class="col-md-4">
                   <select class="form-control" formControlName="AccountTypeId"
@@ -42,14 +42,14 @@
               <div *ngIf="!UserData?.AutoVchflag" class="form-group row">
                 <label class="col-md-3 col-form-label">Voucher No. :<span class="text-danger">*</span></label>
                 <div class="col-md-2">
-                  <input type="text" class="form-control" formControlName="VoucherNo" (change)="OnVoucherNoChange()">
+                  <input id="VoucherNo" type="text" class="form-control" formControlName="VoucherNo" (change)="OnVoucherNoChange()">
                 </div>
               </div>
   
               <div class="form-group row">
                 <label class="col-md-3 col-form-label">Transaction Type:</label>
                 <div class="col-md-2">
-                  <input type="text" class="form-control" formControlName="TransactionTypeCode"  (change)="onTransTypeChange(fixedDepositForm.value.TransactionTypeCode)">
+                  <input id="TransactionTypeCode" type="text" class="form-control" formControlName="TransactionTypeCode"  (change)="onTransTypeChange(fixedDepositForm.value.TransactionTypeCode)">
                 </div>
                 <div class="col-md-4">
                   <select class="form-control" formControlName="TransactionTypeId"  (change)="onTransTypeChange(fixedDepositForm.value.TransactionTypeId)">
@@ -64,14 +64,14 @@
               <div class="form-group row" *ngIf="fixedDepositForm.value.TransactionTypeId==48">
                 <label class="col-md-3 col-form-label">Bank Chq. No. :</label>
                 <div class="col-md-2">
-                  <input type="text" class="form-control" formControlName="BankChequeNo">
+                  <input id="BankChequeNo" type="text" class="form-control" formControlName="BankChequeNo" (change)="onCheckHandler()">
                 </div>
               </div>
 
               <div class="form-group row" *ngIf="fixedDepositForm.value.TransactionTypeId==48">
                 <label class="col-md-3 col-form-label">GL Bank Code:</label>
                 <div class="col-md-2">
-                  <input type="text" class="form-control" formControlName="BankCode"  (change)="onBankChange(fixedDepositForm.value.BankCode)">
+                  <input id="BankCode" type="text" class="form-control" formControlName="BankCode"  (change)="onBankChange(fixedDepositForm.value.BankCode)">
                 </div>
                 <div class="col-md-6">
                   <select class="form-control" formControlName="BankId"  (change)="onBankChange(fixedDepositForm.value.BankId)">
@@ -106,10 +106,10 @@
                         <input class="form-control" readonly formControlName="PayTypeDes">
                       </div>
                       <div class="col-md-2" *ngIf="fixedDepositForm.value.AccountTypeId == 315 || fixedDepositForm.value.AccountTypeId == 424 || fixedDepositForm.value.AccountTypeId == 425">
-                        <input class="form-control"  type="text" formControlName="TrnAmount" (change)="onAmountChange(i, item)">
+                        <input id="{{ 'TrnAmount' + i }}" class="form-control"  type="text" formControlName="TrnAmount" (change)="onAmountChange(i, item)" onfocus="this.select()">
                       </div>
                       <div class="col-md-2" *ngIf="fixedDepositForm.value.AccountTypeId == 522 || fixedDepositForm.value.AccountTypeId == 545">
-                        <input class="form-control" disabled type="text" formControlName="TrnAmount">
+                        <input id="{{ 'TrnAmount' + i }}" class="form-control" disabled type="text" formControlName="TrnAmount" onfocus="this.select()">
                       </div>
                       
                     </div>
@@ -156,7 +156,7 @@
               </div>
               <div class="form-group row">
                 <div class="col-md-2">
-                  <button type="button" class="btn btn-primary" (click)="onCreate()">Submit</button>
+                  <button type="button" class="btn btn-primary" (click)="onUpdate()">Update</button>
                 </div>
               </div>
             </div>

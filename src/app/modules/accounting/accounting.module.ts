@@ -163,6 +163,10 @@ import { MemberAdmissionFormComponent } from './pages/reports/member-admission-f
 import { AccountOpenAndCloseRegisterComponent } from './pages/reports/account-open-and-close-register/account-open-and-close-register.component';
 import { MemberTransferComponent } from './pages/special-transfer/member-transfer/member-transfer.component';
 import { BlankCollectionSheetComponent } from './pages/reports/blank-collection-sheet/blank-collection-sheet.component';
+import { LoanRecoveryReportComponent } from './pages/reports/loan-recovery-report/loan-recovery-report.component';
+import { LoanApprovedAndRejectedReportComponent } from './pages/reports/loan-approved-and-rejected-report/loan-approved-and-rejected-report.component';
+import { DepositDefaulterReportComponent } from './pages/reports/deposit-defaulter-report/deposit-defaulter-report.component';
+import { InoperativeOperativeAccountReportComponent } from './pages/reports/inoperative-operative-account-report/inoperative-operative-account-report.component';
 
 @NgModule({
   declarations: [
@@ -325,6 +329,10 @@ import { BlankCollectionSheetComponent } from './pages/reports/blank-collection-
     AccountOpenAndCloseRegisterComponent,
     MemberTransferComponent,
     BlankCollectionSheetComponent,
+    LoanRecoveryReportComponent,
+    LoanApprovedAndRejectedReportComponent,
+    DepositDefaulterReportComponent,
+    InoperativeOperativeAccountReportComponent,
   ],
   imports: [
     CommonModule,

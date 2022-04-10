@@ -1,59 +1,65 @@
 <app-house-keeping-wrapper>
-  <form [formGroup]="MenuAccessibilityControlForm" class="mx-auto mt-3 border col-md-6 main-container">
-    <p class="mt-1 bg-dark title">General User Accessibility</p>
-    <div class="form-row">
-      <label class="col-md-2">ID No. <span class="text-danger">*</span></label>
-      <div class="form-group col-md-4 ml-2">
+    <form [formGroup]="MenuAccessibilityControlForm" class="mx-auto mt-3 border col-md-6 main-container">
+        <p class="mt-1 bg-dark title">General User Accessibility</p>
+        <div class="form-row">
+            <label class="col-md-2">ID No. <span class="text-danger">*</span></label>
+            <!-- <div class="form-group col-md-4 ml-2">
         <input type="text" class="form-control desc-input" id="IDNumber" formControlName="IdsNo" name="IDNumber"
           (focusout)="changeSelectValue($event)" />
-      </div>
-      <div class="form-group col-md-5">
-        <select formControlName="selectedOptionCode" (change)="selectChangeHandler($event)" class="form-control pt-1">
+      </div> -->
+
+            <div class="form-group col-md-4 ml-2">
+                <input type="text" class="form-control" (keypress)="keyPress($event)" id="IDNumber" formControlName="IdsNo" maxlength="4" name="IDNumber" (focusout)="changeSelectValue($event)">
+                <div *ngIf="MenuAccessibilityControlForm.controls['IdsNo'].invalid && MenuAccessibilityControlForm.controls['IdsNo'].touched" class="text-danger">Required*</div>
+            </div>
+            <div class="form-group col-md-5">
+                <select formControlName="selectedOptionCode" (change)="selectChangeHandler($event)" class="form-control pt-1">
           <option value="0">-Select-</option>
           <option *ngFor="let item of userlist" [value]="item.IdsNo">
             {{ item.IdsName }}
           </option>
         </select>
-      </div>
-    </div>
-    <div class="form-group row">
-      <label for="select" class="col-form-label col-md-2 ml-2">Module:</label>
-      <div class="col-md-6">
-        <select formControlName="selectedModule" id="select" class="form-control pt-1"
-          (change)="selectModuleHandler($event)">
+            </div>
+        </div>
+        <div class="form-group row">
+            <label for="select" class="col-form-label col-md-2 ml-2">Module:</label>
+            <div class="col-md-6">
+                <select formControlName="selectedModule" id="select" class="form-control pt-1" (change)="selectModuleHandler($event)">
           <option value="0">-Select-</option>
           <option *ngFor="let item of modulelist" [value]="item.ModuleNo">
             {{ item.ModuleName }}
           </option>
         </select>
-      </div>
-    </div>
-    
-  </form>
+            </div>
+        </div>
 
-  <div *ngIf="allMenuList.length != 0 " class="mx-auto border set-height col-md-6 ">
-    <p class="mt-1 bg-dark title">Module Title Information</p>
-    <table id="Data">
-      <tr>
-        <th>Select</th>
-        <th>MenuName</th>
-        <th>MenuNo</th>
-        <th>MenuParentNo</th>
-        <th>UserId</th>
-      </tr>
-      <tr *ngFor="let item of allMenuList">
-        <td><Input type="checkbox" [checked]="item.IsAssigned" class="checkBtnSize" (change)="checkHandler(item)"/></td>
-        <td>{{item.MenuName}}</td>
-        <td>{{item.MenuNo}}</td>
-        <td>{{item.MenuParentNo}}</td>
-        <td>{{item.UserId}}</td>
-      </tr>
-    </table>
-   
-  </div>
-  <div class="buttons col-md-5 mx-auto mt-2">
-    <button type="button" class="btn btn-first" (click)="updateHandler()">{{submitButtonText}}</button>
-    <button type="button" class="btn ml-2" (click)="allMarkHandler()">All Mark</button>
-    <button type="button" class="btn ml-2" (click)="allUnMarkHandler()">All Un-Mark</button>
-  </div>
+    </form>
+
+    <div *ngIf="allMenuList.length != 0 " class="mx-auto border set-height col-md-6 ">
+        <p class="mt-1 bg-dark title">Module Title Information</p>
+        <table id="Data">
+            <tr>
+                <th>Select</th>
+                <th>MenuName</th>
+                <th>MenuNo</th>
+                <th>MenuParentNo</th>
+                <th>UserId</th>
+            </tr>
+            <tr *ngFor="let item of allMenuList">
+                <td>
+                    <Input type="checkbox" [checked]="item.IsAssigned" class="checkBtnSize" (change)="checkHandler(item)" />
+                </td>
+                <td>{{item.MenuName}}</td>
+                <td>{{item.MenuNo}}</td>
+                <td>{{item.MenuParentNo}}</td>
+                <td>{{item.UserId}}</td>
+            </tr>
+        </table>
+
+    </div>
+    <div class="buttons col-md-5 mx-auto mt-2">
+        <button type="button" class="btn btn-first" (click)="updateHandler()">{{submitButtonText}}</button>
+        <button type="button" class="btn ml-2" (click)="allMarkHandler()">All Mark</button>
+        <button type="button" class="btn ml-2" (click)="allUnMarkHandler()">All Un-Mark</button>
+    </div>
 </app-house-keeping-wrapper>

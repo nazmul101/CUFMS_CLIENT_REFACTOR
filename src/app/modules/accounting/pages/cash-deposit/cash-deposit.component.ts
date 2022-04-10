@@ -113,6 +113,7 @@ export class CashDepositComponent implements OnInit, OnDestroy {
       this.cashDepositForm,
       this.inputHelpData
     ).setAccountType(value);
+    document.getElementById(`OldAccountNo`).focus()
   }
 
   public addItem(x: ICashDepositTransactionModel): void {
@@ -176,7 +177,7 @@ export class CashDepositComponent implements OnInit, OnDestroy {
             this.atyclass1 = true;
             this.atyclass4 = true;
           }
-          setTimeout(()=> document.getElementById(`TrnAmount${0}`).focus(),100)
+          setTimeout(()=> document.getElementById(`TrnAmount${data.DepositTransactions.length-1}`).focus(),100)
         });
       x.Selected = false;
     } else {
@@ -245,6 +246,14 @@ export class CashDepositComponent implements OnInit, OnDestroy {
     });
   }
 
+  onEnterOldAccHandler(e: KeyboardEvent){
+    if (e.keyCode != 13) return;
+    if(!this.cashDepositForm.controls['OldAccountNo'].value){
+      document.getElementById(`ManualAccountNo`).focus()
+      return;
+    }
+  }
+
   onOldAccNoChange(): void {
     var data = {
       OldMemNo: +this.cashDepositForm.controls['OldAccountNo'].value,
@@ -277,6 +286,13 @@ export class CashDepositComponent implements OnInit, OnDestroy {
           });
       });
   }
+  onEnterManualAccHandler(e: KeyboardEvent){
+    if (e.keyCode != 13) return;
+    if(!this.cashDepositForm.controls['ManualAccountNo'].value){
+      document.getElementById(`MemberNo`).focus()
+      return;
+    }
+  }
 
   onMemberChange(): void {
     this.spinner.show();
@@ -291,7 +307,30 @@ export class CashDepositComponent implements OnInit, OnDestroy {
           return;
         }
         this.detailsData = data;
+        document.getElementById(`VoucherNo`).focus()
       });
+  }
+
+  onVchNoChange() {
+    if (this.cashDepositForm.value.MemberNo == '') {
+      alert('Please Enter the Member No');
+      this.cashDepositForm.controls['VoucherNo'].setValue('');
+    } else {
+      var fValue = this.cashDepositForm.value;
+      this.pService
+        .CheckVchNo(fValue)
+        .pipe(takeUntil(this.destroy$))
+        .subscribe((r: any) => {
+          if (r != 0 && this.cashDepositForm.value.MemberNo == r) {
+            this.showModal = true;
+          } else if (this.cashDepositForm.value.MemberNo != r && r != 0) {
+            alert('Voucher Already Used by Member No. :' + r);
+            this.cashDepositForm.controls['VoucherNo'].setValue('');
+          } else {
+            document.getElementById(`GLAccNo${0}`).focus()
+          }
+        });
+    }
   }
 
   onGLCode(i: number, x: FormGroup): void {
@@ -374,26 +413,7 @@ export class CashDepositComponent implements OnInit, OnDestroy {
       });
   }
 
-  onVchNoChange() {
-    if (this.cashDepositForm.value.MemberNo == '') {
-      alert('Please Enter the Member No');
-      this.cashDepositForm.controls['VoucherNo'].setValue('');
-    } else {
-      var fValue = this.cashDepositForm.value;
-      this.pService
-        .CheckVchNo(fValue)
-        .pipe(takeUntil(this.destroy$))
-        .subscribe((r: any) => {
-          if (r != 0 && this.cashDepositForm.value.MemberNo == r) {
-            this.showModal = true;
-          } else if (this.cashDepositForm.value.MemberNo != r && r != 0) {
-            alert('Voucher Already Used by Member No. :' + r);
-            this.cashDepositForm.controls['VoucherNo'].setValue('');
-          } else {
-          }
-        });
-    }
-  }
+  
   PensionModalYes() {
     this.showPensionMessage = false;
   }

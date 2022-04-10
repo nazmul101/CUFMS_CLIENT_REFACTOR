@@ -1,3 +1,4 @@
+@import url('https://fonts.googleapis.com/css2?family=Passion+One&display=swap');
 #Data {
   font-family: Arial, Helvetica, sans-serif;
   border-collapse: collapse;
@@ -27,7 +28,6 @@
 
 .buttons .btn {
   padding: 8px 35px !important;
-  border-radius: 37px !important;
   transition: 0.7s ease-in;
   background: #0069AA;
   color: #fff;
@@ -39,8 +39,8 @@
 }
 
 .infoTable .btn-verify {
-  padding: 3px 15px !important;
-  border-radius: 37px !important;
+  padding: 3px 8px !important;
+  border-radius: 37px;
   transition: 0.7s ease-in;
   background: #53a653;
   color: #fff;
@@ -48,8 +48,8 @@
 }
 
 .infoTable .btn-reject {
-  padding: 3px 15px !important;
-  border-radius: 37px !important;
+  padding: 3px 8px !important;
+  border-radius: 37px;
   transition: 0.7s ease-in;
   background: #bb2124;
   color: #fff;
@@ -63,4 +63,10 @@
   background: #080808;
   color: #fff;
   border: none;
+}
+
+.no__data{
+  margin-top: 15%;
+  font-family: 'Passion One', cursive;
+  font-size: 5rem;
 }
