@@ -8,8 +8,8 @@ export const environment = {
   // reportUrl: 'https://cculbreport.azurewebsites.net/?'
   baseUrl: 'http://localhost:58310/',
   //baseUrl: 'https://cculbdevapi.azurewebsites.net/',
-  reportUrl: 'http://localhost:59108/?',
-  // reportUrl: 'http://localhost:59108//ExecuteReport.aspx?',
+  // reportUrl: 'http://localhost:59108/?',
+  reportUrl: 'http://localhost:59108//ExecuteReport.aspx?',
   // reportUrl: 'https://cculbreport.azurewebsites.net/?',
 };
 
