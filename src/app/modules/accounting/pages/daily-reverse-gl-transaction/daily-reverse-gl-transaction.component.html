@@ -1,5 +1,5 @@
-<app-accounting-wrapper>
-    
+<app-main-wrapper [module]="module">
+
     <form [formGroup]='DailyReverseGlTrnForm'>
         <div class="mx-auto mt-1 mt-5 border col-md-7 main-container">
             <div class="mt-1 bg-dark title row-md-12 d-flex">
@@ -15,7 +15,7 @@
                     <td><button  type="button" (click)="onSearch()"  [disabled]="!searchBtnDis" class="btn">Search</button></td>
                 </tr>
             </table>
-            
+
             <div class="buttons mx-auto d-flex justify-content-center mt-3">
                 <button *ngIf="showDelete" type="button" (click)="onDelete()" class="btn">Reverse</button>
                 <button type="button" (click)="exitPage()" class="btn ml-5" >Exit</button>
@@ -49,4 +49,4 @@
             </tr>
         </table>
     </div>
-</app-accounting-wrapper>
+</app-main-wrapper>

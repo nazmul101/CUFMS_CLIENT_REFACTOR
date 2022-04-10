@@ -1,6 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { FormControl, FormGroup } from '@angular/forms';
-import { Router } from '@angular/router';
+import { ActivatedRoute, ActivatedRouteSnapshot, Router } from '@angular/router';
 import { NgxSpinnerService } from 'ngx-spinner';
 import { ToastrService } from 'ngx-toastr';
 import { first } from 'rxjs/operators';
@@ -12,7 +12,7 @@ import { BudgetParameterService } from '../../services/accounting module/budget-
   styleUrls: ['./daily-reverse-gl-transaction.component.css']
 })
 export class DailyReverseGlTransactionComponent implements OnInit {
-
+  module:string = "1";
   DailyReverseGlTrnForm: FormGroup;
   showOk: boolean = false;
   showDelete: boolean = false;
@@ -23,9 +23,30 @@ export class DailyReverseGlTransactionComponent implements OnInit {
     private spinner: NgxSpinnerService,
     private toastr: ToastrService,
     private router: Router,
+    private route: ActivatedRoute,
   ) { }
 
+  getResolvedUrl(route: ActivatedRouteSnapshot): string {
+    let url = route.pathFromRoot.map((v) => v.url.map((segment) => segment.toString()).join('/')).join('/');
+    const queryParam = route.queryParamMap;
+    if (queryParam.keys.length > 0) {
+      url += '?' + queryParam.keys.map(key => queryParam.getAll(key).map(value => key + '=' + value).join('&')).join('&');
+    }
+    return this.getModuleName(url);
+  }
+  getModuleName(urlData:any){
+    console.log(urlData)
+    var result = '';
+    for(var i=1;i<urlData.length;i++){
+      if(urlData[i]=='/') return result;
+      result+=urlData[i];
+    }
+  }
+
   ngOnInit(): void {
+    var urlData = this.getResolvedUrl(this.route.snapshot);
+    if(urlData=='booth') this.module = '3'
+    else if(urlData=='accounting') this.module = '1';
     this.initializeForm();
     this.showOk = false;
     this.showDelete = false;
@@ -37,6 +58,7 @@ export class DailyReverseGlTransactionComponent implements OnInit {
       VoucherNo: new FormControl(""),
       ModuleNo: new FormControl(""),
       UserLevel: new FormControl(""),
+      CashCode: new FormControl(""),
     });
     this.inputLoadData();
   }
@@ -45,8 +67,8 @@ export class DailyReverseGlTransactionComponent implements OnInit {
     this.budgetParameterService.GetDailyReverseGlTrnLoadData().pipe(first()).subscribe((x: any) => {
       this.spinner.hide();
       this.showOk = x.ShowOk;
-      this.DailyReverseGlTrnForm.controls['ModuleNo'].setValue(x.ModuleNo);
       this.DailyReverseGlTrnForm.controls['UserLevel'].setValue(x.UserLevel);
+      this.DailyReverseGlTrnForm.controls['CashCode'].setValue(x.CashCode);
     }, err => {
       this.spinner.hide();
     })
@@ -59,6 +81,7 @@ export class DailyReverseGlTransactionComponent implements OnInit {
     this.router.navigate(['accounting/']);
   }
   onSearch(){
+    this.DailyReverseGlTrnForm.controls['ModuleNo'].setValue(this.module);
     if(this.DailyReverseGlTrnForm.value.VoucherNo==""){
       this.toastr.error("Please input the voucher no.", "Error");
     }
@@ -85,7 +108,7 @@ export class DailyReverseGlTransactionComponent implements OnInit {
   }
   onDelete(){
     if(confirm("Are you you want to Delete information?")){
-      this.budgetParameterService.DeleteDailyReverseGlTrnData(this.DailyReverseGlTrnForm.value.VoucherNo).pipe(first()).subscribe((x: any) => {
+      this.budgetParameterService.DeleteDailyReverseGlTrnData(this.DailyReverseGlTrnForm.value.VoucherNo, Number(this.module)).pipe(first()).subscribe((x: any) => {
         this.spinner.hide();
         if(x.Success==false){
           this.toastr.error(x.Message, "Error");
