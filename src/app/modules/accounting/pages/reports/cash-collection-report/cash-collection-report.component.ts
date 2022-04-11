@@ -419,7 +419,8 @@ export class CashCollectionReportComponent implements OnInit, OnDestroy {
 
     // report Name
     if (fValue.rbRptOption === '1' && fValue.rbSrlNoWise === '1') {
-      this.reportModel.ReportName = 'CashCollectionListByMemNo';
+     // this.reportModel.ReportName = 'CashCollectionListByMemNo';
+     this.reportModel.ReportName = 'rptMCsGenerateCashCollectionListByMemNo';
     }
     if (fValue.rbRptOption === '1' && fValue.rbSrlNoWise === '2') {
       this.reportModel.ReportName = 'CashCollectionListByIDWise';
