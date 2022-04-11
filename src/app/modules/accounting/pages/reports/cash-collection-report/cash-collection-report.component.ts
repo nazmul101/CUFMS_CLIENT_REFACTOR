@@ -38,6 +38,9 @@ export class CashCollectionReportComponent implements OnInit, OnDestroy {
   iFrameUrl: SafeResourceUrl;
   displayIFrame = false;
 
+  storefDate: any;
+  storetDate: any;
+
   chbIsAllAccTypeStatus: any;
   chbIsAllCollectorStatus: any;
   chbIsAllGroupStatus: any;
@@ -404,6 +407,8 @@ export class CashCollectionReportComponent implements OnInit, OnDestroy {
         this.CashCollectionReportForm.controls['IssueToDate'].setValue(
           data.ApplicationDate
         );
+        this.storefDate = data.ApplicationDate;
+        this.storetDate = data.ApplicationDate;
         this.spinner.hide();
       });
   }
@@ -419,14 +424,15 @@ export class CashCollectionReportComponent implements OnInit, OnDestroy {
 
     // report Name
     if (fValue.rbRptOption === '1' && fValue.rbSrlNoWise === '1') {
-     // this.reportModel.ReportName = 'CashCollectionListByMemNo';
-     this.reportModel.ReportName = 'rptMCsGenerateCashCollectionListByMemNo';
+      // this.reportModel.ReportName = 'CashCollectionListByMemNo';
+      this.reportModel.ReportName = 'rptMCsGenerateCashCollectionListByMemNo';
     }
     if (fValue.rbRptOption === '1' && fValue.rbSrlNoWise === '2') {
-      this.reportModel.ReportName = 'CashCollectionListByIDWise';
+     // this.reportModel.ReportName = 'CashCollectionListByIDWise';
+     this.reportModel.ReportName = 'rptMCsGenerateCashCollectionListByIDWise';
     }
     if (fValue.rbRptOption === '1' && fValue.rbSrlNoWise === '3') {
-      this.reportModel.ReportName = 'CashCollectionListByAccNo';
+      this.reportModel.ReportName = 'rptMCsGenerateCashCollectionListByAccNo';
     }
     if (fValue.rbRptOption === '1' && fValue.rbSrlNoWise === '4') {
       this.reportModel.ReportName = 'CashCollectionListByAccNo';
@@ -450,10 +456,10 @@ export class CashCollectionReportComponent implements OnInit, OnDestroy {
     }
 
     this.reportModel.Values.push(
-      new ReportKeyValue('IssueFromDate', fValue.IssueFromDate)
+      new ReportKeyValue('IssueFromDate', this.storefDate)
     );
     this.reportModel.Values.push(
-      new ReportKeyValue('IssueToDate', fValue.IssueToDate)
+      new ReportKeyValue('IssueToDate', this.storetDate)
     );
 
     this.reportModel.Values.push(new ReportKeyValue('AccType', fValue.AccType));
@@ -464,13 +470,12 @@ export class CashCollectionReportComponent implements OnInit, OnDestroy {
 
     this.reportModel.Values.push(new ReportKeyValue('Teller', fValue.Teller));
 
-    if(fValue.MemNo==""){
-      this.reportModel.Values.push(new ReportKeyValue('MemNo', "0"));
-    }
-    else{
+    if (fValue.MemNo == '') {
+      this.reportModel.Values.push(new ReportKeyValue('MemNo', '0'));
+    } else {
       this.reportModel.Values.push(new ReportKeyValue('MemNo', fValue.MemNo));
     }
-    
+
     //start Member
     if (this.chbIsAllMemberStatus) {
       this.reportModel.Values.push(
@@ -625,4 +630,24 @@ export class CashCollectionReportComponent implements OnInit, OnDestroy {
 
     this.iFrameUrl = this.sanitizer.bypassSecurityTrustResourceUrl(iFramePath);
   };
+
+  // Date change event
+  applicationDateChange() {
+    var fv = this.CashCollectionReportForm.value;
+    var value = this.datepipe.transform(fv.IssueFromDate, 'dd-MM-yyyy');
+    var formatedValue = this.aService.convertDateToString(value);
+    this.CashCollectionReportForm.value.IssueFromDate = formatedValue;
+    this.storefDate = formatedValue;
+    console.log(this.CashCollectionReportForm.value);
+    console.log(this.storefDate);
+  }
+  applicationDateChange2() {
+    var fv = this.CashCollectionReportForm.value;
+    var value = this.datepipe.transform(fv.IssueToDate, 'dd-MM-yyyy');
+    var formatedValue = this.aService.convertDateToString(value);
+    this.CashCollectionReportForm.value.IssueToDate = formatedValue;
+    this.storetDate = formatedValue;
+    console.log(this.CashCollectionReportForm.value);
+    console.log(this.storetDate);
+  }
 }

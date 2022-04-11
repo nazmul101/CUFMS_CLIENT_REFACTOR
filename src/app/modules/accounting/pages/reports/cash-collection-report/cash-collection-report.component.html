@@ -219,6 +219,7 @@
           id="dateFormat"
           type="text"
           class="form-control"
+          (ngModelChange)="applicationDateChange()"
           bsDatepicker
           formControlName="IssueFromDate"
           [bsConfig]="{ dateInputFormat: 'DD/MM/YYYY' }"
@@ -231,6 +232,7 @@
           id="dateFormat"
           type="text"
           class="form-control"
+          (ngModelChange)="applicationDateChange2()"
           bsDatepicker
           formControlName="IssueToDate"
           [bsConfig]="{ dateInputFormat: 'DD/MM/YYYY' }"
