@@ -35,7 +35,7 @@ export class BudgetParameterService {
     return this.httpClient.post(createUrl(`Accounting/BudgetParameterMaintenance/InsertData`),data);
   }
   public GetProfitLossLoadData(){
-    return this.httpClient.get(createUrl(`Accounting/ProfitLossAppropriationTransaction/LoadData`)); 
+    return this.httpClient.get(createUrl(`Accounting/ProfitLossAppropriationTransaction/LoadData`));
   }
   public CheckProfitLossProcessData(data:any){
     return this.httpClient.post(createUrl(`Accounting/ProfitLossAppropriationTransaction/CheckData`),data);
@@ -49,8 +49,8 @@ export class BudgetParameterService {
   public FindDailyReverseGlTrnData(data:any){
     return this.httpClient.post(createUrl(`Accounting/DailyReverseGLTransactions/FindData`),data);
   }
-  public DeleteDailyReverseGlTrnData(data:any){
-    return this.httpClient.get(createUrl(`Accounting/DailyReverseGLTransactions/DeleteData?vchNo=`+data));
+  public DeleteDailyReverseGlTrnData(data:any, data2:any){
+    return this.httpClient.get(createUrl(`Accounting/DailyReverseGLTransactions/DeleteData?vchNo=`+data+`&moduleNo=`+data2));
   }
   public GetVerifyGLDailyTrnVchData(){
     return this.httpClient.get(createUrl(`Accounting/GLVerifyDailyTransaction/LoadData`));

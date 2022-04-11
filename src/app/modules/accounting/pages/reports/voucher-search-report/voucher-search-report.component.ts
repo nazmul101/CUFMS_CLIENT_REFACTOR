@@ -34,7 +34,7 @@ export class VoucherSearchReportComponent implements OnInit, OnDestroy  {
     public datepipe: DatePipe,
     private voucherService:VoucherSearchReportComponentService,
     private aService:ReportCommonService) { 
-      this.reportModel.ReportName="CSVoucherSearchList";
+      this.reportModel.ReportName="rptCSSearchVchTransaction";
       this.reportModel.Values=[]; 
     }
 
@@ -102,11 +102,6 @@ public pageLoad()
 //     })
 //   }
 public getReportToken = () => {
-  // let mNo = this.PrevTransTransferListForm.controls['MemNo'].value;
-  // console.log(mNo);
-  // if (mNo === '') {
-  //   this.toastr.error('Please Input Member!', 'Error');
-  // } else {
   this.spinner.show();
   this.setParameter();
   this.displayIFrame = true;
