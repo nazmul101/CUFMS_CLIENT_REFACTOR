@@ -167,6 +167,9 @@ import { LoanRecoveryReportComponent } from './pages/reports/loan-recovery-repor
 import { LoanApprovedAndRejectedReportComponent } from './pages/reports/loan-approved-and-rejected-report/loan-approved-and-rejected-report.component';
 import { DepositDefaulterReportComponent } from './pages/reports/deposit-defaulter-report/deposit-defaulter-report.component';
 import { InoperativeOperativeAccountReportComponent } from './pages/reports/inoperative-operative-account-report/inoperative-operative-account-report.component';
+import { PersonnalLedgerComponent } from './pages/reports/personnal-ledger/personnal-ledger.component';
+import { MutualAidServiceReportComponent } from './pages/reports/mutual-aid-service-report/mutual-aid-service-report.component';
+import { LedgerBalanceReportByCtrlComponent } from './pages/reports/ledger-balance-report-by-ctrl/ledger-balance-report-by-ctrl.component';
 
 @NgModule({
   declarations: [
@@ -333,6 +336,9 @@ import { InoperativeOperativeAccountReportComponent } from './pages/reports/inop
     LoanApprovedAndRejectedReportComponent,
     DepositDefaulterReportComponent,
     InoperativeOperativeAccountReportComponent,
+    PersonnalLedgerComponent,
+    MutualAidServiceReportComponent,
+    LedgerBalanceReportByCtrlComponent,
   ],
   imports: [
     CommonModule,

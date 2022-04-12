@@ -1,9 +1,9 @@
 <app-accounting-wrapper>
   <form
     [formGroup]="CashCollectionReportForm"
-    class="mx-auto mt-1 mt-5 border col-md-7 main-container"
+    class="mx-auto border col-md-7 main-container p-2"
   >
-    <p class="mt-1 bg-dark title">Cash Collection Report</p>
+    <p class=" bg-dark title">Cash Collection Report</p>
 
     <div class="form-group row">
       <div class="col-md-1">
@@ -219,6 +219,7 @@
           id="dateFormat"
           type="text"
           class="form-control"
+          (ngModelChange)="applicationDateChange()"
           bsDatepicker
           formControlName="IssueFromDate"
           [bsConfig]="{ dateInputFormat: 'DD/MM/YYYY' }"
@@ -231,6 +232,7 @@
           id="dateFormat"
           type="text"
           class="form-control"
+          (ngModelChange)="applicationDateChange2()"
           bsDatepicker
           formControlName="IssueToDate"
           [bsConfig]="{ dateInputFormat: 'DD/MM/YYYY' }"
@@ -396,7 +398,8 @@
       </button>
     </div>
   </form>
-  <div class="holds-the-iframe">
+  <!-- class="holds-the-iframe" -->
+  <div >
     <iframe
       [src]="iFrameUrl"
       *ngIf="displayIFrame"
