@@ -60,13 +60,13 @@ export class WithdrawalDataModel {
 }
 
 export class LoanDetailsModel {
-  AccType: number
-  AccTypeDescription: string
-  AccLastTrnDateU: string
-  CurrDuePrincAmt: number
-  CurrDueIntAmt: number
-  CurrPenalAmt: number
-  TotalDueAmt: number
+  AccType: number;
+  AccTypeDescription: string;
+  AccLastTrnDateU: string;
+  CurrDuePrincAmt: number;
+  CurrDueIntAmt: number;
+  CurrPenalAmt: number;
+  TotalDueAmt: number;
 }
 export class WithdrawalInputHelpViewModel extends WithdrawalViewModel {
   AccountTypeList: IdDescription[];
@@ -83,6 +83,7 @@ export interface IAccountDetails {
   BranchNo?: number;
   MemRegNo?: number;
   MemSubRegNo?: number;
+  MemColCode?: number;
   PreMobile?: string;
   MemberName?: string;
   ShowDepositTransactionPanel?: boolean;
@@ -142,6 +143,9 @@ export interface IWithdrawCreate {
   AccountNo?: number;
   MemberNo?: number;
   MemType?: number;
+  MemRegNo?: number;
+  MemSubRegNo?: number;
+  MemColCode?: number;
   TransactionTypeCode?: string;
   TransactionType?: number;
   VoucherOrChqNo?: string;
@@ -156,8 +160,6 @@ export interface IWithdrawCreate {
   Transactions: IWithdrawTransactionModel[];
   CheckTrnWithDrawalValidity?: boolean;
 }
-
-
 
 export interface IWithdrawTransactionModel {
   Id: number;
@@ -228,5 +230,5 @@ export class OldMemberViewModel {
   MemNo?: number;
   MemType?: number;
   OldMemNo?: number;
-  AccType?: number
+  AccType?: number;
 }

@@ -17,6 +17,7 @@ export class InterestWithdrawDataModel{
     MemType?:number
     MemRegNo?:number
     MemSubRegNo?:number
+    MemColCode?:number
     PreMobile:string
     MemberName:string
     GLCashCode:string
@@ -42,6 +43,9 @@ export interface InterestWithdrawCreateModel{
     AccountNo?:string
     MemberNo?:string
     VoucherNo?:string
+    MemRegNo?:number
+    MemSubRegNo?:number
+    MemColCode?:number
     TotalAmount?:number
     TrnAmount?:number
     MemType?:number
