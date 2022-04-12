@@ -39,6 +39,7 @@ export class DailyReverseCsTransactionComponent implements OnInit {
 
   getResolvedUrl(route: ActivatedRouteSnapshot): string {
     let url = route.pathFromRoot.map((v) => v.url.map((segment) => segment.toString()).join('/')).join('/');
+    console.log(route.pathFromRoot);
     const queryParam = route.queryParamMap;
     if (queryParam.keys.length > 0) {
       url += '?' + queryParam.keys.map(key => queryParam.getAll(key).map(value => key + '=' + value).join('&')).join('&');
@@ -56,6 +57,7 @@ export class DailyReverseCsTransactionComponent implements OnInit {
 
   ngOnInit(): void {
     this.initializeForm();
+    console.log(this.route.snapshot);
     var urlData = this.getResolvedUrl(this.route.snapshot);
     if(urlData=='booth') this.module = '3'
     else if(urlData=='accounting') this.module = '1';
