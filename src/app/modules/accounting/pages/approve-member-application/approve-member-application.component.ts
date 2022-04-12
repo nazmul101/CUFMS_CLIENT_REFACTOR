@@ -74,6 +74,7 @@ export class ApproveMemberApplicationComponent implements OnInit {
     this.displayApproveData = true;
     this.displayRejectData = false;
     this.memType = data.MemType;
+    this.approveMemberApplicationService.MemType = this.memType;
   }
 
   // Close Verify Application Screen 
@@ -120,14 +121,12 @@ export class ApproveMemberApplicationComponent implements OnInit {
       this.approveMemberApplicationService.setMemberInformation(selectedCode);
       console.log("This is selected code vlaue", selectedCode);
       console.log("This is Application List value", this.applicationList)
-      
+      this.approveMemberApplicationService.NewMemNo = x.NewMemNo;
       setTimeout(() => {
         this.router.navigate(['accounting/auto-new-account-openning/'+this.ApplicationNoApprove]);
       },
         1000);
       this.toastr.success("New MemNo No " + x.NewMemNo ,"Success");
-      
-        
     }, err => {
       this.spinner.hide();
     })
