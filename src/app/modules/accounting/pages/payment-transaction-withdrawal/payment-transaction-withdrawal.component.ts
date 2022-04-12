@@ -155,19 +155,22 @@ export class PaymentTransactionWithdrawalComponent
       .pipe(takeUntil(this.destroy$))
       .subscribe((data) => {
         this.spinner.hide();
+        if (!data.Success) {
+          this.toaster.warning(data.Message);
+          this.paymentWithdrawalForm.controls['AccountTypeId'].setValue(0);
+          this.paymentWithdrawalForm.controls['AccountTypeCode'].setValue('');
+          return;
+        }
+
         this.accountViewModel = data;
-        console.log('This is account view', data);
         this.paymentWithdrawalForm.controls['AccProductGLCode'].setValue(
           data.AccProductGLCode
         );
         this.paymentWithdrawalForm.controls['AccTypeClass'].setValue(
           data.AccTypeClass
         );
-        if (!data.Success) {
-          this.toaster.warning(data.Message);
-          this.paymentWithdrawalForm.controls['AccountTypeId'].setValue(0);
-          this.paymentWithdrawalForm.controls['AccountTypeCode'].setValue('');
-        }
+        document.getElementById(`OldAccountNo`).focus()
+        
       });
   }
 
@@ -191,6 +194,9 @@ export class PaymentTransactionWithdrawalComponent
       this.paymentWithdrawalForm,
       this.viewData
     ).setTransactionType(value);
+    if(value == 1 || value == 3) document.getElementById(`VoucherOrChqNo`).focus()
+    if(value == 47) setTimeout(()=>document.getElementById(`BankCode`).focus(),100)
+    if(value == 48) setTimeout(()=>document.getElementById(`BankChequeNo`).focus(),100)
   }
 
   onOldAccNoChange(): void {
@@ -237,6 +243,22 @@ export class PaymentTransactionWithdrawalComponent
         this.TrnHistory();
       });
   }
+  onEnterOldAccHandler(e: KeyboardEvent){
+    if (e.keyCode != 13) return;
+    if(!this.paymentWithdrawalForm.controls['OldAccountNo'].value){
+      document.getElementById(`ManualAccountNo`).focus()
+      return;
+    }
+  }
+
+  onEnterManualAccHandler(e: KeyboardEvent){
+    if (e.keyCode != 13) return;
+    if(!this.paymentWithdrawalForm.controls['ManualAccountNo'].value){
+      document.getElementById(`MemberNo`).focus()
+      return;
+    }
+  }
+
 
   onMemberChange(): void {
     this.spinner.show();
@@ -253,6 +275,7 @@ export class PaymentTransactionWithdrawalComponent
           this.paymentWithdrawalForm.controls['MemberNo'].setValue('');
           return;
         }
+        document.getElementById(`TransactionTypeCode`).focus()
         this.detailsData = data;
         this.LoanDefaulterList = data.LoanDefaulterList ?? [];
         this.paymentWithdrawalForm.controls['OldAccountNo'].setValue(
@@ -280,6 +303,10 @@ export class PaymentTransactionWithdrawalComponent
       });
   }
 
+  onCheckHandler(){
+    document.getElementById(`BankCode`).focus();
+  }
+
   onBankChange(value: number): void {
     var item = new SelectListFilter().getItem(this.viewData.BankList, value);
     this.paymentWithdrawalForm.controls['BankId'].setValue(
@@ -288,6 +315,7 @@ export class PaymentTransactionWithdrawalComponent
     this.paymentWithdrawalForm.controls['BankCode'].setValue(
       item != null ? item.Id.toString() : ''
     );
+    document.getElementById(`VoucherOrChqNo`).focus();
   }
 
   private getFormValue(): IWithdrawCreate {
@@ -298,53 +326,6 @@ export class PaymentTransactionWithdrawalComponent
   onPayTypeDesEnterHandler(e: KeyboardEvent, i: number, item: FormGroup) {
     if (e.keyCode != 13) return;
     setTimeout(() => document.getElementById(`TrnAmount${0}`).focus(), 100);
-    // var fValue = this.paymentWithdrawalForm.value as IWithdrawCreate;
-    // fValue.AccountDetails = this.detailsData;
-    // fValue.MemType = this.detailsData.MemType;
-    // fValue.CheckTrnWithDrawalValidity = true;
-    // this.spinner.show();
-    // this.pService
-    //   .onVoucherNoChange(fValue)
-    //   .pipe(takeUntil(this.destroy$))
-    //   .subscribe((data: any) => {
-    //     this.spinner.hide();
-    //     if (!data.Success) {
-    //       this.toaster.warning(data.Message);
-    //       this.Transactions.removeAt(0);
-    //       fValue.Transactions.forEach((x) => {
-    //         x.TrnAmount = 0;
-    //         this.addItem(x);
-    //       });
-    //       return;
-    //     }
-    //     this.Transactions.removeAt(0);
-    //     data.Transactions.forEach((x) => {
-    //       this.addItem(x);
-    //       this.paymentWithdrawalForm.controls['TotalAmount'].setValue(
-    //         x.TrnAmount
-    //       );
-    //       var temp = '';
-    //       for (var i = 0; i < this.detailsData.LienAmt.length; i++) {
-    //         if (this.detailsData.LienAmt[i] != ',') {
-    //           temp += this.detailsData.LienAmt[i];
-    //         }
-    //       }
-
-    //       var temp2 = '';
-    //       for (var i = 0; i < this.detailsData.LadgerBalance.length; i++) {
-    //         if (this.detailsData.LadgerBalance[i] != ',') {
-    //           temp2 += this.detailsData.LadgerBalance[i];
-    //         }
-    //       }
-    //       this.ledgerBalance = temp2;
-    //       this.availableAmount = Number(temp) + Number(x.TrnAmount);
-    //       if (data.DivChqBookMSG) this.showModal = true;
-    //       setTimeout(
-    //         () => document.getElementById(`TrnAmount${0}`).focus(),
-    //         100
-    //       );
-    //     });
-    //   });
   }
   onItemChange(i: number, x: IWithdrawTransactionModel): void {
     var fValue = this.paymentWithdrawalForm.value as IWithdrawCreate;
@@ -431,6 +412,9 @@ export class PaymentTransactionWithdrawalComponent
     var fValue = this.paymentWithdrawalForm.value as IWithdrawCreate;
     fValue.AccountDetails = this.detailsData;
     fValue.MemType = this.detailsData.MemType;
+    fValue.MemRegNo = this.detailsData.MemRegNo;
+    fValue.MemSubRegNo = this.detailsData.MemSubRegNo;
+    fValue.MemColCode = this.detailsData.MemColCode;
     this.spinner.show();
     this.pService
       .onVoucherNoChange(fValue)
