@@ -1,6 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { FormArray, FormBuilder, FormControl, FormGroup, Validators } from '@angular/forms';
-import { Router } from '@angular/router';
+import { ActivatedRoute, ActivatedRouteSnapshot, Router } from '@angular/router';
 import { NgxSpinnerService } from 'ngx-spinner';
 import { ToastrService } from 'ngx-toastr';
 import { first } from 'rxjs/operators';
@@ -14,7 +14,7 @@ import { CashDataModel, GLCodeDropDownModel, GvDepositTrnInfoModel, TransactionG
   styleUrls: ['./general-journal-transaction.component.css']
 })
 export class GeneralJournalTransactionComponent implements OnInit {
-
+  module:string = "1";
   TransactionTypeEnum: IdDescription[] = [];
   GLCodeDropDown: GLCodeDropDownModel[] = [];
   GLBankCodeDropDown:GLCodeDropDownModel[] = [];
@@ -30,6 +30,8 @@ export class GeneralJournalTransactionComponent implements OnInit {
   totalCreditAmount: number = 0;
   isDuplicate:boolean =  false;
   public VoucherList: FormArray;
+  showVoucher:boolean = false;
+  ctrlVoucherFlag:number;
   showEdit = false;
   constructor(
     private generalJournalTrnService: GeneralJournalTransactionService,
@@ -37,25 +39,56 @@ export class GeneralJournalTransactionComponent implements OnInit {
     private toaster: ToastrService,
     private spinner: NgxSpinnerService,
     private router: Router,
+    private route: ActivatedRoute,
   ) { }
 
+
+  getResolvedUrl(route: ActivatedRouteSnapshot): string {
+    let url = route.pathFromRoot.map((v) => v.url.map((segment) => segment.toString()).join('/')).join('/');
+    const queryParam = route.queryParamMap;
+    if (queryParam.keys.length > 0) {
+      url += '?' + queryParam.keys.map(key => queryParam.getAll(key).map(value => key + '=' + value).join('&')).join('&');
+    }
+    return this.getModuleName(url);
+  }
+  getModuleName(urlData:any){
+    console.log(urlData)
+    var result = '';
+    for(var i=1;i<urlData.length;i++){
+      if(urlData[i]=='/') return result;
+      result+=urlData[i];
+    }
+  }
+
   ngOnInit(): void {
+    var urlData = this.getResolvedUrl(this.route.snapshot);
+    if(urlData=='booth') this.module = '3'
+    else if(urlData=='accounting') this.module = '1';
     this.isDuplicate = false;
     this.showBank = false;
     this.showCash = false;
     this.showEdit = false;
+    this.showVoucher = false;
     this.initializeForm();
   }
   onPageLoad(){
     this.spinner.show();
-    this.generalJournalTrnService.generalJournalTrnPageNewLoad().pipe(first()).subscribe((x:any)=>{
+    this.generalJournalTrnService.generalJournalTrnPageNewLoad(this.module).pipe(first()).subscribe((x:any)=>{
       console.log(x);
       this.TransactionTypeEnum = x.TrancsactionTypeDropDown;
       this.GLCodeDropDown = x.GLCodeDropDown;
       this.GLBankCodeDropDown = x.GLBankCodeDropDown;
       this.GLCashCodeDropDown = x.GLCashCodeDropDown;
       this.CashDataAll = x.CashDataAll;
+      this.ctrlVoucherFlag = this.CashDataAll.CtrlPrmAutoVchFlag;
+      if(this.ctrlVoucherFlag==1){
+        this.showVoucher = false;
+      }
+      else{
+        this.showVoucher = true;
+      }
       this.GvDepositTransInformation = x.GvDepositTransIformation;
+      this.grneralJournalTransactionForm.controls['GLCashCodeDesc'].setValue(this.GLCashCodeDropDown[0].GLAccDesc);
       this.grneralJournalTransactionForm.controls['GLCashCode'].setValue(this.GLCashCodeDropDown[0].GLAccNo);
       this.TransactionGridViewInfo = x.TransactionGridViewInfo;
       x.GvDepositTransIformation.forEach((data) => {
@@ -85,9 +118,11 @@ export class GeneralJournalTransactionComponent implements OnInit {
       VoucherNo: new FormControl('', [Validators.required]),
       GLCodeDropDown: new FormControl('0'),
       GLCashCode: new FormControl(''),
+      GLCashCodeDesc: new FormControl(''),
       TotalDebitAmount: new FormControl(''),
       TotalCreditAmount: new FormControl(''),
       VoucherList: this.fb.array([]),
+      ModuleNo: new FormControl(''),
     });
     this.onPageLoad();
   }
@@ -132,7 +167,7 @@ export class GeneralJournalTransactionComponent implements OnInit {
         this.toaster.error("Please Enter Cheque Description", "Error");
         this.grneralJournalTransactionForm.controls['GLCodeDropDown'].setValue('0');
       }
-      else if(this.grneralJournalTransactionForm.value.VoucherNo==""){
+      else if(this.grneralJournalTransactionForm.value.VoucherNo=="" && this.showVoucher==true){
         this.toaster.error("Please Enter Voucher No", "Error");
         this.grneralJournalTransactionForm.controls['GLCodeDropDown'].setValue('0');
       }
@@ -164,7 +199,7 @@ export class GeneralJournalTransactionComponent implements OnInit {
         }
       }
     }
-    else if(this.grneralJournalTransactionForm.value.VoucherNo==""){
+    else if(this.grneralJournalTransactionForm.value.VoucherNo=="" && this.showVoucher==true){
       this.toaster.error("Please Enter Voucher No", "Error");
       this.grneralJournalTransactionForm.controls['GLCodeDropDown'].setValue('0');
     }
@@ -206,7 +241,7 @@ export class GeneralJournalTransactionComponent implements OnInit {
           this.grneralJournalTransactionForm.controls['GLCodeDropDown'].setValue('0');
           return;
         }
-        else if(this.grneralJournalTransactionForm.value.VoucherNo==""){
+        else if(this.grneralJournalTransactionForm.value.VoucherNo=="" && this.showVoucher==true){
           this.toaster.error("Please Enter Voucher No", "Error");
           this.grneralJournalTransactionForm.controls['GLCodeDropDown'].setValue('0');
           return;
@@ -216,7 +251,7 @@ export class GeneralJournalTransactionComponent implements OnInit {
           this.grneralJournalTransactionForm.controls['GLCodeDropDown'].setValue('0');
           return;
         }
-    } else if(this.grneralJournalTransactionForm.value.VoucherNo==""){
+    } else if(this.grneralJournalTransactionForm.value.VoucherNo=="" && this.showVoucher==true){
       this.toaster.error("Please Enter Voucher No", "Error");
       this.grneralJournalTransactionForm.controls['GLCodeDropDown'].setValue('0');
       return;
@@ -291,6 +326,8 @@ export class GeneralJournalTransactionComponent implements OnInit {
       }
       else{
         this.grneralJournalTransactionForm.controls['TransactionType'].setValue(event.target.value);
+        this.showBank = false;
+        this.showCash = false;
       }
     }
   }
@@ -442,10 +479,12 @@ export class GeneralJournalTransactionComponent implements OnInit {
   }
 
   allUpdate(){
+    this.grneralJournalTransactionForm.controls['ModuleNo'].setValue(Number(this.module));
     console.log(this.grneralJournalTransactionForm.value);
+    console.log(this.module);
     this.generalJournalTrnService.generalJournalFinalUpdateData(this.grneralJournalTransactionForm.value).pipe(first()).subscribe((x:any)=>{
-      if(x==1){
-        this.toaster.success("Data updated successfully.", "Success");
+      if(x.Success){
+        this.toaster.success(x.Message, "Success");
         this.ngOnInit();
       }
       else{
@@ -486,5 +525,13 @@ export class GeneralJournalTransactionComponent implements OnInit {
   }
   cancelPage(){
     this.ngOnInit();
+  }
+  voucherTransactionChange(){
+    if(this.showVoucher==false){
+      this.showVoucher = true;
+    }
+    else{
+      this.showVoucher = false;
+    }
   }
 }

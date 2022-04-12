@@ -638,9 +638,9 @@ const routes: Routes = [
     path:'inoperative-operative-account-report',
     component:InoperativeOperativeAccountReportComponent,
   },
-  
-  
-  
+
+
+
 ];
 
 @NgModule({

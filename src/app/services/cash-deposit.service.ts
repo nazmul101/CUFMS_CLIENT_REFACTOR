@@ -12,23 +12,23 @@ import { CashDepositInputHelp, CashDepositViewModel, ICashDepositAccountDetails,
   })
   export class CashDepositService {
     readonly apiAction=environment.baseUrl+"Accounting/CashDeposit/";
-    
+
     constructor(private httpClient: HttpClient) { }
-  
+
     public GetInputHelp() {
       return this.httpClient.get<CashDepositInputHelp>(this.apiAction+"GetInputHelpData");
     }
-    
+
     public GetDepositTransactions() {
       return this.httpClient.get<ICashDepositTransactionModel>(this.apiAction+"GetDepositTransactions");
     }
-    
+
     public GetDetailsByOldMemberNo(data:OldMemberViewModel): Observable<OldMemberViewModel> {
       return this.httpClient.post<OldMemberViewModel>(this.apiAction+"GetNewMemberByOldMember",data).pipe(retry(1));
     }
 
-    public GetDetailsByMember(memNo:number): Observable<CashDepositViewModel> {
-      return this.httpClient.get<CashDepositViewModel>(this.apiAction+"GetDetailsByMember?memNo="+memNo).pipe(retry(1));
+    public GetDetailsByMember(memNo:number, module:number): Observable<CashDepositViewModel> {
+      return this.httpClient.get<CashDepositViewModel>(this.apiAction+"GetDetailsByMember?memNo="+memNo+`&moduleNo=`+module).pipe(retry(1));
     }
 
     public GetAccountDetails(accountNo:number): Observable<ICashDepositAccountDetails> {
@@ -62,4 +62,3 @@ import { CashDepositInputHelp, CashDepositViewModel, ICashDepositAccountDetails,
       return this.httpClient.get<IGLCodeChangeResponse>(this.apiAction+"DeleteTran?id="+id).pipe(retry(1));
     }
   }
-  
