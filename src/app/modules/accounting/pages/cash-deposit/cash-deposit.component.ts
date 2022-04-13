@@ -26,14 +26,11 @@ import { CashDepositEventService } from '../../services/cash-deposit-event-servi
 import { IApplicationCommonModel, UserInfo} from 'src/app/Models/Common.model'
 import { Store, select } from '@ngrx/store';
 import { getUserInfo } from 'src/app/selector/user.selectors';
-<<<<<<< HEAD
 import { ReportCommonService } from 'src/app/services/report-common.service';
 import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
 import { ReportCommonModel, ReportKeyValue } from 'src/app/Models/report-common.model';
 import { environment } from 'src/environments/environment';
-=======
 import { ActivatedRoute, ActivatedRouteSnapshot } from '@angular/router';
->>>>>>> 3472a2862953cb49996e650b3abc9a7f25e5716b
 
 @Component({
   selector: 'app-cash-deposit',
@@ -69,12 +66,9 @@ export class CashDepositComponent implements OnInit, OnDestroy {
     private pService: CashDepositService,
     private spinner: NgxSpinnerService,
     private store: Store,
-<<<<<<< HEAD
     private sanitizer: DomSanitizer,
     private aService:ReportCommonService,
-=======
     private route: ActivatedRoute,
->>>>>>> 3472a2862953cb49996e650b3abc9a7f25e5716b
   ) {
     this.accountDetailsData = {
       Success: true,
