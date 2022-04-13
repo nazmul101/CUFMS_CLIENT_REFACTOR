@@ -26,6 +26,10 @@ import { CashDepositEventService } from '../../services/cash-deposit-event-servi
 import { IApplicationCommonModel, UserInfo} from 'src/app/Models/Common.model'
 import { Store, select } from '@ngrx/store';
 import { getUserInfo } from 'src/app/selector/user.selectors';
+import { ReportCommonService } from 'src/app/services/report-common.service';
+import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
+import { ReportCommonModel, ReportKeyValue } from 'src/app/Models/report-common.model';
+import { environment } from 'src/environments/environment';
 
 @Component({
   selector: 'app-cash-deposit',
@@ -36,12 +40,16 @@ export class CashDepositComponent implements OnInit, OnDestroy {
   cashDepositForm: FormGroup;
   commonData : IApplicationCommonModel;
   UserData: UserInfo;
+  private reportModel: ReportCommonModel=new ReportCommonModel();
+  ApplicationNoReject: any;
+  iFrameUrl: SafeResourceUrl;
   private destroy$: Subject<void> = new Subject<void>();
   public inputHelpData: CashDepositInputHelp = new CashDepositInputHelp();
   public detailsData: CashDepositViewModel = new CashDepositViewModel();
   public accountDetailsData: ICashDepositAccountDetails;
   public DepositedAccountList: FormArray;
   showModal: boolean = false;
+  displayIFrame = false;
   showPensionMessage: boolean = false;
   uniq_values = [];
   orginal_data: any[] = [];
@@ -55,10 +63,16 @@ export class CashDepositComponent implements OnInit, OnDestroy {
     private toaster: ToastrService,
     private pService: CashDepositService,
     private spinner: NgxSpinnerService,
-    private store: Store
+    private store: Store,
+    private sanitizer: DomSanitizer,
+    private aService:ReportCommonService,
   ) {
     this.accountDetailsData = {
       Success: true,
+    };
+    { 
+      this.reportModel.ReportName="rptMCsGenerateVchWiseTransaction02";
+      this.reportModel.Values=[]; 
     };
   }
 
@@ -497,4 +511,50 @@ export class CashDepositComponent implements OnInit, OnDestroy {
   viewTransaction(){
 
   }
+
+  
+  public getReportToken = () => {
+  
+    this.spinner.show();
+    this.setParameter();
+    this.displayIFrame = true;
+    console.log(this.reportModel);
+    this.aService
+      .getReportToken(this.reportModel)
+      .pipe(takeUntil(this.destroy$))
+      .subscribe(
+        (x) => {
+          this.setIframe(x);
+          this.spinner.hide();
+        },
+        (err) => {
+          this.spinner.hide();
+        }
+      );
+    // }
+  };
+  private setParameter(): void {
+    var fValue = this.cashDepositForm.value;
+    this.reportModel.Values = [];
+    console.log("PushedVaalue:",fValue.MemberNo)
+    this.reportModel.Values.push(
+      new ReportKeyValue('MemberNo',fValue.MemberNo),
+      
+    );
+  
+  }
+  
+    private setIframe=(x:any)=>{
+      var frame = document.querySelector('iframe');
+      frame.contentWindow.postMessage("message", '*');
+  
+      var iFramePath =environment.reportUrl + 'id=' + x.id +'&token=' + x.token;
+      console.log("IFraame",iFramePath)
+      this.iFrameUrl = this.sanitizer.bypassSecurityTrustResourceUrl(
+        iFramePath
+      );
+    }
+
+
+
 }
