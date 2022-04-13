@@ -22,6 +22,7 @@ export class CashDepositViewModel {
     VoucherNo: string;
     AccountGroupList: ICashDepositTransactionModel[];
     DepositTransactions: ICashDepositTransactionModel[];
+    ModuleNo?: number;
 }
 
 export class OldMemberViewModel {

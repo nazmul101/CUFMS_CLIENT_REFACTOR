@@ -26,10 +26,14 @@ import { CashDepositEventService } from '../../services/cash-deposit-event-servi
 import { IApplicationCommonModel, UserInfo} from 'src/app/Models/Common.model'
 import { Store, select } from '@ngrx/store';
 import { getUserInfo } from 'src/app/selector/user.selectors';
+<<<<<<< HEAD
 import { ReportCommonService } from 'src/app/services/report-common.service';
 import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
 import { ReportCommonModel, ReportKeyValue } from 'src/app/Models/report-common.model';
 import { environment } from 'src/environments/environment';
+=======
+import { ActivatedRoute, ActivatedRouteSnapshot } from '@angular/router';
+>>>>>>> 3472a2862953cb49996e650b3abc9a7f25e5716b
 
 @Component({
   selector: 'app-cash-deposit',
@@ -37,6 +41,7 @@ import { environment } from 'src/environments/environment';
   styleUrls: ['./cash-deposit.component.css'],
 })
 export class CashDepositComponent implements OnInit, OnDestroy {
+  module:string = "1";
   cashDepositForm: FormGroup;
   commonData : IApplicationCommonModel;
   UserData: UserInfo;
@@ -64,8 +69,12 @@ export class CashDepositComponent implements OnInit, OnDestroy {
     private pService: CashDepositService,
     private spinner: NgxSpinnerService,
     private store: Store,
+<<<<<<< HEAD
     private sanitizer: DomSanitizer,
     private aService:ReportCommonService,
+=======
+    private route: ActivatedRoute,
+>>>>>>> 3472a2862953cb49996e650b3abc9a7f25e5716b
   ) {
     this.accountDetailsData = {
       Success: true,
@@ -76,7 +85,27 @@ export class CashDepositComponent implements OnInit, OnDestroy {
     };
   }
 
+  getResolvedUrl(route: ActivatedRouteSnapshot): string {
+    let url = route.pathFromRoot.map((v) => v.url.map((segment) => segment.toString()).join('/')).join('/');
+    const queryParam = route.queryParamMap;
+    if (queryParam.keys.length > 0) {
+      url += '?' + queryParam.keys.map(key => queryParam.getAll(key).map(value => key + '=' + value).join('&')).join('&');
+    }
+    return this.getModuleName(url);
+  }
+  getModuleName(urlData:any){
+    console.log(urlData)
+    var result = '';
+    for(var i=1;i<urlData.length;i++){
+      if(urlData[i]=='/') return result;
+      result+=urlData[i];
+    }
+  }
+
   ngOnInit(): void {
+    var urlData = this.getResolvedUrl(this.route.snapshot);
+    if(urlData=='booth') this.module = '3'
+    else if(urlData=='accounting') this.module = '1';
     this.store.pipe(select(getUserInfo)).subscribe((userInfo: UserInfo)=>{
       this.UserData = userInfo
     })
@@ -104,6 +133,7 @@ export class CashDepositComponent implements OnInit, OnDestroy {
       RefundAmount: new FormControl(0),
       TrnMode: new FormControl(0),
       DepositedAccountList: this.fb.array([]),
+      ModuleNo: new FormControl(''),
     });
     // this.addItem(new MemberGroupAccount());
   }
@@ -142,6 +172,7 @@ export class CashDepositComponent implements OnInit, OnDestroy {
     this.cashDepositForm.controls['GLCodeHelp'].setValue(false);
     this.detailsData.GLCashCode = this.inputHelpData.UserCashCode;
     this.detailsData.VoucherNo = this.cashDepositForm.value.VoucherNo;
+    this.detailsData.ModuleNo = Number(this.module);
     var isDup = false;
     if (this.detailsData.DepositTransactions.length > 1) {
       var selectedCode = this.uniq_values.find((p) => p.AccNo == x.AccNo);
@@ -158,6 +189,7 @@ export class CashDepositComponent implements OnInit, OnDestroy {
     }
     if (isDup == false) {
       this.spinner.show();
+
       this.pService
         .SelectAccountFromHelp(this.detailsData)
         .pipe(takeUntil(this.destroy$))
@@ -288,7 +320,7 @@ export class CashDepositComponent implements OnInit, OnDestroy {
         this.cashDepositForm.controls['MemberNo'].setValue(data.MemNo);
         this.spinner.show();
         this.pService
-          .GetDetailsByMember(data.MemNo)
+          .GetDetailsByMember(data.MemNo, Number(this.module))
           .pipe(takeUntil(this.destroy$))
           .subscribe((data) => {
             this.spinner.hide();
@@ -312,7 +344,7 @@ export class CashDepositComponent implements OnInit, OnDestroy {
     this.spinner.show();
     var fValue = this.cashDepositForm.value;
     this.pService
-      .GetDetailsByMember(fValue.MemberNo)
+      .GetDetailsByMember(fValue.MemberNo, Number(this.module))
       .pipe(takeUntil(this.destroy$))
       .subscribe((data) => {
         this.spinner.hide();
@@ -427,7 +459,7 @@ export class CashDepositComponent implements OnInit, OnDestroy {
       });
   }
 
-  
+
   PensionModalYes() {
     this.showPensionMessage = false;
   }
@@ -487,6 +519,7 @@ export class CashDepositComponent implements OnInit, OnDestroy {
       this.toaster.warning('Please fill all the required field!');
       return;
     }
+    this.cashDepositForm.controls['ModuleNo'].setValue(this.module);
     this.spinner.show();
     var fValue = this.cashDepositForm.value;
     fValue.DepositedAccountList = this.detailsData.DepositTransactions;

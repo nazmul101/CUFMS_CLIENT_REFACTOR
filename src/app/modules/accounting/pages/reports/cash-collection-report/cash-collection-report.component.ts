@@ -428,31 +428,34 @@ export class CashCollectionReportComponent implements OnInit, OnDestroy {
       this.reportModel.ReportName = 'rptMCsGenerateCashCollectionListByMemNo';
     }
     if (fValue.rbRptOption === '1' && fValue.rbSrlNoWise === '2') {
-     // this.reportModel.ReportName = 'CashCollectionListByIDWise';
-     this.reportModel.ReportName = 'rptMCsGenerateCashCollectionListByIDWise';
+      // this.reportModel.ReportName = 'CashCollectionListByIDWise';
+      this.reportModel.ReportName = 'rptMCsGenerateCashCollectionListByIDWise';
     }
     if (fValue.rbRptOption === '1' && fValue.rbSrlNoWise === '3') {
       this.reportModel.ReportName = 'rptMCsGenerateCashCollectionListByAccNo';
     }
     if (fValue.rbRptOption === '1' && fValue.rbSrlNoWise === '4') {
-      this.reportModel.ReportName = 'CashCollectionListByAccNo';
+      this.reportModel.ReportName = 'rptMCsGenerateCashCollectionListByAccNo';
     }
     if (fValue.rbRptOption === '1' && fValue.rbSrlNoWise === '5') {
-      this.reportModel.ReportName = 'CashCollectionListByDate';
+      this.reportModel.ReportName = 'rptMCsGenerateCashCollectionListByDate';
     }
 
     if (fValue.rbRptOption === '2') {
-      this.reportModel.ReportName = 'CashCollectionSummaryListByAccType';
+      this.reportModel.ReportName =
+        'rptMCsGenerateCashCollectionSummaryListByAccType';
     }
     if (fValue.rbRptOption === '3') {
       this.reportModel.ReportName =
-        'CashCollectionSummaryListByAccTypeWithColl';
+        'rptMCsGenerateCashCollectionSummaryListByAccTypeWithColl';
     }
     if (fValue.rbRptOption === '4') {
-      this.reportModel.ReportName = 'CashCollectionSummaryListByCollector';
+      this.reportModel.ReportName =
+        'rptMCsGenerateCashCollectionSummaryListByCollector';
     }
     if (fValue.rbRptOption === '5') {
-      this.reportModel.ReportName = 'CashCollectionSummaryListByIDNo';
+      this.reportModel.ReportName =
+        'rptMCsGenerateCashCollectionSummaryListByIDNo';
     }
 
     this.reportModel.Values.push(
