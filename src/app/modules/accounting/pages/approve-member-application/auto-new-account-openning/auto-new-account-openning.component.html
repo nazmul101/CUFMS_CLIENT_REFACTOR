@@ -20,8 +20,8 @@
           <td>{{ item.Description }}</td>
           <td>
             <select formControlName="intFlag">
-              <option value="0">Give Interest</option>
-              <option value="1">Not Interest</option>
+              <option value="1">Give Interest</option>
+              <option value="2">Not Interest</option>
             </select>
           </td>
           <td>
@@ -52,19 +52,15 @@
           <td>{{ item.AccType }}</td>
           <td>{{ item.Description }}</td>
           <td>
-            <select>
-              <option
-                *ngFor="let itemOfInt of intCalculationInfo"
-                [value]="itemOfInt.Id"
-              >
-                {{ itemOfInt.Description }}
-              </option>
+            <select formControlName="intFlag">
+              <option value="1">Give Interest</option>
+              <option value="2">Not Interest</option>
             </select>
           </td>
           <td>
-            <select>
-              <option selected>No</option>
-              <option value="">Yes</option>
+            <select formControlName="smsFlag">
+              <option value="0">No</option>
+              <option value="1">Yes</option>
             </select>
           </td>
           <td><input type="text" /></td>
@@ -98,18 +94,14 @@
           <td>{{ item.Description }}</td>
           <td>
             <select disabled>
-              <option
-                *ngFor="let itemOfInt of intCalculationInfo"
-                [value]="itemOfInt.Id"
-              >
-                {{ itemOfInt.Description }}
-              </option>
+              <option value="1">Give Interest</option>
+              <option value="2">Not Interest</option>
             </select>
           </td>
           <td>
             <select disabled>
-              <option selected>No</option>
-              <option value="">Yes</option>
+              <option selected value="0">No</option>
+              <option value="1">Yes</option>
             </select>
           </td>
           <td><input type="text" disabled /></td>
@@ -120,7 +112,7 @@
               class="btn nominee__btn"
               type="button"
               value="{{ item.NewAccNo }}"
-              (click)="callNomineeModal($event)"
+              (click)="callNomineeModal(item)"
             >
               Nominee
             </button>

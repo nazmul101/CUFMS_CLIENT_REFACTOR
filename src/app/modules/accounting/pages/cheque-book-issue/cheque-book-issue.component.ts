@@ -195,6 +195,8 @@ export class ChequeBookIssueComponent implements OnInit {
       );
   };
 
+
+  //need to work module here
   PreviousChqBook = () => {
     let data = new CheckBookIssueModel();
     data.MemType = this.memInfoList[0].MemType;
@@ -228,6 +230,8 @@ export class ChequeBookIssueComponent implements OnInit {
       );
   };
 
+
+  // need to work module here
   CheckBtnState = (event: any) => {
     this.showModal = false;
     console.log(event.target.value);

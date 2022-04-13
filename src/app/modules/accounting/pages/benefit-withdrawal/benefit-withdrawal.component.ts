@@ -19,10 +19,10 @@ import {
   InterestWithdrawCreateModel,
   InterestWithdrawDataModel,
   InterestWithdrawInputHelp,
-  OldMemberViewModel
+  OldMemberViewModel,
 } from '../../models/interest-withdrawal.model';
 import { ImageProcessingService } from 'src/app/services/image-processing.service';
-import { UserInfo} from 'src/app/Models/Common.model'
+import { UserInfo } from 'src/app/Models/Common.model';
 import { Store, select } from '@ngrx/store';
 import { getUserInfo } from 'src/app/selector/user.selectors';
 
@@ -57,9 +57,9 @@ export class BenefitWithdrawalComponent implements OnInit, OnDestroy {
   }
 
   ngOnInit(): void {
-    this.store.pipe(select(getUserInfo)).subscribe((userInfo: UserInfo)=>{
-      this.UserData = userInfo
-    })
+    this.store.pipe(select(getUserInfo)).subscribe((userInfo: UserInfo) => {
+      this.UserData = userInfo;
+    });
     this.initializeForm();
     this.getInputHelp();
   }
@@ -99,6 +99,42 @@ export class BenefitWithdrawalComponent implements OnInit, OnDestroy {
       .subscribe((data) => {
         this.inputHelpData = data;
         this.spinner.hide();
+      });
+  }
+
+  onAccountTypeChange(value: number): void {
+    this.spinner.show();
+    var item = new SelectListFilter().getItem(
+      this.inputHelpData.AccountTypeList,
+      value
+    );
+    this.interestWithdrawalForm.controls['AccountTypeId'].setValue(
+      item != null ? item.Id : 0
+    );
+    this.interestWithdrawalForm.controls['AccountTypeCode'].setValue(
+      item != null ? item.Id.toString() : ''
+    );
+
+    var fValue = this.interestWithdrawalForm.value;
+    this.pService
+      .OnAccountTypeChange(fValue)
+      .pipe(takeUntil(this.destroy$))
+      .subscribe((data) => {
+        this.spinner.hide();
+        if (!data.Success) {
+          this.toaster.warning(data.Message);
+          this.interestWithdrawalForm.controls['AccountTypeId'].setValue(0);
+          this.interestWithdrawalForm.controls['AccountTypeCode'].setValue('');
+          return;
+        }
+        document.getElementById(`OldAccountNo`).focus();
+        this.accountViewModel = data;
+        this.interestWithdrawalForm.controls['AccProductGLCode'].setValue(
+          data.AccProductGLCode
+        );
+        this.interestWithdrawalForm.controls['AccTypeClass'].setValue(
+          data.AccTypeClass
+        );
       });
   }
 
@@ -144,6 +180,22 @@ export class BenefitWithdrawalComponent implements OnInit, OnDestroy {
       });
   }
 
+  onEnterOldAccHandler(e: KeyboardEvent){
+    if (e.keyCode != 13) return;
+    if(!this.interestWithdrawalForm.controls['OldAccountNo'].value){
+      document.getElementById(`ManualAccountNo`).focus()
+      return;
+    }
+  }
+
+  onEnterManualAccHandler(e: KeyboardEvent){
+    if (e.keyCode != 13) return;
+    if(!this.interestWithdrawalForm.controls['ManualAccountNo'].value){
+      document.getElementById(`MemberNo`).focus()
+      return;
+    }
+  }
+
   onMemberChange(): void {
     this.spinner.show();
     var fValue = this.interestWithdrawalForm.value;
@@ -158,12 +210,38 @@ export class BenefitWithdrawalComponent implements OnInit, OnDestroy {
           return;
         }
         this.detailsData = data;
+        if(!data.HasMultipleAccount) document.getElementById(`VoucherNo`).focus();
         this.interestWithdrawalForm.controls['MemType'].setValue(data.MemType);
-        this.interestWithdrawalForm.controls['OldAccountNo'].setValue(data.OldAccountNo);
+        this.interestWithdrawalForm.controls['OldAccountNo'].setValue(
+          data.OldAccountNo
+        );
         this.accountDetailsData = data.AccountDetails;
         this.interestWithdrawalForm.controls['AccountNo'].setValue(
           data.AccountDetails.AccountNo
         );
+      });
+  }
+
+  onAccountNoSelect(value: string): void {
+    this.spinner.show();
+    this.pService
+      .GetAccountDetails(value)
+      .pipe(takeUntil(this.destroy$))
+      .subscribe((data) => {
+        this.spinner.hide();
+        if(!data.Success){
+          this.toaster.warning(data.Message);
+          return;
+        }
+        this.accountDetailsData = data;
+        this.interestWithdrawalForm.controls['AccountNo'].setValue(
+          data.AccountNo
+        );
+        this.interestWithdrawalForm.controls['OldAccountNo'].setValue(
+          data.OldAccountNo
+        );
+        this.detailsData.HasMultipleAccount = false;
+        document.getElementById(`VoucherNo`).focus();
       });
   }
 
@@ -178,41 +256,9 @@ export class BenefitWithdrawalComponent implements OnInit, OnDestroy {
         if (!data.Success) {
           this.interestWithdrawalForm.controls['VoucherNo'].setValue('');
           this.toaster.warning(data.Message);
+          return;
         }
-      });
-  }
-
-  onAccountTypeChange(value: number): void {
-    this.spinner.show();
-    var item = new SelectListFilter().getItem(
-      this.inputHelpData.AccountTypeList,
-      value
-    );
-    this.interestWithdrawalForm.controls['AccountTypeId'].setValue(
-      item != null ? item.Id : 0
-    );
-    this.interestWithdrawalForm.controls['AccountTypeCode'].setValue(
-      item != null ? item.Id.toString() : ''
-    );
-
-    var fValue = this.interestWithdrawalForm.value;
-    this.pService
-      .OnAccountTypeChange(fValue)
-      .pipe(takeUntil(this.destroy$))
-      .subscribe((data) => {
-        this.spinner.hide();
-        this.accountViewModel = data;
-        this.interestWithdrawalForm.controls['AccProductGLCode'].setValue(
-          data.AccProductGLCode
-        );
-        this.interestWithdrawalForm.controls['AccTypeClass'].setValue(
-          data.AccTypeClass
-        );
-        if (!data.Success) {
-          this.toaster.warning(data.Message);
-          this.interestWithdrawalForm.controls['AccountTypeId'].setValue(0);
-          this.interestWithdrawalForm.controls['AccountTypeCode'].setValue('');
-        }
+        document.getElementById(`TransactionTypeCode`).focus()
       });
   }
 
@@ -228,7 +274,13 @@ export class BenefitWithdrawalComponent implements OnInit, OnDestroy {
       item != null ? item.Id.toString() : ''
     );
     var fValue = this.getFormValue();
-    if (fValue.TransactionTypeCode == 48) return;
+    fValue.MemRegNo = this.detailsData.MemRegNo;
+    fValue.MemSubRegNo = this.detailsData.MemSubRegNo;
+    fValue.MemColCode = this.detailsData.MemColCode;
+    if (fValue.TransactionTypeCode == 48){
+      setTimeout(()=> document.getElementById(`BankChequeNo`).focus(),100)
+      return;
+    }
     this.spinner.show();
     this.pService
       .OnTransTypeChange(fValue)
@@ -242,35 +294,28 @@ export class BenefitWithdrawalComponent implements OnInit, OnDestroy {
         this.detailsData.Transactions = data.Transactions;
         this.ReloadTransactions(data.Transactions);
         this.TrnAmount = data.Transactions[0].TrnAmount;
-        setTimeout(()=> document.getElementById(`PayTypeDes${0}`).focus(),100)
+        setTimeout(
+          () => document.getElementById(`PayTypeDes${0}`).focus(),
+          100
+        );
       });
   }
 
-  onPayTypeDesEnterHandler(e: KeyboardEvent, i: number, item: FormGroup){
+  onPayTypeDesEnterHandler(e: KeyboardEvent, i: number, item: FormGroup) {
     if (e.keyCode != 13) return;
     setTimeout(() => document.getElementById(`TrnAmount${0}`).focus(), 100);
   }
-  onAccountNoSelect(value: string): void {
-    this.spinner.show();
-    this.pService
-      .GetAccountDetails(value)
-      .pipe(takeUntil(this.destroy$))
-      .subscribe((data) => {
-        this.spinner.hide();
-        this.accountDetailsData = data;
-        this.interestWithdrawalForm.controls['AccountNo'].setValue(data.AccountNo);
-        this.interestWithdrawalForm.controls['OldAccountNo'].setValue(data.OldAccountNo);
-        this.detailsData.HasMultipleAccount = false;
-      });
-  }
 
   private getFormValue(): InterestWithdrawCreateModel {
-    var fValue = this.interestWithdrawalForm
-      .value as InterestWithdrawCreateModel;
+    var fValue = this.interestWithdrawalForm.value as InterestWithdrawCreateModel;
     fValue.AccProvisionMode = this.accountViewModel.AccProvisionMode;
     fValue.Transactions = this.detailsData.Transactions;
     fValue.AccountDetails = this.accountDetailsData;
     return fValue;
+  }
+
+  onCheckHandler(){
+    document.getElementById(`BankCode`).focus();
   }
 
   onBankChange(value: number): void {
@@ -284,6 +329,28 @@ export class BenefitWithdrawalComponent implements OnInit, OnDestroy {
     this.interestWithdrawalForm.controls['BankCode'].setValue(
       item != null ? item.Id.toString() : ''
     );
+    var fValue = this.getFormValue();
+    fValue.MemRegNo = this.detailsData.MemRegNo;
+    fValue.MemSubRegNo = this.detailsData.MemSubRegNo;
+    fValue.MemColCode = this.detailsData.MemColCode;
+    this.spinner.show();
+    this.pService
+      .OnTransTypeChange(fValue)
+      .pipe(takeUntil(this.destroy$))
+      .subscribe((data) => {
+        this.spinner.hide();
+        if (!data.Success) {
+          this.toaster.warning(data.Message);
+          return;
+        }
+        this.detailsData.Transactions = data.Transactions;
+        this.ReloadTransactions(data.Transactions);
+        this.TrnAmount = data.Transactions[0].TrnAmount;
+        setTimeout(
+          () => document.getElementById(`PayTypeDes${0}`).focus(),
+          100
+        );
+      });
   }
 
   public addItem(x: IInterestTransactionModel): void {
@@ -332,7 +399,6 @@ export class BenefitWithdrawalComponent implements OnInit, OnDestroy {
     fValue.Transactions[i].PayTypeDes = item.PayTypeDes;
     fValue.Transactions[i].TrnAmount = item.TrnAmount;
     fValue.TrnAmount = this.TrnAmount;
-    console.log('values===', fValue);
     console.log(
       'this.detailsData.Transactions===',
       this.detailsData.Transactions
@@ -355,7 +421,7 @@ export class BenefitWithdrawalComponent implements OnInit, OnDestroy {
       });
   }
 
-  onCreate(): void {
+  onUpdate(): void {
     if (this.interestWithdrawalForm.invalid) {
       this.toaster.warning('Please fill all the required field!');
       return;

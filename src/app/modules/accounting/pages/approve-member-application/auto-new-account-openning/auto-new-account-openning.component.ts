@@ -1,3 +1,4 @@
+import { AccType } from './../../../../Models/HoseKeepingModel';
 import { Component, HostListener, OnInit } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { Router } from '@angular/router';
@@ -92,8 +93,8 @@ export class AutoNewAccountOpenningComponent implements OnInit {
   private initializeForm() {
       (this.autoAccForm = new FormGroup({
         oldAcc: new FormControl(''),
-        intFlag: new FormControl('0'),
-        smsFlag: new FormControl('1'),
+        intFlag: new FormControl('1'),
+        smsFlag: new FormControl('0'),
       }));
   }
   // Prevent for reload and close screen
@@ -153,6 +154,7 @@ export class AutoNewAccountOpenningComponent implements OnInit {
       .subscribe(
         (x: any[]) => {
           this.spinner.hide();
+          console.log("This is get value", x);
           this.accTypeMemberInfo = x;
           this.newAccTypeMemberInfo = x;
         },
@@ -331,7 +333,9 @@ export class AutoNewAccountOpenningComponent implements OnInit {
   };
 
   callNomineeModal(event:any) {
-    this.approveMemberApplicationService.nomineeAccNo = event.target.value;
+    console.log("this is nomiee",event);
+    this.approveMemberApplicationService.nomineeAccNo = event.NewAccNo;
+    this.approveMemberApplicationService.AccType = event.AccType;
     const modalRef = this.modalService.open(AddNomineeComponent,
       { size: 'lg', backdrop: 'static', keyboard: false, windowClass:'my-modal' });
   }

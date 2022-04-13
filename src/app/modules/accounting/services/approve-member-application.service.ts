@@ -9,6 +9,9 @@ import { MemberAutoAccountOpeningModel } from '../models/member-application.mode
 export class ApproveMemberApplicationService {
   memberInformation = [];
   nomineeAccNo:string;
+  NewMemNo:number;
+  MemType:number;
+  AccType: number;
 
   constructor(private httpClient: HttpClient) { }
 
@@ -66,11 +69,19 @@ export class ApproveMemberApplicationService {
     return this.httpClient.post(createUrl(`Accounting/MemberApplicationApprove/TempNomineeAdd`), body);
   }
 
-  public getNomineeInfo() {
-    return this.httpClient.get(createUrl(`Accounting/MemberApplicationApprove/GetNomineeList`));
+  public getNomineeInfo(data:any) {
+    return this.httpClient.get(createUrl(`Accounting/MemberApplicationApprove/GetNomineeList?MemNo=`+data));
   }
 
   public updateNomineeInfo(body){
     return this.httpClient.post(createUrl(`Accounting/MemberApplicationApprove/NomineeUpdate`), body);
+  }
+
+  public deleteNomineeInfo(data:any) {
+    return this.httpClient.get(createUrl(`Accounting/MemberApplicationApprove/NomineeDelete?Id=`+data));
+  }
+
+  public SameAdd(data:any) {
+    return this.httpClient.get(createUrl(`Accounting/MemberApplicationApprove/SameAdd?MemNo=`+data));
   }
 }
