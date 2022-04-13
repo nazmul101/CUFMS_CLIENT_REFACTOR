@@ -15,6 +15,7 @@ export class EncashmentDataModel{
     MemType?:number
     MemRegNo?:number
     MemSubRegNo?:number
+    MemColCode?:number
     PreMobile:string
     MemberName:string
     GLCashCode:string
@@ -40,6 +41,9 @@ export interface EncashmentCreateModel{
     AccountNo?:string
     MemberNo?:string
     VoucherNo?:string
+    MemRegNo?:number
+    MemSubRegNo?:number
+    MemColCode?:number
     TotalAmount?:number
     MemType?:number
     AccProductGLCode?:number

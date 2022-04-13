@@ -25,17 +25,17 @@
                 <div *ngIf="inputHelpData.ShowOldAccNo" class="form-group row">
                   <label class="col-md-3 col-form-label">Old A/c No.:</label>
                   <div class="col-md-2">
-                      <input type="text" class="form-control" formControlName="OldAccountNo" (change)="onOldAccNoChange()">
+                      <input id="OldAccountNo" type="text" class="form-control" formControlName="OldAccountNo" (change)="onOldAccNoChange()" (keydown)="onEnterOldAccHandler($event)">
                   </div>
                   <label class="col-md-2 col-form-label">Manual A/c No.:</label>
                   <div class="col-md-2">
-                      <input type="text" class="form-control" formControlName="ManualAccountNo">
+                      <input id="ManualAccountNo" type="text" class="form-control" formControlName="ManualAccountNo"(keydown)="onEnterManualAccHandler($event)" >
                   </div>
                 </div>
                 <div class="form-group row">
                     <label class="col-md-3 col-form-label">Member No. :<span class="text-danger">*</span></label>
                     <div class="col-md-2">
-                      <input type="text" class="form-control" formControlName="MemberNo" (change)="onMemberChange()">
+                      <input id="MemberNo" type="text" class="form-control" formControlName="MemberNo" (change)="onMemberChange()">
                     </div>
                     <label class="col-md-4 col-form-label">{{detailsData.MemberName}}</label>
                   </div>
@@ -52,14 +52,14 @@
               <div *ngIf="!UserData?.AutoVchflag" class="form-group row">
                 <label class="col-md-3 col-form-label">Voucher No. :<span class="text-danger">*</span></label>
                 <div class="col-md-2">
-                  <input type="text" class="form-control" formControlName="VoucherNo" (change)="OnVoucherNoChange()">
+                  <input id="VoucherNo" type="text" class="form-control" formControlName="VoucherNo" (change)="OnVoucherNoChange()">
                 </div>
               </div>
   
               <div class="form-group row">
                 <label class="col-md-3 col-form-label">Transaction Type:</label>
                 <div class="col-md-2">
-                  <input type="text" class="form-control" formControlName="TransactionTypeCode"  (change)="onTransTypeChange(EncashmentForm.value.TransactionTypeCode)">
+                  <input id="TransactionTypeCode" type="text" class="form-control" formControlName="TransactionTypeCode"  (change)="onTransTypeChange(EncashmentForm.value.TransactionTypeCode)">
                 </div>
                 <div class="col-md-4">
                   <select class="form-control" formControlName="TransactionTypeId"  (change)="onTransTypeChange(EncashmentForm.value.TransactionTypeId)">
@@ -74,14 +74,14 @@
               <div class="form-group row" *ngIf="EncashmentForm.value.TransactionTypeId==48">
                 <label class="col-md-3 col-form-label">Bank Chq. No. :</label>
                 <div class="col-md-2">
-                  <input type="text" class="form-control" formControlName="BankChequeNo">
+                  <input id="BankChequeNo" type="text" class="form-control" formControlName="BankChequeNo" (change)="onCheckHandler()">
                 </div>
               </div>
 
               <div class="form-group row" *ngIf="EncashmentForm.value.TransactionTypeId==48">
                 <label class="col-md-3 col-form-label">GL Bank Code:</label>
                 <div class="col-md-2">
-                  <input type="text" class="form-control" formControlName="BankCode"  (change)="onBankChange(EncashmentForm.value.BankCode)">
+                  <input id="BankCode" type="text" class="form-control" formControlName="BankCode"  (change)="onBankChange(EncashmentForm.value.BankCode)">
                 </div>
                 <div class="col-md-6">
                   <select class="form-control" formControlName="BankId"  (change)="onBankChange(EncashmentForm.value.BankId)">
@@ -166,7 +166,7 @@
                 </div>
                 <div class="form-group row">
                   <div class="col-md-2">
-                    <button type="button" class="btn btn-primary" (click)="onCreate()">Submit</button>
+                    <button type="button" class="btn btn-primary" (click)="onUpdate()">Update</button>
                   </div>
                   <div class="col-md-3">
                     <button

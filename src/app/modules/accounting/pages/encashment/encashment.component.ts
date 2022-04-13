@@ -19,10 +19,10 @@ import {
   IEncashmentAccountDetails,
   EncashmentCreateModel,
   IEncashmentTransactionModel,
-  OldMemberViewModel
+  OldMemberViewModel,
 } from '../../models/encashment.model';
 import { ImageProcessingService } from 'src/app/services/image-processing.service';
-import { UserInfo} from 'src/app/Models/Common.model'
+import { UserInfo } from 'src/app/Models/Common.model';
 import { Store, select } from '@ngrx/store';
 import { getUserInfo } from 'src/app/selector/user.selectors';
 @Component({
@@ -53,9 +53,9 @@ export class EncashmentComponent implements OnInit {
   }
 
   ngOnInit(): void {
-    this.store.pipe(select(getUserInfo)).subscribe((userInfo: UserInfo)=>{
-      this.UserData = userInfo
-    })
+    this.store.pipe(select(getUserInfo)).subscribe((userInfo: UserInfo) => {
+      this.UserData = userInfo;
+    });
     this.initializeForm();
     this.getInputHelp();
   }
@@ -113,7 +113,9 @@ export class EncashmentComponent implements OnInit {
   }
   private CalculateAmount(): void {
     let totalAmount = 0;
-    totalAmount = this.detailsData.Transactions[3].TrnAmount + this.detailsData.Transactions[4].TrnAmount;
+    totalAmount =
+      this.detailsData.Transactions[3].TrnAmount +
+      this.detailsData.Transactions[4].TrnAmount;
     this.detailsData.TotalAmount = totalAmount;
     this.EncashmentForm.controls['TotalAmount'].setValue(totalAmount);
   }
@@ -132,6 +134,43 @@ export class EncashmentComponent implements OnInit {
     fValue.Transactions = this.detailsData.Transactions;
     fValue.AccountDetails = this.accountDetailsData;
     return fValue;
+  }
+
+  onAccountTypeChange(value: number): void {
+    this.spinner.show();
+    var item = new SelectListFilter().getItem(
+      this.inputHelpData.AccountTypeList,
+      value
+    );
+    this.EncashmentForm.controls['AccountTypeId'].setValue(
+      item != null ? item.Id : 0
+    );
+    this.EncashmentForm.controls['AccountTypeCode'].setValue(
+      item != null ? item.Id.toString() : ''
+    );
+
+    var fValue = this.EncashmentForm.value;
+    this.pService
+      .OnAccountTypeChange(fValue)
+      .pipe(takeUntil(this.destroy$))
+      .subscribe((data) => {
+        this.spinner.hide();
+        if (!data.Success) {
+          this.toaster.warning(data.Message);
+          this.EncashmentForm.controls['AccountTypeId'].setValue(0);
+          this.EncashmentForm.controls['AccountTypeCode'].setValue('');
+          return;
+        }
+        document.getElementById(`OldAccountNo`).focus();
+        this.accountViewModel = data;
+        this.EncashmentForm.controls['AccProductGLCode'].setValue(
+          data.AccProductGLCode
+        );
+        this.EncashmentForm.controls['AccTypeClass'].setValue(
+          data.AccTypeClass
+        );
+        
+      });
   }
 
   onOldAccNoChange(): void {
@@ -172,6 +211,22 @@ export class EncashmentComponent implements OnInit {
       });
   }
 
+  onEnterOldAccHandler(e: KeyboardEvent){
+    if (e.keyCode != 13) return;
+    if(!this.EncashmentForm.controls['OldAccountNo'].value){
+      document.getElementById(`ManualAccountNo`).focus()
+      return;
+    }
+  }
+
+  onEnterManualAccHandler(e: KeyboardEvent){
+    if (e.keyCode != 13) return;
+    if(!this.EncashmentForm.controls['ManualAccountNo'].value){
+      document.getElementById(`MemberNo`).focus()
+      return;
+    }
+  }
+
   onMemberChange(): void {
     this.spinner.show();
     var fValue = this.EncashmentForm.value;
@@ -185,90 +240,16 @@ export class EncashmentComponent implements OnInit {
           this.EncashmentForm.controls['MemberNo'].setValue('');
           return;
         }
+        if(!data.HasMultipleAccount) document.getElementById(`VoucherNo`).focus();
         this.detailsData = data;
         this.accountDetailsData = data.AccountDetails;
         this.EncashmentForm.controls['MemType'].setValue(data.MemType);
-        this.EncashmentForm.controls['AccountNo'].setValue(data.AccountDetails.AccountNo);
-        this.EncashmentForm.controls['OldAccountNo'].setValue(data.AccountDetails.OldAccountNo);
-      });
-  }
-
-  OnVoucherNoChange(): void {
-    this.spinner.show();
-    var fValue = this.EncashmentForm.value as EncashmentDataModel;
-    this.pService
-      .OnVoucherNoChange(fValue)
-      .pipe(takeUntil(this.destroy$))
-      .subscribe((data) => {
-        this.spinner.hide();
-        if (!data.Success) {
-          this.EncashmentForm.controls['VoucherNo'].setValue('');
-          this.toaster.warning(data.Message);
-        }
-      });
-  }
-
-  onAccountTypeChange(value: number): void {
-    this.spinner.show();
-    var item = new SelectListFilter().getItem(
-      this.inputHelpData.AccountTypeList,
-      value
-    );
-    this.EncashmentForm.controls['AccountTypeId'].setValue(
-      item != null ? item.Id : 0
-    );
-    this.EncashmentForm.controls['AccountTypeCode'].setValue(
-      item != null ? item.Id.toString() : ''
-    );
-
-    var fValue = this.EncashmentForm.value;
-    this.pService
-      .OnAccountTypeChange(fValue)
-      .pipe(takeUntil(this.destroy$))
-      .subscribe((data) => {
-        this.spinner.hide();
-        this.accountViewModel = data;
-        this.EncashmentForm.controls['AccProductGLCode'].setValue(
-          data.AccProductGLCode
+        this.EncashmentForm.controls['AccountNo'].setValue(
+          data.AccountDetails.AccountNo
         );
-        this.EncashmentForm.controls['AccTypeClass'].setValue(
-          data.AccTypeClass
+        this.EncashmentForm.controls['OldAccountNo'].setValue(
+          data.AccountDetails.OldAccountNo
         );
-        if (!data.Success) {
-          this.toaster.warning(data.Message);
-          this.EncashmentForm.controls['AccountTypeId'].setValue(0);
-          this.EncashmentForm.controls['AccountTypeCode'].setValue('');
-        }
-      });
-  }
-
-  onTransTypeChange(value: number): void {
-    var item = new SelectListFilter().getItem(
-      this.inputHelpData.TransactionTypeList,
-      value
-    );
-    this.EncashmentForm.controls['TransactionTypeId'].setValue(
-      item != null ? item.Id : 0
-    );
-    this.EncashmentForm.controls['TransactionTypeCode'].setValue(
-      item != null ? item.Id.toString() : ''
-    );
-    var fValue = this.getFormValue();
-    if (fValue.TransactionTypeCode == 48) return;
-    this.spinner.show();
-    this.pService
-      .OnTransTypeChange(fValue)
-      .pipe(takeUntil(this.destroy$))
-      .subscribe((data) => {
-        this.spinner.hide();
-        console.log('data====', data);
-        if (!data.Success) {
-          this.toaster.warning(data.Message);
-          return;
-        }
-        this.accountDetailsData = data.AccountDetails;
-        this.detailsData.Transactions = data.Transactions;
-        this.ReloadTransactions(data.Transactions);
       });
   }
 
@@ -286,17 +267,96 @@ export class EncashmentComponent implements OnInit {
           return;
         }
         this.accountDetailsData = data.AccountDetails;
-        this.EncashmentForm.controls['AccountNo'].setValue(data.AccountDetails.AccountNo);
-        this.EncashmentForm.controls['OldAccountNo'].setValue(data.AccountDetails.OldAccountNo);
+        this.EncashmentForm.controls['AccountNo'].setValue(
+          data.AccountDetails.AccountNo
+        );
+        this.EncashmentForm.controls['OldAccountNo'].setValue(
+          data.AccountDetails.OldAccountNo
+        );
         this.detailsData.HasMultipleAccount = false;
+        document.getElementById(`VoucherNo`).focus();
       });
   }
 
-  // onBankChange(value:number):void{
-  //   var item= new SelectListFilter().getItem(this.inputHelpData.BankList,value);
-  //   this.interestWithdrawalForm.controls['BankId'].setValue(item!=null?item.Id:0);
-  //   this.interestWithdrawalForm.controls['BankCode'].setValue(item!=null?item.Id.toString():'');
-  // }
+  OnVoucherNoChange(): void {
+    this.spinner.show();
+    var fValue = this.EncashmentForm.value as EncashmentDataModel;
+    this.pService
+      .OnVoucherNoChange(fValue)
+      .pipe(takeUntil(this.destroy$))
+      .subscribe((data) => {
+        this.spinner.hide();
+        if (!data.Success) {
+          this.EncashmentForm.controls['VoucherNo'].setValue('');
+          this.toaster.warning(data.Message);
+          return;
+        }
+        document.getElementById(`TransactionTypeCode`).focus()
+      });
+  }
+
+  onTransTypeChange(value: number): void {
+    var item = new SelectListFilter().getItem(
+      this.inputHelpData.TransactionTypeList,
+      value
+    );
+    this.EncashmentForm.controls['TransactionTypeId'].setValue(
+      item != null ? item.Id : 0
+    );
+    this.EncashmentForm.controls['TransactionTypeCode'].setValue(
+      item != null ? item.Id.toString() : ''
+    );
+    var fValue = this.getFormValue();
+    fValue.MemRegNo = this.detailsData.MemRegNo;
+    fValue.MemSubRegNo = this.detailsData.MemSubRegNo;
+    fValue.MemColCode = this.detailsData.MemColCode;
+    if (fValue.TransactionTypeCode == 48){
+      setTimeout(()=> document.getElementById(`BankChequeNo`).focus(),100)
+      return;
+    }
+    this.spinner.show();
+    this.pService
+      .OnTransTypeChange(fValue)
+      .pipe(takeUntil(this.destroy$))
+      .subscribe((data) => {
+        this.spinner.hide();
+        if (!data.Success) {
+          this.toaster.warning(data.Message);
+          return;
+        }
+        this.accountDetailsData = data.AccountDetails;
+        this.detailsData.Transactions = data.Transactions;
+        this.ReloadTransactions(data.Transactions);
+      });
+  }
+  
+  onCheckHandler(){
+    document.getElementById(`BankCode`).focus();
+  }
+
+  onBankChange(value:number):void{
+    var item= new SelectListFilter().getItem(this.inputHelpData.BankList,value);
+    this.EncashmentForm.controls['BankId'].setValue(item!=null?item.Id:0);
+    this.EncashmentForm.controls['BankCode'].setValue(item!=null?item.Id.toString():'');
+    var fValue = this.getFormValue();
+    fValue.MemRegNo = this.detailsData.MemRegNo;
+    fValue.MemSubRegNo = this.detailsData.MemSubRegNo;
+    fValue.MemColCode = this.detailsData.MemColCode;
+    this.spinner.show();
+    this.pService
+      .OnTransTypeChange(fValue)
+      .pipe(takeUntil(this.destroy$))
+      .subscribe((data) => {
+        this.spinner.hide();
+        if (!data.Success) {
+          this.toaster.warning(data.Message);
+          return;
+        }
+        this.accountDetailsData = data.AccountDetails;
+        this.detailsData.Transactions = data.Transactions;
+        this.ReloadTransactions(data.Transactions);
+      });
+  }
 
   onItemChange(i: number, x: FormGroup): void {
     var fValue = this.getFormValue() as EncashmentCreateModel;
@@ -317,7 +377,7 @@ export class EncashmentComponent implements OnInit {
       });
   }
 
-  onCreate(): void {
+  onUpdate(): void {
     if (this.EncashmentForm.invalid) {
       this.toaster.warning('Please fill all the required field!');
       return;

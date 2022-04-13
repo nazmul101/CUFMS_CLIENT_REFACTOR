@@ -1,5 +1,6 @@
 import { NgModule } from '@angular/core';
 import { RouterModule, Routes } from '@angular/router';
+import { CashDepositComponent } from '../accounting/pages/cash-deposit/cash-deposit.component';
 import { DailyReverseCsTransactionComponent } from '../accounting/pages/daily-reverse-cs-transaction/daily-reverse-cs-transaction.component';
 import { DailyReverseGlTransactionComponent } from '../accounting/pages/daily-reverse-gl-transaction/daily-reverse-gl-transaction.component';
 import { EditLoanApplicationComponent } from '../accounting/pages/edit-loan-application/edit-loan-application.component';
@@ -26,6 +27,7 @@ const routes: Routes = [
     path:'daily-reverse-gl-transactions',
     component: DailyReverseGlTransactionComponent,
   },
+  { path: 'deposit', component: CashDepositComponent },
 ];
 
 @NgModule({

@@ -142,6 +142,7 @@ private setParameter(): void {
     frame.contentWindow.postMessage("message", '*');
 
     var iFramePath =environment.reportUrl + 'id=' + x.id +'&token=' + x.token;
+    console.log("IFraame",iFramePath)
 
     this.iFrameUrl = this.sanitizer.bypassSecurityTrustResourceUrl(
       iFramePath
