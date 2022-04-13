@@ -5,35 +5,35 @@
         <div class="form-group row">
             <label class="col-md-4 col-form-label">From date:</label>
             <div class="col-md-3">
-                <input id="dateFormat" type="text" class="form-control" bsDatepicker formControlName="IssueFromDate" [bsConfig]="{ dateInputFormat: 'DD/MM/YYYY' }" autocomplete="off" />
+                <input id="dateFormat" type="text" class="form-control" (ngModelChange)="applicationDateChange()" bsDatepicker formControlName="IssueFromDate" [bsConfig]="{ dateInputFormat: 'DD/MM/YYYY' }" autocomplete="off" />
             </div>
             <label class="col-md-2 col-form-label">To date:</label>
             <div class="col-md-3">
-                <input id="dateFormat" type="text" class="form-control" bsDatepicker formControlName="IssueToDate" [bsConfig]="{ dateInputFormat: 'DD/MM/YYYY' }" autocomplete="off" />
+                <input id="dateFormat" type="text" class="form-control" (ngModelChange)="applicationDateChange2()" bsDatepicker formControlName="IssueToDate" [bsConfig]="{ dateInputFormat: 'DD/MM/YYYY' }" autocomplete="off" />
             </div>
         </div>
 
         <div class="form-group row">
             <div class="col-md-1">
-                <input type="radio" value="1" name="rbLayer" formControlName="rbLayer" />
+                <input type="radio" value="1" name="rbLayer" formControlName="rbLayer" (change)="onChangeLayer($event)"/>
             </div>
 
             <label class="col-md-2 col-form-label">1st Layer</label>
 
             <div class="col-md-1">
-                <input type="radio" value="2" name="rbLayer" formControlName="rbLayer" />
+                <input type="radio" value="2" name="rbLayer" formControlName="rbLayer" (change)="onChangeLayer($event)" />
             </div>
 
             <label class="col-md-2 col-form-label">2nd Layer</label>
 
             <div class="col-md-1">
-                <input type="radio" value="3" name="rbLayer" formControlName="rbLayer" />
+                <input type="radio" value="3" name="rbLayer" formControlName="rbLayer" (change)="onChangeLayer($event)"/>
             </div>
 
             <label class="col-md-2 col-form-label">3rd Layer</label>
 
             <div class="col-md-1">
-                <input type="radio" value="4" name="rbLayer" formControlName="rbLayer" />
+                <input type="radio" value="4" name="rbLayer" formControlName="rbLayer" (change)="onChangeLayer($event)"/>
             </div>
 
             <label class="col-md-2 col-form-label">4th Layer</label>
@@ -112,7 +112,7 @@
             <button *ngIf=" " class="btn btn-info ml-3" (click)="GoBack()">
         Back
       </button>
-            <button class="btn btn-info ml-3" (click)="ShowGrid()">GridView</button>
+            <button *ngIf="showGridbutton" class="btn btn-info ml-3" (click)="ShowGrid()">GridView</button>
         </div>
     </form>
 
@@ -272,7 +272,8 @@
         </table>
     </div>
 
-    <div class="holds-the-iframe">
+    <!-- class="holds-the-iframe" -->
+    <div >
         <iframe [src]="iFrameUrl" *ngIf="displayIFrame" class="iframeStyle" id="reportIFrame" scrolling="no">
       >
     </iframe>
