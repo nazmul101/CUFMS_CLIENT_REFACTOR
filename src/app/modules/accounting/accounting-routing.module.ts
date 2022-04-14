@@ -142,7 +142,14 @@ import { LoanRecoveryReportComponent } from './pages/reports/loan-recovery-repor
 import { LoanApprovedAndRejectedReportComponent } from './pages/reports/loan-approved-and-rejected-report/loan-approved-and-rejected-report.component';
 import { DepositDefaulterReportComponent } from './pages/reports/deposit-defaulter-report/deposit-defaulter-report.component';
 import { InoperativeOperativeAccountReportComponent } from './pages/reports/inoperative-operative-account-report/inoperative-operative-account-report.component';
+<<<<<<< HEAD
 import { ProfitAndLossAppropriationTransactionComponent } from './pages/reports/profit-and-loss-appropriation-transaction/profit-and-loss-appropriation-transaction.component';
+=======
+import { PersonnalLedgerComponent } from './pages/reports/personnal-ledger/personnal-ledger.component';
+import { MutualAidServiceReportComponent } from './pages/reports/mutual-aid-service-report/mutual-aid-service-report.component';
+import { LedgerBalanceReportByCtrlComponent } from './pages/reports/ledger-balance-report-by-ctrl/ledger-balance-report-by-ctrl.component';
+import { LoanDefaulterReportComponent } from './pages/reports/loan-defaulter-report/loan-defaulter-report.component';
+>>>>>>> 8eea7cdf0dbf27d4782a5642ceced96323e0c2e8
 
 const routes: Routes = [
   { path: '', component: AccountingComponent },
@@ -639,11 +646,34 @@ const routes: Routes = [
     path:'inoperative-operative-account-report',
     component:InoperativeOperativeAccountReportComponent,
   },
+<<<<<<< HEAD
   {
     path:'profit-and-loss-appropriation-transaction',
     component:ProfitAndLossAppropriationTransactionComponent,
   },
   
+=======
+
+  {
+    path:'personnal-ledger',
+    component:PersonnalLedgerComponent,
+  },
+  {
+    path:'mutual-aid-service-report',
+    component: MutualAidServiceReportComponent,
+  },
+  {
+    path:'ledger-balance-report-by-ctrl',
+    component:LedgerBalanceReportByCtrlComponent,
+  },
+  {
+    path:'loan-defaulter-report',
+    component: LoanDefaulterReportComponent,
+  },
+
+ 
+ 
+>>>>>>> 8eea7cdf0dbf27d4782a5642ceced96323e0c2e8
 
 
 ];
