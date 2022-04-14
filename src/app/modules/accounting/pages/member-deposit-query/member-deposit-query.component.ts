@@ -315,7 +315,7 @@ export class MemberDepositQueryComponent implements OnInit, OnDestroy {
     this.reportModel.Values = [];
     console.log("PushedVaalue:",fValue.MemberNo)
     this.reportModel.Values.push(
-      new ReportKeyValue('MemberNo',fValue.MemberNo)
+      new ReportKeyValue('MemberNo',fValue.MemberNo),
      
     );
   
