@@ -68,7 +68,7 @@
                             <input id="dateFormat" type="text"
                                 placeholder="DD/MM/YYYY"
                                 class="form-control"
-                                bsDatepicker 
+                                bsDatepicker
                                 formControlName="FirstInstallmentDate"
                                 [bsConfig]="{ dateInputFormat: 'DD/MM/YYYY' }"
                                 autocomplete="off"
@@ -89,7 +89,7 @@
                         <td></td>
                     </tr>
                 </table>
-                
+
                 <div class="buttons mx-auto d-flex justify-content-center mt-3">
                     <button type="button" (click)="calculateSchedule()"  class="btn">Calculate</button>
                     <button type="button"  class="btn ml-5" (click)="getReportToken()">Print</button>
@@ -119,14 +119,15 @@
         </table>
     </div>
     <div class="holds-the-iframe">
-        <iframe
-          [src]="iFrameUrl"
-          *ngIf="displayIFrame"
-          class="iframeStyle"
-          id="reportIFrame"
-          scrolling="no"
+      <iframe
+        [src]="iFrameUrl"
+        *ngIf="displayIFrame"
+        class="iframeStyle"
+        id="reportIFrame"
+        scrolling="no"
+      >
         >
-          >
-        </iframe>
-      </div>
+      </iframe>
+    </div>
+
 </app-accounting-wrapper>

@@ -257,6 +257,7 @@ export class CheckBookIssueModel {
   IssuDt: string;
   MemType: number;
   ChkButtonState: number;
+  ModuleNo: number;
 }
 
 export class CheckBookModel {

@@ -374,7 +374,7 @@ export class ApproveLoanApplicationComponent implements OnInit {
   }
 
   private setParameter(event: any): void {
-    this.reportModel.ReportName = 'ApproveLoanApplication';
+    this.reportModel.ReportName = 'rptLoanApplicationReport';
 
     //var fValue = this.LoanReturnScheduleForm.value;
     this.reportModel.Values = [];
