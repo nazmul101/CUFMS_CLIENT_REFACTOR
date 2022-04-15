@@ -339,7 +339,8 @@ export class AddNomineeComponent implements OnInit {
       sum+=this.nomineeList[i].SharePer;
     }
     if(sum+Number(event.target.value)>100){
-      this.toaster.error('share percentage cannot be more than 100. already it is = '+sum);
+      this.toaster.error('You can not share more than 100%');
+      this.nomineeForm.controls['SharePer'].setValue('');
       return;
     }
   }

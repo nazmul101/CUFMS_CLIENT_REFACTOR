@@ -1,5 +1,5 @@
 import { Component, OnDestroy, OnInit } from '@angular/core';
-import { FormArray, FormBuilder, FormControl, FormGroup } from '@angular/forms';
+import { FormArray, FormBuilder, FormControl, FormGroup, Validators } from '@angular/forms';
 import { NgxSpinnerService } from 'ngx-spinner';
 import { ToastrService } from 'ngx-toastr';
 import { Subject } from 'rxjs';
@@ -35,7 +35,7 @@ export class MasterTransactionControlComponent implements OnInit,OnDestroy {
 
     private initializeForm() {
       this.setupForm = this.fb.group({
-        AccountClassId: new FormControl('0'),
+        AccountClassId: new FormControl('0',[Validators.required]),
         AccountItems: this.fb.array([])
       });
     }
@@ -95,12 +95,16 @@ export class MasterTransactionControlComponent implements OnInit,OnDestroy {
   
 
     onUpdate():void{
-      this.spinner.show();
-      var fValue=this.setupForm.value.AccountItems;
-      this.pService.Update(fValue).pipe(takeUntil(this.destroy$)).subscribe((data) => {
-        this.spinner.hide();
-        this.toaster.success('Data updated successfully');
-      });
-
+      if(this.setupForm.value.AccountClassId ==0){
+        this.toaster.error("Please Fillup the Required Field!")
+        return;
+      }else{
+        this.spinner.show();
+        var fValue=this.setupForm.value.AccountItems;
+        this.pService.Update(fValue).pipe(takeUntil(this.destroy$)).subscribe((data) => {
+          this.spinner.hide();
+          this.toaster.success('Data updated successfully');
+        });
+      }
     }
 }

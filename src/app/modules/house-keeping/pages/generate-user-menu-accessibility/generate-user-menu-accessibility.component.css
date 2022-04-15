@@ -1,9 +1,5 @@
-.main-container {
-  padding: 10px;
-}
-
 .title {
-  background: #0069aa !important;
+  background: #6C757D !important;
   color: #fff;
   font-weight: 600;
   padding: 2px !important;
@@ -15,7 +11,7 @@ input {
   box-shadow: none !important;
 }
 .btn-first{
-  margin-left: 65px;
+  margin-left: 75px;
 }
 .btn {
   margin-top: 4px;

@@ -1,11 +1,11 @@
 <app-house-keeping-wrapper>
   <form
     [formGroup]="ParameterSlabReportForm"
-    class="mx-auto border col-md-6 main-container"
+    class="mx-auto border col-md-6 main-container pb-3"
   >
-    <p class="mt-1 bg-dark title">Parameter Report</p>
+    <p class=" bg-dark title">Parameter Report</p>
     <div class="form-row">
-      <label class="lblClass1" for="inputProCode">A/C Type* :</label>
+      <label class="lblClass1" for="inputProCode">A/C Type :<span class="text-danger">*</span></label>
       <div class="form-group col-md-4">
         <input
           (focusout)="onChangeAccTypeCode($event)"
@@ -35,7 +35,7 @@
     </div>
 
     <div class="buttons">
-      <button type="button" class="btn" (click)="getReportToken()">
+      <button type="button" class="btn ml-1" (click)="getReportToken()">
         Preview
       </button>
     </div>
