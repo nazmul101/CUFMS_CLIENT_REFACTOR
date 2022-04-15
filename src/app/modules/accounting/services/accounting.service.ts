@@ -110,6 +110,7 @@ export class AccountingService {
     );
   }
   public getmemInfo(body) {
+    console.log("Here")
     return this.httpClient.get(
       createUrl(`Accounting/EditMember/GetMemInfo?MemNo=` + body)
     );

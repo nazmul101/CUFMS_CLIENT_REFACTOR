@@ -1,12 +1,8 @@
 .ng-invalid.ng-dirty:not(form), .ng-invalid:not(form).form-submitted {
   border: solid 2px red;
 }
-.main-container {
-  padding: 12px;
-}
-
 .title {
-  background: #0069AA !important;
+  background: #6C757D !important;
   color: #fff;
   font-weight: 600;
   padding: 2px;

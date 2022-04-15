@@ -141,6 +141,7 @@ export class NomineeDataModel {
   AccType: number;
   MemNo: number;
   MemType: number;
+  Id?: number;
 }
 
 export class VillageCodeModel {

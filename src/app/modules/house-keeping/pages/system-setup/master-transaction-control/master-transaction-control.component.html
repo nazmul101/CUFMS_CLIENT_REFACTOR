@@ -1,12 +1,11 @@
 <app-house-keeping-wrapper>
-    <form [formGroup]='setupForm' novalidate class="mx-auto mt-3 border main-container">
-        <p class="mt-1 bg-dark title">Transaction Control Maintenance</p>
+    <form [formGroup]='setupForm' novalidate class="mx-auto border main-container">
+        <p class="title">Transaction Control Maintenance</p>
         <div class="form-row">
             <div class="col-md-8">
-            <label>Account Type Class :</label><span class="text-danger">*</span>
-
+            <label class="ml-3">Account Type Class :</label><span class="text-danger">*</span>
             <div class="form-group col-md-4">
-                <select formControlName="AccountClassId" class="form-control pt-1" (change)="onAccountClassChange(setupForm.value.AccountClassId)">
+                <select formControlName="AccountClassId" class="form-control pt-0" (change)="onAccountClassChange(setupForm.value.AccountClassId)">
                     <option value="0">-Select-</option>
                     <option *ngFor="let item of accountClassList" [value]="item.Id">{{item.Description}}
                     </option>
@@ -15,11 +14,11 @@
         </div>
         </div>
 
-         <div class="fomr-row" style="margin-top: 10px;margin-bottom: 30px;">
-            <div class="col-md-2"><button type="button" (click)="onUpdate()" class="btn btn-success">Update</button></div>
+         <div class="fomr-row">
+            <div class="col-md-2"><button type="button" (click)="onUpdate()" class="btn">Update</button></div>
          </div>
        
-         <div class="form-row">
+         <div class="form-row table_data">
             <div  class="col-md-12">
                 <div class="row div-table-header">
                     <div class="col-md-2">Function</div>
@@ -42,7 +41,7 @@
                             <input class="form-control formatting-text-box" disabled formControlName="GLAccNoDR"/>
                         </div>
                         <div class="col-md-2">
-                            <select formControlName="GLAccDRFlag" class="form-control pt-1">
+                            <select formControlName="GLAccDRFlag" class="form-control pt-0">
                                 <option value="0">-Select-</option>
                                 <option *ngFor="let f of transactionFlagList" [value]="f.Id">{{f.Description}}
                                 </option>
@@ -52,7 +51,7 @@
                             <input class="form-control formatting-text-box" disabled formControlName="GLAccNoCR"/>
                         </div>
                         <div class="col-md-2">
-                            <select formControlName="GLAccCRFlag" class="form-control pt-1">
+                            <select formControlName="GLAccCRFlag" class="form-control pt-0">
                                 <option value="0">-Select-</option>
                                 <option *ngFor="let f of transactionFlagList" [value]="f.Id">{{f.Description}}
                                 </option>

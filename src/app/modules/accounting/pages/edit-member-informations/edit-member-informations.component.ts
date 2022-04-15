@@ -34,6 +34,7 @@ export class EditMemberInformationsComponent implements OnInit {
   accountingService: any;
   relationInfo = [];
   tabularData: boolean = false;
+  memInfo:any;
 
   constructor(
     private applicationService: MemberApplicationService,
@@ -417,8 +418,10 @@ export class EditMemberInformationsComponent implements OnInit {
       .getmemInfo(this.editMemberInformationsForm.value.RelationMemberNo)
       .pipe(first())
       .subscribe(
-        x => {
+        (x) => {
           console.log('This is mem information', x);
+          this.memInfo = x;
+          console.log('This is mem information', this.memInfo);
           this.spinner.hide();
         },
         (err) => {

@@ -44,6 +44,9 @@ export class FinalAccountsReportComponent implements OnInit, OnDestroy {
 
   FinalAccountsReportForm: FormGroup;
 
+  storefDate: any;
+  storetDate: any;
+  showGridbutton: boolean = true;
   showBackButton: boolean = false;
   stage: string = 'stage0';
   showGrid1: boolean = false;
@@ -95,6 +98,8 @@ export class FinalAccountsReportComponent implements OnInit, OnDestroy {
         this.FinalAccountsReportForm.controls['IssueToDate'].setValue(
           data.ApplicationDate
         );
+        this.storefDate = data.ApplicationDate;
+        this.storetDate = data.ApplicationDate;
         this.spinner.hide();
       });
   }
@@ -126,10 +131,10 @@ export class FinalAccountsReportComponent implements OnInit, OnDestroy {
     this.reportModel.Values.push(new ReportKeyValue('rbLayer', fValue.rbLayer));
 
     this.reportModel.Values.push(
-      new ReportKeyValue('IssueFromDate', fValue.IssueFromDate)
+      new ReportKeyValue('IssueFromDate', this.storefDate)
     );
     this.reportModel.Values.push(
-      new ReportKeyValue('IssueToDate', fValue.IssueToDate)
+      new ReportKeyValue('IssueToDate', this.storetDate)
     );
     this.reportModel.Values.push(
       new ReportKeyValue('rbReportName', fValue.rbReportName)
@@ -142,21 +147,27 @@ export class FinalAccountsReportComponent implements OnInit, OnDestroy {
     if (this.stage === 'stage0') {
       // reports when no Grid is present
       if (fValue.rbReportName === '4') {
-        this.reportModel.ReportName = 'GLFinalAccTrialBalanceOld';
+        // this.reportModel.ReportName = 'GLFinalAccTrialBalanceOld';
+        this.reportModel.ReportName = 'rptTrialBalanceOld';
       } else if (fValue.rbReportName !== '4' && fValue.rbLayer === '1') {
-        this.reportModel.ReportName = 'GLFinalAccTrialBalance1st';
+        // this.reportModel.ReportName = 'GLFinalAccTrialBalance1st';
+        this.reportModel.ReportName = 'rptTrialBalance1st';
       } else if (fValue.rbReportName !== '4' && fValue.rbLayer === '2') {
-        this.reportModel.ReportName = 'GLFinalAccTrialBalance2nd';
+        // this.reportModel.ReportName = 'GLFinalAccTrialBalance2nd';
+        this.reportModel.ReportName = 'rptTrialBalance2nd';
       } else if (fValue.rbReportName !== '4' && fValue.rbLayer === '3') {
-        this.reportModel.ReportName = 'GLFinalAccIncomeExpenses3rd';
+        //this.reportModel.ReportName = 'GLFinalAccIncomeExpenses3rd';
+        this.reportModel.ReportName = 'rptIncomeExpenses3rd';
       } else if (fValue.rbReportName !== '4' && fValue.rbLayer === '4') {
-        this.reportModel.ReportName = 'GLFinalAccIncomeExpenses4th';
+        // this.reportModel.ReportName = 'GLFinalAccIncomeExpenses4th';
+        this.reportModel.ReportName = 'rptIncomeExpenses4th';
       }
     } else {
       // reports when there is Grid
       // first Grid start
       if (this.stage === 'stage1') {
-        this.reportModel.ReportName = 'GLFinalAccTrialBalance2nd';
+        // this.reportModel.ReportName = 'GLFinalAccTrialBalance2nd';
+        this.reportModel.ReportName = 'rptTrialBalance2nd';
         if (fValue.rbReportName === '1') {
           this.reportModel.Values.push(new ReportKeyValue('CommonNo1', '0'));
           this.reportModel.Values.push(
@@ -181,7 +192,8 @@ export class FinalAccountsReportComponent implements OnInit, OnDestroy {
       // 2nd Grid start
       if (this.stage === 'stage2') {
         console.log('rbReportName', fValue.rbReportName);
-        this.reportModel.ReportName = 'GLFinalAccIncomeExpenses3rd';
+        // this.reportModel.ReportName = 'GLFinalAccIncomeExpenses3rd';
+        this.reportModel.ReportName = 'rptIncomeExpenses3rd';
 
         if (fValue.rbReportName === '1') {
           this.reportModel.Values.push(new ReportKeyValue('CommonNo1', '5'));
@@ -226,7 +238,8 @@ export class FinalAccountsReportComponent implements OnInit, OnDestroy {
       // 3rd Grid start
       if (this.stage === 'stage3') {
         console.log('rbReportName', fValue.rbReportName);
-        this.reportModel.ReportName = 'GLFinalAccIncomeExpenses4th';
+        // this.reportModel.ReportName = 'GLFinalAccIncomeExpenses4th';
+        this.reportModel.ReportName = 'rptIncomeExpenses4th';
         if (fValue.rbReportName === '1') {
           this.reportModel.Values.push(new ReportKeyValue('CommonNo1', '5'));
           this.reportModel.Values.push(
@@ -287,7 +300,9 @@ export class FinalAccountsReportComponent implements OnInit, OnDestroy {
       // 4th Grid start
       if (this.stage === 'stage4') {
         console.log('rbReportName', fValue.rbReportName);
-        this.reportModel.ReportName = 'GLAccountStatement';
+        //this.reportModel.ReportName = 'GLAccountStatement';
+        this.reportModel.ReportName = 'rptGLAccountStatement';
+
         this.reportModel.Values.push(
           new ReportKeyValue('CommonNo1', this.selectedGrid3DataList[0].GLAccNo)
         );
@@ -316,6 +331,36 @@ export class FinalAccountsReportComponent implements OnInit, OnDestroy {
     //   this.reportModel.ReportName = 'GLFinalAccIncomeExpenses4th';
     // }
   }
+
+  // Date change event
+  applicationDateChange() {
+    var fv = this.FinalAccountsReportForm.value;
+    var value = this.datepipe.transform(fv.IssueFromDate, 'dd-MM-yyyy');
+    var formatedValue = this.aService.convertDateToString(value);
+    this.FinalAccountsReportForm.value.IssueFromDate = formatedValue;
+    this.storefDate = formatedValue;
+    console.log(this.FinalAccountsReportForm.value);
+    console.log(this.storefDate);
+  }
+  applicationDateChange2() {
+    var fv = this.FinalAccountsReportForm.value;
+    var value = this.datepipe.transform(fv.IssueToDate, 'dd-MM-yyyy');
+    var formatedValue = this.aService.convertDateToString(value);
+    this.FinalAccountsReportForm.value.IssueToDate = formatedValue;
+    this.storetDate = formatedValue;
+    console.log(this.FinalAccountsReportForm.value);
+    console.log(this.storetDate);
+  }
+
+  // Layer change event
+  onChangeLayer = (event: any) => {
+    if (event.target.value == '1') {
+      console.log('1st layer is now selected');
+      this.showGridbutton = false;
+    } else {
+      this.showGridbutton = true;
+    }
+  };
 
   public getReportToken = () => {
     // let mNo = this.PrevTransTransferListForm.controls['MemNo'].value;

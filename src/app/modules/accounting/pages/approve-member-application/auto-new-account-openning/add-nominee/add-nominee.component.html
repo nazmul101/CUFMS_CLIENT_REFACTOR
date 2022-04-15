@@ -6,10 +6,19 @@
 </div>
 <form [formGroup]="nomineeForm">
   <div
-    class="mx-auto mt-1 mt-5  mb-5 pb-5 col-md-11 main-container"
-
+    class="mx-auto  mt-1 mb-5 pb-5 col-md-12 main-container"
   >
           <div class="col-md-12">
+            <div class="form-group row" style="display: none;">
+              <label class="col-md-3 col-form-label">Id:</label>
+              <div class="col-md-9">
+                <input
+                  type="text"
+                  class="form-control"
+                  formControlName="Id"
+                />
+              </div>
+            </div>
             <div class="form-group row">
               <label class="col-md-3 col-form-label">Nominee Name:</label>
               <div class="col-md-9">
@@ -141,10 +150,11 @@
                   type="text"
                   class="form-control"
                   formControlName="SharePer"
+                  (focusout)="sharePercentageCalculate($event)"
                 />
               </div>
                 <div class="col-md-5">
-                  <button class="btn btn-primary p-1" (click)="addressPatch()">Same as Address</button>
+                  <button class="btn btn-primary p-1" (click)="addressPatch()">Same as Applicant Address</button>
                 </div>
             </div>
 
@@ -152,7 +162,7 @@
           </div>
         
 
-        <div class="border" *ngIf="nomineeList.length != 0">
+        <div class="border" *ngIf="nomineeList.length != 0" style="width: 100%">
           <table id="Data">
             <tr>
               <th>Nominee Name</th>
@@ -164,13 +174,13 @@
               <th>Action</th>
             </tr>
             <tr *ngFor="let item of nomineeList">
-              <td>{{ item.NomineeName }}</td>
-              <td>{{ item.PreAddressLine1 }}</td>
-              <td>{{ item.PreTelephone }}</td>
-              <td>{{ item.PreMobile }}</td>
-              <td>{{ item.Relation }}</td>
-              <td>{{ item.SharePer }}</td>
-              <td><button (click)="patchNomineeValue()"  class="btn nominee__btn">Select</button></td>
+              <td style="width: 100%;">{{ item.NomineeName }}</td>
+              <td style="width: 100%;">{{ item.PreAddressLine1 }}</td>
+              <td style="width: 100%;">{{ item.PreTelephone }}</td>
+              <td style="width: 100%;">{{ item.PreMobile }}</td>
+              <td style="width: 100%;">{{ item.Relation }}</td>
+              <td style="width: 100%;">{{ item.SharePer }}</td>
+              <td style="width: 100%;"><button (click)="patchNomineeValue(item)"  class="btn nominee__btn">Select</button></td>
             </tr>
           </table>
         </div>

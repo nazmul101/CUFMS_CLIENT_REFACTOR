@@ -1,9 +1,5 @@
-.main-container {
-  padding: 10px;
-}
-
 .title {
-  background: #0069aa !important;
+  background: #6C757D !important;
   color: #fff;
   font-weight: 600;
   padding: 2px !important;
@@ -13,7 +9,7 @@ label {
 }
 
 .marginLeft__20 {
-  margin-left: 20px;
+  margin-left: 21px;
 }
 .marginLeft__9 {
   margin-left: 9px;
@@ -21,7 +17,7 @@ label {
 
 .buttons {
   margin-top: 4px;
-  margin-left: 85px;
+  margin-left: 91px;
 }
 .btn {
   padding: 4px 30px !important;
