@@ -1,6 +1,6 @@
 <app-house-keeping-wrapper>
-<form [formGroup]='NatureCodeForm' novalidate class="mx-auto mt-3 border col-md-6 main-container">
-    <p class="mt-1 bg-dark title">Nature Code Maintenance</p>
+<form [formGroup]='NatureCodeForm' novalidate class="mx-auto border col-md-6 main-container pb-3">
+    <p class="bg-dark title">Nature Code Maintenance</p>
     <div class="form-row">
         <label>Nature Code:</label>
         <div class="form-group col-md-4">
@@ -8,7 +8,7 @@
                 formControlName="NatureCode" name="NatureCode">
         </div>
         <div class="form-group col-md-4">
-            <select formControlName="selectedOptionCode" (change)="selectChangeHandler($event)" class="form-control pt-1">
+            <select formControlName="selectedOptionCode" (change)="selectChangeHandler($event)" class="form-control pt-0">
                 <option *ngFor="let item of dataList" [value]="item.NatureCode">{{item.NatureDescription}}
                 </option>
             </select>

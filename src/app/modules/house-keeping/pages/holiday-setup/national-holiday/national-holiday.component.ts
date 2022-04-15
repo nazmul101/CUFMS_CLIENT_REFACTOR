@@ -6,6 +6,8 @@ import { Subject } from 'rxjs';
 import { takeUntil } from 'rxjs/operators';
 import { SelectListFilter } from 'src/app/filters/select-list-filter';
 import { IdDescription } from 'src/app/interfaces/id-description';
+import { MemberApplicationInputHelp } from 'src/app/modules/accounting/models/member-application.model';
+import { MemberApplicationService } from 'src/app/services/member-application.service';
 import { INationalHolidayViewModel } from '../../../models/holiday-setup-model';
 import { HolidaySetupService } from '../../../services/holiday-setup.service';
 
@@ -15,22 +17,38 @@ import { HolidaySetupService } from '../../../services/holiday-setup.service';
   styleUrls: ['./national-holiday.component.css']
 })
 export class NationalHolidayComponent implements OnInit,OnDestroy {
-
+  bsValue = new Date();
   public typeList: IdDescription[]=[];
   public holidayList: INationalHolidayViewModel[]=[];
   setupForm: FormGroup;
   private destroy$: Subject<void> = new Subject<void>();
   ShowList: boolean = false;
   submitButtonText:string="Submit";
+  public inputHelpData: MemberApplicationInputHelp =
+  new MemberApplicationInputHelp();
   
   constructor(private pService: HolidaySetupService, 
     private spinner: NgxSpinnerService,
+    private applicationService: MemberApplicationService,
     private fb: FormBuilder,
-    private toaster: ToastrService) { }
+    private toaster: ToastrService) {
+     }
 
   ngOnInit(): void {
     this.initializeForm();
     this.getTypeList();
+    this.applicationService
+    .getInputHelp()
+    .pipe(takeUntil(this.destroy$))
+    .subscribe((data) => {
+      this.inputHelpData = data;
+      console.log('This is application date');
+      console.log('This is InputData', this.inputHelpData);
+      this.setupForm.controls['HolidayDate'].setValue(
+        data.ApplicationDate
+      );
+      this.spinner.hide();
+    });
   }
 
   private initializeForm() {
