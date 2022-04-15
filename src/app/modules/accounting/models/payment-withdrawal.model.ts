@@ -159,6 +159,7 @@ export interface IWithdrawCreate {
   TrnAmount?: number;
   Transactions: IWithdrawTransactionModel[];
   CheckTrnWithDrawalValidity?: boolean;
+  ModuleNo?: number;
 }
 
 export interface IWithdrawTransactionModel {
