@@ -40,7 +40,7 @@ export class LoanPaymentScheduleComponent implements OnInit {
     private sanitizer: DomSanitizer,
     private aService: ReportCommonService,
   ) {
-    this.reportModel.ReportName = 'CSLoanPaymentSchedule';
+    this.reportModel.ReportName = 'rptLoanCalculateReport';
     this.reportModel.Values = [];
   }
 
@@ -141,7 +141,8 @@ export class LoanPaymentScheduleComponent implements OnInit {
       let selectedCode = this.paymentList.find(x=> x.Id == this.LoanScheduleForm.value.PaymentType);
       this.LoanScheduleForm.controls['PaymentTypeDesc'].setValue(selectedCode.Description);
       var data = this.LoanScheduleForm.value;
-      if(data.FirstInstallmentDate.length>10) data.FirstInstallmentDate = this.firstInstallmentDateChange();
+      if(data.FirstInstallmentDate.toString().length>10) data.FirstInstallmentDate = this.firstInstallmentDateChange();
+      console.log(data);
       this.loanPaymentScheduleService.loanScheduleCalculate(data).pipe(first()).subscribe((x: any) => {
         this.spinner.hide();
         this.LoanScheduleForm.controls['TotalInterestAmount'].setValue(x.TotalIntAmt);
@@ -159,7 +160,7 @@ export class LoanPaymentScheduleComponent implements OnInit {
   }
 
   private setParameter(): void {
-    this.reportModel.ReportName = 'CSLoanPaymentSchedule';
+    this.reportModel.ReportName = 'rptLoanCalculateReport';
     var memNo = "0";
     var accTypeDesc = "0";
     var LoanAmount = this.LoanScheduleForm.value.LoanAmount;
@@ -239,6 +240,7 @@ export class LoanPaymentScheduleComponent implements OnInit {
   };
 
   private setIframe = (x: any) => {
+
     var frame = document.querySelector('iframe');
     frame.contentWindow.postMessage('message', '*');
 

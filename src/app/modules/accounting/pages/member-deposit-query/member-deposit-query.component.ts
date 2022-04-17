@@ -276,12 +276,12 @@ export class MemberDepositQueryComponent implements OnInit, OnDestroy {
       .pipe(takeUntil(this.destroy$))
       .subscribe((data) => {
         this.spinner.hide();
-        if (data.Success) {
-          this.toaster.success('TRANSACTION SUCCESSFULLY DONE');
-          location.reload();
-        } else {
+        if (!data.Success) {
           this.toaster.warning(data.Message);
+          return;
         }
+        this.toaster.success(data.Message);
+        location.reload();
       });
   }
 

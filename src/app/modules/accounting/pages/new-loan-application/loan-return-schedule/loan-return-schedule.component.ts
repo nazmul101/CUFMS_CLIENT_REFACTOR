@@ -61,7 +61,7 @@ export class LoanReturnScheduleComponent implements OnInit {
     public datepipe: DatePipe,
     private loanInfoReportService: LoanInfoReportService
   ) {
-    this.reportModel.ReportName = 'CSLoanPaymentScheduleLA';
+    this.reportModel.ReportName = 'rptLoanCalculateReportA';
     this.reportModel.Values = [];
   }
 
@@ -115,7 +115,7 @@ export class LoanReturnScheduleComponent implements OnInit {
   }
 
   private setParameter(): void {
-    this.reportModel.ReportName = 'CSLoanPaymentScheduleLA';
+    this.reportModel.ReportName = 'rptLoanCalculateReportA';
     var memNo = this.loanDataForHelp.LoanMemberNo;
     var accTypeDesc = this.loanDataForHelp.LoanAccountTypeTitle;
     var LoanAmount = this.loanDataForHelp.LoanApplicationAmount;

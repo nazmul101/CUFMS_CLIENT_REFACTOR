@@ -50,8 +50,8 @@ export class VerifyLoanApplicationComponent implements OnInit {
   displayIFrame = false;
   constructor(
     private verifyMemberApplicationService: VerifyMemberApplicationService,
-    private verifyLoanApplicationService: VerifyNewLoanApplicationService, 
-    private spinner: NgxSpinnerService, 
+    private verifyLoanApplicationService: VerifyNewLoanApplicationService,
+    private spinner: NgxSpinnerService,
     private toastr: ToastrService,
     private aService: ReportCommonService,
     private sanitizer: DomSanitizer
@@ -80,7 +80,7 @@ export class VerifyLoanApplicationComponent implements OnInit {
     });
   }
 
-  // Get Member Application information 
+  // Get Member Application information
 
   getLoanApplicationData = () => {
     this.spinner.show();
@@ -105,7 +105,7 @@ export class VerifyLoanApplicationComponent implements OnInit {
 
 
 
-  // Show Verify Application Screen 
+  // Show Verify Application Screen
   displayVerifyOption(event: any) {
     console.log(event);
     this.initializeForm();
@@ -129,11 +129,11 @@ export class VerifyLoanApplicationComponent implements OnInit {
     this.displayRejectData = false;
   }
 
-  // Close Verify Application Screen 
+  // Close Verify Application Screen
   closeVerifyOption() {
     this.displayVerifyData = false;
   }
-  // Member Verify data pass 
+  // Member Verify data pass
   verifyInfo() {
     if(this.memberVerifyForm.value.selectedVerifyCode==0){
       this.toastr.warning('Please select verify type.!');
@@ -163,7 +163,7 @@ export class VerifyLoanApplicationComponent implements OnInit {
     }
   }
 
-  // Member Verify API Calling 
+  // Member Verify API Calling
   verifyMemberApplication(data) {
     this.spinner.show();
     this.verifyMemberApplicationService.verifyMember(data).pipe(first()).subscribe((x: any[]) => {
@@ -177,19 +177,19 @@ export class VerifyLoanApplicationComponent implements OnInit {
 
 
 
-  // Show Reject Application Screen 
+  // Show Reject Application Screen
   displayRejectOption(event: any) {
     this.initializeForm();
     this.displayRejectData = true;
     this.displayVerifyData = false;
     this.memberVerifyForm.controls['applicationNo'].setValue(event.LoanApplicationNo);
   }
-  // Close Reject Application Screen 
+  // Close Reject Application Screen
   closeRejectOption() {
     this.displayRejectData = false;
   }
 
-  // Member Reject data pass 
+  // Member Reject data pass
   rejectInfo() {
     if(this.memberVerifyForm.value.selectedRejectCode==0){
       this.toastr.warning('Please select reject type.!');
@@ -269,7 +269,7 @@ export class VerifyLoanApplicationComponent implements OnInit {
     }
   }
   private setParameter(event: any): void {
-    this.reportModel.ReportName = 'ApproveLoanApplication';
+    this.reportModel.ReportName = 'rptLoanApplicationReport';
 
     //var fValue = this.LoanReturnScheduleForm.value;
     this.reportModel.Values = [];

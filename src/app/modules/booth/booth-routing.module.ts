@@ -6,6 +6,7 @@ import { DailyReverseGlTransactionComponent } from '../accounting/pages/daily-re
 import { EditLoanApplicationComponent } from '../accounting/pages/edit-loan-application/edit-loan-application.component';
 import { GeneralJournalTransactionComponent } from '../accounting/pages/general-journal-transaction/general-journal-transaction.component';
 import { NewLoanApplicationComponent } from '../accounting/pages/new-loan-application/new-loan-application.component';
+import { PaymentTransactionWithdrawalComponent } from '../accounting/pages/payment-transaction-withdrawal/payment-transaction-withdrawal.component';
 import { BoothComponent } from './Home/booth.component';
 
 const routes: Routes = [
@@ -28,6 +29,7 @@ const routes: Routes = [
     component: DailyReverseGlTransactionComponent,
   },
   { path: 'deposit', component: CashDepositComponent },
+  { path: 'withdrawal', component: PaymentTransactionWithdrawalComponent },
 ];
 
 @NgModule({

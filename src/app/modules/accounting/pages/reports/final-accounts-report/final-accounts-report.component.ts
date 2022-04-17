@@ -166,7 +166,8 @@ export class FinalAccountsReportComponent implements OnInit, OnDestroy {
       // reports when there is Grid
       // first Grid start
       if (this.stage === 'stage1') {
-        this.reportModel.ReportName = 'GLFinalAccTrialBalance2nd';
+        // this.reportModel.ReportName = 'GLFinalAccTrialBalance2nd';
+        this.reportModel.ReportName = 'rptTrialBalance2nd';
         if (fValue.rbReportName === '1') {
           this.reportModel.Values.push(new ReportKeyValue('CommonNo1', '0'));
           this.reportModel.Values.push(
@@ -191,7 +192,8 @@ export class FinalAccountsReportComponent implements OnInit, OnDestroy {
       // 2nd Grid start
       if (this.stage === 'stage2') {
         console.log('rbReportName', fValue.rbReportName);
-        this.reportModel.ReportName = 'GLFinalAccIncomeExpenses3rd';
+        // this.reportModel.ReportName = 'GLFinalAccIncomeExpenses3rd';
+        this.reportModel.ReportName = 'rptIncomeExpenses3rd';
 
         if (fValue.rbReportName === '1') {
           this.reportModel.Values.push(new ReportKeyValue('CommonNo1', '5'));
@@ -236,7 +238,8 @@ export class FinalAccountsReportComponent implements OnInit, OnDestroy {
       // 3rd Grid start
       if (this.stage === 'stage3') {
         console.log('rbReportName', fValue.rbReportName);
-        this.reportModel.ReportName = 'GLFinalAccIncomeExpenses4th';
+        // this.reportModel.ReportName = 'GLFinalAccIncomeExpenses4th';
+        this.reportModel.ReportName = 'rptIncomeExpenses4th';
         if (fValue.rbReportName === '1') {
           this.reportModel.Values.push(new ReportKeyValue('CommonNo1', '5'));
           this.reportModel.Values.push(
@@ -297,7 +300,9 @@ export class FinalAccountsReportComponent implements OnInit, OnDestroy {
       // 4th Grid start
       if (this.stage === 'stage4') {
         console.log('rbReportName', fValue.rbReportName);
-        this.reportModel.ReportName = 'GLAccountStatement';
+        //this.reportModel.ReportName = 'GLAccountStatement';
+        this.reportModel.ReportName = 'rptGLAccountStatement';
+
         this.reportModel.Values.push(
           new ReportKeyValue('CommonNo1', this.selectedGrid3DataList[0].GLAccNo)
         );

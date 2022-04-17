@@ -220,7 +220,7 @@ export class TransferDepositComponent implements OnInit , OnDestroy   {
     });
   }
 
-  onCreate():void{
+  onUpdate():void{
     if (this.cashDepositForm.invalid) {
       this.toaster.warning('Please fill all the required field!');
       return;
@@ -233,14 +233,12 @@ export class TransferDepositComponent implements OnInit , OnDestroy   {
     fValue.AutoVchflag = this.UserData.AutoVchflag;
      this.pService.SubmitDeposit(fValue).pipe(takeUntil(this.destroy$)).subscribe(data => {
        this.spinner.hide();
-       if(data.Success){
-        this.toaster.success("Transaction Successfully Posted");
-        location.reload();
-       }
-       else{
+       if(!data.Success){
         this.toaster.warning(data.Message);
+        return;
        }
-       
+       this.toaster.success(data.Message);
+       location.reload();
      });
   }
 
