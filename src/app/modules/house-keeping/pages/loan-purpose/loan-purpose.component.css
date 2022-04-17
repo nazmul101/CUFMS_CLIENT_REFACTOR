@@ -2,15 +2,11 @@
 .ng-invalid:not(form).form-submitted {
   border: solid 2px red;
 }
-.main-container {
-  padding: 10px;
-}
-
 .title {
-  background: #0069aa !important;
+  background: #6c757d !important;
   color: #fff;
   font-weight: 600;
-  padding: 2px !important;
+  padding: 2px;
 }
 label {
   padding: 2px !important;
@@ -20,7 +16,7 @@ input {
 }
 
 .desc-input {
-  margin-left: 50px !important;
+  margin-left: 55px !important;
 }
 
 .buttons {

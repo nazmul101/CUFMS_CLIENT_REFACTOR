@@ -1,16 +1,12 @@
 .ng-invalid.ng-dirty:not(form), .ng-invalid:not(form).form-submitted {
   border: solid 2px red;
 }
-.main-container {
-    padding: 10px;
-  }
-  
-  .title {
-    background: #0069AA !important;
-    color: #fff;
-    font-weight: 600;
-    padding: 2px !important;
-  }
+.title {
+  background: #6C757D !important;
+  color: #fff;
+  font-weight: 600;
+  padding: 2px;
+}
   label{
     padding: 2px !important;
   }
@@ -26,7 +22,7 @@
   
   .buttons {
     margin-top: 4px;
-    margin-left: 152px;
+    margin-left: 140px;
   }
   
   .btn {

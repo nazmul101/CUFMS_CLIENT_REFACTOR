@@ -33,7 +33,7 @@ export class TransactionPayTypeComponent implements OnInit {
   initializeForm(){
     this.TransactionPayTypeMaintenanceForm = this.fb.group({
       AccTypeClass: [''],
-      PayTypeCode: ['', Validators.required],
+      PayTypeCode: [''],
       PayTypeDescription: [''],
       PayMode: [''],
       selectPayTypeCode: ['0'],
@@ -155,15 +155,6 @@ export class TransactionPayTypeComponent implements OnInit {
   insertData = () => {
     this.spinner.show();
     var formValue = this.TransactionPayTypeMaintenanceForm.value;
-    if(formValue.selectAccTypeCode=='0'){
-      this.toastr.error("Please Select Account Type Class", "Error");
-      this.spinner.hide();
-    }
-    else if(formValue.PayMode==''){
-      this.toastr.error("Please Select Pay Mode", "Error");
-      this.spinner.hide();
-    }
-    else{
       formValue.AccTypeClass = formValue.selectAccTypeCode;
       this.houseKeepingService.insert('PayTypeMaintenance', formValue).pipe(first()).subscribe((x:TransactionPayTypeMaintenanceModel[]) => {
         this.dataTransactionPayType = [];
@@ -173,7 +164,7 @@ export class TransactionPayTypeComponent implements OnInit {
       }, err => {
         this.spinner.hide();
       })
-    }
+    
   }
 
   updateData = () =>{

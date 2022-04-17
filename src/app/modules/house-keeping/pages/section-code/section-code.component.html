@@ -1,6 +1,6 @@
 <app-house-keeping-wrapper>
-    <form [formGroup]='SectionCodeForm' novalidate class="mx-auto mt-3 border col-md-6 main-container">
-        <p class="mt-1 bg-dark title">Section Code Maintenance</p>
+    <form [formGroup]='SectionCodeForm' novalidate class="mx-auto  border col-md-6 main-container pb-3">
+        <p class="bg-dark title">Section Code Maintenance</p>
         <div class="form-row">
             <label for="inputProCode">Section Code:</label>
             <div class="form-group col-md-4">
@@ -19,12 +19,12 @@
             <label for="inputDesc">Description:</label><span class="text-danger">*</span>
             <div class="form-group col-md-6">
                 <input type="text" formControlName="SectionName" class="form-control desc-input" id="inputDesc">
-                <div *ngIf="SectionCodeForm.controls['SectionName'].invalid && SectionCodeForm.controls['SectionName'].touched" class="text-danger ml-4">Required*</div>
 
             </div>
         </div>
         <div class="buttons">
-            <button type="button" (click)="saveOrUpdate()" class="btn">{{submitButtonText}}</button>
+            <button type="button" *ngIf="submitButtonTextSubmit" (click)="save()" class="btn">Submit</button>
+            <button type="button" *ngIf="submitButtonTextUpdate" (click)="update()" class="btn">Update</button>
             <button (click)="getTableReportData()" class="ml-5 btn">View</button>
         </div>
     </form>
