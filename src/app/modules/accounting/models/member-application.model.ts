@@ -141,6 +141,7 @@ export class NomineeDataModel {
   AccType: number;
   MemNo: number;
   MemType: number;
+  Id?: number;
 }
 
 export class VillageCodeModel {
@@ -257,6 +258,7 @@ export class CheckBookIssueModel {
   IssuDt: string;
   MemType: number;
   ChkButtonState: number;
+  ModuleNo: number;
 }
 
 export class CheckBookModel {

@@ -1,5 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { FormControl, FormGroup } from '@angular/forms';
+import { ActivatedRoute, ActivatedRouteSnapshot } from '@angular/router';
 import { NgxSpinnerService } from 'ngx-spinner';
 import { Subject } from 'rxjs';
 import { first, takeUntil } from 'rxjs/operators';
@@ -17,6 +18,7 @@ import { AccountingService } from '../../services/accounting.service';
   styleUrls: ['./cheque-book-issue.component.css'],
 })
 export class ChequeBookIssueComponent implements OnInit {
+  module:string = "1";
   ChequeBookIssueForm: FormGroup;
   dataList = [];
   memInfoList = [];
@@ -34,10 +36,31 @@ export class ChequeBookIssueComponent implements OnInit {
   constructor(
     private accountingService: AccountingService,
     private applicationService: MemberApplicationService,
-    private spinner: NgxSpinnerService
+    private spinner: NgxSpinnerService,
+    private route: ActivatedRoute,
   ) {}
 
+  getResolvedUrl(route: ActivatedRouteSnapshot): string {
+    let url = route.pathFromRoot.map((v) => v.url.map((segment) => segment.toString()).join('/')).join('/');
+    const queryParam = route.queryParamMap;
+    if (queryParam.keys.length > 0) {
+      url += '?' + queryParam.keys.map(key => queryParam.getAll(key).map(value => key + '=' + value).join('&')).join('&');
+    }
+    return this.getModuleName(url);
+  }
+  getModuleName(urlData:any){
+    console.log(urlData)
+    var result = '';
+    for(var i=1;i<urlData.length;i++){
+      if(urlData[i]=='/') return result;
+      result+=urlData[i];
+    }
+  }
+
   ngOnInit(): void {
+    var urlData = this.getResolvedUrl(this.route.snapshot);
+    if(urlData=='booth') this.module = '3'
+    else if(urlData=='accounting') this.module = '1';
     this.initializeForm();
     this.showViewbtn = false;
     this.applicationService
@@ -195,6 +218,8 @@ export class ChequeBookIssueComponent implements OnInit {
       );
   };
 
+
+  //need to work module here
   PreviousChqBook = () => {
     let data = new CheckBookIssueModel();
     data.MemType = this.memInfoList[0].MemType;
@@ -207,6 +232,7 @@ export class ChequeBookIssueComponent implements OnInit {
     data.BeginNo = this.ChequeBookIssueForm.value.BeginNo;
     data.EndNo = this.ChequeBookIssueForm.value.EndNo;
     data.IssuDt = this.ChequeBookIssueForm.value.IssuDt;
+    data.ModuleNo = Number(this.module);
 
     this.spinner.show();
     this.accountingService
@@ -228,6 +254,8 @@ export class ChequeBookIssueComponent implements OnInit {
       );
   };
 
+
+  // need to work module here
   CheckBtnState = (event: any) => {
     this.showModal = false;
     console.log(event.target.value);
@@ -243,6 +271,8 @@ export class ChequeBookIssueComponent implements OnInit {
     data.EndNo = this.ChequeBookIssueForm.value.EndNo;
     data.IssuDt = this.ChequeBookIssueForm.value.IssuDt;
     data.ChkButtonState = event.target.value;
+    data.ModuleNo = Number(this.module);
+
     this.spinner.show();
     this.accountingService
       .CheckBtnState(data)

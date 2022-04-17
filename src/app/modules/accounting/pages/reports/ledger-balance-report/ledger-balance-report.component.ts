@@ -427,85 +427,99 @@ export class LedgerBalanceReportComponent implements OnInit, OnDestroy {
       fValue.rbOldAccNoWise != '0'
     ) {
       console.log('This is AccTypeClass 1 and not groupwise report');
-      this.reportModel.ReportName = 'CsGenerateLedgerBalance1';
+      // this.reportModel.ReportName = 'CsGenerateLedgerBalance1';
+      this.reportModel.ReportName = 'rptMCsGenerateLedgerBalance1';
     } else if (
       this.accTypeClassData.AccTypeClass == 2 &&
       fValue.rbOldAccNoWise != '0'
     ) {
       console.log('This is AccTypeClass 2 and not groupwise report');
-      this.reportModel.ReportName = 'CsGenerateLedgerBalance2';
+      //this.reportModel.ReportName = 'CsGenerateLedgerBalance2';
+      this.reportModel.ReportName = 'rptMCsGenerateLedgerBalance2';
     } else if (
       this.accTypeClassData.AccTypeClass == 3 &&
       fValue.rbOldAccNoWise != '0'
     ) {
       console.log('This is AccTypeClass 3 and not groupwise report');
-      this.reportModel.ReportName = 'CsGenerateLedgerBalance3';
+      //this.reportModel.ReportName = 'CsGenerateLedgerBalance3';
+      this.reportModel.ReportName = 'rptMCsGenerateLedgerBalance3';
     } else if (
       this.accTypeClassData.AccTypeClass == 4 &&
       fValue.rbOldAccNoWise != '0'
     ) {
       console.log('This is AccTypeClass 4 and not groupwise report');
-      this.reportModel.ReportName = 'CsGenerateLedgerBalance4';
+      //this.reportModel.ReportName = 'CsGenerateLedgerBalance4';
+      this.reportModel.ReportName = 'rptMCsGenerateLedgerBalance4';
     } else if (
       this.accTypeClassData.AccTypeClass == 5 &&
       fValue.rbOldAccNoWise != '0'
     ) {
       console.log('This is AccTypeClass 5 and not groupwise report');
-      this.reportModel.ReportName = 'CsGenerateLedgerBalance5';
+      //this.reportModel.ReportName = 'CsGenerateLedgerBalance5';
+      this.reportModel.ReportName = 'rptMCsGenerateLedgerBalance5';
     } else if (
       this.accTypeClassData.AccTypeClass == 6 &&
       fValue.rbOldAccNoWise != '0'
     ) {
       console.log('This is AccTypeClass 6 and not groupwise report');
-      this.reportModel.ReportName = 'CsGenerateLedgerBalance6';
+      // this.reportModel.ReportName = 'CsGenerateLedgerBalance6';
+      this.reportModel.ReportName = 'rptMCsGenerateLedgerBalance6';
     } else if (
       this.accTypeClassData.AccTypeClass == 7 &&
       fValue.rbOldAccNoWise != '0'
     ) {
       console.log('This is AccTypeClass 7 and not groupwise report');
-      this.reportModel.ReportName = 'CsGenerateLedgerBalance7';
+      //this.reportModel.ReportName = 'CsGenerateLedgerBalance7';
+      this.reportModel.ReportName = 'rptMCsGenerateLedgerBalance7';
     } else if (
       this.accTypeClassData.AccTypeClass == 1 &&
       fValue.rbOldAccNoWise == '0'
     ) {
       console.log('This is AccTypeClass 1 and  groupwise report');
-      this.reportModel.ReportName = 'CsGenerateLedgerBalance1ByGroup';
+      // this.reportModel.ReportName = 'CsGenerateLedgerBalance1ByGroup';
+      this.reportModel.ReportName = 'rptMCsGenerateLedgerBalance1_ByGroup';
     } else if (
       this.accTypeClassData.AccTypeClass == 2 &&
       fValue.rbOldAccNoWise == '0'
     ) {
       console.log('This is AccTypeClass 2 and  groupwise report');
-      this.reportModel.ReportName = 'CsGenerateLedgerBalance2ByGroup';
+      // this.reportModel.ReportName = 'CsGenerateLedgerBalance2ByGroup';
+      this.reportModel.ReportName = 'rptMCsGenerateLedgerBalance2_ByGroup';
     } else if (
       this.accTypeClassData.AccTypeClass == 3 &&
       fValue.rbOldAccNoWise == '0'
     ) {
       console.log('This is AccTypeClass 3 and  groupwise report');
-      this.reportModel.ReportName = 'CsGenerateLedgerBalance3ByGroup';
+      // this.reportModel.ReportName = 'CsGenerateLedgerBalance3ByGroup';
+      this.reportModel.ReportName = 'rptMCsGenerateLedgerBalance3_ByGroup';
     } else if (
       this.accTypeClassData.AccTypeClass == 4 &&
       fValue.rbOldAccNoWise == '0'
     ) {
       console.log('This is AccTypeClass 4 and  groupwise report');
-      this.reportModel.ReportName = 'CsGenerateLedgerBalance4ByGroup';
+      // this.reportModel.ReportName = 'CsGenerateLedgerBalance4ByGroup';
+      this.reportModel.ReportName = 'rptMCsGenerateLedgerBalance4_ByGroup';
     } else if (
       this.accTypeClassData.AccTypeClass == 5 &&
       fValue.rbOldAccNoWise == '0'
     ) {
       console.log('This is AccTypeClass 5 and  groupwise report');
-      this.reportModel.ReportName = 'CsGenerateLedgerBalance5ByGroup';
+      //this.reportModel.ReportName = 'CsGenerateLedgerBalance5ByGroup';
+      this.reportModel.ReportName = 'rptMCsGenerateLedgerBalance5_ByGroup';
     } else if (
       this.accTypeClassData.AccTypeClass == 6 &&
       fValue.rbOldAccNoWise == '0'
     ) {
       console.log('This is AccTypeClass 6 and  groupwise report');
-      this.reportModel.ReportName = 'CsGenerateLedgerBalance6ByGroup';
+      // this.reportModel.ReportName = 'CsGenerateLedgerBalance6ByGroup';
+      this.reportModel.ReportName = 'rptMCsGenerateLedgerBalance6_ByGroup';
     } else if (
       this.accTypeClassData.AccTypeClass == 7 &&
       fValue.rbOldAccNoWise == '0'
     ) {
       console.log('This is AccTypeClass 7 and  groupwise report');
-      this.reportModel.ReportName = 'CsGenerateLedgerBalance7ByGroup';
+      //this.reportModel.ReportName = 'CsGenerateLedgerBalance7ByGroup';
+      this.reportModel.ReportName = 'rptMCsGenerateLedgerBalance7_ByGroup';
     }
 
     //report name lodgic end

@@ -1,0 +1,12 @@
+.title{
+    padding: 2px;
+}
+.btn {
+    margin-top: 4px;
+    padding: 4px 30px !important;
+    transition: 0.7s ease-in;
+    background: #0069aa;
+    color: #fff;
+    margin-bottom: 10px;
+  }
+  

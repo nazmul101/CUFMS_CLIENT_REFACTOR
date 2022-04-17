@@ -22,6 +22,11 @@ import {
 import { UserInfo } from 'src/app/Models/Common.model'
 import { Store, select } from '@ngrx/store';
 import { getUserInfo } from 'src/app/selector/user.selectors';
+import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
+import { ReportCommonService } from 'src/app/services/report-common.service';
+import { ActivatedRoute, Router } from '@angular/router';
+import { ReportCommonModel, ReportKeyValue } from 'src/app/Models/report-common.model';
+import { environment } from 'src/environments/environment';
 
 @Component({
   selector: 'app-member-deposit-query',
@@ -31,6 +36,10 @@ import { getUserInfo } from 'src/app/selector/user.selectors';
 export class MemberDepositQueryComponent implements OnInit, OnDestroy {
   depositQueryForm: FormGroup;
   UserData: UserInfo;
+  private reportModel: ReportCommonModel=new ReportCommonModel();
+  ApplicationNoReject: any;
+  iFrameUrl: SafeResourceUrl;
+  displayIFrame = false;
   private destroy$: Subject<void> = new Subject<void>();
   public inputHelpData: DepositQueryInputHelp = new DepositQueryInputHelp();
   public queryDataDetails: DepositQueryDataModel = new DepositQueryDataModel();
@@ -43,8 +52,15 @@ export class MemberDepositQueryComponent implements OnInit, OnDestroy {
     private toaster: ToastrService,
     private pService: DepositQueryService,
     private spinner: NgxSpinnerService,
-    private store: Store
-  ) {}
+    private store: Store,
+    private sanitizer: DomSanitizer,
+    private aService:ReportCommonService,
+    private route: ActivatedRoute,
+    private router: Router,
+  )     { 
+    this.reportModel.ReportName="rptCSDepositQueryTransaction";
+    this.reportModel.Values=[]; 
+  };
 
   ngOnInit(): void {
     this.store.pipe(select(getUserInfo)).subscribe((userInfo: UserInfo)=>{
@@ -64,6 +80,7 @@ export class MemberDepositQueryComponent implements OnInit, OnDestroy {
       IsCashDeposit: new FormControl('true'),
       AccountTypeCode: new FormControl(''),
       AccountTypeId: new FormControl('0'),
+      MemberName:new FormControl(''),
       OldAccountNo: new FormControl(''),
       ManualAccountNo: new FormControl(''),
       CorrAccountNo: new FormControl(''),
@@ -271,4 +288,53 @@ export class MemberDepositQueryComponent implements OnInit, OnDestroy {
   onCancel(): void {
     location.reload();
   }
+
+
+  public getReportToken = () => {
+  
+    this.spinner.show();
+    this.setParameter();
+    this.displayIFrame = true;
+    console.log(this.reportModel);
+    this.aService
+      .getReportToken(this.reportModel)
+      .pipe(takeUntil(this.destroy$))
+      .subscribe(
+        (x) => {
+          this.setIframe(x);
+          this.spinner.hide();
+        },
+        (err) => {
+          this.spinner.hide();
+        }
+      );
+    // }
+  };
+  private setParameter(): void {
+    var fValue = this.depositQueryForm.value;
+    this.reportModel.Values = [];
+    console.log("PushedVaalue:",fValue.MemberNo)
+    this.reportModel.Values.push(
+      new ReportKeyValue('MemberNo',fValue.MemberNo)
+     
+    );
+  
+  }
+  
+    private setIframe=(x:any)=>{
+      var frame = document.querySelector('iframe');
+      frame.contentWindow.postMessage("message", '*');
+  
+      var iFramePath =environment.reportUrl + 'id=' + x.id +'&token=' + x.token;
+      console.log("IFraame",iFramePath)
+      this.iFrameUrl = this.sanitizer.bypassSecurityTrustResourceUrl(
+        iFramePath
+      );
+    }
+
+
+    exitPage(){
+      this.router.navigate(['accounting/']);
+    }
+
 }

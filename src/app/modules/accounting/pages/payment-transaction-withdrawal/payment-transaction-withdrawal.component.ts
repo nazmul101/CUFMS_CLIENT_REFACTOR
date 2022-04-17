@@ -30,6 +30,7 @@ import { ImageProcessingService } from 'src/app/services/image-processing.servic
 import { UserInfo } from 'src/app/Models/Common.model';
 import { Store, select } from '@ngrx/store';
 import { getUserInfo } from 'src/app/selector/user.selectors';
+import { ActivatedRoute, ActivatedRouteSnapshot } from '@angular/router';
 
 @Component({
   selector: 'app-payment-transaction-withdrawal',
@@ -40,6 +41,7 @@ export class PaymentTransactionWithdrawalComponent
   implements OnInit, OnDestroy
 {
   paymentWithdrawalForm: FormGroup;
+  module:string = "1";
   private destroy$: Subject<void> = new Subject<void>();
 
   public viewData: WithdrawalInputHelpViewModel =
@@ -67,17 +69,39 @@ export class PaymentTransactionWithdrawalComponent
     private spinner: NgxSpinnerService,
     private aService: AccountingService,
     private imageService: ImageProcessingService,
-    private store: Store
+    private store: Store,
+    private route: ActivatedRoute,
   ) {
     this.detailsData = {
       Success: true,
     };
   }
 
+  getResolvedUrl(route: ActivatedRouteSnapshot): string {
+    let url = route.pathFromRoot.map((v) => v.url.map((segment) => segment.toString()).join('/')).join('/');
+    const queryParam = route.queryParamMap;
+    if (queryParam.keys.length > 0) {
+      url += '?' + queryParam.keys.map(key => queryParam.getAll(key).map(value => key + '=' + value).join('&')).join('&');
+    }
+    return this.getModuleName(url);
+  }
+  getModuleName(urlData:any){
+    console.log(urlData)
+    var result = '';
+    for(var i=1;i<urlData.length;i++){
+      if(urlData[i]=='/') return result;
+      result+=urlData[i];
+    }
+  }
+
   ngOnInit(): void {
-    this.store.pipe(select(getUserInfo)).subscribe((userInfo: UserInfo) => {
-      this.UserData = userInfo;
-    });
+    var urlData = this.getResolvedUrl(this.route.snapshot);
+    if(urlData=='booth') this.module = '3'
+    else if(urlData=='accounting') this.module = '1';
+
+    this.store.pipe(select(getUserInfo)).subscribe((userInfo: UserInfo)=>{
+      this.UserData = userInfo
+    })
     this.initializeForm();
     this.getInputHelp();
   }
@@ -108,6 +132,7 @@ export class PaymentTransactionWithdrawalComponent
       AccProductGLCode: new FormControl('0'),
       VoucherNo: new FormControl(''),
       Transactions: this.fb.array([]),
+      ModuleNo: new FormControl(''),
     });
   }
   public addItem(x: IWithdrawTransactionModel): void {
@@ -193,12 +218,9 @@ export class PaymentTransactionWithdrawalComponent
       this.paymentWithdrawalForm,
       this.viewData
     ).setTransactionType(value);
-    if (value == 1 || value == 3)
-      document.getElementById(`VoucherOrChqNo`).focus();
-    if (value == 47)
-      setTimeout(() => document.getElementById(`BankCode`).focus(), 100);
-    if (value == 48)
-      setTimeout(() => document.getElementById(`BankChequeNo`).focus(), 100);
+    if(value == 1 || value == 3) document.getElementById(`VoucherOrChqNo`).focus()
+    if(value == 47) setTimeout(()=>document.getElementById(`BankCode`).focus(),100)
+    if(value == 48) setTimeout(()=>document.getElementById(`BankChequeNo`).focus(),100)
   }
 
   onOldAccNoChange(): void {
@@ -322,6 +344,7 @@ export class PaymentTransactionWithdrawalComponent
   private getFormValue(): IWithdrawCreate {
     var fValue = this.paymentWithdrawalForm.value as IWithdrawCreate;
     fValue.AccountDetails = this.detailsData;
+    fValue.ModuleNo = Number(this.module);
     return fValue;
   }
   onPayTypeDesEnterHandler(e: KeyboardEvent, i: number, item: FormGroup) {
