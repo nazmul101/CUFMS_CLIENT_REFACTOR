@@ -180,18 +180,18 @@ export class BenefitWithdrawalComponent implements OnInit, OnDestroy {
       });
   }
 
-  onEnterOldAccHandler(e: KeyboardEvent){
+  onEnterOldAccHandler(e: KeyboardEvent) {
     if (e.keyCode != 13) return;
-    if(!this.interestWithdrawalForm.controls['OldAccountNo'].value){
-      document.getElementById(`ManualAccountNo`).focus()
+    if (!this.interestWithdrawalForm.controls['OldAccountNo'].value) {
+      document.getElementById(`ManualAccountNo`).focus();
       return;
     }
   }
 
-  onEnterManualAccHandler(e: KeyboardEvent){
+  onEnterManualAccHandler(e: KeyboardEvent) {
     if (e.keyCode != 13) return;
-    if(!this.interestWithdrawalForm.controls['ManualAccountNo'].value){
-      document.getElementById(`MemberNo`).focus()
+    if (!this.interestWithdrawalForm.controls['ManualAccountNo'].value) {
+      document.getElementById(`MemberNo`).focus();
       return;
     }
   }
@@ -210,7 +210,8 @@ export class BenefitWithdrawalComponent implements OnInit, OnDestroy {
           return;
         }
         this.detailsData = data;
-        if(!data.HasMultipleAccount) document.getElementById(`VoucherNo`).focus();
+        if (!data.HasMultipleAccount)
+          document.getElementById(`VoucherNo`).focus();
         this.interestWithdrawalForm.controls['MemType'].setValue(data.MemType);
         this.interestWithdrawalForm.controls['OldAccountNo'].setValue(
           data.OldAccountNo
@@ -229,7 +230,7 @@ export class BenefitWithdrawalComponent implements OnInit, OnDestroy {
       .pipe(takeUntil(this.destroy$))
       .subscribe((data) => {
         this.spinner.hide();
-        if(!data.Success){
+        if (!data.Success) {
           this.toaster.warning(data.Message);
           return;
         }
@@ -258,7 +259,7 @@ export class BenefitWithdrawalComponent implements OnInit, OnDestroy {
           this.toaster.warning(data.Message);
           return;
         }
-        document.getElementById(`TransactionTypeCode`).focus()
+        document.getElementById(`TransactionTypeCode`).focus();
       });
   }
 
@@ -277,8 +278,8 @@ export class BenefitWithdrawalComponent implements OnInit, OnDestroy {
     fValue.MemRegNo = this.detailsData.MemRegNo;
     fValue.MemSubRegNo = this.detailsData.MemSubRegNo;
     fValue.MemColCode = this.detailsData.MemColCode;
-    if (fValue.TransactionTypeCode == 48){
-      setTimeout(()=> document.getElementById(`BankChequeNo`).focus(),100)
+    if (fValue.TransactionTypeCode == 48) {
+      setTimeout(() => document.getElementById(`BankChequeNo`).focus(), 100);
       return;
     }
     this.spinner.show();
@@ -307,14 +308,15 @@ export class BenefitWithdrawalComponent implements OnInit, OnDestroy {
   }
 
   private getFormValue(): InterestWithdrawCreateModel {
-    var fValue = this.interestWithdrawalForm.value as InterestWithdrawCreateModel;
+    var fValue = this.interestWithdrawalForm
+      .value as InterestWithdrawCreateModel;
     fValue.AccProvisionMode = this.accountViewModel.AccProvisionMode;
     fValue.Transactions = this.detailsData.Transactions;
     fValue.AccountDetails = this.accountDetailsData;
     return fValue;
   }
 
-  onCheckHandler(){
+  onCheckHandler() {
     document.getElementById(`BankCode`).focus();
   }
 
@@ -435,12 +437,14 @@ export class BenefitWithdrawalComponent implements OnInit, OnDestroy {
       .pipe(takeUntil(this.destroy$))
       .subscribe((data) => {
         this.spinner.hide();
-        if (data.Success) {
-          this.toaster.success('TRANSACTION SUCCESSFULLY DONE');
-          location.reload();
-        } else {
+        if (!data.Success) {
           this.toaster.warning(data.Message);
+          return;
         }
+        this.toaster.success(data.Message);
+        setTimeout(() => {
+          location.reload();
+        }, 3000);
       });
   }
 
