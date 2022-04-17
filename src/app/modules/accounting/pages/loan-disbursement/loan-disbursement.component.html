@@ -22,14 +22,14 @@
                 <div class="form-group row">
                     <label class="col-md-3 col-form-label">Member No. :<span class="text-danger">*</span></label>
                     <div class="col-md-2">
-                      <input type="text" class="form-control" [readonly]="isDisabled" formControlName="MemberNo" (change)="onMemberChange()">
+                      <input id="MemberNo" type="text" class="form-control" [readonly]="isDisabled" formControlName="MemberNo" (change)="onMemberChange()">
                     </div>
                     <label class="col-md-4 col-form-label">{{detailsData.MemberName}}</label>
                   </div>
                   <div class="form-group row">
                     <label class="col-md-3 col-form-label">A/C Type:<span class="text-danger">*</span></label>
                     <div class="col-md-2">
-                      <input type="text" class="form-control" [readonly]="isDisabled" formControlName="AccountTypeCode" (change)="onAccountTypeChange(loanDisbursementForm.value.AccountTypeCode)">
+                      <input id="AccountTypeCode" type="text" class="form-control" [readonly]="isDisabled" formControlName="AccountTypeCode" (change)="onAccountTypeChange(loanDisbursementForm.value.AccountTypeCode)">
                     </div>
                     <div class="col-md-4">
                       <select class="form-control" [attr.disabled]="isDisabled ? '' : null"  formControlName="AccountTypeId"
@@ -53,14 +53,14 @@
               <div *ngIf="!UserData?.AutoVchflag" class="form-group row">
                 <label class="col-md-3 col-form-label">Voucher No. :<span class="text-danger">*</span></label>
                 <div class="col-md-2">
-                  <input type="text" class="form-control" formControlName="VoucherNo" (change)="OnVoucherNoChange()">
+                  <input id="VoucherNo" type="text" class="form-control" formControlName="VoucherNo" (change)="OnVoucherNoChange()">
                 </div>
               </div>
   
               <div class="form-group row">
                 <label class="col-md-3 col-form-label">Transaction Type:</label>
                 <div class="col-md-2">
-                  <input type="text" class="form-control" [readonly]="isDisabled" formControlName="TransactionTypeCode"  (change)="onTransTypeChange(loanDisbursementForm.value.TransactionTypeCode)">
+                  <input id="TransactionTypeCode" type="text" class="form-control" [readonly]="isDisabled" formControlName="TransactionTypeCode"  (change)="onTransTypeChange(loanDisbursementForm.value.TransactionTypeCode)">
                 </div>
                 <div class="col-md-4">
                   <select class="form-control"  [attr.disabled]="isDisabled ? '' : null" formControlName="TransactionTypeId"  (change)="onTransTypeChange(loanDisbursementForm.value.TransactionTypeId)">
@@ -75,14 +75,14 @@
               <div class="form-group row" *ngIf="loanDisbursementForm.value.TransactionTypeId==48">
                 <label class="col-md-3 col-form-label">Bank Chq. No. :</label>
                 <div class="col-md-2">
-                  <input type="text" class="form-control" formControlName="BankChequeNo">
+                  <input id="BankChequeNo" type="text" class="form-control" formControlName="BankChequeNo" (change)="onChequeHandler()">
                 </div>
               </div>
 
               <div class="form-group row" *ngIf="loanDisbursementForm.value.TransactionTypeId==48">
                 <label class="col-md-3 col-form-label">GL Bank Code:</label>
                 <div class="col-md-2">
-                  <input type="text" class="form-control" formControlName="BankCode"  (change)="onBankChange(loanDisbursementForm.value.BankCode)">
+                  <input id="BankCode" type="text" class="form-control" formControlName="BankCode"  (change)="onBankChange(loanDisbursementForm.value.BankCode)">
                 </div>
                 <div class="col-md-6">
                   <select class="form-control" formControlName="BankId"  (change)="onBankChange(loanDisbursementForm.value.BankId)">

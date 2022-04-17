@@ -487,7 +487,7 @@ export class CashDepositComponent implements OnInit, OnDestroy {
           this.toaster.warning(data.Message);
           return;
         }
-        this.toaster.success('Transaction Successfully posted');
+        this.toaster.success(data.Message);
         setTimeout(() => {
           location.reload();
         }, 1000);
