@@ -27,7 +27,7 @@ import { AccountingService } from '../../services/accounting.service';
 import { PaymentWithdrawalEventService } from '../../services/payment-withdrawal-event-service';
 import { ChequeBookCounterComponent } from '../counter-cheque-book/cheque-book-counter/cheque-book-counter.component';
 import { ImageProcessingService } from 'src/app/services/image-processing.service';
-import { UserInfo} from 'src/app/Models/Common.model'
+import { UserInfo } from 'src/app/Models/Common.model';
 import { Store, select } from '@ngrx/store';
 import { getUserInfo } from 'src/app/selector/user.selectors';
 import { ActivatedRoute, ActivatedRouteSnapshot } from '@angular/router';
@@ -194,8 +194,7 @@ export class PaymentTransactionWithdrawalComponent
         this.paymentWithdrawalForm.controls['AccTypeClass'].setValue(
           data.AccTypeClass
         );
-        document.getElementById(`OldAccountNo`).focus()
-
+        document.getElementById(`OldAccountNo`).focus();
       });
   }
 
@@ -219,7 +218,6 @@ export class PaymentTransactionWithdrawalComponent
       this.paymentWithdrawalForm,
       this.viewData
     ).setTransactionType(value);
-    console.log(value);
     if(value == 1 || value == 3) document.getElementById(`VoucherOrChqNo`).focus()
     if(value == 47) setTimeout(()=>document.getElementById(`BankCode`).focus(),100)
     if(value == 48) setTimeout(()=>document.getElementById(`BankChequeNo`).focus(),100)
@@ -269,22 +267,21 @@ export class PaymentTransactionWithdrawalComponent
         this.TrnHistory();
       });
   }
-  onEnterOldAccHandler(e: KeyboardEvent){
+  onEnterOldAccHandler(e: KeyboardEvent) {
     if (e.keyCode != 13) return;
-    if(!this.paymentWithdrawalForm.controls['OldAccountNo'].value){
-      document.getElementById(`ManualAccountNo`).focus()
+    if (!this.paymentWithdrawalForm.controls['OldAccountNo'].value) {
+      document.getElementById(`ManualAccountNo`).focus();
       return;
     }
   }
 
-  onEnterManualAccHandler(e: KeyboardEvent){
+  onEnterManualAccHandler(e: KeyboardEvent) {
     if (e.keyCode != 13) return;
-    if(!this.paymentWithdrawalForm.controls['ManualAccountNo'].value){
-      document.getElementById(`MemberNo`).focus()
+    if (!this.paymentWithdrawalForm.controls['ManualAccountNo'].value) {
+      document.getElementById(`MemberNo`).focus();
       return;
     }
   }
-
 
   onMemberChange(): void {
     this.spinner.show();
@@ -301,7 +298,7 @@ export class PaymentTransactionWithdrawalComponent
           this.paymentWithdrawalForm.controls['MemberNo'].setValue('');
           return;
         }
-        document.getElementById(`TransactionTypeCode`).focus()
+        document.getElementById(`TransactionTypeCode`).focus();
         this.detailsData = data;
         this.LoanDefaulterList = data.LoanDefaulterList ?? [];
         this.paymentWithdrawalForm.controls['OldAccountNo'].setValue(
@@ -329,7 +326,7 @@ export class PaymentTransactionWithdrawalComponent
       });
   }
 
-  onCheckHandler(){
+  onCheckHandler() {
     document.getElementById(`BankCode`).focus();
   }
 
@@ -404,7 +401,10 @@ export class PaymentTransactionWithdrawalComponent
   }
 
   onCreate(): void {
-    if(this.paymentWithdrawalForm.get('VoucherOrChqNo').value == "" && !this.UserData.AutoVchflag){
+    if (
+      this.paymentWithdrawalForm.get('VoucherOrChqNo').value == '' &&
+      !this.UserData.AutoVchflag
+    ) {
       this.toaster.warning('Please fill Voucher!');
       return;
     }
@@ -422,15 +422,14 @@ export class PaymentTransactionWithdrawalComponent
         .pipe(takeUntil(this.destroy$))
         .subscribe((data) => {
           this.spinner.hide();
-          if (data.Success) {
-            this.toaster.success('Transaction Successfully posted');
-            setTimeout(() => {
-              location.reload();
-            }, 3000);
-          } else {
-            alert('Error');
+          if (!data.Success) {
             this.toaster.warning(data.Message);
+            return;
           }
+          this.toaster.success(data.Message);
+          setTimeout(() => {
+            location.reload();
+          }, 3000);
         });
     }
   }

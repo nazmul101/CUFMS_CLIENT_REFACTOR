@@ -1,9 +1,7 @@
 <app-accounting-wrapper>
   <form [formGroup]="editMemberInformationsForm" class="form-horizontal">
+    <p class="bg-primary text-center text-light bg-secondary title">Edit Member Informations</p>
     <div class="card">
-      <div class="card-header bg-primary">
-        <h3 class="card-title text-white mb-0">Edit Member Maintenance</h3>
-      </div>
       <div class="row card-body">
         <div class="col-xl-6 col-md-7">
           <div class="form-group row">
@@ -255,9 +253,12 @@
                 type="text"
                 class="form-control"
                 formControlName="MemIntroMemNo"
+                (change)="
+                getOldMemberInfo1(editMemberInformationsForm.value.MemIntroMemNo)
+              "
               />
             </div>
-            <label class="col-md-4 col-from-label">Member name 1</label>
+            <label class="col-md-4 col-from-label">{{ memberName1 }}</label>
           </div>
 
           <div class="form-group row">
@@ -269,9 +270,12 @@
                 type="text"
                 class="form-control"
                 formControlName="MemIntroMemNo2"
+                (change)="
+                getOldMemberInfo2(editMemberInformationsForm.value.MemIntroMemNo2)
+              "
               />
             </div>
-            <label class="col-md-4 col-from-label">memberName2</label>
+            <label class="col-md-4 col-from-label">{{ memberName2 }}</label>
           </div>
         </div>
       </div>
@@ -319,6 +323,19 @@
               <span class="d-none d-sm-block">Other Information</span>
             </a>
           </li>
+          <li class="nav-item">
+            <a
+              href="#bangla-information"
+              data-toggle="tab"
+              aria-expanded="false"
+              class="nav-link"
+            >
+              <span class="d-block d-sm-none"
+                ><i class="mdi mdi-email-outline font-18"></i
+              ></span>
+              <span class="d-none d-sm-block">Bangla Information</span>
+            </a>
+          </li>
           <li *ngIf="editMemberInformationsForm.value.Gender != 0" class="nav-item"> 
             <a
               href="#relation-information-b1"
@@ -336,163 +353,380 @@
 
         <div class="tab-content" style="margin-top: 20px">
           <div class="tab-pane active" id="present-address-b1">
-            <div class="form-group row">
-              <label class="col-md-2 col-form-label">Address Line:</label>
-              <div class="col-md-6">
-                <input
-                  type="text"
-                  class="form-control"
-                  formControlName="PreAddressLine1"
-                />
+            <div class="col-md-12 row">
+            <div class="col-md-6">
+              <div class="form-group row">
+                <label class="col-md-3 col-form-label">Address Line:</label>
+                <div class="col-md-8">
+                  <input
+                    id="PreAddressLine1"
+                    type="text"
+                    class="form-control"
+                    formControlName="PreAddressLine1"
+                    
+                  />
+                </div>
               </div>
-            </div>
 
-            <div class="form-group row">
-              <label class="col-md-2 col-form-label">Village/Native:</label>
-              <div class="col-md-2">
-                <input
-                  type="text"
-                  class="form-control"
-                  formControlName="PreVillageCode"
-                  (change)="onPreVillage(editMemberInformationsForm.value.PreVillageCode)"
-                />
+              <div class="form-group row">
+                <label class="col-md-3 col-form-label">Village/Native:</label>
+                <div class="col-md-2">
+                  <input
+                    id="PreVillageCode"
+                    type="text"
+                    class="form-control"
+                    formControlName="PreVillageCode"
+                    (change)="
+                      onPreVillage(editMemberInformationsForm.value.PreVillageCode)
+                    "
+                  />
+                </div>
+                <div class="col-md-6">
+                  <select
+                    class="form-control pt-0"
+                    formControlName="PreVillage"
+                    (change)="
+                      onPreVillage(editMemberInformationsForm.value.PreVillage)
+                    "
+                  >
+                    <option value="0">-Select-</option>
+                    <option
+                      *ngFor="let item of inputHelpData.VillageList"
+                      [value]="item.Id"
+                    >
+                      {{ item.Description }}
+                    </option>
+                  </select>
+                </div>
               </div>
-              <div class="col-md-3">
-                <select class="form-control pt-0" formControlName="PreVillage" (change)="onPreVillage(editMemberInformationsForm.value.PreVillage)">
-                  <option value="0">-Select-</option>
-                  <option *ngFor="let item of inputHelpData.VillageList" [value]="item.Id">{{item.Description}}
-                  </option>
-                </select>
-              </div>
-            </div>
 
-            <div class="form-group row pr-3 mr-5">
-              <label class="col-md-2 col-form-label">Post Office:</label>
-              <div class="col-md-3 mt-1 pt-1 pl-4 ml-1">
-                <div class="form-control pt-0">{{presentVillage.PostOfficeName}}</div>
+              <div class="form-group row ">
+                <label class="col-md-3 col-form-label">Post Office:</label>
+                <div class="col-md-8">
+                  <div class="form-control pt-0">
+                    {{ presentVillage.PostOfficeName }}
+                  </div>
+                </div>
               </div>
-            </div>
 
-            <div class="form-group row pr-3 mr-5">
-              <label class="col-md-2 col-form-label">Division:</label>
-              <div class="col-md-3 mt-1 pt-1 pl-4 ml-1">
-                <div class="form-control pt-0">{{presentVillage.DivisionName}}</div>
+              <div class="form-group row">
+                <label class="col-md-3 col-form-label">Division:</label>
+                <div class="col-md-8">
+                  <div class="form-control pt-0">
+                    {{ presentVillage.DivisionName }}
+                  </div>
+                </div>
               </div>
-            </div>
 
-            <div class="form-group row pr-3 mr-5">
-              <label class="col-md-2 col-form-label">District:</label>
-              <div class="col-md-3 mt-1 pt-1 pl-4 ml-1">
-                <div class="form-control pt-0">{{presentVillage.DistrictName}}</div>
+              <div class="form-group row">
+                <label class="col-md-3 col-form-label">District:</label>
+                <div class="col-md-3">
+                  <div class="form-control pt-0">
+                    {{ presentVillage.DistrictName }}
+                  </div>
+                </div>
+                <label class="col-md-2 col-form-label">Telephone:</label>
+                <div class="col-md-3">
+                  <input
+                    id="PreTelephone"
+                    type="text"
+                    class="form-control"
+                    formControlName="PreTelephone"
+                    (keypress)="keyPress($event)"
+                  
+                  />
+                </div>
               </div>
-              <label class="col-md-2 col-form-label">Telephone:</label>
-              <div class="col-md-3">
-                <input
-                  type="text"
-                  class="form-control"
-                  formControlName="PreTelephone"
-                />
-              </div>
-            </div>
 
-            <div class="form-group row pr-3 mr-5">
-              <label class="col-md-2 col-form-label">Upazila:</label>
-              <div class="col-md-3 mt-1 pt-1 pl-4 ml-1">
-                <div class="form-control pt-0">{{presentVillage.UpzilaName}}</div>
+              <div class="form-group row">
+                <label class="col-md-3 col-form-label">Upazila:</label>
+                <div class="col-md-3">
+                  <div class="form-control pt-0">
+                    {{ presentVillage.UpzilaName }}
+                  </div>
+                </div>
+                <label class="col-md-2 col-form-label">Mobile No:</label>
+                <div class="col-md-3">
+                  <input
+                    id="PreMobile"
+                    type="text"
+                    class="form-control"
+                    formControlName="PreMobile"
+                    
+                  />
+                </div>
               </div>
-              <label class="col-md-2 col-form-label">Mobile No:</label>
-              <div class="col-md-3">
-                <input
-                  type="text"
-                  class="form-control"
-                  formControlName="PreMobile"
-                  (keypress)="keyPress($event)"
-                />
-              </div>
-            </div>
 
-            <div class="form-group row pr-3 mr-5">
-              <label class="col-md-2 col-form-label">Thana:</label>
-              <div class="col-md-3 mt-1 pt-1 pl-4 ml-1">
-                <div class="form-control pt-0">{{presentVillage.ThanaName}}</div>
-              </div>
-              <label class="col-md-2 col-form-label">Email:</label>
-              <div class="col-md-3">
-                <input
-                  type="text"
-                  class="form-control"
-                  formControlName="PreEmail"
-                />
+              <div class="form-group row">
+                <label class="col-md-3 col-form-label">Thana:</label>
+                <div class="col-md-3">
+                  <div class="form-control pt-0">
+                    {{ presentVillage.ThanaName }}
+                  </div>
+                </div>
+                <label class="col-md-2 col-form-label">Email:</label>
+                <div class="col-md-3">
+                  <input
+                    id="PreEmail"
+                    type="text"
+                    class="form-control"
+                    formControlName="PreEmail"
+                  />
+                </div>
               </div>
             </div>
+            <!-- right side start -->
+            <div class="col-md-6">
+              <p class="text-danger">Bangla Address : -</p>
+              <div class="form-group row">
+                <label class="col-md-3 col-form-label">Village/Native:</label>
+                <div class="col-md-8">
+                  <div class="form-control pt-0">
+                    {{ presentVillage.VillageNameBang }}
+                  </div>
+                </div>
+              </div>
+              <div class="form-group row">
+                <label class="col-md-3 col-form-label">Post Office:</label>
+                <div class="col-md-8">
+                  <div class="form-control pt-0">
+                    {{ presentVillage.PostOfficeNameBang }}
+                  </div>
+                </div>
+              </div>
+              <div class="form-group row">
+                <label class="col-md-3 col-form-label">Division:</label>
+                <div class="col-md-8">
+                  <div class="form-control pt-0">
+                    {{ presentVillage.DiviDescriptionBang }}
+                  </div>
+                </div>
+              </div>
+              <div class="form-group row">
+                <label class="col-md-3 col-form-label">District:</label>
+                <div class="col-md-8">
+                  <div class="form-control pt-0">
+                    {{ presentVillage.DistDescriptionBang }}
+                  </div>
+                </div>
+              </div>
+              <div class="form-group row">
+                <label class="col-md-3 col-form-label">Upazila:</label>
+                <div class="col-md-8">
+                  <div class="form-control pt-0">
+                    {{ presentVillage.UpzilaDescriptionBang }}
+                  </div>
+                </div>
+              </div>
+              <div class="form-group row">
+                <label class="col-md-3 col-form-label">Thana:</label>
+                <div class="col-md-8">
+                  <div class="form-control pt-0">
+                    {{ presentVillage.ThanaDescriptionBang }}
+                  </div>
+                </div>
+              </div>
+            </div>
+            <!-- right side end -->
+          </div>
           </div>
           <div class="tab-pane" id="permanent-address-b1">
-            <div class="form-group row">
-              <label class="col-md-2 col-form-label">Address Line:</label>
+            <div class="col-md-12 row">
               <div class="col-md-6">
-                <input
-                  type="text"
-                  class="form-control"
-                  formControlName="PerAddressLine1"
-                />
-              </div>
-              <button>Help</button>
-            </div>
+                <div class="form-group row">
+                  <label class="col-md-2 col-form-label">Address Line:</label>
+                  <div class="col-md-6">
+                    <input
+                      type="text"
+                      class="form-control"
+                      formControlName="PerAddressLine1"
+                  
+                    />
+                  </div>
+                </div>
 
-            <div class="form-group row">
-              <label class="col-md-2 col-form-label">Village/Native:</label>
-              <div class="col-md-2">
-                <input
-                  type="text"
-                  class="form-control"
-                  formControlName="PerVillageCode"
-                  (change)="onPerVillage(editMemberInformationsForm.value.PerVillageCode)"
-                />
-              </div>
-              <div class="col-md-4">
-                <select class="form-control pt-0" formControlName="PerVillage" (change)="onPerVillage(editMemberInformationsForm.value.PerVillage)">
-                  <option value="0">-Select-</option>
-                  <option *ngFor="let item of inputHelpData.VillageList" [value]="item.Id">{{item.Description}}
-                  </option>
-                </select>
-              </div>
-            </div>
+                <div class="form-group row">
+                  <label class="col-md-2 col-form-label">Village/Native:</label>
+                  <div class="col-md-2">
+                    <input
+                      id="PerVillageCode"
+                      type="text"
+                      class="form-control"
+                      formControlName="PerVillageCode"
+                      (change)="
+                        onPerVillage(editMemberInformationsForm.value.PerVillageCode)
+                      "
+                    />
+                  </div>
+                  <div class="col-md-4">
+                    <select
+                      class="form-control pt-0"
+                      formControlName="PerVillage"
+                      (change)="
+                        onPerVillage(editMemberInformationsForm.value.PerVillage)
+                      "
+                    >
+                      <option value="0">-Select-</option>
+                      <option
+                        *ngFor="let item of inputHelpData.VillageList"
+                        [value]="item.Id"
+                      >
+                        {{ item.Description }}
+                      </option>
+                    </select>
+                  </div>
+                </div>
 
-            <div class="form-group row">
-              <label class="col-md-2 col-form-label">Post Office:</label>
-              <div class="col-md-4">
-                <div class="form-control">{{permanentVillage.PostOfficeName}}</div>
-              </div>
-            </div>
+                <div class="form-group row">
+                  <label class="col-md-2 col-form-label">Post Office:</label>
+                  <div class="col-md-4">
+                    <div class="form-control ">
+                      {{ permanentVillage.PostOfficeName }}
+                    </div>
+                  </div>
+                </div>
 
-            <div class="form-group row">
-              <label class="col-md-2 col-form-label">Division:</label>
-              <div class="col-md-4">
-                <div class="form-control">{{permanentVillage.DivisionName}}</div>
-              </div>
-            </div>
+                <div class="form-group row">
+                  <label class="col-md-2 col-form-label">Division:</label>
+                  <div class="col-md-4">
+                    <div class="form-control ">{{ permanentVillage.DivisionName }}</div>
+                  </div>
+                  <!-- <div class="col-md-4">
+                    <button type="button" class="btn btn-danger" (click)="FillParmanentAddress()">
+                      Same as Present Address
+                    </button>
+                  </div> -->
+                </div>
+ 
 
-            <div class="form-group row">
-              <label class="col-md-2 col-form-label">District:</label>
-              <div class="col-md-4">
-                <div class="form-control">{{permanentVillage.DistrictName}}</div>
-              </div>
-            </div>
+                <div class="form-group row">
+                  <label class="col-md-2 col-form-label">District:</label>
+                  <div class="col-md-4">
+                    <div class="form-control ">{{ permanentVillage.DistrictName }}</div>
+                  </div>
+                </div>
 
-            <div class="form-group row">
-              <label class="col-md-2 col-form-label">Upazila:</label>
-              <div class="col-md-4">
-                <div class="form-control">{{permanentVillage.UpzilaName}}</div>
-              </div>
-            </div>
+                <div class="form-group row">
+                  <label class="col-md-2 col-form-label">Upazila:</label>
+                  <div class="col-md-4">
+                    <div class="form-control ">{{ permanentVillage.UpzilaName }}</div>
+                  </div>
+                </div>
 
-            <div class="form-group row">
-              <label class="col-md-2 col-form-label">Thana:</label>
-              <div class="col-md-4">
-                <div class="form-control">{{permanentVillage.ThanaName}}</div>
+                <div class="form-group row">
+                  <label class="col-md-2 col-form-label">Thana:</label>
+                  <div class="col-md-4">
+                    <div class="form-control ">{{ permanentVillage.ThanaName }}</div>
+                  </div>
+                </div>
               </div>
+              <!-- right side start -->
+              <div class="col-md-6">
+                <p class="text-danger">Bangla Address : -</p>
+                <div class="form-group row">
+                  <label class="col-md-3 col-form-label">Village/Native:</label>
+                  <div class="col-md-8">
+                    <div class="form-control pt-0">
+                      {{ permanentVillage.VillageNameBang }}
+                    </div>
+                  </div>
+                </div>
+                <div class="form-group row">
+                  <label class="col-md-3 col-form-label">Post Office:</label>
+                  <div class="col-md-8">
+                    <div class="form-control pt-0">
+                      {{ permanentVillage.PostOfficeNameBang }}
+                    </div>
+                  </div>
+                </div>
+                <div class="form-group row">
+                  <label class="col-md-3 col-form-label">Division:</label>
+                  <div class="col-md-8">
+                    <div class="form-control pt-0">
+                      {{ permanentVillage.DiviDescriptionBang }}
+                    </div>
+                  </div>
+                </div>
+                <div class="form-group row">
+                  <label class="col-md-3 col-form-label">District:</label>
+                  <div class="col-md-8">
+                    <div class="form-control pt-0">
+                      {{ permanentVillage.DistDescriptionBang }}
+                    </div>
+                  </div>
+                </div>
+                <div class="form-group row">
+                  <label class="col-md-3 col-form-label">Upazila:</label>
+                  <div class="col-md-8">
+                    <div class="form-control pt-0">
+                      {{ permanentVillage.UpzilaDescriptionBang }}
+                    </div>
+                  </div>
+                </div>
+                <div class="form-group row">
+                  <label class="col-md-3 col-form-label">Thana:</label>
+                  <div class="col-md-8">
+                    <div class="form-control pt-0">
+                      {{ permanentVillage.ThanaDescriptionBang }}
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <!-- right side end -->
             </div>
           </div>
+                    <!-- bangla start -->
+                    <div class="tab-pane" id="bangla-information">
+                      <div class="form-group row">
+                        <label class="col-md-2 col-form-label">Member Name:</label>
+                        <div class="col-md-6">
+                          <input
+                            id="MemberNameBang"
+                            type="text"
+                            class="form-control"
+                            formControlName="MemberNameBang"
+                            
+                          />
+                        </div>
+                      </div>
+          
+                      <div class="form-group row">
+                        <label class="col-md-2 col-form-label">Father's Name:</label>
+                        <div class="col-md-6">
+                          <input
+                            id="MemFNameBang"
+                            type="text"
+                            class="form-control"
+                            formControlName="FatherNameBang"
+                          />
+                        </div>
+                      </div>
+          
+                      <div class="form-group row">
+                        <label class="col-md-2 col-form-label">Monther's Name:</label>
+                        <div class="col-md-6">
+                          <input
+                            id="MemMNameBang"
+                            type="text"
+                            class="form-control"
+                            formControlName="MotherNameBang"
+                          />
+                        </div>
+                      </div>
+          
+                      <div class="form-group row">
+                        <label class="col-md-2 col-form-label">Spouse's Name</label>
+                        <div class="col-md-6">
+                          <input
+                            id="MemSpouseNameBang"
+                            type="text"
+                            class="form-control"
+                            formControlName="SpouseNameBang"
+                          />
+                        </div>
+                      </div>
+                    </div>
+                    <!-- bangla end -->
           <div class="tab-pane" id="other-information-b1">
             <div class="row">
               <div class="col-xl-4">
@@ -733,7 +967,8 @@
                   (focusout)="getMemInformation()"
                 />
               </div>
-              
+              <label *ngFor="let item of memInfoList">{{ item.MemName }}</label>
+              <!-- <label *ngFor="let item of memInfoList">{{ item.MemType }}</label> -->
             </div>
 
             
@@ -741,11 +976,12 @@
               <label class="col-md-2 col-form-label">Relation :</label>
              
               <div class="col-md-4">
-                <select class="form-control pt-0" formControlName="MemRelation">
-                  <option value="0">-Select-</option>
+                <select class="form-control pt-0" formControlName="MemRelationType">
+                  <option *ngFor="let item of relationInfo" [value]="item.Id">{{item.Description}}
+                  </option>
                 </select>
               </div>
-              <button (click)="getRelationInformation()">View Relation</button>
+              <button (click)="getAllInformation()">View Relation</button>
             </div>
           
 
@@ -753,7 +989,7 @@
 
         </div>
       </div>
-      <div *ngIf="relationInfo.length != 0" class="mx-auto mt-1 mt-5 col-md-12 set-height">
+      <div *ngIf="allInfo.length != 0" class="mx-auto mt-1 mt-5 col-md-12 set-height">
         <table id="Data">
             <tr>
                 <th>Member No.</th>
@@ -765,7 +1001,7 @@
                 <th>Mobile #</th>
                 <th>NID #</th>
             </tr>
-            <tr *ngFor="let item of relationInfo">
+            <tr *ngFor="let item of allInfo">
                 <td>{{item.MemNo}}</td>
                 <td>{{item.MemName}}</td>
                 <td >{{item.Relation}}</td>

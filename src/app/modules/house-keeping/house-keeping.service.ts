@@ -46,6 +46,17 @@ export class HouseKeepingService {
     return this.httpClient.post(createUrl(`HouseKeeping/${data}/Insert`), body);
   }
 
+  public updateSection(data, body) {
+    return this.httpClient.post(createUrl(`HouseKeeping/${data}/Update`), body);
+  }
+
+  public UpdateLSCode(data, body) {
+    return this.httpClient.post(createUrl(`HouseKeeping/${data}/Update`), body);
+  }
+
+  public updateAccStatus(data, body) {
+    return this.httpClient.post(createUrl(`HouseKeeping/${data}/Update`), body);
+  }
   public update(data, body) {
     return this.httpClient.post(
       createUrl(`HouseKeeping/${data}/Update`),

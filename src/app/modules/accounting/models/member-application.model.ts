@@ -172,8 +172,11 @@ export class EditMemberInformationModel {
   MemberName: string;
   MemberNameBang: string;
   FatherName: string;
+  FatherNameBang: string;
   MotherName: string;
+  MotherNameBang: string;
   SpouseName: string;
+  SpouseNameBang: string;
   OpenDate: string;
   DateOfBirth: string;
   MemType: number;
@@ -183,11 +186,24 @@ export class EditMemberInformationModel {
   PlaceofBirth: string;
   PreAddressLine1: string;
   PreVillage: number;
+  PrePostOffice: number;
+  PreDivision:number;
+  PreDistrict:number;
+  preThana:number;
+  preUpzila:number;
   PreTelephone: string;
   PreMobile: string;
   PreEmail: string;
   PerAddressLine1: string;
   PerVillage: number;
+  PerPostOffice:number;
+  PerDivision:number;
+  PerDistrict:number;
+  PerUpzila:number;
+  PerThana:number;
+  PerTelephone:string;
+  PerMobile:string;
+  PerEmail:string;
   NationalIdNo: string;
   PassportNo: string;
   PassportIssuePlace: string;
@@ -203,10 +219,17 @@ export class EditMemberInformationModel {
   EmployerAddress: string;
   Occupation: number;
   Nationality: number;
+  MemColCode:number;
+  MemSubRegNo:number;
   MemRegNo: number;
+  MemIntroMemType:number;
   MemIntroMemNo: number;
+  MemIntroMemType2:number
   MemIntroMemNo2: number;
   MemEduQualification: string;
+  RelaMemNo:number;
+  RelaMemType: number;
+  MemRelationType:number;
 }
 
 export class RelationshipModel {
