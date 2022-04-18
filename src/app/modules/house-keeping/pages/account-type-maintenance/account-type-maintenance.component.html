@@ -1,11 +1,8 @@
 <app-house-keeping-wrapper>
-
   <div class="col-xl-8 col-md-8 mx-auto">
     <form [formGroup]='accountTypeForm' class="form-horizontal">
+      <p class="bg-primary text-center text-light bg-secondary title">Account Type Maintenance</p>
       <div class="card">
-        <div class="card-header">
-          <h3 class="card-title text-white mb-0">Account Type Maintenance</h3>
-        </div>
         <div class="card-body">
 
           <div class="form-group row">
@@ -15,7 +12,7 @@
               <input type="text" class="form-control" style="display:none;" formControlName="AccTypeClassDesc">
             </div>
             <div class="col-md-5">
-              <select class="form-control" formControlName="AccTypeCode" (change)="onGetDetails()">
+              <select class="form-control pt-0" formControlName="AccTypeCode" (change)="onGetDetails()">
                 <option value="0">-Select-</option>
                 <option *ngFor="let item of inputHelpData.AccountTypeList" [value]="item.Id">{{item.Description}}
                 </option>
@@ -37,7 +34,7 @@
           <div class="form-group row">
             <label class="col-md-3 col-form-label">Account Type Class:</label>
             <div class="col-md-3">
-              <select class="form-control" disabled formControlName="AccTypeClass">
+              <select class="form-control pt-0" disabled formControlName="AccTypeClass">
                 <option value="0">-Select-</option>
                 <option *ngFor="let item of inputHelpData.AccountClassList" [value]="item.Id">{{item.Description}}
                 </option>
@@ -45,7 +42,7 @@
             </div>
             <label class="col-md-2 col-form-label">Account Flag:</label>
             <div class="col-md-4">
-              <select class="form-control" formControlName="AccFlag">
+              <select class="form-control pt-0" formControlName="AccFlag">
                 <option value="0">-Select-</option>
                 <option *ngFor="let item of inputHelpData.AccountFlagList" [value]="item.Id">{{item.Description}}
                 </option>
@@ -56,7 +53,7 @@
           <div class="form-group row">
             <label class="col-md-3 col-form-label">Account Mode:</label>
             <div class="col-md-3">
-              <select class="form-control" formControlName="AccTypeMode">
+              <select class="form-control pt-0" formControlName="AccTypeMode">
                 <option value="0">-Select-</option>
                 <option *ngFor="let item of inputHelpData.AccountModeList" [value]="item.Id">{{item.Description}}
                 </option>
@@ -64,7 +61,7 @@
             </div>
             <label class="col-md-2 col-form-label">Corr. A/c Type:</label>
             <div class="col-md-4">
-              <select class="form-control" formControlName="AccCorrType">
+              <select class="form-control pt-0" formControlName="AccCorrType">
                 <option value="0">-Select-</option>
                 <option *ngFor="let item of inputHelpData.CorrAccountTypeList" [value]="item.Id">{{item.Description}}
                 </option>
@@ -92,7 +89,7 @@
             </div>
             <label class="col-md-2 col-form-label">Provision:</label>
             <div class="col-md-4">
-              <select class="form-control" formControlName="AccProvisionMode">
+              <select class="form-control pt-0" formControlName="AccProvisionMode">
                 <option *ngFor="let item of inputHelpData.ProvisionList" [value]="item.Id">{{item.Description}}
                 </option>
               </select>
@@ -102,7 +99,7 @@
           <div class="form-group row">
             <label class="col-md-3 col-form-label" *ngIf="detailsData.ShowWeeklyDay">Payment Mode:</label>
             <div class="col-md-3" *ngIf="detailsData.ShowWeeklyDay">
-              <select class="form-control" formControlName="AccWeeklyDay">
+              <select class="form-control pt-0" formControlName="AccWeeklyDay">
                 <option value="0">-Select-</option>
                 <option *ngFor="let item of inputHelpData.PaymentModeList" [value]="item.Id">{{item.Description}}
                 </option>
@@ -111,7 +108,7 @@
 
             <label class="col-md-3 col-form-label">Expense Transaction:</label>
             <div class="col-md-3">
-              <select class="form-control" formControlName="AccExpenseMode">
+              <select class="form-control pt-0" formControlName="AccExpenseMode">
                 <option *ngFor="let item of inputHelpData.TransactionTypeList" [value]="item.Id">{{item.Description}}
                 </option>
               </select>
@@ -121,7 +118,7 @@
           <div class="form-group row" *ngIf="detailsData.ShowFineMode">
             <label class="col-md-3 col-form-label">Fine Mode:</label>
             <div class="col-md-3">
-              <select class="form-control" formControlName="AccFineMode">
+              <select class="form-control pt-0" formControlName="AccFineMode">
                 <option *ngFor="let item of inputHelpData.FineModeList" [value]="item.Id">{{item.Description}}
                 </option>
               </select>
@@ -132,9 +129,7 @@
       </div>
 
       <div class="card">
-        <div class="card-header">
-          <h4 class="card-title mb-0">GL Code Setup Maintenance</h4>
-        </div>
+        <p class="bg-primary text-center text-light bg-secondary title">GL Code Setup Maintenance</p>
         <div class="card-body">
           <div class="form-group row">
             <label class="col-md-4 col-form-label">Product GL Code :</label>
