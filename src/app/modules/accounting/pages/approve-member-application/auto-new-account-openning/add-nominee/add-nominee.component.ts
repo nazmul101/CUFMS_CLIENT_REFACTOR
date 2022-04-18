@@ -43,6 +43,7 @@ export class AddNomineeComponent implements OnInit {
   submitButtonState: boolean = true;
   memNo: any;
   patchAdd: any;
+  check:any;
 
   constructor(
     private route: ActivatedRoute,
@@ -70,6 +71,8 @@ export class AddNomineeComponent implements OnInit {
         console.log('this is value of line 63', data);
       });
     this.memNo = this.approveMemberApplicationService.NewMemNo;
+    this.check =this.accountOpenService.checkTemp;
+    console.log("this is check", this.check);
   }
   private initializeForm() {
     this.nomineeForm = new FormGroup({
@@ -174,7 +177,7 @@ export class AddNomineeComponent implements OnInit {
   };
 
   getNomineeListTemp = () => {
-    var MemNo = this.approveMemberApplicationService.NewMemNo;
+    var MemNo = this.accountOpenService.MemNo;
     this.spinner.show();
     this.approveMemberApplicationService
       .getNomineeInfoTemp(MemNo)
@@ -266,10 +269,10 @@ export class AddNomineeComponent implements OnInit {
     if (confirm('Are you sure you want Update nominee information??')) {
       console.log('Updated');
       var n = new NomineeDataModel();
-      n.AccNo = this.approveMemberApplicationService.nomineeAccNo;
-      n.MemNo = this.approveMemberApplicationService.NewMemNo;
-      n.AccType = this.approveMemberApplicationService.AccType;
-      n.MemType = this.approveMemberApplicationService.MemType;
+      n.AccNo = this.accountOpenService.AccNo;
+      n.MemNo = this.accountOpenService.MemNo;
+      n.AccType = this.accountOpenService.AccType;
+      n.MemType = this.accountOpenService.MemType;
       n.NomineeName = this.nomineeForm.value.NomineeName;
       n.PreAddressLine1 = this.nomineeForm.value.PreAddressLine1;
       n.PreVillage = this.nomineeForm.value.PreVillage;
@@ -288,7 +291,7 @@ export class AddNomineeComponent implements OnInit {
           (x: any[]) => {
             this.initializeForm();
             this.nomineeVillage = { VillageCode: 0 };
-            this.getNomineeListTemp();
+            this.getNomineeList();
             this.updateButtonState = false;
             this.submitButtonState = true;
             this.spinner.hide();
@@ -305,10 +308,10 @@ export class AddNomineeComponent implements OnInit {
   saveNomineeTemp = () => {
     console.log('this is temp nominee');
     var n = new NomineeDataModel();
-    n.AccNo = this.approveMemberApplicationService.nomineeAccNo;
-    n.MemNo = this.approveMemberApplicationService.NewMemNo;
-    n.AccType = this.approveMemberApplicationService.AccType;
-    n.MemType = this.approveMemberApplicationService.MemType;
+    n.AccNo = this.accountOpenService.AccNo;
+    n.MemNo = this.accountOpenService.MemNo;
+    n.AccType = this.accountOpenService.AccType;
+    n.MemType = this.accountOpenService.MemType;
     n.NomineeName = this.nomineeForm.value.NomineeName;
     n.PreAddressLine1 = this.nomineeForm.value.PreAddressLine1;
     n.PreVillage = this.nomineeForm.value.PreVillage;
@@ -326,7 +329,7 @@ export class AddNomineeComponent implements OnInit {
         (x: any[]) => {
           this.initializeForm();
           this.nomineeVillage = { VillageCode: 0 };
-          // this.getNomineeList();
+          this.getNomineeList();
           this.spinner.hide();
           this.toastr.success('Nominee Information Saved !', 'Success');
         },
