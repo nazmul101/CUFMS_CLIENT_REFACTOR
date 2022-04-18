@@ -313,9 +313,8 @@ export class EditMemberInformationsComponent implements OnInit {
           this.editMemberInformationsForm.controls['LastTaxPayDate'].setValue(
             this.memberInfo.LastTaxPayDate
           );
-
-          if(this.memInfo.MemAnniversaryDate == "01/01/0001"){
-            this.memInfo.MemAnniversaryDate = "";
+          if(this.memberInfo.MemAnniversaryDate == "01/01/0001"){
+            this.memberInfo.MemAnniversaryDate = "";
           }
           this.editMemberInformationsForm.controls[
             'MemAnniversaryDate'
@@ -408,7 +407,7 @@ export class EditMemberInformationsComponent implements OnInit {
       mem.MemAnniversaryDate = this.editAccountService.convertDateToString(this.datepipe.transform(this.editMemberInformationsForm.value.MemAnniversaryDate, 'dd-MM-yyyy'));
     else
       mem.MemAnniversaryDate = this.editMemberInformationsForm.value.MemAnniversaryDate;
-    
+
     mem.EmployerName = this.editMemberInformationsForm.value.EmployerName;
     mem.EmployerAddress = this.editMemberInformationsForm.value.EmployerAddress;
     mem.Occupation = this.editMemberInformationsForm.value.Occupation;
@@ -502,7 +501,7 @@ export class EditMemberInformationsComponent implements OnInit {
               this.spinner.hide();
             }
           );
-      };  
+      };
 
   keyPress(event: any) {
     const pattern = /[0-9\+\-\, ]/;
