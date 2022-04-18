@@ -14,6 +14,7 @@ import { AccountOpenService } from 'src/app/services/account-open.service';
 import { SelectListFilter } from 'src/app/filters/select-list-filter';
 import { AddNomineeComponent } from '../approve-member-application/auto-new-account-openning/add-nominee/add-nominee.component';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
+import { DatePipe } from '@angular/common';
 
 @Component({
   selector: 'app-account-opening-maintenance',
@@ -29,13 +30,14 @@ export class AccountOpeningMaintenanceComponent implements OnInit, OnDestroy {
   AccTypeClass: number;
   showNomiBtn: boolean = false;
   public slabDetails: IAccountOpenPeriodSlab;
-
+  openDate:string;
   constructor(
     private fb: FormBuilder,
     private toaster: ToastrService,
     private pService: AccountOpenService,
     private modalService: NgbModal,
-    private spinner: NgxSpinnerService
+    private spinner: NgxSpinnerService,
+    public datepipe: DatePipe,
   ) {}
 
   ngOnInit(): void {
@@ -84,6 +86,7 @@ export class AccountOpeningMaintenanceComponent implements OnInit, OnDestroy {
       .subscribe((data) => {
         this.inputHelpData = data;
         this.accountOpenForm.controls['OpenDate'].setValue(data.OpenDate);
+        this.openDate = data.OpenDate;
         this.spinner.hide();
       });
   }
@@ -149,6 +152,28 @@ export class AccountOpeningMaintenanceComponent implements OnInit, OnDestroy {
           this.accountOpenForm.controls['AccountTypeCode'].setValue('');
         }
       });
+  }
+
+  dateChecker(){
+    var opDate = "22/11/2013";
+    var proDate = "22/11/2022";
+    var arrOpDate = opDate.split('/');
+    var fOpDate = arrOpDate[2]+'-'+arrOpDate[1]+'-'+arrOpDate[0];
+    var arrProDate = proDate.split('/');
+    var fProDate = arrProDate[2]+'-'+arrProDate[1]+'-'+arrProDate[0];
+    var arrPros = new Date(fOpDate);
+    var arrOp = new Date(fProDate);
+    var value = new Date(this.accountOpenForm.value.OpenDate);
+    if(value<arrOp){
+      this.toaster.error("Date cannot be less then opening date");
+      this.accountOpenForm.value.OpenDate = this.openDate;
+      this.accountOpenForm.controls['OpenDate'].setValue(this.openDate);
+    }
+    else if(value>arrPros){
+      this.toaster.error("Date cannot be greater then process date");
+      this.accountOpenForm.value.OpenDate = this.openDate;
+      this.accountOpenForm.controls['OpenDate'].setValue(this.openDate);
+    }
   }
 
   onCreate(): void {
