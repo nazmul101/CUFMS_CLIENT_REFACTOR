@@ -287,21 +287,35 @@ export class EditMemberInformationsComponent implements OnInit {
           this.editMemberInformationsForm.controls['Nature'].setValue(
             this.memberInfo.Nature
           );
+          if(this.memberInfo.IDIssueDt == "01/01/0001"){
+            this.memberInfo.IDIssueDt = "";
+          }
           this.editMemberInformationsForm.controls['IDIssueDt'].setValue(
             this.memberInfo.IDIssueDt
           );
+          if(this.memberInfo.PassportIssueDate == "01/01/0001"){
+            this.memberInfo.PassportIssueDate = "";
+          }
           this.editMemberInformationsForm.controls[
             'PassportIssueDate'
           ].setValue(this.memberInfo.PassportIssueDate);
+
           if(this.memberInfo.PassportExpiryDate == "01/01/0001"){
             this.memberInfo.PassportExpiryDate = "";
           }
           this.editMemberInformationsForm.controls[
             'PassportExpiryDate'
           ].setValue(this.memberInfo.PassportExpiryDate);
+
+          if(this.memberInfo.LastTaxPayDate == "01/01/0001"){
+            this.memInfo.LastTaxPayDate = "";
+          }
           this.editMemberInformationsForm.controls['LastTaxPayDate'].setValue(
             this.memberInfo.LastTaxPayDate
           );
+          if(this.memInfo.MemAnniversaryDate == "01/01/0001"){
+            this.memInfo.MemAnniversaryDate = "";
+          }
           this.editMemberInformationsForm.controls[
             'MemAnniversaryDate'
           ].setValue(this.memberInfo.MemAnniversaryDate);
