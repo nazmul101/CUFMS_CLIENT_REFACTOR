@@ -24,10 +24,15 @@
     outline: none !important;
     box-shadow: none !important;
 }
+.mdi{
+  background: transparent !important;
+  border: none !important;
+}
 
 .set-height{
   height: 310px;
   overflow-x: auto;
+  padding: 0px !important;
 }
 
 #Data td, #Data th {
