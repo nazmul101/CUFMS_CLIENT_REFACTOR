@@ -313,12 +313,14 @@ export class EditMemberInformationsComponent implements OnInit {
           this.editMemberInformationsForm.controls['LastTaxPayDate'].setValue(
             this.memberInfo.LastTaxPayDate
           );
+
           if(this.memInfo.MemAnniversaryDate == "01/01/0001"){
             this.memInfo.MemAnniversaryDate = "";
           }
           this.editMemberInformationsForm.controls[
             'MemAnniversaryDate'
           ].setValue(this.memberInfo.MemAnniversaryDate);
+
           this.editMemberInformationsForm.controls['EmployerName'].setValue(
             this.memberInfo.EmployerName
           );
