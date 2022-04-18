@@ -4,7 +4,6 @@
 
 
 .btn {
-    border-radius: 37px !important;
     transition: 0.7s ease-in;
     background: #0069AA;
     color: #fff;
@@ -17,6 +16,10 @@
 .btn:focus {
     outline: none !important;
     box-shadow: none !important;
+}
+.mdi{
+  background: transparent !important;
+  border: none !important;
 }
 
 .set-height{

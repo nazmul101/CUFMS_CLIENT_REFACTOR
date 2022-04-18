@@ -1,6 +1,6 @@
 <app-house-keeping-wrapper>
-    <form [formGroup]='SmsDdlForm' novalidate class="mx-auto  mt-3 border col-md-6 main-container">
-        <p class="mt-1 bg-dark title">Voucher Signature Maintenance Control </p>
+    <form [formGroup]='SmsDdlForm' novalidate class="mx-auto border col-md-6 main-container">
+        <p class="bg-dark title">Voucher Signature Maintenance Control </p>
         <div class="form-group row">
             <label for="select" class="col-sm-5 col-form-label">Report Function :</label>
             <div class="col-sm-7">
@@ -12,7 +12,7 @@
                 </select> -->
                 <select
         
-                class="form-control"
+                class="form-control pt-0"
                 formControlName="SelectedOptionCode"
                 (change)="onChangeFunctionName()"
               >
@@ -57,9 +57,9 @@
 
         </div>
        
-        <div class="buttons col-md-9 ml-auto">
+        <div class="buttons col-md-2 mx-auto">
             <button type="button" class="btn" (click)="updateData()">Update</button>
-            <button type="button"  class="btn ml-3" (click)="exitPage()">Exit</button>
+            <!-- <button type="button"  class="btn ml-3" (click)="exitPage()">Exit</button> -->
         </div>
 
     </form>
