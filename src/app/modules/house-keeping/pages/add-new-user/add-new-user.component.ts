@@ -150,6 +150,7 @@ export class AddNewUserComponent implements OnInit {
         GLCashCode: selectedCode.Id == 0 ? '' : selectedCode.Id,
       });
       this.selectedCode = selectedCode.Id;
+      document.getElementById(`transactionamount`).focus();
       console.log(selectedCode);
     }
   }
@@ -161,5 +162,32 @@ export class AddNewUserComponent implements OnInit {
     if (event.keyCode != 8 && !pattern.test(inputChar)) {
       event.preventDefault();
     }
+  }
+
+  // Enter Event 
+
+  focusChange(){
+    document.getElementById(`idno`).focus();
+  }
+
+  onEnterIDNoHandler(e: KeyboardEvent) {
+    if (e.keyCode != 13) return;
+    document.getElementById(`username`).focus();
+  }
+  onEnterUsrNameHandler(e: KeyboardEvent) {
+    if (e.keyCode != 13) return;
+    document.getElementById(`UserPhoneNo`).focus();
+  }
+  onEnterTrnAmtHandler(e: KeyboardEvent) {
+    if (e.keyCode != 13) return;
+    document.getElementById(`Dtransactionamount`).focus();
+  }
+  onEnterDTrnAmtHandler(e: KeyboardEvent) {
+    if (e.keyCode != 13) return;
+    document.getElementById(`Ctransactionamount`).focus();
+  }
+  onEnterCTrnAmtHandler(e: KeyboardEvent) {
+    if (e.keyCode != 13) return;
+    document.getElementById(`Detransactionamount`).focus();
   }
 }
