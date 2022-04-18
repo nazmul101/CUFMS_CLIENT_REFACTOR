@@ -1,12 +1,12 @@
 <app-house-keeping-wrapper>
     
-    <form [formGroup]='TransactionPayTypeMaintenanceForm' class="mx-auto mt-3 border col-md-6 main-container">
-        <p class="mt-1 bg-dark title">
+    <form [formGroup]='TransactionPayTypeMaintenanceForm' class="mx-auto mt-3 border col-md-6 main-container pb-3">
+        <p class="bg-dark title">
             Transaction Pay Type Maintenance</p>
         <div class="form-row ml-2 mt-2">
             <label class="col-md-3">Account Type Class:</label>
             <div class="form-group col-md-4">
-                <select (change)="selectChangeHandlerAccTypeCode($event)" formControlName="selectAccTypeCode" class="form-control  mt-0 pt-0" required>
+                <select (change)="selectChangeHandlerAccTypeCode($event)" formControlName="selectAccTypeCode" class="form-control  mt-0 pt-0">
                     <option value="0" class="mt-0 pt-0" selected>-Select-</option>
                     <option *ngFor="let item of dataAccountTypeCode" [value]="item.Id"  class="mt-0 pt-0"> {{item.Description}}
                     </option>
@@ -17,7 +17,7 @@
             <label class="col-md-3">Pay Type:</label>
             <div class="form-group col-md-4   mt-0 pt-0">
                 <input type="text" (focusout)="changeSelectValue($event)"  class="form-control mt-0 pt-0" id="PayTypeCode"
-                    formControlName="PayTypeCode" name="PayTypeCode" required>
+                    formControlName="PayTypeCode" name="PayTypeCode">
             </div>
             <div class="form-group col-md-4">
                 <select (change)="selectChangeHandler($event)" class="form-control  mt-0 pt-0" formControlName="selectPayTypeCode" >
@@ -28,9 +28,9 @@
             </div>
         </div>
         <div class="form-row ml-2 ">
-            <label for="inputDesc" class="col-md-3">Description:<span class="text-danger">*</span></label>
+            <label for="inputDesc" class="col-md-3">Description:</label>
             <div class="form-group col-md-6">
-                <input type="text" formControlName="PayTypeDescription" class="form-control  mt-0 pt-0" required>
+                <input type="text" formControlName="PayTypeDescription" class="form-control  mt-0 pt-0">
             </div>
         </div>
         <div class="form-row ml-2">

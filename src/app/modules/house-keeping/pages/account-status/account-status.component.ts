@@ -17,8 +17,8 @@ import { ToastrService } from 'ngx-toastr';
 export class AccountStatusComponent implements OnInit {
   
   dataList:AccountStatusCode[] = [];
-  submitButtonText: string = "Submit";
-  submitButtonState: boolean = false;
+  submitButtonTextUpdate: boolean = false;
+  submitButtonTextSubmit: boolean = false;
   displayTabularData: boolean =false;
   selectedCode: any = null;
   AccountStatusCodeForm: FormGroup;
@@ -26,13 +26,12 @@ export class AccountStatusComponent implements OnInit {
   constructor(private houseKeepingService: HouseKeepingService, private spinner: NgxSpinnerService, private toastr: ToastrService) { }
 
   ngOnInit(): void {
-    this.submitButtonState = true;
+    this.submitButtonTextSubmit=true;
     this.getDataList();
    this.initializeForm();
   }
 
   private initializeForm(){
-    this.submitButtonText="Submit";
     this.AccountStatusCodeForm = new FormGroup({
       AccStatusCode: new FormControl("", [Validators.required]),
       selectedOptionCode: new FormControl("0"),
@@ -64,15 +63,15 @@ public getTableReportData(){
           AccStatusDescription: selectedCode.AccStatusDescription
         })
         this.selectedCode = selectedCode.AccStatusCode;
-        this.submitButtonText="Update";
+        this.submitButtonTextSubmit=false;
+        this.submitButtonTextUpdate =true;
       }
       else{
         this.AccountStatusCodeForm.patchValue({
           selectedOptionCode: 0,
-          AccStatusCode:'',
-          AccStatusDescription: ''
         });
-        this.submitButtonText="Submit";
+        this.submitButtonTextSubmit=true;
+        this.submitButtonTextUpdate =false;
       }
       console.log(selectedCode);
     }
@@ -90,7 +89,13 @@ public getTableReportData(){
         AccStatusCode:selectedCode.AccStatusCode==0?"": selectedCode.AccStatusCode
       });
       this.selectedCode = selectedCode.AccStatusCode;
-      this.submitButtonText=selectedCode.AccStatusCode==0?"Submit":"Update";
+      if(selectedCode.AccStatusCode == 0){
+        this.submitButtonTextSubmit=true;
+        this.submitButtonTextUpdate =false;
+      }else{
+        this.submitButtonTextSubmit=false;
+        this.submitButtonTextUpdate =true;
+      }
       console.log(selectedCode);
     }
   }
@@ -98,17 +103,33 @@ public getTableReportData(){
 
   //Insert and Update data 
   
-  saveOrUpdate = () => {
+  save = () => {
     if (this.AccountStatusCodeForm.invalid) {
       this.toastr.warning('You Must Fillup Required Field !', 'Warning');
     } else{
     this.spinner.show();
     var formValue=this.AccountStatusCodeForm.value;
-    if(formValue.AccStatusCode=="")
-      formValue.AccStatusCode=0;
     this.houseKeepingService.insert('AccountStatusCode', formValue).pipe(first()).subscribe((x:AccountStatusCode[]) => {
       this.getDataList();
       this.initializeForm();
+      this.spinner.hide();
+    }, err => {
+      this.spinner.hide();
+    })
+  }
+  }
+
+  update = () => {
+    if (this.AccountStatusCodeForm.invalid) {
+      this.toastr.warning('You Must Fillup Required Field !', 'Warning');
+    } else{
+    this.spinner.show();
+    var formValue=this.AccountStatusCodeForm.value;
+    this.houseKeepingService.updateAccStatus('AccountStatusCode', formValue).pipe(first()).subscribe((x:AccountStatusCode[]) => {
+      this.getDataList();
+      this.initializeForm();
+      this.submitButtonTextSubmit=true;
+      this.submitButtonTextUpdate =false;
       this.spinner.hide();
     }, err => {
       this.spinner.hide();

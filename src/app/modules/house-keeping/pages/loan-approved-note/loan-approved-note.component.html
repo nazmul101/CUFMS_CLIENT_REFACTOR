@@ -1,10 +1,10 @@
 <app-house-keeping-wrapper>
-    <form [formGroup]='ApproveCodeForm' novalidate class="mx-auto  mt-3 border col-md-6 main-container">
-        <p class="mt-1 bg-dark title">
+    <form [formGroup]='ApproveCodeForm' novalidate class="mx-auto   border col-md-6 main-container pb-3">
+        <p class="bg-dark title">
             Loan Approve Code Maintenance</p>
         <div class="form-row">
             <label for="inputProCode">Loan Approve Code:</label>
-            <div class="form-group col-md-4">
+            <div class="form-group col-md-4 ml-1">
                 <input type="text" (focusout)="changeSelectValue($event)" class="form-control pl-2" id="LApproveCode"
                     formControlName="LApproveCode" name="LApproveCode">
             </div>

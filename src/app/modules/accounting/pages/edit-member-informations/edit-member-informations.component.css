@@ -1,3 +1,6 @@
+.title{
+  margin: 0px !important;
+}
 #Data {
   font-family: Arial, Helvetica, sans-serif;
   border-collapse: collapse;

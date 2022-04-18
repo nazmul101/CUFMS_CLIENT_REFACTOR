@@ -11,90 +11,104 @@ import { ToastrService } from 'ngx-toastr';
 @Component({
   selector: 'app-transaction-type',
   templateUrl: './transaction-type.component.html',
-  styleUrls: ['./transaction-type.component.css']
+  styleUrls: ['./transaction-type.component.css'],
 })
 export class TransactionTypeComponent implements OnInit {
-
-  dataList:TransactionType[] = [];
+  dataList: TransactionType[] = [];
   submitButtonState: boolean = false;
-  displayTabularData: boolean =false;
+  displayTabularData: boolean = false;
   selectedCode: any = null;
   TransactionTypeForm: FormGroup;
   submitOk: boolean = true;
   updateOk: boolean = false;
 
-  constructor(private houseKeepingService: HouseKeepingService, private spinner: NgxSpinnerService,private toastr: ToastrService) { }
+  constructor(
+    private houseKeepingService: HouseKeepingService,
+    private spinner: NgxSpinnerService,
+    private toastr: ToastrService
+  ) {}
 
   ngOnInit(): void {
     this.submitButtonState = true;
     this.getDataList();
-   this.initializeForm();
+    this.initializeForm();
   }
 
-  private initializeForm(){
+  private initializeForm() {
     this.TransactionTypeForm = new FormGroup({
-      TrnTypeCode: new FormControl("", [Validators.required]),
-      selectedOptionCode: new FormControl("0"),
-      TrnTypeDescription: new FormControl("", [Validators.required])
+      TrnTypeCode: new FormControl(''),
+      selectedOptionCode: new FormControl('0'),
+      TrnTypeDescription: new FormControl('', [Validators.required]),
     });
   }
 
   // Transaction type Code Data
   getDataList = () => {
     this.spinner.show();
-    this.houseKeepingService.getDataList('TransactionType').pipe(first()).subscribe((x: TransactionType[]) => {
-      this.spinner.hide();
-      this.dataList = x;
-    }, err => {
-      this.spinner.hide();
-    })
-  }
+    this.houseKeepingService
+      .getDataList('TransactionType')
+      .pipe(first())
+      .subscribe(
+        (x: TransactionType[]) => {
+          this.spinner.hide();
+          this.dataList = x;
+        },
+        (err) => {
+          this.spinner.hide();
+        }
+      );
+  };
 
-public getTableReportData(){
-  this.displayTabularData=true;
-}
+  public getTableReportData() {
+    this.displayTabularData = true;
+  }
 
   changeSelectValue = (e) => {
     if (e.target.value) {
-      let selectedCode = this.dataList.find((x) => x.TrnTypeCode == this.TransactionTypeForm.get('TrnTypeCode').value);
+      let selectedCode = this.dataList.find(
+        (x) =>
+          x.TrnTypeCode == this.TransactionTypeForm.get('TrnTypeCode').value
+      );
       if (selectedCode) {
         this.TransactionTypeForm.patchValue({
           selectedOptionCode: selectedCode.TrnTypeCode,
-          TrnTypeDescription: selectedCode.TrnTypeDescription
-        })
+          TrnTypeDescription: selectedCode.TrnTypeDescription,
+        });
         this.selectedCode = selectedCode.TrnTypeCode;
         this.submitOk = false;
         this.updateOk = true;
-      }
-      else{
+      } else {
         this.TransactionTypeForm.patchValue({
           selectedOptionCode: 0,
-          TrnTypeDescription: ''
+          TrnTypeDescription: '',
         });
         this.submitOk = true;
         this.updateOk = false;
       }
       console.log(selectedCode);
     }
-  }
+  };
 
   // TrnTypeCode
 
   selectChangeHandler(event: any) {
-    let ChangeSelectedOption = (event.target.value);
+    let ChangeSelectedOption = event.target.value;
     if (ChangeSelectedOption) {
-      let selectedCode = this.dataList.find((x) => x.TrnTypeCode == ChangeSelectedOption);
+      let selectedCode = this.dataList.find(
+        (x) => x.TrnTypeCode == ChangeSelectedOption
+      );
       this.TransactionTypeForm.patchValue({
         selectedOptionCode: selectedCode.TrnTypeCode,
-        TrnTypeDescription: selectedCode.TrnTypeCode==0?"":selectedCode.TrnTypeDescription, 
-        TrnTypeCode:selectedCode.TrnTypeCode==0?"": selectedCode.TrnTypeCode
+        TrnTypeDescription:
+          selectedCode.TrnTypeCode == 0 ? '' : selectedCode.TrnTypeDescription,
+        TrnTypeCode:
+          selectedCode.TrnTypeCode == 0 ? '' : selectedCode.TrnTypeCode,
       });
       this.selectedCode = selectedCode.TrnTypeCode;
-      if(selectedCode.TrnTypeCode==0){
+      if (selectedCode.TrnTypeCode == 0) {
         this.submitOk = true;
         this.updateOk = false;
-      }
-      else{
+      } else {
         this.submitOk = false;
         this.updateOk = true;
       }
@@ -102,43 +116,50 @@ public getTableReportData(){
     }
   }
 
-  //Insert Update Transaction type data 
+  //Insert Update Transaction type data
   insertData = () => {
     if (this.TransactionTypeForm.invalid) {
       this.toastr.warning('You Must Fillup Required Field !', 'Warning');
-    }else{
-    this.spinner.show();
-    var formValue=this.TransactionTypeForm.value;
-    if(formValue.TrnTypeCode=="")
-      formValue.TrnTypeCode=0;
-    this.houseKeepingService.insert('TransactionType', formValue).pipe(first()).subscribe((x:TransactionType[]) => {
-      this.getDataList();
-      this.initializeForm();
-      this.spinner.hide();
-    }, err => {
-      this.spinner.hide();
-    })
-  }
-  }
+    } else {
+      this.spinner.show();
+      var formValue = this.TransactionTypeForm.value;
+      if (formValue.TrnTypeCode == '') formValue.TrnTypeCode = 0;
+      this.houseKeepingService
+        .insert('TransactionType', formValue)
+        .pipe(first())
+        .subscribe(
+          (x: TransactionType[]) => {
+            this.getDataList();
+            this.initializeForm();
+            this.spinner.hide();
+          },
+          (err) => {
+            this.spinner.hide();
+          }
+        );
+    }
+  };
 
   updateData = () => {
     if (this.TransactionTypeForm.value.TrnTypeDescription == '') {
       this.toastr.warning('You Must Fillup Description Field !', 'Warning');
-    } else{
-    this.spinner.show();
-    var formValue=this.TransactionTypeForm.value;
-    if(formValue.TrnTypeCode=="")
-      formValue.TrnTypeCode=0;
-    this.houseKeepingService.update('TransactionType', formValue).pipe(first()).subscribe((x:TransactionType[]) => {
-      this.getDataList();
-      this.initializeForm();
-      this.spinner.hide();
-    }, err => {
-      this.spinner.hide();
-    })
-  }
+    } else {
+      this.spinner.show();
+      var formValue = this.TransactionTypeForm.value;
+      if (formValue.TrnTypeCode == '') formValue.TrnTypeCode = 0;
+      this.houseKeepingService
+        .update('TransactionType', formValue)
+        .pipe(first())
+        .subscribe(
+          (x: TransactionType[]) => {
+            this.getDataList();
+            this.initializeForm();
+            this.spinner.hide();
+          },
+          (err) => {
+            this.spinner.hide();
+          }
+        );
+    }
+  };
 }
-
-}
-
-
