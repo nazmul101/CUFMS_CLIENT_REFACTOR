@@ -1,13 +1,19 @@
 .buttons {
     margin-left: 118px;
 }   
-
+.first_row{
+  border-bottom: none !important;
+  border-top: none !important;
+}
+.second_part{
+  border-top: none !important;
+}
 
 .btn {
-    border-radius: 37px !important;
     transition: 0.7s ease-in;
     background: #0069AA;
     color: #fff;
+    padding: 3px 5px !important;
 }
 
 .desc-input {

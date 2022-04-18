@@ -1,11 +1,11 @@
 <app-house-keeping-wrapper>
     <form [formGroup]='DividendCalculationForm'>
         <div class="mx-auto border col-md-7 main-container">
-            <p class="mt-1 bg-dark title">
+            <p class="bg-dark title">
                 Standard Account - Dividend Calculation Parameter</p>
             <div class="form-row ml-0 mt-2">
-                <label class="col-md-3" class="col-md-3 mr-1 pr-0">Account Type*:</label>
-                <div class="form-group ml-3 pl-3 col-md-3 mt-0 pt-0">
+                <label class="col-md-3" class="col-md-3 mr-1 pr-0">Account Type:<span class="text-danger">*</span> </label>
+                <div class="form-group ml-4 pl-3 col-md-3 mt-0 pt-0">
                     <input type="text" formControlName="AccType"  class="form-control mt-0 pt-0" id="TrnCode"
                         name="TrnCode" readonly>
                 </div>

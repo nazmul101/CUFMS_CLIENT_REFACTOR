@@ -3,7 +3,7 @@
     [formGroup]="parameterMaintenanceGLControlForm"
     class="mx-auto border col-md-6 main-container"
   >
-    <p class="mt-1 bg-dark title">Parameter Maintenance - General</p>
+    <p class="bg-dark title">Parameter Maintenance - General</p>
     <div class="ml-1 form-row">
       <label for="ColMaintenance" class="col-sm-5 col-form-label"
         >Collector Maintenance :</label
@@ -12,7 +12,7 @@
       <div class="form-group col-sm-3">
         <select
           formControlName="MemCollectorFlag"
-          class="form-control"
+          class="form-control pt-0"
           (change)="onGetIndexChangeDetails()"
         >
           <!-- <option value="0">-Select-</option> -->
@@ -34,7 +34,7 @@
       <div class="form-group col-sm-3">
         <select
           formControlName="MemGroupFlag"
-          class="form-control"
+          class="form-control pt-0"
           (change)="onGetIndexChangeDetails()"
         >
           <option
@@ -52,7 +52,7 @@
       >
 
       <div class="form-group col-sm-3">
-        <select formControlName="OldAccNoFlag" class="form-control">
+        <select formControlName="OldAccNoFlag" class="form-control pt-0">
           <option
             *ngFor="let item of inputHelpData.YesNoList"
             [value]="item.Id"
@@ -68,7 +68,7 @@
       >
 
       <div class="form-group col-sm-3">
-        <select formControlName="PrmMemApplication1" class="form-control">
+        <select formControlName="PrmMemApplication1" class="form-control pt-0">
           <option
             *ngFor="let item of inputHelpData.YesNoList"
             [value]="item.Id"
@@ -84,7 +84,7 @@
       >
 
       <div class="form-group col-sm-3">
-        <select formControlName="PrmMemApplication2" class="form-control">
+        <select formControlName="PrmMemApplication2" class="form-control pt-0">
           <option
             *ngFor="let item of inputHelpData.YesNoList"
             [value]="item.Id"
@@ -100,7 +100,7 @@
       >
 
       <div class="form-group col-sm-3">
-        <select formControlName="PrmLoanApplication1" class="form-control">
+        <select formControlName="PrmLoanApplication1" class="form-control pt-0">
           <option
             *ngFor="let item of inputHelpData.YesNoList"
             [value]="item.Id"
@@ -116,7 +116,7 @@
       >
 
       <div class="form-group col-sm-3">
-        <select formControlName="PrmLoanApplication2" class="form-control">
+        <select formControlName="PrmLoanApplication2" class="form-control pt-0">
           <option
             *ngFor="let item of inputHelpData.YesNoList"
             [value]="item.Id"
@@ -132,7 +132,7 @@
       >
 
       <div class="form-group col-sm-3">
-        <select formControlName="PrmCorrAccType" class="form-control pt-1">
+        <select formControlName="PrmCorrAccType" class="form-control pt-0">
           <!-- <option value="0">-Select-</option> -->
           <option
             *ngFor="let item of inputHelpData.CorrAccountTypeList"
@@ -149,7 +149,7 @@
       >
 
       <div class="form-group col-sm-3">
-        <select formControlName="PrmSMSFont" class="form-control pt-1">
+        <select formControlName="PrmSMSFont" class="form-control pt-0">
           <option
             *ngFor="let item of inputHelpData.SMSFontTypeList"
             [value]="item.Id"
@@ -167,7 +167,7 @@
       <div class="form-group col-sm-3">
         <select
           formControlName="PrmCSAutoVchCtrl"
-          class="form-control"
+          class="form-control pt-0"
           disabled="inputHelpData.ShowCSAutoVch === 'false'? 'true':'false'"
           (change)="onGetIndexChangeDetails()"
         >
@@ -188,7 +188,7 @@
       <div class="form-group col-sm-3">
         <select
           formControlName="PrmGLAutoVchCtrl"
-          class="form-control"
+          class="form-control pt-0"
           disabled="inputHelpData.ShowCSAutoVch === 'false'? 'true':'false'"
         >
           <option
@@ -208,7 +208,7 @@
       <div class="form-group col-sm-3">
         <select
           formControlName="PrmAutoVchInitializedCS"
-          class="form-control"
+          class="form-control pt-0"
           disabled="inputHelpData.ShowCSAutoVch === 'false'? 'true':'false'"
         >
           <option
@@ -228,7 +228,7 @@
       <div class="form-group col-sm-3">
         <select
           formControlName="PrmAutoVchInitializedGL"
-          class="form-control"
+          class="form-control pt-0"
           disabled="inputHelpData.ShowCSAutoVch === 'false'? 'true':'false'"
         >
           <option
@@ -240,7 +240,7 @@
         </select>
       </div>
     </div>
-    <div class="buttons col-md-12">
+    <div class="buttons col-md-3">
       <button type="button" class="btn" (click)="onUpdate()">Update</button>
     </div>
   </form>

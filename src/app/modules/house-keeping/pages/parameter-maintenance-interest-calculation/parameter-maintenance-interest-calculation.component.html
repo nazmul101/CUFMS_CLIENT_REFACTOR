@@ -1,7 +1,7 @@
 <app-house-keeping-wrapper>
     <form  [formGroup]='InterestCalculationForm'>
-        <div class="mx-auto border col-md-7 main-container">
-            <p class="mt-1 bg-dark title">
+        <div class="mx-auto border col-md-7 main-container pb-2">
+            <p class="bg-dark title">
                 Standard Account - Interest Calculation Parameter</p>
             <div class="form-row ml-0 mt-2">
                 <label class="col-md-3" class="col-md-3 mr-1 pr-0">Account Type:<span style="color: red;">*</span></label>
@@ -17,9 +17,9 @@
                     </select>
                 </div>
             </div>
-            <div class="buttons col-md-6 mx-auto">
+            <!-- <div class="buttons col-md-6 mx-auto">
                 <button type="button" (click)="exitPage()" class="btn ml-4">Exit</button>
-            </div>
+            </div> -->
         </div>
         <div *ngIf="showAll" class="mx-auto border col-md-7 main-container">
             <table id="Data">
@@ -234,8 +234,8 @@
                     </td>
                 </tr>
             </table>
-            <div class="buttons col-md-6 mx-auto mt-2">
-                <button type="button" (click)="submitData()" class="btn ml-4">Submit</button>
+            <div class="buttons mt-2">
+                <button type="button" (click)="submitData()" class="btn">Submit</button>
             </div>
         </div>
     </form>
