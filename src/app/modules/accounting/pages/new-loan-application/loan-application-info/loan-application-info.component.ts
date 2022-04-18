@@ -34,7 +34,7 @@ export class LoanApplicationInfoComponent implements OnInit , OnDestroy {
     private applicationService: LoanApplicationService,
     private spinner: NgxSpinnerService,
     private modalService: NgbModal,
-    private toaster: ToastrService) { 
+    private toaster: ToastrService) {
   }
 
   ngOnInit(): void {
@@ -109,30 +109,36 @@ export class LoanApplicationInfoComponent implements OnInit , OnDestroy {
       else{
         console.log('here is coming');
         if(data.ShareGuarantorData!=null && data.ShareGuarantorData != undefined){
-          this.applicationService.changeLoanMemberNo(data.ShareGuarantorData);
-          var tot = 0;
-          for(var i=0;i<data.ShareGuarantorData.length;i++){
-            tot+=Number(data.ShareGuarantorData[i].ShareAmount);
-          }
-          if(tot>0){
-            if(data.ShareGuarantorData[0].Success==true){
-              this.applicationService.changeTotalShare(tot);
-              this.shareDataList.push(data.ShareGuarantorData);
-              if(this.shareAmountNow!=0){
+          console.log(data.ShareGuarantorData);
+          if(data.ShareGuarantorData.length>0 && data.ShareGuarantorData[0].Success==true){
+            this.applicationService.changeLoanMemberNo(data.ShareGuarantorData);
+            var tot = 0;
+            for(var i=0;i<data.ShareGuarantorData.length;i++){
+              tot+=Number(data.ShareGuarantorData[i].ShareAmount);
+            }
+            if(tot>0){
+
+                this.applicationService.changeTotalShare(tot);
+                this.shareDataList.push(data.ShareGuarantorData);
+                if(this.shareAmountNow!=0){
+                  let sendData = {
+                    singleValue:1,
+                    Data:this.shareAmountNow * -1,
+                  }
+                  this.callParentFunction.emit(sendData);
+                }
+                this.shareAmountNow = tot;
                 let sendData = {
-                  singleValue:1,
-                  Data:this.shareAmountNow * -1,
+                  singleValue:0,
+                  Data:data.ShareGuarantorData,
                 }
                 this.callParentFunction.emit(sendData);
-              }
-              this.shareAmountNow = tot;
-              let sendData = {
-                singleValue:0,
-                Data:data.ShareGuarantorData,
-              }
-              this.callParentFunction.emit(sendData);
             }
           }
+          else{
+            if(data.ShareGuarantorData.length>0)this.toaster.error(data.ShareGuarantorData[0].Message);
+          }
+
         }
         this.loanAppEventService.setLoanMemberDetails(data);
         this.memberDetails=data;

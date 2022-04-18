@@ -114,7 +114,7 @@ export class LoanShareGuarantorComponent implements OnInit {
           this.toaster.warning("Please provide a valid number in Share Amount!");
         }
       }
-      
+
     }
   }
   public removeShareData():void{
@@ -132,5 +132,19 @@ export class LoanShareGuarantorComponent implements OnInit {
       Data:data.ShareAmount,
     }
     this.callParentFunction.emit(sendData);
+  }
+
+  shareAmountChange(){
+    if(this.memberDetails==null){
+      this.toaster.error("Please enter member no.")
+      return;
+    }
+    if(this.memberDetails.ShareAmount<this.shareGuarantorInfoForm.value.ShareAmount){
+      this.loanShareGuarantorService.setShareGuarantorDetails(this.memberDetails);
+      this.shareGuarantorInfoForm.value.AccountType = this.memberDetails.AccountType;
+      this.shareGuarantorInfoForm.value.AccountNo = this.memberDetails.AccountNo;
+      this.toaster.warning("Insufficent Balance");
+    }
+
   }
 }
