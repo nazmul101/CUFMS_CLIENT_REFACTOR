@@ -170,7 +170,10 @@ import { InoperativeOperativeAccountReportComponent } from './pages/reports/inop
 import { PersonnalLedgerComponent } from './pages/reports/personnal-ledger/personnal-ledger.component';
 import { MutualAidServiceReportComponent } from './pages/reports/mutual-aid-service-report/mutual-aid-service-report.component';
 import { LedgerBalanceReportByCtrlComponent } from './pages/reports/ledger-balance-report-by-ctrl/ledger-balance-report-by-ctrl.component';
+import { ProfitAndLossAppropriationTransactionComponent } from './pages/reports/profit-and-loss-appropriation-transaction/profit-and-loss-appropriation-transaction.component';
 import { LoanDefaulterReportComponent } from './pages/reports/loan-defaulter-report/loan-defaulter-report.component';
+import { YeGlTransactionsListComponent } from './pages/reports/ye-gl-transactions-list/ye-gl-transactions-list.component';
+import { YeGlTrialBalanceReportComponent } from './pages/reports/ye-gl-trial-balance-report/ye-gl-trial-balance-report.component';
 
 @NgModule({
   declarations: [
@@ -340,7 +343,10 @@ import { LoanDefaulterReportComponent } from './pages/reports/loan-defaulter-rep
     PersonnalLedgerComponent,
     MutualAidServiceReportComponent,
     LedgerBalanceReportByCtrlComponent,
+    ProfitAndLossAppropriationTransactionComponent,
     LoanDefaulterReportComponent,
+    YeGlTransactionsListComponent,
+    YeGlTrialBalanceReportComponent,
   ],
   imports: [
     CommonModule,

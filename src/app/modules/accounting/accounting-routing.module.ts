@@ -142,10 +142,13 @@ import { LoanRecoveryReportComponent } from './pages/reports/loan-recovery-repor
 import { LoanApprovedAndRejectedReportComponent } from './pages/reports/loan-approved-and-rejected-report/loan-approved-and-rejected-report.component';
 import { DepositDefaulterReportComponent } from './pages/reports/deposit-defaulter-report/deposit-defaulter-report.component';
 import { InoperativeOperativeAccountReportComponent } from './pages/reports/inoperative-operative-account-report/inoperative-operative-account-report.component';
+import { ProfitAndLossAppropriationTransactionComponent } from './pages/reports/profit-and-loss-appropriation-transaction/profit-and-loss-appropriation-transaction.component';
 import { PersonnalLedgerComponent } from './pages/reports/personnal-ledger/personnal-ledger.component';
 import { MutualAidServiceReportComponent } from './pages/reports/mutual-aid-service-report/mutual-aid-service-report.component';
 import { LedgerBalanceReportByCtrlComponent } from './pages/reports/ledger-balance-report-by-ctrl/ledger-balance-report-by-ctrl.component';
 import { LoanDefaulterReportComponent } from './pages/reports/loan-defaulter-report/loan-defaulter-report.component';
+import { YeGlTransactionsListComponent } from './pages/reports/ye-gl-transactions-list/ye-gl-transactions-list.component';
+import { YeGlTrialBalanceReportComponent } from './pages/reports/ye-gl-trial-balance-report/ye-gl-trial-balance-report.component';
 
 const routes: Routes = [
   { path: '', component: AccountingComponent },
@@ -642,6 +645,11 @@ const routes: Routes = [
     path:'inoperative-operative-account-report',
     component:InoperativeOperativeAccountReportComponent,
   },
+  {
+    path:'profit-and-loss-appropriation-transaction',
+    component:ProfitAndLossAppropriationTransactionComponent,
+  },
+  
 
   {
     path:'personnal-ledger',
@@ -659,9 +667,21 @@ const routes: Routes = [
     path:'loan-defaulter-report',
     component: LoanDefaulterReportComponent,
   },
+  {
+    path:'ye-gl-transactions-list',
+    component: YeGlTransactionsListComponent,
+  },
+  {
+    path:'ye-gl-trial-balance-report',
+    component: YeGlTrialBalanceReportComponent,
+  },
 
 
+<<<<<<< HEAD
 
+
+=======
+>>>>>>> 613f813c479f566a9195af9694202c2715e184a3
 
 
 ];

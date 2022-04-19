@@ -88,7 +88,7 @@ export class VoterIdListComponent implements OnInit {
    // private editAccountService: EditLoanAccountService,
     //private dailyCsTransactionVoucherService:DailyCsTransactionVchRptService,
   ) { 
-    this.reportModel.ReportName = 'CSVoterIDList';
+    this.reportModel.ReportName = 'rptCSVoterIDList';
     this.reportModel.Values = [];
   }
 
@@ -253,7 +253,13 @@ export class VoterIdListComponent implements OnInit {
   private setParameter(): void {
     var fValue = this.VoterIdForm.value;
     this.reportModel.Values = [];
-  
+    if (fValue.LanguageModeRb === 0) {
+      this.reportModel.ReportName = 'CSVoterIDList'}
+    else if(fValue.LanguageModeRb==1)
+    {
+      this.reportModel.ReportName='rptCSVoterIDListB';
+    }
+
     this.reportModel.Values.push(
       new ReportKeyValue('fDate1', this.fromDate1)
     );
@@ -314,12 +320,32 @@ export class VoterIdListComponent implements OnInit {
     }
 
 
-    this.reportModel.Values.push(
-      new ReportKeyValue('Acc1Description', this.Acc1Description)
-    );
-    this.reportModel.Values.push(
-      new ReportKeyValue('Acc2Description', this.Acc2Description)
-    );
+    if(this.Acc1Description!=null)
+    {
+      this.reportModel.Values.push(
+        new ReportKeyValue('Acc1Description', this.Acc1Description)
+      );
+    }
+    else{
+      this.reportModel.Values.push(
+        new ReportKeyValue('Acc1Description', "0")
+      );
+    }
+
+    if(this.Acc2Description!=null)
+    {
+      this.reportModel.Values.push(
+        new ReportKeyValue('Acc2Description', this.Acc2Description)
+      );
+  
+    }
+    else
+    {
+      this.reportModel.Values.push(
+        new ReportKeyValue('Acc2Description', "0")
+      );
+  
+    }
 
 
 

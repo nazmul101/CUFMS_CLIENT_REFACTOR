@@ -36,6 +36,36 @@
 
         </div>
 
+        <div class="form-group row" *ngIf="RbButtonshow">
+          <label class="col-md-3 col-form-label">Period </label>
+
+          <div class="col-md-1">
+            <input checked
+              type="radio"
+              value="10"
+              name="CustomerServiceRb"
+              formControlName="CustomerServiceRb"
+              (click)="rb1Checked()"
+            />
+          </div>
+      
+          <label class="col-md-3 col-form-label">1-15 Days</label>
+      
+          <div class="col-md-1">
+            <input
+              type="radio"
+              value="1"
+              name="CustomerServiceRb"
+              formControlName="CustomerServiceRb"
+              (click)="rb2Checked()"
+            />
+          </div>
+      
+          <label class="col-md-3 col-form-label">16-31 Days</label>
+      
+        </div>
+      
+
 
         <div class="buttons" class="col-md-12">
 
@@ -52,4 +82,15 @@
         </div>
 
     </form>
+    <div class="holds-the-iframe">
+      <iframe
+        [src]="iFrameUrl"
+        *ngIf="displayIFrame"
+        class="iframeStyle"
+        id="reportIFrame"
+        scrolling="no"
+      >
+        
+      </iframe>
+    </div>
 </app-accounting-wrapper>

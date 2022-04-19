@@ -20,6 +20,7 @@ import { AddNomineeComponent } from '../approve-member-application/auto-new-acco
   styleUrls: ['./account-edit-maintenance.component.css']
 })
 export class AccountEditMaintenanceComponent implements OnInit {
+  openDate:string;
   bsValue = new Date();
   maxDate = new Date();
   accountEditForm: FormGroup;
@@ -40,6 +41,7 @@ export class AccountEditMaintenanceComponent implements OnInit {
   ngOnInit(): void {
     this.initializeForm();
     this.getInputHelp();
+
   }
 
   ngOnDestroy(): void {
@@ -90,10 +92,28 @@ export class AccountEditMaintenanceComponent implements OnInit {
       .pipe(takeUntil(this.destroy$))
       .subscribe((data) => {
         this.inputHelpData = data;
+        console.log("This is process date", this.inputHelpData.OpenDate)
         //this.accountEditForm.controls['OpenDate'].setValue(data.OpenDate);
         this.spinner.hide();
       });
   }
+  dateChecker(){
+    var opDate = this.inputHelpData.OpenDate;
+    var proDate = "22/11/2022";
+    var arrOpDate = opDate.split('/');
+    var fOpDate = arrOpDate[2]+'-'+arrOpDate[1]+'-'+arrOpDate[0];
+    var arrProDate = proDate.split('/');
+    var fProDate = arrProDate[2]+'-'+arrProDate[1]+'-'+arrProDate[0];
+    var arrPros = new Date(fOpDate);
+    var arrOp = new Date(fProDate);
+    var value = new Date(this.accountEditForm.value.OpenDate);
+    if(value<arrOp){
+      this.toaster.error("Date cannot be less then opening date");
+      this.accountEditForm.value.OpenDate = this.openDate;
+      this.accountEditForm.controls['OpenDate'].setValue(this.openDate);
+    }
+  }
+
   onMemberChange(value: number): void {
     this.spinner.show();
     var fValue = this.accountEditForm.value;
@@ -109,6 +129,7 @@ export class AccountEditMaintenanceComponent implements OnInit {
 
   SetEditDetails(data){
       this.accountEditForm.controls['OpenDate'].setValue(data.OpenDate);
+      this.openDate = data.OpenDate;
       this.accountEditForm.controls['AccBalance'].setValue(data.AccBalance);
       this.accountEditForm.controls['AnniversaryDate'].setValue(data.AnniversaryDate);
       this.accountEditForm.controls['LastRenewalDate'].setValue(data.LastRenewalDate);

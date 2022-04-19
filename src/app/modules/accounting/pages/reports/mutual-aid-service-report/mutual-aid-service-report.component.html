@@ -4,16 +4,29 @@
 
         <div class="form-group row">
             <div class="col-md-1">
-                <input checked type="radio" value="0" name="AccountServiceRb" formControlName="AccountServiceRb" />
+                <input checked type="radio" value="0" name="AccountServiceRb" formControlName="AccountServiceRb" (click)="AccRbSelect()"/>
             </div>
 
             <label class="col-md-3 col-form-label">Deposit Account </label>
 
             <div class="col-md-1">
-                <input type="radio" value="1" name="AccountServiceRb" formControlName="AccountServiceRb" />
+                <input type="radio" value="1" name="AccountServiceRb" formControlName="AccountServiceRb" (click)="LoanRbSelect()"/>
             </div>
 
             <label class="col-md-3 col-form-label">Loan Account</label>
+
+        </div>
+
+        <div class="form-group row" *ngIf="LoanAccShow"  >
+
+            <label class="col-md-3 col-form-label">Transaction From Date </label>
+            <div class="col-md-2">
+                <input id="dateFormat" type="text" class="form-control" bsDatepicker formControlName="IssueFromDate1" [bsConfig]="{ dateInputFormat: 'DD/MM/YYYY' }" autocomplete="off" />
+            </div>
+            <label class="col-md-3 col-form-label"> Transaction To Date </label>
+            <div class="col-md-2">
+                <input id="dateFormat" type="text" class="form-control" bsDatepicker formControlName="IssueToDate1" [bsConfig]="{ dateInputFormat: 'DD/MM/YYYY' }" autocomplete="off" />
+            </div>
 
         </div>
 

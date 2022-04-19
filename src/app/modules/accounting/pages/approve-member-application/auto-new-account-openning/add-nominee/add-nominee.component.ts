@@ -111,7 +111,6 @@ export class AddNomineeComponent implements OnInit {
       return;
     } else {
       if (this.accountOpenService.checkTemp) {
-        alert("This is temp");
         this.saveNomineeTemp();
         return;
       }

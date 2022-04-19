@@ -75,6 +75,11 @@ export class CashCollectionReportByACTypeComponent implements OnInit,OnDestroy {
   CollectorCodeName:any;
   IdsNo:any;
   IdsName:any;
+  AccDescription;any;
+  CollctorDescription:any;
+  GroupDescription:any;
+  TellerDescription:any;
+  MmberDescription:any;
   //IsGenderDisabled: any;
   //IsDisburseDisabled: any;
 
@@ -227,6 +232,7 @@ export class CashCollectionReportByACTypeComponent implements OnInit,OnDestroy {
 
   onChangeAccTypeCode() {
     let selectedCode = this.GetInputHelpData.AccountTypeDropDown.find(x=> x.Id == this.CashCollectionReportByAccForm.value.AccTypeCode);
+    this.AccDescription=selectedCode.Description;
     if(selectedCode){
       this.CashCollectionReportByAccForm.controls['AccType'].setValue( this.CashCollectionReportByAccForm.value.AccTypeCode);
       this.cashCollectionService.AccountClassReturn(this.CashCollectionReportByAccForm.value.AccTypeCode).pipe(first()).subscribe((data:any)=>{
@@ -242,6 +248,8 @@ export class CashCollectionReportByACTypeComponent implements OnInit,OnDestroy {
   }
 
   onChangeAccType() {
+    let selectedCode = this.GetInputHelpData.AccountTypeDropDown.find(x=> x.Id == this.CashCollectionReportByAccForm.value.AccTypeCode);
+    this.AccDescription=selectedCode.Description;
     this.CashCollectionReportByAccForm.controls['AccTypeCode'].setValue( this.CashCollectionReportByAccForm.value.AccType);
     this.cashCollectionService.AccountClassReturn(this.CashCollectionReportByAccForm.value.AccType).pipe(first()).subscribe((data:any)=>{
     this.AccountClass=data;
@@ -253,6 +261,7 @@ export class CashCollectionReportByACTypeComponent implements OnInit,OnDestroy {
   // Collector dropdown Start
   onChangeCollectorCode() {
     let selectedCode = this.GetInputHelpData.AllCollectorTypeDropDown.find(x=> x.Id == this.CashCollectionReportByAccForm.value.CollectorCode);
+    this.CollctorDescription=selectedCode.Description;
     if(selectedCode){
       this.CollectorCodeName=selectedCode.Description
       this.CashCollectionReportByAccForm.controls['Collector'].setValue( this.CashCollectionReportByAccForm.value.CollectorCode);
@@ -282,8 +291,10 @@ export class CashCollectionReportByACTypeComponent implements OnInit,OnDestroy {
   // GroupChangeDropDown Start
   onChangeGroupCode() {
     console.log('Tanvir')
-    let selectedCode = this.GetInputHelpData.AllCollectorTypeDropDown.find(x=> x.Id == this.CashCollectionReportByAccForm.value.GroupCode);
+    let selectedCode = this.GetInputHelpData.AllGroupNameDropDown.find(x=> x.Id == this.CashCollectionReportByAccForm.value.GroupCode);
+
     if(selectedCode){
+      this.GroupDescription=selectedCode.Description;
       this.CashCollectionReportByAccForm.controls['Group'].setValue( this.CashCollectionReportByAccForm.value.GroupCode);
       this.cashCollectionService.RegistrationNumber(this.CashCollectionReportByAccForm.value.GroupCode).pipe(first()).subscribe((data:any)=>
       {
@@ -300,7 +311,8 @@ export class CashCollectionReportByACTypeComponent implements OnInit,OnDestroy {
 
   }
   onChangeGroup() {
-  
+    let selectedCode = this.GetInputHelpData.AllGroupNameDropDown.find(x=> x.Id == this.CashCollectionReportByAccForm.value.Group);
+    this.GroupDescription=selectedCode.Description;
     this.CashCollectionReportByAccForm.controls['GroupCode'].setValue( this.CashCollectionReportByAccForm.value.Group);
     this.cashCollectionService.RegistrationNumber(this.CashCollectionReportByAccForm.value.Group).pipe(first()).subscribe((data:any)=>
     {
@@ -313,8 +325,9 @@ export class CashCollectionReportByACTypeComponent implements OnInit,OnDestroy {
 
   // UserId DropDown Start
   onChangeTellerCode() {
-    let selectedCode = this.GetInputHelpData.AllCollectorTypeDropDown.find(x=> x.Id == this.CashCollectionReportByAccForm.value.TellerCode);
+    let selectedCode = this.GetInputHelpData.AllUserIdTypeDropDown.find(x=> x.Id == this.CashCollectionReportByAccForm.value.TellerCode);
     if(selectedCode){
+      this.TellerDescription=selectedCode.Description;
       this.CashCollectionReportByAccForm.controls['Teller'].setValue( this.CashCollectionReportByAccForm.value.TellerCode);
       this.cashCollectionService.TellerIdReturn(this.CashCollectionReportByAccForm.value.TellerCode).pipe(first()).subscribe((data:any)=>
       {
@@ -328,6 +341,8 @@ export class CashCollectionReportByACTypeComponent implements OnInit,OnDestroy {
     }
   }
   onChangeTeller() {
+    let selectedCode = this.GetInputHelpData.AllUserIdTypeDropDown.find(x=> x.Id == this.CashCollectionReportByAccForm.value.Teller);
+    this.TellerDescription=selectedCode.Description;
     this.CashCollectionReportByAccForm.controls['TellerCode'].setValue( this.CashCollectionReportByAccForm.value.Teller);
     this.cashCollectionService.TellerIdReturn(this.CashCollectionReportByAccForm.value.Teller).pipe(first()).subscribe((data:any)=>
     {
@@ -583,11 +598,35 @@ export class CashCollectionReportByACTypeComponent implements OnInit,OnDestroy {
     
 
     this.reportModel.Values.push(new ReportKeyValue('AccType', fValue.AccType));
+    if( this.AccDescription!=null)
+    {
+      this.reportModel.Values.push(new ReportKeyValue('AccTypeClass', this.AccDescription));
+    }
+    else{
+      this.reportModel.Values.push(new ReportKeyValue('AccTypeClass', "0"));
+    }
+   if(this.TellerDescription!=null)
+   {
+    this.reportModel.Values.push(new ReportKeyValue('TellerDesc', this.TellerDescription));
+   }
+   else{
+    this.reportModel.Values.push(new ReportKeyValue('TellerDesc', "0"));
+   }
+
+
+    
     //this.reportModel.Values.push(new ReportKeyValue('AccClass', this.AccountClass));
     // this.reportModel.Values.push(
     //   new ReportKeyValue('Collector', this.ChangeCollectorCode)
     // );
     this.reportModel.Values.push(new ReportKeyValue('Group', fValue.Group));
+    if(this.GroupDescription!=null)
+    {
+      this.reportModel.Values.push(new ReportKeyValue('GroupDesc', this.GroupDescription));
+    }
+    else{
+      this.reportModel.Values.push(new ReportKeyValue('GroupDesc',"0"));
+    }
     //this.reportModel.Values.push(new ReportKeyValue('RegistrationNo',this.RegistrationNo));
     this.reportModel.Values.push(new ReportKeyValue('MemNo', fValue.MemNo));
     //this.reportModel.Values.push(new ReportKeyValue('MemType', this.MemType));
@@ -633,11 +672,11 @@ export class CashCollectionReportByACTypeComponent implements OnInit,OnDestroy {
   // start Teller binding
               if (this.checkIsAllTellerValue) {
                 this.reportModel.Values.push(
-                  new ReportKeyValue('Teller', '0')
+                  new ReportKeyValue('TellerCode', '0')
                 );
               } else {
                 this.reportModel.Values.push(
-                  new ReportKeyValue('TellerCode', this.TellerCode));
+                  new ReportKeyValue('TellerCode', fValue.TellerCode));
               }
   //end Teller binding
     //   //start Collector
@@ -655,6 +694,16 @@ export class CashCollectionReportByACTypeComponent implements OnInit,OnDestroy {
           this.reportModel.Values.push(
             new ReportKeyValue('CollectorCodeName', this.CollectorCodeName));
       
+     }
+
+     if(this.CollctorDescription!=null)
+     {
+      this.reportModel.Values.push(
+        new ReportKeyValue('CollectorCodeString',  this.AccDescription.CollctorDescription));
+     }
+     else{
+      this.reportModel.Values.push(
+        new ReportKeyValue('CollectorCodeString',  "0"));
      }
      //end Collector
      this.reportModel.Values.push(new ReportKeyValue('IdsNo', this.IdsNo));
