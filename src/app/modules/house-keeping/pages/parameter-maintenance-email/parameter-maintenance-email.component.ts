@@ -39,7 +39,7 @@ export class ParameterMaintenanceEmailComponent implements OnInit {
     this.houseKeepingService.EmailControlHelpData().pipe(first()).subscribe((x: any) => {
       this.dataList = x.MailLoadData;
       console.log(x);
-      this.parameterMaintenanceEmailControlForm1.controls['Email'].setValue(x.FromEmail);
+      //this.parameterMaintenanceEmailControlForm1.controls['Email'].setValue(x.FromEmail);
       this.spinner.hide();
     }, err => {
       this.spinner.hide();
@@ -162,7 +162,7 @@ export class ParameterMaintenanceEmailComponent implements OnInit {
       this.emailMessage2 = "";
     } else {
       if(this.parameterMaintenanceEmailControlForm2.value.Email==""){
-        this.emailMessage2 = "*Email Required";
+        this.emailMessage2 = "*Email Invalid";
       }
       else{
         this.emailMessage2 = "*Email Invalid";

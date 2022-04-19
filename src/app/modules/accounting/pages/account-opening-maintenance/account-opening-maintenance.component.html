@@ -40,8 +40,9 @@
                 <input id="dateFormat" type="text"
                   placeholder="DD/MM/YYYY"
                   class="form-control"
-                  bsDatepicker 
+                  bsDatepicker
                   formControlName="OpenDate"
+                  (ngModelChange)="dateChecker()"
                   [bsConfig]="{ dateInputFormat: 'DD/MM/YYYY' }"
                   autocomplete="off"
                 >
@@ -206,7 +207,7 @@
       <div class="col-xl-4 col-md-4">
 
       </div>
-   
+
 
   </form>
 </app-accounting-wrapper>

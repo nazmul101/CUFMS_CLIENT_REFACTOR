@@ -1,25 +1,31 @@
-.main-container {
-    padding: 10px;
-  }
-  
-  .title {
-    background: #0069AA !important;
-    color: #fff;
-    font-weight: 600;
-    padding: 2px !important;
-  }
+.title {
+  background: #6C757D !important;
+  color: #fff;
+  font-weight: 600;
+  padding: 2px;
+}
   
   input {
     box-shadow: none !important;
   }
-  
+  .slab_btn{
+    background: transparent !important;
+    border: 1px solid rgb(49, 195, 49);
+    transition: 0.7s;
+  }
+  .slab_btn:hover{
+    background:  rgb(49, 195, 49) !important;
+    border: 1px solid white;
+    color: #fff;
+  }
   
   .desc-input {
     margin-left: 30px !important;
   }
   
   .buttons {
-    margin-top: 4px;
+    margin-top: 8px;
+    margin-left: 37%;
   }
   
   .btn {

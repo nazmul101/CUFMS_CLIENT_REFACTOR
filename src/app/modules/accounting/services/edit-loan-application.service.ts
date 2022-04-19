@@ -15,6 +15,10 @@ export class EditLoanApplicationService {
     return this.httpClient.get(createUrl(`Accounting/EditLoanApplication/ApplicationNoChange?applicationNo=`+data));
   }
 
+  public applicationNoChangeReport(data) {
+    return this.httpClient.get(createUrl(`Accounting/EditLoanApplication/ApplicationNoChangeReport?applicationNo=`+data));
+  }
+
   public editLoanAppUpdate(body:any) {
     return this.httpClient.post(createUrl(`Accounting/EditLoanApplication/EditLoanAppUpdateData`), body);
   }
