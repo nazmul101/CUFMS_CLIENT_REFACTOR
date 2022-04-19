@@ -26,6 +26,7 @@ import { Subject } from 'rxjs';
 import { ToastrService } from 'ngx-toastr';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { AddNomineeComponent } from './add-nominee/add-nominee.component';
+import { AccountOpenService } from 'src/app/services/account-open.service';
 
 @Component({
   selector: 'app-auto-new-account-openning',
@@ -64,6 +65,7 @@ export class AutoNewAccountOpenningComponent implements OnInit {
   constructor(
     private route: ActivatedRoute,
     private approveMemberApplicationService: ApproveMemberApplicationService,
+    private pService: AccountOpenService,
     private spinner: NgxSpinnerService,
     private router: Router,
     private modalService: NgbModal,
@@ -75,6 +77,8 @@ export class AutoNewAccountOpenningComponent implements OnInit {
   }
 
   ngOnInit(): void {
+    this.pService.checkTemp = false;
+    
     // this.test();
     this.initializeForm();
     this.applicationService
