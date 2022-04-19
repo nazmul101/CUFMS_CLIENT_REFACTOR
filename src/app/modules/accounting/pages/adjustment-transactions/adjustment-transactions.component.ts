@@ -1,6 +1,11 @@
-
 import { Component, OnDestroy, OnInit } from '@angular/core';
-import { FormArray, FormBuilder, FormControl, FormGroup, Validators } from '@angular/forms';
+import {
+  FormArray,
+  FormBuilder,
+  FormControl,
+  FormGroup,
+  Validators,
+} from '@angular/forms';
 import { Subject } from 'rxjs';
 import { ToastrService } from 'ngx-toastr';
 import { NgxSpinnerService } from 'ngx-spinner';
@@ -14,19 +19,17 @@ import {
   AdjustmentInputHelp,
   IAdjustmentAccountDetails,
   IAdjustmentTransactionModel,
-  OldMemberViewModel
+  OldMemberViewModel,
 } from '../../models/adjustment-transaction.model';
-import { UserInfo} from 'src/app/Models/Common.model'
+import { UserInfo } from 'src/app/Models/Common.model';
 import { Store, select } from '@ngrx/store';
 import { getUserInfo } from 'src/app/selector/user.selectors';
-
 
 @Component({
   selector: 'app-adjustment-transactions',
   templateUrl: './adjustment-transactions.component.html',
-  styleUrls: ['./adjustment-transactions.component.css']
+  styleUrls: ['./adjustment-transactions.component.css'],
 })
-
 export class AdjustmentTransactionsComponent implements OnInit, OnDestroy {
   UserData: UserInfo;
   adjustmentForm: FormGroup;
@@ -39,18 +42,20 @@ export class AdjustmentTransactionsComponent implements OnInit, OnDestroy {
   public transactionList: IAdjustmentTransactionModel[];
   public isDisabled: boolean = false;
 
-  constructor(private fb: FormBuilder,
+  constructor(
+    private fb: FormBuilder,
     private toaster: ToastrService,
     private pService: AdjustmentService,
     private spinner: NgxSpinnerService,
-    private store: Store) {
+    private store: Store
+  ) {
     this.accountDetailsData = { Success: true };
   }
 
   ngOnInit(): void {
-    this.store.pipe(select(getUserInfo)).subscribe((userInfo: UserInfo)=>{
-      this.UserData = userInfo
-    })
+    this.store.pipe(select(getUserInfo)).subscribe((userInfo: UserInfo) => {
+      this.UserData = userInfo;
+    });
     this.initializeForm();
     this.getInputHelp();
   }
@@ -88,14 +93,17 @@ export class AdjustmentTransactionsComponent implements OnInit, OnDestroy {
 
   private getInputHelp(): void {
     this.spinner.show();
-    this.pService.GetInputHelp().pipe(takeUntil(this.destroy$)).subscribe(data => {
-      this.inputHelpData = data;
-      this.transactionList = data.Transactions;
-      data.Transactions.forEach((x) => {
-        this.addItem(x);
+    this.pService
+      .GetInputHelp()
+      .pipe(takeUntil(this.destroy$))
+      .subscribe((data) => {
+        this.inputHelpData = data;
+        this.transactionList = data.Transactions;
+        data.Transactions.forEach((x) => {
+          this.addItem(x);
+        });
+        this.spinner.hide();
       });
-      this.spinner.hide();
-    });
   }
 
   onOldAccNoChange(): void {
@@ -118,120 +126,172 @@ export class AdjustmentTransactionsComponent implements OnInit, OnDestroy {
         this.adjustmentForm.controls['MemberNo'].setValue(data.MemNo);
         this.spinner.show();
         var fValue = this.adjustmentForm.value;
-        this.pService.GetDetailsByMember(fValue).pipe(takeUntil(this.destroy$)).subscribe(data => {
-          this.spinner.hide();
-          this.detailsData = data;
-          this.accountDetailsData = data.AccountDetails;
-          this.adjustmentForm.controls['MemType'].setValue(data.MemType);
-          this.adjustmentForm.controls['AccountNo'].setValue(this.accountDetailsData.AccountNo);
-          this.adjustmentForm.controls['OldAccountNo'].setValue(this.accountDetailsData.OldAccountNo);
-          if (!data.Success) {
-            this.toaster.warning(data.Message);
-          }
-        });
+        this.pService
+          .GetDetailsByMember(fValue)
+          .pipe(takeUntil(this.destroy$))
+          .subscribe((data) => {
+            this.spinner.hide();
+            this.detailsData = data;
+            this.accountDetailsData = data.AccountDetails;
+            this.adjustmentForm.controls['MemType'].setValue(data.MemType);
+            this.adjustmentForm.controls['AccountNo'].setValue(
+              this.accountDetailsData.AccountNo
+            );
+            this.adjustmentForm.controls['OldAccountNo'].setValue(
+              this.accountDetailsData.OldAccountNo
+            );
+            if (!data.Success) {
+              this.toaster.warning(data.Message);
+            }
+          });
       });
   }
-
 
   onMemberChange(): void {
     this.spinner.show();
     var fValue = this.adjustmentForm.value;
-    this.pService.GetDetailsByMember(fValue).pipe(takeUntil(this.destroy$)).subscribe(data => {
-      this.spinner.hide();
-      this.detailsData = data;
-      this.accountDetailsData = data.AccountDetails;
-      this.adjustmentForm.controls['MemType'].setValue(data.MemType);
-      this.adjustmentForm.controls['AccountNo'].setValue(this.accountDetailsData.AccountNo);
-      this.adjustmentForm.controls['OldAccountNo'].setValue(this.accountDetailsData.OldAccountNo);
-      if (!data.Success) {
-        this.toaster.warning(data.Message);
-      }
-    });
+    this.pService
+      .GetDetailsByMember(fValue)
+      .pipe(takeUntil(this.destroy$))
+      .subscribe((data) => {
+        this.spinner.hide();
+        this.detailsData = data;
+        this.accountDetailsData = data.AccountDetails;
+        this.adjustmentForm.controls['MemType'].setValue(data.MemType);
+        this.adjustmentForm.controls['AccountNo'].setValue(
+          this.accountDetailsData.AccountNo
+        );
+        this.adjustmentForm.controls['OldAccountNo'].setValue(
+          this.accountDetailsData.OldAccountNo
+        );
+        if (!data.Success) {
+          this.toaster.warning(data.Message);
+        }
+      });
   }
 
   OnVoucherNoChange(): void {
     this.spinner.show();
     var fValue = this.adjustmentForm.value as AdjustmentDataModel;
-    this.pService.OnVoucherNoChange(fValue).pipe(takeUntil(this.destroy$)).subscribe(data => {
-      this.spinner.hide();
-      if (!data.Success) {
-        this.toaster.warning(data.Message);
-        this.adjustmentForm.controls['VoucherNo'].setValue('');
-      }
-    });
+    this.pService
+      .OnVoucherNoChange(fValue)
+      .pipe(takeUntil(this.destroy$))
+      .subscribe((data) => {
+        this.spinner.hide();
+        if (!data.Success) {
+          this.toaster.warning(data.Message);
+          this.adjustmentForm.controls['VoucherNo'].setValue('');
+        }
+      });
   }
 
   onAccountTypeChange(value: number): void {
     this.spinner.show();
-    var item = new SelectListFilter().getItem(this.inputHelpData.AccountTypeList, value);
-    this.adjustmentForm.controls['AccountTypeId'].setValue(item != null ? item.Id : 0);
-    this.adjustmentForm.controls['AccountTypeCode'].setValue(item != null ? item.Id.toString() : '');
+    var item = new SelectListFilter().getItem(
+      this.inputHelpData.AccountTypeList,
+      value
+    );
+    this.adjustmentForm.controls['AccountTypeId'].setValue(
+      item != null ? item.Id : 0
+    );
+    this.adjustmentForm.controls['AccountTypeCode'].setValue(
+      item != null ? item.Id.toString() : ''
+    );
 
     var fValue = this.adjustmentForm.value;
-    this.pService.OnAccountTypeChange(fValue).pipe(takeUntil(this.destroy$)).subscribe(data => {
-      this.spinner.hide();
-      this.accountViewModel = data;
-      this.adjustmentForm.controls['AccProductGLCode'].setValue(data.AccProductGLCode);
-      this.adjustmentForm.controls['AccTypeClass'].setValue(data.AccTypeClass);
+    this.pService
+      .OnAccountTypeChange(fValue)
+      .pipe(takeUntil(this.destroy$))
+      .subscribe((data) => {
+        this.spinner.hide();
+        this.accountViewModel = data;
+        this.adjustmentForm.controls['AccProductGLCode'].setValue(
+          data.AccProductGLCode
+        );
+        this.adjustmentForm.controls['AccTypeClass'].setValue(
+          data.AccTypeClass
+        );
 
-      if (!data.Success) {
-        this.toaster.warning(data.Message);
-        this.adjustmentForm.controls['AccountTypeId'].setValue(0);
-        this.adjustmentForm.controls['AccountTypeCode'].setValue('');
-      }
-    });
+        if (!data.Success) {
+          this.toaster.warning(data.Message);
+          this.adjustmentForm.controls['AccountTypeId'].setValue(0);
+          this.adjustmentForm.controls['AccountTypeCode'].setValue('');
+        }
+      });
   }
 
   onTransTypeChange(value: number): void {
-    var item = new SelectListFilter().getItem(this.inputHelpData.TransactionTypeList, value);
-    this.adjustmentForm.controls['TransactionTypeId'].setValue(item != null ? item.Id : 0);
-    this.adjustmentForm.controls['TransactionTypeCode'].setValue(item != null ? item.Id.toString() : '');
+    var item = new SelectListFilter().getItem(
+      this.inputHelpData.TransactionTypeList,
+      value
+    );
+    this.adjustmentForm.controls['TransactionTypeId'].setValue(
+      item != null ? item.Id : 0
+    );
+    this.adjustmentForm.controls['TransactionTypeCode'].setValue(
+      item != null ? item.Id.toString() : ''
+    );
     var fValue = this.getFormValue();
 
     this.spinner.show();
-    this.pService.OnTransTypeChange(fValue).pipe(takeUntil(this.destroy$)).subscribe(data => {
-      this.spinner.hide();
-      if (!data.Success) {
-        this.toaster.warning(data.Message);
-        return;
-      }
-      if (fValue.TransactionTypeCode != 3) {
-        this.inputHelpData.BankList = data.GlContraList;
-        if (fValue.TransactionTypeCode == 1) {
-          var item = new SelectListFilter().getItem(this.inputHelpData.BankList, 10101001);
-          this.adjustmentForm.controls['BankCode'].setValue(item != null ? item.Id : 0);
-          this.adjustmentForm.controls['BankId'].setValue(item != null ? item.Id.toString() : '');
+    this.pService
+      .OnTransTypeChange(fValue)
+      .pipe(takeUntil(this.destroy$))
+      .subscribe((data) => {
+        this.spinner.hide();
+        if (!data.Success) {
+          this.toaster.warning(data.Message);
+          return;
         }
-      }
-      else {
-        this.inputHelpData.BankList = [];
-        this.inputHelpData.AccountHeadList = data.GlContraList;
-      }
-      if (fValue.TransactionTypeCode == 48 || fValue.TransactionTypeCode == 3)
-        return;
-      this.transactionList = data.Transactions;
-      this.ReloadTransactions(data.Transactions);
-      this.isDisabled = true;
-      setTimeout(()=> document.getElementById(`PayTypeDes${0}`).focus(),100)
-    });
+        if (fValue.TransactionTypeCode != 3) {
+          this.inputHelpData.BankList = data.GlContraList;
+          if (fValue.TransactionTypeCode == 1) {
+            var item = new SelectListFilter().getItem(
+              this.inputHelpData.BankList,
+              10101001
+            );
+            this.adjustmentForm.controls['BankCode'].setValue(
+              item != null ? item.Id : 0
+            );
+            this.adjustmentForm.controls['BankId'].setValue(
+              item != null ? item.Id.toString() : ''
+            );
+          }
+        } else {
+          this.inputHelpData.BankList = [];
+          this.inputHelpData.AccountHeadList = data.GlContraList;
+        }
+        if (fValue.TransactionTypeCode == 48 || fValue.TransactionTypeCode == 3)
+          return;
+        this.transactionList = data.Transactions;
+        this.ReloadTransactions(data.Transactions);
+        this.isDisabled = true;
+        setTimeout(
+          () => document.getElementById(`PayTypeDes${0}`).focus(),
+          100
+        );
+      });
   }
 
-  onPayTypeDesEnterHandler(e: KeyboardEvent, i: number, item: FormGroup){
+  onPayTypeDesEnterHandler(e: KeyboardEvent, i: number, item: FormGroup) {
     if (e.keyCode != 13) return;
     setTimeout(() => document.getElementById(`DebitAmount${0}`).focus(), 100);
   }
 
-  onDebitAmountEnterHandler(e: KeyboardEvent, i: number, item: FormGroup){
+  onDebitAmountEnterHandler(e: KeyboardEvent, i: number, item: FormGroup) {
     if (e.keyCode != 13) return;
     setTimeout(() => document.getElementById(`CreditAmount${0}`).focus(), 100);
   }
 
   onAccountHeadChange(value: number): void {
     this.spinner.show();
-    this.pService.GetTrfHeadDetailCodeList(value).pipe(takeUntil(this.destroy$)).subscribe(data => {
-      this.spinner.hide();
-      this.inputHelpData.BankList = data;
-    });
+    this.pService
+      .GetTrfHeadDetailCodeList(value)
+      .pipe(takeUntil(this.destroy$))
+      .subscribe((data) => {
+        this.spinner.hide();
+        this.inputHelpData.BankList = data;
+      });
   }
 
   private getFormValue(): AdjustmentCreateModel {
@@ -242,21 +302,29 @@ export class AdjustmentTransactionsComponent implements OnInit, OnDestroy {
   }
 
   onBankChange(value: number): void {
-    var item = new SelectListFilter().getItem(this.inputHelpData.BankList, value);
+    var item = new SelectListFilter().getItem(
+      this.inputHelpData.BankList,
+      value
+    );
     this.adjustmentForm.controls['BankId'].setValue(item != null ? item.Id : 0);
-    this.adjustmentForm.controls['BankCode'].setValue(item != null ? item.Id.toString() : '');
+    this.adjustmentForm.controls['BankCode'].setValue(
+      item != null ? item.Id.toString() : ''
+    );
     this.spinner.show();
     var fValue = this.getFormValue();
-    this.pService.OnBankChange(fValue).pipe(takeUntil(this.destroy$)).subscribe(data => {
-      this.spinner.hide();
-      this.transactionList = data.Transactions;
-      if (!data.Success) {
-        this.toaster.warning(data.Message);
-        return;
-      }
-      this.ReloadTransactions(data.Transactions);
-      this.isDisabled = true;
-    });
+    this.pService
+      .OnBankChange(fValue)
+      .pipe(takeUntil(this.destroy$))
+      .subscribe((data) => {
+        this.spinner.hide();
+        this.transactionList = data.Transactions;
+        if (!data.Success) {
+          this.toaster.warning(data.Message);
+          return;
+        }
+        this.ReloadTransactions(data.Transactions);
+        this.isDisabled = true;
+      });
   }
 
   public addItem(x: IAdjustmentTransactionModel): void {
@@ -267,9 +335,9 @@ export class AdjustmentTransactionsComponent implements OnInit, OnDestroy {
   public ReloadTransactions(data: IAdjustmentTransactionModel[]): void {
     this.Transactions = this.adjustmentForm.get('Transactions') as FormArray;
     while (this.Transactions.length !== 0) {
-      this.Transactions.removeAt(0)
+      this.Transactions.removeAt(0);
     }
-    data.forEach(x => {
+    data.forEach((x) => {
       this.addItem(x);
     });
     // this.CalculateAmount();
@@ -291,7 +359,7 @@ export class AdjustmentTransactionsComponent implements OnInit, OnDestroy {
       GLAccDesc: [x.GLAccDesc],
       PayTypeDes: [x.PayTypeDes],
       DebitAmount: [x.DebitAmount],
-      CreditAmount: [x.CreditAmount]
+      CreditAmount: [x.CreditAmount],
     });
   }
 
@@ -303,21 +371,24 @@ export class AdjustmentTransactionsComponent implements OnInit, OnDestroy {
     fValue.Transactions[i].DebitAmount = item.DebitAmount;
     fValue.Transactions[i].CreditAmount = item.CreditAmount;
 
-    this.pService.onItemChange(fValue).pipe(takeUntil(this.destroy$)).subscribe((r) => {
-      if (!r.Success) {
-        this.toaster.warning(r.Message);
-        return;
-      }
-      this.transactionList = r.Transactions;
-      this.ReloadTransactions(r.Transactions);
-      let value = r.Transactions[0].DebitAmount ?? r.Transactions[0].CreditAmount
-      this.adjustmentForm.controls['DebitAmount'].setValue(value);
-      this.adjustmentForm.controls['CreditAmount'].setValue(value);
-    });
+    this.pService
+      .onItemChange(fValue)
+      .pipe(takeUntil(this.destroy$))
+      .subscribe((r) => {
+        if (!r.Success) {
+          this.toaster.warning(r.Message);
+          return;
+        }
+        this.transactionList = r.Transactions;
+        this.ReloadTransactions(r.Transactions);
+        let value =
+          r.Transactions[0].DebitAmount ?? r.Transactions[0].CreditAmount;
+        this.adjustmentForm.controls['DebitAmount'].setValue(value);
+        this.adjustmentForm.controls['CreditAmount'].setValue(value);
+      });
   }
 
-
-  onCreate(): void {
+  onUpdate(): void {
     if (this.adjustmentForm.invalid) {
       this.toaster.warning('Please fill all the required field!');
       return;
@@ -325,23 +396,23 @@ export class AdjustmentTransactionsComponent implements OnInit, OnDestroy {
     this.spinner.show();
     var fValue = this.getFormValue() as AdjustmentCreateModel;
     fValue.AutoVchflag = this.UserData.AutoVchflag;
-    this.pService.Submit(fValue).pipe(takeUntil(this.destroy$)).subscribe(data => {
-      this.spinner.hide();
-      if (data.Success) {
-        this.toaster.success("TRANSACTION SUCCESSFULLY DONE");
-        location.reload();
-      }
-      else {
-        this.toaster.warning(data.Message);
-      }
-
-    });
+    this.pService
+      .Submit(fValue)
+      .pipe(takeUntil(this.destroy$))
+      .subscribe((data) => {
+        this.spinner.hide();
+        if (!data.Success) {
+          this.toaster.warning(data.Message);
+          return;
+        }
+        this.toaster.success(data.Message);
+        setTimeout(() => {
+          location.reload();
+        }, 3000);
+      });
   }
 
   onCancel(): void {
     location.reload();
   }
-
 }
-
-

@@ -156,7 +156,8 @@ export class NewFixedDepositComponent implements OnInit, OnDestroy {
           this.fixedDepositForm.controls['AccountTypeCode'].setValue('');
           return;
         }
-        if(!data.HasMultipleAccount) document.getElementById(`VoucherNo`).focus();
+        if (!data.HasMultipleAccount)
+          document.getElementById(`VoucherNo`).focus();
         this.accountViewModel = data;
         this.accountDetailsData = data.AccountDetails;
         this.fixedDepositForm.controls['AccountNo'].setValue(
@@ -168,7 +169,6 @@ export class NewFixedDepositComponent implements OnInit, OnDestroy {
         this.fixedDepositForm.controls['AccTypeClass'].setValue(
           data.AccTypeClass
         );
-        
       });
   }
 
@@ -184,10 +184,10 @@ export class NewFixedDepositComponent implements OnInit, OnDestroy {
       item != null ? item.Id.toString() : ''
     );
     var fValue = this.getFormValue();
-    if (fValue.TransactionTypeCode == 48){
-      setTimeout(()=> document.getElementById(`BankChequeNo`).focus(),100)
+    if (fValue.TransactionTypeCode == 48) {
+      setTimeout(() => document.getElementById(`BankChequeNo`).focus(), 100);
       return;
-    } 
+    }
     fValue.MemRegNo = this.detailsData.MemRegNo;
     fValue.MemSubRegNo = this.detailsData.MemSubRegNo;
     fValue.MemColCode = this.detailsData.MemColCode;
@@ -203,7 +203,7 @@ export class NewFixedDepositComponent implements OnInit, OnDestroy {
         }
         this.detailsData.DepositTransactions = data.DepositTransactions;
         this.ReloadRepositList(data.DepositTransactions);
-        setTimeout(()=> document.getElementById(`TrnAmount${0}`).focus(),100)
+        setTimeout(() => document.getElementById(`TrnAmount${0}`).focus(), 100);
       });
   }
 
@@ -228,7 +228,7 @@ export class NewFixedDepositComponent implements OnInit, OnDestroy {
     return fValue;
   }
 
-  onCheckHandler(){
+  onCheckHandler() {
     document.getElementById(`BankCode`).focus();
   }
 
@@ -259,7 +259,7 @@ export class NewFixedDepositComponent implements OnInit, OnDestroy {
         }
         this.detailsData.DepositTransactions = data.DepositTransactions;
         this.ReloadRepositList(data.DepositTransactions);
-        setTimeout(()=> document.getElementById(`TrnAmount${0}`).focus(),100)
+        setTimeout(() => document.getElementById(`TrnAmount${0}`).focus(), 100);
       });
   }
 
@@ -345,12 +345,12 @@ export class NewFixedDepositComponent implements OnInit, OnDestroy {
       .pipe(takeUntil(this.destroy$))
       .subscribe((data) => {
         this.spinner.hide();
-        if (data.Success) {
-          this.toaster.success('Transaction Successfully posted');
-          location.reload();
-        } else {
+        if (!data.Success) {
           this.toaster.warning(data.Message);
+          return;
         }
+        this.toaster.success(data.Message);
+        location.reload();
       });
   }
 }

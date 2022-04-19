@@ -20,7 +20,7 @@ export class GenerateUserMenuAccessibilityComponent implements OnInit {
   selectedCode: any = null;
   selectedModule: any = null;
   MenuAccessibilityControlForm: FormGroup;
-  submitButtonText: string = "Update";
+  submitButtonText: string = "Save";
 
   constructor(
     private houseKeepingService: HouseKeepingService,

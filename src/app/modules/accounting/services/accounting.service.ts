@@ -103,13 +103,20 @@ export class AccountingService {
       body
     );
   }
-  public getRelationInfo(body) {
-    return this.httpClient.post(
-      createUrl(`Accounting/EditMember/GetRelationInfo`),
-      body
+
+  public getRelationInfo(MemNo:any) {
+    return this.httpClient.get(
+      createUrl(`Accounting/EditMember/RelaMemNoChanged?MemNo=`+MemNo)
+    );
+  }
+
+  public getAllInformation(MemNo:any) {
+    return this.httpClient.get(
+      createUrl(`Accounting/EditMember/ViewRelation?MemNo=`+MemNo)
     );
   }
   public getmemInfo(body) {
+    console.log("Here")
     return this.httpClient.get(
       createUrl(`Accounting/EditMember/GetMemInfo?MemNo=` + body)
     );

@@ -651,56 +651,81 @@ export class AccountStatementReportComponent implements OnInit, OnDestroy {
       fValue.ShowPenalty &&
       this.MemberDetailsListByOldAcNo.AccAtyClass == '1'
     ) {
-      this.reportModel.ReportName = 'AccountStatementIntPenalty01';
+      //this.reportModel.ReportName = 'AccountStatementIntPenalty01';
+      this.reportModel.ReportName = 'rptMCSAccountStatementIntPenalty01g';
+
       console.log(this.reportModel.ReportName);
     } else if (
       fValue.ShowPenalty &&
       this.MemberDetailsListByOldAcNo.AccAtyClass == '2'
     ) {
-      this.reportModel.ReportName = 'AccountStatementIntPenalty02';
+      // this.reportModel.ReportName = 'AccountStatementIntPenalty02';
+      this.reportModel.ReportName = 'rptMCSAccountStatementIntPenalty02';
+
       console.log(this.reportModel.ReportName);
     } else if (
       fValue.ShowPenalty &&
       this.MemberDetailsListByOldAcNo.AccAtyClass == '5'
     ) {
-      this.reportModel.ReportName = 'AccountStatementIntPenalty05';
+      //this.reportModel.ReportName = 'AccountStatementIntPenalty05';
+      this.reportModel.ReportName = 'rptMCSAccountStatementIntPenalty05';
       console.log(this.reportModel.ReportName);
     } else if (
       fValue.ShowPenalty &&
       this.MemberDetailsListByOldAcNo.AccAtyClass == '6'
     ) {
-      this.reportModel.ReportName = 'AccountStatementIntPenalty06';
+      //this.reportModel.ReportName = 'AccountStatementIntPenalty06';
+      this.reportModel.ReportName = 'rptMCSAccountStatementIntPenalty06';
+
       console.log(this.reportModel.ReportName);
     } else if (
       fValue.ShowPenalty &&
       this.MemberDetailsListByOldAcNo.AccAtyClass == '7'
     ) {
-      this.reportModel.ReportName = 'AccountStatementIntPenalty07';
+      //this.reportModel.ReportName = 'AccountStatementIntPenalty07';
+      this.reportModel.ReportName = 'rptMCSAccountStatementIntPenalty07';
+
       console.log(this.reportModel.ReportName);
     } else {
       if (this.MemberDetailsListByOldAcNo.AccAtyClass == '1') {
-        this.reportModel.ReportName = 'AccountStatement01';
+        // this.reportModel.ReportName = 'AccountStatement01';
+        this.reportModel.ReportName = 'rptMCsAccountStatement01';
+
         console.log(this.reportModel.ReportName);
       } else if (this.MemberDetailsListByOldAcNo.AccAtyClass == '2') {
-        this.reportModel.ReportName = 'AccountStatement02';
+        // this.reportModel.ReportName = 'AccountStatement02';
+        this.reportModel.ReportName = 'rptMCsAccountStatement02';
+
         console.log(this.reportModel.ReportName);
       } else if (this.MemberDetailsListByOldAcNo.AccAtyClass == '3') {
-        this.reportModel.ReportName = 'AccountStatement03';
+        // this.reportModel.ReportName = 'AccountStatement03';
+        this.reportModel.ReportName = 'rptMCsAccountStatement03';
+
         console.log(this.reportModel.ReportName);
       } else if (this.MemberDetailsListByOldAcNo.AccAtyClass == '4') {
-        this.reportModel.ReportName = 'AccountStatement04';
+        // this.reportModel.ReportName = 'AccountStatement04';
+        this.reportModel.ReportName = 'rptMCsAccountStatement04';
+
         console.log(this.reportModel.ReportName);
       } else if (this.MemberDetailsListByOldAcNo.AccAtyClass == '5') {
-        this.reportModel.ReportName = 'AccountStatement05';
+        //this.reportModel.ReportName = 'AccountStatement05';
+        this.reportModel.ReportName = 'rptMCsAccountStatement05';
+
         console.log(this.reportModel.ReportName);
       } else if (this.MemberDetailsListByOldAcNo.AccAtyClass == '6') {
-        this.reportModel.ReportName = 'AccountStatement06';
+        //this.reportModel.ReportName = 'AccountStatement06';
+        this.reportModel.ReportName = 'rptMCsAccountStatement06';
+
         console.log(this.reportModel.ReportName);
       } else if (this.MemberDetailsListByOldAcNo.AccAtyClass == '7') {
-        this.reportModel.ReportName = 'AccountStatement07';
+        // this.reportModel.ReportName = 'AccountStatement07';
+        this.reportModel.ReportName = 'rptMCsAccountStatement07';
+
         console.log(this.reportModel.ReportName);
       } else if (this.MemberDetailsListByOldAcNo.AccAtyClass == '8') {
-        this.reportModel.ReportName = 'AccountStatement08';
+        // this.reportModel.ReportName = 'AccountStatement08';
+        this.reportModel.ReportName = 'rptMCsAccountStatement08';
+
         console.log(this.reportModel.ReportName);
       }
     }

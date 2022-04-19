@@ -321,7 +321,7 @@ export class AccountEditMaintenanceComponent implements OnInit {
   callNomineeModal(event:any) {
     this.pService.checkTemp = true;
     this.pService.MemNo = this.accountEditForm.value.MemberNo;
-    this.pService.AccNo = this.accountEditForm.value.CorrAccountNo;
+    this.pService.AccNo = this.accountEditForm.value.AccountNo;
     this.pService.MemType = this.MemType;
     this.pService.AccType = this.accountEditForm.value.AccountTypeCode;
  

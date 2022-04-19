@@ -1,13 +1,23 @@
 import { select } from '@ngrx/store';
 import { Component, OnInit } from '@angular/core';
-import { FormBuilder, FormControl, FormGroup, Validators } from '@angular/forms';
+import {
+  FormBuilder,
+  FormControl,
+  FormGroup,
+  Validators,
+} from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
 import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
 import { NgxSpinnerService } from 'ngx-spinner';
 import { ToastrService } from 'ngx-toastr';
 import { Subject } from 'rxjs';
 import { first, takeUntil } from 'rxjs/operators';
-import { GenerateNewAccountModel, IVillageDetails, MemberApplicationInputHelp, NomineeDataModel } from 'src/app/modules/accounting/models/member-application.model';
+import {
+  GenerateNewAccountModel,
+  IVillageDetails,
+  MemberApplicationInputHelp,
+  NomineeDataModel,
+} from 'src/app/modules/accounting/models/member-application.model';
 import { ApproveMemberApplicationService } from 'src/app/modules/accounting/services/approve-member-application.service';
 import { AccountOpenService } from 'src/app/services/account-open.service';
 import { MemberApplicationService } from 'src/app/services/member-application.service';
@@ -15,12 +25,12 @@ import { MemberApplicationService } from 'src/app/services/member-application.se
 @Component({
   selector: 'app-add-nominee',
   templateUrl: './add-nominee.component.html',
-  styleUrls: ['./add-nominee.component.css']
+  styleUrls: ['./add-nominee.component.css'],
 })
 export class AddNomineeComponent implements OnInit {
   public inputHelpData: MemberApplicationInputHelp =
-  new MemberApplicationInputHelp();
-  
+    new MemberApplicationInputHelp();
+
   nomineeList = [];
   accTypeNonMemberInfo: GenerateNewAccountModel[] = [];
   newAccTypeMemberInfo: GenerateNewAccountModel[] = [];
@@ -31,9 +41,9 @@ export class AddNomineeComponent implements OnInit {
   public nomineeVillage: IVillageDetails;
   updateButtonState: boolean = false;
   submitButtonState: boolean = true;
-  memNo:any;
-  patchAdd:any;
-
+  memNo: any;
+  patchAdd: any;
+  check:any;
 
   constructor(
     private route: ActivatedRoute,
@@ -45,38 +55,38 @@ export class AddNomineeComponent implements OnInit {
     private toastr: ToastrService,
     private fb: FormBuilder,
     public activeModal: NgbActiveModal,
-    private toaster: ToastrService,
-
+    private toaster: ToastrService
   ) {
     this.nomineeVillage = { VillageCode: 0 };
-   }
+  }
 
   ngOnInit(): void {
     this.initializeForm();
-   // var NewMemNo = this.approveMemberApplicationService.NewMemNo;
+    // var NewMemNo = this.approveMemberApplicationService.NewMemNo;
     this.applicationService
-    .getInputHelp()
-    .pipe(takeUntil(this.destroy$))
-    .subscribe((data) => {
-      this.inputHelpData = data;
-      console.log('this is value of line 63', data);
-    });
+      .getInputHelp()
+      .pipe(takeUntil(this.destroy$))
+      .subscribe((data) => {
+        this.inputHelpData = data;
+        console.log('this is value of line 63', data);
+      });
     this.memNo = this.approveMemberApplicationService.NewMemNo;
- 
+    this.check =this.accountOpenService.checkTemp;
+    console.log("this is check", this.check);
   }
   private initializeForm() {
-    (this.nomineeForm = new FormGroup({
+    this.nomineeForm = new FormGroup({
       Id: new FormControl(''),
       NomineeName: new FormControl(''),
       PreAddressLine1: new FormControl(''),
-      PreVillage: new FormControl('0',[Validators.required]),
+      PreVillage: new FormControl('0', [Validators.required]),
       PreVillageCode: new FormControl(''),
       PreTelephone: new FormControl(''),
       PreMobile: new FormControl(''),
       PreEmail: new FormControl(''),
       SharePer: new FormControl('', [Validators.required]),
       Relation: new FormControl(''),
-    }))
+    });
   }
 
   onPreVillage(value: number): any {
@@ -98,11 +108,15 @@ export class AddNomineeComponent implements OnInit {
   saveNominee = () => {
     if (this.nomineeForm.invalid) {
       this.toastr.warning('You Must Fillup Required Field !', 'Warning');
-    }else{
-      if(this.accountOpenService.checkTemp){
+      return;
+    } else {
+      if (this.accountOpenService.checkTemp) {
+        alert("This is temp");
         this.saveNomineeTemp();
+        return;
       }
-      console.log("This is nominee");
+      console.log("This is final");
+      console.log('This is nominee');
       var n = new NomineeDataModel();
       n.AccNo = this.approveMemberApplicationService.nomineeAccNo;
       n.MemNo = this.approveMemberApplicationService.NewMemNo;
@@ -118,7 +132,7 @@ export class AddNomineeComponent implements OnInit {
       n.SharePer = this.nomineeForm.value.SharePer;
       n.Relation = this.nomineeForm.value.Relation;
       this.spinner.show();
-      console.log("This is n", n);
+      console.log('This is n', n);
       this.approveMemberApplicationService
         .nomineeAdd(n)
         .pipe(first())
@@ -136,18 +150,21 @@ export class AddNomineeComponent implements OnInit {
           }
         );
     }
-
   };
 
-    // Get Nominee List
-    getNomineeList = () => {
+  // Get Nominee List
+  getNomineeList = () => {
+    if (this.accountOpenService.checkTemp) {
+      this.getNomineeListTemp();
+      return;
+    } else {
       var MemNo = this.approveMemberApplicationService.NewMemNo;
       this.spinner.show();
       this.approveMemberApplicationService
         .getNomineeInfo(MemNo)
         .pipe(first())
         .subscribe(
-          (x:any[]) => {
+          (x: any[]) => {
             this.spinner.hide();
             this.nomineeList = x;
             console.log('NomineeList', this.nomineeList);
@@ -156,16 +173,33 @@ export class AddNomineeComponent implements OnInit {
             this.spinner.hide();
           }
         );
-    };
+    }
+  };
 
-      // patch value
+  getNomineeListTemp = () => {
+    var MemNo = this.accountOpenService.MemNo;
+    this.spinner.show();
+    this.approveMemberApplicationService
+      .getNomineeInfoTemp(MemNo)
+      .pipe(first())
+      .subscribe(
+        (x: any[]) => {
+          this.spinner.hide();
+          this.nomineeList = x;
+          console.log('NomineeList', this.nomineeList);
+        },
+        (err) => {
+          this.spinner.hide();
+        }
+      );
+  };
+
+  // patch value
   patchNomineeValue = (item) => {
     let selectedValue = this.nomineeList.find((x) => x.Id == item.Id);
     this.onPreVillage(selectedValue.PreVillageCode);
 
-    this.nomineeForm.controls['Id'].setValue(
-      selectedValue.Id
-    );
+    this.nomineeForm.controls['Id'].setValue(selectedValue.Id);
     this.nomineeForm.controls['NomineeName'].setValue(
       selectedValue.NomineeName
     );
@@ -175,18 +209,10 @@ export class AddNomineeComponent implements OnInit {
     this.nomineeForm.controls['PreTelephone'].setValue(
       selectedValue.PreTelephone
     );
-    this.nomineeForm.controls['PreMobile'].setValue(
-      selectedValue.PreMobile
-    );
-    this.nomineeForm.controls['PreEmail'].setValue(
-      selectedValue.PreEmail
-    );
-    this.nomineeForm.controls['Relation'].setValue(
-      selectedValue.Relation
-    );
-    this.nomineeForm.controls['SharePer'].setValue(
-      selectedValue.SharePer
-    );
+    this.nomineeForm.controls['PreMobile'].setValue(selectedValue.PreMobile);
+    this.nomineeForm.controls['PreEmail'].setValue(selectedValue.PreEmail);
+    this.nomineeForm.controls['Relation'].setValue(selectedValue.Relation);
+    this.nomineeForm.controls['SharePer'].setValue(selectedValue.SharePer);
     this.nomineeForm.controls['PreVillage'].setValue(
       selectedValue.PreVillageCode
     );
@@ -194,17 +220,59 @@ export class AddNomineeComponent implements OnInit {
     this.submitButtonState = false;
   };
 
-  
-
-
   updateNomineeee = () => {
+    if (this.accountOpenService.checkTemp) {
+      this.updateNomineeeeTemp();
+      return;
+    } else {
+      if (confirm('Are you sure you want Update nominee information??')) {
+        console.log('Updated');
+        var n = new NomineeDataModel();
+        n.AccNo = this.approveMemberApplicationService.nomineeAccNo;
+        n.MemNo = this.approveMemberApplicationService.NewMemNo;
+        n.AccType = this.approveMemberApplicationService.AccType;
+        n.MemType = this.approveMemberApplicationService.MemType;
+        n.NomineeName = this.nomineeForm.value.NomineeName;
+        n.PreAddressLine1 = this.nomineeForm.value.PreAddressLine1;
+        n.PreVillage = this.nomineeForm.value.PreVillage;
+        n.PreVillageCode = this.nomineeForm.value.PreVillageCode;
+        n.PreTelephone = this.nomineeForm.value.PreTelephone;
+        n.PreMobile = this.nomineeForm.value.PreMobile;
+        n.PreEmail = this.nomineeForm.value.PreEmail;
+        n.SharePer = this.nomineeForm.value.SharePer;
+        n.Relation = this.nomineeForm.value.Relation;
+        n.Id = this.nomineeForm.value.Id;
+        this.spinner.show();
+        this.approveMemberApplicationService
+          .updateNomineeInfo(n)
+          .pipe(first())
+          .subscribe(
+            (x: any[]) => {
+              this.initializeForm();
+              this.nomineeVillage = { VillageCode: 0 };
+              this.getNomineeList();
+              this.updateButtonState = false;
+              this.submitButtonState = true;
+              this.spinner.hide();
+              this.toastr.success('Nominee Information Updated !', 'Success');
+            },
+            (err) => {
+              this.spinner.hide();
+              this.toastr.error('Something Went Wrong !', 'Error');
+            }
+          );
+      }
+    }
+  };
+
+  updateNomineeeeTemp = () => {
     if (confirm('Are you sure you want Update nominee information??')) {
       console.log('Updated');
       var n = new NomineeDataModel();
-      n.AccNo = this.approveMemberApplicationService.nomineeAccNo;
-      n.MemNo = this.approveMemberApplicationService.NewMemNo;
-      n.AccType = this.approveMemberApplicationService.AccType;
-      n.MemType = this.approveMemberApplicationService.MemType;
+      n.AccNo = this.accountOpenService.AccNo;
+      n.MemNo = this.accountOpenService.MemNo;
+      n.AccType = this.accountOpenService.AccType;
+      n.MemType = this.accountOpenService.MemType;
       n.NomineeName = this.nomineeForm.value.NomineeName;
       n.PreAddressLine1 = this.nomineeForm.value.PreAddressLine1;
       n.PreVillage = this.nomineeForm.value.PreVillage;
@@ -217,7 +285,7 @@ export class AddNomineeComponent implements OnInit {
       n.Id = this.nomineeForm.value.Id;
       this.spinner.show();
       this.approveMemberApplicationService
-        .updateNomineeInfo(n)
+        .updateNomineeInfoTemp(n)
         .pipe(first())
         .subscribe(
           (x: any[]) => {
@@ -238,7 +306,7 @@ export class AddNomineeComponent implements OnInit {
   };
 
   saveNomineeTemp = () => {
-   console.log("this is temp nominee");
+    console.log('this is temp nominee');
     var n = new NomineeDataModel();
     n.AccNo = this.accountOpenService.AccNo;
     n.MemNo = this.accountOpenService.MemNo;
@@ -253,8 +321,6 @@ export class AddNomineeComponent implements OnInit {
     n.PreEmail = this.nomineeForm.value.PreEmail;
     n.SharePer = this.nomineeForm.value.SharePer;
     n.Relation = this.nomineeForm.value.Relation;
-    this.submitButtonState = false;
-    this.updateButtonState = true;
     this.spinner.show();
     this.approveMemberApplicationService
       .nomineeAddTemp(n)
@@ -263,7 +329,7 @@ export class AddNomineeComponent implements OnInit {
         (x: any[]) => {
           this.initializeForm();
           this.nomineeVillage = { VillageCode: 0 };
-         // this.getNomineeList();
+          this.getNomineeList();
           this.spinner.hide();
           this.toastr.success('Nominee Information Saved !', 'Success');
         },
@@ -281,24 +347,51 @@ export class AddNomineeComponent implements OnInit {
     }
   }
 
-  validation(){
-    if(this.nomineeForm.controls.PreMobile.value.length<11){
+  validation() {
+    if (this.nomineeForm.controls.PreMobile.value.length < 11) {
       this.toaster.error('Invalid Mobile Number !', 'Error');
-      this.nomineeForm.controls['PreMobile'].setValue('')
+      this.nomineeForm.controls['PreMobile'].setValue('');
     }
   }
-  deleteNomineeee = () =>{
+  deleteNomineeee = () => {
+    var Id = this.nomineeForm.value.Id;
+    if (this.accountOpenService.checkTemp) {
+      this.deleteNomineeeeTemp();
+      return;
+    } else {
+      this.spinner.show();
+      this.approveMemberApplicationService
+        .deleteNomineeInfo(Id)
+        .pipe(first())
+        .subscribe(
+          (x: any[]) => {
+            this.getNomineeList();
+            this.initializeForm();
+            this.nomineeVillage = { VillageCode: 0 };
+            this.updateButtonState = false;
+            this.submitButtonState = true;
+            this.spinner.hide();
+          },
+          (err) => {
+            this.toaster.error('Something Went Wrong!');
+            this.spinner.hide();
+          }
+        );
+    }
+  };
+
+  deleteNomineeeeTemp = () => {
     var Id = this.nomineeForm.value.Id;
     this.spinner.show();
     this.approveMemberApplicationService
-      .deleteNomineeInfo(Id)
+      .deleteNomineeInfoTemp(Id)
       .pipe(first())
       .subscribe(
-        (x:any[]) => {
-          this.getNomineeList();
+        (x: any[]) => {
+          this.getNomineeListTemp();
           this.initializeForm();
           this.nomineeVillage = { VillageCode: 0 };
-          this.updateButtonState =false;
+          this.updateButtonState = false;
           this.submitButtonState = true;
           this.spinner.hide();
         },
@@ -307,41 +400,38 @@ export class AddNomineeComponent implements OnInit {
           this.spinner.hide();
         }
       );
-  }
-  addressPatch= () =>{
-      var MemNo = this.approveMemberApplicationService.NewMemNo;
-      this.spinner.show();
-      this.approveMemberApplicationService
-        .SameAdd(MemNo)
-        .pipe(first())
-        .subscribe(
-          (x:any) => {
-            this.spinner.hide();
-            console.log('Addreess', x);
-            this.onPreVillage(x.MemPreVillage);
+  };
 
-            this.nomineeForm.controls['PreAddressLine1'].setValue(
-              x.MemPreAdd1
-            );
-            this.nomineeForm.controls['PreVillage'].setValue(
-              x.MemPreVillage
-            );
-          },
-          (err) => {
-            this.spinner.hide();
-          }
-        );
-  }
+  addressPatch = () => {
+    var MemNo = this.approveMemberApplicationService.NewMemNo;
+    this.spinner.show();
+    this.approveMemberApplicationService
+      .SameAdd(MemNo)
+      .pipe(first())
+      .subscribe(
+        (x: any) => {
+          this.spinner.hide();
+          console.log('Addreess', x);
+          this.onPreVillage(x.MemPreVillage);
 
-  sharePercentageCalculate(event:any){
+          this.nomineeForm.controls['PreAddressLine1'].setValue(x.MemPreAdd1);
+          this.nomineeForm.controls['PreVillage'].setValue(x.MemPreVillage);
+        },
+        (err) => {
+          this.spinner.hide();
+        }
+      );
+  };
+
+  sharePercentageCalculate(event: any) {
     var sum = 0;
-    for(var i=0;i<this.nomineeList.length;i++){
-      sum+=this.nomineeList[i].SharePer;
+    for (var i = 0; i < this.nomineeList.length; i++) {
+      sum += this.nomineeList[i].SharePer;
     }
-    if(sum+Number(event.target.value)>100){
-      this.toaster.error('share percentage cannot be more than 100. already it is = '+sum);
+    if (sum + Number(event.target.value) > 100) {
+      this.toaster.error('You can not share more than 100%');
+      this.nomineeForm.controls['SharePer'].setValue('');
       return;
     }
   }
-    
 }

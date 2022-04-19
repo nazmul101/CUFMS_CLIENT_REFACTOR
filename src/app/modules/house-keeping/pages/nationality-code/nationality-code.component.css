@@ -2,16 +2,15 @@
 .ng-invalid:not(form).form-submitted {
   border: solid 2px red;
 }
-.main-container {
-  padding: 12px;
-}
+
 
 .title {
-  background: #0069aa !important;
+  background: #6C757D !important;
   color: #fff;
   font-weight: 600;
   padding: 2px;
 }
+
 input {
   box-shadow: none !important;
 }

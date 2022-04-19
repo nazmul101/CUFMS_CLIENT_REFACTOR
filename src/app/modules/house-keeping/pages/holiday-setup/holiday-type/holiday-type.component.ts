@@ -34,7 +34,7 @@ export class HolidayTypeComponent implements OnInit,OnDestroy {
 
   private initializeForm() {
     this.setupForm = this.fb.group({
-      HolidayTypeCode: new FormControl('', [Validators.required]),
+      HolidayTypeCode: new FormControl(''),
       HolType: new FormControl(''),
       HolTypeDescription: new FormControl('', [Validators.required])
     });
@@ -61,7 +61,7 @@ export class HolidayTypeComponent implements OnInit,OnDestroy {
     var item= new SelectListFilter().getItem(this.dataList,value);
     this.setupForm.controls['HolidayTypeCode'].setValue(item!=null?item.Id:value);
     this.setupForm.controls['HolType'].setValue(item!=null?item.Id.toString():'');
-    this.setupForm.controls['HolTypeDescription'].setValue(item!=null?item.Description:'');
+    this.setupForm.controls['HolTypeDescription'].setValue(item.Description);
     this.submitButtonText=item!=null?"Update":"Save";
   }
 

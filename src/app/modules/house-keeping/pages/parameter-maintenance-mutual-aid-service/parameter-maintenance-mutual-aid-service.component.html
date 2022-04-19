@@ -1,7 +1,7 @@
 <app-house-keeping-wrapper>
 
-    <form novalidate [formGroup]='MutualAidServiceForm' autocomplete="off" class="mx-auto border col-md-7 main-container">
-        <p class="mt-1 bg-dark title">
+    <form novalidate [formGroup]='MutualAidServiceForm' autocomplete="off" class="mx-auto border col-md-7 main-container pb-2">
+        <p class="bg-dark title">
             Mutual Aid Service Parameter</p>
         <div class="form-row ml-2 mt-2">
             <label class="col-md-4">Account Type: <span style="color: red;">*</span></label>
@@ -34,9 +34,9 @@
                 <input formControlName="MutualAidFixBalance"  type="text" class="form-control  mt-0 pt-0" id="inputDesc" required>
             </div>
         </div>
-        <div class="buttons col-md-5 mx-auto">
-            <button  type="button" (click)="insertData()" class="btn ml-4">Submit</button>
-            <button type="button"(click)="exitPage()" class="ml-5 btn">Exit</button>
+        <div class="buttons col-md-4">
+            <button  type="button" (click)="insertData()" class="btn">Submit</button>
+            <!-- <button type="button"(click)="exitPage()" class="ml-5 btn">Exit</button> -->
         </div>
     </form>
 </app-house-keeping-wrapper>

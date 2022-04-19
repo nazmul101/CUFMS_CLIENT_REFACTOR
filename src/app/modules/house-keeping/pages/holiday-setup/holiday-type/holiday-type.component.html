@@ -1,13 +1,13 @@
 <app-house-keeping-wrapper>
-    <form [formGroup]='setupForm' novalidate class="mx-auto mt-3 border col-md-6 main-container">
-        <p class="mt-1 bg-dark title">Holiday Type Maintenance</p>
+    <form [formGroup]='setupForm' novalidate class="mx-auto border col-md-6 main-container pb-3">
+        <p class="bg-dark title">Holiday Type Maintenance</p>
         <div class="form-row">
-            <label>Holiday Type :</label><span class="text-danger">*</span>
+            <label>Holiday Type :</label>
             <div class="form-group col-md-4">
                 <input type="text"  class="form-control" formControlName="HolidayTypeCode" (change)="onTypeChange(setupForm.value.HolidayTypeCode)">
             </div>
             <div class="form-group col-md-4">
-                <select formControlName="HolType" class="form-control pt-1" (change)="onTypeChange(setupForm.value.HolType)">
+                <select formControlName="HolType" class="form-control pt-0" (change)="onTypeChange(setupForm.value.HolType)">
                     <option value="">-Select-</option>
                     <option *ngFor="let item of dataList" [value]="item.Id">{{item.Description}}
                     </option>

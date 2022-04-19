@@ -39,13 +39,14 @@
         </div>
     </div>
     
-    <div *ngIf="dataList.length != 0" class="mx-auto mt-1 mt-5 col-md-10 set-height">
+    <div *ngIf="dataList.length != 0" class="mx-auto mt-1 col-md-12 set-height">
         <table id="Data" class="col-md-12">
             <tr>
                 <th>A/C Type</th>
                 <th>Mem.Type</th>
                 <th>Upto Loan Amt.</th>
                 <th>No. Instl.</th>
+                <th>Action</th>
             </tr>
             
             <tr *ngFor="let item of dataList">
@@ -53,8 +54,8 @@
                 <td class="text-center">{{item.AtyFlag}}</td>
                 <td class="text-center">{{item.AtyRecords}}</td>
                 <td class="text-center">{{item.AtyPeriod}}</td>
-                <td class="text-center"><button style='font-size:16px' (click)="setDataOnUpdate(item)" class='far mx-auto'>&#xf044;</button></td>
-                <td class="pl-0 ml-0"><button (click)="onDeleteClick(item)" type="button" class="close ml-0 pl-0" aria-label="Close">&times;</button></td>
+                <td class="text-center"><button style='font-size:16px' (click)="setDataOnUpdate(item)" class='mdi mdi-square-edit-outline'></button>
+                 <button (click)="onDeleteClick(item)" type="button" class="mdi mdi-delete ml-2 pl-0" aria-label="Close"></button></td>
             </tr>
         </table>
     </div>
