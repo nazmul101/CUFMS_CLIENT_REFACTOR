@@ -26,6 +26,7 @@ import { GeneralLedgerReportService } from 'src/app/services/general-ledger-repo
 import { GeneralLedgerReportPageLoadModel } from '../../../models/general-ledger-report.model';
 import { MutualAidServiceReportService } from 'src/app/services/mutual-aid-service-report.service';
 import { MutualAidServiceReportPageLoadModel } from '../../../models/mutual-aid-service-report.model';
+import { isBuffer } from 'util';
 
 @Component({
   selector: 'app-mutual-aid-service-report',
@@ -41,6 +42,7 @@ export class MutualAidServiceReportComponent implements OnInit {
   private reportModel: ReportCommonModel = new ReportCommonModel();
   iFrameUrl: SafeResourceUrl;
   displayIFrame = false;
+  LoanAccShow:boolean=false;
   chbForCollectorDisable:boolean=true;
   chbForGroupDisable:boolean=true;
   chbForGenderDisable:boolean=true;
@@ -68,6 +70,8 @@ export class MutualAidServiceReportComponent implements OnInit {
     this.MutualAidServiceForm = new FormGroup({
       
       IssueFromDate:new FormControl(''),
+      IssueFromDate1:new FormControl(''),
+      IssueToDate1:new FormControl(''),
       AccountServiceRb:new FormControl('0'),
 
     });
@@ -81,10 +85,26 @@ export class MutualAidServiceReportComponent implements OnInit {
     {
      this.pageLoadModel=data;
      this.MutualAidServiceForm.controls['IssueFromDate'].setValue(this.pageLoadModel.FromDate);
+     this.MutualAidServiceForm.controls['IssueFromDate1'].setValue(this.pageLoadModel.FromDate);
+     this.MutualAidServiceForm.controls['IssueToDate1'].setValue(this.pageLoadModel.FromDate);
     });
 
 
 
+  }
+
+
+  LoanRbSelect()
+  {
+
+      this.LoanAccShow=true;
+      this.MutualAidServiceForm.controls['IssueFromDate1'].setValue(this.pageLoadModel.FromDate);
+      this.MutualAidServiceForm.controls['IssueToDate1'].setValue(this.pageLoadModel.FromDate);
+
+  }
+  AccRbSelect()
+  {
+    this.LoanAccShow=false;
   }
 
 

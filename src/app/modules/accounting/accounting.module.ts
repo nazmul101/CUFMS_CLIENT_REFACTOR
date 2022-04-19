@@ -170,11 +170,8 @@ import { InoperativeOperativeAccountReportComponent } from './pages/reports/inop
 import { PersonnalLedgerComponent } from './pages/reports/personnal-ledger/personnal-ledger.component';
 import { MutualAidServiceReportComponent } from './pages/reports/mutual-aid-service-report/mutual-aid-service-report.component';
 import { LedgerBalanceReportByCtrlComponent } from './pages/reports/ledger-balance-report-by-ctrl/ledger-balance-report-by-ctrl.component';
-<<<<<<< HEAD
 import { ProfitAndLossAppropriationTransactionComponent } from './pages/reports/profit-and-loss-appropriation-transaction/profit-and-loss-appropriation-transaction.component';
-=======
 import { LoanDefaulterReportComponent } from './pages/reports/loan-defaulter-report/loan-defaulter-report.component';
->>>>>>> 8eea7cdf0dbf27d4782a5642ceced96323e0c2e8
 
 @NgModule({
   declarations: [
@@ -344,11 +341,8 @@ import { LoanDefaulterReportComponent } from './pages/reports/loan-defaulter-rep
     PersonnalLedgerComponent,
     MutualAidServiceReportComponent,
     LedgerBalanceReportByCtrlComponent,
-<<<<<<< HEAD
     ProfitAndLossAppropriationTransactionComponent,
-=======
     LoanDefaulterReportComponent,
->>>>>>> 8eea7cdf0dbf27d4782a5642ceced96323e0c2e8
   ],
   imports: [
     CommonModule,

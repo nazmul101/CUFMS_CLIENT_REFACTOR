@@ -51,7 +51,7 @@ export class ProfitAndLossAppropriationTransactionComponent implements OnInit {
     private router: Router,
     private proitLoassAppropriationReportService:ProitLoassAppropriationReportService
   ) {
-    this.reportModel.ReportName = 'rptProfitLossAppropriationAccounts';
+    this.reportModel.ReportName = 'rptProfitLossAppropriationAccount';
     this.reportModel.Values = [];
    }
 
