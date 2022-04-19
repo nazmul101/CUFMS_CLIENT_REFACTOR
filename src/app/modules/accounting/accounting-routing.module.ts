@@ -539,7 +539,7 @@ const routes: Routes = [
     component: YearEndPostTranscationComponent,
   },
   {
-    path: 'ye-profit-&-loss-appropriation-transaction',
+    path: 'ye-profit-and-loss-appropriation-transaction',
     component: YeProfitLossAppropriationTransactionComponent,
   },
   {
@@ -649,7 +649,7 @@ const routes: Routes = [
     path:'profit-and-loss-appropriation-transaction',
     component:ProfitAndLossAppropriationTransactionComponent,
   },
-  
+
 
   {
     path:'personnal-ledger',
@@ -675,6 +675,8 @@ const routes: Routes = [
     path:'ye-gl-trial-balance-report',
     component: YeGlTrialBalanceReportComponent,
   },
+
+
 
 
 

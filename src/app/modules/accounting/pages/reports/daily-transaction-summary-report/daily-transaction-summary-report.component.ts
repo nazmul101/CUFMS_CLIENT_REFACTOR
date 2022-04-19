@@ -41,7 +41,7 @@ export class DailyTransactionSummaryReportComponent
     private toastr: ToastrService,
     public datepipe: DatePipe
   ) {
-    this.reportModel.ReportName = 'DailyTransactionSummaryList';
+    this.reportModel.ReportName = 'rptCsTransactionSummaryList';
     this.reportModel.Values = [];
   }
 

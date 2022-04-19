@@ -6,7 +6,7 @@
 >
   <p class="mt-1 bg-dark title">Voucher Search Report</p>
 
-  
+
 
   <div class="form-group row">
     <div class="col-md-1">
@@ -46,14 +46,14 @@
         formControlName="VoucherDate"
         [bsConfig]="{ dateInputFormat: 'DD/MM/YYYY' }"
         autocomplete="off"
-    
+
       />
       <div style="margin-top:-40px; " class="buttons">
         <button type="button" class="btn btn-success btn-xs" (click)="searchButtonClick()">
          Search
         </button>
       </div>
-     
+
 
     </div>
 
@@ -71,7 +71,7 @@
         formControlName="MemNo"
         class="form-control"
         id="MemNo"
-       
+
       /> -->
       <select
       class="form-control"
@@ -83,7 +83,7 @@
     </select>
     </div>
     <label *ngFor="let item of memInfo">{{ item.MemName }}</label>
-  </div> 
+  </div>
 
   <div class="col-md-8 mx-auto mt-2">
     <div style="margin-left:40px;"class="buttons">
@@ -94,13 +94,13 @@
         Exit
       </button>
     </div>
-      
+
   </div>
 
 
 </form>
-  
-    <div class="holds-the-iframe">
+
+    <div>
         <iframe
           [src]="iFrameUrl"
           *ngIf="displayIFrame"

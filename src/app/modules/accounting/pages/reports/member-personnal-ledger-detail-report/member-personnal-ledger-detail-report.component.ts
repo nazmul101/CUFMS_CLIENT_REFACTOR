@@ -504,13 +504,17 @@ export class MemberPersonnalLedgerDetailReportComponent
       return;
     } else {
       if (this.allCheckedList.length == 1) {
-        this.reportModel.ReportName = 'MemberPersonnalLedger1';
+        // this.reportModel.ReportName = 'MemberPersonnalLedger1';
+        this.reportModel.ReportName = 'rptCSMemberPersonnalLedger1';
+
         console.log(this.reportModel.ReportName);
         this.reportModel.Values.push(
           new ReportKeyValue('AccNoA', this.allCheckedList[0].AccNo)
         );
       } else if (this.allCheckedList.length == 2) {
-        this.reportModel.ReportName = 'MemberPersonnalLedger2';
+        // this.reportModel.ReportName = 'MemberPersonnalLedger2';
+        this.reportModel.ReportName = 'rptCSMemberPersonnalLedger2';
+
         console.log(this.reportModel.ReportName);
         this.reportModel.Values.push(
           new ReportKeyValue('AccNoA', this.allCheckedList[0].AccNo)
@@ -519,7 +523,9 @@ export class MemberPersonnalLedgerDetailReportComponent
           new ReportKeyValue('AccNoB', this.allCheckedList[1].AccNo)
         );
       } else if (this.allCheckedList.length == 3) {
-        this.reportModel.ReportName = 'MemberPersonnalLedger3';
+        //this.reportModel.ReportName = 'MemberPersonnalLedger3';
+        this.reportModel.ReportName = 'rptCSMemberPersonnalLedger3';
+
         console.log(this.reportModel.ReportName);
         this.reportModel.Values.push(
           new ReportKeyValue('AccNoA', this.allCheckedList[0].AccNo)
@@ -531,10 +537,23 @@ export class MemberPersonnalLedgerDetailReportComponent
           new ReportKeyValue('AccNoC', this.allCheckedList[2].AccNo)
         );
       } else if (this.allCheckedList.length == 4) {
-        this.toastr.warning('Please select less than 4 account!');
-        return;
+        this.reportModel.ReportName = 'rptCSMemberPersonnalLedger4';
+
+        console.log(this.reportModel.ReportName);
+        this.reportModel.Values.push(
+          new ReportKeyValue('AccNoA', this.allCheckedList[0].AccNo)
+        );
+        this.reportModel.Values.push(
+          new ReportKeyValue('AccNoB', this.allCheckedList[1].AccNo)
+        );
+        this.reportModel.Values.push(
+          new ReportKeyValue('AccNoC', this.allCheckedList[2].AccNo)
+        );
+        this.reportModel.Values.push(
+          new ReportKeyValue('AccNoD', this.allCheckedList[3].AccNo)
+        );
       } else {
-        this.toastr.warning('Please select less than 4 account!');
+        this.toastr.warning('Please select less than 5 account!');
         return;
       }
     }
@@ -555,10 +574,7 @@ export class MemberPersonnalLedgerDetailReportComponent
       this.spinner.hide();
       return;
     }
-    if (this.allCheckedList.length == 4) {
-      this.spinner.hide();
-      return;
-    }
+
     if (this.allCheckedList.length == 5) {
       this.spinner.hide();
       return;
