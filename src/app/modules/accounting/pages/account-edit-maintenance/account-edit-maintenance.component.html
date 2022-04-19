@@ -1,7 +1,7 @@
 <app-accounting-wrapper>
   <form [formGroup]="accountEditForm" class="form-horizontal">
       <div class="col-md-8 mx-auto">
-        <p class="bg-primary text-center text-light bg-secondary title">Account Opening maintenance</p>
+        <p class="bg-primary text-center text-light bg-secondary title">Account Edit maintenance</p>
         <div class="card">
           <div class="card-body">
             <div class="form-group row">
@@ -62,7 +62,7 @@
               <div class="col-md-3">
                 <input id="dateFormat" type="text" placeholder="DD/MM/YYYY" class="form-control" bsDatepicker
                   formControlName="OpenDate" [bsConfig]="{ dateInputFormat: 'DD/MM/YYYY' }" autocomplete="off" [bsValue]="bsValue"
-                  [maxDate]="maxDate">
+                  [maxDate]="maxDate"  (ngModelChange)="dateChecker()">
               </div>
               <label class=" col-form-label">Ledger Balance:</label>
               <div class="col-md-2">
