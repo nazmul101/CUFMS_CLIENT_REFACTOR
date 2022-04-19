@@ -78,7 +78,6 @@ export class AutoNewAccountOpenningComponent implements OnInit {
 
   ngOnInit(): void {
     this.pService.checkTemp = false;
-    
     // this.test();
     this.initializeForm();
     this.applicationService
