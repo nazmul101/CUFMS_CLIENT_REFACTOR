@@ -21,6 +21,7 @@ import { UserModule, UserInfo } from 'src/app/Models/Common.model';
 import { Router } from '@angular/router';
 import { CSBlankSheetReportService } from 'src/app/services/cs-blank-sheet-report.service';
 import { CSBlankSheetReportPageLoadModel } from '../../../models/cs-blank-sheet-report.model';
+import { FinalAccountsReportService } from 'src/app/services/final-accounts-report.service';
 
 @Component({
   selector: 'app-blank-collection-sheet',
@@ -36,6 +37,7 @@ export class BlankCollectionSheetComponent implements OnInit {
   private reportModel: ReportCommonModel = new ReportCommonModel();
   iFrameUrl: SafeResourceUrl;
   displayIFrame = false;
+  RbButtonshow:boolean=false;
   BlankCollectionForm: FormGroup;
 
   constructor(
@@ -50,7 +52,7 @@ export class BlankCollectionSheetComponent implements OnInit {
     private csBlankSheetReportService:CSBlankSheetReportService,
   ) 
   {
-    this.reportModel.ReportName = 'Your Report Name';
+    this.reportModel.ReportName = '';
     this.reportModel.Values = [];
    }
 
@@ -63,6 +65,7 @@ export class BlankCollectionSheetComponent implements OnInit {
     AllAccDdl:new FormControl('0'),
     GroupTypeInput:new FormControl(''),
     GroupDdl:new FormControl('0'),
+    CustomerServiceRb:new FormControl('0'),
 
 
   });
@@ -75,6 +78,7 @@ public getInputHelpData()
 {
   this.csBlankSheetReportService.GetInputHelpData().pipe(first()).subscribe((data:any)=>
   {
+    console.log("AllData:",data);
     this.pageLoadModel=data;
   });
 
@@ -88,6 +92,14 @@ public GroupInputCode()
 {
   this.BlankCollectionForm.controls['GroupDdl'].setValue(this.BlankCollectionForm.value.GroupTypeInput);
 
+}
+public rb1Checked()
+{
+    this.RbButtonshow=false;
+}
+public rb2Checked()
+{
+    this.RbButtonshow=true;
 }
 
 
@@ -115,9 +127,43 @@ private setParameter(): void {
   var fValue = this.BlankCollectionForm.value;
   this.reportModel.Values = [];
 
-  // this.reportModel.Values.push(
-  //   new ReportKeyValue('fDate1', this.fromDate1)
-  // );
+if(fValue.AllAccDdl==121)
+{
+  this.reportModel.ReportName = 'rptMCSWeeklySavingsCollectionSheet'
+}
+else if(fValue.AllAccDdl==214)
+{
+   this.reportModel.ReportName = 'rptMCSHPSMonthlyCollectionSheet'
+
+}
+else if(fValue.AllAccDdl==120)
+{
+   this.reportModel.ReportName = 'rptMCSDailySavingsCollectionSheet';
+   this.reportModel.Values.push(
+    
+    new ReportKeyValue('rbValue', fValue.CustomerServiceRb),
+
+  );
+
+}
+else if(fValue.AllAccDdl==751)
+{
+   this.reportModel.ReportName = 'rptDailyLoanCollectionSheet'
+
+}
+else if(fValue.AllAccDdl==757 || fValue.AllAccDdl==758 ||fValue.AllAccDdl==759)
+{
+   this.reportModel.ReportName = 'rptWeeklyLoanCollectionSheet'
+
+}
+
+  
+  
+  this.reportModel.Values.push(
+    
+    new ReportKeyValue('AccValue', fValue.AllAccDdl),
+    new ReportKeyValue('GroupValue', fValue.GroupDdl)
+  );
 
 
   console.log(this.reportModel.Values);

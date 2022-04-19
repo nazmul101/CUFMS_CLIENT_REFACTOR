@@ -54,51 +54,58 @@ export class LoanApplicationReportComponent implements OnInit {
   }
 
 
+  async changeLoanAppNo() {
 
-  changeLoanAppNo() {
- 
     if (
       this.LoanApplicationReportForm.value.loanAppNo != '' &&
       this.LoanApplicationReportForm.value.loanAppNo != '0'
     ) {
-      this.editLoanApplication
-        .applicationNoChange( this.LoanApplicationReportForm.value.loanAppNo)
-        .pipe(first())
-        .subscribe((x: any) => {
-          if (x.Success) {
-            console.log("This is api response",x);
-            this.LoanApplicationDate=x.LoanApplicationDate;
-            this.LoanApplicationNo= this.LoanApplicationReportForm.value.loanAppNo;
-            this.AccType=x.AccType;
-            this.InputBy=x.Input;
-            this.LoanApplicationAmt=x.LoanAppAmount;
-            this.LoanIntRate=x.LoanInterestRate;
-            this.MemNo=x.MemNumber;
-            this.MemType=x.MemType;
-            let status = this.accList.find((i) => i.Code == x.AccType)
-            console.log("This is status",status.Name)
-            this.AccTypeDescription=status.Name;
-            if (
-              x.ShareGuarantorList != null &&
-              x.ShareGuarantorList != undefined
-            ) {
-              var tot = 0;
-              for (var i = 0; i < x.ShareGuarantorList.length; i++) {
-                tot += Number(x.ShareGuarantorList[i].AccAmount);
-              }
-              console.log("This is total value", Number(tot));
-              this.LoanTotGuarantorAmt=Number(tot);
+
+      // const delayedCall = (array, ms) =>
+      //     array.forEach((func, index) => setTimeout(func, index * ms))
+
+      // delayedCall([
+      //       () => this.findApplicationData(),
+      //       () => this.getReportToken(),
+
+      // ],500)
+      await this.editLoanApplication
+      .applicationNoChangeReport( this.LoanApplicationReportForm.value.loanAppNo)
+      .pipe(first()).toPromise().then
+      ((x: any) => {
+        if (x.Success) {
+          console.log("This is api response",x);
+          this.LoanApplicationDate=x.LoanApplicationDate;
+          this.LoanApplicationNo= this.LoanApplicationReportForm.value.loanAppNo;
+          this.AccType=x.AccType;
+          this.InputBy=x.Input;
+          this.LoanApplicationAmt=x.LoanAppAmount;
+          this.LoanIntRate=x.LoanInterestRate;
+          this.MemNo=x.MemNumber;
+          this.MemType=x.MemType;
+          let status = this.accList.find((i) => i.Code == x.AccType)
+          console.log("This is status",status.Name)
+          this.AccTypeDescription=status.Name;
+          if (
+            x.ShareGuarantorList != null &&
+            x.ShareGuarantorList != undefined
+          ) {
+            var tot = 0;
+            for (var i = 0; i < x.ShareGuarantorList.length; i++) {
+              tot += Number(x.ShareGuarantorList[i].AccAmount);
             }
+            console.log("This is total value", Number(tot));
+            this.LoanTotGuarantorAmt=Number(tot);
           }
-        });
+        }
+      });
+      this.getReportToken();
     } else {
       this.toaster.warning("Application No Not Found!")
     }
-    setTimeout(() => {
-      this.getReportToken();
-    }, 2000);
-
   }
+
+
 
 
 
@@ -121,10 +128,10 @@ export class LoanApplicationReportComponent implements OnInit {
   };
 
 
-  
+
   private setParameter(): void {
     console.log("This is loan app no", this.LoanApplicationReportForm.value.loanAppNo)
-    this.reportModel.ReportName = 'ApproveLoanApplication';
+    this.reportModel.ReportName = 'rptLoanApplicationReport';
 
     //var fValue = this.LoanReturnScheduleForm.value;
     this.reportModel.Values = [];
