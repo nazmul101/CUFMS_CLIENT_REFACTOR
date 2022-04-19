@@ -192,6 +192,13 @@ export class HouseKeepingService {
     return this.httpClient.post(createUrl(`HouseKeeping/SystemControl/AccTypeControl/UpdateInfo`), data);
   }
 
+  // Perameter Control
+  public getAllAssignedSelectedinfo(id) {
+    return this.httpClient.get(createUrl(`HouseKeeping/SystemControl/ParameterControl/GetAssignedSelectedAndReadonlyList?accountId=${id}`));
+  }
+  public UpdateSelectedList(data) {
+    return this.httpClient.post(createUrl(`HouseKeeping/SystemControl/ParameterControl/UpdateInfo`), data);
+  }
   // Dropdown value for perameter control
   public getparameterdropdownvalue() {
     return this.httpClient.get(createUrl(`HouseKeeping/SystemControl/ParameterControl/GetAccTypeClassDescDropdown`));

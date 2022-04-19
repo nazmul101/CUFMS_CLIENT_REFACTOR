@@ -31,7 +31,7 @@ input {
 }
 
 .set-height {
-  height: 310px;
+  height: 450px;
   overflow-x: auto;
   padding: 0px !important;
 }
@@ -57,4 +57,11 @@ input {
   background-color: #0069aa;
   color: white;
   text-align: center;
+}
+#Data .checkBtnSize {
+  width: 18px;
+  height: 18px;
+}
+.buttons{
+  margin-left: 24%;
 }
