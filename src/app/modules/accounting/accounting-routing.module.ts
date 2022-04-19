@@ -536,7 +536,7 @@ const routes: Routes = [
     component: YearEndPostTranscationComponent,
   },
   {
-    path: 'ye-profit-&-loss-appropriation-transaction',
+    path: 'ye-profit-and-loss-appropriation-transaction',
     component: YeProfitLossAppropriationTransactionComponent,
   },
   {
@@ -660,8 +660,8 @@ const routes: Routes = [
     component: LoanDefaulterReportComponent,
   },
 
- 
- 
+
+
 
 
 ];
