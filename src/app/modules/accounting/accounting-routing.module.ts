@@ -649,7 +649,7 @@ const routes: Routes = [
     path:'profit-and-loss-appropriation-transaction',
     component:ProfitAndLossAppropriationTransactionComponent,
   },
-  
+
 
   {
     path:'personnal-ledger',
@@ -677,11 +677,8 @@ const routes: Routes = [
   },
 
 
-<<<<<<< HEAD
 
 
-=======
->>>>>>> 613f813c479f566a9195af9694202c2715e184a3
 
 
 ];
