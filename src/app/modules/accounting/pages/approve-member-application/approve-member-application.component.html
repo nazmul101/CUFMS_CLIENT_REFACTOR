@@ -1,8 +1,11 @@
 <app-accounting-wrapper [formGroup]='memberApproveForm'>
-    <h4 class="border p-3 text-center">Approve Member Application</h4>
-    <form class="mx-auto mt-1 mt-5 border col-md-12 main-container">
+    <div>
+        <h1 *ngIf="applicationList.length == 0" class="text-center no__data align-middle">No More Data For Approve!!</h1>
+    </div>
+    <h4 *ngIf="applicationList.length != 0" class="border p-3 text-center">Approve Member Application</h4>
+    <form *ngIf="applicationList.length != 0" class="mx-auto mt-1 mt-5 border col-md-12 main-container">
         <h5 class="text-center p-1">Approve - Spooler</h5>
-        <div class="mx-auto  mt-5 mb-3 col-md-12 infoTable">
+        <div class="mx-auto mb-3 col-md-12 infoTable">
             <table id="Data">
                 <tr>
                     <th>Action</th>

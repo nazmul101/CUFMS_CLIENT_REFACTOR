@@ -1,31 +1,56 @@
 <app-accounting-wrapper>
   <form [formGroup]="memberApplicationForm" class="form-horizontal">
-    <p class="bg-primary text-center text-light bg-secondary title">New Member Application</p>
+    <p class="bg-primary text-center text-light bg-secondary title">
+      New Member Application
+    </p>
     <div class="card">
       <div class="row card-body">
         <div class="col-xl-6 col-md-7 pr-0 mr-0">
           <div class="form-group row">
-            <label class="col-md-3 col-form-label">Application Date:<span class="text-danger">*</span></label>
+            <label class="col-md-3 col-form-label"
+              >Application Date:<span class="text-danger">*</span></label
+            >
             <div class="col-md-3">
-              <input type="text" class="form-control" formControlName="ApplicationDate" readonly />
+              <input
+                type="text"
+                class="form-control"
+                formControlName="ApplicationDate"
+                readonly
+              />
             </div>
-            <label class="col-md-4 col-form-label">Last Application No.:
-              {{ inputHelpData.LastApplicationNo }}</label>
+            <label class="col-md-4 col-form-label"
+              >Last Application No.:
+              {{ inputHelpData.LastApplicationNo }}</label
+            >
           </div>
 
           <div class="form-group row">
-            <label class="col-md-3 col-form-label">Member Type:<span class="text-danger">*</span></label>
+            <label class="col-md-3 col-form-label"
+              >Member Type:<span class="text-danger">*</span></label
+            >
             <div class="col-md-3">
-              <input type="text" class="form-control" formControlName="MemTypeCode" (change)="
+              <input
+                type="text"
+                class="form-control"
+                formControlName="MemTypeCode"
+                (change)="
                   onMemberTypeChange(memberApplicationForm.value.MemTypeCode)
-                " />
+                "
+              />
             </div>
             <div class="col-md-5">
-              <select class="form-control pt-0" formControlName="MemType" (change)="
+              <select
+                class="form-control pt-0"
+                formControlName="MemType"
+                (change)="
                   onMemberTypeChange(memberApplicationForm.value.MemType)
-                ">
+                "
+              >
                 <option value="0">-Select-</option>
-                <option *ngFor="let item of inputHelpData.MemberType" [value]="item.Id">
+                <option
+                  *ngFor="let item of inputHelpData.MemberType"
+                  [value]="item.Id"
+                >
                   {{ item.Description }}
                 </option>
               </select>
@@ -33,61 +58,127 @@
           </div>
 
           <div class="form-group row">
-            <label class="col-md-3 col-form-label">Member Name:<span class="text-danger">*</span></label>
+            <label class="col-md-3 col-form-label"
+              >Member Name:<span class="text-danger">*</span></label
+            >
             <div class="col-md-8">
-              <input id="MemberName" type="text" class="form-control" formControlName="MemberName" required (keydown)="onEnterMemNameHandler($event)"/>
+              <input
+                id="MemberName"
+                type="text"
+                class="form-control"
+                formControlName="MemberName"
+                required
+                (keydown)="onEnterMemNameHandler($event)"
+              />
             </div>
           </div>
 
           <div class="form-group row">
-            <label class="col-md-3 col-form-label">Father's Name:<span class="text-danger">*</span></label>
+            <label class="col-md-3 col-form-label"
+              >Father's Name:<span class="text-danger">*</span></label
+            >
             <div class="col-md-8">
-              <input id="FatherName" type="text" class="form-control" formControlName="FatherName"  required (keydown)="onEnterFNameHandler($event)" />
+              <input
+                id="FatherName"
+                type="text"
+                class="form-control"
+                formControlName="FatherName"
+                required
+                (keydown)="onEnterFNameHandler($event)"
+              />
             </div>
           </div>
 
           <div class="form-group row">
-            <label class="col-md-3 col-form-label">Mother's Name:<span class="text-danger">*</span></label>
+            <label class="col-md-3 col-form-label"
+              >Mother's Name:<span class="text-danger">*</span></label
+            >
             <div class="col-md-8">
-              <input id="MotherName" type="text" class="form-control" formControlName="MotherName" required  (keydown)="onEnterMNameHandler($event)"/>
+              <input
+                id="MotherName"
+                type="text"
+                class="form-control"
+                formControlName="MotherName"
+                required
+                (keydown)="onEnterMNameHandler($event)"
+              />
             </div>
           </div>
 
           <div class="form-group row">
-            <label class="col-md-3 col-form-label">Spouse's Name:<span class="text-danger">*</span></label>
+            <label class="col-md-3 col-form-label"
+              >Spouse's Name:<span class="text-danger">*</span></label
+            >
             <div class="col-md-8">
-              <input id="SpouseName" type="text" class="form-control" formControlName="SpouseName" required (keydown)="onEnterSNameHandler($event)"/>
+              <input
+                id="SpouseName"
+                type="text"
+                class="form-control"
+                formControlName="SpouseName"
+                required
+                (keydown)="onEnterSNameHandler($event)"
+              />
             </div>
           </div>
 
           <div class="form-group row">
             <label class="col-md-3 col-form-label">Date of Birth:</label>
             <div class="col-md-3">
-              <input id="dateFormat" type="text" placeholder="DD/MM/YYYY" class="form-control" bsDatepicker
-                formControlName="DateOfBirth" [bsConfig]="{ dateInputFormat: 'DD/MM/YYYY' }" autocomplete="off"
+              <input
+                id="dateFormat"
+                type="text"
+                placeholder="DD/MM/YYYY"
+                class="form-control"
+                bsDatepicker
+                formControlName="DateOfBirth"
+                [bsConfig]="{ dateInputFormat: 'DD/MM/YYYY' }"
+                autocomplete="off"
                 (ngModelChange)="
                   onBirthDateChange(memberApplicationForm.value.DateOfBirth)
-                "  (keydown)="onEnterDOBHandler($event)"/>
+                "
+                (keydown)="onEnterDOBHandler($event)"
+              />
             </div>
             <label class="col-md-2 col-form-label">Age:</label>
             <div class="col-md-3">
-              <input type="text" class="form-control" formControlName="Age"
-                (change)="onBirthDateChange(memberApplicationForm.value.Age)" disabled />
+              <input
+                type="text"
+                class="form-control"
+                formControlName="Age"
+                (change)="onBirthDateChange(memberApplicationForm.value.Age)"
+                disabled
+              />
             </div>
           </div>
 
           <div class="form-group row">
-            <label class="col-md-3 col-form-label">Group:<span class="text-danger">*</span></label>
+            <label class="col-md-3 col-form-label"
+              >Group:<span class="text-danger">*</span></label
+            >
             <div class="col-md-3">
-              <input id="MemRegNoCode" type="text" class="form-control" formControlName="MemRegNoCode" (change)="
+              <input
+                id="MemRegNoCode"
+                type="text"
+                class="form-control"
+                formControlName="MemRegNoCode"
+                (change)="
                   onGroupChange(memberApplicationForm.value.MemRegNoCode)
-                " required (keydown)="onEnterGHandler($event)"/>
+                "
+                required
+                (keydown)="onEnterGHandler($event)"
+              />
             </div>
             <div class="col-md-5">
-              <select class="form-control pt-0" formControlName="MemRegNo"
-                (change)="onGroupChange(memberApplicationForm.value.MemRegNo)">
+              <select
+                class="form-control pt-0"
+                formControlName="MemRegNo"
+                (change)="onGroupChange(memberApplicationForm.value.MemRegNo)"
+              >
                 <option value="0">-Select-</option>
-                <option *ngFor="let item of inputHelpData.Regions" [value]="item.Id">
+                <option
+                  *ngFor="let item of inputHelpData.Regions"
+                  [value]="item.Id"
+                >
                   {{ item.Description }}
                 </option>
               </select>
@@ -97,17 +188,33 @@
 
         <div class="col-xl-6 col-md-5">
           <div class="form-group row">
-            <label class="col-md-4 col-form-label">Gender:<span class="text-danger">*</span></label>
+            <label class="col-md-4 col-form-label"
+              >Gender:<span class="text-danger">*</span></label
+            >
             <div class="col-md-4">
-              <input id="GenderCode" type="text" class="form-control" formControlName="GenderCode" (change)="
+              <input
+                id="GenderCode"
+                type="text"
+                class="form-control"
+                formControlName="GenderCode"
+                (change)="
                   onGenderChange(memberApplicationForm.value.GenderCode)
-                " required (keydown)="onEnterGenderHandler($event)"/>
+                "
+                required
+                (keydown)="onEnterGenderHandler($event)"
+              />
             </div>
             <div class="col-md-3 pl-0 pr-1">
-              <select class="form-control pt-0" formControlName="Gender"
-                (change)="onGenderChange(memberApplicationForm.value.Gender)">
+              <select
+                class="form-control pt-0"
+                formControlName="Gender"
+                (change)="onGenderChange(memberApplicationForm.value.Gender)"
+              >
                 <option value="0">-Select-</option>
-                <option *ngFor="let item of inputHelpData.Gender" [value]="item.Id">
+                <option
+                  *ngFor="let item of inputHelpData.Gender"
+                  [value]="item.Id"
+                >
                   {{ item.Description }}
                 </option>
               </select>
@@ -115,17 +222,34 @@
           </div>
 
           <div class="form-group row">
-            <label class="col-md-4 col-form-label">Religion:<span class="text-danger">*</span></label>
+            <label class="col-md-4 col-form-label"
+              >Religion:<span class="text-danger">*</span></label
+            >
             <div class="col-md-4">
-              <input id="ReligionCode" type="text" class="form-control" formControlName="ReligionCode" (change)="
+              <input
+                id="ReligionCode"
+                type="text"
+                class="form-control"
+                formControlName="ReligionCode"
+                (change)="
                   onReligionChange(memberApplicationForm.value.ReligionCode)
-                " required (keydown)="onEnterReligionHandler($event)"/>
+                "
+                required
+                (keydown)="onEnterReligionHandler($event)"
+              />
             </div>
             <div class="col-md-3 pl-0 pr-1">
-              <select class="form-control pt-0" formControlName="Religion" (change)="
+              <select
+                class="form-control pt-0"
+                formControlName="Religion"
+                (change)="
                   onReligionChange(memberApplicationForm.value.Religion)
-                ">
-                <option *ngFor="let item of inputHelpData.Religion" [value]="item.Id">
+                "
+              >
+                <option
+                  *ngFor="let item of inputHelpData.Religion"
+                  [value]="item.Id"
+                >
                   {{ item.Description }}
                 </option>
               </select>
@@ -133,22 +257,39 @@
           </div>
 
           <div class="form-group row">
-            <label class="col-md-4 col-form-label">Marital Status:<span class="text-danger">*</span></label>
+            <label class="col-md-4 col-form-label"
+              >Marital Status:<span class="text-danger">*</span></label
+            >
             <div class="col-md-4">
-              <input id="MaritalStatusCode" type="text" class="form-control" formControlName="MaritalStatusCode" (change)="
+              <input
+                id="MaritalStatusCode"
+                type="text"
+                class="form-control"
+                formControlName="MaritalStatusCode"
+                (change)="
                   onMaritalStatusChange(
                     memberApplicationForm.value.MaritalStatusCode
                   )
-                " required (keydown)="onEnterMaritalHandler($event)"/>
+                "
+                required
+                (keydown)="onEnterMaritalHandler($event)"
+              />
             </div>
             <div class="col-md-3 pl-0 pr-1">
-              <select class="form-control pt-0" formControlName="MaritalStatus" (change)="
+              <select
+                class="form-control pt-0"
+                formControlName="MaritalStatus"
+                (change)="
                   onMaritalStatusChange(
                     memberApplicationForm.value.MaritalStatus
                   )
-                ">
+                "
+              >
                 <option value="0">-Select-</option>
-                <option *ngFor="let item of inputHelpData.MaritalStatus" [value]="item.Id">
+                <option
+                  *ngFor="let item of inputHelpData.MaritalStatus"
+                  [value]="item.Id"
+                >
                   {{ item.Description }}
                 </option>
               </select>
@@ -158,10 +299,17 @@
           <div class="form-group row">
             <label class="col-md-4 col-form-label">Place of Birth:</label>
             <div class="col-md-6">
-              <select id="PlaceofBirth" class="form-control pt-0" formControlName="PlaceofBirth" (change)="
-              onPOBChange()">
+              <select
+                id="PlaceofBirth"
+                class="form-control pt-0"
+                formControlName="PlaceofBirth"
+                (change)="onPOBChange()"
+              >
                 <option value="0">-Select-</option>
-                <option *ngFor="let item of inputHelpData.BirthPlace" [value]="item.Id">
+                <option
+                  *ngFor="let item of inputHelpData.BirthPlace"
+                  [value]="item.Id"
+                >
                   {{ item.Description }}
                 </option>
               </select>
@@ -170,21 +318,36 @@
 
           <div class="form-group row">
             <label class="col-md-4 col-form-label">
-              Introduce Mem. No. - 1:</label>
+              Introduce Mem. No. - 1:</label
+            >
             <div class="col-md-4">
-              <input id="MemIntroMemNo" type="text" class="form-control" formControlName="MemIntroMemNo" (change)="
+              <input
+                id="MemIntroMemNo"
+                type="text"
+                class="form-control"
+                formControlName="MemIntroMemNo"
+                (change)="
                   getOldMemberInfo1(memberApplicationForm.value.MemIntroMemNo)
-                " />
+                "
+              />
             </div>
             <label class="col-md-4 col-from-label">{{ memberName1 }}</label>
           </div>
 
           <div class="form-group row">
-            <label class="col-md-4 col-form-label">Introduce Mem. No. - 2:</label>
+            <label class="col-md-4 col-form-label"
+              >Introduce Mem. No. - 2:</label
+            >
             <div class="col-md-4">
-              <input id="MemIntroMemNo2" type="text" class="form-control" formControlName="MemIntroMemNo2" (change)="
+              <input
+                id="MemIntroMemNo2"
+                type="text"
+                class="form-control"
+                formControlName="MemIntroMemNo2"
+                (change)="
                   getOldMemberInfo2(memberApplicationForm.value.MemIntroMemNo2)
-                " />
+                "
+              />
             </div>
             <label class="col-md-4 col-from-label">{{ memberName2 }}</label>
           </div>
@@ -196,26 +359,53 @@
       <div class="card-body">
         <ul class="nav nav-pills navtab-bg nav-justified">
           <li class="nav-item">
-            <a href="#present-address-b1" data-toggle="tab" aria-expanded="false" class="nav-link active">
-              <span class="d-block d-sm-none"><i class="mdi mdi-home-variant-outline font-18"></i></span>
+            <a
+              href="#present-address-b1"
+              data-toggle="tab"
+              aria-expanded="false"
+              class="nav-link active"
+            >
+              <span class="d-block d-sm-none"
+                ><i class="mdi mdi-home-variant-outline font-18"></i
+              ></span>
               <span class="d-none d-sm-block">Present Address</span>
             </a>
           </li>
           <li class="nav-item">
-            <a href="#permanent-address-b1" data-toggle="tab" aria-expanded="true" class="nav-link">
-              <span class="d-block d-sm-none"><i class="mdi mdi-account-outline font-18"></i></span>
+            <a
+              href="#permanent-address-b1"
+              data-toggle="tab"
+              aria-expanded="true"
+              class="nav-link"
+            >
+              <span class="d-block d-sm-none"
+                ><i class="mdi mdi-account-outline font-18"></i
+              ></span>
               <span class="d-none d-sm-block">Permanent Address</span>
             </a>
           </li>
           <li class="nav-item">
-            <a href="#other-information-b1" data-toggle="tab" aria-expanded="false" class="nav-link">
-              <span class="d-block d-sm-none"><i class="mdi mdi-email-outline font-18"></i></span>
+            <a
+              href="#other-information-b1"
+              data-toggle="tab"
+              aria-expanded="false"
+              class="nav-link"
+            >
+              <span class="d-block d-sm-none"
+                ><i class="mdi mdi-email-outline font-18"></i
+              ></span>
               <span class="d-none d-sm-block">Other Information</span>
             </a>
           </li>
           <li class="nav-item">
-            <a href="#bangla-information" data-toggle="tab" aria-expanded="false">
-              <span class="d-block d-sm-none"><i class="mdi mdi-email-outline font-18"></i></span>
+            <a
+              href="#bangla-information"
+              data-toggle="tab"
+              aria-expanded="false"
+            >
+              <span class="d-block d-sm-none"
+                ><i class="mdi mdi-email-outline font-18"></i
+              ></span>
               <span class="d-none d-sm-block">Bangla Information</span>
             </a>
           </li>
@@ -229,23 +419,42 @@
                 <div class="form-group row">
                   <label class="col-md-3 col-form-label">Address Line:</label>
                   <div class="col-md-8">
-                    <input id="PreAddressLine1" type="text" class="form-control" formControlName="PreAddressLine1" (keydown)="onEnterPreAddressLinelHandler($event)"/>
+                    <input
+                      id="PreAddressLine1"
+                      type="text"
+                      class="form-control"
+                      formControlName="PreAddressLine1"
+                      (keydown)="onEnterPreAddressLinelHandler($event)"
+                    />
                   </div>
                 </div>
 
                 <div class="form-group row">
                   <label class="col-md-3 col-form-label">Village/Native:</label>
                   <div class="col-md-2">
-                    <input id="PreVillageCode" type="text" class="form-control" formControlName="PreVillageCode" (change)="
+                    <input
+                      id="PreVillageCode"
+                      type="text"
+                      class="form-control"
+                      formControlName="PreVillageCode"
+                      (change)="
                         onPreVillage(memberApplicationForm.value.PreVillageCode)
-                      " />
+                      "
+                    />
                   </div>
                   <div class="col-md-6">
-                    <select class="form-control pt-0" formControlName="PreVillage" (change)="
+                    <select
+                      class="form-control pt-0"
+                      formControlName="PreVillage"
+                      (change)="
                         onPreVillage(memberApplicationForm.value.PreVillage)
-                      ">
+                      "
+                    >
                       <option value="0">-Select-</option>
-                      <option *ngFor="let item of inputHelpData.VillageList" [value]="item.Id">
+                      <option
+                        *ngFor="let item of inputHelpData.VillageList"
+                        [value]="item.Id"
+                      >
                         {{ item.Description }}
                       </option>
                     </select>
@@ -279,7 +488,14 @@
                   </div>
                   <label class="col-md-2 col-form-label">Telephone:</label>
                   <div class="col-md-3">
-                    <input id="PreTelephone" type="text" class="form-control" formControlName="PreTelephone" (keypress)="keyPress($event)" (keydown)="onEnterPreTelephoneHandler($event)"/>
+                    <input
+                      id="PreTelephone"
+                      type="text"
+                      class="form-control"
+                      formControlName="PreTelephone"
+                      (keypress)="keyPress($event)"
+                      (keydown)="onEnterPreTelephoneHandler($event)"
+                    />
                   </div>
                 </div>
 
@@ -292,7 +508,16 @@
                   </div>
                   <label class="col-md-2 col-form-label">Mobile No:</label>
                   <div class="col-md-3">
-                    <input id="PreMobile" type="text" class="form-control" formControlName="PreMobile" (keypress)="keyPress($event)" (focusout)="validation()" maxlength="11" (keydown)="onEnterPreMobileHandler($event)"/>
+                    <input
+                      id="PreMobile"
+                      type="text"
+                      class="form-control"
+                      formControlName="PreMobile"
+                      (keypress)="keyPress($event)"
+                      (focusout)="validation()"
+                      maxlength="11"
+                      (keydown)="onEnterPreMobileHandler($event)"
+                    />
                   </div>
                 </div>
 
@@ -305,7 +530,12 @@
                   </div>
                   <label class="col-md-2 col-form-label">Email:</label>
                   <div class="col-md-3">
-                    <input id="PreEmail" type="text" class="form-control" formControlName="PreEmail" />
+                    <input
+                      id="PreEmail"
+                      type="text"
+                      class="form-control"
+                      formControlName="PreEmail"
+                    />
                   </div>
                 </div>
               </div>
@@ -369,28 +599,51 @@
             <div class="form-group row">
               <label class="col-md-2 col-form-label">Member Name:</label>
               <div class="col-md-6">
-                <input id="MemberNameBang" type="text" class="form-control" formControlName="MemberNameBang" (keydown)="onEnterMemberNameBangHandler($event)"/>
+                <input
+                  id="MemberNameBang"
+                  type="text"
+                  class="form-control"
+                  formControlName="MemberNameBang"
+                  (keydown)="onEnterMemberNameBangHandler($event)"
+                />
               </div>
             </div>
 
             <div class="form-group row">
               <label class="col-md-2 col-form-label">Father's Name:</label>
               <div class="col-md-6">
-                <input id="MemFNameBang" type="text" class="form-control" formControlName="MemFNameBang" (keydown)="onEnterMemFNameBangHandler($event)"/>
+                <input
+                  id="MemFNameBang"
+                  type="text"
+                  class="form-control"
+                  formControlName="MemFNameBang"
+                  (keydown)="onEnterMemFNameBangHandler($event)"
+                />
               </div>
             </div>
 
             <div class="form-group row">
               <label class="col-md-2 col-form-label">Monther's Name:</label>
               <div class="col-md-6">
-                <input id="MemMNameBang" type="text" class="form-control" formControlName="MemMNameBang" (keydown)="onEnterMemMNameBangHandler($event)"/>
+                <input
+                  id="MemMNameBang"
+                  type="text"
+                  class="form-control"
+                  formControlName="MemMNameBang"
+                  (keydown)="onEnterMemMNameBangHandler($event)"
+                />
               </div>
             </div>
 
             <div class="form-group row">
               <label class="col-md-2 col-form-label">Spouse's Name</label>
               <div class="col-md-6">
-                <input id="MemSpouseNameBang" type="text" class="form-control" formControlName="MemSpouseNameBang" />
+                <input
+                  id="MemSpouseNameBang"
+                  type="text"
+                  class="form-control"
+                  formControlName="MemSpouseNameBang"
+                />
               </div>
             </div>
           </div>
@@ -402,23 +655,41 @@
                 <div class="form-group row">
                   <label class="col-md-3 col-form-label">Address Line:</label>
                   <div class="col-md-8">
-                    <input type="text" class="form-control" formControlName="PerAddressLine1" (keydown)="onEnterPerAddressLine1Handler($event)"/>
+                    <input
+                      type="text"
+                      class="form-control"
+                      formControlName="PerAddressLine1"
+                      (keydown)="onEnterPerAddressLine1Handler($event)"
+                    />
                   </div>
                 </div>
 
                 <div class="form-group row">
                   <label class="col-md-3 col-form-label">Village/Native:</label>
                   <div class="col-md-2">
-                    <input id="PerVillageCode" type="text" class="form-control" formControlName="PerVillageCode" (change)="
-                    onPerVillage(memberApplicationForm.value.PerVillageCode)
-                  " />
+                    <input
+                      id="PerVillageCode"
+                      type="text"
+                      class="form-control"
+                      formControlName="PerVillageCode"
+                      (change)="
+                        onPerVillage(memberApplicationForm.value.PerVillageCode)
+                      "
+                    />
                   </div>
                   <div class="col-md-6">
-                    <select class="form-control pt-0" formControlName="PerVillage" (change)="
-                    onPerVillage(memberApplicationForm.value.PerVillage)
-                  ">
+                    <select
+                      class="form-control pt-0"
+                      formControlName="PerVillage"
+                      (change)="
+                        onPerVillage(memberApplicationForm.value.PerVillage)
+                      "
+                    >
                       <option value="0">-Select-</option>
-                      <option *ngFor="let item of inputHelpData.VillageList" [value]="item.Id">
+                      <option
+                        *ngFor="let item of inputHelpData.VillageList"
+                        [value]="item.Id"
+                      >
                         {{ item.Description }}
                       </option>
                     </select>
@@ -443,7 +714,11 @@
                   </div>
 
                   <div class="col-md-4">
-                    <button type="button" class="btn btn-danger" (click)="FillParmanentAddress()">
+                    <button
+                      type="button"
+                      class="btn btn-danger"
+                      (click)="FillParmanentAddress()"
+                    >
                       Same as Present Address
                     </button>
                   </div>
@@ -476,7 +751,7 @@
                   </div>
                 </div>
               </div>
-              
+
               <!-- right side start -->
               <div class="col-md-6">
                 <p class="text-danger">Bangla Address : -</p>
@@ -503,9 +778,8 @@
                       {{ permanentVillage.DiviDescriptionBang }}
                     </div>
                   </div>
-                  
                 </div>
-               
+
                 <div class="form-group row">
                   <label class="col-md-3 col-form-label">District:</label>
                   <div class="col-md-8">
@@ -541,37 +815,70 @@
                 <div class="form-group row">
                   <label class="col-md-5 col-form-label">National Id No:</label>
                   <div class="col-md-7">
-                    <input id="NationalIdNo" type="text" class="form-control" formControlName="NationalIdNo" (keydown)="onEnterIDNoHandler($event)"/>
+                    <input
+                      id="NationalIdNo"
+                      type="text"
+                      class="form-control"
+                      formControlName="NationalIdNo"
+                      (keydown)="onEnterIDNoHandler($event)"
+                    />
                   </div>
                 </div>
 
                 <div class="form-group row">
                   <label class="col-md-5 col-form-label">Passport No:</label>
                   <div class="col-md-7">
-                    <input id="PassportNo" type="text" class="form-control" formControlName="PassportNo" (keydown)="onEnterPassHandler($event)"/>
+                    <input
+                      id="PassportNo"
+                      type="text"
+                      class="form-control"
+                      formControlName="PassportNo"
+                      (keydown)="onEnterPassHandler($event)"
+                    />
                   </div>
                 </div>
 
                 <div class="form-group row">
-                  <label class="col-md-5 col-form-label">Passport Issue Place:</label>
+                  <label class="col-md-5 col-form-label"
+                    >Passport Issue Place:</label
+                  >
                   <div class="col-md-7">
-                    <input id="PassportIssuePlace" type="text" class="form-control" formControlName="PassportIssuePlace" (keydown)="onEnterPassIssPHandler($event)"/>
+                    <input
+                      id="PassportIssuePlace"
+                      type="text"
+                      class="form-control"
+                      formControlName="PassportIssuePlace"
+                      (keydown)="onEnterPassIssPHandler($event)"
+                    />
                   </div>
                 </div>
 
                 <div class="form-group row">
                   <label class="col-md-5 col-form-label">TIN:</label>
                   <div class="col-md-7">
-                    <input id="TIN" type="text" class="form-control" formControlName="TIN" (keydown)="onEnterTINHandler($event)"/>
+                    <input
+                      id="TIN"
+                      type="text"
+                      class="form-control"
+                      formControlName="TIN"
+                      (keydown)="onEnterTINHandler($event)"
+                    />
                   </div>
                 </div>
 
                 <div class="form-group row">
                   <label class="col-md-5 col-form-label">Blood Group:</label>
                   <div class="col-md-7">
-                    <select id="MemBloodGroup" class="form-control pt-0" formControlName="MemBloodGroup">
+                    <select
+                      id="MemBloodGroup"
+                      class="form-control pt-0"
+                      formControlName="MemBloodGroup"
+                    >
                       <option value="0">-Select-</option>
-                      <option *ngFor="let item of inputHelpData.BloodGroup" [value]="item.Id">
+                      <option
+                        *ngFor="let item of inputHelpData.BloodGroup"
+                        [value]="item.Id"
+                      >
                         {{ item.Description }}
                       </option>
                     </select>
@@ -580,49 +887,93 @@
               </div>
               <div class="col-xl-4">
                 <div class="form-group row">
-                  <label class="col-md-5 col-form-label">ID Card Issue Date:</label>
+                  <label class="col-md-5 col-form-label"
+                    >ID Card Issue Date:</label
+                  >
                   <div class="col-md-7">
-                    <input id="dateFormat" type="text" placeholder="DD/MM/YYYY" class="form-control" bsDatepicker
-                      formControlName="IDIssueDt" autocomplete="off" [bsConfig]="{ dateInputFormat: 'DD/MM/YYYY' }" />
+                    <input
+                      id="dateFormat"
+                      type="text"
+                      placeholder="DD/MM/YYYY"
+                      class="form-control"
+                      bsDatepicker
+                      formControlName="IDIssueDt"
+                      autocomplete="off"
+                      [bsConfig]="{ dateInputFormat: 'DD/MM/YYYY' }"
+                    />
                   </div>
                 </div>
 
                 <div class="form-group row">
-                  <label class="col-md-5 col-form-label">Passport Issue Date:</label>
+                  <label class="col-md-5 col-form-label"
+                    >Passport Issue Date:</label
+                  >
                   <div class="col-md-7">
-                    <input id="dateFormat" type="text" placeholder="DD/MM/YYYY" class="form-control" bsDatepicker
-                      formControlName="PassportIssueDate" autocomplete="off"
-                      [bsConfig]="{ dateInputFormat: 'DD/MM/YYYY' }" />
+                    <input
+                      id="dateFormat"
+                      type="text"
+                      placeholder="DD/MM/YYYY"
+                      class="form-control"
+                      bsDatepicker
+                      formControlName="PassportIssueDate"
+                      autocomplete="off"
+                      [bsConfig]="{ dateInputFormat: 'DD/MM/YYYY' }"
+                    />
                   </div>
                 </div>
 
                 <div class="form-group row">
-                  <label class="col-md-5 col-form-label">Passport Exp.Date:</label>
+                  <label class="col-md-5 col-form-label"
+                    >Passport Exp.Date:</label
+                  >
                   <div class="col-md-7">
-                    <input id="dateFormat" type="text" placeholder="DD/MM/YYYY" class="form-control" bsDatepicker
-                      formControlName="PassportExpiryDate" autocomplete="off"
-                      [bsConfig]="{ dateInputFormat: 'DD/MM/YYYY' }" />
+                    <input
+                      id="dateFormat"
+                      type="text"
+                      placeholder="DD/MM/YYYY"
+                      class="form-control"
+                      bsDatepicker
+                      formControlName="PassportExpiryDate"
+                      autocomplete="off"
+                      [bsConfig]="{ dateInputFormat: 'DD/MM/YYYY' }"
+                    />
                   </div>
                 </div>
 
                 <div class="form-group row">
-                  <label class="col-md-5 col-form-label">Last Tax Pay Date:</label>
+                  <label class="col-md-5 col-form-label"
+                    >Last Tax Pay Date:</label
+                  >
                   <div class="col-md-7">
-                    <input id="dateFormat" type="text" placeholder="DD/MM/YYYY" class="form-control" bsDatepicker
-                      formControlName="LastTaxPayDate" autocomplete="off"
-                      [bsConfig]="{ dateInputFormat: 'DD/MM/YYYY' }" />
+                    <input
+                      id="dateFormat"
+                      type="text"
+                      placeholder="DD/MM/YYYY"
+                      class="form-control"
+                      bsDatepicker
+                      formControlName="LastTaxPayDate"
+                      autocomplete="off"
+                      [bsConfig]="{ dateInputFormat: 'DD/MM/YYYY' }"
+                    />
                   </div>
                 </div>
 
                 <div class="form-group row">
                   <label class="col-md-5 col-form-label">
-                    Date of Anniversary:</label>
+                    Date of Anniversary:</label
+                  >
                   <div class="col-md-7">
-                    <input id="dateFormat" type="text" placeholder="DD/MM/YYYY" class="form-control" bsDatepicker
-                      formControlName="MemAnniversaryDate" autocomplete="off"
-                      [bsConfig]="{ dateInputFormat: 'DD/MM/YYYY' }" (ngModelChange)="
-                      onAnniversaryDateChange()
-                    "  />
+                    <input
+                      id="dateFormat"
+                      type="text"
+                      placeholder="DD/MM/YYYY"
+                      class="form-control"
+                      bsDatepicker
+                      formControlName="MemAnniversaryDate"
+                      autocomplete="off"
+                      [bsConfig]="{ dateInputFormat: 'DD/MM/YYYY' }"
+                      (ngModelChange)="onAnniversaryDateChange()"
+                    />
                   </div>
                 </div>
               </div>
@@ -630,22 +981,41 @@
                 <div class="form-group row">
                   <label class="col-md-5 col-form-label">Employer:</label>
                   <div class="col-md-7">
-                    <input id="EmployerName" type="text" class="form-control" formControlName="EmployerName" (keydown)="onEnterEmpHandler($event)"/>
+                    <input
+                      id="EmployerName"
+                      type="text"
+                      class="form-control"
+                      formControlName="EmployerName"
+                      (keydown)="onEnterEmpHandler($event)"
+                    />
                   </div>
                 </div>
 
                 <div class="form-group row">
                   <label class="col-md-5 col-form-label">Address:</label>
                   <div class="col-md-7">
-                    <input id="EmployerAddress" type="text" class="form-control" formControlName="EmployerAddress" (keydown)="onEnterEmpAddHandler($event)"/>
+                    <input
+                      id="EmployerAddress"
+                      type="text"
+                      class="form-control"
+                      formControlName="EmployerAddress"
+                      (keydown)="onEnterEmpAddHandler($event)"
+                    />
                   </div>
                 </div>
 
                 <div class="form-group row">
                   <label class="col-md-5 col-form-label">Occupation:</label>
                   <div class="col-md-7">
-                    <select id="Occupation" class="form-control pt-0" formControlName="Occupation">
-                      <option *ngFor="let item of inputHelpData.Occupation" [value]="item.Id">
+                    <select
+                      id="Occupation"
+                      class="form-control pt-0"
+                      formControlName="Occupation"
+                    >
+                      <option
+                        *ngFor="let item of inputHelpData.Occupation"
+                        [value]="item.Id"
+                      >
                         {{ item.Description }}
                       </option>
                     </select>
@@ -655,8 +1025,15 @@
                 <div class="form-group row">
                   <label class="col-md-5 col-form-label">Nationality:</label>
                   <div class="col-md-7">
-                    <select class="form-control pt-0" formControlName="Nationality" (change)="onNationalityChange()">
-                      <option *ngFor="let item of inputHelpData.Nationality" [value]="item.Id">
+                    <select
+                      class="form-control pt-0"
+                      formControlName="Nationality"
+                      (change)="onNationalityChange()"
+                    >
+                      <option
+                        *ngFor="let item of inputHelpData.Nationality"
+                        [value]="item.Id"
+                      >
                         {{ item.Description }}
                       </option>
                     </select>
@@ -664,9 +1041,16 @@
                 </div>
 
                 <div class="form-group row">
-                  <label class="col-md-5 col-form-label">Educational Qualification:</label>
+                  <label class="col-md-5 col-form-label"
+                    >Educational Qualification:</label
+                  >
                   <div class="col-md-7">
-                    <input id="MemEduQualification" type="text" class="form-control" formControlName="MemEduQualification" />
+                    <input
+                      id="MemEduQualification"
+                      type="text"
+                      class="form-control"
+                      formControlName="MemEduQualification"
+                    />
                   </div>
                 </div>
               </div>
@@ -679,10 +1063,8 @@
 
       <div class="form-group row">
         <div class="col-md-8"></div>
-        <div class="col-md-4">
-          <button type="button" class="btn btn-primary" (click)="onCreate()">
-            Submit
-          </button>
+        <div class="col-md-12 mx-auto text-center">
+          <button type="button" class="btn" (click)="onCreate()">Submit</button>
         </div>
       </div>
     </div>

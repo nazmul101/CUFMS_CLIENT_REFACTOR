@@ -62,7 +62,7 @@
               <div class="col-md-3">
                 <input id="dateFormat" type="text" placeholder="DD/MM/YYYY" class="form-control" bsDatepicker
                   formControlName="OpenDate" [bsConfig]="{ dateInputFormat: 'DD/MM/YYYY' }" autocomplete="off" [bsValue]="bsValue"
-                  [maxDate]="maxDate" >
+                  [maxDate]="maxDate"  (ngModelChange)="dateChecker()">
               </div>
               <label class=" col-form-label">Ledger Balance:</label>
               <div class="col-md-2">
