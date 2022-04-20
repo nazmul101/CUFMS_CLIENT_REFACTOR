@@ -3,9 +3,9 @@
         <p class="bg-dark title">
             Edit User Id</p>
         <div class="form-row">
-            <label for="IdsNo" class="col-sm-5 col-form-label">Ids No:</label>
+            <label for="IdsNo" class="col-sm-5 col-form-label">Ids No:<span class="text-danger">*</span></label>
             <div class="form-group col-sm-6">
-                <input type="text" class="form-control ml-2" id="IDNumber" formControlName="IdsNo" name="IDNumber" (focusout)="changeSelectValue($event)" maxlength="4" />
+                <input type="text" class="form-control ml-2" id="IDNumber" formControlName="IdsNo" name="IDNumber"(keypress)="keyPress($event)" (focusout)="changeSelectValue($event)" maxlength="4" />
             </div>
         </div>
         <div class="form-group row">
@@ -72,27 +72,27 @@
         <div class="form-group row">
             <label for="transactionamount" class="col-sm-5 col-form-label">Limit Cash Credit Transaction Amt. :</label>
             <div class="col-sm-7">
-                <input type="text" class="form-control" id="transactionamount" formControlName="LIdsCashCredit" />
+                <input type="text" class="form-control" id="transactionamount" formControlName="LIdsCashCredit" (keypress)="keyPress($event)"/>
             </div>
         </div>
         <div class="form-group row">
             <label for="transactionamount" class="col-sm-5 col-form-label">Limit Cash Debit Transaction Amt. :</label>
             <div class="col-sm-7">
-                <input type="text" class="form-control" id="transactionamount" formControlName="LIdsCashDebit" />
+                <input type="text" class="form-control" id="transactionamount" formControlName="LIdsCashDebit" (keypress)="keyPress($event)"/>
             </div>
         </div>
         <div class="form-group row">
             <label for="transactionamount" class="col-sm-5 col-form-label">Limit Transfer Credit Transaction Amt.
                 :</label>
             <div class="col-sm-7">
-                <input type="text" class="form-control" id="transactionamount" formControlName="LIdsTrfCredit" />
+                <input type="text" class="form-control" id="transactionamount" formControlName="LIdsTrfCredit" (keypress)="keyPress($event)"/>
             </div>
         </div>
         <div class="form-group row">
             <label for="transactionamount" class="col-sm-5 col-form-label">Limit Transfer Debit Transaction Amt.
                 :</label>
             <div class="col-sm-7">
-                <input type="text" class="form-control" id="transactionamount" formControlName="LIdsTrfDebit" />
+                <input type="text" class="form-control" id="transactionamount" formControlName="LIdsTrfDebit" (keypress)="keyPress($event)"/>
             </div>
         </div>
         <div class="buttons col-md-7 ml-auto">
