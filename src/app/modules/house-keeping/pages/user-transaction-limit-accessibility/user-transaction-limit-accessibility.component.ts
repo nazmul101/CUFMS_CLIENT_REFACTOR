@@ -130,21 +130,27 @@ export class UserTransactionLimitAccessibilityComponent implements OnInit {
   // Update User Transaction Limit
 
   UpdateUserTransactionLimit = () => {
-    // this.spinner.show();
-    var formValue = this.transactionControlForm.value;
-    this.houseKeepingService
-      .UserInfoUpdate('TransactionLimit', formValue)
-      .pipe(first())
-      .subscribe(
-        (x: any) => {
-          this.initializeForm();
-          this.spinner.hide();
-          this.toastr.success('Information Updated !', 'Success');
-        },
-        (err) => {
-          this.spinner.hide();
-          this.toastr.error('Something Went Wrong !', 'Error');
-        }
-      );
+    if (this.transactionControlForm.value.IdsNo == 0) {
+      alert('No User is selected !');
+      return;
+    }
+    if (confirm('Are You Sure Want To Update Information?')) {
+      // this.spinner.show();
+      var formValue = this.transactionControlForm.value;
+      this.houseKeepingService
+        .UserInfoUpdate('TransactionLimit', formValue)
+        .pipe(first())
+        .subscribe(
+          (x: any) => {
+            this.initializeForm();
+            this.spinner.hide();
+            alert('Information Updated !');
+          },
+          (err) => {
+            this.spinner.hide();
+            this.toastr.error('Something Went Wrong !', 'Error');
+          }
+        );
+    }
   };
 }
