@@ -121,8 +121,6 @@ export class CashCollectionReportByACTypeComponent implements OnInit,OnDestroy {
     this.chbIsAllPurposeStatus = true;
     this.chbIsAllVchNoStatus = true;
     this.chbIsAllNormalTransactionStatus = true;
-    //this.chbIsAllGenderStatus = true;
-    // this.chbIsAllDisburseStatus = true;
 
     this.IsAccTypeDisabled = true;
     this.IsCollectorDisabled = true;
@@ -248,7 +246,7 @@ export class CashCollectionReportByACTypeComponent implements OnInit,OnDestroy {
   }
 
   onChangeAccType() {
-    let selectedCode = this.GetInputHelpData.AccountTypeDropDown.find(x=> x.Id == this.CashCollectionReportByAccForm.value.AccTypeCode);
+    let selectedCode = this.GetInputHelpData.AccountTypeDropDown.find(x=> x.Id == this.CashCollectionReportByAccForm.value.AccType);
     this.AccDescription=selectedCode.Description;
     this.CashCollectionReportByAccForm.controls['AccTypeCode'].setValue( this.CashCollectionReportByAccForm.value.AccType);
     this.cashCollectionService.AccountClassReturn(this.CashCollectionReportByAccForm.value.AccType).pipe(first()).subscribe((data:any)=>{
@@ -613,24 +611,16 @@ export class CashCollectionReportByACTypeComponent implements OnInit,OnDestroy {
     this.reportModel.Values.push(new ReportKeyValue('TellerDesc', "0"));
    }
 
-
-    
-    //this.reportModel.Values.push(new ReportKeyValue('AccClass', this.AccountClass));
-    // this.reportModel.Values.push(
-    //   new ReportKeyValue('Collector', this.ChangeCollectorCode)
-    // );
     this.reportModel.Values.push(new ReportKeyValue('Group', fValue.Group));
-    if(this.GroupDescription!=null)
-    {
-      this.reportModel.Values.push(new ReportKeyValue('GroupDesc', this.GroupDescription));
-    }
-    else{
-      this.reportModel.Values.push(new ReportKeyValue('GroupDesc',"0"));
-    }
-    //this.reportModel.Values.push(new ReportKeyValue('RegistrationNo',this.RegistrationNo));
+    // if(this.GroupDescription!=null)
+    // {
+    //   this.reportModel.Values.push(new ReportKeyValue('GroupDesc', this.GroupDescription));
+    // }
+    // else{
+    //   this.reportModel.Values.push(new ReportKeyValue('GroupDesc',"0"));
+    // }
     this.reportModel.Values.push(new ReportKeyValue('MemNo', fValue.MemNo));
-    //this.reportModel.Values.push(new ReportKeyValue('MemType', this.MemType));
-    //this.reportModel.Values.push(new ReportKeyValue('TellerCode', this.TellerCode));
+
 
 
     
@@ -685,17 +675,35 @@ export class CashCollectionReportByACTypeComponent implements OnInit,OnDestroy {
         new ReportKeyValue('CollectorCode',  '0')
       );
       this.reportModel.Values.push(
-        new ReportKeyValue('CollectorCodeName',  'All Type')
+        new ReportKeyValue('CollectorCodeName',  'All Collector')
       );
-    } else {
+    } 
+    else {
       
         this.reportModel.Values.push(
-          new ReportKeyValue('CollectorCode', fValue.Collector));
+          new ReportKeyValue('CollectorCode', fValue.CollectorCode));
           this.reportModel.Values.push(
             new ReportKeyValue('CollectorCodeName', this.CollectorCodeName));
       
      }
 
+//
+
+     if (this.chbIsAllGroupStatus) {
+      this.reportModel.Values.push(
+        new ReportKeyValue('RegNo',  '0')
+      );
+    } 
+    else {
+      
+        this.reportModel.Values.push(
+          new ReportKeyValue('RegNo', fValue.GroupCode));
+          this.reportModel.Values.push(
+            new ReportKeyValue('RegName',this.GroupDescription ));
+      
+     }
+
+//
      if(this.CollctorDescription!=null)
      {
       this.reportModel.Values.push(
@@ -710,40 +718,11 @@ export class CashCollectionReportByACTypeComponent implements OnInit,OnDestroy {
      this.reportModel.Values.push(new ReportKeyValue('IdsName', this.IdsName));
 
 
-      
-
-  //   // //start AccType
-  //   // if (this.chbIsAllAccTypeStatus) {
-  //   //   this.reportModel.Values.push(
-  //   //     new ReportKeyValue('AccTypeDesc', 'All AccType')
-  //   //   );
-  //   // } else {
-  //   //   this.reportModel.Values.push(
-  //   //     new ReportKeyValue(
-  //   //       'AccTypeDesc',
-  //   //       this.getSelectedItemText(
-  //   //         fValue.AccType,
-  //   //         this.inputHelpData.accTransferAccountTypeList
-  //   //       )
-  //   //     )
-  //   //   );
-  //   // }
-  //   // end AccType
-
-
-
-
-
-
    
   }
 //okk
   public getReportToken = () => {
-    // let mNo = this.PrevTransTransferListForm.controls['MemNo'].value;
-    // console.log(mNo);
-    // if (mNo === '') {
-    //   this.toastr.error('Please Input Member!', 'Error');
-    // } else {
+
     this.spinner.show();
     this.setParameter();
     //this.spinner.show();
