@@ -28,7 +28,7 @@
         <button type="button" class="btn" (click)="VerifyCalculateInstructionDepositList()">Verify Calculation</button>
         <button *ngIf="InstructionDepositList.length != 0 " type="button" class="btn" (click)="PostDepositList()">Post</button>
         <button *ngIf="accInfoList.ShowReverseButton" type="button" class="btn" (click)="ReverseDepositList()">Reverse</button>
-        <button type="button" class="btn">Print</button>
+        <button type="button" class="btn" (click)="setParameter2()">Print</button>
 
       </div>
     </div>
@@ -69,4 +69,13 @@
       </tr>
     </table>
   </div>
+
+  <iframe
+    [src]="iFrameUrl"
+    *ngIf="displayIFrame"
+    class="iframeStyle"
+    id="reportIFrame"
+    scrolling="no"
+  > </iframe>
+
 </app-accounting-wrapper>

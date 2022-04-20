@@ -87,8 +87,18 @@
                 <button type="button" class="btn" (click)="ProcessHandler()">Process</button>
                 <button type="button" class="btn" (click)="PostHandler()">Post</button>
                 <button type="button" class="btn" (click)="ReverseHandler()">Reverse</button>
+                <button type="button" class="btn" (click)="getReportToken()">Print</button>
                 <button type="button" class="btn" (click)="exitPage()">Exit</button>
               </div>
         </div>
     </form>
+
+  <iframe
+    [src]="iFrameUrl"
+    *ngIf="displayIFrame"
+    class="iframeStyle"
+    id="reportIFrame"
+    scrolling="no"
+  >
+  </iframe>
 </app-accounting-wrapper>
