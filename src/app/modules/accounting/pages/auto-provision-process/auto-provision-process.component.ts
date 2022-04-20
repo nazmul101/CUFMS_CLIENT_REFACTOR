@@ -32,7 +32,6 @@ export class AutoProvisionProcessComponent implements OnInit {
   private reportModel: ReportCommonModel = new ReportCommonModel();
   iFrameUrl: SafeResourceUrl;
   displayIFrame = false;
-  processDate:string;
   commonDataInfo:any;
   constructor(
     private AccountingService: AccountingService,
