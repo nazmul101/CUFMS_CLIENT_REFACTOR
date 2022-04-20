@@ -51,22 +51,6 @@ export class AccountStatementReportComponent implements OnInit, OnDestroy {
   IsActiveOrClosedText: any;
   chbIsActiveAccStatus: boolean;
 
-  // chbIsAllMemberStatus: any;
-
-  // chbIsAllAccTypeStatus: any;
-  // chbIsAllTellerStatus: any;
-  // chbIsAllBranchStatus: any;
-  // IsAccTypeDisabled: any;
-  // IsTellerDisabled: any;
-  // IsBranchDisabled: any;
-  // IsTrnDisabled: any;
-  //chbShowZeroBalance: any;
-
-  // chbIsAllTrnStatus: any;
-
-  // ShowWhenUserlvl40: any;
-  // ShowWhenUserlvlNot40: any;
-
   AccountStatementForm: FormGroup;
 
   constructor(
@@ -107,34 +91,9 @@ export class AccountStatementReportComponent implements OnInit, OnDestroy {
 
     this.IsActiveOrClosedText = 'Active A/c';
     this.chbIsActiveAccStatus = true;
-    //  this.chbIsAllMemberStatus = true;
-    // this.chbIsAllAccTypeStatus = true;
-    // this.chbIsAllTellerStatus = true;
-    // this.chbIsAllBranchStatus = true;
-    // this.chbIsAllTrnStatus = true;
-    //this.IsAccTypeDisabled = true;
-    // this.IsTellerDisabled = true;
-    // this.IsBranchDisabled = true;
-    // this.IsTrnDisabled = true;
-    // this.chbShowZeroBalance = false;
-    // this.ShowWhenUserlvl40 = false;
-    // this.ShowWhenUserlvlNot40 = true;
 
     this.AccountStatementForm = new FormGroup({
-      // IsAllAccType: new FormControl('true'),
-      // IsAllTeller: new FormControl('true'),
-      // IsAllBranch: new FormControl('true'),
-      // IsAllTrn: new FormControl('true'),
-
-      //  IsOldMem: new FormControl(false),
-      // AccTypeCode: new FormControl(''),
-      // TellerCode: new FormControl(''),
-      // BranchCode: new FormControl(''),
-      // TrnCode: new FormControl(''),
-      //  AccType: new FormControl('0'),
-      // Teller: new FormControl('0'),
-      // Branch: new FormControl('0'),
-      // Trn: new FormControl('0'),
+ 
       IsOldMem: new FormControl(false),
       AccTypeCode: new FormControl('', Validators.required),
       AccType: new FormControl('0'),
@@ -148,45 +107,8 @@ export class AccountStatementReportComponent implements OnInit, OnDestroy {
       Status: new FormControl(''),
       IsActiveAcc: new FormControl(true),
       ShowPenalty: new FormControl(false),
-      // rbConsolidated: new FormControl('1'),
-      // rbOptConsolidated: new FormControl('1'),
-
-      //  IsAllMember: new FormControl('true'),
-      //  MemNo: new FormControl(''),
-      // MemName: new FormControl(''),
-
-      // ShowZeroBalance: new FormControl('False'),
-      // IssueFromDate: new FormControl(''),
-      // IssueToDate: new FormControl(''),
-
-      //AccStatus: new FormControl('1'),
     });
   }
-  // private getUserDetails(): void {
-  //   this.spinner.show();
-
-  //   this.loanReceivedReportService
-  //     .getUserInformation()
-  //     .pipe(takeUntil(this.destroy$))
-  //     .subscribe((data) => {
-  //       this.UserData = data;
-  //       console.log(this.UserData);
-
-  //       // test for lvl40 user START
-  //       // this.UserData.IdsFlag = 40;
-  //       // test for lvl40 user END
-
-  //       if (this.UserData.IdsFlag != 40) {
-  //         this.ShowWhenUserlvl40 = false;
-  //         this.ShowWhenUserlvlNot40 = true;
-  //       } else {
-  //         this.ShowWhenUserlvl40 = true;
-  //         this.ShowWhenUserlvlNot40 = false;
-  //       }
-
-  //       this.spinner.hide();
-  //     });
-  // }
   private setDefaultOptions(): void {
     this.spinner.show();
     this.loanReceivedReportService
@@ -394,43 +316,7 @@ export class AccountStatementReportComponent implements OnInit, OnDestroy {
       this.MemberDetailsList = null;
     }
 
-    // set AccNO Start
-    // let memNumber = this.AccountStatementForm.controls['MemNo'].value;
-    // let AccTypeCodeId = this.AccountStatementForm.controls['AccTypeCode'].value;
-    // console.log(memNumber);
-    // console.log(AccTypeCodeId);
-    // if (memNumber && AccTypeCodeId) {
-    //   this.spinner.show();
-    //   this.chequeBookReportService
-    //     .getAccountNo(memNumber, AccTypeCodeId)
-    //     .pipe(takeUntil(this.destroy$))
-    //     .subscribe((data) => {
-    //       if (data.AccountNoList.length == 0) {
-    //         this.spinner.hide();
-    //         this.toastr.error('Invalid Account Type or Member No!', 'Error');
-    //         this.AccountStatementForm.patchValue({
-    //           AccType: 0,
-    //           AccTypeCode: '',
-    //           MemNo: '',
-    //         });
-    //       } else {
-    //         this.inputHelpAccNoDetails = data;
-    //         console.log(this.inputHelpAccNoDetails);
-    //         this.AccountStatementForm.patchValue({
-    //           AccNo: this.inputHelpAccNoDetails.AccountNoList[0].Description,
-    //         });
-
-    //         this.spinner.hide();
-    //       }
-
-    //       (err) => {
-    //         this.spinner.hide();
-    //       };
-    //     });
-    // } else {
-    //   this.toastr.error('Invalid Account Type or Member No!', 'Error');
-    // }
-    // set AccNo End
+  
 
     this.getGetAccountInfoDetails();
   }
@@ -500,28 +386,7 @@ export class AccountStatementReportComponent implements OnInit, OnDestroy {
         MemName: '',
         AccNo: '',
       });
-      // start get acctype class
-      // this.spinner.show();
-      // this.loanReceivedReportService
-      //   .getAccTypeClassDetails(AccTypeCodeId)
-      //   .pipe(takeUntil(this.destroy$))
-      //   .subscribe((data) => {
-      //     this.accTypeClassData = data;
-      //     console.log(this.accTypeClassData);
-
-      //     if (this.accTypeClassData.AccTypeClass == 6) {
-      //       this.reportModel.ReportName = 'LoanExpiryDate06';
-      //     } else {
-      //       this.reportModel.ReportName = 'LoanExpiryDate';
-      //     }
-
-      //     this.spinner.hide();
-
-      //     (err) => {
-      //       this.spinner.hide();
-      //     };
-      //   });
-      //end get acctype class
+     
     }
   }
   public getSelectedItemIDAccType(
@@ -551,78 +416,11 @@ export class AccountStatementReportComponent implements OnInit, OnDestroy {
         MemName: '',
         AccNo: '',
       });
-      //start get acc type class
-      // this.spinner.show();
-      // this.loanReceivedReportService
-      //   .getAccTypeClassDetails(AccTypeId)
-      //   .pipe(takeUntil(this.destroy$))
-      //   .subscribe((data) => {
-      //     this.accTypeClassData = data;
-      //     console.log(this.accTypeClassData);
-
-      //     if (this.accTypeClassData.AccTypeClass == 6) {
-      //       this.reportModel.ReportName = 'LoanExpiryDate06';
-      //     } else {
-      //       this.reportModel.ReportName = 'LoanExpiryDate';
-      //     }
-
-      //     this.spinner.hide();
-
-      //     (err) => {
-      //       this.spinner.hide();
-      //     };
-      //   });
-      //end get acc type class
+     
     }
   }
 
-  // checkIsAllMemberValue(e) {
-  //   console.log(e);
-  //   if (e) {
-  //     this.chbIsAllMemberStatus = true;
-  //     this.MemberDetailsList = null;
-  //     this.LoanTimeAllotmentForm.controls['MemNo'].setValue('');
-  //     this.LoanTimeAllotmentForm.controls['MemName'].setValue('');
-  //   } else {
-  //     this.chbIsAllMemberStatus = false;
-  //   }
-  // }
-
-  // onChangeMemNo(event: any) {
-  //   let IsOldCheck = this.MemberNomineeStatementForm.controls['IsOldMem'].value;
-  //   console.log(IsOldCheck);
-  //   let MemNoId = this.MemberNomineeStatementForm.controls['MemNo'].value;
-  //   console.log(MemNoId);
-  //   if (MemNoId) {
-  //     this.spinner.show();
-  //     this.loanInfoReportService
-  //       .GetMemberDetails(IsOldCheck, MemNoId)
-  //       .pipe(first())
-  //       .subscribe(
-  //         (x: any) => {
-  //           this.spinner.hide();
-  //           this.MemberDetailsList = x;
-  //           // invalid memberno
-  //           if (this.MemberDetailsList.MemberNo == 0) {
-  //             this.toastr.error('Invalid Member No!', 'Error');
-  //           }
-  //           if (this.MemberDetailsList.MemberName) {
-  //             this.MemberNomineeStatementForm.patchValue({
-  //               //MemNo: this.MemberDetailsList.MemberNo,
-  //               MemName: this.MemberDetailsList.MemberName,
-  //             });
-  //           }
-  //           console.log(this.MemberDetailsList);
-  //           console.log(this.MemberDetailsList.MemberName);
-  //         },
-  //         (err) => {
-  //           this.spinner.hide();
-  //         }
-  //       );
-  //   } else {
-  //     this.MemberDetailsList = null;
-  //   }
-  // }
+ 
 
   public getSelectedItemText(value: any, collection: IdDescription[]): string {
     let selected = collection.find((x) => x.Id == value);
@@ -761,33 +559,10 @@ export class AccountStatementReportComponent implements OnInit, OnDestroy {
     );
     this.reportModel.Values.push(new ReportKeyValue('AcStatus', fValue.Status));
 
-    // this.reportModel.Values.push(new ReportKeyValue('MemNo', fValue.MemNo));
-    //start Member
-    // if (this.chbIsAllMemberStatus) {
-    //   this.reportModel.Values.push(
-    //     new ReportKeyValue('MemberDesc', 'All Member')
-    //   );
-    // } else {
-    // var mName = this.MemberDetailsList.MemberName;
-    // this.reportModel.Values.push(new ReportKeyValue('MemberDesc', mName));
-    //  }
-    // end Member
-
-    // this.reportModel.Values.push(
-    //   new ReportKeyValue('ExpiryDate', fValue.ExpiryDate)
-    // );
-    //  this.reportModel.Values.push(new ReportKeyValue('AccType', fValue.AccType));
-    // this.reportModel.Values.push(
-    //   new ReportKeyValue('ShowZeroBalance', fValue.ShowZeroBalance ? '1' : '0')
-    // );
+   
   }
 
   public getReportToken = () => {
-    // let mNo = this.PrevTransTransferListForm.controls['MemNo'].value;
-    // console.log(mNo);
-    // if (mNo === '') {
-    //   this.toastr.error('Please Input Member!', 'Error');
-    // } else {
 
     if (this.AccountStatementForm.invalid) {
       this.toastr.warning('Please fill all the required field!');
@@ -814,10 +589,7 @@ export class AccountStatementReportComponent implements OnInit, OnDestroy {
     // }
   };
 
-  // public isActiveAccClick = () => {
-  //   this.IsActiveOrClosedText = 'Closed A/c';
-  //   this.getGetAccountInfoDetails();
-  // };
+
 
   isActiveAccClick(e) {
     console.log(e);
@@ -843,8 +615,7 @@ export class AccountStatementReportComponent implements OnInit, OnDestroy {
   }
 
   bindSelectedAccNo(event: any) {
-    //console.log(event.target.value);
-    //alert(event.target.value);
+
     this.AccountStatementForm.patchValue({
       AccNo: event.target.value,
     });
