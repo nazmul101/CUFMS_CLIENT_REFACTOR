@@ -33,7 +33,7 @@ export class SmsMassageMaintenanceControlComponent implements OnInit {
   WriteFlag:any=0;
   IsBangla:boolean=true;
 
-  
+
 
   constructor(
     // private houseKeepingService: HouseKeepingService,
@@ -59,6 +59,7 @@ export class SmsMassageMaintenanceControlComponent implements OnInit {
       TextMessage3: new FormControl(''),
       TextMessage4: new FormControl(''),
       TextMessage5: new FormControl(''),
+      Bangla: new FormControl(),
     });
   }
   onChangeFunctionName() {
@@ -72,35 +73,35 @@ export class SmsMassageMaintenanceControlComponent implements OnInit {
     }
     this.smsMessageMaintenanceService.SmsMessageMaintenanceTextData(x).pipe(first()).subscribe((data:any)=>{
       console.log("All Data:",data);
-      
+
       if(data.SMSData.MessageFlag==1 && x!=3 )
       {
         this.SmsDdlForm.controls['TextMessage1'].setValue(data.SMSData.TextMessage1B)
         this.SmsDdlForm.controls['TextMessage2'].setValue( data.Message1);
-        this.SmsDdlForm.controls['TextMessage3'].setValue( data.Message2); 
+        this.SmsDdlForm.controls['TextMessage3'].setValue( data.Message2);
         this.SmsDdlForm.controls['TextMessage5'].setValue( data.SMSData.TextMessage3B);
-        this.SmsDdlForm.controls['TextMessage4'].setValue( " ");
+        this.SmsDdlForm.controls['TextMessage4'].setValue(  data.SMSData.TextMessage2B);
         this.text3Status=true;
-  
-  
+
+
       }
       else if(data.SMSData.MessageFlag==1 && x==3)
-      { 
+      {
       this.SmsDdlForm.controls['TextMessage1'].setValue(data.SMSData.TextMessage1B)
       this.SmsDdlForm.controls['TextMessage2'].setValue( data.Message1);
-      this.SmsDdlForm.controls['TextMessage3'].setValue( data.Message2); 
+      this.SmsDdlForm.controls['TextMessage3'].setValue( data.Message2);
       this.SmsDdlForm.controls['TextMessage4'].setValue( data.SMSData.TextMessage2B)
       this.text3Status=false;
 
-        
+
       }
       else if(data.SMSData.MessageFlag!=1 && x!=3)
-      {    
+      {
       this.SmsDdlForm.controls['TextMessage1'].setValue(data.SMSData.TextMessage1)
       this.SmsDdlForm.controls['TextMessage2'].setValue( data.Message1);
-      this.SmsDdlForm.controls['TextMessage3'].setValue( data.Message2); 
-      this.SmsDdlForm.controls['TextMessage4'].setValue( " ");
-      this.SmsDdlForm.controls['TextMessage5'].setValue( data.Message3);
+      this.SmsDdlForm.controls['TextMessage3'].setValue( data.Message2);
+      this.SmsDdlForm.controls['TextMessage4'].setValue(data.SMSData.TextMessage2);
+      this.SmsDdlForm.controls['TextMessage5'].setValue( data.SMSData.TextMessage3);
       this.text3Status=true;
 
       }
@@ -108,15 +109,15 @@ export class SmsMassageMaintenanceControlComponent implements OnInit {
       {
       this.SmsDdlForm.controls['TextMessage1'].setValue(data.SMSData.TextMessage1)
       this.SmsDdlForm.controls['TextMessage2'].setValue( data.Message1);
-      this.SmsDdlForm.controls['TextMessage3'].setValue( data.Message2); 
-      this.SmsDdlForm.controls['TextMessage4'].setValue( data.Message3)
+      this.SmsDdlForm.controls['TextMessage3'].setValue( data.Message2);
+      this.SmsDdlForm.controls['TextMessage4'].setValue( data.SMSData.TextMessage2)
       this.text3Status=false;
 
       }
 
     })
 
-     
+
   }
 
     public getInputHelpData()
@@ -127,13 +128,15 @@ export class SmsMassageMaintenanceControlComponent implements OnInit {
         if(this.GetInputHelpData.LanguageFlag==1)
         {
           this.IsBangla=true;
+          this.SmsDdlForm.controls['Bangla'].setValue(1);
         }
         else{
           this.IsBangla=false;
+          this.SmsDdlForm.controls['Bangla'].setValue(0);
         }
 
       })
-    
+
     }
     updateData()
     {
@@ -158,7 +161,7 @@ export class SmsMassageMaintenanceControlComponent implements OnInit {
         this.spinner.hide();
         if (data != 0) {
           this.toastr.success("Data updated successfully");
-          //location.reload();
+          location.reload();
           this.initializeForm();
 
         }
@@ -171,7 +174,7 @@ export class SmsMassageMaintenanceControlComponent implements OnInit {
     exitPage(){
       this.router.navigate(['housekeeping/']);
     }
-    
+
 
 
 
