@@ -37,7 +37,7 @@ export class UserModuleControlComponent implements OnInit {
   private initializeForm() {
     this.ModuleControlForm = new FormGroup({
       IDNumber: new FormControl(''),
-      selectedOptionCode: new FormControl("0"),
+      selectedOptionCode: new FormControl('0'),
     });
   }
 
@@ -51,7 +51,7 @@ export class UserModuleControlComponent implements OnInit {
         (x: any) => {
           this.spinner.hide();
           this.allModuleList = x;
-          console.log("GetAllModuleList:",this.allModuleList)
+          console.log('GetAllModuleList:', this.allModuleList);
           let data = [];
           this.allModuleList.map((module: Module) => {
             let checkModule = this.selectedUserModule.find(
@@ -77,20 +77,22 @@ export class UserModuleControlComponent implements OnInit {
 
   onOptionsSelectedId = (event) => {
     const value = event.target.value;
-    this.ModuleControlForm.controls['selectedOptionCode'].setValue( this.ModuleControlForm.value.IDNumber);
-    console.log("optionSelectedValue:",value)
+    this.ModuleControlForm.controls['selectedOptionCode'].setValue(
+      this.ModuleControlForm.value.IDNumber
+    );
+    console.log('optionSelectedValue:', value);
     this.selectedUser = value;
     this.getModulesByUser(this.selectedUser);
-    
   };
 
   onOptionsSelected = (event) => {
     const value = event.target.value;
-    this.ModuleControlForm.controls['IDNumber'].setValue( this.ModuleControlForm.value.selectedOptionCode);
-    console.log("optionSelectedValue:",value)
+    this.ModuleControlForm.controls['IDNumber'].setValue(
+      this.ModuleControlForm.value.selectedOptionCode
+    );
+    console.log('optionSelectedValue:', value);
     this.selectedUser = value;
     this.getModulesByUser(this.selectedUser);
-    
   };
   getModulesByUser = (user) => {
     this.spinner.show();
@@ -101,7 +103,7 @@ export class UserModuleControlComponent implements OnInit {
         (x: any) => {
           this.spinner.hide();
           this.selectedUserModule = x;
-          console.log("GetModuleByUser:",this.selectedUserModule)
+          console.log('GetModuleByUser:', this.selectedUserModule);
           let data = [];
           this.allModuleList.map((module: Module) => {
             let checkModule = this.selectedUserModule.find(
@@ -141,7 +143,7 @@ export class UserModuleControlComponent implements OnInit {
         (x: any) => {
           this.spinner.hide();
           this.userlist = x;
-          console.log("UserList:",this.userlist)
+          console.log('UserList:', this.userlist);
         },
         (err) => {
           this.spinner.hide();
@@ -149,26 +151,28 @@ export class UserModuleControlComponent implements OnInit {
       );
   };
   updatePermission = () => {
-    if(!this.selectedUser){
-      this.toastr.warning("No User is selected !", "Warning");
+    if (!this.selectedUser) {
+      alert('No User is selected !');
       return;
     }
-    let formData = this.selectedUserModulePermissionList.filter((x)=>x.permission==true);
-
-    this.spinner.show();
-    this.houseKeepingService.AssignModuleToUser(formData, Number(this.selectedUser)).pipe(first())
-    .subscribe(
-      (x: any) => {
-        this.spinner.hide();
-        this.toastr.success("Permission Updated !", "Success");
-        
-      },
-      (err) => {
-        this.spinner.hide();
-      }
-    );
-
-
-    console.log(formData);
+    if (confirm('Are You Sure Want To Add Module?')) {
+      let formData = this.selectedUserModulePermissionList.filter(
+        (x) => x.permission == true
+      );
+      this.spinner.show();
+      this.houseKeepingService
+        .AssignModuleToUser(formData, Number(this.selectedUser))
+        .pipe(first())
+        .subscribe(
+          (x: any) => {
+            this.spinner.hide();
+            alert('Permission Updated !');
+          },
+          (err) => {
+            this.spinner.hide();
+          }
+        );
+      console.log(formData);
+    }
   };
 }
