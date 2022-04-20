@@ -150,24 +150,9 @@ export class IdentityCardListComponent implements OnInit {
     this.reportModel.Values = [];
 
     this.reportModel.ReportName = 'rptCSIdentityCardList';
-  //     else if (fValue.rbReportName === '2')
-  //   {
-  //     this.reportModel.ReportName='GLBudgetIncomeExp4th';
-  //   }
-
-  //   this.reportModel.Values.push(
-  //   new ReportKeyValue('rbReportName', fValue.rbReportName)
-  //   );
-  //   this.reportModel.Values.push(
-  //     new ReportKeyValue('FromDate', this.GetInputHelpData.FromDate)
-  //   );
-  //   this.reportModel.Values.push(
-  //     new ReportKeyValue('ToDate', this.GetInputHelpData.ToDate)
-  //   );
 
 
-
-      if(fValue.rbReportName==='1')
+      if(fValue.rbReportName=='1')
       {
         this.reportModel.Values.push(new ReportKeyValue('FromMember','0'));
         this.reportModel.Values.push(new ReportKeyValue('ToMember','0'));
@@ -182,7 +167,7 @@ export class IdentityCardListComponent implements OnInit {
         
 
       }
-      else if(fValue.rbReportName==='2')
+      else if(fValue.rbReportName=='2')
       {
         this.reportModel.Values.push(new ReportKeyValue('FromMember','0'));
         this.reportModel.Values.push(new ReportKeyValue('ToMember','0'));
@@ -195,26 +180,21 @@ export class IdentityCardListComponent implements OnInit {
         this.reportModel.Values.push(new ReportKeyValue('QRCode7',this.IdentityCardReportForm.controls['QrCode7'].value));
         this.reportModel.Values.push(new ReportKeyValue('QRCode8',this.IdentityCardReportForm.controls['QrCode8'].value));
       }
-      else if(fValue.rbReportName==='3')
+      else if(fValue.rbReportName=='3')
       {
         this.reportModel.Values.push(new ReportKeyValue('FromMember',this.IdentityCardReportForm.controls['fromMemberNo'].value));
         this.reportModel.Values.push(new ReportKeyValue('ToMember',this.IdentityCardReportForm.controls['toMemberNo'].value));
-        this.reportModel.Values.push(new ReportKeyValue('QRCode1',this.IdentityCardReportForm.controls['QrCode1'].value));
-        this.reportModel.Values.push(new ReportKeyValue('QRCode2',this.IdentityCardReportForm.controls['QrCode2'].value));
-        this.reportModel.Values.push(new ReportKeyValue('QRCode3',this.IdentityCardReportForm.controls['QrCode3'].value));
-        this.reportModel.Values.push(new ReportKeyValue('QRCode4',this.IdentityCardReportForm.controls['QrCode4'].value));
-        this.reportModel.Values.push(new ReportKeyValue('QRCode5',this.IdentityCardReportForm.controls['QrCode5'].value));
-        this.reportModel.Values.push(new ReportKeyValue('QRCode6',this.IdentityCardReportForm.controls['QrCode6'].value));
-        this.reportModel.Values.push(new ReportKeyValue('QRCode7',this.IdentityCardReportForm.controls['QrCode7'].value));
-        this.reportModel.Values.push(new ReportKeyValue('QRCode8',this.IdentityCardReportForm.controls['QrCode8'].value));
+        this.reportModel.Values.push(new ReportKeyValue('QRCode1','0'));
+        this.reportModel.Values.push(new ReportKeyValue('QRCode2','0'));
+        this.reportModel.Values.push(new ReportKeyValue('QRCode3','0'));
+        this.reportModel.Values.push(new ReportKeyValue('QRCode4','0'));
+        this.reportModel.Values.push(new ReportKeyValue('QRCode5','0'));
+        this.reportModel.Values.push(new ReportKeyValue('QRCode6','0'));
+        this.reportModel.Values.push(new ReportKeyValue('QRCode7','0'));
+        this.reportModel.Values.push(new ReportKeyValue('QRCode8','0'));
       }
 
-      //this.reportModel.Values.push(new ReportKeyValue('FromMember',this.IdentityCardReportForm.controls['fromMemberNo'].value)),
-  //     else if(fValue.rbReportName==='2')
-  //     {
-  //   this.reportModel.Values.push(new ReportKeyValue('commonName1','IncomeAssets and Expenditure')),
-  //   this.reportModel.Values.push(new ReportKeyValue('commonNameDesc','Total Expenditure'))
-  //     }
+
 
     console.log(this.reportModel.Values);
   }
