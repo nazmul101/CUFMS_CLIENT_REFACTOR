@@ -80,6 +80,7 @@ export class CashCollectionReportByACTypeComponent implements OnInit,OnDestroy {
   GroupDescription:any;
   TellerDescription:any;
   MmberDescription:any;
+  MemName:any;
   //IsGenderDisabled: any;
   //IsDisburseDisabled: any;
 
@@ -98,7 +99,7 @@ export class CashCollectionReportByACTypeComponent implements OnInit,OnDestroy {
     private loanInfoReportService: LoanInfoReportService,
     private cashCollectionService:CashCollectionReportByAccService,
   ) {
-    this.reportModel.ReportName = 'CashCollectionReportByAcType';
+    this.reportModel.ReportName = 'rptMCSProductCashCollectionListByCollector';
     this.reportModel.Values = [];
    }
 
@@ -326,6 +327,7 @@ export class CashCollectionReportByACTypeComponent implements OnInit,OnDestroy {
     let selectedCode = this.GetInputHelpData.AllUserIdTypeDropDown.find(x=> x.Id == this.CashCollectionReportByAccForm.value.TellerCode);
     if(selectedCode){
       this.TellerDescription=selectedCode.Description;
+      console.log("TellerDesc:", this.TellerDescription)
       this.CashCollectionReportByAccForm.controls['Teller'].setValue( this.CashCollectionReportByAccForm.value.TellerCode);
       this.cashCollectionService.TellerIdReturn(this.CashCollectionReportByAccForm.value.TellerCode).pipe(first()).subscribe((data:any)=>
       {
@@ -341,6 +343,7 @@ export class CashCollectionReportByACTypeComponent implements OnInit,OnDestroy {
   onChangeTeller() {
     let selectedCode = this.GetInputHelpData.AllUserIdTypeDropDown.find(x=> x.Id == this.CashCollectionReportByAccForm.value.Teller);
     this.TellerDescription=selectedCode.Description;
+    console.log("TellerDesc:", this.TellerDescription)
     this.CashCollectionReportByAccForm.controls['TellerCode'].setValue( this.CashCollectionReportByAccForm.value.Teller);
     this.cashCollectionService.TellerIdReturn(this.CashCollectionReportByAccForm.value.Teller).pipe(first()).subscribe((data:any)=>
     {
@@ -361,6 +364,8 @@ export class CashCollectionReportByACTypeComponent implements OnInit,OnDestroy {
        this.MemType=data;
     })
     console.log(MemNoId);
+    this.MemName=MemNoId.Description;
+    console.log("MemName:",this.MemName)
     if (MemNoId) {
       this.spinner.show();
       this.loanInfoReportService
@@ -370,6 +375,7 @@ export class CashCollectionReportByACTypeComponent implements OnInit,OnDestroy {
           (x: any) => {
             this.spinner.hide();
             this.MemberDetailsList = x;
+            console.log("MemberDataList:",this.MemberDetailsList)
             // invalid memberno
             if (this.MemberDetailsList.MemberNo == 0) {
               this.toastr.error('Invalid Member No!', 'Error');
@@ -567,20 +573,15 @@ export class CashCollectionReportByACTypeComponent implements OnInit,OnDestroy {
 
     // report Name
     if (fValue.rbReportName === '1') {
-      this.reportModel.ReportName = 'MCSProductCashCollectionListByCollector';}
+      this.reportModel.ReportName = 'rptMCSProductCashCollectionListByCollector';}
     else if(fValue.rbReportName=='2')
     {
-      this.reportModel.ReportName='MCSProductCashCollectionListByID';
+      this.reportModel.ReportName='rptMCSProductCashCollectionListByID';
     }
     else if(fValue.rbReportName=='3')
     {
-      this.reportModel.ReportName='MCSProductCashCollectionListByMember';
+      this.reportModel.ReportName='rptMCSProductCashCollectionListByMember';
     }
-    else
-    {
-      this.reportModel.ReportName = 'CSTransactionDetailList';
-    }
-
 
 
     this.reportModel.Values.push(
@@ -595,23 +596,15 @@ export class CashCollectionReportByACTypeComponent implements OnInit,OnDestroy {
     );
     
 
-    this.reportModel.Values.push(new ReportKeyValue('AccType', fValue.AccType));
-    if( this.AccDescription!=null)
-    {
-      this.reportModel.Values.push(new ReportKeyValue('AccTypeClass', this.AccDescription));
-    }
-    else{
-      this.reportModel.Values.push(new ReportKeyValue('AccTypeClass', "0"));
-    }
-   if(this.TellerDescription!=null)
-   {
-    this.reportModel.Values.push(new ReportKeyValue('TellerDesc', this.TellerDescription));
-   }
-   else{
-    this.reportModel.Values.push(new ReportKeyValue('TellerDesc', "0"));
-   }
-
-    this.reportModel.Values.push(new ReportKeyValue('Group', fValue.Group));
+     
+    // if( this.AccDescription!=null)
+    // {
+    //   this.reportModel.Values.push(new ReportKeyValue('AccTypeClass', this.AccDescription));
+    // }
+    // else{
+    //   this.reportModel.Values.push(new ReportKeyValue('AccTypeClass', "0"));
+    // }
+    // this.reportModel.Values.push(new ReportKeyValue('Group', fValue.Group));
     // if(this.GroupDescription!=null)
     // {
     //   this.reportModel.Values.push(new ReportKeyValue('GroupDesc', this.GroupDescription));
@@ -619,7 +612,7 @@ export class CashCollectionReportByACTypeComponent implements OnInit,OnDestroy {
     // else{
     //   this.reportModel.Values.push(new ReportKeyValue('GroupDesc',"0"));
     // }
-    this.reportModel.Values.push(new ReportKeyValue('MemNo', fValue.MemNo));
+    //this.reportModel.Values.push(new ReportKeyValue('MemNo', fValue.MemNo));
 
 
 
@@ -631,10 +624,12 @@ export class CashCollectionReportByACTypeComponent implements OnInit,OnDestroy {
      this.reportModel.Values.push(
        new ReportKeyValue('AccClass','0')
      );
+     this.reportModel.Values.push(new ReportKeyValue('AccType', "0"));
    }
    else{
     this.reportModel.Values.push(
       new ReportKeyValue('AccClass', this.AccountClass));
+      this.reportModel.Values.push(new ReportKeyValue('AccType', fValue.AccType));
    }
   //  //AccClassBinding End
 
@@ -651,22 +646,32 @@ export class CashCollectionReportByACTypeComponent implements OnInit,OnDestroy {
   //     // start MemberType binding
          if (this.chbIsAllMemberStatus) {
           this.reportModel.Values.push(
-            new ReportKeyValue('MemberType', '0')
+            new ReportKeyValue('MemberType', '0'));
+            this.reportModel.Values.push(
+              new ReportKeyValue('MemberNo', '0')
+            
           );
         } else {
           this.reportModel.Values.push(
-            new ReportKeyValue('MemType', this.MemType));
+            new ReportKeyValue('MemberType', fValue.MemName));
+            this.reportModel.Values.push(
+              new ReportKeyValue('MemberNo', fValue.MemNo));
         }
   //     //end MemberTypeBinding
 
   // start Teller binding
-              if (this.checkIsAllTellerValue) {
+              if (this.chbIsAllTellerStatus) {
                 this.reportModel.Values.push(
                   new ReportKeyValue('TellerCode', '0')
+                );
+                this.reportModel.Values.push(
+                  new ReportKeyValue('TellerDesc', 'All Teller')
                 );
               } else {
                 this.reportModel.Values.push(
                   new ReportKeyValue('TellerCode', fValue.TellerCode));
+                  this.reportModel.Values.push(
+                    new ReportKeyValue('TellerDesc', this.TellerDescription));
               }
   //end Teller binding
     //   //start Collector
@@ -699,7 +704,7 @@ export class CashCollectionReportByACTypeComponent implements OnInit,OnDestroy {
         this.reportModel.Values.push(
           new ReportKeyValue('RegNo', fValue.GroupCode));
           this.reportModel.Values.push(
-            new ReportKeyValue('RegName',this.GroupDescription ));
+            new ReportKeyValue('RegName',this.GroupDescription));
       
      }
 

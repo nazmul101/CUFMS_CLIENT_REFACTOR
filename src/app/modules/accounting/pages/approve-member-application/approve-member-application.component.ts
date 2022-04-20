@@ -121,6 +121,7 @@ export class ApproveMemberApplicationComponent implements OnInit {
       dataCheck.Memtype = this.memType;
       this.approveMemberApplication(dataCheck);
       console.log("This is data check",selectedCode);
+      this.displayApproveData = false;
     }
     console.log(dataCheck);
   }
@@ -191,6 +192,7 @@ export class ApproveMemberApplicationComponent implements OnInit {
       if (confirm("Do you want to Reject Application??")) {
         this.rejectMemberApplication(dataCheck);
       }
+      this.displayRejectData = false;
     }
     console.log(dataCheck);
   }
