@@ -136,7 +136,7 @@ export class RecordsControlMaintenanceComponent implements OnInit {
   InsertData = () => {
     if(this.RecordsControlForm.value.GLCashCode=='' ||this.RecordsControlForm.value.RecLastNo=='' )
     {
-      this.toastr.warning("Please Fillup The Required Field!")
+      alert("Please Fillup The Required Field!");
       return
     }
     else
@@ -148,22 +148,22 @@ export class RecordsControlMaintenanceComponent implements OnInit {
           this.getAllInformation();
           this.initializeForm();
           this.spinner.hide();
-          this.toastr.success("Information Updated !", "Success");
+          alert("Information Inserted !");
         }, err => {
           this.spinner.hide();
           this.toastr.error("Something Went Wrong !", "Error");
         })
       }
     }
-
-
-    
-
   }
 
   //Update Data 
   UpdateData = () => {
-
+    if(this.RecordsControlForm.value.GLCashCode=='' ||this.RecordsControlForm.value.RecLastNo=='' )
+    {
+      alert("Please Fillup The Required Field!");
+      return
+    }
     if (confirm("Are you sure you want to Update information?")){
     this.spinner.show();
     var formValue = this.RecordsControlForm.value;
@@ -171,7 +171,7 @@ export class RecordsControlMaintenanceComponent implements OnInit {
       this.getAllInformation();
       this.initializeForm();
       this.spinner.hide();
-      this.toastr.success("Information Updated !", "Success");
+      alert("Information Updated !");
     }, err => {
       this.spinner.hide();
       this.toastr.error("Something Went Wrong !", "Error");

@@ -8,17 +8,20 @@ import { HouseKeepingService } from '../../house-keeping.service';
 @Component({
   selector: 'app-parameter-control-maintenance',
   templateUrl: './parameter-control-maintenance.component.html',
-  styleUrls: ['./parameter-control-maintenance.component.css']
+  styleUrls: ['./parameter-control-maintenance.component.css'],
 })
 export class ParameterControlMaintenanceComponent implements OnInit {
-  
   PerameterControlForm: FormGroup;
   dataList = [];
   infoList = [];
   selectedCode: any = [];
-  submitButtonText: string = "Submit";
+  submitButtonText: string = 'Submit';
   submitButtonState: boolean = false;
-  constructor(private houseKeepingService: HouseKeepingService, private spinner: NgxSpinnerService,private toastr: ToastrService) { }
+  constructor(
+    private houseKeepingService: HouseKeepingService,
+    private spinner: NgxSpinnerService,
+    private toastr: ToastrService
+  ) {}
 
   ngOnInit(): void {
     this.GetDropDownData();
@@ -28,8 +31,8 @@ export class ParameterControlMaintenanceComponent implements OnInit {
 
   private initializeForm() {
     this.PerameterControlForm = new FormGroup({
-      AccountTypeClass: new FormControl("",),
-      selectedOptionCode: new FormControl("0"),
+      AccountTypeClass: new FormControl(''),
+      selectedOptionCode: new FormControl('0'),
     });
   }
 
@@ -37,37 +40,54 @@ export class ParameterControlMaintenanceComponent implements OnInit {
 
   GetDropDownData = () => {
     this.spinner.show();
-    this.houseKeepingService.getparameterdropdownvalue().pipe(first()).subscribe((x: any[]) => {
-      this.spinner.hide();
-      this.dataList = x;
-      console.log(this.dataList)
-    }, err => {
-      this.spinner.hide();
-    })
-  }
-
+    this.houseKeepingService
+      .getparameterdropdownvalue()
+      .pipe(first())
+      .subscribe(
+        (x: any[]) => {
+          this.spinner.hide();
+          this.dataList = x;
+          console.log(this.dataList);
+        },
+        (err) => {
+          this.spinner.hide();
+        }
+      );
+  };
 
   //Get all information Parameter type Control
 
   GetallParameterCtrl = () => {
     this.spinner.show();
-    this.houseKeepingService.ParameterCtrlgetAllinfo().pipe(first()).subscribe((x: any[]) => {
-      this.spinner.hide();
-      this.infoList = x;
-      console.log(this.infoList)
-    }, err => {
-      this.spinner.hide();
-    })
-  }
+    this.houseKeepingService
+      .ParameterCtrlgetAllinfo()
+      .pipe(first())
+      .subscribe(
+        (x: any[]) => {
+          this.spinner.hide();
+          this.infoList = x;
+          console.log(this.infoList);
+        },
+        (err) => {
+          this.spinner.hide();
+        }
+      );
+  };
   changeSelectValue = (e) => {
     if (this.PerameterControlForm.value) {
-      let selectedCode = this.dataList.find((x) => x.AccountTypeClass == this.PerameterControlForm.get('AccountTypeClass').value);
+      let selectedCode = this.dataList.find(
+        (x) =>
+          x.AccountTypeClass ==
+          this.PerameterControlForm.get('AccountTypeClass').value
+      );
       if (selectedCode) {
         this.PerameterControlForm.patchValue({
           selectedOptionCode: selectedCode.AccountTypeClass,
-        })
+        });
         this.spinner.show();
-        this.houseKeepingService.getAllAssignedSelectedinfo(Number(selectedCode.AccountTypeClass)).pipe(first())
+        this.houseKeepingService
+          .getAllAssignedSelectedinfo(Number(selectedCode.AccountTypeClass))
+          .pipe(first())
           .subscribe(
             (x: any) => {
               this.spinner.hide();
@@ -75,12 +95,16 @@ export class ParameterControlMaintenanceComponent implements OnInit {
               this.infoList?.map((info: any) => {
                 x.map((item: any) => {
                   if (info?.RecordCode == item?.RecordCode) {
-                    item?.RecordFlag == 1 ? info['RecordFlag'] = true : info['RecordFlag'] = false
-                    item?.FuncFlag == 1 ? info['FuncFlag'] = true : info['FuncFlag'] = false
+                    item?.RecordFlag == 1
+                      ? (info['RecordFlag'] = true)
+                      : (info['RecordFlag'] = false);
+                    item?.FuncFlag == 1
+                      ? (info['FuncFlag'] = true)
+                      : (info['FuncFlag'] = false);
                   }
                 });
                 data.push(info);
-              })
+              });
               this.infoList = data;
             },
             (err) => {
@@ -88,30 +112,34 @@ export class ParameterControlMaintenanceComponent implements OnInit {
             }
           );
         this.selectedCode = selectedCode.AccountTypeClass;
-        this.submitButtonText = "Update";
-      }
-      else {
+        this.submitButtonText = 'Update';
+      } else {
         this.PerameterControlForm.patchValue({
           selectedOptionCode: 0,
           AccountTypeClass: '',
         });
-        this.submitButtonText = "Submit";
+        this.submitButtonText = 'Submit';
       }
     }
-  }
+  };
 
   selectChangeHandler(event: any) {
-    let ChangeSelectedOption = (this.PerameterControlForm.value);
+    let ChangeSelectedOption = this.PerameterControlForm.value;
     if (ChangeSelectedOption) {
       let selectedCode = this.dataList.find(
         (x) => x.AccountTypeClass == ChangeSelectedOption?.selectedOptionCode
       );
       this.PerameterControlForm.patchValue({
         selectedOptionCode: selectedCode.AccountTypeClass,
-        AccountTypeClass: selectedCode.AccountTypeClass == 0 ? '' : selectedCode.AccountTypeClass,
+        AccountTypeClass:
+          selectedCode.AccountTypeClass == 0
+            ? ''
+            : selectedCode.AccountTypeClass,
       });
       this.spinner.show();
-      this.houseKeepingService.getAllAssignedSelectedinfo(Number(selectedCode.AccountTypeClass)).pipe(first())
+      this.houseKeepingService
+        .getAllAssignedSelectedinfo(Number(selectedCode.AccountTypeClass))
+        .pipe(first())
         .subscribe(
           (x: any) => {
             this.spinner.hide();
@@ -119,22 +147,29 @@ export class ParameterControlMaintenanceComponent implements OnInit {
             this.infoList?.map((info: any) => {
               x.map((item: any) => {
                 if (info?.RecordCode == item?.RecordCode) {
-                  item?.RecordFlag == 1 ? info['RecordFlag'] = true : info['RecordFlag'] = false
-                  item?.FuncFlag == 1 ? info['FuncFlag'] = true : info['FuncFlag'] = false
+                  item?.RecordFlag == 1
+                    ? (info['RecordFlag'] = true)
+                    : (info['RecordFlag'] = false);
+                  item?.FuncFlag == 1
+                    ? (info['FuncFlag'] = true)
+                    : (info['FuncFlag'] = false);
                 }
               });
               data.push(info);
-            })
+            });
             this.infoList = data;
           },
           (err) => {
             this.spinner.hide();
           }
         );
-        console.log('selectedCode.AccountTypeClass', selectedCode.AccountTypeClass);
-        
+      console.log(
+        'selectedCode.AccountTypeClass',
+        selectedCode.AccountTypeClass
+      );
+
       this.selectedCode = selectedCode.AccountTypeClass;
-      this.submitButtonText = "Update";
+      this.submitButtonText = 'Update';
     }
   }
 
@@ -164,30 +199,33 @@ export class ParameterControlMaintenanceComponent implements OnInit {
 
   updateHandler = () => {
     if (!this.selectedCode) {
-      this.toastr.warning("No Account is selected !", "Warning");
+      alert('No Account is selected !');
       return;
     }
-    let list = this.infoList;
-    let data = [];
-    list.map((x) => {
-      x?.RecordFlag == true ? x['RecordFlag'] = 1 : x['RecordFlag'] = 0
-      x?.FuncFlag == true ? x['FuncFlag'] = 1 : x['FuncFlag'] = 0
-      x.ControlCode = 2
-      x.ProductCode = this.selectedCode
-      data.push(x);
-    });
-    this.spinner.show();
-    this.houseKeepingService.UpdateSelectedList(data).pipe(first())
-    .subscribe(
-      (x: any) => {
-        this.spinner.hide();
-        this.toastr.success("Information Updated !", "Success");
-      },
-      (err) => {
-        this.spinner.hide();
-      }
-    );
-    console.log('this.infoList====', data)
-  }
-
+    if (confirm('Are you sure you want to Update information?')) {
+      let list = this.infoList;
+      let data = [];
+      list.map((x) => {
+        x?.RecordFlag == true ? (x['RecordFlag'] = 1) : (x['RecordFlag'] = 0);
+        x?.FuncFlag == true ? (x['FuncFlag'] = 1) : (x['FuncFlag'] = 0);
+        x.ControlCode = 2;
+        x.ProductCode = this.selectedCode;
+        data.push(x);
+      });
+      this.spinner.show();
+      this.houseKeepingService
+        .UpdateSelectedList(data)
+        .pipe(first())
+        .subscribe(
+          (x: any) => {
+            this.spinner.hide();
+            this.toastr.success('Information Updated !', 'Success');
+          },
+          (err) => {
+            this.spinner.hide();
+          }
+        );
+      console.log('this.infoList====', data);
+    }
+  };
 }
