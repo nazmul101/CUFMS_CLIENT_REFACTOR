@@ -49,7 +49,7 @@ export class YeGlTransactionsListComponent implements OnInit {
     private gLYearTransactionListReportService:GLYearTransactionListReportService,
 
   ) { 
-    this.reportModel.ReportName = 'Your Report Name';
+    this.reportModel.ReportName = 'rptGLYearEndTransactionDetailList';
     this.reportModel.Values = [];
   }
   ngOnInit(): void {
@@ -75,7 +75,7 @@ this.gLYearTransactionListReportService.GetInputHelpData().pipe(first()).subscri
   this.GLYearTransactionList.controls['IssueFromDate'].setValue(data.ProcessDate)
 });
 
-  }
+}
   public getReportToken = () => {
 
     this.spinner.show();
@@ -100,9 +100,9 @@ this.gLYearTransactionListReportService.GetInputHelpData().pipe(first()).subscri
     var fValue = this.GLYearTransactionList.value;
     this.reportModel.Values = [];
   
-    // this.reportModel.Values.push(
-    //   new ReportKeyValue('fDate1', this.fromDate1)
-    // );
+    this.reportModel.Values.push(
+      new ReportKeyValue('fDate', fValue.IssueFromDate)
+    );
 
 
     console.log(this.reportModel.Values);

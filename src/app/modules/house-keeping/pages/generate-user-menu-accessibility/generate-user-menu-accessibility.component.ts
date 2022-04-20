@@ -11,7 +11,6 @@ import { ToastrService } from 'ngx-toastr';
   styleUrls: ['./generate-user-menu-accessibility.component.css'],
 })
 export class GenerateUserMenuAccessibilityComponent implements OnInit {
-
   allMenuList: any = [];
   allUserMenuList: any = [];
   userlist = [];
@@ -20,13 +19,13 @@ export class GenerateUserMenuAccessibilityComponent implements OnInit {
   selectedCode: any = null;
   selectedModule: any = null;
   MenuAccessibilityControlForm: FormGroup;
-  submitButtonText: string = "Save";
+  submitButtonText: string = 'Save';
 
   constructor(
     private houseKeepingService: HouseKeepingService,
     private spinner: NgxSpinnerService,
     private toastr: ToastrService
-  ) { }
+  ) {}
 
   ngOnInit(): void {
     this.GetUserList();
@@ -61,16 +60,16 @@ export class GenerateUserMenuAccessibilityComponent implements OnInit {
   GetSelectedMenuesByModuleId = (id) => {
     this.spinner.show();
     this.houseKeepingService
-      .GetSelectedMenuesByModuleId(this.selectedCode,id)
+      .GetSelectedMenuesByModuleId(this.selectedCode, id)
       .pipe(first())
       .subscribe(
         (x: any) => {
           this.spinner.hide();
           x.map((menu: any) => {
-            if(menu?.IsAssigned){
-              menu['UserId'] = this.selectedCode
-            }else{
-              menu['UserId'] = null
+            if (menu?.IsAssigned) {
+              menu['UserId'] = this.selectedCode;
+            } else {
+              menu['UserId'] = null;
             }
           });
           this.allMenuList = x;
@@ -82,19 +81,14 @@ export class GenerateUserMenuAccessibilityComponent implements OnInit {
   };
 
   //getAllMenuList
- 
-
- 
-
-  
 
   //module select handler
-  selectModuleHandler = async(e) => {
+  selectModuleHandler = async (e) => {
     let target = e.target.value;
     this.selectedModule = target;
     await this.GetSelectedMenuesByModuleId(this.selectedModule);
-  }
-  
+  };
+
   changeSelectValue = (e) => {
     if (e.target.value) {
       let selectedCode = this.userlist.find(
@@ -140,7 +134,7 @@ export class GenerateUserMenuAccessibilityComponent implements OnInit {
       .subscribe(
         (x: any) => {
           this.spinner.hide();
-          
+
           this.modulelist = x;
           console.log(this.modulelist);
         },
@@ -150,14 +144,13 @@ export class GenerateUserMenuAccessibilityComponent implements OnInit {
       );
   };
 
-  
   allMarkHandler = () => {
     if (!this.selectedCode) {
-      this.toastr.warning("No User is selected !", "Warning");
+      this.toastr.warning('No User is selected !', 'Warning');
       return;
     }
     if (!this.selectedModule) {
-      this.toastr.warning("No Module is selected !", "Warning");
+      this.toastr.warning('No Module is selected !', 'Warning');
       return;
     }
     let data = [];
@@ -170,11 +163,11 @@ export class GenerateUserMenuAccessibilityComponent implements OnInit {
 
   allUnMarkHandler = () => {
     if (!this.selectedCode) {
-      this.toastr.warning("No User is selected !", "Warning");
+      this.toastr.warning('No User is selected !', 'Warning');
       return;
     }
     if (!this.selectedModule) {
-      this.toastr.warning("No Module is selected !", "Warning");
+      this.toastr.warning('No Module is selected !', 'Warning');
       return;
     }
     let data = [];
@@ -208,28 +201,32 @@ export class GenerateUserMenuAccessibilityComponent implements OnInit {
 
   updateHandler = () => {
     if (!this.selectedCode) {
-      this.toastr.warning("No User is selected !", "Warning");
+      alert('No User is selected !');
       return;
     }
     if (!this.selectedModule) {
-      this.toastr.warning("No Module is selected !", "Warning");
+      alert('No Module is selected !');
       return;
     }
-
-    let formData = this.allMenuList.filter((x)=>x.IsAssigned==true);
-    this.spinner.show();
-    this.houseKeepingService.AssignMenuToUser(formData, Number(this.selectedCode),  Number(this.selectedModule)).pipe(first())
-    .subscribe(
-      (x: any) => {
-        this.spinner.hide();
-        this.toastr.success("Permission Updated !", "Success");
-      },
-      (err) => {
-        this.spinner.hide();
-      }
-    );
+    if (confirm('Are you sure you want update data?')) {
+      let formData = this.allMenuList.filter((x) => x.IsAssigned == true);
+      this.spinner.show();
+      this.houseKeepingService
+        .AssignMenuToUser(
+          formData,
+          Number(this.selectedCode),
+          Number(this.selectedModule)
+        )
+        .pipe(first())
+        .subscribe(
+          (x: any) => {
+            this.spinner.hide();
+            alert('Permission Updated !');
+          },
+          (err) => {
+            this.spinner.hide();
+          }
+        );
+    }
   };
 }
-
-
-

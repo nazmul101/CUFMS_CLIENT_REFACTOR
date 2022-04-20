@@ -145,32 +145,36 @@ export class AccountTypeMaintenanceComponent implements OnInit, OnDestroy {
   }
 
   public onUpdate() {
-    this.spinner.show();
-    var fValue = this.accountTypeForm.value;
-    fValue.AccCertNo=fValue.AccCertNo?1:0;
-    fValue.AccDivident=fValue.AccDivident?1:0;
-    this.accountTypeService.update(fValue).pipe(takeUntil(this.destroy$)).subscribe(res => {
-      if (res.Success) {
+    if (confirm('Are you sure you want to Update information?')){
+      this.spinner.show();
+      var fValue = this.accountTypeForm.value;
+      fValue.AccCertNo=fValue.AccCertNo?1:0;
+      fValue.AccDivident=fValue.AccDivident?1:0;
+      this.accountTypeService.update(fValue).pipe(takeUntil(this.destroy$)).subscribe(res => {
+        if (res.Success) {
+          this.spinner.hide();
+          alert("Information Updated !");
+        }
+      }, err => {
         this.spinner.hide();
-        this.toaster.success("Information Updated !", "Success");
-      }
-    }, err => {
-      this.spinner.hide();
-      this.toaster.error("Something Went Wrong !", "Error");
-    });
+        this.toaster.error("Something Went Wrong !", "Error");
+      });
+    }
   }
 
   public updateMiscellaneousAcc() {
-    this.spinner.show();
-    this.accountTypeService.updateMiscellaneousAcc().pipe(takeUntil(this.destroy$)).subscribe(res => {
-      if (res.Success) {
+    if (confirm('Are you sure you want to save information?')){
+      this.spinner.show();
+      this.accountTypeService.updateMiscellaneousAcc().pipe(takeUntil(this.destroy$)).subscribe(res => {
+        if (res.Success) {
+          this.spinner.hide();
+          alert("Information Updated !");
+        }
+      }, err => {
         this.spinner.hide();
-        this.toaster.success("Information Updated !", "Success");
-      }
-    }, err => {
-      this.spinner.hide();
-      this.toaster.error("Something Went Wrong !", "Error");
-    });
+        this.toaster.error("Something Went Wrong !", "Error");
+      });
+    }
   }
 
   ngOnDestroy(): void {

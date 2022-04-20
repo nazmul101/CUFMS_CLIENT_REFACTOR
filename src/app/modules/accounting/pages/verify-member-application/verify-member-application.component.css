@@ -40,7 +40,7 @@
 }
 
 .buttons .btn {
-  padding: 8px 35px !important;
+  padding: 4px 30px !important;
   transition: 0.7s ease-in;
   background: #0069AA;
   color: #fff;
@@ -49,6 +49,11 @@
 .buttons .btn:focus {
   outline: none !important;
   box-shadow: none !important;
+}
+.infoTable{
+  min-height: 200px;
+  max-height: 450px;
+  overflow-y: auto;
 }
 
 .infoTable .btn-verify {
@@ -81,5 +86,5 @@
 .no__data{
   margin-top: 15%;
   font-family: 'Passion One', cursive;
-  font-size: 5rem;
+  font-size: 3rem;
 }

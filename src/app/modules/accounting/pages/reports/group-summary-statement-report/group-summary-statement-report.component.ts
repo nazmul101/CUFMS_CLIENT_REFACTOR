@@ -42,7 +42,9 @@ export class GroupSummaryStatementReportComponent implements OnInit, OnDestroy {
     public datepipe: DatePipe,
     private loanInfoReportService: LoanInfoReportService
   ) {
-    this.reportModel.ReportName = 'GroupSummaryStatement';
+    // this.reportModel.ReportName = 'GroupSummaryStatement';
+    this.reportModel.ReportName = 'rptGroupSummaryStatement';
+
     this.reportModel.Values = [];
   }
 
