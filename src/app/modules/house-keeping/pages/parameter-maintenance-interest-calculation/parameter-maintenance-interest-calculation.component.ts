@@ -165,7 +165,7 @@ export class ParameterMaintenanceInterestCalculationComponent implements OnInit 
   submitData(){
     if(this.InterestCalculationForm.value.AccTypeCode=='')
     {
-      this.toastr.warning("Please Select An Account Type!")
+      alert("Please Select An Account Type!")
     }
     if(confirm("Are you you want to submit information?")){
       this.inputData.AccType = this.InterestCalculationForm.value.AccTypeCode;
@@ -212,7 +212,7 @@ export class ParameterMaintenanceInterestCalculationComponent implements OnInit 
       this.houseKeepingService.InsertInterestCalculationData(this.inputData).pipe(first()).subscribe((x:any)=>{
         if(x==1){
           this.ngOnInit();
-          this.toastr.success("Data Submitted Successfully.!", "Success");
+          alert("Data Submitted Successfully.!");
         }
         else{
           this.toastr.error("Error Data didn't submitted!", "Error");

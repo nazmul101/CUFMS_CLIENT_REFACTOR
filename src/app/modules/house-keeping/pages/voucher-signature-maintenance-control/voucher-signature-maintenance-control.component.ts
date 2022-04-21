@@ -103,31 +103,28 @@ export class VoucherSignatureMaintenanceControlComponent implements OnInit {
     {
       if(this.SmsDdlForm.value.SelectedOptionCode==0)
       {
-        this.toastr.warning("Please Select Function Option");
+        alert("Please Select Function Option");
         return;
       }
       if(this.SmsDdlForm.invalid)
       {
-        this.toastr.warning('Please Fillup the Required Field ')
+        alert('Please Fillup the Required Field ')
         return;
       }
-     //var writeFlag=this.WriteFlag;
-
       var fValue=this.SmsDdlForm.value;
-      //fValue.WriteFlag=this.WriteFlag;
       console.log(fValue);
       this.spinner.show();
       this.voucherSignatureMaintenanceService.UpdateAllInformation(fValue).pipe(takeUntil(this.destroy$)).subscribe((data:any)=>
       {
         this.spinner.hide();
+        console.log("This is data")
         if (data != 0) {
-          this.toastr.success("Data updated successfully");
+          alert("Data updated successfully");
           //location.reload();
           this.initializeForm();
-
         }
         else{
-          this.toastr.error("Data didn\'t updated.")
+          alert("Data didn\'t updated.")
         }
       })
 

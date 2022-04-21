@@ -16,7 +16,8 @@ import { ParameterMainGLedgerService } from 'src/app/services/parameter-maintena
 })
 export class ParameterMaintenanceGledgerComponent implements OnInit {
   private destroy$: Subject<void> = new Subject<void>();
-  public inputHelpData: ParameterMainGLedgerInputHelp = new ParameterMainGLedgerInputHelp();
+  public inputHelpData: ParameterMainGLedgerInputHelp =
+    new ParameterMainGLedgerInputHelp();
   parameterMaintenanceGLedgerControlForm: FormGroup;
 
   constructor(
@@ -47,23 +48,24 @@ export class ParameterMaintenanceGledgerComponent implements OnInit {
   }
 
   public onUpdate() {
-    this.spinner.show();
-    var fValue = this.parameterMaintenanceGLedgerControlForm.value;
-
-    this.parameterMainGLedgerService
-      .update(fValue)
-      .pipe(takeUntil(this.destroy$))
-      .subscribe(
-        (res) => {
-          if (res.Success) {
+    if (confirm('Are you sure you want to Update information?')) {
+      this.spinner.show();
+      var fValue = this.parameterMaintenanceGLedgerControlForm.value;
+      this.parameterMainGLedgerService
+        .update(fValue)
+        .pipe(takeUntil(this.destroy$))
+        .subscribe(
+          (res) => {
+            if (res.Success) {
+              this.spinner.hide();
+              alert('Information Updated !');
+            }
+          },
+          (err) => {
             this.spinner.hide();
-            this.toaster.success('Information Updated !', 'Success');
+            this.toaster.error('Something Went Wrong !', 'Error');
           }
-        },
-        (err) => {
-          this.spinner.hide();
-          this.toaster.error('Something Went Wrong !', 'Error');
-        }
-      );
+        );
+    }
   }
 }

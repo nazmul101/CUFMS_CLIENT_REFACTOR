@@ -97,7 +97,7 @@ public getTableReportData(){
   // Loan Rejected Note data Insert and Update 
   saveOrUpdate = () => {
     if (this.RejectedCodeForm.value.LRejectDescription == '') {
-      this.toastr.warning('You Must Fillup Description Field !', 'Warning');
+      alert('You Must Fillup Description Field !');
     }else{
     this.spinner.show();
     var formValue=this.RejectedCodeForm.value;
@@ -105,6 +105,7 @@ public getTableReportData(){
       formValue.LRejectCode=0;
     this.houseKeepingService.insert('RejectCode', formValue).pipe(first()).subscribe((x:LoanRejectedCode[]) => {
       this.getDataList()
+      alert("Data saved successfully")
       this.initializeForm();
       this.spinner.hide();
     }, err => {

@@ -115,7 +115,7 @@ export class NationalityCodeComponent implements OnInit {
   //Insert and Update Nationality code
   saveOrUpdate = () => {
     if (this.NationalityCodeForm.value.NationalityDescription == '') {
-      this.toastr.warning('You Must Fillup Description Field !', 'Warning');
+      alert('You Must Fillup Description Field !');
     } else{
     this.spinner.show();
     var formValue = this.NationalityCodeForm.value;
@@ -126,6 +126,7 @@ export class NationalityCodeComponent implements OnInit {
       .subscribe(
         (x: NationalityCode[]) => {
           this.getDataList();
+          alert("Data Saved Succesfully")
           this.initializeForm();
           this.spinner.hide();
         },

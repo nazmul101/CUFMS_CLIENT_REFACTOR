@@ -74,7 +74,7 @@ export class AutoVoucherPrintComponent implements OnInit,OnDestroy {
     var fValue=this.setupForm.value.selectedItems;
     this.pService.UpdateAutoVoucherPrint(fValue).pipe(takeUntil(this.destroy$)).subscribe((data) => {
       this.spinner.hide();
-      this.toaster.success('Data updated successfully');
+      alert('Data updated successfully');
     });
   }
 

@@ -97,7 +97,7 @@ public getTableReportData(){
 
   saveOrUpdate = () => {
     if (this.MemberVerifyCodeForm.value.MVerifyDescription == '') {
-      this.toastr.warning('You Must Fillup Description Field !', 'Warning');
+      alert('You Must Fillup Description Field !');
     } else{
 
     this.spinner.show();
@@ -106,6 +106,7 @@ public getTableReportData(){
       formValue.MVerifyCode=0;
     this.houseKeepingService.insert('MemberVerifyCode', formValue).pipe(first()).subscribe((x:MemberVerifyCode[]) => {
       this.getDataList();
+      alert("Data Successfully Saved");
       this.initializeForm();
       this.spinner.hide();
     }, err => {

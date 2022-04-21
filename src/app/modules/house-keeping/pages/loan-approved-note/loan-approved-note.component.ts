@@ -97,16 +97,15 @@ public getTableReportData(){
 
   saveOrUpdate = () => {
     if (this.ApproveCodeForm.value.LApproveDescription == '') {
-      this.toastr.warning('You Must Fillup Description Field !', 'Warning');
+      alert('You Must Fillup Description Field !');
     } else{
-
-   
     this.spinner.show();
     var formValue=this.ApproveCodeForm.value;
     if(formValue.LApproveCode=="")
       formValue.LApproveCode=0;
     this.houseKeepingService.insert('LoanApprovedCode', formValue).pipe(first()).subscribe((x:LoanApproveCode[]) => {
       this.getDataList();
+      alert("Data Saved Successfully");
       this.initializeForm();
       this.spinner.hide();
     }, err => {

@@ -2,13 +2,18 @@ import { Component, OnInit } from '@angular/core';
 import { FormControl, FormGroup } from '@angular/forms';
 import { ToastrService } from 'ngx-toastr';
 import { NgxSpinnerService } from 'ngx-spinner';
-import { first } from 'rxjs/operators';
+import { first, takeUntil } from 'rxjs/operators';
 import { AccountTypeClassModel } from './../../../../Models/HoseKeepingModel';
 import { AccountingService } from './../../../services/accounting.service';
 import { select, Store } from '@ngrx/store';
 import { IApplicationCommonModel } from 'src/app/Models/Common.model';
 import { getCommonData } from 'src/app/selector/user.selectors';
 import { Router } from '@angular/router';
+import { SafeResourceUrl, DomSanitizer } from '@angular/platform-browser';
+import { Subject } from 'rxjs';
+import { ReportCommonModel, ReportKeyValue } from 'src/app/Models/report-common.model';
+import { ReportCommonService } from 'src/app/services/report-common.service';
+import { environment } from 'src/environments/environment';
 
 @Component({
   selector: 'app-account-to-account-balance-transfer',
@@ -24,12 +29,19 @@ export class AccountToAccountBalanceTransferComponent implements OnInit {
   GLCreditCode: string = '';
   ProcessDate: string = '';
   commonData: IApplicationCommonModel;
+  private destroy$: Subject<void> = new Subject<void>();
+  private reportModel: ReportCommonModel = new ReportCommonModel();
+
+  iFrameUrl: SafeResourceUrl;
+  displayIFrame = false;
   constructor(
     private AccountingService: AccountingService,
     private spinner: NgxSpinnerService,
     private toastr: ToastrService,
     private store: Store,
     private router: Router,
+    private sanitizer: DomSanitizer,
+    private aService: ReportCommonService,
   ) { }
 
   ngOnInit(): void {
@@ -150,9 +162,11 @@ export class AccountToAccountBalanceTransferComponent implements OnInit {
     }
 
     this.AccountingService.ProcessAccountBalanceTransfer(ProcerssData).pipe(first()).subscribe((x: any) => {
-      this.initializeForm();
       console.log('x',x)
-      this.toastr.success("Process Done !", "Success");
+      if(x==1){
+        this.toastr.success("Process Done !", "Success");
+      }
+
       this.spinner.hide();
     }, err => {
       this.spinner.hide();
@@ -172,9 +186,10 @@ export class AccountToAccountBalanceTransferComponent implements OnInit {
       GLDebitCode: this.GLDebitCode,
       GLCreditCode: this.GLCreditCode,
     }
-
+    console.log(ProcerssData);
     this.AccountingService.PostAccountBalanceTransfer(ProcerssData).pipe(first()).subscribe((x: any) => {
-      if(x==1){
+      console.log(x);
+      if(x.Success==true){
         this.initializeForm();
         console.log('x',x)
         this.toastr.success("Transaction Succesfully done !", "Success");
@@ -218,4 +233,42 @@ export class AccountToAccountBalanceTransferComponent implements OnInit {
   exitPage(){
     this.router.navigate(['accounting/']);
   }
+
+  private setParameter(): void {
+    this.reportModel.ReportName = 'rptCsAccountBalanceTrfList';
+
+    var fValue = this.AccountBalanceTransfer.value;
+    this.reportModel.Values = [];
+
+    this.reportModel.Values.push(
+      new ReportKeyValue('ProcessDate', this.commonData.ProcessDate)
+    );
+  }
+
+  public getReportToken = () => {
+    this.setParameter();
+    this.spinner.show();
+    this.displayIFrame = true;
+    console.log(this.reportModel);
+    this.aService
+      .getReportToken(this.reportModel)
+      .pipe(takeUntil(this.destroy$))
+      .subscribe(
+        (x) => {
+          this.setIframe(x);
+          this.spinner.hide();
+        },
+        (err) => {
+          this.spinner.hide();
+        }
+      );
+  };
+  private setIframe = (x: any) => {
+    var frame = document.querySelector('iframe');
+    frame.contentWindow.postMessage('message', '*');
+
+    var iFramePath = environment.reportUrl + 'id=' + x.id + '&token=' + x.token;
+
+    this.iFrameUrl = this.sanitizer.bypassSecurityTrustResourceUrl(iFramePath);
+  };
 }

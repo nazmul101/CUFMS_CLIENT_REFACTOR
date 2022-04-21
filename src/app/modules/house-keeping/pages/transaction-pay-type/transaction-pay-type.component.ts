@@ -159,6 +159,7 @@ export class TransactionPayTypeComponent implements OnInit {
       this.houseKeepingService.insert('PayTypeMaintenance', formValue).pipe(first()).subscribe((x:TransactionPayTypeMaintenanceModel[]) => {
         this.dataTransactionPayType = [];
         this.getDataList();
+        alert("Data saved successfully");
         this.initializeForm();
         this.spinner.hide();
       }, err => {
@@ -171,7 +172,7 @@ export class TransactionPayTypeComponent implements OnInit {
     this.spinner.show();
     var formValue = this.TransactionPayTypeMaintenanceForm.value;
     if(formValue.PayMode==''){
-      this.toastr.error("Please Select Pay Mode", "Error");
+      alert("Please Select Pay Mode");
       this.spinner.hide();
     }
     else{
@@ -179,6 +180,7 @@ export class TransactionPayTypeComponent implements OnInit {
       this.houseKeepingService.update('PayTypeMaintenance', formValue).pipe(first()).subscribe((x:TransactionPayTypeMaintenanceModel[]) => {
         this.dataTransactionPayType = [];
         this.getDataList();
+        alert("Data update succeddfully");
         this.initializeForm();
         this.spinner.hide();
       }, err => {

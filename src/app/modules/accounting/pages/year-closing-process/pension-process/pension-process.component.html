@@ -1,6 +1,6 @@
 <app-accounting-wrapper>
     <form [formGroup]='setupForm' novalidate class="form-horizontal">
-  
+
       <div class="row">
         <div class="col-xl-8 col-md-8">
           <div class="card">
@@ -70,7 +70,7 @@
                 <div class="form-group col-md-6">
                     <input type="text" formControlName="VoucherNo" class="form-control mt-0 pt-0">
                 </div>
-            
+
               </div>
 
 
@@ -91,15 +91,24 @@
         </div>
 
       </div>
-  
-  
+
+
       <div class="buttons">
         <button type="button" (click)="onCalculation()" class="btn btn-primary">Calculation</button>
+        <button type="button" (click)="setParameter1()" class="btn btn-primary" style="margin-left: 20px;">View - Summary</button>
+        <button type="button" (click)="setParameter2()" class="btn btn-primary" style="margin-left: 20px;">View - Detail</button>
         <button type="button" (click)="onPost()" class="btn btn-primary" style="margin-left: 20px;">Post</button>
         <button type="button" (click)="onReversePost()" class="btn btn-primary" style="margin-left: 20px;">Post -
           Reverse</button>
       </div>
     </form>
-  
-  
+
+  <iframe
+    [src]="iFrameUrl"
+    *ngIf="displayIFrame"
+    class="iframeStyle"
+    id="reportIFrame"
+    scrolling="no"
+  >
+  </iframe>
   </app-accounting-wrapper>

@@ -60,7 +60,7 @@ export class CreateLogoImageComponent implements OnInit {
     formData.append('File', this.fileToUpload);
     this.housekeepingService.CreateLogoSubmitData(formData).pipe(first()).subscribe((x:any)=>{
       if(x==1){
-        this.toaster.success('Image uploaded successfully.');
+        alert('Image uploaded successfully.');
         this.ngOnInit();
       }
       else{

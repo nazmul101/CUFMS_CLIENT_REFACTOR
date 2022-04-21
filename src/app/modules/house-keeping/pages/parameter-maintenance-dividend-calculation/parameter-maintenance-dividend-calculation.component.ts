@@ -120,7 +120,7 @@ export class ParameterMaintenanceDividendCalculationComponent implements OnInit 
 
   submitData(){
     if(this.DividendCalculationForm.value.AccType==0){
-      this.toastr.error("Please Select Account Type!", "Error");
+      alert("Please Select Account Type!");
     }
     else{
       if(confirm("Are you you want to submit information?")){
@@ -168,10 +168,10 @@ export class ParameterMaintenanceDividendCalculationComponent implements OnInit 
         this.houseKeepingService.InsertInterestCalculationData(this.inputData).pipe(first()).subscribe((x:any)=>{
           if(x==1){
             this.ngOnInit();
-            this.toastr.success("Data Submitted Successfully.!", "Success");
+            alert("Data Submitted Successfully.!");
           }
           else{
-            this.toastr.error("Error Data didn't submitted!", "Error");
+            alert("Error Data didn't submitted!");
           }
           this.spinner.hide();
         }, err => {
