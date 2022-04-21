@@ -67,7 +67,7 @@ export class ParameterMaintenanceRebateCalculationComponent implements OnInit {
   }
   submitData(){
     if(this.RebateCalculationForm.value.AccType==0){
-      this.toastr.error("Please Select Account Type!", "Error");
+      alert("Please Select Account Type!");
     }
     else{
       if(confirm("Are you you want to submit information?")){
@@ -96,10 +96,10 @@ export class ParameterMaintenanceRebateCalculationComponent implements OnInit {
         this.houseKeepingService.RebateCalculationUpdateData(data).pipe(first()).subscribe((x:any)=>{
           if(x==1){
             this.ngOnInit();
-            this.toastr.success("Data Submitted Successfully.!", "Success");
+            alert("Data Submitted Successfully.!");
           }
           else{
-            this.toastr.error("Error Data didn't submitted!", "Error");
+            alert("Error Data didn't submitted!");
           }
         })
       }
@@ -138,7 +138,7 @@ export class ParameterMaintenanceRebateCalculationComponent implements OnInit {
     this.houseKeepingService.RebateGLCodeChange(this.RebateCalculationForm.value.RebateGlDrCode).pipe(first()).subscribe((x:any)=>{
       if(x.DebitGLCodeDescription=="" || x.DebitGLCodeDescription==null){
         this.RebateCalculationForm.controls['RebateGlDrDesc'].setValue("");
-        this.toastr.error("Invalid GL Code!", "Error");
+        alert("Invalid GL Code!");
       }
       else{
         this.RebateCalculationForm.controls['RebateGlDrCode'].setValue(x.DebitGLCode);

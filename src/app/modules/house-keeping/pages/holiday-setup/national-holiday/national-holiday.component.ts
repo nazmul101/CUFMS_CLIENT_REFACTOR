@@ -80,22 +80,41 @@ export class NationalHolidayComponent implements OnInit,OnDestroy {
     this.destroy$.complete();
   }
 
+  dateChecker(){
+    var opDate = this.inputHelpData.ApplicationDate;
+    var arrOpDate = opDate.split('/');
+    var fOpDate = arrOpDate[2]+'-'+arrOpDate[1]+'-'+arrOpDate[0];
+    var arrPros = new Date(fOpDate);
+    var value = new Date(this.setupForm.value.HolidayDate);
+    console.log("opdate", opDate);
+    console.log("value", value)
+    if(value<arrPros){
+      alert("Previous Date Not Accepted");
+      this.ngOnInit();
+      return;
+    }
+  }
+
   ViewList():void{
     this.ShowList=true;
     this.getHolidayList();
   }
 
   SaveOrUpdate():void{
-    if (this.setupForm.invalid) {
-      this.toaster.warning('Please fill all the required field!');
+    if (this.setupForm.value.HolType == 0) {
+      alert('Please Select Holiday Type!');
+      return;
+    }
+    else if(this.setupForm.value.HolNote == '' || this.setupForm.value.HolType == 0){
+      alert('Please Enter Holiday Note!');
       return;
     }
     this.spinner.show();
     var fValue = this.setupForm.value;
     this.pService.SubmitNationalHoliday(fValue).pipe(takeUntil(this.destroy$)).subscribe((data) => {
         this.spinner.hide();
-        this.toaster.success('Data updated successfully');
-        this.initializeForm();
+        alert('Data updated successfully');
+        this.ngOnInit();
         this.ViewList();
       });
   }

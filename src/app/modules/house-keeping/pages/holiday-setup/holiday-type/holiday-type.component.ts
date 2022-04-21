@@ -1,5 +1,10 @@
 import { Component, OnDestroy, OnInit } from '@angular/core';
-import { FormBuilder, FormControl, FormGroup, Validators } from '@angular/forms';
+import {
+  FormBuilder,
+  FormControl,
+  FormGroup,
+  Validators,
+} from '@angular/forms';
 import { NgxSpinnerService } from 'ngx-spinner';
 import { ToastrService } from 'ngx-toastr';
 import { Subject } from 'rxjs';
@@ -8,24 +13,24 @@ import { SelectListFilter } from 'src/app/filters/select-list-filter';
 import { IdDescription } from 'src/app/interfaces/id-description';
 import { HolidaySetupService } from '../../../services/holiday-setup.service';
 
-
 @Component({
   selector: 'app-holiday-type',
   templateUrl: './holiday-type.component.html',
-  styleUrls: ['./holiday-type.component.css']
+  styleUrls: ['./holiday-type.component.css'],
 })
-export class HolidayTypeComponent implements OnInit,OnDestroy {
-
-  public dataList: IdDescription[]=[];
+export class HolidayTypeComponent implements OnInit, OnDestroy {
+  public dataList: IdDescription[] = [];
   setupForm: FormGroup;
   private destroy$: Subject<void> = new Subject<void>();
   ShowList: boolean = false;
-  submitButtonText:string="Submit";
-  
-  constructor(private pService: HolidaySetupService, 
+  submitButtonText: string = 'Submit';
+
+  constructor(
+    private pService: HolidaySetupService,
     private spinner: NgxSpinnerService,
     private fb: FormBuilder,
-    private toaster: ToastrService) { }
+    private toaster: ToastrService
+  ) {}
 
   ngOnInit(): void {
     this.initializeForm();
@@ -36,13 +41,16 @@ export class HolidayTypeComponent implements OnInit,OnDestroy {
     this.setupForm = this.fb.group({
       HolidayTypeCode: new FormControl(''),
       HolType: new FormControl(''),
-      HolTypeDescription: new FormControl('', [Validators.required])
+      HolTypeDescription: new FormControl('', [Validators.required]),
     });
   }
 
   private getDataList(): void {
     this.spinner.show();
-    this.pService.GetHolidayTypes().pipe(takeUntil(this.destroy$)).subscribe((data) => {
+    this.pService
+      .GetHolidayTypes()
+      .pipe(takeUntil(this.destroy$))
+      .subscribe((data) => {
         this.dataList = data;
         this.spinner.hide();
       });
@@ -53,31 +61,39 @@ export class HolidayTypeComponent implements OnInit,OnDestroy {
     this.destroy$.complete();
   }
 
-  ViewList():void{
-    this.ShowList=true;
+  ViewList(): void {
+    this.ShowList = true;
   }
 
   onTypeChange(value: number): any {
-    var item= new SelectListFilter().getItem(this.dataList,value);
-    this.setupForm.controls['HolidayTypeCode'].setValue(item!=null?item.Id:value);
-    this.setupForm.controls['HolType'].setValue(item!=null?item.Id.toString():'');
+    var item = new SelectListFilter().getItem(this.dataList, value);
+    this.setupForm.controls['HolidayTypeCode'].setValue(
+      item != null ? item.Id : value
+    );
+    this.setupForm.controls['HolType'].setValue(
+      item != null ? item.Id.toString() : ''
+    );
     this.setupForm.controls['HolTypeDescription'].setValue(item.Description);
-    this.submitButtonText=item!=null?"Update":"Save";
+    this.submitButtonText = item != null ? 'Update' : 'Save';
   }
 
-  SaveOrUpdate():void{
+  SaveOrUpdate(): void {
     if (this.setupForm.invalid) {
-      this.toaster.warning('Please fill all the required field!');
+      alert('Please fill all the required field!');
       return;
     }
-    this.spinner.show();
-    var fValue = this.setupForm.value;
-    this.pService.Submit(fValue).pipe(takeUntil(this.destroy$)).subscribe((data) => {
-        this.spinner.hide();
-        this.toaster.success('Data updated successfully');
-        this.getDataList();
-        this.initializeForm();
-      });
+    if (confirm('Are You Sure Want To Save Information?')) {
+      this.spinner.show();
+      var fValue = this.setupForm.value;
+      this.pService
+        .Submit(fValue)
+        .pipe(takeUntil(this.destroy$))
+        .subscribe((data) => {
+          this.spinner.hide();
+          alert('Data updated successfully');
+          this.getDataList();
+          this.initializeForm();
+        });
+    }
   }
-
 }

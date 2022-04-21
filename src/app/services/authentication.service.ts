@@ -25,9 +25,12 @@ export class AuthenticationService {
       localStorage.setItem('token', token);
   }
 
-  public Logout()
-  {
+  public Logout(){
       localStorage.removeItem('token');
+  }
+
+  public RemoveBackendToken(){
+    return this.httpClient.get<any>(createUrl("Account/LogOff")).pipe(retry(1));
   }
 
   public IsAuthenticated()

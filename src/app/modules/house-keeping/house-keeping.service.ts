@@ -5,6 +5,8 @@ import { retry, catchError } from 'rxjs/operators';
 
 import { createUrl } from '../../utility/common';
 import { UserMenu, UserInfo } from '../Models/commonModels';
+import { environment } from 'src/environments/environment';
+import { ILockedUser } from 'src/app/Models/locked-user.model';
 @Injectable({
   providedIn: 'root',
 })
@@ -41,6 +43,15 @@ export class HouseKeepingService {
   public getDataList(data) {
     return this.httpClient.get(createUrl(`HouseKeeping/${data}/getall`));
   }
+
+  public GetLockedUsers() {
+    return this.httpClient.get<ILockedUser[]>(environment.baseUrl+"Accounting/DayEndProcess/GetLockedUsers");
+  }
+
+  public UnlockUser(id:number) {
+    return this.httpClient.get<any>(environment.baseUrl+"Account/UnlockUser?id="+id);
+  }
+  
 
   public insert(data, body) {
     return this.httpClient.post(createUrl(`HouseKeeping/${data}/Insert`), body);

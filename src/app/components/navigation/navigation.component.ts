@@ -6,6 +6,7 @@ import { Store, select } from '@ngrx/store';
 import * as UserActions from '../../actions/user.actions';
 import * as UserSelectors from '../../selector/user.selectors';
 import { Subject } from 'rxjs';
+import { AuthenticationService } from 'src/app/services/authentication.service';
 
 @Component({
   selector: 'app-navigation',
@@ -19,6 +20,7 @@ export class NavigationComponent implements OnInit {
   commonData : IApplicationCommonModel;
   constructor(
     private store: Store,
+    private authenticationService:AuthenticationService
     ) {}
 
   ngOnInit(): void {
@@ -30,6 +32,12 @@ export class NavigationComponent implements OnInit {
     this.store.pipe(select(UserSelectors.getCommonData)).subscribe((cData: IApplicationCommonModel)=>{
       this.commonData = cData;
     })
+  }
+
+  removeBackendToken():void{
+    this.authenticationService.RemoveBackendToken().subscribe((x: any)=>{
+      
+    });
   }
 
 }

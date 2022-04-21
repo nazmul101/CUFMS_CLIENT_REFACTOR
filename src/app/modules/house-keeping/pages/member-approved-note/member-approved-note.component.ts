@@ -95,7 +95,7 @@ public getTableReportData(){
 
   saveOrUpdate = () => {
     if (this.MemberApprovedCodeForm.value.MApproveDescription == '') {
-      this.toastr.warning('You Must Fillup Description Field !', 'Warning');
+      alert('You Must Fillup Description Field !');
     } else{
     this.spinner.show();
     var formValue=this.MemberApprovedCodeForm.value;
@@ -103,6 +103,7 @@ public getTableReportData(){
       formValue.MApproveCode=0;
     this.houseKeepingService.insert('MemberApproveCode', formValue).pipe(first()).subscribe((x:MemberApprovedCode[]) => {
       this.getDataList();
+      alert("Data Saved Successfully");
       this.initializeForm();
       this.spinner.hide();
     }, err => {
