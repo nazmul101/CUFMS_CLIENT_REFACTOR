@@ -1,11 +1,17 @@
 import { Component, OnDestroy, OnInit } from '@angular/core';
 import { FormBuilder, FormControl, FormGroup, Validators } from '@angular/forms';
+import { SafeResourceUrl, DomSanitizer } from '@angular/platform-browser';
+import { Store } from '@ngrx/store';
 import { NgxSpinnerService } from 'ngx-spinner';
 import { ToastrService } from 'ngx-toastr';
 import { Subject } from 'rxjs';
 import { takeUntil } from 'rxjs/operators';
 import { SelectListFilter } from 'src/app/filters/select-list-filter';
 import { IdDescription } from 'src/app/interfaces/id-description';
+import { IApplicationCommonModel } from 'src/app/Models/Common.model';
+import { ReportCommonModel, ReportKeyValue } from 'src/app/Models/report-common.model';
+import { ReportCommonService } from 'src/app/services/report-common.service';
+import { environment } from 'src/environments/environment';
 import { CalculationStatusModel, InterestParamModel, ProcessPostModel } from '../../../models/year-closing-process.model';
 import { YearClosingProcessService } from '../../../services/year-closing-process.service';
 
@@ -23,11 +29,19 @@ export class PensionProcessComponent implements OnInit,OnDestroy {
   private destroy$: Subject<void> = new Subject<void>();
   public interestDetailsData: InterestParamModel=new InterestParamModel();
   public calculationStatusList: CalculationStatusModel[]=[];
+  commonData: IApplicationCommonModel;
+  private reportModel: ReportCommonModel = new ReportCommonModel();
+  iFrameUrl: SafeResourceUrl;
+  displayIFrame = false;
 
-  constructor(private pService: YearClosingProcessService, 
+  constructor(private pService: YearClosingProcessService,
     private spinner: NgxSpinnerService,
     private fb: FormBuilder,
-    private toaster: ToastrService) { }
+    private toaster: ToastrService,
+    private store: Store,
+    private sanitizer: DomSanitizer,
+    private aService: ReportCommonService,
+    ) { }
 
   ngOnInit(): void {
     this.initializeForm();
@@ -97,12 +111,12 @@ export class PensionProcessComponent implements OnInit,OnDestroy {
       this.pService.PostPensionProcess(formValue).pipe(takeUntil(this.destroy$)).subscribe((res) => {
         this.calculationStatusList=res.Data;
         if(res.Success){
-          this.toaster.success("Posting Done"); 
+          this.toaster.success("Posting Done");
         }
         else{
-          this.toaster.error("Voucher Already Exists"); 
+          this.toaster.error("Voucher Already Exists");
         }
-       
+
        this.spinner.hide();
       }, err => {
         this.spinner.hide();
@@ -122,18 +136,112 @@ export class PensionProcessComponent implements OnInit,OnDestroy {
       this.pService.ReverseProcess(formValue).pipe(takeUntil(this.destroy$)).subscribe((res) => {
         this.calculationStatusList=res.Data;
         if(res.Success){
-          this.toaster.success("Reverse Done"); 
+          this.toaster.success("Reverse Done");
         }
         else{
-          this.toaster.error(res.Message); 
+          this.toaster.error(res.Message);
         }
-       
+
        this.spinner.hide();
       }, err => {
         this.spinner.hide();
       })
     }
   }
+
+  public setParameter1(): void {
+
+
+    var fValue = this.setupForm.value;
+    this.reportModel.Values = [];
+
+    this.reportModel.Values.push(
+      new ReportKeyValue('AccType', fValue.AccountTypeCode)
+    );
+    let selectedCode = this.accountTypeList.find(x=>x.Id==fValue.AccountTypeCode);
+    let valueCommonName1 = "Interest Calculation for " + fValue.AccountTypeCode.toString() + " - " + selectedCode.Description.toString();
+    let valueCommonName2 = "Int. " + this.interestDetailsData.CalculationPeriod.toString();
+    this.reportModel.Values.push(
+      new ReportKeyValue('CommonName1', valueCommonName1)
+    );
+    this.reportModel.Values.push(
+      new ReportKeyValue('CommonName2', valueCommonName2)
+    );
+
+    if(fValue.BranchCode==''){
+      this.reportModel.Values.push(
+        new ReportKeyValue('BranchValue', '0')
+      );
+      this.reportModel.ReportName = 'rptCsPensionInterestReportAll';
+    }
+    else{
+      this.reportModel.Values.push(
+        new ReportKeyValue('BranchValue', fValue.BranchCode)
+      );
+      this.reportModel.ReportName = 'rptCsSBInterestReport';
+    }
+
+    this.getReportToken();
+  }
+
+  public setParameter2(): void {
+    var fValue = this.setupForm.value;
+    this.reportModel.Values = [];
+
+    this.reportModel.Values.push(
+      new ReportKeyValue('AccType', fValue.AccountTypeCode)
+    );
+    let selectedCode = this.accountTypeList.find(x=>x.Id==fValue.AccountTypeCode);
+    let valueCommonName1 = "Interest Calculation for " + fValue.AccountTypeCode.toString() + " - " + selectedCode.Description.toString();
+    let valueCommonName2 = "Int. " + this.interestDetailsData.CalculationPeriod.toString();
+    this.reportModel.Values.push(
+      new ReportKeyValue('CommonName1', valueCommonName1)
+    );
+    this.reportModel.Values.push(
+      new ReportKeyValue('CommonName2', valueCommonName2)
+    );
+
+    if(fValue.BranchCode==''){
+      this.reportModel.Values.push(
+        new ReportKeyValue('BranchValue', '0')
+      );
+      this.reportModel.ReportName = 'rptCsPensionInterestDetailReportAll';
+    }
+    else{
+      this.reportModel.Values.push(
+        new ReportKeyValue('BranchValue', fValue.BranchCode)
+      );
+      this.reportModel.ReportName = 'rptCsSBInterestDetailReport';
+    }
+
+    this.getReportToken();
+  }
+
+  public getReportToken = () => {
+    this.spinner.show();
+    this.displayIFrame = true;
+    console.log(this.reportModel);
+    this.aService
+      .getReportToken(this.reportModel)
+      .pipe(takeUntil(this.destroy$))
+      .subscribe(
+        (x) => {
+          this.setIframe(x);
+          this.spinner.hide();
+        },
+        (err) => {
+          this.spinner.hide();
+        }
+      );
+  };
+  private setIframe = (x: any) => {
+    var frame = document.querySelector('iframe');
+    frame.contentWindow.postMessage('message', '*');
+
+    var iFramePath = environment.reportUrl + 'id=' + x.id + '&token=' + x.token;
+
+    this.iFrameUrl = this.sanitizer.bypassSecurityTrustResourceUrl(iFramePath);
+  };
 
 }
 
