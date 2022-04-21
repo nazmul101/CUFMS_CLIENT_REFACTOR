@@ -123,6 +123,7 @@ export class LoanPurposeComponent implements OnInit {
       .subscribe(
         (x: LoanPurposeCode[]) => {
           this.getDataList();
+          alert("Data Saved Succesfully");
           this.initializeForm();
           this.spinner.hide();
         },

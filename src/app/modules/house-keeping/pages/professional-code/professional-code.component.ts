@@ -127,6 +127,7 @@ export class ProfessionalCodeComponent implements OnInit {
         .subscribe(
           (x: ProfessionalCode[]) => {
             this.getDataList();
+            alert("Data Saved SUccessfully");
             this.initializeForm();
             this.spinner.hide();
           },

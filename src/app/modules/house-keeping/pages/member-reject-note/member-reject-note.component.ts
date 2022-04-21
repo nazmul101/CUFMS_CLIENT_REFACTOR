@@ -98,15 +98,15 @@ public getTableReportData(){
   // Insert and Update Member reject note data 
   saveOrUpdate = () => {
     if (this.MemberRejectedCodeForm.value.MRejectDescription == '') {
-      this.toastr.warning('You Must Fillup Description Field !', 'Warning');
+      alert('You Must Fillup Description Field !');
     } else{
-
     this.spinner.show();
     var formValue=this.MemberRejectedCodeForm.value;
     if(formValue.MRejectCode=="")
       formValue.MRejectCode=0;
     this.houseKeepingService.insert('MemberRejectCode', formValue).pipe(first()).subscribe((x:MemberRejectedCode[]) => {
       this.getDataList();
+      alert("Data Saved Successfully")
       this.initializeForm();
       this.spinner.hide();
     }, err => {

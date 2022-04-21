@@ -98,7 +98,7 @@ public getTableReportData(){
 
   saveOrUpdate = () => {
     if (this.NatureCodeForm.value.NatureDescription == '') {
-      this.toastr.warning('You Must Fillup Description Field !', 'Warning');
+      alert('You Must Fillup Description Field !');
     } else{
     this.spinner.show();
     var formValue=this.NatureCodeForm.value;
@@ -106,6 +106,7 @@ public getTableReportData(){
       formValue.NatureCode=0;
     this.houseKeepingService.insert('NatureCode', formValue).pipe(first()).subscribe((x:NatureCode[]) => {
       this.getDataList();
+      alert("Data saved successfully")
       this.initializeForm();
       this.spinner.hide();
     }, err => {

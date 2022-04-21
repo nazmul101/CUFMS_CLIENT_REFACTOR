@@ -128,6 +128,7 @@ export class LoanSecurityCodeComponent implements OnInit {
       .subscribe(
         (x: LoanSecurityCode[]) => {
           this.getDataList();
+          alert('Data Saved Successfully');
           this.initializeForm();
           this.spinner.hide();
         },
@@ -138,22 +139,25 @@ export class LoanSecurityCodeComponent implements OnInit {
   };
 
   update = () => {
-    this.spinner.show();
-    var formValue = this.LoanSecurityCodeForm.value;
-    this.houseKeepingService
-      .updateAccStatus('LoanSecurityCode', formValue)
-      .pipe(first())
-      .subscribe(
-        (x: LoanSecurityCode[]) => {
-          this.getDataList();
-          this.initializeForm();
-          this.submitButtonTextSubmit = true;
-          this.submitButtonTextUpdate = false;
-          this.spinner.hide();
-        },
-        (err) => {
-          this.spinner.hide();
-        }
-      );
+    if (confirm('You are sure to want to update information?')) {
+      this.spinner.show();
+      var formValue = this.LoanSecurityCodeForm.value;
+      this.houseKeepingService
+        .updateAccStatus('LoanSecurityCode', formValue)
+        .pipe(first())
+        .subscribe(
+          (x: LoanSecurityCode[]) => {
+            this.getDataList();
+            alert('Data Updated Successfully');
+            this.initializeForm();
+            this.submitButtonTextSubmit = true;
+            this.submitButtonTextUpdate = false;
+            this.spinner.hide();
+          },
+          (err) => {
+            this.spinner.hide();
+          }
+        );
+    }
   };
 }
