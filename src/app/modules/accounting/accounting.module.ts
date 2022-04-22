@@ -172,6 +172,7 @@ import { MutualAidServiceReportComponent } from './pages/reports/mutual-aid-serv
 import { LedgerBalanceReportByCtrlComponent } from './pages/reports/ledger-balance-report-by-ctrl/ledger-balance-report-by-ctrl.component';
 import { ProfitAndLossAppropriationTransactionComponent } from './pages/reports/profit-and-loss-appropriation-transaction/profit-and-loss-appropriation-transaction.component';
 import { LoanDefaulterReportComponent } from './pages/reports/loan-defaulter-report/loan-defaulter-report.component';
+import { AutoManualTransactionComponent } from './pages/auto-manual-transaction/auto-manual-transaction.component';
 import { YeGlTransactionsListComponent } from './pages/reports/ye-gl-transactions-list/ye-gl-transactions-list.component';
 import { YeGlTrialBalanceReportComponent } from './pages/reports/ye-gl-trial-balance-report/ye-gl-trial-balance-report.component';
 
@@ -345,6 +346,7 @@ import { YeGlTrialBalanceReportComponent } from './pages/reports/ye-gl-trial-bal
     LedgerBalanceReportByCtrlComponent,
     ProfitAndLossAppropriationTransactionComponent,
     LoanDefaulterReportComponent,
+    AutoManualTransactionComponent,
     YeGlTransactionsListComponent,
     YeGlTrialBalanceReportComponent,
   ],

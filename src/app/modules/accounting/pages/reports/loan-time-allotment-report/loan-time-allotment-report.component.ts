@@ -38,10 +38,6 @@ export class LoanTimeAllotmentReportComponent implements OnInit, OnDestroy {
 
   chbIsAllMemberStatus: any;
 
-  //chbIsAllAccTypeStatus: any;
-  //IsAccTypeDisabled: any;
-  //chbShowZeroBalance: any;
-
   LoanTimeAllotmentForm: FormGroup;
 
   constructor(
@@ -53,7 +49,7 @@ export class LoanTimeAllotmentReportComponent implements OnInit, OnDestroy {
     public datepipe: DatePipe,
     private loanInfoReportService: LoanInfoReportService
   ) {
-    this.reportModel.ReportName = 'LoanTimeAllotment';
+    this.reportModel.ReportName = 'rptMCsTimeAllotmentReport';
     this.reportModel.Values = [];
   }
 
@@ -66,10 +62,6 @@ export class LoanTimeAllotmentReportComponent implements OnInit, OnDestroy {
     this.MemberDetailsList = null;
 
     this.chbIsAllMemberStatus = true;
-    // this.chbIsAllAccTypeStatus = true;
-    // this.IsAccTypeDisabled = true;
-    // this.chbShowZeroBalance = false;
-
     this.LoanTimeAllotmentForm = new FormGroup({
       //IsAllAccType: new FormControl('true'),
 
@@ -83,11 +75,7 @@ export class LoanTimeAllotmentReportComponent implements OnInit, OnDestroy {
       MemNo: new FormControl(''),
       MemName: new FormControl(''),
 
-      // ShowZeroBalance: new FormControl('False'),
-      // IssueFromDate: new FormControl(''),
-      // IssueToDate: new FormControl(''),
 
-      //AccStatus: new FormControl('1'),
     });
   }
 
@@ -173,28 +161,7 @@ export class LoanTimeAllotmentReportComponent implements OnInit, OnDestroy {
           this.inputHelpData.AccountTypeList
         ),
       });
-      // start get acctype class
-      // this.spinner.show();
-      // this.loanReceivedReportService
-      //   .getAccTypeClassDetails(AccTypeCodeId)
-      //   .pipe(takeUntil(this.destroy$))
-      //   .subscribe((data) => {
-      //     this.accTypeClassData = data;
-      //     console.log(this.accTypeClassData);
 
-      //     if (this.accTypeClassData.AccTypeClass == 6) {
-      //       this.reportModel.ReportName = 'LoanExpiryDate06';
-      //     } else {
-      //       this.reportModel.ReportName = 'LoanExpiryDate';
-      //     }
-
-      //     this.spinner.hide();
-
-      //     (err) => {
-      //       this.spinner.hide();
-      //     };
-      //   });
-      //end get acctype class
     }
   }
   public getSelectedItemIDAccType(
@@ -220,28 +187,7 @@ export class LoanTimeAllotmentReportComponent implements OnInit, OnDestroy {
       this.LoanTimeAllotmentForm.patchValue({
         AccTypeCode: AccTypeId,
       });
-      //start get acc type class
-      // this.spinner.show();
-      // this.loanReceivedReportService
-      //   .getAccTypeClassDetails(AccTypeId)
-      //   .pipe(takeUntil(this.destroy$))
-      //   .subscribe((data) => {
-      //     this.accTypeClassData = data;
-      //     console.log(this.accTypeClassData);
 
-      //     if (this.accTypeClassData.AccTypeClass == 6) {
-      //       this.reportModel.ReportName = 'LoanExpiryDate06';
-      //     } else {
-      //       this.reportModel.ReportName = 'LoanExpiryDate';
-      //     }
-
-      //     this.spinner.hide();
-
-      //     (err) => {
-      //       this.spinner.hide();
-      //     };
-      //   });
-      //end get acc type class
     }
   }
 
@@ -261,6 +207,10 @@ export class LoanTimeAllotmentReportComponent implements OnInit, OnDestroy {
     this.reportModel.Values.push(
       new ReportKeyValue('IssueToDate', fValue.IssueToDate)
     );
+
+    this.reportModel.Values.push(
+      new ReportKeyValue('MemberName', fValue.MemName)
+    );
     this.reportModel.Values.push(
       new ReportKeyValue(
         'AccTypeDesc',
@@ -271,7 +221,14 @@ export class LoanTimeAllotmentReportComponent implements OnInit, OnDestroy {
       )
     );
 
-    this.reportModel.Values.push(new ReportKeyValue('MemNo', fValue.MemNo));
+    if(fValue.MemNo=="")
+    {
+      this.reportModel.Values.push(new ReportKeyValue('MemNo', '0'));
+    }
+    else{
+      this.reportModel.Values.push(new ReportKeyValue('MemNo', fValue.MemNo));
+    }
+
     //start Member
     if (this.chbIsAllMemberStatus) {
       this.reportModel.Values.push(
@@ -283,13 +240,7 @@ export class LoanTimeAllotmentReportComponent implements OnInit, OnDestroy {
     }
     // end Member
 
-    // this.reportModel.Values.push(
-    //   new ReportKeyValue('ExpiryDate', fValue.ExpiryDate)
-    // );
-    //  this.reportModel.Values.push(new ReportKeyValue('AccType', fValue.AccType));
-    // this.reportModel.Values.push(
-    //   new ReportKeyValue('ShowZeroBalance', fValue.ShowZeroBalance ? '1' : '0')
-    // );
+
   }
 
   public getReportToken = () => {
