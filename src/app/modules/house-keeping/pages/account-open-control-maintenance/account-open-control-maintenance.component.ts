@@ -7,10 +7,10 @@ import { ToastrService } from 'ngx-toastr';
 @Component({
   selector: 'app-account-open-control-maintenance',
   templateUrl: './account-open-control-maintenance.component.html',
-  styleUrls: ['./account-open-control-maintenance.component.css']
+  styleUrls: ['./account-open-control-maintenance.component.css'],
 })
 export class AccountOpenControlMaintenanceComponent implements OnInit {
-  submitButtonText: string = "Submit";
+  submitButtonText: string = 'Submit';
   submitButtonState: boolean = false;
   AccountOpenControlForm: FormGroup;
   dataList = [];
@@ -20,7 +20,7 @@ export class AccountOpenControlMaintenanceComponent implements OnInit {
     private houseKeepingService: HouseKeepingService,
     private spinner: NgxSpinnerService,
     private toastr: ToastrService
-  ) { }
+  ) {}
 
   ngOnInit(): void {
     this.GetDropDownData();
@@ -30,8 +30,8 @@ export class AccountOpenControlMaintenanceComponent implements OnInit {
 
   private initializeForm() {
     this.AccountOpenControlForm = new FormGroup({
-      AccountTypeClass: new FormControl("",),
-      selectedOptionCode: new FormControl("0"),
+      AccountTypeClass: new FormControl(''),
+      selectedOptionCode: new FormControl('0'),
     });
   }
 
@@ -39,34 +39,54 @@ export class AccountOpenControlMaintenanceComponent implements OnInit {
 
   GetDropDownData = () => {
     this.spinner.show();
-    this.houseKeepingService.getdropdownvalue().pipe(first()).subscribe((x: any[]) => {
-      this.spinner.hide();
-      this.dataList = x;
-    }, err => {
-      this.spinner.hide();
-    })
-  }
+    this.houseKeepingService
+      .getdropdownvalue()
+      .pipe(first())
+      .subscribe(
+        (x: any[]) => {
+          this.spinner.hide();
+          this.dataList = x;
+        },
+        (err) => {
+          this.spinner.hide();
+        }
+      );
+  };
 
   //Get all information Account type Control
 
   GetallAcctypeCtrl = () => {
     this.spinner.show();
-    this.houseKeepingService.getAllinfo().pipe(first()).subscribe((x: any[]) => {
-      this.spinner.hide();
-      this.infoList = x;
-    }, err => {
-      this.spinner.hide();
-    })
-  }
+    this.houseKeepingService
+      .getAllinfo()
+      .pipe(first())
+      .subscribe(
+        (x: any[]) => {
+          this.spinner.hide();
+          this.infoList = x;
+        },
+        (err) => {
+          this.spinner.hide();
+        }
+      );
+  };
   changeSelectValue = (e) => {
     if (this.AccountOpenControlForm.value) {
-      let selectedCode = this.dataList.find((x) => x.AccountTypeClass == this.AccountOpenControlForm.get('AccountTypeClass').value);
+      let selectedCode = this.dataList.find(
+        (x) =>
+          x.AccountTypeClass ==
+          this.AccountOpenControlForm.get('AccountTypeClass').value
+      );
       if (selectedCode) {
         this.AccountOpenControlForm.patchValue({
           selectedOptionCode: selectedCode.AccountTypeClass,
-        })
+        });
         this.spinner.show();
-        this.houseKeepingService.getAllAssignedSelectedAndReadonlyinfo(Number(selectedCode.AccountTypeClass)).pipe(first())
+        this.houseKeepingService
+          .getAllAssignedSelectedAndReadonlyinfo(
+            Number(selectedCode.AccountTypeClass)
+          )
+          .pipe(first())
           .subscribe(
             (x: any) => {
               this.spinner.hide();
@@ -74,12 +94,16 @@ export class AccountOpenControlMaintenanceComponent implements OnInit {
               this.infoList?.map((info: any) => {
                 x.map((item: any) => {
                   if (info?.RecordCode == item?.RecordCode) {
-                    item?.RecordFlag == 1 ? info['RecordFlag'] = true : info['RecordFlag'] = false
-                    item?.FuncFlag == 1 ? info['FuncFlag'] = true : info['FuncFlag'] = false
+                    item?.RecordFlag == 1
+                      ? (info['RecordFlag'] = true)
+                      : (info['RecordFlag'] = false);
+                    item?.FuncFlag == 1
+                      ? (info['FuncFlag'] = true)
+                      : (info['FuncFlag'] = false);
                   }
                 });
                 data.push(info);
-              })
+              });
               this.infoList = data;
             },
             (err) => {
@@ -87,31 +111,36 @@ export class AccountOpenControlMaintenanceComponent implements OnInit {
             }
           );
         this.selectedCode = selectedCode.AccountTypeClass;
-        this.submitButtonText = "Update";
-      }
-      else {
+        this.submitButtonText = 'Update';
+      } else {
         this.AccountOpenControlForm.patchValue({
           selectedOptionCode: 0,
           AccountTypeClass: '',
         });
-        this.submitButtonText = "Submit";
+        this.submitButtonText = 'Submit';
       }
     }
-  }
-
+  };
 
   selectChangeHandler(event: any) {
-    let ChangeSelectedOption = (this.AccountOpenControlForm.value);
+    let ChangeSelectedOption = this.AccountOpenControlForm.value;
     if (ChangeSelectedOption) {
       let selectedCode = this.dataList.find(
         (x) => x.AccountTypeClass == ChangeSelectedOption?.selectedOptionCode
       );
       this.AccountOpenControlForm.patchValue({
         selectedOptionCode: selectedCode.AccountTypeClass,
-        AccountTypeClass: selectedCode.AccountTypeClass == 0 ? '' : selectedCode.AccountTypeClass,
+        AccountTypeClass:
+          selectedCode.AccountTypeClass == 0
+            ? ''
+            : selectedCode.AccountTypeClass,
       });
       this.spinner.show();
-      this.houseKeepingService.getAllAssignedSelectedAndReadonlyinfo(Number(selectedCode.AccountTypeClass)).pipe(first())
+      this.houseKeepingService
+        .getAllAssignedSelectedAndReadonlyinfo(
+          Number(selectedCode.AccountTypeClass)
+        )
+        .pipe(first())
         .subscribe(
           (x: any) => {
             this.spinner.hide();
@@ -119,22 +148,29 @@ export class AccountOpenControlMaintenanceComponent implements OnInit {
             this.infoList?.map((info: any) => {
               x.map((item: any) => {
                 if (info?.RecordCode == item?.RecordCode) {
-                  item?.RecordFlag == 1 ? info['RecordFlag'] = true : info['RecordFlag'] = false
-                  item?.FuncFlag == 1 ? info['FuncFlag'] = true : info['FuncFlag'] = false
+                  item?.RecordFlag == 1
+                    ? (info['RecordFlag'] = true)
+                    : (info['RecordFlag'] = false);
+                  item?.FuncFlag == 1
+                    ? (info['FuncFlag'] = true)
+                    : (info['FuncFlag'] = false);
                 }
               });
               data.push(info);
-            })
+            });
             this.infoList = data;
           },
           (err) => {
             this.spinner.hide();
           }
         );
-        console.log('selectedCode.AccountTypeClass', selectedCode.AccountTypeClass);
-        
+      console.log(
+        'selectedCode.AccountTypeClass',
+        selectedCode.AccountTypeClass
+      );
+
       this.selectedCode = selectedCode.AccountTypeClass;
-      this.submitButtonText = "Update";
+      this.submitButtonText = 'Update';
     }
   }
   RecordFlagCheckHandler = (value) => {
@@ -161,29 +197,33 @@ export class AccountOpenControlMaintenanceComponent implements OnInit {
   };
   updateHandler = () => {
     if (!this.selectedCode) {
-      this.toastr.warning("No Account is selected !", "Warning");
+      alert('No Account is selected !');
       return;
     }
-    let list = this.infoList;
-    let data = [];
-    list.map((x) => {
-      x?.RecordFlag == true ? x['RecordFlag'] = 1 : x['RecordFlag'] = 0
-      x?.FuncFlag == true ? x['FuncFlag'] = 1 : x['FuncFlag'] = 0
-      x.ControlCode = 1
-      x.ProductCode = this.selectedCode
-      data.push(x);
-    });
-    this.spinner.show();
-    this.houseKeepingService.UpdateSelectedAndReadOnlyList(data).pipe(first())
-    .subscribe(
-      (x: any) => {
-        this.spinner.hide();
-        this.toastr.success("Information Updated !", "Success");
-      },
-      (err) => {
-        this.spinner.hide();
-      }
-    );
-    console.log('this.infoList====', data)
-  }
+    if (confirm('Are You Sure Want To Update Information?')) {
+      let list = this.infoList;
+      let data = [];
+      list.map((x) => {
+        x?.RecordFlag == true ? (x['RecordFlag'] = 1) : (x['RecordFlag'] = 0);
+        x?.FuncFlag == true ? (x['FuncFlag'] = 1) : (x['FuncFlag'] = 0);
+        x.ControlCode = 1;
+        x.ProductCode = this.selectedCode;
+        data.push(x);
+      });
+      this.spinner.show();
+      this.houseKeepingService
+        .UpdateSelectedAndReadOnlyList(data)
+        .pipe(first())
+        .subscribe(
+          (x: any) => {
+            this.spinner.hide();
+            alert('Information Updated !');
+          },
+          (err) => {
+            this.spinner.hide();
+          }
+        );
+      console.log('this.infoList====', data);
+    }
+  };
 }

@@ -4,31 +4,40 @@
   .main-container {
       padding: 10px;
     }
-    
+
     .title {
       background: #0069AA !important;
       color: #fff;
       font-weight: 600;
       padding: 8px !important;
     }
-    
+
     input {
       box-shadow: none !important;
     }
-    
-    
+
+
     .desc-input {
       margin-left: 30px !important;
     }
-    
-    
+
+    .iframeStyle {
+      height: 1500px;
+      width: 100%;
+      z-index: 20;
+      position: relative;
+      margin-top: 50px;
+      border: 0;
+    }
+
+
     .btn {
       padding: 4px 30px !important;
       transition: 0.7s ease-in;
       background: #0069AA;
       color: #fff;
     }
-    
+
     .btn:focus {
       outline: none !important;
       box-shadow: none !important;
@@ -42,27 +51,27 @@
       color: #fff;
       border: none;
     }
-    
+
     #Data {
       font-family: Arial, Helvetica, sans-serif;
       border-collapse: collapse;
       width: 100%;
     }
-    
+
     .set-height{
       height: 310px;
       overflow-x: auto;
     }
-    
+
     #Data td, #Data th {
       border: 1px solid #ddd;
       padding: 8px;
     }
-    
+
     #Data tr:nth-child(even) {
       background-color: #f2f2f2;
     }
-    
+
     #Data th {
       padding-top: 12px;
       padding-bottom: 12px;
@@ -82,7 +91,7 @@
       font-size: 16px;
       font-weight: bold;
     }
-    
+
     @media screen and (max-width: 762px) {
       .desc-input {
         margin-left: 0px !important;

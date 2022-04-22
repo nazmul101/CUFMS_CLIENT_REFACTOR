@@ -15,6 +15,7 @@
           formControlName="IdsNo"
           name="IDNumber"
           (focusout)="changeSelectValue($event)"
+          (keypress)="keyPress($event)"
         />
       </div>
       <div class="form-group col-sm-3">
@@ -36,6 +37,7 @@
           class="form-control"
           id="transactionamount"
           formControlName="LIdsCashCredit"
+          (keypress)="keyPress($event)"
         />
       </div>
     </div>
@@ -49,6 +51,7 @@
           class="form-control"
           id="transactionamount"
           formControlName="LIdsCashDebit"
+          (keypress)="keyPress($event)"
         />
       </div>
     </div>
@@ -62,6 +65,7 @@
           class="form-control"
           id="transactionamount"
           formControlName="LIdsTrfCredit"
+          (keypress)="keyPress($event)"
         />
       </div>
     </div>
@@ -75,6 +79,7 @@
           class="form-control"
           id="transactionamount"
           formControlName="LIdsTrfDebit"
+          (keypress)="keyPress($event)"
         />
       </div>
     </div>

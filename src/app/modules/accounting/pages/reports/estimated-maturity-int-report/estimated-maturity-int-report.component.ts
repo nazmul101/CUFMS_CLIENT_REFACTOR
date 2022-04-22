@@ -36,6 +36,10 @@ export class EstimatedMaturityIntReportComponent implements OnInit, OnDestroy {
 
   IsCollectorDisabled: any;
   IsGroupDisabled: any;
+  GroupShowHide:boolean=true;
+  CollectorShowHide:boolean=true;
+  AccNoShowHide:boolean=false;
+  MemberNoShowHide:boolean=false;
 
   EstimatedInterestForm: FormGroup;
 
@@ -53,7 +57,7 @@ export class EstimatedMaturityIntReportComponent implements OnInit, OnDestroy {
     private toastr: ToastrService,
     public datepipe: DatePipe
   ) {
-    this.reportModel.ReportName = 'EstimatedInterestList';
+    this.reportModel.ReportName = 'rptCSEstimatedInterestList';
     this.reportModel.Values = [];
   }
 
@@ -77,10 +81,14 @@ export class EstimatedMaturityIntReportComponent implements OnInit, OnDestroy {
       IsAllGroup: new FormControl('true'),
       GroupCode: new FormControl(''),
       Group: new FormControl('0'),
-      rbDue: new FormControl('1'),
+      rbDue: new FormControl('0'),
       MemNo: new FormControl(''),
       AccNo: new FormControl('0'),
     });
+    this.CollectorShowHide=true;
+    this.GroupShowHide=true;
+    this.AccNoShowHide=false;
+    this.MemberNoShowHide=false;
   }
   private setDefaultOptions(): void {
     this.spinner.show();
@@ -292,15 +300,29 @@ export class EstimatedMaturityIntReportComponent implements OnInit, OnDestroy {
       )
     );
     console.log(fValue.rbDue);
-    if (fValue.rbDue == '1') {
-      this.reportModel.ReportName = 'EstimatedInterestList';
+    if (fValue.rbDue == '0') {
+      this.reportModel.ReportName = 'rptCSEstimatedInterestList';
     } else {
-      this.reportModel.ReportName = 'EstimatedInterestDetails';
+      this.reportModel.ReportName = 'rptCSEstimatedInterestListDtl';
       this.reportModel.Values.push(new ReportKeyValue('MemNo', fValue.MemNo));
       this.reportModel.Values.push(new ReportKeyValue('AccNo', fValue.AccNo));
     }
   }
 
+GroupColHide()
+{
+  this.CollectorShowHide=false;
+  this.GroupShowHide=false;
+  this.AccNoShowHide=true;
+  this.MemberNoShowHide=true;
+}
+GroupColShow()
+{
+  this.CollectorShowHide=true;
+  this.GroupShowHide=true;
+  this.AccNoShowHide=false;
+  this.MemberNoShowHide=false;
+}
   onChangeMemNo(event: any) {
     let memNumber = this.EstimatedInterestForm.controls['MemNo'].value;
     let AccTypeCodeId = this.EstimatedInterestForm.controls['AccTypeCode']

@@ -98,7 +98,7 @@ public getTableReportData(){
   //Insert and Update loan verfy note data 
   saveOrUpdate = () => {
     if (this.VerifyCodeForm.value.LVerifyDescription == '') {
-      this.toastr.warning('You Must Fillup Description Field !', 'Warning');
+      alert('You Must Fillup Description Field !');
     }else{
 
     this.spinner.show();
@@ -107,6 +107,7 @@ public getTableReportData(){
       formValue.LVerifyCode=0;
     this.houseKeepingService.insert('LoanVerifyCode', formValue).pipe(first()).subscribe((x:LoanVerifyCode[]) => {
       this.getDataList();
+      alert("Data Saved Successfully");
       this.initializeForm();
       this.spinner.hide();
     }, err => {

@@ -47,7 +47,7 @@ export class ProvisionBalanceReportComponent implements OnInit, OnDestroy {
     public datepipe: DatePipe,
     private loanInfoReportService: LoanInfoReportService
   ) {
-    this.reportModel.ReportName = 'ProvisionBalance';
+    this.reportModel.ReportName = 'rptCSProvisionBalance';
     this.reportModel.Values = [];
   }
 

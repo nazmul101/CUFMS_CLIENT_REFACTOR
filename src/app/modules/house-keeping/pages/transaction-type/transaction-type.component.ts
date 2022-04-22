@@ -118,48 +118,55 @@ export class TransactionTypeComponent implements OnInit {
 
   //Insert Update Transaction type data
   insertData = () => {
-    if (this.TransactionTypeForm.invalid) {
-      this.toastr.warning('You Must Fillup Required Field !', 'Warning');
-    } else {
-      this.spinner.show();
-      var formValue = this.TransactionTypeForm.value;
-      if (formValue.TrnTypeCode == '') formValue.TrnTypeCode = 0;
-      this.houseKeepingService
-        .insert('TransactionType', formValue)
-        .pipe(first())
-        .subscribe(
-          (x: TransactionType[]) => {
-            this.getDataList();
-            this.initializeForm();
-            this.spinner.hide();
-          },
-          (err) => {
-            this.spinner.hide();
-          }
-        );
+    if(confirm("You are sure to eant to save information?")){
+      if (this.TransactionTypeForm.invalid) {
+        alert('You Must Fillup Required Field !');
+      } else {
+        this.spinner.show();
+        var formValue = this.TransactionTypeForm.value;
+        if (formValue.TrnTypeCode == '') formValue.TrnTypeCode = 0;
+        this.houseKeepingService
+          .insert('TransactionType', formValue)
+          .pipe(first())
+          .subscribe(
+            (x: TransactionType[]) => {
+              this.getDataList();
+              alert("Data Saved Successfully");
+              this.initializeForm();
+              this.spinner.hide();
+            },
+            (err) => {
+              this.spinner.hide();
+            }
+          );
+      }
     }
+    
   };
 
   updateData = () => {
-    if (this.TransactionTypeForm.value.TrnTypeDescription == '') {
-      this.toastr.warning('You Must Fillup Description Field !', 'Warning');
-    } else {
-      this.spinner.show();
-      var formValue = this.TransactionTypeForm.value;
-      if (formValue.TrnTypeCode == '') formValue.TrnTypeCode = 0;
-      this.houseKeepingService
-        .update('TransactionType', formValue)
-        .pipe(first())
-        .subscribe(
-          (x: TransactionType[]) => {
-            this.getDataList();
-            this.initializeForm();
-            this.spinner.hide();
-          },
-          (err) => {
-            this.spinner.hide();
-          }
-        );
+    if (confirm('You are sure to wan to update informations?')) {
+      if (this.TransactionTypeForm.value.TrnTypeDescription == '') {
+        alert('You Must Fillup Description Field !');
+      } else {
+        this.spinner.show();
+        var formValue = this.TransactionTypeForm.value;
+        if (formValue.TrnTypeCode == '') formValue.TrnTypeCode = 0;
+        this.houseKeepingService
+          .update('TransactionType', formValue)
+          .pipe(first())
+          .subscribe(
+            (x: TransactionType[]) => {
+              this.getDataList();
+              alert("Data Saved Successfully");
+              this.initializeForm();
+              this.spinner.hide();
+            },
+            (err) => {
+              this.spinner.hide();
+            }
+          );
+      }
     }
   };
 }

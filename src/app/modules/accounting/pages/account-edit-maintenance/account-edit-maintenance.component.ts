@@ -107,8 +107,10 @@ export class AccountEditMaintenanceComponent implements OnInit {
     var arrPros = new Date(fOpDate);
     var arrOp = new Date(fProDate);
     var value = new Date(this.accountEditForm.value.OpenDate);
-    if(value<arrOp){
-      this.toaster.error("Date cannot be less then opening date");
+    console.log("opdate", opDate);
+    console.log("value", value)
+    if(value>arrPros){
+      this.toaster.error("Date cannot be Greater than Process date");
       this.accountEditForm.value.OpenDate = this.openDate;
       this.accountEditForm.controls['OpenDate'].setValue(this.openDate);
     }

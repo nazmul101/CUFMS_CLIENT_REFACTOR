@@ -2,8 +2,15 @@ import { Component, OnInit } from '@angular/core';
 import { FormControl, FormGroup } from '@angular/forms';
 import { ToastrService } from 'ngx-toastr';
 import { NgxSpinnerService } from 'ngx-spinner';
-import { first } from 'rxjs/operators';
+import { first, takeUntil } from 'rxjs/operators';
 import { AccountingService } from './../../services/accounting.service';
+import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
+import { select, Store } from '@ngrx/store';
+import { ReportCommonModel, ReportKeyValue } from 'src/app/Models/report-common.model';
+import { ReportCommonService } from 'src/app/services/report-common.service';
+import { environment } from 'src/environments/environment';
+import { Subject } from 'rxjs';
+import { getCommonData } from 'src/app/selector/user.selectors';
 
 @Component({
   selector: 'app-auto-instruction-deposit-process',
@@ -17,13 +24,24 @@ export class AutoInstructionDepositProcessComponent implements OnInit {
   InstructionDepositList = [];
   AccType: string = '';
   AccTypeClass: string = '';
+  private destroy$: Subject<void> = new Subject<void>();
+  private reportModel: ReportCommonModel = new ReportCommonModel();
+  iFrameUrl: SafeResourceUrl;
+  displayIFrame = false;
+  commonDataInfo:any;
   constructor(
     private AccountingService: AccountingService,
     private spinner: NgxSpinnerService,
-    private toastr: ToastrService
+    private toastr: ToastrService,
+    private aService: ReportCommonService,
+    private store: Store,
+    private sanitizer: DomSanitizer,
   ) { }
 
   ngOnInit(): void {
+    this.store.pipe(select(getCommonData)).subscribe((commonInfo: any) => {
+      this.commonDataInfo = commonInfo;
+    });
     this.initializeForm()
     this.getAccountTypeList()
   }
@@ -106,6 +124,8 @@ export class AutoInstructionDepositProcessComponent implements OnInit {
       this.InstructionDepositList = [];
       this.accInfoList = x;
       this.toastr.success(x.Message);
+      this.setParameter1();
+      this.getReportToken();
     }, err => {
       this.spinner.hide();
     });
@@ -164,5 +184,73 @@ export class AutoInstructionDepositProcessComponent implements OnInit {
       this.spinner.hide();
     });
   }
+
+  private setParameter1(): void {
+    this.reportModel.Values = [];
+
+    this.reportModel.Values.push(
+      new ReportKeyValue('ProcessDate',this.commonDataInfo.ProcessDate)
+    );
+
+    this.reportModel.Values.push(
+      new ReportKeyValue('VoucherNo',this.AutoInstructionDepositProcessForm.value.VoucherNo)
+    );
+    this.reportModel.ReportName = 'rptCSSumTransactionVch';
+  }
+
+  setParameter2(): void {
+    this.reportModel.Values = [];
+
+    this.reportModel.Values.push(
+      new ReportKeyValue('ProcessDate',this.commonDataInfo.ProcessDate)
+    );
+
+    this.reportModel.Values.push(
+      new ReportKeyValue('AccountType',this.AutoInstructionDepositProcessForm.value.SelectedAccountType)
+    );
+
+    let selectedCode = this.accTypeList.find(x=>x.Id==this.AutoInstructionDepositProcessForm.value.SelectedAccountType);
+    this.reportModel.Values.push(
+      new ReportKeyValue('AccountTypeDesc', selectedCode.Description)
+    );
+    if(this.AccTypeClass == "1"){
+      this.reportModel.ReportName = 'rptAutoDeposit3List';
+    }
+    else if(this.AccTypeClass == '2'){
+      this.reportModel.ReportName = 'rptAutoDeposit1List';
+    }
+    else{
+      this.reportModel.ReportName = 'rptAutoDeposit2List';
+    }
+    this.getReportToken();
+  }
+
+  public getReportToken = () => {
+
+    this.spinner.show();
+    this.displayIFrame = true;
+    console.log(this.reportModel);
+    this.aService
+      .getReportToken(this.reportModel)
+      .pipe(takeUntil(this.destroy$))
+      .subscribe(
+        (x) => {
+          this.setIframe(x);
+          this.spinner.hide();
+        },
+        (err) => {
+          this.spinner.hide();
+        }
+      );
+  };
+  private setIframe = (x: any) => {
+    var frame = document.querySelector('iframe');
+    frame.contentWindow.postMessage('message', '*');
+
+    var iFramePath = environment.reportUrl + 'id=' + x.id + '&token=' + x.token;
+
+    this.iFrameUrl = this.sanitizer.bypassSecurityTrustResourceUrl(iFramePath);
+  };
+
 
 }

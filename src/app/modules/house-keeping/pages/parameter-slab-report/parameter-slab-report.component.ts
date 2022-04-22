@@ -140,7 +140,7 @@ export class ParameterSlabReportComponent implements OnInit {
     let AccType = this.ParameterSlabReportForm.controls['AccType'].value;
     console.log(AccType);
     if (AccType == 0) {
-      this.toastr.error('Please Select Account Type!', 'Error');
+      alert('Please Select Account Type!');
     } else {
       this.setParameter();
       this.spinner.show();
