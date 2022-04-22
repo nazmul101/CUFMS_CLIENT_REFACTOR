@@ -385,7 +385,6 @@ export class EncashmentComponent implements OnInit {
     var fValue = this.getFormValue() as EncashmentCreateModel;
     fValue.AccountDetails = this.accountDetailsData;
     fValue.AutoVchflag = this.UserData.AutoVchflag;
-    console.log('====', fValue);
     this.spinner.show();
     this.pService
       .SubmitEncashment(fValue)
