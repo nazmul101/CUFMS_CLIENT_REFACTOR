@@ -116,7 +116,7 @@ export class ProfessionalCodeComponent implements OnInit {
 
   saveOrUpdate = () => {
     if (this.ProfessionCodeForm.value.ProfessionDescription == '') {
-      this.toastr.warning('You Must Fillup Description Field !', 'Warning');
+      alert('You Must Fillup Description Field !');
     } else {
       this.spinner.show();
       var formValue = this.ProfessionCodeForm.value;
@@ -127,6 +127,7 @@ export class ProfessionalCodeComponent implements OnInit {
         .subscribe(
           (x: ProfessionalCode[]) => {
             this.getDataList();
+            alert("Data Saved SUccessfully");
             this.initializeForm();
             this.spinner.hide();
           },

@@ -40,7 +40,7 @@
             </div>
             <div class="buttons col-md-11">
                 <button type="button" class="btn" (click)="CalculateHandler()">Calculate</button>
-                <button type="button" class="btn" >Print</button>
+                <button type="button" class="btn" (click)="getReportToken()" >Print</button>
                 <button type="button" class="btn" (click)="PostHandler()">Post</button>
                 <button type="button" class="btn" (click)="AllMarkHandler()">All Mark</button>
                 <button type="button" class="btn" (click)="AllUnMarkHandler()">All Un-Mark</button>
@@ -124,4 +124,17 @@
             </table>
           </div>
     </form>
+
+
+    <div class="holds-the-iframe">
+      <iframe
+        [src]="iFrameUrl"
+        *ngIf="displayIFrame"
+        class="iframeStyle"
+        id="reportIFrame"
+        scrolling="no"
+      >
+        
+      </iframe>
+    </div>
 </app-accounting-wrapper>

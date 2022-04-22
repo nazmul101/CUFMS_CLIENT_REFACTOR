@@ -90,7 +90,7 @@ export class GlAccountStatementReportsComponent implements OnInit,OnDestroy {
     private glAccountStatementService:GLAccountStatementService,
     private location: Location,
   ) { 
-    this.reportModel.ReportName = 'GLAccountStatementReport';
+    this.reportModel.ReportName = 'rptMGLAccountStatement';
     this.reportModel.Values = [];
   }
   ngOnInit(): void {
@@ -104,8 +104,6 @@ export class GlAccountStatementReportsComponent implements OnInit,OnDestroy {
     this.showDetails=false;
    
     this.button1=false;
-    //this.setDefaultOptions();
-    //this.setDefaultOptions2();
   }
   private initializeForm() {
 
@@ -132,9 +130,6 @@ export class GlAccountStatementReportsComponent implements OnInit,OnDestroy {
 {
   this.glAccountStatementService.GetInputHelpData().pipe(first()).subscribe((data:any)=>{
     console.log("GetInputHelpData:",data);
-    // this.IdsNo=data.IdsNo;
-    // this.IdsName=data.IdsName;
-    // console.log("IdsName:",this.IdsName);
     this.GetInputHelpData = data;
     this.GLAccountStatementReportForm.controls['IssueFromDate'].setValue(this.GetInputHelpData.FromDate);
     this.GLAccountStatementReportForm.controls['IssueToDate'].setValue(this.GetInputHelpData.ToDate);
@@ -156,8 +151,6 @@ checkIsAllUnitCode(e) {
 
 onChangeGlAccount() {
   this.backButton+=1;
-  //this.showMainHead=true;
-  //this.GLAccountStatementReportForm.controls['GLAccountCode'].setValue( this.GLAccountStatementReportForm.value.GLAccount);
   this.headerCodeValue=this.GLAccountStatementReportForm.value.GLAccount;
   console.log("headerCodeValue:",this.headerCodeValue);
   this.glAccountStatementService.MainHeadCode(this.GLAccountStatementReportForm.value.GLAccount).pipe(first()).subscribe((data:any)=>{
@@ -174,7 +167,6 @@ onChangeMainHeadCode() {
   this.backButton+=1;
   this.button1=false;
   this.button2=true;
-  //this.GLAccountStatementReportForm.controls['GLAccountCode'].setValue( this.GLAccountStatementReportForm.value.GLAccount);
   this.mainHeadCodeValue=this.GLAccountStatementReportForm.value.GLMainCode;
   console.log("MainCodeValue:",this.mainHeadCodeValue);
   this.glAccountStatementService.SubHeadCode(this.GLAccountStatementReportForm.value.GLMainCode).pipe(first()).subscribe((data:any)=>{
@@ -306,38 +298,7 @@ public getSelectedItemText(value: any, collection: IdDescription[]): string {
 
   //BackButton End
 
-  //90
-  // private setDefaultOptions(): void {
-  //   this.spinner.show();
-  //   this.loanReceivedReportService
-  //     .getInputHelp()
-  //     .pipe(takeUntil(this.destroy$))
-  //     .subscribe((data) => {
-  //       this.inputHelpData = data;
-  //       console.log(this.inputHelpData);
-  //       this.GLAccountStatementReportForm.controls['IssueFromDate'].setValue(
-  //         data.ApplicationDate
-  //       );
-  //       this.GLAccountStatementReportForm.controls['IssueToDate'].setValue(
-  //         data.ApplicationDate
-  //       );
-  //       this.spinner.hide();
-  //     });
-  // }
-
-  // //ts91
-  // private setDefaultOptions2(): void {
-  //   this.spinner.show();
-  //   this.journalReportService
-  //     .getInputHelp()
-  //     .pipe(takeUntil(this.destroy$))
-  //     .subscribe((data) => {
-  //       this.inputHelpData2 = data;
-  //       console.log(this.inputHelpData2);
-
-  //       this.spinner.hide();
-  //     });
-  // }
+ 
 
   ngOnDestroy(): void {
     this.destroy$.next();
@@ -350,20 +311,15 @@ public getSelectedItemText(value: any, collection: IdDescription[]): string {
 
     // report Name
     if (fValue.rbReportName === '1') {
-      this.reportModel.ReportName = 'MGLAccountStatement';}
+      this.reportModel.ReportName = 'rptMGLAccountStatement';}
     else if(fValue.rbReportName=='2')
     {
-      this.reportModel.ReportName='MGLAccountStatementByVchWiseConsolidated';
+      this.reportModel.ReportName='rptMGLAccountStatementByVchWiseConsolidated';
     }
     else if(fValue.rbReportName=='3')
     {
-      this.reportModel.ReportName='MGLAccountStatementByDateWiseConsolidated';
+      this.reportModel.ReportName='rptMGLAccountStatementByDateWiseConsolidated';
     }
-    else
-    {
-      this.reportModel.ReportName = 'CSTransactionDetailList';
-    }
-
 
 
     this.reportModel.Values.push(
@@ -377,26 +333,9 @@ public getSelectedItemText(value: any, collection: IdDescription[]): string {
       new ReportKeyValue('IssueToDate', fValue.IssueToDate)
     );
     
-    //start AccType
-    // if (this.chbIsAllAccTypeStatus) {
-    //   this.reportModel.Values.push(
-    //     new ReportKeyValue('AccTypeDesc', 'All AccType')
-    //   );
-    // } else {
-    //   this.reportModel.Values.push(
-    //     new ReportKeyValue(
-    //       'AccTypeDesc',
-    //       this.getSelectedItemText(
-    //         fValue.AccType,
-    //         this.inputHelpData.loanDisbAccountTypeList
-    //       )
-    //     )
-    //   );
-    // }
-    // end AccType
+  
 
     this.reportModel.Values.push(new ReportKeyValue('accountCode', fValue.GLDetailsCode));
-   // this.reportModel.Values.push(new ReportKeyValue('commonName2', this.commonName2));
     this.reportModel.Values.push(
       new ReportKeyValue(
         'commonName2',

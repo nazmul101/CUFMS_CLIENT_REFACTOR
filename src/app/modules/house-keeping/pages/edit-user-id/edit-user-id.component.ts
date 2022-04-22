@@ -22,6 +22,7 @@ export class EditUserIdComponent implements OnInit {
   csVoucherStatus:boolean=true;
   glVoucherStatus:boolean=true;
   smsStatus:boolean=true;
+  loader:boolean = false;
 
   constructor(
     private houseKeepingService: HouseKeepingService,
@@ -58,18 +59,19 @@ export class EditUserIdComponent implements OnInit {
 
   // Get User Information List
   GetUserList = () => {
-    this.spinner.show();
+    this.loader = true;
     this.houseKeepingService
       .GetUserList('UserMaintenance')
       .pipe(first())
       .subscribe(
         (x: any) => {
-          this.spinner.hide();
+          this.loader = false;
           this.userlist = x;
           console.log("UserList:",this.userlist);
         },
         (err) => {
-          this.spinner.hide();
+          alert("Something Went Wrong")
+          this.loader = true;
         }
       );
   };
@@ -77,36 +79,38 @@ export class EditUserIdComponent implements OnInit {
   // Get User level
 
   GetUserIdLevels = () => {
-    this.spinner.show();
+    this.loader = true;
     this.houseKeepingService
       .GetUserIdLevels('UserMaintenance')
       .pipe(first())
       .subscribe(
         (x: any) => {
-          this.spinner.hide();
+          this.loader = false;
           this.dataList = x;
           console.log("DataList",this.dataList);
         },
         (err) => {
-          this.spinner.hide();
+          alert("Something Went Wrong")
+          this.loader = true;
         }
       );
   };
 
   // GL Cash Code
   GetGLCashCodeList = () => {
-    this.spinner.show();
+    this.loader = true;
     this.houseKeepingService
       .GetGLCashCodeList('UserMaintenance')
       .pipe(first())
       .subscribe(
         (x: any) => {
-          this.spinner.hide();
+          this.loader = false;
           this.glcashcodelist = x;
           console.log("gLCashCode",this.glcashcodelist);
         },
         (err) => {
-          this.spinner.hide();
+          alert("Something Went Wrong");
+          this.loader = true;
         }
       );
   };
@@ -126,13 +130,13 @@ export class EditUserIdComponent implements OnInit {
 
   // Get Infromation by UserID
   GetUserInformationById = (user) => {
-    this.spinner.show();
+    this.loader = true;
     this.houseKeepingService
       .GetUserInformationById(user)
       .pipe(first())
       .subscribe(
         (x: any) => {
-          this.spinner.hide();
+          this.loader = false;
           console.log("GetUserInfo",x);
           var IdLevel=x.IdsLevel
           console.log("SelectionId",IdLevel)
@@ -152,7 +156,8 @@ export class EditUserIdComponent implements OnInit {
 
         },
         (err) => {
-          this.spinner.hide();
+          alert("Something Went Wrong")
+          this.loader = true;
         }
       );
   };
@@ -160,18 +165,19 @@ export class EditUserIdComponent implements OnInit {
   // Get module list by Id
 
   GetModulesByUserId = (user) => {
-    this.spinner.show();
+    this.loader = true;
     this.houseKeepingService
       .GetModulesByUserId(user)
       .pipe(first())
       .subscribe(
         (x: any) => {
-          this.spinner.hide();
+          this.loader = false;
           this.modulelist = x;
           console.log("ModuleList:",this.modulelist);
         },
         (err) => {
-          this.spinner.hide();
+          alert("Something Went Wrong!")
+          this.loader = true;
         }
       );
   };
@@ -213,13 +219,13 @@ export class EditUserIdComponent implements OnInit {
   // Get Infromation by UserID
 
   GetTransactionLimit = (user) => {
-    this.spinner.show();
+    this.loader = true;
     this.houseKeepingService
       .GetTransactionLimit(user)
       .pipe(first())
       .subscribe(
         (x: any) => {
-          this.spinner.hide();
+          this.loader = false;
           this.EditUserForm.patchValue({
             LIdsCashCredit: x.LIdsCashCredit,
             LIdsCashDebit: x.LIdsCashDebit,
@@ -228,7 +234,8 @@ export class EditUserIdComponent implements OnInit {
           });
         },
         (err) => {
-          this.spinner.hide();
+          alert("Something Went Wrong!")
+          this.loader = true;
         }
       );
   };
@@ -239,12 +246,6 @@ export class EditUserIdComponent implements OnInit {
     if (this.EditUserForm.value.IdsNo == '') {
       alert('Please Input the Ids no first');
     } else {
-       this.spinner.show();
-       setTimeout(() => {
-        console.log('hello');
-    }, 100);
-
-    
       var formValue = this.EditUserForm.value;
       this.houseKeepingService
         .UserInfoUpdate('UserMaintenance', formValue)
@@ -253,11 +254,10 @@ export class EditUserIdComponent implements OnInit {
           (x: any) => {
             if ((x.Success = true)) {
               this.initializeForm();
-              this.spinner.hide();
-              this.toastr.success('Information Updated !', 'Success');
-              
+              this.loader = false;
+              alert("Information Updated Successfully");
             } else {
-              this.loading = true;
+              // this.loading = true;
             }
           },
           (err) => {
@@ -267,4 +267,11 @@ export class EditUserIdComponent implements OnInit {
         );
     }
   };
+  keyPress(event: any) {
+    const pattern = /[0-9\+\-\, ]/;
+    let inputChar = String.fromCharCode(event.charCode);
+    if (event.keyCode != 8 && !pattern.test(inputChar)) {
+      event.preventDefault();
+    }
+  }
 }

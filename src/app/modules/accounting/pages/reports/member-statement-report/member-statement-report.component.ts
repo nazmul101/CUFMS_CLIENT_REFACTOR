@@ -146,9 +146,11 @@ export class MemberStatementReportComponent implements OnInit, OnDestroy {
       new ReportKeyValue('IsActiveAcc', fValue.IsActiveAcc ? '0' : '1')
     );
     if (fValue.rbAccount === '1') {
-      this.reportModel.ReportName = 'MemberStatementByAccNo';
+      //this.reportModel.ReportName = 'MemberStatementByAccNo';
+      this.reportModel.ReportName = 'rptCSMemberStatementByAccNo';
     } else {
-      this.reportModel.ReportName = 'MemberStatementByDate';
+      //this.reportModel.ReportName = 'MemberStatementByDate';
+      this.reportModel.ReportName = 'rptCSMemberStatementByDate';
     }
   }
 

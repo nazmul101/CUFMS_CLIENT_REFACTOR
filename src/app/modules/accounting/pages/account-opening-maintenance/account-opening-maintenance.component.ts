@@ -1,23 +1,25 @@
 import { Component, OnDestroy, OnInit } from '@angular/core';
-import {
-  FormBuilder,
-  FormControl,
-  FormGroup
-} from '@angular/forms';
+import { FormBuilder, FormControl, FormGroup } from '@angular/forms';
 import { Subject } from 'rxjs';
 import { ToastrService } from 'ngx-toastr';
 import { NgxSpinnerService } from 'ngx-spinner';
 import { takeUntil } from 'rxjs/operators';
-import { AccountOpenInputHelp, IAccountOpenCreate, IAccountOpenPeriodSlab, IAccountOpenViewModel } from '../../models/account-open.model';
+import {
+  AccountOpenInputHelp,
+  IAccountOpenCreate,
+  IAccountOpenPeriodSlab,
+  IAccountOpenViewModel,
+} from '../../models/account-open.model';
 import { AccountOpenService } from 'src/app/services/account-open.service';
 import { SelectListFilter } from 'src/app/filters/select-list-filter';
 import { AddNomineeComponent } from '../approve-member-application/auto-new-account-openning/add-nominee/add-nominee.component';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
+import { DatePipe } from '@angular/common';
 
 @Component({
   selector: 'app-account-opening-maintenance',
   templateUrl: './account-opening-maintenance.component.html',
-  styleUrls: ['./account-opening-maintenance.component.css']
+  styleUrls: ['./account-opening-maintenance.component.css'],
 })
 export class AccountOpeningMaintenanceComponent implements OnInit, OnDestroy {
   accountOpenForm: FormGroup;
@@ -28,13 +30,15 @@ export class AccountOpeningMaintenanceComponent implements OnInit, OnDestroy {
   AccTypeClass: number;
   showNomiBtn: boolean = false;
   public slabDetails: IAccountOpenPeriodSlab;
-  
-  constructor(private fb: FormBuilder,
+  openDate:string;
+  constructor(
+    private fb: FormBuilder,
     private toaster: ToastrService,
     private pService: AccountOpenService,
     private modalService: NgbModal,
-    private spinner: NgxSpinnerService) { 
-    }
+    private spinner: NgxSpinnerService,
+    public datepipe: DatePipe,
+  ) {}
 
   ngOnInit(): void {
     this.initializeForm();
@@ -70,7 +74,7 @@ export class AccountOpeningMaintenanceComponent implements OnInit, OnDestroy {
       IsContractInt: new FormControl(false),
       OldAccountNo: new FormControl(''),
       SmsService: new FormControl('1'),
-      ShareStatusId: new FormControl('0')
+      ShareStatusId: new FormControl('0'),
     });
   }
 
@@ -82,6 +86,7 @@ export class AccountOpeningMaintenanceComponent implements OnInit, OnDestroy {
       .subscribe((data) => {
         this.inputHelpData = data;
         this.accountOpenForm.controls['OpenDate'].setValue(data.OpenDate);
+        this.openDate = data.OpenDate;
         this.spinner.hide();
       });
   }
@@ -89,39 +94,86 @@ export class AccountOpeningMaintenanceComponent implements OnInit, OnDestroy {
   onMemberChange(value: number): void {
     this.spinner.show();
     var fValue = this.accountOpenForm.value;
-    this.pService.GetDetailsByMember(fValue.MemberNo,this.accountViewModel.AccCorrType,this.accountViewModel.AccFlag,this.accountViewModel.AccountTypeId).pipe(takeUntil(this.destroy$)).subscribe(data => {
-      this.spinner.hide();
-      console.log("this is data", data)
-      if (!data.Success) {
-        this.toaster.warning(data.Message);
-        this.accountOpenForm.controls['MemberNo'].setValue('');
-      }
-      this.accountOpenForm.controls['MemberName'].setValue(data.MemberName);
-      this.accountOpenForm.controls['CorrAccountNo'].setValue(data.CorrAccountNo);
-      this.accountOpenForm.controls['CorrAccountDescriptipn'].setValue(data.CorrAccountDescriptipn);
-      this.MemType = data.MemType;
-      
-    });
+    this.pService
+      .GetDetailsByMember(
+        fValue.MemberNo,
+        this.accountViewModel.AccCorrType,
+        this.accountViewModel.AccFlag,
+        this.accountViewModel.AccountTypeId
+      )
+      .pipe(takeUntil(this.destroy$))
+      .subscribe((data) => {
+        this.spinner.hide();
+        console.log('this is data', data);
+        if (!data.Success) {
+          this.toaster.warning(data.Message);
+          this.accountOpenForm.controls['MemberNo'].setValue('');
+          this.showNomiBtn = false;
+        } else {
+          this.accountOpenForm.controls['MemberName'].setValue(data.MemberName);
+          this.accountOpenForm.controls['CorrAccountNo'].setValue(
+            data.CorrAccountNo
+          );
+          this.accountOpenForm.controls['CorrAccountDescriptipn'].setValue(
+            data.CorrAccountDescriptipn
+          );
+          this.MemType = data.MemType;
+          this.showNomiBtn = true;
+        }
+      });
   }
 
   onAccountTypeChange(value: number): void {
     this.spinner.show();
-    this.showNomiBtn = true;
-    var item = new SelectListFilter().getItem(this.inputHelpData.AccountTypeList, value);
-    this.accountOpenForm.controls['AccountTypeId'].setValue(item != null ? item.Id : 0);
-    this.accountOpenForm.controls['AccountTypeCode'].setValue(item != null ? item.Id.toString() : '');
+    var item = new SelectListFilter().getItem(
+      this.inputHelpData.AccountTypeList,
+      value
+    );
+    this.accountOpenForm.controls['AccountTypeId'].setValue(
+      item != null ? item.Id : 0
+    );
+    this.accountOpenForm.controls['AccountTypeCode'].setValue(
+      item != null ? item.Id.toString() : ''
+    );
     var fValue = this.accountOpenForm.value as IAccountOpenCreate;
-    this.pService.OnAccountTypeChange(fValue.AccountTypeId).pipe(takeUntil(this.destroy$)).subscribe(data => {
-      this.spinner.hide();
-      this.accountViewModel = data;
-      this.AccTypeClass = this.accountViewModel.AccountClassId
-      this.accountOpenForm.controls['DepositAmount'].setValue(data.DepositAmount);
-      if (!data.Success) {
-        this.toaster.warning(data.Message);
-        this.accountOpenForm.controls['AccountTypeId'].setValue(0);
-        this.accountOpenForm.controls['AccountTypeCode'].setValue('');
-      }
-    });
+    this.pService
+      .OnAccountTypeChange(fValue.AccountTypeId)
+      .pipe(takeUntil(this.destroy$))
+      .subscribe((data) => {
+        this.spinner.hide();
+        this.accountViewModel = data;
+        this.AccTypeClass = this.accountViewModel.AccountClassId;
+        this.accountOpenForm.controls['DepositAmount'].setValue(
+          data.DepositAmount
+        );
+        if (!data.Success) {
+          this.toaster.warning(data.Message);
+          this.accountOpenForm.controls['AccountTypeId'].setValue(0);
+          this.accountOpenForm.controls['AccountTypeCode'].setValue('');
+        }
+      });
+  }
+
+  dateChecker(){
+    var opDate = "22/11/2013";
+    var proDate = "22/11/2022";
+    var arrOpDate = opDate.split('/');
+    var fOpDate = arrOpDate[2]+'-'+arrOpDate[1]+'-'+arrOpDate[0];
+    var arrProDate = proDate.split('/');
+    var fProDate = arrProDate[2]+'-'+arrProDate[1]+'-'+arrProDate[0];
+    var arrPros = new Date(fOpDate);
+    var arrOp = new Date(fProDate);
+    var value = new Date(this.accountOpenForm.value.OpenDate);
+    if(value<arrOp){
+      this.toaster.error("Date cannot be less then opening date");
+      this.accountOpenForm.value.OpenDate = this.openDate;
+      this.accountOpenForm.controls['OpenDate'].setValue(this.openDate);
+    }
+    else if(value>arrPros){
+      this.toaster.error("Date cannot be greater then process date");
+      this.accountOpenForm.value.OpenDate = this.openDate;
+      this.accountOpenForm.controls['OpenDate'].setValue(this.openDate);
+    }
   }
 
   onCreate(): void {
@@ -130,22 +182,24 @@ export class AccountOpeningMaintenanceComponent implements OnInit, OnDestroy {
       return;
     }
     var fValue = this.accountOpenForm.value as IAccountOpenCreate;
-    console.log(fValue)
+    console.log(fValue);
     fValue.AccTypeClass = this.AccTypeClass;
-    fValue.SlabDetails=this.slabDetails;
-    fValue.AccCorrType=this.accountViewModel.AccCorrType;
+    fValue.SlabDetails = this.slabDetails;
+    fValue.AccCorrType = this.accountViewModel.AccCorrType;
     this.spinner.show();
-    this.pService.Submit(fValue).pipe(takeUntil(this.destroy$)).subscribe(data => {
-      this.spinner.hide();
-      if (data.Success) {
-        this.toaster.success(data.Message);
-        //location.reload();
-        this.initializeForm();
-      }
-      else {
-        this.toaster.warning(data.Message);
-      }
-    });
+    this.pService
+      .Submit(fValue)
+      .pipe(takeUntil(this.destroy$))
+      .subscribe((data) => {
+        this.spinner.hide();
+        if (data.Success) {
+          this.toaster.success(data.Message);
+          //location.reload();
+          this.initializeForm();
+        } else {
+          this.toaster.warning(data.Message);
+        }
+      });
   }
   keyPress(event: any) {
     const pattern = /[0-9\+\-\, ]/;
@@ -155,23 +209,34 @@ export class AccountOpeningMaintenanceComponent implements OnInit, OnDestroy {
       event.preventDefault();
     }
   }
-  CorrAccChangeHandler = (e)=>{
+  CorrAccChangeHandler = (e) => {
     var fValue = this.accountOpenForm.value as IAccountOpenCreate;
     if (!fValue.MemberNo) {
       this.toaster.warning('Please Input Member No!');
       return;
     }
-    this.pService.GetCorrAccDetailsAccountNo(+fValue.MemberNo,+this.MemType,e.target.value).pipe(takeUntil(this.destroy$)).subscribe(data => {
-      this.spinner.hide();
-      if (!data.Success) {
-        this.toaster.warning(data.Message);
-        this.accountOpenForm.controls['CorrAccountNo'].setValue('');
-        this.accountOpenForm.controls['CorrAccountDescriptipn'].setValue('');
-      }
-      this.accountOpenForm.controls['CorrAccountNo'].setValue(data.CorrAccountNo);
-      this.accountOpenForm.controls['CorrAccountDescriptipn'].setValue(data.CorrAccountDescriptipn);
-    });
-  }
+    this.pService
+      .GetCorrAccDetailsAccountNo(
+        +fValue.MemberNo,
+        +this.MemType,
+        e.target.value
+      )
+      .pipe(takeUntil(this.destroy$))
+      .subscribe((data) => {
+        this.spinner.hide();
+        if (!data.Success) {
+          this.toaster.warning(data.Message);
+          this.accountOpenForm.controls['CorrAccountNo'].setValue('');
+          this.accountOpenForm.controls['CorrAccountDescriptipn'].setValue('');
+        }
+        this.accountOpenForm.controls['CorrAccountNo'].setValue(
+          data.CorrAccountNo
+        );
+        this.accountOpenForm.controls['CorrAccountDescriptipn'].setValue(
+          data.CorrAccountDescriptipn
+        );
+      });
+  };
 
   changeDepositAmountHandler = (e) => {
     if (this.accountViewModel.AccountClassId == 1) {
@@ -182,12 +247,15 @@ export class AccountOpeningMaintenanceComponent implements OnInit, OnDestroy {
         Period: this.accountOpenForm.value.Period ?? 0,
         MemType: this.MemType,
         AccountTypeId: this.accountViewModel.AccountTypeId,
-      }
+      };
       this.spinner.show();
-      this.pService.OnDepositAmountChange(DepositValidationData).pipe(takeUntil(this.destroy$)).subscribe(data => {
-        this.spinner.hide();
-      });
-    } else if(this.accountViewModel.AccountClassId != 1) {
+      this.pService
+        .OnDepositAmountChange(DepositValidationData)
+        .pipe(takeUntil(this.destroy$))
+        .subscribe((data) => {
+          this.spinner.hide();
+        });
+    } else if (this.accountViewModel.AccountClassId != 1) {
       let DepositValidationData = {
         AccTypeClass: this.accountViewModel.AccountClassId,
         MinDepositAmt: this.accountViewModel.MinDepositAmt,
@@ -195,24 +263,32 @@ export class AccountOpeningMaintenanceComponent implements OnInit, OnDestroy {
         Period: this.accountOpenForm.value.Period ?? 0,
         MemType: this.MemType,
         AccountTypeId: this.accountViewModel.AccountTypeId,
-        OpenDate: this.accountOpenForm.value.OpenDate
-      }
+        OpenDate: this.accountOpenForm.value.OpenDate,
+      };
       this.spinner.show();
-      this.pService.OnDepositAmountChange(DepositValidationData).pipe(takeUntil(this.destroy$)).subscribe(data => {
-        this.spinner.hide();
-        if (!data.Success) {
-          this.toaster.warning(data.Message);
-          this.accountOpenForm.controls['DepositAmount'].setValue('');
-          return;
-        }
-        this.accountOpenForm.controls['MaturityDate'].setValue(data.MaturityDate);
-        this.accountOpenForm.controls['InterestRate'].setValue(data.InterestRate);
-        this.accountOpenForm.controls['MaturityAmount'].setValue(data.MaturedAmount);
-        this.accountOpenForm.controls['Period'].setValue(data.Period);
-      });
+      this.pService
+        .OnDepositAmountChange(DepositValidationData)
+        .pipe(takeUntil(this.destroy$))
+        .subscribe((data) => {
+          this.spinner.hide();
+          if (!data.Success) {
+            this.toaster.warning(data.Message);
+            this.accountOpenForm.controls['DepositAmount'].setValue('');
+            return;
+          }
+          this.accountOpenForm.controls['MaturityDate'].setValue(
+            data.MaturityDate
+          );
+          this.accountOpenForm.controls['InterestRate'].setValue(
+            data.InterestRate
+          );
+          this.accountOpenForm.controls['MaturityAmount'].setValue(
+            data.MaturedAmount
+          );
+          this.accountOpenForm.controls['Period'].setValue(data.Period);
+        });
     }
-
-  }
+  };
   changeFixedDepositAmountHandler = (e) => {
     // let DepositValidationData = {
     //   AccTypeClass: this.accountViewModel.AccountClassId,
@@ -228,16 +304,16 @@ export class AccountOpeningMaintenanceComponent implements OnInit, OnDestroy {
     //   this.spinner.hide();
     //   console.log('=========res data',data)
     // });
-  }
+  };
   convertDateToString(str) {
     var date = new Date(str),
-      mnth = ("0" + (date.getMonth() + 1)).slice(-2),
-      day = ("0" + date.getDate()).slice(-2);
-    return [day,mnth,date.getFullYear()].join("/");
+      mnth = ('0' + (date.getMonth() + 1)).slice(-2),
+      day = ('0' + date.getDate()).slice(-2);
+    return [day, mnth, date.getFullYear()].join('/');
   }
-  
+
   changePeriodHandler = (e) => {
-    if(!this.accountOpenForm.value.Period){
+    if (!this.accountOpenForm.value.Period) {
       return;
     }
     let PeriodValidationData = {
@@ -245,40 +321,56 @@ export class AccountOpeningMaintenanceComponent implements OnInit, OnDestroy {
       DepositAmount: this.accountOpenForm.value.DepositAmount,
       FixedDeposit: this.accountOpenForm.value.FixedDeposit,
       Period: this.accountOpenForm.value.Period ?? 0,
-      OpenDate: typeof this.accountOpenForm.value.OpenDate == 'string' ? this.accountOpenForm.value.OpenDate : this.convertDateToString(this.accountOpenForm.value.OpenDate),
+      OpenDate:
+        typeof this.accountOpenForm.value.OpenDate == 'string'
+          ? this.accountOpenForm.value.OpenDate
+          : this.convertDateToString(this.accountOpenForm.value.OpenDate),
       MemType: this.MemType,
       AccountTypeId: this.accountViewModel.AccountTypeId,
       BenefitBy: this.accountViewModel.BenefitBy,
       BenefitWBy: this.accountViewModel.BenefitWBy,
-    }
+    };
     this.spinner.show();
-    console.log('=====send data', PeriodValidationData)
-    this.pService.OnPeriodChange(PeriodValidationData).pipe(takeUntil(this.destroy$)).subscribe(data => {
-      this.spinner.hide();
-      this.slabDetails=data;
-      if (data.Success) {
-        console.log('data', data);
-        this.accountOpenForm.controls['MaturityDate'].setValue(data.MaturityDate);
-        this.accountOpenForm.controls['InterestRate'].setValue(data.InterestRate);
-        this.accountOpenForm.controls['MaturityAmount'].setValue(data.MaturedAmount);
-        this.accountOpenForm.controls['InterestBenefits'].setValue(data.InterestBenefits);
-      }
-      else {
-        this.toaster.warning(data.Message);
-        this.accountOpenForm.controls['Period'].setValue('');
-      }
+    console.log('=====send data', PeriodValidationData);
+    this.pService
+      .OnPeriodChange(PeriodValidationData)
+      .pipe(takeUntil(this.destroy$))
+      .subscribe((data) => {
+        this.spinner.hide();
+        this.slabDetails = data;
+        if (data.Success) {
+          console.log('data', data);
+          this.accountOpenForm.controls['MaturityDate'].setValue(
+            data.MaturityDate
+          );
+          this.accountOpenForm.controls['InterestRate'].setValue(
+            data.InterestRate
+          );
+          this.accountOpenForm.controls['MaturityAmount'].setValue(
+            data.MaturedAmount
+          );
+          this.accountOpenForm.controls['InterestBenefits'].setValue(
+            data.InterestBenefits
+          );
+        } else {
+          this.toaster.warning(data.Message);
+          this.accountOpenForm.controls['Period'].setValue('');
+        }
+      });
+  };
+
+  callNomineeModal(event: any) {
+    this.pService.checkTemp = true;
+    this.pService.MemNo = this.accountOpenForm.value.MemberNo;
+    this.pService.AccNo = this.accountOpenForm.value.CorrAccountNo;
+    this.pService.MemType = this.MemType;
+    this.pService.AccType = this.accountOpenForm.value.AccountTypeCode;
+
+    const modalRef = this.modalService.open(AddNomineeComponent, {
+      size: 'lg',
+      backdrop: 'static',
+      keyboard: false,
+      windowClass: 'my-modal',
     });
   }
-
-  callNomineeModal(event:any) {
-   this.pService.checkTemp = true;
-   this.pService.MemNo = this.accountOpenForm.value.MemberNo;
-   this.pService.AccNo = this.accountOpenForm.value.CorrAccountNo;
-   this.pService.MemType = this.MemType;
-   this.pService.AccType = this.accountOpenForm.value.AccountTypeCode;
-
-    const modalRef = this.modalService.open(AddNomineeComponent,
-      { size: 'lg', backdrop: 'static', keyboard: false, windowClass:'my-modal' });
-  }
-
 }

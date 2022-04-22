@@ -26,12 +26,12 @@
                 </div>
               </div>
 
-            
+
             <div class="buttons col-md-11">
                 <button *ngIf="accInfoList.ShowCalculateButton" type="button" class="btn" (click)="CalculateAndProvisionListHandler()">Calculate</button>
                 <button *ngIf="ProvisionList.length != 0 " type="button" class="btn" (click)="PostProvision()">Post</button>
                 <button *ngIf="accInfoList.ShowReverseButton" type="button" class="btn" (click)="ReverseProvision()">Reverse</button>
-                <button type="button" class="btn" >Print</button>
+                <button type="button" class="btn" (click)="getReportToken()" >Print</button>
               </div>
         </div>
 
@@ -90,4 +90,12 @@
           </tr>
         </table>
       </div>
+
+  <iframe
+    [src]="iFrameUrl"
+    *ngIf="displayIFrame"
+    class="iframeStyle"
+    id="reportIFrame"
+    scrolling="no"
+  > </iframe>
 </app-accounting-wrapper>

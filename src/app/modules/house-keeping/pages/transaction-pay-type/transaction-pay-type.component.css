@@ -1,16 +1,12 @@
-.main-container {
-  padding: 10px;
-}
-
 select{
   width: auto;
 }
 
 .title {
-  background: #0069AA !important;
+  background: #6C757D !important;
   color: #fff;
   font-weight: 600;
-  padding: 2px !important;
+  padding: 2px;
 }
 .buttons{
   margin-top: 4px;

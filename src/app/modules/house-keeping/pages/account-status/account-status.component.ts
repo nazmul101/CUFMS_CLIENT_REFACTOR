@@ -4,116 +4,187 @@ import { NgxSpinnerService } from 'ngx-spinner';
 import { first } from 'rxjs/operators';
 import { HouseKeepingService } from '../../house-keeping.service';
 
-
-//Model 
+//Model
 import { AccountStatusCode } from '../../../Models/HoseKeepingModel';
 import { ToastrService } from 'ngx-toastr';
 
 @Component({
   selector: 'app-account-status',
   templateUrl: './account-status.component.html',
-  styleUrls: ['./account-status.component.css']
+  styleUrls: ['./account-status.component.css'],
 })
 export class AccountStatusComponent implements OnInit {
-  
-  dataList:AccountStatusCode[] = [];
-  submitButtonText: string = "Submit";
-  submitButtonState: boolean = false;
-  displayTabularData: boolean =false;
+  dataList: AccountStatusCode[] = [];
+  submitButtonTextUpdate: boolean = false;
+  submitButtonTextSubmit: boolean = false;
+  displayTabularData: boolean = false;
   selectedCode: any = null;
   AccountStatusCodeForm: FormGroup;
 
-  constructor(private houseKeepingService: HouseKeepingService, private spinner: NgxSpinnerService, private toastr: ToastrService) { }
+  constructor(
+    private houseKeepingService: HouseKeepingService,
+    private spinner: NgxSpinnerService,
+    private toastr: ToastrService
+  ) {}
 
   ngOnInit(): void {
-    this.submitButtonState = true;
+    this.submitButtonTextSubmit = true;
     this.getDataList();
-   this.initializeForm();
+    this.initializeForm();
   }
 
-  private initializeForm(){
-    this.submitButtonText="Submit";
+  private initializeForm() {
     this.AccountStatusCodeForm = new FormGroup({
-      AccStatusCode: new FormControl("", [Validators.required]),
-      selectedOptionCode: new FormControl("0"),
-      AccStatusDescription: new FormControl("", [Validators.required])
+      AccStatusCode: new FormControl('', [Validators.required]),
+      selectedOptionCode: new FormControl('0'),
+      AccStatusDescription: new FormControl('', [Validators.required]),
     });
   }
 
   // Account Status Code Data
   getDataList = () => {
     this.spinner.show();
-    this.houseKeepingService.getDataList('AccountStatusCode').pipe(first()).subscribe((x: AccountStatusCode[]) => {
-      this.spinner.hide();
-      this.dataList = x;
-    }, err => {
-      this.spinner.hide();
-    })
-  }
+    this.houseKeepingService
+      .getDataList('AccountStatusCode')
+      .pipe(first())
+      .subscribe(
+        (x: AccountStatusCode[]) => {
+          this.spinner.hide();
+          this.dataList = x;
+        },
+        (err) => {
+          this.spinner.hide();
+        }
+      );
+  };
 
-public getTableReportData(){
-  this.displayTabularData=true;
-}
+  public getTableReportData() {
+    this.displayTabularData = true;
+  }
 
   changeSelectValue = (e) => {
     if (e.target.value) {
-      let selectedCode = this.dataList.find((x) => x.AccStatusCode == this.AccountStatusCodeForm.get('AccStatusCode').value);
+      let selectedCode = this.dataList.find(
+        (x) =>
+          x.AccStatusCode ==
+          this.AccountStatusCodeForm.get('AccStatusCode').value
+      );
       if (selectedCode) {
         this.AccountStatusCodeForm.patchValue({
           selectedOptionCode: selectedCode.AccStatusCode,
-          AccStatusDescription: selectedCode.AccStatusDescription
-        })
+          AccStatusDescription: selectedCode.AccStatusDescription,
+        });
         this.selectedCode = selectedCode.AccStatusCode;
-        this.submitButtonText="Update";
-      }
-      else{
+        this.submitButtonTextSubmit = false;
+        this.submitButtonTextUpdate = true;
+      } else {
         this.AccountStatusCodeForm.patchValue({
           selectedOptionCode: 0,
-          AccStatusCode:'',
-          AccStatusDescription: ''
         });
-        this.submitButtonText="Submit";
+        this.submitButtonTextSubmit = true;
+        this.submitButtonTextUpdate = false;
       }
       console.log(selectedCode);
     }
-  }
+  };
 
   // AccStatusCode
 
   selectChangeHandler(event: any) {
-    let ChangeSelectedOption = (event.target.value);
+    let ChangeSelectedOption = event.target.value;
     if (ChangeSelectedOption) {
-      let selectedCode = this.dataList.find((x) => x.AccStatusCode == ChangeSelectedOption);
+      let selectedCode = this.dataList.find(
+        (x) => x.AccStatusCode == ChangeSelectedOption
+      );
       this.AccountStatusCodeForm.patchValue({
         selectedOptionCode: selectedCode.AccStatusCode,
-        AccStatusDescription: selectedCode.AccStatusCode==0?"":selectedCode.AccStatusDescription, 
-        AccStatusCode:selectedCode.AccStatusCode==0?"": selectedCode.AccStatusCode
+        AccStatusDescription:
+          selectedCode.AccStatusCode == 0
+            ? ''
+            : selectedCode.AccStatusDescription,
+        AccStatusCode:
+          selectedCode.AccStatusCode == 0 ? '' : selectedCode.AccStatusCode,
       });
       this.selectedCode = selectedCode.AccStatusCode;
-      this.submitButtonText=selectedCode.AccStatusCode==0?"Submit":"Update";
+      if (selectedCode.AccStatusCode == 0) {
+        this.submitButtonTextSubmit = true;
+        this.submitButtonTextUpdate = false;
+      } else {
+        this.submitButtonTextSubmit = false;
+        this.submitButtonTextUpdate = true;
+      }
       console.log(selectedCode);
     }
   }
 
+  //Insert and Update data
 
-  //Insert and Update data 
-  
-  saveOrUpdate = () => {
+  save = () => {
+    if (confirm('You are sure to want to save information?')) {
+      if (this.AccountStatusCodeForm.invalid) {
+        alert('You Must Fillup Required Field !');
+      } else {
+        this.spinner.show();
+        var formValue = this.AccountStatusCodeForm.value;
+        this.houseKeepingService
+          .insert('AccountStatusCode', formValue)
+          .pipe(first())
+          .subscribe(
+            (x: AccountStatusCode[]) => {
+              this.getDataList();
+              this.initializeForm();
+              this.spinner.hide();
+            },
+            (err) => {
+              this.spinner.hide();
+            }
+          );
+      }
+    }
     if (this.AccountStatusCodeForm.invalid) {
-      this.toastr.warning('You Must Fillup Required Field !', 'Warning');
-    } else{
-    this.spinner.show();
-    var formValue=this.AccountStatusCodeForm.value;
-    if(formValue.AccStatusCode=="")
-      formValue.AccStatusCode=0;
-    this.houseKeepingService.insert('AccountStatusCode', formValue).pipe(first()).subscribe((x:AccountStatusCode[]) => {
-      this.getDataList();
-      this.initializeForm();
-      this.spinner.hide();
-    }, err => {
-      this.spinner.hide();
-    })
-  }
-  }
+      alert('You Must Fillup Required Field !');
+    } else {
+      this.spinner.show();
+      var formValue = this.AccountStatusCodeForm.value;
+      this.houseKeepingService
+        .insert('AccountStatusCode', formValue)
+        .pipe(first())
+        .subscribe(
+          (x: AccountStatusCode[]) => {
+            this.getDataList();
+            this.initializeForm();
+            this.spinner.hide();
+          },
+          (err) => {
+            this.spinner.hide();
+          }
+        );
+    }
+  };
 
+  update = () => {
+    if (confirm('You are sure to want to update information?')) {
+      if (this.AccountStatusCodeForm.invalid) {
+        alert('You Must Fillup Required Field !');
+      } else {
+        this.spinner.show();
+        var formValue = this.AccountStatusCodeForm.value;
+        this.houseKeepingService
+          .updateAccStatus('AccountStatusCode', formValue)
+          .pipe(first())
+          .subscribe(
+            (x: AccountStatusCode[]) => {
+              this.getDataList();
+              this.initializeForm();
+              this.submitButtonTextSubmit = true;
+              this.submitButtonTextUpdate = false;
+              this.spinner.hide();
+            },
+            (err) => {
+              this.spinner.hide();
+            }
+          );
+      }
+    }
+  };
 }

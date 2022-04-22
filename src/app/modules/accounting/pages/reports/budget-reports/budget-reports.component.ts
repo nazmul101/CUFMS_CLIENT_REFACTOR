@@ -44,7 +44,7 @@ export class BudgetReportsComponent implements OnInit,OnDestroy{
     public datepipe: DatePipe,
     public gLBudgetReportService:GLBudgetReportService
   ) {
-    this.reportModel.ReportName = 'GLBudgetAssetLib4th';
+    this.reportModel.ReportName = 'rptGLBudgetAssetLib4th';
     this.reportModel.Values = [];
    }
   ngOnDestroy(): void {
@@ -108,11 +108,11 @@ export class BudgetReportsComponent implements OnInit,OnDestroy{
     this.reportModel.Values = [];
 
       if (fValue.rbReportName === '1') {
-      this.reportModel.ReportName = 'GLBudgetAssetLib4th';
+      this.reportModel.ReportName = 'rptGLBudgetAssetLib4th';
     }
       else if (fValue.rbReportName === '2')
     {
-      this.reportModel.ReportName='GLBudgetIncomeExp4th';
+      this.reportModel.ReportName='rptGLBudgetIncomeExp4th';
     }
 
     this.reportModel.Values.push(

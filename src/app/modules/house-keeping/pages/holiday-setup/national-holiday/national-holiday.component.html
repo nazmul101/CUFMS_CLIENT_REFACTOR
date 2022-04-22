@@ -1,9 +1,9 @@
 <app-house-keeping-wrapper>
-    <form [formGroup]='setupForm' novalidate class="mx-auto mt-3 border col-md-6 main-container">
-        <p class="mt-1 bg-dark title">National Holiday Maintenance</p>
+    <form [formGroup]='setupForm' novalidate class="mx-auto border col-md-6 main-container pb-3">
+        <p class="bg-dark title">National Holiday Maintenance</p>
         <div class="form-row">
             <label for="inputDesc">Holiday Date:</label><span class="text-danger">*</span>
-            <div class="form-group col-md-4">
+            <div class="form-group col-md-6 ml-1">
                 <input type="text" 
                 id="dateFormat"
                 formControlName="HolidayDate" 
@@ -11,14 +11,15 @@
                 bsDatepicker 
                 [bsConfig]="{ dateInputFormat: 'DD/MM/YYYY' }"
                 autocomplete="off"
+                (ngModelChange)="dateChecker()"
                 class="form-control desc-input">
                 
             </div>
         </div>
         <div class="form-row">
             <label>Holiday Type :</label><span class="text-danger">*</span>
-            <div class="form-group col-md-4">
-                <select formControlName="HolType" class="form-control pt-1">
+            <div class="form-group col-md-6 ml-1">
+                <select formControlName="HolType" class="form-control pt-0" required>
                     <option value="">-Select-</option>
                     <option *ngFor="let item of typeList" [value]="item.Id">{{item.Description}}
                     </option>
@@ -28,8 +29,7 @@
         <div class="form-row">
             <label for="inputDesc">Holiday Note:</label><span class="text-danger">*</span>
             <div class="form-group col-md-6">
-                <input type="text" formControlName="HolNote" class="form-control desc-input">
-                
+                <input  formControlName="HolNote" class="form-control desc-input" required> 
             </div>
         </div>
         <div class="buttons">
@@ -38,7 +38,7 @@
         </div>
     </form>
     
-    <div *ngIf="holidayList.length != 0 && ShowList" class="mx-auto set-height col-md-10 ">
+    <div *ngIf="holidayList.length != 0 && ShowList" class="mx-auto set-height col-md-6">
         <table id="Data">
             <tr>
                 <th>Date</th>

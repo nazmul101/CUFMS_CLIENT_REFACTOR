@@ -3,11 +3,10 @@
   border: solid 2px red;
 }
 .title {
-  background: #0069aa !important;
+  background: #6c757d !important;
   color: #fff;
   font-weight: 600;
-  padding: 2px 0px !important;
-  text-align: center;
+  padding: 2px;
 }
 .checkbox {
   margin-top: 0px;
@@ -18,7 +17,6 @@
 }
 .buttons {
   margin-top: 4px;
-  margin-left: 407px;
   margin-bottom: 10px;
 }
 .set-height {
@@ -94,7 +92,7 @@
 .ml-5,
 .mx-5 {
   margin-left: 13rem !important;
-  margin-top: 1rem !important;
+  
 }
 .ml-1,
 .mx-1 {
@@ -110,7 +108,7 @@ optgroup,
 select,
 textarea {
   margin: 5px;
-  margin-top: 1rem !important;
+
   font-family: inherit;
   font-size: inherit;
   line-height: inherit;

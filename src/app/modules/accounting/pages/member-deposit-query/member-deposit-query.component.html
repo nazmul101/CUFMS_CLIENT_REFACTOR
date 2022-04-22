@@ -56,7 +56,7 @@
                     <div class="col-md-2">
                       <input type="text" class="form-control  member-no" [readonly]="isDisabled" formControlName="MemberNo" (change)="onMemberChange()">
                     </div>
-                    <label class="col-md-4 col-form-label member-no">{{queryDataDetails.MemberName}}</label>
+                    <label class="col-md-4 col-form-label member-no" formControlName="MemberName" >{{queryDataDetails.MemberName}}</label>
                   </div>
 
                   <div class="form-group row" *ngIf="depositQueryForm.value.IsCashDeposit=='false'">

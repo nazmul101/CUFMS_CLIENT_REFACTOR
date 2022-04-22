@@ -2,8 +2,16 @@ import { Component, OnInit } from '@angular/core';
 import { FormControl, FormGroup } from '@angular/forms';
 import { ToastrService } from 'ngx-toastr';
 import { NgxSpinnerService } from 'ngx-spinner';
-import { first } from 'rxjs/operators';
+import { first, takeUntil } from 'rxjs/operators';
 import { AccountingService } from './../../services/accounting.service';
+import { ReportCommonModel, ReportKeyValue } from 'src/app/Models/report-common.model';
+import { ReportCommonService } from 'src/app/services/report-common.service';
+import { environment } from 'src/environments/environment';
+import { Subject } from 'rxjs';
+import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
+import { UserInfo } from 'src/app/Models/Common.model';
+import { Store, select } from '@ngrx/store';
+import { getCommonData } from 'src/app/selector/user.selectors';
 
 
 @Component({
@@ -20,13 +28,25 @@ export class AutoProvisionProcessComponent implements OnInit {
   AccPaidDescription: string = '';
   AccPayableDescription: string = '';
   AccTypeClass: string = '';
+  private destroy$: Subject<void> = new Subject<void>();
+  private reportModel: ReportCommonModel = new ReportCommonModel();
+  iFrameUrl: SafeResourceUrl;
+  displayIFrame = false;
+  commonDataInfo:any;
   constructor(
     private AccountingService: AccountingService,
     private spinner: NgxSpinnerService,
-    private toastr: ToastrService
+    private toastr: ToastrService,
+    private aService: ReportCommonService,
+    private store: Store,
+    private sanitizer: DomSanitizer,
   ) { }
 
   ngOnInit(): void {
+    this.store.pipe(select(getCommonData)).subscribe((commonInfo: any) => {
+      console.log(commonInfo);
+      this.commonDataInfo = commonInfo;
+    });
     this.initializeForm()
     this.getAccountTypeList()
   }
@@ -136,5 +156,67 @@ export class AutoProvisionProcessComponent implements OnInit {
       this.spinner.hide();
     });
   }
+
+
+  private setParameter(): void {
+    this.reportModel.Values = [];
+
+    this.reportModel.Values.push(
+      new ReportKeyValue('ProcessDate',this.commonDataInfo.ProcessDate)
+    );
+    this.reportModel.Values.push(
+      new ReportKeyValue('VoucherNo', this.AutoProvisionProcessForm.value.VoucherNo)
+    );
+    this.reportModel.Values.push(
+      new ReportKeyValue('AccountType', this.AutoProvisionProcessForm.value.AccountType)
+    );
+    let selectedCode = this.accTypeList.find(x=>x.Id==this.AutoProvisionProcessForm.value.AccountType)
+    this.reportModel.Values.push(
+      new ReportKeyValue('AccountTypeDesc', selectedCode.Description)
+    );
+    if(this.AccTypeClass=='1'){
+      this.reportModel.ReportName = 'rptAutoProvision01';
+    }
+    if(this.AccTypeClass=='2'){
+      this.reportModel.ReportName = 'rptAutoProvision02';
+    }
+    if(this.AccTypeClass=='3'){
+      this.reportModel.ReportName = 'rptAutoProvision03';
+    }
+    if(this.AccTypeClass=='4'){
+      this.reportModel.ReportName = 'rptAutoProvision04';
+    }
+    if(this.AccTypeClass=='5'){
+      this.reportModel.ReportName = 'rptAutoProvision05';
+    }
+
+  }
+
+  public getReportToken = () => {
+    this.setParameter();
+    this.spinner.show();
+    this.displayIFrame = true;
+    console.log(this.reportModel);
+    this.aService
+      .getReportToken(this.reportModel)
+      .pipe(takeUntil(this.destroy$))
+      .subscribe(
+        (x) => {
+          this.setIframe(x);
+          this.spinner.hide();
+        },
+        (err) => {
+          this.spinner.hide();
+        }
+      );
+  };
+  private setIframe = (x: any) => {
+    var frame = document.querySelector('iframe');
+    frame.contentWindow.postMessage('message', '*');
+
+    var iFramePath = environment.reportUrl + 'id=' + x.id + '&token=' + x.token;
+
+    this.iFrameUrl = this.sanitizer.bypassSecurityTrustResourceUrl(iFramePath);
+  };
 
 }

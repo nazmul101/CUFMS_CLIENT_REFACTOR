@@ -22,7 +22,7 @@ export class UserTransactionLimitAccessibilityComponent implements OnInit {
     private houseKeepingService: HouseKeepingService,
     private spinner: NgxSpinnerService,
     private toastr: ToastrService
-  ) { }
+  ) {}
 
   ngOnInit(): void {
     this.GetUserList();
@@ -89,19 +89,22 @@ export class UserTransactionLimitAccessibilityComponent implements OnInit {
       let selectedCode = this.userlist.find(
         (x) => x.IdsNo == ChangeSelectedOption
       );
-
-      this.transactionControlForm.patchValue({
-        selectedOptionCode: selectedCode.IdsNo,
-        IdsNo: selectedCode.IdsNo == 0 ? '' : selectedCode.IdsNo,
-      });
-      this.selectedCode = selectedCode.IdsNo;
-      this.submitButtonText = selectedCode.IdsNo == 0 ? 'Submit' : 'Update';
-      this.GetTransactionLimit(this.selectedCode);
+      if (selectedCode) {
+        this.transactionControlForm.patchValue({
+          IdsNo: selectedCode.IdsNo,
+        });
+        this.selectedCode = selectedCode.IdsNo;
+        this.submitButtonText = 'Update';
+        this.GetTransactionLimit(this.selectedCode);
+      } else {
+        this.initializeForm();
+        this.submitButtonText = 'Submit';
+      }
     }
     console.log(this.selectedCode);
   }
 
-  // Get Infromation by UserID 
+  // Get Infromation by UserID
 
   GetTransactionLimit = (user) => {
     this.spinner.show();
@@ -124,19 +127,38 @@ export class UserTransactionLimitAccessibilityComponent implements OnInit {
       );
   };
 
-
-  // Update User Transaction Limit 
+  // Update User Transaction Limit
 
   UpdateUserTransactionLimit = () => {
-    // this.spinner.show();
-    var formValue=this.transactionControlForm.value;
-    this.houseKeepingService.UserInfoUpdate('TransactionLimit',formValue).pipe(first()).subscribe((x:any) => {
-      this.initializeForm();
-      this.spinner.hide();
-      this.toastr.success("Information Updated !", "Success");
-    }, err => {
-      this.spinner.hide();
-      this.toastr.error("Something Went Wrong !", "Error");
-    })
+    if (this.transactionControlForm.value.IdsNo == 0) {
+      alert('No User is selected !');
+      return;
+    }
+    if (confirm('Are You Sure Want To Update Information?')) {
+      // this.spinner.show();
+      var formValue = this.transactionControlForm.value;
+      this.houseKeepingService
+        .UserInfoUpdate('TransactionLimit', formValue)
+        .pipe(first())
+        .subscribe(
+          (x: any) => {
+            this.initializeForm();
+            this.spinner.hide();
+            alert('Information Updated !');
+          },
+          (err) => {
+            this.spinner.hide();
+            this.toastr.error('Something Went Wrong !', 'Error');
+          }
+        );
+    }
+  };
+
+  keyPress(event: any) {
+    const pattern = /[0-9\+\-\, ]/;
+    let inputChar = String.fromCharCode(event.charCode);
+    if (event.keyCode != 8 && !pattern.test(inputChar)) {
+      event.preventDefault();
+    }
   }
 }

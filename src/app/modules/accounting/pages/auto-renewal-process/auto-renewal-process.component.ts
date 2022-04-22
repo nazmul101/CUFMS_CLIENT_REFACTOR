@@ -2,8 +2,13 @@ import { Component, OnInit } from '@angular/core';
 import { FormControl, FormGroup } from '@angular/forms';
 import { ToastrService } from 'ngx-toastr';
 import { NgxSpinnerService } from 'ngx-spinner';
-import { first } from 'rxjs/operators';
+import { first, takeUntil } from 'rxjs/operators';
 import { AccountingService } from './../../services/accounting.service';
+import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
+import { ReportCommonModel, ReportKeyValue } from 'src/app/Models/report-common.model';
+import { Subject } from 'rxjs';
+import { environment } from 'src/environments/environment';
+import { ReportCommonService } from 'src/app/services/report-common.service';
 
 @Component({
   selector: 'app-auto-renewal-process',
@@ -11,23 +16,34 @@ import { AccountingService } from './../../services/accounting.service';
   styleUrls: ['./auto-renewal-process.component.css']
 })
 export class AutoRenewalProcessComponent implements OnInit {
+  private destroy$: Subject<void> = new Subject<void>();
+  private reportModel: ReportCommonModel = new ReportCommonModel();
+  iFrameUrl: SafeResourceUrl;
+  displayIFrame = false;
   AutoRenewalProcessForm: FormGroup;
   accTypeList = [];
   accInfoListTypeThree = [];
   accInfoList = [];
+  AllData=[];
   TotalInterest: number = 0.0;
   AccType: string = '';
   AccShortDescription: string = '';
   AccTypeClass: string = '';
   VoucherNo: string = '';
   GlCode: string = '';
+  AccName: string = '';
   showCorresButton: boolean = false;
   showVoucherField: boolean = false;
   constructor(
+    private aService: ReportCommonService,
+    private sanitizer: DomSanitizer,
     private AccountingService: AccountingService,
     private spinner: NgxSpinnerService,
     private toastr: ToastrService
-  ) { }
+  ) {
+    this.reportModel.ReportName = '';
+    this.reportModel.Values = [];
+   }
 
   ngOnInit(): void {
     this.initializeForm();
@@ -64,6 +80,8 @@ export class AutoRenewalProcessComponent implements OnInit {
     this.accInfoListTypeThree = [] // empty the list onChange
     this.AccountingService.GetAccountInfoForAutoRenewal(+this.AccType).pipe(first()).subscribe((x: any) => {
       this.spinner.hide();
+      this.AllData=x;
+      this.AccName=x.AccTypeDescription
       console.log('GetAccountInfoForAutoRenewal=====', x);
       console.log('========', x.AccTypeClass);
       //this.accInfoList = x;
@@ -206,6 +224,73 @@ export class AutoRenewalProcessComponent implements OnInit {
       this.spinner.hide();
     });
   }
+
+
+  public getReportToken = () => {
+
+    this.spinner.show();
+    this.setParameter();
+    this.displayIFrame = true;
+    console.log(this.reportModel);
+    this.aService
+      .getReportToken(this.reportModel)
+      .pipe(takeUntil(this.destroy$))
+      .subscribe(
+        (x) => {
+          this.setIframe(x);
+          this.spinner.hide();
+        },
+        (err) => {
+          this.spinner.hide();
+        }
+      );
+    
+  };
+  private setParameter(): void {
+    var fValue = this.AutoRenewalProcessForm.value;
+    this.reportModel.Values = [];
+  let number=fValue.SelectedAccountType;
+  let firstDigit=String(number)[0]
+  if(firstDigit=='3')
+  {
+    this.reportModel.ReportName = 'rptAutoRenewal03'
+  }
+  else if(firstDigit=='4')
+  {
+     this.reportModel.ReportName = 'rptAutoRenewal04'
+  
+  }
+  else if(firstDigit=='5')
+  {
+     this.reportModel.ReportName = 'rptAutoRenewal05';
+  }
+     this.reportModel.Values.push(
+      
+      new ReportKeyValue('AccSelectValue', fValue.SelectedAccountType)
+  
+    );
+      
+      this.reportModel.Values.push(
+      
+        new ReportKeyValue('AccName', this.AccName));
+  
+  
+
+  
+    console.log(this.reportModel.Values);
+  }
+  
+    private setIframe=(x:any)=>{
+      var frame = document.querySelector('iframe');
+      frame.contentWindow.postMessage("message", '*');
+  
+      var iFramePath =environment.reportUrl + 'id=' + x.id +'&token=' + x.token;
+  
+      this.iFrameUrl = this.sanitizer.bypassSecurityTrustResourceUrl(
+        iFramePath
+      );
+    }
+  
 
 }
 

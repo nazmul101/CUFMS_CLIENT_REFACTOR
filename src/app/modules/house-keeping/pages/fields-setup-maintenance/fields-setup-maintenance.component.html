@@ -1,6 +1,6 @@
 <app-house-keeping-wrapper>
-    <form [formGroup]="FieldsSetupMaintenanceForm" class="mx-auto mt-3 border col-md-6 main-container">
-        <p class="mt-1 bg-dark title">Fields Setup Maintenance</p>
+    <form [formGroup]="FieldsSetupMaintenanceForm" class="mx-auto border col-md-6 main-container pb-3">
+        <p class="bg-dark title">Fields Setup Maintenance</p>
 
         <div class="form-group row">
             <label class="col-md-3 col-form-label">Fields Flag<span class="text-danger">*</span>:</label>
@@ -18,7 +18,7 @@
         </div>
 
         <div class="form-group row">
-            <label class="col-md-3 col-form-label">Code<span class="text-danger">*</span>:</label>
+            <label class="col-md-3 col-form-label">Code:</label>
             <div class="col-md-4">
                 <input type="text" class="form-control" id="CodeNumber" formControlName="Code" name="CodeNumber" (focusout)="onChangeCode($event)" />
             </div>

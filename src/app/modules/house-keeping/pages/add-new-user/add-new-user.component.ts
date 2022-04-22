@@ -16,6 +16,7 @@ export class AddNewUserComponent implements OnInit {
   userlist = [];
   AddNewUserForm: FormGroup;
   selectedCode: any = null;
+  tabularData:boolean =false;
 
   constructor(
     private houseKeepingService: HouseKeepingService,
@@ -27,6 +28,7 @@ export class AddNewUserComponent implements OnInit {
     this.GetUserIdLevels();
     this.GetGLCashCodeList();
     this.initializeForm();
+    this.GetUserList();
   }
 
   private initializeForm() {
@@ -81,6 +83,10 @@ export class AddNewUserComponent implements OnInit {
         }
       );
   };
+  ShowData(){
+    this.tabularData = true;
+    this.GetUserList();
+  }
   GetUserList = () => {
     this.spinner.show();
     this.houseKeepingService
@@ -109,7 +115,7 @@ export class AddNewUserComponent implements OnInit {
         (x: any) => {
           this.initializeForm();
           this.GetUserList();
-          this.toastr.success('User Added Successfully !', 'Success');
+          alert("User Added Succesfully");
           this.spinner.hide();
         },
         (err) => {
@@ -150,16 +156,58 @@ export class AddNewUserComponent implements OnInit {
         GLCashCode: selectedCode.Id == 0 ? '' : selectedCode.Id,
       });
       this.selectedCode = selectedCode.Id;
+      document.getElementById(`transactionamount`).focus();
       console.log(selectedCode);
     }
   }
+  Idcheck(){
+    if(this.userlist.find(
+      (x) => x.IdsNo == this.AddNewUserForm.value.IdsNo
+    )){
+      alert("Id Already Used")
+      this.AddNewUserForm.controls['IdsNo'].setValue('');
+    }
+  }
 
+  validation() {
+    console.log(this.AddNewUserForm.controls.UserPhoneNo.value.length);
+    if (this.AddNewUserForm.controls.UserPhoneNo.value.length < 11) {
+      alert('Invalid Mobile Number');
+      this.AddNewUserForm.controls['UserPhoneNo'].setValue('');
+    }
+  }
   keyPress(event: any) {
     const pattern = /[0-9\+\-\, ]/;
-
     let inputChar = String.fromCharCode(event.charCode);
     if (event.keyCode != 8 && !pattern.test(inputChar)) {
       event.preventDefault();
     }
+  }
+
+  // Enter Event 
+
+  focusChange(){
+    document.getElementById(`idno`).focus();
+  }
+
+  onEnterIDNoHandler(e: KeyboardEvent) {
+    if (e.keyCode != 13) return;
+    document.getElementById(`username`).focus();
+  }
+  onEnterUsrNameHandler(e: KeyboardEvent) {
+    if (e.keyCode != 13) return;
+    document.getElementById(`UserPhoneNo`).focus();
+  }
+  onEnterTrnAmtHandler(e: KeyboardEvent) {
+    if (e.keyCode != 13) return;
+    document.getElementById(`Dtransactionamount`).focus();
+  }
+  onEnterDTrnAmtHandler(e: KeyboardEvent) {
+    if (e.keyCode != 13) return;
+    document.getElementById(`Ctransactionamount`).focus();
+  }
+  onEnterCTrnAmtHandler(e: KeyboardEvent) {
+    if (e.keyCode != 13) return;
+    document.getElementById(`Detransactionamount`).focus();
   }
 }
