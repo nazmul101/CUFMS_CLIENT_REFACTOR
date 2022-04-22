@@ -702,17 +702,21 @@ export class CsDailyTransactionReportComponent implements OnInit, OnDestroy {
 
     // report Name
     if (fValue.rbReportName === '1') {
-      this.reportModel.ReportName = 'CSTransactionDetailListByVch';
+      // this.reportModel.ReportName = 'CSTransactionDetailListByVch';
+      this.reportModel.ReportName = 'rptMCSTransactionDetailListByVch';
     } else if (fValue.rbReportName === '2') {
-      this.reportModel.ReportName = 'CSTransactionDetailListCollWise';
+      // this.reportModel.ReportName = 'CSTransactionDetailListCollWise';
+      this.reportModel.ReportName = 'rptMCSTransactionDetailListCollWise';
     } else if (fValue.rbReportName === '3') {
-      this.reportModel.ReportName = 'CSTransactionDetailListOldAccWise';
+      // this.reportModel.ReportName = 'CSTransactionDetailListOldAccWise';
+      this.reportModel.ReportName = 'rptMCSTransactionDetailListOldAccWise';
     } else if (fValue.rbReportName === '4') {
-      this.reportModel.ReportName = 'CSTransactionDetailListDateTimeWise';
+      //this.reportModel.ReportName = 'CSTransactionDetailListDateTimeWise';
+      this.reportModel.ReportName = 'rptMCSTransactionDetailListDateTimeWise';
     } else {
-      this.reportModel.ReportName = 'CSTransactionDetailList';
+      //this.reportModel.ReportName = 'CSTransactionDetailList';
+      this.reportModel.ReportName = 'rptMCSTransactionDetailList';
     }
-    
 
     // if (fValue.chbSkipLoanPurpose) {
     //   this.reportModel.ReportName = 'CSTransactionDetailList';
@@ -964,8 +968,6 @@ export class CsDailyTransactionReportComponent implements OnInit, OnDestroy {
       );
     }
     // end Normal Transaction
-
-
   }
 
   public getReportToken = () => {
