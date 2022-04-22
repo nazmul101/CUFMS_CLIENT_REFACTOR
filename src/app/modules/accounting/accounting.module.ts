@@ -171,6 +171,7 @@ import { PersonnalLedgerComponent } from './pages/reports/personnal-ledger/perso
 import { MutualAidServiceReportComponent } from './pages/reports/mutual-aid-service-report/mutual-aid-service-report.component';
 import { LedgerBalanceReportByCtrlComponent } from './pages/reports/ledger-balance-report-by-ctrl/ledger-balance-report-by-ctrl.component';
 import { LoanDefaulterReportComponent } from './pages/reports/loan-defaulter-report/loan-defaulter-report.component';
+import { AutoManualTransactionComponent } from './pages/auto-manual-transaction/auto-manual-transaction.component';
 
 @NgModule({
   declarations: [
@@ -341,6 +342,7 @@ import { LoanDefaulterReportComponent } from './pages/reports/loan-defaulter-rep
     MutualAidServiceReportComponent,
     LedgerBalanceReportByCtrlComponent,
     LoanDefaulterReportComponent,
+    AutoManualTransactionComponent,
   ],
   imports: [
     CommonModule,

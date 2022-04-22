@@ -146,6 +146,7 @@ import { PersonnalLedgerComponent } from './pages/reports/personnal-ledger/perso
 import { MutualAidServiceReportComponent } from './pages/reports/mutual-aid-service-report/mutual-aid-service-report.component';
 import { LedgerBalanceReportByCtrlComponent } from './pages/reports/ledger-balance-report-by-ctrl/ledger-balance-report-by-ctrl.component';
 import { LoanDefaulterReportComponent } from './pages/reports/loan-defaulter-report/loan-defaulter-report.component';
+import { AutoManualTransactionComponent } from './pages/auto-manual-transaction/auto-manual-transaction.component';
 
 const routes: Routes = [
   { path: '', component: AccountingComponent },
@@ -255,6 +256,7 @@ const routes: Routes = [
     component: AutoInstructionDepositProcessComponent,
   },
   { path: 'auto-benefit-transfer', component: AutoBenefitTransferComponent },
+  { path: 'auto-manual-transaction', component: AutoManualTransactionComponent },
   { path: 'account-transfer', component: AccountTransferComponent },
   {
     path: 'a-c-to-a-c-balance-transfer',
