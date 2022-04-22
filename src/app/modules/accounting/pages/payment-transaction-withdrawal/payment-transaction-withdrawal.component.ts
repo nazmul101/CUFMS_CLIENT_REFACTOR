@@ -218,9 +218,10 @@ export class PaymentTransactionWithdrawalComponent
       this.paymentWithdrawalForm,
       this.viewData
     ).setTransactionType(value);
-    if(value == 1 || value == 3) document.getElementById(`VoucherOrChqNo`).focus()
-    if(value == 47) setTimeout(()=>document.getElementById(`BankCode`).focus(),100)
-    if(value == 48) setTimeout(()=>document.getElementById(`BankChequeNo`).focus(),100)
+    if((value == 1 || value == 3) && this.UserData.AutoVchflag) this.onVoucherChange();
+    if((value == 1 || value == 3) && !this.UserData.AutoVchflag) document.getElementById(`VoucherOrChqNo`).focus();
+    if(value == 47) setTimeout(()=>document.getElementById(`BankCode`).focus(),100);
+    if(value == 48) setTimeout(()=>document.getElementById(`BankChequeNo`).focus(),100);
   }
 
   onOldAccNoChange(): void {
@@ -338,6 +339,7 @@ export class PaymentTransactionWithdrawalComponent
     this.paymentWithdrawalForm.controls['BankCode'].setValue(
       item != null ? item.Id.toString() : ''
     );
+    if(this.UserData.AutoVchflag) this.onVoucherChange();
     document.getElementById(`VoucherOrChqNo`).focus();
   }
 
@@ -400,7 +402,7 @@ export class PaymentTransactionWithdrawalComponent
       });
   }
 
-  onCreate(): void {
+  onUpdate(): void {
     if (
       this.paymentWithdrawalForm.get('VoucherOrChqNo').value == '' &&
       !this.UserData.AutoVchflag
@@ -441,6 +443,7 @@ export class PaymentTransactionWithdrawalComponent
     fValue.MemRegNo = this.detailsData.MemRegNo;
     fValue.MemSubRegNo = this.detailsData.MemSubRegNo;
     fValue.MemColCode = this.detailsData.MemColCode;
+    fValue.AutoVchflag = this.UserData.AutoVchflag;
     this.spinner.show();
     this.pService
       .onVoucherNoChange(fValue)
