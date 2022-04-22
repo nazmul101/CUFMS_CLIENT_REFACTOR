@@ -971,11 +971,69 @@ export class CsDailyTransactionReportComponent implements OnInit, OnDestroy {
   }
 
   public getReportToken = () => {
-    // let mNo = this.PrevTransTransferListForm.controls['MemNo'].value;
-    // console.log(mNo);
-    // if (mNo === '') {
-    //   this.toastr.error('Please Input Member!', 'Error');
-    // } else {
+    if (
+      !this.chbIsAllAccTypeStatus &&
+      this.LoanDisbursementForm.controls['AccTypeCode'].value == ''
+    ) {
+      this.toastr.warning('Please Select Account Type!');
+      return;
+    }
+    if (
+      !this.chbIsAllCollectorStatus &&
+      this.LoanDisbursementForm.controls['CollectorCode'].value == ''
+    ) {
+      this.toastr.warning('Please Select Collector Code!');
+      return;
+    }
+    if (
+      !this.chbIsAllGroupStatus &&
+      this.LoanDisbursementForm.controls['GroupCode'].value == ''
+    ) {
+      this.toastr.warning('Please Select Group Name!');
+      return;
+    }
+    if (
+      !this.chbIsAllTrnTypeStatus &&
+      this.LoanDisbursementForm.controls['TrnTypeCode'].value == ''
+    ) {
+      this.toastr.warning('Please Select TrnType!');
+      return;
+    }
+    if (
+      !this.chbIsAllTrnModeStatus &&
+      this.LoanDisbursementForm.controls['TrnModeCode'].value == ''
+    ) {
+      this.toastr.warning('Please Select Trn.Mode!');
+      return;
+    }
+    if (
+      !this.chbIsAllPurposeStatus &&
+      this.LoanDisbursementForm.controls['PurposeCode'].value == ''
+    ) {
+      this.toastr.warning('Please Select Trn.Nature!');
+      return;
+    }
+    if (
+      !this.chbIsAllTellerStatus &&
+      this.LoanDisbursementForm.controls['TellerCode'].value == ''
+    ) {
+      this.toastr.warning('Please Select User Id!');
+      return;
+    }
+    if (
+      !this.chbIsAllVchNoStatus &&
+      this.LoanDisbursementForm.controls['VchNo'].value == ''
+    ) {
+      this.toastr.warning('Please Select Vch.No!');
+      return;
+    }
+    if (
+      !this.chbIsAllNormalTransactionStatus &&
+      this.LoanDisbursementForm.controls['NormalTransaction'].value == '0'
+    ) {
+      this.toastr.warning('Please Select NormalTransaction!');
+      return;
+    }
     this.spinner.show();
     this.setParameter();
     //this.spinner.show();
