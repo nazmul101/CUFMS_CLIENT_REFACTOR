@@ -48,7 +48,7 @@ export class YeGlTransactionsListComponent implements OnInit {
     private router: Router,
     private gLYearTransactionListReportService:GLYearTransactionListReportService,
 
-  ) { 
+  ) {
     this.reportModel.ReportName = 'rptGLYearEndTransactionDetailList';
     this.reportModel.Values = [];
   }
@@ -56,14 +56,14 @@ export class YeGlTransactionsListComponent implements OnInit {
     this.initializeForm();
   }
   private initializeForm() {
-   
+
     this.GLYearTransactionList = new FormGroup({
-      
+
       IssueFromDate:new FormControl(''),
 
     });
 
-  
+
     this.getInputHelpData();
   }
   public getInputHelpData()
@@ -94,12 +94,12 @@ this.gLYearTransactionListReportService.GetInputHelpData().pipe(first()).subscri
           this.spinner.hide();
         }
       );
-    
+
   };
   private setParameter(): void {
     var fValue = this.GLYearTransactionList.value;
     this.reportModel.Values = [];
-  
+
     this.reportModel.Values.push(
       new ReportKeyValue('fDate', fValue.IssueFromDate)
     );
@@ -107,16 +107,11 @@ this.gLYearTransactionListReportService.GetInputHelpData().pipe(first()).subscri
 
     console.log(this.reportModel.Values);
   }
-  
+
     private setIframe=(x:any)=>{
-      var frame = document.querySelector('iframe');
-      frame.contentWindow.postMessage("message", '*');
-  
+
       var iFramePath =environment.reportUrl + 'id=' + x.id +'&token=' + x.token;
-  
-      this.iFrameUrl = this.sanitizer.bypassSecurityTrustResourceUrl(
-        iFramePath
-      );
+      window.open(iFramePath,"_blank");
     }
 
 

@@ -90,9 +90,9 @@ export class CsDailyTransactionVoucherReportComponent implements OnInit {
       console.log("GetInputHelpData:",data);
       this.GetInputHelpData = data;
       this.CSTransactionVchForm.controls['ProcessDate'].setValue(this.GetInputHelpData.ProcDate);
-    
+
     })
-  
+
   }
 
   // private setDefaultOptions(): void {
@@ -115,7 +115,7 @@ export class CsDailyTransactionVoucherReportComponent implements OnInit {
   // event voucher no change
   // onChangeVchNo(event:any)
   // {
-    
+
   // }
 
 //Date Formatting
@@ -164,7 +164,7 @@ export class CsDailyTransactionVoucherReportComponent implements OnInit {
             this.spinner.hide();
           }
         );
-    
+
     // } else {
     //   this.VoucherDetailsList = null;
     // }
@@ -219,7 +219,7 @@ export class CsDailyTransactionVoucherReportComponent implements OnInit {
   }
 
   public getReportToken = () => {
-    
+
     let vchNo = this.CSTransactionVchForm.controls['VoucherNo'].value;
     console.log(vchNo);
     if (vchNo === '') {
@@ -250,11 +250,8 @@ export class CsDailyTransactionVoucherReportComponent implements OnInit {
   };
 
   private setIframe = (x: any) => {
-    var frame = document.querySelector('iframe');
-    frame.contentWindow.postMessage('message', '*');
-
     var iFramePath = environment.reportUrl + 'id=' + x.id + '&token=' + x.token;
 
-    this.iFrameUrl = this.sanitizer.bypassSecurityTrustResourceUrl(iFramePath);
-  };
+    window.open(iFramePath,"_blank");
+  }
 }

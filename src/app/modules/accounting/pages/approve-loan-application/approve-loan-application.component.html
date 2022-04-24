@@ -44,18 +44,6 @@
             </table>
         </div>
     </form>
-    <div class="holds-the-iframe">
-        <iframe
-          [src]="iFrameUrl"
-          *ngIf="displayIFrame"
-          class="iframeStyle"
-          id="reportIFrame"
-          scrolling="no"
-        >
-          >
-        </iframe>
-      </div>
-
     <!-- Member Verify Screeen  -->
     <div *ngIf="displayVerifyData" class="border border-success mt-5">
         <div class="form-group row  mx-auto col-md-12 main-container pt-5">
@@ -83,11 +71,11 @@
                 </tr>
                 <tr>
                     <td>First Installment Date:</td>
-                    <td> 
+                    <td>
                         <input id="dateFormat" type="text"
                             placeholder="DD/MM/YYYY"
                             class="form-control"
-                            bsDatepicker 
+                            bsDatepicker
                             formControlName="firstInstallmentDate"
                             (ngModelChange)="firstInstallmentDateChange()"
                             [bsConfig]="{ dateInputFormat: 'DD/MM/YYYY' }"
@@ -146,7 +134,7 @@
             <button (click)="closeRejectOption()" class="ml-5 btn">Cancel</button>
         </div>
     </div>
-  
+
 
   <div class="modal fade" id="exampleModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
     <div class="modal-dialog modal-lg">

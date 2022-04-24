@@ -77,9 +77,9 @@ export class PersonnalLedgerComponent implements OnInit {
     this.checked = false;
   }
   private initializeForm() {
-   
+
     this.PersonalLedgerForm = new FormGroup({
-      
+
       IssueFromDate:new FormControl(''),
       IssueToDate:new FormControl(''),
       MemberNoInput:new FormControl(''),
@@ -88,7 +88,7 @@ export class PersonnalLedgerComponent implements OnInit {
 
     });
 
-  
+
     this.getInputHelpData();
   }
   public getInputHelpData()
@@ -133,7 +133,7 @@ export class PersonnalLedgerComponent implements OnInit {
       this.toastr.warning("You cannot Checked More than Three!")
       return;
     }
-    
+
 if(this.notCheckedFilterArray.find(x=>x.Index==index))
 {
   this.notCheckedFilterArray=this.notCheckedFilterArray.filter(x=>x.Index!=index)
@@ -146,11 +146,11 @@ else{
 
     console.log("index:",index)
     console.log("data:",data)
-    
+
     console.log("Array:",this.notCheckedFilterArray)
 
 
-     
+
   }
 
 
@@ -172,19 +172,19 @@ else{
           this.spinner.hide();
         }
       );
-    
+
   };
   private setParameter(): void {
     var fValue = this.PersonalLedgerForm.value;
     this.reportModel.Values = [];
-  
+
 
     this.reportModel.Values.push(
       new ReportKeyValue('fDate',fValue.IssueFromDate),
       new ReportKeyValue('tDate',fValue.IssueToDate),
       new ReportKeyValue('MemNo',fValue.MemberNoInput),
-      
-      
+
+
     );
     // for(var index in this.notCheckedFilterArray)
     // {
@@ -203,7 +203,7 @@ else{
         var Acc2Last3digit=(AccNo2.toString().slice(-3));
         console.log(Acc2Last3digit);
         var concat2=AccDesc2.concat(Acc2Last3digit);
-        
+
         var AccNo3=this.notCheckedFilterArray[2].AccNo;
         var AccDesc3=this.notCheckedFilterArray[2].AccTitle;
         console.log("AccDesc3",AccDesc3);
@@ -224,7 +224,7 @@ else{
         this.reportModel.Values.push(
           new ReportKeyValue('Acc3',AccNo3.toString()),
         );
-       
+
         if( AccNo1!=0)
         {
           this.reportModel.Values.push(
@@ -265,22 +265,17 @@ else{
             new ReportKeyValue('Acc3WithDesc'," "),
           );
         }
-    
+
 
 
     console.log(this.reportModel.Values);
   }
-  
-    private setIframe=(x:any)=>{
-      var frame = document.querySelector('iframe');
-      frame.contentWindow.postMessage("message", '*');
-  
-      var iFramePath =environment.reportUrl + 'id=' + x.id +'&token=' + x.token;
-  
-      this.iFrameUrl = this.sanitizer.bypassSecurityTrustResourceUrl(
-        iFramePath
-      );
-    }
+
+  private setIframe = (x: any) => {
+    var iFramePath = environment.reportUrl + 'id=' + x.id + '&token=' + x.token;
+
+    window.open(iFramePath,"_blank");
+  }
 
 
     exitPage(){

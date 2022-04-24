@@ -340,8 +340,7 @@ export class DividendProcessComponent implements OnInit,OnDestroy {
     frame.contentWindow.postMessage('message', '*');
 
     var iFramePath = environment.reportUrl + 'id=' + x.id + '&token=' + x.token;
-
-    this.iFrameUrl = this.sanitizer.bypassSecurityTrustResourceUrl(iFramePath);
+    window.open(iFramePath,"_blank");
   };
 
 }

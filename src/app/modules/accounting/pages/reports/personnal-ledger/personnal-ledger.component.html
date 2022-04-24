@@ -39,10 +39,10 @@
                         <th>A/c Title</th>
                         <th>A/c No.</th>
                         <th>Balance</th>
-    
+
                     </tr>
                     <tr *ngFor="let item of notCheckDataList  let i = index;">
-                        <td class="text-center"> 
+                        <td class="text-center">
                             <input type="checkbox" [checked]="item.CheckBox" formControlName="checkBoxCntrl" (change)="changeCheck(i,item)">
                         </td>
                         <td>
@@ -61,7 +61,7 @@
                 </table>
             </div>
         </span>
-        
+
 
 
         <span *ngIf="checked">
@@ -73,10 +73,10 @@
                         <th>A/c Title</th>
                         <th>A/c No.</th>
                         <th>Balance</th>
-    
+
                     </tr>
                     <tr *ngFor="let item of checkDataList  let i = index;">
-                        <td class="text-center"> 
+                        <td class="text-center">
                             <input type="checkbox" [checked]="item.CheckBox"  formControlName="checkBoxCntrl" (change)="changeCheck(i,item)" >
                         </td>
                         <td>
@@ -94,9 +94,9 @@
                     </tr>
                 </table>
             </div>
-    
+
         </span>
-        
+
 
 
 
@@ -117,17 +117,7 @@
     </form>
 
 
-    
-    <div class="holds-the-iframe">
-        <iframe
-          [src]="iFrameUrl"
-          *ngIf="displayIFrame"
-          class="iframeStyle"
-          id="reportIFrame"
-          scrolling="no"
-        >
-          
-        </iframe>
-      </div>
+
+
 
 </app-accounting-wrapper>

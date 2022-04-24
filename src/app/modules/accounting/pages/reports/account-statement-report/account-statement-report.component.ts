@@ -93,7 +93,7 @@ export class AccountStatementReportComponent implements OnInit, OnDestroy {
     this.chbIsActiveAccStatus = true;
 
     this.AccountStatementForm = new FormGroup({
- 
+
       IsOldMem: new FormControl(false),
       AccTypeCode: new FormControl('', Validators.required),
       AccType: new FormControl('0'),
@@ -316,7 +316,7 @@ export class AccountStatementReportComponent implements OnInit, OnDestroy {
       this.MemberDetailsList = null;
     }
 
-  
+
 
     this.getGetAccountInfoDetails();
   }
@@ -386,7 +386,7 @@ export class AccountStatementReportComponent implements OnInit, OnDestroy {
         MemName: '',
         AccNo: '',
       });
-     
+
     }
   }
   public getSelectedItemIDAccType(
@@ -416,11 +416,11 @@ export class AccountStatementReportComponent implements OnInit, OnDestroy {
         MemName: '',
         AccNo: '',
       });
-     
+
     }
   }
 
- 
+
 
   public getSelectedItemText(value: any, collection: IdDescription[]): string {
     let selected = collection.find((x) => x.Id == value);
@@ -559,7 +559,7 @@ export class AccountStatementReportComponent implements OnInit, OnDestroy {
     );
     this.reportModel.Values.push(new ReportKeyValue('AcStatus', fValue.Status));
 
-   
+
   }
 
   public getReportToken = () => {
@@ -688,11 +688,8 @@ export class AccountStatementReportComponent implements OnInit, OnDestroy {
   }
 
   private setIframe = (x: any) => {
-    var frame = document.querySelector('iframe');
-    frame.contentWindow.postMessage('message', '*');
-
     var iFramePath = environment.reportUrl + 'id=' + x.id + '&token=' + x.token;
 
-    this.iFrameUrl = this.sanitizer.bypassSecurityTrustResourceUrl(iFramePath);
-  };
+    window.open(iFramePath,"_blank");
+  }
 }

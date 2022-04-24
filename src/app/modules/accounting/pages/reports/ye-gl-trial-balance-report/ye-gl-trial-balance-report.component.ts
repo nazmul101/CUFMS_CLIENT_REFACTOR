@@ -49,7 +49,7 @@ export class YeGlTrialBalanceReportComponent implements OnInit {
     private router: Router,
     private gLTrialBalanceReportService:GLTrialBalanceReportService,
 
-  ) { 
+  ) {
     this.reportModel.ReportName = 'Your Report Name';
     this.reportModel.Values = [];
   }
@@ -57,15 +57,15 @@ export class YeGlTrialBalanceReportComponent implements OnInit {
     this.initializeForm();
   }
   private initializeForm() {
-   
+
     this.YEGLTrialBalanceForm = new FormGroup({
-      
+
       IssueFromDate:new FormControl(''),
       IssueToDate:new FormControl(''),
 
     });
 
-  
+
     this.getInputHelpData();
   }
   public getInputHelpData()
@@ -98,7 +98,7 @@ public getReportToken = () => {
         this.spinner.hide();
       }
     );
-  
+
 };
 private setParameter(): void {
   var fValue = this.YEGLTrialBalanceForm.value;
@@ -113,14 +113,10 @@ private setParameter(): void {
 }
 
   private setIframe=(x:any)=>{
-    var frame = document.querySelector('iframe');
-    frame.contentWindow.postMessage("message", '*');
 
     var iFramePath =environment.reportUrl + 'id=' + x.id +'&token=' + x.token;
 
-    this.iFrameUrl = this.sanitizer.bypassSecurityTrustResourceUrl(
-      iFramePath
-    );
+    window.open(iFramePath,"_blank");
   }
 
 
