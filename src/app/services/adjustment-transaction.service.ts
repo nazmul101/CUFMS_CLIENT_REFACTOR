@@ -11,7 +11,8 @@ import {
   AdjustmentDataModel,
   AdjustmentInputHelp,
   TransResponseModel,
-  OldMemberViewModel
+  OldMemberViewModel,
+  IAdjustmentAccountDetails
 } from '../modules/accounting/models/adjustment-transaction.model';
 
 @Injectable({
@@ -69,6 +70,10 @@ export class AdjustmentService {
     return this.httpClient
       .post<TransResponseModel>(this.apiAction + 'OnTransTypeChange', data)
       .pipe(retry(1));
+  }
+
+  public GetAccountDetails(accNo:string): Observable<IAdjustmentAccountDetails> {
+    return this.httpClient.get<IAdjustmentAccountDetails>(this.apiAction+"GetAccountDetails?accNo="+accNo).pipe(retry(1));
   }
 
   public OnBankChange(

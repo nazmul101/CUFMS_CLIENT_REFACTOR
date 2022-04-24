@@ -43,7 +43,7 @@ export class DepositMaturityReportComponent implements OnInit, OnDestroy {
     public datepipe: DatePipe,
     private loanInfoReportService: LoanInfoReportService
   ) {
-    this.reportModel.ReportName = 'DepositMaturityDate';
+    this.reportModel.ReportName = 'rptCSDepositMaturityList';
     this.reportModel.Values = [];
   }
 

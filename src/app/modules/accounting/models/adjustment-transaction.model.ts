@@ -14,6 +14,7 @@ export class AdjustmentInputHelp{
 
 export interface AdjustmentAccountViewModel{
     Success?:boolean
+    HasMultipleAccount?:boolean
     Message?:string
     AccTypeCode?:number
     AccProductGLCode?:number

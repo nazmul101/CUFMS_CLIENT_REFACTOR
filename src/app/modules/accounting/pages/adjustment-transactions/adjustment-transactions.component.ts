@@ -363,6 +363,20 @@ export class AdjustmentTransactionsComponent implements OnInit, OnDestroy {
     });
   }
 
+  onAccountNoSelect(value: string): void {
+    this.spinner.show();
+    this.pService
+      .GetAccountDetails(value)
+      .pipe(takeUntil(this.destroy$))
+      .subscribe((data) => {
+        this.spinner.hide();
+        this.accountDetailsData = data;
+        this.adjustmentForm.controls['AccountNo'].setValue(data.AccountNo);
+        this.detailsData.HasMultipleAccount = false;
+        document.getElementById(`VoucherNo`).focus();
+      });
+  }
+
   onItemChange(i: number, x: FormGroup): void {
     var fValue = this.getFormValue() as AdjustmentCreateModel;
     var item = x.value as IAdjustmentTransactionModel;

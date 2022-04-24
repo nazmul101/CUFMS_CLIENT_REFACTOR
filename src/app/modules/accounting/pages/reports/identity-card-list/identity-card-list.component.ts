@@ -171,14 +171,14 @@ export class IdentityCardListComponent implements OnInit {
       {
         this.reportModel.Values.push(new ReportKeyValue('FromMember','0'));
         this.reportModel.Values.push(new ReportKeyValue('ToMember','0'));
-        this.reportModel.Values.push(new ReportKeyValue('QRCode1',this.IdentityCardReportForm.controls['QrCode1'].value));
-        this.reportModel.Values.push(new ReportKeyValue('QRCode2',this.IdentityCardReportForm.controls['QrCode2'].value));
-        this.reportModel.Values.push(new ReportKeyValue('QRCode3',this.IdentityCardReportForm.controls['QrCode3'].value));
-        this.reportModel.Values.push(new ReportKeyValue('QRCode4',this.IdentityCardReportForm.controls['QrCode4'].value));
-        this.reportModel.Values.push(new ReportKeyValue('QRCode5',this.IdentityCardReportForm.controls['QrCode5'].value));
-        this.reportModel.Values.push(new ReportKeyValue('QRCode6',this.IdentityCardReportForm.controls['QrCode6'].value));
-        this.reportModel.Values.push(new ReportKeyValue('QRCode7',this.IdentityCardReportForm.controls['QrCode7'].value));
-        this.reportModel.Values.push(new ReportKeyValue('QRCode8',this.IdentityCardReportForm.controls['QrCode8'].value));
+        this.reportModel.Values.push(new ReportKeyValue('QRCode1',this.IdentityCardReportForm.controls['QrCode1'].value ==''?'0':fValue.QrCode1));
+        this.reportModel.Values.push(new ReportKeyValue('QRCode2',this.IdentityCardReportForm.controls['QrCode2'].value ==''?'0':fValue.QrCode2));
+        this.reportModel.Values.push(new ReportKeyValue('QRCode3',this.IdentityCardReportForm.controls['QrCode3'].value ==''?'0':fValue.QrCode3));
+        this.reportModel.Values.push(new ReportKeyValue('QRCode4',this.IdentityCardReportForm.controls['QrCode4'].value ==''?'0':fValue.QrCode4));
+        this.reportModel.Values.push(new ReportKeyValue('QRCode5',this.IdentityCardReportForm.controls['QrCode5'].value ==''?'0':fValue.QrCode5));
+        this.reportModel.Values.push(new ReportKeyValue('QRCode6',this.IdentityCardReportForm.controls['QrCode6'].value ==''?'0':fValue.QrCode6));
+        this.reportModel.Values.push(new ReportKeyValue('QRCode7',this.IdentityCardReportForm.controls['QrCode7'].value ==''?'0':fValue.QrCode7));
+        this.reportModel.Values.push(new ReportKeyValue('QRCode8',this.IdentityCardReportForm.controls['QrCode8'].value ==''?'0':fValue.QrCode8));
       }
       else if(fValue.rbReportName=='3')
       {

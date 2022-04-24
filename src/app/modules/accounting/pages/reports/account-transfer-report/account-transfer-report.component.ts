@@ -46,7 +46,7 @@ export class AccountTransferReportComponent implements OnInit, OnDestroy {
     public datepipe: DatePipe,
     private loanInfoReportService: LoanInfoReportService
   ) {
-    this.reportModel.ReportName = 'AccountTransferList';
+    this.reportModel.ReportName = 'rptMCsAccountTransferList';
     this.reportModel.Values = [];
   }
 

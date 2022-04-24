@@ -51,7 +51,7 @@ export class LoanExpiryReportComponent implements OnInit, OnDestroy {
     public datepipe: DatePipe,
     private loanInfoReportService: LoanInfoReportService
   ) {
-    this.reportModel.ReportName = 'LoanExpiryDate';
+    this.reportModel.ReportName = 'rptCSLoanExpiryDate06';
     this.reportModel.Values = [];
   }
 
@@ -122,9 +122,9 @@ export class LoanExpiryReportComponent implements OnInit, OnDestroy {
           console.log(this.accTypeClassData);
 
           if (this.accTypeClassData.AccTypeClass == 6) {
-            this.reportModel.ReportName = 'LoanExpiryDate06';
+            this.reportModel.ReportName = 'rptCSLoanExpiryDate06';
           } else {
-            this.reportModel.ReportName = 'LoanExpiryDate';
+            this.reportModel.ReportName = 'rptCSLoanExpiryDate';
           }
 
           this.spinner.hide();
@@ -169,9 +169,9 @@ export class LoanExpiryReportComponent implements OnInit, OnDestroy {
           console.log(this.accTypeClassData);
 
           if (this.accTypeClassData.AccTypeClass == 6) {
-            this.reportModel.ReportName = 'LoanExpiryDate06';
+            this.reportModel.ReportName = 'rptCSLoanExpiryDate06';
           } else {
-            this.reportModel.ReportName = 'LoanExpiryDate';
+            this.reportModel.ReportName = 'rptCSLoanExpiryDate';
           }
 
           this.spinner.hide();
