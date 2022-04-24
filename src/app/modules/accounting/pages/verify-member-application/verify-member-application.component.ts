@@ -32,15 +32,15 @@ export class VerifyMemberApplicationComponent implements OnInit {
   iFrameUrl: SafeResourceUrl;
   displayIFrame = false;
   constructor(private houseKeepingService: HouseKeepingService,
-     private verifyMemberApplicationService: VerifyMemberApplicationService, 
-     private spinner: NgxSpinnerService, 
+     private verifyMemberApplicationService: VerifyMemberApplicationService,
+     private spinner: NgxSpinnerService,
      private toastr: ToastrService,
      private sanitizer: DomSanitizer,
-    private aService:ReportCommonService) { 
+    private aService:ReportCommonService) {
       this.reportModel.ReportName="rptCsMemberApplicationRegister";
-      this.reportModel.Values=[]; 
+      this.reportModel.Values=[];
     }
-    
+
 
   ngOnInit(): void {
     this.getVerifyDataList();
@@ -55,7 +55,7 @@ export class VerifyMemberApplicationComponent implements OnInit {
     });
   }
 
-  // Get Member Application information 
+  // Get Member Application information
 
   getMemberApplicationData = () => {
     this.spinner.show();
@@ -84,7 +84,7 @@ export class VerifyMemberApplicationComponent implements OnInit {
     })
   }
 
-  // Show Verify Application Screen 
+  // Show Verify Application Screen
   displayVerifyOption(event: any) {
     this.ApplicationNoVerify = event.target.value;
     console.log(this.ApplicationNoVerify)
@@ -93,11 +93,11 @@ export class VerifyMemberApplicationComponent implements OnInit {
     this.displayRejectData = false;
   }
 
-  // Close Verify Application Screen 
+  // Close Verify Application Screen
   closeVerifyOption() {
     this.displayVerifyData = false;
   }
-  // Member Verify data pass 
+  // Member Verify data pass
   verifyInfo() {
     this.memberAlldataForm = new FormGroup({
       ApplicationNoVerify: new FormControl(""),
@@ -120,7 +120,7 @@ export class VerifyMemberApplicationComponent implements OnInit {
     console.log(dataCheck);
   }
 
-  // Member Verify API Calling 
+  // Member Verify API Calling
   verifyMemberApplication(data) {
     this.spinner.show();
     this.verifyMemberApplicationService.verifyMember(data).pipe(first()).subscribe((x: any[]) => {
@@ -145,7 +145,7 @@ export class VerifyMemberApplicationComponent implements OnInit {
     })
   }
 
-  // Show Reject Application Screen 
+  // Show Reject Application Screen
   displayRejectOption(event: any) {
     this.ApplicationNoReject = event.target.value;
     console.log(this.ApplicationNoReject)
@@ -153,12 +153,12 @@ export class VerifyMemberApplicationComponent implements OnInit {
     this.displayRejectData = true;
     this.displayVerifyData = false;
   }
-  // Close Reject Application Screen 
+  // Close Reject Application Screen
   closeRejectOption() {
     this.displayRejectData = false;
   }
 
-  // Member Reject data pass 
+  // Member Reject data pass
   rejectInfo() {
     this.memberAlldataForm = new FormGroup({
       ApplicationNoReject: new FormControl(""),
@@ -180,7 +180,7 @@ export class VerifyMemberApplicationComponent implements OnInit {
     console.log(dataCheck);
   }
 
-  // Member Reject API Calling 
+  // Member Reject API Calling
 
   rejectMemberApplication(data) {
     this.spinner.show();
@@ -221,20 +221,15 @@ export class VerifyMemberApplicationComponent implements OnInit {
     console.log("PushedVaalue:",Item.MemApplicationNo)
     this.reportModel.Values.push(
       new ReportKeyValue('MemberNo',Item.MemApplicationNo ),
-      
+
     );
-  
+
   }
-  
+
     private setIframe=(x:any)=>{
-      var frame = document.querySelector('iframe');
-      frame.contentWindow.postMessage("message", '*');
-  
+
       var iFramePath =environment.reportUrl + 'id=' + x.id +'&token=' + x.token;
-      console.log("IFraame",iFramePath)
-      this.iFrameUrl = this.sanitizer.bypassSecurityTrustResourceUrl(
-        iFramePath
-      );
+      window.open(iFramePath,"_blank");
     }
 
 }

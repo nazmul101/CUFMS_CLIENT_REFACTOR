@@ -4,7 +4,7 @@
       class="mx-auto mt-1 mt-5 border col-md-7 main-container"
     >
       <p class="mt-1 bg-dark title">Cash Collection Reports By A/C Type</p>
-  
+
       <div class="form-group row">
         <div class="col-md-1">
           <input
@@ -29,7 +29,7 @@
             name="AccTypeCode"
           />
         </div>
-  
+
         <div class="col-md-5">
           <select
             disabled="IsAccTypeDisabled"
@@ -47,7 +47,7 @@
           </select>
         </div>
       </div>
-  
+
       <div class="form-group row">
         <div class="col-md-1">
           <input
@@ -72,7 +72,7 @@
             name="CollectorCode"
           />
         </div>
-  
+
         <div class="col-md-5">
           <select
             disabled="IsCollectorDisabled"
@@ -90,7 +90,7 @@
           </select>
         </div>
       </div>
-  
+
       <div class="form-group row">
         <div class="col-md-1">
           <input
@@ -115,7 +115,7 @@
             name="GroupCode"
           />
         </div>
-  
+
         <div class="col-md-5">
           <select
             disabled="IsGroupDisabled"
@@ -133,7 +133,7 @@
           </select>
         </div>
       </div>
-  
+
       <div class="form-group row">
         <div class="col-md-1">
           <input
@@ -158,7 +158,7 @@
             name="MemNo"
           />
         </div>
-  
+
         <div class="col-md-5">
           <input
             type="text"
@@ -168,7 +168,7 @@
           />
         </div>
       </div>
-  
+
       <div class="form-group row">
         <div class="col-md-1">
           <input
@@ -193,7 +193,7 @@
             name="TellerCode"
           />
         </div>
-  
+
         <div class="col-md-5">
           <select
             class="form-control"
@@ -211,8 +211,8 @@
           </select>
         </div>
       </div>
-  
-  
+
+
       <div class="form-group row">
         <label class="col-md-4 col-form-label">From date:</label>
         <div class="col-md-3">
@@ -240,7 +240,7 @@
         </div>
       </div>
       <p class="mt-1 bg-dark title">Serial Wise Option</p>
-  
+
       <div class="form-group row">
         <div class="col-md-12">
           <input
@@ -255,7 +255,7 @@
           >
         </div>
       </div>
-  
+
       <div class="form-group row">
         <div class="col-md-12">
           <input
@@ -270,7 +270,7 @@
           >
         </div>
       </div>
-  
+
       <div class="form-group row">
         <div class="col-md-12">
           <input
@@ -285,26 +285,14 @@
           >
         </div>
       </div>
-  
 
-  
-  
+
+
+
       <div class="buttons">
         <button class="btn btn-success" (click)="getReportToken()">
           Preview/Print
         </button>
       </div>
     </form>
-    <div class="holds-the-iframe">
-      <iframe
-        [src]="iFrameUrl"
-        *ngIf="displayIFrame"
-        class="iframeStyle"
-        id="reportIFrame"
-        scrolling="no"
-      >
-        >
-      </iframe>
-    </div>
   </app-accounting-wrapper>
-  
