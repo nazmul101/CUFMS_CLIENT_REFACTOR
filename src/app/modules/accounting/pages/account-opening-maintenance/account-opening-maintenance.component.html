@@ -42,7 +42,6 @@
                   class="form-control"
                   bsDatepicker
                   formControlName="OpenDate"
-                  (ngModelChange)="dateChecker()"
                   [bsConfig]="{ dateInputFormat: 'DD/MM/YYYY' }"
                   autocomplete="off"
                 >
@@ -194,8 +193,8 @@
             </div>
 
             <div class="form-group row">
-              <div class="col-md-6">
-                <button type="button" class="btn btn-primary" (click)="onCreate()">Submit</button>
+              <div class="col-md-6 mx-auto">
+                <button type="button" class="btn" (click)="onCreate()">Submit</button>
                 <button type="button" class="btn btn-primary ml-3" (click)="callNomineeModal($event)" *ngIf = "showNomiBtn">Nominee</button>
               </div>
             </div>

@@ -26,10 +26,9 @@
   }
 
   .update__btn {
-    padding: 8px 35px !important;
-    border-radius: 37px !important;
-    background: #0069AA;
-    color: #fff;
+    background: #6DAD4F;
+    color: white;
+    padding: 4px 30px !important;
   }
   
   .update__btn:focus {

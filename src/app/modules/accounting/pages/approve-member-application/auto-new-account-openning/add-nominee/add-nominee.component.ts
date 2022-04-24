@@ -107,7 +107,7 @@ export class AddNomineeComponent implements OnInit {
 
   saveNominee = () => {
     if (this.nomineeForm.invalid) {
-      this.toastr.warning('You Must Fillup Required Field !', 'Warning');
+      alert('You Must Fillup Required Field !');
       return;
     } else {
       if (this.accountOpenService.checkTemp) {
@@ -141,7 +141,7 @@ export class AddNomineeComponent implements OnInit {
             this.nomineeVillage = { VillageCode: 0 };
             this.getNomineeList();
             this.spinner.hide();
-            this.toastr.success('Nominee Information Saved !', 'Success');
+            alert('Nominee Information Saved !');
           },
           (err) => {
             this.spinner.hide();
@@ -253,7 +253,7 @@ export class AddNomineeComponent implements OnInit {
               this.updateButtonState = false;
               this.submitButtonState = true;
               this.spinner.hide();
-              this.toastr.success('Nominee Information Updated !', 'Success');
+              alert('Nominee Information Updated !');
             },
             (err) => {
               this.spinner.hide();
@@ -294,7 +294,7 @@ export class AddNomineeComponent implements OnInit {
             this.updateButtonState = false;
             this.submitButtonState = true;
             this.spinner.hide();
-            this.toastr.success('Nominee Information Updated !', 'Success');
+            alert('Nominee Information Updated !');
           },
           (err) => {
             this.spinner.hide();
@@ -330,7 +330,7 @@ export class AddNomineeComponent implements OnInit {
           this.nomineeVillage = { VillageCode: 0 };
           this.getNomineeList();
           this.spinner.hide();
-          this.toastr.success('Nominee Information Saved !', 'Success');
+          alert('Nominee Information Saved !');
         },
         (err) => {
           this.spinner.hide();
@@ -348,7 +348,7 @@ export class AddNomineeComponent implements OnInit {
 
   validation() {
     if (this.nomineeForm.controls.PreMobile.value.length < 11) {
-      this.toaster.error('Invalid Mobile Number !', 'Error');
+      alert('Invalid Mobile Number !');
       this.nomineeForm.controls['PreMobile'].setValue('');
     }
   }
@@ -358,13 +358,39 @@ export class AddNomineeComponent implements OnInit {
       this.deleteNomineeeeTemp();
       return;
     } else {
+      if(confirm("Are you sure to want to delete the information?")){
+        this.spinner.show();
+        this.approveMemberApplicationService
+          .deleteNomineeInfo(Id)
+          .pipe(first())
+          .subscribe(
+            (x: any[]) => {
+              this.getNomineeList();
+              this.initializeForm();
+              this.nomineeVillage = { VillageCode: 0 };
+              this.updateButtonState = false;
+              this.submitButtonState = true;
+              this.spinner.hide();
+            },
+            (err) => {
+              this.toaster.error('Something Went Wrong!');
+              this.spinner.hide();
+            }
+          );
+      }
+    }
+  };
+
+  deleteNomineeeeTemp = () => {
+    if(confirm("Are you sure to want to delete information?")){
+      var Id = this.nomineeForm.value.Id;
       this.spinner.show();
       this.approveMemberApplicationService
-        .deleteNomineeInfo(Id)
+        .deleteNomineeInfoTemp(Id)
         .pipe(first())
         .subscribe(
           (x: any[]) => {
-            this.getNomineeList();
+            this.getNomineeListTemp();
             this.initializeForm();
             this.nomineeVillage = { VillageCode: 0 };
             this.updateButtonState = false;
@@ -377,28 +403,7 @@ export class AddNomineeComponent implements OnInit {
           }
         );
     }
-  };
 
-  deleteNomineeeeTemp = () => {
-    var Id = this.nomineeForm.value.Id;
-    this.spinner.show();
-    this.approveMemberApplicationService
-      .deleteNomineeInfoTemp(Id)
-      .pipe(first())
-      .subscribe(
-        (x: any[]) => {
-          this.getNomineeListTemp();
-          this.initializeForm();
-          this.nomineeVillage = { VillageCode: 0 };
-          this.updateButtonState = false;
-          this.submitButtonState = true;
-          this.spinner.hide();
-        },
-        (err) => {
-          this.toaster.error('Something Went Wrong!');
-          this.spinner.hide();
-        }
-      );
   };
 
   addressPatch = () => {
@@ -428,7 +433,7 @@ export class AddNomineeComponent implements OnInit {
       sum += this.nomineeList[i].SharePer;
     }
     if (sum + Number(event.target.value) > 100) {
-      this.toaster.error('You can not share more than 100%');
+      alert('You can not share more than 100%');
       this.nomineeForm.controls['SharePer'].setValue('');
       return;
     }
