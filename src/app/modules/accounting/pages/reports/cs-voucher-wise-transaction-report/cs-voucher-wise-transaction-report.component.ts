@@ -335,10 +335,14 @@ export class CsVoucherWiseTransactionReportComponent
 
     // report name start
     if (fValue.rbTrnMode === '2' && fValue.rbReportMode === '1') {
-      this.reportModel.ReportName = 'CsGenerateVchWiseTransaction01';
+      //this.reportModel.ReportName = 'CsGenerateVchWiseTransaction01';
+      this.reportModel.ReportName = 'rptMCsGenerateVchWiseTransaction01';
+
       this.reportModel.Values.push(new ReportKeyValue('nFlag', '0'));
     } else {
-      this.reportModel.ReportName = 'CsGenerateVchWiseTransaction';
+      //this.reportModel.ReportName = 'CsGenerateVchWiseTransaction';
+      this.reportModel.ReportName = 'rptMCsGenerateVchWiseTransaction';
+
       this.reportModel.Values.push(new ReportKeyValue('nFlag', '1'));
     }
     // report name end
