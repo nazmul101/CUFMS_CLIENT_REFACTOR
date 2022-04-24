@@ -145,7 +145,7 @@ export class ApproveMemberApplicationComponent implements OnInit {
         this.router.navigate(['accounting/auto-new-account-openning/'+this.ApplicationNoApprove]);
       },
         1000);
-      this.toastr.success("New MemNo No " + x.NewMemNo ,"Success");
+      alert("New Member No " + x.NewMemNo);
     }, err => {
       this.spinner.hide();
     })
@@ -205,7 +205,7 @@ export class ApproveMemberApplicationComponent implements OnInit {
       this.getMemberApproveApplicationData();
       this.initializeForm();
       this.spinner.hide();
-      this.toastr.error("Rejected Application No " + this.ApplicationNoReject, "Warning");
+      alert("Rejected Application No " + this.ApplicationNoReject);
     }, err => {
       this.spinner.hide();
     })

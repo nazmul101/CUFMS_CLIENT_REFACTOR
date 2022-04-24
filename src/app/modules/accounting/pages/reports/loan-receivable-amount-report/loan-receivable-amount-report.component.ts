@@ -47,7 +47,8 @@ export class LoanReceivableAmountReportComponent implements OnInit, OnDestroy {
     private toastr: ToastrService,
     public datepipe: DatePipe
   ) {
-    this.reportModel.ReportName = 'LoanReceived';
+    //this.reportModel.ReportName = 'LoanReceived';
+    this.reportModel.ReportName = 'rptLoanReceivableList';
     this.reportModel.Values = [];
   }
 
@@ -238,6 +239,7 @@ export class LoanReceivableAmountReportComponent implements OnInit, OnDestroy {
     this.reportModel.Values.push(
       new ReportKeyValue('Collector', fValue.Collector)
     );
+    
 
     this.reportModel.Values.push(new ReportKeyValue('Group', fValue.Group));
 

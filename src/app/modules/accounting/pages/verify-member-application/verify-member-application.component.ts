@@ -127,11 +127,7 @@ export class VerifyMemberApplicationComponent implements OnInit {
       this.getMemberApplicationData();
       this.initializeForm();
       this.spinner.hide();
-      this.toastr.success("Verifiyed Application No " + this.ApplicationNoVerify, "Success",{
-        closeButton: true,
-        timeOut: 0,
-        positionClass: 'toast-center-center',
-      });
+      alert("Verifiyed Application No " + this.ApplicationNoVerify)
     }, err => {
       this.spinner.hide();
     })
@@ -192,8 +188,7 @@ export class VerifyMemberApplicationComponent implements OnInit {
       this.getMemberApplicationData();
       this.initializeForm();
       this.spinner.hide();
-
-      this.toastr.error("Reject Applicayion No " + this.ApplicationNoReject, "Warning");
+      alert("Reject Application No " + this.ApplicationNoReject);
     }, err => {
       this.spinner.hide();
     })
