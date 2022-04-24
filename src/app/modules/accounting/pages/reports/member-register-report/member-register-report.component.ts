@@ -59,7 +59,9 @@ export class MemberRegisterReportComponent implements OnInit, OnDestroy {
     private toastr: ToastrService,
     public datepipe: DatePipe
   ) {
-    this.reportModel.ReportName = 'CSGenerateMemberInformation';
+    //this.reportModel.ReportName = 'CSGenerateMemberInformation';
+    this.reportModel.ReportName = 'rptMCsGenerateMemberList';
+
     this.reportModel.Values = [];
   }
 
@@ -266,14 +268,40 @@ this.chbIsAllMobileStatus=true;
     );
     this.reportModel.Values.push(new ReportKeyValue('Mobile', fValue.Mobile));
     this.reportModel.Values.push(new ReportKeyValue('Status', fValue.Status));
-    this.reportModel.Values.push(
-      new ReportKeyValue('FormOpenDate', fValue.FormOpenDate)
-    );
 
-    this.reportModel.Values.push(new ReportKeyValue('Age', fValue.Age));
-    this.reportModel.Values.push(
-      new ReportKeyValue('AgeEqual', fValue.AgeEqual)
-    );
+
+    if(fValue.FormOpenDate=="")
+    {
+      this.reportModel.Values.push(
+        new ReportKeyValue('FormOpenDate', "0")
+      );
+    }
+    else{
+      this.reportModel.Values.push(
+        new ReportKeyValue('FormOpenDate', fValue.FormOpenDate)
+      );
+    }
+
+if(fValue.Age=="")
+{
+  this.reportModel.Values.push(new ReportKeyValue('Age', "0"));
+}
+else{
+  this.reportModel.Values.push(new ReportKeyValue('Age', fValue.Age));
+}
+
+    if(fValue.AgeEqual=="")
+    {
+      this.reportModel.Values.push(
+        new ReportKeyValue('AgeEqual', "0")
+      );
+    }
+    else{
+      this.reportModel.Values.push(
+        new ReportKeyValue('AgeEqual', fValue.AgeEqual)
+      );
+    }
+
     this.reportModel.Values.push(
       new ReportKeyValue('IsAllDate', fValue.IsAllDate ? '1' : '0')
     );
@@ -355,11 +383,9 @@ this.chbIsAllMobileStatus=true;
   };
 
   private setIframe = (x: any) => {
-    var frame = document.querySelector('iframe');
-    frame.contentWindow.postMessage('message', '*');
 
     var iFramePath = environment.reportUrl + 'id=' + x.id + '&token=' + x.token;
 
-    this.iFrameUrl = this.sanitizer.bypassSecurityTrustResourceUrl(iFramePath);
+    window.open(iFramePath,"_blank");
   };
 }
