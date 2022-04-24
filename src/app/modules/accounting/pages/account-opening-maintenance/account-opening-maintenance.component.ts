@@ -106,7 +106,7 @@ export class AccountOpeningMaintenanceComponent implements OnInit, OnDestroy {
         this.spinner.hide();
         console.log('this is data', data);
         if (!data.Success) {
-          this.toaster.warning(data.Message);
+          alert(data.Message);
           this.accountOpenForm.controls['MemberNo'].setValue('');
           this.showNomiBtn = false;
         } else {
@@ -178,7 +178,7 @@ export class AccountOpeningMaintenanceComponent implements OnInit, OnDestroy {
 
   onCreate(): void {
     if (this.accountOpenForm.invalid) {
-      this.toaster.warning('Please fill all the required field!');
+      alert('Please fill all the required field!');
       return;
     }
     var fValue = this.accountOpenForm.value as IAccountOpenCreate;
@@ -193,11 +193,11 @@ export class AccountOpeningMaintenanceComponent implements OnInit, OnDestroy {
       .subscribe((data) => {
         this.spinner.hide();
         if (data.Success) {
-          this.toaster.success(data.Message);
+          alert(data.Message);
           //location.reload();
           this.initializeForm();
         } else {
-          this.toaster.warning(data.Message);
+          alert(data.Message);
         }
       });
   }
@@ -212,7 +212,7 @@ export class AccountOpeningMaintenanceComponent implements OnInit, OnDestroy {
   CorrAccChangeHandler = (e) => {
     var fValue = this.accountOpenForm.value as IAccountOpenCreate;
     if (!fValue.MemberNo) {
-      this.toaster.warning('Please Input Member No!');
+      alert('Please Input Member No!');
       return;
     }
     this.pService
@@ -225,7 +225,7 @@ export class AccountOpeningMaintenanceComponent implements OnInit, OnDestroy {
       .subscribe((data) => {
         this.spinner.hide();
         if (!data.Success) {
-          this.toaster.warning(data.Message);
+          alert(data.Message);
           this.accountOpenForm.controls['CorrAccountNo'].setValue('');
           this.accountOpenForm.controls['CorrAccountDescriptipn'].setValue('');
         }
@@ -272,7 +272,7 @@ export class AccountOpeningMaintenanceComponent implements OnInit, OnDestroy {
         .subscribe((data) => {
           this.spinner.hide();
           if (!data.Success) {
-            this.toaster.warning(data.Message);
+            alert(data.Message);
             this.accountOpenForm.controls['DepositAmount'].setValue('');
             return;
           }
@@ -353,7 +353,7 @@ export class AccountOpeningMaintenanceComponent implements OnInit, OnDestroy {
             data.InterestBenefits
           );
         } else {
-          this.toaster.warning(data.Message);
+          alert   (data.Message);
           this.accountOpenForm.controls['Period'].setValue('');
         }
       });

@@ -194,7 +194,7 @@ export class EditMemberInformationsComponent implements OnInit {
         (x: EditMemberInformationModel) => {
           this.memberInfo = x;
           if(x.MemberNo == null){
-            this.toaster.error('Member no not found');
+            alert('Member not found');
             this.spinner.hide();
             this.editMemberInformationsForm.controls['MemberNo'].setValue(
               ''
@@ -428,7 +428,7 @@ export class EditMemberInformationsComponent implements OnInit {
       .pipe(first())
       .subscribe(
         (x: any[]) => {
-          this.toaster.success('Information Updated !', 'Success');
+          alert('Information Updated !');
           this.presentVillage = { VillageCode: 0 };
           this.permanentVillage = { VillageCode: 0 };
           this.initializeForm();
@@ -478,7 +478,7 @@ export class EditMemberInformationsComponent implements OnInit {
       // Get Member Info
       getMemInformation = () => {
         if(this.editMemberInformationsForm.value.MemberNo == this.editMemberInformationsForm.value.RelationMemberNo){
-          this.toaster.error("Member Relation No and Member No Cannot be Same")
+          alert("Member Relation No and Member No Cannot be Same")
           this.editMemberInformationsForm.controls['RelationMemberNo'].setValue('');
           return;
         }

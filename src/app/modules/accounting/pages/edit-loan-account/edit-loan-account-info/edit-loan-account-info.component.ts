@@ -87,7 +87,7 @@ export class EditLoanAccountInfoComponent implements OnInit {
           this.onAccountTypeChange();
         }
       }else{
-        this.toaster.error(x.Message,"Error");
+        alert(x.Message);
         this.editLoanAccountForm.controls['MemberNo'].setValue('');
       }
     });
@@ -118,7 +118,7 @@ export class EditLoanAccountInfoComponent implements OnInit {
       });
     }
     else{
-      this.toaster.error("Not Allowed Open an Account","Error");
+      alert("Not Allowed Open an Account");
       this.editLoanAccountForm.controls['AccountType'].setValue('0');
     }
   }
@@ -342,7 +342,7 @@ export class EditLoanAccountInfoComponent implements OnInit {
         this.AccTypeData.SuretyMemName = x.SuretyMemName;
       }
       else{
-        this.toaster.error(x.Message);
+        alert(x.Message);
       }
       this.spinner.hide();
     });
@@ -359,7 +359,7 @@ export class EditLoanAccountInfoComponent implements OnInit {
         this.AccTypeData.CorrAccTitle = x.AccountTitile;
       }
       else{
-        this.toaster.error(x.Message);
+        alert(x.Message);
       }
       this.spinner.hide();
     })

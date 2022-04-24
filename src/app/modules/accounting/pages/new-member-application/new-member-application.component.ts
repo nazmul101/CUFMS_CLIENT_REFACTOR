@@ -248,7 +248,7 @@ export class NewMemberApplicationComponent implements OnInit, OnDestroy {
 
   onCreate(): void {
     if (this.memberApplicationForm.invalid) {
-      this.toaster.warning('Please fill all the required field!');
+      alert('Please fill all the required field!');
       return;
     }
     this.spinner.show();
@@ -262,9 +262,8 @@ export class NewMemberApplicationComponent implements OnInit, OnDestroy {
           if (res.Success) {
             this.spinner.hide();
             let number = this.inputHelpData.LastApplicationNo + 1;
-            this.toaster.success(
-              'Generated New Application No ' + number,
-              'Success'
+            alert(
+              'Generated New Application No ' + number
             );
             this.initializeForm();
             this.inputHelpData.LastApplicationNo = res.LastApplicationNo;
@@ -290,7 +289,7 @@ export class NewMemberApplicationComponent implements OnInit, OnDestroy {
 
   validation() {
     if (this.memberApplicationForm.controls.PreMobile.value.length < 11) {
-      this.toaster.error('Invalid Mobile Number !', 'Error');
+      alert('Invalid Mobile Number !');
       this.memberApplicationForm.controls['PreMobile'].setValue('');
     }
   }

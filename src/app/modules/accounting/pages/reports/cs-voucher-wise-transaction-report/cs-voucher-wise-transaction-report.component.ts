@@ -335,21 +335,34 @@ export class CsVoucherWiseTransactionReportComponent
 
     // report name start
     if (fValue.rbTrnMode === '2' && fValue.rbReportMode === '1') {
-      this.reportModel.ReportName = 'CsGenerateVchWiseTransaction01';
+      //this.reportModel.ReportName = 'CsGenerateVchWiseTransaction01';
+      this.reportModel.ReportName = 'rptMCsGenerateVchWiseTransaction01';
+
       this.reportModel.Values.push(new ReportKeyValue('nFlag', '0'));
     } else {
-      this.reportModel.ReportName = 'CsGenerateVchWiseTransaction';
+      //this.reportModel.ReportName = 'CsGenerateVchWiseTransaction';
+      this.reportModel.ReportName = 'rptMCsGenerateVchWiseTransaction';
+
       this.reportModel.Values.push(new ReportKeyValue('nFlag', '1'));
     }
     // report name end
   }
 
   public getReportToken = () => {
-    // let mNo = this.PrevTransTransferListForm.controls['MemNo'].value;
-    // console.log(mNo);
-    // if (mNo === '') {
-    //   this.toastr.error('Please Input Member!', 'Error');
-    // } else {
+    if (
+      !this.chbIsAllTellerStatus &&
+      this.CsVchWiseTransactionReportForm.controls['TellerCode'].value == ''
+    ) {
+      this.toastr.warning('Please Select Teller Mode!');
+      return;
+    }
+    if (
+      !this.chbIsAllCollectorStatus &&
+      this.CsVchWiseTransactionReportForm.controls['CollectorCode'].value == ''
+    ) {
+      this.toastr.warning('Please Select Collector Mode!');
+      return;
+    }
     this.spinner.show();
     this.setParameter();
     //this.spinner.show();
