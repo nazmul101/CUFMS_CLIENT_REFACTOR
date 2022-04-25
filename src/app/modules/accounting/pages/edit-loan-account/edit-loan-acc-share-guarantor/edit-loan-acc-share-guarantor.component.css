@@ -4,7 +4,6 @@
 
 
 .btn {
-    border-radius: 37px !important;
     transition: 0.7s ease-in;
     background: #0069AA;
     color: #fff;
@@ -20,7 +19,8 @@
 }
 
 .set-height{
-  height: 310px;
+  min-height: 100px;
+  max-height: 400px;
   overflow-x: auto;
 }
 

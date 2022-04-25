@@ -154,27 +154,7 @@ export class AccountOpeningMaintenanceComponent implements OnInit, OnDestroy {
       });
   }
 
-  dateChecker(){
-    var opDate = "22/11/2013";
-    var proDate = "22/11/2022";
-    var arrOpDate = opDate.split('/');
-    var fOpDate = arrOpDate[2]+'-'+arrOpDate[1]+'-'+arrOpDate[0];
-    var arrProDate = proDate.split('/');
-    var fProDate = arrProDate[2]+'-'+arrProDate[1]+'-'+arrProDate[0];
-    var arrPros = new Date(fOpDate);
-    var arrOp = new Date(fProDate);
-    var value = new Date(this.accountOpenForm.value.OpenDate);
-    if(value<arrOp){
-      this.toaster.error("Date cannot be less then opening date");
-      this.accountOpenForm.value.OpenDate = this.openDate;
-      this.accountOpenForm.controls['OpenDate'].setValue(this.openDate);
-    }
-    else if(value>arrPros){
-      this.toaster.error("Date cannot be greater then process date");
-      this.accountOpenForm.value.OpenDate = this.openDate;
-      this.accountOpenForm.controls['OpenDate'].setValue(this.openDate);
-    }
-  }
+ 
 
   onCreate(): void {
     if (this.accountOpenForm.invalid) {

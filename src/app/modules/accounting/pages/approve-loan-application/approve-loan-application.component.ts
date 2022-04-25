@@ -194,7 +194,7 @@ export class ApproveLoanApplicationComponent implements OnInit {
   // Member Verify data pass
   verifyInfo() {
     if (this.memberVerifyForm.value.selectedVerifyCode == 0) {
-      this.toastr.warning('Please select Approve type.!');
+      alert('Please select Approve type.!');
     } else {
       let data = {
         ApplicationNo: this.memberVerifyForm.value.applicationNo,
@@ -222,9 +222,9 @@ export class ApproveLoanApplicationComponent implements OnInit {
         .pipe(first())
         .subscribe((x: any) => {
           if (x == -1) {
-            this.toastr.error("Application didn't verified..!");
+            alert("Application didn't verified..!");
           } else {
-            this.toastr.success('Application approved successfully..! New AccNo:'+x);
+            alert('Application approved successfully..! New AccNo:'+x);
             this.displayVerifyData = false;
             this.ngOnInit();
           }
@@ -243,9 +243,8 @@ export class ApproveLoanApplicationComponent implements OnInit {
         (x: any[]) => {
           this.initializeForm();
           this.spinner.hide();
-          this.toastr.success(
-            'Verifiyed Application No ' + this.ApplicationNoVerify,
-            'Success'
+          alert(
+            'Verifiyed Application No ' + this.ApplicationNoVerify
           );
         },
         (err) => {
@@ -271,7 +270,7 @@ export class ApproveLoanApplicationComponent implements OnInit {
   // Member Reject data pass
   rejectInfo() {
     if (this.memberVerifyForm.value.selectedRejectCode == 0) {
-      this.toastr.warning('Please select reject type.!');
+      alert('Please select reject type.!');
     } else {
       let data = {
         NoteNo: this.memberVerifyForm.value.selectedRejectCode,
@@ -284,9 +283,9 @@ export class ApproveLoanApplicationComponent implements OnInit {
         .pipe(first())
         .subscribe((x: any) => {
           if (x == 0) {
-            this.toastr.error("Application didn't rejected..!");
+            alert("Application didn't rejected..!");
           } else {
-            this.toastr.success('Application rejected successfully..!');
+            alert('Application rejected successfully..!');
             this.ngOnInit();
           }
           this.spinner.hide();
@@ -296,7 +295,7 @@ export class ApproveLoanApplicationComponent implements OnInit {
 
   verifyAmountChange() {
     if (this.memberVerifyForm.value.verifyAmount == '') {
-      this.toastr.warning('Please enter a valid verify Amount.');
+      alert('Please enter a valid verify Amount.');
       this.memberVerifyForm.controls['verifyAmount'].setValue(
         this.SelectedLoanData.SacnAmount
       );
@@ -304,7 +303,7 @@ export class ApproveLoanApplicationComponent implements OnInit {
       this.memberVerifyForm.value.verifyAmount >
       this.SelectedLoanData.SacnAmount
     ) {
-      this.toastr.warning('Invalid Sanction Amount.');
+      alert('Invalid Sanction Amount.');
       this.memberVerifyForm.controls['verifyAmount'].setValue(
         this.SelectedLoanData.SacnAmount
       );
@@ -332,7 +331,7 @@ export class ApproveLoanApplicationComponent implements OnInit {
 
   noOfInstallmentChange() {
     if (this.memberVerifyForm.value.noOfInstallment == '') {
-      this.toastr.warning('Please enter a valid No of Installment.');
+      alert('Please enter a valid No of Installment.');
       this.memberVerifyForm.controls['verifyAmount'].setValue(
         this.SelectedLoanData.SacnAmount
       );
@@ -364,7 +363,7 @@ export class ApproveLoanApplicationComponent implements OnInit {
       Number(this.memberVerifyForm.value.installmentAmount) *
         (Number(this.memberVerifyForm.value.noOfInstallment) - 1);
     if (check < 0) {
-      this.toastr.error('Invalid Installment Amount.!');
+      alert('Invalid Installment Amount.!');
       this.memberVerifyForm.controls['installmentAmount'].setValue(
         this.SelectedLoanData.InstallmentAmount
       );

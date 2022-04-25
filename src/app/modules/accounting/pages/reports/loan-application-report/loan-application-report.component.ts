@@ -101,7 +101,7 @@ export class LoanApplicationReportComponent implements OnInit {
       });
       this.getReportToken();
     } else {
-      this.toaster.warning("Application No Not Found!")
+      alert("Application No Not Found!")
     }
   }
 

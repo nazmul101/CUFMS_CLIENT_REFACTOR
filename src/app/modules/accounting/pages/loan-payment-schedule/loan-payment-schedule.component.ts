@@ -89,7 +89,7 @@ export class LoanPaymentScheduleComponent implements OnInit {
 
   installmentAmountChange(){
     if(this.LoanScheduleForm.value.LoanAmount==''){
-      this.toastr.warning('Please input some Loan Amount.');
+      alert('Please input some Loan Amount.');
       this.LoanScheduleForm.controls['InstallmentAmount'].setValue('');
     }
     else{
@@ -105,7 +105,7 @@ export class LoanPaymentScheduleComponent implements OnInit {
   }
   noOfInstallmentChange(){
     if(this.LoanScheduleForm.value.LoanAmount==''){
-      this.toastr.warning('Please input some Loan Amount.');
+      alert('Please input some Loan Amount.');
       this.LoanScheduleForm.controls['NoOfInstallment'].setValue('');
     }
     else{
@@ -122,19 +122,19 @@ export class LoanPaymentScheduleComponent implements OnInit {
 
   calculateSchedule(){
     if(this.LoanScheduleForm.value.LoanAmount==''){
-      this.toastr.warning('Please input some Loan Amount.');
+      alert('Please input some Loan Amount.');
     }
     else if(this.LoanScheduleForm.value.NoOfInstallment==''){
-      this.toastr.warning('Please input No of Installment.');
+      alert('Please input No of Installment.');
     }
     else if(this.LoanScheduleForm.value.InterestRate==''){
-      this.toastr.warning('Please input Interest Rate.');
+      alert('Please input Interest Rate.');
     }
     else if(this.LoanScheduleForm.value.PaymentType=='0'){
-      this.toastr.warning('Please select Payment Type.');
+      alert('Please select Payment Type.');
     }
     else if(this.LoanScheduleForm.value.PaymentType=='2' && this.LoanScheduleForm.value.PaymentSubType=='0'){
-      this.toastr.warning('Please select payment for Weekly Type.');
+      alert('Please select payment for Weekly Type.');
     }
     else{
       this.spinner.show();

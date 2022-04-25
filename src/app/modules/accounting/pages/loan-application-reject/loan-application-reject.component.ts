@@ -116,7 +116,7 @@ export class LoanApplicationRejectComponent implements OnInit {
         this.editLoanAccountForm.controls['RebatePaid'].setValue(x.RebateService);
       }
       else{
-        this.toaster.error(x.Message);
+        alert(x.Message);
         this.editLoanAccountForm.controls['ApplicationNo'].setValue('');
       }
     })
@@ -131,16 +131,16 @@ export class LoanApplicationRejectComponent implements OnInit {
       }
       this.rejectLoanAccService.rejectAccount(data).pipe(first()).subscribe((x:any)=>{
         if(x==1){
-            this.toaster.success('loan account rejected successfully.')
+            alert('loan account rejected successfully.')
             this.ngOnInit();
         }
         else{
-          this.toaster.error('Something went wrong, loan account didn\'t rejected.');
+          alert('Something went wrong, loan account didn\'t rejected.');
         }
       })
     }
     else{
-      this.toaster.error('Please select loan reject note type.');
+      alert('Please select loan reject note type.');
     }
   }
 

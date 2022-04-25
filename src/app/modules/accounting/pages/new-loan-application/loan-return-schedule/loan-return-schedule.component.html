@@ -1,15 +1,17 @@
 <!-- [formGroup]='propertyGuarantorInfoForm' 
 [formGroup]="LoanReturnScheduleForm"-->
 <app-accounting-wrapper>
-  <form class="mx-auto col-md-10 main-container">
-    <div class="mx-auto border col-md-10 main-container">
-      <p class="mt-1 bg-dark title pl-0 ml-0">Loan Payment Schedule</p>
-      <div class="form-row pl-2">
-        <label>Member No:</label>
-        <div class="form-group col-md-2 pl-4 ml-3">
+  <form class="mx-auto col-md-10">
+    <div class="mx-auto border col-md-10">
+      <p class="bg-primary text-center text-light bg-secondary title">
+        Loan Payment Schedule
+      </p>
+      <div class="form-row mt-2">
+        <label class="col-md-2">Member No:</label>
+        <div class="form-group col-md-4">
           <input
             type="text"
-            class="form-control pl-2 ml-2"
+            class="form-control"
             id="MemberNo"
             value="{{ loanDataForHelp.LoanMemberNo }}"
             name="MemberNo"
@@ -22,12 +24,12 @@
           }}</label>
         </div>
       </div>
-      <div class="form-row pl-2">
-        <label class="mr-1">Loan A/C Type:</label>
-        <div class="form-group col-md-4 ml-3">
+      <div class="form-row">
+        <label class="col-md-2">Loan A/C Type:</label>
+        <div class="form-group col-md-4">
           <input
             type="text"
-            class="form-control pl-2 ml-2"
+            class="form-control"
             id="LoanAccountType"
             value="{{ loanDataForHelp.LoanAccountTypeTitle }}"
             name="LoanAccountType"
@@ -35,9 +37,9 @@
           />
         </div>
       </div>
-      <div class="form-row pl-2">
-        <label>Application Date:</label>
-        <div class="pl-2 form-group col-md-2 pl-2 ml-2">
+      <div class="form-row">
+        <label class="col-md-2">Application Date:</label>
+        <div class="form-group col-md-4">
           <input
             type="text"
             value="{{ loanDataForHelp.LoanApplicationDate }}"
@@ -46,12 +48,13 @@
             disabled
           />
         </div>
-        <div class="col-md-2 mr-5"></div>
-        <label class="mt-1" *ngIf="loanDataForHelp.LoanGracePeriod"
+      </div>
+      <div class="form-row">
+        <label class="mt-1 col-md-2" *ngIf="loanDataForHelp.LoanGracePeriod"
           >Grace Month:</label
         >
         <div
-          class="pl-2 form-group col-md-2 pl-2 ml-2"
+          class="form-group col-md-4"
           *ngIf="loanDataForHelp.LoanGracePeriod"
         >
           <input
@@ -87,7 +90,7 @@
       </table>
     </div>
     <div class="buttons col-md-7">
-      <button type="button" class="btn" (click)="closeThisPage()">Exit</button>
+      <!-- <button type="button" class="btn" (click)="closeThisPage()">Exit</button> -->
       <button type="button" class="btn ml-3" (click)="getReportToken()">
         Print
       </button>
