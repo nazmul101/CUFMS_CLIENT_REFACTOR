@@ -33,19 +33,19 @@ export class VoucherSearchReportComponent implements OnInit, OnDestroy  {
     private sanitizer: DomSanitizer,
     public datepipe: DatePipe,
     private voucherService:VoucherSearchReportComponentService,
-    private aService:ReportCommonService) { 
+    private aService:ReportCommonService) {
       this.reportModel.ReportName="rptCSSearchVchTransaction";
-      this.reportModel.Values=[]; 
+      this.reportModel.Values=[];
     }
 
   ngOnInit(): void {
     this.initializeForm();
-    
+
   }
   private initializeForm() {
     this.VoucherReportForm = new FormGroup({
       CustomerServiceRb:new FormControl("1"),
-      
+
       VoucherDate: new FormControl(''),
       VoucherNo: new FormControl('0')
     });
@@ -76,14 +76,14 @@ public pageLoad()
   })
 
 }
-  
+
 
 
   ngOnDestroy(): void {
     this.destroy$.next();
     this.destroy$.complete();
   }
-  
+
 
   // dateChange(){
   //   var fv = this.VoucherReportForm.value;
@@ -137,17 +137,11 @@ private setParameter(): void {
   console.log(this.reportModel.Values);
 }
 
-  private setIframe=(x:any)=>{
-    var frame = document.querySelector('iframe');
-    frame.contentWindow.postMessage("message", '*');
+private setIframe = (x: any) => {
+  var iFramePath = environment.reportUrl + 'id=' + x.id + '&token=' + x.token;
 
-    var iFramePath =environment.reportUrl + 'id=' + x.id +'&token=' + x.token;
-  
-
-    this.iFrameUrl = this.sanitizer.bypassSecurityTrustResourceUrl(
-      iFramePath
-    );
-  }
+  window.open(iFramePath,"_blank");
+}
 
   printButtonClick(){
     this.getReportToken();

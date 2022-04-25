@@ -73,9 +73,9 @@ export class CashDepositComponent implements OnInit, OnDestroy {
     this.accountDetailsData = {
       Success: true,
     };
-    { 
+    {
       this.reportModel.ReportName="rptMCsGenerateVchWiseTransaction02";
-      this.reportModel.Values=[]; 
+      this.reportModel.Values=[];
     };
   }
 
@@ -539,9 +539,9 @@ export class CashDepositComponent implements OnInit, OnDestroy {
 
   }
 
-  
+
   public getReportToken = () => {
-  
+
     this.spinner.show();
     this.setParameter();
     this.displayIFrame = true;
@@ -566,20 +566,14 @@ export class CashDepositComponent implements OnInit, OnDestroy {
     console.log("PushedVaalue:",fValue.MemberNo)
     this.reportModel.Values.push(
       new ReportKeyValue('MemberNo',fValue.MemberNo),
-      
+
     );
-  
+
   }
-  
+
     private setIframe=(x:any)=>{
-      var frame = document.querySelector('iframe');
-      frame.contentWindow.postMessage("message", '*');
-  
       var iFramePath =environment.reportUrl + 'id=' + x.id +'&token=' + x.token;
-      console.log("IFraame",iFramePath)
-      this.iFrameUrl = this.sanitizer.bypassSecurityTrustResourceUrl(
-        iFramePath
-      );
+      window.open(iFramePath,"_blank");
     }
 
 

@@ -28,7 +28,7 @@
                         <option *ngFor="let item of inputHelpData.AccountTypeList" [value]="item.Id">{{item.Description}}
                         </option>
                       </select>
-      
+
                     </div>
                   </div>
                   <div *ngIf="inputHelpData.ShowOldAccNo" class="form-group row">
@@ -89,7 +89,7 @@
                     User Cash Code : {{inputHelpData.UserCashCode}}
                   </div>
               </div>
-  
+
 
               <div class="row d-block topSection f-ss-14px">
                 <div class="d-flex deposit-account-list-header">
@@ -102,9 +102,9 @@
                 </div>
                 <div style="margin-bottom: 10px;" formArrayName="Transactions"
                   *ngFor="let item of depositQueryForm.get('Transactions')['controls']; let i = index;">
-  
+
                     <div class="row" [formGroupName]="i">
-  
+
                       <div class="col-md-2">
                         <input class="form-control" formControlName="GLAccNo" disabled>
                       </div>
@@ -123,9 +123,9 @@
                       <div class="col-md-2">
                         <input class="form-control" disabled type="text" style="text-align: right;" formControlName="AccBalance">
                       </div>
-                      
+
                     </div>
-                 
+
                 </div>
               </div>
 
@@ -142,11 +142,11 @@
                   </div>
 
                   <label *ngIf="depositQueryForm.value.IsCashDeposit=='false'" class="col-md-4 col-form-label member-no">Corr. Account Remaining Balance : {{queryDataDetails.CorrAccDetails.RemainingBalance}}</label>
-                    
+
                 </div>
                 <div class="form-group row">
                   <div class="col-md-4">
-              
+
                   </div>
                   <div class="col-md-2">
                     <button type="button" class="btn btn-success" (click)="onCreate()">Update</button>
@@ -167,16 +167,5 @@
         </div>
     </form>
 
-    
-  <div class="holds-the-iframe">
-    <iframe
-      [src]="iFrameUrl"
-      *ngIf="displayIFrame"
-      class="iframeStyle"
-      id="reportIFrame"
-      scrolling="no"
-    >
-      >
-    </iframe>
-  </div>
+
     </app-accounting-wrapper>

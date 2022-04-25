@@ -1,7 +1,7 @@
 <app-accounting-wrapper>
     <form [formGroup]="ProfitAndLoseForm" class="mx-auto mt-1 mt-5 border col-md-6 main-container">
         <p class="mt-1 bg-dark title">Profit Loss Appropriation Transaction</p>
-       
+
         <div class="form-group row">
             <label class="col-md-2 col-form-label">Date </label>
             <div class="col-md-2">
@@ -34,15 +34,4 @@
         </div>
     </form>
 
-    <div class="holds-the-iframe">
-        <iframe
-          [src]="iFrameUrl"
-          *ngIf="displayIFrame"
-          class="iframeStyle"
-          id="reportIFrame"
-          scrolling="no"
-        >
-          
-        </iframe>
-      </div>
 </app-accounting-wrapper>

@@ -34,15 +34,15 @@ export class ApproveMemberApplicationComponent implements OnInit {
   displayRejectData: boolean = false;
   @Output()ApplicationNoApprove: any;
   ApplicationNoReject: any;
-  constructor(private houseKeepingService: HouseKeepingService, 
+  constructor(private houseKeepingService: HouseKeepingService,
     private approveMemberApplicationService: ApproveMemberApplicationService,
-     private spinner: NgxSpinnerService, 
-     private toastr: ToastrService, 
+     private spinner: NgxSpinnerService,
+     private toastr: ToastrService,
      private router: Router,
      private sanitizer: DomSanitizer,
-     private aService:ReportCommonService) { 
+     private aService:ReportCommonService) {
        this.reportModel.ReportName="rptCsMemberApplicationRegister";
-       this.reportModel.Values=[]; 
+       this.reportModel.Values=[];
      }
 
   ngOnInit(): void {
@@ -59,7 +59,7 @@ export class ApproveMemberApplicationComponent implements OnInit {
     });
   }
 
-  // Get Member Approve Application information 
+  // Get Member Approve Application information
 
   getMemberApproveApplicationData = () => {
     this.spinner.show();
@@ -72,7 +72,7 @@ export class ApproveMemberApplicationComponent implements OnInit {
     })
   }
 
-  //Get Member Approve Note Data 
+  //Get Member Approve Note Data
   getDataList = () => {
     this.spinner.show();
     this.houseKeepingService.getDataList('MemberApproveCode').pipe(first()).subscribe((x: MemberApprovedCode[]) => {
@@ -84,7 +84,7 @@ export class ApproveMemberApplicationComponent implements OnInit {
     })
   }
 
-  // Show Approve Application Screen 
+  // Show Approve Application Screen
   displayApproveOption(data: any) {
     this.ApplicationNoApprove = data.MemApplicationNo;
     console.log(data);
@@ -95,12 +95,12 @@ export class ApproveMemberApplicationComponent implements OnInit {
     this.approveMemberApplicationService.MemType = this.memType;
   }
 
-  // Close Verify Application Screen 
+  // Close Verify Application Screen
   closeApproveOption() {
     this.displayApproveData = false;
   }
 
-  // Member Approve data pass 
+  // Member Approve data pass
   approveInfo() {
     this.memberAlldataForm = new FormGroup({
       ApplicationNoApprove: new FormControl(""),
@@ -126,7 +126,7 @@ export class ApproveMemberApplicationComponent implements OnInit {
     console.log(dataCheck);
   }
 
-  // Member Approve API Calling 
+  // Member Approve API Calling
   approveMemberApplication(data) {
     this.spinner.show();
     console.log(data);
@@ -163,7 +163,7 @@ export class ApproveMemberApplicationComponent implements OnInit {
     })
   }
 
-  // Show Reject Application Screen 
+  // Show Reject Application Screen
   displayRejectOption(event: any) {
     this.ApplicationNoReject = event.target.value;
     console.log(this.ApplicationNoReject)
@@ -171,11 +171,11 @@ export class ApproveMemberApplicationComponent implements OnInit {
     this.displayRejectData = true;
     this.displayApproveData = false;
   }
-  // Close Reject Application Screen 
+  // Close Reject Application Screen
   closeRejectOption() {
     this.displayRejectData = false;
   }
-  // Member Reject data pass 
+  // Member Reject data pass
   rejectInfo() {
     this.memberAlldataForm = new FormGroup({
       ApplicationNoReject: new FormControl(""),
@@ -197,7 +197,7 @@ export class ApproveMemberApplicationComponent implements OnInit {
     console.log(dataCheck);
   }
 
-  // Member Reject API Calling 
+  // Member Reject API Calling
 
   rejectMemberApplication(data) {
     this.spinner.show();
@@ -212,7 +212,7 @@ export class ApproveMemberApplicationComponent implements OnInit {
   }
 
 
-  
+
   public getReportToken = (item:any) => {
     console.log("Item",item)
     this.spinner.show();
@@ -239,20 +239,15 @@ export class ApproveMemberApplicationComponent implements OnInit {
     console.log("PushedVaalue:",Item.MemApplicationNo)
     this.reportModel.Values.push(
       new ReportKeyValue('MemberNo',Item.MemApplicationNo ),
-      
+
     );
-  
+
   }
-  
+
     private setIframe=(x:any)=>{
-      var frame = document.querySelector('iframe');
-      frame.contentWindow.postMessage("message", '*');
-  
+
       var iFramePath =environment.reportUrl + 'id=' + x.id +'&token=' + x.token;
-      console.log("IFraame",iFramePath)
-      this.iFrameUrl = this.sanitizer.bypassSecurityTrustResourceUrl(
-        iFramePath
-      );
+      window.open(iFramePath,"_blank");
     }
 
 }

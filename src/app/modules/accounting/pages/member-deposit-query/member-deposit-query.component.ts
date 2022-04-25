@@ -57,9 +57,9 @@ export class MemberDepositQueryComponent implements OnInit, OnDestroy {
     private aService:ReportCommonService,
     private route: ActivatedRoute,
     private router: Router,
-  )     { 
+  )     {
     this.reportModel.ReportName="rptCSDepositQueryTransaction";
-    this.reportModel.Values=[]; 
+    this.reportModel.Values=[];
   };
 
   ngOnInit(): void {
@@ -291,7 +291,7 @@ export class MemberDepositQueryComponent implements OnInit, OnDestroy {
 
 
   public getReportToken = () => {
-  
+
     this.spinner.show();
     this.setParameter();
     this.displayIFrame = true;
@@ -316,20 +316,15 @@ export class MemberDepositQueryComponent implements OnInit, OnDestroy {
     console.log("PushedVaalue:",fValue.MemberNo)
     this.reportModel.Values.push(
       new ReportKeyValue('MemberNo',fValue.MemberNo),
-     
+
     );
-  
+
   }
-  
+
     private setIframe=(x:any)=>{
-      var frame = document.querySelector('iframe');
-      frame.contentWindow.postMessage("message", '*');
-  
+
       var iFramePath =environment.reportUrl + 'id=' + x.id +'&token=' + x.token;
-      console.log("IFraame",iFramePath)
-      this.iFrameUrl = this.sanitizer.bypassSecurityTrustResourceUrl(
-        iFramePath
-      );
+      window.open(iFramePath,"_blank");
     }
 
 

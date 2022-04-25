@@ -47,7 +47,9 @@ export class RiskyNonriskyLoanReportComponent implements OnInit, OnDestroy {
     private toastr: ToastrService,
     public datepipe: DatePipe
   ) {
-    this.reportModel.ReportName = 'RiskyAndNonRiskyLoan';
+    //  this.reportModel.ReportName = 'RiskyAndNonRiskyLoan';
+    this.reportModel.ReportName = 'rptMCSRiskyLoanReport';
+
     this.reportModel.Values = [];
   }
 
@@ -72,7 +74,10 @@ export class RiskyNonriskyLoanReportComponent implements OnInit, OnDestroy {
       GroupCode: new FormControl(''),
       Group: new FormControl('0'),
       rbWRisky: new FormControl('0'),
-      AsOnDate: new FormControl(''),
+      rbtnExpiryDate: new FormControl('0'),
+
+      IssueFromDate: new FormControl(''),
+      IssueToDate: new FormControl(''),
     });
   }
   private setDefaultOptions(): void {
@@ -83,7 +88,10 @@ export class RiskyNonriskyLoanReportComponent implements OnInit, OnDestroy {
       .subscribe((data) => {
         this.inputHelpData = data;
         console.log(this.inputHelpData);
-        this.RiskyAndNonRiskyLoanForm.controls['AsOnDate'].setValue(
+        this.RiskyAndNonRiskyLoanForm.controls['IssueFromDate'].setValue(
+          data.ApplicationDate
+        );
+        this.RiskyAndNonRiskyLoanForm.controls['IssueToDate'].setValue(
           data.ApplicationDate
         );
         this.spinner.hide();
@@ -291,7 +299,13 @@ export class RiskyNonriskyLoanReportComponent implements OnInit, OnDestroy {
     );
 
     this.reportModel.Values.push(
-      new ReportKeyValue('AsOnDate', fValue.AsOnDate)
+      new ReportKeyValue('IssueFromDate', fValue.IssueFromDate)
+    );
+    this.reportModel.Values.push(
+      new ReportKeyValue('IssueToDate', fValue.IssueToDate)
+    );
+    this.reportModel.Values.push(
+      new ReportKeyValue('rbtnExpiryDate', fValue.rbtnExpiryDate)
     );
   }
 
@@ -321,11 +335,9 @@ export class RiskyNonriskyLoanReportComponent implements OnInit, OnDestroy {
   };
 
   private setIframe = (x: any) => {
-    var frame = document.querySelector('iframe');
-    frame.contentWindow.postMessage('message', '*');
 
     var iFramePath = environment.reportUrl + 'id=' + x.id + '&token=' + x.token;
 
-    this.iFrameUrl = this.sanitizer.bypassSecurityTrustResourceUrl(iFramePath);
+    window.open(iFramePath,"_blank");
   };
 }

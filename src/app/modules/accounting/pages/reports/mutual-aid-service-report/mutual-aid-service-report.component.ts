@@ -66,9 +66,9 @@ export class MutualAidServiceReportComponent implements OnInit {
     this.initializeForm();
   }
   private initializeForm() {
-   
+
     this.MutualAidServiceForm = new FormGroup({
-      
+
       IssueFromDate:new FormControl(''),
       IssueFromDate1:new FormControl(''),
       IssueToDate1:new FormControl(''),
@@ -76,7 +76,7 @@ export class MutualAidServiceReportComponent implements OnInit {
 
     });
 
-  
+
     this.getInputHelpData();
   }
   public getInputHelpData()
@@ -128,12 +128,12 @@ export class MutualAidServiceReportComponent implements OnInit {
           this.spinner.hide();
         }
       );
-    
+
   };
   private setParameter(): void {
     var fValue = this.MutualAidServiceForm.value;
     this.reportModel.Values = [];
-  
+
     // this.reportModel.Values.push(
     //   new ReportKeyValue('fDate1', this.fromDate1)
     // );
@@ -141,18 +141,12 @@ export class MutualAidServiceReportComponent implements OnInit {
 
     console.log(this.reportModel.Values);
   }
-  
-    private setIframe=(x:any)=>{
-      var frame = document.querySelector('iframe');
-      frame.contentWindow.postMessage("message", '*');
-  
-      var iFramePath =environment.reportUrl + 'id=' + x.id +'&token=' + x.token;
-  
-      this.iFrameUrl = this.sanitizer.bypassSecurityTrustResourceUrl(
-        iFramePath
-      );
-    }
 
+  private setIframe = (x: any) => {
+    var iFramePath = environment.reportUrl + 'id=' + x.id + '&token=' + x.token;
+
+    window.open(iFramePath,"_blank");
+  }
 
     exitPage(){
       this.router.navigate(['accounting/']);

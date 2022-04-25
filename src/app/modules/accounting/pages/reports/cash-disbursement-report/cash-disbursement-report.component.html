@@ -8,18 +8,18 @@
     <!-- [(ngModel)]="chbIsAllCollectorStatus"
       (ngModelChange)="checkIsAllCollectorValue($event)" -->
     <div class="form-group row">
-      <input
-        [(ngModel)]="chbIsAllAccTypeStatus"
-        (ngModelChange)="checkIsAllAccTypeValue($event)"
-        class="form-check-input ml-1 checkbox"
-        style="margin: 0.8rem"
-        type="checkbox"
-        id="IsAllAccTypeCheckbox"
-        formControlName="IsAllAccType"
-      />
-      <label style="margin-left: 0.6rem" class="col-md-3 col-form-label"
-        >All -- AccountType</label
-      >
+      <div class="col-md-1">
+        <input
+          [(ngModel)]="chbIsAllAccTypeStatus"
+          (ngModelChange)="checkIsAllAccTypeValue($event)"
+          class="form-check-input ml-1 checkbox"
+          style="margin: 0.8rem"
+          type="checkbox"
+          id="IsAllAccTypeCheckbox"
+          formControlName="IsAllAccType"
+        />
+      </div>
+      <label class="col-md-3 col-form-label">All -- AccountType</label>
       <div class="col-md-3">
         <input
           (focusout)="onChangeAccTypeCode($event)"
@@ -50,18 +50,18 @@
     </div>
 
     <div class="form-group row">
-      <input
-        [(ngModel)]="chbIsAllCollectorStatus"
-        (ngModelChange)="checkIsAllCollectorValue($event)"
-        class="form-check-input ml-1 checkbox"
-        style="margin: 0.8rem"
-        type="checkbox"
-        id="IsAllCollectorCheckbox"
-        formControlName="IsAllCollector"
-      />
-      <label style="margin-left: 0.6rem" class="col-md-3 col-form-label"
-        >All -- Collector</label
-      >
+      <div class="col-md-1">
+        <input
+          [(ngModel)]="chbIsAllCollectorStatus"
+          (ngModelChange)="checkIsAllCollectorValue($event)"
+          class="form-check-input ml-1 checkbox"
+          style="margin: 0.8rem"
+          type="checkbox"
+          id="IsAllCollectorCheckbox"
+          formControlName="IsAllCollector"
+        />
+      </div>
+      <label class="col-md-3 col-form-label">All -- Collector</label>
 
       <div class="col-md-3">
         <input
@@ -93,18 +93,18 @@
     </div>
 
     <div class="form-group row">
-      <input
-        [(ngModel)]="chbIsAllGroupStatus"
-        (ngModelChange)="checkIsAllGroupValue($event)"
-        class="form-check-input ml-1 checkbox"
-        style="margin: 0.8rem"
-        type="checkbox"
-        id="IsAllGroup"
-        formControlName="IsAllGroup"
-      />
-      <label style="margin-left: 0.6rem" class="col-md-3 col-form-label"
-        >All -- Group</label
-      >
+      <div class="col-md-1">
+        <input
+          [(ngModel)]="chbIsAllGroupStatus"
+          (ngModelChange)="checkIsAllGroupValue($event)"
+          class="form-check-input ml-1 checkbox"
+          style="margin: 0.8rem"
+          type="checkbox"
+          id="IsAllGroup"
+          formControlName="IsAllGroup"
+        />
+      </div>
+      <label class="col-md-3 col-form-label">All -- Group</label>
 
       <div class="col-md-3">
         <input
@@ -135,18 +135,18 @@
     </div>
 
     <div class="form-group row">
-      <input
-        [(ngModel)]="chbIsAllTellerStatus"
-        (ngModelChange)="checkIsAllTellerValue($event)"
-        class="form-check-input ml-1 checkbox"
-        style="margin: 0.8rem"
-        type="checkbox"
-        id="IsAllTeller"
-        formControlName="IsAllTeller"
-      />
-      <label style="margin-left: 0.6rem" class="col-md-3 col-form-label"
-        >All -- User Id.</label
-      >
+      <div class="col-md-1">
+        <input
+          [(ngModel)]="chbIsAllTellerStatus"
+          (ngModelChange)="checkIsAllTellerValue($event)"
+          class="form-check-input ml-1 checkbox"
+          style="margin: 0.8rem"
+          type="checkbox"
+          id="IsAllTeller"
+          formControlName="IsAllTeller"
+        />
+      </div>
+      <label class="col-md-3 col-form-label">All -- User Id.</label>
 
       <div class="col-md-3">
         <input
@@ -180,18 +180,18 @@
     <!-- [(ngModel)]="chbIsAllTellerStatus"
     (ngModelChange)="checkIsAllTellerValue($event)" -->
     <div class="form-group row">
-      <input
-      [(ngModel)]="chbIsAllMemberStatus"
-      (ngModelChange)="checkIsAllMemberValue($event)"
-        class="form-check-input ml-1 checkbox"
-        style="margin: 0.8rem"
-        type="checkbox"
-        id="IsAllMember"
-        formControlName="IsAllMember"
-      />
-      <label style="margin-left: 0.6rem" class="col-md-3 col-form-label"
-        >All -- Member No.</label
-      >
+      <div class="col-md-1">
+        <input
+          [(ngModel)]="chbIsAllMemberStatus"
+          (ngModelChange)="checkIsAllMemberValue($event)"
+          class="form-check-input ml-1 checkbox"
+          style="margin: 0.8rem"
+          type="checkbox"
+          id="IsAllMember"
+          formControlName="IsAllMember"
+        />
+      </div>
+      <label class="col-md-3 col-form-label">All -- Member No.</label>
 
       <div class="col-md-3">
         <input
@@ -240,7 +240,7 @@
     </div> -->
 
     <div class="form-group row">
-      <label class="col-md-3 col-form-label">From date:</label>
+      <label class="col-md-4 col-form-label">From date:</label>
       <div class="col-md-3">
         <input
           id="dateFormat"
@@ -252,7 +252,7 @@
           autocomplete="off"
         />
       </div>
-      <label class="col-md-3 col-form-label">To date:</label>
+      <label class="col-md-2 col-form-label">To date:</label>
       <div class="col-md-3">
         <input
           id="dateFormat"
@@ -318,13 +318,5 @@
       </button>
     </div>
   </form>
-  <iframe
-    [src]="iFrameUrl"
-    *ngIf="displayIFrame"
-    class="iframeStyle"
-    id="reportIFrame"
-    scrolling="no"
-  >
-    >
-  </iframe>
+  
 </app-accounting-wrapper>

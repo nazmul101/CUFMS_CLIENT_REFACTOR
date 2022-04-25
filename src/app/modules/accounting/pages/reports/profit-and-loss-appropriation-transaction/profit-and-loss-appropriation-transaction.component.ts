@@ -59,16 +59,16 @@ export class ProfitAndLossAppropriationTransactionComponent implements OnInit {
     this.initializeForm();
   }
   private initializeForm() {
-   
+
     this.ProfitAndLoseForm = new FormGroup({
-      
+
       IssueFromDate:new FormControl(''),
       VoucherCodeInput:new FormControl(''),
 
- 
+
     });
 
-  
+
     this.getInputHelpData();
   }
   public getInputHelpData()
@@ -100,12 +100,12 @@ export class ProfitAndLossAppropriationTransactionComponent implements OnInit {
           this.spinner.hide();
         }
       );
-    
+
   };
   private setParameter(): void {
     var fValue = this.ProfitAndLoseForm.value;
     this.reportModel.Values = [];
-  
+
     this.reportModel.Values.push(
       new ReportKeyValue('fDate', fValue.IssueFromDate)
     );
@@ -113,16 +113,11 @@ export class ProfitAndLossAppropriationTransactionComponent implements OnInit {
 
     console.log(this.reportModel.Values);
   }
-  
+
     private setIframe=(x:any)=>{
-      var frame = document.querySelector('iframe');
-      frame.contentWindow.postMessage("message", '*');
-  
       var iFramePath =environment.reportUrl + 'id=' + x.id +'&token=' + x.token;
-  
-      this.iFrameUrl = this.sanitizer.bypassSecurityTrustResourceUrl(
-        iFramePath
-      );
+
+      window.open(iFramePath,"_blank");
     }
 
 
