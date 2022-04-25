@@ -84,7 +84,7 @@ export class PostOfficeCodeMaintenanceComponent implements OnInit {
           PostOfficeNameBang:''
           
         });
-        this.toastr.warning('Please give the valid Post office code !', 'Warning');
+        alert('Please give the valid Post office code !');
         this.submitButtonText = 'Submit';
       }
       console.log(selectedCode);
@@ -129,7 +129,7 @@ export class PostOfficeCodeMaintenanceComponent implements OnInit {
 
   saveOrUpdate = () => {
     if (this.PostOfficeCodeForm.value.PostOfficeName == '') {
-      this.toastr.warning('You Must Fillup Description Field !', 'Warning');
+      alert('You Must Fillup Description Field !');
     }else{
     console.log("clicked");
     this.spinner.show();
@@ -144,7 +144,7 @@ export class PostOfficeCodeMaintenanceComponent implements OnInit {
           this.getDataList();
           this.initializeForm();
           this.spinner.hide();
-          this.toastr.success('Data Submitted Successfully !',);
+          alert('Data Submitted Successfully !',);
         },
         (err) => {
           this.spinner.hide();

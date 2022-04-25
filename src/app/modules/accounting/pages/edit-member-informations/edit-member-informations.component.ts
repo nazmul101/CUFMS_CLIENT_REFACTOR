@@ -356,7 +356,11 @@ export class EditMemberInformationsComponent implements OnInit {
     else
     mem.OpenDate = this.editMemberInformationsForm.value.MemApplicationDate;
 
+    if(this.editMemberInformationsForm.value.DateOfBirth.toString().length>10)
+    mem.DateOfBirth = this.editAccountService.convertDateToString(this.datepipe.transform(this.editMemberInformationsForm.value.DateOfBirth, 'dd-MM-yyyy'));
+    else
     mem.DateOfBirth = this.editMemberInformationsForm.value.DateOfBirth;
+
     mem.MemberNo = this.editMemberInformationsForm.value.MemberNo;
     mem.MemType = this.editMemberInformationsForm.value.MemType;
     mem.MemberName = this.editMemberInformationsForm.value.MemberName;
@@ -417,8 +421,10 @@ export class EditMemberInformationsComponent implements OnInit {
     mem.MemIntroMemNo2 = this.editMemberInformationsForm.value.MemIntroMemNo2;
     mem.MemEduQualification =
       this.editMemberInformationsForm.value.MemEduQualification;
+    
     mem.RelaMemNo = this.editMemberInformationsForm.value.RelationMemberNo;
     console.log("---",this.memInfoList);
+
     mem.RelaMemType = this.memInfoList.length==0?0:this.memInfoList[0].MemType;
     mem.MemRelationType = this.editMemberInformationsForm.value.MemRelationType;
     console.log("This is member Information", mem);

@@ -79,7 +79,7 @@ export class DivisionCodeMaintenanceComponent implements OnInit {
           this.submitButtonText = 'Update';
         } else {
           console.log("Invalid")
-          this.toastr.error('Invalid District Code !', 'Warning');
+          alert('Invalid District Code !');
           this.DivisionCodeForm.patchValue({
             selectedOptionCode: 0,
             DivisionCode: '',
@@ -120,7 +120,7 @@ export class DivisionCodeMaintenanceComponent implements OnInit {
   
     saveOrUpdate = () => {
       if (this.DivisionCodeForm.value.DivisionDescription == '') {
-        this.toastr.warning('You Must Fillup Description Field !', 'Warning');
+        alert('You Must Fillup Description Field !');
       }else{
       console.log("clicked");
       this.spinner.show();
