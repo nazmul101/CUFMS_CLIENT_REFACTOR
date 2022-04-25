@@ -1,5 +1,5 @@
 <app-main-wrapper [module]="module">
-  <form [formGroup]="cashDepositForm" class="form-horizontal" (keydown.enter)="$event.preventDefault()">
+  <form [formGroup]="cashDepositForm" class="form-horizontal">
     <div class="row">
       <div class="col-xl-8 col-md-8">
         <div class="card">
@@ -30,42 +30,34 @@
             <div *ngIf="inputHelpData.ShowOldAccNo" class="form-group row">
               <label class="col-md-3 col-form-label">Old A/c No.:</label>
               <div class="col-md-2">
-                <input id="OldAccountNo" type="text" class="form-control" formControlName="OldAccountNo"
-                  (change)="onOldAccNoChange()" (keydown)="onEnterOldAccHandler($event)" />
+                <input id="OldAccountNo" type="text" class="form-control" formControlName="OldAccountNo" (change)="onOldAccNoChange()" (keydown)="onEnterOldAccHandler($event)"/>
               </div>
               <label class="col-md-2 col-form-label">Manual A/c No.:</label>
               <div class="col-md-2">
-                <input id="ManualAccountNo" type="text" class="form-control" formControlName="ManualAccountNo"
-                  (keydown)="onEnterManualAccHandler($event)" />
+                <input id="ManualAccountNo" type="text" class="form-control" formControlName="ManualAccountNo" (keydown)="onEnterManualAccHandler($event)"/>
               </div>
             </div>
 
-            <div class="form-group row" >
+            <div class="form-group row">
               <label class="col-md-3 col-form-label">Member No. :<span class="text-danger">*</span></label>
               <div class="col-md-2">
-                <input id="MemberNo" type="text" class="form-control" formControlName="MemberNo"
-                  (change)="onMemberChange()" />
+                <input id="MemberNo" type="text" class="form-control" formControlName="MemberNo" (change)="onMemberChange()" />
               </div>
               <label class="col-md-4 col-form-label">{{
                 detailsData.MemberName
                 }}</label>
 
+                <div>
+                  <button class="btn btn-success" (click)="getReportToken()">
+                      View Transactions
+                    </button>
+                </div>
             </div>
-
-            <div class="form-group row">
-              <div>
-                <button class="btn btn-success" (click)="getReportToken()">
-                    View Transactions
-                  </button>
-              </div>
-              </div>
-
             <div class="form-group row">
               <label *ngIf="!UserData?.AutoVchflag" class="col-md-3 col-form-label">Voucher No. :<span
                   class="text-danger">*</span></label>
               <div *ngIf="!UserData?.AutoVchflag" class="col-md-2">
-                <input id="VoucherNo" type="text" class="form-control" formControlName="VoucherNo"
-                  (change)="onVchNoChange()" />
+                <input id="VoucherNo" type="text" class="form-control" formControlName="VoucherNo" (change)="onVchNoChange()" />
               </div>
               <div class="checkbox">
                 <input id="checkbox0" type="checkbox" formControlName="GLCodeHelp" />
@@ -103,7 +95,8 @@
                   <div class="col-md-2">
                     <input id="{{ 'TrnAmount' + i }}" class="form-control" type="text" formControlName="TrnAmount"
                       (focusout)="onAmountChange(i, item)" (keydown)="onAmountEnterHandler($event,i,item)"
-                      onClick="this.setSelectionRange(0, this.value.length);" onfocus="this.select()" />
+                      onClick="this.setSelectionRange(0, this.value.length);"
+                      onfocus="this.select()" />
                   </div>
                   <div class="col-md-1">
                     <input class="form-control" readonly type="text" formControlName="AccType" />
@@ -436,4 +429,16 @@
 
 
   </form>
+
+  <div class="holds-the-iframe">
+    <iframe
+      [src]="iFrameUrl"
+      *ngIf="displayIFrame"
+      class="iframeStyle"
+      id="reportIFrame"
+      scrolling="no"
+    >
+      >
+    </iframe>
+  </div>
 </app-main-wrapper>

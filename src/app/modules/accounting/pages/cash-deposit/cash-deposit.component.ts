@@ -563,7 +563,6 @@ export class CashDepositComponent implements OnInit, OnDestroy {
           this.spinner.hide();
         }
       );
-    // }
   };
   private setParameter(): void {
     var fValue = this.cashDepositForm.value;
