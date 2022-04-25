@@ -541,7 +541,11 @@ export class CashDepositComponent implements OnInit, OnDestroy {
 
 
   public getReportToken = () => {
-
+    if(this.cashDepositForm.controls['MemberNo'].value=="")
+    {
+      this.toaster.warning("Please Input Member Number!")
+      return
+    }
     this.spinner.show();
     this.setParameter();
     this.displayIFrame = true;

@@ -311,7 +311,7 @@ else{
 
     if(this.chbIsAllMemberTypeStatus){
       this.reportModel.Values.push(
-        new ReportKeyValue('MemberTypeDesc', '‎All Member Type')
+        new ReportKeyValue('MemberTypeDesc', 'All Member Type')
       );
     }
     else{

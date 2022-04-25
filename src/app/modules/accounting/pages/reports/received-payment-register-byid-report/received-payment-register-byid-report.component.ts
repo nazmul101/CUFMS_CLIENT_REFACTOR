@@ -68,7 +68,7 @@ export class ReceivedPaymentRegisterByidReportComponent
   ) {
     // this.reportModel.ReportName = 'ReceivedPaymentRegisterById01';
     //this.reportModel.ReportName = 'ReceivedPaymentRegisterById02';
-    this.reportModel.ReportName = 'ReceivedPaymentRegisterByUnit';
+    this.reportModel.ReportName = 'rptMGLReceivedPaymentRegisterById02';
     this.reportModel.Values = [];
   }
 
@@ -111,7 +111,7 @@ export class ReceivedPaymentRegisterByidReportComponent
       Trn: new FormControl('0'),
       IssueFromDate: new FormControl(''),
       IssueToDate: new FormControl(''),
-      rbConsolidated: new FormControl('1'),
+      rbConsolidated: new FormControl('0'),
       rbOptConsolidated: new FormControl('1'),
 
       //  IsAllMember: new FormControl('true'),
@@ -133,7 +133,7 @@ export class ReceivedPaymentRegisterByidReportComponent
       .pipe(takeUntil(this.destroy$))
       .subscribe((data) => {
         this.UserData = data;
-        console.log(this.UserData);
+        console.log("All User Info:",this.UserData);
 
         // test for lvl40 user START
         // this.UserData.IdsFlag = 40;
@@ -157,7 +157,7 @@ export class ReceivedPaymentRegisterByidReportComponent
       .pipe(takeUntil(this.destroy$))
       .subscribe((data) => {
         this.inputHelpData = data;
-        console.log(this.inputHelpData);
+        console.log("All Imp Data:",this.inputHelpData);
         this.ReceivedPaymentRegisterByUnitForm.controls[
           'IssueFromDate'
         ].setValue(data.ApplicationDate);
@@ -452,10 +452,14 @@ export class ReceivedPaymentRegisterByidReportComponent
 
     if (this.UserData.IdsFlag != 40) {
       // report Name
-      if (fValue.rbConsolidated === '1') {
-        this.reportModel.ReportName = 'ReceivedPaymentRegisterById02';
-      } else {
-        this.reportModel.ReportName = 'ReceivedPaymentRegisterById01';
+      if (fValue.rbConsolidated === '0' || fValue.rbOptConsolidated=='0') {
+        this.reportModel.ReportName = 'rptMGLReceivedPaymentRegisterById02';
+      } else if(fValue.rbConsolidated === '1' ) {
+        this.reportModel.ReportName = 'rptMGLReceivedPaymentRegisterById01';
+      }
+      else if(fValue.rbOptConsolidated=='1')
+      {
+        this.reportModel.ReportName = 'rptMGLReceivedPaymentRegisterByUnit';
       }
       // report Name
       // common for all user lvls start
@@ -467,6 +471,16 @@ export class ReceivedPaymentRegisterByidReportComponent
       this.reportModel.Values.push(
         new ReportKeyValue('IssueToDate', fValue.IssueToDate)
       );
+
+      this.reportModel.Values.push(
+        new ReportKeyValue('ReportButton', fValue.rbConsolidated)
+      );
+
+      this.reportModel.Values.push(
+        new ReportKeyValue('ReportButtonHide', fValue.rbOptConsolidated)
+      );
+      
+      
 
       // this.reportModel.Values.push(
       //   new ReportKeyValue('rbConsolidated', fValue.rbConsolidated)
