@@ -132,6 +132,7 @@ export class EditMemberApplicationComponent implements OnInit, OnDestroy {
       .subscribe((res) => {
         if (res.MemApplicationNo == null) {
           alert('Invalid Application No.');
+          this.memberApplicationForm.controls['ApplicationNo'].setValue('');
         } else if (res.Msg != null) {
           alert(res.Msg);
           location.reload();
@@ -261,7 +262,7 @@ export class EditMemberApplicationComponent implements OnInit, OnDestroy {
 
   onCreate(): void {
     if (this.memberApplicationForm.invalid) {
-      this.toaster.warning('Please fill all the required field!');
+      alert('Please fill all the required field!');
       return;
     }
 
@@ -274,7 +275,7 @@ export class EditMemberApplicationComponent implements OnInit, OnDestroy {
         (res) => {
           if (res.Success) {
             this.spinner.hide();
-            this.toaster.success('Application Information Updated ', 'Success');
+            alert('Application Information Updated');
             location.reload();
           }
         },
@@ -297,7 +298,7 @@ export class EditMemberApplicationComponent implements OnInit, OnDestroy {
 
   validation() {
     if (this.memberApplicationForm.controls.PreMobile.value.length < 11) {
-      this.toaster.error('Invalid Mobile Number !', 'Error');
+      alert('Invalid Mobile Number !');
       this.memberApplicationForm.controls['PreMobile'].setValue('');
     }
   }

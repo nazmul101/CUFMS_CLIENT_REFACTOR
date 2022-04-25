@@ -11,16 +11,16 @@
         <div class="form-group row">
             <label class="col-md-4 col-form-label">Function Type :</label>
             <div class="col-md-5">
-                <select class="form-control" formControlName="ChangeFuntionType" (change)="onChangeFunctionType()">  
+                <select class="form-control" formControlName="ChangeFuntionType" (change)="onChangeFunctionType()">
                 <option value="0">-Select-</option>
                 <option
                   *ngFor="let item of GetInputHelpData.AllFunctionTypeDropDown"
                   [value]="item.Id"
                 >
                   {{ item.Description }}
-    
+
                     </option>
-                    
+
                     </select>
             </div>
         </div>
@@ -28,7 +28,7 @@
         <div class="form-group row" *ngIf="showVoucherNo">
             <label class="col-md-4 col-form-label">Voucher No. :<span class="text-danger">*</span></label
         >
-  
+
         <div class="col-md-3">
           <input
             type="text"
@@ -37,27 +37,17 @@
             formControlName="VoucherNo"
             name="VoucherNo"
             (focusout)="onChangeVchNo()"
-            
+
           />
         </div>
       </div>
-  
+
       <div class="buttons">
         <button class="btn btn-success" (click)="getReportToken()">
           Preview/Print
         </button>
       </div>
     </form>
-  
-    <div class="holds-the-iframe">
-      <iframe
-        [src]="iFrameUrl"
-        *ngIf="displayIFrame"
-        class="iframeStyle"
-        id="reportIFrame"
-        scrolling="no"
-      >
-        >
-      </iframe>
-    </div>
+
+
   </app-accounting-wrapper>

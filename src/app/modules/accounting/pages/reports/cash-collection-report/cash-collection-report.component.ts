@@ -626,13 +626,11 @@ export class CashCollectionReportComponent implements OnInit, OnDestroy {
   };
 
   private setIframe = (x: any) => {
-    var frame = document.querySelector('iframe');
-    frame.contentWindow.postMessage('message', '*');
-
     var iFramePath = environment.reportUrl + 'id=' + x.id + '&token=' + x.token;
 
-    this.iFrameUrl = this.sanitizer.bypassSecurityTrustResourceUrl(iFramePath);
-  };
+    window.open(iFramePath,"_blank");
+  }
+
 
   // Date change event
   applicationDateChange() {

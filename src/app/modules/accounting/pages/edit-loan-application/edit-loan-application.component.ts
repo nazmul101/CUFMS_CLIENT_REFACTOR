@@ -115,10 +115,10 @@ export class EditLoanApplicationComponent implements OnInit {
     var fv=this.loanApplicationForm.value.loanInfo;
     console.log('this is fv value',fv);
     if(fv.MemberNo==""||fv.AccountType==0||fv.AccountNo==0){
-      this.toaster.error("Please fillup all the required filed.", "Error");
+      alert("Please fillup all the required filed.");
     }
     else if(this.loanApplicationForm.value.TotalGaurantyAmount==0){
-      this.toaster.error("Please add Guarantor Info.", "Error");
+      alert("Please add Guarantor Info.");
     }
     else{
       this.spinner.show();
@@ -127,11 +127,11 @@ export class EditLoanApplicationComponent implements OnInit {
       this.editLoanApplication.editLoanAppUpdate(data).pipe(first()).subscribe((x:any)=>{
         this.spinner.hide();
         if(x==1){
-          this.toaster.success('Data Updated Successfully.');
+          alert('Data Updated Successfully.');
           location.reload();
         }
         else{
-          this.toaster.error('Something went wrong.');
+          alert('Something went wrong.');
         }
       })
     }
@@ -173,17 +173,17 @@ export class EditLoanApplicationComponent implements OnInit {
     console.log(checkData)
     if(checkData.loanInfo.LoanAccountTypeCode!=''){
       if(checkData.loanInfo.LoanAccountTypeCode=='670'){
-        this.toaster.warning('Return Schedule is not possible on Credit Celling Loan Type.');
+        alert('Return Schedule is not possible on Credit Celling Loan Type.');
       }
       else{
         if(checkData.loanInfo.LoanApplicationAmount==''){
-          this.toaster.warning('Please Input Loan Application Amount');
+          alert('Please Input Loan Application Amount');
         }
         else if(checkData.loanInfo.LoanNoInstallment==''){
-          this.toaster.warning('Please Input No of Insatallment.');
+          alert('Please Input No of Insatallment.');
         }
         else if(checkData.loanInfo.LoanInterestRate==''){
-          this.toaster.warning('Please Input Interest Rate.')
+          alert('Please Input Interest Rate.')
         }
         else{
           localStorage.setItem('returnScheduleData',JSON.stringify(this.loanApplicationForm.value.loanInfo));
@@ -193,7 +193,7 @@ export class EditLoanApplicationComponent implements OnInit {
       }
     }
     else{
-      this.toaster.warning('Please Select Loan A/C Type');
+      alert('Please Select Loan A/C Type');
     }
 
   }

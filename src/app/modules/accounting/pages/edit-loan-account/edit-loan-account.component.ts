@@ -114,7 +114,7 @@ export class EditLoanAccountComponent implements OnInit {
     var fv=this.loanApplicationForm.value.editLoanAccountForm;
     console.log('this is fv value',fv);
     if(fv.MemberNo==""||fv.AccountType==0||fv.AccountNo==0){
-      this.toaster.error("Please fillup all the required filed.", "Error");
+      alert("Please fillup all the required filed.");
     }
     else{
       this.spinner.show();
@@ -124,11 +124,11 @@ export class EditLoanAccountComponent implements OnInit {
       this.editAccountService.UpdateData(data).pipe(takeUntil(this.destroy$)).subscribe((x:any)=>{
         this.spinner.hide();
         if(x==1){
-          this.toaster.success("Data Updated Successfully.", "Success");
+          alert("Data Updated Successfully.");
           location.reload();
         }
         else{
-          this.toaster.error("Data did not updated.", "Error");
+          alert("Data did not updated.");
         }
         this.spinner.hide();
       });

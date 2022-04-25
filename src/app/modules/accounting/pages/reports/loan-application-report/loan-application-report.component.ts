@@ -101,7 +101,7 @@ export class LoanApplicationReportComponent implements OnInit {
       });
       this.getReportToken();
     } else {
-      this.toaster.warning("Application No Not Found!")
+      alert("Application No Not Found!")
     }
   }
 
@@ -159,13 +159,10 @@ export class LoanApplicationReportComponent implements OnInit {
     this.reportModel.Values.push(new ReportKeyValue('MemType', this.MemType));
   }
   private setIframe = (x: any) => {
-    var frame = document.querySelector('iframe');
-    frame.contentWindow.postMessage('message', '*');
-
     var iFramePath = environment.reportUrl + 'id=' + x.id + '&token=' + x.token;
 
-    this.iFrameUrl = this.sanitizer.bypassSecurityTrustResourceUrl(iFramePath);
-  };
+    window.open(iFramePath,"_blank");
+  }
 
   getAcctype(){
     this.editLoanApplication.getAccTypes().pipe(takeUntil(this.destroy$)).subscribe((data:any) => {

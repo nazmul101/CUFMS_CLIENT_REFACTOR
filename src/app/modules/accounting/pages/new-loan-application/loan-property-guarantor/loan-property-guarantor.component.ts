@@ -58,11 +58,11 @@ export class LoanPropertyGuarantorComponent implements OnInit {
         this.clearForm();
       }
       else{
-        this.toaster.warning("Please provide a valid number in Amount!");
+        alert("Please provide a valid number in Amount!");
       }
     }
     else{
-      this.toaster.warning("Please fillup the empty field!");
+      alert("Please fillup the empty field!");
     }
   }
   deleteData(data:any):void{

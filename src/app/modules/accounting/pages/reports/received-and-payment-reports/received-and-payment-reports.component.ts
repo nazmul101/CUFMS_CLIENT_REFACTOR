@@ -133,17 +133,12 @@ export class ReceivedAndPaymentReportsComponent implements OnInit {
     console.log(this.reportModel.Values);
   }
   
-    private setIframe=(x:any)=>{
-      var frame = document.querySelector('iframe');
-      frame.contentWindow.postMessage("message", '*');
-  
-      var iFramePath =environment.reportUrl + 'id=' + x.id +'&token=' + x.token;
-  
-      this.iFrameUrl = this.sanitizer.bypassSecurityTrustResourceUrl(
-        iFramePath
-      );
-    }
+  private setIframe = (x: any) => {
 
+    var iFramePath = environment.reportUrl + 'id=' + x.id + '&token=' + x.token;
+
+    window.open(iFramePath,"_blank");
+  };
 
     exitPage(){
       this.router.navigate(['accounting/']);

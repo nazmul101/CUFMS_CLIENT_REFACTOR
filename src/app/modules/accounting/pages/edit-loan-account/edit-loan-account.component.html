@@ -1,13 +1,9 @@
 <app-accounting-wrapper>
-    
     <ng-container [formGroup]="loanApplicationForm">
+      <p class="bg-primary text-center text-light bg-secondary title">Edit Loan Account Maintenance</p>
         <div class="card">
-          <div class="card-header bg-primary">
-            <h3 class="card-title text-white mb-0">Edit Loan Account Maintenance</h3>
-          </div>
           <div class="row card-body">
             <div class="col-md-12 col-xl-12">
-    
               <ul class="nav nav-pills navtab-bg nav-justified col-md-8">
                 <li class="nav-item col-md-3">
                     <a href="#loan-application-b1" data-toggle="tab" aria-expanded="false" class="nav-link active">
@@ -49,13 +45,11 @@
                 <app-edit-loan-acc-property-guarantor formGroupName = "propertyGuarantorInfo"  (callParentFunction)="parentFunction($event)"></app-edit-loan-acc-property-guarantor>
               </div>
             </div>
-            <div class="row">
-            <div class="col-md-3">&nbsp;</div>
-            <div class="col-md-3 pt-4">
-              <button type="button" class="btn btn-success mr-4 pr-2" (click)="onCreate()">Update</button>
-              <button type="button" class="btn btn-success mr-4 pr-2" (click)="exitPage()">Exit</button>
+          
+            <div class="col-md-8 mx-auto pt-2">
+              <button type="button" class="btn" (click)="onCreate()">Update</button>
             </div>
-            </div>
+            
           </div>
           </div>
         </div>

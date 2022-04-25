@@ -702,17 +702,21 @@ export class CsDailyTransactionReportComponent implements OnInit, OnDestroy {
 
     // report Name
     if (fValue.rbReportName === '1') {
-      this.reportModel.ReportName = 'CSTransactionDetailListByVch';
+      // this.reportModel.ReportName = 'CSTransactionDetailListByVch';
+      this.reportModel.ReportName = 'rptMCSTransactionDetailListByVch';
     } else if (fValue.rbReportName === '2') {
-      this.reportModel.ReportName = 'CSTransactionDetailListCollWise';
+      // this.reportModel.ReportName = 'CSTransactionDetailListCollWise';
+      this.reportModel.ReportName = 'rptMCSTransactionDetailListCollWise';
     } else if (fValue.rbReportName === '3') {
-      this.reportModel.ReportName = 'CSTransactionDetailListOldAccWise';
+      // this.reportModel.ReportName = 'CSTransactionDetailListOldAccWise';
+      this.reportModel.ReportName = 'rptMCSTransactionDetailListOldAccWise';
     } else if (fValue.rbReportName === '4') {
-      this.reportModel.ReportName = 'CSTransactionDetailListDateTimeWise';
+      //this.reportModel.ReportName = 'CSTransactionDetailListDateTimeWise';
+      this.reportModel.ReportName = 'rptMCSTransactionDetailListDateTimeWise';
     } else {
-      this.reportModel.ReportName = 'CSTransactionDetailList';
+      //this.reportModel.ReportName = 'CSTransactionDetailList';
+      this.reportModel.ReportName = 'rptMCSTransactionDetailList';
     }
-    
 
     // if (fValue.chbSkipLoanPurpose) {
     //   this.reportModel.ReportName = 'CSTransactionDetailList';
@@ -964,16 +968,72 @@ export class CsDailyTransactionReportComponent implements OnInit, OnDestroy {
       );
     }
     // end Normal Transaction
-
-
   }
 
   public getReportToken = () => {
-    // let mNo = this.PrevTransTransferListForm.controls['MemNo'].value;
-    // console.log(mNo);
-    // if (mNo === '') {
-    //   this.toastr.error('Please Input Member!', 'Error');
-    // } else {
+    if (
+      !this.chbIsAllAccTypeStatus &&
+      this.LoanDisbursementForm.controls['AccTypeCode'].value == ''
+    ) {
+      this.toastr.warning('Please Select Account Type!');
+      return;
+    }
+    if (
+      !this.chbIsAllCollectorStatus &&
+      this.LoanDisbursementForm.controls['CollectorCode'].value == ''
+    ) {
+      this.toastr.warning('Please Select Collector Code!');
+      return;
+    }
+    if (
+      !this.chbIsAllGroupStatus &&
+      this.LoanDisbursementForm.controls['GroupCode'].value == ''
+    ) {
+      this.toastr.warning('Please Select Group Name!');
+      return;
+    }
+    if (
+      !this.chbIsAllTrnTypeStatus &&
+      this.LoanDisbursementForm.controls['TrnTypeCode'].value == ''
+    ) {
+      this.toastr.warning('Please Select TrnType!');
+      return;
+    }
+    if (
+      !this.chbIsAllTrnModeStatus &&
+      this.LoanDisbursementForm.controls['TrnModeCode'].value == ''
+    ) {
+      this.toastr.warning('Please Select Trn.Mode!');
+      return;
+    }
+    if (
+      !this.chbIsAllPurposeStatus &&
+      this.LoanDisbursementForm.controls['PurposeCode'].value == ''
+    ) {
+      this.toastr.warning('Please Select Trn.Nature!');
+      return;
+    }
+    if (
+      !this.chbIsAllTellerStatus &&
+      this.LoanDisbursementForm.controls['TellerCode'].value == ''
+    ) {
+      this.toastr.warning('Please Select User Id!');
+      return;
+    }
+    if (
+      !this.chbIsAllVchNoStatus &&
+      this.LoanDisbursementForm.controls['VchNo'].value == ''
+    ) {
+      this.toastr.warning('Please Select Vch.No!');
+      return;
+    }
+    if (
+      !this.chbIsAllNormalTransactionStatus &&
+      this.LoanDisbursementForm.controls['NormalTransaction'].value == '0'
+    ) {
+      this.toastr.warning('Please Select NormalTransaction!');
+      return;
+    }
     this.spinner.show();
     this.setParameter();
     //this.spinner.show();
@@ -995,11 +1055,8 @@ export class CsDailyTransactionReportComponent implements OnInit, OnDestroy {
   };
 
   private setIframe = (x: any) => {
-    var frame = document.querySelector('iframe');
-    frame.contentWindow.postMessage('message', '*');
-
     var iFramePath = environment.reportUrl + 'id=' + x.id + '&token=' + x.token;
 
-    this.iFrameUrl = this.sanitizer.bypassSecurityTrustResourceUrl(iFramePath);
+    window.open(iFramePath,"_blank");
   };
 }

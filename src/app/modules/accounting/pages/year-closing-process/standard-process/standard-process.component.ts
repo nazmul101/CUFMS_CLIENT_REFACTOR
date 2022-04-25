@@ -29,8 +29,6 @@ export class StandardProcessComponent implements OnInit,OnDestroy {
   private destroy$: Subject<void> = new Subject<void>();
   public interestDetailsData: InterestParamModel=new InterestParamModel();
   public calculationStatusList: CalculationStatusModel[]=[];
-  fDate: string;
-  tDate: string;
   commonData: IApplicationCommonModel;
   private reportModel: ReportCommonModel = new ReportCommonModel();
   iFrameUrl: SafeResourceUrl;
@@ -242,9 +240,6 @@ export class StandardProcessComponent implements OnInit,OnDestroy {
       );
   };
   private setIframe = (x: any) => {
-    var frame = document.querySelector('iframe');
-    frame.contentWindow.postMessage('message', '*');
-
     var iFramePath = environment.reportUrl + 'id=' + x.id + '&token=' + x.token;
 
     this.iFrameUrl = this.sanitizer.bypassSecurityTrustResourceUrl(iFramePath);

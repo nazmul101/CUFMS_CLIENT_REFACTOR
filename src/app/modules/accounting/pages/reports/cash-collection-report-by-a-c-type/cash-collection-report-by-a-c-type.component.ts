@@ -274,7 +274,7 @@ export class CashCollectionReportByACTypeComponent implements OnInit,OnDestroy {
       this.CashCollectionReportByAccForm.controls['Collector'].setValue(0);
       this.CashCollectionReportByAccForm.controls['CollectorCode'].setValue('');
     }
-   
+
   }
   onChangeCollector() {
     let selectedCode = this.GetInputHelpData.AllCollectorTypeDropDown.find(x=> x.Id == this.CashCollectionReportByAccForm.value.Collector);
@@ -297,7 +297,7 @@ export class CashCollectionReportByACTypeComponent implements OnInit,OnDestroy {
       this.CashCollectionReportByAccForm.controls['Group'].setValue( this.CashCollectionReportByAccForm.value.GroupCode);
       this.cashCollectionService.RegistrationNumber(this.CashCollectionReportByAccForm.value.GroupCode).pipe(first()).subscribe((data:any)=>
       {
-        
+
           this.RegistrationNo=data;
 
       });
@@ -350,7 +350,7 @@ export class CashCollectionReportByACTypeComponent implements OnInit,OnDestroy {
       this.TellerCode=data;
     })
   }
-  
+
   //UserId DropDown End
 
   //MemNo change start
@@ -447,10 +447,10 @@ export class CashCollectionReportByACTypeComponent implements OnInit,OnDestroy {
       this.CashCollectionReportByAccForm.get('Group').enable();
     }
   }
-  
 
 
-    
+
+
 
   public getSelectedItemIDGroup(
     value: any,
@@ -484,7 +484,7 @@ export class CashCollectionReportByACTypeComponent implements OnInit,OnDestroy {
     }
   }
 
- 
+
 
 
 
@@ -594,9 +594,9 @@ export class CashCollectionReportByACTypeComponent implements OnInit,OnDestroy {
     this.reportModel.Values.push(
       new ReportKeyValue('IssueToDate', fValue.IssueToDate)
     );
-    
 
-     
+
+
     // if( this.AccDescription!=null)
     // {
     //   this.reportModel.Values.push(new ReportKeyValue('AccTypeClass', this.AccDescription));
@@ -616,7 +616,7 @@ export class CashCollectionReportByACTypeComponent implements OnInit,OnDestroy {
 
 
 
-    
+
 
   //  //AccClassBinding start
    if(this.chbIsAllAccTypeStatus)
@@ -649,7 +649,7 @@ export class CashCollectionReportByACTypeComponent implements OnInit,OnDestroy {
             new ReportKeyValue('MemberType', '0'));
             this.reportModel.Values.push(
               new ReportKeyValue('MemberNo', '0')
-            
+
           );
         } else {
           this.reportModel.Values.push(
@@ -682,14 +682,14 @@ export class CashCollectionReportByACTypeComponent implements OnInit,OnDestroy {
       this.reportModel.Values.push(
         new ReportKeyValue('CollectorCodeName',  'All Collector')
       );
-    } 
+    }
     else {
-      
+
         this.reportModel.Values.push(
           new ReportKeyValue('CollectorCode', fValue.CollectorCode));
           this.reportModel.Values.push(
             new ReportKeyValue('CollectorCodeName', this.CollectorCodeName));
-      
+
      }
 
 //
@@ -698,14 +698,14 @@ export class CashCollectionReportByACTypeComponent implements OnInit,OnDestroy {
       this.reportModel.Values.push(
         new ReportKeyValue('RegNo',  '0')
       );
-    } 
+    }
     else {
-      
+
         this.reportModel.Values.push(
           new ReportKeyValue('RegNo', fValue.GroupCode));
           this.reportModel.Values.push(
             new ReportKeyValue('RegName',this.GroupDescription));
-      
+
      }
 
 //
@@ -723,7 +723,7 @@ export class CashCollectionReportByACTypeComponent implements OnInit,OnDestroy {
      this.reportModel.Values.push(new ReportKeyValue('IdsName', this.IdsName));
 
 
-   
+
   }
 //okk
   public getReportToken = () => {
@@ -749,13 +749,10 @@ export class CashCollectionReportByACTypeComponent implements OnInit,OnDestroy {
   };
 
   private setIframe = (x: any) => {
-    var frame = document.querySelector('iframe');
-    frame.contentWindow.postMessage('message', '*');
-
     var iFramePath = environment.reportUrl + 'id=' + x.id + '&token=' + x.token;
 
-    this.iFrameUrl = this.sanitizer.bypassSecurityTrustResourceUrl(iFramePath);
-  };
+    window.open(iFramePath,"_blank");
+  }
 }
 
 

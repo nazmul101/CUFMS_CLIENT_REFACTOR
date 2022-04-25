@@ -259,7 +259,10 @@ const routes: Routes = [
     component: AutoInstructionDepositProcessComponent,
   },
   { path: 'auto-benefit-transfer', component: AutoBenefitTransferComponent },
-  { path: 'auto-manual-transaction', component: AutoManualTransactionComponent },
+  {
+    path: 'auto-manual-transaction',
+    component: AutoManualTransactionComponent,
+  },
   { path: 'account-transfer', component: AccountTransferComponent },
   {
     path: 'a-c-to-a-c-balance-transfer',
@@ -281,7 +284,7 @@ const routes: Routes = [
   { path: 'counter-cheque-book', component: CounterChequeBookComponent },
   { path: 'cheque-book-issue', component: ChequeBookIssueComponent },
   {
-    path: 'loan-risky/non-risky-balance-report',
+    path: 'loan-risky-non-risky-balance-report',
     component: RiskyNonriskyLoanReportComponent,
   },
   {
@@ -632,57 +635,50 @@ const routes: Routes = [
     component: BlankCollectionSheetComponent,
   },
   {
-    path:'loan-recovery-report',
-    component:LoanRecoveryReportComponent,
+    path: 'loan-recovery-report',
+    component: LoanRecoveryReportComponent,
   },
   {
-    path:'loan-approved-and-rejected-report',
-    component:LoanApprovedAndRejectedReportComponent,
+    path: 'loan-approved-and-rejected-report',
+    component: LoanApprovedAndRejectedReportComponent,
   },
   {
-    path:'deposit-defaulter-report',
-    component:DepositDefaulterReportComponent,
+    path: 'deposit-defaulter-report',
+    component: DepositDefaulterReportComponent,
   },
   {
-    path:'inoperative-operative-account-report',
-    component:InoperativeOperativeAccountReportComponent,
+    path: 'inoperative-operative-account-report',
+    component: InoperativeOperativeAccountReportComponent,
   },
   {
-    path:'profit-and-loss-appropriation-transaction',
-    component:ProfitAndLossAppropriationTransactionComponent,
+    path: 'profit-and-loss-appropriation-transaction',
+    component: ProfitAndLossAppropriationTransactionComponent,
   },
 
-
   {
-    path:'personnal-ledger',
-    component:PersonnalLedgerComponent,
+    path: 'personnal-ledger',
+    component: PersonnalLedgerComponent,
   },
   {
-    path:'mutual-aid-service-report',
+    path: 'mutual-aid-service-report',
     component: MutualAidServiceReportComponent,
   },
   {
-    path:'ledger-balance-report-by-ctrl',
-    component:LedgerBalanceReportByCtrlComponent,
+    path: 'ledger-balance-report-by-ctrl',
+    component: LedgerBalanceReportByCtrlComponent,
   },
   {
-    path:'loan-defaulter-report',
+    path: 'loan-defaulter-report',
     component: LoanDefaulterReportComponent,
   },
   {
-    path:'ye-gl-transactions-list',
+    path: 'ye-gl-transactions-list',
     component: YeGlTransactionsListComponent,
   },
   {
-    path:'ye-gl-trial-balance-report',
+    path: 'ye-gl-trial-balance-report',
     component: YeGlTrialBalanceReportComponent,
   },
-
-
-
-
-
-
 ];
 
 @NgModule({

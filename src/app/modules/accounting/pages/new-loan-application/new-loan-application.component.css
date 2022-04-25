@@ -5,5 +5,24 @@
     position: absolute;
     top: 20%;
     left: 20%;
-    
+}
+.card{
+    border: none;
+}
+.title{
+    margin: 0px !important;
+}
+
+.card-body{
+    padding-top: 2px !important;
+}
+.btn_s{
+    background: #6DAD4F;
+    color: white;
+    padding: 4px 30px !important;
+}
+.btn_v{
+    background: #1bcce3;
+    color: white;
+    padding: 4px 30px !important;
 }

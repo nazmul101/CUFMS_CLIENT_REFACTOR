@@ -1,6 +1,6 @@
-<form [formGroup]='shareGuarantorInfoForm'  class="mx-auto mt-1 mt-5 border col-md-10 main-container">
-    <div class="container mt-3 row pt-3 pr-0 mr-0 mx-auto">
-        <div class="col-md-2 mt-2">
+<form [formGroup]='shareGuarantorInfoForm'  class="mx-auto  border col-md-11">
+    <div class="row">
+        <div class="col-md-2 mt-2 ml-3">
             <label class="h6">Member No</label>
         </div>
         <div class="col-md-4 mt-2">
@@ -14,18 +14,18 @@
         </div>
 
     </div>
-    <div class="container row mb-3 pb-3 mx-auto">
+    <div class=" row mb-3 pb-3 mx-auto">
         <div class="col-md-2 mt-2">
-            <input appOnlyNumber type="text" class="form-control desc-input" (change)="onMemberNoChange()" formControlName="MemberNo">
+            <input appOnlyNumber type="text" class="form-control" (change)="onMemberNoChange()" formControlName="MemberNo">
         </div>
         <div class="col-md-4 mt-2">
-            <input type="text" class="form-control desc-input" formControlName="MemberName" readonly>
+            <input type="text" class="form-control " formControlName="MemberName" readonly>
         </div>
-        <div class="col-md-2 mt-2 ml-1">
-            <input appOnlyNumber type="text" class="form-control desc-input" formControlName="ShareAmount" (ngModelChange)="shareAmountChange()">
+        <div class="col-md-2 mt-2">
+            <input appOnlyNumber type="text" class="form-control " formControlName="ShareAmount" (ngModelChange)="shareAmountChange()">
         </div>
-        <div class="col-md-2 mt-2 ml-1">
-            <input appOnlyNumber type="text" class="form-control desc-input" formControlName="NoOfGuarantor" readonly>
+        <div class="col-md-2 mt-2">
+            <input appOnlyNumber type="text" class="form-control " formControlName="NoOfGuarantor" readonly>
         </div>
             <div class="col-md-2 pt-0 row">
                 <button (click)="addShareData()" value="MemberNo" class="btn">Add</button>

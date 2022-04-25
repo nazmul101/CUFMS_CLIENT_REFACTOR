@@ -5,8 +5,15 @@ import { NgxSpinnerService } from 'ngx-spinner';
 import { first, takeUntil } from 'rxjs/operators';
 import { AccountingService } from './../../services/accounting.service';
 import { AutoBenefitService } from 'src/app/services/auto-benefit-transfer.service';
-import { Subject } from 'rxjs';
 import { IdDescription } from 'src/app/interfaces/id-description';
+import { DomSanitizer } from '@angular/platform-browser';
+import { Store, select } from '@ngrx/store';
+import { Subject } from 'rxjs';
+import { IApplicationCommonModel } from 'src/app/Models/Common.model';
+import { ReportCommonModel, ReportKeyValue } from 'src/app/Models/report-common.model';
+import { getCommonData } from 'src/app/selector/user.selectors';
+import { ReportCommonService } from 'src/app/services/report-common.service';
+import { environment } from 'src/environments/environment';
 
 @Component({
   selector: 'app-auto-benefit-transfer',
@@ -20,17 +27,26 @@ export class AutoBenefitTransferComponent implements OnInit {
   accInfoList:any = [];
   AccType: string = '';
   AccShortDescription: string = '';
+  commonData: IApplicationCommonModel;
   TotalBenefit: number = 0.0;
+  private reportModel: ReportCommonModel = new ReportCommonModel();
   constructor(
     private AccountingService: AccountingService,
     private autoBenefitService: AutoBenefitService,
     private spinner: NgxSpinnerService,
-    private toaster: ToastrService
-  ) {}
+    private toaster: ToastrService,
+    private store: Store,
+    private sanitizer: DomSanitizer,
+    private aService: ReportCommonService,
+  ) { }
 
   ngOnInit(): void {
-    this.initializeForm();
-    this.getAccountTypeList();
+    this.initializeForm()
+    this.getAccountTypeList()
+    this.store.pipe(select(getCommonData)).subscribe((cData: IApplicationCommonModel)=>{
+      this.commonData = cData;
+      console.log(cData);
+    })
   }
 
   private initializeForm() {
@@ -124,6 +140,47 @@ export class AutoBenefitTransferComponent implements OnInit {
       item.RecordMark == 1 ? this.TotalBenefit += item.CalBenefit : this.TotalBenefit -= item.CalBenefit;
     });
   }
+
+  public setParameter1(): void {
+    this.reportModel.Values = [];
+    this.reportModel.Values.push(
+      new ReportKeyValue('ProcessDate', this.commonData.ProcessDate)
+    );
+    this.reportModel.Values.push(
+      new ReportKeyValue('AccountType', this.AutoBenefitTransferForm.value.SelectedAccountType)
+    );
+    let selectedCode = this.accTypeList.find(x=>x.Id==this.AutoBenefitTransferForm.value.SelectedAccountType);
+    this.reportModel.Values.push(
+      new ReportKeyValue('AccountTypeDesc', selectedCode.Description)
+    );
+    this.reportModel.ReportName = 'rptAutoMonthlyBenefit';
+    this.getReportToken();
+  }
+
+
+  public getReportToken = () => {
+    this.spinner.show();
+    console.log(this.reportModel);
+    this.aService
+      .getReportToken(this.reportModel)
+      .pipe(takeUntil(this.destroy$))
+      .subscribe(
+        (x) => {
+          this.setIframe(x);
+          this.spinner.hide();
+        },
+        (err) => {
+          this.spinner.hide();
+        }
+      );
+  };
+  private setIframe = (x: any) => {
+
+    var iFramePath = environment.reportUrl + 'id=' + x.id + '&token=' + x.token;
+
+    window.open(iFramePath,"_blank");
+  };
+
 }
 
 

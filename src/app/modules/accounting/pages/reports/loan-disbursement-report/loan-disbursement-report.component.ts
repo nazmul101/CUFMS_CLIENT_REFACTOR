@@ -510,9 +510,9 @@ export class LoanDisbursementReportComponent implements OnInit, OnDestroy {
     // report Name
 
     if (fValue.chbSkipLoanPurpose) {
-      this.reportModel.ReportName = 'LoanDisbursement';
+      this.reportModel.ReportName = 'rptMCsLoanDisbursementWithPurpose';
     } else {
-      this.reportModel.ReportName = 'LoanDisbursementWithPurpose';
+      this.reportModel.ReportName = 'rptMCsLoanDisbursement';
     }
 
     // if (fValue.rbAccNoWise === '1') {
@@ -544,8 +544,14 @@ export class LoanDisbursementReportComponent implements OnInit, OnDestroy {
       new ReportKeyValue('Disburse', fValue.Disburse)
     );
     this.reportModel.Values.push(new ReportKeyValue('Purpose', fValue.Purpose));
-
+   if(fValue.MemNo=="")
+   {
+    this.reportModel.Values.push(new ReportKeyValue('MemNo', '0'));
+   }
+   else{
     this.reportModel.Values.push(new ReportKeyValue('MemNo', fValue.MemNo));
+   }
+
     //start Member
     if (this.chbIsAllMemberStatus) {
       this.reportModel.Values.push(
@@ -817,13 +823,9 @@ export class LoanDisbursementReportComponent implements OnInit, OnDestroy {
       );
     // }
   };
-
   private setIframe = (x: any) => {
-    var frame = document.querySelector('iframe');
-    frame.contentWindow.postMessage('message', '*');
-
     var iFramePath = environment.reportUrl + 'id=' + x.id + '&token=' + x.token;
 
-    this.iFrameUrl = this.sanitizer.bypassSecurityTrustResourceUrl(iFramePath);
-  };
+    window.open(iFramePath,"_blank");
+  }
 }

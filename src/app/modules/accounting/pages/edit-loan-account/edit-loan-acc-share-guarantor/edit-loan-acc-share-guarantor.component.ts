@@ -63,7 +63,7 @@ export class EditLoanAccShareGuarantorComponent implements OnInit {
   public onMemberNoChange():void{
     let selectAcc = this.dataList.find((x)=> x.MemNo == this.shareGuarantorInfoForm.value.MemberNo);
     if(selectAcc){
-      this.toaster.warning("Already Used as a Guarantor.");
+      alert("Already Used as a Guarantor.");
     }
     else{
       var fValue = this.shareGuarantorInfoForm.value;
@@ -78,7 +78,7 @@ export class EditLoanAccShareGuarantorComponent implements OnInit {
             this.shareGuarantorInfoForm.controls['ShareAmount'].setValue(data.AccAmount);
           }
           else{
-            this.toaster.error(data.Message);
+            alert(data.Message);
             this.initializeForm();
           }
         });

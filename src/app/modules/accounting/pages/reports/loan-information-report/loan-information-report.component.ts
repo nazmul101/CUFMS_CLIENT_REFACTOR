@@ -36,7 +36,8 @@ export class LoanInformationReportComponent implements OnInit, OnDestroy {
     private aService: ReportCommonService,
     private toastr: ToastrService
   ) {
-    this.reportModel.ReportName = 'LoanInformation';
+    //this.reportModel.ReportName = 'LoanInformation';
+    this.reportModel.ReportName = 'rptCSLoanInformationReport';
     this.reportModel.Values = [];
   }
 
@@ -74,6 +75,9 @@ export class LoanInformationReportComponent implements OnInit, OnDestroy {
     this.reportModel.Values = [];
     this.reportModel.Values.push(
       new ReportKeyValue('MemberNumber', fValue.MemNo)
+    );
+    this.reportModel.Values.push(
+      new ReportKeyValue('MemberName', fValue.MemName)
     );
     this.reportModel.Values.push(
       new ReportKeyValue('BranchNo', this.MemberDetailsList.BranchNo.toString())
@@ -139,11 +143,9 @@ export class LoanInformationReportComponent implements OnInit, OnDestroy {
   }
 
   private setIframe = (x: any) => {
-    var frame = document.querySelector('iframe');
-    frame.contentWindow.postMessage('message', '*');
 
     var iFramePath = environment.reportUrl + 'id=' + x.id + '&token=' + x.token;
 
-    this.iFrameUrl = this.sanitizer.bypassSecurityTrustResourceUrl(iFramePath);
+   window.open(iFramePath,"_blank");
   };
 }

@@ -69,7 +69,7 @@ export class EditLoanAccDepositGuarantorComponent implements OnInit {
         this.depositData = [];
       }
       else{
-        this.toaster.warning("Invalid Member No.");
+        alert("Invalid Member No.");
         this.depositGuarantorInfoForm.controls['MemberNo'].setValue('');
       }
     });
@@ -86,14 +86,14 @@ export class EditLoanAccDepositGuarantorComponent implements OnInit {
         this.depositGuarantorInfoForm.controls['AccountTypeDescription'].setValue('');
       }
       else if(selectAcc){
-        this.toaster.warning("Duplicate Account No.");
+        alert("Duplicate Account No.");
         this.depositGuarantorInfoForm.controls['AccountType'].setValue('');
       }
       else{
         this.spinner.show();
         this.applicationService.GetDepositAccountAll(this.depositGuarantorDetails.BranchNo,this.depositGuarantorDetails.MemberNo,this.depositGuarantorDetails.MemType,this.depositGuarantorInfoForm.value.AccountType).pipe(takeUntil(this.destroy$)).subscribe(data=>{
           if(Number(data.AccountNo)==0){
-            this.toaster.warning("Account not in File");
+            alert("Account not in File");
             this.depositGuarantorInfoForm.controls['AccountType'].setValue('');
           }
           else{
@@ -115,7 +115,7 @@ export class EditLoanAccDepositGuarantorComponent implements OnInit {
       }
     }
     else{
-      this.toaster.warning("Please input the Member No.");
+      alert("Please input the Member No.");
       this.depositGuarantorInfoForm.controls['AccountType'].setValue('');
     }
   }
@@ -135,7 +135,7 @@ export class EditLoanAccDepositGuarantorComponent implements OnInit {
           this.depositGuarantorInfoForm.controls['LedgerBalance'].setValue(this.depositData[0].LedgerBalance);
         }
         else{
-          this.toaster.warning("Account Type not found.");
+          alert("Account Type not found.");
           this.depositGuarantorInfoForm.controls['AccountTypeDescription'].setValue('');
           this.depositGuarantorInfoForm.controls['TotalLienAmount'].setValue('');
           this.depositGuarantorInfoForm.controls['LedgerBalance'].setValue('');
@@ -149,7 +149,7 @@ export class EditLoanAccDepositGuarantorComponent implements OnInit {
           this.depositGuarantorInfoForm.controls['LedgerBalance'].setValue(selectAcc.LedgerBalance);
         }
         else{
-          this.toaster.warning("Account Type not found.");
+          alert("Account Type not found.");
           this.depositGuarantorInfoForm.controls['AccountTypeDescription'].setValue('');
           this.depositGuarantorInfoForm.controls['TotalLienAmount'].setValue('');
           this.depositGuarantorInfoForm.controls['LedgerBalance'].setValue('');
@@ -160,7 +160,7 @@ export class EditLoanAccDepositGuarantorComponent implements OnInit {
 
   public onLienAmountChange(){
     if(Number(this.depositGuarantorInfoForm.value.LienAmount) + Number(this.depositGuarantorInfoForm.value.TotalLienAmount)>Number(this.depositGuarantorInfoForm.value.LedgerBalance)){
-      this.toaster.warning("Lien Amount + Total Lien Amount should be less than Ledger Balance!");
+      alert("Lien Amount + Total Lien Amount should be less than Ledger Balance!");
       this.depositGuarantorInfoForm.controls['LienAmount'].setValue('');
     }
   }
@@ -168,7 +168,7 @@ export class EditLoanAccDepositGuarantorComponent implements OnInit {
   public addDepositData(){
     var fValue = this.depositGuarantorInfoForm.value;
     if(fValue.MemberNo.length==0 || fValue.AccountType.length==0 || fValue.LienAmount.length==0 || fValue.AccountType.length==0|| fValue.TotalLienAmount.length==0|| fValue.LedgerBalance.length==0){
-      this.toaster.warning("Should be filled up Empty Fields!");
+      alert("Should be filled up Empty Fields!");
     }
     else{
       let data = {
