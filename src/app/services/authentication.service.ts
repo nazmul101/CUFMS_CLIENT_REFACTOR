@@ -4,6 +4,7 @@ import { Observable, throwError } from 'rxjs';
 import { retry, catchError } from 'rxjs/operators';
 
 import { createUrl } from '../utility/common'
+import { JsonResponseModel } from '../Models/user-manager.model';
 
 @Injectable({
   providedIn: 'root'
@@ -31,6 +32,10 @@ export class AuthenticationService {
 
   public RemoveBackendToken(){
     return this.httpClient.get<any>(createUrl("Account/LogOff")).pipe(retry(1));
+  }
+
+  public ChangePassword(currentPassword:string,newPassword:string,confirmPassword:string): Observable<JsonResponseModel>{
+    return this.httpClient.get<JsonResponseModel>(createUrl("Account/ChangePassword?currentPassword="+currentPassword+"&newPassword="+newPassword+"&confirmPassword="+confirmPassword)).pipe(retry(1));
   }
 
   public IsAuthenticated()

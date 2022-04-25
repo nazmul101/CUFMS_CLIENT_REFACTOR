@@ -7,6 +7,7 @@ import { createUrl } from '../../utility/common';
 import { UserMenu, UserInfo } from '../Models/commonModels';
 import { environment } from 'src/environments/environment';
 import { ILockedUser } from 'src/app/Models/locked-user.model';
+import { JsonResponseModel } from 'src/app/Models/user-manager.model';
 @Injectable({
   providedIn: 'root',
 })
@@ -50,6 +51,10 @@ export class HouseKeepingService {
 
   public UnlockUser(id:number) {
     return this.httpClient.get<any>(environment.baseUrl+"Account/UnlockUser?id="+id);
+  }
+
+  public ResetPassword(id:number) {
+    return this.httpClient.get<JsonResponseModel>(environment.baseUrl+"Account/ResetPassword?id="+id);
   }
   
 

@@ -54,7 +54,8 @@ export class MemberNomineeStatementReportComponent
     public datepipe: DatePipe,
     private loanInfoReportService: LoanInfoReportService
   ) {
-    this.reportModel.ReportName = 'MemberNomineeStatement';
+    //this.reportModel.ReportName = 'MemberNomineeStatement';
+    this.reportModel.ReportName = 'rptMemberNomineeStatement';
     this.reportModel.Values = [];
   }
 

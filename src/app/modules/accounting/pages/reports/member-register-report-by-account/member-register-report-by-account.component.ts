@@ -57,7 +57,8 @@ export class MemberRegisterReportByAccountComponent
     private toastr: ToastrService,
     public datepipe: DatePipe
   ) {
-    this.reportModel.ReportName = 'CSGenerateMemberInformationByAccount';
+    //this.reportModel.ReportName = 'CSGenerateMemberInformationByAccount';
+    this.reportModel.ReportName = 'rptMCsGenerateMemberByAccount';
     this.reportModel.Values = [];
   }
 
