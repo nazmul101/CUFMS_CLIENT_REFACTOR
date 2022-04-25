@@ -4,10 +4,10 @@
 
 
 .btn {
-    border-radius: 37px !important;
     transition: 0.7s ease-in;
     background: #0069AA;
     color: #fff;
+    padding: 4px 20px !important;
 }
 
 .desc-input {

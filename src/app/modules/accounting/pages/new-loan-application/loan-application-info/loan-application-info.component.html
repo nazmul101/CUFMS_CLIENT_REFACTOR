@@ -10,7 +10,7 @@
 
     <div class="form-group row">
       <label class="col-md-3 col-form-label">Loan A/C Type:<span class="text-danger">*</span></label>
-      <div class="col-md-2">
+      <div class="col-md-3">
         <input type="text" appOnlyNumber class="form-control" formControlName="LoanAccountTypeCode"
           (change)="onAccountTypeChange(loanInfoForm.value.LoanAccountTypeCode)">
       </div>
@@ -31,17 +31,17 @@
 
     <div class="form-group row">
       <label class="col-md-3 col-form-label">Member No.:<span class="text-danger">*</span></label>
-      <div class="col-md-4">
+      <div class="col-md-3">
         <input appOnlyNumber type="text" class="form-control" (change)="onMemberNoChange()" formControlName="LoanMemberNo" required>
       </div>
-      <div class="col-md-5">
+      <div class="col-md-4">
         <input type="text" class="form-control" disabled formControlName="LoanMemberName">
       </div>
     </div>
 
     <div class="form-group row">
       <label class="col-md-3 col-form-label">Application Amount:<span class="text-danger">*</span></label>
-      <div class="col-md-4">
+      <div class="col-md-3">
         <input appOnlyNumber type="text" class="form-control" (change)="onLoanAmountEvent()" formControlName="LoanApplicationAmount" required>
       </div>
       <label class="col-md-3 col-form-label" *ngIf="hideShowModel.ShowLoanGraceMonth">Loan Grace Month:</label>
@@ -52,10 +52,10 @@
 
     <div class="form-group row">
       <label class="col-md-3 col-form-label">Interest Rate:</label>
-      <div class="col-md-4">
+      <div class="col-md-3">
         <input type="text" class="form-control" formControlName="LoanInterestRate">
       </div>
-      <label class="col-md-3 col-form-label"  *ngIf="hideShowModel.ShowInstallment">No Of Installment:</label>
+      <label class="col-md-2 col-form-label"  *ngIf="hideShowModel.ShowInstallment">No Of Installment:</label>
       <div class="col-md-2"  *ngIf="hideShowModel.ShowInstallment">
         <input type="text" class="form-control" formControlName="LoanNoInstallment"  (change)="onLoanNoEvent()">
       </div>
@@ -63,7 +63,7 @@
 
     <div class="form-group row">
       <label class="col-md-3 col-form-label">Loan Category:</label>
-      <div class="col-md-2">
+      <div class="col-md-1">
         <input type="text" class="form-control" formControlName="LoanCategoryCode">
       </div>
       <div class="col-md-2">
@@ -73,7 +73,7 @@
           </option>
         </select>
       </div>
-      <label class="col-md-3 col-form-label"  *ngIf="hideShowModel.ShowInstallment">Installment Amount:</label>
+      <label class="col-md-2 col-form-label"  *ngIf="hideShowModel.ShowInstallment">Installment Amount:</label>
       <div class="col-md-2"  *ngIf="hideShowModel.ShowInstallment">
         <input type="text" class="form-control" formControlName="LoanInstallmentAmount"  (change)="onLoanAmountEvent()">
       </div>
@@ -82,10 +82,10 @@
 
     <div class="form-group row">
       <label class="col-md-3 col-form-label">Loan Expire Date:</label>
-      <div class="col-md-4">
+      <div class="col-md-3">
         <input type="text" class="form-control" formControlName="LoanExpDate">
       </div>
-      <label class="col-md-3 col-form-label"  *ngIf="hideShowModel.ShowInstallment">Last Installment Amount:</label>
+      <label class="col-md-2 col-form-label"  *ngIf="hideShowModel.ShowInstallment">Last Installment Amount:</label>
       <div class="col-md-2"  *ngIf="hideShowModel.ShowInstallment">
         <input type="text" class="form-control" disabled formControlName="LoanLastInstallmentAmount">
       </div>
@@ -93,11 +93,11 @@
 
     <div class="form-group row">
       <label class="col-md-3 col-form-label">Loan Purpose:</label>
-      <div class="col-md-2">
+      <div class="col-md-1">
         <input type="text" class="form-control" formControlName="LoanPurposeCode"
           (change)="onLoanPurposeChange(loanInfoForm.value.LoanPurposeCode)">
       </div>
-      <div class="col-md-3">
+      <div class="col-md-2">
         <select class="form-control pt-0" formControlName="LoanPurpose"
           (change)="onLoanPurposeChange(loanInfoForm.value.LoanPurpose)">
           <option *ngFor="let item of inputHelpData.LoanPurposeList" [value]="item.Id">{{item.Description}}
@@ -109,11 +109,11 @@
 
     <div class="form-group row">
       <label class="col-md-3 col-form-label"> Loan Cal. Method:</label>
-      <div class="col-md-2">
+      <div class="col-md-1">
         <input type="text" class="form-control" disabled formControlName="LoanInterestCalMethodCode"
           (change)="onLoanCalMethodChange(loanInfoForm.value.LoanInterestCalMethodCode)">
       </div>
-      <div class="col-md-3">
+      <div class="col-md-2">
         <select class="form-control pt-0" disabled formControlName="LoanInterestCalMethod"
           (change)="onLoanCalMethodChange(loanInfoForm.value.LoanInterestCalMethod)">
           <option value="0">-Select-</option>
@@ -129,7 +129,7 @@
       <div class="col-md-3">
         <input type="text" class="form-control" formControlName="LoanSuretyMemNo" (change)="onSuretyMemberNo()">
       </div>
-      <div class="col-md-3">
+      <div class="col-md-4">
         <input type="text" disabled class="form-control" formControlName="LoanSuretyMemName">
       </div>
     </div>
@@ -154,7 +154,7 @@
       <div class="col-md-3">
         <input type="text" disabled class="form-control" formControlName="CorrAccountNo">
       </div>
-      <div class="col-md-3">
+      <div class="col-md-4">
         <input type="text" disabled class="form-control" formControlName="CorrAccountTitle">
       </div>
     </div>
@@ -171,8 +171,8 @@
       <div class="col-md-3">
         <input type="text" class="form-control" disabled formControlName="StepsOfLoan">
       </div>
-      <label class="col-md-3 col-form-label">Previous Performance:</label>
-      <div class="col-md-3">
+      <label class="col-md-2 col-form-label">Previous Performance:</label>
+      <div class="col-md-2">
         <input type="text" class="form-control" disabled formControlName="LoanPerformance">
       </div>
     </div>
