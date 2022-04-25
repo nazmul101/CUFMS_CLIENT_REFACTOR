@@ -6,7 +6,7 @@
     <p class="mt-1 bg-dark title">Risky And Without Risky Loan Reports</p>
 
     <div class="form-group row">
-      <label class="col-md-3 col-form-label">Account Type:</label>
+      <label class="col-md-4 col-form-label">Account Type:</label>
       <div class="col-md-3">
         <input
           (focusout)="onChangeAccTypeCode($event)"
@@ -18,7 +18,7 @@
         />
       </div>
 
-      <div class="col-md-6">
+      <div class="col-md-5">
         <select
           class="form-control"
           formControlName="AccType"
@@ -36,18 +36,18 @@
     </div>
 
     <div class="form-group row">
-      <input
-        [(ngModel)]="chbIsAllCollectorStatus"
-        (ngModelChange)="checkIsAllCollectorValue($event)"
-        class="form-check-input ml-1 checkbox"
-        style="margin: 0.8rem"
-        type="checkbox"
-        id="IsAllCollectorCheckbox"
-        formControlName="IsAllCollector"
-      />
-      <label style="margin-left: 0.6rem" class="col-md-3 col-form-label"
-        >All -- Collector</label
-      >
+      <div class="col-md-1">
+        <input
+          [(ngModel)]="chbIsAllCollectorStatus"
+          (ngModelChange)="checkIsAllCollectorValue($event)"
+          class="form-check-input ml-1 checkbox"
+          style="margin: 0.8rem"
+          type="checkbox"
+          id="IsAllCollectorCheckbox"
+          formControlName="IsAllCollector"
+        />
+      </div>
+      <label class="col-md-3 col-form-label">All -- Collector</label>
       <!-- <label class="col-md-3 col-form-label">Collector :</label> -->
       <!-- (focusout)="onChangeAccTypeCode($event)" -->
       <div class="col-md-3">
@@ -80,18 +80,18 @@
     </div>
 
     <div class="form-group row">
-      <input
-        [(ngModel)]="chbIsAllGroupStatus"
-        (ngModelChange)="checkIsAllGroupValue($event)"
-        class="form-check-input ml-1 checkbox"
-        style="margin: 0.8rem"
-        type="checkbox"
-        id="IsAllGroup"
-        formControlName="IsAllGroup"
-      />
-      <label style="margin-left: 0.6rem" class="col-md-3 col-form-label"
-        >All -- Group</label
-      >
+      <div class="col-md-1">
+        <input
+          [(ngModel)]="chbIsAllGroupStatus"
+          (ngModelChange)="checkIsAllGroupValue($event)"
+          class="form-check-input ml-1 checkbox"
+          style="margin: 0.8rem"
+          type="checkbox"
+          id="IsAllGroup"
+          formControlName="IsAllGroup"
+        />
+      </div>
+      <label class="col-md-3 col-form-label">All -- Group</label>
       <!-- <label class="col-md-3 col-form-label">Group :</label> -->
 
       <div class="col-md-3">

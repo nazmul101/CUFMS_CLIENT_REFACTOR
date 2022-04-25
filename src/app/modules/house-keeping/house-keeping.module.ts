@@ -61,6 +61,7 @@ import { AutoVoucherPrintComponent } from './pages/system-setup/auto-voucher-pri
 import { MasterTransactionControlComponent } from './pages/system-setup/master-transaction-control/master-transaction-control.component';
 import { CreateLogoImageComponent } from './pages/create-logo-image/create-logo-image.component';
 
+
 @NgModule({
   declarations: [
     routingComponents,

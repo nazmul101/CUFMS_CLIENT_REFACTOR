@@ -386,6 +386,7 @@ export class CashDepositComponent implements OnInit, OnDestroy {
           this.toaster.warning(r.Message);
           return;
         }
+        console.log('====r', r)
         this.detailsData.DepositTransactions = r.Data;
         this.ReloadRepositList(r.Data);
         this.getAccountDetails(this.detailsData.DepositTransactions[i].AccNo);
@@ -541,7 +542,11 @@ export class CashDepositComponent implements OnInit, OnDestroy {
 
 
   public getReportToken = () => {
-
+    if(this.cashDepositForm.controls['MemberNo'].value=="")
+    {
+      this.toaster.warning("Please Input Member Number!")
+      return
+    }
     this.spinner.show();
     this.setParameter();
     this.displayIFrame = true;

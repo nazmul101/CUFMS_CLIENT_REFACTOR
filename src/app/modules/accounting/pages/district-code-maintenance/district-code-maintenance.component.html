@@ -1,9 +1,9 @@
 <app-accounting-wrapper>
   <form
     [formGroup]="DistrictCodeForm"
-    class="mx-auto border col-md-6 main-container"
+    class="mx-auto border col-md-6 pb-3"
   >
-    <p class="mt-1 bg-dark title">District Code Maintenance</p>
+    <p class="bg-dark title">District Code Maintenance</p>
     <div class="form-row">
       <label class="col-md-3">Division Code:</label>
       <div class="form-group col-md-4">
@@ -69,7 +69,7 @@
       </div>
     </div>
     <div class="buttons col-md-7  mx-auto">
-      <button type="button" class="btn ml-3" (click)="saveOrUpdate()">{{submitButtonText}}</button>
+      <button type="button" class="btn_1 btn ml-4" (click)="saveOrUpdate()">{{submitButtonText}}</button>
       <button class="ml-3 btn" (click)="viewDetails()">View</button>
     </div>
   </form>
