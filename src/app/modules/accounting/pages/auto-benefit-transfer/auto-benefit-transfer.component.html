@@ -28,16 +28,16 @@
                 <p>{{AccShortDescription}}</p>
             </div>
         </div>
-  
+
         <div class="buttons col-md-11">
           <button *ngIf="accInfoList.length != 0" type="button" class="btn" >Calculate</button>
           <!-- <button *ngIf="InstructionDepositList.length != 0 " type="button" class="btn" (click)="PostDepositList()">Post</button> -->
-          <!-- <button type="button" class="btn">Print</button> -->
-  
+          <button type="button" class="btn" (click)="setParameter1()">Print</button>
+
         </div>
       </div>
     </form>
-  
+
     <!-- <div *ngIf="InstructionDepositList.length != 0 " class="mx-auto mt-1 mt-5 col-md-9 set-height">
       <p class="mt-1 bg-dark title">Verify - Auto Instruction Claculation Sheet</p>
       <table id="Data">
