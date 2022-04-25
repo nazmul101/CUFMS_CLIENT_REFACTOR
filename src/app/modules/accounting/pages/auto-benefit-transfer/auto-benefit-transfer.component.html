@@ -1,6 +1,6 @@
 <app-accounting-wrapper>
     <form [formGroup]="AutoBenefitTransferForm">
-      <div class="mx-auto mt-1 mt-5 border col-md-7 main-container">
+      <div class="mx-auto mt-1 mt-5 border col-md-5 main-container">
         <p class="mt-1 bg-dark title">Auto Benefit Processing</p>
         <div class="form-row">
           <label class="col-md-2 col-form-label">Account Type:</label>
@@ -28,39 +28,62 @@
                 <p>{{AccShortDescription}}</p>
             </div>
         </div>
+
+        <div *ngIf="accInfoList.ShowVoucherNo" class="form-row">
+          <label class="col-md-2 col-form-label">Voucher No:</label>
+          <div class="form-group col-md-3">
+            <input type="text" class="form-control" id="VoucherNo" formControlName="VoucherNo" name="VoucherNo"/>
+          </div>
+        </div>
   
         <div class="buttons col-md-11">
-          <button *ngIf="accInfoList.length != 0" type="button" class="btn" >Calculate</button>
-          <!-- <button *ngIf="InstructionDepositList.length != 0 " type="button" class="btn" (click)="PostDepositList()">Post</button> -->
-          <!-- <button type="button" class="btn">Print</button> -->
-  
+          <button *ngIf="accInfoList.ShowCalculateBtn" type="button" class="btn" (click)="Calculate()" >Calculate</button>
+          <button *ngIf="accInfoList.ShowPostBtn" type="button" class="btn" >Post</button>
+          <button *ngIf="accInfoList.ShowReverseBtn" type="button" class="btn" >Reverse</button>
         </div>
       </div>
     </form>
   
-    <!-- <div *ngIf="InstructionDepositList.length != 0 " class="mx-auto mt-1 mt-5 col-md-9 set-height">
-      <p class="mt-1 bg-dark title">Verify - Auto Instruction Claculation Sheet</p>
+    <div *ngIf="accInfoList?.MemberList?.length > 0 " class="mx-auto mt-1 mt-5 col-md-9 set-height">
       <table id="Data">
         <tr>
+          <th>Select</th>
           <th>Member</th>
-          <th>A/c No.</th>
-          <th>Deposit Amt.</th>
-          <th>Penalty</th>
-          <th>Net Amount</th>
-          <th>Corr. A/c</th>
-          <th>Corr.A/c Bal.</th>
-          <th>Action</th>
+          <th>Acc No.</th>
+          <th>Name</th>
+          <th>Benefit Date</th>
+          <th>FD Amount</th>
+          <th>Int.Rate</th>
+          <th>Benefit Amt.</th>
+          <th>No.Month</th>
+          <th>Total Benefit</th>
+          <th>Old A/C</th>
+          <th>Corr.AccNo</th>
         </tr>
-        <tr *ngFor="let item of InstructionDepositList">
+        <tr *ngFor="let item of accInfoList?.MemberList">
+          <td><Input [checked]="item.RecordMark" type="checkbox" class="checkBtnSize" (change)="checkHandler(item)"/></td>
           <td>{{item.MemNumber}}</td>
           <td>{{item.AccNo}}</td>
-          <td>{{item.AccTransDepAmt}}</td>
-          <td>{{item.AccTransPenaltyAmt}}</td>
-          <td>{{item.AccNetTransAmt}}</td>
+          <td>{{item.MemName}}</td>
+          <td>{{item.AccBenefitDate}}</td>
+          <td>{{item.AccFixedAmt}}</td>
+          <td>{{item.AccIntRate}}</td>
+          <td>{{item.AccFixedMthInt}}</td>
+          <td>{{item.NoMonths}}</td>
+          <td>{{item.CalBenefit}}</td>
+          <td>{{item.AccOldNumber}}</td>
           <td>{{item.AccCorrAccNo}}</td>
-          <td>{{item.AccCorrAccBalance}}</td>
-          <td><span class="mdi mdi-delete"></span></td>
         </tr>
       </table>
-    </div> -->
+    </div>
+    <div *ngIf="accInfoList?.MemberList?.length > 0" class="mx-auto mt-1 mt-5 col-md-2 set-height">
+      <table id="Data">
+        <tr>
+          <th>TOTAL BENEFIT AMOUNT </th>
+        </tr>
+        <tr>
+          <td>{{TotalBenefit}}</td>
+        </tr>
+      </table>
+    </div>
   </app-accounting-wrapper>
