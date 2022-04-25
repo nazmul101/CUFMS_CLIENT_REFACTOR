@@ -69,7 +69,7 @@ export class LoanApplicationInfoComponent implements OnInit , OnDestroy {
       localStorage.setItem('accountTypeTitle',JSON.stringify(accountTypeTitle[0].Description));
       this.applicationService.setShareData(data);
       if(!data.Success){
-        this.toaster.warning(data.Message);
+        alert(data.Message);
         return;
       }
       this.hideShowModel.ShowCorrAccNo=data.ShowCorrAccNo;
@@ -94,7 +94,7 @@ export class LoanApplicationInfoComponent implements OnInit , OnDestroy {
   public onMemberNoChange():void{
     var fValue=this.loanInfoForm.value;
     if(fValue.LoanAccountTypeCode.length<=0){
-      this.toaster.warning('Please Select Loan A/C Type!');
+      alert('Please Select Loan A/C Type!');
       this.loanInfoForm.controls['LoanMemberNo'].setValue('');
       return;
     }
@@ -104,7 +104,7 @@ export class LoanApplicationInfoComponent implements OnInit , OnDestroy {
       console.log(data);
       this.loanInfoForm.controls['MemType'].setValue(data.MemType);
       if(!data.Success){
-        this.toaster.warning(data.Message);
+        alert(data.Message);
       }
       else{
         console.log('here is coming');
@@ -136,7 +136,7 @@ export class LoanApplicationInfoComponent implements OnInit , OnDestroy {
             }
           }
           else{
-            if(data.ShareGuarantorData.length>0)this.toaster.error(data.ShareGuarantorData[0].Message);
+            if(data.ShareGuarantorData.length>0)alert(data.ShareGuarantorData[0].Message);
           }
 
         }
@@ -164,7 +164,7 @@ private getCreateModel():any{
       this.loanAppEventService.setLoanDetails(data);
       console.log("calculate installment details", data);
       if(!data.Success){
-        this.toaster.warning(data.Message);
+        alert(data.Message);
       }
       this.spinner.hide();
     });
@@ -176,7 +176,7 @@ private getCreateModel():any{
       this.loanAppEventService.setDetailsByInstallmentNo(data);
       console.log("calculate by no of loan", data);
       if(!data.Success){
-        this.toaster.warning(data.Message);
+        alert(data.Message);
       }
       this.spinner.hide();
     });

@@ -67,7 +67,7 @@ export class LoanShareGuarantorComponent implements OnInit {
       });
     }
     else{
-      this.toaster.warning("Please Select the Loan Account Type on Loan Application Section!");
+      alert("Please Select the Loan Account Type on Loan Application Section!");
       var data = new ShareGuarantorDetailsModel();
       this.loanShareGuarantorService.setShareGuarantorDetails(data);
     }
@@ -76,7 +76,7 @@ export class LoanShareGuarantorComponent implements OnInit {
     if(this.shareGuarantorInfoForm.value.MemberNo == this.memberDetails.MemberNo){
       let selectAcc = this.dataList.find((x)=> x.MemberNo == this.shareGuarantorInfoForm.value.MemberNo);
       if(selectAcc){
-        this.toaster.warning("Already Used as a Guarantor.");
+        alert("Already Used as a Guarantor.");
         var fValue = new ShareGuarantorDetailsModel();
         this.loanShareGuarantorService.setShareGuarantorDetails(fValue);
       }
@@ -87,7 +87,7 @@ export class LoanShareGuarantorComponent implements OnInit {
               this.loanShareGuarantorService.setShareGuarantorDetails(this.memberDetails);
               this.shareGuarantorInfoForm.value.AccountType = this.memberDetails.AccountType;
               this.shareGuarantorInfoForm.value.AccountNo = this.memberDetails.AccountNo;
-              this.toaster.warning("Insufficent Balance");
+              alert("Insufficent Balance");
             }
             else{
               this.shareGuarantorInfoForm.value.AccountType = this.memberDetails.AccountType;
@@ -107,11 +107,11 @@ export class LoanShareGuarantorComponent implements OnInit {
             }
           }
           else{
-            this.toaster.warning("Should be filled up empty fields.");
+            alert("Should be filled up empty fields.");
           }
         }
         else{
-          this.toaster.warning("Please provide a valid number in Share Amount!");
+          alert("Please provide a valid number in Share Amount!");
         }
       }
 
@@ -136,15 +136,14 @@ export class LoanShareGuarantorComponent implements OnInit {
 
   shareAmountChange(){
     if(this.memberDetails==null){
-      this.toaster.error("Please enter member no.")
+      alert("Please enter member no.")
       return;
     }
     if(this.memberDetails.ShareAmount<this.shareGuarantorInfoForm.value.ShareAmount){
       this.loanShareGuarantorService.setShareGuarantorDetails(this.memberDetails);
       this.shareGuarantorInfoForm.value.AccountType = this.memberDetails.AccountType;
       this.shareGuarantorInfoForm.value.AccountNo = this.memberDetails.AccountNo;
-      this.toaster.warning("Insufficent Balance");
+      alert("Insufficent Balance");
     }
-
   }
 }

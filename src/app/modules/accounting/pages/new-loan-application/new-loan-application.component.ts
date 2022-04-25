@@ -126,11 +126,11 @@ export class NewLoanApplicationComponent implements OnInit, AfterViewChecked {
 
   checkEverything(){
     if (this.loanApplicationForm.invalid){
-      this.toaster.warning('Please fill all the required field!');
+      alert('Please fill all the required field!');
       return;
     }
     if(Number(this.loanApplicationForm.value.TotalGaurantyAmount)==0){
-      this.toaster.warning('Please add guarantor info!');
+      alert('Please add guarantor info!');
       return;
     }
     var gurantyAmtPerc = Number(this.loanApplicationForm.value.loanInfo.PrmLoanGuarantyAmtPerc);
@@ -176,7 +176,7 @@ export class NewLoanApplicationComponent implements OnInit, AfterViewChecked {
           location.reload();
         }
         else{
-          this.toaster.error(data.Message, "Error");
+          alert(data.Message);
         }
       });
     }
@@ -204,17 +204,17 @@ export class NewLoanApplicationComponent implements OnInit, AfterViewChecked {
     let checkData = this.loanApplicationForm.value;
     if(checkData.loanInfo.LoanAccountTypeCode!=''){
       if(checkData.loanInfo.LoanAccountTypeCode=='670'){
-        this.toaster.warning('Return Schedule is not possible on Credit Celling Loan Type.');
+        alert('Return Schedule is not possible on Credit Celling Loan Type.');
       }
       else{
         if(checkData.loanInfo.LoanApplicationAmount==''){
-          this.toaster.warning('Please Input Loan Application Amount');
+          alert('Please Input Loan Application Amount');
         }
         else if(checkData.loanInfo.LoanNoInstallment==''){
-          this.toaster.warning('Please Input No of Insatallment.');
+          alert('Please Input No of Insatallment.');
         }
         else if(checkData.loanInfo.LoanInterestRate==''){
-          this.toaster.warning('Please Input Interest Rate.')
+          alert('Please Input Interest Rate.')
         }
         else{
           localStorage.setItem('returnScheduleData',JSON.stringify(this.loanApplicationForm.value.loanInfo));
@@ -224,7 +224,7 @@ export class NewLoanApplicationComponent implements OnInit, AfterViewChecked {
       }
     }
     else{
-      this.toaster.warning('Please Select Loan A/C Type');
+      alert('Please Select Loan A/C Type');
     }
 
   }
