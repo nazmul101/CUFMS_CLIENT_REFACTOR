@@ -2,6 +2,7 @@ import { Component, OnInit } from '@angular/core';
 import { Router,ActivatedRoute } from '@angular/router';
 import { NgxSpinnerService } from "ngx-spinner";
 import { ToastrService } from 'ngx-toastr';
+import { JsonResponseModel } from 'src/app/Models/user-manager.model';
 import { AuthenticationService } from '../../../services/authentication.service'
 
 @Component({
@@ -31,9 +32,15 @@ export class ChangePasswordComponent implements OnInit {
       ConfirmPassword: this.ConfirmPassword
     }
     this.spinner.show();
-    this.authenticationService.ChangePassword(data.CurrentPassword,data.NewPassword,data.ConfirmPassword).subscribe((x: any)=>{
-      this.toastr.success("Password changed successfully !", "Success");
-      this.router.navigate(["sign-in"]);
+    this.authenticationService.ChangePassword(data.CurrentPassword,data.NewPassword,data.ConfirmPassword).subscribe((x: JsonResponseModel)=>{
+      if(x.Success){
+        this.toastr.success("Password changed successfully !", "Success");
+        this.router.navigate(["sign-in"]);
+      }
+      else{
+        this.toastr.error(x.Message, "Warning");
+      }
+     
       this.spinner.hide();
     }, err=>{
       console.log(err);

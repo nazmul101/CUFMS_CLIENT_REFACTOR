@@ -34,7 +34,7 @@ export class AuthenticationService {
     return this.httpClient.get<any>(createUrl("Account/LogOff")).pipe(retry(1));
   }
 
-  public ChangePassword(currentPassword:string,newPassword:string,confirmPassword:string){
+  public ChangePassword(currentPassword:string,newPassword:string,confirmPassword:string): Observable<JsonResponseModel>{
     return this.httpClient.get<JsonResponseModel>(createUrl("Account/ChangePassword?currentPassword="+currentPassword+"&newPassword="+newPassword+"&confirmPassword="+confirmPassword)).pipe(retry(1));
   }
 
