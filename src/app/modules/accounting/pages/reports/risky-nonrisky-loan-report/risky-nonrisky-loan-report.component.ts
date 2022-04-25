@@ -313,10 +313,25 @@ export class RiskyNonriskyLoanReportComponent implements OnInit, OnDestroy {
     let AccType = this.RiskyAndNonRiskyLoanForm.controls['AccType'].value;
     console.log(AccType);
     if (AccType == 0) {
-      this.toastr.error('Please Select Account Type!', 'Error');
+      this.toastr.warning('Please Select Account Type!');
     } else {
-      this.setParameter();
+      if (
+        !this.chbIsAllCollectorStatus &&
+        this.RiskyAndNonRiskyLoanForm.controls['CollectorCode'].value == ''
+      ) {
+        this.toastr.warning('Please Select Collector Code!');
+        return;
+      }
+      if (
+        !this.chbIsAllGroupStatus &&
+        this.RiskyAndNonRiskyLoanForm.controls['GroupCode'].value == ''
+      ) {
+        this.toastr.warning('Please Select Group Name!');
+        return;
+      }
       this.spinner.show();
+      this.setParameter();
+
       this.displayIFrame = true;
       console.log(this.reportModel);
       this.aService
@@ -335,9 +350,8 @@ export class RiskyNonriskyLoanReportComponent implements OnInit, OnDestroy {
   };
 
   private setIframe = (x: any) => {
-
     var iFramePath = environment.reportUrl + 'id=' + x.id + '&token=' + x.token;
 
-    window.open(iFramePath,"_blank");
+    window.open(iFramePath, '_blank');
   };
 }
