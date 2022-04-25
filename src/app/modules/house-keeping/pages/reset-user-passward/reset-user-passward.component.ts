@@ -4,6 +4,7 @@ import { NgxSpinnerService } from 'ngx-spinner';
 import { first } from 'rxjs/operators';
 import { HouseKeepingService } from '../../house-keeping.service';
 import { ToastrService } from 'ngx-toastr';
+import { JsonResponseModel } from 'src/app/Models/user-manager.model';
 
 @Component({
   selector: 'app-reset-user-passward',
@@ -105,8 +106,14 @@ export class ResetUserPasswardComponent implements OnInit {
   }
 
   resetPassword = () => {
-    if (confirm("Are you sure you want Reset User Passward??")) {
-      this.GetUserPassword(this.selectedCode)
+    if (confirm("Are you sure you want Reset User Password??")) {
+      this.spinner.show();
+      this.houseKeepingService.ResetPassword(this.ResetPasswordControlForm.value.IdsNo).pipe(first()).subscribe((x: JsonResponseModel) => {
+          this.spinner.hide();
+         if(x.Success){
+           alert("Password reset successfully.New password "+x.Message);
+         }
+        });
     }
 
   };
