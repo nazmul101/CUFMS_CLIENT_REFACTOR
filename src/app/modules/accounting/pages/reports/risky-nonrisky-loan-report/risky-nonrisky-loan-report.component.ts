@@ -47,7 +47,9 @@ export class RiskyNonriskyLoanReportComponent implements OnInit, OnDestroy {
     private toastr: ToastrService,
     public datepipe: DatePipe
   ) {
-    this.reportModel.ReportName = 'RiskyAndNonRiskyLoan';
+    //  this.reportModel.ReportName = 'RiskyAndNonRiskyLoan';
+    this.reportModel.ReportName = 'rptMCSRiskyLoanReport';
+
     this.reportModel.Values = [];
   }
 
@@ -72,7 +74,10 @@ export class RiskyNonriskyLoanReportComponent implements OnInit, OnDestroy {
       GroupCode: new FormControl(''),
       Group: new FormControl('0'),
       rbWRisky: new FormControl('0'),
-      AsOnDate: new FormControl(''),
+      rbtnExpiryDate: new FormControl('0'),
+
+      IssueFromDate: new FormControl(''),
+      IssueToDate: new FormControl(''),
     });
   }
   private setDefaultOptions(): void {
@@ -83,7 +88,10 @@ export class RiskyNonriskyLoanReportComponent implements OnInit, OnDestroy {
       .subscribe((data) => {
         this.inputHelpData = data;
         console.log(this.inputHelpData);
-        this.RiskyAndNonRiskyLoanForm.controls['AsOnDate'].setValue(
+        this.RiskyAndNonRiskyLoanForm.controls['IssueFromDate'].setValue(
+          data.ApplicationDate
+        );
+        this.RiskyAndNonRiskyLoanForm.controls['IssueToDate'].setValue(
           data.ApplicationDate
         );
         this.spinner.hide();
@@ -291,7 +299,13 @@ export class RiskyNonriskyLoanReportComponent implements OnInit, OnDestroy {
     );
 
     this.reportModel.Values.push(
-      new ReportKeyValue('AsOnDate', fValue.AsOnDate)
+      new ReportKeyValue('IssueFromDate', fValue.IssueFromDate)
+    );
+    this.reportModel.Values.push(
+      new ReportKeyValue('IssueToDate', fValue.IssueToDate)
+    );
+    this.reportModel.Values.push(
+      new ReportKeyValue('rbtnExpiryDate', fValue.rbtnExpiryDate)
     );
   }
 
@@ -299,10 +313,25 @@ export class RiskyNonriskyLoanReportComponent implements OnInit, OnDestroy {
     let AccType = this.RiskyAndNonRiskyLoanForm.controls['AccType'].value;
     console.log(AccType);
     if (AccType == 0) {
-      this.toastr.error('Please Select Account Type!', 'Error');
+      this.toastr.warning('Please Select Account Type!');
     } else {
-      this.setParameter();
+      if (
+        !this.chbIsAllCollectorStatus &&
+        this.RiskyAndNonRiskyLoanForm.controls['CollectorCode'].value == ''
+      ) {
+        this.toastr.warning('Please Select Collector Code!');
+        return;
+      }
+      if (
+        !this.chbIsAllGroupStatus &&
+        this.RiskyAndNonRiskyLoanForm.controls['GroupCode'].value == ''
+      ) {
+        this.toastr.warning('Please Select Group Name!');
+        return;
+      }
       this.spinner.show();
+      this.setParameter();
+
       this.displayIFrame = true;
       console.log(this.reportModel);
       this.aService
@@ -321,11 +350,8 @@ export class RiskyNonriskyLoanReportComponent implements OnInit, OnDestroy {
   };
 
   private setIframe = (x: any) => {
-    var frame = document.querySelector('iframe');
-    frame.contentWindow.postMessage('message', '*');
-
     var iFramePath = environment.reportUrl + 'id=' + x.id + '&token=' + x.token;
 
-    this.iFrameUrl = this.sanitizer.bypassSecurityTrustResourceUrl(iFramePath);
+    window.open(iFramePath, '_blank');
   };
 }

@@ -1,15 +1,13 @@
 <app-accounting-wrapper [formGroup]='memberVerifyForm'>
-    <h4 class="border p-3 text-center">Approve Loan Application</h4>
-    <div *ngIf="!VerifyDataList.length" class="mx-auto mt-1 mt-5 border col-md-12 main-container">
-        <div class="my-5">
-            <h2 class="text-center">
+    <h4 *ngIf="VerifyDataList.length" class="p-3 text-center">Approve Loan Application</h4>
+    <div *ngIf="!VerifyDataList.length">
+            <h1 class="text-center no__data align-middle">
                 No application to approve..!!
-            </h2>
-        </div>
+            </h1>
     </div>
-    <form *ngIf="VerifyDataList.length" class="mx-auto mt-1 mt-5 border col-md-12 main-container">
+    <form *ngIf="VerifyDataList.length" class="mx-auto mt-2 border col-md-12">
         <h5 class="text-center p-1">Approve - Spooler</h5>
-        <div class="mx-auto  mt-5 mb-3 col-md-12 infoTable">
+        <div class="mx-auto  col-md-12 infoTable">
             <table id="Data">
                 <tr>
                     <th>Action</th>
@@ -45,8 +43,8 @@
         </div>
     </form>
     <!-- Member Verify Screeen  -->
-    <div *ngIf="displayVerifyData" class="border border-success mt-5">
-        <div class="form-group row  mx-auto col-md-12 main-container pt-5">
+    <div *ngIf="displayVerifyData" class="border border-success">
+        <div class="form-group row  mx-auto col-md-12 pt-2">
             <table id="Data2">
                 <tr>
                     <td>Steps of Loan:</td>
@@ -66,10 +64,10 @@
                     <td> <input class="form-control" formControlName="noOfInstallment" (change)="noOfInstallmentChange()" type="text"> </td>
                     <td>Installment Amount:</td>
                     <td> <input class="form-control" formControlName="installmentAmount"(change)="installmentAmountChange()" type="text"> </td>
-                    <td>Last Installment Amount:</td>
-                    <td> <input class="form-control" formControlName="lastInstallmentAmount" type="text" readonly> </td>
                 </tr>
                 <tr>
+                    <td>Last Installment Amount:</td>
+                    <td> <input class="form-control" formControlName="lastInstallmentAmount" type="text" readonly> </td>
                     <td>First Installment Date:</td>
                     <td>
                         <input id="dateFormat" type="text"
@@ -91,30 +89,33 @@
                 </tr>
             </table>
         </div>
-        <div class="form-group row  mx-auto col-md-12 main-container p-5">
-            <label for="select" class="col-md-1 col-form-label">Approve Note :</label>
-            <div class="col-md-10 mt-1">
-                <select formControlName="selectedVerifyCode" id="select" class="form-control pt-0">
-                    <option value="0">-Select-</option>
-                    <option *ngFor="let item of VerifyCodeDropDown" [value]="item.Id">{{item.Description}}
-                    </option>
-                </select>
+        <div class="mx-auto col-md-12 pt-5">
+            <div class="form-group row">
+                <label for="select" class="col-md-2 col-form-label">Approve Note :</label>
+                <div class="col-md-10 mt-1">
+                    <select formControlName="selectedVerifyCode" id="select" class="form-control pt-0">
+                        <option value="0">-Select-</option>
+                        <option *ngFor="let item of VerifyCodeDropDown" [value]="item.Id">{{item.Description}}
+                        </option>
+                    </select>
+                </div>
             </div>
-            <div class="col-md-1"></div>
-            <label for="select" class="col-md-1 col-form-label">Description :</label>
+            <div class="form-group row">
+            <label for="select" class="col-md-2 col-form-label">Description :</label>
             <div class="col-md-10 mt-1">
                 <input type="text" formControlName="description" class="form-control">
             </div>
         </div>
+        </div>
         <div class="col-md-6 mb-3 mx-auto  buttons">
-            <button class="btn" (click)="verifyInfo()" type="button">Approve</button>
+            <button class="btn btn_1" (click)="verifyInfo()" type="button">Approve</button>
             <button (click)="closeVerifyOption()" class="ml-5 btn">Cancel</button>
         </div>
     </div>
 
     <!-- Member Reject Screen  -->
     <div *ngIf="displayRejectData" class="border border-danger mt-5">
-        <div class="form-group row  mx-auto col-md-12 main-container p-5">
+        <div class="form-group row  mx-auto col-md-12 main-container">
             <label for="select" class="col-md-1 col-form-label">Reject Note :</label>
             <div class="col-md-10 mt-1">
                 <select formControlName="selectedRejectCode" class="form-control pt-0">
@@ -139,7 +140,7 @@
   <div class="modal fade" id="exampleModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
     <div class="modal-dialog modal-lg">
       <div class="modal-content">
-        <div class="modal-body">
+        <div class="modal-body details__model">
             <table id="Data">
                 <tr>
                     <th>A/C Type</th>

@@ -11,6 +11,13 @@ import { CalculationStatusModel,  DebateTargetAccount,  RebateParameter, RebateP
 import { YearClosingProcessService } from '../../../services/year-closing-process.service';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { RebateVerifyListComponent } from './rebate-verify-list/rebate-verify-list.component';
+import { SafeResourceUrl, DomSanitizer } from '@angular/platform-browser';
+import { Store, select } from '@ngrx/store';
+import { IApplicationCommonModel } from 'src/app/Models/Common.model';
+import { ReportCommonModel, ReportKeyValue } from 'src/app/Models/report-common.model';
+import { getCommonData } from 'src/app/selector/user.selectors';
+import { ReportCommonService } from 'src/app/services/report-common.service';
+import { environment } from 'src/environments/environment';
 
 @Component({
   selector: 'app-rebate-process',
@@ -25,16 +32,28 @@ export class RebateProcessComponent implements OnInit,OnDestroy {
   public interestDetailsData: RebateParameter=new RebateParameter();
   public calculationStatusList: CalculationStatusModel[]=[];
   public targetAccountList: DebateTargetAccount[]=[];
+  commonData: IApplicationCommonModel;
+  private reportModel: ReportCommonModel = new ReportCommonModel();
+  iFrameUrl: SafeResourceUrl;
+  displayIFrame = false;
 
-  constructor(private pService: YearClosingProcessService, 
+  constructor(private pService: YearClosingProcessService,
     private spinner: NgxSpinnerService,
     private fb: FormBuilder,
     private modalService: NgbModal,
-    private toaster: ToastrService) { }
+    private toaster: ToastrService,
+    private store: Store,
+    private sanitizer: DomSanitizer,
+    private aService: ReportCommonService,
+    ) { }
 
   ngOnInit(): void {
     this.initializeForm();
     this.getInputHelpData();
+    this.store.pipe(select(getCommonData)).subscribe((cData: IApplicationCommonModel)=>{
+      this.commonData = cData;
+      console.log(cData);
+    })
   }
 
   private initializeForm() {
@@ -109,12 +128,12 @@ export class RebateProcessComponent implements OnInit,OnDestroy {
       this.pService.PostRebateProcess(formValue).pipe(takeUntil(this.destroy$)).subscribe((res) => {
         this.calculationStatusList=res.Data;
         if(res.Success){
-          this.toaster.success("Posting Done"); 
+          this.toaster.success("Posting Done");
         }
         else{
-          this.toaster.error("Voucher Already Exists"); 
+          this.toaster.error("Voucher Already Exists");
         }
-       
+
        this.spinner.hide();
       }, err => {
         this.spinner.hide();
@@ -134,12 +153,12 @@ export class RebateProcessComponent implements OnInit,OnDestroy {
       this.pService.ReverseRebatePosting(formValue).pipe(takeUntil(this.destroy$)).subscribe((res) => {
         this.calculationStatusList=res.Data;
         if(res.Success){
-          this.toaster.success("Reverse Done"); 
+          this.toaster.success("Reverse Done");
         }
         else{
-          this.toaster.error(res.Message); 
+          this.toaster.error(res.Message);
         }
-       
+
        this.spinner.hide();
       }, err => {
         this.spinner.hide();
@@ -153,10 +172,102 @@ export class RebateProcessComponent implements OnInit,OnDestroy {
       { size: 'xl', backdrop: 'static', keyboard: false, windowClass:'my-modal' });
       (<RebateVerifyListComponent>modalRef.componentInstance).itemOb = formValue;
       modalRef.result.then((result) => {
-      
+
       }).catch((result) => {
-      
+
       });
   }
+
+  public setParameter1(): void {
+
+
+    var fValue = this.setupForm.value;
+    this.reportModel.Values = [];
+
+    this.reportModel.Values.push(
+      new ReportKeyValue('AccType', fValue.AccountTypeCode)
+    );
+    let selectedCode = this.accountTypeList.find(x=>x.Id==fValue.AccountTypeCode);
+    let valueCommonName1 = "Interest Calculation for " + fValue.AccountTypeCode.toString() + " - " + selectedCode.Description.toString();
+    let valueCommonName2 = "Rebalte " + this.interestDetailsData.CalculationPeriod.toString();
+    this.reportModel.Values.push(
+      new ReportKeyValue('CommonName1', valueCommonName1)
+    );
+    this.reportModel.Values.push(
+      new ReportKeyValue('CommonName2', valueCommonName2)
+    );
+
+    if(fValue.BranchCode==''){
+      this.reportModel.Values.push(
+        new ReportKeyValue('BranchValue', '0')
+      );
+      this.reportModel.ReportName = 'rptCsRebateReportAll';
+    }
+    else{
+      this.reportModel.Values.push(
+        new ReportKeyValue('BranchValue', fValue.BranchCode)
+      );
+      this.reportModel.ReportName = 'rptCsRebateReport';
+    }
+
+    this.getReportToken();
+  }
+
+  public setParameter2(): void {
+    var fValue = this.setupForm.value;
+    this.reportModel.Values = [];
+
+    this.reportModel.Values.push(
+      new ReportKeyValue('AccType', fValue.AccountTypeCode)
+    );
+    let selectedCode = this.accountTypeList.find(x=>x.Id==fValue.AccountTypeCode);
+    let valueCommonName1 = "Interest Calculation for " + fValue.AccountTypeCode.toString() + " - " + selectedCode.Description.toString();
+    let valueCommonName2 = "Int. " + this.interestDetailsData.CalculationPeriod.toString();
+    this.reportModel.Values.push(
+      new ReportKeyValue('CommonName1', valueCommonName1)
+    );
+    this.reportModel.Values.push(
+      new ReportKeyValue('CommonName2', valueCommonName2)
+    );
+
+    if(fValue.BranchCode==''){
+      this.reportModel.Values.push(
+        new ReportKeyValue('BranchValue', '0')
+      );
+      this.reportModel.ReportName = 'rptCsSBInterestDetailReportAll';
+    }
+    else{
+      this.reportModel.Values.push(
+        new ReportKeyValue('BranchValue', fValue.BranchCode)
+      );
+      this.reportModel.ReportName = 'rptCsSBInterestDetailReport';
+    }
+
+    this.getReportToken();
+  }
+
+  public getReportToken = () => {
+    this.spinner.show();
+    this.displayIFrame = true;
+    console.log(this.reportModel);
+    this.aService
+      .getReportToken(this.reportModel)
+      .pipe(takeUntil(this.destroy$))
+      .subscribe(
+        (x) => {
+          this.setIframe(x);
+          this.spinner.hide();
+        },
+        (err) => {
+          this.spinner.hide();
+        }
+      );
+  };
+  private setIframe = (x: any) => {
+    var iFramePath = environment.reportUrl + 'id=' + x.id + '&token=' + x.token;
+
+    window.open(iFramePath,"_blank");
+  }
+
 
 }

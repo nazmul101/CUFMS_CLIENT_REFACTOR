@@ -4,7 +4,7 @@ import { first, takeUntil } from 'rxjs/operators';
 import { HouseKeepingService } from '../../house-keeping/house-keeping.service';
 import { ApplicationCommonService } from '../../../services/application-common.service'
 import { UserMenu, UserInfo } from '../../Models/commonModels'
-
+import { Router,ActivatedRoute } from '@angular/router';
 //ngrx
 import { Store, select } from '@ngrx/store';
 import * as UserActions from '../../../actions/user.actions';
@@ -41,6 +41,7 @@ export class NavigationComponent implements OnInit {
   constructor(
     private houseKeepingService: HouseKeepingService,
     private applicationCommonService: ApplicationCommonService,
+    private router: Router,
     private store: Store
     ) { }
 
@@ -105,6 +106,7 @@ export class NavigationComponent implements OnInit {
     this.houseKeepingService.getUserInfo('GetUserDetails').pipe(first()).subscribe((x: UserInfo) => {
       this.dataList = x;
       this.store.dispatch(new UserActions.LoadUsers());
+
     }, err => {
       console.log(err)
     })

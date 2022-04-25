@@ -1,13 +1,15 @@
-.main-container {
-    padding: 10px;
-  }
-  
-  .title {
-    background: #0069AA !important;
-    color: #fff;
-    font-weight: 600;
-    padding: 2px !important;
-  }
+.title {
+  background: #6c757d !important;
+  color: #fff;
+  font-weight: 600;
+  padding: 2px;
+}
+.buttons .btn_1 {
+  padding: 4px 30px !important;
+  transition: 0.7s ease-in;
+  background: #6dad4f;
+  color: #fff;
+}
   input {
     box-shadow: none !important;
   }
@@ -20,7 +22,7 @@
     margin-left: 45px ;
   }  
   .buttons {
-      margin-left: 178px;
+      margin-left: 180px;
       margin-top: 4px;
   } 
   

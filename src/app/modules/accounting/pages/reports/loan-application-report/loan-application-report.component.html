@@ -3,7 +3,7 @@
   [formGroup]="LoanApplicationReportForm"
     class="mx-auto border col-md-7 main-container"
   >
-    <p class="mt-1 bg-dark title">Loan Application Report</p>
+    <p class="bg-dark title">Loan Application Report</p>
     <div class="form-group row">
         <label class="col-md-3 col-form-label">Loan Application No:</label>
         <div class="col-md-5">
@@ -22,15 +22,5 @@
         </button>
       </div>
   </form>
-  <div class="holds-the-iframe">
-    <iframe
-      [src]="iFrameUrl"
-      *ngIf="displayIFrame"
-      class="iframeStyle"
-      id="reportIFrame"
-      scrolling="no"
-    >
-      >
-    </iframe>
-  </div>
+
 </app-accounting-wrapper>

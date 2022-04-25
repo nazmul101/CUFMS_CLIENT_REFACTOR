@@ -20,6 +20,11 @@ export class HomePageService {
   public getDataList() {
     return this.httpClient.get<UserModule[]>(createUrl(`SystemControl/Module/GetUserModules`));
   }
+
+  public getUserStatus() {
+    return this.httpClient.get<any>(createUrl(`Account/GetUserDetails`));
+  }
+
   public getUserInformation(): Observable<UserInfo> {
     return this.httpClient.get<UserInfo>(createUrl(`Account/GetUserDetails`)).pipe(
         catchError(this.handleError)

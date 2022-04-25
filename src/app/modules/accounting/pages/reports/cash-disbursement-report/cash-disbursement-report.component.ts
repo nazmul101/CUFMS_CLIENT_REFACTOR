@@ -479,13 +479,16 @@ export class CashDisbursementReportComponent implements OnInit, OnDestroy {
     // end Member
 
     if (fValue.rbDetails === '0') {
-      this.reportModel.ReportName = 'CashDisbursementSummaryList';
+      // this.reportModel.ReportName = 'CashDisbursementSummaryList';
+      this.reportModel.ReportName = 'rptMCsGenerateCashDisbursemenSummaryList';
     }
     if (fValue.rbDetails === '1' && fValue.rbByMemNo === '1') {
-      this.reportModel.ReportName = 'CashDisbursementList';
+      //this.reportModel.ReportName = 'CashDisbursementList';
+      this.reportModel.ReportName = 'rptMCsGenerateCashDisbursementList';
     }
     if (fValue.rbDetails === '1' && fValue.rbByMemNo === '0') {
-      this.reportModel.ReportName = 'CashDisbursementListByVchNo';
+      //this.reportModel.ReportName = 'CashDisbursementListByVchNo';
+      this.reportModel.ReportName = 'rptMCsGenerateCashDisbursementListByVchNo';
     }
   }
 
@@ -500,8 +503,44 @@ export class CashDisbursementReportComponent implements OnInit, OnDestroy {
   }
 
   public getReportToken = () => {
-    this.setParameter();
+    if (
+      !this.chbIsAllAccTypeStatus &&
+      this.CashDisbursementListForm.controls['AccTypeCode'].value == ''
+    ) {
+      this.toastr.warning('Please Select Account Type!');
+      return;
+    }
+    if (
+      !this.chbIsAllCollectorStatus &&
+      this.CashDisbursementListForm.controls['CollectorCode'].value == ''
+    ) {
+      this.toastr.warning('Please Select Collector Code!');
+      return;
+    }
+    if (
+      !this.chbIsAllGroupStatus &&
+      this.CashDisbursementListForm.controls['GroupCode'].value == ''
+    ) {
+      this.toastr.warning('Please Select Group Name!');
+      return;
+    }
+    if (
+      !this.chbIsAllMemberStatus &&
+      this.CashDisbursementListForm.controls['MemNo'].value == ''
+    ) {
+      this.toastr.warning('Please Select Member No!');
+      return;
+    }
+    if (
+      !this.chbIsAllTellerStatus &&
+      this.CashDisbursementListForm.controls['TellerCode'].value == ''
+    ) {
+      this.toastr.warning('Please Select User Id!');
+      return;
+    }
+
     this.spinner.show();
+    this.setParameter();
     this.displayIFrame = true;
     console.log(this.reportModel);
     this.aService
@@ -519,11 +558,9 @@ export class CashDisbursementReportComponent implements OnInit, OnDestroy {
   };
 
   private setIframe = (x: any) => {
-    var frame = document.querySelector('iframe');
-    frame.contentWindow.postMessage('message', '*');
 
     var iFramePath = environment.reportUrl + 'id=' + x.id + '&token=' + x.token;
 
-    this.iFrameUrl = this.sanitizer.bypassSecurityTrustResourceUrl(iFramePath);
+    window.open(iFramePath,"_blank");
   };
 }

@@ -362,12 +362,7 @@ export class AccountingService {
     );
   }
 
-  // Auto Benefit Deposit Process
-  public getAccountTypeForAutoBenefit() {
-    return this.httpClient.get(
-      createUrl(`Accounting/AutoTransferTransaction/AccountTypeBenefit`)
-    );
-  }
+
 
   // Account Balance Transfer
   public getAccountTypeForBalanceTransfer() {

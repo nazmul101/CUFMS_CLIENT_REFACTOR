@@ -80,7 +80,7 @@ export class EditLoanApplicationInfoComponent implements OnInit {
       localStorage.setItem('accountTypeTitle',JSON.stringify(accountTypeTitle[0].Description));
       this.applicationService.setShareData(data);
       if(!data.Success){
-        this.toaster.warning(data.Message);
+        alert(data.Message);
         return;
       }
       this.hideShowModel.ShowCorrAccNo=data.ShowCorrAccNo;
@@ -113,7 +113,7 @@ export class EditLoanApplicationInfoComponent implements OnInit {
   public onMemberNoChange():void{
     var fValue=this.loanInfoForm.value;
     if(fValue.LoanAccountTypeCode.length<=0){
-      this.toaster.warning('Please Select Loan A/C Type!');
+      alert('Please Select Loan A/C Type!');
       this.loanInfoForm.controls['LoanMemberNo'].setValue('');
       return;
     }
@@ -123,7 +123,7 @@ export class EditLoanApplicationInfoComponent implements OnInit {
       console.log(data);
       this.loanInfoForm.controls['MemType'].setValue(data.MemType);
       if(!data.Success){
-        this.toaster.warning(data.Message);
+        alert(data.Message);
       }
       else{
         let shareData = data.ShareGuarantorData.Length;
@@ -170,7 +170,7 @@ private getCreateModel():any{
       this.loanAppEventService.setLoanDetails(data);
       console.log("calculate installment details", data);
       if(!data.Success){
-        this.toaster.warning(data.Message);
+        alert(data.Message);
       }
       this.spinner.hide();
     });
@@ -182,7 +182,7 @@ private getCreateModel():any{
       this.loanAppEventService.setDetailsByInstallmentNo(data);
       console.log("calculate by no of loan", data);
       if(!data.Success){
-        this.toaster.warning(data.Message);
+        alert(data.Message);
       }
       this.spinner.hide();
     });
@@ -267,12 +267,12 @@ private getCreateModel():any{
           }
 
         }else{
-          this.toaster.error(x.Message);
+          alert(x.Message);
         }
       })
     }
     else{
-      this.toaster.error("Please input a valid Application No.");
+      alert("Please input a valid Application No.");
     }
   }
 

@@ -2,12 +2,12 @@
   <form
     novalidate
     [formGroup]="PostOfficeCodeForm"
-    class="mx-auto border col-md-6 main-container"
+    class="mx-auto border col-md-6 main-container pb-3"
   >
-    <p class="mt-1 bg-dark title">Post Office Code Maintenance</p>
+    <p class="bg-dark title">Post Office Code Maintenance</p>
     <div class="form-row">
       <label label for="inputDesc" class="col-md-3">Post Office Code:</label>
-      <div class="form-group col-md-4">
+      <div class="form-group col-md-2">
         <input
           type="text"
           (focusout)="changeSelectValue($event)"
@@ -32,7 +32,7 @@
     </div>
     <div class="form-row">
       <label for="inputDesc" class="col-md-3">Description:<span class="text-danger">*</span></label>
-      <div class="pl-2 form-group col-md-6">
+      <div class="form-group col-md-6">
         <input
           type="text"
           formControlName="PostOfficeName"
@@ -44,7 +44,7 @@
     </div>
     <div class="form-row">
       <label for="inputDesc" class="col-md-3">Description - Bangla:</label>
-      <div class="pl-2 form-group col-md-6">
+      <div class="form-group col-md-6">
         <input
           type="text"
           formControlName="PostOfficeNameBang"
@@ -54,7 +54,7 @@
       </div>
     </div>
     <div class="buttons col-md-7 mx-auto">
-      <button type="button" (click)="saveOrUpdate()" class="btn ml-3">
+      <button type="button" (click)="saveOrUpdate()" class="btn btn_1 ml-4">
         {{ submitButtonText }}
       </button>
       <button (click)="getTableReportData()" class="ml-5 btn">View</button>

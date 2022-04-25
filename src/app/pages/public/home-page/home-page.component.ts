@@ -33,7 +33,9 @@ export class HomePageComponent implements OnInit,OnDestroy {
     private houseKeepingService :HouseKeepingService,
     private dayStartService: DayStartProcessService,
     private modalService: NgbModal,
-    private store: Store) { }
+    private store: Store) {
+
+     }
   ngOnInit(): void {
     this.getDataList();
   }
@@ -48,10 +50,16 @@ export class HomePageComponent implements OnInit,OnDestroy {
     this.homePageService.getDataList().pipe(first()).subscribe((x: UserModule[]) => {
       this.spinner.hide();
       this.dataList = x;
-      console.log("data", this.dataList)
     }, err => {
       this.spinner.hide();
     })
+
+    this.homePageService.getUserStatus().pipe(first()).subscribe((x: UserInfo) => {
+      if(x.ResetPassword){
+        this.router.navigate(['change-password']);
+      }
+    })
+  
   }
 
   checkProcessStartDate(module){
@@ -72,6 +80,8 @@ export class HomePageComponent implements OnInit,OnDestroy {
       else{
         this.getMenuListModule(module);
       }
+
+     
     });
   }
 

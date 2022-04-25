@@ -1,6 +1,6 @@
 <app-accounting-wrapper>
     <form [formGroup]='setupForm' novalidate class="form-horizontal">
-  
+
       <div class="row">
         <div class="col-xl-8 col-md-8">
           <div class="card">
@@ -42,8 +42,8 @@
               <div class="form-group row">
                 <div class="col-md-3"></div>
                 <div class="col-md-7 cal-period">
-                   <span *ngIf="interestDetailsData.CalculationPeriod!=null">Rebate {{interestDetailsData.CalculationPeriod}}</span> 
-                   
+                   <span *ngIf="interestDetailsData.CalculationPeriod!=null">Rebate {{interestDetailsData.CalculationPeriod}}</span>
+
                    <span class="regular-text" *ngIf="interestDetailsData.CalculationPeriod!=null && setupForm.value.DividendTypeId==3">REGULAR</span>
                 </div>
               </div>
@@ -53,12 +53,12 @@
                 <div class="form-group col-md-2">
                     <div class="form-control mt-0 pt-0">
                       {{interestDetailsData.RebateGlDrCode}}
-                    </div>  
+                    </div>
                 </div>
                 <div class="form-group col-md-6">
                     <div class="form-control mt-0 pt-0">
                       {{interestDetailsData.RebateGlDrDesc}}
-                    </div>  
+                    </div>
                 </div>
               </div>
 
@@ -67,12 +67,12 @@
                 <div class="form-group col-md-2 ">
                   <div class="form-control mt-0 pt-0">
                     {{interestDetailsData.RebateGlCrCode}}
-                  </div>  
+                  </div>
                 </div>
                 <div class="form-group col-md-6">
                   <div class="form-control mt-0 pt-0">
                     {{interestDetailsData.RebateGlCrDesc}}
-                  </div>  
+                  </div>
                 </div>
               </div>
               <div class="form-group row">
@@ -80,10 +80,10 @@
                 <div class="form-group col-md-2">
                   <div class="form-control mt-0 pt-0">
                     {{interestDetailsData.TargetAccType}}
-                  </div>  
+                  </div>
                 </div>
                 <div class="form-group col-md-6">
-                   
+
                 </div>
               </div>
 
@@ -92,7 +92,7 @@
                 <div class="form-group col-md-6">
                     <input type="text" formControlName="VoucherNo" class="form-control mt-0 pt-0">
                 </div>
-            
+
               </div>
             </div>
           </div>
@@ -113,14 +113,15 @@
               <td>{{n.IntPostFlag}}</td>
             </tr>
           </table>
-        
+
         </div>
 
       </div>
-  
+
 
       <div class="buttons">
         <button type="button" (click)="onCalculation()" class="btn btn-primary">Calculation</button>
+        <button type="button" (click)="setParameter1()" class="btn btn-primary" style="margin-left: 20px;">View</button>
         <button type="button" (click)="onPost()" class="btn btn-primary" style="margin-left: 20px;">Post</button>
         <button type="button" (click)="onReversePost()" class="btn btn-primary" style="margin-left: 20px;">Post -
           Reverse</button>
@@ -144,11 +145,11 @@
               <td>{{n.AccNo}}</td>
             </tr>
           </table>
-    
+
         </div>
       </div>
     </form>
-  
-  
+
+
   </app-accounting-wrapper>
 

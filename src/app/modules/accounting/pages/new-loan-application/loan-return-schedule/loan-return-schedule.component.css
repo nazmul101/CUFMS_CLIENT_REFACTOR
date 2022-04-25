@@ -15,11 +15,8 @@
   background: url(src\assets\images\loader.gif) top center no-repeat;
 }
 
-.title {
-  background: #0069aa !important;
-  color: #fff;
-  font-weight: 600;
-  padding: 2px !important;
+.title{
+  margin: 0px !important;
 }
 
 .buttons {
