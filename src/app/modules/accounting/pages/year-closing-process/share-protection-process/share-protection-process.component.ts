@@ -7,6 +7,9 @@ import { Subject } from 'rxjs';
 import { takeUntil } from 'rxjs/operators';
 import { SelectListFilter } from 'src/app/filters/select-list-filter';
 import { IdDescription } from 'src/app/interfaces/id-description';
+import { ReportCommonModel, ReportKeyValue } from 'src/app/Models/report-common.model';
+import { ReportCommonService } from 'src/app/services/report-common.service';
+import { environment } from 'src/environments/environment';
 import { CalculationStatusModel, InterestParamModel, ProcessPostModel } from '../../../models/year-closing-process.model';
 import { YearClosingProcessService } from '../../../services/year-closing-process.service';
 
@@ -24,12 +27,15 @@ export class ShareProtectionProcessComponent implements OnInit,OnDestroy {
   private destroy$: Subject<void> = new Subject<void>();
   public interestDetailsData: InterestParamModel=new InterestParamModel();
   public calculationStatusList: CalculationStatusModel[]=[];
+  private reportModel: ReportCommonModel = new ReportCommonModel();
+  branchNo = '';
 
-
-  constructor(private pService: YearClosingProcessService, 
+  constructor(private pService: YearClosingProcessService,
     private spinner: NgxSpinnerService,
     private fb: FormBuilder,
-    private toaster: ToastrService) { }
+    private toaster: ToastrService,
+    private aService: ReportCommonService,
+    ) { }
 
   ngOnInit(): void {
     this.initializeForm();
@@ -90,12 +96,12 @@ export class ShareProtectionProcessComponent implements OnInit,OnDestroy {
       this.pService.PostShareProtectionProcess(formValue).pipe(takeUntil(this.destroy$)).subscribe((res) => {
         this.calculationStatusList=res.Data;
         if(res.Success){
-          this.toaster.success("Posting Done"); 
+          this.toaster.success("Posting Done");
         }
         else{
-          this.toaster.error("Voucher Already Exists"); 
+          this.toaster.error("Voucher Already Exists");
         }
-       
+
        this.spinner.hide();
       }, err => {
         this.spinner.hide();
@@ -115,12 +121,12 @@ export class ShareProtectionProcessComponent implements OnInit,OnDestroy {
       this.pService.ReverseShareProtectionPosting(formValue).pipe(takeUntil(this.destroy$)).subscribe((res) => {
         this.calculationStatusList=res.Data;
         if(res.Success){
-          this.toaster.success("Reverse Done"); 
+          this.toaster.success("Reverse Done");
         }
         else{
-          this.toaster.error(res.Message); 
+          this.toaster.error(res.Message);
         }
-       
+
        this.spinner.hide();
       }, err => {
         this.spinner.hide();
@@ -128,5 +134,63 @@ export class ShareProtectionProcessComponent implements OnInit,OnDestroy {
     }
   }
 
+  public setParameter1(): void {
+
+
+    var fValue = this.setupForm.value;
+    this.reportModel.Values = [];
+
+    this.reportModel.Values.push(
+      new ReportKeyValue('AccType', fValue.AccountTypeCode)
+    );
+    let selectedCode = this.accountTypeList.find(x=>x.Id==fValue.AccountTypeCode);
+    let valueCommonName1 = "Protection Calculation for " + fValue.AccountTypeCode.toString() + " - " + selectedCode.Description.toString();
+    let valueCommonName2 = "Share Protection " + this.interestDetailsData.CalculationPeriod.toString();
+    this.reportModel.Values.push(
+      new ReportKeyValue('CommonName1', valueCommonName1)
+    );
+    this.reportModel.Values.push(
+      new ReportKeyValue('CommonName2', valueCommonName2)
+    );
+    this.reportModel.Values.push(
+      new ReportKeyValue('CommonNo2', this.setupForm.value.AccountTypeCode)
+    );
+    if(this.branchNo==''){
+      this.reportModel.Values.push(
+        new ReportKeyValue('BranchValue', '0')
+      );
+      this.reportModel.ReportName = 'rptCsShareProtectionReportAll';
+    }
+    else{
+      this.reportModel.Values.push(
+        new ReportKeyValue('BranchValue', this.branchNo)
+      );
+      this.reportModel.ReportName = 'rptCsShareInterestDetailReport';
+    }
+
+    this.getReportToken();
+  }
+
+
+  public getReportToken = () => {
+    this.spinner.show();
+    console.log(this.reportModel);
+    this.aService
+      .getReportToken(this.reportModel)
+      .pipe(takeUntil(this.destroy$))
+      .subscribe(
+        (x) => {
+          this.setIframe(x);
+          this.spinner.hide();
+        },
+        (err) => {
+          this.spinner.hide();
+        }
+      );
+  };
+  private setIframe = (x: any) => {
+    var iFramePath = environment.reportUrl + 'id=' + x.id + '&token=' + x.token;
+    window.open(iFramePath,"_blank");
+  };
 }
 

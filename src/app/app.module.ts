@@ -23,7 +23,7 @@ import { environment } from '../environments/environment';
 import { EffectsModule } from '@ngrx/effects';
 import { UserEffects } from './effects/user.effects';
 import { DayStartProcessComponent } from './pages/public/day-start-process/day-start-process.component';
-
+import { ChangePasswordComponent } from './pages/public/change-password/change-password.component';
 
 @NgModule({
   declarations: [
@@ -33,6 +33,7 @@ import { DayStartProcessComponent } from './pages/public/day-start-process/day-s
     FooterComponent,
     MainWrapperComponent,
     DayStartProcessComponent,
+    ChangePasswordComponent
   ],
   imports: [
     BrowserModule,

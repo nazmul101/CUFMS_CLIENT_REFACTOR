@@ -38,7 +38,8 @@ export class GenerateNewMemberNumberListComponent implements OnInit, OnDestroy {
     private aService: ReportCommonService,
     private toastr: ToastrService
   ) {
-    this.reportModel.ReportName = 'MemberNumberGenerateReport';
+    //this.reportModel.ReportName = 'MemberNumberGenerateReport';
+    this.reportModel.ReportName = 'rptCsGenerateMemNumberReport';
     this.reportModel.Values = [];
   }
 

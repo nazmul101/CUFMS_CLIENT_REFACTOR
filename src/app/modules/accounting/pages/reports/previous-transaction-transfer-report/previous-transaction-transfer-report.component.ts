@@ -56,7 +56,8 @@ export class PreviousTransactionTransferReportComponent
     public datepipe: DatePipe,
     private loanInfoReportService: LoanInfoReportService
   ) {
-    this.reportModel.ReportName = 'PrevTransTransferList';
+    //this.reportModel.ReportName = 'PrevTransTransferList';
+    this.reportModel.ReportName = 'rptCsPrevTransTrfReport';
     this.reportModel.Values = [];
   }
 
@@ -117,53 +118,7 @@ export class PreviousTransactionTransferReportComponent
       });
   }
 
-  // checkIsAllMemberValue(e) {
-  //   console.log(e);
-  //   if (e) {
-  //     this.chbIsAllMemberStatus = true;
-  //     this.MemberDetailsList = null;
-  //     this.LoanTimeAllotmentForm.controls['MemNo'].setValue('');
-  //     this.LoanTimeAllotmentForm.controls['MemName'].setValue('');
-  //   } else {
-  //     this.chbIsAllMemberStatus = false;
-  //   }
-  // }
 
-  // onChangeMemNo(event: any) {
-  //   let IsOldCheck = this.MemberNomineeStatementForm.controls['IsOldMem'].value;
-  //   console.log(IsOldCheck);
-  //   let MemNoId = this.MemberNomineeStatementForm.controls['MemNo'].value;
-  //   console.log(MemNoId);
-  //   if (MemNoId) {
-  //     this.spinner.show();
-  //     this.loanInfoReportService
-  //       .GetMemberDetails(IsOldCheck, MemNoId)
-  //       .pipe(first())
-  //       .subscribe(
-  //         (x: any) => {
-  //           this.spinner.hide();
-  //           this.MemberDetailsList = x;
-  //           // invalid memberno
-  //           if (this.MemberDetailsList.MemberNo == 0) {
-  //             this.toastr.error('Invalid Member No!', 'Error');
-  //           }
-  //           if (this.MemberDetailsList.MemberName) {
-  //             this.MemberNomineeStatementForm.patchValue({
-  //               //MemNo: this.MemberDetailsList.MemberNo,
-  //               MemName: this.MemberDetailsList.MemberName,
-  //             });
-  //           }
-  //           console.log(this.MemberDetailsList);
-  //           console.log(this.MemberDetailsList.MemberName);
-  //         },
-  //         (err) => {
-  //           this.spinner.hide();
-  //         }
-  //       );
-  //   } else {
-  //     this.MemberDetailsList = null;
-  //   }
-  // }
 
   public getSelectedItemText(value: any, collection: IdDescription[]): string {
     let selected = collection.find((x) => x.Id == value);
@@ -181,28 +136,7 @@ export class PreviousTransactionTransferReportComponent
           this.inputHelpData.cashDisbTellerList
         ),
       });
-      // start get acctype class
-      // this.spinner.show();
-      // this.loanReceivedReportService
-      //   .getAccTypeClassDetails(AccTypeCodeId)
-      //   .pipe(takeUntil(this.destroy$))
-      //   .subscribe((data) => {
-      //     this.accTypeClassData = data;
-      //     console.log(this.accTypeClassData);
-
-      //     if (this.accTypeClassData.AccTypeClass == 6) {
-      //       this.reportModel.ReportName = 'LoanExpiryDate06';
-      //     } else {
-      //       this.reportModel.ReportName = 'LoanExpiryDate';
-      //     }
-
-      //     this.spinner.hide();
-
-      //     (err) => {
-      //       this.spinner.hide();
-      //     };
-      //   });
-      //end get acctype class
+     
     }
   }
   public getSelectedItemIDTeller(
@@ -228,28 +162,6 @@ export class PreviousTransactionTransferReportComponent
       this.PrevTransTransferListForm.patchValue({
         TellerCode: TellerId,
       });
-      //start get acc type class
-      // this.spinner.show();
-      // this.loanReceivedReportService
-      //   .getAccTypeClassDetails(AccTypeId)
-      //   .pipe(takeUntil(this.destroy$))
-      //   .subscribe((data) => {
-      //     this.accTypeClassData = data;
-      //     console.log(this.accTypeClassData);
-
-      //     if (this.accTypeClassData.AccTypeClass == 6) {
-      //       this.reportModel.ReportName = 'LoanExpiryDate06';
-      //     } else {
-      //       this.reportModel.ReportName = 'LoanExpiryDate';
-      //     }
-
-      //     this.spinner.hide();
-
-      //     (err) => {
-      //       this.spinner.hide();
-      //     };
-      //   });
-      //end get acc type class
     }
   }
 
@@ -304,25 +216,7 @@ export class PreviousTransactionTransferReportComponent
     }
     // end Teller
 
-    // this.reportModel.Values.push(new ReportKeyValue('MemNo', fValue.MemNo));
-    //start Member
-    // if (this.chbIsAllMemberStatus) {
-    //   this.reportModel.Values.push(
-    //     new ReportKeyValue('MemberDesc', 'All Member')
-    //   );
-    // } else {
-    // var mName = this.MemberDetailsList.MemberName;
-    // this.reportModel.Values.push(new ReportKeyValue('MemberDesc', mName));
-    //  }
-    // end Member
 
-    // this.reportModel.Values.push(
-    //   new ReportKeyValue('ExpiryDate', fValue.ExpiryDate)
-    // );
-    //  this.reportModel.Values.push(new ReportKeyValue('AccType', fValue.AccType));
-    // this.reportModel.Values.push(
-    //   new ReportKeyValue('ShowZeroBalance', fValue.ShowZeroBalance ? '1' : '0')
-    // );
   }
 
   public getReportToken = () => {

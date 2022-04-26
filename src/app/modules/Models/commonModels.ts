@@ -36,5 +36,6 @@ export interface UserInfo{
     LIdsCashDebit: any,
     LIdsTrfCredit: any,
     LIdsTrfDebit: any
+    ResetPassword?:boolean
 }
 

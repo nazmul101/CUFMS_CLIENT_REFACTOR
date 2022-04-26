@@ -55,7 +55,9 @@ export class DailyTransactionVoucherReportComponent
     private loanInfoReportService: LoanInfoReportService,
     private editAccountService: EditLoanAccountService
   ) {
-    this.reportModel.ReportName = 'GLTransactionVch';
+    //this.reportModel.ReportName = 'GLTransactionVch';
+    this.reportModel.ReportName = 'rptGLTransactionVch';
+    
     this.reportModel.Values = [];
   }
 
