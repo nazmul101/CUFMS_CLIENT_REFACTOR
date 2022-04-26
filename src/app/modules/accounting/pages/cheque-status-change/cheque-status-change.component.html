@@ -1,10 +1,10 @@
 <app-accounting-wrapper>
   <form [formGroup]="ChequeBookStatusForm">
-    <div class="mx-auto border col-md-6 main-container">
-      <p class="mt-1 bg-dark title">Cheque Status Changes</p>
+    <div class="mx-auto border col-md-6 pb-3">
+      <p class="bg-dark title">Cheque Status Changes</p>
       <div class="form-row">
         <label for="MemNo" class="col-md-3">Member No:</label>
-        <div class="pl-2 form-group col-md-4">
+        <div class="form-group col-md-4">
           <input
             type="text"
             formControlName="MemNo"
@@ -15,9 +15,9 @@
         </div>
         <label *ngFor="let item of memInfo">{{ item.MemName }}</label>
       </div>
-      <div class="form-row mx-auto">
+      <div class="form-row">
         <label for="AccType" class="col-md-3">Account Type:</label>
-        <div class="form-group col-md-3">
+        <div class="form-group col-md-2">
           <input
             type="text"
             class="form-control"
@@ -27,7 +27,7 @@
             (focusout)="changeSelectValue($event)"
           />
         </div>
-        <div class="form-group col-md-4">
+        <div class="form-group col-md-2">
           <select
             formControlName="selectedOptionCode"
             (change)="selectChangeHandler($event)"
@@ -42,7 +42,7 @@
       </div>
       <div class="form-row">
         <label for="AccNo" class="col-md-3">Account No:</label>
-        <div class="pl-2 form-group col-md-4">
+        <div class="form-group col-md-4">
           <input
             type="text"
             formControlName="AccNo"
@@ -50,11 +50,11 @@
             id="AccNo"
           />
         </div>
-        <div class="col-md-6 mx-auto">
-          <button type="button" class="btn mt-2" *ngIf="hideDetails" (click)="updateBData()">
+        <div class="col-md-6 mx-auto buttons">
+          <button type="button" class="btn btn_1 mt-2" *ngIf="hideDetails" (click)="updateBData()">
             Update p
           </button>
-          <button type="button" class="btn mt-2" *ngIf="showDetails" (click)="updatePData()">
+          <button type="button" class="btn btn_1 mt-2" *ngIf="showDetails" (click)="updatePData()">
             Update A
           </button>
           <button
