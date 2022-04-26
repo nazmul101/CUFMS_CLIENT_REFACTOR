@@ -20,6 +20,7 @@ import {
 } from 'src/app/Models/chequebook-report.model';
 import { ToastrService } from 'ngx-toastr';
 import { DatePipe } from '@angular/common';
+import { IdDescription } from 'src/app/interfaces/id-description';
 
 @Component({
   selector: 'app-cheque-book-register',
@@ -27,7 +28,6 @@ import { DatePipe } from '@angular/common';
   styleUrls: ['./cheque-book-register.component.css'],
 })
 export class ChequeBookRegisterComponent implements OnInit, OnDestroy {
-  module: string = '1';
   iFrameUrl: SafeResourceUrl;
   displayIFrame = false;
   chbIsAllMemberStatus: any;
@@ -151,28 +151,62 @@ export class ChequeBookRegisterComponent implements OnInit, OnDestroy {
     this.reportModel.Values.push(
       new ReportKeyValue('IsAllDate', fValue.IsAllDate ? '0' : '1')
     );
-    this.reportModel.Values.push(
-      new ReportKeyValue('IssueFromDate', fValue.IssueFromDate)
-    );
-    this.reportModel.Values.push(
-      new ReportKeyValue('IssueToDate', fValue.IssueToDate)
-    );
-    this.reportModel.Values.push(new ReportKeyValue('AccNo', fValue.AccNo));
-    if (fValue.IsAllMember) {
-      this.reportModel.ReportName = 'ChequeBookReportByGroup';
+    if (this.chbIsAllDateStatus) {
+      this.reportModel.Values.push(
+        new ReportKeyValue('IssueFromDate', this.inputHelpData.ApplicationDate)
+      );
+      this.reportModel.Values.push(
+        new ReportKeyValue('IssueToDate', this.inputHelpData.ApplicationDate)
+      );
     } else {
-      this.reportModel.ReportName = 'ChequeBookReportList';
+      this.reportModel.Values.push(
+        new ReportKeyValue('IssueFromDate', fValue.IssueFromDate)
+      );
+      this.reportModel.Values.push(
+        new ReportKeyValue('IssueToDate', fValue.IssueToDate)
+      );
     }
+
+    this.reportModel.Values.push(new ReportKeyValue('AccNo', fValue.AccNo));
+    this.reportModel.Values.push(
+      new ReportKeyValue(
+        'AccTypeDesc',
+        this.getSelectedItemText(
+          fValue.AccType,
+          this.inputHelpData.AccountTypeList
+        )
+      )
+    );
+    if (fValue.IsAllMember) {
+      //this.reportModel.ReportName = 'ChequeBookReportByGroup';
+      this.reportModel.ReportName = 'rptChequeBookReportByGroup';
+    } else {
+      // this.reportModel.ReportName = 'ChequeBookReportList';
+      this.reportModel.ReportName = 'rptChequeBookReportList';
+    }
+  }
+
+  public getSelectedItemText(value: any, collection: IdDescription[]): string {
+    let selected = collection.find((x) => x.Id == value);
+    return selected.Description;
   }
 
   public getReportToken = () => {
     let AccType = this.ChequeBookReportByGroupForm.controls['AccType'].value;
     console.log(AccType);
     if (AccType == 0) {
-      this.toastr.error('Please Select Account Type!', 'Error');
+      this.toastr.warning('Please Select Account Type!');
     } else {
-      this.setParameter();
+      if (
+        !this.chbIsAllMemberStatus &&
+        this.ChequeBookReportByGroupForm.controls['MemNo'].value == ''
+      ) {
+        this.toastr.warning('Please Select Member No!');
+        return;
+      }
       this.spinner.show();
+      this.setParameter();
+
       this.displayIFrame = true;
       console.log(this.reportModel);
       this.aService
@@ -327,11 +361,8 @@ export class ChequeBookRegisterComponent implements OnInit, OnDestroy {
   }
 
   private setIframe = (x: any) => {
-    var frame = document.querySelector('iframe');
-    frame.contentWindow.postMessage('message', '*');
-
     var iFramePath = environment.reportUrl + 'id=' + x.id + '&token=' + x.token;
 
-    this.iFrameUrl = this.sanitizer.bypassSecurityTrustResourceUrl(iFramePath);
+    window.open(iFramePath, '_blank');
   };
 }

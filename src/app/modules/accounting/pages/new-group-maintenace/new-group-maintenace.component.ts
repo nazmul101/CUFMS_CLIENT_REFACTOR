@@ -165,6 +165,8 @@ export class NewGroupMaintenaceComponent implements OnInit {
   };
 
   patchValuefunc() {
+    this.getUpizila();
+    this.getThana();
     this.GroupCodeForm.controls['AddressL1'].setValue(this.groupInfo.AddressL1);
     this.GroupCodeForm.controls['AddressL2'].setValue(this.groupInfo.AddressL2);
     this.GroupCodeForm.controls['AddressL3'].setValue(this.groupInfo.AddressL3);
@@ -173,8 +175,6 @@ export class NewGroupMaintenaceComponent implements OnInit {
     this.GroupCodeForm.controls['UpZila'].setValue(this.groupInfo.UpZila);
     this.GroupCodeForm.controls['Thana'].setValue(this.groupInfo.Thana);
     this.sentDiviCode();
-    this.getUpizila();
-    this.getThana();
   }
   // Get All Division  Code Data
   getDivisionList = () => {
@@ -195,8 +195,6 @@ export class NewGroupMaintenaceComponent implements OnInit {
 
   // Get District List
   sentDiviCode = () => {
-    this.getUpizila();
-    this.getThana();
     console.log('This is form data', this.GroupCodeForm.value.Division);
     this.spinner.show();
     this.accountingService
@@ -206,6 +204,8 @@ export class NewGroupMaintenaceComponent implements OnInit {
         (x: any) => {
           this.spinner.hide();
           this.districtList = x;
+          this.getUpizila();
+          this.getThana();
           console.log('This is response', this.districtList);
         },
         (err) => {
@@ -216,7 +216,7 @@ export class NewGroupMaintenaceComponent implements OnInit {
 
   // Get Upazila List
   getUpizila() {
-    this.getThana();
+    // this.getThana();
     var n = new UpizilaDataRecModel();
     n.Divicode = this.GroupCodeForm.value.Division;
     n.Distcode = this.GroupCodeForm.value.District;
@@ -254,6 +254,7 @@ export class NewGroupMaintenaceComponent implements OnInit {
           this.spinner.hide();
         }
       );
+      
   }
 
   //Insert and Update  data
@@ -274,6 +275,7 @@ export class NewGroupMaintenaceComponent implements OnInit {
           this.sentDiviCode();
           this.getUpizila();
           this.getThana();
+          alert("Data Saved");
           this.spinner.hide();
         },
         (err) => {

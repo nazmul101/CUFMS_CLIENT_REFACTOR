@@ -1,40 +1,37 @@
 <app-accounting-wrapper>
-    <form
-    [formGroup]="SearchChequeNumber"
-    class="mx-auto mt-3 border col-md-7 main-container"
-  >
-  <p class="mt-1 bg-dark title">Search Cheque Page</p>
-  <div class="form-row">
-    <label for="chequefx" class="col-md-3">Cheque Prefix:</label>
-    <div class="pl-2 form-group col-md-4">
-      <input
-        type="text"
-        formControlName="Chequefx"
-        class="form-control"
-        id="chequefx"
-      />
+  <form [formGroup]="SearchChequeNumber" class="mx-auto border col-md-7 pb-3">
+    <p class="bg-dark title">Search Cheque Page</p>
+    <div class="form-row">
+      <label for="chequefx" class="col-md-3">Cheque Prefix:</label>
+      <div class="pl-2 form-group col-md-4">
+        <input
+          type="text"
+          formControlName="Chequefx"
+          class="form-control"
+          id="chequefx"
+        />
+      </div>
     </div>
-  </div>
-  <div class="form-row">
-    <label for="ChequeNo" class="col-md-3">Cheque No:</label>
-    <div class="pl-2 form-group col-md-4">
-      <input
-        type="text"
-        formControlName="ChequeNo"
-        class="form-control"
-        id="ChequeNo"
-        (keypress)="keyPress($event)"
-      />
+    <div class="form-row">
+      <label for="ChequeNo" class="col-md-3">Cheque No:</label>
+      <div class="pl-2 form-group col-md-4">
+        <input
+          type="text"
+          formControlName="ChequeNo"
+          class="form-control"
+          id="ChequeNo"
+          (keypress)="keyPress($event)"
+        />
+      </div>
     </div>
-  </div>
-  <div class="col-md-6 mx-auto mt-2">
-    <button type="button" class="btn mt-3" (click)="GetChequeInformation()">
-      Search
-    </button>
-  </div>
+    <div class="col-md-7 buttons">
+      <button type="button" class="btn" (click)="GetChequeInformation()">
+        Search
+      </button>
+    </div>
 
-  <div class="border mt-5">
-    <div class="form-row mx-auto mt-3 pl-3">
+    <div class="border mt-5">
+      <div class="form-row mx-auto mt-3 pl-3">
         <label for="MemNo" class="col-md-3">Member No.:</label>
         <div class="form-group col-md-3">
           <input
@@ -46,7 +43,7 @@
           />
         </div>
         <div class="form-group col-md-4">
-            <input
+          <input
             type="text"
             class="form-control"
             id="MemName"
@@ -67,7 +64,7 @@
           />
         </div>
         <div class="form-group col-md-4">
-            <input
+          <input
             type="text"
             class="form-control"
             id="AccType"
@@ -88,7 +85,7 @@
           />
         </div>
         <div class="form-group col-md-4">
-            <input
+          <input
             type="text"
             class="form-control"
             id="Chqdt"
@@ -97,8 +94,6 @@
           />
         </div>
       </div>
-  </div>
+    </div>
   </form>
-
 </app-accounting-wrapper>
-

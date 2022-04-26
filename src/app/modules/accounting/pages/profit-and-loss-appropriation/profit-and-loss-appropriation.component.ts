@@ -13,9 +13,11 @@ import { AccountingService } from '../../services/accounting.service';
 export class ProfitAndLossAppropriationComponent implements OnInit {
   ProvAndLossForm: FormGroup;
   selectedCode: any = null;
-  glProvCodeList:any = [];
-  glExpCodeList:any = [];
+  glProvCodeList: any = [];
+  glExpCodeList: any = [];
   AllData: any = [];
+  updateBtn:boolean = false;
+  submitBtn:boolean = false;
 
   constructor(
     private accountingService: AccountingService,
@@ -32,6 +34,7 @@ export class ProfitAndLossAppropriationComponent implements OnInit {
 
   private initializeForm() {
     this.ProvAndLossForm = new FormGroup({
+      Id: new FormControl(''),
       ProvCode: new FormControl(''),
       ProvCodeSelect: new FormControl('0'),
       ProvCodeDesc: new FormControl(''),
@@ -40,6 +43,8 @@ export class ProfitAndLossAppropriationComponent implements OnInit {
       ExpCodeDesc: new FormControl(''),
       Rate: new FormControl(''),
     });
+    this.submitBtn = true;
+    this.updateBtn = false;
   }
 
   GetGlProvCode = () => {
@@ -59,35 +64,40 @@ export class ProfitAndLossAppropriationComponent implements OnInit {
       );
   };
 
-  changeSelectValue = (e:any) => {
+  changeSelectValue = (e: any) => {
     let ChangeSelectedOption = e.target.value;
-    if(e.target.value.length === 6){
-      var selectedValue = this.glProvCodeList.find(x=> x.GLAccNo.toString().slice(2, 8) == ChangeSelectedOption);
+    if (e.target.value.length === 6) {
+      var selectedValue = this.glProvCodeList.find(
+        (x) => x.GLAccNo.toString().slice(2, 8) == ChangeSelectedOption
+      );
       this.ProvAndLossForm.patchValue({
         ProvCodeSelect: selectedValue.GLAccNo,
         ProvCodeDesc: selectedValue.Description,
         ProvCode: selectedValue.GLAccNo == 0 ? '' : selectedValue.GLAccNo,
       });
-    }else if(e.target.value.length === 8){
-      var selectedValue = this.glProvCodeList.find(x=> x.GLAccNo == ChangeSelectedOption);
+    } else if (e.target.value.length === 8) {
+      var selectedValue = this.glProvCodeList.find(
+        (x) => x.GLAccNo == ChangeSelectedOption
+      );
       this.ProvAndLossForm.patchValue({
         ProvCodeSelect: selectedValue.GLAccNo,
         ProvCodeDesc: selectedValue.Description,
         ProvCode: selectedValue.GLAccNo == 0 ? '' : selectedValue.GLAccNo,
       });
-    }else{
-      if(!e.target.value) return;
+    } else {
+      if (!e.target.value) return;
       this.toastr.warning('Invalid GL Code !', 'Warning');
       this.ProvAndLossForm.controls['ProvCode'].setValue('');
     }
-   
-  }
-  
+  };
+
   selectChangeHandler(event: any) {
     console.log(event.target.value);
     let ChangeSelectedOption = event.target.value;
     if (ChangeSelectedOption) {
-      var selectedValue = this.glProvCodeList.find(x=> x.GLAccNo == ChangeSelectedOption);
+      var selectedValue = this.glProvCodeList.find(
+        (x) => x.GLAccNo == ChangeSelectedOption
+      );
       this.ProvAndLossForm.patchValue({
         ProvCodeSelect: selectedValue.GLAccNo,
         ProvCodeDesc: selectedValue.Description,
@@ -111,35 +121,40 @@ export class ProfitAndLossAppropriationComponent implements OnInit {
         }
       );
   };
-  expenseCodeChangeHandler = (e:any) => {
+  expenseCodeChangeHandler = (e: any) => {
     let ChangeSelectedOption = e.target.value;
-    if(e.target.value.length === 6){
-      var selectedValue = this.glExpCodeList.find(x=> x.GLAccNo.toString().slice(2, 8) == ChangeSelectedOption);
+    if (e.target.value.length === 6) {
+      var selectedValue = this.glExpCodeList.find(
+        (x) => x.GLAccNo.toString().slice(2, 8) == ChangeSelectedOption
+      );
       this.ProvAndLossForm.patchValue({
         ExpCodeSelect: selectedValue.GLAccNo,
         ExpCodeDesc: selectedValue.Description,
         ExpCode: selectedValue.GLAccNo == 0 ? '' : selectedValue.GLAccNo,
       });
-    }else if(e.target.value.length === 8){
-      var selectedValue = this.glExpCodeList.find(x=> x.GLAccNo == ChangeSelectedOption);
+    } else if (e.target.value.length === 8) {
+      var selectedValue = this.glExpCodeList.find(
+        (x) => x.GLAccNo == ChangeSelectedOption
+      );
       this.ProvAndLossForm.patchValue({
         ExpCodeSelect: selectedValue.GLAccNo,
         ExpCodeDesc: selectedValue.Description,
         ExpCode: selectedValue.GLAccNo == 0 ? '' : selectedValue.GLAccNo,
       });
-    }else{
-      if(!e.target.value) return;
+    } else {
+      if (!e.target.value) return;
       this.toastr.warning('Invalid GL Code !', 'Warning');
       this.ProvAndLossForm.controls['ExpCode'].setValue('');
     }
-   
-  }
+  };
   // Select handler Exp code
   selectExpChangeHandler(event: any) {
     console.log(event.target.value);
     let ChangeSelectedOption = event.target.value;
     if (ChangeSelectedOption) {
-      let val = this.glExpCodeList.find(x=>x.GLAccNo == ChangeSelectedOption);
+      let val = this.glExpCodeList.find(
+        (x) => x.GLAccNo == ChangeSelectedOption
+      );
       this.ProvAndLossForm.patchValue({
         ExpCodeSelect: val.GLAccNo,
         ExpCodeDesc: val.Description,
@@ -149,8 +164,13 @@ export class ProfitAndLossAppropriationComponent implements OnInit {
   }
 
   Saveinfo = () => {
-    if (this.ProvAndLossForm.value.ProvCodeDesc == '') {
-      this.toastr.warning('You Must Fillup Description Field !', 'Warning');
+    if (this.ProvAndLossForm.value.ProvCode == '') {
+      alert('Select Prov Code');
+      return;
+    } else if (this.ProvAndLossForm.value.ExpCode == '') {
+      alert('Select ExpCode Code');
+    } else if (this.ProvAndLossForm.value.Rate == '') {
+      alert('Please Enter Rate');
     } else {
       this.spinner.show();
       var formValue = this.ProvAndLossForm.value;
@@ -160,14 +180,14 @@ export class ProfitAndLossAppropriationComponent implements OnInit {
         .subscribe(
           (x: any[]) => {
             console.log(x);
+            this.GetStoredData();
             this.initializeForm();
-            this.toastr.success('Data Save Successfully', 'Success')
+            alert('Data Save Successfully');
             this.spinner.hide();
           },
           (err) => {
             this.spinner.hide();
-            this.toastr.error('Something Went Wrong', 'Error')
-
+            alert('Something Went Wrong');
           }
         );
     }
@@ -186,6 +206,63 @@ export class ProfitAndLossAppropriationComponent implements OnInit {
         },
         (err) => {
           this.spinner.hide();
+        }
+      );
+  };
+
+  DeleteData = (item: any) => {
+    if (confirm('Are you sure to want to delete the data?')) {
+      this.spinner.show();
+      this.accountingService
+        .Delete(item.Id)
+        .pipe(first())
+        .subscribe(
+          (x: any) => {
+            this.spinner.hide();
+            this.GetStoredData();
+            alert('Data Deleted');
+          },
+          (err) => {
+            this.spinner.hide();
+          }
+        );
+    }
+  };
+  patchValue(item: any) {
+    let val = this.AllData.find((x) => x.Id == item.Id);
+    if (val) {
+      this.ProvAndLossForm.controls['ProvCode'].setValue(val.ProvCode);
+      this.ProvAndLossForm.controls['ProvCodeSelect'].setValue(val.ProvCode);
+      this.ProvAndLossForm.controls['ProvCodeDesc'].setValue(val.ProvCodeDesc);
+      this.ProvAndLossForm.controls['ExpCode'].setValue(val.ExpCode);
+      this.ProvAndLossForm.controls['ExpCodeSelect'].setValue(val.ExpCode);
+      this.ProvAndLossForm.controls['ExpCodeDesc'].setValue(val.ExpCodeDesc);
+      this.ProvAndLossForm.controls['Rate'].setValue(val.Rate);
+      this.ProvAndLossForm.controls['Id'].setValue(val.Id);
+      this.updateBtn = true;
+      this.submitBtn = false;
+    }
+  }
+
+  Updateinfo = () => {
+    this.spinner.show();
+    var formValue = this.ProvAndLossForm.value;
+    this.accountingService
+      .UpdateInfo(formValue)
+      .pipe(first())
+      .subscribe(
+        (x: any[]) => {
+          console.log(x);
+          this.initializeForm();
+          this.GetStoredData();
+          alert('Data Update Successfully');
+          this.submitBtn = true;
+          this.updateBtn = false;
+          this.spinner.hide();
+        },
+        (err) => {
+          this.spinner.hide();
+          alert('Something Went Wrong');
         }
       );
   };

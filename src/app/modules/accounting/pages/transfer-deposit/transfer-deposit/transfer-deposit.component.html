@@ -19,7 +19,7 @@
               <div class="form-group row">
                 <label class="col-md-3 col-form-label">A/C Type:<span class="text-danger">*</span></label>
                 <div class="col-md-2">
-                  <input type="text" class="form-control" formControlName="AccountTypeCode"
+                  <input id="AccountTypeCode" type="text" class="form-control" formControlName="AccountTypeCode"
                     (change)="onAccountTypeChange(cashDepositForm.value.AccountTypeCode)">
                 </div>
                 <div class="col-md-4">
@@ -43,7 +43,7 @@
               <div *ngIf="!UserData?.AutoVchflag" class="form-group row">
                 <label class="col-md-3 col-form-label">Voucher No. :<span class="text-danger">*</span></label>
                 <div class="col-md-2">
-                  <input type="text" class="form-control" formControlName="VoucherNo" (change)="OnVoucherNoChange()">
+                  <input id="VoucherNo" type="text" class="form-control" formControlName="VoucherNo" (change)="OnVoucherNoChange()">
                 </div>
               </div>
   
@@ -71,7 +71,7 @@
                         <input class="form-control" readonly formControlName="PayTypeDes">
                       </div>
                       <div class="col-md-2">
-                        <input class="form-control" type="text" formControlName="TrnAmount" (change)="onAmountChange(i,item)">
+                        <input onfocus="this.select()" id="{{ 'TrnAmount' + i }}" class="form-control" type="text" formControlName="TrnAmount" (change)="onAmountChange(i,item)">
                       </div>
                       
                     </div>

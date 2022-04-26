@@ -1,12 +1,12 @@
 <app-main-wrapper [module]="module">
   <form
     [formGroup]="ChequeBookIssueForm"
-    class="mx-auto mt-3 border col-md-7 main-container"
+    class="mx-auto border col-md-7 pb-3"
   >
-    <p class="mt-1 bg-dark title">Cheque Book Issue</p>
+    <p class="bg-dark title">Cheque Book Issue</p>
     <div class="form-row mx-auto">
       <label for="AccType" class="col-md-3">Account Type:</label>
-      <div class="form-group col-md-3">
+      <div class="form-group col-md-2">
         <input
           type="text"
           class="form-control"
@@ -16,7 +16,7 @@
           (focusout)="changeSelectValue($event)"
         />
       </div>
-      <div class="form-group col-md-4">
+      <div class="form-group col-md-2">
         <select
           formControlName="selectedOptionCode"
           (change)="selectChangeHandler($event)"
@@ -126,8 +126,8 @@
         />
       </div>
     </div>
-    <div class="col-md-8 mx-auto mt-3 submit">
-      <button type="button" class="btn mt-3" (click)="PreviousChqBook()">
+    <div class="col-md-7 mx-auto submit">
+      <button type="button" class="btn btn_1 mt-3 ml-4" (click)="PreviousChqBook()">
         Submit
       </button>
       <button
@@ -151,7 +151,7 @@
   </div>
   <div
     *ngIf="chequeInfo.length != 0"
-    class="mx-auto mt-1 mt-5 col-md-8 set-height"
+    class="mx-auto col-md-7 set-height"
   >
     <table id="Data">
       <tr>
