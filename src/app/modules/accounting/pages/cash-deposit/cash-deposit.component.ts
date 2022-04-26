@@ -541,7 +541,11 @@ export class CashDepositComponent implements OnInit, OnDestroy {
 
 
   public getReportToken = () => {
-
+    if(this.cashDepositForm.controls['MemberNo'].value=="")
+    {
+      this.toaster.warning("Please Input Member Number!")
+      return
+    }
     this.spinner.show();
     this.setParameter();
     this.displayIFrame = true;
@@ -558,7 +562,6 @@ export class CashDepositComponent implements OnInit, OnDestroy {
           this.spinner.hide();
         }
       );
-    // }
   };
   private setParameter(): void {
     var fValue = this.cashDepositForm.value;

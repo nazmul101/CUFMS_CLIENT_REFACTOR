@@ -17,6 +17,13 @@ import {
 import { takeUntil } from 'rxjs/operators';
 import { AutoManualService } from 'src/app/services/auto-manual-transaction.service';
 import { SelectListFilter } from 'src/app/filters/select-list-filter';
+import { IApplicationCommonModel } from 'src/app/Models/Common.model';
+import { DomSanitizer } from '@angular/platform-browser';
+import { Store, select } from '@ngrx/store';
+import { ReportCommonModel, ReportKeyValue } from 'src/app/Models/report-common.model';
+import { getCommonData } from 'src/app/selector/user.selectors';
+import { ReportCommonService } from 'src/app/services/report-common.service';
+import { environment } from 'src/environments/environment';
 
 @Component({
   selector: 'app-auto-manual-transaction',
@@ -29,16 +36,25 @@ export class AutoManualTransactionComponent implements OnInit {
   public inputHelpData: AutoManualInputHelp = new AutoManualInputHelp();
   public manualMemberData: ManualInsertModel = new ManualInsertModel();
   public MemberDetails: MemberDetailsDataModel = new MemberDetailsDataModel();
+  commonData: IApplicationCommonModel;
+  private reportModel: ReportCommonModel = new ReportCommonModel();
   constructor(
     private fb: FormBuilder,
     private toaster: ToastrService,
     private spinner: NgxSpinnerService,
-    private pService: AutoManualService
+    private pService: AutoManualService,
+    private store: Store,
+    private sanitizer: DomSanitizer,
+    private aService: ReportCommonService,
   ) {}
 
   ngOnInit(): void {
     this.initializeForm();
     this.getInputHelp();
+    this.store.pipe(select(getCommonData)).subscribe((cData: IApplicationCommonModel)=>{
+      this.commonData = cData;
+      console.log(cData);
+    })
   }
 
   ngOnDestroy(): void {
@@ -75,6 +91,7 @@ export class AutoManualTransactionComponent implements OnInit {
       .pipe(takeUntil(this.destroy$))
       .subscribe((data) => {
         this.inputHelpData = data;
+        console.log(this.inputHelpData);
         this.AutoManualTransferForm.controls['BranchId'].setValue(
           this.inputHelpData.BranchNo
         );
@@ -234,4 +251,76 @@ export class AutoManualTransactionComponent implements OnInit {
         this.spinner.hide();
       });
   }
+
+
+  public setParameter1(): void {
+    this.reportModel.Values = [];
+    let selectedCode = this.inputHelpData.AccountTypeList.find(x=>x.Id==this.AutoManualTransferForm.value.SelectedAccountType);
+    var num = (this.AutoManualTransferForm.value.TransactionId!='0')?0:1;
+    var selectedIndex2 = this.AutoManualTransferForm.value.Deduct;
+    var str1='', str2='';
+    if (num == 0)
+    {
+      str1 = "Manual Auto Debit Transaction for " + selectedCode.Description + " - " + selectedCode.Id;
+      str2 = selectedIndex2 != '0' ? "Deduct Account Balance < Trnsaction Amount - Yes" : "Deduct Account Balance < Trnsaction Amount - No";
+    }
+    else
+    {
+      str1 = "Manual Auto Credit Transaction for " + selectedCode.Description + " - " + selectedCode.Id;
+      str2 = "";
+    }
+    this.reportModel.Values.push(
+      new ReportKeyValue('CommonNo1', this.AutoManualTransferForm.value.BranchId)
+    );
+    this.reportModel.Values.push(
+      new ReportKeyValue('CommonNo2', selectedCode.Id.toString())
+    );
+    this.reportModel.Values.push(
+      new ReportKeyValue('CommonName1', str1)
+    );
+    this.reportModel.Values.push(
+      new ReportKeyValue('CommonName2', str2)
+    );
+    this.reportModel.Values.push(
+      new ReportKeyValue('CommonNo3', num.toString())
+    );
+    if (this.AutoManualTransferForm.value.OrderByOldAccNo){
+      this.reportModel.Values.push(
+        new ReportKeyValue('CommonNo4', "1")
+      );
+    }
+    else{
+      this.reportModel.Values.push(
+        new ReportKeyValue('CommonNo4', "0")
+      );
+    }
+    this.reportModel.ReportName = 'rptCsManualAutoTransaction';
+    this.getReportToken();
+  }
+
+
+  public getReportToken = () => {
+    this.spinner.show();
+    console.log(this.reportModel);
+    this.aService
+      .getReportToken(this.reportModel)
+      .pipe(takeUntil(this.destroy$))
+      .subscribe(
+        (x) => {
+          this.setIframe(x);
+          this.spinner.hide();
+        },
+        (err) => {
+          this.spinner.hide();
+        }
+      );
+  };
+  private setIframe = (x: any) => {
+
+    var iFramePath = environment.reportUrl + 'id=' + x.id + '&token=' + x.token;
+
+    window.open(iFramePath,"_blank");
+  };
+
+
 }

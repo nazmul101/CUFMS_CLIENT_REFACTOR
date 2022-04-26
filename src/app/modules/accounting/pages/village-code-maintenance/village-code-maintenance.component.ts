@@ -221,11 +221,11 @@ export class VillageCodeMaintenanceComponent implements OnInit, OnDestroy {
         (x: any[]) => {
           this.getVillageCodeInfo();
           this.initializeForm();
-          this.toastr.success('Data Saved Successfully !','Success');
+          alert('Data Saved Successfully !');
           this.spinner.hide();
         },
         (err) => {
-          this.toastr.error('Data Saved Successfully !','Error');
+          this.toastr.error('Something Went Wrong !','Error');
           this.spinner.hide();
         }
       );

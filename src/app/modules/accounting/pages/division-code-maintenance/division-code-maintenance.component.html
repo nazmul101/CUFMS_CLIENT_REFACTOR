@@ -2,9 +2,9 @@
   <form
     novalidate
     [formGroup]="DivisionCodeForm"
-    class="mx-auto border col-md-6 main-container"
+    class="mx-auto border col-md-6 pb-3"
   >
-    <p class="mt-1 bg-dark title">Division Code Maintenance</p>
+    <p class="bg-dark title">Division Code Maintenance</p>
     <div class="form-row">
       <label class="col-md-3">Division Code:</label>
       <div class="form-group col-md-4">
@@ -64,7 +64,7 @@
       </div>
     </div>
     <div class="buttons col-md-7  mx-auto">
-      <button type="button" (click)="saveOrUpdate()" class="btn ml-3">
+      <button type="button" (click)="saveOrUpdate()" class="btn btn_1 ml-4">
         {{ submitButtonText }}
       </button>
       <button (click)="getTableReportData()" class="ml-2 btn">View</button>

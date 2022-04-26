@@ -35,6 +35,7 @@ export interface UserInfo {
   LIdsCashDebit: any;
   LIdsTrfCredit: any;
   LIdsTrfDebit: any;
+  ResetPassword?:boolean
 }
 
 export interface MenuList {
@@ -60,6 +61,7 @@ export interface IProcessStartDateModel{
   HolidayType?:number
   HolidayTypeDescription?:string
   NewProcessDateShort?:string
+
 }
 
 export class MemberBasicInfo{

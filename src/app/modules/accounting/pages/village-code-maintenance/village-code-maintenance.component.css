@@ -1,18 +1,20 @@
-.main-container {
-  padding: 10px;
-}
-
 .title {
-  background: #0069aa !important;
+  background: #6c757d !important;
   color: #fff;
   font-weight: 600;
-  padding: 2px !important;
+  padding: 2px;
 }
 input {
   box-shadow: none !important;
 }
 .buttons{
   margin-top: 4px;
+}
+.buttons .btn_1 {
+  padding: 4px 30px !important;
+  transition: 0.7s ease-in;
+  background: #6DAD4F;
+  color: #fff;
 }
 
 .desc-input {
@@ -40,7 +42,7 @@ input {
 }
 
 .set-height {
-  height: 310px;
+  height: 250px;
   overflow-x: auto;
   padding: 0 !important;
 }

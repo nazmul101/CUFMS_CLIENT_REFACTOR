@@ -52,7 +52,7 @@ export class SearchChequeBookComponent implements OnInit {
           this.info = x;
           if(x.length == 0){
             this.spinner.hide();
-            this.toaster.error("Cheque Not Found!")
+            alert("Cheque Not Found!")
             this.SearchChequeNumber.controls['Chequefx'].setValue('');
             this.SearchChequeNumber.controls['ChequeNo'].setValue(''); 
           }

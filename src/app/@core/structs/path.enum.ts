@@ -10,6 +10,7 @@ export enum Path {
   PasswordReset = 'password-reset',
   PasswordResetFailed = 'password-reset-failed',
   PasswordResetSucceeded = 'password-reset-succeeded',
+  ChangePassword = 'change-password',
 
   // App base url
   Dashboard = 'dashboard',

@@ -1,16 +1,16 @@
-.main-container {
-    padding: 25px;
-  }
-  
-  .title {
-    background: #0069AA !important;
-    color: #fff;
-    font-weight: 600;
-    padding: 8px !important;
-  }
-  .btn {
-    padding: 8px 35px !important;
-    transition: 0.7s ease-in;
-    background: #0069AA;
-    color: #fff;
-  }
+.title {
+  background: #6c757d !important;
+  color: #fff;
+  font-weight: 600;
+  padding: 2px;
+}
+
+.btn {
+  padding: 4px 35px !important;
+  transition: 0.7s ease-in;
+  background: #6dad4f;
+  color: #fff;
+}
+.buttons{
+  margin-left: 230px;
+}
