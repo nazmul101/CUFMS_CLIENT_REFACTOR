@@ -425,7 +425,7 @@ const routes: Routes = [
     component: CashBookReportComponent,
   },
   {
-    path: 'profit-&-loss-appropriation-maint.',
+    path: 'profit-and-loss-appropriation-maint.',
     component: ProfitAndLossAppropriationComponent,
   },
   {

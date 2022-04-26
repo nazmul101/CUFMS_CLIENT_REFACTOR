@@ -2,9 +2,7 @@
 .ng-invalid:not(form).form-submitted {
   border: solid 2px red;
 }
-.main-container {
-  padding: 10px;
-}
+
 .ratio {
   width: 15px !important;
   height: 15px !important;
@@ -14,11 +12,12 @@
   height: 25px !important;
 }
 .title {
-  background: #0069aa !important;
+  background: #6c757d !important;
   color: #fff;
   font-weight: 600;
-  padding: 2px !important;
+  padding: 2px;
 }
+
 .header {
   border-bottom: 2px solid #ced4da;
 }

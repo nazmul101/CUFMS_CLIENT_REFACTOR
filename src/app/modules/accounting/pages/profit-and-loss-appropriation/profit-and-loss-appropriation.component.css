@@ -1,19 +1,16 @@
-.main-container {
-    padding: 10px;
-  }
-  
-  .title {
-    background: #0069AA !important;
-    color: #fff;
-    font-weight: 600;
-    padding: 2px !important;
-  }
+.title {
+  background: #6c757d !important;
+  color: #fff;
+  font-weight: 600;
+  padding: 2px;
+}
 
   .btn {
     padding: 4px 30px !important;
     transition: 0.7s ease-in;
-    background: #0069AA;
+    background: #6dad4f;
     color: #fff;
+    margin-bottom: 5px;
   }
   
   .btn:focus {
