@@ -167,11 +167,11 @@ export class MemberReferancePictureAuthorizationComponent implements OnInit {
   submitBtnClick(){
     var fv = this.MemberReferancePictureAuthorizationForm.value;
     if(this.fileToUpload==null){
-      this.toaster.error('Please select a file first.')
+      alert('Please select a file first.')
       return;
     }
     else if(fv.MemNo==''|| fv.RefMemNo=='' || fv.Relation==''){
-      this.toaster.error('Please input all the required data.');
+      alert('Please input all the required data.');
       return;
     }
     this.MemberReferancePictureAuthorizationForm.value.MemNo = Number(this.MemberReferancePictureAuthorizationForm.value.MemNo);
@@ -186,11 +186,11 @@ export class MemberReferancePictureAuthorizationComponent implements OnInit {
     console.log(this.fileToUpload);
     this.accountingService.MemberRefPictureSubmitData(formData).pipe(first()).subscribe((x:any)=>{
       if(x==1){
-        this.toaster.success('Image uploaded successfully.');
+        alert('Image uploaded successfully.');
         this.ngOnInit();
       }
       else{
-        this.toaster.error('Image didn\'t upload, something went wrong.');
+        alert('Image didn\'t upload, something went wrong.');
       }
     })
   }
@@ -198,11 +198,11 @@ export class MemberReferancePictureAuthorizationComponent implements OnInit {
   updateBtnClick(){
     var fv = this.MemberReferancePictureAuthorizationForm.value;
     if(this.fileToUpload==null){
-      this.toaster.error('Please select a file first.')
+      alert('Please select a file first.')
       return;
     }
     else if(fv.MemNo==''|| fv.RefMemNo=='' || fv.Relation==''){
-      this.toaster.error('Please input all the required data.');
+      alert('Please input all the required data.');
       return;
     }
     this.MemberReferancePictureAuthorizationForm.value.MemNo = Number(this.MemberReferancePictureAuthorizationForm.value.MemNo);
@@ -217,12 +217,12 @@ export class MemberReferancePictureAuthorizationComponent implements OnInit {
     console.log(this.fileToUpload);
     this.accountingService.MemberRefPictureUpdateData(formData).pipe(first()).subscribe((x:any)=>{
       if(x==1){
-        this.toaster.success('Image uploaded successfully.');
+        alert('Image uploaded successfully.');
         this.ngOnInit();
         window.location.reload();
       }
       else{
-        this.toaster.error('Image didn\'t upload, something went wrong.');
+        alert('Image didn\'t upload, something went wrong.');
       }
     })
   }

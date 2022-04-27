@@ -102,7 +102,7 @@ export class LoanSettlementComponent implements OnInit, OnDestroy {
       .subscribe((data) => {
         this.spinner.hide();
         if (!data.Success) {
-          this.toaster.warning(data.Message);
+          alert(data.Message);
           this.loanSettlementForm.controls['MemberNo'].setValue('');
           return;
         }
@@ -117,7 +117,7 @@ export class LoanSettlementComponent implements OnInit, OnDestroy {
       this.loanSettlementForm.get('VoucherNo').value == '' &&
       !this.UserData.AutoVchflag
     ) {
-      this.toaster.warning('Please fill Voucher!');
+      alert('Please fill Voucher!');
       return;
     }
     this.spinner.show();
@@ -129,7 +129,7 @@ export class LoanSettlementComponent implements OnInit, OnDestroy {
       .subscribe((data) => {
         this.spinner.hide();
         if (!data.Success) {
-          this.toaster.warning(data.Message);
+          alert(data.Message);
           return;
         }
         document.getElementById(`TransactionTypeCode`).focus();
@@ -156,7 +156,7 @@ export class LoanSettlementComponent implements OnInit, OnDestroy {
       .subscribe((data) => {
         this.spinner.hide();
         if (!data.Success) {
-          this.toaster.warning(data.Message);
+          alert(data.Message);
           this.loanSettlementForm.controls['AccountTypeId'].setValue(0);
           this.loanSettlementForm.controls['AccountTypeCode'].setValue('');
           return;
@@ -199,7 +199,7 @@ export class LoanSettlementComponent implements OnInit, OnDestroy {
       .subscribe((data) => {
         this.spinner.hide();
         if (!data.Success) {
-          this.toaster.warning(data.Message);
+          alert(data.Message);
           this.loanSettlementForm.controls['TransactionTypeId'].setValue(0);
           this.loanSettlementForm.controls['TransactionTypeCode'].setValue('');
           return;
@@ -272,14 +272,14 @@ export class LoanSettlementComponent implements OnInit, OnDestroy {
 
   onUpdate(): void {
     if (this.loanSettlementForm.invalid) {
-      this.toaster.warning('Please fill all the required field!');
+      alert('Please fill all the required field!');
       return;
     }
     if (
       this.loanSettlementForm.get('VoucherNo').value == '' &&
       !this.UserData.AutoVchflag
     ) {
-      this.toaster.warning('Please fill Voucher!');
+      alert('Please fill Voucher!');
       return;
     }
     this.spinner.show();
@@ -291,10 +291,10 @@ export class LoanSettlementComponent implements OnInit, OnDestroy {
       .subscribe((data) => {
         this.spinner.hide();
         if (!data.Success) {
-          this.toaster.warning(data.Message);
+          alert(data.Message);
           return;
         }
-        this.toaster.success(data.Message);
+        alert(data.Message);
         location.reload();
       });
   }

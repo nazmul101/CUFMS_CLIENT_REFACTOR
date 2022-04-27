@@ -194,7 +194,7 @@ export class CashDepositComponent implements OnInit, OnDestroy {
           this.atyclass3 = false;
           this.atyclass4 = false;
           if (!data.Success) {
-            this.toaster.warning(data.Message);
+            alert(data.Message);
             return;
           }
           this.detailsData.DepositTransactions = data.DepositTransactions;
@@ -308,7 +308,7 @@ export class CashDepositComponent implements OnInit, OnDestroy {
         this.spinner.hide();
         if (!data.Success) {
           this.cashDepositForm.controls['OldAccountNo'].setValue('');
-          this.toaster.warning(data.Message);
+          alert(data.Message);
           return;
         }
         this.cashDepositForm.controls['MemberNo'].setValue(data.MemNo);
@@ -319,7 +319,7 @@ export class CashDepositComponent implements OnInit, OnDestroy {
           .subscribe((data) => {
             this.spinner.hide();
             if (!data.Success) {
-              this.toaster.warning(data.Message);
+              alert(data.Message);
               return;
             }
             this.detailsData = data;
@@ -343,7 +343,7 @@ export class CashDepositComponent implements OnInit, OnDestroy {
       .subscribe((data) => {
         this.spinner.hide();
         if (!data.Success) {
-          this.toaster.warning(data.Message);
+          alert(data.Message);
           return;
         }
         this.detailsData = data;
@@ -404,7 +404,7 @@ export class CashDepositComponent implements OnInit, OnDestroy {
       .pipe(takeUntil(this.destroy$))
       .subscribe((r) => {
         if (!r.Success) {
-          this.toaster.warning(r.Message);
+          alert(r.Message);
           return;
         }
         this.detailsData.DepositTransactions = r.Data;
@@ -429,7 +429,7 @@ export class CashDepositComponent implements OnInit, OnDestroy {
           this.ReloadRepositList(r.Data);
           setTimeout(()=> document.getElementById(`GLAccNo${i + 1}`).focus(),100)
         } else {
-          this.toaster.warning(r.Message);
+          alert(r.Message);
         }
       });
   }
@@ -448,7 +448,7 @@ export class CashDepositComponent implements OnInit, OnDestroy {
           this.ReloadRepositList(r.Data);
           setTimeout(()=> document.getElementById(`GLAccNo${i + 1}`).focus(),100)
         } else {
-          this.toaster.warning(r.Message);
+          alert(r.Message);
         }
       });
   }
@@ -465,7 +465,7 @@ export class CashDepositComponent implements OnInit, OnDestroy {
   modalNo() {
     this.showModal = false;
     this.cashDepositForm.controls['VoucherNo'].setValue('');
-    this.toaster.warning('Please Input Another Voucher No.');
+    alert('Please Input Another Voucher No.');
   }
 
   modalYes() {
@@ -510,7 +510,7 @@ export class CashDepositComponent implements OnInit, OnDestroy {
 
   onCreate(): void {
     if (this.cashDepositForm.invalid) {
-      this.toaster.warning('Please fill all the required field!');
+      alert('Please fill all the required field!');
       return;
     }
     this.cashDepositForm.controls['ModuleNo'].setValue(this.module);
@@ -525,10 +525,10 @@ export class CashDepositComponent implements OnInit, OnDestroy {
       .subscribe((data) => {
         this.spinner.hide();
         if (!data.Success) {
-          this.toaster.warning(data.Message);
+          alert(data.Message);
           return;
         }
-        this.toaster.success(data.Message);
+        alert(data.Message);
         setTimeout(() => {
           location.reload();
         }, 1000);
@@ -543,7 +543,7 @@ export class CashDepositComponent implements OnInit, OnDestroy {
   public getReportToken = () => {
     if(this.cashDepositForm.controls['MemberNo'].value=="")
     {
-      this.toaster.warning("Please Input Member Number!")
+      alert("Please Input Member Number!")
       return
     }
     this.spinner.show();

@@ -129,11 +129,11 @@ export class MemberPictureAuthorizationComponent implements OnInit {
     console.log(this.fileToUpload);
     this.accountingService.MemberPictureSubmitData(formData).pipe(first()).subscribe((x:any)=>{
       if(x==1){
-        this.toaster.success('Image uploaded successfully.');
+        alert('Image uploaded successfully.');
         this.ngOnInit();
       }
       else{
-        this.toaster.error('Image didn\'t upload, something went wrong.');
+        alert('Image didn\'t upload, something went wrong.');
       }
     })
   }
@@ -153,12 +153,12 @@ export class MemberPictureAuthorizationComponent implements OnInit {
     console.log(this.fileToUpload);
     this.accountingService.MemberPictureUpdateData(formData).pipe(first()).subscribe((x:any)=>{
       if(x==1){
-        this.toaster.success('Image uploaded successfully.');
+        alert('Image uploaded successfully.');
         this.ngOnInit();
         window.location.reload();
       }
       else{
-        this.toaster.error('Image didn\'t upload, something went wrong.');
+        alert('Image didn\'t upload, something went wrong.');
       }
     })
   }
