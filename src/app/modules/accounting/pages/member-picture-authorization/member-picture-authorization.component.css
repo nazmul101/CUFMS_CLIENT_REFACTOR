@@ -1,23 +1,19 @@
-.main-container {
-  padding: 25px;
-}
-
 .title {
-  background: #0069aa !important;
+  background: #6c757d !important;
   color: #fff;
   font-weight: 600;
-  padding: 8px !important;
+  padding: 2px;
 }
+
 
 .img__show img {
   height: 280px;
   width: 400px;
 }
 .btn {
-  padding: 8px 35px !important;
-  border-radius: 37px !important;
+  padding: 4px 35px !important;
   transition: 0.7s ease-in;
-  background: #0069aa;
+  background: #6dad4f;
   color: #fff;
   width: 200px;
   line-height: 1.4em;

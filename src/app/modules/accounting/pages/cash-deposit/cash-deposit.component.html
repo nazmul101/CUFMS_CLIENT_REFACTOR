@@ -1,13 +1,16 @@
 <app-main-wrapper [module]="module">
-  <form [formGroup]="cashDepositForm" class="form-horizontal" >
+  <form [formGroup]="cashDepositForm" class="form-horizontal">
     <div class="row">
       <div class="col-xl-8 col-md-8">
-        <div class="card">
-          <div class="card-header bg-primary">
+        <p class="bg-primary text-center text-light bg-secondary title">
+          Cash Transaction - DEPOSIT
+        </p>
+        <div class="card first__part">
+          <!-- <div class="card-header bg-primary">
             <h4 class="card-title text-white mb-0">
               Cash Transaction - DEPOSIT
             </h4>
-          </div>
+          </div> -->
           <div class="card-body">
             <div class="form-group row">
               <label class="col-md-3 col-form-label">A/C Type:</label>
@@ -40,7 +43,7 @@
               </div>
             </div>
 
-            <div class="form-group row" >
+            <div class="form-group row">
               <label class="col-md-3 col-form-label">Member No. :<span class="text-danger">*</span></label>
               <div class="col-md-2">
                 <input id="MemberNo" type="text" class="form-control" formControlName="MemberNo"
@@ -49,24 +52,12 @@
               <label class="col-md-4 col-form-label">{{
                 detailsData.MemberName
                 }}</label>
-<<<<<<< HEAD
-                <div>
-                  <button class="btn btn-success" type="button" (click)="getReportToken()">
-                      View Transactions
-                    </button>
-                </div>
-=======
->>>>>>> c2745116340cc5e9b2045364177c325f33a44412
-
-            </div>
-
-            <!-- <div class="form-group row">
               <div>
-                <button class="btn btn-success" (click)="getReportToken()">
-                    View Transactions
-                  </button>
+                <button class="btn btn-primary" type="button" (click)="getReportToken()">
+                  View Transactions
+                </button>
               </div>
-              </div> -->
+            </div>
 
             <div class="form-group row">
               <label *ngIf="!UserData?.AutoVchflag" class="col-md-3 col-form-label">Voucher No. :<span
@@ -184,8 +175,8 @@
                   <input type="text" class="form-control" disabled formControlName="RefundAmount" />
                 </div>
               </div>
-              <div class="col-md-2">
-                <button type="button" class="btn btn-primary" (click)="onCreate()">
+              <div class="col-md-2 btns">
+                <button type="button" class="btn btn_1" (click)="onCreate()">
                   Update
                 </button>
               </div>
@@ -194,10 +185,13 @@
         </div>
       </div>
       <div class="col-xl-4 col-md-4">
+        <p class="bg-primary text-center text-light bg-secondary title">
+          A/C Information
+        </p>
         <div class="card">
-          <div class="card-header bg-primary">
+          <!-- <div class="card-header bg-primary">
             <h4 class="card-title text-white mb-0">A/C Information</h4>
-          </div>
+          </div> -->
           <div class="card-body">
             <div class="form-group row">
               <label class="col-md-6 col-form-label">Account No. :</label>
@@ -444,4 +438,10 @@
 
 
   </form>
+
+  <div class="holds-the-iframe">
+    <iframe [src]="iFrameUrl" *ngIf="displayIFrame" class="iframeStyle" id="reportIFrame" scrolling="no">
+      >
+    </iframe>
+  </div>
 </app-main-wrapper>

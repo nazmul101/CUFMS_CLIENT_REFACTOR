@@ -78,7 +78,7 @@ export class CsVerifyDailyTransactionComponent implements OnInit {
         this.itemType = item.FuncOptDesc;
       }
       else{
-        this.toastr.error(x.Message, "Error");
+        alert(x.Message);
       }
     }, err => {
     });
@@ -86,11 +86,11 @@ export class CsVerifyDailyTransactionComponent implements OnInit {
   verifyData(){
     this.csVerifyDailyTrnService.VerifyData(this.voucherNo, this.transactionDate).pipe(first()).subscribe((x: any) => {
       if(x==1){
-        this.toastr.success("Data Verified Successfully.!", "Success");
+        alert("Data Verified Successfully.!");
         this.ngOnInit();
       }
       else{
-        this.toastr.error("Data Verified not possible.!", "Error");
+        alert("Data Verified not possible.!");
       }     
     }, err => {
     });

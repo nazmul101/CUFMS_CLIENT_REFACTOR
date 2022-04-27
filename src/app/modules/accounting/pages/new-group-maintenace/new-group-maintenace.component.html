@@ -1,10 +1,15 @@
 <app-accounting-wrapper>
-  <form  novalidate [formGroup]="GroupCodeForm" class="mx-auto mt-3 border col-md-12 main-container">
-    <p class="bg-dark title">
-      Group Code Maintenance</p>
-    <div class="form-row mx-auto">
-      <label>Group Code :</label>
-      <div class="form-group col-md-4">
+  <form
+    novalidate
+    [formGroup]="GroupCodeForm"
+    class="mx-auto border col-md-8 pb-3"
+  >
+    <p class="bg-primary text-center text-light bg-secondary title">
+      Group Code Maintenance
+    </p>
+    <div class="form-row">
+      <label class="col-md-2">Group Code :</label>
+      <div class="form-group col-md-2">
         <input
           type="text"
           class="form-control"
@@ -13,121 +18,120 @@
           name="RegNo"
           (focusout)="changeSelectValue($event)"
         />
-
       </div>
-      <div class="form-group col-md-4">
+      <div class="form-group col-md-3">
         <select
           formControlName="Regdesc"
-          class="form-control pt-1 ml-2"
+          class="form-control pt-0"
           (change)="selectChangeHandler($event)"
         >
-        <option value="0">-Select-</option>
-        <option *ngFor="let item of collectorList" [value]="item.RegNo">
-          {{ item.RegName }}
-        </option>
+          <option value="0">-Select-</option>
+          <option *ngFor="let item of collectorList" [value]="item.RegNo">
+            {{ item.RegName }}
+          </option>
         </select>
       </div>
     </div>
     <div class="form-row">
-      <label for="inputDesc">Group Name:</label>
-      <div class="pl-2 form-group col-md-4">
+      <label for="inputDesc" class="col-md-2">Group Name:</label>
+      <div class="form-group col-md-5">
         <input
           type="text"
           formControlName="RegName"
-          class="form-control ml-2 desc-input"
+          class="form-control"
           id="inputDesc"
         />
       </div>
     </div>
     <div class="form-row">
-      <label for="inputDesc">Address Line1:</label>
-      <div class="pl-2 form-group col-md-4">
+      <label for="inputDesc" class="col-md-2">Address Line1:</label>
+      <div class="form-group col-md-5">
         <input
           type="text"
           formControlName="AddressL1"
-          class="form-control desc-input"
+          class="form-control"
           id="inputDesc"
         />
       </div>
     </div>
     <div class="form-row">
-      <label for="inputDesc">Address Line2:</label>
-      <div class="pl-2 form-group col-md-4">
+      <label for="inputDesc" class="col-md-2">Address Line2:</label>
+      <div class="form-group col-md-5">
         <input
           type="text"
           formControlName="AddressL2"
-          class="form-control desc-input"
+          class="form-control"
           id="inputDesc"
         />
       </div>
     </div>
     <div class="form-row">
-      <label for="inputDesc">Address Line3:</label>
-      <div class="pl-2 form-group col-md-4">
+      <label for="inputDesc" class="col-md-2">Address Line3:</label>
+      <div class="form-group col-md-5">
         <input
           type="text"
           formControlName="AddressL3"
-          class="form-control desc-input"
+          class="form-control"
           id="inputDesc"
         />
       </div>
     </div>
     <div class="form-row">
-      <label for="inputDesc" class="col-md-1 mt-1">Division:</label>
-      <div class=" form-group col-md-2">
+      <label for="inputDesc" class="col-md-2">Division:</label>
+      <div class="form-group col-md-2">
         <select
           formControlName="Division"
-          class="form-control pt-1"
+          class="form-control pt-0"
           (change)="sentDiviCode()"
         >
-        <option *ngFor="let item of divisionList" [value]="item.DivisionCode">
+          <option *ngFor="let item of divisionList" [value]="item.DivisionCode">
             {{ item.DivisionDescription }}
           </option>
         </select>
       </div>
 
       <label for="inputDesc" class="ml-4 mt-1">District:</label>
-      <div class="pl-2 form-group col-md-2">
+      <div class="form-group col-md-2 ml-3">
         <select
           formControlName="District"
-          class="form-control pt-1"
-          (change)= "getUpizila()"
+          class="form-control pt-0"
+          (change)="getUpizila()"
         >
-        <option value="0">-Select-</option>
-        <option *ngFor="let item of districtList" [value]="item.DistrictCode">
-          {{ item.DestrictDiscription }}
-        </option>
+          <option value="0">-Select-</option>
+          <option *ngFor="let item of districtList" [value]="item.DistrictCode">
+            {{ item.DestrictDiscription }}
+          </option>
         </select>
       </div>
-      <label for="inputDesc" class="ml-3 mt-1">Upazila:</label>
-      <div class="pl-2 form-group col-md-2">
+    </div>
+    <div class="form-row">
+      <label for="inputDesc" class="col-md-2">Upazila:</label>
+      <div class="form-group col-md-2">
         <select
           formControlName="UpZila"
-          class="form-control pt-1"
-          (change)= "getThana()"
+          class="form-control pt-0"
+          (change)="getThana()"
         >
-        <option value="0">-Select-</option>
-        <option *ngFor="let item of upzilaList" [value]="item.UpzilaCode">
-          {{ item.UpzilaDescription }}
-        </option>
+          <option value="0">-Select-</option>
+          <option *ngFor="let item of upzilaList" [value]="item.UpzilaCode">
+            {{ item.UpzilaDescription }}
+          </option>
         </select>
       </div>
-      <label for="inputDesc" class="ml-3 mt-1">Thana:</label>
-      <div class="pl-2 form-group col-md-2">
-        <select
-          formControlName="Thana"
-          class="form-control pt-1"
-        >
-        <option value="0">-Select-</option>
-        <option *ngFor="let item of thanaList" [value]="item.ThanaCode">
-          {{ item.ThanaDescription }}
-        </option>
+      <label for="inputDesc" class="ml-4 mt-1">Thana:</label>
+      <div class="form-group col-md-2 ml-4">
+        <select formControlName="Thana" class="form-control pt-0">
+          <option value="0">-Select-</option>
+          <option *ngFor="let item of thanaList" [value]="item.ThanaCode">
+            {{ item.ThanaDescription }}
+          </option>
         </select>
       </div>
     </div>
-    <div class="col-md-3 mx-auto mt-5">
-      <button type="button"  class="btn mt-3" (click)="saveOrUpdate()">{{ submitButtonText }}</button>
+    <div class="col-md-6">
+      <button type="button" class="btn mt-3" (click)="saveOrUpdate()">
+        {{ submitButtonText }}
+      </button>
     </div>
-
   </form>
 </app-accounting-wrapper>

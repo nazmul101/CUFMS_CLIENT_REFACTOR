@@ -71,7 +71,7 @@ export class ModifyChartOfAccountComponent implements OnInit {
       this.ModifyChartOfAccount.controls['Msic'].setValue(x.MsicAcc);
       this.ModifyChartOfAccount.controls['Status'].setValue(x.Status);
       if (!x.Success) {
-        this.toaster.warning(x.Message);
+        alert(x.Message);
         this.initializeForm()
       }
     }, err => {
@@ -99,9 +99,9 @@ export class ModifyChartOfAccountComponent implements OnInit {
       this.spinner.hide();
       this.initializeForm();
       if (x.Success) {
-        this.toaster.success(x.Message);
+        alert(x.Message);
       } else {
-        this.toaster.success(x.Message);
+        alert(x.Message);
       }
 
       console.log('update res===', x);

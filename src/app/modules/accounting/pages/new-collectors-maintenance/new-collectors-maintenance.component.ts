@@ -277,10 +277,10 @@ export class NewCollectorsMaintenanceComponent implements OnInit {
         (x: any[]) => {
           console.log("This is seleted code", this.selectedCode);
           if(this.submitButtonText == 'Submit'){
-            this.toastr.success('Data Inserted !', 'Success');
+            alert('Data Inserted !');
           }
           else{
-            this.toastr.success('Data Updated !', 'Success');
+            alert('Data Updated !');
           }
           console.log('This is response', x);
           this.initializeForm();

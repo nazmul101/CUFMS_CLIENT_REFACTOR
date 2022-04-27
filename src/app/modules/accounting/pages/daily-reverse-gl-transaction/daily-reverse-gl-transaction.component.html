@@ -1,8 +1,8 @@
 <app-main-wrapper [module]="module">
 
     <form [formGroup]='DailyReverseGlTrnForm'>
-        <div class="mx-auto mt-1 mt-5 border col-md-7 main-container">
-            <div class="mt-1 bg-dark title row-md-12 d-flex">
+        <div class="mx-auto border col-md-7">
+            <div class="bg-dark title row-md-12 d-flex">
                 <div class="col-md-9">GL Daily Reverse Transaction</div>
             </div>
 
@@ -12,13 +12,13 @@
                     <td>
                         <input type="text" formControlName="VoucherNo" class="form-control mt-0 pt-0">
                     </td>
-                    <td><button  type="button" (click)="onSearch()"  [disabled]="!searchBtnDis" class="btn">Search</button></td>
+                    <td><button  type="button" (click)="onSearch()"  [disabled]="!searchBtnDis" class="btn btn-success">Search</button></td>
                 </tr>
             </table>
 
             <div class="buttons mx-auto d-flex justify-content-center mt-3">
                 <button *ngIf="showDelete" type="button" (click)="onDelete()" class="btn">Reverse</button>
-                <button type="button" (click)="exitPage()" class="btn ml-5" >Exit</button>
+                <!-- <button type="button" (click)="exitPage()" class="btn ml-5" >Exit</button> -->
             </div>
 
             <div *ngIf="showOk" class="mt-3 pt-3">
@@ -29,7 +29,7 @@
             </div>
         </div>
     </form>
-    <div *ngIf="DataList.length != 0" class="mx-auto mt-1 mt-5 col-md-7 set-height">
+    <div *ngIf="DataList.length != 0" class="mx-auto mt-1 col-md-7 set-height">
         <table id="Data" class="col-md-12">
             <tr>
                 <th>Vch. No</th>

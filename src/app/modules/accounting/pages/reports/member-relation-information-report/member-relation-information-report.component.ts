@@ -44,8 +44,8 @@ export class MemberRelationInformationReportComponent
     public datepipe: DatePipe,
     private loanInfoReportService: LoanInfoReportService
   ) {
-    // this.reportModel.ReportName = 'MemberStatementByDate';
-    this.reportModel.ReportName = 'MemberRelationReport';
+    //this.reportModel.ReportName = 'MemberRelationReport';
+    this.reportModel.ReportName = 'rptMemberRelationReport';
 
     this.reportModel.Values = [];
   }
@@ -179,9 +179,8 @@ export class MemberRelationInformationReportComponent
   };
 
   private setIframe = (x: any) => {
-
     var iFramePath = environment.reportUrl + 'id=' + x.id + '&token=' + x.token;
 
-    window.open(iFramePath,"_blank");
+    window.open(iFramePath, '_blank');
   };
 }

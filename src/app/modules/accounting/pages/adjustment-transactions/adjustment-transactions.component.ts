@@ -120,7 +120,7 @@ export class AdjustmentTransactionsComponent implements OnInit, OnDestroy {
         this.spinner.hide();
         if (!data.Success) {
           this.adjustmentForm.controls['OldAccountNo'].setValue('');
-          this.toaster.warning(data.Message);
+          alert(data.Message);
           return;
         }
         this.adjustmentForm.controls['MemberNo'].setValue(data.MemNo);
@@ -141,7 +141,7 @@ export class AdjustmentTransactionsComponent implements OnInit, OnDestroy {
               this.accountDetailsData.OldAccountNo
             );
             if (!data.Success) {
-              this.toaster.warning(data.Message);
+              alert(data.Message);
             }
           });
       });
@@ -165,7 +165,7 @@ export class AdjustmentTransactionsComponent implements OnInit, OnDestroy {
           this.accountDetailsData.OldAccountNo
         );
         if (!data.Success) {
-          this.toaster.warning(data.Message);
+          alert(data.Message);
         }
       });
   }
@@ -179,7 +179,7 @@ export class AdjustmentTransactionsComponent implements OnInit, OnDestroy {
       .subscribe((data) => {
         this.spinner.hide();
         if (!data.Success) {
-          this.toaster.warning(data.Message);
+          alert(data.Message);
           this.adjustmentForm.controls['VoucherNo'].setValue('');
         }
       });
@@ -213,7 +213,7 @@ export class AdjustmentTransactionsComponent implements OnInit, OnDestroy {
         );
 
         if (!data.Success) {
-          this.toaster.warning(data.Message);
+          alert(data.Message);
           this.adjustmentForm.controls['AccountTypeId'].setValue(0);
           this.adjustmentForm.controls['AccountTypeCode'].setValue('');
         }
@@ -240,7 +240,7 @@ export class AdjustmentTransactionsComponent implements OnInit, OnDestroy {
       .subscribe((data) => {
         this.spinner.hide();
         if (!data.Success) {
-          this.toaster.warning(data.Message);
+          alert(data.Message);
           return;
         }
         if (fValue.TransactionTypeCode != 3) {
@@ -319,7 +319,7 @@ export class AdjustmentTransactionsComponent implements OnInit, OnDestroy {
         this.spinner.hide();
         this.transactionList = data.Transactions;
         if (!data.Success) {
-          this.toaster.warning(data.Message);
+          alert(data.Message);
           return;
         }
         this.ReloadTransactions(data.Transactions);
@@ -404,7 +404,7 @@ export class AdjustmentTransactionsComponent implements OnInit, OnDestroy {
 
   onUpdate(): void {
     if (this.adjustmentForm.invalid) {
-      this.toaster.warning('Please fill all the required field!');
+      alert('Please fill all the required field!');
       return;
     }
     this.spinner.show();
@@ -416,10 +416,10 @@ export class AdjustmentTransactionsComponent implements OnInit, OnDestroy {
       .subscribe((data) => {
         this.spinner.hide();
         if (!data.Success) {
-          this.toaster.warning(data.Message);
+          alert(data.Message);
           return;
         }
-        this.toaster.success(data.Message);
+        alert(data.Message);
         setTimeout(() => {
           location.reload();
         }, 3000);

@@ -41,7 +41,7 @@ export class PaymentTransactionWithdrawalComponent
   implements OnInit, OnDestroy
 {
   paymentWithdrawalForm: FormGroup;
-  module:string = "1";
+  module: string = '1';
   private destroy$: Subject<void> = new Subject<void>();
 
   public viewData: WithdrawalInputHelpViewModel =
@@ -70,7 +70,7 @@ export class PaymentTransactionWithdrawalComponent
     private aService: AccountingService,
     private imageService: ImageProcessingService,
     private store: Store,
-    private route: ActivatedRoute,
+    private route: ActivatedRoute
   ) {
     this.detailsData = {
       Success: true,
@@ -78,30 +78,41 @@ export class PaymentTransactionWithdrawalComponent
   }
 
   getResolvedUrl(route: ActivatedRouteSnapshot): string {
-    let url = route.pathFromRoot.map((v) => v.url.map((segment) => segment.toString()).join('/')).join('/');
+    let url = route.pathFromRoot
+      .map((v) => v.url.map((segment) => segment.toString()).join('/'))
+      .join('/');
     const queryParam = route.queryParamMap;
     if (queryParam.keys.length > 0) {
-      url += '?' + queryParam.keys.map(key => queryParam.getAll(key).map(value => key + '=' + value).join('&')).join('&');
+      url +=
+        '?' +
+        queryParam.keys
+          .map((key) =>
+            queryParam
+              .getAll(key)
+              .map((value) => key + '=' + value)
+              .join('&')
+          )
+          .join('&');
     }
     return this.getModuleName(url);
   }
-  getModuleName(urlData:any){
-    console.log(urlData)
+  getModuleName(urlData: any) {
+    console.log(urlData);
     var result = '';
-    for(var i=1;i<urlData.length;i++){
-      if(urlData[i]=='/') return result;
-      result+=urlData[i];
+    for (var i = 1; i < urlData.length; i++) {
+      if (urlData[i] == '/') return result;
+      result += urlData[i];
     }
   }
 
   ngOnInit(): void {
     var urlData = this.getResolvedUrl(this.route.snapshot);
-    if(urlData=='booth') this.module = '3'
-    else if(urlData=='accounting') this.module = '1';
+    if (urlData == 'booth') this.module = '3';
+    else if (urlData == 'accounting') this.module = '1';
 
-    this.store.pipe(select(getUserInfo)).subscribe((userInfo: UserInfo)=>{
-      this.UserData = userInfo
-    })
+    this.store.pipe(select(getUserInfo)).subscribe((userInfo: UserInfo) => {
+      this.UserData = userInfo;
+    });
     this.initializeForm();
     this.getInputHelp();
   }
@@ -218,10 +229,14 @@ export class PaymentTransactionWithdrawalComponent
       this.paymentWithdrawalForm,
       this.viewData
     ).setTransactionType(value);
-    if((value == 1 || value == 3) && this.UserData.AutoVchflag) this.onVoucherChange();
-    if((value == 1 || value == 3) && !this.UserData.AutoVchflag) document.getElementById(`VoucherOrChqNo`).focus();
-    if(value == 47) setTimeout(()=>document.getElementById(`BankCode`).focus(),100);
-    if(value == 48) setTimeout(()=>document.getElementById(`BankChequeNo`).focus(),100);
+    if ((value == 1 || value == 3) && this.UserData.AutoVchflag)
+      this.onVoucherChange();
+    if ((value == 1 || value == 3) && !this.UserData.AutoVchflag)
+      document.getElementById(`VoucherOrChqNo`).focus();
+    if (value == 47)
+      setTimeout(() => document.getElementById(`BankCode`).focus(), 100);
+    if (value == 48)
+      setTimeout(() => document.getElementById(`BankChequeNo`).focus(), 100);
   }
 
   onOldAccNoChange(): void {
@@ -238,7 +253,7 @@ export class PaymentTransactionWithdrawalComponent
         this.spinner.hide();
         if (!data.Success) {
           this.paymentWithdrawalForm.controls['OldAccountNo'].setValue('');
-          this.toaster.warning(data.Message);
+          alert(data.Message);
           return;
         }
         this.paymentWithdrawalForm.controls['MemberNo'].setValue(data.MemNo);
@@ -295,7 +310,7 @@ export class PaymentTransactionWithdrawalComponent
       .subscribe((data) => {
         this.spinner.hide();
         if (!data.Success) {
-          this.toaster.warning(data.Message);
+          alert(data.Message);
           this.paymentWithdrawalForm.controls['MemberNo'].setValue('');
           return;
         }
@@ -339,7 +354,7 @@ export class PaymentTransactionWithdrawalComponent
     this.paymentWithdrawalForm.controls['BankCode'].setValue(
       item != null ? item.Id.toString() : ''
     );
-    if(this.UserData.AutoVchflag) this.onVoucherChange();
+    if (this.UserData.AutoVchflag) this.onVoucherChange();
     document.getElementById(`VoucherOrChqNo`).focus();
   }
 
@@ -365,7 +380,7 @@ export class PaymentTransactionWithdrawalComponent
       .subscribe((data: any) => {
         this.spinner.hide();
         if (!data.Success) {
-          this.toaster.warning(data.Message);
+          alert(data.Message);
           this.Transactions.removeAt(0);
           fValue.Transactions.forEach((x) => {
             x.TrnAmount = 0;
@@ -407,11 +422,11 @@ export class PaymentTransactionWithdrawalComponent
       this.paymentWithdrawalForm.get('VoucherOrChqNo').value == '' &&
       !this.UserData.AutoVchflag
     ) {
-      this.toaster.warning('Please fill Voucher!');
+      alert('Please fill Voucher!');
       return;
     }
     if (this.paymentWithdrawalForm.invalid) {
-      this.toaster.warning('Please fill all the required field!');
+      alert('Please fill all the required field!');
       return;
     }
     if (this.availableAmount > this.ledgerBalance) {
@@ -425,10 +440,10 @@ export class PaymentTransactionWithdrawalComponent
         .subscribe((data) => {
           this.spinner.hide();
           if (!data.Success) {
-            this.toaster.warning(data.Message);
+            alert(data.Message);
             return;
           }
-          this.toaster.success(data.Message);
+          alert(data.Message);
           setTimeout(() => {
             location.reload();
           }, 3000);
@@ -451,7 +466,7 @@ export class PaymentTransactionWithdrawalComponent
       .subscribe((data: any) => {
         this.spinner.hide();
         if (!data.Success) {
-          this.toaster.warning(data.Message);
+          alert(data.Message);
           this.paymentWithdrawalForm.controls['VoucherNo'].setValue('');
           return;
         }

@@ -68,7 +68,7 @@ export class GlVerifyDailyTransactionComponent implements OnInit {
         this.vchLoadData(item);
       }
       else{
-        this.toastr.error(x.Message, "Error");
+        alert(x.Message);
       }
     }, err => {
     });
@@ -89,11 +89,11 @@ export class GlVerifyDailyTransactionComponent implements OnInit {
   verifyData(){
     this.budgetParameterService.GLViewDailyTrnVerifyData(this.voucherNo).pipe(first()).subscribe((x: any) => {
       if(x==1){
-        this.toastr.success("Data Verified Successfully.!", "Success");
+        alert("Data Verified Successfully.!");
         this.ngOnInit();
       }
       else{
-        this.toastr.error("Data Verified not possible.!", "Error");
+        alert("Data Verified not possible.!");
       }     
     }, err => {
     });

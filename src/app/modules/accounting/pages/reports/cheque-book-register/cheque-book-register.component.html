@@ -1,4 +1,4 @@
-<app-main-wrapper [module]="module">
+<app-accounting-wrapper>
   <form
     [formGroup]="ChequeBookReportByGroupForm"
     class="mx-auto mt-1 mt-5 border col-md-7 main-container"
@@ -145,13 +145,5 @@
       </button>
     </div>
   </form>
-  <iframe
-    [src]="iFrameUrl"
-    *ngIf="displayIFrame"
-    class="iframeStyle"
-    id="reportIFrame"
-    scrolling="no"
-  >
-    >
-  </iframe>
-</app-main-wrapper>
+  
+</app-accounting-wrapper>
