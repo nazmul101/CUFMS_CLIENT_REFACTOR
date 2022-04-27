@@ -7,11 +7,12 @@
             </div>
             <label class="col-md-3 col-form-label">	Report Head </label>
             <div class="col-md-5">
-                <select class="form-control" formControlName="AllReportHeadDdl">
+                <select class="form-control" formControlName="AllReportHeadDdl" (change)="ReportDdlChange()">
             <option value="0">-Select-</option>
             <option
               *ngFor="let item of pageLoadModel.AllReportHeadDropdown"
               [value]="item.Id"
+           
             >
               {{ item.Description }}
             </option>
