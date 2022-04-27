@@ -151,28 +151,28 @@ export class GeneralJournalTransactionComponent implements OnInit {
   selectChangeHandler(event:any){
     let selectedCode = this.GvDepositTransInformation.find(x=>x.GLAccNo==event.target.value);
     if(this.grneralJournalTransactionForm.value.TransactionType=="0"){
-      this.toaster.error("Please Select Transaction Type", "Error");
+      alert("Please Select Transaction Type");
       this.grneralJournalTransactionForm.controls['GLCodeDropDown'].setValue('0');
     }
     else if(this.grneralJournalTransactionForm.value.TransactionType=="48"){
       if(this.grneralJournalTransactionForm.value.BankType=="0"){
-        this.toaster.error("Please Select Bank Code", "Error");
+        alert("Please Select Bank Code");
         this.grneralJournalTransactionForm.controls['GLCodeDropDown'].setValue('0');
       }
       else if(this.grneralJournalTransactionForm.value.ChequeNo==""){
-        this.toaster.error("Please Enter Cheque No", "Error");
+        alert("Please Enter Cheque No");
         this.grneralJournalTransactionForm.controls['GLCodeDropDown'].setValue('0');
       }
       else if(this.grneralJournalTransactionForm.value.ChequeDescription==""){
-        this.toaster.error("Please Enter Cheque Description", "Error");
+        alert("Please Enter Cheque Description");
         this.grneralJournalTransactionForm.controls['GLCodeDropDown'].setValue('0');
       }
       else if(this.grneralJournalTransactionForm.value.VoucherNo=="" && this.showVoucher==true){
-        this.toaster.error("Please Enter Voucher No", "Error");
+        alert("Please Enter Voucher No");
         this.grneralJournalTransactionForm.controls['GLCodeDropDown'].setValue('0');
       }
       else if(this.grneralJournalTransactionForm.value.BankType==event.target.value){
-        this.toaster.error("Not Allowed Bank GL Code", "Error");
+        alert("Not Allowed Bank GL Code");
         this.grneralJournalTransactionForm.controls['GLCodeDropDown'].setValue('0');
       }
       else if(selectedCode){
@@ -180,7 +180,7 @@ export class GeneralJournalTransactionComponent implements OnInit {
           this.addToTable(event);
         }
         else{
-          this.toaster.error("Duplicate GL Code", "Error");
+          alert("Duplicate GL Code");
           this.grneralJournalTransactionForm.controls['GLCodeDropDown'].setValue('0');
         }
       }
@@ -190,7 +190,7 @@ export class GeneralJournalTransactionComponent implements OnInit {
             this.addToTable(event);
           }
           else{
-            this.toaster.error("Duplicate GL Code", "Error");
+            alert("Duplicate GL Code");
             this.grneralJournalTransactionForm.controls['GLCodeDropDown'].setValue('0');
           }
         }
@@ -200,7 +200,7 @@ export class GeneralJournalTransactionComponent implements OnInit {
       }
     }
     else if(this.grneralJournalTransactionForm.value.VoucherNo=="" && this.showVoucher==true){
-      this.toaster.error("Please Enter Voucher No", "Error");
+      alert("Please Enter Voucher No");
       this.grneralJournalTransactionForm.controls['GLCodeDropDown'].setValue('0');
     }
     else{
@@ -209,7 +209,7 @@ export class GeneralJournalTransactionComponent implements OnInit {
             this.addToTable(event);
           }
           else{
-            this.toaster.error("Duplicate GL Code", "Error");
+            alert("Duplicate GL Code");
             this.grneralJournalTransactionForm.controls['GLCodeDropDown'].setValue('0');
           }
         }
@@ -222,37 +222,37 @@ export class GeneralJournalTransactionComponent implements OnInit {
   GlAccNoChangeHandler(event:any,i:number,item:FormGroup){
     if(!event.target.value) return;
     if(this.grneralJournalTransactionForm.value.TransactionType=="0"){
-      this.toaster.error("Please Select Transaction Type", "Error");
+      alert("Please Select Transaction Type");
       this.grneralJournalTransactionForm.controls['GLCodeDropDown'].setValue('0');
       return;
     } else if(this.grneralJournalTransactionForm.value.TransactionType=="48"){
         if(this.grneralJournalTransactionForm.value.BankType=="0"){
-          this.toaster.error("Please Select Bank Code", "Error");
+          alert("Please Select Bank Code");
           this.grneralJournalTransactionForm.controls['GLCodeDropDown'].setValue('0');
           return;
         }
         else if(this.grneralJournalTransactionForm.value.ChequeNo==""){
-          this.toaster.error("Please Enter Cheque No", "Error");
+          alert("Please Enter Cheque No");
           this.grneralJournalTransactionForm.controls['GLCodeDropDown'].setValue('0');
           return;
         }
         else if(this.grneralJournalTransactionForm.value.ChequeDescription==""){
-          this.toaster.error("Please Enter Cheque Description", "Error");
+          alert("Please Enter Cheque Description");
           this.grneralJournalTransactionForm.controls['GLCodeDropDown'].setValue('0');
           return;
         }
         else if(this.grneralJournalTransactionForm.value.VoucherNo=="" && this.showVoucher==true){
-          this.toaster.error("Please Enter Voucher No", "Error");
+          alert("Please Enter Voucher No");
           this.grneralJournalTransactionForm.controls['GLCodeDropDown'].setValue('0');
           return;
         }
         else if(this.grneralJournalTransactionForm.value.BankType==event.target.value){
-          this.toaster.error("Not Allowed Bank GL Code", "Error");
+          alert("Not Allowed Bank GL Code");
           this.grneralJournalTransactionForm.controls['GLCodeDropDown'].setValue('0');
           return;
         }
     } else if(this.grneralJournalTransactionForm.value.VoucherNo=="" && this.showVoucher==true){
-      this.toaster.error("Please Enter Voucher No", "Error");
+      alert("Please Enter Voucher No");
       this.grneralJournalTransactionForm.controls['GLCodeDropDown'].setValue('0');
       return;
     }
@@ -263,7 +263,7 @@ export class GeneralJournalTransactionComponent implements OnInit {
     }else if(event.target.value.length == 8){
       selectedCode = this.GLCodeDropDown.find(x=> x.GLAccNo == event.target.value);
     }else{
-      if(!event.target.value) this.toaster.error('Invalid GL Code!', 'Error');
+      if(!event.target.value) alert('Invalid GL Code!');
       return;
     }
     this.VoucherList = this.grneralJournalTransactionForm.get('VoucherList') as FormArray;
@@ -322,7 +322,7 @@ export class GeneralJournalTransactionComponent implements OnInit {
     }
     else{
       if(event.target.value!="0"){
-        this.toaster.error("Please enter a valid Transaction Type", "Error");
+        alert("Please enter a valid Transaction Type");
       }
       else{
         this.grneralJournalTransactionForm.controls['TransactionType'].setValue(event.target.value);
@@ -334,7 +334,7 @@ export class GeneralJournalTransactionComponent implements OnInit {
 
   onChangeDesc(i:number,x:FormGroup){
     if(x.value.TrnDesc==""){
-      this.toaster.error("Please give the description", "Error");
+      alert("Please give the description");
     }
     else{
       if(x.value.GLDebitAmt!=""){
@@ -378,11 +378,11 @@ export class GeneralJournalTransactionComponent implements OnInit {
       return;
     }
     if(this.grneralJournalTransactionForm.value.VoucherList[i].TrnDesc==""){
-      this.toaster.error("Please give the description", "Error");
+      alert("Please give the description");
     }
     else if(i!=0){
       if((this.grneralJournalTransactionForm.value.VoucherList[i-1].GLDebitAmt==0 || this.grneralJournalTransactionForm.value.VoucherList[i-1].GLDebitAmt=="") && this.grneralJournalTransactionForm.value.TransactionType!="3"){
-        this.toaster.error("Not Allowed Debit Transaction", "Error");
+        alert("Not Allowed Debit Transaction");
         this.reshapeData(i,1);
       }
       else{
@@ -401,13 +401,13 @@ export class GeneralJournalTransactionComponent implements OnInit {
     }
     var item = x.value as GvDepositTrnInfoModel;
     if(this.grneralJournalTransactionForm.value.VoucherList[i].TrnDesc==""){
-      this.toaster.error("Please give the description", "Error");
+      alert("Please give the description");
     }
     else if(i!=0){
       console.log("coming here");
       console.log(this.grneralJournalTransactionForm.value.VoucherList[i].GLCreditAmt);
       if((this.grneralJournalTransactionForm.value.VoucherList[i-1].GLCreditAmt=="0" || this.grneralJournalTransactionForm.value.VoucherList[i-1].GLCreditAmt=="") && this.grneralJournalTransactionForm.value.TransactionType!="3"){
-        this.toaster.error("Not Allowed Credit Transaction", "Error");
+        alert("Not Allowed Credit Transaction");
         this.reshapeData(i,2);
       }
       else{
@@ -462,7 +462,7 @@ export class GeneralJournalTransactionComponent implements OnInit {
       this.grneralJournalTransactionForm.controls['BankType'].setValue(event.target.value);
     }
     else{
-      this.toaster.error("Please enter a valid Bank Type", "Error");
+      alert("Please enter a valid Bank Type");
     }
   }
 
@@ -484,11 +484,11 @@ export class GeneralJournalTransactionComponent implements OnInit {
     console.log(this.module);
     this.generalJournalTrnService.generalJournalFinalUpdateData(this.grneralJournalTransactionForm.value).pipe(first()).subscribe((x:any)=>{
       if(x.Success){
-        this.toaster.success(x.Message, "Success");
+        alert(x.Message);
         this.ngOnInit();
       }
       else{
-        this.toaster.error("Data did not updated.", "Error");
+        alert("Data did not updated.");
       }
     })
   }
