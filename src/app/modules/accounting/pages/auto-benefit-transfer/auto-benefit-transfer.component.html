@@ -1,12 +1,15 @@
 <app-accounting-wrapper>
   <form [formGroup]="AutoBenefitTransferForm">
-    <div class="mx-auto mt-1 mt-5 border col-md-5 main-container">
-      <p class="mt-1 bg-dark title">Auto Benefit Processing</p>
+    <div class="mx-auto border col-md-8">
+      <p class="bg-dark title">Auto Benefit Processing</p>
       <div class="form-row">
         <label class="col-md-2 col-form-label">Account Type:</label>
-        <div class="form-group col-md-10">
-          <select formControlName="SelectedAccountType" (change)="selectAccountTypeChangeHandler($event)"
-            class="form-control">
+        <div class="form-group col-md-5">
+          <select
+            formControlName="SelectedAccountType"
+            (change)="selectAccountTypeChangeHandler($event)"
+            class="form-control"
+          >
             <option value="0">-Select-</option>
             <option *ngFor="let item of accTypeList" [value]="item.Id">
               {{ item.Description }}
@@ -16,34 +19,76 @@
       </div>
 
       <div class="form-row">
-        <label class="col-md-2 col-form-label" for="DebitCode">GL Debit Code:</label>
-        <div class="pl-2 form-group col-md-3">
-          <input type="text" formControlName="GLDebitCodeType" class="form-control" id="DebitCode" disabled />
+        <label class="col-md-2 col-form-label" for="DebitCode"
+          >GL Debit Code:</label
+        >
+        <div class="form-group col-md-3">
+          <input
+            type="text"
+            formControlName="GLDebitCodeType"
+            class="form-control"
+            id="DebitCode"
+            disabled
+          />
         </div>
         <div class="pl-2 form-group col-md-2">
-          <input type="text" formControlName="GLDebitCode" class="form-control" id="GLDebitCode" disabled />
+          <input
+            type="text"
+            formControlName="GLDebitCode"
+            class="form-control"
+            id="GLDebitCode"
+            disabled
+          />
         </div>
         <div *ngIf="accInfoList.length != 0" class="form-group col-md-5">
-          <p>{{AccShortDescription}}</p>
+          <p>{{ AccShortDescription }}</p>
         </div>
       </div>
 
       <div *ngIf="accInfoList.ShowVoucherNo" class="form-row">
         <label class="col-md-2 col-form-label">Voucher No:</label>
-        <div class="form-group col-md-3">
-          <input type="text" class="form-control" id="VoucherNo" formControlName="VoucherNo" name="VoucherNo" />
+        <div class="form-group col-md-5">
+          <input
+            type="text"
+            class="form-control"
+            id="VoucherNo"
+            formControlName="VoucherNo"
+            name="VoucherNo"
+          />
         </div>
       </div>
 
       <div class="buttons col-md-11">
-        <button *ngIf="accInfoList.ShowCalculateBtn" type="button" class="btn" (click)="Calculate()">Calculate</button>
-        <button *ngIf="accInfoList.ShowPostBtn" type="button" class="btn">Post</button>
-        <button *ngIf="accInfoList.ShowReverseBtn" type="button" class="btn">Reverse</button>
+        <button
+          *ngIf="accInfoList.ShowCalculateBtn"
+          type="button"
+          class="btn btn-success"
+          (click)="Calculate()"
+        >
+          Calculate
+        </button>
+        <button
+          *ngIf="accInfoList.ShowPostBtn"
+          type="button"
+          class="btn btn-primary ml-2"
+        >
+          Post
+        </button>
+        <button
+          *ngIf="accInfoList.ShowReverseBtn"
+          type="button"
+          class="btn btn-danger ml-2"
+        >
+          Reverse
+        </button>
       </div>
     </div>
   </form>
 
-  <div *ngIf="accInfoList?.MemberList?.length > 0 " class="mx-auto mt-1 mt-5 col-md-9 set-height">
+  <div
+    *ngIf="accInfoList?.MemberList?.length > 0"
+    class="mx-auto mt-1 col-md-8 set-height"
+  >
     <table id="Data">
       <tr>
         <th>Select</th>
@@ -60,29 +105,38 @@
         <th>Corr.AccNo</th>
       </tr>
       <tr *ngFor="let item of accInfoList?.MemberList">
-        <td><Input [checked]="item.RecordMark" type="checkbox" class="checkBtnSize" (change)="checkHandler(item)" />
+        <td>
+          <Input
+            [checked]="item.RecordMark"
+            type="checkbox"
+            class="checkBtnSize"
+            (change)="checkHandler(item)"
+          />
         </td>
-        <td>{{item.MemNumber}}</td>
-        <td>{{item.AccNo}}</td>
-        <td>{{item.MemName}}</td>
-        <td>{{item.AccBenefitDate}}</td>
-        <td>{{item.AccFixedAmt}}</td>
-        <td>{{item.AccIntRate}}</td>
-        <td>{{item.AccFixedMthInt}}</td>
-        <td>{{item.NoMonths}}</td>
-        <td>{{item.CalBenefit}}</td>
-        <td>{{item.AccOldNumber}}</td>
-        <td>{{item.AccCorrAccNo}}</td>
+        <td>{{ item.MemNumber }}</td>
+        <td>{{ item.AccNo }}</td>
+        <td>{{ item.MemName }}</td>
+        <td>{{ item.AccBenefitDate }}</td>
+        <td>{{ item.AccFixedAmt }}</td>
+        <td>{{ item.AccIntRate }}</td>
+        <td>{{ item.AccFixedMthInt }}</td>
+        <td>{{ item.NoMonths }}</td>
+        <td>{{ item.CalBenefit }}</td>
+        <td>{{ item.AccOldNumber }}</td>
+        <td>{{ item.AccCorrAccNo }}</td>
       </tr>
     </table>
   </div>
-  <div *ngIf="accInfoList?.MemberList?.length > 0" class="mx-auto mt-1 mt-5 col-md-2 set-height">
+  <div
+    *ngIf="accInfoList?.MemberList?.length > 0"
+    class="mx-auto mt-1 mt-5 col-md-2 set-height"
+  >
     <table id="Data">
       <tr>
-        <th>TOTAL BENEFIT AMOUNT </th>
+        <th>TOTAL BENEFIT AMOUNT</th>
       </tr>
       <tr>
-        <td>{{TotalBenefit}}</td>
+        <td>{{ TotalBenefit }}</td>
       </tr>
     </table>
   </div>

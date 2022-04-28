@@ -1,4 +1,9 @@
-import { Component, ComponentFactoryResolver, OnDestroy, OnInit } from '@angular/core';
+import {
+  Component,
+  ComponentFactoryResolver,
+  OnDestroy,
+  OnInit,
+} from '@angular/core';
 import { NgxSpinnerService } from 'ngx-spinner';
 import { first, takeUntil } from 'rxjs/operators';
 import { SafeResourceUrl, DomSanitizer } from '@angular/platform-browser';
@@ -25,20 +30,22 @@ import { ProfitLoassAppropriationReportPageLoadModel } from '../../../models/pro
 @Component({
   selector: 'app-profit-and-loss-appropriation-transaction',
   templateUrl: './profit-and-loss-appropriation-transaction.component.html',
-  styleUrls: ['./profit-and-loss-appropriation-transaction.component.css']
+  styleUrls: ['./profit-and-loss-appropriation-transaction.component.css'],
 })
 export class ProfitAndLossAppropriationTransactionComponent implements OnInit {
-  public inputHelpData: LoanReceivedReportInputHelp = new LoanReceivedReportInputHelp();
+  public inputHelpData: LoanReceivedReportInputHelp =
+    new LoanReceivedReportInputHelp();
   UserData: UserInfo;
   public accTypeClassData: AccClassDetails = new AccClassDetails();
   private destroy$: Subject<void> = new Subject<void>();
-  public pageLoadModel:ProfitLoassAppropriationReportPageLoadModel=new ProfitLoassAppropriationReportPageLoadModel();
+  public pageLoadModel: ProfitLoassAppropriationReportPageLoadModel =
+    new ProfitLoassAppropriationReportPageLoadModel();
   private reportModel: ReportCommonModel = new ReportCommonModel();
   iFrameUrl: SafeResourceUrl;
   displayIFrame = false;
-  chbForCollectorDisable:boolean=true;
-  chbForGroupDisable:boolean=true;
-  chbForGenderDisable:boolean=true;
+  chbForCollectorDisable: boolean = true;
+  chbForGroupDisable: boolean = true;
+  chbForGenderDisable: boolean = true;
   ProfitAndLoseForm: FormGroup;
 
   constructor(
@@ -49,41 +56,36 @@ export class ProfitAndLossAppropriationTransactionComponent implements OnInit {
     private toastr: ToastrService,
     public datepipe: DatePipe,
     private router: Router,
-    private proitLoassAppropriationReportService:ProitLoassAppropriationReportService
+    private proitLoassAppropriationReportService: ProitLoassAppropriationReportService
   ) {
     this.reportModel.ReportName = 'rptProfitLossAppropriationAccount';
     this.reportModel.Values = [];
-   }
+  }
 
   ngOnInit(): void {
     this.initializeForm();
   }
   private initializeForm() {
-
     this.ProfitAndLoseForm = new FormGroup({
-
-      IssueFromDate:new FormControl(''),
-      VoucherCodeInput:new FormControl(''),
-
-
+      IssueFromDate: new FormControl(''),
+      VoucherCodeInput: new FormControl(''),
     });
-
 
     this.getInputHelpData();
   }
-  public getInputHelpData()
-  {
-      this.proitLoassAppropriationReportService.GetInputHelpData().pipe(first()).subscribe((data:any)=>
-      {
-          this.pageLoadModel=data;
-          this.ProfitAndLoseForm.controls['IssueFromDate'].setValue(this.pageLoadModel.FromDate)
-      })
-
+  public getInputHelpData() {
+    this.proitLoassAppropriationReportService
+      .GetInputHelpData()
+      .pipe(first())
+      .subscribe((data: any) => {
+        this.pageLoadModel = data;
+        this.ProfitAndLoseForm.controls['IssueFromDate'].setValue(
+          this.pageLoadModel.FromDate
+        );
+      });
   }
 
-
   public getReportToken = () => {
-
     this.spinner.show();
     this.setParameter();
     this.displayIFrame = true;
@@ -100,7 +102,6 @@ export class ProfitAndLossAppropriationTransactionComponent implements OnInit {
           this.spinner.hide();
         }
       );
-
   };
   private setParameter(): void {
     var fValue = this.ProfitAndLoseForm.value;
@@ -110,19 +111,16 @@ export class ProfitAndLossAppropriationTransactionComponent implements OnInit {
       new ReportKeyValue('fDate', fValue.IssueFromDate)
     );
 
-
     console.log(this.reportModel.Values);
   }
 
-    private setIframe=(x:any)=>{
-      var iFramePath =environment.reportUrl + 'id=' + x.id +'&token=' + x.token;
+  private setIframe = (x: any) => {
+    var iFramePath = environment.reportUrl + 'id=' + x.id + '&token=' + x.token;
 
-      window.open(iFramePath,"_blank");
-    }
+    window.open(iFramePath, '_blank');
+  };
 
-
-    exitPage(){
-      this.router.navigate(['accounting/']);
-    }
-
+  exitPage() {
+    this.router.navigate(['accounting/']);
+  }
 }

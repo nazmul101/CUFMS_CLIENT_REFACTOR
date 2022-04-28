@@ -73,7 +73,7 @@
             </div>
             <label class="col-md-3 col-form-label">All Gender </label>
             <div class="col-md-2">
-                <select class="form-control" formControlName="AllGenderDdl">
+                <select class="form-control" formControlName="AllGenderDdl"  (change)="GenderDdlChange()">
             <option value="0">-Select-</option>
             <option
               *ngFor="let item of pageLoadModel.AllGenderDropdown"
@@ -96,7 +96,7 @@
                 <input id="dateFormat" type="text" class="form-control" bsDatepicker formControlName="IssueToDate" [bsConfig]="{ dateInputFormat: 'DD/MM/YYYY' }" autocomplete="off" />
             </div>
             <div class="col-md-1">
-                <input class="form-check-input ml-1 checkbox" style="margin: 0.8rem" type="checkbox" id="IsZeroCheckbox" value="0" formControlName="IsZero" />
+                <input class="form-check-input ml-1 checkbox" style="margin: 0.8rem" type="checkbox" id="ByDate" value="1" formControlName="ByDate" />
             </div>
             <label class="col-md-2 col-form-label">By Date</label>
         </div>

@@ -91,7 +91,7 @@ export class CsLoanRescheduleComponent implements OnInit {
     if(this.csLoanReScheduleForm.value.MemberNo=="") return;
     else if(this.csLoanReScheduleForm.value.MemberNo=="0"){
       this.csLoanReScheduleForm.controls['MemberNo'].setValue('');
-      this.toaster.error("Please Enter a valid Member No.");
+      alert("Please Enter a valid Member No.");
     }
     else{
       this.csLoanReScheduleService.MemberNoChangeData(this.csLoanReScheduleForm.value.MemberNo).pipe(first()).subscribe((x:any)=>{
@@ -109,7 +109,7 @@ export class CsLoanRescheduleComponent implements OnInit {
   accTypeChange(){
     console.log('coming to acc type change')
     if(this.csLoanReScheduleForm.value.MemberNo==''){
-      this.toaster.error("Please enter Member No.");
+      alert("Please enter Member No.");
     }
     else{
       if(this.csLoanReScheduleForm.value.AccType=='0') return;
@@ -151,12 +151,12 @@ export class CsLoanRescheduleComponent implements OnInit {
               this.loanCalMethod = x.AccNoData.AccInfo.LoanCalMethod;
             }
             else{
-              this.toaster.error(x.Message);
+              alert(x.Message);
             }
           })
         }
         else{
-          this.toaster.error('Please enter a valid Account Type.')
+          alert('Please enter a valid Account Type.')
         }
       }
     }
@@ -226,29 +226,29 @@ export class CsLoanRescheduleComponent implements OnInit {
   }
   voucherNoChange(){
     if(this.csLoanReScheduleForm.value.InputVoucherNo==""){
-      this.toaster.error('Please input a valid voucher no.');
+      alert('Please input a valid voucher no.');
       return;
     }
     this.csLoanReScheduleService.LoanScheduleTrnVchDeplicate(this.csLoanReScheduleForm.value.InputVoucherNo).pipe(first()).subscribe((x:any)=>{
       console.log(x);
       if(!x.Success){
-        this.toaster.error(x.Message);
+        alert(x.Message);
         this.csLoanReScheduleForm.controls['InputVoucherNo'].setValue('');
       }
     })
   }
   reScheduleApply(){
     if(this.csLoanReScheduleForm.value.MemberNo==''){
-      this.toaster.error('Please fillup the member no.');
+      alert('Please fillup the member no.');
     }
     else if(this.csLoanReScheduleForm.value.AccType==''){
-      this.toaster.error('Please fillup the account type.');
+      alert('Please fillup the account type.');
     }
     else if(this.csLoanReScheduleForm.value.NewNoOfInstallment==''){
-      this.toaster.error('Please fillup the new number of installment.');
+      alert('Please fillup the new number of installment.');
     }
     else if(this.csLoanReScheduleForm.value.InputVoucherNo==''){
-      this.toaster.error('Please fillup the voucher number.')
+      alert('Please fillup the voucher number.')
     }
     else{
       let data = {
@@ -283,7 +283,7 @@ export class CsLoanRescheduleComponent implements OnInit {
           this.NewLoanApplicationNo = x.NewLoanApplicationNo;
           this.showModal = true;
         }else{
-          this.toaster.error(x.Message);
+          alert(x.Message);
         }
       })
     }
@@ -298,13 +298,13 @@ export class CsLoanRescheduleComponent implements OnInit {
 
   onReturnSchedule(){
     if(this.csLoanReScheduleForm.value.MemberNo==''){
-      this.toaster.error('Please fillup the member no.');
+      alert('Please fillup the member no.');
     }
     else if(this.csLoanReScheduleForm.value.AccType==''){
-      this.toaster.error('Please fillup the account type.');
+      alert('Please fillup the account type.');
     }
     else if(this.csLoanReScheduleForm.value.NewNoOfInstallment==''){
-      this.toaster.error('Please fillup the new number of installment.');
+      alert('Please fillup the new number of installment.');
     }
     else{
       let selectedCode = this.accTypeList.find(x=>x.AccTypeCode==this.csLoanReScheduleForm.value.AccType);

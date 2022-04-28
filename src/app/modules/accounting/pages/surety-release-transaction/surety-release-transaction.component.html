@@ -1,8 +1,8 @@
 <app-accounting-wrapper>
     
     <form [formGroup]="suretyReleaseForm">
-        <div class="mx-auto border col-md-8 main-container">
-            <p class="mt-1 bg-dark title">
+        <div class="mx-auto border col-md-11">
+            <p class="bg-dark title">
                 Surety Release Transaction</p>
             <div class="form-row ml-0 mt-2 mx-auto">
                 <span class="col-md-2"></span>
@@ -24,10 +24,9 @@
                     <label > {{loanMemberName}} </label>
                 </div>
             </div>
-            <div class="buttons col-md-4 mt-3 mx-auto">
-                
-                <button type="button" class="btn ml-5" (click)="submitBtnClick()" [disabled]="GuaranteeAccountInfo.length>0">Submit</button>
-                <button type="button"  class="btn ml-5">Exit</button>
+            <div class="buttons mt-3 mb-2">
+                <button type="button" class="btn" (click)="submitBtnClick()" [disabled]="GuaranteeAccountInfo.length>0">Submit</button>
+                <!-- <button type="button"  class="btn ml-5">Exit</button> -->
             </div>
         </div>
         <div class="mx-auto mt-2 border col-md-11 main-container">
@@ -100,7 +99,7 @@
                 </tr>
             </table>
 
-            <div class="mx-auto mt-0 col-md-12 m-0 p-0">
+            <div class="mx-auto mt-0 col-md-11 m-0 p-0">
                 <table id="Data" class="col-md-12 mx-auto mt-0">
                     <tr *ngIf="GuaranteeAccountInfo.length>0">
                         <th>Select</th>

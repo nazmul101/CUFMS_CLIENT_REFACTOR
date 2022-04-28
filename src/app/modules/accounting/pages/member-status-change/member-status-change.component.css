@@ -1,32 +1,26 @@
-.main-container {
-    padding: 25px;
-}
-  
 .title {
-    background: #0069AA !important;
-    color: #fff;
-    font-weight: 600;
-    padding: 8px !important;
+  background: #6c757d !important;
+  color: #fff;
+  font-weight: 600;
+  padding: 2px;
 }
-
 input {
-    box-shadow: none !important;
+  box-shadow: none !important;
 }
 
 .buttons {
-    margin-left: 118px;
-    margin-top:8px;
+  margin-left: 115px;
+  margin-top: 8px;
 }
-  
+
 .btn {
-    padding: 8px 35px !important;
-    border-radius: 37px !important;
-    transition: 0.7s ease-in;
-    background: #0069AA;
-    color: #fff;
+  padding: 4px 35px !important;
+  transition: 0.7s ease-in;
+  background: #6dad4f;
+  color: #fff;
 }
-  
+
 .btn:focus {
-    outline: none !important;
-    box-shadow: none !important;
+  outline: none !important;
+  box-shadow: none !important;
 }

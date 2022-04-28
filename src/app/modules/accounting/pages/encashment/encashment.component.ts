@@ -156,7 +156,7 @@ export class EncashmentComponent implements OnInit {
       .subscribe((data) => {
         this.spinner.hide();
         if (!data.Success) {
-          this.toaster.warning(data.Message);
+          alert(data.Message);
           this.EncashmentForm.controls['AccountTypeId'].setValue(0);
           this.EncashmentForm.controls['AccountTypeCode'].setValue('');
           return;
@@ -186,7 +186,7 @@ export class EncashmentComponent implements OnInit {
         this.spinner.hide();
         if (!data.Success) {
           this.EncashmentForm.controls['OldAccountNo'].setValue('');
-          this.toaster.warning(data.Message);
+          alert(data.Message);
           return;
         }
         this.spinner.show();
@@ -198,7 +198,7 @@ export class EncashmentComponent implements OnInit {
           .subscribe((data) => {
             this.spinner.hide();
             if (!data.Success) {
-              this.toaster.warning(data.Message);
+              alert(data.Message);
               return;
             }
             this.detailsData = data;
@@ -236,7 +236,7 @@ export class EncashmentComponent implements OnInit {
       .subscribe((data) => {
         this.spinner.hide();
         if (!data.Success) {
-          this.toaster.warning(data.Message);
+          alert(data.Message);
           this.EncashmentForm.controls['MemberNo'].setValue('');
           return;
         }
@@ -263,7 +263,7 @@ export class EncashmentComponent implements OnInit {
       .subscribe((data) => {
         this.spinner.hide();
         if (!data.Success) {
-          this.toaster.warning(data.Message);
+          alert(data.Message);
           return;
         }
         this.accountDetailsData = data.AccountDetails;
@@ -288,7 +288,7 @@ export class EncashmentComponent implements OnInit {
         this.spinner.hide();
         if (!data.Success) {
           this.EncashmentForm.controls['VoucherNo'].setValue('');
-          this.toaster.warning(data.Message);
+          alert(data.Message);
           return;
         }
         document.getElementById(`TransactionTypeCode`).focus()
@@ -321,7 +321,7 @@ export class EncashmentComponent implements OnInit {
       .subscribe((data) => {
         this.spinner.hide();
         if (!data.Success) {
-          this.toaster.warning(data.Message);
+          alert(data.Message);
           return;
         }
         this.accountDetailsData = data.AccountDetails;
@@ -349,7 +349,7 @@ export class EncashmentComponent implements OnInit {
       .subscribe((data) => {
         this.spinner.hide();
         if (!data.Success) {
-          this.toaster.warning(data.Message);
+          alert(data.Message);
           return;
         }
         this.accountDetailsData = data.AccountDetails;
@@ -372,14 +372,14 @@ export class EncashmentComponent implements OnInit {
           this.detailsData.Transactions = r.Transactions;
           this.ReloadTransactions(r.Transactions);
         } else {
-          this.toaster.warning(r.Message);
+          alert(r.Message);
         }
       });
   }
 
   onUpdate(): void {
     if (this.EncashmentForm.invalid) {
-      this.toaster.warning('Please fill all the required field!');
+      alert('Please fill all the required field!');
       return;
     }
     var fValue = this.getFormValue() as EncashmentCreateModel;
@@ -392,10 +392,10 @@ export class EncashmentComponent implements OnInit {
       .subscribe((data) => {
         this.spinner.hide();
         if (!data.Success) {
-          this.toaster.warning(data.Message);
+          alert(data.Message);
           return;
         }
-        this.toaster.success(data.Message);
+        alert(data.Message);
         setTimeout(() => {
           location.reload();
         }, 3000);

@@ -111,7 +111,7 @@ export class LoanDisbursementComponent implements OnInit, OnDestroy {
       .subscribe((data) => {
         this.spinner.hide();
         if (!data.Success) {
-          this.toaster.warning(data.Message);
+          alert(data.Message);
         } else {
           this.accountDetailsData = data.AccountInfo.AccountDetails;
           this.accountViewModel = data.AccountInfo;
@@ -158,7 +158,7 @@ export class LoanDisbursementComponent implements OnInit, OnDestroy {
       .subscribe((data) => {
         this.spinner.hide();
         if (!data.Success) {
-          this.toaster.warning(data.Message);
+          alert(data.Message);
           return;
         }
         this.detailsData = data;
@@ -176,7 +176,7 @@ export class LoanDisbursementComponent implements OnInit, OnDestroy {
       .subscribe((data) => {
         this.spinner.hide();
         if (!data.Success) {
-          this.toaster.warning(data.Message);
+          alert(data.Message);
           return;
         }
         document.getElementById(`TransactionTypeCode`).focus();
@@ -203,7 +203,7 @@ export class LoanDisbursementComponent implements OnInit, OnDestroy {
       .subscribe((data) => {
         this.spinner.hide();
         if (!data.Success) {
-          this.toaster.warning(data.Message);
+          alert(data.Message);
           this.loanDisbursementForm.controls['AccountTypeId'].setValue(0);
           this.loanDisbursementForm.controls['AccountTypeCode'].setValue('');
           return;
@@ -252,7 +252,7 @@ export class LoanDisbursementComponent implements OnInit, OnDestroy {
       .subscribe((data) => {
         this.spinner.hide();
         if (!data.Success) {
-          this.toaster.warning(data.Message);
+          alert(data.Message);
           return;
         }
         this.transactionList = data.Transactions;
@@ -292,7 +292,7 @@ export class LoanDisbursementComponent implements OnInit, OnDestroy {
         this.spinner.hide();
         this.transactionList = data.Transactions;
         if (!data.Success) {
-          this.toaster.warning(data.Message);
+          alert(data.Message);
           return;
         }
         this.ReloadTransactions(data.Transactions);
@@ -349,7 +349,7 @@ export class LoanDisbursementComponent implements OnInit, OnDestroy {
       .pipe(takeUntil(this.destroy$))
       .subscribe((r) => {
         if (!r.Success) {
-          this.toaster.warning(r.Message);
+          alert(r.Message);
         }
         this.transactionList = r.Transactions;
         this.ReloadTransactions(r.Transactions);
@@ -358,7 +358,7 @@ export class LoanDisbursementComponent implements OnInit, OnDestroy {
 
   onCreate(): void {
     if (this.loanDisbursementForm.invalid) {
-      this.toaster.warning('Please fill all the required field!');
+      alert('Please fill all the required field!');
       return;
     }
     this.spinner.show();
@@ -370,10 +370,10 @@ export class LoanDisbursementComponent implements OnInit, OnDestroy {
       .subscribe((data) => {
         this.spinner.hide();
         if (!data.Success) {
-          this.toaster.warning(data.Message);
+          alert(data.Message);
           return;
         }
-        this.toaster.success(data.Message);
+        alert(data.Message);
         setTimeout(() => {
           location.reload();
         }, 3000);

@@ -73,17 +73,17 @@ export class BudgetParameterMaintenanceComponent implements OnInit {
   }
   submitData(){
     if(this.BudgetParameterForm.value.GlCode==0||this.BudgetParameterForm.value.GlCode==null){
-      this.toastr.error("Please Select Account Type!", "Error");
+      alert("Please Select Account Type!");
     }
     else{
       if(confirm("Are you you want to submit information?")){
         this.budgetParameterService.InsertBudgetParameterData(this.BudgetParameterForm.value).pipe(first()).subscribe((x:any)=>{
           if(x==1){
-            this.toastr.success("Data Submitted Successfully.!", "Success");
+            alert("Data Submitted Successfully.!");
             this.ngOnInit();
           }
           else{
-            this.toastr.error("Error Data didn't submitted!", "Error");
+            alert("Error Data didn't submitted!");
           }
         })
       }
@@ -151,14 +151,14 @@ export class BudgetParameterMaintenanceComponent implements OnInit {
       })
     }
     else{
-      if(data.target.value!='') this.toastr.error("GL Code is not valid!", "Error");
+      if(data.target.value!='') alert("GL Code is not valid!");
       this.initializeForm();
     }
   }
 
   changeBgtAmtCr(){
     if(this.BudgetParameterForm.value.GlCode==0 || this.BudgetParameterForm.value.GlCode==null){
-      this.toastr.error("Please Select Account Type!", "Error");
+      alert("Please Select Account Type!");
     }
     else{
       this.budgetParameterService.ChangeBgtAmtCr(this.BudgetParameterForm.value.BgtAmtCr).pipe(first()).subscribe((x:any)=>{
@@ -180,7 +180,7 @@ export class BudgetParameterMaintenanceComponent implements OnInit {
   }
   changeBgtAmtDr(){
     if(this.BudgetParameterForm.value.GlCode==0 || this.BudgetParameterForm.value.GlCode==null){
-      this.toastr.error("Please Select Account Type!", "Error");
+      alert("Please Select Account Type!");
     }
     else{
       this.budgetParameterService.ChangeBgtAmtDr(this.BudgetParameterForm.value.BgtAmtDr).pipe(first()).subscribe((x:any)=>{

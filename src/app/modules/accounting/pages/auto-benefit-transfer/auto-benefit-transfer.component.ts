@@ -10,7 +10,10 @@ import { DomSanitizer } from '@angular/platform-browser';
 import { Store, select } from '@ngrx/store';
 import { Subject } from 'rxjs';
 import { IApplicationCommonModel } from 'src/app/Models/Common.model';
-import { ReportCommonModel, ReportKeyValue } from 'src/app/Models/report-common.model';
+import {
+  ReportCommonModel,
+  ReportKeyValue,
+} from 'src/app/Models/report-common.model';
 import { getCommonData } from 'src/app/selector/user.selectors';
 import { ReportCommonService } from 'src/app/services/report-common.service';
 import { environment } from 'src/environments/environment';
@@ -24,7 +27,7 @@ export class AutoBenefitTransferComponent implements OnInit {
   private destroy$: Subject<void> = new Subject<void>();
   AutoBenefitTransferForm: FormGroup;
   accTypeList = [];
-  accInfoList:any = [];
+  accInfoList: any = [];
   AccType: string = '';
   AccShortDescription: string = '';
   commonData: IApplicationCommonModel;
@@ -37,16 +40,18 @@ export class AutoBenefitTransferComponent implements OnInit {
     private toaster: ToastrService,
     private store: Store,
     private sanitizer: DomSanitizer,
-    private aService: ReportCommonService,
-  ) { }
+    private aService: ReportCommonService
+  ) {}
 
   ngOnInit(): void {
-    this.initializeForm()
-    this.getAccountTypeList()
-    this.store.pipe(select(getCommonData)).subscribe((cData: IApplicationCommonModel)=>{
-      this.commonData = cData;
-      console.log(cData);
-    })
+    this.initializeForm();
+    this.getAccountTypeList();
+    this.store
+      .pipe(select(getCommonData))
+      .subscribe((cData: IApplicationCommonModel) => {
+        this.commonData = cData;
+        console.log(cData);
+      });
   }
 
   private initializeForm() {
@@ -61,15 +66,15 @@ export class AutoBenefitTransferComponent implements OnInit {
   validate(flag: number) {
     if (flag == 1) {
       if (!this.AutoBenefitTransferForm.get('SelectedAccountType').value) {
-        this.toaster.warning('Please select account type');
+        alert('Please select account type');
         return false;
       }
       if (!this.AutoBenefitTransferForm.get('GLDebitCode').value) {
-        this.toaster.warning('Please select account type');
+        alert('Please select account type');
         return false;
       }
       if (!this.AutoBenefitTransferForm.get('VoucherNo').value) {
-        this.toaster.warning('Please select account type');
+        alert('Please select account type');
         return false;
       }
     }
@@ -115,30 +120,34 @@ export class AutoBenefitTransferComponent implements OnInit {
         });
       });
   };
-  Calculate(){
+  Calculate() {
     this.spinner.show();
     this.autoBenefitService
-    .Calculate(+this.accInfoList.AccType)
-    .pipe(takeUntil(this.destroy$))
-    .subscribe((x) => {
-      this.spinner.hide();
-      this.accInfoList.MemberList = x.MemberList
-      this.accInfoList.MemberList.map((ele:any)=>{ if(ele.RecordMark == 1) this.TotalBenefit += ele.CalBenefit })
-      this.accInfoList.ShowPostBtn = true;
-      this.accInfoList.ShowVoucherNo = true;
-      this.accInfoList.ShowReverseBtn = x.ShowReverseBtn
-    });
+      .Calculate(+this.accInfoList.AccType)
+      .pipe(takeUntil(this.destroy$))
+      .subscribe((x) => {
+        this.spinner.hide();
+        this.accInfoList.MemberList = x.MemberList;
+        this.accInfoList.MemberList.map((ele: any) => {
+          if (ele.RecordMark == 1) this.TotalBenefit += ele.CalBenefit;
+        });
+        this.accInfoList.ShowPostBtn = true;
+        this.accInfoList.ShowVoucherNo = true;
+        this.accInfoList.ShowReverseBtn = x.ShowReverseBtn;
+      });
   }
-  checkHandler(item){
-    item.RecordMark = item?.RecordMark == 1 ? 0 : 1
+  checkHandler(item) {
+    item.RecordMark = item?.RecordMark == 1 ? 0 : 1;
     this.spinner.show();
     this.autoBenefitService
-    .UpdateRecordMark(+item.RecordMark,+item.Id)
-    .pipe(takeUntil(this.destroy$))
-    .subscribe((x) => {
-      this.spinner.hide();
-      item.RecordMark == 1 ? this.TotalBenefit += item.CalBenefit : this.TotalBenefit -= item.CalBenefit;
-    });
+      .UpdateRecordMark(+item.RecordMark, +item.Id)
+      .pipe(takeUntil(this.destroy$))
+      .subscribe((x) => {
+        this.spinner.hide();
+        item.RecordMark == 1
+          ? (this.TotalBenefit += item.CalBenefit)
+          : (this.TotalBenefit -= item.CalBenefit);
+      });
   }
 
   public setParameter1(): void {
@@ -147,16 +156,20 @@ export class AutoBenefitTransferComponent implements OnInit {
       new ReportKeyValue('ProcessDate', this.commonData.ProcessDate)
     );
     this.reportModel.Values.push(
-      new ReportKeyValue('AccountType', this.AutoBenefitTransferForm.value.SelectedAccountType)
+      new ReportKeyValue(
+        'AccountType',
+        this.AutoBenefitTransferForm.value.SelectedAccountType
+      )
     );
-    let selectedCode = this.accTypeList.find(x=>x.Id==this.AutoBenefitTransferForm.value.SelectedAccountType);
+    let selectedCode = this.accTypeList.find(
+      (x) => x.Id == this.AutoBenefitTransferForm.value.SelectedAccountType
+    );
     this.reportModel.Values.push(
       new ReportKeyValue('AccountTypeDesc', selectedCode.Description)
     );
     this.reportModel.ReportName = 'rptAutoMonthlyBenefit';
     this.getReportToken();
   }
-
 
   public getReportToken = () => {
     this.spinner.show();
@@ -175,12 +188,8 @@ export class AutoBenefitTransferComponent implements OnInit {
       );
   };
   private setIframe = (x: any) => {
-
     var iFramePath = environment.reportUrl + 'id=' + x.id + '&token=' + x.token;
 
-    window.open(iFramePath,"_blank");
+    window.open(iFramePath, '_blank');
   };
-
 }
-
-

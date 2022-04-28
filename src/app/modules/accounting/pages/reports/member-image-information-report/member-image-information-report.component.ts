@@ -58,6 +58,12 @@ export class MemberImageInformationReportComponent implements OnInit {
   IsAllMemberTypeDisabled:boolean=true;
   IsAllCollectorTypeDisabled:boolean=true;
   IsAllGroupDisabled:boolean=true;
+  GroupDDLName:any;
+  GroupDDLValue:any;
+  CollectorDDLName:any;
+  CollectorDDLValue:any;
+  MemberTypeDDLName:any;
+  MemberTypeDDLValue:any;
 
   constructor(
 
@@ -71,7 +77,9 @@ export class MemberImageInformationReportComponent implements OnInit {
     // private loanInfoReportService: LoanInfoReportService,
      private memberImageInfoReportService:MemberImageInfoReportService
   ) {
-    this.reportModel.ReportName = 'CSVoterIDList';
+    //this.reportModel.ReportName = 'rptMCsGenerateMemberImageList';
+    this.reportModel.ReportName = 'CCULB_rptMCsGenerateMemberImageList';
+    
     this.reportModel.Values = [];
    }
 
@@ -84,8 +92,8 @@ export class MemberImageInformationReportComponent implements OnInit {
   private initializeForm() {
    
     this.MemberImageInfoForm = new FormGroup({
-      ImageTypeRb:new FormControl('0'),
-      ImageTypeRb2:new FormControl('0'),
+      ImageTypeRb:new FormControl('1'),
+      ImageTypeRb2:new FormControl('1'),
       AllMemberType:new FormControl('0'),
       AllCollectorType:new FormControl('0'),
       AllGroupType:new FormControl('0'),
@@ -152,19 +160,43 @@ export class MemberImageInformationReportComponent implements OnInit {
 
   public CheckAllGroupType()
   {
-    if(this.IsAllCollectorTypeDisabled==true)
+    if(this.IsAllGroupDisabled==true)
     {
-      this.IsAllCollectorTypeDisabled=false;
+      this.IsAllGroupDisabled=false;
       this.MemberImageInfoForm.get('AllGroupType').enable();
 
     }
     else
     {
-       this.IsAllCollectorTypeDisabled=true;
+       this.IsAllGroupDisabled=true;
        this.MemberImageInfoForm.get('AllGroupType').disable();
     }
 
   }
+
+
+  public AllGroupDDL()
+  {
+    let selectedCode=this.pageLoadModel.AllGroupDropdown.find(x=>x.Id==this.MemberImageInfoForm.value.AllGroupType)
+    this.GroupDDLName=selectedCode.Description;
+    this.GroupDDLValue=selectedCode;
+  }
+
+  public AllCollectorDDL()
+  {
+    let selectedCode=this.pageLoadModel.AllCollectorDropdown.find(x=>x.Id==this.MemberImageInfoForm.value.AllCollectorType)
+    this.CollectorDDLName=selectedCode.Description;
+    this.CollectorDDLValue=selectedCode;
+  }
+
+
+  public AllMemberTypeDDL()
+  {
+    let selectedCode=this.pageLoadModel.AllGroupDropdown.find(x=>x.Id==this.MemberImageInfoForm.value.AllMemberType)
+    this.MemberTypeDDLName=selectedCode.Description;
+    this.MemberTypeDDLValue=selectedCode;
+  }
+
 
 
   public getReportToken = () => {
@@ -191,24 +223,126 @@ export class MemberImageInformationReportComponent implements OnInit {
     var fValue = this.MemberImageInfoForm.value;
     this.reportModel.Values = [];
   
-    // this.reportModel.Values.push(
-    //   new ReportKeyValue('fDate1', this.fromDate1)
-    // );
+
+    if(this.IsAllGroupDisabled==true)
+    {   
+       this.reportModel.Values.push(
+      new ReportKeyValue('CommonNo1', '0')
+      );
+        this.reportModel.Values.push(
+      new ReportKeyValue('CommonName1', 'All Group')
+      );
+    }
+    else 
+    {
+      this.reportModel.Values.push(
+        new ReportKeyValue('CommonNo1', this.GroupDDLValue)
+        );
+          this.reportModel.Values.push(
+        new ReportKeyValue('CommonName1', this.GroupDDLName)
+        );
+    }
+
+
+
+    if(this.IsAllCollectorTypeDisabled==true)
+    {   
+       this.reportModel.Values.push(
+      new ReportKeyValue('CommonNo2', '0')
+      );
+        this.reportModel.Values.push(
+      new ReportKeyValue('CommonName2', 'All Collector')
+      );
+    }
+    else if(fValue.IsAllCollectorTypeChecked==false)
+    {
+      this.reportModel.Values.push(
+        new ReportKeyValue('CommonNo2', this.CollectorDDLValue)
+        );
+          this.reportModel.Values.push(
+        new ReportKeyValue('CommonName2', this.CollectorDDLName)
+        );
+    }
+
+
+    if(this.IsAllMemberTypeDisabled==true)
+    {   
+       this.reportModel.Values.push(
+      new ReportKeyValue('CommonNo3', '0')
+      );
+        this.reportModel.Values.push(
+      new ReportKeyValue('CommonName3', 'All Member Type')
+      );
+    }
+    else if(fValue.IsAllMemberTypeChecked==false)
+    {
+      this.reportModel.Values.push(
+        new ReportKeyValue('CommonNo3', this.MemberTypeDDLValue)
+        );
+          this.reportModel.Values.push(
+        new ReportKeyValue('CommonName3', this.MemberTypeDDLName)
+        );
+    }
+
+
+    if(fValue.ImageTypeRb=='1')
+    {
+      this.reportModel.Values.push(
+        new ReportKeyValue('CommonName4', "Card Image")
+        );
+    }
+    else if(fValue.ImageTypeRb=='2')
+    {
+      this.reportModel.Values.push(
+        new ReportKeyValue('CommonName4', "Picture Image")
+        );
+    }
+    else if(fValue.ImageTypeRb=='3')
+    {
+      this.reportModel.Values.push(
+        new ReportKeyValue('CommonName4', "Signature Image")
+        );
+    }
+    else if(fValue.ImageTypeRb=='4')
+    {
+      this.reportModel.Values.push(
+        new ReportKeyValue('CommonName4', "Referance Picture Image")
+        );
+    }
+
+     if(fValue.ImageTypeRb2=='1')
+    {
+      this.reportModel.Values.push(
+        new ReportKeyValue('CommonName5', "With Image")
+        );
+    }
+    else if(fValue.ImageTypeRb2=='2')
+    {
+      this.reportModel.Values.push(
+        new ReportKeyValue('CommonName5', "Without Image")
+        );
+    }
+
+    this.reportModel.Values.push(
+      new ReportKeyValue('rb1', fValue.ImageTypeRb)
+      );
+      this.reportModel.Values.push(
+        new ReportKeyValue('rb2', fValue.ImageTypeRb2)
+        );
+    
+    
 
 
     console.log(this.reportModel.Values);
   }
   
-    private setIframe=(x:any)=>{
-      var frame = document.querySelector('iframe');
-      frame.contentWindow.postMessage("message", '*');
-  
-      var iFramePath =environment.reportUrl + 'id=' + x.id +'&token=' + x.token;
-  
-      this.iFrameUrl = this.sanitizer.bypassSecurityTrustResourceUrl(
-        iFramePath
-      );
-    }
+  private setIframe = (x: any) => {
+
+    var iFramePath = environment.reportUrl + 'id=' + x.id + '&token=' + x.token;
+
+   window.open(iFramePath,"_blank");
+  };
+
 
 
     exitPage(){

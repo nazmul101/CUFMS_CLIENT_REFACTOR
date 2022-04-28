@@ -1,7 +1,7 @@
 <app-accounting-wrapper>
   <form [formGroup]='suretyRefundForm'>
-      <div class="mx-auto border col-md-8 main-container">
-          <p class="mt-1 bg-dark title">
+      <div class="mx-auto border col-md-8">
+          <p class="bg-dark title">
               Loan Surety Refund</p>
           <div class="form-row ml-0 mt-2 mx-auto">
               <span class="col-md-2"></span>
@@ -23,15 +23,15 @@
                   <label > {{loanMemberName}} </label>
               </div>
           </div>
-          <div class="buttons col-md-4 mt-3 mx-auto">
+          <div class="buttons col-md-4 mt-3 mx-auto mb-2">
               <button type="button" class="btn ml-5"  (click)="submitBtnClick()">Submit</button>
-              <button type="button"  class="btn ml-5">Exit</button>
+              
           </div>
       </div>
-      <div class="mx-auto mt-2  col-md-8 main-container">
-          <p class="mt-1 bg-dark title col-md-5 mx-auto pb-0 mb-0">
+      <div class="mx-auto mt-2 col-md-8 fixed_padding">
+          <p class="mt-1 bg-dark title col-md-12  pb-0 mb-0">
               Loan Member Information</p>
-          <table id="Data" class="mt-0 pt-0 col-md-5 mx-auto">
+          <table id="Data" class="mt-0 pt-0 col-md-12 mx-auto" style="padding: 0px;">
               <tr>
                   <td>Loan Application No:</td>
                   <td>

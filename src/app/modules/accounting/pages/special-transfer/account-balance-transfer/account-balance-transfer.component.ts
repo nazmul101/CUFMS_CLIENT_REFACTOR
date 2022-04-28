@@ -105,7 +105,7 @@ export class AccountBalanceTransferComponent implements OnInit ,OnDestroy{
   onSubmit():void{
    
     if (this.setupForm.invalid) {
-       this.toaster.warning("Please enter required fields.");
+       alert("Please enter required fields.");
        return;
      }
      this.spinner.show();
@@ -122,10 +122,10 @@ export class AccountBalanceTransferComponent implements OnInit ,OnDestroy{
 
      this.balanceTransferService.Transfer(this.balanceViewModel).pipe(takeUntil(this.destroy$)).subscribe((sResponse) => {
       if(sResponse.Success){
-        this.toaster.success("Account Transfer Successfully Done");
+        alert("Account Transfer Successfully Done");
       }
       else{
-        this.toaster.error(sResponse.Message);
+        alert(sResponse.Message);
       }
       this.spinner.hide();
       setTimeout(() => {

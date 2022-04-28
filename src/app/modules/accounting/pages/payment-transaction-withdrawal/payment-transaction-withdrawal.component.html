@@ -2,26 +2,45 @@
   <form [formGroup]="paymentWithdrawalForm" class="form-horizontal">
     <div class="row">
       <div class="col-xl-8 col-md-8">
-        <div class="card">
-          <div class="card-header bg-primary">
+        <p class="bg-primary text-center text-light bg-secondary title">
+          Withdrawal Transaction
+        </p>
+        <div class="card first__part">
+          <!-- <div class="card-header bg-primary">
             <h4 class="card-title text-white mb-0">Withdrawal Transaction</h4>
-          </div>
+          </div> -->
           <div class="card-body">
             <div class="form-group row">
-              <label class="col-md-3 col-form-label">A/C Type:<span class="text-danger">*</span></label>
+              <label class="col-md-3 col-form-label"
+                >A/C Type:<span class="text-danger">*</span></label
+              >
               <div class="col-md-2">
-                <input type="text" class="form-control" formControlName="AccountTypeCode" (change)="
+                <input
+                  type="text"
+                  class="form-control"
+                  formControlName="AccountTypeCode"
+                  (change)="
                     onAccountTypeChange(
                       paymentWithdrawalForm.value.AccountTypeCode
                     )
-                  " />
+                  "
+                />
               </div>
               <div class="col-md-4">
-                <select class="form-control pt-1" formControlName="AccountTypeId" (change)="
-                    onAccountTypeChange(paymentWithdrawalForm.value.AccountTypeId)
-                  ">
+                <select
+                  class="form-control pt-1"
+                  formControlName="AccountTypeId"
+                  (change)="
+                    onAccountTypeChange(
+                      paymentWithdrawalForm.value.AccountTypeId
+                    )
+                  "
+                >
                   <option value="0">-Select-</option>
-                  <option *ngFor="let item of viewData.AccountTypeList" [value]="item.Id">
+                  <option
+                    *ngFor="let item of viewData.AccountTypeList"
+                    [value]="item.Id"
+                  >
                     {{ item.Description }}
                   </option>
                 </select>
@@ -30,78 +49,139 @@
             <div *ngIf="viewData.ShowOldAccount" class="form-group row">
               <label class="col-md-3 col-form-label">Old A/c No.:</label>
               <div class="col-md-2">
-                <input id="OldAccountNo" type="text" class="form-control" formControlName="OldAccountNo"
-                  (change)="onOldAccNoChange()" (keydown)="onEnterOldAccHandler($event)" />
+                <input
+                  id="OldAccountNo"
+                  type="text"
+                  class="form-control"
+                  formControlName="OldAccountNo"
+                  (change)="onOldAccNoChange()"
+                  (keydown)="onEnterOldAccHandler($event)"
+                />
               </div>
               <label class="col-md-2 col-form-label">Manual A/c No.:</label>
               <div class="col-md-2">
-                <input id="ManualAccountNo" type="text" class="form-control" formControlName="ManualAccountNo"
-                  (keydown)="onEnterManualAccHandler($event)" />
+                <input
+                  id="ManualAccountNo"
+                  type="text"
+                  class="form-control"
+                  formControlName="ManualAccountNo"
+                  (keydown)="onEnterManualAccHandler($event)"
+                />
               </div>
             </div>
 
             <div class="form-group row">
-              <label class="col-md-3 col-form-label">Member No. :<span class="text-danger">*</span></label>
+              <label class="col-md-3 col-form-label"
+                >Member No. :<span class="text-danger">*</span></label
+              >
               <div class="col-md-2">
-                <input id="MemberNo" type="text" class="form-control" formControlName="MemberNo"
-                  (change)="onMemberChange()" />
+                <input
+                  id="MemberNo"
+                  type="text"
+                  class="form-control"
+                  formControlName="MemberNo"
+                  (change)="onMemberChange()"
+                />
               </div>
               <label class="col-md-4 col-form-label">{{
                 detailsData.MemberName
-                }}</label>
+              }}</label>
             </div>
 
             <div class="form-group row">
-              <label class="col-md-3 col-form-label">Account No :<span class="text-danger">*</span></label>
+              <label class="col-md-3 col-form-label"
+                >Account No :<span class="text-danger">*</span></label
+              >
               <div class="col-md-4">
-                <input type="text" class="form-control" disabled formControlName="AccountNo" />
+                <input
+                  type="text"
+                  class="form-control"
+                  disabled
+                  formControlName="AccountNo"
+                />
               </div>
             </div>
 
             <div class="form-group row">
               <label class="col-md-3 col-form-label">Transaction Type:</label>
               <div class="col-md-2">
-                <input id="TransactionTypeCode" type="text" class="form-control pt-1" formControlName="TransactionTypeCode" (change)="
+                <input
+                  id="TransactionTypeCode"
+                  type="text"
+                  class="form-control pt-1"
+                  formControlName="TransactionTypeCode"
+                  (change)="
                     onTransactionTypeChange(
                       paymentWithdrawalForm.value.TransactionTypeCode
                     )
-                  " />
+                  "
+                />
               </div>
               <div class="col-md-4">
-                <select class="form-control pt-1" formControlName="TransactionType" (change)="
+                <select
+                  class="form-control pt-1"
+                  formControlName="TransactionType"
+                  (change)="
                     onTransactionTypeChange(
                       paymentWithdrawalForm.value.TransactionType
                     )
-                  ">
+                  "
+                >
                   <option value="0">-Select-</option>
-                  <option *ngFor="let item of viewData.TransactionTypeList" [value]="item.Id">
+                  <option
+                    *ngFor="let item of viewData.TransactionTypeList"
+                    [value]="item.Id"
+                  >
                     {{ item.Description }}
                   </option>
                 </select>
               </div>
             </div>
 
-            <div class="form-group row" *ngIf="paymentWithdrawalForm.value.TransactionType == 48">
+            <div
+              class="form-group row"
+              *ngIf="paymentWithdrawalForm.value.TransactionType == 48"
+            >
               <label class="col-md-3 col-form-label">Bank Chq. No. :</label>
               <div class="col-md-2">
-                <input id="BankChequeNo" type="text" class="form-control" formControlName="BankChequeNo" (change)="onCheckHandler()"/>
+                <input
+                  id="BankChequeNo"
+                  type="text"
+                  class="form-control"
+                  formControlName="BankChequeNo"
+                  (change)="onCheckHandler()"
+                />
               </div>
             </div>
 
-            <div class="form-group row" *ngIf="
+            <div
+              class="form-group row"
+              *ngIf="
                 paymentWithdrawalForm.value.TransactionType == 47 ||
                 paymentWithdrawalForm.value.TransactionType == 48
-              ">
+              "
+            >
               <label class="col-md-3 col-form-label">GL Contra Code:</label>
               <div class="col-md-2">
-                <input id="BankCode" type="text" class="form-control" formControlName="BankCode"
-                  (change)="onBankChange(paymentWithdrawalForm.value.BankCode)" />
+                <input
+                  id="BankCode"
+                  type="text"
+                  class="form-control"
+                  formControlName="BankCode"
+                  (change)="onBankChange(paymentWithdrawalForm.value.BankCode)"
+                />
               </div>
               <div class="col-md-6">
-                <select class="form-control" formControlName="BankId"
-                  (change)="onBankChange(paymentWithdrawalForm.value.BankId)">
+                <select
+                  class="form-control"
+                  formControlName="BankId"
+                  (change)="onBankChange(paymentWithdrawalForm.value.BankId)"
+                >
                   <option value="0">-Select-</option>
-                  <option *ngFor="let item of viewData.BankList" [value]="item.Id">
+                  <option
+                    *ngFor="let item of viewData.BankList"
+                    [value]="item.Id"
+                  >
                     {{ item.Description }}
                   </option>
                 </select>
@@ -111,68 +191,115 @@
             <div *ngIf="!UserData?.AutoVchflag" class="form-group row">
               <label class="col-md-3 col-form-label">Vch./Chq. Number :</label>
               <div class="col-md-2">
-                <input id="VoucherOrChqNo" type="text" class="form-control" formControlName="VoucherOrChqNo" (change)="onVoucherChange()" />
+                <input
+                  id="VoucherOrChqNo"
+                  type="text"
+                  class="form-control"
+                  formControlName="VoucherOrChqNo"
+                  (change)="onVoucherChange()"
+                />
               </div>
             </div>
 
             <div class="form-group row">
-              <label class="col-md-3 col-form-label">Special Instruction :</label>
+              <label class="col-md-3 col-form-label"
+                >Special Instruction :</label
+              >
               <div class="col-md-8">
-                <input type="text" class="form-control" disabled formControlName="SpInstruction" />
+                <input
+                  type="text"
+                  class="form-control"
+                  disabled
+                  formControlName="SpInstruction"
+                />
               </div>
             </div>
             <div class="row d-block topSection f-ss-14px">
-              <div class="d-flex deposit-account-list-header ">
+              <div class="d-flex deposit-account-list-header">
                 <div class="col-md-2">GL Code</div>
                 <div class="col-md-4">Name of Account Head</div>
                 <div class="col-md-4">Description</div>
                 <div class="col-md-2">Amount</div>
               </div>
 
-              <div style="margin-bottom: 10px;" formArrayName="Transactions"
-                *ngFor="let item of paymentWithdrawalForm.get('Transactions')['controls']; let i = index;">
-
+              <div
+                style="margin-bottom: 10px"
+                formArrayName="Transactions"
+                *ngFor="
+                  let item of paymentWithdrawalForm.get('Transactions')[
+                    'controls'
+                  ];
+                  let i = index
+                "
+              >
                 <div class="row" [formGroupName]="i">
-
                   <div class="col-md-2">
-                    <input class="form-control" formControlName="GLAccNo" disabled>
+                    <input
+                      class="form-control"
+                      formControlName="GLAccNo"
+                      disabled
+                    />
                   </div>
                   <div class="col-md-4">
-                    <input class="form-control" readonly formControlName="GLAccDesc">
+                    <input
+                      class="form-control"
+                      readonly
+                      formControlName="GLAccDesc"
+                    />
                   </div>
                   <div class="col-md-4">
-                    <input id="{{ 'PayTypeDes' + i }}" class="form-control" formControlName="PayTypeDes"
-                      (change)="onItemChange(i, item)" (keydown)="onPayTypeDesEnterHandler($event,i,item)">
+                    <input
+                      id="{{ 'PayTypeDes' + i }}"
+                      class="form-control"
+                      formControlName="PayTypeDes"
+                      (change)="onItemChange(i, item)"
+                      (keydown)="onPayTypeDesEnterHandler($event, i, item)"
+                    />
                   </div>
                   <div class="col-md-2">
-                    <input id="{{ 'TrnAmount' + i }}" class="form-control" type="text" formControlName="TrnAmount"
-                      (change)="onItemChange(i, item)">
+                    <input
+                      id="{{ 'TrnAmount' + i }}"
+                      class="form-control"
+                      type="text"
+                      formControlName="TrnAmount"
+                      (change)="onItemChange(i, item)"
+                    />
                   </div>
-
                 </div>
-
               </div>
             </div>
-
           </div>
         </div>
 
         <div class="card" style="margin-top: 30px">
           <div class="card-body">
             <div class="form-group row">
-              <label class="col-md-2 col-form-label">Total Amount :</label>
+              <label class="col-md-3 col-form-label">Total Amount :</label>
               <div class="col-md-2">
                 <div class="col-form-label">
-                  <input type="text" class="form-control" disabled formControlName="TotalAmount" />
+                  <input
+                    type="text"
+                    class="form-control"
+                    disabled
+                    formControlName="TotalAmount"
+                  />
                 </div>
               </div>
             </div>
             <div class="form-group row">
-              <div class="col-md-4">
-                <button type="button" class="btn btn-primary" (click)="onUpdate()">
+              <div class="col-md-6 mx-auto btns">
+                <button
+                  type="button"
+                  class="btn btn_1"
+                  (click)="onUpdate()"
+                >
                   Update
                 </button>
-                <button type="button" (click)="ViewImage()" class="btn btn-primary ml-2">
+                <button
+                  type="button"
+                  (click)="ViewImage()"
+                  class="btn btn-primary ml-2"
+                >
                   View Image
                 </button>
               </div>
@@ -182,10 +309,13 @@
       </div>
 
       <div class="col-xl-4 col-md-4">
+        <p class="bg-primary text-center text-light bg-secondary title">
+          A/C Information
+        </p>
         <div class="card">
-          <div class="card-header bg-primary">
+          <!-- <div class="card-header bg-primary">
             <h4 class="card-title text-white mb-0">A/C Information</h4>
-          </div>
+          </div> -->
           <div class="card-body">
             <div class="form-group row">
               <label class="col-md-6 col-form-label">Account No. :</label>
@@ -193,7 +323,10 @@
                 <div class="col-form-label">{{ detailsData.AccountNo }}</div>
               </div>
             </div>
-            <div class="form-group row" *ngIf="accountViewModel?.AccTypeClass == 1">
+            <div
+              class="form-group row"
+              *ngIf="accountViewModel?.AccTypeClass == 1"
+            >
               <label class="col-md-6 col-form-label">Ledger Balance :</label>
               <div class="col-md-6">
                 <div class="col-form-label">
@@ -201,7 +334,10 @@
                 </div>
               </div>
             </div>
-            <div class="form-group row" *ngIf="accountViewModel?.AccTypeClass == 6">
+            <div
+              class="form-group row"
+              *ngIf="accountViewModel?.AccTypeClass == 6"
+            >
               <label class="col-md-6 col-form-label">Outstanding Bal :</label>
               <div class="col-md-6">
                 <div class="col-form-label">
@@ -232,32 +368,48 @@
               </div>
             </div>
 
-            <div class="form-group row" *ngIf="accountViewModel?.AccTypeClass == 6">
+            <div
+              class="form-group row"
+              *ngIf="accountViewModel?.AccTypeClass == 6"
+            >
               <label class="col-md-6 col-form-label">Sanction Amount :</label>
               <div class="col-md-6">
                 <div class="col-form-label">{{ detailsData.SancAmount }}</div>
               </div>
             </div>
-            <div class="form-group row" *ngIf="accountViewModel?.AccTypeClass == 6">
-              <label class="col-md-6 col-form-label">Avaiable Limit Amount :</label>
+            <div
+              class="form-group row"
+              *ngIf="accountViewModel?.AccTypeClass == 6"
+            >
+              <label class="col-md-6 col-form-label"
+                >Avaiable Limit Amount :</label
+              >
               <div class="col-md-6">
                 <div class="col-form-label">{{ detailsData.AvailLimit }}</div>
               </div>
             </div>
-            <div class="form-group row" *ngIf="accountViewModel?.AccTypeClass == 6">
+            <div
+              class="form-group row"
+              *ngIf="accountViewModel?.AccTypeClass == 6"
+            >
               <label class="col-md-6 col-form-label">Interest Rate :</label>
               <div class="col-md-6">
                 <div class="col-form-label">{{ detailsData.IntRate }}</div>
               </div>
             </div>
-            <div class="form-group row" *ngIf="accountViewModel?.AccTypeClass == 1">
+            <div
+              class="form-group row"
+              *ngIf="accountViewModel?.AccTypeClass == 1"
+            >
               <label class="col-md-6 col-form-label">Lien Amount :</label>
               <div class="col-md-6">
                 <div class="col-form-label">{{ detailsData.LienAmt }}</div>
               </div>
             </div>
             <div class="form-group row">
-              <label class="col-md-6 col-form-label">Last Transaction Date :</label>
+              <label class="col-md-6 col-form-label"
+                >Last Transaction Date :</label
+              >
               <div class="col-md-6">
                 <div class="col-form-label">{{ detailsData.LastTrnDate }}</div>
               </div>
@@ -269,7 +421,9 @@
               </div>
             </div>
             <div class="form-group row">
-              <label class="col-md-6 col-form-label">Corr. Account Balance :</label>
+              <label class="col-md-6 col-form-label"
+                >Corr. Account Balance :</label
+              >
               <div class="col-md-6">
                 <div class="col-form-label">{{ detailsData.TrfBalance }}</div>
               </div>
@@ -291,21 +445,31 @@
       </div>
     </div>
 
-    <div class="image-popup col-md-3 text-center py-4" *ngIf="imageUrl!=''">
+    <div class="image-popup col-md-3 text-center py-4" *ngIf="imageUrl != ''">
       <span class="popup-cross" (click)="hideImageModal()">X</span>
-      <img height="250" width="200" src={{imageUrl}} />
+      <img height="250" width="200" src="{{ imageUrl }}" />
     </div>
 
     <div class="popup col-md-5 text-center py-4" *ngIf="showModal">
       <p>Cheque No. Not Available</p>
       <p>Do You Want To Issue New Chq. Book ?</p>
       <div class="col-md-5 mx-auto d-flex justify-content-between">
-        <button class="btn btn-primary popup__btn" (click)="callChequebookModal()">Yes</button>
-        <button class="btn btn-danger popup__btn" (click)="hideModal()">No</button>
+        <button
+          class="btn btn-primary popup__btn"
+          (click)="callChequebookModal()"
+        >
+          Yes
+        </button>
+        <button class="btn btn-danger popup__btn" (click)="hideModal()">
+          No
+        </button>
       </div>
     </div>
 
-    <div *ngIf="trnHistoryData.length != 0" class="mx-auto mt-1 mt-5 col-md-7 set-height">
+    <div
+      *ngIf="trnHistoryData.length != 0"
+      class="mx-auto mt-1 mt-5 col-md-7 set-height"
+    >
       <table id="Data">
         <tr>
           <th>Vch.No.</th>
@@ -325,7 +489,10 @@
         </tr>
       </table>
     </div>
-    <div *ngIf="LoanDefaulterList.length != 0" class="mx-auto mt-1 mt-5 col-md-7 set-height">
+    <div
+      *ngIf="LoanDefaulterList.length != 0"
+      class="mx-auto mt-1 mt-5 col-md-7 set-height"
+    >
       <table id="Data">
         <tr>
           <th>A/C Type.</th>
