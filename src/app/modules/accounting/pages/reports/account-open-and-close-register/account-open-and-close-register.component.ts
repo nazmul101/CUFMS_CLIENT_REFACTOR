@@ -40,6 +40,11 @@ export class AccountOpenAndCloseRegisterComponent implements OnInit {
   chbForCollectorDisable:boolean=true;
   chbForGroupDisable:boolean=true;
   chbForGenderDisable:boolean=true;
+  AccDDLName:any;
+  CollectorDDLName:any;
+  GroupDDLName:any;
+  GenderName:any;
+  GenderValue:any;
   AccountOpenCloseForm: FormGroup;
 
   constructor(
@@ -54,7 +59,7 @@ export class AccountOpenAndCloseRegisterComponent implements OnInit {
     // private loanInfoReportService: LoanInfoReportService,
     private accountOpenCloseReportService:AccountOpenCloseReportService
   ) { 
-    this.reportModel.ReportName = 'Your Report Name';
+    this.reportModel.ReportName = 'rptCSAccountOpenRegisterByDate';
     this.reportModel.Values = [];
   }
 
@@ -78,6 +83,7 @@ export class AccountOpenAndCloseRegisterComponent implements OnInit {
       IssueFromDate:new FormControl(''),
       IssueToDate:new FormControl(''),
       AccountTypeInput:new FormControl(''),
+      ByDate:new FormControl(''),
 
 
 
@@ -107,7 +113,8 @@ export class AccountOpenAndCloseRegisterComponent implements OnInit {
   {
     console.log(this.AccountOpenCloseForm.value.AllAccDdl);
     this.AccountOpenCloseForm.controls['AccountTypeInput'].setValue(this.AccountOpenCloseForm.value.AllAccDdl);
-
+     let selectedCode=this.pageLoadModel.AllAccountDropdown.find(x=>x.Id==this.AccountOpenCloseForm.value.AllAccDdl)
+     this.AccDDLName=selectedCode.Description;
   }
   public AccountCodeChange()
   {
@@ -120,7 +127,8 @@ export class AccountOpenAndCloseRegisterComponent implements OnInit {
   {
     console.log(this.AccountOpenCloseForm.value.AllAccDdl);
     this.AccountOpenCloseForm.controls['AllCollectorCodeInput'].setValue(this.AccountOpenCloseForm.value.AllCollectorDdl);
-
+     let selectedCode=this.pageLoadModel.AllCollectorCodeDropdown.find(x=>x.Id==this.AccountOpenCloseForm.value.AllCollectorDdl)
+     this.CollectorDDLName=selectedCode.Description;
   }
   public CollectorCodeChange()
   {
@@ -132,11 +140,21 @@ export class AccountOpenAndCloseRegisterComponent implements OnInit {
   {
     console.log(this.AccountOpenCloseForm.value.AllAccDdl);
     this.AccountOpenCloseForm.controls['AllGroupCodeInput'].setValue(this.AccountOpenCloseForm.value.AllGroupDdl);
-
+    let selectedCode=this.pageLoadModel.AllGroupCodeDropdown.find(x=>x.Id==this.AccountOpenCloseForm.value.AllGroupDdl)
+    this.GroupDDLName=selectedCode.Description;
   }
   public GroupCodeChange()
   {
     this.AccountOpenCloseForm.controls['AllGroupDdl'].setValue(this.AccountOpenCloseForm.value.AllGroupCodeInput);
+  }
+
+
+  public GenderDdlChange()
+  {
+    let selectedCode=this.pageLoadModel.AllGenderDropdown.find(x=>x.Id==this.AccountOpenCloseForm.value.AllGenderDdl)
+    this.GenderName=selectedCode.Description;
+    this.GenderValue=selectedCode.Id;
+    console.log("GenderValue:",this.GenderValue)
   }
 
 public ChbForCollector()
@@ -188,7 +206,11 @@ public ChbForGender()
 
 
   public getReportToken = () => {
-
+if(this.AccountOpenCloseForm.controls['AccountTypeInput'].value=='')
+{
+  this.toastr.warning("Please Select Account Type!")
+  return;
+}
     this.spinner.show();
     this.setParameter();
     this.displayIFrame = true;
@@ -211,24 +233,144 @@ public ChbForGender()
     var fValue = this.AccountOpenCloseForm.value;
     this.reportModel.Values = [];
   
-    // this.reportModel.Values.push(
-    //   new ReportKeyValue('fDate1', this.fromDate1)
-    // );
+    this.reportModel.Values.push(
+      new ReportKeyValue('fDate', fValue.IssueFromDate)
+    );
+        this.reportModel.Values.push(
+      new ReportKeyValue('tDate', fValue.IssueToDate)
+    );
+
+        this.reportModel.Values.push(
+      new ReportKeyValue('AccType', fValue.AccountTypeInput)
+    );
+
+        this.reportModel.Values.push(
+      new ReportKeyValue('CommonName1',this.AccDDLName)
+    );
+
+        this.reportModel.Values.push(
+      new ReportKeyValue('CommonNo1', fValue.AccountTypeInput)
+    );
+
+
+    if(fValue.AllCollectorCodeInput=='')
+    {
+      this.reportModel.Values.push(
+        new ReportKeyValue('ColCode', '0')
+      );
+  
+          this.reportModel.Values.push(
+        new ReportKeyValue('CommonName2','All')
+      );
+  
+    }
+    else{
+      this.reportModel.Values.push(
+        new ReportKeyValue('ColCode', fValue.AllCollectorCodeInput)
+      );
+  
+          this.reportModel.Values.push(
+        new ReportKeyValue('CommonName2',this.CollectorDDLName)
+      );
+    }
+
+
+
+    if(fValue.AllGroupCodeInput=='')
+    {
+      this.reportModel.Values.push(
+        new ReportKeyValue('RegNo', '0')
+      );
+  
+          this.reportModel.Values.push(
+        new ReportKeyValue('CommonName3','All')
+      );
+  
+    }
+    else{
+      this.reportModel.Values.push(
+        new ReportKeyValue('RegNo', fValue.AllGroupCodeInput)
+      );
+  
+          this.reportModel.Values.push(
+        new ReportKeyValue('CommonName3',this.GroupDDLName)
+      );
+    }
+
+
+    if(fValue.AllGenderDdl!=1 || fValue.AllGenderDdl!=2)
+    {
+      this.reportModel.Values.push(
+        new ReportKeyValue('CommonNo2', '0')
+      );
+  
+          this.reportModel.Values.push(
+        new ReportKeyValue('CommonName4',"All")
+      );
+  
+    }
+    else{
+      this.reportModel.Values.push(
+        new ReportKeyValue('CommonNo2', this.GenderValue)
+      );
+  
+          this.reportModel.Values.push(
+        new ReportKeyValue('CommonName4',this.GenderName)
+      );
+    }
+
+
+  console.log("CheckBox:",fValue.ByDate)
+
+    if(fValue.InfoModeRb=='0')
+    {
+      if(fValue.ByDate==true)
+      {
+        this.reportModel.Values.push(
+          new ReportKeyValue('nFlag','0')
+        );
+  
+        this.reportModel.ReportName = 'rptCSAccountOpenRegisterByDate';
+      }
+      else if(fValue.ByDate==false)
+      {
+        this.reportModel.Values.push(
+          new ReportKeyValue('nFlag','0')
+        );
+  
+        this.reportModel.ReportName = 'rptCSAccountOpenRegister';
+      }
+    }
+    else if(fValue.InfoModeRb=='1')
+    {
+      if(fValue.ByDate==true)
+      {
+        this.reportModel.Values.push(
+          new ReportKeyValue('nFlag','1')
+        );
+  
+        this.reportModel.ReportName = 'rptCSAccountCloseRegisterByDate';
+      }
+      else if(fValue.ByDate==false)
+      {
+        this.reportModel.Values.push(
+          new ReportKeyValue('nFlag','1')
+        );
+  
+        this.reportModel.ReportName = 'rptCSAccountCloseRegister';
+      }
+    }
 
 
     console.log(this.reportModel.Values);
   }
   
-    private setIframe=(x:any)=>{
-      var frame = document.querySelector('iframe');
-      frame.contentWindow.postMessage("message", '*');
-  
-      var iFramePath =environment.reportUrl + 'id=' + x.id +'&token=' + x.token;
-  
-      this.iFrameUrl = this.sanitizer.bypassSecurityTrustResourceUrl(
-        iFramePath
-      );
-    }
+  private setIframe = (x: any) => {
+
+    var iFramePath = environment.reportUrl + 'id=' + x.id + '&token=' + x.token;
+
+   window.open(iFramePath,"_blank");
+  };
 
 
     exitPage(){
