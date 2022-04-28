@@ -1,298 +1,291 @@
 <app-accounting-wrapper>
-    <form
-      [formGroup]="CashCollectionReportByAccForm"
-      class="mx-auto mt-1 mt-5 border col-md-7 main-container"
-    >
-      <p class="mt-1 bg-dark title">Cash Collection Reports By A/C Type</p>
+  <form
+    [formGroup]="CashCollectionReportByAccForm"
+    class="mx-auto border col-md-7 pb-2"
+  >
+    <p class="bg-dark title">Cash Collection Reports By A/C Type</p>
+    <div class="form-group row">
+      <div class="col-md-1">
+        <input
+          [(ngModel)]="chbIsAllAccTypeStatus"
+          (ngModelChange)="checkIsAllAccTypeValue($event)"
+          class="form-check-input ml-1 checkbox"
+          style="margin: 0.8rem"
+          type="checkbox"
+          id="IsAllAccTypeCheckbox"
+          formControlName="IsAllAccType"
+        />
+      </div>
+      <!-- style="margin-left: 0.6rem" -->
+      <label class="col-md-3 col-form-label">All Account Type</label>
+      <div class="col-md-3">
+        <input
+          (change)="onChangeAccTypeCode()"
+          type="text"
+          class="form-control"
+          id="AccTypeCode"
+          formControlName="AccTypeCode"
+          name="AccTypeCode"
+        />
+      </div>
 
-      <div class="form-group row">
-        <div class="col-md-1">
-          <input
-            [(ngModel)]="chbIsAllAccTypeStatus"
-            (ngModelChange)="checkIsAllAccTypeValue($event)"
-            class="form-check-input ml-1 checkbox"
-            style="margin: 0.8rem"
-            type="checkbox"
-            id="IsAllAccTypeCheckbox"
-            formControlName="IsAllAccType"
-          />
-        </div>
-        <!-- style="margin-left: 0.6rem" -->
-        <label class="col-md-3 col-form-label">All Account Type</label>
-        <div class="col-md-3">
-          <input
-            (change)="onChangeAccTypeCode()"
-            type="text"
-            class="form-control"
-            id="AccTypeCode"
-            formControlName="AccTypeCode"
-            name="AccTypeCode"
-          />
-        </div>
-
-        <div class="col-md-5">
-          <select
-            disabled="IsAccTypeDisabled"
-            class="form-control"
-            formControlName="AccType"
-            (change)="onChangeAccType()"
+      <div class="col-md-5">
+        <select
+          disabled="IsAccTypeDisabled"
+          class="form-control"
+          formControlName="AccType"
+          (change)="onChangeAccType()"
+        >
+          <option value="0">-Select-</option>
+          <option
+            *ngFor="let item of GetInputHelpData.AccountTypeDropDown"
+            [value]="item.Id"
           >
-            <option value="0">-Select-</option>
-            <option
-              *ngFor="let item of GetInputHelpData.AccountTypeDropDown"
-              [value]="item.Id"
-            >
-              {{ item.Description }}
-            </option>
-          </select>
-        </div>
+            {{ item.Description }}
+          </option>
+        </select>
+      </div>
+    </div>
+
+    <div class="form-group row">
+      <div class="col-md-1">
+        <input
+          [(ngModel)]="chbIsAllCollectorStatus"
+          (ngModelChange)="checkIsAllCollectorValue($event)"
+          class="form-check-input ml-1 checkbox"
+          style="margin: 0.8rem"
+          type="checkbox"
+          id="IsAllCollector"
+          formControlName="IsAllCollector"
+        />
+      </div>
+      <!-- style="margin-left: 0.6rem" -->
+      <label class="col-md-3 col-form-label">All Collector Code</label>
+      <div class="col-md-3">
+        <input
+          (focusout)="onChangeCollectorCode()"
+          type="text"
+          class="form-control"
+          id="CollectorCode"
+          formControlName="CollectorCode"
+          name="CollectorCode"
+        />
       </div>
 
-      <div class="form-group row">
-        <div class="col-md-1">
-          <input
-            [(ngModel)]="chbIsAllCollectorStatus"
-            (ngModelChange)="checkIsAllCollectorValue($event)"
-            class="form-check-input ml-1 checkbox"
-            style="margin: 0.8rem"
-            type="checkbox"
-            id="IsAllCollector"
-            formControlName="IsAllCollector"
-          />
-        </div>
-        <!-- style="margin-left: 0.6rem" -->
-        <label class="col-md-3 col-form-label">All Collector Code</label>
-        <div class="col-md-3">
-          <input
-            (focusout)="onChangeCollectorCode()"
-            type="text"
-            class="form-control"
-            id="CollectorCode"
-            formControlName="CollectorCode"
-            name="CollectorCode"
-          />
-        </div>
-
-        <div class="col-md-5">
-          <select
-            disabled="IsCollectorDisabled"
-            class="form-control"
-            formControlName="Collector"
-            (change)="onChangeCollector()"
+      <div class="col-md-5">
+        <select
+          disabled="IsCollectorDisabled"
+          class="form-control"
+          formControlName="Collector"
+          (change)="onChangeCollector()"
+        >
+          <option value="0">-Select-</option>
+          <option
+            *ngFor="let item of GetInputHelpData.AllCollectorTypeDropDown"
+            [value]="item.Id"
           >
-            <option value="0">-Select-</option>
-            <option
-              *ngFor="let item of GetInputHelpData.AllCollectorTypeDropDown"
-              [value]="item.Id"
-            >
-              {{ item.Description }}
-            </option>
-          </select>
-        </div>
+            {{ item.Description }}
+          </option>
+        </select>
+      </div>
+    </div>
+
+    <div class="form-group row">
+      <div class="col-md-1">
+        <input
+          [(ngModel)]="chbIsAllGroupStatus"
+          (ngModelChange)="checkIsAllGroupValue($event)"
+          class="form-check-input ml-1 checkbox"
+          style="margin: 0.8rem"
+          type="checkbox"
+          id="IsAllGroup"
+          formControlName="IsAllGroup"
+        />
+      </div>
+      <!-- style="margin-left: 0.6rem" -->
+      <label class="col-md-3 col-form-label">All Group Name</label>
+      <div class="col-md-3">
+        <input
+          (focusout)="onChangeGroupCode()"
+          type="text"
+          class="form-control"
+          id="GroupCode"
+          formControlName="GroupCode"
+          name="GroupCode"
+        />
       </div>
 
-      <div class="form-group row">
-        <div class="col-md-1">
-          <input
-            [(ngModel)]="chbIsAllGroupStatus"
-            (ngModelChange)="checkIsAllGroupValue($event)"
-            class="form-check-input ml-1 checkbox"
-            style="margin: 0.8rem"
-            type="checkbox"
-            id="IsAllGroup"
-            formControlName="IsAllGroup"
-          />
-        </div>
-        <!-- style="margin-left: 0.6rem" -->
-        <label class="col-md-3 col-form-label">All Group Name</label>
-        <div class="col-md-3">
-          <input
-            (focusout)="onChangeGroupCode()"
-            type="text"
-            class="form-control"
-            id="GroupCode"
-            formControlName="GroupCode"
-            name="GroupCode"
-          />
-        </div>
-
-        <div class="col-md-5">
-          <select
-            disabled="IsGroupDisabled"
-            class="form-control"
-            formControlName="Group"
-            (change)="onChangeGroup()"
+      <div class="col-md-5">
+        <select
+          disabled="IsGroupDisabled"
+          class="form-control"
+          formControlName="Group"
+          (change)="onChangeGroup()"
+        >
+          <option value="0">-Select-</option>
+          <option
+            *ngFor="let item of GetInputHelpData.AllGroupNameDropDown"
+            [value]="item.Id"
           >
-            <option value="0">-Select-</option>
-            <option
-              *ngFor="let item of GetInputHelpData.AllGroupNameDropDown"
-              [value]="item.Id"
-            >
-              {{ item.Description }}
-            </option>
-          </select>
-        </div>
+            {{ item.Description }}
+          </option>
+        </select>
+      </div>
+    </div>
+
+    <div class="form-group row">
+      <div class="col-md-1">
+        <input
+          [(ngModel)]="chbIsAllMemberStatus"
+          (ngModelChange)="checkIsAllMemberValue($event)"
+          class="form-check-input ml-1 checkbox"
+          style="margin: 0.8rem"
+          type="checkbox"
+          id="IsAllMember"
+          formControlName="IsAllMember"
+        />
+      </div>
+      <!-- style="margin-left: 0.6rem" -->
+      <label class="col-md-3 col-form-label">All Member No</label>
+      <div class="col-md-3">
+        <input
+          (focusout)="onChangeMemNo()"
+          type="text"
+          class="form-control"
+          id="MemNo"
+          formControlName="MemNo"
+          name="MemNo"
+        />
       </div>
 
-      <div class="form-group row">
-        <div class="col-md-1">
-          <input
-            [(ngModel)]="chbIsAllMemberStatus"
-            (ngModelChange)="checkIsAllMemberValue($event)"
-            class="form-check-input ml-1 checkbox"
-            style="margin: 0.8rem"
-            type="checkbox"
-            id="IsAllMember"
-            formControlName="IsAllMember"
-          />
-        </div>
-        <!-- style="margin-left: 0.6rem" -->
-        <label class="col-md-3 col-form-label">All Member No</label>
-        <div class="col-md-3">
-          <input
-            (focusout)="onChangeMemNo()"
-            type="text"
-            class="form-control"
-            id="MemNo"
-            formControlName="MemNo"
-            name="MemNo"
-          />
-        </div>
+      <div class="col-md-5">
+        <input
+          type="text"
+          formControlName="MemName"
+          class="form-control"
+          disabled="true"
+        />
+      </div>
+    </div>
 
-        <div class="col-md-5">
-          <input
-            type="text"
-            formControlName="MemName"
-            class="form-control"
-            disabled="true"
-          />
-        </div>
+    <div class="form-group row">
+      <div class="col-md-1">
+        <input
+          [(ngModel)]="chbIsAllTellerStatus"
+          (ngModelChange)="checkIsAllTellerValue($event)"
+          class="form-check-input ml-1 checkbox"
+          style="margin: 0.8rem"
+          type="checkbox"
+          id="IsAllTeller"
+          formControlName="IsAllTeller"
+        />
+      </div>
+      <!-- style="margin-left: 0.6rem" -->
+      <label class="col-md-3 col-form-label">All User Id No</label>
+      <div class="col-md-3">
+        <input
+          (focusout)="onChangeTellerCode()"
+          type="text"
+          class="form-control"
+          id="TellerCode"
+          formControlName="TellerCode"
+          name="TellerCode"
+        />
       </div>
 
-      <div class="form-group row">
-        <div class="col-md-1">
-          <input
-            [(ngModel)]="chbIsAllTellerStatus"
-            (ngModelChange)="checkIsAllTellerValue($event)"
-            class="form-check-input ml-1 checkbox"
-            style="margin: 0.8rem"
-            type="checkbox"
-            id="IsAllTeller"
-            formControlName="IsAllTeller"
-          />
-        </div>
-        <!-- style="margin-left: 0.6rem" -->
-        <label class="col-md-3 col-form-label">All User Id No</label>
-        <div class="col-md-3">
-          <input
-            (focusout)="onChangeTellerCode()"
-            type="text"
-            class="form-control"
-            id="TellerCode"
-            formControlName="TellerCode"
-            name="TellerCode"
-          />
-        </div>
-
-        <div class="col-md-5">
-          <select
-            class="form-control"
-            formControlName="Teller"
-            disabled="IsTellerDisabled"
-            (change)="onChangeTeller()"
+      <div class="col-md-5">
+        <select
+          class="form-control"
+          formControlName="Teller"
+          disabled="IsTellerDisabled"
+          (change)="onChangeTeller()"
+        >
+          <option value="0">-Select-</option>
+          <option
+            *ngFor="let item of GetInputHelpData.AllUserIdTypeDropDown"
+            [value]="item.Id"
           >
-            <option value="0">-Select-</option>
-            <option
-              *ngFor="let item of GetInputHelpData.AllUserIdTypeDropDown"
-              [value]="item.Id"
-            >
-              {{ item.Description }}
-            </option>
-          </select>
-        </div>
+            {{ item.Description }}
+          </option>
+        </select>
       </div>
+    </div>
 
-
-      <div class="form-group row">
-        <label class="col-md-4 col-form-label">From date:</label>
-        <div class="col-md-3">
-          <input
-            id="dateFormat"
-            type="text"
-            class="form-control"
-            bsDatepicker
-            formControlName="IssueFromDate"
-            [bsConfig]="{ dateInputFormat: 'DD/MM/YYYY' }"
-            autocomplete="off"
-          />
-        </div>
-        <label class="col-md-2 col-form-label">To date:</label>
-        <div class="col-md-3">
-          <input
-            id="dateFormat"
-            type="text"
-            class="form-control"
-            bsDatepicker
-            formControlName="IssueToDate"
-            [bsConfig]="{ dateInputFormat: 'DD/MM/YYYY' }"
-            autocomplete="off"
-          />
-        </div>
+    <div class="form-group row">
+      <label class="col-md-4 col-form-label">From date:</label>
+      <div class="col-md-3">
+        <input
+          id="dateFormat"
+          type="text"
+          class="form-control"
+          bsDatepicker
+          formControlName="IssueFromDate"
+          [bsConfig]="{ dateInputFormat: 'DD/MM/YYYY' }"
+          autocomplete="off"
+        />
       </div>
-      <p class="mt-1 bg-dark title">Serial Wise Option</p>
-
-      <div class="form-group row">
-        <div class="col-md-12">
-          <input
-            type="radio"
-            class="form-check-input position-static ml-1 checkbox"
-            value="1"
-            name="rbReportName"
-            formControlName="rbReportName"
-          />
-          <label class="col-md-8 col-form-label"
-            >By Collector Wise Serial No.</label
-          >
-        </div>
+      <label class="col-md-2 col-form-label">To date:</label>
+      <div class="col-md-3">
+        <input
+          id="dateFormat"
+          type="text"
+          class="form-control"
+          bsDatepicker
+          formControlName="IssueToDate"
+          [bsConfig]="{ dateInputFormat: 'DD/MM/YYYY' }"
+          autocomplete="off"
+        />
       </div>
+    </div>
+    <p class="mt-1 bg-dark title">Serial Wise Option</p>
 
-      <div class="form-group row">
-        <div class="col-md-12">
-          <input
-            type="radio"
-            class="form-check-input position-static ml-1 checkbox"
-            value="2"
-            name="rbReportName"
-            formControlName="rbReportName"
-          />
-          <label class="col-md-8 col-form-label"
-            >By Id No. Wise Serial No.</label
-          >
-        </div>
+    <div class="form-group row">
+      <div class="col-md-12">
+        <input
+          type="radio"
+          class="form-check-input position-static ml-1 checkbox"
+          value="1"
+          name="rbReportName"
+          formControlName="rbReportName"
+        />
+        <label class="col-md-8 col-form-label"
+          >By Collector Wise Serial No.</label
+        >
       </div>
+    </div>
 
-      <div class="form-group row">
-        <div class="col-md-12">
-          <input
-            type="radio"
-            class="form-check-input position-static ml-1 checkbox"
-            value="3"
-            name="rbReportName"
-            formControlName="rbReportName"
-          />
-          <label class="col-md-8 col-form-label"
-            >By Member No. Wise Serial No.</label
-          >
-        </div>
+    <div class="form-group row">
+      <div class="col-md-12">
+        <input
+          type="radio"
+          class="form-check-input position-static ml-1 checkbox"
+          value="2"
+          name="rbReportName"
+          formControlName="rbReportName"
+        />
+        <label class="col-md-8 col-form-label">By Id No. Wise Serial No.</label>
       </div>
+    </div>
 
-
-
-
-      <div class="buttons">
-        <button class="btn btn-success" (click)="getReportToken()">
-          Preview/Print
-        </button>
+    <div class="form-group row">
+      <div class="col-md-12">
+        <input
+          type="radio"
+          class="form-check-input position-static ml-1 checkbox"
+          value="3"
+          name="rbReportName"
+          formControlName="rbReportName"
+        />
+        <label class="col-md-8 col-form-label"
+          >By Member No. Wise Serial No.</label
+        >
       </div>
-    </form>
-  </app-accounting-wrapper>
+    </div>
+
+    <div class="buttons">
+      <button class="btn btn-success" (click)="getReportToken()">
+        Preview/Print
+      </button>
+    </div>
+  </form>
+</app-accounting-wrapper>

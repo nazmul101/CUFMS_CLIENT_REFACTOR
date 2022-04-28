@@ -30,10 +30,11 @@ import { DailyCsTransactionVchPageLoadModel } from '../../../models/daily-cs-tra
 @Component({
   selector: 'app-cs-daily-transaction-voucher-report',
   templateUrl: './cs-daily-transaction-voucher-report.component.html',
-  styleUrls: ['./cs-daily-transaction-voucher-report.component.css']
+  styleUrls: ['./cs-daily-transaction-voucher-report.component.css'],
 })
 export class CsDailyTransactionVoucherReportComponent implements OnInit {
-  public inputHelpData: LoanReceivedReportInputHelp = new LoanReceivedReportInputHelp();
+  public inputHelpData: LoanReceivedReportInputHelp =
+    new LoanReceivedReportInputHelp();
   UserData: UserInfo;
   public accTypeClassData: AccClassDetails = new AccClassDetails();
   private destroy$: Subject<void> = new Subject<void>();
@@ -42,18 +43,18 @@ export class CsDailyTransactionVoucherReportComponent implements OnInit {
   public VoucherDetailsList: VoucherDetailsModel = new VoucherDetailsModel();
   iFrameUrl: SafeResourceUrl;
   displayIFrame = false;
-  GetInputHelpData: DailyCsTransactionVchPageLoadModel = new DailyCsTransactionVchPageLoadModel();
+  GetInputHelpData: DailyCsTransactionVchPageLoadModel =
+    new DailyCsTransactionVchPageLoadModel();
   CSTransactionVchForm: FormGroup;
 
   defaultDateData: any;
-  showVoucherNo:boolean=false;
-  applicationDate:any;
-  processDate:any;
-  vchFlag:any;
-  ddlValue:any;
-  glCashCode:any;
-  vchNo:any;
-
+  showVoucherNo: boolean = false;
+  applicationDate: any;
+  processDate: any;
+  vchFlag: any;
+  ddlValue: any;
+  glCashCode: any;
+  vchNo: any;
 
   constructor(
     private spinner: NgxSpinnerService,
@@ -64,11 +65,11 @@ export class CsDailyTransactionVoucherReportComponent implements OnInit {
     public datepipe: DatePipe,
     private loanInfoReportService: LoanInfoReportService,
     private editAccountService: EditLoanAccountService,
-    private dailyCsTransactionVoucherService:DailyCsTransactionVchRptService,
+    private dailyCsTransactionVoucherService: DailyCsTransactionVchRptService
   ) {
     this.reportModel.ReportName = 'CSTransactionVchReport';
     this.reportModel.Values = [];
-   }
+  }
 
   ngOnInit(): void {
     this.initializeForm();
@@ -78,21 +79,22 @@ export class CsDailyTransactionVoucherReportComponent implements OnInit {
     this.CSTransactionVchForm = new FormGroup({
       ProcessDate: new FormControl(''),
       VoucherNo: new FormControl(''),
-      ChangeFuntionType:new FormControl('0')
+      ChangeFuntionType: new FormControl('0'),
     });
     this.getInputHelpData();
   }
 
-
-  public getInputHelpData()
-  {
-    this.dailyCsTransactionVoucherService.GetInputHelpData().pipe(first()).subscribe((data:any)=>{
-      console.log("GetInputHelpData:",data);
-      this.GetInputHelpData = data;
-      this.CSTransactionVchForm.controls['ProcessDate'].setValue(this.GetInputHelpData.ProcDate);
-
-    })
-
+  public getInputHelpData() {
+    this.dailyCsTransactionVoucherService
+      .GetInputHelpData()
+      .pipe(first())
+      .subscribe((data: any) => {
+        console.log('GetInputHelpData:', data);
+        this.GetInputHelpData = data;
+        this.CSTransactionVchForm.controls['ProcessDate'].setValue(
+          this.GetInputHelpData.ProcDate
+        );
+      });
   }
 
   // private setDefaultOptions(): void {
@@ -118,52 +120,66 @@ export class CsDailyTransactionVoucherReportComponent implements OnInit {
 
   // }
 
-//Date Formatting
+  //Date Formatting
   convertDateToString(str) {
     var date = new Date(str),
-      mnth = ("0" + (date.getMonth() + 1)).slice(-2),
-      day = ("0" + date.getDate()).slice(-2);
-    return [day,mnth,date.getFullYear()].join("/");
+      mnth = ('0' + (date.getMonth() + 1)).slice(-2),
+      day = ('0' + date.getDate()).slice(-2);
+    return [day, mnth, date.getFullYear()].join('/');
   }
 
   onChangeVchNo() {
     this.processDate = this.CSTransactionVchForm.controls['ProcessDate'].value;
-    this.processDate=typeof this.CSTransactionVchForm.value.ProcessDate == 'string' ? this.CSTransactionVchForm.value.ProcessDate : this.convertDateToString(this.CSTransactionVchForm.value.ProcessDate);
-    this.applicationDate=typeof this.CSTransactionVchForm.value.ProcessDate == 'string' ? this.CSTransactionVchForm.value.ProcessDate : this.convertDateToString(this.CSTransactionVchForm.value.ProcessDate);
-    console.log("ApplicationDate:",this.applicationDate)
+    this.processDate =
+      typeof this.CSTransactionVchForm.value.ProcessDate == 'string'
+        ? this.CSTransactionVchForm.value.ProcessDate
+        : this.convertDateToString(this.CSTransactionVchForm.value.ProcessDate);
+    this.applicationDate =
+      typeof this.CSTransactionVchForm.value.ProcessDate == 'string'
+        ? this.CSTransactionVchForm.value.ProcessDate
+        : this.convertDateToString(this.CSTransactionVchForm.value.ProcessDate);
+    console.log('ApplicationDate:', this.applicationDate);
     this.vchNo = this.CSTransactionVchForm.controls['VoucherNo'].value;
-    this.ddlValue=this.CSTransactionVchForm.controls['ChangeFuntionType'].value;
-    console.log("ddlValue:",this.ddlValue);
+    this.ddlValue =
+      this.CSTransactionVchForm.controls['ChangeFuntionType'].value;
+    console.log('ddlValue:', this.ddlValue);
     console.log(this.vchNo);
-    this.glCashCode= this.GetInputHelpData.GLCashCode;
-    console.log("GLCashCodeValue:",this.glCashCode)
+    this.glCashCode = this.GetInputHelpData.GLCashCode;
+    console.log('GLCashCodeValue:', this.glCashCode);
     if (this.processDate != this.applicationDate) {
       this.vchFlag = '1';
     } else {
       this.vchFlag = '0';
     }
 
-      this.spinner.show();
-      this.dailyCsTransactionVoucherService
-        .GetVchInfo(this.vchNo, this.vchFlag, this.processDate,this.applicationDate,this.glCashCode,this.ddlValue)
-        .pipe(first())
-        .subscribe(
-          (x: any) => {
-            this.spinner.hide();
-            this.VoucherDetailsList = x;
-            console.log("VoucherInformation:", this.VoucherDetailsList)
-            // invalid vchno/memberno
-            if (this.VoucherDetailsList.VchNo == null) {
-              this.toastr.error('Voucher Not Avaiable!', 'Error');
-            }
-
-            console.log(this.VoucherDetailsList);
-            console.log(this.VoucherDetailsList.MemNo);
-          },
-          (err) => {
-            this.spinner.hide();
+    this.spinner.show();
+    this.dailyCsTransactionVoucherService
+      .GetVchInfo(
+        this.vchNo,
+        this.vchFlag,
+        this.processDate,
+        this.applicationDate,
+        this.glCashCode,
+        this.ddlValue
+      )
+      .pipe(first())
+      .subscribe(
+        (x: any) => {
+          this.spinner.hide();
+          this.VoucherDetailsList = x;
+          console.log('VoucherInformation:', this.VoucherDetailsList);
+          // invalid vchno/memberno
+          if (this.VoucherDetailsList.VchNo == null) {
+            alert('Voucher Not Avaiable!');
           }
-        );
+
+          console.log(this.VoucherDetailsList);
+          console.log(this.VoucherDetailsList.MemNo);
+        },
+        (err) => {
+          this.spinner.hide();
+        }
+      );
 
     // } else {
     //   this.VoucherDetailsList = null;
@@ -184,12 +200,10 @@ export class CsDailyTransactionVoucherReportComponent implements OnInit {
   //   this.inputHelpData.ApplicationDate = this.CSTransactionVchForm.value.ProcessDate;
   // }
 
-
   //OnchangeFuntionType
 
-  onChangeFunctionType()
-  {
-   this.showVoucherNo=true;
+  onChangeFunctionType() {
+    this.showVoucherNo = true;
   }
 
   ngOnDestroy(): void {
@@ -219,14 +233,13 @@ export class CsDailyTransactionVoucherReportComponent implements OnInit {
   }
 
   public getReportToken = () => {
-
     let vchNo = this.CSTransactionVchForm.controls['VoucherNo'].value;
     console.log(vchNo);
     if (vchNo === '') {
-      this.toastr.error('Please Input Voucher No!', 'Error');
+      alert('Please Input Voucher No!');
     } else {
       if (this.VoucherDetailsList.MemNo == null) {
-        this.toastr.error('Voucher Not Avaiable!', 'Error');
+        alert('Voucher Not Avaiable!');
       } else {
         this.spinner.show();
         this.setParameter();
@@ -252,6 +265,6 @@ export class CsDailyTransactionVoucherReportComponent implements OnInit {
   private setIframe = (x: any) => {
     var iFramePath = environment.reportUrl + 'id=' + x.id + '&token=' + x.token;
 
-    window.open(iFramePath,"_blank");
-  }
+    window.open(iFramePath, '_blank');
+  };
 }

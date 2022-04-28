@@ -1,97 +1,93 @@
 .iframeStyle {
-    height: 1500px;
-    width: 100%;
-    z-index: 20;
-    position: relative;
-    margin-top: 50px;
-    border: 0;
+  height: 1500px;
+  width: 100%;
+  z-index: 20;
+  position: relative;
+  margin-top: 50px;
+  border: 0;
 }
 
 .holds-the-iframe {
-    background: url(src\assets\images\loader.gif) top center no-repeat;
-}
-
-.main-container {
-    padding: 25px;
+  background: url(src\assets\images\loader.gif) top center no-repeat;
 }
 
 .title {
-    background: #007bff !important;
-    color: #fff;
-    font-weight: 600;
-    padding: 9px !important;
+  background: #6c757d !important;
+  color: #fff;
+  font-weight: 600;
+  padding: 2px;
 }
 
 input {
-    box-shadow: none !important;
+  box-shadow: none !important;
 }
 
 input[type="radio"] {
-    box-sizing: border-box;
-    padding: 0;
-    margin-top: 1rem;
+  box-sizing: border-box;
+  padding: 0;
+  margin-top: 1rem;
 }
 
 .desc-input {
-    margin-left: 30px !important;
+  margin-left: 30px !important;
 }
 
 .buttons {
-    margin-left: 216px;
+  margin-left: 330px;
 }
 
 .btn {
-    padding: 8px 23px !important;
-    border-radius: 0.25rem !important;
-    transition: 0.7s ease-in;
-    /* background: #0069aa; */
-    color: #fff;
+  padding: 8px 23px !important;
+  border-radius: 0.25rem !important;
+  transition: 0.7s ease-in;
+  /* background: #0069aa; */
+  color: #fff;
 }
 
 .btn:focus {
-    outline: none !important;
-    box-shadow: none !important;
+  outline: none !important;
+  box-shadow: none !important;
 }
 
 #Data {
-    font-family: Arial, Helvetica, sans-serif;
-    border-collapse: collapse;
-    width: 100%;
+  font-family: Arial, Helvetica, sans-serif;
+  border-collapse: collapse;
+  width: 100%;
 }
 
 .set-height {
-    height: 310px;
-    overflow-x: auto;
+  height: 310px;
+  overflow-x: auto;
 }
 
 #Data td,
 #Data th {
-    border: 1px solid #ddd;
-    padding: 8px;
+  border: 1px solid #ddd;
+  padding: 8px;
 }
 
 #Data tr:nth-child(even) {
-    background-color: #f2f2f2;
+  background-color: #f2f2f2;
 }
 
 #Data tr:hover {
-    background-color: #ddd;
+  background-color: #ddd;
 }
 
 #Data th {
-    padding-top: 12px;
-    padding-bottom: 12px;
-    text-align: left;
-    background-color: #0069aa;
-    color: white;
-    text-align: center;
+  padding-top: 12px;
+  padding-bottom: 12px;
+  text-align: left;
+  background-color: #0069aa;
+  color: white;
+  text-align: center;
 }
 
 @media screen and (max-width: 762px) {
-    .desc-input {
-        margin-left: 0px !important;
-    }
-    .buttons {
-        margin-left: 0px;
-    }
+  .desc-input {
+    margin-left: 0px !important;
+  }
+  .buttons {
+    margin-left: 0px;
+  }
 }
