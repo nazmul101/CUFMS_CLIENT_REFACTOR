@@ -83,7 +83,7 @@ export class DailyReverseGlTransactionComponent implements OnInit {
   onSearch(){
     this.DailyReverseGlTrnForm.controls['ModuleNo'].setValue(this.module);
     if(this.DailyReverseGlTrnForm.value.VoucherNo==""){
-      this.toastr.error("Please input the voucher no.", "Error");
+      alert("Please input the voucher no.");
     }
     else{
       console.log(this.DailyReverseGlTrnForm.value);
@@ -91,7 +91,7 @@ export class DailyReverseGlTransactionComponent implements OnInit {
         this.spinner.hide();
         console.log(x);
         if(x.Success==false){
-          this.toastr.error(x.Message, "Error");
+          alert(x.Message);
           this.DailyReverseGlTrnForm.controls['VoucherNo'].setValue('');
         }
         else{
@@ -111,10 +111,10 @@ export class DailyReverseGlTransactionComponent implements OnInit {
       this.budgetParameterService.DeleteDailyReverseGlTrnData(this.DailyReverseGlTrnForm.value.VoucherNo, Number(this.module)).pipe(first()).subscribe((x: any) => {
         this.spinner.hide();
         if(x.Success==false){
-          this.toastr.error(x.Message, "Error");
+          alert(x.Message);
         }
         else{
-          this.toastr.success(x.Message, "Success");
+          alert(x.Message);
           this.ngOnInit();
         }
       }, err => {

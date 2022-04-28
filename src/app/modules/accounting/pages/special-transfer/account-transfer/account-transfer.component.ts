@@ -50,7 +50,7 @@ export class AccountTransferComponent implements OnInit {
       if (!data.Success) {
         this.AccountTransferForm.controls['MemNo'].setValue('');
         this.MemAndAccTypeInfo = null;
-        this.toastr.warning(data.Message);
+        alert(data.Message);
         return;
       }
       this.MemAndAccTypeInfo = data;
@@ -68,7 +68,7 @@ export class AccountTransferComponent implements OnInit {
         this.AccountTransferForm.controls['AccountType'].setValue('');
         this.AccountTransferForm.controls['SelectedAccountType'].setValue('');
         this.TransferViewModel = null;
-        this.toastr.warning(data.Message)
+        alert(data.Message)
         return;
       }
       this.TransferViewModel = data;
@@ -90,7 +90,7 @@ export class AccountTransferComponent implements OnInit {
     this.SpecialAccountTransferService.GetAccNoInfo(this.TransferViewModel).pipe(takeUntil(this.destroy$)).subscribe((data) => {
       this.spinner.hide();
       if(!data.Success){
-        this.toastr.warning(data.Message)
+        alert(data.Message)
         return;
       }
       this.TransferViewModel.AccBalance = data.AccBalance;
@@ -104,7 +104,7 @@ export class AccountTransferComponent implements OnInit {
     this.SpecialAccountTransferService.GetTrnMemDetails(this.TransferViewModel).pipe(takeUntil(this.destroy$)).subscribe((data) => {
       this.spinner.hide();
       if(!data.Success){
-        this.toastr.warning(data.Message)
+        alert(data.Message)
         return;
       }
       this.TransferViewModel = data;
@@ -116,10 +116,10 @@ export class AccountTransferComponent implements OnInit {
     this.SpecialAccountTransferService.Transfer(this.TransferViewModel).pipe(takeUntil(this.destroy$)).subscribe((data) => {
       this.spinner.hide();
       if(!data.Success){
-        this.toastr.warning(data.Message)
+        alert(data.Message)
         return;
       }
-      this.toastr.success(data.Message)
+      alert(data.Message)
       setTimeout(() => {
         location.reload();
       }, 1000);

@@ -95,7 +95,7 @@ export class SuretyReleaseTransactionComponent implements OnInit {
       this.suretyReleaseService.memberNoChngData(this.suretyReleaseForm.value.LoanMemberNo).pipe(first()).subscribe((x:any)=>{
         console.log(x);
         if(x.MemberName==null){
-          this.toaster.error('No such member.');
+          alert('No such member.');
           this.suretyReleaseForm.controls['LoanMemberNo'].setValue('');
         }
         else{
@@ -114,7 +114,7 @@ export class SuretyReleaseTransactionComponent implements OnInit {
       this.suretyReleaseService.memberNoChngData(this.suretyReleaseForm.value.SuretyMemberNo).pipe(first()).subscribe((x:any)=>{
         console.log(x);
         if(x.MemberName==null){
-          this.toaster.error('No such member.');
+          alert('No such member.');
           this.suretyReleaseForm.controls['SuretyMemberNo'].setValue('');
         }
         else{
@@ -129,10 +129,10 @@ export class SuretyReleaseTransactionComponent implements OnInit {
   submitBtnClick(){
     console.log('ghereasdas');
     if(this.suretyReleaseForm.value.SuretyMemberNo==''){
-      this.toaster.error('Please enter surety member no.');
+      alert('Please enter surety member no.');
     }
     else if(this.suretyReleaseForm.value.LoanMemberNo==''){
-      this.toaster.error('Please enter loan member no.');
+      alert('Please enter loan member no.');
     }
     else{
       this.spinner.show();
@@ -222,10 +222,10 @@ export class SuretyReleaseTransactionComponent implements OnInit {
 
   btnUpdateClick(){
     if(this.suretyReleaseForm.value.InputVoucherNo==''){
-      this.toaster.error('Please enter the Input Voucher No.');
+      alert('Please enter the Input Voucher No.');
     }
     else if(this.suretyReleaseForm.value.DebitTransactionAmount=='0'){
-      this.toaster.error('Wrong Transaction Amount.');
+      alert('Wrong Transaction Amount.');
     }
     else{
       let data = {
@@ -245,12 +245,12 @@ export class SuretyReleaseTransactionComponent implements OnInit {
       this.suretyReleaseService.loanSuretyUpdateData(data).pipe(first()).subscribe((x:any)=>{
         this.spinner.hide();
         if(x.Success){
-          this.toaster.success(x.Message);
+          alert(x.Message);
           this.suretyReleaseForm.controls['SuretyMemberNo'].enable();
           this.suretyReleaseForm.controls['LoanMemberNo'].enable();
           this.ngOnInit();
         }else{
-          this.toaster.error(x.Message);
+          alert(x.Message);
         }
       })
     }

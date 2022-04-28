@@ -81,7 +81,7 @@ export class AutoProvisionProcessComponent implements OnInit {
       this.spinner.hide();
       console.log('GetAccountInfoForAutoRenewal=====',x );
       if(!x.Success){
-        this.toastr.warning(x.Message);
+        alert(x.Message);
         return;
       }
       this.accInfoList = x;
@@ -126,12 +126,12 @@ export class AutoProvisionProcessComponent implements OnInit {
     this.AccountingService.PostProvision(StatusFormData).pipe(first()).subscribe((x: any) => {
       this.spinner.hide();
       if (!x.Success) {
-        this.toastr.warning(x.Message);
+        alert(x.Message);
         return;
       }
       this.accInfoList = x;
       this.ProvisionList = []
-      this.toastr.success(x.Message);
+      alert(x.Message);
     }, err => {
       this.spinner.hide();
     });
@@ -147,11 +147,11 @@ export class AutoProvisionProcessComponent implements OnInit {
     this.AccountingService.ReverseProvision(StatusFormData).pipe(first()).subscribe((x: any) => {
       this.spinner.hide();
       if (!x.Success) {
-        this.toastr.warning(x.Message);
+        alert(x.Message);
         return;
       }
       this.accInfoList = x;
-      this.toastr.success(x.Message);
+      alert(x.Message);
     }, err => {
       this.spinner.hide();
     });
