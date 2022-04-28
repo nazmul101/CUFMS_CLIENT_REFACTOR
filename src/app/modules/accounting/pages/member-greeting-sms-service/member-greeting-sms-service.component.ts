@@ -9,10 +9,9 @@ import { MobileSmsService } from '../../services/mobile-sms.service';
 @Component({
   selector: 'app-member-greeting-sms-service',
   templateUrl: './member-greeting-sms-service.component.html',
-  styleUrls: ['./member-greeting-sms-service.component.css']
+  styleUrls: ['./member-greeting-sms-service.component.css'],
 })
 export class MemberGreetingSmsServiceComponent implements OnInit {
-
   accTypeList: any;
   collectorCodeList: any;
   groupNameList: any;
@@ -25,14 +24,14 @@ export class MemberGreetingSmsServiceComponent implements OnInit {
     private mobileSmsService: MobileSmsService,
     private spinner: NgxSpinnerService,
     private toaster: ToastrService,
-    private router: Router,
-  ) { }
+    private router: Router
+  ) {}
 
   ngOnInit(): void {
     this.initializeForm();
   }
 
-  initializeForm(){
+  initializeForm() {
     this.greetingSMSForm = new FormGroup({
       CollectorCode: new FormControl('0'),
       GroupName: new FormControl('0'),
@@ -42,63 +41,74 @@ export class MemberGreetingSmsServiceComponent implements OnInit {
     this.pageLoad();
   }
 
-  pageLoad(){
+  pageLoad() {
     this.spinner.show();
-    this.mobileSmsService.SMSMemberBalanceLedgerPageLoad().pipe(first()).subscribe((x:any)=>{
-      console.log(x);
-      this.accTypeList = x.AccTypeList;
-      this.collectorCodeList = x.CollectorCodeList;
-      this.groupNameList = x.GroupNameList;
-      this.processDate = x.ProcessDate;
-      this.spinner.hide();
-    })
+    this.mobileSmsService
+      .SMSMemberBalanceLedgerPageLoad()
+      .pipe(first())
+      .subscribe((x: any) => {
+        console.log(x);
+        this.accTypeList = x.AccTypeList;
+        this.collectorCodeList = x.CollectorCodeList;
+        this.groupNameList = x.GroupNameList;
+        this.processDate = x.ProcessDate;
+        this.spinner.hide();
+      });
   }
 
-  changeCheckGroup(){
-    if(this.isDisableGroup==true){
+  changeCheckGroup() {
+    if (this.isDisableGroup == true) {
       this.isDisableGroup = false;
       this.greetingSMSForm.controls['GroupName'].enable();
-    }
-    else{
+    } else {
       this.isDisableGroup = true;
       this.greetingSMSForm.controls['GroupName'].disable();
     }
   }
 
-  changeCheckCollector(){
-    if(this.isDisableCollector==true){
+  changeCheckCollector() {
+    if (this.isDisableCollector == true) {
       this.isDisableCollector = false;
       this.greetingSMSForm.controls['CollectorCode'].enable();
-    }
-    else{
+    } else {
       this.isDisableCollector = true;
       this.greetingSMSForm.controls['CollectorCode'].disable();
     }
   }
 
-  collectorCodeChange(){
-    let selectedCode = this.collectorCodeList.find(x=>x.Id == this.greetingSMSForm.value.CollectorCode);
-    if(selectedCode){
-      this.greetingSMSForm.controls['CollectorCode'].setValue(this.greetingSMSForm.value.CollectorCode);
-      this.mobileSmsService.accLedBalCollectorCodeChangeData(this.greetingSMSForm.value.CollectorCode).pipe(first()).subscribe((x:any)=>{
-        this.groupNameList = x;
-      });
-    }
-    else{
-      this.toaster.error('Please input a valid collector code');
+  collectorCodeChange() {
+    let selectedCode = this.collectorCodeList.find(
+      (x) => x.Id == this.greetingSMSForm.value.CollectorCode
+    );
+    if (selectedCode) {
+      this.greetingSMSForm.controls['CollectorCode'].setValue(
+        this.greetingSMSForm.value.CollectorCode
+      );
+      this.mobileSmsService
+        .accLedBalCollectorCodeChangeData(
+          this.greetingSMSForm.value.CollectorCode
+        )
+        .pipe(first())
+        .subscribe((x: any) => {
+          this.groupNameList = x;
+        });
+    } else {
+      alert('Please input a valid collector code');
       this.greetingSMSForm.controls['CollectorCode'].setValue('0');
     }
   }
 
-  groupCodeChange(){
-    let selectedCode = this.groupNameList.find(x=>x.Id == this.greetingSMSForm.value.GroupName);
-    if(selectedCode){
-      this.greetingSMSForm.controls['GroupName'].setValue(this.greetingSMSForm.value.GroupName);
-    }
-    else{
-      this.toaster.error('Please input a valid Group Name');
+  groupCodeChange() {
+    let selectedCode = this.groupNameList.find(
+      (x) => x.Id == this.greetingSMSForm.value.GroupName
+    );
+    if (selectedCode) {
+      this.greetingSMSForm.controls['GroupName'].setValue(
+        this.greetingSMSForm.value.GroupName
+      );
+    } else {
+      alert('Please input a valid Group Name');
       this.greetingSMSForm.controls['GroupName'].setValue('0');
     }
   }
-
 }

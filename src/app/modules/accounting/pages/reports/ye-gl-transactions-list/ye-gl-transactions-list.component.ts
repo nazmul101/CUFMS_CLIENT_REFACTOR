@@ -24,10 +24,11 @@ import { GLYearTransactionListReportService } from 'src/app/services/gl-year-tra
 @Component({
   selector: 'app-ye-gl-transactions-list',
   templateUrl: './ye-gl-transactions-list.component.html',
-  styleUrls: ['./ye-gl-transactions-list.component.css']
+  styleUrls: ['./ye-gl-transactions-list.component.css'],
 })
 export class YeGlTransactionsListComponent implements OnInit {
-  public inputHelpData: LoanReceivedReportInputHelp = new LoanReceivedReportInputHelp();
+  public inputHelpData: LoanReceivedReportInputHelp =
+    new LoanReceivedReportInputHelp();
   UserData: UserInfo;
   public accTypeClassData: AccClassDetails = new AccClassDetails();
   private destroy$: Subject<void> = new Subject<void>();
@@ -35,7 +36,7 @@ export class YeGlTransactionsListComponent implements OnInit {
   private reportModel: ReportCommonModel = new ReportCommonModel();
   iFrameUrl: SafeResourceUrl;
   displayIFrame = false;
-  PageLoadData:any[]=[];
+  PageLoadData: any[] = [];
   GLYearTransactionList: FormGroup;
 
   constructor(
@@ -46,8 +47,7 @@ export class YeGlTransactionsListComponent implements OnInit {
     private toastr: ToastrService,
     public datepipe: DatePipe,
     private router: Router,
-    private gLYearTransactionListReportService:GLYearTransactionListReportService,
-
+    private gLYearTransactionListReportService: GLYearTransactionListReportService
   ) {
     this.reportModel.ReportName = 'rptGLYearEndTransactionDetailList';
     this.reportModel.Values = [];
@@ -56,28 +56,25 @@ export class YeGlTransactionsListComponent implements OnInit {
     this.initializeForm();
   }
   private initializeForm() {
-
     this.GLYearTransactionList = new FormGroup({
-
-      IssueFromDate:new FormControl(''),
-
+      IssueFromDate: new FormControl(''),
     });
-
 
     this.getInputHelpData();
   }
-  public getInputHelpData()
-  {
-this.gLYearTransactionListReportService.GetInputHelpData().pipe(first()).subscribe((data:any)=>
-{
-  console.log("Date:",data)
-  this.PageLoadData=data;
-  this.GLYearTransactionList.controls['IssueFromDate'].setValue(data.ProcessDate)
-});
-
-}
+  public getInputHelpData() {
+    this.gLYearTransactionListReportService
+      .GetInputHelpData()
+      .pipe(first())
+      .subscribe((data: any) => {
+        console.log('Date:', data);
+        this.PageLoadData = data;
+        this.GLYearTransactionList.controls['IssueFromDate'].setValue(
+          data.ProcessDate
+        );
+      });
+  }
   public getReportToken = () => {
-
     this.spinner.show();
     this.setParameter();
     this.displayIFrame = true;
@@ -94,7 +91,6 @@ this.gLYearTransactionListReportService.GetInputHelpData().pipe(first()).subscri
           this.spinner.hide();
         }
       );
-
   };
   private setParameter(): void {
     var fValue = this.GLYearTransactionList.value;
@@ -104,20 +100,15 @@ this.gLYearTransactionListReportService.GetInputHelpData().pipe(first()).subscri
       new ReportKeyValue('fDate', fValue.IssueFromDate)
     );
 
-
     console.log(this.reportModel.Values);
   }
 
-    private setIframe=(x:any)=>{
+  private setIframe = (x: any) => {
+    var iFramePath = environment.reportUrl + 'id=' + x.id + '&token=' + x.token;
+    window.open(iFramePath, '_blank');
+  };
 
-      var iFramePath =environment.reportUrl + 'id=' + x.id +'&token=' + x.token;
-      window.open(iFramePath,"_blank");
-    }
-
-
-    exitPage(){
-      this.router.navigate(['accounting/']);
-    }
-
-
+  exitPage() {
+    this.router.navigate(['accounting/']);
+  }
 }

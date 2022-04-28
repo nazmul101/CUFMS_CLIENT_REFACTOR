@@ -25,10 +25,11 @@ import { GLTrialBalanceReportService } from 'src/app/services/gl-trial-balance-r
 @Component({
   selector: 'app-ye-gl-trial-balance-report',
   templateUrl: './ye-gl-trial-balance-report.component.html',
-  styleUrls: ['./ye-gl-trial-balance-report.component.css']
+  styleUrls: ['./ye-gl-trial-balance-report.component.css'],
 })
 export class YeGlTrialBalanceReportComponent implements OnInit {
-  public inputHelpData: LoanReceivedReportInputHelp = new LoanReceivedReportInputHelp();
+  public inputHelpData: LoanReceivedReportInputHelp =
+    new LoanReceivedReportInputHelp();
   UserData: UserInfo;
   public accTypeClassData: AccClassDetails = new AccClassDetails();
   private destroy$: Subject<void> = new Subject<void>();
@@ -36,7 +37,7 @@ export class YeGlTrialBalanceReportComponent implements OnInit {
   private reportModel: ReportCommonModel = new ReportCommonModel();
   iFrameUrl: SafeResourceUrl;
   displayIFrame = false;
-  PageLoadData:any[]=[];
+  PageLoadData: any[] = [];
   YEGLTrialBalanceForm: FormGroup;
 
   constructor(
@@ -47,8 +48,7 @@ export class YeGlTrialBalanceReportComponent implements OnInit {
     private toastr: ToastrService,
     public datepipe: DatePipe,
     private router: Router,
-    private gLTrialBalanceReportService:GLTrialBalanceReportService,
-
+    private gLTrialBalanceReportService: GLTrialBalanceReportService
   ) {
     this.reportModel.ReportName = 'CCULB_rptYETrialBalanceOld';
     this.reportModel.Values = [];
@@ -57,105 +57,83 @@ export class YeGlTrialBalanceReportComponent implements OnInit {
     this.initializeForm();
   }
   private initializeForm() {
-
     this.YEGLTrialBalanceForm = new FormGroup({
-
-      IssueFromDate:new FormControl(''),
-      IssueToDate:new FormControl(''),
-      showZeroChb:new FormControl(''),
-
+      IssueFromDate: new FormControl(''),
+      IssueToDate: new FormControl(''),
+      showZeroChb: new FormControl(''),
     });
-
 
     this.getInputHelpData();
   }
-  public getInputHelpData()
-  {
-this.gLTrialBalanceReportService.GetInputHelpData().pipe(first()).subscribe((data:any)=>
-{
-  console.log("Date:",data)
-  this.PageLoadData=data;
-  this.YEGLTrialBalanceForm.controls['IssueFromDate'].setValue(data.ProcessDate)
-  this.YEGLTrialBalanceForm.controls['IssueToDate'].setValue(data.ProcessDate)
-});
+  public getInputHelpData() {
+    this.gLTrialBalanceReportService
+      .GetInputHelpData()
+      .pipe(first())
+      .subscribe((data: any) => {
+        console.log('Date:', data);
+        this.PageLoadData = data;
+        this.YEGLTrialBalanceForm.controls['IssueFromDate'].setValue(
+          data.ProcessDate
+        );
+        this.YEGLTrialBalanceForm.controls['IssueToDate'].setValue(
+          data.ProcessDate
+        );
+      });
+  }
 
-}
+  public getReportToken = () => {
+    this.spinner.show();
+    this.setParameter();
+    this.displayIFrame = true;
+    console.log(this.reportModel);
+    this.aService
+      .getReportToken(this.reportModel)
+      .pipe(takeUntil(this.destroy$))
+      .subscribe(
+        (x) => {
+          this.setIframe(x);
+          this.spinner.hide();
+        },
+        (err) => {
+          this.spinner.hide();
+        }
+      );
+  };
+  private setParameter(): void {
+    var fValue = this.YEGLTrialBalanceForm.value;
+    this.reportModel.Values = [];
 
-public getReportToken = () => {
-
-  this.spinner.show();
-  this.setParameter();
-  this.displayIFrame = true;
-  console.log(this.reportModel);
-  this.aService
-    .getReportToken(this.reportModel)
-    .pipe(takeUntil(this.destroy$))
-    .subscribe(
-      (x) => {
-        this.setIframe(x);
-        this.spinner.hide();
-      },
-      (err) => {
-        this.spinner.hide();
-      }
+    this.reportModel.Values.push(
+      new ReportKeyValue('fDate', fValue.IssueFromDate)
+    );
+    this.reportModel.Values.push(
+      new ReportKeyValue('tDate', fValue.IssueToDate)
     );
 
-};
-private setParameter(): void {
-  var fValue = this.YEGLTrialBalanceForm.value;
-  this.reportModel.Values = [];
+    this.reportModel.Values.push(
+      new ReportKeyValue('CommonName1', ' YE Trial Balance Report')
+    );
+    this.reportModel.Values.push(new ReportKeyValue('CommonNo1', '0'));
 
-  this.reportModel.Values.push(
-    new ReportKeyValue('fDate', fValue.IssueFromDate)
-  );
-  this.reportModel.Values.push(
-    new ReportKeyValue('tDate', fValue.IssueToDate)
-  );
+    this.reportModel.Values.push(new ReportKeyValue('CommonNo2', '0'));
+    this.reportModel.Values.push(new ReportKeyValue('CommonNo3', '0'));
 
+    if (fValue.showZeroChb.value == true) {
+      this.reportModel.Values.push(new ReportKeyValue('ShowBtn', '1'));
+    } else {
+      this.reportModel.Values.push(new ReportKeyValue('ShowBtn', '0'));
+    }
 
-  
-  this.reportModel.Values.push(
-    new ReportKeyValue('CommonName1', " YE Trial Balance Report")
-  );
-  this.reportModel.Values.push(
-    new ReportKeyValue('CommonNo1', '0')
-  );
-
-  
-  this.reportModel.Values.push(
-    new ReportKeyValue('CommonNo2', '0')
-  );
-  this.reportModel.Values.push(
-    new ReportKeyValue('CommonNo3', '0')
-  );
-
-if(fValue.showZeroChb.value==true)
-{
-  this.reportModel.Values.push(
-    new ReportKeyValue('ShowBtn', '1')
-  );
-}
-else{
-  this.reportModel.Values.push(
-    new ReportKeyValue('ShowBtn', '0')
-  );
-}
-
-
-  console.log(this.reportModel.Values);
-}
-
-  private setIframe=(x:any)=>{
-
-    var iFramePath =environment.reportUrl + 'id=' + x.id +'&token=' + x.token;
-
-    window.open(iFramePath,"_blank");
+    console.log(this.reportModel.Values);
   }
 
+  private setIframe = (x: any) => {
+    var iFramePath = environment.reportUrl + 'id=' + x.id + '&token=' + x.token;
 
-  exitPage(){
+    window.open(iFramePath, '_blank');
+  };
+
+  exitPage() {
     this.router.navigate(['accounting/']);
   }
-
-
 }

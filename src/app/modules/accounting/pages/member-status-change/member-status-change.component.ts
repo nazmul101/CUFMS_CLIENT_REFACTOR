@@ -65,7 +65,7 @@ export class MemberStatusChangeComponent implements OnInit {
       this.spinner.hide();
       console.log('MemInfoList', x);
       if (x.ID == 0) {
-        this.toastr.warning("Member Not Found!", "Warning");
+        alert("Member Not Found!");
         this.initializeForm();
         return;
       } else {
@@ -89,7 +89,7 @@ export class MemberStatusChangeComponent implements OnInit {
 
   UpdateMemberStatus = () => {
     if(!this.MemNo){
-      this.toastr.warning("Member Id Not Found!", "Warning");
+      alert("Member Id Not Found!");
     }
     this.spinner.show();
     let FormData = this.MemberStatusChangeForm.value;
@@ -104,7 +104,7 @@ export class MemberStatusChangeComponent implements OnInit {
       this.initializeForm();
       this.MemInfoList = [];
       this.spinner.hide();
-      this.toastr.success("Status Updated !", "Success");
+      alert("Status Updated !");
       console.log('update res===', x);
       this.ngOnInit();
     }, err => {
@@ -113,7 +113,7 @@ export class MemberStatusChangeComponent implements OnInit {
   }
   statusChangeValidation=()=>{
     if(this.MemberStatusChangeForm.value.SelectedChangeStatus==this.warningValue){
-      this.toastr.error('Invalid Status Select')
+      alert('Invalid Status Select')
       this.MemberStatusChangeForm.controls["SelectedChangeStatus"].setValue('0');
     }
   }
