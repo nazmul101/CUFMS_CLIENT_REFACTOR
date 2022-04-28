@@ -53,6 +53,10 @@
     height: 550px;
     overflow-x: auto;
   }
+  .set-height2{
+    height: 220px;
+    overflow-x: auto;
+  }
 
   #Data td, #Data th {
     border: 1px solid #ddd;
