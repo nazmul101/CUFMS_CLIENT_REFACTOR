@@ -14,6 +14,6 @@ export class RestoreProcessService {
     return this.httpClient.get(createUrl(`HouseKeeping/RestoreDatabase/LoadData`));
   }
   public setBackupProcess(data:any){
-    return this.httpClient.get(createUrl(`HouseKeeping/RestoreDatabase/RestoreDatabaseProcess?toAddress=`+data));
+    return this.httpClient.get(createUrl(`HouseKeeping/RestoreDatabase/RestoreDatabaseProcess?fromAddress=`+data));
   }
 }

@@ -87,13 +87,10 @@ export class RestoreDatabaseComponent implements OnInit {
   }
 
   restoreBtnClick(){
+    this.spinner.show();
     this.restoreProcess.setBackupProcess(this.RestoreProcessForm.value.FromAddress).pipe(first()).subscribe((x:any)=>{
-      if(x==1){
-        this.toastr.success("Database Restore Sucessfully Done");
-      }
-      else{
-        this.toastr.error("Something went wrong!");
-      }
+      this.spinner.hide();
+      this.toastr.success("Database Restore Successfully Done");
     })
   }
 
