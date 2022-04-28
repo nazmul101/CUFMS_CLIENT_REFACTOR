@@ -1,7 +1,7 @@
 <app-accounting-wrapper>
     <form [formGroup]="AccountStatusChangeForm">
-        <div class="mx-auto mt-1 mt-5 border col-md-7 main-container">
-            <p class="mt-1 bg-dark title">Account Status Change</p>
+        <div class="mx-auto border col-md-7">
+            <p class="bg-dark title">Account Status Change</p>
             <div class="form-row">
                 <label class="col-md-2 col-form-label">Member No:<span class="text-danger">*</span></label>
                 <div class="form-group col-md-4">
@@ -14,11 +14,11 @@
 
             <div class="form-row">
                 <label class="col-md-2 col-form-label" for="accountType">Account Type:</label>
-                <div class="pl-2 form-group col-md-4">
+                <div class="form-group col-md-4">
                     <input type="text" formControlName="AccountTypeId" class="form-control" id="accountType" />
                 </div>
-                <div class="form-group col-md-6">
-                    <select formControlName="SelectedAccountType" (change)="selectAccountTypeChangeHandler($event)" class="form-control">
+                <div class="form-group col-md-4">
+                    <select formControlName="SelectedAccountType" (change)="selectAccountTypeChangeHandler($event)" class="form-control pt-0">
                         <option value="0">-Select-</option>
                         <option *ngFor="let item of accTypeList" [value]="item.Id">
                             {{ item.Description }}
@@ -37,40 +37,38 @@
 
             <div class="form-row">
                 <label class="col-md-2 col-form-label" for="CurrentStatus">Current Status:</label>
-                <div class="pl-2 form-group col-md-6">
+                <div class="form-group col-md-4">
                     <input type="text" formControlName="CurrentStatus" class="form-control" id="CurrentStatus" disabled />
                 </div>
                 <label class="col-md-1 col-form-label" for="since">Since:</label>
-                <div class="pl-2 form-group col-md-3">
+                <div class="form-group col-md-3">
                     <input type="text" formControlName="Since" class="form-control" id="since" disabled/>
                 </div>
             </div>
 
             <div class="form-row">
                 <label class="col-md-2 col-form-label" for="CurrentReference">Current Reference:</label>
-                <div class="pl-2 form-group col-md-6">
+                <div class="form-group col-md-4">
                     <input type="text" formControlName="CurrentReference" class="form-control" id="CurrentReference" disabled/>
                 </div>
                 <label class="col-md-1 col-form-label" for="Balance">Balance:</label>
-                <div class="pl-2 form-group col-md-3">
+                <div class="form-group col-md-3">
                     <input type="text" formControlName="Balance" class="form-control" id="Balance" disabled/>
                 </div>
             </div>
 
             <div class="form-row">
-                <div class="pl-2 form-group col-md-7">
-                </div>
                 <label class="col-md-2 col-form-label" for="TotalLienAmount">Total Lien Amt.:</label>
-                <div class="pl-2 form-group col-md-3">
+                <div class="form-group col-md-4">
                     <input type="text" formControlName="TotalLienAmount" class="form-control" id="TotalLienAmount" disabled/>
                 </div>
             </div>
         </div>
-        <div class="mx-auto mt-1 mt-5 border col-md-6 main-container">
+        <div class="mx-auto mt-5 border col-md-7 pt-2 pb-2">
             <div class="form-row">
                 <label class="col-md-2 col-form-label" for="ChangeStatus">Change Status:</label>
                 <div class="form-group col-md-6">
-                    <select formControlName="SelectedChangeStatus" class="form-control">
+                    <select formControlName="SelectedChangeStatus" class="form-control pt-0">
                         <option value="0">-Select-</option>
                         <option *ngFor="let item of accStatusList" [value]="item.Id">
                             {{ item.Description }}
@@ -81,7 +79,7 @@
 
             <div class="form-row">
                 <label class="col-md-2 col-form-label" for="CurrentStatus">Status Date:</label>
-                <div class="col-md-3">
+                <div class="col-md-6">
                     <input id="dateFormat" type="text"
                       placeholder="DD/MM/YYYY"
                       class="form-control"
@@ -95,7 +93,7 @@
 
             <div class="form-row mt-1">
                 <label class="col-md-2 col-form-label" for="Reference">Reference:</label>
-                <div class="pl-2 form-group col-md-6">
+                <div class="form-group col-md-6">
                     <input type="text" formControlName="Reference" class="form-control" id="Reference" />
                 </div>
             </div>

@@ -1,7 +1,7 @@
 <app-accounting-wrapper>
   <form [formGroup]='accountTransferTrnForm'>
-      <div class="mx-auto border col-md-6 main-container">
-          <p class="mt-1 bg-dark title">
+      <div class="mx-auto border col-md-6">
+          <p class="bg-dark title">
               Account Transaction Transfer</p>
           <div class="form-row ml-0 mt-2 mx-auto">
               <label class="col-md-3 ml-3 pl-5 pr-0">Transaction Date:</label>
@@ -22,8 +22,8 @@
           </div>
       </div>
 
-      <div class="mx-auto border col-md-6 main-container">
-        <p class="mt-1 bg-dark title">
+      <div class="mx-auto border col-md-6">
+        <p class="bg-dark title">
             Transfer From</p>
         <div class="form-row ml-0 mt-2 mx-auto">
             <label class="col-md-3 ml-3 pl-5 pr-0">Member No:</label>
@@ -57,7 +57,7 @@
             <label>Balance Tk. <span *ngIf="fromAccBalance!=-1"> {{ fromAccBalance }} </span></label>
         </div>
 
-        <div *ngIf="accountTransferTrnForm.value.AccountNoFrom!=0"class="mx-auto mt-1 mt-5 col-md-12 set-height">
+        <div *ngIf="accountTransferTrnForm.value.AccountNoFrom!=0"class="mx-auto col-md-6 set-height">
           <table id="Data">
               <tr>
                   <th>TrnType</th>
