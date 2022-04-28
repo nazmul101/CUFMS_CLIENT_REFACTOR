@@ -50,7 +50,7 @@ export class YeGlTrialBalanceReportComponent implements OnInit {
     private gLTrialBalanceReportService:GLTrialBalanceReportService,
 
   ) {
-    this.reportModel.ReportName = 'Your Report Name';
+    this.reportModel.ReportName = 'CCULB_rptYETrialBalanceOld';
     this.reportModel.Values = [];
   }
   ngOnInit(): void {
@@ -62,6 +62,7 @@ export class YeGlTrialBalanceReportComponent implements OnInit {
 
       IssueFromDate:new FormControl(''),
       IssueToDate:new FormControl(''),
+      showZeroChb:new FormControl(''),
 
     });
 
@@ -104,9 +105,41 @@ private setParameter(): void {
   var fValue = this.YEGLTrialBalanceForm.value;
   this.reportModel.Values = [];
 
-  // this.reportModel.Values.push(
-  //   new ReportKeyValue('fDate1', this.fromDate1)
-  // );
+  this.reportModel.Values.push(
+    new ReportKeyValue('fDate', fValue.IssueFromDate)
+  );
+  this.reportModel.Values.push(
+    new ReportKeyValue('tDate', fValue.IssueToDate)
+  );
+
+
+  
+  this.reportModel.Values.push(
+    new ReportKeyValue('CommonName1', " YE Trial Balance Report")
+  );
+  this.reportModel.Values.push(
+    new ReportKeyValue('CommonNo1', '0')
+  );
+
+  
+  this.reportModel.Values.push(
+    new ReportKeyValue('CommonNo2', '0')
+  );
+  this.reportModel.Values.push(
+    new ReportKeyValue('CommonNo3', '0')
+  );
+
+if(fValue.showZeroChb.value==true)
+{
+  this.reportModel.Values.push(
+    new ReportKeyValue('ShowBtn', '1')
+  );
+}
+else{
+  this.reportModel.Values.push(
+    new ReportKeyValue('ShowBtn', '0')
+  );
+}
 
 
   console.log(this.reportModel.Values);

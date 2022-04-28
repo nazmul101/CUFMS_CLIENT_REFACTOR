@@ -171,21 +171,27 @@ export class LoanRecoveryReportComponent implements OnInit {
     // this.reportModel.Values.push(
     //   new ReportKeyValue('fDate1', this.fromDate1)
     // );
+    //     this.reportModel.Values.push(
+    //   new ReportKeyValue('fDate1', this.fromDate1)
+    // );
+    //     this.reportModel.Values.push(
+    //   new ReportKeyValue('fDate1', this.fromDate1)
+    // );
+    //     this.reportModel.Values.push(
+    //   new ReportKeyValue('fDate1', this.fromDate1)
+    // );
   
   
     console.log(this.reportModel.Values);
   }
   
-    private setIframe=(x:any)=>{
-      var frame = document.querySelector('iframe');
-      frame.contentWindow.postMessage("message", '*');
-  
-      var iFramePath =environment.reportUrl + 'id=' + x.id +'&token=' + x.token;
-  
-      this.iFrameUrl = this.sanitizer.bypassSecurityTrustResourceUrl(
-        iFramePath
-      );
-    }
+  private setIframe = (x: any) => {
+
+    var iFramePath = environment.reportUrl + 'id=' + x.id + '&token=' + x.token;
+
+   window.open(iFramePath,"_blank");
+  };
+
   
   
     exitPage(){
