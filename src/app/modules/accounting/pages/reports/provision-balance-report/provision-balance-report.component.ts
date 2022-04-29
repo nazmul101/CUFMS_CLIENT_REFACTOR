@@ -117,7 +117,7 @@ export class ProvisionBalanceReportComponent implements OnInit, OnDestroy {
     if (selected != undefined) {
       return selected.Id;
     } else {
-      this.toastr.error('Invalid Account Type!', 'Error');
+      alert('Invalid Account Type!');
       this.ProvisionBalanceForm.patchValue({
         AccType: 0,
         AccTypeCode: '',
@@ -163,7 +163,7 @@ export class ProvisionBalanceReportComponent implements OnInit, OnDestroy {
     let AccType = this.ProvisionBalanceForm.controls['AccType'].value;
     console.log(AccType);
     if (AccType == 0) {
-      this.toastr.error('Please Select Account Type!', 'Error');
+      alert('Please Select Account Type!');
     } else {
       this.setParameter();
       this.spinner.show();

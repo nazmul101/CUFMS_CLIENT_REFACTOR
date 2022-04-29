@@ -208,7 +208,7 @@ public ChbForGender()
   public getReportToken = () => {
 if(this.AccountOpenCloseForm.controls['AccountTypeInput'].value=='')
 {
-  this.toastr.warning("Please Select Account Type!")
+  alert("Please Select Account Type!")
   return;
 }
     this.spinner.show();

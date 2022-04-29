@@ -6,7 +6,10 @@ import { ToastrService } from 'ngx-toastr';
 import { Subject } from 'rxjs';
 import { first, takeUntil } from 'rxjs/operators';
 import { IApplicationCommonModel } from 'src/app/Models/Common.model';
-import { ReportCommonModel, ReportKeyValue } from 'src/app/Models/report-common.model';
+import {
+  ReportCommonModel,
+  ReportKeyValue,
+} from 'src/app/Models/report-common.model';
 import { ReportCommonService } from 'src/app/services/report-common.service';
 import { environment } from 'src/environments/environment';
 import { YearEndService } from '../../services/year-end.service';
@@ -14,10 +17,10 @@ import { YearEndService } from '../../services/year-end.service';
 @Component({
   selector: 'app-ye-profit-loss-appropriation-transaction',
   templateUrl: './ye-profit-loss-appropriation-transaction.component.html',
-  styleUrls: ['./ye-profit-loss-appropriation-transaction.component.css']
+  styleUrls: ['./ye-profit-loss-appropriation-transaction.component.css'],
 })
 export class YeProfitLossAppropriationTransactionComponent implements OnInit {
-  DataList:any[]=[];
+  DataList: any[] = [];
   YEProLossAppTrnForm: FormGroup;
   pageLoadMessage: string;
   yearEndDate: string;
@@ -25,15 +28,14 @@ export class YeProfitLossAppropriationTransactionComponent implements OnInit {
   commonData: IApplicationCommonModel;
   private destroy$: Subject<void> = new Subject<void>();
   private reportModel: ReportCommonModel = new ReportCommonModel();
-  cashCode:number;
+  cashCode: number;
   constructor(
     private yearEndService: YearEndService,
     private spinner: NgxSpinnerService,
     private toastr: ToastrService,
     private router: Router,
-    private aService: ReportCommonService,
-  ) { }
-
+    private aService: ReportCommonService
+  ) {}
 
   ngOnInit(): void {
     this.initializeForm();
@@ -41,77 +43,89 @@ export class YeProfitLossAppropriationTransactionComponent implements OnInit {
     this.showVoucher = false;
   }
 
-  initializeForm(){
+  initializeForm() {
     this.YEProLossAppTrnForm = new FormGroup({
-      PrmYearEndDate: new FormControl(""),
-      VoucherNo: new FormControl(""),
+      PrmYearEndDate: new FormControl(''),
+      VoucherNo: new FormControl(''),
     });
     this.inputLoadData();
   }
-  inputLoadData(){
+  inputLoadData() {
     this.spinner.show();
-    this.yearEndService.YEProfLossAppTrnLoad().pipe(first()).subscribe((x: any) => {
-      this.spinner.hide();
-      if(x.Success){
-        this.YEProLossAppTrnForm.controls['PrmYearEndDate'].setValue(x.PrmYearEndDate);
-        this.yearEndDate = x.PrmYearEndDate;
-        this.cashCode = x.GLCashCode;
-        console.log(x);
-      }
-      else{
-        this.pageLoadMessage = x.Message;
-      }
-    }, err => {
-      this.spinner.hide();
-    })
+    this.yearEndService
+      .YEProfLossAppTrnLoad()
+      .pipe(first())
+      .subscribe(
+        (x: any) => {
+          this.spinner.hide();
+          if (x.Success) {
+            this.YEProLossAppTrnForm.controls['PrmYearEndDate'].setValue(
+              x.PrmYearEndDate
+            );
+            this.yearEndDate = x.PrmYearEndDate;
+            this.cashCode = x.GLCashCode;
+            console.log(x);
+          } else {
+            this.pageLoadMessage = x.Message;
+          }
+        },
+        (err) => {
+          this.spinner.hide();
+        }
+      );
   }
-  exitPage(){
+  exitPage() {
     this.router.navigate(['accounting/']);
   }
 
-  processBtnClick(){
+  processBtnClick() {
     this.spinner.show();
     this.DataList = [];
-    this.yearEndService.GLYEProfLossApproProcessData(this.yearEndDate).pipe(first()).subscribe((x:any)=>{
-      console.log(x);
-      if(x.Success){
-        this.DataList = x.TransactionList;
-        console.log(this.DataList);
-        this.showVoucher = true;
-      }
-      else{
-        this.toastr.error(x.Message);
-      }
-      this.spinner.hide();
-    })
+    this.yearEndService
+      .GLYEProfLossApproProcessData(this.yearEndDate)
+      .pipe(first())
+      .subscribe((x: any) => {
+        console.log(x);
+        if (x.Success) {
+          this.DataList = x.TransactionList;
+          console.log(this.DataList);
+          this.showVoucher = true;
+        } else {
+          alert(x.Message);
+        }
+        this.spinner.hide();
+      });
   }
 
-  postBtnClick(){
-    if(this.YEProLossAppTrnForm.value.VoucherNo==''){
-      this.toastr.error("Please enter voucher no."); return;
+  postBtnClick() {
+    if (this.YEProLossAppTrnForm.value.VoucherNo == '') {
+      alert('Please enter voucher no.');
+      return;
     }
     this.spinner.show();
-    this.yearEndService.GLYEPoroLossAppPostData(this.YEProLossAppTrnForm.value.VoucherNo, this.cashCode).pipe(first()).subscribe((x:any)=>{
-      console.log(x);
-      if(x.Success){
-        this.ngOnInit();
-      }
-      else{
-        this.toastr.error(x.Message);
-      }
-      this.spinner.hide();
-    })
+    this.yearEndService
+      .GLYEPoroLossAppPostData(
+        this.YEProLossAppTrnForm.value.VoucherNo,
+        this.cashCode
+      )
+      .pipe(first())
+      .subscribe((x: any) => {
+        console.log(x);
+        if (x.Success) {
+          this.ngOnInit();
+        } else {
+          alert(x.Message);
+        }
+        this.spinner.hide();
+      });
   }
 
   public setParameter1(): void {
     this.reportModel.Values = [];
-    this.reportModel.Values.push(
-      new ReportKeyValue('fDate', this.yearEndDate)
-    );
+    this.reportModel.Values.push(new ReportKeyValue('fDate', this.yearEndDate));
     this.reportModel.ReportName = 'rptYEProfitLossAppropriationAccount';
     this.getReportToken();
   }
-
 
   public getReportToken = () => {
     this.spinner.show();
@@ -130,11 +144,7 @@ export class YeProfitLossAppropriationTransactionComponent implements OnInit {
       );
   };
   private setIframe = (x: any) => {
-
     var iFramePath = environment.reportUrl + 'id=' + x.id + '&token=' + x.token;
-
-    window.open(iFramePath,"_blank");
+    window.open(iFramePath, '_blank');
   };
-
-
 }

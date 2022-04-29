@@ -1,9 +1,9 @@
 <app-accounting-wrapper>
   <form
     [formGroup]="CsVchWiseTransactionReportForm"
-    class="mx-auto mt-1 mt-5 border col-md-7 main-container"
+    class="mx-auto border col-md-7 pb-2"
   >
-    <p class="mt-1 bg-dark title">Voucher Wise Transaction List</p>
+    <p class="bg-dark title">Voucher Wise Transaction List</p>
 
     <div class="form-group row">
       <label class="col-md-4 col-form-label"
@@ -113,7 +113,7 @@
 
       <div class="col-md-5">
         <select
-          class="form-control"
+          class="form-control pt-0"
           formControlName="Teller"
           disabled="IsTellerDisabled"
           (change)="onChangeTeller($event)"
@@ -160,7 +160,7 @@
       <div class="col-md-5">
         <select
           disabled="IsCollectorDisabled"
-          class="form-control"
+          class="form-control pt-0"
           formControlName="Collector"
           (change)="onChangeCollector($event)"
         >

@@ -210,7 +210,7 @@ export class CsDailyTransactionReportComponent implements OnInit, OnDestroy {
     if (selected != undefined) {
       return selected.Id;
     } else {
-      this.toastr.error('Invalid Account Type!', 'Error');
+      alert('Invalid Account Type!');
       this.LoanDisbursementForm.patchValue({
         AccType: 0,
         AccTypeCode: '',
@@ -265,7 +265,7 @@ export class CsDailyTransactionReportComponent implements OnInit, OnDestroy {
     if (selected != undefined) {
       return selected.Id;
     } else {
-      this.toastr.error('Invalid Collector !', 'Error');
+      alert('Invalid Collector !');
       this.LoanDisbursementForm.patchValue({
         Collector: 0,
         CollectorCode: '',
@@ -317,7 +317,7 @@ export class CsDailyTransactionReportComponent implements OnInit, OnDestroy {
     if (selected != undefined) {
       return selected.Id;
     } else {
-      this.toastr.error('Invalid Group !', 'Error');
+      alert('Invalid Group !');
       this.LoanDisbursementForm.patchValue({
         Group: 0,
         GroupCode: '',
@@ -372,7 +372,7 @@ export class CsDailyTransactionReportComponent implements OnInit, OnDestroy {
     if (selected != undefined) {
       return selected.Id;
     } else {
-      this.toastr.error('Invalid Trn.Type !', 'Error');
+      alert('Invalid Trn.Type !');
       this.LoanDisbursementForm.patchValue({
         TrnType: 0,
         TrnTypeCode: '',
@@ -424,7 +424,7 @@ export class CsDailyTransactionReportComponent implements OnInit, OnDestroy {
     if (selected != undefined) {
       return selected.Id;
     } else {
-      this.toastr.error('Invalid Trn.Mode !', 'Error');
+      alert('Invalid Trn.Mode !');
       this.LoanDisbursementForm.patchValue({
         TrnMode: 0,
         TrnModeCode: '',
@@ -472,7 +472,7 @@ export class CsDailyTransactionReportComponent implements OnInit, OnDestroy {
   //           this.MemberDetailsList = x;
   //           // invalid memberno
   //           if (this.MemberDetailsList.MemberNo == 0) {
-  //             this.toastr.error('Invalid Member No!', 'Error');
+  //             alert('Invalid Member No!');
   //           }
   //           if (this.MemberDetailsList.MemberName) {
   //             this.LoanDisbursementForm.patchValue({
@@ -553,7 +553,7 @@ export class CsDailyTransactionReportComponent implements OnInit, OnDestroy {
     if (selected != undefined) {
       return selected.Id;
     } else {
-      this.toastr.error('Invalid Teller !', 'Error');
+      alert('Invalid Teller !');
       this.LoanDisbursementForm.patchValue({
         Teller: 0,
         TellerCode: '',
@@ -606,7 +606,7 @@ export class CsDailyTransactionReportComponent implements OnInit, OnDestroy {
     if (selected != undefined) {
       return selected.Id;
     } else {
-      this.toastr.error('Invalid Loan Purpose !', 'Error');
+      alert('Invalid Loan Purpose !');
       this.LoanDisbursementForm.patchValue({
         Purpose: 0,
         PurposeCode: '',
@@ -975,63 +975,63 @@ export class CsDailyTransactionReportComponent implements OnInit, OnDestroy {
       !this.chbIsAllAccTypeStatus &&
       this.LoanDisbursementForm.controls['AccTypeCode'].value == ''
     ) {
-      this.toastr.warning('Please Select Account Type!');
+      alert('Please Select Account Type!');
       return;
     }
     if (
       !this.chbIsAllCollectorStatus &&
       this.LoanDisbursementForm.controls['CollectorCode'].value == ''
     ) {
-      this.toastr.warning('Please Select Collector Code!');
+      alert('Please Select Collector Code!');
       return;
     }
     if (
       !this.chbIsAllGroupStatus &&
       this.LoanDisbursementForm.controls['GroupCode'].value == ''
     ) {
-      this.toastr.warning('Please Select Group Name!');
+      alert('Please Select Group Name!');
       return;
     }
     if (
       !this.chbIsAllTrnTypeStatus &&
       this.LoanDisbursementForm.controls['TrnTypeCode'].value == ''
     ) {
-      this.toastr.warning('Please Select TrnType!');
+      alert('Please Select TrnType!');
       return;
     }
     if (
       !this.chbIsAllTrnModeStatus &&
       this.LoanDisbursementForm.controls['TrnModeCode'].value == ''
     ) {
-      this.toastr.warning('Please Select Trn.Mode!');
+      alert('Please Select Trn.Mode!');
       return;
     }
     if (
       !this.chbIsAllPurposeStatus &&
       this.LoanDisbursementForm.controls['PurposeCode'].value == ''
     ) {
-      this.toastr.warning('Please Select Trn.Nature!');
+      alert('Please Select Trn.Nature!');
       return;
     }
     if (
       !this.chbIsAllTellerStatus &&
       this.LoanDisbursementForm.controls['TellerCode'].value == ''
     ) {
-      this.toastr.warning('Please Select User Id!');
+      alert('Please Select User Id!');
       return;
     }
     if (
       !this.chbIsAllVchNoStatus &&
       this.LoanDisbursementForm.controls['VchNo'].value == ''
     ) {
-      this.toastr.warning('Please Select Vch.No!');
+      alert('Please Select Vch.No!');
       return;
     }
     if (
       !this.chbIsAllNormalTransactionStatus &&
       this.LoanDisbursementForm.controls['NormalTransaction'].value == '0'
     ) {
-      this.toastr.warning('Please Select NormalTransaction!');
+      alert('Please Select NormalTransaction!');
       return;
     }
     this.spinner.show();

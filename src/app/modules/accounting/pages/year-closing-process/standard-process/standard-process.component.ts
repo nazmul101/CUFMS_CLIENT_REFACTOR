@@ -97,7 +97,7 @@ export class StandardProcessComponent implements OnInit,OnDestroy {
       this.pService.CalculateProcess(formValue.AccountTypeId).pipe(takeUntil(this.destroy$)).subscribe((data) => {
        this.calculationStatusList=data;
        this.spinner.hide();
-       this.toaster.success("Calculation Done");
+       alert("Calculation Done");
       }, err => {
         this.spinner.hide();
       })
@@ -108,7 +108,7 @@ export class StandardProcessComponent implements OnInit,OnDestroy {
     if (confirm("Are you sure?")){
       var formValue = this.setupForm.value as ProcessPostModel;
       if(formValue.VoucherNo==""){
-         this.toaster.warning("Please enter voucher no.");
+         alert("Please enter voucher no.");
          return;
        }
        this.spinner.show();
@@ -116,10 +116,10 @@ export class StandardProcessComponent implements OnInit,OnDestroy {
       this.pService.PostProcess(formValue).pipe(takeUntil(this.destroy$)).subscribe((res) => {
         this.calculationStatusList=res.Data;
         if(res.Success){
-          this.toaster.success("Posting Done");
+          alert("Posting Done");
         }
         else{
-          this.toaster.error("Voucher Already Exists");
+          alert("Voucher Already Exists");
         }
 
        this.spinner.hide();
@@ -133,7 +133,7 @@ export class StandardProcessComponent implements OnInit,OnDestroy {
     if (confirm("Are you sure?")){
       var formValue = this.setupForm.value as ProcessPostModel;
       if(formValue.VoucherNo==""){
-         this.toaster.warning("Please enter voucher no.");
+         alert("Please enter voucher no.");
          return;
        }
        this.spinner.show();
@@ -141,10 +141,10 @@ export class StandardProcessComponent implements OnInit,OnDestroy {
       this.pService.ReverseProcess(formValue).pipe(takeUntil(this.destroy$)).subscribe((res) => {
         this.calculationStatusList=res.Data;
         if(res.Success){
-          this.toaster.success("Reverse Done");
+          alert("Reverse Done");
         }
         else{
-          this.toaster.error(res.Message);
+          alert(res.Message);
         }
 
        this.spinner.hide();

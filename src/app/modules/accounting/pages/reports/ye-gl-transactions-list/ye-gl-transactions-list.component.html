@@ -1,33 +1,25 @@
 <app-accounting-wrapper>
-    <form
-      [formGroup]="GLYearTransactionList"
-      class="mx-auto mt-1 mt-5 border col-md-5 main-container"
-    >
-      <p class="mt-1 bg-dark title">GL Year End Transaction List</p>
+  <form [formGroup]="GLYearTransactionList" class="mx-auto border col-md-6">
+    <p class="bg-dark title">GL Year End Transaction List</p>
 
-      <div class="form-group row">
-        <label class="col-md-3 col-form-label">Transaction Date </label>
-        <div class="col-md-3">
-            <input id="dateFormat" type="text" class="form-control" bsDatepicker formControlName="IssueFromDate" [bsConfig]="{ dateInputFormat: 'DD/MM/YYYY' }" autocomplete="off" />
-        </div>
+    <div class="form-group row">
+      <label class="col-md-3 col-form-label">Transaction Date </label>
+      <div class="col-md-6">
+        <input
+          id="dateFormat"
+          type="text"
+          class="form-control"
+          bsDatepicker
+          formControlName="IssueFromDate"
+          [bsConfig]="{ dateInputFormat: 'DD/MM/YYYY' }"
+          autocomplete="off"
+        />
       </div>
-
-
-      <div class="buttons" class="col-md-12">
-
-        <div>
-            <button class="btn btn-success" (click)="getReportToken()">
-                Print
-              </button>
-
-            <button class="btn btn-danger" (click)="exitPage()">
-                Exit
-              </button>
-
-        </div>
     </div>
-    </form>
 
-
+    <div class="buttons mb-2">
+      <button class="btn btn-success" (click)="getReportToken()">Print</button>
+      <!-- <button class="btn btn-danger" (click)="exitPage()">Exit</button> -->
+    </div>
+  </form>
 </app-accounting-wrapper>
-

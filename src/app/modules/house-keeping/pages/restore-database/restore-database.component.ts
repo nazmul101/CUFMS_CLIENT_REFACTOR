@@ -39,12 +39,7 @@ export class RestoreDatabaseComponent implements OnInit {
     this.spinner.show();
     this.restoreProcess.getBackupProcessPageLoad().pipe(first()).subscribe((x: any) => {
       this.spinner.hide();
-      if(!x.Success){
-        this.toastr.error(x.Message);
-      }
-      else{
-        this.RestoreProcessForm.controls['FromAddress'].setValue(x.FromText);
-      }
+      
       this.frmAddress = x.FromText;
       this.RestoreProcessForm.controls['FromAddress'].setValue(x.FromText);
       this.RestoreProcessForm.controls['ToAddress'].setValue(x.ToText);
@@ -87,13 +82,16 @@ export class RestoreDatabaseComponent implements OnInit {
   }
 
   restoreBtnClick(){
+    this.spinner.show();
     this.restoreProcess.setBackupProcess(this.RestoreProcessForm.value.FromAddress).pipe(first()).subscribe((x:any)=>{
-      if(x==1){
-        this.toastr.success("Database Restore Sucessfully Done");
+      this.spinner.hide();
+      if(x.Success){
+        this.toastr.success("Database Restore Successfully Done");
       }
       else{
-        this.toastr.error("Something went wrong!");
+        this.toastr.warning(x.Message);
       }
+      
     })
   }
 

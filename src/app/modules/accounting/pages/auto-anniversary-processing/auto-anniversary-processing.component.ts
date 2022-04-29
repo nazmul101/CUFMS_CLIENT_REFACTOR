@@ -3,6 +3,7 @@ import { FormControl, FormGroup } from '@angular/forms';
 import { ToastrService } from 'ngx-toastr';
 import { NgxSpinnerService } from 'ngx-spinner';
 import { first, takeUntil } from 'rxjs/operators';
+<<<<<<< HEAD
 import { AccountingService } from './../../services/accounting.service';
 import { Router } from '@angular/router';
 import { ReportCommonModel, ReportKeyValue } from 'src/app/Models/report-common.model';
@@ -12,26 +13,36 @@ import { LoanReceivedReportService } from 'src/app/services/loanreceived-report.
 import { ReportCommonService } from 'src/app/services/report-common.service';
 import { Subject } from 'rxjs';
 import { environment } from 'src/environments/environment';
+=======
+import { AutoAnniversaryService } from 'src/app/services/auto-anniversary.service';
+import { Subject } from 'rxjs';
+>>>>>>> c14314fb23f8250eeedf9d35eeeea43581275ba8
 
 @Component({
   selector: 'app-auto-anniversary-processing',
   templateUrl: './auto-anniversary-processing.component.html',
-  styleUrls: ['./auto-anniversary-processing.component.css']
+  styleUrls: ['./auto-anniversary-processing.component.css'],
 })
 export class AutoAnniversaryProcessingComponent implements OnInit {
+  private destroy$: Subject<void> = new Subject<void>();
   AutoAnniversaryProcessForm: FormGroup;
   private reportModel: ReportCommonModel = new ReportCommonModel();
   private destroy$: Subject<void> = new Subject<void>();
   iFrameUrl: SafeResourceUrl;
   displayIFrame = false;
   accTypeList = [];
+<<<<<<< HEAD
   CalculateBtnShow:boolean=false;
   PrintBtnShow:boolean=false;
   AccountNo:any;
   AccountName:any;
+=======
+  accInfoList: any = {};
+>>>>>>> c14314fb23f8250eeedf9d35eeeea43581275ba8
   constructor(
-    private AccountingService: AccountingService,
+    private autoAnniversaryService: AutoAnniversaryService,
     private spinner: NgxSpinnerService,
+<<<<<<< HEAD
     private toastr: ToastrService,
     private router: Router,
     private sanitizer: DomSanitizer,
@@ -44,10 +55,14 @@ export class AutoAnniversaryProcessingComponent implements OnInit {
     this.reportModel.Values = [];
 
    }
+=======
+    private toaster: ToastrService
+  ) {}
+>>>>>>> c14314fb23f8250eeedf9d35eeeea43581275ba8
 
   ngOnInit(): void {
-    this.initializeForm()
-    this.getAccountTypeList()
+    this.initializeForm();
+    this.getAccountTypeList();
   }
 
   private initializeForm() {
@@ -60,16 +75,27 @@ export class AutoAnniversaryProcessingComponent implements OnInit {
 
   getAccountTypeList = () => {
     this.spinner.show();
-    this.AccountingService.getAccountTypeForAutoAnniversary().pipe(first()).subscribe((x: any) => {
-      this.spinner.hide();
-      this.accTypeList = x;
-    }, err => {
-      this.spinner.hide();
-    });
-  }
+    this.autoAnniversaryService
+      .getAccountTypeForAutoAnniversary()
+      .pipe(takeUntil(this.destroy$))
+      .subscribe((data) => {
+        this.accTypeList = data;
+        this.spinner.hide();
+      });
+  };
 
   selectAccountTypeChangeHandler = (e) => {
+    this.spinner.show();
+    this.autoAnniversaryService
+      .getAccountDetails(+e.target.value)
+      .pipe(takeUntil(this.destroy$))
+      .subscribe((x) => {
+        this.spinner.hide();
+        this.accInfoList = x;
+      });
+  };
 
+<<<<<<< HEAD
     if(this.AutoAnniversaryProcessForm.controls['SelectedAccountType'].value==0)
     {
       this.CalculateBtnShow=false;
@@ -154,4 +180,47 @@ export class AutoAnniversaryProcessingComponent implements OnInit {
   }
 
 
+=======
+  Calculate() {
+    this.spinner.show();
+    this.autoAnniversaryService
+      .Calculate(+this.accInfoList.AccType, +this.accInfoList.AccTypeCode)
+      .pipe(takeUntil(this.destroy$))
+      .subscribe((x) => {
+        this.spinner.hide();
+        if (!x.Success) {
+          this.toaster.error(x.Message);
+          return;
+        }
+      });
+  }
+  Post() {
+    let data = {};
+    this.spinner.show();
+    this.autoAnniversaryService
+      .Post(data)
+      .pipe(takeUntil(this.destroy$))
+      .subscribe((x) => {
+        this.spinner.hide();
+        if (!x.Success) {
+          this.toaster.error(x.Message);
+          return;
+        }
+      });
+  }
+  Reverse() {
+    let data = {};
+    this.spinner.show();
+    this.autoAnniversaryService
+      .Reverse(data)
+      .pipe(takeUntil(this.destroy$))
+      .subscribe((x) => {
+        this.spinner.hide();
+        if (!x.Success) {
+          this.toaster.error(x.Message);
+          return;
+        }
+      });
+  }
+>>>>>>> c14314fb23f8250eeedf9d35eeeea43581275ba8
 }

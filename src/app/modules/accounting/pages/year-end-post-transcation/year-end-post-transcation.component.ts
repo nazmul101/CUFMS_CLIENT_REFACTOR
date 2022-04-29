@@ -51,7 +51,7 @@ export class YearEndPostTranscationComponent implements OnInit {
   finalPostBtn(){
     this.yearEndService.YEPostData().pipe(first()).subscribe((x:any)=>{
       if(x.Success){
-        this.toastr.success(x.Message);
+        alert(x.Message);
         this.ngOnInit();
       }
       else{

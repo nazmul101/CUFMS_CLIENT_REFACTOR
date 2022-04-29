@@ -125,7 +125,7 @@ export class LoanTimeAllotmentReportComponent implements OnInit, OnDestroy {
             this.MemberDetailsList = x;
             // invalid memberno
             if (this.MemberDetailsList.MemberNo == 0) {
-              this.toastr.error('Invalid Member No!', 'Error');
+              alert('Invalid Member No!');
             }
             if (this.MemberDetailsList.MemberName) {
               this.LoanTimeAllotmentForm.patchValue({
@@ -172,7 +172,7 @@ export class LoanTimeAllotmentReportComponent implements OnInit, OnDestroy {
     if (selected != undefined) {
       return selected.Id;
     } else {
-      this.toastr.error('Invalid Account Type!', 'Error');
+      alert('Invalid Account Type!');
       this.LoanTimeAllotmentForm.patchValue({
         AccType: 0,
         AccTypeCode: '',
@@ -247,7 +247,7 @@ export class LoanTimeAllotmentReportComponent implements OnInit, OnDestroy {
     let AccType = this.LoanTimeAllotmentForm.controls['AccType'].value;
     console.log(AccType);
     if (AccType == 0) {
-      this.toastr.error('Please Select Account Type!', 'Error');
+      alert('Please Select Account Type!');
     } else {
       this.setParameter();
       this.spinner.show();

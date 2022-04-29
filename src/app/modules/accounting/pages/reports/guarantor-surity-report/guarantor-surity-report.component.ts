@@ -94,7 +94,7 @@ export class GuarantorSurityReportComponent implements OnInit, OnDestroy {
             this.MemberDetailsList = x;
             // invalid memberno
             if (this.MemberDetailsList.MemberNo == 0) {
-              this.toastr.error('Invalid Member No!', 'Error');
+              alert('Invalid Member No!');
             }
             if (this.MemberDetailsList.MemberName) {
               this.LoanGurantorReportForm.patchValue({

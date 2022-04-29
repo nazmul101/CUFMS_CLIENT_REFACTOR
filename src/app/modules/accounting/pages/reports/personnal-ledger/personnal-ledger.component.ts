@@ -130,7 +130,7 @@ export class PersonnalLedgerComponent implements OnInit {
     console.log("Length:",this.notCheckedFilterArray.length)
     if(this.notCheckedFilterArray.length>2)
     {
-      this.toastr.warning("You cannot Checked More than Three!")
+      alert("You cannot Checked More than Three!")
       return;
     }
 
