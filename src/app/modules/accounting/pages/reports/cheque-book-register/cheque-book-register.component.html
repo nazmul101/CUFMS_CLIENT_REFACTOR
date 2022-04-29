@@ -1,9 +1,9 @@
 <app-accounting-wrapper>
   <form
     [formGroup]="ChequeBookReportByGroupForm"
-    class="mx-auto mt-1 mt-5 border col-md-7 main-container"
+    class="mx-auto border col-md-7"
   >
-    <p class="mt-1 bg-dark title">Cheque Book Register</p>
+    <p class="bg-dark title">Cheque Book Register</p>
 
     <div class="form-group row">
       <label class="col-md-3 col-form-label">Account Type:</label>
@@ -19,7 +19,7 @@
       </div>
       <div class="col-md-6">
         <select
-          class="form-control"
+          class="form-control pt-0"
           formControlName="AccType"
           (change)="onChangeAccType($event)"
         >
@@ -82,7 +82,7 @@
       <div class="col-md-9">
         <select
           disabled="IsAccNoDisabled"
-          class="form-control"
+          class="form-control pt-0"
           formControlName="AccNo"
         >
           <option value="0">-Select-</option>
@@ -139,7 +139,7 @@
       </div>
     </div>
 
-    <div class="buttons">
+    <div class="buttons mb-2">
       <button class="btn btn-success" (click)="getReportToken()">
         Preview/Print
       </button>

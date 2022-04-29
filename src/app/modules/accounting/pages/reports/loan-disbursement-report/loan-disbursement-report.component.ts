@@ -167,7 +167,7 @@ export class LoanDisbursementReportComponent implements OnInit, OnDestroy {
     if (selected != undefined) {
       return selected.Id;
     } else {
-      this.toastr.error('Invalid Account Type!', 'Error');
+      alert('Invalid Account Type!');
       this.LoanDisbursementForm.patchValue({
         AccType: 0,
         AccTypeCode: '',
@@ -222,7 +222,7 @@ export class LoanDisbursementReportComponent implements OnInit, OnDestroy {
     if (selected != undefined) {
       return selected.Id;
     } else {
-      this.toastr.error('Invalid Collector !', 'Error');
+      alert('Invalid Collector !');
       this.LoanDisbursementForm.patchValue({
         Collector: 0,
         CollectorCode: '',
@@ -274,7 +274,7 @@ export class LoanDisbursementReportComponent implements OnInit, OnDestroy {
     if (selected != undefined) {
       return selected.Id;
     } else {
-      this.toastr.error('Invalid Group !', 'Error');
+      alert('Invalid Group !');
       this.LoanDisbursementForm.patchValue({
         Group: 0,
         GroupCode: '',
@@ -322,7 +322,7 @@ export class LoanDisbursementReportComponent implements OnInit, OnDestroy {
             this.MemberDetailsList = x;
             // invalid memberno
             if (this.MemberDetailsList.MemberNo == 0) {
-              this.toastr.error('Invalid Member No!', 'Error');
+              alert('Invalid Member No!');
             }
             if (this.MemberDetailsList.MemberName) {
               this.LoanDisbursementForm.patchValue({
@@ -403,7 +403,7 @@ export class LoanDisbursementReportComponent implements OnInit, OnDestroy {
     if (selected != undefined) {
       return selected.Id;
     } else {
-      this.toastr.error('Invalid Teller !', 'Error');
+      alert('Invalid Teller !');
       this.LoanDisbursementForm.patchValue({
         Teller: 0,
         TellerCode: '',
@@ -456,7 +456,7 @@ export class LoanDisbursementReportComponent implements OnInit, OnDestroy {
     if (selected != undefined) {
       return selected.Id;
     } else {
-      this.toastr.error('Invalid Loan Purpose !', 'Error');
+      alert('Invalid Loan Purpose !');
       this.LoanDisbursementForm.patchValue({
         Purpose: 0,
         PurposeCode: '',
@@ -802,7 +802,7 @@ export class LoanDisbursementReportComponent implements OnInit, OnDestroy {
     // let mNo = this.PrevTransTransferListForm.controls['MemNo'].value;
     // console.log(mNo);
     // if (mNo === '') {
-    //   this.toastr.error('Please Input Member!', 'Error');
+    //   alert('Please Input Member!');
     // } else {
     this.spinner.show();
     this.setParameter();

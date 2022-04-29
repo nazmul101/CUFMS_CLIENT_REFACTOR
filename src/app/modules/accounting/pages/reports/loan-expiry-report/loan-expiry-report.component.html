@@ -1,13 +1,13 @@
 <app-accounting-wrapper>
   <form
     [formGroup]="LoanExpiryDateForm"
-    class="mx-auto mt-1 mt-5 border col-md-7 main-container"
+    class="mx-auto border col-md-7"
   >
-    <p class="mt-1 bg-dark title">Loan A/cs Expired Date Report</p>
+    <p class="bg-dark title">Loan A/cs Expired Date Report</p>
 
     <div class="form-group row">
       <label class="col-md-3 col-form-label">Expiry Date:</label>
-      <div class="col-md-3">
+      <div class="col-md-7">
         <input
           id="dateFormat"
           type="text"
@@ -35,9 +35,9 @@
         />
       </div>
 
-      <div class="col-md-6">
+      <div class="col-md-4">
         <select
-          class="form-control"
+          class="form-control pt-0"
           formControlName="AccType"
           (change)="onChangeAccType($event)"
         >
@@ -52,7 +52,7 @@
       </div>
     </div>
 
-    <div class="buttons">
+    <div class="buttons mb-2">
       <button class="btn btn-success" (click)="getReportToken()">
         Preview/Print
       </button>

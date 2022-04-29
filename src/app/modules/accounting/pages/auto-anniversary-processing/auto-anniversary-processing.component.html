@@ -1,7 +1,7 @@
 <app-accounting-wrapper>
     <form [formGroup]="AutoAnniversaryProcessForm">
         <div class="mx-auto border col-md-6">
-            <p class="bg-dark title">Auto Anniversary Processing</p>
+            <p class="mt-1 bg-dark title">Auto Anniversary Processing</p>
             <div class="form-row">
                 <label class="col-md-2 col-form-label">Account Type:</label>
                 <div class="form-group col-md-10">
@@ -17,8 +17,10 @@
 
             
             <div class="buttons col-md-11">
-                <button type="button" class="btn btn_1" >Calculate</button>
-                <button type="button" class="btn" >Print</button>
+                <button type="button" class="btn-success" id="btn1" *ngIf="CalculateBtnShow" >Calculate</button>
+                <button type="button" class="btn-success" id="btn2" *ngIf="PrintBtnShow" (click)="getReportToken()">Print</button>
+                <button type="button" class="btn-danger" (click)="exitPage()">Exit</button>
+
               </div>
         </div>
 

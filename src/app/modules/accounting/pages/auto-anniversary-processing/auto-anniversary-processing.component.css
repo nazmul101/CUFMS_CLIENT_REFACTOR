@@ -37,3 +37,28 @@ input {
   outline: none !important;
   box-shadow: none !important;
 }
+button#btn1 {
+  margin-left: 8rem !important;
+  width: 6rem !important;
+  margin-bottom: 1rem !important;
+  transition: 0.7s ease-in;
+  padding: 6px 23px !important;
+  border-radius: 0.25rem !important;
+  text-align: center;
+}
+button#btn2 {
+  margin-left: 1rem !important;
+  width: 6rem !important;
+  margin-bottom: 1rem !important;
+  transition: 0.7s ease-in;
+  padding: 6px 23px !important;
+  border-radius: 0.25rem !important;
+}
+button.btn-danger {
+  margin-left: 1rem !important;
+  width: 6rem !important;
+  margin-bottom: 1rem !important;
+  transition: 0.7s ease-in;
+  padding: 6px 23px !important;
+  border-radius: 0.25rem !important;
+}
