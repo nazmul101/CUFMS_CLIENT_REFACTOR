@@ -147,7 +147,7 @@ export class AccountStatementReportComponent implements OnInit, OnDestroy {
             this.MemberDetailsListByOldAcNo = x;
             // invalid memberno
             if (this.MemberDetailsListByOldAcNo.MemNo == 0) {
-              this.toastr.error('Invalid Account Type or OldAcNo No!', 'Error');
+              alert('Invalid Account Type or OldAcNo No!');
             }
             if (this.MemberDetailsListByOldAcNo.MemberName) {
               this.AccountStatementForm.patchValue({
@@ -207,7 +207,7 @@ export class AccountStatementReportComponent implements OnInit, OnDestroy {
             this.MemberDetailsListByOldAcNo = x;
             // invalid memberno
             if (this.MemberDetailsListByOldAcNo.MemNo == 0) {
-              this.toastr.error('Invalid Account Type or Account No!', 'Error');
+              alert('Invalid Account Type or Account No!');
             }
             if (this.MemberDetailsListByOldAcNo.MemberName) {
               this.AccountStatementForm.patchValue({
@@ -273,7 +273,7 @@ export class AccountStatementReportComponent implements OnInit, OnDestroy {
             this.MemberDetailsListByOldAcNo = x;
             // invalid memberno
             if (this.MemberDetailsListByOldAcNo.MemNo == 0) {
-              this.toastr.error('Invalid Member No!', 'Error');
+              alert('Invalid Member No!');
             }
             if (this.MemberDetailsListByOldAcNo.MemberName) {
               this.AccountStatementForm.patchValue({
@@ -362,7 +362,7 @@ export class AccountStatementReportComponent implements OnInit, OnDestroy {
           },
           (err) => {
             this.spinner.hide();
-            this.toastr.error('Invalid !', 'Error');
+            alert('Invalid !');
           }
         );
     }
@@ -397,7 +397,7 @@ export class AccountStatementReportComponent implements OnInit, OnDestroy {
     if (selected != undefined) {
       return selected.Id;
     } else {
-      this.toastr.error('Invalid Account Type!', 'Error');
+      alert('Invalid Account Type!');
       this.AccountStatementForm.patchValue({
         AccType: 0,
         AccTypeCode: '',
@@ -565,7 +565,7 @@ export class AccountStatementReportComponent implements OnInit, OnDestroy {
   public getReportToken = () => {
 
     if (this.AccountStatementForm.invalid) {
-      this.toastr.warning('Please fill all the required field!');
+      alert('Please fill all the required field!');
       return;
     }
 
@@ -641,7 +641,7 @@ export class AccountStatementReportComponent implements OnInit, OnDestroy {
             this.MemberDetailsListByOldAcNo = x;
             // invalid memberno
             if (this.MemberDetailsListByOldAcNo.MemNo == 0) {
-              this.toastr.error('Invalid Account Type or Account No!', 'Error');
+              alert('Invalid Account Type or Account No!');
             }
             if (this.MemberDetailsListByOldAcNo.MemberName) {
               this.AccountStatementForm.patchValue({

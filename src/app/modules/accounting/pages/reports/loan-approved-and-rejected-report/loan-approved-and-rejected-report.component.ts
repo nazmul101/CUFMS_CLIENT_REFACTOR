@@ -39,6 +39,9 @@ export class LoanApprovedAndRejectedReportComponent implements OnInit {
   displayIFrame = false;
   isCollectorDisable:boolean=true;
   isGroupDisable:boolean=true;
+  CollectorName:any;
+  GroupName:any;
+  rbShowHide:boolean=false;
   LoanApprovedRejectForm: FormGroup;
 
   constructor(
@@ -52,7 +55,7 @@ export class LoanApprovedAndRejectedReportComponent implements OnInit {
     // private loanInfoReportService: LoanInfoReportService,
     private loanApproveAndRejectReportService:LoanApproveAndRejectReportService,
   ) { 
-    this.reportModel.ReportName = 'Your Report Name';
+    this.reportModel.ReportName = 'rptCSLoanApprovedList';
     this.reportModel.Values = [];
   }
 
@@ -71,7 +74,7 @@ export class LoanApprovedAndRejectedReportComponent implements OnInit {
       IssueFromDate:new FormControl(''),
       IssueToDate:new FormControl(''),
       LoanInfoeRb:new FormControl('0'),
-
+      LoanApprovedRb:new FormControl('1'),
   
     });
     this.LoanApprovedRejectForm.get('CollectorCodeDdl').disable();
@@ -89,6 +92,7 @@ this.loanApproveAndRejectReportService.GetInputHelpData().pipe(first()).subscrib
   this.LoanApprovedRejectForm.controls['IssueFromDate'].setValue(this.pageLoadModel.FromDate);
   this.LoanApprovedRejectForm.controls['IssueToDate'].setValue(this.pageLoadModel.ToDate);
 })
+this.rbShowHide=false;
   }
 
   public CollectorDDlChb()
@@ -123,7 +127,8 @@ this.loanApproveAndRejectReportService.GetInputHelpData().pipe(first()).subscrib
   public CollectorOptChange()
   {
     this.LoanApprovedRejectForm.controls['CollectorCodeInput'].setValue(this.LoanApprovedRejectForm.value.CollectorCodeDdl)
- 
+    let selectedCode=this.pageLoadModel.AllCollectorDropdown.find(x=>x.Id==this.LoanApprovedRejectForm.value.CollectorCodeInput)
+    this.CollectorName=selectedCode.Description;
   }
 
   public CollectorInputChange()
@@ -138,7 +143,21 @@ this.loanApproveAndRejectReportService.GetInputHelpData().pipe(first()).subscrib
   public GroupDDLOptChange()
   {
    this.LoanApprovedRejectForm.controls['GroupNameInput'].setValue(this.LoanApprovedRejectForm.value.AllGroupDdl)
+   let selectedCode=this.pageLoadModel.AllGroupDropdown.find(x=>x.Id==this.LoanApprovedRejectForm.value.GroupNameInput)
+   this.GroupName=selectedCode.Description;
   }
+public RadioBtnSHowHide()
+{
+  if(this.LoanApprovedRejectForm.value.LoanInfoeRb==1)
+  {
+    this.rbShowHide=true;
+  }
+  else
+  {
+    this.rbShowHide=false;
+  }
+
+}
 
   
   public getReportToken = () => {
@@ -165,24 +184,88 @@ this.loanApproveAndRejectReportService.GetInputHelpData().pipe(first()).subscrib
     var fValue = this.LoanApprovedRejectForm.value;
     this.reportModel.Values = [];
   
-    // this.reportModel.Values.push(
-    //   new ReportKeyValue('fDate1', this.fromDate1)
-    // );
+
+    if (fValue.LoanInfoeRb === '1') {
+      this.reportModel.ReportName = 'rptCSLoanApprovedList';
+    } else if(fValue.LoanInfoeRb === '2' ) {
+      this.reportModel.ReportName = 'rptCSLoanRejectList';
+    }
+    else if(fValue.LoanInfoeRb === '0' )
+    {
+      this.reportModel.ReportName = 'rptCSLoanOnProcessList';
+    }
+
+
+
+      this.reportModel.Values.push(
+        new ReportKeyValue('CommonNo1', fValue.LoanApprovedRb)
+      );
+    
+
+
+    this.reportModel.Values.push(
+      new ReportKeyValue('fDate', fValue.IssueFromDate)
+    );
+        this.reportModel.Values.push(
+      new ReportKeyValue('tDate', fValue.IssueToDate)
+    );
+
+
+    if(fValue.CollectorCodeInput=="")
+    {
+      this.reportModel.Values.push(
+        new ReportKeyValue('CollectorCode', '0')
+      );
+      this.reportModel.Values.push(
+        new ReportKeyValue('CollectorCodeName', "All")
+      );
+    
+    }
+    else{
+      this.reportModel.Values.push(
+        new ReportKeyValue('CollectorCode', fValue.CollectorCodeInput)
+      );
+      this.reportModel.Values.push(
+        new ReportKeyValue('CollectorCodeName', this.CollectorName)
+      );
+    
+    }
+
+
+    if(fValue.GroupNameInput=="")
+    {
+      this.reportModel.Values.push(
+        new ReportKeyValue('GroupCode', '0')
+      );
+      this.reportModel.Values.push(
+        new ReportKeyValue('GroupCodeName', "All")
+      );
+    
+    }
+    else{
+      this.reportModel.Values.push(
+        new ReportKeyValue('CollectorCode', fValue.GroupNameInput)
+      );
+      this.reportModel.Values.push(
+        new ReportKeyValue('CollectorCodeName', this.GroupName)
+      );
+    
+    }
+
+
   
   
     console.log(this.reportModel.Values);
   }
+
   
-    private setIframe=(x:any)=>{
-      var frame = document.querySelector('iframe');
-      frame.contentWindow.postMessage("message", '*');
-  
-      var iFramePath =environment.reportUrl + 'id=' + x.id +'&token=' + x.token;
-  
-      this.iFrameUrl = this.sanitizer.bypassSecurityTrustResourceUrl(
-        iFramePath
-      );
-    }
+  private setIframe = (x: any) => {
+
+    var iFramePath = environment.reportUrl + 'id=' + x.id + '&token=' + x.token;
+
+   window.open(iFramePath,"_blank");
+  };
+
   
   
     exitPage(){

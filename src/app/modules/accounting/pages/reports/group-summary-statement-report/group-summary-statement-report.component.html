@@ -1,9 +1,9 @@
 <app-accounting-wrapper>
   <form
     [formGroup]="GroupSummaryStatementForm"
-    class="mx-auto mt-1 mt-5 border col-md-7 main-container"
+    class="mx-auto border col-md-7"
   >
-    <p class="mt-1 bg-dark title">Group Summary Statement Report</p>
+    <p class="bg-dark title">Group Summary Statement Report</p>
 
     <div class="form-group row">
       <label class="col-md-3 col-form-label"
@@ -34,7 +34,7 @@
     <div class="form-group row">
       <label class="col-md-3 col-form-label">Account Status :</label>
       <div class="col-md-3">
-        <select class="form-control" formControlName="AccStatus">
+        <select class="form-control pt-0" formControlName="AccStatus">
           <option
             *ngFor="let item of inputHelpData.grpSummaryAccountTypeList"
             [value]="item.Id"

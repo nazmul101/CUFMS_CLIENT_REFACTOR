@@ -1,12 +1,12 @@
 <app-main-wrapper [module]="module">
   <form
     [formGroup]="LoanReceivedForm"
-    class="mx-auto mt-1 mt-5 border col-md-7 main-container"
+    class="mx-auto border col-md-7"
   >
-    <p class="mt-1 bg-dark title">Loan Receivable Amount Reports</p>
+    <p class="bg-dark title">Loan Receivable Amount Reports</p>
 
     <div class="form-group row">
-      <label class="col-md-3 col-form-label">Account Type:</label>
+      <label class="col-md-3 col-form-label ml-2">Account Type:</label>
       <div class="col-md-3">
         <input
           (focusout)="onChangeAccTypeCode($event)"
@@ -18,9 +18,9 @@
         />
       </div>
 
-      <div class="col-md-6">
+      <div class="col-md-5">
         <select
-          class="form-control"
+          class="form-control pt-0"
           formControlName="AccType"
           (change)="onChangeAccType($event)"
         >
@@ -64,7 +64,7 @@
       <div class="col-md-5">
         <select
           disabled="IsCollectorDisabled"
-          class="form-control"
+          class="form-control pt-0"
           formControlName="Collector"
           (change)="onChangeCollector($event)"
         >
@@ -107,7 +107,7 @@
       <div class="col-md-5">
         <select
           disabled="IsGroupDisabled"
-          class="form-control"
+          class="form-control pt-0"
           formControlName="Group"
           (change)="onChangeGroup($event)"
         >
@@ -123,6 +123,7 @@
     </div>
 
     <div class="form-group row">
+      <div class="col-md-3"></div>
       <div class="col-md-4">
         <input
           type="radio"
@@ -131,16 +132,16 @@
           name="rbDue"
           formControlName="rbDue"
         />
-        <label class="col-md-4 col-form-label">Due Receivable Amount</label>
+        <label class="col-md-10 col-form-label">Due Receivable Amount</label>
       </div>
 
       <div class="col-md-4">
         <input type="radio" value="0" name="rbDue" formControlName="rbDue" />
-        <label class="col-md-4 col-form-label">Current Receivable Amount</label>
+        <label class="col-md-10 col-form-label">Current Receivable Amount</label>
       </div>
     </div>
 
-    <div class="buttons">
+    <div class="buttons mb-2">
       <button class="btn btn-success" (click)="getReportToken()">
         Preview/Print
       </button>

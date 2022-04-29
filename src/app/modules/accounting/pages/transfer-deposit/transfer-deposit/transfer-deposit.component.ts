@@ -105,7 +105,7 @@ export class TransferDepositComponent implements OnInit, OnDestroy {
       .subscribe((data) => {
         this.spinner.hide();
         if (!data.Success) {
-          this.toaster.warning(data.Message);
+          alert(data.Message);
           this.cashDepositForm.controls['MemType'].setValue('');
           return;
         }
@@ -135,7 +135,7 @@ export class TransferDepositComponent implements OnInit, OnDestroy {
       .subscribe((data) => {
         this.spinner.hide();
         if (!data.Success) {
-          this.toaster.warning(data.Message);
+          alert(data.Message);
           this.cashDepositForm.controls['AccountTypeId'].setValue(0);
           this.cashDepositForm.controls['AccountTypeCode'].setValue('');
           return;
@@ -187,13 +187,13 @@ export class TransferDepositComponent implements OnInit, OnDestroy {
       .subscribe((data) => {
         this.spinner.hide();
         if (!data.Success) {
-          this.toaster.warning(data.Message);
+          alert(data.Message);
           this.cashDepositForm.controls['VoucherNo'].setValue('');
           return;
         }
         this.detailsData.DepositTransactions = data.DepositTransactions;
         this.ReloadRepositList(data.DepositTransactions);
-        setTimeout(()=> document.getElementById(`TrnAmount${0}`).focus(),100)
+        setTimeout(() => document.getElementById(`TrnAmount${0}`).focus(), 100);
       });
   }
 
@@ -209,9 +209,12 @@ export class TransferDepositComponent implements OnInit, OnDestroy {
         if (r.Success) {
           this.detailsData.DepositTransactions = r.DepositTransactions;
           this.ReloadRepositList(r.DepositTransactions);
-          setTimeout(()=> document.getElementById(`TrnAmount${1}`).focus(),100)
+          setTimeout(
+            () => document.getElementById(`TrnAmount${1}`).focus(),
+            100
+          );
         } else {
-          this.toaster.warning(r.Message);
+          alert(r.Message);
         }
       });
   }
@@ -259,7 +262,7 @@ export class TransferDepositComponent implements OnInit, OnDestroy {
 
   onUpdate(): void {
     if (this.cashDepositForm.invalid) {
-      this.toaster.warning('Please fill all the required field!');
+      alert('Please fill all the required field!');
       return;
     }
     this.spinner.show();
@@ -274,10 +277,10 @@ export class TransferDepositComponent implements OnInit, OnDestroy {
       .subscribe((data) => {
         this.spinner.hide();
         if (!data.Success) {
-          this.toaster.warning(data.Message);
+          alert(data.Message);
           return;
         }
-        this.toaster.success(data.Message);
+        alert(data.Message);
         location.reload();
       });
   }

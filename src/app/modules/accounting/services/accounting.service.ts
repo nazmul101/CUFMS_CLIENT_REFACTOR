@@ -572,6 +572,10 @@ export class AccountingService {
     return this.httpClient.get(createUrl(`Accounting/ProvLoss/GetGlProvCode`));
   }
 
+  public Delete(Id) {
+    return this.httpClient.get(createUrl(`Accounting/ProvLoss/Delete?Id=${Id}`));
+  }
+
   // GLProvCode
   public GetGlExpCode() {
     return this.httpClient.get(createUrl(`Accounting/ProvLoss/GetGlExpCode`));
@@ -581,6 +585,13 @@ export class AccountingService {
   public SaveInfo(body) {
     return this.httpClient.post(
       createUrl(`Accounting/ProvLoss/InsertInfo`),
+      body
+    );
+  }
+  //Update Data
+  public UpdateInfo(body) {
+    return this.httpClient.post(
+      createUrl(`Accounting/ProvLoss/UpdateInfo`),
       body
     );
   }
@@ -748,10 +759,37 @@ export class AccountingService {
     );
   }
 
-  // date check 
+  // date check
   public DateChanged(ChqBIssDt:any) {
     return this.httpClient.get(
       createUrl(`Accounting/ChequeBookCounter/DateCheck?ChqBIssDt=`+ChqBIssDt),
+    );
+  }
+
+  public monthlyMonitoringReportInputHelpData(){
+    return this.httpClient.get(
+      createUrl(`Accounting/CSMonthlyMonitoringReport/GetInputHelpData`),
+    );
+  }
+
+  public monthlyMonitoringBtnPreviewData(data:any){
+    return this.httpClient.post(
+      createUrl(`Accounting/CSMonthlyMonitoringReport/PreviewData`),
+      data
+    );
+  }
+
+  public monthlyMonitoringSubHeadData(data:any){
+    return this.httpClient.post(
+      createUrl(`Accounting/CSMonthlyMonitoringReport/SubHeadData`),
+      data
+    );
+  }
+
+  public monthlyMonitoringFullHeadData(data:any){
+    return this.httpClient.post(
+      createUrl(`Accounting/CSMonthlyMonitoringReport/FullHeadData`),
+      data
     );
   }
 }

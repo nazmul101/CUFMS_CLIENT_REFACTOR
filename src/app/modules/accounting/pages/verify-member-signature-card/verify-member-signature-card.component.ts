@@ -60,7 +60,7 @@ export class VerifyMemberSignatureCardComponent implements OnInit {
       this.VerifyMemberSignatureCardForm.controls['AccountType'].setValue(selectedCode.Id);
     }
     else{
-      this.toaster.error('Invalid account type.');
+      alert('Invalid account type.');
     }
   }
 
@@ -72,7 +72,7 @@ export class VerifyMemberSignatureCardComponent implements OnInit {
         this.GetMemInformation();
       }
       else{
-        this.toaster.error('Invalid Old Account No.');
+        alert('Invalid Old Account No.');
         this.VerifyMemberSignatureCardForm.controls['OldAccountNo'].setValue('');
       }
     })

@@ -1,0 +1,150 @@
+<app-accounting-wrapper>
+  <form [formGroup]='monthlyMonitoringReportForm'>
+      <div class="mx-auto border col-md-6 main-container">
+          <p class="mt-1 bg-dark title">
+            Monthly Monitoring Report</p>
+          <div class="form-row ml-0 mt-2 col-md-12">
+            <span class="ml-3 pl-3" ></span>
+            <label class="col-md-3 pr-0">For Month:</label>
+            <div class="form-group col-md-8 d-flex mt-0 pt-0 pl-0 mr-2 pr-4">
+                <select class="form-control pt-0 col-md-5" formControlName="Month">
+                  <option *ngFor="let item of calanderList" [value]="item.Id">{{item.Description}}
+                  </option>
+                </select>
+                <label class="col-md-2 pr-0 pr-2 mr-3">Year:</label>
+                <select class="form-control pt-0 col-md-5" formControlName="Year">
+                  <option *ngFor="let item of yearList" [value]="item.Id">{{item.Description}}
+                  </option>
+                </select>
+            </div>
+          </div>
+          <div class="form-row ml-0 mt-2 col-md-12">
+              <input type="checkbox" class="ml-3 pl-5 mt-1" checked (change)="changeCheckCollector()">
+              <label class="col-md-3 pr-0">Collector Code:</label>
+              <div class="form-group col-md-8 d-flex mt-0 pt-0">
+                  <input type="text" formControlName="CollectorCode" (change)="collectorCodeChange()"  appOnlyNumberWithoutDecimal class="form-control mt-0 pt-0">
+                  <select class="form-control pt-0 ml-2 col-md-7" (change)="collectorCodeChange()"  formControlName="CollectorCode">
+                    <option value="0">-Select-</option>
+                    <option *ngFor="let item of collectorCodeList" [value]="item.Id">{{item.Description}}
+                    </option>
+                  </select>
+              </div>
+          </div>
+          <div class="form-row ml-0 mt-2 col-md-12">
+              <input type="checkbox" class="ml-3 pl-5 mt-1" checked (change)="changeCheckGroup()">
+              <label class="col-md-3 pr-0">Group Name:</label>
+              <div class="form-group  col-md-8 d-flex mt-0 pt-0">
+                  <input type="text" formControlName="GroupName" (change)="groupCodeChange()" appOnlyNumberWithoutDecimal class="form-control mt-0 pt-0">
+                  <select class="form-control pt-0 ml-2 col-md-7" (change)="groupCodeChange()" formControlName="GroupName">
+                    <option value="0">-Select-</option>
+                    <option *ngFor="let item of groupNameList" [value]="item.Id">{{item.Description}}
+                    </option>
+                  </select>
+              </div>
+        </div>
+        <div class="button d-flex ml-2 col-md-8">
+          <button class="ml-4 pl-5 btn btn-success mb-2" (click)="btnProcessClick()"> Process </button>
+          <button class="ml-2 btn btn-success mb-2" > Exit </button>
+        </div>
+        <div *ngIf="previewDataList.length>0 && previewDataList.length!=1" class="set-height col-md-12">
+          <table id="Data" class="col-md-12">
+            <tr>
+                <th>SL.</th>
+                <th>Perticulars</th>
+                <th>No.(s)</th>
+                <th>Amount</th>
+                <th>Action</th>
+            </tr>
+            <tr *ngFor="let item of previewDataList">
+                <td class="text-center">{{item.SLNO}}</td>
+                <td class="text-center">{{item.Perticulars}}</td>
+                <td class="text-center">{{item.Numbers}}</td>
+                <td class="text-center">{{item.Amount}}</td>
+                <td class="text-center">
+                  <button class="mt-2 btn btn-success mb-2" (click)="getSubHeadData(item.SLNO)"> Select </button>
+                </td>
+            </tr>
+          </table>
+        </div>
+
+        <div *ngIf="previewDataList.length==1" class="col-md-12">
+          <table id="Data" class="col-md-12">
+            <tr>
+                <th>SL.</th>
+                <th>Perticulars</th>
+                <th>No.(s)</th>
+                <th>Amount</th>
+            </tr>
+            <tr *ngFor="let item of previewDataList">
+                <td class="text-center">{{item.SLNO}}</td>
+                <td class="text-center">{{item.Perticulars}}</td>
+                <td class="text-center">{{item.Numbers}}</td>
+                <td class="text-center">{{item.Amount}}</td>
+            </tr>
+          </table>
+        </div>
+
+        <div *ngIf="previewSubHeadList.length>0" class="set-height2 col-md-12 mt-3">
+          <table id="Data" class="col-md-12">
+            <tr>
+                <th>SL.</th>
+                <th>Perticulars</th>
+                <th>No.(s)</th>
+                <th>Amount</th>
+                <th>Action</th>
+            </tr>
+            <tr *ngFor="let item of previewSubHeadList">
+                <td class="text-center">{{item.SLNO}}</td>
+                <td class="text-center">{{item.Perticulars}}</td>
+                <td class="text-center">{{item.Numbers}}</td>
+                <td class="text-center">{{item.Amount}}</td>
+                <td class="text-center">
+                  <button class="mt-2 btn btn-success mb-2" (click)="getFullHeadData(item)"> Select </button>
+                </td>
+            </tr>
+          </table>
+        </div>
+
+
+          <!-- <div class="form-row ml-0 mt-2 mx-auto">
+
+            <div *ngIf="!showGenerateList" class="set-height col-md-12">
+              <table id="Data" class="col-md-12">
+                <tr>
+                    <th>Select</th>
+                    <th>A/C Type</th>
+                    <th>A/C Title</th>
+                </tr>
+                <tr *ngFor="let item of accTypeList; let i = index;">
+                    <td class="text-center">
+                        <input type="checkbox" [checked]="item.CheckBox" (change)="changeAccTypeCheck(item)">
+                    </td>
+                    <td class="text-center">{{item.Id}}</td>
+                    <td class="text-center">{{item.Description}}</td>
+                </tr>
+              </table>
+            </div>
+          </div> -->
+      </div>
+
+      <!-- <div *ngIf="!showGenerateList" class="mx-auto  col-md-8 main-container">
+        <div class="buttons col-md-6 mt-3 mx-auto d-flex">
+          <button type="button" class="btn ml-1" (click)="btnGenerateClick()">Geenerate SMS</button>
+          <button type="button" class="btn ml-3" (click)="exitPage()">Exit</button>
+        </div>
+      </div>
+
+      <div *ngIf="showGenerateList" class="mx-auto  col-md-8 main-container">
+        <div class="buttons col-md-8 mt-3 mx-auto d-flex">
+          <button type="button" class="btn ml-1" (click)="sendSMSClick()">Send SMS</button>
+          <button type="button" class="btn ml-1" (click)="selectAllAcc()">All Mark</button>
+          <button type="button" class="btn ml-1" (click)="unselectAllAcc()">All Un-mark</button>
+          <button type="button" class="btn ml-1" (click)="exitPage()">Exit</button>
+          <button type="button" class="btn ml-1" (click)="backBtnClick()">Back</button>
+        </div>
+      </div> -->
+
+
+
+  </form>
+</app-accounting-wrapper>

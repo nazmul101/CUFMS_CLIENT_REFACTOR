@@ -196,7 +196,7 @@ export class ReverseChequeBookComponent implements OnInit {
           this.ChequeGridInfo = x;
           this.gridCheck =true;
           if (this.ChequeGridInfo.length == 0) {
-            this.toaster.error('Cheque Book Not Issued!');
+            alert('Cheque Book Not Issued!');
             this.gridCheck =false;
           }
         },

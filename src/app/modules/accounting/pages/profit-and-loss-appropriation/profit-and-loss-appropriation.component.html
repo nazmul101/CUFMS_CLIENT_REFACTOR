@@ -1,11 +1,16 @@
 <app-accounting-wrapper>
   <form
     [formGroup]="ProvAndLossForm"
-    class="mx-auto  border col-md-7 main-container"
+    class="mx-auto border col-md-7 main-container"
   >
-    <p class="mt-1 bg-dark title">Profit & Loss Appropriation Maintenance</p>
+    <p class="bg-dark title">Profit & Loss Appropriation Maintenance</p>
+    <div class="d-none">
+      <input type="text" formControlName="Id" />
+    </div>
     <div class="form-row">
-      <label class="col-md-2">Prov Code :</label>
+      <label class="col-md-2"
+        >Prov Code :<span class="text-danger">*</span></label
+      >
       <div class="form-group col-md-4">
         <input
           type="text"
@@ -14,6 +19,7 @@
           formControlName="ProvCode"
           name="ProvCode"
           (focusout)="changeSelectValue($event)"
+          required
         />
       </div>
       <div class="form-group col-md-4">
@@ -42,7 +48,9 @@
       </div>
     </div>
     <div class="form-row">
-      <label class="col-md-2">Expenses Code :</label>
+      <label class="col-md-2"
+        >Expenses Code :<span class="text-danger">*</span>
+      </label>
       <div class="form-group col-md-4">
         <input
           type="text"
@@ -51,6 +59,7 @@
           formControlName="ExpCode"
           name="ExpCode"
           (focusout)="expenseCodeChangeHandler($event)"
+          required
         />
       </div>
       <div class="form-group col-md-4">
@@ -79,7 +88,7 @@
       </div>
     </div>
     <div class="form-row">
-      <label class="col-md-2">Rate :</label>
+      <label class="col-md-2">Rate :<span class="text-danger">*</span></label>
       <div class="form-group col-md-4">
         <input
           type="text"
@@ -87,19 +96,20 @@
           id="rate"
           formControlName="Rate"
           name="Rate"
+          required
         />
       </div>
     </div>
     <div class="buttons col-md-9 mt-3 mx-auto">
-      <button type="button" class="btn ml-3" (click)="Saveinfo()">
+      <button type="button" class="btn ml-4" (click)="Saveinfo()" *ngIf="submitBtn">
         Submit
+      </button>
+      <button type="button" class="btn ml-4" (click)="Updateinfo()" *ngIf="updateBtn">
+        Update
       </button>
     </div>
   </form>
-  <div
-    class="mx-auto  col-md-7 set-height"
-    *ngIf="AllData.length != 0"
-  >
+  <div class="mx-auto col-md-7 set-height" *ngIf="AllData.length != 0">
     <table id="Data">
       <tr>
         <th>Id</th>
@@ -118,8 +128,12 @@
         <td>{{ item.ExpCode }}</td>
         <td>{{ item.ExpCodeDesc }}</td>
         <td>{{ item.Rate }}</td>
-        <td><span  type="button" class="mdi mdi-delete"></span></td>
-        <td><span  type="button" class="mdi mdi-square-edit-outline"></span></td>
+        <td (click)="DeleteData(item)">
+          <span type="button" class="mdi mdi-delete"></span>
+        </td>
+        <td (click)="patchValue(item)">
+          <span type="button" class="mdi mdi-square-edit-outline"></span>
+        </td>
       </tr>
     </table>
   </div>

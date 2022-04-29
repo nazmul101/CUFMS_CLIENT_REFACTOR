@@ -175,6 +175,7 @@ import { LoanDefaulterReportComponent } from './pages/reports/loan-defaulter-rep
 import { AutoManualTransactionComponent } from './pages/auto-manual-transaction/auto-manual-transaction.component';
 import { YeGlTransactionsListComponent } from './pages/reports/ye-gl-transactions-list/ye-gl-transactions-list.component';
 import { YeGlTrialBalanceReportComponent } from './pages/reports/ye-gl-trial-balance-report/ye-gl-trial-balance-report.component';
+import { MonthlyMonitoringReportComponent } from './pages/reports/monthly-monitoring-report/monthly-monitoring-report.component';
 
 @NgModule({
   declarations: [
@@ -349,6 +350,7 @@ import { YeGlTrialBalanceReportComponent } from './pages/reports/ye-gl-trial-bal
     AutoManualTransactionComponent,
     YeGlTransactionsListComponent,
     YeGlTrialBalanceReportComponent,
+    MonthlyMonitoringReportComponent,
   ],
   imports: [
     CommonModule,

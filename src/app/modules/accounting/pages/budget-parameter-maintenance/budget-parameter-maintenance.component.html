@@ -1,12 +1,12 @@
 <app-accounting-wrapper>
     <form [formGroup]='BudgetParameterForm'>
-        <div class="mx-auto mt-1 mt-5 border col-md-7 main-container">
-            <div class="mt-1 bg-dark title row-md-12 d-flex">
+        <div class="mx-auto border col-md-7">
+            <div class="bg-dark title row-md-12 d-flex">
                 <div class="col-md-9">Budget Parameter Maintenance</div>
                 <div class="col-md-3 d-flex">Budget Year: {{loadData.BudgetYear}}</div>
             </div>
-            <div class="form-row ml-4 pl-2 mt-2">
-                <label class="col-md-3" class="col-md-1 mr-1 pr-0">GL Code:</label>
+            <div class="form-row ml-4  mt-2">
+                <label class="col-md-3" class="col-md-1">GL Code:</label>
                 <div class="form-group ml-3 pl-3 col-md-2 mt-0 pt-0">
                     <input appOnlyNumberWithoutDecimal type="text" formControlName="GlCode" (change)="selectChangeHandler($event)"  class="form-control mt-0 pt-0">
                 </div>
@@ -19,7 +19,7 @@
                 </div>
             </div>
         </div>
-        <div class="mx-auto mt-1 mt-5 border col-md-7 main-container">
+        <div class="mx-auto mt-1 border col-md-7 p-0 fix-height">
             <table id="Data">
                 <tr>
                     <td>Budget Amount[DR.]</td>
@@ -163,14 +163,14 @@
 
             </table>
             
-            <div class="buttons mx-auto d-flex justify-content-center mt-3">
+            <div class="buttons mb-2">
                 <button *ngIf="submitBtn" type="button" (click)="submitData()" class="btn">Submit</button>
                 <button *ngIf="updateBtn" type="button" (click)="submitData()" class="btn ml-5">Update</button>
-                <button type="button" (click)="exitPage()" class="btn ml-5">Exit</button>
+                <!-- <button type="button" (click)="exitPage()" class="btn ml-5">Exit</button> -->
             </div>
         </div>
     </form>
-    <div *ngIf="loadData.DataList.length != 0" class="mx-auto mt-1 mt-5 col-md-7 set-height">
+    <div *ngIf="loadData.DataList.length != 0" class="mx-auto  col-md-7 set-height">
         <table id="Data" class="col-md-12">
             <tr>
                 <th>Year</th>

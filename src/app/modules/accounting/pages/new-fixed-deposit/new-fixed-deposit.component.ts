@@ -103,7 +103,7 @@ export class NewFixedDepositComponent implements OnInit, OnDestroy {
       .subscribe((data) => {
         this.spinner.hide();
         if (!data.Success) {
-          this.toaster.warning(data.Message);
+          alert(data.Message);
           this.fixedDepositForm.controls['MemberNo'].setValue('');
           return;
         }
@@ -124,7 +124,7 @@ export class NewFixedDepositComponent implements OnInit, OnDestroy {
         this.spinner.hide();
         if (!data.Success) {
           this.fixedDepositForm.controls['VoucherNo'].setValue('');
-          this.toaster.warning(data.Message);
+          alert(data.Message);
           return;
         }
         document.getElementById(`TransactionTypeCode`).focus();
@@ -198,7 +198,7 @@ export class NewFixedDepositComponent implements OnInit, OnDestroy {
       .subscribe((data) => {
         this.spinner.hide();
         if (!data.Success) {
-          this.toaster.warning(data.Message);
+          alert(data.Message);
           return;
         }
         this.detailsData.DepositTransactions = data.DepositTransactions;
@@ -254,7 +254,7 @@ export class NewFixedDepositComponent implements OnInit, OnDestroy {
       .subscribe((data) => {
         this.spinner.hide();
         if (!data.Success) {
-          this.toaster.warning(data.Message);
+          alert(data.Message);
           return;
         }
         this.detailsData.DepositTransactions = data.DepositTransactions;
@@ -320,21 +320,21 @@ export class NewFixedDepositComponent implements OnInit, OnDestroy {
         } else {
           fValue.DepositedAccountList[i].TrnAmount = 0;
           this.ReloadRepositList(fValue.DepositedAccountList);
-          this.toaster.warning(r.Message);
+          alert(r.Message);
         }
       });
   }
 
   onUpdate(): void {
     if (this.fixedDepositForm.invalid) {
-      this.toaster.warning('Please fill all the required field!');
+      alert('Please fill all the required field!');
       return;
     }
     if (
       this.fixedDepositForm.get('VoucherNo').value == '' &&
       !this.UserData.AutoVchflag
     ) {
-      this.toaster.warning('Please fill Voucher!');
+      alert('Please fill Voucher!');
       return;
     }
     this.spinner.show();
@@ -346,10 +346,10 @@ export class NewFixedDepositComponent implements OnInit, OnDestroy {
       .subscribe((data) => {
         this.spinner.hide();
         if (!data.Success) {
-          this.toaster.warning(data.Message);
+          alert(data.Message);
           return;
         }
-        this.toaster.success(data.Message);
+        alert(data.Message);
         location.reload();
       });
   }

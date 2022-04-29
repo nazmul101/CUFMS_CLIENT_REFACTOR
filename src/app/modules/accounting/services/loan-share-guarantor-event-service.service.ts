@@ -16,6 +16,7 @@ export class LoanShareGuarantorEventServiceService {
   }
 
   public setShareGuarantorDetails(item:ShareGuarantorDetailsModel):void{
+    console.log('coming here ' , item)
     this.shareGuarantorInfoForm.controls['MemberNo'].setValue(item.MemberNo);
     this.shareGuarantorInfoForm.controls['MemberName'].setValue(item.MemberName);
     this.shareGuarantorInfoForm.controls['ShareAmount'].setValue(item.ShareAmount);

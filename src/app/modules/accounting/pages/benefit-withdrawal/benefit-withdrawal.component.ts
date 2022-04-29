@@ -152,7 +152,7 @@ export class BenefitWithdrawalComponent implements OnInit, OnDestroy {
         this.spinner.hide();
         if (!data.Success) {
           this.interestWithdrawalForm.controls['OldAccountNo'].setValue('');
-          this.toaster.warning(data.Message);
+          alert(data.Message);
           return;
         }
         this.interestWithdrawalForm.controls['MemberNo'].setValue(data.MemNo);
@@ -164,7 +164,7 @@ export class BenefitWithdrawalComponent implements OnInit, OnDestroy {
           .subscribe((data) => {
             this.spinner.hide();
             if (!data.Success) {
-              this.toaster.warning(data.Message);
+              alert(data.Message);
               this.interestWithdrawalForm.controls['MemberNo'].setValue('');
               return;
             }
@@ -205,7 +205,7 @@ export class BenefitWithdrawalComponent implements OnInit, OnDestroy {
       .subscribe((data) => {
         this.spinner.hide();
         if (!data.Success) {
-          this.toaster.warning(data.Message);
+          alert(data.Message);
           this.interestWithdrawalForm.controls['MemberNo'].setValue('');
           return;
         }
@@ -231,7 +231,7 @@ export class BenefitWithdrawalComponent implements OnInit, OnDestroy {
       .subscribe((data) => {
         this.spinner.hide();
         if (!data.Success) {
-          this.toaster.warning(data.Message);
+          alert(data.Message);
           return;
         }
         this.accountDetailsData = data;
@@ -256,7 +256,7 @@ export class BenefitWithdrawalComponent implements OnInit, OnDestroy {
         this.spinner.hide();
         if (!data.Success) {
           this.interestWithdrawalForm.controls['VoucherNo'].setValue('');
-          this.toaster.warning(data.Message);
+          alert(data.Message);
           return;
         }
         document.getElementById(`TransactionTypeCode`).focus();
@@ -289,7 +289,7 @@ export class BenefitWithdrawalComponent implements OnInit, OnDestroy {
       .subscribe((data) => {
         this.spinner.hide();
         if (!data.Success) {
-          this.toaster.warning(data.Message);
+          alert(data.Message);
           return;
         }
         this.detailsData.Transactions = data.Transactions;
@@ -342,7 +342,7 @@ export class BenefitWithdrawalComponent implements OnInit, OnDestroy {
       .subscribe((data) => {
         this.spinner.hide();
         if (!data.Success) {
-          this.toaster.warning(data.Message);
+          alert(data.Message);
           return;
         }
         this.detailsData.Transactions = data.Transactions;
@@ -413,7 +413,7 @@ export class BenefitWithdrawalComponent implements OnInit, OnDestroy {
           this.detailsData.Transactions = r.Transactions;
           this.ReloadTransactions(r.Transactions);
         } else {
-          this.toaster.warning(r.Message);
+          alert(r.Message);
           this.Transactions.removeAt(0);
           fValue.Transactions.forEach((x) => {
             x.TrnAmount = 0;
@@ -425,7 +425,7 @@ export class BenefitWithdrawalComponent implements OnInit, OnDestroy {
 
   onUpdate(): void {
     if (this.interestWithdrawalForm.invalid) {
-      this.toaster.warning('Please fill all the required field!');
+      alert('Please fill all the required field!');
       return;
     }
     this.spinner.show();
@@ -438,7 +438,7 @@ export class BenefitWithdrawalComponent implements OnInit, OnDestroy {
       .subscribe((data) => {
         this.spinner.hide();
         if (!data.Success) {
-          this.toaster.warning(data.Message);
+          alert(data.Message);
           return;
         }
         this.toaster.success(data.Message);

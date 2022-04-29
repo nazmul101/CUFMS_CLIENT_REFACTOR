@@ -9,10 +9,9 @@ import { MobileSmsService } from '../../services/mobile-sms.service';
 @Component({
   selector: 'app-account-ledger-balance-sms-service',
   templateUrl: './account-ledger-balance-sms-service.component.html',
-  styleUrls: ['./account-ledger-balance-sms-service.component.css']
+  styleUrls: ['./account-ledger-balance-sms-service.component.css'],
 })
 export class AccountLedgerBalanceSmsServiceComponent implements OnInit {
-
   accTypeList: any;
   collectorCodeList: any;
   groupNameList: any;
@@ -20,17 +19,17 @@ export class AccountLedgerBalanceSmsServiceComponent implements OnInit {
   accLedgerBalanceSMSForm: FormGroup;
   isDisableCollector: boolean = true;
   isDisableGroup: boolean = true;
-  selectedAccTypeList: any[]=[];
-  showGenerateList:boolean = false;
-  generateList:any[] = [];
-  selectedAccList:number[]=[];
+  selectedAccTypeList: any[] = [];
+  showGenerateList: boolean = false;
+  generateList: any[] = [];
+  selectedAccList: number[] = [];
 
   constructor(
     private mobileSmsService: MobileSmsService,
     private spinner: NgxSpinnerService,
     private toaster: ToastrService,
-    private router: Router,
-  ) { }
+    private router: Router
+  ) {}
 
   ngOnInit(): void {
     this.initializeForm();
@@ -42,7 +41,7 @@ export class AccountLedgerBalanceSmsServiceComponent implements OnInit {
     this.selectedAccList = [];
   }
 
-  initializeForm(){
+  initializeForm() {
     this.accLedgerBalanceSMSForm = new FormGroup({
       CollectorCode: new FormControl('0'),
       GroupName: new FormControl('0'),
@@ -52,149 +51,163 @@ export class AccountLedgerBalanceSmsServiceComponent implements OnInit {
     this.pageLoad();
   }
 
-  pageLoad(){
+  pageLoad() {
     this.spinner.show();
-    this.mobileSmsService.SMSMemberBalanceLedgerPageLoad().pipe(first()).subscribe((x:any)=>{
-      console.log(x);
-      this.accTypeList = x.AccTypeList;
-      this.collectorCodeList = x.CollectorCodeList;
-      this.groupNameList = x.GroupNameList;
-      this.processDate = x.ProcessDate;
-      this.spinner.hide();
-    })
+    this.mobileSmsService
+      .SMSMemberBalanceLedgerPageLoad()
+      .pipe(first())
+      .subscribe((x: any) => {
+        console.log(x);
+        this.accTypeList = x.AccTypeList;
+        this.collectorCodeList = x.CollectorCodeList;
+        this.groupNameList = x.GroupNameList;
+        this.processDate = x.ProcessDate;
+        this.spinner.hide();
+      });
   }
-  changeCheckGroup(){
-    if(this.isDisableGroup==true){
+  changeCheckGroup() {
+    if (this.isDisableGroup == true) {
       this.isDisableGroup = false;
       this.accLedgerBalanceSMSForm.controls['GroupName'].enable();
-    }
-    else{
+    } else {
       this.isDisableGroup = true;
       this.accLedgerBalanceSMSForm.controls['GroupName'].disable();
     }
   }
 
-  changeCheckCollector(){
-    if(this.isDisableCollector==true){
+  changeCheckCollector() {
+    if (this.isDisableCollector == true) {
       this.isDisableCollector = false;
       this.accLedgerBalanceSMSForm.controls['CollectorCode'].enable();
-    }
-    else{
+    } else {
       this.isDisableCollector = true;
       this.accLedgerBalanceSMSForm.controls['CollectorCode'].disable();
     }
   }
 
-  collectorCodeChange(){
-    let selectedCode = this.collectorCodeList.find(x=>x.Id == this.accLedgerBalanceSMSForm.value.CollectorCode);
-    if(selectedCode){
-      this.accLedgerBalanceSMSForm.controls['CollectorCode'].setValue(this.accLedgerBalanceSMSForm.value.CollectorCode);
-      this.mobileSmsService.accLedBalCollectorCodeChangeData(this.accLedgerBalanceSMSForm.value.CollectorCode).pipe(first()).subscribe((x:any)=>{
-        this.groupNameList = x;
-      });
-    }
-    else{
-      this.toaster.error('Please input a valid collector code');
+  collectorCodeChange() {
+    let selectedCode = this.collectorCodeList.find(
+      (x) => x.Id == this.accLedgerBalanceSMSForm.value.CollectorCode
+    );
+    if (selectedCode) {
+      this.accLedgerBalanceSMSForm.controls['CollectorCode'].setValue(
+        this.accLedgerBalanceSMSForm.value.CollectorCode
+      );
+      this.mobileSmsService
+        .accLedBalCollectorCodeChangeData(
+          this.accLedgerBalanceSMSForm.value.CollectorCode
+        )
+        .pipe(first())
+        .subscribe((x: any) => {
+          this.groupNameList = x;
+        });
+    } else {
+      alert('Please input a valid collector code');
       this.accLedgerBalanceSMSForm.controls['CollectorCode'].setValue('0');
     }
   }
 
-  groupCodeChange(){
-    let selectedCode = this.groupNameList.find(x=>x.Id == this.accLedgerBalanceSMSForm.value.GroupName);
-    if(selectedCode){
-      this.accLedgerBalanceSMSForm.controls['GroupName'].setValue(this.accLedgerBalanceSMSForm.value.GroupName);
-    }
-    else{
-      this.toaster.error('Please input a valid Group Name');
+  groupCodeChange() {
+    let selectedCode = this.groupNameList.find(
+      (x) => x.Id == this.accLedgerBalanceSMSForm.value.GroupName
+    );
+    if (selectedCode) {
+      this.accLedgerBalanceSMSForm.controls['GroupName'].setValue(
+        this.accLedgerBalanceSMSForm.value.GroupName
+      );
+    } else {
+      alert('Please input a valid Group Name');
       this.accLedgerBalanceSMSForm.controls['GroupName'].setValue('0');
     }
   }
 
-  changeAccTypeCheck(item:any){
-    if(this.selectedAccTypeList.find(x=>x.Id==item.Id)){
-      this.selectedAccTypeList = this.selectedAccTypeList.filter(x=>x.Id!=item.Id);
-    }
-    else{
+  changeAccTypeCheck(item: any) {
+    if (this.selectedAccTypeList.find((x) => x.Id == item.Id)) {
+      this.selectedAccTypeList = this.selectedAccTypeList.filter(
+        (x) => x.Id != item.Id
+      );
+    } else {
       this.selectedAccTypeList.push(item);
     }
   }
 
-  btnGenerateClick(){
-    if(this.selectedAccTypeList.length==0){
-      this.toaster.error('Please select an account type first!');
-    }else if(this.selectedAccTypeList.length>4){
-      this.toaster.error('More Then Four A/c Type Select');
-    }
-    else{
+  btnGenerateClick() {
+    if (this.selectedAccTypeList.length == 0) {
+      alert('Please select an account type first!');
+    } else if (this.selectedAccTypeList.length > 4) {
+      alert('More Then Four A/c Type Select');
+    } else {
       let data = {
         ProcessDate: this.processDate,
         SelectedAccList: this.selectedAccTypeList,
         CollectorCodeCheck: this.isDisableCollector,
         GroupNameCheck: this.isDisableGroup,
         CollectorCode: this.accLedgerBalanceSMSForm.value.CollectorCode,
-        GroupNameCode: this.accLedgerBalanceSMSForm.value.GroupNameCode
-      }
+        GroupNameCode: this.accLedgerBalanceSMSForm.value.GroupNameCode,
+      };
       this.spinner.show();
-      this.mobileSmsService.AccLedBalSMSGenerate(data).pipe(first()).subscribe((x:any)=>{
-        console.log(x);
-        if(x.Success){
-          this.showGenerateList = true;
-          this.generateList = x.AccBalanceAccountList;
-        }
-        else{
-          this.toaster.error(x.Message);
-        }
-        this.spinner.hide();
-      })
+      this.mobileSmsService
+        .AccLedBalSMSGenerate(data)
+        .pipe(first())
+        .subscribe((x: any) => {
+          console.log(x);
+          if (x.Success) {
+            this.showGenerateList = true;
+            this.generateList = x.AccBalanceAccountList;
+          } else {
+            alert(x.Message);
+          }
+          this.spinner.hide();
+        });
     }
   }
 
-  changeAccCheck(Id:number){
-    if(this.selectedAccList.find(x=>x==Id)){
-      this.selectedAccList = this.selectedAccTypeList.filter(x=>x!=Id);
-    }
-    else{
+  changeAccCheck(Id: number) {
+    if (this.selectedAccList.find((x) => x == Id)) {
+      this.selectedAccList = this.selectedAccTypeList.filter((x) => x != Id);
+    } else {
       this.selectedAccList.push(Id);
     }
   }
 
-  selectAllAcc(){
-    for(var i=0;i<this.generateList.length;i++){
+  selectAllAcc() {
+    for (var i = 0; i < this.generateList.length; i++) {
       this.generateList[i].SelectFlag = true;
       this.selectedAccList.push(this.generateList[i].Id);
     }
   }
-  unselectAllAcc(){
-    for(var i=0;i<this.generateList.length;i++){
+  unselectAllAcc() {
+    for (var i = 0; i < this.generateList.length; i++) {
       this.generateList[i].SelectFlag = false;
     }
     this.selectedAccList = [];
   }
 
-  backBtnClick(){
+  backBtnClick() {
     this.showGenerateList = false;
     this.selectedAccTypeList = [];
   }
 
-  exitPage(){
+  exitPage() {
     this.router.navigate(['accounting/']);
   }
 
-  sendSMSClick(){
-    if(this.selectedAccList.length==0){
-      this.toaster.error('No select member no.');
-    }
-    else{
+  sendSMSClick() {
+    if (this.selectedAccList.length == 0) {
+      alert('No select member no.');
+    } else {
       console.log(this.selectedAccList);
-      this.mobileSmsService.AccLedBalSMSSend(this.selectedAccList).pipe(first()).subscribe((x:any)=>{
-        if(x.Success){
-           this.toaster.success(x.Message);
-           this.ngOnInit();
-        }
-        else{
-          this.toaster.error(x.Message);
-        }
-      })
+      this.mobileSmsService
+        .AccLedBalSMSSend(this.selectedAccList)
+        .pipe(first())
+        .subscribe((x: any) => {
+          if (x.Success) {
+            alert(x.Message);
+            this.ngOnInit();
+          } else {
+            alert(x.Message);
+          }
+        });
     }
   }
 }

@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Passion+One&display=swap');
+@import url("https://fonts.googleapis.com/css2?family=Passion+One&display=swap");
 #Data {
   font-family: Arial, Helvetica, sans-serif;
   border-collapse: collapse;
@@ -17,35 +17,43 @@
   background: url(src\assets\images\loader.gif) top center no-repeat;
 }
 
-
-
-.deposit-account-list-header{
-    color: White;
-    background-color: #000084;
-    font-weight: bold;
-    margin-bottom: 10px;
+.deposit-account-list-header {
+  color: White;
+  background-color: #000084;
+  font-weight: bold;
+  margin-bottom: 10px;
 }
-.gl-help-list-link{
-    color: blue;text-decoration: underline;cursor: pointer;
+.gl-help-list-link {
+  color: blue;
+  text-decoration: underline;
+  cursor: pointer;
 }
 
-.member-no{
-    font-size: 16px;font-weight: bold;
+.member-no {
+  font-size: 16px;
+  font-weight: bold;
 }
 
 button.btn.btn-success {
-    margin-left: 0rem !important;
-    width: 5rem !important;
+  margin-left: 0rem !important;
+  width: 5rem !important;
 }
 button.btn.btn-primary {
-    margin-left: -6rem !important;
-    width: 5rem !important;
+  margin-left: -6rem !important;
+  width: 5rem !important;
 }
 button.btn.btn-danger {
-    margin-left: -19rem !important;
-    width: 5rem !important;
+  margin-left: -19rem !important;
+  width: 5rem !important;
 }
 button#printbtn {
-    margin-left: -12rem !important;
-    width: 5rem !important;
+  margin-left: -12rem !important;
+  width: 5rem !important;
+}
+.card-body {
+  padding-top: 2px !important;
+  padding-bottom: 0px !important;
+}
+.first__part {
+  border: none !important;
 }

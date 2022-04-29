@@ -1,9 +1,9 @@
 <app-accounting-wrapper>
   <form
     [formGroup]="LedgerBalanceReportForm"
-    class="mx-auto mt-1 mt-5 border col-md-7 main-container"
+    class="mx-auto border col-md-7 pb-2"
   >
-    <p class="mt-1 bg-dark title">Ledger Balance Reports</p>
+    <p class="bg-dark title">Ledger Balance Reports</p>
 
     <div class="form-group row">
       <label class="col-md-4 col-form-label">Balance Date</label>
@@ -34,7 +34,7 @@
 
       <div class="col-md-5">
         <select
-          class="form-control"
+          class="form-control pt-0"
           formControlName="AccType"
           (change)="onChangeAccType($event)"
         >
@@ -77,7 +77,7 @@
       <div class="col-md-5">
         <select
           disabled="IsCollectorDisabled"
-          class="form-control"
+          class="form-control pt-0"
           formControlName="Collector"
           (change)="onChangeCollector($event)"
         >
@@ -120,7 +120,7 @@
       <div class="col-md-5">
         <select
           disabled="IsGroupDisabled"
-          class="form-control"
+          class="form-control pt-0"
           formControlName="Group"
           (change)="onChangeGroup($event)"
         >
@@ -152,7 +152,7 @@
       <div class="col-md-8">
         <select
           disabled="IsAccStatusDisabled"
-          class="form-control"
+          class="form-control pt-0"
           formControlName="AccStatus"
         >
           <option value="0">-Select-</option>
@@ -183,7 +183,7 @@
       <div class="col-md-8">
         <select
           disabled="IsMemberStatusDisabled"
-          class="form-control"
+          class="form-control pt-0"
           formControlName="MemberStatus"
         >
           <option value="0">-Select-</option>
@@ -214,7 +214,7 @@
       <div class="col-md-8">
         <select
           disabled="IsGenderDisabled"
-          class="form-control"
+          class="form-control pt-0"
           formControlName="Gender"
         >
           <option value="0">-Select-</option>
@@ -245,7 +245,7 @@
       <div class="col-md-8">
         <select
           disabled="IsBalanceDisabled"
-          class="form-control"
+          class="form-control pt-0"
           formControlName="Balance"
           (change)="onChangeBalanceType($event)"
         >
@@ -333,6 +333,7 @@
     </div>
 
     <div class="form-group row">
+      
       <div class="col-md-3">
         <input
           type="radio"
@@ -341,9 +342,9 @@
           name="rbOldAccNoWise"
           formControlName="rbOldAccNoWise"
         />
-        <label class="col-md-2 col-form-label">OldA/c.No Wise</label>
+        <label class="col-md-10 col-form-label">OldA/c.No Wise</label>
       </div>
-
+      <div class="col-md-1"></div>
       <div class="col-md-3">
         <input
           type="radio"
@@ -351,7 +352,7 @@
           name="rbOldAccNoWise"
           formControlName="rbOldAccNoWise"
         />
-        <label class="col-md-2 col-form-label">Group Wise</label>
+        <label class="col-md-10 col-form-label">Group Wise</label>
       </div>
 
       <div class="col-md-3">
@@ -361,7 +362,7 @@
           name="rbOldAccNoWise"
           formControlName="rbOldAccNoWise"
         />
-        <label class="col-md-2 col-form-label">Member Wise</label>
+        <label class="col-md-10 col-form-label">Member Wise</label>
       </div>
 
 

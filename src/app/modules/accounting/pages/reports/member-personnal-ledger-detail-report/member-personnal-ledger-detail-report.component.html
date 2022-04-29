@@ -1,9 +1,9 @@
 <app-accounting-wrapper>
   <form
     [formGroup]="MemberPersonnalLedgerForm"
-    class="mx-auto mt-1 mt-5 border col-md-7 main-container"
+    class="mx-auto border col-md-7 pb-2"
   >
-    <p class="mt-1 bg-dark title">Member Personal Ledger Report</p>
+    <p class="bg-dark title">Member Personal Ledger Report</p>
 
     <div class="form-group row">
       <label class="col-md-3 col-form-label"
@@ -98,7 +98,7 @@
 
   <div
     *ngIf="accInfoDetails.length != 0 && displayTabularData"
-    class="mx-auto mt-1 mt-5 col-md-12 set-height"
+    class="mx-auto col-md-7 set-height"
   >
     <table id="Data">
       <tr>

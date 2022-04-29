@@ -41,6 +41,9 @@ export class InoperativeOperativeAccountReportComponent implements OnInit {
   isCollectorDisable:boolean=true;
   isGroupDisable:boolean=true;
   chbForGenderDisable:boolean=true;
+  CollectorDDlName:any;
+  AccDDlName:any;
+  GroupDDlName:any;
   InoperativeOperativeForm: FormGroup;
 
   constructor(
@@ -53,7 +56,7 @@ export class InoperativeOperativeAccountReportComponent implements OnInit {
     private router: Router,
     private inoperativeOperativeReportService:InoperativeOperativeReportService
   ) { 
-    this.reportModel.ReportName = 'Your Report Name';
+    this.reportModel.ReportName = 'rptCSInoperativeAndOperativeReport';
     this.reportModel.Values = [];
   }
 
@@ -64,7 +67,7 @@ export class InoperativeOperativeAccountReportComponent implements OnInit {
    
     this.InoperativeOperativeForm = new FormGroup({
       
-      InoperativeRb:new FormControl('0'),
+      InoperativeRb:new FormControl('1'),
       AccNameInput:new FormControl(''),
       AccountDdl:new FormControl('0'),
       CollectorChb:new FormControl('0'),
@@ -133,35 +136,56 @@ export class InoperativeOperativeAccountReportComponent implements OnInit {
   }
   public AccInput()
   {
+
     this.InoperativeOperativeForm.controls['AccountDdl'].setValue(this.InoperativeOperativeForm.value.AccNameInput)
+    let selectedCode = this.pageLoadModel.AllAccountDropdown.find(x=> x.Id == this.InoperativeOperativeForm.value.AccNameInput);
+    this.AccDDlName=selectedCode.Description;
  
   }
 
   public AccDDLChange()
   {
+
    this.InoperativeOperativeForm.controls['AccNameInput'].setValue(this.InoperativeOperativeForm.value.AccountDdl)
+    let selectedCode = this.pageLoadModel.AllAccountDropdown.find(x=> x.Id == this.InoperativeOperativeForm.value.AccNameInput);
+    this.AccDDlName=selectedCode.Description;
+    console.log("AccName:",this.AccDDlName)
   }
  
   public GroupInputChange()
   {
+
    this.InoperativeOperativeForm.controls['AllGroupDdl'].setValue(this.InoperativeOperativeForm.value.GroupNameInput)
   }
   public GroupDDLOptChange()
   {
+
    this.InoperativeOperativeForm.controls['GroupNameInput'].setValue(this.InoperativeOperativeForm.value.AllGroupDdl)
+   let selectedCode = this.pageLoadModel.AllGroupDropdown.find(x=> x.Id == this.InoperativeOperativeForm.value.GroupNameInput);
+   this.GroupDDlName=selectedCode.Description;
   }
   public CollectorCodeChange()
   {
+
     this.InoperativeOperativeForm.controls['CollectorCodeDdl'].setValue(this.InoperativeOperativeForm.value.CollectorCodeInput)
+    let selectedCode = this.pageLoadModel.AllCollectorDropdown.find(x=> x.Id == this.InoperativeOperativeForm.value.CollectorCodeInput);
+    this.CollectorDDlName=selectedCode.Description;
   }
   public CollectorCodeDDLChange()
   {
+
     this.InoperativeOperativeForm.controls['CollectorCodeInput'].setValue(this.InoperativeOperativeForm.value.CollectorCodeDdl)
+    let selectedCode = this.pageLoadModel.AllCollectorDropdown.find(x=> x.Id == this.InoperativeOperativeForm.value.CollectorCodeInput);
+    this.CollectorDDlName=selectedCode.Description;
   }
 
 
   public getReportToken = () => {
-
+   if(this.InoperativeOperativeForm.value.AccNameInput=="")
+   {
+     alert("Please Select Account Type!")
+     return;
+   }
     this.spinner.show();
     this.setParameter();
     this.displayIFrame = true;
@@ -187,22 +211,88 @@ export class InoperativeOperativeAccountReportComponent implements OnInit {
     // this.reportModel.Values.push(
     //   new ReportKeyValue('fDate1', this.fromDate1)
     // );
+    if(fValue.OldAcWiseChb==false)
+    {
+      this.reportModel.Values.push(
+        new ReportKeyValue('oldAccWise', '0')
+      );
+    }
+    else{
+      this.reportModel.Values.push(
+        new ReportKeyValue('oldAccWise', '1')
+      );
+    }
 
+
+    if(fValue.CollectorCodeInput=="")
+    {
+      this.reportModel.Values.push(
+        new ReportKeyValue('CollectorCode', '0')
+      );
+  
+      this.reportModel.Values.push(
+        new ReportKeyValue('CollectorName','All')
+      );
+    }
+    else{
+      this.reportModel.Values.push(
+        new ReportKeyValue('CollectorCode', fValue.CollectorCodeInput)
+      );
+  
+      this.reportModel.Values.push(
+        new ReportKeyValue('CollectorName',this.CollectorDDlName)
+      );
+  
+    }
+
+    if(fValue.GroupNameInput=="")
+    {
+      this.reportModel.Values.push(
+        new ReportKeyValue('GroupCode', '0')
+      );
+      this.reportModel.Values.push(
+        new ReportKeyValue('GroupName',"All")
+      );
+    }
+    else{
+      this.reportModel.Values.push(
+        new ReportKeyValue('GroupCode', fValue.GroupNameInput)
+      );
+      this.reportModel.Values.push(
+        new ReportKeyValue('GroupName',this.GroupDDlName)
+      );
+    }
+
+
+
+
+    this.reportModel.Values.push(
+      new ReportKeyValue('AccCode', fValue.AccNameInput)
+    );
+    this.reportModel.Values.push(
+      new ReportKeyValue('AccName',this.AccDDlName)
+    );
+    this.reportModel.Values.push(
+      new ReportKeyValue('InOperativeBtn',fValue.InoperativeRb)
+    );
+
+    this.reportModel.Values.push(
+      new ReportKeyValue('FromDate',fValue.IssueFromDate)
+    );
+    this.reportModel.Values.push(
+      new ReportKeyValue('ToDate',fValue.IssueToDate)
+    );
+    
 
     console.log(this.reportModel.Values);
   }
   
-    private setIframe=(x:any)=>{
-      var frame = document.querySelector('iframe');
-      frame.contentWindow.postMessage("message", '*');
-  
-      var iFramePath =environment.reportUrl + 'id=' + x.id +'&token=' + x.token;
-  
-      this.iFrameUrl = this.sanitizer.bypassSecurityTrustResourceUrl(
-        iFramePath
-      );
-    }
+  private setIframe = (x: any) => {
 
+    var iFramePath = environment.reportUrl + 'id=' + x.id + '&token=' + x.token;
+
+   window.open(iFramePath,"_blank");
+  }
 
     exitPage(){
       this.router.navigate(['accounting/']);

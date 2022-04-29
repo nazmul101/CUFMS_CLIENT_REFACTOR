@@ -86,7 +86,7 @@ export class AccountToAccountBalanceTransferComponent implements OnInit {
   selectFromAccountTypeChangeHandler = (e)=>{
     this.FromAccType = e.target.value
     if(this.FromAccType == this.ToAccType && this.FromAccType!='0'){
-      this.toastr.warning("Invalid Account Type!", "Warning");
+      alert("Invalid Account Type!");
         this.initializeForm();
         return;
     }
@@ -99,7 +99,7 @@ export class AccountToAccountBalanceTransferComponent implements OnInit {
     this.AccountingService.GetGLDebitCode(+this.FromAccType).pipe(first()).subscribe((x: any) => {
       this.spinner.hide();
       if (x.GLCode == null) {
-        this.toastr.warning("Account Not In File!", "Warning");
+        alert("Account Not In File!");
         // this.initializeForm();
         return;
       } else {
@@ -117,7 +117,7 @@ export class AccountToAccountBalanceTransferComponent implements OnInit {
   selectToAccountTypeChangeHandler = (e)=>{
     this.ToAccType = e.target.value
     if(this.FromAccType == this.ToAccType && this.ToAccType!='0'){
-      this.toastr.warning("Invalid Account Type!", "Warning");
+      alert("Invalid Account Type!");
         this.initializeForm();
         return;
     }
@@ -129,7 +129,7 @@ export class AccountToAccountBalanceTransferComponent implements OnInit {
     this.AccountingService.GetGLDebitCode(+this.ToAccType).pipe(first()).subscribe((x: any) => {
       this.spinner.hide();
       if (x.GLCode == null) {
-        this.toastr.warning("Account Not In File!", "Warning");
+        alert("Account Not In File!");
         // this.initializeForm();
         return;
       } else {
@@ -147,7 +147,7 @@ export class AccountToAccountBalanceTransferComponent implements OnInit {
 
   ProcessHandler = () =>{
     if (!this.FromAccType || !this.ToAccType) {
-      this.toastr.warning("Please Select Account Type!", "Warning");
+      alert("Please Select Account Type!");
       return;
     }
     this.spinner.show();
@@ -164,7 +164,7 @@ export class AccountToAccountBalanceTransferComponent implements OnInit {
     this.AccountingService.ProcessAccountBalanceTransfer(ProcerssData).pipe(first()).subscribe((x: any) => {
       console.log('x',x)
       if(x==1){
-        this.toastr.success("Process Done !", "Success");
+        alert("Process Done !");
       }
 
       this.spinner.hide();
@@ -176,7 +176,7 @@ export class AccountToAccountBalanceTransferComponent implements OnInit {
   PostHandler = () =>{
     let FormData = this.AccountBalanceTransfer.value;
     if (!this.FromAccType || !this.ToAccType) {
-      this.toastr.warning("Please Select Account Type!", "Warning");
+      alert("Please Select Account Type!");
       return;
     }
     this.spinner.show();
@@ -192,11 +192,11 @@ export class AccountToAccountBalanceTransferComponent implements OnInit {
       if(x.Success==true){
         this.initializeForm();
         console.log('x',x)
-        this.toastr.success("Transaction Succesfully done !", "Success");
+        alert("Transaction Succesfully done !");
         this.spinner.hide();
         return;
       }
-      this.toastr.error("Transaction error !", "Error");
+      alert("Transaction error !");
       this.spinner.hide();
     }, err => {
       this.spinner.hide();
@@ -206,7 +206,7 @@ export class AccountToAccountBalanceTransferComponent implements OnInit {
   ReverseHandler = () =>{
     let FormData = this.AccountBalanceTransfer.value;
     if (!FormData.VoucherNo) {
-      this.toastr.warning("Please Insert Member No!", "Warning");
+      alert("Please Insert Member No!");
       return;
     }
     this.spinner.show();
@@ -219,11 +219,11 @@ export class AccountToAccountBalanceTransferComponent implements OnInit {
       if(x==1){
         this.initializeForm();
         console.log('x',x)
-        this.toastr.success("Transaction Reversed !", "Success");
+        alert("Transaction Reversed !");
         this.spinner.hide();
         return;
       }
-      this.toastr.error("Transaction Reversed didn\'t complete!", "Error");
+      alert("Transaction Reversed didn\'t complete!");
       this.spinner.hide();
     }, err => {
       this.spinner.hide();

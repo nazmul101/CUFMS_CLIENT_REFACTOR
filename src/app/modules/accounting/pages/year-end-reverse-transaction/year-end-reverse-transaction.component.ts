@@ -9,21 +9,20 @@ import { YearEndService } from '../../services/year-end.service';
 @Component({
   selector: 'app-year-end-reverse-transaction',
   templateUrl: './year-end-reverse-transaction.component.html',
-  styleUrls: ['./year-end-reverse-transaction.component.css']
+  styleUrls: ['./year-end-reverse-transaction.component.css'],
 })
 export class YearEndReverseTransactionComponent implements OnInit {
-
   YEReverseTrnForm: FormGroup;
   showOk: boolean = false;
   showDelete: boolean = false;
   searchBtnDis: boolean = true;
-  DataList:any[]=[];
+  DataList: any[] = [];
   constructor(
     private yearEndService: YearEndService,
     private spinner: NgxSpinnerService,
     private toastr: ToastrService,
-    private router: Router,
-  ) { }
+    private router: Router
+  ) {}
 
   ngOnInit(): void {
     this.initializeForm();
@@ -33,71 +32,90 @@ export class YearEndReverseTransactionComponent implements OnInit {
     this.DataList = [];
   }
 
-  initializeForm(){
+  initializeForm() {
     this.YEReverseTrnForm = new FormGroup({
-      VoucherNo: new FormControl(""),
-      CtrlTrnDate: new FormControl(""),
+      VoucherNo: new FormControl(''),
+      CtrlTrnDate: new FormControl(''),
     });
     this.inputLoadData();
   }
-  inputLoadData(){
+  inputLoadData() {
     this.spinner.show();
-    this.yearEndService.YERevTrnPageLoad().pipe(first()).subscribe((x: any) => {
-      this.spinner.hide();
-      this.showOk = x.ShowOk;
-      this.YEReverseTrnForm.controls['CtrlTrnDate'].setValue(x.CtrlTrnDate);
-    }, err => {
-      this.spinner.hide();
-    })
-    if(this.showOk==true){
+    this.yearEndService
+      .YERevTrnPageLoad()
+      .pipe(first())
+      .subscribe(
+        (x: any) => {
+          this.spinner.hide();
+          this.showOk = x.ShowOk;
+          this.YEReverseTrnForm.controls['CtrlTrnDate'].setValue(x.CtrlTrnDate);
+        },
+        (err) => {
+          this.spinner.hide();
+        }
+      );
+    if (this.showOk == true) {
       this.YEReverseTrnForm.controls['VoucherNo'].disable();
       this.searchBtnDis = false;
     }
   }
-  exitPage(){
+  exitPage() {
     this.router.navigate(['accounting/']);
   }
-  onSearch(){
-    if(this.YEReverseTrnForm.value.VoucherNo==""){
-      this.toastr.error("Please input the voucher no.", "Error");
-    }
-    else{
+  onSearch() {
+    if (this.YEReverseTrnForm.value.VoucherNo == '') {
+      alert('Please input the voucher no.');
+    } else {
       console.log(this.YEReverseTrnForm.value);
-      this.yearEndService.YERevTrnSearchVoucher(this.YEReverseTrnForm.value.VoucherNo, this.YEReverseTrnForm.value.CtrlTrnDate).pipe(first()).subscribe((x: any) => {
-        this.spinner.hide();
-        console.log(x);
-        if(x.Success==false){
-          this.toastr.error(x.Message, "Error");
-          this.YEReverseTrnForm.controls['VoucherNo'].setValue('');
-        }
-        else{
-          console.log(x);
-          for(var i=0;i<x.TransactionList.length;i++)
-          {
-            this.DataList.push(x.TransactionList[i]);
+      this.yearEndService
+        .YERevTrnSearchVoucher(
+          this.YEReverseTrnForm.value.VoucherNo,
+          this.YEReverseTrnForm.value.CtrlTrnDate
+        )
+        .pipe(first())
+        .subscribe(
+          (x: any) => {
+            this.spinner.hide();
+            console.log(x);
+            if (x.Success == false) {
+              this.toastr.error(x.Message, 'Error');
+              this.YEReverseTrnForm.controls['VoucherNo'].setValue('');
+            } else {
+              console.log(x);
+              for (var i = 0; i < x.TransactionList.length; i++) {
+                this.DataList.push(x.TransactionList[i]);
+              }
+              this.showDelete = true;
+            }
+          },
+          (err) => {
+            this.spinner.hide();
           }
-          this.showDelete = true;
-        }
-      }, err => {
-        this.spinner.hide();
-      })
+        );
     }
   }
-  onDelete(){
-    if(confirm("Are you you want to Delete information?")){
-      this.yearEndService.YERevTrnDeleteData(this.YEReverseTrnForm.value.VoucherNo, this.YEReverseTrnForm.value.CtrlTrnDate).pipe(first()).subscribe((x: any) => {
-        this.spinner.hide();
-        if(x.Success==false){
-          this.toastr.error(x.Message, "Error");
-        }
-        else{
-          this.toastr.success(x.Message, "Success");
-          this.ngOnInit();
-        }
-      }, err => {
-        this.spinner.hide();
-      })
+  onDelete() {
+    if (confirm('Are you you want to Delete information?')) {
+      this.yearEndService
+        .YERevTrnDeleteData(
+          this.YEReverseTrnForm.value.VoucherNo,
+          this.YEReverseTrnForm.value.CtrlTrnDate
+        )
+        .pipe(first())
+        .subscribe(
+          (x: any) => {
+            this.spinner.hide();
+            if (x.Success == false) {
+              alert(x.Message);
+            } else {
+              alert(x.Message);
+              this.ngOnInit();
+            }
+          },
+          (err) => {
+            this.spinner.hide();
+          }
+        );
     }
   }
-
 }

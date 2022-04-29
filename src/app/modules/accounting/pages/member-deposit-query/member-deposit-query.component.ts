@@ -17,15 +17,18 @@ import {
   DepositQueryDataModel,
   DepositQueryInputHelp,
   IDepositQueryTransactionModel,
-  OldMemberViewModel
+  OldMemberViewModel,
 } from '../../models/deposit-query.model';
-import { UserInfo } from 'src/app/Models/Common.model'
+import { UserInfo } from 'src/app/Models/Common.model';
 import { Store, select } from '@ngrx/store';
 import { getUserInfo } from 'src/app/selector/user.selectors';
 import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
 import { ReportCommonService } from 'src/app/services/report-common.service';
 import { ActivatedRoute, Router } from '@angular/router';
-import { ReportCommonModel, ReportKeyValue } from 'src/app/Models/report-common.model';
+import {
+  ReportCommonModel,
+  ReportKeyValue,
+} from 'src/app/Models/report-common.model';
 import { environment } from 'src/environments/environment';
 
 @Component({
@@ -36,7 +39,7 @@ import { environment } from 'src/environments/environment';
 export class MemberDepositQueryComponent implements OnInit, OnDestroy {
   depositQueryForm: FormGroup;
   UserData: UserInfo;
-  private reportModel: ReportCommonModel=new ReportCommonModel();
+  private reportModel: ReportCommonModel = new ReportCommonModel();
   ApplicationNoReject: any;
   iFrameUrl: SafeResourceUrl;
   displayIFrame = false;
@@ -54,18 +57,18 @@ export class MemberDepositQueryComponent implements OnInit, OnDestroy {
     private spinner: NgxSpinnerService,
     private store: Store,
     private sanitizer: DomSanitizer,
-    private aService:ReportCommonService,
+    private aService: ReportCommonService,
     private route: ActivatedRoute,
-    private router: Router,
-  )     {
-    this.reportModel.ReportName="rptCSDepositQueryTransaction";
-    this.reportModel.Values=[];
-  };
+    private router: Router
+  ) {
+    this.reportModel.ReportName = 'rptCSDepositQueryTransaction';
+    this.reportModel.Values = [];
+  }
 
   ngOnInit(): void {
-    this.store.pipe(select(getUserInfo)).subscribe((userInfo: UserInfo)=>{
-      this.UserData = userInfo
-    })
+    this.store.pipe(select(getUserInfo)).subscribe((userInfo: UserInfo) => {
+      this.UserData = userInfo;
+    });
     this.initializeForm();
     this.getInputHelp();
   }
@@ -80,7 +83,7 @@ export class MemberDepositQueryComponent implements OnInit, OnDestroy {
       IsCashDeposit: new FormControl('true'),
       AccountTypeCode: new FormControl(''),
       AccountTypeId: new FormControl('0'),
-      MemberName:new FormControl(''),
+      MemberName: new FormControl(''),
       OldAccountNo: new FormControl(''),
       ManualAccountNo: new FormControl(''),
       CorrAccountNo: new FormControl(''),
@@ -118,7 +121,7 @@ export class MemberDepositQueryComponent implements OnInit, OnDestroy {
         this.spinner.hide();
         if (!data.Success) {
           this.depositQueryForm.controls['OldAccountNo'].setValue('');
-          this.toaster.warning(data.Message);
+          alert(data.Message);
           return;
         }
         this.depositQueryForm.controls['MemberNo'].setValue(data.MemNo);
@@ -140,7 +143,7 @@ export class MemberDepositQueryComponent implements OnInit, OnDestroy {
             );
             this.ReloadTransactions(data.Transactions);
             if (!data.Success) {
-              this.toaster.warning(data.Message);
+              alert(data.Message);
             }
           });
       });
@@ -165,7 +168,7 @@ export class MemberDepositQueryComponent implements OnInit, OnDestroy {
         );
         this.ReloadTransactions(data.Transactions);
         if (!data.Success) {
-          this.toaster.warning(data.Message);
+          alert(data.Message);
         }
       });
   }
@@ -180,7 +183,7 @@ export class MemberDepositQueryComponent implements OnInit, OnDestroy {
         this.spinner.hide();
         if (!data.Success) {
           this.depositQueryForm.controls['VoucherNo'].setValue('');
-          this.toaster.warning(data.Message);
+          alert(data.Message);
         }
       });
   }
@@ -254,7 +257,7 @@ export class MemberDepositQueryComponent implements OnInit, OnDestroy {
       .pipe(takeUntil(this.destroy$))
       .subscribe((r) => {
         if (!r.Success) {
-          this.toaster.warning(r.Message);
+          alert(r.Message);
         }
         this.spinner.hide();
         this.transactionList = r.Transactions;
@@ -264,7 +267,7 @@ export class MemberDepositQueryComponent implements OnInit, OnDestroy {
 
   onCreate(): void {
     if (this.depositQueryForm.invalid) {
-      this.toaster.warning('Please fill all the required field!');
+      alert('Please fill all the required field!');
       return;
     }
     this.spinner.show();
@@ -277,10 +280,10 @@ export class MemberDepositQueryComponent implements OnInit, OnDestroy {
       .subscribe((data) => {
         this.spinner.hide();
         if (!data.Success) {
-          this.toaster.warning(data.Message);
+          alert(data.Message);
           return;
         }
-        this.toaster.success(data.Message);
+        alert(data.Message);
         location.reload();
       });
   }
@@ -289,9 +292,7 @@ export class MemberDepositQueryComponent implements OnInit, OnDestroy {
     location.reload();
   }
 
-
   public getReportToken = () => {
-
     this.spinner.show();
     this.setParameter();
     this.displayIFrame = true;
@@ -313,23 +314,18 @@ export class MemberDepositQueryComponent implements OnInit, OnDestroy {
   private setParameter(): void {
     var fValue = this.depositQueryForm.value;
     this.reportModel.Values = [];
-    console.log("PushedVaalue:",fValue.MemberNo)
+    console.log('PushedVaalue:', fValue.MemberNo);
     this.reportModel.Values.push(
-      new ReportKeyValue('MemberNo',fValue.MemberNo),
-
+      new ReportKeyValue('MemberNo', fValue.MemberNo)
     );
-
   }
 
-    private setIframe=(x:any)=>{
+  private setIframe = (x: any) => {
+    var iFramePath = environment.reportUrl + 'id=' + x.id + '&token=' + x.token;
+    window.open(iFramePath, '_blank');
+  };
 
-      var iFramePath =environment.reportUrl + 'id=' + x.id +'&token=' + x.token;
-      window.open(iFramePath,"_blank");
-    }
-
-
-    exitPage(){
-      this.router.navigate(['accounting/']);
-    }
-
+  exitPage() {
+    this.router.navigate(['accounting/']);
+  }
 }

@@ -12,7 +12,7 @@ import {
   AutoManualInputHelp,
   ManualInsertModel,
   MemberDetailsDataModel,
-  ManualPostTranModel
+  ManualPostTranModel,
 } from '../../models/auto-manual-transaction.model';
 import { takeUntil } from 'rxjs/operators';
 import { AutoManualService } from 'src/app/services/auto-manual-transaction.service';
@@ -20,7 +20,10 @@ import { SelectListFilter } from 'src/app/filters/select-list-filter';
 import { IApplicationCommonModel } from 'src/app/Models/Common.model';
 import { DomSanitizer } from '@angular/platform-browser';
 import { Store, select } from '@ngrx/store';
-import { ReportCommonModel, ReportKeyValue } from 'src/app/Models/report-common.model';
+import {
+  ReportCommonModel,
+  ReportKeyValue,
+} from 'src/app/Models/report-common.model';
 import { getCommonData } from 'src/app/selector/user.selectors';
 import { ReportCommonService } from 'src/app/services/report-common.service';
 import { environment } from 'src/environments/environment';
@@ -45,16 +48,18 @@ export class AutoManualTransactionComponent implements OnInit {
     private pService: AutoManualService,
     private store: Store,
     private sanitizer: DomSanitizer,
-    private aService: ReportCommonService,
+    private aService: ReportCommonService
   ) {}
 
   ngOnInit(): void {
     this.initializeForm();
     this.getInputHelp();
-    this.store.pipe(select(getCommonData)).subscribe((cData: IApplicationCommonModel)=>{
-      this.commonData = cData;
-      console.log(cData);
-    })
+    this.store
+      .pipe(select(getCommonData))
+      .subscribe((cData: IApplicationCommonModel) => {
+        this.commonData = cData;
+        console.log(cData);
+      });
   }
 
   ngOnDestroy(): void {
@@ -114,7 +119,7 @@ export class AutoManualTransactionComponent implements OnInit {
         !this.AutoManualTransferForm.get('AccountTypeId').value ||
         !this.AutoManualTransferForm.get('AccountTypeCode').value
       ) {
-        this.toaster.warning('Please select account type');
+        alert('Please select account type');
         return false;
       }
     }
@@ -138,7 +143,9 @@ export class AutoManualTransactionComponent implements OnInit {
       .GetGlCode(value)
       .pipe(takeUntil(this.destroy$))
       .subscribe((data) => {
-        this.AutoManualTransferForm.controls['GLCode'].setValue(data.Description);
+        this.AutoManualTransferForm.controls['GLCode'].setValue(
+          data.Description
+        );
         this.spinner.hide();
       });
   }
@@ -155,7 +162,7 @@ export class AutoManualTransactionComponent implements OnInit {
       .subscribe((data) => {
         this.spinner.hide();
         if (!data.Success) {
-          this.toaster.warning(data.Message);
+          alert(data.Message);
           this.AutoManualTransferForm.controls['MemberNo'].setValue('');
           return;
         }
@@ -231,7 +238,7 @@ export class AutoManualTransactionComponent implements OnInit {
       .pipe(takeUntil(this.destroy$))
       .subscribe((data) => {
         if (!data.Success) {
-          this.toaster.warning(data.Message);
+          alert(data.Message);
           return;
         }
         this.spinner.hide();
@@ -245,59 +252,62 @@ export class AutoManualTransactionComponent implements OnInit {
       .pipe(takeUntil(this.destroy$))
       .subscribe((data) => {
         if (!data.Success) {
-          this.toaster.warning(data.Message);
+          alert(data.Message);
           return;
         }
         this.spinner.hide();
       });
   }
 
-
   public setParameter1(): void {
     this.reportModel.Values = [];
-    let selectedCode = this.inputHelpData.AccountTypeList.find(x=>x.Id==this.AutoManualTransferForm.value.SelectedAccountType);
-    var num = (this.AutoManualTransferForm.value.TransactionId!='0')?0:1;
+    let selectedCode = this.inputHelpData.AccountTypeList.find(
+      (x) => x.Id == this.AutoManualTransferForm.value.SelectedAccountType
+    );
+    var num = this.AutoManualTransferForm.value.TransactionId != '0' ? 0 : 1;
     var selectedIndex2 = this.AutoManualTransferForm.value.Deduct;
-    var str1='', str2='';
-    if (num == 0)
-    {
-      str1 = "Manual Auto Debit Transaction for " + selectedCode.Description + " - " + selectedCode.Id;
-      str2 = selectedIndex2 != '0' ? "Deduct Account Balance < Trnsaction Amount - Yes" : "Deduct Account Balance < Trnsaction Amount - No";
-    }
-    else
-    {
-      str1 = "Manual Auto Credit Transaction for " + selectedCode.Description + " - " + selectedCode.Id;
-      str2 = "";
+    var str1 = '',
+      str2 = '';
+    if (num == 0) {
+      str1 =
+        'Manual Auto Debit Transaction for ' +
+        selectedCode.Description +
+        ' - ' +
+        selectedCode.Id;
+      str2 =
+        selectedIndex2 != '0'
+          ? 'Deduct Account Balance < Trnsaction Amount - Yes'
+          : 'Deduct Account Balance < Trnsaction Amount - No';
+    } else {
+      str1 =
+        'Manual Auto Credit Transaction for ' +
+        selectedCode.Description +
+        ' - ' +
+        selectedCode.Id;
+      str2 = '';
     }
     this.reportModel.Values.push(
-      new ReportKeyValue('CommonNo1', this.AutoManualTransferForm.value.BranchId)
+      new ReportKeyValue(
+        'CommonNo1',
+        this.AutoManualTransferForm.value.BranchId
+      )
     );
     this.reportModel.Values.push(
       new ReportKeyValue('CommonNo2', selectedCode.Id.toString())
     );
-    this.reportModel.Values.push(
-      new ReportKeyValue('CommonName1', str1)
-    );
-    this.reportModel.Values.push(
-      new ReportKeyValue('CommonName2', str2)
-    );
+    this.reportModel.Values.push(new ReportKeyValue('CommonName1', str1));
+    this.reportModel.Values.push(new ReportKeyValue('CommonName2', str2));
     this.reportModel.Values.push(
       new ReportKeyValue('CommonNo3', num.toString())
     );
-    if (this.AutoManualTransferForm.value.OrderByOldAccNo){
-      this.reportModel.Values.push(
-        new ReportKeyValue('CommonNo4', "1")
-      );
-    }
-    else{
-      this.reportModel.Values.push(
-        new ReportKeyValue('CommonNo4', "0")
-      );
+    if (this.AutoManualTransferForm.value.OrderByOldAccNo) {
+      this.reportModel.Values.push(new ReportKeyValue('CommonNo4', '1'));
+    } else {
+      this.reportModel.Values.push(new ReportKeyValue('CommonNo4', '0'));
     }
     this.reportModel.ReportName = 'rptCsManualAutoTransaction';
     this.getReportToken();
   }
-
 
   public getReportToken = () => {
     this.spinner.show();
@@ -316,11 +326,8 @@ export class AutoManualTransactionComponent implements OnInit {
       );
   };
   private setIframe = (x: any) => {
-
     var iFramePath = environment.reportUrl + 'id=' + x.id + '&token=' + x.token;
 
-    window.open(iFramePath,"_blank");
+    window.open(iFramePath, '_blank');
   };
-
-
 }

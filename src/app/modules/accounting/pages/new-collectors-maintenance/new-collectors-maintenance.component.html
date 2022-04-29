@@ -1,12 +1,11 @@
 <app-accounting-wrapper>
-  <form
-    [formGroup]="CollectorsCodeForm"
-    class="mx-auto mt-3 border col-md-10 main-container"
-  >
-    <p class="bg-dark title">Collector Code Maintenance</p>
+  <form [formGroup]="CollectorsCodeForm" class="mx-auto border col-md-10 pb-3">
+    <p class="bg-primary text-center text-light bg-secondary title">
+      Collector Code Maintenance
+    </p>
     <div class="form-row mx-auto">
       <label class="col-md-2">Collector No :</label>
-      <div class="form-group col-md-4">
+      <div class="form-group col-md-3">
         <input
           type="text"
           class="form-control"
@@ -19,7 +18,7 @@
       <div class="form-group col-md-2">
         <select
           formControlName="Collectordesc"
-          class="form-control pt-1 ml-2"
+          class="form-control pt-1"
           (change)="selectChangeHandler($event)"
         >
           <option value="0">-Select-</option>
@@ -31,7 +30,7 @@
     </div>
     <div class="form-row">
       <label for="inputDesc" class="col-md-2">Collector Name:</label>
-      <div class="pl-2 form-group col-md-4">
+      <div class="pl-2 form-group col-md-5">
         <input
           type="text"
           formControlName="CollectorName"
@@ -42,7 +41,7 @@
     </div>
     <div class="form-row">
       <label for="inputDesc" class="col-md-2">National ID No:</label>
-      <div class="pl-2 form-group col-md-4">
+      <div class="pl-2 form-group col-md-5">
         <input
           type="text"
           formControlName="NationalIdNo"
@@ -53,7 +52,7 @@
     </div>
     <div class="form-row">
       <label for="inputDesc" class="col-md-2">Address Line1:</label>
-      <div class="pl-2 form-group col-md-4">
+      <div class="pl-2 form-group col-md-5">
         <input
           type="text"
           formControlName="AddressL1"
@@ -64,7 +63,7 @@
     </div>
     <div class="form-row">
       <label for="inputDesc" class="col-md-2">Address Line2:</label>
-      <div class="pl-2 form-group col-md-4">
+      <div class="pl-2 form-group col-md-5">
         <input
           type="text"
           formControlName="AddressL2"
@@ -75,7 +74,7 @@
     </div>
     <div class="form-row">
       <label for="inputDesc" class="col-md-2">Address Line3:</label>
-      <div class="pl-2 form-group col-md-4">
+      <div class="pl-2 form-group col-md-5">
         <input
           type="text"
           formControlName="AddressL3"
@@ -86,10 +85,10 @@
     </div>
     <div class="form-row">
       <label for="inputDesc" class="mt-1 col-md-2">Division:</label>
-      <div class="pl-2 form-group col-md-4">
+      <div class="pl-2 form-group col-md-2">
         <select
           formControlName="Division"
-          class="form-control pt-1 "
+          class="form-control pt-1"
           (change)="sentDiviCode()"
         >
           <option *ngFor="let item of divisionList" [value]="item.DivisionCode">
@@ -98,8 +97,8 @@
         </select>
       </div>
 
-      <label for="inputDesc" class="ml-3 mt-1 col-md-1">District:</label>
-      <div class="form-group col-md-3">
+      <label for="inputDesc" class="ml-5 mt-1 ">District:</label>
+      <div class="form-group col-md-2 ml-3">
         <select
           formControlName="District"
           class="form-control pt-1"
@@ -126,8 +125,8 @@
           </option>
         </select>
       </div>
-      <label for="inputDesc" class="ml-3 mt-1 col-md-1">Thana:</label>
-      <div class="form-group col-md-2">
+      <label for="inputDesc" class="mt-1 ml-5">Thana:</label>
+      <div class="form-group col-md-2 ml-4">
         <select formControlName="Thana" class="form-control pt-1">
           <option value="0">-Select-</option>
           <option *ngFor="let item of thanaList" [value]="item.ThanaCode">
@@ -139,7 +138,7 @@
 
     <div class="form-row">
       <label for="inputDesc" class="col-md-2">Telephone No:</label>
-      <div class="pl-2 form-group col-md-4">
+      <div class="pl-2 form-group col-md-5">
         <input
           type="text"
           formControlName="TelephoneNo"
@@ -150,7 +149,7 @@
     </div>
     <div class="form-row">
       <label for="inputDesc" class="col-md-2">Mobile No:</label>
-      <div class="pl-2 form-group col-md-4">
+      <div class="pl-2 form-group col-md-5">
         <input
           type="text"
           formControlName="MobileNo"
@@ -162,7 +161,7 @@
 
     <div class="form-row">
       <label for="inputDesc" class="col-md-2">Fax:</label>
-      <div class="pl-2 form-group col-md-4">
+      <div class="pl-2 form-group col-md-5">
         <input
           type="text"
           formControlName="Fax"
@@ -173,7 +172,7 @@
     </div>
     <div class="form-row">
       <label for="inputDesc" class="col-md-2">E-mail:</label>
-      <div class="pl-2 form-group col-md-4">
+      <div class="pl-2 form-group col-md-5">
         <input
           type="text"
           formControlName="email"
@@ -183,13 +182,13 @@
       </div>
     </div>
 
-    <div class="col-md-8 mx-auto mt-2">
-      <button type="button" class="btn mt-3" (click)="saveOrUpdate()">
+    <div class="col-md-6 mt-2 buttons">
+      <button type="button" class="btn btn_1" (click)="saveOrUpdate()">
         {{ submitButtonText }}
       </button>
       <button
         type="button"
-        class="btn mt-3 ml-5"
+        class="btn ml-5"
         (click)="getTableReportData()"
       >
         View

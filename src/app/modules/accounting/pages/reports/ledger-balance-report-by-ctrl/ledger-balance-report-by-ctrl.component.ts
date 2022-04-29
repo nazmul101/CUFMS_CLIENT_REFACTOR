@@ -38,6 +38,8 @@ export class LedgerBalanceReportByCtrlComponent implements OnInit {
   iFrameUrl: SafeResourceUrl;
   displayIFrame = false;
   chbForGroupDisable:boolean=true;
+  ReportDDLValue:any;
+  ReportDDLName:any;
   LedgerBalanceReportForm: FormGroup;
 
   constructor(
@@ -50,7 +52,7 @@ export class LedgerBalanceReportByCtrlComponent implements OnInit {
     private router: Router,
     private ledgerBalanceReportReportService:LedgerBalanceReportReportService
   ) {
-    this.reportModel.ReportName = 'Your Report Name';
+    this.reportModel.ReportName = 'rptMCSProductLedgerBalanceReport';
     this.reportModel.Values = [];
    }
 
@@ -78,6 +80,7 @@ export class LedgerBalanceReportByCtrlComponent implements OnInit {
   {
     this.ledgerBalanceReportReportService.GetInputHelpData().pipe(first()).subscribe((data:any)=>
     {
+      console.log("Data:",data)
      this.pageLoadModel=data;
      this.LedgerBalanceReportForm.controls['IssueFromDate'].setValue(this.pageLoadModel.FromDate);
 
@@ -90,7 +93,14 @@ export class LedgerBalanceReportByCtrlComponent implements OnInit {
   }
 
   
-
+ public ReportDdlChange()
+ {
+   let selectedCode = this.pageLoadModel.AllReportHeadDropdown.find(x=> x.Id == this.LedgerBalanceReportForm.value.AllReportHeadDdl);
+    this.ReportDDLValue=this.LedgerBalanceReportForm.controls['AllReportHeadDdl'].value;
+    this.ReportDDLName=selectedCode.Description;
+    console.log("ReportDDL:",this.ReportDDLValue)
+    console.log("ReportDDLName:", this.ReportDDLName)
+ }
 
   public GroupDdlChange()
   {
@@ -122,6 +132,12 @@ export class LedgerBalanceReportByCtrlComponent implements OnInit {
 
   public getReportToken = () => {
 
+
+    if(this.ReportDDLValue !=1 || this.ReportDDLValue !=2 )
+    {
+      alert("Plase Select Report Head!")
+      return;
+    }
     this.spinner.show();
     this.setParameter();
     this.displayIFrame = true;
@@ -144,24 +160,40 @@ export class LedgerBalanceReportByCtrlComponent implements OnInit {
     var fValue = this.LedgerBalanceReportForm.value;
     this.reportModel.Values = [];
   
-    // this.reportModel.Values.push(
-    //   new ReportKeyValue('fDate1', this.fromDate1)
-    // );
+    this.reportModel.Values.push(
+      new ReportKeyValue('fDate', fValue.IssueFromDate)
+    );
+    this.reportModel.Values.push(
+      new ReportKeyValue('reportHeadValue',this.ReportDDLValue)
+    );
+    this.reportModel.Values.push(
+      new ReportKeyValue('reportDDlName', this.ReportDDLName)
+    );
+    if(fValue.AllGroupCodeInput=='')
+    {
+      this.reportModel.Values.push(
+        new ReportKeyValue('textGroupCode', '0')
+      );
+    }
+    else
+    {
+      this.reportModel.Values.push(
+        new ReportKeyValue('textGroupCode', fValue.AllGroupCodeInput)
+      );
+    }
+
+    
 
 
     console.log(this.reportModel.Values);
   }
   
-    private setIframe=(x:any)=>{
-      var frame = document.querySelector('iframe');
-      frame.contentWindow.postMessage("message", '*');
-  
-      var iFramePath =environment.reportUrl + 'id=' + x.id +'&token=' + x.token;
-  
-      this.iFrameUrl = this.sanitizer.bypassSecurityTrustResourceUrl(
-        iFramePath
-      );
-    }
+  private setIframe = (x: any) => {
+
+    var iFramePath = environment.reportUrl + 'id=' + x.id + '&token=' + x.token;
+
+   window.open(iFramePath,"_blank");
+  };
 
 
     exitPage(){
