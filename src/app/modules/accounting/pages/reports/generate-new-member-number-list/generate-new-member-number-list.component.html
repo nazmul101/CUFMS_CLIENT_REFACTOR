@@ -1,9 +1,9 @@
 <app-main-wrapper [module]="module">
   <form
     [formGroup]="MemberNumberGenerateReportForm"
-    class="mx-auto mt-1 mt-5 border col-md-7 main-container"
+    class="mx-auto border col-md-7"
   >
-    <p class="mt-1 bg-dark title">Generate New Member No. List</p>
+    <p class="bg-dark title">Generate New Member No. List</p>
 
     <div class="form-group row">
       <label class="col-md-3 col-form-label">Member Type :</label>
@@ -18,7 +18,7 @@
       </div>
       <div class="col-md-5">
         <select
-          class="form-control"
+          class="form-control pt-0"
           formControlName="MemberType"
           (change)="onChangeMemberType($event)"
         >
@@ -71,7 +71,7 @@
       </div>
     </div>
 
-    <div class="buttons">
+    <div class="buttons mb-2">
       <button class="btn btn-success" (click)="getReportToken()">
         Preview/Print
       </button>

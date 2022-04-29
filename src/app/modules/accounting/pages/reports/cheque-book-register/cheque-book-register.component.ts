@@ -195,13 +195,13 @@ export class ChequeBookRegisterComponent implements OnInit, OnDestroy {
     let AccType = this.ChequeBookReportByGroupForm.controls['AccType'].value;
     console.log(AccType);
     if (AccType == 0) {
-      this.toastr.warning('Please Select Account Type!');
+      alert('Please Select Account Type!');
     } else {
       if (
         !this.chbIsAllMemberStatus &&
         this.ChequeBookReportByGroupForm.controls['MemNo'].value == ''
       ) {
-        this.toastr.warning('Please Select Member No!');
+        alert('Please Select Member No!');
         return;
       }
       this.spinner.show();
@@ -248,7 +248,7 @@ export class ChequeBookRegisterComponent implements OnInit, OnDestroy {
         .subscribe((data) => {
           if (data.AccountNoList.length == 0) {
             this.spinner.hide();
-            this.toastr.error('Invalid Account Type or Member No!', 'Error');
+            alert('Invalid Account Type or Member No!');
             this.ChequeBookReportByGroupForm.patchValue({
               AccType: 0,
               AccTypeCode: '',
@@ -269,7 +269,7 @@ export class ChequeBookRegisterComponent implements OnInit, OnDestroy {
           };
         });
     } else {
-      this.toastr.error('Invalid Account Type or Member No!', 'Error');
+      alert('Invalid Account Type or Member No!');
     }
   }
 
@@ -285,7 +285,7 @@ export class ChequeBookRegisterComponent implements OnInit, OnDestroy {
         .subscribe((data) => {
           if (data.AccountTypeDetails.length == 0) {
             this.spinner.hide();
-            this.toastr.error('Invalid Account Type!', 'Error');
+            alert('Invalid Account Type!');
             this.ChequeBookReportByGroupForm.patchValue({
               AccType: 0,
               AccTypeCode: '',
@@ -300,7 +300,7 @@ export class ChequeBookRegisterComponent implements OnInit, OnDestroy {
                 AccType: this.inputHelpDetails.AccountTypeDetails[0].Id,
               });
             } else {
-              this.toastr.error('Invalid Account Type!', 'Error');
+              alert('Invalid Account Type!');
               this.ChequeBookReportByGroupForm.patchValue({
                 AccType: 0,
                 AccTypeCode: '',
@@ -351,7 +351,7 @@ export class ChequeBookRegisterComponent implements OnInit, OnDestroy {
       //     AccType: this.inputHelpData.AccountTypeList[8].Id,
       //   });
       // } else {
-      //   this.toastr.error('Invalid Account Type!', 'Error');
+      //   alert('Invalid Account Type!');
       //   this.ChequeBookReportByGroupForm.patchValue({
       //     AccType: 0,
       //     AccTypeCode: '',
