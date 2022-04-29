@@ -3,7 +3,6 @@ import { FormControl, FormGroup } from '@angular/forms';
 import { ToastrService } from 'ngx-toastr';
 import { NgxSpinnerService } from 'ngx-spinner';
 import { first, takeUntil } from 'rxjs/operators';
-<<<<<<< HEAD
 import { AccountingService } from './../../services/accounting.service';
 import { Router } from '@angular/router';
 import { ReportCommonModel, ReportKeyValue } from 'src/app/Models/report-common.model';
@@ -13,10 +12,7 @@ import { LoanReceivedReportService } from 'src/app/services/loanreceived-report.
 import { ReportCommonService } from 'src/app/services/report-common.service';
 import { Subject } from 'rxjs';
 import { environment } from 'src/environments/environment';
-=======
 import { AutoAnniversaryService } from 'src/app/services/auto-anniversary.service';
-import { Subject } from 'rxjs';
->>>>>>> c14314fb23f8250eeedf9d35eeeea43581275ba8
 
 @Component({
   selector: 'app-auto-anniversary-processing',
@@ -27,38 +23,30 @@ export class AutoAnniversaryProcessingComponent implements OnInit {
   private destroy$: Subject<void> = new Subject<void>();
   AutoAnniversaryProcessForm: FormGroup;
   private reportModel: ReportCommonModel = new ReportCommonModel();
-  private destroy$: Subject<void> = new Subject<void>();
   iFrameUrl: SafeResourceUrl;
   displayIFrame = false;
   accTypeList = [];
-<<<<<<< HEAD
   CalculateBtnShow:boolean=false;
   PrintBtnShow:boolean=false;
   AccountNo:any;
   AccountName:any;
-=======
   accInfoList: any = {};
->>>>>>> c14314fb23f8250eeedf9d35eeeea43581275ba8
   constructor(
     private autoAnniversaryService: AutoAnniversaryService,
     private spinner: NgxSpinnerService,
-<<<<<<< HEAD
     private toastr: ToastrService,
     private router: Router,
     private sanitizer: DomSanitizer,
     private loanReceivedReportService: LoanReceivedReportService,
     private aService: ReportCommonService,
     public datepipe: DatePipe,
-
+    private toaster: ToastrService
   ) {
     this.reportModel.ReportName = 'CCULB_rptAutoAnniversary03';
     this.reportModel.Values = [];
 
    }
-=======
-    private toaster: ToastrService
-  ) {}
->>>>>>> c14314fb23f8250eeedf9d35eeeea43581275ba8
+
 
   ngOnInit(): void {
     this.initializeForm();
@@ -93,9 +81,7 @@ export class AutoAnniversaryProcessingComponent implements OnInit {
         this.spinner.hide();
         this.accInfoList = x;
       });
-  };
 
-<<<<<<< HEAD
     if(this.AutoAnniversaryProcessForm.controls['SelectedAccountType'].value==0)
     {
       this.CalculateBtnShow=false;
@@ -117,7 +103,7 @@ export class AutoAnniversaryProcessingComponent implements OnInit {
   }
 
 
-  
+
   public getReportToken = () => {
     if(this.AutoAnniversaryProcessForm.controls['SelectedAccountType'].value==0)
     {
@@ -140,7 +126,7 @@ export class AutoAnniversaryProcessingComponent implements OnInit {
               this.spinner.hide();
             }
           );
-        
+
       };
       private setParameter(): void {
         var fValue = this.AutoAnniversaryProcessForm.value;
@@ -152,26 +138,26 @@ export class AutoAnniversaryProcessingComponent implements OnInit {
         } else if (firstDigit == '4') {
           this.reportModel.ReportName = 'CCULB_rptAutoAnniversary04';
         }
-      
-        
+
+
         this.reportModel.Values.push(
           new ReportKeyValue('AccNo', fValue.SelectedAccountType)
         );
             this.reportModel.Values.push(
           new ReportKeyValue('AccName', this.AccountName)
         );
-    
 
 
-    
-    
+
+
+
         console.log(this.reportModel.Values);
       }
-      
+
       private setIframe = (x: any) => {
-    
+
         var iFramePath = environment.reportUrl + 'id=' + x.id + '&token=' + x.token;
-    
+
        window.open(iFramePath,"_blank");
       };
 
@@ -180,7 +166,6 @@ export class AutoAnniversaryProcessingComponent implements OnInit {
   }
 
 
-=======
   Calculate() {
     this.spinner.show();
     this.autoAnniversaryService
@@ -222,5 +207,4 @@ export class AutoAnniversaryProcessingComponent implements OnInit {
         }
       });
   }
->>>>>>> c14314fb23f8250eeedf9d35eeeea43581275ba8
 }
