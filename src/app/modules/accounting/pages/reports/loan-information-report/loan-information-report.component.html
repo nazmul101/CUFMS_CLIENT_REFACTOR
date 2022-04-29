@@ -1,9 +1,9 @@
 <app-main-wrapper [module]="module">
   <form
     [formGroup]="loanInfoReportForm"
-    class="mx-auto mt-1 mt-5 border col-md-7 main-container"
+    class="mx-auto border col-md-7"
   >
-    <p class="mt-1 bg-dark title">Member Loan Information's Report</p>
+    <p class="bg-dark title">Member Loan Information's Report</p>
 
     <div class="form-group row">
       <label class="col-md-3 col-form-label">Member No:</label>
@@ -20,7 +20,7 @@
     </div>
     <div class="form-group row">
       <label class="col-md-3 col-form-label">Member Name:</label>
-      <div class="col-md-9">
+      <div class="col-md-4">
         <input
           type="text"
           formControlName="MemName"
@@ -45,13 +45,13 @@
 
       <label class="col-md-2 col-form-label" *ngIf="false">Branch No:</label>
       <div class="col-md-4" *ngIf="false">
-        <select class="form-control" formControlName="BranchNo">
+        <select class="form-control pt-0" formControlName="BranchNo">
           <option value="0">-Select-</option>
         </select>
       </div>
     </div>
 
-    <div class="buttons">
+    <div class="buttons mb-2">
       <button class="btn btn-success" (click)="getReportToken()">
         Preview/Print
       </button>

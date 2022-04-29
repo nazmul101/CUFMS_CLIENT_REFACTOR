@@ -1,9 +1,6 @@
 <app-accounting-wrapper>
-  <form
-    [formGroup]="LoanDisbursementForm"
-    class="mx-auto mt-1 mt-5 border col-md-7 main-container"
-  >
-    <p class="mt-1 bg-dark title">Loan Disbursment Report</p>
+  <form [formGroup]="LoanDisbursementForm" class="mx-auto border col-md-7">
+    <p class="bg-dark title">Loan Disbursment Report</p>
 
     <div class="form-group row">
       <div class="col-md-1">
@@ -33,7 +30,7 @@
       <div class="col-md-5">
         <select
           disabled="IsAccTypeDisabled"
-          class="form-control"
+          class="form-control pt-0"
           formControlName="AccType"
           (change)="onChangeAccType($event)"
         >
@@ -76,7 +73,7 @@
       <div class="col-md-5">
         <select
           disabled="IsCollectorDisabled"
-          class="form-control"
+          class="form-control pt-0"
           formControlName="Collector"
           (change)="onChangeCollector($event)"
         >
@@ -119,7 +116,7 @@
       <div class="col-md-5">
         <select
           disabled="IsGroupDisabled"
-          class="form-control"
+          class="form-control pt-0"
           formControlName="Group"
           (change)="onChangeGroup($event)"
         >
@@ -186,7 +183,7 @@
       <div class="col-md-3">
         <select
           disabled="IsGenderDisabled"
-          class="form-control"
+          class="form-control pt-0"
           formControlName="Gender"
         >
           <option value="0">-Select-</option>
@@ -227,7 +224,7 @@
 
       <div class="col-md-5">
         <select
-          class="form-control"
+          class="form-control pt-0"
           formControlName="Teller"
           disabled="IsTellerDisabled"
           (change)="onChangeTeller($event)"
@@ -260,7 +257,7 @@
       <div class="col-md-3">
         <select
           disabled="IsDisburseDisabled"
-          class="form-control"
+          class="form-control pt-0"
           formControlName="Disburse"
         >
           <option value="0">-Select-</option>
@@ -301,7 +298,7 @@
 
       <div class="col-md-5">
         <select
-          class="form-control"
+          class="form-control pt-0"
           formControlName="Purpose"
           disabled="IsPurposeDisabled"
           (change)="onChangePurpose($event)"
@@ -359,6 +356,7 @@
     </div>
 
     <div class="form-group row">
+      <div class="col-md-4"></div>
       <div class="col-md-3">
         <input
           type="radio"
@@ -381,11 +379,10 @@
       </div>
     </div>
 
-    <div class="buttons">
+    <div class="buttons mb-2">
       <button class="btn btn-success" (click)="getReportToken()">
         Preview/Print
       </button>
     </div>
   </form>
-
 </app-accounting-wrapper>
