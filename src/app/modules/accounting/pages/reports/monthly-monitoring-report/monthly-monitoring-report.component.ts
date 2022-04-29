@@ -61,6 +61,8 @@ export class MonthlyMonitoringReportComponent implements OnInit {
       SubHeadSLNO: new FormControl('0'),
       FullHeadSLNO: new FormControl('0'),
       AccType: new FormControl('0'),
+      SortFlag: new FormControl('0'),
+      CSGLFlag: new FormControl(''),
     });
     this.monthlyMonitoringReportForm.controls['CollectorCode'].disable();
     this.monthlyMonitoringReportForm.controls['GroupName'].disable();
@@ -163,11 +165,12 @@ export class MonthlyMonitoringReportComponent implements OnInit {
     this.spinner.show();
     this.monthlyMonitoringReportForm.controls['FullHeadSLNO'].setValue(item.SLNO);
     this.monthlyMonitoringReportForm.controls['AccType'].setValue(item.AccType);
+    this.monthlyMonitoringReportForm.controls['CSGLFlag'].setValue(item.CSGLFlag);
     this.accService.monthlyMonitoringFullHeadData(this.monthlyMonitoringReportForm.value).pipe(first()).subscribe((x:any)=>{
       console.log(x);
-      this.previewSubHeadList = x.SubList;
-      this.previewDataList = x.MainList;
-      this.spinner.hide();
+      // this.previewSubHeadList = x.SubList;
+      // this.previewDataList = x.MainList;
+      // this.spinner.hide();
     })
   }
 }
