@@ -106,7 +106,7 @@ export class MemberStatementReportComponent implements OnInit, OnDestroy {
             this.MemberDetailsList = x;
             // invalid memberno
             if (this.MemberDetailsList.MemberNo == 0) {
-              this.toastr.error('Invalid Member No!', 'Error');
+              alert('Invalid Member No!');
             }
             if (this.MemberDetailsList.MemberName) {
               this.MemberStatementForm.patchValue({
@@ -158,7 +158,7 @@ export class MemberStatementReportComponent implements OnInit, OnDestroy {
     let memNo = this.MemberStatementForm.controls['MemNo'].value;
     console.log(memNo);
     if (memNo == '') {
-      this.toastr.error('Please Input Member No!', 'Error');
+      alert('Please Input Member No!');
     } else {
       this.setParameter();
       this.spinner.show();

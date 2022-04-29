@@ -1,9 +1,9 @@
 <app-accounting-wrapper>
   <form
     [formGroup]="AccountTransferListForm"
-    class="mx-auto mt-1 mt-5 border col-md-7 main-container"
+    class="mx-auto border col-md-7 pb-2"
   >
-    <p class="mt-1 bg-dark title">Account Transfer Report</p>
+    <p class="bg-dark title">Account Transfer Report</p>
 
     <div class="form-group row">
       <div class="col-md-1">
@@ -33,7 +33,7 @@
       <div class="col-md-5">
         <select
           disabled="IsAccTypeDisabled"
-          class="form-control"
+          class="form-control pt-0"
           formControlName="AccType"
           (change)="onChangeAccType($event)"
         >
