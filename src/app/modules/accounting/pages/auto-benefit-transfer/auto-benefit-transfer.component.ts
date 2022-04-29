@@ -141,6 +141,35 @@ export class AutoBenefitTransferComponent implements OnInit {
     });
   }
 
+  Post() {
+    let data = {};
+    this.spinner.show();
+    this.autoBenefitService
+      .Post(data)
+      .pipe(takeUntil(this.destroy$))
+      .subscribe((x) => {
+        this.spinner.hide();
+        if (!x.Success) {
+          this.toaster.error(x.Message);
+          return;
+        }
+      });
+  }
+  Reverse() {
+    let data = {};
+    this.spinner.show();
+    this.autoBenefitService
+      .Reverse(data)
+      .pipe(takeUntil(this.destroy$))
+      .subscribe((x) => {
+        this.spinner.hide();
+        if (!x.Success) {
+          this.toaster.error(x.Message);
+          return;
+        }
+      });
+  }
+
   public setParameter1(): void {
     this.reportModel.Values = [];
     this.reportModel.Values.push(

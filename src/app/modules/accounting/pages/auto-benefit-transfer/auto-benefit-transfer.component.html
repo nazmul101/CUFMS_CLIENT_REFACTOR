@@ -37,8 +37,8 @@
 
       <div class="buttons col-md-11">
         <button *ngIf="accInfoList.ShowCalculateBtn" type="button" class="btn" (click)="Calculate()">Calculate</button>
-        <button *ngIf="accInfoList.ShowPostBtn" type="button" class="btn">Post</button>
-        <button *ngIf="accInfoList.ShowReverseBtn" type="button" class="btn">Reverse</button>
+        <button *ngIf="accInfoList.ShowPostBtn" type="button" class="btn" (click)="Post()">Post</button>
+        <button *ngIf="accInfoList.ShowReverseBtn" type="button" class="btn" (click)="Reverse()">Reverse</button>
       </div>
     </div>
   </form>
