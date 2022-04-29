@@ -135,7 +135,7 @@ export class LedgerBalanceReportByCtrlComponent implements OnInit {
 
     if(this.ReportDDLValue !=1 || this.ReportDDLValue !=2 )
     {
-      this.toastr.warning("Plase Select Report Head!")
+      alert("Plase Select Report Head!")
       return;
     }
     this.spinner.show();

@@ -137,7 +137,7 @@ export class EstimatedMaturityIntReportComponent implements OnInit, OnDestroy {
     if (selected != undefined) {
       return selected.Id;
     } else {
-      this.toastr.error('Invalid Account Type!', 'Error');
+      alert('Invalid Account Type!');
       this.EstimatedInterestForm.patchValue({
         AccType: 0,
         AccTypeCode: '',
@@ -153,7 +153,7 @@ export class EstimatedMaturityIntReportComponent implements OnInit, OnDestroy {
     if (selected != undefined) {
       return selected.Id;
     } else {
-      this.toastr.error('Invalid Collector !', 'Error');
+      alert('Invalid Collector !');
       this.EstimatedInterestForm.patchValue({
         Collector: 0,
         CollectorCode: '',
@@ -169,7 +169,7 @@ export class EstimatedMaturityIntReportComponent implements OnInit, OnDestroy {
     if (selected != undefined) {
       return selected.Id;
     } else {
-      this.toastr.error('Invalid Group !', 'Error');
+      alert('Invalid Group !');
       this.EstimatedInterestForm.patchValue({
         Group: 0,
         GroupCode: '',
@@ -337,7 +337,7 @@ GroupColShow()
         .subscribe((data) => {
           if (data.AccountNoList.length == 0) {
             this.spinner.hide();
-            this.toastr.error('Invalid Account Type or Member No!', 'Error');
+            alert('Invalid Account Type or Member No!');
             this.EstimatedInterestForm.patchValue({
               AccType: 0,
               AccTypeCode: '',
@@ -358,7 +358,7 @@ GroupColShow()
           };
         });
     } else {
-      this.toastr.error('Invalid Account Type or Member No!', 'Error');
+      alert('Invalid Account Type or Member No!');
     }
   }
 
@@ -366,7 +366,7 @@ GroupColShow()
     let AccType = this.EstimatedInterestForm.controls['AccType'].value;
     console.log(AccType);
     if (AccType == 0) {
-      this.toastr.error('Please Select Account Type!', 'Error');
+      alert('Please Select Account Type!');
     } else {
       this.setParameter();
       this.spinner.show();

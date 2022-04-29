@@ -7,16 +7,13 @@
   border: 0;
 }
 
-.main-container {
-  padding: 25px;
-}
-
 .title {
-  background: #007bff !important;
+  background: #6c757d !important;
   color: #fff;
   font-weight: 600;
-  padding: 9px !important;
+  padding: 2px;
 }
+
 
 input {
   box-shadow: none !important;
@@ -27,12 +24,11 @@ input {
 }
 
 .buttons {
-  margin-left: 195px;
+  margin-left: 245px;
 }
 
 .btn {
-  padding: 8px 23px !important;
-  border-radius: 0.25rem !important;
+  padding: 4px 23px !important;
   transition: 0.7s ease-in;
   /* background: #0069aa; */
   color: #fff;
@@ -52,6 +48,7 @@ input {
 .set-height {
   height: 310px;
   overflow-x: auto;
+  padding: 0px !important;
 }
 
 #Data td,
