@@ -44,7 +44,7 @@ export class AutoRenewalProcessComponent implements OnInit {
     private spinner: NgxSpinnerService,
     private toastr: ToastrService
   ) {
-    this.reportModel.ReportName = '';
+    this.reportModel.ReportName = 'CCULB_rptAutoRenewal03';
     this.reportModel.Values = [];
   }
 
@@ -291,27 +291,26 @@ export class AutoRenewalProcessComponent implements OnInit {
     let number = fValue.SelectedAccountType;
     let firstDigit = String(number)[0];
     if (firstDigit == '3') {
-      this.reportModel.ReportName = 'rptAutoRenewal03';
+      this.reportModel.ReportName = 'CCULB_rptAutoRenewal03';
     } else if (firstDigit == '4') {
-      this.reportModel.ReportName = 'rptAutoRenewal04';
+      this.reportModel.ReportName = 'CCULB_rptAutoRenewal04';
     } else if (firstDigit == '5') {
-      this.reportModel.ReportName = 'rptAutoRenewal05';
+      this.reportModel.ReportName = 'CCULB_rptAutoRenewal05';
     }
     this.reportModel.Values.push(
-      new ReportKeyValue('AccSelectValue', fValue.SelectedAccountType)
+      new ReportKeyValue('AccSelectValue', fValue.AccountType)
     );
 
     this.reportModel.Values.push(new ReportKeyValue('AccName', this.AccName));
+    this.reportModel.Values.push(new ReportKeyValue('CommonNo2','0'));
 
     console.log(this.reportModel.Values);
   }
 
   private setIframe = (x: any) => {
-    var frame = document.querySelector('iframe');
-    frame.contentWindow.postMessage('message', '*');
 
     var iFramePath = environment.reportUrl + 'id=' + x.id + '&token=' + x.token;
 
-    this.iFrameUrl = this.sanitizer.bypassSecurityTrustResourceUrl(iFramePath);
+   window.open(iFramePath,"_blank");
   };
 }
