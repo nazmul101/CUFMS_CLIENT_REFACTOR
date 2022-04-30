@@ -1,5 +1,10 @@
 import { Component, OnDestroy, OnInit } from '@angular/core';
-import { FormBuilder, FormControl, FormGroup, Validators } from '@angular/forms';
+import {
+  FormBuilder,
+  FormControl,
+  FormGroup,
+  Validators,
+} from '@angular/forms';
 import { SafeResourceUrl, DomSanitizer } from '@angular/platform-browser';
 import { Store } from '@ngrx/store';
 import { NgxSpinnerService } from 'ngx-spinner';
@@ -9,39 +14,45 @@ import { takeUntil } from 'rxjs/operators';
 import { SelectListFilter } from 'src/app/filters/select-list-filter';
 import { IdDescription } from 'src/app/interfaces/id-description';
 import { IApplicationCommonModel } from 'src/app/Models/Common.model';
-import { ReportCommonModel, ReportKeyValue } from 'src/app/Models/report-common.model';
+import {
+  ReportCommonModel,
+  ReportKeyValue,
+} from 'src/app/Models/report-common.model';
 import { ReportCommonService } from 'src/app/services/report-common.service';
 import { environment } from 'src/environments/environment';
-import { CalculationStatusModel, InterestParamModel, ProcessPostModel } from '../../../models/year-closing-process.model';
+import {
+  CalculationStatusModel,
+  InterestParamModel,
+  ProcessPostModel,
+} from '../../../models/year-closing-process.model';
 import { YearClosingProcessService } from '../../../services/year-closing-process.service';
-
 
 @Component({
   selector: 'app-pension-process',
   templateUrl: './pension-process.component.html',
-  styleUrls: ['./pension-process.component.css']
+  styleUrls: ['./pension-process.component.css'],
 })
-
-export class PensionProcessComponent implements OnInit,OnDestroy {
-  public branchList: IdDescription[]=[];
-  public accountTypeList: IdDescription[]=[];
+export class PensionProcessComponent implements OnInit, OnDestroy {
+  public branchList: IdDescription[] = [];
+  public accountTypeList: IdDescription[] = [];
   setupForm: FormGroup;
   private destroy$: Subject<void> = new Subject<void>();
-  public interestDetailsData: InterestParamModel=new InterestParamModel();
-  public calculationStatusList: CalculationStatusModel[]=[];
+  public interestDetailsData: InterestParamModel = new InterestParamModel();
+  public calculationStatusList: CalculationStatusModel[] = [];
   commonData: IApplicationCommonModel;
   private reportModel: ReportCommonModel = new ReportCommonModel();
   iFrameUrl: SafeResourceUrl;
   displayIFrame = false;
 
-  constructor(private pService: YearClosingProcessService,
+  constructor(
+    private pService: YearClosingProcessService,
     private spinner: NgxSpinnerService,
     private fb: FormBuilder,
     private toaster: ToastrService,
     private store: Store,
     private sanitizer: DomSanitizer,
-    private aService: ReportCommonService,
-    ) { }
+    private aService: ReportCommonService
+  ) {}
 
   ngOnInit(): void {
     this.initializeForm();
@@ -54,15 +65,21 @@ export class PensionProcessComponent implements OnInit,OnDestroy {
       BranchCode: new FormControl(''),
       AccountTypeCode: new FormControl(''),
       AccountTypeId: new FormControl(''),
-      VoucherNo: new FormControl('')
+      VoucherNo: new FormControl(''),
     });
   }
 
   private getInputHelpData(): void {
-    this.pService.GetBranchList().pipe(takeUntil(this.destroy$)).subscribe((data) => {
+    this.pService
+      .GetBranchList()
+      .pipe(takeUntil(this.destroy$))
+      .subscribe((data) => {
         this.branchList = data;
       });
-      this.pService.GetPensionAccountTypes().pipe(takeUntil(this.destroy$)).subscribe((data) => {
+    this.pService
+      .GetPensionAccountTypes()
+      .pipe(takeUntil(this.destroy$))
+      .subscribe((data) => {
         this.accountTypeList = data;
       });
   }
@@ -72,95 +89,123 @@ export class PensionProcessComponent implements OnInit,OnDestroy {
     this.destroy$.complete();
   }
 
-  onBranchChange(value:number):any{
-    var item= new SelectListFilter().getItem(this.branchList,value);
-    this.setupForm.controls['BranchCode'].setValue(item!=null?item.Id:value);
+  onBranchChange(value: number): any {
+    var item = new SelectListFilter().getItem(this.branchList, value);
+    this.setupForm.controls['BranchCode'].setValue(
+      item != null ? item.Id : value
+    );
   }
 
   onTypeChange(value: number): any {
-    var item= new SelectListFilter().getItem(this.accountTypeList,value);
-    this.setupForm.controls['AccountTypeCode'].setValue(item!=null?item.Id:value);
-    this.pService.GetInterestDetails(value).pipe(takeUntil(this.destroy$)).subscribe((data) => {
-     this.interestDetailsData=data;
-    });
+    var item = new SelectListFilter().getItem(this.accountTypeList, value);
+    this.setupForm.controls['AccountTypeCode'].setValue(
+      item != null ? item.Id : value
+    );
+    this.pService
+      .GetInterestDetails(value)
+      .pipe(takeUntil(this.destroy$))
+      .subscribe((data) => {
+        this.interestDetailsData = data;
+      });
   }
 
-  onCalculation():void{
-    if (confirm("Are you sure?")){
+  onCalculation(): void {
+    if (confirm('Are you sure?')) {
       this.spinner.show();
       var formValue = this.setupForm.value;
-      this.pService.PensionInterestCalculation(formValue.AccountTypeId).pipe(takeUntil(this.destroy$)).subscribe((data) => {
-       this.calculationStatusList=data;
-       this.spinner.hide();
-       this.toaster.success("Calculation Done");
-      }, err => {
-        this.spinner.hide();
-      })
+      this.pService
+        .PensionInterestCalculation(formValue.AccountTypeId)
+        .pipe(takeUntil(this.destroy$))
+        .subscribe(
+          (data) => {
+            this.calculationStatusList = data;
+            this.spinner.hide();
+            alert('Calculation Done');
+          },
+          (err) => {
+            this.spinner.hide();
+          }
+        );
     }
   }
 
-  onPost():void{
-    if (confirm("Are you sure?")){
+  onPost(): void {
+    if (confirm('Are you sure?')) {
       var formValue = this.setupForm.value as ProcessPostModel;
-      if(formValue.VoucherNo==""){
-         this.toaster.warning("Please enter voucher no.");
-         return;
-       }
-       this.spinner.show();
-      formValue.InterestParam=this.interestDetailsData;
-      this.pService.PostPensionProcess(formValue).pipe(takeUntil(this.destroy$)).subscribe((res) => {
-        this.calculationStatusList=res.Data;
-        if(res.Success){
-          this.toaster.success("Posting Done");
-        }
-        else{
-          this.toaster.error("Voucher Already Exists");
-        }
+      if (formValue.VoucherNo == '') {
+        alert('Please enter voucher no.');
+        return;
+      }
+      this.spinner.show();
+      formValue.InterestParam = this.interestDetailsData;
+      this.pService
+        .PostPensionProcess(formValue)
+        .pipe(takeUntil(this.destroy$))
+        .subscribe(
+          (res) => {
+            this.calculationStatusList = res.Data;
+            if (res.Success) {
+              alert('Posting Done');
+            } else {
+              alert('Voucher Already Exists');
+            }
 
-       this.spinner.hide();
-      }, err => {
-        this.spinner.hide();
-      })
+            this.spinner.hide();
+          },
+          (err) => {
+            this.spinner.hide();
+          }
+        );
     }
   }
 
-  onReversePost():void{
-    if (confirm("Are you sure?")){
+  onReversePost(): void {
+    if (confirm('Are you sure?')) {
       var formValue = this.setupForm.value as ProcessPostModel;
-      if(formValue.VoucherNo==""){
-         this.toaster.warning("Please enter voucher no.");
-         return;
-       }
-       this.spinner.show();
-      formValue.InterestParam=this.interestDetailsData;
-      this.pService.ReverseProcess(formValue).pipe(takeUntil(this.destroy$)).subscribe((res) => {
-        this.calculationStatusList=res.Data;
-        if(res.Success){
-          this.toaster.success("Reverse Done");
-        }
-        else{
-          this.toaster.error(res.Message);
-        }
+      if (formValue.VoucherNo == '') {
+        alert('Please enter voucher no.');
+        return;
+      }
+      this.spinner.show();
+      formValue.InterestParam = this.interestDetailsData;
+      this.pService
+        .ReverseProcess(formValue)
+        .pipe(takeUntil(this.destroy$))
+        .subscribe(
+          (res) => {
+            this.calculationStatusList = res.Data;
+            if (res.Success) {
+              alert('Reverse Done');
+            } else {
+              alert(res.Message);
+            }
 
-       this.spinner.hide();
-      }, err => {
-        this.spinner.hide();
-      })
+            this.spinner.hide();
+          },
+          (err) => {
+            this.spinner.hide();
+          }
+        );
     }
   }
 
   public setParameter1(): void {
-
-
     var fValue = this.setupForm.value;
     this.reportModel.Values = [];
 
     this.reportModel.Values.push(
       new ReportKeyValue('AccType', fValue.AccountTypeCode)
     );
-    let selectedCode = this.accountTypeList.find(x=>x.Id==fValue.AccountTypeCode);
-    let valueCommonName1 = "Interest Calculation for " + fValue.AccountTypeCode.toString() + " - " + selectedCode.Description.toString();
-    let valueCommonName2 = "Int. " + this.interestDetailsData.CalculationPeriod.toString();
+    let selectedCode = this.accountTypeList.find(
+      (x) => x.Id == fValue.AccountTypeCode
+    );
+    let valueCommonName1 =
+      'Interest Calculation for ' +
+      fValue.AccountTypeCode.toString() +
+      ' - ' +
+      selectedCode.Description.toString();
+    let valueCommonName2 =
+      'Int. ' + this.interestDetailsData.CalculationPeriod.toString();
     this.reportModel.Values.push(
       new ReportKeyValue('CommonName1', valueCommonName1)
     );
@@ -168,13 +213,10 @@ export class PensionProcessComponent implements OnInit,OnDestroy {
       new ReportKeyValue('CommonName2', valueCommonName2)
     );
 
-    if(fValue.BranchCode==''){
-      this.reportModel.Values.push(
-        new ReportKeyValue('BranchValue', '0')
-      );
+    if (fValue.BranchCode == '') {
+      this.reportModel.Values.push(new ReportKeyValue('BranchValue', '0'));
       this.reportModel.ReportName = 'rptCsPensionInterestReportAll';
-    }
-    else{
+    } else {
       this.reportModel.Values.push(
         new ReportKeyValue('BranchValue', fValue.BranchCode)
       );
@@ -191,9 +233,16 @@ export class PensionProcessComponent implements OnInit,OnDestroy {
     this.reportModel.Values.push(
       new ReportKeyValue('AccType', fValue.AccountTypeCode)
     );
-    let selectedCode = this.accountTypeList.find(x=>x.Id==fValue.AccountTypeCode);
-    let valueCommonName1 = "Interest Calculation for " + fValue.AccountTypeCode.toString() + " - " + selectedCode.Description.toString();
-    let valueCommonName2 = "Int. " + this.interestDetailsData.CalculationPeriod.toString();
+    let selectedCode = this.accountTypeList.find(
+      (x) => x.Id == fValue.AccountTypeCode
+    );
+    let valueCommonName1 =
+      'Interest Calculation for ' +
+      fValue.AccountTypeCode.toString() +
+      ' - ' +
+      selectedCode.Description.toString();
+    let valueCommonName2 =
+      'Int. ' + this.interestDetailsData.CalculationPeriod.toString();
     this.reportModel.Values.push(
       new ReportKeyValue('CommonName1', valueCommonName1)
     );
@@ -201,13 +250,10 @@ export class PensionProcessComponent implements OnInit,OnDestroy {
       new ReportKeyValue('CommonName2', valueCommonName2)
     );
 
-    if(fValue.BranchCode==''){
-      this.reportModel.Values.push(
-        new ReportKeyValue('BranchValue', '0')
-      );
+    if (fValue.BranchCode == '') {
+      this.reportModel.Values.push(new ReportKeyValue('BranchValue', '0'));
       this.reportModel.ReportName = 'rptCsPensionInterestDetailReportAll';
-    }
-    else{
+    } else {
       this.reportModel.Values.push(
         new ReportKeyValue('BranchValue', fValue.BranchCode)
       );
@@ -237,8 +283,6 @@ export class PensionProcessComponent implements OnInit,OnDestroy {
   private setIframe = (x: any) => {
     var iFramePath = environment.reportUrl + 'id=' + x.id + '&token=' + x.token;
 
-    window.open(iFramePath,"_blank");
+    window.open(iFramePath, '_blank');
   };
-
 }
-

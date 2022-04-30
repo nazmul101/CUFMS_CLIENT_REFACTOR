@@ -1,137 +1,192 @@
 <app-accounting-wrapper>
-    <form [formGroup]="VoterIdForm" class="mx-auto mt-1 mt-5 border col-md-9 main-container">
-        <p class="mt-1 bg-dark title">Voter ID List</p>
-        <div class="form-group row">
-            <div class="col-md-1">
-                <input class="form-check-input ml-1 checkbox" style="margin: 0.8rem" type="checkbox" id="IsAllUnitCodeCheckbox" formControlName="IsAccount1Checked" (change)="CheckCheckBox1()" />
-            </div>
-            <!-- style="margin-left: 0.6rem" -->
-            <label class="col-md-2 col-form-label">Account Type :</label>
+  <form [formGroup]="VoterIdForm" class="mx-auto border col-md-9">
+    <p class="bg-dark title">Voter ID List</p>
+    <div class="form-group row">
+      <div class="col-md-1">
+        <input
+          class="form-check-input ml-1 checkbox"
+          style="margin: 0.8rem"
+          type="checkbox"
+          id="IsAllUnitCodeCheckbox"
+          formControlName="IsAccount1Checked"
+          (change)="CheckCheckBox1()"
+        />
+      </div>
+      <!-- style="margin-left: 0.6rem" -->
+      <label class="col-md-2 col-form-label">Account Type :</label>
 
-            <div class="col-md-2">
-                <select class="form-control" formControlName="AccountType1" (change)="AccountType1()">
-            <option value="0">-Select-</option>
-            <option
-              *ngFor="let item of voterDataListModel.AccountType1DropDown"
-              [value]="item.Id"
-            >
-              {{ item.Description }}
-            </option>
-          </select>
-            </div>
+      <div class="col-md-2">
+        <select
+          class="form-control pt-0"
+          formControlName="AccountType1"
+          (change)="AccountType1()"
+        >
+          <option value="0">-Select-</option>
+          <option
+            *ngFor="let item of voterDataListModel.AccountType1DropDown"
+            [value]="item.Id"
+          >
+            {{ item.Description }}
+          </option>
+        </select>
+      </div>
 
-            <label class="col-md-2 col-form-label">Date From :</label>
-            <div class="col-md-2">
-                <input id="dateFormat" type="text" class="form-control" bsDatepicker formControlName="IssueFromDate1" [bsConfig]="{ dateInputFormat: 'DD/MM/YYYY' }" autocomplete="off" />
-            </div>
-            <label class="col-md-1 col-form-label">To :</label>
-            <div class="col-md-2">
-                <input id="dateFormat" type="text" class="form-control" bsDatepicker formControlName="IssueToDate1" [bsConfig]="{ dateInputFormat: 'DD/MM/YYYY' }" autocomplete="off" />
-            </div>
-        </div>
+      <label class="col-md-2 col-form-label">Date From :</label>
+      <div class="col-md-2">
+        <input
+          id="dateFormat"
+          type="text"
+          class="form-control"
+          bsDatepicker
+          formControlName="IssueFromDate1"
+          [bsConfig]="{ dateInputFormat: 'DD/MM/YYYY' }"
+          autocomplete="off"
+        />
+      </div>
+      <label class="col-md-1 col-form-label">To :</label>
+      <div class="col-md-2">
+        <input
+          id="dateFormat"
+          type="text"
+          class="form-control"
+          bsDatepicker
+          formControlName="IssueToDate1"
+          [bsConfig]="{ dateInputFormat: 'DD/MM/YYYY' }"
+          autocomplete="off"
+        />
+      </div>
+    </div>
 
-        <div class="form-group row">
-            <div class="col-md-1">
-                <input class="form-check-input ml-1 checkbox" style="margin: 0.8rem" type="checkbox" id="IsAllUnitCodeCheckbox" formControlName="IsAccount2Checked" (change)="CheckCheckBox2()" />
-            </div>
-            <!-- style="margin-left: 0.6rem" -->
-            <label class="col-md-2 col-form-label">Account Type :</label>
+    <div class="form-group row">
+      <div class="col-md-1">
+        <input
+          class="form-check-input ml-1 checkbox"
+          style="margin: 0.8rem"
+          type="checkbox"
+          id="IsAllUnitCodeCheckbox"
+          formControlName="IsAccount2Checked"
+          (change)="CheckCheckBox2()"
+        />
+      </div>
+      <!-- style="margin-left: 0.6rem" -->
+      <label class="col-md-2 col-form-label">Account Type :</label>
 
-            <div class="col-md-2">
-                <select class="form-control" formControlName="AccountType2" (change)="AccountType2()">
-            <option value="0">-Select-</option>
-            <option
-              *ngFor="let item of voterDataListModel.AccountType2DropDown"
-              [value]="item.Id"
-            >
-              {{ item.Description }}
-            </option>
-          </select>
-            </div>
+      <div class="col-md-2">
+        <select
+          class="form-control pt-0"
+          formControlName="AccountType2"
+          (change)="AccountType2()"
+        >
+          <option value="0">-Select-</option>
+          <option
+            *ngFor="let item of voterDataListModel.AccountType2DropDown"
+            [value]="item.Id"
+          >
+            {{ item.Description }}
+          </option>
+        </select>
+      </div>
 
-            <label class="col-md-2 col-form-label">Date From :</label>
-            <div class="col-md-2">
-                <input id="dateFormat" type="text" class="form-control" bsDatepicker formControlName="IssueFromDate2" [bsConfig]="{ dateInputFormat: 'DD/MM/YYYY' }" autocomplete="off" />
-            </div>
-            <label class="col-md-1 col-form-label">To :</label>
-            <div class="col-md-2">
-                <input id="dateFormat" type="text" class="form-control" bsDatepicker formControlName="IssueToDate2" [bsConfig]="{ dateInputFormat: 'DD/MM/YYYY' }" autocomplete="off" />
-            </div>
-        </div>
+      <label class="col-md-2 col-form-label">Date From :</label>
+      <div class="col-md-2">
+        <input
+          id="dateFormat"
+          type="text"
+          class="form-control"
+          bsDatepicker
+          formControlName="IssueFromDate2"
+          [bsConfig]="{ dateInputFormat: 'DD/MM/YYYY' }"
+          autocomplete="off"
+        />
+      </div>
+      <label class="col-md-1 col-form-label">To :</label>
+      <div class="col-md-2">
+        <input
+          id="dateFormat"
+          type="text"
+          class="form-control"
+          bsDatepicker
+          formControlName="IssueToDate2"
+          [bsConfig]="{ dateInputFormat: 'DD/MM/YYYY' }"
+          autocomplete="off"
+        />
+      </div>
+    </div>
 
-        <div class="form-group row">
-            <div class="col-md-1">
+    <div class="form-group row">
+      <div class="col-md-1"></div>
+      <!-- style="margin-left: 0.6rem" -->
+      <label class="col-md-2 col-form-label">Male/Female :</label>
 
-            </div>
-            <!-- style="margin-left: 0.6rem" -->
-            <label class="col-md-2 col-form-label">Male/Female :</label>
+      <div class="col-md-2">
+        <select
+          class="form-control pt-0"
+          formControlName="GenderControl"
+          (change)="GenderType()"
+        >
+          <option value="0">-ALL-</option>
+          <option
+            *ngFor="let item of voterDataListModel.GenderDropDown"
+            [value]="item.Id"
+          >
+            {{ item.Description }}
+          </option>
+        </select>
+      </div>
+    </div>
 
-            <div class="col-md-2">
-                <select class="form-control" formControlName="GenderControl" (change)="GenderType()">
-            <option value="0">-ALL-</option>
-            <option
-              *ngFor="let item of voterDataListModel.GenderDropDown"
-              [value]="item.Id"
-            >
-              {{ item.Description }}
-            </option>
-          </select>
-            </div>
+    <div class="form-group row">
+      <div class="col-md-1"></div>
+      <!-- style="margin-left: 0.6rem" -->
+      <label class="col-md-2 col-form-label">With/Without Picture :</label>
 
-        </div>
-
-        <div class="form-group row">
-            <div class="col-md-1">
-
-            </div>
-            <!-- style="margin-left: 0.6rem" -->
-            <label class="col-md-2 col-form-label">With/Without Picture :</label>
-
-            <div class="col-md-2">
-                <select class="form-control" formControlName="PictureControl" (change)="PictureType()">
-        
-            <option
+      <div class="col-md-2">
+        <select
+          class="form-control pt-0"
+          formControlName="PictureControl"
+          (change)="PictureType()"
+        >
+          <option
             value="0"
-              *ngFor="let item of voterDataListModel.WithWithoutPicDropDown "
-              [value]="item.Id"
-            >
-              {{ item.Description }}
-            </option>
-          </select>
-            </div>
-        </div>
-        <div class="form-group row">
+            *ngFor="let item of voterDataListModel.WithWithoutPicDropDown"
+            [value]="item.Id"
+          >
+            {{ item.Description }}
+          </option>
+        </select>
+      </div>
+    </div>
+    <div class="form-group row">
+      <div class="col-md-1"></div>
+      <div class="col-md-1">
+        <input
+          checked
+          type="radio"
+          value="0"
+          name="LanguageModeRb"
+          formControlName="LanguageModeRb"
+        />
+      </div>
 
-            <div class="col-md-1">
-                <input checked type="radio" value="0" name="LanguageModeRb" formControlName="LanguageModeRb" />
-            </div>
+      <label class="col-md-2 col-form-label">English Mode</label>
 
-            <label class="col-md-2 col-form-label">English Mode</label>
+      <div class="col-md-1">
+        <input
+          type="radio"
+          value="1"
+          name="LanguageModeRb"
+          formControlName="LanguageModeRb"
+        />
+      </div>
 
-            <div class="col-md-1">
-                <input type="radio" value="1" name="LanguageModeRb" formControlName="LanguageModeRb" />
-            </div>
+      <label class="col-md-2 col-form-label">Bangla Mode</label>
+    </div>
 
-            <label class="col-md-2 col-form-label">Bangla Mode</label>
-
-        </div>
-
-
-        <div class="buttons" class="col-md-12">
-
-            <div>
-                <button class="btn btn-success" (click)="getReportToken()">
-                    Preview/Print
-                  </button>
-
-                <button class="btn btn-danger" (click)="exitPage()">
-                    Exit
-                  </button>
-
-            </div>
-        </div>
-    </form>
-    <!-- (click)="getReportToken()" -->
-
-
+    <div class="buttons mb-2">
+      <button class="btn btn-success" (click)="getReportToken()">
+        Preview/Print
+      </button>
+    </div>
+  </form>
+  <!-- (click)="getReportToken()" -->
 </app-accounting-wrapper>

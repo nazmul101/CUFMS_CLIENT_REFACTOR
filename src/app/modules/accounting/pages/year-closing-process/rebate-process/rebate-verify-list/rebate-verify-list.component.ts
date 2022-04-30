@@ -46,7 +46,7 @@ export class RebateVerifyListComponent implements OnInit,OnDestroy {
   onVerifyUpdate():void{
     this.spinner.show();
     this.pService.VerifyRebateUpdate(this.accountList).pipe(takeUntil(this.destroy$)).subscribe((data) => {
-      this.toaster.success('Successfully updated!');
+      alert('Successfully updated!');
         this.spinner.hide();
       });
   }

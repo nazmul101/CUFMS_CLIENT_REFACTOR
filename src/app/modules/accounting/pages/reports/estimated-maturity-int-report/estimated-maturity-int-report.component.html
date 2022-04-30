@@ -1,12 +1,12 @@
 <app-main-wrapper [module]="module">
   <form
     [formGroup]="EstimatedInterestForm"
-    class="mx-auto mt-1 mt-5 border col-md-7 main-container"
+    class="mx-auto border col-md-7 pb-2"
   >
-    <p class="mt-1 bg-dark title">Estimated Matured Int. Reports</p>
+    <p class="bg-dark title">Estimated Matured Int. Reports</p>
 
     <div class="form-group row">
-      <label class="col-md-3 col-form-label">Account Type:</label>
+      <label class="col-md-3 col-form-label ml-2">Account Type:</label>
       <div class="col-md-3">
         <input
           (focusout)="onChangeAccTypeCode($event)"
@@ -18,9 +18,9 @@
         />
       </div>
 
-      <div class="col-md-6">
+      <div class="col-md-5">
         <select
-          class="form-control"
+          class="form-control pt-0"
           formControlName="AccType"
           (change)="onChangeAccType($event)"
         >
@@ -45,7 +45,7 @@
         id="IsAllCollectorCheckbox"
         formControlName="IsAllCollector"
       />
-      <label style="margin-left: 0.6rem" class="col-md-3 col-form-label"
+      <label class="col-md-3 col-form-label ml-2"
         >All -- Collector</label
       >
 
@@ -63,7 +63,7 @@
       <div class="col-md-5">
         <select
           disabled="IsCollectorDisabled"
-          class="form-control"
+          class="form-control pt-0"
           formControlName="Collector"
           (change)="onChangeCollector($event)"
         >
@@ -105,7 +105,7 @@
       <div class="col-md-5">
         <select
           disabled="IsGroupDisabled"
-          class="form-control"
+          class="form-control pt-0"
           formControlName="Group"
           (change)="onChangeGroup($event)"
         >
@@ -121,6 +121,7 @@
     </div>
 
     <div class="form-group row">
+      <div class="col-md-3"></div>
       <div class="col-md-3">
         <input
           type="radio"
@@ -158,7 +159,7 @@
       <label class="col-md-3 col-form-label">Account No:</label>
 
       <div class="col-md-9">
-        <select class="form-control" formControlName="AccNo">
+        <select class="form-control pt-0" formControlName="AccNo">
           <option value="0">-Select-</option>
           <option
             *ngFor="let item of inputHelpAccNoDetails.AccountNoList"

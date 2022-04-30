@@ -139,11 +139,14 @@ export class LoanShareGuarantorComponent implements OnInit {
       alert("Please enter member no.")
       return;
     }
+    console.log(this.memberDetails.ShareAmount, ' ', this.shareGuarantorInfoForm.value.ShareAmount);
     if(this.memberDetails.ShareAmount<this.shareGuarantorInfoForm.value.ShareAmount){
-      this.loanShareGuarantorService.setShareGuarantorDetails(this.memberDetails);
       this.shareGuarantorInfoForm.value.AccountType = this.memberDetails.AccountType;
       this.shareGuarantorInfoForm.value.AccountNo = this.memberDetails.AccountNo;
+      this.shareGuarantorInfoForm.value.ShareAmount = this.memberDetails.ShareAmount;
+      this.loanShareGuarantorService.setShareGuarantorDetails(this.memberDetails);
       alert("Insufficent Balance");
+      return;
     }
   }
 }

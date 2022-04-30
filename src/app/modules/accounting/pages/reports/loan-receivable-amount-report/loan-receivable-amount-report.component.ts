@@ -122,7 +122,7 @@ export class LoanReceivableAmountReportComponent implements OnInit, OnDestroy {
     if (selected != undefined) {
       return selected.Id;
     } else {
-      this.toastr.error('Invalid Account Type!', 'Error');
+      alert('Invalid Account Type!');
       this.LoanReceivedForm.patchValue({
         AccType: 0,
         AccTypeCode: '',
@@ -138,7 +138,7 @@ export class LoanReceivableAmountReportComponent implements OnInit, OnDestroy {
     if (selected != undefined) {
       return selected.Id;
     } else {
-      this.toastr.error('Invalid Collector !', 'Error');
+      alert('Invalid Collector !');
       this.LoanReceivedForm.patchValue({
         Collector: 0,
         CollectorCode: '',
@@ -154,7 +154,7 @@ export class LoanReceivableAmountReportComponent implements OnInit, OnDestroy {
     if (selected != undefined) {
       return selected.Id;
     } else {
-      this.toastr.error('Invalid Group !', 'Error');
+      alert('Invalid Group !');
       this.LoanReceivedForm.patchValue({
         Group: 0,
         GroupCode: '',
@@ -289,7 +289,7 @@ export class LoanReceivableAmountReportComponent implements OnInit, OnDestroy {
     let AccType = this.LoanReceivedForm.controls['AccType'].value;
     console.log(AccType);
     if (AccType == 0) {
-      this.toastr.error('Please Select Account Type!', 'Error');
+      alert('Please Select Account Type!');
     } else {
       this.setParameter();
       this.spinner.show();

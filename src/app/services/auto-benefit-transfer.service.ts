@@ -39,10 +39,12 @@ export class AutoBenefitService {
     return this.httpClient.get<any>(this.apiAction + `UpdateRecord?RecordMark=${RecordMark}&&Id=${Id}`);
   }
  
-//   public GetMemberDetails(data: MemberDetailsDataModel): Observable<MemberDetailsDataModel> {
-//     return this.httpClient
-//       .post<MemberDetailsDataModel>(this.apiAction + 'MemDetails', data)
-//       .pipe(retry(1));
-//   }
+  public Post(data:any) {
+    return this.httpClient.post<any>(this.apiAction + `Post`, data);
+  }
+  
+  public Reverse(data:any) {
+    return this.httpClient.post<any>(this.apiAction + `Reverse`, data);
+  }
   
 }

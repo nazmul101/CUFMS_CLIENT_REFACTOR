@@ -133,7 +133,7 @@ export class RiskyNonriskyLoanReportComponent implements OnInit, OnDestroy {
     if (selected != undefined) {
       return selected.Id;
     } else {
-      this.toastr.error('Invalid Account Type!', 'Error');
+      alert('Invalid Account Type!');
       this.RiskyAndNonRiskyLoanForm.patchValue({
         AccType: 0,
         AccTypeCode: '',
@@ -149,7 +149,7 @@ export class RiskyNonriskyLoanReportComponent implements OnInit, OnDestroy {
     if (selected != undefined) {
       return selected.Id;
     } else {
-      this.toastr.error('Invalid Collector !', 'Error');
+      alert('Invalid Collector !');
       this.RiskyAndNonRiskyLoanForm.patchValue({
         Collector: 0,
         CollectorCode: '',
@@ -165,7 +165,7 @@ export class RiskyNonriskyLoanReportComponent implements OnInit, OnDestroy {
     if (selected != undefined) {
       return selected.Id;
     } else {
-      this.toastr.error('Invalid Group !', 'Error');
+      alert('Invalid Group !');
       this.RiskyAndNonRiskyLoanForm.patchValue({
         Group: 0,
         GroupCode: '',
@@ -313,20 +313,20 @@ export class RiskyNonriskyLoanReportComponent implements OnInit, OnDestroy {
     let AccType = this.RiskyAndNonRiskyLoanForm.controls['AccType'].value;
     console.log(AccType);
     if (AccType == 0) {
-      this.toastr.warning('Please Select Account Type!');
+      alert('Please Select Account Type!');
     } else {
       if (
         !this.chbIsAllCollectorStatus &&
         this.RiskyAndNonRiskyLoanForm.controls['CollectorCode'].value == ''
       ) {
-        this.toastr.warning('Please Select Collector Code!');
+        alert('Please Select Collector Code!');
         return;
       }
       if (
         !this.chbIsAllGroupStatus &&
         this.RiskyAndNonRiskyLoanForm.controls['GroupCode'].value == ''
       ) {
-        this.toastr.warning('Please Select Group Name!');
+        alert('Please Select Group Name!');
         return;
       }
       this.spinner.show();

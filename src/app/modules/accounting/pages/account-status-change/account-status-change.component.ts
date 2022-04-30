@@ -82,14 +82,14 @@ export class AccountStatusChangeComponent implements OnInit {
   }
   selectAccountTypeChangeHandler = (e) => {
     if (!this.MemNo) {
-      this.toastr.warning("Please Insert Member No!", "Warning");
+      alert("Please Insert Member No!");
       return;
     }
     this.AccType = e.target.value
     this.AccountingService.GetAccountNumber(Number(this.MemType), Number(this.MemNo), Number(this.AccType)).pipe(first()).subscribe((x: any) => {
       this.spinner.hide();
       if (x.AccountNo == null) {
-        this.toastr.warning("Account Not In File!", "Warning");
+        alert("Account Not In File!");
         this.initializeForm();
         return;
       } else {
@@ -121,7 +121,7 @@ export class AccountStatusChangeComponent implements OnInit {
 
   UpdateAccountStatus = () => {
     if(!this.MemNo){
-      this.toastr.warning("Member Id Not Found!", "Warning");
+      alert("Member Id Not Found!");
       return;
     }
     this.spinner.show();
@@ -137,7 +137,7 @@ export class AccountStatusChangeComponent implements OnInit {
       this.initializeForm();
       this.MemInfoList = [];
       this.spinner.hide();
-      this.toastr.success("Status Updated !", "Success");
+      alert("Status Updated !");
     }, err => {
       this.spinner.hide();
     });

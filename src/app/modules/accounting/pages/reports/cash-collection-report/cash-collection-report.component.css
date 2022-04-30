@@ -12,11 +12,12 @@
 }
 
 .title {
-  background: #007bff !important;
+  background: #6c757d !important;
   color: #fff;
   font-weight: 600;
-  padding: 9px !important;
+  padding: 2px;
 }
+
 
 input {
   box-shadow: none !important;

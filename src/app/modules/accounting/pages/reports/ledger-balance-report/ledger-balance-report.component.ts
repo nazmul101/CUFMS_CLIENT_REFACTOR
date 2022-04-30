@@ -212,7 +212,7 @@ export class LedgerBalanceReportComponent implements OnInit, OnDestroy {
     if (selected != undefined) {
       return selected.Id;
     } else {
-      this.toastr.error('Invalid Account Type!', 'Error');
+      alert('Invalid Account Type!');
       this.LedgerBalanceReportForm.patchValue({
         AccType: 0,
         AccTypeCode: '',
@@ -257,7 +257,7 @@ export class LedgerBalanceReportComponent implements OnInit, OnDestroy {
     if (selected != undefined) {
       return selected.Id;
     } else {
-      this.toastr.error('Invalid Collector !', 'Error');
+      alert('Invalid Collector !');
       this.LedgerBalanceReportForm.patchValue({
         Collector: 0,
         CollectorCode: '',
@@ -309,7 +309,7 @@ export class LedgerBalanceReportComponent implements OnInit, OnDestroy {
     if (selected != undefined) {
       return selected.Id;
     } else {
-      this.toastr.error('Invalid Group !', 'Error');
+      alert('Invalid Group !');
       this.LedgerBalanceReportForm.patchValue({
         Group: 0,
         GroupCode: '',
@@ -720,21 +720,21 @@ export class LedgerBalanceReportComponent implements OnInit, OnDestroy {
 
   public getReportToken = () => {
     if (this.LedgerBalanceReportForm.invalid) {
-      this.toastr.warning('Please Input Account Type!');
+      alert('Please Input Account Type!');
       return;
     }
     if (
       !this.chbIsAllCollectorStatus &&
       this.LedgerBalanceReportForm.controls['CollectorCode'].value == ''
     ) {
-      this.toastr.warning('Please Select Collector Code!');
+      alert('Please Select Collector Code!');
       return;
     }
     if (
       !this.chbIsAllGroupStatus &&
       this.LedgerBalanceReportForm.controls['GroupCode'].value == ''
     ) {
-      this.toastr.warning('Please Select Group Code!');
+      alert('Please Select Group Code!');
       return;
     }
 
@@ -742,7 +742,7 @@ export class LedgerBalanceReportComponent implements OnInit, OnDestroy {
       !this.chbIsAllAccStatusStatus &&
       this.LedgerBalanceReportForm.controls['AccStatus'].value == '0'
     ) {
-      this.toastr.warning('Please Select A/C. Status!');
+      alert('Please Select A/C. Status!');
       return;
     }
 
@@ -750,7 +750,7 @@ export class LedgerBalanceReportComponent implements OnInit, OnDestroy {
       !this.chbIsAllBalanceStatus &&
       this.LedgerBalanceReportForm.controls['Balance'].value == '0'
     ) {
-      this.toastr.warning('Please Select Balance!');
+      alert('Please Select Balance!');
       return;
     }
     this.spinner.show();

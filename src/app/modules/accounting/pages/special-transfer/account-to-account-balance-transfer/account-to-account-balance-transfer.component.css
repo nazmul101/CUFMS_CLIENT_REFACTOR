@@ -1,25 +1,25 @@
 .main-container {
-    padding: 25px;
+  padding: 25px;
 }
 
 .title {
-    background: #0069AA !important;
-    color: #fff;
-    font-weight: 600;
-    padding: 8px !important;
+  background: #6c757d !important;
+  color: #fff;
+  font-weight: 600;
+  padding: 2px;
 }
 
 input {
-    box-shadow: none !important;
+  box-shadow: none !important;
 }
 
 .desc-input {
-    margin-left: 33px !important;
+  margin-left: 33px !important;
 }
 
 .buttons {
-    margin-left: 118px;
-    margin-top:8px;
+  margin-left: 320px;
+  margin-top: 8px;
 }
 
 .iframeStyle {
@@ -32,17 +32,14 @@ input {
 }
 
 .btn {
-    padding: 8px 35px !important;
-    border-radius: 37px !important;
-    transition: 0.7s ease-in;
-    background: #0069AA;
-    color: #fff;
-    margin-left: 10px;
-    margin-bottom: 10px;
+  padding: 4px 35px !important;
+  transition: 0.7s ease-in;
+  color: #fff;
+  margin-left: 10px;
+  margin-bottom: 10px;
 }
 
 .btn:focus {
-    outline: none !important;
-    box-shadow: none !important;
+  outline: none !important;
+  box-shadow: none !important;
 }
-

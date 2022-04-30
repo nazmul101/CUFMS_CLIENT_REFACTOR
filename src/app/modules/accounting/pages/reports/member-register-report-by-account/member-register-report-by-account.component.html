@@ -6,9 +6,9 @@
     <p class="mt-1 bg-dark title">Member Register Report by Account</p>
 
     <div class="form-group row">
-      <label class="col-md-4 col-form-label">Account Type :</label>
+      <label class="col-md-4 col-form-label ml-2">Account Type :</label>
       <div class="col-md-7">
-        <select class="form-control" formControlName="AccType">
+        <select class="form-control pt-0" formControlName="AccType">
           <option value="0">-Select-</option>
           <option
             *ngFor="let item of inputHelpData.AccountTypeList"
@@ -45,7 +45,6 @@
         type="checkbox"
         id="IsAllCollectorCheckbox"
         formControlName="IsAllCollector"
-        
       />
       <label style="margin-left: 0.6rem" class="col-md-1 col-form-label"
         >All</label
@@ -53,7 +52,11 @@
       <label class="col-md-3 col-form-label">Collector :</label>
 
       <div class="col-md-7">
-        <select disabled="IsCollectorDisabled" class="form-control" formControlName="Collector">
+        <select
+          disabled="IsCollectorDisabled"
+          class="form-control pt-0"
+          formControlName="Collector"
+        >
           <option value="0">-Select-</option>
           <option
             *ngFor="let item of inputHelpData.CollectorList"
@@ -80,7 +83,11 @@
       >
       <label class="col-md-3 col-form-label">Group :</label>
       <div class="col-md-7">
-        <select disabled="IsGroupDisabled" class="form-control" formControlName="Group">
+        <select
+          disabled="IsGroupDisabled"
+          class="form-control pt-0"
+          formControlName="Group"
+        >
           <option value="0">-Select-</option>
           <option
             *ngFor="let item of inputHelpData.GroupList"
@@ -107,7 +114,11 @@
       >
       <label class="col-md-3 col-form-label">Gender :</label>
       <div class="col-md-7">
-        <select disabled="IsGenderDisabled" class="form-control" formControlName="Gender">
+        <select
+          disabled="IsGenderDisabled"
+          class="form-control pt-0"
+          formControlName="Gender"
+        >
           <option value="0">-Select-</option>
           <option
             *ngFor="let item of inputHelpData.GenderList"
@@ -134,7 +145,11 @@
       >
       <label class="col-md-3 col-form-label">Religion :</label>
       <div class="col-md-7">
-        <select disabled="IsReligionDisabled" class="form-control" formControlName="Religion">
+        <select
+          disabled="IsReligionDisabled"
+          class="form-control pt-0"
+          formControlName="Religion"
+        >
           <option value="0">-Select-</option>
           <option
             *ngFor="let item of inputHelpData.ReligionList"
@@ -161,7 +176,11 @@
       >
       <label class="col-md-3 col-form-label">Blood Group :</label>
       <div class="col-md-7">
-        <select disabled="IsBloodGroupDisabled" class="form-control" formControlName="BloodGroup">
+        <select
+          disabled="IsBloodGroupDisabled"
+          class="form-control pt-0"
+          formControlName="BloodGroup"
+        >
           <option value="0">-Select-</option>
           <option
             *ngFor="let item of inputHelpData.BloodGroupList"
@@ -188,7 +207,11 @@
       >
       <label class="col-md-3 col-form-label">Status :</label>
       <div class="col-md-7">
-        <select disabled="IsStatusDisabled" class="form-control" formControlName="Status">
+        <select
+          disabled="IsStatusDisabled"
+          class="form-control pt-0"
+          formControlName="Status"
+        >
           <option value="0">-Select-</option>
           <option value="1">Active</option>
           <option value="2">Transfered</option>
@@ -211,7 +234,7 @@
         >All</label
       >
       <label class="col-md-3 col-form-label">From Open Date :</label>
-      <div class="col-md-4">
+      <div class="col-md-7">
         <input
           id="dateFormat"
           type="text"
@@ -249,7 +272,7 @@
         />
       </div>
       <div class="col-md-3">
-        <select class="form-control" formControlName="AgeEqual">
+        <select class="form-control pt-0" formControlName="AgeEqual">
           <option value="0">-Select-</option>
           <option value="1">Equal Age</option>
           <option value="2">Less Age</option>
@@ -364,5 +387,4 @@
       </button>
     </div>
   </form>
-
 </app-main-wrapper>

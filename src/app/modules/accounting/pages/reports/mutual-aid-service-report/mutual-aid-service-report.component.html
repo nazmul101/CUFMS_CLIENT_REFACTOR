@@ -1,56 +1,78 @@
 <app-accounting-wrapper>
-    <form [formGroup]="MutualAidServiceForm" class="mx-auto mt-1 mt-5 border col-md-5 main-container">
-        <p class="mt-1 bg-dark title">Mutual Aid Service Report</p>
+  <form [formGroup]="MutualAidServiceForm" class="mx-auto border col-md-7 pb-2">
+    <p class="bg-dark title">Mutual Aid Service Report</p>
 
-        <div class="form-group row">
-            <div class="col-md-1">
-                <input checked type="radio" value="0" name="AccountServiceRb" formControlName="AccountServiceRb" (click)="AccRbSelect()"/>
-            </div>
+    <div class="form-group row">
+      <div class="col-md-1">
+        <input
+          checked
+          type="radio"
+          value="0"
+          name="AccountServiceRb"
+          formControlName="AccountServiceRb"
+          (click)="AccRbSelect()"
+        />
+      </div>
 
-            <label class="col-md-3 col-form-label">Deposit Account </label>
+      <label class="col-md-3 col-form-label">Deposit Account </label>
 
-            <div class="col-md-1">
-                <input type="radio" value="1" name="AccountServiceRb" formControlName="AccountServiceRb" (click)="LoanRbSelect()"/>
-            </div>
+      <div class="col-md-1">
+        <input
+          type="radio"
+          value="1"
+          name="AccountServiceRb"
+          formControlName="AccountServiceRb"
+          (click)="LoanRbSelect()"
+        />
+      </div>
 
-            <label class="col-md-3 col-form-label">Loan Account</label>
+      <label class="col-md-3 col-form-label">Loan Account</label>
+    </div>
 
-        </div>
+    <div class="form-group row" *ngIf="LoanAccShow">
+      <label class="col-md-3 col-form-label">Transaction From Date </label>
+      <div class="col-md-3">
+        <input
+          id="dateFormat"
+          type="text"
+          class="form-control"
+          bsDatepicker
+          formControlName="IssueFromDate1"
+          [bsConfig]="{ dateInputFormat: 'DD/MM/YYYY' }"
+          autocomplete="off"
+        />
+      </div>
+      <label class="col-md-3 col-form-label"> Transaction To Date </label>
+      <div class="col-md-3">
+        <input
+          id="dateFormat"
+          type="text"
+          class="form-control"
+          bsDatepicker
+          formControlName="IssueToDate1"
+          [bsConfig]="{ dateInputFormat: 'DD/MM/YYYY' }"
+          autocomplete="off"
+        />
+      </div>
+    </div>
 
-        <div class="form-group row" *ngIf="LoanAccShow"  >
+    <div class="form-group row">
+      <label class="col-md-3 col-form-label">As On Date </label>
+      <div class="col-md-3">
+        <input
+          id="dateFormat"
+          type="text"
+          class="form-control"
+          bsDatepicker
+          formControlName="IssueFromDate"
+          [bsConfig]="{ dateInputFormat: 'DD/MM/YYYY' }"
+          autocomplete="off"
+        />
+      </div>
+    </div>
 
-            <label class="col-md-3 col-form-label">Transaction From Date </label>
-            <div class="col-md-2">
-                <input id="dateFormat" type="text" class="form-control" bsDatepicker formControlName="IssueFromDate1" [bsConfig]="{ dateInputFormat: 'DD/MM/YYYY' }" autocomplete="off" />
-            </div>
-            <label class="col-md-3 col-form-label"> Transaction To Date </label>
-            <div class="col-md-2">
-                <input id="dateFormat" type="text" class="form-control" bsDatepicker formControlName="IssueToDate1" [bsConfig]="{ dateInputFormat: 'DD/MM/YYYY' }" autocomplete="off" />
-            </div>
-
-        </div>
-
-        <div class="form-group row">
-
-            <label class="col-md-2 col-form-label">As On Date </label>
-            <div class="col-md-2">
-                <input id="dateFormat" type="text" class="form-control" bsDatepicker formControlName="IssueFromDate" [bsConfig]="{ dateInputFormat: 'DD/MM/YYYY' }" autocomplete="off" />
-            </div>
-        </div>
-
-        <div class="buttons" class="col-md-12">
-
-            <div>
-                <button class="btn btn-success" (click)="getReportToken()">
-                    Print
-                  </button>
-
-                <button class="btn btn-danger" (click)="exitPage()">
-                    Exit
-                  </button>
-
-            </div>
-        </div>
-
-    </form>
+    <div class="buttons">
+      <button class="btn btn-success" (click)="getReportToken()">Print</button>
+    </div>
+  </form>
 </app-accounting-wrapper>

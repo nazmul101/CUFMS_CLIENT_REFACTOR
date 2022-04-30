@@ -1,105 +1,87 @@
 <app-accounting-wrapper>
-
-  <form
-  [formGroup]="VoucherReportForm"
-  class="mx-auto mt-3 border col-md-7 main-container"
->
-  <p class="mt-1 bg-dark title">Voucher Search Report</p>
-
-
-
-  <div class="form-group row">
-    <div class="col-md-1">
-      <input checked
-        type="radio"
-        value="1"
-        name="CustomerServiceRb"
-        formControlName="CustomerServiceRb"
-      />
-    </div>
-
-    <label class="col-md-3 col-form-label">Customer Service</label>
-
-    <div class="col-md-1">
-      <input
-        type="radio"
-        value="0"
-        name="CustomerServiceRb"
-        formControlName="CustomerServiceRb"
-      />
-    </div>
-
-    <label class="col-md-3 col-form-label">General Ledger</label>
-
-  </div>
-
-
-
-  <div class="form-row">
-    <label class="col-md-3">Voucher date:</label>
-    <div class="pl-2 form-group col-md-4">
-      <input
-        id="dateFormat"
-        type="text"
-        class="form-control"
-        bsDatepicker
-        formControlName="VoucherDate"
-        [bsConfig]="{ dateInputFormat: 'DD/MM/YYYY' }"
-        autocomplete="off"
-
-      />
-      <div style="margin-top:-40px; " class="buttons">
-        <button type="button" class="btn btn-success btn-xs" (click)="searchButtonClick()">
-         Search
-        </button>
+  <form [formGroup]="VoucherReportForm" class="mx-auto border col-md-7 pb-2">
+    <p class="bg-dark title">Voucher Search Report</p>
+    <div class="form-group row">
+      <div class="col-md-1">
+        <input
+          checked
+          type="radio"
+          value="1"
+          name="CustomerServiceRb"
+          formControlName="CustomerServiceRb"
+        />
       </div>
 
+      <label class="col-md-3 col-form-label">Customer Service</label>
 
+      <div class="col-md-1">
+        <input
+          type="radio"
+          value="0"
+          name="CustomerServiceRb"
+          formControlName="CustomerServiceRb"
+        />
+      </div>
+
+      <label class="col-md-3 col-form-label">General Ledger</label>
     </div>
 
+    <div class="form-row">
+      <label class="col-md-3">Voucher date:</label>
+      <div class="form-group col-md-8 d-flex">
+        <input
+          id="dateFormat"
+          type="text"
+          class="form-control col-md-6"
+          bsDatepicker
+          formControlName="VoucherDate"
+          [bsConfig]="{ dateInputFormat: 'DD/MM/YYYY' }"
+          autocomplete="off"
+        />
+        
+          <button
+            type="button"
+            class="btn btn-success ml-2"
+            (click)="searchButtonClick()"
+          >
+            Search
+          </button>
+        
+      </div>
+    </div>
 
-  </div>
-
-
-
-
-  <div class="form-row">
-    <label for="MemNo" class="col-md-3">Voucher No:</label>
-    <div class="pl-2 form-group col-md-4">
-      <!-- <input
+    <div class="form-row">
+      <label for="MemNo" class="col-md-3">Voucher No:</label>
+      <div class="form-group col-md-4">
+        <!-- <input
         type="text"
         formControlName="MemNo"
         class="form-control"
         id="MemNo"
 
       /> -->
-      <select
-      class="form-control"
-      formControlName="VoucherNo"
-      >
-      <option value="0">-Select-</option>
-      <option *ngFor="let item of voucherList" [value]="item.VoucherNo">{{item.VoucherNo}}
-      </option>
-    </select>
-    </div>
-    <label *ngFor="let item of memInfo">{{ item.MemName }}</label>
-  </div>
-
-  <div class="col-md-8 mx-auto mt-2">
-    <div style="margin-left:40px;"class="buttons">
-      <button style="margin:5px;" class="btn btn-success" (click)="printButtonClick()">
-        Print
-      </button>
-      <button style="margin:5px;" class="btn btn-danger" id="exit">
-        Exit
-      </button>
+        <select class="form-control" formControlName="VoucherNo">
+          <option value="0">-Select-</option>
+          <option *ngFor="let item of voucherList" [value]="item.VoucherNo">
+            {{ item.VoucherNo }}
+          </option>
+        </select>
+      </div>
+      <label *ngFor="let item of memInfo">{{ item.MemName }}</label>
     </div>
 
-  </div>
-
-
-</form>
-
-
-
+    <div class="col-md-8 mx-auto mt-2">
+      <div  class="buttons">
+        <button
+          class="btn btn-success"
+          (click)="printButtonClick()"
+        >
+          Print
+        </button>
+        <!-- <button style="margin: 5px" class="btn btn-danger" id="exit">
+          Exit
+        </button> -->
+      </div>
+    </div>
+  </form>
 </app-accounting-wrapper>

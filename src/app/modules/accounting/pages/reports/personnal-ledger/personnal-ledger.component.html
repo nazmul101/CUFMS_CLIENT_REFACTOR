@@ -1,123 +1,135 @@
 <app-accounting-wrapper>
-    <form [formGroup]="PersonalLedgerForm" class="mx-auto mt-1 mt-5 border col-md-7 main-container">
-        <p class="mt-1 bg-dark title">Personal Ledger Report</p>
-        <div class="form-group row">
-            <label class="col-md-2 col-form-label" >Member No </label>
-            <div class="col-md-2">
-                <input type="text" class="form-control" id="MemberNoInput" formControlName="MemberNoInput" name="MemberNoInput" (focusout)="MemberNoChange()" />
-            </div>
-        </div>
+  <form [formGroup]="PersonalLedgerForm" class="mx-auto border col-md-7 pb-2">
+    <p class="bg-dark title">Personal Ledger Report</p>
+    <div class="form-group row">
+      <label class="col-md-2 col-form-label">Member No </label>
+      <div class="col-md-6">
+        <input
+          type="text"
+          class="form-control"
+          id="MemberNoInput"
+          formControlName="MemberNoInput"
+          name="MemberNoInput"
+          (focusout)="MemberNoChange()"
+        />
+      </div>
+    </div>
 
-        <div class="form-group row">
+    <div class="form-group row">
+      <label class="col-md-2 col-form-label">From Date </label>
+      <div class="col-md-2">
+        <input
+          id="dateFormat"
+          type="text"
+          class="form-control"
+          bsDatepicker
+          formControlName="IssueFromDate"
+          [bsConfig]="{ dateInputFormat: 'DD/MM/YYYY' }"
+          autocomplete="off"
+        />
+      </div>
+      <label class="col-md-2 col-form-label">To Date </label>
+      <div class="col-md-2">
+        <input
+          id="dateFormat"
+          type="text"
+          class="form-control"
+          bsDatepicker
+          formControlName="IssueToDate"
+          [bsConfig]="{ dateInputFormat: 'DD/MM/YYYY' }"
+          autocomplete="off"
+        />
+      </div>
+    </div>
 
-            <label class="col-md-2 col-form-label">From Date </label>
-            <div class="col-md-2">
-                <input id="dateFormat" type="text" class="form-control" bsDatepicker formControlName="IssueFromDate" [bsConfig]="{ dateInputFormat: 'DD/MM/YYYY' }" autocomplete="off" />
-            </div>
-            <label class="col-md-2 col-form-label">To Date </label>
-            <div class="col-md-2">
-                <input id="dateFormat" type="text" class="form-control" bsDatepicker formControlName="IssueToDate" [bsConfig]="{ dateInputFormat: 'DD/MM/YYYY' }" autocomplete="off" />
-            </div>
-        </div>
+    <div class="form-group row">
+        <div class="col-md-2"></div>
+      <div class="col-md-1 col-form-label">
+        <input
+          class="form-check-input ml-1 checkbox"
+          style="margin: 0.8rem"
+          type="checkbox"
+          id="AccChb"
+          value="0"
+          formControlName="AccChb"
+          (change)="checkBoxUpdate()"
+        />
+      </div>
+      <label class="col-md-2 col-form-label">With Close A/C</label>
+    </div>
 
+    <span *ngIf="!checked">
+      <div *ngIf="notCheckDataList.length != 0" class="mx-auto mt-1 col-md-12 set-height">
+        <table id="Data">
+          <tr>
+            <th>Select</th>
+            <th>A/c Type</th>
+            <th>A/c Title</th>
+            <th>A/c No.</th>
+            <th>Balance</th>
+          </tr>
+          <tr *ngFor="let item of notCheckDataList; let i = index">
+            <td class="text-center">
+              <input
+                type="checkbox"
+                [checked]="item.CheckBox"
+                formControlName="checkBoxCntrl"
+                (change)="changeCheck(i, item)"
+              />
+            </td>
+            <td>
+              {{ item.AccType }}
+            </td>
+            <td>
+              {{ item.AccTitle }}
+            </td>
+            <td>
+              {{ item.AccNo }}
+            </td>
+            <td>
+              {{ item.Balance }}
+            </td>
+          </tr>
+        </table>
+      </div>
+    </span>
 
-        <div class="form-group row">
-            <div class="col-md-1 col-form-label">
-                <input class="form-check-input ml-1 checkbox" style="margin: 0.8rem" type="checkbox" id="AccChb" value="0" formControlName="AccChb"  (change)="checkBoxUpdate()"/>
-            </div>
-            <label class="col-md-2 col-form-label">With Close A/C</label>
-        </div>
+    <span *ngIf="checked">
+      <div *ngIf="checkDataList.length != 0" class="mx-auto mt-1 col-md-12 set-height">
+        <table id="Data">
+          <tr>
+            <th>Select</th>
+            <th>A/c Type</th>
+            <th>A/c Title</th>
+            <th>A/c No.</th>
+            <th>Balance</th>
+          </tr>
+          <tr *ngFor="let item of checkDataList; let i = index">
+            <td class="text-center">
+              <input
+                type="checkbox"
+                [checked]="item.CheckBox"
+                formControlName="checkBoxCntrl"
+                (change)="changeCheck(i, item)"
+              />
+            </td>
+            <td>item.AccType</td>
+            <td>item.AccTitle</td>
+            <td>item.AccNo</td>
+            <td>item.Balance</td>
+          </tr>
+        </table>
+      </div>
+    </span>
 
+    <div class="buttons" >
+      <div>
+        <button class="btn btn-success" (click)="getReportToken()">View</button>
 
-
-        <span *ngIf="!checked">
-            <div *ngIf="notCheckDataList.length != 0" class="mx-auto mt-1 col-md-11">
-                <table id="Data">
-                    <tr>
-                        <th>Select</th>
-                        <th>A/c Type</th>
-                        <th>A/c Title</th>
-                        <th>A/c No.</th>
-                        <th>Balance</th>
-
-                    </tr>
-                    <tr *ngFor="let item of notCheckDataList  let i = index;">
-                        <td class="text-center">
-                            <input type="checkbox" [checked]="item.CheckBox" formControlName="checkBoxCntrl" (change)="changeCheck(i,item)">
-                        </td>
-                        <td>
-                            {{item.AccType}}
-                        </td>
-                        <td>
-                            {{item.AccTitle}}
-                        </td>
-                        <td>
-                            {{item.AccNo}}
-                        </td>
-                        <td>
-                            {{item.Balance}}
-                        </td>
-                    </tr>
-                </table>
-            </div>
-        </span>
-
-
-
-        <span *ngIf="checked">
-            <div *ngIf="checkDataList.length != 0" class="mx-auto mt-1 col-md-11">
-                <table id="Data">
-                    <tr>
-                        <th>Select</th>
-                        <th>A/c Type</th>
-                        <th>A/c Title</th>
-                        <th>A/c No.</th>
-                        <th>Balance</th>
-
-                    </tr>
-                    <tr *ngFor="let item of checkDataList  let i = index;">
-                        <td class="text-center">
-                            <input type="checkbox" [checked]="item.CheckBox"  formControlName="checkBoxCntrl" (change)="changeCheck(i,item)" >
-                        </td>
-                        <td>
-                            item.AccType
-                        </td>
-                        <td>
-                            item.AccTitle
-                        </td>
-                        <td>
-                            item.AccNo
-                        </td>
-                        <td>
-                            item.Balance
-                        </td>
-                    </tr>
-                </table>
-            </div>
-
-        </span>
-
-
-
-
-
-        <div class="buttons" class="col-md-12">
-
-            <div>
-                <button class="btn btn-success" (click)="getReportToken()">
-                    View
-                  </button>
-
-                <button class="btn btn-danger" (click)="exitPage()">
+        <!-- <button class="btn btn-danger" (click)="exitPage()">
                     Exit
-                  </button>
-
-            </div>
-        </div>
-    </form>
-
-
-
-
-
+                  </button> -->
+      </div>
+    </div>
+  </form>
 </app-accounting-wrapper>

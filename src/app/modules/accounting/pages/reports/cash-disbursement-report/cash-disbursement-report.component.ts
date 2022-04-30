@@ -125,7 +125,7 @@ export class CashDisbursementReportComponent implements OnInit, OnDestroy {
     if (selected != undefined) {
       return selected.Id;
     } else {
-      this.toastr.error('Invalid Account Type!', 'Error');
+      alert('Invalid Account Type!');
       this.CashDisbursementListForm.patchValue({
         AccType: 0,
         AccTypeCode: '',
@@ -188,7 +188,7 @@ export class CashDisbursementReportComponent implements OnInit, OnDestroy {
     if (selected != undefined) {
       return selected.Id;
     } else {
-      this.toastr.error('Invalid Collector !', 'Error');
+      alert('Invalid Collector !');
       this.CashDisbursementListForm.patchValue({
         Collector: 0,
         CollectorCode: '',
@@ -237,7 +237,7 @@ export class CashDisbursementReportComponent implements OnInit, OnDestroy {
     if (selected != undefined) {
       return selected.Id;
     } else {
-      this.toastr.error('Invalid Group !', 'Error');
+      alert('Invalid Group !');
       this.CashDisbursementListForm.patchValue({
         Group: 0,
         GroupCode: '',
@@ -290,7 +290,7 @@ export class CashDisbursementReportComponent implements OnInit, OnDestroy {
     if (selected != undefined) {
       return selected.Id;
     } else {
-      this.toastr.error('Invalid Teller !', 'Error');
+      alert('Invalid Teller !');
       this.CashDisbursementListForm.patchValue({
         Teller: 0,
         TellerCode: '',
@@ -337,7 +337,7 @@ export class CashDisbursementReportComponent implements OnInit, OnDestroy {
             this.MemberDetailsList = x;
             // invalid memberno
             if (this.MemberDetailsList.MemberNo == 0) {
-              this.toastr.error('Invalid Member No!', 'Error');
+              alert('Invalid Member No!');
             }
             if (this.MemberDetailsList.MemberName) {
               this.CashDisbursementListForm.patchValue({
@@ -507,35 +507,35 @@ export class CashDisbursementReportComponent implements OnInit, OnDestroy {
       !this.chbIsAllAccTypeStatus &&
       this.CashDisbursementListForm.controls['AccTypeCode'].value == ''
     ) {
-      this.toastr.warning('Please Select Account Type!');
+      alert('Please Select Account Type!');
       return;
     }
     if (
       !this.chbIsAllCollectorStatus &&
       this.CashDisbursementListForm.controls['CollectorCode'].value == ''
     ) {
-      this.toastr.warning('Please Select Collector Code!');
+      alert('Please Select Collector Code!');
       return;
     }
     if (
       !this.chbIsAllGroupStatus &&
       this.CashDisbursementListForm.controls['GroupCode'].value == ''
     ) {
-      this.toastr.warning('Please Select Group Name!');
+      alert('Please Select Group Name!');
       return;
     }
     if (
       !this.chbIsAllMemberStatus &&
       this.CashDisbursementListForm.controls['MemNo'].value == ''
     ) {
-      this.toastr.warning('Please Select Member No!');
+      alert('Please Select Member No!');
       return;
     }
     if (
       !this.chbIsAllTellerStatus &&
       this.CashDisbursementListForm.controls['TellerCode'].value == ''
     ) {
-      this.toastr.warning('Please Select User Id!');
+      alert('Please Select User Id!');
       return;
     }
 

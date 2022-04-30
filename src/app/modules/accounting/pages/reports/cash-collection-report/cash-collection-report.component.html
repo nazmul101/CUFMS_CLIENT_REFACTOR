@@ -1,10 +1,6 @@
 <app-accounting-wrapper>
-  <form
-    [formGroup]="CashCollectionReportForm"
-    class="mx-auto border col-md-7 main-container p-2"
-  >
-    <p class=" bg-dark title">Cash Collection Report</p>
-
+  <form [formGroup]="CashCollectionReportForm" class="mx-auto border col-md-7 pb-2">
+    <p class="bg-dark title">Cash Collection Report</p>
     <div class="form-group row">
       <div class="col-md-1">
         <input
@@ -393,7 +389,7 @@
     </div>
 
     <div class="buttons">
-      <button class="btn btn-success" (click)="getReportToken()">
+      <button class="btn btn-success ml-5" (click)="getReportToken()">
         Preview/Print
       </button>
     </div>

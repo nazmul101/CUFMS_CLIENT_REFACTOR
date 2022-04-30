@@ -35,11 +35,11 @@ export class MemberTransferComponent implements OnInit {
 
   btnSearchClick(){
     if(this.memberTransferForm.value.MemberNo==''){
-      this.toaster.warning('Please Enter the Member No.'); return;
+      alert('Please Enter the Member No.'); return;
     }
     this.memberTransferService.MemberNoChange(this.memberTransferForm.value.MemberNo).pipe(first()).subscribe((x:any)=>{
       if(!x.Success){
-        this.toaster.error(x.Message);
+        alert(x.Message);
         this.memberTransferForm.controls['MemberNo'].setValue('');
         return;
       }
@@ -53,15 +53,15 @@ export class MemberTransferComponent implements OnInit {
 
   btnTransferClick(){
     if(this.memberTransferForm.value.MemberNo=''){
-      this.toaster.warning('Please Enter the Member No.'); return;
+      alert('Please Enter the Member No.'); return;
     }
     this.memberTransferService.MemberTransferProcess(this.memberNo, this.toMemTitle).pipe(first()).subscribe((x:any)=>{
       if(!x.Success){
-        this.toaster.error(x.Message);
+        alert(x.Message);
         this.memberTransferForm.controls['MemberNo'].setValue('');
         return;
       }
-      this.toaster.success(x.Message);
+      alert(x.Message);
     })
   }
 }

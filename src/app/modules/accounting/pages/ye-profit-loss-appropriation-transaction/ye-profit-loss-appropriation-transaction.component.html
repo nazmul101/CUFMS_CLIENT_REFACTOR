@@ -1,8 +1,8 @@
 <app-accounting-wrapper>
 
   <form [formGroup]='YEProLossAppTrnForm'>
-      <div class="mx-auto mt-1 mt-5 border col-md-5 main-container">
-          <div class="mt-1 bg-dark title row-md-12 ml-0 pl-0 d-flex">
+      <div class="mx-auto border col-md-7">
+          <div class="bg-dark title row-md-12 ml-0 pl-0 d-flex">
               <div class="col-md-9 ml-0 pl-0">Year End Profit Loss Appropriation Transaction</div>
           </div>
 
@@ -22,18 +22,18 @@
               <tr>
                 <td></td>
                 <td>
-                  <button *ngIf="!showVoucher" type="button" (click)="processBtnClick()"  class="btn">Process</button>
-                  <button *ngIf="showVoucher"  type="button" (click)="setParameter1()"  class="btn">Preview / Print</button>
-                  <button *ngIf="showVoucher"  type="button" (click)="postBtnClick()"  class="btn ml-5">Post</button>
+                  <button *ngIf="!showVoucher" type="button" (click)="processBtnClick()"  class="btn btn-success">Process</button>
+                  <button *ngIf="showVoucher"  type="button" (click)="setParameter1()"  class="btn btn-primary ml-3">Preview / Print</button>
+                  <button *ngIf="showVoucher"  type="button" (click)="postBtnClick()"  class="btn btn-info ml-3">Post</button>
 
-                  <button type="button"  (click)="exitPage()" class="btn ml-5" >Exit</button>
+                  <!-- <button type="button"  (click)="exitPage()" class="btn ml-5" >Exit</button> -->
                 </td>
               </tr>
           </table>
       </div>
   </form>
 
-  <div *ngIf="DataList.length>0" class="mx-auto mt-1 mt-5 col-md-7 set-height">
+  <div *ngIf="DataList.length>0" class="mx-auto mt-1 col-md-7 set-height">
       <table id="Data" class="col-md-12">
           <tr>
               <th>Prov Code</th>

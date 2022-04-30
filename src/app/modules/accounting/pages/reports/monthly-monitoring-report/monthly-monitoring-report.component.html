@@ -1,9 +1,24 @@
 <app-accounting-wrapper>
-  <form [formGroup]='accLedgerBalanceSMSForm'>
-      <div class="mx-auto border col-md-12 main-container">
+  <form [formGroup]='monthlyMonitoringReportForm'>
+      <div class="mx-auto border col-md-6 main-container">
           <p class="mt-1 bg-dark title">
             Monthly Monitoring Report</p>
-          <div class="form-row ml-0 mt-2 col-md-7">
+          <div class="form-row ml-0 mt-2 col-md-12">
+            <span class="ml-3 pl-3" ></span>
+            <label class="col-md-3 pr-0">For Month:</label>
+            <div class="form-group col-md-8 d-flex mt-0 pt-0 pl-0 mr-2 pr-4">
+                <select class="form-control pt-0 col-md-5" formControlName="Month">
+                  <option *ngFor="let item of calanderList" [value]="item.Id">{{item.Description}}
+                  </option>
+                </select>
+                <label class="col-md-2 pr-0 pr-2 mr-3">Year:</label>
+                <select class="form-control pt-0 col-md-5" formControlName="Year">
+                  <option *ngFor="let item of yearList" [value]="item.Id">{{item.Description}}
+                  </option>
+                </select>
+            </div>
+          </div>
+          <div class="form-row ml-0 mt-2 col-md-12">
               <input type="checkbox" class="ml-3 pl-5 mt-1" checked (change)="changeCheckCollector()">
               <label class="col-md-3 pr-0">Collector Code:</label>
               <div class="form-group col-md-8 d-flex mt-0 pt-0">
@@ -15,7 +30,7 @@
                   </select>
               </div>
           </div>
-          <div class="form-row ml-0 mt-2 col-md-7">
+          <div class="form-row ml-0 mt-2 col-md-12">
               <input type="checkbox" class="ml-3 pl-5 mt-1" checked (change)="changeCheckGroup()">
               <label class="col-md-3 pr-0">Group Name:</label>
               <div class="form-group  col-md-8 d-flex mt-0 pt-0">
@@ -27,41 +42,72 @@
                   </select>
               </div>
         </div>
+        <div class="button d-flex ml-2 col-md-8">
+          <button class="ml-4 pl-5 btn btn-success mb-2" (click)="btnProcessClick()"> Process </button>
+          <button class="ml-2 btn btn-success mb-2" > Exit </button>
+        </div>
+        <div *ngIf="previewDataList.length>0 " class="set-height col-md-12">
+          <table id="Data" class="col-md-12">
+            <tr>
+                <th>SL.</th>
+                <th>Perticulars</th>
+                <th>No.(s)</th>
+                <th>Amount</th>
+                <th>Action</th>
+            </tr>
+            <tr *ngFor="let item of previewDataList">
+                <td class="text-center">{{item.SLNO}}</td>
+                <td class="text-center">{{item.Perticulars}}</td>
+                <td class="text-center">{{item.Numbers}}</td>
+                <td class="text-center">{{item.Amount}}</td>
+                <td class="text-center">
+                  <button class="mt-2 btn btn-success mb-2" (click)="getSubHeadData(item.SLNO)"> Select </button>
+                </td>
+            </tr>
+          </table>
+        </div>
+
+        <!-- <div *ngIf="previewDataList.length==1" class="col-md-12">
+          <table id="Data" class="col-md-12">
+            <tr>
+                <th>SL.</th>
+                <th>Perticulars</th>
+                <th>No.(s)</th>
+                <th>Amount</th>
+            </tr>
+            <tr *ngFor="let item of previewDataList">
+                <td class="text-center">{{item.SLNO}}</td>
+                <td class="text-center">{{item.Perticulars}}</td>
+                <td class="text-center">{{item.Numbers}}</td>
+                <td class="text-center">{{item.Amount}}</td>
+            </tr>
+          </table>
+        </div> -->
+
+        <div *ngIf="previewSubHeadList.length>0" class="set-height2 col-md-12 mt-3">
+          <table id="Data" class="col-md-12">
+            <tr>
+                <th>SL.</th>
+                <th>Perticulars</th>
+                <th>No.(s)</th>
+                <th>Amount</th>
+                <th>Action</th>
+            </tr>
+            <tr *ngFor="let item of previewSubHeadList">
+                <td class="text-center">{{item.SLNO}}</td>
+                <td class="text-center">{{item.Perticulars}}</td>
+                <td class="text-center">{{item.Numbers}}</td>
+                <td class="text-center">{{item.Amount}}</td>
+                <td class="text-center">
+                  <button class="mt-2 btn btn-success mb-2" (click)="getFullHeadData(item)"> Select </button>
+                </td>
+            </tr>
+          </table>
+        </div>
+
+
           <!-- <div class="form-row ml-0 mt-2 mx-auto">
-            <div *ngIf="showGenerateList" class="set-height col-md-12">
-              <table id="Data" class="col-md-12">
-                <tr>
-                    <th>Select</th>
-                    <th>Mem No.</th>
-                    <th>Name</th>
-                    <th>Mobile No.</th>
-                    <th>AccNoA</th>
-                    <th>BalanceA</th>
-                    <th>AccNoB</th>
-                    <th>BalanceB</th>
-                    <th>AccNoC</th>
-                    <th>BalanceC</th>
-                    <th>AccNoD</th>
-                    <th>BalanceD</th>
-                </tr>
-                <tr *ngFor="let item of generateList">
-                    <td class="text-center">
-                        <input type="checkbox" [checked]="item.SelectFlag" (change)="changeAccCheck(item.ID)">
-                    </td>
-                    <td class="text-center">{{item.MemNo}}</td>
-                    <td class="text-center">{{item.MemName}}</td>
-                    <td class="text-center">{{item.MemPreMobile}}</td>
-                    <td class="text-center">{{item.AccNoA}}</td>
-                    <td class="text-center">{{item.ClosingA}}</td>
-                    <td class="text-center">{{item.AccNoB}}</td>
-                    <td class="text-center">{{item.ClosingB}}</td>
-                    <td class="text-center">{{item.AccNoC}}</td>
-                    <td class="text-center">{{item.ClosingC}}</td>
-                    <td class="text-center">{{item.AccNoD}}</td>
-                    <td class="text-center">{{item.ClosingD}}</td>
-                </tr>
-              </table>
-            </div>
+
             <div *ngIf="!showGenerateList" class="set-height col-md-12">
               <table id="Data" class="col-md-12">
                 <tr>

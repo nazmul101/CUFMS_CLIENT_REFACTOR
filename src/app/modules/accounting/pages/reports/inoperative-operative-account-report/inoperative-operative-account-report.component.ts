@@ -183,7 +183,7 @@ export class InoperativeOperativeAccountReportComponent implements OnInit {
   public getReportToken = () => {
    if(this.InoperativeOperativeForm.value.AccNameInput=="")
    {
-     this.toastr.warning("Please Select Account Type!")
+     alert("Please Select Account Type!")
      return;
    }
     this.spinner.show();

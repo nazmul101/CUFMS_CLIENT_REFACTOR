@@ -1,9 +1,9 @@
 <app-accounting-wrapper>
   <form
     [formGroup]="LoanDisbursementForm"
-    class="mx-auto mt-1 mt-5 border col-md-7 main-container"
+    class="mx-auto border col-md-7 pb-2"
   >
-    <p class="mt-1 bg-dark title">CS Daily Transaction Reports</p>
+    <p class="bg-dark title">CS Daily Transaction Reports</p>
 
     <div class="form-group row">
       <div class="col-md-1">
@@ -33,7 +33,7 @@
       <div class="col-md-5">
         <select
           disabled="IsAccTypeDisabled"
-          class="form-control"
+          class="form-control pt-0"
           formControlName="AccType"
           (change)="onChangeAccType($event)"
         >
@@ -76,7 +76,7 @@
       <div class="col-md-5">
         <select
           disabled="IsCollectorDisabled"
-          class="form-control"
+          class="form-control pt-0"
           formControlName="Collector"
           (change)="onChangeCollector($event)"
         >
@@ -119,7 +119,7 @@
       <div class="col-md-5">
         <select
           disabled="IsGroupDisabled"
-          class="form-control"
+          class="form-control pt-0"
           formControlName="Group"
           (change)="onChangeGroup($event)"
         >
@@ -162,7 +162,7 @@
       <div class="col-md-5">
         <select
           disabled="IsTrnTypeDisabled"
-          class="form-control"
+          class="form-control pt-0"
           formControlName="TrnType"
           (change)="onChangeTrnType($event)"
         >
@@ -205,7 +205,7 @@
       <div class="col-md-5">
         <select
           disabled="IsTrnModeDisabled"
-          class="form-control"
+          class="form-control pt-0"
           formControlName="TrnMode"
           (change)="onChangeTrnMode($event)"
         >
@@ -249,7 +249,7 @@
 
       <div class="col-md-5">
         <select
-          class="form-control"
+          class="form-control pt-0"
           formControlName="Purpose"
           disabled="IsPurposeDisabled"
           (change)="onChangePurpose($event)"
@@ -360,7 +360,7 @@
 
       <div class="col-md-5">
         <select
-          class="form-control"
+          class="form-control pt-0"
           formControlName="Teller"
           disabled="IsTellerDisabled"
           (change)="onChangeTeller($event)"
@@ -455,11 +455,11 @@
       />
     </div>
     <!-- style="margin-left: 0.6rem" -->
-    <label class="col-md-6 col-form-label">All Normal Transaction</label>
-    <div class="col-md-5">
+    <label class="col-md-3 col-form-label">All Normal Transaction</label>
+    <div class="col-md-3">
       <select
         disabled="IsNormalTransactionDisabled"
-        class="form-control"
+        class="form-control pt-0"
         formControlName="NormalTransaction"
       >
         <option value="0">-Select-</option>
@@ -550,7 +550,8 @@
     </div>
 
     <div class="form-group row">
-      <div class="col-md-12">
+      <div class="col-md-4"></div>
+      <div class="col-md-4">
         <input
           type="radio"
           class="form-check-input position-static ml-1 checkbox"
@@ -562,10 +563,7 @@
           >Voucher Wise</label
         >
       </div>
-    </div>
-
-    <div class="form-group row">
-      <div class="col-md-12">
+      <div class="col-md-4">
         <input
           type="radio"
           class="form-check-input position-static ml-1 checkbox"
@@ -577,10 +575,12 @@
           >Collector Wise</label
         >
       </div>
+
     </div>
 
     <div class="form-group row">
-      <div class="col-md-12">
+      <div class="col-md-4"></div>
+      <div class="col-md-4">
         <input
           type="radio"
           class="form-check-input position-static ml-1 checkbox"
@@ -592,10 +592,7 @@
           >Old A/C No. Wise</label
         >
       </div>
-    </div>
-
-    <div class="form-group row">
-      <div class="col-md-12">
+      <div class="col-md-4">
         <input
           type="radio"
           class="form-check-input position-static ml-1 checkbox"

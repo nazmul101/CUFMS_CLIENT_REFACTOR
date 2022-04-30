@@ -238,7 +238,7 @@ export class MemberPersonnalLedgerDetailReportComponent
           },
           (err) => {
             this.spinner.hide();
-            this.toastr.error('Invalid !', 'Error');
+            alert('Invalid !');
           }
         );
     }
@@ -355,7 +355,7 @@ export class MemberPersonnalLedgerDetailReportComponent
             this.MemberDetailsList = x;
             // invalid memberno
             if (this.MemberDetailsList.MemberNo == 0) {
-              this.toastr.error('Invalid Member No!', 'Error');
+              alert('Invalid Member No!');
             }
             if (this.MemberDetailsList.MemberName) {
               this.MemberPersonnalLedgerForm.patchValue({
@@ -495,12 +495,12 @@ export class MemberPersonnalLedgerDetailReportComponent
 
     // logic for report names start
     // if ((this.allCheckedList = [])) {
-    //   this.toastr.warning('Please select atleast one account!');
+    //   alert('Please select atleast one account!');
     //   return;
     // }
 
     if (this.allCheckedList.length == 0) {
-      this.toastr.warning('Please select atleast one account!');
+      alert('Please select atleast one account!');
       return;
     } else {
       if (this.allCheckedList.length == 1) {
@@ -553,7 +553,7 @@ export class MemberPersonnalLedgerDetailReportComponent
           new ReportKeyValue('AccNoD', this.allCheckedList[3].AccNo)
         );
       } else {
-        this.toastr.warning('Please select less than 5 account!');
+        alert('Please select less than 5 account!');
         return;
       }
     }
@@ -562,7 +562,7 @@ export class MemberPersonnalLedgerDetailReportComponent
 
   public getReportToken = () => {
     if (this.MemberPersonnalLedgerForm.invalid) {
-      this.toastr.warning('Please fill all the required field!');
+      alert('Please fill all the required field!');
       return;
     }
 
@@ -661,7 +661,7 @@ export class MemberPersonnalLedgerDetailReportComponent
   //           this.MemberDetailsListByOldAcNo = x;
   //           // invalid memberno
   //           if (this.MemberDetailsListByOldAcNo.MemNo == 0) {
-  //             this.toastr.error('Invalid Account Type or Account No!', 'Error');
+  //             alert('Invalid Account Type or Account No!');
   //           }
   //           if (this.MemberDetailsListByOldAcNo.MemberName) {
   //             this.AccountStatementForm.patchValue({
