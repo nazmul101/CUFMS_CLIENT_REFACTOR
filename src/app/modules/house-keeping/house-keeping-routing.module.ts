@@ -56,10 +56,12 @@ import { AutoVoucherPrintComponent } from './pages/system-setup/auto-voucher-pri
 import { MasterTransactionControlComponent } from './pages/system-setup/master-transaction-control/master-transaction-control.component';
 import { CreateLogoImageComponent } from './pages/create-logo-image/create-logo-image.component';
 import { RestoreDatabaseComponent } from './pages/restore-database/restore-database.component';
+import { MigrateOldUserComponent } from './pages/migrate-old-user/migrate-old-user.component';
 
 const routes: Routes = [
   { path: '', component: HouseKeepingComponent },
 
+  { path: 'user-migration', component: MigrateOldUserComponent },
   { path: 'restore-database', component: RestoreDatabaseComponent },
   { path: 'profession-code-maintenance', component: ProfessionalCodeComponent },
   { path: 'nationality-code-maintenance', component: NationalityCodeComponent },
