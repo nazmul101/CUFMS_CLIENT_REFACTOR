@@ -3,7 +3,11 @@ import { FormControl, FormGroup } from '@angular/forms';
 import { Router } from '@angular/router';
 import { NgxSpinnerService } from 'ngx-spinner';
 import { ToastrService } from 'ngx-toastr';
-import { first } from 'rxjs/operators';
+import { Subject } from 'rxjs';
+import { first, takeUntil } from 'rxjs/operators';
+import { ReportCommonModel, ReportKeyValue } from 'src/app/Models/report-common.model';
+import { ReportCommonService } from 'src/app/services/report-common.service';
+import { environment } from 'src/environments/environment';
 import { MonthlyMonitoringFinalHeadDataModel } from '../../../models/monthly-monitoring-report.model';
 import { AccountingService } from '../../../services/accounting.service';
 import { MobileSmsService } from '../../../services/mobile-sms.service';
@@ -30,7 +34,10 @@ export class MonthlyMonitoringReportComponent implements OnInit {
   yearList: any[] = [];
   previewDataList: any[] = [];
   previewSubHeadList: any[] = [];
-  finalSubModelData: MonthlyMonitoringFinalHeadDataModel;
+  finalSubModelData: MonthlyMonitoringFinalHeadDataModel = new MonthlyMonitoringFinalHeadDataModel();
+  viewSortBtn = false;
+  private reportModel: ReportCommonModel = new ReportCommonModel();
+  private destroy$: Subject<void> = new Subject<void>();
 
   constructor(
     private mobileSmsService: MobileSmsService,
@@ -38,6 +45,7 @@ export class MonthlyMonitoringReportComponent implements OnInit {
     private toaster: ToastrService,
     private router: Router,
     private accService: AccountingService,
+    private aService: ReportCommonService
   ) { }
 
   ngOnInit(): void {
@@ -52,6 +60,7 @@ export class MonthlyMonitoringReportComponent implements OnInit {
     this.yearList = [];
     this.previewDataList = [];
     this.previewSubHeadList = [];
+    this.viewSortBtn = false;
   }
 
   initializeForm(){
@@ -163,18 +172,251 @@ export class MonthlyMonitoringReportComponent implements OnInit {
     })
   }
 
-  getFullHeadData(item:any){
-    this.spinner.show();
+  setFullHeadData(item:any){
     this.monthlyMonitoringReportForm.controls['FullHeadSLNO'].setValue(item.SLNO);
     this.monthlyMonitoringReportForm.controls['AccType'].setValue(item.AccType);
     this.monthlyMonitoringReportForm.controls['CSGLFlag'].setValue(item.CSGLFlag);
+    this.getFullHeadData();
+  }
+
+  sortBtnClick(){
+    if(this.monthlyMonitoringReportForm.value.SortFlag=='0'){
+      this.monthlyMonitoringReportForm.controls['SortFlag'].setValue('1');
+    }
+    else{
+      this.monthlyMonitoringReportForm.controls['SortFlag'].setValue('0');
+    }
+    this.getFullHeadData();
+  }
+
+  backBtn2(){
+    this.viewSortBtn = false;
+    this.finalSubModelData = new MonthlyMonitoringFinalHeadDataModel();
+  }
+
+  backBtn1(){
+    this.previewSubHeadList = [];
+  }
+
+  getFullHeadData(){
+    this.spinner.show();
     this.accService.monthlyMonitoringFullHeadData(this.monthlyMonitoringReportForm.value).pipe(first()).subscribe((x:any)=>{
       console.log(x);
       this.finalSubModelData = x;
-      console.log(x);
+      if(this.finalSubModelData.GvDtlHeader==null) this.finalSubModelData.GvDtlHeader = [];
+      if(this.finalSubModelData.GvDtlHeader1==null) this.finalSubModelData.GvDtlHeader1 = [];
+      if(this.finalSubModelData.GvDtlHeader2==null) this.finalSubModelData.GvDtlHeader2 = [];
+      if(this.finalSubModelData.GvDtlHeader3==null) this.finalSubModelData.GvDtlHeader3 = [];
+      if(this.finalSubModelData.GvDtlHeader4==null) this.finalSubModelData.GvDtlHeader4 = [];
+      this.previewDataList = this.finalSubModelData.MainList;
+      this.previewSubHeadList = this.finalSubModelData.SubList;
+      this.viewSortBtn = true;
       // this.previewSubHeadList = x.SubList;
       // this.previewDataList = x.MainList;
-      // this.spinner.hide();
+      this.spinner.hide();
     })
   }
+
+  btnPrint1(){
+    var fValue = this.monthlyMonitoringReportForm.value;
+    this.reportModel.Values = [];
+
+    this.reportModel.Values.push(
+      new ReportKeyValue('CommonName1', fValue.Month.toString() + '\'' + fValue.Year.toString())
+    );
+    let collectorText = this.collectorCodeList.find(x=>x.Id==fValue.CollectorCode);
+    if(this.isDisableCollector){
+      this.reportModel.Values.push(
+        new ReportKeyValue('CommonNo2', "0")
+      );
+      this.reportModel.Values.push(
+        new ReportKeyValue('CommonName2', "All")
+      );
+    }
+    else{
+      this.reportModel.Values.push(
+        new ReportKeyValue('CommonNo2',collectorText.Id)
+      );
+      this.reportModel.Values.push(
+        new ReportKeyValue('CommonName2', collectorText.Description)
+      );
+    }
+    let groupText = this.collectorCodeList.find(x=>x.Id==fValue.GroupName);
+    if(this.isDisableCollector){
+      this.reportModel.Values.push(
+        new ReportKeyValue('CommonNo3', "0")
+      );
+      this.reportModel.Values.push(
+        new ReportKeyValue('CommonNo3', "All")
+      );
+    }
+    else{
+      this.reportModel.Values.push(
+        new ReportKeyValue('CommonNo3',groupText.Id)
+      );
+      this.reportModel.Values.push(
+        new ReportKeyValue('CommonNo3', groupText.Description)
+      );
+    }
+    this.reportModel.ReportName = 'rptCsMonitoringReport1';
+    this.getReportToken();
+  }
+
+  btnPrint2(){
+    var fValue = this.monthlyMonitoringReportForm.value;
+    this.reportModel.Values = [];
+
+    this.reportModel.Values.push(
+      new ReportKeyValue('CommonName1', fValue.Month.toString() + '\'' + fValue.Year.toString())
+    );
+    let particularInfo = this.previewDataList.find(x=>x.SLNO == fValue.SubHeadSLNO);
+    this.reportModel.Values.push(
+      new ReportKeyValue('CommonName2',particularInfo.Perticulars)
+    );
+    let collectorText = this.collectorCodeList.find(x=>x.Id==fValue.CollectorCode);
+    if(this.isDisableCollector){
+      this.reportModel.Values.push(
+        new ReportKeyValue('CommonNo3', "0")
+      );
+      this.reportModel.Values.push(
+        new ReportKeyValue('CommonName3', "All")
+      );
+    }
+    else{
+      this.reportModel.Values.push(
+        new ReportKeyValue('CommonNo3',collectorText.Id)
+      );
+      this.reportModel.Values.push(
+        new ReportKeyValue('CommonName3', collectorText.Description)
+      );
+    }
+    let groupText = this.collectorCodeList.find(x=>x.Id==fValue.GroupName);
+    if(this.isDisableCollector){
+      this.reportModel.Values.push(
+        new ReportKeyValue('CommonNo4', "0")
+      );
+      this.reportModel.Values.push(
+        new ReportKeyValue('CommonName4', "All")
+      );
+    }
+    else{
+      this.reportModel.Values.push(
+        new ReportKeyValue('CommonNo4',groupText.Id)
+      );
+      this.reportModel.Values.push(
+        new ReportKeyValue('CommonName4', groupText.Description)
+      );
+    }
+    this.reportModel.ReportName = 'rptCsMonitoringReport2';
+    this.getReportToken();
+  }
+
+  btnPrint3(){
+    var fValue = this.monthlyMonitoringReportForm.value;
+    this.reportModel.Values = [];
+
+    this.reportModel.Values.push(
+      new ReportKeyValue('CommonName1', fValue.Month.toString() + '\'' + fValue.Year.toString())
+    );
+    let particularInfo = this.previewDataList.find(x=>x.SLNO == fValue.SubHeadSLNO);
+    this.reportModel.Values.push(
+      new ReportKeyValue('CommonName2',particularInfo.Perticulars)
+    );
+    let commonNameInfo = this.previewSubHeadList.find(x=>x.AccType==fValue.AccType)
+    this.reportModel.Values.push(
+      new ReportKeyValue('CommonName3',commonNameInfo.AccType)
+    );
+    this.reportModel.Values.push(
+      new ReportKeyValue('CommonName4',commonNameInfo.Perticulars)
+    );
+    let collectorText = this.collectorCodeList.find(x=>x.Id==fValue.CollectorCode);
+    if(this.isDisableCollector){
+      this.reportModel.Values.push(
+        new ReportKeyValue('CommonNo5', "0")
+      );
+      this.reportModel.Values.push(
+        new ReportKeyValue('CommonName5', "All")
+      );
+    }
+    else{
+      this.reportModel.Values.push(
+        new ReportKeyValue('CommonNo5',collectorText.Id)
+      );
+      this.reportModel.Values.push(
+        new ReportKeyValue('CommonName5', collectorText.Description)
+      );
+    }
+    let groupText = this.collectorCodeList.find(x=>x.Id==fValue.GroupName);
+    if(this.isDisableCollector){
+      this.reportModel.Values.push(
+        new ReportKeyValue('CommonNo6', "0")
+      );
+      this.reportModel.Values.push(
+        new ReportKeyValue('CommonName6', "All")
+      );
+    }
+    else{
+      this.reportModel.Values.push(
+        new ReportKeyValue('CommonNo6',groupText.Id)
+      );
+      this.reportModel.Values.push(
+        new ReportKeyValue('CommonName6', groupText.Description)
+      );
+    }
+    if (fValue.CSGLFlag == "0" && (fValue.FullHeadSLNO == "102" || fValue.FullHeadSLNO == "104" || (fValue.FullHeadSLNO == "107" || fValue.FullHeadSLNO == "108") || (fValue.FullHeadSLNO == "110" || fValue.FullHeadSLNO == "112" || (fValue.FullHeadSLNO == "114" || fValue.FullHeadSLNO == "201")) || (fValue.FullHeadSLNO == "401" || fValue.FullHeadSLNO == "403" || (fValue.FullHeadSLNO == "501" || fValue.FullHeadSLNO == "502") || (fValue.FullHeadSLNO == "503" || fValue.FullHeadSLNO == "504" || fValue.FullHeadSLNO == "505"))))
+    {
+       this.reportModel.ReportName = 'rptCsMonitoringReport3';
+    }
+    else if (fValue.CSGLFlag == "0" && (fValue.FullHeadSLNO == "118" || fValue.FullHeadSLNO == "119" || (fValue.FullHeadSLNO == "120" || fValue.FullHeadSLNO == "121") || (fValue.FullHeadSLNO == "122" || fValue.FullHeadSLNO == "123" || (fValue.FullHeadSLNO == "124" || fValue.FullHeadSLNO == "405")) || (fValue.FullHeadSLNO == "406" || fValue.FullHeadSLNO == "407" || (fValue.FullHeadSLNO == "408" || fValue.FullHeadSLNO == "409"))))
+    {
+      this.reportModel.Values.push(
+        new ReportKeyValue('CommonNo1', fValue.SortFlag)
+      );
+      this.reportModel.ReportName = 'rptCsMonitoringReport7';
+    }
+    else if (fValue.CSGLFlag == "0" && (fValue.FullHeadSLNO == "101" || fValue.FullHeadSLNO == "103" || (fValue.FullHeadSLNO == "105" || fValue.FullHeadSLNO == "106") || (fValue.FullHeadSLNO == "109" || fValue.FullHeadSLNO == "111" || (fValue.FullHeadSLNO == "113" || fValue.FullHeadSLNO == "301")) || (fValue.FullHeadSLNO == "302" || fValue.FullHeadSLNO == "303" || (fValue.FullHeadSLNO == "304" || fValue.FullHeadSLNO == "402") || (fValue.FullHeadSLNO == "404" || fValue.FullHeadSLNO == "601" || (fValue.FullHeadSLNO == "602" || fValue.FullHeadSLNO == "603"))) || fValue.FullHeadSLNO == "604"))
+    {
+      this.reportModel.Values.push(
+        new ReportKeyValue('CommonNo1', fValue.SortFlag)
+      );
+      this.reportModel.ReportName = 'rptCsMonitoringReport6';
+    }
+    else if (fValue.CSGLFlag == "0" && fValue.FullHeadSLNO == "605")
+    {
+      this.reportModel.ReportName = 'rptCsMonitoringReport5';
+    }
+    else if (fValue.CSGLFlag == "1" && (fValue.FullHeadSLNO == "601" || fValue.FullHeadSLNO == "602" || (fValue.FullHeadSLNO == "603" || fValue.FullHeadSLNO == "604")))
+    {
+      this.reportModel.Values.push(
+        new ReportKeyValue('CommonNo1', fValue.SortFlag)
+      );
+      this.reportModel.ReportName = 'rptCsMonitoringReport4';
+    }
+    this.getReportToken();
+  }
+
+
+  public getReportToken = () => {
+    this.spinner.show();
+    console.log(this.reportModel);
+    this.aService
+      .getReportToken(this.reportModel)
+      .pipe(takeUntil(this.destroy$))
+      .subscribe(
+        (x) => {
+          this.setIframe(x);
+          this.spinner.hide();
+        },
+        (err) => {
+          this.spinner.hide();
+        }
+      );
+  }
+
+  private setIframe = (x: any) => {
+    var iFramePath = environment.reportUrl + 'id=' + x.id + '&token=' + x.token;
+
+    window.open(iFramePath, '_blank');
+  }
+
 }
