@@ -25,16 +25,16 @@ export class GvDtlHeaderModel
 }
 
 export class MonthlyMonitoringFinalHeadDataModel{
-  GvDtlHeaderInfo1Visible: boolean;
-  GvDtlHeaderInfo2Visible: boolean;
-  GvDtlHeaderInfo3Visible: boolean;
-  GvDtlHeaderInfo4Visible: boolean;
-  GvDtlHeaderInfoVisible: boolean;
-  SubList: MonthlyMonitoringPreviewGetModel[];
-  MainList: MonthlyMonitoringPreviewGetModel[];
-  GvDtlHeader?: GvDtlHeaderModel[];
-  GvDtlHeader1?: GvDtlHeaderModel[];
-  GvDtlHeader2?: GvDtlHeaderModel[];
-  GvDtlHeader3?: GvDtlHeaderModel[];
-  GvDtlHeader4?: GvDtlHeaderModel[];
+  GvDtlHeaderInfo1Visible: boolean = false;
+  GvDtlHeaderInfo2Visible: boolean = false;
+  GvDtlHeaderInfo3Visible: boolean = false;
+  GvDtlHeaderInfo4Visible: boolean = false;
+  GvDtlHeaderInfoVisible: boolean = false;
+  SubList: MonthlyMonitoringPreviewGetModel[] = [];
+  MainList: MonthlyMonitoringPreviewGetModel[] = [];
+  GvDtlHeader?: GvDtlHeaderModel[] = [];
+  GvDtlHeader1?: GvDtlHeaderModel[] = [];
+  GvDtlHeader2?: GvDtlHeaderModel[] = [];
+  GvDtlHeader3?: GvDtlHeaderModel[] = [];
+  GvDtlHeader4?: GvDtlHeaderModel[] = [];
 }

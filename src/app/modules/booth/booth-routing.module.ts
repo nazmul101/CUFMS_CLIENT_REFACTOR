@@ -10,6 +10,10 @@ import { PaymentTransactionWithdrawalComponent } from '../accounting/pages/payme
 import { CsVoucherWiseTransactionReportComponent } from '../accounting/pages/reports/cs-voucher-wise-transaction-report/cs-voucher-wise-transaction-report.component';
 import { BoothComponent } from './Home/booth.component';
 import { BoothCsVoucherWiseTransactionReportComponent } from '../accounting/pages/reports/booth-cs-voucher-wise-transaction-report/booth-cs-voucher-wise-transaction-report.component';
+import { MemberLoanPerformanceReportComponent } from '../accounting/pages/reports/member-loan-performance-report/member-loan-performance-report.component';
+import { GroupSummaryStatementReportComponent } from '../accounting/pages/reports/group-summary-statement-report/group-summary-statement-report.component';
+import { VoucherSearchReportComponent } from '../accounting/pages/reports/voucher-search-report/voucher-search-report.component';
+import { AccountStatementReportComponent } from '../accounting/pages/reports/account-statement-report/account-statement-report.component';
 
 const routes: Routes = [
   { path: '', component: BoothComponent },
@@ -35,6 +39,22 @@ const routes: Routes = [
   {
     path: 'cs-voucher-wise-transaction-list',
     component: BoothCsVoucherWiseTransactionReportComponent,
+  },
+  {
+    path: 'member-loan-performence-report',
+    component: MemberLoanPerformanceReportComponent,
+  },
+  {
+    path: 'group-summary-statement',
+    component: GroupSummaryStatementReportComponent,
+  },
+  {
+    path: 'voucher-search-report',
+    component: VoucherSearchReportComponent,
+  },
+  {
+    path: 'cs-account-statement',
+    component: AccountStatementReportComponent,
   },
 ];
 

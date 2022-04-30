@@ -22,6 +22,11 @@ import { IdDescription } from 'src/app/interfaces/id-description';
 import { LoanInfoReportService } from 'src/app/services/loan-info-report.service';
 import { MemberDetailsCode } from 'src/app/interfaces/loan-info-report';
 import { UserModule, UserInfo } from 'src/app/Models/Common.model';
+import {
+  ActivatedRoute,
+  ActivatedRouteSnapshot,
+  Router,
+} from '@angular/router';
 
 @Component({
   selector: 'app-member-loan-performance-report',
@@ -37,7 +42,7 @@ export class MemberLoanPerformanceReportComponent implements OnInit, OnDestroy {
   public MemberDetailsList: MemberDetailsCode = new MemberDetailsCode();
   iFrameUrl: SafeResourceUrl;
   displayIFrame = false;
-
+  module: string = '1';
   LoanPerformanceReportForm: FormGroup;
 
   constructor(
@@ -47,13 +52,46 @@ export class MemberLoanPerformanceReportComponent implements OnInit, OnDestroy {
     private aService: ReportCommonService,
     private toastr: ToastrService,
     public datepipe: DatePipe,
-    private loanInfoReportService: LoanInfoReportService
+    private loanInfoReportService: LoanInfoReportService,
+    private router: Router,
+    private route: ActivatedRoute
   ) {
     this.reportModel.ReportName = 'rptCSMemberLoanPerformance';
     this.reportModel.Values = [];
   }
 
+  getResolvedUrl(route: ActivatedRouteSnapshot): string {
+    let url = route.pathFromRoot
+      .map((v) => v.url.map((segment) => segment.toString()).join('/'))
+      .join('/');
+    const queryParam = route.queryParamMap;
+    if (queryParam.keys.length > 0) {
+      url +=
+        '?' +
+        queryParam.keys
+          .map((key) =>
+            queryParam
+              .getAll(key)
+              .map((value) => key + '=' + value)
+              .join('&')
+          )
+          .join('&');
+    }
+    return this.getModuleName(url);
+  }
+  getModuleName(urlData: any) {
+    console.log(urlData);
+    var result = '';
+    for (var i = 1; i < urlData.length; i++) {
+      if (urlData[i] == '/') return result;
+      result += urlData[i];
+    }
+  }
+
   ngOnInit(): void {
+    var urlData = this.getResolvedUrl(this.route.snapshot);
+    if (urlData == 'booth') this.module = '3';
+    else if (urlData == 'accounting') this.module = '1';
     this.initializeForm();
   }
   ngOnDestroy(): void {
@@ -143,9 +181,8 @@ export class MemberLoanPerformanceReportComponent implements OnInit, OnDestroy {
   };
 
   private setIframe = (x: any) => {
-
     var iFramePath = environment.reportUrl + 'id=' + x.id + '&token=' + x.token;
 
-   window.open(iFramePath,"_blank");
+    window.open(iFramePath, '_blank');
   };
 }

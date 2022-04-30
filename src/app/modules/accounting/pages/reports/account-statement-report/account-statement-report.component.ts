@@ -27,6 +27,11 @@ import {
   MemberDetailsCodeByOldAcNo,
 } from 'src/app/interfaces/loan-info-report';
 import { UserModule, UserInfo } from 'src/app/Models/Common.model';
+import {
+  ActivatedRoute,
+  ActivatedRouteSnapshot,
+  Router,
+} from '@angular/router';
 
 @Component({
   selector: 'app-account-statement-report',
@@ -34,6 +39,7 @@ import { UserModule, UserInfo } from 'src/app/Models/Common.model';
   styleUrls: ['./account-statement-report.component.css'],
 })
 export class AccountStatementReportComponent implements OnInit, OnDestroy {
+  module: string = '1';
   public inputHelpData: LoanReceivedReportInputHelp = new LoanReceivedReportInputHelp();
   public inputHelpAccNoDetails: AccNoDetails = new AccNoDetails();
   UserData: UserInfo;
@@ -61,7 +67,9 @@ export class AccountStatementReportComponent implements OnInit, OnDestroy {
     private aService: ReportCommonService,
     private toastr: ToastrService,
     public datepipe: DatePipe,
-    private loanInfoReportService: LoanInfoReportService
+    private loanInfoReportService: LoanInfoReportService,
+    private router: Router,
+    private route: ActivatedRoute
   ) {
     //this.reportModel.ReportName = 'AccountStatementIntPenalty01';
     //this.reportModel.ReportName = 'AccountStatementIntPenalty02';
@@ -80,7 +88,38 @@ export class AccountStatementReportComponent implements OnInit, OnDestroy {
     this.reportModel.Values = [];
   }
 
+  getResolvedUrl(route: ActivatedRouteSnapshot): string {
+    let url = route.pathFromRoot
+      .map((v) => v.url.map((segment) => segment.toString()).join('/'))
+      .join('/');
+    const queryParam = route.queryParamMap;
+    if (queryParam.keys.length > 0) {
+      url +=
+        '?' +
+        queryParam.keys
+          .map((key) =>
+            queryParam
+              .getAll(key)
+              .map((value) => key + '=' + value)
+              .join('&')
+          )
+          .join('&');
+    }
+    return this.getModuleName(url);
+  }
+  getModuleName(urlData: any) {
+    console.log(urlData);
+    var result = '';
+    for (var i = 1; i < urlData.length; i++) {
+      if (urlData[i] == '/') return result;
+      result += urlData[i];
+    }
+  }
+
   ngOnInit(): void {
+    var urlData = this.getResolvedUrl(this.route.snapshot);
+    if (urlData == 'booth') this.module = '3';
+    else if (urlData == 'accounting') this.module = '1';
     this.initializeForm();
     this.setDefaultOptions();
     //this.getUserDetails();
@@ -93,7 +132,6 @@ export class AccountStatementReportComponent implements OnInit, OnDestroy {
     this.chbIsActiveAccStatus = true;
 
     this.AccountStatementForm = new FormGroup({
-
       IsOldMem: new FormControl(false),
       AccTypeCode: new FormControl('', Validators.required),
       AccType: new FormControl('0'),
@@ -316,8 +354,6 @@ export class AccountStatementReportComponent implements OnInit, OnDestroy {
       this.MemberDetailsList = null;
     }
 
-
-
     this.getGetAccountInfoDetails();
   }
 
@@ -386,7 +422,6 @@ export class AccountStatementReportComponent implements OnInit, OnDestroy {
         MemName: '',
         AccNo: '',
       });
-
     }
   }
   public getSelectedItemIDAccType(
@@ -416,11 +451,8 @@ export class AccountStatementReportComponent implements OnInit, OnDestroy {
         MemName: '',
         AccNo: '',
       });
-
     }
   }
-
-
 
   public getSelectedItemText(value: any, collection: IdDescription[]): string {
     let selected = collection.find((x) => x.Id == value);
@@ -558,12 +590,9 @@ export class AccountStatementReportComponent implements OnInit, OnDestroy {
       )
     );
     this.reportModel.Values.push(new ReportKeyValue('AcStatus', fValue.Status));
-
-
   }
 
   public getReportToken = () => {
-
     if (this.AccountStatementForm.invalid) {
       alert('Please fill all the required field!');
       return;
@@ -589,8 +618,6 @@ export class AccountStatementReportComponent implements OnInit, OnDestroy {
     // }
   };
 
-
-
   isActiveAccClick(e) {
     console.log(e);
     if (e) {
@@ -615,7 +642,6 @@ export class AccountStatementReportComponent implements OnInit, OnDestroy {
   }
 
   bindSelectedAccNo(event: any) {
-
     this.AccountStatementForm.patchValue({
       AccNo: event.target.value,
     });
@@ -690,6 +716,6 @@ export class AccountStatementReportComponent implements OnInit, OnDestroy {
   private setIframe = (x: any) => {
     var iFramePath = environment.reportUrl + 'id=' + x.id + '&token=' + x.token;
 
-    window.open(iFramePath,"_blank");
-  }
+    window.open(iFramePath, '_blank');
+  };
 }
