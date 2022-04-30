@@ -7,6 +7,7 @@ import { EditLoanApplicationComponent } from '../accounting/pages/edit-loan-appl
 import { GeneralJournalTransactionComponent } from '../accounting/pages/general-journal-transaction/general-journal-transaction.component';
 import { NewLoanApplicationComponent } from '../accounting/pages/new-loan-application/new-loan-application.component';
 import { PaymentTransactionWithdrawalComponent } from '../accounting/pages/payment-transaction-withdrawal/payment-transaction-withdrawal.component';
+import { CsVoucherWiseTransactionReportComponent } from '../accounting/pages/reports/cs-voucher-wise-transaction-report/cs-voucher-wise-transaction-report.component';
 import { BoothComponent } from './Home/booth.component';
 
 const routes: Routes = [
@@ -30,6 +31,10 @@ const routes: Routes = [
   },
   { path: 'deposit', component: CashDepositComponent },
   { path: 'withdrawal', component: PaymentTransactionWithdrawalComponent },
+  {
+    path: 'cs-voucher-wise-transaction-list',
+    component: CsVoucherWiseTransactionReportComponent,
+  },
 ];
 
 @NgModule({
