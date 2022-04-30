@@ -35,7 +35,8 @@ export class AuthenticationService {
   }
 
   public ChangePassword(currentPassword:string,newPassword:string,confirmPassword:string): Observable<JsonResponseModel>{
-    return this.httpClient.get<JsonResponseModel>(createUrl("Account/ChangePassword?currentPassword="+currentPassword+"&newPassword="+newPassword+"&confirmPassword="+confirmPassword)).pipe(retry(1));
+    var data={currentPassword:currentPassword,newPassword:newPassword,confirmPassword:confirmPassword};
+    return this.httpClient.post<any>(createUrl("Account/ChangePassword"), data).pipe(retry(1));
   }
 
   public IsAuthenticated()
