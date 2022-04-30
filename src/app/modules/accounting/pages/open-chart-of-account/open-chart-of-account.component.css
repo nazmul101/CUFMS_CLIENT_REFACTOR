@@ -22,9 +22,8 @@
   border-bottom: 2px solid #ced4da;
 }
 .btn {
-  padding: 4px 40px !important;
+  padding: 4px 35px !important;
   transition: 0.7s ease-in;
-  background: #0069aa;
   color: #fff;
 }
 

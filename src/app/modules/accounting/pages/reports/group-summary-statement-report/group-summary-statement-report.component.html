@@ -1,8 +1,5 @@
-<app-accounting-wrapper>
-  <form
-    [formGroup]="GroupSummaryStatementForm"
-    class="mx-auto border col-md-7"
-  >
+<app-main-wrapper [module]="module">
+  <form [formGroup]="GroupSummaryStatementForm" class="mx-auto border col-md-7">
     <p class="bg-dark title">Group Summary Statement Report</p>
 
     <div class="form-group row">
@@ -51,6 +48,4 @@
       </button>
     </div>
   </form>
-
-
-</app-accounting-wrapper>
+</app-main-wrapper>

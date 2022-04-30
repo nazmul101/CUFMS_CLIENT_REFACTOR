@@ -35,7 +35,7 @@ import { BsLocaleService } from 'ngx-bootstrap/datepicker';
     FooterComponent,
     MainWrapperComponent,
     DayStartProcessComponent,
-    ChangePasswordComponent
+    ChangePasswordComponent,
   ],
   imports: [
     BrowserModule,
