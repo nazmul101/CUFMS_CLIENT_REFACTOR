@@ -45,12 +45,6 @@ export class BoothCsVoucherWiseTransactionReportComponent
   iFrameUrl: SafeResourceUrl;
   displayIFrame = false;
 
-  chbIsAllCollectorStatus: any;
-  chbIsAllTellerStatus: any;
-
-  IsCollectorDisabled: any;
-  IsTellerDisabled: any;
-
   CsVchWiseTransactionReportForm: FormGroup;
 
   constructor(
@@ -70,205 +64,12 @@ export class BoothCsVoucherWiseTransactionReportComponent
 
   ngOnInit(): void {
     this.initializeForm();
-    this.setDefaultOptions();
   }
 
   private initializeForm() {
-    this.MemberDetailsList = null;
-
-    // this.chbIsAllAccTypeStatus = true;
-    this.chbIsAllCollectorStatus = true;
-    // this.chbIsAllGroupStatus = true;
-    this.chbIsAllTellerStatus = true;
-    // this.chbIsAllMemberStatus = true;
-    // this.chbIsAllPurposeStatus = true;
-    // this.chbIsAllGenderStatus = true;
-    // this.chbIsAllDisburseStatus = true;
-
-    // this.IsAccTypeDisabled = true;
-    this.IsCollectorDisabled = true;
-    // this.IsGroupDisabled = true;
-    this.IsTellerDisabled = true;
-    // this.IsPurposeDisabled = true;
-    // this.IsGenderDisabled = true;
-    // this.IsDisburseDisabled = true;
-
     this.CsVchWiseTransactionReportForm = new FormGroup({
-      // IsOldMem: new FormControl(false),
-
-      // IsAllAccType: new FormControl('true'),
-      // AccTypeCode: new FormControl(''),
-      // AccType: new FormControl('0'),
-      IsAllCollector: new FormControl('true'),
-      CollectorCode: new FormControl(''),
-      Collector: new FormControl('0'),
-      // IsAllGroup: new FormControl('true'),
-      // GroupCode: new FormControl(''),
-      // Group: new FormControl('0'),
-
-      IsAllTeller: new FormControl('true'),
-      TellerCode: new FormControl(''),
-      Teller: new FormControl('0'),
-
-      // IsAllPurpose: new FormControl('true'),
-      // PurposeCode: new FormControl(''),
-      // Purpose: new FormControl('0'),
-
-      // IsAllMember: new FormControl('true'),
-      // MemNo: new FormControl(''),
-      // MemName: new FormControl(''),
-
-      // IsAllGender: new FormControl('true'),
-      // Gender: new FormControl('0'),
-
-      // IsAllDisburse: new FormControl('true'),
-      // Disburse: new FormControl('0'),
-
-      rbTrnMode: new FormControl('2'),
-      rbReportMode: new FormControl('1'),
-      rbCollection: new FormControl('0'),
-      IssueFromDate: new FormControl(''),
-      IssueToDate: new FormControl(''),
-      // chbSkipLoanPurpose: new FormControl('true'),
-      // rbAccNoWise: new FormControl('1'),
+      rbTrnMode: new FormControl('0'),
     });
-  }
-
-  public getSelectedItemText(value: any, collection: IdDescription[]): string {
-    let selected = collection.find((x) => x.Id == value);
-    return selected.Description;
-  }
-
-  private setDefaultOptions(): void {
-    this.spinner.show();
-    this.loanReceivedReportService
-      .getInputHelp()
-      .pipe(takeUntil(this.destroy$))
-      .subscribe((data) => {
-        this.inputHelpData = data;
-        console.log(this.inputHelpData);
-        this.CsVchWiseTransactionReportForm.controls['IssueFromDate'].setValue(
-          data.ApplicationDate
-        );
-        this.CsVchWiseTransactionReportForm.controls['IssueToDate'].setValue(
-          data.ApplicationDate
-        );
-        this.spinner.hide();
-      });
-  }
-
-  // events Collector
-  checkIsAllCollectorValue(e) {
-    console.log(e);
-    if (e) {
-      this.chbIsAllCollectorStatus = true;
-      this.IsCollectorDisabled = true;
-      this.CsVchWiseTransactionReportForm.controls['Collector'].setValue('0');
-      this.CsVchWiseTransactionReportForm.controls['CollectorCode'].setValue(
-        ''
-      );
-    } else {
-      this.chbIsAllCollectorStatus = false;
-      this.CsVchWiseTransactionReportForm.get('Collector').enable();
-    }
-  }
-
-  onChangeCollectorCode(event: any) {
-    let CollectorCodeId = this.CsVchWiseTransactionReportForm.controls[
-      'CollectorCode'
-    ].value;
-    console.log(CollectorCodeId);
-    if (CollectorCodeId) {
-      this.CsVchWiseTransactionReportForm.patchValue({
-        Collector: this.getSelectedItemIDCollector(
-          CollectorCodeId,
-          this.inputHelpData.CollectorList
-        ),
-      });
-    }
-  }
-
-  public getSelectedItemIDCollector(
-    value: any,
-    collection: IdDescription[]
-  ): number {
-    let selected = collection.find((x) => x.Id == value);
-    if (selected != undefined) {
-      return selected.Id;
-    } else {
-      this.toastr.error('Invalid Collector !', 'Error');
-      this.CsVchWiseTransactionReportForm.patchValue({
-        Collector: 0,
-        CollectorCode: '',
-      });
-    }
-    return selected.Id;
-  }
-
-  onChangeCollector(event: any) {
-    let CollectorId = this.CsVchWiseTransactionReportForm.controls['Collector']
-      .value;
-    console.log(CollectorId);
-    if (CollectorId) {
-      this.CsVchWiseTransactionReportForm.patchValue({
-        CollectorCode: CollectorId,
-      });
-    }
-  }
-
-  // events User id/ teller
-  checkIsAllTellerValue(e) {
-    console.log(e);
-    if (e) {
-      this.chbIsAllTellerStatus = true;
-      this.IsTellerDisabled = true;
-      this.CsVchWiseTransactionReportForm.controls['Teller'].setValue('0');
-      this.CsVchWiseTransactionReportForm.controls['TellerCode'].setValue('');
-    } else {
-      this.chbIsAllTellerStatus = false;
-      this.CsVchWiseTransactionReportForm.get('Teller').enable();
-    }
-  }
-  onChangeTellerCode(event: any) {
-    let TellerCodeId = this.CsVchWiseTransactionReportForm.controls[
-      'TellerCode'
-    ].value;
-    console.log(TellerCodeId);
-    if (TellerCodeId) {
-      this.CsVchWiseTransactionReportForm.patchValue({
-        Teller: this.getSelectedItemIDTeller(
-          TellerCodeId,
-          this.inputHelpData.cashDisbTellerList
-        ),
-      });
-    }
-  }
-
-  public getSelectedItemIDTeller(
-    value: any,
-    collection: IdDescription[]
-  ): number {
-    let selected = collection.find((x) => x.Id == value);
-    if (selected != undefined) {
-      return selected.Id;
-    } else {
-      this.toastr.error('Invalid Teller !', 'Error');
-      this.CsVchWiseTransactionReportForm.patchValue({
-        Teller: 0,
-        TellerCode: '',
-      });
-    }
-    return selected.Id;
-  }
-
-  onChangeTeller(event: any) {
-    let TellerId = this.CsVchWiseTransactionReportForm.controls['Teller'].value;
-    console.log(TellerId);
-    if (TellerId) {
-      this.CsVchWiseTransactionReportForm.patchValue({
-        TellerCode: TellerId,
-      });
-    }
   }
 
   ngOnDestroy(): void {
@@ -284,72 +85,17 @@ export class BoothCsVoucherWiseTransactionReportComponent
       new ReportKeyValue('rbTrnMode', fValue.rbTrnMode)
     );
 
-    this.reportModel.Values.push(
-      new ReportKeyValue('rbReportMode', fValue.rbReportMode)
-    );
-
-    this.reportModel.Values.push(
-      new ReportKeyValue('Collector', fValue.Collector)
-    );
-
-    this.reportModel.Values.push(new ReportKeyValue('Teller', fValue.Teller));
-
-    this.reportModel.Values.push(
-      new ReportKeyValue('rbCollection', fValue.rbCollection)
-    );
-
-    this.reportModel.Values.push(
-      new ReportKeyValue('IssueFromDate', fValue.IssueFromDate)
-    );
-    this.reportModel.Values.push(
-      new ReportKeyValue('IssueToDate', fValue.IssueToDate)
-    );
-
-    //start Collector
-    if (this.chbIsAllCollectorStatus) {
-      this.reportModel.Values.push(
-        new ReportKeyValue('CollectorDesc', 'All Collector')
-      );
-    } else {
-      this.reportModel.Values.push(
-        new ReportKeyValue(
-          'CollectorDesc',
-          this.getSelectedItemText(
-            fValue.Collector,
-            this.inputHelpData.CollectorList
-          )
-        )
-      );
-    }
-    //end Collector
-
-    //start Teller
-    if (this.chbIsAllTellerStatus) {
-      this.reportModel.Values.push(
-        new ReportKeyValue('TellerDesc', 'All Teller')
-      );
-    } else {
-      this.reportModel.Values.push(
-        new ReportKeyValue(
-          'TellerDesc',
-          this.getSelectedItemText(
-            fValue.Teller,
-            this.inputHelpData.cashDisbTellerList
-          )
-        )
-      );
-    }
-    // end Teller
-
     // report name start
-    if (fValue.rbTrnMode === '2' && fValue.rbReportMode === '1') {
+    if (fValue.rbTrnMode === '2') {
       //this.reportModel.ReportName = 'CsGenerateVchWiseTransaction01';
-      this.reportModel.ReportName = 'rptMCsGenerateVchWiseTransaction01';
+      this.reportModel.ReportName =
+        'CCULB_BoothrptMCsGenerateVchWiseTransaction01';
 
       this.reportModel.Values.push(new ReportKeyValue('nFlag', '0'));
     } else {
       //this.reportModel.ReportName = 'CsGenerateVchWiseTransaction';
-      this.reportModel.ReportName = 'rptMCsGenerateVchWiseTransaction';
+      this.reportModel.ReportName =
+        'CCULB_BoothrptMCsGenerateVchWiseTransaction';
 
       this.reportModel.Values.push(new ReportKeyValue('nFlag', '1'));
     }
@@ -357,20 +103,6 @@ export class BoothCsVoucherWiseTransactionReportComponent
   }
 
   public getReportToken = () => {
-    if (
-      !this.chbIsAllTellerStatus &&
-      this.CsVchWiseTransactionReportForm.controls['TellerCode'].value == ''
-    ) {
-      this.toastr.warning('Please Select Teller Mode!');
-      return;
-    }
-    if (
-      !this.chbIsAllCollectorStatus &&
-      this.CsVchWiseTransactionReportForm.controls['CollectorCode'].value == ''
-    ) {
-      this.toastr.warning('Please Select Collector Mode!');
-      return;
-    }
     this.spinner.show();
     this.setParameter();
     //this.spinner.show();

@@ -13,6 +13,11 @@ import { ReportEnum } from 'src/app/enums/report-enum';
 import { FormGroup, FormControl } from '@angular/forms';
 import { VoucherSearchReportComponentService } from 'src/app/services/voucher-search-report.service';
 import { DatePipe } from '@angular/common';
+import {
+  ActivatedRoute,
+  ActivatedRouteSnapshot,
+  Router,
+} from '@angular/router';
 
 @Component({
   selector: 'app-voucher-search-report',
@@ -20,6 +25,7 @@ import { DatePipe } from '@angular/common';
   styleUrls: ['./voucher-search-report.component.css'],
 })
 export class VoucherSearchReportComponent implements OnInit, OnDestroy {
+  module: string = '1';
   private destroy$: Subject<void> = new Subject<void>();
   private reportModel: ReportCommonModel = new ReportCommonModel();
   iFrameUrl: SafeResourceUrl;
@@ -36,13 +42,46 @@ export class VoucherSearchReportComponent implements OnInit, OnDestroy {
     private sanitizer: DomSanitizer,
     public datepipe: DatePipe,
     private voucherService: VoucherSearchReportComponentService,
-    private aService: ReportCommonService
+    private aService: ReportCommonService,
+    private router: Router,
+    private route: ActivatedRoute
   ) {
     this.reportModel.ReportName = 'rptCSSearchVchTransaction';
     this.reportModel.Values = [];
   }
 
+  getResolvedUrl(route: ActivatedRouteSnapshot): string {
+    let url = route.pathFromRoot
+      .map((v) => v.url.map((segment) => segment.toString()).join('/'))
+      .join('/');
+    const queryParam = route.queryParamMap;
+    if (queryParam.keys.length > 0) {
+      url +=
+        '?' +
+        queryParam.keys
+          .map((key) =>
+            queryParam
+              .getAll(key)
+              .map((value) => key + '=' + value)
+              .join('&')
+          )
+          .join('&');
+    }
+    return this.getModuleName(url);
+  }
+  getModuleName(urlData: any) {
+    console.log(urlData);
+    var result = '';
+    for (var i = 1; i < urlData.length; i++) {
+      if (urlData[i] == '/') return result;
+      result += urlData[i];
+    }
+  }
+
   ngOnInit(): void {
+    var urlData = this.getResolvedUrl(this.route.snapshot);
+    if (urlData == 'booth') this.module = '3';
+    else if (urlData == 'accounting') this.module = '1';
     this.initializeForm();
   }
   private initializeForm() {
@@ -60,8 +99,9 @@ export class VoucherSearchReportComponent implements OnInit, OnDestroy {
     console.log(dataD.length);
     if (dataD.length > 10) {
       var value = this.datepipe.transform(fv.VoucherDate, 'dd-MM-yyyy');
-      this.VoucherReportForm.value.VoucherDate =
-        this.voucherService.convertDateToString(value);
+      this.VoucherReportForm.value.VoucherDate = this.voucherService.convertDateToString(
+        value
+      );
       console.log(this.voucherService.convertDateToString(value));
       dataD = this.voucherService.convertDateToString(value);
     }

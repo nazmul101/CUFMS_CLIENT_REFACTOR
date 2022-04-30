@@ -1,8 +1,5 @@
-<app-accounting-wrapper>
-  <form
-    [formGroup]="LoanPerformanceReportForm"
-    class="mx-auto border col-md-7"
-  >
+<app-main-wrapper [module]="module">
+  <form [formGroup]="LoanPerformanceReportForm" class="mx-auto border col-md-7">
     <p class="bg-dark title">Member Loan Performance Report</p>
     <div class="form-group row">
       <label class="col-md-4 col-form-label"
@@ -34,5 +31,4 @@
     </div>
   </form>
   <!-- class="holds-the-iframe" -->
-
-</app-accounting-wrapper>
+</app-main-wrapper>
