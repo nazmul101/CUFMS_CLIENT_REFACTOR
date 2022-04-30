@@ -4,6 +4,7 @@ import { Router } from '@angular/router';
 import { NgxSpinnerService } from 'ngx-spinner';
 import { ToastrService } from 'ngx-toastr';
 import { first } from 'rxjs/operators';
+import { MonthlyMonitoringFinalHeadDataModel } from '../../../models/monthly-monitoring-report.model';
 import { AccountingService } from '../../../services/accounting.service';
 import { MobileSmsService } from '../../../services/mobile-sms.service';
 
@@ -29,6 +30,7 @@ export class MonthlyMonitoringReportComponent implements OnInit {
   yearList: any[] = [];
   previewDataList: any[] = [];
   previewSubHeadList: any[] = [];
+  finalSubModelData: MonthlyMonitoringFinalHeadDataModel;
 
   constructor(
     private mobileSmsService: MobileSmsService,
@@ -167,6 +169,8 @@ export class MonthlyMonitoringReportComponent implements OnInit {
     this.monthlyMonitoringReportForm.controls['AccType'].setValue(item.AccType);
     this.monthlyMonitoringReportForm.controls['CSGLFlag'].setValue(item.CSGLFlag);
     this.accService.monthlyMonitoringFullHeadData(this.monthlyMonitoringReportForm.value).pipe(first()).subscribe((x:any)=>{
+      console.log(x);
+      this.finalSubModelData = x;
       console.log(x);
       // this.previewSubHeadList = x.SubList;
       // this.previewDataList = x.MainList;
