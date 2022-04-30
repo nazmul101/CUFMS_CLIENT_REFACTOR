@@ -18,7 +18,7 @@ export class BoothGlCodeControlMaintenanceComponent implements OnInit {
   constructor(
     private accountingService: AccountingService,
     private spinner: NgxSpinnerService,
-    private toaster: ToastrService,
+    private toaster: ToastrService
   ) {}
 
   ngOnInit(): void {
@@ -31,14 +31,13 @@ export class BoothGlCodeControlMaintenanceComponent implements OnInit {
     this.boothGlCodeForm = new FormGroup({});
   }
 
-  changeCheck(num:any){
-    if(this.dataList[num].selected==true){
+  changeCheck(num: any) {
+    if (this.dataList[num].selected == true) {
       this.dataList[num].selected = false;
-    }
-    else{
+    } else {
       this.dataList[num].selected = true;
     }
-    console.log(this.dataList)
+    console.log(this.dataList);
   }
 
   //Get All Data
@@ -86,12 +85,12 @@ export class BoothGlCodeControlMaintenanceComponent implements OnInit {
       .subscribe(
         (x: any) => {
           this.spinner.hide();
-          this.toaster.success("Data Updated Successfully.", "Success");
+          this.toaster.success('Data Updated Successfully.', 'Success');
           this.ngOnInit();
         },
         (err) => {
           this.spinner.hide();
-          this.toaster.error("Something Went Wrong", "Error");
+          this.toaster.error('Something Went Wrong', 'Error');
         }
       );
   };

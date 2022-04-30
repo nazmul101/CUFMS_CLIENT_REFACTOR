@@ -22,6 +22,11 @@ import { IdDescription } from 'src/app/interfaces/id-description';
 import { LoanInfoReportService } from 'src/app/services/loan-info-report.service';
 import { MemberDetailsCode } from 'src/app/interfaces/loan-info-report';
 import { UserModule, UserInfo } from 'src/app/Models/Common.model';
+import {
+  ActivatedRoute,
+  ActivatedRouteSnapshot,
+  Router,
+} from '@angular/router';
 
 @Component({
   selector: 'app-booth-cs-voucher-wise-transaction-report',
@@ -30,6 +35,7 @@ import { UserModule, UserInfo } from 'src/app/Models/Common.model';
 })
 export class BoothCsVoucherWiseTransactionReportComponent
   implements OnInit, OnDestroy {
+  module: string = '3';
   public inputHelpData: LoanReceivedReportInputHelp = new LoanReceivedReportInputHelp();
   UserData: UserInfo;
   public accTypeClassData: AccClassDetails = new AccClassDetails();
@@ -54,7 +60,9 @@ export class BoothCsVoucherWiseTransactionReportComponent
     private aService: ReportCommonService,
     private toastr: ToastrService,
     public datepipe: DatePipe,
-    private loanInfoReportService: LoanInfoReportService
+    private loanInfoReportService: LoanInfoReportService,
+    private route: ActivatedRoute,
+    private router: Router
   ) {
     this.reportModel.ReportName = 'CsGenerateVchWiseTransaction01';
     this.reportModel.Values = [];
