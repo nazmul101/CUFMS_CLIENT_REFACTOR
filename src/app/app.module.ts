@@ -33,7 +33,7 @@ import { ChangePasswordComponent } from './pages/public/change-password/change-p
     FooterComponent,
     MainWrapperComponent,
     DayStartProcessComponent,
-    ChangePasswordComponent
+    ChangePasswordComponent,
   ],
   imports: [
     BrowserModule,

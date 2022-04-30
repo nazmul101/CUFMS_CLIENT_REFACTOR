@@ -8,6 +8,7 @@ import { GeneralJournalTransactionComponent } from '../accounting/pages/general-
 import { NewLoanApplicationComponent } from '../accounting/pages/new-loan-application/new-loan-application.component';
 import { PaymentTransactionWithdrawalComponent } from '../accounting/pages/payment-transaction-withdrawal/payment-transaction-withdrawal.component';
 import { BoothComponent } from './Home/booth.component';
+import { BoothCsVoucherWiseTransactionReportComponent } from '../accounting/pages/reports/booth-cs-voucher-wise-transaction-report/booth-cs-voucher-wise-transaction-report.component';
 
 const routes: Routes = [
   { path: '', component: BoothComponent },
@@ -21,19 +22,23 @@ const routes: Routes = [
     component: DailyReverseCsTransactionComponent,
   },
   {
-    path:'general-journal-transactions',
+    path: 'general-journal-transactions',
     component: GeneralJournalTransactionComponent,
   },
   {
-    path:'daily-reverse-gl-transactions',
+    path: 'daily-reverse-gl-transactions',
     component: DailyReverseGlTransactionComponent,
   },
   { path: 'deposit', component: CashDepositComponent },
   { path: 'withdrawal', component: PaymentTransactionWithdrawalComponent },
+  {
+    path: 'cs-voucher-wise-transaction-list',
+    component: BoothCsVoucherWiseTransactionReportComponent,
+  },
 ];
 
 @NgModule({
   imports: [RouterModule.forChild(routes)],
-  exports: [RouterModule]
+  exports: [RouterModule],
 })
-export class BoothRoutingModule { }
+export class BoothRoutingModule {}
