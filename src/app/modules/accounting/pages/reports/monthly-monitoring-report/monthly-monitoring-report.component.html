@@ -46,7 +46,7 @@
           <button class="ml-4 pl-5 btn btn-success mb-2" (click)="btnProcessClick()"> Process </button>
           <button class="ml-2 btn btn-success mb-2" > Exit </button>
         </div>
-        <div *ngIf="previewDataList.length>0 && previewDataList.length!=1" class="set-height col-md-12">
+        <div *ngIf="previewDataList.length>0 " class="set-height col-md-12">
           <table id="Data" class="col-md-12">
             <tr>
                 <th>SL.</th>
@@ -67,7 +67,7 @@
           </table>
         </div>
 
-        <div *ngIf="previewDataList.length==1" class="col-md-12">
+        <!-- <div *ngIf="previewDataList.length==1" class="col-md-12">
           <table id="Data" class="col-md-12">
             <tr>
                 <th>SL.</th>
@@ -82,7 +82,7 @@
                 <td class="text-center">{{item.Amount}}</td>
             </tr>
           </table>
-        </div>
+        </div> -->
 
         <div *ngIf="previewSubHeadList.length>0" class="set-height2 col-md-12 mt-3">
           <table id="Data" class="col-md-12">

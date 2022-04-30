@@ -1,4 +1,4 @@
-<app-accounting-wrapper>
+<app-main-wrapper [module]="module">
   <ng-container [formGroup]="loanApplicationForm">
     <p class="bg-primary text-center text-light bg-secondary title">Edit Loan Application Maintenance</p>
     <div class="card">
@@ -102,7 +102,7 @@
               ></app-edit-loan-acc-property-guarantor>
             </div>
           </div>
-          
+
             <div class="col-md-8 pt-4 mx-auto">
               <button
                 type="button"
@@ -120,7 +120,7 @@
               </button>
               <!-- <button type="button" class="btn btn-success mr-4 pr-2" (click)="exitPage()">Exit</button> -->
             </div>
-          
+
           <div class="row m-3">
             <div class="h3 mx-auto">Total Gauranty: {{ totalGuaranty }}</div>
           </div>
@@ -128,4 +128,4 @@
       </div>
     </div>
   </ng-container>
-</app-accounting-wrapper>
+</app-main-wrapper>

@@ -1,7 +1,7 @@
 import { DatePipe } from '@angular/common';
 import { ChangeDetectorRef, Component, OnInit } from '@angular/core';
 import { FormGroup, FormBuilder, FormControl, Validators } from '@angular/forms';
-import { Router } from '@angular/router';
+import { ActivatedRoute, ActivatedRouteSnapshot, Router } from '@angular/router';
 import { NgxSpinnerService } from 'ngx-spinner';
 import { ToastrService } from 'ngx-toastr';
 import { Subject } from 'rxjs';
@@ -18,7 +18,7 @@ import { EditLoanApplicationService } from '../../services/edit-loan-application
   styleUrls: ['./edit-loan-application.component.css']
 })
 export class EditLoanApplicationComponent implements OnInit {
-
+  module:string = "1";
   showOtherComponent:boolean = false;
   loanApplicationForm:FormGroup;
   totalGuaranty:number = 0;
@@ -32,6 +32,7 @@ export class EditLoanApplicationComponent implements OnInit {
     private editLoanApplication: EditLoanApplicationService,
     private applicationService: LoanApplicationService,
     private editAccountService: EditLoanAccountService,
+    private route: ActivatedRoute,
     private router: Router,
     public datepipe: DatePipe,
   ) { }
@@ -41,8 +42,29 @@ export class EditLoanApplicationComponent implements OnInit {
     this.changeDetectorRef.detectChanges();
   }
 
+  getResolvedUrl(route: ActivatedRouteSnapshot): string {
+    let url = route.pathFromRoot.map((v) => v.url.map((segment) => segment.toString()).join('/')).join('/');
+    const queryParam = route.queryParamMap;
+    if (queryParam.keys.length > 0) {
+      url += '?' + queryParam.keys.map(key => queryParam.getAll(key).map(value => key + '=' + value).join('&')).join('&');
+    }
+    return url;
+  }
+  getModuleName(urlData:any){
+    console.log(urlData)
+    var result = '';
+    for(var i=1;i<urlData.length;i++){
+      if(urlData[i]=='/') return result;
+      result+=urlData[i];
+    }
+  }
   ngOnInit(): void {
       this.initializeForm();
+      var urlData = this.getResolvedUrl(this.route.snapshot);
+      urlData = this.getModuleName(urlData);
+      console.log(urlData)
+      if(urlData=='booth') this.module = '3'
+      else if(urlData=='accounting') this.module = '1';
   }
 
   private initializeForm() {
