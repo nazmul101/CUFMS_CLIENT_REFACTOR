@@ -146,7 +146,21 @@ export class AdjustmentTransactionsComponent implements OnInit, OnDestroy {
           });
       });
   }
+  onEnterOldAccHandler(e: KeyboardEvent) {
+    if (e.keyCode != 13) return;
+    if (!this.adjustmentForm.controls['OldAccountNo'].value) {
+      document.getElementById(`ManualAccountNo`).focus();
+      return;
+    }
+  }
 
+  onEnterManualAccHandler(e: KeyboardEvent) {
+    if (e.keyCode != 13) return;
+    if (!this.adjustmentForm.controls['ManualAccountNo'].value) {
+      document.getElementById(`MemberNo`).focus();
+      return;
+    }
+  }
   onMemberChange(): void {
     this.spinner.show();
     var fValue = this.adjustmentForm.value;
@@ -164,6 +178,7 @@ export class AdjustmentTransactionsComponent implements OnInit, OnDestroy {
         this.adjustmentForm.controls['OldAccountNo'].setValue(
           this.accountDetailsData.OldAccountNo
         );
+        document.getElementById(`TransactionTypeCode`).focus();
         if (!data.Success) {
           alert(data.Message);
         }
@@ -204,6 +219,12 @@ export class AdjustmentTransactionsComponent implements OnInit, OnDestroy {
       .pipe(takeUntil(this.destroy$))
       .subscribe((data) => {
         this.spinner.hide();
+        if (!data.Success) {
+          alert(data.Message);
+          this.adjustmentForm.controls['AccountTypeId'].setValue(0);
+          this.adjustmentForm.controls['AccountTypeCode'].setValue('');
+          return;
+        }
         this.accountViewModel = data;
         this.adjustmentForm.controls['AccProductGLCode'].setValue(
           data.AccProductGLCode
@@ -211,12 +232,7 @@ export class AdjustmentTransactionsComponent implements OnInit, OnDestroy {
         this.adjustmentForm.controls['AccTypeClass'].setValue(
           data.AccTypeClass
         );
-
-        if (!data.Success) {
-          alert(data.Message);
-          this.adjustmentForm.controls['AccountTypeId'].setValue(0);
-          this.adjustmentForm.controls['AccountTypeCode'].setValue('');
-        }
+        document.getElementById(`OldAccountNo`).focus();
       });
   }
 
@@ -390,7 +406,12 @@ export class AdjustmentTransactionsComponent implements OnInit, OnDestroy {
       .pipe(takeUntil(this.destroy$))
       .subscribe((r) => {
         if (!r.Success) {
-          this.toaster.warning(r.Message);
+          alert(r.Message);
+          this.Transactions.removeAt(0);
+          fValue.Transactions.forEach((x) => {
+            x.DebitAmount = 0;
+            this.addItem(x);
+          });
           return;
         }
         this.transactionList = r.Transactions;
