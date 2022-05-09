@@ -22,7 +22,6 @@ export class EditUserIdComponent implements OnInit {
   csVoucherStatus:boolean=true;
   glVoucherStatus:boolean=true;
   smsStatus:boolean=true;
-  loader:boolean = false;
 
   constructor(
     private houseKeepingService: HouseKeepingService,
@@ -59,19 +58,16 @@ export class EditUserIdComponent implements OnInit {
 
   // Get User Information List
   GetUserList = () => {
-    this.loader = true;
     this.houseKeepingService
       .GetUserList('UserMaintenance')
       .pipe(first())
       .subscribe(
         (x: any) => {
-          this.loader = false;
           this.userlist = x;
           console.log("UserList:",this.userlist);
         },
         (err) => {
           alert("Something Went Wrong")
-          this.loader = true;
         }
       );
   };
@@ -79,38 +75,36 @@ export class EditUserIdComponent implements OnInit {
   // Get User level
 
   GetUserIdLevels = () => {
-    this.loader = true;
+
     this.houseKeepingService
       .GetUserIdLevels('UserMaintenance')
       .pipe(first())
       .subscribe(
         (x: any) => {
-          this.loader = false;
           this.dataList = x;
           console.log("DataList",this.dataList);
         },
         (err) => {
           alert("Something Went Wrong")
-          this.loader = true;
+      
         }
       );
   };
 
   // GL Cash Code
   GetGLCashCodeList = () => {
-    this.loader = true;
+
     this.houseKeepingService
       .GetGLCashCodeList('UserMaintenance')
       .pipe(first())
       .subscribe(
         (x: any) => {
-          this.loader = false;
           this.glcashcodelist = x;
           console.log("gLCashCode",this.glcashcodelist);
         },
         (err) => {
           alert("Something Went Wrong");
-          this.loader = true;
+      
         }
       );
   };
@@ -130,13 +124,12 @@ export class EditUserIdComponent implements OnInit {
 
   // Get Infromation by UserID
   GetUserInformationById = (user) => {
-    this.loader = true;
+
     this.houseKeepingService
       .GetUserInformationById(user)
       .pipe(first())
       .subscribe(
         (x: any) => {
-          this.loader = false;
           console.log("GetUserInfo",x);
           var IdLevel=x.IdsLevel
           console.log("SelectionId",IdLevel)
@@ -157,7 +150,7 @@ export class EditUserIdComponent implements OnInit {
         },
         (err) => {
           alert("Something Went Wrong")
-          this.loader = true;
+      
         }
       );
   };
@@ -165,19 +158,18 @@ export class EditUserIdComponent implements OnInit {
   // Get module list by Id
 
   GetModulesByUserId = (user) => {
-    this.loader = true;
+
     this.houseKeepingService
       .GetModulesByUserId(user)
       .pipe(first())
       .subscribe(
         (x: any) => {
-          this.loader = false;
           this.modulelist = x;
           console.log("ModuleList:",this.modulelist);
         },
         (err) => {
           alert("Something Went Wrong!")
-          this.loader = true;
+      
         }
       );
   };
@@ -219,13 +211,12 @@ export class EditUserIdComponent implements OnInit {
   // Get Infromation by UserID
 
   GetTransactionLimit = (user) => {
-    this.loader = true;
+
     this.houseKeepingService
       .GetTransactionLimit(user)
       .pipe(first())
       .subscribe(
         (x: any) => {
-          this.loader = false;
           this.EditUserForm.patchValue({
             LIdsCashCredit: x.LIdsCashCredit,
             LIdsCashDebit: x.LIdsCashDebit,
@@ -235,7 +226,7 @@ export class EditUserIdComponent implements OnInit {
         },
         (err) => {
           alert("Something Went Wrong!")
-          this.loader = true;
+      
         }
       );
   };
@@ -254,14 +245,13 @@ export class EditUserIdComponent implements OnInit {
           (x: any) => {
             if ((x.Success = true)) {
               this.initializeForm();
-              this.loader = false;
+  
               alert("Information Updated Successfully");
             } else {
               // this.loading = true;
             }
           },
           (err) => {
-            this.loading = true;
             this.toastr.error('Something Went Wrong !', 'Error');
           }
         );
