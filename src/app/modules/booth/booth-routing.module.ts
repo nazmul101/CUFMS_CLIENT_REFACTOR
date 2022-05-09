@@ -14,6 +14,8 @@ import { MemberLoanPerformanceReportComponent } from '../accounting/pages/report
 import { GroupSummaryStatementReportComponent } from '../accounting/pages/reports/group-summary-statement-report/group-summary-statement-report.component';
 import { VoucherSearchReportComponent } from '../accounting/pages/reports/voucher-search-report/voucher-search-report.component';
 import { AccountStatementReportComponent } from '../accounting/pages/reports/account-statement-report/account-statement-report.component';
+import { BoothJournalReportComponent } from '../accounting/pages/reports/booth-journal-report/booth-journal-report.component';
+import { BoothReceivedAndPaymentReportComponent } from '../accounting/pages/reports/booth-received-and-payment-report/booth-received-and-payment-report.component';
 
 const routes: Routes = [
   { path: '', component: BoothComponent },
@@ -55,6 +57,14 @@ const routes: Routes = [
   {
     path: 'cs-account-statement',
     component: AccountStatementReportComponent,
+  },
+  {
+    path: 'journal-reports',
+    component: BoothJournalReportComponent,
+  },
+  {
+    path: 'received-and-payment',
+    component: BoothReceivedAndPaymentReportComponent,
   },
 ];
 
