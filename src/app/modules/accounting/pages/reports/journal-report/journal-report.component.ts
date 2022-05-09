@@ -172,11 +172,13 @@ export class JournalReportComponent implements OnInit, OnDestroy {
     collection: IdDescription[]
   ): number {
     let selectedCode;
-    if(value.length == 6){
-      selectedCode = collection.find(x=> x.Id.toString().slice(2,8) == value);
-    }else if(value.length == 8){
-      selectedCode = collection.find(x=> x.Id == value);
-    }else {
+    if (value.length == 6) {
+      selectedCode = collection.find(
+        (x) => x.Id.toString().slice(2, 8) == value
+      );
+    } else if (value.length == 8) {
+      selectedCode = collection.find((x) => x.Id == value);
+    } else {
       this.toastr.error('Invalid GL Code!', 'Error');
       this.LoanDisbursementForm.patchValue({
         AccType: 0,
@@ -187,7 +189,7 @@ export class JournalReportComponent implements OnInit, OnDestroy {
     return selectedCode.Id;
   }
 
-  onChangeAccType(event: any) { 
+  onChangeAccType(event: any) {
     let AccTypeId = this.LoanDisbursementForm.controls['AccType'].value;
     if (AccTypeId) {
       this.LoanDisbursementForm.patchValue({
@@ -476,13 +478,17 @@ export class JournalReportComponent implements OnInit, OnDestroy {
     // }
 
     if (fValue.rbReportName === '1') {
-      this.reportModel.ReportName = 'GLTransactionDetailList';
+      //this.reportModel.ReportName = 'GLTransactionDetailList';
+      this.reportModel.ReportName = 'rptMGLTransactionDetailList';
     } else if (fValue.rbReportName === '2') {
-      this.reportModel.ReportName = 'GLTransactionSummaryList';
+      //this.reportModel.ReportName = 'GLTransactionSummaryList';
+      this.reportModel.ReportName = 'cculbrptMGLTransactionSummaryList';
     } else if (fValue.rbReportName === '3') {
-      this.reportModel.ReportName = 'GLTransactionSummaryListByGLCode';
+      // this.reportModel.ReportName = 'GLTransactionSummaryListByGLCode';
+      this.reportModel.ReportName = 'cculbrptMGLTransactionSummaryListByGLCode';
     } else {
-      this.reportModel.ReportName = 'GLTransactionDetailListByVch';
+      //this.reportModel.ReportName = 'GLTransactionDetailListByVch';
+      this.reportModel.ReportName = 'cculbrptMGLTransactionDetailListByVch';
     }
     // report Name
 
@@ -641,14 +647,68 @@ export class JournalReportComponent implements OnInit, OnDestroy {
       );
     }
     // end Normal Transaction
+    this.reportModel.Values.push(
+      new ReportKeyValue('rbReportName', fValue.rbReportName)
+    );
   }
 
   public getReportToken = () => {
-    // let mNo = this.PrevTransTransferListForm.controls['MemNo'].value;
-    // console.log(mNo);
-    // if (mNo === '') {
-    //   this.toastr.error('Please Input Member!', 'Error');
-    // } else {
+    if (
+      !this.chbIsAllAccTypeStatus &&
+      this.LoanDisbursementForm.controls['AccTypeCode'].value == ''
+    ) {
+      this.toastr.warning('Please Select GL Code!');
+      return;
+    }
+    if (
+      !this.chbIsAllTrnTypeStatus &&
+      this.LoanDisbursementForm.controls['TrnTypeCode'].value == ''
+    ) {
+      this.toastr.warning('Please Select Trn.Type!');
+      return;
+    }
+    if (
+      !this.chbIsAllTrnModeStatus &&
+      this.LoanDisbursementForm.controls['TrnModeCode'].value == ''
+    ) {
+      this.toastr.warning('Please Select  Trn.Mode!');
+      return;
+    }
+    if (
+      !this.chbIsAllVchNoStatus &&
+      this.LoanDisbursementForm.controls['VchNo'].value == ''
+    ) {
+      this.toastr.warning('Please input Vch.No!');
+      return;
+    }
+    if (
+      !this.chbIsAllGenderStatus &&
+      this.LoanDisbursementForm.controls['Gender'].value == '0'
+    ) {
+      this.toastr.warning('Please Select Transaction!');
+      return;
+    }
+    if (
+      !this.chbIsAllTellerStatus &&
+      this.LoanDisbursementForm.controls['TellerCode'].value == ''
+    ) {
+      this.toastr.warning('Please Select  User Id!');
+      return;
+    }
+    if (
+      !this.chbIsAllNormalTransactionStatus &&
+      this.LoanDisbursementForm.controls['NormalTransaction'].value == '0'
+    ) {
+      this.toastr.warning('Please Select Normal Transaction!');
+      return;
+    }
+    if (
+      !this.chbIsAllPurposeStatus &&
+      this.LoanDisbursementForm.controls['PurposeCode'].value == ''
+    ) {
+      this.toastr.warning('Please input Transaction Amount!');
+      return;
+    }
     this.spinner.show();
     this.setParameter();
     //this.spinner.show();
@@ -670,9 +730,8 @@ export class JournalReportComponent implements OnInit, OnDestroy {
   };
 
   private setIframe = (x: any) => {
-
     var iFramePath = environment.reportUrl + 'id=' + x.id + '&token=' + x.token;
 
-    window.open(iFramePath,"_blank");
+    window.open(iFramePath, '_blank');
   };
 }

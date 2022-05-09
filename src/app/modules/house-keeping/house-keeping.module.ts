@@ -61,6 +61,7 @@ import { AutoVoucherPrintComponent } from './pages/system-setup/auto-voucher-pri
 import { MasterTransactionControlComponent } from './pages/system-setup/master-transaction-control/master-transaction-control.component';
 import { CreateLogoImageComponent } from './pages/create-logo-image/create-logo-image.component';
 import { RestoreDatabaseComponent } from './pages/restore-database/restore-database.component';
+import { MigrateOldUserComponent } from './pages/migrate-old-user/migrate-old-user.component';
 
 
 @NgModule({
@@ -118,7 +119,8 @@ import { RestoreDatabaseComponent } from './pages/restore-database/restore-datab
     AutoVoucherPrintComponent,
     MasterTransactionControlComponent,
     CreateLogoImageComponent,
-    RestoreDatabaseComponent
+    RestoreDatabaseComponent,
+    MigrateOldUserComponent
   ],
   imports: [
     CommonModule,

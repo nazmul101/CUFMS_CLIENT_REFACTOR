@@ -24,6 +24,8 @@ import { EffectsModule } from '@ngrx/effects';
 import { UserEffects } from './effects/user.effects';
 import { DayStartProcessComponent } from './pages/public/day-start-process/day-start-process.component';
 import { ChangePasswordComponent } from './pages/public/change-password/change-password.component';
+import { DatePipe } from '@angular/common';
+import { BsLocaleService } from 'ngx-bootstrap/datepicker';
 
 @NgModule({
   declarations: [
@@ -33,7 +35,7 @@ import { ChangePasswordComponent } from './pages/public/change-password/change-p
     FooterComponent,
     MainWrapperComponent,
     DayStartProcessComponent,
-    ChangePasswordComponent
+    ChangePasswordComponent,
   ],
   imports: [
     BrowserModule,
@@ -53,6 +55,8 @@ import { ChangePasswordComponent } from './pages/public/change-password/change-p
     AuthGuard,
     { provide: HTTP_INTERCEPTORS, useClass: JwtInterceptor, multi: true },
     { provide: HTTP_INTERCEPTORS, useClass: ErrorInterceptor, multi: true },
+    DatePipe,
+    BsLocaleService
   ],
   bootstrap: [AppComponent],
   schemas: [CUSTOM_ELEMENTS_SCHEMA],

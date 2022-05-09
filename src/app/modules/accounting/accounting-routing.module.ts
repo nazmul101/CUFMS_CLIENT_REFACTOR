@@ -683,7 +683,7 @@ const routes: Routes = [
   {
     path: 'monthly-monitoring-report',
     component: MonthlyMonitoringReportComponent,
-  }
+  },
 ];
 
 @NgModule({

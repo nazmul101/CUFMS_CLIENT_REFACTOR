@@ -1,4 +1,4 @@
-<app-accounting-wrapper>
+<app-main-wrapper [module]="module">
   <form [formGroup]="VoucherReportForm" class="mx-auto border col-md-7 pb-2">
     <p class="bg-dark title">Voucher Search Report</p>
     <div class="form-group row">
@@ -38,15 +38,14 @@
           [bsConfig]="{ dateInputFormat: 'DD/MM/YYYY' }"
           autocomplete="off"
         />
-        
-          <button
-            type="button"
-            class="btn btn-success ml-2"
-            (click)="searchButtonClick()"
-          >
-            Search
-          </button>
-        
+
+        <button
+          type="button"
+          class="btn btn-success ml-2"
+          (click)="searchButtonClick()"
+        >
+          Search
+        </button>
       </div>
     </div>
 
@@ -71,11 +70,8 @@
     </div>
 
     <div class="col-md-8 mx-auto mt-2">
-      <div  class="buttons">
-        <button
-          class="btn btn-success"
-          (click)="printButtonClick()"
-        >
+      <div class="buttons">
+        <button class="btn btn-success" (click)="printButtonClick()">
           Print
         </button>
         <!-- <button style="margin: 5px" class="btn btn-danger" id="exit">
@@ -84,4 +80,4 @@
       </div>
     </div>
   </form>
-</app-accounting-wrapper>
+</app-main-wrapper>

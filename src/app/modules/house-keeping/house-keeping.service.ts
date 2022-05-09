@@ -41,6 +41,10 @@ export class HouseKeepingService {
     return this.httpClient.get(createUrl(`HouseKeeping/${data}/GetAllAcc`));
   }
 
+  public migrateUsers() {
+    return this.httpClient.get(createUrl(`Account/MigrateUsers`));
+  }
+
   public getDataList(data) {
     return this.httpClient.get(createUrl(`HouseKeeping/${data}/getall`));
   }

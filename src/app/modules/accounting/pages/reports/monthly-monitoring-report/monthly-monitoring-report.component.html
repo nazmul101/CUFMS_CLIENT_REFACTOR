@@ -43,108 +43,163 @@
               </div>
         </div>
         <div class="button d-flex ml-2 col-md-8">
-          <button class="ml-4 pl-5 btn btn-success mb-2" (click)="btnProcessClick()"> Process </button>
-          <button class="ml-2 btn btn-success mb-2" > Exit </button>
+          <button *ngIf="previewDataList.length==0" class="ml-4 pl-5 btn btn-success mb-2" (click)="btnProcessClick()"> Process </button>
+          <button *ngIf="previewDataList.length>0 && previewSubHeadList.length==0" class="ml-4 pl-5 btn btn-success mb-2" (click)="btnPrint1()"> Print </button>
+          <button *ngIf="previewSubHeadList.length==0" class="ml-2 btn btn-success mb-2" > Exit </button>
+          <button *ngIf="viewSortBtn==false && previewSubHeadList.length>0" class="ml-4 pl-5 btn btn-success mb-2" (click)="btnPrint2()"> Print </button>
+          <button class="ml-4 pl-5 btn btn-success mb-2" *ngIf="viewSortBtn==false && previewSubHeadList.length>0" (click)="backBtn1()"> Back </button>
+          <button *ngIf="viewSortBtn" class="ml-4 pl-5 btn btn-success mb-2" (click)="btnPrint3()"> Print </button>
+          <button class="ml-4 pl-5 btn btn-success mb-2" *ngIf="viewSortBtn" (click)="backBtn2()"> Back </button>
+          <button class="ml-4 pl-5 btn btn-success mb-2" *ngIf="viewSortBtn" (click)="sortBtnClick()"> Sort </button>
         </div>
-        <div *ngIf="previewDataList.length>0 && previewDataList.length!=1" class="set-height col-md-12">
+        <div *ngIf="previewDataList.length>0 " class="set-height col-md-12">
           <table id="Data" class="col-md-12">
             <tr>
                 <th>SL.</th>
                 <th>Perticulars</th>
                 <th>No.(s)</th>
                 <th>Amount</th>
-                <th>Action</th>
+                <th  *ngIf="previewSubHeadList.length==0">Action</th>
             </tr>
             <tr *ngFor="let item of previewDataList">
-                <td class="text-center">{{item.SLNO}}</td>
+                <td class="text-center">{{item.Id}}</td>
                 <td class="text-center">{{item.Perticulars}}</td>
                 <td class="text-center">{{item.Numbers}}</td>
                 <td class="text-center">{{item.Amount}}</td>
-                <td class="text-center">
+                <td class="text-center" *ngIf="previewSubHeadList.length==0">
                   <button class="mt-2 btn btn-success mb-2" (click)="getSubHeadData(item.SLNO)"> Select </button>
                 </td>
             </tr>
           </table>
         </div>
 
-        <div *ngIf="previewDataList.length==1" class="col-md-12">
-          <table id="Data" class="col-md-12">
-            <tr>
-                <th>SL.</th>
-                <th>Perticulars</th>
-                <th>No.(s)</th>
-                <th>Amount</th>
-            </tr>
-            <tr *ngFor="let item of previewDataList">
-                <td class="text-center">{{item.SLNO}}</td>
-                <td class="text-center">{{item.Perticulars}}</td>
-                <td class="text-center">{{item.Numbers}}</td>
-                <td class="text-center">{{item.Amount}}</td>
-            </tr>
-          </table>
-        </div>
 
-        <div *ngIf="previewSubHeadList.length>0" class="set-height2 col-md-12 mt-3">
+        <div *ngIf="previewSubHeadList.length>0" class="mt-0 pt-0 set-height col-md-12 mt-3">
           <table id="Data" class="col-md-12">
             <tr>
                 <th>SL.</th>
                 <th>Perticulars</th>
                 <th>No.(s)</th>
                 <th>Amount</th>
-                <th>Action</th>
+                <th *ngIf="finalSubModelData.GvDtlHeader.length==0 && finalSubModelData.GvDtlHeader1.length==0 && finalSubModelData.GvDtlHeader2.length==0 && finalSubModelData.GvDtlHeader3.length==0 && finalSubModelData.GvDtlHeader4.length==0">
+                  Action</th>
             </tr>
             <tr *ngFor="let item of previewSubHeadList">
-                <td class="text-center">{{item.SLNO}}</td>
+                <td class="text-center">{{item.Id}}</td>
                 <td class="text-center">{{item.Perticulars}}</td>
                 <td class="text-center">{{item.Numbers}}</td>
                 <td class="text-center">{{item.Amount}}</td>
-                <td class="text-center">
-                  <button class="mt-2 btn btn-success mb-2" (click)="getFullHeadData(item)"> Select </button>
+                <td class="text-center" *ngIf="finalSubModelData.GvDtlHeader.length==0 && finalSubModelData.GvDtlHeader1.length==0 && finalSubModelData.GvDtlHeader2.length==0 && finalSubModelData.GvDtlHeader3.length==0 && finalSubModelData.GvDtlHeader4.length==0">
+                  <button class="mt-2 btn btn-success mb-2" (click)="setFullHeadData(item)"> Select </button>
                 </td>
             </tr>
           </table>
         </div>
 
-
-          <!-- <div class="form-row ml-0 mt-2 mx-auto">
-
-            <div *ngIf="!showGenerateList" class="set-height col-md-12">
-              <table id="Data" class="col-md-12">
-                <tr>
-                    <th>Select</th>
-                    <th>A/C Type</th>
-                    <th>A/C Title</th>
-                </tr>
-                <tr *ngFor="let item of accTypeList; let i = index;">
-                    <td class="text-center">
-                        <input type="checkbox" [checked]="item.CheckBox" (change)="changeAccTypeCheck(item)">
-                    </td>
-                    <td class="text-center">{{item.Id}}</td>
-                    <td class="text-center">{{item.Description}}</td>
-                </tr>
-              </table>
-            </div>
-          </div> -->
-      </div>
-
-      <!-- <div *ngIf="!showGenerateList" class="mx-auto  col-md-8 main-container">
-        <div class="buttons col-md-6 mt-3 mx-auto d-flex">
-          <button type="button" class="btn ml-1" (click)="btnGenerateClick()">Geenerate SMS</button>
-          <button type="button" class="btn ml-3" (click)="exitPage()">Exit</button>
+        <div *ngIf="finalSubModelData.GvDtlHeader.length>0" class="mt-0 pt-0 set-height col-md-12 mt-3">
+          <table id="Data" class="col-md-12">
+            <tr>
+                <th>SL.</th>
+                <th>Member No</th>
+                <th>Member Name</th>
+                <th>AccNo</th>
+                <th>Amount</th>
+            </tr>
+            <tr *ngFor="let item of finalSubModelData.GvDtlHeader">
+                <td class="text-center">{{item.Id}}</td>
+                <td class="text-center">{{item.MemNo}}</td>
+                <td class="text-center">{{item.MemName}}</td>
+                <td class="text-center">{{item.AccNo}}</td>
+                <td class="text-center">{{item.Amount}}</td>
+            </tr>
+          </table>
         </div>
-      </div>
 
-      <div *ngIf="showGenerateList" class="mx-auto  col-md-8 main-container">
-        <div class="buttons col-md-8 mt-3 mx-auto d-flex">
-          <button type="button" class="btn ml-1" (click)="sendSMSClick()">Send SMS</button>
-          <button type="button" class="btn ml-1" (click)="selectAllAcc()">All Mark</button>
-          <button type="button" class="btn ml-1" (click)="unselectAllAcc()">All Un-mark</button>
-          <button type="button" class="btn ml-1" (click)="exitPage()">Exit</button>
-          <button type="button" class="btn ml-1" (click)="backBtnClick()">Back</button>
+        <div *ngIf="finalSubModelData.GvDtlHeader1.length>0" class="mt-0 pt-0 set-height col-md-12 mt-3">
+          <table id="Data" class="col-md-12">
+            <tr>
+                <th>SL.</th>
+                <th>GLAccNo</th>
+                <th>GLAccName</th>
+                <th>VchNo</th>
+                <th>TrnDate</th>
+                <th>Amount</th>
+            </tr>
+            <tr *ngFor="let item of finalSubModelData.GvDtlHeader1">
+                <td class="text-center">{{item.Id}}</td>
+                <td class="text-center">{{item.GLAccNo}}</td>
+                <td class="text-center">{{item.GLAccName}}</td>
+                <td class="text-center">{{item.VchNo}}</td>
+                <td class="text-center">{{item.TrnDate}}</td>
+                <td class="text-center">{{item.Amount}}</td>
+            </tr>
+          </table>
         </div>
-      </div> -->
 
+        <div *ngIf="finalSubModelData.GvDtlHeader2.length>0" class="mt-0 pt-0 set-height col-md-12 mt-3">
+          <table id="Data" class="col-md-12">
+            <tr>
+                <th>SL.</th>
+                <th>Member No</th>
+                <th>Member Name</th>
+                <th>AccNo</th>
+                <th>Dr.Amount</th>
+                <th>Cr.Amount</th>
+            </tr>
+            <tr *ngFor="let item of finalSubModelData.GvDtlHeader2">
+                <td class="text-center">{{item.Id}}</td>
+                <td class="text-center">{{item.MemNo}}</td>
+                <td class="text-center">{{item.MemName}}</td>
+                <td class="text-center">{{item.AccNo}}</td>
+                <td class="text-center">{{item.Amount}}</td>
+                <td class="text-center">{{item.Amount1}}</td>
+            </tr>
+          </table>
+        </div>
 
+        <div *ngIf="finalSubModelData.GvDtlHeader3.length>0" class="mt-0 pt-0 set-height col-md-12 mt-3">
+          <table id="Data" class="col-md-12">
+            <tr>
+              <th>SL.</th>
+              <th>Member No</th>
+              <th>Member Name</th>
+              <th>AccNo</th>
+              <th>Amount</th>
+            </tr>
+            <tr *ngFor="let item of finalSubModelData.GvDtlHeader3">
+                <td class="text-center">{{item.Id}}</td>
+                <td class="text-center">{{item.MemNo}}</td>
+                <td class="text-center">{{item.MemName}}</td>
+                <td class="text-center">{{item.AccNo}}</td>
+                <td class="text-center">{{item.Amount}}</td>
+            </tr>
+          </table>
+        </div>
+
+        <div *ngIf="finalSubModelData.GvDtlHeader4.length>0" class="mt-0 pt-0 set-height col-md-12 mt-3">
+          <table id="Data" class="col-md-12">
+            <tr>
+              <th>SL.</th>
+              <th>Member No</th>
+              <th>Member Name</th>
+              <th>AccNo</th>
+              <th>Last Trn. Date</th>
+              <th>No. of Due</th>
+              <th>Amount</th>
+            </tr>
+            <tr *ngFor="let item of finalSubModelData.GvDtlHeader4">
+              <td class="text-center">{{item.Id}}</td>
+              <td class="text-center">{{item.MemNo}}</td>
+              <td class="text-center">{{item.MemName}}</td>
+              <td class="text-center">{{item.AccNo}}</td>
+              <td class="text-center">{{item.TrnDate}}</td>
+              <td class="text-center">{{item.DueNos}}</td>
+              <td class="text-center">{{item.Amount}}</td>
+            </tr>
+          </table>
+        </div>
+
+      </div>
 
   </form>
 </app-accounting-wrapper>

@@ -176,6 +176,9 @@ import { AutoManualTransactionComponent } from './pages/auto-manual-transaction/
 import { YeGlTransactionsListComponent } from './pages/reports/ye-gl-transactions-list/ye-gl-transactions-list.component';
 import { YeGlTrialBalanceReportComponent } from './pages/reports/ye-gl-trial-balance-report/ye-gl-trial-balance-report.component';
 import { MonthlyMonitoringReportComponent } from './pages/reports/monthly-monitoring-report/monthly-monitoring-report.component';
+import { BoothCsVoucherWiseTransactionReportComponent } from './pages/reports/booth-cs-voucher-wise-transaction-report/booth-cs-voucher-wise-transaction-report.component';
+import { BoothJournalReportComponent } from './pages/reports/booth-journal-report/booth-journal-report.component';
+import { BoothReceivedAndPaymentReportComponent } from './pages/reports/booth-received-and-payment-report/booth-received-and-payment-report.component';
 
 @NgModule({
   declarations: [
@@ -351,6 +354,9 @@ import { MonthlyMonitoringReportComponent } from './pages/reports/monthly-monito
     YeGlTransactionsListComponent,
     YeGlTrialBalanceReportComponent,
     MonthlyMonitoringReportComponent,
+    BoothCsVoucherWiseTransactionReportComponent,
+    BoothJournalReportComponent,
+    BoothReceivedAndPaymentReportComponent,
   ],
   imports: [
     CommonModule,
