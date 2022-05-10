@@ -151,6 +151,7 @@ import { AutoManualTransactionComponent } from './pages/auto-manual-transaction/
 import { YeGlTransactionsListComponent } from './pages/reports/ye-gl-transactions-list/ye-gl-transactions-list.component';
 import { YeGlTrialBalanceReportComponent } from './pages/reports/ye-gl-trial-balance-report/ye-gl-trial-balance-report.component';
 import { MonthlyMonitoringReportComponent } from './pages/reports/monthly-monitoring-report/monthly-monitoring-report.component';
+import { AuditReportsComponent } from './pages/reports/audit-reports/audit-reports.component';
 
 const routes: Routes = [
   { path: '', component: AccountingComponent },
@@ -684,6 +685,14 @@ const routes: Routes = [
     path: 'monthly-monitoring-report',
     component: MonthlyMonitoringReportComponent,
   },
+
+  {
+    path: 'audit-reports',
+    component: AuditReportsComponent,
+  },
+
+
+  
 ];
 
 @NgModule({

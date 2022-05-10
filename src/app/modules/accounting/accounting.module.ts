@@ -177,6 +177,7 @@ import { YeGlTransactionsListComponent } from './pages/reports/ye-gl-transaction
 import { YeGlTrialBalanceReportComponent } from './pages/reports/ye-gl-trial-balance-report/ye-gl-trial-balance-report.component';
 import { MonthlyMonitoringReportComponent } from './pages/reports/monthly-monitoring-report/monthly-monitoring-report.component';
 import { BoothCsVoucherWiseTransactionReportComponent } from './pages/reports/booth-cs-voucher-wise-transaction-report/booth-cs-voucher-wise-transaction-report.component';
+import { AuditReportsComponent } from './pages/reports/audit-reports/audit-reports.component';
 
 @NgModule({
   declarations: [
@@ -353,6 +354,7 @@ import { BoothCsVoucherWiseTransactionReportComponent } from './pages/reports/bo
     YeGlTrialBalanceReportComponent,
     MonthlyMonitoringReportComponent,
     BoothCsVoucherWiseTransactionReportComponent,
+    AuditReportsComponent,
   ],
   imports: [
     CommonModule,
