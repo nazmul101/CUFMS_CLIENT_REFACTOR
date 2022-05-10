@@ -918,6 +918,7 @@
                       formControlName="PassportIssueDate"
                       autocomplete="off"
                       [bsConfig]="{ dateInputFormat: 'DD/MM/YYYY' }"
+                      (ngModelChange)="dateChecker($event)"
                     />
                   </div>
                 </div>
@@ -936,6 +937,7 @@
                       formControlName="PassportExpiryDate"
                       autocomplete="off"
                       [bsConfig]="{ dateInputFormat: 'DD/MM/YYYY' }"
+                      disabled
                     />
                   </div>
                 </div>
@@ -1064,7 +1066,18 @@
       <div class="form-group row">
         <div class="col-md-8"></div>
         <div class="col-md-12 mx-auto text-center">
-          <button type="button" class="btn" (click)="onCreate()">Submit</button>
+          <button type="button" class="btn btn-success" (click)="onCreate()">
+            Submit
+          </button>
+        </div>
+      </div>
+      <div class="col-md-3 modal_toogle" *ngIf="toogle">
+        <p class="text-center pt-4 pb-2">Your Passport Expired Year Limit?</p>
+        <div class="ml-5">
+            <input type="radio" id="f_years" name="limit" value="5" (click)="dateChecker($event)"/>  
+          <label for="f_years"> 5 Years </label><br />
+            <input type="radio" id="t_years" name="limit" value="10" (click)="dateChecker($event)"/>  
+          <label for="t_years">10 Years </label><br />
         </div>
       </div>
     </div>

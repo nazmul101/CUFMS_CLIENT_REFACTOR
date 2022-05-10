@@ -188,7 +188,7 @@ export class OpenChartOfAccountComponent implements OnInit {
       );
   };
   patchValue(e) {
-    let value = e.target.value + 1;
+    let value = Number(e.target.value) + 1;
     this.OpenChartofAccountForm.controls['newdetails'].setValue(value);
     if (e.target.value == 10106000) {
       this.overDaft = true;
