@@ -95,3 +95,15 @@ input[type="radio"] {
     margin-left: 0px;
   }
 }
+
+button#print {
+  margin-left: 7rem !important;
+  width: 9rem !important;
+  margin-top: 1rem  !important;
+}
+
+button#exit {
+  margin-left: 2rem !important;
+  width: 9rem !important;
+  margin-top: 1rem  !important;
+}
