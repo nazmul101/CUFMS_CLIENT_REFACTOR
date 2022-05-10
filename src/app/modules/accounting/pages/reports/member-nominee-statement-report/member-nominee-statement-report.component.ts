@@ -28,8 +28,10 @@ import { MemberDetailsCode } from 'src/app/interfaces/loan-info-report';
   styleUrls: ['./member-nominee-statement-report.component.css'],
 })
 export class MemberNomineeStatementReportComponent
-  implements OnInit, OnDestroy {
-  public inputHelpData: LoanReceivedReportInputHelp = new LoanReceivedReportInputHelp();
+  implements OnInit, OnDestroy
+{
+  public inputHelpData: LoanReceivedReportInputHelp =
+    new LoanReceivedReportInputHelp();
   public accTypeClassData: AccClassDetails = new AccClassDetails();
   private destroy$: Subject<void> = new Subject<void>();
   private reportModel: ReportCommonModel = new ReportCommonModel();
@@ -139,7 +141,7 @@ export class MemberNomineeStatementReportComponent
             this.MemberDetailsList = x;
             // invalid memberno
             if (this.MemberDetailsList.MemberNo == 0) {
-              this.toastr.error('Invalid Member No!', 'Error');
+              alert('Invalid Member No!');
             }
             if (this.MemberDetailsList.MemberName) {
               this.MemberNomineeStatementForm.patchValue({
@@ -165,8 +167,8 @@ export class MemberNomineeStatementReportComponent
   }
 
   onChangeAccTypeCode(event: any) {
-    let AccTypeCodeId = this.MemberNomineeStatementForm.controls['AccTypeCode']
-      .value;
+    let AccTypeCodeId =
+      this.MemberNomineeStatementForm.controls['AccTypeCode'].value;
     console.log(AccTypeCodeId);
     if (AccTypeCodeId) {
       this.MemberNomineeStatementForm.patchValue({
@@ -207,7 +209,7 @@ export class MemberNomineeStatementReportComponent
     if (selected != undefined) {
       return selected.Id;
     } else {
-      this.toastr.error('Invalid Account Type!', 'Error');
+      alert('Invalid Account Type!');
       this.MemberNomineeStatementForm.patchValue({
         AccType: 0,
         AccTypeCode: '',
@@ -320,7 +322,7 @@ export class MemberNomineeStatementReportComponent
     let mNo = this.MemberNomineeStatementForm.controls['MemNo'].value;
     console.log(mNo);
     if (mNo === '') {
-      this.toastr.error('Please Input Member!', 'Error');
+      alert('Please Input Member!');
     } else {
       this.setParameter();
       this.spinner.show();
@@ -342,9 +344,8 @@ export class MemberNomineeStatementReportComponent
   };
 
   private setIframe = (x: any) => {
-
     var iFramePath = environment.reportUrl + 'id=' + x.id + '&token=' + x.token;
 
-    window.open(iFramePath,"_blank");
+    window.open(iFramePath, '_blank');
   };
 }

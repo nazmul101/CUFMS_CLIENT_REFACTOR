@@ -21,6 +21,10 @@ export class OpenChartOfAccountComponent implements OnInit {
   mainHead = 0;
   subHead = 0;
   details = 0;
+  GLHeadDesc:any;
+  GLMainHeadDesc: any;
+  GLSubHeadDesc: any;
+
   constructor(
     private spinner: NgxSpinnerService,
     private accountingService: AccountingService
@@ -49,6 +53,7 @@ export class OpenChartOfAccountComponent implements OnInit {
       newdetails: new FormControl(''),
       TrnMode: new FormControl('0'),
       Msic: new FormControl(''),
+      OverDaft: new FormControl(''),
     });
   }
 
@@ -118,6 +123,13 @@ export class OpenChartOfAccountComponent implements OnInit {
 
   selectChangeHandler() {
     this.getMainHeaderDropdown();
+    let selectedCode = this.dataList.find(
+      (x) =>
+        x.GLHead ==
+        this.OpenChartofAccountForm.get('header').value
+    );
+    this.GLHeadDesc = selectedCode.GLHeadDesc;
+    console.log("This is value", this.GLHeadDesc)
   }
 
   // Get Main Header Dropdown Info
@@ -131,6 +143,9 @@ export class OpenChartOfAccountComponent implements OnInit {
         (x: any) => {
           this.spinner.hide();
           this.mainHeadList = x;
+          if(this.mainHeadList[0].HeadCodeValue != 0 || this.mainHeadList[0].HeadCodeValue !=null){
+            this.OpenChartofAccountForm.controls['newMainHead'].setValue(this.mainHeadList[0].HeadCodeValue)
+          }
           console.log('This is Mainheader dropdown', this.mainHeadList);
         },
         (err) => {
@@ -155,39 +170,81 @@ export class OpenChartOfAccountComponent implements OnInit {
         (x: any) => {
           this.spinner.hide();
           this.subHeadList = x;
+          if(this.subHeadList[0].MainCodeValue != 0 || this.subHeadList[0].MainCodeValue !=null){
+            this.OpenChartofAccountForm.controls['newMainSubHead'].setValue(this.subHeadList[0].MainCodeValue)
+          }
           console.log('This is Subheader dropdown', this.subHeadList);
+          let selectedCode = this.mainHeadList.find(
+            (x) =>
+              x.GLHead ==
+              this.OpenChartofAccountForm.get('mainHeader').value
+          );
+          this.GLMainHeadDesc = selectedCode.GLMainHeadDesc;
+          console.log("This is main heaad", this.GLMainHeadDesc)
         },
         (err) => {
           this.spinner.hide();
         }
       );
   };
-  patchValue(e){
-    this.OpenChartofAccountForm.controls['newdetails'].setValue(e.target.value)
-    if(e.target.value ==10106000 ){
+  patchValue(e) {
+    let value = e.target.value + 1;
+    this.OpenChartofAccountForm.controls['newdetails'].setValue(value);
+    if (e.target.value == 10106000) {
       this.overDaft = true;
-    }else{
+    } else {
       this.overDaft = false;
     }
+    let selectedCode = this.subHeadList.find(
+      (x) =>
+        x.GLHead ==
+        this.OpenChartofAccountForm.get('subHeader').value
+    );
+    this.GLSubHeadDesc = selectedCode.GLSubHeadDesc;
+    console.log("This is sub heaad", this.GLSubHeadDesc)
+    
   }
 
-  submit=()=>{
+  submit = () => {
+    // this.mainHead = 1;
+    // this.subHead = 0;
+    // this.details = 0;
+    // if(this.mainHead == 1 && this.OpenChartofAccountForm.controls.header.value == ''){
+    //   alert('Please Select Header');
+    // }
+    this.spinner.show();
     let Data = {
-      mainHead: this.mainHead,
-      subHead: this.subHead,
-      details: this.details,
-      header: this.OpenChartofAccountForm.value.header,
-      main_header: this.OpenChartofAccountForm.value.mainHeader,
-      sub_header: this.OpenChartofAccountForm.value.subHeader,
-      newMainHead: this.OpenChartofAccountForm.value.newMainHead,
-      newMainSubHead: this.OpenChartofAccountForm.value.newMainSubHead,
-      newdetails: this.OpenChartofAccountForm.value.newdetails,
-      description: this.OpenChartofAccountForm.value.desc,
-      descriptionB: this.OpenChartofAccountForm.value.descBeng,
+      MainHead: this.mainHead,
+      SubHead: this.subHead,
+      Deatils: this.details,
+      GLHead: this.OpenChartofAccountForm.value.header,
+      MainHeadValue: this.OpenChartofAccountForm.value.mainHeader,
+      SubHeadValue: this.OpenChartofAccountForm.value.subHeader,
+      NewMainHead: this.OpenChartofAccountForm.value.newMainHead,
+      NewMainSubHead: this.OpenChartofAccountForm.value.newMainSubHead,
+      DetailsNo: this.OpenChartofAccountForm.value.newdetails,
+      Description: this.OpenChartofAccountForm.value.desc,
+      DescriptionBeng: this.OpenChartofAccountForm.value.descBeng,
       TrnMode: this.OpenChartofAccountForm.value.TrnMode,
-      OverDaft: this.OpenChartofAccountForm.value.OverDaft,
-      Msic: this.OpenChartofAccountForm.value.Msic
-    }
-    console.log("This is data", Data);
-  }
+      ChkOverDraft: this.OpenChartofAccountForm.value.OverDaft,
+      ChkMiscAcc: this.OpenChartofAccountForm.value.Msic,
+      HeaderDesc: this.GLHeadDesc,
+      MainHeaddesc: this.GLMainHeadDesc,
+      SubHeadDesc : this.GLSubHeadDesc
+    };
+    console.log('This is data', Data);
+    this.accountingService
+      .SubmitInfo(Data)
+      .pipe(first())
+      .subscribe(
+        (x: any) => {
+          this.spinner.hide();
+          this.initializeFrom();
+          alert("Data Update Successfully");
+        },
+        (err) => {
+          this.spinner.hide();
+        }
+      );
+  };
 }

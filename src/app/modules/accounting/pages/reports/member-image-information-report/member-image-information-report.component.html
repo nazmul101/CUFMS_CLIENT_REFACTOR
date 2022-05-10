@@ -1,115 +1,171 @@
 <app-accounting-wrapper>
-    <form [formGroup]="MemberImageInfoForm" class="mx-auto mt-1 mt-5 border col-md-9 main-container">
-        <p class="mt-1 bg-dark title">Member Image Informations Report</p>
-        <div class="form-group row">
+  <form [formGroup]="MemberImageInfoForm" class="mx-auto border col-md-9">
+    <p class="bg-dark title">Member Image Informations Report</p>
+    <div class="form-group row">
+      <div class="ml-1">
+        <input
+          checked
+          type="radio"
+          value="1"
+          name="ImageTypeRb"
+          formControlName="ImageTypeRb"
+        />
+      </div>
+      <label class="col-md-2 col-form-label">Card Image</label>
 
-            <div class="col-md-1">
-                <input checked type="radio" value="1" name="ImageTypeRb" formControlName="ImageTypeRb" />
-            </div>
+      <div >
+        <input
+          type="radio"
+          value="2"
+          name="ImageTypeRb"
+          formControlName="ImageTypeRb"
+        />
+      </div>
 
-            <label class="col-md-2 col-form-label">Card Image</label>
+      <label class="col-md-2 col-form-label">Picture Image</label>
 
-            <div class="col-md-1">
-                <input type="radio" value="2" name="ImageTypeRb" formControlName="ImageTypeRb" />
-            </div>
+      <div >
+        <input
+          checked
+          type="radio"
+          value="3"
+          name="ImageTypeRb"
+          formControlName="ImageTypeRb"
+        />
+      </div>
 
-            <label class="col-md-2 col-form-label">Picture Image</label>
+      <label class="col-md-2 col-form-label">Signature Image</label>
 
-            <div class="col-md-1">
-                <input checked type="radio" value="3" name="ImageTypeRb" formControlName="ImageTypeRb" />
-            </div>
+      <div >
+        <input
+          type="radio"
+          value="4"
+          name="ImageTypeRb"
+          formControlName="ImageTypeRb"
+        />
+      </div>
 
-            <label class="col-md-2 col-form-label">Signature Image</label>
+      <label class="col-md-3 col-form-label">Referance Picture Image</label>
+    </div>
+    <div class="form-group row">
+      <div >
+        <input
+          class="form-check-input ml-1 checkbox"
+          style="margin: 0.8rem"
+          value="0"
+          type="checkbox"
+          id="IsAllMemberTypeChecked"
+          formControlName="IsAllMemberTypeChecked"
+          (change)="CheckAllMemberType()"
+        />
+      </div>
+      <label class="col-md-2 col-form-label ml-3">All Member Type :</label>
+      <div class="col-md-2">
+        <select
+          class="form-control pt-0"
+          formControlName="AllMemberType"
+          (change)="AllMemberTypeDDL()"
+        >
+          <option value="0">-Select-</option>
+          <option
+            *ngFor="let item of pageLoadModel.AllMemberTypeDropdown"
+            [value]="item.Id"
+          >
+            {{ item.Description }}
+          </option>
+        </select>
+      </div>
+    </div>
 
-            <div class="col-md-1">
-                <input type="radio" value="4" name="ImageTypeRb" formControlName="ImageTypeRb" />
-            </div>
+    <div class="form-group row">
+      <div >
+        <input
+          class="form-check-input ml-1 checkbox"
+          style="margin: 0.8rem"
+          type="checkbox"
+          id="IsAllCollectorTypeChecked"
+          value="0"
+          formControlName="IsAllCollectorTypeChecked"
+          (change)="CheckAllCollectorType()"
+        />
+      </div>
+      <label class="col-md-2 col-form-label ml-3">All Collector :</label>
+      <div class="col-md-2">
+        <select
+          class="form-control pt-0"
+          formControlName="AllCollectorType"
+          (change)="AllCollectorDDL()"
+        >
+          <option value="0">-Select-</option>
+          <option
+            *ngFor="let item of pageLoadModel.AllCollectorDropdown"
+            [value]="item.Id"
+          >
+            {{ item.Description }}
+          </option>
+        </select>
+      </div>
+    </div>
 
-            <label class="col-md-3 col-form-label">Referance Picture Image</label>
-        </div>
-        <div class="form-group row">
-            <div class="col-md-1">
-                <input class="form-check-input ml-1 checkbox" style="margin: 0.8rem" value="0" type="checkbox" id="IsAllMemberTypeChecked" formControlName="IsAllMemberTypeChecked" (change)="CheckAllMemberType()" />
-            </div>
-            <label class="col-md-2 col-form-label">All Member Type :</label>
-            <div class="col-md-2">
-                <select class="form-control" formControlName="AllMemberType" (change)="AllMemberTypeDDL()">
-            <option value="0">-Select-</option>
-            <option
-              *ngFor="let item of pageLoadModel.AllMemberTypeDropdown"
-              [value]="item.Id"
-            >
-              {{ item.Description }}
-            </option>
-          </select>
-            </div>
-        </div>
+    <div class="form-group row">
+      <div >
+        <input
+          class="form-check-input ml-1 checkbox"
+          style="margin: 0.8rem"
+          type="checkbox"
+          id="IsAllGroupChecked"
+          value="0"
+          formControlName="IsAllGroupChecked"
+          (change)="CheckAllGroupType()"
+        />
+      </div>
+      <label class="col-md-2 col-form-label ml-3">All Group :</label>
+      <div class="col-md-2">
+        <select
+          class="form-control pt-0"
+          formControlName="AllGroupType"
+          (change)="AllGroupDDL()"
+        >
+          <option value="0">-Select-</option>
+          <option
+            *ngFor="let item of pageLoadModel.AllGroupDropdown"
+            [value]="item.Id"
+          >
+            {{ item.Description }}
+          </option>
+        </select>
+      </div>
+    </div>
 
-        <div class="form-group row">
-            <div class="col-md-1">
-                <input class="form-check-input ml-1 checkbox" style="margin: 0.8rem" type="checkbox" id="IsAllCollectorTypeChecked" value="0" formControlName="IsAllCollectorTypeChecked" (change)="CheckAllCollectorType()" />
-            </div>
-            <label class="col-md-2 col-form-label">All Collector :</label>
-            <div class="col-md-2">
-                <select class="form-control" formControlName="AllCollectorType" (change)="AllCollectorDDL()">
-            <option value="0">-Select-</option>
-            <option
-              *ngFor="let item of pageLoadModel.AllCollectorDropdown"
-              [value]="item.Id"
-            >
-              {{ item.Description }}
-            </option>
-          </select>
-            </div>
-        </div>
+    <div class="form-group row">
+      <div class="ml-1">
+        <input
+          checked
+          type="radio"
+          value="1"
+          name="ImageTypeRb2"
+          formControlName="ImageTypeRb2"
+        />
+      </div>
+      <label class="col-md-2 col-form-label">With Image</label>
 
-        <div class="form-group row">
-            <div class="col-md-1">
-                <input class="form-check-input ml-1 checkbox" style="margin: 0.8rem" type="checkbox" id="IsAllGroupChecked" value="0" formControlName="IsAllGroupChecked" (change)="CheckAllGroupType()" />
-            </div>
-            <label class="col-md-2 col-form-label">All Group :</label>
-            <div class="col-md-2">
-                <select class="form-control" formControlName="AllGroupType" (change)="AllGroupDDL()">
-            <option value="0">-Select-</option>
-            <option
-              *ngFor="let item of pageLoadModel.AllGroupDropdown"
-              [value]="item.Id"
-            >
-              {{ item.Description }}
-            </option>
-          </select>
-            </div>
-        </div>
+      <div >
+        <input
+          type="radio"
+          value="2"
+          name="ImageTypeRb2"
+          formControlName="ImageTypeRb2"
+        />
+      </div>
+      <label class="col-md-2 col-form-label">Without Image</label>
+    </div>
 
-
-        <div class="form-group row">
-
-            <div class="col-md-1">
-                <input checked type="radio" value="1" name="ImageTypeRb2" formControlName="ImageTypeRb2" />
-            </div>
-            <label class="col-md-2 col-form-label">With Image</label>
-
-            <div class="col-md-1">
-                <input type="radio" value="2" name="ImageTypeRb2" formControlName="ImageTypeRb2" />
-            </div>
-            <label class="col-md-2 col-form-label">Without Image</label>
-        </div>
-
-
-        <div class="buttons" class="col-md-12">
-
-            <div>
-                <button class="btn btn-success" (click)="getReportToken()">
-                    Preview/Print
-                  </button>
-
-                <button class="btn btn-danger" (click)="exitPage()">
-                    Exit
-                  </button>
-
-            </div>
-        </div>
-
-
-    </form>
+    <div class="buttons" class="col-md-12 mb-2">
+      <button class="btn btn-success" (click)="getReportToken()">
+        Preview/Print
+      </button>
+      <!-- 
+        <button class="btn btn-danger" (click)="exitPage()">Exit</button> -->
+    </div>
+  </form>
 </app-accounting-wrapper>

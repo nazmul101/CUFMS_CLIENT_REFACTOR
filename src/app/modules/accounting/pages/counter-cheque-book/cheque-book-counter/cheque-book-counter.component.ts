@@ -111,7 +111,7 @@ export class ChequeBookCounterComponent implements OnInit {
          }
        )
     }else{
-      this.toastr.error("Invalid Cheque Serial No.")
+      alert("Invalid Cheque Serial No.")
       this.ChequeCounterForm.controls['BeginNo'].setValue('')
       return;
     }

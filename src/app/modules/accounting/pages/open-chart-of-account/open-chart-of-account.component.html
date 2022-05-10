@@ -104,7 +104,8 @@
         <label class="col-md-5">Transaction Mode :</label>
         <div class="form-group col-md-4">
           <select formControlName="TrnMode" class="form-control mt-0 pt-0">
-            <option value="0">-Select-</option>
+            <option value="0">G/L Code</option>
+            <option value="1">Non G/L Code</option>
           </select>
         </div>
       </div>
@@ -129,7 +130,7 @@
         </div>
       </div>
       <div class="mt-4">
-        <button type="button" *ngIf="showHeader || showSubHeader || showMainHeader" class="btn btn-success">Add</button>
+        <button type="button" *ngIf="showHeader || showSubHeader || showMainHeader" class="btn btn-success" (click)="submit()">Add</button>
       </div>
     </div>
   </form>
