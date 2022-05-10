@@ -270,6 +270,31 @@ export class LoanSettlementComponent implements OnInit, OnDestroy {
     });
   }
 
+  onAmountChange(i: number, x: FormGroup): void {
+    var fValue = this.getFormValue() as LoanSettlementCreateModel;
+    fValue.AccountDetails = this.accountDetailsData;
+    var item = x.value as ILoanSettlementTransactionModel;
+    fValue.DepositedAccountList[i].Selected = true;
+    fValue.DepositedAccountList[i].TrnAmount = item.TrnAmount;
+    fValue.MemRegNo = this.detailsData.MemRegNo;
+    fValue.MemSubRegNo = this.detailsData.MemSubRegNo;
+    fValue.MemColCode = this.detailsData.MemColCode;
+    console.log('====', fValue)
+    this.pService
+      .onAmountChange(fValue)
+      .pipe(takeUntil(this.destroy$))
+      .subscribe((r) => {
+        if (r.Success) {
+          this.detailsData.DepositTransactions = r.DepositTransactions;
+          this.ReloadRepositList(r.DepositTransactions);
+        } else {
+          fValue.DepositedAccountList[i].TrnAmount = 0;
+          this.ReloadRepositList(fValue.DepositedAccountList);
+          alert(r.Message);
+        }
+      });
+  }
+
   onUpdate(): void {
     if (this.loanSettlementForm.invalid) {
       alert('Please fill all the required field!');
