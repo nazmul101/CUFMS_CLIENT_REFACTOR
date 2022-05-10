@@ -54,8 +54,10 @@
                   (keydown)="onEnterOldAccHandler($event)"
                 />
               </div>
-              <label class="col-md-1 col-form-label">Manual A/c No.:</label>
-              <div class="col-md-3">
+            </div>
+            <div *ngIf="inputHelpData.ShowOldAccNo" class="form-group row">
+              <label class="col-md-3 col-form-label">Manual A/c No.:</label>
+              <div class="col-md-4">
                 <input
                   id="ManualAccountNo"
                   type="text"

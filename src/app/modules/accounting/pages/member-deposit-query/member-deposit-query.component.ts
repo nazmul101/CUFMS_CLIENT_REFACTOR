@@ -148,7 +148,13 @@ export class MemberDepositQueryComponent implements OnInit, OnDestroy {
           });
       });
   }
-
+  onEnterOldAccHandler(e: KeyboardEvent){
+    if (e.keyCode != 13) return;
+    if(!this.depositQueryForm.controls['OldAccountNo'].value){
+      document.getElementById(`MemberNo`).focus()
+      return;
+    }
+  }
   onMemberChange(): void {
     this.spinner.show();
     var fValue = this.depositQueryForm.value;
@@ -157,6 +163,7 @@ export class MemberDepositQueryComponent implements OnInit, OnDestroy {
       .pipe(takeUntil(this.destroy$))
       .subscribe((data) => {
         this.spinner.hide();
+        document.getElementById(`VoucherNo`).focus()
         this.queryDataDetails = data;
         this.transactionList = data.Transactions;
         this.depositQueryForm.controls['MemType'].setValue(data.MemType);
@@ -199,6 +206,7 @@ export class MemberDepositQueryComponent implements OnInit, OnDestroy {
     this.depositQueryForm.controls['AccountTypeCode'].setValue(
       item != null ? item.Id.toString() : ''
     );
+    document.getElementById(`OldAccountNo`).focus()
   }
 
   private getFormValue(): DepositQueryCreateModel {

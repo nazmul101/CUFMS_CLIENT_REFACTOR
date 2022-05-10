@@ -44,7 +44,7 @@ import { LoanSettlementInputHelp,
       return this.httpClient.post<LoanSettlementTransTypeResponseModel>(this.apiAction+"OnTransTypeChange",data).pipe(retry(1));
     }
 
-    public onAmountChange(data:LoanSettlementDataModel): Observable<LoanSettlementTransTypeResponseModel> {
+    public onAmountChange(data:LoanSettlementCreateModel): Observable<LoanSettlementTransTypeResponseModel> {
       return this.httpClient.post<LoanSettlementTransTypeResponseModel>(this.apiAction+"onAmountChange",data).pipe(retry(1));
     }
 

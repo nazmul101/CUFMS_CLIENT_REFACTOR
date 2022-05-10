@@ -168,12 +168,20 @@
                       formControlName="PayTypeDes"
                     />
                   </div>
-                  <div class="col-md-2">
+                  <div class="col-md-2" *ngIf=" i == 0">
                     <input
                       class="form-control"
                       readonly
                       type="text"
                       formControlName="TrnAmount"
+                    />
+                  </div>
+                  <div class="col-md-2" *ngIf=" i == 1 || i ==2 ">
+                    <input
+                      class="form-control"
+                      type="text"
+                      formControlName="TrnAmount"
+                      (change)="onAmountChange(i, item)"
                     />
                   </div>
                 </div>
