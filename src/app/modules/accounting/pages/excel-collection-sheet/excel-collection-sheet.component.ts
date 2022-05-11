@@ -80,10 +80,20 @@ export class ExcelCollectionSheetComponent implements OnInit,OnDestroy {
   }
 
   onExportToExcel():void{
-    var fValue=this.excelCollectionForm.value as ExcelSheetCollectionVerifyParam;
-    fValue.Data=this.dataList;
     this.spinner.show();
-    this.pService.ExportToExcel(fValue).pipe(takeUntil(this.destroy$)).subscribe((data) => {
+    var fValue=this.excelCollectionForm.value as ExcelSheetCollectionVerifyParam;
+    this.pService.ExportToExcel(false).pipe(takeUntil(this.destroy$)).subscribe((data) => {
+      let link = document.createElement("a");
+
+      if (link.download !== undefined) {
+        let url = URL.createObjectURL(data);
+        link.setAttribute("href", url);
+        link.setAttribute("download", fValue.OptionId==1?'depositCollection':'disbursementCollection');
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+      }
+
       this.spinner.hide();
      
      });
