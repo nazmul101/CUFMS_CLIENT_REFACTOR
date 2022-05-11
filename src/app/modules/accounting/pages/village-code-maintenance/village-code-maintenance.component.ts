@@ -15,7 +15,7 @@ import { AccountingService } from '../../services/accounting.service';
   templateUrl: './village-code-maintenance.component.html',
   styleUrls: ['./village-code-maintenance.component.css'],
 })
-export class VillageCodeMaintenanceComponent implements OnInit, OnDestroy {
+export class VillageCodeMaintenanceComponent implements OnInit {
   private destroy$: Subject<void> = new Subject<void>();
   public currentChange: IVillageDetails;
   divisionList = [];
@@ -35,9 +35,6 @@ export class VillageCodeMaintenanceComponent implements OnInit, OnDestroy {
     private spinner: NgxSpinnerService,
     private toastr: ToastrService
   ) {}
-  ngOnDestroy(): void {
-    throw new Error('Method not implemented.');
-  }
 
   ngOnInit(): void {
     this.initializeForm();
