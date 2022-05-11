@@ -21,6 +21,7 @@ import {
 import { ApproveMemberApplicationService } from 'src/app/modules/accounting/services/approve-member-application.service';
 import { AccountOpenService } from 'src/app/services/account-open.service';
 import { MemberApplicationService } from 'src/app/services/member-application.service';
+import { Alert } from 'selenium-webdriver';
 
 @Component({
   selector: 'app-add-nominee',
@@ -62,6 +63,7 @@ export class AddNomineeComponent implements OnInit {
 
   ngOnInit(): void {
     this.initializeForm();
+    this.getNomineeList();
     // var NewMemNo = this.approveMemberApplicationService.NewMemNo;
     this.applicationService
       .getInputHelp()
@@ -73,6 +75,8 @@ export class AddNomineeComponent implements OnInit {
     this.memNo = this.approveMemberApplicationService.NewMemNo;
     this.check =this.accountOpenService.checkTemp;
     console.log("this is check", this.check);
+    console.log("This is member no", this.approveMemberApplicationService.NewMemNo)
+    console.log("This is acc tye", this.approveMemberApplicationService.AccType)
   }
   private initializeForm() {
     this.nomineeForm = new FormGroup({
@@ -157,13 +161,17 @@ export class AddNomineeComponent implements OnInit {
       this.getNomineeListTemp();
       return;
     } else {
-      var MemNo = this.approveMemberApplicationService.NewMemNo;
+      let data ={
+        MemNo:this.approveMemberApplicationService.NewMemNo,
+        AccType:this.approveMemberApplicationService.AccType
+      }
+      console.log("this is data", data)
       this.spinner.show();
       this.approveMemberApplicationService
-        .getNomineeInfo(MemNo)
+        .getNomineeInfo(data)
         .pipe(first())
         .subscribe(
-          (x: any[]) => {
+          (x: any) => {
             this.spinner.hide();
             this.nomineeList = x;
             console.log('NomineeList', this.nomineeList);
@@ -176,13 +184,16 @@ export class AddNomineeComponent implements OnInit {
   };
 
   getNomineeListTemp = () => {
-    var MemNo = this.accountOpenService.MemNo;
+    let data ={
+      MemNo:this.accountOpenService.MemNo,
+      AccType:this.accountOpenService.AccType
+    }
     this.spinner.show();
     this.approveMemberApplicationService
-      .getNomineeInfoTemp(MemNo)
+      .getNomineeInfoTemp(data)
       .pipe(first())
       .subscribe(
-        (x: any[]) => {
+        (x:any) => {
           this.spinner.hide();
           this.nomineeList = x;
           console.log('NomineeList', this.nomineeList);
