@@ -152,11 +152,14 @@ import { YeGlTransactionsListComponent } from './pages/reports/ye-gl-transaction
 import { YeGlTrialBalanceReportComponent } from './pages/reports/ye-gl-trial-balance-report/ye-gl-trial-balance-report.component';
 import { MonthlyMonitoringReportComponent } from './pages/reports/monthly-monitoring-report/monthly-monitoring-report.component';
 import { AuditReportsComponent } from './pages/reports/audit-reports/audit-reports.component';
+import { ExcelCollectionSheetComponent } from './pages/excel-collection-sheet/excel-collection-sheet.component';
+
 
 const routes: Routes = [
   { path: '', component: AccountingComponent },
   { path: 'chart-of-account-report', component: ChartOfAccountReportComponent },
   { path: 'new-member-application', component: NewMemberApplicationComponent },
+  { path: 'excel-collection-and-disbursement-sheet', component: ExcelCollectionSheetComponent },
   {
     path: 'edit-member-application',
     component: EditMemberApplicationComponent,
@@ -518,7 +521,7 @@ const routes: Routes = [
   },
   { path: 'day-end-process', component: DayEndProcessComponent },
   {
-    path: 'loan-time-allowance',
+    path: 'loan-time-allowance-ta',
     component: LoanTimeAllowanceComponent,
   },
   { path: 'day-end-process', component: DayEndProcessComponent },
@@ -692,7 +695,7 @@ const routes: Routes = [
   },
 
 
-  
+
 ];
 
 @NgModule({

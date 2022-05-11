@@ -25,7 +25,7 @@ export class ChequeStatusChangeComponent implements OnInit {
   bookCountofMain: number;
 
   ChqBStatChangeList:any[] = [];
-  
+
   ChqPStatChangeList:any[] = [];
 
   constructor(
@@ -36,7 +36,7 @@ export class ChequeStatusChangeComponent implements OnInit {
   ) {}
 
   ngOnInit(): void {
-    this.initializeForm();
+   this.initializeForm();
    this.getAccInfoDataList();
    this.PageLoad();
   }
@@ -49,7 +49,7 @@ export class ChequeStatusChangeComponent implements OnInit {
       selectedBValue: new FormControl('0'),
       selectedPValue: new FormControl('0'),
       ChqBStatChange: new FormControl(''),
-      ChqPStatChange: new FormControl(''),
+      ChqPStatChange: new FormControl('0'),
     });
   }
 
@@ -89,10 +89,9 @@ export class ChequeStatusChangeComponent implements OnInit {
   };
 
 
-  changePData(item:any){
-    console.log(this.ChequeBookStatusForm.value.ChqPStatChange, ' \n ', item );
-    item.ChqPStat = this.ChequeBookStatusForm.value.ChqPStatChange;
-    item.Description = this.ChqPStatList.find(x=>x.Id==this.ChequeBookStatusForm.value.ChqPStatChange).Description;
+  changePData(item:any, event:any){
+    item.ChqPStat = event.target.value;
+    item.Description = this.ChqPStatList.find(x=>x.Id==event.target.value).Description;
     this.ChqPStatChangeList.push(item);
     console.log(this.ChqPStatChangeList);
   }
@@ -224,7 +223,7 @@ export class ChequeStatusChangeComponent implements OnInit {
       .subscribe(
         (x: any) => {
           this.spinner.hide();
-          this.infoData = x;      
+          this.infoData = x;
           console.log('This is info', this.infoData);
         },
         (err) => {
@@ -256,7 +255,7 @@ export class ChequeStatusChangeComponent implements OnInit {
           this.spinner.hide();
           this.detailsData = x;
           this.ChequeBookStatusForm.controls['selectedPValue'].setValue(this.detailsData.ChqPStat)
-          console.log("this is details data", this.detailsData); 
+          console.log("this is details data", this.detailsData);
         },
         (err) => {
           this.spinner.hide();
@@ -272,7 +271,7 @@ export class ChequeStatusChangeComponent implements OnInit {
   updatePData(){
     console.log(this.ChqPStatChangeList);
     let data = {
-      MemType: this.memInfo[0].MemType, 
+      MemType: this.memInfo[0].MemType,
       MemNo: this.memInfo[0].MemNo,
       MemNum:this.memInfo[0].MemNum,
       AccNo: this.AccNo.AccNo,
@@ -287,6 +286,7 @@ export class ChequeStatusChangeComponent implements OnInit {
         (x: any) => {
           if(x==1){
             alert('data updated successfully');
+            location.reload();
           }
         },
         (err) => {
@@ -297,7 +297,7 @@ export class ChequeStatusChangeComponent implements OnInit {
   updateBData(){
     console.log(this.ChqBStatChangeList);
     let data = {
-      MemType: this.memInfo[0].MemType, 
+      MemType: this.memInfo[0].MemType,
       MemNo: this.memInfo[0].MemNo,
       MemNum:this.memInfo[0].MemNum,
       AccNo: this.AccNo.AccNo,
@@ -312,6 +312,7 @@ export class ChequeStatusChangeComponent implements OnInit {
         (x: any) => {
           if(x==1){
             alert('data updated successfully');
+            location.reload();
           }
         },
         (err) => {

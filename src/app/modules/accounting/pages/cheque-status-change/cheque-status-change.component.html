@@ -52,10 +52,10 @@
         </div>
         <div class="col-md-6 mx-auto buttons">
           <button type="button" class="btn btn_1 mt-2" *ngIf="hideDetails" (click)="updateBData()">
-            Update p
+            Update
           </button>
           <button type="button" class="btn btn_1 mt-2" *ngIf="showDetails" (click)="updatePData()">
-            Update A
+            Update
           </button>
           <button
             type="button"
@@ -102,7 +102,10 @@
           </td>
           <td>{{ item.ChqBStatDt }}</td>
           <td>
-            <button class="btn" (click)="SelectedValueDetails(item.BookCount)">
+            <button *ngIf="item.ChqBStatDt.length!=0" class="btn" disabled>
+              Select
+            </button>
+            <button *ngIf="item.ChqBStatDt.length==0" class="btn" (click)="SelectedValueDetails(item.BookCount)">
               Select
             </button>
           </td>
@@ -126,8 +129,22 @@
           <td>{{ items.ChqSlNo }}</td>
           <td>{{ items.ChqBIssDt }}</td>
           <td>
-            <select (change)=changePData(items) formControlName="ChqPStatChange">
-              <option *ngIf="items.ChqPStat==1" value="1" selected>-Uncashed</option>
+            <select (change)=changePData(items,$event) *ngIf="items.ChqPStat==1 || items.ChqPStat==3">
+              <option *ngIf="items.ChqPStat==1" value="1" selected>Uncashed</option>
+              <option *ngIf="items.ChqPStat!=1" value="1">Uncashed</option>
+              <option *ngIf="items.ChqPStat==2" value="2" selected>Cashed</option>
+              <option *ngIf="items.ChqPStat!=2" value="2">Cashed</option>
+              <option *ngIf="items.ChqPStat==3" value="3" selected>Stopped</option>
+              <option *ngIf="items.ChqPStat!=3" value="3">Stopped</option>
+              <option *ngIf="items.ChqPStat==4" value="4" selected>Dishonored</option>
+              <option *ngIf="items.ChqPStat!=4" value="4">Dishonored</option>
+              <option *ngIf="items.ChqPStat==5" value="5" selected>Lost</option>
+              <option *ngIf="items.ChqPStat!=5" value="5">Lost</option>
+              <option *ngIf="items.ChqPStat==6" value="6" selected>Destroyed</option>
+              <option *ngIf="items.ChqPStat!=6" value="6">Destroyed</option>
+            </select>
+            <select (change)=changePData(items,$event) *ngIf="items.ChqPStat!=1 && items.ChqPStat!=3" disabled>
+              <option *ngIf="items.ChqPStat==1" value="1" selected>Uncashed</option>
               <option *ngIf="items.ChqPStat!=1" value="1">Uncashed</option>
               <option *ngIf="items.ChqPStat==2" value="2" selected>Cashed</option>
               <option *ngIf="items.ChqPStat!=2" value="2">Cashed</option>

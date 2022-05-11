@@ -1,4 +1,9 @@
-import { Component, ComponentFactoryResolver, OnDestroy, OnInit } from '@angular/core';
+import {
+  Component,
+  ComponentFactoryResolver,
+  OnDestroy,
+  OnInit,
+} from '@angular/core';
 import { NgxSpinnerService } from 'ngx-spinner';
 import { first, takeUntil } from 'rxjs/operators';
 import { SafeResourceUrl, DomSanitizer } from '@angular/platform-browser';
@@ -18,28 +23,35 @@ import {
 import { ToastrService } from 'ngx-toastr';
 import { DatePipe } from '@angular/common';
 import { UserModule, UserInfo } from 'src/app/Models/Common.model';
-import { Router } from '@angular/router';
+
 import { CSBlankSheetReportService } from 'src/app/services/cs-blank-sheet-report.service';
 import { CSBlankSheetReportPageLoadModel } from '../../../models/cs-blank-sheet-report.model';
 import { LoanRecoveryReportService } from 'src/app/services/loan-recovery-report.service';
 import { LoanRecoveryReportPageLoadModel } from '../../../models/loan-recovery-report.model';
+import { IdDescription } from 'src/app/interfaces/id-description';
+import {
+  ActivatedRoute,
+  ActivatedRouteSnapshot,
+  Router,
+} from '@angular/router';
 
 @Component({
   selector: 'app-loan-recovery-report',
   templateUrl: './loan-recovery-report.component.html',
-  styleUrls: ['./loan-recovery-report.component.css']
+  styleUrls: ['./loan-recovery-report.component.css'],
 })
 export class LoanRecoveryReportComponent implements OnInit {
   public inputHelpData: LoanReceivedReportInputHelp = new LoanReceivedReportInputHelp();
   UserData: UserInfo;
   public accTypeClassData: AccClassDetails = new AccClassDetails();
   private destroy$: Subject<void> = new Subject<void>();
-  public pageLoadModel:LoanRecoveryReportPageLoadModel=new LoanRecoveryReportPageLoadModel();
+  public pageLoadModel: LoanRecoveryReportPageLoadModel = new LoanRecoveryReportPageLoadModel();
   private reportModel: ReportCommonModel = new ReportCommonModel();
+  module: string = '1';
   iFrameUrl: SafeResourceUrl;
   displayIFrame = false;
-  isCollectorDisable:boolean=true;
-  isGroupDisable:boolean=true;
+  isCollectorDisable: boolean = true;
+  isGroupDisable: boolean = true;
   LoanRecoveryForm: FormGroup;
 
   constructor(
@@ -51,101 +63,139 @@ export class LoanRecoveryReportComponent implements OnInit {
     public datepipe: DatePipe,
     private router: Router,
     // private loanInfoReportService: LoanInfoReportService,
-    private loanRecoveryReportService:LoanRecoveryReportService,
-  ) { 
-    this.reportModel.ReportName = 'Your Report Name';
+    private loanRecoveryReportService: LoanRecoveryReportService,
+
+    private route: ActivatedRoute
+  ) {
+    this.reportModel.ReportName = 'CCULB_rptCSDailyLoanRecoveryReportE';
     this.reportModel.Values = [];
   }
 
   ngOnInit(): void {
+    var urlData = this.getResolvedUrl(this.route.snapshot);
+    if (urlData == 'booth') this.module = '3';
+    else if (urlData == 'accounting') this.module = '1';
     this.initializeForm();
   }
   private initializeForm() {
     this.LoanRecoveryForm = new FormGroup({
-        
-      AllAccDdl:new FormControl('0'),
-      MonthDdl:new FormControl('0'),
-      YearDdl:new FormControl('0'),
-      CollectorChb:new FormControl('0'),
-      CollectorCodeInput:new FormControl(''),
-      GroupChb:new FormControl('0'),
-      GroupNameInput:new FormControl(''),
-      AllGroupDdl:new FormControl('0'),
-      LangModeRb:new FormControl('0'),
-      CollectorCodeDdl:new FormControl('0'),
-      CollectionChb:new FormControl('0'),
-      CollectionChb2:new FormControl(''),
-      CollectionChb3:new FormControl(''),
-  
+      AllAccDdl: new FormControl('0'),
+      MonthDdl: new FormControl('0'),
+      YearDdl: new FormControl('0'),
+      CollectorChb: new FormControl('0'),
+      CollectorCodeInput: new FormControl(''),
+      GroupChb: new FormControl('0'),
+      GroupNameInput: new FormControl(''),
+      AllGroupDdl: new FormControl('0'),
+      LangModeRb: new FormControl('0'),
+      CollectorCodeDdl: new FormControl('0'),
+      CollectionRb: new FormControl('0'),
+      chbOldAccNoWise: new FormControl(''),
     });
     this.LoanRecoveryForm.get('CollectorCodeDdl').disable();
     this.LoanRecoveryForm.get('AllGroupDdl').disable();
-  
-  
+
     this.getInputHelpData();
   }
-  
-  public getInputHelpData()
-  {
 
-  this.loanRecoveryReportService.GetInputHelpData().pipe(first()).subscribe((data:any)=>
-  {
-   this.pageLoadModel=data;
-   console.log("All Data:",this.pageLoadModel)
-  });
+  getResolvedUrl(route: ActivatedRouteSnapshot): string {
+    let url = route.pathFromRoot
+      .map((v) => v.url.map((segment) => segment.toString()).join('/'))
+      .join('/');
+    const queryParam = route.queryParamMap;
+    if (queryParam.keys.length > 0) {
+      url +=
+        '?' +
+        queryParam.keys
+          .map((key) =>
+            queryParam
+              .getAll(key)
+              .map((value) => key + '=' + value)
+              .join('&')
+          )
+          .join('&');
+    }
+    return this.getModuleName(url);
   }
- public CollectorDDlChb()
- {
-   if(this.isCollectorDisable==true)
-   {
-     this.isCollectorDisable=false;
-     this.LoanRecoveryForm.get('CollectorCodeDdl').enable();
-   }
-   else{
-    this.isCollectorDisable=true;
-    this.LoanRecoveryForm.get('CollectorCodeDdl').disable();
-    this.LoanRecoveryForm.controls['CollectorCodeInput'].setValue('');
-    this.LoanRecoveryForm.controls['CollectorCodeDdl'].setValue('0');
-   }
-
- }
- public GroupDDlChb()
- {
-  if(this.isGroupDisable==true)
-  {
-    this.isGroupDisable=false;
-    this.LoanRecoveryForm.get('AllGroupDdl').enable();
+  getModuleName(urlData: any) {
+    console.log(urlData);
+    var result = '';
+    for (var i = 1; i < urlData.length; i++) {
+      if (urlData[i] == '/') return result;
+      result += urlData[i];
+    }
   }
-  else{
-   this.isGroupDisable=true;
-   this.LoanRecoveryForm.get('AllGroupDdl').disable();
-   this.LoanRecoveryForm.controls['GroupNameInput'].setValue('');
-   this.LoanRecoveryForm.controls['AllGroupDdl'].setValue('0');
+
+  public getInputHelpData() {
+    this.loanRecoveryReportService
+      .GetInputHelpData()
+      .pipe(first())
+      .subscribe((data: any) => {
+        this.pageLoadModel = data;
+        console.log('All Data:', this.pageLoadModel);
+      });
   }
- }
+  public CollectorDDlChb() {
+    if (this.isCollectorDisable == true) {
+      this.isCollectorDisable = false;
+      this.LoanRecoveryForm.get('CollectorCodeDdl').enable();
+    } else {
+      this.isCollectorDisable = true;
+      this.LoanRecoveryForm.get('CollectorCodeDdl').disable();
+      this.LoanRecoveryForm.controls['CollectorCodeInput'].setValue('');
+      this.LoanRecoveryForm.controls['CollectorCodeDdl'].setValue('0');
+    }
+  }
+  public GroupDDlChb() {
+    if (this.isGroupDisable == true) {
+      this.isGroupDisable = false;
+      this.LoanRecoveryForm.get('AllGroupDdl').enable();
+    } else {
+      this.isGroupDisable = true;
+      this.LoanRecoveryForm.get('AllGroupDdl').disable();
+      this.LoanRecoveryForm.controls['GroupNameInput'].setValue('');
+      this.LoanRecoveryForm.controls['AllGroupDdl'].setValue('0');
+    }
+  }
 
- public CollectorOptChange()
- {
-   this.LoanRecoveryForm.controls['CollectorCodeInput'].setValue(this.LoanRecoveryForm.value.CollectorCodeDdl)
+  public CollectorOptChange() {
+    this.LoanRecoveryForm.controls['CollectorCodeInput'].setValue(
+      this.LoanRecoveryForm.value.CollectorCodeDdl
+    );
+  }
+  public CollectorInputChange() {
+    this.LoanRecoveryForm.controls['CollectorCodeDdl'].setValue(
+      this.LoanRecoveryForm.value.CollectorCodeInput
+    );
+  }
 
- }
- public CollectorInputChange()
- {
-  this.LoanRecoveryForm.controls['CollectorCodeDdl'].setValue(this.LoanRecoveryForm.value.CollectorCodeInput)
- }
+  public GroupInputChange() {
+    this.LoanRecoveryForm.controls['AllGroupDdl'].setValue(
+      this.LoanRecoveryForm.value.GroupNameInput
+    );
+  }
+  public GroupDDLOptChange() {
+    this.LoanRecoveryForm.controls['GroupNameInput'].setValue(
+      this.LoanRecoveryForm.value.AllGroupDdl
+    );
+  }
 
- public GroupInputChange()
- {
-  this.LoanRecoveryForm.controls['AllGroupDdl'].setValue(this.LoanRecoveryForm.value.GroupNameInput)
- }
- public GroupDDLOptChange()
- {
-  this.LoanRecoveryForm.controls['GroupNameInput'].setValue(this.LoanRecoveryForm.value.AllGroupDdl)
- }
-  
-  
   public getReportToken = () => {
-  
+    if (this.LoanRecoveryForm.controls['AllAccDdl'].value == '0') {
+      alert('Please Select Account Type!');
+      return;
+    }
+
+    if (this.LoanRecoveryForm.controls['MonthDdl'].value == '0') {
+      alert('Please Select Month!');
+      return;
+    }
+
+    if (this.LoanRecoveryForm.controls['YearDdl'].value == '0') {
+      alert('Please Select Year!');
+      return;
+    }
+
     this.spinner.show();
     this.setParameter();
     this.displayIFrame = true;
@@ -162,41 +212,143 @@ export class LoanRecoveryReportComponent implements OnInit {
           this.spinner.hide();
         }
       );
-    
   };
+  public getSelectedItemText(value: any, collection: IdDescription[]): string {
+    let selected = collection.find((x) => x.Id == value);
+    return selected.Description;
+  }
   private setParameter(): void {
     var fValue = this.LoanRecoveryForm.value;
     this.reportModel.Values = [];
-  
-    // this.reportModel.Values.push(
-    //   new ReportKeyValue('fDate1', this.fromDate1)
-    // );
-    //     this.reportModel.Values.push(
-    //   new ReportKeyValue('fDate1', this.fromDate1)
-    // );
-    //     this.reportModel.Values.push(
-    //   new ReportKeyValue('fDate1', this.fromDate1)
-    // );
-    //     this.reportModel.Values.push(
-    //   new ReportKeyValue('fDate1', this.fromDate1)
-    // );
-  
-  
+
+    this.reportModel.Values.push(
+      new ReportKeyValue('CollectionRb', fValue.CollectionRb)
+    );
+
+    //start AccType
+    this.reportModel.Values.push(
+      new ReportKeyValue('AccType', fValue.AllAccDdl)
+    );
+    this.reportModel.Values.push(
+      new ReportKeyValue(
+        'AccTypeDesc',
+        this.getSelectedItemText(
+          fValue.AllAccDdl,
+          this.pageLoadModel.AllAccountDropdown
+        )
+      )
+    );
+
+    // end AccType
+
+    //start Collector
+    if (fValue.CollectorChb === '0') {
+      this.reportModel.Values.push(new ReportKeyValue('Collector', '0'));
+      this.reportModel.Values.push(
+        new ReportKeyValue('CollectorDesc', 'All Collector')
+      );
+    } else {
+      this.reportModel.Values.push(
+        new ReportKeyValue('Collector', fValue.CollectorCodeInput)
+      );
+      this.reportModel.Values.push(
+        new ReportKeyValue(
+          'CollectorDesc',
+          this.getSelectedItemText(
+            fValue.CollectorCodeInput,
+            this.pageLoadModel.AllCollectorDropdown
+          )
+        )
+      );
+    }
+
+    //end Collector
+
+    //start Group
+    if (fValue.GroupChb === '0') {
+      this.reportModel.Values.push(new ReportKeyValue('Group', '0'));
+      this.reportModel.Values.push(
+        new ReportKeyValue('GroupDesc', 'All Group')
+      );
+    } else {
+      this.reportModel.Values.push(
+        new ReportKeyValue('Group', fValue.GroupNameInput)
+      );
+      this.reportModel.Values.push(
+        new ReportKeyValue(
+          'GroupDesc',
+          this.getSelectedItemText(
+            fValue.GroupNameInput,
+            this.pageLoadModel.AllGroupDropdown
+          )
+        )
+      );
+    }
+
+    //end Group
+
+    this.reportModel.Values.push(
+      new ReportKeyValue('MonthDdl', fValue.MonthDdl)
+    );
+
+    this.reportModel.Values.push(new ReportKeyValue('YearDdl', fValue.YearDdl));
+
+    this.reportModel.Values.push(
+      new ReportKeyValue('chbOldAccNoWise', fValue.chbOldAccNoWise)
+    );
+
+    //report name lodgic start
+
+    if (this.accTypeClassData.AccTypeClass == 1) {
+      console.log('This is AccTypeMode 1 ');
+      this.reportModel.ReportName = 'CCULB_rptCSDailyLoanRecoveryReportE';
+    }
+    if (this.accTypeClassData.AccTypeClass == 2) {
+      console.log('This is AccTypeMode 2 ');
+      this.reportModel.ReportName = 'CCULB_rptCSWeeklyLoanRecoveryReportE';
+    }
+    if (this.accTypeClassData.AccTypeClass == 3 && fValue.chbOldAccNoWise) {
+      console.log('This is AccTypeMode 3 and oldAccNoWise');
+      this.reportModel.ReportName =
+        'CCULB_rptCSMonthlyLoanRecoveryReportE_ByOldAcc';
+    } else {
+      console.log('This is AccTypeMode 3 and not oldAccNoWise');
+      this.reportModel.ReportName = 'CCULB_rptCSMonthlyLoanRecoveryReportE';
+    }
+    //report name lodgic end
+
     console.log(this.reportModel.Values);
   }
-  
-  private setIframe = (x: any) => {
 
+  private setIframe = (x: any) => {
     var iFramePath = environment.reportUrl + 'id=' + x.id + '&token=' + x.token;
 
-   window.open(iFramePath,"_blank");
+    window.open(iFramePath, '_blank');
   };
 
-  
-  
-    exitPage(){
-      this.router.navigate(['accounting/']);
-    }
-  
+  exitPage() {
+    this.router.navigate(['accounting/']);
+  }
 
+  //events A/C Type
+  onChangeAccType(event: any) {
+    let AccTypeId = this.LoanRecoveryForm.controls['AllAccDdl'].value;
+    console.log(AccTypeId);
+
+    //start get acctype Mode
+    this.spinner.show();
+    this.loanRecoveryReportService
+      .getAccTypeClassDetails(AccTypeId)
+      .pipe(takeUntil(this.destroy$))
+      .subscribe((data) => {
+        this.accTypeClassData = data;
+        console.log('This is accTypeMode=', this.accTypeClassData);
+        this.spinner.hide();
+
+        (err) => {
+          this.spinner.hide();
+        };
+      });
+    //end get acctype Mode
+  }
 }
