@@ -189,6 +189,9 @@ export class AccountEditMaintenanceComponent implements OnInit {
       data.PrincipalAmount
     );
     this.accountEditForm.controls['RenewalAmount'].setValue(data.RenewalAmount);
+    this.accountEditForm.controls['MaturityAmount'].setValue(
+      data.MaturedAmount
+    );
   }
 
   onAccountTypeChange(value: number): void {

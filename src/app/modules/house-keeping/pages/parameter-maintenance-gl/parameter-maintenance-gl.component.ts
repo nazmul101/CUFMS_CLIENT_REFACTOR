@@ -55,7 +55,7 @@ export class ParameterMaintenanceGLComponent implements OnInit {
       PrmMemApplication2: new FormControl('0'),
       PrmLoanApplication1: new FormControl('0'),
       PrmLoanApplication2: new FormControl('0'),
-      PrmCorrAccType: new FormControl('0'),
+      PrmCorrAccType: new FormControl('112'),
       PrmSMSFont: new FormControl('0'),
       PrmCSAutoVchCtrl: new FormControl('0'),
       PrmGLAutoVchCtrl: new FormControl('0'),
