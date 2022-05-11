@@ -281,6 +281,8 @@ export class ChequeBookIssueComponent implements OnInit {
       .subscribe(
         (x: any) => {
           this.spinner.hide();
+          alert('Data Updated');
+          this.initializeForm();
           console.log('This is member info for x', x);
         },
         (err) => {
