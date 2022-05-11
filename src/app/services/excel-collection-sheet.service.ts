@@ -1,0 +1,31 @@
+
+import { HttpClient, HttpErrorResponse  } from '@angular/common/http';
+import { Injectable } from '@angular/core';
+import { Observable, throwError } from 'rxjs';
+import { retry, catchError, tap, map } from 'rxjs/operators';
+import { environment } from 'src/environments/environment';
+import { ExcelCollectionSheetModel, 
+    ExcelSheetCollectionDataViewModel, 
+    ExcelSheetCollectionVerifyParam } from '../Models/excel-collection-sheet.model';
+
+@Injectable({
+    providedIn: 'root'
+  })
+  export class ExcelCollectionSheetService {
+    readonly apiAction=environment.baseUrl+"Accounting/ExcelCollectionSheet/";
+
+    constructor(private httpClient: HttpClient) { }
+
+    public GetDefaultData(): Observable<ExcelCollectionSheetModel> {
+        return this.httpClient.get<ExcelCollectionSheetModel>(this.apiAction+"GetDefaultData").pipe(retry(1));
+      }
+
+       public Verify(data:ExcelSheetCollectionVerifyParam): Observable<ExcelSheetCollectionDataViewModel> {
+         return this.httpClient.post<ExcelSheetCollectionDataViewModel>(this.apiAction+"Verify",data).pipe(retry(1));
+       }
+
+       public ExportToExcel(data:ExcelSheetCollectionVerifyParam): Observable<any> {
+        return this.httpClient.post<any>(this.apiAction+"ExportToExcel",data).pipe(retry(1));
+      }
+      
+  }

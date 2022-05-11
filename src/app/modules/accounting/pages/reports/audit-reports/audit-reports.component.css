@@ -94,7 +94,14 @@
       margin-left: 0px;
     }
   }
-  button.btn.btn-success {
-    margin-left: 10rem !important;
-  }
-  
+  button#printBtn {
+    margin-left: 28rem !important;
+    margin-top: 1rem !important;
+    width: 6rem !important;
+}
+  button.btn.btn-danger {
+    margin-left: 2rem !important;
+    margin-top: 1rem !important;
+    width: 6rem !important;
+;
+}

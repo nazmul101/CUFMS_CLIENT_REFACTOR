@@ -50,7 +50,8 @@ export class ReceivedAndPaymentReportsComponent implements OnInit {
   iFrameUrl: SafeResourceUrl;
   displayIFrame = false;
   ReceivedAndPaymentForm: FormGroup;
-  chbIsZeroStatus:boolean=true;
+  chbIsZeroStatus:boolean=false;
+  chbIsBankStatus:boolean=false;
 
   constructor(
     private spinner: NgxSpinnerService,
@@ -63,7 +64,7 @@ export class ReceivedAndPaymentReportsComponent implements OnInit {
     // private loanInfoReportService: LoanInfoReportService,
      private receivedAndPaymentReportService:ReceivedAndPaymentReportService
   ) { 
-    this.reportModel.ReportName = 'CSVoterIDList';
+    this.reportModel.ReportName = 'CCULB_rptReceivedPayment4thByBank';
     this.reportModel.Values = [];
   }
 
@@ -125,9 +126,80 @@ export class ReceivedAndPaymentReportsComponent implements OnInit {
     var fValue = this.ReceivedAndPaymentForm.value;
     this.reportModel.Values = [];
   
-    // this.reportModel.Values.push(
-    //   new ReportKeyValue('fDate1', this.fromDate1)
-    // );
+
+
+
+
+
+    if (fValue.LanguageModeRb==0 && this.chbIsBankStatus) {
+
+        this.reportModel.ReportName = 'CCULB_rptReceivedPayment4thByBank';
+    }
+
+    if(fValue.LanguageModeRb==0)
+    {
+      this.reportModel.ReportName = 'CCULB_rptReceivedPayment3rd';
+      
+    }
+    if(fValue.LanguageModeRb==1)
+    {
+      this.reportModel.ReportName = 'CCULB_rptReceivedPayment3rdB';
+      
+    }
+    if(fValue.LanguageModeRb==0 && !this.chbIsBankStatus)
+    {
+      this.reportModel.ReportName = 'CCULB_rptReceivedPayment4th';
+      
+    }
+
+    if(fValue.LanguageModeRb==1 && !this.chbIsBankStatus)
+    {
+      this.reportModel.ReportName = 'CCULB_rptReceivedPayment4thB';
+      
+    }
+
+    
+
+    this.reportModel.Values.push(
+      new ReportKeyValue('fDate', fValue.IssueFromDate)
+    );
+
+    this.reportModel.Values.push(
+      new ReportKeyValue('tDate', fValue.IssueToDate)
+    );
+
+
+    if(fValue.LanguageModeRb==0)
+    {
+      this.reportModel.Values.push(
+        new ReportKeyValue('Name1',"Receipts & Payments - Summary")
+      );
+    }
+    else if(fValue.LanguageModeRb==1)
+    {
+      this.reportModel.Values.push(
+        new ReportKeyValue('Name1',"Av`vb Ges cÖ`vb - mvims‡¶c")
+      );
+    }
+    else if(fValue.LanguageModeRb==0 && !this.chbIsBankStatus)
+    {
+      this.reportModel.Values.push(
+        new ReportKeyValue('Name1',"Receipts & Payments - Details")
+      );
+    }
+    else if(fValue.LanguageModeRb==0 && this.chbIsBankStatus)
+    {
+      this.reportModel.Values.push(
+        new ReportKeyValue('Name1',"Receipts & Payments - Bank")
+      );
+    }
+
+    else if(fValue.LanguageModeRb==1 && !this.chbIsBankStatus)
+    {
+      this.reportModel.Values.push(
+        new ReportKeyValue('Name1',"Av`vb Ges cÖ`vb - c~b© weeiY")
+      );
+    }
 
 
     console.log(this.reportModel.Values);
