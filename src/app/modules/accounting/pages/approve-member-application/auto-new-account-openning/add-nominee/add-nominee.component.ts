@@ -89,7 +89,7 @@ export class AddNomineeComponent implements OnInit {
       PreMobile: new FormControl(''),
       PreEmail: new FormControl(''),
       SharePer: new FormControl('', [Validators.required]),
-      Relation: new FormControl(''),
+      Relation: new FormControl('',[Validators.required]),
     });
   }
 

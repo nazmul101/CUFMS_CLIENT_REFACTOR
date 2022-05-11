@@ -81,12 +81,13 @@
                   {{ nomineeVillage.DivisionName }}
                 </div>
               </div>
-              <label class="col-md-2 col-form-label">Relation:</label>
+              <label class="col-md-2 col-form-label">Relation:<span class="text-danger">*</span></label>
               <div class="col-md-4">
                 <input
                   type="text"
                   class="form-control"
                   formControlName="Relation"
+                  required
                 />
               </div>
             </div>
