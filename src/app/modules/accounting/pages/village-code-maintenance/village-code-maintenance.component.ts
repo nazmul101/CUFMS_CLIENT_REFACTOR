@@ -15,7 +15,7 @@ import { AccountingService } from '../../services/accounting.service';
   templateUrl: './village-code-maintenance.component.html',
   styleUrls: ['./village-code-maintenance.component.css'],
 })
-export class VillageCodeMaintenanceComponent implements OnInit, OnDestroy {
+export class VillageCodeMaintenanceComponent implements OnInit {
   private destroy$: Subject<void> = new Subject<void>();
   public currentChange: IVillageDetails;
   divisionList = [];
@@ -35,9 +35,6 @@ export class VillageCodeMaintenanceComponent implements OnInit, OnDestroy {
     private spinner: NgxSpinnerService,
     private toastr: ToastrService
   ) {}
-  ngOnDestroy(): void {
-    throw new Error('Method not implemented.');
-  }
 
   ngOnInit(): void {
     this.initializeForm();
@@ -73,6 +70,9 @@ export class VillageCodeMaintenanceComponent implements OnInit, OnDestroy {
       .subscribe(
         (x: any[]) => {
           this.spinner.hide();
+          x.sort((a, b) =>
+            a.DivisionDescription.localeCompare(b.DivisionDescription)
+          );
           this.divisionList = x;
           console.log('this is division list', this.divisionList);
         },
@@ -90,6 +90,7 @@ export class VillageCodeMaintenanceComponent implements OnInit, OnDestroy {
       .subscribe(
         (x: any[]) => {
           this.spinner.hide();
+          x.sort((a, b) => a.PostOfficeName.localeCompare(b.PostOfficeName));
           this.postOfficeList = x;
         },
         (err) => {
@@ -122,6 +123,7 @@ export class VillageCodeMaintenanceComponent implements OnInit, OnDestroy {
       .subscribe(
         (x: any[]) => {
           this.spinner.hide();
+          x.sort((a, b) => a.DistDescription.localeCompare(b.DistDescription));
           this.distList = x;
         },
         (err) => {
@@ -138,6 +140,9 @@ export class VillageCodeMaintenanceComponent implements OnInit, OnDestroy {
       .subscribe(
         (x: any[]) => {
           this.spinner.hide();
+          x.sort((a, b) =>
+            a.UpzilaDescription.localeCompare(b.UpzilaDescription)
+          );
           this.upzilaList = x;
         },
         (err) => {
@@ -153,6 +158,9 @@ export class VillageCodeMaintenanceComponent implements OnInit, OnDestroy {
       .subscribe(
         (x: any[]) => {
           this.spinner.hide();
+          x.sort((a, b) =>
+            a.ThanaDescription.localeCompare(b.ThanaDescription)
+          );
           this.thanaList = x;
           console.log('this is thana list ', x);
         },
@@ -225,7 +233,7 @@ export class VillageCodeMaintenanceComponent implements OnInit, OnDestroy {
           this.spinner.hide();
         },
         (err) => {
-          this.toastr.error('Something Went Wrong !','Error');
+          this.toastr.error('Something Went Wrong !', 'Error');
           this.spinner.hide();
         }
       );

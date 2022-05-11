@@ -86,7 +86,8 @@ c
         data.TypeClass = this.SlabMaintainLoanForm.value.TypeClass;
         data.TypeCode = this.SlabMaintainLoanForm.value.TypeCode;
         if(this.dataList.length!=0){
-          var selectedCode = this.dataList.find(x=> x.AtyFlag==data.SlabFlag && x.AtyIntRate==data.PensionInterestRate && x.AtyPeriod==data.PeriodMonth )
+          console.log(this.dataList);
+          var selectedCode = this.dataList.find(x=> x.AtyFlag==data.SlabFlag && x.AtyIntRate==data.PensionInterestRate && x.AtyPeriod==data.PeriodMonth && x.AtyRecords==data.PensionRecord)
           if(selectedCode){
             this.toastr.error("This data is already in the list!", "Error");
           }

@@ -24,11 +24,14 @@ import { IdDescription } from 'src/app/interfaces/id-description';
 import { LoanInfoReportService } from 'src/app/services/loan-info-report.service';
 import { MemberDetailsCode } from 'src/app/interfaces/loan-info-report';
 import { UserModule, UserInfo } from 'src/app/Models/Common.model';
-import { CashCollectionAccPageLoadModel, CashCollectionMemberNoChngModel } from '../../../models/cash-collection-report-by-acc.model';
+import {
+  CashCollectionAccPageLoadModel,
+  CashCollectionMemberNoChngModel,
+} from '../../../models/cash-collection-report-by-acc.model';
 import { CashCollectionReportByAccService } from 'src/app/services/cash-collection-report-by-acc.service';
 import { GLAccountStatementPageLoadModel } from '../../../models/gl-account-statement-report.model';
 import { GLAccountStatementService } from 'src/app/services/gl-account-statement-report.service';
-import { Location } from '@angular/common'
+import { Location } from '@angular/common';
 import { VoterIdListReportService } from 'src/app/services/voter-id-list.service';
 import { VoterIdListPageLoadModel } from '../../../models/voter-id-list.model';
 import { PaymentAndReceiveReportPageLoadModel } from '../../../models/payment-and-receive.model';
@@ -42,31 +45,32 @@ import { ThisReceiver } from '@angular/compiler';
 @Component({
   selector: 'app-member-image-information-report',
   templateUrl: './member-image-information-report.component.html',
-  styleUrls: ['./member-image-information-report.component.css']
+  styleUrls: ['./member-image-information-report.component.css'],
 })
 export class MemberImageInformationReportComponent implements OnInit {
-  public inputHelpData: LoanReceivedReportInputHelp = new LoanReceivedReportInputHelp();
+  public inputHelpData: LoanReceivedReportInputHelp =
+    new LoanReceivedReportInputHelp();
   UserData: UserInfo;
   public accTypeClassData: AccClassDetails = new AccClassDetails();
   private destroy$: Subject<void> = new Subject<void>();
-  public pageLoadModel:MemberImageInfoReportPageLoadModel=new MemberImageInfoReportPageLoadModel();
+  public pageLoadModel: MemberImageInfoReportPageLoadModel =
+    new MemberImageInfoReportPageLoadModel();
   private reportModel: ReportCommonModel = new ReportCommonModel();
   iFrameUrl: SafeResourceUrl;
   displayIFrame = false;
   MemberImageInfoForm: FormGroup;
-  chbIsZeroStatus:boolean=true;
-  IsAllMemberTypeDisabled:boolean=true;
-  IsAllCollectorTypeDisabled:boolean=true;
-  IsAllGroupDisabled:boolean=true;
-  GroupDDLName:any;
-  GroupDDLValue:any;
-  CollectorDDLName:any;
-  CollectorDDLValue:any;
-  MemberTypeDDLName:any;
-  MemberTypeDDLValue:any;
+  chbIsZeroStatus: boolean = true;
+  IsAllMemberTypeDisabled: boolean = true;
+  IsAllCollectorTypeDisabled: boolean = true;
+  IsAllGroupDisabled: boolean = true;
+  GroupDDLName: any;
+  GroupDDLValue: any;
+  CollectorDDLName: any;
+  CollectorDDLValue: any;
+  MemberTypeDDLName: any;
+  MemberTypeDDLValue: any;
 
   constructor(
-
     private spinner: NgxSpinnerService,
     private sanitizer: DomSanitizer,
     private loanReceivedReportService: LoanReceivedReportService,
@@ -75,132 +79,104 @@ export class MemberImageInformationReportComponent implements OnInit {
     public datepipe: DatePipe,
     private router: Router,
     // private loanInfoReportService: LoanInfoReportService,
-     private memberImageInfoReportService:MemberImageInfoReportService
+    private memberImageInfoReportService: MemberImageInfoReportService
   ) {
     //this.reportModel.ReportName = 'rptMCsGenerateMemberImageList';
     this.reportModel.ReportName = 'CCULB_rptMCsGenerateMemberImageList';
-    
+
     this.reportModel.Values = [];
-   }
+  }
 
   ngOnInit(): void {
-    this.IsAllMemberTypeDisabled=true;
-    this.IsAllCollectorTypeDisabled=true;
-    this.IsAllGroupDisabled=true;
+    this.IsAllMemberTypeDisabled = true;
+    this.IsAllCollectorTypeDisabled = true;
+    this.IsAllGroupDisabled = true;
     this.initializeForm();
   }
   private initializeForm() {
-   
     this.MemberImageInfoForm = new FormGroup({
-      ImageTypeRb:new FormControl('1'),
-      ImageTypeRb2:new FormControl('1'),
-      AllMemberType:new FormControl('0'),
-      AllCollectorType:new FormControl('0'),
-      AllGroupType:new FormControl('0'),
+      ImageTypeRb: new FormControl('1'),
+      ImageTypeRb2: new FormControl('1'),
+      AllMemberType: new FormControl('0'),
+      AllCollectorType: new FormControl('0'),
+      AllGroupType: new FormControl('0'),
       IsAllMemberTypeChecked: new FormControl('0'),
-      IsAllCollectorTypeChecked:new FormControl('0'),
-      IsAllGroupChecked:new FormControl('0'),
-
-
+      IsAllCollectorTypeChecked: new FormControl('0'),
+      IsAllGroupChecked: new FormControl('0'),
     });
 
-  
     this.getInputHelpData();
   }
-  public getInputHelpData()
-  {
-    this.IsAllMemberTypeDisabled=true;
-    this.IsAllCollectorTypeDisabled=true;
-    this.IsAllGroupDisabled=true;
-     this.memberImageInfoReportService.GetInputHelpData().pipe(first()).subscribe((data:any)=>
-     {
-       this.pageLoadModel=data;
-
-     });
-     this.MemberImageInfoForm.get('AllMemberType').disable();
-     this.MemberImageInfoForm.get('AllCollectorType').disable();
-     this.MemberImageInfoForm.get('AllGroupType').disable();
+  public getInputHelpData() {
+    this.IsAllMemberTypeDisabled = true;
+    this.IsAllCollectorTypeDisabled = true;
+    this.IsAllGroupDisabled = true;
+    this.memberImageInfoReportService
+      .GetInputHelpData()
+      .pipe(first())
+      .subscribe((data: any) => {
+        this.pageLoadModel = data;
+      });
+    this.MemberImageInfoForm.get('AllMemberType').disable();
+    this.MemberImageInfoForm.get('AllCollectorType').disable();
+    this.MemberImageInfoForm.get('AllGroupType').disable();
   }
 
-
-
- public CheckAllMemberType()
-  {
-    if(this.IsAllMemberTypeDisabled==true)
-    {
-      this.IsAllMemberTypeDisabled=false;
+  public CheckAllMemberType() {
+    if (this.IsAllMemberTypeDisabled == true) {
+      this.IsAllMemberTypeDisabled = false;
       this.MemberImageInfoForm.get('AllMemberType').enable();
-
+    } else {
+      this.IsAllMemberTypeDisabled = true;
+      this.MemberImageInfoForm.get('AllMemberType').disable();
     }
-    else
-    {
-       this.IsAllMemberTypeDisabled=true;
-       this.MemberImageInfoForm.get('AllMemberType').disable();
-    }
-
   }
 
-
-  public CheckAllCollectorType()
-  {
-    if(this.IsAllCollectorTypeDisabled==true)
-    {
-      this.IsAllCollectorTypeDisabled=false;
+  public CheckAllCollectorType() {
+    if (this.IsAllCollectorTypeDisabled == true) {
+      this.IsAllCollectorTypeDisabled = false;
       this.MemberImageInfoForm.get('AllCollectorType').enable();
-
+    } else {
+      this.IsAllCollectorTypeDisabled = true;
+      this.MemberImageInfoForm.get('AllCollectorType').disable();
     }
-    else
-    {
-       this.IsAllCollectorTypeDisabled=true;
-       this.MemberImageInfoForm.get('AllCollectorType').disable();
-    }
-
   }
 
-
-  public CheckAllGroupType()
-  {
-    if(this.IsAllGroupDisabled==true)
-    {
-      this.IsAllGroupDisabled=false;
+  public CheckAllGroupType() {
+    if (this.IsAllGroupDisabled == true) {
+      this.IsAllGroupDisabled = false;
       this.MemberImageInfoForm.get('AllGroupType').enable();
-
+    } else {
+      this.IsAllGroupDisabled = true;
+      this.MemberImageInfoForm.get('AllGroupType').disable();
     }
-    else
-    {
-       this.IsAllGroupDisabled=true;
-       this.MemberImageInfoForm.get('AllGroupType').disable();
-    }
-
   }
 
-
-  public AllGroupDDL()
-  {
-    let selectedCode=this.pageLoadModel.AllGroupDropdown.find(x=>x.Id==this.MemberImageInfoForm.value.AllGroupType)
-    this.GroupDDLName=selectedCode.Description;
-    this.GroupDDLValue=selectedCode;
+  public AllGroupDDL() {
+    let selectedCode = this.pageLoadModel.AllGroupDropdown.find(
+      (x) => x.Id == this.MemberImageInfoForm.value.AllGroupType
+    );
+    this.GroupDDLName = selectedCode.Description;
+    this.GroupDDLValue = selectedCode;
   }
 
-  public AllCollectorDDL()
-  {
-    let selectedCode=this.pageLoadModel.AllCollectorDropdown.find(x=>x.Id==this.MemberImageInfoForm.value.AllCollectorType)
-    this.CollectorDDLName=selectedCode.Description;
-    this.CollectorDDLValue=selectedCode;
+  public AllCollectorDDL() {
+    let selectedCode = this.pageLoadModel.AllCollectorDropdown.find(
+      (x) => x.Id == this.MemberImageInfoForm.value.AllCollectorType
+    );
+    this.CollectorDDLName = selectedCode.Description;
+    this.CollectorDDLValue = selectedCode;
   }
 
-
-  public AllMemberTypeDDL()
-  {
-    let selectedCode=this.pageLoadModel.AllGroupDropdown.find(x=>x.Id==this.MemberImageInfoForm.value.AllMemberType)
-    this.MemberTypeDDLName=selectedCode.Description;
-    this.MemberTypeDDLValue=selectedCode;
+  public AllMemberTypeDDL() {
+    let selectedCode = this.pageLoadModel.AllGroupDropdown.find(
+      (x) => x.Id == this.MemberImageInfoForm.value.AllMemberType
+    );
+    this.MemberTypeDDLName = selectedCode.Description;
+    this.MemberTypeDDLValue = selectedCode;
   }
-
-
 
   public getReportToken = () => {
-
     this.spinner.show();
     this.setParameter();
     this.displayIFrame = true;
@@ -222,131 +198,92 @@ export class MemberImageInformationReportComponent implements OnInit {
   private setParameter(): void {
     var fValue = this.MemberImageInfoForm.value;
     this.reportModel.Values = [];
-  
 
-    if(this.IsAllGroupDisabled==true)
-    {   
-       this.reportModel.Values.push(
-      new ReportKeyValue('CommonNo1', '0')
+    if (this.IsAllGroupDisabled == true) {
+      this.reportModel.Values.push(new ReportKeyValue('CommonNo1', '0'));
+      this.reportModel.Values.push(
+        new ReportKeyValue('CommonName1', 'All Group')
       );
-        this.reportModel.Values.push(
-      new ReportKeyValue('CommonName1', 'All Group')
-      );
-    }
-    else 
-    {
+    } else {
       this.reportModel.Values.push(
         new ReportKeyValue('CommonNo1', this.GroupDDLValue)
-        );
-          this.reportModel.Values.push(
+      );
+      this.reportModel.Values.push(
         new ReportKeyValue('CommonName1', this.GroupDDLName)
-        );
-    }
-
-
-
-    if(this.IsAllCollectorTypeDisabled==true)
-    {   
-       this.reportModel.Values.push(
-      new ReportKeyValue('CommonNo2', '0')
-      );
-        this.reportModel.Values.push(
-      new ReportKeyValue('CommonName2', 'All Collector')
       );
     }
-    else if(fValue.IsAllCollectorTypeChecked==false)
-    {
+
+    if (this.IsAllCollectorTypeDisabled == true) {
+      this.reportModel.Values.push(new ReportKeyValue('CommonNo2', '0'));
+      this.reportModel.Values.push(
+        new ReportKeyValue('CommonName2', 'All Collector')
+      );
+    } else if (fValue.IsAllCollectorTypeChecked == false) {
       this.reportModel.Values.push(
         new ReportKeyValue('CommonNo2', this.CollectorDDLValue)
-        );
-          this.reportModel.Values.push(
+      );
+      this.reportModel.Values.push(
         new ReportKeyValue('CommonName2', this.CollectorDDLName)
-        );
-    }
-
-
-    if(this.IsAllMemberTypeDisabled==true)
-    {   
-       this.reportModel.Values.push(
-      new ReportKeyValue('CommonNo3', '0')
-      );
-        this.reportModel.Values.push(
-      new ReportKeyValue('CommonName3', 'All Member Type')
       );
     }
-    else if(fValue.IsAllMemberTypeChecked==false)
-    {
+
+    if (this.IsAllMemberTypeDisabled == true) {
+      this.reportModel.Values.push(new ReportKeyValue('CommonNo3', '0'));
+      this.reportModel.Values.push(
+        new ReportKeyValue('CommonName3', 'All Member Type')
+      );
+    } else if (fValue.IsAllMemberTypeChecked == false) {
       this.reportModel.Values.push(
         new ReportKeyValue('CommonNo3', this.MemberTypeDDLValue)
-        );
-          this.reportModel.Values.push(
-        new ReportKeyValue('CommonName3', this.MemberTypeDDLName)
-        );
-    }
-
-
-    if(fValue.ImageTypeRb=='1')
-    {
-      this.reportModel.Values.push(
-        new ReportKeyValue('CommonName4', "Card Image")
-        );
-    }
-    else if(fValue.ImageTypeRb=='2')
-    {
-      this.reportModel.Values.push(
-        new ReportKeyValue('CommonName4', "Picture Image")
-        );
-    }
-    else if(fValue.ImageTypeRb=='3')
-    {
-      this.reportModel.Values.push(
-        new ReportKeyValue('CommonName4', "Signature Image")
-        );
-    }
-    else if(fValue.ImageTypeRb=='4')
-    {
-      this.reportModel.Values.push(
-        new ReportKeyValue('CommonName4', "Referance Picture Image")
-        );
-    }
-
-     if(fValue.ImageTypeRb2=='1')
-    {
-      this.reportModel.Values.push(
-        new ReportKeyValue('CommonName5', "With Image")
-        );
-    }
-    else if(fValue.ImageTypeRb2=='2')
-    {
-      this.reportModel.Values.push(
-        new ReportKeyValue('CommonName5', "Without Image")
-        );
-    }
-
-    this.reportModel.Values.push(
-      new ReportKeyValue('rb1', fValue.ImageTypeRb)
       );
       this.reportModel.Values.push(
-        new ReportKeyValue('rb2', fValue.ImageTypeRb2)
-        );
-    
-    
+        new ReportKeyValue('CommonName3', this.MemberTypeDDLName)
+      );
+    }
 
+    if (fValue.ImageTypeRb == '1') {
+      this.reportModel.Values.push(
+        new ReportKeyValue('CommonName4', 'Card Image')
+      );
+    } else if (fValue.ImageTypeRb == '2') {
+      this.reportModel.Values.push(
+        new ReportKeyValue('CommonName4', 'Picture Image')
+      );
+    } else if (fValue.ImageTypeRb == '3') {
+      this.reportModel.Values.push(
+        new ReportKeyValue('CommonName4', 'Signature Image')
+      );
+    } else if (fValue.ImageTypeRb == '4') {
+      this.reportModel.Values.push(
+        new ReportKeyValue('CommonName4', 'Referance Picture Image')
+      );
+    }
+
+    if (fValue.ImageTypeRb2 == '1') {
+      this.reportModel.Values.push(
+        new ReportKeyValue('CommonName5', 'With Image')
+      );
+    } else if (fValue.ImageTypeRb2 == '2') {
+      this.reportModel.Values.push(
+        new ReportKeyValue('CommonName5', 'Without Image')
+      );
+    }
+
+    this.reportModel.Values.push(new ReportKeyValue('rb1', fValue.ImageTypeRb));
+    this.reportModel.Values.push(
+      new ReportKeyValue('rb2', fValue.ImageTypeRb2)
+    );
 
     console.log(this.reportModel.Values);
   }
-  
-  private setIframe = (x: any) => {
 
+  private setIframe = (x: any) => {
     var iFramePath = environment.reportUrl + 'id=' + x.id + '&token=' + x.token;
 
-   window.open(iFramePath,"_blank");
+    window.open(iFramePath, '_blank');
   };
 
-
-
-    exitPage(){
-      this.router.navigate(['accounting/']);
-    }
-
+  exitPage() {
+    this.router.navigate(['accounting/']);
+  }
 }

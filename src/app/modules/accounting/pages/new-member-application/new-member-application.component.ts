@@ -30,7 +30,7 @@ export class NewMemberApplicationComponent implements OnInit, OnDestroy {
   public OldMemberInfo: OldMemberInfo;
   public memberName1: string;
   public memberName2: string;
-
+  toogle: boolean = false;
   constructor(
     private applicationService: MemberApplicationService,
     public datepipe: DatePipe,
@@ -131,7 +131,7 @@ export class NewMemberApplicationComponent implements OnInit, OnDestroy {
           this.presentVillage.VillageCode
         );
       });
-      document.getElementById(`PreTelephone`).focus();
+    document.getElementById(`PreTelephone`).focus();
   }
 
   getOldMemberInfo1(value: number): any {
@@ -175,7 +175,6 @@ export class NewMemberApplicationComponent implements OnInit, OnDestroy {
           this.permanentVillage.VillageCode
         );
       });
-
   }
 
   onMemberTypeChange(value: number): any {
@@ -215,7 +214,7 @@ export class NewMemberApplicationComponent implements OnInit, OnDestroy {
       this.memberApplicationForm,
       this.inputHelpData
     ).setMemberGroup(value);
-    document.getElementById(`PreAddressLine1`).focus(); 
+    document.getElementById(`PreAddressLine1`).focus();
   }
 
   onBirthDateChange(value: string) {
@@ -224,10 +223,10 @@ export class NewMemberApplicationComponent implements OnInit, OnDestroy {
       this.memberApplicationForm,
       this.inputHelpData
     ).setAge(value);
-    document.getElementById(`PlaceofBirth`).focus(); 
+    document.getElementById(`PlaceofBirth`).focus();
   }
   onPOBChange() {
-    document.getElementById(`MemRegNoCode`).focus(); 
+    document.getElementById(`MemRegNoCode`).focus();
   }
   FillParmanentAddress(): void {
     if (!this.memberApplicationForm.controls['PreVillageCode'].value) {
@@ -262,9 +261,7 @@ export class NewMemberApplicationComponent implements OnInit, OnDestroy {
           if (res.Success) {
             this.spinner.hide();
             let number = this.inputHelpData.LastApplicationNo + 1;
-            alert(
-              'Generated New Application No ' + number
-            );
+            alert('Generated New Application No ' + number);
             this.initializeForm();
             this.inputHelpData.LastApplicationNo = res.LastApplicationNo;
           }
@@ -293,6 +290,65 @@ export class NewMemberApplicationComponent implements OnInit, OnDestroy {
       this.memberApplicationForm.controls['PreMobile'].setValue('');
     }
   }
+  dateChecker(e) {
+    this.toogle = true;
+    if (e.target.value == 5) {
+      var value = new Date(this.memberApplicationForm.value.PassportIssueDate);
+      var pickedMonth = new Date(value).getMonth() + 1;
+      var pickedDate = new Date(value).getDate();
+      var pickedYear = new Date(value).getFullYear() + 5;
+      var expLimit = (
+        pickedDate +
+        '/' +
+        pickedMonth +
+        '/' +
+        pickedYear
+      ).toString();
+      this.memberApplicationForm.controls['PassportExpiryDate'].setValue(
+        expLimit
+      );
+      this.toogle = false;
+      return;
+    } else if (e.target.value == 10) {
+      var value = new Date(this.memberApplicationForm.value.PassportIssueDate);
+      var pickedMonth = new Date(value).getMonth() + 1;
+      var pickedDate = new Date(value).getDate();
+      var pickedYear = new Date(value).getFullYear() + 10;
+      var expLimit = (
+        pickedDate +
+        '/' +
+        pickedMonth +
+        '/' +
+        pickedYear
+      ).toString();
+      this.memberApplicationForm.controls['PassportExpiryDate'].setValue(
+        expLimit
+      );
+      this.toogle = false;
+      return;
+    }
+  }
+  // Datevalidation() {
+  //   var value = new Date(this.memberApplicationForm.value.PassportExpiryDate);
+  //   var pickedYear = new Date(value).getFullYear();
+  //   var EpickedMonth = new Date(value).getMonth();
+  //   var EpickedDate = new Date(value).getDate();
+  //   if (pickedYear > this.expLimit) {
+  //     alert('Passport Expired Year Limit Exists');
+  //     this.memberApplicationForm.value.PassportExpiryDate = 0;
+  //     return;
+  //   } else if (pickedYear > this.expLimit && EpickedMonth > this.pickedMonth) {
+  //     alert('Passport Expired Year Limit Exists');
+  //     return;
+  //   } else if (
+  //     pickedYear > this.expLimit &&
+  //     EpickedMonth > this.pickedMonth &&
+  //     EpickedDate > this.pickedDate
+  //   ) {
+  //     alert('Passport Expired Year Limit Exists');
+  //     return;
+  //   }
+  // }
 
   // Enter Key Event
 
@@ -303,7 +359,7 @@ export class NewMemberApplicationComponent implements OnInit, OnDestroy {
 
   onEnterFNameHandler(e: KeyboardEvent) {
     if (e.keyCode != 13) return;
-    document.getElementById(`MotherName`).focus();  
+    document.getElementById(`MotherName`).focus();
   }
 
   onEnterMNameHandler(e: KeyboardEvent) {
@@ -394,10 +450,10 @@ export class NewMemberApplicationComponent implements OnInit, OnDestroy {
     document.getElementById(`Occupation`).focus();
   }
 
-  onAnniversaryDateChange(){
+  onAnniversaryDateChange() {
     document.getElementById(`EmployerAddress`).focus();
   }
-  onNationalityChange(){
+  onNationalityChange() {
     document.getElementById(`MemEduQualification`).focus();
   }
 }

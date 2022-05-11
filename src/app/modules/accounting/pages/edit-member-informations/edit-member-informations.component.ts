@@ -193,13 +193,13 @@ export class EditMemberInformationsComponent implements OnInit {
       .subscribe(
         (x: EditMemberInformationModel) => {
           this.memberInfo = x;
-          if(x.MemberNo == null){
+          if(x.MemberNo == 0 || x.MemberNo == null){
             alert('Member not found');
             this.spinner.hide();
             this.editMemberInformationsForm.controls['MemberNo'].setValue(
               ''
             );
-
+            this.initializeForm();
             return;
           }
           this.spinner.hide();
@@ -308,7 +308,7 @@ export class EditMemberInformationsComponent implements OnInit {
           ].setValue(this.memberInfo.PassportExpiryDate);
 
           if(this.memberInfo.LastTaxPayDate == "01/01/0001"){
-            this.memInfo.LastTaxPayDate = "";
+            this.memberInfo.LastTaxPayDate = "";
           }
           this.editMemberInformationsForm.controls['LastTaxPayDate'].setValue(
             this.memberInfo.LastTaxPayDate

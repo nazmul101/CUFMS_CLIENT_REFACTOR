@@ -104,19 +104,19 @@ export class AccountingService {
     );
   }
 
-  public getRelationInfo(MemNo:any) {
+  public getRelationInfo(MemNo: any) {
     return this.httpClient.get(
-      createUrl(`Accounting/EditMember/RelaMemNoChanged?MemNo=`+MemNo)
+      createUrl(`Accounting/EditMember/RelaMemNoChanged?MemNo=` + MemNo)
     );
   }
 
-  public getAllInformation(MemNo:any) {
+  public getAllInformation(MemNo: any) {
     return this.httpClient.get(
-      createUrl(`Accounting/EditMember/ViewRelation?MemNo=`+MemNo)
+      createUrl(`Accounting/EditMember/ViewRelation?MemNo=` + MemNo)
     );
   }
   public getmemInfo(body) {
-    console.log("Here")
+    console.log('Here');
     return this.httpClient.get(
       createUrl(`Accounting/EditMember/GetMemInfo?MemNo=` + body)
     );
@@ -277,9 +277,7 @@ export class AccountingService {
   }
   public calculateAndGetProvisionList(data) {
     return this.httpClient.post(
-      createUrl(
-        `Accounting/AutoProcessing/ProvisionList`
-      ),
+      createUrl(`Accounting/AutoProcessing/ProvisionList`),
       data
     );
   }
@@ -308,7 +306,9 @@ export class AccountingService {
 
   public getAccountInfoAndFieldControl(id) {
     return this.httpClient.get(
-      createUrl(`Accounting/AutoTransferTransaction/AccountInfoControl?AccType=${id}`)
+      createUrl(
+        `Accounting/AutoTransferTransaction/AccountInfoControl?AccType=${id}`
+      )
     );
   }
   public getAccountTypeForAutoInstruction() {
@@ -361,8 +361,6 @@ export class AccountingService {
       )
     );
   }
-
-
 
   // Account Balance Transfer
   public getAccountTypeForBalanceTransfer() {
@@ -520,34 +518,35 @@ export class AccountingService {
     );
   }
 
-  public MainGrid(body){
+  public MainGrid(body) {
     return this.httpClient.post(
       createUrl(`Accounting/ChequeBookStatusChange/MainGrid`),
       body
     );
   }
-  public SelectedValue(body){
+  public SelectedValue(body) {
     return this.httpClient.post(
       createUrl(`Accounting/ChequeBookStatusChange/SelectedValueDetails`),
       body
     );
   }
-  public updatePValue(body){
+  public updatePValue(body) {
     return this.httpClient.post(
       createUrl(`Accounting/ChequeBookStatusChange/SubmitPValue`),
       body
     );
   }
-  public updateBValue(body){
+  public updateBValue(body) {
     return this.httpClient.post(
       createUrl(`Accounting/ChequeBookStatusChange/SubmitMain`),
       body
     );
   }
   public PageLoad() {
-    return this.httpClient.get(createUrl(`Accounting/ChequeBookStatusChange/PageLoad`));
+    return this.httpClient.get(
+      createUrl(`Accounting/ChequeBookStatusChange/PageLoad`)
+    );
   }
-
 
   // Cheque Book Reverse
   public GetChequeInfoGrid(body) {
@@ -573,7 +572,9 @@ export class AccountingService {
   }
 
   public Delete(Id) {
-    return this.httpClient.get(createUrl(`Accounting/ProvLoss/Delete?Id=${Id}`));
+    return this.httpClient.get(
+      createUrl(`Accounting/ProvLoss/Delete?Id=${Id}`)
+    );
   }
 
   // GLProvCode
@@ -628,6 +629,14 @@ export class AccountingService {
     );
   }
 
+  // Get Open Chart Of Account Submit Information
+
+  public SubmitInfo(body) {
+    return this.httpClient.post(
+      createUrl(`Accounting/OpenChartOfAccount/SubmitInfo`),
+      body
+    );
+  }
   //check book reverse service
   public ReverseData(data: any) {
     console.log(data);
@@ -651,28 +660,28 @@ export class AccountingService {
 
   public Submit(body) {
     return this.httpClient.post(
-      createUrl(`Accounting/BoothGlControl/Submit`),body
+      createUrl(`Accounting/BoothGlControl/Submit`),
+      body
     );
   }
 
-  public PictureCardPageLoad(){
+  public PictureCardPageLoad() {
     return this.httpClient.get(
       createUrl(`ImageProcessing/PictureCardLoadData`)
     );
   }
 
-  public MemberPictureLoadData(){
+  public MemberPictureLoadData() {
     return this.httpClient.get(
       createUrl(`ImageProcessing/MemberPictureLoadData`)
     );
   }
 
-  public MemberSignatureLoadData(){
+  public MemberSignatureLoadData() {
     return this.httpClient.get(
       createUrl(`ImageProcessing/MemberSignatureLoadData`)
     );
   }
-
 
   public PictureCardSubmitData(data) {
     return this.httpClient.post(
@@ -687,7 +696,6 @@ export class AccountingService {
       data
     );
   }
-
 
   public MemberPictureSubmitData(data) {
     return this.httpClient.post(
@@ -731,25 +739,30 @@ export class AccountingService {
     );
   }
 
-  public VerifyMemSignaturePageLoad(){
+  public VerifyMemSignaturePageLoad() {
     return this.httpClient.get(
       createUrl(`ImageProcessing/VerifyMemSignaturePageLoad`)
     );
   }
 
-  public VerifyMemSignatureOldAcc(data: any, data2: any){
+  public VerifyMemSignatureOldAcc(data: any, data2: any) {
     return this.httpClient.get(
-      createUrl(`ImageProcessing/VerifyMemSignatureOldAcc?oldAcc=`+data+`&accType=`+data2)
+      createUrl(
+        `ImageProcessing/VerifyMemSignatureOldAcc?oldAcc=` +
+          data +
+          `&accType=` +
+          data2
+      )
     );
   }
 
-
-  public GetMemberImages(data: any, data2: any){
+  public GetMemberImages(data: any, data2: any) {
     return this.httpClient.get(
-      createUrl(`ImageProcessing/GetMemberImages?memNo=`+data+`&memType=`+data2)
+      createUrl(
+        `ImageProcessing/GetMemberImages?memNo=` + data + `&memType=` + data2
+      )
     );
   }
-
 
   // Check book Counter
   public BegNoChanged(data) {
@@ -760,33 +773,33 @@ export class AccountingService {
   }
 
   // date check
-  public DateChanged(ChqBIssDt:any) {
+  public DateChanged(ChqBIssDt: any) {
     return this.httpClient.get(
-      createUrl(`Accounting/ChequeBookCounter/DateCheck?ChqBIssDt=`+ChqBIssDt),
+      createUrl(`Accounting/ChequeBookCounter/DateCheck?ChqBIssDt=` + ChqBIssDt)
     );
   }
 
-  public monthlyMonitoringReportInputHelpData(){
+  public monthlyMonitoringReportInputHelpData() {
     return this.httpClient.get(
-      createUrl(`Accounting/CSMonthlyMonitoringReport/GetInputHelpData`),
+      createUrl(`Accounting/CSMonthlyMonitoringReport/GetInputHelpData`)
     );
   }
 
-  public monthlyMonitoringBtnPreviewData(data:any){
+  public monthlyMonitoringBtnPreviewData(data: any) {
     return this.httpClient.post(
       createUrl(`Accounting/CSMonthlyMonitoringReport/PreviewData`),
       data
     );
   }
 
-  public monthlyMonitoringSubHeadData(data:any){
+  public monthlyMonitoringSubHeadData(data: any) {
     return this.httpClient.post(
       createUrl(`Accounting/CSMonthlyMonitoringReport/SubHeadData`),
       data
     );
   }
 
-  public monthlyMonitoringFullHeadData(data:any){
+  public monthlyMonitoringFullHeadData(data: any) {
     return this.httpClient.post(
       createUrl(`Accounting/CSMonthlyMonitoringReport/FullHeadData`),
       data
