@@ -247,7 +247,7 @@ export class MonthlyMonitoringReportComponent implements OnInit {
         new ReportKeyValue('CommonNo3', "0")
       );
       this.reportModel.Values.push(
-        new ReportKeyValue('CommonNo3', "All")
+        new ReportKeyValue('CommonName3', "All")
       );
     }
     else{
@@ -255,7 +255,7 @@ export class MonthlyMonitoringReportComponent implements OnInit {
         new ReportKeyValue('CommonNo3',groupText.Id)
       );
       this.reportModel.Values.push(
-        new ReportKeyValue('CommonNo3', groupText.Description)
+        new ReportKeyValue('CommonName3', groupText.Description)
       );
     }
     this.reportModel.ReportName = 'rptCsMonitoringReport1';

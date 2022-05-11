@@ -518,7 +518,7 @@ const routes: Routes = [
   },
   { path: 'day-end-process', component: DayEndProcessComponent },
   {
-    path: 'loan-time-allowance',
+    path: 'loan-time-allowance-ta',
     component: LoanTimeAllowanceComponent,
   },
   { path: 'day-end-process', component: DayEndProcessComponent },
@@ -692,7 +692,7 @@ const routes: Routes = [
   },
 
 
-  
+
 ];
 
 @NgModule({
