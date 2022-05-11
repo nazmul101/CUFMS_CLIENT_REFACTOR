@@ -42,7 +42,7 @@ export class ParameterMaintenanceGLComponent implements OnInit {
         this.inputHelpData = data;
 
         this.parameterMaintenanceGLControlForm.patchValue(
-          this.inputHelpData.a2zcsparamdto
+          this.inputHelpData.cculbcsparamdto
         );
       });
   }
