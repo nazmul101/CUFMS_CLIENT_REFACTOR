@@ -1,7 +1,7 @@
 <app-accounting-wrapper>
   <form [formGroup]='monthlyMonitoringReportForm'>
-      <div class="mx-auto border col-md-6 main-container">
-          <p class="mt-1 bg-dark title">
+      <div class="mx-auto border col-md-6">
+          <p class="bg-dark title">
             Monthly Monitoring Report</p>
           <div class="form-row ml-0 mt-2 col-md-12">
             <span class="ml-3 pl-3" ></span>
@@ -43,14 +43,14 @@
               </div>
         </div>
         <div class="button d-flex ml-2 col-md-8">
-          <button *ngIf="previewDataList.length==0" class="ml-4 pl-5 btn btn-success mb-2" (click)="btnProcessClick()"> Process </button>
-          <button *ngIf="previewDataList.length>0 && previewSubHeadList.length==0" class="ml-4 pl-5 btn btn-success mb-2" (click)="btnPrint1()"> Print </button>
-          <button *ngIf="previewSubHeadList.length==0" class="ml-2 btn btn-success mb-2" > Exit </button>
-          <button *ngIf="viewSortBtn==false && previewSubHeadList.length>0" class="ml-4 pl-5 btn btn-success mb-2" (click)="btnPrint2()"> Print </button>
-          <button class="ml-4 pl-5 btn btn-success mb-2" *ngIf="viewSortBtn==false && previewSubHeadList.length>0" (click)="backBtn1()"> Back </button>
-          <button *ngIf="viewSortBtn" class="ml-4 pl-5 btn btn-success mb-2" (click)="btnPrint3()"> Print </button>
-          <button class="ml-4 pl-5 btn btn-success mb-2" *ngIf="viewSortBtn" (click)="backBtn2()"> Back </button>
-          <button class="ml-4 pl-5 btn btn-success mb-2" *ngIf="viewSortBtn" (click)="sortBtnClick()"> Sort </button>
+          <button *ngIf="previewDataList.length==0" class="btn btn-success mb-2" (click)="btnProcessClick()" style="margin-left: 222px;"> Process </button>
+          <button *ngIf="previewDataList.length>0 && previewSubHeadList.length==0" class="btn btn-success mb-2" (click)="btnPrint1()" style="margin-left: 222px;"> Print </button>
+          <!-- <button *ngIf="previewSubHeadList.length==0" class="ml-2 btn btn-success mb-2" > Exit </button> -->
+          <button *ngIf="viewSortBtn==false && previewSubHeadList.length>0" class="btn btn-success mb-2" (click)="btnPrint2()" style="margin-left: 222px;"> Print </button>
+          <button class="btn btn-success mb-2" *ngIf="viewSortBtn==false && previewSubHeadList.length>0" (click)="backBtn1()" style="margin-left: 222px;"> Back </button>
+          <button *ngIf="viewSortBtn" class="btn btn-success mb-2" (click)="btnPrint3()" style="margin-left: 222px;"> Print </button>
+          <button class="btn btn-success mb-2" *ngIf="viewSortBtn" (click)="backBtn2()" style="margin-left: 222px;"> Back </button>
+          <button class="btn btn-success mb-2" *ngIf="viewSortBtn" (click)="sortBtnClick()" style="margin-left: 222px;"> Sort </button>
         </div>
         <div *ngIf="previewDataList.length>0 " class="set-height col-md-12">
           <table id="Data" class="col-md-12">

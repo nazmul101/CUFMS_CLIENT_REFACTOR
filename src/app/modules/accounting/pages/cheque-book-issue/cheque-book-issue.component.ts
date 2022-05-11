@@ -198,7 +198,7 @@ export class ChequeBookIssueComponent implements OnInit {
   chequeInformation = () => {
     let data = new CheckBookIssueModel();
     data.MemType = this.memInfoList[0].MemType;
-    data.MemNo = this.memInfoList[0].MemNo;
+    data.MemNo = this.ChequeBookIssueForm.value.MemNo;
     data.AccTypeCode = this.ChequeBookIssueForm.value.AccType;
     data.AccNo = this.ChequeBookIssueForm.value.AccNo;
 
@@ -223,7 +223,7 @@ export class ChequeBookIssueComponent implements OnInit {
   PreviousChqBook = () => {
     let data = new CheckBookIssueModel();
     data.MemType = this.memInfoList[0].MemType;
-    data.MemNo = this.memInfoList[0].MemNo;
+    data.MemNo = this.ChequeBookIssueForm.value.MemNo;
     data.AccTypeCode = this.ChequeBookIssueForm.value.AccType;
     data.AccNo = this.ChequeBookIssueForm.value.AccNo;
     data.OldAccNO = this.ChequeBookIssueForm.value.OldAccNO;
@@ -234,6 +234,7 @@ export class ChequeBookIssueComponent implements OnInit {
     data.IssuDt = this.ChequeBookIssueForm.value.IssuDt;
     data.ModuleNo = Number(this.module);
 
+    console.log("This is data", data)
     this.spinner.show();
     this.accountingService
       .PreviousChqBook(data)
@@ -261,7 +262,7 @@ export class ChequeBookIssueComponent implements OnInit {
     console.log(event.target.value);
     let data = new CheckBookIssueModel();
     data.MemType = this.memInfoList[0].MemType;
-    data.MemNo = this.memInfoList[0].MemNo;
+    data.MemNo = this.ChequeBookIssueForm.value.MemNo;
     data.AccTypeCode = this.ChequeBookIssueForm.value.AccType;
     data.AccNo = this.ChequeBookIssueForm.value.AccNo;
     data.OldAccNO = this.ChequeBookIssueForm.value.OldAccNO;

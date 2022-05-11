@@ -73,6 +73,9 @@ export class VillageCodeMaintenanceComponent implements OnInit, OnDestroy {
       .subscribe(
         (x: any[]) => {
           this.spinner.hide();
+          x.sort((a, b) =>
+            a.DivisionDescription.localeCompare(b.DivisionDescription)
+          );
           this.divisionList = x;
           console.log('this is division list', this.divisionList);
         },
@@ -90,6 +93,7 @@ export class VillageCodeMaintenanceComponent implements OnInit, OnDestroy {
       .subscribe(
         (x: any[]) => {
           this.spinner.hide();
+          x.sort((a, b) => a.PostOfficeName.localeCompare(b.PostOfficeName));
           this.postOfficeList = x;
         },
         (err) => {
@@ -122,6 +126,7 @@ export class VillageCodeMaintenanceComponent implements OnInit, OnDestroy {
       .subscribe(
         (x: any[]) => {
           this.spinner.hide();
+          x.sort((a, b) => a.DistDescription.localeCompare(b.DistDescription));
           this.distList = x;
         },
         (err) => {
@@ -138,6 +143,9 @@ export class VillageCodeMaintenanceComponent implements OnInit, OnDestroy {
       .subscribe(
         (x: any[]) => {
           this.spinner.hide();
+          x.sort((a, b) =>
+            a.UpzilaDescription.localeCompare(b.UpzilaDescription)
+          );
           this.upzilaList = x;
         },
         (err) => {
@@ -153,6 +161,9 @@ export class VillageCodeMaintenanceComponent implements OnInit, OnDestroy {
       .subscribe(
         (x: any[]) => {
           this.spinner.hide();
+          x.sort((a, b) =>
+            a.ThanaDescription.localeCompare(b.ThanaDescription)
+          );
           this.thanaList = x;
           console.log('this is thana list ', x);
         },
@@ -225,7 +236,7 @@ export class VillageCodeMaintenanceComponent implements OnInit, OnDestroy {
           this.spinner.hide();
         },
         (err) => {
-          this.toastr.error('Something Went Wrong !','Error');
+          this.toastr.error('Something Went Wrong !', 'Error');
           this.spinner.hide();
         }
       );
