@@ -37,13 +37,14 @@
           class="form-check-input position-static ml-1 checkbox"
           type="checkbox"
           id="chbWithBank"
+          [(ngModel)]="chbIsBankypeStatus"
+          (ngModelChange)="checkIsBankTypeValue($event)"
           formControlName="chbWithBank"
+
         />
       </div>
 
-      <label for="blankCheckbox" class="col-sm-4 col-form-label"
-        >With Bank Summary</label
-      >
+      <label for="blankCheckbox" class="col-sm-4 col-form-label">With Bank Summary</label>
 
     </div>
 
@@ -54,6 +55,7 @@
           type="radio"
           class="form-check-input position-static ml-1 checkbox"
           value="1"
+          (ngModelChange)="RadioButtonValue($event)"
           name="rbReportLang"
           formControlName="rbReportLang"
         />
@@ -66,6 +68,7 @@
             type="radio"
             class="form-check-input position-static ml-1 checkbox"
             value="2"
+            (ngModelChange)="RadioButtonValue($event)"
             name="rbReportLang"
             formControlName="rbReportLang"
             

@@ -52,6 +52,7 @@ export class ReceivedAndPaymentReportsComponent implements OnInit {
   ReceivedAndPaymentForm: FormGroup;
   chbIsZeroStatus:boolean=false;
   chbIsBankStatus:boolean=false;
+  chbIsBankypeStatus:boolean=false;
 
   constructor(
     private spinner: NgxSpinnerService,
