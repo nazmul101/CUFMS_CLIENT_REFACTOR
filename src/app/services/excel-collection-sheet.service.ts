@@ -24,8 +24,10 @@ import { ExcelCollectionSheetModel,
          return this.httpClient.post<ExcelSheetCollectionDataViewModel>(this.apiAction+"Verify",data).pipe(retry(1));
        }
 
-       public ExportToExcel(data:ExcelSheetCollectionVerifyParam): Observable<any> {
-        return this.httpClient.post<any>(this.apiAction+"ExportToExcel",data).pipe(retry(1));
+       public ExportToExcel(isCheckOldMemNo:boolean): Observable<any> {
+        return this.httpClient.get(this.apiAction+"ExportToExcel?isCheckOldMemNo="+isCheckOldMemNo, {  
+            responseType: 'blob'  
+          });
       }
       
   }
