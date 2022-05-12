@@ -151,6 +151,7 @@ import { AutoManualTransactionComponent } from './pages/auto-manual-transaction/
 import { YeGlTransactionsListComponent } from './pages/reports/ye-gl-transactions-list/ye-gl-transactions-list.component';
 import { YeGlTrialBalanceReportComponent } from './pages/reports/ye-gl-trial-balance-report/ye-gl-trial-balance-report.component';
 import { MonthlyMonitoringReportComponent } from './pages/reports/monthly-monitoring-report/monthly-monitoring-report.component';
+import { SavenDaysWithdrawalNoticeComponent } from './pages/saven-days-withdrawal-notice/saven-days-withdrawal-notice.component';
 import { AuditReportsComponent } from './pages/reports/audit-reports/audit-reports.component';
 import { ExcelCollectionSheetComponent } from './pages/excel-collection-sheet/excel-collection-sheet.component';
 
@@ -282,6 +283,7 @@ const routes: Routes = [
     component: AutoInstructionDepositProcessComponent,
   },
   { path: 'new-group-maintenance', component: NewGroupMaintenaceComponent },
+  { path: 'saven-days-withdrawal-notice', component: SavenDaysWithdrawalNoticeComponent },
   {
     path: 'new-collector-maintenance',
     component: NewCollectorsMaintenanceComponent,
@@ -521,7 +523,7 @@ const routes: Routes = [
   },
   { path: 'day-end-process', component: DayEndProcessComponent },
   {
-    path: 'loan-time-allowance',
+    path: 'loan-time-allowance-ta',
     component: LoanTimeAllowanceComponent,
   },
   { path: 'day-end-process', component: DayEndProcessComponent },
@@ -695,7 +697,7 @@ const routes: Routes = [
   },
 
 
-  
+
 ];
 
 @NgModule({

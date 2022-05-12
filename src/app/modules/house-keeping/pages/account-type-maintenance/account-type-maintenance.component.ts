@@ -45,6 +45,7 @@ export class AccountTypeMaintenanceComponent implements OnInit, OnDestroy {
       AccCorrType: new FormControl(data.Details.AccCorrType),
       AccDepRoundingBy: new FormControl(data.Details.AccDepRoundingBy),
       AccProvisionMode: new FormControl(data.Details.AccProvisionMode),
+      AccDepositMode: new FormControl(data.Details.AccDepositMode),
       AccExpenseMode: new FormControl(data.Details.AccExpenseMode),
       AccWeeklyDay: new FormControl(data.Details.AccWeeklyDay),
       AccFineMode: new FormControl(data.Details.AccFineMode),
