@@ -181,6 +181,7 @@ import { BoothCsVoucherWiseTransactionReportComponent } from './pages/reports/bo
 import { BoothJournalReportComponent } from './pages/reports/booth-journal-report/booth-journal-report.component';
 import { BoothReceivedAndPaymentReportComponent } from './pages/reports/booth-received-and-payment-report/booth-received-and-payment-report.component';
 import { ExcelCollectionSheetComponent } from './pages/excel-collection-sheet/excel-collection-sheet.component';
+import { CollectorTransferComponent } from './pages/collector-transfer/collector-transfer.component';
 
 @NgModule({
   declarations: [
@@ -361,6 +362,7 @@ import { ExcelCollectionSheetComponent } from './pages/excel-collection-sheet/ex
     BoothJournalReportComponent,
     BoothReceivedAndPaymentReportComponent,
     ExcelCollectionSheetComponent,
+    CollectorTransferComponent,
   ],
   imports: [
     CommonModule,

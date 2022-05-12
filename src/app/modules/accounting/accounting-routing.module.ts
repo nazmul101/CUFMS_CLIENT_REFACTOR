@@ -153,6 +153,7 @@ import { YeGlTrialBalanceReportComponent } from './pages/reports/ye-gl-trial-bal
 import { MonthlyMonitoringReportComponent } from './pages/reports/monthly-monitoring-report/monthly-monitoring-report.component';
 import { AuditReportsComponent } from './pages/reports/audit-reports/audit-reports.component';
 import { ExcelCollectionSheetComponent } from './pages/excel-collection-sheet/excel-collection-sheet.component';
+import { CollectorTransferComponent } from './pages/collector-transfer/collector-transfer.component';
 
 
 const routes: Routes = [
@@ -688,12 +689,14 @@ const routes: Routes = [
     path: 'monthly-monitoring-report',
     component: MonthlyMonitoringReportComponent,
   },
-
   {
     path: 'audit-reports',
     component: AuditReportsComponent,
   },
-
+  {
+    path: 'collector-transfer',
+    component: CollectorTransferComponent,
+  },
 
 
 ];
