@@ -16,6 +16,7 @@ import { VoucherSearchReportComponent } from '../accounting/pages/reports/vouche
 import { AccountStatementReportComponent } from '../accounting/pages/reports/account-statement-report/account-statement-report.component';
 import { BoothJournalReportComponent } from '../accounting/pages/reports/booth-journal-report/booth-journal-report.component';
 import { BoothReceivedAndPaymentReportComponent } from '../accounting/pages/reports/booth-received-and-payment-report/booth-received-and-payment-report.component';
+import { LoanRecoveryReportComponent } from '../accounting/pages/reports/loan-recovery-report/loan-recovery-report.component';
 
 const routes: Routes = [
   { path: '', component: BoothComponent },
@@ -65,6 +66,10 @@ const routes: Routes = [
   {
     path: 'received-and-payment',
     component: BoothReceivedAndPaymentReportComponent,
+  },
+  {
+    path: 'loan-recovery-report',
+    component: LoanRecoveryReportComponent,
   },
 ];
 

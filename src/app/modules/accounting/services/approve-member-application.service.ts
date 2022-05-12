@@ -69,12 +69,12 @@ export class ApproveMemberApplicationService {
     return this.httpClient.post(createUrl(`Accounting/MemberApplicationApprove/TempNomineeAdd`), body);
   }
 
-  public getNomineeInfo(data:any) {
-    return this.httpClient.get(createUrl(`Accounting/MemberApplicationApprove/GetNomineeList?MemNo=`+data));
+  public getNomineeInfo(body) {
+    return this.httpClient.post(createUrl(`Accounting/MemberApplicationApprove/GetNomineeList`),body);
   }
 
-  public getNomineeInfoTemp(data:any) {
-    return this.httpClient.get(createUrl(`Accounting/MemberApplicationApprove/GetNomineeListTemp?MemNo=`+data));
+  public getNomineeInfoTemp(body) {
+    return this.httpClient.post(createUrl(`Accounting/MemberApplicationApprove/GetNomineeListTemp`),body);
   }
   public updateNomineeInfo(body){
     return this.httpClient.post(createUrl(`Accounting/MemberApplicationApprove/NomineeUpdate`), body);
