@@ -5,6 +5,8 @@ export class DepositDefaulterReportPageLoadModel{
     AllCollectorDropdown:IdDescription[] = [];
     AllGroupDropdown:IdDescription[] = [];
     ProcessDate:string='';
+    AllMonthDropdown:IdDescription[] = [];
+    AllYearDropdown:IdDescription[] = [];
 
 
 }
