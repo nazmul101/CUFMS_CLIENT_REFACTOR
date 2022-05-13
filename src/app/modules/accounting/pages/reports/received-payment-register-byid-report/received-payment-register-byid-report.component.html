@@ -1,9 +1,9 @@
 <app-accounting-wrapper>
   <form
     [formGroup]="ReceivedPaymentRegisterByUnitForm"
-    class="mx-auto mt-1 mt-5 border col-md-7 main-container"
+    class="mx-auto border col-md-7"
   >
-    <p class="mt-1 bg-dark title">Id Wise Received and Payment Register</p>
+    <p class="bg-dark title">Id Wise Received and Payment Register</p>
 
     <div class="form-group row" *ngIf="ShowWhenUserlvl40">
       <div class="col-md-1">
@@ -33,7 +33,7 @@
       <div class="col-md-5">
         <select
           disabled="IsBranchDisabled"
-          class="form-control"
+          class="form-control pt-0"
           formControlName="Branch"
           (change)="onChangeBranch($event)"
         >
@@ -76,7 +76,7 @@
       <div class="col-md-5">
         <select
           disabled="IsTellerDisabled"
-          class="form-control"
+          class="form-control pt-0"
           formControlName="Teller"
           (change)="onChangeTeller($event)"
         >
@@ -119,7 +119,7 @@
       <div class="col-md-5">
         <select
           disabled="IsTrnDisabled"
-          class="form-control"
+          class="form-control pt-0"
           formControlName="Trn"
           (change)="onChangeTrn($event)"
         >
@@ -162,6 +162,7 @@
     </div>
 
     <div class="form-group row" *ngIf="ShowWhenUserlvlNot40">
+      <div class="col-md-4"></div>
       <div class="col-md-3">
         <input
           type="radio"
@@ -185,6 +186,7 @@
     </div>
 
     <div class="form-group row" *ngIf="ShowWhenUserlvl40">
+      <div class="col-md-4"></div>
       <div class="col-md-3">
         <input
           type="radio"
@@ -213,5 +215,4 @@
       </button>
     </div>
   </form>
-
 </app-accounting-wrapper>

@@ -156,6 +156,7 @@ import { AuditReportsComponent } from './pages/reports/audit-reports/audit-repor
 import { StrengthAnalysisReportComponent } from './pages/reports/strength-analysis-report/strength-analysis-report.component';
 import { ExcelCollectionSheetComponent } from './pages/excel-collection-sheet/excel-collection-sheet.component';
 import { CollectorTransferComponent } from './pages/collector-transfer/collector-transfer.component';
+import { LoanApplicationReport2Component } from './pages/reports/loan-application-report2/loan-application-report2.component';
 
 
 const routes: Routes = [
@@ -704,6 +705,12 @@ const routes: Routes = [
   { path: 'collector-transfer',
     component: CollectorTransferComponent,
   },
+
+  { path: 'loan-application-report2',
+  component: LoanApplicationReport2Component,
+  },
+
+  
 
 
 ];

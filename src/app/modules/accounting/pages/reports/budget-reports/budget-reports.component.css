@@ -11,16 +11,12 @@
     background: url(src\assets\images\loader.gif) top center no-repeat;
 }
 
-.main-container {
-    padding: 25px;
-}
-
 .title {
-    background: #007bff !important;
+    background: #6c757d !important;
     color: #fff;
     font-weight: 600;
-    padding: 9px !important;
-}
+    padding: 2px;
+  }
 
 input {
     box-shadow: none !important;
@@ -31,12 +27,12 @@ input {
 }
 
 .buttons {
-    margin-left: 118px;
+    margin-left: 250px;
+    margin-bottom: 15px;
 }
 
 .btn {
-    padding: 8px 35px !important;
-    border-radius: 4px !important;
+    padding: 4px 35px !important;
     transition: 0.7s ease-in;
     /* background: #0069aa; */
     color: #fff;
@@ -88,24 +84,4 @@ input {
     .buttons {
         margin-left: 0px;
     }
-}
-
-button.btn.btn-success {
-    margin-left: 16rem!important;
-}
-
-button.btn.btn-danger {
-    margin-left: 1rem !important;
-}
-
-.gap {
-    margin-top: 2rem !important;
-}
-
-select.form-control.ng-valid.ng-dirty.ng-touched {
-    height: 2.3rem !important;
-}
-
-input#dateFormat {
-    height: 2.3rem !important;
 }

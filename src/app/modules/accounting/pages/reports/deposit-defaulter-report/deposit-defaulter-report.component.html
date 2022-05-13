@@ -1,5 +1,5 @@
-<app-accounting-wrapper>
-  <form [formGroup]="DepositDefaultForm" class="mx-auto border col-md-9 pb-2">
+<app-main-wrapper [module]="module">
+  <form [formGroup]="DepositDefaultForm" class="mx-auto border col-md-10 pb-2">
     <p class="bg-dark title">Deposit Defaulter Report</p>
 
     <div class="form-group row">
@@ -215,7 +215,15 @@
         <th>Ledger Bal.</th>
       </tr>
       <tr *ngFor="let item of Grid1DataList">
-        <td><button (click)="ShowGrid2(item)">Detail</button></td>
+        <td>
+          <button
+            (click)="ShowGrid2(item)"
+            data-toggle="modal"
+            data-target="#exampleModal"
+          >
+            Detail
+          </button>
+        </td>
         <td class="text-center">{{ item.MemNumber }}</td>
         <td class="text-left">{{ item.AccNo }}</td>
         <td class="text-left">{{ item.MemName }}</td>
@@ -229,33 +237,83 @@
   </div>
   <!-- Grid Table 1 region end-->
 
-  <!-- Grid Table 2 region start    -->
+  <!-- Button trigger modal -->
+  <!-- <button type="button" class="btn btn-primary" data-toggle="modal" data-target="#exampleModal">
+  Launch demo modal
+</button> -->
+
+  <!-- Modal -->
   <div
-    *ngIf="Grid2DataList.length != 0 && showGrid2"
-    class="mx-auto mt-1 mt-5 col-md-10 set-height"
+    class="modal fade"
+    id="exampleModal"
+    tabindex="-1"
+    aria-labelledby="exampleModalLabel"
+    aria-hidden="true"
   >
-    <table id="Data">
-      <tr>
-        <th>TrnDate</th>
-        <th>Curr.DepositAmt</th>
-        <th>PrevDueDeposit</th>
-        <th>PayableDeposit</th>
-        <th>PayablePenal</th>
-        <th>PaidDeposit</th>
-        <th>PaidPenal</th>
-        <th>CurrDueDeposit</th>
-      </tr>
-      <tr *ngFor="let item of Grid2DataList">
-        <td class="text-center">{{ item.TrnDate }}</td>
-        <td class="text-left">{{ item.CalDepositAmt }}</td>
-        <td class="text-left">{{ item.UptoDueDepositAmt }}</td>
-        <td class="text-left">{{ item.PayableDepositAmt }}</td>
-        <td class="text-left">{{ item.PayablePenalAmt }}</td>
-        <td class="text-left">{{ item.PaidDepositAmt }}</td>
-        <td class="text-left">{{ item.PaidPenalAmt }}</td>
-        <td class="text-left">{{ item.CurrDueDepositAmt }}</td>
-      </tr>
-    </table>
+    <div class="modal-dialog modal-xl">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="exampleModalLabel">
+            Detail Deposit Defaulter
+          </h5>
+          <button
+            type="button"
+            class="close"
+            data-dismiss="modal"
+            aria-label="Close"
+          >
+            <span aria-hidden="true">&times;</span>
+          </button>
+        </div>
+        <div class="modal-body">
+          <div>
+            <div class="form-group row">
+              <label class="col-md-2 col-form-label">Account Title:</label>
+              <label class="col-md-2 col-form-label">{{ accountType }}</label>
+              <label class="col-md-2 col-form-label">{{ accountDesc }}</label>
+            </div>
+            <div class="form-group row">
+              <label class="col-md-2 col-form-label">Account No:</label>
+              <label class="col-md-2 col-form-label">{{ accountNo }}</label>
+            </div>
+            <div class="form-group row">
+              <label class="col-md-2 col-form-label">Memeber No:</label>
+              <label class="col-md-2 col-form-label">{{ memberNo }}</label>
+              <label class="col-md-3 col-form-label">{{ memberName }}</label>
+            </div>
+          </div>
+
+          <!-- Grid Table 2 region start    -->
+          <div
+            *ngIf="Grid2DataList.length != 0 && showGrid2"
+            class="mx-auto mt-1 mt-5 col-md-12 set-height"
+          >
+            <table id="Data">
+              <tr>
+                <th>TrnDate</th>
+                <th>Curr.DepositAmt</th>
+                <th>PrevDueDeposit</th>
+                <th>PayableDeposit</th>
+                <th>PayablePenal</th>
+                <th>PaidDeposit</th>
+                <th>PaidPenal</th>
+                <th>CurrDueDeposit</th>
+              </tr>
+              <tr *ngFor="let item of Grid2DataList">
+                <td class="text-center">{{ item.TrnDate }}</td>
+                <td class="text-left">{{ item.CalDepositAmt }}</td>
+                <td class="text-left">{{ item.UptoDueDepositAmt }}</td>
+                <td class="text-left">{{ item.PayableDepositAmt }}</td>
+                <td class="text-left">{{ item.PayablePenalAmt }}</td>
+                <td class="text-left">{{ item.PaidDepositAmt }}</td>
+                <td class="text-left">{{ item.PaidPenalAmt }}</td>
+                <td class="text-left">{{ item.CurrDueDepositAmt }}</td>
+              </tr>
+            </table>
+          </div>
+          <!-- Grid Table 2 region end-->
+        </div>
+      </div>
+    </div>
   </div>
-  <!-- Grid Table 2 region end-->
-</app-accounting-wrapper>
+</app-main-wrapper>

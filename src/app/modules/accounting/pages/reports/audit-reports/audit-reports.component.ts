@@ -24,7 +24,10 @@ import { IdDescription } from 'src/app/interfaces/id-description';
 import { LoanInfoReportService } from 'src/app/services/loan-info-report.service';
 import { MemberDetailsCode } from 'src/app/interfaces/loan-info-report';
 import { UserModule, UserInfo } from 'src/app/Models/Common.model';
-import { CashCollectionAccPageLoadModel, CashCollectionMemberNoChngModel } from '../../../models/cash-collection-report-by-acc.model';
+import {
+  CashCollectionAccPageLoadModel,
+  CashCollectionMemberNoChngModel,
+} from '../../../models/cash-collection-report-by-acc.model';
 import { CashCollectionReportByAccService } from 'src/app/services/cash-collection-report-by-acc.service';
 import { AuditReportService } from 'src/app/services/audit-reports.service';
 import { AuditReportPageLoadModel } from '../../../models/audit-reports.model';
@@ -33,10 +36,11 @@ import { Router } from '@angular/router';
 @Component({
   selector: 'app-audit-reports',
   templateUrl: './audit-reports.component.html',
-  styleUrls: ['./audit-reports.component.css']
+  styleUrls: ['./audit-reports.component.css'],
 })
 export class AuditReportsComponent implements OnInit {
-  public inputHelpData: LoanReceivedReportInputHelp = new LoanReceivedReportInputHelp();
+  public inputHelpData: LoanReceivedReportInputHelp =
+    new LoanReceivedReportInputHelp();
   public inputHelpData2: JournalReportInputHelp = new JournalReportInputHelp();
   UserData: UserInfo;
   public accTypeClassData: AccClassDetails = new AccClassDetails();
@@ -46,40 +50,37 @@ export class AuditReportsComponent implements OnInit {
   iFrameUrl: SafeResourceUrl;
   displayIFrame = false;
 
+  chbIsAllUserStatus: any;
+  AllUserDescription: any;
+  AllFieldDescription: any;
+  AllMemberDescription: any;
+  AllAccDescription: any;
+  AccountClass: any;
 
-  chbIsAllUserStatus:any;
-  AllUserDescription:any;
-  AllFieldDescription:any;
-  AllMemberDescription:any;
-  AllAccDescription:any;
-  AccountClass:any;
+  IsAllUserTypeDisabled: any;
+  IsAllAccTypeDisabled: any;
+  IsAllFieldTypeDisabled: any;
+  IsAllMemberTypeDisabled: any;
 
-  IsAllUserTypeDisabled:any;
-  IsAllAccTypeDisabled:any;
-  IsAllFieldTypeDisabled:any;
-  IsAllMemberTypeDisabled:any;
+  chbIsAllUserTypeStatus: boolean = true;
+  chbIsAllFieldTypeStatus: boolean = true;
+  chbIsAllMemberTypeStatus: boolean = true;
+  chbIsAllAccTypeStatus: boolean = true;
 
-  chbIsAllUserTypeStatus:boolean=true;
-  chbIsAllFieldTypeStatus:boolean=true;
-  chbIsAllMemberTypeStatus:boolean=true;
-  chbIsAllAccTypeStatus:boolean=true;
+  AllInfo: boolean = false;
+  AllMember: boolean = false;
+  AllAccountInfo: boolean = false;
+  OtherInfo: boolean = false;
 
-  AllInfo:boolean=false;
-  AllMember:boolean=false;
-  AllAccountInfo:boolean=false;
-  OtherInfo:boolean=false;
+  AllUserShowHide: boolean = true;
+  AllFieldShowHide: boolean = false;
+  AllMemberShowHide: boolean = false;
+  AllAccShowHide: boolean = false;
 
-
-  AllUserShowHide:boolean=true;
-  AllFieldShowHide:boolean=false;
-  AllMemberShowHide:boolean=false;
-  AllAccShowHide:boolean=false;
-
-
-  AllUserDescriptionValue:any;
-  AllFieldDescriptionValue:any;
-  AllMemberDescriptionValue:any;
-  AllAccDescriptionValue:any;
+  AllUserDescriptionValue: any;
+  AllFieldDescriptionValue: any;
+  AllMemberDescriptionValue: any;
+  AllAccDescriptionValue: any;
 
   AuditReportsForm: FormGroup;
 
@@ -93,12 +94,12 @@ export class AuditReportsComponent implements OnInit {
     private toastr: ToastrService,
     public datepipe: DatePipe,
     private loanInfoReportService: LoanInfoReportService,
-    private auditReportService:AuditReportService,
-    private router: Router,
+    private auditReportService: AuditReportService,
+    private router: Router
   ) {
     this.reportModel.ReportName = 'CCULB_rptAuditReport';
     this.reportModel.Values = [];
-   }
+  }
   ngOnInit(): void {
     this.initializeForm();
     this.getInputHelpData();
@@ -109,445 +110,355 @@ export class AuditReportsComponent implements OnInit {
     this.AuditReportsForm = new FormGroup({
       rbReportName1: new FormControl('1'),
       rbReportName2: new FormControl('1'),
-      IssueFromDate:new FormControl(''),
-      IssueToDate:new FormControl(''),
-      IsAllUser:new FormControl('0'),
-      AllUserTypeDDL:new FormControl('0'),
-      AllUserTypeCode:new FormControl(''),
-      IsAllFieldTypeChb:new FormControl('0'),
-      FieldTypeDDL:new FormControl('0'),
-      IsAllMemberTypeChb:new FormControl('0'),
-      AllMemberTypeDDL:new FormControl('0'),
-      AllMemberCode:new FormControl(''),
-      IsAllAccTypeChb:new FormControl('0'),
-      AccTypeCode:new FormControl(''),
-      AccType:new FormControl('0'),
-
-
-
+      IssueFromDate: new FormControl(''),
+      IssueToDate: new FormControl(''),
+      IsAllUser: new FormControl('0'),
+      AllUserTypeDDL: new FormControl('0'),
+      AllUserTypeCode: new FormControl(''),
+      IsAllFieldTypeChb: new FormControl('0'),
+      FieldTypeDDL: new FormControl('0'),
+      IsAllMemberTypeChb: new FormControl('0'),
+      AllMemberTypeDDL: new FormControl('0'),
+      AllMemberCode: new FormControl(''),
+      IsAllAccTypeChb: new FormControl('0'),
+      AccTypeCode: new FormControl(''),
+      AccType: new FormControl('0'),
     });
   }
-  public getInputHelpData()
-{
-  this.auditReportService.GetInputHelpData().pipe(first()).subscribe((data:any)=>{
-    console.log("GetInputHelpData:",data);
-    this.GetInputHelpData=data;
-    this.AuditReportsForm.controls['IssueFromDate'].setValue( this.GetInputHelpData.FromDate);
-    this.AuditReportsForm.controls['IssueToDate'].setValue( this.GetInputHelpData.FromDate);
-
-  })
-
-}
-
-
-
-
-public RadioButtonValue(e)
-{
-  if(e==1)
-  {
-    this.AllInfo=false;
-    this.AllMember=false;
-    this.AllAccountInfo=false;
-    this.OtherInfo=false;
-
-
-    this.AllUserShowHide=true;
-    this.AllFieldShowHide=false;
-    this.AllMemberShowHide=false;
-    this.AllAccShowHide=false;
-
-  }
-  else if(e==2)
-  {
-    this.AllInfo=true;
-    this.AllMember=true;
-    this.AllAccountInfo=true;
-    this.OtherInfo=true;
-  
-
-    this.AllUserShowHide=true;
-    this.AllFieldShowHide=false;
-    this.AllMemberShowHide=false;
-    this.AllAccShowHide=false;
-   
-  }
-  else if(e==3)
-  {
-    this.AllInfo=true;
-    this.AllMember=false;
-    this.AllAccountInfo=false;
-    this.OtherInfo=true;
-
-
-
-    this.AllUserShowHide=true;
-    this.AllFieldShowHide=false;
-    this.AllMemberShowHide=false;
-    this.AllAccShowHide=false;
+  public getInputHelpData() {
+    this.auditReportService
+      .GetInputHelpData()
+      .pipe(first())
+      .subscribe((data: any) => {
+        console.log('GetInputHelpData:', data);
+        this.GetInputHelpData = data;
+        this.AuditReportsForm.controls['IssueFromDate'].setValue(
+          this.GetInputHelpData.FromDate
+        );
+        this.AuditReportsForm.controls['IssueToDate'].setValue(
+          this.GetInputHelpData.FromDate
+        );
+      });
   }
 
-  else if(e==4)
-  {
-    this.AllInfo=true;
-    this.AllMember=false;
-    this.AllAccountInfo=false;
-    this.OtherInfo=true;
+  public RadioButtonValue(e) {
+    if (e == 1) {
+      this.AllInfo = false;
+      this.AllMember = false;
+      this.AllAccountInfo = false;
+      this.OtherInfo = false;
 
+      this.AllUserShowHide = true;
+      this.AllFieldShowHide = false;
+      this.AllMemberShowHide = false;
+      this.AllAccShowHide = false;
+    } else if (e == 2) {
+      this.AllInfo = true;
+      this.AllMember = true;
+      this.AllAccountInfo = true;
+      this.OtherInfo = true;
 
-    this.AllUserShowHide=true;
-    this.AllFieldShowHide=false;
-    this.AllMemberShowHide=false;
-    this.AllAccShowHide=false;
+      this.AllUserShowHide = true;
+      this.AllFieldShowHide = false;
+      this.AllMemberShowHide = false;
+      this.AllAccShowHide = false;
+    } else if (e == 3) {
+      this.AllInfo = true;
+      this.AllMember = false;
+      this.AllAccountInfo = false;
+      this.OtherInfo = true;
+
+      this.AllUserShowHide = true;
+      this.AllFieldShowHide = false;
+      this.AllMemberShowHide = false;
+      this.AllAccShowHide = false;
+    } else if (e == 4) {
+      this.AllInfo = true;
+      this.AllMember = false;
+      this.AllAccountInfo = false;
+      this.OtherInfo = true;
+
+      this.AllUserShowHide = true;
+      this.AllFieldShowHide = false;
+      this.AllMemberShowHide = false;
+      this.AllAccShowHide = false;
+    }
   }
 
-}
-
-
-public RadioButtonValue2(e)
-{
-console.log("Radio2Value:",e);
-  if(e==1)
-  {
-
-
-    this.AllUserShowHide=true;
-    this.AllFieldShowHide=false;
-    this.AllMemberShowHide=false;
-    this.AllAccShowHide=false;
-  }
-  else if(e==2)
-  {
-
-
-    this.AllUserShowHide=true;
-    this.AllFieldShowHide=true;
-    this.AllMemberShowHide=true;
-    this.AllAccShowHide=false;
-   
-  }
-  else if(e==3)
-  {
-
-
-    this.AllUserShowHide=true;
-    this.AllFieldShowHide=true;
-    this.AllMemberShowHide=true;
-    this.AllAccShowHide=true;
+  public RadioButtonValue2(e) {
+    console.log('Radio2Value:', e);
+    if (e == 1) {
+      this.AllUserShowHide = true;
+      this.AllFieldShowHide = false;
+      this.AllMemberShowHide = false;
+      this.AllAccShowHide = false;
+    } else if (e == 2) {
+      this.AllUserShowHide = true;
+      this.AllFieldShowHide = true;
+      this.AllMemberShowHide = true;
+      this.AllAccShowHide = false;
+    } else if (e == 3) {
+      this.AllUserShowHide = true;
+      this.AllFieldShowHide = true;
+      this.AllMemberShowHide = true;
+      this.AllAccShowHide = true;
+    } else if (e == 4) {
+      this.AllUserShowHide = true;
+      this.AllFieldShowHide = true;
+      this.AllMemberShowHide = false;
+      this.AllAccShowHide = false;
+    }
   }
 
-  else if(e==4)
-  {
-
-    this.AllUserShowHide=true;
-    this.AllFieldShowHide=true;
-    this.AllMemberShowHide=false;
-    this.AllAccShowHide=false;
+  //events AccType okk
+  checkIsAllUserTypeValue(e) {
+    console.log(e);
+    if (e) {
+      this.chbIsAllUserTypeStatus = true;
+      this.IsAllUserTypeDisabled = true;
+      this.AuditReportsForm.controls['AllUserTypeDDL'].setValue('0');
+      this.AuditReportsForm.controls['AllUserTypeCode'].setValue('');
+      this.AuditReportsForm.get('AllUserTypeDDL').disable();
+    } else {
+      this.chbIsAllUserTypeStatus = false;
+      this.AuditReportsForm.get('AllUserTypeDDL').enable();
+    }
   }
 
-
-}
-
- //events AccType okk
- checkIsAllUserTypeValue(e) {
-  console.log(e);
-  if (e) {
-    this.chbIsAllUserTypeStatus = true;
-    this.IsAllUserTypeDisabled = true;
-    this.AuditReportsForm.controls['AllUserTypeDDL'].setValue('0');
-    this.AuditReportsForm.controls['AllUserTypeCode'].setValue('');
-    this.AuditReportsForm.get('AllUserTypeDDL').disable();
-  } else {
-    this.chbIsAllUserTypeStatus = false;
-    this.AuditReportsForm.get('AllUserTypeDDL').enable();
+  checkIsAllFieldTypeValue(e) {
+    console.log(e);
+    if (e) {
+      this.chbIsAllFieldTypeStatus = true;
+      this.IsAllFieldTypeDisabled = true;
+      this.AuditReportsForm.controls['FieldTypeDDL'].setValue('0');
+      this.AuditReportsForm.get('FieldTypeDDL').disable();
+    } else {
+      this.chbIsAllFieldTypeStatus = false;
+      this.IsAllFieldTypeDisabled = false;
+      this.AuditReportsForm.get('FieldTypeDDL').enable();
+    }
   }
-}
 
-
-checkIsAllFieldTypeValue(e) {
-  console.log(e);
-  if (e) {
-    this.chbIsAllFieldTypeStatus = true;
-    this.IsAllFieldTypeDisabled = true;
-    this.AuditReportsForm.controls['FieldTypeDDL'].setValue('0');
-    this.AuditReportsForm.get('FieldTypeDDL').disable();
-  } else {
-    this.chbIsAllFieldTypeStatus = false;
-    this.IsAllFieldTypeDisabled = false;
-    this.AuditReportsForm.get('FieldTypeDDL').enable();
+  checkIsAllMemberTypeValue(e) {
+    console.log(e);
+    if (e) {
+      this.chbIsAllMemberTypeStatus = true;
+      this.IsAllMemberTypeDisabled = true;
+      this.AuditReportsForm.controls['AllMemberTypeDDL'].setValue('0');
+      this.AuditReportsForm.controls['AllMemberCode'].setValue('');
+      this.AuditReportsForm.get('AllMemberTypeDDL').disable();
+    } else {
+      this.chbIsAllMemberTypeStatus = false;
+      this.IsAllMemberTypeDisabled = false;
+      this.AuditReportsForm.get('AllMemberTypeDDL').enable();
+    }
   }
-}
 
-
-checkIsAllMemberTypeValue(e) {
-  console.log(e);
-  if (e) {
-    this.chbIsAllMemberTypeStatus = true;
-    this.IsAllMemberTypeDisabled = true;
-    this.AuditReportsForm.controls['AllMemberTypeDDL'].setValue('0');
-    this.AuditReportsForm.controls['AllMemberCode'].setValue('');
-    this.AuditReportsForm.get('AllMemberTypeDDL').disable();
-  } else {
-    this.chbIsAllMemberTypeStatus = false;
-    this.IsAllMemberTypeDisabled = false;
-    this.AuditReportsForm.get('AllMemberTypeDDL').enable();
+  checkIsAllAccTypeValue(e) {
+    console.log(e);
+    if (e) {
+      this.chbIsAllAccTypeStatus = true;
+      this.IsAllAccTypeDisabled = true;
+      this.AuditReportsForm.controls['AccType'].setValue('0');
+      this.AuditReportsForm.controls['AccTypeCode'].setValue('');
+      this.AuditReportsForm.get('AccType').disable();
+    } else {
+      this.chbIsAllAccTypeStatus = false;
+      this.IsAllAccTypeDisabled = false;
+      this.AuditReportsForm.get('AccType').enable();
+    }
   }
-}
 
-
-
-checkIsAllAccTypeValue(e) {
-  console.log(e);
-  if (e) {
-    this.chbIsAllAccTypeStatus = true;
-    this.IsAllAccTypeDisabled = true;
-    this.AuditReportsForm.controls['AccType'].setValue('0');
-    this.AuditReportsForm.controls['AccTypeCode'].setValue('');
-    this.AuditReportsForm.get('AccType').disable();
-  } else {
-    this.chbIsAllAccTypeStatus = false;
-    this.IsAllAccTypeDisabled = false;
-    this.AuditReportsForm.get('AccType').enable();
-  }
-}
-
-
-public UserCodeInputField()
-{
-
-  this.AuditReportsForm.controls['AllUserTypeDDL'].setValue(this.AuditReportsForm.value.AllUserTypeCode);
-
-  let selectedCode = this.GetInputHelpData.AllUserIdDropdown.find(x=> x.Id == this.AuditReportsForm.value.AllUserTypeDDL);
-  this.AllUserDescriptionValue=this.AuditReportsForm.controls['AllUserTypeDDL'].value;
-    
-}
-
-public UserCodeDropDown()
-{
-  this.AuditReportsForm.controls['AllUserTypeCode'].setValue(this.AuditReportsForm.value.AllUserTypeDDL);
-  let selectedCode = this.GetInputHelpData.AllUserIdDropdown.find(x=> x.Id == this.AuditReportsForm.value.AllUserTypeDDL);
-  this.AllUserDescription=selectedCode.Description;
-  this.AllUserDescriptionValue=this.AuditReportsForm.controls['AllUserTypeDDL'].value;
-  console.log("UserName:", this.AllUserDescription)
-  console.log("UserNo:", this.AllUserDescriptionValue)
-}
-
-
-public FieldDropDown()
-{
-  let selectedCode = this.GetInputHelpData.AllFieldsDropdown.find(x=> x.Id == this.AuditReportsForm.value.FieldTypeDDL);
-  this.AllFieldDescription=selectedCode.Description;
-  this.AllFieldDescriptionValue=this.AuditReportsForm.controls['FieldTypeDDL'].value;
-  console.log("Field:", this.AllFieldDescription)
-  console.log("FieldNo:", this.AllFieldDescriptionValue)
-}
-
-
-
-
-public MemberInputField()
-{
-
-  this.AuditReportsForm.controls['AllMemberTypeDDL'].setValue(this.AuditReportsForm.value.AllMemberCode);
-
-  let selectedCode = this.GetInputHelpData.AllMemberDropdown.find(x=> x.Id == this.AuditReportsForm.value.AllMemberTypeDDL);
-  this.AllMemberDescriptionValue=this.AuditReportsForm.controls['AllMemberTypeDDL'].value;
-}
-public AllMemberDropDownList()
-{
-  this.AuditReportsForm.controls['AllMemberCode'].setValue(this.AuditReportsForm.value.AllMemberTypeDDL);
-  let selectedCode = this.GetInputHelpData.AllMemberDropdown.find(x=> x.Id == this.AuditReportsForm.value.AllMemberTypeDDL);
-  this.AllMemberDescription=selectedCode.Description;
-  this.AllMemberDescriptionValue=this.AuditReportsForm.controls['AllMemberTypeDDL'].value;
-  console.log("MemberName:", this.AllMemberDescription)
-  console.log("MemberNo:", this.AllMemberDescriptionValue)
-}
-
-
-
-public AccInputField()
-{
-
-  this.AuditReportsForm.controls['AccType'].setValue(this.AuditReportsForm.value.AccTypeCode);
-  let selectedCode = this.GetInputHelpData.AllAccTypeDropdown.find(x=> x.Id == this.AuditReportsForm.value.AccType);
-  this.AllAccDescriptionValue=this.AuditReportsForm.controls['AccType'].value;
-}
-
-public AllAccDropDownList()
-{
-  this.AuditReportsForm.controls['AccTypeCode'].setValue(this.AuditReportsForm.value.AccType);
-  let selectedCode = this.GetInputHelpData.AllAccTypeDropdown.find(x=> x.Id == this.AuditReportsForm.value.AccType);
-  this.AllAccDescription=selectedCode.Description;
-  this.AllAccDescriptionValue=this.AuditReportsForm.controls['AccType'].value;
-  console.log("AccName:", this.AllAccDescription)
-  console.log("AccNo:",  this.AllAccDescriptionValue)
-}
-
-
-
-
-public getReportToken = () => {
-  this.spinner.show();
-  this.setParameter();
-  this.displayIFrame = true;
-  console.log(this.reportModel);
-  this.aService
-    .getReportToken(this.reportModel)
-    .pipe(takeUntil(this.destroy$))
-    .subscribe(
-      (x) => {
-        this.setIframe(x);
-        this.spinner.hide();
-      },
-      (err) => {
-        this.spinner.hide();
-      }
+  public UserCodeInputField() {
+    this.AuditReportsForm.controls['AllUserTypeDDL'].setValue(
+      this.AuditReportsForm.value.AllUserTypeCode
     );
-  
-};
-private setParameter(): void {
-  var fValue = this.AuditReportsForm.value;
-  this.reportModel.Values = [];
 
-  this.reportModel.ReportName = 'CCULB_rptAuditReport';
+    let selectedCode = this.GetInputHelpData.AllUserIdDropdown.find(
+      (x) => x.Id == this.AuditReportsForm.value.AllUserTypeDDL
+    );
+    this.AllUserDescriptionValue =
+      this.AuditReportsForm.controls['AllUserTypeDDL'].value;
+  }
 
-  this.reportModel.Values.push(
-    new ReportKeyValue('fDate', fValue.IssueFromDate)
-  );
-  this.reportModel.Values.push(
-    new ReportKeyValue('tDate', fValue.IssueToDate)
-  );
+  public UserCodeDropDown() {
+    this.AuditReportsForm.controls['AllUserTypeCode'].setValue(
+      this.AuditReportsForm.value.AllUserTypeDDL
+    );
+    let selectedCode = this.GetInputHelpData.AllUserIdDropdown.find(
+      (x) => x.Id == this.AuditReportsForm.value.AllUserTypeDDL
+    );
+    this.AllUserDescription = selectedCode.Description;
+    this.AllUserDescriptionValue =
+      this.AuditReportsForm.controls['AllUserTypeDDL'].value;
+    console.log('UserName:', this.AllUserDescription);
+    console.log('UserNo:', this.AllUserDescriptionValue);
+  }
 
-  this.reportModel.Values.push(
-    new ReportKeyValue('tDate', fValue.IssueToDate)
-  );
+  public FieldDropDown() {
+    let selectedCode = this.GetInputHelpData.AllFieldsDropdown.find(
+      (x) => x.Id == this.AuditReportsForm.value.FieldTypeDDL
+    );
+    this.AllFieldDescription = selectedCode.Description;
+    this.AllFieldDescriptionValue =
+      this.AuditReportsForm.controls['FieldTypeDDL'].value;
+    console.log('Field:', this.AllFieldDescription);
+    console.log('FieldNo:', this.AllFieldDescriptionValue);
+  }
 
-  if(this.chbIsAllUserTypeStatus== true)
-  {
+  public MemberInputField() {
+    this.AuditReportsForm.controls['AllMemberTypeDDL'].setValue(
+      this.AuditReportsForm.value.AllMemberCode
+    );
+
+    let selectedCode = this.GetInputHelpData.AllMemberDropdown.find(
+      (x) => x.Id == this.AuditReportsForm.value.AllMemberTypeDDL
+    );
+    this.AllMemberDescriptionValue =
+      this.AuditReportsForm.controls['AllMemberTypeDDL'].value;
+  }
+  public AllMemberDropDownList() {
+    this.AuditReportsForm.controls['AllMemberCode'].setValue(
+      this.AuditReportsForm.value.AllMemberTypeDDL
+    );
+    let selectedCode = this.GetInputHelpData.AllMemberDropdown.find(
+      (x) => x.Id == this.AuditReportsForm.value.AllMemberTypeDDL
+    );
+    this.AllMemberDescription = selectedCode.Description;
+    this.AllMemberDescriptionValue =
+      this.AuditReportsForm.controls['AllMemberTypeDDL'].value;
+    console.log('MemberName:', this.AllMemberDescription);
+    console.log('MemberNo:', this.AllMemberDescriptionValue);
+  }
+
+  public AccInputField() {
+    this.AuditReportsForm.controls['AccType'].setValue(
+      this.AuditReportsForm.value.AccTypeCode
+    );
+    let selectedCode = this.GetInputHelpData.AllAccTypeDropdown.find(
+      (x) => x.Id == this.AuditReportsForm.value.AccType
+    );
+    this.AllAccDescriptionValue =
+      this.AuditReportsForm.controls['AccType'].value;
+  }
+
+  public AllAccDropDownList() {
+    this.AuditReportsForm.controls['AccTypeCode'].setValue(
+      this.AuditReportsForm.value.AccType
+    );
+    let selectedCode = this.GetInputHelpData.AllAccTypeDropdown.find(
+      (x) => x.Id == this.AuditReportsForm.value.AccType
+    );
+    this.AllAccDescription = selectedCode.Description;
+    this.AllAccDescriptionValue =
+      this.AuditReportsForm.controls['AccType'].value;
+    console.log('AccName:', this.AllAccDescription);
+    console.log('AccNo:', this.AllAccDescriptionValue);
+  }
+
+  public getReportToken = () => {
+    this.spinner.show();
+    this.setParameter();
+    this.displayIFrame = true;
+    console.log(this.reportModel);
+    this.aService
+      .getReportToken(this.reportModel)
+      .pipe(takeUntil(this.destroy$))
+      .subscribe(
+        (x) => {
+          this.setIframe(x);
+          this.spinner.hide();
+        },
+        (err) => {
+          this.spinner.hide();
+        }
+      );
+  };
+  private setParameter(): void {
+    var fValue = this.AuditReportsForm.value;
+    this.reportModel.Values = [];
+
+    this.reportModel.ReportName = 'CCULB_rptAuditReport';
+
     this.reportModel.Values.push(
-      new ReportKeyValue('UserIdNo', '0')
+      new ReportKeyValue('fDate', fValue.IssueFromDate)
     );
-  }
-  else{
     this.reportModel.Values.push(
-      new ReportKeyValue('UserIdNo',  this.AllUserDescriptionValue)
+      new ReportKeyValue('tDate', fValue.IssueToDate)
     );
+
+    this.reportModel.Values.push(
+      new ReportKeyValue('tDate', fValue.IssueToDate)
+    );
+
+    if (this.chbIsAllUserTypeStatus == true) {
+      this.reportModel.Values.push(new ReportKeyValue('UserIdNo', '0'));
+    } else {
+      this.reportModel.Values.push(
+        new ReportKeyValue('UserIdNo', this.AllUserDescriptionValue)
+      );
+    }
+
+    if (fValue.rbReportName1 == 1) {
+      this.reportModel.Values.push(new ReportKeyValue('rbt1', '0'));
+    } else if (fValue.rbReportName1 == 2) {
+      this.reportModel.Values.push(new ReportKeyValue('rbt1', '1'));
+    } else if (fValue.rbReportName1 == 3) {
+      this.reportModel.Values.push(new ReportKeyValue('rbt1', '2'));
+    } else if (fValue.rbReportName1 == 4) {
+      this.reportModel.Values.push(new ReportKeyValue('rbt1', '3'));
+    }
+
+    if (fValue.rbReportName2 == 1) {
+      this.reportModel.Values.push(new ReportKeyValue('radioSecond1', '0'));
+    } else if (fValue.rbReportName2 == 2) {
+      this.reportModel.Values.push(new ReportKeyValue('radioSecond1', '1'));
+    } else if (fValue.rbReportName2 == 3) {
+      this.reportModel.Values.push(new ReportKeyValue('radioSecond1', '2'));
+    }
+
+    console.log('heckalue:', fValue.IsAllFieldTypeChb);
+
+    if (this.chbIsAllFieldTypeStatus == true) {
+      this.reportModel.Values.push(new ReportKeyValue('fieldNo', '0'));
+
+      this.reportModel.Values.push(new ReportKeyValue('fieldName', ' '));
+    } else {
+      this.reportModel.Values.push(
+        new ReportKeyValue('fieldNo', this.AllFieldDescriptionValue)
+      );
+
+      this.reportModel.Values.push(
+        new ReportKeyValue('fieldName', this.AllFieldDescription)
+      );
+    }
+
+    if (this.chbIsAllMemberTypeStatus == true) {
+      this.reportModel.Values.push(new ReportKeyValue('MemberNo', '0'));
+    } else {
+      this.reportModel.Values.push(
+        new ReportKeyValue('MemberNo', this.AllMemberDescriptionValue)
+      );
+    }
+
+    if (this.chbIsAllAccTypeStatus == true) {
+      this.reportModel.Values.push(new ReportKeyValue('AccType', '0'));
+    } else {
+      this.reportModel.Values.push(
+        new ReportKeyValue('AccType', this.AllAccDescriptionValue)
+      );
+    }
+
+    console.log(this.reportModel.Values);
   }
 
+  private setIframe = (x: any) => {
+    var iFramePath = environment.reportUrl + 'id=' + x.id + '&token=' + x.token;
 
-if(fValue.rbReportName1==1)
-{
-  this.reportModel.Values.push(
-    new ReportKeyValue('rbt1',  '0')
-  );
-}
-else if(fValue.rbReportName1==2)
-{
-  this.reportModel.Values.push(
-    new ReportKeyValue('rbt1',  '1')
-  );
-}
-else if(fValue.rbReportName1==3)
-{
-  this.reportModel.Values.push(
-    new ReportKeyValue('rbt1',  '2')
-  );
-}
+    window.open(iFramePath, '_blank');
+  };
 
-else if(fValue.rbReportName1==4)
-{
-  this.reportModel.Values.push(
-    new ReportKeyValue('rbt1',  '3')
-  );
-}
-
-
- if(fValue.rbReportName2==1)
-{
-  this.reportModel.Values.push(
-    new ReportKeyValue('radioSecond1',  '0')
-  );
-}
-
-else if(fValue.rbReportName2==2)
-{
-  this.reportModel.Values.push(
-    new ReportKeyValue('radioSecond1',  '1')
-  );
-}
-
-else if(fValue.rbReportName2==3)
-{
-  this.reportModel.Values.push(
-    new ReportKeyValue('radioSecond1',  '2')
-  );
-}
-
-console.log("heckalue:",fValue.IsAllFieldTypeChb)
-
-if(this.chbIsAllFieldTypeStatus==true)
-{
-  this.reportModel.Values.push(
-    new ReportKeyValue('fieldNo',  '0')
-  );
-
-  this.reportModel.Values.push(
-    new ReportKeyValue('fieldName', " ")
-  );
-}
-else{
-  this.reportModel.Values.push(
-    new ReportKeyValue('fieldNo',  this.AllFieldDescriptionValue)
-  );
-
-  this.reportModel.Values.push(
-    new ReportKeyValue('fieldName', this.AllFieldDescription)
-  );
-
-}
-
-
-if(this.chbIsAllMemberTypeStatus==true)
-{
-  this.reportModel.Values.push(
-    new ReportKeyValue('MemberNo', '0')
-  );
-}
-else{
-  this.reportModel.Values.push(
-    new ReportKeyValue('MemberNo', this.AllMemberDescriptionValue)
-  );
-}
-
-
-
-if(this.chbIsAllAccTypeStatus==true)
-{
-  this.reportModel.Values.push(
-    new ReportKeyValue('AccType', '0')
-  );
-}
-else{
-  this.reportModel.Values.push(
-    new ReportKeyValue('AccType',   this.AllAccDescriptionValue)
-  );
-
-}
-
-
-  console.log(this.reportModel.Values);
-}
-
-private setIframe = (x: any) => {
-
-  var iFramePath = environment.reportUrl + 'id=' + x.id + '&token=' + x.token;
-
-  window.open(iFramePath,"_blank");
-};
-
-
-exitPage(){
-  this.router.navigate(['accounting/']);
-}
-
+  exitPage() {
+    this.router.navigate(['accounting/']);
+  }
 }

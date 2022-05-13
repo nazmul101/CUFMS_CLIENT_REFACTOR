@@ -17,7 +17,7 @@
 
             
             <div class="buttons col-md-11">
-                <button type="button" class="btn-success" id="btn1" *ngIf="CalculateBtnShow" >Calculate</button>
+                <button type="button" class="btn-success" id="btn1" *ngIf="CalculateBtnShow" (click)="Calculate()">Calculate</button>
                 <button type="button" class="btn-success" id="btn2" *ngIf="PrintBtnShow" (click)="getReportToken()">Print</button>
                 <button type="button" class="btn-danger" (click)="exitPage()">Exit</button>
 
