@@ -41,7 +41,8 @@ export class ExcelCollectionSheetComponent implements OnInit,OnDestroy {
       UserId:new FormControl(''),
       UserCode:new FormControl(''),
       FromDate:new FormControl(),
-      ToDate:new FormControl()
+      ToDate:new FormControl(),
+      ChkOldMemNo:new FormControl(false)
     });
   }
 
@@ -65,6 +66,29 @@ export class ExcelCollectionSheetComponent implements OnInit,OnDestroy {
     );
   }
 
+  onLoadGlList():void{
+    var fValue=this.excelCollectionForm.value as ExcelSheetCollectionVerifyParam;
+    this.spinner.show();
+    this.pService.GetGlList(fValue.OptionId).pipe(takeUntil(this.destroy$)).subscribe((data) => {
+      this.spinner.hide();
+      this.dataList=data;
+    });
+  }
+
+  onSave():void{
+    var fValue=this.excelCollectionForm.value as ExcelSheetCollectionVerifyParam;
+    fValue.Data=this.dataList;
+    this.spinner.show();
+    this.pService.SaveSerial(fValue).pipe(takeUntil(this.destroy$)).subscribe((data) => {
+      this.spinner.hide();
+      if(!data.Success){
+        this.toaster.warning(data.Message);
+        return;
+      }
+      this.toaster.success("Column No. updated successfully.");
+    });
+  }
+
   onVerifyColumn():void{
     var fValue=this.excelCollectionForm.value as ExcelSheetCollectionVerifyParam;
     this.spinner.show();
@@ -80,10 +104,20 @@ export class ExcelCollectionSheetComponent implements OnInit,OnDestroy {
   }
 
   onExportToExcel():void{
-    var fValue=this.excelCollectionForm.value as ExcelSheetCollectionVerifyParam;
-    fValue.Data=this.dataList;
     this.spinner.show();
-    this.pService.ExportToExcel(fValue).pipe(takeUntil(this.destroy$)).subscribe((data) => {
+    var fValue=this.excelCollectionForm.value as ExcelSheetCollectionVerifyParam;
+    this.pService.ExportToExcel(false,fValue.OptionId).pipe(takeUntil(this.destroy$)).subscribe((data) => {
+      let link = document.createElement("a");
+
+      if (link.download !== undefined) {
+        let url = URL.createObjectURL(data);
+        link.setAttribute("href", url);
+        link.setAttribute("download", fValue.OptionId==1?'depositCollection':'disbursementCollection');
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+      }
+
       this.spinner.hide();
      
      });

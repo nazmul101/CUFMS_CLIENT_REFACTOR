@@ -1,8 +1,5 @@
 <app-accounting-wrapper>
-  <form
-    [formGroup]="LoanDisbursementForm"
-    class="mx-auto mt-1 mt-5 border col-md-7 main-container"
-  >
+  <form [formGroup]="LoanDisbursementForm" class="mx-auto border col-md-7">
     <p class="mt-1 bg-dark title">Journal Reports</p>
 
     <div class="form-group row">
@@ -33,7 +30,7 @@
       <div class="col-md-5">
         <select
           disabled="IsAccTypeDisabled"
-          class="form-control"
+          class="form-control pt-0"
           formControlName="AccType"
           (change)="onChangeAccType($event)"
         >
@@ -76,7 +73,7 @@
       <div class="col-md-5">
         <select
           disabled="IsTrnTypeDisabled"
-          class="form-control"
+          class="form-control pt-0"
           formControlName="TrnType"
           (change)="onChangeTrnType($event)"
         >
@@ -119,7 +116,7 @@
       <div class="col-md-5">
         <select
           disabled="IsTrnModeDisabled"
-          class="form-control"
+          class="form-control pt-0"
           formControlName="TrnMode"
           (change)="onChangeTrnMode($event)"
         >
@@ -182,11 +179,11 @@
         />
       </div>
       <!-- style="margin-left: 0.6rem" -->
-      <label class="col-md-6 col-form-label">All Transaction</label>
-      <div class="col-md-5">
+      <label class="col-md-3 col-form-label">All Transaction</label>
+      <div class="col-md-3">
         <select
           disabled="IsGenderDisabled"
-          class="form-control"
+          class="form-control pt-0"
           formControlName="Gender"
         >
           <option value="0">-Select-</option>
@@ -227,7 +224,7 @@
 
       <div class="col-md-5">
         <select
-          class="form-control"
+          class="form-control pt-0"
           formControlName="Teller"
           disabled="IsTellerDisabled"
           (change)="onChangeTeller($event)"
@@ -256,11 +253,11 @@
         />
       </div>
       <!-- style="margin-left: 0.6rem" -->
-      <label class="col-md-6 col-form-label">All Normal Transaction</label>
-      <div class="col-md-5">
+      <label class="col-md-3 col-form-label">All Normal Transaction</label>
+      <div class="col-md-3">
         <select
           disabled="IsNormalTransactionDisabled"
-          class="form-control"
+          class="form-control pt-0"
           formControlName="NormalTransaction"
         >
           <option value="0">-Select-</option>
@@ -287,8 +284,8 @@
         />
       </div>
       <!-- style="margin-left: 0.6rem" -->
-      <label class="col-md-6 col-form-label">All Transaction Amount</label>
-      <div class="col-md-5">
+      <label class="col-md-3 col-form-label">All Transaction Amount</label>
+      <div class="col-md-3">
         <input
           disabled="IsPurposeDisabled"
           type="text"
@@ -459,5 +456,4 @@
       </button>
     </div>
   </form>
-
 </app-accounting-wrapper>

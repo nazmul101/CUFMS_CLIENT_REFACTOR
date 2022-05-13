@@ -37,13 +37,30 @@
             </div>
         </div>
 
-        <div class="buttons col-md-8 mx-auto">
+        <div class="form-row">
+            <div class="col-md-1">
+                <input
+                  class="form-check-input ml-1 checkbox"
+                  type="checkbox"
+                  formControlName="ChkOldMemNo"
+                />
+              </div>
+              <label class="col-md-3 col-form-label">With Member Old No.</label>
+        </div>
+
+        <div class="buttons col-md-12 mx-auto">
+            <button type="button" (click)="onLoadGlList()" class="btn ml-2">Load GL List</button>
             <button type="button" (click)="onVerifyColumn()" class="btn ml-2">Verify Column</button>
             <button type="button" *ngIf="dataList.length>0" (click)="onExportToExcel()" class="btn ml-2">Export to Excel</button>
         </div>
     </form>
 
      <div *ngIf="dataList.length>0" class="mx-auto set-height col-md-6 ">
+
+        <div class="buttons col-md-12 mx-auto">
+            <button type="button" (click)="onSave()" style="float:right;background-color:#28a745" class="btn ml-2 btn-success">Save</button>
+        </div>
+
         <table id="Data">
             <tr>
                 <th>GL Acc No.	</th>

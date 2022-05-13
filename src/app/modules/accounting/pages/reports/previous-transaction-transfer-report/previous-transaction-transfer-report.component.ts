@@ -28,8 +28,10 @@ import { MemberDetailsCode } from 'src/app/interfaces/loan-info-report';
   styleUrls: ['./previous-transaction-transfer-report.component.css'],
 })
 export class PreviousTransactionTransferReportComponent
-  implements OnInit, OnDestroy {
-  public inputHelpData: LoanReceivedReportInputHelp = new LoanReceivedReportInputHelp();
+  implements OnInit, OnDestroy
+{
+  public inputHelpData: LoanReceivedReportInputHelp =
+    new LoanReceivedReportInputHelp();
   public accTypeClassData: AccClassDetails = new AccClassDetails();
   private destroy$: Subject<void> = new Subject<void>();
   private reportModel: ReportCommonModel = new ReportCommonModel();
@@ -118,16 +120,14 @@ export class PreviousTransactionTransferReportComponent
       });
   }
 
-
-
   public getSelectedItemText(value: any, collection: IdDescription[]): string {
     let selected = collection.find((x) => x.Id == value);
     return selected.Description;
   }
 
   onChangeTellerCode(event: any) {
-    let TellerCodeId = this.PrevTransTransferListForm.controls['TellerCode']
-      .value;
+    let TellerCodeId =
+      this.PrevTransTransferListForm.controls['TellerCode'].value;
     console.log(TellerCodeId);
     if (TellerCodeId) {
       this.PrevTransTransferListForm.patchValue({
@@ -136,7 +136,6 @@ export class PreviousTransactionTransferReportComponent
           this.inputHelpData.cashDisbTellerList
         ),
       });
-     
     }
   }
   public getSelectedItemIDTeller(
@@ -147,7 +146,7 @@ export class PreviousTransactionTransferReportComponent
     if (selected != undefined) {
       return selected.Id;
     } else {
-      this.toastr.error('Invalid Account Type!', 'Error');
+      alert('Invalid Account Type!');
       this.PrevTransTransferListForm.patchValue({
         Teller: 0,
         TellerCode: '',
@@ -215,8 +214,6 @@ export class PreviousTransactionTransferReportComponent
       );
     }
     // end Teller
-
-
   }
 
   public getReportToken = () => {
@@ -245,9 +242,8 @@ export class PreviousTransactionTransferReportComponent
   };
 
   private setIframe = (x: any) => {
-
     var iFramePath = environment.reportUrl + 'id=' + x.id + '&token=' + x.token;
 
-    window.open(iFramePath,"_blank");
+    window.open(iFramePath, '_blank');
   };
 }

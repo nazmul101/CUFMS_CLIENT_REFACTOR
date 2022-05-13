@@ -5,6 +5,7 @@ import { Observable, throwError } from 'rxjs';
 import { retry, catchError, tap, map } from 'rxjs/operators';
 import { environment } from 'src/environments/environment';
 import { ExcelCollectionSheetModel, 
+    ExcelSheetCollectionDataModel, 
     ExcelSheetCollectionDataViewModel, 
     ExcelSheetCollectionVerifyParam } from '../Models/excel-collection-sheet.model';
 
@@ -20,12 +21,22 @@ import { ExcelCollectionSheetModel,
         return this.httpClient.get<ExcelCollectionSheetModel>(this.apiAction+"GetDefaultData").pipe(retry(1));
       }
 
+      public GetGlList(optionId:number): Observable<ExcelSheetCollectionDataModel[]> {
+        return this.httpClient.get<ExcelSheetCollectionDataModel[]>(this.apiAction+"GetGlList?optionId="+optionId).pipe(retry(1));
+      }
+
+      public SaveSerial(data:ExcelSheetCollectionVerifyParam): Observable<any> {
+        return this.httpClient.post<any>(this.apiAction+"SaveSerial",data).pipe(retry(1));
+      }
+
        public Verify(data:ExcelSheetCollectionVerifyParam): Observable<ExcelSheetCollectionDataViewModel> {
          return this.httpClient.post<ExcelSheetCollectionDataViewModel>(this.apiAction+"Verify",data).pipe(retry(1));
        }
 
-       public ExportToExcel(data:ExcelSheetCollectionVerifyParam): Observable<any> {
-        return this.httpClient.post<any>(this.apiAction+"ExportToExcel",data).pipe(retry(1));
+       public ExportToExcel(isCheckOldMemNo:boolean,optionId:number): Observable<any> {
+        return this.httpClient.get(this.apiAction+"ExportToExcel?isCheckOldMemNo="+isCheckOldMemNo+"&optionId="+optionId, {  
+            responseType: 'blob'  
+          });
       }
       
   }
