@@ -30,7 +30,8 @@ import { Router } from '@angular/router';
   styleUrls: ['./cash-book-report.component.css'],
 })
 export class CashBookReportComponent implements OnInit, OnDestroy {
-  public inputHelpData: LoanReceivedReportInputHelp = new LoanReceivedReportInputHelp();
+  public inputHelpData: LoanReceivedReportInputHelp =
+    new LoanReceivedReportInputHelp();
   UserData: UserInfo;
   public accTypeClassData: AccClassDetails = new AccClassDetails();
   private destroy$: Subject<void> = new Subject<void>();
@@ -38,7 +39,7 @@ export class CashBookReportComponent implements OnInit, OnDestroy {
   public MemberDetailsList: MemberDetailsCode = new MemberDetailsCode();
   iFrameUrl: SafeResourceUrl;
   displayIFrame = false;
-  chbIsBankypeStatus:boolean=false;
+  chbIsBankypeStatus: boolean = false;
   CashBookReportForm: FormGroup;
 
   constructor(
@@ -65,7 +66,7 @@ export class CashBookReportComponent implements OnInit, OnDestroy {
       IssueFromDate: new FormControl(''),
       IssueToDate: new FormControl(''),
       chbWithBank: new FormControl(''),
-      rbReportLang:new FormControl('1'),
+      rbReportLang: new FormControl('1'),
     });
   }
 
@@ -92,21 +93,11 @@ export class CashBookReportComponent implements OnInit, OnDestroy {
     this.destroy$.complete();
   }
 
-
-
-  public checkIsBankTypeValue(e)
-  {
-    if(this.chbIsBankypeStatus==false)
-    {
-
+  public checkIsBankTypeValue(e) {
+    if (this.chbIsBankypeStatus == false) {
     }
-
   }
-  public RadioButtonValue(e)
-  {
-
-
-  }
+  public RadioButtonValue(e) {}
 
   private setParameter(): void {
     var fValue = this.CashBookReportForm.value;
@@ -114,23 +105,16 @@ export class CashBookReportComponent implements OnInit, OnDestroy {
 
     // report Name
 
-    if (fValue.rbReportLang==1) {
-
-      if(this.chbIsBankypeStatus)
-      {
+    if (fValue.rbReportLang == 1) {
+      if (this.chbIsBankypeStatus) {
         this.reportModel.ReportName = 'CCULB_rptMGLCashBookByAccCodeWithBank';
-      }
-      else{
+      } else {
         this.reportModel.ReportName = 'CCULB_rptMGLCashBookByAccCode';
       }
-     
-    }
-     else if(fValue.rbReportLang==2) {
-      if(this.chbIsBankypeStatus)
-      {
+    } else if (fValue.rbReportLang == 2) {
+      if (this.chbIsBankypeStatus) {
         this.reportModel.ReportName = 'CCULB_rptMGLCashBookByAccCodeBWithBank';
-      }
-      else{
+      } else {
         this.reportModel.ReportName = 'CCULB_rptMGLCashBookByAccCodeB';
       }
     }
@@ -143,35 +127,21 @@ export class CashBookReportComponent implements OnInit, OnDestroy {
       new ReportKeyValue('IssueToDate', fValue.IssueToDate)
     );
 
-
-
-    if(fValue.rbReportLang==1)
-    {
+    if (fValue.rbReportLang == 1) {
       this.reportModel.Values.push(
         new ReportKeyValue('Name1', 'Daily Cash Book')
       );
-    }
-    else{
+    } else {
       this.reportModel.Values.push(
         new ReportKeyValue('Name1', 'Cash Book - Summary')
       );
     }
 
-
-    if(this.chbIsBankypeStatus==false)
-    {
-      this.reportModel.Values.push(
-        new ReportKeyValue('nFlag', '20')
-      );
+    if (this.chbIsBankypeStatus == false) {
+      this.reportModel.Values.push(new ReportKeyValue('nFlag', '20'));
+    } else {
+      this.reportModel.Values.push(new ReportKeyValue('nFlag', '10'));
     }
-    else{
-      this.reportModel.Values.push(
-        new ReportKeyValue('nFlag', '10')
-      );
-    }
-
-
-
   }
 
   public getReportToken = () => {
@@ -201,15 +171,12 @@ export class CashBookReportComponent implements OnInit, OnDestroy {
   };
 
   private setIframe = (x: any) => {
-
     var iFramePath = environment.reportUrl + 'id=' + x.id + '&token=' + x.token;
 
-    window.open(iFramePath,"_blank");
+    window.open(iFramePath, '_blank');
   };
 
-
-
-  exitPage(){
+  exitPage() {
     this.router.navigate(['accounting/']);
   }
 }

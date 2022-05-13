@@ -33,7 +33,7 @@
       <div class="col-md-5">
         <select
           disabled="IsTellerDisabled"
-          class="form-control"
+          class="form-control pt-0"
           formControlName="Teller"
           (change)="onChangeTeller($event)"
         >
@@ -75,7 +75,7 @@
       </div>
     </div>
 
-    <div class="buttons">
+    <div class="buttons mb-2">
       <button class="btn btn-success" (click)="getReportToken()">
         Preview/Print
       </button>

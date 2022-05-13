@@ -1,7 +1,7 @@
 <app-accounting-wrapper>
   <form [formGroup]='CollectorTransferForm'>
-      <div class="mx-auto border col-md-6 main-container">
-          <p class="mt-1 bg-dark title">
+      <div class="mx-auto border col-md-6">
+          <p class="bg-dark title">
             Collector Transfer From..........</p>
           <div class="form-row ml-0 mt-2 col-md-12">
               <label class="col-md-3 pr-0">Collector Code <span style="color: red;">*</span> :</label>
@@ -28,8 +28,8 @@
       </div>
 
 
-      <div class="mx-auto border col-md-6 main-container">
-        <p class="mt-1 bg-dark title">
+      <div class="mx-auto border col-md-6 mt-3">
+        <p class="bg-dark title">
           Collector Transfer To..............</p>
         <div class="form-row ml-0 mt-2 col-md-12">
             <label class="col-md-3 pr-0">Collector Code <span style="color: red;">*</span> :</label>
@@ -53,9 +53,9 @@
                 </select>
             </div>
       </div>
-      <div class="button d-flex ml-2 col-md-8">
+      <div class="buttons">
         <button class="ml-4 pl-5 btn btn-success mb-2" (click)="btnTransferClick()"> Transfer </button>
-        <button class="ml-2 btn btn-success mb-2" (click)="exitPage()"> Exit </button>
+        <!-- <button class="ml-2 btn btn-success mb-2" (click)="exitPage()"> Exit </button> -->
       </div>
     </div>
   </form>

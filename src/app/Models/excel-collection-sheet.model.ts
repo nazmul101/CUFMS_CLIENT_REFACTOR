@@ -24,5 +24,6 @@ export class ExcelSheetCollectionVerifyParam{
     ToDate?:string
     OptionId?:number
     UserId?:number
+    ChkOldMemNo?:boolean
     Data?:ExcelSheetCollectionDataModel[]
 }

@@ -41,7 +41,8 @@ export class ExcelCollectionSheetComponent implements OnInit,OnDestroy {
       UserId:new FormControl(''),
       UserCode:new FormControl(''),
       FromDate:new FormControl(),
-      ToDate:new FormControl()
+      ToDate:new FormControl(),
+      ChkOldMemNo:new FormControl(false)
     });
   }
 
