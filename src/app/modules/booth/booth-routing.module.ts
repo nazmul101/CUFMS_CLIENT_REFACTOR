@@ -17,6 +17,7 @@ import { AccountStatementReportComponent } from '../accounting/pages/reports/acc
 import { BoothJournalReportComponent } from '../accounting/pages/reports/booth-journal-report/booth-journal-report.component';
 import { BoothReceivedAndPaymentReportComponent } from '../accounting/pages/reports/booth-received-and-payment-report/booth-received-and-payment-report.component';
 import { LoanRecoveryReportComponent } from '../accounting/pages/reports/loan-recovery-report/loan-recovery-report.component';
+import { DepositDefaulterReportComponent } from '../accounting/pages/reports/deposit-defaulter-report/deposit-defaulter-report.component';
 
 const routes: Routes = [
   { path: '', component: BoothComponent },
@@ -70,6 +71,10 @@ const routes: Routes = [
   {
     path: 'loan-recovery-report',
     component: LoanRecoveryReportComponent,
+  },
+  {
+    path: 'deposit-defaulter-report',
+    component: DepositDefaulterReportComponent,
   },
 ];
 
