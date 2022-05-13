@@ -39,7 +39,7 @@ export class BackUpProcessComponent implements OnInit {
       this.spinner.hide();
       console.log(x);
       if(!x.Success){
-        this.toastr.error(x.Message);
+        alert(x.Message);
       }
       else{
         this.BackUpProcessForm.controls['ToAddress'].setValue(x.ToText);
@@ -87,10 +87,10 @@ export class BackUpProcessComponent implements OnInit {
   backupBtnClick(){
     this.backupProcess.setBackupProcess(this.BackUpProcessForm.value.ToAddress).pipe(first()).subscribe((x:any)=>{
       if(x==1){
-        this.toastr.success("Database Backup Sucessfully Done");
+        alert("Database Backup Sucessfully Done");
       }
       else{
-        this.toastr.error("Something went wrong!");
+        alert("Something went wrong!");
       }
     })
   }

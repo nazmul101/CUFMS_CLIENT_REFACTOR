@@ -1,9 +1,6 @@
 <app-accounting-wrapper>
-  <form
-    [formGroup]="coaReportForm"
-    class="mx-auto mt-1 mt-5 border col-md-7 main-container"
-  >
-    <p class="mt-1 bg-dark title">Chart Of Account Report</p>
+  <form [formGroup]="coaReportForm" class="mx-auto border col-md-7">
+    <p class="bg-dark title">Chart Of Account Report</p>
 
     <div class="form-group row">
       <div class="col-md-1">
@@ -22,7 +19,7 @@
       <div class="col-md-5">
         <select
           disabled="IsHeaderDisabled"
-          class="form-control"
+          class="form-control pt-0"
           formControlName="HeadId"
         >
           <option value="0">-Select-</option>
@@ -50,7 +47,7 @@
       <div class="col-md-5">
         <select
           disabled="IsMainHeaderDisabled"
-          class="form-control"
+          class="form-control pt-0"
           formControlName="MainHeadId"
         >
           <option value="0">-Select-</option>
@@ -81,7 +78,7 @@
       <div class="col-md-5">
         <select
           disabled="IsSubHeaderDisabled"
-          class="form-control"
+          class="form-control pt-0"
           formControlName="SubHeadId"
           (change)="onChangeSubHead($event)"
         >
@@ -99,7 +96,7 @@
     <div class="form-group row" *ngIf="selectedValue == '10106000'">
       <label class="col-md-3 col-form-label">Bank Account Type</label>
       <div class="col-md-3">
-        <select class="form-control" formControlName="BankAccountType">
+        <select class="form-control pt-0" formControlName="BankAccountType">
           <option value="0">-Select-</option>
           <option
             *ngFor="let item of inputHelpData.BankAccountType"

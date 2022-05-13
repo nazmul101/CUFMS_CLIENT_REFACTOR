@@ -31,7 +31,8 @@ import { UserModule, UserInfo } from 'src/app/Models/Common.model';
   styleUrls: ['./journal-report.component.css'],
 })
 export class JournalReportComponent implements OnInit, OnDestroy {
-  public inputHelpData: LoanReceivedReportInputHelp = new LoanReceivedReportInputHelp();
+  public inputHelpData: LoanReceivedReportInputHelp =
+    new LoanReceivedReportInputHelp();
   public inputHelpData2: JournalReportInputHelp = new JournalReportInputHelp();
   UserData: UserInfo;
   public accTypeClassData: AccClassDetails = new AccClassDetails();
@@ -179,7 +180,7 @@ export class JournalReportComponent implements OnInit, OnDestroy {
     } else if (value.length == 8) {
       selectedCode = collection.find((x) => x.Id == value);
     } else {
-      this.toastr.error('Invalid GL Code!', 'Error');
+      alert('Invalid GL Code!');
       this.LoanDisbursementForm.patchValue({
         AccType: 0,
         AccTypeCode: '',
@@ -212,8 +213,8 @@ export class JournalReportComponent implements OnInit, OnDestroy {
   }
 
   onChangeTrnTypeCode(event: any) {
-    let CollectorCodeId = this.LoanDisbursementForm.controls['TrnTypeCode']
-      .value;
+    let CollectorCodeId =
+      this.LoanDisbursementForm.controls['TrnTypeCode'].value;
     if (CollectorCodeId) {
       this.LoanDisbursementForm.patchValue({
         TrnType: this.getSelectedItemIDCollector(
@@ -232,7 +233,7 @@ export class JournalReportComponent implements OnInit, OnDestroy {
     if (selected != undefined) {
       return selected.Id;
     } else {
-      this.toastr.error('Invalid Trn.Type !', 'Error');
+      alert('Invalid Trn.Type !');
       this.LoanDisbursementForm.patchValue({
         TrnType: 0,
         TrnTypeCode: '',
@@ -284,7 +285,7 @@ export class JournalReportComponent implements OnInit, OnDestroy {
     if (selected != undefined) {
       return selected.Id;
     } else {
-      this.toastr.error('Invalid Trn.Mode !', 'Error');
+      alert('Invalid Trn.Mode !');
       this.LoanDisbursementForm.patchValue({
         TrnMode: 0,
         TrnModeCode: '',
@@ -381,7 +382,7 @@ export class JournalReportComponent implements OnInit, OnDestroy {
     if (selected != undefined) {
       return selected.Id;
     } else {
-      this.toastr.error('Invalid Teller !', 'Error');
+      alert('Invalid Teller !');
       this.LoanDisbursementForm.patchValue({
         Teller: 0,
         TellerCode: '',
@@ -657,56 +658,56 @@ export class JournalReportComponent implements OnInit, OnDestroy {
       !this.chbIsAllAccTypeStatus &&
       this.LoanDisbursementForm.controls['AccTypeCode'].value == ''
     ) {
-      this.toastr.warning('Please Select GL Code!');
+      alert('Please Select GL Code!');
       return;
     }
     if (
       !this.chbIsAllTrnTypeStatus &&
       this.LoanDisbursementForm.controls['TrnTypeCode'].value == ''
     ) {
-      this.toastr.warning('Please Select Trn.Type!');
+      alert('Please Select Trn.Type!');
       return;
     }
     if (
       !this.chbIsAllTrnModeStatus &&
       this.LoanDisbursementForm.controls['TrnModeCode'].value == ''
     ) {
-      this.toastr.warning('Please Select  Trn.Mode!');
+      alert('Please Select  Trn.Mode!');
       return;
     }
     if (
       !this.chbIsAllVchNoStatus &&
       this.LoanDisbursementForm.controls['VchNo'].value == ''
     ) {
-      this.toastr.warning('Please input Vch.No!');
+      alert('Please input Vch.No!');
       return;
     }
     if (
       !this.chbIsAllGenderStatus &&
       this.LoanDisbursementForm.controls['Gender'].value == '0'
     ) {
-      this.toastr.warning('Please Select Transaction!');
+      alert('Please Select Transaction!');
       return;
     }
     if (
       !this.chbIsAllTellerStatus &&
       this.LoanDisbursementForm.controls['TellerCode'].value == ''
     ) {
-      this.toastr.warning('Please Select  User Id!');
+      alert('Please Select  User Id!');
       return;
     }
     if (
       !this.chbIsAllNormalTransactionStatus &&
       this.LoanDisbursementForm.controls['NormalTransaction'].value == '0'
     ) {
-      this.toastr.warning('Please Select Normal Transaction!');
+      alert('Please Select Normal Transaction!');
       return;
     }
     if (
       !this.chbIsAllPurposeStatus &&
       this.LoanDisbursementForm.controls['PurposeCode'].value == ''
     ) {
-      this.toastr.warning('Please input Transaction Amount!');
+      alert('Please input Transaction Amount!');
       return;
     }
     this.spinner.show();
@@ -731,7 +732,6 @@ export class JournalReportComponent implements OnInit, OnDestroy {
 
   private setIframe = (x: any) => {
     var iFramePath = environment.reportUrl + 'id=' + x.id + '&token=' + x.token;
-
     window.open(iFramePath, '_blank');
   };
 }

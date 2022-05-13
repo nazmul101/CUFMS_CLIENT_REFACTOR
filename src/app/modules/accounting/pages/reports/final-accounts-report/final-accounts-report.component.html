@@ -1,46 +1,89 @@
 <app-accounting-wrapper>
-    <form [formGroup]="FinalAccountsReportForm" class="mx-auto mt-1 mt-5 border col-md-7 main-container">
-        <p class="mt-1 bg-dark title">GL Final Accounts Report</p>
+  <form [formGroup]="FinalAccountsReportForm" class="mx-auto border col-md-8">
+    <p class="bg-dark title">GL Final Accounts Report</p>
 
-        <div class="form-group row">
-            <label class="col-md-4 col-form-label">From date:</label>
-            <div class="col-md-3">
-                <input id="dateFormat" type="text" class="form-control" (ngModelChange)="applicationDateChange()" bsDatepicker formControlName="IssueFromDate" [bsConfig]="{ dateInputFormat: 'DD/MM/YYYY' }" autocomplete="off" />
-            </div>
-            <label class="col-md-2 col-form-label">To date:</label>
-            <div class="col-md-3">
-                <input id="dateFormat" type="text" class="form-control" (ngModelChange)="applicationDateChange2()" bsDatepicker formControlName="IssueToDate" [bsConfig]="{ dateInputFormat: 'DD/MM/YYYY' }" autocomplete="off" />
-            </div>
-        </div>
+    <div class="form-group row">
+      <label class="col-md-4 col-form-label">From date:</label>
+      <div class="col-md-3">
+        <input
+          id="dateFormat"
+          type="text"
+          class="form-control"
+          (ngModelChange)="applicationDateChange()"
+          bsDatepicker
+          formControlName="IssueFromDate"
+          [bsConfig]="{ dateInputFormat: 'DD/MM/YYYY' }"
+          autocomplete="off"
+        />
+      </div>
+      <label class="col-md-2 col-form-label">To date:</label>
+      <div class="col-md-3">
+        <input
+          id="dateFormat"
+          type="text"
+          class="form-control"
+          (ngModelChange)="applicationDateChange2()"
+          bsDatepicker
+          formControlName="IssueToDate"
+          [bsConfig]="{ dateInputFormat: 'DD/MM/YYYY' }"
+          autocomplete="off"
+        />
+      </div>
+    </div>
 
-        <div class="form-group row">
-            <div class="col-md-1">
-                <input type="radio" value="1" name="rbLayer" formControlName="rbLayer" (change)="onChangeLayer($event)"/>
-            </div>
+    <div class="form-group row">
+      <div class="col-md-1">
+        <input
+          type="radio"
+          value="1"
+          name="rbLayer"
+          formControlName="rbLayer"
+          (change)="onChangeLayer($event)"
+        />
+      </div>
 
-            <label class="col-md-2 col-form-label">1st Layer</label>
+      <label class="col-md-2 col-form-label">1st Layer</label>
 
-            <div class="col-md-1">
-                <input type="radio" value="2" name="rbLayer" formControlName="rbLayer" (change)="onChangeLayer($event)" />
-            </div>
+      <div class="col-md-1">
+        <input
+          type="radio"
+          value="2"
+          name="rbLayer"
+          formControlName="rbLayer"
+          (change)="onChangeLayer($event)"
+        />
+      </div>
 
-            <label class="col-md-2 col-form-label">2nd Layer</label>
+      <label class="col-md-2 col-form-label">2nd Layer</label>
 
-            <div class="col-md-1">
-                <input type="radio" value="3" name="rbLayer" formControlName="rbLayer" (change)="onChangeLayer($event)"/>
-            </div>
+      <div class="col-md-1">
+        <input
+          type="radio"
+          value="3"
+          name="rbLayer"
+          formControlName="rbLayer"
+          (change)="onChangeLayer($event)"
+        />
+      </div>
 
-            <label class="col-md-2 col-form-label">3rd Layer</label>
+      <label class="col-md-2 col-form-label">3rd Layer</label>
 
-            <div class="col-md-1">
-                <input type="radio" value="4" name="rbLayer" formControlName="rbLayer" (change)="onChangeLayer($event)"/>
-            </div>
+      <div class="col-md-1">
+        <input
+          type="radio"
+          value="4"
+          name="rbLayer"
+          formControlName="rbLayer"
+          (change)="onChangeLayer($event)"
+        />
+      </div>
 
-            <label class="col-md-2 col-form-label">4th Layer</label>
-        </div>
+      <label class="col-md-2 col-form-label">4th Layer</label>
+    </div>
 
-        <div class="form-group row">
-            <label for="blankCheckbox" class="col-sm-3 col-form-label">Show Zero ?</label
+    <div class="form-group row">
+      <label for="blankCheckbox" class="col-sm-3 col-form-label"
+        >Show Zero ?</label
       >
       <div class="col-md-3">
         <input
@@ -62,27 +105,46 @@
           formControlName="rbReportName"
         />
         <label class="col-md-8 col-form-label">Trial Balance</label>
-        </div>
-        </div>
+      </div>
+    </div>
 
-        <div class="form-group row">
-            <div class="col-md-12">
-                <input type="radio" class="form-check-input position-static ml-1 checkbox" value="2" name="rbReportName" formControlName="rbReportName" />
-                <label class="col-md-8 col-form-label"> Income and Expenditure</label>
-            </div>
-        </div>
+    <div class="form-group row">
+      <div class="col-md-12">
+        <input
+          type="radio"
+          class="form-check-input position-static ml-1 checkbox"
+          value="2"
+          name="rbReportName"
+          formControlName="rbReportName"
+        />
+        <label class="col-md-8 col-form-label"> Income and Expenditure</label>
+      </div>
+    </div>
 
-        <div class="form-group row">
-            <div class="col-md-12">
-                <input type="radio" class="form-check-input position-static ml-1 checkbox" value="3" name="rbReportName" formControlName="rbReportName" />
-                <label class="col-md-8 col-form-label">Balance Sheet</label>
-            </div>
-        </div>
+    <div class="form-group row">
+      <div class="col-md-12">
+        <input
+          type="radio"
+          class="form-check-input position-static ml-1 checkbox"
+          value="3"
+          name="rbReportName"
+          formControlName="rbReportName"
+        />
+        <label class="col-md-8 col-form-label">Balance Sheet</label>
+      </div>
+    </div>
 
-        <div class="form-group row">
-            <div class="col-md-12">
-                <input type="radio" class="form-check-input position-static ml-1 checkbox" value="4" name="rbReportName" formControlName="rbReportName" />
-                <label class="col-md-8 col-form-label">Trial Balance (Without Layer)</label
+    <div class="form-group row">
+      <div class="col-md-12">
+        <input
+          type="radio"
+          class="form-check-input position-static ml-1 checkbox"
+          value="4"
+          name="rbReportName"
+          formControlName="rbReportName"
+        />
+        <label class="col-md-8 col-form-label"
+          >Trial Balance (Without Layer)</label
         >
       </div>
     </div>
@@ -105,173 +167,199 @@
             </div>
         </div> -->
 
-        <div class="buttons col-md-9 mx-auto">
-            <button class="btn btn-success ml-3" (click)="getReportToken()">
+    <div class="buttons mb-2">
+      <button class="btn btn-success" (click)="getReportToken()">
         Preview/Print
       </button>
-            <button *ngIf=" " class="btn btn-info ml-3" (click)="GoBack()">
+      <button *ngIf="" class="btn btn-info ml-3" (click)="GoBack()">
         Back
       </button>
-            <button *ngIf="showGridbutton" class="btn btn-info ml-3" (click)="ShowGrid()">GridView</button>
-        </div>
-    </form>
-
-    <!-- region selected items tables start -->
-    <div *ngIf="selectedGrid1DataList.length != 0 && showGrid1selected" class="mx-auto mt-1 mt-5 col-md-10 set-height2">
-        <table id="Data">
-            <tr>
-                <th>Code</th>
-                <th>Description</th>
-                <th>Opening Balance</th>
-                <th>Debit</th>
-                <th>Credit</th>
-                <th>Closing Balance</th>
-            </tr>
-            <tr *ngFor="let item of selectedGrid1DataList">
-                <td class="text-center">{{ item.GLAccNo }}</td>
-                <td class="text-left">{{ item.GLAccDesc }}</td>
-                <td class="text-left">{{ item.GLOpBal }}</td>
-                <td class="text-left">{{ item.GLDrSum }}</td>
-                <td class="text-left">{{ item.GLCrSum }}</td>
-                <td class="text-left">{{ item.GLClBal }}</td>
-            </tr>
-        </table>
+      <button
+        *ngIf="showGridbutton"
+        class="btn btn-info ml-3"
+        (click)="ShowGrid()"
+      >
+        GridView
+      </button>
     </div>
+  </form>
 
-    <div *ngIf="selectedGrid2DataList.length != 0 && showGrid2selected" class="mx-auto mt-1 mt-5 col-md-10 set-height2">
-        <table id="Data">
-            <tr>
-                <th>Code</th>
-                <th>Description</th>
-                <th>Opening Balance</th>
-                <th>Debit</th>
-                <th>Credit</th>
-                <th>Closing Balance</th>
-            </tr>
-            <tr *ngFor="let item of selectedGrid2DataList">
-                <td class="text-center">{{ item.GLAccNo }}</td>
-                <td class="text-left">{{ item.GLAccDesc }}</td>
-                <td class="text-left">{{ item.GLOpBal }}</td>
-                <td class="text-left">{{ item.GLDrSum }}</td>
-                <td class="text-left">{{ item.GLCrSum }}</td>
-                <td class="text-left">{{ item.GLClBal }}</td>
-            </tr>
-        </table>
-    </div>
+  <!-- region selected items tables start -->
+  <div
+    *ngIf="selectedGrid1DataList.length != 0 && showGrid1selected"
+    class="mx-auto mt-1 mt-5 col-md-8 set-height2"
+  >
+    <table id="Data">
+      <tr>
+        <th>Code</th>
+        <th>Description</th>
+        <th>Opening Balance</th>
+        <th>Debit</th>
+        <th>Credit</th>
+        <th>Closing Balance</th>
+      </tr>
+      <tr *ngFor="let item of selectedGrid1DataList">
+        <td class="text-center">{{ item.GLAccNo }}</td>
+        <td class="text-left">{{ item.GLAccDesc }}</td>
+        <td class="text-left">{{ item.GLOpBal }}</td>
+        <td class="text-left">{{ item.GLDrSum }}</td>
+        <td class="text-left">{{ item.GLCrSum }}</td>
+        <td class="text-left">{{ item.GLClBal }}</td>
+      </tr>
+    </table>
+  </div>
 
-    <div *ngIf="selectedGrid3DataList.length != 0 && showGrid3selected" class="mx-auto mt-1 mt-5 col-md-10 set-height2">
-        <table id="Data">
-            <tr>
-                <th>Code</th>
-                <th>Description</th>
-                <th>Opening Balance</th>
-                <th>Debit</th>
-                <th>Credit</th>
-                <th>Closing Balance</th>
-            </tr>
-            <tr *ngFor="let item of selectedGrid3DataList">
-                <td class="text-center">{{ item.GLAccNo }}</td>
-                <td class="text-left">{{ item.GLAccDesc }}</td>
-                <td class="text-left">{{ item.GLOpBal }}</td>
-                <td class="text-left">{{ item.GLDrSum }}</td>
-                <td class="text-left">{{ item.GLCrSum }}</td>
-                <td class="text-left">{{ item.GLClBal }}</td>
-            </tr>
-        </table>
-    </div>
+  <div
+    *ngIf="selectedGrid2DataList.length != 0 && showGrid2selected"
+    class="mx-auto mt-1 mt-5 col-md-8 set-height2"
+  >
+    <table id="Data">
+      <tr>
+        <th>Code</th>
+        <th>Description</th>
+        <th>Opening Balance</th>
+        <th>Debit</th>
+        <th>Credit</th>
+        <th>Closing Balance</th>
+      </tr>
+      <tr *ngFor="let item of selectedGrid2DataList">
+        <td class="text-center">{{ item.GLAccNo }}</td>
+        <td class="text-left">{{ item.GLAccDesc }}</td>
+        <td class="text-left">{{ item.GLOpBal }}</td>
+        <td class="text-left">{{ item.GLDrSum }}</td>
+        <td class="text-left">{{ item.GLCrSum }}</td>
+        <td class="text-left">{{ item.GLClBal }}</td>
+      </tr>
+    </table>
+  </div>
 
-    <!-- region selected items tables end -->
+  <div
+    *ngIf="selectedGrid3DataList.length != 0 && showGrid3selected"
+    class="mx-auto mt-1 mt-5 col-md-8 set-height2"
+  >
+    <table id="Data">
+      <tr>
+        <th>Code</th>
+        <th>Description</th>
+        <th>Opening Balance</th>
+        <th>Debit</th>
+        <th>Credit</th>
+        <th>Closing Balance</th>
+      </tr>
+      <tr *ngFor="let item of selectedGrid3DataList">
+        <td class="text-center">{{ item.GLAccNo }}</td>
+        <td class="text-left">{{ item.GLAccDesc }}</td>
+        <td class="text-left">{{ item.GLOpBal }}</td>
+        <td class="text-left">{{ item.GLDrSum }}</td>
+        <td class="text-left">{{ item.GLCrSum }}</td>
+        <td class="text-left">{{ item.GLClBal }}</td>
+      </tr>
+    </table>
+  </div>
 
-    <div *ngIf="Grid1DataList.length != 0 && showGrid1" class="mx-auto mt-1 mt-5 col-md-10 set-height">
-        <table id="Data">
-            <tr>
-                <th>Code</th>
-                <th>Description</th>
-                <th>Opening Balance</th>
-                <th>Debit</th>
-                <th>Credit</th>
-                <th>Closing Balance</th>
-                <th>Action</th>
-            </tr>
-            <tr *ngFor="let item of Grid1DataList">
-                <td class="text-center">{{ item.GLAccNo }}</td>
-                <td class="text-left">{{ item.GLAccDesc }}</td>
-                <td class="text-left">{{ item.GLOpBal }}</td>
-                <td class="text-left">{{ item.GLDrSum }}</td>
-                <td class="text-left">{{ item.GLCrSum }}</td>
-                <td class="text-left">{{ item.GLClBal }}</td>
-                <td><button (click)="ShowGrid2(item)">Select</button></td>
-            </tr>
-        </table>
-    </div>
+  <!-- region selected items tables end -->
 
-    <div *ngIf="Grid2DataList.length != 0 && showGrid2" class="mx-auto mt-1 mt-5 col-md-10 set-height">
-        <table id="Data">
-            <tr>
-                <th>Code</th>
-                <th>Description</th>
-                <th>Opening Balance</th>
-                <th>Debit</th>
-                <th>Credit</th>
-                <th>Closing Balance</th>
-                <th>Action</th>
-            </tr>
-            <tr *ngFor="let item of Grid2DataList">
-                <td class="text-center">{{ item.GLAccNo }}</td>
-                <td class="text-left">{{ item.GLAccDesc }}</td>
-                <td class="text-left">{{ item.GLOpBal }}</td>
-                <td class="text-left">{{ item.GLDrSum }}</td>
-                <td class="text-left">{{ item.GLCrSum }}</td>
-                <td class="text-left">{{ item.GLClBal }}</td>
-                <td><button (click)="ShowGrid3(item)">Select</button></td>
-            </tr>
-        </table>
-    </div>
+  <div
+    *ngIf="Grid1DataList.length != 0 && showGrid1"
+    class="mx-auto mt-1 mt-5 col-md-8 set-height"
+  >
+    <table id="Data">
+      <tr>
+        <th>Code</th>
+        <th>Description</th>
+        <th>Opening Balance</th>
+        <th>Debit</th>
+        <th>Credit</th>
+        <th>Closing Balance</th>
+        <th>Action</th>
+      </tr>
+      <tr *ngFor="let item of Grid1DataList">
+        <td class="text-center">{{ item.GLAccNo }}</td>
+        <td class="text-left">{{ item.GLAccDesc }}</td>
+        <td class="text-left">{{ item.GLOpBal }}</td>
+        <td class="text-left">{{ item.GLDrSum }}</td>
+        <td class="text-left">{{ item.GLCrSum }}</td>
+        <td class="text-left">{{ item.GLClBal }}</td>
+        <td><button (click)="ShowGrid2(item)">Select</button></td>
+      </tr>
+    </table>
+  </div>
 
-    <div *ngIf="Grid3DataList.length != 0 && showGrid3" class="mx-auto mt-1 mt-5 col-md-10 set-height">
-        <table id="Data">
-            <tr>
-                <th>Code</th>
-                <th>Description</th>
-                <th>Opening Balance</th>
-                <th>Debit</th>
-                <th>Credit</th>
-                <th>Closing Balance</th>
-                <th>Action</th>
-            </tr>
-            <tr *ngFor="let item of Grid3DataList">
-                <td class="text-center">{{ item.GLAccNo }}</td>
-                <td class="text-left">{{ item.GLAccDesc }}</td>
-                <td class="text-left">{{ item.GLOpBal }}</td>
-                <td class="text-left">{{ item.GLDrSum }}</td>
-                <td class="text-left">{{ item.GLCrSum }}</td>
-                <td class="text-left">{{ item.GLClBal }}</td>
-                <td><button (click)="ShowGrid4(item)">Statement</button></td>
-            </tr>
-        </table>
-    </div>
+  <div
+    *ngIf="Grid2DataList.length != 0 && showGrid2"
+    class="mx-auto mt-1 mt-5 col-md-8 set-height"
+  >
+    <table id="Data">
+      <tr>
+        <th>Code</th>
+        <th>Description</th>
+        <th>Opening Balance</th>
+        <th>Debit</th>
+        <th>Credit</th>
+        <th>Closing Balance</th>
+        <th>Action</th>
+      </tr>
+      <tr *ngFor="let item of Grid2DataList">
+        <td class="text-center">{{ item.GLAccNo }}</td>
+        <td class="text-left">{{ item.GLAccDesc }}</td>
+        <td class="text-left">{{ item.GLOpBal }}</td>
+        <td class="text-left">{{ item.GLDrSum }}</td>
+        <td class="text-left">{{ item.GLCrSum }}</td>
+        <td class="text-left">{{ item.GLClBal }}</td>
+        <td><button (click)="ShowGrid3(item)">Select</button></td>
+      </tr>
+    </table>
+  </div>
 
-    <div *ngIf="Grid4DataList.length != 0 && showGrid4" class="mx-auto mt-1 mt-5 col-md-10 set-height">
-        <table id="Data">
-            <tr>
-                <th>TrnDate</th>
-                <th>Vch.No.</th>
-                <th>Description</th>
-                <th>Debit</th>
-                <th>Credit</th>
-                <th>Balance</th>
-            </tr>
-            <tr *ngFor="let item of Grid4DataList">
-                <td class="text-center">{{ item.TrnDate }}</td>
-                <td class="text-left">{{ item.VchNo }}</td>
-                <td class="text-left">{{ item.TrnDesc }}</td>
-                <td class="text-left">{{ item.GLDebitAmt }}</td>
-                <td class="text-left">{{ item.GLCreditAmt }}</td>
-                <td class="text-left">{{ item.GLClosingBal }}</td>
-            </tr>
-        </table>
-    </div>
+  <div
+    *ngIf="Grid3DataList.length != 0 && showGrid3"
+    class="mx-auto mt-1 mt-5 col-md-8 set-height"
+  >
+    <table id="Data">
+      <tr>
+        <th>Code</th>
+        <th>Description</th>
+        <th>Opening Balance</th>
+        <th>Debit</th>
+        <th>Credit</th>
+        <th>Closing Balance</th>
+        <th>Action</th>
+      </tr>
+      <tr *ngFor="let item of Grid3DataList">
+        <td class="text-center">{{ item.GLAccNo }}</td>
+        <td class="text-left">{{ item.GLAccDesc }}</td>
+        <td class="text-left">{{ item.GLOpBal }}</td>
+        <td class="text-left">{{ item.GLDrSum }}</td>
+        <td class="text-left">{{ item.GLCrSum }}</td>
+        <td class="text-left">{{ item.GLClBal }}</td>
+        <td><button (click)="ShowGrid4(item)">Statement</button></td>
+      </tr>
+    </table>
+  </div>
 
-    <!-- class="holds-the-iframe" -->
+  <div
+    *ngIf="Grid4DataList.length != 0 && showGrid4"
+    class="mx-auto mt-1 mt-5 col-md-8 set-height"
+  >
+    <table id="Data">
+      <tr>
+        <th>TrnDate</th>
+        <th>Vch.No.</th>
+        <th>Description</th>
+        <th>Debit</th>
+        <th>Credit</th>
+        <th>Balance</th>
+      </tr>
+      <tr *ngFor="let item of Grid4DataList">
+        <td class="text-center">{{ item.TrnDate }}</td>
+        <td class="text-left">{{ item.VchNo }}</td>
+        <td class="text-left">{{ item.TrnDesc }}</td>
+        <td class="text-left">{{ item.GLDebitAmt }}</td>
+        <td class="text-left">{{ item.GLCreditAmt }}</td>
+        <td class="text-left">{{ item.GLClosingBal }}</td>
+      </tr>
+    </table>
+  </div>
 
+  <!-- class="holds-the-iframe" -->
 </app-accounting-wrapper>
