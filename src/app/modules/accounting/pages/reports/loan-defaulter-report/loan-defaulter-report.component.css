@@ -91,3 +91,21 @@ input[type="radio"] {
     }
 }
 
+
+button#btn1 {
+    margin-left: 1rem !important;
+    width: 8rem !important;
+}
+button#btn2 {
+  
+    width: 8rem !important;
+}
+button#btn3 {
+
+    width: 8rem !important;
+}
+button#btn4 {
+
+    width: 8rem !important;
+}
+

@@ -180,6 +180,7 @@ import { AuditReportsComponent } from './pages/reports/audit-reports/audit-repor
 import { BoothCsVoucherWiseTransactionReportComponent } from './pages/reports/booth-cs-voucher-wise-transaction-report/booth-cs-voucher-wise-transaction-report.component';
 import { BoothJournalReportComponent } from './pages/reports/booth-journal-report/booth-journal-report.component';
 import { BoothReceivedAndPaymentReportComponent } from './pages/reports/booth-received-and-payment-report/booth-received-and-payment-report.component';
+import { StrengthAnalysisReportComponent } from './pages/reports/strength-analysis-report/strength-analysis-report.component';
 import { SavenDaysWithdrawalNoticeComponent } from './pages/saven-days-withdrawal-notice/saven-days-withdrawal-notice.component';
 import { ExcelCollectionSheetComponent } from './pages/excel-collection-sheet/excel-collection-sheet.component';
 import { CollectorTransferComponent } from './pages/collector-transfer/collector-transfer.component';
@@ -362,6 +363,7 @@ import { CollectorTransferComponent } from './pages/collector-transfer/collector
     BoothCsVoucherWiseTransactionReportComponent,
     BoothJournalReportComponent,
     BoothReceivedAndPaymentReportComponent,
+    StrengthAnalysisReportComponent,
     SavenDaysWithdrawalNoticeComponent,
     ExcelCollectionSheetComponent,
     CollectorTransferComponent,

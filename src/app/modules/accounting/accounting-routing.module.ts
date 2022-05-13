@@ -153,6 +153,7 @@ import { YeGlTrialBalanceReportComponent } from './pages/reports/ye-gl-trial-bal
 import { MonthlyMonitoringReportComponent } from './pages/reports/monthly-monitoring-report/monthly-monitoring-report.component';
 import { SavenDaysWithdrawalNoticeComponent } from './pages/saven-days-withdrawal-notice/saven-days-withdrawal-notice.component';
 import { AuditReportsComponent } from './pages/reports/audit-reports/audit-reports.component';
+import { StrengthAnalysisReportComponent } from './pages/reports/strength-analysis-report/strength-analysis-report.component';
 import { ExcelCollectionSheetComponent } from './pages/excel-collection-sheet/excel-collection-sheet.component';
 import { CollectorTransferComponent } from './pages/collector-transfer/collector-transfer.component';
 
@@ -696,7 +697,11 @@ const routes: Routes = [
     component: AuditReportsComponent,
   },
   {
-    path: 'collector-transfer',
+    path: 'strength-analysis-report',
+    component: StrengthAnalysisReportComponent,
+  },
+  
+  { path: 'collector-transfer',
     component: CollectorTransferComponent,
   },
 

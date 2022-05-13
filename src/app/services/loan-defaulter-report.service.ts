@@ -16,5 +16,22 @@ export class LoanDefaulterReportService
       public GetMemberName(data:any){
         return this.httpClient.get(createUrl(`Reports/LoanDefaulterReport/GetMemberName?MemNo=`+data));
       }
+
+      public GetAccDesc(data:any){
+        return this.httpClient.get(createUrl(`Reports/LoanDefaulterReport/GetAccDescName?AccNo=`+data));
+      }
+
+      public GenerateInfo(data:any)
+      {
+        
+        return this.httpClient.post(createUrl(`Reports/LoanDefaulterReport/InsertInformation`),data);
+      }
+
+      public ViewTableInfo(){
+        return this.httpClient.get(createUrl(`Reports/LoanDefaulterReport/GetViewInfo`));
+      }
+
+      
+
  
 }

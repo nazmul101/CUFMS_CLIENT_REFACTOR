@@ -30,6 +30,7 @@
           </option>
         </select>
       </div>
+      <label class="col-md-2 col-form-label" >{{AccDsc.AccTypeModeDesc}}</label>
     </div>
 
     <div class="form-group row">
@@ -42,6 +43,7 @@
           value="0"
           formControlName="CollectorChb"
           (change)="CollectorChbChange()"
+          [(ngModel)]="chbIsCollectorTypeStatus"
         />
       </div>
       <label class="col-md-3 col-form-label">All Collector Code </label>
@@ -82,6 +84,7 @@
           value="0"
           formControlName="GroupChb"
           (change)="GroupDDlChb()"
+          [(ngModel)]="chbIsGroupTypeStatus"
         />
       </div>
       <label class="col-md-3 col-form-label">All Group No.</label>
@@ -120,6 +123,7 @@
           type="checkbox"
           id="AllMemberNoChb"
           value="0"
+          [(ngModel)]="chbIsMemberTypeStatus"
           formControlName="AllMemberNoChb"
         />
       </div>
@@ -134,7 +138,49 @@
           (focusout)="MemNumberInput()"
         />
       </div>
-      <label class="col-md-3 col-form-label"></label>
+      <label class="col-md-3 col-form-label">{{MemName.MemName}}</label>
+    </div>
+
+
+    <div class="form-group row">
+      <div class="col-md-1">
+
+      </div>
+      <label class="col-md-3 col-form-label">Month Of </label>
+
+
+      <div class="col-md-3">
+        <select
+          class="form-control"
+          formControlName="AllMonthDdl"
+        >
+          <option value="0">-Select-</option>
+          <option
+            *ngFor="let item of pageLoadModel.AllMonthDropdown"
+            [value]="item.Id"
+          >
+            {{ item.Description }}
+          </option>
+        </select>
+      </div>
+
+
+
+      <div class="col-md-3">
+        <select
+          class="form-control"
+          formControlName="AllYearDdl"
+        >
+          <option value="0">-Select-</option>
+          <option
+            *ngFor="let item of pageLoadModel.AllYearDropdown"
+            [value]="item.Id"
+          >
+            {{ item.Description }}
+          </option>
+        </select>
+      </div>
+
     </div>
 
     <div class="form-group row">
@@ -145,6 +191,7 @@
           type="checkbox"
           id="SurityMemberChb"
           value="0"
+          [(ngModel)]="chbIsSurityMemberTypeStatus"
           formControlName="SurityMemberChb"
         />
       </div>
@@ -159,13 +206,14 @@
           value="0"
           name="LoanInfoRb"
           formControlName="LoanInfoRb"
+          (ngModelChange)="RadioButtonChange($event)"
         />
       </div>
 
       <label class="col-md-3 col-form-label"
         >Input Defaulter No. of Period
       </label>
-      <div class="col-md-2">
+      <div class="col-md-2"  *ngIf="fromFieldHide">
         <input
           type="text"
           class="form-control"
@@ -174,8 +222,8 @@
           name="DefaulterInputFrom"
         />
       </div>
-      <label class="col-md-2 col-form-label">To </label>
-      <div class="col-md-2">
+      <label class="col-md-2 col-form-label" *ngIf="fromFieldHide">To </label>
+      <div class="col-md-2" *ngIf="fromFieldHide">
         <input
           type="text"
           class="form-control"
@@ -193,6 +241,7 @@
           value="1"
           name="LoanInfoRb"
           formControlName="LoanInfoRb"
+          (ngModelChange)="RadioButtonChange($event)"
         />
       </div>
 
@@ -200,12 +249,87 @@
     </div>
 
     <div class="buttons mb-2">
-        <button class="btn btn-primary" id="btn1" (click)="getReportToken()">
+
+      <button class="btn btn-warning ml-2" id="btn4" (click)="GenerateReport()">
+        Generate
+      </button>
+        <button class="btn btn-primary" id="btn1" (click)="ViewTableData()">
           View
         </button>
         <button class="btn btn-success ml-2" id="btn2" (click)="getReportToken()">
           Print
         </button>
+
+        <button class="btn btn-danger ml-2" id="btn3" (click)="exitPage()">
+          Exit
+        </button>
     </div>
+
+
+
+    <!-- *ngIf="checked"
+    *ngIf="ViewDataList.length != 0" -->
+
+    <span *ngIf="checked">
+      <div  class="mx-auto mt-1 col-md-12 set-height">
+        <table id="Data">
+          <tr>
+            <th>Action</th>
+            <th>Member</th>
+            <th>AccNo</th>
+            <th>Name</th>
+            <th>Due No.</th>
+
+            <th>Due Princ.Amt.</th>
+            <th>Due Int.Amt.</th>
+            <th>Sanc.Amt.</th>
+            <th>Int.Rate</th>
+            <th>No.Instl.</th>
+            <th>Outs.Bal.</th>
+         
+
+          </tr>
+          <tr *ngFor="let item of ViewDataList; let i = index">
+            <td class="text-center">
+             <button class="btn btn-success ml-2">Details</button>
+            </td>
+            <td>
+              {{ item.MemNo }}
+            </td>
+            <td>
+              {{ item.AccNo }}
+            </td>
+            <td>
+              {{ item.MemName }}
+            </td>
+            <td>
+              {{ item.DueNoInstl }}
+            </td>
+
+
+            <td>
+              {{ item.DuePrincAmt }}
+            </td>
+            <td>
+              {{ item.DueIntAmt }}
+            </td>
+            <td>
+              {{ item.AccLoanSancAmt }}
+            </td>
+            <td>
+              {{ item.AccIntRate }}
+            </td>
+
+            <td>
+              {{ item.AccNoInstl }}
+            </td>
+            <td>
+              {{ item.AccBalance }}
+            </td>
+
+          </tr>
+        </table>
+      </div>
+    </span>
   </form>
 </app-accounting-wrapper>

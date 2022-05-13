@@ -1,6 +1,9 @@
 <app-accounting-wrapper>
-  <form [formGroup]="ReceivedAndPaymentForm" class="mx-auto border col-md-7">
-    <p class="bg-dark title">Received and Payment Report</p>
+  <form
+    [formGroup]="ReceivedAndPaymentForm"
+    class="mx-auto mt-1 mt-5 border col-md-7 main-container"
+  >
+    <p class="mt-1 bg-dark title">Received and Payment Report</p>
     <div class="form-group row">
       <label class="col-md-2 col-form-label">From Date :</label>
       <div class="col-md-2">
@@ -33,11 +36,11 @@
       <div class="col-md-1">
         <input
           class="form-check-input checkbox"
-          
           type="checkbox"
           id="IsZeroCheckbox"
           value="0"
           formControlName="IsZero"
+          [(ngModel)]="chbIsZeroStatus"
         />
       </div>
       <!-- style="margin-left: 0.6rem" -->
@@ -80,6 +83,7 @@
           id="IsZeroCheckbox"
           value="0"
           formControlName="CashAndHandControl"
+          [(ngModel)]="chbIsBankypeStatus"
         />
       </div>
       <!-- style="margin-left: 0.6rem" -->
@@ -87,13 +91,13 @@
     </div>
 
     <div class="buttons">
-      <button class="btn btn-success" (click)="getReportToken()">
-        Preview/Print
-      </button>
-
-      <!-- <button class="btn btn-danger" (click)="exitPage()">
-                    Exit
-                  </button> -->
+      <div>
+        <button class="btn btn-success" (click)="getReportToken()">
+          Preview/Print
+        </button>
+<!-- 
+        <button class="btn btn-danger" (click)="exitPage()">Exit</button> --> 
+      </div>
     </div>
   </form>
 </app-accounting-wrapper>
