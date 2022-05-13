@@ -26,5 +26,15 @@ export class SevenDaysWithdrwalNoticeService {
       this.apiAction + `MemberName?MemNo=${MemNo}`
     );
   }
-  
+
+  public GetAccList(MemNo:number) {
+    return this.httpClient.get<any>(
+      this.apiAction + `AccList?MemNo=${MemNo}`
+    );
+  }
+  public GetNoticeList(AccNo:number) {
+    return this.httpClient.get<any>(
+      this.apiAction + `NoticeList?MemNo=${AccNo}`
+    );
+  }
 }

@@ -5,18 +5,45 @@
             <div class="form-row">
                 <label class="col-md-2 col-form-label">Member No:</label>
                 <div class="form-group col-md-5">
-                    <input type="text" class="form-control" id="MemberNo" formControlName="MemberNo" name="MemberNo" (change)="MemberHandler()"/>
+                    <input type="text" class="form-control" id="MemberNo" formControlName="MemberNo" name="MemberNo"
+                        (change)="MemberHandler()" />
                 </div>
                 <div class="form-group col-md-4">
                     <p>{{MemberData?.MemberName}}</p>
                 </div>
             </div>
-            
+
             <div class="buttons mb-2">
-                <button type="button" class="btn ml-5">
+                <button type="button" class="btn ml-5" (click)="SubmitHandler()">
                     Submit
                 </button>
             </div>
+        </div>
+        <div *ngIf="AccList?.length > 0" class="mx-auto mt-1 col-md-6 ">
+            <table id="Data">
+                <tr>
+
+                    <th>Select</th>
+                    <th>Account Type</th>
+                    <th>Account No.</th>
+                    <th>Account Balance</th>
+                    <th>MemNo</th>
+                    <th>Acc Type</th>
+                    <th>ID</th>
+                </tr>
+                <tr *ngFor="let item of AccList">
+                    <td>
+                        <Input [checked]="item.CheckMark" type="checkbox" class="checkBtnSize"
+                            (change)="checkHandler(item)" />
+                    </td>
+                    <td>{{ item.AccTypeDescription }}</td>
+                    <td>{{ item.AccNo }}</td>
+                    <td>{{ item.AccBalance }}</td>
+                    <td>{{ item.MemNo }}</td>
+                    <td>{{ item.AccType }}</td>
+                    <td>{{ item.Id }}</td>
+                </tr>
+            </table>
         </div>
         <div class="mx-auto mt-3 border col-md-7 pt-2 pb-2">
             <div class="form-row">
@@ -34,25 +61,26 @@
                 <label class="col-md-2 col-form-label" for="ChangeStatus">Withdrawal Date:</label>
                 <div class="col-md-4">
                     <input id="dateFormat" type="text" placeholder="DD/MM/YYYY" class="form-control" bsDatepicker
-                        formControlName="WithdrawalDate" [bsConfig]="{ dateInputFormat: 'DD/MM/YYYY' }" autocomplete="off">
+                        formControlName="WithdrawalDate" [bsConfig]="{ dateInputFormat: 'DD/MM/YYYY' }"
+                        autocomplete="off">
                 </div>
             </div>
             <div class="form-row">
                 <label class="col-md-2 col-form-label offset-md-6">Note :</label>
                 <div class="form-group col-md-4">
-                    <input type="text" class="form-control"  formControlName="Note" />
+                    <input type="text" class="form-control" formControlName="Note" />
                 </div>
             </div>
             <div class="form-row">
                 <label class="col-md-2 col-form-label offset-md-6">Notice Status :</label>
                 <div class="form-group col-md-4">
-                    <input type="text" class="form-control"  formControlName="NoticeStatus" disabled/>
+                    <input type="text" class="form-control" formControlName="NoticeStatus" disabled />
                 </div>
             </div>
             <div class="form-row">
                 <label class="col-md-2 col-form-label offset-md-6">Status Date :</label>
                 <div class="form-group col-md-4">
-                    <input type="text" class="form-control"  formControlName="StatusDate" disabled/>
+                    <input type="text" class="form-control" formControlName="StatusDate" disabled />
                 </div>
             </div>
             <div class="buttons mb-2">
@@ -64,5 +92,32 @@
                 </button>
             </div>
         </div>
+        <div *ngIf="NoticeList?.length > 0" class="mx-auto mt-1 col-md-6 ">
+            <table id="Data">
+                <tr>
+
+                    <th>Select</th>
+                    <th>Account Type</th>
+                    <th>Account No.</th>
+                    <th>Account Balance</th>
+                    <th>MemNo</th>
+                    <th>Acc Type</th>
+                    <th>ID</th>
+                </tr>
+                <tr *ngFor="let item of NoticeList">
+                    <td>Edit</td>
+                    <td>{{ item.AccTypeDescription }}</td>
+                    <td>{{ item.AccNo }}</td>
+                    <td>{{ item.AccBalance }}</td>
+                    <td>{{ item.MemNo }}</td>
+                    <td>{{ item.AccType }}</td>
+                    <td>{{ item.Id }}</td>
+                </tr>
+            </table>
+        </div>
+        <div class="mx-auto col-md-3">
+            <p class="title" *ngIf="ShowNoticeMessage">Empty Notice Information</p>
+        </div>
+
     </form>
 </app-accounting-wrapper>

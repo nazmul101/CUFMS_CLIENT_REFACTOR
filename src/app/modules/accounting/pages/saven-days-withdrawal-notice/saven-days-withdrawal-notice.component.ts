@@ -16,9 +16,16 @@ import { SevenDaysWithdrwalNoticeService } from 'src/app/services/seven-days-wit
 export class SavenDaysWithdrawalNoticeComponent implements OnInit {
   SevenDaysWithdrawalForm: FormGroup;
   commonData: IApplicationCommonModel;
-  MemberData:any = {}
+  MemberData: any = {};
+  AccList: any = [];
+  NoticeList: any = [];
+  ShowNoticeMessage:boolean = false;
   private destroy$: Subject<void> = new Subject<void>();
-  constructor(private store: Store,private spinner: NgxSpinnerService,private pService: SevenDaysWithdrwalNoticeService,) {}
+  constructor(
+    private store: Store,
+    private spinner: NgxSpinnerService,
+    private pService: SevenDaysWithdrwalNoticeService
+  ) {}
 
   ngOnInit(): void {
     this.initializeForm();
@@ -51,18 +58,64 @@ export class SavenDaysWithdrawalNoticeComponent implements OnInit {
     });
   }
 
-  MemberHandler(){
-    console.log('====',this.SevenDaysWithdrawalForm.controls["MemberNo"].value)
+  MemberHandler() {
     this.spinner.show();
     this.pService
-      .GetMemNo(+this.SevenDaysWithdrawalForm.controls["MemberNo"].value)
+      .GetMemNo(+this.SevenDaysWithdrawalForm.value.MemberNo)
       .pipe(takeUntil(this.destroy$))
-      .subscribe((data) => {
-        this.MemberData = data;
-        this.spinner.hide();
-      },err=>{
-        this.spinner.hide();
-        alert(err);
-      });
+      .subscribe(
+        (data) => {
+          this.MemberData = data;
+          this.spinner.hide();
+        },
+        (err) => {
+          this.spinner.hide();
+          alert(err);
+        }
+      );
+  }
+  SubmitHandler() {
+    if (!this.SevenDaysWithdrawalForm.value.MemberNo) {
+      alert('Input Member No.');
+      return;
+    }
+    this.spinner.show();
+    this.pService
+      .GetAccList(+this.SevenDaysWithdrawalForm.value.MemberNo)
+      .pipe(takeUntil(this.destroy$))
+      .subscribe(
+        (data) => {
+          this.AccList = data;
+          this.spinner.hide();
+        },
+        (err) => {
+          this.spinner.hide();
+          alert(err);
+        }
+      );
+  }
+  checkHandler(item){
+    this.AccList?.map((e, i) =>{
+      if(e.Id == item.Id){
+        e['CheckMark'] = true
+      }else{
+        e['CheckMark'] = false
+      }
+    })
+    this.spinner.show();
+    this.pService
+      .GetNoticeList(+item.AccNo)
+      .pipe(takeUntil(this.destroy$))
+      .subscribe(
+        (data) => {
+          this.NoticeList = data;
+          this.NoticeList?.length > 0 ? this.ShowNoticeMessage = false : this.ShowNoticeMessage = true
+          this.spinner.hide();
+        },
+        (err) => {
+          this.spinner.hide();
+          alert(err);
+        }
+      );
   }
 }
