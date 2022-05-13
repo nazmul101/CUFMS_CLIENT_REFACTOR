@@ -4,6 +4,11 @@ import {
   OnDestroy,
   OnInit,
 } from '@angular/core';
+import {
+  ActivatedRoute,
+  ActivatedRouteSnapshot,
+  Router,
+} from '@angular/router';
 import { NgxSpinnerService } from 'ngx-spinner';
 import { first, takeUntil } from 'rxjs/operators';
 import { SafeResourceUrl, DomSanitizer } from '@angular/platform-browser';
@@ -23,7 +28,7 @@ import {
 import { ToastrService } from 'ngx-toastr';
 import { DatePipe } from '@angular/common';
 import { UserModule, UserInfo } from 'src/app/Models/Common.model';
-import { Router } from '@angular/router';
+
 import { DepositDefaulterReportService } from 'src/app/services/deposit-defaulter-report.service';
 import { DepositDefaulterReportPageLoadModel } from '../../../models/deposit-defaulter-report.model';
 import { IdDescription } from 'src/app/interfaces/id-description';
@@ -35,6 +40,7 @@ import { LoanRecoveryReportService } from 'src/app/services/loan-recovery-report
   styleUrls: ['./deposit-defaulter-report.component.css'],
 })
 export class DepositDefaulterReportComponent implements OnInit {
+  module: string = '1';
   public inputHelpData: LoanReceivedReportInputHelp = new LoanReceivedReportInputHelp();
   UserData: UserInfo;
   public accTypeClassData: AccClassDetails = new AccClassDetails();
@@ -51,6 +57,17 @@ export class DepositDefaulterReportComponent implements OnInit {
   showGrid2: boolean = false;
   Grid1DataList = [];
   Grid2DataList = [];
+  accountType: any;
+  accountNo: any;
+  memberNo: any;
+  accountDesc: any;
+  memberName: any;
+
+  selectedMonth: any;
+  selectedYear: any;
+  processDate: any;
+  monthDdl: any;
+  yearDdl: any;
 
   constructor(
     private spinner: NgxSpinnerService,
@@ -60,6 +77,7 @@ export class DepositDefaulterReportComponent implements OnInit {
     private toastr: ToastrService,
     public datepipe: DatePipe,
     private router: Router,
+    private route: ActivatedRoute,
     private depositDefaulterReportService: DepositDefaulterReportService,
     private loanRecoveryReportService: LoanRecoveryReportService
   ) {
@@ -68,8 +86,40 @@ export class DepositDefaulterReportComponent implements OnInit {
   }
 
   ngOnInit(): void {
+    var urlData = this.getResolvedUrl(this.route.snapshot);
+    if (urlData == 'booth') this.module = '3';
+    else if (urlData == 'accounting') this.module = '1';
     this.initializeForm();
   }
+
+  getResolvedUrl(route: ActivatedRouteSnapshot): string {
+    let url = route.pathFromRoot
+      .map((v) => v.url.map((segment) => segment.toString()).join('/'))
+      .join('/');
+    const queryParam = route.queryParamMap;
+    if (queryParam.keys.length > 0) {
+      url +=
+        '?' +
+        queryParam.keys
+          .map((key) =>
+            queryParam
+              .getAll(key)
+              .map((value) => key + '=' + value)
+              .join('&')
+          )
+          .join('&');
+    }
+    return this.getModuleName(url);
+  }
+  getModuleName(urlData: any) {
+    console.log(urlData);
+    var result = '';
+    for (var i = 1; i < urlData.length; i++) {
+      if (urlData[i] == '/') return result;
+      result += urlData[i];
+    }
+  }
+
   private initializeForm() {
     this.DepositDefaultForm = new FormGroup({
       AccNameInput: new FormControl(''),
@@ -95,6 +145,27 @@ export class DepositDefaulterReportComponent implements OnInit {
       .pipe(first())
       .subscribe((data: any) => {
         this.pageLoadModel = data;
+        this.selectedMonth = data.AllMonthDropdown;
+        this.selectedYear = data.AllYearDropdown;
+
+        this.processDate = this.pageLoadModel.ProcessDate;
+        let month = this.processDate[3] + '' + this.processDate[4];
+        let year =
+          this.processDate[6] +
+          '' +
+          this.processDate[7] +
+          '' +
+          this.processDate[8] +
+          '' +
+          this.processDate[9];
+        console.log('Month', month);
+
+        this.monthDdl = this.selectedMonth.find((x) => x.Id == month);
+        this.yearDdl = this.selectedYear.find((x) => x.Id == year);
+
+        console.log('SelectedMonth:', this.monthDdl.Description);
+        this.DepositDefaultForm.controls['MonthDdl'].setValue(this.monthDdl.Id);
+        this.DepositDefaultForm.controls['YearDdl'].setValue(this.yearDdl.Id);
       });
 
     this.DepositDefaultForm.get('CollectorCodeDdl').disable();
@@ -405,9 +476,14 @@ export class DepositDefaulterReportComponent implements OnInit {
     this.getGrid1InfoDetails();
   };
 
-  public ShowGrid2 = () => {
+  public ShowGrid2 = (event: any) => {
+    this.accountType = this.DepositDefaultForm.controls['AccountDdl'].value;
+    this.accountNo = event.AccNo;
+    this.memberNo = event.MemNo;
+    this.memberName = event.MemName;
+
     this.showGrid2 = true;
-    this.getGrid2InfoDetails();
+    this.getGrid2InfoDetails(event);
   };
 
   // Grid1 Info table data
@@ -484,14 +560,18 @@ export class DepositDefaulterReportComponent implements OnInit {
   };
 
   // Grid2 Info table data
-  getGrid2InfoDetails = () => {
+  getGrid2InfoDetails = (event: any) => {
     var fValue = this.DepositDefaultForm.value;
+    this.accountDesc = this.getSelectedItemText(
+      fValue.AccountDdl,
+      this.pageLoadModel.AllAccountDropdown
+    );
 
-    let mtdata = this.Grid1DataList[0].MemType;
+    let mtdata = event.MemType;
 
-    let mndata = this.Grid1DataList[0].MemNo;
+    let mndata = event.MemNo;
 
-    let andata = this.Grid1DataList[0].AccNo;
+    let andata = event.AccNo;
 
     let amdata = this.accTypeClassData.AccTypeClass.toString();
 

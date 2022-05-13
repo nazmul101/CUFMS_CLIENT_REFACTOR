@@ -24,7 +24,7 @@ import { GLBudgetReportPageLoadModel } from '../../../models/gl-budget-report.mo
   templateUrl: './budget-reports.component.html',
   styleUrls: ['./budget-reports.component.css']
 })
-export class BudgetReportsComponent implements OnInit,OnDestroy{
+export class BudgetReportsComponent implements OnInit{
   public inputHelpData: LoanReceivedReportInputHelp = new LoanReceivedReportInputHelp();
   private destroy$: Subject<void> = new Subject<void>();
   private reportModel: ReportCommonModel = new ReportCommonModel();
@@ -47,9 +47,7 @@ export class BudgetReportsComponent implements OnInit,OnDestroy{
     this.reportModel.ReportName = 'rptGLBudgetAssetLib4th';
     this.reportModel.Values = [];
    }
-  ngOnDestroy(): void {
-    throw new Error('Method not implemented.');
-  }
+
 
   ngOnInit(): void {
     this.initializeForm();

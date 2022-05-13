@@ -11,15 +11,11 @@
   background: url(src\assets\images\loader.gif) top center no-repeat;
 }
 
-.main-container {
-  padding: 25px;
-}
-
 .title {
-  background: #007bff !important;
+  background: #6c757d !important;
   color: #fff;
   font-weight: 600;
-  padding: 9px !important;
+  padding: 2px;
 }
 
 input {
@@ -35,13 +31,17 @@ input[type="radio"] {
 .desc-input {
   margin-left: 30px !important;
 }
+.checkbox{
+  margin-top: 15px;
+}
 
 .buttons {
-  margin-left: 210px;
+  margin-left: 135px;
+  margin-bottom: 7px;
 }
 
 .btn {
-  padding: 8px 23px !important;
+  padding: 4px 23px !important;
   border-radius: 0.25rem !important;
   transition: 0.7s ease-in;
   /* background: #0069aa; */
