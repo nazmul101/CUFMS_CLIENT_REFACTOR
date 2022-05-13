@@ -13,7 +13,7 @@ export class GeneralLedgerReportService
         return this.httpClient.get(createUrl(`Reports/GeneralLedgerReport/GetInputHelpData`));
       }
       public MemberNumber(data:any){
-        return this.httpClient.get(createUrl(`Reports/GeneralLedgerReport/GetTableData?memberNum=`+data));
+        return this.httpClient.get(createUrl(`Reports/GeneralLedgerReport/GetViewInfo`));
       }
  
 }
