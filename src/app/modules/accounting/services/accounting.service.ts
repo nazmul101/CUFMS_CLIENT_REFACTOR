@@ -805,4 +805,30 @@ export class AccountingService {
       data
     );
   }
+
+  public CollectorTransferPageLoad() {
+    return this.httpClient.get(
+      createUrl(`Accounting/SpecialFunction/CollectorTransfer/CollectorTransferPageLoad`)
+    );
+  }
+
+  public FromCollectorChangeData(data:any) {
+    return this.httpClient.get(
+      createUrl(`Accounting/SpecialFunction/CollectorTransfer/FromCollectorChangeData?fromCollector=`+data)
+    );
+  }
+
+  public ToCollectorChangeData() {
+    return this.httpClient.get(
+      createUrl(`Accounting/SpecialFunction/CollectorTransfer/ToCollectorChangeData`)
+    );
+  }
+
+  public CollectorTransfer(data:any) {
+    return this.httpClient.post(
+      createUrl(`Accounting/SpecialFunction/CollectorTransfer/CollectorTransfer`),
+      data
+    );
+  }
+
 }

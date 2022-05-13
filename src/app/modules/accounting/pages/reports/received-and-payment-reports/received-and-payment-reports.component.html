@@ -18,7 +18,7 @@
 
             </div>
             <div class="col-md-1">
-                <input class="form-check-input ml-1 checkbox" style="margin: 0.8rem" type="checkbox" id="IsZeroCheckbox" value="0" formControlName="IsZero" />
+                <input class="form-check-input ml-1 checkbox" style="margin: 0.8rem" type="checkbox" id="IsZeroCheckbox" value="0" formControlName="IsZero" [(ngModel)]="chbIsZeroStatus" />
             </div>
             <!-- style="margin-left: 0.6rem" -->
             <label class="col-md-3 col-form-label">Show Zero ?</label>
@@ -47,7 +47,7 @@
 
             </div>
             <div class="col-md-1">
-                <input class="form-check-input ml-1 checkbox" style="margin: 0.8rem" type="checkbox" id="IsZeroCheckbox" value="0" formControlName="CashAndHandControl" />
+                <input class="form-check-input ml-1 checkbox" style="margin: 0.8rem" type="checkbox" id="IsZeroCheckbox" value="0" formControlName="CashAndHandControl" [(ngModel)]="chbIsBankypeStatus"/>
             </div>
             <!-- style="margin-left: 0.6rem" -->
             <label class="col-md-3 col-form-label">Only Cash In Hand & Bank</label>
