@@ -19,7 +19,7 @@
         <select
           class="form-control pt-0"
           formControlName="AccountDdl"
-          (change)="AccDDLChange()"
+          (change)="onChangeAccType($event)"
         >
           <option value="0">-Select-</option>
           <option
@@ -113,6 +113,33 @@
     </div>
 
     <div class="form-group row">
+      <div class="col-md-1 col-form-label"></div>
+      <label class="col-md-3 col-form-label">Month of</label>
+      <div class="col-md-2">
+        <select class="form-control pt-0" formControlName="MonthDdl">
+          <option value="0">-Select-</option>
+          <option
+            *ngFor="let item of pageLoadModel.AllMonthDropdown"
+            [value]="item.Id"
+          >
+            {{ item.Description }}
+          </option>
+        </select>
+      </div>
+      <div class="col-md-4">
+        <select class="form-control" formControlName="YearDdl">
+          <option value="0">-Select-</option>
+          <option
+            *ngFor="let item of pageLoadModel.AllYearDropdown"
+            [value]="item.Id"
+          >
+            {{ item.Description }}
+          </option>
+        </select>
+      </div>
+    </div>
+
+    <div class="form-group row">
       <div class="col-md-1">
         <input
           checked
@@ -161,7 +188,7 @@
     </div>
 
     <div class="buttons">
-      <button class="btn btn-primary" id="btn1" (click)="getReportToken()">
+      <button class="btn btn-primary" id="btn1" (click)="ShowGrid()">
         View
       </button>
       <button class="btn btn-success ml-2" id="btn2" (click)="getReportToken()">
@@ -169,4 +196,66 @@
       </button>
     </div>
   </form>
+
+  <!-- Grid Table 1 region start    -->
+  <div
+    *ngIf="Grid1DataList.length != 0 && showGrid1"
+    class="mx-auto mt-1 mt-5 col-md-10 set-height"
+  >
+    <table id="Data">
+      <tr>
+        <th>Action</th>
+        <th>Mem No.</th>
+        <th>AccNo</th>
+        <th>Name</th>
+        <th>Due No.</th>
+        <th>Due Deposit</th>
+        <th>Deposit Amt.</th>
+        <th>Period</th>
+        <th>Ledger Bal.</th>
+      </tr>
+      <tr *ngFor="let item of Grid1DataList">
+        <td><button (click)="ShowGrid2(item)">Detail</button></td>
+        <td class="text-center">{{ item.MemNumber }}</td>
+        <td class="text-left">{{ item.AccNo }}</td>
+        <td class="text-left">{{ item.MemName }}</td>
+        <td class="text-left">{{ item.DueNoDeposit }}</td>
+        <td class="text-left">{{ item.DueDepositAmt }}</td>
+        <td class="text-left">{{ item.AccMonthlyDeposit }}</td>
+        <td class="text-left">{{ item.AccPeriod }}</td>
+        <td class="text-left">{{ item.AccBalance }}</td>
+      </tr>
+    </table>
+  </div>
+  <!-- Grid Table 1 region end-->
+
+  <!-- Grid Table 2 region start    -->
+  <div
+    *ngIf="Grid2DataList.length != 0 && showGrid2"
+    class="mx-auto mt-1 mt-5 col-md-10 set-height"
+  >
+    <table id="Data">
+      <tr>
+        <th>TrnDate</th>
+        <th>Curr.DepositAmt</th>
+        <th>PrevDueDeposit</th>
+        <th>PayableDeposit</th>
+        <th>PayablePenal</th>
+        <th>PaidDeposit</th>
+        <th>PaidPenal</th>
+        <th>CurrDueDeposit</th>
+      </tr>
+      <tr *ngFor="let item of Grid2DataList">
+        <td class="text-center">{{ item.TrnDate }}</td>
+        <td class="text-left">{{ item.CalDepositAmt }}</td>
+        <td class="text-left">{{ item.UptoDueDepositAmt }}</td>
+        <td class="text-left">{{ item.PayableDepositAmt }}</td>
+        <td class="text-left">{{ item.PayablePenalAmt }}</td>
+        <td class="text-left">{{ item.PaidDepositAmt }}</td>
+        <td class="text-left">{{ item.PaidPenalAmt }}</td>
+        <td class="text-left">{{ item.CurrDueDepositAmt }}</td>
+      </tr>
+    </table>
+  </div>
+  <!-- Grid Table 2 region end-->
 </app-accounting-wrapper>

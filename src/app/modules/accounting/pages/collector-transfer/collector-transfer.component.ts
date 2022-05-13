@@ -46,6 +46,9 @@ export class CollectorTransferComponent implements OnInit {
       this.fromCollectorCode = x.FromCollectorList;
       this.toCollectorCode = x.ToCollectorList;
       this.spinner.hide();
+    }, (err)=>{
+      this.spinner.hide();
+      console.log(err);
     })
   }
 
