@@ -28,7 +28,7 @@ export class AutoManualService {
   }
   public GetGlCode(AccType:number) {
     return this.httpClient.get<IdDescription>(
-      this.apiAction + `GetGL?${AccType}`
+      this.apiAction + `GetGL?AccType=${AccType}`
     );
   }
  
