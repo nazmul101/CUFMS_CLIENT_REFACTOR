@@ -89,7 +89,7 @@ export class GlAccountStatementReportsComponent implements OnInit,OnDestroy {
     //private loanInfoReportService: LoanInfoReportService,
     private glAccountStatementService:GLAccountStatementService,
     private location: Location,
-  ) {
+  ) { 
     this.reportModel.ReportName = 'rptMGLAccountStatement';
     this.reportModel.Values = [];
   }
@@ -102,7 +102,7 @@ export class GlAccountStatementReportsComponent implements OnInit,OnDestroy {
     this.showMainHead=false;
     this.showSubHead=false;
     this.showDetails=false;
-
+   
     this.button1=false;
   }
   private initializeForm() {
@@ -121,7 +121,7 @@ export class GlAccountStatementReportsComponent implements OnInit,OnDestroy {
       IssueToDate: new FormControl(''),
       rbReportName: new FormControl('1'),
 
-
+     
     });
     this.getInputHelpData();
 
@@ -142,7 +142,7 @@ checkIsAllUnitCode(e) {
     this.chbIsAllUnitCodeStatus = true;
     this.IsAllUnitCodeDisabled = true;
     this.GLAccountStatementReportForm.controls['AllUnitCode'].setValue('0');
-
+   
   } else {
     this.chbIsAllUnitCodeStatus = false;
     this.GLAccountStatementReportForm.get('AllUnitCode').enable();
@@ -233,10 +233,10 @@ backButtonPress1()
     this.backButton-=1;
     this.GLAccountStatementReportForm.controls['GLAccount'].setValue(0);
     this.button1=false;
-
+    
   }
 
-
+   
 }
 
 backButtonPress2()
@@ -250,10 +250,10 @@ backButtonPress2()
     this.GLAccountStatementReportForm.controls['GLMainCode'].setValue(0);
     this.button1=true;
     this.button2=false;
-
+ 
   }
 
-
+   
 }
 
 backButtonPress3()
@@ -268,9 +268,9 @@ backButtonPress3()
     this.button1=false;
     this.button2=true;
     this.button3=false;
-
+ 
   }
-
+ 
 }
 
 backButtonPress4()
@@ -287,9 +287,9 @@ backButtonPress4()
     this.button2=false;
     this.button3=true;
     this.button4=false;
-
+ 
   }
-
+ 
 }
 public getSelectedItemText(value: any, collection: IdDescription[]): string {
   let selected = collection.find((x) => x.Id == value);
@@ -298,7 +298,7 @@ public getSelectedItemText(value: any, collection: IdDescription[]): string {
 
   //BackButton End
 
-
+ 
 
   ngOnDestroy(): void {
     this.destroy$.next();
@@ -310,7 +310,7 @@ public getSelectedItemText(value: any, collection: IdDescription[]): string {
     this.reportModel.Values = [];
 
     // report Name
-    if (fValue.rbReportName === '1') {
+    if (fValue.rbReportName == '1') {
       this.reportModel.ReportName = 'rptMGLAccountStatement';}
     else if(fValue.rbReportName=='2')
     {
@@ -332,8 +332,8 @@ public getSelectedItemText(value: any, collection: IdDescription[]): string {
     this.reportModel.Values.push(
       new ReportKeyValue('IssueToDate', fValue.IssueToDate)
     );
-
-
+    
+  
 
     this.reportModel.Values.push(new ReportKeyValue('accountCode', fValue.GLDetailsCode));
     this.reportModel.Values.push(
@@ -342,24 +342,24 @@ public getSelectedItemText(value: any, collection: IdDescription[]): string {
         this.getSelectedItemText(
           fValue.GLDetailsCode,
           this.detailsCode
-
+          
         )
       )
     );
-    if (fValue.rbReportName === '1')
+    if (fValue.rbReportName === '1') 
       {
         this.reportModel.Values.push(new ReportKeyValue('nFlag','0'))
-
+       
       }
       else if(fValue.rbReportName==='2')
       {
         this.reportModel.Values.push(new ReportKeyValue('nFlag','1'))
-
+       
       }
       else if (fValue.rbReportName==='3')
       {
         this.reportModel.Values.push(new ReportKeyValue('nFlag','2'))
-
+        
       }
 
       if(fValue.rbReportName==='2')
@@ -370,7 +370,7 @@ public getSelectedItemText(value: any, collection: IdDescription[]): string {
       {
 this.reportModel.Values.push(new ReportKeyValue('commonName1','By Day Wise Consolidated'))
       }
-
+   
   }
 //okk
   public getReportToken = () => {
@@ -380,7 +380,7 @@ this.reportModel.Values.push(new ReportKeyValue('commonName1','By Day Wise Conso
       this.toastr.error('Please Input GL Account Code!');
     }
     else{
-
+      
     this.spinner.show();
     this.setParameter();
     //this.spinner.show();
@@ -401,14 +401,17 @@ this.reportModel.Values.push(new ReportKeyValue('commonName1','By Day Wise Conso
       );
     }
 
-
+     
   };
 
   private setIframe = (x: any) => {
+    var frame = document.querySelector('iframe');
+    frame.contentWindow.postMessage('message', '*');
+
     var iFramePath = environment.reportUrl + 'id=' + x.id + '&token=' + x.token;
 
-    window.open(iFramePath,"_blank");
-  }
+    this.iFrameUrl = this.sanitizer.bypassSecurityTrustResourceUrl(iFramePath);
+  };
 
   // Back button function
   public back=()=> {

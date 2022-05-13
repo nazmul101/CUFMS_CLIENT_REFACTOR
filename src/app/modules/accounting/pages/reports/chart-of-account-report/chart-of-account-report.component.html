@@ -1,123 +1,79 @@
 <app-accounting-wrapper>
-  <form
-    [formGroup]="coaReportForm"
-    class="mx-auto mt-1 mt-5 border col-md-7 main-container"
-  >
-    <p class="mt-1 bg-dark title">Chart Of Account Report</p>
-
-    <div class="form-group row">
-      <div class="col-md-1">
-        <input
-          [(ngModel)]="chbIsAllHeaderStatus"
-          (ngModelChange)="checkIsAllHeaderValue($event)"
-          class="form-check-input ml-1 checkbox"
-          style="margin: 0.8rem"
-          type="checkbox"
-          id="IsAllHeaderCheckbox"
-          formControlName="IsAllHeader"
-        />
+  <form [formGroup]="coaReportForm" class="form-horizontal">
+    <div class="col-md-8">
+      <div class="form-group row">
+        <label class="col-md-3 col-form-label">All Header</label>
+        <div class="col-md-3">
+          <select class="form-control" formControlName="HeadId">
+            <option value="0">-Select-</option>
+            <option
+              *ngFor="let item of inputHelpData.HeadList"
+              [value]="item.Id"
+            >
+              {{ item.Description }}
+            </option>
+          </select>
+        </div>
       </div>
 
-      <label class="col-md-6 col-form-label">All Header</label>
-      <div class="col-md-5">
-        <select
-          disabled="IsHeaderDisabled"
-          class="form-control"
-          formControlName="HeadId"
-        >
-          <option value="0">-Select-</option>
-          <option *ngFor="let item of inputHelpData.HeadList" [value]="item.Id">
-            {{ item.Description }}
-          </option>
-        </select>
-      </div>
-    </div>
-
-    <div class="form-group row">
-      <div class="col-md-1">
-        <input
-          [(ngModel)]="chbIsAllMainHeaderStatus"
-          (ngModelChange)="checkIsAllMainHeaderValue($event)"
-          class="form-check-input ml-1 checkbox"
-          style="margin: 0.8rem"
-          type="checkbox"
-          id="IsAllMainHeaderCheckbox"
-          formControlName="IsAllMainHeader"
-        />
+      <div class="form-group row">
+        <label class="col-md-3 col-form-label">All Main Head</label>
+        <div class="col-md-3">
+          <select class="form-control" formControlName="MainHeadId">
+            <option value="0">-Select-</option>
+            <option
+              *ngFor="let item of inputHelpData.MainHeadList"
+              [value]="item.Id"
+            >
+              {{ item.Description }}
+            </option>
+          </select>
+        </div>
       </div>
 
-      <label class="col-md-6 col-form-label">All Main Head</label>
-      <div class="col-md-5">
-        <select
-          disabled="IsMainHeaderDisabled"
-          class="form-control"
-          formControlName="MainHeadId"
-        >
-          <option value="0">-Select-</option>
-          <option
-            *ngFor="let item of inputHelpData.MainHeadList"
-            [value]="item.Id"
+      <div class="form-group row">
+        <label class="col-md-3 col-form-label">All Sub Head</label>
+        <div class="col-md-3">
+          <select
+            class="form-control"
+            formControlName="SubHeadId"
+            (change)="onChangeSubHead($event)"
           >
-            {{ item.Description }}
-          </option>
-        </select>
-      </div>
-    </div>
-
-    <div class="form-group row">
-      <div class="col-md-1">
-        <input
-          [(ngModel)]="chbIsAllSubHeaderStatus"
-          (ngModelChange)="checkIsAllSubHeaderValue($event)"
-          class="form-check-input ml-1 checkbox"
-          style="margin: 0.8rem"
-          type="checkbox"
-          id="IsAllSubHeaderCheckbox"
-          formControlName="IsAllSubHeader"
-        />
+            <option value="0">-Select-</option>
+            <option
+              *ngFor="let item of inputHelpData.SubHeadList"
+              [value]="item.Id"
+            >
+              {{ item.Description }}
+            </option>
+          </select>
+        </div>
       </div>
 
-      <label class="col-md-6 col-form-label">All Sub Head</label>
-      <div class="col-md-5">
-        <select
-          disabled="IsSubHeaderDisabled"
-          class="form-control"
-          formControlName="SubHeadId"
-          (change)="onChangeSubHead($event)"
-        >
-          <option value="0">-Select-</option>
-          <option
-            *ngFor="let item of inputHelpData.SubHeadList"
-            [value]="item.Id"
-          >
-            {{ item.Description }}
-          </option>
-        </select>
+      <div class="form-group row" *ngIf="selectedValue == '10106000'">
+        <label class="col-md-3 col-form-label">Bank Account Type</label>
+        <div class="col-md-3">
+          <select class="form-control" formControlName="BankAccountType">
+            <option value="0">-Select-</option>
+            <option
+              *ngFor="let item of inputHelpData.BankAccountType"
+              [value]="item.Id"
+            >
+              {{ item.Description }}
+            </option>
+          </select>
+        </div>
       </div>
-    </div>
 
-    <div class="form-group row" *ngIf="selectedValue == '10106000'">
-      <label class="col-md-3 col-form-label">Bank Account Type</label>
-      <div class="col-md-3">
-        <select class="form-control" formControlName="BankAccountType">
-          <option value="0">-Select-</option>
-          <option
-            *ngFor="let item of inputHelpData.BankAccountType"
-            [value]="item.Id"
-          >
-            {{ item.Description }}
-          </option>
-        </select>
-      </div>
-    </div>
-
-    <div class="form-group row">
-      <label class="col-md-3 col-form-label"></label>
-      <div class="col-md-3">
-        <button class="btn btn-success" (click)="getReportToken()">
-          Preview/Print
-        </button>
+      <div class="form-group row">
+        <label class="col-md-3 col-form-label"></label>
+        <div class="col-md-3">
+          <button class="btn btn-success" (click)="getReportToken()">
+            Preview/Print
+          </button>
+        </div>
       </div>
     </div>
   </form>
+
 </app-accounting-wrapper>
