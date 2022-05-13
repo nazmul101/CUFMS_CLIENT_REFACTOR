@@ -371,29 +371,152 @@ export class DepositDefaulterReportComponent implements OnInit {
 
   // Gridview
   public ShowGrid = () => {
+    if (this.DepositDefaultForm.controls['AccountDdl'].value == '0') {
+      alert('Please Select Account Type!');
+      return;
+    }
+
+    if (
+      this.DepositDefaultForm.controls['LoanInfoRb'].value == '0' &&
+      this.DepositDefaultForm.controls['DefaulterInputFrom'].value == ''
+    ) {
+      alert('Please Input Defaulter No. of Period!');
+      return;
+    }
+
+    if (
+      this.DepositDefaultForm.controls['LoanInfoRb'].value == '0' &&
+      this.DepositDefaultForm.controls['DefaulterInputTo'].value == ''
+    ) {
+      alert('Please Input Defaulter No. of Period!');
+      return;
+    }
+
+    if (this.DepositDefaultForm.controls['MonthDdl'].value == '0') {
+      alert('Please Select Month!');
+      return;
+    }
+
+    if (this.DepositDefaultForm.controls['YearDdl'].value == '0') {
+      alert('Please Select Year!');
+      return;
+    }
     this.showGrid1 = true;
     this.getGrid1InfoDetails();
   };
 
+  public ShowGrid2 = () => {
+    this.showGrid2 = true;
+    this.getGrid2InfoDetails();
+  };
+
   // Grid1 Info table data
   getGrid1InfoDetails = () => {
-    let rbtOpt = this.DepositDefaultForm.controls['rbReportName'].value;
-    console.log(rbtOpt);
-    let fdata = this.DepositDefaultForm.controls['IssueFromDate'].value;
-    let tdata = this.DepositDefaultForm.controls['IssueToDate'].value;
+    var fValue = this.DepositDefaultForm.value;
 
-    console.log(fdata);
-    console.log(tdata);
+    let ldata = this.DepositDefaultForm.controls['LoanInfoRb'].value;
 
-    if (rbtOpt && fdata) {
+    let amdata = this.accTypeClassData.AccTypeClass.toString();
+    let adata = this.DepositDefaultForm.controls['AccountDdl'].value;
+
+    let mdata = this.DepositDefaultForm.controls['MonthDdl'].value;
+    let ydata = this.DepositDefaultForm.controls['YearDdl'].value;
+    let cdata = this.DepositDefaultForm.controls['CollectorCodeInput'].value;
+    if (fValue.CollectorChb === '0') {
+      cdata = '0';
+    }
+
+    let gdata = fValue.GroupNameInput;
+    if (fValue.GroupChb === '0') {
+      gdata = '0';
+    }
+    let dfdata = fValue.DefaulterInputFrom;
+    let dtdata = fValue.DefaulterInputTo;
+
+    console.log(ldata);
+    console.log(amdata);
+    console.log(adata);
+    console.log(mdata);
+    console.log(ydata);
+    console.log(cdata);
+    console.log(gdata);
+    console.log(dfdata);
+    console.log(dtdata);
+
+    if (
+      ldata &&
+      amdata &&
+      adata &&
+      mdata &&
+      ydata &&
+      cdata &&
+      gdata &&
+      dfdata &&
+      dtdata
+    ) {
       this.spinner.show();
       this.depositDefaulterReportService
-        .GetGrid1Info(rbtOpt, fdata, tdata)
+        .GetGrid1Info(
+          ldata,
+          amdata,
+          adata,
+          mdata,
+          ydata,
+          cdata,
+          gdata,
+          dfdata,
+          dtdata
+        )
         .pipe(first())
         .subscribe(
           (x: any[]) => {
             this.Grid1DataList = x;
             console.log('This is Grid1Table information', this.Grid1DataList);
+
+            this.spinner.hide();
+          },
+          (err) => {
+            this.spinner.hide();
+            this.toastr.error('Invalid !', 'Error');
+          }
+        );
+    }
+  };
+
+  // Grid2 Info table data
+  getGrid2InfoDetails = () => {
+    var fValue = this.DepositDefaultForm.value;
+
+    let mtdata = this.Grid1DataList[0].MemType;
+
+    let mndata = this.Grid1DataList[0].MemNo;
+
+    let andata = this.Grid1DataList[0].AccNo;
+
+    let amdata = this.accTypeClassData.AccTypeClass.toString();
+
+    let acdata = this.DepositDefaultForm.controls['AccountDdl'].value;
+
+    let mdata = this.DepositDefaultForm.controls['MonthDdl'].value;
+    let ydata = this.DepositDefaultForm.controls['YearDdl'].value;
+
+    console.log(mtdata);
+    console.log(mndata);
+    console.log(andata);
+    console.log(amdata);
+    console.log(acdata);
+    console.log(mdata);
+    console.log(ydata);
+
+    if (mtdata && mndata && andata && amdata && acdata && mdata && ydata) {
+      this.spinner.show();
+      this.depositDefaulterReportService
+        .GetGrid2Info(mtdata, mndata, andata, amdata, acdata, mdata, ydata)
+        .pipe(first())
+        .subscribe(
+          (x: any[]) => {
+            this.Grid2DataList = x;
+            console.log('This is Grid2Table information', this.Grid2DataList);
 
             this.spinner.hide();
           },

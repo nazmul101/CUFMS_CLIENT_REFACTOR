@@ -19,7 +19,6 @@
         <select
           class="form-control pt-0"
           formControlName="AccountDdl"
-          
           (change)="onChangeAccType($event)"
         >
           <option value="0">-Select-</option>
@@ -198,8 +197,11 @@
     </div>
   </form>
 
-  <!-- Grid Table region start   *ngIf="Grid1DataList.length != 0 && showGrid1" -->
-  <div class="mx-auto mt-1 mt-5 col-md-10 set-height">
+  <!-- Grid Table 1 region start    -->
+  <div
+    *ngIf="Grid1DataList.length != 0 && showGrid1"
+    class="mx-auto mt-1 mt-5 col-md-10 set-height"
+  >
     <table id="Data">
       <tr>
         <th>Action</th>
@@ -212,16 +214,48 @@
         <th>Period</th>
         <th>Ledger Bal.</th>
       </tr>
-      <!-- <tr *ngFor="let item of Grid1DataList">
-            <td class="text-center">{{ item.GLAccNo }}</td>
-            <td class="text-left">{{ item.GLAccDesc }}</td>
-            <td class="text-left">{{ item.GLOpBal }}</td>
-            <td class="text-left">{{ item.GLDrSum }}</td>
-            <td class="text-left">{{ item.GLCrSum }}</td>
-            <td class="text-left">{{ item.GLClBal }}</td>
-            <td><button (click)="ShowGrid2(item)">Select</button></td>
-        </tr> -->
+      <tr *ngFor="let item of Grid1DataList">
+        <td><button (click)="ShowGrid2(item)">Detail</button></td>
+        <td class="text-center">{{ item.MemNumber }}</td>
+        <td class="text-left">{{ item.AccNo }}</td>
+        <td class="text-left">{{ item.MemName }}</td>
+        <td class="text-left">{{ item.DueNoDeposit }}</td>
+        <td class="text-left">{{ item.DueDepositAmt }}</td>
+        <td class="text-left">{{ item.AccMonthlyDeposit }}</td>
+        <td class="text-left">{{ item.AccPeriod }}</td>
+        <td class="text-left">{{ item.AccBalance }}</td>
+      </tr>
     </table>
   </div>
-  <!-- Grid Table region end-->
+  <!-- Grid Table 1 region end-->
+
+  <!-- Grid Table 2 region start    -->
+  <div
+    *ngIf="Grid2DataList.length != 0 && showGrid2"
+    class="mx-auto mt-1 mt-5 col-md-10 set-height"
+  >
+    <table id="Data">
+      <tr>
+        <th>TrnDate</th>
+        <th>Curr.DepositAmt</th>
+        <th>PrevDueDeposit</th>
+        <th>PayableDeposit</th>
+        <th>PayablePenal</th>
+        <th>PaidDeposit</th>
+        <th>PaidPenal</th>
+        <th>CurrDueDeposit</th>
+      </tr>
+      <tr *ngFor="let item of Grid2DataList">
+        <td class="text-center">{{ item.TrnDate }}</td>
+        <td class="text-left">{{ item.CalDepositAmt }}</td>
+        <td class="text-left">{{ item.UptoDueDepositAmt }}</td>
+        <td class="text-left">{{ item.PayableDepositAmt }}</td>
+        <td class="text-left">{{ item.PayablePenalAmt }}</td>
+        <td class="text-left">{{ item.PaidDepositAmt }}</td>
+        <td class="text-left">{{ item.PaidPenalAmt }}</td>
+        <td class="text-left">{{ item.CurrDueDepositAmt }}</td>
+      </tr>
+    </table>
+  </div>
+  <!-- Grid Table 2 region end-->
 </app-accounting-wrapper>

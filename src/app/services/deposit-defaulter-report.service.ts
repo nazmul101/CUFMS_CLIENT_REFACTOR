@@ -14,10 +14,36 @@ export class DepositDefaulterReportService {
     );
   }
 
-  public GetGrid1Info(rdata: any, fdata: any, tdata: any) {
+  public GetGrid1Info(
+    ldata: any,
+    amdata: any,
+    adata: any,
+    mdata: any,
+    ydata: any,
+    cdata: any,
+    gdata: any,
+    dfdata: any,
+    dtdata: any
+  ) {
     return this.httpClient.get(
       createUrl(
-        `Reports/DepositDefaulterReport/GetGrid1Info?ReportOpt=${rdata}&fDate=${fdata}&tDate=${tdata}`
+        `Reports/DepositDefaulterReport/GetGrid1Info?loanInfoRb=${ldata}&accTypeMode=${amdata}&accType=${adata}&monthDdl=${mdata}&yearDdl=${ydata}&collector=${cdata}&group=${gdata}&defaulterInputFrom=${dfdata}&defaulterInputTo=${dtdata}`
+      )
+    );
+  }
+
+  public GetGrid2Info(
+    mtdata: any,
+    mndata: any,
+    andata: any,
+    amdata: any,
+    acdata: any,
+    mdata: any,
+    ydata: any
+  ) {
+    return this.httpClient.get(
+      createUrl(
+        `Reports/DepositDefaulterReport/GetGrid2Info?MemType=${mtdata}&MemNo=${mndata}&AccNo=${andata}&accTypeMode=${amdata}&accType=${acdata}&monthDdl=${mdata}&yearDdl=${ydata}`
       )
     );
   }
