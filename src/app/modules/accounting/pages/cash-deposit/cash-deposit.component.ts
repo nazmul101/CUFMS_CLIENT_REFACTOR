@@ -485,6 +485,7 @@ export class CashDepositComponent implements OnInit, OnDestroy {
 
   PensionModalYes() {
     this.showPensionMessage = false;
+    setTimeout(() => document.getElementById(`TrnAmount${this.detailsData.DepositTransactions.length-1}`).focus(), 100);
   }
   PensionModalNo() {
     this.showPensionMessage = false;
