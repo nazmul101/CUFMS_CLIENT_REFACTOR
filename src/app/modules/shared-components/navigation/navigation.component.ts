@@ -50,6 +50,7 @@ export class NavigationComponent implements OnInit {
       if(cData){
         this.commonData = cData;
       }else{
+        console.log('====called common',cData)
         this.setCommonData();
       }
     })
@@ -60,6 +61,7 @@ export class NavigationComponent implements OnInit {
       if(userInfo){
         this.dataList = userInfo;
       }else{
+        console.log('====called user',userInfo)
         this.getUserInfo();
       }
     })
@@ -106,6 +108,7 @@ export class NavigationComponent implements OnInit {
   getUserInfo = () => {
     this.houseKeepingService.getUserInfo('GetUserDetails').pipe(first()).subscribe((x: UserInfo) => {
       this.dataList = x;
+      console.log('x==',x)
       this.store.dispatch(new UserActions.LoadUsers());
 
     }, err => {
@@ -115,6 +118,7 @@ export class NavigationComponent implements OnInit {
   setCommonData = () =>{
     this.applicationCommonService.getApplicationCommonData().pipe(first()).subscribe((x: IApplicationCommonModel) => {
       this.commonData = x;
+      console.log('x',x)
       this.store.dispatch(new UserActions.LoadCommonData());
     }, err => {
       console.log(err)

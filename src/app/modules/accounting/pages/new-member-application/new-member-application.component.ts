@@ -13,6 +13,9 @@ import {
 } from 'src/app/modules/accounting/models/member-application.model';
 import { CreateMemberDdlService } from '../../services/create-member-control-events';
 import { DatePipe } from '@angular/common';
+import { Store, select } from '@ngrx/store';
+import { getCommonData } from 'src/app/selector/user.selectors';
+import { IApplicationCommonModel } from 'src/app/Models/Common.model';
 
 @Component({
   selector: 'app-new-member-application',
@@ -31,11 +34,13 @@ export class NewMemberApplicationComponent implements OnInit, OnDestroy {
   public memberName1: string;
   public memberName2: string;
   toogle: boolean = false;
+  CommonData: IApplicationCommonModel;
   constructor(
     private applicationService: MemberApplicationService,
     public datepipe: DatePipe,
     private spinner: NgxSpinnerService,
-    private toaster: ToastrService
+    private toaster: ToastrService,
+    private store: Store
   ) {
     this.presentVillage = { VillageCode: 0 };
     this.permanentVillage = { VillageCode: 0 };
@@ -49,12 +54,30 @@ export class NewMemberApplicationComponent implements OnInit, OnDestroy {
       .pipe(takeUntil(this.destroy$))
       .subscribe((data) => {
         this.inputHelpData = data;
-        console.log(data);
         this.memberApplicationForm.controls['ApplicationDate'].setValue(
           data.ApplicationDate
         );
         this.spinner.hide();
       });
+    this.store
+      .pipe(select(getCommonData))
+      .subscribe((cd: IApplicationCommonModel) => {
+        this.CommonData = cd;
+      });
+    if (this.CommonData.MemCollectorFlag) {
+      this.memberApplicationForm
+        .get('MemColCode')
+        .setValidators(Validators.required);
+    } else {
+      this.memberApplicationForm.get('MemColCode').clearValidators();
+    }
+    if (this.CommonData.MemGroupFlag) {
+      this.memberApplicationForm
+        .get('MemRegNo')
+        .setValidators(Validators.required);
+    } else {
+      this.memberApplicationForm.get('MemRegNo').clearValidators();
+    }
   }
 
   private initializeForm() {
@@ -69,7 +92,9 @@ export class NewMemberApplicationComponent implements OnInit, OnDestroy {
       SpouseName: new FormControl('', [Validators.required]),
       DateOfBirth: new FormControl(''),
       Age: new FormControl(null),
-      MemRegNo: new FormControl('0', [Validators.required]),
+      MemColCode: new FormControl('0'),
+      MemColNo: new FormControl(''),
+      MemRegNo: new FormControl('0'),
       MemRegNoCode: new FormControl(''),
       Gender: new FormControl('0', [Validators.required]),
       GenderCode: new FormControl(''),
@@ -84,7 +109,7 @@ export class NewMemberApplicationComponent implements OnInit, OnDestroy {
       PreVillage: new FormControl('0'),
       PreVillageCode: new FormControl(''),
       PreTelephone: new FormControl(''),
-      PreMobile: new FormControl('',[Validators.required]),
+      PreMobile: new FormControl('', [Validators.required]),
       PreEmail: new FormControl(null),
       PerAddressLine1: new FormControl(''),
       PerVillage: new FormControl('0'),
@@ -217,6 +242,14 @@ export class NewMemberApplicationComponent implements OnInit, OnDestroy {
     document.getElementById(`PreAddressLine1`).focus();
   }
 
+  onCollectorChange(value: number): any {
+    console.log('val===', value);
+    new CreateMemberDdlService(
+      this.memberApplicationForm,
+      this.inputHelpData
+    ).setCollector(value);
+  }
+
   onBirthDateChange(value: string) {
     value = this.datepipe.transform(value, 'dd/MM/yyyy');
     new CreateMemberDdlService(
@@ -252,7 +285,7 @@ export class NewMemberApplicationComponent implements OnInit, OnDestroy {
     }
     this.spinner.show();
     var fValue = this.memberApplicationForm.value;
-    console.log("Parameter value",fValue);
+    console.log('Parameter value', fValue);
     this.applicationService
       .Insert(fValue)
       .pipe(takeUntil(this.destroy$))
@@ -297,7 +330,9 @@ export class NewMemberApplicationComponent implements OnInit, OnDestroy {
       var pickedMonth = (new Date(value).getMonth() + 1).toString();
       var pickedDate = new Date(value).getDate();
       var pickedYear = new Date(value).getFullYear() + 5;
-      if(pickedMonth.length==1){ pickedMonth = "0"+pickedMonth; }
+      if (pickedMonth.length == 1) {
+        pickedMonth = '0' + pickedMonth;
+      }
       var expLimit = (
         pickedDate +
         '/' +
@@ -315,7 +350,9 @@ export class NewMemberApplicationComponent implements OnInit, OnDestroy {
       var pickedMonth = (new Date(value).getMonth() + 1).toString();
       var pickedDate = new Date(value).getDate();
       var pickedYear = new Date(value).getFullYear() + 10;
-      if(pickedMonth.length==1){ pickedMonth = "0"+pickedMonth; }
+      if (pickedMonth.length == 1) {
+        pickedMonth = '0' + pickedMonth;
+      }
       var expLimit = (
         pickedDate +
         '/' +
