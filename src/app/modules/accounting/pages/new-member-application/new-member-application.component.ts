@@ -61,8 +61,8 @@ export class NewMemberApplicationComponent implements OnInit, OnDestroy {
       });
     this.store
       .pipe(select(getCommonData))
-      .subscribe((cv: IApplicationCommonModel) => {
-        this.CommonData = cv;
+      .subscribe((cd: IApplicationCommonModel) => {
+        this.CommonData = cd;
       });
     if (this.CommonData.MemCollectorFlag) {
       this.memberApplicationForm
@@ -92,10 +92,8 @@ export class NewMemberApplicationComponent implements OnInit, OnDestroy {
       SpouseName: new FormControl('', [Validators.required]),
       DateOfBirth: new FormControl(''),
       Age: new FormControl(null),
-      //MemColCode: new FormControl('0', [Validators.required]),
       MemColCode: new FormControl('0'),
       MemColNo: new FormControl(''),
-      //MemRegNo: new FormControl('0', [Validators.required]),
       MemRegNo: new FormControl('0'),
       MemRegNoCode: new FormControl(''),
       Gender: new FormControl('0', [Validators.required]),
