@@ -75,7 +75,7 @@ export class LoanDisbRecoveryAnalysisReportComponent implements OnInit {
     private router: Router,
     private mutualAidServiceReportService: MutualAidServiceReportService
   ) {
-    this.reportModel.ReportName = 'Your Report Name';
+    this.reportModel.ReportName = 'CCULB_rptLoanRecoveredByCollectorWise2';
     this.reportModel.Values = [];
   }
 
@@ -144,6 +144,10 @@ export class LoanDisbRecoveryAnalysisReportComponent implements OnInit {
   }
 
   public getReportToken = () => {
+    if (this.selectedItem.length < 1) {
+      this.toastr.warning('No A/c Type Selected!');
+      return;
+    }
     this.spinner.show();
     this.setParameter();
     this.displayIFrame = true;
@@ -211,20 +215,57 @@ export class LoanDisbRecoveryAnalysisReportComponent implements OnInit {
       this.reportModel.Values.push(new ReportKeyValue('tDate', ''));
     }
 
+    // for (let i = 0; i < this.selectedItem.length; i++) {
+    //   this.selectedAccTypes = this.selectedAccTypes.concat(
+    //     this.selectedItem[i].Id.toString(),
+    //     ','
+    //   );
+    // }
     // this.reportModel.Values.push(
-    //   new ReportKeyValue('selectedData', this.selectedItem.toString())
+    //   new ReportKeyValue('selectedData', this.selectedAccTypes)
     // );
 
+    // end date push
+
+    this.reportModel.Values.push(
+      new ReportKeyValue(
+        'selectedDataCount',
+        this.selectedItem.length.toString()
+      )
+    );
+
     for (let i = 0; i < this.selectedItem.length; i++) {
-      this.selectedAccTypes = this.selectedAccTypes.concat(
-        this.selectedItem[i].Id.toString(),
-        ','
+      this.reportModel.Values.push(
+        new ReportKeyValue(
+          'selectedAccType' + i.toString(),
+          this.selectedItem[i].Id.toString()
+        )
+      );
+      this.reportModel.Values.push(
+        new ReportKeyValue(
+          'selectedAccTypeDesc' + i.toString(),
+          this.selectedItem[i].Description.toString()
+        )
       );
     }
-    this.reportModel.Values.push(
-      new ReportKeyValue('selectedData', this.selectedAccTypes)
-    );
-    // end date push
+
+    // report name logic start
+    if (this.selectedItem.length == 1) {
+      this.reportModel.ReportName = 'CCULB_rptLoanRecoveredByCollectorWise1';
+    } else if (this.selectedItem.length == 2) {
+      this.reportModel.ReportName = 'CCULB_rptLoanRecoveredByCollectorWise2';
+    } else if (this.selectedItem.length == 3) {
+      this.reportModel.ReportName = 'CCULB_rptLoanRecoveredByCollectorWise3';
+    } else if (this.selectedItem.length == 4) {
+      this.reportModel.ReportName = 'CCULB_rptLoanRecoveredByCollectorWise4';
+    } else {
+      this.reportModel.ReportName = 'CCULB_rptLoanRecoveredByCollectorWise5';
+    }
+    if (fValue.AccountServiceRb == '1') {
+      this.reportModel.ReportName =
+        'CCULB_rptWeeklylLoanDisburseAndRecoveredByCollector';
+    }
+    // report name logic end
 
     console.log(this.reportModel.Values);
   }
