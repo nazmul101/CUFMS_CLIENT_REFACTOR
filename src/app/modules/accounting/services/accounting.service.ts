@@ -413,6 +413,9 @@ export class AccountingService {
       createUrl(`Accounting/GroupCode/GetGroupInfo?RegNo=` + body)
     );
   }
+  public getCollectorsInfo() {
+    return this.httpClient.get(createUrl(`Accounting/GroupCode/GetCollectorsInfo`));
+  }
 
   public insertUpdate(body) {
     return this.httpClient.post(createUrl(`Accounting/GroupCode/Insert`), body);
