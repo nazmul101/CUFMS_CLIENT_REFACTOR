@@ -21,6 +21,7 @@ export class NewGroupMaintenaceComponent implements OnInit {
   upzilaList = [];
   thanaList = [];
   collectorList = [];
+  collectorInfoList =[];
   groupInfo: GroupModel;
   selectedCode: any;
   GroupCodeForm: FormGroup;
@@ -35,6 +36,7 @@ export class NewGroupMaintenaceComponent implements OnInit {
     this.initializeForm();
     this.getCollectors();
     this.getDivisionList();
+    this.getCollectorsInfo();
   }
 
   private initializeForm() {
@@ -62,6 +64,21 @@ export class NewGroupMaintenaceComponent implements OnInit {
         (x: any[]) => {
           this.spinner.hide();
           this.collectorList = x;
+        },
+        (err) => {
+          this.spinner.hide();
+        }
+      );
+  };
+  getCollectorsInfo = () => {
+    this.spinner.show();
+    this.accountingService
+      .getCollectorsInfo()
+      .pipe(first())
+      .subscribe(
+        (x: any[]) => {
+          this.spinner.hide();
+          this.collectorInfoList = x;
         },
         (err) => {
           this.spinner.hide();

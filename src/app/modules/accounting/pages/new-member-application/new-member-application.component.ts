@@ -107,7 +107,7 @@ export class NewMemberApplicationComponent implements OnInit, OnDestroy {
       PreVillage: new FormControl('0'),
       PreVillageCode: new FormControl(''),
       PreTelephone: new FormControl(''),
-      PreMobile: new FormControl(''),
+      PreMobile: new FormControl('',[Validators.required]),
       PreEmail: new FormControl(null),
       PerAddressLine1: new FormControl(''),
       PerVillage: new FormControl('0'),
@@ -283,7 +283,7 @@ export class NewMemberApplicationComponent implements OnInit, OnDestroy {
     }
     this.spinner.show();
     var fValue = this.memberApplicationForm.value;
-    console.log(fValue);
+    console.log("Parameter value",fValue);
     this.applicationService
       .Insert(fValue)
       .pipe(takeUntil(this.destroy$))
@@ -325,9 +325,10 @@ export class NewMemberApplicationComponent implements OnInit, OnDestroy {
     this.toogle = true;
     if (e.target.value == 5) {
       var value = new Date(this.memberApplicationForm.value.PassportIssueDate);
-      var pickedMonth = new Date(value).getMonth() + 1;
+      var pickedMonth = (new Date(value).getMonth() + 1).toString();
       var pickedDate = new Date(value).getDate();
       var pickedYear = new Date(value).getFullYear() + 5;
+      if(pickedMonth.length==1){ pickedMonth = "0"+pickedMonth; }
       var expLimit = (
         pickedDate +
         '/' +
@@ -342,9 +343,10 @@ export class NewMemberApplicationComponent implements OnInit, OnDestroy {
       return;
     } else if (e.target.value == 10) {
       var value = new Date(this.memberApplicationForm.value.PassportIssueDate);
-      var pickedMonth = new Date(value).getMonth() + 1;
+      var pickedMonth = (new Date(value).getMonth() + 1).toString();
       var pickedDate = new Date(value).getDate();
       var pickedYear = new Date(value).getFullYear() + 10;
+      if(pickedMonth.length==1){ pickedMonth = "0"+pickedMonth; }
       var expLimit = (
         pickedDate +
         '/' +
