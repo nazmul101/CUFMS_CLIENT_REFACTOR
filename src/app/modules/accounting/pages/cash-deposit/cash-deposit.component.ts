@@ -112,6 +112,7 @@ export class CashDepositComponent implements OnInit, OnDestroy {
     else if (urlData == 'accounting') this.module = '1';
     this.store.pipe(select(getUserInfo)).subscribe((userInfo: UserInfo) => {
       this.UserData = userInfo;
+      console.log('==========',this.UserData)
     });
     this.initializeForm();
     this.getInputHelp();
