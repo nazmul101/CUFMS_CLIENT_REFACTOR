@@ -21,7 +21,7 @@ import { takeUntil } from 'rxjs/operators';
 import { CashDepositEventService } from '../../services/cash-deposit-event-service';
 import { IApplicationCommonModel, UserInfo } from 'src/app/Models/Common.model';
 import { Store, select } from '@ngrx/store';
-import { getUserInfo } from 'src/app/selector/user.selectors';
+import { getCommonData, getUserInfo } from 'src/app/selector/user.selectors';
 import { ReportCommonService } from 'src/app/services/report-common.service';
 import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
 import {
@@ -113,6 +113,9 @@ export class CashDepositComponent implements OnInit, OnDestroy {
     this.store.pipe(select(getUserInfo)).subscribe((userInfo: UserInfo) => {
       this.UserData = userInfo;
       console.log('==========',this.UserData)
+    });
+    this.store.pipe(select(getCommonData)).subscribe((cv: IApplicationCommonModel) => {
+      console.log('==========cmndata',cv)
     });
     this.initializeForm();
     this.getInputHelp();
