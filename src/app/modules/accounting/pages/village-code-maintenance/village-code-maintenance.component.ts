@@ -242,4 +242,53 @@ export class VillageCodeMaintenanceComponent implements OnInit {
   public getTableReportData() {
     this.displayTabularData = true;
   }
+  getDist(e) {
+    this.spinner.show();
+    this.accountingService
+      .getDistByDiv(e.target.value)
+      .pipe(first())
+      .subscribe(
+        (x: any) => {
+          this.spinner.hide();
+          this.distList = x;
+          console.log('this is dist list ', x);
+        },
+        (err) => {
+          this.spinner.hide();
+        }
+      );
+  }
+  getUpz(e) {
+    this.spinner.show();
+    this.accountingService
+      .getUpzByDist(e.target.value)
+      .pipe(first())
+      .subscribe(
+        (x: any) => {
+          this.spinner.hide();
+          this.upzilaList = x;
+          console.log('this is Upz list ', x);
+        },
+        (err) => {
+          this.spinner.hide();
+        }
+      );
+  }
+  getThana(e) {
+    this.spinner.show();
+    this.accountingService
+      .getThByUpz(e.target.value)
+      .pipe(first())
+      .subscribe(
+        (x: any) => {
+          this.spinner.hide();
+          this.thanaList = x;
+          console.log('this is thana list ', x);
+        },
+        (err) => {
+          this.spinner.hide();
+        }
+      );
+  }
+
 }
