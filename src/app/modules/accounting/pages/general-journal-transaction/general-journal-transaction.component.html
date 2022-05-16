@@ -8,7 +8,7 @@
             <div class="form-row ml-2 mt-2">
                 <label class="col-md-2">Transaction Type:</label>
                 <div class="form-group col-md-2 ml-2 mt-0 pt-0">
-                    <input type="text" formControlName="TransactionType" (focusout)="changeTrnType($event)" class="form-control mt-0 pt-0" required>
+                    <input type="text" formControlName="TransactionType" id="TransactionTypeSet" onClick="this.setSelectionRange(0, this.value.length)" onfocus="this.select()" (change)="changeTrnType($event)" class="form-control mt-0 pt-0" required>
                 </div>
                 <div class="form-group col-md-4">
                     <select formControlName="TransactionType" (change)="changeTrnType($event)" class="form-control  mt-0 pt-0">
@@ -28,7 +28,7 @@
             <div *ngIf="showBank" class="form-row ml-2 mt-2">
                 <label class="col-md-2">Bank Type:</label>
                 <div class="form-group col-md-2 ml-2 mt-0 pt-0">
-                    <input (focusout)="changeBankCode($event)" type="text" formControlName="BankType" class="form-control mt-0 pt-0">
+                    <input (change)="changeBankCode($event)" type="text" formControlName="BankType" class="form-control mt-0 pt-0">
                 </div>
                 <div class="form-group col-md-4">
 
@@ -53,14 +53,14 @@
             <div class="form-row ml-2 mt-2">
                 <label *ngIf="showVoucher" class="col-md-2">Voucher No:</label>
                 <div *ngIf="showVoucher" class="form-group col-md-2 ml-2 mt-0 pt-0">
-                    <input type="text" formControlName="VoucherNo" (focusout)="checkVoucher($event)" class="form-control mt-0 pt-0" required>
+                    <input type="text" id="VoucherNoSet" formControlName="VoucherNo" (change)="checkVoucher($event)" class="form-control mt-0 pt-0" required>
                 </div>
                 <div class="form-group col-md-4">
-                    <select  formControlName="GLCodeDropDown" class="form-control  mt-0 pt-0" (change)="selectChangeHandler($event)">
-                        <option value="0" class="mt-0 pt-0">-Select-</option>
-                        <option  *ngFor="let item of GLCodeDropDown" [value]="item.GLAccNo" class="mt-0 pt-0">{{item.GLAccDescAll}}
+                  <input list="glDropDown" name="glDropDown" formControlName="GLCodeDropDown" placeholder="-Select-" class="form-control  mt-0 pt-0" (change)="selectChangeHandler($event)"/>
+                    <datalist  id="glDropDown">
+                        <option  *ngFor="let item of GLCodeDropDown"  class="mt-0 pt-0 form-control">{{item.GLAccDescAll}}
                         </option>
-                    </select>
+                    </datalist>
                 </div>
                 <input type="checkbox" (change)="duplicateChange()" class="ml-3 mt-2 pt-3">
                 <label class="pt-1 ml-2">Duplicate GL Code</label>
@@ -89,7 +89,8 @@
                     <input
                       class="form-control"
                       formControlName="GLAccNo"
-                      (focusout)="GlAccNoChangeHandler($event,i,item)"
+                      id="{{ 'GLAccNoSet' + i }}"
+                      (change)="GlAccNoChangeHandler($event,i,item)"
                     />
                   </div>
                   <div class="col-md-4">
@@ -103,6 +104,7 @@
                     <input
                       class="form-control"
                       type="text"
+                      id="{{ 'TrnDescSet' + i }}"
                       formControlName="TrnDesc"
                       (change)="onChangeDesc(i, item)"
                     />
@@ -111,7 +113,10 @@
                     <input
                       class="form-control"
                       type="text"
+                      id="{{ 'GLDebitAmtSet' + i }}"
                       formControlName="GLDebitAmt"
+                      onClick="this.setSelectionRange(0, this.value.length)"
+                      onfocus="this.select()"
                       (change)="onChangeDebit(i, item)"
                     />
                   </div>
@@ -119,7 +124,10 @@
                     <input
                       class="form-control"
                       type="text"
+                      id="{{ 'GLCreditAmtSet' + i }}"
                       formControlName="GLCreditAmt"
+                      onClick="this.setSelectionRange(0, this.value.length)"
+                      onfocus="this.select()"
                       (change)="onChangeCredit(i, item)"
                     />
                   </div>
@@ -140,10 +148,14 @@
             </div>
             <div class="col-md-2 mt-2">Total Amount: </div>
             <div class="col-md-2">
-              <input type="text" formControlName="TotalDebitAmount" class="form-control mt-1 pt-0" required>
+              <input *ngIf="grneralJournalTransactionForm.value.TransactionType!=3 && grneralJournalTransactionForm.value.TotalDebitAmount!=0" type="text" formControlName="TotalDebitAmount" class="form-control mt-1 pt-0" required>
+              <input *ngIf="grneralJournalTransactionForm.value.TransactionType!=3 && grneralJournalTransactionForm.value.TotalCreditAmount!=0" type="text" TotalCreditAmount="TotalCreditAmount" class="form-control mt-1 pt-0" required>
+              <input *ngIf="grneralJournalTransactionForm.value.TransactionType==3" type="text" formControlName="TotalDebitAmount" class="form-control mt-1 pt-0" required>
             </div>
             <div class="col-md-2">
-              <input type="text" formControlName="TotalCreditAmount" class="form-control mt-1 pt-0" required>
+              <input *ngIf="grneralJournalTransactionForm.value.TransactionType!=3 && grneralJournalTransactionForm.value.TotalDebitAmount!=0" type="text" formControlName="TotalDebitAmount" class="form-control mt-1 pt-0" required>
+              <input *ngIf="grneralJournalTransactionForm.value.TransactionType!=3 && grneralJournalTransactionForm.value.TotalCreditAmount!=0" type="text" TotalCreditAmount="TotalCreditAmount" class="form-control mt-1 pt-0" required>
+              <input *ngIf="grneralJournalTransactionForm.value.TransactionType==3" type="text" formControlName="TotalCreditAmount" class="form-control mt-1 pt-0" required>
             </div>
           </div>
         </div>

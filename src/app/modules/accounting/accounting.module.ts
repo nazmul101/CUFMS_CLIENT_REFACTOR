@@ -185,6 +185,7 @@ import { SavenDaysWithdrawalNoticeComponent } from './pages/saven-days-withdrawa
 import { ExcelCollectionSheetComponent } from './pages/excel-collection-sheet/excel-collection-sheet.component';
 import { CollectorTransferComponent } from './pages/collector-transfer/collector-transfer.component';
 import { LoanDisbRecoveryAnalysisReportComponent } from './pages/reports/loan-disb-recovery-analysis-report/loan-disb-recovery-analysis-report.component';
+import { LoanApplicationReport2Component } from './pages/reports/loan-application-report2/loan-application-report2.component';
 
 @NgModule({
   declarations: [
@@ -369,6 +370,7 @@ import { LoanDisbRecoveryAnalysisReportComponent } from './pages/reports/loan-di
     ExcelCollectionSheetComponent,
     CollectorTransferComponent,
     LoanDisbRecoveryAnalysisReportComponent,
+    LoanApplicationReport2Component,
   ],
   imports: [
     CommonModule,

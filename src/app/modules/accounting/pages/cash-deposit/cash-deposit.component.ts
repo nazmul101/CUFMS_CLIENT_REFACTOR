@@ -1,8 +1,4 @@
-import {
-  Component,
-  OnDestroy,
-  OnInit,
-} from '@angular/core';
+import { Component, OnDestroy, OnInit } from '@angular/core';
 import {
   FormArray,
   FormBuilder,
@@ -23,12 +19,15 @@ import { NgxSpinnerService } from 'ngx-spinner';
 import { CashDepositService } from 'src/app/services/cash-deposit.service';
 import { takeUntil } from 'rxjs/operators';
 import { CashDepositEventService } from '../../services/cash-deposit-event-service';
-import { IApplicationCommonModel, UserInfo} from 'src/app/Models/Common.model'
+import { IApplicationCommonModel, UserInfo } from 'src/app/Models/Common.model';
 import { Store, select } from '@ngrx/store';
 import { getUserInfo } from 'src/app/selector/user.selectors';
 import { ReportCommonService } from 'src/app/services/report-common.service';
 import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
-import { ReportCommonModel, ReportKeyValue } from 'src/app/Models/report-common.model';
+import {
+  ReportCommonModel,
+  ReportKeyValue,
+} from 'src/app/Models/report-common.model';
 import { environment } from 'src/environments/environment';
 import { ActivatedRoute, ActivatedRouteSnapshot } from '@angular/router';
 
@@ -38,11 +37,11 @@ import { ActivatedRoute, ActivatedRouteSnapshot } from '@angular/router';
   styleUrls: ['./cash-deposit.component.css'],
 })
 export class CashDepositComponent implements OnInit, OnDestroy {
-  module:string = "1";
+  module: string = '1';
   cashDepositForm: FormGroup;
-  commonData : IApplicationCommonModel;
+  commonData: IApplicationCommonModel;
   UserData: UserInfo;
-  private reportModel: ReportCommonModel=new ReportCommonModel();
+  private reportModel: ReportCommonModel = new ReportCommonModel();
   ApplicationNoReject: any;
   iFrameUrl: SafeResourceUrl;
   private destroy$: Subject<void> = new Subject<void>();
@@ -67,42 +66,53 @@ export class CashDepositComponent implements OnInit, OnDestroy {
     private spinner: NgxSpinnerService,
     private store: Store,
     private sanitizer: DomSanitizer,
-    private aService:ReportCommonService,
-    private route: ActivatedRoute,
+    private aService: ReportCommonService,
+    private route: ActivatedRoute
   ) {
     this.accountDetailsData = {
       Success: true,
     };
     {
-      this.reportModel.ReportName="rptMCsGenerateVchWiseTransaction02";
-      this.reportModel.Values=[];
-    };
+      this.reportModel.ReportName = 'rptMCsGenerateVchWiseTransaction02';
+      this.reportModel.Values = [];
+    }
   }
 
   getResolvedUrl(route: ActivatedRouteSnapshot): string {
-    let url = route.pathFromRoot.map((v) => v.url.map((segment) => segment.toString()).join('/')).join('/');
+    let url = route.pathFromRoot
+      .map((v) => v.url.map((segment) => segment.toString()).join('/'))
+      .join('/');
     const queryParam = route.queryParamMap;
     if (queryParam.keys.length > 0) {
-      url += '?' + queryParam.keys.map(key => queryParam.getAll(key).map(value => key + '=' + value).join('&')).join('&');
+      url +=
+        '?' +
+        queryParam.keys
+          .map((key) =>
+            queryParam
+              .getAll(key)
+              .map((value) => key + '=' + value)
+              .join('&')
+          )
+          .join('&');
     }
     return this.getModuleName(url);
   }
-  getModuleName(urlData:any){
-    console.log(urlData)
+  getModuleName(urlData: any) {
+    console.log(urlData);
     var result = '';
-    for(var i=1;i<urlData.length;i++){
-      if(urlData[i]=='/') return result;
-      result+=urlData[i];
+    for (var i = 1; i < urlData.length; i++) {
+      if (urlData[i] == '/') return result;
+      result += urlData[i];
     }
   }
 
   ngOnInit(): void {
     var urlData = this.getResolvedUrl(this.route.snapshot);
-    if(urlData=='booth') this.module = '3'
-    else if(urlData=='accounting') this.module = '1';
-    this.store.pipe(select(getUserInfo)).subscribe((userInfo: UserInfo)=>{
-      this.UserData = userInfo
-    })
+    if (urlData == 'booth') this.module = '3';
+    else if (urlData == 'accounting') this.module = '1';
+    this.store.pipe(select(getUserInfo)).subscribe((userInfo: UserInfo) => {
+      this.UserData = userInfo;
+    });
     this.initializeForm();
     this.getInputHelp();
   }
@@ -151,7 +161,7 @@ export class CashDepositComponent implements OnInit, OnDestroy {
       this.cashDepositForm,
       this.inputHelpData
     ).setAccountType(value);
-    document.getElementById(`OldAccountNo`).focus()
+    document.getElementById(`OldAccountNo`).focus();
   }
 
   public addItem(x: ICashDepositTransactionModel): void {
@@ -217,7 +227,15 @@ export class CashDepositComponent implements OnInit, OnDestroy {
             this.atyclass1 = true;
             this.atyclass4 = true;
           }
-          setTimeout(()=> document.getElementById(`TrnAmount${data.DepositTransactions.length-1}`).focus(),100)
+          setTimeout(
+            () =>
+              document
+                .getElementById(
+                  `TrnAmount${data.DepositTransactions.length - 1}`
+                )
+                .focus(),
+            100
+          );
         });
       x.Selected = false;
     } else {
@@ -286,10 +304,10 @@ export class CashDepositComponent implements OnInit, OnDestroy {
     });
   }
 
-  onEnterOldAccHandler(e: KeyboardEvent){
+  onEnterOldAccHandler(e: KeyboardEvent) {
     if (e.keyCode != 13) return;
-    if(!this.cashDepositForm.controls['OldAccountNo'].value){
-      document.getElementById(`ManualAccountNo`).focus()
+    if (!this.cashDepositForm.controls['OldAccountNo'].value) {
+      document.getElementById(`ManualAccountNo`).focus();
       return;
     }
   }
@@ -326,10 +344,10 @@ export class CashDepositComponent implements OnInit, OnDestroy {
           });
       });
   }
-  onEnterManualAccHandler(e: KeyboardEvent){
+  onEnterManualAccHandler(e: KeyboardEvent) {
     if (e.keyCode != 13) return;
-    if(!this.cashDepositForm.controls['ManualAccountNo'].value){
-      document.getElementById(`MemberNo`).focus()
+    if (!this.cashDepositForm.controls['ManualAccountNo'].value) {
+      document.getElementById(`MemberNo`).focus();
       return;
     }
   }
@@ -347,7 +365,7 @@ export class CashDepositComponent implements OnInit, OnDestroy {
           return;
         }
         this.detailsData = data;
-        document.getElementById(`VoucherNo`).focus()
+        document.getElementById(`VoucherNo`).focus();
       });
   }
 
@@ -367,7 +385,7 @@ export class CashDepositComponent implements OnInit, OnDestroy {
             alert('Voucher Already Used by Member No. :' + r);
             this.cashDepositForm.controls['VoucherNo'].setValue('');
           } else {
-            document.getElementById(`GLAccNo${0}`).focus()
+            document.getElementById(`GLAccNo${0}`).focus();
           }
         });
     }
@@ -389,7 +407,7 @@ export class CashDepositComponent implements OnInit, OnDestroy {
         this.detailsData.DepositTransactions = r.Data;
         this.ReloadRepositList(r.Data);
         this.getAccountDetails(this.detailsData.DepositTransactions[i].AccNo);
-        setTimeout(()=> document.getElementById(`TrnAmount${i}`).focus(),100)
+        setTimeout(() => document.getElementById(`TrnAmount${i}`).focus(), 100);
       });
   }
 
@@ -410,7 +428,7 @@ export class CashDepositComponent implements OnInit, OnDestroy {
         this.detailsData.DepositTransactions = r.Data;
         this.ReloadRepositList(r.Data);
         this.getAccountDetails(this.detailsData.DepositTransactions[i].AccNo);
-        setTimeout(()=> document.getElementById(`TrnAmount${i}`).focus(),100)
+        setTimeout(() => document.getElementById(`TrnAmount${i}`).focus(), 100);
       });
   }
 
@@ -427,14 +445,20 @@ export class CashDepositComponent implements OnInit, OnDestroy {
         if (r.Success) {
           this.detailsData.DepositTransactions = r.Data;
           this.ReloadRepositList(r.Data);
-          setTimeout(()=> document.getElementById(`GLAccNo${i + 1}`).focus(),100)
+          setTimeout(
+            () => document.getElementById(`GLAccNo${i + 1}`).focus(),
+            100
+          );
         } else {
+          this.detailsData.DepositTransactions[i].TrnAmount = 0;
+          this.ReloadRepositList(this.detailsData.DepositTransactions);
           alert(r.Message);
+          return;
         }
       });
   }
 
-  onAmountChange(i: number, x: FormGroup): void {
+  onAmountChange(e: KeyboardEvent, i: number, x: FormGroup): void {
     var item = x.value as ICashDepositTransactionModel;
     this.detailsData.DepositTransactions[i].Selected = true;
     this.detailsData.DepositTransactions[i].TrnAmount = item.TrnAmount;
@@ -446,20 +470,35 @@ export class CashDepositComponent implements OnInit, OnDestroy {
         if (r.Success) {
           this.detailsData.DepositTransactions = r.Data;
           this.ReloadRepositList(r.Data);
-          setTimeout(()=> document.getElementById(`GLAccNo${i + 1}`).focus(),100)
+          setTimeout(
+            () => document.getElementById(`GLAccNo${i + 1}`).focus(),
+            100
+          );
         } else {
+          this.detailsData.DepositTransactions[i].TrnAmount = 0;
+          this.ReloadRepositList(this.detailsData.DepositTransactions);
           alert(r.Message);
+          return;
         }
       });
   }
 
-
   PensionModalYes() {
     this.showPensionMessage = false;
+    setTimeout(() => document.getElementById(`TrnAmount${this.detailsData.DepositTransactions.length-1}`).focus(), 100);
   }
   PensionModalNo() {
     this.showPensionMessage = false;
-    this.ReloadRepositList([]);
+    if (this.detailsData.DepositTransactions.length == 1) {
+      this.ReloadRepositList([]);
+    } else {
+      this.ReloadRepositList(
+        this.detailsData.DepositTransactions?.filter(
+          (e, i) => i != this.detailsData.DepositTransactions.length - 1
+        )
+      );
+      setTimeout(() => document.getElementById(`TrnAmount${this.detailsData.DepositTransactions.length-2}`).focus(), 100);
+    }
   }
 
   modalNo() {
@@ -535,16 +574,12 @@ export class CashDepositComponent implements OnInit, OnDestroy {
       });
   }
 
-  viewTransaction(){
-
-  }
-
+  viewTransaction() {}
 
   public getReportToken = () => {
-    if(this.cashDepositForm.controls['MemberNo'].value=="")
-    {
-      alert("Please Input Member Number!")
-      return
+    if (this.cashDepositForm.controls['MemberNo'].value == '') {
+      alert('Please Input Member Number!');
+      return;
     }
     this.spinner.show();
     this.setParameter();
@@ -566,19 +601,14 @@ export class CashDepositComponent implements OnInit, OnDestroy {
   private setParameter(): void {
     var fValue = this.cashDepositForm.value;
     this.reportModel.Values = [];
-    console.log("PushedVaalue:",fValue.MemberNo)
+    console.log('PushedVaalue:', fValue.MemberNo);
     this.reportModel.Values.push(
-      new ReportKeyValue('MemberNo',fValue.MemberNo),
-
+      new ReportKeyValue('MemberNo', fValue.MemberNo)
     );
-
   }
 
-    private setIframe=(x:any)=>{
-      var iFramePath =environment.reportUrl + 'id=' + x.id +'&token=' + x.token;
-      window.open(iFramePath,"_blank");
-    }
-
-
-
+  private setIframe = (x: any) => {
+    var iFramePath = environment.reportUrl + 'id=' + x.id + '&token=' + x.token;
+    window.open(iFramePath, '_blank');
+  };
 }

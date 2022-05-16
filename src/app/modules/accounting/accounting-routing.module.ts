@@ -157,6 +157,8 @@ import { StrengthAnalysisReportComponent } from './pages/reports/strength-analys
 import { ExcelCollectionSheetComponent } from './pages/excel-collection-sheet/excel-collection-sheet.component';
 import { CollectorTransferComponent } from './pages/collector-transfer/collector-transfer.component';
 import { LoanDisbRecoveryAnalysisReportComponent } from './pages/reports/loan-disb-recovery-analysis-report/loan-disb-recovery-analysis-report.component';
+import { LoanApplicationReport2Component } from './pages/reports/loan-application-report2/loan-application-report2.component';
+
 
 const routes: Routes = [
   { path: '', component: AccountingComponent },
@@ -706,6 +708,17 @@ const routes: Routes = [
     path: 'strength-analysis-report',
     component: StrengthAnalysisReportComponent,
   },
+  
+  { path: 'collector-transfer',
+    component: CollectorTransferComponent,
+  },
+
+  { path: 'loan-application-report2',
+  component: LoanApplicationReport2Component,
+  },
+
+  
+
 
   { path: 'collector-transfer', component: CollectorTransferComponent },
   {
