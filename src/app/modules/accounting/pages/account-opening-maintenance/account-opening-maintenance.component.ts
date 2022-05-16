@@ -175,7 +175,7 @@ export class AccountOpeningMaintenanceComponent implements OnInit, OnDestroy {
         if (data.Success) {
           alert(data.Message);
           //location.reload();
-          this.initializeForm();
+          location.reload();
         } else {
           alert(data.Message);
         }

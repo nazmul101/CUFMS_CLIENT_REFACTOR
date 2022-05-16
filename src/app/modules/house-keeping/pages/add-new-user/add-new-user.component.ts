@@ -37,6 +37,7 @@ export class AddNewUserComponent implements OnInit {
       IdsLevel: new FormControl('10', [Validators.required]),
       selectedOptionCode: new FormControl('0'),
       IdsName: new FormControl(''),
+      IdsMobileNo: new FormControl(''),
       GLCashCode: new FormControl('', [Validators.required]),
       SODflag: new FormControl(''),
       CSVPrintflag: new FormControl(''),
@@ -170,10 +171,10 @@ export class AddNewUserComponent implements OnInit {
   }
 
   validation() {
-    console.log(this.AddNewUserForm.controls.UserPhoneNo.value.length);
-    if (this.AddNewUserForm.controls.UserPhoneNo.value.length < 11) {
+    console.log(this.AddNewUserForm.controls.IdsMobileNo.value.length);
+    if (this.AddNewUserForm.controls.IdsMobileNo.value.length < 11) {
       alert('Invalid Mobile Number');
-      this.AddNewUserForm.controls['UserPhoneNo'].setValue('');
+      this.AddNewUserForm.controls['IdsMobileNo'].setValue('');
     }
   }
   keyPress(event: any) {
