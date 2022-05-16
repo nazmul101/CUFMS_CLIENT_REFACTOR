@@ -89,4 +89,6 @@ export interface IApplicationCommonModel{
   FinancialEndYear?:number
   CurrentMonth?:number
   CurrentYear?:number
+  MemCollectorFlag?:boolean
+  MemGroupFlag?:boolean
 }

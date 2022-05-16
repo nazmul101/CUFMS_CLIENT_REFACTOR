@@ -53,6 +53,12 @@ export class CreateMemberDdlService implements IMemberDdlSelectionService{
         this.memberApplicationForm.controls['MemRegNo'].setValue(this.ddlValue);
         this.memberApplicationForm.controls['MemRegNoCode'].setValue(this.inputFieldValue);
     }
+    public setCollector(value:number){
+        console.log('=====',value)
+        var item= this.inputHelpData.Collector?.find(e=> e.CollectorNo == value)
+        this.memberApplicationForm.controls['MemColNo'].setValue(item!=null?item.CollectorNo:0);
+        this.memberApplicationForm.controls['MemColCode'].setValue(item!=null?item.CollectorNo.toString():'');
+    }
 
     public setAge(value:any){
         console.log(value);

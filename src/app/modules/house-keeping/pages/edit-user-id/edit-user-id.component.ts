@@ -53,6 +53,7 @@ export class EditUserIdComponent implements OnInit {
       AutoVchflag: new FormControl(''),
       SMSflag: new FormControl(''),
       GLCashCodeDescription: new FormControl('0'),
+      IdsMobileNo: new FormControl('')
     });
   }
 
@@ -144,6 +145,7 @@ export class EditUserIdComponent implements OnInit {
               AutoVchflag: x.AutoVchflag,
               SMSflag: x.SMSflag,
               GLCashCodeDescription: x.GLCashCode,
+              IdsMobileNo: x.IdsMobileNo
             });
           
 
@@ -262,6 +264,14 @@ export class EditUserIdComponent implements OnInit {
     let inputChar = String.fromCharCode(event.charCode);
     if (event.keyCode != 8 && !pattern.test(inputChar)) {
       event.preventDefault();
+    }
+  }
+
+  validation() {
+    console.log(this.EditUserForm.controls.IdsMobileNo.value.length);
+    if (this.EditUserForm.controls.IdsMobileNo.value.length < 11) {
+      alert('Invalid Mobile Number');
+      this.EditUserForm.controls['IdsMobileNo'].setValue('');
     }
   }
 }

@@ -166,7 +166,10 @@ export class ChequeBookIssueComponent implements OnInit {
     if (this.ChequeBookIssueForm.value.AccType == '') {
       alert('Please Select the Account Type');
       this.ChequeBookIssueForm.controls['OldAccNO'].setValue('');
-    } else {
+    }if(this.ChequeBookIssueForm.value.OldAccNO==''){
+      return;
+    }
+    else {
       let data = {
         OldAcc: this.ChequeBookIssueForm.value.OldAccNO,
         AccTypeCode: this.ChequeBookIssueForm.value.AccType,
