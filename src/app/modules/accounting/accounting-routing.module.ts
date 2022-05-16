@@ -156,13 +156,16 @@ import { AuditReportsComponent } from './pages/reports/audit-reports/audit-repor
 import { StrengthAnalysisReportComponent } from './pages/reports/strength-analysis-report/strength-analysis-report.component';
 import { ExcelCollectionSheetComponent } from './pages/excel-collection-sheet/excel-collection-sheet.component';
 import { CollectorTransferComponent } from './pages/collector-transfer/collector-transfer.component';
-
+import { LoanDisbRecoveryAnalysisReportComponent } from './pages/reports/loan-disb-recovery-analysis-report/loan-disb-recovery-analysis-report.component';
 
 const routes: Routes = [
   { path: '', component: AccountingComponent },
   { path: 'chart-of-account-report', component: ChartOfAccountReportComponent },
   { path: 'new-member-application', component: NewMemberApplicationComponent },
-  { path: 'excel-collection-and-disbursement-sheet', component: ExcelCollectionSheetComponent },
+  {
+    path: 'excel-collection-and-disbursement-sheet',
+    component: ExcelCollectionSheetComponent,
+  },
   {
     path: 'edit-member-application',
     component: EditMemberApplicationComponent,
@@ -285,7 +288,10 @@ const routes: Routes = [
     component: AutoInstructionDepositProcessComponent,
   },
   { path: 'new-group-maintenance', component: NewGroupMaintenaceComponent },
-  { path: 'saven-days-withdrawal-notice', component: SavenDaysWithdrawalNoticeComponent },
+  {
+    path: 'saven-days-withdrawal-notice',
+    component: SavenDaysWithdrawalNoticeComponent,
+  },
   {
     path: 'new-collector-maintenance',
     component: NewCollectorsMaintenanceComponent,
@@ -700,12 +706,12 @@ const routes: Routes = [
     path: 'strength-analysis-report',
     component: StrengthAnalysisReportComponent,
   },
-  
-  { path: 'collector-transfer',
-    component: CollectorTransferComponent,
+
+  { path: 'collector-transfer', component: CollectorTransferComponent },
+  {
+    path: 'loan-disb.and-recovery-analysis-report',
+    component: LoanDisbRecoveryAnalysisReportComponent,
   },
-
-
 ];
 
 @NgModule({
