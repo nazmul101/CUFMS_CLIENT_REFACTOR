@@ -104,6 +104,7 @@ export class AutoInstructionDepositProcessComponent implements OnInit {
         (x: any) => {
           this.spinner.hide();
           this.InstructionDepositList = [];
+          alert('Calculation Done!')
         },
         (err) => {
           this.spinner.hide();
