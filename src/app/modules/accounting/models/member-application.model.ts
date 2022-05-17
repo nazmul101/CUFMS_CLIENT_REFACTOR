@@ -39,6 +39,7 @@ export class MemberApplicationModel {
   DateOfBirth?: string;
   Age?: number;
   MemRegNo?: number;
+  MemColCode?: number;
   Gender?: number;
   Religion?: number;
   MaritalStatus?: number;

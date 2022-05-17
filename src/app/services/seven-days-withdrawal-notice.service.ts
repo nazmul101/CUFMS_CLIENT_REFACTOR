@@ -34,7 +34,14 @@ export class SevenDaysWithdrwalNoticeService {
   }
   public GetNoticeList(AccNo:number) {
     return this.httpClient.get<any>(
-      this.apiAction + `NoticeList?MemNo=${AccNo}`
+      this.apiAction + `NoticeList?AccNo=${AccNo}`
     );
   }
+  public AddUpdateNotice(data:any) {
+    return this.httpClient.post<any>(
+      this.apiAction + `AddEditNotice`,data
+    );
+  }
+
+
 }
