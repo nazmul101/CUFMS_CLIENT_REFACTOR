@@ -64,7 +64,7 @@
     <div class="form-row">
       <label class="col-md-3">Thana Code:</label>
       <div class="form-group col-md-6">
-        <select formControlName="ThanaName" class="form-control pt-0">
+        <select formControlName="ThanaName" class="form-control pt-0" >
           <option value="0">Select</option>
           <option *ngFor="let item of thanaList" [value]="item.ThanaOrgCode">
             {{ item.ThanaDescription }}
@@ -75,7 +75,7 @@
     <div class="form-row">
       <label class="col-md-3">Upzila Code:</label>
       <div class="form-group col-md-6">
-        <select formControlName="UpzilaDescription" class="form-control pt-0">
+        <select formControlName="UpzilaDescription" class="form-control pt-0" (change)="getThana($event)">
           <option value="0">Select</option>
           <option *ngFor="let item of upzilaList" [value]="item.UpzilaOrgCode">
             {{ item.UpzilaDescription }}
@@ -86,9 +86,9 @@
     <div class="form-row">
       <label class="col-md-3">District Code:</label>
       <div class="form-group col-md-6">
-        <select formControlName="DistDescription" class="form-control pt-0">
+        <select formControlName="DistDescription" class="form-control pt-0" (change)="getUpz($event)">
           <option value="0">Select</option>
-          <option *ngFor="let item of distList" [value]="item.DistOrgCode">
+          <option *ngFor="let item of distList" [value]="item.DistOrgCode" >
             {{ item.DistDescription }}
           </option>
         </select>
@@ -97,7 +97,7 @@
     <div class="form-row">
       <label class="col-md-3">Division Code:</label>
       <div class="form-group col-md-6">
-        <select formControlName="DivisionDescription" class="form-control">
+        <select formControlName="DivisionDescription" class="form-control pt-0" (change)="getDist($event)">
           <option *ngFor="let item of divisionList" [value]="item.DivisionOrgCode">
             {{ item.DivisionDescription }}
           </option>

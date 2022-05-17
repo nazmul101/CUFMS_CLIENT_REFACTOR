@@ -129,9 +129,24 @@
       </div>
     </div>
     <div class="col-md-6">
-      <button type="button" class="btn mt-3" (click)="saveOrUpdate()">
+      <button type="button" class="btn btn-success mt-3" (click)="saveOrUpdate()">
         {{ submitButtonText }}
       </button>
     </div>
   </form>
+  <div *ngIf="collectorInfoList.length != 0 " class="mx-auto set-height col-md-8 mt-1">
+    <p class="title">Select Collector</p>
+    <table id="Data">
+        <tr>
+            <th>Select</th> 
+            <th>Collector Name</th>
+            <th>Code</th>
+        </tr>
+        <tr *ngFor="let item of collectorInfoList">
+          <td class="text-center"><input type="checkbox"></td>
+            <td class="text-center">{{item.ColName}}</td>
+            <td class="text-center">{{item.ColNo}}</td>
+        </tr>
+    </table>
+</div>
 </app-accounting-wrapper>

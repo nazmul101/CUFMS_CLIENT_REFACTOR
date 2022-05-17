@@ -83,7 +83,7 @@ export class EditMemberApplicationComponent implements OnInit, OnDestroy {
       PreVillage: new FormControl('0'),
       PreVillageCode: new FormControl(''),
       PreTelephone: new FormControl(''),
-      PreMobile: new FormControl(''),
+      PreMobile: new FormControl('', [Validators.required]),
       PreEmail: new FormControl(null),
       PerAddressLine1: new FormControl(''),
       PerVillage: new FormControl('0'),

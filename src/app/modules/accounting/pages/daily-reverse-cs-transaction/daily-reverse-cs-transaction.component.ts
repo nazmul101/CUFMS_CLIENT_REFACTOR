@@ -142,7 +142,7 @@ export class DailyReverseCsTransactionComponent implements OnInit {
       }
       this.dailyReverseCSTrnService.CSDailyTrnReverseData(data).pipe(first()).subscribe((x: any) => {
         this.spinner.hide();
-        if(x==0){
+        if(!x.Success){
           this.toastr.error('Data reverse not possible.', "Error");
         }
         else{

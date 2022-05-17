@@ -83,41 +83,34 @@ export class ChequeBookCounterComponent implements OnInit {
 
 
   begNoChanged = () => {
-    if(this.ChequeCounterForm.value.BeginNo ==1){
-      let formValue = {
-        ChqeFx:this.ChequeCounterForm.value.ChqeFx,
-        ChqbPage: this.ChequeCounterForm.value.ChqbPage,
-        BeginNo:this.ChequeCounterForm.value.BeginNo,
-     }
-     console.log("This is form value", formValue)
-     this.spinner.show();
-     this.accountingService
-       .BegNoChanged(formValue)
-       .pipe(first())
-       .subscribe(
-         (x: any) => {
-           console.log("This is x",x);
-           this.ChequeCounterForm.controls['EndNo'].setValue(x.EndNo)
-           if(x.Msg != null){
-             this.toastr.error(x.Msg);
-             this.ChequeCounterForm.controls['BeginNo'].setValue('')
-             this.ChequeCounterForm.controls['ChqeFx'].setValue('')
-             this.ChequeCounterForm.controls['ChqbPage'].setValue('')
-           }
-           this.spinner.hide();
-         },
-         (err) => {
-           this.spinner.hide();
-         }
-       )
-    }else{
-      alert("Invalid Cheque Serial No.")
-      this.ChequeCounterForm.controls['BeginNo'].setValue('')
-      return;
+    let formValue = {
+      ChqeFx:this.ChequeCounterForm.value.ChqeFx,
+      ChqbPage: this.ChequeCounterForm.value.ChqbPage,
+      BeginNo:this.ChequeCounterForm.value.BeginNo,
     }
-
+    console.log("This is form value", formValue)
+    this.spinner.show();
+    this.accountingService
+      .BegNoChanged(formValue)
+      .pipe(first())
+      .subscribe(
+        (x: any) => {
+          console.log("This is x",x);
+          this.ChequeCounterForm.controls['EndNo'].setValue(x.EndNo)
+          if(x.Msg != null){
+            this.toastr.error(x.Msg);
+            this.ChequeCounterForm.controls['BeginNo'].setValue('')
+            this.ChequeCounterForm.controls['ChqeFx'].setValue('')
+            this.ChequeCounterForm.controls['ChqbPage'].setValue('')
+          }
+          this.spinner.hide();
+        },
+        (err) => {
+          this.spinner.hide();
+        }
+      )
   };
-  
+
   dateChanged(){
     this.accountingService
     .DateChanged(this.ChequeCounterForm.value.ChqBIssDt)
@@ -132,7 +125,7 @@ export class ChequeBookCounterComponent implements OnInit {
       }
     );
   }
-  
+
   insertDetails = () => {
     this.spinner.show();
     var formValue = this.ChequeCounterForm.value;

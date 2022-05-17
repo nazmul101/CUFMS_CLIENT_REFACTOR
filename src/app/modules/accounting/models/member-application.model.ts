@@ -18,6 +18,7 @@ export class MemberApplicationInputHelp {
   Relation: IdDescription[];
   Regions: IdDescription[];
   VillageList: IdDescription[];
+  Collector:any[]
 }
 
 export class OldMemberInfo {

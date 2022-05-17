@@ -156,6 +156,13 @@ import { StandardProcessComponent } from './pages/year-closing-process/standard-
 import { TimeDepositProcessComponent } from './pages/year-closing-process/time-deposit-process/time-deposit-process.component';
 import { YearEndPostTranscationComponent } from './pages/year-end-post-transcation/year-end-post-transcation.component';
 import { YearEndReverseTransactionComponent } from './pages/year-end-reverse-transaction/year-end-reverse-transaction.component';
+//import { AuditReportsComponent } from './pages/reports/audit-reports/audit-reports.component';
+//import { StrengthAnalysisReportComponent } from './pages/reports/strength-analysis-report/strength-analysis-report.component';
+//import { ExcelCollectionSheetComponent } from './pages/excel-collection-sheet/excel-collection-sheet.component';
+//import { CollectorTransferComponent } from './pages/collector-transfer/collector-transfer.component';
+import { LoanDisbRecoveryAnalysisReportComponent } from './pages/reports/loan-disb-recovery-analysis-report/loan-disb-recovery-analysis-report.component';
+//import { LoanApplicationReport2Component } from './pages/reports/loan-application-report2/loan-application-report2.component';
+
 
 const routes: Routes = [
   { path: '', component: AccountingComponent },
@@ -711,6 +718,19 @@ const routes: Routes = [
   {
     path: 'loan-application-report2',
     component: LoanApplicationReport2Component,
+  },
+
+  { path: 'loan-application-report2',
+  component: LoanApplicationReport2Component,
+  },
+
+  
+
+
+  { path: 'collector-transfer', component: CollectorTransferComponent },
+  {
+    path: 'loan-disb.and-recovery-analysis-report',
+    component: LoanDisbRecoveryAnalysisReportComponent,
   },
 ];
 

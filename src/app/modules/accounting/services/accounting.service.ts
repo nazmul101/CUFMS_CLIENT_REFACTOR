@@ -68,6 +68,25 @@ export class AccountingService {
       body
     );
   }
+
+  public getDistByDiv(body) {
+    return this.httpClient.get(
+      createUrl(`Accounting/VillageCode/GetInfoByDivCode?divCode=` + body),
+      body
+    );
+  }
+  public getUpzByDist(body) {
+    return this.httpClient.get(
+      createUrl(`Accounting/VillageCode/GetInfoByDistCode?distCode=` + body),
+      body
+    );
+  }
+  public getThByUpz(body) {
+    return this.httpClient.get(
+      createUrl(`Accounting/VillageCode/GetInfoByUpzCode?upzCode=` + body),
+      body
+    );
+  }
   // Update and Insert Village Information
   public insertAndUpdate(body) {
     return this.httpClient.post(
@@ -412,6 +431,9 @@ export class AccountingService {
     return this.httpClient.get(
       createUrl(`Accounting/GroupCode/GetGroupInfo?RegNo=` + body)
     );
+  }
+  public getCollectorsInfo() {
+    return this.httpClient.get(createUrl(`Accounting/GroupCode/GetCollectorsInfo`));
   }
 
   public insertUpdate(body) {
