@@ -35,7 +35,7 @@ export class AccountStatusComponent implements OnInit {
 
   private initializeForm() {
     this.AccountStatusCodeForm = new FormGroup({
-      AccStatusCode: new FormControl('', [Validators.required]),
+      AccStatusCode: new FormControl(''),
       selectedOptionCode: new FormControl('0'),
       AccStatusDescription: new FormControl('', [Validators.required]),
     });
@@ -140,25 +140,6 @@ export class AccountStatusComponent implements OnInit {
             }
           );
       }
-    }
-    if (this.AccountStatusCodeForm.invalid) {
-      alert('You Must Fillup Required Field !');
-    } else {
-      this.spinner.show();
-      var formValue = this.AccountStatusCodeForm.value;
-      this.houseKeepingService
-        .insert('AccountStatusCode', formValue)
-        .pipe(first())
-        .subscribe(
-          (x: AccountStatusCode[]) => {
-            this.getDataList();
-            this.initializeForm();
-            this.spinner.hide();
-          },
-          (err) => {
-            this.spinner.hide();
-          }
-        );
     }
   };
 
