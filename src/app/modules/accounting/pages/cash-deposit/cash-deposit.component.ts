@@ -362,6 +362,7 @@ export class CashDepositComponent implements OnInit, OnDestroy {
         this.spinner.hide();
         if (!data.Success) {
           alert(data.Message);
+          this.cashDepositForm.controls['MemberNo'].setValue('');
           return;
         }
         this.detailsData = data;
@@ -396,10 +397,12 @@ export class CashDepositComponent implements OnInit, OnDestroy {
     this.detailsData.DepositTransactions[i].Selected = true;
     this.detailsData.DepositTransactions[i].GLAccNo = item.GLAccNo;
     this.detailsData.GLCashCode = this.inputHelpData.UserCashCode;
+    this.spinner.show();
     this.pService
       .GLCodeChange(this.detailsData)
       .pipe(takeUntil(this.destroy$))
       .subscribe((r) => {
+        this.spinner.hide();
         if (!r.Success) {
           this.toaster.warning(r.Message);
           return;
@@ -418,10 +421,12 @@ export class CashDepositComponent implements OnInit, OnDestroy {
     this.detailsData.DepositTransactions[i].Selected = true;
     this.detailsData.DepositTransactions[i].GLAccNo = item.GLAccNo;
     this.detailsData.GLCashCode = this.inputHelpData.UserCashCode;
+    this.spinner.show();
     this.pService
       .GLCodeChange(this.detailsData)
       .pipe(takeUntil(this.destroy$))
       .subscribe((r) => {
+        this.spinner.hide();
         if (!r.Success) {
           alert(r.Message);
           return;
@@ -440,10 +445,12 @@ export class CashDepositComponent implements OnInit, OnDestroy {
     this.detailsData.DepositTransactions[i].Selected = true;
     this.detailsData.DepositTransactions[i].TrnAmount = item.TrnAmount;
     this.detailsData.GLCashCode = this.inputHelpData.UserCashCode;
+    this.spinner.show();
     this.pService
       .onAmountChange(this.detailsData)
       .pipe(takeUntil(this.destroy$))
       .subscribe((r) => {
+        this.spinner.hide();
         if (r.Success) {
           this.detailsData.DepositTransactions = r.Data;
           this.ReloadRepositList(r.Data);
@@ -465,10 +472,12 @@ export class CashDepositComponent implements OnInit, OnDestroy {
     this.detailsData.DepositTransactions[i].Selected = true;
     this.detailsData.DepositTransactions[i].TrnAmount = item.TrnAmount;
     this.detailsData.GLCashCode = this.inputHelpData.UserCashCode;
+    this.spinner.show();
     this.pService
       .onAmountChange(this.detailsData)
       .pipe(takeUntil(this.destroy$))
       .subscribe((r) => {
+        this.spinner.hide();
         if (r.Success) {
           this.detailsData.DepositTransactions = r.Data;
           this.ReloadRepositList(r.Data);
