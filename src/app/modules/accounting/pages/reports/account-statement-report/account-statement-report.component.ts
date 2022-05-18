@@ -482,7 +482,7 @@ export class AccountStatementReportComponent implements OnInit, OnDestroy {
       this.MemberDetailsListByOldAcNo.AccAtyClass == '1'
     ) {
       //this.reportModel.ReportName = 'AccountStatementIntPenalty01';
-      this.reportModel.ReportName = 'rptMCSAccountStatementIntPenalty01g';
+      this.reportModel.ReportName = 'rptMCSAccountStatementIntPenalty01';
 
       console.log(this.reportModel.ReportName);
     } else if (

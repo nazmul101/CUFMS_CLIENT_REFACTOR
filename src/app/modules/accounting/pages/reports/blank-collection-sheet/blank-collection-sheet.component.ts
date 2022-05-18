@@ -169,16 +169,11 @@ else if(fValue.AllAccDdl==757 || fValue.AllAccDdl==758 ||fValue.AllAccDdl==759)
   console.log(this.reportModel.Values);
 }
 
-  private setIframe=(x:any)=>{
-    var frame = document.querySelector('iframe');
-    frame.contentWindow.postMessage("message", '*');
+private setIframe = (x: any) => {
+  var iFramePath = environment.reportUrl + 'id=' + x.id + '&token=' + x.token;
 
-    var iFramePath =environment.reportUrl + 'id=' + x.id +'&token=' + x.token;
-
-    this.iFrameUrl = this.sanitizer.bypassSecurityTrustResourceUrl(
-      iFramePath
-    );
-  }
+  window.open(iFramePath, '_blank');
+};
 
 
   exitPage(){

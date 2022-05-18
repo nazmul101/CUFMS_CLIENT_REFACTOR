@@ -97,3 +97,9 @@ input[type="radio"] {
     margin-left: 0px;
   }
 }
+button.btn.btn-success {
+  margin-left: 18rem !important;
+}
+button.btn.btn-danger {
+  margin-left: 1rem !important;
+}
