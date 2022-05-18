@@ -94,6 +94,7 @@ export class LoanReturnScheduleComponent implements OnInit {
     this.loanDataForHelp.LoanCalMethod = x.LoanInterestCalMethod;
     this.loanDataForHelp.LoanAccountTypeTitle = accountTypeTitle;
     console.log(this.loanDataForHelp);
+    this.spinner.show();
     this.loanApplicationService
       .ReturnScheduleData(this.loanDataForHelp)
       .pipe(takeUntil(this.destroy$))
@@ -108,6 +109,7 @@ export class LoanReturnScheduleComponent implements OnInit {
           this.dataList[i].LoanMthDate = momentVariable;
         }
         console.log(this.dataList);
+        this.spinner.hide();
       });
   }
   closeThisPage() {
