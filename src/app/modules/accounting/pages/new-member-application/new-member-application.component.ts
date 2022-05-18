@@ -64,14 +64,14 @@ export class NewMemberApplicationComponent implements OnInit, OnDestroy {
       .subscribe((cd: IApplicationCommonModel) => {
         this.CommonData = cd;
       });
-    if (this.CommonData.MemCollectorFlag) {
+    if (this.CommonData?.MemCollectorFlag) {
       this.memberApplicationForm
         .get('MemColCode')
         .setValidators(Validators.required);
     } else {
       this.memberApplicationForm.get('MemColCode').clearValidators();
     }
-    if (this.CommonData.MemGroupFlag) {
+    if (this.CommonData?.MemGroupFlag) {
       this.memberApplicationForm
         .get('MemRegNo')
         .setValidators(Validators.required);
@@ -243,7 +243,6 @@ export class NewMemberApplicationComponent implements OnInit, OnDestroy {
   }
 
   onCollectorChange(value: number): any {
-    console.log('val===', value);
     new CreateMemberDdlService(
       this.memberApplicationForm,
       this.inputHelpData
@@ -285,7 +284,6 @@ export class NewMemberApplicationComponent implements OnInit, OnDestroy {
     }
     this.spinner.show();
     var fValue = this.memberApplicationForm.value;
-    console.log('Parameter value', fValue);
     this.applicationService
       .Insert(fValue)
       .pipe(takeUntil(this.destroy$))
@@ -328,10 +326,13 @@ export class NewMemberApplicationComponent implements OnInit, OnDestroy {
     if (e.target.value == 5) {
       var value = new Date(this.memberApplicationForm.value.PassportIssueDate);
       var pickedMonth = (new Date(value).getMonth() + 1).toString();
-      var pickedDate = new Date(value).getDate();
+      var pickedDate = (new Date(value).getDate()).toString();
       var pickedYear = new Date(value).getFullYear() + 5;
       if (pickedMonth.length == 1) {
         pickedMonth = '0' + pickedMonth;
+      }
+      if(pickedDate.length ==1){
+        pickedDate = '0' + pickedDate;
       }
       var expLimit = (
         pickedDate +
@@ -348,10 +349,13 @@ export class NewMemberApplicationComponent implements OnInit, OnDestroy {
     } else if (e.target.value == 10) {
       var value = new Date(this.memberApplicationForm.value.PassportIssueDate);
       var pickedMonth = (new Date(value).getMonth() + 1).toString();
-      var pickedDate = new Date(value).getDate();
+      var pickedDate = (new Date(value).getDate()).toString();
       var pickedYear = new Date(value).getFullYear() + 10;
       if (pickedMonth.length == 1) {
         pickedMonth = '0' + pickedMonth;
+      }
+      if(pickedDate.length ==1){
+        pickedDate = '0' + pickedDate;
       }
       var expLimit = (
         pickedDate +

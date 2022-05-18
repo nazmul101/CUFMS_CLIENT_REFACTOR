@@ -2,8 +2,8 @@
     <form [formGroup]='AccountStatusCodeForm' novalidate class="mx-auto  border col-md-6 main-container pb-3">
         <p class="bg-dark title"> Account Status Maintenance</p>
         <div class="form-row">
-            <label>Account Status Code:</label><span class="text-danger">*</span>
-            <div class="form-group col-md-4">
+            <label>Account Status Code:</label>
+            <div class="form-group col-md-4 ml-2">
                 <input type="text" (focusout)="changeSelectValue($event)" class="form-control" id="AccStatusCode" formControlName="AccStatusCode" name="AccStatusCode">
             </div>
             <div class="form-group col-md-4">
