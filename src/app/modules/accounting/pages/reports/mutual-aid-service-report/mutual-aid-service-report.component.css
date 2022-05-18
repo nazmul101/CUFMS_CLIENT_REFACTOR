@@ -33,7 +33,7 @@ input[type="radio"] {
 }
 
 .buttons {
-  margin-left: 250px;
+  margin-left: 265px;
 }
 
 .btn {
@@ -55,7 +55,7 @@ input[type="radio"] {
 }
 
 .set-height {
-  height: 210px;
+  height: 4400px;
   overflow-x: auto;
   padding: 0px !important;
 }
@@ -76,8 +76,8 @@ input[type="radio"] {
 }
 
 #Data th {
-  padding-top: 12px;
-  padding-bottom: 12px;
+  padding-top: 2px;
+  padding-bottom: 2px;
   text-align: left;
   background-color: #0069aa;
   color: white;
