@@ -84,11 +84,14 @@
                 </div>
             </div>
             <div class="buttons mb-2">
-                <button type="button" class="btn ml-5">
+                <button type="button" class="btn ml-5" (click)="AddEditCancelNotice(0)">
                     Add Notice
                 </button>
-                <button type="button" class="btn ml-5">
+                <button type="button" class="btn ml-5" (click)="AddEditCancelNotice(1)">
                     Edit Notice
+                </button>
+                <button type="button" class="btn ml-5" (click)="AddEditCancelNotice(2)">
+                    Cancel Notice
                 </button>
             </div>
         </div>
@@ -97,20 +100,26 @@
                 <tr>
 
                     <th>Select</th>
-                    <th>Account Type</th>
-                    <th>Account No.</th>
-                    <th>Account Balance</th>
-                    <th>MemNo</th>
-                    <th>Acc Type</th>
+                    <th>Srl</th>							
+                    <th>NoticeDate</th>
+                    <th>NoticeAmount</th>
+                    <th>WithdrawalDate</th>
+                    <th>Note</th>
+                    <th>Status</th>
+                    <th>StatusDate</th>
+                    <th>NTCStatus</th>
                     <th>ID</th>
                 </tr>
                 <tr *ngFor="let item of NoticeList">
-                    <td>Edit</td>
-                    <td>{{ item.AccTypeDescription }}</td>
-                    <td>{{ item.AccNo }}</td>
-                    <td>{{ item.AccBalance }}</td>
-                    <td>{{ item.MemNo }}</td>
-                    <td>{{ item.AccType }}</td>
+                    <td (click)="OnEdit(item)" style="cursor: pointer;"><button type="button">Edit</button></td>
+                    <td>{{ item.Srl }}</td>
+                    <td>{{ item.NoticeDate }}</td>
+                    <td>{{ item.NoticeAmount }}</td>
+                    <td>{{ item.WithdrawalDate }}</td>
+                    <td>{{ item.Note }}</td>
+                    <td>{{ item.Status }}</td>
+                    <td>{{ item.StatusDate }}</td>
+                    <td>{{ item.NTCStatus }}</td>
                     <td>{{ item.Id }}</td>
                 </tr>
             </table>

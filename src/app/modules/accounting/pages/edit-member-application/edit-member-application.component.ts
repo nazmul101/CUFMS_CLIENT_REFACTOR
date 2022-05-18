@@ -13,7 +13,9 @@ import {
 import { CreateMemberDdlService } from '../../services/create-member-control-events';
 import { EditMemberApplicationService } from '../../services/edit-member-application-service';
 import { DatePipe } from '@angular/common';
-
+import { IApplicationCommonModel } from 'src/app/Models/Common.model';
+import { Store, select } from '@ngrx/store';
+import { getCommonData } from 'src/app/selector/user.selectors';
 @Component({
   selector: 'app-edit-member-application',
   templateUrl: './edit-member-application.component.html',
@@ -29,12 +31,13 @@ export class EditMemberApplicationComponent implements OnInit, OnDestroy {
   public permanentVillage: IVillageDetails;
   public memberName1: string;
   public memberName2: string;
-
+  CommonData: IApplicationCommonModel;
   constructor(
     private applicationService: MemberApplicationService,
     public datepipe: DatePipe,
     private spinner: NgxSpinnerService,
-    private toaster: ToastrService
+    private toaster: ToastrService,
+    private store: Store
   ) {
     this.presentVillage = { VillageCode: 0 };
     this.permanentVillage = { VillageCode: 0 };
@@ -53,6 +56,25 @@ export class EditMemberApplicationComponent implements OnInit, OnDestroy {
         );
         this.spinner.hide();
       });
+    this.store
+      .pipe(select(getCommonData))
+      .subscribe((cd: IApplicationCommonModel) => {
+        this.CommonData = cd;
+      });
+    if (this.CommonData?.MemCollectorFlag) {
+      this.memberApplicationForm
+        .get('MemColCode')
+        .setValidators(Validators.required);
+    } else {
+      this.memberApplicationForm.get('MemColCode').clearValidators();
+    }
+    if (this.CommonData?.MemGroupFlag) {
+      this.memberApplicationForm
+        .get('MemRegNo')
+        .setValidators(Validators.required);
+    } else {
+      this.memberApplicationForm.get('MemRegNo').clearValidators();
+    }
   }
 
   private initializeForm() {
@@ -68,7 +90,9 @@ export class EditMemberApplicationComponent implements OnInit, OnDestroy {
       SpouseName: new FormControl('', [Validators.required]),
       DateOfBirth: new FormControl(''),
       Age: new FormControl(null),
-      MemRegNo: new FormControl('0', [Validators.required]),
+      MemColCode: new FormControl('0'),
+      MemColNo: new FormControl(''),
+      MemRegNo: new FormControl('0'),
       MemRegNoCode: new FormControl(''),
       Gender: new FormControl('0', [Validators.required]),
       GenderCode: new FormControl(''),
@@ -143,6 +167,7 @@ export class EditMemberApplicationComponent implements OnInit, OnDestroy {
             this.inputHelpData
           ).setApplicationDetails(res);
           console.log('This is response', res);
+          this.memberApplicationForm.controls['MemColNo'].setValue(res.MemColCode==0 ? "" : res.MemColCode);
           let dat = this.memberApplicationForm.value.DateOfBirth;
           this.onBirthDateChange(this.memberApplicationForm.value.DateOfBirth);
           this.onPreVillage(res.PreVillage);
@@ -249,7 +274,12 @@ export class EditMemberApplicationComponent implements OnInit, OnDestroy {
     ).setMemberGroup(value);
     document.getElementById(`PreAddressLine1`).focus();
   }
-
+  onCollectorChange(value: number): any {
+    new CreateMemberDdlService(
+      this.memberApplicationForm,
+      this.inputHelpData
+    ).setCollector(value);
+  }
   onBirthDateChange(value: string) {
     if (value.toString().length > 10)
       value = this.datepipe.transform(value, 'dd/MM/yyyy');
