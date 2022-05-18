@@ -85,7 +85,9 @@ export class YeGeneralJournalTransactionComponent implements OnInit {
       this.CashDataAll = x.CashDataAll;
       this.SavedTransactions = x.SavedTransactions;
       this.spinner.hide();
+      setTimeout(()=> document.getElementById(`TransactionTypeSet`).focus(),100)
     })
+    setTimeout(()=> document.getElementById(`TransactionTypeSet`).focus(),100)
   }
 
   public addItem(x: YeGeneralJounalTrnDepositTrnModel): void {
@@ -150,6 +152,7 @@ export class YeGeneralJournalTransactionComponent implements OnInit {
         this.showBank = false;
       }
       this.yeGrneralJournalTransactionForm.controls['TransactionType'].setValue(event.target.value);
+      setTimeout(()=> document.getElementById(`VoucherNoSet`).focus(),100)
     }
   }
 
@@ -169,7 +172,7 @@ export class YeGeneralJournalTransactionComponent implements OnInit {
       ) as FormArray;
       var temp = this.DepositTransactions.value[this.DepositTransactions.length-1];
       this.DepositTransactions.removeAt(this.DepositTransactions.length-1);
-      
+
       this.temporary.GLAccNo = x.GLAccNo;
       this.temporary.GLAccDesc =  x.GLAccDesc;
       this.temporary.GLCreditAmt = 0;
@@ -178,8 +181,10 @@ export class YeGeneralJournalTransactionComponent implements OnInit {
       this.temporary.TrnDesc = temp.TrnDesc;
       this.temporary.Id = temp.Id;
       this.addItem(this.temporary);
+      var len =  this.DepositTransactions.length;
+      setTimeout(()=> document.getElementById(`TrnDescSet${len-1}`).focus(),100)
     })
-    
+
   }
 
   addToDepositTemp(data:any){
@@ -191,6 +196,9 @@ export class YeGeneralJournalTransactionComponent implements OnInit {
     }
     else{
       this.addToTable(data);
+      var len =  this.DepositTransactions.length;
+      console.log(len)
+      setTimeout(()=> document.getElementById(`TrnDescSet${len-1}`).focus(),100)
     }
 
   }
@@ -250,11 +258,14 @@ export class YeGeneralJournalTransactionComponent implements OnInit {
       } else if(x.value.GLCreditAmt!=""){
         this.onChangeCredit(i,x);
       }
+      else{
+        setTimeout(()=> document.getElementById(`GLDebitAmtSet${i}`).focus(),100)
+      }
     }
   }
 
   onChangeDebit(i:number, x:FormGroup){
-    if(this.yeGrneralJournalTransactionForm.value.VoucherList[i].GLCreditAmt!="0"){
+    if(this.yeGrneralJournalTransactionForm.value.DepositTransactions[i].GLCreditAmt!='0'){
       this.reshapeData(i,1);
       return;
     }
@@ -265,19 +276,22 @@ export class YeGeneralJournalTransactionComponent implements OnInit {
     else if(i!=0){
       if((this.yeGrneralJournalTransactionForm.value.DepositTransactions[i-1].GLDebitAmt==0 || this.yeGrneralJournalTransactionForm.value.DepositTransactions[i-1].GLDebitAmt=="") && (this.yeGrneralJournalTransactionForm.value.TransactionType!="3" || this.yeGrneralJournalTransactionForm.value.TransactionType!="4")){
         this.toaster.error("Not Allowed Debit Transaction", "Error");
+        setTimeout(()=> document.getElementById(`GLCreditAmtSet${i}`).focus(),100)
         this.reshapeData(i,1);
       }
       else{
         this.addToTempData(i,x);
+        setTimeout(()=> document.getElementById(`GLAccNoSet${i+1}`).focus(),1000)
       }
     }
     else{
       this.addToTempData(i,x);
+      setTimeout(()=> document.getElementById(`GLAccNoSet${i+1}`).focus(),1000)
     }
   }
   onChangeCredit(i:number, x:FormGroup){
     console.log("here", i);
-    if(this.yeGrneralJournalTransactionForm.value.VoucherList[i].GLDebitAmt!="0"){
+    if(this.yeGrneralJournalTransactionForm.value.DepositTransactions[i].GLDebitAmt!="0"){
       this.reshapeData(i,2);
       return;
     }
@@ -290,14 +304,17 @@ export class YeGeneralJournalTransactionComponent implements OnInit {
       console.log(this.yeGrneralJournalTransactionForm.value.DepositTransactions[i].GLCreditAmt);
       if((this.yeGrneralJournalTransactionForm.value.DepositTransactions[i-1].GLCreditAmt=="0" || this.yeGrneralJournalTransactionForm.value.DepositTransactions[i-1].GLCreditAmt=="") && (this.yeGrneralJournalTransactionForm.value.TransactionType!="3" || this.yeGrneralJournalTransactionForm.value.TransactionType!="4")){
         this.toaster.error("Not Allowed Credit Transaction", "Error");
+        setTimeout(()=> document.getElementById(`GLDebitAmtSet${i}`).focus(),100)
         this.reshapeData(i,2);
       }
       else{
         this.addToTempData(i,x);
+        setTimeout(()=> document.getElementById(`GLAccNoSet${i+1}`).focus(),1000)
       }
     }
     else{
       this.addToTempData(i,x);
+      setTimeout(()=> document.getElementById(`GLAccNoSet${i+1}`).focus(),1000)
     }
   }
   addToTempData(i:number,x:FormGroup){
@@ -395,6 +412,8 @@ export class YeGeneralJournalTransactionComponent implements OnInit {
       else{
         this.showEdit = false;
       }
+      var len = this.DepositTransactions.length;
+      setTimeout(()=> document.getElementById(`GLAccNoSet${len-1}`).focus(),100)
     }
   }
   modalYes(){

@@ -1,14 +1,14 @@
 import { HttpClient, HttpErrorResponse } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { Observable, throwError } from 'rxjs';
+import { catchError } from 'rxjs/operators';
 import { environment } from 'src/environments/environment';
+import { UserInfo } from '../Models/Common.model';
 import {
-  LoanReceivedReportInputHelp,
   AccClassDetails,
+  LoanReceivedReportInputHelp,
 } from '../Models/loanreceived-report.model';
 import { createUrl } from '../utility/common';
-import { UserModule, UserInfo } from '../Models/Common.model';
-import { catchError, tap, map } from 'rxjs/operators';
 
 @Injectable({
   providedIn: 'root',

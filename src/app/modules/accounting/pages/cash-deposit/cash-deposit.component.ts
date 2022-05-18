@@ -112,10 +112,6 @@ export class CashDepositComponent implements OnInit, OnDestroy {
     else if (urlData == 'accounting') this.module = '1';
     this.store.pipe(select(getUserInfo)).subscribe((userInfo: UserInfo) => {
       this.UserData = userInfo;
-      console.log('==========',this.UserData)
-    });
-    this.store.pipe(select(getCommonData)).subscribe((cv: IApplicationCommonModel) => {
-      console.log('==========cmndata',cv)
     });
     this.initializeForm();
     this.getInputHelp();
@@ -410,6 +406,7 @@ export class CashDepositComponent implements OnInit, OnDestroy {
         }
         this.detailsData.DepositTransactions = r.Data;
         this.ReloadRepositList(r.Data);
+        console.log('=========wow',r,this.detailsData)
         this.getAccountDetails(this.detailsData.DepositTransactions[i].AccNo);
         setTimeout(() => document.getElementById(`TrnAmount${i}`).focus(), 100);
       });
@@ -431,6 +428,7 @@ export class CashDepositComponent implements OnInit, OnDestroy {
         }
         this.detailsData.DepositTransactions = r.Data;
         this.ReloadRepositList(r.Data);
+        console.log('=========wow',r,this.detailsData,i)
         this.getAccountDetails(this.detailsData.DepositTransactions[i].AccNo);
         setTimeout(() => document.getElementById(`TrnAmount${i}`).focus(), 100);
       });

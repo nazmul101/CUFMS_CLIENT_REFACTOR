@@ -1,158 +1,134 @@
-import { Component, OnDestroy, OnInit } from '@angular/core';
+import { DatePipe } from '@angular/common';
+import { Component, OnInit } from '@angular/core';
+import { FormControl, FormGroup } from '@angular/forms';
+import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
 import { NgxSpinnerService } from 'ngx-spinner';
-import { first, takeUntil } from 'rxjs/operators';
-import { SafeResourceUrl, DomSanitizer } from '@angular/platform-browser';
-import { environment } from 'src/environments/environment';
+import { ToastrService } from 'ngx-toastr';
 import { Subject } from 'rxjs';
-import { ReportCommonService } from 'src/app/services/report-common.service';
+import { first, takeUntil } from 'rxjs/operators';
+import { MemberDetailsCode } from 'src/app/interfaces/loan-info-report';
+import { UserInfo } from 'src/app/Models/Common.model';
+import { JournalReportInputHelp } from 'src/app/Models/journal-report.model';
+import {
+  AccClassDetails,
+  LoanReceivedReportInputHelp,
+} from 'src/app/Models/loanreceived-report.model';
 import {
   ReportCommonModel,
   ReportKeyValue,
 } from 'src/app/Models/report-common.model';
-import { ReportEnum } from 'src/app/enums/report-enum';
-import { FormGroup, FormControl } from '@angular/forms';
-import { LoanReceivedReportService } from 'src/app/services/loanreceived-report.service';
-import {
-  LoanReceivedReportInputHelp,
-  AccClassDetails,
-} from 'src/app/Models/loanreceived-report.model';
-import { ToastrService } from 'ngx-toastr';
-import { DatePipe } from '@angular/common';
-import { IdDescription } from 'src/app/interfaces/id-description';
+import { DailyGLTransactionVchReportService } from 'src/app/services/daily-gl-transaction-vch-report.service';
+import { JournalReportService } from 'src/app/services/journal-report.service';
 import { LoanInfoReportService } from 'src/app/services/loan-info-report.service';
-import { MemberDetailsCode } from 'src/app/interfaces/loan-info-report';
-import { UserModule, UserInfo } from 'src/app/Models/Common.model';
-import { VoucherDetailsModel } from 'src/app/interfaces/transaction-voucher-report';
-import { EditLoanAccountService } from 'src/app/services/edit-loan-account.service';
+import { LoanReceivedReportService } from 'src/app/services/loanreceived-report.service';
+import { ReportCommonService } from 'src/app/services/report-common.service';
+import { environment } from 'src/environments/environment';
+import {
+  DailyGLTransactionVchReportPageLoadModel,
+  DailyGLTransactionVchReportVchInfoModel,
+} from '../../../models/daily-gl-transaction-vch-report.model';
 
 @Component({
   selector: 'app-daily-transaction-voucher-report',
   templateUrl: './daily-transaction-voucher-report.component.html',
   styleUrls: ['./daily-transaction-voucher-report.component.css'],
 })
-export class DailyTransactionVoucherReportComponent
-  implements OnInit, OnDestroy {
-  public inputHelpData: LoanReceivedReportInputHelp = new LoanReceivedReportInputHelp();
+export class DailyTransactionVoucherReportComponent implements OnInit {
+  public inputHelpData: LoanReceivedReportInputHelp =
+    new LoanReceivedReportInputHelp();
+  public;
+  public inputHelpData2: JournalReportInputHelp = new JournalReportInputHelp();
   UserData: UserInfo;
   public accTypeClassData: AccClassDetails = new AccClassDetails();
   private destroy$: Subject<void> = new Subject<void>();
   private reportModel: ReportCommonModel = new ReportCommonModel();
   public MemberDetailsList: MemberDetailsCode = new MemberDetailsCode();
-  public VoucherDetailsList: VoucherDetailsModel = new VoucherDetailsModel();
   iFrameUrl: SafeResourceUrl;
   displayIFrame = false;
+  storeProcessDate: any;
+  voucherNo: any;
+  VchNo: any;
+
   GLTransactionVchForm: FormGroup;
 
-  defaultDateData: any;
-
+  GetInputHelpData: DailyGLTransactionVchReportPageLoadModel =
+    new DailyGLTransactionVchReportPageLoadModel();
+  VchInfo: DailyGLTransactionVchReportVchInfoModel =
+    new DailyGLTransactionVchReportVchInfoModel();
   constructor(
     private spinner: NgxSpinnerService,
     private sanitizer: DomSanitizer,
     private loanReceivedReportService: LoanReceivedReportService,
+    private journalReportService: JournalReportService,
     private aService: ReportCommonService,
     private toastr: ToastrService,
     public datepipe: DatePipe,
     private loanInfoReportService: LoanInfoReportService,
-    private editAccountService: EditLoanAccountService
+    private dailyGLTransactionVchReportService: DailyGLTransactionVchReportService
   ) {
-    //this.reportModel.ReportName = 'GLTransactionVch';
-    this.reportModel.ReportName = 'rptGLTransactionVch';
-    
+    this.reportModel.ReportName = 'CCULB_rptGLTransactionVch';
     this.reportModel.Values = [];
   }
 
   ngOnInit(): void {
     this.initializeForm();
-    this.setDefaultOptions();
+    this.getInputHelpData();
   }
-
   private initializeForm() {
     this.GLTransactionVchForm = new FormGroup({
-      ProcessDate: new FormControl(''),
+      IsOldMem: new FormControl(false),
+
+      ProcessDate: new FormControl(' '),
       VoucherNo: new FormControl(''),
     });
   }
-
-  private setDefaultOptions(): void {
-    this.spinner.show();
-    this.loanReceivedReportService
-      .getInputHelp()
-      .pipe(takeUntil(this.destroy$))
-      .subscribe((data) => {
-        this.inputHelpData = data;
-        console.log(this.inputHelpData);
+  public getInputHelpData() {
+    this.dailyGLTransactionVchReportService
+      .GetInputHelpData()
+      .pipe(first())
+      .subscribe((data: any) => {
+        console.log('GetInputHelpData:', data);
+        this.GetInputHelpData = data;
         this.GLTransactionVchForm.controls['ProcessDate'].setValue(
-          data.ApplicationDate
+          this.GetInputHelpData.ProcessDate
         );
-        this.defaultDateData = data.ApplicationDate;
-
-        this.spinner.hide();
       });
   }
 
-  // event voucher no change
-  onChangeVchNo(event: any) {
-    let processDate = this.GLTransactionVchForm.controls['ProcessDate'].value;
-    console.log("TestProcessDate:",processDate)
-    console.log('ApplicationDate:',this.inputHelpData.ApplicationDate)
-
-    // this.editAccountService.convertDateToString(
-    //   this.GLTransactionVchForm.value.ProcessDate
-    // );
-
-    console.log(processDate);
-    let vchNo = this.GLTransactionVchForm.controls['VoucherNo'].value;
-    console.log(vchNo);
-    let vchFlag = '';
-    if (processDate != this.inputHelpData.ApplicationDate) {
-      vchFlag = '1';
-    } else {
-      vchFlag = '0';
-    }
-
-    if (vchNo) {
-      this.spinner.show();
-      this.loanReceivedReportService
-        .GetVchInfo(vchNo, vchFlag, processDate)
-        .pipe(first())
-        .subscribe(
-          (x: any) => {
-            this.spinner.hide();
-            this.VoucherDetailsList = x;
-            // invalid vchno/memberno
-            if (this.VoucherDetailsList.VchNo == null) {
-              this.toastr.error('Voucher Not Avaiable!', 'Error');
-            }
-
-            console.log(this.VoucherDetailsList);
-            console.log(this.VoucherDetailsList.MemNo);
-          },
-          (err) => {
-            this.spinner.hide();
-          }
-        );
-    } else {
-      this.VoucherDetailsList = null;
-    }
-  }
-
-  // event process date change
-  ProcessDateDateChange() {
+  // Date change event
+  public ProcessDateDateChange() {
     var fv = this.GLTransactionVchForm.value;
     var value = this.datepipe.transform(fv.ProcessDate, 'dd-MM-yyyy');
-    this.GLTransactionVchForm.value.ProcessDate = this.editAccountService.convertDateToString(
-      value
-    );
-    console.log(
-      'This is updated process date',
-      this.GLTransactionVchForm.value.ProcessDate
-    );
-    this.inputHelpData.ApplicationDate = this.GLTransactionVchForm.value.ProcessDate;
+    console.log('Value:', value);
+    var formatedValue = this.aService.convertDateToString(value);
+    this.GLTransactionVchForm.value.ProcessDate = formatedValue;
+    this.storeProcessDate = formatedValue;
+    console.log('FormatChange:', this.storeProcessDate);
   }
 
-  ngOnDestroy(): void {
-    this.destroy$.next();
-    this.destroy$.complete();
+  public onChangeVchNo(event: any) {
+    var processDate = this.GetInputHelpData.ProcessDate;
+    console.log('ProcessDate:', processDate);
+    let changesDate = this.storeProcessDate;
+    if (changesDate == null) {
+      changesDate = processDate;
+    }
+
+    this.VchNo = this.GLTransactionVchForm.controls['VoucherNo'].value;
+    console.log('VoucherNo::', this.VchNo);
+
+    this.dailyGLTransactionVchReportService
+      .GetVchData(processDate, changesDate, this.VchNo)
+      .pipe(first())
+      .subscribe((data: any) => {
+        this.VchInfo = data;
+        console.log('Voucher:', this.VchInfo.Success);
+        console.log('VoucherDetails:', this.VchInfo);
+        if (this.VchInfo.Success == false) {
+          this.toastr.warning('Voucher Is Not Available In this Date!');
+          return;
+        }
+      });
   }
 
   private setParameter(): void {
@@ -160,55 +136,62 @@ export class DailyTransactionVoucherReportComponent
     this.reportModel.Values = [];
 
     this.reportModel.Values.push(
-      new ReportKeyValue('ProcessDate', this.inputHelpData.ApplicationDate)
+      new ReportKeyValue('ProcessDate', fValue.ProcessDate)
+    );
+
+    this.reportModel.Values.push(
+      new ReportKeyValue('FromDate', this.VchInfo.FromDate)
+    );
+
+    this.reportModel.Values.push(
+      new ReportKeyValue('ProcessDate', this.VchInfo.ToDate)
     );
 
     this.reportModel.Values.push(
       new ReportKeyValue('VoucherNo', fValue.VoucherNo)
     );
-    if (this.defaultDateData != this.inputHelpData.ApplicationDate) {
-      this.reportModel.Values.push(new ReportKeyValue('VchFlag', '1'));
-    } else {
-      this.reportModel.Values.push(new ReportKeyValue('VchFlag', '0'));
-    }
-    // this.reportModel.Values.push(
-    //   new ReportKeyValue('TrnDetail', this.VoucherDetailsList.TrnTypeTitle)
-    // );
+
+    this.reportModel.Values.push(
+      new ReportKeyValue('VchFlag', this.VchInfo.VchFlag)
+    );
+
+    this.reportModel.Values.push(
+      new ReportKeyValue('VchYear', this.VchInfo.VchYear)
+    );
+
+    this.reportModel.Values.push(
+      new ReportKeyValue('boothNo', this.VchInfo.BoothNo)
+    );
+    this.reportModel.Values.push(
+      new ReportKeyValue('boothName', this.VchInfo.BoothName)
+    );
+    this.reportModel.Values.push(
+      new ReportKeyValue('trnType', this.VchInfo.TrnTypeTitle)
+    );
   }
 
   public getReportToken = () => {
-    let vchNo = this.GLTransactionVchForm.controls['VoucherNo'].value;
-    console.log(vchNo);
-    if (vchNo === '') {
-      this.toastr.error('Please Input Voucher No!', 'Error');
-    } else {
-      if (this.VoucherDetailsList.MemNo == null) {
-        this.toastr.error('Voucher Not Avaiable!', 'Error');
-      } else {
-        this.spinner.show();
-        this.setParameter();
-        //this.spinner.show();
-        this.displayIFrame = true;
-        console.log(this.reportModel);
-        this.aService
-          .getReportToken(this.reportModel)
-          .pipe(takeUntil(this.destroy$))
-          .subscribe(
-            (x) => {
-              this.setIframe(x);
-              this.spinner.hide();
-            },
-            (err) => {
-              this.spinner.hide();
-            }
-          );
-      }
-    }
+    this.spinner.show();
+    this.setParameter();
+    this.displayIFrame = true;
+    console.log(this.reportModel);
+    this.aService
+      .getReportToken(this.reportModel)
+      .pipe(takeUntil(this.destroy$))
+      .subscribe(
+        (x) => {
+          this.setIframe(x);
+          this.spinner.hide();
+        },
+        (err) => {
+          this.spinner.hide();
+        }
+      );
   };
-  private setIframe = (x: any) => {
 
+  private setIframe = (x: any) => {
     var iFramePath = environment.reportUrl + 'id=' + x.id + '&token=' + x.token;
 
-    window.open(iFramePath,"_blank");
+    window.open(iFramePath, '_blank');
   };
 }
