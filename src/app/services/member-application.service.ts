@@ -15,7 +15,6 @@ export class MemberApplicationService {
   constructor(private httpClient: HttpClient) { }
 
   public getInputHelp() {
-    console.log("Clicked")
     return this.httpClient.get<MemberApplicationInputHelp>(this.apiAction+"GetInputHelpData");
   }
   

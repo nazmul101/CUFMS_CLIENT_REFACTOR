@@ -70,11 +70,8 @@ export class MemberStatusChangeComponent implements OnInit {
         return;
       } else {
         this.MemInfoList = x;
-        console.log("This is data",x)
         this.MemType = x.MemType;
         let status = this.memStatusList.find((i) => i.Id == x.MemStatus)
-        console.log("This is status", status.Description);
-        console.log("This is ID", status.Id);
         this.warningValue = status.Id;
         this.MemberStatusChangeForm.patchValue({
           CurrentStatus: status.Description,
@@ -99,13 +96,11 @@ export class MemberStatusChangeComponent implements OnInit {
       MemNo: this.MemNo,
       MemType: this.MemType
     }
-    console.log('update Info====', StatusFormData);
     this.AccountingService.UpdateMemberStatus(StatusFormData).pipe(first()).subscribe((x: any) => {
       this.initializeForm();
       this.MemInfoList = [];
       this.spinner.hide();
       alert("Status Updated !");
-      console.log('update res===', x);
       this.ngOnInit();
     }, err => {
       this.spinner.hide();
