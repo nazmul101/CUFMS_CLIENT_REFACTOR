@@ -216,8 +216,8 @@ export class HouseKeepingService {
   public getAllAssignedSelectedinfo(id) {
     return this.httpClient.get(createUrl(`HouseKeeping/SystemControl/ParameterControl/GetAssignedSelectedAndReadonlyList?accountId=${id}`));
   }
-  public UpdateSelectedList(data) {
-    return this.httpClient.post(createUrl(`HouseKeeping/SystemControl/ParameterControl/UpdateInfo`), data);
+  public UpdateSelectedList(data, data2:any) {
+    return this.httpClient.post(createUrl(`HouseKeeping/SystemControl/ParameterControl/UpdateInfo?productType=`+data2), data);
   }
   // Dropdown value for perameter control
   public getparameterdropdownvalue() {

@@ -185,7 +185,6 @@ export class PaymentTransactionWithdrawalComponent
     ).setAccountType(value);
 
     var fValue = this.paymentWithdrawalForm.value;
-    console.log('this is form value', fValue);
     this.pService
       .OnAccountTypeChange(fValue)
       .pipe(takeUntil(this.destroy$))
@@ -205,7 +204,11 @@ export class PaymentTransactionWithdrawalComponent
         this.paymentWithdrawalForm.controls['AccTypeClass'].setValue(
           data.AccTypeClass
         );
-        document.getElementById(`OldAccountNo`).focus();
+        if(this.viewData.ShowOldAccount){
+          document.getElementById(`OldAccountNo`).focus();
+        }else{
+          document.getElementById(`MemberNo`).focus();
+        }
       });
   }
 
