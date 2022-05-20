@@ -52,7 +52,7 @@ export class BlankCollectionSheetComponent implements OnInit {
     private csBlankSheetReportService:CSBlankSheetReportService,
   ) 
   {
-    this.reportModel.ReportName = '';
+    this.reportModel.ReportName = 'rptMCSWeeklySavingsCollectionSheet';
     this.reportModel.Values = [];
    }
 

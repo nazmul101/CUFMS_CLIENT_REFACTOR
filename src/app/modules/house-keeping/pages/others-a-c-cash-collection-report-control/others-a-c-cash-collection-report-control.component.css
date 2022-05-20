@@ -3,11 +3,10 @@
   border: solid 2px red;
 }
 .title {
-  background: #0069aa !important;
+  background: #6c757d !important;
   color: #fff;
   font-weight: 600;
-  padding: 2px 0px !important;
-  text-align: center;
+  padding: 2px;
 }
 .checkbox {
   margin-top: 0px;
@@ -18,8 +17,8 @@
 }
 .buttons {
   margin-top: 4px;
-  margin-left: 407px;
-  margin-bottom: 10px;
+  margin-left: 357px;
+  margin-bottom: 5px;
 }
 .set-height {
   padding: 0px !important;
@@ -27,7 +26,7 @@
 .btn {
   padding: 4px 30px !important;
   transition: 0.7s ease-in;
-  background: #0069aa;
+  /* background: #0069aa; */
   color: #fff;
 }
 
@@ -45,6 +44,7 @@
 #Data th {
   border: 1px solid #ddd;
   padding: 6px 0px;
+  text-align: center;
 }
 
 #Data tr:nth-child(even) {
@@ -58,70 +58,9 @@
 #Data th {
   padding-top: 5px;
   padding-bottom: 5px;
-  text-align: left;
   background-color: #0069aa;
   color: white;
   text-align: center;
 }
 
-@media screen and (max-width: 1400px) {
-  .buttons {
-    margin-left: 400px;
-    margin-bottom: 10px;
-  }
-}
-@media screen and (max-width: 990px) {
-  .buttons {
-    margin-left: 192px;
-    margin-bottom: 10px;
-  }
-}
-@media screen and (max-width: 665px) {
-  .buttons {
-    margin-left: 100px;
-    margin-bottom: 10px;
-    max-width: 70%;
-  }
-}
-@media screen and (max-width: 520px) {
-  .buttons {
-    display: inline-block;
-  }
-  .btn {
-    margin-top: 10px;
-  }
-}
-.ml-5,
-.mx-5 {
-  margin-left: 13rem !important;
-  margin-top: 1rem !important;
-}
-.ml-1,
-.mx-1 {
-  margin-left: -2.75rem !important;
-}
-.ml-6 btn {
-  margin-top: 1rem !important;
-  margin-left: 1rem !important;
-}
-button,
-input,
-optgroup,
-select,
-textarea {
-  margin: 5px;
-  margin-top: 1rem !important;
-  font-family: inherit;
-  font-size: inherit;
-  line-height: inherit;
-}
-.btn[_ngcontent-vct-c190] {
-  padding: 4px 30px !important;
-  transition: 0.7s ease-in;
-  background: #0069aa;
-  color: #fff;
-  width: 6rem !important;
-}
-.buttons.col-md-9.ml-auto {
-  margin-left: 10rem !important;
-}
+

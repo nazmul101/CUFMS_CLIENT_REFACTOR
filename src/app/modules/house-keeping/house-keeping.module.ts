@@ -62,6 +62,7 @@ import { MasterTransactionControlComponent } from './pages/system-setup/master-t
 import { CreateLogoImageComponent } from './pages/create-logo-image/create-logo-image.component';
 import { RestoreDatabaseComponent } from './pages/restore-database/restore-database.component';
 import { MigrateOldUserComponent } from './pages/migrate-old-user/migrate-old-user.component';
+import { PersonnalLedgerReportControlComponent } from './pages/personnal-ledger-report-control/personnal-ledger-report-control.component';
 
 
 @NgModule({
@@ -120,7 +121,8 @@ import { MigrateOldUserComponent } from './pages/migrate-old-user/migrate-old-us
     MasterTransactionControlComponent,
     CreateLogoImageComponent,
     RestoreDatabaseComponent,
-    MigrateOldUserComponent
+    MigrateOldUserComponent,
+    PersonnalLedgerReportControlComponent
   ],
   imports: [
     CommonModule,

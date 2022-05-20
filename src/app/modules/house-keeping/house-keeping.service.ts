@@ -211,6 +211,20 @@ export class HouseKeepingService {
   public UpdateSelectedAndReadOnlyList(data) {
     return this.httpClient.post(createUrl(`HouseKeeping/SystemControl/AccTypeControl/UpdateInfo`), data);
   }
+  //Report Setup Maintenance
+
+  //Others Cash Collection Report
+  public PayTypeList() {
+    return this.httpClient.get(createUrl(`HouseKeeping/CashCollection/GetAll`));
+  }
+
+  public ExistingList(data){
+    return this.httpClient.get(createUrl(`HouseKeeping/CashCollection/GetExisting?ColumnValue=${data}`));
+  }
+  //Value Submit
+  public Submit(body){
+    return this.httpClient.post(createUrl(`HouseKeeping/CashCollection/Submit`), body);
+  }
 
   // Perameter Control
   public getAllAssignedSelectedinfo(id) {

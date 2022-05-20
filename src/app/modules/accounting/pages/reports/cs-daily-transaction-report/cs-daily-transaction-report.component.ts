@@ -65,6 +65,7 @@ export class CsDailyTransactionReportComponent implements OnInit, OnDestroy {
   IsPurposeDisabled: any;
   IsVchNoDisabled: any;
   IsNormalTransactionDisabled: any;
+  
   //IsGenderDisabled: any;
   //IsDisburseDisabled: any;
 

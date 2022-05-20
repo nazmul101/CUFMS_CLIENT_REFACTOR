@@ -712,10 +712,10 @@ export class AccountStatementReportComponent implements OnInit, OnDestroy {
     }
     this.getGetAccountInfoDetails();
   }
-
   private setIframe = (x: any) => {
     var iFramePath = environment.reportUrl + 'id=' + x.id + '&token=' + x.token;
-
+  
     window.open(iFramePath, '_blank');
   };
+  
 }
