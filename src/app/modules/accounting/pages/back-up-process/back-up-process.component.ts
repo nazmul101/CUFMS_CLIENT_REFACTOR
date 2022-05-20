@@ -38,14 +38,8 @@ export class BackUpProcessComponent implements OnInit {
     this.backupProcess.getBackupProcessPageLoad().pipe(first()).subscribe((x: any) => {
       this.spinner.hide();
       console.log(x);
-      if(!x.Success){
-        alert(x.Message);
-      }
-      else{
-        this.BackUpProcessForm.controls['ToAddress'].setValue(x.ToText);
-      }
+      this.BackUpProcessForm.controls['ToAddress'].setValue(x.ToText);
       this.toAddress = x.ToText;
-      this.BackUpProcessForm.controls['FromAddress'].setValue(x.FromText);
       this.BackUpProcessForm.controls['radioButton'].setValue(x.RadioButtonValue);
     }, err => {
       this.spinner.hide();
@@ -85,6 +79,10 @@ export class BackUpProcessComponent implements OnInit {
   }
 
   backupBtnClick(){
+    if(this.BackUpProcessForm.value.radioButton=='0'){
+      this.toastr.warning("Please select the day.!"); return;
+    }
+    this.spinner.show();
     this.backupProcess.setBackupProcess(this.BackUpProcessForm.value.ToAddress).pipe(first()).subscribe((x:any)=>{
       if(x==1){
         alert("Database Backup Sucessfully Done");
@@ -92,6 +90,7 @@ export class BackUpProcessComponent implements OnInit {
       else{
         alert("Something went wrong!");
       }
+      this.spinner.hide();
     })
   }
 
