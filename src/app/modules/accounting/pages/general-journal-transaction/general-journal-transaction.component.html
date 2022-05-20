@@ -56,7 +56,7 @@
                     <input type="text" id="VoucherNoSet" formControlName="VoucherNo" (change)="checkVoucher($event)" class="form-control mt-0 pt-0" required>
                 </div>
                 <div class="form-group col-md-4">
-                  <input list="glDropDown" name="glDropDown" formControlName="GLCodeDropDown" placeholder="-Select-" class="form-control  mt-0 pt-0" (change)="selectChangeHandler($event)"/>
+                  <input list="glDropDown" name="GlDropDown" id="GlDropDown"  formControlName="GLCodeDropDown" placeholder="-Select-" class="form-control  mt-0 pt-0 scroll" (change)="selectChangeHandler($event)"/>
                     <datalist  id="glDropDown">
                         <option  *ngFor="let item of GLCodeDropDown"  class="mt-0 pt-0 form-control">{{item.GLAccDescAll}}
                         </option>
