@@ -161,7 +161,6 @@ export class EncashmentComponent implements OnInit {
           this.EncashmentForm.controls['AccountTypeCode'].setValue('');
           return;
         }
-        document.getElementById(`OldAccountNo`).focus();
         this.accountViewModel = data;
         this.EncashmentForm.controls['AccProductGLCode'].setValue(
           data.AccProductGLCode
@@ -169,7 +168,11 @@ export class EncashmentComponent implements OnInit {
         this.EncashmentForm.controls['AccTypeClass'].setValue(
           data.AccTypeClass
         );
-        
+        if(this.inputHelpData.ShowOldAccNo){
+          document.getElementById(`OldAccountNo`).focus();
+        }else{
+          document.getElementById(`MemberNo`).focus();
+        }
       });
   }
 

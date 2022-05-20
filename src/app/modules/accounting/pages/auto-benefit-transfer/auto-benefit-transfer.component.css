@@ -13,13 +13,16 @@ input {
     margin-top:8px;
     margin-bottom: 5px;
 }
-  
+
 .btn {
-    padding: 4px 35px !important;
-    transition: 0.7s ease-in;
-    color: #fff;
+  padding: 4px 35px !important;
+  transition: 0.7s ease-in;
+  background: #0069aa;
+  color: #fff;
+  margin-left: 10px;
+  margin-bottom: 10px;
 }
-  
+
 .btn:focus {
     outline: none !important;
     box-shadow: none !important;

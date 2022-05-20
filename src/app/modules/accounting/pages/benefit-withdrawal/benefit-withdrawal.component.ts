@@ -127,7 +127,6 @@ export class BenefitWithdrawalComponent implements OnInit, OnDestroy {
           this.interestWithdrawalForm.controls['AccountTypeCode'].setValue('');
           return;
         }
-        document.getElementById(`OldAccountNo`).focus();
         this.accountViewModel = data;
         this.interestWithdrawalForm.controls['AccProductGLCode'].setValue(
           data.AccProductGLCode
@@ -135,6 +134,11 @@ export class BenefitWithdrawalComponent implements OnInit, OnDestroy {
         this.interestWithdrawalForm.controls['AccTypeClass'].setValue(
           data.AccTypeClass
         );
+        if(this.inputHelpData.ShowOldAccNo){
+          document.getElementById(`OldAccountNo`).focus();
+        }else{
+          document.getElementById(`MemberNo`).focus();
+        }
       });
   }
 
@@ -308,9 +312,8 @@ export class BenefitWithdrawalComponent implements OnInit, OnDestroy {
   }
 
   private getFormValue(): InterestWithdrawCreateModel {
-    var fValue = this.interestWithdrawalForm
-      .value as InterestWithdrawCreateModel;
-    fValue.AccProvisionMode = this.accountViewModel.AccProvisionMode;
+    var fValue = this.interestWithdrawalForm.value as InterestWithdrawCreateModel;
+    fValue.AccProvisionMode = this.accountViewModel?.AccProvisionMode;
     fValue.Transactions = this.detailsData.Transactions;
     fValue.AccountDetails = this.accountDetailsData;
     return fValue;

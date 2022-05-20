@@ -281,6 +281,8 @@ export class GeneralJournalTransactionComponent implements OnInit {
       alert("Duplicate GL Code");
       this.grneralJournalTransactionForm.controls['GLCodeDropDown'].setValue('');
       this.clearData(i,0);
+      var len = this.VoucherList.length;
+      setTimeout(()=> document.getElementById(`GLAccNoSet${i}`).focus(),100)
       return;
     }
 

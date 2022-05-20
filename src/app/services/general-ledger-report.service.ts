@@ -3,17 +3,19 @@ import { Injectable } from '@angular/core';
 import { createUrl } from '../utility/common';
 
 @Injectable({
-  providedIn: 'root'
+  providedIn: 'root',
 })
-export class GeneralLedgerReportService
-{
-    constructor(private httpClient: HttpClient) { }
+export class GeneralLedgerReportService {
+  constructor(private httpClient: HttpClient) {}
 
-    public GetInputHelpData(){
-        return this.httpClient.get(createUrl(`Reports/GeneralLedgerReport/GetInputHelpData`));
-      }
-      public MemberNumber(data:any){
-        return this.httpClient.get(createUrl(`Reports/GeneralLedgerReport/GetViewInfo`));
-      }
- 
+  public GetInputHelpData() {
+    return this.httpClient.get(
+      createUrl(`Reports/GeneralLedgerReport/GetInputHelpData`)
+    );
+  }
+  public MemberNumber(data: any) {
+    return this.httpClient.get(
+      createUrl(`Reports/GeneralLedgerReport/GetTableData`)
+    );
+  }
 }
