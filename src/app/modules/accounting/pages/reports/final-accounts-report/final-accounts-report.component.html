@@ -171,7 +171,11 @@
       <button class="btn btn-success" (click)="getReportToken()">
         Preview/Print
       </button>
-            <button *ngIf="showBackButton" class="btn btn-info ml-3" (click)="GoBack()">
+      <button
+        *ngIf="showBackButton"
+        class="btn btn-info ml-3"
+        (click)="GoBack()"
+      >
         Back
       </button>
       <button
@@ -201,10 +205,10 @@
       <tr *ngFor="let item of selectedGrid1DataList">
         <td class="text-center">{{ item.GLAccNo }}</td>
         <td class="text-left">{{ item.GLAccDesc }}</td>
-        <td class="text-left">{{ item.GLOpBal }}</td>
-        <td class="text-left">{{ item.GLDrSum }}</td>
-        <td class="text-left">{{ item.GLCrSum }}</td>
-        <td class="text-left">{{ item.GLClBal }}</td>
+        <td class="text-right">{{ item.GLOpBal }}</td>
+        <td class="text-right">{{ item.GLDrSum }}</td>
+        <td class="text-right">{{ item.GLCrSum }}</td>
+        <td class="text-right">{{ item.GLClBal }}</td>
       </tr>
     </table>
   </div>
@@ -225,10 +229,10 @@
       <tr *ngFor="let item of selectedGrid2DataList">
         <td class="text-center">{{ item.GLAccNo }}</td>
         <td class="text-left">{{ item.GLAccDesc }}</td>
-        <td class="text-left">{{ item.GLOpBal }}</td>
-        <td class="text-left">{{ item.GLDrSum }}</td>
-        <td class="text-left">{{ item.GLCrSum }}</td>
-        <td class="text-left">{{ item.GLClBal }}</td>
+        <td class="text-right">{{ item.GLOpBal }}</td>
+        <td class="text-right">{{ item.GLDrSum }}</td>
+        <td class="text-right">{{ item.GLCrSum }}</td>
+        <td class="text-right">{{ item.GLClBal }}</td>
       </tr>
     </table>
   </div>
@@ -249,10 +253,10 @@
       <tr *ngFor="let item of selectedGrid3DataList">
         <td class="text-center">{{ item.GLAccNo }}</td>
         <td class="text-left">{{ item.GLAccDesc }}</td>
-        <td class="text-left">{{ item.GLOpBal }}</td>
-        <td class="text-left">{{ item.GLDrSum }}</td>
-        <td class="text-left">{{ item.GLCrSum }}</td>
-        <td class="text-left">{{ item.GLClBal }}</td>
+        <td class="text-right">{{ item.GLOpBal }}</td>
+        <td class="text-right">{{ item.GLDrSum }}</td>
+        <td class="text-right">{{ item.GLCrSum }}</td>
+        <td class="text-right">{{ item.GLClBal }}</td>
       </tr>
     </table>
   </div>
@@ -276,10 +280,10 @@
       <tr *ngFor="let item of Grid1DataList">
         <td class="text-center">{{ item.GLAccNo }}</td>
         <td class="text-left">{{ item.GLAccDesc }}</td>
-        <td class="text-left">{{ item.GLOpBal }}</td>
-        <td class="text-left">{{ item.GLDrSum }}</td>
-        <td class="text-left">{{ item.GLCrSum }}</td>
-        <td class="text-left">{{ item.GLClBal }}</td>
+        <td class="text-right">{{ item.GLOpBal }}</td>
+        <td class="text-right">{{ item.GLDrSum }}</td>
+        <td class="text-right">{{ item.GLCrSum }}</td>
+        <td class="text-right">{{ item.GLClBal }}</td>
         <td><button (click)="ShowGrid2(item)">Select</button></td>
       </tr>
     </table>
@@ -302,10 +306,10 @@
       <tr *ngFor="let item of Grid2DataList">
         <td class="text-center">{{ item.GLAccNo }}</td>
         <td class="text-left">{{ item.GLAccDesc }}</td>
-        <td class="text-left">{{ item.GLOpBal }}</td>
-        <td class="text-left">{{ item.GLDrSum }}</td>
-        <td class="text-left">{{ item.GLCrSum }}</td>
-        <td class="text-left">{{ item.GLClBal }}</td>
+        <td class="text-right">{{ item.GLOpBal }}</td>
+        <td class="text-right">{{ item.GLDrSum }}</td>
+        <td class="text-right">{{ item.GLCrSum }}</td>
+        <td class="text-right">{{ item.GLClBal }}</td>
         <td><button (click)="ShowGrid3(item)">Select</button></td>
       </tr>
     </table>
@@ -328,10 +332,10 @@
       <tr *ngFor="let item of Grid3DataList">
         <td class="text-center">{{ item.GLAccNo }}</td>
         <td class="text-left">{{ item.GLAccDesc }}</td>
-        <td class="text-left">{{ item.GLOpBal }}</td>
-        <td class="text-left">{{ item.GLDrSum }}</td>
-        <td class="text-left">{{ item.GLCrSum }}</td>
-        <td class="text-left">{{ item.GLClBal }}</td>
+        <td class="text-right">{{ item.GLOpBal }}</td>
+        <td class="text-right">{{ item.GLDrSum }}</td>
+        <td class="text-right">{{ item.GLCrSum }}</td>
+        <td class="text-right">{{ item.GLClBal }}</td>
         <td><button (click)="ShowGrid4(item)">Statement</button></td>
       </tr>
     </table>
@@ -354,9 +358,9 @@
         <td class="text-center">{{ item.TrnDate }}</td>
         <td class="text-left">{{ item.VchNo }}</td>
         <td class="text-left">{{ item.TrnDesc }}</td>
-        <td class="text-left">{{ item.GLDebitAmt }}</td>
-        <td class="text-left">{{ item.GLCreditAmt }}</td>
-        <td class="text-left">{{ item.GLClosingBal }}</td>
+        <td class="text-right">{{ item.GLDebitAmt }}</td>
+        <td class="text-right">{{ item.GLCreditAmt }}</td>
+        <td class="text-right">{{ item.GLClosingBal }}</td>
       </tr>
     </table>
   </div>
