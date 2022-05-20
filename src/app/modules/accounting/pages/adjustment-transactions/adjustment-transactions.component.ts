@@ -232,7 +232,11 @@ export class AdjustmentTransactionsComponent implements OnInit, OnDestroy {
         this.adjustmentForm.controls['AccTypeClass'].setValue(
           data.AccTypeClass
         );
-        document.getElementById(`OldAccountNo`).focus();
+        if(this.inputHelpData.ShowOldAccNo){
+          document.getElementById(`OldAccountNo`).focus();
+        }else{
+          document.getElementById(`MemberNo`).focus();
+        }
       });
   }
 

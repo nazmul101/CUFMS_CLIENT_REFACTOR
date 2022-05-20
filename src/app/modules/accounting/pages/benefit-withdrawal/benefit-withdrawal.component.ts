@@ -218,7 +218,7 @@ export class BenefitWithdrawalComponent implements OnInit, OnDestroy {
           document.getElementById(`VoucherNo`).focus();
         this.interestWithdrawalForm.controls['MemType'].setValue(data.MemType);
         this.interestWithdrawalForm.controls['OldAccountNo'].setValue(
-          data.OldAccountNo
+          data.OldAccountNo == 0 ? '':data.OldAccountNo
         );
         this.accountDetailsData = data.AccountDetails;
         this.interestWithdrawalForm.controls['AccountNo'].setValue(
@@ -243,7 +243,7 @@ export class BenefitWithdrawalComponent implements OnInit, OnDestroy {
           data.AccountNo
         );
         this.interestWithdrawalForm.controls['OldAccountNo'].setValue(
-          data.OldAccountNo
+          data.OldAccountNo == '0' ? '':data.OldAccountNo
         );
         this.detailsData.HasMultipleAccount = false;
         document.getElementById(`VoucherNo`).focus();

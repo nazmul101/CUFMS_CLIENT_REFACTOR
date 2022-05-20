@@ -211,13 +211,27 @@ export class HouseKeepingService {
   public UpdateSelectedAndReadOnlyList(data) {
     return this.httpClient.post(createUrl(`HouseKeeping/SystemControl/AccTypeControl/UpdateInfo`), data);
   }
+  //Report Setup Maintenance
+
+  //Others Cash Collection Report
+  public PayTypeList() {
+    return this.httpClient.get(createUrl(`HouseKeeping/CashCollection/GetAll`));
+  }
+
+  public ExistingList(data){
+    return this.httpClient.get(createUrl(`HouseKeeping/CashCollection/GetExisting?ColumnValue=${data}`));
+  }
+  //Value Submit
+  public Submit(body){
+    return this.httpClient.post(createUrl(`HouseKeeping/CashCollection/Submit`), body);
+  }
 
   // Perameter Control
   public getAllAssignedSelectedinfo(id) {
     return this.httpClient.get(createUrl(`HouseKeeping/SystemControl/ParameterControl/GetAssignedSelectedAndReadonlyList?accountId=${id}`));
   }
-  public UpdateSelectedList(data) {
-    return this.httpClient.post(createUrl(`HouseKeeping/SystemControl/ParameterControl/UpdateInfo`), data);
+  public UpdateSelectedList(data, data2:any) {
+    return this.httpClient.post(createUrl(`HouseKeeping/SystemControl/ParameterControl/UpdateInfo?productType=`+data2), data);
   }
   // Dropdown value for perameter control
   public getparameterdropdownvalue() {
