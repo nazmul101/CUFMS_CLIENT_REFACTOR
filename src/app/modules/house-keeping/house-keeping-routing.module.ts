@@ -57,6 +57,7 @@ import { MasterTransactionControlComponent } from './pages/system-setup/master-t
 import { CreateLogoImageComponent } from './pages/create-logo-image/create-logo-image.component';
 import { RestoreDatabaseComponent } from './pages/restore-database/restore-database.component';
 import { MigrateOldUserComponent } from './pages/migrate-old-user/migrate-old-user.component';
+import { PersonnalLedgerReportControlComponent } from './pages/personnal-ledger-report-control/personnal-ledger-report-control.component';
 
 const routes: Routes = [
   { path: '', component: HouseKeepingComponent },
@@ -200,6 +201,10 @@ const routes: Routes = [
   {
     path:'voucher-signature-maintenance-control',
     component:VoucherSignatureMaintenanceControlComponent,
+  },
+  {
+    path:'personnal-ledger-report-control',
+    component:PersonnalLedgerReportControlComponent,
   },
   {path:'weekly-holiday-maintenance',component:WeeklyHolidayComponent},
   {path:'national-holiday-maintenance',component:NationalHolidayComponent},
