@@ -1,7 +1,11 @@
 import { THIS_EXPR } from '@angular/compiler/src/output/output_ast';
 import { Component, OnInit } from '@angular/core';
 import { FormGroup, FormControl } from '@angular/forms';
-import { ActivatedRoute, ActivatedRouteSnapshot, Router } from '@angular/router';
+import {
+  ActivatedRoute,
+  ActivatedRouteSnapshot,
+  Router,
+} from '@angular/router';
 import { NgxSpinnerService } from 'ngx-spinner';
 import { ToastrService } from 'ngx-toastr';
 import { first } from 'rxjs/operators';
@@ -11,18 +15,18 @@ import { BudgetParameterService } from '../../services/accounting module/budget-
 @Component({
   selector: 'app-daily-reverse-cs-transaction',
   templateUrl: './daily-reverse-cs-transaction.component.html',
-  styleUrls: ['./daily-reverse-cs-transaction.component.css']
+  styleUrls: ['./daily-reverse-cs-transaction.component.css'],
 })
 export class DailyReverseCsTransactionComponent implements OnInit {
-  module:string = "1";
+  module: string = '1';
   DailyReverseCSTrnForm: FormGroup;
   showOk: boolean = false;
   showDelete: boolean = false;
   searchBtnDis: boolean = true;
-  DataList:any[]=[];
-  ReverseTrnList:any[] = [];
-  ReverseTrnAccList:any[] = [];
-  TrnID:number;
+  DataList: any[] = [];
+  ReverseTrnList: any[] = [];
+  ReverseTrnAccList: any[] = [];
+  TrnID: number;
   AccNo: number;
   PayType: number;
   FuncOpt: number;
@@ -33,25 +37,35 @@ export class DailyReverseCsTransactionComponent implements OnInit {
     private spinner: NgxSpinnerService,
     private toastr: ToastrService,
     private router: Router,
-    private route: ActivatedRoute,
-  ) { }
-
+    private route: ActivatedRoute
+  ) {}
 
   getResolvedUrl(route: ActivatedRouteSnapshot): string {
-    let url = route.pathFromRoot.map((v) => v.url.map((segment) => segment.toString()).join('/')).join('/');
+    let url = route.pathFromRoot
+      .map((v) => v.url.map((segment) => segment.toString()).join('/'))
+      .join('/');
     console.log(route.pathFromRoot);
     const queryParam = route.queryParamMap;
     if (queryParam.keys.length > 0) {
-      url += '?' + queryParam.keys.map(key => queryParam.getAll(key).map(value => key + '=' + value).join('&')).join('&');
+      url +=
+        '?' +
+        queryParam.keys
+          .map((key) =>
+            queryParam
+              .getAll(key)
+              .map((value) => key + '=' + value)
+              .join('&')
+          )
+          .join('&');
     }
     return this.getModuleName(url);
   }
-  getModuleName(urlData:any){
-    console.log(urlData)
+  getModuleName(urlData: any) {
+    console.log(urlData);
     var result = '';
-    for(var i=1;i<urlData.length;i++){
-      if(urlData[i]=='/') return result;
-      result+=urlData[i];
+    for (var i = 1; i < urlData.length; i++) {
+      if (urlData[i] == '/') return result;
+      result += urlData[i];
     }
   }
 
@@ -59,101 +73,118 @@ export class DailyReverseCsTransactionComponent implements OnInit {
     this.initializeForm();
     console.log(this.route.snapshot);
     var urlData = this.getResolvedUrl(this.route.snapshot);
-    if(urlData=='booth') this.module = '3'
-    else if(urlData=='accounting') this.module = '1';
+    if (urlData == 'booth') this.module = '3';
+    else if (urlData == 'accounting') this.module = '1';
     this.showOk = false;
     this.showDelete = false;
     this.searchBtnDis = true;
     this.ReverseTrnList = [];
   }
-  initializeForm(){
+  initializeForm() {
     this.DailyReverseCSTrnForm = new FormGroup({
-      VoucherNo: new FormControl(""),
-      TransactionDate: new FormControl(""),
-      UserLevel: new FormControl(""),
-      ModuleNo: new FormControl(""),
+      VoucherNo: new FormControl(''),
+      TransactionDate: new FormControl(''),
+      UserLevel: new FormControl(''),
+      ModuleNo: new FormControl(''),
     });
     this.inputLoadData();
   }
-  inputLoadData(){
+  inputLoadData() {
     this.spinner.show();
-    this.dailyReverseCSTrnService.CSDailyReverseTrnLoadData().pipe(first()).subscribe((x: any) => {
-      this.spinner.hide();
-      console.log(x);
-      this.DailyReverseCSTrnForm.controls['TransactionDate'].setValue(x.TransactionDate);
-      this.DailyReverseCSTrnForm.controls['UserLevel'].setValue(x.UserLevel);
-    }, err => {
-      this.spinner.hide();
-    })
+    this.dailyReverseCSTrnService
+      .CSDailyReverseTrnLoadData()
+      .pipe(first())
+      .subscribe(
+        (x: any) => {
+          this.spinner.hide();
+          console.log(x);
+          this.DailyReverseCSTrnForm.controls['TransactionDate'].setValue(
+            x.TransactionDate
+          );
+          this.DailyReverseCSTrnForm.controls['UserLevel'].setValue(
+            x.UserLevel
+          );
+        },
+        (err) => {
+          this.spinner.hide();
+        }
+      );
   }
-  exitPage(){
+  exitPage() {
     this.router.navigate(['accounting/']);
   }
-  cancelClick(){
+  cancelClick() {
     this.DailyReverseCSTrnForm.controls['VoucherNo'].enable();
     this.ngOnInit();
   }
-  onSearch(){
+  onSearch() {
     console.log(this.DailyReverseCSTrnForm.value.VoucherNo);
-    if(this.DailyReverseCSTrnForm.value.VoucherNo==""){
-      this.toastr.error("Please input the voucher no.", "Error");
-    }
-    else{
+    if (this.DailyReverseCSTrnForm.value.VoucherNo == '') {
+      alert('Please input the voucher no.');
+    } else {
       this.DailyReverseCSTrnForm.controls['ModuleNo'].setValue(this.module);
-      this.dailyReverseCSTrnService.FindDailyReverseCSTrnData(this.DailyReverseCSTrnForm.value).pipe(first()).subscribe((x: any) => {
-        this.spinner.hide();
-        console.log(x);
-        if(x.Success==false){
-          this.toastr.error(x.Message, "Error");
-          this.DailyReverseCSTrnForm.controls['VoucherNo'].setValue('');
-          this.ReverseTrnList = [];
-          this.showDelete = false;
-          this.DailyReverseCSTrnForm.controls['VoucherNo'].enable();
-        }
-        else{
-          this.VoucherNo = this.DailyReverseCSTrnForm.value.VoucherNo;
-          this.DailyReverseCSTrnForm.controls['VoucherNo'].disable();
-          this.ReverseTrnList = x.ReverseTrnList;
-          if(this.ReverseTrnList.length>0)
-          {
-            this.TrnID = this.ReverseTrnList[0].TrnID;
-            this.AccNo = x.AccountNo;
-            this.PayType = x.PayType;
-            this.FuncOpt = x.FuncOpt;
-            this.showDelete = true;
+      this.dailyReverseCSTrnService
+        .FindDailyReverseCSTrnData(this.DailyReverseCSTrnForm.value)
+        .pipe(first())
+        .subscribe(
+          (x: any) => {
+            this.spinner.hide();
+            console.log(x);
+            if (x.Success == false) {
+              alert(x.Message);
+              this.DailyReverseCSTrnForm.controls['VoucherNo'].setValue('');
+              this.ReverseTrnList = [];
+              this.showDelete = false;
+              this.DailyReverseCSTrnForm.controls['VoucherNo'].enable();
+            } else {
+              this.VoucherNo = this.DailyReverseCSTrnForm.value.VoucherNo;
+              this.DailyReverseCSTrnForm.controls['VoucherNo'].disable();
+              this.ReverseTrnList = x.ReverseTrnList;
+              if (this.ReverseTrnList.length > 0) {
+                this.TrnID = this.ReverseTrnList[0].TrnID;
+                this.AccNo = x.AccountNo;
+                this.PayType = x.PayType;
+                this.FuncOpt = x.FuncOpt;
+                this.showDelete = true;
+              }
+            }
+          },
+          (err) => {
+            this.spinner.hide();
           }
-        }
-      }, err => {
-        this.spinner.hide();
-      })
+        );
     }
   }
-  onDelete(){
-    if(confirm("Are you you want to Delete information?")){
+  onDelete() {
+    if (confirm('Are you you want to Delete information?')) {
       let data = {
-        VoucherNo:this.VoucherNo,
-        ReverseTrnList:this.ReverseTrnList,
-        TrnID:this.TrnID,
-        AccNo:this.AccNo,
-        PayType:this.PayType,
-        FuncOpt:this.FuncOpt,
+        VoucherNo: this.VoucherNo,
+        ReverseTrnList: this.ReverseTrnList,
+        TrnID: this.TrnID,
+        AccNo: this.AccNo,
+        PayType: this.PayType,
+        FuncOpt: this.FuncOpt,
         UserLevel: this.DailyReverseCSTrnForm.value.UserLevel,
         ModuleNo: this.module,
-      }
-      this.dailyReverseCSTrnService.CSDailyTrnReverseData(data).pipe(first()).subscribe((x: any) => {
-        this.spinner.hide();
-        if(!x.Success){
-          this.toastr.error('Data reverse not possible.', "Error");
-        }
-        else{
-          this.toastr.success('Data reversed Successfully.', "Success");
-          this.DailyReverseCSTrnForm.controls['VoucherNo'].enable();
-          this.ngOnInit();
-        }
-      }, err => {
-        this.spinner.hide();
-      })
+      };
+      this.dailyReverseCSTrnService
+        .CSDailyTrnReverseData(data)
+        .pipe(first())
+        .subscribe(
+          (x: any) => {
+            this.spinner.hide();
+            if (!x.Success) {
+              alert('Data reverse not possible.');
+            } else {
+              alert('Data reversed Successfully.');
+              this.DailyReverseCSTrnForm.controls['VoucherNo'].enable();
+              this.ngOnInit();
+            }
+          },
+          (err) => {
+            this.spinner.hide();
+          }
+        );
     }
   }
-
 }

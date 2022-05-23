@@ -112,7 +112,7 @@ export class AutoRenewalProcessComponent implements OnInit {
             this.showVoucherField = true;
           } else if (x.AccTypeClass == 4) {
             this.showCorresButton = false;
-            this.showVoucherField = false;
+            this.showVoucherField = true;
           } else if (x.AccTypeClass == 5) {
             this.showCorresButton = false;
             this.showVoucherField = true;

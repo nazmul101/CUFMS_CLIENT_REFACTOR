@@ -206,7 +206,11 @@ export class MemberDepositQueryComponent implements OnInit, OnDestroy {
     this.depositQueryForm.controls['AccountTypeCode'].setValue(
       item != null ? item.Id.toString() : ''
     );
-    document.getElementById(`OldAccountNo`).focus()
+    if(this.inputHelpData.ShowOldAccNo){
+      document.getElementById(`OldAccountNo`).focus();
+    }else{
+      document.getElementById(`MemberNo`).focus();
+    }
   }
 
   private getFormValue(): DepositQueryCreateModel {

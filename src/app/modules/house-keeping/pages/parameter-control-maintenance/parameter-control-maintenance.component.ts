@@ -204,7 +204,7 @@ export class ParameterControlMaintenanceComponent implements OnInit {
     }
     if (confirm('Are you sure you want to Update information?')) {
       let list = this.infoList;
-      let data = [];
+      let data:any = [];
       list.map((x) => {
         x?.RecordFlag == true ? (x['RecordFlag'] = 1) : (x['RecordFlag'] = 0);
         x?.FuncFlag == true ? (x['FuncFlag'] = 1) : (x['FuncFlag'] = 0);
@@ -214,7 +214,7 @@ export class ParameterControlMaintenanceComponent implements OnInit {
       });
       this.spinner.show();
       this.houseKeepingService
-        .UpdateSelectedList(data)
+        .UpdateSelectedList(data, this.selectedCode)
         .pipe(first())
         .subscribe(
           (x: any) => {

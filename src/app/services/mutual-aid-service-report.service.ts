@@ -21,4 +21,13 @@ export class MutualAidServiceReportService {
       )
     );
   }
+
+  
+//For Detail list report
+  public GetMiscAccGridInfo() {
+    return this.httpClient.get(
+      createUrl(`Reports/MutualAidServiceReport/GetMiscAccGridInfo`)
+    );
+  }
+
 }

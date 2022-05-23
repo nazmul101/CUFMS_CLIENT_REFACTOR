@@ -16,6 +16,8 @@ export class ImageProcessingService {
 
   
   public GetMemberImages(memNo: number,memType:number): Observable<ImageViewModel> {
+    console.log("This is api memno", memNo);
+    console.log("This is api memtypr", memType);
     return this.httpClient.get<ImageViewModel>(this.apiAction+`GetMemberImages?memNo=`+memNo+'&memType='+memType).pipe(
         catchError(this.handleError)
       );;

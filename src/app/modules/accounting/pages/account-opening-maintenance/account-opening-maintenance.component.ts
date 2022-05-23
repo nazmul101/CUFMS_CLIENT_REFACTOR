@@ -162,6 +162,9 @@ export class AccountOpeningMaintenanceComponent implements OnInit, OnDestroy {
       return;
     }
     var fValue = this.accountOpenForm.value as IAccountOpenCreate;
+    fValue.OpenDate = typeof this.accountOpenForm.value.OpenDate == 'string'
+          ? this.accountOpenForm.value.OpenDate
+          : this.convertDateToString(this.accountOpenForm.value.OpenDate),
     console.log(fValue);
     fValue.AccTypeClass = this.AccTypeClass;
     fValue.SlabDetails = this.slabDetails;
@@ -286,6 +289,7 @@ export class AccountOpeningMaintenanceComponent implements OnInit, OnDestroy {
     // });
   };
   convertDateToString(str) {
+    console.log("change");
     var date = new Date(str),
       mnth = ('0' + (date.getMonth() + 1)).slice(-2),
       day = ('0' + date.getDate()).slice(-2);

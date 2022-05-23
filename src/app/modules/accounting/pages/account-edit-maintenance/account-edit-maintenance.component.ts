@@ -265,6 +265,9 @@ export class AccountEditMaintenanceComponent implements OnInit {
     }
     this.spinner.show();
     var fValue = this.accountEditForm.value as IAccountOpenCreate;
+    fValue.OpenDate = typeof this.accountEditForm.value.OpenDate == 'string'
+          ? this.accountEditForm.value.OpenDate
+          : this.convertDateToString(this.accountEditForm.value.OpenDate),
     fValue.SlabDetails = this.slabDetails;
     this.pService
       .Update(fValue)

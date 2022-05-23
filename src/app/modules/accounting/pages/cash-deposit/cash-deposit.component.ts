@@ -161,7 +161,11 @@ export class CashDepositComponent implements OnInit, OnDestroy {
       this.cashDepositForm,
       this.inputHelpData
     ).setAccountType(value);
-    document.getElementById(`OldAccountNo`).focus();
+    if(this.inputHelpData.ShowOldAccNo){
+      document.getElementById(`OldAccountNo`).focus();
+    }else{
+      document.getElementById(`MemberNo`).focus();
+    }
   }
 
   public addItem(x: ICashDepositTransactionModel): void {
