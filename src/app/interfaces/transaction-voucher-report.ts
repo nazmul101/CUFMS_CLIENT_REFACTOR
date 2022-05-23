@@ -10,4 +10,6 @@ export class VoucherDetailsModel {
   VchNo: string;
   GLAccDesc: string;
   IdsName: string;
+  VchYear: string;
+  lblAutoVchNo: string;
 }
