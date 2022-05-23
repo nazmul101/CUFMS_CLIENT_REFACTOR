@@ -32,9 +32,9 @@
 .first__part {
   border: none !important;
 }
-.btns .btn_1 {
+.btn_1 {
   padding: 4px 35px !important;
   transition: 0.7s ease-in;
-  background: #6dad4f;
+  /* background: #6dad4f; */
   color: #fff;
 }
