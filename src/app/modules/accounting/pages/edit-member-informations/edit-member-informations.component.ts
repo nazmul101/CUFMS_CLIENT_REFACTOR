@@ -4,6 +4,7 @@ import { FormControl, FormGroup, Validators } from '@angular/forms';
 import { NgxSpinnerService } from 'ngx-spinner';
 import { ToastrService } from 'ngx-toastr';
 import { Subject } from 'rxjs';
+import { Store, select } from '@ngrx/store';
 import { first, takeUntil } from 'rxjs/operators';
 import { EditLoanAccountService } from 'src/app/services/edit-loan-account.service';
 import { MemberApplicationService } from 'src/app/services/member-application.service';
@@ -16,7 +17,8 @@ import {
 import { AccountingService } from '../../services/accounting.service';
 import { CreateMemberDdlService } from '../../services/create-member-control-events';
 import { EditMemberApplicationService } from '../../services/edit-member-application-service';
-
+import { getCommonData } from 'src/app/selector/user.selectors';
+import { IApplicationCommonModel } from 'src/app/Models/Common.model';
 @Component({
   selector: 'app-edit-member-informations',
   templateUrl: './edit-member-informations.component.html',
@@ -36,8 +38,8 @@ export class EditMemberInformationsComponent implements OnInit {
   memInfoList = [];
   allInfo = [];
   tabularData: boolean = false;
-  memInfo:any;
-
+  memInfo: any;
+  CommonData: IApplicationCommonModel;
   constructor(
     private accountingService: AccountingService,
     private applicationService: MemberApplicationService,
@@ -46,6 +48,7 @@ export class EditMemberInformationsComponent implements OnInit {
     private spinner: NgxSpinnerService,
     private toaster: ToastrService,
     private editAccountService: EditLoanAccountService,
+    private store: Store
   ) {
     this.presentVillage = { VillageCode: 0 };
     this.permanentVillage = { VillageCode: 0 };
@@ -65,7 +68,25 @@ export class EditMemberInformationsComponent implements OnInit {
         );
         this.spinner.hide();
       });
-
+    this.store
+      .pipe(select(getCommonData))
+      .subscribe((cd: IApplicationCommonModel) => {
+        this.CommonData = cd;
+      });
+    if (this.CommonData?.MemCollectorFlag) {
+      this.editMemberInformationsForm
+        .get('MemColCode')
+        .setValidators(Validators.required);
+    } else {
+      this.editMemberInformationsForm.get('MemColCode').clearValidators();
+    }
+    if (this.CommonData?.MemGroupFlag) {
+      this.editMemberInformationsForm
+        .get('MemRegNo')
+        .setValidators(Validators.required);
+    } else {
+      this.editMemberInformationsForm.get('MemRegNo').clearValidators();
+    }
     this.getRelationInformation();
   }
 
@@ -81,7 +102,9 @@ export class EditMemberInformationsComponent implements OnInit {
       MemApplicationDate: new FormControl(''),
       DateOfBirth: new FormControl(''),
       Age: new FormControl(null),
-      MemRegNo: new FormControl('0', [Validators.required]),
+      MemColCode: new FormControl('0'),
+      MemColNo: new FormControl(''),
+      MemRegNo: new FormControl('0'),
       MemRegNoCode: new FormControl(''),
       Gender: new FormControl('0', [Validators.required]),
       GenderCode: new FormControl(''),
@@ -96,7 +119,7 @@ export class EditMemberInformationsComponent implements OnInit {
       PreVillage: new FormControl('0'),
       PreVillageCode: new FormControl(''),
       PreTelephone: new FormControl(''),
-      PreMobile: new FormControl('',[Validators.required]),
+      PreMobile: new FormControl('', [Validators.required]),
       PreEmail: new FormControl(null),
       PerAddressLine1: new FormControl(''),
       PerVillage: new FormControl('0'),
@@ -119,9 +142,9 @@ export class EditMemberInformationsComponent implements OnInit {
       MemRelationType: new FormControl('0'),
       Nature: new FormControl('0'),
       RelationMemberNo: new FormControl(''),
-      FatherNameBang:new FormControl(''),
-      MotherNameBang:new FormControl(''),
-      SpouseNameBang:new FormControl(''),
+      FatherNameBang: new FormControl(''),
+      MotherNameBang: new FormControl(''),
+      SpouseNameBang: new FormControl(''),
     });
   }
 
@@ -180,10 +203,14 @@ export class EditMemberInformationsComponent implements OnInit {
     ).setMemberGroup(value);
   }
 
-  onBirthDateChange(value:string){
-    if(value.toString().length>10) value = this.datepipe.transform(value, 'dd/MM/yyyy');
-    new CreateMemberDdlService(this.editMemberInformationsForm,this.inputHelpData).setAge(value);
-   }
+  onBirthDateChange(value: string) {
+    if (value.toString().length > 10)
+      value = this.datepipe.transform(value, 'dd/MM/yyyy');
+    new CreateMemberDdlService(
+      this.editMemberInformationsForm,
+      this.inputHelpData
+    ).setAge(value);
+  }
 
   getMemberInformation = () => {
     this.spinner.show();
@@ -193,12 +220,10 @@ export class EditMemberInformationsComponent implements OnInit {
       .subscribe(
         (x: EditMemberInformationModel) => {
           this.memberInfo = x;
-          if(x.MemberNo == 0 || x.MemberNo == null){
+          if (x.MemberNo == 0 || x.MemberNo == null) {
             alert('Member not found');
             this.spinner.hide();
-            this.editMemberInformationsForm.controls['MemberNo'].setValue(
-              ''
-            );
+            this.editMemberInformationsForm.controls['MemberNo'].setValue('');
             this.initializeForm();
             return;
           }
@@ -287,34 +312,34 @@ export class EditMemberInformationsComponent implements OnInit {
           this.editMemberInformationsForm.controls['Nature'].setValue(
             this.memberInfo.Nature
           );
-          if(this.memberInfo.IDIssueDt == "01/01/0001"){
-            this.memberInfo.IDIssueDt = "";
+          if (this.memberInfo.IDIssueDt == '01/01/0001') {
+            this.memberInfo.IDIssueDt = '';
           }
           this.editMemberInformationsForm.controls['IDIssueDt'].setValue(
             this.memberInfo.IDIssueDt
           );
-          if(this.memberInfo.PassportIssueDate == "01/01/0001"){
-            this.memberInfo.PassportIssueDate = "";
+          if (this.memberInfo.PassportIssueDate == '01/01/0001') {
+            this.memberInfo.PassportIssueDate = '';
           }
           this.editMemberInformationsForm.controls[
             'PassportIssueDate'
           ].setValue(this.memberInfo.PassportIssueDate);
 
-          if(this.memberInfo.PassportExpiryDate == "01/01/0001"){
-            this.memberInfo.PassportExpiryDate = "";
+          if (this.memberInfo.PassportExpiryDate == '01/01/0001') {
+            this.memberInfo.PassportExpiryDate = '';
           }
           this.editMemberInformationsForm.controls[
             'PassportExpiryDate'
           ].setValue(this.memberInfo.PassportExpiryDate);
 
-          if(this.memberInfo.LastTaxPayDate == "01/01/0001"){
-            this.memberInfo.LastTaxPayDate = "";
+          if (this.memberInfo.LastTaxPayDate == '01/01/0001') {
+            this.memberInfo.LastTaxPayDate = '';
           }
           this.editMemberInformationsForm.controls['LastTaxPayDate'].setValue(
             this.memberInfo.LastTaxPayDate
           );
-          if(this.memberInfo.MemAnniversaryDate == "01/01/0001"){
-            this.memberInfo.MemAnniversaryDate = "";
+          if (this.memberInfo.MemAnniversaryDate == '01/01/0001') {
+            this.memberInfo.MemAnniversaryDate = '';
           }
           this.editMemberInformationsForm.controls[
             'MemAnniversaryDate'
@@ -351,15 +376,29 @@ export class EditMemberInformationsComponent implements OnInit {
 
   updateMember = () => {
     var mem = new EditMemberInformationModel();
-    if(this.editMemberInformationsForm.value.MemApplicationDate.toString().length>10)
-    mem.OpenDate = this.editAccountService.convertDateToString(this.datepipe.transform(this.editMemberInformationsForm.value.MemApplicationDate, 'dd-MM-yyyy'));
+    if (
+      this.editMemberInformationsForm.value.MemApplicationDate.toString()
+        .length > 10
+    )
+      mem.OpenDate = this.editAccountService.convertDateToString(
+        this.datepipe.transform(
+          this.editMemberInformationsForm.value.MemApplicationDate,
+          'dd-MM-yyyy'
+        )
+      );
     else
-    mem.OpenDate = this.editMemberInformationsForm.value.MemApplicationDate;
+      mem.OpenDate = this.editMemberInformationsForm.value.MemApplicationDate;
 
-    if(this.editMemberInformationsForm.value.DateOfBirth.toString().length>10)
-    mem.DateOfBirth = this.editAccountService.convertDateToString(this.datepipe.transform(this.editMemberInformationsForm.value.DateOfBirth, 'dd-MM-yyyy'));
-    else
-    mem.DateOfBirth = this.editMemberInformationsForm.value.DateOfBirth;
+    if (
+      this.editMemberInformationsForm.value.DateOfBirth.toString().length > 10
+    )
+      mem.DateOfBirth = this.editAccountService.convertDateToString(
+        this.datepipe.transform(
+          this.editMemberInformationsForm.value.DateOfBirth,
+          'dd-MM-yyyy'
+        )
+      );
+    else mem.DateOfBirth = this.editMemberInformationsForm.value.DateOfBirth;
 
     mem.MemberNo = this.editMemberInformationsForm.value.MemberNo;
     mem.MemType = this.editMemberInformationsForm.value.MemType;
@@ -387,30 +426,69 @@ export class EditMemberInformationsComponent implements OnInit {
     mem.MemBloodGroup = this.editMemberInformationsForm.value.MemBloodGroup;
     mem.Nature = this.editMemberInformationsForm.value.Nature;
 
-    if(this.editMemberInformationsForm.value.IDIssueDt.toString().length>10)
-    mem.IDIssueDt = this.editAccountService.convertDateToString(this.datepipe.transform(this.editMemberInformationsForm.value.IDIssueDt, 'dd-MM-yyyy'));
-    else
-    mem.IDIssueDt = this.editMemberInformationsForm.value.IDIssueDt;
+    if (this.editMemberInformationsForm.value.IDIssueDt.toString().length > 10)
+      mem.IDIssueDt = this.editAccountService.convertDateToString(
+        this.datepipe.transform(
+          this.editMemberInformationsForm.value.IDIssueDt,
+          'dd-MM-yyyy'
+        )
+      );
+    else mem.IDIssueDt = this.editMemberInformationsForm.value.IDIssueDt;
 
-    if(this.editMemberInformationsForm.value.PassportIssueDate.toString().length>10)
-    mem.PassportIssueDate = this.editAccountService.convertDateToString(this.datepipe.transform(this.editMemberInformationsForm.value.PassportIssueDate, 'dd-MM-yyyy'));
+    if (
+      this.editMemberInformationsForm.value.PassportIssueDate.toString()
+        .length > 10
+    )
+      mem.PassportIssueDate = this.editAccountService.convertDateToString(
+        this.datepipe.transform(
+          this.editMemberInformationsForm.value.PassportIssueDate,
+          'dd-MM-yyyy'
+        )
+      );
     else
-    mem.PassportIssueDate = this.editMemberInformationsForm.value.PassportIssueDate;
+      mem.PassportIssueDate =
+        this.editMemberInformationsForm.value.PassportIssueDate;
 
-    if(this.editMemberInformationsForm.value.PassportExpiryDate.toString().length>10)
-      mem.PassportExpiryDate = this.editAccountService.convertDateToString(this.datepipe.transform(this.editMemberInformationsForm.value.PassportExpiryDate, 'dd-MM-yyyy'));
+    if (
+      this.editMemberInformationsForm.value.PassportExpiryDate.toString()
+        .length > 10
+    )
+      mem.PassportExpiryDate = this.editAccountService.convertDateToString(
+        this.datepipe.transform(
+          this.editMemberInformationsForm.value.PassportExpiryDate,
+          'dd-MM-yyyy'
+        )
+      );
     else
-      mem.PassportExpiryDate = this.editMemberInformationsForm.value.PassportExpiryDate;
+      mem.PassportExpiryDate =
+        this.editMemberInformationsForm.value.PassportExpiryDate;
 
-    if(this.editMemberInformationsForm.value.LastTaxPayDate.toString().length>10)
-      mem.LastTaxPayDate = this.editAccountService.convertDateToString(this.datepipe.transform(this.editMemberInformationsForm.value.LastTaxPayDate, 'dd-MM-yyyy'));
+    if (
+      this.editMemberInformationsForm.value.LastTaxPayDate.toString().length >
+      10
+    )
+      mem.LastTaxPayDate = this.editAccountService.convertDateToString(
+        this.datepipe.transform(
+          this.editMemberInformationsForm.value.LastTaxPayDate,
+          'dd-MM-yyyy'
+        )
+      );
     else
       mem.LastTaxPayDate = this.editMemberInformationsForm.value.LastTaxPayDate;
 
-    if(this.editMemberInformationsForm.value.MemAnniversaryDate.toString().length>10)
-      mem.MemAnniversaryDate = this.editAccountService.convertDateToString(this.datepipe.transform(this.editMemberInformationsForm.value.MemAnniversaryDate, 'dd-MM-yyyy'));
+    if (
+      this.editMemberInformationsForm.value.MemAnniversaryDate.toString()
+        .length > 10
+    )
+      mem.MemAnniversaryDate = this.editAccountService.convertDateToString(
+        this.datepipe.transform(
+          this.editMemberInformationsForm.value.MemAnniversaryDate,
+          'dd-MM-yyyy'
+        )
+      );
     else
-      mem.MemAnniversaryDate = this.editMemberInformationsForm.value.MemAnniversaryDate;
+      mem.MemAnniversaryDate =
+        this.editMemberInformationsForm.value.MemAnniversaryDate;
 
     mem.EmployerName = this.editMemberInformationsForm.value.EmployerName;
     mem.EmployerAddress = this.editMemberInformationsForm.value.EmployerAddress;
@@ -421,13 +499,14 @@ export class EditMemberInformationsComponent implements OnInit {
     mem.MemIntroMemNo2 = this.editMemberInformationsForm.value.MemIntroMemNo2;
     mem.MemEduQualification =
       this.editMemberInformationsForm.value.MemEduQualification;
-    
-    mem.RelaMemNo = this.editMemberInformationsForm.value.RelationMemberNo;
-    console.log("---",this.memInfoList);
 
-    mem.RelaMemType = this.memInfoList.length==0?0:this.memInfoList[0].MemType;
+    mem.RelaMemNo = this.editMemberInformationsForm.value.RelationMemberNo;
+    console.log('---', this.memInfoList);
+
+    mem.RelaMemType =
+      this.memInfoList.length == 0 ? 0 : this.memInfoList[0].MemType;
     mem.MemRelationType = this.editMemberInformationsForm.value.MemRelationType;
-    console.log("This is member Information", mem);
+    console.log('This is member Information', mem);
     this.spinner.show();
     this.accountingservice
       .editMemberInformation(mem)
@@ -444,7 +523,6 @@ export class EditMemberInformationsComponent implements OnInit {
           this.spinner.hide();
         }
       );
-
   };
 
   getAllInformation = () => {
@@ -481,33 +559,38 @@ export class EditMemberInformationsComponent implements OnInit {
       );
   };
 
-      // Get Member Info
-      getMemInformation = () => {
-        if(this.editMemberInformationsForm.value.MemberNo == this.editMemberInformationsForm.value.RelationMemberNo){
-          alert("Member Relation No and Member No Cannot be Same")
-          this.editMemberInformationsForm.controls['RelationMemberNo'].setValue('');
-          return;
+  // Get Member Info
+  getMemInformation = () => {
+    if (
+      this.editMemberInformationsForm.value.MemberNo ==
+      this.editMemberInformationsForm.value.RelationMemberNo
+    ) {
+      alert('Member Relation No and Member No Cannot be Same');
+      this.editMemberInformationsForm.controls['RelationMemberNo'].setValue('');
+      return;
+    }
+    this.spinner.show();
+    this.accountingService
+      .GetMemInformation(this.editMemberInformationsForm.value.RelationMemberNo)
+      .pipe(first())
+      .subscribe(
+        (x: any) => {
+          this.spinner.hide();
+          console.log('This is response of x', x);
+          this.memInfoList = x;
+          this.getRelationInformation();
+          if (x[0].Message != null) {
+            alert(x[0].Message);
+            this.editMemberInformationsForm.controls[
+              'RelationMemberNo'
+            ].setValue('');
+          }
+        },
+        (err) => {
+          this.spinner.hide();
         }
-        this.spinner.show();
-        this.accountingService
-          .GetMemInformation(this.editMemberInformationsForm.value.RelationMemberNo)
-          .pipe(first())
-          .subscribe(
-            (x: any) => {
-              this.spinner.hide();
-              console.log('This is response of x', x);
-              this.memInfoList = x;
-              this.getRelationInformation();
-              if (x[0].Message != null) {
-                alert(x[0].Message);
-                this.editMemberInformationsForm.controls['RelationMemberNo'].setValue('');
-              }
-            },
-            (err) => {
-              this.spinner.hide();
-            }
-          );
-      };
+      );
+  };
 
   keyPress(event: any) {
     const pattern = /[0-9\+\-\, ]/;
@@ -526,7 +609,9 @@ export class EditMemberInformationsComponent implements OnInit {
         if (res.MemberName != null) {
           this.memberName1 = res.MemberName;
         } else {
-          this.editMemberInformationsForm.controls['MemIntroMemNo'].setValue('');
+          this.editMemberInformationsForm.controls['MemIntroMemNo'].setValue(
+            ''
+          );
           this.memberName1 = '';
         }
       });
@@ -540,7 +625,9 @@ export class EditMemberInformationsComponent implements OnInit {
         if (res.MemberName != null) {
           this.memberName2 = res.MemberName;
         } else {
-          this.editMemberInformationsForm.controls['MemIntroMemNo2'].patchValue('');
+          this.editMemberInformationsForm.controls['MemIntroMemNo2'].patchValue(
+            ''
+          );
           this.memberName2 = '';
         }
       });
