@@ -25,6 +25,7 @@ import { ImageProcessingService } from 'src/app/services/image-processing.servic
 import { UserInfo } from 'src/app/Models/Common.model';
 import { Store, select } from '@ngrx/store';
 import { getUserInfo } from 'src/app/selector/user.selectors';
+import { ActivatedRoute, ActivatedRouteSnapshot } from '@angular/router';
 
 @Component({
   selector: 'app-benefit-withdrawal',
@@ -32,6 +33,7 @@ import { getUserInfo } from 'src/app/selector/user.selectors';
   styleUrls: ['./benefit-withdrawal.component.css'],
 })
 export class BenefitWithdrawalComponent implements OnInit, OnDestroy {
+  module:string = "1";
   UserData: UserInfo;
   interestWithdrawalForm: FormGroup;
   private destroy$: Subject<void> = new Subject<void>();
@@ -51,12 +53,33 @@ export class BenefitWithdrawalComponent implements OnInit, OnDestroy {
     private pService: InterestWithdrawalService,
     private imageService: ImageProcessingService,
     private spinner: NgxSpinnerService,
-    private store: Store
+    private store: Store,
+    private route: ActivatedRoute,
   ) {
     this.accountDetailsData = { Success: true };
   }
 
+  getResolvedUrl(route: ActivatedRouteSnapshot): string {
+    let url = route.pathFromRoot.map((v) => v.url.map((segment) => segment.toString()).join('/')).join('/');
+    const queryParam = route.queryParamMap;
+    if (queryParam.keys.length > 0) {
+      url += '?' + queryParam.keys.map(key => queryParam.getAll(key).map(value => key + '=' + value).join('&')).join('&');
+    }
+    return this.getModuleName(url);
+  }
+  getModuleName(urlData:any){
+    console.log(urlData)
+    var result = '';
+    for(var i=1;i<urlData.length;i++){
+      if(urlData[i]=='/') return result;
+      result+=urlData[i];
+    }
+  }
+
   ngOnInit(): void {
+    var urlData = this.getResolvedUrl(this.route.snapshot);
+    if(urlData=='booth') this.module = '3'
+    else if(urlData=='accounting') this.module = '1';
     this.store.pipe(select(getUserInfo)).subscribe((userInfo: UserInfo) => {
       this.UserData = userInfo;
     });
@@ -177,6 +200,7 @@ export class BenefitWithdrawalComponent implements OnInit, OnDestroy {
               data.MemType
             );
             this.accountDetailsData = data.AccountDetails;
+            this.accountDetailsData.Module = Number(this.module);
             this.interestWithdrawalForm.controls['AccountNo'].setValue(
               data.AccountDetails.AccountNo
             );
@@ -221,6 +245,7 @@ export class BenefitWithdrawalComponent implements OnInit, OnDestroy {
           data.OldAccountNo == 0 ? '':data.OldAccountNo
         );
         this.accountDetailsData = data.AccountDetails;
+        this.accountDetailsData.Module = Number(this.module);
         this.interestWithdrawalForm.controls['AccountNo'].setValue(
           data.AccountDetails.AccountNo
         );
@@ -239,6 +264,7 @@ export class BenefitWithdrawalComponent implements OnInit, OnDestroy {
           return;
         }
         this.accountDetailsData = data;
+        this.accountDetailsData.Module = Number(this.module);
         this.interestWithdrawalForm.controls['AccountNo'].setValue(
           data.AccountNo
         );
