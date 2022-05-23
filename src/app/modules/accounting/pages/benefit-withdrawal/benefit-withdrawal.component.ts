@@ -214,6 +214,7 @@ export class BenefitWithdrawalComponent implements OnInit, OnDestroy {
           return;
         }
         this.detailsData = data;
+        this.ViewImage();
         if (!data.HasMultipleAccount)
           document.getElementById(`VoucherNo`).focus();
         this.interestWithdrawalForm.controls['MemType'].setValue(data.MemType);
