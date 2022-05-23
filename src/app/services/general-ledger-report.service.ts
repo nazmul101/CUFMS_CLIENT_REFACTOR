@@ -15,7 +15,7 @@ export class GeneralLedgerReportService {
   }
   public MemberNumber(data: any) {
     return this.httpClient.get(
-      createUrl(`Reports/GeneralLedgerReport/GetTableData`)
+      createUrl(`Reports/GeneralLedgerReport/GetTableData?memberNum=` + data)
     );
   }
 }

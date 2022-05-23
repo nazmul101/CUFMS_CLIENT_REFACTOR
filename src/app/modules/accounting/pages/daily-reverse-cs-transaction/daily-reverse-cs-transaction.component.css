@@ -22,7 +22,13 @@ input {
 .btn {
   padding: 4px 35px !important;
   transition: 0.7s ease-in;
-  background: #0069aa;
+  /* background: #0069aa; */
+  color: #fff;
+}
+.btn_c{
+  padding: 4px 35px !important;
+  transition: 0.7s ease-in;
+  /* background: #0069aa; */
   color: #fff;
 }
 .btns .btn_1 {

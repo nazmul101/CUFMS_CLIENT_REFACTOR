@@ -31,6 +31,7 @@ import { UserInfo } from 'src/app/Models/Common.model';
 import { Store, select } from '@ngrx/store';
 import { getUserInfo } from 'src/app/selector/user.selectors';
 import { ActivatedRoute, ActivatedRouteSnapshot } from '@angular/router';
+import { promise } from 'protractor';
 
 @Component({
   selector: 'app-payment-transaction-withdrawal',
@@ -319,6 +320,7 @@ export class PaymentTransactionWithdrawalComponent
         }
         document.getElementById(`TransactionTypeCode`).focus();
         this.detailsData = data;
+        this.ViewImage();
         this.LoanDefaulterList = data.LoanDefaulterList ?? [];
         this.paymentWithdrawalForm.controls['OldAccountNo'].setValue(
           data.OldAccountNo
@@ -328,6 +330,7 @@ export class PaymentTransactionWithdrawalComponent
         );
       });
     this.TrnHistory();
+   
   }
 
   TrnHistory(): void {
@@ -506,8 +509,10 @@ export class PaymentTransactionWithdrawalComponent
   }
 
   ViewImage() {
+    console.log("This is memno", this.paymentWithdrawalForm.value.MemberNo)
     this.spinner.show();
     var fValue = this.getFormValue();
+    console.log("This is details data", this.detailsData)
     this.imageService
       .GetMemberImages(fValue.MemberNo, this.detailsData.MemType)
       .pipe(takeUntil(this.destroy$))

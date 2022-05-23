@@ -56,15 +56,7 @@ export class ChequeBookRegisterComponent implements OnInit, OnDestroy {
   ngOnInit(): void {
     this.initializeForm();
     this.setDefaultOptions();
-    // this.spinner.show();
-    // this.chequeBookReportService
-    //   .getInputHelp()
-    //   .pipe(takeUntil(this.destroy$))
-    //   .subscribe((data) => {
-    //     this.inputHelpData = data;
-    //     console.log(this.inputHelpData);
-    //     this.spinner.hide();
-    //   });
+
   }
 
   private setDefaultOptions(): void {
@@ -122,18 +114,18 @@ export class ChequeBookRegisterComponent implements OnInit, OnDestroy {
       this.IsAccNoDisabled = false;
     }
   }
-  checkIsAllDateValue(e) {
-    console.log(e);
-    if (e) {
-      this.chbIsAllDateStatus = true;
-      this.ChequeBookReportByGroupForm.get('IssueFromDate').disable();
-      this.ChequeBookReportByGroupForm.get('IssueToDate').disable();
-    } else {
-      this.chbIsAllDateStatus = false;
-      this.ChequeBookReportByGroupForm.get('IssueFromDate').enable();
-      this.ChequeBookReportByGroupForm.get('IssueToDate').enable();
-    }
-  }
+  // checkIsAllDateValue(e) {
+  //   console.log(e);
+  //   if (e) {
+  //     this.chbIsAllDateStatus = true;
+  //     this.ChequeBookReportByGroupForm.get('IssueFromDate').disable();
+  //     this.ChequeBookReportByGroupForm.get('IssueToDate').disable();
+  //   } else {
+  //     this.chbIsAllDateStatus = false;
+  //     this.ChequeBookReportByGroupForm.get('IssueFromDate').enable();
+  //     this.ChequeBookReportByGroupForm.get('IssueToDate').enable();
+  //   }
+  // }
 
   ngOnDestroy(): void {
     this.destroy$.next();

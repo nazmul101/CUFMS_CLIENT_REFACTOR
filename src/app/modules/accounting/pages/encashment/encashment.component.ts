@@ -245,6 +245,7 @@ export class EncashmentComponent implements OnInit {
         }
         if(!data.HasMultipleAccount) document.getElementById(`VoucherNo`).focus();
         this.detailsData = data;
+        this.ViewImage();
         this.accountDetailsData = data.AccountDetails;
         this.EncashmentForm.controls['MemType'].setValue(data.MemType);
         this.EncashmentForm.controls['AccountNo'].setValue(
@@ -254,7 +255,7 @@ export class EncashmentComponent implements OnInit {
           data.AccountDetails.OldAccountNo
         );
       });
-  }
+      }
 
   onAccountNoSelect(value: string): void {
     var fValue = this.getFormValue();

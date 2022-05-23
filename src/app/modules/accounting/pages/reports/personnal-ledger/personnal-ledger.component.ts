@@ -44,6 +44,7 @@ export class PersonnalLedgerComponent implements OnInit {
   PersonalLedgerForm: FormGroup;
   checkDataList: any[] = [];
   notCheckDataList: any[] = [];
+  MemName: any;
 
   checkedFilterArray: any[] = [];
   notCheckedFilterArray: any[] = [];
@@ -103,14 +104,16 @@ export class PersonnalLedgerComponent implements OnInit {
   }
   public MemberNoChange() {
     let memNum = this.PersonalLedgerForm.value.MemberNoInput;
-    console.log(memNum);
+    console.log('MemberNo:', memNum);
     this.generalLedgerReportService
       .MemberNumber(memNum)
       .pipe(first())
       .subscribe((data: any) => {
-        console.log(data);
+        console.log('All Data:', data);
         this.checkDataList = data.CheckBoxSelectTable;
         this.notCheckDataList = data.CheckBoxNotSelectTable;
+        this.MemName = data.MemberName;
+        console.log('MemName:', this.MemName);
       });
   }
 
