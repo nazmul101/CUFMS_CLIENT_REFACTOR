@@ -39,10 +39,8 @@ export class RestoreDatabaseComponent implements OnInit {
     this.spinner.show();
     this.restoreProcess.getBackupProcessPageLoad().pipe(first()).subscribe((x: any) => {
       this.spinner.hide();
-      
       this.frmAddress = x.FromText;
       this.RestoreProcessForm.controls['FromAddress'].setValue(x.FromText);
-      this.RestoreProcessForm.controls['ToAddress'].setValue(x.ToText);
       this.RestoreProcessForm.controls['radioButton'].setValue(x.RadioButtonValue);
     }, err => {
       this.spinner.hide();
@@ -82,6 +80,9 @@ export class RestoreDatabaseComponent implements OnInit {
   }
 
   restoreBtnClick(){
+    if(this.RestoreProcessForm.value.radioButton=='0'){
+      this.toastr.warning("Please select the day.!"); return;
+    }
     this.spinner.show();
     this.restoreProcess.setBackupProcess(this.RestoreProcessForm.value.FromAddress).pipe(first()).subscribe((x:any)=>{
       this.spinner.hide();
@@ -91,7 +92,7 @@ export class RestoreDatabaseComponent implements OnInit {
       else{
         this.toastr.warning(x.Message);
       }
-      
+
     })
   }
 

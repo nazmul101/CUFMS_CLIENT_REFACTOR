@@ -13,7 +13,7 @@
 .image-popup {
   background-color: #e9e9e9;
   position: absolute;
-  top: 50%;
+  top: 40%;
   left: 30%;
 }
 
@@ -35,7 +35,7 @@
 .btns .btn_1 {
   padding: 4px 35px !important;
   transition: 0.7s ease-in;
-  background: #6dad4f;
+  /* background: #6dad4f; */
   color: #fff;
 }
 .btn {

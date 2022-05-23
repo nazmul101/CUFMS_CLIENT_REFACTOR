@@ -290,6 +290,14 @@ export class EditMemberApplicationComponent implements OnInit, OnDestroy {
     document.getElementById(`PlaceofBirth`).focus();
   }
 
+
+  public convertDateToString(str) {
+    var date = new Date(str),
+      mnth = ('0' + (date.getMonth() + 1)).slice(-2),
+      day = ('0' + date.getDate()).slice(-2);
+    return [day, mnth, date.getFullYear()].join('/');
+  }
+
   onCreate(): void {
     if (this.memberApplicationForm.invalid) {
       alert('Please fill all the required field!');
@@ -298,6 +306,14 @@ export class EditMemberApplicationComponent implements OnInit, OnDestroy {
 
     this.spinner.show();
     var fValue = this.memberApplicationForm.value;
+
+    if(typeof fValue.DateOfBirth != 'string') fValue.DateOfBirth = this.convertDateToString(fValue.DateOfBirth);
+    if(typeof fValue.IDIssueDt != 'string') fValue.IDIssueDt = this.convertDateToString(fValue.IDIssueDt);
+    if(typeof fValue.PassportIssueDate != 'string') fValue.PassportIssueDate = this.convertDateToString(fValue.PassportIssueDate);
+    if(typeof fValue.PassportExpiryDate != 'string') fValue.PassportExpiryDate = this.convertDateToString(fValue.PassportExpiryDate);
+    if(typeof fValue.LastTaxPayDate != 'string') fValue.LastTaxPayDate = this.convertDateToString(fValue.LastTaxPayDate);
+    if(typeof fValue.MemAnniversaryDate != 'string') fValue.MemAnniversaryDate = this.convertDateToString(fValue.MemAnniversaryDate);
+
     this.applicationService
       .Update(fValue)
       .pipe(takeUntil(this.destroy$))

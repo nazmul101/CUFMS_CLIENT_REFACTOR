@@ -271,7 +271,7 @@ export class DetailListReportComponent implements OnInit {
     } else if (this.selectedItem.length == 4) {
       this.reportModel.ReportName = 'CCULB_rptCsDetailList04';
     } else {
-      this.reportModel.ReportName = 'CCULB_rptLoanRecoveredByCollectorWise5';
+      this.reportModel.ReportName = 'CCULB_rptCsDetailList04';
     }
 
     // report name logic end
