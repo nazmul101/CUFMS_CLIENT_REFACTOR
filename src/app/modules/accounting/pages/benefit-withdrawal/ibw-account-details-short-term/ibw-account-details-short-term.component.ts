@@ -9,10 +9,11 @@ import { IInterestAccountDetails } from '../../../models/interest-withdrawal.mod
 export class IbwAccountDetailsShortTermComponent implements OnInit {
 
   @Input() aData: IInterestAccountDetails;
-  
+
   constructor() { }
 
   ngOnInit(): void {
+    console.log(this.aData)
   }
 
 }
