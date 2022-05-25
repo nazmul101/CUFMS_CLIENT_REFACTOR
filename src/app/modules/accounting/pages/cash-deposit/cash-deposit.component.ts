@@ -161,9 +161,9 @@ export class CashDepositComponent implements OnInit, OnDestroy {
       this.cashDepositForm,
       this.inputHelpData
     ).setAccountType(value);
-    if(this.inputHelpData.ShowOldAccNo){
+    if (this.inputHelpData.ShowOldAccNo) {
       document.getElementById(`OldAccountNo`).focus();
-    }else{
+    } else {
       document.getElementById(`MemberNo`).focus();
     }
   }
@@ -413,7 +413,6 @@ export class CashDepositComponent implements OnInit, OnDestroy {
         }
         this.detailsData.DepositTransactions = r.Data;
         this.ReloadRepositList(r.Data);
-        console.log('=========wow',r,this.detailsData)
         this.getAccountDetails(this.detailsData.DepositTransactions[i].AccNo);
         setTimeout(() => document.getElementById(`TrnAmount${i}`).focus(), 100);
       });
@@ -437,7 +436,6 @@ export class CashDepositComponent implements OnInit, OnDestroy {
         }
         this.detailsData.DepositTransactions = r.Data;
         this.ReloadRepositList(r.Data);
-        console.log('=========wow',r,this.detailsData,i)
         this.getAccountDetails(this.detailsData.DepositTransactions[i].AccNo);
         setTimeout(() => document.getElementById(`TrnAmount${i}`).focus(), 100);
       });
@@ -500,7 +498,15 @@ export class CashDepositComponent implements OnInit, OnDestroy {
 
   PensionModalYes() {
     this.showPensionMessage = false;
-    setTimeout(() => document.getElementById(`TrnAmount${this.detailsData.DepositTransactions.length-1}`).focus(), 100);
+    setTimeout(
+      () =>
+        document
+          .getElementById(
+            `TrnAmount${this.detailsData.DepositTransactions.length - 1}`
+          )
+          .focus(),
+      100
+    );
   }
   PensionModalNo() {
     this.showPensionMessage = false;
@@ -512,7 +518,15 @@ export class CashDepositComponent implements OnInit, OnDestroy {
           (e, i) => i != this.detailsData.DepositTransactions.length - 1
         )
       );
-      setTimeout(() => document.getElementById(`TrnAmount${this.detailsData.DepositTransactions.length-2}`).focus(), 100);
+      setTimeout(
+        () =>
+          document
+            .getElementById(
+              `TrnAmount${this.detailsData.DepositTransactions.length - 2}`
+            )
+            .focus(),
+        100
+      );
     }
   }
 
