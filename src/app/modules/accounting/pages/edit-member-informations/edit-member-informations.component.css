@@ -34,4 +34,22 @@
   color: white;
   text-align: center;
 }
-
+.modal_toogle{
+  background: #DFDFE4;
+  height: 160px;
+  position: absolute;
+  bottom: 50%;
+  left: 41%;
+  animation: zoom-in-zoom-out 1s ease;
+}
+@keyframes zoom-in-zoom-out {
+  0% {
+    transform: scale(1, 1);
+  }
+  50% {
+    transform: scale(1.5, 1.5);
+  }
+  100% {
+    transform: scale(1, 1);
+  }
+}

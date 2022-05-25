@@ -32,6 +32,7 @@ export class EditMemberApplicationComponent implements OnInit, OnDestroy {
   public permanentVillage: IVillageDetails;
   public memberName1: string;
   public memberName2: string;
+  toogle: boolean = false;
   module:string = "1";
   CommonData: IApplicationCommonModel;
   constructor(
@@ -486,5 +487,56 @@ export class EditMemberApplicationComponent implements OnInit, OnDestroy {
   ngOnDestroy(): void {
     this.destroy$.next();
     this.destroy$.complete();
+  }
+
+  dateChecker(e) {
+    this.toogle = true;
+    if (e.target.value == 5) {
+      var value = new Date(this.memberApplicationForm.value.PassportIssueDate);
+      var pickedMonth = (new Date(value).getMonth() + 1).toString();
+      var pickedDate = (new Date(value).getDate()).toString();
+      var pickedYear = new Date(value).getFullYear() + 5;
+      if (pickedMonth.length == 1) {
+        pickedMonth = '0' + pickedMonth;
+      }
+      if(pickedDate.length ==1){
+        pickedDate = '0' + pickedDate;
+      }
+      var expLimit = (
+        pickedDate +
+        '/' +
+        pickedMonth +
+        '/' +
+        pickedYear
+      ).toString();
+      this.memberApplicationForm.controls['PassportExpiryDate'].setValue(
+        expLimit
+      );
+      this.toogle = false;
+      return;
+    } else if (e.target.value == 10) {
+      var value = new Date(this.memberApplicationForm.value.PassportIssueDate);
+      var pickedMonth = (new Date(value).getMonth() + 1).toString();
+      var pickedDate = (new Date(value).getDate()).toString();
+      var pickedYear = new Date(value).getFullYear() + 10;
+      if (pickedMonth.length == 1) {
+        pickedMonth = '0' + pickedMonth;
+      }
+      if(pickedDate.length ==1){
+        pickedDate = '0' + pickedDate;
+      }
+      var expLimit = (
+        pickedDate +
+        '/' +
+        pickedMonth +
+        '/' +
+        pickedYear
+      ).toString();
+      this.memberApplicationForm.controls['PassportExpiryDate'].setValue(
+        expLimit
+      );
+      this.toogle = false;
+      return;
+    }
   }
 }

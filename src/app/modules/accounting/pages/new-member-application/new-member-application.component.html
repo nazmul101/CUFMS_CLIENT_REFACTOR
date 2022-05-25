@@ -183,7 +183,7 @@
 
           <div class="form-group row">
             <label class="col-md-4 col-form-label">Place of Birth:</label>
-            <div class="col-md-6">
+            <div class="col-md-4">
               <select id="PlaceofBirth" class="form-control pt-0" formControlName="PlaceofBirth"
                 (change)="onPOBChange()">
                 <option value="0">-Select-</option>
@@ -213,6 +213,13 @@
                 " />
             </div>
             <label class="col-md-4 col-from-label">{{ memberName2 }}</label>
+          </div>
+          <div class="form-group row">
+            <label class="col-md-4 col-form-label">National Id No:</label>
+            <div class="col-md-4">
+              <input id="NationalIdNo" type="text" class="form-control" formControlName="NationalIdNo"
+                (keydown)="onEnterIDNoHandler($event)" />
+            </div>
           </div>
         </div>
       </div>
@@ -573,13 +580,13 @@
           <div class="tab-pane" id="other-information-b1">
             <div class="row">
               <div class="col-xl-4">
-                <div class="form-group row">
+                <!-- <div class="form-group row">
                   <label class="col-md-5 col-form-label">National Id No:</label>
                   <div class="col-md-7">
                     <input id="NationalIdNo" type="text" class="form-control" formControlName="NationalIdNo"
                       (keydown)="onEnterIDNoHandler($event)" />
                   </div>
-                </div>
+                </div> -->
 
                 <div class="form-group row">
                   <label class="col-md-5 col-form-label">Passport No:</label>
