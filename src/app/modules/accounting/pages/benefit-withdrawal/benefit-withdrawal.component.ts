@@ -157,7 +157,7 @@ export class BenefitWithdrawalComponent implements OnInit, OnDestroy {
         this.interestWithdrawalForm.controls['AccTypeClass'].setValue(
           data.AccTypeClass
         );
-        if(this.inputHelpData.ShowOldAccNo){
+        if(this.inputHelpData.ShowOldAccNo && this.module!='3'){
           document.getElementById(`OldAccountNo`).focus();
         }else{
           document.getElementById(`MemberNo`).focus();
@@ -462,6 +462,7 @@ export class BenefitWithdrawalComponent implements OnInit, OnDestroy {
     var fValue = this.getFormValue() as InterestWithdrawCreateModel;
     fValue.AccountDetails = this.accountDetailsData;
     fValue.AutoVchflag = this.UserData.AutoVchflag;
+    fValue.Module = Number(this.module);
     this.pService
       .SubmitDeposit(fValue)
       .pipe(takeUntil(this.destroy$))

@@ -436,8 +436,14 @@ export class AccountingService {
     return this.httpClient.get(createUrl(`Accounting/GroupCode/GetCollectorsInfo`));
   }
 
-  public insertUpdate(body) {
+  public getCollectorsInfoAfter(body) {
+    return this.httpClient.get(createUrl(`Accounting/GroupCode/GetCollectorsInfoAfter?RegNo=`+body));
+  }
+  public insertGrpInfo(body) {
     return this.httpClient.post(createUrl(`Accounting/GroupCode/Insert`), body);
+  }
+  public updateGrpInfo(body) {
+    return this.httpClient.post(createUrl(`Accounting/GroupCode/Update`), body);
   }
 
   // Get Collectors Info

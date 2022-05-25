@@ -18,11 +18,18 @@ import { BoothJournalReportComponent } from '../accounting/pages/reports/booth-j
 import { BoothReceivedAndPaymentReportComponent } from '../accounting/pages/reports/booth-received-and-payment-report/booth-received-and-payment-report.component';
 import { LoanRecoveryReportComponent } from '../accounting/pages/reports/loan-recovery-report/loan-recovery-report.component';
 import { DepositDefaulterReportComponent } from '../accounting/pages/reports/deposit-defaulter-report/deposit-defaulter-report.component';
+import { NewMemberApplicationComponent } from '../accounting/pages/new-member-application/new-member-application.component';
+import { EditMemberApplicationComponent } from '../accounting/pages/edit-member-application/edit-member-application.component';
 import { BenefitWithdrawalComponent } from '../accounting/pages/benefit-withdrawal/benefit-withdrawal.component';
 
 const routes: Routes = [
   { path: '', component: BoothComponent },
   { path: 'new-loan-application', component: NewLoanApplicationComponent },
+  { path: 'new-member-application', component: NewMemberApplicationComponent },
+  {
+    path: 'edit-member-application',
+    component: EditMemberApplicationComponent,
+  },
   {
     path: 'edit-loan-application',
     component: EditLoanApplicationComponent,

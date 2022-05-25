@@ -16,6 +16,7 @@ import { DatePipe } from '@angular/common';
 import { Store, select } from '@ngrx/store';
 import { getCommonData } from 'src/app/selector/user.selectors';
 import { IApplicationCommonModel } from 'src/app/Models/Common.model';
+import { ActivatedRoute, ActivatedRouteSnapshot } from '@angular/router';
 
 @Component({
   selector: 'app-new-member-application',
@@ -34,18 +35,28 @@ export class NewMemberApplicationComponent implements OnInit, OnDestroy {
   public memberName1: string;
   public memberName2: string;
   toogle: boolean = false;
+  module:string = "1";
   CommonData: IApplicationCommonModel;
   constructor(
     private applicationService: MemberApplicationService,
     public datepipe: DatePipe,
     private spinner: NgxSpinnerService,
     private toaster: ToastrService,
-    private store: Store
+    private store: Store,
+    private route: ActivatedRoute
   ) {
     this.presentVillage = { VillageCode: 0 };
     this.permanentVillage = { VillageCode: 0 };
   }
 
+  getResolvedUrl(route: ActivatedRouteSnapshot): string {
+    let url = route.pathFromRoot.map((v) => v.url.map((segment) => segment.toString()).join('/')).join('/');
+    const queryParam = route.queryParamMap;
+    if (queryParam.keys.length > 0) {
+      url += '?' + queryParam.keys.map(key => queryParam.getAll(key).map(value => key + '=' + value).join('&')).join('&');
+    }
+    return url;
+  }
   ngOnInit(): void {
     this.initializeForm();
     this.spinner.show();
@@ -77,6 +88,19 @@ export class NewMemberApplicationComponent implements OnInit, OnDestroy {
         .setValidators(Validators.required);
     } else {
       this.memberApplicationForm.get('MemRegNo').clearValidators();
+    }
+    var urlData = this.getResolvedUrl(this.route.snapshot);
+    urlData = this.getModuleName(urlData);
+    console.log(urlData)
+    if(urlData=='booth') this.module = '3'
+    else if(urlData=='accounting') this.module = '1';
+  }
+  getModuleName(urlData:any){
+    console.log(urlData)
+    var result = '';
+    for(var i=1;i<urlData.length;i++){
+      if(urlData[i]=='/') return result;
+      result+=urlData[i];
     }
   }
 
