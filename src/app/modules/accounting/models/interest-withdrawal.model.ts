@@ -57,6 +57,7 @@ export interface InterestWithdrawCreateModel{
     AccProvisionMode?:number
     Transactions: IInterestTransactionModel[],
     AccountDetails?:IInterestAccountDetails
+    Module?:number
 }
 
 
