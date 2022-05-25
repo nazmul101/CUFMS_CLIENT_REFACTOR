@@ -57,6 +57,7 @@ export interface InterestWithdrawCreateModel{
     AccProvisionMode?:number
     Transactions: IInterestTransactionModel[],
     AccountDetails?:IInterestAccountDetails
+    Module?:number
 }
 
 
@@ -114,7 +115,7 @@ export interface IInterestAccountDetails{
     Period?:string;
     MatruityDate?:string;
     CertNo?:string;
-    
+
     CorrAccountNo?:string
     CorrAccountBalance?:string
     CorrAccountHoldBalanceDr?:string
@@ -130,6 +131,7 @@ export interface IInterestAccountDetails{
     AccOrgAmt?:string
     IntRate?:string
     AccRenwlDate?:string
+    Module?: number;
 
 }
 

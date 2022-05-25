@@ -18,6 +18,7 @@ import { BoothJournalReportComponent } from '../accounting/pages/reports/booth-j
 import { BoothReceivedAndPaymentReportComponent } from '../accounting/pages/reports/booth-received-and-payment-report/booth-received-and-payment-report.component';
 import { LoanRecoveryReportComponent } from '../accounting/pages/reports/loan-recovery-report/loan-recovery-report.component';
 import { DepositDefaulterReportComponent } from '../accounting/pages/reports/deposit-defaulter-report/deposit-defaulter-report.component';
+import { BenefitWithdrawalComponent } from '../accounting/pages/benefit-withdrawal/benefit-withdrawal.component';
 
 const routes: Routes = [
   { path: '', component: BoothComponent },
@@ -75,6 +76,10 @@ const routes: Routes = [
   {
     path: 'deposit-defaulter-report',
     component: DepositDefaulterReportComponent,
+  },
+  {
+    path: 'interest-benefit-withdrawal',
+    component: BenefitWithdrawalComponent,
   },
 ];
 

@@ -51,6 +51,8 @@ export class AccountTypeMaintenanceComponent implements OnInit, OnDestroy {
       AccFineMode: new FormControl(data.Details.AccFineMode),
       AccCertNo: new FormControl(data.Details.AccCertNo==1?true:false),
       AccDivident: new FormControl(data.Details.AccDivident==1?true:false),
+      AccessT1: new FormControl(data.Details.AccessT1==1?true:false),
+      AccessT2: new FormControl(data.Details.AccessT2==1?true:false),
 
       AccProductGLCode: new FormControl(data.Details.AccProductGLCode),
       AccProvisionGLCode: new FormControl(data.Details.AccProvisionGLCode),
@@ -151,6 +153,9 @@ export class AccountTypeMaintenanceComponent implements OnInit, OnDestroy {
       var fValue = this.accountTypeForm.value;
       fValue.AccCertNo=fValue.AccCertNo?1:0;
       fValue.AccDivident=fValue.AccDivident?1:0;
+      fValue.AccessT1=fValue.AccessT1?1:0;
+      fValue.AccessT2=fValue.AccessT2?1:0;
+      console.log('==========fvalue', fValue)
       this.accountTypeService.update(fValue).pipe(takeUntil(this.destroy$)).subscribe(res => {
         if (res.Success) {
           this.spinner.hide();

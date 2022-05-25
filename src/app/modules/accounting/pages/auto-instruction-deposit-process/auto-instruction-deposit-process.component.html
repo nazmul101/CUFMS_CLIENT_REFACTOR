@@ -61,7 +61,8 @@
         </td>
         <td>{{item.AccNetTransAmt}}</td>
         <td>{{item.AccCorrAccNo}}</td>
-        <td>{{item.AccCorrAccBalance}}</td>
+        <td *ngIf="item.AccCorrAccBalance < 1" style="color: red;">{{item.AccCorrAccBalance}}</td>
+        <td *ngIf="item.AccCorrAccBalance >= 1">{{item.AccCorrAccBalance}}</td>
         <td>
           <span class="mdi mdi-pencil-box-outline action" (click)="UpdateItem(item)"></span>
           <span class="mdi mdi-delete action" (click)="DeleteInstructionDepositAccount(item.Id)"></span>

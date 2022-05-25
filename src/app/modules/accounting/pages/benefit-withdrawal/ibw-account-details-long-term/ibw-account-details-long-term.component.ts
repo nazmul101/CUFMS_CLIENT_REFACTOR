@@ -11,6 +11,7 @@ export class IbwAccountDetailsLongTermComponent implements OnInit {
   constructor() { }
 
   ngOnInit(): void {
+    console.log(this.aData)
   }
 
 }
