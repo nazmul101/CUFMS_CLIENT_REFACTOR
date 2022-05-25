@@ -39,7 +39,7 @@
               <div *ngIf="!accountViewModel.ShowAccountList" class="col-md-3">
                 <input type="number" class="form-control" formControlName="AccountNo" />
               </div>
-              <div *ngIf="accountViewModel.ShowAccountList" class="col-md-4">
+              <div *ngIf="accountViewModel.ShowAccountList" class="col-md-3">
                 <select *ngIf="accountViewModel.ShowAccountList" class="form-control pt-1" formControlName="AccountNo"
                   (change)="
                         onAccountNumberChange($event)

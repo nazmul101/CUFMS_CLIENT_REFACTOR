@@ -20,6 +20,7 @@ import { LoanRecoveryReportComponent } from '../accounting/pages/reports/loan-re
 import { DepositDefaulterReportComponent } from '../accounting/pages/reports/deposit-defaulter-report/deposit-defaulter-report.component';
 import { NewMemberApplicationComponent } from '../accounting/pages/new-member-application/new-member-application.component';
 import { EditMemberApplicationComponent } from '../accounting/pages/edit-member-application/edit-member-application.component';
+import { BenefitWithdrawalComponent } from '../accounting/pages/benefit-withdrawal/benefit-withdrawal.component';
 
 const routes: Routes = [
   { path: '', component: BoothComponent },
@@ -82,6 +83,10 @@ const routes: Routes = [
   {
     path: 'deposit-defaulter-report',
     component: DepositDefaulterReportComponent,
+  },
+  {
+    path: 'interest-benefit-withdrawal',
+    component: BenefitWithdrawalComponent,
   },
 ];
 

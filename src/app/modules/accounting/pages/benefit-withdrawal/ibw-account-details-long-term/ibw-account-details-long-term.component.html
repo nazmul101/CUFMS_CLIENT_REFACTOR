@@ -11,7 +11,7 @@
            <div class="col-form-label">{{aData.LadgerBalance}}</div>
         </div>
     </div>
-    <div class="form-group row">
+    <div class="form-group row" >
         <label class="col-md-6 col-form-label">Renewal Date :</label>
         <div class="col-md-6">
            <div class="col-form-label">{{aData.AccRenwlDate}}</div>
@@ -47,20 +47,20 @@
            <div class="col-form-label">{{aData.CertNo}}</div>
         </div>
     </div>
-    
-    <div class="form-group row">
+
+    <div class="form-group row" *ngIf="aData.Module!=3">
         <label class="col-md-6 col-form-label">Corr. Account No. :</label>
         <div class="col-md-6">
            <div class="col-form-label">{{aData.CorrAccountNo}}</div>
         </div>
     </div>
-    <div class="form-group row">
+    <div class="form-group row" *ngIf="aData.Module!=3">
         <label class="col-md-6 col-form-label">Corr. Account Balance :</label>
         <div class="col-md-6">
            <div class="col-form-label">{{aData.CorrAccountBalance}}</div>
         </div>
     </div>
-    <div class="form-group row">
+    <div class="form-group row" *ngIf="aData.Module!=3">
         <label class="col-md-6 col-form-label">Corr. A/C Lien Amount :</label>
         <div class="col-md-6">
            <div class="col-form-label">{{aData.CorrAccountLienAmount}}</div>
