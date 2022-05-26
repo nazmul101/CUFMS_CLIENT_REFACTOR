@@ -58,7 +58,6 @@ export class AutoManualTransactionComponent implements OnInit {
       .pipe(select(getCommonData))
       .subscribe((cData: IApplicationCommonModel) => {
         this.commonData = cData;
-        console.log(cData);
       });
   }
 

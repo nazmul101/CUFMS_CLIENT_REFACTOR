@@ -3,16 +3,14 @@ import { Component, OnInit, Input } from '@angular/core';
 @Component({
   selector: 'app-main-wrapper',
   templateUrl: './main-wrapper.component.html',
-  styleUrls: ['./main-wrapper.component.css']
+  styleUrls: ['./main-wrapper.component.css'],
 })
 export class MainWrapperComponent implements OnInit {
   @Input() module = '';
 
-  constructor() { }
+  constructor() {}
 
   ngOnInit(): void {
-    console.log("Current Module",this.module);
-    window.scrollTo(0,0);
+    window.scrollTo(0, 0);
   }
-
 }
