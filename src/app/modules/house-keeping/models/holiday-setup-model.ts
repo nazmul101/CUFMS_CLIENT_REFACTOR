@@ -23,3 +23,8 @@ export interface INationalHolidayViewModel{
     HolNote?:string
     HolDayName?:string
 }
+
+export class cashCollection{
+    columnsName: string;
+    columns: number;
+}

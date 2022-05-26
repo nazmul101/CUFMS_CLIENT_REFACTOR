@@ -82,10 +82,10 @@ export class ExcelCollectionSheetComponent implements OnInit,OnDestroy {
     this.pService.SaveSerial(fValue).pipe(takeUntil(this.destroy$)).subscribe((data) => {
       this.spinner.hide();
       if(!data.Success){
-        this.toaster.warning(data.Message);
+        alert(data.Message);
         return;
       }
-      this.toaster.success("Column No. updated successfully.");
+      alert("Column No. updated successfully.");
     });
   }
 
@@ -96,10 +96,10 @@ export class ExcelCollectionSheetComponent implements OnInit,OnDestroy {
       this.spinner.hide();
       this.dataList=data.Data;
       if(!data.Success){
-        this.toaster.warning(data.Message);
+        alert(data.Message);
         return;
       }
-      this.toaster.success(data.Message);
+      alert(data.Message);
      });
   }
 
