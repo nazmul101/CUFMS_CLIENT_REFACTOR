@@ -152,16 +152,20 @@ export class CsDailyTransactionVoucherReportComponent implements OnInit {
     } else {
       this.vchFlag = '0';
     }
+    let vchInfoModel=
+    {
+      VchNo: this.vchNo,
+      VchFlag:this.vchFlag,
+      ProcessDate: this.processDate,
+      ApplicationDate: this.applicationDate,
+      GlCashCode:this.glCashCode,
+      DdlValue:this.ddlValue
+    }
 
     this.spinner.show();
     this.dailyCsTransactionVoucherService
       .GetVchInfo(
-        this.vchNo,
-        this.vchFlag,
-        this.processDate,
-        this.applicationDate,
-        this.glCashCode,
-        this.ddlValue
+        vchInfoModel
       )
       .pipe(first())
       .subscribe(

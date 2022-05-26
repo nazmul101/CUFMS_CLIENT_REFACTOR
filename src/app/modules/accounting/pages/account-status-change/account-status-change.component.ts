@@ -5,11 +5,14 @@ import { NgxSpinnerService } from 'ngx-spinner';
 import { first } from 'rxjs/operators';
 import { AccountTypeClassModel } from './../../../Models/HoseKeepingModel';
 import { AccountingService } from './../../services/accounting.service';
+import { IApplicationCommonModel, UserInfo } from 'src/app/Models/Common.model';
+import { Store, select } from '@ngrx/store';
+import { getCommonData, getUserInfo } from 'src/app/selector/user.selectors';
 
 @Component({
   selector: 'app-account-status-change',
   templateUrl: './account-status-change.component.html',
-  styleUrls: ['./account-status-change.component.css']
+  styleUrls: ['./account-status-change.component.css'],
 })
 export class AccountStatusChangeComponent implements OnInit {
   AccountStatusChangeForm: FormGroup;
@@ -22,16 +25,27 @@ export class AccountStatusChangeComponent implements OnInit {
   MemInfoList = [];
   accTypeList = [];
   accStatusList = [];
+  AccInfo: any = {};
+  commonData: IApplicationCommonModel;
   constructor(
     private AccountingService: AccountingService,
     private spinner: NgxSpinnerService,
-    private toastr: ToastrService
-  ) { }
+    private toastr: ToastrService,
+    private store: Store
+  ) {}
 
   ngOnInit(): void {
     this.initializeForm();
     this.getAccountTypeList();
     this.getAccountStatusList();
+    this.store
+      .pipe(select(getCommonData))
+      .subscribe((commonData: IApplicationCommonModel) => {
+        this.commonData = commonData;
+        this.AccountStatusChangeForm.controls['StatusDate'].setValue(
+          this.commonData?.ProcessDate
+        );
+      });
   }
 
   private initializeForm() {
@@ -45,101 +59,158 @@ export class AccountStatusChangeComponent implements OnInit {
       CurrentReference: new FormControl(''),
       Balance: new FormControl(''),
       TotalLienAmount: new FormControl(''),
+      LienAmount: new FormControl(''),
       SelectedChangeStatus: new FormControl('0'),
-      StatusDate: new FormControl(''),
+      StatusDate: new FormControl(this.commonData?.ProcessDate),
       Reference: new FormControl(''),
     });
   }
 
   getAccountTypeList = () => {
     this.spinner.show();
-    this.AccountingService.getAccountTypeListInfo().pipe(first()).subscribe((x: AccountTypeClassModel[]) => {
-      this.spinner.hide();
-      this.accTypeList = x;
-    }, err => {
-      this.spinner.hide();
-    });
-  }
+    this.AccountingService.getAccountTypeListInfo()
+      .pipe(first())
+      .subscribe(
+        (x: AccountTypeClassModel[]) => {
+          this.spinner.hide();
+          this.accTypeList = x;
+        },
+        (err) => {
+          this.spinner.hide();
+        }
+      );
+  };
   getAccountStatusList = () => {
     this.spinner.show();
-    this.AccountingService.getAccountStatusListInfo().pipe(first()).subscribe((x: AccountTypeClassModel[]) => {
-      this.spinner.hide();
-      this.accStatusList = x;
-    }, err => {
-      this.spinner.hide();
-    });
-  }
+    this.AccountingService.getAccountStatusListInfo()
+      .pipe(first())
+      .subscribe(
+        (x: AccountTypeClassModel[]) => {
+          this.spinner.hide();
+          this.accStatusList = x;
+        },
+        (err) => {
+          this.spinner.hide();
+        }
+      );
+  };
   changeMemberInfoHandler = (e) => {
     this.MemNo = e.target.value;
     this.spinner.show();
-    this.AccountingService.GetMemberInformation(Number(this.MemNo)).pipe(first()).subscribe((x: any) => {
-      this.spinner.hide();
-      this.MemInfoList = x;
-      this.MemType = x.MemType;
-    }, err => {
-      this.spinner.hide();
-    });
-  }
+    this.AccountingService.GetMemberInformation(Number(this.MemNo))
+      .pipe(first())
+      .subscribe(
+        (x: any) => {
+          this.spinner.hide();
+          this.MemInfoList = x;
+          this.MemType = x.MemType;
+        },
+        (err) => {
+          this.spinner.hide();
+        }
+      );
+  };
   selectAccountTypeChangeHandler = (e) => {
     if (!this.MemNo) {
-      alert("Please Insert Member No!");
+      alert('Please Insert Member No!');
       return;
     }
-    this.AccType = e.target.value
-    this.AccountingService.GetAccountNumber(Number(this.MemType), Number(this.MemNo), Number(this.AccType)).pipe(first()).subscribe((x: any) => {
-      this.spinner.hide();
-      if (x.AccountNo == null) {
-        alert("Account Not In File!");
-        this.initializeForm();
-        return;
-      } else {
-        this.AccountNo = x.AccountNo
-        this.AccountingService.GetAccountInfo(Number(this.AccountNo)).pipe(first()).subscribe((x: any) => {
+    this.AccType = e.target.value;
+    this.AccountingService.GetAccountNumber(
+      Number(this.MemType),
+      Number(this.MemNo),
+      Number(this.AccType)
+    )
+      .pipe(first())
+      .subscribe(
+        (x: any) => {
           this.spinner.hide();
-          this.Id = x.Id
-          let status = this.accStatusList.find((i) => i.Id == x.AccStatus)
-          this.AccountStatusChangeForm.patchValue({
-            AccountTypeId: this.AccType,
-            AccountNo: this.AccountNo,
-            Balance: x.AccBalance,
-            TotalLienAmount: x.AccLienAmt,
-            CurrentReference: x.AccStatusNote,
-            CurrentStatus: status.Description,
-            Since: new Date(x.AccStatusDate).toLocaleDateString(),
-            SelectedChangeStatus: '0',
-            StatusDate: '',
-            Reference: '',
-          });
-        }, err => {
+          if (x.AccountNo == null) {
+            alert('Account Not In File!');
+            this.initializeForm();
+            return;
+          } else {
+            this.AccountNo = x.AccountNo;
+            this.AccountingService.GetAccountInfo(Number(this.AccountNo))
+              .pipe(first())
+              .subscribe(
+                (x: any) => {
+                  this.spinner.hide();
+                  this.AccInfo = x;
+                  this.Id = x.Id;
+                  let status = this.accStatusList.find(
+                    (i) => i.Id == x.AccStatus
+                  );
+                  this.AccountStatusChangeForm.patchValue({
+                    AccountTypeId: this.AccType,
+                    AccountNo: this.AccountNo,
+                    Balance: x.AccBalance,
+                    TotalLienAmount: x.AccLienAmt,
+                    CurrentReference: x.AccStatusNote,
+                    CurrentStatus: status.Description,
+                    Since: new Date(x.AccStatusDate).toLocaleDateString(),
+                  });
+                },
+                (err) => {
+                  this.spinner.hide();
+                }
+              );
+          }
+        },
+        (err) => {
           this.spinner.hide();
-        });
-      }
-    }, err => {
-      this.spinner.hide();
-    });
+        }
+      );
+  };
+  convertDateToString(str) {
+    console.log('change');
+    var date = new Date(str),
+      mnth = ('0' + (date.getMonth() + 1)).slice(-2),
+      day = ('0' + date.getDate()).slice(-2);
+    return [day, mnth, date.getFullYear()].join('/');
   }
-
   UpdateAccountStatus = () => {
-    if(!this.MemNo){
-      alert("Member Id Not Found!");
+    if (!this.MemNo) {
+      alert('Member Id Not Found!');
       return;
     }
-    this.spinner.show();
+
     let FormData = this.AccountStatusChangeForm.value;
     let StatusFormData = {
       Id: this.Id,
       AccStatus: FormData.SelectedChangeStatus,
-      AccStatusDate: FormData.StatusDate,
+      AccStatusDate:
+        typeof this.AccountStatusChangeForm.value.StatusDate == 'string'
+          ? this.AccountStatusChangeForm.value.StatusDate
+          : this.convertDateToString(
+              this.AccountStatusChangeForm.value.StatusDate
+            ),
       AccStatusNote: FormData.Reference,
-      AccLienAmt: FormData.TotalLienAmount,
+      AccLienAmt: FormData.LienAmount == '' ? 0 : FormData.LienAmount,
+    };
+    console.log('====', this.AccInfo, StatusFormData);
+    if (this.AccInfo.AccStatus == 50 && StatusFormData.AccStatus == '99') {
+      alert('Lien Account, Can Not A/C Close!');
+      return;
     }
-    this.AccountingService.UpdateAccountStatus(StatusFormData).pipe(first()).subscribe((x: any) => {
-      this.initializeForm();
-      this.MemInfoList = [];
-      this.spinner.hide();
-      alert("Status Updated !");
-    }, err => {
-      this.spinner.hide();
-    });
-  }
+    if (StatusFormData.AccStatus == '99' && this.AccInfo.AccBalance != 0) {
+      alert('Balance Available, Can Not A/C Close!');
+      return;
+    }
+    this.spinner.show();
+    this.AccountingService.UpdateAccountStatus(StatusFormData)
+      .pipe(first())
+      .subscribe(
+        (x: any) => {
+          this.initializeForm();
+          this.MemInfoList = [];
+          this.spinner.hide();
+          alert('Status Updated!');
+        },
+        (err) => {
+          this.spinner.hide();
+          alert('Error Occured!');
+        }
+      );
+  };
 }
