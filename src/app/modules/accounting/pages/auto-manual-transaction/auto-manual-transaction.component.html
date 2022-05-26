@@ -107,10 +107,10 @@
       <div class="form-row">
         <label class="col-md-1 col-form-label">Account No:</label>
         <div class="col-md-2">
-          <input type="text" class="form-control" formControlName="AccountNo" />
+          <input type="text" class="form-control" formControlName="AccountNo" disabled/>
         </div>
         <div class="form-group col-md-3">
-          <select formControlName="SelectedAccountNo" class="form-control">
+          <select formControlName="SelectedAccountNo" class="form-control" (change)="onAccountNoChange(AutoManualTransferForm.value.SelectedAccountNo)">
             <option value="0">-Select-</option>
             <option
               *ngFor="let item of MemberDetails.AccList"
@@ -130,13 +130,10 @@
       </div>
 
       <div class="buttons col-md-11">
-        <button type="button" class="btn btn-success">Add</button>
-        <button type="button" class="btn btn-info ml-2" (click)="AddAllMember()">
-          Add All Member
-        </button>
-        <button type="button" class="btn btn-success ml-2" (click)="UpdateMemberList()">
-          Update
-        </button>
+        <button type="button" class="btn btn-success" (click)="Add()">Add</button>
+        <button type="button" class="btn btn-info ml-2" (click)="AddAllMember()">Add All Member</button>
+        <button type="button" class="btn btn-info ml-2" (click)="Preview()">Preview</button>
+        <button type="button" class="btn btn-success ml-2" (click)="UpdateMemberList()">Update</button>
       </div>
     </div>
     <div class="mx-auto mt-1 border col-md-9">
@@ -154,7 +151,7 @@
         </div>
         <label class="col-md-1 col-form-label">GL Code:</label>
         <div class="col-md-2">
-          <input type="text" class="form-control" formControlName="GL Code" />
+          <input type="text" class="form-control" formControlName="GLCode" />
         </div>
       </div>
 
