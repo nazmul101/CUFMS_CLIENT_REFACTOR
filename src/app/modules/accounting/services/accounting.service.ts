@@ -421,12 +421,17 @@ export class AccountingService {
   // *****************Special Function End********************
 
   // Get Collectors
-
+  public pageCLoadInfo() {
+    return this.httpClient.get(createUrl(`Accounting/Collector/PageLoad`));
+  }
   public getCollectors() {
     return this.httpClient.get(createUrl(`Accounting/GroupCode/GetCollectors`));
   }
 
   // Get group info
+  public pageLoadInfo() {
+    return this.httpClient.get(createUrl(`Accounting/GroupCode/PageLoad`));
+  }
   public getGroupInfo(body) {
     return this.httpClient.get(
       createUrl(`Accounting/GroupCode/GetGroupInfo?RegNo=` + body)

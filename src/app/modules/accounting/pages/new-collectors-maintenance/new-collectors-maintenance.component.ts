@@ -1,5 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { FormControl, FormGroup } from '@angular/forms';
+import { Router } from '@angular/router';
 import { NgxSpinnerService } from 'ngx-spinner';
 import { ToastrService } from 'ngx-toastr';
 import { first } from 'rxjs/operators';
@@ -29,10 +30,30 @@ export class NewCollectorsMaintenanceComponent implements OnInit {
   constructor(
     private accountingService: AccountingService,
     private spinner: NgxSpinnerService,
-    private toastr: ToastrService
+    private toastr: ToastrService,
+    private router: Router
   ) {}
 
+  pageLoadInfo = () => {
+    this.spinner.show();
+    this.accountingService
+      .pageCLoadInfo()
+      .pipe(first())
+      .subscribe(
+        (x: any) => {
+          this.spinner.hide();
+          if(x.Open == false){
+            this.router.navigate(['accounting/']);
+          }
+          console.log("this is page load info", x);
+        },
+        (err) => {
+          this.spinner.hide();
+        }
+      );
+  };
   ngOnInit(): void {
+    this.pageLoadInfo();
     this.initializeForm();
     this.getCollectorsInfo();
     this.getDivisionList();
