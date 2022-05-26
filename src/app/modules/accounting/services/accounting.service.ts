@@ -421,12 +421,17 @@ export class AccountingService {
   // *****************Special Function End********************
 
   // Get Collectors
-
+  public pageCLoadInfo() {
+    return this.httpClient.get(createUrl(`Accounting/Collector/PageLoad`));
+  }
   public getCollectors() {
     return this.httpClient.get(createUrl(`Accounting/GroupCode/GetCollectors`));
   }
 
   // Get group info
+  public pageLoadInfo() {
+    return this.httpClient.get(createUrl(`Accounting/GroupCode/PageLoad`));
+  }
   public getGroupInfo(body) {
     return this.httpClient.get(
       createUrl(`Accounting/GroupCode/GetGroupInfo?RegNo=` + body)
@@ -436,8 +441,14 @@ export class AccountingService {
     return this.httpClient.get(createUrl(`Accounting/GroupCode/GetCollectorsInfo`));
   }
 
-  public insertUpdate(body) {
+  public getCollectorsInfoAfter(body) {
+    return this.httpClient.get(createUrl(`Accounting/GroupCode/GetCollectorsInfoAfter?RegNo=`+body));
+  }
+  public insertGrpInfo(body) {
     return this.httpClient.post(createUrl(`Accounting/GroupCode/Insert`), body);
+  }
+  public updateGrpInfo(body) {
+    return this.httpClient.post(createUrl(`Accounting/GroupCode/Update`), body);
   }
 
   // Get Collectors Info

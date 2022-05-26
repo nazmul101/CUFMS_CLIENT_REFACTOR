@@ -38,6 +38,7 @@ export class EditMemberInformationsComponent implements OnInit {
   memInfoList = [];
   allInfo = [];
   tabularData: boolean = false;
+  toogle: boolean = false;
   memInfo: any;
   CommonData: IApplicationCommonModel;
   constructor(
@@ -367,6 +368,8 @@ export class EditMemberInformationsComponent implements OnInit {
           this.onMaritalStatusChange(this.memberInfo.MaritalStatus);
           this.onGroupChange(this.memberInfo.MemRegNo);
           this.onBirthDateChange(this.memberInfo.DateOfBirth);
+          this.getOldMemberInfo1(this.memberInfo.MemIntroMemNo);
+          this.getOldMemberInfo2(this.memberInfo.MemIntroMemNo2);
         },
         (err) => {
           this.spinner.hide();
@@ -516,6 +519,8 @@ export class EditMemberInformationsComponent implements OnInit {
           alert('Information Updated !');
           this.presentVillage = { VillageCode: 0 };
           this.permanentVillage = { VillageCode: 0 };
+          this.memberName1 = '';
+          this.memberName2 = '';
           this.initializeForm();
           this.spinner.hide();
         },
@@ -631,5 +636,56 @@ export class EditMemberInformationsComponent implements OnInit {
           this.memberName2 = '';
         }
       });
+  }
+
+  dateChecker(e) {
+    this.toogle = true;
+    if (e.target.value == 5) {
+      var value = new Date(this.editMemberInformationsForm.value.PassportIssueDate);
+      var pickedMonth = (new Date(value).getMonth() + 1).toString();
+      var pickedDate = (new Date(value).getDate()).toString();
+      var pickedYear = new Date(value).getFullYear() + 5;
+      if (pickedMonth.length == 1) {
+        pickedMonth = '0' + pickedMonth;
+      }
+      if(pickedDate.length ==1){
+        pickedDate = '0' + pickedDate;
+      }
+      var expLimit = (
+        pickedDate +
+        '/' +
+        pickedMonth +
+        '/' +
+        pickedYear
+      ).toString();
+      this.editMemberInformationsForm.controls['PassportExpiryDate'].setValue(
+        expLimit
+      );
+      this.toogle = false;
+      return;
+    } else if (e.target.value == 10) {
+      var value = new Date(this.editMemberInformationsForm.value.PassportIssueDate);
+      var pickedMonth = (new Date(value).getMonth() + 1).toString();
+      var pickedDate = (new Date(value).getDate()).toString();
+      var pickedYear = new Date(value).getFullYear() + 10;
+      if (pickedMonth.length == 1) {
+        pickedMonth = '0' + pickedMonth;
+      }
+      if(pickedDate.length ==1){
+        pickedDate = '0' + pickedDate;
+      }
+      var expLimit = (
+        pickedDate +
+        '/' +
+        pickedMonth +
+        '/' +
+        pickedYear
+      ).toString();
+      this.editMemberInformationsForm.controls['PassportExpiryDate'].setValue(
+        expLimit
+      );
+      this.toogle = false;
+      return;
+    }
   }
 }

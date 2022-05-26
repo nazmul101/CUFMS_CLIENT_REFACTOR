@@ -52,6 +52,11 @@ export class AutoManualService {
       .post<ManualInsertModel>(this.apiAction + 'DeleteAccount', data)
       .pipe(retry(1));
   }
+  public Preview(AccType:number) {
+    return this.httpClient.get<any>(
+      this.apiAction + `Preview?AccType=${AccType}`
+    );
+  }
   public Post(data: ManualPostTranModel): Observable<ManualPostTranModel> {
     return this.httpClient
       .post<ManualPostTranModel>(this.apiAction + 'Post', data)
