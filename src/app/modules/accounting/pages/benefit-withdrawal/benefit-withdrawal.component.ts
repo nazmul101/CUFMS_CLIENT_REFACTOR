@@ -58,6 +58,8 @@ export class BenefitWithdrawalComponent implements OnInit, OnDestroy {
   imageUrl: string = '';
   TrnAmount: number = 0;
   TransactionType: any;
+  PrintFlag:any;
+  PrintFOptionFlag:any;
 
   constructor(
     private fb: FormBuilder,
@@ -138,6 +140,8 @@ export class BenefitWithdrawalComponent implements OnInit, OnDestroy {
       .pipe(takeUntil(this.destroy$))
       .subscribe((data) => {
         this.inputHelpData = data;
+        this.PrintFlag=this.inputHelpData.PrintFlag;
+        this.PrintFOptionFlag=this.inputHelpData.PrintFOptFlag;
         this.spinner.hide();
       });
   }
@@ -497,7 +501,11 @@ export class BenefitWithdrawalComponent implements OnInit, OnDestroy {
           return;
         }
         this.toaster.success(data.Message);
-        this.getReportToken();
+        if(this.PrintFlag==1 && this.PrintFOptionFlag==1)
+        {
+          this.getReportToken();
+        }
+
         setTimeout(() => {
           //location.reload();
         }, 3000);

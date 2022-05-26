@@ -23,6 +23,10 @@ import { FixedDepositService } from 'src/app/services/fixed-deposit.service';
 import { UserInfo } from 'src/app/Models/Common.model';
 import { Store, select } from '@ngrx/store';
 import * as UserSelectors from 'src/app/selector/user.selectors';
+import { environment } from 'src/environments/environment';
+import { ReportCommonModel, ReportKeyValue } from 'src/app/Models/report-common.model';
+import { ReportCommonService } from 'src/app/services/report-common.service';
+import { ActivatedRoute, Router } from '@angular/router';
 
 @Component({
   selector: 'app-new-fixed-deposit',
@@ -38,14 +42,23 @@ export class NewFixedDepositComponent implements OnInit, OnDestroy {
   public accountViewModel: FixedDepositAccountViewModel;
   public accountDetailsData: IFixedDepositAccountDetails;
   public DepositedAccountList: FormArray;
+  private reportModel: ReportCommonModel = new ReportCommonModel();
+  displayIFrame = false;
+  PrintFlag:any;
+  PrintFOptionFlag:any;
   constructor(
     private fb: FormBuilder,
     private toaster: ToastrService,
     private pService: FixedDepositService,
     private spinner: NgxSpinnerService,
-    private store: Store
+    private store: Store,
+    private aService: ReportCommonService,
+    private router: Router,
+    private route: ActivatedRoute
   ) {
     this.accountDetailsData = { Success: true };
+    this.reportModel.ReportName = 'CCULB_FixedDepositCSTransactionVch';
+    this.reportModel.Values = [];
   }
 
   ngOnInit(): void {
@@ -89,7 +102,10 @@ export class NewFixedDepositComponent implements OnInit, OnDestroy {
       .GetInputHelp()
       .pipe(takeUntil(this.destroy$))
       .subscribe((data) => {
+        console.log("AllData:",data)
         this.inputHelpData = data;
+        this.PrintFlag=this.inputHelpData.PrintFlag;
+        this.PrintFOptionFlag=this.inputHelpData.PrintFOptFlag;
         this.spinner.hide();
       });
   }
@@ -349,8 +365,89 @@ export class NewFixedDepositComponent implements OnInit, OnDestroy {
           alert(data.Message);
           return;
         }
+
         alert(data.Message);
-        location.reload();
+        if(this.PrintFlag==1 && this.PrintFOptionFlag==1)
+        {
+          this.getReportToken();
+        }
+
+        //location.reload();
       });
+      //location.reload();
   }
+
+
+  public getReportToken = () => {
+    this.spinner.show();
+    this.setParameter();
+    this.displayIFrame = true;
+    console.log(this.reportModel);
+    this.aService
+      .getReportToken(this.reportModel)
+      .pipe(takeUntil(this.destroy$))
+      .subscribe(
+        (x) => {
+          this.setIframe(x);
+          this.spinner.hide();
+          location.reload();
+        },
+        (err) => {
+          this.spinner.hide();
+        }
+      );
+
+       
+    // }
+  };
+  private setParameter(): void {
+    var fValue = this.fixedDepositForm.value;
+    this.reportModel.Values = [];
+    this.reportModel.ReportName = 'CCULB_FixedDepositCSTransactionVch';
+
+    this.reportModel.Values.push(
+      new ReportKeyValue('memberNo', fValue.MemberNo)
+    );
+
+    this.reportModel.Values.push(
+      new ReportKeyValue('memberName', this.detailsData.MemberName)
+    );
+
+    if(fValue.TransactionTypeCode=='1')
+    {
+      
+    this.reportModel.Values.push(
+      new ReportKeyValue('tranType', "Cash")
+    );
+    }
+    else if(fValue.TransactionTypeCode=='3')
+    {
+      
+    this.reportModel.Values.push(
+      new ReportKeyValue('tranType', "Transfer")
+    );
+    }
+
+    else if(fValue.TransactionTypeCode=='48')
+    {
+      
+    this.reportModel.Values.push(
+      new ReportKeyValue('tranType', "CASH BANK")
+    );
+    }
+
+    this.reportModel.Values.push(
+      new ReportKeyValue('VchNo', fValue.VoucherNo)
+    );
+
+    console.log(this.reportModel.Values);
+  }
+
+  private setIframe = (x: any) => {
+    var iFramePath = environment.reportUrl + 'id=' + x.id + '&token=' + x.token;
+
+    window.open(iFramePath, '_blank');
+  };
+
+
 }

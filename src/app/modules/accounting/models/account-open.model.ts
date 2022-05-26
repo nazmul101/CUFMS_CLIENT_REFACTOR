@@ -1,4 +1,5 @@
 import { IdDescription } from "src/app/interfaces/id-description";
+import * as internal from "stream";
 
 
 export class AccountOpenInputHelp {
@@ -8,6 +9,7 @@ export class AccountOpenInputHelp {
     InterestCalculationTypeList: IdDescription[];
     SmsServiceList: IdDescription[];
     ShareStatusList: IdDescription[];
+    PrintFlag:number;
 }
 
 export interface IAccountOpenCreate {
