@@ -25,6 +25,7 @@ export class AccountStatusChangeComponent implements OnInit {
   MemInfoList = [];
   accTypeList = [];
   accStatusList = [];
+  AccInfo: any = {};
   commonData: IApplicationCommonModel;
   constructor(
     private AccountingService: AccountingService,
@@ -135,6 +136,7 @@ export class AccountStatusChangeComponent implements OnInit {
               .subscribe(
                 (x: any) => {
                   this.spinner.hide();
+                  this.AccInfo = x;
                   this.Id = x.Id;
                   let status = this.accStatusList.find(
                     (i) => i.Id == x.AccStatus
@@ -172,7 +174,7 @@ export class AccountStatusChangeComponent implements OnInit {
       alert('Member Id Not Found!');
       return;
     }
-    this.spinner.show();
+
     let FormData = this.AccountStatusChangeForm.value;
     let StatusFormData = {
       Id: this.Id,
@@ -184,8 +186,18 @@ export class AccountStatusChangeComponent implements OnInit {
               this.AccountStatusChangeForm.value.StatusDate
             ),
       AccStatusNote: FormData.Reference,
-      AccLienAmt: FormData.LienAmount,
+      AccLienAmt: FormData.LienAmount == '' ? 0 : FormData.LienAmount,
     };
+    console.log('====', this.AccInfo, StatusFormData);
+    if (this.AccInfo.AccStatus == 50 && StatusFormData.AccStatus == '99') {
+      alert('Lien Account, Can Not A/C Close!');
+      return;
+    }
+    if (StatusFormData.AccStatus == '99' && this.AccInfo.AccBalance != 0) {
+      alert('Balance Available, Can Not A/C Close!');
+      return;
+    }
+    this.spinner.show();
     this.AccountingService.UpdateAccountStatus(StatusFormData)
       .pipe(first())
       .subscribe(
@@ -193,10 +205,11 @@ export class AccountStatusChangeComponent implements OnInit {
           this.initializeForm();
           this.MemInfoList = [];
           this.spinner.hide();
-          alert('Status Updated !');
+          alert('Status Updated!');
         },
         (err) => {
           this.spinner.hide();
+          alert('Error Occured!');
         }
       );
   };
