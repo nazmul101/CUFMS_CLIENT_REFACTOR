@@ -63,6 +63,7 @@ export class DetailListReportComponent implements OnInit {
   IsCollectorDisabled: any;
   IsGroupDisabled: any;
   selectedItem: any[] = [];
+  count:any;
 
   selectedAccTypes: string = '';
 
@@ -149,6 +150,11 @@ export class DetailListReportComponent implements OnInit {
   public getReportToken = () => {
     if (this.selectedItem.length < 1) {
       this.toastr.warning('No A/c Type Selected!');
+      return;
+    }
+    else if(this.selectedItem.length > 4)
+    {
+      this.toastr.warning('You Cannot Select Morethan 4 AccType!!!');
       return;
     }
     this.spinner.show();
@@ -402,6 +408,9 @@ export class DetailListReportComponent implements OnInit {
   }
 
   selectedItemList(data: any) {
+    this.count=0;
+    this.count++;
+    
     let check = this.selectedItem.find((x) => x == data);
     if (!check) {
       this.selectedItem.push(data);

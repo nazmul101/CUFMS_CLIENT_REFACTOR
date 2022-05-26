@@ -197,6 +197,8 @@ export class EditMemberApplicationComponent implements OnInit, OnDestroy {
           this.onBirthDateChange(this.memberApplicationForm.value.DateOfBirth);
           this.onPreVillage(res.PreVillage);
           this.onPerVillage(res.PerVillage);
+          this.getOldMemberInfo1(res.MemIntroMemNo);
+          this.getOldMemberInfo2(res.MemIntroMemNo2);
         }
       });
   }

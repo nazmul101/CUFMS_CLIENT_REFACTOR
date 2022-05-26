@@ -6,12 +6,22 @@ import {
   FormGroup,
   Validators,
 } from '@angular/forms';
-import { Subject } from 'rxjs';
-import { ToastrService } from 'ngx-toastr';
+import { SafeResourceUrl } from '@angular/platform-browser';
+import { Router } from '@angular/router';
+import { select, Store } from '@ngrx/store';
 import { NgxSpinnerService } from 'ngx-spinner';
+import { ToastrService } from 'ngx-toastr';
+import { Subject } from 'rxjs';
 import { takeUntil } from 'rxjs/operators';
 import { SelectListFilter } from 'src/app/filters/select-list-filter';
+import { UserInfo } from 'src/app/Models/Common.model';
+import {
+  ReportCommonModel,
+  ReportKeyValue,
+} from 'src/app/Models/report-common.model';
 import { InterestWithdrawalService } from 'src/app/services/interest-withdrawal.service';
+import { ReportCommonService } from 'src/app/services/report-common.service';
+import { environment } from 'src/environments/environment';
 import {
   IInterestAccountDetails,
   IInterestTransactionModel,
@@ -22,8 +32,6 @@ import {
   OldMemberViewModel,
 } from '../../models/interest-withdrawal.model';
 import { ImageProcessingService } from 'src/app/services/image-processing.service';
-import { UserInfo } from 'src/app/Models/Common.model';
-import { Store, select } from '@ngrx/store';
 import { getUserInfo } from 'src/app/selector/user.selectors';
 import { ActivatedRoute, ActivatedRouteSnapshot } from '@angular/router';
 
@@ -41,22 +49,33 @@ export class BenefitWithdrawalComponent implements OnInit, OnDestroy {
     new InterestWithdrawInputHelp();
   public detailsData: InterestWithdrawDataModel =
     new InterestWithdrawDataModel();
+  private reportModel: ReportCommonModel = new ReportCommonModel();
   public accountViewModel: InterestAccountViewModel;
   public accountDetailsData: IInterestAccountDetails;
+  iFrameUrl: SafeResourceUrl;
+  displayIFrame = false;
   public Transactions: FormArray;
   imageUrl: string = '';
   TrnAmount: number = 0;
+  TransactionType: any;
+  PrintFlag:any;
+  PrintFOptionFlag:any;
 
   constructor(
     private fb: FormBuilder,
     private toaster: ToastrService,
     private pService: InterestWithdrawalService,
     private imageService: ImageProcessingService,
+    private aService: ReportCommonService,
     private spinner: NgxSpinnerService,
     private store: Store,
+    private router: Router,
     private route: ActivatedRoute,
   ) {
     this.accountDetailsData = { Success: true };
+    this.reportModel.ReportName =
+      'CCULB_rptCSContraTransactionVchIntWithdrawal';
+    this.reportModel.Values = [];
   }
 
   getResolvedUrl(route: ActivatedRouteSnapshot): string {
@@ -121,6 +140,8 @@ export class BenefitWithdrawalComponent implements OnInit, OnDestroy {
       .pipe(takeUntil(this.destroy$))
       .subscribe((data) => {
         this.inputHelpData = data;
+        this.PrintFlag=this.inputHelpData.PrintFlag;
+        this.PrintFOptionFlag=this.inputHelpData.PrintFOptFlag;
         this.spinner.hide();
       });
   }
@@ -157,11 +178,13 @@ export class BenefitWithdrawalComponent implements OnInit, OnDestroy {
         this.interestWithdrawalForm.controls['AccTypeClass'].setValue(
           data.AccTypeClass
         );
+        if (this.inputHelpData.ShowOldAccNo) {
         if(this.inputHelpData.ShowOldAccNo && this.module!='3'){
           document.getElementById(`OldAccountNo`).focus();
-        }else{
+        } else {
           document.getElementById(`MemberNo`).focus();
         }
+      }
       });
   }
 
@@ -238,12 +261,13 @@ export class BenefitWithdrawalComponent implements OnInit, OnDestroy {
           return;
         }
         this.detailsData = data;
+        console.log('MemNameDetails:', this.detailsData.MemberName);
         this.ViewImage();
         if (!data.HasMultipleAccount)
           document.getElementById(`VoucherNo`).focus();
         this.interestWithdrawalForm.controls['MemType'].setValue(data.MemType);
         this.interestWithdrawalForm.controls['OldAccountNo'].setValue(
-          data.OldAccountNo == 0 ? '':data.OldAccountNo
+          data.OldAccountNo == 0 ? '' : data.OldAccountNo
         );
         this.accountDetailsData = data.AccountDetails;
         this.accountDetailsData.Module = Number(this.module);
@@ -270,7 +294,7 @@ export class BenefitWithdrawalComponent implements OnInit, OnDestroy {
           data.AccountNo
         );
         this.interestWithdrawalForm.controls['OldAccountNo'].setValue(
-          data.OldAccountNo == '0' ? '':data.OldAccountNo
+          data.OldAccountNo == '0' ? '' : data.OldAccountNo
         );
         this.detailsData.HasMultipleAccount = false;
         document.getElementById(`VoucherNo`).focus();
@@ -295,10 +319,13 @@ export class BenefitWithdrawalComponent implements OnInit, OnDestroy {
   }
 
   onTransTypeChange(value: number): void {
+    console.log('Value:', value);
     var item = new SelectListFilter().getItem(
       this.inputHelpData.TransactionTypeList,
       value
     );
+    this.TransactionType = item.Description;
+    console.log('OnChangeItem:', item.Description);
     this.interestWithdrawalForm.controls['TransactionTypeId'].setValue(
       item != null ? item.Id : 0
     );
@@ -339,7 +366,8 @@ export class BenefitWithdrawalComponent implements OnInit, OnDestroy {
   }
 
   private getFormValue(): InterestWithdrawCreateModel {
-    var fValue = this.interestWithdrawalForm.value as InterestWithdrawCreateModel;
+    var fValue = this.interestWithdrawalForm
+      .value as InterestWithdrawCreateModel;
     fValue.AccProvisionMode = this.accountViewModel?.AccProvisionMode;
     fValue.Transactions = this.detailsData.Transactions;
     fValue.AccountDetails = this.accountDetailsData;
@@ -473,8 +501,13 @@ export class BenefitWithdrawalComponent implements OnInit, OnDestroy {
           return;
         }
         this.toaster.success(data.Message);
+        if(this.PrintFlag==1 && this.PrintFOptionFlag==1)
+        {
+          this.getReportToken();
+        }
+
         setTimeout(() => {
-          location.reload();
+          //location.reload();
         }, 3000);
       });
   }
@@ -493,5 +526,49 @@ export class BenefitWithdrawalComponent implements OnInit, OnDestroy {
 
   hideImageModal() {
     this.imageUrl = '';
+  }
+
+  //
+  public getReportToken = () => {
+    this.spinner.show();
+    this.setParameter();
+    this.displayIFrame = true;
+    console.log(this.reportModel);
+    this.aService
+      .getReportToken(this.reportModel)
+      .pipe(takeUntil(this.destroy$))
+      .subscribe(
+        (x) => {
+          this.setIframe(x);
+          this.spinner.hide();
+        },
+        (err) => {
+          this.spinner.hide();
+        }
+      );
+  };
+  private setParameter(): void {
+    var fValue = this.interestWithdrawalForm.value;
+    this.reportModel.Values = [];
+
+    this.reportModel.Values.push(
+      new ReportKeyValue('transType', this.TransactionType)
+    );
+    this.reportModel.Values.push(new ReportKeyValue('memNo', fValue.MemberNo));
+
+    this.reportModel.Values.push(
+      new ReportKeyValue('memName', this.detailsData.MemberName)
+    );
+    this.reportModel.Values.push(new ReportKeyValue('vchNo', fValue.VoucherNo));
+  }
+
+  private setIframe = (x: any) => {
+    var iFramePath = environment.reportUrl + 'id=' + x.id + '&token=' + x.token;
+
+    window.open(iFramePath, '_blank');
+  };
+
+  exitPage() {
+    this.router.navigate(['accounting/']);
   }
 }

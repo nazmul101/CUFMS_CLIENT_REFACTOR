@@ -368,6 +368,8 @@ export class EditMemberInformationsComponent implements OnInit {
           this.onMaritalStatusChange(this.memberInfo.MaritalStatus);
           this.onGroupChange(this.memberInfo.MemRegNo);
           this.onBirthDateChange(this.memberInfo.DateOfBirth);
+          this.getOldMemberInfo1(this.memberInfo.MemIntroMemNo);
+          this.getOldMemberInfo2(this.memberInfo.MemIntroMemNo2);
         },
         (err) => {
           this.spinner.hide();
@@ -517,6 +519,8 @@ export class EditMemberInformationsComponent implements OnInit {
           alert('Information Updated !');
           this.presentVillage = { VillageCode: 0 };
           this.permanentVillage = { VillageCode: 0 };
+          this.memberName1 = '';
+          this.memberName2 = '';
           this.initializeForm();
           this.spinner.hide();
         },

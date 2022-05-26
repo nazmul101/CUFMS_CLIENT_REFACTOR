@@ -1,5 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { FormControl, FormGroup, Validators } from '@angular/forms';
+import { Router } from '@angular/router';
 import { NgxSpinnerService } from 'ngx-spinner';
 import { ToastrService } from 'ngx-toastr';
 import { first } from 'rxjs/operators';
@@ -29,13 +30,36 @@ export class NewGroupMaintenaceComponent implements OnInit {
   GroupCodeForm: FormGroup;
   btnUpdate:boolean = false;
   btnSubmit:boolean = true;
+  Show:boolean = true;
   constructor(
     private accountingService: AccountingService,
     private spinner: NgxSpinnerService,
-    private toastr: ToastrService
+    private toastr: ToastrService,
+    private router: Router
   ) {}
 
+  pageLoadInfo = () => {
+    this.spinner.show();
+    this.accountingService
+      .pageLoadInfo()
+      .pipe(first())
+      .subscribe(
+        (x: any) => {
+          this.spinner.hide();
+          if(x.Open == false){
+            this.router.navigate(['accounting/']);
+          }else if(x.Visible != null){
+            this.Show = x.Visible;
+          }
+          console.log("this is page load info", x);
+        },
+        (err) => {
+          this.spinner.hide();
+        }
+      );
+  };
   ngOnInit(): void {
+    this.pageLoadInfo();
     this.initializeForm();
     this.getCollectors();
     this.getDivisionList();
