@@ -25,6 +25,7 @@ export interface INationalHolidayViewModel{
 }
 
 export class cashCollection{
-    columnsName: string;
-    columns: number;
+    RepColumnName: string;
+    RepColumns: number;
+    CheckedValue:any[];
 }

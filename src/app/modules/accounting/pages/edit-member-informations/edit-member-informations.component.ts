@@ -221,6 +221,7 @@ export class EditMemberInformationsComponent implements OnInit {
       .subscribe(
         (x: EditMemberInformationModel) => {
           this.memberInfo = x;
+          console.log("This is member info", this.memberInfo);
           if (x.MemberNo == 0 || x.MemberNo == null) {
             alert('Member not found');
             this.spinner.hide();
@@ -361,6 +362,17 @@ export class EditMemberInformationsComponent implements OnInit {
           this.editMemberInformationsForm.controls[
             'MemEduQualification'
           ].setValue(this.memberInfo.MemEduQualification);
+
+          this.editMemberInformationsForm.controls[
+            'FatherNameBang'
+          ].setValue(this.memberInfo.FatherNameBang);
+
+          this.editMemberInformationsForm.controls[
+            'MotherNameBang'
+          ].setValue(this.memberInfo.MotherNameBang);
+          this.editMemberInformationsForm.controls[
+            'SpouseNameBang'
+          ].setValue(this.memberInfo.SpouseNameBang);
           this.onPreVillage(this.memberInfo.PreVillage);
           this.onPerVillage(this.memberInfo.PerVillage);
           this.onGenderChange(this.memberInfo.Gender);
@@ -428,6 +440,9 @@ export class EditMemberInformationsComponent implements OnInit {
     mem.TIN = this.editMemberInformationsForm.value.TIN;
     mem.MemBloodGroup = this.editMemberInformationsForm.value.MemBloodGroup;
     mem.Nature = this.editMemberInformationsForm.value.Nature;
+    mem.MotherNameBang = this.editMemberInformationsForm.value.MotherNameBang;
+    mem.SpouseNameBang = this.editMemberInformationsForm.value.SpouseNameBang;
+    mem.FatherNameBang = this.editMemberInformationsForm.value.FatherNameBang;
 
     if (this.editMemberInformationsForm.value.IDIssueDt.toString().length > 10)
       mem.IDIssueDt = this.editAccountService.convertDateToString(

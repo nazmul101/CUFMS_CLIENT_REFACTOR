@@ -140,22 +140,23 @@ export class OthersACCashCollectionReportControlComponent implements OnInit {
     this.spinner.show();
     console.log("this is value")
     var value = new cashCollection();
-    value.columnsName = this.OthersACCashCollectionReportControlForm.value.columnsName;
-    value.columns = this.OthersACCashCollectionReportControlForm.value.columns;
-    console.log("this is sumit cal")
-    return;
+    value.RepColumnName = this.OthersACCashCollectionReportControlForm.value.columnsName;
+    value.RepColumns = this.OthersACCashCollectionReportControlForm.value.columns;
+    value.CheckedValue = this.checkedList;
+    console.log("this is sumit cal", value)
+   
     this.houseKeepingService
-      // .Submit()
-      // .pipe(first())
-      // .subscribe(
-      //   (x: any) => {
-      //     this.spinner.hide();
-      //     this.initializeForm();     
-      //     alert("Data Updated")
-      //   },
-      //   (err) => {
-      //     this.spinner.hide();
-      //   }
-      // );
+      .Submit(value)
+      .pipe(first())
+      .subscribe(
+        (x: any) => {
+          this.spinner.hide();
+          location.reload();     
+          alert("Data Updated")
+        },
+        (err) => {
+          this.spinner.hide();
+        }
+      );
   }
 }

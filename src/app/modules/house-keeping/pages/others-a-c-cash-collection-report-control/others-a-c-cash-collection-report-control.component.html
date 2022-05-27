@@ -39,7 +39,7 @@
           <th>PayTypeDes</th>
         </tr>
         <tr *ngFor="let item of dataList">
-          <td><input [disabled]="item.Check!=true" type="checkbox" [checked]="item.permission" (change)="postAcctype(item)"/></td>
+          <td><input  type="checkbox" [checked]="item.permission" (change)="postAcctype(item)"/></td>
           <td>{{ item.PayType }}</td>
           <td>{{ item.PayTypeDes }}</td>
         </tr>
