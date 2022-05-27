@@ -4,7 +4,7 @@
           <p class="bg-dark title">
               Account Transaction Transfer</p>
           <div class="form-row ml-0 mt-2 mx-auto">
-              <label class="col-md-3 ml-3 pl-5 pr-0">Transaction Date:</label>
+              <label class="col-md-3">Transaction Date:</label>
               <div class="form-group ml-3 pl-3 col-md-4 mt-0 pt-0">
                 <!-- (change)="suretyMemberNoChange()" -->
                 <input id="dateFormat" type="text" placeholder="DD/MM/YYYY" class="form-control" bsDatepicker
@@ -14,10 +14,10 @@
               </div>
           </div>
           <div class="form-row ml-0 mt-2 mx-auto">
-              <label class="col-md-3 ml-3 pl-5 pr-0">Vch.No.:</label>
+              <label class="col-md-3">Vch.No.: <span class="text-danger">*</span></label>
               <div class="form-group ml-3 pl-3 col-md-4 mt-0 pt-0">
                 <!-- (change)="loanMemberNoChange()" -->
-                  <input type="text" formControlName="VoucherNo"  class="form-control mt-0 pt-0">
+                  <input type="text" formControlName="VoucherNo"  class="form-control mt-0 pt-0" required>
               </div>
           </div>
       </div>
@@ -26,15 +26,15 @@
         <p class="bg-dark title">
             Transfer From</p>
         <div class="form-row ml-0 mt-2 mx-auto">
-            <label class="col-md-3 ml-3 pl-5 pr-0">Member No:</label>
+            <label class="col-md-3">Member No:<span class="text-danger">*</span></label>
             <div class="form-group ml-3 pl-3 col-md-4 mt-0 pt-0">
               <!-- (change)="suretyMemberNoChange()" -->
-                <input type="text" formControlName="MemberNoFrom"  (change)="fromMemNoChange()" appOnlyNumberWithoutDecimal class="form-control mt-0 pt-0">
+                <input type="text" formControlName="MemberNoFrom"  (change)="fromMemNoChange()" appOnlyNumberWithoutDecimal class="form-control mt-0 pt-0" required>
             </div>
             <label class="col-md-3 ml-2 pl-2">{{fromMemNoName}}</label>
         </div>
         <div class="form-row ml-0 mt-2 mx-auto">
-          <label class="col-md-3 ml-3 pl-5 pr-0">Account Type:</label>
+          <label class="col-md-3 ">Account Type:</label>
           <div class="form-group ml-3 pl-3 col-md-4 mt-0 pt-0">
             <!-- (change)="suretyMemberNoChange()" -->
               <input type="text" formControlName="AccountTypeFrom"  (change)="fromAccTypeChange()" appOnlyNumberWithoutDecimal class="form-control mt-0 pt-0">
@@ -43,7 +43,7 @@
         </div>
 
         <div class="form-row ml-0 mt-2 mx-auto">
-            <label class="col-md-3 ml-3 pl-5 pr-0">Account No.:</label>
+            <label class="col-md-3">Account No.:</label>
             <div class="form-group ml-3 pl-3 col-md-4 mt-0 pt-0">
               <!-- (change)="loanMemberNoChange()" -->
                 <select formControlName="AccountNoFrom"
@@ -80,15 +80,15 @@
         <p class="mt-1 bg-dark title">
             Transfer From</p>
         <div class="form-row ml-0 mt-2 mx-auto">
-            <label class="col-md-3 ml-3 pl-5 pr-0">Member No:</label>
+            <label class="col-md-3">Member No:<span class="text-danger">*</span></label>
             <div class="form-group ml-3 pl-3 col-md-4 mt-0 pt-0">
               <!-- (change)="suretyMemberNoChange()" -->
-                <input type="text" formControlName="MemberNoTo" (change)="toMemNoChange()"  appOnlyNumberWithoutDecimal class="form-control mt-0 pt-0">
+                <input type="text" formControlName="MemberNoTo" (change)="toMemNoChange()"  appOnlyNumberWithoutDecimal class="form-control mt-0 pt-0" required>
             </div>
             <label class="col-md-3 ml-2 pl-2">{{toMemNoName}}</label>
         </div>
         <div class="form-row ml-0 mt-2 mx-auto">
-          <label class="col-md-3 ml-3 pl-5 pr-0">Account Type:</label>
+          <label class="col-md-3">Account Type:</label>
           <div class="form-group ml-3 pl-3 col-md-4 mt-0 pt-0">
             <!-- (change)="suretyMemberNoChange()" -->
               <input type="text" formControlName="AccountTypeTo" readonly  appOnlyNumberWithoutDecimal class="form-control mt-0 pt-0">
@@ -97,7 +97,7 @@
         </div>
 
         <div class="form-row ml-0 mt-2 mx-auto">
-            <label class="col-md-3 ml-3 pl-5 pr-0">Account No.:</label>
+            <label class="col-md-3">Account No.:</label>
             <div class="form-group ml-3 pl-3 col-md-4 mt-0 pt-0">
               <!-- (change)="loanMemberNoChange()" -->
                 <select formControlName="AccountNoTo"

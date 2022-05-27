@@ -17,7 +17,8 @@ input {
   box-shadow: none !important;
 }
 .buttons {
-  margin-top: 4px;
+  margin-top: 10px;
+  margin-left: 107px;
 }
 
 .desc-input {

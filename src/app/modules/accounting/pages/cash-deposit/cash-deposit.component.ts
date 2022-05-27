@@ -100,7 +100,6 @@ export class CashDepositComponent implements OnInit, OnDestroy {
     return this.getModuleName(url);
   }
   getModuleName(urlData: any) {
-    console.log(urlData);
     var result = '';
     for (var i = 1; i < urlData.length; i++) {
       if (urlData[i] == '/') return result;

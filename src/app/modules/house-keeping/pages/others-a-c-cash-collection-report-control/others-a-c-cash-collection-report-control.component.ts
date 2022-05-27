@@ -8,6 +8,7 @@ import {
   ModuleListByUser,
 } from 'src/app/modules/Models/HoseKeepingModel';
 import { HouseKeepingService } from '../../house-keeping.service';
+import { cashCollection } from '../../models/holiday-setup-model';
 
 @Component({
   selector: 'app-others-a-c-cash-collection-report-control',
@@ -63,12 +64,23 @@ export class OthersACCashCollectionReportControlComponent implements OnInit {
       .subscribe(
         (x: any) => {
           console.log(x);
+          for(var i=0;i<x.length;i++){
+            let value = {
+              Check: false,
+              Enable: false,
+              PayType: x[i].PayType,
+              PayTypeDes: x[i].PayTypeDes,
+              RepColumns:this.OthersACCashCollectionReportControlForm.value.columns,
+              RepColumnsName: this.OthersACCashCollectionReportControlForm.value.columnsName
+            }
+            this.checkedList.push(value);
+          }
           if(x[0] != null){
             this.OthersACCashCollectionReportControlForm.controls['columnsName'].setValue(x[0].RepColumnsName)
           }else{
             this.OthersACCashCollectionReportControlForm.controls['columnsName'].setValue('')
           }
-          
+          console.log(x);
           if(x.length>0){
             for(var i=0;i<this.dataList.length;i++){
               let selected = this.dataList.find(p=>p.PayType==x[i].PayType);
@@ -80,6 +92,7 @@ export class OthersACCashCollectionReportControlComponent implements OnInit {
                 this.dataList[i].permission = false;
                 this.dataList[i].Check = false;  
               }
+              
             }
           }
           else{
@@ -99,16 +112,21 @@ export class OthersACCashCollectionReportControlComponent implements OnInit {
   };
 
   postAcctype(data: any) {
+    console.log(data);
     let selectedCode = this.checkedList.find(
       (x) => x.PayType == data.PayType
     );
     let value = {
+      Check: false,
+      Enable: false,
       PayType: data.PayType,
       PayTypeDes: data.PayTypeDes,
       RepColumns:this.OthersACCashCollectionReportControlForm.value.columns,
       RepColumnsName: this.OthersACCashCollectionReportControlForm.value.columnsName
     }
+    console.log(selectedCode)
     if (!selectedCode) {
+      value.Check = true;
       this.checkedList.push(value);
     } else {
       this.checkedList = this.checkedList.filter(
@@ -119,22 +137,25 @@ export class OthersACCashCollectionReportControlComponent implements OnInit {
   }
 
   submit(){
-    let value = this.checkedList;
     this.spinner.show();
-    console.log("this is value", value)
+    console.log("this is value")
+    var value = new cashCollection();
+    value.columnsName = this.OthersACCashCollectionReportControlForm.value.columnsName;
+    value.columns = this.OthersACCashCollectionReportControlForm.value.columns;
+    console.log("this is sumit cal")
     return;
     this.houseKeepingService
-      .Submit(value)
-      .pipe(first())
-      .subscribe(
-        (x: any) => {
-          this.spinner.hide();
-          this.initializeForm();     
-          alert("Data Updated")
-        },
-        (err) => {
-          this.spinner.hide();
-        }
-      );
+      // .Submit()
+      // .pipe(first())
+      // .subscribe(
+      //   (x: any) => {
+      //     this.spinner.hide();
+      //     this.initializeForm();     
+      //     alert("Data Updated")
+      //   },
+      //   (err) => {
+      //     this.spinner.hide();
+      //   }
+      // );
   }
 }
