@@ -49,6 +49,8 @@ export class MemberDepositQueryComponent implements OnInit, OnDestroy {
   public Transactions: FormArray;
   public transactionList: IDepositQueryTransactionModel[];
   public isDisabled: boolean = false;
+  public PrintFlag:any;
+  public PrintFOptFlag:any;
 
   constructor(
     private fb: FormBuilder,
@@ -102,7 +104,10 @@ export class MemberDepositQueryComponent implements OnInit, OnDestroy {
       .GetInputHelp()
       .pipe(takeUntil(this.destroy$))
       .subscribe((data) => {
+        console.log("All Data:",data)
         this.inputHelpData = data;
+        this.PrintFlag=this.inputHelpData.PrintFlag;
+        this.PrintFOptFlag=this.inputHelpData.PrintFOptFlag;
         this.spinner.hide();
       });
   }
@@ -296,7 +301,11 @@ export class MemberDepositQueryComponent implements OnInit, OnDestroy {
           return;
         }
         alert(data.Message);
-        location.reload();
+        if(this.PrintFlag==1 && this.PrintFOptFlag==1)
+        {
+          this.getReportToken();
+        }
+
       });
   }
 
@@ -319,16 +328,34 @@ export class MemberDepositQueryComponent implements OnInit, OnDestroy {
         },
         (err) => {
           this.spinner.hide();
+        
         }
       );
     // }
+
+    setTimeout(() => {
+      location.reload();
+    }, 100000);
   };
   private setParameter(): void {
     var fValue = this.depositQueryForm.value;
     this.reportModel.Values = [];
+    if(this.PrintFlag==1 && this.PrintFOptFlag==1)
+    {
+      this.reportModel.ReportName='CCULB_rptCSTransactionVchForDepositQuery'
+    }
+    else{
+      this.reportModel.ReportName='rptCSDepositQueryTransaction'
+    }
     console.log('PushedVaalue:', fValue.MemberNo);
     this.reportModel.Values.push(
       new ReportKeyValue('MemberNo', fValue.MemberNo)
+    );
+    this.reportModel.Values.push(
+      new ReportKeyValue('MemberName', this.queryDataDetails.MemberName)
+    );
+    this.reportModel.Values.push(
+      new ReportKeyValue('VchNo', fValue.VoucherNo)
     );
   }
 
