@@ -6,12 +6,23 @@ import {
   FormGroup,
   Validators,
 } from '@angular/forms';
-import { Subject } from 'rxjs';
-import { ToastrService } from 'ngx-toastr';
+import { ActivatedRoute } from '@angular/router';
+import { select, Store } from '@ngrx/store';
 import { NgxSpinnerService } from 'ngx-spinner';
+import { ToastrService } from 'ngx-toastr';
+import { Subject } from 'rxjs';
 import { takeUntil } from 'rxjs/operators';
 import { SelectListFilter } from 'src/app/filters/select-list-filter';
+import { UserInfo } from 'src/app/Models/Common.model';
+import {
+  ReportCommonModel,
+  ReportKeyValue,
+} from 'src/app/Models/report-common.model';
+import { getUserInfo } from 'src/app/selector/user.selectors';
 import { AdjustmentService } from 'src/app/services/adjustment-transaction.service';
+import { ImageProcessingService } from 'src/app/services/image-processing.service';
+import { ReportCommonService } from 'src/app/services/report-common.service';
+import { environment } from 'src/environments/environment';
 import {
   AdjustmentAccountViewModel,
   AdjustmentCreateModel,
@@ -21,9 +32,6 @@ import {
   IAdjustmentTransactionModel,
   OldMemberViewModel,
 } from '../../models/adjustment-transaction.model';
-import { UserInfo } from 'src/app/Models/Common.model';
-import { Store, select } from '@ngrx/store';
-import { getUserInfo } from 'src/app/selector/user.selectors';
 
 @Component({
   selector: 'app-adjustment-transactions',
@@ -35,21 +43,31 @@ export class AdjustmentTransactionsComponent implements OnInit, OnDestroy {
   adjustmentForm: FormGroup;
   private destroy$: Subject<void> = new Subject<void>();
   public inputHelpData: AdjustmentInputHelp = new AdjustmentInputHelp();
+  private reportModel: ReportCommonModel = new ReportCommonModel();
+  displayIFrame = false;
   public detailsData: AdjustmentDataModel = new AdjustmentDataModel();
   public accountViewModel: AdjustmentAccountViewModel;
   public accountDetailsData: IAdjustmentAccountDetails;
   public Transactions: FormArray;
   public transactionList: IAdjustmentTransactionModel[];
   public isDisabled: boolean = false;
+  PrintFOptFlag: any;
+  PrintFlag: any;
 
   constructor(
     private fb: FormBuilder,
     private toaster: ToastrService,
     private pService: AdjustmentService,
     private spinner: NgxSpinnerService,
-    private store: Store
+    private store: Store,
+    private imageService: ImageProcessingService,
+    private route: ActivatedRoute,
+    private aService: ReportCommonService
   ) {
     this.accountDetailsData = { Success: true };
+    this.reportModel.ReportName =
+      'CCULB_rptCSContraTransactionVchForAdjustment';
+    this.reportModel.Values = [];
   }
 
   ngOnInit(): void {
@@ -98,7 +116,10 @@ export class AdjustmentTransactionsComponent implements OnInit, OnDestroy {
       .pipe(takeUntil(this.destroy$))
       .subscribe((data) => {
         this.inputHelpData = data;
+        console.log('AllData:', data);
         this.transactionList = data.Transactions;
+        this.PrintFlag = this.inputHelpData.PrintFlag;
+        this.PrintFOptFlag = this.inputHelpData.PrintFOptFlag;
         data.Transactions.forEach((x) => {
           this.addItem(x);
         });
@@ -232,9 +253,9 @@ export class AdjustmentTransactionsComponent implements OnInit, OnDestroy {
         this.adjustmentForm.controls['AccTypeClass'].setValue(
           data.AccTypeClass
         );
-        if(this.inputHelpData.ShowOldAccNo){
+        if (this.inputHelpData.ShowOldAccNo) {
           document.getElementById(`OldAccountNo`).focus();
-        }else{
+        } else {
           document.getElementById(`MemberNo`).focus();
         }
       });
@@ -445,13 +466,64 @@ export class AdjustmentTransactionsComponent implements OnInit, OnDestroy {
           return;
         }
         alert(data.Message);
-        setTimeout(() => {
-          location.reload();
-        }, 3000);
+
+        if (this.PrintFlag == 1 && this.PrintFOptFlag == 1) {
+          this.getReportToken();
+        }
       });
   }
 
   onCancel(): void {
     location.reload();
   }
+
+  public getReportToken = () => {
+    if (this.adjustmentForm.controls['MemberNo'].value == '') {
+      alert('Please Input Member Number!');
+      return;
+    }
+    this.spinner.show();
+    this.setParameter();
+    this.displayIFrame = true;
+    console.log(this.reportModel);
+    this.aService
+      .getReportToken(this.reportModel)
+      .pipe(takeUntil(this.destroy$))
+      .subscribe(
+        (x) => {
+          this.setIframe(x);
+          this.spinner.hide();
+          setTimeout(() => {
+            location.reload();
+          }, 10000);
+        },
+        (err) => {
+          this.spinner.hide();
+        }
+      );
+  };
+  private setParameter(): void {
+    var fValue = this.adjustmentForm.value;
+    this.reportModel.Values = [];
+    this.reportModel.ReportName =
+      'CCULB_rptCSContraTransactionVchForAdjustment';
+    console.log('PushedVaalue:', fValue.MemberNo);
+    this.reportModel.Values.push(
+      new ReportKeyValue('MemberNo', fValue.MemberNo)
+    );
+    this.reportModel.Values.push(
+      new ReportKeyValue('MemberName', this. detailsData.MemberName)
+    );
+    this.reportModel.Values.push(
+      new ReportKeyValue('VchNo', fValue.VoucherNo)
+    );
+    this.reportModel.Values.push(
+      new ReportKeyValue('transactionTypeCode', fValue.TransactionTypeCode)
+    );
+  }
+
+  private setIframe = (x: any) => {
+    var iFramePath = environment.reportUrl + 'id=' + x.id + '&token=' + x.token;
+    window.open(iFramePath, '_blank');
+  };
 }
