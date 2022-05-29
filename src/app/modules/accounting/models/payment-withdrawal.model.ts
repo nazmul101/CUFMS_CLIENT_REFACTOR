@@ -73,6 +73,8 @@ export class WithdrawalInputHelpViewModel extends WithdrawalViewModel {
   TransactionTypeList: IdDescription[];
   BankList: IdDescription[];
   Transactions: IWithdrawTransactionModel[];
+  PrintFlag:number;
+  PrintFOptFlag:number;
 }
 
 export interface IAccountDetails {

@@ -1,6 +1,6 @@
 import { DatePipe } from '@angular/common';
 import { Component, OnInit } from '@angular/core';
-import { FormControl, FormGroup } from '@angular/forms';
+import { FormControl, FormGroup, Validators } from '@angular/forms';
 import { NgxSpinnerService } from 'ngx-spinner';
 import { ToastrService } from 'ngx-toastr';
 import { first } from 'rxjs/operators';
@@ -44,11 +44,11 @@ export class AccountTransactionTransferComponent implements OnInit {
   initializeForm() {
     this.accountTransferTrnForm = new FormGroup({
       TransactionDate: new FormControl(''),
-      VoucherNo: new FormControl(''),
-      MemberNoFrom: new FormControl(''),
+      VoucherNo: new FormControl('',[Validators.required]),
+      MemberNoFrom: new FormControl('',[Validators.required]),
       AccountTypeFrom: new FormControl(''),
       AccountNoFrom: new FormControl('0'),
-      MemberNoTo: new FormControl(''),
+      MemberNoTo: new FormControl('',[Validators.required]),
       AccountTypeTo: new FormControl(''),
       AccountNoTo: new FormControl('0'),
     });

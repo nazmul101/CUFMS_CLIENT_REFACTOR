@@ -1,26 +1,25 @@
+import { DatePipe } from '@angular/common';
 import { Component, OnDestroy, OnInit } from '@angular/core';
+import { FormControl, FormGroup } from '@angular/forms';
+import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
 import { NgxSpinnerService } from 'ngx-spinner';
-import { first, takeUntil } from 'rxjs/operators';
-import { SafeResourceUrl, DomSanitizer } from '@angular/platform-browser';
-import { environment } from 'src/environments/environment';
+import { ToastrService } from 'ngx-toastr';
 import { Subject } from 'rxjs';
-import { ReportCommonService } from 'src/app/services/report-common.service';
+import { first, takeUntil } from 'rxjs/operators';
+import { IdDescription } from 'src/app/interfaces/id-description';
+import { MemberDetailsCode } from 'src/app/interfaces/loan-info-report';
+import {
+  AccClassDetails,
+  LoanReceivedReportInputHelp,
+} from 'src/app/Models/loanreceived-report.model';
 import {
   ReportCommonModel,
   ReportKeyValue,
 } from 'src/app/Models/report-common.model';
-import { ReportEnum } from 'src/app/enums/report-enum';
-import { FormGroup, FormControl } from '@angular/forms';
-import { LoanReceivedReportService } from 'src/app/services/loanreceived-report.service';
-import {
-  LoanReceivedReportInputHelp,
-  AccClassDetails,
-} from 'src/app/Models/loanreceived-report.model';
-import { ToastrService } from 'ngx-toastr';
-import { DatePipe } from '@angular/common';
-import { IdDescription } from 'src/app/interfaces/id-description';
 import { LoanInfoReportService } from 'src/app/services/loan-info-report.service';
-import { MemberDetailsCode } from 'src/app/interfaces/loan-info-report';
+import { LoanReceivedReportService } from 'src/app/services/loanreceived-report.service';
+import { ReportCommonService } from 'src/app/services/report-common.service';
+import { environment } from 'src/environments/environment';
 
 @Component({
   selector: 'app-member-nominee-statement-report',
@@ -38,6 +37,7 @@ export class MemberNomineeStatementReportComponent
   public MemberDetailsList: MemberDetailsCode = new MemberDetailsCode();
   iFrameUrl: SafeResourceUrl;
   displayIFrame = false;
+  branchNo:any;
 
   // chbIsAllMemberStatus: any;
 
@@ -80,18 +80,8 @@ export class MemberNomineeStatementReportComponent
       IsOldMem: new FormControl(false),
       AccTypeCode: new FormControl(''),
       AccType: new FormControl('0'),
-      // IssueFromDate: new FormControl(''),
-      // IssueToDate: new FormControl(''),
-
-      //  IsAllMember: new FormControl('true'),
       MemNo: new FormControl(''),
       MemName: new FormControl(''),
-
-      // ShowZeroBalance: new FormControl('False'),
-      // IssueFromDate: new FormControl(''),
-      // IssueToDate: new FormControl(''),
-
-      //AccStatus: new FormControl('1'),
     });
   }
 
@@ -101,29 +91,13 @@ export class MemberNomineeStatementReportComponent
       .getInputHelp()
       .pipe(takeUntil(this.destroy$))
       .subscribe((data) => {
+        console.log("AllData:",data)
         this.inputHelpData = data;
+        this.branchNo=this.inputHelpData.BranchNo;
         console.log(this.inputHelpData);
-        // this.LoanTimeAllotmentForm.controls['IssueFromDate'].setValue(
-        //   data.ApplicationDate
-        // );
-        // this.LoanTimeAllotmentForm.controls['IssueToDate'].setValue(
-        //   data.ApplicationDate
-        // );
         this.spinner.hide();
       });
   }
-
-  // checkIsAllMemberValue(e) {
-  //   console.log(e);
-  //   if (e) {
-  //     this.chbIsAllMemberStatus = true;
-  //     this.MemberDetailsList = null;
-  //     this.LoanTimeAllotmentForm.controls['MemNo'].setValue('');
-  //     this.LoanTimeAllotmentForm.controls['MemName'].setValue('');
-  //   } else {
-  //     this.chbIsAllMemberStatus = false;
-  //   }
-  // }
 
   onChangeMemNo(event: any) {
     let IsOldCheck = this.MemberNomineeStatementForm.controls['IsOldMem'].value;
@@ -177,28 +151,6 @@ export class MemberNomineeStatementReportComponent
           this.inputHelpData.accTransferAccountTypeList
         ),
       });
-      // start get acctype class
-      // this.spinner.show();
-      // this.loanReceivedReportService
-      //   .getAccTypeClassDetails(AccTypeCodeId)
-      //   .pipe(takeUntil(this.destroy$))
-      //   .subscribe((data) => {
-      //     this.accTypeClassData = data;
-      //     console.log(this.accTypeClassData);
-
-      //     if (this.accTypeClassData.AccTypeClass == 6) {
-      //       this.reportModel.ReportName = 'LoanExpiryDate06';
-      //     } else {
-      //       this.reportModel.ReportName = 'LoanExpiryDate';
-      //     }
-
-      //     this.spinner.hide();
-
-      //     (err) => {
-      //       this.spinner.hide();
-      //     };
-      //   });
-      //end get acctype class
     }
   }
   public getSelectedItemIDAccType(
@@ -224,28 +176,6 @@ export class MemberNomineeStatementReportComponent
       this.MemberNomineeStatementForm.patchValue({
         AccTypeCode: AccTypeId,
       });
-      //start get acc type class
-      // this.spinner.show();
-      // this.loanReceivedReportService
-      //   .getAccTypeClassDetails(AccTypeId)
-      //   .pipe(takeUntil(this.destroy$))
-      //   .subscribe((data) => {
-      //     this.accTypeClassData = data;
-      //     console.log(this.accTypeClassData);
-
-      //     if (this.accTypeClassData.AccTypeClass == 6) {
-      //       this.reportModel.ReportName = 'LoanExpiryDate06';
-      //     } else {
-      //       this.reportModel.ReportName = 'LoanExpiryDate';
-      //     }
-
-      //     this.spinner.hide();
-
-      //     (err) => {
-      //       this.spinner.hide();
-      //     };
-      //   });
-      //end get acc type class
     }
   }
 
@@ -272,13 +202,6 @@ export class MemberNomineeStatementReportComponent
     this.reportModel.Values = [];
 
     this.reportModel.Values.push(new ReportKeyValue('AccType', fValue.AccType));
-    // this.reportModel.Values.push(
-    //   new ReportKeyValue('IssueFromDate', fValue.IssueFromDate)
-    // );
-    // this.reportModel.Values.push(
-    //   new ReportKeyValue('IssueToDate', fValue.IssueToDate)
-    // );
-
     //start AccType
     if (this.chbIsAllAccTypeStatus) {
       this.reportModel.Values.push(
@@ -298,24 +221,18 @@ export class MemberNomineeStatementReportComponent
     // end AccType
 
     this.reportModel.Values.push(new ReportKeyValue('MemNo', fValue.MemNo));
-    //start Member
-    // if (this.chbIsAllMemberStatus) {
-    //   this.reportModel.Values.push(
-    //     new ReportKeyValue('MemberDesc', 'All Member')
-    //   );
-    // } else {
     var mName = this.MemberDetailsList.MemberName;
     this.reportModel.Values.push(new ReportKeyValue('MemberDesc', mName));
-    //  }
-    // end Member
+    if (fValue.AccTypeCode == '') {
+      this.reportModel.Values.push(new ReportKeyValue('AccNo', '0'));
+    }
+    else
+    {
+      this.reportModel.Values.push(new ReportKeyValue('AccNo', fValue.AccTypeCode));
+    }
 
-    // this.reportModel.Values.push(
-    //   new ReportKeyValue('ExpiryDate', fValue.ExpiryDate)
-    // );
-    //  this.reportModel.Values.push(new ReportKeyValue('AccType', fValue.AccType));
-    // this.reportModel.Values.push(
-    //   new ReportKeyValue('ShowZeroBalance', fValue.ShowZeroBalance ? '1' : '0')
-    // );
+    this.reportModel.Values.push(new ReportKeyValue('BranchNo',  this.branchNo));
+   
   }
 
   public getReportToken = () => {

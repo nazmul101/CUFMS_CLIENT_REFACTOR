@@ -1,6 +1,6 @@
 <app-accounting-wrapper>
     <form [formGroup]="SevenDaysWithdrawalForm">
-        <div class="mx-auto border col-md-5">
+        <div class="mx-auto border col-md-7">
             <p class="bg-dark title">Standard Account Seven Day Notice</p>
             <div class="form-row">
                 <label class="col-md-2 col-form-label">Member No:</label>
@@ -14,7 +14,7 @@
             </div>
 
             <div class="buttons mb-2">
-                <button type="button" class="btn ml-5" (click)="SubmitHandler()">
+                <button type="button" class="btn btn-success ml-5" (click)="SubmitHandler()">
                     Submit
                 </button>
             </div>
@@ -84,13 +84,13 @@
                 </div>
             </div>
             <div class="buttons mb-2">
-                <button type="button" class="btn ml-5" (click)="AddEditCancelNotice(0)">
+                <button type="button" class="btn btn-success ml-5" (click)="AddEditCancelNotice(0)">
                     Add Notice
                 </button>
-                <button type="button" class="btn ml-5" (click)="AddEditCancelNotice(1)">
+                <button type="button" class="btn btn-primary ml-5" (click)="AddEditCancelNotice(1)">
                     Edit Notice
                 </button>
-                <button type="button" class="btn ml-5" (click)="AddEditCancelNotice(2)">
+                <button type="button" class="btn btn-warning ml-5" (click)="AddEditCancelNotice(2)">
                     Cancel Notice
                 </button>
             </div>

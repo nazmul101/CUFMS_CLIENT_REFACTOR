@@ -36,6 +36,7 @@ export class CsLoanRescheduleComponent implements OnInit {
   applicationAmount: number;
   totalRescheduleAmount:number;
   loanCalMethod: number;
+  workType:any;
   constructor(
     private spinner: NgxSpinnerService,
     private modalService: NgbModal,
@@ -149,6 +150,7 @@ export class CsLoanRescheduleComponent implements OnInit {
               this.applicationAmount =  x.AccNoData.AccInfo.LoanBalance;
               this.totalRescheduleAmount = x.AccNoData.TotalReScheduleAmt;
               this.loanCalMethod = x.AccNoData.AccInfo.LoanCalMethod;
+              this.workType = x.DepositModeDesc;
             }
             else{
               alert(x.Message);

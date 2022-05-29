@@ -41,6 +41,8 @@ export class CashDepositInputHelp {
     AccountTypeList: IdDescription[];
     DepositTransactions: ICashDepositTransactionModel[];
     ShowOldAccNo: boolean;
+    PrintFlag:number;
+    PrintFOptFlag:number;
 }
 export interface CashDepositCommonoModel {
     Success: boolean;

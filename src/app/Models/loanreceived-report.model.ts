@@ -40,6 +40,7 @@ export class LoanReceivedReportInputHelp {
   MemberStatusList: IdDescription[];
 
   AccountStatusList: IdDescription[];
+  BranchNo:number;
 }
 
 export class EstIntDetailsReportAccNoDetails {
