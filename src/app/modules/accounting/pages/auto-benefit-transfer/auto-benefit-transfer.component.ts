@@ -204,6 +204,32 @@ export class AutoBenefitTransferComponent implements OnInit {
       });
   }
 
+  SearchReverse() {
+    let data: any = {};
+    data.VoucherNo = this.AutoBenefitTransferForm.get('VoucherNo').value;
+    data.AccType = this.AutoBenefitTransferForm.get(
+      'SelectedAccountType'
+    ).value;
+    this.spinner.show();
+    this.autoBenefitService
+      .SearchReverse(data)
+      .pipe(takeUntil(this.destroy$))
+      .subscribe(
+        (x) => {
+          this.spinner.hide();
+          if (!x.Success) {
+            alert(x.Message);
+            return;
+          }
+          alert(x.Message);
+        },
+        (err) => {
+          this.spinner.hide();
+          alert('Error Occured');
+        }
+      );
+  }
+
   public setParameter1(): void {
     this.reportModel.Values = [];
     this.reportModel.Values.push(
