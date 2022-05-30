@@ -6,6 +6,8 @@ export class EncashmentInputHelp{
     BankList:IdDescription[];
     Transactions: IEncashmentTransactionModel[];
     ShowOldAccNo: boolean;
+    public PrintFlag:number;
+    public PrintFOptFlag:number;
 }
 
 export class EncashmentDataModel{

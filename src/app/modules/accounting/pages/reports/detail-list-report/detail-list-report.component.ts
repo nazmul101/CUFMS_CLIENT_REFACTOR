@@ -1,41 +1,27 @@
-import {
-  Component,
-  ComponentFactoryResolver,
-  OnDestroy,
-  OnInit,
-} from '@angular/core';
+import { DatePipe } from '@angular/common';
+import { Component, OnInit } from '@angular/core';
+import { FormControl, FormGroup } from '@angular/forms';
+import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
+import { Router } from '@angular/router';
 import { NgxSpinnerService } from 'ngx-spinner';
-import { first, takeUntil } from 'rxjs/operators';
-import { SafeResourceUrl, DomSanitizer } from '@angular/platform-browser';
-import { environment } from 'src/environments/environment';
+import { ToastrService } from 'ngx-toastr';
 import { Subject } from 'rxjs';
-import { ReportCommonService } from 'src/app/services/report-common.service';
+import { first, takeUntil } from 'rxjs/operators';
+import { IdDescription } from 'src/app/interfaces/id-description';
+import { UserInfo } from 'src/app/Models/Common.model';
+import {
+  AccClassDetails,
+  LoanReceivedReportInputHelp,
+} from 'src/app/Models/loanreceived-report.model';
 import {
   ReportCommonModel,
   ReportKeyValue,
 } from 'src/app/Models/report-common.model';
-import { FormGroup, FormControl } from '@angular/forms';
 import { LoanReceivedReportService } from 'src/app/services/loanreceived-report.service';
-import {
-  LoanReceivedReportInputHelp,
-  AccClassDetails,
-} from 'src/app/Models/loanreceived-report.model';
-import { ToastrService } from 'ngx-toastr';
-import { DatePipe } from '@angular/common';
-import { UserModule, UserInfo } from 'src/app/Models/Common.model';
-import {
-  CashCollectionAccPageLoadModel,
-  CashCollectionMemberNoChngModel,
-} from '../../../models/cash-collection-report-by-acc.model';
-import { Router } from '@angular/router';
-import { AccountOpenCloseReportService } from 'src/app/services/account-open-close-report.service';
-import { AccountOpenCloseReportPageLoadModel } from '../../../models/account-open-close-report.model';
-import { GeneralLedgerReportService } from 'src/app/services/general-ledger-report.service';
-import { GeneralLedgerReportPageLoadModel } from '../../../models/general-ledger-report.model';
 import { MutualAidServiceReportService } from 'src/app/services/mutual-aid-service-report.service';
+import { ReportCommonService } from 'src/app/services/report-common.service';
+import { environment } from 'src/environments/environment';
 import { MutualAidServiceReportPageLoadModel } from '../../../models/mutual-aid-service-report.model';
-import { isBuffer } from 'util';
-import { IdDescription } from 'src/app/interfaces/id-description';
 
 @Component({
   selector: 'app-detail-list-report',
@@ -43,11 +29,13 @@ import { IdDescription } from 'src/app/interfaces/id-description';
   styleUrls: ['./detail-list-report.component.css'],
 })
 export class DetailListReportComponent implements OnInit {
-  public inputHelpData: LoanReceivedReportInputHelp = new LoanReceivedReportInputHelp();
+  public inputHelpData: LoanReceivedReportInputHelp =
+    new LoanReceivedReportInputHelp();
   UserData: UserInfo;
   public accTypeClassData: AccClassDetails = new AccClassDetails();
   private destroy$: Subject<void> = new Subject<void>();
-  public pageLoadModel: MutualAidServiceReportPageLoadModel = new MutualAidServiceReportPageLoadModel();
+  public pageLoadModel: MutualAidServiceReportPageLoadModel =
+    new MutualAidServiceReportPageLoadModel();
   private reportModel: ReportCommonModel = new ReportCommonModel();
   iFrameUrl: SafeResourceUrl;
   displayIFrame = false;
@@ -63,7 +51,9 @@ export class DetailListReportComponent implements OnInit {
   IsCollectorDisabled: any;
   IsGroupDisabled: any;
   selectedItem: any[] = [];
-  count:any;
+  count: any;
+  storefDate: any;
+  storetDate: any;
 
   selectedAccTypes: string = '';
 
@@ -151,9 +141,7 @@ export class DetailListReportComponent implements OnInit {
     if (this.selectedItem.length < 1) {
       this.toastr.warning('No A/c Type Selected!');
       return;
-    }
-    else if(this.selectedItem.length > 4)
-    {
+    } else if (this.selectedItem.length > 4) {
       this.toastr.warning('You Cannot Select Morethan 4 AccType!!!');
       return;
     }
@@ -315,8 +303,8 @@ export class DetailListReportComponent implements OnInit {
   }
 
   onChangeCollectorCode(event: any) {
-    let CollectorCodeId = this.DetailListReportForm.controls['CollectorCode']
-      .value;
+    let CollectorCodeId =
+      this.DetailListReportForm.controls['CollectorCode'].value;
     console.log(CollectorCodeId);
     if (CollectorCodeId) {
       this.DetailListReportForm.patchValue({
@@ -408,9 +396,9 @@ export class DetailListReportComponent implements OnInit {
   }
 
   selectedItemList(data: any) {
-    this.count=0;
+    this.count = 0;
     this.count++;
-    
+
     let check = this.selectedItem.find((x) => x == data);
     if (!check) {
       this.selectedItem.push(data);
@@ -471,4 +459,26 @@ export class DetailListReportComponent implements OnInit {
         }
       );
   };
+
+  // Date change event
+  applicationDateChange() {
+    var value = this.datepipe.transform(
+      this.DetailListReportForm.value.IssueFromDate1,
+      'dd-MM-yyyy'
+    );
+    var formatedValue = this.aService.convertDateToString(value);
+    this.DetailListReportForm.value.IssueFromDate1 = formatedValue;
+    this.storefDate = formatedValue;
+    console.log(this.storefDate);
+  }
+  applicationDateChange2() {
+    var value = this.datepipe.transform(
+      this.DetailListReportForm.value.IssueToDate1,
+      'dd-MM-yyyy'
+    );
+    var formatedValue = this.aService.convertDateToString(value);
+    this.DetailListReportForm.value.IssueToDate1 = formatedValue;
+    this.storetDate = formatedValue;
+    console.log(this.storetDate);
+  }
 }

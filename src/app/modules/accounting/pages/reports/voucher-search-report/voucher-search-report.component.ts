@@ -36,6 +36,7 @@ export class VoucherSearchReportComponent implements OnInit, OnDestroy {
   msg = '';
   VoucherReportForm: FormGroup;
   voucherList: any[];
+  storeVDate: any;
 
   constructor(
     private spinner: NgxSpinnerService,
@@ -125,6 +126,7 @@ export class VoucherSearchReportComponent implements OnInit, OnDestroy {
         this.VoucherReportForm.controls['VoucherDate'].setValue(
           data.VoucherDate
         );
+        this.storeVDate = data.VoucherDate;
       });
   }
 
@@ -177,7 +179,7 @@ export class VoucherSearchReportComponent implements OnInit, OnDestroy {
     );
 
     this.reportModel.Values.push(
-      new ReportKeyValue('VoucherDate', fValue.VoucherDate)
+      new ReportKeyValue('VoucherDate', this.storeVDate)
     );
     this.reportModel.Values.push(
       new ReportKeyValue('VoucherNo', fValue.VoucherNo)
@@ -194,5 +196,14 @@ export class VoucherSearchReportComponent implements OnInit, OnDestroy {
   printButtonClick() {
     this.getReportToken();
     this.displayIFrame = true;
+  }
+
+  applicationDateChange() {
+    var fv = this.VoucherReportForm.value;
+    var value = this.datepipe.transform(fv.VoucherDate, 'dd-MM-yyyy');
+    var formatedValue = this.aService.convertDateToString(value);
+    this.VoucherReportForm.value.VoucherDate = formatedValue;
+    this.storeVDate = formatedValue;
+    console.log(this.storeVDate);
   }
 }

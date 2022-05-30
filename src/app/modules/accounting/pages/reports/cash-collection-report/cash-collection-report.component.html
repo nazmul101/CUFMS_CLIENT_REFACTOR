@@ -28,8 +28,8 @@
 
       <div class="col-md-5">
         <select
-          disabled="IsAccTypeDisabled"
-          class="form-control"
+          [attr.disabled]="CashCollectionReportForm.value.IsAllAccType ? '' : null"
+          class="form-control pt-0"
           formControlName="AccType"
           (change)="onChangeAccType($event)"
         >
@@ -71,8 +71,8 @@
 
       <div class="col-md-5">
         <select
-          disabled="IsCollectorDisabled"
-          class="form-control"
+          [attr.disabled]="CashCollectionReportForm.value.IsAllCollector ? '' : null"
+          class="form-control pt-0"
           formControlName="Collector"
           (change)="onChangeCollector($event)"
         >
@@ -114,8 +114,8 @@
 
       <div class="col-md-5">
         <select
-          disabled="IsGroupDisabled"
-          class="form-control"
+          [attr.disabled]="CashCollectionReportForm.value.IsAllGroup ? '' : null"
+          class="form-control pt-0"
           formControlName="Group"
           (change)="onChangeGroup($event)"
         >
@@ -152,6 +152,7 @@
           id="MemNo"
           formControlName="MemNo"
           name="MemNo"
+          [attr.disabled]="CashCollectionReportForm.value.IsAllMember ? '' : null"
         />
       </div>
 
@@ -192,9 +193,9 @@
 
       <div class="col-md-5">
         <select
-          class="form-control"
+          class="form-control pt-0"
           formControlName="Teller"
-          disabled="IsTellerDisabled"
+          [attr.disabled]="CashCollectionReportForm.value.IsAllTeller ? '' : null"
           (change)="onChangeTeller($event)"
         >
           <option value="0">-Select-</option>

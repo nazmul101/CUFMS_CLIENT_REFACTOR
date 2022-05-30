@@ -31,8 +31,8 @@
 
       <div class="col-md-5">
         <select
-          disabled="IsAccTypeDisabled"
-          class="form-control"
+          [attr.disabled]="CashCollectionReportByAccForm.value.IsAllAccType ? '' : null"
+          class="form-control pt-0"
           formControlName="AccType"
           (change)="onChangeAccType()"
         >
@@ -74,8 +74,8 @@
 
       <div class="col-md-5">
         <select
-          disabled="IsCollectorDisabled"
-          class="form-control"
+          [attr.disabled]="CashCollectionReportByAccForm.value.IsAllCollector ? '' : null"
+          class="form-control pt-0"
           formControlName="Collector"
           (change)="onChangeCollector()"
         >
@@ -117,8 +117,8 @@
 
       <div class="col-md-5">
         <select
-          disabled="IsGroupDisabled"
-          class="form-control"
+          [attr.disabled]="CashCollectionReportByAccForm.value.IsAllGroup ? '' : null"
+          class="form-control pt-0"
           formControlName="Group"
           (change)="onChangeGroup()"
         >
@@ -155,6 +155,7 @@
           id="MemNo"
           formControlName="MemNo"
           name="MemNo"
+          [attr.disabled]="CashCollectionReportByAccForm.value.IsAllMember ? '' : null"
         />
       </div>
 
@@ -195,9 +196,9 @@
 
       <div class="col-md-5">
         <select
-          class="form-control"
+          class="form-control pt-0"
           formControlName="Teller"
-          disabled="IsTellerDisabled"
+          [attr.disabled]="CashCollectionReportByAccForm.value.IsAllTeller ? '' : null"
           (change)="onChangeTeller()"
         >
           <option value="0">-Select-</option>
@@ -222,6 +223,7 @@
           formControlName="IssueFromDate"
           [bsConfig]="{ dateInputFormat: 'DD/MM/YYYY' }"
           autocomplete="off"
+          (ngModelChange)="applicationDateChange()"
         />
       </div>
       <label class="col-md-2 col-form-label">To date:</label>
@@ -234,6 +236,7 @@
           formControlName="IssueToDate"
           [bsConfig]="{ dateInputFormat: 'DD/MM/YYYY' }"
           autocomplete="off"
+          (ngModelChange)="applicationDateChange2()"
         />
       </div>
     </div>

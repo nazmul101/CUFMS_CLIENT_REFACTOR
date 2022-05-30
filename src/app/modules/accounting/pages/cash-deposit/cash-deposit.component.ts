@@ -151,8 +151,6 @@ export class CashDepositComponent implements OnInit, OnDestroy {
       .subscribe((data) => {
         console.log('AlllData:', data);
         this.inputHelpData = data;
-        this.PrintFlag = this.inputHelpData.PrintFlag;
-        this.PrintFOptFlag = this.inputHelpData.PrintFOptFlag;
         data.DepositTransactions.forEach((x) => {
           this.addItem(x);
         });

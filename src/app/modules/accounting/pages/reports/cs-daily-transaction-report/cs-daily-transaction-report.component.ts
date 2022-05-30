@@ -40,6 +40,9 @@ export class CsDailyTransactionReportComponent implements OnInit, OnDestroy {
   public MemberDetailsList: MemberDetailsCode = new MemberDetailsCode();
   iFrameUrl: SafeResourceUrl;
   displayIFrame = false;
+  storefDate: any;
+  storetDate: any;
+
 
   chbIsAllAccTypeStatus: any;
   chbIsAllCollectorStatus: any;
@@ -70,6 +73,9 @@ export class CsDailyTransactionReportComponent implements OnInit, OnDestroy {
   //IsDisburseDisabled: any;
 
   LoanDisbursementForm: FormGroup;
+
+  storeFvalue:any;
+  storeTvalue: any;
 
   constructor(
     private spinner: NgxSpinnerService,
@@ -185,9 +191,11 @@ export class CsDailyTransactionReportComponent implements OnInit, OnDestroy {
       this.IsAccTypeDisabled = true;
       this.LoanDisbursementForm.controls['AccType'].setValue('0');
       this.LoanDisbursementForm.controls['AccTypeCode'].setValue('');
+      // this.LoanDisbursementForm.value.AccType = "0";
+      console.log("this i svalue",this.LoanDisbursementForm.value.AccType)
     } else {
       this.chbIsAllAccTypeStatus = false;
-      this.LoanDisbursementForm.get('AccType').enable();
+      // this.LoanDisbursementForm.get('AccType').enable();
     }
   }
 
@@ -676,7 +684,10 @@ export class CsDailyTransactionReportComponent implements OnInit, OnDestroy {
           data.ApplicationDate
         );
         this.spinner.hide();
+        this.storefDate = data.ApplicationDate;
+        this.storetDate = data.ApplicationDate;
       });
+
   }
 
   private setDefaultOptions2(): void {
@@ -739,15 +750,16 @@ export class CsDailyTransactionReportComponent implements OnInit, OnDestroy {
     this.reportModel.Values.push(
       new ReportKeyValue('rbCollection', fValue.rbCollection)
     );
-
+    console.log("Fvalue", fValue)
     this.reportModel.Values.push(
-      new ReportKeyValue('IssueFromDate', fValue.IssueFromDate)
+      new ReportKeyValue('IssueFromDate', this.storefDate)
     );
     this.reportModel.Values.push(
-      new ReportKeyValue('IssueToDate', fValue.IssueToDate)
+      new ReportKeyValue('IssueToDate', this.storetDate)
     );
 
     this.reportModel.Values.push(new ReportKeyValue('AccType', fValue.AccType));
+    console.log("this is pushed value",fValue.AccType)
     this.reportModel.Values.push(
       new ReportKeyValue('Collector', fValue.Collector)
     );
@@ -1060,4 +1072,44 @@ export class CsDailyTransactionReportComponent implements OnInit, OnDestroy {
 
     window.open(iFramePath,"_blank");
   };
+
+    // Date change event
+    // applicationDateChange() {
+    //   var value = this.datepipe.transform(this.LoanDisbursementForm.value.IssueFromDate, 'dd-MM-yyyy');
+    //   var formatedValue = this.aService.convertDateToString(value);
+    //   this.LoanDisbursementForm.value.IssueFromDate = formatedValue;
+    //   var value = this.datepipe.transform(this.LoanDisbursementForm.value.IssueToDate, 'dd-MM-yyyy');
+    //   this.LoanDisbursementForm.value.IssueToDate = this.aService.convertDateToString(value);
+    //   console.log("this is formated from date", formatedValue)
+    //   console.log("fvalue", this.LoanDisbursementForm.value)
+    // }
+    // applicationDateChange2() {
+    //   var value = this.datepipe.transform(this.LoanDisbursementForm.value.IssueToDate, 'dd-MM-yyyy');
+    //   var formatedValue = this.aService.convertDateToString(value);
+    //   this.LoanDisbursementForm.value.IssueToDate = formatedValue;
+    //   var value = this.datepipe.transform(this.LoanDisbursementForm.value.IssueFromDate, 'dd-MM-yyyy');
+    //   this.LoanDisbursementForm.value.IssueFromDate = this.aService.convertDateToString(value);
+    //   console.log("this is formated to date", formatedValue)
+    //   console.log("fvalue", this.LoanDisbursementForm.value)
+    // }
+
+      // Date change event
+  applicationDateChange() {
+    var fv = this.LoanDisbursementForm.value;
+    var value = this.datepipe.transform(fv.IssueFromDate, 'dd-MM-yyyy');
+    var formatedValue = this.aService.convertDateToString(value);
+    this.LoanDisbursementForm.value.IssueFromDate = formatedValue;
+    this.storefDate = formatedValue;
+    console.log(this.LoanDisbursementForm.value);
+    console.log(this.storefDate);
+  }
+  applicationDateChange2() {
+    var fv = this.LoanDisbursementForm.value;
+    var value = this.datepipe.transform(fv.IssueToDate, 'dd-MM-yyyy');
+    var formatedValue = this.aService.convertDateToString(value);
+    this.LoanDisbursementForm.value.IssueToDate = formatedValue;
+    this.storetDate = formatedValue;
+    console.log(this.LoanDisbursementForm.value);
+    console.log(this.storetDate);
+  }
 }
