@@ -23,6 +23,11 @@ import {
 import { UserInfo } from 'src/app/Models/Common.model';
 import { Store, select } from '@ngrx/store';
 import { getUserInfo } from 'src/app/selector/user.selectors';
+import { ReportCommonModel, ReportKeyValue } from 'src/app/Models/report-common.model';
+import { ReportCommonService } from 'src/app/services/report-common.service';
+import { ImageProcessingService } from 'src/app/services/image-processing.service';
+import { ActivatedRoute } from '@angular/router';
+import { environment } from 'src/environments/environment';
 @Component({
   selector: 'app-loan-disbursement',
   templateUrl: './loan-disbursement.component.html',
@@ -36,20 +41,29 @@ export class LoanDisbursementComponent implements OnInit, OnDestroy {
     new LoanDisbursementInputHelp();
   public detailsData: LoanDisbursementDataModel =
     new LoanDisbursementDataModel();
+  private reportModel: ReportCommonModel = new ReportCommonModel();
+  displayIFrame = false;
   public accountViewModel: DisbursementAccountViewModel;
   public accountDetailsData: IDisbursementAccountDetails;
   public Transactions: FormArray;
   public transactionList: IDisbursementTransactionModel[];
   public isDisabled: boolean = false;
+  public PrintFOptFlag:any;
+  public PrintFlag:any;
 
   constructor(
     private fb: FormBuilder,
     private toaster: ToastrService,
     private pService: LoanDisbursementService,
     private spinner: NgxSpinnerService,
-    private store: Store
+    private store: Store,
+    private aService: ReportCommonService,
+    private imageService: ImageProcessingService,
+    private route: ActivatedRoute,
   ) {
     this.accountDetailsData = { Success: true };
+    this.reportModel.ReportName = 'CCULB_rptCSContraTransactionVchLoanDisburse';
+    this.reportModel.Values = [];
   }
 
   ngOnInit(): void {
@@ -93,6 +107,7 @@ export class LoanDisbursementComponent implements OnInit, OnDestroy {
       .GetInputHelp()
       .pipe(takeUntil(this.destroy$))
       .subscribe((data) => {
+        console.log("AllData:",data)
         this.inputHelpData = data;
         this.transactionList = data.Transactions;
         data.Transactions.forEach((x) => {
@@ -374,13 +389,71 @@ export class LoanDisbursementComponent implements OnInit, OnDestroy {
           return;
         }
         alert(data.Message);
-        setTimeout(() => {
-          location.reload();
-        }, 3000);
+        if(this.inputHelpData.PrintFlag==1 && this.inputHelpData.PrintFOptFlag==1)
+        {
+          this.getReportToken();
+        }
+        else{
+          setTimeout(() => {
+            location.reload();
+          }, 1000);
+        }
       });
   }
 
   onCancel(): void {
     location.reload();
   }
+
+
+
+
+  
+  public getReportToken = () => {
+    if (this.loanDisbursementForm.controls['MemberNo'].value == '') {
+      alert('Please Input Member Number!');
+      return;
+    }
+    this.spinner.show();
+    this.setParameter();
+    this.displayIFrame = true;
+    console.log(this.reportModel);
+    this.aService
+      .getReportToken(this.reportModel)
+      .pipe(takeUntil(this.destroy$))
+      .subscribe(
+        (x) => {
+          this.setIframe(x);
+          this.spinner.hide();
+          setTimeout(() => {
+            location.reload();
+          }, 100000);
+        },
+        (err) => {
+          this.spinner.hide();
+        }
+      );
+  };
+  private setParameter(): void {
+    var fValue = this.loanDisbursementForm.value;
+    this.reportModel.Values = [];
+    this.reportModel.ReportName = 'CCULB_rptCSContraTransactionVchLoanDisburse';
+    console.log('PushedVaalue:', fValue.MemberNo);
+    this.reportModel.Values.push(
+      new ReportKeyValue('MemberNo', fValue.MemberNo)
+    );
+    this.reportModel.Values.push(
+      new ReportKeyValue('MemberName', this.detailsData.MemberName)
+    );
+    this.reportModel.Values.push(new ReportKeyValue('VchNo', fValue.VoucherNo));
+    this.reportModel.Values.push(new ReportKeyValue('transactionTypeCode', fValue.TransactionTypeCode));
+
+    
+  }
+
+  private setIframe = (x: any) => {
+    var iFramePath = environment.reportUrl + 'id=' + x.id + '&token=' + x.token;
+    window.open(iFramePath, '_blank');
+
+  };
 }

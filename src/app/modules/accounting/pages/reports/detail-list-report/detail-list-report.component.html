@@ -13,6 +13,7 @@
           formControlName="IssueFromDate1"
           [bsConfig]="{ dateInputFormat: 'DD/MM/YYYY' }"
           autocomplete="off"
+          (ngModelChange)="applicationDateChange()"
         />
       </div>
       <label class="col-md-2 col-form-label">To date:</label>
@@ -25,6 +26,7 @@
           formControlName="IssueToDate1"
           [bsConfig]="{ dateInputFormat: 'DD/MM/YYYY' }"
           autocomplete="off"
+          (ngModelChange)="applicationDateChange2()"
         />
       </div>
     </div>
@@ -146,19 +148,17 @@
     </div>
 
     <div *ngIf="showByOldAC" class="form-group row">
-        <div class="col-md-1">
-            <input
-              type="checkbox"
-              class="form-check-input ml-1 checkbox"
-              style="margin: 0.8rem"
-              name="chbByOldAC"
-              formControlName="chbByOldAC"
-            />
-          </div>
-    
-          <label class="col-md-4 col-form-label"
-            >By Old Account No.</label
-          > 
+      <div class="col-md-1">
+        <input
+          type="checkbox"
+          class="form-check-input ml-1 checkbox"
+          style="margin: 0.8rem"
+          name="chbByOldAC"
+          formControlName="chbByOldAC"
+        />
+      </div>
+
+      <label class="col-md-4 col-form-label">By Old Account No.</label>
     </div>
 
     <div class="buttons">

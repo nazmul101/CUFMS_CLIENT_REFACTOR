@@ -6,6 +6,8 @@ export class LoanDisbursementInputHelp{
     TransactionTypeList: IdDescription[];
     BankList:IdDescription[];
     Transactions: IDisbursementTransactionModel[];
+    PrintFOptFlag:number;
+    PrintFlag:number;
 }
 
 export interface ILoanDisbursementApplication{

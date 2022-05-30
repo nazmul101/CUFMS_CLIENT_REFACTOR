@@ -1,4 +1,4 @@
-import { Component, OnDestroy, OnInit } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import {
   FormArray,
   FormBuilder,
@@ -6,25 +6,31 @@ import {
   FormGroup,
   Validators,
 } from '@angular/forms';
-import { Subject } from 'rxjs';
-import { ToastrService } from 'ngx-toastr';
+import { select, Store } from '@ngrx/store';
 import { NgxSpinnerService } from 'ngx-spinner';
+import { ToastrService } from 'ngx-toastr';
+import { Subject } from 'rxjs';
 import { takeUntil } from 'rxjs/operators';
 import { SelectListFilter } from 'src/app/filters/select-list-filter';
-import { EncashmentService } from 'src/app/services/encashment.service';
+import { UserInfo } from 'src/app/Models/Common.model';
 import {
-  EncashmentInputHelp,
+  ReportCommonModel,
+  ReportKeyValue,
+} from 'src/app/Models/report-common.model';
+import { getUserInfo } from 'src/app/selector/user.selectors';
+import { EncashmentService } from 'src/app/services/encashment.service';
+import { ImageProcessingService } from 'src/app/services/image-processing.service';
+import { ReportCommonService } from 'src/app/services/report-common.service';
+import { environment } from 'src/environments/environment';
+import {
   EncashmentAccountViewModel,
-  EncashmentDataModel,
-  IEncashmentAccountDetails,
   EncashmentCreateModel,
+  EncashmentDataModel,
+  EncashmentInputHelp,
+  IEncashmentAccountDetails,
   IEncashmentTransactionModel,
   OldMemberViewModel,
 } from '../../models/encashment.model';
-import { ImageProcessingService } from 'src/app/services/image-processing.service';
-import { UserInfo } from 'src/app/Models/Common.model';
-import { Store, select } from '@ngrx/store';
-import { getUserInfo } from 'src/app/selector/user.selectors';
 @Component({
   selector: 'app-encashment',
   templateUrl: './encashment.component.html',
@@ -38,6 +44,8 @@ export class EncashmentComponent implements OnInit {
   public accountViewModel: EncashmentAccountViewModel;
   public detailsData: EncashmentDataModel = new EncashmentDataModel();
   public accountDetailsData: IEncashmentAccountDetails;
+  private reportModel: ReportCommonModel = new ReportCommonModel();
+  displayIFrame = false;
   public Transactions: FormArray;
   imageUrl: string = '';
 
@@ -47,9 +55,12 @@ export class EncashmentComponent implements OnInit {
     private pService: EncashmentService,
     private imageService: ImageProcessingService,
     private spinner: NgxSpinnerService,
-    private store: Store
+    private store: Store,
+    private aService: ReportCommonService
   ) {
     this.accountDetailsData = { Success: true };
+    this.reportModel.ReportName = 'CCULB_rptCSContraEncashmentTransactionVchForEncashment';
+    this.reportModel.Values = [];
   }
 
   ngOnInit(): void {
@@ -168,9 +179,9 @@ export class EncashmentComponent implements OnInit {
         this.EncashmentForm.controls['AccTypeClass'].setValue(
           data.AccTypeClass
         );
-        if(this.inputHelpData.ShowOldAccNo){
+        if (this.inputHelpData.ShowOldAccNo) {
           document.getElementById(`OldAccountNo`).focus();
-        }else{
+        } else {
           document.getElementById(`MemberNo`).focus();
         }
       });
@@ -214,18 +225,18 @@ export class EncashmentComponent implements OnInit {
       });
   }
 
-  onEnterOldAccHandler(e: KeyboardEvent){
+  onEnterOldAccHandler(e: KeyboardEvent) {
     if (e.keyCode != 13) return;
-    if(!this.EncashmentForm.controls['OldAccountNo'].value){
-      document.getElementById(`ManualAccountNo`).focus()
+    if (!this.EncashmentForm.controls['OldAccountNo'].value) {
+      document.getElementById(`ManualAccountNo`).focus();
       return;
     }
   }
 
-  onEnterManualAccHandler(e: KeyboardEvent){
+  onEnterManualAccHandler(e: KeyboardEvent) {
     if (e.keyCode != 13) return;
-    if(!this.EncashmentForm.controls['ManualAccountNo'].value){
-      document.getElementById(`MemberNo`).focus()
+    if (!this.EncashmentForm.controls['ManualAccountNo'].value) {
+      document.getElementById(`MemberNo`).focus();
       return;
     }
   }
@@ -243,7 +254,8 @@ export class EncashmentComponent implements OnInit {
           this.EncashmentForm.controls['MemberNo'].setValue('');
           return;
         }
-        if(!data.HasMultipleAccount) document.getElementById(`VoucherNo`).focus();
+        if (!data.HasMultipleAccount)
+          document.getElementById(`VoucherNo`).focus();
         this.detailsData = data;
         this.ViewImage();
         this.accountDetailsData = data.AccountDetails;
@@ -255,7 +267,7 @@ export class EncashmentComponent implements OnInit {
           data.AccountDetails.OldAccountNo
         );
       });
-      }
+  }
 
   onAccountNoSelect(value: string): void {
     var fValue = this.getFormValue();
@@ -295,7 +307,7 @@ export class EncashmentComponent implements OnInit {
           alert(data.Message);
           return;
         }
-        document.getElementById(`TransactionTypeCode`).focus()
+        document.getElementById(`TransactionTypeCode`).focus();
       });
   }
 
@@ -314,8 +326,8 @@ export class EncashmentComponent implements OnInit {
     fValue.MemRegNo = this.detailsData.MemRegNo;
     fValue.MemSubRegNo = this.detailsData.MemSubRegNo;
     fValue.MemColCode = this.detailsData.MemColCode;
-    if (fValue.TransactionTypeCode == 48){
-      setTimeout(()=> document.getElementById(`BankChequeNo`).focus(),100)
+    if (fValue.TransactionTypeCode == 48) {
+      setTimeout(() => document.getElementById(`BankChequeNo`).focus(), 100);
       return;
     }
     this.spinner.show();
@@ -333,15 +345,20 @@ export class EncashmentComponent implements OnInit {
         this.ReloadTransactions(data.Transactions);
       });
   }
-  
-  onCheckHandler(){
+
+  onCheckHandler() {
     document.getElementById(`BankCode`).focus();
   }
 
-  onBankChange(value:number):void{
-    var item= new SelectListFilter().getItem(this.inputHelpData.BankList,value);
-    this.EncashmentForm.controls['BankId'].setValue(item!=null?item.Id:0);
-    this.EncashmentForm.controls['BankCode'].setValue(item!=null?item.Id.toString():'');
+  onBankChange(value: number): void {
+    var item = new SelectListFilter().getItem(
+      this.inputHelpData.BankList,
+      value
+    );
+    this.EncashmentForm.controls['BankId'].setValue(item != null ? item.Id : 0);
+    this.EncashmentForm.controls['BankCode'].setValue(
+      item != null ? item.Id.toString() : ''
+    );
     var fValue = this.getFormValue();
     fValue.MemRegNo = this.detailsData.MemRegNo;
     fValue.MemSubRegNo = this.detailsData.MemSubRegNo;
@@ -400,9 +417,16 @@ export class EncashmentComponent implements OnInit {
           return;
         }
         alert(data.Message);
-        setTimeout(() => {
-          location.reload();
-        }, 3000);
+        if (
+          this.inputHelpData.PrintFlag == 1 &&
+          this.inputHelpData.PrintFOptFlag == 1
+        ) {
+          this.getReportToken();
+        } else {
+          setTimeout(() => {
+            location.reload();
+          }, 3000);
+        }
       });
   }
 
@@ -420,4 +444,51 @@ export class EncashmentComponent implements OnInit {
   hideImageModal() {
     this.imageUrl = '';
   }
+
+  public getReportToken = () => {
+    if (this.EncashmentForm.controls['MemberNo'].value == '') {
+      alert('Please Input Member Number!');
+      return;
+    }
+    this.spinner.show();
+    this.setParameter();
+    this.displayIFrame = true;
+    console.log(this.reportModel);
+    this.aService
+      .getReportToken(this.reportModel)
+      .pipe(takeUntil(this.destroy$))
+      .subscribe(
+        (x) => {
+          this.setIframe(x);
+          this.spinner.hide();
+          setTimeout(() => {
+            location.reload();
+          }, 10000);
+        },
+        (err) => {
+          this.spinner.hide();
+        }
+      );
+  };
+  private setParameter(): void {
+    var fValue = this.EncashmentForm.value;
+    this.reportModel.Values = [];
+    this.reportModel.ReportName = 'CCULB_rptCSContraEncashmentTransactionVchForEncashment';
+    console.log('PushedVaalue:', fValue.MemberNo);
+    this.reportModel.Values.push(
+      new ReportKeyValue('MemberNo', fValue.MemberNo)
+    );
+    this.reportModel.Values.push(
+      new ReportKeyValue('MemberName', this.detailsData.MemberName)
+    );
+    this.reportModel.Values.push(new ReportKeyValue('VchNo', fValue.VoucherNo));
+    this.reportModel.Values.push(
+      new ReportKeyValue('TransactionTypeCode', fValue.TransactionTypeCode)
+    );
+  }
+
+  private setIframe = (x: any) => {
+    var iFramePath = environment.reportUrl + 'id=' + x.id + '&token=' + x.token;
+    window.open(iFramePath, '_blank');
+  };
 }

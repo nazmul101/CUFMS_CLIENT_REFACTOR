@@ -184,8 +184,6 @@ export class PaymentTransactionWithdrawalComponent
       .subscribe((data) => {
 
         this.viewData = data;
-        this.PrintFlag=this.viewData.PrintFlag;
-        this.PrintFOptFlag=this.viewData.PrintFOptFlag;
         data.Transactions.forEach((x) => {
           this.addItem(x);
         });
@@ -464,9 +462,14 @@ export class PaymentTransactionWithdrawalComponent
             return;
           }
           alert(data.Message);
-          if(this.PrintFlag==1 && this.PrintFOptFlag==1)
+          if(this.viewData.PrintFlag==1 && this.viewData.PrintFOptFlag==1)
           {
             this.getReportToken();
+          }
+          else{
+            setTimeout(() => {
+              location.reload();
+            }, 1000);
           }
 
         });
