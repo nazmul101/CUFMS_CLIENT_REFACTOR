@@ -29,8 +29,10 @@ import { UserModule, UserInfo } from 'src/app/Models/Common.model';
   styleUrls: ['./cs-voucher-wise-transaction-report.component.css'],
 })
 export class CsVoucherWiseTransactionReportComponent
-  implements OnInit, OnDestroy {
-  public inputHelpData: LoanReceivedReportInputHelp = new LoanReceivedReportInputHelp();
+  implements OnInit, OnDestroy
+{
+  public inputHelpData: LoanReceivedReportInputHelp =
+    new LoanReceivedReportInputHelp();
   UserData: UserInfo;
   public accTypeClassData: AccClassDetails = new AccClassDetails();
   private destroy$: Subject<void> = new Subject<void>();
@@ -46,6 +48,8 @@ export class CsVoucherWiseTransactionReportComponent
   IsTellerDisabled: any;
 
   CsVchWiseTransactionReportForm: FormGroup;
+  storefDate: any;
+  storetDate: any;
 
   constructor(
     private spinner: NgxSpinnerService,
@@ -146,6 +150,8 @@ export class CsVoucherWiseTransactionReportComponent
           data.ApplicationDate
         );
         this.spinner.hide();
+        this.storefDate = data.ApplicationDate;
+        this.storetDate = data.ApplicationDate;
       });
   }
 
@@ -166,9 +172,8 @@ export class CsVoucherWiseTransactionReportComponent
   }
 
   onChangeCollectorCode(event: any) {
-    let CollectorCodeId = this.CsVchWiseTransactionReportForm.controls[
-      'CollectorCode'
-    ].value;
+    let CollectorCodeId =
+      this.CsVchWiseTransactionReportForm.controls['CollectorCode'].value;
     console.log(CollectorCodeId);
     if (CollectorCodeId) {
       this.CsVchWiseTransactionReportForm.patchValue({
@@ -198,8 +203,8 @@ export class CsVoucherWiseTransactionReportComponent
   }
 
   onChangeCollector(event: any) {
-    let CollectorId = this.CsVchWiseTransactionReportForm.controls['Collector']
-      .value;
+    let CollectorId =
+      this.CsVchWiseTransactionReportForm.controls['Collector'].value;
     console.log(CollectorId);
     if (CollectorId) {
       this.CsVchWiseTransactionReportForm.patchValue({
@@ -222,9 +227,8 @@ export class CsVoucherWiseTransactionReportComponent
     }
   }
   onChangeTellerCode(event: any) {
-    let TellerCodeId = this.CsVchWiseTransactionReportForm.controls[
-      'TellerCode'
-    ].value;
+    let TellerCodeId =
+      this.CsVchWiseTransactionReportForm.controls['TellerCode'].value;
     console.log(TellerCodeId);
     if (TellerCodeId) {
       this.CsVchWiseTransactionReportForm.patchValue({
@@ -291,10 +295,10 @@ export class CsVoucherWiseTransactionReportComponent
     );
 
     this.reportModel.Values.push(
-      new ReportKeyValue('IssueFromDate', fValue.IssueFromDate)
+      new ReportKeyValue('IssueFromDate', this.storefDate)
     );
     this.reportModel.Values.push(
-      new ReportKeyValue('IssueToDate', fValue.IssueToDate)
+      new ReportKeyValue('IssueToDate', this.storetDate)
     );
 
     //start Collector
@@ -386,6 +390,44 @@ export class CsVoucherWiseTransactionReportComponent
   private setIframe = (x: any) => {
     var iFramePath = environment.reportUrl + 'id=' + x.id + '&token=' + x.token;
 
-    window.open(iFramePath,"_blank");
+    window.open(iFramePath, '_blank');
   };
+
+  // Date change event
+  // applicationDateChange() {
+  //   var value = this.datepipe.transform(this.CsVchWiseTransactionReportForm.value.IssueFromDate, 'dd-MM-yyyy');
+  //   var formatedValue = this.aService.convertDateToString(value);
+  //   this.CsVchWiseTransactionReportForm.value.IssueFromDate = formatedValue;
+  //   var value = this.datepipe.transform(this.CsVchWiseTransactionReportForm.value.IssueToDate, 'dd-MM-yyyy');
+  //   this.CsVchWiseTransactionReportForm.value.IssueToDate = this.aService.convertDateToString(value);
+  //   console.log("this is formated from date", formatedValue)
+  //   console.log("fvalue", this.CsVchWiseTransactionReportForm.value)
+  // }
+  // applicationDateChange2() {
+  //   var value = this.datepipe.transform(this.CsVchWiseTransactionReportForm.value.IssueToDate, 'dd-MM-yyyy');
+  //   var formatedValue = this.aService.convertDateToString(value);
+  //   this.CsVchWiseTransactionReportForm.value.IssueToDate = formatedValue;
+  //   var value = this.datepipe.transform(this.CsVchWiseTransactionReportForm.value.IssueFromDate, 'dd-MM-yyyy');
+  //   this.CsVchWiseTransactionReportForm.value.IssueFromDate = this.aService.convertDateToString(value);
+  //   console.log("this is formated to date", formatedValue)
+  //   console.log("fvalue", this.CsVchWiseTransactionReportForm.value)
+  // }
+  applicationDateChange() {
+    var fv = this.CsVchWiseTransactionReportForm.value;
+    var value = this.datepipe.transform(fv.IssueFromDate, 'dd-MM-yyyy');
+    var formatedValue = this.aService.convertDateToString(value);
+    this.CsVchWiseTransactionReportForm.value.IssueFromDate = formatedValue;
+    this.storefDate = formatedValue;
+    console.log(this.CsVchWiseTransactionReportForm.value);
+    console.log(this.storefDate);
+  }
+  applicationDateChange2() {
+    var fv = this.CsVchWiseTransactionReportForm.value;
+    var value = this.datepipe.transform(fv.IssueToDate, 'dd-MM-yyyy');
+    var formatedValue = this.aService.convertDateToString(value);
+    this.CsVchWiseTransactionReportForm.value.IssueToDate = formatedValue;
+    this.storetDate = formatedValue;
+    console.log(this.CsVchWiseTransactionReportForm.value);
+    console.log(this.storetDate);
+  }
 }
