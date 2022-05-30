@@ -79,6 +79,24 @@
       </tr>
     </table>
   </div>
+  <div *ngIf="RevAccList?.length > 0" class="mx-auto mt-1 col-md-8 set-height">
+    <table id="Data">
+      <tr>
+        <th>Mem.No</th>
+        <th>AccNo</th>
+        <th>Name</th>
+        <th>Description</th>
+        <th>Amount</th>
+      </tr>
+      <tr *ngFor="let item of RevAccList">
+        <td>{{ item.MemNo }}</td>
+        <td>{{ item.AccNo }}</td>
+        <td>{{ item.MemName }}</td>
+        <td>{{ item.TrnDesc }}</td>
+        <td>{{ item.GLAmount }}</td>
+      </tr>
+    </table>
+  </div>
   <div *ngIf="accInfoList?.MemberList?.length > 0" class="mx-auto mt-1 mt-5 col-md-2 set-height">
     <table id="Data">
       <tr>
