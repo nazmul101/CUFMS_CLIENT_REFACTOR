@@ -103,8 +103,6 @@ export class TransferDepositComponent implements OnInit, OnDestroy {
       .subscribe((data) => {
         console.log('AllData:', data);
         this.inputHelpData = data;
-        this.PrintFlag = this.inputHelpData.PrintFlag;
-        this.PrintFOptFlag = this.inputHelpData.PrintFOptFlag;
         data.DepositTransactions.forEach((x) => {
           this.addItem(x);
         });
@@ -297,8 +295,13 @@ export class TransferDepositComponent implements OnInit, OnDestroy {
           return;
         }
         alert(data.Message);
-        if (this.PrintFlag == 1 && this.PrintFOptFlag == 1) {
+        if (this.inputHelpData.PrintFlag == 1 && this.inputHelpData.PrintFOptFlag == 1) {
           this.getReportToken();
+        }
+        else{
+          setTimeout(() => {
+            location.reload();
+          }, 1000);
         }
         //location.reload();
       });

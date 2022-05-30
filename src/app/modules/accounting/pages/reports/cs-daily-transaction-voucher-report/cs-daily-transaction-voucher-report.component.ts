@@ -107,7 +107,7 @@ export class CsDailyTransactionVoucherReportComponent implements OnInit {
     return [day, mnth, date.getFullYear()].join('/');
   }
 
-  onChangeVchNo() {
+  onChangeVchNo(): any {
     this.processDate = this.CSTransactionVchForm.controls['ProcessDate'].value;
     this.processDate =
       typeof this.CSTransactionVchForm.value.ProcessDate == 'string'
@@ -152,21 +152,18 @@ export class CsDailyTransactionVoucherReportComponent implements OnInit {
     } else {
       this.vchFlag = '0';
     }
-    let vchInfoModel=
-    {
+    let vchInfoModel = {
       VchNo: this.vchNo,
-      VchFlag:this.vchFlag,
+      VchFlag: this.vchFlag,
       ProcessDate: this.processDate,
       ApplicationDate: this.applicationDate,
-      GlCashCode:this.glCashCode,
-      DdlValue:this.ddlValue
-    }
+      GlCashCode: this.glCashCode,
+      DdlValue: this.ddlValue,
+    };
 
     this.spinner.show();
     this.dailyCsTransactionVoucherService
-      .GetVchInfo(
-        vchInfoModel
-      )
+      .GetVchInfo(vchInfoModel)
       .pipe(first())
       .subscribe(
         (x: any) => {
@@ -177,17 +174,20 @@ export class CsDailyTransactionVoucherReportComponent implements OnInit {
           if (this.ddlValue == '99') {
             if (this.VoucherInfoData.VchNo == null) {
               alert('Voucher Is not Available!!!');
-              return;
+              return false;
+            } else {
+              this.setParameter();
+              return true;
             }
           } else {
-            if (this.VoucherInfoData.Success == false) {
+            if (!this.VoucherInfoData.Success) {
               alert('Data Is Not Available To Print!!!');
+              return false;
+            } else {
+              this.setParameter();
+              return true;
             }
           }
-
-          console.log(this.VoucherDetailsList);
-          console.log(this.VoucherDetailsList.MemNo);
-          this.setParameter();
         },
         (err) => {
           this.spinner.hide();
@@ -346,7 +346,8 @@ export class CsDailyTransactionVoucherReportComponent implements OnInit {
       }
     }
 
-    this.onChangeVchNo();
+    //this.onChangeVchNo();
+    if (!this.onChangeVchNo()) return;
     this.spinner.show();
 
     this.displayIFrame = true;

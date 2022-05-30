@@ -105,8 +105,6 @@ export class MemberDepositQueryComponent implements OnInit, OnDestroy {
       .pipe(takeUntil(this.destroy$))
       .subscribe((data) => {
         console.log("All Data:",data)
-        this.inputHelpData = data;
-        this.PrintFlag=this.inputHelpData.PrintFlag;
         this.PrintFOptFlag=this.inputHelpData.PrintFOptFlag;
         this.spinner.hide();
       });
@@ -301,9 +299,14 @@ export class MemberDepositQueryComponent implements OnInit, OnDestroy {
           return;
         }
         alert(data.Message);
-        if(this.PrintFlag==1 && this.PrintFOptFlag==1)
+        if(this.inputHelpData.PrintFlag==1 && this.inputHelpData.PrintFOptFlag==1)
         {
           this.getReportToken();
+        }
+        else{
+          setTimeout(() => {
+            location.reload();
+          }, 1000);
         }
 
       });
