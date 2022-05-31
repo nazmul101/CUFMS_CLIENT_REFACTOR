@@ -26,9 +26,10 @@
           id="MemNo"
           formControlName="MemNo"
           name="MemNo"
-          (focusout)="onChangeMemNo($event)"
+          (focusout)="onChangeMemNo()"
         />
       </div>
+      <label class="col-md-3" >{{this.MemberName}}</label>
 
     </div>
 
@@ -65,6 +66,30 @@
     </div>
 
 
+
+
+
+
+    <div class="form-group row" *ngIf="AccNoShow">
+      <div class="col-md-1 col-form-label">
+
+      </div>
+      <label class="col-md-3 col-form-label">Account No:</label>
+      <div class="col-md-3">
+        <input
+          type="text"
+          class="form-control"
+          id="AccNo"
+          formControlName="AccNumber"
+          name="AccNo"
+      
+        />
+      </div>
+
+    </div>
+
+
+
     <div class="form-group row">
       <div class="col-md-1">
         <input
@@ -87,6 +112,7 @@
           formControlName="IssueFromDate"
           [bsConfig]="{ dateInputFormat: 'DD/MM/YYYY' }"
           autocomplete="off"
+          (ngModelChange)="applicationDateChange()"
         />
       </div>
 
@@ -100,6 +126,7 @@
         formControlName="IssueToDate"
         [bsConfig]="{ dateInputFormat: 'DD/MM/YYYY' }"
         autocomplete="off"
+        (ngModelChange)="applicationDateChange2()"
       />
     </div>
 

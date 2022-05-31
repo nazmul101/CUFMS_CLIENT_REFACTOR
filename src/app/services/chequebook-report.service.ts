@@ -45,4 +45,13 @@ export class ChequeBookReportService {
       )
     );
   }
+
+
+  public GetMemName(data:any){
+    return this.httpClient.get(createUrl(`Reports/ChequeBookReport/GetMemName?memNo=`+data));
+  }
+  public getAccountInfo(data:any,data2:any){
+    return this.httpClient.get(createUrl(`Reports/ChequeBookReport/GetAccInfo?accType=`+data+`&memNo=`+data2));
+  }
+
 }
