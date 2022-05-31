@@ -104,7 +104,7 @@ export class InoperativeOperativeAccountReportComponent implements OnInit {
           this.pageLoadModel.ToDate
         );
         this.storefDate = this.pageLoadModel.FromDate;
-        this.storetDate = this.pageLoadModel.ToDate;
+        this.storetDate = this.pageLoadModel.ToDate; 
       });
 
 
