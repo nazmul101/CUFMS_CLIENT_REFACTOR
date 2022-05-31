@@ -45,6 +45,8 @@ export class PersonnalLedgerComponent implements OnInit {
   checkDataList: any[] = [];
   notCheckDataList: any[] = [];
   MemName: any;
+  storefDate: any;
+  storetDate: any;
 
   checkedFilterArray: any[] = [];
   notCheckedFilterArray: any[] = [];
@@ -100,6 +102,9 @@ export class PersonnalLedgerComponent implements OnInit {
         this.PersonalLedgerForm.controls['IssueToDate'].setValue(
           this.pageLoadModel.ToDate
         );
+
+        this.storefDate = this.pageLoadModel.FromDate;
+        this.storetDate = this.pageLoadModel.ToDate;
       });
   }
   public MemberNoChange() {
@@ -113,7 +118,7 @@ export class PersonnalLedgerComponent implements OnInit {
         this.checkDataList = data.CheckBoxSelectTable;
         this.notCheckDataList = data.CheckBoxNotSelectTable;
         this.MemName = data.MemberName;
-        console.log('MemName:', this.MemName);
+        console.log('MemName:', this.notCheckDataList);
       });
   }
 
@@ -125,26 +130,53 @@ export class PersonnalLedgerComponent implements OnInit {
     }
   }
   public changeCheck(index: any, data: any) {
-    console.log(this.notCheckDataList);
-    console.log('Length:', this.notCheckedFilterArray.length);
-    if (this.notCheckedFilterArray.length > 2) {
+    console.log('========', data, data.CheckBox);
+    if (this.notCheckedFilterArray.length > 2 && data.CheckBox != 1) {
+      this.notCheckDataList[index].CheckBox = false;
       alert('You cannot Checked More than Three!');
       return;
     }
-
     if (this.notCheckedFilterArray.find((x) => x.Index == index)) {
       this.notCheckedFilterArray = this.notCheckedFilterArray.filter(
         (x) => x.Index != index
       );
     } else {
       data.Index = index;
+      data.CheckBox = 1;
       this.notCheckedFilterArray.push(data);
+      console.log(
+        '========this.notCheckedFilterArray',
+        this.notCheckedFilterArray
+      );
     }
+  }
 
-    console.log('index:', index);
-    console.log('data:', data);
+  checkItem(item: any) {
+    if (this.notCheckedFilterArray?.find((x) => x.AccNo === item.AccNo)) {
+      console.log('Item---', item);
+      return 1;
+    }
+    return 0;
+  }
 
-    console.log('Array:', this.notCheckedFilterArray);
+  // Date change event
+  applicationDateChange() {
+    var fv = this.PersonalLedgerForm.value;
+    var value = this.datepipe.transform(fv.IssueFromDate, 'dd-MM-yyyy');
+    var formatedValue = this.aService.convertDateToString(value);
+    this.PersonalLedgerForm.value.IssueFromDate = formatedValue;
+    this.storefDate = formatedValue;
+    console.log(this.PersonalLedgerForm.value);
+    console.log(this.storefDate);
+  }
+  applicationDateChange2() {
+    var fv = this.PersonalLedgerForm.value;
+    var value = this.datepipe.transform(fv.IssueToDate, 'dd-MM-yyyy');
+    var formatedValue = this.aService.convertDateToString(value);
+    this.PersonalLedgerForm.value.IssueToDate = formatedValue;
+    this.storetDate = formatedValue;
+    console.log(this.PersonalLedgerForm.value);
+    console.log(this.storetDate);
   }
 
   public getReportToken = () => {
@@ -178,8 +210,8 @@ export class PersonnalLedgerComponent implements OnInit {
     this.reportModel.Values = [];
 
     this.reportModel.Values.push(
-      new ReportKeyValue('fDate', fValue.IssueFromDate),
-      new ReportKeyValue('tDate', fValue.IssueToDate),
+      new ReportKeyValue('fDate', this.storefDate),
+      new ReportKeyValue('tDate', this.storetDate),
       new ReportKeyValue('MemNo', fValue.MemberNoInput)
     );
     // for(var index in this.notCheckedFilterArray)
