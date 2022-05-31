@@ -320,12 +320,12 @@ export class TransferDepositComponent implements OnInit, OnDestroy {
       .getReportToken(this.reportModel)
       .pipe(takeUntil(this.destroy$))
       .subscribe(
-        (x) => {
-          this.setIframe(x);
+       async (x) => {
+         await this.setIframe(x);
           this.spinner.hide();
           setTimeout(() => {
             location.reload();
-          }, 10000);
+          }, 1000);
         },
         (err) => {
           this.spinner.hide();
