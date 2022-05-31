@@ -59,6 +59,8 @@ export class JournalReportComponent implements OnInit, OnDestroy {
   IsGenderDisabled: any;
   IsNormalTransactionDisabled: any;
   IsVchNoDisabled: any;
+  storefDate: any;
+  storetDate: any;
 
   LoanDisbursementForm: FormGroup;
 
@@ -444,6 +446,8 @@ export class JournalReportComponent implements OnInit, OnDestroy {
         this.LoanDisbursementForm.controls['IssueToDate'].setValue(
           data.ApplicationDate
         );
+        this.storefDate = data.ApplicationDate;
+        this.storetDate = data.ApplicationDate;
         this.spinner.hide();
       });
   }
@@ -502,10 +506,10 @@ export class JournalReportComponent implements OnInit, OnDestroy {
     );
 
     this.reportModel.Values.push(
-      new ReportKeyValue('IssueFromDate', fValue.IssueFromDate)
+      new ReportKeyValue('IssueFromDate', this.storefDate)
     );
     this.reportModel.Values.push(
-      new ReportKeyValue('IssueToDate', fValue.IssueToDate)
+      new ReportKeyValue('IssueToDate', this.storetDate)
     );
 
     this.reportModel.Values.push(new ReportKeyValue('GLCode', fValue.AccType));
@@ -734,4 +738,23 @@ export class JournalReportComponent implements OnInit, OnDestroy {
     var iFramePath = environment.reportUrl + 'id=' + x.id + '&token=' + x.token;
     window.open(iFramePath, '_blank');
   };
+
+  applicationDateChange() {
+    var fv = this.LoanDisbursementForm.value;
+    var value = this.datepipe.transform(fv.IssueFromDate, 'dd-MM-yyyy');
+    var formatedValue = this.aService.convertDateToString(value);
+    this.LoanDisbursementForm.value.IssueFromDate = formatedValue;
+    this.storefDate = formatedValue;
+    console.log(this.LoanDisbursementForm.value);
+    console.log(this.storefDate);
+  }
+  applicationDateChange2() {
+    var fv = this.LoanDisbursementForm.value;
+    var value = this.datepipe.transform(fv.IssueToDate, 'dd-MM-yyyy');
+    var formatedValue = this.aService.convertDateToString(value);
+    this.LoanDisbursementForm.value.IssueToDate = formatedValue;
+    this.storetDate = formatedValue;
+    console.log(this.LoanDisbursementForm.value);
+    console.log(this.storetDate);
+  }
 }

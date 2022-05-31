@@ -32,7 +32,7 @@
 
       <div class="col-md-5">
         <select
-          disabled="IsBranchDisabled"
+          [attr.disabled]="ReceivedPaymentRegisterByUnitForm.value.IsAllBranch ? '' : null"
           class="form-control pt-0"
           formControlName="Branch"
           (change)="onChangeBranch($event)"
@@ -75,7 +75,7 @@
 
       <div class="col-md-5">
         <select
-          disabled="IsTellerDisabled"
+          [attr.disabled]="ReceivedPaymentRegisterByUnitForm.value.IsAllTeller ? '' : null"
           class="form-control pt-0"
           formControlName="Teller"
           (change)="onChangeTeller($event)"
@@ -118,6 +118,7 @@
 
       <div class="col-md-5">
         <select
+          [attr.disabled]="ReceivedPaymentRegisterByUnitForm.value.IsAllTrn ? '' : null"
           disabled="IsTrnDisabled"
           class="form-control pt-0"
           formControlName="Trn"
@@ -145,6 +146,7 @@
           formControlName="IssueFromDate"
           [bsConfig]="{ dateInputFormat: 'DD/MM/YYYY' }"
           autocomplete="off"
+          (ngModelChange)="applicationDateChange()"
         />
       </div>
       <label class="col-md-2 col-form-label">To date:</label>
@@ -157,6 +159,7 @@
           formControlName="IssueToDate"
           [bsConfig]="{ dateInputFormat: 'DD/MM/YYYY' }"
           autocomplete="off"
+          (ngModelChange)="applicationDateChange2()"
         />
       </div>
     </div>
