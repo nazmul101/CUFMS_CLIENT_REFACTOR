@@ -81,6 +81,8 @@ export class AuditReportsComponent implements OnInit {
   AllFieldDescriptionValue: any;
   AllMemberDescriptionValue: any;
   AllAccDescriptionValue: any;
+  storefDate:any;
+  storetDate:any;
 
   AuditReportsForm: FormGroup;
 
@@ -138,7 +140,10 @@ export class AuditReportsComponent implements OnInit {
         this.AuditReportsForm.controls['IssueToDate'].setValue(
           this.GetInputHelpData.FromDate
         );
+        this.storefDate = this.GetInputHelpData.FromDate;
+        this.storetDate = this.GetInputHelpData.FromDate;
       });
+
   }
 
   public RadioButtonValue(e) {
@@ -381,14 +386,14 @@ export class AuditReportsComponent implements OnInit {
     this.reportModel.ReportName = 'CCULB_rptAuditReport';
 
     this.reportModel.Values.push(
-      new ReportKeyValue('fDate', fValue.IssueFromDate)
+      new ReportKeyValue('fDate', this.storefDate)
     );
     this.reportModel.Values.push(
-      new ReportKeyValue('tDate', fValue.IssueToDate)
+      new ReportKeyValue('tDate', this.storetDate)
     );
 
     this.reportModel.Values.push(
-      new ReportKeyValue('tDate', fValue.IssueToDate)
+      new ReportKeyValue('tDate', this.storetDate)
     );
 
     if (this.chbIsAllUserTypeStatus == true) {
@@ -461,4 +466,23 @@ export class AuditReportsComponent implements OnInit {
   exitPage() {
     this.router.navigate(['accounting/']);
   }
+  applicationDateChange() {
+    var fv = this.AuditReportsForm.value;
+    var value = this.datepipe.transform(fv.IssueFromDate, 'dd-MM-yyyy');
+    var formatedValue = this.aService.convertDateToString(value);
+    this.AuditReportsForm.value.IssueFromDate = formatedValue;
+    this.storefDate = formatedValue;
+    console.log(this.AuditReportsForm.value);
+    console.log(this.storefDate);
+  }
+  applicationDateChange2() {
+    var fv = this.AuditReportsForm.value;
+    var value = this.datepipe.transform(fv.IssueToDate, 'dd-MM-yyyy');
+    var formatedValue = this.aService.convertDateToString(value);
+    this.AuditReportsForm.value.IssueToDate = formatedValue;
+    this.storetDate = formatedValue;
+    console.log(this.AuditReportsForm.value);
+    console.log(this.storetDate);
+  }
+
 }

@@ -63,6 +63,7 @@
 
       <div class="col-md-5">
         <select
+          [attr.disabled]="LoanDisbRecoveryAnalysisForm.value.IsAllCollector ? '' : null"
           disabled="IsCollectorDisabled"
           class="form-control pt-0"
           formControlName="Collector"
@@ -90,6 +91,7 @@
           formControlName="IssueFromDate1"
           [bsConfig]="{ dateInputFormat: 'DD/MM/YYYY' }"
           autocomplete="off"
+          (ngModelChange)="applicationDateChange()"
         />
       </div>
       <label class="col-md-2 col-form-label">To date:</label>
@@ -102,6 +104,7 @@
           formControlName="IssueToDate1"
           [bsConfig]="{ dateInputFormat: 'DD/MM/YYYY' }"
           autocomplete="off"
+          (ngModelChange)="applicationDateChange2()"
         />
       </div>
     </div>
@@ -117,12 +120,13 @@
           formControlName="IssueFromDate"
           [bsConfig]="{ dateInputFormat: 'DD/MM/YYYY' }"
           autocomplete="off"
+          (ngModelChange)="asGoOnDateChange()"
         />
       </div>
     </div>
 
     <div class="buttons">
-      <button class="btn btn-success" (click)="getReportToken()">Print</button>
+      <button class="btn btn-success ml-5" (click)="getReportToken()">Print</button>
     </div>
   </form>
   <!-- grid table start *ngIf="AccTypeGridInfo.length != 0 && gridCheck" -->

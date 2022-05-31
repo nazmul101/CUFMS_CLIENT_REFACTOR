@@ -103,9 +103,10 @@ export class InoperativeOperativeAccountReportComponent implements OnInit {
         this.InoperativeOperativeForm.controls['IssueToDate'].setValue(
           this.pageLoadModel.ToDate
         );
+        this.storefDate = this.pageLoadModel.FromDate;
+        this.storetDate = this.pageLoadModel.ToDate;
       });
-    this.storefDate = this.pageLoadModel.FromDate;
-    this.storetDate = this.pageLoadModel.ToDate;
+
 
     this.InoperativeOperativeForm.get('CollectorCodeDdl').disable();
     this.InoperativeOperativeForm.get('AllGroupDdl').disable();

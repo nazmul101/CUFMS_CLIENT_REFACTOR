@@ -1,296 +1,284 @@
 <app-accounting-wrapper>
-    <form
-      [formGroup]="CsLoanApplicationForm"
-      class="mx-auto border col-md-7 pb-2"
-    >
-      <p class="bg-dark title">Loan Application List</p>
+  <form
+    [formGroup]="CsLoanApplicationForm"
+    class="mx-auto border col-md-7 pb-2"
+  >
+    <p class="bg-dark title">Loan Application List</p>
 
-
-      <div class="form-group row">
-        <div class="col-md-1">
-            <input
-              [(ngModel)]="chbIsAllAccTypeStatus"
-              (ngModelChange)="checkIsshowHideTypeValue($event)"
-              class="form-check-input ml-1 checkbox"
-              style="margin: 0.8rem"
-              type="checkbox"
-              id="IsAllAccTypeCheckbox"
-              formControlName="IsAllAccType"
-            />
-          </div>
-
-          <label class="col-md-3 col-form-label">All Account Type</label>
-          <div class="col-md-3">
-            <input
-              type="text"
-              class="form-control"
-              id="AccTypeCode"
-              formControlName="AccTypeCode"
-              name="AccTypeCode"
-              (focusout)="AccCode()"
-            />
-          </div>
-    
-          <div class="col-md-5">
-            <select
-              disabled="IsAccTypeDisabled"
-              class="form-control"
-              formControlName="AccDDL"
-              (change)="AccCodeDDL()"
-            >
-              <option value="0">-Select-</option>
-              <option
-                *ngFor="let item of GetInputHelpData.AllAccDropdown"
-                [value]="item.Id"
-              >
-                {{ item.Description }}
-              </option>
-            </select>
-          </div>
+    <div class="form-group row">
+      <div class="col-md-1">
+        <input
+          [(ngModel)]="chbIsAllAccTypeStatus"
+          (ngModelChange)="checkIsshowHideTypeValue($event)"
+          class="form-check-input ml-1 checkbox"
+          style="margin: 0.8rem"
+          type="checkbox"
+          id="IsAllAccTypeCheckbox"
+          formControlName="IsAllAccType"
+        />
       </div>
 
-
-      <div class="form-group row">
-        <div class="col-md-1">
-            <input
-              [(ngModel)]="chbIsAllMemberTypeStatus"
-              (ngModelChange)="checkIsshowHideTypeValue($event)"
-              class="form-check-input ml-1 checkbox"
-              style="margin: 0.8rem"
-              type="checkbox"
-              id="IsAllMemberType"
-              formControlName="IsAllMemberType"
-            />
-          </div>
-
-          <label class="col-md-3 col-form-label"> All Member No</label>
-          <div class="col-md-3">
-            <input
-             disabled="IsMemberTypeDisabled"
-              type="text"
-              class="form-control"
-              id="MemTypeCodeFrom"
-              formControlName="MemTypeCodeFrom"
-              name="MemTypeCodeFrom"
-            />
-          </div>
-    
-          <label class="col-md-2 col-form-label"> To  </label>
-          <div class="col-md-3">
-            <input
-             disabled="IsMemberTypeDisabled"
-              type="text"
-              class="form-control"
-              id="MemTypeCodeTo"
-              formControlName="MemTypeCodeTo"
-              name="MemTypeCodeTo"
-            />
-          </div>
-
+      <label class="col-md-3 col-form-label">All Account Type</label>
+      <div class="col-md-3">
+        <input
+          type="text"
+          class="form-control"
+          id="AccTypeCode"
+          formControlName="AccTypeCode"
+          name="AccTypeCode"
+          (focusout)="AccCode()"
+        />
       </div>
 
+      <div class="col-md-5">
+        <select
+          disabled="IsAccTypeDisabled"
+          class="form-control"
+          formControlName="AccDDL"
+          (change)="AccCodeDDL()"
+        >
+          <option value="0">-Select-</option>
+          <option
+            *ngFor="let item of GetInputHelpData.AllAccDropdown"
+            [value]="item.Id"
+          >
+            {{ item.Description }}
+          </option>
+        </select>
+      </div>
+    </div>
 
-
-      <div class="form-group row">
-        <div class="col-md-1">
-            <input
-              [(ngModel)]="chbIsAllCollectorTypeStatus"
-              (ngModelChange)="checkIsshowHideTypeValue($event)"
-              class="form-check-input ml-1 checkbox"
-              style="margin: 0.8rem"
-              type="checkbox"
-              formControlName="IsAllCollectorType"
-            />
-          </div>
-
-          <label class="col-md-3 col-form-label">All Collector Code</label>
-          <div class="col-md-3">
-            <input
-              type="text"
-              class="form-control"
-              formControlName="CollectorTypeCode"
-              name="CollectorTypeCode"
-            />
-          </div>
-    
-          <div class="col-md-5">
-            <select
-              disabled="IsCollectorTypeDisabled"
-              class="form-control"
-              formControlName="CollectorDDL"
-            >
-              <option value="0">-Select-</option>
-              <option
-                *ngFor="let item of GetInputHelpData.AllCollectorDropdown"
-                [value]="item.Id"
-              >
-                {{ item.Description }}
-              </option>
-            </select>
-          </div>
+    <div class="form-group row">
+      <div class="col-md-1">
+        <input
+          [(ngModel)]="chbIsAllMemberTypeStatus"
+          (ngModelChange)="checkIsshowHideTypeValue($event)"
+          class="form-check-input ml-1 checkbox"
+          style="margin: 0.8rem"
+          type="checkbox"
+          id="IsAllMemberType"
+          formControlName="IsAllMemberType"
+        />
       </div>
 
-
-      <div class="form-group row">
-        <div class="col-md-1">
-            <input
-              [(ngModel)]="chbIsAllGroupTypeStatus"
-              (ngModelChange)="checkIsshowHideTypeValue($event)"
-              class="form-check-input ml-1 checkbox"
-              style="margin: 0.8rem"
-              type="checkbox"
-              formControlName="IsAllGroupType"
-            />
-          </div>
-
-          <label class="col-md-3 col-form-label">All Group No</label>
-          <div class="col-md-3">
-            <input
-              type="text"
-              class="form-control"
-              formControlName="GroupTypeCode"
-              name="GroupTypeCode"
-            />
-          </div>
-    
-          <div class="col-md-5">
-            <select
-              disabled="IsGroupTypeDisabled"
-              class="form-control"
-              formControlName="GroupDDL"
-            >
-              <option value="0">-Select-</option>
-              <option
-                *ngFor="let item of GetInputHelpData.AllGroupDropdown"
-                [value]="item.Id"
-              >
-                {{ item.Description }}
-              </option>
-            </select>
-          </div>
+      <label class="col-md-3 col-form-label"> All Member No</label>
+      <div class="col-md-3">
+        <input
+          disabled="IsMemberTypeDisabled"
+          type="text"
+          class="form-control"
+          id="MemTypeCodeFrom"
+          formControlName="MemTypeCodeFrom"
+          name="MemTypeCodeFrom"
+        />
       </div>
 
+      <label class="col-md-2 col-form-label"> To </label>
+      <div class="col-md-3">
+        <input
+          disabled="IsMemberTypeDisabled"
+          type="text"
+          class="form-control"
+          id="MemTypeCodeTo"
+          formControlName="MemTypeCodeTo"
+          name="MemTypeCodeTo"
+        />
+      </div>
+    </div>
 
-
-      <div class="form-group row">
-        <div class="col-md-1">
-            <input
-              [(ngModel)]="chbIsAllUserTypeStatus"
-              (ngModelChange)="checkIsshowHideTypeValue($event)"
-              class="form-check-input ml-1 checkbox"
-              style="margin: 0.8rem"
-              type="checkbox"
-              formControlName="IsAllUserType"
-            />
-          </div>
-
-          <label class="col-md-3 col-form-label">All User Id No</label>
-          <div class="col-md-3">
-            <input
-              type="text"
-              class="form-control"
-              formControlName="UserTypeCode"
-              name="UserTypeCode"
-            />
-          </div>
-    
-          <div class="col-md-5">
-            <select
-              disabled="IsUserTypeDisabled"
-              class="form-control"
-              formControlName="UserDDL"
-            >
-              <option value="0">-Select-</option>
-              <option
-                *ngFor="let item of GetInputHelpData.AllUserDropdown"
-                [value]="item.Id"
-              >
-                {{ item.Description }}
-              </option>
-            </select>
-          </div>
+    <div class="form-group row">
+      <div class="col-md-1">
+        <input
+          [(ngModel)]="chbIsAllCollectorTypeStatus"
+          (ngModelChange)="checkIsshowHideTypeValue($event)"
+          class="form-check-input ml-1 checkbox"
+          style="margin: 0.8rem"
+          type="checkbox"
+          formControlName="IsAllCollectorType"
+        />
       </div>
 
-
-
-      <div class="form-group row">
-        <div class="col-md-1">
-            <input
-              [(ngModel)]="chbIsAllLoanTypeStatus"
-              (ngModelChange)="checkIsshowHideTypeValue($event)"
-              class="form-check-input ml-1 checkbox"
-              style="margin: 0.8rem"
-              type="checkbox"
-              formControlName="IsAllLoanType"
-            />
-          </div>
-
-          <label class="col-md-3 col-form-label">All Loan Purpose</label>
-          <div class="col-md-3">
-            <input
-              type="text"
-              class="form-control"
-              formControlName="LoanTypeCode"
-              name="AccTypeCode"
-            />
-          </div>
-    
-          <div class="col-md-5">
-            <select
-              disabled="IsLoanTypeDisabled"
-              class="form-control"
-              formControlName="LoanDDL"
-            >
-              <option value="0">-Select-</option>
-              <option
-                *ngFor="let item of GetInputHelpData.AllLoanDropdown"
-                [value]="item.Id"
-              >
-                {{ item.Description }}
-              </option>
-            </select>
-          </div>
+      <label class="col-md-3 col-form-label">All Collector Code</label>
+      <div class="col-md-3">
+        <input
+          type="text"
+          class="form-control"
+          formControlName="CollectorTypeCode"
+          name="CollectorTypeCode"
+        />
       </div>
 
-      <div class="form-group row">
-        <label class="col-md-4 col-form-label">From date:</label>
-        <div class="col-md-3">
-          <input
-            id="dateFormat"
-            type="text"
-            class="form-control"
-            bsDatepicker
-            formControlName="IssueFromDate"
-            [bsConfig]="{ dateInputFormat: 'DD/MM/YYYY' }"
-            autocomplete="off"
-          />
-        </div>
-        <label class="col-md-2 col-form-label">To date:</label>
-        <div class="col-md-3">
-          <input
-            id="dateFormat"
-            type="text"
-            class="form-control"
-            bsDatepicker
-            formControlName="IssueToDate"
-            [bsConfig]="{ dateInputFormat: 'DD/MM/YYYY' }"
-            autocomplete="off"
-          />
-        </div>
+      <div class="col-md-5">
+        <select
+          disabled="IsCollectorTypeDisabled"
+          class="form-control"
+          formControlName="CollectorDDL"
+        >
+          <option value="0">-Select-</option>
+          <option
+            *ngFor="let item of GetInputHelpData.AllCollectorDropdown"
+            [value]="item.Id"
+          >
+            {{ item.Description }}
+          </option>
+        </select>
+      </div>
+    </div>
+
+    <div class="form-group row">
+      <div class="col-md-1">
+        <input
+          [(ngModel)]="chbIsAllGroupTypeStatus"
+          (ngModelChange)="checkIsshowHideTypeValue($event)"
+          class="form-check-input ml-1 checkbox"
+          style="margin: 0.8rem"
+          type="checkbox"
+          formControlName="IsAllGroupType"
+        />
       </div>
 
+      <label class="col-md-3 col-form-label">All Group No</label>
+      <div class="col-md-3">
+        <input
+          type="text"
+          class="form-control"
+          formControlName="GroupTypeCode"
+          name="GroupTypeCode"
+        />
+      </div>
 
-      <div class="buttons">
-        <button class="btn btn-success" (click)="getReportToken()">
-          Preview
-        </button>
+      <div class="col-md-5">
+        <select
+          disabled="IsGroupTypeDisabled"
+          class="form-control"
+          formControlName="GroupDDL"
+        >
+          <option value="0">-Select-</option>
+          <option
+            *ngFor="let item of GetInputHelpData.AllGroupDropdown"
+            [value]="item.Id"
+          >
+            {{ item.Description }}
+          </option>
+        </select>
+      </div>
+    </div>
 
-        <button class="btn btn-danger" (click)="exitPage()">
+    <div class="form-group row">
+      <div class="col-md-1">
+        <input
+          [(ngModel)]="chbIsAllUserTypeStatus"
+          (ngModelChange)="checkIsshowHideTypeValue($event)"
+          class="form-check-input ml-1 checkbox"
+          style="margin: 0.8rem"
+          type="checkbox"
+          formControlName="IsAllUserType"
+        />
+      </div>
+
+      <label class="col-md-3 col-form-label">All User Id No</label>
+      <div class="col-md-3">
+        <input
+          type="text"
+          class="form-control"
+          formControlName="UserTypeCode"
+          name="UserTypeCode"
+        />
+      </div>
+
+      <div class="col-md-5">
+        <select
+          disabled="IsUserTypeDisabled"
+          class="form-control"
+          formControlName="UserDDL"
+        >
+          <option value="0">-Select-</option>
+          <option
+            *ngFor="let item of GetInputHelpData.AllUserDropdown"
+            [value]="item.Id"
+          >
+            {{ item.Description }}
+          </option>
+        </select>
+      </div>
+    </div>
+
+    <div class="form-group row">
+      <div class="col-md-1">
+        <input
+          [(ngModel)]="chbIsAllLoanTypeStatus"
+          (ngModelChange)="checkIsshowHideTypeValue($event)"
+          class="form-check-input ml-1 checkbox"
+          style="margin: 0.8rem"
+          type="checkbox"
+          formControlName="IsAllLoanType"
+        />
+      </div>
+
+      <label class="col-md-3 col-form-label">All Loan Purpose</label>
+      <div class="col-md-3">
+        <input
+          type="text"
+          class="form-control"
+          formControlName="LoanTypeCode"
+          name="AccTypeCode"
+        />
+      </div>
+
+      <div class="col-md-5">
+        <select
+          disabled="IsLoanTypeDisabled"
+          class="form-control"
+          formControlName="LoanDDL"
+        >
+          <option value="0">-Select-</option>
+          <option
+            *ngFor="let item of GetInputHelpData.AllLoanDropdown"
+            [value]="item.Id"
+          >
+            {{ item.Description }}
+          </option>
+        </select>
+      </div>
+    </div>
+
+    <div class="form-group row">
+      <label class="col-md-4 col-form-label">From date:</label>
+      <div class="col-md-3">
+        <input
+          id="dateFormat"
+          type="text"
+          class="form-control"
+          bsDatepicker
+          formControlName="IssueFromDate"
+          [bsConfig]="{ dateInputFormat: 'DD/MM/YYYY' }"
+          autocomplete="off"
+          (ngModelChange)="applicationDateChange()"
+        />
+      </div>
+      <label class="col-md-2 col-form-label">To date:</label>
+      <div class="col-md-3">
+        <input
+          id="dateFormat"
+          type="text"
+          class="form-control"
+          bsDatepicker
+          formControlName="IssueToDate"
+          [bsConfig]="{ dateInputFormat: 'DD/MM/YYYY' }"
+          autocomplete="off"
+          (ngModelChange)="applicationDateChange2()"
+        />
+      </div>
+    </div>
+
+    <div class="buttons">
+      <button class="btn btn-success" (click)="getReportToken()">
+        Preview
+      </button>
+
+      <!-- <button class="btn btn-danger" (click)="exitPage()">
             Exit
-          </button>
-      </div>
-
-
-
-      </form>
-      </app-accounting-wrapper>
+          </button> -->
+    </div>
+  </form>
+</app-accounting-wrapper>

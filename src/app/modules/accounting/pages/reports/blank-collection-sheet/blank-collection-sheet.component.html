@@ -6,8 +6,8 @@
     <p class="mt-1 bg-dark title">Blank Collection Sheet Report</p>
     <div class="form-group row">
       <label class="col-md-3 col-form-label">Account Type </label>
-      <div class="col-md-5">
-        <select class="form-control" formControlName="AllAccDdl">
+      <div class="col-md-6">
+        <select class="form-control pt-0" formControlName="AllAccDdl">
           <option value="0">-Select-</option>
           <option
             *ngFor="let item of pageLoadModel.AllAccountDropdown"
@@ -31,9 +31,9 @@
           (focusout)="GroupInputCode()"
         />
       </div>
-      <div class="col-md-5">
+      <div class="col-md-4">
         <select
-          class="form-control"
+          class="form-control pt-0"
           formControlName="GroupDdl"
           (change)="GroupDDlChange()"
         >
@@ -77,14 +77,10 @@
       <label class="col-md-3 col-form-label">16-31 Days</label>
     </div>
 
-    <div class="buttons" class="col-md-12">
-      <div>
+    <div class="buttons mb-2">
         <button class="btn btn-success" (click)="getReportToken()">
           Print
         </button>
-
-        <button class="btn btn-danger" (click)="exitPage()">Exit</button>
-      </div>
     </div>
   </form>
 </app-accounting-wrapper>
