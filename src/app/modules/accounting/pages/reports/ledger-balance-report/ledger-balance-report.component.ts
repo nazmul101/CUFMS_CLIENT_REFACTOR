@@ -29,7 +29,8 @@ import { UserModule, UserInfo } from 'src/app/Models/Common.model';
   styleUrls: ['./ledger-balance-report.component.css'],
 })
 export class LedgerBalanceReportComponent implements OnInit, OnDestroy {
-  public inputHelpData: LoanReceivedReportInputHelp = new LoanReceivedReportInputHelp();
+  public inputHelpData: LoanReceivedReportInputHelp =
+    new LoanReceivedReportInputHelp();
   UserData: UserInfo;
   public accTypeClassData: AccClassDetails = new AccClassDetails();
   private destroy$: Subject<void> = new Subject<void>();
@@ -60,6 +61,7 @@ export class LedgerBalanceReportComponent implements OnInit, OnDestroy {
   amountSign: number = 1;
   amountSignText: string = 'Positive';
   toggle: boolean = true;
+  storeBDate: any;
 
   LedgerBalanceReportForm: FormGroup;
 
@@ -146,7 +148,7 @@ export class LedgerBalanceReportComponent implements OnInit, OnDestroy {
         this.LedgerBalanceReportForm.controls['BalanceDate'].setValue(
           data.ApplicationDate
         );
-
+        this.storeBDate = data.ApplicationDate;
         this.spinner.hide();
       });
   }
@@ -177,8 +179,8 @@ export class LedgerBalanceReportComponent implements OnInit, OnDestroy {
     //end get acctype class
   }
   onChangeAccTypeCode(event: any) {
-    let AccTypeCodeId = this.LedgerBalanceReportForm.controls['AccTypeCode']
-      .value;
+    let AccTypeCodeId =
+      this.LedgerBalanceReportForm.controls['AccTypeCode'].value;
     console.log(AccTypeCodeId);
     if (AccTypeCodeId) {
       this.LedgerBalanceReportForm.patchValue({
@@ -236,8 +238,8 @@ export class LedgerBalanceReportComponent implements OnInit, OnDestroy {
   }
 
   onChangeCollectorCode(event: any) {
-    let CollectorCodeId = this.LedgerBalanceReportForm.controls['CollectorCode']
-      .value;
+    let CollectorCodeId =
+      this.LedgerBalanceReportForm.controls['CollectorCode'].value;
     console.log(CollectorCodeId);
     if (CollectorCodeId) {
       this.LedgerBalanceReportForm.patchValue({
@@ -525,7 +527,7 @@ export class LedgerBalanceReportComponent implements OnInit, OnDestroy {
     //report name lodgic end
 
     this.reportModel.Values.push(
-      new ReportKeyValue('BalanceDate', fValue.BalanceDate)
+      new ReportKeyValue('BalanceDate', this.storeBDate)
     );
     this.reportModel.Values.push(new ReportKeyValue('AccType', fValue.AccType));
     this.reportModel.Values.push(
@@ -775,6 +777,17 @@ export class LedgerBalanceReportComponent implements OnInit, OnDestroy {
   private setIframe = (x: any) => {
     var iFramePath = environment.reportUrl + 'id=' + x.id + '&token=' + x.token;
 
-    window.open(iFramePath,"_blank");
+    window.open(iFramePath, '_blank');
+  };
+
+  // Date change event
+  applicationDateChange() {
+    var fv = this.LedgerBalanceReportForm.value;
+    var value = this.datepipe.transform(fv.BalanceDate, 'dd-MM-yyyy');
+    var formatedValue = this.aService.convertDateToString(value);
+    this.LedgerBalanceReportForm.value.BalanceDate = formatedValue;
+    this.storeBDate = formatedValue;
+    console.log(this.LedgerBalanceReportForm.value);
+    console.log(this.storeBDate);
   }
 }
