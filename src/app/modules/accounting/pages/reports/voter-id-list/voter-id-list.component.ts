@@ -153,6 +153,7 @@ export class VoterIdListComponent implements OnInit {
     {
       this.IsAllAccountTypeDisabled=true;
       this.VoterIdForm.get('AccountType1').disable();
+      this.VoterIdForm.controls['AccountType1'].setValue('0');
     }
 
   }
@@ -168,6 +169,7 @@ export class VoterIdListComponent implements OnInit {
     {
       this.IsAllAccountType2Disabled=true;
       this.VoterIdForm.get('AccountType2').disable();
+      this.VoterIdForm.controls['AccountType2'].setValue('0');
     }
 
 

@@ -122,6 +122,8 @@ export class DetailListReportComponent implements OnInit {
         this.DetailListReportForm.controls['IssueToDate1'].setValue(
           this.pageLoadModel.ProcessDate
         );
+        this.storefDate = this.pageLoadModel.FromDate;
+        this.storetDate = this.pageLoadModel.ProcessDate;
       });
   }
   private getInputHelpData2(): void {
@@ -139,10 +141,10 @@ export class DetailListReportComponent implements OnInit {
 
   public getReportToken = () => {
     if (this.selectedItem.length < 1) {
-      this.toastr.warning('No A/c Type Selected!');
+      alert('No A/c Type Selected!');
       return;
     } else if (this.selectedItem.length > 4) {
-      this.toastr.warning('You Cannot Select Morethan 4 AccType!!!');
+      alert('You Cannot Select Morethan 4 AccType!!!');
       return;
     }
     this.spinner.show();
@@ -210,10 +212,10 @@ export class DetailListReportComponent implements OnInit {
     // start date push
 
     this.reportModel.Values.push(
-      new ReportKeyValue('fDate', fValue.IssueFromDate1)
+      new ReportKeyValue('fDate', this.storefDate)
     );
     this.reportModel.Values.push(
-      new ReportKeyValue('tDate', fValue.IssueToDate1)
+      new ReportKeyValue('tDate', this.storetDate)
     );
 
     // end date push
@@ -455,30 +457,52 @@ export class DetailListReportComponent implements OnInit {
         },
         (err) => {
           this.spinner.hide();
-          this.toastr.error('Invalid !', 'Error');
+          alert('Invalid !');
         }
       );
   };
 
   // Date change event
-  applicationDateChange() {
-    var value = this.datepipe.transform(
-      this.DetailListReportForm.value.IssueFromDate1,
-      'dd-MM-yyyy'
-    );
-    var formatedValue = this.aService.convertDateToString(value);
-    this.DetailListReportForm.value.IssueFromDate1 = formatedValue;
-    this.storefDate = formatedValue;
-    console.log(this.storefDate);
-  }
-  applicationDateChange2() {
-    var value = this.datepipe.transform(
-      this.DetailListReportForm.value.IssueToDate1,
-      'dd-MM-yyyy'
-    );
-    var formatedValue = this.aService.convertDateToString(value);
-    this.DetailListReportForm.value.IssueToDate1 = formatedValue;
-    this.storetDate = formatedValue;
-    console.log(this.storetDate);
-  }
+  // applicationDateChange() {
+  //   var value = this.datepipe.transform(
+  //     this.DetailListReportForm.value.IssueFromDate1,
+  //     'dd-MM-yyyy'
+  //   );
+  //   var formatedValue = this.aService.convertDateToString(value);
+  //   this.DetailListReportForm.value.IssueFromDate1 = formatedValue;
+  //   this.storefDate = formatedValue;
+  //   console.log(this.storefDate);
+  // }
+  // applicationDateChange2() {
+  //   var value = this.datepipe.transform(
+  //     this.DetailListReportForm.value.IssueToDate1,
+  //     'dd-MM-yyyy'
+  //   );
+  //   var formatedValue = this.aService.convertDateToString(value);
+  //   this.DetailListReportForm.value.IssueToDate1 = formatedValue;
+  //   this.storetDate = formatedValue;
+  //   console.log(this.storetDate);
+  // }
+
+      // Date change event
+      applicationDateChange() {
+        var fv = this.DetailListReportForm.value;
+        var value = this.datepipe.transform(fv.IssueFromDate1, 'dd-MM-yyyy');
+        var formatedValue = this.aService.convertDateToString(value);
+        this.DetailListReportForm.value.IssueFromDate1 = formatedValue;
+        this.storefDate = formatedValue;
+        console.log(this.DetailListReportForm.value);
+        console.log("this is f date",this.storefDate);
+      }
+      applicationDateChange2() {
+        var fv = this.DetailListReportForm.value;
+        var value = this.datepipe.transform(fv.IssueToDate1, 'dd-MM-yyyy');
+        var formatedValue = this.aService.convertDateToString(value);
+        this.DetailListReportForm.value.IssueToDate1 = formatedValue;
+        this.storetDate = formatedValue;
+        console.log(this.DetailListReportForm.value);
+        console.log(this.storetDate);
+        console.log("this is t date",this.storetDate);
+        console.log("this is f date",this.storefDate);
+      }
 }

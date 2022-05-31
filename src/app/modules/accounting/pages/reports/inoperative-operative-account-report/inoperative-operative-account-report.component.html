@@ -59,7 +59,7 @@
       <div class="col-md-1 col-form-label">
         <input
           class="form-check-input ml-1 checkbox"
-          style="margin: 0.8rem"
+          style="margin: 0.5rem"
           type="checkbox"
           id="CollectorChb"
           value="0"
@@ -99,7 +99,7 @@
       <div class="col-md-1 col-form-label">
         <input
           class="form-check-input ml-1 checkbox"
-          style="margin: 0.8rem"
+          style="margin: 0.5rem"
           type="checkbox"
           id="GroupChb"
           value="0"
@@ -146,6 +146,7 @@
           formControlName="IssueFromDate"
           [bsConfig]="{ dateInputFormat: 'DD/MM/YYYY' }"
           autocomplete="off"
+          (ngModelChange)="applicationDateChange()"
         />
       </div>
       <label class="col-md-2 col-form-label">Till Date </label>
@@ -158,6 +159,7 @@
           formControlName="IssueToDate"
           [bsConfig]="{ dateInputFormat: 'DD/MM/YYYY' }"
           autocomplete="off"
+          (ngModelChange)="applicationDateChange2()"
         />
       </div>
     </div>
@@ -167,7 +169,7 @@
       <div class="col-md-1 col-form-label">
         <input
           class="form-check-input ml-1 checkbox"
-          style="margin: 0.8rem"
+          style="margin: 0.5rem"
           type="checkbox"
           id="OldAcWiseChb"
           value="0"

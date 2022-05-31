@@ -16,6 +16,7 @@
           formControlName="BalanceDate"
           [bsConfig]="{ dateInputFormat: 'DD/MM/YYYY' }"
           autocomplete="off"
+          (ngModelChange)="applicationDateChange()"
         />
       </div>
     </div>
@@ -76,7 +77,7 @@
 
       <div class="col-md-5">
         <select
-          disabled="IsCollectorDisabled"
+          [attr.disabled]="LedgerBalanceReportForm.value.IsAllCollector ? '' : null"
           class="form-control pt-0"
           formControlName="Collector"
           (change)="onChangeCollector($event)"
@@ -119,7 +120,7 @@
 
       <div class="col-md-5">
         <select
-          disabled="IsGroupDisabled"
+          [attr.disabled]="LedgerBalanceReportForm.value.IsAllGroup ? '' : null"
           class="form-control pt-0"
           formControlName="Group"
           (change)="onChangeGroup($event)"
@@ -151,7 +152,7 @@
       <label class="col-md-3 col-form-label">All A/C. Status</label>
       <div class="col-md-8">
         <select
-          disabled="IsAccStatusDisabled"
+          [attr.disabled]="LedgerBalanceReportForm.value.IsAllAccStatus ? '' : null"
           class="form-control pt-0"
           formControlName="AccStatus"
         >
@@ -182,6 +183,7 @@
       <label class="col-md-3 col-form-label">All Member Status</label>
       <div class="col-md-8">
         <select
+          [attr.disabled]="LedgerBalanceReportForm.value.IsAllMemberStatus ? '' : null"
           disabled="IsMemberStatusDisabled"
           class="form-control pt-0"
           formControlName="MemberStatus"
@@ -213,7 +215,7 @@
       <label class="col-md-3 col-form-label">All Gender</label>
       <div class="col-md-8">
         <select
-          disabled="IsGenderDisabled"
+          [attr.disabled]="LedgerBalanceReportForm.value.IsAllGender ? '' : null"
           class="form-control pt-0"
           formControlName="Gender"
         >
@@ -244,6 +246,7 @@
       <label class="col-md-3 col-form-label">All Balance</label>
       <div class="col-md-8">
         <select
+          [attr.disabled]="LedgerBalanceReportForm.value.IsAllBalance ? '' : null"
           disabled="IsBalanceDisabled"
           class="form-control pt-0"
           formControlName="Balance"

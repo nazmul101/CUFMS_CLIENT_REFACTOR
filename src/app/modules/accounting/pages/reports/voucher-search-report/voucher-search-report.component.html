@@ -37,6 +37,7 @@
           formControlName="VoucherDate"
           [bsConfig]="{ dateInputFormat: 'DD/MM/YYYY' }"
           autocomplete="off"
+          (ngModelChange)="applicationDateChange()"
         />
 
         <button

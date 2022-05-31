@@ -129,6 +129,7 @@ export class MemberImageInformationReportComponent implements OnInit {
     } else {
       this.IsAllMemberTypeDisabled = true;
       this.MemberImageInfoForm.get('AllMemberType').disable();
+      this.MemberImageInfoForm.controls['AllMemberType'].setValue('0');
     }
   }
 
@@ -138,6 +139,7 @@ export class MemberImageInformationReportComponent implements OnInit {
       this.MemberImageInfoForm.get('AllCollectorType').enable();
     } else {
       this.IsAllCollectorTypeDisabled = true;
+      this.MemberImageInfoForm.controls['AllCollectorType'].setValue('0');
       this.MemberImageInfoForm.get('AllCollectorType').disable();
     }
   }
@@ -148,6 +150,7 @@ export class MemberImageInformationReportComponent implements OnInit {
       this.MemberImageInfoForm.get('AllGroupType').enable();
     } else {
       this.IsAllGroupDisabled = true;
+      this.MemberImageInfoForm.controls['AllGroupType'].setValue('0');
       this.MemberImageInfoForm.get('AllGroupType').disable();
     }
   }

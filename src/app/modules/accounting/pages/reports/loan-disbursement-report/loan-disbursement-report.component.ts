@@ -29,7 +29,8 @@ import { UserModule, UserInfo } from 'src/app/Models/Common.model';
   styleUrls: ['./loan-disbursement-report.component.css'],
 })
 export class LoanDisbursementReportComponent implements OnInit, OnDestroy {
-  public inputHelpData: LoanReceivedReportInputHelp = new LoanReceivedReportInputHelp();
+  public inputHelpData: LoanReceivedReportInputHelp =
+    new LoanReceivedReportInputHelp();
   UserData: UserInfo;
   public accTypeClassData: AccClassDetails = new AccClassDetails();
   private destroy$: Subject<void> = new Subject<void>();
@@ -54,6 +55,9 @@ export class LoanDisbursementReportComponent implements OnInit, OnDestroy {
   IsPurposeDisabled: any;
   IsGenderDisabled: any;
   IsDisburseDisabled: any;
+
+  storeFvalue: any;
+  storeTvalue: any;
 
   LoanDisbursementForm: FormGroup;
 
@@ -201,8 +205,8 @@ export class LoanDisbursementReportComponent implements OnInit, OnDestroy {
   }
 
   onChangeCollectorCode(event: any) {
-    let CollectorCodeId = this.LoanDisbursementForm.controls['CollectorCode']
-      .value;
+    let CollectorCodeId =
+      this.LoanDisbursementForm.controls['CollectorCode'].value;
     console.log(CollectorCodeId);
     if (CollectorCodeId) {
       this.LoanDisbursementForm.patchValue({
@@ -494,6 +498,8 @@ export class LoanDisbursementReportComponent implements OnInit, OnDestroy {
         this.LoanDisbursementForm.controls['IssueToDate'].setValue(
           data.ApplicationDate
         );
+        this.storeFvalue = data.ApplicationDate;
+        this.storeTvalue = data.ApplicationDate;
         this.spinner.hide();
       });
   }
@@ -527,10 +533,10 @@ export class LoanDisbursementReportComponent implements OnInit, OnDestroy {
     );
 
     this.reportModel.Values.push(
-      new ReportKeyValue('IssueFromDate', fValue.IssueFromDate)
+      new ReportKeyValue('IssueFromDate', this.storeFvalue)
     );
     this.reportModel.Values.push(
-      new ReportKeyValue('IssueToDate', fValue.IssueToDate)
+      new ReportKeyValue('IssueToDate', this.storeTvalue)
     );
 
     this.reportModel.Values.push(new ReportKeyValue('AccType', fValue.AccType));
@@ -544,13 +550,11 @@ export class LoanDisbursementReportComponent implements OnInit, OnDestroy {
       new ReportKeyValue('Disburse', fValue.Disburse)
     );
     this.reportModel.Values.push(new ReportKeyValue('Purpose', fValue.Purpose));
-   if(fValue.MemNo=="")
-   {
-    this.reportModel.Values.push(new ReportKeyValue('MemNo', '0'));
-   }
-   else{
-    this.reportModel.Values.push(new ReportKeyValue('MemNo', fValue.MemNo));
-   }
+    if (fValue.MemNo == '') {
+      this.reportModel.Values.push(new ReportKeyValue('MemNo', '0'));
+    } else {
+      this.reportModel.Values.push(new ReportKeyValue('MemNo', fValue.MemNo));
+    }
 
     //start Member
     if (this.chbIsAllMemberStatus) {
@@ -826,6 +830,26 @@ export class LoanDisbursementReportComponent implements OnInit, OnDestroy {
   private setIframe = (x: any) => {
     var iFramePath = environment.reportUrl + 'id=' + x.id + '&token=' + x.token;
 
-    window.open(iFramePath,"_blank");
+    window.open(iFramePath, '_blank');
+  };
+
+  // Date change event
+  applicationDateChange() {
+    var fv = this.LoanDisbursementForm.value;
+    var value = this.datepipe.transform(fv.IssueFromDate, 'dd-MM-yyyy');
+    var formatedValue = this.aService.convertDateToString(value);
+    this.LoanDisbursementForm.value.IssueFromDate = formatedValue;
+    this.storeFvalue = formatedValue;
+    console.log(this.LoanDisbursementForm.value);
+    console.log(this.storeFvalue);
+  }
+  applicationDateChange2() {
+    var fv = this.LoanDisbursementForm.value;
+    var value = this.datepipe.transform(fv.IssueToDate, 'dd-MM-yyyy');
+    var formatedValue = this.aService.convertDateToString(value);
+    this.LoanDisbursementForm.value.IssueToDate = formatedValue;
+    this.storeTvalue = formatedValue;
+    console.log(this.LoanDisbursementForm.value);
+    console.log(this.storeTvalue);
   }
 }

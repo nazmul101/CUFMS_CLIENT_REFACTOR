@@ -58,7 +58,7 @@
 
       <div class="col-md-5">
         <select
-          disabled="IsCollectorDisabled"
+          [attr.disabled]="DetailListReportForm.value.IsAllCollector ? '' : null"
           class="form-control pt-0"
           formControlName="Collector"
           (change)="onChangeCollector($event)"
@@ -101,7 +101,7 @@
 
       <div class="col-md-5">
         <select
-          disabled="IsGroupDisabled"
+          [attr.disabled]="DetailListReportForm.value.IsAllGroup ? '' : null"
           class="form-control pt-0"
           formControlName="Group"
           (change)="onChangeGroup($event)"

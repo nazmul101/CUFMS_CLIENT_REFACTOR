@@ -248,13 +248,13 @@ export class LoanDefaulterReportComponent implements OnInit {
     var fValue = this.LoanDefaultForm.value;
     if(fValue.AccNameInput=='')
     {
-      this.toastr.warning("Please Select Account Type")
+      alert("Please Select Account Type")
       return
     }
 
     if((fValue.LoanInfoRb==0) &&  (fValue.DefaulterInputFrom=='' && fValue.DefaulterInputTo==''))
     {
-      this.toastr.warning('Please Fill up the Defaulter Input Field!')
+      alert('Please Fill up the Defaulter Input Field!')
       return;
     }
     console.log("Hello I am from GenerateReport ")
@@ -334,7 +334,7 @@ export class LoanDefaulterReportComponent implements OnInit {
     {
       this.spinner.hide();
       console.log("Message:",x)
-      this.toastr.success("Generate SuccessFully!!")
+      alert("Generate SuccessFully!!")
     });
   }
 
@@ -357,7 +357,7 @@ export class LoanDefaulterReportComponent implements OnInit {
     var fValue = this.LoanDefaultForm.value;
     if((fValue.LoanInfoRb==0) &&  (fValue.DefaulterInputFrom=='' && fValue.DefaulterInputTo==''))
     {
-      this.toastr.warning('Please Fill up the Defaulter Input Field!')
+      alert('Please Fill up the Defaulter Input Field!')
       return;
     }
     this.spinner.show();

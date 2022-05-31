@@ -32,7 +32,7 @@
 
       <div class="col-md-5">
         <select
-          disabled="IsAccTypeDisabled"
+          [attr.disabled]="AccountTransferListForm.value.IsAllAccType ? '' : null"
           class="form-control pt-0"
           formControlName="AccType"
           (change)="onChangeAccType($event)"
@@ -59,6 +59,7 @@
           formControlName="IssueFromDate"
           [bsConfig]="{ dateInputFormat: 'DD/MM/YYYY' }"
           autocomplete="off"
+          (ngModelChange)="applicationDateChange()"
         />
       </div>
       <label class="col-md-2 col-form-label">To date:</label>
@@ -71,6 +72,7 @@
           formControlName="IssueToDate"
           [bsConfig]="{ dateInputFormat: 'DD/MM/YYYY' }"
           autocomplete="off"
+          (ngModelChange)="applicationDateChange2()"
         />
       </div>
     </div>

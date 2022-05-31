@@ -62,7 +62,7 @@
 
       <div class="col-md-5">
         <select
-          disabled="IsCollectorDisabled"
+        [attr.disabled]="EstimatedInterestForm.value.IsAllCollector ? '' : null"
           class="form-control pt-0"
           formControlName="Collector"
           (change)="onChangeCollector($event)"
@@ -104,6 +104,7 @@
       </div>
       <div class="col-md-5">
         <select
+        [attr.disabled]="EstimatedInterestForm.value.IsAllGroup ? '' : null"
           disabled="IsGroupDisabled"
           class="form-control pt-0"
           formControlName="Group"
