@@ -11,17 +11,12 @@
     background: url(src\assets\images\loader.gif) top center no-repeat;
 }
 
-.main-container {
-    padding: 25px;
-}
-
 .title {
-    background: #007bff !important;
+    background: #6c757d !important;
     color: #fff;
     font-weight: 600;
-    padding: 9px !important;
-}
-
+    padding: 2px;
+  }
 input {
     box-shadow: none !important;
 }

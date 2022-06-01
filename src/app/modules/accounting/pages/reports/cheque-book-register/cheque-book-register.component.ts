@@ -1,26 +1,24 @@
+import { DatePipe } from '@angular/common';
 import { Component, OnDestroy, OnInit } from '@angular/core';
+import { FormControl, FormGroup } from '@angular/forms';
+import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
 import { NgxSpinnerService } from 'ngx-spinner';
-import { first, takeUntil } from 'rxjs/operators';
-import { SafeResourceUrl, DomSanitizer } from '@angular/platform-browser';
-import { environment } from 'src/environments/environment';
+import { ToastrService } from 'ngx-toastr';
 import { Subject } from 'rxjs';
-import { ReportCommonService } from 'src/app/services/report-common.service';
+import { first, takeUntil } from 'rxjs/operators';
+import { IdDescription } from 'src/app/interfaces/id-description';
+import {
+  ChequeBookReportAccNoDetails,
+  ChequeBookReportAccTypeDetails,
+  ChequeBookReportInputHelp,
+} from 'src/app/Models/chequebook-report.model';
 import {
   ReportCommonModel,
   ReportKeyValue,
 } from 'src/app/Models/report-common.model';
-import { ReportEnum } from 'src/app/enums/report-enum';
-import { FormGroup, FormControl } from '@angular/forms';
 import { ChequeBookReportService } from 'src/app/services/chequebook-report.service';
-import { MemberDetailsCode } from 'src/app/interfaces/loan-info-report';
-import {
-  ChequeBookReportInputHelp,
-  ChequeBookReportAccTypeDetails,
-  ChequeBookReportAccNoDetails,
-} from 'src/app/Models/chequebook-report.model';
-import { ToastrService } from 'ngx-toastr';
-import { DatePipe } from '@angular/common';
-import { IdDescription } from 'src/app/interfaces/id-description';
+import { ReportCommonService } from 'src/app/services/report-common.service';
+import { environment } from 'src/environments/environment';
 
 @Component({
   selector: 'app-cheque-book-register',
@@ -34,10 +32,19 @@ export class ChequeBookRegisterComponent implements OnInit, OnDestroy {
   chbIsAllDateStatus: any;
   IsAccNoCodeDisabled: any;
   IsAccNoDisabled: any;
+  MemberName: any;
+  AccNoShow: boolean;
+  AccountNum: any;
+  storefDate:any;
+  storetDate:any;
+  AccDDLName:any;
   ChequeBookReportByGroupForm: FormGroup;
-  public inputHelpData: ChequeBookReportInputHelp = new ChequeBookReportInputHelp();
-  public inputHelpDetails: ChequeBookReportAccTypeDetails = new ChequeBookReportAccTypeDetails();
-  public inputHelpAccNoDetails: ChequeBookReportAccNoDetails = new ChequeBookReportAccNoDetails();
+  public inputHelpData: ChequeBookReportInputHelp =
+    new ChequeBookReportInputHelp();
+  public inputHelpDetails: ChequeBookReportAccTypeDetails =
+    new ChequeBookReportAccTypeDetails();
+  public inputHelpAccNoDetails: ChequeBookReportAccNoDetails =
+    new ChequeBookReportAccNoDetails();
   private destroy$: Subject<void> = new Subject<void>();
   private reportModel: ReportCommonModel = new ReportCommonModel();
   constructor(
@@ -56,7 +63,6 @@ export class ChequeBookRegisterComponent implements OnInit, OnDestroy {
   ngOnInit(): void {
     this.initializeForm();
     this.setDefaultOptions();
-
   }
 
   private setDefaultOptions(): void {
@@ -70,9 +76,12 @@ export class ChequeBookRegisterComponent implements OnInit, OnDestroy {
         this.ChequeBookReportByGroupForm.controls['IssueFromDate'].setValue(
           data.ApplicationDate
         );
+      
         this.ChequeBookReportByGroupForm.controls['IssueToDate'].setValue(
           data.ApplicationDate
         );
+        this.storefDate=  data.ApplicationDate;
+        this.storetDate = data.ApplicationDate;
         this.spinner.hide();
       });
   }
@@ -82,6 +91,7 @@ export class ChequeBookRegisterComponent implements OnInit, OnDestroy {
     this.chbIsAllDateStatus = true;
     // this.IsAccNoCodeDisabled = true;
     this.IsAccNoDisabled = true;
+    this.AccNoShow = false;
 
     this.ChequeBookReportByGroupForm = new FormGroup({
       IsAllMember: new FormControl('true'),
@@ -91,8 +101,8 @@ export class ChequeBookRegisterComponent implements OnInit, OnDestroy {
       IsAllDate: new FormControl('true'),
       IssueFromDate: new FormControl(''),
       IssueToDate: new FormControl(''),
-
-      AccNo: new FormControl('0'),
+      AccNumber: new FormControl(''),
+      AccDDL: new FormControl('0'),
     });
   }
 
@@ -100,6 +110,7 @@ export class ChequeBookRegisterComponent implements OnInit, OnDestroy {
     console.log(e);
     if (e) {
       this.chbIsAllMemberStatus = true;
+      this.AccNoShow = false;
       this.ChequeBookReportByGroupForm.get('MemNo').disable();
       this.IsAccNoDisabled = true;
       this.chbIsAllMemberStatus = true;
@@ -108,166 +119,69 @@ export class ChequeBookRegisterComponent implements OnInit, OnDestroy {
       this.ChequeBookReportByGroupForm.controls['AccNo'].setValue('0');
     } else {
       this.chbIsAllMemberStatus = false;
+      this.AccNoShow = true;
 
       this.ChequeBookReportByGroupForm.get('MemNo').enable();
       this.ChequeBookReportByGroupForm.get('AccNo').enable();
       this.IsAccNoDisabled = false;
     }
   }
-  // checkIsAllDateValue(e) {
-  //   console.log(e);
-  //   if (e) {
-  //     this.chbIsAllDateStatus = true;
-  //     this.ChequeBookReportByGroupForm.get('IssueFromDate').disable();
-  //     this.ChequeBookReportByGroupForm.get('IssueToDate').disable();
-  //   } else {
-  //     this.chbIsAllDateStatus = false;
-  //     this.ChequeBookReportByGroupForm.get('IssueFromDate').enable();
-  //     this.ChequeBookReportByGroupForm.get('IssueToDate').enable();
-  //   }
-  // }
 
   ngOnDestroy(): void {
     this.destroy$.next();
     this.destroy$.complete();
   }
 
-  private setParameter(): void {
-    var fValue = this.ChequeBookReportByGroupForm.value;
-    this.reportModel.Values = [];
-    this.reportModel.Values.push(
-      new ReportKeyValue('IsAllMember', fValue.IsAllMember ? '0' : '1')
-    );
-    this.reportModel.Values.push(new ReportKeyValue('MemNo', fValue.MemNo));
-    this.reportModel.Values.push(new ReportKeyValue('AccType', fValue.AccType));
-    this.reportModel.Values.push(
-      new ReportKeyValue('IsAllDate', fValue.IsAllDate ? '0' : '1')
-    );
-    if (this.chbIsAllDateStatus) {
-      this.reportModel.Values.push(
-        new ReportKeyValue('IssueFromDate', this.inputHelpData.ApplicationDate)
-      );
-      this.reportModel.Values.push(
-        new ReportKeyValue('IssueToDate', this.inputHelpData.ApplicationDate)
-      );
-    } else {
-      this.reportModel.Values.push(
-        new ReportKeyValue('IssueFromDate', fValue.IssueFromDate)
-      );
-      this.reportModel.Values.push(
-        new ReportKeyValue('IssueToDate', fValue.IssueToDate)
-      );
-    }
-
-    this.reportModel.Values.push(new ReportKeyValue('AccNo', fValue.AccNo));
-    this.reportModel.Values.push(
-      new ReportKeyValue(
-        'AccTypeDesc',
-        this.getSelectedItemText(
-          fValue.AccType,
-          this.inputHelpData.AccountTypeList
-        )
-      )
-    );
-    if (fValue.IsAllMember) {
-      //this.reportModel.ReportName = 'ChequeBookReportByGroup';
-      this.reportModel.ReportName = 'rptChequeBookReportByGroup';
-    } else {
-      // this.reportModel.ReportName = 'ChequeBookReportList';
-      this.reportModel.ReportName = 'rptChequeBookReportList';
-    }
-  }
+  
 
   public getSelectedItemText(value: any, collection: IdDescription[]): string {
     let selected = collection.find((x) => x.Id == value);
     return selected.Description;
   }
 
-  public getReportToken = () => {
-    let AccType = this.ChequeBookReportByGroupForm.controls['AccType'].value;
-    console.log(AccType);
-    if (AccType == 0) {
-      alert('Please Select Account Type!');
-    } else {
-      if (
-        !this.chbIsAllMemberStatus &&
-        this.ChequeBookReportByGroupForm.controls['MemNo'].value == ''
-      ) {
-        alert('Please Select Member No!');
-        return;
-      }
-      this.spinner.show();
-      this.setParameter();
-
-      this.displayIFrame = true;
-      console.log(this.reportModel);
-      this.aService
-        .getReportToken(this.reportModel)
-        .pipe(takeUntil(this.destroy$))
-        .subscribe(
-          (x) => {
-            this.setIframe(x);
-            this.spinner.hide();
-          },
-          (err) => {
-            this.spinner.hide();
-          }
-        );
-    }
-  };
+  
 
   onChangeAccType(event: any) {
     let AccTypeId = this.ChequeBookReportByGroupForm.controls['AccType'].value;
+    let selectedCode = this.inputHelpData.AccountTypeList.find(x=> x.Id == this.ChequeBookReportByGroupForm.value.AccType);
+    this.AccDDLName=selectedCode.Description;
     console.log(AccTypeId);
     if (AccTypeId) {
       this.ChequeBookReportByGroupForm.patchValue({
         AccTypeCode: AccTypeId,
       });
     }
+    let AccType = this.ChequeBookReportByGroupForm.value.AccTypeCode;
+    let memNo = this.ChequeBookReportByGroupForm.value.MemNo;
+    console.log('AccType:', AccType);
+    console.log('MemNo:', memNo);
+    this.chequeBookReportService
+      .getAccountInfo(AccType, memNo)
+      .pipe(first())
+      .subscribe((data: any) => {
+        console.log('len', data, data.length);
+        this.ChequeBookReportByGroupForm.controls['AccNumber'].setValue(
+          data[0].Description
+        );
+      });
   }
 
-  onChangeMemNo(event: any) {
-    let memNumber = this.ChequeBookReportByGroupForm.controls['MemNo'].value;
-    let AccTypeCodeId = this.ChequeBookReportByGroupForm.controls['AccTypeCode']
-      .value;
-    console.log(memNumber);
-    console.log(AccTypeCodeId);
-    if (memNumber && AccTypeCodeId) {
-      this.spinner.show();
-      this.chequeBookReportService
-        .getAccountNo(memNumber, AccTypeCodeId)
-        .pipe(takeUntil(this.destroy$))
-        .subscribe((data) => {
-          if (data.AccountNoList.length == 0) {
-            this.spinner.hide();
-            alert('Invalid Account Type or Member No!');
-            this.ChequeBookReportByGroupForm.patchValue({
-              AccType: 0,
-              AccTypeCode: '',
-              MemNo: '',
-            });
-          } else {
-            this.inputHelpAccNoDetails = data;
-            console.log(this.inputHelpAccNoDetails);
-            this.ChequeBookReportByGroupForm.patchValue({
-              AccNo: this.inputHelpAccNoDetails.AccountNoList[0].Description,
-            });
-
-            this.spinner.hide();
-          }
-
-          (err) => {
-            this.spinner.hide();
-          };
-        });
-    } else {
-      alert('Invalid Account Type or Member No!');
-    }
+  onChangeMemNo() {
+    let MemNo = this.ChequeBookReportByGroupForm.value.MemNo;
+    this.chequeBookReportService
+      .GetMemName(MemNo)
+      .pipe(first())
+      .subscribe((data: any) => {
+        this.MemberName = data.MemberName;
+        console.log('MemName:', this.MemberName);
+      });
   }
 
   onChangeAccTypeCode(event: any) {
-    let AccTypeCodeId = this.ChequeBookReportByGroupForm.controls['AccTypeCode']
-      .value;
+    let AccTypeCodeId =
+      this.ChequeBookReportByGroupForm.controls['AccTypeCode'].value;
+      let selectedCode = this.inputHelpData.AccountTypeList.find(x=> x.Id == this.ChequeBookReportByGroupForm.value.AccType);
+      this.AccDDLName=selectedCode.Description;
     console.log(AccTypeCodeId);
     if (AccTypeCodeId) {
       this.spinner.show();
@@ -306,55 +220,144 @@ export class ChequeBookRegisterComponent implements OnInit, OnDestroy {
           };
         });
 
-      // if (AccTypeCodeId == this.inputHelpData.AccountTypeList[0].Id) {
-      //   this.ChequeBookReportByGroupForm.patchValue({
-      //     AccType: this.inputHelpData.AccountTypeList[0].Id,
-      //   });
-      // } else if (AccTypeCodeId == this.inputHelpData.AccountTypeList[1].Id) {
-      //   this.ChequeBookReportByGroupForm.patchValue({
-      //     AccType: this.inputHelpData.AccountTypeList[1].Id,
-      //   });
-      // } else if (AccTypeCodeId == this.inputHelpData.AccountTypeList[2].Id) {
-      //   this.ChequeBookReportByGroupForm.patchValue({
-      //     AccType: this.inputHelpData.AccountTypeList[2].Id,
-      //   });
-      // } else if (AccTypeCodeId == this.inputHelpData.AccountTypeList[3].Id) {
-      //   this.ChequeBookReportByGroupForm.patchValue({
-      //     AccType: this.inputHelpData.AccountTypeList[3].Id,
-      //   });
-      // } else if (AccTypeCodeId == this.inputHelpData.AccountTypeList[4].Id) {
-      //   this.ChequeBookReportByGroupForm.patchValue({
-      //     AccType: this.inputHelpData.AccountTypeList[4].Id,
-      //   });
-      // } else if (AccTypeCodeId == this.inputHelpData.AccountTypeList[5].Id) {
-      //   this.ChequeBookReportByGroupForm.patchValue({
-      //     AccType: this.inputHelpData.AccountTypeList[5].Id,
-      //   });
-      // } else if (AccTypeCodeId == this.inputHelpData.AccountTypeList[6].Id) {
-      //   this.ChequeBookReportByGroupForm.patchValue({
-      //     AccType: this.inputHelpData.AccountTypeList[6].Id,
-      //   });
-      // } else if (AccTypeCodeId == this.inputHelpData.AccountTypeList[7].Id) {
-      //   this.ChequeBookReportByGroupForm.patchValue({
-      //     AccType: this.inputHelpData.AccountTypeList[7].Id,
-      //   });
-      // } else if (AccTypeCodeId == this.inputHelpData.AccountTypeList[8].Id) {
-      //   this.ChequeBookReportByGroupForm.patchValue({
-      //     AccType: this.inputHelpData.AccountTypeList[8].Id,
-      //   });
-      // } else {
-      //   alert('Invalid Account Type!');
-      //   this.ChequeBookReportByGroupForm.patchValue({
-      //     AccType: 0,
-      //     AccTypeCode: '',
-      //   });
-      // }
+      
     }
+
+    let AccType = this.ChequeBookReportByGroupForm.value.AccTypeCode;
+    let memNo = this.ChequeBookReportByGroupForm.value.MemNo;
+    console.log('AccType:', AccType);
+    console.log('MemNo:', memNo);
+    this.chequeBookReportService
+      .getAccountInfo(AccType, memNo)
+      .pipe(first())
+      .subscribe((data: any) => {
+        console.log('len', data, data.length);
+        this.ChequeBookReportByGroupForm.controls['AccNumber'].setValue(
+          data[0].Description
+        );
+      });
+  }
+
+
+
+
+ // Date change event
+ applicationDateChange() {
+  var fv = this.ChequeBookReportByGroupForm.value;
+  var value = this.datepipe.transform(fv.IssueFromDate, 'dd-MM-yyyy');
+  var formatedValue = this.aService.convertDateToString(value);
+  this.ChequeBookReportByGroupForm.value.IssueFromDate = formatedValue;
+  this.storefDate = formatedValue;
+  console.log(this.ChequeBookReportByGroupForm.value);
+  console.log(this.storefDate);
+}
+applicationDateChange2() {
+  var fv = this.ChequeBookReportByGroupForm.value;
+  var value = this.datepipe.transform(fv.IssueToDate, 'dd-MM-yyyy');
+  var formatedValue = this.aService.convertDateToString(value);
+  this.ChequeBookReportByGroupForm.value.IssueToDate = formatedValue;
+  this.storetDate = formatedValue;
+  console.log(this.ChequeBookReportByGroupForm.value);
+  console.log(this.storetDate);
+}
+
+
+
+
+  public getReportToken = () => {
+    if(this.ChequeBookReportByGroupForm.value.AccTypeCode==="")
+    {
+      this.toastr.warning("Please Insert AccType!!!")
+      return;
+    }
+    this.spinner.show();
+    this.setParameter();
+    this.displayIFrame = true;
+    console.log(this.reportModel);
+    this.aService
+      .getReportToken(this.reportModel)
+      .pipe(takeUntil(this.destroy$))
+      .subscribe(
+        async(x) => {
+          await this.setIframe(x);
+          this.spinner.hide();
+          setTimeout(() => {
+            location.reload();
+          }, 1000);
+        },
+        (err) => {
+          this.spinner.hide();
+        }
+      );
+  };
+  private setParameter(): void {
+    var fValue = this.ChequeBookReportByGroupForm.value;
+    this.reportModel.Values = [];
+    console.log("chbIsAllMemberStatus",this.chbIsAllMemberStatus)
+    if(this.chbIsAllMemberStatus)
+    {
+      this.reportModel.ReportName = 'CCULB_rptChequeBookReportByGroup';
+    }
+    else{
+      this.reportModel.ReportName = 'CCULB_rptChequeBookReportList';
+    }
+
+    this.reportModel.Values.push(
+      new ReportKeyValue('fDate',this.storefDate)
+    );
+    this.reportModel.Values.push(
+      new ReportKeyValue('tDate', this.storetDate)
+    );
+    if(this.chbIsAllDateStatus)
+    {
+      this.reportModel.Values.push(
+        new ReportKeyValue('nFlag', '0')
+      );
+    }
+    else{
+      this.reportModel.Values.push(
+        new ReportKeyValue('nFlag', '1')
+      );
+    }
+
+    this.reportModel.Values.push(
+      new ReportKeyValue('AccType', fValue.AccTypeCode)
+    );
+
+    this.reportModel.Values.push(
+      new ReportKeyValue('AccDDLName', this.AccDDLName)
+    );
+
+    if(this.chbIsAllMemberStatus)
+    {
+      this.reportModel.Values.push(
+        new ReportKeyValue('memNo', '0')
+      );
+      this.reportModel.Values.push(
+        new ReportKeyValue('memName', 'All Member ')
+      );
+  
+    }
+    else{
+      this.reportModel.Values.push(
+        new ReportKeyValue('memNo', fValue.MemNo)
+      );
+      this.reportModel.Values.push(
+        new ReportKeyValue('memName',this.MemberName )
+      );
+    }
+
+    this.reportModel.Values.push(
+      new ReportKeyValue('AccNo',fValue.AccNumber )
+    );
+    
+
   }
 
   private setIframe = (x: any) => {
     var iFramePath = environment.reportUrl + 'id=' + x.id + '&token=' + x.token;
-
     window.open(iFramePath, '_blank');
   };
+
+ 
 }

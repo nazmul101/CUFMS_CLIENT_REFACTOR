@@ -39,6 +39,8 @@ export class CashBookReportComponent implements OnInit, OnDestroy {
   public MemberDetailsList: MemberDetailsCode = new MemberDetailsCode();
   iFrameUrl: SafeResourceUrl;
   displayIFrame = false;
+  storefDate: any;
+  storetDate: any;
   chbIsBankypeStatus: boolean = false;
   CashBookReportForm: FormGroup;
 
@@ -84,6 +86,9 @@ export class CashBookReportComponent implements OnInit, OnDestroy {
         this.CashBookReportForm.controls['IssueToDate'].setValue(
           data.ApplicationDate
         );
+        this.storefDate = data.ApplicationDate;
+        this.storetDate = data.ApplicationDate;
+
         this.spinner.hide();
       });
   }
@@ -121,10 +126,10 @@ export class CashBookReportComponent implements OnInit, OnDestroy {
     // report Name
 
     this.reportModel.Values.push(
-      new ReportKeyValue('IssueFromDate', fValue.IssueFromDate)
+      new ReportKeyValue('IssueFromDate', this.storefDate)
     );
     this.reportModel.Values.push(
-      new ReportKeyValue('IssueToDate', fValue.IssueToDate)
+      new ReportKeyValue('IssueToDate', this.storetDate)
     );
 
     if (fValue.rbReportLang == 1) {
@@ -178,5 +183,23 @@ export class CashBookReportComponent implements OnInit, OnDestroy {
 
   exitPage() {
     this.router.navigate(['accounting/']);
+  }
+  applicationDateChange() {
+    var fv = this.CashBookReportForm.value;
+    var value = this.datepipe.transform(fv.IssueFromDate, 'dd-MM-yyyy');
+    var formatedValue = this.aService.convertDateToString(value);
+    this.CashBookReportForm.value.IssueFromDate = formatedValue;
+    this.storefDate = formatedValue;
+    console.log(this.CashBookReportForm.value);
+    console.log(this.storefDate);
+  }
+  applicationDateChange2() {
+    var fv = this.CashBookReportForm.value;
+    var value = this.datepipe.transform(fv.IssueToDate, 'dd-MM-yyyy');
+    var formatedValue = this.aService.convertDateToString(value);
+    this.CashBookReportForm.value.IssueToDate = formatedValue;
+    this.storetDate = formatedValue;
+    console.log(this.CashBookReportForm.value);
+    console.log(this.storetDate);
   }
 }

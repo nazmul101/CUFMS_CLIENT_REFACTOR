@@ -38,6 +38,8 @@ export class ReceivedPaymentRegisterByidReportComponent
   public MemberDetailsList: MemberDetailsCode = new MemberDetailsCode();
   iFrameUrl: SafeResourceUrl;
   displayIFrame = false;
+  storefDate:any;
+  storetDate:any;
 
   // chbIsAllMemberStatus: any;
 
@@ -164,6 +166,8 @@ export class ReceivedPaymentRegisterByidReportComponent
         this.ReceivedPaymentRegisterByUnitForm.controls['IssueToDate'].setValue(
           data.ApplicationDate
         );
+        this.storefDate = data.ApplicationDate;
+        this.storetDate = data.ApplicationDate;
         this.spinner.hide();
       });
   }
@@ -466,7 +470,7 @@ export class ReceivedPaymentRegisterByidReportComponent
       this.reportModel.Values.push(new ReportKeyValue('Teller', fValue.Teller));
       this.reportModel.Values.push(new ReportKeyValue('Trn', fValue.Trn));
       this.reportModel.Values.push(
-        new ReportKeyValue('IssueFromDate', fValue.IssueFromDate)
+        new ReportKeyValue('IssueFromDate', this.storefDate)
       );
       this.reportModel.Values.push(
         new ReportKeyValue('IssueToDate', fValue.IssueToDate)
@@ -535,10 +539,10 @@ export class ReceivedPaymentRegisterByidReportComponent
       this.reportModel.Values.push(new ReportKeyValue('Teller', fValue.Teller));
       this.reportModel.Values.push(new ReportKeyValue('Trn', fValue.Trn));
       this.reportModel.Values.push(
-        new ReportKeyValue('IssueFromDate', fValue.IssueFromDate)
+        new ReportKeyValue('IssueFromDate', this.storefDate)
       );
       this.reportModel.Values.push(
-        new ReportKeyValue('IssueToDate', fValue.IssueToDate)
+        new ReportKeyValue('IssueToDate', this.storetDate)
       );
       //start Teller
       if (this.chbIsAllTellerStatus) {
@@ -650,4 +654,22 @@ export class ReceivedPaymentRegisterByidReportComponent
 
     window.open(iFramePath,"_blank");
   };
+  applicationDateChange() {
+    var fv = this.ReceivedPaymentRegisterByUnitForm.value;
+    var value = this.datepipe.transform(fv.IssueFromDate, 'dd-MM-yyyy');
+    var formatedValue = this.aService.convertDateToString(value);
+    this.ReceivedPaymentRegisterByUnitForm.value.IssueFromDate = formatedValue;
+    this.storefDate = formatedValue;
+    console.log(this.ReceivedPaymentRegisterByUnitForm.value);
+    console.log(this.storefDate);
+  }
+  applicationDateChange2() {
+    var fv = this.ReceivedPaymentRegisterByUnitForm.value;
+    var value = this.datepipe.transform(fv.IssueToDate, 'dd-MM-yyyy');
+    var formatedValue = this.aService.convertDateToString(value);
+    this.ReceivedPaymentRegisterByUnitForm.value.IssueToDate = formatedValue;
+    this.storetDate = formatedValue;
+    console.log(this.ReceivedPaymentRegisterByUnitForm.value);
+    console.log(this.storetDate);
+  }
 }

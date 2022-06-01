@@ -63,7 +63,7 @@
 
       <div class="col-md-5">
         <select
-          disabled="IsCollectorDisabled"
+          [attr.disabled]="RiskyAndNonRiskyLoanForm.value.IsAllCollector ? '' : null"
           class="form-control pt-0"
           formControlName="Collector"
           (change)="onChangeCollector($event)"
@@ -106,7 +106,7 @@
       </div>
       <div class="col-md-5">
         <select
-          disabled="IsGroupDisabled"
+          [attr.disabled]="RiskyAndNonRiskyLoanForm.value.IsAllGroup ? '' : null"
           class="form-control pt-0"
           formControlName="Group"
           (change)="onChangeGroup($event)"
@@ -181,6 +181,7 @@
           formControlName="IssueFromDate"
           [bsConfig]="{ dateInputFormat: 'DD/MM/YYYY' }"
           autocomplete="off"
+          (ngModelChange)="applicationDateChange()"
         />
       </div>
       <label class="col-md-2 col-form-label">To date:</label>
@@ -193,6 +194,7 @@
           formControlName="IssueToDate"
           [bsConfig]="{ dateInputFormat: 'DD/MM/YYYY' }"
           autocomplete="off"
+          (ngModelChange)="applicationDateChange2()"
         />
       </div>
     </div>

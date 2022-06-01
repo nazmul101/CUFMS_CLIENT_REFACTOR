@@ -17,7 +17,7 @@
       </div>
       <div class="col-md-4">
         <select
-          class="form-control"
+          class="form-control pt-0"
           formControlName="AccountDdl"
           (change)="AccDDLChange()"
         >
@@ -30,7 +30,9 @@
           </option>
         </select>
       </div>
-      <label class="col-md-2 col-form-label" >{{AccDsc.AccTypeModeDesc}}</label>
+      <label class="col-md-2 col-form-label">{{
+        AccDsc.AccTypeModeDesc
+      }}</label>
     </div>
 
     <div class="form-group row">
@@ -59,7 +61,7 @@
       </div>
       <div class="col-md-4">
         <select
-          class="form-control"
+          class="form-control pt-0"
           formControlName="CollectorCodeDdl"
           (change)="CollectorCodeDDLChange()"
         >
@@ -100,7 +102,7 @@
       </div>
       <div class="col-md-4">
         <select
-          class="form-control"
+          class="form-control pt-0"
           formControlName="AllGroupDdl"
           (change)="GroupDDLOptChange()"
         >
@@ -138,22 +140,15 @@
           (focusout)="MemNumberInput()"
         />
       </div>
-      <label class="col-md-3 col-form-label">{{MemName.MemName}}</label>
+      <label class="col-md-3 col-form-label">{{ MemName.MemName }}</label>
     </div>
 
-
     <div class="form-group row">
-      <div class="col-md-1">
-
-      </div>
+      <div class="col-md-1"></div>
       <label class="col-md-3 col-form-label">Month Of </label>
 
-
       <div class="col-md-3">
-        <select
-          class="form-control"
-          formControlName="AllMonthDdl"
-        >
+        <select class="form-control pt-0" formControlName="AllMonthDdl">
           <option value="0">-Select-</option>
           <option
             *ngFor="let item of pageLoadModel.AllMonthDropdown"
@@ -164,13 +159,8 @@
         </select>
       </div>
 
-
-
       <div class="col-md-3">
-        <select
-          class="form-control"
-          formControlName="AllYearDdl"
-        >
+        <select class="form-control pt-0" formControlName="AllYearDdl">
           <option value="0">-Select-</option>
           <option
             *ngFor="let item of pageLoadModel.AllYearDropdown"
@@ -180,7 +170,6 @@
           </option>
         </select>
       </div>
-
     </div>
 
     <div class="form-group row">
@@ -213,7 +202,7 @@
       <label class="col-md-3 col-form-label"
         >Input Defaulter No. of Period
       </label>
-      <div class="col-md-2"  *ngIf="fromFieldHide">
+      <div class="col-md-2" *ngIf="fromFieldHide">
         <input
           type="text"
           class="form-control"
@@ -249,29 +238,26 @@
     </div>
 
     <div class="buttons mb-2">
-
       <button class="btn btn-warning ml-2" id="btn4" (click)="GenerateReport()">
         Generate
       </button>
-        <button class="btn btn-primary" id="btn1" (click)="ViewTableData()">
-          View
-        </button>
-        <button class="btn btn-success ml-2" id="btn2" (click)="getReportToken()">
-          Print
-        </button>
-
+      <button class="btn btn-primary" id="btn1" (click)="ViewTableData()">
+        View
+      </button>
+      <button class="btn btn-success ml-2" id="btn2" (click)="getReportToken()">
+        Print
+      </button>
+      <!-- 
         <button class="btn btn-danger ml-2" id="btn3" (click)="exitPage()">
           Exit
-        </button>
+        </button> -->
     </div>
-
-
 
     <!-- *ngIf="checked"
     *ngIf="ViewDataList.length != 0" -->
 
     <span *ngIf="checked">
-      <div  class="mx-auto mt-1 col-md-12 set-height">
+      <div class="mx-auto mt-1 col-md-12 set-height">
         <table id="Data">
           <tr>
             <th>Action</th>
@@ -286,12 +272,10 @@
             <th>Int.Rate</th>
             <th>No.Instl.</th>
             <th>Outs.Bal.</th>
-         
-
           </tr>
           <tr *ngFor="let item of ViewDataList; let i = index">
             <td class="text-center">
-             <button class="btn btn-success ml-2">Details</button>
+              <button class="btn btn-success ml-2">Details</button>
             </td>
             <td>
               {{ item.MemNo }}
@@ -305,7 +289,6 @@
             <td>
               {{ item.DueNoInstl }}
             </td>
-
 
             <td>
               {{ item.DuePrincAmt }}
@@ -326,7 +309,6 @@
             <td>
               {{ item.AccBalance }}
             </td>
-
           </tr>
         </table>
       </div>

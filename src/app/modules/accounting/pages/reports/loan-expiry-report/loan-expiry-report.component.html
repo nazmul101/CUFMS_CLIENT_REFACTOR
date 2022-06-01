@@ -16,6 +16,7 @@
           formControlName="ExpiryDate"
           [bsConfig]="{ dateInputFormat: 'DD/MM/YYYY' }"
           autocomplete="off"
+          (ngModelChange)="applicationDateChange()"
         />
       </div>
     </div>

@@ -32,6 +32,8 @@ export class MemberStatementReportComponent implements OnInit, OnDestroy {
 
   iFrameUrl: SafeResourceUrl;
   displayIFrame = false;
+  storefDate: any;
+  storetDate: any;
 
   MemberStatementForm: FormGroup;
   constructor(
@@ -87,6 +89,8 @@ export class MemberStatementReportComponent implements OnInit, OnDestroy {
           data.ApplicationDate
         );
         this.spinner.hide();
+        this.storefDate = data.frmDateMemStat;
+        this.storetDate = data.ApplicationDate;
       });
   }
 
@@ -131,10 +135,10 @@ export class MemberStatementReportComponent implements OnInit, OnDestroy {
     this.reportModel.Values = [];
 
     this.reportModel.Values.push(
-      new ReportKeyValue('IssueFromDate', fValue.IssueFromDate)
+      new ReportKeyValue('IssueFromDate', this.storefDate)
     );
     this.reportModel.Values.push(
-      new ReportKeyValue('IssueToDate', fValue.IssueToDate)
+      new ReportKeyValue('IssueToDate', this.storetDate)
     );
     this.reportModel.Values.push(new ReportKeyValue('MemNo', fValue.MemNo));
     var mName = this.MemberDetailsList.MemberName;
@@ -184,4 +188,24 @@ export class MemberStatementReportComponent implements OnInit, OnDestroy {
 
     window.open(iFramePath,"_blank");
   }
+
+    // Date change event
+    applicationDateChange() {
+      var fv = this.MemberStatementForm.value;
+      var value = this.datepipe.transform(fv.IssueFromDate, 'dd-MM-yyyy');
+      var formatedValue = this.aService.convertDateToString(value);
+      this.MemberStatementForm.value.IssueFromDate = formatedValue;
+      this.storefDate = formatedValue;
+      console.log(this.MemberStatementForm.value);
+      console.log(this.storefDate);
+    }
+    applicationDateChange2() {
+      var fv = this.MemberStatementForm.value;
+      var value = this.datepipe.transform(fv.IssueToDate, 'dd-MM-yyyy');
+      var formatedValue = this.aService.convertDateToString(value);
+      this.MemberStatementForm.value.IssueToDate = formatedValue;
+      this.storetDate = formatedValue;
+      console.log(this.MemberStatementForm.value);
+      console.log(this.storetDate);
+    }
 }

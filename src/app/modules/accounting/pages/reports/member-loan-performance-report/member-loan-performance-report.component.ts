@@ -123,7 +123,7 @@ export class MemberLoanPerformanceReportComponent implements OnInit, OnDestroy {
             this.MemberDetailsList = x;
             // invalid memberno
             if (this.MemberDetailsList.MemberNo == 0) {
-              this.toastr.error('Invalid Member No!', 'Error');
+              alert('Invalid Member No!');
             }
             if (this.MemberDetailsList.MemberName) {
               this.LoanPerformanceReportForm.patchValue({
@@ -157,7 +157,7 @@ export class MemberLoanPerformanceReportComponent implements OnInit, OnDestroy {
 
   public getReportToken = () => {
     if (this.LoanPerformanceReportForm.invalid) {
-      this.toastr.warning('Please Input Account Type!');
+      alert('Please Input Account Type!');
       return;
     }
 

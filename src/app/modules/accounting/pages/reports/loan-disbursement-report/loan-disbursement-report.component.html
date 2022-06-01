@@ -29,7 +29,7 @@
 
       <div class="col-md-5">
         <select
-          disabled="IsAccTypeDisabled"
+          [attr.disabled]="LoanDisbursementForm.value.IsAllAccType ? '' : null"
           class="form-control pt-0"
           formControlName="AccType"
           (change)="onChangeAccType($event)"
@@ -72,7 +72,7 @@
 
       <div class="col-md-5">
         <select
-          disabled="IsCollectorDisabled"
+          [attr.disabled]="LoanDisbursementForm.value.IsAllCollector ? '' : null"
           class="form-control pt-0"
           formControlName="Collector"
           (change)="onChangeCollector($event)"
@@ -115,7 +115,7 @@
 
       <div class="col-md-5">
         <select
-          disabled="IsGroupDisabled"
+          [attr.disabled]="LoanDisbursementForm.value.IsAllGroup ? '' : null"
           class="form-control pt-0"
           formControlName="Group"
           (change)="onChangeGroup($event)"
@@ -153,6 +153,7 @@
           id="MemNo"
           formControlName="MemNo"
           name="MemNo"
+          [attr.disabled]="LoanDisbursementForm.value.IsAllMember ? '' : null"
         />
       </div>
 
@@ -182,7 +183,7 @@
       <label class="col-md-3 col-form-label">All Gender</label>
       <div class="col-md-3">
         <select
-          disabled="IsGenderDisabled"
+          [attr.disabled]="LoanDisbursementForm.value.IsAllGender ? '' : null"
           class="form-control pt-0"
           formControlName="Gender"
         >
@@ -224,9 +225,9 @@
 
       <div class="col-md-5">
         <select
+          [attr.disabled]="LoanDisbursementForm.value.IsAllTeller ? '' : null"
           class="form-control pt-0"
           formControlName="Teller"
-          disabled="IsTellerDisabled"
           (change)="onChangeTeller($event)"
         >
           <option value="0">-Select-</option>
@@ -256,7 +257,7 @@
       <label class="col-md-3 col-form-label">All Disburse. Type</label>
       <div class="col-md-3">
         <select
-          disabled="IsDisburseDisabled"
+          [attr.disabled]="LoanDisbursementForm.value.IsAllDisburse ? '' : null"
           class="form-control pt-0"
           formControlName="Disburse"
         >
@@ -298,9 +299,9 @@
 
       <div class="col-md-5">
         <select
+          [attr.disabled]="LoanDisbursementForm.value.IsAllPurpose ? '' : null"
           class="form-control pt-0"
           formControlName="Purpose"
-          disabled="IsPurposeDisabled"
           (change)="onChangePurpose($event)"
         >
           <option value="0">-Select-</option>
@@ -320,7 +321,7 @@
       >
       <div class="col-md-3">
         <input
-          class="form-check-input position-static ml-1 checkbox"
+          class="form-check-input position-static ml-1 mt-3 checkbox"
           type="checkbox"
           id="chbSkipLoanPurpose"
           formControlName="chbSkipLoanPurpose"
@@ -339,6 +340,7 @@
           formControlName="IssueFromDate"
           [bsConfig]="{ dateInputFormat: 'DD/MM/YYYY' }"
           autocomplete="off"
+          (ngModelChange)="applicationDateChange()"
         />
       </div>
       <label class="col-md-2 col-form-label">To date:</label>
@@ -351,6 +353,7 @@
           formControlName="IssueToDate"
           [bsConfig]="{ dateInputFormat: 'DD/MM/YYYY' }"
           autocomplete="off"
+          (ngModelChange)="applicationDateChange2()"
         />
       </div>
     </div>

@@ -42,6 +42,7 @@ export class LedgerBalanceReportByCtrlComponent implements OnInit {
   ReportDDLValue: any;
   ReportDDLName: any;
   LedgerBalanceReportForm: FormGroup;
+  storeFDate: any;
 
   constructor(
     private spinner: NgxSpinnerService,
@@ -83,6 +84,7 @@ export class LedgerBalanceReportByCtrlComponent implements OnInit {
         this.LedgerBalanceReportForm.controls['IssueFromDate'].setValue(
           this.pageLoadModel.FromDate
         );
+        this.storeFDate = this.pageLoadModel.FromDate;
       });
 
     this.LedgerBalanceReportForm.get('AllGroupDdl').disable();
@@ -125,7 +127,7 @@ export class LedgerBalanceReportByCtrlComponent implements OnInit {
 
   public getReportToken = () => {
     console.log('FinalCheck', this.ReportDDLValue);
-    if (this.ReportDDLValue ==null) {
+    if (this.ReportDDLValue == null) {
       this.toastr.warning('Plase Select Report Head!');
       return;
     }
@@ -150,9 +152,7 @@ export class LedgerBalanceReportByCtrlComponent implements OnInit {
     var fValue = this.LedgerBalanceReportForm.value;
     this.reportModel.Values = [];
 
-    this.reportModel.Values.push(
-      new ReportKeyValue('fDate', fValue.IssueFromDate)
-    );
+    this.reportModel.Values.push(new ReportKeyValue('fDate', this.storeFDate));
     this.reportModel.Values.push(
       new ReportKeyValue('reportHeadValue', this.ReportDDLValue)
     );
@@ -178,5 +178,16 @@ export class LedgerBalanceReportByCtrlComponent implements OnInit {
 
   exitPage() {
     this.router.navigate(['accounting/']);
+  }
+
+  // Date change event
+  applicationDateChange() {
+    var fv = this.LedgerBalanceReportForm.value;
+    var value = this.datepipe.transform(fv.IssueFromDate, 'dd-MM-yyyy');
+    var formatedValue = this.aService.convertDateToString(value);
+    this.LedgerBalanceReportForm.value.IssueFromDate = formatedValue;
+    this.storeFDate = formatedValue;
+    console.log(this.LedgerBalanceReportForm.value);
+    console.log(this.storeFDate);
   }
 }

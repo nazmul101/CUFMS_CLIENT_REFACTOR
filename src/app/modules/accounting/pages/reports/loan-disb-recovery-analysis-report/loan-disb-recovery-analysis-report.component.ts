@@ -43,11 +43,13 @@ import { IdDescription } from 'src/app/interfaces/id-description';
   styleUrls: ['./loan-disb-recovery-analysis-report.component.css'],
 })
 export class LoanDisbRecoveryAnalysisReportComponent implements OnInit {
-  public inputHelpData: LoanReceivedReportInputHelp = new LoanReceivedReportInputHelp();
+  public inputHelpData: LoanReceivedReportInputHelp =
+    new LoanReceivedReportInputHelp();
   UserData: UserInfo;
   public accTypeClassData: AccClassDetails = new AccClassDetails();
   private destroy$: Subject<void> = new Subject<void>();
-  public pageLoadModel: MutualAidServiceReportPageLoadModel = new MutualAidServiceReportPageLoadModel();
+  public pageLoadModel: MutualAidServiceReportPageLoadModel =
+    new MutualAidServiceReportPageLoadModel();
   private reportModel: ReportCommonModel = new ReportCommonModel();
   iFrameUrl: SafeResourceUrl;
   displayIFrame = false;
@@ -60,6 +62,9 @@ export class LoanDisbRecoveryAnalysisReportComponent implements OnInit {
 
   chbIsAllCollectorStatus: any;
   IsCollectorDisabled: any;
+  storefDate: any;
+  storef1Date: any;
+  storetDate: any;
 
   selectedItem: any[] = [];
 
@@ -113,7 +118,11 @@ export class LoanDisbRecoveryAnalysisReportComponent implements OnInit {
         this.LoanDisbRecoveryAnalysisForm.controls['IssueToDate1'].setValue(
           this.pageLoadModel.FromDate
         );
+        this.storef1Date = this.pageLoadModel.FromDate;
+        this.storefDate = this.pageLoadModel.FromDate;
+        this.storetDate = this.pageLoadModel.FromDate;
       });
+
   }
   private getInputHelpData2(): void {
     this.spinner.show();
@@ -137,6 +146,8 @@ export class LoanDisbRecoveryAnalysisReportComponent implements OnInit {
     this.LoanDisbRecoveryAnalysisForm.controls['IssueToDate1'].setValue(
       this.pageLoadModel.FromDate
     );
+    this.storef1Date = this.pageLoadModel.FromDate;
+    this.storetDate = this.pageLoadModel.FromDate;
   }
   AccRbSelect() {
     this.LoanAccShow = false;
@@ -197,7 +208,7 @@ export class LoanDisbRecoveryAnalysisReportComponent implements OnInit {
     // start date push
     if (fValue.AccountServiceRb == '0') {
       this.reportModel.Values.push(
-        new ReportKeyValue('AsOnDate', fValue.IssueFromDate)
+        new ReportKeyValue('AsOnDate', this.storefDate)
       );
     } else {
       this.reportModel.Values.push(new ReportKeyValue('AsOnDate', ''));
@@ -205,10 +216,10 @@ export class LoanDisbRecoveryAnalysisReportComponent implements OnInit {
 
     if (fValue.AccountServiceRb == '1') {
       this.reportModel.Values.push(
-        new ReportKeyValue('fDate', fValue.IssueFromDate1)
+        new ReportKeyValue('fDate', this.storef1Date)
       );
       this.reportModel.Values.push(
-        new ReportKeyValue('tDate', fValue.IssueToDate1)
+        new ReportKeyValue('tDate', this.storetDate)
       );
     } else {
       this.reportModel.Values.push(new ReportKeyValue('fDate', ''));
@@ -300,9 +311,8 @@ export class LoanDisbRecoveryAnalysisReportComponent implements OnInit {
   }
 
   onChangeCollectorCode(event: any) {
-    let CollectorCodeId = this.LoanDisbRecoveryAnalysisForm.controls[
-      'CollectorCode'
-    ].value;
+    let CollectorCodeId =
+      this.LoanDisbRecoveryAnalysisForm.controls['CollectorCode'].value;
     console.log(CollectorCodeId);
     if (CollectorCodeId) {
       this.LoanDisbRecoveryAnalysisForm.patchValue({
@@ -332,8 +342,8 @@ export class LoanDisbRecoveryAnalysisReportComponent implements OnInit {
   }
 
   onChangeCollector(event: any) {
-    let CollectorId = this.LoanDisbRecoveryAnalysisForm.controls['Collector']
-      .value;
+    let CollectorId =
+      this.LoanDisbRecoveryAnalysisForm.controls['Collector'].value;
     console.log(CollectorId);
     if (CollectorId) {
       this.LoanDisbRecoveryAnalysisForm.patchValue({
@@ -360,5 +370,34 @@ export class LoanDisbRecoveryAnalysisReportComponent implements OnInit {
       this.selectedItem = temp;
       console.log(this.selectedItem);
     }
+  }
+
+  asGoOnDateChange() {
+    var fv = this.LoanDisbRecoveryAnalysisForm.value;
+    var value = this.datepipe.transform(fv.IssueFromDate, 'dd-MM-yyyy');
+    var formatedValue = this.aService.convertDateToString(value);
+    this.LoanDisbRecoveryAnalysisForm.value.IssueFromDate = formatedValue;
+    this.storefDate = formatedValue;
+    console.log(this.LoanDisbRecoveryAnalysisForm.value);
+    console.log(this.storefDate);
+  }
+
+  applicationDateChange() {
+    var fv = this.LoanDisbRecoveryAnalysisForm.value;
+    var value = this.datepipe.transform(fv.IssueFromDate1, 'dd-MM-yyyy');
+    var formatedValue = this.aService.convertDateToString(value);
+    this.LoanDisbRecoveryAnalysisForm.value.IssueFromDate1 = formatedValue;
+    this.storef1Date = formatedValue;
+    console.log(this.LoanDisbRecoveryAnalysisForm.value);
+    console.log(this.storef1Date);
+  }
+  applicationDateChange2() {
+    var fv = this.LoanDisbRecoveryAnalysisForm.value;
+    var value = this.datepipe.transform(fv.IssueToDate1, 'dd-MM-yyyy');
+    var formatedValue = this.aService.convertDateToString(value);
+    this.LoanDisbRecoveryAnalysisForm.value.IssueToDate1 = formatedValue;
+    this.storetDate = formatedValue;
+    console.log(this.LoanDisbRecoveryAnalysisForm.value);
+    console.log(this.storetDate);
   }
 }

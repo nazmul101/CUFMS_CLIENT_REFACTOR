@@ -25,12 +25,15 @@ import { MemberDetailsCode } from 'src/app/interfaces/loan-info-report';
   styleUrls: ['./account-transfer-report.component.css'],
 })
 export class AccountTransferReportComponent implements OnInit, OnDestroy {
-  public inputHelpData: LoanReceivedReportInputHelp = new LoanReceivedReportInputHelp();
+  public inputHelpData: LoanReceivedReportInputHelp =
+    new LoanReceivedReportInputHelp();
   private destroy$: Subject<void> = new Subject<void>();
   private reportModel: ReportCommonModel = new ReportCommonModel();
   public MemberDetailsList: MemberDetailsCode = new MemberDetailsCode();
   iFrameUrl: SafeResourceUrl;
   displayIFrame = false;
+  storefDate: any;
+  storetDate: any;
 
   chbIsAllAccTypeStatus: any;
   IsAccTypeDisabled: any;
@@ -85,6 +88,8 @@ export class AccountTransferReportComponent implements OnInit, OnDestroy {
         this.AccountTransferListForm.controls['IssueToDate'].setValue(
           data.ApplicationDate
         );
+        this.storefDate = data.ApplicationDate;
+        this.storetDate = data.ApplicationDate;
         this.spinner.hide();
       });
   }
@@ -95,8 +100,8 @@ export class AccountTransferReportComponent implements OnInit, OnDestroy {
   }
 
   onChangeAccTypeCode(event: any) {
-    let AccTypeCodeId = this.AccountTransferListForm.controls['AccTypeCode']
-      .value;
+    let AccTypeCodeId =
+      this.AccountTransferListForm.controls['AccTypeCode'].value;
     console.log(AccTypeCodeId);
     if (AccTypeCodeId) {
       this.AccountTransferListForm.patchValue({
@@ -115,7 +120,7 @@ export class AccountTransferReportComponent implements OnInit, OnDestroy {
     if (selected != undefined) {
       return selected.Id;
     } else {
-      this.toastr.error('Invalid Account Type!', 'Error');
+      alert('Invalid Account Type!');
       this.AccountTransferListForm.patchValue({
         AccType: 0,
         AccTypeCode: '',
@@ -155,10 +160,10 @@ export class AccountTransferReportComponent implements OnInit, OnDestroy {
     this.reportModel.Values = [];
 
     this.reportModel.Values.push(
-      new ReportKeyValue('IssueFromDate', fValue.IssueFromDate)
+      new ReportKeyValue('IssueFromDate', this.storefDate)
     );
     this.reportModel.Values.push(
-      new ReportKeyValue('IssueToDate', fValue.IssueToDate)
+      new ReportKeyValue('IssueToDate', this.storetDate)
     );
     this.reportModel.Values.push(new ReportKeyValue('AccType', fValue.AccType));
     //start AccType
@@ -208,6 +213,26 @@ export class AccountTransferReportComponent implements OnInit, OnDestroy {
   private setIframe = (x: any) => {
     var iFramePath = environment.reportUrl + 'id=' + x.id + '&token=' + x.token;
 
-    window.open(iFramePath,"_blank");
+    window.open(iFramePath, '_blank');
+  };
+
+  // Date change event
+  applicationDateChange() {
+    var fv = this.AccountTransferListForm.value;
+    var value = this.datepipe.transform(fv.IssueFromDate, 'dd-MM-yyyy');
+    var formatedValue = this.aService.convertDateToString(value);
+    this.AccountTransferListForm.value.IssueFromDate = formatedValue;
+    this.storefDate = formatedValue;
+    console.log(this.AccountTransferListForm.value);
+    console.log(this.storefDate);
+  }
+  applicationDateChange2() {
+    var fv = this.AccountTransferListForm.value;
+    var value = this.datepipe.transform(fv.IssueToDate, 'dd-MM-yyyy');
+    var formatedValue = this.aService.convertDateToString(value);
+    this.AccountTransferListForm.value.IssueToDate = formatedValue;
+    this.storetDate = formatedValue;
+    console.log(this.AccountTransferListForm.value);
+    console.log(this.storetDate);
   }
 }

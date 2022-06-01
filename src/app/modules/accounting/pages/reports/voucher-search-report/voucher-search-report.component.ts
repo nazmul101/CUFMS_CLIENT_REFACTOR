@@ -87,7 +87,7 @@ export class VoucherSearchReportComponent implements OnInit, OnDestroy {
   }
   private initializeForm() {
     this.VoucherReportForm = new FormGroup({
-      CustomerServiceRb: new FormControl('1'),
+      CustomerServiceRb: new FormControl('0'),
 
       VoucherDate: new FormControl(''),
       VoucherNo: new FormControl('0'),
@@ -98,6 +98,7 @@ export class VoucherSearchReportComponent implements OnInit, OnDestroy {
     var fv = this.VoucherReportForm.value;
     var dataD = this.VoucherReportForm.value.VoucherDate.toString();
     console.log(dataD.length);
+    console.log("ButtonValue:",this.VoucherReportForm.value.CustomerServiceRb)
     if (dataD.length > 10) {
       var value = this.datepipe.transform(fv.VoucherDate, 'dd-MM-yyyy');
       this.VoucherReportForm.value.VoucherDate = this.voucherService.convertDateToString(
@@ -106,6 +107,7 @@ export class VoucherSearchReportComponent implements OnInit, OnDestroy {
       console.log(this.voucherService.convertDateToString(value));
       dataD = this.voucherService.convertDateToString(value);
     }
+    console.log("DateCheck:",dataD)
     this.voucherService
       .VoucherSearchButton(
         dataD,

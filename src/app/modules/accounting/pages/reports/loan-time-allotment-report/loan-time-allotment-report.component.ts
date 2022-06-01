@@ -28,13 +28,17 @@ import { MemberDetailsCode } from 'src/app/interfaces/loan-info-report';
   styleUrls: ['./loan-time-allotment-report.component.css'],
 })
 export class LoanTimeAllotmentReportComponent implements OnInit, OnDestroy {
-  public inputHelpData: LoanReceivedReportInputHelp = new LoanReceivedReportInputHelp();
+  public inputHelpData: LoanReceivedReportInputHelp =
+    new LoanReceivedReportInputHelp();
   public accTypeClassData: AccClassDetails = new AccClassDetails();
   private destroy$: Subject<void> = new Subject<void>();
   private reportModel: ReportCommonModel = new ReportCommonModel();
   public MemberDetailsList: MemberDetailsCode = new MemberDetailsCode();
   iFrameUrl: SafeResourceUrl;
   displayIFrame = false;
+
+  storeFvalue: any;
+  storeTvalue: any;
 
   chbIsAllMemberStatus: any;
 
@@ -74,8 +78,6 @@ export class LoanTimeAllotmentReportComponent implements OnInit, OnDestroy {
       IsAllMember: new FormControl('true'),
       MemNo: new FormControl(''),
       MemName: new FormControl(''),
-
-
     });
   }
 
@@ -93,6 +95,8 @@ export class LoanTimeAllotmentReportComponent implements OnInit, OnDestroy {
         this.LoanTimeAllotmentForm.controls['IssueToDate'].setValue(
           data.ApplicationDate
         );
+        this.storeFvalue = data.ApplicationDate;
+        this.storeTvalue = data.ApplicationDate;
         this.spinner.hide();
       });
   }
@@ -151,8 +155,8 @@ export class LoanTimeAllotmentReportComponent implements OnInit, OnDestroy {
   }
 
   onChangeAccTypeCode(event: any) {
-    let AccTypeCodeId = this.LoanTimeAllotmentForm.controls['AccTypeCode']
-      .value;
+    let AccTypeCodeId =
+      this.LoanTimeAllotmentForm.controls['AccTypeCode'].value;
     console.log(AccTypeCodeId);
     if (AccTypeCodeId) {
       this.LoanTimeAllotmentForm.patchValue({
@@ -161,7 +165,6 @@ export class LoanTimeAllotmentReportComponent implements OnInit, OnDestroy {
           this.inputHelpData.AccountTypeList
         ),
       });
-
     }
   }
   public getSelectedItemIDAccType(
@@ -187,7 +190,6 @@ export class LoanTimeAllotmentReportComponent implements OnInit, OnDestroy {
       this.LoanTimeAllotmentForm.patchValue({
         AccTypeCode: AccTypeId,
       });
-
     }
   }
 
@@ -202,10 +204,10 @@ export class LoanTimeAllotmentReportComponent implements OnInit, OnDestroy {
 
     this.reportModel.Values.push(new ReportKeyValue('AccType', fValue.AccType));
     this.reportModel.Values.push(
-      new ReportKeyValue('IssueFromDate', fValue.IssueFromDate)
+      new ReportKeyValue('IssueFromDate', this.storeFvalue)
     );
     this.reportModel.Values.push(
-      new ReportKeyValue('IssueToDate', fValue.IssueToDate)
+      new ReportKeyValue('IssueToDate', this.storeTvalue)
     );
 
     this.reportModel.Values.push(
@@ -221,11 +223,9 @@ export class LoanTimeAllotmentReportComponent implements OnInit, OnDestroy {
       )
     );
 
-    if(fValue.MemNo=="")
-    {
+    if (fValue.MemNo == '') {
       this.reportModel.Values.push(new ReportKeyValue('MemNo', '0'));
-    }
-    else{
+    } else {
       this.reportModel.Values.push(new ReportKeyValue('MemNo', fValue.MemNo));
     }
 
@@ -239,8 +239,6 @@ export class LoanTimeAllotmentReportComponent implements OnInit, OnDestroy {
       this.reportModel.Values.push(new ReportKeyValue('MemberDesc', mName));
     }
     // end Member
-
-
   }
 
   public getReportToken = () => {
@@ -268,9 +266,28 @@ export class LoanTimeAllotmentReportComponent implements OnInit, OnDestroy {
     }
   };
   private setIframe = (x: any) => {
-
     var iFramePath = environment.reportUrl + 'id=' + x.id + '&token=' + x.token;
 
-   window.open(iFramePath,"_blank");
+    window.open(iFramePath, '_blank');
   };
+
+  // Date change event
+  applicationDateChange() {
+    var fv = this.LoanTimeAllotmentForm.value;
+    var value = this.datepipe.transform(fv.IssueFromDate, 'dd-MM-yyyy');
+    var formatedValue = this.aService.convertDateToString(value);
+    this.LoanTimeAllotmentForm.value.IssueFromDate = formatedValue;
+    this.storeFvalue = formatedValue;
+    console.log(this.LoanTimeAllotmentForm.value);
+    console.log(this.storeFvalue);
+  }
+  applicationDateChange2() {
+    var fv = this.LoanTimeAllotmentForm.value;
+    var value = this.datepipe.transform(fv.IssueToDate, 'dd-MM-yyyy');
+    var formatedValue = this.aService.convertDateToString(value);
+    this.LoanTimeAllotmentForm.value.IssueToDate = formatedValue;
+    this.storeTvalue = formatedValue;
+    console.log(this.LoanTimeAllotmentForm.value);
+    console.log(this.storeTvalue);
+  }
 }
