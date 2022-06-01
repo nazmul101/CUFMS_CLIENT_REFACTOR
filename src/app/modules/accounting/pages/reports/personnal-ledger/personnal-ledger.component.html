@@ -56,6 +56,7 @@
           value="0"
           formControlName="AccChb"
           (change)="checkBoxUpdate()"
+          [(ngModel)]="CheckedOrNot"
         />
       </div>
       <label class="col-md-2 col-form-label">With Close A/C</label>
@@ -80,7 +81,7 @@
                 type="checkbox"
                 [checked]="item.CheckBox"
                 formControlName="checkBoxCntrl"
-                (change)="changeCheck(i, item)"
+                (change)="unCheckMethod(i, item)"
               />
             </td>
             <td>
@@ -119,7 +120,7 @@
                 type="checkbox"
                 [checked]="item.CheckBox"
                 formControlName="checkBoxCntrl"
-                (change)="changeCheck(i, item)"
+                (change)="checkMethod(i, item)"
               />
             </td>
             <td>{{ item.AccType }}</td>
