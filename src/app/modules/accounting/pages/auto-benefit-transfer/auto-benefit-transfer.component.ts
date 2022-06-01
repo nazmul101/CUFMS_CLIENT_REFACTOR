@@ -28,6 +28,7 @@ export class AutoBenefitTransferComponent implements OnInit {
   AutoBenefitTransferForm: FormGroup;
   accTypeList = [];
   accInfoList: any = [];
+  RevAccList: any = [];
   AccType: string = '';
   AccShortDescription: string = '';
   commonData: IApplicationCommonModel;
@@ -105,6 +106,7 @@ export class AutoBenefitTransferComponent implements OnInit {
       .subscribe((x) => {
         this.spinner.hide();
         this.accInfoList = x;
+        this.accInfoList.ShowVoucherNo = true;
         if (x.AccTypeDescription == '3 Month Savings Scheme') {
           this.AccShortDescription = 'Interest Paid on 3Month FDR';
         } else if (x.AccTypeDescription == '1 Month Benefit Scheme') {
@@ -173,6 +175,9 @@ export class AutoBenefitTransferComponent implements OnInit {
             return;
           }
           alert(x.Message);
+          setTimeout(() => {
+            location.reload();
+          }, 1000);
         },
         (err) => {
           this.spinner.hide();
@@ -201,6 +206,9 @@ export class AutoBenefitTransferComponent implements OnInit {
           return;
         }
         alert(x.Message);
+        setTimeout(() => {
+          location.reload();
+        }, 1000);
       });
   }
 
@@ -221,7 +229,7 @@ export class AutoBenefitTransferComponent implements OnInit {
             alert(x.Message);
             return;
           }
-          alert(x.Message);
+          this.RevAccList = x.ReverseMemList;
         },
         (err) => {
           this.spinner.hide();

@@ -94,8 +94,6 @@ export class AccountEditMaintenanceComponent implements OnInit {
       .pipe(takeUntil(this.destroy$))
       .subscribe((data) => {
         this.inputHelpData = data;
-        console.log('This is process date', this.inputHelpData.OpenDate);
-        //this.accountEditForm.controls['OpenDate'].setValue(data.OpenDate);
         this.spinner.hide();
       });
   }
@@ -265,10 +263,11 @@ export class AccountEditMaintenanceComponent implements OnInit {
     }
     this.spinner.show();
     var fValue = this.accountEditForm.value as IAccountOpenCreate;
-    fValue.OpenDate = typeof this.accountEditForm.value.OpenDate == 'string'
-          ? this.accountEditForm.value.OpenDate
-          : this.convertDateToString(this.accountEditForm.value.OpenDate),
-    fValue.SlabDetails = this.slabDetails;
+    (fValue.OpenDate =
+      typeof this.accountEditForm.value.OpenDate == 'string'
+        ? this.accountEditForm.value.OpenDate
+        : this.convertDateToString(this.accountEditForm.value.OpenDate)),
+      (fValue.SlabDetails = this.slabDetails);
     this.pService
       .Update(fValue)
       .pipe(takeUntil(this.destroy$))
