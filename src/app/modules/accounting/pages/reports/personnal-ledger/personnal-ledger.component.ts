@@ -129,27 +129,26 @@ export class PersonnalLedgerComponent implements OnInit {
       this.checked = true;
     }
   }
+
   public changeCheck(index: any, data: any) {
-    console.log('========', data, data.CheckBox);
-    if (this.notCheckedFilterArray.length > 2 && data.CheckBox != 1) {
-      this.notCheckDataList[index].CheckBox = false;
-      alert('You cannot Checked More than Three!');
-      return;
-    }
-    if (this.notCheckedFilterArray.find((x) => x.Index == index)) {
+    console.log('Array Length:----->', this.notCheckedFilterArray);
+
+    if (this.notCheckedFilterArray.find((x) => x.index == index)) {
       this.notCheckedFilterArray = this.notCheckedFilterArray.filter(
-        (x) => x.Index != index
+        (x) => x.index != index
       );
-    } else {
-      data.Index = index;
-      data.CheckBox = 1;
-      this.notCheckedFilterArray.push(data);
-      console.log(
-        '========this.notCheckedFilterArray',
-        this.notCheckedFilterArray
-      );
+      
     }
+    else{
+      data.index = index;
+      this.notCheckedFilterArray.push(data);
+
+    }
+
+    console.log('ArrayOutSide:----->', this.notCheckedFilterArray);
+    console.log('OutSide Array Length::', this.notCheckedFilterArray.length);
   }
+
 
   checkItem(item: any) {
     if (this.notCheckedFilterArray?.find((x) => x.AccNo === item.AccNo)) {
@@ -186,6 +185,14 @@ export class PersonnalLedgerComponent implements OnInit {
       this.checkedFilterArray.length == 0
     ) {
       this.toastr.warning('There is no Data in the Array!!!');
+      this.spinner.hide();
+      return;
+    }
+     if (
+      this.notCheckedFilterArray.length > 3 ||
+      this.checkedFilterArray.length > 3
+    ) {
+      this.toastr.warning('You Cannot Select More Than Three!!!');
       this.spinner.hide();
       return;
     }
