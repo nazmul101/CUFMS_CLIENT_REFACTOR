@@ -5,7 +5,10 @@ import { NgxSpinnerService } from 'ngx-spinner';
 import { first, takeUntil } from 'rxjs/operators';
 import { AccountingService } from './../../services/accounting.service';
 import { Router } from '@angular/router';
-import { ReportCommonModel, ReportKeyValue } from 'src/app/Models/report-common.model';
+import {
+  ReportCommonModel,
+  ReportKeyValue,
+} from 'src/app/Models/report-common.model';
 import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
 import { DatePipe } from '@angular/common';
 import { LoanReceivedReportService } from 'src/app/services/loanreceived-report.service';
@@ -26,10 +29,11 @@ export class AutoAnniversaryProcessingComponent implements OnInit {
   iFrameUrl: SafeResourceUrl;
   displayIFrame = false;
   accTypeList = [];
-  CalculateBtnShow:boolean=false;
-  PrintBtnShow:boolean=false;
-  AccountNo:any;
-  AccountName:any;
+  anniMemList = [];
+  CalculateBtnShow: boolean = false;
+  PrintBtnShow: boolean = false;
+  AccountNo: any;
+  AccountName: any;
   accInfoList: any = {};
   constructor(
     private autoAnniversaryService: AutoAnniversaryService,
@@ -44,9 +48,7 @@ export class AutoAnniversaryProcessingComponent implements OnInit {
   ) {
     this.reportModel.ReportName = 'CCULB_rptAutoAnniversary03';
     this.reportModel.Values = [];
-
-   }
-
+  }
 
   ngOnInit(): void {
     this.initializeForm();
@@ -56,9 +58,10 @@ export class AutoAnniversaryProcessingComponent implements OnInit {
   private initializeForm() {
     this.AutoAnniversaryProcessForm = new FormGroup({
       SelectedAccountType: new FormControl('0'),
+      VoucherNo: new FormControl(''),
     });
-    this.CalculateBtnShow=false;
-    this.PrintBtnShow=false;
+    this.CalculateBtnShow = false;
+    this.PrintBtnShow = false;
   }
 
   getAccountTypeList = () => {
@@ -82,105 +85,88 @@ export class AutoAnniversaryProcessingComponent implements OnInit {
         this.accInfoList = x;
       });
 
-    if(this.AutoAnniversaryProcessForm.controls['SelectedAccountType'].value==0)
-    {
-      this.CalculateBtnShow=false;
-      this.PrintBtnShow=false;
-
-    }
-    else{
-      this.CalculateBtnShow=true;
-      this.PrintBtnShow=true;
-    }
-
-    this.AccountNo=this.AutoAnniversaryProcessForm.controls['SelectedAccountType'].value;
-    let selectedCode=this.accTypeList.find(x=>x.Id==this.AutoAnniversaryProcessForm.value.SelectedAccountType)
-    this.AccountName=selectedCode.Description;
-    console.log("AccNO:",this.AccountNo)
-    console.log("AccName:",this.AccountName)
-
-
-  }
-
-
+    this.AccountNo =
+      this.AutoAnniversaryProcessForm.controls['SelectedAccountType'].value;
+    let selectedCode = this.accTypeList.find(
+      (x) => x.Id == this.AutoAnniversaryProcessForm.value.SelectedAccountType
+    );
+    this.AccountName = selectedCode.Description;
+  };
 
   public getReportToken = () => {
-    if(this.AutoAnniversaryProcessForm.controls['SelectedAccountType'].value==0)
-    {
-      this.toastr.warning("Please Select Account Type!")
+    if (
+      this.AutoAnniversaryProcessForm.controls['SelectedAccountType'].value == 0
+    ) {
+      this.toastr.warning('Please Select Account Type!');
       return;
     }
-        this.spinner.show();
-        this.setParameter();
-        this.displayIFrame = true;
-        console.log(this.reportModel);
-        this.aService
-          .getReportToken(this.reportModel)
-          .pipe(takeUntil(this.destroy$))
-          .subscribe(
-            (x) => {
-              this.setIframe(x);
-              this.spinner.hide();
-            },
-            (err) => {
-              this.spinner.hide();
-            }
-          );
-
-      };
-      private setParameter(): void {
-        var fValue = this.AutoAnniversaryProcessForm.value;
-        this.reportModel.Values = [];
-        let number = fValue.SelectedAccountType;
-        let firstDigit = String(number)[0];
-        if (firstDigit == '3') {
-          this.reportModel.ReportName = 'CCULB_rptAutoAnniversary03';
-        } else if (firstDigit == '4') {
-          this.reportModel.ReportName = 'CCULB_rptAutoAnniversary04';
+    this.spinner.show();
+    this.setParameter();
+    this.displayIFrame = true;
+    console.log(this.reportModel);
+    this.aService
+      .getReportToken(this.reportModel)
+      .pipe(takeUntil(this.destroy$))
+      .subscribe(
+        (x) => {
+          this.setIframe(x);
+          this.spinner.hide();
+        },
+        (err) => {
+          this.spinner.hide();
         }
+      );
+  };
+  private setParameter(): void {
+    var fValue = this.AutoAnniversaryProcessForm.value;
+    this.reportModel.Values = [];
+    let number = fValue.SelectedAccountType;
+    let firstDigit = String(number)[0];
+    if (firstDigit == '3') {
+      this.reportModel.ReportName = 'CCULB_rptAutoAnniversary03';
+    } else if (firstDigit == '4') {
+      this.reportModel.ReportName = 'CCULB_rptAutoAnniversary04';
+    }
 
+    this.reportModel.Values.push(
+      new ReportKeyValue('AccNo', fValue.SelectedAccountType)
+    );
+    this.reportModel.Values.push(
+      new ReportKeyValue('AccName', this.AccountName)
+    );
 
-        this.reportModel.Values.push(
-          new ReportKeyValue('AccNo', fValue.SelectedAccountType)
-        );
-            this.reportModel.Values.push(
-          new ReportKeyValue('AccName', this.AccountName)
-        );
-
-
-
-
-
-        console.log(this.reportModel.Values);
-      }
-
-      private setIframe = (x: any) => {
-
-        var iFramePath = environment.reportUrl + 'id=' + x.id + '&token=' + x.token;
-
-       window.open(iFramePath,"_blank");
-      };
-
-  exitPage(){
-    this.router.navigate(['accounting/']);
+    console.log(this.reportModel.Values);
   }
 
+  private setIframe = (x: any) => {
+    var iFramePath = environment.reportUrl + 'id=' + x.id + '&token=' + x.token;
+
+    window.open(iFramePath, '_blank');
+  };
 
   Calculate() {
     this.spinner.show();
     this.autoAnniversaryService
-      .Calculate(+this.accInfoList.AccType, +this.accInfoList.AccTypeCode)
+      .Calculate(+this.accInfoList.AccType, +this.accInfoList.AccTypeClass)
       .pipe(takeUntil(this.destroy$))
       .subscribe((x) => {
         this.spinner.hide();
         if (!x.Success) {
-          this.toaster.error(x.Message);
+          alert(x.Message);
           return;
         }
+        this.accInfoList.MemberList = x.MemberList;
+        this.accInfoList.ShowPostBtn = true;
       });
   }
   Post() {
-    let data = {};
+    let data: any = {};
+    data.VoucherNo = this.AutoAnniversaryProcessForm.get('VoucherNo').value;
+    data.AccTypeClass = this.accInfoList.AccTypeClass;
+    if (!data.VoucherNo) {
+      alert('Input Voucher No');
+      return;
+    }
     this.spinner.show();
     this.autoAnniversaryService
       .Post(data)
@@ -191,6 +177,13 @@ export class AutoAnniversaryProcessingComponent implements OnInit {
           this.toaster.error(x.Message);
           return;
         }
+        this.accInfoList.ShowCalculateBtn = false;
+        this.accInfoList.ShowPostBtn = false;
+        this.accInfoList.ShowReverseBtn = true;
+        alert(x.Message);
+        setTimeout(() => {
+          location.reload();
+        }, 1000);
       });
   }
   Reverse() {
@@ -205,6 +198,13 @@ export class AutoAnniversaryProcessingComponent implements OnInit {
           this.toaster.error(x.Message);
           return;
         }
+        this.accInfoList.ShowCalculateBtn = true;
+        this.accInfoList.ShowPostBtn = false;
+        this.accInfoList.ShowReverseBtn = false;
+        alert(x.Message);
+        setTimeout(() => {
+          location.reload();
+        }, 1000);
       });
   }
 }
