@@ -175,6 +175,9 @@ export class AutoBenefitTransferComponent implements OnInit {
             return;
           }
           alert(x.Message);
+          setTimeout(() => {
+            location.reload();
+          }, 1000);
         },
         (err) => {
           this.spinner.hide();

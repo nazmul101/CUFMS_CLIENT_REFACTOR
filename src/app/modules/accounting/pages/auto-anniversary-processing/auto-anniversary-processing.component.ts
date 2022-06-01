@@ -181,6 +181,9 @@ export class AutoAnniversaryProcessingComponent implements OnInit {
         this.accInfoList.ShowPostBtn = false;
         this.accInfoList.ShowReverseBtn = true;
         alert(x.Message);
+        setTimeout(() => {
+          location.reload();
+        }, 1000);
       });
   }
   Reverse() {
@@ -199,6 +202,9 @@ export class AutoAnniversaryProcessingComponent implements OnInit {
         this.accInfoList.ShowPostBtn = false;
         this.accInfoList.ShowReverseBtn = false;
         alert(x.Message);
+        setTimeout(() => {
+          location.reload();
+        }, 1000);
       });
   }
 }
