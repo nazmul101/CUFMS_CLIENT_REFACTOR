@@ -11,6 +11,7 @@ import { takeUntil } from 'rxjs/operators';
 import { NgxSpinnerService } from 'ngx-spinner';
 import { DayEndProcessService } from 'src/app/services/day-end-process.service';
 import { IDayEndProcessInputHelp } from '../../models/day-end-process.model';
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-day-end-process',
@@ -26,7 +27,8 @@ export class DayEndProcessComponent implements OnInit, OnDestroy {
     private fb: FormBuilder,
     private toaster: ToastrService,
     private pService: DayEndProcessService,
-    private spinner: NgxSpinnerService
+    private spinner: NgxSpinnerService,
+    private router: Router,
   ) {}
 
   ngOnInit(): void {
@@ -73,6 +75,10 @@ export class DayEndProcessComponent implements OnInit, OnDestroy {
         this.spinner.hide();
         if (data.Success) {
           alert(data.Message);
+          location.reload()
+          setTimeout(() => {
+            this.router.navigate(['/sign-in']);
+          }, 1000);
         } else {
           alert(data.Message);
         }

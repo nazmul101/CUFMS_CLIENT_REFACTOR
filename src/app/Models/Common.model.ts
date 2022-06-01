@@ -80,6 +80,8 @@ export class MemberBasicInfo{
 export interface IApplicationCommonModel{
   ProcessDate?:string
   FormatProcessDate?:string
+  FormatCurrentDate?:string
+  CurrentDate?:string
   UserCashCode?:number
   UserCashCodeDescription?:string
   PrmCSAutoVchCtrl?:number

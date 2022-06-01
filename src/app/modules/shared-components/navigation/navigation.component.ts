@@ -21,6 +21,7 @@ export class NavigationComponent implements OnInit {
   private destroy$: Subject<void> = new Subject<void>();
   commonData: IApplicationCommonModel;
   dataList: UserInfo;
+  today:any;
   @Input() module = '';
   moduleList: any = [
     {
@@ -55,8 +56,6 @@ export class NavigationComponent implements OnInit {
           this.setCommonData();
         }
       });
-
-    this.store.dispatch(new UserActions.LoadModuleNo({ data: +this.module }));
 
     this.store
       .pipe(select(UserSelectors.getUserInfo))
