@@ -18,6 +18,7 @@ import { DatePipe } from '@angular/common';
 import { IdDescription } from 'src/app/interfaces/id-description';
 import { GLBudgetReportService } from 'src/app/services/gl-budget-report.service';
 import { GLBudgetReportPageLoadModel } from '../../../models/gl-budget-report.model';
+import { IdentityCardReportService } from 'src/app/services/identity-card-report.service';
 
 @Component({
   selector: 'app-identity-card-list',
@@ -37,6 +38,7 @@ export class IdentityCardListComponent implements OnInit {
   InputRowOne:boolean=false;
   InputRowTwo:boolean=false;
   FromToMember:boolean=false;
+  MemberNumber:any;
 
   constructor(
     private spinner: NgxSpinnerService,
@@ -45,7 +47,7 @@ export class IdentityCardListComponent implements OnInit {
     private aService: ReportCommonService,
     private toastr: ToastrService,
     public datepipe: DatePipe,
-    public gLBudgetReportService:GLBudgetReportService
+    public identityCardReportService:IdentityCardReportService,
   ) {
     this.reportModel.ReportName = 'rptCSIdentityCardLists';
     this.reportModel.Values = [];
@@ -86,16 +88,61 @@ export class IdentityCardListComponent implements OnInit {
 
   public getInputHelpData()
   {
-    // this.gLBudgetReportService.GetInputHelpData().pipe(first()).subscribe((data:any)=>{
-    //   console.log("GetInputHelpData:",data);
-    //   this.GetInputHelpData = data;
-    //   let monthDate = Number(this.GetInputHelpData.ProcessDate[3]+''+this.GetInputHelpData.ProcessDate[4]);
-    //   console.log(monthDate);
-    //   this.IdentityCardReportForm.controls['MonthControl'].setValue(monthDate);
-    //   console.log("Total Data:",this.GetInputHelpData)
-    //   this.IdentityCardReportForm.controls['YearControl'].setValue(this.GetInputHelpData.Year);
-    // })
-  
+
+  }
+
+
+
+  memberNoCheck(e:any,cv:any)
+  {
+    console.log("Event Value:",e.target.value)
+    console.log("form Value:",cv)
+    let memNo=e.target.value
+    let Value=cv;
+    
+     this.identityCardReportService.GetMemberData(memNo).pipe(first()).subscribe((data:any)=>
+     {
+       console.log("YesOrNo------",data.MemberNo)
+          if(data.MemberNo==0)
+          {
+            alert("Member is not available!!!")
+            if(Value==1)
+            {
+              this.IdentityCardReportForm.controls['QrCode1'].setValue('');
+            }
+            else if(Value==2)
+            {
+              this.IdentityCardReportForm.controls['QrCode2'].setValue('');
+            }
+            else if(Value==3)
+            {
+              this.IdentityCardReportForm.controls['QrCode3'].setValue('');
+            }
+            else if(Value==4)
+            {
+              this.IdentityCardReportForm.controls['QrCode4'].setValue('');
+            }
+            else if(Value==5)
+            {
+              this.IdentityCardReportForm.controls['QrCode5'].setValue('');
+            }
+            else if(Value==6)
+            {
+              this.IdentityCardReportForm.controls['QrCode6'].setValue('');
+            }
+            else if(Value==7)
+            {
+              this.IdentityCardReportForm.controls['QrCode7'].setValue('');
+            }
+            else if(Value==8)
+            {
+              this.IdentityCardReportForm.controls['QrCode8'].setValue('');
+            }
+
+            return;
+          }
+     });
+
   }
 
   AllMemberRb()
@@ -135,9 +182,12 @@ export class IdentityCardListComponent implements OnInit {
       .getReportToken(this.reportModel)
       .pipe(takeUntil(this.destroy$))
       .subscribe(
-        (x) => {
-          this.setIframe(x);
+        async (x) => {
+         await this.setIframe(x);
           this.spinner.hide();
+          setTimeout(() => {
+            location.reload();
+          }, 1000);
         },
         (err) => {
           this.spinner.hide();
@@ -194,7 +244,7 @@ export class IdentityCardListComponent implements OnInit {
         this.reportModel.Values.push(new ReportKeyValue('QRCode8','0'));
       }
 
-
+      this.reportModel.Values.push(new ReportKeyValue('rbtValue',fValue.rbReportName));
 
     console.log(this.reportModel.Values);
   }

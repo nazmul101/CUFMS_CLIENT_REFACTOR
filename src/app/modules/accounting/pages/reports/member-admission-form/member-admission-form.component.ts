@@ -77,6 +77,10 @@ export class MemberAdmissionFormComponent implements OnInit {
    this.memberAdmissionInfoReportService.GetInputHelpData().pipe(first()).subscribe((data:any)=>
    {
    this.pageLoadModel=data;
+   this.spinner.show();
+   setTimeout(() => {
+  }, 5000);
+   this.spinner.hide();
    console.log("All Data:",this.pageLoadModel)
 
    });
