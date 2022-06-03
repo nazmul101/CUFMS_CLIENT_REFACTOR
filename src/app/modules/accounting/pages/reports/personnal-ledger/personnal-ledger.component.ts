@@ -47,6 +47,7 @@ export class PersonnalLedgerComponent implements OnInit {
   MemName: any;
   storefDate: any;
   storetDate: any;
+  CheckedOrNot:boolean=false;
 
   checkedFilterArray: any[] = [];
   notCheckedFilterArray: any[] = [];
@@ -129,27 +130,48 @@ export class PersonnalLedgerComponent implements OnInit {
       this.checked = true;
     }
   }
-  public changeCheck(index: any, data: any) {
-    console.log('========', data, data.CheckBox);
-    if (this.notCheckedFilterArray.length > 2 && data.CheckBox != 1) {
-      this.notCheckDataList[index].CheckBox = false;
-      alert('You cannot Checked More than Three!');
-      return;
-    }
-    if (this.notCheckedFilterArray.find((x) => x.Index == index)) {
+
+  public unCheckMethod(index: any, data: any) {
+    console.log('Array Length:----->', this.notCheckedFilterArray);
+
+    if (this.notCheckedFilterArray.find((x) => x.index == index)) {
       this.notCheckedFilterArray = this.notCheckedFilterArray.filter(
-        (x) => x.Index != index
+        (x) => x.index != index
       );
-    } else {
-      data.Index = index;
-      data.CheckBox = 1;
-      this.notCheckedFilterArray.push(data);
-      console.log(
-        '========this.notCheckedFilterArray',
-        this.notCheckedFilterArray
-      );
+      
     }
+    else{
+      data.index = index;
+      this.notCheckedFilterArray.push(data);
+
+    }
+
+    console.log('ArrayOutSide:----->', this.notCheckedFilterArray);
+    console.log('OutSide Array Length::', this.notCheckedFilterArray.length);
   }
+
+
+
+
+  public checkMethod(index: any, data: any) {
+    console.log('Array Length:----->', this.checkedFilterArray);
+
+    if (this.checkedFilterArray.find((x) => x.index == index)) {
+      this.checkedFilterArray = this.checkedFilterArray.filter(
+        (x) => x.index != index
+      );
+      
+    }
+    else{
+      data.index = index;
+      this.checkedFilterArray.push(data);
+
+    }
+
+    console.log('ArrayOutSide:----->', this.checkedFilterArray);
+    console.log('OutSide Array Length::', this.checkedFilterArray.length);
+  }
+
 
   checkItem(item: any) {
     if (this.notCheckedFilterArray?.find((x) => x.AccNo === item.AccNo)) {
@@ -189,6 +211,14 @@ export class PersonnalLedgerComponent implements OnInit {
       this.spinner.hide();
       return;
     }
+     if (
+      this.notCheckedFilterArray.length > 3 ||
+      this.checkedFilterArray.length > 3
+    ) {
+      this.toastr.warning('You Cannot Select More Than Three!!!');
+      this.spinner.hide();
+      return;
+    }
     this.setParameter();
     this.displayIFrame = true;
     console.log(this.reportModel);
@@ -214,9 +244,13 @@ export class PersonnalLedgerComponent implements OnInit {
       new ReportKeyValue('tDate', this.storetDate),
       new ReportKeyValue('MemNo', fValue.MemberNoInput)
     );
-    // for(var index in this.notCheckedFilterArray)
-    // {
-    console.log('Array Iteration:', this.notCheckedFilterArray[0].AccNo);
+
+
+    console.log("CheckBoxFinding---",this.CheckedOrNot)
+
+    if(!this.CheckedOrNot)
+    {
+      console.log('Array Iteration:', this.notCheckedFilterArray[0].AccNo);
 
     var AccNo1 = this.notCheckedFilterArray[0].AccNo;
     var AccDesc1 = this.notCheckedFilterArray[0].AccTitle;
@@ -264,6 +298,66 @@ export class PersonnalLedgerComponent implements OnInit {
     }
 
     console.log(this.reportModel.Values);
+
+    }
+
+
+
+
+    
+    else
+    {
+      console.log('Array Iteration:', this.checkedFilterArray[0].AccNo);
+
+    var AccNo1 = this.checkedFilterArray[0].AccNo;
+    var AccDesc1 = this.checkedFilterArray[0].AccTitle;
+    console.log('AccDesc1', AccDesc1);
+    var Acc1Last3digit = AccNo1.toString().slice(-3);
+    console.log(Acc1Last3digit);
+    var concat1 = AccDesc1.concat(Acc1Last3digit);
+
+    var AccNo2 = this.checkedFilterArray[1].AccNo;
+    var AccDesc2 = this.checkedFilterArray[1].AccTitle;
+    console.log('AccDesc1', AccDesc1);
+    var Acc2Last3digit = AccNo2.toString().slice(-3);
+    console.log(Acc2Last3digit);
+    var concat2 = AccDesc2.concat(Acc2Last3digit);
+
+    var AccNo3 = this.checkedFilterArray[2].AccNo;
+    var AccDesc3 = this.checkedFilterArray[2].AccTitle;
+    console.log('AccDesc3', AccDesc3);
+    var Acc3Last3digit = AccNo3.toString().slice(-3);
+    console.log(Acc3Last3digit);
+    var concat3 = AccDesc3.concat(Acc3Last3digit);
+
+    this.reportModel.Values.push(new ReportKeyValue('Acc1', AccNo1.toString()));
+
+    this.reportModel.Values.push(new ReportKeyValue('Acc2', AccNo2.toString()));
+
+    this.reportModel.Values.push(new ReportKeyValue('Acc3', AccNo3.toString()));
+
+    if (AccNo1 != 0) {
+      this.reportModel.Values.push(new ReportKeyValue('Acc1WithDesc', concat1));
+    } else {
+      this.reportModel.Values.push(new ReportKeyValue('Acc1WithDesc', ' '));
+    }
+
+    if (AccNo2 != 0) {
+      this.reportModel.Values.push(new ReportKeyValue('Acc2WithDesc', concat2));
+    } else {
+      this.reportModel.Values.push(new ReportKeyValue('Acc2WithDesc', ' '));
+    }
+
+    if (AccNo3 != 0) {
+      this.reportModel.Values.push(new ReportKeyValue('Acc3WithDesc', concat3));
+    } else {
+      this.reportModel.Values.push(new ReportKeyValue('Acc3WithDesc', ' '));
+    }
+
+    console.log(this.reportModel.Values);
+
+    }
+    
   }
 
   private setIframe = (x: any) => {
