@@ -28,7 +28,7 @@ export class DayEndProcessComponent implements OnInit, OnDestroy {
     private toaster: ToastrService,
     private pService: DayEndProcessService,
     private spinner: NgxSpinnerService,
-    private router: Router,
+    private router: Router
   ) {}
 
   ngOnInit(): void {
@@ -75,17 +75,10 @@ export class DayEndProcessComponent implements OnInit, OnDestroy {
         this.spinner.hide();
         if (data.Success) {
           alert(data.Message);
-          location.reload()
-          setTimeout(() => {
-            this.router.navigate(['/sign-in']);
-          }, 1000);
+          this.router.navigate(['/sign-in']);
         } else {
           alert(data.Message);
         }
-
-        setTimeout(() => {
-          location.reload();
-        }, 1000);
       });
   }
 }

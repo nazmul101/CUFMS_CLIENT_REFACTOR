@@ -9,39 +9,43 @@ import { takeUntil } from 'rxjs/operators';
 import { IdDescription } from 'src/app/interfaces/id-description';
 import { DayStartProcessService } from 'src/app/services/day-start-process.service';
 
-
 @Component({
   selector: 'app-day-start-process',
   templateUrl: './day-start-process.component.html',
-  styleUrls: ['./day-start-process.component.css']
+  styleUrls: ['./day-start-process.component.css'],
 })
-export class DayStartProcessComponent implements OnInit,OnDestroy {
+export class DayStartProcessComponent implements OnInit, OnDestroy {
   private destroy$: Subject<void> = new Subject<void>();
   public itemOb: IProcessStartDateModel;
   dayStartForm: FormGroup;
-  public HolidayTypeList:IdDescription[]
-  public isChangeDate:boolean=false;
+  public HolidayTypeList: IdDescription[];
+  public isChangeDate: boolean = false;
 
-  constructor(public activeModal: NgbActiveModal,
+  constructor(
+    public activeModal: NgbActiveModal,
     private toaster: ToastrService,
-    private spinner: NgxSpinnerService, 
-    private dayStartService: DayStartProcessService, 
-    public fb: FormBuilder) { }
+    private spinner: NgxSpinnerService,
+    private dayStartService: DayStartProcessService,
+    public fb: FormBuilder
+  ) {}
 
   ngOnInit(): void {
     this.initializeForm();
-    this.dayStartService.GetHolidayList().pipe(takeUntil(this.destroy$)).subscribe((response) => {
-      this.spinner.hide();
-      this.HolidayTypeList=response;
-    });
+    this.dayStartService
+      .GetHolidayList()
+      .pipe(takeUntil(this.destroy$))
+      .subscribe((response) => {
+        this.spinner.hide();
+        this.HolidayTypeList = response;
+      });
   }
   ngOnDestroy(): void {
     this.destroy$.next();
     this.destroy$.complete();
   }
 
-  ChangeDate(){
-    this.isChangeDate=true;
+  ChangeDate() {
+    this.isChangeDate = true;
   }
 
   initializeForm() {
@@ -51,11 +55,11 @@ export class DayStartProcessComponent implements OnInit,OnDestroy {
       ChangeProcessDate: [this.itemOb.ChangeProcessDate, Validators.required],
       StartOfDay: [this.itemOb.StartOfDay, Validators.required],
       ChangeNotes: [this.itemOb.ChangeNotes],
-      HolidayType: ['0']
-     })
+      HolidayType: ['0'],
+    });
   }
 
-  UpdateProcess(){
+  UpdateProcess() {
     if (this.dayStartForm.invalid) {
       this.toaster.warning('Please fill all the required field!');
       return;
@@ -63,20 +67,23 @@ export class DayStartProcessComponent implements OnInit,OnDestroy {
     this.spinner.show();
 
     var fValue = this.dayStartForm.value as IProcessStartDateModel;
-    fValue.LastYear=this.itemOb.LastYear;
-    fValue.NewYear=this.itemOb.NewYear;
-    fValue.PrevProcessDate=this.itemOb.PrevProcessDate;
-    fValue.NewProcessDateShort=this.itemOb.NewProcessDateShort;
-  
-    this.dayStartService.SubmitStartOfDay(fValue).pipe(takeUntil(this.destroy$)).subscribe((response) => {
+    fValue.LastYear = this.itemOb.LastYear;
+    fValue.NewYear = this.itemOb.NewYear;
+    fValue.PrevProcessDate = this.itemOb.PrevProcessDate;
+    fValue.NewProcessDateShort = this.itemOb.NewProcessDateShort;
+
+    this.dayStartService
+      .SubmitStartOfDay(fValue)
+      .pipe(takeUntil(this.destroy$))
+      .subscribe((response) => {
         this.spinner.hide();
-        if(response.Success){
+        if (response.Success) {
           this.toaster.success('Day Start Process Successfully Done');
           this.activeModal.close(true);
-        }else{
+          location.reload();
+        } else {
           this.toaster.error(response.Message);
         }
-        
       });
   }
 }
