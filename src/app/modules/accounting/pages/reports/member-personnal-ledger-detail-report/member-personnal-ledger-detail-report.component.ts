@@ -34,17 +34,22 @@ import { UserModule, UserInfo } from 'src/app/Models/Common.model';
   styleUrls: ['./member-personnal-ledger-detail-report.component.css'],
 })
 export class MemberPersonnalLedgerDetailReportComponent
-  implements OnInit, OnDestroy {
-  public inputHelpData: LoanReceivedReportInputHelp = new LoanReceivedReportInputHelp();
+  implements OnInit, OnDestroy
+{
+  public inputHelpData: LoanReceivedReportInputHelp =
+    new LoanReceivedReportInputHelp();
   public inputHelpAccNoDetails: AccNoDetails = new AccNoDetails();
   UserData: UserInfo;
   public accTypeClassData: AccClassDetails = new AccClassDetails();
   private destroy$: Subject<void> = new Subject<void>();
   private reportModel: ReportCommonModel = new ReportCommonModel();
   public MemberDetailsList: MemberDetailsCode = new MemberDetailsCode();
-  public MemberDetailsListByOldAcNo: MemberDetailsCodeByOldAcNo = new MemberDetailsCodeByOldAcNo();
+  public MemberDetailsListByOldAcNo: MemberDetailsCodeByOldAcNo =
+    new MemberDetailsCodeByOldAcNo();
   iFrameUrl: SafeResourceUrl;
   displayIFrame = false;
+  storefDate: any;
+  storetDate: any;
 
   accInfoDetails = [];
   displayTabularData: boolean = false;
@@ -194,6 +199,8 @@ export class MemberPersonnalLedgerDetailReportComponent
         this.MemberPersonnalLedgerForm.controls['IssueToDate'].setValue(
           data.ApplicationDate
         );
+        this.storefDate = data.frmDateMemStat;
+        this.storetDate = data.ApplicationDate;
         this.spinner.hide();
       });
   }
@@ -471,10 +478,10 @@ export class MemberPersonnalLedgerDetailReportComponent
     this.reportModel.Values.push(new ReportKeyValue('MemberDesc', mName));
     // this.reportModel.Values.push(new ReportKeyValue('AccNo', fValue.AccNo));
     this.reportModel.Values.push(
-      new ReportKeyValue('IssueFromDate', fValue.IssueFromDate)
+      new ReportKeyValue('IssueFromDate', this.storefDate)
     );
     this.reportModel.Values.push(
-      new ReportKeyValue('IssueToDate', fValue.IssueToDate)
+      new ReportKeyValue('IssueToDate', this.storetDate)
     );
     // this.reportModel.Values.push(
     //   new ReportKeyValue('IsActiveAcc', fValue.IsActiveAcc ? '1' : '0')
@@ -710,6 +717,26 @@ export class MemberPersonnalLedgerDetailReportComponent
   private setIframe = (x: any) => {
     var iFramePath = environment.reportUrl + 'id=' + x.id + '&token=' + x.token;
 
-    window.open(iFramePath,"_blank");
+    window.open(iFramePath, '_blank');
+  };
+
+  // Date change event
+  applicationDateChange() {
+    var fv = this.MemberPersonnalLedgerForm.value;
+    var value = this.datepipe.transform(fv.IssueFromDate, 'dd-MM-yyyy');
+    var formatedValue = this.aService.convertDateToString(value);
+    this.MemberPersonnalLedgerForm.value.IssueFromDate = formatedValue;
+    this.storefDate = formatedValue;
+    console.log(this.MemberPersonnalLedgerForm.value);
+    console.log(this.storefDate);
+  }
+  applicationDateChange2() {
+    var fv = this.MemberPersonnalLedgerForm.value;
+    var value = this.datepipe.transform(fv.IssueToDate, 'dd-MM-yyyy');
+    var formatedValue = this.aService.convertDateToString(value);
+    this.MemberPersonnalLedgerForm.value.IssueToDate = formatedValue;
+    this.storetDate = formatedValue;
+    console.log(this.MemberPersonnalLedgerForm.value);
+    console.log(this.storetDate);
   }
 }

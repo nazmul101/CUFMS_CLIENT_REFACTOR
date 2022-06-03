@@ -22,7 +22,7 @@
 
       <div class="col-md-7">
         <select
-          disabled="IsMemberTypeDisabled"
+          [attr.disabled]="MemberRegisterReportForm.value.IsAllMemberType ? '' : null"
           class="form-control pt-0"
           formControlName="MemberType"
         >
@@ -54,7 +54,7 @@
 
       <div class="col-md-7">
         <select
-          disabled="IsCollectorDisabled"
+          [attr.disabled]="MemberRegisterReportForm.value.IsAllCollector ? '' : null"
           class="form-control pt-0"
           formControlName="Collector"
         >
@@ -85,7 +85,7 @@
       <label class="col-md-3 col-form-label">Group :</label>
       <div class="col-md-7">
         <select
-          disabled="IsGroupDisabled"
+          [attr.disabled]="MemberRegisterReportForm.value.IsAllGroup ? '' : null"
           class="form-control pt-0"
           formControlName="Group"
         >
@@ -116,7 +116,7 @@
       <label class="col-md-3 col-form-label">Gender :</label>
       <div class="col-md-7">
         <select
-          disabled="IsGenderDisabled"
+          [attr.disabled]="MemberRegisterReportForm.value.IsAllGender ? '' : null"
           class="form-control pt-0"
           formControlName="Gender"
         >
@@ -147,7 +147,7 @@
       <label class="col-md-3 col-form-label">Religion :</label>
       <div class="col-md-7">
         <select
-          disabled="IsReligionDisabled"
+          [attr.disabled]="MemberRegisterReportForm.value.IsAllReligion ? '' : null"
           class="form-control pt-0"
           formControlName="Religion"
         >
@@ -178,7 +178,7 @@
       <label class="col-md-3 col-form-label">Blood Group :</label>
       <div class="col-md-7">
         <select
-          disabled="IsBloodGroupDisabled"
+          [attr.disabled]="MemberRegisterReportForm.value.IsAllBloodGroup ? '' : null"
           class="form-control pt-0"
           formControlName="BloodGroup"
         >
@@ -210,7 +210,8 @@
 
       <div class="col-md-7">
         <select
-          disabled="IsMobileDisabled"
+        [attr.disabled]="MemberRegisterReportForm.value.IsAllMobile ? '' : null"
+          
           class="form-control pt-0"
           formControlName="Mobile"
         >
@@ -241,7 +242,7 @@
       <label class="col-md-3 col-form-label">Status :</label>
       <div class="col-md-7">
         <select
-          disabled="IsStatusDisabled"
+          [attr.disabled]="MemberRegisterReportForm.value.IsAllStatus ? '' : null"
           class="form-control pt-0"
           formControlName="Status"
         >
@@ -277,6 +278,7 @@
           formControlName="FormOpenDate"
           autocomplete="off"
           [bsConfig]="{ dateInputFormat: 'DD/MM/YYYY' }"
+          (ngModelChange)="applicationDateChange()"
         />
       </div>
     </div>

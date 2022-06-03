@@ -1,31 +1,32 @@
-import { Component, OnDestroy, OnInit } from '@angular/core';
+import { DatePipe } from '@angular/common';
+import { Component, OnInit } from '@angular/core';
+import { FormControl, FormGroup } from '@angular/forms';
+import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
 import { NgxSpinnerService } from 'ngx-spinner';
-import { first, takeUntil } from 'rxjs/operators';
-import { SafeResourceUrl, DomSanitizer } from '@angular/platform-browser';
-import { environment } from 'src/environments/environment';
+import { ToastrService } from 'ngx-toastr';
 import { Subject } from 'rxjs';
-import { ReportCommonService } from 'src/app/services/report-common.service';
+import { first, takeUntil } from 'rxjs/operators';
+import { MemberDetailsCode } from 'src/app/interfaces/loan-info-report';
+import { VoucherDetailsModel } from 'src/app/interfaces/transaction-voucher-report';
+import { UserInfo } from 'src/app/Models/Common.model';
+import {
+  AccClassDetails,
+  LoanReceivedReportInputHelp,
+} from 'src/app/Models/loanreceived-report.model';
 import {
   ReportCommonModel,
   ReportKeyValue,
 } from 'src/app/Models/report-common.model';
-import { ReportEnum } from 'src/app/enums/report-enum';
-import { FormGroup, FormControl } from '@angular/forms';
-import { LoanReceivedReportService } from 'src/app/services/loanreceived-report.service';
-import {
-  LoanReceivedReportInputHelp,
-  AccClassDetails,
-} from 'src/app/Models/loanreceived-report.model';
-import { ToastrService } from 'ngx-toastr';
-import { DatePipe } from '@angular/common';
-import { IdDescription } from 'src/app/interfaces/id-description';
-import { LoanInfoReportService } from 'src/app/services/loan-info-report.service';
-import { MemberDetailsCode } from 'src/app/interfaces/loan-info-report';
-import { UserModule, UserInfo } from 'src/app/Models/Common.model';
-import { VoucherDetailsModel } from 'src/app/interfaces/transaction-voucher-report';
-import { EditLoanAccountService } from 'src/app/services/edit-loan-account.service';
 import { DailyCsTransactionVchRptService } from 'src/app/services/daily-cs-transaction-voucher.service';
-import { DailyCsTransactionVchPageLoadModel } from '../../../models/daily-cs-transaction-vch.model';
+import { EditLoanAccountService } from 'src/app/services/edit-loan-account.service';
+import { LoanInfoReportService } from 'src/app/services/loan-info-report.service';
+import { LoanReceivedReportService } from 'src/app/services/loanreceived-report.service';
+import { ReportCommonService } from 'src/app/services/report-common.service';
+import { environment } from 'src/environments/environment';
+import {
+  DailyCsTransactionVchPageLoadModel,
+  VoucherInfoModel,
+} from '../../../models/daily-cs-transaction-vch.model';
 
 @Component({
   selector: 'app-cs-daily-transaction-voucher-report',
@@ -45,6 +46,7 @@ export class CsDailyTransactionVoucherReportComponent implements OnInit {
   displayIFrame = false;
   GetInputHelpData: DailyCsTransactionVchPageLoadModel =
     new DailyCsTransactionVchPageLoadModel();
+  VoucherInfoData: VoucherInfoModel = new VoucherInfoModel();
   CSTransactionVchForm: FormGroup;
 
   defaultDateData: any;
@@ -67,7 +69,7 @@ export class CsDailyTransactionVoucherReportComponent implements OnInit {
     private editAccountService: EditLoanAccountService,
     private dailyCsTransactionVoucherService: DailyCsTransactionVchRptService
   ) {
-    this.reportModel.ReportName = 'CSTransactionVchReport';
+    this.reportModel.ReportName = 'CCULB_rptCSContraEncashmentTransactionVch';
     this.reportModel.Values = [];
   }
 
@@ -97,29 +99,6 @@ export class CsDailyTransactionVoucherReportComponent implements OnInit {
       });
   }
 
-  // private setDefaultOptions(): void {
-  //   this.spinner.show();
-  //   this.loanReceivedReportService
-  //     .getInputHelp()
-  //     .pipe(takeUntil(this.destroy$))
-  //     .subscribe((data) => {
-  //       this.inputHelpData = data;
-  //       console.log(this.inputHelpData);
-  //       this.CSTransactionVchForm.controls['ProcessDate'].setValue(
-  //         data.ApplicationDate
-  //       );
-  //       this.defaultDateData = data.ApplicationDate;
-
-  //       this.spinner.hide();
-  //     });
-  // }
-
-  // event voucher no change
-  // onChangeVchNo(event:any)
-  // {
-
-  // }
-
   //Date Formatting
   convertDateToString(str) {
     var date = new Date(str),
@@ -128,7 +107,7 @@ export class CsDailyTransactionVoucherReportComponent implements OnInit {
     return [day, mnth, date.getFullYear()].join('/');
   }
 
-  onChangeVchNo() {
+  onChangeVchNo(): any {
     this.processDate = this.CSTransactionVchForm.controls['ProcessDate'].value;
     this.processDate =
       typeof this.CSTransactionVchForm.value.ProcessDate == 'string'
@@ -139,10 +118,32 @@ export class CsDailyTransactionVoucherReportComponent implements OnInit {
         ? this.CSTransactionVchForm.value.ProcessDate
         : this.convertDateToString(this.CSTransactionVchForm.value.ProcessDate);
     console.log('ApplicationDate:', this.applicationDate);
-    this.vchNo = this.CSTransactionVchForm.controls['VoucherNo'].value;
     this.ddlValue =
       this.CSTransactionVchForm.controls['ChangeFuntionType'].value;
     console.log('ddlValue:', this.ddlValue);
+    if (this.ddlValue != '99') {
+      if (this.ddlValue == '1') {
+        this.vchNo = 'ProvisionCPS';
+      } else if (this.ddlValue == '2') {
+        this.vchNo = 'Provision6YR';
+      } else if (this.ddlValue == '3') {
+        this.vchNo = 'Provision6YR';
+      } else if (this.ddlValue == '4') {
+        this.vchNo = 'AnniversaryCPS';
+      } else if (this.ddlValue == '5') {
+        this.vchNo = 'AnniversaryFDR';
+      } else if (this.ddlValue == '6') {
+        this.vchNo = 'Anniversary6YR';
+      } else if (this.ddlValue == '7') {
+        this.vchNo = 'RenewalFDR';
+      } else if (this.ddlValue == '8') {
+        this.vchNo = 'Anniversary6YR';
+      } else {
+        this.vchNo = 'BenefitMSplus';
+      }
+    } else {
+      this.vchNo = this.CSTransactionVchForm.controls['VoucherNo'].value;
+    }
     console.log(this.vchNo);
     this.glCashCode = this.GetInputHelpData.GLCashCode;
     console.log('GLCashCodeValue:', this.glCashCode);
@@ -151,59 +152,57 @@ export class CsDailyTransactionVoucherReportComponent implements OnInit {
     } else {
       this.vchFlag = '0';
     }
+    let vchInfoModel = {
+      VchNo: this.vchNo,
+      VchFlag: this.vchFlag,
+      ProcessDate: this.processDate,
+      ApplicationDate: this.applicationDate,
+      GlCashCode: this.glCashCode,
+      DdlValue: this.ddlValue,
+    };
 
     this.spinner.show();
     this.dailyCsTransactionVoucherService
-      .GetVchInfo(
-        this.vchNo,
-        this.vchFlag,
-        this.processDate,
-        this.applicationDate,
-        this.glCashCode,
-        this.ddlValue
-      )
+      .GetVchInfo(vchInfoModel)
       .pipe(first())
       .subscribe(
         (x: any) => {
           this.spinner.hide();
-          this.VoucherDetailsList = x;
-          console.log('VoucherInformation:', this.VoucherDetailsList);
+          this.VoucherInfoData = x;
+          console.log('VoucherInformation:', this.VoucherInfoData);
           // invalid vchno/memberno
-          if (this.VoucherDetailsList.VchNo == null) {
-            alert('Voucher Not Avaiable!');
+          if (this.ddlValue == '99') {
+            if (this.VoucherInfoData.VchNo == null) {
+              alert('Voucher Is not Available!!!');
+              return false;
+            } else {
+              this.setParameter();
+              return true;
+            }
+          } else {
+            if (!this.VoucherInfoData.Success) {
+              alert('Data Is Not Available To Print!!!');
+              return false;
+            } else {
+              this.setParameter();
+              return true;
+            }
           }
-
-          console.log(this.VoucherDetailsList);
-          console.log(this.VoucherDetailsList.MemNo);
         },
         (err) => {
           this.spinner.hide();
         }
       );
-
-    // } else {
-    //   this.VoucherDetailsList = null;
-    // }
   }
-
-  // event process date change
-  // ProcessDateDateChange() {
-  //   var fv = this.CSTransactionVchForm.value;
-  //   var value = this.datepipe.transform(fv.ProcessDate, 'dd-MM-yyyy');
-  //   this.CSTransactionVchForm.value.ProcessDate = this.editAccountService.convertDateToString(
-  //     value
-  //   );
-  //   console.log(
-  //     'This is updated process date',
-  //     this.CSTransactionVchForm.value.ProcessDate
-  //   );
-  //   this.inputHelpData.ApplicationDate = this.CSTransactionVchForm.value.ProcessDate;
-  // }
 
   //OnchangeFuntionType
 
   onChangeFunctionType() {
-    this.showVoucherNo = true;
+    if (this.CSTransactionVchForm.value.ChangeFuntionType == '99') {
+      this.showVoucherNo = true;
+    } else {
+      this.showVoucherNo = false;
+    }
   }
 
   ngOnDestroy(): void {
@@ -215,51 +214,156 @@ export class CsDailyTransactionVoucherReportComponent implements OnInit {
     var fValue = this.CSTransactionVchForm.value;
     this.reportModel.Values = [];
 
-    this.reportModel.Values.push(
-      new ReportKeyValue('ProcessDate', this.inputHelpData.ApplicationDate)
-    );
+    //
+
+    if (this.ddlValue == '9') {
+      this.reportModel.ReportName = 'CCULB_rptCSSumTransactionVch';
+    } else {
+      this.reportModel.ReportName = 'CCULB_rptGLTransactionVch2';
+    }
+    if (
+      this.VoucherDetailsList.FuncOpt == '5' ||
+      this.VoucherDetailsList.FuncOpt == '6' ||
+      this.VoucherDetailsList.FuncOpt == '7' ||
+      this.VoucherDetailsList.FuncOpt == '8' ||
+      this.VoucherDetailsList.FuncOpt == '12' ||
+      this.VoucherDetailsList.FuncOpt == '13' ||
+      this.VoucherDetailsList.FuncOpt == '14' ||
+      this.VoucherDetailsList.FuncOpt == '15' ||
+      this.VoucherDetailsList.FuncOpt == '16' ||
+      this.VoucherDetailsList.FuncOpt == '17' ||
+      this.VoucherDetailsList.FuncOpt == '18' ||
+      this.VoucherDetailsList.FuncOpt == '27' ||
+      this.VoucherDetailsList.FuncOpt == '9' ||
+      this.VoucherDetailsList.FuncOpt == '10' ||
+      this.VoucherDetailsList.FuncOpt == '11'
+    ) {
+      if (
+        this.VoucherDetailsList.FuncOpt == '15' ||
+        this.VoucherDetailsList.FuncOpt == '16' ||
+        this.VoucherDetailsList.FuncOpt == '17'
+      ) {
+        this.reportModel.ReportName =
+          'CCULB_rptCSContraEncashmentTransactionVch';
+      } else {
+        this.reportModel.ReportName = 'CCULB_rptCSContraTransactionVch';
+      }
+    } else if (
+      this.VoucherDetailsList.FuncOpt == '10' ||
+      this.VoucherDetailsList.FuncOpt == '13' ||
+      this.VoucherDetailsList.FuncOpt == '27' ||
+      this.VoucherDetailsList.FuncOpt == '29'
+    ) {
+      this.reportModel.ReportName = 'CCULB_rptCSTrfTransactionVch';
+    } else if (
+      this.VoucherDetailsList.FuncOpt == '23' ||
+      this.VoucherDetailsList.FuncOpt == '24' ||
+      this.VoucherDetailsList.FuncOpt == '35'
+    ) {
+      this.reportModel.ReportName = 'CCULB_rptCSSumTransactionVch';
+    } else if (
+      this.VoucherDetailsList.FuncOpt == '15' ||
+      this.VoucherDetailsList.FuncOpt == '16' ||
+      this.VoucherDetailsList.FuncOpt == '17'
+    ) {
+      this.reportModel.ReportName = 'CCULB_rptCSEcashmentTransactionVch';
+    } else {
+      this.reportModel.ReportName = 'CCULB_rptCSTransactionVch';
+    }
+
+    //
 
     this.reportModel.Values.push(
-      new ReportKeyValue('VoucherNo', fValue.VoucherNo)
+      new ReportKeyValue('ProcessDate', fValue.ProcessDate)
     );
+
     if (this.defaultDateData != this.inputHelpData.ApplicationDate) {
       this.reportModel.Values.push(new ReportKeyValue('VchFlag', '1'));
     } else {
       this.reportModel.Values.push(new ReportKeyValue('VchFlag', '0'));
     }
-    // this.reportModel.Values.push(
-    //   new ReportKeyValue('TrnDetail', this.VoucherDetailsList.TrnTypeTitle)
-    // );
+    this.reportModel.Values.push(
+      new ReportKeyValue('userId', this.VoucherInfoData.UserID)
+    );
+    this.reportModel.Values.push(
+      new ReportKeyValue('memType', this.VoucherInfoData.MemType)
+    );
+    this.reportModel.Values.push(
+      new ReportKeyValue('memNo', this.VoucherInfoData.MemNo)
+    );
+    this.reportModel.Values.push(
+      new ReportKeyValue('memName', this.VoucherInfoData.MemName)
+    );
+    this.reportModel.Values.push(
+      new ReportKeyValue('funTitle', this.VoucherInfoData.FuncTitle)
+    );
+    this.reportModel.Values.push(
+      new ReportKeyValue('trnTypeTitle', this.VoucherInfoData.TrnTypeTitle)
+    );
+    this.reportModel.Values.push(
+      new ReportKeyValue('vchNo', this.VoucherInfoData.VchNo)
+    );
+    this.reportModel.Values.push(new ReportKeyValue('AutovchNo', this.vchNo));
+    this.reportModel.Values.push(new ReportKeyValue('funcOpt', this.ddlValue));
+    this.reportModel.Values.push(
+      new ReportKeyValue('trnType', this.VoucherInfoData.TrnType)
+    );
+    this.reportModel.Values.push(
+      new ReportKeyValue('valueDate', this.VoucherInfoData.ValueDate)
+    );
+    this.reportModel.Values.push(
+      new ReportKeyValue('fromCashCode', this.VoucherInfoData.FromCashCode)
+    );
+    this.reportModel.Values.push(
+      new ReportKeyValue('idsName', this.VoucherInfoData.UserIDName)
+    );
+
+    this.reportModel.Values.push(
+      new ReportKeyValue('VchYear', this.VoucherInfoData.lblVchYear)
+    );
+    this.reportModel.Values.push(
+      new ReportKeyValue('boothNo', this.VoucherInfoData.BoothNo)
+    );
+    this.reportModel.Values.push(
+      new ReportKeyValue('boothName', this.VoucherInfoData.BoothName)
+    );
+    this.reportModel.Values.push(new ReportKeyValue('ddlValue', this.ddlValue));
   }
 
   public getReportToken = () => {
     let vchNo = this.CSTransactionVchForm.controls['VoucherNo'].value;
     console.log(vchNo);
-    if (vchNo === '') {
-      alert('Please Input Voucher No!');
-    } else {
-      if (this.VoucherDetailsList.MemNo == null) {
-        alert('Voucher Not Avaiable!');
-      } else {
-        this.spinner.show();
-        this.setParameter();
-        //this.spinner.show();
-        this.displayIFrame = true;
-        console.log(this.reportModel);
-        this.aService
-          .getReportToken(this.reportModel)
-          .pipe(takeUntil(this.destroy$))
-          .subscribe(
-            (x) => {
-              this.setIframe(x);
-              this.spinner.hide();
-            },
-            (err) => {
-              this.spinner.hide();
-            }
-          );
+    console.log('DDLLLLL:', this.ddlValue);
+    if (this.CSTransactionVchForm.value.ChangeFuntionType == '0') {
+      this.toastr.warning('Please Select Function Type!!! ');
+      return;
+    }
+    if (this.CSTransactionVchForm.value.ChangeFuntionType == '99') {
+      console.log('VCHH:', this.CSTransactionVchForm.value.VoucherNo);
+      if (this.CSTransactionVchForm.value.VoucherNo == '') {
+        this.toastr.warning('Please Input Voucher No!');
+        return;
       }
     }
+
+    //this.onChangeVchNo();
+    if (!this.onChangeVchNo()) return;
+    this.spinner.show();
+
+    this.displayIFrame = true;
+    console.log(this.reportModel);
+    this.aService
+      .getReportToken(this.reportModel)
+      .pipe(takeUntil(this.destroy$))
+      .subscribe(
+        (x) => {
+          this.setIframe(x);
+          this.spinner.hide();
+        },
+        (err) => {
+          this.spinner.hide();
+        }
+      );
   };
 
   private setIframe = (x: any) => {

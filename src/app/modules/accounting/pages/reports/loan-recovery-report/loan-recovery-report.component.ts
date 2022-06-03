@@ -53,6 +53,14 @@ export class LoanRecoveryReportComponent implements OnInit {
   isCollectorDisable: boolean = true;
   isGroupDisable: boolean = true;
   LoanRecoveryForm: FormGroup;
+  selectedMonth:any;
+  selectedYear:any;
+  processDate:any;
+  monthDdl:any;
+  yearDdl:any;
+  storefDate:any;
+  storetDate:any;
+
 
   constructor(
     private spinner: NgxSpinnerService,
@@ -133,6 +141,27 @@ export class LoanRecoveryReportComponent implements OnInit {
       .subscribe((data: any) => {
         this.pageLoadModel = data;
         console.log('All Data:', this.pageLoadModel);
+
+
+        this.selectedMonth=data.AllMonthDropdown;
+        this.selectedYear=data.AllYearDropdown;
+    
+        this.processDate=this.pageLoadModel.ProcessDate;
+        let month=this.processDate[3]+''+this.processDate[4];
+        let year=this.processDate[6]+''+this.processDate[7]+''+this.processDate[8]+''+this.processDate[9];
+        console.log("Month",month);
+    
+    
+        this.monthDdl = this.selectedMonth.find(x=>x.Id==month);
+        this.yearDdl = this.selectedYear.find(x=>x.Id==year);
+    
+    
+        console.log("SelectedMonth:",this.monthDdl.Description);
+        console.log("SelectedMonth:",this.monthDdl.Id);
+        console.log("SelectedMonth:",this.yearDdl.Id);
+        this.LoanRecoveryForm.controls['MonthDdl'].setValue(this.monthDdl.Id);
+        this.LoanRecoveryForm.controls['YearDdl'].setValue(this.yearDdl.Id);
+
       });
   }
   public CollectorDDlChb() {
@@ -288,10 +317,10 @@ export class LoanRecoveryReportComponent implements OnInit {
     //end Group
 
     this.reportModel.Values.push(
-      new ReportKeyValue('MonthDdl', fValue.MonthDdl)
+      new ReportKeyValue('MonthDdl', fValue.MonthDdl.toString())
     );
 
-    this.reportModel.Values.push(new ReportKeyValue('YearDdl', fValue.YearDdl));
+    this.reportModel.Values.push(new ReportKeyValue('YearDdl', fValue.YearDdl.toString()));
 
     this.reportModel.Values.push(
       new ReportKeyValue('chbOldAccNoWise', fValue.chbOldAccNoWise)
@@ -351,4 +380,28 @@ export class LoanRecoveryReportComponent implements OnInit {
       });
     //end get acctype Mode
   }
+
+
+
+
+   // Date change event
+   applicationDateChange() {
+    var fv = this.LoanRecoveryForm.value;
+    var value = this.datepipe.transform(fv.IssueFromDate, 'dd-MM-yyyy');
+    var formatedValue = this.aService.convertDateToString(value);
+    this.LoanRecoveryForm.value.IssueFromDate = formatedValue;
+    this.storefDate = formatedValue;
+    console.log(this.LoanRecoveryForm.value);
+    console.log(this.storefDate);
+  }
+  applicationDateChange2() {
+    var fv = this.LoanRecoveryForm.value;
+    var value = this.datepipe.transform(fv.IssueToDate, 'dd-MM-yyyy');
+    var formatedValue = this.aService.convertDateToString(value);
+    this.LoanRecoveryForm.value.IssueToDate = formatedValue;
+    this.storetDate = formatedValue;
+    console.log(this.LoanRecoveryForm.value);
+    console.log(this.storetDate);
+  }
+
 }

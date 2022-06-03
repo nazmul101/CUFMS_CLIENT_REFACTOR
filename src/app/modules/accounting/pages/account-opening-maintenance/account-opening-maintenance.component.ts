@@ -1,20 +1,27 @@
+import { DatePipe } from '@angular/common';
 import { Component, OnDestroy, OnInit } from '@angular/core';
 import { FormBuilder, FormControl, FormGroup } from '@angular/forms';
-import { Subject } from 'rxjs';
-import { ToastrService } from 'ngx-toastr';
+import { ActivatedRoute, Router } from '@angular/router';
+import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { NgxSpinnerService } from 'ngx-spinner';
+import { ToastrService } from 'ngx-toastr';
+import { Subject } from 'rxjs';
 import { takeUntil } from 'rxjs/operators';
+import { SelectListFilter } from 'src/app/filters/select-list-filter';
+import {
+  ReportCommonModel,
+  ReportKeyValue,
+} from 'src/app/Models/report-common.model';
+import { AccountOpenService } from 'src/app/services/account-open.service';
+import { ReportCommonService } from 'src/app/services/report-common.service';
+import { environment } from 'src/environments/environment';
 import {
   AccountOpenInputHelp,
   IAccountOpenCreate,
   IAccountOpenPeriodSlab,
   IAccountOpenViewModel,
 } from '../../models/account-open.model';
-import { AccountOpenService } from 'src/app/services/account-open.service';
-import { SelectListFilter } from 'src/app/filters/select-list-filter';
 import { AddNomineeComponent } from '../approve-member-application/auto-new-account-openning/add-nominee/add-nominee.component';
-import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
-import { DatePipe } from '@angular/common';
 
 @Component({
   selector: 'app-account-opening-maintenance',
@@ -26,11 +33,15 @@ export class AccountOpeningMaintenanceComponent implements OnInit, OnDestroy {
   private destroy$: Subject<void> = new Subject<void>();
   public inputHelpData: AccountOpenInputHelp = new AccountOpenInputHelp();
   public accountViewModel: IAccountOpenViewModel = new IAccountOpenViewModel();
+  private reportModel: ReportCommonModel = new ReportCommonModel();
+  displayIFrame = false;
   MemType: any = '';
   AccTypeClass: number;
   showNomiBtn: boolean = false;
   public slabDetails: IAccountOpenPeriodSlab;
-  openDate:string;
+  openDate: string;
+
+  printFlag: any;
   constructor(
     private fb: FormBuilder,
     private toaster: ToastrService,
@@ -38,7 +49,13 @@ export class AccountOpeningMaintenanceComponent implements OnInit, OnDestroy {
     private modalService: NgbModal,
     private spinner: NgxSpinnerService,
     public datepipe: DatePipe,
-  ) {}
+    private aService: ReportCommonService,
+    private router: Router,
+    private route: ActivatedRoute
+  ) {
+    this.reportModel.ReportName = 'CCULB_rptCSNewAccountSlip';
+    this.reportModel.Values = [];
+  }
 
   ngOnInit(): void {
     this.initializeForm();
@@ -85,6 +102,8 @@ export class AccountOpeningMaintenanceComponent implements OnInit, OnDestroy {
       .pipe(takeUntil(this.destroy$))
       .subscribe((data) => {
         this.inputHelpData = data;
+        console.log('PrintData:', data);
+        this.printFlag = this.inputHelpData.PrintFlag;
         this.accountOpenForm.controls['OpenDate'].setValue(data.OpenDate);
         this.openDate = data.OpenDate;
         this.spinner.hide();
@@ -154,18 +173,17 @@ export class AccountOpeningMaintenanceComponent implements OnInit, OnDestroy {
       });
   }
 
- 
-
   onCreate(): void {
     if (this.accountOpenForm.invalid) {
       alert('Please fill all the required field!');
       return;
     }
     var fValue = this.accountOpenForm.value as IAccountOpenCreate;
-    fValue.OpenDate = typeof this.accountOpenForm.value.OpenDate == 'string'
-          ? this.accountOpenForm.value.OpenDate
-          : this.convertDateToString(this.accountOpenForm.value.OpenDate),
-    console.log(fValue);
+    (fValue.OpenDate =
+      typeof this.accountOpenForm.value.OpenDate == 'string'
+        ? this.accountOpenForm.value.OpenDate
+        : this.convertDateToString(this.accountOpenForm.value.OpenDate)),
+      console.log(fValue);
     fValue.AccTypeClass = this.AccTypeClass;
     fValue.SlabDetails = this.slabDetails;
     fValue.AccCorrType = this.accountViewModel.AccCorrType;
@@ -176,13 +194,17 @@ export class AccountOpeningMaintenanceComponent implements OnInit, OnDestroy {
       .subscribe((data) => {
         this.spinner.hide();
         if (data.Success) {
+          if (this.printFlag == 1) {
+            this.getReportToken();
+          }
           alert(data.Message);
-          //location.reload();
           location.reload();
         } else {
           alert(data.Message);
         }
       });
+
+    console.log('this.printFlag', this.printFlag);
   }
   keyPress(event: any) {
     const pattern = /[0-9\+\-\, ]/;
@@ -289,7 +311,7 @@ export class AccountOpeningMaintenanceComponent implements OnInit, OnDestroy {
     // });
   };
   convertDateToString(str) {
-    console.log("change");
+    console.log('change');
     var date = new Date(str),
       mnth = ('0' + (date.getMonth() + 1)).slice(-2),
       day = ('0' + date.getDate()).slice(-2);
@@ -337,7 +359,7 @@ export class AccountOpeningMaintenanceComponent implements OnInit, OnDestroy {
             data.InterestBenefits
           );
         } else {
-          alert   (data.Message);
+          alert(data.Message);
           this.accountOpenForm.controls['Period'].setValue('');
         }
       });
@@ -357,4 +379,47 @@ export class AccountOpeningMaintenanceComponent implements OnInit, OnDestroy {
       windowClass: 'my-modal',
     });
   }
+
+  public getReportToken = () => {
+    this.spinner.show();
+    this.setParameter();
+    this.displayIFrame = true;
+    console.log(this.reportModel);
+    this.aService
+      .getReportToken(this.reportModel)
+      .pipe(takeUntil(this.destroy$))
+      .subscribe(
+        (x) => {
+          this.setIframe(x);
+          this.spinner.hide();
+        },
+        (err) => {
+          this.spinner.hide();
+        }
+      );
+    // }
+  };
+  private setParameter(): void {
+    var fValue = this.accountOpenForm.value;
+    this.reportModel.Values = [];
+    this.reportModel.ReportName = 'CCULB_rptCSNewAccountSlip';
+
+    this.reportModel.Values.push(
+      new ReportKeyValue('memberNo', fValue.MemberNo)
+    );
+
+    this.reportModel.Values.push(
+      new ReportKeyValue('memberName', fValue.MemberName)
+    );
+    this.reportModel.Values.push(
+      new ReportKeyValue('accNo', fValue.AccountTypeCode)
+    );
+    console.log(this.reportModel.Values);
+  }
+
+  private setIframe = (x: any) => {
+    var iFramePath = environment.reportUrl + 'id=' + x.id + '&token=' + x.token;
+
+    window.open(iFramePath, '_blank');
+  };
 }

@@ -1,41 +1,27 @@
-import {
-  Component,
-  ComponentFactoryResolver,
-  OnDestroy,
-  OnInit,
-} from '@angular/core';
+import { DatePipe } from '@angular/common';
+import { Component, OnInit } from '@angular/core';
+import { FormControl, FormGroup } from '@angular/forms';
+import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
+import { Router } from '@angular/router';
 import { NgxSpinnerService } from 'ngx-spinner';
-import { first, takeUntil } from 'rxjs/operators';
-import { SafeResourceUrl, DomSanitizer } from '@angular/platform-browser';
-import { environment } from 'src/environments/environment';
+import { ToastrService } from 'ngx-toastr';
 import { Subject } from 'rxjs';
-import { ReportCommonService } from 'src/app/services/report-common.service';
+import { first, takeUntil } from 'rxjs/operators';
+import { IdDescription } from 'src/app/interfaces/id-description';
+import { UserInfo } from 'src/app/Models/Common.model';
+import {
+  AccClassDetails,
+  LoanReceivedReportInputHelp,
+} from 'src/app/Models/loanreceived-report.model';
 import {
   ReportCommonModel,
   ReportKeyValue,
 } from 'src/app/Models/report-common.model';
-import { FormGroup, FormControl } from '@angular/forms';
 import { LoanReceivedReportService } from 'src/app/services/loanreceived-report.service';
-import {
-  LoanReceivedReportInputHelp,
-  AccClassDetails,
-} from 'src/app/Models/loanreceived-report.model';
-import { ToastrService } from 'ngx-toastr';
-import { DatePipe } from '@angular/common';
-import { UserModule, UserInfo } from 'src/app/Models/Common.model';
-import {
-  CashCollectionAccPageLoadModel,
-  CashCollectionMemberNoChngModel,
-} from '../../../models/cash-collection-report-by-acc.model';
-import { Router } from '@angular/router';
-import { AccountOpenCloseReportService } from 'src/app/services/account-open-close-report.service';
-import { AccountOpenCloseReportPageLoadModel } from '../../../models/account-open-close-report.model';
-import { GeneralLedgerReportService } from 'src/app/services/general-ledger-report.service';
-import { GeneralLedgerReportPageLoadModel } from '../../../models/general-ledger-report.model';
 import { MutualAidServiceReportService } from 'src/app/services/mutual-aid-service-report.service';
+import { ReportCommonService } from 'src/app/services/report-common.service';
+import { environment } from 'src/environments/environment';
 import { MutualAidServiceReportPageLoadModel } from '../../../models/mutual-aid-service-report.model';
-import { isBuffer } from 'util';
-import { IdDescription } from 'src/app/interfaces/id-description';
 
 @Component({
   selector: 'app-detail-list-report',
@@ -43,11 +29,13 @@ import { IdDescription } from 'src/app/interfaces/id-description';
   styleUrls: ['./detail-list-report.component.css'],
 })
 export class DetailListReportComponent implements OnInit {
-  public inputHelpData: LoanReceivedReportInputHelp = new LoanReceivedReportInputHelp();
+  public inputHelpData: LoanReceivedReportInputHelp =
+    new LoanReceivedReportInputHelp();
   UserData: UserInfo;
   public accTypeClassData: AccClassDetails = new AccClassDetails();
   private destroy$: Subject<void> = new Subject<void>();
-  public pageLoadModel: MutualAidServiceReportPageLoadModel = new MutualAidServiceReportPageLoadModel();
+  public pageLoadModel: MutualAidServiceReportPageLoadModel =
+    new MutualAidServiceReportPageLoadModel();
   private reportModel: ReportCommonModel = new ReportCommonModel();
   iFrameUrl: SafeResourceUrl;
   displayIFrame = false;
@@ -63,6 +51,9 @@ export class DetailListReportComponent implements OnInit {
   IsCollectorDisabled: any;
   IsGroupDisabled: any;
   selectedItem: any[] = [];
+  count: any;
+  storefDate: any;
+  storetDate: any;
 
   selectedAccTypes: string = '';
 
@@ -131,6 +122,8 @@ export class DetailListReportComponent implements OnInit {
         this.DetailListReportForm.controls['IssueToDate1'].setValue(
           this.pageLoadModel.ProcessDate
         );
+        this.storefDate = this.pageLoadModel.FromDate;
+        this.storetDate = this.pageLoadModel.ProcessDate;
       });
   }
   private getInputHelpData2(): void {
@@ -148,7 +141,10 @@ export class DetailListReportComponent implements OnInit {
 
   public getReportToken = () => {
     if (this.selectedItem.length < 1) {
-      this.toastr.warning('No A/c Type Selected!');
+      alert('No A/c Type Selected!');
+      return;
+    } else if (this.selectedItem.length > 4) {
+      alert('You Cannot Select Morethan 4 AccType!!!');
       return;
     }
     this.spinner.show();
@@ -216,10 +212,10 @@ export class DetailListReportComponent implements OnInit {
     // start date push
 
     this.reportModel.Values.push(
-      new ReportKeyValue('fDate', fValue.IssueFromDate1)
+      new ReportKeyValue('fDate', this.storefDate)
     );
     this.reportModel.Values.push(
-      new ReportKeyValue('tDate', fValue.IssueToDate1)
+      new ReportKeyValue('tDate', this.storetDate)
     );
 
     // end date push
@@ -309,8 +305,8 @@ export class DetailListReportComponent implements OnInit {
   }
 
   onChangeCollectorCode(event: any) {
-    let CollectorCodeId = this.DetailListReportForm.controls['CollectorCode']
-      .value;
+    let CollectorCodeId =
+      this.DetailListReportForm.controls['CollectorCode'].value;
     console.log(CollectorCodeId);
     if (CollectorCodeId) {
       this.DetailListReportForm.patchValue({
@@ -402,6 +398,9 @@ export class DetailListReportComponent implements OnInit {
   }
 
   selectedItemList(data: any) {
+    this.count = 0;
+    this.count++;
+
     let check = this.selectedItem.find((x) => x == data);
     if (!check) {
       this.selectedItem.push(data);
@@ -458,8 +457,52 @@ export class DetailListReportComponent implements OnInit {
         },
         (err) => {
           this.spinner.hide();
-          this.toastr.error('Invalid !', 'Error');
+          alert('Invalid !');
         }
       );
   };
+
+  // Date change event
+  // applicationDateChange() {
+  //   var value = this.datepipe.transform(
+  //     this.DetailListReportForm.value.IssueFromDate1,
+  //     'dd-MM-yyyy'
+  //   );
+  //   var formatedValue = this.aService.convertDateToString(value);
+  //   this.DetailListReportForm.value.IssueFromDate1 = formatedValue;
+  //   this.storefDate = formatedValue;
+  //   console.log(this.storefDate);
+  // }
+  // applicationDateChange2() {
+  //   var value = this.datepipe.transform(
+  //     this.DetailListReportForm.value.IssueToDate1,
+  //     'dd-MM-yyyy'
+  //   );
+  //   var formatedValue = this.aService.convertDateToString(value);
+  //   this.DetailListReportForm.value.IssueToDate1 = formatedValue;
+  //   this.storetDate = formatedValue;
+  //   console.log(this.storetDate);
+  // }
+
+      // Date change event
+      applicationDateChange() {
+        var fv = this.DetailListReportForm.value;
+        var value = this.datepipe.transform(fv.IssueFromDate1, 'dd-MM-yyyy');
+        var formatedValue = this.aService.convertDateToString(value);
+        this.DetailListReportForm.value.IssueFromDate1 = formatedValue;
+        this.storefDate = formatedValue;
+        console.log(this.DetailListReportForm.value);
+        console.log("this is f date",this.storefDate);
+      }
+      applicationDateChange2() {
+        var fv = this.DetailListReportForm.value;
+        var value = this.datepipe.transform(fv.IssueToDate1, 'dd-MM-yyyy');
+        var formatedValue = this.aService.convertDateToString(value);
+        this.DetailListReportForm.value.IssueToDate1 = formatedValue;
+        this.storetDate = formatedValue;
+        console.log(this.DetailListReportForm.value);
+        console.log(this.storetDate);
+        console.log("this is t date",this.storetDate);
+        console.log("this is f date",this.storefDate);
+      }
 }

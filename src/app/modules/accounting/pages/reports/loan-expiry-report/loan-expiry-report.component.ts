@@ -28,13 +28,15 @@ import { MemberDetailsCode } from 'src/app/interfaces/loan-info-report';
   styleUrls: ['./loan-expiry-report.component.css'],
 })
 export class LoanExpiryReportComponent implements OnInit, OnDestroy {
-  public inputHelpData: LoanReceivedReportInputHelp = new LoanReceivedReportInputHelp();
+  public inputHelpData: LoanReceivedReportInputHelp =
+    new LoanReceivedReportInputHelp();
   public accTypeClassData: AccClassDetails = new AccClassDetails();
   private destroy$: Subject<void> = new Subject<void>();
   private reportModel: ReportCommonModel = new ReportCommonModel();
   public MemberDetailsList: MemberDetailsCode = new MemberDetailsCode();
   iFrameUrl: SafeResourceUrl;
   displayIFrame = false;
+  storeEValue: any;
 
   //chbIsAllAccTypeStatus: any;
   //IsAccTypeDisabled: any;
@@ -90,6 +92,7 @@ export class LoanExpiryReportComponent implements OnInit, OnDestroy {
         this.LoanExpiryDateForm.controls['ExpiryDate'].setValue(
           data.ApplicationDate
         );
+        this.storeEValue = data.ApplicationDate;
         // this.AccountTransferListForm.controls['IssueToDate'].setValue(
         //   data.ApplicationDate
         // );
@@ -194,7 +197,7 @@ export class LoanExpiryReportComponent implements OnInit, OnDestroy {
     this.reportModel.Values = [];
 
     this.reportModel.Values.push(
-      new ReportKeyValue('ExpiryDate', fValue.ExpiryDate)
+      new ReportKeyValue('ExpiryDate', this.storeEValue)
     );
     this.reportModel.Values.push(new ReportKeyValue('AccType', fValue.AccType));
     // this.reportModel.Values.push(
@@ -239,6 +242,17 @@ export class LoanExpiryReportComponent implements OnInit, OnDestroy {
   private setIframe = (x: any) => {
     var iFramePath = environment.reportUrl + 'id=' + x.id + '&token=' + x.token;
 
-    window.open(iFramePath,"_blank");
+    window.open(iFramePath, '_blank');
+  };
+
+  // Date change event
+  applicationDateChange() {
+    var fv = this.LoanExpiryDateForm.value;
+    var value = this.datepipe.transform(fv.ExpiryDate, 'dd-MM-yyyy');
+    var formatedValue = this.aService.convertDateToString(value);
+    this.LoanExpiryDateForm.value.ExpiryDate = formatedValue;
+    this.storeEValue = formatedValue;
+    console.log(this.LoanExpiryDateForm.value);
+    console.log(this.storeEValue);
   }
 }

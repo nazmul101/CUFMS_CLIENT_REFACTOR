@@ -23,3 +23,9 @@ export interface INationalHolidayViewModel{
     HolNote?:string
     HolDayName?:string
 }
+
+export class cashCollection{
+    RepColumnName: string;
+    RepColumns: number;
+    CheckedValue:any[];
+}

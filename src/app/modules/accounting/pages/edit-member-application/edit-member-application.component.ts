@@ -16,6 +16,7 @@ import { DatePipe } from '@angular/common';
 import { IApplicationCommonModel } from 'src/app/Models/Common.model';
 import { Store, select } from '@ngrx/store';
 import { getCommonData } from 'src/app/selector/user.selectors';
+import { ActivatedRoute, ActivatedRouteSnapshot } from '@angular/router';
 @Component({
   selector: 'app-edit-member-application',
   templateUrl: './edit-member-application.component.html',
@@ -31,18 +32,37 @@ export class EditMemberApplicationComponent implements OnInit, OnDestroy {
   public permanentVillage: IVillageDetails;
   public memberName1: string;
   public memberName2: string;
+  toogle: boolean = false;
+  module:string = "1";
   CommonData: IApplicationCommonModel;
   constructor(
     private applicationService: MemberApplicationService,
     public datepipe: DatePipe,
     private spinner: NgxSpinnerService,
     private toaster: ToastrService,
-    private store: Store
+    private store: Store,
+    private route: ActivatedRoute
   ) {
     this.presentVillage = { VillageCode: 0 };
     this.permanentVillage = { VillageCode: 0 };
   }
 
+  getResolvedUrl(route: ActivatedRouteSnapshot): string {
+    let url = route.pathFromRoot.map((v) => v.url.map((segment) => segment.toString()).join('/')).join('/');
+    const queryParam = route.queryParamMap;
+    if (queryParam.keys.length > 0) {
+      url += '?' + queryParam.keys.map(key => queryParam.getAll(key).map(value => key + '=' + value).join('&')).join('&');
+    }
+    return url;
+  }
+  getModuleName(urlData:any){
+    console.log(urlData)
+    var result = '';
+    for(var i=1;i<urlData.length;i++){
+      if(urlData[i]=='/') return result;
+      result+=urlData[i];
+    }
+  }
   ngOnInit(): void {
     this.initializeForm();
     this.spinner.show();
@@ -75,6 +95,11 @@ export class EditMemberApplicationComponent implements OnInit, OnDestroy {
     } else {
       this.memberApplicationForm.get('MemRegNo').clearValidators();
     }
+    var urlData = this.getResolvedUrl(this.route.snapshot);
+    urlData = this.getModuleName(urlData);
+    console.log(urlData)
+    if(urlData=='booth') this.module = '3'
+    else if(urlData=='accounting') this.module = '1';
   }
 
   private initializeForm() {
@@ -172,6 +197,8 @@ export class EditMemberApplicationComponent implements OnInit, OnDestroy {
           this.onBirthDateChange(this.memberApplicationForm.value.DateOfBirth);
           this.onPreVillage(res.PreVillage);
           this.onPerVillage(res.PerVillage);
+          this.getOldMemberInfo1(res.MemIntroMemNo);
+          this.getOldMemberInfo2(res.MemIntroMemNo2);
         }
       });
   }
@@ -290,6 +317,14 @@ export class EditMemberApplicationComponent implements OnInit, OnDestroy {
     document.getElementById(`PlaceofBirth`).focus();
   }
 
+
+  public convertDateToString(str) {
+    var date = new Date(str),
+      mnth = ('0' + (date.getMonth() + 1)).slice(-2),
+      day = ('0' + date.getDate()).slice(-2);
+    return [day, mnth, date.getFullYear()].join('/');
+  }
+
   onCreate(): void {
     if (this.memberApplicationForm.invalid) {
       alert('Please fill all the required field!');
@@ -298,6 +333,14 @@ export class EditMemberApplicationComponent implements OnInit, OnDestroy {
 
     this.spinner.show();
     var fValue = this.memberApplicationForm.value;
+
+    if(typeof fValue.DateOfBirth != 'string') fValue.DateOfBirth = this.convertDateToString(fValue.DateOfBirth);
+    if(typeof fValue.IDIssueDt != 'string') fValue.IDIssueDt = this.convertDateToString(fValue.IDIssueDt);
+    if(typeof fValue.PassportIssueDate != 'string') fValue.PassportIssueDate = this.convertDateToString(fValue.PassportIssueDate);
+    if(typeof fValue.PassportExpiryDate != 'string') fValue.PassportExpiryDate = this.convertDateToString(fValue.PassportExpiryDate);
+    if(typeof fValue.LastTaxPayDate != 'string') fValue.LastTaxPayDate = this.convertDateToString(fValue.LastTaxPayDate);
+    if(typeof fValue.MemAnniversaryDate != 'string') fValue.MemAnniversaryDate = this.convertDateToString(fValue.MemAnniversaryDate);
+
     this.applicationService
       .Update(fValue)
       .pipe(takeUntil(this.destroy$))
@@ -446,5 +489,56 @@ export class EditMemberApplicationComponent implements OnInit, OnDestroy {
   ngOnDestroy(): void {
     this.destroy$.next();
     this.destroy$.complete();
+  }
+
+  dateChecker(e) {
+    this.toogle = true;
+    if (e.target.value == 5) {
+      var value = new Date(this.memberApplicationForm.value.PassportIssueDate);
+      var pickedMonth = (new Date(value).getMonth() + 1).toString();
+      var pickedDate = (new Date(value).getDate()).toString();
+      var pickedYear = new Date(value).getFullYear() + 5;
+      if (pickedMonth.length == 1) {
+        pickedMonth = '0' + pickedMonth;
+      }
+      if(pickedDate.length ==1){
+        pickedDate = '0' + pickedDate;
+      }
+      var expLimit = (
+        pickedDate +
+        '/' +
+        pickedMonth +
+        '/' +
+        pickedYear
+      ).toString();
+      this.memberApplicationForm.controls['PassportExpiryDate'].setValue(
+        expLimit
+      );
+      this.toogle = false;
+      return;
+    } else if (e.target.value == 10) {
+      var value = new Date(this.memberApplicationForm.value.PassportIssueDate);
+      var pickedMonth = (new Date(value).getMonth() + 1).toString();
+      var pickedDate = (new Date(value).getDate()).toString();
+      var pickedYear = new Date(value).getFullYear() + 10;
+      if (pickedMonth.length == 1) {
+        pickedMonth = '0' + pickedMonth;
+      }
+      if(pickedDate.length ==1){
+        pickedDate = '0' + pickedDate;
+      }
+      var expLimit = (
+        pickedDate +
+        '/' +
+        pickedMonth +
+        '/' +
+        pickedYear
+      ).toString();
+      this.memberApplicationForm.controls['PassportExpiryDate'].setValue(
+        expLimit
+      );
+      this.toogle = false;
+      return;
+    }
   }
 }

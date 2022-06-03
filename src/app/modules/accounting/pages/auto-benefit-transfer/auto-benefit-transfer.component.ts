@@ -28,6 +28,7 @@ export class AutoBenefitTransferComponent implements OnInit {
   AutoBenefitTransferForm: FormGroup;
   accTypeList = [];
   accInfoList: any = [];
+  RevAccList: any = [];
   AccType: string = '';
   AccShortDescription: string = '';
   commonData: IApplicationCommonModel;
@@ -105,6 +106,7 @@ export class AutoBenefitTransferComponent implements OnInit {
       .subscribe((x) => {
         this.spinner.hide();
         this.accInfoList = x;
+        this.accInfoList.ShowVoucherNo = true;
         if (x.AccTypeDescription == '3 Month Savings Scheme') {
           this.AccShortDescription = 'Interest Paid on 3Month FDR';
         } else if (x.AccTypeDescription == '1 Month Benefit Scheme') {
@@ -151,21 +153,48 @@ export class AutoBenefitTransferComponent implements OnInit {
   }
 
   Post() {
-    let data = {};
+    let data: any = {};
+    data.VoucherNo = this.AutoBenefitTransferForm.get('VoucherNo').value;
+    data.DrGLCode = this.AutoBenefitTransferForm.get('GLDebitCode').value;
+    data.AccType = this.AutoBenefitTransferForm.get(
+      'SelectedAccountType'
+    ).value;
+    if (!data.VoucherNo) {
+      alert('Input Voucher No');
+      return;
+    }
     this.spinner.show();
     this.autoBenefitService
       .Post(data)
       .pipe(takeUntil(this.destroy$))
-      .subscribe((x) => {
-        this.spinner.hide();
-        if (!x.Success) {
-          this.toaster.error(x.Message);
-          return;
+      .subscribe(
+        (x) => {
+          this.spinner.hide();
+          if (!x.Success) {
+            alert(x.Message);
+            return;
+          }
+          alert(x.Message);
+          setTimeout(() => {
+            location.reload();
+          }, 1000);
+        },
+        (err) => {
+          this.spinner.hide();
+          alert('Error Occured');
         }
-      });
+      );
   }
   Reverse() {
-    let data = {};
+    let data: any = {};
+    data.VoucherNo = this.AutoBenefitTransferForm.get('VoucherNo').value;
+    data.AccType = this.AutoBenefitTransferForm.get(
+      'SelectedAccountType'
+    ).value;
+    if (!data.VoucherNo) {
+      alert('Input Voucher No');
+      return;
+    }
     this.spinner.show();
     this.autoBenefitService
       .Reverse(data)
@@ -173,10 +202,40 @@ export class AutoBenefitTransferComponent implements OnInit {
       .subscribe((x) => {
         this.spinner.hide();
         if (!x.Success) {
-          this.toaster.error(x.Message);
+          alert(x.Message);
           return;
         }
+        alert(x.Message);
+        setTimeout(() => {
+          location.reload();
+        }, 1000);
       });
+  }
+
+  SearchReverse() {
+    let data: any = {};
+    data.VoucherNo = this.AutoBenefitTransferForm.get('VoucherNo').value;
+    data.AccType = this.AutoBenefitTransferForm.get(
+      'SelectedAccountType'
+    ).value;
+    this.spinner.show();
+    this.autoBenefitService
+      .SearchReverse(data)
+      .pipe(takeUntil(this.destroy$))
+      .subscribe(
+        (x) => {
+          this.spinner.hide();
+          if (!x.Success) {
+            alert(x.Message);
+            return;
+          }
+          this.RevAccList = x.ReverseMemList;
+        },
+        (err) => {
+          this.spinner.hide();
+          alert('Error Occured');
+        }
+      );
   }
 
   public setParameter1(): void {

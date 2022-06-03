@@ -33,6 +33,8 @@ export class CashDisbursementReportComponent implements OnInit, OnDestroy {
 
   iFrameUrl: SafeResourceUrl;
   displayIFrame = false;
+  storefDate: any;
+  storetDate: any;
 
   chbIsAllAccTypeStatus: any;
   chbIsAllCollectorStatus: any;
@@ -372,6 +374,8 @@ export class CashDisbursementReportComponent implements OnInit, OnDestroy {
           data.ApplicationDate
         );
         this.spinner.hide();
+        this.storefDate = data.ApplicationDate;
+        this.storetDate = data.ApplicationDate;
       });
   }
 
@@ -380,10 +384,10 @@ export class CashDisbursementReportComponent implements OnInit, OnDestroy {
     this.reportModel.Values = [];
 
     this.reportModel.Values.push(
-      new ReportKeyValue('IssueFromDate', fValue.IssueFromDate)
+      new ReportKeyValue('IssueFromDate', this.storefDate)
     );
     this.reportModel.Values.push(
-      new ReportKeyValue('IssueToDate', fValue.IssueToDate)
+      new ReportKeyValue('IssueToDate', this.storetDate)
     );
     this.reportModel.Values.push(
       new ReportKeyValue('rbDetails', fValue.rbDetails)
@@ -563,4 +567,57 @@ export class CashDisbursementReportComponent implements OnInit, OnDestroy {
 
     window.open(iFramePath,"_blank");
   };
+
+    // Date change event
+    // applicationDateChange() {
+    //   var value = this.datepipe.transform(
+    //     this.CashDisbursementListForm.value.IssueFromDate,
+    //     'dd-MM-yyyy'
+    //   );
+    //   var formatedValue = this.aService.convertDateToString(value);
+    //   this.CashDisbursementListForm.value.IssueFromDate = formatedValue;
+    //   var value = this.datepipe.transform(
+    //     this.CashDisbursementListForm.value.IssueToDate,
+    //     'dd-MM-yyyy'
+    //   );
+    //   this.CashDisbursementListForm.value.IssueToDate =
+    //     this.aService.convertDateToString(value);
+    //   console.log('this is formated from date', formatedValue);
+    //   console.log('fvalue', this.CashDisbursementListForm.value);
+    // }
+    // applicationDateChange2() {
+    //   var value = this.datepipe.transform(
+    //     this.CashDisbursementListForm.value.IssueToDate,
+    //     'dd-MM-yyyy'
+    //   );
+    //   var formatedValue = this.aService.convertDateToString(value);
+    //   this.CashDisbursementListForm.value.IssueToDate = formatedValue;
+    //   var value = this.datepipe.transform(
+    //     this.CashDisbursementListForm.value.IssueFromDate,
+    //     'dd-MM-yyyy'
+    //   );
+    //   this.CashDisbursementListForm.value.IssueFromDate =
+    //     this.aService.convertDateToString(value);
+    //   console.log('this is formated to date', formatedValue);
+    //   console.log('fvalue', this.CashDisbursementListForm.value);
+    // }
+
+    applicationDateChange() {
+      var fv = this.CashDisbursementListForm.value;
+      var value = this.datepipe.transform(fv.IssueFromDate, 'dd-MM-yyyy');
+      var formatedValue = this.aService.convertDateToString(value);
+      this.CashDisbursementListForm.value.IssueFromDate = formatedValue;
+      this.storefDate = formatedValue;
+      console.log(this.CashDisbursementListForm.value);
+      console.log(this.storefDate);
+    }
+    applicationDateChange2() {
+      var fv = this.CashDisbursementListForm.value;
+      var value = this.datepipe.transform(fv.IssueToDate, 'dd-MM-yyyy');
+      var formatedValue = this.aService.convertDateToString(value);
+      this.CashDisbursementListForm.value.IssueToDate = formatedValue;
+      this.storetDate = formatedValue;
+      console.log(this.CashDisbursementListForm.value);
+      console.log(this.storetDate);
+    }
 }

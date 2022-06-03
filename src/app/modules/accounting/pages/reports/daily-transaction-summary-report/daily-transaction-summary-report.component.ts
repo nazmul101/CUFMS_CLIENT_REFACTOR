@@ -115,4 +115,25 @@ export class DailyTransactionSummaryReportComponent
 
     window.open(iFramePath,"_blank");
   };
+
+
+    // Date change event
+    applicationDateChange() {
+      var value = this.datepipe.transform(this.DailyTransactionSummaryListForm.value.IssueFromDate, 'dd-MM-yyyy');
+      var formatedValue = this.aService.convertDateToString(value);
+      this.DailyTransactionSummaryListForm.value.IssueFromDate = formatedValue;
+      var value = this.datepipe.transform(this.DailyTransactionSummaryListForm.value.IssueToDate, 'dd-MM-yyyy');
+      this.DailyTransactionSummaryListForm.value.IssueToDate = this.aService.convertDateToString(value);
+      console.log("this is formated from date", formatedValue)
+      console.log("fvalue", this.DailyTransactionSummaryListForm.value)
+    }
+    applicationDateChange2() {
+      var value = this.datepipe.transform(this.DailyTransactionSummaryListForm.value.IssueToDate, 'dd-MM-yyyy');
+      var formatedValue = this.aService.convertDateToString(value);
+      this.DailyTransactionSummaryListForm.value.IssueToDate = formatedValue;
+      var value = this.datepipe.transform(this.DailyTransactionSummaryListForm.value.IssueFromDate, 'dd-MM-yyyy');
+      this.DailyTransactionSummaryListForm.value.IssueFromDate = this.aService.convertDateToString(value);
+      console.log("this is formated to date", formatedValue)
+      console.log("fvalue", this.DailyTransactionSummaryListForm.value)
+    }
 }

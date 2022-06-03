@@ -6,30 +6,30 @@ import {
   FormGroup,
   Validators,
 } from '@angular/forms';
-import { Subject } from 'rxjs';
-import { ToastrService } from 'ngx-toastr';
-import {
-  CashDepositViewModel,
-  CashDepositInputHelp,
-  ICashDepositAccountDetails,
-  ICashDepositTransactionModel,
-  OldMemberViewModel,
-} from '../../models/cash-deposit.model';
-import { NgxSpinnerService } from 'ngx-spinner';
-import { CashDepositService } from 'src/app/services/cash-deposit.service';
-import { takeUntil } from 'rxjs/operators';
-import { CashDepositEventService } from '../../services/cash-deposit-event-service';
-import { IApplicationCommonModel, UserInfo } from 'src/app/Models/Common.model';
-import { Store, select } from '@ngrx/store';
-import { getCommonData, getUserInfo } from 'src/app/selector/user.selectors';
-import { ReportCommonService } from 'src/app/services/report-common.service';
 import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
+import { ActivatedRoute, ActivatedRouteSnapshot } from '@angular/router';
+import { select, Store } from '@ngrx/store';
+import { NgxSpinnerService } from 'ngx-spinner';
+import { ToastrService } from 'ngx-toastr';
+import { Subject } from 'rxjs';
+import { takeUntil } from 'rxjs/operators';
+import { IApplicationCommonModel, UserInfo } from 'src/app/Models/Common.model';
 import {
   ReportCommonModel,
   ReportKeyValue,
 } from 'src/app/Models/report-common.model';
+import { getUserInfo } from 'src/app/selector/user.selectors';
+import { CashDepositService } from 'src/app/services/cash-deposit.service';
+import { ReportCommonService } from 'src/app/services/report-common.service';
 import { environment } from 'src/environments/environment';
-import { ActivatedRoute, ActivatedRouteSnapshot } from '@angular/router';
+import {
+  CashDepositInputHelp,
+  CashDepositViewModel,
+  ICashDepositAccountDetails,
+  ICashDepositTransactionModel,
+  OldMemberViewModel,
+} from '../../models/cash-deposit.model';
+import { CashDepositEventService } from '../../services/cash-deposit-event-service';
 
 @Component({
   selector: 'app-cash-deposit',
@@ -58,6 +58,8 @@ export class CashDepositComponent implements OnInit, OnDestroy {
   atyclass2: boolean = false;
   atyclass3: boolean = false;
   atyclass4: boolean = false;
+  PrintFOptFlag: any;
+  PrintFlag: any;
 
   constructor(
     private fb: FormBuilder,
@@ -98,7 +100,6 @@ export class CashDepositComponent implements OnInit, OnDestroy {
     return this.getModuleName(url);
   }
   getModuleName(urlData: any) {
-    console.log(urlData);
     var result = '';
     for (var i = 1; i < urlData.length; i++) {
       if (urlData[i] == '/') return result;
@@ -148,6 +149,7 @@ export class CashDepositComponent implements OnInit, OnDestroy {
       .GetInputHelp()
       .pipe(takeUntil(this.destroy$))
       .subscribe((data) => {
+        console.log('AlllData:', data);
         this.inputHelpData = data;
         data.DepositTransactions.forEach((x) => {
           this.addItem(x);
@@ -161,9 +163,9 @@ export class CashDepositComponent implements OnInit, OnDestroy {
       this.cashDepositForm,
       this.inputHelpData
     ).setAccountType(value);
-    if(this.inputHelpData.ShowOldAccNo){
+    if (this.inputHelpData.ShowOldAccNo) {
       document.getElementById(`OldAccountNo`).focus();
-    }else{
+    } else {
       document.getElementById(`MemberNo`).focus();
     }
   }
@@ -413,7 +415,6 @@ export class CashDepositComponent implements OnInit, OnDestroy {
         }
         this.detailsData.DepositTransactions = r.Data;
         this.ReloadRepositList(r.Data);
-        console.log('=========wow',r,this.detailsData)
         this.getAccountDetails(this.detailsData.DepositTransactions[i].AccNo);
         setTimeout(() => document.getElementById(`TrnAmount${i}`).focus(), 100);
       });
@@ -437,7 +438,6 @@ export class CashDepositComponent implements OnInit, OnDestroy {
         }
         this.detailsData.DepositTransactions = r.Data;
         this.ReloadRepositList(r.Data);
-        console.log('=========wow',r,this.detailsData,i)
         this.getAccountDetails(this.detailsData.DepositTransactions[i].AccNo);
         setTimeout(() => document.getElementById(`TrnAmount${i}`).focus(), 100);
       });
@@ -500,7 +500,15 @@ export class CashDepositComponent implements OnInit, OnDestroy {
 
   PensionModalYes() {
     this.showPensionMessage = false;
-    setTimeout(() => document.getElementById(`TrnAmount${this.detailsData.DepositTransactions.length-1}`).focus(), 100);
+    setTimeout(
+      () =>
+        document
+          .getElementById(
+            `TrnAmount${this.detailsData.DepositTransactions.length - 1}`
+          )
+          .focus(),
+      100
+    );
   }
   PensionModalNo() {
     this.showPensionMessage = false;
@@ -512,7 +520,15 @@ export class CashDepositComponent implements OnInit, OnDestroy {
           (e, i) => i != this.detailsData.DepositTransactions.length - 1
         )
       );
-      setTimeout(() => document.getElementById(`TrnAmount${this.detailsData.DepositTransactions.length-2}`).focus(), 100);
+      setTimeout(
+        () =>
+          document
+            .getElementById(
+              `TrnAmount${this.detailsData.DepositTransactions.length - 2}`
+            )
+            .focus(),
+        100
+      );
     }
   }
 
@@ -583,9 +599,16 @@ export class CashDepositComponent implements OnInit, OnDestroy {
           return;
         }
         alert(data.Message);
-        setTimeout(() => {
-          location.reload();
-        }, 1000);
+        if (
+          this.inputHelpData.PrintFlag == 1 &&
+          this.inputHelpData.PrintFOptFlag == 1
+        ) {
+          this.getReportToken();
+        } else {
+          setTimeout(() => {
+            location.reload();
+          }, 1000);
+        }
       });
   }
 
@@ -616,14 +639,26 @@ export class CashDepositComponent implements OnInit, OnDestroy {
   private setParameter(): void {
     var fValue = this.cashDepositForm.value;
     this.reportModel.Values = [];
+    if (this.PrintFlag == 1 && this.PrintFOptFlag == 1) {
+      this.reportModel.ReportName = 'CCULB_rptCSTransactionVchForCashDeposit';
+    } else {
+      this.reportModel.ReportName = 'rptMCsGenerateVchWiseTransaction02';
+    }
     console.log('PushedVaalue:', fValue.MemberNo);
     this.reportModel.Values.push(
       new ReportKeyValue('MemberNo', fValue.MemberNo)
     );
+    this.reportModel.Values.push(
+      new ReportKeyValue('MemberName', this.detailsData.MemberName)
+    );
+    this.reportModel.Values.push(new ReportKeyValue('VchNo', fValue.VoucherNo));
   }
 
   private setIframe = (x: any) => {
     var iFramePath = environment.reportUrl + 'id=' + x.id + '&token=' + x.token;
     window.open(iFramePath, '_blank');
+    setTimeout(() => {
+      location.reload();
+    }, 1000);
   };
 }

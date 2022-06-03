@@ -24,11 +24,14 @@ import { IdDescription } from 'src/app/interfaces/id-description';
 import { LoanInfoReportService } from 'src/app/services/loan-info-report.service';
 import { MemberDetailsCode } from 'src/app/interfaces/loan-info-report';
 import { UserModule, UserInfo } from 'src/app/Models/Common.model';
-import { CashCollectionAccPageLoadModel, CashCollectionMemberNoChngModel } from '../../../models/cash-collection-report-by-acc.model';
+import {
+  CashCollectionAccPageLoadModel,
+  CashCollectionMemberNoChngModel,
+} from '../../../models/cash-collection-report-by-acc.model';
 import { CashCollectionReportByAccService } from 'src/app/services/cash-collection-report-by-acc.service';
 import { GLAccountStatementPageLoadModel } from '../../../models/gl-account-statement-report.model';
 import { GLAccountStatementService } from 'src/app/services/gl-account-statement-report.service';
-import { Location } from '@angular/common'
+import { Location } from '@angular/common';
 import { VoterIdListReportService } from 'src/app/services/voter-id-list.service';
 import { VoterIdListPageLoadModel } from '../../../models/voter-id-list.model';
 import { PaymentAndReceiveReportPageLoadModel } from '../../../models/payment-and-receive.model';
@@ -38,21 +41,25 @@ import { Router } from '@angular/router';
 @Component({
   selector: 'app-received-and-payment-reports',
   templateUrl: './received-and-payment-reports.component.html',
-  styleUrls: ['./received-and-payment-reports.component.css']
+  styleUrls: ['./received-and-payment-reports.component.css'],
 })
 export class ReceivedAndPaymentReportsComponent implements OnInit {
-  public inputHelpData: LoanReceivedReportInputHelp = new LoanReceivedReportInputHelp();
+  public inputHelpData: LoanReceivedReportInputHelp =
+    new LoanReceivedReportInputHelp();
   UserData: UserInfo;
   public accTypeClassData: AccClassDetails = new AccClassDetails();
   private destroy$: Subject<void> = new Subject<void>();
-  public paymentAndReceiveReportPageLoadModel:PaymentAndReceiveReportPageLoadModel=new PaymentAndReceiveReportPageLoadModel();
+  public paymentAndReceiveReportPageLoadModel: PaymentAndReceiveReportPageLoadModel =
+    new PaymentAndReceiveReportPageLoadModel();
   private reportModel: ReportCommonModel = new ReportCommonModel();
   iFrameUrl: SafeResourceUrl;
   displayIFrame = false;
   ReceivedAndPaymentForm: FormGroup;
-  chbIsZeroStatus:boolean=false;
-  chbIsBankStatus:boolean=false;
-  chbIsBankypeStatus:boolean=false;
+  chbIsZeroStatus: boolean = false;
+  chbIsBankStatus: boolean = false;
+  chbIsBankypeStatus: boolean = false;
+  storefDate: any;
+  storetDate: any;
 
   constructor(
     private spinner: NgxSpinnerService,
@@ -63,8 +70,8 @@ export class ReceivedAndPaymentReportsComponent implements OnInit {
     public datepipe: DatePipe,
     private router: Router,
     // private loanInfoReportService: LoanInfoReportService,
-     private receivedAndPaymentReportService:ReceivedAndPaymentReportService
-  ) { 
+    private receivedAndPaymentReportService: ReceivedAndPaymentReportService
+  ) {
     this.reportModel.ReportName = 'CCULB_rptReceivedPayment4thByBank';
     this.reportModel.Values = [];
   }
@@ -74,37 +81,36 @@ export class ReceivedAndPaymentReportsComponent implements OnInit {
   }
 
   private initializeForm() {
-   
     this.ReceivedAndPaymentForm = new FormGroup({
-      IsZero:new FormControl(''),
-      IssueFromDate:new FormControl(''),
-      IssueToDate:new FormControl(''),
-      LanguageModeRb:new FormControl('0'),
-      CashAndHandControl:new FormControl(''),
-
-
+      IsZero: new FormControl(''),
+      IssueFromDate: new FormControl(''),
+      IssueToDate: new FormControl(''),
+      LanguageModeRb: new FormControl('0'),
+      CashAndHandControl: new FormControl(''),
     });
 
-  
     this.getInputHelpData();
   }
-  public getInputHelpData()
-  {
-    this.receivedAndPaymentReportService.GetInputHelpData().pipe(first()).subscribe((data:any)=>
-    {
-      this.paymentAndReceiveReportPageLoadModel=data;
-      console.log("ALL Data:",this.paymentAndReceiveReportPageLoadModel)
-      this.ReceivedAndPaymentForm.controls["IssueFromDate"].setValue(this.paymentAndReceiveReportPageLoadModel.FromDate);
-      this.ReceivedAndPaymentForm.controls["IssueToDate"].setValue(this.paymentAndReceiveReportPageLoadModel.ToDate);
+  public getInputHelpData() {
+    this.receivedAndPaymentReportService
+      .GetInputHelpData()
+      .pipe(first())
+      .subscribe((data: any) => {
+        this.paymentAndReceiveReportPageLoadModel = data;
+        console.log('ALL Data:', this.paymentAndReceiveReportPageLoadModel);
+        this.ReceivedAndPaymentForm.controls['IssueFromDate'].setValue(
+          this.paymentAndReceiveReportPageLoadModel.FromDate
+        );
+        this.ReceivedAndPaymentForm.controls['IssueToDate'].setValue(
+          this.paymentAndReceiveReportPageLoadModel.ToDate
+        );
 
-    });
-
-
+        this.storefDate = this.paymentAndReceiveReportPageLoadModel.FromDate;
+        this.storetDate = this.paymentAndReceiveReportPageLoadModel.ToDate;
+      });
   }
 
-
   public getReportToken = () => {
-
     this.spinner.show();
     this.setParameter();
     this.displayIFrame = true;
@@ -126,95 +132,79 @@ export class ReceivedAndPaymentReportsComponent implements OnInit {
   private setParameter(): void {
     var fValue = this.ReceivedAndPaymentForm.value;
     this.reportModel.Values = [];
-  
 
-
-
-
-
-    if (fValue.LanguageModeRb==0 && this.chbIsBankStatus) {
-
-        this.reportModel.ReportName = 'CCULB_rptReceivedPayment4thByBank';
+    if (fValue.LanguageModeRb == 0 && this.chbIsBankStatus) {
+      this.reportModel.ReportName = 'CCULB_rptReceivedPayment4thByBank';
     }
 
-    if(fValue.LanguageModeRb==0)
-    {
+    if (fValue.LanguageModeRb == 0) {
       this.reportModel.ReportName = 'CCULB_rptReceivedPayment3rd';
-      
     }
-    if(fValue.LanguageModeRb==1)
-    {
+    if (fValue.LanguageModeRb == 1) {
       this.reportModel.ReportName = 'CCULB_rptReceivedPayment3rdB';
-      
     }
-    if(fValue.LanguageModeRb==0 && !this.chbIsBankStatus)
-    {
+    if (fValue.LanguageModeRb == 0 && !this.chbIsBankStatus) {
       this.reportModel.ReportName = 'CCULB_rptReceivedPayment4th';
-      
     }
 
-    if(fValue.LanguageModeRb==1 && !this.chbIsBankStatus)
-    {
+    if (fValue.LanguageModeRb == 1 && !this.chbIsBankStatus) {
       this.reportModel.ReportName = 'CCULB_rptReceivedPayment4thB';
-      
     }
 
-    
+    this.reportModel.Values.push(new ReportKeyValue('fDate', this.storefDate));
 
-    this.reportModel.Values.push(
-      new ReportKeyValue('fDate', fValue.IssueFromDate)
-    );
+    this.reportModel.Values.push(new ReportKeyValue('tDate', this.storetDate));
 
-    this.reportModel.Values.push(
-      new ReportKeyValue('tDate', fValue.IssueToDate)
-    );
-
-
-    if(fValue.LanguageModeRb==0)
-    {
+    if (fValue.LanguageModeRb == 0) {
       this.reportModel.Values.push(
-        new ReportKeyValue('Name1',"Receipts & Payments - Summary")
+        new ReportKeyValue('Name1', 'Receipts & Payments - Summary')
+      );
+    } else if (fValue.LanguageModeRb == 1) {
+      this.reportModel.Values.push(
+        new ReportKeyValue('Name1', 'Av`vb Ges cÖ`vb - mvims‡¶c')
+      );
+    } else if (fValue.LanguageModeRb == 0 && !this.chbIsBankStatus) {
+      this.reportModel.Values.push(
+        new ReportKeyValue('Name1', 'Receipts & Payments - Details')
+      );
+    } else if (fValue.LanguageModeRb == 0 && this.chbIsBankStatus) {
+      this.reportModel.Values.push(
+        new ReportKeyValue('Name1', 'Receipts & Payments - Bank')
+      );
+    } else if (fValue.LanguageModeRb == 1 && !this.chbIsBankStatus) {
+      this.reportModel.Values.push(
+        new ReportKeyValue('Name1', 'Av`vb Ges cÖ`vb - c~b© weeiY')
       );
     }
-    else if(fValue.LanguageModeRb==1)
-    {
-      this.reportModel.Values.push(
-        new ReportKeyValue('Name1',"Av`vb Ges cÖ`vb - mvims‡¶c")
-      );
-    }
-    else if(fValue.LanguageModeRb==0 && !this.chbIsBankStatus)
-    {
-      this.reportModel.Values.push(
-        new ReportKeyValue('Name1',"Receipts & Payments - Details")
-      );
-    }
-    else if(fValue.LanguageModeRb==0 && this.chbIsBankStatus)
-    {
-      this.reportModel.Values.push(
-        new ReportKeyValue('Name1',"Receipts & Payments - Bank")
-      );
-    }
-
-    else if(fValue.LanguageModeRb==1 && !this.chbIsBankStatus)
-    {
-      this.reportModel.Values.push(
-        new ReportKeyValue('Name1',"Av`vb Ges cÖ`vb - c~b© weeiY")
-      );
-    }
-
 
     console.log(this.reportModel.Values);
   }
-  
-  private setIframe = (x: any) => {
 
+  private setIframe = (x: any) => {
     var iFramePath = environment.reportUrl + 'id=' + x.id + '&token=' + x.token;
 
-    window.open(iFramePath,"_blank");
+    window.open(iFramePath, '_blank');
   };
 
-    exitPage(){
-      this.router.navigate(['accounting/']);
-    }
-
+  exitPage() {
+    this.router.navigate(['accounting/']);
+  }
+  applicationDateChange() {
+    var fv = this.ReceivedAndPaymentForm.value;
+    var value = this.datepipe.transform(fv.IssueFromDate, 'dd-MM-yyyy');
+    var formatedValue = this.aService.convertDateToString(value);
+    this.ReceivedAndPaymentForm.value.IssueFromDate = formatedValue;
+    this.storefDate = formatedValue;
+    console.log(this.ReceivedAndPaymentForm.value);
+    console.log(this.storefDate);
+  }
+  applicationDateChange2() {
+    var fv = this.ReceivedAndPaymentForm.value;
+    var value = this.datepipe.transform(fv.IssueToDate, 'dd-MM-yyyy');
+    var formatedValue = this.aService.convertDateToString(value);
+    this.ReceivedAndPaymentForm.value.IssueToDate = formatedValue;
+    this.storetDate = formatedValue;
+    console.log(this.ReceivedAndPaymentForm.value);
+    console.log(this.storetDate);
+  }
 }

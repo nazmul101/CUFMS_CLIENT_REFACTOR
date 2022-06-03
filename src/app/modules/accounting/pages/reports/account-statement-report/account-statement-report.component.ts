@@ -40,14 +40,16 @@ import {
 })
 export class AccountStatementReportComponent implements OnInit, OnDestroy {
   module: string = '1';
-  public inputHelpData: LoanReceivedReportInputHelp = new LoanReceivedReportInputHelp();
+  public inputHelpData: LoanReceivedReportInputHelp =
+    new LoanReceivedReportInputHelp();
   public inputHelpAccNoDetails: AccNoDetails = new AccNoDetails();
   UserData: UserInfo;
   public accTypeClassData: AccClassDetails = new AccClassDetails();
   private destroy$: Subject<void> = new Subject<void>();
   private reportModel: ReportCommonModel = new ReportCommonModel();
   public MemberDetailsList: MemberDetailsCode = new MemberDetailsCode();
-  public MemberDetailsListByOldAcNo: MemberDetailsCodeByOldAcNo = new MemberDetailsCodeByOldAcNo();
+  public MemberDetailsListByOldAcNo: MemberDetailsCodeByOldAcNo =
+    new MemberDetailsCodeByOldAcNo();
   iFrameUrl: SafeResourceUrl;
   displayIFrame = false;
 
@@ -58,6 +60,8 @@ export class AccountStatementReportComponent implements OnInit, OnDestroy {
   chbIsActiveAccStatus: boolean;
 
   AccountStatementForm: FormGroup;
+  storefDate: any;
+  storetDate: any;
 
   constructor(
     private spinner: NgxSpinnerService,
@@ -162,6 +166,8 @@ export class AccountStatementReportComponent implements OnInit, OnDestroy {
           data.ApplicationDate
         );
         this.spinner.hide();
+        this.storefDate = data.ApplicationDate;
+        this.storetDate = data.ApplicationDate;
       });
   }
 
@@ -569,10 +575,10 @@ export class AccountStatementReportComponent implements OnInit, OnDestroy {
     this.reportModel.Values.push(new ReportKeyValue('MemberDesc', mName));
     this.reportModel.Values.push(new ReportKeyValue('AccNo', fValue.AccNo));
     this.reportModel.Values.push(
-      new ReportKeyValue('IssueFromDate', fValue.IssueFromDate)
+      new ReportKeyValue('IssueFromDate', this.storefDate)
     );
     this.reportModel.Values.push(
-      new ReportKeyValue('IssueToDate', fValue.IssueToDate)
+      new ReportKeyValue('IssueToDate', this.storetDate)
     );
     this.reportModel.Values.push(
       new ReportKeyValue('IsActiveAcc', fValue.IsActiveAcc ? '1' : '0')
@@ -714,8 +720,26 @@ export class AccountStatementReportComponent implements OnInit, OnDestroy {
   }
   private setIframe = (x: any) => {
     var iFramePath = environment.reportUrl + 'id=' + x.id + '&token=' + x.token;
-  
+
     window.open(iFramePath, '_blank');
   };
-  
+  // Date change event
+  applicationDateChange() {
+    var fv = this.AccountStatementForm.value;
+    var value = this.datepipe.transform(fv.IssueFromDate, 'dd-MM-yyyy');
+    var formatedValue = this.aService.convertDateToString(value);
+    this.AccountStatementForm.value.IssueFromDate = formatedValue;
+    this.storefDate = formatedValue;
+    console.log(this.AccountStatementForm.value);
+    console.log(this.storefDate);
+  }
+  applicationDateChange2() {
+    var fv = this.AccountStatementForm.value;
+    var value = this.datepipe.transform(fv.IssueToDate, 'dd-MM-yyyy');
+    var formatedValue = this.aService.convertDateToString(value);
+    this.AccountStatementForm.value.IssueToDate = formatedValue;
+    this.storetDate = formatedValue;
+    console.log(this.AccountStatementForm.value);
+    console.log(this.storetDate);
+  }
 }

@@ -58,7 +58,6 @@ export class AutoManualTransactionComponent implements OnInit {
       .pipe(select(getCommonData))
       .subscribe((cData: IApplicationCommonModel) => {
         this.commonData = cData;
-        console.log(cData);
       });
   }
 
@@ -177,6 +176,17 @@ export class AutoManualTransactionComponent implements OnInit {
         }
       });
   }
+  onAccountNoChange(value: number) {
+    var item = this.MemberDetails.AccList?.find(
+      (e) => +e.Description == +value
+    );
+    this.AutoManualTransferForm.controls['SelectedAccountNo'].setValue(
+      item != null ? item.Description : 0
+    );
+    this.AutoManualTransferForm.controls['AccountNo'].setValue(
+      item != null ? item.Description.toString() : ''
+    );
+  }
 
   convertDateToString(str) {
     var date = new Date(str),
@@ -185,6 +195,29 @@ export class AutoManualTransactionComponent implements OnInit {
     return [day, mnth, date.getFullYear()].join('/');
   }
 
+  Add() {
+    console.log('d');
+    if (!this.validate(1)) return;
+    var data = new ManualInsertModel();
+    data.AccType = this.AutoManualTransferForm.get('AccountTypeId').value;
+    data.TransactionId = this.AutoManualTransferForm.get('TransactionId').value;
+    data.Deduct = this.AutoManualTransferForm.get('Deduct').value;
+    data.OpenDate =
+      typeof this.AutoManualTransferForm.value.OpenDate == 'string'
+        ? this.AutoManualTransferForm.value.OpenDate
+        : this.convertDateToString(this.AutoManualTransferForm.value.OpenDate);
+    data.AmountTypeId = this.AutoManualTransferForm.get('AmountTypeId').value;
+    data.AccNo = this.AutoManualTransferForm.get('AccountNo').value;
+    data.TrnAmount = this.AutoManualTransferForm.get('TrnAmount').value;
+    this.spinner.show();
+    this.pService
+      .AddAllMember(data)
+      .pipe(takeUntil(this.destroy$))
+      .subscribe((data) => {
+        this.manualMemberData = data;
+        this.spinner.hide();
+      });
+  }
   AddAllMember() {
     if (!this.validate(1)) return;
     var data = new ManualInsertModel();
@@ -227,35 +260,71 @@ export class AutoManualTransactionComponent implements OnInit {
       .pipe(takeUntil(this.destroy$))
       .subscribe((data) => {
         this.spinner.hide();
+        alert('Updated Done');
+      });
+  }
+
+  Preview() {
+    this.spinner.show();
+    this.pService
+      .Preview(+this.AutoManualTransferForm.get('AccountTypeId').value)
+      .pipe(takeUntil(this.destroy$))
+      .subscribe((data) => {
+        this.spinner.hide();
+        alert('Preview Done');
       });
   }
 
   Post() {
     var data = new ManualPostTranModel();
+    data.VoucherNo = this.AutoManualTransferForm.get('VoucherNo').value;
+    data.TrnDescription =
+      this.AutoManualTransferForm.get('TrnDescription').value;
+    data.AccType = +this.AutoManualTransferForm.get('AccountTypeCode').value;
+    data.TransactionId = this.AutoManualTransferForm.get('TransactionId').value;
+    data.Deduct = this.AutoManualTransferForm.get('Deduct').value;
+    data.ContraGLCode = this.AutoManualTransferForm.get('DCCode').value;
+    data.GLCode = this.AutoManualTransferForm.get('GLCode').value;
     this.spinner.show();
     this.pService
       .Post(data)
       .pipe(takeUntil(this.destroy$))
       .subscribe((data) => {
+        this.spinner.hide();
         if (!data.Success) {
           alert(data.Message);
           return;
         }
-        this.spinner.hide();
+        alert(data.Message);
+        setTimeout(() => {
+          location.reload();
+        }, 1000);
       });
   }
   Reverse() {
     var data = new ManualPostTranModel();
+    data.VoucherNo = this.AutoManualTransferForm.get('VoucherNo').value;
+    data.TrnDescription =
+      this.AutoManualTransferForm.get('TrnDescription').value;
+    data.AccType = +this.AutoManualTransferForm.get('AccountTypeCode').value;
+    data.TransactionId = this.AutoManualTransferForm.get('TransactionId').value;
+    data.Deduct = this.AutoManualTransferForm.get('Deduct').value;
+    data.ContraGLCode = this.AutoManualTransferForm.get('DCCode').value;
+    data.GLCode = this.AutoManualTransferForm.get('GLCode').value;
     this.spinner.show();
     this.pService
       .Reverse(data)
       .pipe(takeUntil(this.destroy$))
       .subscribe((data) => {
+        this.spinner.hide();
         if (!data.Success) {
           alert(data.Message);
           return;
         }
-        this.spinner.hide();
+        alert(data.Message);
+        setTimeout(() => {
+          location.reload();
+        }, 1000);
       });
   }
 

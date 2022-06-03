@@ -3,10 +3,10 @@
         <div class="mx-auto border col-md-7">
             <p class="bg-dark title">Account Transfer From</p>
             <div class="form-row">
-                <label class="col-md-2 col-form-label">Member No :</label>
+                <label class="col-md-2 col-form-label">Member No :<span class="text-danger">*</span></label>
                 <div class="form-group col-md-4">
                     <input (focusout)="changeMemberNoHandler($event)" type="text" class="form-control"
-                        id="MemberNo" formControlName="MemNo" name="MemberNo" />
+                        id="MemberNo" formControlName="MemNo" name="MemberNo" required/>
                 </div>
                 <div class="form-group col-md-4">
                     <p>{{MemAndAccTypeInfo?.MemberName}}</p>
@@ -20,7 +20,7 @@
                 </div>
                 <div class="form-group col-md-6">
                     <select formControlName="SelectedAccountType" (change)="AccountTypeChangeHandler($event)"
-                        class="form-control">
+                        class="form-control pt-0">
                         <option value="0">-Select-</option>
                         <option *ngFor="let item of MemAndAccTypeInfo?.AccountTypeList" [value]="item.Id">
                             {{ item.Description }}
@@ -57,7 +57,7 @@
         <div class="mx-auto mt-1 border col-md-7">
             <p class="bg-dark title">Account Transfer To</p>
             <div class="form-row">
-                <label class="col-md-2 col-form-label">Member No :</label>
+                <label class="col-md-2 col-form-label">Member No :<span class="text-danger">*</span></label>
                 <div class="form-group col-md-4">
                     <input (focusout)="TrnMemChangeHandler($event)"  type="text" class="form-control"
                         id="TrnMemberNo" formControlName="TrnMemNo" name="TrnMemberNo" />
@@ -67,7 +67,7 @@
                 </div>
             </div>
             <div class="buttons col-md-11">
-                <button type="button" class="btn" (click)="Transfer()" >Transfer</button>
+                <button type="button" class="btn btn-success" (click)="Transfer()" >Transfer</button>
               </div>
         </div>
 

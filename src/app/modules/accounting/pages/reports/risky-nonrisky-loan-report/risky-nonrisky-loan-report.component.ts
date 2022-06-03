@@ -32,10 +32,13 @@ export class RiskyNonriskyLoanReportComponent implements OnInit, OnDestroy {
 
   IsCollectorDisabled: any;
   IsGroupDisabled: any;
+  storefDate: any;
+  storetDate: any;
 
   RiskyAndNonRiskyLoanForm: FormGroup;
 
-  public inputHelpData: LoanReceivedReportInputHelp = new LoanReceivedReportInputHelp();
+  public inputHelpData: LoanReceivedReportInputHelp =
+    new LoanReceivedReportInputHelp();
   private destroy$: Subject<void> = new Subject<void>();
   private reportModel: ReportCommonModel = new ReportCommonModel();
 
@@ -94,6 +97,8 @@ export class RiskyNonriskyLoanReportComponent implements OnInit, OnDestroy {
         this.RiskyAndNonRiskyLoanForm.controls['IssueToDate'].setValue(
           data.ApplicationDate
         );
+        this.storefDate = data.ApplicationDate;
+        this.storetDate = data.ApplicationDate;
         this.spinner.hide();
       });
   }
@@ -186,9 +191,8 @@ export class RiskyNonriskyLoanReportComponent implements OnInit, OnDestroy {
     }
   }
   onChangeCollectorCode(event: any) {
-    let CollectorCodeId = this.RiskyAndNonRiskyLoanForm.controls[
-      'CollectorCode'
-    ].value;
+    let CollectorCodeId =
+      this.RiskyAndNonRiskyLoanForm.controls['CollectorCode'].value;
     console.log(CollectorCodeId);
     if (CollectorCodeId) {
       this.RiskyAndNonRiskyLoanForm.patchValue({
@@ -200,8 +204,8 @@ export class RiskyNonriskyLoanReportComponent implements OnInit, OnDestroy {
     }
   }
   onChangeAccTypeCode(event: any) {
-    let AccTypeCodeId = this.RiskyAndNonRiskyLoanForm.controls['AccTypeCode']
-      .value;
+    let AccTypeCodeId =
+      this.RiskyAndNonRiskyLoanForm.controls['AccTypeCode'].value;
     console.log(AccTypeCodeId);
     if (AccTypeCodeId) {
       this.RiskyAndNonRiskyLoanForm.patchValue({
@@ -299,10 +303,10 @@ export class RiskyNonriskyLoanReportComponent implements OnInit, OnDestroy {
     );
 
     this.reportModel.Values.push(
-      new ReportKeyValue('IssueFromDate', fValue.IssueFromDate)
+      new ReportKeyValue('IssueFromDate', this.storefDate)
     );
     this.reportModel.Values.push(
-      new ReportKeyValue('IssueToDate', fValue.IssueToDate)
+      new ReportKeyValue('IssueToDate', this.storetDate)
     );
     this.reportModel.Values.push(
       new ReportKeyValue('rbtnExpiryDate', fValue.rbtnExpiryDate)
@@ -354,4 +358,23 @@ export class RiskyNonriskyLoanReportComponent implements OnInit, OnDestroy {
 
     window.open(iFramePath, '_blank');
   };
+
+  applicationDateChange() {
+    var fv = this.RiskyAndNonRiskyLoanForm.value;
+    var value = this.datepipe.transform(fv.IssueFromDate, 'dd-MM-yyyy');
+    var formatedValue = this.aService.convertDateToString(value);
+    this.RiskyAndNonRiskyLoanForm.value.IssueFromDate = formatedValue;
+    this.storefDate = formatedValue;
+    console.log(this.RiskyAndNonRiskyLoanForm.value);
+    console.log(this.storefDate);
+  }
+  applicationDateChange2() {
+    var fv = this.RiskyAndNonRiskyLoanForm.value;
+    var value = this.datepipe.transform(fv.IssueToDate, 'dd-MM-yyyy');
+    var formatedValue = this.aService.convertDateToString(value);
+    this.RiskyAndNonRiskyLoanForm.value.IssueToDate = formatedValue;
+    this.storetDate = formatedValue;
+    console.log(this.RiskyAndNonRiskyLoanForm.value);
+    console.log(this.storetDate);
+  }
 }

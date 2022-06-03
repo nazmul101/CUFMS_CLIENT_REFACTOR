@@ -44,7 +44,7 @@ export class MemberRegisterReportComponent implements OnInit, OnDestroy {
   IsBloodGroupDisabled: any;
   IsStatusDisabled: any;
   IsMobileDisabled:any;
-
+  storefDate:any;
   MemberRegisterReportForm: FormGroup;
 
   public inputHelpData: MemRegRptReportInputHelp = new MemRegRptReportInputHelp();
@@ -228,6 +228,7 @@ this.chbIsAllMobileStatus=true;
       this.MemberRegisterReportForm.controls['FormOpenDate'].setValue(
         this.inputHelpData.ApplicationDate
       );
+      this.storefDate = this.inputHelpData.ApplicationDate;
     }
   }
   checkIsAllAgeValue(e) {
@@ -388,4 +389,14 @@ else{
 
     window.open(iFramePath,"_blank");
   };
+
+  applicationDateChange() {
+    var fv = this.MemberRegisterReportForm.value;
+    var value = this.datepipe.transform(fv.FormOpenDate, 'dd-MM-yyyy');
+    var formatedValue = this.aService.convertDateToString(value);
+    this.MemberRegisterReportForm.value.FormOpenDate = formatedValue;
+    this.storefDate = formatedValue;
+    console.log(this.MemberRegisterReportForm.value);
+    console.log(this.storefDate);
+  }
 }

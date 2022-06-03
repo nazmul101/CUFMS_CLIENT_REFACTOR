@@ -45,14 +45,14 @@
           <th>PayTypeDes</th>
         </tr>
         <tr *ngFor="let item of dataList">
-          <td><Input type="checkbox" [checked]="item.permission" /></td>
+          <td><Input type="checkbox" [checked]="item.permission" (change)="postAcctype(item)" /></td>
           <td>{{ item.PayType }}</td>
           <td>{{ item.PayTypeDes }}</td>
         </tr>
       </table>
     </div>
     <div class="buttons">
-      <button type="button" class="btn btn-success">Save</button>
+      <button type="button" class="btn btn-success" (click)="submit()">Save</button>
     </div>
   </form>
 </app-house-keeping-wrapper>

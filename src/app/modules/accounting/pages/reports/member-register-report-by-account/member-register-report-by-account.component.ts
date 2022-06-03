@@ -44,6 +44,7 @@ export class MemberRegisterReportByAccountComponent
   IsReligionDisabled: any;
   IsBloodGroupDisabled: any;
   IsStatusDisabled: any;
+  storefDate:any;
   MemberRegisterReportByAccountForm: FormGroup;
   public inputHelpData: MemRegRptByAccReportInputHelp = new MemRegRptByAccReportInputHelp();
   public inputHelpDetails: MemRegRptByAccReportAccTypeDetails = new MemRegRptByAccReportAccTypeDetails();
@@ -214,6 +215,7 @@ export class MemberRegisterReportByAccountComponent
       this.MemberRegisterReportByAccountForm.controls['FormOpenDate'].setValue(
         this.inputHelpData.ApplicationDate
       );
+      this.storefDate = this.inputHelpData.ApplicationDate;
     }
   }
   checkIsAllAgeValue(e) {
@@ -254,7 +256,7 @@ export class MemberRegisterReportByAccountComponent
     );
     this.reportModel.Values.push(new ReportKeyValue('Status', fValue.Status));
     this.reportModel.Values.push(
-      new ReportKeyValue('FormOpenDate', fValue.FormOpenDate)
+      new ReportKeyValue('FormOpenDate', this.storefDate)
     );
 
     this.reportModel.Values.push(new ReportKeyValue('Age', fValue.Age));
@@ -312,7 +314,7 @@ export class MemberRegisterReportByAccountComponent
       .value;
     console.log(AccType);
     if (AccType == 0) {
-      this.toastr.error('Please Select Account Type!', 'Error');
+      alert('Please Select Account Type!');
     } else {
       this.setParameter();
       this.spinner.show();
@@ -339,4 +341,14 @@ export class MemberRegisterReportByAccountComponent
 
     window.open(iFramePath,"_blank");
   };
+
+  applicationDateChange() {
+    var fv = this.MemberRegisterReportByAccountForm.value;
+    var value = this.datepipe.transform(fv.FormOpenDate, 'dd-MM-yyyy');
+    var formatedValue = this.aService.convertDateToString(value);
+    this.MemberRegisterReportByAccountForm.value.FormOpenDate = formatedValue;
+    this.storefDate = formatedValue;
+    console.log(this.MemberRegisterReportByAccountForm.value);
+    console.log(this.storefDate);
+  }
 }

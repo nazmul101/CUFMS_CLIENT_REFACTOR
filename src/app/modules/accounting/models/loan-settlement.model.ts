@@ -50,6 +50,8 @@ export class LoanSettlementInputHelp{
     AccountTypeList: IdDescription[];
     TransactionTypeList: IdDescription[];
     DepositTransactions: ILoanSettlementTransactionModel[];
+    public PrintFlag:number;
+    public PrintFOptFlag:number;
 }
 
 export interface ILoanSettlementTransactionModel{

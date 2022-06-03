@@ -226,6 +226,13 @@ export class HouseKeepingService {
     return this.httpClient.post(createUrl(`HouseKeeping/CashCollection/Submit`), body);
   }
 
+  // Personnal Legder Report Control
+  public ExistingListPR(data){
+    return this.httpClient.get(createUrl(`HouseKeeping/PersonnalLRCtrl/GetExisting?ColumnValue=${data}`));
+  }
+  public SubmitPR(body){
+    return this.httpClient.post(createUrl(`HouseKeeping/PersonnalLRCtrl/Submit`), body);
+  }
   // Perameter Control
   public getAllAssignedSelectedinfo(id) {
     return this.httpClient.get(createUrl(`HouseKeeping/SystemControl/ParameterControl/GetAssignedSelectedAndReadonlyList?accountId=${id}`));

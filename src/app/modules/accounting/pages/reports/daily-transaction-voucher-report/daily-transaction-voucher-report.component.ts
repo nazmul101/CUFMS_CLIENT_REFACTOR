@@ -144,7 +144,7 @@ export class DailyTransactionVoucherReportComponent implements OnInit {
     );
 
     this.reportModel.Values.push(
-      new ReportKeyValue('ProcessDate', this.VchInfo.ToDate)
+      new ReportKeyValue('ToDate', this.VchInfo.ToDate)
     );
 
     this.reportModel.Values.push(

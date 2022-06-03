@@ -3,7 +3,7 @@
     <p class="bg-dark title">Personal Ledger Report</p>
     <div class="form-group row">
       <label class="col-md-2 col-form-label">Member No </label>
-      <div class="col-md-6">
+      <div class="col-md-2">
         <input
           type="text"
           class="form-control"
@@ -13,6 +13,7 @@
           (focusout)="MemberNoChange()"
         />
       </div>
+      <label class="col-md-4 col-form-label">{{ this.MemName }}</label>
     </div>
 
     <div class="form-group row">
@@ -26,6 +27,7 @@
           formControlName="IssueFromDate"
           [bsConfig]="{ dateInputFormat: 'DD/MM/YYYY' }"
           autocomplete="off"
+          (ngModelChange)="applicationDateChange()"
         />
       </div>
       <label class="col-md-2 col-form-label">To Date </label>
@@ -38,6 +40,7 @@
           formControlName="IssueToDate"
           [bsConfig]="{ dateInputFormat: 'DD/MM/YYYY' }"
           autocomplete="off"
+          (ngModelChange)="applicationDateChange2()"
         />
       </div>
     </div>
@@ -53,6 +56,7 @@
           value="0"
           formControlName="AccChb"
           (change)="checkBoxUpdate()"
+          [(ngModel)]="CheckedOrNot"
         />
       </div>
       <label class="col-md-2 col-form-label">With Close A/C</label>
@@ -77,7 +81,7 @@
                 type="checkbox"
                 [checked]="item.CheckBox"
                 formControlName="checkBoxCntrl"
-                (change)="changeCheck(i, item)"
+                (change)="unCheckMethod(i, item)"
               />
             </td>
             <td>
@@ -116,26 +120,22 @@
                 type="checkbox"
                 [checked]="item.CheckBox"
                 formControlName="checkBoxCntrl"
-                (change)="changeCheck(i, item)"
+                (change)="checkMethod(i, item)"
               />
             </td>
-            <td>item.AccType</td>
-            <td>item.AccTitle</td>
-            <td>item.AccNo</td>
-            <td>item.Balance</td>
+            <td>{{ item.AccType }}</td>
+            <td>{{ item.AccTitle }}</td>
+            <td>{{ item.AccNo }}</td>
+            <td>{{ item.Balance }}</td>
           </tr>
         </table>
       </div>
     </span>
 
     <div class="buttons">
-      <div>
-        <button class="btn btn-success" (click)="getReportToken()">View</button>
-
-         <button class="btn btn-danger" (click)="exitPage()">
-                    Exit
-                  </button> 
-      </div>
+      <button class="btn btn-success" (click)="getReportToken()">View</button>
+      <!-- 
+        <button class="btn btn-danger" (click)="exitPage()">Exit</button> -->
     </div>
   </form>
 </app-accounting-wrapper>

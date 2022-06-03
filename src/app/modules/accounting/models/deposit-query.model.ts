@@ -4,6 +4,8 @@ export class DepositQueryInputHelp {
   UserCashCode?: string;
   AccountTypeList: IdDescription[];
   ShowOldAccNo:boolean;
+  PrintFOptFlag:any;
+  PrintFlag:any;
 }
 
 export class DepositQueryDataModel {

@@ -6,23 +6,29 @@ import {
   FormGroup,
   Validators,
 } from '@angular/forms';
-import { Subject } from 'rxjs';
+import { select, Store } from '@ngrx/store';
+import { NgxSpinnerService } from 'ngx-spinner';
 import { ToastrService } from 'ngx-toastr';
+import { Subject } from 'rxjs';
+import { takeUntil } from 'rxjs/operators';
+import { SelectListFilter } from 'src/app/filters/select-list-filter';
+import { UserInfo } from 'src/app/Models/Common.model';
 import {
-  TransferDepositViewModel,
-  TransferDepositInputHelp,
+  ReportCommonModel,
+  ReportKeyValue,
+} from 'src/app/Models/report-common.model';
+import { getUserInfo } from 'src/app/selector/user.selectors';
+import { ReportCommonService } from 'src/app/services/report-common.service';
+import { TransferDepositService } from 'src/app/services/transfer-deposit.service';
+import { environment } from 'src/environments/environment';
+import {
   ITransferDepositAccountDetails,
   ITransferDepositTransactionModel,
   TransferDepositAccountViewModel,
   TransferDepositCreateModel,
+  TransferDepositInputHelp,
+  TransferDepositViewModel,
 } from '../../../models/transfer-deposit.model';
-import { NgxSpinnerService } from 'ngx-spinner';
-import { TransferDepositService } from 'src/app/services/transfer-deposit.service';
-import { takeUntil } from 'rxjs/operators';
-import { SelectListFilter } from 'src/app/filters/select-list-filter';
-import { UserInfo } from 'src/app/Models/Common.model';
-import { Store, select } from '@ngrx/store';
-import { getUserInfo } from 'src/app/selector/user.selectors';
 
 @Component({
   selector: 'app-transfer-deposit',
@@ -38,20 +44,27 @@ export class TransferDepositComponent implements OnInit, OnDestroy {
   public detailsData: TransferDepositViewModel = new TransferDepositViewModel();
   public accountViewModel: TransferDepositAccountViewModel;
   public accountDetailsData: ITransferDepositAccountDetails;
+  private reportModel: ReportCommonModel = new ReportCommonModel();
   public DepositedAccountList: FormArray;
   atyclass1: boolean = false;
   atyclass2: boolean = false;
   atyclass3: boolean = false;
   atyclass4: boolean = false;
+  PrintFOptFlag: any;
+  PrintFlag: any;
+  displayIFrame = false;
 
   constructor(
     private fb: FormBuilder,
     private toaster: ToastrService,
     private pService: TransferDepositService,
     private spinner: NgxSpinnerService,
-    private store: Store
+    private store: Store,
+    private aService: ReportCommonService
   ) {
     this.accountDetailsData = { Success: true };
+    this.reportModel.ReportName = 'CCULB_rptCSTransactionVchTransferDepoTrans';
+    this.reportModel.Values = [];
   }
 
   ngOnInit(): void {
@@ -88,6 +101,7 @@ export class TransferDepositComponent implements OnInit, OnDestroy {
       .GetInputHelp()
       .pipe(takeUntil(this.destroy$))
       .subscribe((data) => {
+        console.log('AllData:', data);
         this.inputHelpData = data;
         data.DepositTransactions.forEach((x) => {
           this.addItem(x);
@@ -281,7 +295,62 @@ export class TransferDepositComponent implements OnInit, OnDestroy {
           return;
         }
         alert(data.Message);
-        location.reload();
+        if (this.inputHelpData.PrintFlag == 1 && this.inputHelpData.PrintFOptFlag == 1) {
+          this.getReportToken();
+        }
+        else{
+          setTimeout(() => {
+            location.reload();
+          }, 1000);
+        }
+        //location.reload();
       });
   }
+
+  public getReportToken = () => {
+    if (this.cashDepositForm.controls['MemberNo'].value == '') {
+      alert('Please Input Member Number!');
+      return;
+    }
+    this.spinner.show();
+    this.setParameter();
+    this.displayIFrame = true;
+    console.log(this.reportModel);
+    this.aService
+      .getReportToken(this.reportModel)
+      .pipe(takeUntil(this.destroy$))
+      .subscribe(
+       async (x) => {
+         await this.setIframe(x);
+          this.spinner.hide();
+          setTimeout(() => {
+            location.reload();
+          }, 1000);
+        },
+        (err) => {
+          this.spinner.hide();
+        }
+      );
+  };
+  private setParameter(): void {
+    var fValue = this.cashDepositForm.value;
+    this.reportModel.Values = [];
+    this.reportModel.ReportName = 'CCULB_rptCSTransactionVchTransferDepoTrans';
+    console.log('PushedVaalue:', fValue.MemberNo);
+    this.reportModel.Values.push(
+      new ReportKeyValue('MemberNo', fValue.MemberNo)
+    );
+    this.reportModel.Values.push(
+      new ReportKeyValue('MemberName', this. detailsData.MemberName)
+    );
+    this.reportModel.Values.push(
+      new ReportKeyValue('VchNo', fValue.VoucherNo)
+    );
+
+  }
+
+  private setIframe = (x: any) => {
+    var iFramePath = environment.reportUrl + 'id=' + x.id + '&token=' + x.token;
+    window.open(iFramePath, '_blank');
+  };
 }

@@ -309,6 +309,7 @@ export class ParameterMaintenanceCustomerServiceComponent implements OnInit {
     if (confirm('Are you sure you want to Update information?')) {
       if (this.CustomerServiceForm.value.AccType != '') {
         this.spinner.show();
+        console.log('This is submit data', this.CustomerServiceForm.value);
         this.houseKeepingService
           .PerameterControlCustomerServiceUpdate(this.CustomerServiceForm.value)
           .pipe(first())

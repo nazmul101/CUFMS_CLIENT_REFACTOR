@@ -9,6 +9,8 @@ export class AdjustmentInputHelp{
     AccountHeadList:IdDescription[]
     Transactions: IAdjustmentTransactionModel[]
     ShowOldAccNo:boolean;
+    PrintFOptFlag:number;
+    PrintFlag:any;
 }
 
 

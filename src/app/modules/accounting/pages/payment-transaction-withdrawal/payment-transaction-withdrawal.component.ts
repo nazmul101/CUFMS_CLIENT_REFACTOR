@@ -10,7 +10,7 @@ import {
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { NgxSpinnerService } from 'ngx-spinner';
 import { ToastrService } from 'ngx-toastr';
-import { Subject } from 'rxjs';
+import { async, Subject } from 'rxjs';
 import { takeUntil } from 'rxjs/operators';
 import { SelectListFilter } from 'src/app/filters/select-list-filter';
 import { PaymentWithdrawalService } from 'src/app/services/payment-withdrawal.service';
@@ -31,6 +31,10 @@ import { UserInfo } from 'src/app/Models/Common.model';
 import { Store, select } from '@ngrx/store';
 import { getUserInfo } from 'src/app/selector/user.selectors';
 import { ActivatedRoute, ActivatedRouteSnapshot } from '@angular/router';
+import { promise } from 'protractor';
+import { environment } from 'src/environments/environment';
+import { ReportCommonModel, ReportKeyValue } from 'src/app/Models/report-common.model';
+import { ReportCommonService } from 'src/app/services/report-common.service';
 
 @Component({
   selector: 'app-payment-transaction-withdrawal',
@@ -48,14 +52,18 @@ export class PaymentTransactionWithdrawalComponent
     new WithdrawalInputHelpViewModel();
   public detailsData: IAccountDetails;
   public accountViewModel: WithdrawAccountViewModel;
+  private reportModel: ReportCommonModel = new ReportCommonModel();
   hideDiv: boolean = false;
   showModal: boolean = false;
+  displayIFrame = false;
   trnHistoryData = [];
   LoanDefaulterList = [];
   totalAmount: any;
   availableAmount: any;
   ledgerBalance: any;
   UserData: UserInfo;
+  PrintFlag:any;
+  PrintFOptFlag:any;
 
   public Transactions: FormArray;
   imageUrl: string = '';
@@ -67,14 +75,18 @@ export class PaymentTransactionWithdrawalComponent
     private pService: PaymentWithdrawalService,
     private modalService: NgbModal,
     private spinner: NgxSpinnerService,
-    private aService: AccountingService,
+    private accService: AccountingService,
+    private aService: ReportCommonService,
     private imageService: ImageProcessingService,
     private store: Store,
     private route: ActivatedRoute
   ) {
     this.detailsData = {
       Success: true,
+
     };
+    this.reportModel.ReportName = 'CCULB_rptCSContraTransactionVchForWithdrawal';
+    this.reportModel.Values = [];
   }
 
   getResolvedUrl(route: ActivatedRouteSnapshot): string {
@@ -170,6 +182,7 @@ export class PaymentTransactionWithdrawalComponent
       .GetInputHelp()
       .pipe(takeUntil(this.destroy$))
       .subscribe((data) => {
+
         this.viewData = data;
         data.Transactions.forEach((x) => {
           this.addItem(x);
@@ -319,6 +332,7 @@ export class PaymentTransactionWithdrawalComponent
         }
         document.getElementById(`TransactionTypeCode`).focus();
         this.detailsData = data;
+        this.ViewImage();
         this.LoanDefaulterList = data.LoanDefaulterList ?? [];
         this.paymentWithdrawalForm.controls['OldAccountNo'].setValue(
           data.OldAccountNo
@@ -328,6 +342,7 @@ export class PaymentTransactionWithdrawalComponent
         );
       });
     this.TrnHistory();
+   
   }
 
   TrnHistory(): void {
@@ -447,9 +462,16 @@ export class PaymentTransactionWithdrawalComponent
             return;
           }
           alert(data.Message);
-          setTimeout(() => {
-            location.reload();
-          }, 3000);
+          if(this.viewData.PrintFlag==1 && this.viewData.PrintFOptFlag==1)
+          {
+            this.getReportToken();
+          }
+          else{
+            setTimeout(() => {
+              location.reload();
+            }, 1000);
+          }
+
         });
     }
   }
@@ -486,8 +508,8 @@ export class PaymentTransactionWithdrawalComponent
   }
   callChequebookModal() {
     this.showModal = false;
-    this.aService.showHideDiv = false;
-    this.aService.showDiv = true;
+    this.accService.showHideDiv = false;
+    this.accService.showDiv = true;
     const modalRef = this.modalService.open(ChequeBookCounterComponent, {
       size: 'lg',
       backdrop: 'static',
@@ -506,8 +528,10 @@ export class PaymentTransactionWithdrawalComponent
   }
 
   ViewImage() {
+    console.log("This is memno", this.paymentWithdrawalForm.value.MemberNo)
     this.spinner.show();
     var fValue = this.getFormValue();
+    console.log("This is details data", this.detailsData)
     this.imageService
       .GetMemberImages(fValue.MemberNo, this.detailsData.MemType)
       .pipe(takeUntil(this.destroy$))
@@ -516,4 +540,57 @@ export class PaymentTransactionWithdrawalComponent
         this.imageUrl = data.ImagePicture;
       });
   }
+
+
+
+  public getReportToken = () => {
+    if (this.paymentWithdrawalForm.controls['MemberNo'].value == '') {
+      alert('Please Input Member Number!');
+      return;
+    }
+    this.spinner.show();
+    this.setParameter();
+    this.displayIFrame = true;
+    console.log(this.reportModel);
+    this.aService
+      .getReportToken(this.reportModel)
+      .pipe(takeUntil(this.destroy$))
+      .subscribe(
+        async (x) => {
+         await this.setIframe(x);
+          this.spinner.hide();
+          setTimeout(() => {
+            location.reload();
+          }, 10000);
+        },
+        (err) => {
+          this.spinner.hide();
+        }
+      );
+  };
+  private setParameter(): void {
+    var fValue = this.paymentWithdrawalForm.value;
+    this.reportModel.Values = [];
+    this.reportModel.ReportName = 'CCULB_rptCSContraTransactionVchForWithdrawal';
+    console.log('PushedVaalue:', fValue.MemberNo);
+    this.reportModel.Values.push(
+      new ReportKeyValue('MemberNo', fValue.MemberNo)
+    );
+    this.reportModel.Values.push(
+      new ReportKeyValue('MemberName', this.detailsData.MemberName)
+    );
+    this.reportModel.Values.push(new ReportKeyValue('VchNo', fValue.VoucherOrChqNo));
+    this.reportModel.Values.push(new ReportKeyValue('transactionTypeCode', fValue.TransactionTypeCode));
+
+    
+  }
+
+  private setIframe = (x: any) => {
+    var iFramePath = environment.reportUrl + 'id=' + x.id + '&token=' + x.token;
+    window.open(iFramePath, '_blank');
+
+  };
+
+
+  
 }

@@ -31,6 +31,7 @@ export class DepositMaturityReportComponent implements OnInit, OnDestroy {
   public MemberDetailsList: MemberDetailsCode = new MemberDetailsCode();
   iFrameUrl: SafeResourceUrl;
   displayIFrame = false;
+  storeMDate:any;
 
   DepositMaturityDateForm: FormGroup;
 
@@ -74,7 +75,7 @@ export class DepositMaturityReportComponent implements OnInit, OnDestroy {
         this.DepositMaturityDateForm.controls['MaturityDate'].setValue(
           data.ApplicationDate
         );
-
+        this.storeMDate = data.ApplicationDate;
         this.spinner.hide();
       });
   }
@@ -134,7 +135,7 @@ export class DepositMaturityReportComponent implements OnInit, OnDestroy {
     this.reportModel.Values = [];
 
     this.reportModel.Values.push(
-      new ReportKeyValue('MaturityDate', fValue.MaturityDate)
+      new ReportKeyValue('MaturityDate', this.storeMDate)
     );
     this.reportModel.Values.push(new ReportKeyValue('AccType', fValue.AccType));
 
@@ -180,5 +181,15 @@ export class DepositMaturityReportComponent implements OnInit, OnDestroy {
     var iFramePath = environment.reportUrl + 'id=' + x.id + '&token=' + x.token;
 
     window.open(iFramePath,"_blank");
+  }
+
+  applicationDateChange() {
+    var fv = this.DepositMaturityDateForm.value;
+    var value = this.datepipe.transform(fv.MaturityDate, 'dd-MM-yyyy');
+    var formatedValue = this.aService.convertDateToString(value);
+    this.DepositMaturityDateForm.value.MaturityDate = formatedValue;
+    this.storeMDate = formatedValue;
+    console.log(this.DepositMaturityDateForm.value);
+    console.log(this.storeMDate);
   }
 }

@@ -47,10 +47,8 @@ export class VoterIdListComponent implements OnInit {
   public voterDataListModel:VoterIdListPageLoadModel=new VoterIdListPageLoadModel();
   private reportModel: ReportCommonModel = new ReportCommonModel();
   public MemberDetailsList: MemberDetailsCode = new MemberDetailsCode();
-  //public VoucherDetailsList: VoucherDetailsModel = new VoucherDetailsModel();
   iFrameUrl: SafeResourceUrl;
   displayIFrame = false;
- // GetInputHelpData: DailyCsTransactionVchPageLoadModel = new DailyCsTransactionVchPageLoadModel();
   VoterIdForm: FormGroup;
 
   vchNo:any;
@@ -153,6 +151,7 @@ export class VoterIdListComponent implements OnInit {
     {
       this.IsAllAccountTypeDisabled=true;
       this.VoterIdForm.get('AccountType1').disable();
+      this.VoterIdForm.controls['AccountType1'].setValue('0');
     }
 
   }
@@ -168,6 +167,7 @@ export class VoterIdListComponent implements OnInit {
     {
       this.IsAllAccountType2Disabled=true;
       this.VoterIdForm.get('AccountType2').disable();
+      this.VoterIdForm.controls['AccountType2'].setValue('0');
     }
 
 
@@ -222,6 +222,12 @@ export class VoterIdListComponent implements OnInit {
 
 
   public getReportToken = () => {
+    console.log("AccountGetReport ::::",this.VoterIdForm.value.AccountType1)
+    if(this.VoterIdForm.value.AccountType1==='0')
+    {
+      alert("Please Select a Account Type!!!")
+      return;
+    }
     this.fromDate1 = this.VoterIdForm.controls['IssueFromDate1'].value;
     this.fromDate2 = this.VoterIdForm.controls['IssueFromDate2'].value;
     this.toDate1=this.VoterIdForm.controls['IssueToDate1'].value;

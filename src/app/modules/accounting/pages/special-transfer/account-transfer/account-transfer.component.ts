@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { FormControl, FormGroup } from '@angular/forms';
+import { FormControl, FormGroup, Validators } from '@angular/forms';
 import { ToastrService } from 'ngx-toastr';
 import { NgxSpinnerService } from 'ngx-spinner';
 import { takeUntil } from 'rxjs/operators';
@@ -34,12 +34,12 @@ export class AccountTransferComponent implements OnInit {
 
   private initializeForm() {
     this.AccountTransferForm = new FormGroup({
-      MemNo: new FormControl(''),
+      MemNo: new FormControl('', [Validators.required]),
       AccountType: new FormControl(''),
       SelectedAccountType: new FormControl('0'),
       AccountNo: new FormControl(''),
       LedgerBalance: new FormControl(''),
-      TrnMemNo: new FormControl(''),
+      TrnMemNo: new FormControl('',[Validators.required]),
     });
   }
 
@@ -90,7 +90,7 @@ export class AccountTransferComponent implements OnInit {
     this.SpecialAccountTransferService.GetAccNoInfo(this.TransferViewModel).pipe(takeUntil(this.destroy$)).subscribe((data) => {
       this.spinner.hide();
       if(!data.Success){
-        alert(data.Message)
+        alert(data.Message);
         return;
       }
       this.TransferViewModel.AccBalance = data.AccBalance;
@@ -105,6 +105,7 @@ export class AccountTransferComponent implements OnInit {
       this.spinner.hide();
       if(!data.Success){
         alert(data.Message)
+        this.AccountTransferForm.controls['TrnMemNo'].setValue('');
         return;
       }
       this.TransferViewModel = data;
@@ -112,6 +113,10 @@ export class AccountTransferComponent implements OnInit {
   }
 
   Transfer(){
+    if(this.AccountTransferForm.invalid){
+      alert("Fillup the Require Field")
+      return;
+    }
     this.spinner.show();
     this.SpecialAccountTransferService.Transfer(this.TransferViewModel).pipe(takeUntil(this.destroy$)).subscribe((data) => {
       this.spinner.hide();

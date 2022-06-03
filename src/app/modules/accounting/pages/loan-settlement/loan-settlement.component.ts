@@ -23,6 +23,10 @@ import { LoanSettlementService } from 'src/app/services/loan-settlement.service'
 import { UserInfo } from 'src/app/Models/Common.model';
 import { Store, select } from '@ngrx/store';
 import { getUserInfo } from 'src/app/selector/user.selectors';
+import { environment } from 'src/environments/environment';
+import { TransferDepositAccountViewModel } from '../../models/transfer-deposit.model';
+import { ReportCommonModel, ReportKeyValue } from 'src/app/Models/report-common.model';
+import { ReportCommonService } from 'src/app/services/report-common.service';
 
 @Component({
   selector: 'app-loan-settlement',
@@ -36,17 +40,22 @@ export class LoanSettlementComponent implements OnInit, OnDestroy {
   public inputHelpData: LoanSettlementInputHelp = new LoanSettlementInputHelp();
   public detailsData: LoanSettlementDataModel = new LoanSettlementDataModel();
   public accountViewModel: LoanSettlementAccountViewModel;
+  private reportModel: ReportCommonModel = new ReportCommonModel();
   public accountDetailsData: ILoanSettlementAccountDetails;
   public DepositedAccountList: FormArray;
+  displayIFrame = false;
 
   constructor(
     private fb: FormBuilder,
     private toaster: ToastrService,
     private pService: LoanSettlementService,
     private spinner: NgxSpinnerService,
-    private store: Store
+    private store: Store,
+    private aService: ReportCommonService,
   ) {
     this.accountDetailsData = { Success: true };
+    this.reportModel.ReportName = 'CCULB_rptCSTransactionVchLoanSettlement';
+    this.reportModel.Values = [];
   }
 
   ngOnInit(): void {
@@ -320,7 +329,68 @@ export class LoanSettlementComponent implements OnInit, OnDestroy {
           return;
         }
         alert(data.Message);
-        location.reload();
+        if(this.inputHelpData.PrintFlag==1 && this.inputHelpData.PrintFOptFlag==1)
+        {
+          this.getReportToken();
+        }
+        else{
+          setTimeout(() => {
+            location.reload();
+          }, 1000);
+        }
+       
       });
   }
+
+
+  public getReportToken = () => {
+    if (this.loanSettlementForm.controls['MemberNo'].value == '') {
+      alert('Please Input Member Number!');
+      return;
+    }
+    this.spinner.show();
+    this.setParameter();
+    this.displayIFrame = true;
+    console.log(this.reportModel);
+    this.aService
+      .getReportToken(this.reportModel)
+      .pipe(takeUntil(this.destroy$))
+      .subscribe(
+        async(x) => {
+          await this.setIframe(x);
+          this.spinner.hide();
+          setTimeout(() => {
+            location.reload();
+          }, 10000);
+        },
+        (err) => {
+          this.spinner.hide();
+        }
+      );
+  };
+  private setParameter(): void {
+    var fValue = this.loanSettlementForm.value;
+    this.reportModel.Values = [];
+    this.reportModel.ReportName = 'CCULB_rptCSTransactionVchLoanSettlement';
+    console.log('PushedVaalue:', fValue.MemberNo);
+    this.reportModel.Values.push(
+      new ReportKeyValue('MemberNo', fValue.MemberNo)
+    );
+    this.reportModel.Values.push(
+      new ReportKeyValue('MemberName', this.detailsData.MemberName)
+    );
+    this.reportModel.Values.push(
+      new ReportKeyValue('VchNo', fValue.VoucherNo)
+    );
+    this.reportModel.Values.push(
+      new ReportKeyValue('TransactionTypeCode', fValue.TransactionTypeCode)
+    );
+    
+
+  }
+
+  private setIframe = (x: any) => {
+    var iFramePath = environment.reportUrl + 'id=' + x.id + '&token=' + x.token;
+    window.open(iFramePath, '_blank');
+  };
 }
