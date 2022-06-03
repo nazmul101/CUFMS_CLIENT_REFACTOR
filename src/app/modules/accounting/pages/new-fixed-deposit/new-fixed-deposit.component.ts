@@ -24,7 +24,10 @@ import { UserInfo } from 'src/app/Models/Common.model';
 import { Store, select } from '@ngrx/store';
 import * as UserSelectors from 'src/app/selector/user.selectors';
 import { environment } from 'src/environments/environment';
-import { ReportCommonModel, ReportKeyValue } from 'src/app/Models/report-common.model';
+import {
+  ReportCommonModel,
+  ReportKeyValue,
+} from 'src/app/Models/report-common.model';
 import { ReportCommonService } from 'src/app/services/report-common.service';
 import { ActivatedRoute, Router } from '@angular/router';
 
@@ -44,8 +47,8 @@ export class NewFixedDepositComponent implements OnInit, OnDestroy {
   public DepositedAccountList: FormArray;
   private reportModel: ReportCommonModel = new ReportCommonModel();
   displayIFrame = false;
-  PrintFlag:any;
-  PrintFOptionFlag:any;
+  PrintFlag: any;
+  PrintFOptionFlag: any;
   constructor(
     private fb: FormBuilder,
     private toaster: ToastrService,
@@ -102,10 +105,10 @@ export class NewFixedDepositComponent implements OnInit, OnDestroy {
       .GetInputHelp()
       .pipe(takeUntil(this.destroy$))
       .subscribe((data) => {
-        console.log("AllData:",data)
+        console.log('AllData:', data);
         this.inputHelpData = data;
-        this.PrintFlag=this.inputHelpData.PrintFlag;
-        this.PrintFOptionFlag=this.inputHelpData.PrintFOptFlag;
+        this.PrintFlag = this.inputHelpData.PrintFlag;
+        this.PrintFOptionFlag = this.inputHelpData.PrintFOptFlag;
         this.spinner.hide();
       });
   }
@@ -365,18 +368,14 @@ export class NewFixedDepositComponent implements OnInit, OnDestroy {
           alert(data.Message);
           return;
         }
-
         alert(data.Message);
-        if(this.PrintFlag==1 && this.PrintFOptionFlag==1)
-        {
+        if (this.PrintFlag == 1 && this.PrintFOptionFlag == 1) {
           this.getReportToken();
+        } else {
+          location.reload();
         }
-
-        //location.reload();
       });
-      //location.reload();
   }
-
 
   public getReportToken = () => {
     this.spinner.show();
@@ -397,7 +396,6 @@ export class NewFixedDepositComponent implements OnInit, OnDestroy {
         }
       );
 
-       
     // }
   };
   private setParameter(): void {
@@ -413,32 +411,15 @@ export class NewFixedDepositComponent implements OnInit, OnDestroy {
       new ReportKeyValue('memberName', this.detailsData.MemberName)
     );
 
-    if(fValue.TransactionTypeCode=='1')
-    {
-      
-    this.reportModel.Values.push(
-      new ReportKeyValue('tranType', "Cash")
-    );
-    }
-    else if(fValue.TransactionTypeCode=='3')
-    {
-      
-    this.reportModel.Values.push(
-      new ReportKeyValue('tranType', "Transfer")
-    );
+    if (fValue.TransactionTypeCode == '1') {
+      this.reportModel.Values.push(new ReportKeyValue('tranType', 'Cash'));
+    } else if (fValue.TransactionTypeCode == '3') {
+      this.reportModel.Values.push(new ReportKeyValue('tranType', 'Transfer'));
+    } else if (fValue.TransactionTypeCode == '48') {
+      this.reportModel.Values.push(new ReportKeyValue('tranType', 'CASH BANK'));
     }
 
-    else if(fValue.TransactionTypeCode=='48')
-    {
-      
-    this.reportModel.Values.push(
-      new ReportKeyValue('tranType', "CASH BANK")
-    );
-    }
-
-    this.reportModel.Values.push(
-      new ReportKeyValue('VchNo', fValue.VoucherNo)
-    );
+    this.reportModel.Values.push(new ReportKeyValue('VchNo', fValue.VoucherNo));
 
     console.log(this.reportModel.Values);
   }
@@ -448,6 +429,4 @@ export class NewFixedDepositComponent implements OnInit, OnDestroy {
 
     window.open(iFramePath, '_blank');
   };
-
-
 }

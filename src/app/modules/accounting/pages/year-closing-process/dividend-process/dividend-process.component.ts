@@ -135,6 +135,7 @@ export class DividendProcessComponent implements OnInit, OnDestroy {
     if (confirm('Are you sure?')) {
       this.spinner.show();
       var formValue = this.setupForm.value as ProcessPostModel;
+      formValue.InterestParam = this.interestDetailsData;
       this.pService
         .CalculateDividendProcess(formValue)
         .pipe(takeUntil(this.destroy$))
