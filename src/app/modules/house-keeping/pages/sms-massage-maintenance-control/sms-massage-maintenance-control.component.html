@@ -7,7 +7,7 @@
         <div class="form-group row">
             <label for="select" class="col-sm-5 col-form-label">Function Option  <span class="text-danger">*</span>:</label>
             <div class="col-sm-7">
-                <select class="form-control" formControlName="SelectedOptionCode" (change)="onChangeFunctionName()">
+                <select class="form-control pt-0" formControlName="SelectedOptionCode" (change)="onChangeFunctionName()">
                 <option value="0">-Select-</option>
                 <option
                   *ngFor="let item of GetInputHelpData.FunctionOptionDropDown"
