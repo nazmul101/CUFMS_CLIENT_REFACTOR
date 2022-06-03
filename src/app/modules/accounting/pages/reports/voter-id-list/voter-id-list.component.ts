@@ -47,10 +47,8 @@ export class VoterIdListComponent implements OnInit {
   public voterDataListModel:VoterIdListPageLoadModel=new VoterIdListPageLoadModel();
   private reportModel: ReportCommonModel = new ReportCommonModel();
   public MemberDetailsList: MemberDetailsCode = new MemberDetailsCode();
-  //public VoucherDetailsList: VoucherDetailsModel = new VoucherDetailsModel();
   iFrameUrl: SafeResourceUrl;
   displayIFrame = false;
- // GetInputHelpData: DailyCsTransactionVchPageLoadModel = new DailyCsTransactionVchPageLoadModel();
   VoterIdForm: FormGroup;
 
   vchNo:any;
@@ -224,6 +222,12 @@ export class VoterIdListComponent implements OnInit {
 
 
   public getReportToken = () => {
+    console.log("AccountGetReport ::::",this.VoterIdForm.value.AccountType1)
+    if(this.VoterIdForm.value.AccountType1==='0')
+    {
+      alert("Please Select a Account Type!!!")
+      return;
+    }
     this.fromDate1 = this.VoterIdForm.controls['IssueFromDate1'].value;
     this.fromDate2 = this.VoterIdForm.controls['IssueFromDate2'].value;
     this.toDate1=this.VoterIdForm.controls['IssueToDate1'].value;
