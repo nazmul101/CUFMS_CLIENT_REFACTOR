@@ -52,8 +52,6 @@
           class="form-check-input ml-1 checkbox"
           style="margin: 0.8rem"
           type="checkbox"
-          id="AccChb"
-          value="0"
           formControlName="AccChb"
           (change)="checkBoxUpdate()"
           [(ngModel)]="CheckedOrNot"
@@ -79,7 +77,6 @@
             <td class="text-center">
               <input
                 type="checkbox"
-                [checked]="item.CheckBox"
                 formControlName="checkBoxCntrl"
                 (change)="unCheckMethod(i, item)"
               />
@@ -118,8 +115,7 @@
             <td class="text-center">
               <input
                 type="checkbox"
-                [checked]="item.CheckBox"
-                formControlName="checkBoxCntrl"
+                formControlName="checkBoxCntrl2"
                 (change)="checkMethod(i, item)"
               />
             </td>

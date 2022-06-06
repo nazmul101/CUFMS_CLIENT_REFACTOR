@@ -49,6 +49,7 @@ export class VoterIdListComponent implements OnInit {
   public MemberDetailsList: MemberDetailsCode = new MemberDetailsCode();
   iFrameUrl: SafeResourceUrl;
   displayIFrame = false;
+  acc1:boolean=false;
   VoterIdForm: FormGroup;
 
   vchNo:any;
@@ -223,7 +224,7 @@ export class VoterIdListComponent implements OnInit {
 
   public getReportToken = () => {
     console.log("AccountGetReport ::::",this.VoterIdForm.value.AccountType1)
-    if(this.VoterIdForm.value.AccountType1==='0')
+    if(this.acc1===false)
     {
       alert("Please Select a Account Type!!!")
       return;
