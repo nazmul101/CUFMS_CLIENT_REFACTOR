@@ -28,8 +28,13 @@ label{
 .btn {
   padding: 4px 30px !important;
   transition: 0.7s ease-in;
-  background: #0069AA;
   color: #fff;
+}
+.btn_1 {
+  padding: 4px 30px !important;
+  transition: 0.7s ease-in;
+  color: #fff;
+  background: #0069aa;
 }
 
 .btn:focus {
