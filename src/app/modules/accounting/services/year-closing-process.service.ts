@@ -57,9 +57,9 @@ export class YearClosingProcessService {
 
   public CalculateProcess(
     accTypeId: number
-  ): Observable<CalculationStatusModel[]> {
+  ): Observable<any> {
     return this.httpClient
-      .get<CalculationStatusModel[]>(
+      .get<any>(
         this.apiAction +
           `StandardIntProcess/CalculateProcess?accTypeId=` +
           accTypeId
@@ -95,9 +95,9 @@ export class YearClosingProcessService {
   }
   public PensionInterestCalculation(
     accTypeId: number
-  ): Observable<CalculationStatusModel[]> {
+  ): Observable<any> {
     return this.httpClient
-      .get<CalculationStatusModel[]>(
+      .get<any>(
         this.apiAction +
           `PensionIntProcess/CalculateProcess?accTypeId=` +
           accTypeId
@@ -155,9 +155,9 @@ export class YearClosingProcessService {
   }
   public CalculateDividendProcess(
     data: ProcessPostModel
-  ): Observable<CalculationStatusModel[]> {
+  ): Observable<any> {
     return this.httpClient
-      .post<CalculationStatusModel[]>(
+      .post<any>(
         this.apiAction + 'DividendIntProcess/CalculateProcess',
         data
       )
@@ -242,7 +242,7 @@ export class YearClosingProcessService {
       )
       .pipe(catchError(this.handleError));
   }
-  public CalculateRebateProcess(accTypeId: number): Observable<RebateResponse> {
+  public CalculateRebateProcess(accTypeId: number): Observable<any> {
     return this.httpClient
       .get<RebateResponse>(
         this.apiAction +
@@ -297,6 +297,14 @@ export class YearClosingProcessService {
         data
       )
       .pipe(retry(1));
+  }
+
+  public UpdateRebatePostFlag(accType: number): Observable<any> {
+    return this.httpClient
+      .get<any>(
+        this.apiAction + `RebateIntProcess/UpdatePostFlag?accType=` + accType
+      )
+      .pipe(catchError(this.handleError));
   }
 
   //Service charge interest calculation
