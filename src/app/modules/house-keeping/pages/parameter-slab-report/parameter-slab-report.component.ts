@@ -162,13 +162,8 @@ export class ParameterSlabReportComponent implements OnInit {
   };
 
   private setIframe = (x: any) => {
-    this.spinner.show();
-    var frame = document.querySelector('iframe');
-    frame.contentWindow.postMessage('message', '*');
-
     var iFramePath = environment.reportUrl + 'id=' + x.id + '&token=' + x.token;
 
-    this.iFrameUrl = this.sanitizer.bypassSecurityTrustResourceUrl(iFramePath);
-    this.spinner.hide();
+    window.open(iFramePath, '_blank');
   };
 }
