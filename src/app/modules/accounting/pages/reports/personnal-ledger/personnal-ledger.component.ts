@@ -131,12 +131,14 @@ export class PersonnalLedgerComponent implements OnInit {
   checkBoxUpdate() {
     if (this.checked) {
       this.checked = false;
-      this.PersonalLedgerForm.controls['checkBoxCntrl2'].setValue(false);
+      this.notCheckedFilterArray=[];
+  
       
 
     } else {
       this.checked = true;
-      this.PersonalLedgerForm.controls['checkBoxCntrl'].setValue(false);
+      this.checkedFilterArray=[];
+
 
     }
   }
