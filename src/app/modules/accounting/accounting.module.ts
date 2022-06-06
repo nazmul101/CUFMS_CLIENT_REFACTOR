@@ -187,6 +187,7 @@ import { CollectorTransferComponent } from './pages/collector-transfer/collector
 import { LoanDisbRecoveryAnalysisReportComponent } from './pages/reports/loan-disb-recovery-analysis-report/loan-disb-recovery-analysis-report.component';
 import { LoanApplicationReport2Component } from './pages/reports/loan-application-report2/loan-application-report2.component';
 import { DetailListReportComponent } from './pages/reports/detail-list-report/detail-list-report.component';
+import { StandardAccountIntReportComponent } from './pages/reports/standard-account-int-report/standard-account-int-report.component';
 
 @NgModule({
   declarations: [
@@ -373,6 +374,7 @@ import { DetailListReportComponent } from './pages/reports/detail-list-report/de
     LoanDisbRecoveryAnalysisReportComponent,
     LoanApplicationReport2Component,
     DetailListReportComponent,
+    StandardAccountIntReportComponent,
   ],
   imports: [
     CommonModule,

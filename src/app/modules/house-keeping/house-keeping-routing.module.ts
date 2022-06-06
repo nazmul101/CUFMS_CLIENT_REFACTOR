@@ -58,6 +58,7 @@ import { CreateLogoImageComponent } from './pages/create-logo-image/create-logo-
 import { RestoreDatabaseComponent } from './pages/restore-database/restore-database.component';
 import { MigrateOldUserComponent } from './pages/migrate-old-user/migrate-old-user.component';
 import { PersonnalLedgerReportControlComponent } from './pages/personnal-ledger-report-control/personnal-ledger-report-control.component';
+import { SmsConfigurationComponent } from './pages/sms-configuration/sms-configuration.component';
 
 const routes: Routes = [
   { path: '', component: HouseKeepingComponent },
@@ -211,6 +212,8 @@ const routes: Routes = [
   {path:'auto-voucher-print-control',component:AutoVoucherPrintComponent},
   {path:'master-transaction-control-setup',component:MasterTransactionControlComponent},
   {path:'create-logo-image', component:CreateLogoImageComponent},
+  {path:'sms-configuration', component:SmsConfigurationComponent},
+  
 ];
 
 @NgModule({

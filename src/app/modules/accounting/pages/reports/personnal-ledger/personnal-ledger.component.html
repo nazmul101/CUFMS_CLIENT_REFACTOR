@@ -2,7 +2,9 @@
   <form [formGroup]="PersonalLedgerForm" class="mx-auto border col-md-7 pb-2">
     <p class="bg-dark title">Personal Ledger Report</p>
     <div class="form-group row">
-      <label class="col-md-2 col-form-label">Member No </label>
+      <label class="col-md-2 col-form-label"
+        >Member No:<span class="text-danger">*</span>
+      </label>
       <div class="col-md-2">
         <input
           type="text"
@@ -17,7 +19,7 @@
     </div>
 
     <div class="form-group row">
-      <label class="col-md-2 col-form-label">From Date </label>
+      <label class="col-md-2 col-form-label">From Date : </label>
       <div class="col-md-2">
         <input
           id="dateFormat"
@@ -30,7 +32,7 @@
           (ngModelChange)="applicationDateChange()"
         />
       </div>
-      <label class="col-md-2 col-form-label">To Date </label>
+      <label class="col-md-2 col-form-label">To Date : </label>
       <div class="col-md-2">
         <input
           id="dateFormat"
@@ -52,8 +54,6 @@
           class="form-check-input ml-1 checkbox"
           style="margin: 0.8rem"
           type="checkbox"
-          id="AccChb"
-          value="0"
           formControlName="AccChb"
           (change)="checkBoxUpdate()"
           [(ngModel)]="CheckedOrNot"
@@ -79,8 +79,7 @@
             <td class="text-center">
               <input
                 type="checkbox"
-                [checked]="item.CheckBox"
-                formControlName="checkBoxCntrl"
+            
                 (change)="unCheckMethod(i, item)"
               />
             </td>
@@ -118,8 +117,7 @@
             <td class="text-center">
               <input
                 type="checkbox"
-                [checked]="item.CheckBox"
-                formControlName="checkBoxCntrl"
+              
                 (change)="checkMethod(i, item)"
               />
             </td>

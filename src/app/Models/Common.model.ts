@@ -93,4 +93,5 @@ export interface IApplicationCommonModel{
   CurrentYear?:number
   MemCollectorFlag?:boolean
   MemGroupFlag?:boolean
+  BranchName?:string
 }

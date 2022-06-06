@@ -47,7 +47,10 @@ export class PersonnalLedgerComponent implements OnInit {
   MemName: any;
   storefDate: any;
   storetDate: any;
-  CheckedOrNot:boolean=false;
+  CheckedOrNot: boolean = false;
+  Unselect: boolean = false;
+  Deselect: boolean = false;
+  MyCheckBox: boolean = false;
 
   checkedFilterArray: any[] = [];
   notCheckedFilterArray: any[] = [];
@@ -84,8 +87,9 @@ export class PersonnalLedgerComponent implements OnInit {
       IssueFromDate: new FormControl(''),
       IssueToDate: new FormControl(''),
       MemberNoInput: new FormControl(''),
-      AccChb: new FormControl(''),
-      checkBoxCntrl: new FormControl(''),
+      AccChb: new FormControl(false),
+      checkBoxCntrl: new FormControl(false),
+      checkBoxCntrl2: new FormControl(false),
     });
 
     this.getInputHelpData();
@@ -116,6 +120,7 @@ export class PersonnalLedgerComponent implements OnInit {
       .pipe(first())
       .subscribe((data: any) => {
         console.log('All Data:', data);
+
         this.checkDataList = data.CheckBoxSelectTable;
         this.notCheckDataList = data.CheckBoxNotSelectTable;
         this.MemName = data.MemberName;
@@ -126,32 +131,31 @@ export class PersonnalLedgerComponent implements OnInit {
   checkBoxUpdate() {
     if (this.checked) {
       this.checked = false;
+      this.notCheckedFilterArray=[];
+  
+      
+
     } else {
       this.checked = true;
+      this.checkedFilterArray=[];
+
+
     }
   }
 
   public unCheckMethod(index: any, data: any) {
-    console.log('Array Length:----->', this.notCheckedFilterArray);
-
     if (this.notCheckedFilterArray.find((x) => x.index == index)) {
       this.notCheckedFilterArray = this.notCheckedFilterArray.filter(
         (x) => x.index != index
       );
-      
-    }
-    else{
+    } else {
       data.index = index;
       this.notCheckedFilterArray.push(data);
-
     }
 
     console.log('ArrayOutSide:----->', this.notCheckedFilterArray);
     console.log('OutSide Array Length::', this.notCheckedFilterArray.length);
   }
-
-
-
 
   public checkMethod(index: any, data: any) {
     console.log('Array Length:----->', this.checkedFilterArray);
@@ -160,18 +164,14 @@ export class PersonnalLedgerComponent implements OnInit {
       this.checkedFilterArray = this.checkedFilterArray.filter(
         (x) => x.index != index
       );
-      
-    }
-    else{
+    } else {
       data.index = index;
       this.checkedFilterArray.push(data);
-
     }
 
     console.log('ArrayOutSide:----->', this.checkedFilterArray);
     console.log('OutSide Array Length::', this.checkedFilterArray.length);
   }
-
 
   checkItem(item: any) {
     if (this.notCheckedFilterArray?.find((x) => x.AccNo === item.AccNo)) {
@@ -211,7 +211,7 @@ export class PersonnalLedgerComponent implements OnInit {
       this.spinner.hide();
       return;
     }
-     if (
+    if (
       this.notCheckedFilterArray.length > 3 ||
       this.checkedFilterArray.length > 3
     ) {
@@ -245,119 +245,311 @@ export class PersonnalLedgerComponent implements OnInit {
       new ReportKeyValue('MemNo', fValue.MemberNoInput)
     );
 
+    console.log('CheckBoxFinding---', this.CheckedOrNot);
 
-    console.log("CheckBoxFinding---",this.CheckedOrNot)
-
-    if(!this.CheckedOrNot)
-    {
+    if (!this.CheckedOrNot) {
       console.log('Array Iteration:', this.notCheckedFilterArray[0].AccNo);
+      if (this.notCheckedFilterArray.length == 3) {
+        var AccNo1 = this.notCheckedFilterArray[0].AccNo;
+        var AccDesc1 = this.notCheckedFilterArray[0].AccTitle;
+        console.log('AccDesc1', AccDesc1);
+        var Acc1Last3digit = AccNo1.toString().slice(-3);
+        console.log(Acc1Last3digit);
+        var concat1 = AccDesc1.concat(Acc1Last3digit);
 
-    var AccNo1 = this.notCheckedFilterArray[0].AccNo;
-    var AccDesc1 = this.notCheckedFilterArray[0].AccTitle;
-    console.log('AccDesc1', AccDesc1);
-    var Acc1Last3digit = AccNo1.toString().slice(-3);
-    console.log(Acc1Last3digit);
-    var concat1 = AccDesc1.concat(Acc1Last3digit);
+        var AccNo2 = this.notCheckedFilterArray[1].AccNo;
+        var AccDesc2 = this.notCheckedFilterArray[1].AccTitle;
+        console.log('AccDesc1', AccDesc1);
+        var Acc2Last3digit = AccNo2.toString().slice(-3);
+        console.log(Acc2Last3digit);
+        var concat2 = AccDesc2.concat(Acc2Last3digit);
 
-    var AccNo2 = this.notCheckedFilterArray[1].AccNo;
-    var AccDesc2 = this.notCheckedFilterArray[1].AccTitle;
-    console.log('AccDesc1', AccDesc1);
-    var Acc2Last3digit = AccNo2.toString().slice(-3);
-    console.log(Acc2Last3digit);
-    var concat2 = AccDesc2.concat(Acc2Last3digit);
+        var AccNo3 = this.notCheckedFilterArray[2].AccNo;
+        var AccDesc3 = this.notCheckedFilterArray[2].AccTitle;
+        console.log('AccDesc3', AccDesc3);
+        var Acc3Last3digit = AccNo3.toString().slice(-3);
+        console.log(Acc3Last3digit);
+        var concat3 = AccDesc3.concat(Acc3Last3digit);
 
-    var AccNo3 = this.notCheckedFilterArray[2].AccNo;
-    var AccDesc3 = this.notCheckedFilterArray[2].AccTitle;
-    console.log('AccDesc3', AccDesc3);
-    var Acc3Last3digit = AccNo3.toString().slice(-3);
-    console.log(Acc3Last3digit);
-    var concat3 = AccDesc3.concat(Acc3Last3digit);
+        this.reportModel.Values.push(
+          new ReportKeyValue('Acc1', AccNo1.toString())
+        );
 
-    this.reportModel.Values.push(new ReportKeyValue('Acc1', AccNo1.toString()));
+        this.reportModel.Values.push(
+          new ReportKeyValue('Acc2', AccNo2.toString())
+        );
 
-    this.reportModel.Values.push(new ReportKeyValue('Acc2', AccNo2.toString()));
+        this.reportModel.Values.push(
+          new ReportKeyValue('Acc3', AccNo3.toString())
+        );
 
-    this.reportModel.Values.push(new ReportKeyValue('Acc3', AccNo3.toString()));
+        if (AccNo1 != 0) {
+          this.reportModel.Values.push(
+            new ReportKeyValue('Acc1WithDesc', concat1)
+          );
+        } else {
+          this.reportModel.Values.push(new ReportKeyValue('Acc1WithDesc', ' '));
+        }
 
-    if (AccNo1 != 0) {
-      this.reportModel.Values.push(new ReportKeyValue('Acc1WithDesc', concat1));
+        if (AccNo2 != 0) {
+          this.reportModel.Values.push(
+            new ReportKeyValue('Acc2WithDesc', concat2)
+          );
+        } else {
+          this.reportModel.Values.push(new ReportKeyValue('Acc2WithDesc', ' '));
+        }
+
+        if (AccNo3 != 0) {
+          this.reportModel.Values.push(
+            new ReportKeyValue('Acc3WithDesc', concat3)
+          );
+        } else {
+          this.reportModel.Values.push(new ReportKeyValue('Acc3WithDesc', ' '));
+        }
+      } else if (this.notCheckedFilterArray.length == 2) {
+        var AccNo1 = this.notCheckedFilterArray[0].AccNo;
+        var AccDesc1 = this.notCheckedFilterArray[0].AccTitle;
+        console.log('AccDesc1', AccDesc1);
+        var Acc1Last3digit = AccNo1.toString().slice(-3);
+        console.log(Acc1Last3digit);
+        var concat1 = AccDesc1.concat(Acc1Last3digit);
+
+        var AccNo2 = this.notCheckedFilterArray[1].AccNo;
+        var AccDesc2 = this.notCheckedFilterArray[1].AccTitle;
+        console.log('AccDesc1', AccDesc1);
+        var Acc2Last3digit = AccNo2.toString().slice(-3);
+        console.log(Acc2Last3digit);
+        var concat2 = AccDesc2.concat(Acc2Last3digit);
+
+        // var AccNo3 = this.notCheckedFilterArray[2].AccNo;
+        // var AccDesc3 = this.notCheckedFilterArray[2].AccTitle;
+        // console.log('AccDesc3', AccDesc3);
+        // var Acc3Last3digit = AccNo3.toString().slice(-3);
+        // console.log(Acc3Last3digit);
+        // var concat3 = AccDesc3.concat(Acc3Last3digit);
+
+        this.reportModel.Values.push(
+          new ReportKeyValue('Acc1', AccNo1.toString())
+        );
+
+        this.reportModel.Values.push(
+          new ReportKeyValue('Acc2', AccNo2.toString())
+        );
+
+        this.reportModel.Values.push(new ReportKeyValue('Acc3', '0'));
+
+        if (AccNo1 != 0) {
+          this.reportModel.Values.push(
+            new ReportKeyValue('Acc1WithDesc', concat1)
+          );
+        } else {
+          this.reportModel.Values.push(new ReportKeyValue('Acc1WithDesc', ' '));
+        }
+
+        if (AccNo2 != 0) {
+          this.reportModel.Values.push(
+            new ReportKeyValue('Acc2WithDesc', concat2)
+          );
+        } else {
+          this.reportModel.Values.push(new ReportKeyValue('Acc2WithDesc', ' '));
+        }
+
+        this.reportModel.Values.push(new ReportKeyValue('Acc3WithDesc', ' '));
+      } else if (this.notCheckedFilterArray.length == 1) {
+        var AccNo1 = this.notCheckedFilterArray[0].AccNo;
+        var AccDesc1 = this.notCheckedFilterArray[0].AccTitle;
+        console.log('AccDesc1', AccDesc1);
+        var Acc1Last3digit = AccNo1.toString().slice(-3);
+        console.log(Acc1Last3digit);
+        var concat1 = AccDesc1.concat(Acc1Last3digit);
+
+        // var AccNo2 = this.notCheckedFilterArray[1].AccNo;
+        // var AccDesc2 = this.notCheckedFilterArray[1].AccTitle;
+        // console.log('AccDesc1', AccDesc1);
+        // var Acc2Last3digit = AccNo2.toString().slice(-3);
+        // console.log(Acc2Last3digit);
+        // var concat2 = AccDesc2.concat(Acc2Last3digit);
+
+        // var AccNo3 = this.notCheckedFilterArray[2].AccNo;
+        // var AccDesc3 = this.notCheckedFilterArray[2].AccTitle;
+        // console.log('AccDesc3', AccDesc3);
+        // var Acc3Last3digit = AccNo3.toString().slice(-3);
+        // console.log(Acc3Last3digit);
+        // var concat3 = AccDesc3.concat(Acc3Last3digit);
+
+        this.reportModel.Values.push(
+          new ReportKeyValue('Acc1', AccNo1.toString())
+        );
+
+        this.reportModel.Values.push(new ReportKeyValue('Acc2', '0'));
+
+        this.reportModel.Values.push(new ReportKeyValue('Acc3', '0'));
+
+        if (AccNo1 != 0) {
+          this.reportModel.Values.push(
+            new ReportKeyValue('Acc1WithDesc', concat1)
+          );
+        } else {
+          this.reportModel.Values.push(new ReportKeyValue('Acc1WithDesc', ' '));
+        }
+
+        this.reportModel.Values.push(new ReportKeyValue('Acc2WithDesc', ' '));
+
+        this.reportModel.Values.push(new ReportKeyValue('Acc3WithDesc', ' '));
+      }
     } else {
-      this.reportModel.Values.push(new ReportKeyValue('Acc1WithDesc', ' '));
-    }
-
-    if (AccNo2 != 0) {
-      this.reportModel.Values.push(new ReportKeyValue('Acc2WithDesc', concat2));
-    } else {
-      this.reportModel.Values.push(new ReportKeyValue('Acc2WithDesc', ' '));
-    }
-
-    if (AccNo3 != 0) {
-      this.reportModel.Values.push(new ReportKeyValue('Acc3WithDesc', concat3));
-    } else {
-      this.reportModel.Values.push(new ReportKeyValue('Acc3WithDesc', ' '));
-    }
-
-    console.log(this.reportModel.Values);
-
-    }
-
-
-
-
-    
-    else
-    {
       console.log('Array Iteration:', this.checkedFilterArray[0].AccNo);
+      if (this.checkedFilterArray.length == 3) {
+        var AccNo1 = this.checkedFilterArray[0].AccNo;
+        var AccDesc1 = this.checkedFilterArray[0].AccTitle;
+        console.log('AccDesc1', AccDesc1);
+        var Acc1Last3digit = AccNo1.toString().slice(-3);
+        console.log(Acc1Last3digit);
+        var concat1 = AccDesc1.concat(Acc1Last3digit);
 
-    var AccNo1 = this.checkedFilterArray[0].AccNo;
-    var AccDesc1 = this.checkedFilterArray[0].AccTitle;
-    console.log('AccDesc1', AccDesc1);
-    var Acc1Last3digit = AccNo1.toString().slice(-3);
-    console.log(Acc1Last3digit);
-    var concat1 = AccDesc1.concat(Acc1Last3digit);
+        var AccNo2 = this.checkedFilterArray[1].AccNo;
+        var AccDesc2 = this.checkedFilterArray[1].AccTitle;
+        console.log('AccDesc1', AccDesc1);
+        var Acc2Last3digit = AccNo2.toString().slice(-3);
+        console.log(Acc2Last3digit);
+        var concat2 = AccDesc2.concat(Acc2Last3digit);
 
-    var AccNo2 = this.checkedFilterArray[1].AccNo;
-    var AccDesc2 = this.checkedFilterArray[1].AccTitle;
-    console.log('AccDesc1', AccDesc1);
-    var Acc2Last3digit = AccNo2.toString().slice(-3);
-    console.log(Acc2Last3digit);
-    var concat2 = AccDesc2.concat(Acc2Last3digit);
+        var AccNo3 = this.checkedFilterArray[2].AccNo;
+        var AccDesc3 = this.checkedFilterArray[2].AccTitle;
+        console.log('AccDesc3', AccDesc3);
+        var Acc3Last3digit = AccNo3.toString().slice(-3);
+        console.log(Acc3Last3digit);
+        var concat3 = AccDesc3.concat(Acc3Last3digit);
 
-    var AccNo3 = this.checkedFilterArray[2].AccNo;
-    var AccDesc3 = this.checkedFilterArray[2].AccTitle;
-    console.log('AccDesc3', AccDesc3);
-    var Acc3Last3digit = AccNo3.toString().slice(-3);
-    console.log(Acc3Last3digit);
-    var concat3 = AccDesc3.concat(Acc3Last3digit);
+        this.reportModel.Values.push(
+          new ReportKeyValue('Acc1', AccNo1.toString())
+        );
 
-    this.reportModel.Values.push(new ReportKeyValue('Acc1', AccNo1.toString()));
+        this.reportModel.Values.push(
+          new ReportKeyValue('Acc2', AccNo2.toString())
+        );
 
-    this.reportModel.Values.push(new ReportKeyValue('Acc2', AccNo2.toString()));
+        this.reportModel.Values.push(
+          new ReportKeyValue('Acc3', AccNo3.toString())
+        );
 
-    this.reportModel.Values.push(new ReportKeyValue('Acc3', AccNo3.toString()));
+        if (AccNo1 != 0) {
+          this.reportModel.Values.push(
+            new ReportKeyValue('Acc1WithDesc', concat1)
+          );
+        } else {
+          this.reportModel.Values.push(new ReportKeyValue('Acc1WithDesc', ' '));
+        }
 
-    if (AccNo1 != 0) {
-      this.reportModel.Values.push(new ReportKeyValue('Acc1WithDesc', concat1));
-    } else {
-      this.reportModel.Values.push(new ReportKeyValue('Acc1WithDesc', ' '));
+        if (AccNo2 != 0) {
+          this.reportModel.Values.push(
+            new ReportKeyValue('Acc2WithDesc', concat2)
+          );
+        } else {
+          this.reportModel.Values.push(new ReportKeyValue('Acc2WithDesc', ' '));
+        }
+
+        if (AccNo3 != 0) {
+          this.reportModel.Values.push(
+            new ReportKeyValue('Acc3WithDesc', concat3)
+          );
+        } else {
+          this.reportModel.Values.push(new ReportKeyValue('Acc3WithDesc', ' '));
+        }
+
+        console.log(this.reportModel.Values);
+      } else if (this.checkedFilterArray.length == 2) {
+        var AccNo1 = this.checkedFilterArray[0].AccNo;
+        var AccDesc1 = this.checkedFilterArray[0].AccTitle;
+        console.log('AccDesc1', AccDesc1);
+        var Acc1Last3digit = AccNo1.toString().slice(-3);
+        console.log(Acc1Last3digit);
+        var concat1 = AccDesc1.concat(Acc1Last3digit);
+
+        var AccNo2 = this.checkedFilterArray[1].AccNo;
+        var AccDesc2 = this.checkedFilterArray[1].AccTitle;
+        console.log('AccDesc1', AccDesc1);
+        var Acc2Last3digit = AccNo2.toString().slice(-3);
+        console.log(Acc2Last3digit);
+        var concat2 = AccDesc2.concat(Acc2Last3digit);
+
+        // var AccNo3 = this.notCheckedFilterArray[2].AccNo;
+        // var AccDesc3 = this.notCheckedFilterArray[2].AccTitle;
+        // console.log('AccDesc3', AccDesc3);
+        // var Acc3Last3digit = AccNo3.toString().slice(-3);
+        // console.log(Acc3Last3digit);
+        // var concat3 = AccDesc3.concat(Acc3Last3digit);
+
+        this.reportModel.Values.push(
+          new ReportKeyValue('Acc1', AccNo1.toString())
+        );
+
+        this.reportModel.Values.push(
+          new ReportKeyValue('Acc2', AccNo2.toString())
+        );
+
+        this.reportModel.Values.push(new ReportKeyValue('Acc3', '0'));
+
+        if (AccNo1 != 0) {
+          this.reportModel.Values.push(
+            new ReportKeyValue('Acc1WithDesc', concat1)
+          );
+        } else {
+          this.reportModel.Values.push(new ReportKeyValue('Acc1WithDesc', ' '));
+        }
+
+        if (AccNo2 != 0) {
+          this.reportModel.Values.push(
+            new ReportKeyValue('Acc2WithDesc', concat2)
+          );
+        } else {
+          this.reportModel.Values.push(new ReportKeyValue('Acc2WithDesc', ' '));
+        }
+
+        this.reportModel.Values.push(new ReportKeyValue('Acc3WithDesc', ' '));
+      } else if (this.checkedFilterArray.length == 1) {
+        var AccNo1 = this.checkedFilterArray[0].AccNo;
+        var AccDesc1 = this.checkedFilterArray[0].AccTitle;
+        console.log('AccDesc1', AccDesc1);
+        var Acc1Last3digit = AccNo1.toString().slice(-3);
+        console.log(Acc1Last3digit);
+        var concat1 = AccDesc1.concat(Acc1Last3digit);
+
+        // var AccNo2 = this.notCheckedFilterArray[1].AccNo;
+        // var AccDesc2 = this.notCheckedFilterArray[1].AccTitle;
+        // console.log('AccDesc1', AccDesc1);
+        // var Acc2Last3digit = AccNo2.toString().slice(-3);
+        // console.log(Acc2Last3digit);
+        // var concat2 = AccDesc2.concat(Acc2Last3digit);
+
+        // var AccNo3 = this.notCheckedFilterArray[2].AccNo;
+        // var AccDesc3 = this.notCheckedFilterArray[2].AccTitle;
+        // console.log('AccDesc3', AccDesc3);
+        // var Acc3Last3digit = AccNo3.toString().slice(-3);
+        // console.log(Acc3Last3digit);
+        // var concat3 = AccDesc3.concat(Acc3Last3digit);
+
+        this.reportModel.Values.push(
+          new ReportKeyValue('Acc1', AccNo1.toString())
+        );
+
+        this.reportModel.Values.push(new ReportKeyValue('Acc2', '0'));
+
+        this.reportModel.Values.push(new ReportKeyValue('Acc3', '0'));
+
+        if (AccNo1 != 0) {
+          this.reportModel.Values.push(
+            new ReportKeyValue('Acc1WithDesc', concat1)
+          );
+        } else {
+          this.reportModel.Values.push(new ReportKeyValue('Acc1WithDesc', ' '));
+        }
+
+        this.reportModel.Values.push(new ReportKeyValue('Acc2WithDesc', ' '));
+
+        this.reportModel.Values.push(new ReportKeyValue('Acc3WithDesc', ' '));
+      }
     }
-
-    if (AccNo2 != 0) {
-      this.reportModel.Values.push(new ReportKeyValue('Acc2WithDesc', concat2));
-    } else {
-      this.reportModel.Values.push(new ReportKeyValue('Acc2WithDesc', ' '));
-    }
-
-    if (AccNo3 != 0) {
-      this.reportModel.Values.push(new ReportKeyValue('Acc3WithDesc', concat3));
-    } else {
-      this.reportModel.Values.push(new ReportKeyValue('Acc3WithDesc', ' '));
-    }
-
-    console.log(this.reportModel.Values);
-
-    }
-    
   }
 
   private setIframe = (x: any) => {

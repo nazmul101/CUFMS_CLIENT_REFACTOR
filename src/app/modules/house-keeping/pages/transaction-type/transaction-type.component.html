@@ -7,7 +7,7 @@
     <p class="mt-1 bg-dark title">Transaction Type Code Maintenance</p>
     <div class="form-row">
       <label>Transaction Type:</label>
-      <div class="form-group col-md-4">
+      <div class="form-group col-md-3">
         <input
           type="text"
           (focusout)="changeSelectValue($event)"
@@ -21,7 +21,7 @@
         <select
           formControlName="selectedOptionCode"
           (change)="selectChangeHandler($event)"
-          class="form-control pt-1"
+          class="form-control pt-0"
         >
           <option value="0">-Select-</option>
           <option *ngFor="let item of dataList" [value]="item.TrnTypeCode">
@@ -33,7 +33,7 @@
     <div class="form-row">
       <label for="inputDesc">Description:</label
       ><span class="text-danger">*</span>
-      <div class="form-group col-md-6">
+      <div class="form-group col-md-7">
         <input
           type="text"
           formControlName="TrnTypeDescription"
@@ -57,14 +57,14 @@
         *ngIf="submitOk"
         type="button"
         (click)="insertData()"
-        class="btn ml-1"
+        class="btn btn-success ml-1"
       >
         Submit
       </button>
-      <button *ngIf="updateOk" type="button" (click)="updateData()" class="btn">
+      <button *ngIf="updateOk" type="button" (click)="updateData()" class="btn btn-success">
         Update
       </button>
-      <button (click)="getTableReportData()" class="ml-5 btn">View</button>
+      <button (click)="getTableReportData()" class="ml-5 btn btn_1">View</button>
     </div>
   </form>
 

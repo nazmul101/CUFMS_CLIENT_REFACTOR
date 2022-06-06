@@ -63,6 +63,7 @@ import { CreateLogoImageComponent } from './pages/create-logo-image/create-logo-
 import { RestoreDatabaseComponent } from './pages/restore-database/restore-database.component';
 import { MigrateOldUserComponent } from './pages/migrate-old-user/migrate-old-user.component';
 import { PersonnalLedgerReportControlComponent } from './pages/personnal-ledger-report-control/personnal-ledger-report-control.component';
+import { SmsConfigurationComponent } from './pages/sms-configuration/sms-configuration.component';
 
 
 @NgModule({
@@ -122,7 +123,8 @@ import { PersonnalLedgerReportControlComponent } from './pages/personnal-ledger-
     CreateLogoImageComponent,
     RestoreDatabaseComponent,
     MigrateOldUserComponent,
-    PersonnalLedgerReportControlComponent
+    PersonnalLedgerReportControlComponent,
+    SmsConfigurationComponent
   ],
   imports: [
     CommonModule,
