@@ -41,8 +41,6 @@ export class SmsMassageMaintenanceControlComponent implements OnInit {
   WriteFlag: any = 0;
   IsBangla: boolean = true;
 
-
-
   constructor(
     // private houseKeepingService: HouseKeepingService,
     private smsMessageMaintenanceService: SmsMessageMaintenanceService,
@@ -75,53 +73,60 @@ export class SmsMassageMaintenanceControlComponent implements OnInit {
       this.initializeForm();
       return;
     }
-    this.smsMessageMaintenanceService.SmsMessageMaintenanceTextData(x).pipe(first()).subscribe((data:any)=>{
-      console.log("All Data:",data);
+    this.smsMessageMaintenanceService
+      .SmsMessageMaintenanceTextData(x)
+      .pipe(first())
+      .subscribe((data: any) => {
+        console.log('All Data:', data);
 
-      if(data.SMSData.MessageFlag==1 && x!=3 )
-      {
-        this.SmsDdlForm.controls['TextMessage1'].setValue(data.SMSData.TextMessage1B)
-        this.SmsDdlForm.controls['TextMessage2'].setValue( data.Message1);
-        this.SmsDdlForm.controls['TextMessage3'].setValue( data.Message2);
-        this.SmsDdlForm.controls['TextMessage5'].setValue( data.SMSData.TextMessage3B);
-        this.SmsDdlForm.controls['TextMessage4'].setValue(  data.SMSData.TextMessage2B);
-        this.text3Status=true;
-
-
-      }
-      else if(data.SMSData.MessageFlag==1 && x==3)
-      {
-      this.SmsDdlForm.controls['TextMessage1'].setValue(data.SMSData.TextMessage1B)
-      this.SmsDdlForm.controls['TextMessage2'].setValue( data.Message1);
-      this.SmsDdlForm.controls['TextMessage3'].setValue( data.Message2);
-      this.SmsDdlForm.controls['TextMessage4'].setValue( data.SMSData.TextMessage2B)
-      this.text3Status=false;
-
-
-      }
-      else if(data.SMSData.MessageFlag!=1 && x!=3)
-      {
-      this.SmsDdlForm.controls['TextMessage1'].setValue(data.SMSData.TextMessage1)
-      this.SmsDdlForm.controls['TextMessage2'].setValue( data.Message1);
-      this.SmsDdlForm.controls['TextMessage3'].setValue( data.Message2);
-      this.SmsDdlForm.controls['TextMessage4'].setValue(data.SMSData.TextMessage2);
-      this.SmsDdlForm.controls['TextMessage5'].setValue( data.SMSData.TextMessage3);
-      this.text3Status=true;
-
-      }
-      else if(data.SMSData.MessageFlag!=1 && x==3)
-      {
-      this.SmsDdlForm.controls['TextMessage1'].setValue(data.SMSData.TextMessage1)
-      this.SmsDdlForm.controls['TextMessage2'].setValue( data.Message1);
-      this.SmsDdlForm.controls['TextMessage3'].setValue( data.Message2);
-      this.SmsDdlForm.controls['TextMessage4'].setValue( data.SMSData.TextMessage2)
-      this.text3Status=false;
-
-      }
-
-    })
-
-
+        if (data.SMSData.MessageFlag == 1 && x != 3) {
+          this.SmsDdlForm.controls['TextMessage1'].setValue(
+            data.SMSData.TextMessage1B
+          );
+          this.SmsDdlForm.controls['TextMessage2'].setValue(data.Message1);
+          this.SmsDdlForm.controls['TextMessage3'].setValue(data.Message2);
+          this.SmsDdlForm.controls['TextMessage5'].setValue(
+            data.SMSData.TextMessage3B
+          );
+          this.SmsDdlForm.controls['TextMessage4'].setValue(
+            data.SMSData.TextMessage2B
+          );
+          this.text3Status = true;
+        } else if (data.SMSData.MessageFlag == 1 && x == 3) {
+          this.SmsDdlForm.controls['TextMessage1'].setValue(
+            data.SMSData.TextMessage1B
+          );
+          this.SmsDdlForm.controls['TextMessage2'].setValue(data.Message1);
+          this.SmsDdlForm.controls['TextMessage3'].setValue(data.Message2);
+          this.SmsDdlForm.controls['TextMessage4'].setValue(
+            data.SMSData.TextMessage2B
+          );
+          this.text3Status = false;
+        } else if (data.SMSData.MessageFlag != 1 && x != 3) {
+          this.SmsDdlForm.controls['TextMessage1'].setValue(
+            data.SMSData.TextMessage1
+          );
+          this.SmsDdlForm.controls['TextMessage2'].setValue(data.Message1);
+          this.SmsDdlForm.controls['TextMessage3'].setValue(data.Message2);
+          this.SmsDdlForm.controls['TextMessage4'].setValue(
+            data.SMSData.TextMessage2
+          );
+          this.SmsDdlForm.controls['TextMessage5'].setValue(
+            data.SMSData.TextMessage3
+          );
+          this.text3Status = true;
+        } else if (data.SMSData.MessageFlag != 1 && x == 3) {
+          this.SmsDdlForm.controls['TextMessage1'].setValue(
+            data.SMSData.TextMessage1
+          );
+          this.SmsDdlForm.controls['TextMessage2'].setValue(data.Message1);
+          this.SmsDdlForm.controls['TextMessage3'].setValue(data.Message2);
+          this.SmsDdlForm.controls['TextMessage4'].setValue(
+            data.SMSData.TextMessage2
+          );
+          this.text3Status = false;
+        }
+      });
   }
 
   public getInputHelpData() {
@@ -131,53 +136,43 @@ export class SmsMassageMaintenanceControlComponent implements OnInit {
       .subscribe((data: any) => {
         console.log(data);
         this.GetInputHelpData = data;
-        if(this.GetInputHelpData.LanguageFlag==1)
-        {
-          this.IsBangla=true;
+        if (this.GetInputHelpData.LanguageFlag == 1) {
+          this.IsBangla = true;
           this.SmsDdlForm.controls['Bangla'].setValue(1);
-        }
-        else{
-          this.IsBangla=false;
+        } else {
+          this.IsBangla = false;
           this.SmsDdlForm.controls['Bangla'].setValue(0);
         }
-
-      })
-
+      });
+  }
+  updateData() {
+    if (this.SmsDdlForm.value.SelectedOptionCode == 0) {
+      alert('Please Select Function Option');
+      return;
     }
-    updateData()
-    {
-      if(this.SmsDdlForm.value.SelectedOptionCode==0)
-      {
-        alert("Please Select Function Option");
-        return;
-      }
-      if(this.SmsDdlForm.invalid)
-      {
-        alert('Please Fillup the Required Field ')
-        return;
-      }
-      if (confirm('Are You Sure Want To Update Information?')) {
-        var writeFlag=this.WriteFlag;
-        var fValue=this.SmsDdlForm.value;
-        fValue.WriteFlag=this.WriteFlag;
-        console.log(fValue);
-        this.spinner.show();
-        this.smsMessageMaintenanceService.UpdateAllInformation(fValue).pipe(takeUntil(this.destroy$)).subscribe((data:any)=>
-        {
+    if (this.SmsDdlForm.invalid) {
+      alert('Please Fillup the Required Field ');
+      return;
+    }
+    if (confirm('Are You Sure Want To Update Information?')) {
+      var writeFlag = this.WriteFlag;
+      var fValue = this.SmsDdlForm.value;
+      fValue.WriteFlag = this.WriteFlag;
+      console.log(fValue);
+      this.spinner.show();
+      this.smsMessageMaintenanceService
+        .UpdateAllInformation(fValue)
+        .pipe(takeUntil(this.destroy$))
+        .subscribe((data: any) => {
           this.spinner.hide();
           if (data != 0) {
-            alert("Data updated successfully");
+            alert('Data updated successfully');
             location.reload();
             this.initializeForm();
-  
+          } else {
+            alert("Data didn't updated.");
           }
-          else{
-            alert("Data didn\'t updated.")
-          }
-        })
-  
-      }
-  
-
+        });
     }
+  }
 }
