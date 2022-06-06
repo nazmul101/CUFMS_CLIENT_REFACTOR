@@ -159,6 +159,8 @@ import { YearEndReverseTransactionComponent } from './pages/year-end-reverse-tra
 import { LoanDisbRecoveryAnalysisReportComponent } from './pages/reports/loan-disb-recovery-analysis-report/loan-disb-recovery-analysis-report.component';
 //import { LoanApplicationReport2Component } from './pages/reports/loan-application-report2/loan-application-report2.component';
 import { DetailListReportComponent } from './pages/reports/detail-list-report/detail-list-report.component';
+import { StandardAccountIntReportComponent } from './pages/reports/standard-account-int-report/standard-account-int-report.component';
+
 
 const routes: Routes = [
   { path: '', component: AccountingComponent },
@@ -730,6 +732,11 @@ const routes: Routes = [
     path: 'detail-list-report',
     component: DetailListReportComponent,
   },
+  {
+    path: 'standerd-account-int-report',
+    component: StandardAccountIntReportComponent,
+  },
+  
 ];
 
 @NgModule({

@@ -105,6 +105,11 @@ public rb2Checked()
 
 public getReportToken = () => {
 
+  if(this.BlankCollectionForm.value.AllAccDdl=='0')
+  {
+    alert("Please Select A Account Type!!! ")
+    return ;
+  }
   this.spinner.show();
   this.setParameter();
   this.displayIFrame = true;
