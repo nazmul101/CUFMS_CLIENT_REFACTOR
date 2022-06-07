@@ -21,7 +21,7 @@
         <select
           formControlName="selectedOptionCode"
           (change)="selectChangeHandler($event)"
-          class="form-control pt-1"
+          class="form-control pt-0"
         >
           <option value="0">-Select-</option>
           <option *ngFor="let item of dataList" [value]="item.ServiceType">
@@ -33,7 +33,7 @@
     <div class="form-row">
       <label for="inputDesc">Description:</label
       ><span class="text-danger">*</span>
-      <div class="form-group col-md-6">
+      <div class="form-group col-md-8">
         <input
           type="text"
           formControlName="ServiceName"
@@ -51,11 +51,11 @@
         </div>
       </div>
     </div>
-    <div class="buttons">
-      <button type="button" (click)="saveOrUpdate()" class="btn">
+    <div class="buttons mb-2">
+      <button type="button" (click)="saveOrUpdate()" class="btn btn-success">
         {{ submitButtonText }}
       </button>
-      <button (click)="getTableReportData()" class="ml-5 btn">View</button>
+      <button (click)="getTableReportData()" class="ml-5 btn btn_1">View</button>
     </div>
   </form>
 

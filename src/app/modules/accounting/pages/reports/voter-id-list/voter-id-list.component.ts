@@ -133,9 +133,9 @@ export class VoterIdListComponent implements OnInit {
     {
        this.voterDataListModel=data;
        console.log("PageLoadData:",this.voterDataListModel)
-       this.VoterIdForm.controls["IssueFromDate1"].setValue(this.voterDataListModel.FromDate)
+       this.VoterIdForm.controls["IssueFromDate1"].setValue(this.voterDataListModel.FDateMemStatReport)
        this.VoterIdForm.controls["IssueToDate1"].setValue(this.voterDataListModel.ToDate)
-       this.VoterIdForm.controls["IssueFromDate2"].setValue(this.voterDataListModel.FromDate)
+       this.VoterIdForm.controls["IssueFromDate2"].setValue(this.voterDataListModel.FDateMemStatReport)
        this.VoterIdForm.controls["IssueToDate2"].setValue(this.voterDataListModel.ToDate)
     });
 

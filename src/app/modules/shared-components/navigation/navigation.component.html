@@ -7,16 +7,16 @@
     style="background-color: rgba(231, 227, 227, 0.966) !important"
     [hidden]="!dataList"
   >
-    <div class="col-4">
+    <div class="col-3">
       <p *ngIf="module != '2'" class="mb-0 text-black">Process Date : {{commonData?.FormatProcessDate}}</p>
       <p *ngIf="module == '2'" class="mb-0 text-black">Process Date : {{commonData?.CurrentDate}}</p>
     </div>
-    <div class="col-4 text-center">
+    <div class="col-8 text-center">
       <p class="mb-0 bold text-black fs-6" style="font-size: 18px">
         {{commonData?.BranchName}}
       </p>
     </div>
-    <div class="dropdown notification-list col-4">
+    <div class="dropdown notification-list col-1">
       <a
         class="mr-0 nav-link dropdown-toggle nav-user d-flex flex-row justify-content-end"
         data-toggle="dropdown"

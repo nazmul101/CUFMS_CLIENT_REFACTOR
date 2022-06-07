@@ -19,7 +19,7 @@
         />
       </div>
       <div class="form-group col-sm-3">
-        <select formControlName="selectedOptionCode"  (change)="selectChangeHandler($event)" class="form-control pt-1 ml-2">
+        <select formControlName="selectedOptionCode"  (change)="selectChangeHandler($event)" class="form-control pt-0 ml-2">
           <option value="0">-Select-</option>
           <option *ngFor="let item of userlist" [value]="item.IdsNo">
             {{ item.IdsName }}
@@ -84,7 +84,7 @@
       </div>
     </div>
     <div class="buttons col-md-11">
-      <button type="button" (click)="UpdateUserTransactionLimit()" class="btn">{{submitButtonText}}</button>
+      <button type="button" (click)="UpdateUserTransactionLimit()" class="btn btn-success">{{submitButtonText}}</button>
     </div>
   </form>
 </app-house-keeping-wrapper>

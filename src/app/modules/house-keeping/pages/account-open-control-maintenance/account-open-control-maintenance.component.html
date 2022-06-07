@@ -8,7 +8,7 @@
                     name="AccClass" (focusout)="changeSelectValue($event)">
             </div>
             <div class="form-group col-md-5">
-                <select formControlName="selectedOptionCode" class="form-control" (change)="selectChangeHandler($event)">
+                <select formControlName="selectedOptionCode" class="form-control pt-0" (change)="selectChangeHandler($event)">
                     <option value="0">-Select-</option>
                     <option *ngFor="let item of dataList" [value]="item.AccountTypeClass"
                         >{{item.ClassDescription}}
@@ -35,6 +35,6 @@
         </table>
     </div>
     <div class="col-md-6 mx-auto buttons">
-        <button type="button" class="btn" (click)="updateHandler()">{{submitButtonText}}</button>
+        <button type="button" class="btn btn-success" (click)="updateHandler()">{{submitButtonText}}</button>
     </div>
 </app-house-keeping-wrapper> 
