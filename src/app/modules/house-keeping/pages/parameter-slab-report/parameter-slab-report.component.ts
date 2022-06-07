@@ -84,7 +84,7 @@ export class ParameterSlabReportComponent implements OnInit {
     if (selected != undefined) {
       return selected.Id;
     } else {
-      this.toastr.error('Invalid Account Type!', 'Error');
+      alert('Invalid Account Type!');
       this.ParameterSlabReportForm.patchValue({
         AccType: 0,
         AccTypeCode: '',

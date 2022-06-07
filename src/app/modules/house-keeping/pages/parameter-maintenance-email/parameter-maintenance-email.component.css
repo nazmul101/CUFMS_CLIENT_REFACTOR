@@ -20,7 +20,7 @@ input {
 .btn {
   padding: 4px 30px !important;
   transition: 0.7s ease-in;
-  background: #0069AA;
+  /* background: #0069AA; */
   color: #fff;
 }
 

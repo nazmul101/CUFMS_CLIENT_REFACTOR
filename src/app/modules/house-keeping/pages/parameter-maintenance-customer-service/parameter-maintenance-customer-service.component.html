@@ -28,7 +28,7 @@
         </div>
         <div *ngIf="accTypeData.CalculationMethodVisible" class="form-row ml-0 mt-2">
             <label class="col-md-3" class="col-md-3">Calculation Method:</label>
-            <div class=" form-group pl-3 ml-3 col-md-6">
+            <div class=" form-group pl-3 ml-4 col-md-6">
                 <!-- (change)="selectChangeHandler($event)" -->
                 <select formControlName="CalculationMethod"  class="form-control  mt-0 pt-0">
                     <option value="0" class="mt-0 pt-0">-Select-</option>
@@ -326,14 +326,14 @@
         </div>
         <div *ngIf="accTypeData.BtnSlabVisible" class="form-row ml-0 mt-2">
             <label class="col-md-3 ml-0 pr-3 mr-4" for="inputDesc">Period Slab:</label>
-            <button class="mt-0 pl-2 ml-2 slab_btn" (click)="slabData()" type="button">Slab Maintain</button>
+            <button class="mt-0 pl-2 ml-2 slab_btn col-md-3" (click)="slabData()" type="button">Slab Maintain</button>
         </div>
 
 
     </form>
     <div class="buttons col-md-3">
-        <button *ngIf="!accTypeData.BtnUpdate" (click)="updateData()" type="button" class="btn">Submit</button>
-        <button *ngIf="accTypeData.BtnUpdate" (click)="updateData()" type="button" class="btn">Update</button>
+        <button *ngIf="!accTypeData.BtnUpdate" (click)="updateData()" type="button" class="btn btn_1">Submit</button>
+        <button *ngIf="accTypeData.BtnUpdate" (click)="updateData()" type="button" class="btn btn_1">Update</button>
         <!-- <button type="button" (click)="exitPage()" class="ml-5 btn">Exit</button> -->
     </div>
 </app-house-keeping-wrapper>

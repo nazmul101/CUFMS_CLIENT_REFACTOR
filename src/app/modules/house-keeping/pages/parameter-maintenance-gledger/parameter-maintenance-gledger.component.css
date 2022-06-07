@@ -14,7 +14,7 @@ input {
 .btn {
   padding: 4px 30px !important;
   transition: 0.7s ease-in;
-  background: #0069aa;
+  /* background: #0069aa; */
   color: #fff;
   margin-left: 10px;
   margin-bottom: 10px;
