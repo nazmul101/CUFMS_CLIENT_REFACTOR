@@ -141,8 +141,12 @@ export class DividendProcessComponent implements OnInit, OnDestroy {
         .pipe(takeUntil(this.destroy$))
         .subscribe(
           (data) => {
-            this.calculationStatusList = data;
             this.spinner.hide();
+            if(!data.Success){
+              alert(data.Message);
+              return;
+            }
+            this.calculationStatusList = data?.Data;
             alert('Calculation Done');
           },
           (err) => {
@@ -214,6 +218,17 @@ export class DividendProcessComponent implements OnInit, OnDestroy {
 
   public setParameter1(): void {
     var fValue = this.setupForm.value;
+    this.pService
+      .UpdateIntPostFlag(fValue.AccountTypeId)
+      .pipe(takeUntil(this.destroy$))
+      .subscribe(
+        (data) => {
+          //this.calculationStatusList = data;
+        },
+        (err) => {
+          this.spinner.hide();
+        }
+      );
     this.reportModel.Values = [];
 
     this.reportModel.Values.push(

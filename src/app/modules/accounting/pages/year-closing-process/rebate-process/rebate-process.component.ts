@@ -138,9 +138,13 @@ export class RebateProcessComponent implements OnInit, OnDestroy {
         .pipe(takeUntil(this.destroy$))
         .subscribe(
           (sResponse) => {
+            this.spinner.hide();
+            if(!sResponse.Success){
+              alert(sResponse.Message);
+              return;
+            }
             this.calculationStatusList = sResponse.StatusData;
             this.targetAccountList = sResponse.TargetAccData;
-            this.spinner.hide();
             alert('Calculation Done');
           },
           (err) => {
@@ -224,6 +228,17 @@ export class RebateProcessComponent implements OnInit, OnDestroy {
 
   public setParameter1(): void {
     var fValue = this.setupForm.value;
+    this.pService
+      .UpdateRebatePostFlag(fValue.AccountTypeId)
+      .pipe(takeUntil(this.destroy$))
+      .subscribe(
+        (data) => {
+          //this.calculationStatusList = data;
+        },
+        (err) => {
+          this.spinner.hide();
+        }
+      );
     this.reportModel.Values = [];
 
     this.reportModel.Values.push(

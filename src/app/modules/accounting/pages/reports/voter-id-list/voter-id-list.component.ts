@@ -107,7 +107,7 @@ export class VoterIdListComponent implements OnInit {
       AccountType1:new FormControl('0'),
       AccountType2:new FormControl('0'),
       LanguageModeRb:new FormControl('0'),
-      PictureControl:new FormControl('0'),
+      PictureControl:new FormControl('1'),
       GenderControl:new FormControl('0'),
       IssueFromDate1:new FormControl(''),
       IssueToDate1:new FormControl(''),
