@@ -268,6 +268,7 @@ private getCreateModel():any{
 
         }else{
           alert(x.Message);
+          this.loanInfoForm.controls['ApplicationNo'].setValue('');
         }
       })
     }

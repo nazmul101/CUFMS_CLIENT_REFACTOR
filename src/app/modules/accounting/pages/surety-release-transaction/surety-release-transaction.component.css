@@ -8,7 +8,7 @@
   font-weight: 600;
   padding: 2px;
 }
-.buttons{
+.buttons {
   margin-left: 560px;
 }
 input {
@@ -22,7 +22,7 @@ input {
 .btn {
   padding: 4px 30px !important;
   transition: 0.7s ease-in;
-  background: #6DAD4F;
+  background: #28a745;
   color: #fff;
 }
 

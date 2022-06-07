@@ -18,7 +18,7 @@
       <div class="form-group col-md-2">
         <select
           formControlName="Collectordesc"
-          class="form-control pt-1"
+          class="form-control pt-0"
           (change)="selectChangeHandler($event)"
         >
           <option value="0">-Select-</option>
@@ -88,7 +88,7 @@
       <div class="pl-2 form-group col-md-2">
         <select
           formControlName="Division"
-          class="form-control pt-1"
+          class="form-control pt-0"
           (change)="sentDiviCode()"
         >
           <option *ngFor="let item of divisionList" [value]="item.DivisionCode">
@@ -97,11 +97,11 @@
         </select>
       </div>
 
-      <label for="inputDesc" class="ml-5 mt-1 ">District:</label>
+      <label for="inputDesc" class="ml-5 mt-1">District:</label>
       <div class="form-group col-md-2 ml-3">
         <select
           formControlName="District"
-          class="form-control pt-1"
+          class="form-control pt-0"
           (change)="getUpizila()"
         >
           <option value="0">-Select-</option>
@@ -116,7 +116,7 @@
       <div class="pl-2 form-group col-md-2">
         <select
           formControlName="UpZila"
-          class="form-control pt-1"
+          class="form-control pt-0"
           (change)="getThana()"
         >
           <option value="0">-Select-</option>
@@ -127,7 +127,7 @@
       </div>
       <label for="inputDesc" class="mt-1 ml-5">Thana:</label>
       <div class="form-group col-md-2 ml-4">
-        <select formControlName="Thana" class="form-control pt-1">
+        <select formControlName="Thana" class="form-control pt-0">
           <option value="0">-Select-</option>
           <option *ngFor="let item of thanaList" [value]="item.ThanaCode">
             {{ item.ThanaDescription }}
@@ -186,11 +186,7 @@
       <button type="button" class="btn btn_1" (click)="saveOrUpdate()">
         {{ submitButtonText }}
       </button>
-      <button
-        type="button"
-        class="btn ml-5"
-        (click)="getTableReportData()"
-      >
+      <button type="button" class="btn ml-5" (click)="getTableReportData()">
         View
       </button>
     </div>
