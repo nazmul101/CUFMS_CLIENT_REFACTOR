@@ -91,7 +91,7 @@ export class StandardAccountIntReportComponent implements OnInit {
     private loanRecoveryReportService: LoanRecoveryReportService,
     private store: Store
   ) {
-    this.reportModel.ReportName = 'CCULB_rptCSPensionDefaulterReport';
+    this.reportModel.ReportName = 'rptCsSBInterestReport';
     this.reportModel.Values = [];
   }
 
@@ -101,12 +101,6 @@ export class StandardAccountIntReportComponent implements OnInit {
     else if (urlData == 'accounting') this.module = '1';
     this.store.pipe(select(getUserInfo)).subscribe((userInfo: UserInfo) => {
       this.UserData = userInfo;
-      this.StandardAccountIntReportForm.controls['BranchNameInput'].setValue(
-        this.UserData?.UserBranchNo
-      );
-      this.StandardAccountIntReportForm.controls['BranchDdl'].setValue(
-        this.UserData?.UserBranchNo
-      );
 
       console.log('This is UserData::', this.UserData);
     });
@@ -147,17 +141,17 @@ export class StandardAccountIntReportComponent implements OnInit {
       BranchDdl: new FormControl(this.UserData?.UserBranchNo),
       AccNameInput: new FormControl(''),
       AccountDdl: new FormControl('0'),
-      CollectorChb: new FormControl('0'),
-      CollectorCodeInput: new FormControl(''),
-      CollectorCodeDdl: new FormControl('0'),
-      GroupChb: new FormControl('0'),
-      GroupNameInput: new FormControl(''),
-      AllGroupDdl: new FormControl('0'),
-      LoanInfoRb: new FormControl('0'),
-      DefaulterInputFrom: new FormControl(''),
-      DefaulterInputTo: new FormControl(''),
-      MonthDdl: new FormControl('0'),
-      YearDdl: new FormControl('0'),
+      // CollectorChb: new FormControl('0'),
+      // CollectorCodeInput: new FormControl(''),
+      // CollectorCodeDdl: new FormControl('0'),
+      // GroupChb: new FormControl('0'),
+      // GroupNameInput: new FormControl(''),
+      // AllGroupDdl: new FormControl('0'),
+      // LoanInfoRb: new FormControl('0'),
+      // DefaulterInputFrom: new FormControl(''),
+      // DefaulterInputTo: new FormControl(''),
+      // MonthDdl: new FormControl('0'),
+      // YearDdl: new FormControl('0'),
       PeriodInput: new FormControl(''),
     });
 
@@ -186,20 +180,20 @@ export class StandardAccountIntReportComponent implements OnInit {
         console.log('Year', year);
         this.currentMonth = month;
         this.currentYear = year;
-        this.monthDdl = this.selectedMonth.find((x) => x.Id == month);
-        this.yearDdl = this.selectedYear.find((x) => x.Id == year);
+        // this.monthDdl = this.selectedMonth.find((x) => x.Id == month);
+        // this.yearDdl = this.selectedYear.find((x) => x.Id == year);
 
-        console.log('SelectedMonth:', this.monthDdl.Description);
-        this.StandardAccountIntReportForm.controls['MonthDdl'].setValue(
-          this.monthDdl.Id
-        );
-        this.StandardAccountIntReportForm.controls['YearDdl'].setValue(
-          this.yearDdl.Id
-        );
+        // console.log('SelectedMonth:', this.monthDdl.Description);
+        // this.StandardAccountIntReportForm.controls['MonthDdl'].setValue(
+        //   this.monthDdl.Id
+        // );
+        // this.StandardAccountIntReportForm.controls['YearDdl'].setValue(
+        //   this.yearDdl.Id
+        // );
       });
 
-    this.StandardAccountIntReportForm.get('CollectorCodeDdl').disable();
-    this.StandardAccountIntReportForm.get('AllGroupDdl').disable();
+    // this.StandardAccountIntReportForm.get('CollectorCodeDdl').disable();
+    // this.StandardAccountIntReportForm.get('AllGroupDdl').disable();
   }
 
   public CollectorChbChange() {
@@ -316,34 +310,45 @@ export class StandardAccountIntReportComponent implements OnInit {
       alert('Please Select Account Type!');
       return;
     }
+    if (this.Grid1DataList.length == 0) {
+      alert('Calculation Not Done!');
+      return;
+    }
+    this.reportModel.ReportName = 'rptCsSBInterestDetailReport';
+    this.spinner.show();
+    this.setParameter();
+    this.displayIFrame = true;
+    console.log(this.reportModel);
+    this.aService
+      .getReportToken(this.reportModel)
+      .pipe(takeUntil(this.destroy$))
+      .subscribe(
+        (x) => {
+          this.setIframe(x);
+          this.spinner.hide();
+        },
+        (err) => {
+          this.spinner.hide();
+        }
+      );
+  };
 
-    if (
-      this.StandardAccountIntReportForm.controls['LoanInfoRb'].value == '0' &&
-      this.StandardAccountIntReportForm.controls['DefaulterInputFrom'].value ==
-        ''
-    ) {
-      alert('Please Input Defaulter No. of Period!');
+  public getReportToken2 = () => {
+    if (this.StandardAccountIntReportForm.controls['BranchDdl'].value == '0') {
+      alert('Please Select Branch!');
       return;
     }
 
-    if (
-      this.StandardAccountIntReportForm.controls['LoanInfoRb'].value == '0' &&
-      this.StandardAccountIntReportForm.controls['DefaulterInputTo'].value == ''
-    ) {
-      alert('Please Input Defaulter No. of Period!');
+    if (this.StandardAccountIntReportForm.controls['AccountDdl'].value == '0') {
+      alert('Please Select Account Type!');
       return;
     }
 
-    if (this.StandardAccountIntReportForm.controls['MonthDdl'].value == '0') {
-      alert('Please Select Month!');
+    if (this.Grid1DataList.length == 0) {
+      alert('Calculation Not Done!');
       return;
     }
-
-    if (this.StandardAccountIntReportForm.controls['YearDdl'].value == '0') {
-      alert('Please Select Year!');
-      return;
-    }
-
+    this.reportModel.ReportName = 'rptCsSBInterestReport';
     this.spinner.show();
     this.setParameter();
     this.displayIFrame = true;
@@ -371,13 +376,13 @@ export class StandardAccountIntReportComponent implements OnInit {
     var fValue = this.StandardAccountIntReportForm.value;
     this.reportModel.Values = [];
 
-    this.reportModel.Values.push(
-      new ReportKeyValue('LoanInfoRb', fValue.LoanInfoRb)
-    );
+    // this.reportModel.Values.push(
+    //   new ReportKeyValue('LoanInfoRb', fValue.LoanInfoRb)
+    // );
 
     //start Branch
     this.reportModel.Values.push(
-      new ReportKeyValue('Branch', fValue.BranchDdl)
+      new ReportKeyValue('BranchValue', fValue.BranchDdl)
     );
     this.reportModel.Values.push(
       new ReportKeyValue(
@@ -407,84 +412,28 @@ export class StandardAccountIntReportComponent implements OnInit {
 
     // end AccType
 
-    //start Collector
-    if (fValue.CollectorChb === '0') {
-      this.reportModel.Values.push(new ReportKeyValue('Collector', '0'));
-      this.reportModel.Values.push(
-        new ReportKeyValue('CollectorDesc', 'All Collector')
+    let valueCommonName1 =
+      'Interest Calculation for ' +
+      fValue.AccountDdl.toString() +
+      ' - ' +
+      this.getSelectedItemText(
+        fValue.AccountDdl,
+        this.pageLoadModel.AllAccountDropdown
       );
-    } else {
-      this.reportModel.Values.push(
-        new ReportKeyValue('Collector', fValue.CollectorCodeInput)
-      );
-      this.reportModel.Values.push(
-        new ReportKeyValue(
-          'CollectorDesc',
-          this.getSelectedItemText(
-            fValue.CollectorCodeInput,
-            this.pageLoadModel.AllCollectorDropdown
-          )
-        )
-      );
-    }
-
-    //end Collector
-
-    //start Group
-    if (fValue.GroupChb === '0') {
-      this.reportModel.Values.push(new ReportKeyValue('Group', '0'));
-      this.reportModel.Values.push(
-        new ReportKeyValue('GroupDesc', 'All Group')
-      );
-    } else {
-      this.reportModel.Values.push(
-        new ReportKeyValue('Group', fValue.GroupNameInput)
-      );
-      this.reportModel.Values.push(
-        new ReportKeyValue(
-          'GroupDesc',
-          this.getSelectedItemText(
-            fValue.GroupNameInput,
-            this.pageLoadModel.AllGroupDropdown
-          )
-        )
-      );
-    }
-
-    //end Group
-
+    let valueCommonName2 = fValue.PeriodInput.toString();
     this.reportModel.Values.push(
-      new ReportKeyValue('DefaulterInputFrom', fValue.DefaulterInputFrom)
+      new ReportKeyValue('CommonName1', valueCommonName1)
+    );
+    this.reportModel.Values.push(
+      new ReportKeyValue('CommonName2', valueCommonName2)
     );
 
-    this.reportModel.Values.push(
-      new ReportKeyValue('DefaulterInputTo', fValue.DefaulterInputTo)
-    );
-
-    this.reportModel.Values.push(
-      new ReportKeyValue('MonthDdl', fValue.MonthDdl)
-    );
-
-    this.reportModel.Values.push(new ReportKeyValue('YearDdl', fValue.YearDdl));
-
-    this.reportModel.Values.push(
-      new ReportKeyValue(
-        'AccTypeMode',
-        this.accTypeClassData.AccTypeClass.toString()
-      )
-    );
-
-    this.reportModel.Values.push(
-      new ReportKeyValue(
-        'MonthDesc',
-        this.getSelectedItemText(
-          fValue.MonthDdl,
-          this.pageLoadModel.AllMonthDropdown
-        )
-      )
-    );
-
-    console.log(this.reportModel.Values);
+    // this.reportModel.Values.push(
+    //   new ReportKeyValue(
+    //     'AccTypeMode',
+    //     this.accTypeClassData.AccTypeClass.toString()
+    //   )
+    // );
   }
 
   private setIframe = (x: any) => {
@@ -556,43 +505,6 @@ export class StandardAccountIntReportComponent implements OnInit {
     this.getGrid2InfoDetails();
     // end get period string
   }
-
-  // Gridview
-  public ShowGrid = () => {
-    if (this.StandardAccountIntReportForm.controls['AccountDdl'].value == '0') {
-      alert('Please Select Account Type!');
-      return;
-    }
-
-    if (
-      this.StandardAccountIntReportForm.controls['LoanInfoRb'].value == '0' &&
-      this.StandardAccountIntReportForm.controls['DefaulterInputFrom'].value ==
-        ''
-    ) {
-      alert('Please Input Defaulter No. of Period!');
-      return;
-    }
-
-    if (
-      this.StandardAccountIntReportForm.controls['LoanInfoRb'].value == '0' &&
-      this.StandardAccountIntReportForm.controls['DefaulterInputTo'].value == ''
-    ) {
-      alert('Please Input Defaulter No. of Period!');
-      return;
-    }
-
-    if (this.StandardAccountIntReportForm.controls['MonthDdl'].value == '0') {
-      alert('Please Select Month!');
-      return;
-    }
-
-    if (this.StandardAccountIntReportForm.controls['YearDdl'].value == '0') {
-      alert('Please Select Year!');
-      return;
-    }
-    this.showGrid1 = true;
-    this.getGrid1InfoDetails();
-  };
 
   // Grid1 Info table data
   getGrid1InfoDetails = () => {
