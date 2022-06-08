@@ -1,34 +1,12 @@
 <app-accounting-wrapper>
   <form [formGroup]="greetingSMSForm">
     <div class="mx-auto border col-md-7">
-      <p class="bg-dark title">Account Ledger Balance SMS Service</p>
-      <div class="form-row ml-0 mt-2 col-md-11">
-        <input
-          type="checkbox"
-          class="ml-3 pl-5 mt-1"
-          checked
-          (change)="changeCheckCollector()"
-        />
-        <label class="col-md-3 pr-0">Collector Code:</label>
-        <div class="form-group col-md-8 d-flex mt-0 pt-0">
-          <input
-            type="text"
-            formControlName="CollectorCode"
-            (change)="collectorCodeChange()"
-            appOnlyNumberWithoutDecimal
-            class="form-control mt-0 pt-0"
-          />
-          <select
-            class="form-control pt-0 ml-2 col-md-7"
-            (change)="collectorCodeChange()"
-            formControlName="CollectorCode"
-          >
-            <option value="0">-Select-</option>
-            <option *ngFor="let item of collectorCodeList" [value]="item.Id">
-              {{ item.Description }}
-            </option>
-          </select>
-        </div>
+      <p class="bg-dark title">Member's Greeting SMS Service -</p>
+      <div>
+        <label>Compose Sms: [Valid Max. 160 Character's]</label>
+      </div>
+      <div>
+        <label>Sms Port :</label>
       </div>
       <div class="form-row ml-0 mt-2 col-md-11">
         <input
@@ -36,28 +14,30 @@
           class="ml-3 pl-5 mt-1"
           checked
           (change)="changeCheckCollector()"
+
         />
         <label class="col-md-3 pr-0">Collector Code:</label>
         <div class="form-group col-md-8 d-flex mt-0 pt-0">
           <input
             type="text"
             formControlName="CollectorCode"
-            (change)="collectorCodeChange()"
             appOnlyNumberWithoutDecimal
             class="form-control mt-0 pt-0"
+            (focusout)="CollectorCodeChange()"
           />
           <select
             class="form-control pt-0 ml-2 col-md-7"
-            (change)="collectorCodeChange()"
-            formControlName="CollectorCode"
+            formControlName="CollectorCodeDDL"
+            (change)="CollectorCodeDDLChange()"
           >
             <option value="0">-Select-</option>
-            <option *ngFor="let item of collectorCodeList" [value]="item.Id">
+            <option *ngFor="let item of  pageLoadData.CollectorList" [value]="item.Id">
               {{ item.Description }}
             </option>
           </select>
         </div>
       </div>
+
       <div class="form-row ml-0 mt-2 col-md-11">
         <input
           type="checkbox"
@@ -70,21 +50,125 @@
           <input
             type="text"
             formControlName="GroupName"
-            (change)="groupCodeChange()"
             appOnlyNumberWithoutDecimal
             class="form-control mt-0 pt-0"
+            (focusout)="GroupCodeChange()"
           />
           <select
             class="form-control pt-0 ml-2 col-md-7"
-            (change)="groupCodeChange()"
-            formControlName="GroupName"
+            formControlName="GroupNameDDL"
+            (change)="  GroupCodeDDLChange()"
           >
             <option value="0">-Select-</option>
-            <option *ngFor="let item of groupNameList" [value]="item.Id">
+            <option *ngFor="let item of  pageLoadData.GroupNameList"  [value]="item.Id">
+
               {{ item.Description }}
             </option>
           </select>
         </div>
+      </div>
+
+      <div class="form-row ml-0 mt-2 col-md-12">
+        <div class="col-md-1 mt-2">
+          <input
+            checked
+            type="radio"
+            value="0"
+            name="GreetingsRb"
+            formControlName="GreetingsRb"
+          />
+        </div>
+
+        <label class="col-md-3 col-form-label">General Greetings</label>
+
+        <div class="col-md-1 mt-2">
+          <input
+            type="radio"
+            value="1"
+            name="GreetingsRb"
+            formControlName="GreetingsRb"
+          />
+        </div>
+
+        <label class="col-md-3 col-form-label">BirthDay Greetings</label>
+
+        <div class="col-md-1 mt-2">
+          <input
+            type="radio"
+            value="2"
+            name="GreetingsRb"
+            formControlName="GreetingsRb"
+          />
+        </div>
+
+        <label class="col-md-3 col-form-label">Anniversary Greetings</label>
+      </div>
+
+      <div class="form-row ml-0 mt-2 col-md-12">
+        <div class="col-md-3"></div>
+        <div class="col-md-8">
+          <textarea id="boxarea"></textarea>
+        </div>
+      </div>
+
+
+
+
+
+
+
+      <span *ngIf="SHowGrid">
+        <div
+          class="mx-auto mt-1 col-md-12 set-height"
+        >
+          <table id="Data">
+            <tr>
+              <th>Select</th>
+              <th>MemberNo</th>
+              <th>MemberName</th>
+              <th>MobileNo</th>
+              <th>SelectFlag</th>
+            </tr>
+            <tr *ngFor="let item of GridData; let i = index">
+              <td class="text-center">
+                <input
+                  type="checkbox"
+                />
+              </td>
+              <td>
+                {{ item.MemberNo }}
+              </td>
+              <td>
+                {{ item.MemberName }}
+              </td>
+              <td>
+                {{ item.MobileNo }}
+              </td>
+              <td>
+                {{ item.SelectFlag }}
+              </td>
+            </tr>
+          </table>
+        </div>
+      </span>
+
+
+
+      <div class="buttons mt-3 mb-2">
+        <button
+          type="button"
+          class="btn btn-success"
+          style="margin-left: 230px"
+          (click)="GenerateSms()"
+        >
+          Generate SMS
+        </button>
+        <button type="button" class="btn btn-info" style="margin-left: 20px">
+          Save SMS
+        </button>
+        <button type="button" class="btn btn-success" style="margin-left: 20px">
+          Send SMS
+        </button>
       </div>
     </div>
   </form>
