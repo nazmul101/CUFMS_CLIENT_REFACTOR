@@ -29,10 +29,11 @@ input {
   background: #0069aa;
   color: #fff;
 }
-.btn .btn_1{
+
+.btn_1{
   padding: 4px 30px !important;
   transition: 0.7s ease-in;
-  background: #6DAD4F !important;
+  background: #28A745 !important;
   color: #fff;
 }
 

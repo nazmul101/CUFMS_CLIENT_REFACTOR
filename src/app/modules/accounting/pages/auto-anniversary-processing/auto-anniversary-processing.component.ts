@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { FormControl, FormGroup } from '@angular/forms';
+import { FormControl, FormGroup, Validators } from '@angular/forms';
 import { ToastrService } from 'ngx-toastr';
 import { NgxSpinnerService } from 'ngx-spinner';
 import { first, takeUntil } from 'rxjs/operators';
@@ -57,7 +57,7 @@ export class AutoAnniversaryProcessingComponent implements OnInit {
 
   private initializeForm() {
     this.AutoAnniversaryProcessForm = new FormGroup({
-      SelectedAccountType: new FormControl('0'),
+      SelectedAccountType: new FormControl('0',[Validators.required]),
       VoucherNo: new FormControl(''),
     });
     this.CalculateBtnShow = false;
@@ -145,6 +145,10 @@ export class AutoAnniversaryProcessingComponent implements OnInit {
   };
 
   Calculate() {
+    if(this.AutoAnniversaryProcessForm.invalid){
+      alert("Please input the value")
+      return;
+    }
     this.spinner.show();
     this.autoAnniversaryService
       .Calculate(+this.accInfoList.AccType, +this.accInfoList.AccTypeClass)

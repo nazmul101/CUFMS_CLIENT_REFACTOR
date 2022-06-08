@@ -11,13 +11,13 @@
   background: #0069aa;
   color: #fff;
 }
-.buttons{
+.buttons {
   margin-left: 220px;
 }
 .buttons .btn_1 {
   padding: 4px 30px !important;
   transition: 0.7s ease-in;
-  background: #6dad4f;
+  background: #28a745;
   color: #fff;
 }
 

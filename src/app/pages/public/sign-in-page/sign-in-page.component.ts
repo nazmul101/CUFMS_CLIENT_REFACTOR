@@ -52,7 +52,6 @@ export class SignInPageComponent implements OnInit {
         this.router.navigate([this.returnUrl]);
       },
       (err) => {
-        console.log(err);
         this.toastr.error('Wrong username or password !', 'Warning');
         this.spinner.hide();
       }

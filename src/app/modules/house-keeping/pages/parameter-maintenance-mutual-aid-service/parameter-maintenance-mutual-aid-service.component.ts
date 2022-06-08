@@ -79,7 +79,7 @@ export class ParameterMaintenanceMutualAidServiceComponent implements OnInit {
                 this.ngOnInit();
                 alert('Data Submitted Successfully.!');
               } else {
-                this.toastr.error("Error Data didn't submitted!", 'Error');
+                alert("Error Data didn't submitted!");
               }
               this.spinner.hide();
             },
@@ -114,7 +114,7 @@ export class ParameterMaintenanceMutualAidServiceComponent implements OnInit {
               x.MutualAidFixBalance
             );
           } else {
-            this.toastr.error(x.Message, 'Error');
+            alert(x.Message);
             this.MutualAidServiceForm.controls['AccTypeCode'].setValue('');
             this.MutualAidServiceForm.controls['AccType'].setValue(0);
             this.MutualAidServiceForm.controls['MutualAidMinBalance'].setValue(
