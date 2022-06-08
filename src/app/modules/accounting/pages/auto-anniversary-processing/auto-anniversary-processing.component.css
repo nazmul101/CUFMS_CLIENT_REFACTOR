@@ -14,24 +14,19 @@ input {
 }
 
 .buttons {
-  margin-left: 118px;
+  margin-left: 110px;
   margin-top: 8px;
 }
 
 .btn {
   padding: 4px 35px !important;
   transition: 0.7s ease-in;
-  background: #0069aa;
+  /* background: #0069aa; */
   color: #fff;
   margin-left: 10px;
   margin-bottom: 10px;
 }
-.buttons .btn_1 {
-  padding: 4px 35px !important;
-  transition: 0.7s ease-in;
-  background: #6dad4f;
-  color: #fff;
-}
+
 
 .btn:focus {
   outline: none !important;
@@ -44,7 +39,7 @@ button#btn1 {
   transition: 0.7s ease-in;
   padding: 6px 23px !important;
   border-radius: 0.25rem !important;
-  text-align: center;
+  
 }
 button#btn2 {
   margin-left: 1rem !important;

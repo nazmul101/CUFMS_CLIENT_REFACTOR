@@ -3,8 +3,8 @@
         <div class="mx-auto border col-md-6">
             <p class="mt-1 bg-dark title">Auto Anniversary Processing</p>
             <div class="form-row">
-                <label class="col-md-2 col-form-label">Account Type:</label>
-                <div class="form-group col-md-10">
+                <label class="col-md-2 col-form-label">Account Type:<span class="text-danger">*</span></label>
+                <div class="form-group col-md-7">
                     <select formControlName="SelectedAccountType" (change)="selectAccountTypeChangeHandler($event)"
                         class="form-control pt-0">
                         <option value="0">-Select-</option>
@@ -17,20 +17,20 @@
 
             <div class="form-row">
                 <label class="col-md-2 col-form-label">Voucher No:</label>
-                <div class="form-group col-md-5">
+                <div class="form-group col-md-7">
                     <input type="text" class="form-control" id="VoucherNo" formControlName="VoucherNo"
                         name="VoucherNo" />
                 </div>
             </div>
 
             <div class="buttons col-md-11">
-                <button type="button" class="btn-success" id="btn1" *ngIf="accInfoList.ShowCalculateBtn"
+                <button type="button" class="btn btn-success" id="btn1" *ngIf="accInfoList.ShowCalculateBtn"
                     (click)="Calculate()">Calculate</button>
-                <button type="button" class="btn-success" id="btn1" *ngIf="accInfoList.ShowPostBtn"
+                <button type="button" class="btn btn-info" id="btn1" *ngIf="accInfoList.ShowPostBtn"
                     (click)="Post()">Post</button>
-                <button type="button" class="btn-success" id="btn1" *ngIf="accInfoList.ShowReverseBtn"
+                <button type="button" class="btn btn-danger" id="btn1" *ngIf="accInfoList.ShowReverseBtn"
                     (click)="Reverse()">Reverse</button>
-                <button type="button" class="btn-success" id="btn2" *ngIf="accInfoList.ShowPrintBtn"
+                <button type="button" class="btn btn-primary" id="btn2" *ngIf="accInfoList.ShowPrintBtn"
                     (click)="getReportToken()">Print</button>
 
             </div>

@@ -13,7 +13,7 @@
           />
         </div>
         <div class="form-group col-md-7">
-          <select formControlName="BranchNo" class="form-control" disabled>
+          <select formControlName="BranchNo" class="form-control pt-0" disabled>
             <option value="0">-Select-</option>
             <option
               *ngFor="let item of inputHelpData.BranchList"
@@ -41,7 +41,7 @@
         <div class="form-group col-md-3">
           <select
             formControlName="AccountTypeId"
-            class="form-control"
+            class="form-control pt-0"
             (change)="
               onAccountTypeChange(AutoManualTransferForm.value.AccountTypeId)
             "
@@ -85,7 +85,7 @@
         </div>
         <label class="col-md-2 col-form-label">Amount Type:</label>
         <div class="col-md-2">
-          <select formControlName="AmountTypeId" class="form-control">
+          <select formControlName="AmountTypeId" class="form-control pt-0">
             <option
               *ngFor="let item of inputHelpData.AmountTypeList"
               [value]="item.Id"
@@ -110,7 +110,7 @@
           <input type="text" class="form-control" formControlName="AccountNo" disabled/>
         </div>
         <div class="form-group col-md-3">
-          <select formControlName="SelectedAccountNo" class="form-control" (change)="onAccountNoChange(AutoManualTransferForm.value.SelectedAccountNo)">
+          <select formControlName="SelectedAccountNo" class="form-control pt-0" (change)="onAccountNoChange(AutoManualTransferForm.value.SelectedAccountNo)">
             <option value="0">-Select-</option>
             <option
               *ngFor="let item of MemberDetails.AccList"
@@ -136,11 +136,11 @@
         <button type="button" class="btn btn-success ml-2" (click)="UpdateMemberList()">Update</button>
       </div>
     </div>
-    <div class="mx-auto mt-1 border col-md-9">
+    <div class="mx-auto mt-1 border col-md-9 pt-1">
       <div class="form-row">
         <label class="col-md-2 col-form-label">Transaction:</label>
         <div class="form-group col-md-6">
-          <select formControlName="TransactionId" class="form-control">
+          <select formControlName="TransactionId" class="form-control pt-0">
             <option
               *ngFor="let item of inputHelpData.DebitCreditList"
               [value]="item.Id"
@@ -170,7 +170,7 @@
           >Deduct Account Balance < Trn.Amount:</label
         >
         <div class="col-md-2">
-          <select formControlName="Deduct" class="form-control">
+          <select formControlName="Deduct" class="form-control pt-0">
             <option
               *ngFor="let item of inputHelpData.ManualYesNoList"
               [value]="item.Id"

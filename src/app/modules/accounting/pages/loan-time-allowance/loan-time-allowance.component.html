@@ -1,12 +1,12 @@
 <app-accounting-wrapper>
     
     <form [formGroup]="timeAllowenceForm">
-        <div class="mx-auto border col-md-8 main-container">
+        <div class="mx-auto border col-md-8">
             <p class="mt-1 bg-dark title">
                 Time Allotment</p>
             <div class="form-row ml-0 mt-2 mx-auto">
                 <span class="col-md-2"></span>
-                <label class="col-md-2 ml-3 pl-5 pr-0">Member No:</label>
+                <label class="col-md-2 ml-3 pl-5 pr-0">Member No:<span class="text-danger">*</span></label>
                 <div class="form-group ml-3 pl-3 col-md-3 mt-0 pt-0">
                     <input type="text" formControlName="MemberNo"  class="form-control mt-0 pt-0" id="TrnCode" (change)="memberNoChange()"
                         name="TrnCode">
@@ -15,10 +15,10 @@
                     <label > {{memberName}} </label>
                 </div>
             </div>
-            <div class="buttons col-md-4 mt-3 mx-auto">
+            <div class="buttons col-md-3 mt-3 mx-auto mb-2">
                 <!-- (click)="submitData()" -->
-                <button type="button" class="btn" (click)="submitButtonClick()">Submit</button>
-                <button type="button"  class="btn ml-5">Exit</button>
+                <button type="button" class="btn btn_1" (click)="submitButtonClick()">Submit</button>
+                <!-- <button type="button"  class="btn ml-5">Exit</button> -->
             </div>
         </div>
         <div class="mx-auto mt-2 border col-md-11 main-container">
@@ -167,7 +167,7 @@
             </table>
             <div class="buttons col-md-4 mt-3 mx-auto">
                 <!-- (click)="submitData()" -->
-                <button type="button" class="btn ml-5" (click)="updateData()">Update</button>
+                <button type="button" class="btn btn_1 ml-5" (click)="updateData()">Update</button>
                 <button type="button" class="btn ml-5">Return Schedule</button>
             </div>
 

@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { FormControl, FormGroup } from '@angular/forms';
+import { FormControl, FormGroup, Validators } from '@angular/forms';
 import { ToastrService } from 'ngx-toastr';
 import { NgxSpinnerService } from 'ngx-spinner';
 import { first, takeUntil } from 'rxjs/operators';
@@ -55,7 +55,7 @@ export class AutoRenewalProcessComponent implements OnInit {
 
   private initializeForm() {
     this.AutoRenewalProcessForm = new FormGroup({
-      AccountType: new FormControl(''),
+      AccountType: new FormControl('',[Validators.required]),
       SelectedAccountType: new FormControl('0'),
       GLDebitCodeType: new FormControl(''),
       GLDebitCode: new FormControl(''),
@@ -136,6 +136,10 @@ export class AutoRenewalProcessComponent implements OnInit {
   };
 
   CalculateHandler = () => {
+    if(this.AutoRenewalProcessForm.invalid){
+      alert("Please Input the value");
+      return;
+    }
     this.spinner.show();
     this.AccountingService.getAutoRenewalList(+this.AccTypeClass, +this.AccType)
       .pipe(first())
@@ -268,6 +272,10 @@ export class AutoRenewalProcessComponent implements OnInit {
   };
 
   public getReportToken = () => {
+    if(this.AutoRenewalProcessForm.invalid){
+      alert("Please Input the value")
+      return;
+    }
     this.spinner.show();
     this.setParameter();
     this.displayIFrame = true;
