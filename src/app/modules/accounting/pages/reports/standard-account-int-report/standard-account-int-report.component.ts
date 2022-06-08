@@ -141,17 +141,7 @@ export class StandardAccountIntReportComponent implements OnInit {
       BranchDdl: new FormControl(this.UserData?.UserBranchNo),
       AccNameInput: new FormControl(''),
       AccountDdl: new FormControl('0'),
-      // CollectorChb: new FormControl('0'),
-      // CollectorCodeInput: new FormControl(''),
-      // CollectorCodeDdl: new FormControl('0'),
-      // GroupChb: new FormControl('0'),
-      // GroupNameInput: new FormControl(''),
-      // AllGroupDdl: new FormControl('0'),
-      // LoanInfoRb: new FormControl('0'),
-      // DefaulterInputFrom: new FormControl(''),
-      // DefaulterInputTo: new FormControl(''),
-      // MonthDdl: new FormControl('0'),
-      // YearDdl: new FormControl('0'),
+      
       PeriodInput: new FormControl(''),
     });
 

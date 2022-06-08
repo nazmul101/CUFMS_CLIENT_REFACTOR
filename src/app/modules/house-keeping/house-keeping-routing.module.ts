@@ -39,7 +39,7 @@ import { FieldsSetupMaintenanceComponent } from './pages/fields-setup-maintenanc
 import { AccountOpenControlMaintenanceComponent } from './pages/account-open-control-maintenance/account-open-control-maintenance.component';
 import { ParameterControlMaintenanceComponent } from './pages/parameter-control-maintenance/parameter-control-maintenance.component';
 import { TransactionCodeMaintenanceComponent } from './pages/transaction-code-maintenance/transaction-code-maintenance.component';
-import { ParameterMaintenanceCustomerServiceComponent } from './pages/parameter-maintenance-customer-service/parameter-maintenance-customer-service.component'
+import { ParameterMaintenanceCustomerServiceComponent } from './pages/parameter-maintenance-customer-service/parameter-maintenance-customer-service.component';
 import { ParameterMaintenanceLoanSuretyComponent } from './pages/parameter-maintenance-loan-surety/parameter-maintenance-loan-surety.component';
 import { ParameterMaintenanceMutualAidServiceComponent } from './pages/parameter-maintenance-mutual-aid-service/parameter-maintenance-mutual-aid-service.component';
 import { ParameterMaintenanceSmsControlComponent } from './pages/parameter-maintenance-sms-control/parameter-maintenance-sms-control.component';
@@ -58,6 +58,7 @@ import { CreateLogoImageComponent } from './pages/create-logo-image/create-logo-
 import { RestoreDatabaseComponent } from './pages/restore-database/restore-database.component';
 import { MigrateOldUserComponent } from './pages/migrate-old-user/migrate-old-user.component';
 import { PersonnalLedgerReportControlComponent } from './pages/personnal-ledger-report-control/personnal-ledger-report-control.component';
+import { ResetUnitDayEndConfirmationComponent } from './pages/reset-unit-day-end-confirmation/reset-unit-day-end-confirmation.component';
 import { SmsConfigurationComponent } from './pages/sms-configuration/sms-configuration.component';
 
 const routes: Routes = [
@@ -163,57 +164,63 @@ const routes: Routes = [
     component: TransactionCodeMaintenanceComponent,
   },
   {
-    path:'parameter-maintenance---customer-service',
+    path: 'parameter-maintenance---customer-service',
     component: ParameterMaintenanceCustomerServiceComponent,
   },
   {
-    path:'parameter-maintenance---loan-surety',
+    path: 'parameter-maintenance---loan-surety',
     component: ParameterMaintenanceLoanSuretyComponent,
   },
   {
-    path:'parameter-maintenance---mutual-aid-service',
+    path: 'parameter-maintenance---mutual-aid-service',
     component: ParameterMaintenanceMutualAidServiceComponent,
   },
   {
-    path:'parameter-maintenance---sms-control',
+    path: 'parameter-maintenance---sms-control',
     component: ParameterMaintenanceSmsControlComponent,
   },
   {
-    path:'parameter-maintenance---interest-cal.',
-    component:ParameterMaintenanceInterestCalculationComponent,
+    path: 'parameter-maintenance---interest-cal.',
+    component: ParameterMaintenanceInterestCalculationComponent,
   },
   {
-    path:'parameter-maintenance---dividend-cal.',
-    component:ParameterMaintenanceDividendCalculationComponent,
+    path: 'parameter-maintenance---dividend-cal.',
+    component: ParameterMaintenanceDividendCalculationComponent,
   },
   {
-    path:'parameter-maintenance---rebate-cal.',
-    component:ParameterMaintenanceRebateCalculationComponent,
+    path: 'parameter-maintenance---rebate-cal.',
+    component: ParameterMaintenanceRebateCalculationComponent,
   },
-  {path:'holidaytype-maintenance',component:HolidayTypeComponent},
+  { path: 'holidaytype-maintenance', component: HolidayTypeComponent },
   {
-    path:'others-a-c-cash-collection-report-control',
-    component:OthersACCashCollectionReportControlComponent,
-  },
-  {
-    path:'sms-massage-maintenance-control',
-    component:SmsMassageMaintenanceControlComponent,
+    path: 'others-a-c-cash-collection-report-control',
+    component: OthersACCashCollectionReportControlComponent,
   },
   {
-    path:'voucher-signature-maintenance-control',
-    component:VoucherSignatureMaintenanceControlComponent,
+    path: 'sms-massage-maintenance-control',
+    component: SmsMassageMaintenanceControlComponent,
   },
   {
-    path:'personnal-ledger-report-control',
-    component:PersonnalLedgerReportControlComponent,
+    path: 'voucher-signature-maintenance-control',
+    component: VoucherSignatureMaintenanceControlComponent,
   },
-  {path:'weekly-holiday-maintenance',component:WeeklyHolidayComponent},
-  {path:'national-holiday-maintenance',component:NationalHolidayComponent},
-  {path:'auto-voucher-print-control',component:AutoVoucherPrintComponent},
-  {path:'master-transaction-control-setup',component:MasterTransactionControlComponent},
-  {path:'create-logo-image', component:CreateLogoImageComponent},
-  {path:'sms-configuration', component:SmsConfigurationComponent},
-  
+  {
+    path: 'personnal-ledger-report-control',
+    component: PersonnalLedgerReportControlComponent,
+  },
+  { path: 'weekly-holiday-maintenance', component: WeeklyHolidayComponent },
+  { path: 'national-holiday-maintenance', component: NationalHolidayComponent },
+  { path: 'auto-voucher-print-control', component: AutoVoucherPrintComponent },
+  {
+    path: 'master-transaction-control-setup',
+    component: MasterTransactionControlComponent,
+  },
+  { path: 'create-logo-image', component: CreateLogoImageComponent },
+  {
+    path: 'reset-unit-day-end-confirmation',
+    component: ResetUnitDayEndConfirmationComponent,
+  },
+  { path: 'sms-configuration', component: SmsConfigurationComponent },
 ];
 
 @NgModule({
