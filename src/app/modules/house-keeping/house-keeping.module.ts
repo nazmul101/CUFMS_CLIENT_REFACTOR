@@ -64,7 +64,7 @@ import { RestoreDatabaseComponent } from './pages/restore-database/restore-datab
 import { MigrateOldUserComponent } from './pages/migrate-old-user/migrate-old-user.component';
 import { PersonnalLedgerReportControlComponent } from './pages/personnal-ledger-report-control/personnal-ledger-report-control.component';
 import { ResetUnitDayEndConfirmationComponent } from './pages/reset-unit-day-end-confirmation/reset-unit-day-end-confirmation.component';
-
+import { SmsConfigurationComponent } from './pages/sms-configuration/sms-configuration.component';
 
 @NgModule({
   declarations: [
@@ -124,7 +124,8 @@ import { ResetUnitDayEndConfirmationComponent } from './pages/reset-unit-day-end
     RestoreDatabaseComponent,
     MigrateOldUserComponent,
     PersonnalLedgerReportControlComponent,
-    ResetUnitDayEndConfirmationComponent
+    ResetUnitDayEndConfirmationComponent,
+    SmsConfigurationComponent,
   ],
   imports: [
     CommonModule,

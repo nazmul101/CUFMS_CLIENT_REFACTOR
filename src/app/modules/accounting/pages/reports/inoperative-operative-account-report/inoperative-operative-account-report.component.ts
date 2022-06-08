@@ -98,12 +98,12 @@ export class InoperativeOperativeAccountReportComponent implements OnInit {
       .subscribe((data: any) => {
         this.pageLoadModel = data;
         this.InoperativeOperativeForm.controls['IssueFromDate'].setValue(
-          this.pageLoadModel.FromDate
+          this.pageLoadModel.FDateMemStatReport
         );
         this.InoperativeOperativeForm.controls['IssueToDate'].setValue(
           this.pageLoadModel.ToDate
         );
-        this.storefDate = this.pageLoadModel.FromDate;
+        this.storefDate = this.pageLoadModel.FDateMemStatReport;
         this.storetDate = this.pageLoadModel.ToDate; 
       });
 

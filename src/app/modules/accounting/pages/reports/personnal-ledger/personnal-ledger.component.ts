@@ -102,13 +102,14 @@ export class PersonnalLedgerComponent implements OnInit {
         this.pageLoadModel = data;
         console.log('AllData:', this.pageLoadModel);
         this.PersonalLedgerForm.controls['IssueFromDate'].setValue(
-          this.pageLoadModel.FromDate
+          this.pageLoadModel.FDateMemStatReport
         );
         this.PersonalLedgerForm.controls['IssueToDate'].setValue(
           this.pageLoadModel.ToDate
         );
 
-        this.storefDate = this.pageLoadModel.FromDate;
+        console.log("this is start dtae", this.pageLoadModel.FDateMemStatReport)
+        this.storefDate = this.pageLoadModel.FDateMemStatReport;
         this.storetDate = this.pageLoadModel.ToDate;
       });
   }
@@ -207,7 +208,7 @@ export class PersonnalLedgerComponent implements OnInit {
       this.notCheckedFilterArray.length == 0 &&
       this.checkedFilterArray.length == 0
     ) {
-      this.toastr.warning('There is no Data in the Array!!!');
+      alert('There is no Data in the Array!!!');
       this.spinner.hide();
       return;
     }
@@ -215,7 +216,7 @@ export class PersonnalLedgerComponent implements OnInit {
       this.notCheckedFilterArray.length > 3 ||
       this.checkedFilterArray.length > 3
     ) {
-      this.toastr.warning('You Cannot Select More Than Three!!!');
+      alert('You Cannot Select More Than Three!!!');
       this.spinner.hide();
       return;
     }

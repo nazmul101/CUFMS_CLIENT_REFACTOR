@@ -5,7 +5,7 @@
             Transaction Pay Type Maintenance</p>
         <div class="form-row ml-2 mt-2">
             <label class="col-md-3">Account Type Class:</label>
-            <div class="form-group col-md-4">
+            <div class="form-group col-md-6">
                 <select (change)="selectChangeHandlerAccTypeCode($event)" formControlName="selectAccTypeCode" class="form-control  mt-0 pt-0">
                     <option value="0" class="mt-0 pt-0" selected>-Select-</option>
                     <option *ngFor="let item of dataAccountTypeCode" [value]="item.Id"  class="mt-0 pt-0"> {{item.Description}}
@@ -15,7 +15,7 @@
         </div>
         <div class="form-row ml-2 ">
             <label class="col-md-3">Pay Type:</label>
-            <div class="form-group col-md-4   mt-0 pt-0">
+            <div class="form-group col-md-2   mt-0 pt-0">
                 <input type="text" (focusout)="changeSelectValue($event)"  class="form-control mt-0 pt-0" id="PayTypeCode"
                     formControlName="PayTypeCode" name="PayTypeCode">
             </div>
@@ -35,7 +35,7 @@
         </div>
         <div class="form-row ml-2">
             <label class="col-md-3">Pay Mode:</label>
-            <div class="form-group col-md-4">
+            <div class="form-group col-md-6">
                 <select formControlName="PayMode" class="form-control  mt-0 pt-0">
                     <option value="" class="mt-0 pt-0">-Select-</option>
                     <option value="0" class="mt-0 pt-0">No</option>
@@ -44,8 +44,8 @@
             </div>
         </div>
         <div class="buttons col-md-6  mx-auto"> 
-            <button *ngIf="showSubmit" (click)="insertData()" type="button" class="btn">Submit</button>
-            <button *ngIf="showUpdate" (click)="updateData()" type="button"  class="btn">Update</button>
+            <button *ngIf="showSubmit" (click)="insertData()" type="button" class="btn btn-success">Submit</button>
+            <button *ngIf="showUpdate" (click)="updateData()" type="button"  class="btn btn_1">Update</button>
             <button (click)="getTableReportData()"  class="ml-5 btn">View</button>
         </div>
     </form>

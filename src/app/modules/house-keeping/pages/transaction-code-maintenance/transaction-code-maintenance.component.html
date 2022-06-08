@@ -4,7 +4,7 @@
             Transaction Code Maintenance</p>
         <div class="form-row  mt-2">
             <label class="col-md-2">Transaction Code:<span class="text-danger">*</span></label>
-            <div class="form-group col-md-4 ">
+            <div class="form-group col-md-3 ">
                 <input type="text" (focusout)="changeSelectValue($event)" class="form-control mt-0 pt-0" id="TrnCode" formControlName="TrnCode" name="TrnCode" required>
             </div>
             <div class="form-group col-md-4">
@@ -17,7 +17,7 @@
         </div>
         <div class="form-row  mt-2">
             <label for="inputDesc" class="col-md-2">Description:<span class="text-danger">*</span></label>
-            <div class="form-group col-md-6">
+            <div class="form-group col-md-7">
                 <input type="text" formControlName="TrnDescription" class="form-control mt-0 pt-0" id="inputDesc" required>
                 <div *ngIf="TransactionCodeForm.controls['TrnDescription'].invalid && TransactionCodeForm.controls['TrnDescription'].touched" class="text-danger ml-4">Required*</div>
 
@@ -25,14 +25,14 @@
         </div>
         <div class="form-row  mt-2">
             <label for="inputDesc" class="col-md-2">Account Type:</label>
-            <div class="form-group col-md-6 ">
+            <div class="form-group col-md-7 ">
                 <input type="text" formControlName="AccType" name="AccType" class="form-control mt-0 pt-0" id="inputDesc" required>
             </div>
         </div>
         <div class="buttons">
-            <button *ngIf="submitOk" type="button" (click)="insertData()" class="btn">Submit</button>
-            <button *ngIf="updateOk" type="button" (click)="updateData()" class="btn">Update</button>
-            <button (click)="getTableReportData()" class="ml-5 btn">View</button>
+            <button *ngIf="submitOk" type="button" (click)="insertData()" class="btn btn-success">Submit</button>
+            <button *ngIf="updateOk" type="button" (click)="updateData()" class="btn btn-success">Update</button>
+            <button (click)="getTableReportData()" class="ml-5 btn btn_1">View</button>
         </div>
     </form>
 

@@ -3,12 +3,12 @@
         <p class="bg-dark title">Loan Reject Code Maintenance</p>
         <div class="form-row">
             <label for="inputProCode">Loan Reject Code:</label>
-            <div class="form-group col-md-4 pl-2">
+            <div class="form-group col-md-3 pl-2">
                 <input type="text" (focusout)="changeSelectValue($event)" class="form-control" id="LRejectCode"
                     formControlName="LRejectCode" name="LRejectCode">
             </div>
-            <div class="form-group col-md-4">
-                <select formControlName="selectedOptionCode" (change)="selectChangeHandler($event)" class="form-control pt-1">
+            <div class="form-group col-md-5">
+                <select formControlName="selectedOptionCode" (change)="selectChangeHandler($event)" class="form-control pt-0">
                     <option value="0">-Select-</option>
                     <option *ngFor="let item of dataList" [value]="item.LRejectCode">{{item.LRejectDescription}}
                     </option>
@@ -17,15 +17,15 @@
         </div>
         <div class="form-row">
             <label for="inputDesc">Note Description:</label><span class="text-danger">*</span>
-            <div class="form-group col-md-6">
+            <div class="form-group col-md-8">
                 <textarea formControlName="LRejectDescription" class="form-control" id="inputDesc"></textarea>
                 <div *ngIf="RejectedCodeForm.controls['LRejectDescription'].invalid && RejectedCodeForm.controls['LRejectDescription'].touched" class="text-danger ml-4">Required*</div>
 
             </div>
         </div>
         <div class="buttons">
-            <button type="button" (click)="saveOrUpdate()" class="btn">{{submitButtonText}}</button>
-            <button (click)="getTableReportData()" class="ml-5 btn">View</button>
+            <button type="button" (click)="saveOrUpdate()" class="btn btn-success">{{submitButtonText}}</button>
+            <button (click)="getTableReportData()" class="ml-5 btn btn_1">View</button>
         </div>
     </form>
     

@@ -8,5 +8,6 @@ export class VoterIdListPageLoadModel{
     FromDate: string = '';
     ToDate: string = '';
     ProcDate:string='';
+    FDateMemStatReport: string ="";
 
 }

@@ -7,7 +7,7 @@
                 <input type="text" (focusout)="changeSelectValue($event)" class="form-control" id="GlCashCode" formControlName="GLCashCode" name="GlCashCode">
             </div>
             <div class="form-group col-md-4">
-                <select formControlName="selectedOptionCode"  (change)="selectChangeHandler($event)" id="select" class="form-control pt-1">
+                <select formControlName="selectedOptionCode"  (change)="selectChangeHandler($event)" id="select" class="form-control pt-0">
                     <option value="0">-Select-</option>
                     <option *ngFor="let item of glcashcodelist" [value]="item.Id">{{item.Description}}
                     </option>
@@ -16,21 +16,21 @@
         </div>
         <div class="form-row">
             <label>Record Type:<span class="text-danger">*</span></label>
-            <div class="form-group col-md-4 marginLeft__20">
+            <div class="form-group col-md-8 marginLeft__20">
                 <input type="text" (focusout)="changeRecordValue($event)" class="form-control" id="RecType" formControlName="RecType" name="RecType" >
             </div>
         </div>
         <div class="form-row">
             <label>Last Record No:</label>
-            <div class="form-group col-md-4 ">
+            <div class="form-group col-md-8 ">
                 <input type="text" class="form-control" id="RecLastNo" formControlName="RecLastNo"
                     name="RecLastNo" >
             </div>
         </div>
         <div class="buttons col-md-11">
-            <button type="button" (click)="InsertData()" class="btn ml-3">Submit</button>
-            <button type="button" (click)="UpdateData()" class="btn">Update</button>
-            <button type="button" (click)="getAllData()" class="btn">View</button>
+            <button type="button" (click)="InsertData()" class="btn btn-success ml-3">Submit</button>
+            <button type="button" (click)="UpdateData()" class="btn btn-info">Update</button>
+            <button type="button" (click)="getAllData()" class="btn btn_1">View</button>
           </div>
     </form>
     <div *ngIf="dataList.length != 0 && displayTabularData" class="mx-auto set-height col-md-6">

@@ -39,11 +39,11 @@ input[type="radio"] {
 }
 
 .buttons {
-  margin-left: 165px;
+  margin-left: 40px;
 }
 
 .btn {
-  padding: 4px 35px !important;
+  padding: 4px 38px !important;
   transition: 0.7s ease-in;
   /* background: #0069aa; */
   color: #fff;

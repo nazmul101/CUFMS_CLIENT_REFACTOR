@@ -10,14 +10,13 @@
   }
   .slab_btn{
     background: transparent !important;
-    border: 1px solid rgb(49, 195, 49);
+    background:  rgb(255, 255, 0) !important;
+    color: black;
     transition: 0.7s;
+    border: none;
+    border-radius: 3px;
   }
-  .slab_btn:hover{
-    background:  rgb(49, 195, 49) !important;
-    border: 1px solid white;
-    color: #fff;
-  }
+  
   
   .desc-input {
     margin-left: 30px !important;
@@ -34,7 +33,12 @@
     background: #0069AA;
     color: #fff;
   }
-  
+  .btn_1 {
+    padding: 4px 30px !important;
+    transition: 0.7s ease-in;
+    background: #28A745;
+    color: #fff;
+  }
   .btn:focus {
     outline: none !important;
     box-shadow: none !important;

@@ -15,6 +15,14 @@
   .btn {
     padding: 4px 30px !important;
     transition: 0.7s ease-in;
+    /* background: #0069aa; */
+    color: #fff;
+  
+    margin-bottom: 10px;
+  }
+  .btn_1 {
+    padding: 4px 30px !important;
+    transition: 0.7s ease-in;
     background: #0069aa;
     color: #fff;
   

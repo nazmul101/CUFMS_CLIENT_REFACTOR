@@ -7,5 +7,6 @@ export class InoperativeOperativeReportPageLoadModel{
     ProcessDate:string='';
     FromDate:string='';
     ToDate:string='';
+    FDateMemStatReport: string ="";
 
 }

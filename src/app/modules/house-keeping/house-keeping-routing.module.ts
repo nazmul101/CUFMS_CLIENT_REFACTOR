@@ -59,6 +59,7 @@ import { RestoreDatabaseComponent } from './pages/restore-database/restore-datab
 import { MigrateOldUserComponent } from './pages/migrate-old-user/migrate-old-user.component';
 import { PersonnalLedgerReportControlComponent } from './pages/personnal-ledger-report-control/personnal-ledger-report-control.component';
 import { ResetUnitDayEndConfirmationComponent } from './pages/reset-unit-day-end-confirmation/reset-unit-day-end-confirmation.component';
+import { SmsConfigurationComponent } from './pages/sms-configuration/sms-configuration.component';
 
 const routes: Routes = [
   { path: '', component: HouseKeepingComponent },
@@ -219,6 +220,7 @@ const routes: Routes = [
     path: 'reset-unit-day-end-confirmation',
     component: ResetUnitDayEndConfirmationComponent,
   },
+  { path: 'sms-configuration', component: SmsConfigurationComponent },
 ];
 
 @NgModule({

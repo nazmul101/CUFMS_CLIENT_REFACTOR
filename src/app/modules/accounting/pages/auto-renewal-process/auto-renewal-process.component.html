@@ -1,9 +1,9 @@
 <app-accounting-wrapper>
   <form [formGroup]="AutoRenewalProcessForm">
-    <div class="mx-auto border col-md-11">
+    <div class="mx-auto border col-md-8">
       <p class="bg-dark title">Auto Renewal Processing</p>
       <div class="form-row">
-        <label class="col-md-2 col-form-label">Account Type:</label>
+        <label class="col-md-2 col-form-label">Account Type:<span class="text-danger">*</span></label>
         <div class="form-group col-md-3">
           <input
             (focusout)="changeAccountTypeHandler($event)"
@@ -14,7 +14,7 @@
             name="AccountType"
           />
         </div>
-        <div class="form-group col-md-7">
+        <div class="form-group col-md-4">
           <select
             formControlName="SelectedAccountType"
             (change)="selectAccountTypeChangeHandler($event)"
@@ -61,7 +61,7 @@
         <label class="col-md-2 col-form-label" for="VoucherNo"
           >Voucher No:</label
         >
-        <div class="form-group col-md-4">
+        <div class="form-group col-md-3">
           <input
             type="text"
             formControlName="VoucherNo"

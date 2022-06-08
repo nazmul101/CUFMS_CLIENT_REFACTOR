@@ -1,11 +1,18 @@
-  .title {
-    background: #6C757D !important;
-    color: #fff;
-    font-weight: 600;
-    padding: 2px !important;
-    margin: 0 !important;
-  }
+.title {
+  background: #6C757D !important;
+  color: #fff;
+  font-weight: 600;
+  padding: 2px !important;
+}
   .btn {
+    margin-top: 4px;
+    padding: 4px 30px !important;
+    transition: 0.7s ease-in;
+    /* background: #0069aa; */
+    color: #fff;
+    margin-bottom: 10px;
+  }
+  .btn_1 {
     margin-top: 4px;
     padding: 4px 30px !important;
     transition: 0.7s ease-in;

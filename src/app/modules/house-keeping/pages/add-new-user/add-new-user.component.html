@@ -104,8 +104,8 @@
             </div>
         </div>
         <div class="buttons">
-            <button type="button" (click)="InsertUserInfo()" [disabled]="!AddNewUserForm.valid" class="btn">Add User Id</button>
-            <button (click)="ShowData()" class="ml-5 btn">Show Id Info</button>
+            <button type="button" (click)="InsertUserInfo()" [disabled]="!AddNewUserForm.valid" class="btn btn-success">Add User Id</button>
+            <button (click)="ShowData()" class="ml-5 btn btn_1">Show Id Info</button>
         </div>
     </form>
     <div *ngIf="userlist.length != 0 && tabularData" class="mx-auto set-height col-md-8">

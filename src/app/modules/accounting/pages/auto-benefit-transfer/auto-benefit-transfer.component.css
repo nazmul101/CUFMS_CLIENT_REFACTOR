@@ -22,7 +22,22 @@ input {
   margin-left: 10px;
   margin-bottom: 10px;
 }
-
+.btn_1{
+  padding: 4px 35px !important;
+  transition: 0.7s ease-in;
+  background: #28A745;
+  color: #fff;
+  margin-left: 10px;
+  margin-bottom: 10px;
+}
+.btn_2{
+  padding: 4px 35px !important;
+  transition: 0.7s ease-in;
+  background: red;
+  color: #fff;
+  margin-left: 10px;
+  margin-bottom: 10px;
+}
 .btn:focus {
     outline: none !important;
     box-shadow: none !important;

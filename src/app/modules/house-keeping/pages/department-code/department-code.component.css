@@ -2,15 +2,11 @@
 .ng-invalid:not(form).form-submitted {
   border: solid 2px red;
 }
-.main-container {
-  padding: 10px;
-}
-
 .title {
-  background: #0069aa !important;
+  background: #6c757d !important;
   color: #fff;
   font-weight: 600;
-  padding: 2px !important;
+  padding: 2px;
 }
 label {
   padding: 2px !important;
@@ -30,6 +26,13 @@ input {
 }
 
 .btn {
+  padding: 4px 30px !important;
+  transition: 0.7s ease-in;
+  /* background: #0069aa; */
+  color: #fff;
+}
+
+.btn_1 {
   padding: 4px 30px !important;
   transition: 0.7s ease-in;
   background: #0069aa;
