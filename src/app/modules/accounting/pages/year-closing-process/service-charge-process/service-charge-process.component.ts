@@ -157,4 +157,18 @@ export class ServiceChargeProcessComponent implements OnInit, OnDestroy {
         );
     }
   }
+  onView() {
+    var fValue = this.setupForm.value;
+    this.pService
+      .UpdateServicePostFlag(fValue.AccountTypeId)
+      .pipe(takeUntil(this.destroy$))
+      .subscribe(
+        (data) => {
+          //this.calculationStatusList = data;
+        },
+        (err) => {
+          this.spinner.hide();
+        }
+      );
+  }
 }
