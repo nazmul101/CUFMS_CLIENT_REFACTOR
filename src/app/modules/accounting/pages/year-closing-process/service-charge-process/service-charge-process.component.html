@@ -6,33 +6,17 @@
           Service Charge
         </p>
         <div class="card">
-          <!-- <div class="card-header bg-primary">
-              <h4 class="card-title text-white mb-0">
-                Service Charge
-              </h4>
-            </div> -->
           <div class="card-body">
             <div class="form-group row">
               <label class="col-md-3 col-form-label">A/C Type:</label>
               <div class="form-group col-md-2">
-                <input
-                  type="text"
-                  class="form-control"
-                  disabled
-                  formControlName="AccountTypeCode"
-                />
+                <input type="text" class="form-control" disabled formControlName="AccountTypeCode" />
               </div>
               <div class="col-md-5">
-                <select
-                  formControlName="AccountTypeId"
-                  class="form-control pt-0"
-                  (change)="onTypeChange(setupForm.value.AccountTypeId)"
-                >
+                <select formControlName="AccountTypeId" class="form-control pt-0"
+                  (change)="onTypeChange(setupForm.value.AccountTypeId)">
                   <option value="">-Select-</option>
-                  <option
-                    *ngFor="let item of accountTypeList"
-                    [value]="item.Id"
-                  >
+                  <option *ngFor="let item of accountTypeList" [value]="item.Id">
                     {{ item.Description }}
                   </option>
                 </select>
@@ -40,9 +24,7 @@
             </div>
 
             <div class="form-group row">
-              <label class="col-md-3 col-form-label"
-                >Service Charge Amount:</label
-              >
+              <label class="col-md-3 col-form-label">Service Charge Amount:</label>
               <div class="form-group col-md-2">
                 <div class="mt-0 pt-0 form-control">
                   {{ interestDetailsData.PrmAccProcFees }}
@@ -81,13 +63,49 @@
             <div class="form-group row">
               <label class="col-md-3 col-form-label">Input Voucher No.:</label>
               <div class="form-group col-md-7">
-                <input
-                  type="text"
-                  formControlName="VoucherNo"
-                  class="form-control mt-0 pt-0"
-                />
+                <input type="text" formControlName="VoucherNo" class="form-control mt-0 pt-0" />
               </div>
             </div>
+
+            <div class="form-group row">
+              <label class="col-md-3 col-form-label">GL Debit Code:</label>
+              <div class="form-group col-md-2">
+
+                <div class="mt-0 pt-0">
+                  {{interestDetailsData.SCGlDebitCode}}
+                </div>
+              </div>
+              <div class="form-group col-md-6">
+
+                <div class="mt-0 pt-0">
+                  {{interestDetailsData.SCGlDebitCodeDesc}}
+                </div>
+              </div>
+            </div>
+
+            <div class="form-group row">
+              <label class="col-md-3 col-form-label">GL Credit Code:</label>
+              <div class="form-group col-md-2">
+
+                <div class="mt-0 pt-0">
+                  {{interestDetailsData.SCGlCreditCode}}
+                </div>
+              </div>
+              <div class="form-group col-md-6">
+
+                <div class="mt-0 pt-0">
+                  {{interestDetailsData.SCGlCreditCodeDesc}}
+                </div>
+              </div>
+            </div>
+
+            <div class="form-group row">
+              <label class="col-md-3 col-form-label">Input Voucher No.:</label>
+              <div class="form-group col-md-7">
+                <input type="text" formControlName="VoucherNo" class="form-control mt-0 pt-0">
+              </div>
+            </div>
+
           </div>
         </div>
       </div>

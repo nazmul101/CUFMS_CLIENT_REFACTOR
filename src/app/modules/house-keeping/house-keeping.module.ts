@@ -63,8 +63,8 @@ import { CreateLogoImageComponent } from './pages/create-logo-image/create-logo-
 import { RestoreDatabaseComponent } from './pages/restore-database/restore-database.component';
 import { MigrateOldUserComponent } from './pages/migrate-old-user/migrate-old-user.component';
 import { PersonnalLedgerReportControlComponent } from './pages/personnal-ledger-report-control/personnal-ledger-report-control.component';
+import { ResetUnitDayEndConfirmationComponent } from './pages/reset-unit-day-end-confirmation/reset-unit-day-end-confirmation.component';
 import { SmsConfigurationComponent } from './pages/sms-configuration/sms-configuration.component';
-
 
 @NgModule({
   declarations: [
@@ -124,7 +124,8 @@ import { SmsConfigurationComponent } from './pages/sms-configuration/sms-configu
     RestoreDatabaseComponent,
     MigrateOldUserComponent,
     PersonnalLedgerReportControlComponent,
-    SmsConfigurationComponent
+    ResetUnitDayEndConfirmationComponent,
+    SmsConfigurationComponent,
   ],
   imports: [
     CommonModule,
