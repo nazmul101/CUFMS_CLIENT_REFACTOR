@@ -304,3 +304,12 @@ export class AccTypeModel{
   Code:number;
   Name: string;
 }
+
+export class AllMemInfoModel{
+  MemNo:number;
+  MemName:string;
+  MemFName:string;
+  MemMName:string;
+  MemSName:string;
+  MobileNo:string;
+}

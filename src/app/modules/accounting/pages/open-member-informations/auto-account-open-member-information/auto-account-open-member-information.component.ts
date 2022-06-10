@@ -331,6 +331,8 @@ export class AutoAccountOpenMemberInformationComponent implements OnInit {
     console.log('this is nomiee', event);
     this.approveMemberApplicationService.nomineeAccNo = event.NewAccNo;
     this.approveMemberApplicationService.AccType = event.AccType;
+    this.approveMemberApplicationService.nomineeAccNo=event.NewAccNo;
+    this.approveMemberApplicationService.AccType = event.AccType;
     const modalRef = this.modalService.open(AddNomineeComponent, {
       size: 'lg',
       backdrop: 'static',
