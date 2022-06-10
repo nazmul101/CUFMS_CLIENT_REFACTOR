@@ -52,6 +52,8 @@ export class LoanApplicationInfoComponent implements OnInit , OnDestroy {
     this.applicationService.GetInputHelp().pipe(takeUntil(this.destroy$)).subscribe(data => {
       this.inputHelpData = data;
       console.log("input help", data);
+      this.applicationService.HoLoadApplication = data.HOLoan;
+      this.applicationService.HOLoanABooth = data.HOLoanBooth;
       this.loanInfoForm.controls['ApplicationDate'].setValue(data.ApplicationDate);
       this.loanAppEventService=new LoanApplicationEventService(this.loanInfoForm,this.inputHelpData);
       this.spinner.hide();
