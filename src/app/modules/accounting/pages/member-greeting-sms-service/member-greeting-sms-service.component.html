@@ -14,7 +14,6 @@
           class="ml-3 pl-5 mt-1"
           checked
           (change)="changeCheckCollector()"
-
         />
         <label class="col-md-3 pr-0">Collector Code:</label>
         <div class="form-group col-md-8 d-flex mt-0 pt-0">
@@ -31,7 +30,10 @@
             (change)="CollectorCodeDDLChange()"
           >
             <option value="0">-Select-</option>
-            <option *ngFor="let item of  pageLoadData.CollectorList" [value]="item.Id">
+            <option
+              *ngFor="let item of pageLoadData.CollectorList"
+              [value]="item.Id"
+            >
               {{ item.Description }}
             </option>
           </select>
@@ -57,11 +59,13 @@
           <select
             class="form-control pt-0 ml-2 col-md-7"
             formControlName="GroupNameDDL"
-            (change)="  GroupCodeDDLChange()"
+            (change)="GroupCodeDDLChange()"
           >
             <option value="0">-Select-</option>
-            <option *ngFor="let item of  pageLoadData.GroupNameList"  [value]="item.Id">
-
+            <option
+              *ngFor="let item of pageLoadData.GroupNameList"
+              [value]="item.Id"
+            >
               {{ item.Description }}
             </option>
           </select>
@@ -107,52 +111,9 @@
       <div class="form-row ml-0 mt-2 col-md-12">
         <div class="col-md-3"></div>
         <div class="col-md-8">
-          <textarea id="boxarea"></textarea>
+          <textarea id="boxarea" formControlName="GreetingSMS"></textarea>
         </div>
       </div>
-
-
-
-
-
-
-
-      <span *ngIf="SHowGrid">
-        <div
-          class="mx-auto mt-1 col-md-12 set-height"
-        >
-          <table id="Data">
-            <tr>
-              <th>Select</th>
-              <th>MemberNo</th>
-              <th>MemberName</th>
-              <th>MobileNo</th>
-              <th>SelectFlag</th>
-            </tr>
-            <tr *ngFor="let item of GridData; let i = index">
-              <td class="text-center">
-                <input
-                  type="checkbox"
-                />
-              </td>
-              <td>
-                {{ item.MemberNo }}
-              </td>
-              <td>
-                {{ item.MemberName }}
-              </td>
-              <td>
-                {{ item.MobileNo }}
-              </td>
-              <td>
-                {{ item.SelectFlag }}
-              </td>
-            </tr>
-          </table>
-        </div>
-      </span>
-
-
 
       <div class="buttons mt-3 mb-2">
         <button
@@ -163,13 +124,65 @@
         >
           Generate SMS
         </button>
-        <button type="button" class="btn btn-info" style="margin-left: 20px">
+        <button
+         type="button" 
+         class="btn btn-info" 
+         style="margin-left: 20px"
+         (click)="SaveSMS()"
+         >
           Save SMS
         </button>
-        <button type="button" class="btn btn-success" style="margin-left: 20px">
+        <button
+         type="button" 
+         class="btn btn-success"
+         style="margin-left: 20px"
+         (click)="SendSMS()"
+         >
           Send SMS
         </button>
       </div>
     </div>
   </form>
+
+  <span *ngIf="GridData?.length > 0">
+    <div class="mx-auto mt-1 col-md-7 set-height">
+      <table id="data">
+        <tr>
+          <th>Contact Information</th>
+          <th>Total Member :<span>3000</span></th>
+          <th>Mark Member : <span>100</span></th>
+        </tr>
+        <tr></tr>
+      </table>
+      <table id="Data">
+        <tr>
+          <th>Select</th>
+          <th>MemberNo</th>
+          <th>MemberName</th>
+          <th>MobileNo</th>
+          <th>SelectFlag</th>
+        </tr>
+        <tr *ngFor="let item of GridData; let i = index">
+          <td class="text-center">
+            <input type="checkbox" 
+              [checked] = "item.SelectFlag"
+            (change)="CheckMethod(item)"
+            />
+          </td>
+          <td>
+            {{ item.MemberNo }}
+          </td>
+          <td>
+            {{ item.MemberName }}
+          </td>
+          <td>
+            {{ item.MobileNo }}
+          </td>
+          <td>
+            {{ item.SelectFlag }}
+          </td>
+        </tr>
+      </table>
+    </div>
+  </span>
 </app-accounting-wrapper>

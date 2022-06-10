@@ -19,4 +19,26 @@ export class GreetingSMSInfoService {
       data1
     );
   }
+
+
+  public SaveGreetingSMS(data1: any) {
+    return this.httpClient.post(
+      createUrl(`Accounting/MemberGreetingsSMS/SaveSMSData`),
+      data1
+    );
+  }
+
+
+  public SendGreetingSMS(data: any,) {
+    return this.httpClient.post(
+      createUrl(`Accounting/MemberGreetingsSMS/SendSMS`),
+      data
+    );
+  }
+
+
+  
+
+
+  
 }
