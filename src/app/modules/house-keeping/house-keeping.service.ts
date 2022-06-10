@@ -498,6 +498,14 @@ export class HouseKeepingService {
       data
     );
   }
+  public UpdateInterestCalculationData(data: any) {
+    return this.httpClient.post(
+      createUrl(
+        `HouseKeeping/ParameterMaintenanceInterestCalculation/UpdateData`
+      ),
+      data
+    );
+  }
   public DividendCalculationLoadData() {
     return this.httpClient.get(
       createUrl(`HouseKeeping/ParameterMaintenanceDividendCalculation/LoadData`)
@@ -522,6 +530,14 @@ export class HouseKeepingService {
         `HouseKeeping/ParameterMaintenanceRebateCalculation/GetRebateParameterData?accType=` +
           data
       )
+    );
+  }
+  public RebateCalculationSubmitData(data: any) {
+    return this.httpClient.post(
+      createUrl(
+        `HouseKeeping/ParameterMaintenanceRebateCalculation/SubmitData`
+      ),
+      data
     );
   }
   public RebateCalculationUpdateData(data: any) {
