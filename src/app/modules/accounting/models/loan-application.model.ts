@@ -4,6 +4,8 @@ import { IdDescription } from "src/app/interfaces/id-description";
 export class LoanApplicationInputHelp{
     LastApplicationNo:number=0;
     ApplicationDate:string;
+    HOLoan:string;
+    HOLoanBooth: string;
     AccountTypeList: IdDescription[];
     LoanPurposeList: IdDescription[];
     LoanCategoryList:IdDescription[];

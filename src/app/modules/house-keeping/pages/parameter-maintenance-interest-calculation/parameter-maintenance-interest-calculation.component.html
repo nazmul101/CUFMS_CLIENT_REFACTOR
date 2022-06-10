@@ -1,18 +1,20 @@
 <app-house-keeping-wrapper>
-    <form  [formGroup]='InterestCalculationForm'>
+    <form [formGroup]='InterestCalculationForm'>
         <div class="mx-auto border col-md-7 main-container pb-2">
             <p class="bg-dark title">
                 Standard Account - Interest Calculation Parameter</p>
             <div class="form-row ml-0 mt-2">
-                <label class="col-md-3" class="col-md-3 mr-1 pr-0">Account Type:<span style="color: red;">*</span></label>
+                <label class="col-md-3" class="col-md-3 mr-1 pr-0">Account Type:<span
+                        style="color: red;">*</span></label>
                 <div class="form-group ml-3 pl-3 col-md-3 mt-0 pt-0">
-                    <input type="text" formControlName="AccTypeCode"  class="form-control mt-0 pt-0" id="TrnCode"
+                    <input type="text" formControlName="AccTypeCode" class="form-control mt-0 pt-0" id="TrnCode"
                         name="TrnCode" readonly>
                 </div>
                 <div class="form-group col-md-4">
                     <select (change)="selectChangeHandler($event)" class="form-control  mt-0 pt-0">
                         <option value="0" class="mt-0 pt-0">-Select-</option>
-                        <option *ngFor="let item of dataList" [value]="item.AccTypeCode"  class="mt-0 pt-0"> {{item.AccTypeDescription}}
+                        <option *ngFor="let item of dataList" [value]="item.AccTypeCode" class="mt-0 pt-0">
+                            {{item.AccTypeDescription}}
                         </option>
                     </select>
                 </div>
@@ -26,7 +28,7 @@
                 <tr>
                     <td>1.Interest Calculation Period</td>
                     <td>
-                        <input type="radio"  value="1" name="rbIntCalPeriod" formControlName="rbIntCalPeriod">
+                        <input type="radio" value="1" name="rbIntCalPeriod" formControlName="rbIntCalPeriod">
                         <label class="ml-2">Half Yearly</label>
                     </td>
                     <td>
@@ -38,7 +40,7 @@
                 <tr>
                     <td>2.Interest Calculation Method</td>
                     <td>
-                        <input type="radio"  value="1" name="rbIntCalMethod" formControlName="rbIntCalMethod">
+                        <input type="radio" value="1" name="rbIntCalMethod" formControlName="rbIntCalMethod">
                         <label class="ml-2">Minimum Balance</label>
                     </td>
                     <td>
@@ -53,21 +55,23 @@
                 <tr>
                     <td>3.Interest will be Calculated on the Balance from Day</td>
                     <td>
-                        <input type="text" formControlName="PrmCalStartDay"  class="form-control mt-0 pt-0">
+                        <input type="text" formControlName="PrmCalStartDay" class="form-control mt-0 pt-0">
                     </td>
                     <td>To</td>
                     <td>
-                        <input type="text" formControlName="PrmCalEndDay"  class="form-control mt-0 pt-0">
+                        <input type="text" formControlName="PrmCalEndDay" class="form-control mt-0 pt-0">
                     </td>
                 </tr>
                 <tr>
                     <td>4.Check Consolidate Withdrawal Over 25% of Balance?</td>
                     <td>
-                        <input type="radio"  value="1" name="rbConWithdraw" formControlName="rbConWithdraw" (change)="checkOver25()">
+                        <input type="radio" value="1" name="rbConWithdraw" formControlName="rbConWithdraw"
+                            (change)="checkOver25()">
                         <label class="ml-2">No</label>
                     </td>
                     <td>
-                        <input type="radio" value="2" name="rbConWithdraw" formControlName="rbConWithdraw" (change)="checkOver25()">
+                        <input type="radio" value="2" name="rbConWithdraw" formControlName="rbConWithdraw"
+                            (change)="checkOver25()">
                         <label class="ml-2">Yes</label><br>
                     </td>
                     <td></td>
@@ -75,11 +79,13 @@
                 <tr *ngIf="showOver25">
                     <td>5.Need Seven Day's Notice?</td>
                     <td>
-                        <input type="radio"  value="1" name="rbSevenDay" formControlName="rbSevenDay" (change)="sevenDayNotice()">
+                        <input type="radio" value="1" name="rbSevenDay" formControlName="rbSevenDay"
+                            (change)="sevenDayNotice()">
                         <label class="ml-2">No</label>
                     </td>
                     <td>
-                        <input type="radio" value="2" name="rbSevenDay" formControlName="rbSevenDay" (change)="sevenDayNotice()">
+                        <input type="radio" value="2" name="rbSevenDay" formControlName="rbSevenDay"
+                            (change)="sevenDayNotice()">
                         <label class="ml-2">Yes</label><br>
                     </td>
                     <td></td>
@@ -87,7 +93,7 @@
                 <tr *ngIf="showSeven&&showOver25">
                     <td>6.Minimum Withdrawal Amount for 7 day's Notice</td>
                     <td>
-                        <input type="text" formControlName="PrmNoticeAmt"  class="form-control mt-0 pt-0">
+                        <input type="text" formControlName="PrmNoticeAmt" class="form-control mt-0 pt-0">
                     </td>
                     <td></td>
                     <td></td>
@@ -95,7 +101,7 @@
                 <tr *ngIf="showOver25">
                     <td>7.If any Withdrawal Over 25% of Balance, Give Interest?</td>
                     <td>
-                        <input type="radio"  value="1" name="rbGiveInt" formControlName="rbGiveInt">
+                        <input type="radio" value="1" name="rbGiveInt" formControlName="rbGiveInt">
                         <label class="ml-2">No</label>
                     </td>
                     <td>
@@ -107,11 +113,13 @@
                 <tr>
                     <td>8.Special Interest Calculation?</td>
                     <td>
-                        <input type="radio"  value="1" name="rbSpeInt" formControlName="rbSpeInt" (change)="specialInterest()">
+                        <input type="radio" value="1" name="rbSpeInt" formControlName="rbSpeInt"
+                            (change)="specialInterest()">
                         <label class="ml-2">No</label>
                     </td>
                     <td>
-                        <input type="radio" value="2" name="rbSpeInt" formControlName="rbSpeInt" (change)="specialInterest()">
+                        <input type="radio" value="2" name="rbSpeInt" formControlName="rbSpeInt"
+                            (change)="specialInterest()">
                         <label class="ml-2">Yes</label><br>
                     </td>
                     <td></td>
@@ -120,32 +128,32 @@
                 <tr *ngIf="showSpecialInterest">
                     <td>If A/C Has Not Debit Transaction WithIn Fin.Year (Int.Rate)</td>
                     <td>
-                        <input type="text" formControlName="PrmSpeIntRate1"  class="form-control mt-0 pt-0">
+                        <input type="text" formControlName="PrmSpeIntRate1" class="form-control mt-0 pt-0">
                     </td>
                     <td>If A/C Has Debit Transaction WithIn Fin.Year (Int.Rate)</td>
                     <td>
-                        <input type="text" formControlName="PrmSpeIntRate2"  class="form-control mt-0 pt-0">
+                        <input type="text" formControlName="PrmSpeIntRate2" class="form-control mt-0 pt-0">
                     </td>
                 </tr>
 
                 <tr>
                     <td>9.Minimum Balance for Interest</td>
                     <td>
-                        <input type="text" formControlName="PrmMinBalForInt"  class="form-control mt-0 pt-0">
+                        <input type="text" formControlName="PrmMinBalForInt" class="form-control mt-0 pt-0">
                     </td>
                     <td>Minimum Interest Amount</td>
                     <td>
-                        <input type="text" formControlName="PrmMinIntAmt"  class="form-control mt-0 pt-0">
+                        <input type="text" formControlName="PrmMinIntAmt" class="form-control mt-0 pt-0">
                     </td>
                 </tr>
                 <tr>
                     <td>10.Maximum Balance for Interest</td>
                     <td>
-                        <input type="text" formControlName="PrmMaxBalForInt"  class="form-control mt-0 pt-0">
+                        <input type="text" formControlName="PrmMaxBalForInt" class="form-control mt-0 pt-0">
                     </td>
-                    <td>Maximum Interest Amount	</td>
+                    <td>Maximum Interest Amount </td>
                     <td>
-                        <input type="text" formControlName="PrmMaxIntAmt"  class="form-control mt-0 pt-0">
+                        <input type="text" formControlName="PrmMaxIntAmt" class="form-control mt-0 pt-0">
                     </td>
                 </tr>
                 <tr>
@@ -155,9 +163,11 @@
                         <input type="text" formControlName="TargetAccType" class="form-control mt-0 pt-0" readonly>
                     </td>
                     <td>
-                        <select (change)="selectChangeHandlerTarget($event)" formControlName="TargetAccType" class="form-control  mt-0 pt-0">
+                        <select (change)="selectChangeHandlerTarget($event)" formControlName="TargetAccType"
+                            class="form-control  mt-0 pt-0">
                             <option value="0" class="mt-0 pt-0">-Select-</option>
-                            <option *ngFor="let item of targetDataList" [value]="item.AccTypeCode"  class="mt-0 pt-0"> {{item.AccTypeDescription}}
+                            <option *ngFor="let item of targetDataList" [value]="item.AccTypeCode" class="mt-0 pt-0">
+                                {{item.AccTypeDescription}}
                             </option>
                         </select>
                     </td>
@@ -235,7 +245,8 @@
                 </tr>
             </table>
             <div class="buttons mt-2 mb-2">
-                <button type="button" (click)="submitData()" class="btn btn-success">Submit</button>
+                <button *ngIf="ShowSubmit" type="button" (click)="submitData()" class="btn btn-success">Submit</button>
+                <button *ngIf="!ShowSubmit" type="button" (click)="updateData()" class="btn btn-success">Update</button>
             </div>
         </div>
     </form>

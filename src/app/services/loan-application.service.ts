@@ -12,6 +12,8 @@ import { FormGroupDirective } from '@angular/forms';
     providedIn: 'root'
   })
   export class LoanApplicationService {
+    HoLoadApplication:string;
+    HOLoanABooth: string;
 
      
     public dataList = new BehaviorSubject<[]>([]);
@@ -96,6 +98,10 @@ import { FormGroupDirective } from '@angular/forms';
     
     Insert(data:LoanApplicationCreateModel): Observable<MemberCreateResponse> {
       return this.httpClient.post<MemberCreateResponse>(this.apiAction+"Insert", data).pipe(retry(1));
+    }
+
+    InsertHO(data:LoanApplicationCreateModel): Observable<MemberCreateResponse> {
+      return this.httpClient.post<MemberCreateResponse>(this.apiAction+"InsertHO", data).pipe(retry(1));
     }
   
     Update(data:LoanApplicationCreateModel): Observable<MemberCreateResponse> {
