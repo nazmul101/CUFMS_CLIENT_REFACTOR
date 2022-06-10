@@ -562,4 +562,34 @@ export class HouseKeepingService {
       data
     );
   }
+
+  public getDesignationCode() {
+    return this.httpClient.get(
+      createUrl(
+        `HouseKeeping/DesignationCode/GetAll`
+      )
+    );
+  }
+
+  public InserDesignationData(data) {
+    return this.httpClient.post(
+      createUrl(`HouseKeeping/DesignationCode/Insert`),
+      data
+    );
+  }
+
+  public getBankCode() {
+    return this.httpClient.get(
+      createUrl(
+        `HouseKeeping/BankCode/GetAll`
+      )
+    );
+  }
+
+  public InserBankData(data){
+    return this.httpClient.post(
+      createUrl(`HouseKeeping/BankCode/Insert`),
+      data
+    );
+  }
 }

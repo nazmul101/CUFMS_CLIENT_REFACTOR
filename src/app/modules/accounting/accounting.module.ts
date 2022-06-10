@@ -188,6 +188,8 @@ import { LoanDisbRecoveryAnalysisReportComponent } from './pages/reports/loan-di
 import { LoanApplicationReport2Component } from './pages/reports/loan-application-report2/loan-application-report2.component';
 import { DetailListReportComponent } from './pages/reports/detail-list-report/detail-list-report.component';
 import { StandardAccountIntReportComponent } from './pages/reports/standard-account-int-report/standard-account-int-report.component';
+import { OpenMemberInformationsComponent } from './pages/open-member-informations/open-member-informations.component';
+import { AutoAccountOpenMemberInformationComponent } from './pages/open-member-informations/auto-account-open-member-information/auto-account-open-member-information.component';
 
 @NgModule({
   declarations: [
@@ -375,6 +377,8 @@ import { StandardAccountIntReportComponent } from './pages/reports/standard-acco
     LoanApplicationReport2Component,
     DetailListReportComponent,
     StandardAccountIntReportComponent,
+    OpenMemberInformationsComponent,
+    AutoAccountOpenMemberInformationComponent,
   ],
   imports: [
     CommonModule,

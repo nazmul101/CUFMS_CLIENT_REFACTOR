@@ -1,0 +1,28 @@
+<!-- <div class="modal-header">
+  <h4 class="modal-title">All Member Information</h4>
+  <button type="button" class="close" (click)="activeModal.dismiss()" aria-label="Close">
+    <span aria-hidden="true">&times;</span>
+  </button>
+</div> -->
+<div class="col-md-12 set-height border">
+  <table id="Data">
+    <tr>
+      <th>MemNo</th>
+      <th>Name</th>
+      <th>Father Name</th>
+      <th>Mother Name</th>
+      <th>Spouse Name</th>
+      <th>Mobile</th>
+      <th>Select</th>
+    </tr>
+    <tr *ngFor="let item of dataList">
+      <td>{{ item.MemNo }}</td>
+      <td>{{ item.MemName }}</td>
+      <td>{{ item.MemFName }}</td>
+      <td>{{ item.MemMName }}</td>
+      <td>{{ item.MemSName }}</td>
+      <td>{{ item.MobileNo }}</td>
+      <td><button class="btn btn-success" (click)="memSelection(item)">Select</button></td>
+    </tr>
+  </table>
+</div>

@@ -1,9 +1,11 @@
 import { Component, OnInit } from '@angular/core';
-import { FormGroup, FormControl } from '@angular/forms';
+import { FormControl, FormGroup } from '@angular/forms';
 import { Router } from '@angular/router';
 import { NgxSpinnerService } from 'ngx-spinner';
 import { ToastrService } from 'ngx-toastr';
 import { first } from 'rxjs/operators';
+import { GreetingSMSInfoService } from 'src/app/services/greetings-sms.service';
+import { GreetingsSMSPageLoadModel } from '../../models/greetings-sms.model';
 import { MobileSmsService } from '../../services/mobile-sms.service';
 
 @Component({
@@ -19,12 +21,20 @@ export class MemberGreetingSmsServiceComponent implements OnInit {
   greetingSMSForm: FormGroup;
   isDisableCollector: boolean = true;
   isDisableGroup: boolean = true;
+  SHowGrid: boolean = false;
+  GridData: any[] = [];
+  count: number = 0;
+  PhoneNumArr: any[] = [];
+
+  public pageLoadData: GreetingsSMSPageLoadModel =
+    new GreetingsSMSPageLoadModel();
 
   constructor(
     private mobileSmsService: MobileSmsService,
     private spinner: NgxSpinnerService,
     private toaster: ToastrService,
-    private router: Router
+    private router: Router,
+    private greetingSMSInfoService: GreetingSMSInfoService
   ) {}
 
   ngOnInit(): void {
@@ -33,25 +43,28 @@ export class MemberGreetingSmsServiceComponent implements OnInit {
 
   initializeForm() {
     this.greetingSMSForm = new FormGroup({
-      CollectorCode: new FormControl('0'),
-      GroupName: new FormControl('0'),
+      CollectorCode: new FormControl(''),
+      CollectorCodeDDL: new FormControl('0'),
+      GroupName: new FormControl(''),
+      GroupNameDDL: new FormControl('0'),
+      GreetingSMS:new FormControl(''),
+      GreetingsRb:new FormControl('0'),
     });
     this.greetingSMSForm.controls['CollectorCode'].disable();
     this.greetingSMSForm.controls['GroupName'].disable();
+    this.greetingSMSForm.controls['CollectorCodeDDL'].disable();
+    this.greetingSMSForm.controls['GroupNameDDL'].disable();
     this.pageLoad();
   }
 
   pageLoad() {
     this.spinner.show();
-    this.mobileSmsService
-      .SMSMemberBalanceLedgerPageLoad()
+    this.greetingSMSInfoService
+      .GetInputHelpData()
       .pipe(first())
       .subscribe((x: any) => {
-        console.log(x);
-        this.accTypeList = x.AccTypeList;
-        this.collectorCodeList = x.CollectorCodeList;
-        this.groupNameList = x.GroupNameList;
-        this.processDate = x.ProcessDate;
+        console.log('Alll Data--->', x);
+        this.pageLoadData = x;
         this.spinner.hide();
       });
   }
@@ -60,9 +73,13 @@ export class MemberGreetingSmsServiceComponent implements OnInit {
     if (this.isDisableGroup == true) {
       this.isDisableGroup = false;
       this.greetingSMSForm.controls['GroupName'].enable();
+      this.greetingSMSForm.controls['GroupNameDDL'].enable();
     } else {
       this.isDisableGroup = true;
       this.greetingSMSForm.controls['GroupName'].disable();
+      this.greetingSMSForm.controls['GroupNameDDL'].disable();
+      this.greetingSMSForm.controls['GroupName'].setValue('');
+      this.greetingSMSForm.controls['GroupNameDDL'].setValue('0');
     }
   }
 
@@ -70,45 +87,125 @@ export class MemberGreetingSmsServiceComponent implements OnInit {
     if (this.isDisableCollector == true) {
       this.isDisableCollector = false;
       this.greetingSMSForm.controls['CollectorCode'].enable();
+      this.greetingSMSForm.controls['CollectorCodeDDL'].enable();
     } else {
       this.isDisableCollector = true;
       this.greetingSMSForm.controls['CollectorCode'].disable();
+      this.greetingSMSForm.controls['CollectorCodeDDL'].disable();
+      this.greetingSMSForm.controls['CollectorCode'].setValue('');
+      this.greetingSMSForm.controls['CollectorCodeDDL'].setValue('0');
     }
   }
 
-  collectorCodeChange() {
-    let selectedCode = this.collectorCodeList.find(
-      (x) => x.Id == this.greetingSMSForm.value.CollectorCode
+  CollectorCodeChange() {
+    this.greetingSMSForm.controls['CollectorCodeDDL'].setValue(
+      this.greetingSMSForm.value.CollectorCode
     );
-    if (selectedCode) {
-      this.greetingSMSForm.controls['CollectorCode'].setValue(
-        this.greetingSMSForm.value.CollectorCode
-      );
-      this.mobileSmsService
-        .accLedBalCollectorCodeChangeData(
-          this.greetingSMSForm.value.CollectorCode
-        )
-        .pipe(first())
-        .subscribe((x: any) => {
-          this.groupNameList = x;
-        });
-    } else {
-      alert('Please input a valid collector code');
-      this.greetingSMSForm.controls['CollectorCode'].setValue('0');
-    }
   }
 
-  groupCodeChange() {
-    let selectedCode = this.groupNameList.find(
-      (x) => x.Id == this.greetingSMSForm.value.GroupName
+  CollectorCodeDDLChange() {
+    this.greetingSMSForm.controls['CollectorCode'].setValue(
+      this.greetingSMSForm.value.CollectorCodeDDL
     );
-    if (selectedCode) {
-      this.greetingSMSForm.controls['GroupName'].setValue(
-        this.greetingSMSForm.value.GroupName
-      );
+  }
+
+  GroupCodeChange() {
+    this.greetingSMSForm.controls['GroupNameDDL'].setValue(
+      this.greetingSMSForm.value.GroupName
+    );
+  }
+
+  GroupCodeDDLChange() {
+    this.greetingSMSForm.controls['GroupName'].setValue(
+      this.greetingSMSForm.value.GroupNameDDL
+    );
+  }
+
+  GenerateSms() {
+    let modelData: any = {};
+    if (this.isDisableCollector) {
+      modelData.colCode = 0;
     } else {
-      alert('Please input a valid Group Name');
-      this.greetingSMSForm.controls['GroupName'].setValue('0');
+      modelData.colCode = this.greetingSMSForm.value.CollectorCode;
     }
+
+    if (this.isDisableGroup) {
+      modelData.groupCode = 0;
+    } else {
+      modelData.groupCode = this.greetingSMSForm.value.GroupName;
+    }
+
+    modelData.rbValue = this.greetingSMSForm.value.GreetingsRb;
+    modelData.ChbCol = this.isDisableCollector;
+    modelData.ChbGrp = this.isDisableGroup;
+
+    this.greetingSMSInfoService
+      .GenerateSMSData(modelData)
+      .pipe(first())
+      .subscribe((data: any) => {
+        this.GridData = data.SMSGenerateData;
+      });
+  }
+
+  public CheckMethod(data: any) {
+    if (data.TrackFlag == 0) {
+      data.TrackFlag = 1;
+      this.PhoneNumArr.push(data.MobileNo);
+    } else {
+      data.TrackFlag = 0;
+      this.PhoneNumArr = this.PhoneNumArr.filter((x) => x != data.MobileNo);
+    }
+
+    console.log('data------', data);
+    console.log('PhoneNumber------', this.PhoneNumArr);
+  }
+
+  public SaveSMS() {
+    console.log('Hello!!');
+    this.greetingSMSInfoService
+      .SaveGreetingSMS(this.GridData)
+      .pipe(first())
+      .subscribe((data: any) => {
+        this.GridData = data.SMSGenerateData;
+        console.log('After2ndModification---->', this.GridData);
+      });
+  }
+
+  public SendSMS() {
+    var AllNumber = '';
+    for (let i = 0; i < this.PhoneNumArr.length - 1; i++) {
+      AllNumber += this.PhoneNumArr + ',';
+    }
+    AllNumber += this.PhoneNumArr[this.PhoneNumArr.length - 1];
+
+    console.log('String Number::->', AllNumber);
+    var fValue=this.greetingSMSForm.value.GreetingSMS;
+    var message;
+    if(fValue=='')
+    {
+      message="";
+    }
+    else{
+      message=fValue;
+    }
+
+
+    let modelData: any = {};
+    modelData.Message=message;
+    modelData.AllNumber=AllNumber;
+    this.greetingSMSInfoService.SendGreetingSMS(modelData).pipe(first()).subscribe((data:any)=>
+    {
+      if(data.Success)
+      {
+        console.log(data.SuccessMessage)
+      }
+      else
+      {
+        console.log(data.SuccessMessage)
+      }
+
+    });
+
+
   }
 }

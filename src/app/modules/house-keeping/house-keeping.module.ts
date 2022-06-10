@@ -65,6 +65,8 @@ import { MigrateOldUserComponent } from './pages/migrate-old-user/migrate-old-us
 import { PersonnalLedgerReportControlComponent } from './pages/personnal-ledger-report-control/personnal-ledger-report-control.component';
 import { ResetUnitDayEndConfirmationComponent } from './pages/reset-unit-day-end-confirmation/reset-unit-day-end-confirmation.component';
 import { SmsConfigurationComponent } from './pages/sms-configuration/sms-configuration.component';
+import { DesignationCodeMaintenanceComponent } from './pages/designation-code-maintenance/designation-code-maintenance.component';
+import { BankCodeMaintenanceComponent } from './pages/bank-code-maintenance/bank-code-maintenance.component';
 
 @NgModule({
   declarations: [
@@ -126,6 +128,8 @@ import { SmsConfigurationComponent } from './pages/sms-configuration/sms-configu
     PersonnalLedgerReportControlComponent,
     ResetUnitDayEndConfirmationComponent,
     SmsConfigurationComponent,
+    DesignationCodeMaintenanceComponent,
+    BankCodeMaintenanceComponent,
   ],
   imports: [
     CommonModule,
