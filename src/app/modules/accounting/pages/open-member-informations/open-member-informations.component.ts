@@ -21,6 +21,7 @@ import {
   MemberApplicationModel,
   OldMemberInfo,
 } from '../../models/member-application.model';
+import { ApproveMemberApplicationService } from '../../services/approve-member-application.service';
 import { CreateMemberDdlService } from '../../services/create-member-control-events';
 
 @Component({
@@ -54,7 +55,8 @@ export class OpenMemberInformationsComponent implements OnInit, OnDestroy {
     private toaster: ToastrService,
     private store: Store,
     private route: ActivatedRoute,
-    private router: Router
+    private router: Router,
+    private approveMemberApplicationService: ApproveMemberApplicationService,
   ) {
     this.presentVillage = { VillageCode: 0 };
     this.permanentVillage = { VillageCode: 0 };
@@ -362,6 +364,8 @@ export class OpenMemberInformationsComponent implements OnInit, OnDestroy {
           alert('Generated New Member No ' + fValue.MemberNo);
           this.openMemberInformationService.MemNo = fValue.MemberNo;
           this.openMemberInformationService.MemType = fValue.MemTypeCode;
+          this.approveMemberApplicationService.NewMemNo =fValue.MemberNo;
+          this.approveMemberApplicationService.MemType = fValue.MemTypeCode;
           this.initializeForm();
           setTimeout(() => {
             this.router.navigate([

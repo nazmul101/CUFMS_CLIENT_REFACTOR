@@ -461,3 +461,13 @@ export class InterestCalculationInputDataModel{
   ShareProtFixedAmt: number;
   ShareProtGLCode: number;
 }
+
+export interface DesignationCode {
+  DesignationCode: Number;
+  DesignationDescription: String;
+}
+
+export interface BankCodeModel {
+  BankCode: Number;
+  BankName: String;
+}
