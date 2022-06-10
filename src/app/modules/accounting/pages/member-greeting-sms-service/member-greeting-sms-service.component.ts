@@ -48,6 +48,7 @@ export class MemberGreetingSmsServiceComponent implements OnInit {
       GroupName: new FormControl(''),
       GroupNameDDL: new FormControl('0'),
       GreetingSMS:new FormControl(''),
+      GreetingsRb:new FormControl('0'),
     });
     this.greetingSMSForm.controls['CollectorCode'].disable();
     this.greetingSMSForm.controls['GroupName'].disable();
