@@ -1,11 +1,6 @@
 import { Component, OnDestroy, OnInit } from '@angular/core';
-import {
-  FormBuilder,
-  FormControl,
-  FormGroup,
-  Validators,
-} from '@angular/forms';
-import { SafeResourceUrl, DomSanitizer } from '@angular/platform-browser';
+import { FormBuilder, FormControl, FormGroup } from '@angular/forms';
+import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
 import { Store } from '@ngrx/store';
 import { NgxSpinnerService } from 'ngx-spinner';
 import { ToastrService } from 'ngx-toastr';
@@ -68,6 +63,7 @@ export class DividendProcessComponent implements OnInit, OnDestroy {
       VoucherNo: new FormControl(''),
       DividendTypeId: new FormControl('1'),
       ModalId: new FormControl('1'),
+      BranchCode: new FormControl(''),
     });
   }
 
@@ -142,7 +138,7 @@ export class DividendProcessComponent implements OnInit, OnDestroy {
         .subscribe(
           (data) => {
             this.spinner.hide();
-            if(!data.Success){
+            if (!data.Success) {
               alert(data.Message);
               return;
             }
@@ -218,17 +214,6 @@ export class DividendProcessComponent implements OnInit, OnDestroy {
 
   public setParameter1(): void {
     var fValue = this.setupForm.value;
-    // this.pService
-    //   .UpdateIntPostFlag(fValue.AccountTypeId)
-    //   .pipe(takeUntil(this.destroy$))
-    //   .subscribe(
-    //     (data) => {
-    //       //this.calculationStatusList = data;
-    //     },
-    //     (err) => {
-    //       this.spinner.hide();
-    //     }
-    //   );
     this.reportModel.Values = [];
 
     this.reportModel.Values.push(
@@ -251,21 +236,20 @@ export class DividendProcessComponent implements OnInit, OnDestroy {
       new ReportKeyValue('CommonName2', valueCommonName2)
     );
     if (fValue.DividendTypeId == '3') {
-      this.reportModel.Values.push(new ReportKeyValue('CommonNo3', '1'));
+      this.reportModel.Values.push(new ReportKeyValue('CommonNo2', '1'));
     } else {
-      this.reportModel.Values.push(new ReportKeyValue('CommonNo3', '0'));
+      this.reportModel.Values.push(new ReportKeyValue('CommonNo2', '0'));
     }
     if (fValue.BranchCode == '') {
       this.reportModel.Values.push(new ReportKeyValue('BranchValue', '0'));
-      this.reportModel.ReportName = 'rptCsTimeDepositInterestReportAll';
+      this.reportModel.ReportName = 'CCULB_rptCsShareInterestReportAll';
     } else {
       this.reportModel.Values.push(
         new ReportKeyValue('BranchValue', fValue.BranchCode)
       );
-      this.reportModel.ReportName = 'rptCsSBInterestReport';
+      this.reportModel.ReportName = 'CCULB_rptCsShareInterestReport';
     }
 
-    this.getReportToken();
   }
 
   public setParameter2(): void {
@@ -299,12 +283,12 @@ export class DividendProcessComponent implements OnInit, OnDestroy {
 
     if (fValue.BranchCode == '') {
       this.reportModel.Values.push(new ReportKeyValue('BranchValue', '0'));
-      this.reportModel.ReportName = 'rptCsPensionInterestDetailReportAll';
+      this.reportModel.ReportName = 'CCULB_rptCsShareInterestDetailReportAll';
     } else {
       this.reportModel.Values.push(
         new ReportKeyValue('BranchValue', fValue.BranchCode)
       );
-      this.reportModel.ReportName = 'rptCsSBInterestDetailReport';
+      this.reportModel.ReportName = 'rptCsShareInterestDetailReport';
     }
 
     this.getReportToken();
@@ -361,6 +345,7 @@ export class DividendProcessComponent implements OnInit, OnDestroy {
 
   public getReportToken = () => {
     this.spinner.show();
+    this.setParameter1();
     this.displayIFrame = true;
     console.log(this.reportModel);
     this.aService
@@ -377,10 +362,11 @@ export class DividendProcessComponent implements OnInit, OnDestroy {
       );
   };
   private setIframe = (x: any) => {
-    var frame = document.querySelector('iframe');
-    frame.contentWindow.postMessage('message', '*');
 
     var iFramePath = environment.reportUrl + 'id=' + x.id + '&token=' + x.token;
-    window.open(iFramePath, '_blank');
+
+    window.open(iFramePath,"_blank");
   };
+
+
 }

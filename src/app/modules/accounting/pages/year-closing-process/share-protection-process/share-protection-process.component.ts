@@ -44,7 +44,10 @@ export class ShareProtectionProcessComponent implements OnInit, OnDestroy {
     private fb: FormBuilder,
     private toaster: ToastrService,
     private aService: ReportCommonService
-  ) {}
+  ) {
+    this.reportModel.ReportName = '';
+    this.reportModel.Values = [];
+  }
 
   ngOnInit(): void {
     this.initializeForm();
@@ -168,17 +171,17 @@ export class ShareProtectionProcessComponent implements OnInit, OnDestroy {
 
   public setParameter1(): void {
     var fValue = this.setupForm.value;
-    this.pService
-      .UpdateIntPostFlag(fValue.AccountTypeId)
-      .pipe(takeUntil(this.destroy$))
-      .subscribe(
-        (data) => {
-          //this.calculationStatusList = data;
-        },
-        (err) => {
-          this.spinner.hide();
-        }
-      );
+    // this.pService
+    //   .UpdateIntPostFlag(fValue.AccountTypeId)
+    //   .pipe(takeUntil(this.destroy$))
+    //   .subscribe(
+    //     (data) => {
+    //       //this.calculationStatusList = data;
+    //     },
+    //     (err) => {
+    //       this.spinner.hide();
+    //     }
+    //   );
     this.reportModel.Values = [];
 
     this.reportModel.Values.push(
@@ -206,19 +209,19 @@ export class ShareProtectionProcessComponent implements OnInit, OnDestroy {
     );
     if (this.branchNo == '') {
       this.reportModel.Values.push(new ReportKeyValue('BranchValue', '0'));
-      this.reportModel.ReportName = 'rptCsShareProtectionReportAll';
     } else {
       this.reportModel.Values.push(
         new ReportKeyValue('BranchValue', this.branchNo)
       );
-      this.reportModel.ReportName = 'rptCsShareInterestDetailReport';
-    }
 
-    this.getReportToken();
+    }
+    this.reportModel.ReportName = 'rptCsShareProtectionReportAll';
+
   }
 
   public getReportToken = () => {
     this.spinner.show();
+    this.setParameter1();
     console.log(this.reportModel);
     this.aService
       .getReportToken(this.reportModel)
