@@ -265,21 +265,22 @@ export class AutoManualTransactionComponent implements OnInit {
   }
 
   Preview() {
+    this.setParameter1();
     this.spinner.show();
     this.pService
       .Preview(+this.AutoManualTransferForm.get('AccountTypeId').value)
       .pipe(takeUntil(this.destroy$))
       .subscribe((data) => {
         this.spinner.hide();
-        alert('Preview Done');
       });
   }
 
   Post() {
     var data = new ManualPostTranModel();
     data.VoucherNo = this.AutoManualTransferForm.get('VoucherNo').value;
-    data.TrnDescription =
-      this.AutoManualTransferForm.get('TrnDescription').value;
+    data.TrnDescription = this.AutoManualTransferForm.get(
+      'TrnDescription'
+    ).value;
     data.AccType = +this.AutoManualTransferForm.get('AccountTypeCode').value;
     data.TransactionId = this.AutoManualTransferForm.get('TransactionId').value;
     data.Deduct = this.AutoManualTransferForm.get('Deduct').value;
@@ -304,8 +305,9 @@ export class AutoManualTransactionComponent implements OnInit {
   Reverse() {
     var data = new ManualPostTranModel();
     data.VoucherNo = this.AutoManualTransferForm.get('VoucherNo').value;
-    data.TrnDescription =
-      this.AutoManualTransferForm.get('TrnDescription').value;
+    data.TrnDescription = this.AutoManualTransferForm.get(
+      'TrnDescription'
+    ).value;
     data.AccType = +this.AutoManualTransferForm.get('AccountTypeCode').value;
     data.TransactionId = this.AutoManualTransferForm.get('TransactionId').value;
     data.Deduct = this.AutoManualTransferForm.get('Deduct').value;
@@ -331,8 +333,9 @@ export class AutoManualTransactionComponent implements OnInit {
   public setParameter1(): void {
     this.reportModel.Values = [];
     let selectedCode = this.inputHelpData.AccountTypeList.find(
-      (x) => x.Id == this.AutoManualTransferForm.value.SelectedAccountType
+      (x) => x.Id == this.AutoManualTransferForm.value.AccountTypeId
     );
+    console.log('selectedCode>>', selectedCode);
     var num = this.AutoManualTransferForm.value.TransactionId != '0' ? 0 : 1;
     var selectedIndex2 = this.AutoManualTransferForm.value.Deduct;
     var str1 = '',
@@ -380,6 +383,7 @@ export class AutoManualTransactionComponent implements OnInit {
 
   public getReportToken = () => {
     this.spinner.show();
+
     console.log(this.reportModel);
     this.aService
       .getReportToken(this.reportModel)

@@ -175,10 +175,10 @@ export class NewFixedDepositComponent implements OnInit, OnDestroy {
           this.fixedDepositForm.controls['AccountTypeCode'].setValue('');
           return;
         }
-        if (!data.HasMultipleAccount) {
-          if (!this.UserData?.AutoVchflag) {
+        if (!data.HasMultipleAccount){
+          if(!this.UserData?.AutoVchflag){
             document.getElementById(`VoucherNo`).focus();
-          } else {
+          }else{
             document.getElementById(`TransactionTypeCode`).focus();
           }
         }
