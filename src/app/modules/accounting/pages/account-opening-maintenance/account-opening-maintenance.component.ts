@@ -137,9 +137,11 @@ export class AccountOpeningMaintenanceComponent implements OnInit, OnDestroy {
             data.CorrAccountDescriptipn
           );
           this.MemType = data.MemType;
+          document.getElementById(`dateFormat`).focus();
           this.showNomiBtn = true;
         }
       });
+      
   }
 
   onAccountTypeChange(value: number): void {
@@ -170,7 +172,20 @@ export class AccountOpeningMaintenanceComponent implements OnInit, OnDestroy {
           this.accountOpenForm.controls['AccountTypeId'].setValue(0);
           this.accountOpenForm.controls['AccountTypeCode'].setValue('');
         }
+        
       });
+      document.getElementById(`MemberNo`).focus();
+  }
+  OnOpenDateHandler(){
+    if(this.accountViewModel.ShowDepositAmount){
+      document.getElementById(`DepositAmount`).focus();
+    }else if(this.accountViewModel.ShowFixedDepositAmount){
+      document.getElementById(`FixedDeposit`).focus();
+
+    }else if(!this.accountViewModel.ShowDepositAmount && !this.accountViewModel.ShowFixedDepositAmount){
+      document.getElementById(`Period`).focus();
+    }
+    // document.getElementById(`MemberNo`).focus();
   }
 
   onCreate(): void {

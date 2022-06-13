@@ -42,6 +42,7 @@ export class NewLoanApplicationService {
     this.newLoanApplication.LoanFirstInstallmentdate   = data.loanInfo.LoanFirstInstallmentdate;
     this.newLoanApplication.LoanGracePeriod   = data.loanInfo.LoanGracePeriod;
     this.newLoanApplication.DataShareList = data.shareGuarantorInfo.DataShareList;
+    this.newLoanApplication.AccAtyClass = data.loanInfo.AccAtyClass;
     if(data.shareGuarantorInfo.DataShareList==null){
       this.newLoanApplication.DataShareList = [];
     }
