@@ -23,7 +23,10 @@ import {
 import { UserInfo } from 'src/app/Models/Common.model';
 import { Store, select } from '@ngrx/store';
 import { getUserInfo } from 'src/app/selector/user.selectors';
-import { ReportCommonModel, ReportKeyValue } from 'src/app/Models/report-common.model';
+import {
+  ReportCommonModel,
+  ReportKeyValue,
+} from 'src/app/Models/report-common.model';
 import { ReportCommonService } from 'src/app/services/report-common.service';
 import { ImageProcessingService } from 'src/app/services/image-processing.service';
 import { ActivatedRoute } from '@angular/router';
@@ -48,8 +51,8 @@ export class LoanDisbursementComponent implements OnInit, OnDestroy {
   public Transactions: FormArray;
   public transactionList: IDisbursementTransactionModel[];
   public isDisabled: boolean = false;
-  public PrintFOptFlag:any;
-  public PrintFlag:any;
+  public PrintFOptFlag: any;
+  public PrintFlag: any;
 
   constructor(
     private fb: FormBuilder,
@@ -59,7 +62,7 @@ export class LoanDisbursementComponent implements OnInit, OnDestroy {
     private store: Store,
     private aService: ReportCommonService,
     private imageService: ImageProcessingService,
-    private route: ActivatedRoute,
+    private route: ActivatedRoute
   ) {
     this.accountDetailsData = { Success: true };
     this.reportModel.ReportName = 'CCULB_rptCSContraTransactionVchLoanDisburse';
@@ -107,7 +110,7 @@ export class LoanDisbursementComponent implements OnInit, OnDestroy {
       .GetInputHelp()
       .pipe(takeUntil(this.destroy$))
       .subscribe((data) => {
-        console.log("AllData:",data)
+        console.log('AllData:', data);
         this.inputHelpData = data;
         this.transactionList = data.Transactions;
         data.Transactions.forEach((x) => {
@@ -240,7 +243,11 @@ export class LoanDisbursementComponent implements OnInit, OnDestroy {
         this.loanDisbursementForm.controls['ApplicationDate'].setValue(
           this.accountDetailsData.AccLoanAppDate
         );
-        document.getElementById(`VoucherNo`).focus();
+        if (!this.UserData?.AutoVchflag) {
+          document.getElementById(`VoucherNo`).focus();
+        } else {
+          document.getElementById(`TransactionTypeCode`).focus();
+        }
       });
   }
 
@@ -389,11 +396,12 @@ export class LoanDisbursementComponent implements OnInit, OnDestroy {
           return;
         }
         alert(data.Message);
-        if(this.inputHelpData.PrintFlag==1 && this.inputHelpData.PrintFOptFlag==1)
-        {
+        if (
+          this.inputHelpData.PrintFlag == 1 &&
+          this.inputHelpData.PrintFOptFlag == 1
+        ) {
           this.getReportToken();
-        }
-        else{
+        } else {
           setTimeout(() => {
             location.reload();
           }, 1000);
@@ -405,10 +413,6 @@ export class LoanDisbursementComponent implements OnInit, OnDestroy {
     location.reload();
   }
 
-
-
-
-  
   public getReportToken = () => {
     if (this.loanDisbursementForm.controls['MemberNo'].value == '') {
       alert('Please Input Member Number!');
@@ -446,14 +450,13 @@ export class LoanDisbursementComponent implements OnInit, OnDestroy {
       new ReportKeyValue('MemberName', this.detailsData.MemberName)
     );
     this.reportModel.Values.push(new ReportKeyValue('VchNo', fValue.VoucherNo));
-    this.reportModel.Values.push(new ReportKeyValue('transactionTypeCode', fValue.TransactionTypeCode));
-
-    
+    this.reportModel.Values.push(
+      new ReportKeyValue('transactionTypeCode', fValue.TransactionTypeCode)
+    );
   }
 
   private setIframe = (x: any) => {
     var iFramePath = environment.reportUrl + 'id=' + x.id + '&token=' + x.token;
     window.open(iFramePath, '_blank');
-
   };
 }
