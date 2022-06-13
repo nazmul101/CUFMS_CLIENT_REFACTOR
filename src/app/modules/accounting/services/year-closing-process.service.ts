@@ -55,9 +55,7 @@ export class YearClosingProcessService {
       .pipe(catchError(this.handleError));
   }
 
-  public CalculateProcess(
-    accTypeId: number
-  ): Observable<any> {
+  public CalculateProcess(accTypeId: number): Observable<any> {
     return this.httpClient
       .get<any>(
         this.apiAction +
@@ -93,9 +91,7 @@ export class YearClosingProcessService {
       )
       .pipe(catchError(this.handleError));
   }
-  public PensionInterestCalculation(
-    accTypeId: number
-  ): Observable<any> {
+  public PensionInterestCalculation(accTypeId: number): Observable<any> {
     return this.httpClient
       .get<any>(
         this.apiAction +
@@ -153,14 +149,9 @@ export class YearClosingProcessService {
       )
       .pipe(catchError(this.handleError));
   }
-  public CalculateDividendProcess(
-    data: ProcessPostModel
-  ): Observable<any> {
+  public CalculateDividendProcess(data: ProcessPostModel): Observable<any> {
     return this.httpClient
-      .post<any>(
-        this.apiAction + 'DividendIntProcess/CalculateProcess',
-        data
-      )
+      .post<any>(this.apiAction + 'DividendIntProcess/CalculateProcess', data)
       .pipe(retry(1));
   }
 
@@ -368,5 +359,15 @@ export class YearClosingProcessService {
     }
     console.error(errorMessage);
     return throwError(errorMessage);
+  }
+
+  public UpdateServicePostFlag(accType: number): Observable<any> {
+    return this.httpClient
+      .get<any>(
+        this.apiAction +
+          `ServiceChargeIntProcess/UpdatePostFlag?accType=` +
+          accType
+      )
+      .pipe(catchError(this.handleError));
   }
 }

@@ -13,7 +13,10 @@ import { Subject } from 'rxjs';
 import { takeUntil } from 'rxjs/operators';
 import { SelectListFilter } from 'src/app/filters/select-list-filter';
 import { IdDescription } from 'src/app/interfaces/id-description';
-import { ReportCommonModel, ReportKeyValue } from 'src/app/Models/report-common.model';
+import {
+  ReportCommonModel,
+  ReportKeyValue,
+} from 'src/app/Models/report-common.model';
 import { ReportCommonService } from 'src/app/services/report-common.service';
 import { environment } from 'src/environments/environment';
 import {
@@ -35,11 +38,11 @@ export class ServiceChargeProcessComponent implements OnInit, OnDestroy {
   public interestDetailsData: InterestParamModel = new InterestParamModel();
   public calculationStatusList: CalculationStatusModel[] = [];
   private reportModel: ReportCommonModel = new ReportCommonModel();
-  
-  storefDate:any;
-  storetDate:any;
+
+  storefDate: any;
+  storetDate: any;
   displayIFrame = false;
-  AccDDLName:any;
+  AccDDLName: any;
 
   constructor(
     private pService: YearClosingProcessService,
@@ -49,7 +52,7 @@ export class ServiceChargeProcessComponent implements OnInit, OnDestroy {
     private aService: ReportCommonService,
     private toastr: ToastrService,
     public datepipe: DatePipe,
-    private router: Router,
+    private router: Router
   ) {
     this.reportModel.ReportName = 'CCULB_rptCsServiceChargeReport';
     this.reportModel.Values = [];
@@ -74,7 +77,6 @@ export class ServiceChargeProcessComponent implements OnInit, OnDestroy {
       .pipe(takeUntil(this.destroy$))
       .subscribe((data) => {
         this.accountTypeList = data;
-
       });
   }
 
@@ -94,10 +96,12 @@ export class ServiceChargeProcessComponent implements OnInit, OnDestroy {
       .subscribe((res) => {
         this.interestDetailsData = res.Data;
         this.calculationStatusList = res.StatusData;
-        console.log("AllData---->:", this.accountTypeList )
-        let selectedCode = this.accountTypeList.find(x=> x.Id == this.setupForm.value.AccountTypeId);
-        this.AccDDLName=selectedCode.Description;
-        console.log("AccDDL:---->",this.AccDDLName)
+        console.log('AllData---->:', this.accountTypeList);
+        let selectedCode = this.accountTypeList.find(
+          (x) => x.Id == this.setupForm.value.AccountTypeId
+        );
+        this.AccDDLName = selectedCode.Description;
+        console.log('AccDDL:---->', this.AccDDLName);
       });
   }
 
@@ -181,9 +185,6 @@ export class ServiceChargeProcessComponent implements OnInit, OnDestroy {
     }
   }
 
-
-
-
   // Date change event
   applicationDateChange() {
     var fv = this.setupForm.value;
@@ -205,9 +206,8 @@ export class ServiceChargeProcessComponent implements OnInit, OnDestroy {
   }
 
   public getReportToken = () => {
-    if(this.setupForm.value.AccountTypeCode=='')
-    {
-      this.toaster.warning("Please Select a AccType!!!")
+    if (this.setupForm.value.AccountTypeCode == '') {
+      this.toaster.warning('Please Select a AccType!!!');
       return;
     }
     this.spinner.show();
@@ -230,13 +230,16 @@ export class ServiceChargeProcessComponent implements OnInit, OnDestroy {
   private setParameter(): void {
     var fValue = this.setupForm.value;
     this.reportModel.Values = [];
-       this.reportModel.ReportName="CCULB_rptCsServiceChargeReport";
+    this.reportModel.ReportName = 'CCULB_rptCsServiceChargeReport';
 
-        this.reportModel.Values.push(new ReportKeyValue('AccTypeName',this.AccDDLName));
+    this.reportModel.Values.push(
+      new ReportKeyValue('AccTypeName', this.AccDDLName)
+    );
 
-        this.reportModel.Values.push(new ReportKeyValue('AccNo', fValue.AccountTypeCode));
+    this.reportModel.Values.push(
+      new ReportKeyValue('AccNo', fValue.AccountTypeCode)
+    );
   }
-
 
   private setIframe = (x: any) => {
     var iFramePath = environment.reportUrl + 'id=' + x.id + '&token=' + x.token;
@@ -247,6 +250,4 @@ export class ServiceChargeProcessComponent implements OnInit, OnDestroy {
   exitPage() {
     this.router.navigate(['accounting/']);
   }
-
-
 }

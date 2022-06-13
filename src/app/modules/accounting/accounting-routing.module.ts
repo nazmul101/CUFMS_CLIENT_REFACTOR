@@ -160,6 +160,8 @@ import { LoanDisbRecoveryAnalysisReportComponent } from './pages/reports/loan-di
 //import { LoanApplicationReport2Component } from './pages/reports/loan-application-report2/loan-application-report2.component';
 import { DetailListReportComponent } from './pages/reports/detail-list-report/detail-list-report.component';
 import { StandardAccountIntReportComponent } from './pages/reports/standard-account-int-report/standard-account-int-report.component';
+import { OpenMemberInformationsComponent } from './pages/open-member-informations/open-member-informations.component';
+import { AutoAccountOpenMemberInformationComponent } from './pages/open-member-informations/auto-account-open-member-information/auto-account-open-member-information.component';
 
 
 const routes: Routes = [
@@ -736,6 +738,16 @@ const routes: Routes = [
     path: 'standerd-account-int-report',
     component: StandardAccountIntReportComponent,
   },
+  {
+    path: 'open-member-information',
+    component: OpenMemberInformationsComponent,
+  },
+  {
+    path: 'open-member-information-auto-acc',
+    component: AutoAccountOpenMemberInformationComponent
+    ,
+  },
+
   
 ];
 

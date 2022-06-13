@@ -8,4 +8,5 @@ export interface MemberCreateResponse{
     Success:boolean;
     Message:string;
     LastApplicationNo:number;
+    NewAccNo:string;
 }

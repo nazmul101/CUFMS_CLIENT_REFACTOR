@@ -498,6 +498,14 @@ export class HouseKeepingService {
       data
     );
   }
+  public UpdateInterestCalculationData(data: any) {
+    return this.httpClient.post(
+      createUrl(
+        `HouseKeeping/ParameterMaintenanceInterestCalculation/UpdateData`
+      ),
+      data
+    );
+  }
   public DividendCalculationLoadData() {
     return this.httpClient.get(
       createUrl(`HouseKeeping/ParameterMaintenanceDividendCalculation/LoadData`)
@@ -524,6 +532,14 @@ export class HouseKeepingService {
       )
     );
   }
+  public RebateCalculationSubmitData(data: any) {
+    return this.httpClient.post(
+      createUrl(
+        `HouseKeeping/ParameterMaintenanceRebateCalculation/SubmitData`
+      ),
+      data
+    );
+  }
   public RebateCalculationUpdateData(data: any) {
     return this.httpClient.post(
       createUrl(
@@ -543,6 +559,36 @@ export class HouseKeepingService {
   public CreateLogoSubmitData(data) {
     return this.httpClient.post(
       createUrl(`ImageProcessing/CreateLogoSubmitData`),
+      data
+    );
+  }
+
+  public getDesignationCode() {
+    return this.httpClient.get(
+      createUrl(
+        `HouseKeeping/DesignationCode/GetAll`
+      )
+    );
+  }
+
+  public InserDesignationData(data) {
+    return this.httpClient.post(
+      createUrl(`HouseKeeping/DesignationCode/Insert`),
+      data
+    );
+  }
+
+  public getBankCode() {
+    return this.httpClient.get(
+      createUrl(
+        `HouseKeeping/BankCode/GetAll`
+      )
+    );
+  }
+
+  public InserBankData(data){
+    return this.httpClient.post(
+      createUrl(`HouseKeeping/BankCode/Insert`),
       data
     );
   }
