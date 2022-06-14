@@ -25,7 +25,10 @@ import { Store, select } from '@ngrx/store';
 import { getUserInfo } from 'src/app/selector/user.selectors';
 import { environment } from 'src/environments/environment';
 import { TransferDepositAccountViewModel } from '../../models/transfer-deposit.model';
-import { ReportCommonModel, ReportKeyValue } from 'src/app/Models/report-common.model';
+import {
+  ReportCommonModel,
+  ReportKeyValue,
+} from 'src/app/Models/report-common.model';
 import { ReportCommonService } from 'src/app/services/report-common.service';
 
 @Component({
@@ -51,7 +54,7 @@ export class LoanSettlementComponent implements OnInit, OnDestroy {
     private pService: LoanSettlementService,
     private spinner: NgxSpinnerService,
     private store: Store,
-    private aService: ReportCommonService,
+    private aService: ReportCommonService
   ) {
     this.accountDetailsData = { Success: true };
     this.reportModel.ReportName = 'CCULB_rptCSTransactionVchLoanSettlement';
@@ -181,8 +184,13 @@ export class LoanSettlementComponent implements OnInit, OnDestroy {
         this.loanSettlementForm.controls['AccTypeClass'].setValue(
           data.AccTypeClass
         );
-        if (!data.HasMultipleAccount)
-          document.getElementById(`VoucherNo`).focus();
+        if (!data.HasMultipleAccount) {
+          if (!this.UserData?.AutoVchflag) {
+            document.getElementById(`VoucherNo`).focus();
+          } else {
+            document.getElementById(`TransactionTypeCode`).focus();
+          }
+        }
       });
   }
 
@@ -288,7 +296,7 @@ export class LoanSettlementComponent implements OnInit, OnDestroy {
     fValue.MemRegNo = this.detailsData.MemRegNo;
     fValue.MemSubRegNo = this.detailsData.MemSubRegNo;
     fValue.MemColCode = this.detailsData.MemColCode;
-    console.log('====', fValue)
+    console.log('====', fValue);
     this.pService
       .onAmountChange(fValue)
       .pipe(takeUntil(this.destroy$))
@@ -329,19 +337,18 @@ export class LoanSettlementComponent implements OnInit, OnDestroy {
           return;
         }
         alert(data.Message);
-        if(this.inputHelpData.PrintFlag==1 && this.inputHelpData.PrintFOptFlag==1)
-        {
+        if (
+          this.inputHelpData.PrintFlag == 1 &&
+          this.inputHelpData.PrintFOptFlag == 1
+        ) {
           this.getReportToken();
-        }
-        else{
+        } else {
           setTimeout(() => {
             location.reload();
           }, 1000);
         }
-       
       });
   }
-
 
   public getReportToken = () => {
     if (this.loanSettlementForm.controls['MemberNo'].value == '') {
@@ -356,7 +363,7 @@ export class LoanSettlementComponent implements OnInit, OnDestroy {
       .getReportToken(this.reportModel)
       .pipe(takeUntil(this.destroy$))
       .subscribe(
-        async(x) => {
+        async (x) => {
           await this.setIframe(x);
           this.spinner.hide();
           setTimeout(() => {
@@ -379,14 +386,10 @@ export class LoanSettlementComponent implements OnInit, OnDestroy {
     this.reportModel.Values.push(
       new ReportKeyValue('MemberName', this.detailsData.MemberName)
     );
-    this.reportModel.Values.push(
-      new ReportKeyValue('VchNo', fValue.VoucherNo)
-    );
+    this.reportModel.Values.push(new ReportKeyValue('VchNo', fValue.VoucherNo));
     this.reportModel.Values.push(
       new ReportKeyValue('TransactionTypeCode', fValue.TransactionTypeCode)
     );
-    
-
   }
 
   private setIframe = (x: any) => {

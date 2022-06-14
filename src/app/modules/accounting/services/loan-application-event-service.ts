@@ -65,7 +65,7 @@ export class LoanApplicationEventService{
         this.loanApplicationForm.controls['LoanMemberNo'].setValue(null);
         this.loanApplicationForm.controls['LoanMemberName'].setValue(null);
         this.loanApplicationForm.controls['PrmLoanGuarantyAmtPerc'].setValue(item.PrmLoanGuarantyAmtPerc);
-
+        this.loanApplicationForm.controls['AccAtyClass'].setValue(item.AccTypeClass);
     }
 
     public setLoanDetails(item:LoanAmountViewModel):void{

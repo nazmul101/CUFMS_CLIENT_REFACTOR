@@ -187,7 +187,9 @@ export class TransferDepositComponent implements OnInit, OnDestroy {
         this.cashDepositForm.controls['AccTypeClass'].setValue(
           data.AccTypeClass
         );
-        document.getElementById(`VoucherNo`).focus();
+        if (!this.UserData?.AutoVchflag) {
+          document.getElementById(`VoucherNo`).focus();
+        }
       });
   }
 
@@ -295,10 +297,12 @@ export class TransferDepositComponent implements OnInit, OnDestroy {
           return;
         }
         alert(data.Message);
-        if (this.inputHelpData.PrintFlag == 1 && this.inputHelpData.PrintFOptFlag == 1) {
+        if (
+          this.inputHelpData.PrintFlag == 1 &&
+          this.inputHelpData.PrintFOptFlag == 1
+        ) {
           this.getReportToken();
-        }
-        else{
+        } else {
           setTimeout(() => {
             location.reload();
           }, 1000);
@@ -320,8 +324,8 @@ export class TransferDepositComponent implements OnInit, OnDestroy {
       .getReportToken(this.reportModel)
       .pipe(takeUntil(this.destroy$))
       .subscribe(
-       async (x) => {
-         await this.setIframe(x);
+        async (x) => {
+          await this.setIframe(x);
           this.spinner.hide();
           setTimeout(() => {
             location.reload();
@@ -341,12 +345,9 @@ export class TransferDepositComponent implements OnInit, OnDestroy {
       new ReportKeyValue('MemberNo', fValue.MemberNo)
     );
     this.reportModel.Values.push(
-      new ReportKeyValue('MemberName', this. detailsData.MemberName)
+      new ReportKeyValue('MemberName', this.detailsData.MemberName)
     );
-    this.reportModel.Values.push(
-      new ReportKeyValue('VchNo', fValue.VoucherNo)
-    );
-
+    this.reportModel.Values.push(new ReportKeyValue('VchNo', fValue.VoucherNo));
   }
 
   private setIframe = (x: any) => {

@@ -254,6 +254,7 @@ export class EditMemberInformationsComponent implements OnInit {
           this.editMemberInformationsForm.controls['DateOfBirth'].setValue(
             this.memberInfo.DateOfBirth
           );
+          console.log("this is member age", this.memberInfo.DateOfBirth)
           this.editMemberInformationsForm.controls['MemRegNo'].setValue(
             this.memberInfo.MemRegNo
           );

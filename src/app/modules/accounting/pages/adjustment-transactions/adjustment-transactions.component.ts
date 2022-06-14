@@ -414,7 +414,9 @@ export class AdjustmentTransactionsComponent implements OnInit, OnDestroy {
         this.accountDetailsData = data;
         this.adjustmentForm.controls['AccountNo'].setValue(data.AccountNo);
         this.detailsData.HasMultipleAccount = false;
-        document.getElementById(`VoucherNo`).focus();
+        if (!this.UserData?.AutoVchflag) {
+          document.getElementById(`VoucherNo`).focus();
+        }
       });
   }
 
@@ -512,11 +514,9 @@ export class AdjustmentTransactionsComponent implements OnInit, OnDestroy {
       new ReportKeyValue('MemberNo', fValue.MemberNo)
     );
     this.reportModel.Values.push(
-      new ReportKeyValue('MemberName', this. detailsData.MemberName)
+      new ReportKeyValue('MemberName', this.detailsData.MemberName)
     );
-    this.reportModel.Values.push(
-      new ReportKeyValue('VchNo', fValue.VoucherNo)
-    );
+    this.reportModel.Values.push(new ReportKeyValue('VchNo', fValue.VoucherNo));
     this.reportModel.Values.push(
       new ReportKeyValue('transactionTypeCode', fValue.TransactionTypeCode)
     );

@@ -85,7 +85,8 @@ export class ShareProtectionProcessComponent implements OnInit, OnDestroy {
       .GetInterestDetails(value)
       .pipe(takeUntil(this.destroy$))
       .subscribe((data) => {
-        this.interestDetailsData = data;
+        this.interestDetailsData = data?.Data;
+        this.calculationStatusList = data?.StatusData;
       });
   }
 
@@ -214,10 +215,8 @@ export class ShareProtectionProcessComponent implements OnInit, OnDestroy {
       this.reportModel.Values.push(
         new ReportKeyValue('BranchValue', this.branchNo)
       );
-
     }
     this.reportModel.ReportName = 'rptCsShareProtectionReportAll';
-
   }
 
   public getReportToken = () => {

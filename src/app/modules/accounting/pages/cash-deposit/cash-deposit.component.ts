@@ -310,6 +310,12 @@ export class CashDepositComponent implements OnInit, OnDestroy {
     });
   }
 
+  onAmountReceivedEnterHandler(e: KeyboardEvent) {
+    if (e.keyCode != 13) return;
+      document.getElementById(`update`).focus();
+      return;
+  }
+
   onEnterOldAccHandler(e: KeyboardEvent) {
     if (e.keyCode != 13) return;
     if (!this.cashDepositForm.controls['OldAccountNo'].value) {
@@ -317,7 +323,6 @@ export class CashDepositComponent implements OnInit, OnDestroy {
       return;
     }
   }
-
   onOldAccNoChange(): void {
     var data = {
       OldMemNo: +this.cashDepositForm.controls['OldAccountNo'].value,
@@ -372,7 +377,12 @@ export class CashDepositComponent implements OnInit, OnDestroy {
           return;
         }
         this.detailsData = data;
-        document.getElementById(`VoucherNo`).focus();
+        if(!this.UserData?.AutoVchflag){
+          document.getElementById(`VoucherNo`).focus();
+        }else{
+          document.getElementById(`GLAccNo${0}`).focus();
+        }
+        
       });
   }
 
@@ -433,7 +443,9 @@ export class CashDepositComponent implements OnInit, OnDestroy {
       .subscribe((r) => {
         this.spinner.hide();
         if (!r.Success) {
+          console.log("this is message", r.Message);
           alert(r.Message);
+          document.getElementById(`amount_received`).focus()
           return;
         }
         this.detailsData.DepositTransactions = r.Data;
@@ -466,6 +478,7 @@ export class CashDepositComponent implements OnInit, OnDestroy {
           this.detailsData.DepositTransactions[i].TrnAmount = 0;
           this.ReloadRepositList(this.detailsData.DepositTransactions);
           alert(r.Message);
+          
           return;
         }
       });
@@ -493,6 +506,7 @@ export class CashDepositComponent implements OnInit, OnDestroy {
           this.detailsData.DepositTransactions[i].TrnAmount = 0;
           this.ReloadRepositList(this.detailsData.DepositTransactions);
           alert(r.Message);
+          
           return;
         }
       });

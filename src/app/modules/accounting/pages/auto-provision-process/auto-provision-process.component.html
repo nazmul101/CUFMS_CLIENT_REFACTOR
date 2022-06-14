@@ -3,7 +3,7 @@
         <div class="mx-auto border col-md-7">
             <p class="bg-dark title">Auto Provision Processing</p>
             <div class="form-row">
-                <label class="col-md-2 col-form-label">Account Type:</label>
+                <label class="col-md-2 col-form-label">Account Type:<span class="text-danger">*</span></label>
                 <div class="form-group col-md-4">
                     <input (focusout)="changeAccountTypeHandler($event)" type="text" class="form-control"
                         id="AccountType" formControlName="AccountType" name="AccountType" />
