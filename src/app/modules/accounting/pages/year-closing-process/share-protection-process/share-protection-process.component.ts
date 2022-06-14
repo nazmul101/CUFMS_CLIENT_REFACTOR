@@ -100,6 +100,7 @@ export class ShareProtectionProcessComponent implements OnInit, OnDestroy {
         .subscribe(
           (data) => {
             this.calculationStatusList = data;
+            console.log("CalCulatedData:::->",this.calculationStatusList)
             this.spinner.hide();
             alert('Calculation Done');
           },

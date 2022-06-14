@@ -237,9 +237,9 @@ export class DividendProcessComponent implements OnInit, OnDestroy {
       new ReportKeyValue('CommonName2', valueCommonName2)
     );
     if (fValue.DividendTypeId == '3') {
-      this.reportModel.Values.push(new ReportKeyValue('CommonNo2', '1'));
+      this.reportModel.Values.push(new ReportKeyValue('CommonNo3', '1'));
     } else {
-      this.reportModel.Values.push(new ReportKeyValue('CommonNo2', '0'));
+      this.reportModel.Values.push(new ReportKeyValue('CommonNo3', '0'));
     }
     if (fValue.BranchCode == '') {
       this.reportModel.Values.push(new ReportKeyValue('BranchValue', '0'));
@@ -250,6 +250,9 @@ export class DividendProcessComponent implements OnInit, OnDestroy {
       );
       this.reportModel.ReportName = 'CCULB_rptCsShareInterestReport';
     }
+
+    this.getReportToken();
+
   }
 
   public setParameter2(): void {
@@ -286,7 +289,7 @@ export class DividendProcessComponent implements OnInit, OnDestroy {
       this.reportModel.ReportName = 'CCULB_rptCsShareInterestDetailReportAll';
     } else {
       this.reportModel.Values.push(
-        new ReportKeyValue('BranchValue', fValue.BranchCode)
+        new ReportKeyValue('BranchValue', '0')
       );
       this.reportModel.ReportName = 'rptCsShareInterestDetailReport';
     }
@@ -345,7 +348,6 @@ export class DividendProcessComponent implements OnInit, OnDestroy {
 
   public getReportToken = () => {
     this.spinner.show();
-    this.setParameter1();
     this.displayIFrame = true;
     console.log(this.reportModel);
     this.aService

@@ -8,6 +8,7 @@ import {
 } from '@angular/forms';
 import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
 import { ActivatedRoute, ActivatedRouteSnapshot } from '@angular/router';
+import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { select, Store } from '@ngrx/store';
 import { NgxSpinnerService } from 'ngx-spinner';
 import { ToastrService } from 'ngx-toastr';
@@ -18,6 +19,7 @@ import {
   ReportCommonModel,
   ReportKeyValue,
 } from 'src/app/Models/report-common.model';
+import { AllMemberInformationComponent } from 'src/app/pages/public/all-member-information/all-member-information.component';
 import { getUserInfo } from 'src/app/selector/user.selectors';
 import { CashDepositService } from 'src/app/services/cash-deposit.service';
 import { ReportCommonService } from 'src/app/services/report-common.service';
@@ -69,7 +71,8 @@ export class CashDepositComponent implements OnInit, OnDestroy {
     private store: Store,
     private sanitizer: DomSanitizer,
     private aService: ReportCommonService,
-    private route: ActivatedRoute
+    private route: ActivatedRoute,
+    private modalService: NgbModal,
   ) {
     this.accountDetailsData = {
       Success: true,
@@ -382,7 +385,7 @@ export class CashDepositComponent implements OnInit, OnDestroy {
         }else{
           document.getElementById(`GLAccNo${0}`).focus();
         }
-        
+
       });
   }
 
@@ -478,7 +481,7 @@ export class CashDepositComponent implements OnInit, OnDestroy {
           this.detailsData.DepositTransactions[i].TrnAmount = 0;
           this.ReloadRepositList(this.detailsData.DepositTransactions);
           alert(r.Message);
-          
+
           return;
         }
       });
@@ -506,7 +509,7 @@ export class CashDepositComponent implements OnInit, OnDestroy {
           this.detailsData.DepositTransactions[i].TrnAmount = 0;
           this.ReloadRepositList(this.detailsData.DepositTransactions);
           alert(r.Message);
-          
+
           return;
         }
       });
@@ -675,4 +678,17 @@ export class CashDepositComponent implements OnInit, OnDestroy {
       location.reload();
     }, 1000);
   };
+
+  // show all member info
+  showAllMember(){
+    const modalRef = this.modalService.open(AllMemberInformationComponent,
+      { size: 'lg', backdrop: 'static', keyboard: false });
+    modalRef.result.then(data=>{
+      if(data!=0){
+        this.cashDepositForm.controls['MemberNo'].setValue(data);
+        this.onMemberChange();
+      }
+    })
+  }
+
 }
