@@ -59,11 +59,11 @@
                 </tr>
                 <tr>
                     <td>Approve Amount:</td>
-                    <td> <input class="form-control" formControlName="verifyAmount" (change)="verifyAmountChange()" type="text"> </td>
+                    <td> <input class="form-control" formControlName="verifyAmount" (change)="verifyAmountChange()" (keydown)="verifyAmountChangekeydown($event)" type="text"> </td>
                     <td>No of Installment:</td>
-                    <td> <input class="form-control" formControlName="noOfInstallment" (change)="noOfInstallmentChange()" type="text"> </td>
+                    <td> <input class="form-control" id="noOfInstallment" formControlName="noOfInstallment" (change)="noOfInstallmentChange()" (keydown)="noOfInstallmentChangekeydown($event)" type="text"> </td>
                     <td>Installment Amount:</td>
-                    <td> <input class="form-control" formControlName="installmentAmount"(change)="installmentAmountChange()" type="text"> </td>
+                    <td> <input class="form-control" id="installmentAmount" formControlName="installmentAmount"(change)="installmentAmountChange()" (keydown)="installmentAmountChangekeydown($event)" type="text"> </td>
                 </tr>
                 <tr>
                     <td>Last Installment Amount:</td>
@@ -76,6 +76,7 @@
                             bsDatepicker
                             formControlName="firstInstallmentDate"
                             (ngModelChange)="firstInstallmentDateChange()"
+                            (keydown)="firstInstallmentDateChangekeydown($event)"
                             [bsConfig]="{ dateInputFormat: 'DD/MM/YYYY' }"
                             autocomplete="off"
                         >
@@ -93,7 +94,7 @@
             <div class="form-group row">
                 <label for="select" class="col-md-2 col-form-label">Approve Note :</label>
                 <div class="col-md-10 mt-1">
-                    <select formControlName="selectedVerifyCode" id="select" class="form-control pt-0">
+                    <select formControlName="selectedVerifyCode" id="selectedVerifyCode" class="form-control pt-0" (change)="ApproveNoteChange()">
                         <option value="0">-Select-</option>
                         <option *ngFor="let item of VerifyCodeDropDown" [value]="item.Id">{{item.Description}}
                         </option>
@@ -103,7 +104,7 @@
             <div class="form-group row">
             <label for="select" class="col-md-2 col-form-label">Description :</label>
             <div class="col-md-10 mt-1">
-                <input type="text" formControlName="description" class="form-control">
+                <input type="text" id="description" formControlName="description" class="form-control">
             </div>
         </div>
         </div>
