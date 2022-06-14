@@ -492,8 +492,8 @@ export class AdjustmentTransactionsComponent implements OnInit, OnDestroy {
       .getReportToken(this.reportModel)
       .pipe(takeUntil(this.destroy$))
       .subscribe(
-        (x) => {
-          this.setIframe(x);
+        async (x) => {
+         await this.setIframe(x);
           this.spinner.hide();
           setTimeout(() => {
             location.reload();
