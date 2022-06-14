@@ -105,7 +105,8 @@ export class PensionProcessComponent implements OnInit, OnDestroy {
       .GetInterestDetails(value)
       .pipe(takeUntil(this.destroy$))
       .subscribe((data) => {
-        this.interestDetailsData = data;
+        this.interestDetailsData = data?.Data;
+        this.calculationStatusList = data?.StatusData;
       });
   }
 
@@ -119,7 +120,7 @@ export class PensionProcessComponent implements OnInit, OnDestroy {
         .subscribe(
           (data) => {
             this.spinner.hide();
-            if(!data.Success){
+            if (!data.Success) {
               alert(data.Message);
               return;
             }

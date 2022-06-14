@@ -422,6 +422,7 @@ export class OpenMemberInformationsComponent implements OnInit, OnDestroy {
         expLimit
       );
       this.toogle = false;
+      document.getElementById(`PassportIssuePlace`).focus();
       return;
     } else if (e.target.value == 10) {
       var value = new Date(this.memberApplicationForm.value.PassportIssueDate);
@@ -444,9 +445,12 @@ export class OpenMemberInformationsComponent implements OnInit, OnDestroy {
       this.memberApplicationForm.controls['PassportExpiryDate'].setValue(
         expLimit
       );
+   
       this.toogle = false;
+      document.getElementById(`PassportIssuePlace`).focus();
       return;
     }
+    
   }
   // Datevalidation() {
   //   var value = new Date(this.memberApplicationForm.value.PassportExpiryDate);
@@ -549,7 +553,7 @@ export class OpenMemberInformationsComponent implements OnInit, OnDestroy {
   }
   onEnterPassHandler(e: KeyboardEvent) {
     if (e.keyCode != 13) return;
-    document.getElementById(`PassportIssuePlace`).focus();
+    document.getElementById(`dateFormatP`).focus();
   }
   onEnterPassIssPHandler(e: KeyboardEvent) {
     if (e.keyCode != 13) return;
@@ -557,7 +561,7 @@ export class OpenMemberInformationsComponent implements OnInit, OnDestroy {
   }
   onEnterTINHandler(e: KeyboardEvent) {
     if (e.keyCode != 13) return;
-    document.getElementById(`MemBloodGroup`).focus();
+    document.getElementById(`dateFormatLT`).focus();
   }
 
   onEnterEmpHandler(e: KeyboardEvent) {
@@ -569,11 +573,24 @@ export class OpenMemberInformationsComponent implements OnInit, OnDestroy {
     if (e.keyCode != 13) return;
     document.getElementById(`Occupation`).focus();
   }
+  onTaxDateChange() {
+    document.getElementById(`MemBloodGroup`).focus();
+  }
 
+  onBloodGroupChange(e: KeyboardEvent){
+    if (e.keyCode != 13) return;
+    document.getElementById(`dateFormatDOA`).focus();
+  }
+  onBloodChange(){
+    document.getElementById(`dateFormatDOA`).focus();
+  }
   onAnniversaryDateChange() {
-    document.getElementById(`EmployerAddress`).focus();
+    document.getElementById(`EmployerName`).focus();
   }
   onNationalityChange() {
     document.getElementById(`MemEduQualification`).focus();
+  }
+  OnOccupation(){
+    document.getElementById(`Nationality`).focus();
   }
 }

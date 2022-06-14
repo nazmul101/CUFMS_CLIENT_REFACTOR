@@ -41,7 +41,7 @@ import { ActivatedRoute, ActivatedRouteSnapshot } from '@angular/router';
   styleUrls: ['./benefit-withdrawal.component.css'],
 })
 export class BenefitWithdrawalComponent implements OnInit, OnDestroy {
-  module:string = "1";
+  module: string = '1';
   UserData: UserInfo;
   interestWithdrawalForm: FormGroup;
   private destroy$: Subject<void> = new Subject<void>();
@@ -58,8 +58,8 @@ export class BenefitWithdrawalComponent implements OnInit, OnDestroy {
   imageUrl: string = '';
   TrnAmount: number = 0;
   TransactionType: any;
-  PrintFlag:any;
-  PrintFOptionFlag:any;
+  PrintFlag: any;
+  PrintFOptionFlag: any;
 
   constructor(
     private fb: FormBuilder,
@@ -70,7 +70,7 @@ export class BenefitWithdrawalComponent implements OnInit, OnDestroy {
     private spinner: NgxSpinnerService,
     private store: Store,
     private router: Router,
-    private route: ActivatedRoute,
+    private route: ActivatedRoute
   ) {
     this.accountDetailsData = { Success: true };
     this.reportModel.ReportName =
@@ -79,26 +79,37 @@ export class BenefitWithdrawalComponent implements OnInit, OnDestroy {
   }
 
   getResolvedUrl(route: ActivatedRouteSnapshot): string {
-    let url = route.pathFromRoot.map((v) => v.url.map((segment) => segment.toString()).join('/')).join('/');
+    let url = route.pathFromRoot
+      .map((v) => v.url.map((segment) => segment.toString()).join('/'))
+      .join('/');
     const queryParam = route.queryParamMap;
     if (queryParam.keys.length > 0) {
-      url += '?' + queryParam.keys.map(key => queryParam.getAll(key).map(value => key + '=' + value).join('&')).join('&');
+      url +=
+        '?' +
+        queryParam.keys
+          .map((key) =>
+            queryParam
+              .getAll(key)
+              .map((value) => key + '=' + value)
+              .join('&')
+          )
+          .join('&');
     }
     return this.getModuleName(url);
   }
-  getModuleName(urlData:any){
-    console.log(urlData)
+  getModuleName(urlData: any) {
+    console.log(urlData);
     var result = '';
-    for(var i=1;i<urlData.length;i++){
-      if(urlData[i]=='/') return result;
-      result+=urlData[i];
+    for (var i = 1; i < urlData.length; i++) {
+      if (urlData[i] == '/') return result;
+      result += urlData[i];
     }
   }
 
   ngOnInit(): void {
     var urlData = this.getResolvedUrl(this.route.snapshot);
-    if(urlData=='booth') this.module = '3'
-    else if(urlData=='accounting') this.module = '1';
+    if (urlData == 'booth') this.module = '3';
+    else if (urlData == 'accounting') this.module = '1';
     this.store.pipe(select(getUserInfo)).subscribe((userInfo: UserInfo) => {
       this.UserData = userInfo;
     });
@@ -140,8 +151,8 @@ export class BenefitWithdrawalComponent implements OnInit, OnDestroy {
       .pipe(takeUntil(this.destroy$))
       .subscribe((data) => {
         this.inputHelpData = data;
-        this.PrintFlag=this.inputHelpData.PrintFlag;
-        this.PrintFOptionFlag=this.inputHelpData.PrintFOptFlag;
+        this.PrintFlag = this.inputHelpData.PrintFlag;
+        this.PrintFOptionFlag = this.inputHelpData.PrintFOptFlag;
         this.spinner.hide();
       });
   }
@@ -179,12 +190,12 @@ export class BenefitWithdrawalComponent implements OnInit, OnDestroy {
           data.AccTypeClass
         );
         if (this.inputHelpData.ShowOldAccNo) {
-        if(this.inputHelpData.ShowOldAccNo && this.module!='3'){
-          document.getElementById(`OldAccountNo`).focus();
-        } else {
-          document.getElementById(`MemberNo`).focus();
+          if (this.inputHelpData.ShowOldAccNo && this.module != '3') {
+            document.getElementById(`OldAccountNo`).focus();
+          } else {
+            document.getElementById(`MemberNo`).focus();
+          }
         }
-      }
       });
   }
 
@@ -261,10 +272,7 @@ export class BenefitWithdrawalComponent implements OnInit, OnDestroy {
           return;
         }
         this.detailsData = data;
-        console.log('MemNameDetails:', this.detailsData.MemberName);
         this.ViewImage();
-        if (!data.HasMultipleAccount)
-          document.getElementById(`VoucherNo`).focus();
         this.interestWithdrawalForm.controls['MemType'].setValue(data.MemType);
         this.interestWithdrawalForm.controls['OldAccountNo'].setValue(
           data.OldAccountNo == 0 ? '' : data.OldAccountNo
@@ -274,6 +282,13 @@ export class BenefitWithdrawalComponent implements OnInit, OnDestroy {
         this.interestWithdrawalForm.controls['AccountNo'].setValue(
           data.AccountDetails.AccountNo
         );
+        if (!data.HasMultipleAccount) {
+          if (!this.UserData?.AutoVchflag) {
+            document.getElementById(`VoucherNo`).focus();
+          } else {
+            document.getElementById(`TransactionTypeCode`).focus();
+          }
+        }
       });
   }
 
@@ -501,8 +516,7 @@ export class BenefitWithdrawalComponent implements OnInit, OnDestroy {
           return;
         }
         this.toaster.success(data.Message);
-        if(this.PrintFlag==1 && this.PrintFOptionFlag==1)
-        {
+        if (this.PrintFlag == 1 && this.PrintFOptionFlag == 1) {
           this.getReportToken();
         }
 

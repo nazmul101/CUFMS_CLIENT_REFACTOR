@@ -925,6 +925,8 @@
                       id="MemBloodGroup"
                       class="form-control pt-0"
                       formControlName="MemBloodGroup"
+                      (change)="onBloodChange()"
+                      (keydown)="onBloodGroupChange($event)"
                     >
                       <option value="0">-Select-</option>
                       <option
@@ -962,7 +964,7 @@
                   >
                   <div class="col-md-7">
                     <input
-                      id="dateFormat"
+                      id="dateFormatP"
                       type="text"
                       placeholder="DD/MM/YYYY"
                       class="form-control"
@@ -1000,7 +1002,7 @@
                   >
                   <div class="col-md-7">
                     <input
-                      id="dateFormat"
+                      id="dateFormatLT"
                       type="text"
                       placeholder="DD/MM/YYYY"
                       class="form-control"
@@ -1008,6 +1010,7 @@
                       formControlName="LastTaxPayDate"
                       autocomplete="off"
                       [bsConfig]="{ dateInputFormat: 'DD/MM/YYYY' }"
+                      (ngModelChange)="onTaxDateChange()"
                     />
                   </div>
                 </div>
@@ -1018,7 +1021,7 @@
                   >
                   <div class="col-md-7">
                     <input
-                      id="dateFormat"
+                      id="dateFormatDOA"
                       type="text"
                       placeholder="DD/MM/YYYY"
                       class="form-control"
@@ -1065,6 +1068,7 @@
                       id="Occupation"
                       class="form-control pt-0"
                       formControlName="Occupation"
+                      (change)="OnOccupation()"
                     >
                       <option
                         *ngFor="let item of inputHelpData.Occupation"
@@ -1080,6 +1084,7 @@
                   <label class="col-md-5 col-form-label">Nationality:</label>
                   <div class="col-md-7">
                     <select
+                      id="Nationality"
                       class="form-control pt-0"
                       formControlName="Nationality"
                       (change)="onNationalityChange()"

@@ -59,7 +59,8 @@ export class EncashmentComponent implements OnInit {
     private aService: ReportCommonService
   ) {
     this.accountDetailsData = { Success: true };
-    this.reportModel.ReportName = 'CCULB_rptCSContraEncashmentTransactionVchForEncashment';
+    this.reportModel.ReportName =
+      'CCULB_rptCSContraEncashmentTransactionVchForEncashment';
     this.reportModel.Values = [];
   }
 
@@ -254,8 +255,6 @@ export class EncashmentComponent implements OnInit {
           this.EncashmentForm.controls['MemberNo'].setValue('');
           return;
         }
-        if (!data.HasMultipleAccount)
-          document.getElementById(`VoucherNo`).focus();
         this.detailsData = data;
         this.ViewImage();
         this.accountDetailsData = data.AccountDetails;
@@ -266,6 +265,13 @@ export class EncashmentComponent implements OnInit {
         this.EncashmentForm.controls['OldAccountNo'].setValue(
           data.AccountDetails.OldAccountNo
         );
+        if (!data.HasMultipleAccount) {
+          if (!this.UserData?.AutoVchflag) {
+            document.getElementById(`VoucherNo`).focus();
+          } else {
+            document.getElementById(`TransactionTypeCode`).focus();
+          }
+        }
       });
   }
 
@@ -458,8 +464,8 @@ export class EncashmentComponent implements OnInit {
       .getReportToken(this.reportModel)
       .pipe(takeUntil(this.destroy$))
       .subscribe(
-       async (x) => {
-        await  this.setIframe(x);
+        async (x) => {
+          await this.setIframe(x);
           this.spinner.hide();
           setTimeout(() => {
             location.reload();
@@ -473,7 +479,8 @@ export class EncashmentComponent implements OnInit {
   private setParameter(): void {
     var fValue = this.EncashmentForm.value;
     this.reportModel.Values = [];
-    this.reportModel.ReportName = 'CCULB_rptCSContraEncashmentTransactionVchForEncashment';
+    this.reportModel.ReportName =
+      'CCULB_rptCSContraEncashmentTransactionVchForEncashment';
     console.log('PushedVaalue:', fValue.MemberNo);
     this.reportModel.Values.push(
       new ReportKeyValue('MemberNo', fValue.MemberNo)

@@ -56,6 +56,7 @@ export class LoanApplicationCreateModel{
     MemType?:number;
     GraceFlag?:number;
     DepositMode?:number;
+    AccAtyClass?:number;
 
     DataShareList?: [];
     DataPropertyList?: [];

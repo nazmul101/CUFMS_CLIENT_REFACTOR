@@ -123,7 +123,8 @@ export class DividendProcessComponent implements OnInit, OnDestroy {
       .GetInterestDetails(value)
       .pipe(takeUntil(this.destroy$))
       .subscribe((data) => {
-        this.interestDetailsData = data;
+        this.interestDetailsData = data?.Data;
+        this.calculationStatusList = data?.StatusData;
       });
   }
 
@@ -249,7 +250,6 @@ export class DividendProcessComponent implements OnInit, OnDestroy {
       );
       this.reportModel.ReportName = 'CCULB_rptCsShareInterestReport';
     }
-
   }
 
   public setParameter2(): void {
@@ -362,11 +362,8 @@ export class DividendProcessComponent implements OnInit, OnDestroy {
       );
   };
   private setIframe = (x: any) => {
-
     var iFramePath = environment.reportUrl + 'id=' + x.id + '&token=' + x.token;
 
-    window.open(iFramePath,"_blank");
+    window.open(iFramePath, '_blank');
   };
-
-
 }
