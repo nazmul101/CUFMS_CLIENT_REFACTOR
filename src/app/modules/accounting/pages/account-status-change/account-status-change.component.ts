@@ -110,6 +110,7 @@ export class AccountStatusChangeComponent implements OnInit {
         }
       );
   };
+
   selectAccountTypeChangeHandler = (e) => {
     if (!this.MemNo) {
       alert('Please Insert Member No!');
@@ -148,7 +149,9 @@ export class AccountStatusChangeComponent implements OnInit {
                     TotalLienAmount: x.AccLienAmt,
                     CurrentReference: x.AccStatusNote,
                     CurrentStatus: status.Description,
-                    Since: new Date(x.AccStatusDate).toLocaleDateString(),
+                    Since: new Date(x.AccStatusDate).toLocaleDateString(
+                      'en-GB'
+                    ),
                   });
                 },
                 (err) => {
@@ -163,11 +166,16 @@ export class AccountStatusChangeComponent implements OnInit {
       );
   };
   convertDateToString(str) {
-    console.log('change');
     var date = new Date(str),
       mnth = ('0' + (date.getMonth() + 1)).slice(-2),
       day = ('0' + date.getDate()).slice(-2);
-    return [day, mnth, date.getFullYear()].join('/');
+    return [date.getFullYear(), mnth, day].join('-');
+  }
+  convertDatebaseFormat(str) {
+    var day = str[0] + str[1];
+    var month = str[3] + str[4];
+    var year = str[6] + str[7] + str[8] + str[9];
+    return [year, month, day].join('-');
   }
   UpdateAccountStatus = () => {
     if (!this.MemNo) {
@@ -181,14 +189,15 @@ export class AccountStatusChangeComponent implements OnInit {
       AccStatus: FormData.SelectedChangeStatus,
       AccStatusDate:
         typeof this.AccountStatusChangeForm.value.StatusDate == 'string'
-          ? this.AccountStatusChangeForm.value.StatusDate
+          ? this.convertDatebaseFormat(
+              this.AccountStatusChangeForm.value.StatusDate
+            )
           : this.convertDateToString(
               this.AccountStatusChangeForm.value.StatusDate
             ),
       AccStatusNote: FormData.Reference,
       AccLienAmt: FormData.LienAmount == '' ? 0 : FormData.LienAmount,
     };
-    console.log('====', this.AccInfo, StatusFormData);
     if (this.AccInfo.AccStatus == 50 && StatusFormData.AccStatus == '99') {
       alert('Lien Account, Can Not A/C Close!');
       return;
@@ -209,7 +218,7 @@ export class AccountStatusChangeComponent implements OnInit {
         },
         (err) => {
           this.spinner.hide();
-          alert('Error Occured!');
+          alert(err);
         }
       );
   };

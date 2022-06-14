@@ -26,7 +26,7 @@
             <div *ngIf="accountViewModel.ShowMemberNo" class="form-group row">
               <label class="col-md-3 col-form-label">Member No:<span class="text-danger">*</span></label>
               <div class="col-md-2">
-                <input type="number" class="form-control" formControlName="MemberNo"  (change)="onMemberChange(accountOpenForm.value.MemberNo)"/>
+                <input id="MemberNo" type="number" class="form-control" formControlName="MemberNo"  (change)="onMemberChange(accountOpenForm.value.MemberNo)"/>
               </div>
               <div class="col-md-3">
                 <input type="text" class="form-control" disabled formControlName="MemberName" />
@@ -44,6 +44,7 @@
                   formControlName="OpenDate"
                   [bsConfig]="{ dateInputFormat: 'DD/MM/YYYY' }"
                   autocomplete="off"
+                  (ngModelChange)="OnOpenDateHandler()"
                 >
             </div>
             </div>
@@ -51,21 +52,21 @@
             <div *ngIf="accountViewModel.ShowDepositAmount" class="form-group row">
               <label class="col-md-3 col-form-label">Deposit Amount:</label>
               <div class="col-md-5">
-                <input type="number" class="form-control" formControlName="DepositAmount" (focusout)="changeDepositAmountHandler($event)"/>
+                <input id="DepositAmount" type="number" class="form-control" formControlName="DepositAmount" (focusout)="changeDepositAmountHandler($event)"/>
               </div>
             </div>
 
             <div *ngIf="accountViewModel.ShowFixedDepositAmount" class="form-group row">
               <label class="col-md-3 col-form-label">Fixed Deposit:<span class="text-danger">*</span></label>
               <div class="col-md-5">
-                <input type="number" class="form-control" formControlName="FixedDeposit" (focusout)="changeFixedDepositAmountHandler($event)"/>
+                <input id="FixedDeposit" type="number" class="form-control" formControlName="FixedDeposit" (focusout)="changeFixedDepositAmountHandler($event)"/>
               </div>
             </div>
 
             <div *ngIf="accountViewModel.ShowPeriod" class="form-group row">
               <label class="col-md-3 col-form-label">Period(Month):<span class="text-danger">*</span></label>
               <div class="col-md-5">
-                <input type="number" class="form-control" formControlName="Period" (focusout)="changePeriodHandler($event)"/>
+                <input id="Period" type="number" class="form-control" formControlName="Period" (focusout)="changePeriodHandler($event)"/>
               </div>
             </div>
 

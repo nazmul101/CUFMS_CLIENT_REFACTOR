@@ -65,7 +65,7 @@ export class BlankCollectionSheetComponent implements OnInit {
     AllAccDdl:new FormControl('0'),
     GroupTypeInput:new FormControl(''),
     GroupDdl:new FormControl('0'),
-    CustomerServiceRb:new FormControl('0'),
+    CustomerServiceRb:new FormControl('1'),
 
 
   });
@@ -83,9 +83,21 @@ public getInputHelpData()
   });
 
 }
+public AccChange()
+{
+  var fValue = this.BlankCollectionForm.value;
+  console.log("DDLValue-->",fValue.AllAccDdl)
+  if(fValue.AllAccDdl==120)
+  {
+    this.RbButtonshow=true;
+  }
+  else{
+    this.RbButtonshow=false;
+  }
+}
 public GroupDDlChange()
 {
-  this.BlankCollectionForm.controls['GroupTypeInput'].setValue(this.BlankCollectionForm.value.GroupDdl)
+  this.BlankCollectionForm.controls['GroupTypeInput'].setValue(this.BlankCollectionForm.value.GroupDdl);
 
 }
 public GroupInputCode()
@@ -95,11 +107,11 @@ public GroupInputCode()
 }
 public rb1Checked()
 {
-    this.RbButtonshow=false;
+    //this.RbButtonshow=false;
 }
 public rb2Checked()
 {
-    this.RbButtonshow=true;
+    //this.RbButtonshow=true;
 }
 
 
@@ -143,12 +155,24 @@ else if(fValue.AllAccDdl==214)
 }
 else if(fValue.AllAccDdl==120)
 {
+  var fValue = this.BlankCollectionForm.value;
+  if(fValue.CustomerServiceRb==1)
+  {
+    this.reportModel.Values.push(
+      new ReportKeyValue('rbValue', '1')
+    );
+  }
+  else{
+    this.reportModel.Values.push(
+      new ReportKeyValue('rbValue', '0')
+    );
+  }
    this.reportModel.ReportName = 'rptMCSDailySavingsCollectionSheet';
    this.reportModel.Values.push(
-    
-    new ReportKeyValue('rbValue', fValue.CustomerServiceRb),
-
+    new ReportKeyValue('CommonName1',  "Daily Savings")
   );
+  
+
 
 }
 else if(fValue.AllAccDdl==751)

@@ -105,7 +105,8 @@ export class MemberDepositQueryComponent implements OnInit, OnDestroy {
       .pipe(takeUntil(this.destroy$))
       .subscribe((data) => {
         console.log('All Data:', data);
-        this.PrintFOptFlag = this.inputHelpData.PrintFOptFlag;
+        this.inputHelpData = data;
+        console.log("FlagValue", this.inputHelpData.PrintFOptFlag)
         this.spinner.hide();
       });
   }
@@ -300,6 +301,9 @@ export class MemberDepositQueryComponent implements OnInit, OnDestroy {
           alert(data.Message);
           return;
         }
+
+
+        console.log("this.inputHelpData.PrintFlag---->",this.inputHelpData.PrintFlag)
         alert(data.Message);
         if (
           this.inputHelpData.PrintFlag == 1 &&
@@ -309,7 +313,7 @@ export class MemberDepositQueryComponent implements OnInit, OnDestroy {
         } else {
           setTimeout(() => {
             location.reload();
-          }, 1000);
+          }, 10000);
         }
       });
   }
@@ -327,19 +331,19 @@ export class MemberDepositQueryComponent implements OnInit, OnDestroy {
       .getReportToken(this.reportModel)
       .pipe(takeUntil(this.destroy$))
       .subscribe(
-        (x) => {
-          this.setIframe(x);
-          this.spinner.hide();
-        },
-        (err) => {
-          this.spinner.hide();
-        }
-      );
-    // }
+        async (x) => {
+          await this.setIframe(x);
+           this.spinner.hide();
+           setTimeout(() => {
+             location.reload();
+           }, 50000);
+         },
+         (err) => {
+           this.spinner.hide();
+         }
+       );
+    
 
-    setTimeout(() => {
-      location.reload();
-    }, 100000);
   };
   private setParameter(): void {
     var fValue = this.depositQueryForm.value;

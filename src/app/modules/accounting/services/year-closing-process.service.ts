@@ -37,9 +37,9 @@ export class YearClosingProcessService {
       .pipe(catchError(this.handleError));
   }
 
-  public GetInterestDetails(accTypeId: number): Observable<InterestParamModel> {
+  public GetInterestDetails(accTypeId: number): Observable<any> {
     return this.httpClient
-      .get<InterestParamModel>(
+      .get<any>(
         this.apiAction +
           `StandardIntProcess/GetInterestDetails?accTypeId=` +
           accTypeId

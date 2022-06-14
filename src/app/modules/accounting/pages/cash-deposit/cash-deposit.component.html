@@ -53,6 +53,9 @@
                 detailsData.MemberName
                 }}</label>
                 <div>
+                  <button class="btn btn-success mr-2" type="button" (click)="showAllMember()">
+                    Search
+                  </button>
                   <button class="btn btn-success" type="button" (click)="getReportToken()">
                       View Transactions
                     </button>
@@ -175,7 +178,7 @@
               <div class="col-md-2">
                 <div class="col-form-label">
                   <input type="text" class="form-control" formControlName="AmountReceived"
-                    (change)="onAmountReceived()" />
+                    (change)="onAmountReceived()" (keydown)="onAmountReceivedEnterHandler($event)" id="amount_received"/>
                 </div>
               </div>
               <label class="col-md-2 col-form-label">Refund :</label>
@@ -184,10 +187,10 @@
                   <input type="text" class="form-control" disabled formControlName="RefundAmount" />
                 </div>
               </div>
-   
+
             </div>
             <div class="col-md-6 mx-auto mb-2">
-              <button type="button" class="btn btn-success btn_1" (click)="onCreate()">
+              <button id ="update" type="button" class="btn btn-success btn_1" (click)="onCreate()">
                 Update
               </button>
             </div>

@@ -1,11 +1,12 @@
 import { select } from '@ngrx/store';
-import { Component, OnDestroy, OnInit } from '@angular/core';
+import { Component, EventEmitter, OnDestroy, OnInit, Output } from '@angular/core';
 import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
 import { NgxSpinnerService } from 'ngx-spinner';
 import { Subject } from 'rxjs';
 import { first } from 'rxjs/operators';
 import { AllMemInfoModel } from 'src/app/modules/accounting/models/member-application.model';
 import { AllMemberInformationService } from 'src/app/services/all-member-information.service';
+import { isNumber } from '@ng-bootstrap/ng-bootstrap/util/util';
 
 
 @Component({
@@ -14,8 +15,8 @@ import { AllMemberInformationService } from 'src/app/services/all-member-informa
   styleUrls: ['./all-member-information.component.css'],
 })
 export class AllMemberInformationComponent implements OnInit {
-
   dataList: AllMemInfoModel[] = [];
+  showDataList: AllMemInfoModel[] = [];
 
   constructor(
     private memInformationService: AllMemberInformationService,
@@ -36,15 +37,23 @@ export class AllMemberInformationComponent implements OnInit {
         (x: AllMemInfoModel[]) => {
           this.spinner.hide();
           this.dataList = x;
+          this.showDataList = x;
         },
         (err) => {
           this.spinner.hide();
         }
       );
   };
-  memSelection(data: any) {
-    this.memInformationService.MemNo = data.MemNo;
-    console.log(data);
+
+  memberSearch(event:any){
+    console.log(event);
+    if(Number(event)){
+      this.showDataList = this.dataList.filter(x=>x.MemNo.toString().startsWith(event));
+    }
+    else{
+      event = event.toString().toLocaleLowerCase();
+      this.showDataList = this.dataList.filter(x=>x.MemName.toLocaleLowerCase().startsWith(event));
+    }
   }
 
 }

@@ -97,8 +97,10 @@ export class NewLoanApplicationComponent implements OnInit, AfterViewChecked {
     this.loanApplicationForm = this.fb.group({
       TotalGaurantyAmount: new FormControl(''),
       LoanModule: new FormControl(''),
+      
       loanInfo: this.fb.group({
         ApplicationDate: new FormControl(''),
+        AccAtyClass:new FormControl(''),
         MemType: new FormControl('0'),
         LoanAccountTypeCode: new FormControl('', [Validators.required]),
         LoanAccountType: new FormControl('0'),

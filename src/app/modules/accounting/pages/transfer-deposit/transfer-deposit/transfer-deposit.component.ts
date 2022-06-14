@@ -329,7 +329,7 @@ export class TransferDepositComponent implements OnInit, OnDestroy {
           this.spinner.hide();
           setTimeout(() => {
             location.reload();
-          }, 1000);
+          }, 80000);
         },
         (err) => {
           this.spinner.hide();

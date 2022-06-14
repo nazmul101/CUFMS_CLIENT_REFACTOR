@@ -26,6 +26,7 @@ import { DayStartProcessComponent } from './pages/public/day-start-process/day-s
 import { ChangePasswordComponent } from './pages/public/change-password/change-password.component';
 import { DatePipe } from '@angular/common';
 import { BsLocaleService } from 'ngx-bootstrap/datepicker';
+import { AllMemberInformationComponent } from './pages/public/all-member-information/all-member-information.component';
 
 @NgModule({
   declarations: [
@@ -36,6 +37,7 @@ import { BsLocaleService } from 'ngx-bootstrap/datepicker';
     MainWrapperComponent,
     DayStartProcessComponent,
     ChangePasswordComponent,
+    AllMemberInformationComponent,
   ],
   imports: [
     BrowserModule,

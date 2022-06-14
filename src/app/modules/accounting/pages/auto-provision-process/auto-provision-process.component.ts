@@ -193,6 +193,10 @@ export class AutoProvisionProcessComponent implements OnInit {
   }
 
   public getReportToken = () => {
+    if(this.AutoProvisionProcessForm.value.AccountType == ''){
+      alert("Please Select the account type");
+      return;
+    }
     this.setParameter();
     this.spinner.show();
     this.displayIFrame = true;
