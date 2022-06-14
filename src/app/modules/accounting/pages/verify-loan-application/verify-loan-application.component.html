@@ -120,6 +120,7 @@
               class="form-control"
               formControlName="verifyAmount"
               (change)="verifyAmountChange()"
+              (keydown)="verifyAmountChangekeydown($event)"
               type="text"
             />
           </td>
@@ -127,8 +128,10 @@
           <td>
             <input
               class="form-control"
+              id="noOfInstallment"
               formControlName="noOfInstallment"
               (change)="noOfInstallmentChange()"
+              (keydown)="noOfInstallmentkeydown($event)"
               type="text"
             />
           </td>
@@ -136,8 +139,10 @@
           <td>
             <input
               class="form-control"
+              id="installmentAmount"
               formControlName="installmentAmount"
               (change)="installmentAmountChange()"
+              (keydown)="installmentAmountkeydown($event)"
               type="text"
             />
           </td>
@@ -160,8 +165,9 @@
       <div class="col-md-10 mt-1">
         <select
           formControlName="selectedVerifyCode"
-          id="select"
+          id="selectedVerifyCode"
           class="form-control pt-0"
+          (change)="VerifyNoteChange()"
         >
           <option value="0">-Select-</option>
           <option *ngFor="let item of VerifyCodeDropDown" [value]="item.Id">
@@ -172,11 +178,18 @@
       <div class="col-md-1"></div>
       <label for="select" class="col-md-1 col-form-label">Description :</label>
       <div class="col-md-10 mt-1">
-        <input type="text" formControlName="description" class="form-control" />
+        <input
+          type="text"
+          id="description"
+          formControlName="description"
+          class="form-control"
+        />
       </div>
     </div>
     <div class="col-md-6 mx-auto mb-2 buttons">
-      <button class="btn btn_1" (click)="verifyInfo()" type="button">Verify</button>
+      <button class="btn btn_1" (click)="verifyInfo()" type="button">
+        Verify
+      </button>
       <button (click)="closeVerifyOption()" class="ml-5 btn">Cancel</button>
     </div>
   </div>

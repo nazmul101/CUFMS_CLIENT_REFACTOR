@@ -386,8 +386,10 @@
               >
               <div class="col-md-9 mt-1">
                 <select
+                id="selectedRejectCode"
                   formControlName="selectedRejectCode"
                   class="form-control pt-0"
+                  (change)="onRejectCodeChange()"
                 >
                   <option value="0">-Select-</option>
                   <option *ngFor="let item of RejectDropDown" [value]="item.Id">
@@ -402,14 +404,16 @@
               >
               <div class="col-md-9 mt-1">
                 <input
+                  id="description"
                   type="text"
                   formControlName="description"
                   class="form-control"
+                  (keydown)="onDescriptionEnterPassHandler($event)" 
                 />
               </div>
             </div>
             <div class="col-md-6 mb-3 mx-auto buttons">
-              <button class="btn" (click)="rejectLoanAccount()">Reject</button>
+              <button class="btn" id="btnReject" (click)="rejectLoanAccount()">Reject</button>
               <!-- <button (click)="exitPage()" class="ml-5 btn">Exit</button> -->
             </div>
           </div>
