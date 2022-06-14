@@ -184,7 +184,6 @@ export class AccountStatusChangeComponent implements OnInit {
     }
 
     let FormData = this.AccountStatusChangeForm.value;
-    console.log('===', typeof this.AccountStatusChangeForm.value.StatusDate);
     let StatusFormData = {
       Id: this.Id,
       AccStatus: FormData.SelectedChangeStatus,

@@ -96,12 +96,10 @@ export class ServiceChargeProcessComponent implements OnInit, OnDestroy {
       .subscribe((res) => {
         this.interestDetailsData = res.Data;
         this.calculationStatusList = res.StatusData;
-        console.log('AllData---->:', this.accountTypeList);
         let selectedCode = this.accountTypeList.find(
           (x) => x.Id == this.setupForm.value.AccountTypeId
         );
         this.AccDDLName = selectedCode.Description;
-        console.log('AccDDL:---->', this.AccDDLName);
       });
   }
 
