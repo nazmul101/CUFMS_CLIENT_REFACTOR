@@ -105,7 +105,8 @@ export class TimeDepositProcessComponent implements OnInit, OnDestroy {
       .GetInterestDetails(value)
       .pipe(takeUntil(this.destroy$))
       .subscribe((data) => {
-        this.interestDetailsData = data;
+        this.interestDetailsData = data?.Data;
+        this.calculationStatusList = data?.StatusData;
       });
   }
 
