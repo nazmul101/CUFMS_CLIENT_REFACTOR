@@ -123,7 +123,7 @@ export class RebateProcessComponent implements OnInit, OnDestroy {
       .pipe(takeUntil(this.destroy$))
       .subscribe((sResponse) => {
 
-        console.log("InterestSata----->", this.interestDetailsData )
+        console.log("InterestSata----->", sResponse )
         this.interestDetailsData = sResponse.Data;
         this.calculationStatusList = sResponse.StatusData;
         this.targetAccountList = sResponse.TargetAccData;
@@ -247,6 +247,11 @@ export class RebateProcessComponent implements OnInit, OnDestroy {
       fValue.AccountTypeCode.toString() +
       ' - ' +
       selectedCode.Description.toString();
+
+
+
+      console.log("InterestDetails Data---->", this.interestDetailsData)
+
     let valueCommonName2 =
       'Rebalte ' + this.interestDetailsData.CalculationPeriod.toString();
     this.reportModel.Values.push(
