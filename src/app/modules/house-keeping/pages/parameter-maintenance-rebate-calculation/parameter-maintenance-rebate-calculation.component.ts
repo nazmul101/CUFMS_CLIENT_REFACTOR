@@ -178,11 +178,11 @@ export class ParameterMaintenanceRebateCalculationComponent implements OnInit {
       .RebateCalculationAccTypeData(data.target.value)
       .pipe(first())
       .subscribe((x: any) => {
-        console.log(x);
         if (x.AccType == 0) {
           this.ShowSubmit = true;
           return;
         }
+        this.ShowSubmit = false;
         this.RebateCalculationForm.controls['InterestRate'].setValue(
           x.InterestRate
         );
