@@ -184,6 +184,7 @@ export class ChequeStatusChangeComponent implements OnInit {
           if (x[0].Message != null) {
             alert(x[0].Message);
             this.ChequeBookStatusForm.controls['MemNo'].setValue('');
+            location.reload();
           }
         },
         (err) => {

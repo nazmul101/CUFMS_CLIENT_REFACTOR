@@ -97,6 +97,7 @@ export class ChequeBookCounterComponent implements OnInit {
 
   public getTableReportData() {
     this.displayTabularData = true;
+    
   }
 
   begNoChanged = () => {
@@ -156,6 +157,7 @@ export class ChequeBookCounterComponent implements OnInit {
           this.ngOnInit();
           this.getChequeBookDetails();
           this.spinner.hide();
+          location.reload();
         },
         (err) => {
           this.spinner.hide();
