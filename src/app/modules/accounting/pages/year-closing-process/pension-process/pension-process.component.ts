@@ -224,7 +224,7 @@ export class PensionProcessComponent implements OnInit, OnDestroy {
     } else {
       this.reportModel.Values.push(
         new ReportKeyValue('BranchValue','0'));
-      this.reportModel.ReportName = 'rptCsSBInterestReport';
+      this.reportModel.ReportName = 'rptCsSBInterestReportPension';
     }
 
     this.getReportToken();
@@ -261,7 +261,7 @@ export class PensionProcessComponent implements OnInit, OnDestroy {
       this.reportModel.Values.push(
         new ReportKeyValue('BranchValue', fValue.BranchCode)
       );
-      this.reportModel.ReportName = 'rptCsSBInterestDetailReport';
+      this.reportModel.ReportName = 'rptCsSBInterestDetailReportPension';
     }
 
     this.getReportToken();

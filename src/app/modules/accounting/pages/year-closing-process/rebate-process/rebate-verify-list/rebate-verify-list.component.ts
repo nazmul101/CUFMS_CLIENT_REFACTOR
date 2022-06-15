@@ -106,6 +106,7 @@ export class RebateVerifyListComponent implements OnInit,OnDestroy {
     if (fValue.BranchCode == '') {
       this.reportModel.Values.push(new ReportKeyValue('BranchValue', '0'));
       this.reportModel.ReportName = 'rptCSRebateDetailsReportSpecialFun';
+      
     } else {
       this.reportModel.Values.push(
         new ReportKeyValue('BranchValue', fValue.BranchCode)
