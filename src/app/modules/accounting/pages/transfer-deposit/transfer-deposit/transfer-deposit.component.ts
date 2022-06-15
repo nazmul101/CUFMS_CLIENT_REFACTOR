@@ -121,6 +121,7 @@ export class TransferDepositComponent implements OnInit, OnDestroy {
         if (!data.Success) {
           alert(data.Message);
           this.cashDepositForm.controls['MemType'].setValue('');
+          location.reload();
           return;
         }
         this.detailsData = data;

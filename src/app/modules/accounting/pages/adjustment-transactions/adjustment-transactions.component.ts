@@ -202,6 +202,7 @@ export class AdjustmentTransactionsComponent implements OnInit, OnDestroy {
         document.getElementById(`TransactionTypeCode`).focus();
         if (!data.Success) {
           alert(data.Message);
+          location.reload();
         }
       });
   }

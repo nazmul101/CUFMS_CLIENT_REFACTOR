@@ -251,6 +251,7 @@ export class ChequeBookIssueComponent implements OnInit {
             this.showModal = false;
           }
           console.log('This is member info for x', x);
+          //location.reload();
         },
         (err) => {
           this.spinner.hide();
