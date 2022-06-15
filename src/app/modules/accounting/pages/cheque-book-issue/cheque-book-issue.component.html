@@ -1,8 +1,5 @@
 <app-main-wrapper [module]="module">
-  <form
-    [formGroup]="ChequeBookIssueForm"
-    class="mx-auto border col-md-7 pb-3"
-  >
+  <form [formGroup]="ChequeBookIssueForm" class="mx-auto border col-md-7 pb-3">
     <p class="bg-dark title">Cheque Book Issue</p>
     <div class="form-row mx-auto">
       <label for="AccType" class="col-md-3">Account Type:</label>
@@ -14,6 +11,7 @@
           formControlName="AccType"
           name="AccType"
           (focusout)="changeSelectValue($event)"
+          (keydown)="onEnterAccTypeHandler($event)"
         />
       </div>
       <div class="form-group col-md-4">
@@ -39,6 +37,7 @@
           class="form-control"
           id="OldAccNO"
           (focusout)="changeOldAccNo()"
+          (keydown)="onEnterOldAccNOHandler($event)"
         />
       </div>
     </div>
@@ -51,6 +50,7 @@
           class="form-control"
           id="MemNo"
           (focusout)="GetMemInformation()"
+          (keydown)="onEnterMemNoHandler($event)"
         />
       </div>
       <label *ngFor="let item of memInfoList">{{ item.MemName }}</label>
@@ -61,6 +61,7 @@
         <input
           type="text"
           formControlName="AccNo"
+          (keydown)="onEnterAccNoHandler($event)"
           class="form-control"
           id="AccNo"
         />
@@ -72,6 +73,7 @@
         <input
           type="text"
           formControlName="ChkPre"
+          (keydown)="onEnterChkPreHandler($event)"
           class="form-control"
           id="ChkPre"
         />
@@ -83,6 +85,7 @@
         <input
           type="text"
           formControlName="NoOfPages"
+          (keydown)="onEnterNoOfPagesHandler($event)"
           class="form-control"
           id="NoOfPages"
         />
@@ -97,6 +100,7 @@
           class="form-control"
           id="BeginNo"
           (focusout)="BeginNoChk()"
+          (keydown)="onEnterBeginNoHandler($event)"
         />
       </div>
     </div>
@@ -106,6 +110,7 @@
         <input
           type="text"
           formControlName="EndNo"
+          (keydown)="onEnterEndNoHandler($event)"
           class="form-control"
           id="EndNo"
         />
@@ -127,7 +132,11 @@
       </div>
     </div>
     <div class="col-md-7 mx-auto submit">
-      <button type="button" class="btn btn_1 mt-3 ml-4" (click)="PreviousChqBook()">
+      <button
+        type="button"
+        class="btn btn_1 mt-3 ml-4"
+        (click)="PreviousChqBook()"
+      >
         Submit
       </button>
       <button
@@ -145,14 +154,15 @@
       Cheque Book/Leaf Already Exit will be Stop ...... ?
     </p>
     <div class="col-md-5 mx-auto d-flex justify-content-between buttons pt-3">
-      <button class="btn btn-primary" value="1" (click)="CheckBtnState($event)">No</button>
-      <button class="btn btn-danger" value="0"  (click)="CheckBtnState($event)">Stop</button>
+      <button class="btn btn-primary" value="1" (click)="CheckBtnState($event)">
+        No
+      </button>
+      <button class="btn btn-danger" value="0" (click)="CheckBtnState($event)">
+        Stop
+      </button>
     </div>
   </div>
-  <div
-    *ngIf="chequeInfo.length != 0"
-    class="mx-auto col-md-7 set-height"
-  >
+  <div *ngIf="chequeInfo.length != 0" class="mx-auto col-md-7 set-height">
     <table id="Data">
       <tr>
         <th>Chq. Prefix</th>

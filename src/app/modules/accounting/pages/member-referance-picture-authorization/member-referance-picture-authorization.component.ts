@@ -8,7 +8,7 @@ import { AccountingService } from '../../services/accounting.service';
 @Component({
   selector: 'app-member-referance-picture-authorization',
   templateUrl: './member-referance-picture-authorization.component.html',
-  styleUrls: ['./member-referance-picture-authorization.component.css']
+  styleUrls: ['./member-referance-picture-authorization.component.css'],
 })
 export class MemberReferancePictureAuthorizationComponent implements OnInit {
   MemberReferancePictureAuthorizationForm: FormGroup;
@@ -18,15 +18,15 @@ export class MemberReferancePictureAuthorizationComponent implements OnInit {
   refMemType: number;
   url: any;
   msg = '';
-  fileToUpload:any;
+  fileToUpload: any;
   showUpdate: boolean = false;
   fileHere: boolean = false;
 
   constructor(
     private accountingService: AccountingService,
     private spinner: NgxSpinnerService,
-    private toaster: ToastrService,
-  ) { }
+    private toaster: ToastrService
+  ) {}
 
   ngOnInit(): void {
     this.initializeForm();
@@ -47,27 +47,42 @@ export class MemberReferancePictureAuthorizationComponent implements OnInit {
       FolderPath: new FormControl(''),
     });
     this.pageLoad();
-
   }
 
-  pageLoad(){
-    this.accountingService.MemberPictureLoadData().pipe(first()).subscribe((x:any)=>{
-      console.log(x);
-      this.MemberReferancePictureAuthorizationForm.controls['FolderPath'].setValue(x.data);
-    })
+  pageLoad() {
+    this.accountingService
+      .MemberPictureLoadData()
+      .pipe(first())
+      .subscribe((x: any) => {
+        console.log(x);
+        this.MemberReferancePictureAuthorizationForm.controls[
+          'FolderPath'
+        ].setValue(x.data);
+      });
   }
 
+  // enter key events
+
+  onEnterMemNoHandler(e: KeyboardEvent) {
+    if (e.keyCode != 13) return;
+    document.getElementById(`RefMemNo`).focus();
+  }
+
+  onEnterRefMemNoHandler(e: KeyboardEvent) {
+    if (e.keyCode != 13) return;
+    document.getElementById(`RelWithMem`).focus();
+  }
 
   selectFile(event: any) {
     if (!event.target.files[0] || event.target.files[0].length == 0) {
       this.msg = 'You must select an image';
-      alert(this.msg)
+      alert(this.msg);
       return;
     }
     var mimeType = event.target.files[0].type;
     if (mimeType.match(/image\/*/) == null) {
       this.msg = 'Only images are supported';
-      alert(this.msg)
+      alert(this.msg);
       return;
     }
     var reader = new FileReader();
@@ -80,12 +95,13 @@ export class MemberReferancePictureAuthorizationComponent implements OnInit {
     this.fileHere = true;
   }
 
-
   // Get Member Info
   GetMemInformation = () => {
     this.spinner.show();
     this.accountingService
-      .GetMemInformation(this.MemberReferancePictureAuthorizationForm.value.MemNo)
+      .GetMemInformation(
+        this.MemberReferancePictureAuthorizationForm.value.MemNo
+      )
       .pipe(first())
       .subscribe(
         (x: any) => {
@@ -95,29 +111,38 @@ export class MemberReferancePictureAuthorizationComponent implements OnInit {
           console.log('This is response of meminfo', this.memInfo);
           if (x[0].Message != null) {
             alert(x[0].Message);
-            this.MemberReferancePictureAuthorizationForm.controls['MemNo'].setValue('');
-          }
-          else{
-            this.accountingService.GetMemberImages(this.MemberReferancePictureAuthorizationForm.value.MemNo,this.memInfo[0].MemType).pipe(first()).subscribe((x:any)=>{
-              console.log(x);
-              if(x){
-                if(x.RefMemNo!=0){
-                  console.log(x);
-                  this.url = x.ImagePictureRef;
-                  this.showUpdate = true;
-                  this.MemberReferancePictureAuthorizationForm.controls['RefMemNo'].setValue(x.RefMemNo);
-                  this.MemberReferancePictureAuthorizationForm.controls['Relation'].setValue(x.RefRelation);
-                  this.refMemType = x.refMemType;
-                  this.refMemInfoGet();
-                }
-                else{
+            this.MemberReferancePictureAuthorizationForm.controls[
+              'MemNo'
+            ].setValue('');
+          } else {
+            this.accountingService
+              .GetMemberImages(
+                this.MemberReferancePictureAuthorizationForm.value.MemNo,
+                this.memInfo[0].MemType
+              )
+              .pipe(first())
+              .subscribe((x: any) => {
+                console.log(x);
+                if (x) {
+                  if (x.RefMemNo != 0) {
+                    console.log(x);
+                    this.url = x.ImagePictureRef;
+                    this.showUpdate = true;
+                    this.MemberReferancePictureAuthorizationForm.controls[
+                      'RefMemNo'
+                    ].setValue(x.RefMemNo);
+                    this.MemberReferancePictureAuthorizationForm.controls[
+                      'Relation'
+                    ].setValue(x.RefRelation);
+                    this.refMemType = x.refMemType;
+                    this.refMemInfoGet();
+                  } else {
+                    this.url = '';
+                  }
+                } else {
                   this.url = '';
                 }
-              }
-              else{
-                this.url = '';
-              }
-            })
+              });
           }
         },
         (err) => {
@@ -126,11 +151,12 @@ export class MemberReferancePictureAuthorizationComponent implements OnInit {
       );
   };
 
-
-  refMemInfoGet(){
+  refMemInfoGet() {
     this.spinner.show();
     this.accountingService
-      .GetMemInformation(this.MemberReferancePictureAuthorizationForm.value.RefMemNo)
+      .GetMemInformation(
+        this.MemberReferancePictureAuthorizationForm.value.RefMemNo
+      )
       .pipe(first())
       .subscribe(
         (x: any) => {
@@ -140,22 +166,28 @@ export class MemberReferancePictureAuthorizationComponent implements OnInit {
           console.log('This is response of ref meminfo', this.refMemInfo);
           if (x[0].Message != null) {
             alert(x[0].Message);
-            this.MemberReferancePictureAuthorizationForm.controls['RefMemNo'].setValue('');
-          }
-          else{
-            this.accountingService.GetMemberImages(this.MemberReferancePictureAuthorizationForm.value.RefMemNo,this.refMemInfo[0].MemType).pipe(first()).subscribe((x:any)=>{
-              console.log(x);
-              if(x && this.url==''){
-                if(x.ImagePicture!=null){
-                  console.log(x);
-                  this.url = x.ImagePicture;
-                  this.showUpdate = true;
+            this.MemberReferancePictureAuthorizationForm.controls[
+              'RefMemNo'
+            ].setValue('');
+          } else {
+            this.accountingService
+              .GetMemberImages(
+                this.MemberReferancePictureAuthorizationForm.value.RefMemNo,
+                this.refMemInfo[0].MemType
+              )
+              .pipe(first())
+              .subscribe((x: any) => {
+                console.log(x);
+                if (x && this.url == '') {
+                  if (x.ImagePicture != null) {
+                    console.log(x);
+                    this.url = x.ImagePicture;
+                    this.showUpdate = true;
+                  } else {
+                    this.url = '';
+                  }
                 }
-                else{
-                  this.url = '';
-                }
-              }
-            })
+              });
           }
         },
         (err) => {
@@ -164,66 +196,90 @@ export class MemberReferancePictureAuthorizationComponent implements OnInit {
       );
   }
 
-  submitBtnClick(){
+  submitBtnClick() {
     var fv = this.MemberReferancePictureAuthorizationForm.value;
-    if(this.fileToUpload==null){
-      alert('Please select a file first.')
+    if (this.fileToUpload == null) {
+      alert('Please select a file first.');
       return;
-    }
-    else if(fv.MemNo==''|| fv.RefMemNo=='' || fv.Relation==''){
+    } else if (fv.MemNo == '' || fv.RefMemNo == '' || fv.Relation == '') {
       alert('Please input all the required data.');
       return;
     }
-    this.MemberReferancePictureAuthorizationForm.value.MemNo = Number(this.MemberReferancePictureAuthorizationForm.value.MemNo);
+    this.MemberReferancePictureAuthorizationForm.value.MemNo = Number(
+      this.MemberReferancePictureAuthorizationForm.value.MemNo
+    );
     const formData = new FormData();
     formData.append('File', this.fileToUpload);
     formData.append('MemType', this.memInfo[0].MemType);
-    formData.append('MemberNo', this.MemberReferancePictureAuthorizationForm.value.MemNo);
-    formData.append('RefMemNo', this.MemberReferancePictureAuthorizationForm.value.RefMemNo);
+    formData.append(
+      'MemberNo',
+      this.MemberReferancePictureAuthorizationForm.value.MemNo
+    );
+    formData.append(
+      'RefMemNo',
+      this.MemberReferancePictureAuthorizationForm.value.RefMemNo
+    );
     formData.append('RefMemType', this.refMemInfo[0].MemType);
-    formData.append('Relation', this.MemberReferancePictureAuthorizationForm.value.Relation);
+    formData.append(
+      'Relation',
+      this.MemberReferancePictureAuthorizationForm.value.Relation
+    );
     console.log(formData);
     console.log(this.fileToUpload);
-    this.accountingService.MemberRefPictureSubmitData(formData).pipe(first()).subscribe((x:any)=>{
-      if(x==1){
-        alert('Image uploaded successfully.');
-        this.ngOnInit();
-      }
-      else{
-        alert('Image didn\'t upload, something went wrong.');
-      }
-    })
+    this.accountingService
+      .MemberRefPictureSubmitData(formData)
+      .pipe(first())
+      .subscribe((x: any) => {
+        if (x == 1) {
+          alert('Image uploaded successfully.');
+          this.ngOnInit();
+        } else {
+          alert("Image didn't upload, something went wrong.");
+        }
+      });
   }
 
-  updateBtnClick(){
+  updateBtnClick() {
     var fv = this.MemberReferancePictureAuthorizationForm.value;
-    if(this.fileToUpload==null){
-      alert('Please select a file first.')
+    if (this.fileToUpload == null) {
+      alert('Please select a file first.');
       return;
-    }
-    else if(fv.MemNo==''|| fv.RefMemNo=='' || fv.Relation==''){
+    } else if (fv.MemNo == '' || fv.RefMemNo == '' || fv.Relation == '') {
       alert('Please input all the required data.');
       return;
     }
-    this.MemberReferancePictureAuthorizationForm.value.MemNo = Number(this.MemberReferancePictureAuthorizationForm.value.MemNo);
+    this.MemberReferancePictureAuthorizationForm.value.MemNo = Number(
+      this.MemberReferancePictureAuthorizationForm.value.MemNo
+    );
     const formData = new FormData();
     formData.append('File', this.fileToUpload);
     formData.append('MemType', this.memInfo[0].MemType);
-    formData.append('MemberNo', this.MemberReferancePictureAuthorizationForm.value.MemNo);
-    formData.append('RefMemNo', this.MemberReferancePictureAuthorizationForm.value.RefMemNo);
+    formData.append(
+      'MemberNo',
+      this.MemberReferancePictureAuthorizationForm.value.MemNo
+    );
+    formData.append(
+      'RefMemNo',
+      this.MemberReferancePictureAuthorizationForm.value.RefMemNo
+    );
     formData.append('RefMemType', this.refMemInfo[0].MemType);
-    formData.append('Relation', this.MemberReferancePictureAuthorizationForm.value.Relation);
+    formData.append(
+      'Relation',
+      this.MemberReferancePictureAuthorizationForm.value.Relation
+    );
     console.log(formData);
     console.log(this.fileToUpload);
-    this.accountingService.MemberRefPictureUpdateData(formData).pipe(first()).subscribe((x:any)=>{
-      if(x==1){
-        alert('Image uploaded successfully.');
-        this.ngOnInit();
-        window.location.reload();
-      }
-      else{
-        alert('Image didn\'t upload, something went wrong.');
-      }
-    })
+    this.accountingService
+      .MemberRefPictureUpdateData(formData)
+      .pipe(first())
+      .subscribe((x: any) => {
+        if (x == 1) {
+          alert('Image uploaded successfully.');
+          this.ngOnInit();
+          window.location.reload();
+        } else {
+          alert("Image didn't upload, something went wrong.");
+        }
+      });
   }
 }

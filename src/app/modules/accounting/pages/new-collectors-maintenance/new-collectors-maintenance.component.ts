@@ -42,10 +42,10 @@ export class NewCollectorsMaintenanceComponent implements OnInit {
       .subscribe(
         (x: any) => {
           this.spinner.hide();
-          if(x.Open == false){
+          if (x.Open == false) {
             this.router.navigate(['accounting/']);
           }
-          console.log("this is page load info", x);
+          console.log('this is page load info', x);
         },
         (err) => {
           this.spinner.hide();
@@ -125,7 +125,13 @@ export class NewCollectorsMaintenanceComponent implements OnInit {
       }
       console.log(selectedCode);
     }
+    document.getElementById(`CollectorName`).focus();
   };
+
+  changeSelectValuekeydown(e: KeyboardEvent) {
+    if (e.keyCode != 13) return;
+    document.getElementById(`CollectorName`).focus();
+  }
 
   // Select Handler
   selectChangeHandler(event: any) {
@@ -152,7 +158,49 @@ export class NewCollectorsMaintenanceComponent implements OnInit {
       this.submitButtonText =
         selectedCode.CollectorNo == 0 ? 'Submit' : 'Update';
     }
+    document.getElementById(`CollectorName`).focus();
   }
+
+  onEnterCollectorNameHandler(e: KeyboardEvent) {
+    if (e.keyCode != 13) return;
+    document.getElementById(`NationalIdNo`).focus();
+  }
+
+  onEnterNationalIdNoHandler(e: KeyboardEvent) {
+    if (e.keyCode != 13) return;
+    document.getElementById(`AddressL1`).focus();
+  }
+
+  onEnterAddressL1Handler(e: KeyboardEvent) {
+    if (e.keyCode != 13) return;
+    document.getElementById(`AddressL2`).focus();
+  }
+
+  onEnterAddressL2Handler(e: KeyboardEvent) {
+    if (e.keyCode != 13) return;
+    document.getElementById(`AddressL3`).focus();
+  }
+
+  onEnterAddressL3Handler(e: KeyboardEvent) {
+    if (e.keyCode != 13) return;
+    document.getElementById(`TelephoneNo`).focus();
+  }
+
+  onEnterTelephoneNoHandler(e: KeyboardEvent) {
+    if (e.keyCode != 13) return;
+    document.getElementById(`MobileNo`).focus();
+  }
+
+  onEnterMobileNoHandler(e: KeyboardEvent) {
+    if (e.keyCode != 13) return;
+    document.getElementById(`Fax`).focus();
+  }
+
+  onEnterFaxHandler(e: KeyboardEvent) {
+    if (e.keyCode != 13) return;
+    document.getElementById(`email`).focus();
+  }
+
   // Get All Division  Code Data
   getDivisionList = () => {
     this.spinner.show();
@@ -268,16 +316,32 @@ export class NewCollectorsMaintenanceComponent implements OnInit {
   };
 
   patchValuefunc() {
-    this.CollectorsCodeForm.controls['NationalIdNo'].setValue(this.allInfo.NationalIdNo);
-    this.CollectorsCodeForm.controls['AddressL1'].setValue(this.allInfo.AddressL1);
-    this.CollectorsCodeForm.controls['AddressL2'].setValue(this.allInfo.AddressL2);
-    this.CollectorsCodeForm.controls['AddressL3'].setValue(this.allInfo.AddressL3);
-    this.CollectorsCodeForm.controls['Division'].setValue(this.allInfo.Division);
-    this.CollectorsCodeForm.controls['District'].setValue(this.allInfo.District);
+    this.CollectorsCodeForm.controls['NationalIdNo'].setValue(
+      this.allInfo.NationalIdNo
+    );
+    this.CollectorsCodeForm.controls['AddressL1'].setValue(
+      this.allInfo.AddressL1
+    );
+    this.CollectorsCodeForm.controls['AddressL2'].setValue(
+      this.allInfo.AddressL2
+    );
+    this.CollectorsCodeForm.controls['AddressL3'].setValue(
+      this.allInfo.AddressL3
+    );
+    this.CollectorsCodeForm.controls['Division'].setValue(
+      this.allInfo.Division
+    );
+    this.CollectorsCodeForm.controls['District'].setValue(
+      this.allInfo.District
+    );
     this.CollectorsCodeForm.controls['UpZila'].setValue(this.allInfo.UpZila);
     this.CollectorsCodeForm.controls['Thana'].setValue(this.allInfo.Thana);
-    this.CollectorsCodeForm.controls['TelephoneNo'].setValue(this.allInfo.TelephoneNo);
-    this.CollectorsCodeForm.controls['MobileNo'].setValue(this.allInfo.MobileNo);
+    this.CollectorsCodeForm.controls['TelephoneNo'].setValue(
+      this.allInfo.TelephoneNo
+    );
+    this.CollectorsCodeForm.controls['MobileNo'].setValue(
+      this.allInfo.MobileNo
+    );
     this.CollectorsCodeForm.controls['Fax'].setValue(this.allInfo.Fax);
     this.CollectorsCodeForm.controls['email'].setValue(this.allInfo.email);
     this.sentDiviCode();
@@ -296,11 +360,10 @@ export class NewCollectorsMaintenanceComponent implements OnInit {
       .pipe(first())
       .subscribe(
         (x: any[]) => {
-          console.log("This is seleted code", this.selectedCode);
-          if(this.submitButtonText == 'Submit'){
+          console.log('This is seleted code', this.selectedCode);
+          if (this.submitButtonText == 'Submit') {
             alert('Data Inserted !');
-          }
-          else{
+          } else {
             alert('Data Updated !');
           }
           console.log('This is response', x);

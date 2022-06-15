@@ -13,6 +13,7 @@
           formControlName="CollectorNo"
           name="CollectorNo"
           (focusout)="changeSelectValue($event)"
+          (keydown)="changeSelectValuekeydown($event)"
         />
       </div>
       <div class="form-group col-md-2">
@@ -34,8 +35,9 @@
         <input
           type="text"
           formControlName="CollectorName"
+          (keydown)="onEnterCollectorNameHandler($event)"
           class="form-control"
-          id="inputDesc"
+          id="CollectorName"
         />
       </div>
     </div>
@@ -45,8 +47,9 @@
         <input
           type="text"
           formControlName="NationalIdNo"
+          (keydown)="onEnterNationalIdNoHandler($event)"
           class="form-control"
-          id="inputDesc"
+          id="NationalIdNo"
         />
       </div>
     </div>
@@ -56,8 +59,9 @@
         <input
           type="text"
           formControlName="AddressL1"
+          (keydown)="onEnterAddressL1Handler($event)"
           class="form-control"
-          id="inputDesc"
+          id="AddressL1"
         />
       </div>
     </div>
@@ -67,8 +71,9 @@
         <input
           type="text"
           formControlName="AddressL2"
+          (keydown)="onEnterAddressL2Handler($event)"
           class="form-control"
-          id="inputDesc"
+          id="AddressL2"
         />
       </div>
     </div>
@@ -78,8 +83,9 @@
         <input
           type="text"
           formControlName="AddressL3"
+          (keydown)="onEnterAddressL3Handler($event)"
           class="form-control"
-          id="inputDesc"
+          id="AddressL3"
         />
       </div>
     </div>
@@ -142,8 +148,9 @@
         <input
           type="text"
           formControlName="TelephoneNo"
+          (keydown)="onEnterTelephoneNoHandler($event)"
           class="form-control"
-          id="inputDesc"
+          id="TelephoneNo"
         />
       </div>
     </div>
@@ -153,8 +160,9 @@
         <input
           type="text"
           formControlName="MobileNo"
+          (keydown)="onEnterMobileNoHandler($event)"
           class="form-control"
-          id="inputDesc"
+          id="MobileNo"
         />
       </div>
     </div>
@@ -165,8 +173,9 @@
         <input
           type="text"
           formControlName="Fax"
+          (keydown)="onEnterFaxHandler($event)"
           class="form-control"
-          id="inputDesc"
+          id="Fax"
         />
       </div>
     </div>
@@ -177,7 +186,7 @@
           type="text"
           formControlName="email"
           class="form-control"
-          id="inputDesc"
+          id="email"
         />
       </div>
     </div>
