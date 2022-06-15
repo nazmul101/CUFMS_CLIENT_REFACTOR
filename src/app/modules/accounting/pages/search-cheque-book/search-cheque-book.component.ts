@@ -8,7 +8,7 @@ import { ToastrService } from 'ngx-toastr';
 @Component({
   selector: 'app-search-cheque-book',
   templateUrl: './search-cheque-book.component.html',
-  styleUrls: ['./search-cheque-book.component.css']
+  styleUrls: ['./search-cheque-book.component.css'],
 })
 export class SearchChequeBookComponent implements OnInit {
   SearchChequeNumber: FormGroup;
@@ -18,7 +18,7 @@ export class SearchChequeBookComponent implements OnInit {
     private spinner: NgxSpinnerService,
     private accountingService: AccountingService,
     private toaster: ToastrService
-  ) { }
+  ) {}
 
   ngOnInit(): void {
     this.initializeForm();
@@ -36,6 +36,13 @@ export class SearchChequeBookComponent implements OnInit {
     });
   }
 
+  // enter key events
+
+  onEnterChequefxHandler(e: KeyboardEvent) {
+    if (e.keyCode != 13) return;
+    document.getElementById(`ChequeNo`).focus();
+  }
+
   GetChequeInformation = () => {
     let data = {
       Chqfx: this.SearchChequeNumber.value.Chequefx,
@@ -50,11 +57,11 @@ export class SearchChequeBookComponent implements OnInit {
           this.spinner.hide();
           console.log('This is response of x', x);
           this.info = x;
-          if(x.length == 0){
+          if (x.length == 0) {
             this.spinner.hide();
-            alert("Cheque Not Found!")
+            alert('Cheque Not Found!');
             this.SearchChequeNumber.controls['Chequefx'].setValue('');
-            this.SearchChequeNumber.controls['ChequeNo'].setValue(''); 
+            this.SearchChequeNumber.controls['ChequeNo'].setValue('');
           }
           this.SearchChequeNumber.controls['MemNo'].setValue(x[0].MemNo);
           this.SearchChequeNumber.controls['MemName'].setValue(x[0].MemName);
@@ -69,16 +76,14 @@ export class SearchChequeBookComponent implements OnInit {
       );
   };
 
-    // Keypress event that only accept number not string 
+  // Keypress event that only accept number not string
 
-    keyPress(event: any) {
-      const pattern = /[0-9\, ]/;
-  
-      let inputChar = String.fromCharCode(event.charCode);
-      if (event.keyCode != 8 && !pattern.test(inputChar)) {
-        event.preventDefault();
-      }
+  keyPress(event: any) {
+    const pattern = /[0-9\, ]/;
+
+    let inputChar = String.fromCharCode(event.charCode);
+    if (event.keyCode != 8 && !pattern.test(inputChar)) {
+      event.preventDefault();
     }
+  }
 }
-
-

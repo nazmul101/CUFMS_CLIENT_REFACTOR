@@ -12,33 +12,33 @@ import { AccountingService } from '../../services/accounting.service';
 })
 export class ChequeStatusChangeComponent implements OnInit {
   ChequeBookStatusForm: FormGroup;
-  dataList:any[] = [];
+  dataList: any[] = [];
   memInfo = [];
-  AccNo:any;
-  infoData:any[] = [];
-  detailsData:any =[];
-  ChqBStatList:any[] = [];
-  ChqPStatList:any[] = [];
-  showDetails: boolean =  false;
+  AccNo: any;
+  infoData: any[] = [];
+  detailsData: any = [];
+  ChqBStatList: any[] = [];
+  ChqPStatList: any[] = [];
+  showDetails: boolean = false;
   hideDetails: boolean = true;
   selectedCode: any = null;
   bookCountofMain: number;
 
-  ChqBStatChangeList:any[] = [];
+  ChqBStatChangeList: any[] = [];
 
-  ChqPStatChangeList:any[] = [];
+  ChqPStatChangeList: any[] = [];
 
   constructor(
     private accountingService: AccountingService,
     private applicationService: MemberApplicationService,
     private spinner: NgxSpinnerService,
-    private fb: FormBuilder,
+    private fb: FormBuilder
   ) {}
 
   ngOnInit(): void {
-   this.initializeForm();
-   this.getAccInfoDataList();
-   this.PageLoad();
+    this.initializeForm();
+    this.getAccInfoDataList();
+    this.PageLoad();
   }
   private initializeForm() {
     this.ChequeBookStatusForm = new FormGroup({
@@ -71,6 +71,19 @@ export class ChequeStatusChangeComponent implements OnInit {
         }
       );
   };
+
+  // enter key events
+
+  onEnterMemNoHandler(e: KeyboardEvent) {
+    if (e.keyCode != 13) return;
+    document.getElementById(`AccType`).focus();
+  }
+
+  onEnterAccTypeHandler(e: KeyboardEvent) {
+    if (e.keyCode != 13) return;
+    document.getElementById(`AccNo`).focus();
+  }
+
   // Get Account info
   getAccInfoDataList = () => {
     this.spinner.show();
@@ -88,17 +101,20 @@ export class ChequeStatusChangeComponent implements OnInit {
       );
   };
 
-
-  changePData(item:any, event:any){
+  changePData(item: any, event: any) {
     item.ChqPStat = event.target.value;
-    item.Description = this.ChqPStatList.find(x=>x.Id==event.target.value).Description;
+    item.Description = this.ChqPStatList.find(
+      (x) => x.Id == event.target.value
+    ).Description;
     this.ChqPStatChangeList.push(item);
     console.log(this.ChqPStatChangeList);
   }
-  changeBData(item:any){
-    console.log(this.ChequeBookStatusForm.value.ChqBStatChange, ' \n ', item );
+  changeBData(item: any) {
+    console.log(this.ChequeBookStatusForm.value.ChqBStatChange, ' \n ', item);
     item.ChqBStat = this.ChequeBookStatusForm.value.ChqBStatChange;
-    item.Description = this.ChqBStatList.find(x=>x.Id==this.ChequeBookStatusForm.value.ChqBStatChange).Description;
+    item.Description = this.ChqBStatList.find(
+      (x) => x.Id == this.ChequeBookStatusForm.value.ChqBStatChange
+    ).Description;
     this.ChqBStatChangeList.push(item);
     console.log(this.ChqBStatChangeList);
   }
@@ -151,6 +167,7 @@ export class ChequeStatusChangeComponent implements OnInit {
       }
       this.MainGrid();
     }
+    document.getElementById(`AccNo`).focus();
   }
   // Get Member Info
   GetMemInformation = () => {
@@ -208,7 +225,6 @@ export class ChequeStatusChangeComponent implements OnInit {
       );
   };
 
-
   MainGrid = () => {
     let data = {
       AccTypeCode: this.ChequeBookStatusForm.value.selectedOptionCode,
@@ -232,7 +248,6 @@ export class ChequeStatusChangeComponent implements OnInit {
       );
   };
 
-
   SelectedValueDetails = (item) => {
     this.showDetails = true;
     this.hideDetails = false;
@@ -242,10 +257,10 @@ export class ChequeStatusChangeComponent implements OnInit {
       MemNum: this.memInfo[0].MemNum,
       MemType: this.memInfo[0].MemType,
       AccNo: this.AccNo.AccNo,
-      BookCount: item
+      BookCount: item,
     };
     this.bookCountofMain = item;
-    console.log("this is data",data)
+    console.log('this is data', data);
     this.spinner.show();
     this.accountingService
       .SelectedValue(data)
@@ -254,8 +269,10 @@ export class ChequeStatusChangeComponent implements OnInit {
         (x: any) => {
           this.spinner.hide();
           this.detailsData = x;
-          this.ChequeBookStatusForm.controls['selectedPValue'].setValue(this.detailsData.ChqPStat)
-          console.log("this is details data", this.detailsData);
+          this.ChequeBookStatusForm.controls['selectedPValue'].setValue(
+            this.detailsData.ChqPStat
+          );
+          console.log('this is details data', this.detailsData);
         },
         (err) => {
           this.spinner.hide();
@@ -263,28 +280,28 @@ export class ChequeStatusChangeComponent implements OnInit {
       );
   };
 
-  backButton(){
+  backButton() {
     this.showDetails = false;
     this.hideDetails = true;
   }
 
-  updatePData(){
+  updatePData() {
     console.log(this.ChqPStatChangeList);
     let data = {
       MemType: this.memInfo[0].MemType,
       MemNo: this.memInfo[0].MemNo,
-      MemNum:this.memInfo[0].MemNum,
+      MemNum: this.memInfo[0].MemNum,
       AccNo: this.AccNo.AccNo,
       AccTypeCode: this.ChequeBookStatusForm.value.selectedOptionCode,
       BookCountOfMain: this.bookCountofMain,
       StatusList: this.ChqPStatChangeList,
-    }
+    };
     this.accountingService
       .updateBValue(data)
       .pipe(first())
       .subscribe(
         (x: any) => {
-          if(x==1){
+          if (x == 1) {
             alert('data updated successfully');
             location.reload();
           }
@@ -294,23 +311,23 @@ export class ChequeStatusChangeComponent implements OnInit {
         }
       );
   }
-  updateBData(){
+  updateBData() {
     console.log(this.ChqBStatChangeList);
     let data = {
       MemType: this.memInfo[0].MemType,
       MemNo: this.memInfo[0].MemNo,
-      MemNum:this.memInfo[0].MemNum,
+      MemNum: this.memInfo[0].MemNum,
       AccNo: this.AccNo.AccNo,
       AccTypeCode: this.ChequeBookStatusForm.value.selectedOptionCode,
       StatusList: this.ChqBStatChangeList,
-    }
+    };
     console.log(data);
     this.accountingService
       .updatePValue(data)
       .pipe(first())
       .subscribe(
         (x: any) => {
-          if(x==1){
+          if (x == 1) {
             alert('data updated successfully');
             location.reload();
           }

@@ -17,6 +17,7 @@
           formControlName="RegNo"
           name="RegNo"
           (focusout)="changeSelectValue($event)"
+          (keydown)="onEnterRegNoHandler($event)"
         />
       </div>
       <div class="form-group col-md-3">
@@ -38,8 +39,9 @@
         <input
           type="text"
           formControlName="RegName"
+          (keydown)="onEnterRegNameHandler($event)"
           class="form-control"
-          id="inputDesc"
+          id="RegName"
         />
       </div>
     </div>
@@ -49,8 +51,9 @@
         <input
           type="text"
           formControlName="AddressL1"
+          (keydown)="onEnterAddressL1Handler($event)"
           class="form-control"
-          id="inputDesc"
+          id="AddressL1"
         />
       </div>
     </div>
@@ -60,8 +63,9 @@
         <input
           type="text"
           formControlName="AddressL2"
+          (keydown)="onEnterAddressL2Handler($event)"
           class="form-control"
-          id="inputDesc"
+          id="AddressL2"
         />
       </div>
     </div>
@@ -71,8 +75,9 @@
         <input
           type="text"
           formControlName="AddressL3"
+          (keydown)="onEnterAddressL3Handler($event)"
           class="form-control"
-          id="inputDesc"
+          id="AddressL3"
         />
       </div>
     </div>
@@ -81,6 +86,7 @@
       <div class="form-group col-md-2">
         <select
           formControlName="Division"
+          id="Division"
           class="form-control pt-0"
           (change)="sentDiviCode()"
         >
@@ -129,27 +135,46 @@
       </div>
     </div>
     <div class="col-md-6">
-      <button type="button" class="btn btn-success mt-3" (click)="saveInformation()" *ngIf="btnSubmit">
+      <button
+        type="button"
+        class="btn btn-success mt-3"
+        (click)="saveInformation()"
+        *ngIf="btnSubmit"
+      >
         Submit
       </button>
-      <button type="button" class="btn btn-success mt-3" (click)="updateInformation()" *ngIf="btnUpdate">
+      <button
+        type="button"
+        class="btn btn-success mt-3"
+        (click)="updateInformation()"
+        *ngIf="btnUpdate"
+      >
         Update
       </button>
     </div>
   </form>
-  <div *ngIf="collectorInfoList.length != 0 && Show" class="mx-auto set-height col-md-8 mt-1">
+  <div
+    *ngIf="collectorInfoList.length != 0 && Show"
+    class="mx-auto set-height col-md-8 mt-1"
+  >
     <p class="title">Select Collector</p>
     <table id="Data">
-        <tr>
-            <th>Select</th> 
-            <th>Collector Name</th>
-            <th>Code</th>
-        </tr>
-        <tr *ngFor="let item of collectorInfoList">
-          <td class="text-center"><input type="checkbox" [checked]="item.Check" (change)="checkValue(item)"></td>
-            <td class="text-center">{{item.ColName}}</td>
-            <td class="text-center">{{item.ColNo}}</td>
-        </tr>
+      <tr>
+        <th>Select</th>
+        <th>Collector Name</th>
+        <th>Code</th>
+      </tr>
+      <tr *ngFor="let item of collectorInfoList">
+        <td class="text-center">
+          <input
+            type="checkbox"
+            [checked]="item.Check"
+            (change)="checkValue(item)"
+          />
+        </td>
+        <td class="text-center">{{ item.ColName }}</td>
+        <td class="text-center">{{ item.ColNo }}</td>
+      </tr>
     </table>
-</div>
+  </div>
 </app-accounting-wrapper>

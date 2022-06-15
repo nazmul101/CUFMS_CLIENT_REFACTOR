@@ -23,7 +23,7 @@ export class ReverseChequeBookComponent implements OnInit {
   selectedCode: any = null;
   check: any = null;
   listForDelete: any[] = [];
-  gridCheck:boolean;
+  gridCheck: boolean;
   constructor(
     private accountingService: AccountingService,
     private applicationService: MemberApplicationService,
@@ -44,6 +44,18 @@ export class ReverseChequeBookComponent implements OnInit {
       MemNo: new FormControl(''),
       AccNo: new FormControl(''),
     });
+  }
+
+  // enter key events
+
+  onEnterMemNoHandler(e: KeyboardEvent) {
+    if (e.keyCode != 13) return;
+    document.getElementById(`AccType`).focus();
+  }
+
+  onEnterAccTypeHandler(e: KeyboardEvent) {
+    if (e.keyCode != 13) return;
+    document.getElementById(`AccNo`).focus();
   }
 
   // Get Account info
@@ -96,7 +108,7 @@ export class ReverseChequeBookComponent implements OnInit {
         this.getCgequeBookGridInfo();
       } else if ((this.check = 1)) {
         alert('Account not found');
-        this.gridCheck =false;
+        this.gridCheck = false;
         return;
       } else {
         return;
@@ -194,10 +206,10 @@ export class ReverseChequeBookComponent implements OnInit {
           this.spinner.hide();
           console.log('this is response', x);
           this.ChequeGridInfo = x;
-          this.gridCheck =true;
+          this.gridCheck = true;
           if (this.ChequeGridInfo.length == 0) {
             alert('Cheque Book Not Issued!');
-            this.gridCheck =false;
+            this.gridCheck = false;
           }
         },
         (err) => {
