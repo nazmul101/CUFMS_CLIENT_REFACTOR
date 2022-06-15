@@ -123,7 +123,7 @@ export class RebateProcessComponent implements OnInit, OnDestroy {
       .pipe(takeUntil(this.destroy$))
       .subscribe((sResponse) => {
 
-        console.log("InterestSata----->", this.interestDetailsData )
+        console.log("InterestSata----->", sResponse )
         this.interestDetailsData = sResponse.Data;
         this.calculationStatusList = sResponse.StatusData;
         this.targetAccountList = sResponse.TargetAccData;
@@ -221,6 +221,7 @@ export class RebateProcessComponent implements OnInit, OnDestroy {
   }
 
   onVerifyList(): void {
+    this.setParameter3();
     var formValue = this.setupForm.value as RebateProcessPostModel;
     const modalRef = this.modalService.open(RebateVerifyListComponent, {
       size: 'xl',
@@ -247,6 +248,11 @@ export class RebateProcessComponent implements OnInit, OnDestroy {
       fValue.AccountTypeCode.toString() +
       ' - ' +
       selectedCode.Description.toString();
+
+
+
+      console.log("InterestDetails Data---->", this.interestDetailsData)
+
     let valueCommonName2 =
       'Rebalte ' + this.interestDetailsData.CalculationPeriod.toString();
     this.reportModel.Values.push(
@@ -311,6 +317,49 @@ export class RebateProcessComponent implements OnInit, OnDestroy {
 
 
 
+    this.getReportToken();
+  }
+
+
+  public setParameter3() {
+    var fValue = this.setupForm.value;
+    this.reportModel.Values = [];
+
+    this.reportModel.Values.push(
+      new ReportKeyValue('AccType', fValue.AccountTypeCode)
+    );
+    let selectedCode = this.accountTypeList.find(
+      (x) => x.Id == fValue.AccountTypeCode
+    );
+    let valueCommonName1 =
+      'Interest Calculation for ' +
+      fValue.AccountTypeCode.toString() +
+      ' - ' +
+      selectedCode.Description.toString();
+
+
+
+      console.log("InterestDetails Data---->", this.interestDetailsData)
+
+    let valueCommonName2 =
+      'Rebalte ' + this.interestDetailsData.CalculationPeriod.toString();
+    this.reportModel.Values.push(
+      new ReportKeyValue('CommonName1', valueCommonName1)
+    );
+    this.reportModel.Values.push(
+      new ReportKeyValue('CommonName2', valueCommonName2)
+    );
+
+    if (fValue.BranchCode == '') {
+      this.reportModel.Values.push(new ReportKeyValue('BranchValue', '0'));
+      this.reportModel.ReportName = 'rptCsRebateReportAllRebate';
+    } else {
+      this.reportModel.Values.push(
+        new ReportKeyValue('BranchValue', fValue.BranchCode)
+      );
+      this.reportModel.ReportName = 'rptCsRebateReportAllRebate';
+    }
+    console.log("gettingAA");
     this.getReportToken();
   }
 

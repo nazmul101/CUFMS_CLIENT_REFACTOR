@@ -204,6 +204,7 @@ export class AdjustmentTransactionsComponent implements OnInit, OnDestroy {
         document.getElementById(`TransactionTypeCode`).focus();
         if (!data.Success) {
           alert(data.Message);
+          location.reload();
         }
       });
   }
@@ -551,8 +552,8 @@ export class AdjustmentTransactionsComponent implements OnInit, OnDestroy {
       .getReportToken(this.reportModel)
       .pipe(takeUntil(this.destroy$))
       .subscribe(
-        (x) => {
-          this.setIframe(x);
+        async (x) => {
+         await this.setIframe(x);
           this.spinner.hide();
           setTimeout(() => {
             location.reload();

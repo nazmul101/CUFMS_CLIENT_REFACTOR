@@ -104,6 +104,12 @@ export class AccountStatusChangeComponent implements OnInit {
           this.spinner.hide();
           this.MemInfoList = x;
           this.MemType = x.MemType;
+          console.log("AllMemberData::::-->",x)
+          if(x.MemberNo=='')
+          {
+            alert("Member No. Is Not Vallid!!!");
+            location.reload();
+        }
         },
         (err) => {
           this.spinner.hide();

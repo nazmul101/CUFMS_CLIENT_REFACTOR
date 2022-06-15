@@ -97,6 +97,7 @@ export class ReverseChequeBookComponent implements OnInit {
       } else if ((this.check = 1)) {
         alert('Account not found');
         this.gridCheck =false;
+        location.reload();
         return;
       } else {
         return;

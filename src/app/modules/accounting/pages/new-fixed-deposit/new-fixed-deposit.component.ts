@@ -124,6 +124,7 @@ export class NewFixedDepositComponent implements OnInit, OnDestroy {
         if (!data.Success) {
           alert(data.Message);
           this.fixedDepositForm.controls['MemberNo'].setValue('');
+          location.reload();
           return;
         }
         this.detailsData = data;

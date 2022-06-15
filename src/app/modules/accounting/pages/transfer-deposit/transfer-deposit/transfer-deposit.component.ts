@@ -122,6 +122,7 @@ export class TransferDepositComponent implements OnInit, OnDestroy {
           if (!data.Success) {
             alert(data.Message);
             this.cashDepositForm.controls['MemberNo'].setValue('');
+            location.reload();
             return;
           }
           this.detailsData = data;
