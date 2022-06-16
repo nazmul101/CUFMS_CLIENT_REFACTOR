@@ -213,19 +213,26 @@ export class LoanSettlementComponent implements OnInit, OnDestroy {
     this.pService
       .OnTransTypeChange(fValue)
       .pipe(takeUntil(this.destroy$))
-      .subscribe((data) => {
-        this.spinner.hide();
-        if (!data.Success) {
-          alert(data.Message);
-          this.loanSettlementForm.controls['TransactionTypeId'].setValue(0);
-          this.loanSettlementForm.controls['TransactionTypeCode'].setValue('');
-          return;
+      .subscribe(
+        (data) => {
+          this.spinner.hide();
+          if (!data.Success) {
+            alert(data.Message);
+            this.loanSettlementForm.controls['TransactionTypeId'].setValue(0);
+            this.loanSettlementForm.controls['TransactionTypeCode'].setValue(
+              ''
+            );
+            return;
+          }
+          this.accountDetailsData.CalInterestAmt =
+            data.DepositTransactions[1].TrnAmount.toString();
+          this.detailsData.DepositTransactions = data.DepositTransactions;
+          this.ReloadRepositList(data.DepositTransactions);
+        },
+        (err) => {
+          this.spinner.hide();
         }
-        this.accountDetailsData.CalInterestAmt =
-          data.DepositTransactions[1].TrnAmount.toString();
-        this.detailsData.DepositTransactions = data.DepositTransactions;
-        this.ReloadRepositList(data.DepositTransactions);
-      });
+      );
   }
 
   onAccountNoSelect(value: string): void {
