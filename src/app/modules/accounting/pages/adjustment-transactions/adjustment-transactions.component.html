@@ -145,7 +145,7 @@
                   </div>
                   <div class="col-md-1">
                     <input id="{{ 'CreditAmount' + i }}" class="form-control" type="text" formControlName="CreditAmount"
-                      (change)="onItemChange(i, item)" />
+                      (change)="onItemChange(i, item)" (keydown)="onCreditAmountEnterHandler($event, i, item)"/>
                   </div>
                 </div>
               </div>
@@ -188,7 +188,7 @@
             </div>
             <div class="form-group row">
               <div class="col-md-6 mx-auto btns">
-                <button type="button" class="btn btn-success btn_1" (click)="onUpdate()">
+                <button id="update" type="button" class="btn btn-success btn_1" (click)="onUpdate()">
                   Update
                 </button>
                 <button type="button" class="btn btn-primary ml-2" (click)="onCancel()">

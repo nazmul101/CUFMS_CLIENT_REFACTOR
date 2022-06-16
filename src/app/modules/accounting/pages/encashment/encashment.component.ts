@@ -250,6 +250,7 @@ export class EncashmentComponent implements OnInit {
       .pipe(takeUntil(this.destroy$))
       .subscribe((data) => {
         this.spinner.hide();
+        console.log("this is data", data)
         if (!data.Success) {
           alert(data.Message);
           this.EncashmentForm.controls['MemberNo'].setValue('');

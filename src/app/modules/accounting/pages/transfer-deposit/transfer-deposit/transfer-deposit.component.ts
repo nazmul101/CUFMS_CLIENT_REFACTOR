@@ -233,10 +233,17 @@ export class TransferDepositComponent implements OnInit, OnDestroy {
         if (r.Success) {
           this.detailsData.DepositTransactions = r.DepositTransactions;
           this.ReloadRepositList(r.DepositTransactions);
-          setTimeout(
-            () => document.getElementById(`TrnAmount${1}`).focus(),
-            100
-          );
+            console.log("this is I", i)
+          if(i==0){
+            setTimeout(
+              () => document.getElementById(`TrnAmount${1}`).focus(),
+              100
+            );
+         
+          }else if(i==1){
+            document.getElementById(`update`).focus()
+    
+          }
         } else {
           alert(r.Message);
         }

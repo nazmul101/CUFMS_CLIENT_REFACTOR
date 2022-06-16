@@ -45,6 +45,7 @@
                   [bsConfig]="{ dateInputFormat: 'DD/MM/YYYY' }"
                   autocomplete="off"
                   (ngModelChange)="OnOpenDateHandler()"
+                  (keydown)="OnOpenDateEnterHandler($event)"
                 >
             </div>
             </div>
@@ -52,28 +53,28 @@
             <div *ngIf="accountViewModel.ShowDepositAmount" class="form-group row">
               <label class="col-md-3 col-form-label">Deposit Amount:</label>
               <div class="col-md-5">
-                <input id="DepositAmount" type="number" class="form-control" formControlName="DepositAmount" (focusout)="changeDepositAmountHandler($event)"/>
+                <input id="DepositAmount" type="number" class="form-control" formControlName="DepositAmount" (focusout)="changeDepositAmountHandler($event)" (keydown)="changeDepositAmountEnterHandler($event)"/>
               </div>
             </div>
 
             <div *ngIf="accountViewModel.ShowFixedDepositAmount" class="form-group row">
               <label class="col-md-3 col-form-label">Fixed Deposit:<span class="text-danger">*</span></label>
               <div class="col-md-5">
-                <input id="FixedDeposit" type="number" class="form-control" formControlName="FixedDeposit" (focusout)="changeFixedDepositAmountHandler($event)"/>
+                <input id="FixedDeposit" type="number" class="form-control" formControlName="FixedDeposit" (focusout)="changeFixedDepositAmountHandler($event)" (keydown)="fixeddepositevent($event)"/>
               </div>
             </div>
 
             <div *ngIf="accountViewModel.ShowPeriod" class="form-group row">
               <label class="col-md-3 col-form-label">Period(Month):<span class="text-danger">*</span></label>
               <div class="col-md-5">
-                <input id="Period" type="number" class="form-control" formControlName="Period" (focusout)="changePeriodHandler($event)"/>
+                <input id="Period" type="number" class="form-control" formControlName="Period" (focusout)="changePeriodHandler($event)" (keydown)="changePeriodEnterHandler($event)"/>
               </div>
             </div>
 
             <div *ngIf="accountViewModel.ShowInterestRate" class="form-group row">
               <label class="col-md-3 col-form-label">Interest Rate:</label>
               <div class="col-md-5">
-                <input type="number" class="form-control" formControlName="InterestRate"/>
+                <input id="interestRate" type="number" class="form-control" formControlName="InterestRate" (keydown)="changeIntRtEvent($event)"/>
               </div>
             </div>
 
@@ -86,20 +87,20 @@
             <div *ngIf="accountViewModel.ShowMatrutiyAmount" class="form-group row">
               <label class="col-md-3 col-form-label">Maturity Amount:</label>
               <div class="col-md-5">
-                <input type="number" class="form-control" formControlName="MaturityAmount" />
+                <input id="MaturityAmount" type="number" class="form-control" formControlName="MaturityAmount" (keydown)="maturityAmountchange($event)"/>
               </div>
             </div>
             <div *ngIf="accountViewModel.ShowFixedMthInt" class="form-group row">
               <label class="col-md-3 col-form-label">Interest Benefits:</label>
               <div class="col-md-5">
-                <input type="number" class="form-control" formControlName="InterestBenefits" />
+                <input id="InterestBenefits" type="number" class="form-control" formControlName="InterestBenefits" (keydown)="intbenifitevent($event)"/>
               </div>
             </div>
 
             <div *ngIf="accountViewModel.ShowWithdrawalAC" class="form-group row">
               <label class="col-md-3 col-form-label">WithdrawalA/C:</label>
               <div class="col-md-5">
-                <select class="form-control pt-0" formControlName="WithdrawalAccountTypeId">
+                <select id="withdrawal" class="form-control pt-0" formControlName="WithdrawalAccountTypeId" (change)="onWithdrawalEnterEvent($event)" (keydown)="onWithdrawalEnterEvent($event)">
                   <option value="0">-Select-</option>
                   <option *ngFor="let item of inputHelpData.WithdrawalAccountTypeList" [value]="item.Id">
                     {{ item.Description }}
@@ -111,7 +112,7 @@
             <div *ngIf="accountViewModel.ShowInterestCalculation" class="form-group row">
               <label class="col-md-3 col-form-label">Interest Calculation:</label>
               <div class="col-md-5">
-                <select class="form-control pt-0" formControlName="InterestCalculationId">
+                <select id="InterestCalculationId" class="form-control pt-0" formControlName="InterestCalculationId" (keydown)="onInterestEnterEvent($event)" (change)="onInterestEnterEvent($event)">
                   <option *ngFor="let item of inputHelpData.InterestCalculationTypeList" [value]="item.Id">
                     {{ item.Description }}
                   </option>
@@ -122,7 +123,7 @@
             <div *ngIf="accountViewModel.ShowAutoRenewal" class="form-group row">
               <label class="col-md-3 col-form-label">Auto Renewal:</label>
               <div class="col-md-5">
-                <select class="form-control pt-0" formControlName="AutoRenewalId">
+                <select id="AutoRenewalId" class="form-control pt-0" formControlName="AutoRenewalId" (change)="renewalEvent($event) " (keydown)="renewalEvent($event)">
                   <option value="0">-Select-</option>
                   <option *ngFor="let item of inputHelpData.AutoRenewalTypeList" [value]="item.Id">
                     {{ item.Description }}
@@ -135,14 +136,14 @@
             <div *ngIf="accountViewModel.ShowSpInstruction" class="form-group row">
               <label class="col-md-3 col-form-label">Special Instruction:</label>
               <div class="col-md-5">
-                <input type="text" class="form-control" formControlName="SpecialInstruction" />
+                <input type="text" class="form-control" formControlName="SpecialInstruction" id="SpecialInstruction" (keydown)="onSpecialInsEnterEvent($event)"/>
               </div>
             </div>
 
             <div *ngIf="accountViewModel.ShowContraInt" class="form-group row">
               <label class="col-md-3 col-form-label">Contract Int:</label>
               <div class="col-md-5">
-                <input type="checkbox" class="form-control" formControlName="IsContractInt" />
+                <input id="contractInt" type="checkbox" class="form-control" formControlName="IsContractInt" (keydown)="contrintevent($event)"/>
               </div>
             </div>
 
@@ -150,7 +151,7 @@
             <div *ngIf="accountViewModel.ShowCorrAccount" class="form-group row">
               <label class="col-md-3 col-form-label">Corr. Account No.:</label>
               <div class="col-md-2">
-                <input type="text" class="form-control" formControlName="CorrAccountNo" (focusout)="CorrAccChangeHandler($event)" (keypress)="keyPress($event)"/>
+                <input id="corrAccount" type="text" class="form-control" formControlName="CorrAccountNo" (focusout)="CorrAccChangeHandler($event)" (keypress)="keyPress($event)" (keydown)="onCorrAccEnterEvent($event)"/>
               </div>
               <div class="col-md-3">
                 <input type="text" class="form-control" disabled formControlName="CorrAccountDescriptipn" />
@@ -160,21 +161,21 @@
             <div *ngIf="accountViewModel.ShowAutoTrfCorrAcc" class="form-group row">
               <label class="col-md-3 col-form-label">Auto Trf. Corr. A/c:</label>
               <div class="col-md-4">
-                <input type="checkbox" class="form-control" formControlName="IsAutoTransCorrAccount" />
+                <input id="autotrf" type="checkbox" class="form-control" formControlName="IsAutoTransCorrAccount" (keydown)="autotrafEnterEvent()"/>
               </div>
             </div>
 
             <div *ngIf="accountViewModel.ShowOldAccNo" class="form-group row">
               <label class="col-md-3 col-form-label">Old Account No:</label>
               <div class="col-md-5">
-                <input type="text" class="form-control" formControlName="OldAccountNo" />
+                <input id="oldaccno" type="text" class="form-control" formControlName="OldAccountNo" (keydown)="onOldAccEvent($event)"/>
               </div>
             </div>
 
             <div *ngIf="accountViewModel.ShowSMSService" class="form-group row">
               <label class="col-md-3 col-form-label">SMS Service:</label>
               <div class="col-md-5">
-                <select class="form-control pt-0" formControlName="SmsService">
+                <select id="smsService" class="form-control pt-0" formControlName="SmsService" (keydown)="smsserviceEnterEvent($event)" (change)="smsserviceEnterEvent($event)">
                   <option *ngFor="let item of inputHelpData.SmsServiceList" [value]="item.Id">
                     {{ item.Description }}
                   </option>
@@ -185,8 +186,8 @@
             <div *ngIf="accountViewModel.ShowShareStatus" class="form-group row">
               <label class="col-md-3 col-form-label">Share Status</label>
               <div class="col-md-5">
-                <select class="form-control pt-0" formControlName="ShareStatusId">
-                  <option *ngFor="let item of inputHelpData.ShareStatusList" [value]="item.Id">
+                <select class="form-control pt-0" formControlName="ShareStatusId" id="shareStatus" (keydown)="shareStatusevent($event)" (change)="shareStatusevent($event)">
+                  <option *ngFor="let item of inputHelpData.ShareStatusList" [value]="item.Id" >
                     {{ item.Description }}
                   </option>
                 </select>
@@ -195,7 +196,7 @@
 
             <div class="form-group row">
               <div class="col-md-6 mx-auto">
-                <button type="button" class="btn btn-success" (click)="onCreate()">Submit</button>
+                <button id="submit" type="button" class="btn btn-success" (click)="onCreate()">Submit</button>
                 <button type="button" class="btn btn-primary ml-3" (click)="callNomineeModal($event)" *ngIf = "showNomiBtn">Nominee</button>
               </div>
             </div>

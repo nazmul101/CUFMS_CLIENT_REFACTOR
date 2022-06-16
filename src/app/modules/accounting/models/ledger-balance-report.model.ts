@@ -8,3 +8,9 @@ export class LedgerBalanceReportPageLoadModel{
     AllGroupDropdown:IdDescription[]=[];
 
 }
+
+
+export class AccountLedgerBalanceReport{
+    MobileNo: string;
+    Balance: string;
+}

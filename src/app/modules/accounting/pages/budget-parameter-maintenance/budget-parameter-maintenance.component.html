@@ -8,7 +8,7 @@
             <div class="form-row ml-4  mt-2">
                 <label class="col-md-3" class="col-md-1">GL Code:</label>
                 <div class="form-group ml-3 pl-3 col-md-2 mt-0 pt-0">
-                    <input appOnlyNumberWithoutDecimal type="text" formControlName="GlCode" (change)="selectChangeHandler($event)"  class="form-control mt-0 pt-0">
+                    <input appOnlyNumberWithoutDecimal type="text" formControlName="GlCode" (change)="selectChangeHandler($event)" (keydown)="onEnterGlCodeHandler($event)"  class="form-control mt-0 pt-0">
                 </div>
                 <div class="form-group col-md-8">
                     <select class="form-control  mt-0 pt-0" formControlName="GlCodeDesc" (change)="selectChangeHandler($event)" >
@@ -24,14 +24,14 @@
                 <tr>
                     <td>Budget Amount[DR.]</td>
                     <td>
-                        <input appOnlyNumberWithoutDecimal type="text" class="form-control mt-0 pt-0" (change)="changeBgtAmtDr()" formControlName="BgtAmtDr">
+                        <input appOnlyNumberWithoutDecimal type="text" class="form-control mt-0 pt-0" (change)="changeBgtAmtDr()" (keydown)="onEnterBgtAmtDrHandler($event)"  id="BgtAmtDr" formControlName="BgtAmtDr">
                     </td>
                     <td></td>
                 </tr>
                 <tr>
                     <td>Budget Amount[CR.]</td>
                     <td>
-                        <input appOnlyNumberWithoutDecimal type="text" class="form-control mt-0 pt-0" (change)="changeBgtAmtCr()" formControlName="BgtAmtCr">
+                        <input appOnlyNumberWithoutDecimal type="text" class="form-control mt-0 pt-0" (change)="changeBgtAmtCr()" id="BgtAmtCr" formControlName="BgtAmtCr">
                     </td>
                     <td></td>
                 </tr>

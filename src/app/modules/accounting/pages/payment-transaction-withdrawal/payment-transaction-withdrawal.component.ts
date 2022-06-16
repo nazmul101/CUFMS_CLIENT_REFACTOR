@@ -387,6 +387,10 @@ export class PaymentTransactionWithdrawalComponent
     if (e.keyCode != 13) return;
     setTimeout(() => document.getElementById(`TrnAmount${0}`).focus(), 100);
   }
+  onAmoutEnterHandler(e: KeyboardEvent, i: number, item: FormGroup) {
+    if (e.keyCode != 13) return;
+    setTimeout(() => document.getElementById(`update`).focus(), 100);
+  }
   onItemChange(i: number, x: IWithdrawTransactionModel): void {
     var fValue = this.paymentWithdrawalForm.value as IWithdrawCreate;
     fValue.AccountDetails = this.detailsData;
