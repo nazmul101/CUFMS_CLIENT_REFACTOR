@@ -379,6 +379,11 @@ export class BenefitWithdrawalComponent implements OnInit, OnDestroy {
     if (e.keyCode != 13) return;
     setTimeout(() => document.getElementById(`TrnAmount${0}`).focus(), 100);
   }
+  onAmountEnterHandler(e: KeyboardEvent, i: number, item: FormGroup) {
+    if (e.keyCode != 13) return;
+    setTimeout(() => document.getElementById(`update`).focus(), 100);
+  }
+
 
   private getFormValue(): InterestWithdrawCreateModel {
     var fValue = this.interestWithdrawalForm

@@ -323,6 +323,13 @@ export class AdjustmentTransactionsComponent implements OnInit, OnDestroy {
     if (e.keyCode != 13) return;
     setTimeout(() => document.getElementById(`CreditAmount${0}`).focus(), 100);
   }
+  onCreditAmountEnterHandler(e: KeyboardEvent, i: number, item: FormGroup) {
+    if (e.keyCode != 13) return;
+    if (!this.adjustmentForm.controls['CreditAmount'].value) {
+      document.getElementById(`update`).focus();
+      return;
+    }
+  }
 
   onAccountHeadChange(value: number): void {
     this.spinner.show();
@@ -447,6 +454,7 @@ export class AdjustmentTransactionsComponent implements OnInit, OnDestroy {
           r.Transactions[0].DebitAmount ?? r.Transactions[0].CreditAmount;
         this.adjustmentForm.controls['DebitAmount'].setValue(value);
         this.adjustmentForm.controls['CreditAmount'].setValue(value);
+        document.getElementById(`update`).focus();
       });
   }
 

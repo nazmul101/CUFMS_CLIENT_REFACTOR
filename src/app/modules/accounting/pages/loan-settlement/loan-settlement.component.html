@@ -178,6 +178,7 @@
                   </div>
                   <div class="col-md-2" *ngIf=" i == 1 || i ==2 ">
                     <input
+                      id="TrnAmount"
                       class="form-control"
                       type="text"
                       formControlName="TrnAmount"
@@ -237,7 +238,7 @@
             </div>
             <div class="form-group row">
               <div class="col-md-6 mx-auto">
-                <button type="button" class="btn btn-success" (click)="onUpdate()">
+                <button id="update" type="button" class="btn btn-success" (click)="onUpdate()">
                   Update
                 </button>
               </div>
