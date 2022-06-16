@@ -77,6 +77,7 @@
             type="text"
             class="form-control"
             formControlName="MemberNo"
+            id="MemberNo"
             (change)="onMemberChange($event)"
           />
         </div>
@@ -110,7 +111,7 @@
           <input type="text" class="form-control" formControlName="AccountNo" disabled/>
         </div>
         <div class="form-group col-md-3">
-          <select formControlName="SelectedAccountNo" class="form-control pt-0" (change)="onAccountNoChange(AutoManualTransferForm.value.SelectedAccountNo)">
+          <select id="SelectedAccountNo" formControlName="SelectedAccountNo" class="form-control pt-0" (change)="onAccountNoChange(AutoManualTransferForm.value.SelectedAccountNo)">
             <option value="0">-Select-</option>
             <option
               *ngFor="let item of MemberDetails.AccList"
@@ -125,7 +126,7 @@
       <div class="form-row">
         <label class="col-md-1 col-form-label">Trn. Amount:</label>
         <div class="col-md-2">
-          <input type="text" class="form-control" formControlName="TrnAmount" />
+          <input type="text" class="form-control" (keydown)="onEnterTrnAmountHandler($event)"  id="TrnAmount" formControlName="TrnAmount" />
         </div>
       </div>
 
@@ -164,7 +165,7 @@
           }}:</label
         >
         <div class="col-md-3">
-          <input type="text" class="form-control" formControlName="DCCode" />
+          <input type="text" class="form-control" (keydown)="onEnterDCCodeHandler($event)"  id="DCCode" formControlName="DCCode" />
         </div>
         <label class="col-md-4 col-form-label"
           >Deduct Account Balance < Trn.Amount:</label
@@ -184,7 +185,7 @@
       <div class="form-row">
         <label class="col-md-2 col-form-label">Input Voucher No:</label>
         <div class="col-md-3">
-          <input type="text" class="form-control" formControlName="VoucherNo" />
+          <input type="text" class="form-control" (keydown)="onEnterVoucherNoHandler($event)"  id="VoucherNo" formControlName="VoucherNo" />
         </div>
         <label class="col-md-4 col-form-label">Trn. Description:</label>
         <div class="col-md-2">
@@ -192,6 +193,7 @@
             type="text"
             class="form-control"
             formControlName="TrnDescription"
+            id="TrnDescription"
           />
         </div>
       </div>
