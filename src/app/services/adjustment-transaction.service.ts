@@ -12,7 +12,7 @@ import {
   AdjustmentInputHelp,
   TransResponseModel,
   OldMemberViewModel,
-  IAdjustmentAccountDetails
+  IAdjustmentAccountDetails,
 } from '../modules/accounting/models/adjustment-transaction.model';
 
 @Injectable({
@@ -72,8 +72,14 @@ export class AdjustmentService {
       .pipe(retry(1));
   }
 
-  public GetAccountDetails(accNo:string): Observable<IAdjustmentAccountDetails> {
-    return this.httpClient.get<IAdjustmentAccountDetails>(this.apiAction+"GetAccountDetails?accNo="+accNo).pipe(retry(1));
+  public GetAccountDetails(
+    accNo: string
+  ): Observable<IAdjustmentAccountDetails> {
+    return this.httpClient
+      .get<IAdjustmentAccountDetails>(
+        this.apiAction + 'GetAccountDetails?accNo=' + accNo
+      )
+      .pipe(retry(1));
   }
 
   public OnBankChange(
@@ -100,9 +106,15 @@ export class AdjustmentService {
       .pipe(retry(1));
   }
 
-  public Submit(data: AdjustmentCreateModel): Observable<ApiResponse> {
+  public Submit(data: AdjustmentCreateModel): Observable<any> {
     return this.httpClient
-      .post<ApiResponse>(this.apiAction + 'Submit', data)
+      .post<any>(this.apiAction + 'Submit', data)
+      .pipe(retry(1));
+  }
+
+  public CloseAccount(data: AdjustmentCreateModel): Observable<any> {
+    return this.httpClient
+      .post<any>(this.apiAction + 'CloseAccount', data)
       .pipe(retry(1));
   }
 }

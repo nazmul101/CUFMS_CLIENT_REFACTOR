@@ -116,18 +116,23 @@ export class TransferDepositComponent implements OnInit, OnDestroy {
     this.pService
       .GetDetailsByMember(fValue.MemberNo)
       .pipe(takeUntil(this.destroy$))
-      .subscribe((data) => {
-        this.spinner.hide();
-        if (!data.Success) {
-          alert(data.Message);
-          this.cashDepositForm.controls['MemType'].setValue('');
-          location.reload();
-          return;
+      .subscribe(
+        (data) => {
+          this.spinner.hide();
+          if (!data.Success) {
+            alert(data.Message);
+            this.cashDepositForm.controls['MemberNo'].setValue('');
+            location.reload();
+            return;
+          }
+          this.detailsData = data;
+          this.cashDepositForm.controls['MemType'].setValue(data.MemType);
+          document.getElementById(`AccountTypeCode`).focus();
+        },
+        (err) => {
+          this.spinner.hide();
         }
-        this.detailsData = data;
-        this.cashDepositForm.controls['MemType'].setValue(data.MemType);
-        document.getElementById(`AccountTypeCode`).focus();
-      });
+      );
   }
 
   onAccountTypeChange(value: number): void {
@@ -190,6 +195,8 @@ export class TransferDepositComponent implements OnInit, OnDestroy {
         );
         if (!this.UserData?.AutoVchflag) {
           document.getElementById(`VoucherNo`).focus();
+        } else {
+          this.OnVoucherNoChange();
         }
       });
   }
@@ -226,10 +233,17 @@ export class TransferDepositComponent implements OnInit, OnDestroy {
         if (r.Success) {
           this.detailsData.DepositTransactions = r.DepositTransactions;
           this.ReloadRepositList(r.DepositTransactions);
-          setTimeout(
-            () => document.getElementById(`TrnAmount${1}`).focus(),
-            100
-          );
+            console.log("this is I", i)
+          if(i==0){
+            setTimeout(
+              () => document.getElementById(`TrnAmount${1}`).focus(),
+              100
+            );
+         
+          }else if(i==1){
+            document.getElementById(`update`).focus()
+    
+          }
         } else {
           alert(r.Message);
         }

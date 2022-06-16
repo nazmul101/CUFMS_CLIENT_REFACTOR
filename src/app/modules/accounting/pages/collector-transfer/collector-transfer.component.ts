@@ -59,7 +59,35 @@ export class CollectorTransferComponent implements OnInit {
       );
   }
 
-  fromCollectorChange(e) {
+  fromCollectorDrop(event: any) {
+    this.CollectorTransferForm.controls['FromCollectorCode'].setValue(
+      event.target.value
+    );
+    this.fromCollectorChange();
+  }
+
+  fromGroupDrop(event: any) {
+    this.CollectorTransferForm.controls['FromGroupCode'].setValue(
+      event.target.value
+    );
+    this.fromGroupNameChange();
+  }
+
+  toCollectorDrop(event: any) {
+    this.CollectorTransferForm.controls['ToCollectorCode'].setValue(
+      event.target.value
+    );
+    this.toCollectorChange();
+  }
+
+  toGroupDrop(event: any) {
+    this.CollectorTransferForm.controls['ToGroupCode'].setValue(
+      event.target.value
+    );
+    this.toGroupNameChange();
+  }
+
+  fromCollectorChange() {
     if (this.CollectorTransferForm.value.FromCollectorCode == '0') return;
     let selectedCode = this.fromCollectorCode.find(
       (x) => x.Id == this.CollectorTransferForm.value.FromCollectorCode
@@ -83,12 +111,9 @@ export class CollectorTransferComponent implements OnInit {
           console.log(err);
         }
       );
-    this.CollectorTransferForm.controls['FromCollectorCode'].setValue(
-      e.target.value
-    );
   }
 
-  toCollectorChange(e) {
+  toCollectorChange() {
     if (this.CollectorTransferForm.value.ToCollectorCode == '0') return;
     let selectedCode = this.toCollectorCode.find(
       (x) => x.Id == this.CollectorTransferForm.value.ToCollectorCode
@@ -110,14 +135,11 @@ export class CollectorTransferComponent implements OnInit {
           console.log(err);
         }
       );
-    this.CollectorTransferForm.controls['ToCollectorCode'].setValue(
-      e.target.value
-    );
   }
 
-  formGorupName() {
+  fromGroupNameChange() {
     if (this.CollectorTransferForm.value.FromGroupCode == '0') return;
-    let selectedCode = this.toCollectorCode.find(
+    let selectedCode = this.fromCollectorCode.find(
       (x) => x.Id == this.CollectorTransferForm.value.FromGroupCode
     );
     if (!selectedCode) {
@@ -128,7 +150,7 @@ export class CollectorTransferComponent implements OnInit {
 
   toGroupNameChange() {
     if (this.CollectorTransferForm.value.ToGroupCode == '0') return;
-    let selectedCode = this.toCollectorCode.find(
+    let selectedCode = this.toGroupName.find(
       (x) => x.Id == this.CollectorTransferForm.value.ToGroupCode
     );
     if (!selectedCode) {
@@ -159,6 +181,7 @@ export class CollectorTransferComponent implements OnInit {
             this.toaster.error(x.Message);
             return;
           }
+          this.ngOnInit();
           this.toaster.success(x.Message);
         },
         (err) => {
