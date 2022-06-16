@@ -111,8 +111,8 @@ export class StandardProcessComponent implements OnInit, OnDestroy {
       .GetInterestDetails(value)
       .pipe(takeUntil(this.destroy$))
       .subscribe((data) => {
-        console.log(data);
-        this.interestDetailsData = data;
+        this.interestDetailsData = data?.Data;
+        this.calculationStatusList = data?.StatusData;
       });
   }
 
@@ -126,7 +126,7 @@ export class StandardProcessComponent implements OnInit, OnDestroy {
         .subscribe(
           (data) => {
             this.spinner.hide();
-            if(!data.Success){
+            if (!data.Success) {
               alert(data.Message);
               return;
             }
@@ -304,8 +304,10 @@ export class StandardProcessComponent implements OnInit, OnDestroy {
       );
   };
   private setIframe = (x: any) => {
+
     var iFramePath = environment.reportUrl + 'id=' + x.id + '&token=' + x.token;
 
-    this.iFrameUrl = this.sanitizer.bypassSecurityTrustResourceUrl(iFramePath);
+    window.open(iFramePath,"_blank");
   };
+  
 }

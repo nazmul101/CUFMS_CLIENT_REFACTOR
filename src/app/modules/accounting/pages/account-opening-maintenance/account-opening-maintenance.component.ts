@@ -103,7 +103,7 @@ export class AccountOpeningMaintenanceComponent implements OnInit, OnDestroy {
       .subscribe((data) => {
         this.inputHelpData = data;
         console.log('PrintData:', data);
-        this.printFlag = this.inputHelpData.PrintFlag;
+       // this.printFlag = this.inputHelpData.PrintFlag;
         this.accountOpenForm.controls['OpenDate'].setValue(data.OpenDate);
         this.openDate = data.OpenDate;
         this.spinner.hide();
@@ -220,7 +220,7 @@ export class AccountOpeningMaintenanceComponent implements OnInit, OnDestroy {
       .subscribe((data) => {
         this.spinner.hide();
         if (data.Success) {
-          if (this.printFlag == 1) {
+          if (this.inputHelpData.PrintFlag == 1) {
             this.getReportToken();
           }
           alert(data.Message);
@@ -454,7 +454,6 @@ export class AccountOpeningMaintenanceComponent implements OnInit, OnDestroy {
     // });
   };
   convertDateToString(str) {
-    console.log('change');
     var date = new Date(str),
       mnth = ('0' + (date.getMonth() + 1)).slice(-2),
       day = ('0' + date.getDate()).slice(-2);
@@ -532,15 +531,18 @@ export class AccountOpeningMaintenanceComponent implements OnInit, OnDestroy {
       .getReportToken(this.reportModel)
       .pipe(takeUntil(this.destroy$))
       .subscribe(
-        (x) => {
-          this.setIframe(x);
-          this.spinner.hide();
-        },
-        (err) => {
-          this.spinner.hide();
-        }
-      );
-    // }
+        async (x) => {
+          await this.setIframe(x);
+           this.spinner.hide();
+           setTimeout(() => {
+             location.reload();
+           }, 80000);
+         },
+         (err) => {
+           this.spinner.hide();
+         }
+       );
+
   };
   private setParameter(): void {
     var fValue = this.accountOpenForm.value;

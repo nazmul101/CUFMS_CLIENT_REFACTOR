@@ -30,6 +30,7 @@ import {
 import { getCommonData } from 'src/app/selector/user.selectors';
 import { ReportCommonService } from 'src/app/services/report-common.service';
 import { environment } from 'src/environments/environment';
+import { Console } from 'console';
 
 @Component({
   selector: 'app-rebate-process',
@@ -58,7 +59,10 @@ export class RebateProcessComponent implements OnInit, OnDestroy {
     private store: Store,
     private sanitizer: DomSanitizer,
     private aService: ReportCommonService
-  ) {}
+  ) {
+    this.reportModel.ReportName = '';
+    this.reportModel.Values = [];
+  }
 
   ngOnInit(): void {
     this.initializeForm();
@@ -118,6 +122,8 @@ export class RebateProcessComponent implements OnInit, OnDestroy {
       .GetRebateParameters(value)
       .pipe(takeUntil(this.destroy$))
       .subscribe((sResponse) => {
+
+        console.log("InterestSata----->", sResponse )
         this.interestDetailsData = sResponse.Data;
         this.calculationStatusList = sResponse.StatusData;
         this.targetAccountList = sResponse.TargetAccData;
@@ -215,6 +221,7 @@ export class RebateProcessComponent implements OnInit, OnDestroy {
   }
 
   onVerifyList(): void {
+    this.setParameter3();
     var formValue = this.setupForm.value as RebateProcessPostModel;
     const modalRef = this.modalService.open(RebateVerifyListComponent, {
       size: 'xl',
@@ -226,19 +233,8 @@ export class RebateProcessComponent implements OnInit, OnDestroy {
     modalRef.result.then((result) => {}).catch((result) => {});
   }
 
-  public setParameter1(): void {
+  public setParameter1() {
     var fValue = this.setupForm.value;
-    // this.pService
-    //   .UpdateRebatePostFlag(fValue.AccountTypeId)
-    //   .pipe(takeUntil(this.destroy$))
-    //   .subscribe(
-    //     (data) => {
-    //       //this.calculationStatusList = data;
-    //     },
-    //     (err) => {
-    //       this.spinner.hide();
-    //     }
-    //   );
     this.reportModel.Values = [];
 
     this.reportModel.Values.push(
@@ -252,6 +248,11 @@ export class RebateProcessComponent implements OnInit, OnDestroy {
       fValue.AccountTypeCode.toString() +
       ' - ' +
       selectedCode.Description.toString();
+
+
+
+      console.log("InterestDetails Data---->", this.interestDetailsData)
+
     let valueCommonName2 =
       'Rebalte ' + this.interestDetailsData.CalculationPeriod.toString();
     this.reportModel.Values.push(
@@ -268,13 +269,59 @@ export class RebateProcessComponent implements OnInit, OnDestroy {
       this.reportModel.Values.push(
         new ReportKeyValue('BranchValue', fValue.BranchCode)
       );
-      this.reportModel.ReportName = 'rptCsRebateReport';
+      this.reportModel.ReportName = 'rptCsRebateReportAll';
     }
+    console.log("gettingAA");
+    this.getReportToken();
+  }
+
+  public setParameter2() {
+    var fValue = this.setupForm.value;
+    this.reportModel.Values = [];
+
+    this.reportModel.Values.push(
+      new ReportKeyValue('AccType', fValue.AccountTypeCode));
+
+
+    let selectedCode = this.accountTypeList.find(
+      (x) => x.Id == fValue.AccountTypeCode
+    );
+    let valueCommonName1 =
+      'Interest Calculation for ' +
+      fValue.AccountTypeCode.toString() +
+      ' - ' +
+      selectedCode.Description.toString();
+    let valueCommonName2 =
+      'Int. ' + this.interestDetailsData.CalculationPeriod.toString();
+
+
+
+    this.reportModel.Values.push(
+      new ReportKeyValue('CommonName1', valueCommonName1)
+    );
+    this.reportModel.Values.push(
+      new ReportKeyValue('CommonName2', valueCommonName2)
+    );
+
+
+
+    if (fValue.BranchCode == '') {
+      this.reportModel.Values.push(new ReportKeyValue('BranchValue', '0'));
+      this.reportModel.ReportName = 'rptCsSBInterestDetailReportAll';
+    } else {
+      this.reportModel.Values.push(
+        new ReportKeyValue('BranchValue', fValue.BranchCode)
+      );
+      this.reportModel.ReportName = 'rptCsSBInterestDetailReportAll';
+    }
+
+
 
     this.getReportToken();
   }
 
-  public setParameter2(): void {
+
+  public setParameter3() {
     var fValue = this.setupForm.value;
     this.reportModel.Values = [];
 
@@ -289,8 +336,13 @@ export class RebateProcessComponent implements OnInit, OnDestroy {
       fValue.AccountTypeCode.toString() +
       ' - ' +
       selectedCode.Description.toString();
+
+
+
+      console.log("InterestDetails Data---->", this.interestDetailsData)
+
     let valueCommonName2 =
-      'Int. ' + this.interestDetailsData.CalculationPeriod.toString();
+      'Rebalte ' + this.interestDetailsData.CalculationPeriod.toString();
     this.reportModel.Values.push(
       new ReportKeyValue('CommonName1', valueCommonName1)
     );
@@ -300,14 +352,14 @@ export class RebateProcessComponent implements OnInit, OnDestroy {
 
     if (fValue.BranchCode == '') {
       this.reportModel.Values.push(new ReportKeyValue('BranchValue', '0'));
-      this.reportModel.ReportName = 'rptCsSBInterestDetailReportAll';
+      this.reportModel.ReportName = 'rptCsRebateReportAllRebate';
     } else {
       this.reportModel.Values.push(
         new ReportKeyValue('BranchValue', fValue.BranchCode)
       );
-      this.reportModel.ReportName = 'rptCsSBInterestDetailReport';
+      this.reportModel.ReportName = 'rptCsRebateReportAllRebate';
     }
-
+    console.log("gettingAA");
     this.getReportToken();
   }
 
@@ -329,7 +381,10 @@ export class RebateProcessComponent implements OnInit, OnDestroy {
       );
   };
   private setIframe = (x: any) => {
+
     var iFramePath = environment.reportUrl + 'id=' + x.id + '&token=' + x.token;
-    window.open(iFramePath, '_blank');
+
+    window.open(iFramePath,"_blank");
   };
+
 }

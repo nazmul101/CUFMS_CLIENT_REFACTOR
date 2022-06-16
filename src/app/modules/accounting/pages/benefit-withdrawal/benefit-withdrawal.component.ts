@@ -269,6 +269,7 @@ export class BenefitWithdrawalComponent implements OnInit, OnDestroy {
         if (!data.Success) {
           alert(data.Message);
           this.interestWithdrawalForm.controls['MemberNo'].setValue('');
+          location.reload();
           return;
         }
         this.detailsData = data;

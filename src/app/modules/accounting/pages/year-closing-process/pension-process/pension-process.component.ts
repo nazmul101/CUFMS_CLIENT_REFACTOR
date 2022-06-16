@@ -105,7 +105,8 @@ export class PensionProcessComponent implements OnInit, OnDestroy {
       .GetInterestDetails(value)
       .pipe(takeUntil(this.destroy$))
       .subscribe((data) => {
-        this.interestDetailsData = data;
+        this.interestDetailsData = data?.Data;
+        this.calculationStatusList = data?.StatusData;
       });
   }
 
@@ -119,7 +120,7 @@ export class PensionProcessComponent implements OnInit, OnDestroy {
         .subscribe(
           (data) => {
             this.spinner.hide();
-            if(!data.Success){
+            if (!data.Success) {
               alert(data.Message);
               return;
             }
@@ -195,17 +196,6 @@ export class PensionProcessComponent implements OnInit, OnDestroy {
 
   public setParameter1(): void {
     var fValue = this.setupForm.value;
-    // this.pService
-    //   .UpdateIntPostFlag(fValue.AccountTypeId)
-    //   .pipe(takeUntil(this.destroy$))
-    //   .subscribe(
-    //     (data) => {
-    //       //this.calculationStatusList = data;
-    //     },
-    //     (err) => {
-    //       this.spinner.hide();
-    //     }
-    //   );
     this.reportModel.Values = [];
 
     this.reportModel.Values.push(
@@ -233,9 +223,8 @@ export class PensionProcessComponent implements OnInit, OnDestroy {
       this.reportModel.ReportName = 'rptCsPensionInterestReportAll';
     } else {
       this.reportModel.Values.push(
-        new ReportKeyValue('BranchValue', fValue.BranchCode)
-      );
-      this.reportModel.ReportName = 'rptCsSBInterestReport';
+        new ReportKeyValue('BranchValue','0'));
+      this.reportModel.ReportName = 'rptCsSBInterestReportPension';
     }
 
     this.getReportToken();
@@ -272,7 +261,7 @@ export class PensionProcessComponent implements OnInit, OnDestroy {
       this.reportModel.Values.push(
         new ReportKeyValue('BranchValue', fValue.BranchCode)
       );
-      this.reportModel.ReportName = 'rptCsSBInterestDetailReport';
+      this.reportModel.ReportName = 'rptCsSBInterestDetailReportPension';
     }
 
     this.getReportToken();

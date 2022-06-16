@@ -18,7 +18,7 @@ import { AccountingService } from '../../services/accounting.service';
   styleUrls: ['./cheque-book-issue.component.css'],
 })
 export class ChequeBookIssueComponent implements OnInit {
-  module:string = "1";
+  module: string = '1';
   ChequeBookIssueForm: FormGroup;
   dataList = [];
   memInfoList = [];
@@ -31,36 +31,46 @@ export class ChequeBookIssueComponent implements OnInit {
   showViewbtn: boolean = false;
   showModal: boolean = false;
   private destroy$: Subject<void> = new Subject<void>();
-  public inputHelpData: MemberApplicationInputHelp =
-    new MemberApplicationInputHelp();
+  public inputHelpData: MemberApplicationInputHelp = new MemberApplicationInputHelp();
   constructor(
     private accountingService: AccountingService,
     private applicationService: MemberApplicationService,
     private spinner: NgxSpinnerService,
-    private route: ActivatedRoute,
+    private route: ActivatedRoute
   ) {}
 
   getResolvedUrl(route: ActivatedRouteSnapshot): string {
-    let url = route.pathFromRoot.map((v) => v.url.map((segment) => segment.toString()).join('/')).join('/');
+    let url = route.pathFromRoot
+      .map((v) => v.url.map((segment) => segment.toString()).join('/'))
+      .join('/');
     const queryParam = route.queryParamMap;
     if (queryParam.keys.length > 0) {
-      url += '?' + queryParam.keys.map(key => queryParam.getAll(key).map(value => key + '=' + value).join('&')).join('&');
+      url +=
+        '?' +
+        queryParam.keys
+          .map((key) =>
+            queryParam
+              .getAll(key)
+              .map((value) => key + '=' + value)
+              .join('&')
+          )
+          .join('&');
     }
     return this.getModuleName(url);
   }
-  getModuleName(urlData:any){
-    console.log(urlData)
+  getModuleName(urlData: any) {
+    console.log(urlData);
     var result = '';
-    for(var i=1;i<urlData.length;i++){
-      if(urlData[i]=='/') return result;
-      result+=urlData[i];
+    for (var i = 1; i < urlData.length; i++) {
+      if (urlData[i] == '/') return result;
+      result += urlData[i];
     }
   }
 
   ngOnInit(): void {
     var urlData = this.getResolvedUrl(this.route.snapshot);
-    if(urlData=='booth') this.module = '3'
-    else if(urlData=='accounting') this.module = '1';
+    if (urlData == 'booth') this.module = '3';
+    else if (urlData == 'accounting') this.module = '1';
     this.initializeForm();
     this.showViewbtn = false;
     this.applicationService
@@ -92,6 +102,48 @@ export class ChequeBookIssueComponent implements OnInit {
       EndNo: new FormControl(''),
       IssuDt: new FormControl(''),
     });
+  }
+
+  // enter key events
+
+  onEnterAccTypeHandler(e: KeyboardEvent) {
+    if (e.keyCode != 13) return;
+    document.getElementById(`OldAccNO`).focus();
+  }
+
+  onEnterOldAccNOHandler(e: KeyboardEvent) {
+    if (e.keyCode != 13) return;
+    document.getElementById(`MemNo`).focus();
+  }
+
+  onEnterMemNoHandler(e: KeyboardEvent) {
+    if (e.keyCode != 13) return;
+    document.getElementById(`AccNo`).focus();
+  }
+
+  onEnterAccNoHandler(e: KeyboardEvent) {
+    if (e.keyCode != 13) return;
+    document.getElementById(`ChkPre`).focus();
+  }
+
+  onEnterChkPreHandler(e: KeyboardEvent) {
+    if (e.keyCode != 13) return;
+    document.getElementById(`NoOfPages`).focus();
+  }
+
+  onEnterNoOfPagesHandler(e: KeyboardEvent) {
+    if (e.keyCode != 13) return;
+    document.getElementById(`BeginNo`).focus();
+  }
+
+  onEnterBeginNoHandler(e: KeyboardEvent) {
+    if (e.keyCode != 13) return;
+    document.getElementById(`EndNo`).focus();
+  }
+
+  onEnterEndNoHandler(e: KeyboardEvent) {
+    if (e.keyCode != 13) return;
+    document.getElementById(`dateFormat`).focus();
   }
 
   // Change Ending page automatically
@@ -140,6 +192,7 @@ export class ChequeBookIssueComponent implements OnInit {
       }
       console.log(selectedCode);
     }
+    document.getElementById(`OldAccNO`).focus();
   };
 
   // Select handler
@@ -158,6 +211,7 @@ export class ChequeBookIssueComponent implements OnInit {
 
       console.log(selectedCode);
     }
+    document.getElementById(`OldAccNO`).focus();
   }
 
   // Get Member information using old acc no
@@ -166,10 +220,10 @@ export class ChequeBookIssueComponent implements OnInit {
     if (this.ChequeBookIssueForm.value.AccType == '') {
       alert('Please Select the Account Type');
       this.ChequeBookIssueForm.controls['OldAccNO'].setValue('');
-    }if(this.ChequeBookIssueForm.value.OldAccNO==''){
-      return;
     }
-    else {
+    if (this.ChequeBookIssueForm.value.OldAccNO == '') {
+      return;
+    } else {
       let data = {
         OldAcc: this.ChequeBookIssueForm.value.OldAccNO,
         AccTypeCode: this.ChequeBookIssueForm.value.AccType,
@@ -196,6 +250,7 @@ export class ChequeBookIssueComponent implements OnInit {
           }
         );
     }
+    document.getElementById(`MemNo`).focus();
   };
 
   chequeInformation = () => {
@@ -221,7 +276,6 @@ export class ChequeBookIssueComponent implements OnInit {
       );
   };
 
-
   //need to work module here
   PreviousChqBook = () => {
     let data = new CheckBookIssueModel();
@@ -237,7 +291,7 @@ export class ChequeBookIssueComponent implements OnInit {
     data.IssuDt = this.ChequeBookIssueForm.value.IssuDt;
     data.ModuleNo = Number(this.module);
 
-    console.log("This is data", data)
+    console.log('This is data', data);
     this.spinner.show();
     this.accountingService
       .PreviousChqBook(data)
@@ -251,13 +305,13 @@ export class ChequeBookIssueComponent implements OnInit {
             this.showModal = false;
           }
           console.log('This is member info for x', x);
+          //location.reload();
         },
         (err) => {
           this.spinner.hide();
         }
       );
   };
-
 
   // need to work module here
   CheckBtnState = (event: any) => {
@@ -295,7 +349,7 @@ export class ChequeBookIssueComponent implements OnInit {
   };
 
   BeginNoChk = () => {
-   // this.getEndingpage();
+    // this.getEndingpage();
     let data = new CheckBookIssueModel();
     data.MemType = this.memInfoList[0].MemType;
     data.MemNo = this.memInfoList[0].MemNo;
@@ -314,13 +368,13 @@ export class ChequeBookIssueComponent implements OnInit {
       .pipe(first())
       .subscribe(
         (x: any) => {
-          console.log("this is return  value",x);
+          console.log('this is return  value', x);
           this.ChequeBookIssueForm.controls['EndNo'].setValue(x.EndNo);
           this.spinner.hide();
           if (x.Success == false) {
             alert(x.Message);
-            this.ChequeBookIssueForm.controls['BeginNo'].setValue("");
-            this.ChequeBookIssueForm.controls['EndNo'].setValue("");
+            this.ChequeBookIssueForm.controls['BeginNo'].setValue('');
+            this.ChequeBookIssueForm.controls['EndNo'].setValue('');
           }
         },
         (err) => {
@@ -329,60 +383,59 @@ export class ChequeBookIssueComponent implements OnInit {
       );
   };
 
-
-    // Get Member Info
-    GetMemInformation = () => {
-      this.spinner.show();
-      this.accountingService
-        .GetMemInformation(this.ChequeBookIssueForm.value.MemNo)
-        .pipe(first())
-        .subscribe(
-          (x: any) => {
-            this.spinner.hide();
-            console.log('This is response of x', x);
-            this.memInfoList = x;
-            this.GetAccNo();
-            this.showViewbtn = true;
-            if (x[0].Message != null) {
-              alert(x[0].Message);
-              this.ChequeBookIssueForm.controls['MemNo'].setValue('');
-            }
-          },
-          (err) => {
-            this.spinner.hide();
+  // Get Member Info
+  GetMemInformation = () => {
+    this.spinner.show();
+    this.accountingService
+      .GetMemInformation(this.ChequeBookIssueForm.value.MemNo)
+      .pipe(first())
+      .subscribe(
+        (x: any) => {
+          this.spinner.hide();
+          console.log('This is response of x', x);
+          this.memInfoList = x;
+          this.GetAccNo();
+          this.showViewbtn = true;
+          if (x[0].Message != null) {
+            alert(x[0].Message);
+            this.ChequeBookIssueForm.controls['MemNo'].setValue('');
           }
-        );
-    };
+        },
+        (err) => {
+          this.spinner.hide();
+        }
+      );
+  };
 
-    GetAccNo = () => {
-      let data = {
-        AccTypeCode: this.ChequeBookIssueForm.value.selectedOptionCode,
-        MemNo: this.memInfoList[0].MemNo,
-        MemNum: this.memInfoList[0].MemNum,
-        MemType: this.memInfoList[0].MemType,
-      };
-      console.log("this is data", data)
-      this.spinner.show();
-      this.accountingService
-        .AccTypeChanged(data)
-        .pipe(first())
-        .subscribe(
-          (x: any) => {
-            this.spinner.hide();
-            this.AccNo = x;
-            console.log('This is x', x);
-            if (x.AccNo != null) {
-              this.ChequeBookIssueForm.controls['AccNo'].setValue(x.AccNo);
-              console.log('This is if block');
-            } else {
-              console.log('This is else');
-              this.ChequeBookIssueForm.controls['AccNo'].setValue('');
-            }
-            //}
-          },
-          (err) => {
-            this.spinner.hide();
-          }
-        );
+  GetAccNo = () => {
+    let data = {
+      AccTypeCode: this.ChequeBookIssueForm.value.selectedOptionCode,
+      MemNo: this.memInfoList[0].MemNo,
+      MemNum: this.memInfoList[0].MemNum,
+      MemType: this.memInfoList[0].MemType,
     };
+    console.log('this is data', data);
+    this.spinner.show();
+    this.accountingService
+      .AccTypeChanged(data)
+      .pipe(first())
+      .subscribe(
+        (x: any) => {
+          this.spinner.hide();
+          this.AccNo = x;
+          console.log('This is x', x);
+          if (x.AccNo != null) {
+            this.ChequeBookIssueForm.controls['AccNo'].setValue(x.AccNo);
+            console.log('This is if block');
+          } else {
+            console.log('This is else');
+            this.ChequeBookIssueForm.controls['AccNo'].setValue('');
+          }
+          //}
+        },
+        (err) => {
+          this.spinner.hide();
+        }
+      );
+  };
 }

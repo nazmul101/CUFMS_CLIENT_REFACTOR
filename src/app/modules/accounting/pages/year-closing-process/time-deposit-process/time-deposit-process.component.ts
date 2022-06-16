@@ -1,11 +1,6 @@
 import { Component, OnDestroy, OnInit } from '@angular/core';
-import {
-  FormBuilder,
-  FormControl,
-  FormGroup,
-  Validators,
-} from '@angular/forms';
-import { SafeResourceUrl, DomSanitizer } from '@angular/platform-browser';
+import { FormBuilder, FormControl, FormGroup } from '@angular/forms';
+import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
 import { Store } from '@ngrx/store';
 import { NgxSpinnerService } from 'ngx-spinner';
 import { ToastrService } from 'ngx-toastr';
@@ -105,7 +100,8 @@ export class TimeDepositProcessComponent implements OnInit, OnDestroy {
       .GetInterestDetails(value)
       .pipe(takeUntil(this.destroy$))
       .subscribe((data) => {
-        this.interestDetailsData = data;
+        this.interestDetailsData = data?.Data;
+        this.calculationStatusList = data?.StatusData;
       });
   }
 
@@ -231,7 +227,7 @@ export class TimeDepositProcessComponent implements OnInit, OnDestroy {
       this.reportModel.Values.push(
         new ReportKeyValue('BranchValue', fValue.BranchCode)
       );
-      this.reportModel.ReportName = 'rptCsSBInterestReport';
+      this.reportModel.ReportName = 'rptCsSBInterestReportTimeDeposit';
     }
 
     this.getReportToken();
@@ -263,12 +259,13 @@ export class TimeDepositProcessComponent implements OnInit, OnDestroy {
 
     if (fValue.BranchCode == '') {
       this.reportModel.Values.push(new ReportKeyValue('BranchValue', '0'));
-      this.reportModel.ReportName = 'rptCsPensionInterestDetailReportAll';
+      this.reportModel.ReportName =
+        'rptCsPensionInterestDetailReportAllTimeDeposit';
     } else {
       this.reportModel.Values.push(
         new ReportKeyValue('BranchValue', fValue.BranchCode)
       );
-      this.reportModel.ReportName = 'rptCsSBInterestDetailReport';
+      this.reportModel.ReportName = 'rptCsSBInterestDetailReportTimeDeposit';
     }
 
     this.getReportToken();

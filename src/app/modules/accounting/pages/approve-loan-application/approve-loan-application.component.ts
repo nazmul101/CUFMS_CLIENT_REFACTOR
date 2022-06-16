@@ -111,6 +111,15 @@ export class ApproveLoanApplicationComponent implements OnInit {
     fv.FirstInstallmentDate = this.approveLoanApplicationService.convertDateToString(
       value
     );
+    document.getElementById(`selectedVerifyCode`).focus();
+  }
+
+  firstInstallmentDateChangekeydown(e: KeyboardEvent) {
+    if (e.keyCode != 13) return;
+    document.getElementById(`selectedVerifyCode`).focus();
+  }
+  ApproveNoteChange() {
+    document.getElementById(`description`).focus();
   }
 
   // Get Member Application information
@@ -224,7 +233,7 @@ export class ApproveLoanApplicationComponent implements OnInit {
           if (x == -1) {
             alert("Application didn't verified..!");
           } else {
-            alert('Application approved successfully..! New AccNo:'+x);
+            alert('Application approved successfully..! New AccNo:' + x);
             this.displayVerifyData = false;
             this.ngOnInit();
           }
@@ -243,9 +252,7 @@ export class ApproveLoanApplicationComponent implements OnInit {
         (x: any[]) => {
           this.initializeForm();
           this.spinner.hide();
-          alert(
-            'Verifiyed Application No ' + this.ApplicationNoVerify
-          );
+          alert('Verifiyed Application No ' + this.ApplicationNoVerify);
         },
         (err) => {
           this.spinner.hide();
@@ -327,6 +334,11 @@ export class ApproveLoanApplicationComponent implements OnInit {
           this.spinner.hide();
         });
     }
+    document.getElementById(`noOfInstallment`).focus();
+  }
+  verifyAmountChangekeydown(e: KeyboardEvent) {
+    if (e.keyCode != 13) return;
+    document.getElementById(`noOfInstallment`).focus();
   }
 
   noOfInstallmentChange() {
@@ -355,6 +367,12 @@ export class ApproveLoanApplicationComponent implements OnInit {
           this.spinner.hide();
         });
     }
+    document.getElementById(`installmentAmount`).focus();
+  }
+
+  noOfInstallmentChangekeydown(e: KeyboardEvent) {
+    if (e.keyCode != 13) return;
+    document.getElementById(`installmentAmount`).focus();
   }
 
   installmentAmountChange() {
@@ -370,6 +388,11 @@ export class ApproveLoanApplicationComponent implements OnInit {
     } else {
       this.memberVerifyForm.controls['lastInstallmentAmount'].setValue(check);
     }
+    document.getElementById(`dateFormat`).focus();
+  }
+  installmentAmountChangekeydown(e: KeyboardEvent) {
+    if (e.keyCode != 13) return;
+    document.getElementById(`dateFormat`).focus();
   }
 
   private setParameter(event: any): void {
@@ -429,9 +452,8 @@ export class ApproveLoanApplicationComponent implements OnInit {
   };
 
   private setIframe = (x: any) => {
-
     var iFramePath = environment.reportUrl + 'id=' + x.id + '&token=' + x.token;
 
-    window.open(iFramePath,"_blank");
+    window.open(iFramePath, '_blank');
   };
 }

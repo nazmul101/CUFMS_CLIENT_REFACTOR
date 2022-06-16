@@ -16,8 +16,8 @@ export class ProfitAndLossAppropriationComponent implements OnInit {
   glProvCodeList: any = [];
   glExpCodeList: any = [];
   AllData: any = [];
-  updateBtn:boolean = false;
-  submitBtn:boolean = false;
+  updateBtn: boolean = false;
+  submitBtn: boolean = false;
 
   constructor(
     private accountingService: AccountingService,
@@ -45,6 +45,18 @@ export class ProfitAndLossAppropriationComponent implements OnInit {
     });
     this.submitBtn = true;
     this.updateBtn = false;
+  }
+
+  // enter key events
+
+  onEnterProvCodeHandler(e: KeyboardEvent) {
+    if (e.keyCode != 13) return;
+    document.getElementById(`ExpCode`).focus();
+  }
+
+  onEnterExpCodeHandler(e: KeyboardEvent) {
+    if (e.keyCode != 13) return;
+    document.getElementById(`rate`).focus();
   }
 
   GetGlProvCode = () => {
@@ -104,6 +116,7 @@ export class ProfitAndLossAppropriationComponent implements OnInit {
         ProvCode: selectedValue.GLAccNo == 0 ? '' : selectedValue.GLAccNo,
       });
     }
+    document.getElementById(`ExpCode`).focus();
   }
   GetGlExpCode = () => {
     this.spinner.show();
@@ -161,6 +174,7 @@ export class ProfitAndLossAppropriationComponent implements OnInit {
         ExpCode: val.GLAccNo == 0 ? '' : val.GLAccNo,
       });
     }
+    document.getElementById(`rate`).focus();
   }
 
   Saveinfo = () => {

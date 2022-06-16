@@ -116,17 +116,23 @@ export class TransferDepositComponent implements OnInit, OnDestroy {
     this.pService
       .GetDetailsByMember(fValue.MemberNo)
       .pipe(takeUntil(this.destroy$))
-      .subscribe((data) => {
-        this.spinner.hide();
-        if (!data.Success) {
-          alert(data.Message);
-          this.cashDepositForm.controls['MemType'].setValue('');
-          return;
+      .subscribe(
+        (data) => {
+          this.spinner.hide();
+          if (!data.Success) {
+            alert(data.Message);
+            this.cashDepositForm.controls['MemberNo'].setValue('');
+            location.reload();
+            return;
+          }
+          this.detailsData = data;
+          this.cashDepositForm.controls['MemType'].setValue(data.MemType);
+          document.getElementById(`AccountTypeCode`).focus();
+        },
+        (err) => {
+          this.spinner.hide();
         }
-        this.detailsData = data;
-        this.cashDepositForm.controls['MemType'].setValue(data.MemType);
-        document.getElementById(`AccountTypeCode`).focus();
-      });
+      );
   }
 
   onAccountTypeChange(value: number): void {
@@ -189,8 +195,8 @@ export class TransferDepositComponent implements OnInit, OnDestroy {
         );
         if (!this.UserData?.AutoVchflag) {
           document.getElementById(`VoucherNo`).focus();
-        }else{
-          document.getElementById(`TrnAmount${0}`).focus();
+        } else {
+          this.OnVoucherNoChange();
         }
       });
   }
@@ -338,7 +344,7 @@ export class TransferDepositComponent implements OnInit, OnDestroy {
           this.spinner.hide();
           setTimeout(() => {
             location.reload();
-          }, 1000);
+          }, 80000);
         },
         (err) => {
           this.spinner.hide();

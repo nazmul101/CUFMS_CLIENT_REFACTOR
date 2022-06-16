@@ -11,6 +11,7 @@
           class="form-control"
           id="AccountType"
           (change)="accTypeChange()"
+          (keydown)="onEnterAccountTypeHandler($event)"
         />
       </div>
       <select
@@ -38,6 +39,7 @@
           class="form-control"
           id="OldAccountNo"
           (change)="oldAccNoChange()"
+          (keydown)="onEnterOldAccountNoHandler($event)"
         />
       </div>
       <span *ngIf="showOld">

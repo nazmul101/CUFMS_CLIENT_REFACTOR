@@ -12,25 +12,23 @@ import { ToastrService } from 'ngx-toastr';
 @Component({
   selector: 'app-cheque-book-counter',
   templateUrl: './cheque-book-counter.component.html',
-  styleUrls: ['./cheque-book-counter.component.css']
+  styleUrls: ['./cheque-book-counter.component.css'],
 })
 export class ChequeBookCounterComponent implements OnInit {
-  showHide:boolean = true;
+  showHide: boolean = true;
   showDiv: boolean = false;
   ChequeCounterForm: FormGroup;
   private destroy$: Subject<void> = new Subject<void>();
   chequeDetails = [];
   displayTabularData: boolean = false;
-  public inputHelpData: MemberApplicationInputHelp =
-    new MemberApplicationInputHelp();
+  public inputHelpData: MemberApplicationInputHelp = new MemberApplicationInputHelp();
 
   constructor(
     private accountingService: AccountingService,
     private applicationService: MemberApplicationService,
     private spinner: NgxSpinnerService,
-    private toastr: ToastrService,
-    // public activeModal: NgbActiveModal,
-  ) { }
+    private toastr: ToastrService // public activeModal: NgbActiveModal,
+  ) {}
 
   ngOnInit(): void {
     this.initializeForm();
@@ -60,6 +58,26 @@ export class ChequeBookCounterComponent implements OnInit {
     });
   }
 
+  onEnterChqeFxHandler(e: KeyboardEvent) {
+    if (e.keyCode != 13) return;
+    document.getElementById(`ChqbPage`).focus();
+  }
+
+  onEnterChqbPageHandler(e: KeyboardEvent) {
+    if (e.keyCode != 13) return;
+    document.getElementById(`BeginNo`).focus();
+  }
+
+  onEnterBeginNoHandler(e: KeyboardEvent) {
+    if (e.keyCode != 13) return;
+    document.getElementById(`EndNo`).focus();
+  }
+
+  onEnterEndNoHandler(e: KeyboardEvent) {
+    if (e.keyCode != 13) return;
+    document.getElementById(`dateFormat`).focus();
+  }
+
   getChequeBookDetails = () => {
     this.spinner.show();
     this.accountingService
@@ -79,51 +97,51 @@ export class ChequeBookCounterComponent implements OnInit {
 
   public getTableReportData() {
     this.displayTabularData = true;
+    
   }
-
 
   begNoChanged = () => {
     let formValue = {
-      ChqeFx:this.ChequeCounterForm.value.ChqeFx,
+      ChqeFx: this.ChequeCounterForm.value.ChqeFx,
       ChqbPage: this.ChequeCounterForm.value.ChqbPage,
-      BeginNo:this.ChequeCounterForm.value.BeginNo,
-    }
-    console.log("This is form value", formValue)
+      BeginNo: this.ChequeCounterForm.value.BeginNo,
+    };
+    console.log('This is form value', formValue);
     this.spinner.show();
     this.accountingService
       .BegNoChanged(formValue)
       .pipe(first())
       .subscribe(
         (x: any) => {
-          console.log("This is x",x);
-          this.ChequeCounterForm.controls['EndNo'].setValue(x.EndNo)
-          if(x.Msg != null){
+          console.log('This is x', x);
+          this.ChequeCounterForm.controls['EndNo'].setValue(x.EndNo);
+          if (x.Msg != null) {
             this.toastr.error(x.Msg);
-            this.ChequeCounterForm.controls['BeginNo'].setValue('')
-            this.ChequeCounterForm.controls['ChqeFx'].setValue('')
-            this.ChequeCounterForm.controls['ChqbPage'].setValue('')
+            this.ChequeCounterForm.controls['BeginNo'].setValue('');
+            this.ChequeCounterForm.controls['ChqeFx'].setValue('');
+            this.ChequeCounterForm.controls['ChqbPage'].setValue('');
           }
           this.spinner.hide();
         },
         (err) => {
           this.spinner.hide();
         }
-      )
+      );
   };
 
-  dateChanged(){
+  dateChanged() {
     this.accountingService
-    .DateChanged(this.ChequeCounterForm.value.ChqBIssDt)
-    .pipe(first())
-    .subscribe(
-      (x: any) => {
-        console.log("This is x",x);
-        this.spinner.hide();
-      },
-      (err) => {
-        this.spinner.hide();
-      }
-    );
+      .DateChanged(this.ChequeCounterForm.value.ChqBIssDt)
+      .pipe(first())
+      .subscribe(
+        (x: any) => {
+          console.log('This is x', x);
+          this.spinner.hide();
+        },
+        (err) => {
+          this.spinner.hide();
+        }
+      );
   }
 
   insertDetails = () => {
@@ -135,15 +153,15 @@ export class ChequeBookCounterComponent implements OnInit {
       .pipe(first())
       .subscribe(
         (x: any) => {
-          console.log("This is x",x);
+          console.log('This is x', x);
           this.ngOnInit();
           this.getChequeBookDetails();
           this.spinner.hide();
+          location.reload();
         },
         (err) => {
           this.spinner.hide();
         }
       );
   };
-
 }

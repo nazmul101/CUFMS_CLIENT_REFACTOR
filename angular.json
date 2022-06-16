@@ -85,6 +85,15 @@
                 }
               ]
             }
+            ,
+            "uat3": {
+              "fileReplacements": [
+                {
+                  "replace": "src/environments/environment.ts",
+                  "with": "src/environments/environment.uat3.ts"
+                }
+              ]
+            }
           }
         },
         "serve": {

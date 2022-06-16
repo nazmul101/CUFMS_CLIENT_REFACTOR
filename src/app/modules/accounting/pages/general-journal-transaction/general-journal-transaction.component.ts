@@ -57,6 +57,8 @@ export class GeneralJournalTransactionComponent implements OnInit {
   showEdit = false;
   private reportModel: ReportCommonModel = new ReportCommonModel();
   private destroy$: Subject<void> = new Subject<void>();
+  Voucher: string = '';
+
   constructor(
     private generalJournalTrnService: GeneralJournalTransactionService,
     private fb: FormBuilder,
@@ -99,6 +101,7 @@ export class GeneralJournalTransactionComponent implements OnInit {
   }
 
   ngOnInit(): void {
+    this.Voucher = '';
     var urlData = this.getResolvedUrl(this.route.snapshot);
     if (urlData == 'booth') this.module = '3';
     else if (urlData == 'accounting') this.module = '1';
@@ -719,7 +722,10 @@ export class GeneralJournalTransactionComponent implements OnInit {
       .pipe(first())
       .subscribe((x: any) => {
         if (x.Success) {
+          this.Voucher = x.VoucherNo;
           alert(x.Message);
+          console.log('This is update call data :', x);
+
           this.getReportToken();
           this.ngOnInit();
         } else {
@@ -806,7 +812,7 @@ export class GeneralJournalTransactionComponent implements OnInit {
       new ReportKeyValue('TrnType', fValue.TransactionType)
     );
 
-    this.reportModel.Values.push(new ReportKeyValue('VchNo', fValue.VoucherNo));
+    this.reportModel.Values.push(new ReportKeyValue('VchNo', this.Voucher));
   }
   private setIframe = (x: any) => {
     var iFramePath = environment.reportUrl + 'id=' + x.id + '&token=' + x.token;
