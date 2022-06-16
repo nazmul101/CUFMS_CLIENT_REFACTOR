@@ -10,12 +10,12 @@
         <input
           type="text"
           class="form-control"
-          (keypress)="keyPress($event)"
           id="IDNumber"
           formControlName="IdsNo"
           maxlength="4"
           name="IDNumber"
-          (focusout)="changeSelectValue($event)"
+          (keypress)="keyPress($event)"
+          (change)="changeSelectValue($event)"
         />
         <div
           *ngIf="
@@ -44,6 +44,7 @@
       <label for="select" class="col-form-label col-md-2 ml-1">Module:</label>
       <div class="col-md-9">
         <select
+          id="selectedModule"
           formControlName="selectedModule"
           id="select"
           class="form-control pt-0"
@@ -88,13 +89,25 @@
     </table>
   </div>
   <div class="buttons col-md-5 mx-auto mt-2">
-    <button type="button" class="btn btn-first btn-success" (click)="updateHandler()">
+    <button
+      type="button"
+      class="btn btn-first btn-success"
+      (click)="updateHandler()"
+    >
       {{ submitButtonText }}
     </button>
-    <button type="button" class="btn ml-2 btn-primary" (click)="allMarkHandler()">
+    <button
+      type="button"
+      class="btn ml-2 btn-primary"
+      (click)="allMarkHandler()"
+    >
       All Mark
     </button>
-    <button type="button" class="btn ml-2 btn-info" (click)="allUnMarkHandler()">
+    <button
+      type="button"
+      class="btn ml-2 btn-info"
+      (click)="allUnMarkHandler()"
+    >
       All Un-Mark
     </button>
   </div>

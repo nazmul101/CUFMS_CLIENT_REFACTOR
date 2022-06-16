@@ -9,25 +9,25 @@ import { AccountingService } from '../../services/accounting.service';
 @Component({
   selector: 'app-verify-member-signature-card',
   templateUrl: './verify-member-signature-card.component.html',
-  styleUrls: ['./verify-member-signature-card.component.css']
+  styleUrls: ['./verify-member-signature-card.component.css'],
 })
 export class VerifyMemberSignatureCardComponent implements OnInit {
   VerifyMemberSignatureCardForm: FormGroup;
   memInfo = [];
   url: any;
   msg = '';
-  fileToUpload:any;
+  fileToUpload: any;
   showUpdate: boolean = false;
   fileHere: boolean = false;
   accountType = [];
-  showOld:boolean = false;
+  showOld: boolean = false;
 
   constructor(
     private accountingService: AccountingService,
     private spinner: NgxSpinnerService,
     private toaster: ToastrService,
-    private router: Router,
-  ) { }
+    private router: Router
+  ) {}
 
   ngOnInit(): void {
     this.initializeForm();
@@ -47,35 +47,63 @@ export class VerifyMemberSignatureCardComponent implements OnInit {
     this.pageLoad();
   }
 
-  pageLoad(){
-    this.accountingService.VerifyMemSignaturePageLoad().pipe(first()).subscribe((x:any)=>{
-      console.log(x);
-      this.accountType = x;
-    })
+  pageLoad() {
+    this.accountingService
+      .VerifyMemSignaturePageLoad()
+      .pipe(first())
+      .subscribe((x: any) => {
+        console.log(x);
+        this.accountType = x;
+      });
   }
 
-  accTypeChange(){
-    let selectedCode = this.accountType.find(x=>x.Id == this.VerifyMemberSignatureCardForm.value.AccountType);
-    if(selectedCode){
-      this.VerifyMemberSignatureCardForm.controls['AccountType'].setValue(selectedCode.Id);
-    }
-    else{
+  // enter key events
+
+  onEnterAccountTypeHandler(e: KeyboardEvent) {
+    if (e.keyCode != 13) return;
+    document.getElementById(`OldAccountNo`).focus();
+  }
+
+  onEnterOldAccountNoHandler(e: KeyboardEvent) {
+    if (e.keyCode != 13) return;
+    document.getElementById(`MemNo`).focus();
+  }
+
+  accTypeChange() {
+    let selectedCode = this.accountType.find(
+      (x) => x.Id == this.VerifyMemberSignatureCardForm.value.AccountType
+    );
+    if (selectedCode) {
+      this.VerifyMemberSignatureCardForm.controls['AccountType'].setValue(
+        selectedCode.Id
+      );
+    } else {
       alert('Invalid account type.');
     }
+    document.getElementById(`OldAccountNo`).focus();
   }
 
-  oldAccNoChange(){
-    this.accountingService.VerifyMemSignatureOldAcc(this.VerifyMemberSignatureCardForm.value.OldAccountNo, this.VerifyMemberSignatureCardForm.value.AccountType).pipe(first()).subscribe((x:any)=>{
-      if(x){
-        this.VerifyMemberSignatureCardForm.controls['MemNo'].setValue(x.MemNo);
-        this.showOld = true;
-        this.GetMemInformation();
-      }
-      else{
-        alert('Invalid Old Account No.');
-        this.VerifyMemberSignatureCardForm.controls['OldAccountNo'].setValue('');
-      }
-    })
+  oldAccNoChange() {
+    this.accountingService
+      .VerifyMemSignatureOldAcc(
+        this.VerifyMemberSignatureCardForm.value.OldAccountNo,
+        this.VerifyMemberSignatureCardForm.value.AccountType
+      )
+      .pipe(first())
+      .subscribe((x: any) => {
+        if (x) {
+          this.VerifyMemberSignatureCardForm.controls['MemNo'].setValue(
+            x.MemNo
+          );
+          this.showOld = true;
+          this.GetMemInformation();
+        } else {
+          alert('Invalid Old Account No.');
+          this.VerifyMemberSignatureCardForm.controls['OldAccountNo'].setValue(
+            ''
+          );
+        }
+      });
   }
   // Get Member Info
   GetMemInformation = () => {
@@ -92,24 +120,27 @@ export class VerifyMemberSignatureCardComponent implements OnInit {
           if (x[0].Message != null) {
             alert(x[0].Message);
             this.VerifyMemberSignatureCardForm.controls['MemNo'].setValue('');
-          }
-          else{
-            this.accountingService.GetMemberImages(this.VerifyMemberSignatureCardForm.value.MemNo,this.memInfo[0].MemType).pipe(first()).subscribe((x:any)=>{
-              console.log(x);
-              if(x){
-                if(x.ImageCard!=null){
-                  console.log(x);
-                  this.url = x.ImageCard;
-                  this.showUpdate = true;
-                }
-                else{
+          } else {
+            this.accountingService
+              .GetMemberImages(
+                this.VerifyMemberSignatureCardForm.value.MemNo,
+                this.memInfo[0].MemType
+              )
+              .pipe(first())
+              .subscribe((x: any) => {
+                console.log(x);
+                if (x) {
+                  if (x.ImageCard != null) {
+                    console.log(x);
+                    this.url = x.ImageCard;
+                    this.showUpdate = true;
+                  } else {
+                    this.url = '';
+                  }
+                } else {
                   this.url = '';
                 }
-              }
-              else{
-                this.url = '';
-              }
-            })
+              });
           }
         },
         (err) => {
@@ -118,7 +149,7 @@ export class VerifyMemberSignatureCardComponent implements OnInit {
       );
   };
 
-  exitPage(){
+  exitPage() {
     this.router.navigate(['accounting/']);
   }
 }

@@ -13,6 +13,7 @@
           class="form-control"
           id="MemNo"
           (focusout)="GetMemInformation()"
+          (keydown)="onEnterMemNoHandler($event)"
         />
       </div>
       <label *ngFor="let item of memInfo">{{ item.MemName }}</label>
@@ -27,6 +28,7 @@
           formControlName="AccType"
           name="AccType"
           (focusout)="changeSelectValue($event)"
+          (keydown)="onEnterAccTypeHandler($event)"
         />
       </div>
       <div class="form-group col-md-4">
@@ -53,18 +55,14 @@
         />
       </div>
       <div class="col-md-6 mx-auto">
-        <button
-          type="button"
-          class="btn"
-          (click)="reverseButton()"
-        >
+        <button type="button" class="btn" (click)="reverseButton()">
           Reverse
         </button>
       </div>
     </div>
   </form>
   <div
-    *ngIf="ChequeGridInfo.length != 0 && gridCheck" 
+    *ngIf="ChequeGridInfo.length != 0 && gridCheck"
     class="mx-auto col-md-7 set-height"
   >
     <table id="Data">
@@ -75,16 +73,14 @@
         <th>End SL. No.</th>
         <th>Issue Date</th>
         <th>Chq.Book Status</th>
-   
       </tr>
       <tr *ngFor="let item of ChequeGridInfo">
-        <td><input type="checkbox" (change)="addOrDeleteData(item)"></td>
+        <td><input type="checkbox" (change)="addOrDeleteData(item)" /></td>
         <td>{{ item.ChqeFx }}</td>
         <td>{{ item.ChqSlNo }}</td>
         <td>{{ item.EndSlNo }}</td>
         <td>{{ item.ChqBIssDt }}</td>
-        <td>{{item.ChqBStatDesc}}</td>
-     
+        <td>{{ item.ChqBStatDesc }}</td>
       </tr>
     </table>
   </div>

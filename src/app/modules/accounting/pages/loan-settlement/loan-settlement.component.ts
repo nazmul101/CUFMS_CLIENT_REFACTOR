@@ -225,6 +225,7 @@ export class LoanSettlementComponent implements OnInit, OnDestroy {
           data.DepositTransactions[1].TrnAmount.toString();
         this.detailsData.DepositTransactions = data.DepositTransactions;
         this.ReloadRepositList(data.DepositTransactions);
+        setTimeout(() => document.getElementById(`TrnAmount`).focus(), 100);
       });
   }
 
@@ -288,6 +289,13 @@ export class LoanSettlementComponent implements OnInit, OnDestroy {
   }
 
   onAmountChange(i: number, x: FormGroup): void {
+    console.log("this is I", i)
+    if(i==1){
+      document.getElementById(`update`).focus();
+    }else{
+      document.getElementById(`update`).focus();
+    }
+    
     var fValue = this.getFormValue() as LoanSettlementCreateModel;
     fValue.AccountDetails = this.accountDetailsData;
     var item = x.value as ILoanSettlementTransactionModel;
@@ -304,6 +312,9 @@ export class LoanSettlementComponent implements OnInit, OnDestroy {
         if (r.Success) {
           this.detailsData.DepositTransactions = r.DepositTransactions;
           this.ReloadRepositList(r.DepositTransactions);
+          
+            
+        
         } else {
           fValue.DepositedAccountList[i].TrnAmount = 0;
           this.ReloadRepositList(fValue.DepositedAccountList);
