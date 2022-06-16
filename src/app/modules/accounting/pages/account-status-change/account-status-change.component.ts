@@ -148,11 +148,13 @@ export class AccountStatusChangeComponent implements OnInit {
                   let status = this.accStatusList.find(
                     (i) => i.Id == x.AccStatus
                   );
+                  
+                  console.log("this is value",x)
                   this.AccountStatusChangeForm.patchValue({
                     AccountTypeId: this.AccType,
                     AccountNo: this.AccountNo,
-                    Balance: x.AccBalance,
-                    TotalLienAmount: x.AccLienAmt,
+                    Balance: (x.AccBalance).toLocaleString(),
+                    TotalLienAmount: x.AccLienAmt.toLocaleString(),
                     CurrentReference: x.AccStatusNote,
                     CurrentStatus: status.Description,
                     Since: new Date(x.AccStatusDate).toLocaleDateString(

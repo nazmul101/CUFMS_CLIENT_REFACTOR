@@ -4,6 +4,7 @@ import { Router } from '@angular/router';
 import { NgxSpinnerService } from 'ngx-spinner';
 import { ToastrService } from 'ngx-toastr';
 import { first } from 'rxjs/operators';
+import { AccountLedgerBalanceReport } from '../../models/ledger-balance-report.model';
 import { MobileSmsService } from '../../services/mobile-sms.service';
 
 @Component({
@@ -22,7 +23,7 @@ export class AccountLedgerBalanceSmsServiceComponent implements OnInit {
   selectedAccTypeList: any[] = [];
   showGenerateList: boolean = false;
   generateList: any[] = [];
-  selectedAccList: number[] = [];
+  selectedAccList: any[] = [];
 
   constructor(
     private mobileSmsService: MobileSmsService,
@@ -153,6 +154,7 @@ export class AccountLedgerBalanceSmsServiceComponent implements OnInit {
           console.log(x);
           if (x.Success) {
             this.showGenerateList = true;
+            console.log('this is generate list ===>>', this.showGenerateList);
             this.generateList = x.AccBalanceAccountList;
           } else {
             alert(x.Message);
@@ -162,12 +164,13 @@ export class AccountLedgerBalanceSmsServiceComponent implements OnInit {
     }
   }
 
-  changeAccCheck(Id: number) {
-    if (this.selectedAccList.find((x) => x == Id)) {
-      this.selectedAccList = this.selectedAccTypeList.filter((x) => x != Id);
+  changeAccCheck(item: any) {
+    if (this.selectedAccList.find((x) => x == item)) {
+      this.selectedAccList = this.selectedAccList.filter((x) => x != item);
     } else {
-      this.selectedAccList.push(Id);
+      this.selectedAccList.push(item);
     }
+    console.log('this is check list', this.selectedAccList);
   }
 
   selectAllAcc() {
@@ -186,6 +189,7 @@ export class AccountLedgerBalanceSmsServiceComponent implements OnInit {
   backBtnClick() {
     this.showGenerateList = false;
     this.selectedAccTypeList = [];
+    this.selectedAccList = [];
   }
 
   exitPage() {
@@ -196,18 +200,33 @@ export class AccountLedgerBalanceSmsServiceComponent implements OnInit {
     if (this.selectedAccList.length == 0) {
       alert('No select member no.');
     } else {
-      console.log(this.selectedAccList);
+      var data = [];
+      for (var i = 0; i < this.selectedAccList.length; i++) {
+        let SMSSendModel = {
+          mobileNo: this.selectedAccList[i].MemPreMobile,
+          balance: this.selectedAccList[i].ClosingA,
+        }
+        data.push(SMSSendModel);
+      }
+      console.log('this is selected list', data);
+
       this.mobileSmsService
-        .AccLedBalSMSSend(this.selectedAccList)
+        .SendMsg(data)
         .pipe(first())
         .subscribe((x: any) => {
-          if (x.Success) {
-            alert(x.Message);
-            this.ngOnInit();
-          } else {
-            alert(x.Message);
-          }
+          console.log('this is response', x);
         });
+      // this.mobileSmsService
+      //   .AccLedBalSMSSend(this.selectedAccList)
+      //   .pipe(first())
+      //   .subscribe((x: any) => {
+      //     if (x.Success) {
+      //       alert(x.Message);
+      //       this.ngOnInit();
+      //     } else {
+      //       alert(x.Message);
+      //     }
+      //   });
     }
   }
 }
