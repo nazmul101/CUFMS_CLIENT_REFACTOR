@@ -141,7 +141,7 @@ export class AccountOpeningMaintenanceComponent implements OnInit, OnDestroy {
           this.showNomiBtn = true;
         }
       });
-      
+
   }
 
   onAccountTypeChange(value: number): void {
@@ -172,7 +172,7 @@ export class AccountOpeningMaintenanceComponent implements OnInit, OnDestroy {
           this.accountOpenForm.controls['AccountTypeId'].setValue(0);
           this.accountOpenForm.controls['AccountTypeCode'].setValue('');
         }
-        
+
       });
       document.getElementById(`MemberNo`).focus();
   }
@@ -185,7 +185,7 @@ export class AccountOpeningMaintenanceComponent implements OnInit, OnDestroy {
     }else if(!this.accountViewModel.ShowDepositAmount && !this.accountViewModel.ShowFixedDepositAmount){
       document.getElementById(`Period`).focus();
     }
-    
+
   }
 
   OnOpenDateEnterHandler(e: KeyboardEvent) {
@@ -221,7 +221,7 @@ export class AccountOpeningMaintenanceComponent implements OnInit, OnDestroy {
         this.spinner.hide();
         if (data.Success) {
           if (this.inputHelpData.PrintFlag == 1) {
-            this.getReportToken();
+            this.getReportToken(data.AccNo); return;
           }
           alert(data.Message);
           location.reload();
@@ -369,7 +369,7 @@ export class AccountOpeningMaintenanceComponent implements OnInit, OnDestroy {
   }
 
   autotrafEnterEvent(e: KeyboardEvent) {
-   
+
     if(this.accountViewModel.ShowOldAccNo){
       document.getElementById(`oldaccno`).focus();
     }
@@ -435,7 +435,7 @@ export class AccountOpeningMaintenanceComponent implements OnInit, OnDestroy {
     if(this.accountViewModel.ShowContraInt){
       document.getElementById(`contractInt`).focus();
     }
-  }  
+  }
 
   changeFixedDepositAmountHandler = (e) => {
     // let DepositValidationData = {
@@ -522,9 +522,9 @@ export class AccountOpeningMaintenanceComponent implements OnInit, OnDestroy {
     });
   }
 
-  public getReportToken = () => {
+  public getReportToken(data:any){
     this.spinner.show();
-    this.setParameter();
+    this.setParameter(data);
     this.displayIFrame = true;
     console.log(this.reportModel);
     this.aService
@@ -532,11 +532,9 @@ export class AccountOpeningMaintenanceComponent implements OnInit, OnDestroy {
       .pipe(takeUntil(this.destroy$))
       .subscribe(
         async (x) => {
-          await this.setIframe(x);
-           this.spinner.hide();
-           setTimeout(() => {
-             location.reload();
-           }, 80000);
+          this.setIframe(x);
+          this.spinner.hide();
+          location.reload();
          },
          (err) => {
            this.spinner.hide();
@@ -544,11 +542,11 @@ export class AccountOpeningMaintenanceComponent implements OnInit, OnDestroy {
        );
 
   };
-  private setParameter(): void {
+  private setParameter(data): void {
     var fValue = this.accountOpenForm.value;
     this.reportModel.Values = [];
     this.reportModel.ReportName = 'CCULB_rptCSNewAccountSlip';
-
+    console.log("this is my data",data);
     this.reportModel.Values.push(
       new ReportKeyValue('memberNo', fValue.MemberNo)
     );
@@ -557,7 +555,7 @@ export class AccountOpeningMaintenanceComponent implements OnInit, OnDestroy {
       new ReportKeyValue('memberName', fValue.MemberName)
     );
     this.reportModel.Values.push(
-      new ReportKeyValue('accNo', fValue.AccountTypeCode)
+      new ReportKeyValue('accNo', data)
     );
     console.log(this.reportModel.Values);
   }

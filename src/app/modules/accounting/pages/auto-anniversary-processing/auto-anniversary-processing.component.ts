@@ -57,7 +57,7 @@ export class AutoAnniversaryProcessingComponent implements OnInit {
 
   private initializeForm() {
     this.AutoAnniversaryProcessForm = new FormGroup({
-      SelectedAccountType: new FormControl('0',[Validators.required]),
+      SelectedAccountType: new FormControl('0', [Validators.required]),
       VoucherNo: new FormControl(''),
     });
     this.CalculateBtnShow = false;
@@ -85,12 +85,14 @@ export class AutoAnniversaryProcessingComponent implements OnInit {
         this.accInfoList = x;
       });
 
-    this.AccountNo =
-      this.AutoAnniversaryProcessForm.controls['SelectedAccountType'].value;
+    this.AccountNo = this.AutoAnniversaryProcessForm.controls[
+      'SelectedAccountType'
+    ].value;
     let selectedCode = this.accTypeList.find(
       (x) => x.Id == this.AutoAnniversaryProcessForm.value.SelectedAccountType
     );
     this.AccountName = selectedCode.Description;
+    document.getElementById(`VoucherNo`).focus();
   };
 
   public getReportToken = () => {
@@ -145,8 +147,8 @@ export class AutoAnniversaryProcessingComponent implements OnInit {
   };
 
   Calculate() {
-    if(this.AutoAnniversaryProcessForm.invalid){
-      alert("Please input the value")
+    if (this.AutoAnniversaryProcessForm.invalid) {
+      alert('Please input the value');
       return;
     }
     this.spinner.show();

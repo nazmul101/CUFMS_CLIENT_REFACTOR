@@ -66,6 +66,21 @@ export class AccountStatusChangeComponent implements OnInit {
     });
   }
 
+  // enter key events
+  onEnterMemberNoHandler(e: KeyboardEvent) {
+    if (e.keyCode != 13) return;
+    document.getElementById(`accountType`).focus();
+  }
+
+  onEnterAccountTypeIdHandler(e: KeyboardEvent) {
+    if (e.keyCode != 13) return;
+    document.getElementById(`SelectedChangeStatus`).focus();
+  }
+
+  onChangeSelectedChangeStatus() {
+    document.getElementById(`Reference`).focus();
+  }
+
   getAccountTypeList = () => {
     this.spinner.show();
     this.AccountingService.getAccountTypeListInfo()
@@ -104,12 +119,11 @@ export class AccountStatusChangeComponent implements OnInit {
           this.spinner.hide();
           this.MemInfoList = x;
           this.MemType = x.MemType;
-          console.log("AllMemberData::::-->",x)
-          if(x.MemberNo=='')
-          {
-            alert("Member No. Is Not Vallid!!!");
+          console.log('AllMemberData::::-->', x);
+          if (x.MemberNo == '') {
+            alert('Member No. Is Not Vallid!!!');
             location.reload();
-        }
+          }
         },
         (err) => {
           this.spinner.hide();
@@ -172,6 +186,10 @@ export class AccountStatusChangeComponent implements OnInit {
           this.spinner.hide();
         }
       );
+    this.AccountStatusChangeForm.controls['SelectedAccountType'].setValue(
+      this.AccType
+    );
+    document.getElementById(`SelectedChangeStatus`).focus();
   };
   convertDateToString(str) {
     var date = new Date(str),

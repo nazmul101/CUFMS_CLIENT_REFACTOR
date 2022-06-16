@@ -87,6 +87,7 @@ export class AutoInstructionDepositProcessComponent implements OnInit {
           this.spinner.hide();
         }
       );
+    document.getElementById(`VoucherNo`).focus();
   };
 
   CalculateInstructionDepositList = () => {
@@ -104,7 +105,7 @@ export class AutoInstructionDepositProcessComponent implements OnInit {
         (x: any) => {
           this.spinner.hide();
           this.InstructionDepositList = [];
-          alert('Calculation Done!')
+          alert('Calculation Done!');
         },
         (err) => {
           this.spinner.hide();

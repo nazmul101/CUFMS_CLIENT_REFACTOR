@@ -63,6 +63,7 @@ export class YeGlTransactionsListComponent implements OnInit {
     this.getInputHelpData();
   }
   public getInputHelpData() {
+    this.spinner.show();
     this.gLYearTransactionListReportService
       .GetInputHelpData()
       .pipe(first())
@@ -72,6 +73,7 @@ export class YeGlTransactionsListComponent implements OnInit {
         this.GLYearTransactionList.controls['IssueFromDate'].setValue(
           data.ProcessDate
         );
+        this.spinner.hide();
       });
   }
   public getReportToken = () => {
