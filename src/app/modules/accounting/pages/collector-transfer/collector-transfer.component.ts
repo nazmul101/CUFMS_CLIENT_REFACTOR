@@ -52,6 +52,26 @@ export class CollectorTransferComponent implements OnInit {
     })
   }
 
+  fromCollectorDrop(event:any){
+    this.CollectorTransferForm.controls['FromCollectorCode'].setValue(event.target.value);
+    this.fromCollectorChange();
+  }
+
+  fromGroupDrop(event:any){
+    this.CollectorTransferForm.controls['FromGroupCode'].setValue(event.target.value);
+    this.fromGroupNameChange();
+  }
+
+  toCollectorDrop(event:any){
+    this.CollectorTransferForm.controls['ToCollectorCode'].setValue(event.target.value);
+    this.toCollectorChange();
+  }
+
+  toGroupDrop(event:any){
+    this.CollectorTransferForm.controls['ToGroupCode'].setValue(event.target.value);
+    this.toGroupNameChange();
+  }
+
   fromCollectorChange(){
     if(this.CollectorTransferForm.value.FromCollectorCode=='0') return;
     let selectedCode = this.fromCollectorCode.find(x=> x.Id==this.CollectorTransferForm.value.FromCollectorCode);
@@ -82,9 +102,9 @@ export class CollectorTransferComponent implements OnInit {
     })
   }
 
-  formGorupName(){
+  fromGroupNameChange(){
     if(this.CollectorTransferForm.value.FromGroupCode=='0') return;
-    let selectedCode = this.toCollectorCode.find(x=> x.Id==this.CollectorTransferForm.value.FromGroupCode);
+    let selectedCode = this.fromCollectorCode.find(x=> x.Id==this.CollectorTransferForm.value.FromGroupCode);
     if(!selectedCode){
       this.toaster.error("Please enter a valid From Group Name"); return;
     }
@@ -92,7 +112,7 @@ export class CollectorTransferComponent implements OnInit {
 
   toGroupNameChange(){
     if(this.CollectorTransferForm.value.ToGroupCode=='0') return;
-    let selectedCode = this.toCollectorCode.find(x=> x.Id==this.CollectorTransferForm.value.ToGroupCode);
+    let selectedCode = this.toGroupName.find(x=> x.Id==this.CollectorTransferForm.value.ToGroupCode);
     if(!selectedCode){
       this.toaster.error("Please enter a valid To Group Name"); return;
     }
@@ -109,6 +129,7 @@ export class CollectorTransferComponent implements OnInit {
       if(!x.Success){
         this.toaster.error(x.Message); return;
       }
+      this.ngOnInit();
       this.toaster.success(x.Message);
     },(err)=>{
       this.spinner.hide();
