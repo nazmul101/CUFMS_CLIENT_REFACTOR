@@ -10,7 +10,7 @@ import { AccountOpenInputHelp, IAccountOpenCreate, IAccountOpenMemberDetails, IA
 @Injectable({
     providedIn: 'root'
   })
- 
+
   export class AccountOpenService {
     MemNo: number;
     AccNo: string;
@@ -19,9 +19,9 @@ import { AccountOpenInputHelp, IAccountOpenCreate, IAccountOpenMemberDetails, IA
     checkTemp: boolean = false;
 
     readonly apiAction=environment.baseUrl+"Accounting/AccountOpenMaintenance/";
-    
+
     constructor(private httpClient: HttpClient) { }
-  
+
     public GetInputHelp() {
       return this.httpClient.get<AccountOpenInputHelp>(this.apiAction+"GetInputHelpData");
     }
@@ -43,9 +43,9 @@ import { AccountOpenInputHelp, IAccountOpenCreate, IAccountOpenMemberDetails, IA
     public GetDetailsByMember(memNo:number,AccCorrType:number,AccFlag:number,AccType:number): Observable<IAccountOpenMemberDetails> {
       return this.httpClient.get<IAccountOpenMemberDetails>(this.apiAction+`GetDetailsByMember?memNo=${+memNo}&&AccCorrType=${+AccCorrType}&&AccFlag=${+AccFlag}&&AccType=${AccType}`).pipe(retry(1));
     }
-    
-    public Submit(data:IAccountOpenCreate): Observable<ApiResponse> {
-      return this.httpClient.post<ApiResponse>(this.apiAction+"Submit",data).pipe(retry(1));
+
+    public Submit(data:IAccountOpenCreate): Observable<any> {
+      return this.httpClient.post<any>(this.apiAction+"Submit",data).pipe(retry(1));
     }
 
     public Update(data:IAccountOpenCreate): Observable<ApiResponse> {
@@ -61,4 +61,3 @@ import { AccountOpenInputHelp, IAccountOpenCreate, IAccountOpenMemberDetails, IA
     }
 
   }
-  
