@@ -59,14 +59,21 @@ export class SavenDaysWithdrawalNoticeComponent implements OnInit {
       StatusDate: new FormControl(''),
     });
   }
+
+  // enter key events
+  onEnterWithdrawalAmountHandler(e: KeyboardEvent) {
+    if (e.keyCode != 13) return;
+    document.getElementById(`Note`).focus();
+  }
+
   validate(flag: number, data: any) {
     if (flag == 1) {
       if (data.nFlag == 1 || data.nFlag == 2) {
         if (this.CurrentNotice.NTCStatus == '3') {
-            alert('Notice Already Calcelled');
-            return false;
+          alert('Notice Already Calcelled');
+          return false;
         }
-    }
+      }
       if (!this.SevenDaysWithdrawalForm.value.MemberNo) {
         alert('Input Member No');
         return false;
@@ -94,6 +101,7 @@ export class SavenDaysWithdrawalNoticeComponent implements OnInit {
           alert(err);
         }
       );
+    document.getElementById(`WithdrawalAmount`).focus();
   }
   SubmitHandler() {
     if (!this.SevenDaysWithdrawalForm.value.MemberNo) {
@@ -115,7 +123,7 @@ export class SavenDaysWithdrawalNoticeComponent implements OnInit {
         }
       );
   }
-  
+
   checkHandler(item) {
     this.CurrentAccount = item;
     this.AccList?.map((e, i) => {
@@ -125,7 +133,7 @@ export class SavenDaysWithdrawalNoticeComponent implements OnInit {
         e['CheckMark'] = false;
       }
     });
-    if(!item.CheckMark){
+    if (!item.CheckMark) {
       this.NoticeList = [];
       this.ShowNoticeMessage = true;
       return;
@@ -181,14 +189,19 @@ export class SavenDaysWithdrawalNoticeComponent implements OnInit {
     return data;
   }
 
-  AddEditCancelNotice(flag:number) {
+  AddEditCancelNotice(flag: number) {
     var data = this.SetNoticeData();
     data.nFlag = flag;
-    if(flag != 0)
-      data.Id = this.CurrentNotice.Id ?? null;
+    if (flag != 0) data.Id = this.CurrentNotice.Id ?? null;
 
     if (!this.validate(1, data)) return;
-    if (confirm(`Are you sure you want to ${data.nFlag==0 ? "Add" : data.nFlag==1 ? "Edit" : "Cancel"} Notice?`)) {
+    if (
+      confirm(
+        `Are you sure you want to ${
+          data.nFlag == 0 ? 'Add' : data.nFlag == 1 ? 'Edit' : 'Cancel'
+        } Notice?`
+      )
+    ) {
       this.spinner.show();
       this.pService
         .AddUpdateNotice(data)
@@ -220,5 +233,4 @@ export class SavenDaysWithdrawalNoticeComponent implements OnInit {
       StatusDate: item.StatusDate,
     });
   }
-  
 }
