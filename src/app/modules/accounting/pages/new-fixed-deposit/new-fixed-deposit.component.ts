@@ -401,8 +401,6 @@ export class NewFixedDepositComponent implements OnInit, OnDestroy {
           this.spinner.hide();
         }
       );
-
-    // }
   };
   private setParameter(): void {
     var fValue = this.fixedDepositForm.value;
@@ -432,7 +430,6 @@ export class NewFixedDepositComponent implements OnInit, OnDestroy {
 
   private setIframe = (x: any) => {
     var iFramePath = environment.reportUrl + 'id=' + x.id + '&token=' + x.token;
-
     window.open(iFramePath, '_blank');
   };
 }

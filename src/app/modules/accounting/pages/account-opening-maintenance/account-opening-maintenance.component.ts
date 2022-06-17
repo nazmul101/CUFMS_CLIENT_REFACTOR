@@ -208,14 +208,19 @@ export class AccountOpeningMaintenanceComponent implements OnInit, OnDestroy {
       .pipe(takeUntil(this.destroy$))
       .subscribe((data) => {
         this.spinner.hide();
-        if (data.Success) {
-          if (this.inputHelpData.PrintFlag == 1) {
+        if (data.Success)
+         {
+          alert(data.Message);
+          if (this.inputHelpData.PrintFlag == 1)
+           {
             this.getReportToken();
-          }
+           }
+           location.reload();
+         } 
+        else
+        {
           alert(data.Message);
-          location.reload();
-        } else {
-          alert(data.Message);
+          return;
         }
       });
 
@@ -403,12 +408,10 @@ export class AccountOpeningMaintenanceComponent implements OnInit, OnDestroy {
       .getReportToken(this.reportModel)
       .pipe(takeUntil(this.destroy$))
       .subscribe(
-        async (x) => {
-          await this.setIframe(x);
+         (x) => {
+           this.setIframe(x);
            this.spinner.hide();
-           setTimeout(() => {
-             location.reload();
-           }, 80000);
+           location.reload();
          },
          (err) => {
            this.spinner.hide();

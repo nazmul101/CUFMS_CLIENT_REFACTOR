@@ -72,7 +72,7 @@ export class CashDepositComponent implements OnInit, OnDestroy {
     private sanitizer: DomSanitizer,
     private aService: ReportCommonService,
     private route: ActivatedRoute,
-    private modalService: NgbModal,
+    private modalService: NgbModal
   ) {
     this.accountDetailsData = {
       Success: true,
@@ -315,8 +315,8 @@ export class CashDepositComponent implements OnInit, OnDestroy {
 
   onAmountReceivedEnterHandler(e: KeyboardEvent) {
     if (e.keyCode != 13) return;
-      document.getElementById(`update`).focus();
-      return;
+    document.getElementById(`update`).focus();
+    return;
   }
 
   onEnterOldAccHandler(e: KeyboardEvent) {
@@ -380,12 +380,11 @@ export class CashDepositComponent implements OnInit, OnDestroy {
           return;
         }
         this.detailsData = data;
-        if(!this.UserData?.AutoVchflag){
+        if (!this.UserData?.AutoVchflag) {
           document.getElementById(`VoucherNo`).focus();
-        }else{
+        } else {
           document.getElementById(`GLAccNo${0}`).focus();
         }
-
       });
   }
 
@@ -446,9 +445,9 @@ export class CashDepositComponent implements OnInit, OnDestroy {
       .subscribe((r) => {
         this.spinner.hide();
         if (!r.Success) {
-          console.log("this is message", r.Message);
+          console.log('this is message', r.Message);
           alert(r.Message);
-          document.getElementById(`amount_received`).focus()
+          document.getElementById(`amount_received`).focus();
           return;
         }
         this.detailsData.DepositTransactions = r.Data;
@@ -622,9 +621,8 @@ export class CashDepositComponent implements OnInit, OnDestroy {
         ) {
           this.getReportToken();
         } else {
-          setTimeout(() => {
+ 
             location.reload();
-          }, 1000);
         }
       });
   }
@@ -638,20 +636,6 @@ export class CashDepositComponent implements OnInit, OnDestroy {
     }
     this.spinner.show();
     this.setParameter();
-    this.displayIFrame = true;
-    console.log(this.reportModel);
-    this.aService
-      .getReportToken(this.reportModel)
-      .pipe(takeUntil(this.destroy$))
-      .subscribe(
-        (x) => {
-          this.setIframe(x);
-          this.spinner.hide();
-        },
-        (err) => {
-          this.spinner.hide();
-        }
-      );
   };
   private setParameter(): void {
     var fValue = this.cashDepositForm.value;
@@ -669,26 +653,41 @@ export class CashDepositComponent implements OnInit, OnDestroy {
       new ReportKeyValue('MemberName', this.detailsData.MemberName)
     );
     this.reportModel.Values.push(new ReportKeyValue('VchNo', fValue.VoucherNo));
+
+    this.displayIFrame = true;
+    console.log(this.reportModel);
+    this.aService
+      .getReportToken(this.reportModel)
+      .pipe(takeUntil(this.destroy$))
+      .subscribe(
+        (x) => {
+          this.setIframe(x);
+          this.spinner.hide();
+          location.reload();
+        },
+        (err) => {
+          this.spinner.hide();
+        }
+      );
   }
 
   private setIframe = (x: any) => {
     var iFramePath = environment.reportUrl + 'id=' + x.id + '&token=' + x.token;
     window.open(iFramePath, '_blank');
-    setTimeout(() => {
-      location.reload();
-    }, 1000);
   };
 
   // show all member info
-  showAllMember(){
-    const modalRef = this.modalService.open(AllMemberInformationComponent,
-      { size: 'lg', backdrop: 'static', keyboard: false });
-    modalRef.result.then(data=>{
-      if(data!=0){
+  showAllMember() {
+    const modalRef = this.modalService.open(AllMemberInformationComponent, {
+      size: 'lg',
+      backdrop: 'static',
+      keyboard: false,
+    });
+    modalRef.result.then((data) => {
+      if (data != 0) {
         this.cashDepositForm.controls['MemberNo'].setValue(data);
         this.onMemberChange();
       }
-    })
+    });
   }
-
 }

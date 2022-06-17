@@ -9,6 +9,10 @@ import { takeUntil } from 'rxjs/operators';
 import { ApplicationCommonService } from 'src/app/services/application-common.service';
 import { TransferBalanceViewModel, TransferFromModel, TransferToModel } from '../../../models/special-account-balance-transfer.model';
 import { SpecialBalanceTransferService } from '../../../services/special-balance-transfer.service';
+import { ReportCommonModel, ReportKeyValue } from 'src/app/Models/report-common.model';
+import { SafeResourceUrl } from '@angular/platform-browser';
+import { environment } from 'src/environments/environment';
+import { ReportCommonService } from 'src/app/services/report-common.service';
 
 @Component({
   selector: 'app-account-balance-transfer',
@@ -25,12 +29,22 @@ export class AccountBalanceTransferComponent implements OnInit ,OnDestroy{
   public fromAccountTypeList: IdDescription[];
   public toAccountTypeList: IdDescription[];
   public balanceViewModel: TransferBalanceViewModel=new TransferBalanceViewModel();
+  private reportModel: ReportCommonModel = new ReportCommonModel();
+  iFrameUrl: SafeResourceUrl;
+  displayIFrame = false;
+  VPrintFlag:any;
+  VPrintFOptFlag:any;
   
   constructor(private fb: FormBuilder,
     private spinner: NgxSpinnerService,
+    private aService: ReportCommonService,
     private commonService: ApplicationCommonService,
     private balanceTransferService: SpecialBalanceTransferService,
-    private toaster: ToastrService) { }
+    private toaster: ToastrService) 
+    { 
+      this.reportModel.ReportName = 'rptCSContraTransactionVchForAccBal';
+      this.reportModel.Values = [];
+    }
 
   ngOnInit(): void {
     this.initializeForm();
@@ -49,6 +63,7 @@ export class AccountBalanceTransferComponent implements OnInit ,OnDestroy{
       ToMemberNo: new FormControl('', [Validators.required]),
       ToAccountTypeCode: new FormControl('', [Validators.required]),
       ToAccountTypeId: new FormControl(''),
+      FromMemberName:new FormControl(''),
 
       VoucherNo: new FormControl('', [Validators.required]),
       InterestAmount: new FormControl(''),
@@ -57,12 +72,25 @@ export class AccountBalanceTransferComponent implements OnInit ,OnDestroy{
       FromDescription: new FormControl('', [Validators.required]),
       ToDescription: new FormControl('', [Validators.required])
     });
+    
   }
 
   onFromMemberChange(value:number):any{
     this.commonService.getMemberDetails(value).pipe(takeUntil(this.destroy$)).subscribe((sResponse) => {
+      console.log("Response-------",sResponse)
+      if(!sResponse.Success)
+      {
+        alert("Member Is Not Vallid!!!");
+        this.setupForm.controls['FromMemberNo'].setValue('');
+        this.setupForm.controls[''].setValue('');
+        this.setupForm.controls[''].setValue('');
+        return;
+      }
       this.fromMemberDetails.Member=sResponse;
+
       this.fromAccountTypeList=sResponse.AccountTyeList;
+      this.VPrintFlag= this.fromMemberDetails.Member.VPrintFlag;
+      this.VPrintFOptFlag= this.fromMemberDetails.Member.VPrintFOptFlag;
      });
   }
 
@@ -123,6 +151,12 @@ export class AccountBalanceTransferComponent implements OnInit ,OnDestroy{
      this.balanceTransferService.Transfer(this.balanceViewModel).pipe(takeUntil(this.destroy$)).subscribe((sResponse) => {
       if(sResponse.Success){
         alert("Account Transfer Successfully Done");
+        if(this.VPrintFlag==1 && this.VPrintFOptFlag==1)
+        {
+          this.getReportToken();
+          return;
+        }
+
       }
       else{
         alert(sResponse.Message);
@@ -133,5 +167,51 @@ export class AccountBalanceTransferComponent implements OnInit ,OnDestroy{
       }, 1000);
      });
   }
+
+
+
+
+  public getReportToken = () => {
+    this.spinner.show();
+    this.setParameter();
+    this.displayIFrame = true;
+    console.log(this.reportModel);
+    this.aService
+      .getReportToken(this.reportModel)
+      .pipe(takeUntil(this.destroy$))
+      .subscribe(
+        (x) => {
+          this.setIframe(x);
+          this.spinner.hide();
+        },
+        (err) => {
+          this.spinner.hide();
+        }
+      );
+  };
+  private setParameter(): void {
+    var fValue = this.setupForm.value;
+    this.reportModel.Values = [];
+
+    this.reportModel.Values.push(
+      new ReportKeyValue('VchNo', fValue.VoucherNo)
+    );
+    this.reportModel.Values.push(
+      new ReportKeyValue('MemNo', fValue.FromMemberNo)
+    );
+    this.reportModel.Values.push(
+      new ReportKeyValue('MemName', this.fromMemberDetails.Member?.MemberName.toString())
+    );
+
+
+
+    console.log(this.reportModel.Values);
+  }
+
+  private setIframe = (x: any) => {
+    var iFramePath = environment.reportUrl + 'id=' + x.id + '&token=' + x.token;
+
+    window.open(iFramePath, '_blank');
+  };
 
 }
