@@ -293,6 +293,7 @@ export class CashDepositComponent implements OnInit, OnDestroy {
       this.cashDepositForm.controls['RefundAmount'].setValue('');
     } else {
       this.cashDepositForm.controls['RefundAmount'].setValue(refundAmount.toLocaleString('en-US', { minimumFractionDigits: 2 }));
+      document.getElementById(`update`).focus();
     }
   }
 
