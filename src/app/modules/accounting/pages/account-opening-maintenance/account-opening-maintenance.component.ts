@@ -141,7 +141,7 @@ export class AccountOpeningMaintenanceComponent implements OnInit, OnDestroy {
           this.showNomiBtn = true;
         }
       });
-      
+
   }
 
   onAccountTypeChange(value: number): void {
@@ -172,7 +172,7 @@ export class AccountOpeningMaintenanceComponent implements OnInit, OnDestroy {
           this.accountOpenForm.controls['AccountTypeId'].setValue(0);
           this.accountOpenForm.controls['AccountTypeCode'].setValue('');
         }
-        
+
       });
       document.getElementById(`MemberNo`).focus();
   }
@@ -185,9 +185,20 @@ export class AccountOpeningMaintenanceComponent implements OnInit, OnDestroy {
     }else if(!this.accountViewModel.ShowDepositAmount && !this.accountViewModel.ShowFixedDepositAmount){
       document.getElementById(`Period`).focus();
     }
-    // document.getElementById(`MemberNo`).focus();
+
   }
 
+  OnOpenDateEnterHandler(e: KeyboardEvent) {
+    if (e.keyCode != 13) return;
+    if(this.accountViewModel.ShowDepositAmount){
+      document.getElementById(`DepositAmount`).focus();
+    }else if(this.accountViewModel.ShowFixedDepositAmount){
+      document.getElementById(`FixedDeposit`).focus();
+
+    }else if(!this.accountViewModel.ShowDepositAmount && !this.accountViewModel.ShowFixedDepositAmount){
+      document.getElementById(`Period`).focus();
+    }
+  }
   onCreate(): void {
     if (this.accountOpenForm.invalid) {
       alert('Please fill all the required field!');
@@ -208,6 +219,7 @@ export class AccountOpeningMaintenanceComponent implements OnInit, OnDestroy {
       .pipe(takeUntil(this.destroy$))
       .subscribe((data) => {
         this.spinner.hide();
+<<<<<<< HEAD
         if (data.Success)
          {
           alert(data.Message);
@@ -219,6 +231,15 @@ export class AccountOpeningMaintenanceComponent implements OnInit, OnDestroy {
          } 
         else
         {
+=======
+        if (data.Success) {
+          if (this.inputHelpData.PrintFlag == 1) {
+            this.getReportToken(data.AccNo); return;
+          }
+          alert(data.Message);
+          location.reload();
+        } else {
+>>>>>>> 6b685f016d0c1fbdb4ca4b32ee7403268402c78a
           alert(data.Message);
           return;
         }
@@ -313,7 +334,124 @@ export class AccountOpeningMaintenanceComponent implements OnInit, OnDestroy {
           this.accountOpenForm.controls['Period'].setValue(data.Period);
         });
     }
+    // if(this.accountViewModel.ShowWithdrawalAC){
+    //   document.getElementById(`withdrawal`).focus();
+    // }
   };
+  changeDepositAmountEnterHandler(e: KeyboardEvent) {
+    if (e.keyCode != 13) return;
+    if(this.accountViewModel.ShowWithdrawalAC){
+      document.getElementById(`withdrawal`).focus();
+    }else if(this.accountViewModel.ShowPeriod){
+      document.getElementById(`Period`).focus();
+    }
+  }
+  changePeriodEnterHandler(e: KeyboardEvent) {
+    if (e.keyCode != 13) return;
+    if(this.accountViewModel.ShowInterestRate){
+      document.getElementById(`interestRate`).focus();
+    }else if(this.accountViewModel.ShowFixedMthInt){
+      document.getElementById(`InterestBenefits`).focus();
+    }
+  }
+  onWithdrawalEnterEvent(e: KeyboardEvent) {
+    if (e.keyCode != 13) return;
+    if(this.accountViewModel.ShowInterestCalculation){
+      document.getElementById(`InterestCalculationId`).focus();
+    }
+  }
+  onInterestEnterEvent(e: KeyboardEvent) {
+    if (e.keyCode != 13) return;
+    if(this.accountViewModel.ShowSpInstruction){
+      document.getElementById(`SpecialInstruction`).focus();
+    }else if(this.accountViewModel.ShowCorrAccount){
+      document.getElementById(`corrAccount`).focus();
+    }
+  }
+  onSpecialInsEnterEvent(e: KeyboardEvent) {
+    if (e.keyCode != 13) return;
+    if(this.accountViewModel.ShowCorrAccount){
+      document.getElementById(`corrAccount`).focus();
+    }
+  }
+  onCorrAccEnterEvent(e: KeyboardEvent) {
+    if (e.keyCode != 13) return;
+    if(this.accountViewModel.ShowAutoTrfCorrAcc){
+      document.getElementById(`autotrf`).focus();
+    }else if(this.accountViewModel.ShowOldAccNo){
+      document.getElementById(`oldaccno`).focus();
+    }
+  }
+
+  autotrafEnterEvent(e: KeyboardEvent) {
+
+    if(this.accountViewModel.ShowOldAccNo){
+      document.getElementById(`oldaccno`).focus();
+    }
+  }
+  smsserviceEnterEvent(e: KeyboardEvent) {
+    if (e.keyCode != 13) return;
+    if(this.accountViewModel.ShowShareStatus){
+      document.getElementById(`shareStatus`).focus();
+    }else if(!this.accountViewModel.ShowShareStatus){
+      document.getElementById(`submit`).focus();
+    }
+  }
+  shareStatusevent(e: KeyboardEvent) {
+    if (e.keyCode != 13) return;
+    if(this.accountViewModel.ShowShareStatus){
+      document.getElementById(`submit`).focus();
+    }
+  }
+
+  onOldAccEvent(e: KeyboardEvent) {
+    if (e.keyCode != 13) return;
+    if(this.accountViewModel.ShowSMSService){
+      document.getElementById(`smsService`).focus();
+    }
+  }
+  changeIntRtEvent(e: KeyboardEvent) {
+    if (e.keyCode != 13) return;
+    if(this.accountViewModel.ShowMatrutiyAmount){
+      document.getElementById(`MaturityAmount`).focus();
+    }else if(this.accountViewModel.ShowAutoRenewal){
+      document.getElementById(`AutoRenewalId`).focus();
+    }
+  }
+  renewalEvent(e: KeyboardEvent) {
+    if (e.keyCode != 13) return;
+    if(this.accountViewModel.ShowContraInt){
+      document.getElementById(`contractInt`).focus();
+    }else if(this.accountViewModel.ShowCorrAccount){
+      document.getElementById(`corrAccount`).focus();
+    }
+  }
+  contrintevent(e: KeyboardEvent) {
+    if(this.accountViewModel.ShowCorrAccount){
+      document.getElementById(`corrAccount`).focus();
+    }
+  }
+
+  maturityAmountchange(e: KeyboardEvent) {
+    if (e.keyCode != 13) return;
+    if(this.accountViewModel.ShowInterestCalculation){
+      document.getElementById(`InterestCalculationId`).focus();
+    }
+  }
+  fixeddepositevent(e: KeyboardEvent) {
+    if (e.keyCode != 13) return;
+    if(this.accountViewModel.ShowPeriod){
+      document.getElementById(`Period`).focus();
+    }
+  }
+
+  intbenifitevent(e: KeyboardEvent){
+    if (e.keyCode != 13) return;
+    if(this.accountViewModel.ShowContraInt){
+      document.getElementById(`contractInt`).focus();
+    }
+  }
+
   changeFixedDepositAmountHandler = (e) => {
     // let DepositValidationData = {
     //   AccTypeClass: this.accountViewModel.AccountClassId,
@@ -399,19 +537,26 @@ export class AccountOpeningMaintenanceComponent implements OnInit, OnDestroy {
     });
   }
 
-  public getReportToken = () => {
+  public getReportToken(data:any){
     this.spinner.show();
-    this.setParameter();
+    this.setParameter(data);
     this.displayIFrame = true;
     console.log(this.reportModel);
     this.aService
       .getReportToken(this.reportModel)
       .pipe(takeUntil(this.destroy$))
       .subscribe(
+<<<<<<< HEAD
          (x) => {
            this.setIframe(x);
            this.spinner.hide();
            location.reload();
+=======
+        async (x) => {
+          this.setIframe(x);
+          this.spinner.hide();
+          location.reload();
+>>>>>>> 6b685f016d0c1fbdb4ca4b32ee7403268402c78a
          },
          (err) => {
            this.spinner.hide();
@@ -419,11 +564,11 @@ export class AccountOpeningMaintenanceComponent implements OnInit, OnDestroy {
        );
 
   };
-  private setParameter(): void {
+  private setParameter(data): void {
     var fValue = this.accountOpenForm.value;
     this.reportModel.Values = [];
     this.reportModel.ReportName = 'CCULB_rptCSNewAccountSlip';
-
+    console.log("this is my data",data);
     this.reportModel.Values.push(
       new ReportKeyValue('memberNo', fValue.MemberNo)
     );
@@ -432,7 +577,7 @@ export class AccountOpeningMaintenanceComponent implements OnInit, OnDestroy {
       new ReportKeyValue('memberName', fValue.MemberName)
     );
     this.reportModel.Values.push(
-      new ReportKeyValue('accNo', fValue.AccountTypeCode)
+      new ReportKeyValue('accNo', data)
     );
     console.log(this.reportModel.Values);
   }

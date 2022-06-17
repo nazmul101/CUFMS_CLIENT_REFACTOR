@@ -51,6 +51,8 @@ export class AdjustmentTransactionsComponent implements OnInit, OnDestroy {
   public Transactions: FormArray;
   public transactionList: IAdjustmentTransactionModel[];
   public isDisabled: boolean = false;
+  public ShowCloseDiv: boolean = false;
+  public DepositedVoucher: string = '';
   PrintFOptFlag: any;
   PrintFlag: any;
 
@@ -324,6 +326,13 @@ export class AdjustmentTransactionsComponent implements OnInit, OnDestroy {
     if (e.keyCode != 13) return;
     setTimeout(() => document.getElementById(`CreditAmount${0}`).focus(), 100);
   }
+  onCreditAmountEnterHandler(e: KeyboardEvent, i: number, item: FormGroup) {
+    if (e.keyCode != 13) return;
+    if (!this.adjustmentForm.controls['CreditAmount'].value) {
+      document.getElementById(`update`).focus();
+      return;
+    }
+  }
 
   onAccountHeadChange(value: number): void {
     this.spinner.show();
@@ -448,6 +457,7 @@ export class AdjustmentTransactionsComponent implements OnInit, OnDestroy {
           r.Transactions[0].DebitAmount ?? r.Transactions[0].CreditAmount;
         this.adjustmentForm.controls['DebitAmount'].setValue(value);
         this.adjustmentForm.controls['CreditAmount'].setValue(value);
+        document.getElementById(`update`).focus();
       });
   }
 
@@ -462,18 +472,75 @@ export class AdjustmentTransactionsComponent implements OnInit, OnDestroy {
     this.pService
       .Submit(fValue)
       .pipe(takeUntil(this.destroy$))
-      .subscribe((data) => {
-        this.spinner.hide();
-        if (!data.Success) {
-          alert(data.Message);
-          return;
-        }
-        alert(data.Message);
+      .subscribe(
+        (data) => {
+          this.spinner.hide();
+          if (!data.Success) {
+            alert(data.Message);
+            return;
+          }
+          if (data.ShowCloseWarning) {
+            this.ShowCloseDiv = true;
+            this.DepositedVoucher = data.VoucherNo;
+            return;
+          }
 
-        if (this.PrintFlag == 1 && this.PrintFOptFlag == 1) {
-          this.getReportToken();
+          if (this.PrintFlag == 1 && this.PrintFOptFlag == 1) {
+            this.getReportToken();
+          } else {
+            alert(data.Message);
+          }
+        },
+        (err) => {
+          this.spinner.hide();
         }
-      });
+      );
+  }
+
+  CloseModalYes() {
+    this.ShowCloseDiv = false;
+    this.spinner.show();
+    var fValue = this.getFormValue() as AdjustmentCreateModel;
+    fValue.AutoVchflag = this.UserData.AutoVchflag;
+    fValue.TrnAmount =
+      fValue.Transactions[0].DebitAmount ?? fValue.Transactions[0].CreditAmount;
+    fValue.VoucherNo = this.DepositedVoucher;
+    this.pService
+      .CloseAccount(fValue)
+      .pipe(takeUntil(this.destroy$))
+      .subscribe(
+        (data) => {
+          this.spinner.hide();
+          if (!data.Success) {
+            alert(data.Message);
+            return;
+          }
+
+          if (this.PrintFlag == 1 && this.PrintFOptFlag == 1) {
+            this.getReportToken();
+          } else {
+            alert(data.Message);
+          }
+        },
+        (err) => {
+          this.spinner.hide();
+        }
+      );
+  }
+  CloseModalNo() {
+    this.ShowCloseDiv = false;
+    if (this.PrintFlag == 1 && this.PrintFOptFlag == 1) {
+      this.getReportToken();
+    } else {
+      if (this.UserData.AutoVchflag) {
+        alert(
+          'TRANSACTION SUCESSFULLY DONE. \nGenerated Auto Voucher No. = ' +
+            this.DepositedVoucher
+        );
+      } else {
+        alert('TRANSACTION SUCESSFULLY DONE');
+      }
+    }
   }
 
   onCancel(): void {

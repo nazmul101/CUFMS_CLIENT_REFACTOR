@@ -10,6 +10,7 @@ import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
 import { ActivatedRoute, ActivatedRouteSnapshot } from '@angular/router';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { select, Store } from '@ngrx/store';
+import { toInt } from 'ngx-bootstrap/chronos/utils/type-checks';
 import { NgxSpinnerService } from 'ngx-spinner';
 import { ToastrService } from 'ngx-toastr';
 import { Subject } from 'rxjs';
@@ -62,6 +63,7 @@ export class CashDepositComponent implements OnInit, OnDestroy {
   atyclass4: boolean = false;
   PrintFOptFlag: any;
   PrintFlag: any;
+  totalAmt:any;
 
   constructor(
     private fb: FormBuilder,
@@ -144,6 +146,7 @@ export class CashDepositComponent implements OnInit, OnDestroy {
       ModuleNo: new FormControl(''),
     });
     // this.addItem(new MemberGroupAccount());
+    document.getElementById(`AccountTypeCode`).focus();
   }
 
   private getInputHelp(): void {
@@ -272,19 +275,25 @@ export class CashDepositComponent implements OnInit, OnDestroy {
     });
     this.detailsData.TotalAmount = totalAmount;
     this.detailsData.AmountReceived = totalAmount;
-    this.cashDepositForm.controls['TotalAmount'].setValue(totalAmount);
-    this.cashDepositForm.controls['AmountReceived'].setValue(totalAmount);
+    this.cashDepositForm.controls['TotalAmount'].setValue(totalAmount.toLocaleString('en-US', { minimumFractionDigits: 2 }));
+    this.cashDepositForm.controls['AmountReceived'].setValue(totalAmount.toLocaleString('en-US', { minimumFractionDigits: 2 }));
   }
 
   public onAmountReceived(): void {
     var fValue = this.cashDepositForm.value;
-    let refundAmount = fValue.AmountReceived - fValue.TotalAmount;
+    var num = fValue.AmountReceived .replace(/,/g,'');
+    var num1 = fValue.TotalAmount .replace(/,/g,'');
+    let refundAmount = parseInt(num) - parseInt(num1);
+    console.log("this is amount rev",num )
+    console.log("this is total",num1 )
+    console.log("this is refund amount", refundAmount)
     if (refundAmount < 0) {
       alert('Invalid Amount Input');
       this.cashDepositForm.controls['AmountReceived'].setValue('');
       this.cashDepositForm.controls['RefundAmount'].setValue('');
     } else {
-      this.cashDepositForm.controls['RefundAmount'].setValue(refundAmount);
+      this.cashDepositForm.controls['RefundAmount'].setValue(refundAmount.toLocaleString('en-US', { minimumFractionDigits: 2 }));
+      document.getElementById(`update`).focus();
     }
   }
 
@@ -308,7 +317,7 @@ export class CashDepositComponent implements OnInit, OnDestroy {
       TrnAmount: [x.TrnAmount],
       AccType: [x.AccType],
       AccNo: [x.AccNo],
-      AccBalance: [x.AccBalance],
+      AccBalance: [x.AccBalance.toLocaleString('en-US', { minimumFractionDigits: 2 })],
       Id: [x.Id],
     });
   }
@@ -318,6 +327,10 @@ export class CashDepositComponent implements OnInit, OnDestroy {
     document.getElementById(`update`).focus();
     return;
   }
+  // onAmountReceivedEnterHandler(e: KeyboardEvent) {
+  //     document.getElementById(`update`).focus();
+  //     return;
+  // }
 
   onEnterOldAccHandler(e: KeyboardEvent) {
     if (e.keyCode != 13) return;
@@ -365,6 +378,14 @@ export class CashDepositComponent implements OnInit, OnDestroy {
       return;
     }
   }
+  onEnterAccTypeHandler(e: KeyboardEvent) {
+    if (e.keyCode != 13) return;
+    if (!this.cashDepositForm.controls['AccountTypeCode'].value) {
+      document.getElementById(`OldAccountNo`).focus();
+      return;
+    }
+  }
+  
 
   onMemberChange(): void {
     this.spinner.show();
@@ -457,6 +478,18 @@ export class CashDepositComponent implements OnInit, OnDestroy {
       });
   }
 
+  onMemberEnterEvent(e: KeyboardEvent){
+    if (e.keyCode != 13) return;
+    if(this.cashDepositForm.value.MemberNo !=''){
+      if(!this.UserData?.AutoVchflag){
+        document.getElementById(`VoucherNo`).focus();
+      }else{
+        document.getElementById(`GLAccNo${0}`).focus();
+      }
+    }else{
+      document.getElementById(`MemberNo`).focus();
+    }
+  }
   onAmountEnterHandler(e: KeyboardEvent, i: number, x: FormGroup) {
     if (e.keyCode != 13) return;
     var item = x.value as ICashDepositTransactionModel;

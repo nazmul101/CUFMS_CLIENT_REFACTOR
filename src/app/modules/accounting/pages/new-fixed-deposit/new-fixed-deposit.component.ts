@@ -171,7 +171,7 @@ export class NewFixedDepositComponent implements OnInit, OnDestroy {
       .subscribe((data) => {
         this.spinner.hide();
         if (!data.Success) {
-          this.toaster.warning(data.Message);
+          alert(data.Message);
           this.fixedDepositForm.controls['AccountTypeId'].setValue(0);
           this.fixedDepositForm.controls['AccountTypeCode'].setValue('');
           return;
@@ -212,6 +212,8 @@ export class NewFixedDepositComponent implements OnInit, OnDestroy {
     if (fValue.TransactionTypeCode == 48) {
       setTimeout(() => document.getElementById(`BankChequeNo`).focus(), 100);
       return;
+    }else{
+      document.getElementById(`update`).focus();
     }
     fValue.MemRegNo = this.detailsData.MemRegNo;
     fValue.MemSubRegNo = this.detailsData.MemSubRegNo;
@@ -284,7 +286,7 @@ export class NewFixedDepositComponent implements OnInit, OnDestroy {
         }
         this.detailsData.DepositTransactions = data.DepositTransactions;
         this.ReloadRepositList(data.DepositTransactions);
-        setTimeout(() => document.getElementById(`TrnAmount${0}`).focus(), 100);
+        document.getElementById(`update`).focus();
       });
   }
 

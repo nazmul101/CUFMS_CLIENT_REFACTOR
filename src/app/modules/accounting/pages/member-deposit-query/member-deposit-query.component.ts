@@ -173,7 +173,6 @@ export class MemberDepositQueryComponent implements OnInit, OnDestroy {
           location.reload();
           return;
         }
-        document.getElementById(`VoucherNo`).focus();
         this.queryDataDetails = data;
         this.transactionList = data.Transactions;
         this.depositQueryForm.controls['MemType'].setValue(data.MemType);
@@ -184,6 +183,9 @@ export class MemberDepositQueryComponent implements OnInit, OnDestroy {
           data.CorrAccDetails.AccBalance
         );
         this.ReloadTransactions(data.Transactions);
+        if (!this.UserData?.AutoVchflag) {
+          document.getElementById(`VoucherNo`).focus();
+        }
       });
   }
 

@@ -34,11 +34,12 @@
               <label class="col-md-3 col-form-label">Old A/c No.:</label>
               <div class="col-md-2">
                 <input id="OldAccountNo" type="text" class="form-control" formControlName="OldAccountNo"
-                  (change)="onOldAccNoChange()" (keydown)="onEnterOldAccHandler($event)"/>
+                  (change)="onOldAccNoChange()" (keydown)="onEnterOldAccHandler($event)" />
               </div>
               <label class="col-md-2 col-form-label">Manual A/c No.:</label>
               <div class="col-md-2">
-                <input id="ManualAccountNo" type="text" class="form-control" formControlName="ManualAccountNo" (keydown)="onEnterManualAccHandler($event)"/>
+                <input id="ManualAccountNo" type="text" class="form-control" formControlName="ManualAccountNo"
+                  (keydown)="onEnterManualAccHandler($event)" />
               </div>
             </div>
             <div class="form-group row">
@@ -54,22 +55,23 @@
             <div class="form-group row">
               <label class="col-md-3 col-form-label">Account No.:</label>
               <div class="col-md-2">
-                <input  type="text" class="form-control" formControlName="AccountNo" disabled />
+                <input type="text" class="form-control" formControlName="AccountNo" disabled />
               </div>
             </div>
 
             <div *ngIf="!UserData?.AutoVchflag" class="form-group row">
               <label class="col-md-3 col-form-label">Voucher No. :<span class="text-danger">*</span></label>
               <div class="col-md-2">
-                <input id="VoucherNo" type="text" class="form-control" formControlName="VoucherNo" (change)="OnVoucherNoChange()" />
+                <input id="VoucherNo" type="text" class="form-control" formControlName="VoucherNo"
+                  (change)="OnVoucherNoChange()" />
               </div>
             </div>
 
             <div class="form-group row">
               <label class="col-md-3 col-form-label">Transaction Type:</label>
               <div class="col-md-2">
-                <input id="TransactionTypeCode" type="text" class="form-control" [readonly]="isDisabled" formControlName="TransactionTypeCode"
-                  (change)="
+                <input id="TransactionTypeCode" type="text" class="form-control" [readonly]="isDisabled"
+                  formControlName="TransactionTypeCode" (change)="
                     onTransTypeChange(adjustmentForm.value.TransactionTypeCode)
                   " />
               </div>
@@ -143,7 +145,7 @@
                   </div>
                   <div class="col-md-1">
                     <input id="{{ 'CreditAmount' + i }}" class="form-control" type="text" formControlName="CreditAmount"
-                      (change)="onItemChange(i, item)" />
+                      (change)="onItemChange(i, item)" (keydown)="onCreditAmountEnterHandler($event, i, item)"/>
                   </div>
                 </div>
               </div>
@@ -186,7 +188,7 @@
             </div>
             <div class="form-group row">
               <div class="col-md-6 mx-auto btns">
-                <button type="button" class="btn btn-success btn_1" (click)="onUpdate()">
+                <button id="update" type="button" class="btn btn-success btn_1" (click)="onUpdate()">
                   Update
                 </button>
                 <button type="button" class="btn btn-primary ml-2" (click)="onCancel()">
@@ -209,6 +211,15 @@
           <app-adjustment-account-details [aData]="accountDetailsData" [vData]="accountViewModel">
           </app-adjustment-account-details>
         </div>
+      </div>
+    </div>
+
+    <div *ngIf="ShowCloseDiv" class="modal_alert py-5">
+      <p class="text-center">A/C Balance will be Zero</p>
+      <p class="text-center">Want to Close this A/C ?</p>
+      <div class="col-md-6 mx-auto d-flex justify-content-between buttons">
+        <button class="btn btn-primary" (click)="CloseModalYes()">Yes</button>
+        <button class="btn btn-danger" (click)="CloseModalNo()">No</button>
       </div>
     </div>
   </form>

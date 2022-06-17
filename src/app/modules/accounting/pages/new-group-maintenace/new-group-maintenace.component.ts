@@ -23,14 +23,14 @@ export class NewGroupMaintenaceComponent implements OnInit {
   upzilaList = [];
   thanaList = [];
   collectorList = [];
-  collectorInfoList =[];
-  DataList =[];
+  collectorInfoList = [];
+  DataList = [];
   groupInfo: GroupModel;
   selectedCode: any;
   GroupCodeForm: FormGroup;
-  btnUpdate:boolean = false;
-  btnSubmit:boolean = true;
-  Show:boolean = true;
+  btnUpdate: boolean = false;
+  btnSubmit: boolean = true;
+  Show: boolean = true;
   constructor(
     private accountingService: AccountingService,
     private spinner: NgxSpinnerService,
@@ -46,12 +46,12 @@ export class NewGroupMaintenaceComponent implements OnInit {
       .subscribe(
         (x: any) => {
           this.spinner.hide();
-          if(x.Open == false){
+          if (x.Open == false) {
             this.router.navigate(['accounting/']);
-          }else if(x.Visible != null){
+          } else if (x.Visible != null) {
             this.Show = x.Visible;
           }
-          console.log("this is page load info", x);
+          console.log('this is page load info', x);
         },
         (err) => {
           this.spinner.hide();
@@ -80,7 +80,7 @@ export class NewGroupMaintenaceComponent implements OnInit {
       RegName: new FormControl(''),
     });
     this.btnUpdate = false;
-    this.btnSubmit =true;
+    this.btnSubmit = true;
   }
 
   // Get Collectors
@@ -125,17 +125,16 @@ export class NewGroupMaintenaceComponent implements OnInit {
         (x: any[]) => {
           this.spinner.hide();
           this.collectorInfoList = x;
-          for(var i=0;i<this.collectorInfoList.length;i++){
-            if(this.collectorInfoList[i].Check==true){
+          for (var i = 0; i < this.collectorInfoList.length; i++) {
+            if (this.collectorInfoList[i].Check == true) {
               let value = {
                 CollectorName: this.collectorInfoList[i].ColName,
                 Code: this.collectorInfoList[i].ColNo,
-              }
+              };
               this.DataList.push(value);
-
             }
           }
-          console.log("here is value", this.collectorInfoList)
+          console.log('here is value', this.collectorInfoList);
         },
         (err) => {
           this.spinner.hide();
@@ -169,7 +168,33 @@ export class NewGroupMaintenaceComponent implements OnInit {
       }
       console.log(selectedCode);
     }
+    document.getElementById(`RegName`).focus();
   };
+
+  onEnterRegNoHandler(e: KeyboardEvent) {
+    if (e.keyCode != 13) return;
+    document.getElementById(`RegName`).focus();
+  }
+
+  onEnterRegNameHandler(e: KeyboardEvent) {
+    if (e.keyCode != 13) return;
+    document.getElementById(`AddressL1`).focus();
+  }
+
+  onEnterAddressL1Handler(e: KeyboardEvent) {
+    if (e.keyCode != 13) return;
+    document.getElementById(`AddressL2`).focus();
+  }
+
+  onEnterAddressL2Handler(e: KeyboardEvent) {
+    if (e.keyCode != 13) return;
+    document.getElementById(`AddressL3`).focus();
+  }
+
+  onEnterAddressL3Handler(e: KeyboardEvent) {
+    if (e.keyCode != 13) return;
+    document.getElementById(`Division`).focus();
+  }
 
   // Select Handler
   selectChangeHandler(event: any) {
@@ -179,27 +204,25 @@ export class NewGroupMaintenaceComponent implements OnInit {
       let selectedCode = this.collectorList.find(
         (x) => x.RegNo == ChangeSelectedOption
       );
-      console.log("Ths is selected code", selectedCode);
-      if(selectedCode){
+      console.log('Ths is selected code', selectedCode);
+      if (selectedCode) {
         this.GroupCodeForm.patchValue({
-          RegName:selectedCode.RegName,
+          RegName: selectedCode.RegName,
           RegNo: selectedCode.RegNo,
         });
         this.getCollectorsInfoAfter();
-      }
-      else{
+      } else {
         this.GroupCodeForm.patchValue({
-          RegName:'',
+          RegName: '',
           RegNo: '',
         });
-        
       }
 
       this.selectedCode = selectedCode.RegNo;
       this.btnUpdate = selectedCode.RegNo == 0 ? false : true;
       this.btnSubmit = selectedCode.RegNo == 0 ? true : false;
-
     }
+    document.getElementById(`RegName`).focus();
   }
   // Get Group Details
   getGroupInfo = () => {
@@ -318,7 +341,7 @@ export class NewGroupMaintenaceComponent implements OnInit {
     var n = new ThanaDataRecModel();
     n.DivisionCode = this.GroupCodeForm.value.Division;
     n.DistrictCode = this.GroupCodeForm.value.District;
-    n.UpzilaCode = this.GroupCodeForm.value.UpZila
+    n.UpzilaCode = this.GroupCodeForm.value.UpZila;
     this.accountingService
       .getThana(n)
       .pipe(first())
@@ -332,13 +355,12 @@ export class NewGroupMaintenaceComponent implements OnInit {
           this.spinner.hide();
         }
       );
-      
   }
 
   //Insert and Update  data
-  
+
   saveInformation = () => {
-    console.log("clicked");
+    console.log('clicked');
     this.spinner.show();
     var fValue = new GroupCodeModel();
     fValue.RegNo = this.GroupCodeForm.value.RegNo;
@@ -351,7 +373,7 @@ export class NewGroupMaintenaceComponent implements OnInit {
     fValue.UpZila = this.GroupCodeForm.value.UpZila;
     fValue.Thana = this.GroupCodeForm.value.Thana;
     fValue.CheckValue = this.DataList;
-    console.log("value", fValue);
+    console.log('value', fValue);
     this.accountingService
       .insertGrpInfo(fValue)
       .pipe(first())
@@ -361,7 +383,7 @@ export class NewGroupMaintenaceComponent implements OnInit {
           this.sentDiviCode();
           this.getUpizila();
           this.getThana();
-          alert("Data Saved");
+          alert('Data Saved');
           location.reload();
           this.spinner.hide();
         },
@@ -369,11 +391,10 @@ export class NewGroupMaintenaceComponent implements OnInit {
           this.spinner.hide();
         }
       );
-    
   };
 
   updateInformation = () => {
-    console.log("clicked");
+    console.log('clicked');
     this.spinner.show();
     var fValue = new GroupCodeModel();
     fValue.RegNo = this.GroupCodeForm.value.RegNo;
@@ -386,7 +407,7 @@ export class NewGroupMaintenaceComponent implements OnInit {
     fValue.UpZila = this.GroupCodeForm.value.UpZila;
     fValue.Thana = this.GroupCodeForm.value.Thana;
     fValue.CheckValue = this.DataList;
-    console.log("value", fValue);
+    console.log('value', fValue);
     this.accountingService
       .updateGrpInfo(fValue)
       .pipe(first())
@@ -397,7 +418,7 @@ export class NewGroupMaintenaceComponent implements OnInit {
           this.sentDiviCode();
           this.getUpizila();
           this.getThana();
-          alert("Data Updated");
+          alert('Data Updated');
           location.reload();
           this.spinner.hide();
         },
@@ -405,23 +426,18 @@ export class NewGroupMaintenaceComponent implements OnInit {
           this.spinner.hide();
         }
       );
-    
   };
 
-  checkValue(data:any){
-    let selectedCode = this.DataList.find(
-      (x) => x.Code == data.ColNo
-    );
+  checkValue(data: any) {
+    let selectedCode = this.DataList.find((x) => x.Code == data.ColNo);
     let value = {
       CollectorName: data.ColName,
       Code: data.ColNo,
-    }
+    };
     if (!selectedCode) {
       this.DataList.push(value);
     } else {
-      this.DataList = this.DataList.filter(
-        (item) => item.Code != data.ColNo
-      );
+      this.DataList = this.DataList.filter((item) => item.Code != data.ColNo);
     }
     console.log('This is checked value', this.DataList);
   }

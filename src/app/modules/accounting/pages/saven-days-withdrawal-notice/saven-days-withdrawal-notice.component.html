@@ -56,7 +56,7 @@
             <div class="form-row">
                 <label class="col-md-2 col-form-label">Withdrawal Amount :</label>
                 <div class="form-group col-md-4">
-                    <input type="text" class="form-control" id="WithdrawalAmount" formControlName="WithdrawalAmount" />
+                    <input type="text" class="form-control" (keydown)="onEnterWithdrawalAmountHandler($event)"  id="WithdrawalAmount" formControlName="WithdrawalAmount" />
                 </div>
                 <label class="col-md-2 col-form-label" for="ChangeStatus">Withdrawal Date:</label>
                 <div class="col-md-4">
@@ -68,7 +68,7 @@
             <div class="form-row">
                 <label class="col-md-2 col-form-label offset-md-6">Note :</label>
                 <div class="form-group col-md-4">
-                    <input type="text" class="form-control" formControlName="Note" />
+                    <input type="text" class="form-control" id="Note" formControlName="Note" />
                 </div>
             </div>
             <div class="form-row">
