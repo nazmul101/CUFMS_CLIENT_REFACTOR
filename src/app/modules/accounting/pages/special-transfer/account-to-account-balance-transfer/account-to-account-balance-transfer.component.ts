@@ -11,14 +11,17 @@ import { getCommonData } from 'src/app/selector/user.selectors';
 import { Router } from '@angular/router';
 import { SafeResourceUrl, DomSanitizer } from '@angular/platform-browser';
 import { Subject } from 'rxjs';
-import { ReportCommonModel, ReportKeyValue } from 'src/app/Models/report-common.model';
+import {
+  ReportCommonModel,
+  ReportKeyValue,
+} from 'src/app/Models/report-common.model';
 import { ReportCommonService } from 'src/app/services/report-common.service';
 import { environment } from 'src/environments/environment';
 
 @Component({
   selector: 'app-account-to-account-balance-transfer',
   templateUrl: './account-to-account-balance-transfer.component.html',
-  styleUrls: ['./account-to-account-balance-transfer.component.css']
+  styleUrls: ['./account-to-account-balance-transfer.component.css'],
 })
 export class AccountToAccountBalanceTransferComponent implements OnInit {
   AccountBalanceTransfer: FormGroup;
@@ -41,8 +44,8 @@ export class AccountToAccountBalanceTransferComponent implements OnInit {
     private store: Store,
     private router: Router,
     private sanitizer: DomSanitizer,
-    private aService: ReportCommonService,
-  ) { }
+    private aService: ReportCommonService
+  ) {}
 
   ngOnInit(): void {
     this.getAccountTypeList();
@@ -63,91 +66,126 @@ export class AccountToAccountBalanceTransferComponent implements OnInit {
       VoucherNo: new FormControl(''),
       Description: new FormControl(''),
     });
-    this.store.pipe(select(getCommonData)).subscribe((cData: IApplicationCommonModel)=>{
-      this.commonData = cData;
-      console.log(cData)
-      this.AccountBalanceTransfer.controls['FromLastOpenDate'].setValue(this.commonData?.ProcessDate);
-      this.AccountBalanceTransfer.controls['ToLastOpenDate'].setValue(this.commonData?.ProcessDate);
-
-    })
-
+    this.store
+      .pipe(select(getCommonData))
+      .subscribe((cData: IApplicationCommonModel) => {
+        this.commonData = cData;
+        console.log(cData);
+        this.AccountBalanceTransfer.controls['FromLastOpenDate'].setValue(
+          this.commonData?.ProcessDate
+        );
+        this.AccountBalanceTransfer.controls['ToLastOpenDate'].setValue(
+          this.commonData?.ProcessDate
+        );
+      });
   }
   getAccountTypeList = () => {
     this.spinner.show();
-    this.AccountingService.getAccountTypeForBalanceTransfer().pipe(first()).subscribe((x: AccountTypeClassModel[]) => {
-      this.spinner.hide();
-      this.accTypeList = x;
-    }, err => {
-      this.spinner.hide();
-    });
+    this.AccountingService.getAccountTypeForBalanceTransfer()
+      .pipe(first())
+      .subscribe(
+        (x: AccountTypeClassModel[]) => {
+          this.spinner.hide();
+          this.accTypeList = x;
+        },
+        (err) => {
+          this.spinner.hide();
+        }
+      );
+  };
+
+  // enter key events
+  onEnterTransferAmountHandler(e: KeyboardEvent) {
+    if (e.keyCode != 13) return;
+    document.getElementById(`VoucherNo`).focus();
+  }
+  onEnterVoucherNoHandler(e: KeyboardEvent) {
+    if (e.keyCode != 13) return;
+    document.getElementById(`Description`).focus();
   }
 
-
-  selectFromAccountTypeChangeHandler = (e)=>{
-    this.FromAccType = e.target.value
-    if(this.FromAccType == this.ToAccType && this.FromAccType!='0'){
-      alert("Invalid Account Type!");
-        this.initializeForm();
-        return;
-    }
-    if(this.FromAccType=='0'){
+  selectFromAccountTypeChangeHandler = (e) => {
+    this.FromAccType = e.target.value;
+    if (this.FromAccType == this.ToAccType && this.FromAccType != '0') {
+      alert('Invalid Account Type!');
+      this.initializeForm();
       return;
     }
-
-
-    this.spinner.show();
-    this.AccountingService.GetGLDebitCode(+this.FromAccType).pipe(first()).subscribe((x: any) => {
-      this.spinner.hide();
-      if (x.GLCode == null) {
-        alert("Account Not In File!");
-        // this.initializeForm();
-        return;
-      } else {
-        this.GLDebitCode = x.GLCode
-        this.AccountBalanceTransfer.patchValue({
-          FromAccountTypeId: this.FromAccType,
-          GLDebitCode: this.GLDebitCode,
-        });
-        console.log('x',x.GLDebitCode)
-      }
-    }, err => {
-      this.spinner.hide();
-    });
-  }
-  selectToAccountTypeChangeHandler = (e)=>{
-    this.ToAccType = e.target.value
-    if(this.FromAccType == this.ToAccType && this.ToAccType!='0'){
-      alert("Invalid Account Type!");
-        this.initializeForm();
-        return;
-    }
-    if(this.ToAccType=='0'){
+    if (this.FromAccType == '0') {
       return;
     }
 
     this.spinner.show();
-    this.AccountingService.GetGLDebitCode(+this.ToAccType).pipe(first()).subscribe((x: any) => {
-      this.spinner.hide();
-      if (x.GLCode == null) {
-        alert("Account Not In File!");
-        // this.initializeForm();
-        return;
-      } else {
-        this.GLCreditCode = x.GLCode
-        this.AccountBalanceTransfer.patchValue({
-          ToAccountTypeId: this.ToAccType,
-          GLCreditCode: this.GLCreditCode,
-        });
-        console.log('x',x.GLDebitCode)
-      }
-    }, err => {
-      this.spinner.hide();
-    });
-  }
+    this.AccountingService.GetGLDebitCode(+this.FromAccType)
+      .pipe(first())
+      .subscribe(
+        (x: any) => {
+          this.spinner.hide();
+          if (x.GLCode == null) {
+            alert('Account Not In File!');
+            // this.initializeForm();
+            return;
+          } else {
+            this.GLDebitCode = x.GLCode;
+            this.AccountBalanceTransfer.patchValue({
+              FromAccountTypeId: this.FromAccType,
+              GLDebitCode: this.GLDebitCode,
+            });
+            console.log('x', x.GLDebitCode);
+          }
+        },
+        (err) => {
+          this.spinner.hide();
+        }
+      );
+    this.AccountBalanceTransfer.controls['SelectedFromAccountType'].setValue(
+      e.target.value
+    );
+    document.getElementById(`ToAccountTypeId`).focus();
+  };
+  selectToAccountTypeChangeHandler = (e) => {
+    this.ToAccType = e.target.value;
+    if (this.FromAccType == this.ToAccType && this.ToAccType != '0') {
+      alert('Invalid Account Type!');
+      this.initializeForm();
+      return;
+    }
+    if (this.ToAccType == '0') {
+      return;
+    }
 
-  ProcessHandler = () =>{
+    this.spinner.show();
+    this.AccountingService.GetGLDebitCode(+this.ToAccType)
+      .pipe(first())
+      .subscribe(
+        (x: any) => {
+          this.spinner.hide();
+          if (x.GLCode == null) {
+            alert('Account Not In File!');
+            // this.initializeForm();
+            return;
+          } else {
+            this.GLCreditCode = x.GLCode;
+            this.AccountBalanceTransfer.patchValue({
+              ToAccountTypeId: this.ToAccType,
+              GLCreditCode: this.GLCreditCode,
+            });
+            console.log('x', x.GLDebitCode);
+          }
+        },
+        (err) => {
+          this.spinner.hide();
+        }
+      );
+    this.AccountBalanceTransfer.controls['SelectedToAccountType'].setValue(
+      e.target.value
+    );
+    document.getElementById(`TransferAmount`).focus();
+  };
+
+  ProcessHandler = () => {
     if (!this.FromAccType || !this.ToAccType) {
-      alert("Please Select Account Type!");
+      alert('Please Select Account Type!');
       return;
     }
     this.spinner.show();
@@ -159,24 +197,29 @@ export class AccountToAccountBalanceTransferComponent implements OnInit {
       ToLastOpenDate: FormData.ToLastOpenDate,
       TransferAmount: FormData.TransferAmount,
       ProcessDate: this.ProcessDate,
-    }
+    };
 
-    this.AccountingService.ProcessAccountBalanceTransfer(ProcerssData).pipe(first()).subscribe((x: any) => {
-      console.log('x',x)
-      if(x==1){
-        alert("Process Done !");
-      }
+    this.AccountingService.ProcessAccountBalanceTransfer(ProcerssData)
+      .pipe(first())
+      .subscribe(
+        (x: any) => {
+          console.log('x', x);
+          if (x == 1) {
+            alert('Process Done !');
+          }
 
-      this.spinner.hide();
-    }, err => {
-      this.spinner.hide();
-    });
-  }
+          this.spinner.hide();
+        },
+        (err) => {
+          this.spinner.hide();
+        }
+      );
+  };
 
-  PostHandler = () =>{
+  PostHandler = () => {
     let FormData = this.AccountBalanceTransfer.value;
     if (!this.FromAccType || !this.ToAccType) {
-      alert("Please Select Account Type!");
+      alert('Please Select Account Type!');
       return;
     }
     this.spinner.show();
@@ -185,52 +228,62 @@ export class AccountToAccountBalanceTransferComponent implements OnInit {
       Description: FormData.Description,
       GLDebitCode: this.GLDebitCode,
       GLCreditCode: this.GLCreditCode,
-    }
+    };
     console.log(ProcerssData);
-    this.AccountingService.PostAccountBalanceTransfer(ProcerssData).pipe(first()).subscribe((x: any) => {
-      console.log(x);
-      if(x.Success==true){
-        this.initializeForm();
-        console.log('x',x)
-        alert("Transaction Succesfully done !");
-        this.spinner.hide();
-        return;
-      }
-      alert("Transaction error !");
-      this.spinner.hide();
-    }, err => {
-      this.spinner.hide();
-    });
-  }
+    this.AccountingService.PostAccountBalanceTransfer(ProcerssData)
+      .pipe(first())
+      .subscribe(
+        (x: any) => {
+          console.log(x);
+          if (x.Success == true) {
+            this.initializeForm();
+            console.log('x', x);
+            alert('Transaction Succesfully done !');
+            this.spinner.hide();
+            return;
+          }
+          alert('Transaction error !');
+          this.spinner.hide();
+        },
+        (err) => {
+          this.spinner.hide();
+        }
+      );
+  };
 
-  ReverseHandler = () =>{
+  ReverseHandler = () => {
     let FormData = this.AccountBalanceTransfer.value;
     if (!FormData.VoucherNo) {
-      alert("Please Insert Member No!");
+      alert('Please Insert Member No!');
       return;
     }
     this.spinner.show();
 
     let ReverseData = {
       VchNo: FormData.VoucherNo,
-    }
+    };
 
-    this.AccountingService.ReverseAccountBalanceTransfer(ReverseData).pipe(first()).subscribe((x: any) => {
-      if(x==1){
-        this.initializeForm();
-        console.log('x',x)
-        alert("Transaction Reversed !");
-        this.spinner.hide();
-        return;
-      }
-      alert("Transaction Reversed didn\'t complete!");
-      this.spinner.hide();
-    }, err => {
-      this.spinner.hide();
-    });
-  }
+    this.AccountingService.ReverseAccountBalanceTransfer(ReverseData)
+      .pipe(first())
+      .subscribe(
+        (x: any) => {
+          if (x == 1) {
+            this.initializeForm();
+            console.log('x', x);
+            alert('Transaction Reversed !');
+            this.spinner.hide();
+            return;
+          }
+          alert("Transaction Reversed didn't complete!");
+          this.spinner.hide();
+        },
+        (err) => {
+          this.spinner.hide();
+        }
+      );
+  };
 
-  exitPage(){
+  exitPage() {
     this.router.navigate(['accounting/']);
   }
 
@@ -266,6 +319,6 @@ export class AccountToAccountBalanceTransferComponent implements OnInit {
   private setIframe = (x: any) => {
     var iFramePath = environment.reportUrl + 'id=' + x.id + '&token=' + x.token;
 
-    window.open(iFramePath,"_blank");
+    window.open(iFramePath, '_blank');
   };
 }

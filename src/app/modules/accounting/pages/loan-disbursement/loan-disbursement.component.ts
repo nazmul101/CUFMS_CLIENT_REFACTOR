@@ -402,9 +402,8 @@ export class LoanDisbursementComponent implements OnInit, OnDestroy {
         ) {
           this.getReportToken();
         } else {
-          setTimeout(() => {
             location.reload();
-          }, 1000);
+
         }
       });
   }
@@ -429,9 +428,8 @@ export class LoanDisbursementComponent implements OnInit, OnDestroy {
         (x) => {
           this.setIframe(x);
           this.spinner.hide();
-          setTimeout(() => {
             location.reload();
-          }, 100000);
+
         },
         (err) => {
           this.spinner.hide();

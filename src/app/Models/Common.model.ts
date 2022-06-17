@@ -1,4 +1,4 @@
-import { IdDescription } from "../interfaces/id-description";
+import { IdDescription } from '../interfaces/id-description';
 
 export interface UserModule {
   Id: Number;
@@ -35,63 +35,63 @@ export interface UserInfo {
   LIdsCashDebit: any;
   LIdsTrfCredit: any;
   LIdsTrfDebit: any;
-  ResetPassword?:boolean
+  ResetPassword?: boolean;
 }
 
 export interface MenuList {
-  ModuleNo: Number,
-  MenuNo: Number,
-  MenuName: String,
-  MenuParentNo: Number
+  ModuleNo: Number;
+  MenuNo: Number;
+  MenuName: String;
+  MenuParentNo: Number;
 }
 
-
-export interface IProcessStartDateModel{
-  Success?:boolean
-  OpenPopup?:boolean
-  Message?:string
-  LastTransactionDate?:string
-  NewProcessDate?:string
-  LastYear?:number
-  NewYear?:number
-  PrevProcessDate?:string
-  ChangeProcessDate?:string
-  StartOfDay?:string
-  ChangeNotes?:string
-  HolidayType?:number
-  HolidayTypeDescription?:string
-  NewProcessDateShort?:string
-
+export interface IProcessStartDateModel {
+  Success?: boolean;
+  OpenPopup?: boolean;
+  Message?: string;
+  LastTransactionDate?: string;
+  NewProcessDate?: string;
+  LastYear?: number;
+  NewYear?: number;
+  PrevProcessDate?: string;
+  ChangeProcessDate?: string;
+  StartOfDay?: string;
+  ChangeNotes?: string;
+  HolidayType?: number;
+  HolidayTypeDescription?: string;
+  NewProcessDateShort?: string;
 }
 
-export class MemberBasicInfo{
-  Success?:boolean
-  Message?:string
-  MemberNo?:number
-  MemType?:number
-  BranchNo?:number
-  MemRegNo?:number
-  MemSubRegNo?:number
-  MemberName:string
-  MemColCode?:number
-  AccountTyeList?: IdDescription[]
+export class MemberBasicInfo {
+  Success?: boolean;
+  Message?: string;
+  MemberNo?: number;
+  MemType?: number;
+  BranchNo?: number;
+  MemRegNo?: number;
+  MemSubRegNo?: number;
+  MemberName: string;
+  VPrintFlag: string;
+  VPrintFOptFlag: string;
+  MemColCode?: number;
+  AccountTyeList?: IdDescription[];
 }
 
-export interface IApplicationCommonModel{
-  ProcessDate?:string
-  FormatProcessDate?:string
-  FormatCurrentDate?:string
-  CurrentDate?:string
-  UserCashCode?:number
-  UserCashCodeDescription?:string
-  PrmCSAutoVchCtrl?:number
-  PrmGLAutoVchCtr?:number
-  FinancialMonth?:number
-  FinancialBegYear?:number
-  FinancialEndYear?:number
-  CurrentMonth?:number
-  CurrentYear?:number
-  MemCollectorFlag?:boolean
-  MemGroupFlag?:boolean
-  BranchName?:string
+export interface IApplicationCommonModel {
+  ProcessDate?: string;
+  FormatProcessDate?: string;
+  FormatCurrentDate?: string;
+  CurrentDate?: string;
+  UserCashCode?: number;
+  UserCashCodeDescription?: string;
+  PrmCSAutoVchCtrl?: number;
+  PrmGLAutoVchCtr?: number;
+  FinancialMonth?: number;
+  FinancialBegYear?: number;
+  FinancialEndYear?: number;
+  CurrentMonth?: number;
+  CurrentYear?: number;
+  MemCollectorFlag?: boolean;
+  MemGroupFlag?: boolean;
+  BranchName?: string;
 }

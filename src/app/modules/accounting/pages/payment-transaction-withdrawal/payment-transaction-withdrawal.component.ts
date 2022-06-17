@@ -186,6 +186,7 @@ export class PaymentTransactionWithdrawalComponent
       .pipe(takeUntil(this.destroy$))
       .subscribe((data) => {
         this.viewData = data;
+        console.log('Flag Value All--->', this.viewData);
         data.Transactions.forEach((x) => {
           this.addItem(x);
         });
@@ -468,9 +469,7 @@ export class PaymentTransactionWithdrawalComponent
         if (this.viewData.PrintFlag == 1 && this.viewData.PrintFOptFlag == 1) {
           this.getReportToken();
         } else {
-          setTimeout(() => {
-            location.reload();
-          }, 1000);
+          location.reload();
         }
       });
   }
@@ -558,12 +557,10 @@ export class PaymentTransactionWithdrawalComponent
       .getReportToken(this.reportModel)
       .pipe(takeUntil(this.destroy$))
       .subscribe(
-        async (x) => {
-          await this.setIframe(x);
+        (x) => {
+          this.setIframe(x);
           this.spinner.hide();
-          setTimeout(() => {
-            location.reload();
-          }, 10000);
+          location.reload();
         },
         (err) => {
           this.spinner.hide();

@@ -16,10 +16,13 @@
               >
               <div class="col-md-4">
                 <input
+                  id="memberno"
                   type="text"
                   class="form-control"
                   formControlName="MemberNo"
+                  
                   (change)="onMemberChange()"
+                  appOnlyNumber
                 />
               </div>
               <label class="col-md-4 col-form-label">{{
@@ -37,6 +40,7 @@
                   type="text"
                   class="form-control"
                   formControlName="AccountTypeCode"
+                  appOnlyNumber
                   (change)="
                     onAccountTypeChange(cashDepositForm.value.AccountTypeCode)
                   "
@@ -135,6 +139,8 @@
                       type="text"
                       formControlName="TrnAmount"
                       (change)="onAmountChange(i, item)"
+                      (keydown)="onAmountEnterEvent($event,i,item)"
+                      appOnlyNumber
                     />
                   </div>
                 </div>
@@ -160,7 +166,7 @@
             <div class="form-group row">
               <div class="col-md-8 mx-auto">
                 <button
-                id="update"
+                  id="update"
                   type="button"
                   class="btn btn-success"
                   (click)="onUpdate()"

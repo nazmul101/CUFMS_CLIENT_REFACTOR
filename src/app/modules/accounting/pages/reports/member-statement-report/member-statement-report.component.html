@@ -10,6 +10,7 @@
       <div class="col-md-3">
         <input
           (focusout)="onChangeMemNo($event)"
+          (keydown)="onEnterMemNoHandler($event)"
           type="text"
           class="form-control"
           id="MemNo"
@@ -32,7 +33,7 @@
       <label class="col-md-3 col-form-label">From date:</label>
       <div class="col-md-3">
         <input
-          id="dateFormat"
+          id="IssueFromDate"
           type="text"
           class="form-control"
           bsDatepicker

@@ -6,7 +6,7 @@ import { Directive, HostListener, Input, ElementRef  } from '@angular/core';
 export class OnlyNumberWithoutDecimalDirective {
 
   private regex: RegExp = new RegExp('^[0-9]*$');
-  private specialKeys:Array<string> = ['Backspace','ArrowLeft','ArrowRight','Control','Tab'];
+  private specialKeys:Array<string> = ['Backspace','ArrowLeft','ArrowRight','Control','Tab','Enter'];
 
   constructor(private elementRef: ElementRef) { }
   /**

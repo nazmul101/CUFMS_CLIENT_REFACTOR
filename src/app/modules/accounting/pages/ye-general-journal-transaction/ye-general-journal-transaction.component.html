@@ -12,7 +12,7 @@
                     <input type="text" formControlName="TransactionType" id="TransactionTypeSet" onClick="this.setSelectionRange(0, this.value.length)" onfocus="this.select()"  (change)="changeTrnType($event)" class="form-control mt-0 pt-0" required>
                 </div>
                 <div class="form-group col-md-3">
-                    <select formControlName="TransactionType" (change)="changeTrnType($event)"  class="form-control  mt-0 pt-0">
+                    <select formControlName="TransactionTypeDDL" (change)="changeTrnType($event)"  class="form-control  mt-0 pt-0">
                         <option value="0" class="mt-0 pt-0">-Select-</option>
                         <option  *ngFor="let item of TransactionTypeEnum" [value]="item.Id" class="mt-0 pt-0">{{item.Description}}
                         </option>

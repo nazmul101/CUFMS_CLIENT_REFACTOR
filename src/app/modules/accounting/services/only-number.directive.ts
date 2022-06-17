@@ -6,7 +6,7 @@ import { Directive, HostListener, Input, ElementRef  } from '@angular/core';
 export class OnlyNumberDirective {
 
   private regex: RegExp = new RegExp(/^[0-9]+(\.[0-9]*){0,1}$/g);
-  private specialKeys:Array<string> = ['Backspace','ArrowLeft','ArrowRight','Control','Tab'];
+  private specialKeys:Array<string> = ['Backspace','ArrowLeft','ArrowRight','Control','Tab','Enter'];
 
   constructor(private elementRef: ElementRef) { }
   /**
