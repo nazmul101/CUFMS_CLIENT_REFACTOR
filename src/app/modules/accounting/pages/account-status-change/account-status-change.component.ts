@@ -167,8 +167,8 @@ export class AccountStatusChangeComponent implements OnInit {
                   this.AccountStatusChangeForm.patchValue({
                     AccountTypeId: this.AccType,
                     AccountNo: this.AccountNo,
-                    Balance: (x.AccBalance).toLocaleString(),
-                    TotalLienAmount: x.AccLienAmt.toLocaleString(),
+                    Balance: (x.AccBalance).toLocaleString('en-US', { minimumFractionDigits: 2 }),
+                    TotalLienAmount: x.AccLienAmt.toLocaleString('en-US', { minimumFractionDigits: 2 }),
                     CurrentReference: x.AccStatusNote,
                     CurrentStatus: status.Description,
                     Since: new Date(x.AccStatusDate).toLocaleDateString(

@@ -272,8 +272,8 @@ export class CashDepositComponent implements OnInit, OnDestroy {
     });
     this.detailsData.TotalAmount = totalAmount;
     this.detailsData.AmountReceived = totalAmount;
-    this.cashDepositForm.controls['TotalAmount'].setValue(totalAmount);
-    this.cashDepositForm.controls['AmountReceived'].setValue(totalAmount);
+    this.cashDepositForm.controls['TotalAmount'].setValue(totalAmount.toLocaleString('en-US', { minimumFractionDigits: 2 }));
+    this.cashDepositForm.controls['AmountReceived'].setValue(totalAmount.toLocaleString('en-US', { minimumFractionDigits: 2 }));
   }
 
   public onAmountReceived(): void {
@@ -308,7 +308,7 @@ export class CashDepositComponent implements OnInit, OnDestroy {
       TrnAmount: [x.TrnAmount],
       AccType: [x.AccType],
       AccNo: [x.AccNo],
-      AccBalance: [x.AccBalance],
+      AccBalance: [x.AccBalance.toLocaleString('en-US', { minimumFractionDigits: 2 })],
       Id: [x.Id],
     });
   }
