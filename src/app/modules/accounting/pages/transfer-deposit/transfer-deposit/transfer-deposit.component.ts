@@ -340,11 +340,9 @@ export class TransferDepositComponent implements OnInit, OnDestroy {
         ) {
           this.getReportToken();
         } else {
-          setTimeout(() => {
             location.reload();
-          }, 1000);
         }
-        //location.reload();
+
       });
   }
 
@@ -361,12 +359,10 @@ export class TransferDepositComponent implements OnInit, OnDestroy {
       .getReportToken(this.reportModel)
       .pipe(takeUntil(this.destroy$))
       .subscribe(
-        async (x) => {
-          await this.setIframe(x);
+         (x) => {
+           this.setIframe(x);
           this.spinner.hide();
-          setTimeout(() => {
-            location.reload();
-          }, 80000);
+          location.reload();
         },
         (err) => {
           this.spinner.hide();
@@ -390,5 +386,6 @@ export class TransferDepositComponent implements OnInit, OnDestroy {
   private setIframe = (x: any) => {
     var iFramePath = environment.reportUrl + 'id=' + x.id + '&token=' + x.token;
     window.open(iFramePath, '_blank');
+  
   };
 }
