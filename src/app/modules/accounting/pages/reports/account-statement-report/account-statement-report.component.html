@@ -11,7 +11,9 @@
       >
       <div class="col-md-3">
         <input
-          (focusout)="onChangeAccTypeCode($event)"
+        appOnlyNumber
+          (change)="onChangeAccTypeCode($event)"
+          (keydown)="onEnterAccTypeCodeHandler($event)" 
           type="text"
           class="form-control"
           id="CodeNumber"
@@ -50,6 +52,7 @@
           formControlName="OldAcNo"
           name="OldAcNo"
           (focusout)="onChangeOldAcNo($event)"
+          (keydown)="onEnterOldAcNoHandler($event)" 
         />
       </div>
     </div>

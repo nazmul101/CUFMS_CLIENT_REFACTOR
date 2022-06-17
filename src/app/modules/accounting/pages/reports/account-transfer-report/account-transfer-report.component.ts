@@ -25,8 +25,7 @@ import { MemberDetailsCode } from 'src/app/interfaces/loan-info-report';
   styleUrls: ['./account-transfer-report.component.css'],
 })
 export class AccountTransferReportComponent implements OnInit, OnDestroy {
-  public inputHelpData: LoanReceivedReportInputHelp =
-    new LoanReceivedReportInputHelp();
+  public inputHelpData: LoanReceivedReportInputHelp = new LoanReceivedReportInputHelp();
   private destroy$: Subject<void> = new Subject<void>();
   private reportModel: ReportCommonModel = new ReportCommonModel();
   public MemberDetailsList: MemberDetailsCode = new MemberDetailsCode();
@@ -94,14 +93,20 @@ export class AccountTransferReportComponent implements OnInit, OnDestroy {
       });
   }
 
+  // eneter key event
+  onEnterAccTypeCodeHandler(e: KeyboardEvent) {
+    if (e.keyCode != 13) return;
+    document.getElementById(`IssueFromDate`).focus();
+  }
+
   public getSelectedItemText(value: any, collection: IdDescription[]): string {
     let selected = collection.find((x) => x.Id == value);
     return selected.Description;
   }
 
   onChangeAccTypeCode(event: any) {
-    let AccTypeCodeId =
-      this.AccountTransferListForm.controls['AccTypeCode'].value;
+    let AccTypeCodeId = this.AccountTransferListForm.controls['AccTypeCode']
+      .value;
     console.log(AccTypeCodeId);
     if (AccTypeCodeId) {
       this.AccountTransferListForm.patchValue({
