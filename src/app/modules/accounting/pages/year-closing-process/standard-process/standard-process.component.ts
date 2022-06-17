@@ -202,17 +202,6 @@ export class StandardProcessComponent implements OnInit, OnDestroy {
 
   public setParameter1(): void {
     var fValue = this.setupForm.value;
-    // this.pService
-    //   .UpdateIntPostFlag(fValue.AccountTypeId)
-    //   .pipe(takeUntil(this.destroy$))
-    //   .subscribe(
-    //     (data) => {
-    //       //this.calculationStatusList = data;
-    //     },
-    //     (err) => {
-    //       this.spinner.hide();
-    //     }
-    //   );
 
     this.reportModel.Values = [];
 

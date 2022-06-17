@@ -170,7 +170,6 @@ export class MemberDepositQueryComponent implements OnInit, OnDestroy {
         if (!data.Success) {
           this.depositQueryForm.controls['MemberNo'].setValue('');
           alert(data.Message);
-          location.reload();
           return;
         }
         this.queryDataDetails = data;
