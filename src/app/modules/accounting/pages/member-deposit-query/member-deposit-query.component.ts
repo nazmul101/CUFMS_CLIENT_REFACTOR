@@ -6,12 +6,23 @@ import {
   FormGroup,
   Validators,
 } from '@angular/forms';
-import { Subject } from 'rxjs';
-import { ToastrService } from 'ngx-toastr';
+import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
+import { ActivatedRoute, Router } from '@angular/router';
+import { select, Store } from '@ngrx/store';
 import { NgxSpinnerService } from 'ngx-spinner';
+import { ToastrService } from 'ngx-toastr';
+import { Subject } from 'rxjs';
 import { takeUntil } from 'rxjs/operators';
 import { SelectListFilter } from 'src/app/filters/select-list-filter';
+import { UserInfo } from 'src/app/Models/Common.model';
+import {
+  ReportCommonModel,
+  ReportKeyValue,
+} from 'src/app/Models/report-common.model';
+import { getUserInfo } from 'src/app/selector/user.selectors';
 import { DepositQueryService } from 'src/app/services/deposit-query.service';
+import { ReportCommonService } from 'src/app/services/report-common.service';
+import { environment } from 'src/environments/environment';
 import {
   DepositQueryCreateModel,
   DepositQueryDataModel,
@@ -19,17 +30,6 @@ import {
   IDepositQueryTransactionModel,
   OldMemberViewModel,
 } from '../../models/deposit-query.model';
-import { UserInfo } from 'src/app/Models/Common.model';
-import { Store, select } from '@ngrx/store';
-import { getUserInfo } from 'src/app/selector/user.selectors';
-import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
-import { ReportCommonService } from 'src/app/services/report-common.service';
-import { ActivatedRoute, Router } from '@angular/router';
-import {
-  ReportCommonModel,
-  ReportKeyValue,
-} from 'src/app/Models/report-common.model';
-import { environment } from 'src/environments/environment';
 
 @Component({
   selector: 'app-member-deposit-query',
@@ -63,7 +63,7 @@ export class MemberDepositQueryComponent implements OnInit, OnDestroy {
     private route: ActivatedRoute,
     private router: Router
   ) {
-    this.reportModel.ReportName = 'rptCSDepositQueryTransaction';
+    this.reportModel.ReportName = '';
     this.reportModel.Values = [];
   }
 
@@ -314,11 +314,9 @@ export class MemberDepositQueryComponent implements OnInit, OnDestroy {
           this.inputHelpData.PrintFlag == 1 &&
           this.inputHelpData.PrintFOptFlag == 1
         ) {
-          this.getReportToken();
+          this.setParameter();
         } else {
-          setTimeout(() => {
-            location.reload();
-          }, 10000);
+          location.reload();
         }
       });
   }
@@ -329,33 +327,26 @@ export class MemberDepositQueryComponent implements OnInit, OnDestroy {
 
   public getReportToken = () => {
     this.spinner.show();
-    this.setParameter();
     this.displayIFrame = true;
     console.log(this.reportModel);
     this.aService
       .getReportToken(this.reportModel)
       .pipe(takeUntil(this.destroy$))
       .subscribe(
-        async (x) => {
-          await this.setIframe(x);
+        (x) => {
+          this.setIframe(x);
           this.spinner.hide();
-          setTimeout(() => {
-            location.reload();
-          }, 50000);
+          location.reload();
         },
         (err) => {
           this.spinner.hide();
         }
       );
   };
-  private setParameter(): void {
+  public setParameter(): void {
     var fValue = this.depositQueryForm.value;
     this.reportModel.Values = [];
-    if (this.PrintFlag == 1 && this.PrintFOptFlag == 1) {
-      this.reportModel.ReportName = 'CCULB_rptCSTransactionVchForDepositQuery';
-    } else {
-      this.reportModel.ReportName = 'rptCSDepositQueryTransaction';
-    }
+    this.reportModel.ReportName = 'CCULB_rptCSTransactionVchForDepositQuery';
     console.log('PushedVaalue:', fValue.MemberNo);
     this.reportModel.Values.push(
       new ReportKeyValue('MemberNo', fValue.MemberNo)
@@ -364,6 +355,25 @@ export class MemberDepositQueryComponent implements OnInit, OnDestroy {
       new ReportKeyValue('MemberName', this.queryDataDetails.MemberName)
     );
     this.reportModel.Values.push(new ReportKeyValue('VchNo', fValue.VoucherNo));
+
+    this.getReportToken();
+  }
+
+  public setParameter1(): void {
+    var fValue = this.depositQueryForm.value;
+    this.reportModel.Values = [];
+    this.reportModel.ReportName = 'rptCSDepositQueryTransaction';
+
+    console.log('PushedVaalue:', fValue.MemberNo);
+    this.reportModel.Values.push(
+      new ReportKeyValue('MemberNo', fValue.MemberNo)
+    );
+    this.reportModel.Values.push(
+      new ReportKeyValue('MemberName', this.queryDataDetails.MemberName)
+    );
+    this.reportModel.Values.push(new ReportKeyValue('VchNo', fValue.VoucherNo));
+
+    this.getReportToken();
   }
 
   private setIframe = (x: any) => {

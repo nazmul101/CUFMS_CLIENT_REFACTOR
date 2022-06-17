@@ -176,10 +176,10 @@ export class NewFixedDepositComponent implements OnInit, OnDestroy {
           this.fixedDepositForm.controls['AccountTypeCode'].setValue('');
           return;
         }
-        if (!data.HasMultipleAccount){
-          if(!this.UserData?.AutoVchflag){
+        if (!data.HasMultipleAccount) {
+          if (!this.UserData?.AutoVchflag) {
             document.getElementById(`VoucherNo`).focus();
-          }else{
+          } else {
             document.getElementById(`TransactionTypeCode`).focus();
           }
         }
@@ -212,7 +212,7 @@ export class NewFixedDepositComponent implements OnInit, OnDestroy {
     if (fValue.TransactionTypeCode == 48) {
       setTimeout(() => document.getElementById(`BankChequeNo`).focus(), 100);
       return;
-    }else{
+    } else {
       document.getElementById(`update`).focus();
     }
     fValue.MemRegNo = this.detailsData.MemRegNo;
@@ -316,7 +316,9 @@ export class NewFixedDepositComponent implements OnInit, OnDestroy {
       totalAmount += +x.TrnAmount;
     });
     this.detailsData.TotalAmount = totalAmount;
-    this.fixedDepositForm.controls['TotalAmount'].setValue(totalAmount);
+    this.fixedDepositForm.controls['TotalAmount'].setValue(
+      totalAmount.toLocaleString('en-US', { minimumFractionDigits: 2 })
+    );
   }
 
   private AddToDepositedAccount(x: IFixedDepositTransactionModel): FormGroup {
@@ -324,7 +326,9 @@ export class NewFixedDepositComponent implements OnInit, OnDestroy {
       GLAccNo: [x.GLAccNo],
       GLAccDesc: [x.GLAccDesc],
       PayTypeDes: [x.PayTypeDes],
-      TrnAmount: [x.TrnAmount],
+      TrnAmount: [
+        x.TrnAmount.toLocaleString('en-US', { minimumFractionDigits: 2 }),
+      ],
     });
   }
 
@@ -403,8 +407,6 @@ export class NewFixedDepositComponent implements OnInit, OnDestroy {
           this.spinner.hide();
         }
       );
-
-    // }
   };
   private setParameter(): void {
     var fValue = this.fixedDepositForm.value;
@@ -434,7 +436,6 @@ export class NewFixedDepositComponent implements OnInit, OnDestroy {
 
   private setIframe = (x: any) => {
     var iFramePath = environment.reportUrl + 'id=' + x.id + '&token=' + x.token;
-
     window.open(iFramePath, '_blank');
   };
 }

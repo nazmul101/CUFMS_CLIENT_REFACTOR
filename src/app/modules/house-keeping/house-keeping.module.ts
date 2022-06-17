@@ -67,6 +67,8 @@ import { ResetUnitDayEndConfirmationComponent } from './pages/reset-unit-day-end
 import { SmsConfigurationComponent } from './pages/sms-configuration/sms-configuration.component';
 import { DesignationCodeMaintenanceComponent } from './pages/designation-code-maintenance/designation-code-maintenance.component';
 import { BankCodeMaintenanceComponent } from './pages/bank-code-maintenance/bank-code-maintenance.component';
+import { OnlyNumberWithoutDecimalDirective } from './services/only-number-without-decimal.directive';
+import { OnlyNumberDirective } from './services/only-number.directive';
 
 @NgModule({
   declarations: [
@@ -130,6 +132,8 @@ import { BankCodeMaintenanceComponent } from './pages/bank-code-maintenance/bank
     SmsConfigurationComponent,
     DesignationCodeMaintenanceComponent,
     BankCodeMaintenanceComponent,
+    OnlyNumberDirective,
+    OnlyNumberWithoutDecimalDirective,
   ],
   imports: [
     CommonModule,
