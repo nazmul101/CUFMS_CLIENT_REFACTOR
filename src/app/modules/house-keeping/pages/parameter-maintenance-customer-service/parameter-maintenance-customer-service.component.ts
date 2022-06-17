@@ -305,6 +305,36 @@ export class ParameterMaintenanceCustomerServiceComponent implements OnInit {
       this.CustomerServiceForm.controls['AccTypeCode'].setValue('');
     }
   }
+  submitData() {
+    if (confirm('Are you sure you want to Insert information?')) {
+      if (this.CustomerServiceForm.value.AccType != '') {
+        this.spinner.show();
+        console.log('This is submit data', this.CustomerServiceForm.value);
+        this.houseKeepingService
+          .PerameterControlCustomerServiceSubmit(this.CustomerServiceForm.value)
+          .pipe(first())
+          .subscribe(
+            (x: any) => {
+              if (x == 1) {
+                this.spinner.hide();
+                alert('Data Submitted Successfully.!');
+              } else {
+                this.toastr.error("Error Data didn't updated!", 'Error');
+              }
+              this.spinner.show();
+              this.ngOnInit();
+              location.reload();
+              this.spinner.hide();
+            },
+            (err) => {
+              this.spinner.hide();
+            }
+          );
+      } else {
+        alert('Please Select An Account Type');
+      }
+    }
+  }
   updateData() {
     if (confirm('Are you sure you want to Update information?')) {
       if (this.CustomerServiceForm.value.AccType != '') {
@@ -359,10 +389,5 @@ export class ParameterMaintenanceCustomerServiceComponent implements OnInit {
   }
   exitPage() {
     this.router.navigate(['housekeeping/']);
-  }
-  submitData() {
-    if (this.CustomerServiceForm.value.AccTypeCode == '') {
-      alert('Please Select An Account Type!');
-    }
   }
 }

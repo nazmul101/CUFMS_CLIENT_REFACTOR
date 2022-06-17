@@ -453,33 +453,26 @@ export class PaymentTransactionWithdrawalComponent
       alert('Please fill all the required field!');
       return;
     }
-    if (this.availableAmount > this.ledgerBalance) {
-      alert('Insufficient Balance');
-    } else {
-      this.spinner.show();
-      var fValue = this.getFormValue();
-      this.pService
-        .Submit(fValue)
-        .pipe(takeUntil(this.destroy$))
-        .subscribe((data) => {
-          this.spinner.hide();
-          if (!data.Success) {
-            alert(data.Message);
-            return;
-          }
+    this.spinner.show();
+    var fValue = this.getFormValue();
+    this.pService
+      .Submit(fValue)
+      .pipe(takeUntil(this.destroy$))
+      .subscribe((data) => {
+        this.spinner.hide();
+        if (!data.Success) {
           alert(data.Message);
-          if (
-            this.viewData.PrintFlag == 1 &&
-            this.viewData.PrintFOptFlag == 1
-          ) {
-            this.getReportToken();
-          } else {
-            setTimeout(() => {
-              location.reload();
-            }, 1000);
-          }
-        });
-    }
+          return;
+        }
+        alert(data.Message);
+        if (this.viewData.PrintFlag == 1 && this.viewData.PrintFOptFlag == 1) {
+          this.getReportToken();
+        } else {
+          setTimeout(() => {
+            location.reload();
+          }, 1000);
+        }
+      });
   }
 
   onVoucherChange(): void {
