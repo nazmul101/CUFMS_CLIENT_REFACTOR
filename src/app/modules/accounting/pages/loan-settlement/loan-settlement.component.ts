@@ -213,20 +213,27 @@ export class LoanSettlementComponent implements OnInit, OnDestroy {
     this.pService
       .OnTransTypeChange(fValue)
       .pipe(takeUntil(this.destroy$))
-      .subscribe((data) => {
-        this.spinner.hide();
-        if (!data.Success) {
-          alert(data.Message);
-          this.loanSettlementForm.controls['TransactionTypeId'].setValue(0);
-          this.loanSettlementForm.controls['TransactionTypeCode'].setValue('');
-          return;
+      .subscribe(
+        (data) => {
+          this.spinner.hide();
+          if (!data.Success) {
+            alert(data.Message);
+            this.loanSettlementForm.controls['TransactionTypeId'].setValue(0);
+            this.loanSettlementForm.controls['TransactionTypeCode'].setValue(
+              ''
+            );
+            return;
+          }
+          this.accountDetailsData.CalInterestAmt =
+            data.DepositTransactions[1].TrnAmount.toString();
+          this.detailsData.DepositTransactions = data.DepositTransactions;
+          this.ReloadRepositList(data.DepositTransactions);
+          setTimeout(() => document.getElementById(`TrnAmount`).focus(), 100);
+        },
+        (err) => {
+          this.spinner.hide();
         }
-        this.accountDetailsData.CalInterestAmt =
-          data.DepositTransactions[1].TrnAmount.toString();
-        this.detailsData.DepositTransactions = data.DepositTransactions;
-        this.ReloadRepositList(data.DepositTransactions);
-        setTimeout(() => document.getElementById(`TrnAmount`).focus(), 100);
-      });
+      );
   }
 
   onAccountNoSelect(value: string): void {
@@ -289,13 +296,13 @@ export class LoanSettlementComponent implements OnInit, OnDestroy {
   }
 
   onAmountChange(i: number, x: FormGroup): void {
-    console.log("this is I", i)
-    if(i==1){
+    console.log('this is I', i);
+    if (i == 1) {
       document.getElementById(`update`).focus();
-    }else{
+    } else {
       document.getElementById(`update`).focus();
     }
-    
+
     var fValue = this.getFormValue() as LoanSettlementCreateModel;
     fValue.AccountDetails = this.accountDetailsData;
     var item = x.value as ILoanSettlementTransactionModel;
@@ -312,9 +319,6 @@ export class LoanSettlementComponent implements OnInit, OnDestroy {
         if (r.Success) {
           this.detailsData.DepositTransactions = r.DepositTransactions;
           this.ReloadRepositList(r.DepositTransactions);
-          
-            
-        
         } else {
           fValue.DepositedAccountList[i].TrnAmount = 0;
           this.ReloadRepositList(fValue.DepositedAccountList);
