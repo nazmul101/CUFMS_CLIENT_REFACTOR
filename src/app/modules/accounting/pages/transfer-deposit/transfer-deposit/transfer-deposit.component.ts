@@ -73,6 +73,7 @@ export class TransferDepositComponent implements OnInit, OnDestroy {
     });
     this.initializeForm();
     this.getInputHelp();
+    document.getElementById('memberno').focus();
   }
 
   ngOnDestroy(): void {
@@ -233,22 +234,39 @@ export class TransferDepositComponent implements OnInit, OnDestroy {
         if (r.Success) {
           this.detailsData.DepositTransactions = r.DepositTransactions;
           this.ReloadRepositList(r.DepositTransactions);
-            console.log("this is I", i)
-          if(i==0){
+          setTimeout(
+            () =>document.getElementById(`TrnAmount${i}`).focus(),100)
+        } else {
+          alert(r.Message);
+        }
+      });
+  }
+
+  onAmountEnterEvent(e: KeyboardEvent,i: number, x: FormGroup): void {
+    if (e.keyCode != 13) return;
+    var item = x.value as ITransferDepositTransactionModel;
+    this.detailsData.DepositTransactions[i].Selected = true;
+    this.detailsData.DepositTransactions[i].TrnAmount = item.TrnAmount;
+    console.log(this.detailsData);
+    this.pService
+      .onAmountChange(this.detailsData)
+      .pipe(takeUntil(this.destroy$))
+      .subscribe((r) => {
+        if (r.Success) {
+          this.detailsData.DepositTransactions = r.DepositTransactions;
+          this.ReloadRepositList(r.DepositTransactions);
+          if(this.detailsData.DepositTransactions.length-1!=i){
             setTimeout(
-              () => document.getElementById(`TrnAmount${1}`).focus(),
-              100
-            );
-         
-          }else if(i==1){
-            document.getElementById(`update`).focus()
-    
+              () =>document.getElementById(`TrnAmount${i+1}`).focus(),10)
+          }else{
+            document.getElementById(`update`).focus();
           }
         } else {
           alert(r.Message);
         }
       });
   }
+
 
   public addItem(x: ITransferDepositTransactionModel): void {
     this.DepositedAccountList = this.cashDepositForm.get(
@@ -276,7 +294,9 @@ export class TransferDepositComponent implements OnInit, OnDestroy {
       totalAmount += x.TrnAmount;
     });
     this.detailsData.TotalAmount = totalAmount;
-    this.cashDepositForm.controls['TotalAmount'].setValue(totalAmount);
+    this.cashDepositForm.controls['TotalAmount'].setValue(
+      totalAmount.toLocaleString('en-US', { minimumFractionDigits: 2 })
+    );
   }
 
   private AddToDepositedAccount(
@@ -286,7 +306,9 @@ export class TransferDepositComponent implements OnInit, OnDestroy {
       GLAccNo: [x.GLAccNo],
       GLAccDesc: [x.GLAccDesc],
       PayTypeDes: [x.PayTypeDes],
-      TrnAmount: [x.TrnAmount],
+      TrnAmount: [
+        x.TrnAmount.toLocaleString('en-US', { minimumFractionDigits: 2 }),
+      ],
       MarkRecord: [x.MarkRecord],
     });
   }

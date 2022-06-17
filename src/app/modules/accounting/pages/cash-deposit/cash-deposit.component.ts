@@ -314,7 +314,7 @@ export class CashDepositComponent implements OnInit, OnDestroy {
     return this.fb.group({
       GLAccNo: [x.GLAccNo],
       GLAccDesc: [x.GLAccDesc],
-      TrnAmount: [x.TrnAmount],
+      TrnAmount: [x.TrnAmount.toLocaleString('en-US', { minimumFractionDigits: 2 })],
       AccType: [x.AccType],
       AccNo: [x.AccNo],
       AccBalance: [x.AccBalance.toLocaleString('en-US', { minimumFractionDigits: 2 })],

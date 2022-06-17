@@ -40,16 +40,14 @@ import {
 })
 export class AccountStatementReportComponent implements OnInit, OnDestroy {
   module: string = '1';
-  public inputHelpData: LoanReceivedReportInputHelp =
-    new LoanReceivedReportInputHelp();
+  public inputHelpData: LoanReceivedReportInputHelp = new LoanReceivedReportInputHelp();
   public inputHelpAccNoDetails: AccNoDetails = new AccNoDetails();
   UserData: UserInfo;
   public accTypeClassData: AccClassDetails = new AccClassDetails();
   private destroy$: Subject<void> = new Subject<void>();
   private reportModel: ReportCommonModel = new ReportCommonModel();
   public MemberDetailsList: MemberDetailsCode = new MemberDetailsCode();
-  public MemberDetailsListByOldAcNo: MemberDetailsCodeByOldAcNo =
-    new MemberDetailsCodeByOldAcNo();
+  public MemberDetailsListByOldAcNo: MemberDetailsCodeByOldAcNo = new MemberDetailsCodeByOldAcNo();
   iFrameUrl: SafeResourceUrl;
   displayIFrame = false;
 
@@ -414,6 +412,16 @@ export class AccountStatementReportComponent implements OnInit, OnDestroy {
     this.displayTabularData = true;
   }
 
+  // enter key events
+  onEnterAccTypeCodeHandler(e: KeyboardEvent) {
+    if (e.keyCode != 13) return;
+    document.getElementById(`OldAcNo`).focus();
+  }
+  onEnterOldAcNoHandler(e: KeyboardEvent) {
+    if (e.keyCode != 13) return;
+    document.getElementById(`MemNo`).focus();
+  }
+
   onChangeAccTypeCode(event: any) {
     let AccTypeCodeId = this.AccountStatementForm.controls['AccTypeCode'].value;
     console.log(AccTypeCodeId);
@@ -429,6 +437,7 @@ export class AccountStatementReportComponent implements OnInit, OnDestroy {
         AccNo: '',
       });
     }
+    document.getElementById(`OldAcNo`).focus();
   }
   public getSelectedItemIDAccType(
     value: any,
@@ -458,6 +467,7 @@ export class AccountStatementReportComponent implements OnInit, OnDestroy {
         AccNo: '',
       });
     }
+    document.getElementById(`OldAcNo`).focus();
   }
 
   public getSelectedItemText(value: any, collection: IdDescription[]): string {
