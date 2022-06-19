@@ -2,6 +2,7 @@
 export interface ApiResponse{
     Success:boolean;
     Message:string;
+    VoucherNo:string;
 }
 
 export interface MemberCreateResponse{

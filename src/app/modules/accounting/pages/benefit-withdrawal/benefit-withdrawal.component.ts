@@ -269,7 +269,6 @@ export class BenefitWithdrawalComponent implements OnInit, OnDestroy {
         if (!data.Success) {
           alert(data.Message);
           this.interestWithdrawalForm.controls['MemberNo'].setValue('');
-          location.reload();
           return;
         }
         this.detailsData = data;
@@ -525,10 +524,10 @@ export class BenefitWithdrawalComponent implements OnInit, OnDestroy {
         if (this.PrintFlag == 1 && this.PrintFOptionFlag == 1) {
           this.getReportToken();
         }
-
-        setTimeout(() => {
-          //location.reload();
-        }, 3000);
+        else
+        {
+          location.reload();
+        }
       });
   }
 
@@ -561,6 +560,7 @@ export class BenefitWithdrawalComponent implements OnInit, OnDestroy {
         (x) => {
           this.setIframe(x);
           this.spinner.hide();
+          location.reload();
         },
         (err) => {
           this.spinner.hide();
@@ -570,7 +570,7 @@ export class BenefitWithdrawalComponent implements OnInit, OnDestroy {
   private setParameter(): void {
     var fValue = this.interestWithdrawalForm.value;
     this.reportModel.Values = [];
-
+    this.reportModel.ReportName ='CCULB_rptCSContraTransactionVchIntWithdrawal';
     this.reportModel.Values.push(
       new ReportKeyValue('transType', this.TransactionType)
     );

@@ -186,6 +186,7 @@ export class PaymentTransactionWithdrawalComponent
       .pipe(takeUntil(this.destroy$))
       .subscribe((data) => {
         this.viewData = data;
+        console.log('Flag Value All--->', this.viewData);
         data.Transactions.forEach((x) => {
           this.addItem(x);
         });
@@ -453,33 +454,24 @@ export class PaymentTransactionWithdrawalComponent
       alert('Please fill all the required field!');
       return;
     }
-    if (this.availableAmount > this.ledgerBalance) {
-      alert('Insufficient Balance');
-    } else {
-      this.spinner.show();
-      var fValue = this.getFormValue();
-      this.pService
-        .Submit(fValue)
-        .pipe(takeUntil(this.destroy$))
-        .subscribe((data) => {
-          this.spinner.hide();
-          if (!data.Success) {
-            alert(data.Message);
-            return;
-          }
+    this.spinner.show();
+    var fValue = this.getFormValue();
+    this.pService
+      .Submit(fValue)
+      .pipe(takeUntil(this.destroy$))
+      .subscribe((data) => {
+        this.spinner.hide();
+        if (!data.Success) {
           alert(data.Message);
-          if (
-            this.viewData.PrintFlag == 1 &&
-            this.viewData.PrintFOptFlag == 1
-          ) {
-            this.getReportToken();
-          } else {
-            setTimeout(() => {
-              location.reload();
-            }, 1000);
-          }
-        });
-    }
+          return;
+        }
+        alert(data.Message);
+        if (this.viewData.PrintFlag == 1 && this.viewData.PrintFOptFlag == 1) {
+          this.getReportToken();
+        } else {
+          location.reload();
+        }
+      });
   }
 
   onVoucherChange(): void {
@@ -565,12 +557,10 @@ export class PaymentTransactionWithdrawalComponent
       .getReportToken(this.reportModel)
       .pipe(takeUntil(this.destroy$))
       .subscribe(
-        async (x) => {
-          await this.setIframe(x);
+        (x) => {
+          this.setIframe(x);
           this.spinner.hide();
-          setTimeout(() => {
-            location.reload();
-          }, 10000);
+          location.reload();
         },
         (err) => {
           this.spinner.hide();

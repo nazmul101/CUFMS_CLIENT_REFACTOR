@@ -70,13 +70,14 @@ export class AccountToAccountBalanceTransferComponent implements OnInit {
       .pipe(select(getCommonData))
       .subscribe((cData: IApplicationCommonModel) => {
         this.commonData = cData;
-        console.log(cData);
+        console.log("Alll Load Dat",cData);
         this.AccountBalanceTransfer.controls['FromLastOpenDate'].setValue(
           this.commonData?.ProcessDate
         );
         this.AccountBalanceTransfer.controls['ToLastOpenDate'].setValue(
           this.commonData?.ProcessDate
         );
+       
       });
   }
   getAccountTypeList = () => {
@@ -310,6 +311,7 @@ export class AccountToAccountBalanceTransferComponent implements OnInit {
         (x) => {
           this.setIframe(x);
           this.spinner.hide();
+          location.reload();
         },
         (err) => {
           this.spinner.hide();
