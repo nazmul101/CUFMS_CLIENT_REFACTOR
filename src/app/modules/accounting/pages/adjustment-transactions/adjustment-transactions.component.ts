@@ -204,11 +204,6 @@ export class AdjustmentTransactionsComponent implements OnInit, OnDestroy {
         }
         if (!data.Success) {
           alert(data.Message);
-          this.adjustmentForm.controls['MemberNo'].setValue(
-            ''
-          );
-          document.getElementById(`MemberNo`).focus();
-          
         }
       });
   }
@@ -523,11 +518,11 @@ export class AdjustmentTransactionsComponent implements OnInit, OnDestroy {
             this.DepositedVoucher = data.VoucherNo;
             return;
           }
-
+          alert(data.Message);
           if (this.PrintFlag == 1 && this.PrintFOptFlag == 1) {
             this.getReportToken();
           } else {
-            alert(data.Message);
+            location.reload();
           }
         },
         (err) => {
@@ -554,11 +549,11 @@ export class AdjustmentTransactionsComponent implements OnInit, OnDestroy {
             alert(data.Message);
             return;
           }
-
+          alert(data.Message);
           if (this.PrintFlag == 1 && this.PrintFOptFlag == 1) {
             this.getReportToken();
           } else {
-            alert(data.Message);
+            location.reload();
           }
         },
         (err) => {
@@ -599,12 +594,11 @@ export class AdjustmentTransactionsComponent implements OnInit, OnDestroy {
       .getReportToken(this.reportModel)
       .pipe(takeUntil(this.destroy$))
       .subscribe(
-        async (x) => {
-         await this.setIframe(x);
-          this.spinner.hide();
-          setTimeout(() => {
+         (x) => {
+           this.setIframe(x);
+           this.spinner.hide();
             location.reload();
-          }, 10000);
+
         },
         (err) => {
           this.spinner.hide();

@@ -21,7 +21,9 @@
       <label class="col-md-3 col-form-label">All - Account Type</label>
       <div class="col-md-3">
         <input
-          (focusout)="onChangeAccTypeCode($event)"
+          appOnlyNumber
+          (change)="onChangeAccTypeCode($event)"
+          (keydown)="onEnterAccTypeCodeHandler($event)"
           type="text"
           class="form-control"
           id="CodeNumber"
@@ -32,7 +34,9 @@
 
       <div class="col-md-5">
         <select
-          [attr.disabled]="AccountTransferListForm.value.IsAllAccType ? '' : null"
+          [attr.disabled]="
+            AccountTransferListForm.value.IsAllAccType ? '' : null
+          "
           class="form-control pt-0"
           formControlName="AccType"
           (change)="onChangeAccType($event)"
@@ -52,7 +56,7 @@
       <label class="col-md-4 col-form-label">From date:</label>
       <div class="col-md-3">
         <input
-          id="dateFormat"
+          id="IssueFromDate"
           type="text"
           class="form-control"
           bsDatepicker

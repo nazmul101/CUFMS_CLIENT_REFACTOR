@@ -32,7 +32,9 @@
 
       <div class="col-md-5">
         <select
-          [attr.disabled]="ReceivedPaymentRegisterByUnitForm.value.IsAllBranch ? '' : null"
+          [attr.disabled]="
+            ReceivedPaymentRegisterByUnitForm.value.IsAllBranch ? '' : null
+          "
           class="form-control pt-0"
           formControlName="Branch"
           (change)="onChangeBranch($event)"
@@ -64,7 +66,8 @@
       <label class="col-md-3 col-form-label">All - User Id.</label>
       <div class="col-md-3">
         <input
-          (focusout)="onChangeTellerCode($event)"
+          appOnlyNumber
+          (change)="onChangeTellerCode($event)"
           type="text"
           class="form-control"
           id="CodeNumber"
@@ -75,7 +78,9 @@
 
       <div class="col-md-5">
         <select
-          [attr.disabled]="ReceivedPaymentRegisterByUnitForm.value.IsAllTeller ? '' : null"
+          [attr.disabled]="
+            ReceivedPaymentRegisterByUnitForm.value.IsAllTeller ? '' : null
+          "
           class="form-control pt-0"
           formControlName="Teller"
           (change)="onChangeTeller($event)"
@@ -107,7 +112,8 @@
       <label class="col-md-3 col-form-label">All - Trn.Type</label>
       <div class="col-md-3">
         <input
-          (focusout)="onChangeTrnCode($event)"
+          appOnlyNumber
+          (change)="onChangeTrnCode($event)"
           type="text"
           class="form-control"
           id="TrnCodeNumber"
@@ -118,7 +124,9 @@
 
       <div class="col-md-5">
         <select
-          [attr.disabled]="ReceivedPaymentRegisterByUnitForm.value.IsAllTrn ? '' : null"
+          [attr.disabled]="
+            ReceivedPaymentRegisterByUnitForm.value.IsAllTrn ? '' : null
+          "
           disabled="IsTrnDisabled"
           class="form-control pt-0"
           formControlName="Trn"
@@ -213,7 +221,7 @@
     </div>
 
     <div class="buttons">
-      <button class="btn btn-success" (click)="getReportToken()">
+      <button type="button" class="btn btn-success" (click)="getReportToken()">
         Preview/Print
       </button>
     </div>

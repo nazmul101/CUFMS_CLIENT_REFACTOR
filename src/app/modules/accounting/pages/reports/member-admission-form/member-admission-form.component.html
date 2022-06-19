@@ -5,6 +5,7 @@
       <label class="col-md-2 col-form-label">Member [From ] </label>
       <div class="col-md-2">
         <input
+          appOnlyNumber
           type="text"
           class="form-control"
           id="MemberFrom"
@@ -34,6 +35,7 @@
       <label class="col-md-2 col-form-label">Member [To ] </label>
       <div class="col-md-2">
         <input
+          appOnlyNumber
           type="text"
           class="form-control"
           id="MemberTo"
@@ -63,9 +65,8 @@
       <button class="btn btn-success" (click)="getReportToken()">
         Preview
       </button>
-    
-        <button class="btn btn-danger" (click)="exitPage()">Exit</button>
-      
+
+      <button class="btn btn-danger" (click)="exitPage()">Exit</button>
     </div>
   </form>
 </app-accounting-wrapper>

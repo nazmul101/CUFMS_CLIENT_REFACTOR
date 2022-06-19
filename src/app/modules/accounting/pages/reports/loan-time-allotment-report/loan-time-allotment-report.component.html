@@ -1,8 +1,5 @@
 <app-accounting-wrapper>
-  <form
-    [formGroup]="LoanTimeAllotmentForm"
-    class="mx-auto border col-md-7"
-  >
+  <form [formGroup]="LoanTimeAllotmentForm" class="mx-auto border col-md-7">
     <p class="bg-dark title">Loan Time Allotment Report</p>
 
     <div class="form-group row">
@@ -11,6 +8,7 @@
       >
       <div class="col-md-3">
         <input
+          appOnlyNumber
           (focusout)="onChangeAccTypeCode($event)"
           type="text"
           class="form-control"
@@ -54,6 +52,7 @@
 
       <div class="col-md-3">
         <input
+          appOnlyNumber
           (focusout)="onChangeMemNo($event)"
           type="text"
           class="form-control"
@@ -109,5 +108,4 @@
       </button>
     </div>
   </form>
-
 </app-accounting-wrapper>

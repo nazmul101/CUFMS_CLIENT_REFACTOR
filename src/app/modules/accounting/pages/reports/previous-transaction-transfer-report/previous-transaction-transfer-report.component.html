@@ -1,8 +1,5 @@
 <app-accounting-wrapper>
-  <form
-    [formGroup]="PrevTransTransferListForm"
-    class="mx-auto border col-md-7"
-  >
+  <form [formGroup]="PrevTransTransferListForm" class="mx-auto border col-md-7">
     <p class="bg-dark title">Transaction Transfer Report</p>
 
     <div class="form-group row">
@@ -21,7 +18,8 @@
       <label class="col-md-3 col-form-label">All - User Id.</label>
       <div class="col-md-3">
         <input
-          (focusout)="onChangeTellerCode($event)"
+          appOnlyNumber
+          (change)="onChangeTellerCode($event)"
           type="text"
           class="form-control"
           id="CodeNumber"
@@ -32,7 +30,9 @@
 
       <div class="col-md-5">
         <select
-          [attr.disabled]="PrevTransTransferListForm.value.IsAllTeller ? '' : null"
+          [attr.disabled]="
+            PrevTransTransferListForm.value.IsAllTeller ? '' : null
+          "
           class="form-control pt-0"
           formControlName="Teller"
           (change)="onChangeTeller($event)"
@@ -78,10 +78,9 @@
     </div>
 
     <div class="buttons mb-2">
-      <button class="btn btn-success" (click)="getReportToken()">
+      <button type="button" class="btn btn-success" (click)="getReportToken()">
         Preview/Print
       </button>
     </div>
   </form>
-
 </app-accounting-wrapper>

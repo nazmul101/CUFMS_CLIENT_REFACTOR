@@ -363,6 +363,12 @@ export class HouseKeepingService {
       createUrl(`HouseKeeping/ParameterMaintenanceCustomerService/GetEnumData`)
     );
   }
+  public PerameterControlCustomerServiceSubmit(data: any) {
+    return this.httpClient.post(
+      createUrl(`HouseKeeping/ParameterMaintenanceCustomerService/SubmitData`),
+      data
+    );
+  }
   public PerameterControlCustomerServiceUpdate(data: any) {
     return this.httpClient.post(
       createUrl(`HouseKeeping/ParameterMaintenanceCustomerService/UpdateData`),
@@ -565,9 +571,7 @@ export class HouseKeepingService {
 
   public getDesignationCode() {
     return this.httpClient.get(
-      createUrl(
-        `HouseKeeping/DesignationCode/GetAll`
-      )
+      createUrl(`HouseKeeping/DesignationCode/GetAll`)
     );
   }
 
@@ -579,14 +583,10 @@ export class HouseKeepingService {
   }
 
   public getBankCode() {
-    return this.httpClient.get(
-      createUrl(
-        `HouseKeeping/BankCode/GetAll`
-      )
-    );
+    return this.httpClient.get(createUrl(`HouseKeeping/BankCode/GetAll`));
   }
 
-  public InserBankData(data){
+  public InserBankData(data) {
     return this.httpClient.post(
       createUrl(`HouseKeeping/BankCode/Insert`),
       data

@@ -51,6 +51,7 @@ export class MemberDepositQueryComponent implements OnInit, OnDestroy {
   public isDisabled: boolean = false;
   public PrintFlag: any;
   public PrintFOptFlag: any;
+  VoucherNo:any;
 
   constructor(
     private fb: FormBuilder,
@@ -170,7 +171,6 @@ export class MemberDepositQueryComponent implements OnInit, OnDestroy {
         if (!data.Success) {
           this.depositQueryForm.controls['MemberNo'].setValue('');
           alert(data.Message);
-
           return;
         }
         this.queryDataDetails = data;
@@ -362,6 +362,7 @@ export class MemberDepositQueryComponent implements OnInit, OnDestroy {
       .pipe(takeUntil(this.destroy$))
       .subscribe((data) => {
         this.spinner.hide();
+        this.VoucherNo=data.VoucherNo;
         if (!data.Success) {
           alert(data.Message);
           return;
@@ -416,7 +417,15 @@ export class MemberDepositQueryComponent implements OnInit, OnDestroy {
     this.reportModel.Values.push(
       new ReportKeyValue('MemberName', this.queryDataDetails.MemberName)
     );
-    this.reportModel.Values.push(new ReportKeyValue('VchNo', fValue.VoucherNo));
+    if(this.UserData?.AutoVchflag)
+    {
+      this.reportModel.Values.push(new ReportKeyValue('VchNo', this.VoucherNo));
+    }
+    else
+    {
+      this.reportModel.Values.push(new ReportKeyValue('VchNo', fValue.VoucherNo));
+    }
+
 
     this.getReportToken();
   }
@@ -433,7 +442,14 @@ export class MemberDepositQueryComponent implements OnInit, OnDestroy {
     this.reportModel.Values.push(
       new ReportKeyValue('MemberName', this.queryDataDetails.MemberName)
     );
-    this.reportModel.Values.push(new ReportKeyValue('VchNo', fValue.VoucherNo));
+    if(this.UserData?.AutoVchflag)
+    {
+      this.reportModel.Values.push(new ReportKeyValue('VchNo', this.VoucherNo));
+    }
+    else
+    {
+      this.reportModel.Values.push(new ReportKeyValue('VchNo', fValue.VoucherNo));
+    }
 
     this.getReportToken();
   }

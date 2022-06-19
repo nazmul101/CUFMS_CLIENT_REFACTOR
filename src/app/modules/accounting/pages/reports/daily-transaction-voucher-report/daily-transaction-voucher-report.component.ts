@@ -34,8 +34,7 @@ import {
   styleUrls: ['./daily-transaction-voucher-report.component.css'],
 })
 export class DailyTransactionVoucherReportComponent implements OnInit {
-  public inputHelpData: LoanReceivedReportInputHelp =
-    new LoanReceivedReportInputHelp();
+  public inputHelpData: LoanReceivedReportInputHelp = new LoanReceivedReportInputHelp();
   public;
   public inputHelpData2: JournalReportInputHelp = new JournalReportInputHelp();
   UserData: UserInfo;
@@ -51,10 +50,8 @@ export class DailyTransactionVoucherReportComponent implements OnInit {
 
   GLTransactionVchForm: FormGroup;
 
-  GetInputHelpData: DailyGLTransactionVchReportPageLoadModel =
-    new DailyGLTransactionVchReportPageLoadModel();
-  VchInfo: DailyGLTransactionVchReportVchInfoModel =
-    new DailyGLTransactionVchReportVchInfoModel();
+  GetInputHelpData: DailyGLTransactionVchReportPageLoadModel = new DailyGLTransactionVchReportPageLoadModel();
+  VchInfo: DailyGLTransactionVchReportVchInfoModel = new DailyGLTransactionVchReportVchInfoModel();
   constructor(
     private spinner: NgxSpinnerService,
     private sanitizer: DomSanitizer,
@@ -93,6 +90,12 @@ export class DailyTransactionVoucherReportComponent implements OnInit {
           this.GetInputHelpData.ProcessDate
         );
       });
+  }
+
+  // enter key event
+  onEnterProcessDateHandler(e: KeyboardEvent) {
+    if (e.keyCode != 13) return;
+    document.getElementById(`VoucherNo`).focus();
   }
 
   // Date change event

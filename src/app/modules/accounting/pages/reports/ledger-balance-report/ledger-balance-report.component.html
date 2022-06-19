@@ -24,6 +24,7 @@
       <label class="col-md-4 col-form-label">A/C Type<span class="text-danger">*</span></label>
       <div class="col-md-3">
         <input
+        appOnlyNumber
           (focusout)="onChangeAccTypeCode($event)"
           type="text"
           class="form-control"
@@ -66,6 +67,7 @@
       <label class="col-md-3 col-form-label">All Collector Code</label>
       <div class="col-md-3">
         <input
+        appOnlyNumber
           (focusout)="onChangeCollectorCode($event)"
           type="text"
           class="form-control"
@@ -109,6 +111,7 @@
       <label class="col-md-3 col-form-label">All Group Name</label>
       <div class="col-md-3">
         <input
+        appOnlyNumber
           (focusout)="onChangeGroupCode($event)"
           type="text"
           class="form-control"

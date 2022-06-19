@@ -21,6 +21,7 @@
       <label class="col-md-3 col-form-label">All Account Type</label>
       <div class="col-md-3">
         <input
+          appOnlyNumber
           type="text"
           class="form-control"
           id="AccTypeCode"
@@ -64,6 +65,7 @@
       <label class="col-md-3 col-form-label"> All Member No</label>
       <div class="col-md-3">
         <input
+          appOnlyNumber
           disabled="IsMemberTypeDisabled"
           type="text"
           class="form-control"
@@ -76,6 +78,7 @@
       <label class="col-md-2 col-form-label"> To </label>
       <div class="col-md-3">
         <input
+          appOnlyNumber
           disabled="IsMemberTypeDisabled"
           type="text"
           class="form-control"
@@ -101,10 +104,12 @@
       <label class="col-md-3 col-form-label">All Collector Code</label>
       <div class="col-md-3">
         <input
+          appOnlyNumber
           type="text"
           class="form-control"
           formControlName="CollectorTypeCode"
           name="CollectorTypeCode"
+          (change)="CollectorCode()"
         />
       </div>
 
@@ -113,6 +118,7 @@
           disabled="IsCollectorTypeDisabled"
           class="form-control"
           formControlName="CollectorDDL"
+          (change)="CollectorDDL()"
         >
           <option value="0">-Select-</option>
           <option
@@ -140,10 +146,12 @@
       <label class="col-md-3 col-form-label">All Group No</label>
       <div class="col-md-3">
         <input
+          appOnlyNumber
           type="text"
           class="form-control"
           formControlName="GroupTypeCode"
           name="GroupTypeCode"
+          (change)="GroupCode()"
         />
       </div>
 
@@ -152,6 +160,7 @@
           disabled="IsGroupTypeDisabled"
           class="form-control"
           formControlName="GroupDDL"
+          (change)="GroupCodeDDL()"
         >
           <option value="0">-Select-</option>
           <option
@@ -179,10 +188,12 @@
       <label class="col-md-3 col-form-label">All User Id No</label>
       <div class="col-md-3">
         <input
+          appOnlyNumber
           type="text"
           class="form-control"
           formControlName="UserTypeCode"
           name="UserTypeCode"
+          (change)="UserCode()"
         />
       </div>
 
@@ -191,6 +202,7 @@
           disabled="IsUserTypeDisabled"
           class="form-control"
           formControlName="UserDDL"
+          (change)="UserCodeDDL()"
         >
           <option value="0">-Select-</option>
           <option
@@ -218,10 +230,12 @@
       <label class="col-md-3 col-form-label">All Loan Purpose</label>
       <div class="col-md-3">
         <input
+          appOnlyNumber
           type="text"
           class="form-control"
           formControlName="LoanTypeCode"
           name="AccTypeCode"
+          (change)="LoanCode()"
         />
       </div>
 
@@ -230,6 +244,7 @@
           disabled="IsLoanTypeDisabled"
           class="form-control"
           formControlName="LoanDDL"
+          (change)="LoanCodeDDL()"
         >
           <option value="0">-Select-</option>
           <option

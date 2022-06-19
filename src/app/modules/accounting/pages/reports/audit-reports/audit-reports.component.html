@@ -154,12 +154,13 @@
       <label class="col-md-3 col-form-label"> All User Id</label>
       <div class="col-md-3">
         <input
+          appOnlyNumber
           type="text"
           class="form-control"
           id="AllUserTypeCode"
           formControlName="AllUserTypeCode"
           name="AllUserTypeCode"
-          (focusout)="UserCodeInputField()"
+          (change)="UserCodeInputField()"
         />
       </div>
 
@@ -302,15 +303,15 @@
     </div>
 
     <div class="buttons">
-        <button
-          type="button"
-          class="btn btn-success"
-          id="printBtn"
-          (click)="getReportToken()"
-        >
-          Print
-        </button>
-        <!-- 
+      <button
+        type="button"
+        class="btn btn-success"
+        id="printBtn"
+        (click)="getReportToken()"
+      >
+        Print
+      </button>
+      <!-- 
                 <button  type="button" class="btn btn-danger"  (click)="exitPage()">
                     Exit
                   </button> -->

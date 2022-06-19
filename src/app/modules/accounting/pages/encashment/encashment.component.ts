@@ -472,9 +472,8 @@ export class EncashmentComponent implements OnInit {
         ) {
           this.getReportToken();
         } else {
-          setTimeout(() => {
             location.reload();
-          }, 3000);
+
         }
       });
   }
@@ -507,12 +506,11 @@ export class EncashmentComponent implements OnInit {
       .getReportToken(this.reportModel)
       .pipe(takeUntil(this.destroy$))
       .subscribe(
-        async (x) => {
-          await this.setIframe(x);
+         (x) => {
+           this.setIframe(x);
           this.spinner.hide();
-          setTimeout(() => {
             location.reload();
-          }, 10000);
+
         },
         (err) => {
           this.spinner.hide();

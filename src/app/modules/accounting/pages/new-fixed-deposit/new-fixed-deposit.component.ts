@@ -49,6 +49,7 @@ export class NewFixedDepositComponent implements OnInit, OnDestroy {
   displayIFrame = false;
   PrintFlag: any;
   PrintFOptionFlag: any;
+  VoucherNo:any;
   constructor(
     private fb: FormBuilder,
     private toaster: ToastrService,
@@ -375,7 +376,10 @@ export class NewFixedDepositComponent implements OnInit, OnDestroy {
       .SubmitDeposit(fValue)
       .pipe(takeUntil(this.destroy$))
       .subscribe((data) => {
+        console.log()
         this.spinner.hide();
+        this.VoucherNo=data.VoucherNo;
+        console.log("Voucherrrrr--->:",this.VoucherNo)
         if (!data.Success) {
           alert(data.Message);
           return;
@@ -428,8 +432,14 @@ export class NewFixedDepositComponent implements OnInit, OnDestroy {
     } else if (fValue.TransactionTypeCode == '48') {
       this.reportModel.Values.push(new ReportKeyValue('tranType', 'CASH BANK'));
     }
+if(this.UserData?.AutoVchflag)
+{
+  this.reportModel.Values.push(new ReportKeyValue('VchNo', this.VoucherNo));
+}
+else{
+  this.reportModel.Values.push(new ReportKeyValue('VchNo', fValue.VoucherNo));
+}
 
-    this.reportModel.Values.push(new ReportKeyValue('VchNo', fValue.VoucherNo));
 
     console.log(this.reportModel.Values);
   }

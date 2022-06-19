@@ -9,6 +9,7 @@
       <label class="col-md-3 col-form-label">Member Type :</label>
       <div class="col-md-4">
         <input
+          (keydown)="onEnterMemberTypeHandler($event)"
           type="text"
           class="form-control"
           id="CodeNumber"
@@ -37,6 +38,7 @@
       <label class="col-md-3 col-form-label">Member No.From:</label>
       <div class="col-md-4">
         <input
+          (keydown)="onEnterMemberNoFromHandler($event)"
           type="text"
           class="form-control"
           id="MemberNoFrom"
@@ -70,12 +72,10 @@
         />
       </div>
     </div>
-
     <div class="buttons mb-2">
-      <button class="btn btn-success" (click)="getReportToken()">
+      <button type="button" class="btn btn-success" (click)="getReportToken()">
         Preview/Print
       </button>
     </div>
   </form>
-
 </app-main-wrapper>

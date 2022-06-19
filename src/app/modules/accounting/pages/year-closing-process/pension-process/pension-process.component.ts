@@ -223,7 +223,7 @@ export class PensionProcessComponent implements OnInit, OnDestroy {
       this.reportModel.ReportName = 'rptCsPensionInterestReportAll';
     } else {
       this.reportModel.Values.push(
-        new ReportKeyValue('BranchValue','0'));
+        new ReportKeyValue('BranchValue',fValue.BranchCode));
       this.reportModel.ReportName = 'rptCsSBInterestReportPension';
     }
 

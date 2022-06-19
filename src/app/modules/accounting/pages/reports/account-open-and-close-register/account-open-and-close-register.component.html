@@ -6,6 +6,7 @@
       <label class="col-md-3 col-form-label">Account Type </label>
       <div class="col-md-2">
         <input
+          appOnlyNumber
           type="text"
           class="form-control"
           id="AccountTypeInput"
@@ -86,6 +87,7 @@
       <label class="col-md-3 col-form-label">All Group Code </label>
       <div class="col-md-2">
         <input
+          appOnlyNumber
           type="text"
           class="form-control"
           id="AllGroupCodeInput"
@@ -211,9 +213,9 @@
     </div>
 
     <div class="buttons mb-2">
-        <button class="btn btn-success" (click)="getReportToken()">
-          Preview/Print
-        </button>
+      <button class="btn btn-success" (click)="getReportToken()">
+        Preview/Print
+      </button>
     </div>
   </form>
 </app-accounting-wrapper>

@@ -18,7 +18,8 @@
       <label class="col-md-3 col-form-label">All GL Code</label>
       <div class="col-md-3">
         <input
-          (focusout)="onChangeAccTypeCode($event)"
+        appOnlyNumber
+          (change)="onChangeAccTypeCode($event)"
           type="text"
           class="form-control"
           id="AccTypeCode"
@@ -61,7 +62,8 @@
       <label class="col-md-3 col-form-label">All Trn.Type</label>
       <div class="col-md-3">
         <input
-          (focusout)="onChangeTrnTypeCode($event)"
+        appOnlyNumber
+          (change)="onChangeTrnTypeCode($event)"
           type="text"
           class="form-control"
           id="TrnTypeCode"
@@ -104,7 +106,8 @@
       <label class="col-md-3 col-form-label">All Trn.Mode</label>
       <div class="col-md-3">
         <input
-          (focusout)="onChangeTrnModeCode($event)"
+        appOnlyNumber
+          (change)="onChangeTrnModeCode($event)"
           type="text"
           class="form-control"
           id="TrnModeCode"
@@ -214,7 +217,8 @@
       <label class="col-md-3 col-form-label">All User Id No</label>
       <div class="col-md-3">
         <input
-          (focusout)="onChangeTellerCode($event)"
+        appOnlyNumber
+          (change)="onChangeTellerCode($event)"
           type="text"
           class="form-control"
           id="TellerCode"
@@ -456,7 +460,7 @@
     </div>
 
     <div class="buttons">
-      <button class="btn btn-success" (click)="getReportToken()">
+      <button type="button" class="btn btn-success" (click)="getReportToken()">
         Preview/Print
       </button>
     </div>

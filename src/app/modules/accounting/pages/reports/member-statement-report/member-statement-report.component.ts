@@ -74,6 +74,12 @@ export class MemberStatementReportComponent implements OnInit, OnDestroy {
     });
   }
 
+  // eneter key events
+  onEnterMemNoHandler(e: KeyboardEvent) {
+    if (e.keyCode != 13) return;
+    document.getElementById(`IssueFromDate`).focus();
+  }
+
   private setDefaultOptions(): void {
     this.spinner.show();
     this.loanReceivedReportService
@@ -186,26 +192,26 @@ export class MemberStatementReportComponent implements OnInit, OnDestroy {
   private setIframe = (x: any) => {
     var iFramePath = environment.reportUrl + 'id=' + x.id + '&token=' + x.token;
 
-    window.open(iFramePath,"_blank");
-  }
+    window.open(iFramePath, '_blank');
+  };
 
-    // Date change event
-    applicationDateChange() {
-      var fv = this.MemberStatementForm.value;
-      var value = this.datepipe.transform(fv.IssueFromDate, 'dd-MM-yyyy');
-      var formatedValue = this.aService.convertDateToString(value);
-      this.MemberStatementForm.value.IssueFromDate = formatedValue;
-      this.storefDate = formatedValue;
-      console.log(this.MemberStatementForm.value);
-      console.log(this.storefDate);
-    }
-    applicationDateChange2() {
-      var fv = this.MemberStatementForm.value;
-      var value = this.datepipe.transform(fv.IssueToDate, 'dd-MM-yyyy');
-      var formatedValue = this.aService.convertDateToString(value);
-      this.MemberStatementForm.value.IssueToDate = formatedValue;
-      this.storetDate = formatedValue;
-      console.log(this.MemberStatementForm.value);
-      console.log(this.storetDate);
-    }
+  // Date change event
+  applicationDateChange() {
+    var fv = this.MemberStatementForm.value;
+    var value = this.datepipe.transform(fv.IssueFromDate, 'dd-MM-yyyy');
+    var formatedValue = this.aService.convertDateToString(value);
+    this.MemberStatementForm.value.IssueFromDate = formatedValue;
+    this.storefDate = formatedValue;
+    console.log(this.MemberStatementForm.value);
+    console.log(this.storefDate);
+  }
+  applicationDateChange2() {
+    var fv = this.MemberStatementForm.value;
+    var value = this.datepipe.transform(fv.IssueToDate, 'dd-MM-yyyy');
+    var formatedValue = this.aService.convertDateToString(value);
+    this.MemberStatementForm.value.IssueToDate = formatedValue;
+    this.storetDate = formatedValue;
+    console.log(this.MemberStatementForm.value);
+    console.log(this.storetDate);
+  }
 }

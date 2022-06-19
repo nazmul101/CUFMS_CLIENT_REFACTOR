@@ -18,6 +18,9 @@ import {
   TransferToModel,
 } from '../../../models/special-account-balance-transfer.model';
 import { SpecialBalanceTransferService } from '../../../services/special-balance-transfer.service';
+import { ReportCommonService } from 'src/app/services/report-common.service';
+import { ReportCommonModel, ReportKeyValue } from 'src/app/Models/report-common.model';
+import { environment } from 'src/environments/environment';
 
 @Component({
   selector: 'app-account-balance-transfer',
@@ -33,14 +36,25 @@ export class AccountBalanceTransferComponent implements OnInit, OnDestroy {
   public fromAccountTypeList: IdDescription[];
   public toAccountTypeList: IdDescription[];
   public balanceViewModel: TransferBalanceViewModel = new TransferBalanceViewModel();
+  private reportModel: ReportCommonModel = new ReportCommonModel();
+  PrintFOptFlag: any;
+  PrintFlag: any;
+  displayIFrame = false;
+  VoucherNo: any;
 
   constructor(
     private fb: FormBuilder,
     private spinner: NgxSpinnerService,
     private commonService: ApplicationCommonService,
     private balanceTransferService: SpecialBalanceTransferService,
-    private toaster: ToastrService
-  ) {}
+    private toaster: ToastrService,
+    private aService: ReportCommonService,
+  ) {
+    this.reportModel.ReportName = 'rptCSContraTransactionVchForBalTrnsfer';
+    this.reportModel.Values = [];
+
+    
+  }
 
   ngOnInit(): void {
     this.initializeForm();
@@ -177,13 +191,69 @@ export class AccountBalanceTransferComponent implements OnInit, OnDestroy {
       .subscribe((sResponse) => {
         if (sResponse.Success) {
           alert('Account Transfer Successfully Done');
-        } else {
-          alert(sResponse.Message);
+          this.spinner.hide();
+          console.log("this.fromMemberDetails.Member.VPrintFlag=",this.fromMemberDetails.Member.VPrintFlag)
+          if(this.fromMemberDetails.Member.VPrintFlag=="1" && this.fromMemberDetails.Member.VPrintFOptFlag=="1")
+          {
+              this.getReportToken();
+          }
         }
-        this.spinner.hide();
-        setTimeout(() => {
-          location.reload();
-        }, 1000);
+         else
+        {
+          alert(sResponse.Message);
+          return;
+        }
+      
+          //location.reload();
+
       });
   }
+
+
+
+  public getReportToken = () => {
+    if (this.setupForm.controls['FromMemberNo'].value == '') {
+      alert('Please Input Member Number!');
+      return;
+    }
+    this.spinner.show();
+    this.setParameter();
+    this.displayIFrame = true;
+    console.log(this.reportModel);
+    this.aService
+      .getReportToken(this.reportModel)
+      .pipe(takeUntil(this.destroy$))
+      .subscribe(
+        (x) => {
+          this.setIframe(x);
+          this.spinner.hide();
+          location.reload();
+        },
+        (err) => {
+          this.spinner.hide();
+        }
+      );
+  };
+  private setParameter(): void {
+    var fValue = this.setupForm.value;
+    this.reportModel.Values = [];
+    this.reportModel.ReportName = 'rptCSContraTransactionVchForBalTrnsfer';
+    console.log('PushedVaalue:', fValue.MemberNo);
+    this.reportModel.Values.push(
+      new ReportKeyValue('MemberNo', fValue.FromMemberNo)
+    );
+    this.reportModel.Values.push(
+      new ReportKeyValue('MemberName', this. fromMemberDetails.Member?.MemberName)
+    );
+    this.reportModel.Values.push(
+      new ReportKeyValue('VchNo', fValue.VoucherNo)
+    );
+    
+
+  }
+
+  private setIframe = (x: any) => {
+    var iFramePath = environment.reportUrl + 'id=' + x.id + '&token=' + x.token;
+    window.open(iFramePath, '_blank');
+  };
 }

@@ -8,6 +8,7 @@
       <label class="col-md-4 col-form-label">Process Date :</label>
       <div class="col-md-3">
         <input
+          (keydown)="onEnterProcessDateHandler($event)"
           id="dateFormat"
           type="text"
           class="form-control"
@@ -27,7 +28,7 @@
 
       <div class="col-md-3">
         <input
-          (focusout)="onChangeVchNo($event)"
+          (change)="onChangeVchNo($event)"
           type="text"
           class="form-control"
           id="VoucherNo"
@@ -38,11 +39,9 @@
     </div>
 
     <div class="buttons">
-      <button class="btn btn-success" (click)="getReportToken()">
+      <button type="button" class="btn btn-success" (click)="getReportToken()">
         Preview/Print
       </button>
     </div>
   </form>
-
-
 </app-accounting-wrapper>
