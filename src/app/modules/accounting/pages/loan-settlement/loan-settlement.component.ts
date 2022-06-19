@@ -47,6 +47,7 @@ export class LoanSettlementComponent implements OnInit, OnDestroy {
   public accountDetailsData: ILoanSettlementAccountDetails;
   public DepositedAccountList: FormArray;
   displayIFrame = false;
+  VoucherNo:any;
 
   constructor(
     private fb: FormBuilder,
@@ -347,6 +348,7 @@ export class LoanSettlementComponent implements OnInit, OnDestroy {
       .pipe(takeUntil(this.destroy$))
       .subscribe((data) => {
         this.spinner.hide();
+        this.VoucherNo=data.VoucherNo
         if (!data.Success) {
           alert(data.Message);
           return;
@@ -399,7 +401,14 @@ export class LoanSettlementComponent implements OnInit, OnDestroy {
     this.reportModel.Values.push(
       new ReportKeyValue('MemberName', this.detailsData.MemberName)
     );
-    this.reportModel.Values.push(new ReportKeyValue('VchNo', fValue.VoucherNo));
+    if(this.UserData?.AutoVchflag)
+    {
+      this.reportModel.Values.push(new ReportKeyValue('VchNo', this.VoucherNo));
+    }
+    else{
+      this.reportModel.Values.push(new ReportKeyValue('VchNo', fValue.VoucherNo));
+    }
+
     this.reportModel.Values.push(
       new ReportKeyValue('TransactionTypeCode', fValue.TransactionTypeCode)
     );

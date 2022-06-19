@@ -652,7 +652,7 @@ export class CashDepositComponent implements OnInit, OnDestroy {
           this.inputHelpData.PrintFlag == 1 &&
           this.inputHelpData.PrintFOptFlag == 1
         ) {
-          this.getReportToken();
+          this.getReportToken1();
         } else {
  
             location.reload();
@@ -669,6 +669,46 @@ export class CashDepositComponent implements OnInit, OnDestroy {
     }
     this.spinner.show();
     this.setParameter();
+    this.displayIFrame = true;
+    console.log(this.reportModel);
+    this.aService
+      .getReportToken(this.reportModel)
+      .pipe(takeUntil(this.destroy$))
+      .subscribe(
+        (x) => {
+          this.setIframe(x);
+          this.spinner.hide();
+          //.location.reload();
+        },
+        (err) => {
+          this.spinner.hide();
+        }
+      );
+  };
+
+
+  public getReportToken1 = () => {
+    if (this.cashDepositForm.controls['MemberNo'].value == '') {
+      alert('Please Input Member Number!');
+      return;
+    }
+    this.spinner.show();
+    this.setParameter();
+    this.displayIFrame = true;
+    console.log(this.reportModel);
+    this.aService
+      .getReportToken(this.reportModel)
+      .pipe(takeUntil(this.destroy$))
+      .subscribe(
+        (x) => {
+          this.setIframe(x);
+          this.spinner.hide();
+          location.reload();
+        },
+        (err) => {
+          this.spinner.hide();
+        }
+      );
   };
   private setParameter(): void {
     var fValue = this.cashDepositForm.value;
@@ -687,21 +727,6 @@ export class CashDepositComponent implements OnInit, OnDestroy {
     );
     this.reportModel.Values.push(new ReportKeyValue('VchNo', fValue.VoucherNo));
 
-    this.displayIFrame = true;
-    console.log(this.reportModel);
-    this.aService
-      .getReportToken(this.reportModel)
-      .pipe(takeUntil(this.destroy$))
-      .subscribe(
-        (x) => {
-          this.setIframe(x);
-          this.spinner.hide();
-          location.reload();
-        },
-        (err) => {
-          this.spinner.hide();
-        }
-      );
   }
 
   private setIframe = (x: any) => {
