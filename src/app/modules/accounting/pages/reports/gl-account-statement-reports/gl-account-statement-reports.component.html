@@ -43,6 +43,7 @@
       <label class="col-md-3 col-form-label">GL Account Code:</label>
       <div class="col-md-2">
         <input
+          appOnlyNumber
           type="text"
           class="form-control"
           id="GlACcountCode"
@@ -216,10 +217,9 @@
     </div>
 
     <div class="buttons2">
-      <button class="btn btn-success" (click)="getReportToken()">
+      <button type="button" class="btn btn-success" (click)="getReportToken()">
         Preview/Print
       </button>
     </div>
   </form>
-
 </app-accounting-wrapper>

@@ -52,6 +52,7 @@
       <label class="col-md-3 col-form-label">All Collector Code</label>
       <div class="col-md-3">
         <input
+          appOnlyNumber
           (focusout)="onChangeCollectorCode($event)"
           type="text"
           class="form-control"
@@ -63,7 +64,9 @@
 
       <div class="col-md-5">
         <select
-          [attr.disabled]="LoanDisbRecoveryAnalysisForm.value.IsAllCollector ? '' : null"
+          [attr.disabled]="
+            LoanDisbRecoveryAnalysisForm.value.IsAllCollector ? '' : null
+          "
           disabled="IsCollectorDisabled"
           class="form-control pt-0"
           formControlName="Collector"
@@ -126,7 +129,9 @@
     </div>
 
     <div class="buttons">
-      <button class="btn btn-success ml-5" (click)="getReportToken()">Print</button>
+      <button class="btn btn-success ml-5" (click)="getReportToken()">
+        Print
+      </button>
     </div>
   </form>
   <!-- grid table start *ngIf="AccTypeGridInfo.length != 0 && gridCheck" -->

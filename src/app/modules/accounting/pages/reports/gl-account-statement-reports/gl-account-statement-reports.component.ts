@@ -28,8 +28,7 @@ import { GLAccountStatementPageLoadModel } from '../../../models/gl-account-stat
   styleUrls: ['./gl-account-statement-reports.component.css'],
 })
 export class GlAccountStatementReportsComponent implements OnInit, OnDestroy {
-  public inputHelpData: LoanReceivedReportInputHelp =
-    new LoanReceivedReportInputHelp();
+  public inputHelpData: LoanReceivedReportInputHelp = new LoanReceivedReportInputHelp();
   public inputHelpData2: JournalReportInputHelp = new JournalReportInputHelp();
   UserData: UserInfo;
   public accTypeClassData: AccClassDetails = new AccClassDetails();
@@ -51,8 +50,8 @@ export class GlAccountStatementReportsComponent implements OnInit, OnDestroy {
   fDate: any;
   tDate: any;
   nFlag: any;
-  storetDate:any;
-  storefDate:any;
+  storetDate: any;
+  storefDate: any;
   backButton: number = 0;
   mainHeadCode: any[] = [];
   subHeadCode: any[] = [];
@@ -71,8 +70,7 @@ export class GlAccountStatementReportsComponent implements OnInit, OnDestroy {
 
   GLAccountStatementReportForm: FormGroup;
 
-  GetInputHelpData: GLAccountStatementPageLoadModel =
-    new GLAccountStatementPageLoadModel();
+  GetInputHelpData: GLAccountStatementPageLoadModel = new GLAccountStatementPageLoadModel();
   button1: boolean = false;
   button2: boolean = false;
   button3: boolean = false;
@@ -131,8 +129,8 @@ export class GlAccountStatementReportsComponent implements OnInit, OnDestroy {
         this.GLAccountStatementReportForm.controls['IssueToDate'].setValue(
           this.GetInputHelpData.ToDate
         );
-        this.storefDate=this.GetInputHelpData.FromDate;
-        this.storetDate=this.GetInputHelpData.ToDate;
+        this.storefDate = this.GetInputHelpData.FromDate;
+        this.storetDate = this.GetInputHelpData.ToDate;
       });
   }
   checkIsAllUnitCode(e) {
@@ -188,8 +186,7 @@ export class GlAccountStatementReportsComponent implements OnInit, OnDestroy {
     this.button2 = false;
     this.button3 = true;
     //this.GLAccountStatementReportForm.controls['GLAccountCode'].setValue( this.GLAccountStatementReportForm.value.GLAccount);
-    this.subHeadCodeValue =
-      this.GLAccountStatementReportForm.value.GLSubHeadCode;
+    this.subHeadCodeValue = this.GLAccountStatementReportForm.value.GLSubHeadCode;
     console.log('SubHeadCodeValue:', this.subHeadCodeValue);
     this.glAccountStatementService
       .SelectDetailsCode(this.GLAccountStatementReportForm.value.GLSubHeadCode)
@@ -313,10 +310,10 @@ export class GlAccountStatementReportsComponent implements OnInit, OnDestroy {
     );
 
     this.reportModel.Values.push(
-      new ReportKeyValue('IssueFromDate', this.storefDate )
+      new ReportKeyValue('IssueFromDate', this.storefDate)
     );
     this.reportModel.Values.push(
-      new ReportKeyValue('IssueToDate', this.storetDate )
+      new ReportKeyValue('IssueToDate', this.storetDate)
     );
 
     this.reportModel.Values.push(
@@ -348,8 +345,8 @@ export class GlAccountStatementReportsComponent implements OnInit, OnDestroy {
   }
   //okk
   public getReportToken = () => {
-    let glAccNo =
-      this.GLAccountStatementReportForm.controls['GLAccountCode'].value;
+    let glAccNo = this.GLAccountStatementReportForm.controls['GLAccountCode']
+      .value;
     if (glAccNo == '') {
       this.toastr.error('Please Input GL Account Code!');
     } else {
@@ -383,8 +380,6 @@ export class GlAccountStatementReportsComponent implements OnInit, OnDestroy {
   // Back button function
   public back = () => {};
 
-
-
   // Date change event
   applicationDateChange() {
     var fv = this.GLAccountStatementReportForm.value;
@@ -404,9 +399,4 @@ export class GlAccountStatementReportsComponent implements OnInit, OnDestroy {
     console.log(this.GLAccountStatementReportForm.value);
     console.log(this.storetDate);
   }
-
-
-
-
-
 }
