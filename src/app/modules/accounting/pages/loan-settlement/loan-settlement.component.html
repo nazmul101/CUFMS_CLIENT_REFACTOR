@@ -20,6 +20,7 @@
                   class="form-control"
                   formControlName="MemberNo"
                   (change)="onMemberChange()"
+                  appOnlyNumber
                 />
               </div>
               <label class="col-md-4 col-form-label">{{
@@ -42,6 +43,7 @@
                       loanSettlementForm.value.AccountTypeCode
                     )
                   "
+                  appOnlyNumber
                 />
               </div>
               <div class="col-md-3">
@@ -102,6 +104,7 @@
                       loanSettlementForm.value.TransactionTypeCode
                     )
                   "
+                  appOnlyNumber
                 />
               </div>
               <div class="col-md-3">
@@ -168,7 +171,7 @@
                       formControlName="PayTypeDes"
                     />
                   </div>
-                  <div class="col-md-2" *ngIf=" i == 0">
+                  <div class="col-md-2" *ngIf="i == 0">
                     <input
                       class="form-control"
                       readonly
@@ -176,13 +179,16 @@
                       formControlName="TrnAmount"
                     />
                   </div>
-                  <div class="col-md-2" *ngIf=" i == 1 || i ==2 ">
+                  <div class="col-md-2" *ngIf="i == 1 || i == 2">
                     <input
-                      id="TrnAmount"
+                      id="{{ 'TrnAmount' + i }}"
                       class="form-control"
                       type="text"
                       formControlName="TrnAmount"
                       (change)="onAmountChange(i, item)"
+                      appOnlyNumber
+                      onfocus="this.select()" 
+                      (keydown)="onAmountEnterHandler($event, i, item)"
                     />
                   </div>
                 </div>
@@ -238,7 +244,12 @@
             </div>
             <div class="form-group row">
               <div class="col-md-6 mx-auto">
-                <button id="update" type="button" class="btn btn-success" (click)="onUpdate()">
+                <button
+                  id="update"
+                  type="button"
+                  class="btn btn-success"
+                  (click)="onUpdate()"
+                >
                   Update
                 </button>
               </div>

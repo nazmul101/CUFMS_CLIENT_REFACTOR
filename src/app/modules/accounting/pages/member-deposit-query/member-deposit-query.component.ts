@@ -170,7 +170,7 @@ export class MemberDepositQueryComponent implements OnInit, OnDestroy {
         if (!data.Success) {
           this.depositQueryForm.controls['MemberNo'].setValue('');
           alert(data.Message);
-          location.reload();
+
           return;
         }
         this.queryDataDetails = data;
@@ -183,8 +183,14 @@ export class MemberDepositQueryComponent implements OnInit, OnDestroy {
           data.CorrAccDetails.AccBalance
         );
         this.ReloadTransactions(data.Transactions);
+
         if (!this.UserData?.AutoVchflag) {
           document.getElementById(`VoucherNo`).focus();
+        } else {
+          setTimeout(
+            () => document.getElementById(`TrnAmount${0}`).focus(),
+            100
+          );
         }
       });
   }
@@ -200,6 +206,8 @@ export class MemberDepositQueryComponent implements OnInit, OnDestroy {
         if (!data.Success) {
           this.depositQueryForm.controls['VoucherNo'].setValue('');
           alert(data.Message);
+        } else {
+          document.getElementById(`TrnAmount${0}`).focus();
         }
       });
   }
@@ -215,6 +223,14 @@ export class MemberDepositQueryComponent implements OnInit, OnDestroy {
     this.depositQueryForm.controls['AccountTypeCode'].setValue(
       item != null ? item.Id.toString() : ''
     );
+    if (this.inputHelpData.ShowOldAccNo) {
+      document.getElementById(`OldAccountNo`).focus();
+    } else {
+      document.getElementById(`MemberNo`).focus();
+    }
+  }
+  onAccountTypeEventChange(e:KeyboardEvent){
+    if (e.keyCode != 13) return;
     if (this.inputHelpData.ShowOldAccNo) {
       document.getElementById(`OldAccountNo`).focus();
     } else {
@@ -251,7 +267,9 @@ export class MemberDepositQueryComponent implements OnInit, OnDestroy {
     this.transactionList.forEach((x) => {
       totalAmount += x.TrnAmount;
     });
-    this.depositQueryForm.controls['TotalAmount'].setValue(totalAmount);
+    this.depositQueryForm.controls['TotalAmount'].setValue(
+      totalAmount.toLocaleString('en-US', { minimumFractionDigits: 2 })
+    );
   }
 
   private AddToTransactions(x: IDepositQueryTransactionModel): FormGroup {
@@ -261,8 +279,12 @@ export class MemberDepositQueryComponent implements OnInit, OnDestroy {
       GLAccDesc: [x.GLAccDesc],
       AccType: [x.AccType],
       AccNo: [x.AccNo],
-      TrnAmount: [x.TrnAmount],
-      AccBalance: [x.AccBalance],
+      TrnAmount: [
+        x.TrnAmount,
+      ],
+      AccBalance: [
+        x.AccBalance.toLocaleString('en-US', { minimumFractionDigits: 2 }),
+      ],
     });
   }
 
@@ -283,6 +305,46 @@ export class MemberDepositQueryComponent implements OnInit, OnDestroy {
         this.spinner.hide();
         this.transactionList = r.Transactions;
         this.ReloadTransactions(r.Transactions);
+        console.log("this is transaction", r.Transactions);
+        if (this.transactionList.length - 1 != i) {
+          setTimeout(
+            () => document.getElementById(`TrnAmount${i + 1}`).focus(),
+            100
+          );
+          console.log("Tran",this.transactionList)
+        } else {
+          document.getElementById(`update`).focus();
+        }
+      });
+  }
+
+  onAmountEnterHandler(e: KeyboardEvent, i: number, x: FormGroup) {
+    if (e.keyCode != 13) return;
+    this.spinner.show();
+    var fValue = this.getFormValue() as DepositQueryCreateModel;
+    var item = x.value as IDepositQueryTransactionModel;
+    fValue.Transactions[i].Selected = true;
+    fValue.Transactions[i].TrnAmount = item.TrnAmount;
+
+    this.pService
+      .OnItemChange(fValue)
+      .pipe(takeUntil(this.destroy$))
+      .subscribe((r) => {
+        if (!r.Success) {
+          alert(r.Message);
+        }
+        this.spinner.hide();
+        this.transactionList = r.Transactions;
+        this.ReloadTransactions(r.Transactions);
+        if (this.transactionList.length - 1 != i) {
+          setTimeout(
+            () => document.getElementById(`TrnAmount${i + 1}`).focus(),
+            100
+          );
+          console.log("Tran",this.transactionList)
+        } else {
+          document.getElementById(`update`).focus();
+        }
       });
   }
 

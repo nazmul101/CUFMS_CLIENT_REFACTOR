@@ -331,6 +331,7 @@ export class TransferDepositComponent implements OnInit, OnDestroy {
         this.spinner.hide();
         if (!data.Success) {
           alert(data.Message);
+          location.reload();
           return;
         }
         alert(data.Message);

@@ -334,10 +334,8 @@ export class CashDepositComponent implements OnInit, OnDestroy {
 
   onEnterOldAccHandler(e: KeyboardEvent) {
     if (e.keyCode != 13) return;
-    if (!this.cashDepositForm.controls['OldAccountNo'].value) {
-      document.getElementById(`ManualAccountNo`).focus();
-      return;
-    }
+    document.getElementById(`ManualAccountNo`).focus();
+    return;
   }
   onOldAccNoChange(): void {
     var data = {
@@ -373,10 +371,9 @@ export class CashDepositComponent implements OnInit, OnDestroy {
   }
   onEnterManualAccHandler(e: KeyboardEvent) {
     if (e.keyCode != 13) return;
-    if (!this.cashDepositForm.controls['ManualAccountNo'].value) {
-      document.getElementById(`MemberNo`).focus();
-      return;
-    }
+    document.getElementById(`MemberNo`).focus();
+    return;
+    
   }
   onEnterAccTypeHandler(e: KeyboardEvent) {
     if (e.keyCode != 13) return;
