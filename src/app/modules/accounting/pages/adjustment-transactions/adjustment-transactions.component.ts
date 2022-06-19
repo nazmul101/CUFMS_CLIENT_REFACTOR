@@ -204,6 +204,8 @@ export class AdjustmentTransactionsComponent implements OnInit, OnDestroy {
         }
         if (!data.Success) {
           alert(data.Message);
+          this.adjustmentForm.controls['MemberNo'].setValue('');
+          document.getElementById(`MemberNo`).focus();
         }
       });
   }
