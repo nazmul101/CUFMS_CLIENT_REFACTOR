@@ -107,7 +107,7 @@ export class AutoBenefitTransferComponent implements OnInit {
         this.spinner.hide();
         this.accInfoList = x;
         this.accInfoList.ShowVoucherNo = true;
-        document.getElementById(`VoucherNo`).focus();
+
         if (x.AccTypeDescription == '3 Month Savings Scheme') {
           this.AccShortDescription = 'Interest Paid on 3Month FDR';
         } else if (x.AccTypeDescription == '1 Month Benefit Scheme') {
@@ -121,6 +121,9 @@ export class AutoBenefitTransferComponent implements OnInit {
               ? x.AccExpenseGLCode
               : x.AccProvisionGLCode,
         });
+        setTimeout(() => {
+          document.getElementById(`VoucherNo`).focus();
+        }, 100);
       });
   };
   Calculate() {
