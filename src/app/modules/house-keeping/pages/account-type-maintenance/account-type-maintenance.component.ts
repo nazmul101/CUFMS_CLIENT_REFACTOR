@@ -19,6 +19,7 @@ export class AccountTypeMaintenanceComponent implements OnInit, OnDestroy {
   public dataList: AccountTypeDisplayModel[] = [];
   public detailsData: AccountTypeViewModel = new AccountTypeViewModel();
   accountTypeForm: FormGroup;
+  public hasData: boolean = false;
 
   constructor(private accountTypeService: AccountTypeService,
     private spinner: NgxSpinnerService,
@@ -27,6 +28,7 @@ export class AccountTypeMaintenanceComponent implements OnInit, OnDestroy {
 
   ngOnInit(): void {
     this.initializeForm();
+    this.hasData = false;
     this.accountTypeService.getInputHelp().pipe(takeUntil(this.destroy$)).subscribe(data => {
       this.inputHelpData = data;
     });
@@ -34,6 +36,7 @@ export class AccountTypeMaintenanceComponent implements OnInit, OnDestroy {
 
   private initializeForm() {
     var data = this.detailsData;
+    if(this.detailsData.Details.AccTypeDescription!='') this.hasData = true;
     this.accountTypeForm = new FormGroup({
       AccTypeCode: new FormControl(data.Details.AccTypeCode, [Validators.required]),
       AccTypeDescription: new FormControl(data.Details.AccTypeDescription),
@@ -80,6 +83,7 @@ export class AccountTypeMaintenanceComponent implements OnInit, OnDestroy {
     var fValue = this.accountTypeForm.value;
     this.accountTypeService.GetDetails(fValue.AccTypeCode).pipe(takeUntil(this.destroy$)).subscribe(data => {
       this.detailsData = data;
+      this.detailsData.Details.AccTypeCode = fValue.AccTypeCode;
       this.initializeForm();
       this.spinner.hide();
     });
@@ -160,6 +164,27 @@ export class AccountTypeMaintenanceComponent implements OnInit, OnDestroy {
         if (res.Success) {
           this.spinner.hide();
           alert("Information Updated !");
+        }
+      }, err => {
+        this.spinner.hide();
+        this.toaster.error("Something Went Wrong !", "Error");
+      });
+    }
+  }
+
+  public onSubmit(){
+    if (confirm('Are you sure you want to Submit information?')){
+      this.spinner.show();
+      var fValue = this.accountTypeForm.value;
+      fValue.AccCertNo=fValue.AccCertNo?1:0;
+      fValue.AccDivident=fValue.AccDivident?1:0;
+      fValue.AccessT1=fValue.AccessT1?1:0;
+      fValue.AccessT2=fValue.AccessT2?1:0;
+      console.log('==========fvalue', fValue)
+      this.accountTypeService.submit(fValue).pipe(takeUntil(this.destroy$)).subscribe(res => {
+        if (res.Success) {
+          this.spinner.hide();
+          alert("Information Submited !");
         }
       }, err => {
         this.spinner.hide();
