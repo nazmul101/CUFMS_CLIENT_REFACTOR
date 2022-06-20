@@ -78,12 +78,6 @@ export class AutoRenewalProcessComponent implements OnInit {
       );
   };
 
-  // enter key events
-  onEnterAccountTypeHandler(e: KeyboardEvent) {
-    if (e.keyCode != 13) return;
-    document.getElementById(`VoucherNo`).focus();
-  }
-
   selectAccountTypeChangeHandler = (e) => {
     this.AccType = e.target.value;
     this.accInfoList = []; // empty the list onChange
@@ -140,7 +134,9 @@ export class AutoRenewalProcessComponent implements OnInit {
     this.AutoRenewalProcessForm.controls['SelectedAccountType'].setValue(
       this.AccType
     );
-    document.getElementById(`VoucherNo`).focus();
+    setTimeout(() => {
+      document.getElementById(`VoucherNo`).focus();
+    }, 100);
   };
 
   CalculateHandler = () => {
