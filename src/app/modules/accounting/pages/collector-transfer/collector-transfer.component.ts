@@ -78,6 +78,7 @@ export class CollectorTransferComponent implements OnInit {
     if(!selectedCode){
       this.toaster.error("Please enter a valid From Collector Code"); return;
     }
+    this.CollectorTransferForm.controls['FromCollectorCode'].setValue(this.CollectorTransferForm.value.FromCollectorCode);
     this.accService.FromCollectorChangeData(this.CollectorTransferForm.value.FromCollectorCode).pipe(first()).subscribe((x:any)=>{
       this.spinner.hide();
       this.fromGroupName = x;
@@ -93,6 +94,7 @@ export class CollectorTransferComponent implements OnInit {
     if(!selectedCode){
       this.toaster.error("Please enter a valid To Collector Code"); return;
     }
+    this.CollectorTransferForm.controls['ToCollectorCode'].setValue(this.CollectorTransferForm.value.ToCollectorCode);
     this.accService.ToCollectorChangeData().pipe(first()).subscribe((x:any)=>{
       this.spinner.hide();
       this.toGroupName = x;
@@ -108,6 +110,7 @@ export class CollectorTransferComponent implements OnInit {
     if(!selectedCode){
       this.toaster.error("Please enter a valid From Group Name"); return;
     }
+    this.CollectorTransferForm.controls['FromGroupCode'].setValue(this.CollectorTransferForm.value.FromGroupCode);
   }
 
   toGroupNameChange(){
@@ -116,6 +119,7 @@ export class CollectorTransferComponent implements OnInit {
     if(!selectedCode){
       this.toaster.error("Please enter a valid To Group Name"); return;
     }
+    this.CollectorTransferForm.controls['ToGroupCode'].setValue(this.CollectorTransferForm.value.ToGroupCode);
   }
 
   btnTransferClick(){
