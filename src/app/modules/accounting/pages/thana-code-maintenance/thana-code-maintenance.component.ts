@@ -287,6 +287,11 @@ export class ThanaCodeMaintenanceComponent implements OnInit {
       .subscribe(
         (x: any[]) => {
           console.log('Successfull');
+          this.getThana(formValue.UpzilaCode);
+          setTimeout(
+            () => this.viewTabularData(),
+            100
+          );
           this.initializeForm();
           this.spinner.hide();
         },

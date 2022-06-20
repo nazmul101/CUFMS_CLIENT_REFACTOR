@@ -153,13 +153,31 @@
           <div *ngIf="CommonData?.MemCollectorFlag" class="form-group row">
             <label class="col-md-3 col-form-label">Collector:<span class="text-danger">*</span></label>
             <div class="col-md-3">
-              <input  id="MemRegNoCode" type="text" class="form-control" formControlName="MemRegNoCode" (change)="
-                  onGroupChange(editMemberInformationsForm.value.MemRegNoCode)
-                " required (keydown)="onEnterMemRegNoCodeHandler($event)" />
+              <input id="MemColNo" type="text" class="form-control" formControlName="MemColNo" (change)="
+              onCollectorChange(editMemberInformationsForm.value.MemColNo)
+                " required (keydown)="onEnterGHandler($event)" />
+            </div>
+            <div class="col-md-5">
+              <select class="form-control pt-0" formControlName="MemColCode"
+                (change)="onCollectorChange(editMemberInformationsForm.value.MemColCode)">
+                <option value="0">-Select-</option>
+                <option *ngFor="let item of inputHelpData.Collector" [value]="item.CollectorNo">
+                  {{ item.CollectorName }}
+                </option>
+              </select>
+            </div>
+          </div>
+
+          <div *ngIf="CommonData?.MemGroupFlag" class="form-group row">
+            <label class="col-md-3 col-form-label">Group:<span class="text-danger">*</span></label>
+            <div class="col-md-3">
+              <input id="MemRegNoCode" type="text" class="form-control" formControlName="MemRegNoCode" (change)="
+                  onGroupChange(memberApplicationForm.value.MemRegNoCode)
+                " required (keydown)="onEnterGHandler($event)" />
             </div>
             <div class="col-md-5">
               <select class="form-control pt-0" formControlName="MemRegNo"
-                (change)="onGroupChange(editMemberInformationsForm.value.MemRegNo)">
+                (change)="onGroupChange(memberApplicationForm.value.MemRegNo)">
                 <option value="0">-Select-</option>
                 <option *ngFor="let item of inputHelpData.Regions" [value]="item.Id">
                   {{ item.Description }}

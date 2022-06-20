@@ -209,12 +209,7 @@ export class EditMemberInformationsComponent implements OnInit {
     ).setCollector(value);
   }
 
-  onCollectorChange(value: number): any {
-    new CreateMemberDdlService(
-      this.editMemberInformationsForm,
-      this.inputHelpData
-    ).setCollector(value);
-  }
+
 
   onBirthDateChange(value: string) {
     if (value.toString().length > 10)
