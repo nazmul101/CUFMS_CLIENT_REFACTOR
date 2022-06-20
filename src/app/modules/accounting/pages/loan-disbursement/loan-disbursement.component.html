@@ -44,6 +44,7 @@
                   [readonly]="isDisabled"
                   formControlName="MemberNo"
                   (change)="onMemberChange()"
+                  appOnlyNumber
                 />
               </div>
               <label class="col-md-4 col-form-label">{{
@@ -66,6 +67,7 @@
                       loanDisbursementForm.value.AccountTypeCode
                     )
                   "
+                  appOnlyNumber
                 />
               </div>
               <div class="col-md-4">
@@ -131,6 +133,7 @@
                       loanDisbursementForm.value.TransactionTypeCode
                     )
                   "
+                  appOnlyNumber
                 />
               </div>
               <div class="col-md-4">
@@ -237,17 +240,23 @@
                   </div>
                   <div class="col-md-4">
                     <input
+                      id="{{ 'TypeDes' + i }}"
                       class="form-control"
                       formControlName="PayTypeDes"
                       (change)="onItemChange(i, item)"
+                      (keydown)="onItemEnterChange($event, i, item)"
                     />
                   </div>
                   <div class="col-md-2">
                     <input
+                      id="TrnAmount"
                       class="form-control"
                       type="text"
                       formControlName="TrnAmount"
                       (change)="onItemChange(i, item)"
+                      onfocus="this.select()" 
+                      appOnlyNumber
+                      (keydown)="onAmountEnterHandler($event, i, item)"
                     />
                   </div>
                 </div>
@@ -273,6 +282,7 @@
             <div class="form-group row">
               <div class="col-md-6 mx-auto btns">
                 <button
+                  id="update"
                   type="button"
                   class="btn btn-success btn_1"
                   (click)="onCreate()"

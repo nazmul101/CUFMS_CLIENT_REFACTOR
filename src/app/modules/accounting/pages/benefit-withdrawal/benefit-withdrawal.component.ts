@@ -177,7 +177,7 @@ export class BenefitWithdrawalComponent implements OnInit, OnDestroy {
       .subscribe((data) => {
         this.spinner.hide();
         if (!data.Success) {
-          this.toaster.warning(data.Message);
+          alert(data.Message);
           this.interestWithdrawalForm.controls['AccountTypeId'].setValue(0);
           this.interestWithdrawalForm.controls['AccountTypeCode'].setValue('');
           return;
@@ -244,18 +244,15 @@ export class BenefitWithdrawalComponent implements OnInit, OnDestroy {
 
   onEnterOldAccHandler(e: KeyboardEvent) {
     if (e.keyCode != 13) return;
-    if (!this.interestWithdrawalForm.controls['OldAccountNo'].value) {
-      document.getElementById(`ManualAccountNo`).focus();
-      return;
-    }
+    document.getElementById(`ManualAccountNo`).focus();
+    return;
+    
   }
 
   onEnterManualAccHandler(e: KeyboardEvent) {
     if (e.keyCode != 13) return;
-    if (!this.interestWithdrawalForm.controls['ManualAccountNo'].value) {
-      document.getElementById(`MemberNo`).focus();
-      return;
-    }
+    document.getElementById(`MemberNo`).focus();
+    return;
   }
 
   onMemberChange(): void {
@@ -312,7 +309,11 @@ export class BenefitWithdrawalComponent implements OnInit, OnDestroy {
           data.OldAccountNo == '0' ? '' : data.OldAccountNo
         );
         this.detailsData.HasMultipleAccount = false;
-        document.getElementById(`VoucherNo`).focus();
+        if (!this.UserData?.AutoVchflag) {
+          document.getElementById(`VoucherNo`).focus();
+        } else {
+          document.getElementById(`TransactionTypeCode`).focus();
+        }
       });
   }
 
@@ -351,10 +352,7 @@ export class BenefitWithdrawalComponent implements OnInit, OnDestroy {
     fValue.MemRegNo = this.detailsData.MemRegNo;
     fValue.MemSubRegNo = this.detailsData.MemSubRegNo;
     fValue.MemColCode = this.detailsData.MemColCode;
-    if (fValue.TransactionTypeCode == 48) {
-      setTimeout(() => document.getElementById(`BankChequeNo`).focus(), 100);
-      return;
-    }
+
     this.spinner.show();
     this.pService
       .OnTransTypeChange(fValue)
@@ -368,10 +366,13 @@ export class BenefitWithdrawalComponent implements OnInit, OnDestroy {
         this.detailsData.Transactions = data.Transactions;
         this.ReloadTransactions(data.Transactions);
         this.TrnAmount = data.Transactions[0].TrnAmount;
-        setTimeout(
-          () => document.getElementById(`PayTypeDes${0}`).focus(),
-          100
-        );
+        if (fValue.TransactionTypeCode == 48) {
+          setTimeout(() => document.getElementById(`BankChequeNo`).focus(), 100);
+          return;
+        }else{
+          setTimeout(() => document.getElementById(`PayTypeDes${0}`).focus(), 100);
+          return;
+        }
       });
   }
 
@@ -459,7 +460,7 @@ export class BenefitWithdrawalComponent implements OnInit, OnDestroy {
       totalAmount += x.TrnAmount;
     });
     this.detailsData.TotalAmount = totalAmount;
-    this.interestWithdrawalForm.controls['TotalAmount'].setValue(totalAmount);
+    this.interestWithdrawalForm.controls['TotalAmount'].setValue(totalAmount.toLocaleString('en-US', { minimumFractionDigits: 2 }));
   }
 
   private AddToTransactions(x: IInterestTransactionModel): FormGroup {
@@ -467,7 +468,7 @@ export class BenefitWithdrawalComponent implements OnInit, OnDestroy {
       GLAccNo: [x.GLAccNo],
       GLAccDesc: [x.GLAccDesc],
       PayTypeDes: [x.PayTypeDes],
-      TrnAmount: [x.TrnAmount],
+      TrnAmount: [x.TrnAmount.toLocaleString('en-US', { minimumFractionDigits: 2 })],
     });
   }
 

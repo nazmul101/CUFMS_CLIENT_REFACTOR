@@ -178,7 +178,7 @@
               <div class="col-md-2">
                 <div class="col-form-label">
                   <input type="text" class="form-control" formControlName="AmountReceived"
-                    (change)="onAmountReceived()"  id="amount_received"/>
+                    (change)="onAmountReceived()" (keydown)="onAmountReceivedEnterHandler($event)" onfocus="this.select()" id="amount_received" appOnlyNumber/>
                 </div>
               </div>
               <label class="col-md-2 col-form-label">Refund :</label>

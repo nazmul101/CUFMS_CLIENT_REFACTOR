@@ -24,10 +24,10 @@
               <label class="col-md-2 col-form-label">A/C Type:</label>
               <div class="col-md-2">
                 <input type="text" class="form-control" [readonly]="isDisabled" formControlName="AccountTypeCode"
-                  (change)="onAccountTypeChange(depositQueryForm.value.AccountTypeCode)">
+                  (change)="onAccountTypeChange(depositQueryForm.value.AccountTypeCode)" (keydown)="onAccountTypeEventChange($event)" appOnlyNumber>
               </div>
               <div class="col-md-4">
-                <select class="form-control" [attr.disabled]="isDisabled ? '' : null" formControlName="AccountTypeId"
+                <select class="form-control pt-0" [attr.disabled]="isDisabled ? '' : null" formControlName="AccountTypeId"
                   (change)="onAccountTypeChange(depositQueryForm.value.AccountTypeId)">
                   <option value="0">-Select-</option>
                   <option *ngFor="let item of inputHelpData.AccountTypeList" [value]="item.Id">{{item.Description}}
@@ -40,7 +40,7 @@
               <label class="col-md-2 col-form-label">Old A/c No.:</label>
               <div class="col-md-2">
                 <input id="OldAccountNo" type="text" class="form-control" formControlName="OldAccountNo"
-                  (change)="onOldAccNoChange()" (keydown)="onEnterOldAccHandler($event)"/>
+                  (change)="onOldAccNoChange()" appOnlyNumber (keydown)="onEnterOldAccHandler($event)"/>
               </div>
               <label class="col-md-2 col-form-label">Manual A/c No.:</label>
               <div class="col-md-2">
@@ -51,7 +51,7 @@
               <label class="col-md-2 col-form-label member-no">Member No. :<span class="text-danger">*</span></label>
               <div class="col-md-2">
                 <input id="MemberNo" type="text" class="form-control  member-no" [readonly]="isDisabled" formControlName="MemberNo"
-                  (change)="onMemberChange()">
+                  appOnlyNumber (change)="onMemberChange()">
               </div>
               <label class="col-md-4 col-form-label member-no"
                 formControlName="MemberName">{{queryDataDetails.MemberName}}</label>
@@ -101,8 +101,8 @@
                     <input class="form-control" disabled formControlName="GLAccDesc">
                   </div>
                   <div class="col-md-2">
-                    <input class="form-control" type="number" style="text-align: right;"
-                      (change)="onItemChange(i, item)" formControlName="TrnAmount">
+                    <input id="{{ 'TrnAmount' + i }}" class="form-control" type="number" style="text-align: right;"
+                      (change)="onItemChange(i, item)" (keydown)="onAmountEnterHandler($event,i,item)" onfocus="this.select()" formControlName="TrnAmount">
                   </div>
                   <div class="col-md-1">
                     <input class="form-control" disabled type="text" formControlName="AccType">
@@ -143,7 +143,7 @@
 
               </div>
               <div class="col-md-2">
-                <button type="button" class="btn btn-success" (click)="onCreate()">Update</button>
+                <button id="update" type="button" class="btn btn-success" (click)="onCreate()">Update</button>
               </div>
               <div class="col-md-2">
                 <button type="button" class="btn btn-primary" (click)="onCancel()">Cancel</button>

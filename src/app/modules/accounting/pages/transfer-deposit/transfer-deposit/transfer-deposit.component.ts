@@ -339,6 +339,7 @@ export class TransferDepositComponent implements OnInit, OnDestroy {
 
         if (!data.Success) {
           alert(data.Message);
+          location.reload();
           return;
         }
         alert(data.Message);

@@ -20,6 +20,7 @@
                   class="form-control"
                   formControlName="MemberNo"
                   (change)="onMemberChange()"
+                  appOnlyNumber
                 />
               </div>
               <label class="col-md-4 col-form-label">{{
@@ -40,6 +41,7 @@
                   (change)="
                     onAccountTypeChange(fixedDepositForm.value.AccountTypeCode)
                   "
+                  appOnlyNumber
                 />
               </div>
               <div class="col-md-3">

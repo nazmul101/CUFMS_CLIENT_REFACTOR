@@ -106,8 +106,8 @@ export class AdjustmentTransactionsComponent implements OnInit, OnDestroy {
       AccTypeClass: new FormControl('0'),
       AccProductGLCode: new FormControl('0'),
       Transactions: this.fb.array([]),
-      DebitAmount: new FormControl(''),
-      CreditAmount: new FormControl(''),
+      DebitAmount: new FormControl('0'),
+      CreditAmount: new FormControl('0'),
     });
   }
 
@@ -171,18 +171,14 @@ export class AdjustmentTransactionsComponent implements OnInit, OnDestroy {
   }
   onEnterOldAccHandler(e: KeyboardEvent) {
     if (e.keyCode != 13) return;
-    if (!this.adjustmentForm.controls['OldAccountNo'].value) {
-      document.getElementById(`ManualAccountNo`).focus();
-      return;
-    }
+    document.getElementById(`ManualAccountNo`).focus();
+    return;
   }
 
   onEnterManualAccHandler(e: KeyboardEvent) {
     if (e.keyCode != 13) return;
-    if (!this.adjustmentForm.controls['ManualAccountNo'].value) {
-      document.getElementById(`MemberNo`).focus();
-      return;
-    }
+    document.getElementById(`MemberNo`).focus();
+    return;
   }
   onMemberChange(): void {
     this.spinner.show();
@@ -201,11 +197,48 @@ export class AdjustmentTransactionsComponent implements OnInit, OnDestroy {
         this.adjustmentForm.controls['OldAccountNo'].setValue(
           this.accountDetailsData.OldAccountNo
         );
-        document.getElementById(`TransactionTypeCode`).focus();
+        if(!this.UserData?.AutoVchflag){
+          document.getElementById(`VoucherNo`).focus();
+        }else{
+          document.getElementById(`TransactionTypeCode`).focus();
+        }
         if (!data.Success) {
           alert(data.Message);
+          this.adjustmentForm.controls['MemberNo'].setValue('');
+          document.getElementById(`MemberNo`).focus();
         }
       });
+  }
+  onMemberEnterEvent(e:KeyboardEvent){
+    if (e.keyCode != 13) return;
+    if(this.adjustmentForm.value.MemberNo){
+    // this.spinner.show();
+    // var fValue = this.adjustmentForm.value;
+    // this.pService
+    //   .GetDetailsByMember(fValue)
+    //   .pipe(takeUntil(this.destroy$))
+    //   .subscribe((data) => {
+    //     this.spinner.hide();
+    //     this.detailsData = data;
+    //     this.accountDetailsData = data.AccountDetails;
+    //     this.adjustmentForm.controls['MemType'].setValue(data.MemType);
+    //     this.adjustmentForm.controls['AccountNo'].setValue(
+    //       this.accountDetailsData.AccountNo
+    //     );
+    //     this.adjustmentForm.controls['OldAccountNo'].setValue(
+    //       this.accountDetailsData.OldAccountNo
+    //     );
+        if(!this.UserData?.AutoVchflag){
+          document.getElementById(`VoucherNo`).focus();
+        }else{
+          document.getElementById(`TransactionTypeCode`).focus();
+        }
+      //   if (!data.Success) {
+      //     alert(data.Message);
+      //     location.reload();
+      //   }
+      // });
+  }
   }
 
   OnVoucherNoChange(): void {
@@ -218,8 +251,10 @@ export class AdjustmentTransactionsComponent implements OnInit, OnDestroy {
         this.spinner.hide();
         if (!data.Success) {
           alert(data.Message);
+          document.getElementById(`VoucherNo`).focus();
           this.adjustmentForm.controls['VoucherNo'].setValue('');
         }
+        document.getElementById(`TransactionTypeCode`).focus();
       });
   }
 
@@ -309,10 +344,14 @@ export class AdjustmentTransactionsComponent implements OnInit, OnDestroy {
         this.transactionList = data.Transactions;
         this.ReloadTransactions(data.Transactions);
         this.isDisabled = true;
-        setTimeout(
-          () => document.getElementById(`PayTypeDes${0}`).focus(),
-          100
-        );
+        if(fValue.TransactionTypeCode == 1){
+          setTimeout(
+            () => document.getElementById(`PayTypeDes${0}`).focus(),
+            100
+          );
+        }else if(fValue.TransactionTypeCode == 48){
+          document.getElementById(`bankcode`).focus();
+        }
       });
   }
 
@@ -327,10 +366,8 @@ export class AdjustmentTransactionsComponent implements OnInit, OnDestroy {
   }
   onCreditAmountEnterHandler(e: KeyboardEvent, i: number, item: FormGroup) {
     if (e.keyCode != 13) return;
-    if (!this.adjustmentForm.controls['CreditAmount'].value) {
-      document.getElementById(`update`).focus();
-      return;
-    }
+    document.getElementById(`update`).focus();
+    return;
   }
 
   onAccountHeadChange(value: number): void {
@@ -454,8 +491,8 @@ export class AdjustmentTransactionsComponent implements OnInit, OnDestroy {
         this.ReloadTransactions(r.Transactions);
         let value =
           r.Transactions[0].DebitAmount ?? r.Transactions[0].CreditAmount;
-        this.adjustmentForm.controls['DebitAmount'].setValue(value);
-        this.adjustmentForm.controls['CreditAmount'].setValue(value);
+        this.adjustmentForm.controls['DebitAmount'].setValue(value.toLocaleString('en-US', { minimumFractionDigits: 2 }));
+        this.adjustmentForm.controls['CreditAmount'].setValue(value.toLocaleString('en-US', { minimumFractionDigits: 2 }));
         document.getElementById(`update`).focus();
       });
   }
