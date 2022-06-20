@@ -87,6 +87,7 @@ export class ThanaCodeMaintenanceComponent implements OnInit {
       }
       console.log(selectedCode);
     }
+    document.getElementById(`DistrictCode`).focus();
   };
 
   selectChangeHandler(event: any) {
@@ -105,6 +106,7 @@ export class ThanaCodeMaintenanceComponent implements OnInit {
       this.selectedCode = selectedCode.DivisionCode;
       console.log(selectedCode);
     }
+    document.getElementById(`DistrictCode`).focus();
   }
 
   sentDiviCode = (value: any) => {
@@ -145,6 +147,7 @@ export class ThanaCodeMaintenanceComponent implements OnInit {
       this.selectedCode = selectedCode.DistrictCode;
       console.log(selectedCode);
     }
+    document.getElementById(`UpzilaCode`).focus();
   }
 
   changedistValue = (e) => {
@@ -167,6 +170,7 @@ export class ThanaCodeMaintenanceComponent implements OnInit {
       }
       console.log(selectedCode);
     }
+    document.getElementById(`UpzilaCode`).focus();
   };
   getUpizila(value: any) {
     var n = new UpizilaDataRecModel();
@@ -208,6 +212,7 @@ export class ThanaCodeMaintenanceComponent implements OnInit {
       }
       console.log(selectedCode);
     }
+    document.getElementById(`ThanaCode`).focus();
   };
   upizilaChangeHandler(event: any) {
     this.getThana(event.target.value);
@@ -225,6 +230,7 @@ export class ThanaCodeMaintenanceComponent implements OnInit {
       this.selectedCode = selectedCode.UpzilaCode;
       console.log(selectedCode);
     }
+    document.getElementById(`ThanaCode`).focus();
   }
 
   getThana(value: any) {
