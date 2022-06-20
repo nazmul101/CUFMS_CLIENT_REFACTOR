@@ -10,7 +10,7 @@
       <div class="form-group col-md-2">
         <input
           type="text"
-          (focusout)="changeSelectValue($event)"
+          (change)="changeSelectValue($event)"
           class="form-control"
           id="DivisionCode"
           formControlName="DivisionCode"
@@ -63,7 +63,7 @@
         />
       </div>
     </div>
-    <div class="buttons col-md-7  mx-auto">
+    <div class="buttons col-md-7 mx-auto">
       <button type="button" (click)="saveOrUpdate()" class="btn btn_1 ml-4">
         {{ submitButtonText }}
       </button>
@@ -83,7 +83,7 @@
       <tr *ngFor="let item of dataList">
         <td class="text-center">{{ item.DivisionCode }}</td>
         <td>{{ item.DivisionDescription }}</td>
-        <td>{{item.DiviDescriptionBang}}</td>
+        <td>{{ item.DiviDescriptionBang }}</td>
       </tr>
     </table>
   </div>

@@ -63,14 +63,14 @@ export class UpazilaCodeMaintenanceComponent implements OnInit {
       );
   };
 
-  sentDiviCode = () => {
+  sentDiviCode = (value: any) => {
     console.log(
       'This is form data',
       this.UpzilaCodeForm.value.DivisionDescription
     );
     this.spinner.show();
     this.accountingService
-      .sentDiviCode(this.UpzilaCodeForm.value.DivisionDescription)
+      .sentDiviCode(value)
       .pipe(first())
       .subscribe(
         (x: any) => {
@@ -85,7 +85,7 @@ export class UpazilaCodeMaintenanceComponent implements OnInit {
   };
 
   selectChangeHandler(event: any) {
-    this.sentDiviCode();
+    this.sentDiviCode(event.target.value);
     let ChangeSelectedOption = event.target.value;
     if (ChangeSelectedOption) {
       let selectedCode = this.divisionList.find(
@@ -103,13 +103,17 @@ export class UpazilaCodeMaintenanceComponent implements OnInit {
       this.selectedCode = selectedCode.DivisionCode;
       console.log(selectedCode);
     }
+    document.getElementById(`DistrictCode`).focus();
   }
 
   changeSelectValue = (e) => {
+    this.sentDiviCode(e.target.value);
+
     if (e.target.value) {
       let selectedCode = this.divisionList.find(
         (x) => x.DivisionCode == this.UpzilaCodeForm.get('DivisionCode').value
       );
+
       if (selectedCode) {
         this.UpzilaCodeForm.patchValue({
           DivisionDescription: selectedCode.DivisionCode,
@@ -124,10 +128,11 @@ export class UpazilaCodeMaintenanceComponent implements OnInit {
       }
       console.log(selectedCode);
     }
+    document.getElementById(`DistrictCode`).focus();
   };
 
   distChangeHandler(event: any) {
-    this.getUpizila();
+    this.getUpizila(event.target.value);
     let ChangeSelectedOption = event.target.value;
     if (ChangeSelectedOption) {
       let selectedCode = this.districtList.find(
@@ -144,9 +149,11 @@ export class UpazilaCodeMaintenanceComponent implements OnInit {
       this.selectedCode = selectedCode.DistrictCode;
       console.log(selectedCode);
     }
+    document.getElementById(`UpzilaCode`).focus();
   }
 
   changedistValue = (e) => {
+    this.getUpizila(e.target.value);
     if (e.target.value) {
       let selectedCode = this.districtList.find(
         (x) => x.DistrictCode == this.UpzilaCodeForm.get('DistrictCode').value
@@ -166,12 +173,13 @@ export class UpazilaCodeMaintenanceComponent implements OnInit {
       }
       console.log(selectedCode);
     }
+    document.getElementById(`UpzilaCode`).focus();
   };
 
-  getUpizila() {
+  getUpizila(value: any) {
     var n = new UpizilaDataRecModel();
     n.Divicode = this.UpzilaCodeForm.value.DivisionDescription;
-    n.Distcode = this.UpzilaCodeForm.value.DistDescription;
+    n.Distcode = value;
 
     this.accountingService
       .getUpizila(n)
