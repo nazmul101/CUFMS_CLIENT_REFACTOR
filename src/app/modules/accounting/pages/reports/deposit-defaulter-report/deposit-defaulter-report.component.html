@@ -7,6 +7,7 @@
       <label class="col-md-3 col-form-label">Account Type</label>
       <div class="col-md-2">
         <input
+        appOnlyNumber
           type="text"
           class="form-control"
           id="AccNameInput"
@@ -87,6 +88,7 @@
       <label class="col-md-3 col-form-label">All Group No</label>
       <div class="col-md-2">
         <input
+        appOnlyNumber
           type="text"
           class="form-control"
           id="GroupTypeInput"
@@ -188,10 +190,10 @@
     </div>
 
     <div class="buttons">
-      <button class="btn btn-primary" id="btn1" (click)="ShowGrid()">
+      <button type="button" class="btn btn-primary" id="btn1" (click)="ShowGrid()">
         View
       </button>
-      <button class="btn btn-success ml-2" id="btn2" (click)="getReportToken()">
+      <button type="button" class="btn btn-success ml-2" id="btn2" (click)="getReportToken()">
         Print
       </button>
     </div>

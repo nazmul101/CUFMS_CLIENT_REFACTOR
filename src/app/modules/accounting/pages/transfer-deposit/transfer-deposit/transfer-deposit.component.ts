@@ -53,6 +53,7 @@ export class TransferDepositComponent implements OnInit, OnDestroy {
   PrintFOptFlag: any;
   PrintFlag: any;
   displayIFrame = false;
+  VoucherNo: any;
 
   constructor(
     private fb: FormBuilder,
@@ -73,6 +74,7 @@ export class TransferDepositComponent implements OnInit, OnDestroy {
     });
     this.initializeForm();
     this.getInputHelp();
+    document.getElementById('memberno').focus();
   }
 
   ngOnDestroy(): void {
@@ -233,16 +235,36 @@ export class TransferDepositComponent implements OnInit, OnDestroy {
         if (r.Success) {
           this.detailsData.DepositTransactions = r.DepositTransactions;
           this.ReloadRepositList(r.DepositTransactions);
-            console.log("this is I", i)
-          if(i==0){
+          setTimeout(
+            () => document.getElementById(`TrnAmount${i}`).focus(),
+            100
+          );
+        } else {
+          alert(r.Message);
+        }
+      });
+  }
+
+  onAmountEnterEvent(e: KeyboardEvent, i: number, x: FormGroup): void {
+    if (e.keyCode != 13) return;
+    var item = x.value as ITransferDepositTransactionModel;
+    this.detailsData.DepositTransactions[i].Selected = true;
+    this.detailsData.DepositTransactions[i].TrnAmount = item.TrnAmount;
+    console.log(this.detailsData);
+    this.pService
+      .onAmountChange(this.detailsData)
+      .pipe(takeUntil(this.destroy$))
+      .subscribe((r) => {
+        if (r.Success) {
+          this.detailsData.DepositTransactions = r.DepositTransactions;
+          this.ReloadRepositList(r.DepositTransactions);
+          if (this.detailsData.DepositTransactions.length - 1 != i) {
             setTimeout(
-              () => document.getElementById(`TrnAmount${1}`).focus(),
-              100
+              () => document.getElementById(`TrnAmount${i + 1}`).focus(),
+              10
             );
-         
-          }else if(i==1){
-            document.getElementById(`update`).focus()
-    
+          } else {
+            document.getElementById(`update`).focus();
           }
         } else {
           alert(r.Message);
@@ -276,7 +298,9 @@ export class TransferDepositComponent implements OnInit, OnDestroy {
       totalAmount += x.TrnAmount;
     });
     this.detailsData.TotalAmount = totalAmount;
-    this.cashDepositForm.controls['TotalAmount'].setValue(totalAmount);
+    this.cashDepositForm.controls['TotalAmount'].setValue(
+      totalAmount.toLocaleString('en-US', { minimumFractionDigits: 2 })
+    );
   }
 
   private AddToDepositedAccount(
@@ -286,7 +310,9 @@ export class TransferDepositComponent implements OnInit, OnDestroy {
       GLAccNo: [x.GLAccNo],
       GLAccDesc: [x.GLAccDesc],
       PayTypeDes: [x.PayTypeDes],
-      TrnAmount: [x.TrnAmount],
+      TrnAmount: [
+        x.TrnAmount.toLocaleString('en-US', { minimumFractionDigits: 2 }),
+      ],
       MarkRecord: [x.MarkRecord],
     });
   }
@@ -306,9 +332,14 @@ export class TransferDepositComponent implements OnInit, OnDestroy {
       .SubmitDeposit(fValue)
       .pipe(takeUntil(this.destroy$))
       .subscribe((data) => {
+        this.VoucherNo = data.VoucherNo;
+        console.log("Voucheeeeeer:",this.VoucherNo)
         this.spinner.hide();
+        console.log('AllVchData::::->', data);
+
         if (!data.Success) {
           alert(data.Message);
+          location.reload();
           return;
         }
         alert(data.Message);
@@ -318,11 +349,8 @@ export class TransferDepositComponent implements OnInit, OnDestroy {
         ) {
           this.getReportToken();
         } else {
-          setTimeout(() => {
-            location.reload();
-          }, 1000);
+          location.reload();
         }
-        //location.reload();
       });
   }
 
@@ -339,12 +367,10 @@ export class TransferDepositComponent implements OnInit, OnDestroy {
       .getReportToken(this.reportModel)
       .pipe(takeUntil(this.destroy$))
       .subscribe(
-        async (x) => {
-          await this.setIframe(x);
+        (x) => {
+          this.setIframe(x);
           this.spinner.hide();
-          setTimeout(() => {
-            location.reload();
-          }, 80000);
+          location.reload();
         },
         (err) => {
           this.spinner.hide();
@@ -362,7 +388,14 @@ export class TransferDepositComponent implements OnInit, OnDestroy {
     this.reportModel.Values.push(
       new ReportKeyValue('MemberName', this.detailsData.MemberName)
     );
-    this.reportModel.Values.push(new ReportKeyValue('VchNo', fValue.VoucherNo));
+    console.log("Testttt->",this.UserData)
+    if (this.UserData?.AutoVchflag) {
+      this.reportModel.Values.push(new ReportKeyValue('VchNo', this.VoucherNo));
+    } else {
+      this.reportModel.Values.push(
+        new ReportKeyValue('VchNo', fValue.VoucherNo)
+      );
+    }
   }
 
   private setIframe = (x: any) => {

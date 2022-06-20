@@ -47,6 +47,7 @@ export class LoanSettlementComponent implements OnInit, OnDestroy {
   public accountDetailsData: ILoanSettlementAccountDetails;
   public DepositedAccountList: FormArray;
   displayIFrame = false;
+  VoucherNo:any;
 
   constructor(
     private fb: FormBuilder,
@@ -213,20 +214,27 @@ export class LoanSettlementComponent implements OnInit, OnDestroy {
     this.pService
       .OnTransTypeChange(fValue)
       .pipe(takeUntil(this.destroy$))
-      .subscribe((data) => {
-        this.spinner.hide();
-        if (!data.Success) {
-          alert(data.Message);
-          this.loanSettlementForm.controls['TransactionTypeId'].setValue(0);
-          this.loanSettlementForm.controls['TransactionTypeCode'].setValue('');
-          return;
+      .subscribe(
+        (data) => {
+          this.spinner.hide();
+          if (!data.Success) {
+            alert(data.Message);
+            this.loanSettlementForm.controls['TransactionTypeId'].setValue(0);
+            this.loanSettlementForm.controls['TransactionTypeCode'].setValue(
+              ''
+            );
+            return;
+          }
+          this.accountDetailsData.CalInterestAmt =
+            data.DepositTransactions[1].TrnAmount.toString();
+          this.detailsData.DepositTransactions = data.DepositTransactions;
+          this.ReloadRepositList(data.DepositTransactions);
+          setTimeout(() => document.getElementById(`TrnAmount${1}`).focus(), 100);
+        },
+        (err) => {
+          this.spinner.hide();
         }
-        this.accountDetailsData.CalInterestAmt =
-          data.DepositTransactions[1].TrnAmount.toString();
-        this.detailsData.DepositTransactions = data.DepositTransactions;
-        this.ReloadRepositList(data.DepositTransactions);
-        setTimeout(() => document.getElementById(`TrnAmount`).focus(), 100);
-      });
+      );
   }
 
   onAccountNoSelect(value: string): void {
@@ -276,7 +284,9 @@ export class LoanSettlementComponent implements OnInit, OnDestroy {
       totalAmount += x.TrnAmount;
     });
     this.detailsData.TotalAmount = totalAmount;
-    this.loanSettlementForm.controls['TotalAmount'].setValue(totalAmount);
+    this.loanSettlementForm.controls['TotalAmount'].setValue(
+      totalAmount.toLocaleString('en-US', { minimumFractionDigits: 2 })
+    );
   }
 
   private AddToDepositedAccount(x: ILoanSettlementTransactionModel): FormGroup {
@@ -284,18 +294,14 @@ export class LoanSettlementComponent implements OnInit, OnDestroy {
       GLAccNo: [x.GLAccNo],
       GLAccDesc: [x.GLAccDesc],
       PayTypeDes: [x.PayTypeDes],
-      TrnAmount: [x.TrnAmount],
+      TrnAmount: [
+        x.TrnAmount.toLocaleString('en-US', { minimumFractionDigits: 2 }),
+      ],
     });
   }
 
   onAmountChange(i: number, x: FormGroup): void {
-    console.log("this is I", i)
-    if(i==1){
-      document.getElementById(`update`).focus();
-    }else{
-      document.getElementById(`update`).focus();
-    }
-    
+    console.log('this is I', i);
     var fValue = this.getFormValue() as LoanSettlementCreateModel;
     fValue.AccountDetails = this.accountDetailsData;
     var item = x.value as ILoanSettlementTransactionModel;
@@ -312,9 +318,10 @@ export class LoanSettlementComponent implements OnInit, OnDestroy {
         if (r.Success) {
           this.detailsData.DepositTransactions = r.DepositTransactions;
           this.ReloadRepositList(r.DepositTransactions);
-          
-            
-        
+          setTimeout(
+            () => document.getElementById(`TrnAmount${i}`).focus(),
+            100
+          );
         } else {
           fValue.DepositedAccountList[i].TrnAmount = 0;
           this.ReloadRepositList(fValue.DepositedAccountList);
@@ -323,6 +330,40 @@ export class LoanSettlementComponent implements OnInit, OnDestroy {
       });
   }
 
+  onAmountEnterHandler(e: KeyboardEvent, i: number, x: FormGroup) {
+    if (e.keyCode != 13) return;
+    console.log('this is I', i);
+    var fValue = this.getFormValue() as LoanSettlementCreateModel;
+    fValue.AccountDetails = this.accountDetailsData;
+    var item = x.value as ILoanSettlementTransactionModel;
+    fValue.DepositedAccountList[i].Selected = true;
+    fValue.DepositedAccountList[i].TrnAmount = item.TrnAmount;
+    fValue.MemRegNo = this.detailsData.MemRegNo;
+    fValue.MemSubRegNo = this.detailsData.MemSubRegNo;
+    fValue.MemColCode = this.detailsData.MemColCode;
+    console.log('====', fValue);
+    this.pService
+      .onAmountChange(fValue)
+      .pipe(takeUntil(this.destroy$))
+      .subscribe((r) => {
+        if (r.Success) {
+          this.detailsData.DepositTransactions = r.DepositTransactions;
+          this.ReloadRepositList(r.DepositTransactions);
+          if (this.detailsData.DepositTransactions.length - 1 != i) {
+            setTimeout(
+              () => document.getElementById(`TrnAmount${i + 1}`).focus(),
+              10
+            );
+          } else {
+            document.getElementById(`update`).focus();
+          }
+        } else {
+          fValue.DepositedAccountList[i].TrnAmount = 0;
+          this.ReloadRepositList(fValue.DepositedAccountList);
+          alert(r.Message);
+        }
+      });
+  }
   onUpdate(): void {
     if (this.loanSettlementForm.invalid) {
       alert('Please fill all the required field!');
@@ -343,6 +384,7 @@ export class LoanSettlementComponent implements OnInit, OnDestroy {
       .pipe(takeUntil(this.destroy$))
       .subscribe((data) => {
         this.spinner.hide();
+        this.VoucherNo=data.VoucherNo
         if (!data.Success) {
           alert(data.Message);
           return;
@@ -354,9 +396,7 @@ export class LoanSettlementComponent implements OnInit, OnDestroy {
         ) {
           this.getReportToken();
         } else {
-          setTimeout(() => {
-            location.reload();
-          }, 1000);
+          location.reload();
         }
       });
   }
@@ -374,12 +414,10 @@ export class LoanSettlementComponent implements OnInit, OnDestroy {
       .getReportToken(this.reportModel)
       .pipe(takeUntil(this.destroy$))
       .subscribe(
-        async (x) => {
-          await this.setIframe(x);
+        (x) => {
+          this.setIframe(x);
           this.spinner.hide();
-          setTimeout(() => {
-            location.reload();
-          }, 10000);
+          location.reload();
         },
         (err) => {
           this.spinner.hide();
@@ -397,7 +435,14 @@ export class LoanSettlementComponent implements OnInit, OnDestroy {
     this.reportModel.Values.push(
       new ReportKeyValue('MemberName', this.detailsData.MemberName)
     );
-    this.reportModel.Values.push(new ReportKeyValue('VchNo', fValue.VoucherNo));
+    if(this.UserData?.AutoVchflag)
+    {
+      this.reportModel.Values.push(new ReportKeyValue('VchNo', this.VoucherNo));
+    }
+    else{
+      this.reportModel.Values.push(new ReportKeyValue('VchNo', fValue.VoucherNo));
+    }
+
     this.reportModel.Values.push(
       new ReportKeyValue('TransactionTypeCode', fValue.TransactionTypeCode)
     );

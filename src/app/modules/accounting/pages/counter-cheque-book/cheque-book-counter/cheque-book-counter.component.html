@@ -39,6 +39,7 @@
     <label for="inputDesc" class="col-md-2">Beginning No:</label>
     <div class="pl-2 form-group col-md-6">
       <input
+        appOnlyNumber
         type="text"
         formControlName="BeginNo"
         class="form-control"
@@ -52,6 +53,7 @@
     <label for="inputDesc" class="col-md-2">Ending No :</label>
     <div class="pl-2 form-group col-md-6">
       <input
+        appOnlyNumber
         type="text"
         formControlName="EndNo"
         (keydown)="onEnterEndNoHandler($event)"

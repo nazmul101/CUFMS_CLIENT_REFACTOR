@@ -21,6 +21,7 @@
       <label class="col-md-3 col-form-label">All Account Type</label>
       <div class="col-md-3">
         <input
+        appOnlyNumber
           (focusout)="onChangeAccTypeCode($event)"
           type="text"
           class="form-control"
@@ -107,6 +108,7 @@
       <label class="col-md-3 col-form-label">All Group No</label>
       <div class="col-md-3">
         <input
+        appOnlyNumber
           (focusout)="onChangeGroupCode($event)"
           type="text"
           class="form-control"
@@ -150,6 +152,7 @@
       <label class="col-md-3 col-form-label">All Trn.Type</label>
       <div class="col-md-3">
         <input
+        appOnlyNumber
           (focusout)="onChangeTrnTypeCode($event)"
           type="text"
           class="form-control"
@@ -193,6 +196,7 @@
       <label class="col-md-3 col-form-label">All Trn.Mode</label>
       <div class="col-md-3">
         <input
+        appOnlyNumber
           (focusout)="onChangeTrnModeCode($event)"
           type="text"
           class="form-control"
@@ -238,6 +242,7 @@
       <label class="col-md-3 col-form-label">All Trn. Nature</label>
       <div class="col-md-3">
         <input
+        appOnlyNumber
           (focusout)="onChangePurposeCode($event)"
           type="text"
           class="form-control"
@@ -349,6 +354,7 @@
       <label class="col-md-3 col-form-label">All User Id No</label>
       <div class="col-md-3">
         <input
+        appOnlyNumber
           (focusout)="onChangeTellerCode($event)"
           type="text"
           class="form-control"
@@ -632,7 +638,7 @@
     </div> -->
 
     <div class="buttons">
-      <button class="btn btn-success" (click)="getReportToken()">
+      <button type="button" class="btn btn-success" (click)="getReportToken()">
         Preview/Print
       </button>
     </div>

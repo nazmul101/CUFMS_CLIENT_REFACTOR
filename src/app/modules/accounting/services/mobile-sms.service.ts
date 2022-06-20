@@ -25,4 +25,8 @@ export class MobileSmsService {
     return this.httpClient.get(createUrl(`Accounting/SMSMemberBalanceLedgerBalance/AccLedBalSMSSend?accountList=`+data));
     //return this.httpClient.post(createUrl(`Accounting/SMSMemberBalanceLedgerBalance/AccLedBalSMSSend`), body);
   }
+
+  public SendMsg(data:any){
+    return this.httpClient.post(createUrl(`Accounting/SMSMemberBalanceLedgerBalance/SendSMS`), data);
+  }
 }

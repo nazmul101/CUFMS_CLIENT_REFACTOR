@@ -24,6 +24,7 @@
                       interestWithdrawalForm.value.AccountTypeCode
                     )
                   "
+                  appOnlyNumber
                 />
               </div>
               <div class="col-md-3">
@@ -56,6 +57,7 @@
                   formControlName="OldAccountNo"
                   (change)="onOldAccNoChange()"
                   (keydown)="onEnterOldAccHandler($event)"
+                  appOnlyNumber
                 />
               </div>
             </div>
@@ -68,6 +70,7 @@
                   class="form-control"
                   formControlName="ManualAccountNo"
                   (keydown)="onEnterManualAccHandler($event)"
+                  appOnlyNumber
                 />
               </div>
             </div>
@@ -82,6 +85,7 @@
                   class="form-control"
                   formControlName="MemberNo"
                   (change)="onMemberChange()"
+                  appOnlyNumber
                 />
               </div>
               <label class="col-md-4 col-form-label">{{
@@ -129,6 +133,7 @@
                       interestWithdrawalForm.value.TransactionTypeCode
                     )
                   "
+                  appOnlyNumber
                 />
               </div>
               <div class="col-md-3">
@@ -184,7 +189,7 @@
               </div>
               <div class="col-md-4">
                 <select
-                  class="form-control"
+                  class="form-control pt-0"
                   formControlName="BankId"
                   (change)="onBankChange(interestWithdrawalForm.value.BankId)"
                 >
@@ -251,7 +256,9 @@
                       type="text"
                       formControlName="TrnAmount"
                       (change)="onItemChange(i, item)"
+                      onfocus="this.select()"
                       (keydown)="onAmountEnterHandler($event, i, item)"
+                      appOnlyNumber
                     />
                   </div>
                 </div>

@@ -102,6 +102,7 @@
       <label class="col-md-3 col-form-label">All</label>
       <div class="col-md-3">
         <input
+          appOnlyNumber
           (focusout)="onChangeTellerCode($event)"
           type="text"
           class="form-control"
@@ -115,7 +116,9 @@
         <select
           class="form-control pt-0"
           formControlName="Teller"
-          [attr.disabled]="CsVchWiseTransactionReportForm.value.IsAllTeller ? '' : null"
+          [attr.disabled]="
+            CsVchWiseTransactionReportForm.value.IsAllTeller ? '' : null
+          "
           (change)="onChangeTeller($event)"
         >
           <option value="0">-Select-</option>
@@ -148,6 +151,7 @@
       <label class="col-md-3 col-form-label">All</label>
       <div class="col-md-3">
         <input
+          appOnlyNumber
           (focusout)="onChangeCollectorCode($event)"
           type="text"
           class="form-control"
@@ -159,7 +163,9 @@
 
       <div class="col-md-5">
         <select
-          [attr.disabled]="CsVchWiseTransactionReportForm.value.IsAllCollector ? '' : null"
+          [attr.disabled]="
+            CsVchWiseTransactionReportForm.value.IsAllCollector ? '' : null
+          "
           class="form-control pt-0"
           formControlName="Collector"
           (change)="onChangeCollector($event)"
@@ -240,7 +246,7 @@
     </div>
 
     <div class="buttons">
-      <button class="btn btn-success" (click)="getReportToken()">
+      <button type="button" class="btn btn-success" (click)="getReportToken()">
         Preview/Print
       </button>
     </div>

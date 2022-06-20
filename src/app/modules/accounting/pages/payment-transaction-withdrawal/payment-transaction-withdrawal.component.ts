@@ -33,7 +33,10 @@ import { getUserInfo } from 'src/app/selector/user.selectors';
 import { ActivatedRoute, ActivatedRouteSnapshot } from '@angular/router';
 import { promise } from 'protractor';
 import { environment } from 'src/environments/environment';
-import { ReportCommonModel, ReportKeyValue } from 'src/app/Models/report-common.model';
+import {
+  ReportCommonModel,
+  ReportKeyValue,
+} from 'src/app/Models/report-common.model';
 import { ReportCommonService } from 'src/app/services/report-common.service';
 
 @Component({
@@ -62,8 +65,8 @@ export class PaymentTransactionWithdrawalComponent
   availableAmount: any;
   ledgerBalance: any;
   UserData: UserInfo;
-  PrintFlag:any;
-  PrintFOptFlag:any;
+  PrintFlag: any;
+  PrintFOptFlag: any;
 
   public Transactions: FormArray;
   imageUrl: string = '';
@@ -83,9 +86,9 @@ export class PaymentTransactionWithdrawalComponent
   ) {
     this.detailsData = {
       Success: true,
-
     };
-    this.reportModel.ReportName = 'CCULB_rptCSContraTransactionVchForWithdrawal';
+    this.reportModel.ReportName =
+      'CCULB_rptCSContraTransactionVchForWithdrawal';
     this.reportModel.Values = [];
   }
 
@@ -171,7 +174,9 @@ export class PaymentTransactionWithdrawalComponent
       GLAccNo: [x.GLAccNo],
       GLAccDesc: [x.GLAccDesc],
       PayTypeDes: [x.PayTypeDes],
-      TrnAmount: [x.TrnAmount],
+      TrnAmount: [
+        x.TrnAmount.toLocaleString('en-US', { minimumFractionDigits: 2 }),
+      ],
       Id: [x.Id],
     });
   }
@@ -182,8 +187,8 @@ export class PaymentTransactionWithdrawalComponent
       .GetInputHelp()
       .pipe(takeUntil(this.destroy$))
       .subscribe((data) => {
-
         this.viewData = data;
+        console.log('Flag Value All--->', this.viewData);
         data.Transactions.forEach((x) => {
           this.addItem(x);
         });
@@ -217,9 +222,9 @@ export class PaymentTransactionWithdrawalComponent
         this.paymentWithdrawalForm.controls['AccTypeClass'].setValue(
           data.AccTypeClass
         );
-        if(this.viewData.ShowOldAccount){
+        if (this.viewData.ShowOldAccount) {
           document.getElementById(`OldAccountNo`).focus();
-        }else{
+        } else {
           document.getElementById(`MemberNo`).focus();
         }
       });
@@ -301,18 +306,14 @@ export class PaymentTransactionWithdrawalComponent
   }
   onEnterOldAccHandler(e: KeyboardEvent) {
     if (e.keyCode != 13) return;
-    if (!this.paymentWithdrawalForm.controls['OldAccountNo'].value) {
-      document.getElementById(`ManualAccountNo`).focus();
-      return;
-    }
+    document.getElementById(`ManualAccountNo`).focus();
+    return;
   }
 
   onEnterManualAccHandler(e: KeyboardEvent) {
     if (e.keyCode != 13) return;
-    if (!this.paymentWithdrawalForm.controls['ManualAccountNo'].value) {
-      document.getElementById(`MemberNo`).focus();
-      return;
-    }
+    document.getElementById(`MemberNo`).focus();
+    return;
   }
 
   onMemberChange(): void {
@@ -330,7 +331,6 @@ export class PaymentTransactionWithdrawalComponent
           this.paymentWithdrawalForm.controls['MemberNo'].setValue('');
           return;
         }
-        document.getElementById(`TransactionTypeCode`).focus();
         this.detailsData = data;
         this.ViewImage();
         this.LoanDefaulterList = data.LoanDefaulterList ?? [];
@@ -340,9 +340,16 @@ export class PaymentTransactionWithdrawalComponent
         this.paymentWithdrawalForm.controls['AccountNo'].setValue(
           data.AccountNo
         );
+        document.getElementById(`TransactionTypeCode`).focus();
       });
     this.TrnHistory();
-   
+  }
+  onMemberEnterChange(e: KeyboardEvent) {
+    if (e.keyCode != 13) return;
+    if (!this.paymentWithdrawalForm.value.MemberNo) {
+      document.getElementById(`MemberNo`).focus();
+      return;
+    }
   }
 
   TrnHistory(): void {
@@ -395,6 +402,7 @@ export class PaymentTransactionWithdrawalComponent
     fValue.AccountDetails = this.detailsData;
     fValue.MemType = this.detailsData.MemType;
     fValue.CheckTrnWithDrawalValidity = true;
+    fValue.AutoVchflag = this.UserData.AutoVchflag;
     this.spinner.show();
     this.pService
       .onVoucherNoChange(fValue)
@@ -414,7 +422,7 @@ export class PaymentTransactionWithdrawalComponent
         data.Transactions.forEach((x) => {
           this.addItem(x);
           this.paymentWithdrawalForm.controls['TotalAmount'].setValue(
-            x.TrnAmount
+            x.TrnAmount.toLocaleString('en-US', { minimumFractionDigits: 2 })
           );
           var temp = '';
           for (var i = 0; i < this.detailsData.LienAmt.length; i++) {
@@ -451,33 +459,24 @@ export class PaymentTransactionWithdrawalComponent
       alert('Please fill all the required field!');
       return;
     }
-    if (this.availableAmount > this.ledgerBalance) {
-      alert('Insufficient Balance');
-    } else {
-      this.spinner.show();
-      var fValue = this.getFormValue();
-      this.pService
-        .Submit(fValue)
-        .pipe(takeUntil(this.destroy$))
-        .subscribe((data) => {
-          this.spinner.hide();
-          if (!data.Success) {
-            alert(data.Message);
-            return;
-          }
+    this.spinner.show();
+    var fValue = this.getFormValue();
+    this.pService
+      .Submit(fValue)
+      .pipe(takeUntil(this.destroy$))
+      .subscribe((data) => {
+        this.spinner.hide();
+        if (!data.Success) {
           alert(data.Message);
-          if(this.viewData.PrintFlag==1 && this.viewData.PrintFOptFlag==1)
-          {
-            this.getReportToken();
-          }
-          else{
-            setTimeout(() => {
-              location.reload();
-            }, 1000);
-          }
-
-        });
-    }
+          return;
+        }
+        alert(data.Message);
+        if (this.viewData.PrintFlag == 1 && this.viewData.PrintFOptFlag == 1) {
+          this.getReportToken();
+        } else {
+          location.reload();
+        }
+      });
   }
 
   onVoucherChange(): void {
@@ -492,23 +491,28 @@ export class PaymentTransactionWithdrawalComponent
     this.pService
       .onVoucherNoChange(fValue)
       .pipe(takeUntil(this.destroy$))
-      .subscribe((data: any) => {
-        this.spinner.hide();
-        if (!data.Success) {
-          alert(data.Message);
-          this.paymentWithdrawalForm.controls['VoucherNo'].setValue('');
-          return;
+      .subscribe(
+        (data: any) => {
+          this.spinner.hide();
+          if (!data.Success) {
+            alert(data.Message);
+            this.paymentWithdrawalForm.controls['VoucherNo'].setValue('');
+            return;
+          }
+          this.Transactions.removeAt(0);
+          data.Transactions.forEach((x) => {
+            this.addItem(x);
+          });
+          if (data.DivChqBookMSG) this.showModal = true;
+          setTimeout(
+            () => document.getElementById(`PayTypeDes${0}`).focus(),
+            100
+          );
+        },
+        (err) => {
+          this.spinner.hide();
         }
-        this.Transactions.removeAt(0);
-        data.Transactions.forEach((x) => {
-          this.addItem(x);
-        });
-        if (data.DivChqBookMSG) this.showModal = true;
-        setTimeout(
-          () => document.getElementById(`PayTypeDes${0}`).focus(),
-          100
-        );
-      });
+      );
   }
   callChequebookModal() {
     this.showModal = false;
@@ -532,10 +536,10 @@ export class PaymentTransactionWithdrawalComponent
   }
 
   ViewImage() {
-    console.log("This is memno", this.paymentWithdrawalForm.value.MemberNo)
+    console.log('This is memno', this.paymentWithdrawalForm.value.MemberNo);
     this.spinner.show();
     var fValue = this.getFormValue();
-    console.log("This is details data", this.detailsData)
+    console.log('This is details data', this.detailsData);
     this.imageService
       .GetMemberImages(fValue.MemberNo, this.detailsData.MemType)
       .pipe(takeUntil(this.destroy$))
@@ -544,8 +548,6 @@ export class PaymentTransactionWithdrawalComponent
         this.imageUrl = data.ImagePicture;
       });
   }
-
-
 
   public getReportToken = () => {
     if (this.paymentWithdrawalForm.controls['MemberNo'].value == '') {
@@ -560,12 +562,10 @@ export class PaymentTransactionWithdrawalComponent
       .getReportToken(this.reportModel)
       .pipe(takeUntil(this.destroy$))
       .subscribe(
-        async (x) => {
-         await this.setIframe(x);
+        (x) => {
+          this.setIframe(x);
           this.spinner.hide();
-          setTimeout(() => {
-            location.reload();
-          }, 10000);
+          location.reload();
         },
         (err) => {
           this.spinner.hide();
@@ -575,7 +575,8 @@ export class PaymentTransactionWithdrawalComponent
   private setParameter(): void {
     var fValue = this.paymentWithdrawalForm.value;
     this.reportModel.Values = [];
-    this.reportModel.ReportName = 'CCULB_rptCSContraTransactionVchForWithdrawal';
+    this.reportModel.ReportName =
+      'CCULB_rptCSContraTransactionVchForWithdrawal';
     console.log('PushedVaalue:', fValue.MemberNo);
     this.reportModel.Values.push(
       new ReportKeyValue('MemberNo', fValue.MemberNo)
@@ -583,18 +584,16 @@ export class PaymentTransactionWithdrawalComponent
     this.reportModel.Values.push(
       new ReportKeyValue('MemberName', this.detailsData.MemberName)
     );
-    this.reportModel.Values.push(new ReportKeyValue('VchNo', fValue.VoucherOrChqNo));
-    this.reportModel.Values.push(new ReportKeyValue('transactionTypeCode', fValue.TransactionTypeCode));
-
-    
+    this.reportModel.Values.push(
+      new ReportKeyValue('VchNo', fValue.VoucherOrChqNo)
+    );
+    this.reportModel.Values.push(
+      new ReportKeyValue('transactionTypeCode', fValue.TransactionTypeCode)
+    );
   }
 
   private setIframe = (x: any) => {
     var iFramePath = environment.reportUrl + 'id=' + x.id + '&token=' + x.token;
     window.open(iFramePath, '_blank');
-
   };
-
-
-  
 }

@@ -1,5 +1,8 @@
 <app-accounting-wrapper>
-  <form [formGroup]="InoperativeOperativeForm" class="mx-auto border col-md-9 pb-2">
+  <form
+    [formGroup]="InoperativeOperativeForm"
+    class="mx-auto border col-md-9 pb-2"
+  >
     <p class="bg-dark title">Inoperative/Operative Account Reports</p>
 
     <div class="form-group row">
@@ -30,6 +33,7 @@
       <label class="col-md-3 col-form-label">Account Type</label>
       <div class="col-md-2">
         <input
+          appOnlyNumber
           type="text"
           class="form-control"
           id="AccNameInput"
@@ -70,6 +74,7 @@
       <label class="col-md-3 col-form-label">All Collector Code </label>
       <div class="col-md-2">
         <input
+          appOnlyNumber
           type="text"
           class="form-control"
           id="CollectorCodeInput"
@@ -110,6 +115,7 @@
       <label class="col-md-3 col-form-label">All Group Name</label>
       <div class="col-md-2">
         <input
+          appOnlyNumber
           type="text"
           class="form-control"
           id="GroupTypeInput"
@@ -180,7 +186,7 @@
     </div>
 
     <div class="buttons">
-      <button class="btn btn-success" (click)="getReportToken()">Print</button>
+      <button type="button" class="btn btn-success" (click)="getReportToken()">Print</button>
     </div>
   </form>
 </app-accounting-wrapper>

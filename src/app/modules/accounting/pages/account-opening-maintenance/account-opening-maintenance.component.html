@@ -9,7 +9,7 @@
               <div class="col-md-2">
                 <input type="text" class="form-control" formControlName="AccountTypeCode" (change)="
                       onAccountTypeChange(accountOpenForm.value.AccountTypeCode)
-                    " />
+                    "  />
               </div>
               <div class="col-md-3">
                 <select class="form-control pt-0" formControlName="AccountTypeId" (change)="
@@ -100,7 +100,7 @@
             <div *ngIf="accountViewModel.ShowWithdrawalAC" class="form-group row">
               <label class="col-md-3 col-form-label">WithdrawalA/C:</label>
               <div class="col-md-5">
-                <select id="withdrawal" class="form-control pt-0" formControlName="WithdrawalAccountTypeId" (change)="onWithdrawalEnterEvent($event)" (keydown)="onWithdrawalEnterEvent($event)">
+                <select id="withdrawal" class="form-control pt-0" formControlName="WithdrawalAccountTypeId" (change)="onWithdrawalEnterEvent()" >
                   <option value="0">-Select-</option>
                   <option *ngFor="let item of inputHelpData.WithdrawalAccountTypeList" [value]="item.Id">
                     {{ item.Description }}

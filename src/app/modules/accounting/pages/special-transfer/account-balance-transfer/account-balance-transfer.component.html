@@ -6,11 +6,7 @@
           Account Balance Transfer From..........
         </p>
         <div class="card">
-          <!-- <div class="card-header bg-primary">
-                    <h6 class="card-title text-white mb-0">
-                        Account Balance Transfer From..........
-                      </h6>
-                </div> -->
+
           <div class="card-body">
             <div class="form-group row">
               <label class="col-md-3 col-form-label"
@@ -21,6 +17,7 @@
                   type="text"
                   class="form-control"
                   (change)="onFromMemberChange(setupForm.value.FromMemberNo)"
+                  (keydown)="onEnterFromMemberNoHandler($event)"
                   formControlName="FromMemberNo"
                 />
               </div>
@@ -44,6 +41,7 @@
               </div>
               <div class="col-md-3">
                 <select
+                  id="FromAccountTypeId"
                   formControlName="FromAccountTypeId"
                   class="form-control pt-0"
                   (change)="onFromTypeChange(setupForm.value.FromAccountTypeId)"
@@ -146,6 +144,7 @@
                   class="form-control"
                   (change)="onToMemberChange(setupForm.value.ToMemberNo)"
                   formControlName="ToMemberNo"
+                  id="ToMemberNo"
                 />
               </div>
               <div class="col-md-3 mt-0 pt-0">
@@ -168,6 +167,7 @@
               <div class="col-md-3">
                 <select
                   formControlName="ToAccountTypeId"
+                  id="ToAccountTypeId"
                   class="form-control pt-0"
                   (change)="onToTypeChange(setupForm.value.ToAccountTypeId)"
                 >
@@ -209,6 +209,8 @@
                   type="text"
                   class="form-control"
                   formControlName="VoucherNo"
+                  id="VoucherNo"
+                  (keydown)="onEnterVoucherNoHandler($event)"
                 />
               </div>
             </div>
@@ -217,6 +219,7 @@
               <label class="col-md-3 col-form-label">Interest Amount:</label>
               <div class="form-group col-md-5">
                 <input
+                appOnlyNumber
                   type="text"
                   class="form-control"
                   (change)="
@@ -234,6 +237,7 @@
               <label class="col-md-3 col-form-label">Principal Amount :</label>
               <div class="form-group col-md-5">
                 <input
+                appOnlyNumber
                   type="text"
                   class="form-control"
                   (change)="
@@ -253,9 +257,12 @@
               >
               <div class="form-group col-md-5">
                 <input
+                appOnlyNumber
                   type="text"
                   class="form-control"
                   formControlName="TransactionAmount"
+                  id="TransactionAmount"
+                  (keydown)="onEnterTransactionAmountHandler($event)"
                 />
               </div>
             </div>
@@ -269,6 +276,8 @@
                   type="text"
                   class="form-control"
                   formControlName="FromDescription"
+                  id="FromDescription"
+                  (keydown)="onEnterFromDescriptionHandler($event)"
                 />
               </div>
             </div>
@@ -282,6 +291,7 @@
                   type="text"
                   class="form-control"
                   formControlName="ToDescription"
+                  id="ToDescription"
                 />
               </div>
             </div>

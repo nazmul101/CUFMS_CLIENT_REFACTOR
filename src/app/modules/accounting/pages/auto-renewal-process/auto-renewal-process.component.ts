@@ -55,7 +55,7 @@ export class AutoRenewalProcessComponent implements OnInit {
 
   private initializeForm() {
     this.AutoRenewalProcessForm = new FormGroup({
-      AccountType: new FormControl('',[Validators.required]),
+      AccountType: new FormControl('', [Validators.required]),
       SelectedAccountType: new FormControl('0'),
       GLDebitCodeType: new FormControl(''),
       GLDebitCode: new FormControl(''),
@@ -77,8 +77,6 @@ export class AutoRenewalProcessComponent implements OnInit {
         }
       );
   };
-
-  changeAccountTypeHandler = (e) => {};
 
   selectAccountTypeChangeHandler = (e) => {
     this.AccType = e.target.value;
@@ -133,11 +131,17 @@ export class AutoRenewalProcessComponent implements OnInit {
           this.spinner.hide();
         }
       );
+    this.AutoRenewalProcessForm.controls['SelectedAccountType'].setValue(
+      this.AccType
+    );
+    setTimeout(() => {
+      document.getElementById(`VoucherNo`).focus();
+    }, 100);
   };
 
   CalculateHandler = () => {
-    if(this.AutoRenewalProcessForm.invalid){
-      alert("Please Input the value");
+    if (this.AutoRenewalProcessForm.invalid) {
+      alert('Please Input the value');
       return;
     }
     this.spinner.show();
@@ -272,8 +276,8 @@ export class AutoRenewalProcessComponent implements OnInit {
   };
 
   public getReportToken = () => {
-    if(this.AutoRenewalProcessForm.invalid){
-      alert("Please Input the value")
+    if (this.AutoRenewalProcessForm.invalid) {
+      alert('Please Input the value');
       return;
     }
     this.spinner.show();
@@ -310,15 +314,14 @@ export class AutoRenewalProcessComponent implements OnInit {
     );
 
     this.reportModel.Values.push(new ReportKeyValue('AccName', this.AccName));
-    this.reportModel.Values.push(new ReportKeyValue('CommonNo2','0'));
+    this.reportModel.Values.push(new ReportKeyValue('CommonNo2', '0'));
 
     console.log(this.reportModel.Values);
   }
 
   private setIframe = (x: any) => {
-
     var iFramePath = environment.reportUrl + 'id=' + x.id + '&token=' + x.token;
 
-   window.open(iFramePath,"_blank");
+    window.open(iFramePath, '_blank');
   };
 }

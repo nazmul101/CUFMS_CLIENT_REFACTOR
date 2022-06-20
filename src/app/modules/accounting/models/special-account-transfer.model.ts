@@ -23,4 +23,6 @@ export class AccountTransferViewModel{
     AccNo: number
     AccBalance: string
     AccList: string[]
+    VPrintFlag:string
+    VPrintFOptFlag:string
 }

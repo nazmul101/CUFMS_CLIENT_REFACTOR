@@ -1,8 +1,5 @@
 <app-main-wrapper [module]="module">
-  <form
-    [formGroup]="AccountStatementForm"
-    class="mx-auto border col-md-7 pb-2"
-  >
+  <form [formGroup]="AccountStatementForm" class="mx-auto border col-md-7 pb-2">
     <p class="bg-dark title">Member Account Statement</p>
 
     <div class="form-group row">
@@ -11,7 +8,9 @@
       >
       <div class="col-md-3">
         <input
-          (focusout)="onChangeAccTypeCode($event)"
+          appOnlyNumber
+          (change)="onChangeAccTypeCode($event)"
+          (keydown)="onEnterAccTypeCodeHandler($event)"
           type="text"
           class="form-control"
           id="CodeNumber"
@@ -50,6 +49,7 @@
           formControlName="OldAcNo"
           name="OldAcNo"
           (focusout)="onChangeOldAcNo($event)"
+          (keydown)="onEnterOldAcNoHandler($event)"
         />
       </div>
     </div>
@@ -196,7 +196,7 @@
     </div>
 
     <div class="buttons">
-      <button class="btn btn-success" (click)="getReportToken()">
+      <button type="button" class="btn btn-success" (click)="getReportToken()">
         Preview/Print
       </button>
     </div>

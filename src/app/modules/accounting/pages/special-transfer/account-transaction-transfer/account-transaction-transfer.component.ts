@@ -44,11 +44,11 @@ export class AccountTransactionTransferComponent implements OnInit {
   initializeForm() {
     this.accountTransferTrnForm = new FormGroup({
       TransactionDate: new FormControl(''),
-      VoucherNo: new FormControl('',[Validators.required]),
-      MemberNoFrom: new FormControl('',[Validators.required]),
+      VoucherNo: new FormControl('', [Validators.required]),
+      MemberNoFrom: new FormControl('', [Validators.required]),
       AccountTypeFrom: new FormControl(''),
       AccountNoFrom: new FormControl('0'),
-      MemberNoTo: new FormControl('',[Validators.required]),
+      MemberNoTo: new FormControl('', [Validators.required]),
       AccountTypeTo: new FormControl(''),
       AccountNoTo: new FormControl('0'),
     });
@@ -63,6 +63,16 @@ export class AccountTransactionTransferComponent implements OnInit {
         );
         this.processDate = x.ProcessDate;
       });
+  }
+
+  // eneter key events
+  onEnterVoucherNoHandler(e: KeyboardEvent) {
+    if (e.keyCode != 13) return;
+    document.getElementById(`MemberNoFrom`).focus();
+  }
+  onEnterMemberNoFromHandler(e: KeyboardEvent) {
+    if (e.keyCode != 13) return;
+    document.getElementById(`AccountTypeFrom`).focus();
   }
 
   transactionDateChange() {
@@ -126,14 +136,12 @@ export class AccountTransactionTransferComponent implements OnInit {
         this.accountTransferTrnForm.controls['AccountTypeTo'].setValue(
           this.accountTransferTrnForm.value.AccountTypeFrom
         );
-        let dateData =
-          this.accountTransferTrnForm.value.TransactionDate.toString();
+        let dateData = this.accountTransferTrnForm.value.TransactionDate.toString();
         if (dateData.length > 10)
-          this.accountTransferTrnForm.value.TransactionDate =
-            this.datepipe.transform(
-              this.accountTransferTrnForm.value.TransactionDate,
-              'dd/MM/yyyy'
-            );
+          this.accountTransferTrnForm.value.TransactionDate = this.datepipe.transform(
+            this.accountTransferTrnForm.value.TransactionDate,
+            'dd/MM/yyyy'
+          );
         console.log(this.accountTransferTrnForm.value);
         this.transferService
           .ToMemAccTypeInfo(
@@ -172,11 +180,10 @@ export class AccountTransactionTransferComponent implements OnInit {
     }
     let dateData = this.accountTransferTrnForm.value.TransactionDate.toString();
     if (dateData.length > 10)
-      this.accountTransferTrnForm.value.TransactionDate =
-        this.datepipe.transform(
-          this.accountTransferTrnForm.value.TransactionDate,
-          'dd/MM/yyyy'
-        );
+      this.accountTransferTrnForm.value.TransactionDate = this.datepipe.transform(
+        this.accountTransferTrnForm.value.TransactionDate,
+        'dd/MM/yyyy'
+      );
     let data = {
       AccType: this.accountTransferTrnForm.value.AccountTypeFrom,
       TransactionDate: this.accountTransferTrnForm.value.TransactionDate,

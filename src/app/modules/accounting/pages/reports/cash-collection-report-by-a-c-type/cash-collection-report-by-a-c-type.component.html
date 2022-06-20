@@ -20,6 +20,7 @@
       <label class="col-md-3 col-form-label">All Account Type</label>
       <div class="col-md-3">
         <input
+          appOnlyNumber
           (change)="onChangeAccTypeCode()"
           type="text"
           class="form-control"
@@ -31,7 +32,9 @@
 
       <div class="col-md-5">
         <select
-          [attr.disabled]="CashCollectionReportByAccForm.value.IsAllAccType ? '' : null"
+          [attr.disabled]="
+            CashCollectionReportByAccForm.value.IsAllAccType ? '' : null
+          "
           class="form-control pt-0"
           formControlName="AccType"
           (change)="onChangeAccType()"
@@ -63,6 +66,7 @@
       <label class="col-md-3 col-form-label">All Collector Code</label>
       <div class="col-md-3">
         <input
+          appOnlyNumber
           (focusout)="onChangeCollectorCode()"
           type="text"
           class="form-control"
@@ -74,7 +78,9 @@
 
       <div class="col-md-5">
         <select
-          [attr.disabled]="CashCollectionReportByAccForm.value.IsAllCollector ? '' : null"
+          [attr.disabled]="
+            CashCollectionReportByAccForm.value.IsAllCollector ? '' : null
+          "
           class="form-control pt-0"
           formControlName="Collector"
           (change)="onChangeCollector()"
@@ -106,6 +112,7 @@
       <label class="col-md-3 col-form-label">All Group Name</label>
       <div class="col-md-3">
         <input
+          appOnlyNumber
           (focusout)="onChangeGroupCode()"
           type="text"
           class="form-control"
@@ -117,7 +124,9 @@
 
       <div class="col-md-5">
         <select
-          [attr.disabled]="CashCollectionReportByAccForm.value.IsAllGroup ? '' : null"
+          [attr.disabled]="
+            CashCollectionReportByAccForm.value.IsAllGroup ? '' : null
+          "
           class="form-control pt-0"
           formControlName="Group"
           (change)="onChangeGroup()"
@@ -149,13 +158,16 @@
       <label class="col-md-3 col-form-label">All Member No</label>
       <div class="col-md-3">
         <input
+          appOnlyNumber
           (focusout)="onChangeMemNo()"
           type="text"
           class="form-control"
           id="MemNo"
           formControlName="MemNo"
           name="MemNo"
-          [attr.disabled]="CashCollectionReportByAccForm.value.IsAllMember ? '' : null"
+          [attr.disabled]="
+            CashCollectionReportByAccForm.value.IsAllMember ? '' : null
+          "
         />
       </div>
 
@@ -185,6 +197,7 @@
       <label class="col-md-3 col-form-label">All User Id No</label>
       <div class="col-md-3">
         <input
+          appOnlyNumber
           (focusout)="onChangeTellerCode()"
           type="text"
           class="form-control"
@@ -198,7 +211,9 @@
         <select
           class="form-control pt-0"
           formControlName="Teller"
-          [attr.disabled]="CashCollectionReportByAccForm.value.IsAllTeller ? '' : null"
+          [attr.disabled]="
+            CashCollectionReportByAccForm.value.IsAllTeller ? '' : null
+          "
           (change)="onChangeTeller()"
         >
           <option value="0">-Select-</option>
@@ -286,7 +301,7 @@
     </div>
 
     <div class="buttons">
-      <button class="btn btn-success" (click)="getReportToken()">
+      <button type="button" class="btn btn-success" (click)="getReportToken()">
         Preview/Print
       </button>
     </div>

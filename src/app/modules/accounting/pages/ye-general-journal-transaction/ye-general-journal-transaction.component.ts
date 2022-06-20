@@ -1,11 +1,16 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnDestroy, OnInit } from '@angular/core';
 import { FormArray, FormBuilder, FormControl, FormGroup, Validators } from '@angular/forms';
+import { SafeResourceUrl } from '@angular/platform-browser';
 import { Router } from '@angular/router';
 import { NgxSpinnerService } from 'ngx-spinner';
 import { ToastrService } from 'ngx-toastr';
-import { first } from 'rxjs/operators';
+import { Subject } from 'rxjs';
+import { first, takeUntil } from 'rxjs/operators';
 import { IdDescription } from 'src/app/interfaces/id-description';
+import { ReportCommonModel, ReportKeyValue } from 'src/app/Models/report-common.model';
+import { ReportCommonService } from 'src/app/services/report-common.service';
 import { YeGeneralJournalTransactionService } from 'src/app/services/ye-general-journal-transaction.service';
+import { environment } from 'src/environments/environment';
 import { CashDataModel } from '../../models/general-journal-transaction.model';
 import { GLCatagoryModel, YeGeneralJounalTrnDepositTrnModel, YeGeneralJournalTrnSavedData } from '../../models/ye-general-journal-transaction.model';
 
@@ -15,6 +20,7 @@ import { GLCatagoryModel, YeGeneralJounalTrnDepositTrnModel, YeGeneralJournalTrn
   styleUrls: ['./ye-general-journal-transaction.component.css']
 })
 export class YeGeneralJournalTransactionComponent implements OnInit {
+  private destroy$: Subject<void> = new Subject<void>();
   totalCreditAmount:number = 0;
   totalDebitAmount:number = 0;
   CashDataAll:CashDataModel;
@@ -32,6 +38,11 @@ export class YeGeneralJournalTransactionComponent implements OnInit {
   showForm:boolean = true;
   showGLCode:boolean = false;
   showBank: boolean =  false;
+  private reportModel: ReportCommonModel = new ReportCommonModel();
+  iFrameUrl: SafeResourceUrl;
+  displayIFrame = false;
+  VPrintFlag:any;
+  VPrintFOptFlag:any;
   temporary:YeGeneralJounalTrnDepositTrnModel = new YeGeneralJounalTrnDepositTrnModel();
   constructor(
     private yeGeneralJournalTrnService: YeGeneralJournalTransactionService,
@@ -39,7 +50,12 @@ export class YeGeneralJournalTransactionComponent implements OnInit {
     private toaster: ToastrService,
     private spinner: NgxSpinnerService,
     private router: Router,
-  ) { }
+    private aService: ReportCommonService,
+  ) 
+  {
+    this.reportModel.ReportName = 'rptGLTransactionVchForYeGLTrn';
+    this.reportModel.Values = [];
+   }
 
   ngOnInit(): void {
     this.showBank = false;
@@ -58,7 +74,8 @@ export class YeGeneralJournalTransactionComponent implements OnInit {
       CtrlProcDate: new FormControl(''),
       CtrlPrmGLAutoVchCtrl: new FormControl(''),
       CtrlPrmAutoVchFlag: new FormControl(''),
-      TransactionType: new FormControl('0'),
+      TransactionType: new FormControl(''),
+      TransactionTypeDDL:new FormControl('0'),
       BankType: new FormControl('0'),
       ChequeNo: new FormControl(''),
       ChequeDescription: new FormControl(''),
@@ -73,10 +90,14 @@ export class YeGeneralJournalTransactionComponent implements OnInit {
   onPageLoad(){
     this.spinner.show();
     this.yeGeneralJournalTrnService.generalJournalTrnPageLoad().pipe(first()).subscribe((x:any)=>{
-      console.log(x);
+      console.log("AllData--->",x);
       this.TransactionTypeEnum = x.TransactionType;
       this.BankCodeList = x.BankCodeList;
       this.DepositTransactionData = x.DepositTransactions;
+      this.VPrintFlag=x.VPrintFlag;
+      this.VPrintFOptFlag=x.VPrintFOptFlag;
+      console.log("VPrintFlag",this.VPrintFlag)
+      console.log("this.VPrintFOptFlag",this.VPrintFOptFlag)
       this.yeGrneralJournalTransactionForm.controls['VoucherDate'].setValue(x.VoucherDate);
       x.DepositTransactions.forEach((data) => {
         this.addItem(data);
@@ -374,6 +395,7 @@ export class YeGeneralJournalTransactionComponent implements OnInit {
       }
       else{
         this.updateData();
+        
       }
     }
     else{
@@ -391,6 +413,10 @@ export class YeGeneralJournalTransactionComponent implements OnInit {
     this.yeGeneralJournalTrnService.generalJournalFinalUpdateData(this.yeGrneralJournalTransactionForm.value).pipe(first()).subscribe((x:any)=>{
       if(x==1){
         this.toaster.success("Data updated successfully.", "Success");
+        if(this.VPrintFlag==1 && this.VPrintFOptFlag==1)
+        {
+               this.getReportToken();
+        }
         this.ngOnInit();
       }
       else{
@@ -446,4 +472,66 @@ export class YeGeneralJournalTransactionComponent implements OnInit {
   cancelPage(){
     this.ngOnInit();
   }
+
+  public getReportToken = () => {
+    this.spinner.show();
+    this.setParameter();
+    this.displayIFrame = true;
+    console.log(this.reportModel);
+    this.aService
+      .getReportToken(this.reportModel)
+      .pipe(takeUntil(this.destroy$))
+      .subscribe(
+        (x) => {
+          this.setIframe(x);
+          this.spinner.hide();
+        },
+        (err) => {
+          this.spinner.hide();
+        }
+      );
+  };
+  private setParameter(): void {
+    var fValue = this.yeGrneralJournalTransactionForm.value;
+    this.reportModel.Values = [];
+
+
+    if(fValue.TransactionType==1)
+    {
+          this.reportModel.Values.push(
+         new ReportKeyValue('TrnTitle',   "CASH"));
+    
+    }
+    else if(fValue.TransactionType==48)
+    {
+          this.reportModel.Values.push(
+         new ReportKeyValue('TrnTitle',   "BANK"));
+    
+    }
+    if(fValue.TransactionType==3)
+    {
+          this.reportModel.Values.push(
+         new ReportKeyValue('TrnTitle',   "TRANSFER"));
+    }
+    else
+    {
+      this.reportModel.Values.push(
+        new ReportKeyValue('TrnTitle',   " "));
+    }
+    this.reportModel.Values.push(
+      new ReportKeyValue('VchNo', fValue.VoucherNo)
+    );
+
+
+
+
+
+    console.log(this.reportModel.Values);
+  }
+
+  private setIframe = (x: any) => {
+    var iFramePath = environment.reportUrl + 'id=' + x.id + '&token=' + x.token;
+
+    window.open(iFramePath, '_blank');
+  };
 }

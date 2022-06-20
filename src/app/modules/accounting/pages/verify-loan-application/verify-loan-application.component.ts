@@ -372,14 +372,8 @@ export class VerifyLoanApplicationComponent implements OnInit {
 
   public getReportToken = (event: any) => {
     console.log(event);
-    // let mNo = this.PrevTransTransferListForm.controls['MemNo'].value;
-    // console.log(mNo);
-    // if (mNo === '') {
-    //   this.toastr.error('Please Input Member!', 'Error');
-    // } else {
     this.spinner.show();
     this.setParameter(event);
-    //this.spinner.show();
     this.displayIFrame = true;
     console.log(this.reportModel);
     this.aService

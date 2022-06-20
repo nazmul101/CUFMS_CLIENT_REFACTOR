@@ -92,6 +92,7 @@
       <label class="col-md-3 col-form-label">All Group No.</label>
       <div class="col-md-2">
         <input
+          appOnlyNumber
           type="text"
           class="form-control"
           id="GroupTypeInput"
@@ -132,6 +133,7 @@
       <label class="col-md-3 col-form-label">All Member No.</label>
       <div class="col-md-2">
         <input
+          appOnlyNumber
           type="text"
           class="form-control"
           id="MemberNoInput"
@@ -238,13 +240,13 @@
     </div>
 
     <div class="buttons mb-2">
-      <button class="btn btn-warning ml-2" id="btn4" (click)="GenerateReport()">
+      <button type="button" class="btn btn-warning ml-2" id="btn4" (click)="GenerateReport()">
         Generate
       </button>
-      <button class="btn btn-primary" id="btn1" (click)="ViewTableData()">
+      <button type="button" class="btn btn-primary" id="btn1" (click)="ViewTableData()">
         View
       </button>
-      <button class="btn btn-success ml-2" id="btn2" (click)="getReportToken()">
+      <button type="button" class="btn btn-success ml-2" id="btn2" (click)="getReportToken()">
         Print
       </button>
       <!-- 

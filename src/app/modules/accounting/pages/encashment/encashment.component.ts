@@ -129,14 +129,14 @@ export class EncashmentComponent implements OnInit {
       this.detailsData.Transactions[3].TrnAmount +
       this.detailsData.Transactions[4].TrnAmount;
     this.detailsData.TotalAmount = totalAmount;
-    this.EncashmentForm.controls['TotalAmount'].setValue(totalAmount);
+    this.EncashmentForm.controls['TotalAmount'].setValue(totalAmount.toLocaleString('en-US', { minimumFractionDigits: 2 }));
   }
   private AddToTransactions(x: IEncashmentTransactionModel): FormGroup {
     return this.fb.group({
       GLAccNo: [x.GLAccNo],
       GLAccDesc: [x.GLAccDesc],
       PayTypeDes: [x.PayTypeDes],
-      TrnAmount: [x.TrnAmount],
+      TrnAmount: [x.TrnAmount.toLocaleString('en-US', { minimumFractionDigits: 2 })],
     });
   }
   private getFormValue(): EncashmentCreateModel {
@@ -228,18 +228,15 @@ export class EncashmentComponent implements OnInit {
 
   onEnterOldAccHandler(e: KeyboardEvent) {
     if (e.keyCode != 13) return;
-    if (!this.EncashmentForm.controls['OldAccountNo'].value) {
-      document.getElementById(`ManualAccountNo`).focus();
-      return;
-    }
+    document.getElementById(`ManualAccountNo`).focus();
+    return;
   }
 
   onEnterManualAccHandler(e: KeyboardEvent) {
     if (e.keyCode != 13) return;
-    if (!this.EncashmentForm.controls['ManualAccountNo'].value) {
-      document.getElementById(`MemberNo`).focus();
-      return;
-    }
+    document.getElementById(`MemberNo`).focus();
+    return;
+    
   }
 
   onMemberChange(): void {
@@ -250,6 +247,7 @@ export class EncashmentComponent implements OnInit {
       .pipe(takeUntil(this.destroy$))
       .subscribe((data) => {
         this.spinner.hide();
+        console.log("this is data", data)
         if (!data.Success) {
           alert(data.Message);
           this.EncashmentForm.controls['MemberNo'].setValue('');
@@ -296,7 +294,11 @@ export class EncashmentComponent implements OnInit {
           data.AccountDetails.OldAccountNo
         );
         this.detailsData.HasMultipleAccount = false;
-        document.getElementById(`VoucherNo`).focus();
+        if (!this.UserData?.AutoVchflag) {
+          document.getElementById(`VoucherNo`).focus();
+        } else {
+          document.getElementById(`TransactionTypeCode`).focus();
+        }
       });
   }
 
@@ -349,6 +351,10 @@ export class EncashmentComponent implements OnInit {
         this.accountDetailsData = data.AccountDetails;
         this.detailsData.Transactions = data.Transactions;
         this.ReloadTransactions(data.Transactions);
+        setTimeout(
+          () => document.getElementById(`TrnAmount${0}`).focus(),
+          100
+        );
       });
   }
 
@@ -382,6 +388,10 @@ export class EncashmentComponent implements OnInit {
         this.accountDetailsData = data.AccountDetails;
         this.detailsData.Transactions = data.Transactions;
         this.ReloadTransactions(data.Transactions);
+        setTimeout(
+          () => document.getElementById(`TrnAmount${0}`).focus(),
+          100
+        );
       });
   }
 
@@ -398,11 +408,44 @@ export class EncashmentComponent implements OnInit {
         if (r.Success) {
           this.detailsData.Transactions = r.Transactions;
           this.ReloadTransactions(r.Transactions);
+          setTimeout(
+            () => document.getElementById(`TrnAmount${i}`).focus(),
+            100
+          );
         } else {
           alert(r.Message);
         }
       });
   }
+
+  onItemChangeEnterHandler(e: KeyboardEvent, i: number, x: FormGroup) {
+    if (e.keyCode != 13) return;
+    var fValue = this.getFormValue() as EncashmentCreateModel;
+    fValue.AccountDetails = this.accountDetailsData;
+    var item = x.value as IEncashmentTransactionModel;
+    fValue.Transactions[i].Selected = true;
+    fValue.Transactions[i].TrnAmount = item.TrnAmount;
+    this.pService
+      .onAmountChange(fValue, i)
+      .pipe(takeUntil(this.destroy$))
+      .subscribe((r) => {
+        if (r.Success) {
+          this.detailsData.Transactions = r.Transactions;
+          this.ReloadTransactions(r.Transactions);
+          if (this.detailsData.Transactions.length - 1 != i) {
+            setTimeout(
+              () => document.getElementById(`TrnAmount${i + 1}`).focus(),
+              10
+            );
+          }else {
+            document.getElementById(`update`).focus();
+          }
+        } else {
+          alert(r.Message);
+        }
+      });
+  }
+
 
   onUpdate(): void {
     if (this.EncashmentForm.invalid) {
@@ -429,9 +472,8 @@ export class EncashmentComponent implements OnInit {
         ) {
           this.getReportToken();
         } else {
-          setTimeout(() => {
             location.reload();
-          }, 3000);
+
         }
       });
   }
@@ -464,12 +506,11 @@ export class EncashmentComponent implements OnInit {
       .getReportToken(this.reportModel)
       .pipe(takeUntil(this.destroy$))
       .subscribe(
-        async (x) => {
-          await this.setIframe(x);
+         (x) => {
+           this.setIframe(x);
           this.spinner.hide();
-          setTimeout(() => {
             location.reload();
-          }, 10000);
+
         },
         (err) => {
           this.spinner.hide();

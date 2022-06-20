@@ -1,5 +1,8 @@
 <app-accounting-wrapper>
-  <form [formGroup]="CashCollectionReportForm" class="mx-auto border col-md-7 pb-2">
+  <form
+    [formGroup]="CashCollectionReportForm"
+    class="mx-auto border col-md-7 pb-2"
+  >
     <p class="bg-dark title">Cash Collection Report</p>
     <div class="form-group row">
       <div class="col-md-1">
@@ -17,6 +20,7 @@
       <label class="col-md-3 col-form-label">All Account Type</label>
       <div class="col-md-3">
         <input
+          appOnlyNumber
           (focusout)="onChangeAccTypeCode($event)"
           type="text"
           class="form-control"
@@ -28,7 +32,9 @@
 
       <div class="col-md-5">
         <select
-          [attr.disabled]="CashCollectionReportForm.value.IsAllAccType ? '' : null"
+          [attr.disabled]="
+            CashCollectionReportForm.value.IsAllAccType ? '' : null
+          "
           class="form-control pt-0"
           formControlName="AccType"
           (change)="onChangeAccType($event)"
@@ -60,6 +66,7 @@
       <label class="col-md-3 col-form-label">All Collector Code</label>
       <div class="col-md-3">
         <input
+          appOnlyNumber
           (focusout)="onChangeCollectorCode($event)"
           type="text"
           class="form-control"
@@ -71,7 +78,9 @@
 
       <div class="col-md-5">
         <select
-          [attr.disabled]="CashCollectionReportForm.value.IsAllCollector ? '' : null"
+          [attr.disabled]="
+            CashCollectionReportForm.value.IsAllCollector ? '' : null
+          "
           class="form-control pt-0"
           formControlName="Collector"
           (change)="onChangeCollector($event)"
@@ -103,6 +112,7 @@
       <label class="col-md-3 col-form-label">All Group No</label>
       <div class="col-md-3">
         <input
+          appOnlyNumber
           (focusout)="onChangeGroupCode($event)"
           type="text"
           class="form-control"
@@ -114,7 +124,9 @@
 
       <div class="col-md-5">
         <select
-          [attr.disabled]="CashCollectionReportForm.value.IsAllGroup ? '' : null"
+          [attr.disabled]="
+            CashCollectionReportForm.value.IsAllGroup ? '' : null
+          "
           class="form-control pt-0"
           formControlName="Group"
           (change)="onChangeGroup($event)"
@@ -146,13 +158,16 @@
       <label class="col-md-3 col-form-label">All Member No</label>
       <div class="col-md-3">
         <input
+          appOnlyNumber
           (focusout)="onChangeMemNo($event)"
           type="text"
           class="form-control"
           id="MemNo"
           formControlName="MemNo"
           name="MemNo"
-          [attr.disabled]="CashCollectionReportForm.value.IsAllMember ? '' : null"
+          [attr.disabled]="
+            CashCollectionReportForm.value.IsAllMember ? '' : null
+          "
         />
       </div>
 
@@ -182,6 +197,7 @@
       <label class="col-md-3 col-form-label">All User Id No</label>
       <div class="col-md-3">
         <input
+          appOnlyNumber
           (focusout)="onChangeTellerCode($event)"
           type="text"
           class="form-control"
@@ -195,7 +211,9 @@
         <select
           class="form-control pt-0"
           formControlName="Teller"
-          [attr.disabled]="CashCollectionReportForm.value.IsAllTeller ? '' : null"
+          [attr.disabled]="
+            CashCollectionReportForm.value.IsAllTeller ? '' : null
+          "
           (change)="onChangeTeller($event)"
         >
           <option value="0">-Select-</option>
@@ -390,7 +408,7 @@
     </div>
 
     <div class="buttons">
-      <button class="btn btn-success ml-5" (click)="getReportToken()">
+      <button type="button" class="btn btn-success ml-5" (click)="getReportToken()">
         Preview/Print
       </button>
     </div>

@@ -13,6 +13,7 @@
           formControlName="MemberNoInput"
           name="MemberNoInput"
           (focusout)="MemberNoChange()"
+          (keydown)="onEnterMemberNoInputHandler($event)" 
         />
       </div>
       <label class="col-md-4 col-form-label">{{ this.MemName }}</label>
@@ -22,7 +23,7 @@
       <label class="col-md-2 col-form-label">From Date : </label>
       <div class="col-md-2">
         <input
-          id="dateFormat"
+          id="IssueFromDate"
           type="text"
           class="form-control"
           bsDatepicker
@@ -131,7 +132,7 @@
     </span>
 
     <div class="buttons">
-      <button class="btn btn-success" (click)="getReportToken()">View</button>
+      <button type="button" class="btn btn-success" (click)="getReportToken()">View</button>
       <!-- 
         <button class="btn btn-danger" (click)="exitPage()">Exit</button> -->
     </div>

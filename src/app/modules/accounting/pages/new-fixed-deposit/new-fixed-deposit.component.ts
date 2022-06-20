@@ -49,6 +49,7 @@ export class NewFixedDepositComponent implements OnInit, OnDestroy {
   displayIFrame = false;
   PrintFlag: any;
   PrintFOptionFlag: any;
+  VoucherNo:any;
   constructor(
     private fb: FormBuilder,
     private toaster: ToastrService,
@@ -176,10 +177,10 @@ export class NewFixedDepositComponent implements OnInit, OnDestroy {
           this.fixedDepositForm.controls['AccountTypeCode'].setValue('');
           return;
         }
-        if (!data.HasMultipleAccount){
-          if(!this.UserData?.AutoVchflag){
+        if (!data.HasMultipleAccount) {
+          if (!this.UserData?.AutoVchflag) {
             document.getElementById(`VoucherNo`).focus();
-          }else{
+          } else {
             document.getElementById(`TransactionTypeCode`).focus();
           }
         }
@@ -212,7 +213,7 @@ export class NewFixedDepositComponent implements OnInit, OnDestroy {
     if (fValue.TransactionTypeCode == 48) {
       setTimeout(() => document.getElementById(`BankChequeNo`).focus(), 100);
       return;
-    }else{
+    } else {
       document.getElementById(`update`).focus();
     }
     fValue.MemRegNo = this.detailsData.MemRegNo;
@@ -316,7 +317,9 @@ export class NewFixedDepositComponent implements OnInit, OnDestroy {
       totalAmount += +x.TrnAmount;
     });
     this.detailsData.TotalAmount = totalAmount;
-    this.fixedDepositForm.controls['TotalAmount'].setValue(totalAmount);
+    this.fixedDepositForm.controls['TotalAmount'].setValue(
+      totalAmount.toLocaleString('en-US', { minimumFractionDigits: 2 })
+    );
   }
 
   private AddToDepositedAccount(x: IFixedDepositTransactionModel): FormGroup {
@@ -324,7 +327,9 @@ export class NewFixedDepositComponent implements OnInit, OnDestroy {
       GLAccNo: [x.GLAccNo],
       GLAccDesc: [x.GLAccDesc],
       PayTypeDes: [x.PayTypeDes],
-      TrnAmount: [x.TrnAmount],
+      TrnAmount: [
+        x.TrnAmount.toLocaleString('en-US', { minimumFractionDigits: 2 }),
+      ],
     });
   }
 
@@ -371,7 +376,10 @@ export class NewFixedDepositComponent implements OnInit, OnDestroy {
       .SubmitDeposit(fValue)
       .pipe(takeUntil(this.destroy$))
       .subscribe((data) => {
+        console.log()
         this.spinner.hide();
+        this.VoucherNo=data.VoucherNo;
+        console.log("Voucherrrrr--->:",this.VoucherNo)
         if (!data.Success) {
           alert(data.Message);
           return;
@@ -403,8 +411,6 @@ export class NewFixedDepositComponent implements OnInit, OnDestroy {
           this.spinner.hide();
         }
       );
-
-    // }
   };
   private setParameter(): void {
     var fValue = this.fixedDepositForm.value;
@@ -426,15 +432,20 @@ export class NewFixedDepositComponent implements OnInit, OnDestroy {
     } else if (fValue.TransactionTypeCode == '48') {
       this.reportModel.Values.push(new ReportKeyValue('tranType', 'CASH BANK'));
     }
+if(this.UserData?.AutoVchflag)
+{
+  this.reportModel.Values.push(new ReportKeyValue('VchNo', this.VoucherNo));
+}
+else{
+  this.reportModel.Values.push(new ReportKeyValue('VchNo', fValue.VoucherNo));
+}
 
-    this.reportModel.Values.push(new ReportKeyValue('VchNo', fValue.VoucherNo));
 
     console.log(this.reportModel.Values);
   }
 
   private setIframe = (x: any) => {
     var iFramePath = environment.reportUrl + 'id=' + x.id + '&token=' + x.token;
-
     window.open(iFramePath, '_blank');
   };
 }

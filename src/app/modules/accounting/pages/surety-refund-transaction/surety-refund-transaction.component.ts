@@ -60,6 +60,20 @@ export class SuretyRefundTransactionComponent implements OnInit {
       });
   }
 
+  // enter key events
+  onEnterSuretyMemberNoHandler(e: KeyboardEvent) {
+    if (e.keyCode != 13) return;
+    document.getElementById(`LoanMemberNo`).focus();
+  }
+  onEnterLoanMemberNoHandler(e: KeyboardEvent) {
+    if (e.keyCode != 13) return;
+    document.getElementById(`InterestAmount`).focus();
+  }
+  onEnterInterestAmountHandler(e: KeyboardEvent) {
+    if (e.keyCode != 13) return;
+    document.getElementById(`InputVoucherNo`).focus();
+  }
+
   loanMemberNoChange() {
     if (this.suretyRefundForm.value.LoanMemberNo == '') return;
     else {
@@ -79,6 +93,7 @@ export class SuretyRefundTransactionComponent implements OnInit {
           this.spinner.hide();
         });
     }
+    document.getElementById(`InterestAmount`).focus();
   }
 
   suretyMemberNoChange() {
@@ -100,6 +115,7 @@ export class SuretyRefundTransactionComponent implements OnInit {
           this.spinner.hide();
         });
     }
+    document.getElementById(`LoanMemberNo`).focus();
   }
 
   submitBtnClick() {

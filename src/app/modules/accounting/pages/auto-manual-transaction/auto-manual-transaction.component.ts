@@ -147,6 +147,7 @@ export class AutoManualTransactionComponent implements OnInit {
         );
         this.spinner.hide();
       });
+    document.getElementById(`MemberNo`).focus();
   }
 
   onMemberChange(e: any) {
@@ -175,6 +176,7 @@ export class AutoManualTransactionComponent implements OnInit {
           );
         }
       });
+    document.getElementById(`SelectedAccountNo`).focus();
   }
   onAccountNoChange(value: number) {
     var item = this.MemberDetails.AccList?.find(
@@ -186,6 +188,21 @@ export class AutoManualTransactionComponent implements OnInit {
     this.AutoManualTransferForm.controls['AccountNo'].setValue(
       item != null ? item.Description.toString() : ''
     );
+    document.getElementById(`TrnAmount`).focus();
+  }
+
+  // enter key events
+  onEnterTrnAmountHandler(e: KeyboardEvent) {
+    if (e.keyCode != 13) return;
+    document.getElementById(`DCCode`).focus();
+  }
+  onEnterDCCodeHandler(e: KeyboardEvent) {
+    if (e.keyCode != 13) return;
+    document.getElementById(`VoucherNo`).focus();
+  }
+  onEnterVoucherNoHandler(e: KeyboardEvent) {
+    if (e.keyCode != 13) return;
+    document.getElementById(`TrnDescription`).focus();
   }
 
   convertDateToString(str) {

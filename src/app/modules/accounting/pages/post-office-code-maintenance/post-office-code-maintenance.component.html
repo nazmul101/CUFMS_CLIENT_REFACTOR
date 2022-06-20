@@ -10,7 +10,7 @@
       <div class="form-group col-md-2">
         <input
           type="text"
-          (focusout)="changeSelectValue($event)"
+          (change)="changeSelectValue($event)"
           class="form-control"
           id="PostOfficeCode"
           formControlName="PostOfficeCode"
@@ -31,7 +31,9 @@
       </div>
     </div>
     <div class="form-row">
-      <label for="inputDesc" class="col-md-3">Description:<span class="text-danger">*</span></label>
+      <label for="inputDesc" class="col-md-3"
+        >Description:<span class="text-danger">*</span></label
+      >
       <div class="form-group col-md-6">
         <input
           type="text"
@@ -40,7 +42,15 @@
           id="inputDesc"
         />
       </div>
-      <div *ngIf="PostOfficeCodeForm.controls['PostOfficeName'].invalid && PostOfficeCodeForm.controls['PostOfficeName'].touched" class="text-danger ml-5">Required*</div>
+      <div
+        *ngIf="
+          PostOfficeCodeForm.controls['PostOfficeName'].invalid &&
+          PostOfficeCodeForm.controls['PostOfficeName'].touched
+        "
+        class="text-danger ml-5"
+      >
+        Required*
+      </div>
     </div>
     <div class="form-row">
       <label for="inputDesc" class="col-md-3">Description - Bangla:</label>

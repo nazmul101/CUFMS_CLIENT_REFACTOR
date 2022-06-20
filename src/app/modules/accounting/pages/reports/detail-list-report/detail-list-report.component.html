@@ -47,6 +47,7 @@
       <label class="col-md-3 col-form-label">All Collector Code</label>
       <div class="col-md-3">
         <input
+          appOnlyNumber
           (focusout)="onChangeCollectorCode($event)"
           type="text"
           class="form-control"
@@ -58,7 +59,9 @@
 
       <div class="col-md-5">
         <select
-          [attr.disabled]="DetailListReportForm.value.IsAllCollector ? '' : null"
+          [attr.disabled]="
+            DetailListReportForm.value.IsAllCollector ? '' : null
+          "
           class="form-control pt-0"
           formControlName="Collector"
           (change)="onChangeCollector($event)"
@@ -90,6 +93,7 @@
       <label class="col-md-3 col-form-label">All Group Name</label>
       <div class="col-md-3">
         <input
+          appOnlyNumber
           (focusout)="onChangeGroupCode($event)"
           type="text"
           class="form-control"
@@ -162,7 +166,7 @@
     </div>
 
     <div class="buttons">
-      <button class="btn btn-success" (click)="getReportToken()">Print</button>
+      <button type="button" class="btn btn-success" (click)="getReportToken()">Print</button>
     </div>
   </form>
   <!-- grid table start *ngIf="AccTypeGridInfo.length != 0 && gridCheck" -->

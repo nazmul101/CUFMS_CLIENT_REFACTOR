@@ -28,13 +28,11 @@ import { GeneralLedgerReportPageLoadModel } from '../../../models/general-ledger
   styleUrls: ['./personnal-ledger.component.css'],
 })
 export class PersonnalLedgerComponent implements OnInit {
-  public inputHelpData: LoanReceivedReportInputHelp =
-    new LoanReceivedReportInputHelp();
+  public inputHelpData: LoanReceivedReportInputHelp = new LoanReceivedReportInputHelp();
   UserData: UserInfo;
   public accTypeClassData: AccClassDetails = new AccClassDetails();
   private destroy$: Subject<void> = new Subject<void>();
-  public pageLoadModel: GeneralLedgerReportPageLoadModel =
-    new GeneralLedgerReportPageLoadModel();
+  public pageLoadModel: GeneralLedgerReportPageLoadModel = new GeneralLedgerReportPageLoadModel();
   private reportModel: ReportCommonModel = new ReportCommonModel();
   iFrameUrl: SafeResourceUrl;
   displayIFrame = false;
@@ -108,11 +106,21 @@ export class PersonnalLedgerComponent implements OnInit {
           this.pageLoadModel.ToDate
         );
 
-        console.log("this is start dtae", this.pageLoadModel.FDateMemStatReport)
+        console.log(
+          'this is start dtae',
+          this.pageLoadModel.FDateMemStatReport
+        );
         this.storefDate = this.pageLoadModel.FDateMemStatReport;
         this.storetDate = this.pageLoadModel.ToDate;
       });
   }
+
+  // enter key events
+  onEnterMemberNoInputHandler(e: KeyboardEvent) {
+    if (e.keyCode != 13) return;
+    document.getElementById(`IssueFromDate`).focus();
+  }
+
   public MemberNoChange() {
     let memNum = this.PersonalLedgerForm.value.MemberNoInput;
     console.log('MemberNo:', memNum);
@@ -132,15 +140,10 @@ export class PersonnalLedgerComponent implements OnInit {
   checkBoxUpdate() {
     if (this.checked) {
       this.checked = false;
-      this.notCheckedFilterArray=[];
-  
-      
-
+      this.notCheckedFilterArray = [];
     } else {
       this.checked = true;
-      this.checkedFilterArray=[];
-
-
+      this.checkedFilterArray = [];
     }
   }
 
@@ -202,7 +205,7 @@ export class PersonnalLedgerComponent implements OnInit {
     console.log(this.storetDate);
   }
 
-  public getReportToken = () => {
+  public getReportToken() {
     this.spinner.show();
     if (
       this.notCheckedFilterArray.length == 0 &&
@@ -235,7 +238,7 @@ export class PersonnalLedgerComponent implements OnInit {
           this.spinner.hide();
         }
       );
-  };
+  }
   private setParameter(): void {
     var fValue = this.PersonalLedgerForm.value;
     this.reportModel.Values = [];

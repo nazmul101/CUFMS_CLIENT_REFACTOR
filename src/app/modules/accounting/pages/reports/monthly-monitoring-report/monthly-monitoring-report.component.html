@@ -22,7 +22,7 @@
               <input type="checkbox" class="ml-3 pl-5 mt-1" checked (change)="changeCheckCollector()">
               <label class="col-md-3 pr-0">Collector Code:</label>
               <div class="form-group col-md-8 d-flex mt-0 pt-0">
-                  <input type="text" formControlName="CollectorCode" (change)="collectorCodeChange()"  appOnlyNumberWithoutDecimal class="form-control mt-0 pt-0">
+                  <input appOnlyNumber type="text" formControlName="CollectorCode" (change)="collectorCodeChange()"  appOnlyNumberWithoutDecimal class="form-control mt-0 pt-0">
                   <select class="form-control pt-0 ml-2 col-md-7" (change)="collectorCodeChange()"  formControlName="CollectorCode">
                     <option value="0">-Select-</option>
                     <option *ngFor="let item of collectorCodeList" [value]="item.Id">{{item.Description}}
@@ -34,7 +34,7 @@
               <input type="checkbox" class="ml-3 pl-5 mt-1" checked (change)="changeCheckGroup()">
               <label class="col-md-3 pr-0">Group Name:</label>
               <div class="form-group  col-md-8 d-flex mt-0 pt-0">
-                  <input type="text" formControlName="GroupName" (change)="groupCodeChange()" appOnlyNumberWithoutDecimal class="form-control mt-0 pt-0">
+                  <input appOnlyNumber type="text" formControlName="GroupName" (change)="groupCodeChange()" appOnlyNumberWithoutDecimal class="form-control mt-0 pt-0">
                   <select class="form-control pt-0 ml-2 col-md-7" (change)="groupCodeChange()" formControlName="GroupName">
                     <option value="0">-Select-</option>
                     <option *ngFor="let item of groupNameList" [value]="item.Id">{{item.Description}}
@@ -43,14 +43,14 @@
               </div>
         </div>
         <div class="button d-flex ml-2 col-md-8">
-          <button *ngIf="previewDataList.length==0" class="btn btn-success mb-2" (click)="btnProcessClick()" style="margin-left: 222px;"> Process </button>
-          <button *ngIf="previewDataList.length>0 && previewSubHeadList.length==0" class="btn btn-success mb-2" (click)="btnPrint1()" style="margin-left: 222px;"> Print </button>
+          <button type="button" *ngIf="previewDataList.length==0" class="btn btn-success mb-2" (click)="btnProcessClick()" style="margin-left: 222px;"> Process </button>
+          <button type="button" *ngIf="previewDataList.length>0 && previewSubHeadList.length==0" class="btn btn-success mb-2" (click)="btnPrint1()" style="margin-left: 222px;"> Print </button>
           <!-- <button *ngIf="previewSubHeadList.length==0" class="ml-2 btn btn-success mb-2" > Exit </button> -->
-          <button *ngIf="viewSortBtn==false && previewSubHeadList.length>0" class="btn btn-success mb-2" (click)="btnPrint2()" style="margin-left: 222px;"> Print </button>
-          <button class="btn btn-success mb-2" *ngIf="viewSortBtn==false && previewSubHeadList.length>0" (click)="backBtn1()" style="margin-left: 222px;"> Back </button>
-          <button *ngIf="viewSortBtn" class="btn btn-success mb-2" (click)="btnPrint3()" style="margin-left: 222px;"> Print </button>
-          <button class="btn btn-success mb-2" *ngIf="viewSortBtn" (click)="backBtn2()" style="margin-left: 222px;"> Back </button>
-          <button class="btn btn-success mb-2" *ngIf="viewSortBtn" (click)="sortBtnClick()" style="margin-left: 222px;"> Sort </button>
+          <button type="button" *ngIf="viewSortBtn==false && previewSubHeadList.length>0" class="btn btn-success mb-2" (click)="btnPrint2()" style="margin-left: 222px;"> Print </button>
+          <button type="button" class="btn btn-success mb-2" *ngIf="viewSortBtn==false && previewSubHeadList.length>0" (click)="backBtn1()" style="margin-left: 222px;"> Back </button>
+          <button type="button" *ngIf="viewSortBtn" class="btn btn-success mb-2" (click)="btnPrint3()" style="margin-left: 222px;"> Print </button>
+          <button type="button" class="btn btn-success mb-2" *ngIf="viewSortBtn" (click)="backBtn2()" style="margin-left: 222px;"> Back </button>
+          <button type="button" class="btn btn-success mb-2" *ngIf="viewSortBtn" (click)="sortBtnClick()" style="margin-left: 222px;"> Sort </button>
         </div>
         <div *ngIf="previewDataList.length>0 " class="set-height col-md-12">
           <table id="Data" class="col-md-12">

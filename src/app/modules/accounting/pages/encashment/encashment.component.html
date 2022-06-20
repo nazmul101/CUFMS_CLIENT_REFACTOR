@@ -22,6 +22,7 @@
                   (change)="
                     onAccountTypeChange(EncashmentForm.value.AccountTypeCode)
                   "
+                  appOnlyNumber
                 />
               </div>
               <div class="col-md-3">
@@ -52,6 +53,7 @@
                   formControlName="OldAccountNo"
                   (change)="onOldAccNoChange()"
                   (keydown)="onEnterOldAccHandler($event)"
+                  appOnlyNumber
                 />
               </div>
             </div>
@@ -64,6 +66,7 @@
                   class="form-control"
                   formControlName="ManualAccountNo"
                   (keydown)="onEnterManualAccHandler($event)"
+                  appOnlyNumber
                 />
               </div>
             </div>
@@ -78,6 +81,7 @@
                   class="form-control"
                   formControlName="MemberNo"
                   (change)="onMemberChange()"
+                  appOnlyNumber
                 />
               </div>
               <label class="col-md-4 col-form-label">{{
@@ -123,6 +127,7 @@
                   (change)="
                     onTransTypeChange(EncashmentForm.value.TransactionTypeCode)
                   "
+                  appOnlyNumber
                 />
               </div>
               <div class="col-md-3">
@@ -176,7 +181,7 @@
               </div>
               <div class="col-md-4">
                 <select
-                  class="form-control"
+                  class="form-control pt-0"
                   formControlName="BankId"
                   (change)="onBankChange(EncashmentForm.value.BankId)"
                 >
@@ -234,10 +239,14 @@
                   </div>
                   <div *ngIf="i == 0 || i == 1 || i == 2" class="col-md-2">
                     <input
+                      id="{{ 'TrnAmount' + i }}"
                       class="form-control"
                       type="text"
                       formControlName="TrnAmount"
                       (change)="onItemChange(i, item)"
+                      (keydown)="onItemChangeEnterHandler($event,i,item)"
+                      onfocus="this.select()"
+                      appOnlyNumber
                     />
                   </div>
                   <div *ngIf="i == 3 || i == 4" class="col-md-2">
@@ -297,6 +306,7 @@
             <div class="form-group row">
               <div class="col-md-6 mx-auto btns">
                 <button
+                  id="update"
                   type="button"
                   class="btn btn-success btn_1"
                   (click)="onUpdate()"

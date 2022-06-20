@@ -6,7 +6,8 @@
         <label class="col-md-2 col-form-label">Account Type:<span class="text-danger">*</span></label>
         <div class="form-group col-md-3">
           <input
-            (focusout)="changeAccountTypeHandler($event)"
+          (change)="selectAccountTypeChangeHandler($event)"
+         
             type="text"
             class="form-control"
             id="AccountType"
