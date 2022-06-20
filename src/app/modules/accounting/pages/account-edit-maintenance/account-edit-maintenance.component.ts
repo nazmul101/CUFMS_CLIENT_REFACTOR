@@ -134,6 +134,9 @@ export class AccountEditMaintenanceComponent implements OnInit {
         if (!data.Success) {
           alert(data.Message);
         }
+        setTimeout(() => {
+          document.getElementById(`AccountTypeCode`).focus();
+        }, 100);
       });
   }
 
@@ -204,6 +207,7 @@ export class AccountEditMaintenanceComponent implements OnInit {
       this.inputHelpData.AccountTypeList,
       value
     );
+    console.log('method parameter>', value);
     this.accountEditForm.controls['AccountTypeId'].setValue(
       item != null ? item.Id : 0
     );
@@ -211,11 +215,7 @@ export class AccountEditMaintenanceComponent implements OnInit {
       item != null ? item.Id.toString() : ''
     );
     this.pService
-      .EditAccountTypeChange(
-        fValue.AccountTypeId,
-        +fValue.MemberNo,
-        +this.MemType
-      )
+      .EditAccountTypeChange(value, +fValue.MemberNo, +this.MemType)
       .pipe(takeUntil(this.destroy$))
       .subscribe((data) => {
         this.spinner.hide();

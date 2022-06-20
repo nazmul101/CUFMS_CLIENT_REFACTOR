@@ -10,11 +10,12 @@
             >
             <div class="col-md-3">
               <input
+              appOnlyNumber
                 type="text"
                 class="form-control"
                 formControlName="MemberNo"
-                (focusout)="getMemberInformation()"
-                (keypress)="keyPress($event)"
+                (change)="getMemberInformation()"
+                (keydown)="onEnterMemberNoHandler($event)" 
               />
             </div>
 
@@ -27,7 +28,7 @@
                   <input type="text" class="form-control" formControlName="MemTypeCode" >
                 </div> -->
             <div class="col-md-5">
-              <select class="form-control pt-0" formControlName="MemType">
+              <select class="form-control pt-0" formControlName="MemType" id="MemType">
                 <option value="0">-Select-</option>
                 <option *ngFor="let item of inputHelpData.MemberType" [value]="item.Id">{{item.Description}}
                 </option>
@@ -44,7 +45,9 @@
                 type="text"
                 class="form-control"
                 formControlName="MemberName"
+                id="MemberName"
                 required
+                (keydown)="onEnterMemberNameHandler($event)"
               />
             </div>
           </div>
@@ -70,6 +73,8 @@
                 type="text"
                 class="form-control"
                 formControlName="FatherName"
+                id="FatherName"
+                (keydown)="onEnterFatherNameHandler($event)"
                 required
               />
             </div>
@@ -84,6 +89,8 @@
                 type="text"
                 class="form-control"
                 formControlName="MotherName"
+                id="MotherName"
+                (keydown)="onEnterMotherNameHandler($event)"
                 required
               />
             </div>
@@ -98,6 +105,8 @@
                 type="text"
                 class="form-control"
                 formControlName="SpouseName"
+                id="SpouseName"
+                (keydown)="onEnterSpouseNameHandler($event)"
                 required
               />
             </div>
@@ -144,27 +153,9 @@
           <div *ngIf="CommonData?.MemCollectorFlag" class="form-group row">
             <label class="col-md-3 col-form-label">Collector:<span class="text-danger">*</span></label>
             <div class="col-md-3">
-              <input id="MemColNo" type="text" class="form-control" formControlName="MemColNo" (change)="
-              onCollectorChange(editMemberInformationsForm.value.MemColNo)
-                " required  />
-            </div>
-            <div class="col-md-5">
-              <select class="form-control pt-0" formControlName="MemColCode"
-                (change)="onCollectorChange(editMemberInformationsForm.value.MemColCode)">
-                <option value="0">-Select-</option>
-                <option *ngFor="let item of inputHelpData.Collector" [value]="item.CollectorNo">
-                  {{ item.CollectorName }}
-                </option>
-              </select>
-            </div>
-          </div>
-
-          <div *ngIf="CommonData?.MemGroupFlag" class="form-group row">
-            <label class="col-md-3 col-form-label">Group:<span class="text-danger">*</span></label>
-            <div class="col-md-3">
-              <input id="MemRegNoCode" type="text" class="form-control" formControlName="MemRegNoCode" (change)="
+              <input  id="MemRegNoCode" type="text" class="form-control" formControlName="MemRegNoCode" (change)="
                   onGroupChange(editMemberInformationsForm.value.MemRegNoCode)
-                " required  />
+                " required (keydown)="onEnterMemRegNoCodeHandler($event)" />
             </div>
             <div class="col-md-5">
               <select class="form-control pt-0" formControlName="MemRegNo"
@@ -188,7 +179,9 @@
                 type="text"
                 class="form-control"
                 formControlName="GenderCode"
+                id="GenderCode"
                 (change)="onGenderChange(editMemberInformationsForm.value.GenderCode)"
+                (keydown)="onEnterGenderCodeHandler($event)"
                 required
               />
             </div>
@@ -210,7 +203,9 @@
                 type="text"
                 class="form-control"
                 formControlName="ReligionCode"
+                id="ReligionCode"
                 (change)="onReligionChange(editMemberInformationsForm.value.ReligionCode)"
+                (keydown)="onEnterReligionCodeHandler($event)"
                 required
               />
             </div>
@@ -235,7 +230,9 @@
                 type="text"
                 class="form-control"
                 formControlName="MaritalStatusCode"
+                id="MaritalStatusCode"
                 (change)="onMaritalStatusChange(editMemberInformationsForm.value.MaritalStatusCode)"
+                (keydown)="onEnterMaritalStatusCodeHandler($event)"
                 required
               />
             </div>
@@ -300,6 +297,7 @@
                 type="text"
                 class="form-control"
                 formControlName="NationalIdNo"
+                id="NationalIdNo"
                 maxlength = "14"
               />
             </div>

@@ -10,7 +10,7 @@
           id="DivisionCode"
           formControlName="DivisionCode"
           name="DivisionCode"
-          (focusout)="changeSelectValue($event)"
+          (change)="changeSelectValue($event)"
         />
       </div>
       <div class="form-group col-md-4">
@@ -34,7 +34,7 @@
           id="DistrictCode"
           formControlName="DistrictCode"
           name="DistrictCode"
-          (focusout)="changedistValue($event)"
+          (change)="changedistValue($event)"
         />
       </div>
       <div class="form-group col-md-4">
@@ -59,7 +59,7 @@
           id="UpzilaCode"
           formControlName="UpzilaCode"
           name="UpzilaCode"
-          (focusout)="changeUpizilaValue($event)"
+          (change)="changeUpizilaValue($event)"
         />
       </div>
       <div class="form-group col-md-4">
@@ -81,6 +81,7 @@
       <div class="form-group col-md-8">
         <select
           formControlName="ThanaCode"
+          id="ThanaCode"
           class="form-control pt-0"
           (change)="viewDescription()"
         >
