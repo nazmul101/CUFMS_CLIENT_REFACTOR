@@ -276,6 +276,11 @@ export class ThanaCodeMaintenanceComponent implements OnInit {
         formValue.ThanaCode=0;
       this.accountingService.insertThanaInfo(formValue).pipe(first()).subscribe((x:any[]) => {
         console.log("Successfull")
+        this.getThana();
+        setTimeout(
+          () => this.viewTabularData(),
+          100
+        );
         this.initializeForm();
         this.spinner.hide();
       }, err => {
@@ -286,5 +291,6 @@ export class ThanaCodeMaintenanceComponent implements OnInit {
 
     viewTabularData(){
       this.viewTableData = this.thanaList;
+      console.log("this is data", this.viewTableData)
     }
 }

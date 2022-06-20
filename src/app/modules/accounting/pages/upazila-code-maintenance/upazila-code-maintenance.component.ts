@@ -223,6 +223,11 @@ export class UpazilaCodeMaintenanceComponent implements OnInit {
       .pipe(first())
       .subscribe(
         (x: any[]) => {
+          this.getUpizila();
+          setTimeout(
+            () => this.viewTabularData(),
+            100
+          );
           this.initializeForm();
           this.spinner.hide();
         },
