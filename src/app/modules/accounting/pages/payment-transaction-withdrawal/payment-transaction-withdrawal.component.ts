@@ -174,7 +174,9 @@ export class PaymentTransactionWithdrawalComponent
       GLAccNo: [x.GLAccNo],
       GLAccDesc: [x.GLAccDesc],
       PayTypeDes: [x.PayTypeDes],
-      TrnAmount: [x.TrnAmount],
+      TrnAmount: [
+        x.TrnAmount.toLocaleString('en-US', { minimumFractionDigits: 2 }),
+      ],
       Id: [x.Id],
     });
   }
@@ -420,7 +422,7 @@ export class PaymentTransactionWithdrawalComponent
         data.Transactions.forEach((x) => {
           this.addItem(x);
           this.paymentWithdrawalForm.controls['TotalAmount'].setValue(
-            x.TrnAmount
+            x.TrnAmount.toLocaleString('en-US', { minimumFractionDigits: 2 })
           );
           var temp = '';
           for (var i = 0; i < this.detailsData.LienAmt.length; i++) {
