@@ -132,7 +132,7 @@ export class UpazilaCodeMaintenanceComponent implements OnInit {
   };
 
   distChangeHandler(event: any) {
-    this.getUpizila();
+    this.getUpizila(event.target.value);
     let ChangeSelectedOption = event.target.value;
     if (ChangeSelectedOption) {
       let selectedCode = this.districtList.find(
@@ -153,7 +153,7 @@ export class UpazilaCodeMaintenanceComponent implements OnInit {
   }
 
   changedistValue = (e) => {
-    this.getUpizila();
+    this.getUpizila(e.target.value);
     if (e.target.value) {
       let selectedCode = this.districtList.find(
         (x) => x.DistrictCode == this.UpzilaCodeForm.get('DistrictCode').value
@@ -176,10 +176,10 @@ export class UpazilaCodeMaintenanceComponent implements OnInit {
     document.getElementById(`UpzilaCode`).focus();
   };
 
-  getUpizila() {
+  getUpizila(value:any) {
     var n = new UpizilaDataRecModel();
     n.Divicode = this.UpzilaCodeForm.value.DivisionDescription;
-    n.Distcode = this.UpzilaCodeForm.value.DistDescription;
+    n.Distcode = value;
     this.accountingService
       .getUpizila(n)
       .pipe(first())
@@ -231,7 +231,7 @@ export class UpazilaCodeMaintenanceComponent implements OnInit {
       .pipe(first())
       .subscribe(
         (x: any[]) => {
-          this.getUpizila();
+          this.getUpizila(formValue.DistrictCode);
           setTimeout(
             () => this.viewTabularData(),
             100
