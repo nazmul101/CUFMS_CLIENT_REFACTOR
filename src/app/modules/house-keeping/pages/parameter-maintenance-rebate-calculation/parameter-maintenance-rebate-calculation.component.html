@@ -40,7 +40,7 @@
                 <tr>
                     <td>2. Rate of Rebate</td>
                     <td>
-                        <input type="text" class="form-control mt-0 pt-0" formControlName="InterestRate">
+                        <input appOnlyNumber maxlength="5" type="text" class="form-control mt-0 pt-0" formControlName="InterestRate">
                     </td>
                     <td></td>
                     <td></td>
@@ -85,12 +85,12 @@
                 <tr>
                     <td>4-A Rebate will not Get for T/A <br> if Principal Paid Less Than</td>
                     <td>
-                        <input type="text" class="form-control mt-0 pt-0" maxlength="2"
+                        <input appOnlyNumber maxlength="2" type="text" class="form-control mt-0 pt-0" maxlength="2"
                             formControlName="TAPrincipalPercent" checked="true">
                     </td>
                     <td>4-B Rebate will not Get <br> if T/A more Than</td>
                     <td>
-                        <input type="text" class="form-control mt-0 pt-0" maxlength="1" formControlName="TANoOfTimes">
+                        <input appOnlyNumber maxlength="1" type="text" class="form-control mt-0 pt-0" maxlength="1" formControlName="TANoOfTimes">
                     </td>
                     <td>Times</td>
                 </tr>
@@ -123,7 +123,7 @@
                 <tr>
                     <td>5-A Number 5 Facility Only For</td>
                     <td>
-                        <input type="text" class="form-control mt-0 pt-0" formControlName="RebateFullMonthFlagTimes">
+                        <input appOnlyNumber maxlength="1" type="text" class="form-control mt-0 pt-0" formControlName="RebateFullMonthFlagTimes">
                     </td>
                     <td>Month</td>
                     <td></td>
@@ -191,11 +191,11 @@
                 <tr>
                     <td>9. Rebate will be Transferred to the Target <br> Account Type</td>
                     <td>
-                        <input type="text" class="form-control mt-0 pt-0" formControlName="TargetAccType">
+                        <input appOnlyNumber maxlength="3" type="text" class="form-control mt-0 pt-0" formControlName="TargetAccType">
                     </td>
                     <td>10. Rebate Debit GL Code</td>
                     <td>
-                        <input type="text" class="form-control mt-0 pt-0" (change)="changeGLCode()"
+                        <input appOnlyNumber maxlength="8" type="text" class="form-control mt-0 pt-0" (change)="changeGLCode()"
                             formControlName="RebateGlDrCode">
                     </td>
                     <td>

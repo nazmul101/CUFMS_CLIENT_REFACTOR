@@ -8,13 +8,13 @@
       <label class="col-md-2">ID No. <span class="text-danger">*</span></label>
       <div class="form-group col-md-4 ml-2">
         <input
+          appOnlyNumberWithoutDecimal
           type="text"
           class="form-control"
           id="IDNumber"
           formControlName="IdsNo"
           maxlength="4"
           name="IDNumber"
-          (keypress)="keyPress($event)"
           (change)="changeSelectValue($event)"
         />
         <div
@@ -46,7 +46,7 @@
         <select
           id="selectedModule"
           formControlName="selectedModule"
-          id="select"
+          id="selectedModule"
           class="form-control pt-0"
           (change)="selectModuleHandler($event)"
         >

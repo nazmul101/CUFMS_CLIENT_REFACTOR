@@ -9,7 +9,7 @@ import { HouseKeepingService } from '../../house-keeping.service';
 @Component({
   selector: 'app-bank-code-maintenance',
   templateUrl: './bank-code-maintenance.component.html',
-  styleUrls: ['./bank-code-maintenance.component.css']
+  styleUrls: ['./bank-code-maintenance.component.css'],
 })
 export class BankCodeMaintenanceComponent implements OnInit {
   dataList: BankCodeModel[] = [];
@@ -18,7 +18,6 @@ export class BankCodeMaintenanceComponent implements OnInit {
   displayTabularData: boolean = false;
   selectedCode: any = null;
   BankCodeForm: FormGroup;
-
 
   constructor(
     private houseKeepingService: HouseKeepingService,
@@ -65,9 +64,7 @@ export class BankCodeMaintenanceComponent implements OnInit {
   changeSelectValue = (e) => {
     if (e.target.value) {
       let selectedCode = this.dataList.find(
-        (x) =>
-          x.BankCode ==
-          this.BankCodeForm.get('BankCode').value
+        (x) => x.BankCode == this.BankCodeForm.get('BankCode').value
       );
       if (selectedCode) {
         this.BankCodeForm.patchValue({
@@ -86,6 +83,7 @@ export class BankCodeMaintenanceComponent implements OnInit {
       }
       console.log(selectedCode);
     }
+    document.getElementById(`BankName`).focus();
   };
 
   // BankCode
@@ -98,18 +96,14 @@ export class BankCodeMaintenanceComponent implements OnInit {
       );
       this.BankCodeForm.patchValue({
         selectedOptionCode: selectedCode.BankCode,
-        BankName:
-          selectedCode.BankCode == 0
-            ? ''
-            : selectedCode.BankName,
-            BankCode:
-          selectedCode.BankCode == 0 ? '' : selectedCode.BankCode,
+        BankName: selectedCode.BankCode == 0 ? '' : selectedCode.BankName,
+        BankCode: selectedCode.BankCode == 0 ? '' : selectedCode.BankCode,
       });
       this.selectedCode = selectedCode.BankCode;
-      this.submitButtonText =
-        selectedCode.BankCode == 0 ? 'Submit' : 'Update';
+      this.submitButtonText = selectedCode.BankCode == 0 ? 'Submit' : 'Update';
       console.log(selectedCode);
     }
+    document.getElementById(`BankName`).focus();
   }
 
   saveOrUpdate = () => {
@@ -125,7 +119,7 @@ export class BankCodeMaintenanceComponent implements OnInit {
         .subscribe(
           (x: BankCodeModel[]) => {
             this.getDataList();
-            alert("Data Saved SUccessfully");
+            alert('Data Saved SUccessfully');
             this.initializeForm();
             this.spinner.hide();
           },

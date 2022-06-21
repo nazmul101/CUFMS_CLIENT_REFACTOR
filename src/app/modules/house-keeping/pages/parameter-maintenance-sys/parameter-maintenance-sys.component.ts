@@ -16,8 +16,7 @@ import { ParameterMainSysService } from 'src/app/services/parameter-maintenance-
 })
 export class ParameterMaintenanceSysComponent implements OnInit {
   private destroy$: Subject<void> = new Subject<void>();
-  public inputHelpData: ParameterMainSysInputHelp =
-    new ParameterMainSysInputHelp();
+  public inputHelpData: ParameterMainSysInputHelp = new ParameterMainSysInputHelp();
   parameterMaintenanceSysControlForm: FormGroup;
   constructor(
     private parameterMainSysService: ParameterMainSysService,
@@ -75,5 +74,58 @@ export class ParameterMaintenanceSysComponent implements OnInit {
           }
         );
     }
+  }
+  // enter key events
+  onEnterPrmUnitNameHandler(e: KeyboardEvent) {
+    if (e.keyCode != 13) return;
+    document.getElementById(`PrmUnitShortName`).focus();
+  }
+  onEnterPrmUnitShortNameHandler(e: KeyboardEvent) {
+    if (e.keyCode != 13) return;
+    document.getElementById(`PrmUnitAdd1`).focus();
+  }
+  onEnterPrmUnitAdd1Handler(e: KeyboardEvent) {
+    if (e.keyCode != 13) return;
+    document.getElementById(`PrmUnitAdd2`).focus();
+  }
+  onEnterPrmUnitAdd2Handler(e: KeyboardEvent) {
+    if (e.keyCode != 13) return;
+    document.getElementById(`PrmUnitAdd3`).focus();
+  }
+  onEnterPrmUnitAdd3Handler(e: KeyboardEvent) {
+    if (e.keyCode != 13) return;
+    document.getElementById(`PrmUnitPhone`).focus();
+  }
+  onEnterPrmUnitPhoneHandler(e: KeyboardEvent) {
+    if (e.keyCode != 13) return;
+    document.getElementById(`PrmSystemPath`).focus();
+  }
+  onEnterPrmSystemPathHandler(e: KeyboardEvent) {
+    if (e.keyCode != 13) return;
+    document.getElementById(`PrmBackUpPath`).focus();
+  }
+  onEnterPrmBackUpPathHandler(e: KeyboardEvent) {
+    if (e.keyCode != 13) return;
+    document.getElementById(`PrmDataPath`).focus();
+  }
+  onEnterPrmDataPathHandler(e: KeyboardEvent) {
+    if (e.keyCode != 13) return;
+    document.getElementById(`PrmEmailDataPath`).focus();
+  }
+  onEnterPrmEmailDataPathHandler(e: KeyboardEvent) {
+    if (e.keyCode != 13) return;
+    document.getElementById(`PrmOutDataPath`).focus();
+  }
+  onEnterPrmOutDataPathHandler(e: KeyboardEvent) {
+    if (e.keyCode != 13) return;
+    document.getElementById(`PrmInDataPath`).focus();
+  }
+  onEnterPrmInDataPathHandler(e: KeyboardEvent) {
+    if (e.keyCode != 13) return;
+    document.getElementById(`PrmPicturePath`).focus();
+  }
+  onEnterPrmPicturePathHandler(e: KeyboardEvent) {
+    if (e.keyCode != 13) return;
+    document.getElementById(`PrmTimeOut`).focus();
   }
 }

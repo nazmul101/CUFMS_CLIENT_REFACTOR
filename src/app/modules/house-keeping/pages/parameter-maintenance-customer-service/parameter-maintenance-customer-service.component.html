@@ -9,7 +9,7 @@
                     class="form-control mt-0 pt-0" id="TrnCode" name="TrnCode" required>
             </div>
             <div class="form-group col-md-4">
-                <select (change)="selectChangeHandler($event)" class="form-control  mt-0 pt-0">
+                <select (change)="selectChangeHandler($event)" formControlName="AccType" class="form-control  mt-0 pt-0">
                     <option value="0" class="mt-0 pt-0">-Select-</option>
                     <option *ngFor="let item of dataList" [value]="item.AccTypeCode" class="mt-0 pt-0">
                         {{item.AccTypeDescription}}

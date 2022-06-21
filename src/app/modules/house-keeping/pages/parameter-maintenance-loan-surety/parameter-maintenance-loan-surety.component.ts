@@ -19,8 +19,7 @@ import { HouseKeepingService } from '../../house-keeping.service';
 export class ParameterMaintenanceLoanSuretyComponent implements OnInit {
   LoanSuretyForm: FormGroup;
   rbtMethod = 1;
-  suretyAccDataTypeList: ParameterMaintenanceCustomerServiceDataTypeModel[] =
-    [];
+  suretyAccDataTypeList: ParameterMaintenanceCustomerServiceDataTypeModel[] = [];
   corrAccDataTypeList: ParameterMaintenanceCustomerServiceDataTypeModel[] = [];
   yesNoEnumList: AccountTypeClassModel[] = [];
   constructor(
@@ -82,6 +81,12 @@ export class ParameterMaintenanceLoanSuretyComponent implements OnInit {
       CorrAccType: new FormControl('0'),
     });
     this.loadHelpData();
+  }
+
+  //enter key events
+  onEnterInterestRateHandler(e: KeyboardEvent) {
+    if (e.keyCode != 13) return;
+    document.getElementById(`Penalty`).focus();
   }
 
   updateData() {

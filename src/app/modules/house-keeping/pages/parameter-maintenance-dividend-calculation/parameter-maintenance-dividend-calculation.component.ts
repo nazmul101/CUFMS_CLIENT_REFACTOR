@@ -18,14 +18,11 @@ import { HouseKeepingService } from '../../house-keeping.service';
   styleUrls: ['./parameter-maintenance-dividend-calculation.component.css'],
 })
 export class ParameterMaintenanceDividendCalculationComponent
-  implements OnInit
-{
+  implements OnInit {
   dataList: ParameterMaintenanceCustomerServiceDataTypeModel[] = [];
   targetDataList: ParameterMaintenanceCustomerServiceDataTypeModel[] = [];
-  loadData: InterestCalculationLoadDataModel =
-    new InterestCalculationLoadDataModel();
-  inputData: InterestCalculationInputDataModel =
-    new InterestCalculationInputDataModel();
+  loadData: InterestCalculationLoadDataModel = new InterestCalculationLoadDataModel();
+  inputData: InterestCalculationInputDataModel = new InterestCalculationInputDataModel();
   DividendCalculationForm: FormGroup;
   interestFixed: boolean = false;
   showShare: boolean = false;
@@ -82,6 +79,40 @@ export class ParameterMaintenanceDividendCalculationComponent
       AccType: new FormControl('0'),
     });
     this.inputLoadData();
+  }
+
+  //enter key events
+  onEnterPrmIntRateHandler(e: KeyboardEvent) {
+    if (e.keyCode != 13) return;
+    document.getElementById(`PrmShareValue`).focus();
+  }
+  onEnterPrmShareValueHandler(e: KeyboardEvent) {
+    if (e.keyCode != 13) return;
+    document.getElementById(`PrmMinBalForInt`).focus();
+  }
+  onEnterPrmMinBalForIntHandler(e: KeyboardEvent) {
+    if (e.keyCode != 13) return;
+    document.getElementById(`PrmMinIntAmt`).focus();
+  }
+  onPrmMinIntAmtHandler(e: KeyboardEvent) {
+    if (e.keyCode != 13) return;
+    document.getElementById(`ShareProtMinBalance`).focus();
+  }
+  onEnterShareProtMinBalanceHandler(e: KeyboardEvent) {
+    if (e.keyCode != 13) return;
+    document.getElementById(`ShareProtMaxBalance`).focus();
+  }
+  onEnterShareProtMaxBalanceHandler(e: KeyboardEvent) {
+    if (e.keyCode != 13) return;
+    document.getElementById(`ShareProtIntRate`).focus();
+  }
+  onEnterShareProtIntRateHandler(e: KeyboardEvent) {
+    if (e.keyCode != 13) return;
+    document.getElementById(`ShareProtFixedAmt`).focus();
+  }
+  onEnterShareProtFixedAmtHandler(e: KeyboardEvent) {
+    if (e.keyCode != 13) return;
+    document.getElementById(`ShareProtGLCode`).focus();
   }
 
   exitPage() {
@@ -197,35 +228,22 @@ export class ParameterMaintenanceDividendCalculationComponent
         );
         this.inputData.PrmCalPeriod = Number(2);
         this.inputData.PrmCalculateFY = this.DividendCalculationForm.value.rbFY;
-        this.inputData.PrmInterestType =
-          this.DividendCalculationForm.value.rbInterestType;
-        this.inputData.PrmShareValueFlag =
-          this.DividendCalculationForm.value.PrmShareValueFlag;
-        this.inputData.PrmShareValue =
-          this.DividendCalculationForm.value.rbShareValue;
-        this.inputData.PrmIntRate =
-          this.DividendCalculationForm.value.PrmIntRate;
-        this.inputData.PrmMinBalForInt =
-          this.DividendCalculationForm.value.PrmMinBalForInt;
-        this.inputData.PrmMinIntAmt =
-          this.DividendCalculationForm.value.PrmMinIntAmt;
-        this.inputData.TargetAccType =
-          this.DividendCalculationForm.value.TargetAccType;
-        this.inputData.PrmLastOpenDate =
-          this.DividendCalculationForm.value.PrmLastOpenDate;
-        this.inputData.ShareProtDeductAccType =
-          this.DividendCalculationForm.value.ShareProtDeductAccType;
-        this.inputData.ShareProtMinBalance =
-          this.DividendCalculationForm.value.ShareProtMinBalance;
+        this.inputData.PrmInterestType = this.DividendCalculationForm.value.rbInterestType;
+        this.inputData.PrmShareValueFlag = this.DividendCalculationForm.value.PrmShareValueFlag;
+        this.inputData.PrmShareValue = this.DividendCalculationForm.value.rbShareValue;
+        this.inputData.PrmIntRate = this.DividendCalculationForm.value.PrmIntRate;
+        this.inputData.PrmMinBalForInt = this.DividendCalculationForm.value.PrmMinBalForInt;
+        this.inputData.PrmMinIntAmt = this.DividendCalculationForm.value.PrmMinIntAmt;
+        this.inputData.TargetAccType = this.DividendCalculationForm.value.TargetAccType;
+        this.inputData.PrmLastOpenDate = this.DividendCalculationForm.value.PrmLastOpenDate;
+        this.inputData.ShareProtDeductAccType = this.DividendCalculationForm.value.ShareProtDeductAccType;
+        this.inputData.ShareProtMinBalance = this.DividendCalculationForm.value.ShareProtMinBalance;
         this.inputData.ShareProtMaxBalance = Number(
           this.DividendCalculationForm.value.ShareProtMaxBalance
         );
-        this.inputData.ShareProtIntRate =
-          this.DividendCalculationForm.value.ShareProtIntRate;
-        this.inputData.ShareProtFixedAmt =
-          this.DividendCalculationForm.value.ShareProtFixedAmt;
-        this.inputData.ShareProtGLCode =
-          this.DividendCalculationForm.value.ShareProtGLCode;
+        this.inputData.ShareProtIntRate = this.DividendCalculationForm.value.ShareProtIntRate;
+        this.inputData.ShareProtFixedAmt = this.DividendCalculationForm.value.ShareProtFixedAmt;
+        this.inputData.ShareProtGLCode = this.DividendCalculationForm.value.ShareProtGLCode;
         this.inputData.IntRateApr = this.loadData.IntRateApr;
         this.inputData.IntRateAug = this.loadData.IntRateAug;
         this.inputData.IntRateDec = this.loadData.IntRateDec;
@@ -285,35 +303,22 @@ export class ParameterMaintenanceDividendCalculationComponent
         );
         this.inputData.PrmCalPeriod = Number(2);
         this.inputData.PrmCalculateFY = this.DividendCalculationForm.value.rbFY;
-        this.inputData.PrmInterestType =
-          this.DividendCalculationForm.value.rbInterestType;
-        this.inputData.PrmShareValueFlag =
-          this.DividendCalculationForm.value.PrmShareValueFlag;
-        this.inputData.PrmShareValue =
-          this.DividendCalculationForm.value.rbShareValue;
-        this.inputData.PrmIntRate =
-          this.DividendCalculationForm.value.PrmIntRate;
-        this.inputData.PrmMinBalForInt =
-          this.DividendCalculationForm.value.PrmMinBalForInt;
-        this.inputData.PrmMinIntAmt =
-          this.DividendCalculationForm.value.PrmMinIntAmt;
-        this.inputData.TargetAccType =
-          this.DividendCalculationForm.value.TargetAccType;
-        this.inputData.PrmLastOpenDate =
-          this.DividendCalculationForm.value.PrmLastOpenDate;
-        this.inputData.ShareProtDeductAccType =
-          this.DividendCalculationForm.value.ShareProtDeductAccType;
-        this.inputData.ShareProtMinBalance =
-          this.DividendCalculationForm.value.ShareProtMinBalance;
+        this.inputData.PrmInterestType = this.DividendCalculationForm.value.rbInterestType;
+        this.inputData.PrmShareValueFlag = this.DividendCalculationForm.value.PrmShareValueFlag;
+        this.inputData.PrmShareValue = this.DividendCalculationForm.value.rbShareValue;
+        this.inputData.PrmIntRate = this.DividendCalculationForm.value.PrmIntRate;
+        this.inputData.PrmMinBalForInt = this.DividendCalculationForm.value.PrmMinBalForInt;
+        this.inputData.PrmMinIntAmt = this.DividendCalculationForm.value.PrmMinIntAmt;
+        this.inputData.TargetAccType = this.DividendCalculationForm.value.TargetAccType;
+        this.inputData.PrmLastOpenDate = this.DividendCalculationForm.value.PrmLastOpenDate;
+        this.inputData.ShareProtDeductAccType = this.DividendCalculationForm.value.ShareProtDeductAccType;
+        this.inputData.ShareProtMinBalance = this.DividendCalculationForm.value.ShareProtMinBalance;
         this.inputData.ShareProtMaxBalance = Number(
           this.DividendCalculationForm.value.ShareProtMaxBalance
         );
-        this.inputData.ShareProtIntRate =
-          this.DividendCalculationForm.value.ShareProtIntRate;
-        this.inputData.ShareProtFixedAmt =
-          this.DividendCalculationForm.value.ShareProtFixedAmt;
-        this.inputData.ShareProtGLCode =
-          this.DividendCalculationForm.value.ShareProtGLCode;
+        this.inputData.ShareProtIntRate = this.DividendCalculationForm.value.ShareProtIntRate;
+        this.inputData.ShareProtFixedAmt = this.DividendCalculationForm.value.ShareProtFixedAmt;
+        this.inputData.ShareProtGLCode = this.DividendCalculationForm.value.ShareProtGLCode;
         this.inputData.IntRateApr = this.loadData.IntRateApr;
         this.inputData.IntRateAug = this.loadData.IntRateAug;
         this.inputData.IntRateDec = this.loadData.IntRateDec;

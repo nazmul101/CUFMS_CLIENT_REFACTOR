@@ -86,6 +86,7 @@ export class LoanSecurityCodeComponent implements OnInit {
       }
       console.log(selectedCode);
     }
+    document.getElementById(`LSecurityDescription`).focus();
   };
 
   // LSecurityCode
@@ -115,6 +116,7 @@ export class LoanSecurityCodeComponent implements OnInit {
       }
       console.log(selectedCode);
     }
+    document.getElementById(`LSecurityDescription`).focus();
   }
 
   //Insert and Update Loan Security code data

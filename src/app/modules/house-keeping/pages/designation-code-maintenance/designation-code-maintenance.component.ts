@@ -9,7 +9,7 @@ import { HouseKeepingService } from '../../house-keeping.service';
 @Component({
   selector: 'app-designation-code-maintenance',
   templateUrl: './designation-code-maintenance.component.html',
-  styleUrls: ['./designation-code-maintenance.component.css']
+  styleUrls: ['./designation-code-maintenance.component.css'],
 })
 export class DesignationCodeMaintenanceComponent implements OnInit {
   dataList: DesignationCode[] = [];
@@ -18,7 +18,6 @@ export class DesignationCodeMaintenanceComponent implements OnInit {
   displayTabularData: boolean = false;
   selectedCode: any = null;
   DesignationCodeForm: FormGroup;
-
 
   constructor(
     private houseKeepingService: HouseKeepingService,
@@ -86,6 +85,7 @@ export class DesignationCodeMaintenanceComponent implements OnInit {
       }
       console.log(selectedCode);
     }
+    document.getElementById(`DesignationDescription`).focus();
   };
 
   // ProfessionCode
@@ -102,7 +102,7 @@ export class DesignationCodeMaintenanceComponent implements OnInit {
           selectedCode.DesignationCode == 0
             ? ''
             : selectedCode.DesignationDescription,
-            DesignationCode:
+        DesignationCode:
           selectedCode.DesignationCode == 0 ? '' : selectedCode.DesignationCode,
       });
       this.selectedCode = selectedCode.DesignationCode;
@@ -110,6 +110,7 @@ export class DesignationCodeMaintenanceComponent implements OnInit {
         selectedCode.DesignationCode == 0 ? 'Submit' : 'Update';
       console.log(selectedCode);
     }
+    document.getElementById(`DesignationDescription`).focus();
   }
 
   saveOrUpdate = () => {
@@ -125,7 +126,7 @@ export class DesignationCodeMaintenanceComponent implements OnInit {
         .subscribe(
           (x: DesignationCode[]) => {
             this.getDataList();
-            alert("Data Saved SUccessfully");
+            alert('Data Saved SUccessfully');
             this.initializeForm();
             this.spinner.hide();
           },

@@ -11,13 +11,13 @@
         >
         <div class="form-group col-sm-6">
           <input
+            appOnlyNumberWithoutDecimal
             type="text"
             class="form-control ml-2"
             id="IDNumber"
             formControlName="IdsNo"
             name="IDNumber"
-            (keypress)="keyPress($event)"
-            (focusout)="changeSelectValue($event)"
+            (change)="changeSelectValue($event)"
             maxlength="4"
           />
         </div>
@@ -29,6 +29,7 @@
             formControlName="IdsLevel"
             id="select"
             class="form-control pt-0"
+            (change)="changeIdsLevel()"
           >
             <option value="0">-Select-</option>
             <option *ngFor="let item of dataList" [value]="item.Id">
@@ -45,17 +46,27 @@
           <input
             type="text"
             class="form-control"
-            id="transactionamount"
+            id="IdsName"
             formControlName="IdsName"
+            (keydown)="onEnterIdsNameHandler($event)"
           />
         </div>
       </div>
       <div class="form-group row">
-        <label for="usernumber" class="col-sm-5 col-form-label">User Mobile No. :</label>
+        <label for="usernumber" class="col-sm-5 col-form-label"
+          >User Mobile No. :</label
+        >
         <div class="col-sm-7">
-            <input type="text" (focusout)="validation()" class="form-control" id="UserPhoneNo" formControlName="IdsMobileNo" >
+          <input
+            type="text"
+            (change)="validation()"
+            class="form-control"
+            id="UserPhoneNo"
+            formControlName="IdsMobileNo"
+            (keydown)="onEnterUserPhoneNoHandler($event)"
+          />
         </div>
-    </div>
+      </div>
       <div class="form-row">
         <label for="glcashcode" class="col-sm-5 col-form-label"
           >GL Cash Code :</label
@@ -67,6 +78,7 @@
             id="glcashcode"
             formControlName="GLCashCode"
             name="glcashcodeId"
+            (keydown)="onEnterGLCashCodeHandler($event)"
           />
         </div>
         <div class="form-group col-sm-3">
@@ -156,11 +168,13 @@
         >
         <div class="col-sm-7">
           <input
+            appOnlyNumber
+            maxlength="14"
             type="text"
             class="form-control"
-            id="transactionamount"
+            id="LIdsCashCredit"
             formControlName="LIdsCashCredit"
-            (keypress)="keyPress($event)"
+            (keydown)="onEnterLIdsCashCreditHandler($event)"
           />
         </div>
       </div>
@@ -170,11 +184,13 @@
         >
         <div class="col-sm-7">
           <input
+            appOnlyNumber
+            maxlength="14"
             type="text"
             class="form-control"
-            id="transactionamount"
+            id="LIdsCashDebit"
             formControlName="LIdsCashDebit"
-            (keypress)="keyPress($event)"
+            (keydown)="onEnterLIdsCashDebitHandler($event)"
           />
         </div>
       </div>
@@ -184,11 +200,13 @@
         >
         <div class="col-sm-7">
           <input
+            appOnlyNumber
+            maxlength="14"
             type="text"
             class="form-control"
-            id="transactionamount"
+            id="LIdsTrfCredit"
             formControlName="LIdsTrfCredit"
-            (keypress)="keyPress($event)"
+            (keydown)="onEnterLIdsTrfCreditHandler($event)"
           />
         </div>
       </div>
@@ -198,16 +216,21 @@
         >
         <div class="col-sm-7">
           <input
+            appOnlyNumber
+            maxlength="14"
             type="text"
             class="form-control"
-            id="transactionamount"
+            id="LIdsTrfDebit"
             formControlName="LIdsTrfDebit"
-            (keypress)="keyPress($event)"
           />
         </div>
       </div>
       <div class="buttons col-md-7 ml-auto">
-        <button type="button" (click)="UpdateUserInfo()" class="btn btn-success">
+        <button
+          type="button"
+          (click)="UpdateUserInfo()"
+          class="btn btn-success"
+        >
           Update Info <i class="fa fa-spinner fa-spin" *ngIf="loading"></i>
         </button>
         <button type="button" (click)="moduleList()" class="btn btn_1 ml-3">

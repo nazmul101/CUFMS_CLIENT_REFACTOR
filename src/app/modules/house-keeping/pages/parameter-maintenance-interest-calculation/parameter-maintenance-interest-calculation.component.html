@@ -55,11 +55,11 @@
                 <tr>
                     <td>3.Interest will be Calculated on the Balance from Day</td>
                     <td>
-                        <input type="text" formControlName="PrmCalStartDay" class="form-control mt-0 pt-0">
+                        <input appOnlyNumberWithoutDecimal maxlength="2" type="text" (keydown)="onEnterPrmCalStartDayHandler($event)"  formControlName="PrmCalStartDay" class="form-control mt-0 pt-0">
                     </td>
                     <td>To</td>
                     <td>
-                        <input type="text" formControlName="PrmCalEndDay" class="form-control mt-0 pt-0">
+                        <input appOnlyNumberWithoutDecimal maxlength="2" type="text" (keydown)="onEnterPrmCalEndDayHandler($event)" formControlName="PrmCalEndDay" id="PrmCalEndDay" class="form-control mt-0 pt-0">
                     </td>
                 </tr>
                 <tr>
@@ -139,21 +139,21 @@
                 <tr>
                     <td>9.Minimum Balance for Interest</td>
                     <td>
-                        <input type="text" formControlName="PrmMinBalForInt" class="form-control mt-0 pt-0">
+                        <input appOnlyNumber maxlength="5" type="text" (keydown)="onEnterPrmMinBalForIntHandler($event)"  formControlName="PrmMinBalForInt" id="PrmMinBalForInt" class="form-control mt-0 pt-0">
                     </td>
                     <td>Minimum Interest Amount</td>
                     <td>
-                        <input type="text" formControlName="PrmMinIntAmt" class="form-control mt-0 pt-0">
+                        <input appOnlyNumber maxlength="5" type="text" (keydown)="onEnterPrmMinIntAmtHandler($event)" formControlName="PrmMinIntAmt" id="PrmMinIntAmt" class="form-control mt-0 pt-0">
                     </td>
                 </tr>
                 <tr>
                     <td>10.Maximum Balance for Interest</td>
                     <td>
-                        <input type="text" formControlName="PrmMaxBalForInt" class="form-control mt-0 pt-0">
+                        <input appOnlyNumber maxlength="8" type="text" (keydown)="onEnterPrmMaxBalForIntHandler($event)" formControlName="PrmMaxBalForInt" id="PrmMaxBalForInt" class="form-control mt-0 pt-0">
                     </td>
                     <td>Maximum Interest Amount </td>
                     <td>
-                        <input type="text" formControlName="PrmMaxIntAmt" class="form-control mt-0 pt-0">
+                        <input appOnlyNumber maxlength="6" type="text" (keydown)="onEnterPrmMaxIntAmtHandler($event)" formControlName="PrmMaxIntAmt" id="PrmMaxIntAmt" class="form-control mt-0 pt-0">
                     </td>
                 </tr>
                 <tr>
@@ -181,66 +181,66 @@
                     <td>July</td>
                     <td>
 
-                        <input type="text" formControlName="IntRateJul" class="form-control mt-0 pt-0">
+                        <input appOnlyNumber maxlength="5" type="text" (keydown)="onEnterIntRateJulHandler($event)"  id="IntRateJul" formControlName="IntRateJul" class="form-control mt-0 pt-0">
                     </td>
                     <td>October</td>
                     <td>
 
-                        <input type="text" formControlName="IntRateOct" class="form-control mt-0 pt-0">
+                        <input appOnlyNumber maxlength="5" type="text" (keydown)="onEnterIntRateOctHandler($event)" id="IntRateOct" formControlName="IntRateOct" class="form-control mt-0 pt-0">
                     </td>
                     <td>January</td>
                     <td>
 
-                        <input type="text" formControlName="IntRateJan" class="form-control mt-0 pt-0">
+                        <input appOnlyNumber maxlength="5" type="text" (keydown)="onEnterIntRateJanHandler($event)" id="IntRateJan" formControlName="IntRateJan" class="form-control mt-0 pt-0">
                     </td>
                     <td>April</td>
                     <td>
 
-                        <input type="text" formControlName="IntRateApr" class="form-control mt-0 pt-0">
+                        <input appOnlyNumber maxlength="5" type="text" id="IntRateApr" (keydown)="onEnterIntRateAprHandler($event)" formControlName="IntRateApr" class="form-control mt-0 pt-0">
                     </td>
                 </tr>
                 <tr>
                     <td>August</td>
                     <td>
 
-                        <input type="text" formControlName="IntRateAug" class="form-control mt-0 pt-0">
+                        <input appOnlyNumber maxlength="5" type="text" id="IntRateAug" (keydown)="onEnterIntRateAugHandler($event)" formControlName="IntRateAug" class="form-control mt-0 pt-0">
                     </td>
                     <td>November</td>
                     <td>
 
-                        <input type="text" formControlName="IntRateNov" class="form-control mt-0 pt-0">
+                        <input appOnlyNumber maxlength="5" type="text" id="IntRateNov" (keydown)="onEnterIntRateNovHandler($event)" formControlName="IntRateNov" class="form-control mt-0 pt-0">
                     </td>
                     <td>February</td>
                     <td>
 
-                        <input type="text" formControlName="IntRateFeb" class="form-control mt-0 pt-0">
+                        <input appOnlyNumber maxlength="5" type="text" id="IntRateFeb" (keydown)="onEnterIntRateFebHandler($event)" formControlName="IntRateFeb" class="form-control mt-0 pt-0">
                     </td>
                     <td>May</td>
                     <td>
 
-                        <input type="text" formControlName="IntRateMay" class="form-control mt-0 pt-0">
+                        <input appOnlyNumber maxlength="5" type="text" id="IntRateMay" (keydown)="onEnterIntRateMayHandler($event)"  formControlName="IntRateMay" class="form-control mt-0 pt-0">
                     </td>
                 </tr>
                 <tr>
                     <td>September</td>
                     <td>
 
-                        <input type="text" formControlName="IntRateSep" class="form-control mt-0 pt-0">
+                        <input appOnlyNumber maxlength="5" type="text" id="IntRateSep" (keydown)="onEnterIntRateSepHandler($event)" formControlName="IntRateSep" class="form-control mt-0 pt-0">
                     </td>
                     <td>December</td>
                     <td>
 
-                        <input type="text" formControlName="IntRateDec" class="form-control mt-0 pt-0">
+                        <input appOnlyNumber maxlength="5" type="text" id="IntRateDec" (keydown)="onEnterIntRateDecHandler($event)" formControlName="IntRateDec" class="form-control mt-0 pt-0">
                     </td>
                     <td>March</td>
                     <td>
 
-                        <input type="text" formControlName="IntRateMar" class="form-control mt-0 pt-0">
+                        <input appOnlyNumber maxlength="5" type="text" id="IntRateMar" (keydown)="onEnterIntRateMarHandler($event)" formControlName="IntRateMar" class="form-control mt-0 pt-0">
                     </td>
                     <td>June</td>
                     <td>
 
-                        <input type="text" formControlName="IntRateJun" class="form-control mt-0 pt-0">
+                        <input appOnlyNumber maxlength="5" type="text" id="IntRateJun" formControlName="IntRateJun" class="form-control mt-0 pt-0">
                     </td>
                 </tr>
             </table>

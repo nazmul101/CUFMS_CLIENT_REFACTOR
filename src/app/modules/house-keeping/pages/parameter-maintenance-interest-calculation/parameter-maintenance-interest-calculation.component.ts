@@ -18,14 +18,11 @@ import { HouseKeepingService } from '../../house-keeping.service';
   styleUrls: ['./parameter-maintenance-interest-calculation.component.css'],
 })
 export class ParameterMaintenanceInterestCalculationComponent
-  implements OnInit
-{
+  implements OnInit {
   dataList: ParameterMaintenanceCustomerServiceDataTypeModel[] = [];
   targetDataList: ParameterMaintenanceCustomerServiceDataTypeModel[] = [];
-  loadData: InterestCalculationLoadDataModel =
-    new InterestCalculationLoadDataModel();
-  inputData: InterestCalculationInputDataModel =
-    new InterestCalculationInputDataModel();
+  loadData: InterestCalculationLoadDataModel = new InterestCalculationLoadDataModel();
+  inputData: InterestCalculationInputDataModel = new InterestCalculationInputDataModel();
   InterestCalculationForm: FormGroup;
   showAll: boolean = false;
   showSeven: boolean = false;
@@ -96,6 +93,77 @@ export class ParameterMaintenanceInterestCalculationComponent
     });
     this.inputLoadData();
   }
+
+  //enter key events
+  onEnterPrmCalStartDayHandler(e: KeyboardEvent) {
+    if (e.keyCode != 13) return;
+    document.getElementById(`PrmCalEndDay`).focus();
+  }
+  onEnterPrmCalEndDayHandler(e: KeyboardEvent) {
+    if (e.keyCode != 13) return;
+    document.getElementById(`PrmMinBalForInt`).focus();
+  }
+  onEnterPrmMinBalForIntHandler(e: KeyboardEvent) {
+    if (e.keyCode != 13) return;
+    document.getElementById(`PrmMinIntAmt`).focus();
+  }
+  onEnterPrmMinIntAmtHandler(e: KeyboardEvent) {
+    if (e.keyCode != 13) return;
+    document.getElementById(`PrmMaxBalForInt`).focus();
+  }
+  onEnterPrmMaxBalForIntHandler(e: KeyboardEvent) {
+    if (e.keyCode != 13) return;
+    document.getElementById(`PrmMaxIntAmt`).focus();
+  }
+  onEnterPrmMaxIntAmtHandler(e: KeyboardEvent) {
+    if (e.keyCode != 13) return;
+    document.getElementById(`IntRateJul`).focus();
+  }
+  onEnterIntRateJulHandler(e: KeyboardEvent) {
+    if (e.keyCode != 13) return;
+    document.getElementById(`IntRateOct`).focus();
+  }
+  onEnterIntRateOctHandler(e: KeyboardEvent) {
+    if (e.keyCode != 13) return;
+    document.getElementById(`IntRateJan`).focus();
+  }
+  onEnterIntRateJanHandler(e: KeyboardEvent) {
+    if (e.keyCode != 13) return;
+    document.getElementById(`IntRateApr`).focus();
+  }
+  onEnterIntRateAprHandler(e: KeyboardEvent) {
+    if (e.keyCode != 13) return;
+    document.getElementById(`IntRateAug`).focus();
+  }
+  onEnterIntRateAugHandler(e: KeyboardEvent) {
+    if (e.keyCode != 13) return;
+    document.getElementById(`IntRateNov`).focus();
+  }
+  onEnterIntRateNovHandler(e: KeyboardEvent) {
+    if (e.keyCode != 13) return;
+    document.getElementById(`IntRateFeb`).focus();
+  }
+  onEnterIntRateFebHandler(e: KeyboardEvent) {
+    if (e.keyCode != 13) return;
+    document.getElementById(`IntRateMay`).focus();
+  }
+  onEnterIntRateMayHandler(e: KeyboardEvent) {
+    if (e.keyCode != 13) return;
+    document.getElementById(`IntRateSep`).focus();
+  }
+  onEnterIntRateSepHandler(e: KeyboardEvent) {
+    if (e.keyCode != 13) return;
+    document.getElementById(`IntRateDec`).focus();
+  }
+  onEnterIntRateDecHandler(e: KeyboardEvent) {
+    if (e.keyCode != 13) return;
+    document.getElementById(`IntRateMar`).focus();
+  }
+  onEnterIntRateMarHandler(e: KeyboardEvent) {
+    if (e.keyCode != 13) return;
+    document.getElementById(`IntRateJun`).focus();
+  }
+
   selectChangeHandler(data: any) {
     this.InterestCalculationForm.controls['AccTypeCode'].setValue(
       data.target.value
@@ -247,40 +315,40 @@ export class ParameterMaintenanceInterestCalculationComponent
     }
     if (confirm('Are you you want to submit information?')) {
       this.inputData.AccType = this.InterestCalculationForm.value.AccTypeCode;
-      this.inputData.IntRateApr =
-        +this.InterestCalculationForm.value.IntRateApr;
-      this.inputData.IntRateAug =
-        +this.InterestCalculationForm.value.IntRateAug;
-      this.inputData.IntRateDec =
-        +this.InterestCalculationForm.value.IntRateDec;
-      this.inputData.IntRateFeb =
-        +this.InterestCalculationForm.value.IntRateFeb;
-      this.inputData.IntRateJan =
-        +this.InterestCalculationForm.value.IntRateJan;
-      this.inputData.IntRateJul =
-        +this.InterestCalculationForm.value.IntRateJul;
-      this.inputData.IntRateJun =
-        +this.InterestCalculationForm.value.IntRateJun;
-      this.inputData.IntRateMar =
-        +this.InterestCalculationForm.value.IntRateMar;
-      this.inputData.IntRateMay =
-        +this.InterestCalculationForm.value.IntRateMay;
-      this.inputData.IntRateNov =
-        +this.InterestCalculationForm.value.IntRateNov;
-      this.inputData.IntRateOct =
-        +this.InterestCalculationForm.value.IntRateOct;
-      this.inputData.IntRateSep =
-        +this.InterestCalculationForm.value.IntRateSep;
-      this.inputData.PrmCalEndDay =
-        +this.InterestCalculationForm.value.PrmCalEndDay;
+      this.inputData.IntRateApr = +this.InterestCalculationForm.value
+        .IntRateApr;
+      this.inputData.IntRateAug = +this.InterestCalculationForm.value
+        .IntRateAug;
+      this.inputData.IntRateDec = +this.InterestCalculationForm.value
+        .IntRateDec;
+      this.inputData.IntRateFeb = +this.InterestCalculationForm.value
+        .IntRateFeb;
+      this.inputData.IntRateJan = +this.InterestCalculationForm.value
+        .IntRateJan;
+      this.inputData.IntRateJul = +this.InterestCalculationForm.value
+        .IntRateJul;
+      this.inputData.IntRateJun = +this.InterestCalculationForm.value
+        .IntRateJun;
+      this.inputData.IntRateMar = +this.InterestCalculationForm.value
+        .IntRateMar;
+      this.inputData.IntRateMay = +this.InterestCalculationForm.value
+        .IntRateMay;
+      this.inputData.IntRateNov = +this.InterestCalculationForm.value
+        .IntRateNov;
+      this.inputData.IntRateOct = +this.InterestCalculationForm.value
+        .IntRateOct;
+      this.inputData.IntRateSep = +this.InterestCalculationForm.value
+        .IntRateSep;
+      this.inputData.PrmCalEndDay = +this.InterestCalculationForm.value
+        .PrmCalEndDay;
       this.inputData.PrmCalMethod = Number(
         this.InterestCalculationForm.value.rbIntCalMethod
       );
       this.inputData.PrmCalPeriod = Number(
         this.InterestCalculationForm.value.rbIntCalPeriod
       );
-      this.inputData.PrmCalStartDay =
-        +this.InterestCalculationForm.value.PrmCalStartDay;
+      this.inputData.PrmCalStartDay = +this.InterestCalculationForm.value
+        .PrmCalStartDay;
       this.inputData.PrmCalculateFY = this.loadData.PrmCalculateFY;
       this.inputData.PrmCheckNotice = Number(
         this.InterestCalculationForm.value.rbSevenDay
@@ -294,25 +362,25 @@ export class ParameterMaintenanceInterestCalculationComponent
       this.inputData.PrmIntRate = +this.loadData.PrmIntRate;
       this.inputData.PrmInterestType = +this.loadData.PrmInterestType;
       this.inputData.PrmLastOpenDate = this.loadData.PrmLastOpenDate;
-      this.inputData.PrmMaxBalForInt =
-        +this.InterestCalculationForm.value.PrmMinBalForInt;
-      this.inputData.PrmMaxIntAmt =
-        +this.InterestCalculationForm.value.PrmMaxIntAmt;
-      this.inputData.PrmMinBalForInt =
-        +this.InterestCalculationForm.value.PrmMinBalForInt;
-      this.inputData.PrmMinIntAmt =
-        +this.InterestCalculationForm.value.PrmMinIntAmt;
-      this.inputData.PrmNoticeAmt =
-        +this.InterestCalculationForm.value.PrmNoticeAmt;
+      this.inputData.PrmMaxBalForInt = +this.InterestCalculationForm.value
+        .PrmMinBalForInt;
+      this.inputData.PrmMaxIntAmt = +this.InterestCalculationForm.value
+        .PrmMaxIntAmt;
+      this.inputData.PrmMinBalForInt = +this.InterestCalculationForm.value
+        .PrmMinBalForInt;
+      this.inputData.PrmMinIntAmt = +this.InterestCalculationForm.value
+        .PrmMinIntAmt;
+      this.inputData.PrmNoticeAmt = +this.InterestCalculationForm.value
+        .PrmNoticeAmt;
       this.inputData.PrmShareValue = +this.loadData.PrmShareValue ?? 0;
       this.inputData.PrmShareValueFlag = +this.loadData.PrmShareValueFlag ?? 0;
       this.inputData.PrmSpeIntFlag = Number(
         this.InterestCalculationForm.value.rbSpeInt
       );
-      this.inputData.PrmSpeIntRate1 =
-        +this.InterestCalculationForm.value.PrmSpeIntRate1;
-      this.inputData.PrmSpeIntRate2 =
-        +this.InterestCalculationForm.value.PrmSpeIntRate2;
+      this.inputData.PrmSpeIntRate1 = +this.InterestCalculationForm.value
+        .PrmSpeIntRate1;
+      this.inputData.PrmSpeIntRate2 = +this.InterestCalculationForm.value
+        .PrmSpeIntRate2;
       this.inputData.ShareProtDeductAccType =
         +this.loadData.ShareProtDeductAccType ?? 0;
       this.inputData.ShareProtFixedAmt = +this.loadData.ShareProtFixedAmt ?? 0;
@@ -322,8 +390,8 @@ export class ParameterMaintenanceInterestCalculationComponent
         +this.loadData.ShareProtMaxBalance ?? 0;
       this.inputData.ShareProtMinBalance =
         +this.loadData.ShareProtMinBalance ?? 0;
-      this.inputData.TargetAccType =
-        +this.InterestCalculationForm.value.TargetAccType;
+      this.inputData.TargetAccType = +this.InterestCalculationForm.value
+        .TargetAccType;
       this.houseKeepingService
         .InsertInterestCalculationData(this.inputData)
         .pipe(first())
@@ -362,16 +430,14 @@ export class ParameterMaintenanceInterestCalculationComponent
       this.inputData.IntRateNov = this.InterestCalculationForm.value.IntRateNov;
       this.inputData.IntRateOct = this.InterestCalculationForm.value.IntRateOct;
       this.inputData.IntRateSep = this.InterestCalculationForm.value.IntRateSep;
-      this.inputData.PrmCalEndDay =
-        this.InterestCalculationForm.value.PrmCalEndDay;
+      this.inputData.PrmCalEndDay = this.InterestCalculationForm.value.PrmCalEndDay;
       this.inputData.PrmCalMethod = Number(
         this.InterestCalculationForm.value.rbIntCalMethod
       );
       this.inputData.PrmCalPeriod = Number(
         this.InterestCalculationForm.value.rbIntCalPeriod
       );
-      this.inputData.PrmCalStartDay =
-        this.InterestCalculationForm.value.PrmCalStartDay;
+      this.inputData.PrmCalStartDay = this.InterestCalculationForm.value.PrmCalStartDay;
       this.inputData.PrmCalculateFY = this.loadData.PrmCalculateFY;
       this.inputData.PrmCheckNotice = Number(
         this.InterestCalculationForm.value.rbSevenDay
@@ -385,34 +451,25 @@ export class ParameterMaintenanceInterestCalculationComponent
       this.inputData.PrmIntRate = this.loadData.PrmIntRate;
       this.inputData.PrmInterestType = this.loadData.PrmInterestType;
       this.inputData.PrmLastOpenDate = this.loadData.PrmLastOpenDate;
-      this.inputData.PrmMaxBalForInt =
-        this.InterestCalculationForm.value.PrmMinBalForInt;
-      this.inputData.PrmMaxIntAmt =
-        this.InterestCalculationForm.value.PrmMaxIntAmt;
-      this.inputData.PrmMinBalForInt =
-        this.InterestCalculationForm.value.PrmMinBalForInt;
-      this.inputData.PrmMinIntAmt =
-        this.InterestCalculationForm.value.PrmMinIntAmt;
-      this.inputData.PrmNoticeAmt =
-        this.InterestCalculationForm.value.PrmNoticeAmt;
+      this.inputData.PrmMaxBalForInt = this.InterestCalculationForm.value.PrmMinBalForInt;
+      this.inputData.PrmMaxIntAmt = this.InterestCalculationForm.value.PrmMaxIntAmt;
+      this.inputData.PrmMinBalForInt = this.InterestCalculationForm.value.PrmMinBalForInt;
+      this.inputData.PrmMinIntAmt = this.InterestCalculationForm.value.PrmMinIntAmt;
+      this.inputData.PrmNoticeAmt = this.InterestCalculationForm.value.PrmNoticeAmt;
       this.inputData.PrmShareValue = this.loadData.PrmShareValue;
       this.inputData.PrmShareValueFlag = this.loadData.PrmShareValueFlag;
       this.inputData.PrmSpeIntFlag = Number(
         this.InterestCalculationForm.value.rbSpeInt
       );
-      this.inputData.PrmSpeIntRate1 =
-        this.InterestCalculationForm.value.PrmSpeIntRate1;
-      this.inputData.PrmSpeIntRate2 =
-        this.InterestCalculationForm.value.PrmSpeIntRate2;
-      this.inputData.ShareProtDeductAccType =
-        this.loadData.ShareProtDeductAccType;
+      this.inputData.PrmSpeIntRate1 = this.InterestCalculationForm.value.PrmSpeIntRate1;
+      this.inputData.PrmSpeIntRate2 = this.InterestCalculationForm.value.PrmSpeIntRate2;
+      this.inputData.ShareProtDeductAccType = this.loadData.ShareProtDeductAccType;
       this.inputData.ShareProtFixedAmt = this.loadData.ShareProtFixedAmt;
       this.inputData.ShareProtGLCode = this.loadData.ShareProtGLCode;
       this.inputData.ShareProtIntRate = this.loadData.ShareProtIntRate;
       this.inputData.ShareProtMaxBalance = this.loadData.ShareProtMaxBalance;
       this.inputData.ShareProtMinBalance = this.loadData.ShareProtMinBalance;
-      this.inputData.TargetAccType =
-        this.InterestCalculationForm.value.TargetAccType;
+      this.inputData.TargetAccType = this.InterestCalculationForm.value.TargetAccType;
       this.houseKeepingService
         .UpdateInterestCalculationData(this.inputData)
         .pipe(first())

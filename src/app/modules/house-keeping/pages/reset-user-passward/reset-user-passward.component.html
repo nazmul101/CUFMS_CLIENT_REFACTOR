@@ -1,7 +1,7 @@
 <app-house-keeping-wrapper>
   <form
     [formGroup]="ResetPasswordControlForm"
-    class="mx-auto  border col-md-6 main-container pb-3"
+    class="mx-auto border col-md-6 main-container pb-3"
   >
     <p class="bg-dark title">Reset User Password</p>
     <div class="form-row">
@@ -13,11 +13,15 @@
           id="ID Nummber"
           formControlName="IdsNo"
           name="IDNumber"
-          (focusout)="changeSelectValue($event)"
+          (change)="changeSelectValue($event)"
         />
       </div>
       <div class="form-group col-md-6">
-        <select formControlName="selectedOptionCode"  (change)="selectChangeHandler($event)" class="form-control pt-1">
+        <select
+          formControlName="selectedOptionCode"
+          (change)="selectChangeHandler($event)"
+          class="form-control pt-1"
+        >
           <option value="0">-Select-</option>
           <option *ngFor="let item of userlist" [value]="item.IdsNo">
             {{ item.IdsName }}
@@ -27,7 +31,9 @@
     </div>
 
     <div class="buttons">
-      <button type="button" class="ml-5 btn" (click)="resetPassword()">Reset Passward</button>
+      <button type="button" class="ml-5 btn" (click)="resetPassword()">
+        Reset Passward
+      </button>
     </div>
   </form>
-  </app-house-keeping-wrapper>
+</app-house-keeping-wrapper>

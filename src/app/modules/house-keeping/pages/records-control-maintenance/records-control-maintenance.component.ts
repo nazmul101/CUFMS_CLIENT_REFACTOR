@@ -7,10 +7,9 @@ import { HouseKeepingService } from '../../house-keeping.service';
 @Component({
   selector: 'app-records-control-maintenance',
   templateUrl: './records-control-maintenance.component.html',
-  styleUrls: ['./records-control-maintenance.component.css']
+  styleUrls: ['./records-control-maintenance.component.css'],
 })
 export class RecordsControlMaintenanceComponent implements OnInit {
-
   glcashcodelist = [];
   dataList = [];
   displayTabularData: boolean = false;
@@ -20,15 +19,14 @@ export class RecordsControlMaintenanceComponent implements OnInit {
   toastr: any;
   constructor(
     private houseKeepingService: HouseKeepingService,
-    private spinner: NgxSpinnerService,
-  ) { }
+    private spinner: NgxSpinnerService
+  ) {}
 
   ngOnInit(): void {
     this.getAllInformation();
     this.GetGLCashCodeList();
     this.initializeForm();
   }
-
 
   private initializeForm() {
     this.RecordsControlForm = new FormGroup({
@@ -56,23 +54,29 @@ export class RecordsControlMaintenanceComponent implements OnInit {
       );
   };
 
-  // Get All information 
+  // Get All information
   getAllInformation = () => {
     this.spinner.show();
-    this.houseKeepingService.GetAllInformation().pipe(first()).subscribe((x: any[]) => {
-      this.spinner.hide();
-      this.dataList = x;
-      console.log("GetAllInformation:",this.dataList)
-    }, err => {
-      this.spinner.hide();
-    })
-  }
+    this.houseKeepingService
+      .GetAllInformation()
+      .pipe(first())
+      .subscribe(
+        (x: any[]) => {
+          this.spinner.hide();
+          this.dataList = x;
+          console.log('GetAllInformation:', this.dataList);
+        },
+        (err) => {
+          this.spinner.hide();
+        }
+      );
+  };
 
   public getAllData() {
     this.displayTabularData = true;
   }
 
-  // GL Cash Code Chnage Handler 
+  // GL Cash Code Chnage Handler
   changeSelectValue = (e) => {
     if (e.target.value) {
       let selectedCode = this.glcashcodelist.find(
@@ -83,14 +87,15 @@ export class RecordsControlMaintenanceComponent implements OnInit {
           selectedOptionCode: selectedCode.Id,
         });
         this.selectedCode = selectedCode.Id;
-      // } else {
-      //   this.RecordsControlForm.patchValue({
-      //     selectedOptionCode: 0,
-      //     GLCashCode: '',
-      //   });
+        // } else {
+        //   this.RecordsControlForm.patchValue({
+        //     selectedOptionCode: 0,
+        //     GLCashCode: '',
+        //   });
       }
       console.log(selectedCode);
     }
+    document.getElementById(`RecType`).focus();
   };
 
   selectChangeHandler(event: any) {
@@ -106,76 +111,92 @@ export class RecordsControlMaintenanceComponent implements OnInit {
       this.selectedCode = selectedCode.Id;
       console.log(selectedCode);
     }
+    document.getElementById(`RecType`).focus();
   }
 
-
-  // Record Type focusout event 
+  // Record Type focusout event
   changeRecordValue = (e) => {
     if (e.target.value) {
-      console.log("TargetValue:",e.target.value)
-      let selectedCode = this.dataList.find((x) => x.RecType == this.RecordsControlForm.get('RecType').value);
-      console.log("SelectedCode:",selectedCode)
+      console.log('TargetValue:', e.target.value);
+      let selectedCode = this.dataList.find(
+        (x) => x.RecType == this.RecordsControlForm.get('RecType').value
+      );
+      console.log('SelectedCode:', selectedCode);
       if (selectedCode) {
         this.RecordsControlForm.patchValue({
           RecLastNo: selectedCode.RecLastNo,
-          GLCashCode: selectedCode.GLCashCode
-        })
+          GLCashCode: selectedCode.GLCashCode,
+        });
         this.selectedCode = selectedCode.RecType;
-      }
-      else{
+      } else {
         //this.toastr.console.warning("Record Type is invallid!");
-         this.RecordsControlForm.controls['RecLastNo'].setValue("");
-         return
+        this.RecordsControlForm.controls['RecLastNo'].setValue('');
+        return;
         //this.initializeForm();
       }
-      console.log("selectedCode:",selectedCode);
+      console.log('selectedCode:', selectedCode);
     }
-  }
+    document.getElementById(`RecLastNo`).focus();
+  };
 
-  //Insert Data 
+  //Insert Data
   InsertData = () => {
-    if(this.RecordsControlForm.value.GLCashCode=='' ||this.RecordsControlForm.value.RecLastNo=='' )
-    {
-      alert("Please Fillup The Required Field!");
-      return
-    }
-    else
-    {
-      if (confirm("Are you sure you want to save information?")){
+    if (
+      this.RecordsControlForm.value.GLCashCode == '' ||
+      this.RecordsControlForm.value.RecLastNo == ''
+    ) {
+      alert('Please Fillup The Required Field!');
+      return;
+    } else {
+      if (confirm('Are you sure you want to save information?')) {
         this.spinner.show();
         var formValue = this.RecordsControlForm.value;
-        this.houseKeepingService.InsertRecordControl(formValue).pipe(first()).subscribe((x: any[]) => {
-          this.getAllInformation();
-          this.initializeForm();
-          this.spinner.hide();
-          alert("Information Inserted !");
-        }, err => {
-          this.spinner.hide();
-          this.toastr.error("Something Went Wrong !", "Error");
-        })
+        this.houseKeepingService
+          .InsertRecordControl(formValue)
+          .pipe(first())
+          .subscribe(
+            (x: any[]) => {
+              this.getAllInformation();
+              this.initializeForm();
+              this.spinner.hide();
+              alert('Information Inserted !');
+            },
+            (err) => {
+              this.spinner.hide();
+              this.toastr.error('Something Went Wrong !', 'Error');
+            }
+          );
       }
     }
-  }
+  };
 
-  //Update Data 
+  //Update Data
   UpdateData = () => {
-    if(this.RecordsControlForm.value.GLCashCode=='' ||this.RecordsControlForm.value.RecLastNo=='' )
-    {
-      alert("Please Fillup The Required Field!");
-      return
+    if (
+      this.RecordsControlForm.value.GLCashCode == '' ||
+      this.RecordsControlForm.value.RecLastNo == ''
+    ) {
+      alert('Please Fillup The Required Field!');
+      return;
     }
-    if (confirm("Are you sure you want to Update information?")){
-    this.spinner.show();
-    var formValue = this.RecordsControlForm.value;
-    this.houseKeepingService.UpdateRecordControl(formValue).pipe(first()).subscribe((x: any[]) => {
-      this.getAllInformation();
-      this.initializeForm();
-      this.spinner.hide();
-      alert("Information Updated !");
-    }, err => {
-      this.spinner.hide();
-      this.toastr.error("Something Went Wrong !", "Error");
-    })
-  }
-}
+    if (confirm('Are you sure you want to Update information?')) {
+      this.spinner.show();
+      var formValue = this.RecordsControlForm.value;
+      this.houseKeepingService
+        .UpdateRecordControl(formValue)
+        .pipe(first())
+        .subscribe(
+          (x: any[]) => {
+            this.getAllInformation();
+            this.initializeForm();
+            this.spinner.hide();
+            alert('Information Updated !');
+          },
+          (err) => {
+            this.spinner.hide();
+            this.toastr.error('Something Went Wrong !', 'Error');
+          }
+        );
+    }
+  };
 }
