@@ -16,6 +16,7 @@
       <label class="col-md-3 col-form-label">All Collector Code </label>
       <div class="col-md-2">
         <input
+          appOnlyNumber
           type="text"
           class="form-control"
           id="CollectorCodeInput"
@@ -56,6 +57,7 @@
       <label class="col-md-3 col-form-label">All Group No</label>
       <div class="col-md-2">
         <input
+          appOnlyNumber
           type="text"
           class="form-control"
           id="GroupTypeInput"
@@ -185,7 +187,7 @@
     </div>
 
     <div class="buttons mb-2">
-      <button class="btn btn-success" (click)="getReportToken()">
+      <button type="button" class="btn btn-success" (click)="getReportToken()">
         Preview/Print
       </button>
     </div>

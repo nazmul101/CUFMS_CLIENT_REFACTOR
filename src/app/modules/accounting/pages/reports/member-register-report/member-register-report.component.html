@@ -1,28 +1,27 @@
 <app-main-wrapper [module]="module">
-  <form
-    [formGroup]="MemberRegisterReportForm"
-    class="mx-auto border col-md-7"
-  >
+  <form [formGroup]="MemberRegisterReportForm" class="mx-auto border col-md-7">
     <p class="bg-dark title">Member Register Report</p>
 
     <div class="form-group row">
-      <input
-        [(ngModel)]="chbIsAllMemberTypeStatus"
-        (ngModelChange)="checkIsAllMemberTypeValue($event)"
-        class="form-check-input ml-1 checkbox"
-        style="margin: 0.8rem"
-        type="checkbox"
-        id="IsAllMemberTypeCheckbox"
-        formControlName="IsAllMemberType"
-      />
-      <label style="margin-left: 0.6rem" class="col-md-1 col-form-label"
-        >All</label
-      >
-      <label class="col-md-3 col-form-label">Member Type :</label>
+      <div class="col-md-1">
+        <input
+          [(ngModel)]="chbIsAllMemberTypeStatus"
+          (ngModelChange)="checkIsAllMemberTypeValue($event)"
+          class="form-check-input ml-1 checkbox"
+          style="margin: 0.8rem"
+          type="checkbox"
+          id="IsAllMemberTypeCheckbox"
+          formControlName="IsAllMemberType"
+        />
+      </div>
+
+      <label class="col-md-3 col-form-label">All -- Member Type :</label>
 
       <div class="col-md-7">
         <select
-          [attr.disabled]="MemberRegisterReportForm.value.IsAllMemberType ? '' : null"
+          [attr.disabled]="
+            MemberRegisterReportForm.value.IsAllMemberType ? '' : null
+          "
           class="form-control pt-0"
           formControlName="MemberType"
         >
@@ -38,23 +37,25 @@
     </div>
 
     <div class="form-group row">
-      <input
-        [(ngModel)]="chbIsAllCollectorStatus"
-        (ngModelChange)="checkIsAllCollectorValue($event)"
-        class="form-check-input ml-1 checkbox"
-        style="margin: 0.8rem"
-        type="checkbox"
-        id="IsAllCollectorCheckbox"
-        formControlName="IsAllCollector"
-      />
-      <label style="margin-left: 0.6rem" class="col-md-1 col-form-label"
-        >All</label
-      >
-      <label class="col-md-3 col-form-label">Collector :</label>
+      <div class="col-md-1">
+        <input
+          [(ngModel)]="chbIsAllCollectorStatus"
+          (ngModelChange)="checkIsAllCollectorValue($event)"
+          class="form-check-input ml-1 checkbox"
+          style="margin: 0.8rem"
+          type="checkbox"
+          id="IsAllCollectorCheckbox"
+          formControlName="IsAllCollector"
+        />
+      </div>
+
+      <label class="col-md-3 col-form-label">All -- Collector :</label>
 
       <div class="col-md-7">
         <select
-          [attr.disabled]="MemberRegisterReportForm.value.IsAllCollector ? '' : null"
+          [attr.disabled]="
+            MemberRegisterReportForm.value.IsAllCollector ? '' : null
+          "
           class="form-control pt-0"
           formControlName="Collector"
         >
@@ -70,22 +71,24 @@
     </div>
 
     <div class="form-group row">
-      <input
-        [(ngModel)]="chbIsAllGroupStatus"
-        (ngModelChange)="checkIsAllGroupValue($event)"
-        class="form-check-input ml-1 checkbox"
-        style="margin: 0.8rem"
-        type="checkbox"
-        id="IsAllGroup"
-        formControlName="IsAllGroup"
-      />
-      <label style="margin-left: 0.6rem" class="col-md-1 col-form-label"
-        >All</label
-      >
-      <label class="col-md-3 col-form-label">Group :</label>
+      <div class="col-md-1">
+        <input
+          [(ngModel)]="chbIsAllGroupStatus"
+          (ngModelChange)="checkIsAllGroupValue($event)"
+          class="form-check-input ml-1 checkbox"
+          style="margin: 0.8rem"
+          type="checkbox"
+          id="IsAllGroup"
+          formControlName="IsAllGroup"
+        />
+      </div>
+
+      <label class="col-md-3 col-form-label">All -- Group :</label>
       <div class="col-md-7">
         <select
-          [attr.disabled]="MemberRegisterReportForm.value.IsAllGroup ? '' : null"
+          [attr.disabled]="
+            MemberRegisterReportForm.value.IsAllGroup ? '' : null
+          "
           class="form-control pt-0"
           formControlName="Group"
         >
@@ -101,22 +104,24 @@
     </div>
 
     <div class="form-group row">
-      <input
-        [(ngModel)]="chbIsAllGenderStatus"
-        (ngModelChange)="checkIsAllGenderValue($event)"
-        class="form-check-input ml-1 checkbox"
-        style="margin: 0.8rem"
-        type="checkbox"
-        id="IsAllGender"
-        formControlName="IsAllGender"
-      />
-      <label style="margin-left: 0.6rem" class="col-md-1 col-form-label"
-        >All</label
-      >
-      <label class="col-md-3 col-form-label">Gender :</label>
+      <div class="col-md-1">
+        <input
+          [(ngModel)]="chbIsAllGenderStatus"
+          (ngModelChange)="checkIsAllGenderValue($event)"
+          class="form-check-input ml-1 checkbox"
+          style="margin: 0.8rem"
+          type="checkbox"
+          id="IsAllGender"
+          formControlName="IsAllGender"
+        />
+      </div>
+
+      <label class="col-md-3 col-form-label">All -- Gender :</label>
       <div class="col-md-7">
         <select
-          [attr.disabled]="MemberRegisterReportForm.value.IsAllGender ? '' : null"
+          [attr.disabled]="
+            MemberRegisterReportForm.value.IsAllGender ? '' : null
+          "
           class="form-control pt-0"
           formControlName="Gender"
         >
@@ -132,22 +137,24 @@
     </div>
 
     <div class="form-group row">
-      <input
-        [(ngModel)]="chbIsAllReligionStatus"
-        (ngModelChange)="checkIsAllReligionValue($event)"
-        class="form-check-input ml-1 checkbox"
-        style="margin: 0.8rem"
-        type="checkbox"
-        id="IsAllReligion"
-        formControlName="IsAllReligion"
-      />
-      <label style="margin-left: 0.6rem" class="col-md-1 col-form-label"
-        >All</label
-      >
-      <label class="col-md-3 col-form-label">Religion :</label>
+      <div class="col-md-1">
+        <input
+          [(ngModel)]="chbIsAllReligionStatus"
+          (ngModelChange)="checkIsAllReligionValue($event)"
+          class="form-check-input ml-1 checkbox"
+          style="margin: 0.8rem"
+          type="checkbox"
+          id="IsAllReligion"
+          formControlName="IsAllReligion"
+        />
+      </div>
+
+      <label class="col-md-3 col-form-label">All -- Religion :</label>
       <div class="col-md-7">
         <select
-          [attr.disabled]="MemberRegisterReportForm.value.IsAllReligion ? '' : null"
+          [attr.disabled]="
+            MemberRegisterReportForm.value.IsAllReligion ? '' : null
+          "
           class="form-control pt-0"
           formControlName="Religion"
         >
@@ -163,22 +170,24 @@
     </div>
 
     <div class="form-group row">
-      <input
-        [(ngModel)]="chbIsAllBloodGroupStatus"
-        (ngModelChange)="checkIsAllBloodGroupValue($event)"
-        class="form-check-input ml-1 checkbox"
-        style="margin: 0.8rem"
-        type="checkbox"
-        id="IsAllBloodGroup"
-        formControlName="IsAllBloodGroup"
-      />
-      <label style="margin-left: 0.6rem" class="col-md-1 col-form-label"
-        >All</label
-      >
-      <label class="col-md-3 col-form-label">Blood Group :</label>
+      <div class="col-md-1">
+        <input
+          [(ngModel)]="chbIsAllBloodGroupStatus"
+          (ngModelChange)="checkIsAllBloodGroupValue($event)"
+          class="form-check-input ml-1 checkbox"
+          style="margin: 0.8rem"
+          type="checkbox"
+          id="IsAllBloodGroup"
+          formControlName="IsAllBloodGroup"
+        />
+      </div>
+
+      <label class="col-md-3 col-form-label">All -- Blood Group :</label>
       <div class="col-md-7">
         <select
-          [attr.disabled]="MemberRegisterReportForm.value.IsAllBloodGroup ? '' : null"
+          [attr.disabled]="
+            MemberRegisterReportForm.value.IsAllBloodGroup ? '' : null
+          "
           class="form-control pt-0"
           formControlName="BloodGroup"
         >
@@ -194,24 +203,25 @@
     </div>
 
     <div class="form-group row">
-      <input
-        [(ngModel)]="chbIsAllMobileStatus"
-        (ngModelChange)="checkIsAllMobileValue($event)"
-        class="form-check-input ml-1 checkbox"
-        style="margin: 0.8rem"
-        type="checkbox"
-        id="IsAllMobileCheckbox"
-        formControlName="IsAllMobile"
-      />
-      <label style="margin-left: 0.6rem" class="col-md-1 col-form-label"
-        >All</label
-      >
-      <label class="col-md-3 col-form-label">Mobile No. :</label>
+      <div class="col-md-1">
+        <input
+          [(ngModel)]="chbIsAllMobileStatus"
+          (ngModelChange)="checkIsAllMobileValue($event)"
+          class="form-check-input ml-1 checkbox"
+          style="margin: 0.8rem"
+          type="checkbox"
+          id="IsAllMobileCheckbox"
+          formControlName="IsAllMobile"
+        />
+      </div>
+
+      <label class="col-md-3 col-form-label">All -- Mobile No. :</label>
 
       <div class="col-md-7">
         <select
-        [attr.disabled]="MemberRegisterReportForm.value.IsAllMobile ? '' : null"
-          
+          [attr.disabled]="
+            MemberRegisterReportForm.value.IsAllMobile ? '' : null
+          "
           class="form-control pt-0"
           formControlName="Mobile"
         >
@@ -227,22 +237,24 @@
     </div>
 
     <div class="form-group row">
-      <input
-        [(ngModel)]="chbIsAllStatusStatus"
-        (ngModelChange)="checkIsAllStatusValue($event)"
-        class="form-check-input ml-1 checkbox"
-        style="margin: 0.8rem"
-        type="checkbox"
-        id="IsAllStatus"
-        formControlName="IsAllStatus"
-      />
-      <label style="margin-left: 0.6rem" class="col-md-1 col-form-label"
-        >All</label
-      >
-      <label class="col-md-3 col-form-label">Status :</label>
+      <div class="col-md-1">
+        <input
+          [(ngModel)]="chbIsAllStatusStatus"
+          (ngModelChange)="checkIsAllStatusValue($event)"
+          class="form-check-input ml-1 checkbox"
+          style="margin: 0.8rem"
+          type="checkbox"
+          id="IsAllStatus"
+          formControlName="IsAllStatus"
+        />
+      </div>
+
+      <label class="col-md-3 col-form-label">All -- Status :</label>
       <div class="col-md-7">
         <select
-          [attr.disabled]="MemberRegisterReportForm.value.IsAllStatus ? '' : null"
+          [attr.disabled]="
+            MemberRegisterReportForm.value.IsAllStatus ? '' : null
+          "
           class="form-control pt-0"
           formControlName="Status"
         >
@@ -255,19 +267,19 @@
     </div>
 
     <div class="form-group row">
-      <input
-        [(ngModel)]="chbIsAllDateStatus"
-        (ngModelChange)="checkIsAllDateValue($event)"
-        class="form-check-input ml-1 checkbox"
-        style="margin: 0.8rem"
-        type="checkbox"
-        id="IsAllDate"
-        formControlName="IsAllDate"
-      />
-      <label style="margin-left: 0.6rem" class="col-md-1 col-form-label"
-        >All</label
-      >
-      <label class="col-md-3 col-form-label">From Open Date :</label>
+      <div class="col-md-1">
+        <input
+          [(ngModel)]="chbIsAllDateStatus"
+          (ngModelChange)="checkIsAllDateValue($event)"
+          class="form-check-input ml-1 checkbox"
+          style="margin: 0.8rem"
+          type="checkbox"
+          id="IsAllDate"
+          formControlName="IsAllDate"
+        />
+      </div>
+
+      <label class="col-md-3 col-form-label">All -- From Open Date :</label>
       <div class="col-md-4">
         <input
           id="dateFormat"
@@ -284,21 +296,22 @@
     </div>
 
     <div class="form-group row">
-      <input
-        [(ngModel)]="chbIsAllAgeStatus"
-        (ngModelChange)="checkIsAllAgeValue($event)"
-        class="form-check-input ml-1 checkbox"
-        style="margin: 0.8rem"
-        type="checkbox"
-        id="IsAllAge"
-        formControlName="IsAllAge"
-      />
-      <label style="margin-left: 0.6rem" class="col-md-1 col-form-label"
-        >All</label
-      >
-      <label class="col-md-3 col-form-label">Age :</label>
+      <div class="col-md-1">
+        <input
+          [(ngModel)]="chbIsAllAgeStatus"
+          (ngModelChange)="checkIsAllAgeValue($event)"
+          class="form-check-input ml-1 checkbox"
+          style="margin: 0.8rem"
+          type="checkbox"
+          id="IsAllAge"
+          formControlName="IsAllAge"
+        />
+      </div>
+
+      <label class="col-md-3 col-form-label">All -- Age :</label>
       <div class="col-md-4">
         <input
+          appOnlyNumber
           type="text"
           class="form-control"
           id="Age"
@@ -317,10 +330,9 @@
     </div>
 
     <div class="buttons">
-      <button class="btn btn-success" (click)="getReportToken()">
+      <button type="button" class="btn btn-success" (click)="getReportToken()">
         Preview/Print
       </button>
     </div>
   </form>
-
 </app-main-wrapper>

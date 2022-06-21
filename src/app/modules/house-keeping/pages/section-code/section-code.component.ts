@@ -31,8 +31,8 @@ export class SectionCodeComponent implements OnInit {
   }
 
   private initializeForm() {
-      this.submitButtonTextSubmit=true;
-      this.SectionCodeForm = new FormGroup({
+    this.submitButtonTextSubmit = true;
+    this.SectionCodeForm = new FormGroup({
       SectionCode: new FormControl(''),
       selectedOptionCode: new FormControl('0'),
       SectionName: new FormControl(''),
@@ -72,17 +72,18 @@ export class SectionCodeComponent implements OnInit {
           SectionName: selectedCode.SectionName,
         });
         this.selectedCode = selectedCode.SectionCode;
-        this.submitButtonTextSubmit=false;
-        this.submitButtonTextUpdate =true;
+        this.submitButtonTextSubmit = false;
+        this.submitButtonTextUpdate = true;
       } else {
         this.SectionCodeForm.patchValue({
           selectedOptionCode: 0,
         });
-        this.submitButtonTextSubmit=true;
-        this.submitButtonTextUpdate =false;
+        this.submitButtonTextSubmit = true;
+        this.submitButtonTextUpdate = false;
       }
       console.log(selectedCode);
     }
+    document.getElementById(`SectionName`).focus();
   };
 
   // SectionCode
@@ -101,15 +102,16 @@ export class SectionCodeComponent implements OnInit {
           selectedCode.SectionCode == 0 ? '' : selectedCode.SectionCode,
       });
       this.selectedCode = selectedCode.SectionCode;
-      if(selectedCode.SectionCode == 0){
-        this.submitButtonTextSubmit=true;
-        this.submitButtonTextUpdate =false;
-      }else{
-        this.submitButtonTextSubmit=false;
-        this.submitButtonTextUpdate =true;
+      if (selectedCode.SectionCode == 0) {
+        this.submitButtonTextSubmit = true;
+        this.submitButtonTextUpdate = false;
+      } else {
+        this.submitButtonTextSubmit = false;
+        this.submitButtonTextUpdate = true;
       }
       console.log(selectedCode);
     }
+    document.getElementById(`SectionName`).focus();
   }
 
   save = () => {
@@ -140,8 +142,8 @@ export class SectionCodeComponent implements OnInit {
         (x: SectionCode[]) => {
           this.getDataList();
           this.initializeForm();
-          this.submitButtonTextSubmit=true;
-          this.submitButtonTextUpdate =false;
+          this.submitButtonTextSubmit = true;
+          this.submitButtonTextUpdate = false;
           this.spinner.hide();
         },
         (err) => {

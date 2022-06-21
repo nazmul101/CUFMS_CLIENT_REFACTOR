@@ -103,11 +103,18 @@ export class AccountOpeningMaintenanceComponent implements OnInit, OnDestroy {
       .subscribe((data) => {
         this.inputHelpData = data;
         console.log('PrintData:', data);
-       // this.printFlag = this.inputHelpData.PrintFlag;
+        // this.printFlag = this.inputHelpData.PrintFlag;
         this.accountOpenForm.controls['OpenDate'].setValue(data.OpenDate);
         this.openDate = data.OpenDate;
         this.spinner.hide();
       });
+  }
+
+  // enter key events
+  onEnterAccountTypeCodeHandler(e: KeyboardEvent) {
+    if (e.keyCode != 13) return;
+
+    document.getElementById(`MemberNo`).focus();
   }
 
   onMemberChange(value: number): void {
@@ -141,7 +148,6 @@ export class AccountOpeningMaintenanceComponent implements OnInit, OnDestroy {
           this.showNomiBtn = true;
         }
       });
-
   }
 
   onAccountTypeChange(value: number): void {
@@ -171,31 +177,36 @@ export class AccountOpeningMaintenanceComponent implements OnInit, OnDestroy {
           this.toaster.warning(data.Message);
           this.accountOpenForm.controls['AccountTypeId'].setValue(0);
           this.accountOpenForm.controls['AccountTypeCode'].setValue('');
+          return;
         }
-
+        setTimeout(() => {
+          document.getElementById(`MemberNo`).focus();
+        }, 100);
       });
-      document.getElementById(`MemberNo`).focus();
   }
-  OnOpenDateHandler(){
-    if(this.accountViewModel.ShowDepositAmount){
+  OnOpenDateHandler() {
+    if (this.accountViewModel.ShowDepositAmount) {
       document.getElementById(`DepositAmount`).focus();
-    }else if(this.accountViewModel.ShowFixedDepositAmount){
+    } else if (this.accountViewModel.ShowFixedDepositAmount) {
       document.getElementById(`FixedDeposit`).focus();
-
-    }else if(!this.accountViewModel.ShowDepositAmount && !this.accountViewModel.ShowFixedDepositAmount){
+    } else if (
+      !this.accountViewModel.ShowDepositAmount &&
+      !this.accountViewModel.ShowFixedDepositAmount
+    ) {
       document.getElementById(`Period`).focus();
     }
-
   }
 
   OnOpenDateEnterHandler(e: KeyboardEvent) {
     if (e.keyCode != 13) return;
-    if(this.accountViewModel.ShowDepositAmount){
+    if (this.accountViewModel.ShowDepositAmount) {
       document.getElementById(`DepositAmount`).focus();
-    }else if(this.accountViewModel.ShowFixedDepositAmount){
+    } else if (this.accountViewModel.ShowFixedDepositAmount) {
       document.getElementById(`FixedDeposit`).focus();
-
-    }else if(!this.accountViewModel.ShowDepositAmount && !this.accountViewModel.ShowFixedDepositAmount){
+    } else if (
+      !this.accountViewModel.ShowDepositAmount &&
+      !this.accountViewModel.ShowFixedDepositAmount
+    ) {
       document.getElementById(`Period`).focus();
     }
   }
@@ -221,7 +232,8 @@ export class AccountOpeningMaintenanceComponent implements OnInit, OnDestroy {
         this.spinner.hide();
         if (data.Success) {
           if (this.inputHelpData.PrintFlag == 1) {
-            this.getReportToken(data.AccNo); return;
+            this.getReportToken(data.AccNo);
+            return;
           }
           alert(data.Message);
           location.reload();
@@ -325,114 +337,112 @@ export class AccountOpeningMaintenanceComponent implements OnInit, OnDestroy {
   };
   changeDepositAmountEnterHandler(e: KeyboardEvent) {
     if (e.keyCode != 13) return;
-    if(this.accountViewModel.ShowWithdrawalAC){
+    if (this.accountViewModel.ShowWithdrawalAC) {
       document.getElementById(`withdrawal`).focus();
-    }else if(this.accountViewModel.ShowPeriod){
+    } else if (this.accountViewModel.ShowPeriod) {
       document.getElementById(`Period`).focus();
     }
   }
   changePeriodEnterHandler(e: KeyboardEvent) {
     if (e.keyCode != 13) return;
-    if(this.accountViewModel.ShowInterestRate){
+    if (this.accountViewModel.ShowInterestRate) {
       document.getElementById(`interestRate`).focus();
-    }else if(this.accountViewModel.ShowFixedMthInt){
+    } else if (this.accountViewModel.ShowFixedMthInt) {
       document.getElementById(`InterestBenefits`).focus();
     }
   }
-  onWithdrawalEnterEvent(e: KeyboardEvent) {
-    if (e.keyCode != 13) return;
-    if(this.accountViewModel.ShowInterestCalculation){
+  onWithdrawalEnterEvent() {
+    if (this.accountViewModel.ShowInterestCalculation) {
       document.getElementById(`InterestCalculationId`).focus();
     }
   }
   onInterestEnterEvent(e: KeyboardEvent) {
     if (e.keyCode != 13) return;
-    if(this.accountViewModel.ShowSpInstruction){
+    if (this.accountViewModel.ShowSpInstruction) {
       document.getElementById(`SpecialInstruction`).focus();
-    }else if(this.accountViewModel.ShowCorrAccount){
+    } else if (this.accountViewModel.ShowCorrAccount) {
       document.getElementById(`corrAccount`).focus();
     }
   }
   onSpecialInsEnterEvent(e: KeyboardEvent) {
     if (e.keyCode != 13) return;
-    if(this.accountViewModel.ShowCorrAccount){
+    if (this.accountViewModel.ShowCorrAccount) {
       document.getElementById(`corrAccount`).focus();
     }
   }
   onCorrAccEnterEvent(e: KeyboardEvent) {
     if (e.keyCode != 13) return;
-    if(this.accountViewModel.ShowAutoTrfCorrAcc){
+    if (this.accountViewModel.ShowAutoTrfCorrAcc) {
       document.getElementById(`autotrf`).focus();
-    }else if(this.accountViewModel.ShowOldAccNo){
+    } else if (this.accountViewModel.ShowOldAccNo) {
       document.getElementById(`oldaccno`).focus();
     }
   }
 
   autotrafEnterEvent(e: KeyboardEvent) {
-
-    if(this.accountViewModel.ShowOldAccNo){
+    if (this.accountViewModel.ShowOldAccNo) {
       document.getElementById(`oldaccno`).focus();
     }
   }
   smsserviceEnterEvent(e: KeyboardEvent) {
     if (e.keyCode != 13) return;
-    if(this.accountViewModel.ShowShareStatus){
+    if (this.accountViewModel.ShowShareStatus) {
       document.getElementById(`shareStatus`).focus();
-    }else if(!this.accountViewModel.ShowShareStatus){
+    } else if (!this.accountViewModel.ShowShareStatus) {
       document.getElementById(`submit`).focus();
     }
   }
   shareStatusevent(e: KeyboardEvent) {
     if (e.keyCode != 13) return;
-    if(this.accountViewModel.ShowShareStatus){
+    if (this.accountViewModel.ShowShareStatus) {
       document.getElementById(`submit`).focus();
     }
   }
 
   onOldAccEvent(e: KeyboardEvent) {
     if (e.keyCode != 13) return;
-    if(this.accountViewModel.ShowSMSService){
+    if (this.accountViewModel.ShowSMSService) {
       document.getElementById(`smsService`).focus();
     }
   }
   changeIntRtEvent(e: KeyboardEvent) {
     if (e.keyCode != 13) return;
-    if(this.accountViewModel.ShowMatrutiyAmount){
+    if (this.accountViewModel.ShowMatrutiyAmount) {
       document.getElementById(`MaturityAmount`).focus();
-    }else if(this.accountViewModel.ShowAutoRenewal){
+    } else if (this.accountViewModel.ShowAutoRenewal) {
       document.getElementById(`AutoRenewalId`).focus();
     }
   }
   renewalEvent(e: KeyboardEvent) {
     if (e.keyCode != 13) return;
-    if(this.accountViewModel.ShowContraInt){
+    if (this.accountViewModel.ShowContraInt) {
       document.getElementById(`contractInt`).focus();
-    }else if(this.accountViewModel.ShowCorrAccount){
+    } else if (this.accountViewModel.ShowCorrAccount) {
       document.getElementById(`corrAccount`).focus();
     }
   }
   contrintevent(e: KeyboardEvent) {
-    if(this.accountViewModel.ShowCorrAccount){
+    if (this.accountViewModel.ShowCorrAccount) {
       document.getElementById(`corrAccount`).focus();
     }
   }
 
   maturityAmountchange(e: KeyboardEvent) {
     if (e.keyCode != 13) return;
-    if(this.accountViewModel.ShowInterestCalculation){
+    if (this.accountViewModel.ShowInterestCalculation) {
       document.getElementById(`InterestCalculationId`).focus();
     }
   }
   fixeddepositevent(e: KeyboardEvent) {
     if (e.keyCode != 13) return;
-    if(this.accountViewModel.ShowPeriod){
+    if (this.accountViewModel.ShowPeriod) {
       document.getElementById(`Period`).focus();
     }
   }
 
-  intbenifitevent(e: KeyboardEvent){
+  intbenifitevent(e: KeyboardEvent) {
     if (e.keyCode != 13) return;
-    if(this.accountViewModel.ShowContraInt){
+    if (this.accountViewModel.ShowContraInt) {
       document.getElementById(`contractInt`).focus();
     }
   }
@@ -522,7 +532,7 @@ export class AccountOpeningMaintenanceComponent implements OnInit, OnDestroy {
     });
   }
 
-  public getReportToken(data:any){
+  public getReportToken(data: any) {
     this.spinner.show();
     this.setParameter(data);
     this.displayIFrame = true;
@@ -535,18 +545,17 @@ export class AccountOpeningMaintenanceComponent implements OnInit, OnDestroy {
           this.setIframe(x);
           this.spinner.hide();
           location.reload();
-         },
-         (err) => {
-           this.spinner.hide();
-         }
-       );
-
-  };
+        },
+        (err) => {
+          this.spinner.hide();
+        }
+      );
+  }
   private setParameter(data): void {
     var fValue = this.accountOpenForm.value;
     this.reportModel.Values = [];
     this.reportModel.ReportName = 'CCULB_rptCSNewAccountSlip';
-    console.log("this is my data",data);
+    console.log('this is my data', data);
     this.reportModel.Values.push(
       new ReportKeyValue('memberNo', fValue.MemberNo)
     );
@@ -554,9 +563,7 @@ export class AccountOpeningMaintenanceComponent implements OnInit, OnDestroy {
     this.reportModel.Values.push(
       new ReportKeyValue('memberName', fValue.MemberName)
     );
-    this.reportModel.Values.push(
-      new ReportKeyValue('accNo', data)
-    );
+    this.reportModel.Values.push(new ReportKeyValue('accNo', data));
     console.log(this.reportModel.Values);
   }
 

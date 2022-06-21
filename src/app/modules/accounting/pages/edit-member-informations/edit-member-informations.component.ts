@@ -26,10 +26,10 @@ import { IApplicationCommonModel } from 'src/app/Models/Common.model';
 })
 export class EditMemberInformationsComponent implements OnInit {
   memberInfo: EditMemberInformationModel;
+
   editMemberInformationsForm: FormGroup;
   private destroy$: Subject<void> = new Subject<void>();
-  public inputHelpData: MemberApplicationInputHelp =
-    new MemberApplicationInputHelp();
+  public inputHelpData: MemberApplicationInputHelp = new MemberApplicationInputHelp();
   public presentVillage: IVillageDetails;
   public permanentVillage: IVillageDetails;
   public memberName1: string;
@@ -57,6 +57,7 @@ export class EditMemberInformationsComponent implements OnInit {
 
   ngOnInit(): void {
     this.initializeForm();
+    this.tabularData = false;
     this.spinner.show();
     this.applicationService
       .getInputHelp()
@@ -203,6 +204,14 @@ export class EditMemberInformationsComponent implements OnInit {
       this.inputHelpData
     ).setMemberGroup(value);
   }
+  onCollectorChange(value: number): any {
+    new CreateMemberDdlService(
+      this.editMemberInformationsForm,
+      this.inputHelpData
+    ).setCollector(value);
+  }
+
+
 
   onBirthDateChange(value: string) {
     if (value.toString().length > 10)
@@ -214,6 +223,7 @@ export class EditMemberInformationsComponent implements OnInit {
   }
 
   getMemberInformation = () => {
+    this.tabularData = false;
     this.spinner.show();
     this.accountingservice
       .getMemberInformation(this.editMemberInformationsForm.value.MemberNo)
@@ -221,7 +231,7 @@ export class EditMemberInformationsComponent implements OnInit {
       .subscribe(
         (x: EditMemberInformationModel) => {
           this.memberInfo = x;
-          console.log("This is member info", this.memberInfo);
+          console.log('This is member info', this.memberInfo);
           if (x.MemberNo == 0 || x.MemberNo == null) {
             alert('Member not found');
             this.spinner.hide();
@@ -254,7 +264,7 @@ export class EditMemberInformationsComponent implements OnInit {
           this.editMemberInformationsForm.controls['DateOfBirth'].setValue(
             this.memberInfo.DateOfBirth
           );
-          console.log("this is member age", this.memberInfo.DateOfBirth)
+          console.log('this is member age', this.memberInfo.DateOfBirth);
           this.editMemberInformationsForm.controls['MemRegNo'].setValue(
             this.memberInfo.MemRegNo
           );
@@ -360,29 +370,35 @@ export class EditMemberInformationsComponent implements OnInit {
           this.editMemberInformationsForm.controls['Nationality'].setValue(
             this.memberInfo.Nationality
           );
+          this.editMemberInformationsForm.controls['MemColNo'].setValue(this.memberInfo.MemColCode)
           this.editMemberInformationsForm.controls[
             'MemEduQualification'
           ].setValue(this.memberInfo.MemEduQualification);
 
-          this.editMemberInformationsForm.controls[
-            'FatherNameBang'
-          ].setValue(this.memberInfo.FatherNameBang);
+          this.editMemberInformationsForm.controls['FatherNameBang'].setValue(
+            this.memberInfo.FatherNameBang
+          );
 
-          this.editMemberInformationsForm.controls[
-            'MotherNameBang'
-          ].setValue(this.memberInfo.MotherNameBang);
-          this.editMemberInformationsForm.controls[
-            'SpouseNameBang'
-          ].setValue(this.memberInfo.SpouseNameBang);
+          this.editMemberInformationsForm.controls['MotherNameBang'].setValue(
+            this.memberInfo.MotherNameBang
+          );
+          this.editMemberInformationsForm.controls['SpouseNameBang'].setValue(
+            this.memberInfo.SpouseNameBang
+          );
           this.onPreVillage(this.memberInfo.PreVillage);
           this.onPerVillage(this.memberInfo.PerVillage);
           this.onGenderChange(this.memberInfo.Gender);
           this.onReligionChange(this.memberInfo.Religion);
           this.onMaritalStatusChange(this.memberInfo.MaritalStatus);
           this.onGroupChange(this.memberInfo.MemRegNo);
+          this.onCollectorChange(this.memberInfo.MemColCode);
           this.onBirthDateChange(this.memberInfo.DateOfBirth);
           this.getOldMemberInfo1(this.memberInfo.MemIntroMemNo);
           this.getOldMemberInfo2(this.memberInfo.MemIntroMemNo2);
+          setTimeout(() => {
+            this.getAllInformation();
+          }, 100);
+          
         },
         (err) => {
           this.spinner.hide();
@@ -436,8 +452,7 @@ export class EditMemberInformationsComponent implements OnInit {
     mem.PreEmail = this.editMemberInformationsForm.value.PreEmail;
     mem.NationalIdNo = this.editMemberInformationsForm.value.NationalIdNo;
     mem.PassportNo = this.editMemberInformationsForm.value.PassportNo;
-    mem.PassportIssuePlace =
-      this.editMemberInformationsForm.value.PassportIssuePlace;
+    mem.PassportIssuePlace = this.editMemberInformationsForm.value.PassportIssuePlace;
     mem.TIN = this.editMemberInformationsForm.value.TIN;
     mem.MemBloodGroup = this.editMemberInformationsForm.value.MemBloodGroup;
     mem.Nature = this.editMemberInformationsForm.value.Nature;
@@ -465,8 +480,7 @@ export class EditMemberInformationsComponent implements OnInit {
         )
       );
     else
-      mem.PassportIssueDate =
-        this.editMemberInformationsForm.value.PassportIssueDate;
+      mem.PassportIssueDate = this.editMemberInformationsForm.value.PassportIssueDate;
 
     if (
       this.editMemberInformationsForm.value.PassportExpiryDate.toString()
@@ -479,8 +493,7 @@ export class EditMemberInformationsComponent implements OnInit {
         )
       );
     else
-      mem.PassportExpiryDate =
-        this.editMemberInformationsForm.value.PassportExpiryDate;
+      mem.PassportExpiryDate = this.editMemberInformationsForm.value.PassportExpiryDate;
 
     if (
       this.editMemberInformationsForm.value.LastTaxPayDate.toString().length >
@@ -506,8 +519,7 @@ export class EditMemberInformationsComponent implements OnInit {
         )
       );
     else
-      mem.MemAnniversaryDate =
-        this.editMemberInformationsForm.value.MemAnniversaryDate;
+      mem.MemAnniversaryDate = this.editMemberInformationsForm.value.MemAnniversaryDate;
 
     mem.EmployerName = this.editMemberInformationsForm.value.EmployerName;
     mem.EmployerAddress = this.editMemberInformationsForm.value.EmployerAddress;
@@ -516,8 +528,7 @@ export class EditMemberInformationsComponent implements OnInit {
     mem.MemRegNo = this.editMemberInformationsForm.value.MemRegNo;
     mem.MemIntroMemNo = this.editMemberInformationsForm.value.MemIntroMemNo;
     mem.MemIntroMemNo2 = this.editMemberInformationsForm.value.MemIntroMemNo2;
-    mem.MemEduQualification =
-      this.editMemberInformationsForm.value.MemEduQualification;
+    mem.MemEduQualification = this.editMemberInformationsForm.value.MemEduQualification;
 
     mem.RelaMemNo = this.editMemberInformationsForm.value.RelationMemberNo;
     console.log('---', this.memInfoList);
@@ -525,7 +536,21 @@ export class EditMemberInformationsComponent implements OnInit {
     mem.RelaMemType =
       this.memInfoList.length == 0 ? 0 : this.memInfoList[0].MemType;
     mem.MemRelationType = this.editMemberInformationsForm.value.MemRelationType;
+    let selectedCode = this.relationInfo.find(
+      (x) =>
+        x.Id ==
+        this.editMemberInformationsForm.value.MemRelationType
+    );
+    console.log("this is selected code", selectedCode)
+    if(selectedCode != null){
+      mem.MemRelDesc = selectedCode.Description;
+    }else{
+      mem.MemRelDesc = ""
+    }
+    
+    mem.MemColCode = this.editMemberInformationsForm.value.MemColNo;
     console.log('This is member Information', mem);
+   
     this.spinner.show();
     this.accountingservice
       .editMemberInformation(mem)
@@ -538,6 +563,7 @@ export class EditMemberInformationsComponent implements OnInit {
           this.memberName1 = '';
           this.memberName2 = '';
           this.initializeForm();
+          location.reload();
           this.spinner.hide();
         },
         (err) => {
@@ -621,6 +647,46 @@ export class EditMemberInformationsComponent implements OnInit {
       event.preventDefault();
     }
   }
+  onEnterMemberNoHandler(e: KeyboardEvent) {
+    if (e.keyCode != 13) return;
+    document.getElementById(`MemberName`).focus();
+  }
+  onEnterMemColNoHandler(e: KeyboardEvent) {
+    if (e.keyCode != 13) return;
+    document.getElementById(`MemRegNoCode`).focus();
+  }
+  onEnterMemRegNoCodeHandler(e: KeyboardEvent) {
+    if (e.keyCode != 13) return;
+    document.getElementById(`GenderCode`).focus();
+  }
+  onEnterMemberNameHandler(e: KeyboardEvent) {
+    if (e.keyCode != 13) return;
+    document.getElementById(`FatherName`).focus();
+  }
+  onEnterFatherNameHandler(e: KeyboardEvent) {
+    if (e.keyCode != 13) return;
+    document.getElementById(`MotherName`).focus();
+  }
+  onEnterMotherNameHandler(e: KeyboardEvent) {
+    if (e.keyCode != 13) return;
+    document.getElementById(`SpouseName`).focus();
+  }
+  onEnterSpouseNameHandler(e: KeyboardEvent) {
+    if (e.keyCode != 13) return;
+    document.getElementById(`MemColNo`).focus();
+  }
+  onEnterGenderCodeHandler(e: KeyboardEvent) {
+    if (e.keyCode != 13) return;
+    document.getElementById(`ReligionCode`).focus();
+  }
+  onEnterReligionCodeHandler(e: KeyboardEvent) {
+    if (e.keyCode != 13) return;
+    document.getElementById(`MaritalStatusCode`).focus();
+  }
+  onEnterMaritalStatusCodeHandler(e: KeyboardEvent) {
+    if (e.keyCode != 13) return;
+    document.getElementById(`NationalIdNo`).focus();
+  }
 
   getOldMemberInfo1(value: number): any {
     this.applicationService
@@ -657,14 +723,16 @@ export class EditMemberInformationsComponent implements OnInit {
   dateChecker(e) {
     this.toogle = true;
     if (e.target.value == 5) {
-      var value = new Date(this.editMemberInformationsForm.value.PassportIssueDate);
+      var value = new Date(
+        this.editMemberInformationsForm.value.PassportIssueDate
+      );
       var pickedMonth = (new Date(value).getMonth() + 1).toString();
-      var pickedDate = (new Date(value).getDate()).toString();
+      var pickedDate = new Date(value).getDate().toString();
       var pickedYear = new Date(value).getFullYear() + 5;
       if (pickedMonth.length == 1) {
         pickedMonth = '0' + pickedMonth;
       }
-      if(pickedDate.length ==1){
+      if (pickedDate.length == 1) {
         pickedDate = '0' + pickedDate;
       }
       var expLimit = (
@@ -680,14 +748,16 @@ export class EditMemberInformationsComponent implements OnInit {
       this.toogle = false;
       return;
     } else if (e.target.value == 10) {
-      var value = new Date(this.editMemberInformationsForm.value.PassportIssueDate);
+      var value = new Date(
+        this.editMemberInformationsForm.value.PassportIssueDate
+      );
       var pickedMonth = (new Date(value).getMonth() + 1).toString();
-      var pickedDate = (new Date(value).getDate()).toString();
+      var pickedDate = new Date(value).getDate().toString();
       var pickedYear = new Date(value).getFullYear() + 10;
       if (pickedMonth.length == 1) {
         pickedMonth = '0' + pickedMonth;
       }
-      if(pickedDate.length ==1){
+      if (pickedDate.length == 1) {
         pickedDate = '0' + pickedDate;
       }
       var expLimit = (
@@ -704,4 +774,9 @@ export class EditMemberInformationsComponent implements OnInit {
       return;
     }
   }
+
+  viewTable(){
+    this.tabularData = true;
+  }
+
 }

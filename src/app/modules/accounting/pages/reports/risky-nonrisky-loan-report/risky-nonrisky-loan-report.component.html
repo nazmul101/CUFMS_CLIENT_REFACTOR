@@ -1,14 +1,12 @@
 <app-main-wrapper [module]="module">
-  <form
-    [formGroup]="RiskyAndNonRiskyLoanForm"
-    class="mx-auto border col-md-7"
-  >
+  <form [formGroup]="RiskyAndNonRiskyLoanForm" class="mx-auto border col-md-7">
     <p class="bg-dark title">Risky And Without Risky Loan Reports</p>
 
     <div class="form-group row">
       <label class="col-md-4 col-form-label">Account Type:</label>
       <div class="col-md-3">
         <input
+          appOnlyNumber
           (focusout)="onChangeAccTypeCode($event)"
           type="text"
           class="form-control"
@@ -52,6 +50,7 @@
       <!-- (focusout)="onChangeAccTypeCode($event)" -->
       <div class="col-md-3">
         <input
+          appOnlyNumber
           (focusout)="onChangeCollectorCode($event)"
           type="text"
           class="form-control"
@@ -63,7 +62,9 @@
 
       <div class="col-md-5">
         <select
-          [attr.disabled]="RiskyAndNonRiskyLoanForm.value.IsAllCollector ? '' : null"
+          [attr.disabled]="
+            RiskyAndNonRiskyLoanForm.value.IsAllCollector ? '' : null
+          "
           class="form-control pt-0"
           formControlName="Collector"
           (change)="onChangeCollector($event)"
@@ -96,6 +97,7 @@
 
       <div class="col-md-3">
         <input
+          appOnlyNumber
           (focusout)="onChangeGroupCode($event)"
           type="text"
           class="form-control"
@@ -106,7 +108,9 @@
       </div>
       <div class="col-md-5">
         <select
-          [attr.disabled]="RiskyAndNonRiskyLoanForm.value.IsAllGroup ? '' : null"
+          [attr.disabled]="
+            RiskyAndNonRiskyLoanForm.value.IsAllGroup ? '' : null
+          "
           class="form-control pt-0"
           formControlName="Group"
           (change)="onChangeGroup($event)"
@@ -200,7 +204,7 @@
     </div>
 
     <div class="buttons">
-      <button class="btn btn-success" (click)="getReportToken()">
+      <button type="button" class="btn btn-success" (click)="getReportToken()">
         Preview/Print
       </button>
     </div>

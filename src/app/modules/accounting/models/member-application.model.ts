@@ -232,6 +232,7 @@ export class EditMemberInformationModel {
   RelaMemNo:number;
   RelaMemType: number;
   MemRelationType:number;
+  MemRelDesc:string;
 }
 
 export class RelationshipModel {

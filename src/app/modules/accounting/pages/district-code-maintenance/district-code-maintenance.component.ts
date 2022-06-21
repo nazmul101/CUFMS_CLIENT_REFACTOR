@@ -59,7 +59,7 @@ export class DistrictCodeMaintenanceComponent implements OnInit {
         (x: any[]) => {
           this.spinner.hide();
           this.divisionList = x;
-          console.log(this.divisionList);
+          console.log("divi list",this.divisionList);
         },
         (err) => {
           this.spinner.hide();
@@ -167,7 +167,11 @@ export class DistrictCodeMaintenanceComponent implements OnInit {
         .pipe(first())
         .subscribe(
           (x: any[]) => {
-            this.getDivisionList();
+            this.sentDiviCode();
+            setTimeout(
+              () => this.viewDetails(),
+              100
+            );
             this.initializeForm();
             this.spinner.hide();
           },

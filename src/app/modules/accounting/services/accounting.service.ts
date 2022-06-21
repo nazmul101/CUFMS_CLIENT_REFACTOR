@@ -662,6 +662,15 @@ export class AccountingService {
     );
   }
 
+  public GetDeatilsCode(data: any) {
+    return this.httpClient.get(
+      createUrl(
+        `Accounting/OpenChartOfAccount/GetSubHeadChange?selectedValue=` +
+          data
+      )
+    );
+  }
+
   // Get Open Chart Of Account Submit Information
 
   public SubmitInfo(body) {

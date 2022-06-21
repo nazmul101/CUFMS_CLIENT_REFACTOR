@@ -1,14 +1,13 @@
 <app-main-wrapper [module]="module">
-  <form
-    [formGroup]="LoanReceivedForm"
-    class="mx-auto border col-md-7"
-  >
+  <form [formGroup]="LoanReceivedForm" class="mx-auto border col-md-7">
     <p class="bg-dark title">Loan Receivable Amount Reports</p>
 
     <div class="form-group row">
-      <label class="col-md-3 col-form-label ml-2">Account Type:</label>
+      <div class="col-md-1"></div>
+      <label class="col-md-3 col-form-label">Account Type</label>
       <div class="col-md-3">
         <input
+          appOnlyNumber
           (focusout)="onChangeAccTypeCode($event)"
           type="text"
           class="form-control"
@@ -36,23 +35,24 @@
     </div>
 
     <div class="form-group row">
-      <input
-        [(ngModel)]="chbIsAllCollectorStatus"
-        (ngModelChange)="checkIsAllCollectorValue($event)"
-        class="form-check-input ml-1 checkbox"
-        style="margin: 0.8rem"
-        type="checkbox"
-        id="IsAllCollectorCheckbox"
-        formControlName="IsAllCollector"
-      />
-      <label style="margin-left: 0.6rem" class="col-md-3 col-form-label"
-        >All -- Collector</label
-      >
+      <div class="col-md-1">
+        <input
+          [(ngModel)]="chbIsAllCollectorStatus"
+          (ngModelChange)="checkIsAllCollectorValue($event)"
+          class="form-check-input ml-1 checkbox"
+          style="margin: 0.8rem"
+          type="checkbox"
+          id="IsAllCollectorCheckbox"
+          formControlName="IsAllCollector"
+        />
+      </div>
+
+      <label class="col-md-3 col-form-label">All -- Collector</label>
       <!-- <label class="col-md-3 col-form-label">Collector :</label> -->
       <!-- (focusout)="onChangeAccTypeCode($event)" -->
       <div class="col-md-3">
         <input
-        (focusout)="onChangeCollectorCode($event)"
+          (focusout)="onChangeCollectorCode($event)"
           type="text"
           class="form-control"
           id="CollectorCode"
@@ -80,23 +80,24 @@
     </div>
 
     <div class="form-group row">
-      <input
-        [(ngModel)]="chbIsAllGroupStatus"
-        (ngModelChange)="checkIsAllGroupValue($event)"
-        class="form-check-input ml-1 checkbox"
-        style="margin: 0.8rem"
-        type="checkbox"
-        id="IsAllGroup"
-        formControlName="IsAllGroup"
-      />
-      <label style="margin-left: 0.6rem" class="col-md-3 col-form-label"
-        >All -- Group</label
-      >
-      <!-- <label class="col-md-3 col-form-label">Group :</label> -->
+      <div class="col-md-1">
+        <input
+          [(ngModel)]="chbIsAllGroupStatus"
+          (ngModelChange)="checkIsAllGroupValue($event)"
+          class="form-check-input ml-1 checkbox"
+          style="margin: 0.8rem"
+          type="checkbox"
+          id="IsAllGroup"
+          formControlName="IsAllGroup"
+        />
+      </div>
+
+      <label class="col-md-3 col-form-label">All -- Group</label>
 
       <div class="col-md-3">
         <input
-        (focusout)="onChangeGroupCode($event)"
+          appOnlyNumber
+          (focusout)="onChangeGroupCode($event)"
           type="text"
           class="form-control"
           id="GroupCode"
@@ -123,7 +124,7 @@
     </div>
 
     <div class="form-group row">
-      <div class="col-md-3"></div>
+      <div class="col-md-4"></div>
       <div class="col-md-4">
         <input
           type="radio"
@@ -137,15 +138,16 @@
 
       <div class="col-md-4">
         <input type="radio" value="0" name="rbDue" formControlName="rbDue" />
-        <label class="col-md-10 col-form-label">Current Receivable Amount</label>
+        <label class="col-md-10 col-form-label"
+          >Current Receivable Amount</label
+        >
       </div>
     </div>
 
     <div class="buttons mb-2">
-      <button class="btn btn-success" (click)="getReportToken()">
+      <button type="button" class="btn btn-success" (click)="getReportToken()">
         Preview/Print
       </button>
     </div>
   </form>
-
 </app-main-wrapper>

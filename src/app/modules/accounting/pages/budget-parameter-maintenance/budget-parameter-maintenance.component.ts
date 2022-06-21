@@ -137,48 +137,48 @@ export class BudgetParameterMaintenanceComponent implements OnInit {
         .subscribe((x: any) => {
           console.log(x);
           this.BudgetParameterForm.controls['GlCode'].setValue(x.GlCode);
-          this.BudgetParameterForm.controls['JulyCr'].setValue(x.JulyCr);
-          this.BudgetParameterForm.controls['AugustCr'].setValue(x.AugustCr);
+          this.BudgetParameterForm.controls['JulyCr'].setValue(x.JulyCr.toLocaleString('en-US', { minimumFractionDigits: 2 }));
+          this.BudgetParameterForm.controls['AugustCr'].setValue(x.AugustCr.toLocaleString('en-US', { minimumFractionDigits: 2 }));
           this.BudgetParameterForm.controls['SeptemberCr'].setValue(
-            x.SeptemberCr
+            x.SeptemberCr.toLocaleString('en-US', { minimumFractionDigits: 2 }).toLocaleString('en-US', { minimumFractionDigits: 2 })
           );
-          this.BudgetParameterForm.controls['OctoberCr'].setValue(x.OctoberCr);
+          this.BudgetParameterForm.controls['OctoberCr'].setValue(x.OctoberCr.toLocaleString('en-US', { minimumFractionDigits: 2 }));
           this.BudgetParameterForm.controls['NovemberCr'].setValue(
-            x.NovemberCr
+            x.NovemberCr.toLocaleString('en-US', { minimumFractionDigits: 2 })
           );
           this.BudgetParameterForm.controls['DecemberCr'].setValue(
-            x.DecemberCr
+            x.DecemberCr.toLocaleString('en-US', { minimumFractionDigits: 2 })
           );
-          this.BudgetParameterForm.controls['JanuaryCr'].setValue(x.JanuaryCr);
+          this.BudgetParameterForm.controls['JanuaryCr'].setValue(x.JanuaryCr.toLocaleString('en-US', { minimumFractionDigits: 2 }));
           this.BudgetParameterForm.controls['FebruaryCr'].setValue(
-            x.FebruaryCr
+            x.FebruaryCr.toLocaleString('en-US', { minimumFractionDigits: 2 })
           );
-          this.BudgetParameterForm.controls['MarchCr'].setValue(x.MarchCr);
-          this.BudgetParameterForm.controls['AprilCr'].setValue(x.AprilCr);
-          this.BudgetParameterForm.controls['MayCr'].setValue(x.MayCr);
-          this.BudgetParameterForm.controls['JuneCr'].setValue(x.JuneCr);
-          this.BudgetParameterForm.controls['JulyDr'].setValue(x.JulyDr);
-          this.BudgetParameterForm.controls['AugustDr'].setValue(x.AugustDr);
+          this.BudgetParameterForm.controls['MarchCr'].setValue(x.MarchCr.toLocaleString('en-US', { minimumFractionDigits: 2 }));
+          this.BudgetParameterForm.controls['AprilCr'].setValue(x.AprilCr.toLocaleString('en-US', { minimumFractionDigits: 2 }));
+          this.BudgetParameterForm.controls['MayCr'].setValue(x.MayCr.toLocaleString('en-US', { minimumFractionDigits: 2 }));
+          this.BudgetParameterForm.controls['JuneCr'].setValue(x.JuneCr.toLocaleString('en-US', { minimumFractionDigits: 2 }));
+          this.BudgetParameterForm.controls['JulyDr'].setValue(x.JulyDr.toLocaleString('en-US', { minimumFractionDigits: 2 }));
+          this.BudgetParameterForm.controls['AugustDr'].setValue(x.AugustDr.toLocaleString('en-US', { minimumFractionDigits: 2 }));
           this.BudgetParameterForm.controls['SeptemberDr'].setValue(
-            x.SeptemberDr
+            x.SeptemberDr.toLocaleString('en-US', { minimumFractionDigits: 2 })
           );
-          this.BudgetParameterForm.controls['OctoberDr'].setValue(x.OctoberDr);
+          this.BudgetParameterForm.controls['OctoberDr'].setValue(x.OctoberDr.toLocaleString('en-US', { minimumFractionDigits: 2 }));
           this.BudgetParameterForm.controls['NovemberDr'].setValue(
-            x.NovemberDr
+            x.NovemberDr.toLocaleString('en-US', { minimumFractionDigits: 2 })
           );
           this.BudgetParameterForm.controls['DecemberDr'].setValue(
-            x.DecemberDr
+            x.DecemberDr.toLocaleString('en-US', { minimumFractionDigits: 2 })
           );
-          this.BudgetParameterForm.controls['JanuaryDr'].setValue(x.JanuaryDr);
+          this.BudgetParameterForm.controls['JanuaryDr'].setValue(x.JanuaryDr.toLocaleString('en-US', { minimumFractionDigits: 2 }));
           this.BudgetParameterForm.controls['FebruaryDr'].setValue(
-            x.FebruaryDr
+            x.FebruaryDr.toLocaleString('en-US', { minimumFractionDigits: 2 })
           );
-          this.BudgetParameterForm.controls['MarchDr'].setValue(x.MarchDr);
-          this.BudgetParameterForm.controls['AprilDr'].setValue(x.AprilDr);
-          this.BudgetParameterForm.controls['MayDr'].setValue(x.MayDr);
-          this.BudgetParameterForm.controls['JuneDr'].setValue(x.JuneDr);
-          this.BudgetParameterForm.controls['BgtAmtCr'].setValue(x.BgtAmtCr);
-          this.BudgetParameterForm.controls['BgtAmtDr'].setValue(x.BgtAmtDr);
+          this.BudgetParameterForm.controls['MarchDr'].setValue(x.MarchDr.toLocaleString('en-US', { minimumFractionDigits: 2 }));
+          this.BudgetParameterForm.controls['AprilDr'].setValue(x.AprilDr.toLocaleString('en-US', { minimumFractionDigits: 2 }));
+          this.BudgetParameterForm.controls['MayDr'].setValue(x.MayDr.toLocaleString('en-US', { minimumFractionDigits: 2 }));
+          this.BudgetParameterForm.controls['JuneDr'].setValue(x.JuneDr.toLocaleString('en-US', { minimumFractionDigits: 2 }));
+          this.BudgetParameterForm.controls['BgtAmtCr'].setValue(x.BgtAmtCr.toLocaleString('en-US', { minimumFractionDigits: 2 }));
+          this.BudgetParameterForm.controls['BgtAmtDr'].setValue(x.BgtAmtDr.toLocaleString('en-US', { minimumFractionDigits: 2 }));
           this.submitBtn = x.Insert;
           this.updateBtn = x.Update;
           var s = x.GlCode.toString();
@@ -211,27 +211,27 @@ export class BudgetParameterMaintenanceComponent implements OnInit {
         .ChangeBgtAmtCr(this.BudgetParameterForm.value.BgtAmtCr)
         .pipe(first())
         .subscribe((x: any) => {
-          this.BudgetParameterForm.controls['JulyCr'].setValue(x.JulyCr);
-          this.BudgetParameterForm.controls['AugustCr'].setValue(x.AugustCr);
+          this.BudgetParameterForm.controls['JulyCr'].setValue(x.JulyCr.toLocaleString('en-US', { minimumFractionDigits: 2 }));
+          this.BudgetParameterForm.controls['AugustCr'].setValue(x.AugustCr.toLocaleString('en-US', { minimumFractionDigits: 2 }));
           this.BudgetParameterForm.controls['SeptemberCr'].setValue(
-            x.SeptemberCr
+            x.SeptemberCr.toLocaleString('en-US', { minimumFractionDigits: 2 })
           );
-          this.BudgetParameterForm.controls['OctoberCr'].setValue(x.OctoberCr);
+          this.BudgetParameterForm.controls['OctoberCr'].setValue(x.OctoberCr.toLocaleString('en-US', { minimumFractionDigits: 2 }));
           this.BudgetParameterForm.controls['NovemberCr'].setValue(
-            x.NovemberCr
+            x.NovemberCr.toLocaleString('en-US', { minimumFractionDigits: 2 })
           );
           this.BudgetParameterForm.controls['DecemberCr'].setValue(
-            x.DecemberCr
+            x.DecemberCr.toLocaleString('en-US', { minimumFractionDigits: 2 })
           );
-          this.BudgetParameterForm.controls['JanuaryCr'].setValue(x.JanuaryCr);
+          this.BudgetParameterForm.controls['JanuaryCr'].setValue(x.JanuaryCr.toLocaleString('en-US', { minimumFractionDigits: 2 }));
           this.BudgetParameterForm.controls['FebruaryCr'].setValue(
-            x.FebruaryCr
+            x.FebruaryCr.toLocaleString('en-US', { minimumFractionDigits: 2 })
           );
-          this.BudgetParameterForm.controls['MarchCr'].setValue(x.MarchCr);
-          this.BudgetParameterForm.controls['AprilCr'].setValue(x.AprilCr);
-          this.BudgetParameterForm.controls['MayCr'].setValue(x.MayCr);
-          this.BudgetParameterForm.controls['JuneCr'].setValue(x.JuneCr);
-          this.BudgetParameterForm.controls['BgtAmtCr'].setValue(x.BgtAmtCr);
+          this.BudgetParameterForm.controls['MarchCr'].setValue(x.MarchCr.toLocaleString('en-US', { minimumFractionDigits: 2 }));
+          this.BudgetParameterForm.controls['AprilCr'].setValue(x.AprilCr.toLocaleString('en-US', { minimumFractionDigits: 2 }));
+          this.BudgetParameterForm.controls['MayCr'].setValue(x.MayCr.toLocaleString('en-US', { minimumFractionDigits: 2 }));
+          this.BudgetParameterForm.controls['JuneCr'].setValue(x.JuneCr.toLocaleString('en-US', { minimumFractionDigits: 2 }));
+          this.BudgetParameterForm.controls['BgtAmtCr'].setValue(x.BgtAmtCr.toLocaleString('en-US', { minimumFractionDigits: 2 }));
         });
     }
   }
@@ -246,27 +246,27 @@ export class BudgetParameterMaintenanceComponent implements OnInit {
         .ChangeBgtAmtDr(this.BudgetParameterForm.value.BgtAmtDr)
         .pipe(first())
         .subscribe((x: any) => {
-          this.BudgetParameterForm.controls['JulyDr'].setValue(x.JulyDr);
-          this.BudgetParameterForm.controls['AugustDr'].setValue(x.AugustDr);
+          this.BudgetParameterForm.controls['JulyDr'].setValue(x.JulyDr.toLocaleString('en-US', { minimumFractionDigits: 2 }));
+          this.BudgetParameterForm.controls['AugustDr'].setValue(x.AugustDr.toLocaleString('en-US', { minimumFractionDigits: 2 }));
           this.BudgetParameterForm.controls['SeptemberDr'].setValue(
-            x.SeptemberDr
+            x.SeptemberDr.toLocaleString('en-US', { minimumFractionDigits: 2 })
           );
-          this.BudgetParameterForm.controls['OctoberDr'].setValue(x.OctoberDr);
+          this.BudgetParameterForm.controls['OctoberDr'].setValue(x.OctoberDr.toLocaleString('en-US', { minimumFractionDigits: 2 }));
           this.BudgetParameterForm.controls['NovemberDr'].setValue(
-            x.NovemberDr
+            x.NovemberDr.toLocaleString('en-US', { minimumFractionDigits: 2 })
           );
           this.BudgetParameterForm.controls['DecemberDr'].setValue(
-            x.DecemberDr
+            x.DecemberDr.toLocaleString('en-US', { minimumFractionDigits: 2 })
           );
-          this.BudgetParameterForm.controls['JanuaryDr'].setValue(x.JanuaryDr);
+          this.BudgetParameterForm.controls['JanuaryDr'].setValue(x.JanuaryDr.toLocaleString('en-US', { minimumFractionDigits: 2 }));
           this.BudgetParameterForm.controls['FebruaryDr'].setValue(
-            x.FebruaryDr
+            x.FebruaryDr.toLocaleString('en-US', { minimumFractionDigits: 2 })
           );
-          this.BudgetParameterForm.controls['MarchDr'].setValue(x.MarchDr);
-          this.BudgetParameterForm.controls['AprilDr'].setValue(x.AprilDr);
-          this.BudgetParameterForm.controls['MayDr'].setValue(x.MayDr);
-          this.BudgetParameterForm.controls['JuneDr'].setValue(x.JuneDr);
-          this.BudgetParameterForm.controls['BgtAmtDr'].setValue(x.BgtAmtDr);
+          this.BudgetParameterForm.controls['MarchDr'].setValue(x.MarchDr.toLocaleString('en-US', { minimumFractionDigits: 2 }));
+          this.BudgetParameterForm.controls['AprilDr'].setValue(x.AprilDr.toLocaleString('en-US', { minimumFractionDigits: 2 }));
+          this.BudgetParameterForm.controls['MayDr'].setValue(x.MayDr.toLocaleString('en-US', { minimumFractionDigits: 2 }));
+          this.BudgetParameterForm.controls['JuneDr'].setValue(x.JuneDr.toLocaleString('en-US', { minimumFractionDigits: 2 }));
+          this.BudgetParameterForm.controls['BgtAmtDr'].setValue(x.BgtAmtDr.toLocaleString('en-US', { minimumFractionDigits: 2 }));
         });
     }
   }

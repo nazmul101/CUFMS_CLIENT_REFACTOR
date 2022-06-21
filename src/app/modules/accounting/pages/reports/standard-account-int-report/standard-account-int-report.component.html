@@ -45,7 +45,7 @@
           id="AccNameInput"
           formControlName="AccNameInput"
           name="AccNameInput"
-          (focusout)="AccInput()"
+          (change)="AccInput()"
         />
       </div>
       <div class="col-md-4">
@@ -80,10 +80,20 @@
     </div>
 
     <div class="buttons">
-      <button class="btn btn-primary" id="btn1" (click)="getReportToken2()">
+      <button
+        type="button"
+        class="btn btn-primary"
+        id="btn1"
+        (click)="getReportToken2()"
+      >
         View - Summary
       </button>
-      <button class="btn btn-success ml-2" id="btn2" (click)="getReportToken()">
+      <button
+        type="button"
+        class="btn btn-success ml-2"
+        id="btn2"
+        (click)="getReportToken()"
+      >
         View - Detail
       </button>
     </div>
@@ -102,9 +112,9 @@
       </tr>
       <tr *ngFor="let item of Grid1DataList">
         <td class="text-center">{{ item.BranchNo }}</td>
-        <td class="text-left">{{ item.CalStatus }}</td>
-        <td class="text-left">{{ item.Date }}</td>
-        <td class="text-left">{{ item.IntPostFlag }}</td>
+        <td class="text-center">{{ item.CalStatus }}</td>
+        <td class="text-center">{{ item.Date }}</td>
+        <td class="text-center">{{ item.IntPostFlag }}</td>
       </tr>
     </table>
   </div>
@@ -122,9 +132,9 @@
       </tr>
       <tr *ngFor="let item of Grid2DataList">
         <td class="text-center">{{ item.BranchNo }}</td>
-        <td class="text-left">{{ item.MemType }}</td>
-        <td class="text-left">{{ item.MemNo }}</td>
-        <td class="text-left">{{ item.AccNo }}</td>
+        <td class="text-center">{{ item.MemType }}</td>
+        <td class="text-center">{{ item.MemNo }}</td>
+        <td class="text-center">{{ item.AccNo }}</td>
       </tr>
     </table>
   </div>

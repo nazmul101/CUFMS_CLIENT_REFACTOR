@@ -12,13 +12,13 @@ import { environment } from 'src/environments/environment';
 })
 export class AccountTypeService {
   readonly apiAction=environment.baseUrl+"SystemControl/AccountTypeMaintenance/";
-  
+
   constructor(private httpClient: HttpClient) { }
 
   public getInputHelp() {
     return this.httpClient.get<AccountTypeInputHelp>(this.apiAction+"GetInputHelp");
   }
-  
+
   public GetDetails(id: number): Observable<AccountTypeViewModel> {
     return this.httpClient.get<AccountTypeViewModel>(this.apiAction+`GetDetails?id=`+id).pipe(
         catchError(this.handleError)
@@ -37,6 +37,10 @@ export class AccountTypeService {
 
   update(data:any): Observable<ApiResponse> {
     return this.httpClient.post<ApiResponse>(this.apiAction+"Update", data).pipe(retry(1));
+  }
+
+  submit(data:any): Observable<any> {
+    return this.httpClient.post<any>(this.apiAction+"Submit", data).pipe(retry(1));
   }
 
   public updateMiscellaneousAcc() {

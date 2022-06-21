@@ -17,7 +17,7 @@
               <div class="col-md-2">
                 <input id="AccountTypeCode" type="text" class="form-control"  formControlName="AccountTypeCode" (change)="
                     onAccountTypeChange(cashDepositForm.value.AccountTypeCode)
-                  " appOnlyNumberWithoutDecimal  (keydown)="onEnterAccTypeHandler($event)"/>
+                  " appOnlyNumber  (keydown)="onEnterAccTypeHandler($event)"/>
               </div>
               <div class="col-md-4">
                 <select class="form-control pt-0" formControlName="AccountType" (change)="
@@ -47,7 +47,7 @@
               <label class="col-md-3 col-form-label">Member No. :<span class="text-danger">*</span></label>
               <div class="col-md-2">
                 <input id="MemberNo" type="text" class="form-control" formControlName="MemberNo"
-                  (change)="onMemberChange()" appOnlyNumberWithoutDecimal (keydown)="onMemberEnterEvent($event)"/>
+                  (change)="onMemberChange()" appOnlyNumber  (keydown)="onMemberEnterEvent($event)" />
               </div>
               <label class="col-md-4 col-form-label">{{
                 detailsData.MemberName
@@ -178,7 +178,7 @@
               <div class="col-md-2">
                 <div class="col-form-label">
                   <input type="text" class="form-control" formControlName="AmountReceived"
-                    (change)="onAmountReceived()"  id="amount_received"/>
+                    (change)="onAmountReceived()" (keydown)="onAmountReceivedEnterHandler($event)" onfocus="this.select()" id="amount_received" appOnlyNumber/>
                 </div>
               </div>
               <label class="col-md-2 col-form-label">Refund :</label>

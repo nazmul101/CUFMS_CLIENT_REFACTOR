@@ -181,7 +181,7 @@
             <tr *ngFor="let item of loadData.DataList">
                 <td class="text-center">{{item.BudgetYear}}</td>
                 <td class="text-center">{{item.GLCode}}</td>
-                <td class="text-center">{{item.Amount}}</td>
+                <td class="text-center">{{item.Amount.toLocaleString('en-US', { minimumFractionDigits: 2 })}}</td>
                 <td class="text-center">{{item.For}}</td>
             </tr>
         </table>

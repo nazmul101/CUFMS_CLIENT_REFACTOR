@@ -71,6 +71,16 @@ export class GenerateNewMemberNumberListComponent implements OnInit, OnDestroy {
     this.destroy$.complete();
   }
 
+  // enter key events
+  onEnterMemberTypeHandler(e: KeyboardEvent) {
+    if (e.keyCode != 13) return;
+    document.getElementById(`MemberNoFrom`).focus();
+  }
+  onEnterMemberNoFromHandler(e: KeyboardEvent) {
+    if (e.keyCode != 13) return;
+    document.getElementById(`MemberNoTo`).focus();
+  }
+
   private setParameter(): void {
     var fValue = this.MemberNumberGenerateReportForm.value;
     this.reportModel.Values = [];
@@ -108,10 +118,9 @@ export class GenerateNewMemberNumberListComponent implements OnInit, OnDestroy {
   };
 
   private setIframe = (x: any) => {
-
     var iFramePath = environment.reportUrl + 'id=' + x.id + '&token=' + x.token;
 
-    window.open(iFramePath,"_blank");
+    window.open(iFramePath, '_blank');
   };
 
   onChangeMemberType(event: any) {
@@ -124,5 +133,6 @@ export class GenerateNewMemberNumberListComponent implements OnInit, OnDestroy {
         Code: MemberTypeId,
       });
     }
+    document.getElementById(`MemberNoFrom`).focus();
   }
 }

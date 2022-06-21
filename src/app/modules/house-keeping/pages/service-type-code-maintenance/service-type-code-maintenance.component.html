@@ -10,7 +10,7 @@
       <div class="form-group col-md-4">
         <input
           type="text"
-          (focusout)="changeSelectValue($event)"
+          (change)="changeSelectValue($event)"
           class="form-control"
           id="ServiceType"
           formControlName="ServiceType"
@@ -38,7 +38,7 @@
           type="text"
           formControlName="ServiceName"
           class="form-control desc-input"
-          id="inputDesc"
+          id="ServiceName"
         />
         <div
           *ngIf="
@@ -55,7 +55,13 @@
       <button type="button" (click)="saveOrUpdate()" class="btn btn-success">
         {{ submitButtonText }}
       </button>
-      <button (click)="getTableReportData()" class="ml-5 btn btn_1">View</button>
+      <button
+        type="button"
+        (click)="getTableReportData()"
+        class="ml-5 btn btn_1"
+      >
+        View
+      </button>
     </div>
   </form>
 

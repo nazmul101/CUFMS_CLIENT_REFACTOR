@@ -33,6 +33,20 @@ export class SmsConfigurationComponent implements OnInit {
     });
   }
 
+  // enter key events
+  onEntergatewayURLHandler(e: KeyboardEvent) {
+    if (e.keyCode != 13) return;
+    document.getElementById(`senderID`).focus();
+  }
+  onEntersenderIDHandler(e: KeyboardEvent) {
+    if (e.keyCode != 13) return;
+    document.getElementById(`apiKey`).focus();
+  }
+  onEnterapiKeyIDHandler(e: KeyboardEvent) {
+    if (e.keyCode != 13) return;
+    document.getElementById(`secretKey`).focus();
+  }
+
   getDataList = () => {
     this.spinner.show();
     this.houseKeepingService

@@ -96,6 +96,9 @@ export class CollectorTransferComponent implements OnInit {
       this.toaster.error('Please enter a valid From Collector Code');
       return;
     }
+    this.CollectorTransferForm.controls['FromCollectorCode'].setValue(
+      this.CollectorTransferForm.value.FromCollectorCode
+    );
     this.accService
       .FromCollectorChangeData(
         this.CollectorTransferForm.value.FromCollectorCode
@@ -111,6 +114,7 @@ export class CollectorTransferComponent implements OnInit {
           console.log(err);
         }
       );
+    document.getElementById(`FromGroupCode`).focus();
   }
 
   toCollectorChange() {
@@ -122,6 +126,9 @@ export class CollectorTransferComponent implements OnInit {
       this.toaster.error('Please enter a valid To Collector Code');
       return;
     }
+    this.CollectorTransferForm.controls['ToCollectorCode'].setValue(
+      this.CollectorTransferForm.value.ToCollectorCode
+    );
     this.accService
       .ToCollectorChangeData()
       .pipe(first())
@@ -135,6 +142,7 @@ export class CollectorTransferComponent implements OnInit {
           console.log(err);
         }
       );
+    document.getElementById(`ToGroupCode`).focus();
   }
 
   fromGroupNameChange() {
@@ -146,6 +154,10 @@ export class CollectorTransferComponent implements OnInit {
       this.toaster.error('Please enter a valid From Group Name');
       return;
     }
+    this.CollectorTransferForm.controls['FromGroupCode'].setValue(
+      this.CollectorTransferForm.value.FromGroupCode
+    );
+    document.getElementById(`ToCollectorCode`).focus();
   }
 
   toGroupNameChange() {
@@ -157,6 +169,9 @@ export class CollectorTransferComponent implements OnInit {
       this.toaster.error('Please enter a valid To Group Name');
       return;
     }
+    this.CollectorTransferForm.controls['ToGroupCode'].setValue(
+      this.CollectorTransferForm.value.ToGroupCode
+    );
   }
 
   btnTransferClick() {
@@ -167,7 +182,7 @@ export class CollectorTransferComponent implements OnInit {
       formValue.FromGroupCode == '0' ||
       formValue.ToGroupCode == '0'
     ) {
-      this.toaster.warning('Please enter all the required fileds!');
+      alert('Please enter all the required fileds!');
       return;
     }
     this.spinner.show();
@@ -178,11 +193,11 @@ export class CollectorTransferComponent implements OnInit {
         (x: any) => {
           this.spinner.hide();
           if (!x.Success) {
-            this.toaster.error(x.Message);
+            alert(x.Message);
             return;
           }
-          this.ngOnInit();
-          this.toaster.success(x.Message);
+          alert(x.Message);
+          this.initializeForm();
         },
         (err) => {
           this.spinner.hide();

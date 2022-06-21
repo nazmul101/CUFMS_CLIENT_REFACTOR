@@ -48,8 +48,8 @@
               <td class="text-center">{{item.ProvCodeDesc}}</td>
               <td class="text-center">{{item.ExpCode}}</td>
               <td class="text-center">{{item.ExpCodeDesc}}</td>
-              <td class="text-center">{{item.Rate}}</td>
-              <td class="text-center">{{item.Amount}}</td>
+              <td class="text-center">{{item.Rate.toLocaleString('en-US', { minimumFractionDigits: 2 })}}</td>
+              <td class="text-center">{{item.Amount.toLocaleString('en-US', { minimumFractionDigits: 2 })}}</td>
           </tr>
       </table>
   </div>

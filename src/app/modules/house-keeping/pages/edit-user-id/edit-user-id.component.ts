@@ -18,10 +18,10 @@ export class EditUserIdComponent implements OnInit {
   EditUserForm: FormGroup;
   selectedCode: any = null;
   public loading: boolean = false;
-  sodStatus:boolean=true;
-  csVoucherStatus:boolean=true;
-  glVoucherStatus:boolean=true;
-  smsStatus:boolean=true;
+  sodStatus: boolean = true;
+  csVoucherStatus: boolean = true;
+  glVoucherStatus: boolean = true;
+  smsStatus: boolean = true;
 
   constructor(
     private houseKeepingService: HouseKeepingService,
@@ -53,7 +53,7 @@ export class EditUserIdComponent implements OnInit {
       AutoVchflag: new FormControl(''),
       SMSflag: new FormControl(''),
       GLCashCodeDescription: new FormControl('0'),
-      IdsMobileNo: new FormControl('')
+      IdsMobileNo: new FormControl(''),
     });
   }
 
@@ -65,10 +65,10 @@ export class EditUserIdComponent implements OnInit {
       .subscribe(
         (x: any) => {
           this.userlist = x;
-          console.log("UserList:",this.userlist);
+          console.log('UserList:', this.userlist);
         },
         (err) => {
-          alert("Something Went Wrong")
+          alert('Something Went Wrong');
         }
       );
   };
@@ -76,36 +76,32 @@ export class EditUserIdComponent implements OnInit {
   // Get User level
 
   GetUserIdLevels = () => {
-
     this.houseKeepingService
       .GetUserIdLevels('UserMaintenance')
       .pipe(first())
       .subscribe(
         (x: any) => {
           this.dataList = x;
-          console.log("DataList",this.dataList);
+          console.log('DataList', this.dataList);
         },
         (err) => {
-          alert("Something Went Wrong")
-      
+          alert('Something Went Wrong');
         }
       );
   };
 
   // GL Cash Code
   GetGLCashCodeList = () => {
-
     this.houseKeepingService
       .GetGLCashCodeList('UserMaintenance')
       .pipe(first())
       .subscribe(
         (x: any) => {
           this.glcashcodelist = x;
-          console.log("gLCashCode",this.glcashcodelist);
+          console.log('gLCashCode', this.glcashcodelist);
         },
         (err) => {
-          alert("Something Went Wrong");
-      
+          alert('Something Went Wrong');
         }
       );
   };
@@ -119,40 +115,41 @@ export class EditUserIdComponent implements OnInit {
       this.GetUserInformationById(this.selectedCode);
       this.GetTransactionLimit(this.selectedCode);
       // this.GetModulesByUserId(this.selectedCode);
-      console.log("ChangeSelectValue:",this.selectedCode);
+      console.log('ChangeSelectValue:', this.selectedCode);
     }
+    document.getElementById(`IdsName`).focus();
   };
+
+  changeIdsLevel() {
+    document.getElementById(`IdsName`).focus();
+  }
 
   // Get Infromation by UserID
   GetUserInformationById = (user) => {
-
     this.houseKeepingService
       .GetUserInformationById(user)
       .pipe(first())
       .subscribe(
         (x: any) => {
-          console.log("GetUserInfo",x);
-          var IdLevel=x.IdsLevel
-          console.log("SelectionId",IdLevel)
+          console.log('GetUserInfo', x);
+          var IdLevel = x.IdsLevel;
+          console.log('SelectionId', IdLevel);
 
-            this.EditUserForm.patchValue({
-              GLCashCode: x.GLCashCode,
-              IdsName: x.IdsName,
-              SODflag: x.SODflag,
-              IdsLevel: x.IdsLevel == null ? '0' : x.IdsLevel,
-              CSVPrintflag: x.CSVPrintflag,
-              GLVPrintflag: x.GLVPrintflag,
-              AutoVchflag: x.AutoVchflag,
-              SMSflag: x.SMSflag,
-              GLCashCodeDescription: x.GLCashCode,
-              IdsMobileNo: x.IdsMobileNo
-            });
-          
-
+          this.EditUserForm.patchValue({
+            GLCashCode: x.GLCashCode,
+            IdsName: x.IdsName,
+            SODflag: x.SODflag,
+            IdsLevel: x.IdsLevel == null ? '0' : x.IdsLevel,
+            CSVPrintflag: x.CSVPrintflag,
+            GLVPrintflag: x.GLVPrintflag,
+            AutoVchflag: x.AutoVchflag,
+            SMSflag: x.SMSflag,
+            GLCashCodeDescription: x.GLCashCode,
+            IdsMobileNo: x.IdsMobileNo,
+          });
         },
         (err) => {
-          alert("Something Went Wrong")
-      
+          alert('Something Went Wrong');
         }
       );
   };
@@ -160,23 +157,21 @@ export class EditUserIdComponent implements OnInit {
   // Get module list by Id
 
   GetModulesByUserId = (user) => {
-
     this.houseKeepingService
       .GetModulesByUserId(user)
       .pipe(first())
       .subscribe(
         (x: any) => {
           this.modulelist = x;
-          console.log("ModuleList:",this.modulelist);
+          console.log('ModuleList:', this.modulelist);
         },
         (err) => {
-          alert("Something Went Wrong!")
-      
+          alert('Something Went Wrong!');
         }
       );
   };
 
-   // AccType DropDownStart
+  // AccType DropDownStart
 
   //  onChangeAccTypeCode() {
   //   let selectedCode = this.GetInputHelpData.AccountTypeDropDown.find(x=> x.Id == this.CashCollectionReportByAccForm.value.AccTypeCode);
@@ -213,7 +208,6 @@ export class EditUserIdComponent implements OnInit {
   // Get Infromation by UserID
 
   GetTransactionLimit = (user) => {
-
     this.houseKeepingService
       .GetTransactionLimit(user)
       .pipe(first())
@@ -227,8 +221,7 @@ export class EditUserIdComponent implements OnInit {
           });
         },
         (err) => {
-          alert("Something Went Wrong!")
-      
+          alert('Something Went Wrong!');
         }
       );
   };
@@ -247,8 +240,8 @@ export class EditUserIdComponent implements OnInit {
           (x: any) => {
             if ((x.Success = true)) {
               this.initializeForm();
-  
-              alert("Information Updated Successfully");
+
+              alert('Information Updated Successfully');
             } else {
               // this.loading = true;
             }
@@ -273,5 +266,30 @@ export class EditUserIdComponent implements OnInit {
       alert('Invalid Mobile Number');
       this.EditUserForm.controls['IdsMobileNo'].setValue('');
     }
+  }
+  // enter key events
+  onEnterIdsNameHandler(e: KeyboardEvent) {
+    if (e.keyCode != 13) return;
+    document.getElementById(`UserPhoneNo`).focus();
+  }
+  onEnterUserPhoneNoHandler(e: KeyboardEvent) {
+    if (e.keyCode != 13) return;
+    document.getElementById(`glcashcode`).focus();
+  }
+  onEnterGLCashCodeHandler(e: KeyboardEvent) {
+    if (e.keyCode != 13) return;
+    document.getElementById(`LIdsCashCredit`).focus();
+  }
+  onEnterLIdsCashCreditHandler(e: KeyboardEvent) {
+    if (e.keyCode != 13) return;
+    document.getElementById(`LIdsCashDebit`).focus();
+  }
+  onEnterLIdsCashDebitHandler(e: KeyboardEvent) {
+    if (e.keyCode != 13) return;
+    document.getElementById(`LIdsTrfCredit`).focus();
+  }
+  onEnterLIdsTrfCreditHandler(e: KeyboardEvent) {
+    if (e.keyCode != 13) return;
+    document.getElementById(`LIdsTrfDebit`).focus();
   }
 }

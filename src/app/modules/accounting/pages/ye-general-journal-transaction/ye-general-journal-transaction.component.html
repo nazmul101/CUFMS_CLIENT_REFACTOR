@@ -18,7 +18,7 @@
                         </option>
                     </select>
                 </div>
-                <div  class="form-group d-flex col-md-4 ml-2 mt-0 pt-0">
+                <div  class="form-group d-flex col-md-4 ml-2 mt-0 pt-0" *ngIf="!UserData?.AutoVchflag">
                     <label class="col-md-4">Voucher Date:</label>
                     <input type="text" formControlName="VoucherDate"  class="form-control mt-0 pt-0 col-md-5" readonly>
                 </div>
@@ -54,8 +54,8 @@
             </div>
 
             <div class="form-row ml-2 mt-2">
-                <label class="col-md-2">Voucher No:</label>
-                <div class="form-group col-md-2 ml-2 mt-0 pt-0">
+                <label *ngIf="!UserData?.AutoVchflag" class="col-md-2">Voucher No:</label>
+                <div class="form-group col-md-2 ml-2 mt-0 pt-0" *ngIf="!UserData?.AutoVchflag">
                     <input type="text" id="VoucherNoSet" formControlName="VoucherNo" (change)="checkVoucher($event)" class="form-control mt-0 pt-0" required>
                 </div>
                 <!-- (change)="duplicateChange()" -->
@@ -188,12 +188,12 @@
             <div class="col-md-2 mt-2">Total Amount: </div>
             <div class="col-md-2">
               <input *ngIf="yeGrneralJournalTransactionForm.value.TransactionType!=3 && yeGrneralJournalTransactionForm.value.TotalDebitAmount!=0" type="text" formControlName="TotalDebitAmount" class="form-control mt-1 pt-0" required>
-              <input *ngIf="yeGrneralJournalTransactionForm.value.TransactionType!=3 && yeGrneralJournalTransactionForm.value.TotalCreditAmount!=0" type="text" TotalCreditAmount="TotalCreditAmount" class="form-control mt-1 pt-0" required>
+              <input *ngIf="yeGrneralJournalTransactionForm.value.TransactionType!=3 && yeGrneralJournalTransactionForm.value.TotalCreditAmount!=0" type="text" formControlName="TotalCreditAmount" class="form-control mt-1 pt-0" required>
               <input *ngIf="yeGrneralJournalTransactionForm.value.TransactionType==3" type="text" formControlName="TotalDebitAmount" class="form-control mt-1 pt-0" required>
             </div>
             <div class="col-md-2">
               <input *ngIf="yeGrneralJournalTransactionForm.value.TransactionType!=3 && yeGrneralJournalTransactionForm.value.TotalDebitAmount!=0" type="text" formControlName="TotalDebitAmount" class="form-control mt-1 pt-0" required>
-              <input *ngIf="yeGrneralJournalTransactionForm.value.TransactionType!=3 && yeGrneralJournalTransactionForm.value.TotalCreditAmount!=0" type="text" TotalCreditAmount="TotalCreditAmount" class="form-control mt-1 pt-0" required>
+              <input *ngIf="yeGrneralJournalTransactionForm.value.TransactionType!=3 && yeGrneralJournalTransactionForm.value.TotalCreditAmount!=0" type="text" formControlName="TotalCreditAmount" class="form-control mt-1 pt-0" required>
               <input *ngIf="yeGrneralJournalTransactionForm.value.TransactionType==3" type="text" formControlName="TotalCreditAmount" class="form-control mt-1 pt-0" required>
             </div>
           </div>
@@ -227,8 +227,8 @@
                   <td class="text-center">{{item.GLAccNo}}</td>
                   <td>{{item.GLAccDesc}}</td>
                   <td>{{item.TrnDesc}}</td>
-                  <td class="text-right">{{item.GLDebitAmt}}</td>
-                  <td class="text-right">{{item.GLCreditAmt}}</td>
+                  <td class="text-right">{{item.GLDebitAmt.toLocaleString('en-US', { minimumFractionDigits: 2 })}}</td>
+                  <td class="text-right">{{item.GLCreditAmt.toLocaleString('en-US', { minimumFractionDigits: 2 })}}</td>
                   <td class="text-center">{{item.TrnTypeDes}}</td>
               </tr>
           </table>

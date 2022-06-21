@@ -16,7 +16,7 @@ export class AddNewUserComponent implements OnInit {
   userlist = [];
   AddNewUserForm: FormGroup;
   selectedCode: any = null;
-  tabularData:boolean =false;
+  tabularData: boolean = false;
 
   constructor(
     private houseKeepingService: HouseKeepingService,
@@ -84,7 +84,7 @@ export class AddNewUserComponent implements OnInit {
         }
       );
   };
-  ShowData(){
+  ShowData() {
     this.tabularData = true;
     this.GetUserList();
   }
@@ -116,7 +116,7 @@ export class AddNewUserComponent implements OnInit {
         (x: any) => {
           this.initializeForm();
           this.GetUserList();
-          alert("User Added Succesfully");
+          alert('User Added Succesfully');
           this.spinner.hide();
         },
         (err) => {
@@ -144,6 +144,7 @@ export class AddNewUserComponent implements OnInit {
       }
       console.log(selectedCode);
     }
+    document.getElementById(`transactionamount`).focus();
   };
 
   selectChangeHandler(event: any) {
@@ -161,11 +162,9 @@ export class AddNewUserComponent implements OnInit {
       console.log(selectedCode);
     }
   }
-  Idcheck(){
-    if(this.userlist.find(
-      (x) => x.IdsNo == this.AddNewUserForm.value.IdsNo
-    )){
-      alert("Id Already Used")
+  Idcheck() {
+    if (this.userlist.find((x) => x.IdsNo == this.AddNewUserForm.value.IdsNo)) {
+      alert('Id Already Used');
       this.AddNewUserForm.controls['IdsNo'].setValue('');
     }
   }
@@ -185,9 +184,9 @@ export class AddNewUserComponent implements OnInit {
     }
   }
 
-  // Enter Event 
+  // Enter Event
 
-  focusChange(){
+  focusChange() {
     document.getElementById(`idno`).focus();
   }
 
@@ -210,5 +209,9 @@ export class AddNewUserComponent implements OnInit {
   onEnterCTrnAmtHandler(e: KeyboardEvent) {
     if (e.keyCode != 13) return;
     document.getElementById(`Detransactionamount`).focus();
+  }
+  onEnterUserPhoneNoHandler(e: KeyboardEvent) {
+    if (e.keyCode != 13) return;
+    document.getElementById(`glcashcode`).focus();
   }
 }

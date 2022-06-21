@@ -174,7 +174,9 @@ export class PaymentTransactionWithdrawalComponent
       GLAccNo: [x.GLAccNo],
       GLAccDesc: [x.GLAccDesc],
       PayTypeDes: [x.PayTypeDes],
-      TrnAmount: [x.TrnAmount],
+      TrnAmount: [
+        x.TrnAmount.toLocaleString('en-US', { minimumFractionDigits: 2 }),
+      ],
       Id: [x.Id],
     });
   }
@@ -304,18 +306,14 @@ export class PaymentTransactionWithdrawalComponent
   }
   onEnterOldAccHandler(e: KeyboardEvent) {
     if (e.keyCode != 13) return;
-    if (!this.paymentWithdrawalForm.controls['OldAccountNo'].value) {
-      document.getElementById(`ManualAccountNo`).focus();
-      return;
-    }
+    document.getElementById(`ManualAccountNo`).focus();
+    return;
   }
 
   onEnterManualAccHandler(e: KeyboardEvent) {
     if (e.keyCode != 13) return;
-    if (!this.paymentWithdrawalForm.controls['ManualAccountNo'].value) {
-      document.getElementById(`MemberNo`).focus();
-      return;
-    }
+    document.getElementById(`MemberNo`).focus();
+    return;
   }
 
   onMemberChange(): void {
@@ -345,6 +343,13 @@ export class PaymentTransactionWithdrawalComponent
         document.getElementById(`TransactionTypeCode`).focus();
       });
     this.TrnHistory();
+  }
+  onMemberEnterChange(e: KeyboardEvent) {
+    if (e.keyCode != 13) return;
+    if (!this.paymentWithdrawalForm.value.MemberNo) {
+      document.getElementById(`MemberNo`).focus();
+      return;
+    }
   }
 
   TrnHistory(): void {
@@ -417,7 +422,7 @@ export class PaymentTransactionWithdrawalComponent
         data.Transactions.forEach((x) => {
           this.addItem(x);
           this.paymentWithdrawalForm.controls['TotalAmount'].setValue(
-            x.TrnAmount
+            x.TrnAmount.toLocaleString('en-US', { minimumFractionDigits: 2 })
           );
           var temp = '';
           for (var i = 0; i < this.detailsData.LienAmt.length; i++) {

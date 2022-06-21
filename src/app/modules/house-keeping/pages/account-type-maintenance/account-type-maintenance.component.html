@@ -22,13 +22,13 @@
           <div class="form-group row">
             <label class="col-md-3 col-form-label">Description:</label>
             <div class="col-md-9">
-              <input type="text" formControlName="AccTypeDescription" class="form-control">
+              <input type="text" (keydown)="onEnterAccTypeDescriptionHandler($event)"  formControlName="AccTypeDescription" id="AccTypeDescription" class="form-control">
             </div>
           </div>
           <div class="form-group row">
             <label class="col-md-3 col-form-label">Short Description:</label>
             <div class="col-md-3">
-              <input type="text" class="form-control" formControlName="AccTypeShortDescription">
+              <input type="text" (keydown)="onEnterAccTypeShortDescriptionHandler($event)" class="form-control" id="AccTypeShortDescription" formControlName="AccTypeShortDescription">
             </div>
           </div>
           <div class="form-group row">
@@ -85,7 +85,7 @@
           <div class="form-group row">
             <label class="col-md-3 col-form-label">Deposit Rounding By:</label>
             <div class="col-md-3">
-              <input type="text" class="form-control" formControlName="AccDepRoundingBy">
+              <input type="text" class="form-control" id="AccDepRoundingBy" formControlName="AccDepRoundingBy">
             </div>
             <label class="col-md-2 col-form-label">Provision:</label>
             <div class="col-md-4">
@@ -277,9 +277,10 @@
           <div class="form-group row">
             <div class="col-md-6"></div>
             <div class="col-md-7">
-              <button type="button" class="btn " (click)="onUpdate()" *ngIf="detailsData.Details.AccTypeCode>0">Update</button>
-              <button (click)="updateMiscellaneousAcc()" class="ml-2 btn ">MisellaneousA/c</button>
-              <button (click)="loadAllData()" class="ml-2 btn ">View</button>
+              <button type="button" class="btn " (click)="onUpdate()" *ngIf="detailsData.Details.AccTypeCode>0 && hasData">Update</button>
+              <button type="button" class="btn " (click)="onSubmit()" *ngIf="detailsData.Details.AccTypeCode>0 && !hasData">Submit</button>
+              <button type="button" (click)="updateMiscellaneousAcc()" class="ml-2 btn ">MisellaneousA/c</button>
+              <button type="button" (click)="loadAllData()" class="ml-2 btn ">View</button>
             </div>
           </div>
         </div>
