@@ -37,7 +37,7 @@ export class NationalityCodeComponent implements OnInit {
     this.NationalityCodeForm = new FormGroup({
       NationalityCode: new FormControl(''),
       selectedOptionCode: new FormControl('0'),
-      NationalityDescription: new FormControl('',[Validators.required]),
+      NationalityDescription: new FormControl('', [Validators.required]),
     });
   }
 
@@ -86,6 +86,7 @@ export class NationalityCodeComponent implements OnInit {
       }
       console.log(selectedCode);
     }
+    document.getElementById(`NationalityDescription`).focus();
   };
 
   // NationalityCode
@@ -110,30 +111,31 @@ export class NationalityCodeComponent implements OnInit {
         selectedCode.NationalityCode == 0 ? 'Submit' : 'Update';
       console.log(selectedCode);
     }
+    document.getElementById(`NationalityDescription`).focus();
   }
 
   //Insert and Update Nationality code
   saveOrUpdate = () => {
     if (this.NationalityCodeForm.value.NationalityDescription == '') {
       alert('You Must Fillup Description Field !');
-    } else{
-    this.spinner.show();
-    var formValue = this.NationalityCodeForm.value;
-    if (formValue.NationalityCode == '') formValue.NationalityCode = 0;
-    this.houseKeepingService
-      .insert('NationalityCode', formValue)
-      .pipe(first())
-      .subscribe(
-        (x: NationalityCode[]) => {
-          this.getDataList();
-          alert("Data Saved Succesfully")
-          this.initializeForm();
-          this.spinner.hide();
-        },
-        (err) => {
-          this.spinner.hide();
-        }
-      );
+    } else {
+      this.spinner.show();
+      var formValue = this.NationalityCodeForm.value;
+      if (formValue.NationalityCode == '') formValue.NationalityCode = 0;
+      this.houseKeepingService
+        .insert('NationalityCode', formValue)
+        .pipe(first())
+        .subscribe(
+          (x: NationalityCode[]) => {
+            this.getDataList();
+            alert('Data Saved Succesfully');
+            this.initializeForm();
+            this.spinner.hide();
+          },
+          (err) => {
+            this.spinner.hide();
+          }
+        );
     }
   };
 }

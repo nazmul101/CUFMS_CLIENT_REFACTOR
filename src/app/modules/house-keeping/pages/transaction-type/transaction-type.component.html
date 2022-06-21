@@ -10,7 +10,7 @@
       <div class="form-group col-md-3">
         <input
           type="text"
-          (focusout)="changeSelectValue($event)"
+          (change)="changeSelectValue($event)"
           class="form-control"
           id="TrnTypeCode"
           formControlName="TrnTypeCode"
@@ -38,7 +38,7 @@
           type="text"
           formControlName="TrnTypeDescription"
           class="form-control desc-input"
-          id="inputDesc"
+          id="TrnTypeDescription"
           required
         />
         <div
@@ -61,10 +61,17 @@
       >
         Submit
       </button>
-      <button *ngIf="updateOk" type="button" (click)="updateData()" class="btn btn-success">
+      <button
+        *ngIf="updateOk"
+        type="button"
+        (click)="updateData()"
+        class="btn btn-success"
+      >
         Update
       </button>
-      <button (click)="getTableReportData()" class="ml-5 btn btn_1">View</button>
+      <button (click)="getTableReportData()" class="ml-5 btn btn_1">
+        View
+      </button>
     </div>
   </form>
 

@@ -87,6 +87,7 @@ export class TransactionTypeComponent implements OnInit {
       }
       console.log(selectedCode);
     }
+    document.getElementById(`TrnTypeDescription`).focus();
   };
 
   // TrnTypeCode
@@ -114,11 +115,12 @@ export class TransactionTypeComponent implements OnInit {
       }
       console.log(selectedCode);
     }
+    document.getElementById(`TrnTypeDescription`).focus();
   }
 
   //Insert Update Transaction type data
   insertData = () => {
-    if(confirm("You are sure to eant to save information?")){
+    if (confirm('You are sure to eant to save information?')) {
       if (this.TransactionTypeForm.invalid) {
         alert('You Must Fillup Required Field !');
       } else {
@@ -131,7 +133,7 @@ export class TransactionTypeComponent implements OnInit {
           .subscribe(
             (x: TransactionType[]) => {
               this.getDataList();
-              alert("Data Saved Successfully");
+              alert('Data Saved Successfully');
               this.initializeForm();
               this.spinner.hide();
             },
@@ -141,7 +143,6 @@ export class TransactionTypeComponent implements OnInit {
           );
       }
     }
-    
   };
 
   updateData = () => {
@@ -158,7 +159,7 @@ export class TransactionTypeComponent implements OnInit {
           .subscribe(
             (x: TransactionType[]) => {
               this.getDataList();
-              alert("Data Saved Successfully");
+              alert('Data Saved Successfully');
               this.initializeForm();
               this.spinner.hide();
             },

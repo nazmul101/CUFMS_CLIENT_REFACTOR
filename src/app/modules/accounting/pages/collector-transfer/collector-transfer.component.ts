@@ -96,14 +96,25 @@ export class CollectorTransferComponent implements OnInit {
       this.toaster.error('Please enter a valid From Collector Code');
       return;
     }
-    this.CollectorTransferForm.controls['FromCollectorCode'].setValue(this.CollectorTransferForm.value.FromCollectorCode);
-    this.accService.FromCollectorChangeData(this.CollectorTransferForm.value.FromCollectorCode).pipe(first()).subscribe((x:any)=>{
-      this.spinner.hide();
-      this.fromGroupName = x;
-    }, err => {
-      this.spinner.hide();
-      console.log(err);
-    })
+    this.CollectorTransferForm.controls['FromCollectorCode'].setValue(
+      this.CollectorTransferForm.value.FromCollectorCode
+    );
+    this.accService
+      .FromCollectorChangeData(
+        this.CollectorTransferForm.value.FromCollectorCode
+      )
+      .pipe(first())
+      .subscribe(
+        (x: any) => {
+          this.spinner.hide();
+          this.fromGroupName = x;
+        },
+        (err) => {
+          this.spinner.hide();
+          console.log(err);
+        }
+      );
+    document.getElementById(`FromGroupCode`).focus();
   }
 
   toCollectorChange() {
@@ -115,14 +126,23 @@ export class CollectorTransferComponent implements OnInit {
       this.toaster.error('Please enter a valid To Collector Code');
       return;
     }
-    this.CollectorTransferForm.controls['ToCollectorCode'].setValue(this.CollectorTransferForm.value.ToCollectorCode);
-    this.accService.ToCollectorChangeData().pipe(first()).subscribe((x:any)=>{
-      this.spinner.hide();
-      this.toGroupName = x;
-    }, err => {
-      this.spinner.hide();
-      console.log(err);
-    })
+    this.CollectorTransferForm.controls['ToCollectorCode'].setValue(
+      this.CollectorTransferForm.value.ToCollectorCode
+    );
+    this.accService
+      .ToCollectorChangeData()
+      .pipe(first())
+      .subscribe(
+        (x: any) => {
+          this.spinner.hide();
+          this.toGroupName = x;
+        },
+        (err) => {
+          this.spinner.hide();
+          console.log(err);
+        }
+      );
+    document.getElementById(`ToGroupCode`).focus();
   }
 
   fromGroupNameChange() {
@@ -134,7 +154,10 @@ export class CollectorTransferComponent implements OnInit {
       this.toaster.error('Please enter a valid From Group Name');
       return;
     }
-    this.CollectorTransferForm.controls['FromGroupCode'].setValue(this.CollectorTransferForm.value.FromGroupCode);
+    this.CollectorTransferForm.controls['FromGroupCode'].setValue(
+      this.CollectorTransferForm.value.FromGroupCode
+    );
+    document.getElementById(`ToCollectorCode`).focus();
   }
 
   toGroupNameChange() {
@@ -146,7 +169,9 @@ export class CollectorTransferComponent implements OnInit {
       this.toaster.error('Please enter a valid To Group Name');
       return;
     }
-    this.CollectorTransferForm.controls['ToGroupCode'].setValue(this.CollectorTransferForm.value.ToGroupCode);
+    this.CollectorTransferForm.controls['ToGroupCode'].setValue(
+      this.CollectorTransferForm.value.ToGroupCode
+    );
   }
 
   btnTransferClick() {
