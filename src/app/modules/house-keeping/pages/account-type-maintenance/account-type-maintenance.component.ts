@@ -45,7 +45,9 @@ export class AccountTypeMaintenanceComponent implements OnInit, OnDestroy {
 
   private initializeForm() {
     var data = this.detailsData;
-    if (this.detailsData.Details.AccTypeDescription != '') this.hasData = true;
+    if(this.detailsData.Details.AccTypeDescription!=null) this.hasData = true;
+    else this.hasData = false;
+    console.log(this.detailsData.Details.AccTypeDescription)
     this.accountTypeForm = new FormGroup({
       AccTypeCode: new FormControl(data.Details.AccTypeCode, [
         Validators.required,
@@ -186,26 +188,22 @@ export class AccountTypeMaintenanceComponent implements OnInit, OnDestroy {
     if (confirm('Are you sure you want to Update information?')) {
       this.spinner.show();
       var fValue = this.accountTypeForm.value;
-      fValue.AccCertNo = fValue.AccCertNo ? 1 : 0;
-      fValue.AccDivident = fValue.AccDivident ? 1 : 0;
-      fValue.AccessT1 = fValue.AccessT1 ? 1 : 0;
-      fValue.AccessT2 = fValue.AccessT2 ? 1 : 0;
-      console.log('==========fvalue', fValue);
-      this.accountTypeService
-        .update(fValue)
-        .pipe(takeUntil(this.destroy$))
-        .subscribe(
-          (res) => {
-            if (res.Success) {
-              this.spinner.hide();
-              alert('Information Updated !');
-            }
-          },
-          (err) => {
-            this.spinner.hide();
-            this.toaster.error('Something Went Wrong !', 'Error');
-          }
-        );
+      fValue.AccCertNo=fValue.AccCertNo?1:0;
+      fValue.AccDivident=fValue.AccDivident?1:0;
+      fValue.AccessT1=fValue.AccessT1?1:0;
+      fValue.AccessT2=fValue.AccessT2?1:0;
+      let selectedVal = this.inputHelpData.AccountClassList.find(x=>x.Id==fValue.AccTypeClass);
+      fValue.AccTypeClassDesc = selectedVal.Description;
+      console.log('==========fvalue', fValue)
+      this.accountTypeService.update(fValue).pipe(takeUntil(this.destroy$)).subscribe(res => {
+        if (res.Success) {
+          this.spinner.hide();
+          alert("Information Updated !");
+        }
+      }, err => {
+        this.spinner.hide();
+        this.toaster.error("Something Went Wrong !", "Error");
+      });
     }
   }
 
@@ -213,26 +211,23 @@ export class AccountTypeMaintenanceComponent implements OnInit, OnDestroy {
     if (confirm('Are you sure you want to Submit information?')) {
       this.spinner.show();
       var fValue = this.accountTypeForm.value;
-      fValue.AccCertNo = fValue.AccCertNo ? 1 : 0;
-      fValue.AccDivident = fValue.AccDivident ? 1 : 0;
-      fValue.AccessT1 = fValue.AccessT1 ? 1 : 0;
-      fValue.AccessT2 = fValue.AccessT2 ? 1 : 0;
-      console.log('==========fvalue', fValue);
-      this.accountTypeService
-        .submit(fValue)
-        .pipe(takeUntil(this.destroy$))
-        .subscribe(
-          (res) => {
-            if (res.Success) {
-              this.spinner.hide();
-              alert('Information Submited !');
-            }
-          },
-          (err) => {
-            this.spinner.hide();
-            this.toaster.error('Something Went Wrong !', 'Error');
-          }
-        );
+      fValue.AccCertNo=fValue.AccCertNo?1:0;
+      fValue.AccDivident=fValue.AccDivident?1:0;
+      fValue.AccessT1=fValue.AccessT1?1:0;
+      fValue.AccessT2=fValue.AccessT2?1:0;
+      let selectedVal = this.inputHelpData.AccountClassList.find(x=>x.Id==fValue.AccTypeClass);
+      fValue.AccTypeClassDesc = selectedVal.Description;
+      console.log('==========fvalue', fValue)
+      this.accountTypeService.submit(fValue).pipe(takeUntil(this.destroy$)).subscribe(res => {
+        if (res.Success) {
+          this.spinner.hide();
+          alert("Information Submited !");
+          location.reload();
+        }
+      }, err => {
+        this.spinner.hide();
+        this.toaster.error("Something Went Wrong !", "Error");
+      });
     }
   }
 
