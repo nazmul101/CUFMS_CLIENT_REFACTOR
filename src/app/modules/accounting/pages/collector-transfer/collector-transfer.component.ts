@@ -182,7 +182,7 @@ export class CollectorTransferComponent implements OnInit {
       formValue.FromGroupCode == '0' ||
       formValue.ToGroupCode == '0'
     ) {
-      this.toaster.warning('Please enter all the required fileds!');
+      alert('Please enter all the required fileds!');
       return;
     }
     this.spinner.show();
@@ -193,11 +193,11 @@ export class CollectorTransferComponent implements OnInit {
         (x: any) => {
           this.spinner.hide();
           if (!x.Success) {
-            this.toaster.error(x.Message);
+            alert(x.Message);
             return;
           }
-          this.ngOnInit();
-          this.toaster.success(x.Message);
+          alert(x.Message);
+          this.initializeForm();
         },
         (err) => {
           this.spinner.hide();

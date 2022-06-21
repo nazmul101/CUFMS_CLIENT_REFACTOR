@@ -674,12 +674,14 @@ export class GeneralJournalTransactionComponent implements OnInit {
           this.totalDebitAmount += data.GLDebitAmt;
           this.grneralJournalTransactionForm.controls[
             'TotalDebitAmount'
-          ].setValue(this.totalDebitAmount);
+          ].setValue(this.totalDebitAmount.toLocaleString('en-US', { minimumFractionDigits: 2 }));
           this.grneralJournalTransactionForm.controls[
             'TotalCreditAmount'
-          ].setValue(this.totalCreditAmount);
+          ].setValue(this.totalCreditAmount.toLocaleString('en-US', { minimumFractionDigits: 2 }));
           this.addItem(data);
         });
+        console.log("total credit", this.totalCreditAmount)
+        console.log("total debit", this.totalDebitAmount)
         this.grneralJournalTransactionForm.controls['GLCodeDropDown'].setValue(
           ''
         );

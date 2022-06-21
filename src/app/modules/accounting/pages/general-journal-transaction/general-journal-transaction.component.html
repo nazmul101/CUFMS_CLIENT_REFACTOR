@@ -185,8 +185,8 @@
                   <td class="text-center">{{item.GLAccNo}}</td>
                   <td>{{item.GLAccDesc}}</td>
                   <td>{{item.TrnDesc}}</td>
-                  <td class="text-right">{{item.GLDebitAmt}}</td>
-                  <td class="text-right">{{item.GLCreditAmt}}</td>
+                  <td class="text-right">{{item.GLDebitAmt.toLocaleString('en-US', { minimumFractionDigits: 2 })}}</td>
+                  <td class="text-right">{{item.GLCreditAmt.toLocaleString('en-US', { minimumFractionDigits: 2 })}}</td>
                   <td class="text-center">{{item.TrnTypeDes}}</td>
               </tr>
           </table>
