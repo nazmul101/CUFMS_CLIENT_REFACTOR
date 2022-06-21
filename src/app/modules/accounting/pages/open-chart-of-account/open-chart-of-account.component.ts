@@ -21,7 +21,7 @@ export class OpenChartOfAccountComponent implements OnInit {
   mainHead = 0;
   subHead = 0;
   details = 0;
-  GLHeadDesc:any;
+  GLHeadDesc: any;
   GLMainHeadDesc: any;
   GLSubHeadDesc: any;
 
@@ -124,12 +124,10 @@ export class OpenChartOfAccountComponent implements OnInit {
   selectChangeHandler() {
     this.getMainHeaderDropdown();
     let selectedCode = this.dataList.find(
-      (x) =>
-        x.GLHead ==
-        this.OpenChartofAccountForm.get('header').value
+      (x) => x.GLHead == this.OpenChartofAccountForm.get('header').value
     );
     this.GLHeadDesc = selectedCode.GLHeadDesc;
-    console.log("This is value", this.GLHeadDesc)
+    console.log('This is value', this.GLHeadDesc);
   }
 
   // Get Main Header Dropdown Info
@@ -143,8 +141,13 @@ export class OpenChartOfAccountComponent implements OnInit {
         (x: any) => {
           this.spinner.hide();
           this.mainHeadList = x;
-          if(this.mainHeadList[0].HeadCodeValue != 0 || this.mainHeadList[0].HeadCodeValue !=null){
-            this.OpenChartofAccountForm.controls['newMainHead'].setValue(this.mainHeadList[0].HeadCodeValue)
+          if (
+            this.mainHeadList[0].HeadCodeValue != 0 ||
+            this.mainHeadList[0].HeadCodeValue != null
+          ) {
+            this.OpenChartofAccountForm.controls['newMainHead'].setValue(
+              this.mainHeadList[0].HeadCodeValue
+            );
           }
           console.log('This is Mainheader dropdown', this.mainHeadList);
         },
@@ -170,17 +173,21 @@ export class OpenChartOfAccountComponent implements OnInit {
         (x: any) => {
           this.spinner.hide();
           this.subHeadList = x;
-          if(this.subHeadList[0].MainCodeValue != 0 || this.subHeadList[0].MainCodeValue !=null){
-            this.OpenChartofAccountForm.controls['newMainSubHead'].setValue(this.subHeadList[0].MainCodeValue)
+          if (
+            this.subHeadList[0].MainCodeValue != 0 ||
+            this.subHeadList[0].MainCodeValue != null
+          ) {
+            this.OpenChartofAccountForm.controls['newMainSubHead'].setValue(
+              this.subHeadList[0].MainCodeValue
+            );
           }
           console.log('This is Subheader dropdown', this.subHeadList);
           let selectedCode = this.mainHeadList.find(
             (x) =>
-              x.GLHead ==
-              this.OpenChartofAccountForm.get('mainHeader').value
+              x.GLHead == this.OpenChartofAccountForm.get('mainHeader').value
           );
           this.GLMainHeadDesc = selectedCode.GLMainHeadDesc;
-          console.log("This is main heaad", this.GLMainHeadDesc)
+          console.log('This is main heaad', this.GLMainHeadDesc);
         },
         (err) => {
           this.spinner.hide();
@@ -188,21 +195,31 @@ export class OpenChartOfAccountComponent implements OnInit {
       );
   };
   patchValue(e) {
-    let value = Number(e.target.value) + 1;
-    this.OpenChartofAccountForm.controls['newdetails'].setValue(value);
+    this.accountingService
+      .GetDeatilsCode(e.target.value)
+      .pipe(first())
+      .subscribe(
+        (x: any) => {
+          this.spinner.hide();
+          let value = x;
+          this.OpenChartofAccountForm.controls['newdetails'].setValue(value);
+          console.log('This is main heaad', this.GLMainHeadDesc);
+        },
+        (err) => {
+          this.spinner.hide();
+        }
+      );
+
     if (e.target.value == 10106000) {
       this.overDaft = true;
     } else {
       this.overDaft = false;
     }
     let selectedCode = this.subHeadList.find(
-      (x) =>
-        x.GLHead ==
-        this.OpenChartofAccountForm.get('subHeader').value
+      (x) => x.GLHead == this.OpenChartofAccountForm.get('subHeader').value
     );
     this.GLSubHeadDesc = selectedCode.GLSubHeadDesc;
-    console.log("This is sub heaad", this.GLSubHeadDesc)
-    
+    console.log('This is sub heaad', this.GLSubHeadDesc);
   }
 
   submit = () => {
@@ -230,7 +247,7 @@ export class OpenChartOfAccountComponent implements OnInit {
       ChkMiscAcc: this.OpenChartofAccountForm.value.Msic,
       HeaderDesc: this.GLHeadDesc,
       MainHeaddesc: this.GLMainHeadDesc,
-      SubHeadDesc : this.GLSubHeadDesc
+      SubHeadDesc: this.GLSubHeadDesc,
     };
     console.log('This is data', Data);
     this.accountingService
@@ -240,7 +257,7 @@ export class OpenChartOfAccountComponent implements OnInit {
         (x: any) => {
           this.spinner.hide();
           this.initializeFrom();
-          alert("Data Update Successfully");
+          alert('Data Update Successfully');
         },
         (err) => {
           this.spinner.hide();

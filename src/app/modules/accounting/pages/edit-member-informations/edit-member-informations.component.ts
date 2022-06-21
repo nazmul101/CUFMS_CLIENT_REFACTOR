@@ -209,6 +209,8 @@ export class EditMemberInformationsComponent implements OnInit {
     ).setCollector(value);
   }
 
+
+
   onBirthDateChange(value: string) {
     if (value.toString().length > 10)
       value = this.datepipe.transform(value, 'dd/MM/yyyy');
@@ -365,6 +367,7 @@ export class EditMemberInformationsComponent implements OnInit {
           this.editMemberInformationsForm.controls['Nationality'].setValue(
             this.memberInfo.Nationality
           );
+          this.editMemberInformationsForm.controls['MemColNo'].setValue(this.memberInfo.MemColCode)
           this.editMemberInformationsForm.controls[
             'MemEduQualification'
           ].setValue(this.memberInfo.MemEduQualification);
@@ -385,6 +388,7 @@ export class EditMemberInformationsComponent implements OnInit {
           this.onReligionChange(this.memberInfo.Religion);
           this.onMaritalStatusChange(this.memberInfo.MaritalStatus);
           this.onGroupChange(this.memberInfo.MemRegNo);
+          this.onCollectorChange(this.memberInfo.MemColCode);
           this.onBirthDateChange(this.memberInfo.DateOfBirth);
           this.getOldMemberInfo1(this.memberInfo.MemIntroMemNo);
           this.getOldMemberInfo2(this.memberInfo.MemIntroMemNo2);
@@ -525,6 +529,17 @@ export class EditMemberInformationsComponent implements OnInit {
     mem.RelaMemType =
       this.memInfoList.length == 0 ? 0 : this.memInfoList[0].MemType;
     mem.MemRelationType = this.editMemberInformationsForm.value.MemRelationType;
+    let selectedCode = this.relationInfo.find(
+      (x) =>
+        x.Id ==
+        this.editMemberInformationsForm.value.MemRelationType
+    );
+    console.log("this is selected code", selectedCode)
+    if(selectedCode != null){
+      mem.MemRelDesc = selectedCode.Description;
+    }
+    mem.MemRelDesc = ""
+    mem.MemColCode = this.editMemberInformationsForm.value.MemColNo;
     console.log('This is member Information', mem);
     this.spinner.show();
     this.accountingservice

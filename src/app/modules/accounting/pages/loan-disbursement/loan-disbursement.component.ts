@@ -75,6 +75,7 @@ export class LoanDisbursementComponent implements OnInit, OnDestroy {
     });
     this.initializeForm();
     this.getInputHelp();
+    document.getElementById(`applicationNo`).focus();
   }
 
   ngOnDestroy(): void {
@@ -130,12 +131,18 @@ export class LoanDisbursementComponent implements OnInit, OnDestroy {
         this.spinner.hide();
         if (!data.Success) {
           alert(data.Message);
+          this.loanDisbursementForm.controls['ApplicationNo'].setValue('');
+          document.getElementById(`ApplicationNo`).focus();
         } else {
           this.accountDetailsData = data.AccountInfo.AccountDetails;
           this.accountViewModel = data.AccountInfo;
           this.detailsData = data.MemberDetails;
           this.setApplicationData();
-          document.getElementById(`VoucherNo`).focus();
+          if (!this.UserData?.AutoVchflag) {
+            document.getElementById(`VoucherNo`).focus();
+          } else {
+            document.getElementById(`TransactionTypeCode`).focus();
+          }
         }
       });
   }
@@ -279,14 +286,10 @@ export class LoanDisbursementComponent implements OnInit, OnDestroy {
         }
         this.transactionList = data.Transactions;
         this.ReloadTransactions(data.Transactions);
-    
+
         this.isDisabled = true;
-        if(fValue.TransactionTypeCode !== 48){
-          setTimeout(
-            () => document.getElementById(`TypeDes${0}`).focus(),
-            100
-          );
-          
+        if (fValue.TransactionTypeCode !== 48) {
+          setTimeout(() => document.getElementById(`TypeDes${0}`).focus(), 100);
         }
       });
   }
@@ -326,13 +329,9 @@ export class LoanDisbursementComponent implements OnInit, OnDestroy {
           return;
         }
         this.ReloadTransactions(data.Transactions);
-      
-          setTimeout(
-            () => document.getElementById(`TypeDes${0}`).focus(),
-            100
-          );
-          
-        
+
+        setTimeout(() => document.getElementById(`TypeDes${0}`).focus(), 100);
+
         this.isDisabled = true;
       });
   }
@@ -363,7 +362,9 @@ export class LoanDisbursementComponent implements OnInit, OnDestroy {
       totalAmount += x.TrnAmount;
     });
     this.detailsData.TotalAmount = totalAmount;
-    this.loanDisbursementForm.controls['TotalAmount'].setValue(totalAmount.toLocaleString('en-US', { minimumFractionDigits: 2 }));
+    this.loanDisbursementForm.controls['TotalAmount'].setValue(
+      totalAmount.toLocaleString('en-US', { minimumFractionDigits: 2 })
+    );
   }
 
   private AddToTransactions(x: IDisbursementTransactionModel): FormGroup {
@@ -371,7 +372,9 @@ export class LoanDisbursementComponent implements OnInit, OnDestroy {
       GLAccNo: [x.GLAccNo],
       GLAccDesc: [x.GLAccDesc],
       PayTypeDes: [x.PayTypeDes],
-      TrnAmount: [x.TrnAmount.toLocaleString('en-US', { minimumFractionDigits: 2 })],
+      TrnAmount: [
+        x.TrnAmount.toLocaleString('en-US', { minimumFractionDigits: 2 }),
+      ],
     });
   }
 
@@ -390,7 +393,6 @@ export class LoanDisbursementComponent implements OnInit, OnDestroy {
         }
         this.transactionList = r.Transactions;
         this.ReloadTransactions(r.Transactions);
-
       });
   }
 
@@ -413,7 +415,7 @@ export class LoanDisbursementComponent implements OnInit, OnDestroy {
         document.getElementById(`update`).focus();
       });
   }
-  onItemEnterChange(e:KeyboardEvent, i:number, x:FormGroup){
+  onItemEnterChange(e: KeyboardEvent, i: number, x: FormGroup) {
     if (e.keyCode != 13) return;
     document.getElementById(`TrnAmount`).focus();
   }
@@ -441,8 +443,7 @@ export class LoanDisbursementComponent implements OnInit, OnDestroy {
         ) {
           this.getReportToken();
         } else {
-            location.reload();
-
+          location.reload();
         }
       });
   }
@@ -467,8 +468,7 @@ export class LoanDisbursementComponent implements OnInit, OnDestroy {
         (x) => {
           this.setIframe(x);
           this.spinner.hide();
-            location.reload();
-
+          location.reload();
         },
         (err) => {
           this.spinner.hide();
