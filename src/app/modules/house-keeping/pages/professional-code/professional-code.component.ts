@@ -88,6 +88,7 @@ export class ProfessionalCodeComponent implements OnInit {
       }
       console.log(selectedCode);
     }
+    document.getElementById(`ProfessionDescription`).focus();
   };
 
   // ProfessionCode
@@ -112,6 +113,7 @@ export class ProfessionalCodeComponent implements OnInit {
         selectedCode.ProfessionCode == 0 ? 'Submit' : 'Update';
       console.log(selectedCode);
     }
+    document.getElementById(`ProfessionDescription`).focus();
   }
 
   saveOrUpdate = () => {
@@ -127,7 +129,7 @@ export class ProfessionalCodeComponent implements OnInit {
         .subscribe(
           (x: ProfessionalCode[]) => {
             this.getDataList();
-            alert("Data Saved SUccessfully");
+            alert('Data Saved SUccessfully');
             this.initializeForm();
             this.spinner.hide();
           },
