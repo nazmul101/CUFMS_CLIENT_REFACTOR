@@ -682,6 +682,7 @@ export class GeneralJournalTransactionComponent implements OnInit {
         });
         console.log("total credit", this.totalCreditAmount)
         console.log("total debit", this.totalDebitAmount)
+        console.log("type => ", this.grneralJournalTransactionForm.value.TransactionType)
         this.grneralJournalTransactionForm.controls['GLCodeDropDown'].setValue(
           ''
         );
