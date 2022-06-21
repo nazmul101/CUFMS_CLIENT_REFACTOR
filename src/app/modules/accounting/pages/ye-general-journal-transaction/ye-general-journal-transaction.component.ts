@@ -508,7 +508,7 @@ export class YeGeneralJournalTransactionComponent implements OnInit {
          new ReportKeyValue('TrnTitle',   "BANK"));
     
     }
-    if(fValue.TransactionType==3)
+    else if(fValue.TransactionType==3)
     {
           this.reportModel.Values.push(
          new ReportKeyValue('TrnTitle',   "TRANSFER"));
@@ -521,8 +521,6 @@ export class YeGeneralJournalTransactionComponent implements OnInit {
     this.reportModel.Values.push(
       new ReportKeyValue('VchNo', fValue.VoucherNo)
     );
-
-
 
 
 
