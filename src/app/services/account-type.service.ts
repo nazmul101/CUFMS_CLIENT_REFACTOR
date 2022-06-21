@@ -39,8 +39,8 @@ export class AccountTypeService {
     return this.httpClient.post<ApiResponse>(this.apiAction+"Update", data).pipe(retry(1));
   }
 
-  submit(data:any): Observable<ApiResponse> {
-    return this.httpClient.post<ApiResponse>(this.apiAction+"Submit", data).pipe(retry(1));
+  submit(data:any): Observable<any> {
+    return this.httpClient.post<any>(this.apiAction+"Submit", data).pipe(retry(1));
   }
 
   public updateMiscellaneousAcc() {
