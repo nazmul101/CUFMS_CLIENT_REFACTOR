@@ -60,6 +60,7 @@ export class BenefitWithdrawalComponent implements OnInit, OnDestroy {
   TransactionType: any;
   PrintFlag: any;
   PrintFOptionFlag: any;
+  VoucherNo:any;
 
   constructor(
     private fb: FormBuilder,
@@ -516,6 +517,7 @@ export class BenefitWithdrawalComponent implements OnInit, OnDestroy {
       .SubmitDeposit(fValue)
       .pipe(takeUntil(this.destroy$))
       .subscribe((data) => {
+        this.VoucherNo=data.VoucherNo;
         this.spinner.hide();
         if (!data.Success) {
           alert(data.Message);
@@ -580,7 +582,14 @@ export class BenefitWithdrawalComponent implements OnInit, OnDestroy {
     this.reportModel.Values.push(
       new ReportKeyValue('memName', this.detailsData.MemberName)
     );
-    this.reportModel.Values.push(new ReportKeyValue('vchNo', fValue.VoucherNo));
+    if( this.UserData.AutoVchflag)
+    {
+      this.reportModel.Values.push(new ReportKeyValue('vchNo',this.VoucherNo));
+    }
+    else{
+      this.reportModel.Values.push(new ReportKeyValue('vchNo', fValue.VoucherNo));
+    }
+ 
   }
 
   private setIframe = (x: any) => {

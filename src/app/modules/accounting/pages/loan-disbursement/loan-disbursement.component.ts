@@ -53,6 +53,7 @@ export class LoanDisbursementComponent implements OnInit, OnDestroy {
   public isDisabled: boolean = false;
   public PrintFOptFlag: any;
   public PrintFlag: any;
+  VoucherNo:any;
 
   constructor(
     private fb: FormBuilder,
@@ -72,6 +73,7 @@ export class LoanDisbursementComponent implements OnInit, OnDestroy {
   ngOnInit(): void {
     this.store.pipe(select(getUserInfo)).subscribe((userInfo: UserInfo) => {
       this.UserData = userInfo;
+      console.log("All Store Data--->>>", this.UserData)
     });
     this.initializeForm();
     this.getInputHelp();
@@ -446,6 +448,8 @@ export class LoanDisbursementComponent implements OnInit, OnDestroy {
       .pipe(takeUntil(this.destroy$))
       .subscribe((data) => {
         this.spinner.hide();
+        this.VoucherNo=data.VoucherNo;
+        console.log("data---->",data)
         if (!data.Success) {
           alert(data.Message);
           return;
@@ -500,7 +504,14 @@ export class LoanDisbursementComponent implements OnInit, OnDestroy {
     this.reportModel.Values.push(
       new ReportKeyValue('MemberName', this.detailsData.MemberName)
     );
-    this.reportModel.Values.push(new ReportKeyValue('VchNo', fValue.VoucherNo));
+    if( this.UserData.AutoVchflag)
+    {
+      this.reportModel.Values.push(new ReportKeyValue('VchNo', this.VoucherNo));
+    }
+    else{
+      this.reportModel.Values.push(new ReportKeyValue('VchNo', fValue.VoucherNo));
+    }
+  
     this.reportModel.Values.push(
       new ReportKeyValue('transactionTypeCode', fValue.TransactionTypeCode)
     );

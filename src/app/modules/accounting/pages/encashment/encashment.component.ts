@@ -48,6 +48,7 @@ export class EncashmentComponent implements OnInit {
   displayIFrame = false;
   public Transactions: FormArray;
   imageUrl: string = '';
+  VoucherNo:any;
 
   constructor(
     private fb: FormBuilder,
@@ -454,6 +455,7 @@ export class EncashmentComponent implements OnInit {
       .pipe(takeUntil(this.destroy$))
       .subscribe((data) => {
         this.spinner.hide();
+        this.VoucherNo=data.VoucherNo;
         if (!data.Success) {
           alert(data.Message);
           return;
@@ -522,7 +524,14 @@ export class EncashmentComponent implements OnInit {
     this.reportModel.Values.push(
       new ReportKeyValue('MemberName', this.detailsData.MemberName)
     );
-    this.reportModel.Values.push(new ReportKeyValue('VchNo', fValue.VoucherNo));
+    if(this.UserData.AutoVchflag)
+    {
+      this.reportModel.Values.push(new ReportKeyValue('VchNo', this.VoucherNo));
+    }
+    else{
+      this.reportModel.Values.push(new ReportKeyValue('VchNo', fValue.VoucherNo));
+    }
+
     this.reportModel.Values.push(
       new ReportKeyValue('TransactionTypeCode', fValue.TransactionTypeCode)
     );

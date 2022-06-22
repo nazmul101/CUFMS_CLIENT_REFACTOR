@@ -67,6 +67,7 @@ export class PaymentTransactionWithdrawalComponent
   UserData: UserInfo;
   PrintFlag: any;
   PrintFOptFlag: any;
+  VoucherNo:any;
 
   public Transactions: FormArray;
   imageUrl: string = '';
@@ -466,6 +467,7 @@ export class PaymentTransactionWithdrawalComponent
       .pipe(takeUntil(this.destroy$))
       .subscribe((data) => {
         this.spinner.hide();
+        this.VoucherNo=data.VoucherNo;
         if (!data.Success) {
           alert(data.Message);
           return;
@@ -584,9 +586,18 @@ export class PaymentTransactionWithdrawalComponent
     this.reportModel.Values.push(
       new ReportKeyValue('MemberName', this.detailsData.MemberName)
     );
-    this.reportModel.Values.push(
-      new ReportKeyValue('VchNo', fValue.VoucherOrChqNo)
-    );
+    if(this.UserData.AutoVchflag)
+    {
+      this.reportModel.Values.push(
+        new ReportKeyValue('VchNo',this.VoucherNo)
+      );
+    }
+    else{
+      this.reportModel.Values.push(
+        new ReportKeyValue('VchNo', fValue.VoucherOrChqNo)
+      );
+    }
+
     this.reportModel.Values.push(
       new ReportKeyValue('transactionTypeCode', fValue.TransactionTypeCode)
     );
