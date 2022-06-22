@@ -155,7 +155,7 @@
             <div class="col-md-3">
               <input id="MemColNo" type="text" class="form-control" formControlName="MemColNo" (change)="
               onCollectorChange(editMemberInformationsForm.value.MemColNo)
-                " required (keydown)="onEnterMemColNoHandler($event)" />
+                "  (keydown)="onEnterMemColNoHandler($event)" />
             </div>
             <div class="col-md-5">
               <select class="form-control pt-0" formControlName="MemColCode"
@@ -172,12 +172,12 @@
             <label class="col-md-3 col-form-label">Group:<span class="text-danger">*</span></label>
             <div class="col-md-3">
               <input id="MemRegNoCode" type="text" class="form-control" formControlName="MemRegNoCode" (change)="
-                  onGroupChange(memberApplicationForm.value.MemRegNoCode)
-                " required (keydown)="onEnterMemRegNoCodeHandler($event)" />
+                  onGroupChange(editMemberInformationsForm.value.MemRegNoCode)
+                "  (keydown)="onEnterMemRegNoCodeHandler($event)" />
             </div>
             <div class="col-md-5">
               <select class="form-control pt-0" formControlName="MemRegNo"
-                (change)="onGroupChange(memberApplicationForm.value.MemRegNo)">
+                (change)="onGroupChange(editMemberInformationsForm.value.MemRegNo)">
                 <option value="0">-Select-</option>
                 <option *ngFor="let item of inputHelpData.Regions" [value]="item.Id">
                   {{ item.Description }}

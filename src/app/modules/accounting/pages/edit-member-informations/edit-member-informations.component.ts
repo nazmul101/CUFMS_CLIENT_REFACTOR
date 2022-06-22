@@ -199,6 +199,7 @@ export class EditMemberInformationsComponent implements OnInit {
   }
 
   onGroupChange(value: number): any {
+    console.log("this is value",value);
     new CreateMemberDdlService(
       this.editMemberInformationsForm,
       this.inputHelpData
