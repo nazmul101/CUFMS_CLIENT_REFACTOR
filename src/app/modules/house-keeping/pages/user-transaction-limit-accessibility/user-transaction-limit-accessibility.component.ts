@@ -54,6 +54,10 @@ export class UserTransactionLimitAccessibilityComponent implements OnInit {
     if (e.keyCode != 13) return;
     document.getElementById(`LIdsTrfDebit`).focus();
   }
+  onEnterLIdsTrfDebitHandler(e: KeyboardEvent) {
+    if (e.keyCode != 13) return;
+    document.getElementById(`update`).focus();
+  }
 
   // Get User Information List
   GetUserList = () => {
@@ -131,10 +135,18 @@ export class UserTransactionLimitAccessibilityComponent implements OnInit {
         (x: any) => {
           this.spinner.hide();
           this.transactionControlForm.patchValue({
-            LIdsCashCredit: x.LIdsCashCredit,
-            LIdsCashDebit: x.LIdsCashDebit,
-            LIdsTrfCredit: x.LIdsTrfCredit,
-            LIdsTrfDebit: x.LIdsTrfDebit,
+            LIdsCashCredit: x.LIdsCashCredit.toLocaleString('en-US', {
+              minimumFractionDigits: 2,
+            }),
+            LIdsCashDebit: x.LIdsCashDebit.toLocaleString('en-US', {
+              minimumFractionDigits: 2,
+            }),
+            LIdsTrfCredit: x.LIdsTrfCredit.toLocaleString('en-US', {
+              minimumFractionDigits: 2,
+            }),
+            LIdsTrfDebit: x.LIdsTrfDebit.toLocaleString('en-US', {
+              minimumFractionDigits: 2,
+            }),
           });
         },
         (err) => {
@@ -176,5 +188,30 @@ export class UserTransactionLimitAccessibilityComponent implements OnInit {
     if (event.keyCode != 8 && !pattern.test(inputChar)) {
       event.preventDefault();
     }
+  }
+
+  onCashCreditChange(e){
+    let value = Number(e.target.value);
+    this.transactionControlForm.controls['LIdsCashCredit'].setValue(value.toLocaleString('en-US', {
+      minimumFractionDigits: 2,
+    }));
+  }
+  onCashdeditChange(e){
+    let value = Number(e.target.value);
+    this.transactionControlForm.controls['LIdsCashDebit'].setValue(value.toLocaleString('en-US', {
+      minimumFractionDigits: 2,
+    }));
+  }
+  onTrfCredit(e){
+    let value = Number(e.target.value);
+    this.transactionControlForm.controls['LIdsTrfCredit'].setValue(value.toLocaleString('en-US', {
+      minimumFractionDigits: 2,
+    }));
+  }
+  onTrfDebit(e){
+    let value = Number(e.target.value);
+    this.transactionControlForm.controls['LIdsTrfDebit'].setValue(value.toLocaleString('en-US', {
+      minimumFractionDigits: 2,
+    }));
   }
 }

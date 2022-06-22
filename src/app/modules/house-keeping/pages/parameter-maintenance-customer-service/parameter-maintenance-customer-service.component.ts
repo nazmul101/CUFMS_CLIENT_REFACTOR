@@ -46,7 +46,7 @@ export class ParameterMaintenanceCustomerServiceComponent implements OnInit {
       AccClosingFees: new FormControl(''),
       AccProcFees: new FormControl(''),
       AccProcFlag: new FormControl(''),
-      AccType: new FormControl(''),
+      AccType: new FormControl('0'),
       AccTypeClass: new FormControl(''),
       AccTypeCode: new FormControl(''),
       AnniversaryFlag: new FormControl(''),
@@ -217,7 +217,9 @@ export class ParameterMaintenanceCustomerServiceComponent implements OnInit {
       this.accTypeData.MaxAgeLoanOpen
     );
     this.CustomerServiceForm.controls['MaxPenalAmount'].setValue(
-      this.accTypeData.MaxPenalAmount
+      this.accTypeData.MaxPenalAmount.toLocaleString('en-US', {
+        minimumFractionDigits: 2,
+      })
     );
     this.CustomerServiceForm.controls['MinAgeLoanGuarantee'].setValue(
       this.accTypeData.MinAgeLoanGuarantee
@@ -226,16 +228,22 @@ export class ParameterMaintenanceCustomerServiceComponent implements OnInit {
       this.accTypeData.MinAgeLoanOpen
     );
     this.CustomerServiceForm.controls['MinBalanceAmt'].setValue(
-      this.accTypeData.MinBalanceAmt
+      this.accTypeData.MinBalanceAmt.toLocaleString('en-US', {
+        minimumFractionDigits: 2,
+      })
     );
     this.CustomerServiceForm.controls['MinDepositAmt'].setValue(
-      this.accTypeData.MinDepositAmt
+      this.accTypeData.MinDepositAmt.toLocaleString('en-US', {
+        minimumFractionDigits: 2,
+      })
     );
     this.CustomerServiceForm.controls['NoDouble'].setValue(
       this.accTypeData.NoDouble
     );
     this.CustomerServiceForm.controls['PenalAmount'].setValue(
-      this.accTypeData.PenalAmount
+      this.accTypeData.PenalAmount.toLocaleString('en-US', {
+        minimumFractionDigits: 2,
+      })
     );
     this.CustomerServiceForm.controls['Period'].setValue(
       this.accTypeData.Period
@@ -250,13 +258,19 @@ export class ParameterMaintenanceCustomerServiceComponent implements OnInit {
       this.accTypeData.PrmLoanPenaltyAmtPerc
     );
     this.CustomerServiceForm.controls['PrmMutualAidFixedAmt'].setValue(
-      this.accTypeData.PrmMutualAidFixedAmt
+      this.accTypeData.PrmMutualAidFixedAmt.toLocaleString('en-US', {
+        minimumFractionDigits: 2,
+      })
     );
     this.CustomerServiceForm.controls['PrmMutualAidMaxBalance'].setValue(
-      this.accTypeData.PrmMutualAidMaxBalance
+      this.accTypeData.PrmMutualAidMaxBalance.toLocaleString('en-US', {
+        minimumFractionDigits: 2,
+      })
     );
     this.CustomerServiceForm.controls['PrmMutualAidMinBalance'].setValue(
-      this.accTypeData.PrmMutualAidMinBalance
+      this.accTypeData.PrmMutualAidMinBalance.toLocaleString('en-US', {
+        minimumFractionDigits: 2,
+      })
     );
     this.CustomerServiceForm.controls['ProductCondition'].setValue(
       this.accTypeData.ProductCondition

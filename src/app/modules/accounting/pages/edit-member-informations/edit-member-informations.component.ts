@@ -407,6 +407,10 @@ export class EditMemberInformationsComponent implements OnInit {
   };
 
   updateMember = () => {
+    if(this.editMemberInformationsForm.invalid){
+      alert("Please Filled the required field!")
+      return;
+    }
     var mem = new EditMemberInformationModel();
     if (
       this.editMemberInformationsForm.value.MemApplicationDate.toString()

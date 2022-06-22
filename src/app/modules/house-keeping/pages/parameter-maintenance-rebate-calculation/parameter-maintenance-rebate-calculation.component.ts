@@ -184,7 +184,9 @@ export class ParameterMaintenanceRebateCalculationComponent implements OnInit {
         }
         this.ShowSubmit = false;
         this.RebateCalculationForm.controls['InterestRate'].setValue(
-          x.InterestRate
+          x.InterestRate.toLocaleString('en-US', {
+            minimumFractionDigits: 2,
+          })
         );
         this.RebateCalculationForm.controls['TAPrincipalPercent'].setValue(
           x.TAPrincipalPercent

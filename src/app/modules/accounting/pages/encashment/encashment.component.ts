@@ -352,7 +352,7 @@ export class EncashmentComponent implements OnInit {
         this.detailsData.Transactions = data.Transactions;
         this.ReloadTransactions(data.Transactions);
         setTimeout(
-          () => document.getElementById(`TrnAmount${0}`).focus(),
+          () => document.getElementById(`TrnAmount${2}`).focus(),
           100
         );
       });
@@ -420,6 +420,7 @@ export class EncashmentComponent implements OnInit {
 
   onItemChangeEnterHandler(e: KeyboardEvent, i: number, x: FormGroup) {
     if (e.keyCode != 13) return;
+    document.getElementById(`update`).focus();
     var fValue = this.getFormValue() as EncashmentCreateModel;
     fValue.AccountDetails = this.accountDetailsData;
     var item = x.value as IEncashmentTransactionModel;
@@ -432,14 +433,6 @@ export class EncashmentComponent implements OnInit {
         if (r.Success) {
           this.detailsData.Transactions = r.Transactions;
           this.ReloadTransactions(r.Transactions);
-          if (this.detailsData.Transactions.length - 1 != i) {
-            setTimeout(
-              () => document.getElementById(`TrnAmount${i + 1}`).focus(),
-              10
-            );
-          }else {
-            document.getElementById(`update`).focus();
-          }
         } else {
           alert(r.Message);
         }

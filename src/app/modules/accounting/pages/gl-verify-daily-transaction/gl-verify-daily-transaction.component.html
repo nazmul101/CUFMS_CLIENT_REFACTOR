@@ -40,7 +40,7 @@
 
         <td class="text-center">{{ item.VchNo }}</td>
         <td class="text-center">{{ item.TrnDesc }}</td>
-        <td class="text-center">{{ item.Amount }}</td>
+        <td class="text-center">{{ item.Amount.toLocaleString('en-US', { minimumFractionDigits: 2 }) }}</td>
       </tr>
     </table>
   </div>
@@ -107,7 +107,7 @@
               <tr *ngFor="let item of verifyDataList">
                 <td class="text-center">{{ item.GLAccNo }}</td>
                 <td class="text-center">{{ item.TrnDesc }}</td>
-                <td class="text-center">{{ item.GLAmount }}</td>
+                <td class="text-center">{{ item.GLAmount.toLocaleString('en-US', { minimumFractionDigits: 2 }) }}</td>
               </tr>
             </table>
           </div>
@@ -115,7 +115,7 @@
           <div class="form-row ml-4 pl-3">
             <label>Total Amount:</label>
             <div class="form-group col-md-2 ml-2 mt-0 pt-0">
-              <label> {{ totalAmount }} </label>
+              <label> {{ totalAmount.toLocaleString('en-US', { minimumFractionDigits: 2 })   }} </label>
             </div>
           </div>
         </div>

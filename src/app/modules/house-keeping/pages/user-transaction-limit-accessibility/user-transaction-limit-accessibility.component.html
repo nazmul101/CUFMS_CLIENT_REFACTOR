@@ -43,6 +43,7 @@
           id="LIdsCashCredit"
           formControlName="LIdsCashCredit"
           (keydown)="onEnterLIdsCashCreditHandler($event)"
+          (change)="onCashCreditChange($event)"
         />
       </div>
     </div>
@@ -59,6 +60,7 @@
           id="LIdsCashDebit"
           formControlName="LIdsCashDebit"
           (keydown)="onEnterLIdsCashDebitHandler($event)"
+          (change)="onCashdeditChange($event)"
         />
       </div>
     </div>
@@ -75,6 +77,7 @@
           id="LIdsTrfCredit"
           formControlName="LIdsTrfCredit"
           (keydown)="onEnterLIdsTrfCreditHandler($event)"
+          (change)="onTrfCredit($event)"
         />
       </div>
     </div>
@@ -90,11 +93,14 @@
           class="form-control"
           id="LIdsTrfDebit"
           formControlName="LIdsTrfDebit"
+          (keydown)="onEnterLIdsTrfDebitHandler($event)"
+          (change)="onTrfDebit($event)"
         />
       </div>
     </div>
     <div class="buttons col-md-11">
       <button
+        id="update"
         type="button"
         (click)="UpdateUserTransactionLimit()"
         class="btn btn-success"

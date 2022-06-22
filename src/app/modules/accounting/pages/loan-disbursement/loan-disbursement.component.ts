@@ -147,6 +147,20 @@ export class LoanDisbursementComponent implements OnInit, OnDestroy {
       });
   }
 
+  onApplicationNoEvent(e:KeyboardEvent) {
+    if (e.keyCode != 13) return;
+    if(!this.loanDisbursementForm.value.ApplicationNo){
+      document.getElementById(`MemberNo`).focus();
+    }else{
+      if (!this.UserData?.AutoVchflag) {
+        document.getElementById(`VoucherNo`).focus();
+      } else {
+        document.getElementById(`TransactionTypeCode`).focus();
+      }
+      
+    }
+  }
+
   setApplicationData(): void {
     this.loanDisbursementForm.controls['MemType'].setValue(
       this.detailsData.MemType

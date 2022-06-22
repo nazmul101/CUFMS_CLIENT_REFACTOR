@@ -280,7 +280,7 @@ export class MemberDepositQueryComponent implements OnInit, OnDestroy {
       AccType: [x.AccType],
       AccNo: [x.AccNo],
       TrnAmount: [
-        x.TrnAmount,
+        x.TrnAmount.toLocaleString('en-US', { minimumFractionDigits: 2 }),
       ],
       AccBalance: [
         x.AccBalance.toLocaleString('en-US', { minimumFractionDigits: 2 }),
