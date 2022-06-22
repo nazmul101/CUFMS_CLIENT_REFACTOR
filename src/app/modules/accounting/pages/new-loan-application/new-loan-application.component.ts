@@ -28,6 +28,7 @@ import {
 } from '@angular/router';
 import { getModuleNo } from 'src/app/selector/user.selectors';
 import { select, Store } from '@ngrx/store';
+import { ImageProcessingService } from 'src/app/services/image-processing.service';
 @Component({
   selector: 'app-new-loan-application',
   templateUrl: './new-loan-application.component.html',
@@ -40,6 +41,7 @@ export class NewLoanApplicationComponent implements OnInit, AfterViewChecked {
   newLoanApplication: LoanApplicationCreateModel;
   showModal: boolean = false;
   totalNeed: number;
+  imageUrl: string = '';
   private destroy$: Subject<void> = new Subject<void>();
   constructor(
     private fb: FormBuilder,
@@ -49,7 +51,9 @@ export class NewLoanApplicationComponent implements OnInit, AfterViewChecked {
     private applicationService: LoanApplicationService,
     private newLoanApplicationService: NewLoanApplicationService,
     private route: ActivatedRoute,
-    private router: Router
+    private router: Router,
+    private imageService: ImageProcessingService,
+    
   ) {}
 
   ngAfterViewChecked(): void {
@@ -255,7 +259,9 @@ export class NewLoanApplicationComponent implements OnInit, AfterViewChecked {
       }
       this.totalGuaranty += Number(tot);
       this.loanApplicationForm.controls['TotalGaurantyAmount'].setValue(
-        this.totalGuaranty
+        this.totalGuaranty.toLocaleString('en-US', {
+          minimumFractionDigits: 2,
+        })
       );
       this.loanApplicationForm.value.shareGuarantorInfo.DataShareList =
         data.Data;
@@ -266,7 +272,9 @@ export class NewLoanApplicationComponent implements OnInit, AfterViewChecked {
     } else {
       this.totalGuaranty += Number(data.Data);
       this.loanApplicationForm.controls['TotalGaurantyAmount'].setValue(
-        this.totalGuaranty
+        this.totalGuaranty.toLocaleString('en-US', {
+          minimumFractionDigits: 2,
+        })
       );
     }
   }
@@ -297,5 +305,20 @@ export class NewLoanApplicationComponent implements OnInit, AfterViewChecked {
     } else {
       alert('Please Select Loan A/C Type');
     }
+  }
+
+  ViewImage() {
+    console.log('This is memno', this.applicationService.memType,this.applicationService.memNo);
+    this.spinner.show();
+    this.imageService
+      .GetMemberImages(this.applicationService.memNo, this.applicationService.memType)
+      .pipe(takeUntil(this.destroy$))
+      .subscribe((data) => {
+        this.spinner.hide();
+        this.imageUrl = data.ImagePicture;
+      });
+  }
+  hideImageModal() {
+    this.imageUrl = '';
   }
 }

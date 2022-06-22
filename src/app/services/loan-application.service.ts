@@ -14,6 +14,8 @@ import { FormGroupDirective } from '@angular/forms';
   export class LoanApplicationService {
     HoLoadApplication:string;
     HOLoanABooth: string;
+    memNo: number;
+    memType: number;
 
      
     public dataList = new BehaviorSubject<[]>([]);

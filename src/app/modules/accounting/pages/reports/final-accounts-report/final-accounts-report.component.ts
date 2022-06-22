@@ -389,10 +389,9 @@ export class FinalAccountsReportComponent implements OnInit, OnDestroy {
   };
 
   private setIframe = (x: any) => {
-
     var iFramePath = environment.reportUrl + 'id=' + x.id + '&token=' + x.token;
 
-    window.open(iFramePath,"_blank");
+    window.open(iFramePath, '_blank');
   };
   // Back Button click
   public GoBack = () => {
@@ -489,8 +488,8 @@ export class FinalAccountsReportComponent implements OnInit, OnDestroy {
   getGrid1InfoDetails = () => {
     let rbtOpt = this.FinalAccountsReportForm.controls['rbReportName'].value;
     console.log(rbtOpt);
-    let fdata = this.FinalAccountsReportForm.controls['IssueFromDate'].value;
-    let tdata = this.FinalAccountsReportForm.controls['IssueToDate'].value;
+    let fdata = this.storefDate;
+    let tdata = this.storetDate;
 
     console.log(fdata);
     console.log(tdata);
@@ -583,8 +582,8 @@ export class FinalAccountsReportComponent implements OnInit, OnDestroy {
   getGrid4InfoDetails = (event: any) => {
     let selectedGLAccNo = event.GLAccNo;
     console.log(selectedGLAccNo);
-    let fdata = this.FinalAccountsReportForm.controls['IssueFromDate'].value;
-    let tdata = this.FinalAccountsReportForm.controls['IssueToDate'].value;
+    let fdata = this.storefDate;
+    let tdata = this.storetDate;
 
     console.log(fdata);
     console.log(tdata);

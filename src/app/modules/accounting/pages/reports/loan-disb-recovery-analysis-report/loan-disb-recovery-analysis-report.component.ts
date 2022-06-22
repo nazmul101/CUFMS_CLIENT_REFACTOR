@@ -43,13 +43,11 @@ import { IdDescription } from 'src/app/interfaces/id-description';
   styleUrls: ['./loan-disb-recovery-analysis-report.component.css'],
 })
 export class LoanDisbRecoveryAnalysisReportComponent implements OnInit {
-  public inputHelpData: LoanReceivedReportInputHelp =
-    new LoanReceivedReportInputHelp();
+  public inputHelpData: LoanReceivedReportInputHelp = new LoanReceivedReportInputHelp();
   UserData: UserInfo;
   public accTypeClassData: AccClassDetails = new AccClassDetails();
   private destroy$: Subject<void> = new Subject<void>();
-  public pageLoadModel: MutualAidServiceReportPageLoadModel =
-    new MutualAidServiceReportPageLoadModel();
+  public pageLoadModel: MutualAidServiceReportPageLoadModel = new MutualAidServiceReportPageLoadModel();
   private reportModel: ReportCommonModel = new ReportCommonModel();
   iFrameUrl: SafeResourceUrl;
   displayIFrame = false;
@@ -109,20 +107,19 @@ export class LoanDisbRecoveryAnalysisReportComponent implements OnInit {
       .pipe(first())
       .subscribe((data: any) => {
         this.pageLoadModel = data;
-        this.LoanDisbRecoveryAnalysisForm.controls['IssueFromDate'].setValue(
-          this.pageLoadModel.FromDate
-        );
-        this.LoanDisbRecoveryAnalysisForm.controls['IssueFromDate1'].setValue(
-          this.pageLoadModel.FromDate
-        );
-        this.LoanDisbRecoveryAnalysisForm.controls['IssueToDate1'].setValue(
-          this.pageLoadModel.FromDate
-        );
-        this.storef1Date = this.pageLoadModel.FromDate;
-        this.storefDate = this.pageLoadModel.FromDate;
-        this.storetDate = this.pageLoadModel.FromDate;
+        // this.LoanDisbRecoveryAnalysisForm.controls['IssueFromDate'].setValue(
+        //   this.pageLoadModel.FromDate
+        // );
+        // this.LoanDisbRecoveryAnalysisForm.controls['IssueFromDate1'].setValue(
+        //   this.pageLoadModel.FromDate
+        // );
+        // this.LoanDisbRecoveryAnalysisForm.controls['IssueToDate1'].setValue(
+        //   this.pageLoadModel.FromDate
+        // );
+        // this.storef1Date = this.pageLoadModel.FromDate;
+        // this.storefDate = this.pageLoadModel.FromDate;
+        // this.storetDate = this.pageLoadModel.FromDate;
       });
-
   }
   private getInputHelpData2(): void {
     this.spinner.show();
@@ -131,6 +128,18 @@ export class LoanDisbRecoveryAnalysisReportComponent implements OnInit {
       .pipe(takeUntil(this.destroy$))
       .subscribe((data) => {
         this.inputHelpData = data;
+        this.LoanDisbRecoveryAnalysisForm.controls['IssueFromDate'].setValue(
+          this.inputHelpData.ApplicationDate
+        );
+        this.LoanDisbRecoveryAnalysisForm.controls['IssueFromDate1'].setValue(
+          this.inputHelpData.ApplicationDate
+        );
+        this.LoanDisbRecoveryAnalysisForm.controls['IssueToDate1'].setValue(
+          this.inputHelpData.ApplicationDate
+        );
+        this.storef1Date = this.inputHelpData.ApplicationDate;
+        this.storefDate = this.inputHelpData.ApplicationDate;
+        this.storetDate = this.inputHelpData.ApplicationDate;
         console.log(this.inputHelpData);
 
         this.spinner.hide();
@@ -141,13 +150,13 @@ export class LoanDisbRecoveryAnalysisReportComponent implements OnInit {
     this.LoanAccShow = true;
     this.LoanAccShow2 = false;
     this.LoanDisbRecoveryAnalysisForm.controls['IssueFromDate1'].setValue(
-      this.pageLoadModel.FromDate
+      this.inputHelpData.ApplicationDate
     );
     this.LoanDisbRecoveryAnalysisForm.controls['IssueToDate1'].setValue(
-      this.pageLoadModel.FromDate
+      this.inputHelpData.ApplicationDate
     );
-    this.storef1Date = this.pageLoadModel.FromDate;
-    this.storetDate = this.pageLoadModel.FromDate;
+    this.storef1Date = this.inputHelpData.ApplicationDate;
+    this.storetDate = this.inputHelpData.ApplicationDate;
   }
   AccRbSelect() {
     this.LoanAccShow = false;
@@ -156,7 +165,10 @@ export class LoanDisbRecoveryAnalysisReportComponent implements OnInit {
 
   public getReportToken = () => {
     if (this.selectedItem.length < 1) {
-      this.toastr.warning('No A/c Type Selected!');
+      alert('No A/c Type Selected!');
+      return;
+    } else if (this.selectedItem.length > 5) {
+      alert('You Cannot Select More than 5 AccType!!!');
       return;
     }
     this.spinner.show();
@@ -311,8 +323,9 @@ export class LoanDisbRecoveryAnalysisReportComponent implements OnInit {
   }
 
   onChangeCollectorCode(event: any) {
-    let CollectorCodeId =
-      this.LoanDisbRecoveryAnalysisForm.controls['CollectorCode'].value;
+    let CollectorCodeId = this.LoanDisbRecoveryAnalysisForm.controls[
+      'CollectorCode'
+    ].value;
     console.log(CollectorCodeId);
     if (CollectorCodeId) {
       this.LoanDisbRecoveryAnalysisForm.patchValue({
@@ -342,8 +355,8 @@ export class LoanDisbRecoveryAnalysisReportComponent implements OnInit {
   }
 
   onChangeCollector(event: any) {
-    let CollectorId =
-      this.LoanDisbRecoveryAnalysisForm.controls['Collector'].value;
+    let CollectorId = this.LoanDisbRecoveryAnalysisForm.controls['Collector']
+      .value;
     console.log(CollectorId);
     if (CollectorId) {
       this.LoanDisbRecoveryAnalysisForm.patchValue({

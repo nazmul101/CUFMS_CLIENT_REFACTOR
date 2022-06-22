@@ -199,6 +199,7 @@ export class EditMemberInformationsComponent implements OnInit {
   }
 
   onGroupChange(value: number): any {
+    console.log("this is value",value);
     new CreateMemberDdlService(
       this.editMemberInformationsForm,
       this.inputHelpData
@@ -407,6 +408,10 @@ export class EditMemberInformationsComponent implements OnInit {
   };
 
   updateMember = () => {
+    if(this.editMemberInformationsForm.invalid){
+      alert("Please Filled the required field!")
+      return;
+    }
     var mem = new EditMemberInformationModel();
     if (
       this.editMemberInformationsForm.value.MemApplicationDate.toString()

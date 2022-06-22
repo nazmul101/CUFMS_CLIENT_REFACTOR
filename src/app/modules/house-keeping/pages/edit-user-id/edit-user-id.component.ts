@@ -214,10 +214,18 @@ export class EditUserIdComponent implements OnInit {
       .subscribe(
         (x: any) => {
           this.EditUserForm.patchValue({
-            LIdsCashCredit: x.LIdsCashCredit,
-            LIdsCashDebit: x.LIdsCashDebit,
-            LIdsTrfCredit: x.LIdsTrfCredit,
-            LIdsTrfDebit: x.LIdsTrfDebit,
+            LIdsCashCredit: x.LIdsCashCredit.toLocaleString('en-US', {
+              minimumFractionDigits: 2,
+            }),
+            LIdsCashDebit: x.LIdsCashDebit.toLocaleString('en-US', {
+              minimumFractionDigits: 2,
+            }),
+            LIdsTrfCredit: x.LIdsTrfCredit.toLocaleString('en-US', {
+              minimumFractionDigits: 2,
+            }),
+            LIdsTrfDebit: x.LIdsTrfDebit.toLocaleString('en-US', {
+              minimumFractionDigits: 2,
+            }),
           });
         },
         (err) => {

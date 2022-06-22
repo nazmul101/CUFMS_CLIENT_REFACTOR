@@ -199,52 +199,84 @@ export class ParameterMaintenanceInterestCalculationComponent
             x.PrmSpeIntRate2
           );
           this.InterestCalculationForm.controls['PrmMinBalForInt'].setValue(
-            x.PrmMinBalForInt
+            x.PrmMinBalForInt.toLocaleString('en-US', {
+              minimumFractionDigits: 2,
+            })
           );
           this.InterestCalculationForm.controls['PrmMaxBalForInt'].setValue(
-            x.PrmMaxBalForInt
+            x.PrmMaxBalForInt.toLocaleString('en-US', {
+              minimumFractionDigits: 2,
+            })
           );
           this.InterestCalculationForm.controls['PrmMinIntAmt'].setValue(
-            x.PrmMinIntAmt
+            x.PrmMinIntAmt.toLocaleString('en-US', {
+              minimumFractionDigits: 2,
+            })
           );
           this.InterestCalculationForm.controls['PrmMaxIntAmt'].setValue(
-            x.PrmMaxIntAmt
+            x.PrmMaxIntAmt.toLocaleString('en-US', {
+              minimumFractionDigits: 2,
+            })
           );
           this.InterestCalculationForm.controls['IntRateJul'].setValue(
-            x.IntRateJul
+            x.IntRateJul.toLocaleString('en-US', {
+              minimumFractionDigits: 2,
+            })
           );
           this.InterestCalculationForm.controls['IntRateAug'].setValue(
-            x.IntRateAug
+            x.IntRateAug.toLocaleString('en-US', {
+              minimumFractionDigits: 2,
+            })
           );
           this.InterestCalculationForm.controls['IntRateSep'].setValue(
-            x.IntRateSep
+            x.IntRateSep.toLocaleString('en-US', {
+              minimumFractionDigits: 2,
+            })
           );
           this.InterestCalculationForm.controls['IntRateOct'].setValue(
-            x.IntRateOct
+            x.IntRateOct.toLocaleString('en-US', {
+              minimumFractionDigits: 2,
+            })
           );
           this.InterestCalculationForm.controls['IntRateNov'].setValue(
-            x.IntRateNov
+            x.IntRateNov.toLocaleString('en-US', {
+              minimumFractionDigits: 2,
+            })
           );
           this.InterestCalculationForm.controls['IntRateDec'].setValue(
-            x.IntRateDec
+            x.IntRateDec.toLocaleString('en-US', {
+              minimumFractionDigits: 2,
+            })
           );
           this.InterestCalculationForm.controls['IntRateJan'].setValue(
-            x.IntRateJan
+            x.IntRateJan.toLocaleString('en-US', {
+              minimumFractionDigits: 2,
+            })
           );
           this.InterestCalculationForm.controls['IntRateFeb'].setValue(
-            x.IntRateFeb
+            x.IntRateFeb.toLocaleString('en-US', {
+              minimumFractionDigits: 2,
+            })
           );
           this.InterestCalculationForm.controls['IntRateMar'].setValue(
-            x.IntRateMar
+            x.IntRateMar.toLocaleString('en-US', {
+              minimumFractionDigits: 2,
+            })
           );
           this.InterestCalculationForm.controls['IntRateApr'].setValue(
-            x.IntRateApr
+            x.IntRateApr.toLocaleString('en-US', {
+              minimumFractionDigits: 2,
+            })
           );
           this.InterestCalculationForm.controls['IntRateMay'].setValue(
-            x.IntRateMay
+            x.IntRateMay.toLocaleString('en-US', {
+              minimumFractionDigits: 2,
+            })
           );
           this.InterestCalculationForm.controls['IntRateJun'].setValue(
-            x.IntRateJun
+            x.IntRateJun.toLocaleString('en-US', {
+              minimumFractionDigits: 2,
+            })
           );
           this.InterestCalculationForm.controls['TargetAccType'].setValue(
             x.TargetAccType
