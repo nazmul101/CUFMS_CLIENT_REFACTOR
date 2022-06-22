@@ -36,7 +36,7 @@ export class EditLoanAccountInfoComponent implements OnInit {
   public shareGuaranteeMonth: number;
   public shareGuranteeNo:number;
   public shareAmountNow:number = 0;
-  
+
   EditLoanAccLoadData:EditLoanAccLoadModel = new EditLoanAccLoadModel();
   LoanCalculationEnum: IdDescription[] = [];
   YesNoEnum: IdDescription[] = [];
@@ -92,7 +92,7 @@ export class EditLoanAccountInfoComponent implements OnInit {
       }
     });
   }
-  
+
   onAccountTypeChange(){
     //console.log(event.target.value);
     var val = this.editLoanAccountForm.value.AccountType;
@@ -102,7 +102,7 @@ export class EditLoanAccountInfoComponent implements OnInit {
       let data = {
         MemType:this.MemberNoData.MemType,
         MemNo:this.editLoanAccountForm.value.MemberNo,
-        AccType:this.editLoanAccountForm.value.AccountType, 
+        AccType:this.editLoanAccountForm.value.AccountType,
       }
       this.spinner.show();
       this.editAccountService.setAccTypeData(this.editLoanAccountForm.value.AccountType);
@@ -177,7 +177,7 @@ export class EditLoanAccountInfoComponent implements OnInit {
         var tot = 0;
         for(var i=0;i<x.PropertyGuarantorList.length;i++)
         {
-          tot+=Number(x.PropertyGuarantorList[i].AccAmount);
+          tot+=Number(x.PropertyGuarantorList[i].PrAmount);
         }
         this.applicationService.changeTotalProperty(tot);
         this.propertyDataList.push(x.PropertyGuarantorList);
@@ -230,7 +230,7 @@ export class EditLoanAccountInfoComponent implements OnInit {
     this.AccNoData.FirstInstlDtVisible = this.AccTypeData.FirstInstlDtVisible;
     this.AccNoData.SecondInstlDtVisible = this.AccTypeData.SecondInstlDtVisible;
   }
-  
+
   openDateChange(){
     console.log(this.editLoanAccountForm.value.OpenDate)
     var fv = this.editLoanAccountForm.value;
@@ -299,8 +299,8 @@ export class EditLoanAccountInfoComponent implements OnInit {
       AccountType: this.editLoanAccountForm.value.AccountType,
       GraceFlag: this.AccTypeData.GraceFlag,
       LoanGrace: this.AccTypeData.LoanGrace,
-      DisbDate: this.editLoanAccountForm.value.DisbursementDate, 
-      DepositMode: this.AccTypeData.DepositMode, 
+      DisbDate: this.editLoanAccountForm.value.DisbursementDate,
+      DepositMode: this.AccTypeData.DepositMode,
       WeeklyDays: this.AccTypeData.WeeklyDay,
     }
     this.spinner.show();
@@ -321,8 +321,8 @@ export class EditLoanAccountInfoComponent implements OnInit {
       NoOfInstallment: this.editLoanAccountForm.value.NoOfInstallment,
       GraceFlag: this.AccTypeData.GraceFlag,
       LoanGrace: this.AccTypeData.LoanGrace,
-      DisbDate: this.editLoanAccountForm.value.DisbursementDate, 
-      DepositMode: this.AccTypeData.DepositMode, 
+      DisbDate: this.editLoanAccountForm.value.DisbursementDate,
+      DepositMode: this.AccTypeData.DepositMode,
       WeeklyDays: this.AccTypeData.WeeklyDay,
     }
     this.spinner.show();

@@ -209,8 +209,11 @@ export class AccountTypeMaintenanceComponent implements OnInit, OnDestroy {
 
   public onSubmit() {
     if (confirm('Are you sure you want to Submit information?')) {
-      this.spinner.show();
       var fValue = this.accountTypeForm.value;
+      if(fValue.AccTypeCode.toString().length!=3){
+        alert('Account Type Code should be 3 digit.'); return;
+      }
+      this.spinner.show();
       fValue.AccCertNo=fValue.AccCertNo?1:0;
       fValue.AccDivident=fValue.AccDivident?1:0;
       fValue.AccessT1=fValue.AccessT1?1:0;
