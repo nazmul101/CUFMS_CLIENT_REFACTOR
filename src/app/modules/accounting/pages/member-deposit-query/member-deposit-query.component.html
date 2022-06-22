@@ -101,7 +101,7 @@
                     <input class="form-control" disabled formControlName="GLAccDesc">
                   </div>
                   <div class="col-md-2">
-                    <input id="{{ 'TrnAmount' + i }}" class="form-control" type="number" style="text-align: right;"
+                    <input id="{{ 'TrnAmount' + i }}" class="form-control" type="text" style="text-align: right;"
                       (change)="onItemChange(i, item)" (keydown)="onAmountEnterHandler($event,i,item)" onfocus="this.select()" formControlName="TrnAmount">
                   </div>
                   <div class="col-md-1">
