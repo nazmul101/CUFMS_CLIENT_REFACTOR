@@ -144,7 +144,7 @@ export class DetailListReportComponent implements OnInit {
       alert('No A/c Type Selected!');
       return;
     } else if (this.selectedItem.length > 4) {
-      alert('You Cannot Select Morethan 4 AccType!!!');
+      alert('You Cannot Select More than 4 AccType!!!');
       return;
     }
     this.spinner.show();
