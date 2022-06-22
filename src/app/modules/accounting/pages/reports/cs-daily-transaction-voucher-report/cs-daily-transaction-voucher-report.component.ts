@@ -57,6 +57,8 @@ export class CsDailyTransactionVoucherReportComponent implements OnInit {
   ddlValue: any;
   glCashCode: any;
   vchNo: any;
+  ReportDDLValue:any;
+  ReportDDLName:any;
 
   constructor(
     private spinner: NgxSpinnerService,
@@ -198,6 +200,9 @@ export class CsDailyTransactionVoucherReportComponent implements OnInit {
   //OnchangeFuntionType
 
   onChangeFunctionType() {
+    let selectedCode = this.GetInputHelpData.AllFunctionTypeDropDown.find(x=> x.Id == this.CSTransactionVchForm.value.ChangeFuntionType);
+    this.ReportDDLValue=this.CSTransactionVchForm.controls['ChangeFuntionType'].value;
+    this.ReportDDLName=selectedCode.Description;
     if (this.CSTransactionVchForm.value.ChangeFuntionType == '99') {
       this.showVoucherNo = true;
     } else {
@@ -295,7 +300,7 @@ export class CsDailyTransactionVoucherReportComponent implements OnInit {
       new ReportKeyValue('memName', this.VoucherInfoData.MemName)
     );
     this.reportModel.Values.push(
-      new ReportKeyValue('funTitle', this.VoucherInfoData.FuncTitle)
+      new ReportKeyValue('funTitle',this.ReportDDLName)
     );
     this.reportModel.Values.push(
       new ReportKeyValue('trnTypeTitle', this.VoucherInfoData.TrnTypeTitle)
@@ -347,9 +352,12 @@ export class CsDailyTransactionVoucherReportComponent implements OnInit {
     }
 
     //this.onChangeVchNo();
-    if (!this.onChangeVchNo()) return;
+    if (this.onChangeVchNo())
+    {
+      return;
+    } 
+    else{
     this.spinner.show();
-
     this.displayIFrame = true;
     console.log(this.reportModel);
     this.aService
@@ -364,6 +372,9 @@ export class CsDailyTransactionVoucherReportComponent implements OnInit {
           this.spinner.hide();
         }
       );
+
+    }
+
   };
 
   private setIframe = (x: any) => {
