@@ -53,9 +53,13 @@ export class ParameterMaintenanceLoanSuretyComponent implements OnInit {
           this.LoanSuretyForm.controls['InterestCalculation'].setValue(
             Number(x.InterestCalculation)
           );
-          this.LoanSuretyForm.controls['Penalty'].setValue(Number(x.Penalty));
+          this.LoanSuretyForm.controls['Penalty'].setValue(Number(x.Penalty).toLocaleString('en-US', {
+            minimumFractionDigits: 2,
+          }));
           this.LoanSuretyForm.controls['InterestRate'].setValue(
-            Number(x.InterestRate)
+            Number(x.InterestRate).toLocaleString('en-US', {
+              minimumFractionDigits: 2,
+            })
           );
           this.LoanSuretyForm.controls['SuretyAccType'].setValue(
             Number(x.SuretyAccType)
@@ -98,10 +102,14 @@ export class ParameterMaintenanceLoanSuretyComponent implements OnInit {
         Number(this.LoanSuretyForm.value.InterestCalculation)
       );
       this.LoanSuretyForm.controls['InterestRate'].setValue(
-        Number(this.LoanSuretyForm.value.InterestRate)
+        Number(this.LoanSuretyForm.value.InterestRate).toLocaleString('en-US', {
+          minimumFractionDigits: 2,
+        })
       );
       this.LoanSuretyForm.controls['Penalty'].setValue(
-        Number(this.LoanSuretyForm.value.Penalty)
+        Number(this.LoanSuretyForm.value.Penalty).toLocaleString('en-US', {
+          minimumFractionDigits: 2,
+        })
       );
       this.LoanSuretyForm.controls['SuretyAccType'].setValue(
         Number(this.LoanSuretyForm.value.SuretyAccType)
@@ -117,7 +125,7 @@ export class ParameterMaintenanceLoanSuretyComponent implements OnInit {
             if (x == 1) {
               //this.router.navigate(['housekeeping/']);
               alert('Data Updated Successfully.!');
-              location.reload();
+
             } else {
               this.toastr.error("Error Data didn't updated!", 'Error');
             }
