@@ -18,8 +18,10 @@
                   type="text"
                   class="form-control"
                   (change)="onApplicationChange()"
+                  (keydown)="onApplicationNoEvent($event)"
                   [readonly]="isDisabled"
                   formControlName="ApplicationNo"
+                  appOnlyNumber
                 />
               </div>
               <label class="col-md-2 col-form-label">Application Date:</label>
