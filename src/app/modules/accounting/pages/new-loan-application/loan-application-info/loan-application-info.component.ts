@@ -186,6 +186,8 @@ export class LoanApplicationInfoComponent implements OnInit, OnDestroy {
       .subscribe((data: any) => {
         console.log(data);
         this.loanInfoForm.controls['MemType'].setValue(data.MemType);
+        this.applicationService.memNo = data.MemberNo
+        this.applicationService.memType = data.MemType
         if (!data.Success) {
           alert(data.Message);
         } else {
