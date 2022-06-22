@@ -84,6 +84,7 @@ export class TransactionPayTypeComponent implements OnInit {
       this.showSubmit = true;
       this.showUpdate = false;
     }
+    document.getElementById(`PayTypeCode`).focus();
   }
   selectChangeHandler(event: any){
     let ChangeSelectedOption = (event.target.value);
@@ -108,6 +109,7 @@ export class TransactionPayTypeComponent implements OnInit {
       this.showSubmit = true;
       this.showUpdate = false;
     }
+    document.getElementById(`PayTypeDescription`).focus();
   }
   changeSelectValue(event:any){
     let ChangeSelectedOption = (event.target.value);
@@ -145,7 +147,7 @@ export class TransactionPayTypeComponent implements OnInit {
       this.showSubmit = true;
       this.showUpdate = false;
     }
-    
+    document.getElementById(`PayTypeDescription`).focus();
   }
 
   public getTableReportData(){

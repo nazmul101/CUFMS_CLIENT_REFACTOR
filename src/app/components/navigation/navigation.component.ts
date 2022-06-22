@@ -30,6 +30,7 @@ export class NavigationComponent implements OnInit {
       this.UserData = userInfo
     })
     this.store.pipe(select(UserSelectors.getCommonData)).subscribe((cData: IApplicationCommonModel)=>{
+      console.log("CoomonData->>",cData)
       this.commonData = cData;
     })
   }

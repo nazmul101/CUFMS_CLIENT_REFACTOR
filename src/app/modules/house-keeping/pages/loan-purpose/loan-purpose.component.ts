@@ -87,6 +87,7 @@ export class LoanPurposeComponent implements OnInit {
       }
       console.log(selectedCode);
     }
+    document.getElementById(`LPurposeDescription`).focus();
   };
 
   // LPurposeCode
@@ -111,6 +112,7 @@ export class LoanPurposeComponent implements OnInit {
         selectedCode.LPurposeCode == 0 ? 'Submit' : 'Update';
       console.log(selectedCode);
     }
+    document.getElementById(`LPurposeDescription`).focus();
   }
   //Insert and Update Loan Purpose code maintenance
   saveOrUpdate = () => {
@@ -123,7 +125,7 @@ export class LoanPurposeComponent implements OnInit {
       .subscribe(
         (x: LoanPurposeCode[]) => {
           this.getDataList();
-          alert("Data Saved Succesfully");
+          alert('Data Saved Succesfully');
           this.initializeForm();
           this.spinner.hide();
         },

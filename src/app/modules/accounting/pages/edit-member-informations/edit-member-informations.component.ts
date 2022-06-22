@@ -26,6 +26,7 @@ import { IApplicationCommonModel } from 'src/app/Models/Common.model';
 })
 export class EditMemberInformationsComponent implements OnInit {
   memberInfo: EditMemberInformationModel;
+
   editMemberInformationsForm: FormGroup;
   private destroy$: Subject<void> = new Subject<void>();
   public inputHelpData: MemberApplicationInputHelp = new MemberApplicationInputHelp();
@@ -56,6 +57,7 @@ export class EditMemberInformationsComponent implements OnInit {
 
   ngOnInit(): void {
     this.initializeForm();
+    this.tabularData = false;
     this.spinner.show();
     this.applicationService
       .getInputHelp()
@@ -221,6 +223,7 @@ export class EditMemberInformationsComponent implements OnInit {
   }
 
   getMemberInformation = () => {
+    this.tabularData = false;
     this.spinner.show();
     this.accountingservice
       .getMemberInformation(this.editMemberInformationsForm.value.MemberNo)
@@ -392,6 +395,10 @@ export class EditMemberInformationsComponent implements OnInit {
           this.onBirthDateChange(this.memberInfo.DateOfBirth);
           this.getOldMemberInfo1(this.memberInfo.MemIntroMemNo);
           this.getOldMemberInfo2(this.memberInfo.MemIntroMemNo2);
+          setTimeout(() => {
+            this.getAllInformation();
+          }, 100);
+          
         },
         (err) => {
           this.spinner.hide();
@@ -537,10 +544,13 @@ export class EditMemberInformationsComponent implements OnInit {
     console.log("this is selected code", selectedCode)
     if(selectedCode != null){
       mem.MemRelDesc = selectedCode.Description;
+    }else{
+      mem.MemRelDesc = ""
     }
-    mem.MemRelDesc = ""
+    
     mem.MemColCode = this.editMemberInformationsForm.value.MemColNo;
     console.log('This is member Information', mem);
+   
     this.spinner.show();
     this.accountingservice
       .editMemberInformation(mem)
@@ -553,6 +563,7 @@ export class EditMemberInformationsComponent implements OnInit {
           this.memberName1 = '';
           this.memberName2 = '';
           this.initializeForm();
+          location.reload();
           this.spinner.hide();
         },
         (err) => {
@@ -763,4 +774,9 @@ export class EditMemberInformationsComponent implements OnInit {
       return;
     }
   }
+
+  viewTable(){
+    this.tabularData = true;
+  }
+
 }

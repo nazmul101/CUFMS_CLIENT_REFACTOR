@@ -32,10 +32,10 @@
         <input
           type="text"
           class="form-control"
-          id="CodeNumber"
+          id="Code"
           formControlName="Code"
           name="CodeNumber"
-          (focusout)="onChangeCode($event)"
+          (change)="onChangeCode($event)"
         />
       </div>
       <div class="col-md-5">
@@ -56,7 +56,12 @@
         >Description<span class="text-danger">*</span>:</label
       >
       <div class="col-md-9">
-        <input type="text" formControlName="Description" class="form-control" />
+        <input
+          type="text"
+          id="Description"
+          formControlName="Description"
+          class="form-control"
+        />
       </div>
     </div>
 
@@ -64,7 +69,13 @@
       <button type="button" (click)="saveOrUpdate()" class="btn btn-success">
         {{ submitButtonText }}
       </button>
-      <button (click)="getTableReportData()" class="ml-5 btn btn_1">View</button>
+      <button
+        type="button"
+        (click)="getTableReportData()"
+        class="ml-5 btn btn_1"
+      >
+        View
+      </button>
     </div>
   </form>
 

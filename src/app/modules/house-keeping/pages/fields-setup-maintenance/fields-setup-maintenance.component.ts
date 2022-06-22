@@ -35,8 +35,7 @@ export class FieldsSetupMaintenanceComponent implements OnInit {
   FieldsSetupMaintenanceFormBody: updateFieldsSetupDescriptionBody;
 
   private destroy$: Subject<void> = new Subject<void>();
-  public inputHelpData: FieldsSetupMainInputHelp =
-    new FieldsSetupMainInputHelp();
+  public inputHelpData: FieldsSetupMainInputHelp = new FieldsSetupMainInputHelp();
   public detailsData: FieldsSetupMainViewModel = new FieldsSetupMainViewModel();
   CodeList: FieldsSetupCode2[] = [];
   public CodeDetailsList: FieldsSetupDetailsCode = new FieldsSetupDetailsCode();
@@ -227,13 +226,15 @@ export class FieldsSetupMaintenanceComponent implements OnInit {
       this.FieldsSetupMaintenanceForm.controls['selectedOptionCode'].value == 0
         ? 'Submit'
         : 'Update';
+
+    document.getElementById(`Code`).focus();
   }
 
   onChangeselectedOptionCode(event: any) {
     let flagID = this.FieldsSetupMaintenanceForm.controls['Flag'].value;
     console.log(flagID);
-    let CodeId =
-      this.FieldsSetupMaintenanceForm.controls['selectedOptionCode'].value;
+    let CodeId = this.FieldsSetupMaintenanceForm.controls['selectedOptionCode']
+      .value;
     console.log('CodeId:', CodeId);
 
     if (CodeId) {
@@ -272,6 +273,7 @@ export class FieldsSetupMaintenanceComponent implements OnInit {
     } else {
       this.CodeDetailsList = null;
     }
+    document.getElementById(`Description`).focus();
   }
 
   onChangeCode(event: any) {
@@ -312,5 +314,6 @@ export class FieldsSetupMaintenanceComponent implements OnInit {
     } else {
       this.CodeDetailsList = null;
     }
+    document.getElementById(`Description`).focus();
   }
 }

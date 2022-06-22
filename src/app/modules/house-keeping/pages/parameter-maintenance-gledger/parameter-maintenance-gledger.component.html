@@ -1,7 +1,7 @@
 <app-house-keeping-wrapper>
   <form
     [formGroup]="parameterMaintenanceGLedgerControlForm"
-    class="mx-auto  border col-md-6 main-container"
+    class="mx-auto border col-md-6 main-container"
   >
     <p class="bg-dark title">Parameter Maintenance - General Ledger</p>
 
@@ -14,6 +14,7 @@
           type="text"
           class="form-control"
           formControlName="FinancialMonth"
+          (keydown)="onEnterFinancialMonthHandler($event)"
         />
       </div>
     </div>
@@ -23,7 +24,13 @@
         >GL P/L Code :</label
       >
       <div class="col-sm-7">
-        <input type="text" class="form-control" formControlName="PLCode" />
+        <input
+          type="text"
+          class="form-control"
+          formControlName="PLCode"
+          id="PLCode"
+          (keydown)="onEnterPLCodeHandler($event)"
+        />
       </div>
     </div>
 
@@ -32,12 +39,19 @@
         >Undistributed Last Year P/L Code :</label
       >
       <div class="col-sm-7">
-        <input type="text" class="form-control" formControlName="UDPLCode" />
+        <input
+          type="text"
+          class="form-control"
+          formControlName="UDPLCode"
+          id="UDPLCode"
+        />
       </div>
     </div>
 
     <div class="buttons col-md-12">
-      <button type="button" class="btn btn-success" (click)="onUpdate()">Update</button>
+      <button type="button" class="btn btn-success" (click)="onUpdate()">
+        Update
+      </button>
     </div>
   </form>
 </app-house-keeping-wrapper>

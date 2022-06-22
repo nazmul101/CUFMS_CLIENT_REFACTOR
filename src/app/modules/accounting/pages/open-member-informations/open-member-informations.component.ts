@@ -270,9 +270,11 @@ export class OpenMemberInformationsComponent implements OnInit, OnDestroy {
     ).setMemberType(value);
     if (value == 1) {
       this.mem = true;
+      this.nonmem = false;
       this.intial = false;
     } else if (value == 2) {
       this.nonmem = true;
+      this.mem = false;
       this.intial = false;
     }
     this.getLastMemNO(value);

@@ -17,6 +17,7 @@
           formControlName="gatewayURL"
           name="gatewayURL"
           required
+          (keydown)="onEntergatewayURLHandler($event)"
         />
       </div>
     </div>
@@ -31,6 +32,7 @@
           class="form-control"
           id="senderID"
           required
+          (keydown)="onEntersenderIDHandler($event)"
         />
       </div>
     </div>
@@ -45,6 +47,7 @@
           class="form-control"
           id="apiKey"
           required
+          (keydown)="onEnterapiKeyIDHandler($event)"
         />
       </div>
     </div>
@@ -63,8 +66,22 @@
       </div>
     </div>
     <div class="buttons">
-      <button type="button" class="btn btn-success" (click)="save()" *ngIf="buttontextsubmit">Submit</button>
-      <button type="button" class="btn btn-success" (click)="update()" *ngIf="buttontextupdate">Update</button>
+      <button
+        type="button"
+        class="btn btn-success"
+        (click)="save()"
+        *ngIf="buttontextsubmit"
+      >
+        Submit
+      </button>
+      <button
+        type="button"
+        class="btn btn-success"
+        (click)="update()"
+        *ngIf="buttontextupdate"
+      >
+        Update
+      </button>
     </div>
   </form>
 </app-house-keeping-wrapper>
