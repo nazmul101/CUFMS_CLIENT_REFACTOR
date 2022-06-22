@@ -78,8 +78,23 @@ export class ReverseChequeBookComponent implements OnInit {
   // Change Select Value
 
   changeSelectValue = (e) => {
-    this.getCgequeBookGridInfo();
+    if(!this.ChequeBookReverseForm.value.AccType) return;
+    this.GetAccNo(e.target.value);
+    console.log("this is chek", this.check)
+    setTimeout(() => {
+      if (this.check != 1) {
+        this.getCgequeBookGridInfo();
+      } else if ((this.check = 1)) {
+        alert('Account not found');
+        this.gridCheck = false;
+        location.reload();
+        return;
+      } else {
+        return;
+      }
+    }, 100);
     if (e.target.value) {
+      console.log("this is log", e.target.value)
       let selectedCode = this.dataList.find(
         (x) => x.AccTypeCode == this.ChequeBookReverseForm.get('AccType').value
       );
@@ -87,7 +102,7 @@ export class ReverseChequeBookComponent implements OnInit {
         this.ChequeBookReverseForm.patchValue({
           selectedOptionCode: selectedCode.AccTypeCode,
         });
-        this.GetAccNo();
+     
         this.selectedCode = selectedCode.AccTypeCode;
       } else {
         this.ChequeBookReverseForm.patchValue({
@@ -101,8 +116,9 @@ export class ReverseChequeBookComponent implements OnInit {
 
   // Select handler
 
-  selectChangeHandler(event: any) {
-    this.GetAccNo();
+  selectChangeHandler(event) {
+    this.GetAccNo(event.target.value);
+    console.log("this is chek", this.check)
     setTimeout(() => {
       if (this.check != 1) {
         this.getCgequeBookGridInfo();
@@ -117,6 +133,7 @@ export class ReverseChequeBookComponent implements OnInit {
     }, 100);
 
     let ChangeSelectedOption = event.target.value;
+    console.log("this is log", ChangeSelectedOption)
     if (ChangeSelectedOption) {
       let selectedCode = this.dataList.find(
         (x) => x.AccTypeCode == ChangeSelectedOption
@@ -159,13 +176,14 @@ export class ReverseChequeBookComponent implements OnInit {
       );
   };
 
-  GetAccNo = () => {
+  GetAccNo = (value:any) => {
     let data = {
-      AccTypeCode: this.ChequeBookReverseForm.value.selectedOptionCode,
+      AccTypeCode:value,
       MemNo: this.memInfo[0].MemNo,
       MemNum: this.memInfo[0].MemNum,
       MemType: this.memInfo[0].MemType,
     };
+    console.log("this is value", value)
     this.spinner.show();
     this.accountingService
       .AccTypeChanged(data)
@@ -177,7 +195,6 @@ export class ReverseChequeBookComponent implements OnInit {
           console.log('This is x', x);
           if (x.AccNo != null) {
             this.ChequeBookReverseForm.controls['AccNo'].setValue(x.AccNo);
-            console.log('This is if block');
           } else {
             console.log('This is else');
             this.check = 1;
