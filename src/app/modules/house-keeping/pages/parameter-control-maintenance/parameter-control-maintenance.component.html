@@ -13,11 +13,15 @@
           id="AccClass"
           formControlName="AccountTypeClass"
           name="AccClass"
-          (focusout)="changeSelectValue($event)"
+          (change)="changeSelectValue($event)"
         />
       </div>
       <div class="form-group col-md-4">
-        <select formControlName="selectedOptionCode" class="form-control pt-0" (change)="selectChangeHandler($event)">
+        <select
+          formControlName="selectedOptionCode"
+          class="form-control pt-0"
+          (change)="selectChangeHandler($event)"
+        >
           <option value="0">-Select-</option>
           <option *ngFor="let item of dataList" [value]="item.AccountTypeClass">
             {{ item.ClassDescription }}
@@ -37,11 +41,20 @@
       <tr *ngFor="let item of infoList">
         <td class="text-center">{{ item.RecordCode }}</td>
         <td>{{ item.Description }}</td>
-        <td class="text-center"><Input type="checkbox"  class="checkBtnSize" [checked]="item.RecordFlag" (change)="RecordFlagCheckHandler(item)" /></td>
+        <td class="text-center">
+          <Input
+            type="checkbox"
+            class="checkBtnSize"
+            [checked]="item.RecordFlag"
+            (change)="RecordFlagCheckHandler(item)"
+          />
+        </td>
       </tr>
     </table>
   </div>
-  <div class="col-md-7  buttons mt-3">
-    <button type="button" class="btn btn-success" (click)="updateHandler()">{{submitButtonText}}</button>
+  <div class="col-md-7 buttons mt-3">
+    <button type="button" class="btn btn-success" (click)="updateHandler()">
+      {{ submitButtonText }}
+    </button>
   </div>
 </app-house-keeping-wrapper>

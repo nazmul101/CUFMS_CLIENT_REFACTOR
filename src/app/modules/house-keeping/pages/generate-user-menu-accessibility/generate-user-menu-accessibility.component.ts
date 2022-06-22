@@ -110,7 +110,7 @@ export class GenerateUserMenuAccessibilityComponent implements OnInit {
     document.getElementById(`selectedModule`).focus();
   };
 
-  onEnterIDNoHandler(e: KeyboardEvent){
+  onEnterIDNoHandler(e: KeyboardEvent) {
     if (e.keyCode != 13) return;
     document.getElementById(`selectedModule`).focus();
   }
@@ -129,6 +129,7 @@ export class GenerateUserMenuAccessibilityComponent implements OnInit {
       this.selectedCode = selectedCode.IdsNo;
       this.GetModulesByUserId(this.selectedCode);
     }
+    document.getElementById(`selectedModule`).focus();
   }
 
   // Get module list by Id

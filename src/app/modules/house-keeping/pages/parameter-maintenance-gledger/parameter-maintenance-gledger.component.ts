@@ -16,8 +16,7 @@ import { ParameterMainGLedgerService } from 'src/app/services/parameter-maintena
 })
 export class ParameterMaintenanceGledgerComponent implements OnInit {
   private destroy$: Subject<void> = new Subject<void>();
-  public inputHelpData: ParameterMainGLedgerInputHelp =
-    new ParameterMainGLedgerInputHelp();
+  public inputHelpData: ParameterMainGLedgerInputHelp = new ParameterMainGLedgerInputHelp();
   parameterMaintenanceGLedgerControlForm: FormGroup;
 
   constructor(
@@ -45,6 +44,16 @@ export class ParameterMaintenanceGledgerComponent implements OnInit {
       PLCode: new FormControl('0'),
       UDPLCode: new FormControl('0'),
     });
+  }
+
+  //enter key events
+  onEnterFinancialMonthHandler(e: KeyboardEvent) {
+    if (e.keyCode != 13) return;
+    document.getElementById(`PLCode`).focus();
+  }
+  onEnterPLCodeHandler(e: KeyboardEvent) {
+    if (e.keyCode != 13) return;
+    document.getElementById(`UDPLCode`).focus();
   }
 
   public onUpdate() {

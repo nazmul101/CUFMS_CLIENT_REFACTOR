@@ -41,6 +41,20 @@ export class UserTransactionLimitAccessibilityComponent implements OnInit {
     });
   }
 
+  //enter key events
+  onEnterLIdsCashCreditHandler(e: KeyboardEvent) {
+    if (e.keyCode != 13) return;
+    document.getElementById(`LIdsCashDebit`).focus();
+  }
+  onEnterLIdsCashDebitHandler(e: KeyboardEvent) {
+    if (e.keyCode != 13) return;
+    document.getElementById(`LIdsTrfCredit`).focus();
+  }
+  onEnterLIdsTrfCreditHandler(e: KeyboardEvent) {
+    if (e.keyCode != 13) return;
+    document.getElementById(`LIdsTrfDebit`).focus();
+  }
+
   // Get User Information List
   GetUserList = () => {
     this.spinner.show();
@@ -79,6 +93,7 @@ export class UserTransactionLimitAccessibilityComponent implements OnInit {
       }
       console.log(selectedCode);
     }
+    document.getElementById(`LIdsCashCredit`).focus();
   };
 
   // Select Change Handler
@@ -102,6 +117,7 @@ export class UserTransactionLimitAccessibilityComponent implements OnInit {
       }
     }
     console.log(this.selectedCode);
+    document.getElementById(`LIdsCashCredit`).focus();
   }
 
   // Get Infromation by UserID

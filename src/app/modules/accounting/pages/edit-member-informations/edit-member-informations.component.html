@@ -155,7 +155,7 @@
             <div class="col-md-3">
               <input id="MemColNo" type="text" class="form-control" formControlName="MemColNo" (change)="
               onCollectorChange(editMemberInformationsForm.value.MemColNo)
-                " required (keydown)="onEnterGHandler($event)" />
+                " required (keydown)="onEnterMemColNoHandler($event)" />
             </div>
             <div class="col-md-5">
               <select class="form-control pt-0" formControlName="MemColCode"
@@ -173,7 +173,7 @@
             <div class="col-md-3">
               <input id="MemRegNoCode" type="text" class="form-control" formControlName="MemRegNoCode" (change)="
                   onGroupChange(memberApplicationForm.value.MemRegNoCode)
-                " required (keydown)="onEnterGHandler($event)" />
+                " required (keydown)="onEnterMemRegNoCodeHandler($event)" />
             </div>
             <div class="col-md-5">
               <select class="form-control pt-0" formControlName="MemRegNo"

@@ -645,6 +645,22 @@ export class YeGeneralJournalTransactionComponent implements OnInit {
     } else {
       this.reportModel.Values.push(new ReportKeyValue('TrnTitle', ' '));
     }
+  
+   if(fValue.TransactionType==3)
+    {
+          this.reportModel.Values.push(
+         new ReportKeyValue('TrnTitle',   "TRANSFER"));
+    }
+    else
+    {
+      this.reportModel.Values.push(
+        new ReportKeyValue('TrnTitle',   " "));
+    }
+    this.reportModel.Values.push(
+      new ReportKeyValue('VchNo', fValue.VoucherNo)
+    );
+
+
     this.reportModel.Values.push(new ReportKeyValue('VchNo', fValue.VoucherNo));
 
     console.log(this.reportModel.Values);

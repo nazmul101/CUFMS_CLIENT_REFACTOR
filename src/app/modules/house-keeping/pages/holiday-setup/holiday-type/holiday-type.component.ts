@@ -75,6 +75,7 @@ export class HolidayTypeComponent implements OnInit, OnDestroy {
     );
     this.setupForm.controls['HolTypeDescription'].setValue(item.Description);
     this.submitButtonText = item != null ? 'Update' : 'Save';
+    document.getElementById(`HolTypeDescription`).focus();
   }
 
   SaveOrUpdate(): void {

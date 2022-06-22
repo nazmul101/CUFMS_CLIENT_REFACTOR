@@ -10,7 +10,7 @@
       <div class="form-group col-md-3">
         <input
           type="text"
-          (focusout)="changeSelectValue($event)"
+          (change)="changeSelectValue($event)"
           class="form-control"
           id="professionCode"
           formControlName="DesignationCode"
@@ -23,7 +23,7 @@
           (change)="selectChangeHandler($event)"
           class="form-control pt-0"
         >
-        <option value="0">-Select-</option>
+          <option value="0">-Select-</option>
           <option *ngFor="let item of dataList" [value]="item.DesignationCode">
             {{ item.DesignationDescription }}
           </option>
@@ -31,14 +31,15 @@
       </div>
     </div>
     <div class="form-row">
-      <label for="inputDesc" class="col-md-3">Description:<span class="text-danger">*</span></label
+      <label for="inputDesc" class="col-md-3"
+        >Description:<span class="text-danger">*</span></label
       >
       <div class="form-group col-md-7">
         <input
           type="text"
           formControlName="DesignationDescription"
           class="form-control desc-input"
-          id="inputDesc"
+          id="DesignationDescription"
         />
         <div
           *ngIf="
@@ -55,7 +56,11 @@
       <button type="button" (click)="saveOrUpdate()" class="btn btn-success">
         {{ submitButtonText }}
       </button>
-      <button (click)="getTableReportData()" class="ml-5 btn btn_1">
+      <button
+        type="button"
+        (click)="getTableReportData()"
+        class="ml-5 btn btn_1"
+      >
         View
       </button>
     </div>

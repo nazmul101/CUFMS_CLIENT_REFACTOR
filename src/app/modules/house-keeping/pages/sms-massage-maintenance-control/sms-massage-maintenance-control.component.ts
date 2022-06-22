@@ -25,10 +25,8 @@ export class SmsMassageMaintenanceControlComponent implements OnInit {
   private destroy$: Subject<void> = new Subject<void>();
   dataList = [];
   SmsDdlForm: FormGroup;
-  GetInputHelpData: SmsMessageMaintenancePageLoadModel =
-    new SmsMessageMaintenancePageLoadModel();
-  GetTextBoxData: SmsMessageMaintenanceTextDataModel =
-    new SmsMessageMaintenanceTextDataModel();
+  GetInputHelpData: SmsMessageMaintenancePageLoadModel = new SmsMessageMaintenancePageLoadModel();
+  GetTextBoxData: SmsMessageMaintenanceTextDataModel = new SmsMessageMaintenanceTextDataModel();
   selectedCode: any = null;
   allModuleList: Module[] = [];
   smsData: any;
@@ -127,6 +125,7 @@ export class SmsMassageMaintenanceControlComponent implements OnInit {
           this.text3Status = false;
         }
       });
+    document.getElementById(`textMessage1`).focus();
   }
 
   public getInputHelpData() {
@@ -174,5 +173,14 @@ export class SmsMassageMaintenanceControlComponent implements OnInit {
           }
         });
     }
+  }
+  //enter key events
+  onEntertextMessage1Handler(e: KeyboardEvent) {
+    if (e.keyCode != 13) return;
+    document.getElementById(`TextMessage4`).focus();
+  }
+  onEnterTextMessage2Handler(e: KeyboardEvent) {
+    if (e.keyCode != 13) return;
+    document.getElementById(`TextMessage5`).focus();
   }
 }

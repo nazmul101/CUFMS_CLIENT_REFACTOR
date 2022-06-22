@@ -22,11 +22,9 @@ import { SlabMaintainLoanComponent } from '../slab-maintain/slab-maintain-loan/s
 })
 export class ParameterMaintenanceCustomerServiceComponent implements OnInit {
   dataList: ParameterMaintenanceCustomerServiceDataTypeModel[] = [];
-  accTypeData: ParameterMaintenanceCustomerServiceGetDataTypeModel =
-    new ParameterMaintenanceCustomerServiceGetDataTypeModel();
+  accTypeData: ParameterMaintenanceCustomerServiceGetDataTypeModel = new ParameterMaintenanceCustomerServiceGetDataTypeModel();
   CustomerServiceForm: FormGroup;
-  enumData: ParameterMaintenanceCustomerServiceEnumModel =
-    new ParameterMaintenanceCustomerServiceEnumModel();
+  enumData: ParameterMaintenanceCustomerServiceEnumModel = new ParameterMaintenanceCustomerServiceEnumModel();
 
   constructor(
     private houseKeepingService: HouseKeepingService,
@@ -136,6 +134,7 @@ export class ParameterMaintenanceCustomerServiceComponent implements OnInit {
         (x: any) => {
           this.spinner.hide();
           this.accTypeData = x;
+          console.log('this is acctype data:', this.accTypeData);
           this.setSelectValues(event.target.value);
         },
         (err) => {

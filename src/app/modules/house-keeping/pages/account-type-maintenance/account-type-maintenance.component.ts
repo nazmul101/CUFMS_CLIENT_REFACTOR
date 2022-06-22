@@ -256,4 +256,13 @@ export class AccountTypeMaintenanceComponent implements OnInit, OnDestroy {
     this.destroy$.next();
     this.destroy$.complete();
   }
+  //enter key events
+  onEnterAccTypeDescriptionHandler(e: KeyboardEvent) {
+    if (e.keyCode != 13) return;
+    document.getElementById(`AccTypeShortDescription`).focus();
+  }
+  onEnterAccTypeShortDescriptionHandler(e: KeyboardEvent) {
+    if (e.keyCode != 13) return;
+    document.getElementById(`AccDepRoundingBy`).focus();
+  }
 }
