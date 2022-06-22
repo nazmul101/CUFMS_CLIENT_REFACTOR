@@ -7,14 +7,25 @@
   border: 0;
 }
 
+.holds-the-iframe {
+  background: url(src\assets\images\loader.gif) top center no-repeat;
+}
+
 .title {
   background: #6c757d !important;
   color: #fff;
   font-weight: 600;
   padding: 2px;
 }
+
 input {
   box-shadow: none !important;
+}
+
+input[type="radio"] {
+  box-sizing: border-box;
+  padding: 0;
+  margin-top: 1rem;
 }
 
 .desc-input {
@@ -22,12 +33,11 @@ input {
 }
 
 .buttons {
-  margin-left: 330px;
-  margin-bottom: 10px;
+  margin-left: 332px;
 }
 
 .btn {
-  padding: 4px 30px !important;
+  padding: 4px 38px !important;
   transition: 0.7s ease-in;
   /* background: #0069aa; */
   color: #fff;
@@ -45,14 +55,16 @@ input {
 }
 
 .set-height {
-  height: 310px;
+  height: 4400px;
   overflow-x: auto;
+  padding: 0px !important;
 }
 
 #Data td,
 #Data th {
   border: 1px solid #ddd;
   padding: 8px;
+  text-align: center;
 }
 
 #Data tr:nth-child(even) {
@@ -64,8 +76,8 @@ input {
 }
 
 #Data th {
-  padding-top: 12px;
-  padding-bottom: 12px;
+  padding-top: 2px;
+  padding-bottom: 2px;
   text-align: left;
   background-color: #0069aa;
   color: white;
