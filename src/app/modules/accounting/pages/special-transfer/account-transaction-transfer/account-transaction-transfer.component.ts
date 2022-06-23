@@ -29,6 +29,7 @@ export class AccountTransactionTransferComponent implements OnInit {
   toAccBalance: number = -1;
   toCtrlAccStatus: number = -1;
 
+
   constructor(
     private spinner: NgxSpinnerService,
     private toaster: ToastrService,
@@ -248,5 +249,34 @@ export class AccountTransactionTransferComponent implements OnInit {
           this.toCtrlAccStatus = x.CtrlAccStatus;
         });
     }
+  }
+
+  transfer(){
+    if(this.accountTransferTrnForm.invalid){
+      alert('Please Fill the Required field')
+    }
+    var fvalue = this.accountTransferTrnForm.value;
+    let data = {
+      FromAccNo: fvalue.AccountNoFrom,
+      ToMemType: fvalue.MemberNoTo,
+      ToMemNo: this.toMemType, 
+      ToAccType: fvalue.AccountTypeTo,
+      ToAccNo: fvalue.AccountNoTo,
+      TransactionDate: fvalue.TransactionDate,
+      VoucherNo: fvalue.VoucherNo
+    }
+    console.log("this is data", data);
+    this.transferService
+    .Transfer(data)
+    .pipe(first())
+    .subscribe((x: any) => {
+      if(x.Success){
+        alert(x.Message)
+        this.initializeForm();
+      }else{
+        alert("Something Went Wrong")
+      }
+    });
+
   }
 }
