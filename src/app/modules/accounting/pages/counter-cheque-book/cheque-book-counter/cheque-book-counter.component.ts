@@ -8,6 +8,7 @@ import { MemberApplicationService } from 'src/app/services/member-application.se
 import { MemberApplicationInputHelp } from '../../../models/member-application.model';
 import { AccountingService } from '../../../services/accounting.service';
 import { ToastrService } from 'ngx-toastr';
+import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
 
 @Component({
   selector: 'app-cheque-book-counter',
@@ -21,14 +22,16 @@ export class ChequeBookCounterComponent implements OnInit {
   private destroy$: Subject<void> = new Subject<void>();
   chequeDetails = [];
   displayTabularData: boolean = false;
-  public inputHelpData: MemberApplicationInputHelp = new MemberApplicationInputHelp();
+  public inputHelpData: MemberApplicationInputHelp =
+    new MemberApplicationInputHelp();
 
   constructor(
     private accountingService: AccountingService,
     private applicationService: MemberApplicationService,
     private spinner: NgxSpinnerService,
-    private toastr: ToastrService // public activeModal: NgbActiveModal,
-  ) {}
+    private toastr: ToastrService
+  ) // public activeModal: NgbActiveModal,
+  {}
 
   ngOnInit(): void {
     this.initializeForm();
@@ -97,7 +100,6 @@ export class ChequeBookCounterComponent implements OnInit {
 
   public getTableReportData() {
     this.displayTabularData = true;
-    
   }
 
   begNoChanged = () => {

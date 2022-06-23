@@ -3,9 +3,9 @@ import { IdDescription } from 'src/app/interfaces/id-description';
 export class DepositQueryInputHelp {
   UserCashCode?: string;
   AccountTypeList: IdDescription[];
-  ShowOldAccNo:boolean;
-  PrintFOptFlag:any;
-  PrintFlag:any;
+  ShowOldAccNo: boolean;
+  PrintFOptFlag: any;
+  PrintFlag: any;
 }
 
 export class DepositQueryDataModel {
@@ -58,6 +58,8 @@ export interface DepositQueryCreateModel {
   MemberNo?: string;
   VoucherNo?: string;
   MemType?: number;
+  MemRegNo?: number;
+  MemSubRegNo?: number;
   AccTypeClass?: number;
   AccProductGLCode?: number;
   TotalAmount?: number;
