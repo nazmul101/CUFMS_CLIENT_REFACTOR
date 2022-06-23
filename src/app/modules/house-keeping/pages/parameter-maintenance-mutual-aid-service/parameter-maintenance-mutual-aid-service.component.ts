@@ -91,6 +91,7 @@ export class ParameterMaintenanceMutualAidServiceComponent implements OnInit {
     }
   }
   selectChangeHandler(event: any) {
+    console.log('value', event.target.value);
     this.houseKeepingService
       .MutualAidServiceAccTypeTextChange(event.target.value)
       .pipe(first())
