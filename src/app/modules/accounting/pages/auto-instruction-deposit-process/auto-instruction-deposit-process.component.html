@@ -26,7 +26,7 @@
       <div class="buttons col-md-11">
         <button *ngIf="accInfoList.ShowCalculateButton" type="button" class="btn btn-success" (click)="CalculateInstructionDepositList()">Calculate</button>
         <button type="button" class="btn btn-info" (click)="VerifyCalculateInstructionDepositList()">Verify Calculation</button>
-        <button *ngIf="InstructionDepositList.length != 0 " type="button" class="btn btn-warning" (click)="PostDepositList()">Post</button>
+        <button *ngIf="InstructionDepositList.length != 0 " type="button" class="btn btn-primary" (click)="PostDepositList()">Post</button>
         <button *ngIf="accInfoList.ShowReverseButton" type="button" class="btn btn-danger" (click)="ReverseDepositList()">Reverse</button>
         <button type="button" class="btn btn-primary" (click)="setParameter2()">Print</button>
 

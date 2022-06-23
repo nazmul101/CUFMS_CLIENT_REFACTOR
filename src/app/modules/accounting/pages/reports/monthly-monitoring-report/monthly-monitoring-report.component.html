@@ -65,7 +65,7 @@
                 <td class="text-center">{{item.Id}}</td>
                 <td class="text-center">{{item.Perticulars}}</td>
                 <td class="text-center">{{item.Numbers}}</td>
-                <td class="text-center">{{item.Amount}}</td>
+                <td class="text-center">{{item.Amount.toLocaleString('en-US', { minimumFractionDigits: 2 })}}</td>
                 <td class="text-center" *ngIf="previewSubHeadList.length==0">
                   <button class="mt-2 btn btn-success mb-2" (click)="getSubHeadData(item.SLNO)"> Select </button>
                 </td>
@@ -88,7 +88,7 @@
                 <td class="text-center">{{item.Id}}</td>
                 <td class="text-center">{{item.Perticulars}}</td>
                 <td class="text-center">{{item.Numbers}}</td>
-                <td class="text-center">{{item.Amount}}</td>
+                <td class="text-center">{{item.Amount.toLocaleString('en-US', { minimumFractionDigits: 2 })}}</td>
                 <td class="text-center" *ngIf="finalSubModelData.GvDtlHeader.length==0 && finalSubModelData.GvDtlHeader1.length==0 && finalSubModelData.GvDtlHeader2.length==0 && finalSubModelData.GvDtlHeader3.length==0 && finalSubModelData.GvDtlHeader4.length==0">
                   <button class="mt-2 btn btn-success mb-2" (click)="setFullHeadData(item)"> Select </button>
                 </td>
@@ -110,7 +110,7 @@
                 <td class="text-center">{{item.MemNo}}</td>
                 <td class="text-center">{{item.MemName}}</td>
                 <td class="text-center">{{item.AccNo}}</td>
-                <td class="text-center">{{item.Amount}}</td>
+                <td class="text-center">{{item.Amount.toLocaleString('en-US', { minimumFractionDigits: 2 })}}</td>
             </tr>
           </table>
         </div>
@@ -128,10 +128,10 @@
             <tr *ngFor="let item of finalSubModelData.GvDtlHeader1">
                 <td class="text-center">{{item.Id}}</td>
                 <td class="text-center">{{item.GLAccNo}}</td>
-                <td class="text-center">{{item.GLAccName}}</td>
+                <td>{{item.GLAccName}}</td>
                 <td class="text-center">{{item.VchNo}}</td>
                 <td class="text-center">{{item.TrnDate}}</td>
-                <td class="text-center">{{item.Amount}}</td>
+                <td class="text-center">{{item.Amount.toLocaleString('en-US', { minimumFractionDigits: 2 })}}</td>
             </tr>
           </table>
         </div>
@@ -151,8 +151,8 @@
                 <td class="text-center">{{item.MemNo}}</td>
                 <td class="text-center">{{item.MemName}}</td>
                 <td class="text-center">{{item.AccNo}}</td>
-                <td class="text-center">{{item.Amount}}</td>
-                <td class="text-center">{{item.Amount1}}</td>
+                <td class="text-center">{{item.Amount.toLocaleString('en-US', { minimumFractionDigits: 2 })}}</td>
+                <td class="text-center">{{item.Amount1.toLocaleString('en-US', { minimumFractionDigits: 2 })}}</td>
             </tr>
           </table>
         </div>
@@ -171,7 +171,7 @@
                 <td class="text-center">{{item.MemNo}}</td>
                 <td class="text-center">{{item.MemName}}</td>
                 <td class="text-center">{{item.AccNo}}</td>
-                <td class="text-center">{{item.Amount}}</td>
+                <td class="text-center">{{item.Amount.toLocaleString('en-US', { minimumFractionDigits: 2 })}}</td>
             </tr>
           </table>
         </div>
@@ -194,7 +194,7 @@
               <td class="text-center">{{item.AccNo}}</td>
               <td class="text-center">{{item.TrnDate}}</td>
               <td class="text-center">{{item.DueNos}}</td>
-              <td class="text-center">{{item.Amount}}</td>
+              <td class="text-center">{{item.Amount.toLocaleString('en-US', { minimumFractionDigits: 2 })}}</td>
             </tr>
           </table>
         </div>
