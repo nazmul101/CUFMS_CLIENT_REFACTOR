@@ -326,7 +326,7 @@ export class ParameterMaintenanceDividendCalculationComponent
     if (this.DividendCalculationForm.value.AccType == 0) {
       alert('Please Select Account Type!');
     } else {
-      if (confirm('Are you you want to submit information?')) {
+      if (confirm('Are you you want to update information?')) {
         this.inputData.AccType = this.DividendCalculationForm.value.AccType;
         this.inputData.PrmCalMethod = Number(
           this.DividendCalculationForm.value.rbIntCalMethod
@@ -390,7 +390,7 @@ export class ParameterMaintenanceDividendCalculationComponent
         this.inputData.PrmSpeIntRate1 = this.loadData.PrmSpeIntRate1;
         this.inputData.PrmSpeIntRate2 = this.loadData.PrmSpeIntRate2;
         this.houseKeepingService
-          .InsertInterestCalculationData(this.inputData)
+          .UpdateInterestCalculationData(this.inputData)
           .pipe(first())
           .subscribe(
             (x: any) => {
