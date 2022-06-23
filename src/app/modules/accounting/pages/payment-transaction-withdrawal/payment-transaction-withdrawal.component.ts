@@ -67,7 +67,7 @@ export class PaymentTransactionWithdrawalComponent
   UserData: UserInfo;
   PrintFlag: any;
   PrintFOptFlag: any;
-  VoucherNo:any;
+  VoucherNo: any;
 
   public Transactions: FormArray;
   imageUrl: string = '';
@@ -467,7 +467,7 @@ export class PaymentTransactionWithdrawalComponent
       .pipe(takeUntil(this.destroy$))
       .subscribe((data) => {
         this.spinner.hide();
-        this.VoucherNo=data.VoucherNo;
+        this.VoucherNo = data.VoucherNo;
         if (!data.Success) {
           alert(data.Message);
           return;
@@ -497,7 +497,12 @@ export class PaymentTransactionWithdrawalComponent
         (data: any) => {
           this.spinner.hide();
           if (!data.Success) {
-            alert(data.Message);
+            if (data.DivChqBookMSG) {
+              this.showModal = true;
+            } else {
+              alert(data.Message);
+            }
+
             this.paymentWithdrawalForm.controls['VoucherNo'].setValue('');
             return;
           }
@@ -505,7 +510,7 @@ export class PaymentTransactionWithdrawalComponent
           data.Transactions.forEach((x) => {
             this.addItem(x);
           });
-          if (data.DivChqBookMSG) this.showModal = true;
+
           setTimeout(
             () => document.getElementById(`PayTypeDes${0}`).focus(),
             100
@@ -586,13 +591,9 @@ export class PaymentTransactionWithdrawalComponent
     this.reportModel.Values.push(
       new ReportKeyValue('MemberName', this.detailsData.MemberName)
     );
-    if(this.UserData.AutoVchflag)
-    {
-      this.reportModel.Values.push(
-        new ReportKeyValue('VchNo',this.VoucherNo)
-      );
-    }
-    else{
+    if (this.UserData.AutoVchflag) {
+      this.reportModel.Values.push(new ReportKeyValue('VchNo', this.VoucherNo));
+    } else {
       this.reportModel.Values.push(
         new ReportKeyValue('VchNo', fValue.VoucherOrChqNo)
       );

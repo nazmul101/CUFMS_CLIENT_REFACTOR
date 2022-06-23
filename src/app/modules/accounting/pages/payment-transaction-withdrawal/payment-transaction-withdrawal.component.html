@@ -74,7 +74,7 @@
                   " />
               </div>
               <div class="col-md-4">
-                <select class="form-control pt-1" formControlName="TransactionType" (change)="
+                <select class="form-control pt-0" formControlName="TransactionType" (change)="
                     onTransactionTypeChange(
                       paymentWithdrawalForm.value.TransactionType
                     )
@@ -87,7 +87,8 @@
               </div>
             </div>
 
-            <div class="form-group row" *ngIf="paymentWithdrawalForm.value.TransactionType == 48">
+            <div class="form-group row"
+              *ngIf="paymentWithdrawalForm.value.TransactionType == 48 || paymentWithdrawalForm.value.BankCode">
               <label class="col-md-3 col-form-label">Bank Chq. No. :</label>
               <div class="col-md-2">
                 <input id="BankChequeNo" type="text" class="form-control" formControlName="BankChequeNo"
@@ -101,11 +102,11 @@
               ">
               <label class="col-md-3 col-form-label">GL Contra Code:</label>
               <div class="col-md-2">
-                <input id="BankCode" type="text" class="form-control" formControlName="BankCode"
+                <input id="BankCode" type="text" class="form-control pt-0" formControlName="BankCode"
                   (change)="onBankChange(paymentWithdrawalForm.value.BankCode)" />
               </div>
               <div class="col-md-6">
-                <select class="form-control" formControlName="BankId"
+                <select class="form-control pt-0" formControlName="BankId"
                   (change)="onBankChange(paymentWithdrawalForm.value.BankId)">
                   <option value="0">-Select-</option>
                   <option *ngFor="let item of viewData.BankList" [value]="item.Id">
