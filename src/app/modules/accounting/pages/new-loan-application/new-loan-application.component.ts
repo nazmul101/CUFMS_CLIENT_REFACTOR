@@ -259,9 +259,7 @@ export class NewLoanApplicationComponent implements OnInit, AfterViewChecked {
       }
       this.totalGuaranty += Number(tot);
       this.loanApplicationForm.controls['TotalGaurantyAmount'].setValue(
-        this.totalGuaranty.toLocaleString('en-US', {
-          minimumFractionDigits: 2,
-        })
+        this.totalGuaranty
       );
       this.loanApplicationForm.value.shareGuarantorInfo.DataShareList =
         data.Data;
@@ -272,9 +270,7 @@ export class NewLoanApplicationComponent implements OnInit, AfterViewChecked {
     } else {
       this.totalGuaranty += Number(data.Data);
       this.loanApplicationForm.controls['TotalGaurantyAmount'].setValue(
-        this.totalGuaranty.toLocaleString('en-US', {
-          minimumFractionDigits: 2,
-        })
+        this.totalGuaranty
       );
     }
   }

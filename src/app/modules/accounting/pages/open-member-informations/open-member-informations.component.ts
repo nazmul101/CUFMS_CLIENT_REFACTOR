@@ -363,6 +363,7 @@ export class OpenMemberInformationsComponent implements OnInit, OnDestroy {
       .subscribe(
         (res) => {
           this.spinner.hide();
+          console.log("AllResponse Data:::--->>",res)
           alert('Generated New Member No ' + fValue.MemberNo);
           this.openMemberInformationService.MemNo = fValue.MemberNo;
           this.openMemberInformationService.MemType = fValue.MemTypeCode;

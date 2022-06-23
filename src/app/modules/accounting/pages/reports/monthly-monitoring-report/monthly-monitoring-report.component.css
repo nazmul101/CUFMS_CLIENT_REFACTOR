@@ -57,7 +57,7 @@ input {
 #Data td,
 #Data th {
   border: 1px solid #ddd;
-  padding: 8px;
+  padding: 4px;
 }
 
 #Data tr:nth-child(even) {
@@ -69,8 +69,8 @@ input {
 }
 
 #Data th {
-  padding-top: 12px;
-  padding-bottom: 12px;
+  padding-top: 6px;
+  padding-bottom: 6px;
   text-align: left;
   background-color: #0069aa;
   color: white;

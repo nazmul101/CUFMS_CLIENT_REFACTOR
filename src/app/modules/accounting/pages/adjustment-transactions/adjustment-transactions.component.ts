@@ -55,6 +55,7 @@ export class AdjustmentTransactionsComponent implements OnInit, OnDestroy {
   public DepositedVoucher: string = '';
   PrintFOptFlag: any;
   PrintFlag: any;
+  VoucherNo:any;
 
   constructor(
     private fb: FormBuilder,
@@ -511,6 +512,8 @@ export class AdjustmentTransactionsComponent implements OnInit, OnDestroy {
       .subscribe(
         (data) => {
           this.spinner.hide();
+          console.log("ResponseData---->>",data)
+        this.VoucherNo=data.VoucherNo;
           if (!data.Success) {
             alert(data.Message);
             return;
@@ -619,7 +622,14 @@ export class AdjustmentTransactionsComponent implements OnInit, OnDestroy {
     this.reportModel.Values.push(
       new ReportKeyValue('MemberName', this.detailsData.MemberName)
     );
-    this.reportModel.Values.push(new ReportKeyValue('VchNo', fValue.VoucherNo));
+    if( this.UserData.AutoVchflag)
+    {
+      this.reportModel.Values.push(new ReportKeyValue('VchNo', this.VoucherNo));
+    }
+    else{
+      this.reportModel.Values.push(new ReportKeyValue('VchNo', fValue.VoucherNo));
+    }
+
     this.reportModel.Values.push(
       new ReportKeyValue('transactionTypeCode', fValue.TransactionTypeCode)
     );

@@ -225,6 +225,7 @@ export class AccountEditMaintenanceComponent implements OnInit {
           this.accountEditForm.controls['AccountTypeCode'].setValue('');
         }
         this.accountViewModel = data;
+        console.log('-------', data);
 
         if (this.accountViewModel.ShowAccountList) {
           this.accountEditForm.controls['Status'].setValue('');
@@ -263,6 +264,7 @@ export class AccountEditMaintenanceComponent implements OnInit {
     }
     this.spinner.show();
     var fValue = this.accountEditForm.value as IAccountOpenCreate;
+    fValue.AccCorrType = this.accountViewModel.AccCorrType;
     (fValue.OpenDate =
       typeof this.accountEditForm.value.OpenDate == 'string'
         ? this.accountEditForm.value.OpenDate

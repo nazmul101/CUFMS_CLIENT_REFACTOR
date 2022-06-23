@@ -64,6 +64,7 @@ export class CashDepositComponent implements OnInit, OnDestroy {
   PrintFOptFlag: any;
   PrintFlag: any;
   totalAmt:any;
+  VoucherNo:any;
 
   constructor(
     private fb: FormBuilder,
@@ -118,6 +119,7 @@ export class CashDepositComponent implements OnInit, OnDestroy {
     else if (urlData == 'accounting') this.module = '1';
     this.store.pipe(select(getUserInfo)).subscribe((userInfo: UserInfo) => {
       this.UserData = userInfo;
+      console.log("UserInFoooo---->", this.UserData )
     });
     this.initializeForm();
     this.getInputHelp();
@@ -640,6 +642,7 @@ export class CashDepositComponent implements OnInit, OnDestroy {
       .pipe(takeUntil(this.destroy$))
       .subscribe((data) => {
         this.spinner.hide();
+        this.VoucherNo=data.VoucherNo;
         if (!data.Success) {
           alert(data.Message);
           return;
@@ -710,7 +713,7 @@ export class CashDepositComponent implements OnInit, OnDestroy {
   private setParameter(): void {
     var fValue = this.cashDepositForm.value;
     this.reportModel.Values = [];
-    if (this.PrintFlag == 1 && this.PrintFOptFlag == 1) {
+    if (this.inputHelpData.PrintFlag && this.inputHelpData.PrintFOptFlag == 1) {
       this.reportModel.ReportName = 'CCULB_rptCSTransactionVchForCashDeposit';
     } else {
       this.reportModel.ReportName = 'rptMCsGenerateVchWiseTransaction02';
@@ -722,7 +725,14 @@ export class CashDepositComponent implements OnInit, OnDestroy {
     this.reportModel.Values.push(
       new ReportKeyValue('MemberName', this.detailsData.MemberName)
     );
-    this.reportModel.Values.push(new ReportKeyValue('VchNo', fValue.VoucherNo));
+    if(this.UserData.AutoVchflag)
+    {
+      this.reportModel.Values.push(new ReportKeyValue('VchNo', this.VoucherNo));
+    }
+    else{
+      this.reportModel.Values.push(new ReportKeyValue('VchNo', fValue.VoucherNo));
+    }
+
 
   }
 

@@ -11,6 +11,8 @@ import { AuthenticationService } from '../../../services/authentication.service'
 })
 export class SignInPageComponent implements OnInit {
   returnUrl: string;
+  greetings: string;
+  currentYear:any;
 
   constructor(
     private route: ActivatedRoute,
@@ -24,6 +26,20 @@ export class SignInPageComponent implements OnInit {
   ngOnInit(): void {
     this.authenticationService.Logout();
     this.returnUrl = this.route.snapshot.queryParams['returnUrl'] || '/';
+    var day = new Date();
+    var hr = day.getHours();
+    if (hr >= 0 && hr < 12) {
+        this.greetings = "Good Morning!";
+    } else if (hr == 12) {
+      this.greetings = "Good Noon!";
+    } else if (hr >= 12 && hr <= 17) {
+      this.greetings = "Good Afternoon!";
+    } else {
+      this.greetings = "Good Evening!";
+    }
+    const value = new Date().getFullYear();
+    this.currentYear = value;
+      
   }
 
   submitSignIn = () => {
