@@ -51,7 +51,7 @@ export class MemberDepositQueryComponent implements OnInit, OnDestroy {
   public isDisabled: boolean = false;
   public PrintFlag: any;
   public PrintFOptFlag: any;
-  VoucherNo:any;
+  VoucherNo: any;
 
   constructor(
     private fb: FormBuilder,
@@ -163,6 +163,7 @@ export class MemberDepositQueryComponent implements OnInit, OnDestroy {
   onMemberChange(): void {
     this.spinner.show();
     var fValue = this.depositQueryForm.value;
+    fValue.UserCashCode = this.inputHelpData.UserCashCode;
     this.pService
       .GetDetailsByMember(fValue)
       .pipe(takeUntil(this.destroy$))
@@ -229,7 +230,7 @@ export class MemberDepositQueryComponent implements OnInit, OnDestroy {
       document.getElementById(`MemberNo`).focus();
     }
   }
-  onAccountTypeEventChange(e:KeyboardEvent){
+  onAccountTypeEventChange(e: KeyboardEvent) {
     if (e.keyCode != 13) return;
     if (this.inputHelpData.ShowOldAccNo) {
       document.getElementById(`OldAccountNo`).focus();
@@ -305,13 +306,13 @@ export class MemberDepositQueryComponent implements OnInit, OnDestroy {
         this.spinner.hide();
         this.transactionList = r.Transactions;
         this.ReloadTransactions(r.Transactions);
-        console.log("this is transaction", r.Transactions);
+        console.log('this is transaction', r.Transactions);
         if (this.transactionList.length - 1 != i) {
           setTimeout(
             () => document.getElementById(`TrnAmount${i + 1}`).focus(),
             100
           );
-          console.log("Tran",this.transactionList)
+          console.log('Tran', this.transactionList);
         } else {
           document.getElementById(`update`).focus();
         }
@@ -341,7 +342,7 @@ export class MemberDepositQueryComponent implements OnInit, OnDestroy {
             () => document.getElementById(`TrnAmount${i + 1}`).focus(),
             100
           );
-          console.log("Tran",this.transactionList)
+          console.log('Tran', this.transactionList);
         } else {
           document.getElementById(`update`).focus();
         }
@@ -362,7 +363,7 @@ export class MemberDepositQueryComponent implements OnInit, OnDestroy {
       .pipe(takeUntil(this.destroy$))
       .subscribe((data) => {
         this.spinner.hide();
-        this.VoucherNo=data.VoucherNo;
+        this.VoucherNo = data.VoucherNo;
         if (!data.Success) {
           alert(data.Message);
           return;
@@ -417,15 +418,13 @@ export class MemberDepositQueryComponent implements OnInit, OnDestroy {
     this.reportModel.Values.push(
       new ReportKeyValue('MemberName', this.queryDataDetails.MemberName)
     );
-    if(this.UserData?.AutoVchflag)
-    {
+    if (this.UserData?.AutoVchflag) {
       this.reportModel.Values.push(new ReportKeyValue('VchNo', this.VoucherNo));
+    } else {
+      this.reportModel.Values.push(
+        new ReportKeyValue('VchNo', fValue.VoucherNo)
+      );
     }
-    else
-    {
-      this.reportModel.Values.push(new ReportKeyValue('VchNo', fValue.VoucherNo));
-    }
-
 
     this.getReportToken();
   }
@@ -442,13 +441,12 @@ export class MemberDepositQueryComponent implements OnInit, OnDestroy {
     this.reportModel.Values.push(
       new ReportKeyValue('MemberName', this.queryDataDetails.MemberName)
     );
-    if(this.UserData?.AutoVchflag)
-    {
+    if (this.UserData?.AutoVchflag) {
       this.reportModel.Values.push(new ReportKeyValue('VchNo', this.VoucherNo));
-    }
-    else
-    {
-      this.reportModel.Values.push(new ReportKeyValue('VchNo', fValue.VoucherNo));
+    } else {
+      this.reportModel.Values.push(
+        new ReportKeyValue('VchNo', fValue.VoucherNo)
+      );
     }
 
     this.getReportToken();
