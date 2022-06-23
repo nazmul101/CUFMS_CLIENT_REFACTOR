@@ -34,4 +34,8 @@ export class AccountTransactionTransferService {
   // public CSDailyTrnReverseData(data:any){
   //   return this.httpClient.post(createUrl(`Accounting/CSDailyReverseTransaction/ReverseData`),data);
   // }
+
+  public Transfer(body){
+    return this.httpClient.post(createUrl(`Accounting/AccountTransactionTransfer/AccTrnTransferData`), body);
+  }
 }

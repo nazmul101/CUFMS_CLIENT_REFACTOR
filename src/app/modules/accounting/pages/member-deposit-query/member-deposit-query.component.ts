@@ -51,7 +51,7 @@ export class MemberDepositQueryComponent implements OnInit, OnDestroy {
   public isDisabled: boolean = false;
   public PrintFlag: any;
   public PrintFOptFlag: any;
-  VoucherNo:any;
+  VoucherNo: any;
 
   constructor(
     private fb: FormBuilder,
@@ -163,6 +163,7 @@ export class MemberDepositQueryComponent implements OnInit, OnDestroy {
   onMemberChange(): void {
     this.spinner.show();
     var fValue = this.depositQueryForm.value;
+    fValue.UserCashCode = this.inputHelpData.UserCashCode;
     this.pService
       .GetDetailsByMember(fValue)
       .pipe(takeUntil(this.destroy$))
@@ -229,7 +230,7 @@ export class MemberDepositQueryComponent implements OnInit, OnDestroy {
       document.getElementById(`MemberNo`).focus();
     }
   }
-  onAccountTypeEventChange(e:KeyboardEvent){
+  onAccountTypeEventChange(e: KeyboardEvent) {
     if (e.keyCode != 13) return;
     if (this.inputHelpData.ShowOldAccNo) {
       document.getElementById(`OldAccountNo`).focus();
@@ -299,19 +300,32 @@ export class MemberDepositQueryComponent implements OnInit, OnDestroy {
       .OnItemChange(fValue)
       .pipe(takeUntil(this.destroy$))
       .subscribe((r) => {
-        if (!r.Success) {
-          alert(r.Message);
-        }
         this.spinner.hide();
+        if (!r.Success) {
+          // this.Transactions.removeAt(0);
+          r.Transactions.forEach((x, ind) => {
+            if (ind == i) {
+              x.TrnAmount = 0;
+            }
+          });
+          this.transactionList = r.Transactions;
+          this.ReloadTransactions(r.Transactions);
+          alert(r.Message);
+          return;
+        }
+        if (this.depositQueryForm.value.IsCashDeposit == 'false') {
+          this.queryDataDetails.CorrAccDetails.RemainingBalance =
+            fValue?.DepositQueryModel.CorrAccDetails.RemainingBalance -
+            fValue.Transactions[i].TrnAmount;
+        }
         this.transactionList = r.Transactions;
         this.ReloadTransactions(r.Transactions);
-        console.log("this is transaction", r.Transactions);
         if (this.transactionList.length - 1 != i) {
           setTimeout(
             () => document.getElementById(`TrnAmount${i + 1}`).focus(),
             100
           );
-          console.log("Tran",this.transactionList)
+          console.log('Tran', this.transactionList);
         } else {
           document.getElementById(`update`).focus();
         }
@@ -320,32 +334,33 @@ export class MemberDepositQueryComponent implements OnInit, OnDestroy {
 
   onAmountEnterHandler(e: KeyboardEvent, i: number, x: FormGroup) {
     if (e.keyCode != 13) return;
-    this.spinner.show();
-    var fValue = this.getFormValue() as DepositQueryCreateModel;
-    var item = x.value as IDepositQueryTransactionModel;
-    fValue.Transactions[i].Selected = true;
-    fValue.Transactions[i].TrnAmount = item.TrnAmount;
+    setTimeout(() => document.getElementById(`TrnAmount${i + 1}`).focus(), 100);
+    // this.spinner.show();
+    // var fValue = this.getFormValue() as DepositQueryCreateModel;
+    // var item = x.value as IDepositQueryTransactionModel;
+    // fValue.Transactions[i].Selected = true;
+    // fValue.Transactions[i].TrnAmount = item.TrnAmount;
 
-    this.pService
-      .OnItemChange(fValue)
-      .pipe(takeUntil(this.destroy$))
-      .subscribe((r) => {
-        if (!r.Success) {
-          alert(r.Message);
-        }
-        this.spinner.hide();
-        this.transactionList = r.Transactions;
-        this.ReloadTransactions(r.Transactions);
-        if (this.transactionList.length - 1 != i) {
-          setTimeout(
-            () => document.getElementById(`TrnAmount${i + 1}`).focus(),
-            100
-          );
-          console.log("Tran",this.transactionList)
-        } else {
-          document.getElementById(`update`).focus();
-        }
-      });
+    // this.pService
+    //   .OnItemChange(fValue)
+    //   .pipe(takeUntil(this.destroy$))
+    //   .subscribe((r) => {
+    //     if (!r.Success) {
+    //       alert(r.Message);
+    //     }
+    //     this.spinner.hide();
+    //     this.transactionList = r.Transactions;
+    //     this.ReloadTransactions(r.Transactions);
+    //     if (this.transactionList.length - 1 != i) {
+    //       setTimeout(
+    //         () => document.getElementById(`TrnAmount${i + 1}`).focus(),
+    //         100
+    //       );
+    //       console.log('Tran', this.transactionList);
+    //     } else {
+    //       document.getElementById(`update`).focus();
+    //     }
+    //   });
   }
 
   onCreate(): void {
@@ -353,16 +368,27 @@ export class MemberDepositQueryComponent implements OnInit, OnDestroy {
       alert('Please fill all the required field!');
       return;
     }
-    this.spinner.show();
+    if (
+      +this.queryDataDetails.CorrAccDetails.RemainingBalance <= 0 &&
+      this.depositQueryForm.value.IsCashDeposit == 'false'
+    ) {
+      alert('Insufficent Corr. A/C Balance');
+      return;
+    }
+
     var fValue = this.getFormValue() as DepositQueryCreateModel;
+    this.spinner.show();
     fValue.MemColCode = this.queryDataDetails.MemColCode;
+    fValue.MemType = this.queryDataDetails.MemType;
+    fValue.MemRegNo = this.queryDataDetails.MemRegNo;
+    fValue.MemSubRegNo = this.queryDataDetails.MemSubRegNo;
     fValue.AutoVchflag = this.UserData.AutoVchflag;
     this.pService
       .Submit(fValue)
       .pipe(takeUntil(this.destroy$))
       .subscribe((data) => {
         this.spinner.hide();
-        this.VoucherNo=data.VoucherNo;
+        this.VoucherNo = data.VoucherNo;
         if (!data.Success) {
           alert(data.Message);
           return;
@@ -417,15 +443,13 @@ export class MemberDepositQueryComponent implements OnInit, OnDestroy {
     this.reportModel.Values.push(
       new ReportKeyValue('MemberName', this.queryDataDetails.MemberName)
     );
-    if(this.UserData?.AutoVchflag)
-    {
+    if (this.UserData?.AutoVchflag) {
       this.reportModel.Values.push(new ReportKeyValue('VchNo', this.VoucherNo));
+    } else {
+      this.reportModel.Values.push(
+        new ReportKeyValue('VchNo', fValue.VoucherNo)
+      );
     }
-    else
-    {
-      this.reportModel.Values.push(new ReportKeyValue('VchNo', fValue.VoucherNo));
-    }
-
 
     this.getReportToken();
   }
@@ -442,13 +466,12 @@ export class MemberDepositQueryComponent implements OnInit, OnDestroy {
     this.reportModel.Values.push(
       new ReportKeyValue('MemberName', this.queryDataDetails.MemberName)
     );
-    if(this.UserData?.AutoVchflag)
-    {
+    if (this.UserData?.AutoVchflag) {
       this.reportModel.Values.push(new ReportKeyValue('VchNo', this.VoucherNo));
-    }
-    else
-    {
-      this.reportModel.Values.push(new ReportKeyValue('VchNo', fValue.VoucherNo));
+    } else {
+      this.reportModel.Values.push(
+        new ReportKeyValue('VchNo', fValue.VoucherNo)
+      );
     }
 
     this.getReportToken();
