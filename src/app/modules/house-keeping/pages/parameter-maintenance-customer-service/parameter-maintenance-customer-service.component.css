@@ -9,9 +9,6 @@
     box-shadow: none !important;
   }
   .slab_btn{
-    background: transparent !important;
-    background:  rgb(255, 255, 0) !important;
-    color: black;
     transition: 0.7s;
     border: none;
     border-radius: 3px;
