@@ -138,7 +138,7 @@ export class AuditReportsComponent implements OnInit {
           this.GetInputHelpData.FromDate
         );
         this.AuditReportsForm.controls['IssueToDate'].setValue(
-          this.GetInputHelpData.FromDate
+          this.GetInputHelpData.ToDate
         );
         this.storefDate = this.GetInputHelpData.FromDate;
         this.storetDate = this.GetInputHelpData.FromDate;
@@ -147,6 +147,7 @@ export class AuditReportsComponent implements OnInit {
   }
 
   public RadioButtonValue(e) {
+    console.log("RadioBtn1----->",e)
     if (e == 1) {
       this.AllInfo = false;
       this.AllMember = false;
@@ -190,24 +191,24 @@ export class AuditReportsComponent implements OnInit {
     }
   }
 
-  public RadioButtonValue2(e) {
-    console.log('Radio2Value:', e);
-    if (e == 1) {
+  public RadioButtonValue2(evnt) {
+    console.log('Radio2Value:', evnt);
+    if (evnt == 1) {
       this.AllUserShowHide = true;
       this.AllFieldShowHide = false;
       this.AllMemberShowHide = false;
       this.AllAccShowHide = false;
-    } else if (e == 2) {
+    } else if (evnt == 2) {
       this.AllUserShowHide = true;
       this.AllFieldShowHide = true;
       this.AllMemberShowHide = true;
       this.AllAccShowHide = false;
-    } else if (e == 3) {
+    } else if (evnt == 3) {
       this.AllUserShowHide = true;
       this.AllFieldShowHide = true;
       this.AllMemberShowHide = true;
       this.AllAccShowHide = true;
-    } else if (e == 4) {
+    } else if (evnt == 4) {
       this.AllUserShowHide = true;
       this.AllFieldShowHide = true;
       this.AllMemberShowHide = false;
@@ -420,6 +421,9 @@ export class AuditReportsComponent implements OnInit {
       this.reportModel.Values.push(new ReportKeyValue('radioSecond1', '1'));
     } else if (fValue.rbReportName2 == 3) {
       this.reportModel.Values.push(new ReportKeyValue('radioSecond1', '2'));
+    }
+    else if (fValue.rbReportName2 == 4) {
+      this.reportModel.Values.push(new ReportKeyValue('radioSecond1', '3'));
     }
 
     console.log('heckalue:', fValue.IsAllFieldTypeChb);
