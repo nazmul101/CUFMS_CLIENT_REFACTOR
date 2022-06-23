@@ -38,6 +38,8 @@ export class YeGlTrialBalanceReportComponent implements OnInit {
   iFrameUrl: SafeResourceUrl;
   displayIFrame = false;
   PageLoadData: any[] = [];
+  storefDate:any;
+  storetDate:any;
   YEGLTrialBalanceForm: FormGroup;
 
   constructor(
@@ -73,11 +75,13 @@ export class YeGlTrialBalanceReportComponent implements OnInit {
         console.log('Date:', data);
         this.PageLoadData = data;
         this.YEGLTrialBalanceForm.controls['IssueFromDate'].setValue(
-          data.ProcessDate
+          data.FromDate
         );
         this.YEGLTrialBalanceForm.controls['IssueToDate'].setValue(
-          data.ProcessDate
+          data.ToDate
         );
+        this.storefDate =data.FromDate;
+        this.storetDate = data.ToDate;
       });
   }
 
@@ -104,10 +108,10 @@ export class YeGlTrialBalanceReportComponent implements OnInit {
     this.reportModel.Values = [];
 
     this.reportModel.Values.push(
-      new ReportKeyValue('fDate', fValue.IssueFromDate)
+      new ReportKeyValue('fDate', this.storefDate)
     );
     this.reportModel.Values.push(
-      new ReportKeyValue('tDate', fValue.IssueToDate)
+      new ReportKeyValue('tDate', this.storetDate)
     );
 
     this.reportModel.Values.push(
@@ -135,5 +139,24 @@ export class YeGlTrialBalanceReportComponent implements OnInit {
 
   exitPage() {
     this.router.navigate(['accounting/']);
+  }
+
+  applicationDateChange() {
+    var fv = this.YEGLTrialBalanceForm.value;
+    var value = this.datepipe.transform(fv.IssueFromDate, 'dd-MM-yyyy');
+    var formatedValue = this.aService.convertDateToString(value);
+    this.YEGLTrialBalanceForm.value.IssueFromDate = formatedValue;
+    this.storefDate = formatedValue;
+    console.log(this.YEGLTrialBalanceForm.value);
+    console.log(this.storefDate);
+  }
+  applicationDateChange2() {
+    var fv = this.YEGLTrialBalanceForm.value;
+    var value = this.datepipe.transform(fv.IssueToDate, 'dd-MM-yyyy');
+    var formatedValue = this.aService.convertDateToString(value);
+    this.YEGLTrialBalanceForm.value.IssueToDate = formatedValue;
+    this.storetDate = formatedValue;
+    console.log(this.YEGLTrialBalanceForm.value);
+    console.log(this.storetDate);
   }
 }
