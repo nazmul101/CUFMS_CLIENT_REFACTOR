@@ -738,9 +738,11 @@ export class GeneralJournalTransactionComponent implements OnInit {
   }
 
   checkVoucher(event: any) {
+    this.grneralJournalTransactionForm.controls['TrnMode'].setValue('0');
     let selectedCode = this.TransactionGridViewInfo.find(
       (x) => x.VchNo == event.target.value
     );
+    console.log(selectedCode)
     if (selectedCode) {
       this.showEdit = true;
     } else {
@@ -762,6 +764,7 @@ export class GeneralJournalTransactionComponent implements OnInit {
     while (this.VoucherList.length !== 0) {
       this.VoucherList.removeAt(0);
     }
+    this.grneralJournalTransactionForm.controls['TrnMode'].setValue('1');
     this.generalJournalTrnService
       .generalJournalEditVoucharData(
         this.grneralJournalTransactionForm.value.VoucherNo
