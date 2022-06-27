@@ -25,7 +25,6 @@ import {
 } from '../../models/payment-withdrawal.model';
 import { AccountingService } from '../../services/accounting.service';
 import { PaymentWithdrawalEventService } from '../../services/payment-withdrawal-event-service';
-import { ChequeBookCounterComponent } from '../counter-cheque-book/cheque-book-counter/cheque-book-counter.component';
 import { ImageProcessingService } from 'src/app/services/image-processing.service';
 import { UserInfo } from 'src/app/Models/Common.model';
 import { Store, select } from '@ngrx/store';
@@ -38,6 +37,7 @@ import {
   ReportKeyValue,
 } from 'src/app/Models/report-common.model';
 import { ReportCommonService } from 'src/app/services/report-common.service';
+import { ChequeBookCounterModalComponent } from '../counter-cheque-book/cheque-book-counter-modal/cheque-book-counter-modal.component';
 
 @Component({
   selector: 'app-payment-transaction-withdrawal',
@@ -525,7 +525,7 @@ export class PaymentTransactionWithdrawalComponent
     this.showModal = false;
     this.accService.showHideDiv = false;
     this.accService.showDiv = true;
-    const modalRef = this.modalService.open(ChequeBookCounterComponent, {
+    const modalRef = this.modalService.open(ChequeBookCounterModalComponent, {
       size: 'lg',
       backdrop: 'static',
       keyboard: false,

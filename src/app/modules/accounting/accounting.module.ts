@@ -190,6 +190,7 @@ import { DetailListReportComponent } from './pages/reports/detail-list-report/de
 import { StandardAccountIntReportComponent } from './pages/reports/standard-account-int-report/standard-account-int-report.component';
 import { OpenMemberInformationsComponent } from './pages/open-member-informations/open-member-informations.component';
 import { AutoAccountOpenMemberInformationComponent } from './pages/open-member-informations/auto-account-open-member-information/auto-account-open-member-information.component';
+import { ChequeBookCounterModalComponent } from './pages/counter-cheque-book/cheque-book-counter-modal/cheque-book-counter-modal.component';
 
 @NgModule({
   declarations: [
@@ -379,6 +380,7 @@ import { AutoAccountOpenMemberInformationComponent } from './pages/open-member-i
     StandardAccountIntReportComponent,
     OpenMemberInformationsComponent,
     AutoAccountOpenMemberInformationComponent,
+    ChequeBookCounterModalComponent,
   ],
   imports: [
     CommonModule,
