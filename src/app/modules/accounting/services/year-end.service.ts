@@ -24,7 +24,7 @@ export class YearEndService {
   }
 
   public YEPostData(){
-    return this.httpClient.get(createUrl(`Accounting/GLYearEndPostTransaction/ReverseData`));
+    return this.httpClient.get(createUrl(`Accounting/GLYearEndPostTransaction/PostData`));
   }
 
   public YEProfLossAppTrnLoad(){
