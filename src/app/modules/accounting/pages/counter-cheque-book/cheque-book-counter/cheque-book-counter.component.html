@@ -1,14 +1,4 @@
-<div class="modal-header" *ngIf="showDiv">
-  <h4 class="modal-title">Cheque Book Update</h4>
-  <button
-    type="button"
-    class="close"
-    (click)="activeModal.dismiss()"
-    aria-label="Close"
-  >
-    <span aria-hidden="true">&times;</span>
-  </button>
-</div>
+
 <form [formGroup]="ChequeCounterForm" class="mx-auto mt-3 border col-md-7 pb-3">
   <p class="bg-dark title" *ngIf="showHide">Counter Cheque Book Issue</p>
   <div class="form-row">
