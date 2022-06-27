@@ -518,6 +518,13 @@ export class AccountOpeningMaintenanceComponent implements OnInit, OnDestroy {
   };
 
   callNomineeModal(event: any) {
+    this.pService
+      .DeleteTempNomi()
+      .pipe(takeUntil(this.destroy$))
+      .subscribe((data) => {
+        this.spinner.hide();
+      });
+
     this.pService.checkTemp = true;
     this.pService.MemNo = this.accountOpenForm.value.MemberNo;
     this.pService.AccNo = this.accountOpenForm.value.CorrAccountNo;
