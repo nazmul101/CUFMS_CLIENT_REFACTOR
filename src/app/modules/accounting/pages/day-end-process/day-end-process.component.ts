@@ -21,6 +21,7 @@ import { Router } from '@angular/router';
 export class DayEndProcessComponent implements OnInit, OnDestroy {
   private destroy$: Subject<void> = new Subject<void>();
   dayEndProcessForm: FormGroup;
+  showdiv: boolean = false;
   public dayEndProcessInputHelp = new IDayEndProcessInputHelp();
 
   constructor(
@@ -45,6 +46,8 @@ export class DayEndProcessComponent implements OnInit, OnDestroy {
     this.dayEndProcessForm = new FormGroup({
       ProcessDate: new FormControl('', [Validators.required]),
       EndOfDay: new FormControl('', [Validators.required]),
+      BegYear: new FormControl(''),
+      EndYear: new FormControl(''),
     });
   }
 
@@ -54,9 +57,12 @@ export class DayEndProcessComponent implements OnInit, OnDestroy {
       .pipe(takeUntil(this.destroy$))
       .subscribe((data) => {
         this.dayEndProcessInputHelp = data;
+        this.showdiv = data?.isYearClose;
         this.dayEndProcessForm.controls['ProcessDate'].setValue(
           data.ProcessDate
         );
+        this.dayEndProcessForm.controls['BegYear'].setValue(data.BegYear);
+        this.dayEndProcessForm.controls['EndYear'].setValue(data.EndYear);
       });
   }
 
@@ -71,14 +77,42 @@ export class DayEndProcessComponent implements OnInit, OnDestroy {
     this.pService
       .Submit(fValue)
       .pipe(takeUntil(this.destroy$))
-      .subscribe((data) => {
+      .subscribe((data: any) => {
         this.spinner.hide();
         if (data.Success) {
-          alert(data.Message);
-          this.router.navigate(['/sign-in']);
+          if (data.isYearClose) {
+            this.showdiv = true;
+            alert('Today is June 30, You can close the year');
+            return;
+          } else {
+            alert(data.Message);
+            this.router.navigate(['/sign-in']);
+          }
         } else {
           alert(data.Message);
         }
       });
+  }
+
+  YearEnd(): void {
+    if (!this.dayEndProcessForm.value.EndYear) {
+      alert('Your Year End Date Not Found!');
+      return;
+    }
+    if (confirm('Are You Sure Want To End Year?')) {
+      this.spinner.show();
+      var fValue = this.dayEndProcessForm.value.EndYear;
+      this.pService
+        .YearEnd(fValue)
+        .pipe(takeUntil(this.destroy$))
+        .subscribe((data) => {
+          this.spinner.hide();
+          if (data.Success) {
+            alert(data.Message);
+          } else {
+            alert(data.Message);
+          }
+        });
+    }
   }
 }
