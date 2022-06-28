@@ -28,8 +28,7 @@ import { GLTrialBalanceReportService } from 'src/app/services/gl-trial-balance-r
   styleUrls: ['./ye-gl-trial-balance-report.component.css'],
 })
 export class YeGlTrialBalanceReportComponent implements OnInit {
-  public inputHelpData: LoanReceivedReportInputHelp =
-    new LoanReceivedReportInputHelp();
+  public inputHelpData: LoanReceivedReportInputHelp = new LoanReceivedReportInputHelp();
   UserData: UserInfo;
   public accTypeClassData: AccClassDetails = new AccClassDetails();
   private destroy$: Subject<void> = new Subject<void>();
@@ -38,8 +37,8 @@ export class YeGlTrialBalanceReportComponent implements OnInit {
   iFrameUrl: SafeResourceUrl;
   displayIFrame = false;
   PageLoadData: any[] = [];
-  storefDate:any;
-  storetDate:any;
+  storefDate: any;
+  storetDate: any;
   YEGLTrialBalanceForm: FormGroup;
 
   constructor(
@@ -77,10 +76,8 @@ export class YeGlTrialBalanceReportComponent implements OnInit {
         this.YEGLTrialBalanceForm.controls['IssueFromDate'].setValue(
           data.FromDate
         );
-        this.YEGLTrialBalanceForm.controls['IssueToDate'].setValue(
-          data.ToDate
-        );
-        this.storefDate =data.FromDate;
+        this.YEGLTrialBalanceForm.controls['IssueToDate'].setValue(data.ToDate);
+        this.storefDate = data.FromDate;
         this.storetDate = data.ToDate;
       });
   }
@@ -107,12 +104,8 @@ export class YeGlTrialBalanceReportComponent implements OnInit {
     var fValue = this.YEGLTrialBalanceForm.value;
     this.reportModel.Values = [];
 
-    this.reportModel.Values.push(
-      new ReportKeyValue('fDate', this.storefDate)
-    );
-    this.reportModel.Values.push(
-      new ReportKeyValue('tDate', this.storetDate)
-    );
+    this.reportModel.Values.push(new ReportKeyValue('fDate', this.storefDate));
+    this.reportModel.Values.push(new ReportKeyValue('tDate', this.storetDate));
 
     this.reportModel.Values.push(
       new ReportKeyValue('CommonName1', ' YE Trial Balance Report')
@@ -122,11 +115,9 @@ export class YeGlTrialBalanceReportComponent implements OnInit {
     this.reportModel.Values.push(new ReportKeyValue('CommonNo2', '0'));
     this.reportModel.Values.push(new ReportKeyValue('CommonNo3', '0'));
 
-    if (fValue.showZeroChb.value == true) {
-      this.reportModel.Values.push(new ReportKeyValue('ShowBtn', '1'));
-    } else {
-      this.reportModel.Values.push(new ReportKeyValue('ShowBtn', '0'));
-    }
+    this.reportModel.Values.push(
+      new ReportKeyValue('ShowBtn', fValue.showZeroChb)
+    );
 
     console.log(this.reportModel.Values);
   }
