@@ -1,10 +1,12 @@
 import { Component, OnInit } from '@angular/core';
 import { FormControl, FormGroup, Validators } from '@angular/forms';
+import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { select, Store } from '@ngrx/store';
 import { NgxSpinnerService } from 'ngx-spinner';
 import { Subject } from 'rxjs';
 import { takeUntil } from 'rxjs/operators';
 import { IApplicationCommonModel } from 'src/app/Models/Common.model';
+import { AllMemberInformationComponent } from 'src/app/pages/public/all-member-information/all-member-information.component';
 import { getCommonData } from 'src/app/selector/user.selectors';
 import { SevenDaysWithdrwalNoticeService } from 'src/app/services/seven-days-withdrawal-notice.service';
 
@@ -26,7 +28,8 @@ export class SavenDaysWithdrawalNoticeComponent implements OnInit {
   constructor(
     private store: Store,
     private spinner: NgxSpinnerService,
-    private pService: SevenDaysWithdrwalNoticeService
+    private pService: SevenDaysWithdrwalNoticeService,
+    private modalService: NgbModal
   ) {}
 
   ngOnInit(): void {
@@ -231,6 +234,21 @@ export class SavenDaysWithdrawalNoticeComponent implements OnInit {
       Note: item.Note,
       NoticeStatus: item.Status,
       StatusDate: item.StatusDate,
+    });
+  }
+
+  // show all member info
+  showAllMember() {
+    const modalRef = this.modalService.open(AllMemberInformationComponent, {
+      size: 'lg',
+      backdrop: 'static',
+      keyboard: false,
+    });
+    modalRef.result.then((data) => {
+      if (data != 0) {
+        this.SevenDaysWithdrawalForm.controls['MemberNo'].setValue(data);
+        this.MemberHandler();
+      }
     });
   }
 }
