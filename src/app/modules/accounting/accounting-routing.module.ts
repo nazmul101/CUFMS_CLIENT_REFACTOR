@@ -673,7 +673,8 @@ const routes: Routes = [
   },
   {
     path: 'profit-and-loss-appropriation-transaction',
-    component: ProfitAndLossAppropriationTransactionComponent,
+    // component: ProfitAndLossAppropriationTransactionComponent,
+    component:ProfitLossAppropriationComponent,
   },
 
   {
