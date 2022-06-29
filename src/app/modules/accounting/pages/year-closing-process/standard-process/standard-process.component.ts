@@ -118,10 +118,15 @@ export class StandardProcessComponent implements OnInit, OnDestroy {
 
   onCalculation(): void {
     if (confirm('Are you sure?')) {
-      this.spinner.show();
+      //this.spinner.show();
       var formValue = this.setupForm.value;
+      var IsAllBranch = false;
+      if (!formValue?.BranchId) {
+        IsAllBranch = true;
+      }
+      console.log('==', formValue?.BranchId, IsAllBranch);
       this.pService
-        .CalculateProcess(formValue.AccountTypeId)
+        .CalculateProcess(formValue.AccountTypeId, IsAllBranch)
         .pipe(takeUntil(this.destroy$))
         .subscribe(
           (data) => {
@@ -293,10 +298,8 @@ export class StandardProcessComponent implements OnInit, OnDestroy {
       );
   };
   private setIframe = (x: any) => {
-
     var iFramePath = environment.reportUrl + 'id=' + x.id + '&token=' + x.token;
 
-    window.open(iFramePath,"_blank");
+    window.open(iFramePath, '_blank');
   };
-  
 }

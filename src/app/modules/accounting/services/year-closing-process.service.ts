@@ -55,12 +55,14 @@ export class YearClosingProcessService {
       .pipe(catchError(this.handleError));
   }
 
-  public CalculateProcess(accTypeId: number): Observable<any> {
+  public CalculateProcess(
+    accTypeId: number,
+    IsAllBranch: boolean
+  ): Observable<any> {
     return this.httpClient
       .get<any>(
         this.apiAction +
-          `StandardIntProcess/CalculateProcess?accTypeId=` +
-          accTypeId
+          `StandardIntProcess/CalculateProcess?accTypeId=${accTypeId}&&IsAllBranch=${IsAllBranch}`
       )
       .pipe(catchError(this.handleError));
   }
