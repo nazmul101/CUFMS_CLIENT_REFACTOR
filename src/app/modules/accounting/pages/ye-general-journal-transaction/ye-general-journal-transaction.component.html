@@ -28,12 +28,12 @@
               <div class="form-row ml-2 mt-2">
                 <label class="col-md-2">Bank Type:</label>
                 <div class="form-group col-md-2 ml-2 mt-0 pt-0">
-                    <!-- (focusout)="changeBankCode($event)" -->
-                    <input  type="text" formControlName="BankType" class="form-control mt-0 pt-0">
+                     
+                    <input (change)="changeBankCode($event)"   type="text" formControlName="BankType" class="form-control mt-0 pt-0">
                 </div>
                 <div class="form-group col-md-3">
-                    <!-- (change)="changeBankCode($event)" -->
-                    <select  formControlName="BankType"  class="form-control  mt-0 pt-0">
+                      
+                    <select (change)="changeBankCode($event)"  formControlName="BankType"  class="form-control  mt-0 pt-0">
                         <option value="0" class="mt-0 pt-0">-Select-</option>
                         <option  *ngFor="let item of BankCodeList" [value]="item.Id" class="mt-0 pt-0">{{item.Description}}
                         </option>
