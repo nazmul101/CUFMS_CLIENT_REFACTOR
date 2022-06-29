@@ -29,6 +29,13 @@
         >
           Submit
         </button>
+        <button
+        type="button"
+        class="btn btn-info ml-5"
+        (click)="showAllMember()"
+      >
+        Search Member
+      </button>
       </div>
     </div>
     <div *ngIf="AccList?.length > 0" class="mx-auto mt-1 col-md-6">

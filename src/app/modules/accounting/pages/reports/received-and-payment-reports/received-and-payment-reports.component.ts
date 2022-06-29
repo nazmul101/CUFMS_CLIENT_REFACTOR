@@ -44,13 +44,11 @@ import { Router } from '@angular/router';
   styleUrls: ['./received-and-payment-reports.component.css'],
 })
 export class ReceivedAndPaymentReportsComponent implements OnInit {
-  public inputHelpData: LoanReceivedReportInputHelp =
-    new LoanReceivedReportInputHelp();
+  public inputHelpData: LoanReceivedReportInputHelp = new LoanReceivedReportInputHelp();
   UserData: UserInfo;
   public accTypeClassData: AccClassDetails = new AccClassDetails();
   private destroy$: Subject<void> = new Subject<void>();
-  public paymentAndReceiveReportPageLoadModel: PaymentAndReceiveReportPageLoadModel =
-    new PaymentAndReceiveReportPageLoadModel();
+  public paymentAndReceiveReportPageLoadModel: PaymentAndReceiveReportPageLoadModel = new PaymentAndReceiveReportPageLoadModel();
   private reportModel: ReportCommonModel = new ReportCommonModel();
   iFrameUrl: SafeResourceUrl;
   displayIFrame = false;
@@ -72,7 +70,7 @@ export class ReceivedAndPaymentReportsComponent implements OnInit {
     // private loanInfoReportService: LoanInfoReportService,
     private receivedAndPaymentReportService: ReceivedAndPaymentReportService
   ) {
-    this.reportModel.ReportName = 'CCULB_rptReceivedPayment4thByBank';
+    this.reportModel.ReportName = 'rptReceivedPayment4th';
     this.reportModel.Values = [];
   }
 
@@ -133,49 +131,68 @@ export class ReceivedAndPaymentReportsComponent implements OnInit {
     var fValue = this.ReceivedAndPaymentForm.value;
     this.reportModel.Values = [];
 
-    if (fValue.LanguageModeRb == 0 && this.chbIsBankStatus) {
-      this.reportModel.ReportName = 'CCULB_rptReceivedPayment4thByBank';
-    }
+    // if (fValue.LanguageModeRb == 0 && this.chbIsBankStatus) {
+    //   this.reportModel.ReportName = 'CCULB_rptReceivedPayment4thByBank';
+    // }
 
-    if (fValue.LanguageModeRb == 0) {
-      this.reportModel.ReportName = 'CCULB_rptReceivedPayment3rd';
-    }
-    if (fValue.LanguageModeRb == 1) {
-      this.reportModel.ReportName = 'CCULB_rptReceivedPayment3rdB';
-    }
-    if (fValue.LanguageModeRb == 0 && !this.chbIsBankStatus) {
-      this.reportModel.ReportName = 'CCULB_rptReceivedPayment4th';
-    }
+    // if (fValue.LanguageModeRb == 0) {
+    //   this.reportModel.ReportName = 'CCULB_rptReceivedPayment3rd';
+    // }
+    // if (fValue.LanguageModeRb == 1) {
+    //   this.reportModel.ReportName = 'CCULB_rptReceivedPayment3rdB';
+    // }
+    // if (fValue.LanguageModeRb == 0 && !this.chbIsBankStatus) {
+    //  // this.reportModel.ReportName = 'CCULB_rptReceivedPayment4th';
+    //   this.reportModel.ReportName = 'CCULB_rptReceivedPayment3rd';
+    // }
 
-    if (fValue.LanguageModeRb == 1 && !this.chbIsBankStatus) {
-      this.reportModel.ReportName = 'CCULB_rptReceivedPayment4thB';
-    }
+    // if (fValue.LanguageModeRb == 1 && !this.chbIsBankStatus) {
+    //   this.reportModel.ReportName = 'CCULB_rptReceivedPayment4thB';
+    // }
 
     this.reportModel.Values.push(new ReportKeyValue('fDate', this.storefDate));
 
     this.reportModel.Values.push(new ReportKeyValue('tDate', this.storetDate));
 
-    if (fValue.LanguageModeRb == 0) {
-      this.reportModel.Values.push(
-        new ReportKeyValue('Name1', 'Receipts & Payments - Summary')
-      );
-    } else if (fValue.LanguageModeRb == 1) {
-      this.reportModel.Values.push(
-        new ReportKeyValue('Name1', 'Av`vb Ges cÖ`vb - mvims‡¶c')
-      );
-    } else if (fValue.LanguageModeRb == 0 && !this.chbIsBankStatus) {
+    // if (fValue.LanguageModeRb == 0) {
+    //   this.reportModel.Values.push(
+    //     new ReportKeyValue('Name1', 'Receipts & Payments - Summary')
+    //   );
+    // } else if (fValue.LanguageModeRb == 1) {
+    //   this.reportModel.Values.push(
+    //     new ReportKeyValue('Name1', 'Av`vb Ges cÖ`vb - mvims‡¶c')
+    //   );
+    // } else if (fValue.LanguageModeRb == 0 && !this.chbIsBankStatus) {
+    //   this.reportModel.Values.push(
+    //     new ReportKeyValue('Name1', 'Receipts & Payments - Details')
+    //   );
+    // } else if (fValue.LanguageModeRb == 0 && this.chbIsBankStatus) {
+    //   this.reportModel.Values.push(
+    //     new ReportKeyValue('Name1', 'Receipts & Payments - Bank')
+    //   );
+    // } else if (fValue.LanguageModeRb == 1 && !this.chbIsBankStatus) {
+    //   this.reportModel.Values.push(
+    //     new ReportKeyValue('Name1', 'Av`vb Ges cÖ`vb - c~b© weeiY')
+    //   );
+    // }
+
+    if (!fValue.CashAndHandControl) {
       this.reportModel.Values.push(
         new ReportKeyValue('Name1', 'Receipts & Payments - Details')
       );
-    } else if (fValue.LanguageModeRb == 0 && this.chbIsBankStatus) {
+      this.reportModel.ReportName = 'CCULB_rptReceivedPayment4th';
+    }
+    if (fValue.CashAndHandControl) {
       this.reportModel.Values.push(
         new ReportKeyValue('Name1', 'Receipts & Payments - Bank')
       );
-    } else if (fValue.LanguageModeRb == 1 && !this.chbIsBankStatus) {
-      this.reportModel.Values.push(
-        new ReportKeyValue('Name1', 'Av`vb Ges cÖ`vb - c~b© weeiY')
-      );
+      this.reportModel.ReportName = 'CCULB_rptReceivedPayment4thByBank';
     }
+    this.reportModel.Values.push(new ReportKeyValue('showZero', fValue.IsZero));
+
+    this.reportModel.Values.push(
+      new ReportKeyValue('IsBank', fValue.CashAndHandControl)
+    );
 
     console.log(this.reportModel.Values);
   }

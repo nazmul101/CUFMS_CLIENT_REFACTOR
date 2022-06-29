@@ -110,6 +110,9 @@ export class AccountStatusChangeComponent implements OnInit {
       );
   };
   changeMemberInfoHandler = (e) => {
+    if(e.target.value==''){
+      return;
+    }
     this.MemNo = e.target.value;
     this.spinner.show();
     this.AccountingService.GetMemberInformation(Number(this.MemNo))

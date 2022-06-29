@@ -1,5 +1,12 @@
+import { FormControl, FormGroup, Validators } from '@angular/forms';
 import { select } from '@ngrx/store';
-import { Component, EventEmitter, OnDestroy, OnInit, Output } from '@angular/core';
+import {
+  Component,
+  EventEmitter,
+  OnDestroy,
+  OnInit,
+  Output,
+} from '@angular/core';
 import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
 import { NgxSpinnerService } from 'ngx-spinner';
 import { Subject } from 'rxjs';
@@ -7,7 +14,6 @@ import { first } from 'rxjs/operators';
 import { AllMemInfoModel } from 'src/app/modules/accounting/models/member-application.model';
 import { AllMemberInformationService } from 'src/app/services/all-member-information.service';
 import { isNumber } from '@ng-bootstrap/ng-bootstrap/util/util';
-
 
 @Component({
   selector: 'app-all-member-information',
@@ -17,17 +23,24 @@ import { isNumber } from '@ng-bootstrap/ng-bootstrap/util/util';
 export class AllMemberInformationComponent implements OnInit {
   dataList: AllMemInfoModel[] = [];
   showDataList: AllMemInfoModel[] = [];
+  allmeminfoForm: FormGroup;
 
   constructor(
     private memInformationService: AllMemberInformationService,
     private spinner: NgxSpinnerService,
-    public activeModal: NgbActiveModal,
+    public activeModal: NgbActiveModal
   ) {}
 
   ngOnInit(): void {
     this.getDataList();
+    this.initializeForm();
   }
 
+  private initializeForm() {
+    this.allmeminfoForm = new FormGroup({
+      searchMember: new FormControl('', [Validators.required]),
+    });
+  }
   getDataList = () => {
     this.spinner.show();
     this.memInformationService
@@ -37,7 +50,7 @@ export class AllMemberInformationComponent implements OnInit {
         (x: AllMemInfoModel[]) => {
           this.spinner.hide();
           this.dataList = x;
-          this.showDataList = x;
+          // this.showDataList = x;
         },
         (err) => {
           this.spinner.hide();
@@ -45,15 +58,20 @@ export class AllMemberInformationComponent implements OnInit {
       );
   };
 
-  memberSearch(event:any){
-    console.log(event);
-    if(Number(event)){
-      this.showDataList = this.dataList.filter(x=>x.MemNo.toString().startsWith(event));
-    }
-    else{
-      event = event.toString().toLocaleLowerCase();
-      this.showDataList = this.dataList.filter(x=>x.MemName.toLocaleLowerCase().startsWith(event));
+  memberSearch() {
+   let value = this.allmeminfoForm.value.searchMember;
+    console.log("this is value",value);
+    if (Number(value)) {
+      this.showDataList = this.dataList.filter((x) =>
+        x.MemNo.toString().startsWith(value)
+      );
+      console.log('this is list if', this.showDataList);
+    } else {
+      value = value.toString().toLocaleLowerCase();
+      this.showDataList = this.dataList.filter((x) =>
+        x.MemName.toLocaleLowerCase().startsWith(value)
+      );
+      console.log('this is list else', this.showDataList);
     }
   }
-
 }

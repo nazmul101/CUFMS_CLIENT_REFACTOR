@@ -119,6 +119,7 @@ export class PensionProcessComponent implements OnInit, OnDestroy {
         .pipe(takeUntil(this.destroy$))
         .subscribe(
           (data) => {
+            console.log("this is data", data)
             this.spinner.hide();
             if (!data.Success) {
               alert(data.Message);
