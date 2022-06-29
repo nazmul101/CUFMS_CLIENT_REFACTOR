@@ -19,6 +19,8 @@ import { CreateMemberDdlService } from '../../services/create-member-control-eve
 import { EditMemberApplicationService } from '../../services/edit-member-application-service';
 import { getCommonData } from 'src/app/selector/user.selectors';
 import { IApplicationCommonModel } from 'src/app/Models/Common.model';
+import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
+import { AllMemberInformationComponent } from 'src/app/pages/public/all-member-information/all-member-information.component';
 @Component({
   selector: 'app-edit-member-informations',
   templateUrl: './edit-member-informations.component.html',
@@ -49,7 +51,8 @@ export class EditMemberInformationsComponent implements OnInit {
     private spinner: NgxSpinnerService,
     private toaster: ToastrService,
     private editAccountService: EditLoanAccountService,
-    private store: Store
+    private store: Store,
+    private modalService: NgbModal
   ) {
     this.presentVillage = { VillageCode: 0 };
     this.permanentVillage = { VillageCode: 0 };
@@ -783,5 +786,20 @@ export class EditMemberInformationsComponent implements OnInit {
   viewTable(){
     this.tabularData = true;
   }
+
+    // show all member info
+    showAllMember() {
+      const modalRef = this.modalService.open(AllMemberInformationComponent, {
+        size: 'lg',
+        backdrop: 'static',
+        keyboard: false,
+      });
+      modalRef.result.then((data) => {
+        if (data != 0) {
+          this.editMemberInformationsForm.controls['MemberNo'].setValue(data);
+          this.getMemberInformation();
+        }
+      });
+    }
 
 }
