@@ -110,13 +110,13 @@ export class YeProfitLossAppropriationTransactionComponent implements OnInit {
       )
       .pipe(first())
       .subscribe((x: any) => {
-        console.log(x);
+        this.spinner.hide();
         if (x.Success) {
+          alert(x.Message);
           this.ngOnInit();
         } else {
           alert(x.Message);
         }
-        this.spinner.hide();
       });
   }
 

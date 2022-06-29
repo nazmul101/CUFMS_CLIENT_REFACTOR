@@ -407,24 +407,47 @@ export class AuditReportsComponent implements OnInit {
 
     if (fValue.rbReportName1 == 1) {
       this.reportModel.Values.push(new ReportKeyValue('rbt1', '0'));
+      this.reportModel.Values.push(new ReportKeyValue('radioSecond1', '0'));
     } else if (fValue.rbReportName1 == 2) {
       this.reportModel.Values.push(new ReportKeyValue('rbt1', '1'));
+      if (fValue.rbReportName2 == 1) {
+        this.reportModel.Values.push(new ReportKeyValue('radioSecond1', '0'));
+      } else if (fValue.rbReportName2 == 2) {
+        this.reportModel.Values.push(new ReportKeyValue('radioSecond1', '1'));
+      } else if (fValue.rbReportName2 == 3) {
+        this.reportModel.Values.push(new ReportKeyValue('radioSecond1', '2'));
+      }
+      else if (fValue.rbReportName2 == 4) {
+        this.reportModel.Values.push(new ReportKeyValue('radioSecond1', '3'));
+      }
     } else if (fValue.rbReportName1 == 3) {
       this.reportModel.Values.push(new ReportKeyValue('rbt1', '2'));
+      if (fValue.rbReportName2 == 1) {
+        this.reportModel.Values.push(new ReportKeyValue('radioSecond1', '0'));
+      } 
+      else if (fValue.rbReportName2 == 4) {
+        this.reportModel.Values.push(new ReportKeyValue('radioSecond1', '3'));
+      }
     } else if (fValue.rbReportName1 == 4) {
       this.reportModel.Values.push(new ReportKeyValue('rbt1', '3'));
+      if (fValue.rbReportName2 == 1) {
+        this.reportModel.Values.push(new ReportKeyValue('radioSecond1', '0'));
+      } 
+      else if (fValue.rbReportName2 == 4) {
+        this.reportModel.Values.push(new ReportKeyValue('radioSecond1', '3'));
+      }
     }
 
-    if (fValue.rbReportName2 == 1) {
-      this.reportModel.Values.push(new ReportKeyValue('radioSecond1', '0'));
-    } else if (fValue.rbReportName2 == 2) {
-      this.reportModel.Values.push(new ReportKeyValue('radioSecond1', '1'));
-    } else if (fValue.rbReportName2 == 3) {
-      this.reportModel.Values.push(new ReportKeyValue('radioSecond1', '2'));
-    }
-    else if (fValue.rbReportName2 == 4) {
-      this.reportModel.Values.push(new ReportKeyValue('radioSecond1', '3'));
-    }
+    // if (fValue.rbReportName2 == 1) {
+    //   this.reportModel.Values.push(new ReportKeyValue('radioSecond1', '0'));
+    // } else if (fValue.rbReportName2 == 2) {
+    //   this.reportModel.Values.push(new ReportKeyValue('radioSecond1', '1'));
+    // } else if (fValue.rbReportName2 == 3) {
+    //   this.reportModel.Values.push(new ReportKeyValue('radioSecond1', '2'));
+    // }
+    // else if (fValue.rbReportName2 == 4) {
+    //   this.reportModel.Values.push(new ReportKeyValue('radioSecond1', '3'));
+    // }
 
     console.log('heckalue:', fValue.IsAllFieldTypeChb);
 
