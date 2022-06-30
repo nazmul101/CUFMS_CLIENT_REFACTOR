@@ -9,7 +9,7 @@ export class ShowHideAccountTypeField{
     ShowUpdateButton:boolean;
 }
 
-export class AccountTypeInputHelp extends ShowHideAccountTypeField{  
+export class AccountTypeInputHelp extends ShowHideAccountTypeField{
     GeneralAccountTypeList: IdDescription[];
     CorrAccountTypeList: IdDescription[];
     AccountTypeList: IdDescription[];
@@ -21,6 +21,7 @@ export class AccountTypeInputHelp extends ShowHideAccountTypeField{
     TransactionTypeList: IdDescription[];
     PaymentModeList: IdDescription[];
     FineModeList: IdDescription[];
+    ShowSubmitButton: boolean;
 }
 
 export class AccountTypeViewModel extends ShowHideAccountTypeField{
