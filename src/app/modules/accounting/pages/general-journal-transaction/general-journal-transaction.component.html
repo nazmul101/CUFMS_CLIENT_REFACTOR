@@ -116,6 +116,7 @@
                       id="{{ 'GLDebitAmtSet' + i }}"
                       formControlName="GLDebitAmt"
                       onClick="this.setSelectionRange(0, this.value.length)"
+                      appOnlyNumber
                       onfocus="this.select()"
                       (change)="onChangeDebit(i, item)"
                     />
@@ -127,6 +128,7 @@
                       id="{{ 'GLCreditAmtSet' + i }}"
                       formControlName="GLCreditAmt"
                       onClick="this.setSelectionRange(0, this.value.length)"
+                      appOnlyNumber
                       onfocus="this.select()"
                       (change)="onChangeCredit(i, item)"
                     />
@@ -148,14 +150,14 @@
             </div>
             <div class="col-md-2 mt-2">Total Amount: </div>
             <div class="col-md-2">
-              <input *ngIf="grneralJournalTransactionForm.value.TransactionType!=3 && grneralJournalTransactionForm.value.TotalDebitAmount!=0" type="text" formControlName="TotalDebitAmount" class="form-control mt-1 pt-0" required>
-              <input *ngIf="grneralJournalTransactionForm.value.TransactionType!=3 && grneralJournalTransactionForm.value.TotalCreditAmount!=0" type="text" formControlName="TotalCreditAmount" class="form-control mt-1 pt-0" required>
-              <input *ngIf="grneralJournalTransactionForm.value.TransactionType==3" type="text" formControlName="TotalDebitAmount" class="form-control mt-1 pt-0" required>
+              <input *ngIf="grneralJournalTransactionForm.value.TransactionType!=3 && grneralJournalTransactionForm.value.TotalDebitAmount!=0" type="text" formControlName="TotalDebitAmount" class="form-control mt-1 pt-0" required readonly>
+              <input *ngIf="grneralJournalTransactionForm.value.TransactionType!=3 && grneralJournalTransactionForm.value.TotalCreditAmount!=0" type="text" formControlName="TotalCreditAmount" class="form-control mt-1 pt-0" required readonly>
+              <input *ngIf="grneralJournalTransactionForm.value.TransactionType==3" type="text" formControlName="TotalDebitAmount" class="form-control mt-1 pt-0" required readonly>
             </div>
             <div class="col-md-2">
-              <input *ngIf="grneralJournalTransactionForm.value.TransactionType!=3 && grneralJournalTransactionForm.value.TotalDebitAmount!=0" type="text" formControlName="TotalDebitAmount" class="form-control mt-1 pt-0" required>
-              <input *ngIf="grneralJournalTransactionForm.value.TransactionType!=3 && grneralJournalTransactionForm.value.TotalCreditAmount!=0" type="text" formControlName="TotalCreditAmount" class="form-control mt-1 pt-0" required>
-              <input *ngIf="grneralJournalTransactionForm.value.TransactionType==3" type="text" formControlName="TotalCreditAmount" class="form-control mt-1 pt-0" required>
+              <input *ngIf="grneralJournalTransactionForm.value.TransactionType!=3 && grneralJournalTransactionForm.value.TotalDebitAmount!=0" type="text" formControlName="TotalDebitAmount" class="form-control mt-1 pt-0" required readonly>
+              <input *ngIf="grneralJournalTransactionForm.value.TransactionType!=3 && grneralJournalTransactionForm.value.TotalCreditAmount!=0" type="text" formControlName="TotalCreditAmount" class="form-control mt-1 pt-0" required readonly>
+              <input *ngIf="grneralJournalTransactionForm.value.TransactionType==3" type="text" formControlName="TotalCreditAmount" class="form-control mt-1 pt-0" required readonly>
             </div>
           </div>
         </div>

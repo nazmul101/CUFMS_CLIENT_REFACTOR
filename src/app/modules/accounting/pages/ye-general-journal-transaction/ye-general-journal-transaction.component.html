@@ -154,6 +154,7 @@
                         onClick="this.setSelectionRange(0, this.value.length)"
                         onfocus="this.select()"
                         (change)="onChangeDebit(i, item)"
+                        appOnlyNumber
                       />
                     </div>
                     <div class="col-md-2">
@@ -167,6 +168,7 @@
                         onfocus="this.select()"
                         value="item.GLCreditAmt"
                         (change)="onChangeCredit(i, item)"
+                        appOnlyNumber
                       />
                     </div>
 
