@@ -61,6 +61,7 @@ export class YeGeneralJournalTransactionComponent implements OnInit {
   VPrintFlag: any;
   VPrintFOptFlag: any;
   temporary: YeGeneralJounalTrnDepositTrnModel = new YeGeneralJounalTrnDepositTrnModel();
+  storeVoucherNo: any;
 
   constructor(
     private yeGeneralJournalTrnService: YeGeneralJournalTransactionService,
@@ -541,8 +542,10 @@ export class YeGeneralJournalTransactionComponent implements OnInit {
       .generalJournalFinalUpdateData(this.yeGrneralJournalTransactionForm.value)
       .pipe(first())
       .subscribe((x: any) => {
-        if (x == 1) {
-          alert('Data updated successfully.');
+        if (x.Success) {
+          this.storeVoucherNo = x.VoucherNo;
+          alert(x.Message);
+          console.log('This is update call data :', x);
           if (this.VPrintFlag == 1 && this.VPrintFOptFlag == 1) {
             this.getReportToken();
           }
@@ -644,6 +647,9 @@ export class YeGeneralJournalTransactionComponent implements OnInit {
       this.reportModel.Values.push(
         new ReportKeyValue('BankCodeDesc', selectedBank.Description)
       );
+      this.reportModel.Values.push(
+        new ReportKeyValue('ChequeDescription', fValue.ChequeDescription)
+      );
     } else if (fValue.TransactionType == 3) {
       this.reportModel.Values.push(new ReportKeyValue('TrnTitle', 'TRANSFER'));
     } else {
@@ -653,7 +659,9 @@ export class YeGeneralJournalTransactionComponent implements OnInit {
     this.reportModel.Values.push(
       new ReportKeyValue('TransactionType', fValue.TransactionType)
     );
-    this.reportModel.Values.push(new ReportKeyValue('VchNo', fValue.VoucherNo));
+    this.reportModel.Values.push(
+      new ReportKeyValue('VchNo', this.storeVoucherNo)
+    );
     this.reportModel.Values.push(
       new ReportKeyValue('CashCode', fValue.CashCode)
     );
