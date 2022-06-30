@@ -356,7 +356,7 @@ export class YeGeneralJournalTransactionComponent implements OnInit {
           .GLDebitAmt == 0 ||
           this.yeGrneralJournalTransactionForm.value.DepositTransactions[i - 1]
             .GLDebitAmt == '') &&
-        (this.yeGrneralJournalTransactionForm.value.TransactionType != '3' ||
+        (this.yeGrneralJournalTransactionForm.value.TransactionType != '3' &&
           this.yeGrneralJournalTransactionForm.value.TransactionType != '4')
       ) {
         alert('Not Allowed Debit Transaction');
@@ -401,12 +401,13 @@ export class YeGeneralJournalTransactionComponent implements OnInit {
         this.yeGrneralJournalTransactionForm.value.DepositTransactions[i]
           .GLCreditAmt
       );
+      console.log(this.yeGrneralJournalTransactionForm.value.TransactionType)
       if (
         (this.yeGrneralJournalTransactionForm.value.DepositTransactions[i - 1]
           .GLCreditAmt == '0' ||
           this.yeGrneralJournalTransactionForm.value.DepositTransactions[i - 1]
             .GLCreditAmt == '') &&
-        (this.yeGrneralJournalTransactionForm.value.TransactionType != '3' ||
+        (this.yeGrneralJournalTransactionForm.value.TransactionType != '3' &&
           this.yeGrneralJournalTransactionForm.value.TransactionType != '4')
       ) {
         alert('Not Allowed Credit Transaction');
@@ -491,6 +492,12 @@ export class YeGeneralJournalTransactionComponent implements OnInit {
   }
 
   updateVerify() {
+    if(this.yeGrneralJournalTransactionForm.value.TransactionType == '3' &&
+     this.totalDebitAmount!=this.totalCreditAmount){
+      alert('Total Debit & Credit Not Equal');
+      return;
+     }
+
     if (
       this.yeGrneralJournalTransactionForm.value.TransactionType == '0' ||
       this.yeGrneralJournalTransactionForm.value.TransactionType == ''
