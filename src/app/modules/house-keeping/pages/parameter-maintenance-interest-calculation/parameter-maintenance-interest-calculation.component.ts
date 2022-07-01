@@ -395,7 +395,7 @@ export class ParameterMaintenanceInterestCalculationComponent
       this.inputData.PrmInterestType = +this.loadData.PrmInterestType;
       this.inputData.PrmLastOpenDate = this.loadData.PrmLastOpenDate;
       this.inputData.PrmMaxBalForInt = +this.InterestCalculationForm.value
-        .PrmMinBalForInt;
+        .PrmMaxBalForInt;
       this.inputData.PrmMaxIntAmt = +this.InterestCalculationForm.value
         .PrmMaxIntAmt;
       this.inputData.PrmMinBalForInt = +this.InterestCalculationForm.value
@@ -483,7 +483,7 @@ export class ParameterMaintenanceInterestCalculationComponent
       this.inputData.PrmIntRate = this.loadData.PrmIntRate;
       this.inputData.PrmInterestType = this.loadData.PrmInterestType;
       this.inputData.PrmLastOpenDate = this.loadData.PrmLastOpenDate;
-      this.inputData.PrmMaxBalForInt = this.InterestCalculationForm.value.PrmMinBalForInt;
+      this.inputData.PrmMaxBalForInt = this.InterestCalculationForm.value.PrmMaxBalForInt;
       this.inputData.PrmMaxIntAmt = this.InterestCalculationForm.value.PrmMaxIntAmt;
       this.inputData.PrmMinBalForInt = this.InterestCalculationForm.value.PrmMinBalForInt;
       this.inputData.PrmMinIntAmt = this.InterestCalculationForm.value.PrmMinIntAmt;

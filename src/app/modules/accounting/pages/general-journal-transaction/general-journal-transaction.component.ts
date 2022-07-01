@@ -165,6 +165,9 @@ export class GeneralJournalTransactionComponent implements OnInit {
           () => document.getElementById(`TransactionTypeSet`).focus(),
           100
         );
+      },(err)=>{
+        this.spinner.hide();
+        alert('Something went wrong.')
       });
   }
   initializeForm() {
@@ -690,6 +693,9 @@ export class GeneralJournalTransactionComponent implements OnInit {
         this.grneralJournalTransactionForm.controls['GLCodeDropDown'].setValue(
           ''
         );
+      },(err)=>{
+        this.spinner.hide();
+        alert('Something went wrong.')
       });
   }
 
@@ -748,6 +754,9 @@ export class GeneralJournalTransactionComponent implements OnInit {
         } else {
           alert('Data did not updated.');
         }
+      },(err)=>{
+        this.spinner.hide();
+        alert('Something went wrong.')
       });
   }
 
@@ -790,6 +799,9 @@ export class GeneralJournalTransactionComponent implements OnInit {
           this.addItem(data);
         });
         this.VoucherList = x;
+      },(err)=>{
+        this.spinner.hide();
+        alert('Something went wrong.')
       });
   }
   modalNo() {

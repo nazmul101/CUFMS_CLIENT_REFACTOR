@@ -41,7 +41,7 @@ export class OnlyNumberWithoutDecimalDirective {
       'text/plain'
     );
     if (clipboardData) {
-      const regEx = new RegExp('/^[0-9]+(.[0-9]*){0,1}$/g');
+      const regEx = new RegExp('^[0-9]*$');
       if (!regEx.test(clipboardData)) {
         event.preventDefault();
       }

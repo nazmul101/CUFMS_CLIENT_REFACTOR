@@ -138,6 +138,9 @@ export class YeGeneralJournalTransactionComponent implements OnInit {
           () => document.getElementById(`TransactionTypeSet`).focus(),
           100
         );
+      },(err)=>{
+        this.spinner.hide();
+        alert('Something went wrong.')
       });
     setTimeout(
       () => document.getElementById(`TransactionTypeSet`).focus(),
@@ -195,6 +198,9 @@ export class YeGeneralJournalTransactionComponent implements OnInit {
         this.showGLCode = true;
         this.showGLCatagory = false;
         this.backGLCode += 1;
+      },(err)=>{
+        this.spinner.hide();
+        alert('Something went wrong.')
       });
   }
 
@@ -252,6 +258,9 @@ export class YeGeneralJournalTransactionComponent implements OnInit {
           () => document.getElementById(`TrnDescSet${len - 1}`).focus(),
           100
         );
+      },(err)=>{
+        this.spinner.hide();
+        alert('Something went wrong.')
       });
   }
 
@@ -488,6 +497,9 @@ export class YeGeneralJournalTransactionComponent implements OnInit {
           this.addItem(data);
         });
         console.log(this.DepositTransactionData);
+      },(err)=>{
+        this.spinner.hide();
+        alert('Something went wrong.')
       });
   }
 
@@ -560,6 +572,9 @@ export class YeGeneralJournalTransactionComponent implements OnInit {
         } else {
           alert('Data did not updated.');
         }
+      },(err)=>{
+        this.spinner.hide();
+        alert('Something went wrong.')
       });
   }
 
@@ -607,6 +622,9 @@ export class YeGeneralJournalTransactionComponent implements OnInit {
         });
         this.SavedTransactions = x;
         console.log(this.SavedTransactions);
+      },(err)=>{
+        this.spinner.hide();
+        alert('Something went wrong.')
       });
   }
   modalNo() {
