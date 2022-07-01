@@ -1,10 +1,5 @@
 import { Component, OnDestroy, OnInit } from '@angular/core';
-import {
-  FormBuilder,
-  FormControl,
-  FormGroup,
-  Validators,
-} from '@angular/forms';
+import { FormBuilder, FormControl, FormGroup } from '@angular/forms';
 import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
 import { select, Store } from '@ngrx/store';
 import { NgxSpinnerService } from 'ngx-spinner';
@@ -108,7 +103,7 @@ export class StandardProcessComponent implements OnInit, OnDestroy {
       item != null ? item.Id : value
     );
     this.pService
-      .GetInterestDetails(value)
+      .GetInterestDetails(value, 1)
       .pipe(takeUntil(this.destroy$))
       .subscribe((data) => {
         this.interestDetailsData = data?.Data;
@@ -135,7 +130,7 @@ export class StandardProcessComponent implements OnInit, OnDestroy {
               alert(data.Message);
               return;
             }
-            console.log("Testttt---->>",data)
+            console.log('Testttt---->>', data);
             this.calculationStatusList = data.Data;
             alert('Calculation Done');
           },

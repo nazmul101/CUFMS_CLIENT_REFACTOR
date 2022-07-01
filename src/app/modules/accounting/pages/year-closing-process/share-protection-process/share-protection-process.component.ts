@@ -1,10 +1,5 @@
 import { Component, OnDestroy, OnInit } from '@angular/core';
-import {
-  FormBuilder,
-  FormControl,
-  FormGroup,
-  Validators,
-} from '@angular/forms';
+import { FormBuilder, FormControl, FormGroup } from '@angular/forms';
 import { NgxSpinnerService } from 'ngx-spinner';
 import { ToastrService } from 'ngx-toastr';
 import { Subject } from 'rxjs';
@@ -82,7 +77,7 @@ export class ShareProtectionProcessComponent implements OnInit, OnDestroy {
       item != null ? item.Id : value
     );
     this.pService
-      .GetInterestDetails(value)
+      .GetInterestDetails(value, 0)
       .pipe(takeUntil(this.destroy$))
       .subscribe((data) => {
         this.interestDetailsData = data?.Data;
@@ -100,7 +95,7 @@ export class ShareProtectionProcessComponent implements OnInit, OnDestroy {
         .subscribe(
           (data) => {
             this.calculationStatusList = data;
-            console.log("CalCulatedData:::->",this.calculationStatusList)
+            console.log('CalCulatedData:::->', this.calculationStatusList);
             this.spinner.hide();
             alert('Calculation Done');
           },

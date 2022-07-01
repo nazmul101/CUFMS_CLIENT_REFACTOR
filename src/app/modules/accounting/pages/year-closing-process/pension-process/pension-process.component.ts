@@ -1,11 +1,6 @@
 import { Component, OnDestroy, OnInit } from '@angular/core';
-import {
-  FormBuilder,
-  FormControl,
-  FormGroup,
-  Validators,
-} from '@angular/forms';
-import { SafeResourceUrl, DomSanitizer } from '@angular/platform-browser';
+import { FormBuilder, FormControl, FormGroup } from '@angular/forms';
+import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
 import { Store } from '@ngrx/store';
 import { NgxSpinnerService } from 'ngx-spinner';
 import { ToastrService } from 'ngx-toastr';
@@ -102,9 +97,10 @@ export class PensionProcessComponent implements OnInit, OnDestroy {
       item != null ? item.Id : value
     );
     this.pService
-      .GetInterestDetails(value)
+      .GetInterestDetails(value, 2)
       .pipe(takeUntil(this.destroy$))
       .subscribe((data) => {
+        console.log('RequiredData---->', data);
         this.interestDetailsData = data?.Data;
         this.calculationStatusList = data?.StatusData;
       });
@@ -119,7 +115,7 @@ export class PensionProcessComponent implements OnInit, OnDestroy {
         .pipe(takeUntil(this.destroy$))
         .subscribe(
           (data) => {
-            console.log("this is data", data)
+            console.log('this is data', data);
             this.spinner.hide();
             if (!data.Success) {
               alert(data.Message);
@@ -224,7 +220,8 @@ export class PensionProcessComponent implements OnInit, OnDestroy {
       this.reportModel.ReportName = 'rptCsPensionInterestReportAll';
     } else {
       this.reportModel.Values.push(
-        new ReportKeyValue('BranchValue',fValue.BranchCode));
+        new ReportKeyValue('BranchValue', fValue.BranchCode)
+      );
       this.reportModel.ReportName = 'rptCsSBInterestReportPension';
     }
 

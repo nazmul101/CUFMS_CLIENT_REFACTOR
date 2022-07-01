@@ -120,7 +120,7 @@ export class DividendProcessComponent implements OnInit, OnDestroy {
       item != null ? item.Id : value
     );
     this.pService
-      .GetInterestDetails(value)
+      .GetInterestDetails(value, 0)
       .pipe(takeUntil(this.destroy$))
       .subscribe((data) => {
         this.interestDetailsData = data?.Data;
@@ -252,7 +252,6 @@ export class DividendProcessComponent implements OnInit, OnDestroy {
     }
 
     this.getReportToken();
-
   }
 
   public setParameter2(): void {
@@ -288,9 +287,7 @@ export class DividendProcessComponent implements OnInit, OnDestroy {
       this.reportModel.Values.push(new ReportKeyValue('BranchValue', '0'));
       this.reportModel.ReportName = 'CCULB_rptCsShareInterestDetailReportAll';
     } else {
-      this.reportModel.Values.push(
-        new ReportKeyValue('BranchValue', '0')
-      );
+      this.reportModel.Values.push(new ReportKeyValue('BranchValue', '0'));
       this.reportModel.ReportName = 'rptCsShareInterestDetailReport';
     }
 

@@ -1,17 +1,16 @@
 import { HttpClient, HttpErrorResponse } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { Observable, throwError } from 'rxjs';
-import { retry, catchError, tap, map } from 'rxjs/operators';
+import { catchError, retry } from 'rxjs/operators';
 import { IdDescription } from 'src/app/interfaces/id-description';
 import { environment } from 'src/environments/environment';
 import {
   CalculationStatusModel,
-  InterestParamModel,
+  DebateVerifyAccounts,
   ProcessPostModel,
   ProcessResponse,
-  RebateResponse,
   RebateProcessPostModel,
-  DebateVerifyAccounts,
+  RebateResponse,
   ServiceChargeResponse,
 } from '../models/year-closing-process.model';
 
@@ -37,12 +36,14 @@ export class YearClosingProcessService {
       .pipe(catchError(this.handleError));
   }
 
-  public GetInterestDetails(accTypeId: number): Observable<any> {
+  public GetInterestDetails(accTypeId: number, type: number): Observable<any> {
     return this.httpClient
       .get<any>(
         this.apiAction +
           `StandardIntProcess/GetInterestDetails?accTypeId=` +
-          accTypeId
+          accTypeId +
+          `&&type=` +
+          type
       )
       .pipe(catchError(this.handleError));
   }
