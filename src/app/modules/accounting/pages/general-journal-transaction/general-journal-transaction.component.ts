@@ -58,6 +58,8 @@ export class GeneralJournalTransactionComponent implements OnInit {
   private reportModel: ReportCommonModel = new ReportCommonModel();
   private destroy$: Subject<void> = new Subject<void>();
   Voucher: string = '';
+  PrintFlag:any;
+  PrintFOptFlag:any;
 
   constructor(
     private generalJournalTrnService: GeneralJournalTransactionService,
@@ -118,7 +120,9 @@ export class GeneralJournalTransactionComponent implements OnInit {
       .generalJournalTrnPageNewLoad(this.module)
       .pipe(first())
       .subscribe((x: any) => {
-        console.log(x);
+        console.log("Alll Data--->>>",x);
+        this.PrintFlag=x.PrintFlag;
+        this.PrintFOptFlag=x.PrintFOptFlag;
         this.TransactionTypeEnum = x.TrancsactionTypeDropDown;
         this.GLCodeDropDown = x.GLCodeDropDown;
         this.GLBankCodeDropDown = x.GLBankCodeDropDown;
@@ -741,8 +745,11 @@ export class GeneralJournalTransactionComponent implements OnInit {
           this.Voucher = x.VoucherNo;
           alert(x.Message);
           console.log('This is update call data :', x);
-
-          this.getReportToken();
+          if(this.PrintFlag==1 && this.PrintFOptFlag==1)
+          {
+            this.getReportToken();
+    
+          }
           this.ngOnInit();
         } else {
           alert('Data did not updated.');

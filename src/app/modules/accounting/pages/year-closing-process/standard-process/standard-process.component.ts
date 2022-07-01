@@ -118,7 +118,7 @@ export class StandardProcessComponent implements OnInit, OnDestroy {
 
   onCalculation(): void {
     if (confirm('Are you sure?')) {
-      //this.spinner.show();
+      this.spinner.show();
       var formValue = this.setupForm.value;
       var IsAllBranch = false;
       if (!formValue?.BranchId) {
@@ -135,6 +135,7 @@ export class StandardProcessComponent implements OnInit, OnDestroy {
               alert(data.Message);
               return;
             }
+            console.log("Testttt---->>",data)
             this.calculationStatusList = data.Data;
             alert('Calculation Done');
           },

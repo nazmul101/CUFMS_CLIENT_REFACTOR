@@ -1,42 +1,36 @@
-<div class="modal-header" *ngIf="showDiv">
-  <h4 class="modal-title">Cheque Book Update</h4>
-  <button
-    type="button"
-    class="close"
-    (click)="activeModal.dismiss()"
-    aria-label="Close"
-  >
+<div class="modal-header">
+  <h4 class="modal-title">New Cheque book Issue</h4>
+  <button type="button" class="close" (click)="activeModal.dismiss()" aria-label="Close">
     <span aria-hidden="true">&times;</span>
   </button>
 </div>
-<form [formGroup]="ChequeCounterForm" class="mx-auto mt-3 border col-md-7 pb-3">
-  <p class="bg-dark title" *ngIf="showHide">Counter Cheque Book Issue</p>
+<form [formGroup]="ChequeBookIssueForm" class="mx-auto border col-md-12 pb-3 mt-2">
   <div class="form-row">
-    <label for="inputDesc" class="col-md-2">Cheque Prefix:</label>
+    <label for="ChkPre" class="col-md-3">Cheque Prefix:</label>
     <div class="pl-2 form-group col-md-6">
       <input
         type="text"
-        formControlName="ChqeFx"
-        (keydown)="onEnterChqeFxHandler($event)"
+        formControlName="ChkPre"
+        (keydown)="onEnterChkPreHandler($event)"
         class="form-control"
-        id="inputDesc"
+        id="ChkPre"
       />
     </div>
   </div>
   <div class="form-row">
-    <label for="inputDesc" class="col-md-2">Number Of Pages :</label>
+    <label for="NoOfPages" class="col-md-3">Number Of Pages :</label>
     <div class="pl-2 form-group col-md-6">
       <input
         type="text"
-        formControlName="ChqbPage"
-        (keydown)="onEnterChqbPageHandler($event)"
+        formControlName="NoOfPages"
+        (keydown)="onEnterNoOfPagesHandler($event)"
         class="form-control"
-        id="ChqbPage"
+        id="NoOfPages"
       />
     </div>
   </div>
   <div class="form-row">
-    <label for="inputDesc" class="col-md-2">Beginning No:</label>
+    <label for="BeginNo" class="col-md-3">Beginning No:</label>
     <div class="pl-2 form-group col-md-6">
       <input
         appOnlyNumber
@@ -44,13 +38,13 @@
         formControlName="BeginNo"
         class="form-control"
         id="BeginNo"
-        (focusout)="begNoChanged()"
+        (focusout)="BeginNoChk()"
         (keydown)="onEnterBeginNoHandler($event)"
       />
     </div>
   </div>
   <div class="form-row">
-    <label for="inputDesc" class="col-md-2">Ending No :</label>
+    <label for="EndNo" class="col-md-3">Ending No :</label>
     <div class="pl-2 form-group col-md-6">
       <input
         appOnlyNumber
@@ -62,34 +56,31 @@
       />
     </div>
   </div>
-  <div class="form-row" *ngIf="showHide">
-    <label class="col-md-2 col-form-label">Issue Date :</label>
-    <div class="pl-2 form-group col-md-6">
-      <input
-        id="dateFormat"
-        type="text"
-        placeholder="DD/MM/YYYY"
-        class="form-control"
-        bsDatepicker
-        formControlName="ChqBIssDt"
-        [bsConfig]="{ dateInputFormat: 'DD/MM/YYYY' }"
-        (input)="dateChanged()"
-      />
-    </div>
-  </div>
-  <div class="col-md-9 mx-auto buttons">
-    <button type="button" class="btn btn_1 ml-4" (click)="insertDetails()">
-      Submit
+  <div class="col-md-7 mx-auto submit">
+    <button
+      type="button"
+      class="btn btn_1 mt-3 ml-4"
+      (click)="PreviousChqBook()"
+    >
+      Update
     </button>
-    <button type="button" class="btn ml-5" (click)="getTableReportData()">
+    <button type="button" class="btn mt-3 ml-5" (click)="chequeInformation()">
       View
     </button>
   </div>
 </form>
-<div
-  *ngIf="chequeDetails.length != 0 && displayTabularData"
-  class="mx-auto mt-1 col-md-7 set-height"
->
+<div *ngIf="showModal" class="modal_alert py-5">
+  <p class="text-center">Cheque Book/Leaf Already Exit will be Stop ...... ?</p>
+  <div class="col-md-5 mx-auto d-flex justify-content-between buttons pt-3">
+    <button class="btn btn-primary" value="1" (click)="CheckBtnState($event)">
+      No
+    </button>
+    <button class="btn btn-danger" value="0" (click)="CheckBtnState($event)">
+      Stop
+    </button>
+  </div>
+</div>
+<div *ngIf="chequeInfo.length != 0" class="mx-auto col-md-7 set-height">
   <table id="Data">
     <tr>
       <th>Chq. Prefix</th>
@@ -98,12 +89,12 @@
       <th>Chq.Status</th>
       <th>Status Date</th>
     </tr>
-    <tr *ngFor="let item of chequeDetails">
+    <tr *ngFor="let item of chequeInfo">
       <td>{{ item.ChqeFx }}</td>
       <td>{{ item.ChqSlNo }}</td>
       <td>{{ item.ChqBIssDt }}</td>
       <td>{{ item.ChqPStatDesc }}</td>
-      <td></td>
+      <td>{{ item.ChqPDt }}</td>
     </tr>
   </table>
 </div>
