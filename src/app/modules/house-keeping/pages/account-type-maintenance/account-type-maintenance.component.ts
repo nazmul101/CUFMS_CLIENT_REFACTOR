@@ -41,6 +41,7 @@ export class AccountTypeMaintenanceComponent implements OnInit, OnDestroy {
       .subscribe((data) => {
         this.inputHelpData = data;
       });
+
   }
 
   private initializeForm() {

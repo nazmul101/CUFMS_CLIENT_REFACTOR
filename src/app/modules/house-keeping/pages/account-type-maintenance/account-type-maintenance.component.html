@@ -278,7 +278,7 @@
             <div class="col-md-6"></div>
             <div class="col-md-7">
               <button type="button" class="btn " (click)="onUpdate()" *ngIf="detailsData.Details.AccTypeCode>0 && hasData">Update</button>
-              <button type="button" class="btn " (click)="onSubmit()" *ngIf="detailsData.Details.AccTypeCode>0 && !hasData">Submit</button>
+              <button type="button" class="btn " (click)="onSubmit()" *ngIf="detailsData.Details.AccTypeCode>0 && !hasData && inputHelpData.ShowSubmitButton==true">Submit</button>
               <button type="button" (click)="updateMiscellaneousAcc()" class="ml-2 btn ">MisellaneousA/c</button>
               <button type="button" (click)="loadAllData()" class="ml-2 btn ">View</button>
             </div>

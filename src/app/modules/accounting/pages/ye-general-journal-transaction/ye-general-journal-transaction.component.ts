@@ -60,8 +60,9 @@ export class YeGeneralJournalTransactionComponent implements OnInit {
   UserData: UserInfo;
   VPrintFlag: any;
   VPrintFOptFlag: any;
-  temporary: YeGeneralJounalTrnDepositTrnModel =
-    new YeGeneralJounalTrnDepositTrnModel();
+  temporary: YeGeneralJounalTrnDepositTrnModel = new YeGeneralJounalTrnDepositTrnModel();
+  storeVoucherNo: any;
+
   constructor(
     private yeGeneralJournalTrnService: YeGeneralJournalTransactionService,
     private fb: FormBuilder,
@@ -97,7 +98,8 @@ export class YeGeneralJournalTransactionComponent implements OnInit {
       CtrlPrmAutoVchFlag: new FormControl(''),
       TransactionType: new FormControl(''),
       TransactionTypeDDL: new FormControl('0'),
-      BankType: new FormControl('0'),
+      BankType: new FormControl(''),
+
       ChequeNo: new FormControl(''),
       ChequeDescription: new FormControl(''),
       VoucherNo: new FormControl('', [Validators.required]),
@@ -232,8 +234,9 @@ export class YeGeneralJournalTransactionComponent implements OnInit {
         this.DepositTransactions = this.yeGrneralJournalTransactionForm.get(
           'DepositTransactions'
         ) as FormArray;
-        var temp =
-          this.DepositTransactions.value[this.DepositTransactions.length - 1];
+        var temp = this.DepositTransactions.value[
+          this.DepositTransactions.length - 1
+        ];
         this.DepositTransactions.removeAt(this.DepositTransactions.length - 1);
 
         this.temporary.GLAccNo = x.GLAccNo;
@@ -274,8 +277,9 @@ export class YeGeneralJournalTransactionComponent implements OnInit {
     this.DepositTransactions = this.yeGrneralJournalTransactionForm.get(
       'DepositTransactions'
     ) as FormArray;
-    var temp =
-      this.DepositTransactions.value[this.DepositTransactions.length - 1];
+    var temp = this.DepositTransactions.value[
+      this.DepositTransactions.length - 1
+    ];
     this.DepositTransactions.removeAt(this.DepositTransactions.length - 1);
 
     this.temporary.GLAccNo = selectedCode.GLAccNo;
@@ -352,7 +356,7 @@ export class YeGeneralJournalTransactionComponent implements OnInit {
           .GLDebitAmt == 0 ||
           this.yeGrneralJournalTransactionForm.value.DepositTransactions[i - 1]
             .GLDebitAmt == '') &&
-        (this.yeGrneralJournalTransactionForm.value.TransactionType != '3' ||
+        (this.yeGrneralJournalTransactionForm.value.TransactionType != '3' &&
           this.yeGrneralJournalTransactionForm.value.TransactionType != '4')
       ) {
         alert('Not Allowed Debit Transaction');
@@ -397,12 +401,13 @@ export class YeGeneralJournalTransactionComponent implements OnInit {
         this.yeGrneralJournalTransactionForm.value.DepositTransactions[i]
           .GLCreditAmt
       );
+      console.log(this.yeGrneralJournalTransactionForm.value.TransactionType)
       if (
         (this.yeGrneralJournalTransactionForm.value.DepositTransactions[i - 1]
           .GLCreditAmt == '0' ||
           this.yeGrneralJournalTransactionForm.value.DepositTransactions[i - 1]
             .GLCreditAmt == '') &&
-        (this.yeGrneralJournalTransactionForm.value.TransactionType != '3' ||
+        (this.yeGrneralJournalTransactionForm.value.TransactionType != '3' &&
           this.yeGrneralJournalTransactionForm.value.TransactionType != '4')
       ) {
         alert('Not Allowed Credit Transaction');
@@ -432,24 +437,19 @@ export class YeGeneralJournalTransactionComponent implements OnInit {
       Id: this.yeGrneralJournalTransactionForm.value.DepositTransactions[i].Id,
       CtrlProcDate: this.CashDataAll.CtrlProcDate,
       TrnTypeDes: this.yeGrneralJournalTransactionForm.value.TransactionType,
-      GLAccNo:
-        this.yeGrneralJournalTransactionForm.value.DepositTransactions[i]
-          .GLAccNo,
-      TrnDesc:
-        this.yeGrneralJournalTransactionForm.value.DepositTransactions[i]
-          .TrnDesc,
-      GLAccDesc:
-        this.yeGrneralJournalTransactionForm.value.DepositTransactions[i]
-          .GLAccDesc,
-      GLDebitAmt:
-        this.yeGrneralJournalTransactionForm.value.DepositTransactions[i]
-          .GLDebitAmt,
-      GLCreditAmt:
-        this.yeGrneralJournalTransactionForm.value.DepositTransactions[i]
-          .GLCreditAmt,
-      MarkRecord:
-        this.yeGrneralJournalTransactionForm.value.DepositTransactions[i]
-          .MarkRecord,
+      GLAccNo: this.yeGrneralJournalTransactionForm.value.DepositTransactions[i]
+        .GLAccNo,
+      TrnDesc: this.yeGrneralJournalTransactionForm.value.DepositTransactions[i]
+        .TrnDesc,
+      GLAccDesc: this.yeGrneralJournalTransactionForm.value.DepositTransactions[
+        i
+      ].GLAccDesc,
+      GLDebitAmt: this.yeGrneralJournalTransactionForm.value
+        .DepositTransactions[i].GLDebitAmt,
+      GLCreditAmt: this.yeGrneralJournalTransactionForm.value
+        .DepositTransactions[i].GLCreditAmt,
+      MarkRecord: this.yeGrneralJournalTransactionForm.value
+        .DepositTransactions[i].MarkRecord,
       CashCode: this.CashDataAll.CashCode,
       IsUpdateSelf: i == this.DepositTransactions.length - 1 ? false : true,
     };
@@ -492,6 +492,12 @@ export class YeGeneralJournalTransactionComponent implements OnInit {
   }
 
   updateVerify() {
+    if(this.yeGrneralJournalTransactionForm.value.TransactionType == '3' &&
+     this.totalDebitAmount!=this.totalCreditAmount){
+      alert('Total Debit & Credit Not Equal');
+      return;
+     }
+
     if (
       this.yeGrneralJournalTransactionForm.value.TransactionType == '0' ||
       this.yeGrneralJournalTransactionForm.value.TransactionType == ''
@@ -543,8 +549,10 @@ export class YeGeneralJournalTransactionComponent implements OnInit {
       .generalJournalFinalUpdateData(this.yeGrneralJournalTransactionForm.value)
       .pipe(first())
       .subscribe((x: any) => {
-        if (x == 1) {
-          alert('Data updated successfully.');
+        if (x.Success) {
+          this.storeVoucherNo = x.VoucherNo;
+          alert(x.Message);
+          console.log('This is update call data :', x);
           if (this.VPrintFlag == 1 && this.VPrintFOptFlag == 1) {
             this.getReportToken();
           }
@@ -639,29 +647,34 @@ export class YeGeneralJournalTransactionComponent implements OnInit {
       this.reportModel.Values.push(new ReportKeyValue('TrnTitle', 'CASH'));
     } else if (fValue.TransactionType == 48) {
       this.reportModel.Values.push(new ReportKeyValue('TrnTitle', 'BANK'));
-    }
-    if (fValue.TransactionType == 3) {
+      this.reportModel.Values.push(
+        new ReportKeyValue('BankCode', fValue.BankType)
+      );
+      let selectedBank = this.BankCodeList.find((x) => x.Id == fValue.BankType);
+      this.reportModel.Values.push(
+        new ReportKeyValue('BankCodeDesc', selectedBank.Description)
+      );
+      this.reportModel.Values.push(
+        new ReportKeyValue('ChequeDescription', fValue.ChequeDescription)
+      );
+    } else if (fValue.TransactionType == 3) {
       this.reportModel.Values.push(new ReportKeyValue('TrnTitle', 'TRANSFER'));
     } else {
       this.reportModel.Values.push(new ReportKeyValue('TrnTitle', ' '));
     }
-  
-   if(fValue.TransactionType==3)
-    {
-          this.reportModel.Values.push(
-         new ReportKeyValue('TrnTitle',   "TRANSFER"));
-    }
-    else
-    {
-      this.reportModel.Values.push(
-        new ReportKeyValue('TrnTitle',   " "));
-    }
+
     this.reportModel.Values.push(
-      new ReportKeyValue('VchNo', fValue.VoucherNo)
+      new ReportKeyValue('TransactionType', fValue.TransactionType)
     );
-
-
-    this.reportModel.Values.push(new ReportKeyValue('VchNo', fValue.VoucherNo));
+    this.reportModel.Values.push(
+      new ReportKeyValue('VchNo', this.storeVoucherNo)
+    );
+    this.reportModel.Values.push(
+      new ReportKeyValue('CashCode', fValue.CashCode)
+    );
+    this.reportModel.Values.push(
+      new ReportKeyValue('CashCodeDesc', fValue.CashCodeDesc)
+    );
 
     console.log(this.reportModel.Values);
   }
@@ -671,4 +684,19 @@ export class YeGeneralJournalTransactionComponent implements OnInit {
 
     window.open(iFramePath, '_blank');
   };
+  changeBankCode(event: any) {
+    let selectedCode = this.BankCodeList.find(
+      (x) => x.Id == event.target.value
+    );
+    if (selectedCode) {
+      this.yeGrneralJournalTransactionForm.controls['BankType'].setValue(
+        event.target.value
+      );
+      // this.yeGrneralJournalTransactionForm.controls['BankTypeDesc'].setValue(
+      //   event.target.value
+      // );
+    } else {
+      alert('Please enter a valid Bank Type');
+    }
+  }
 }

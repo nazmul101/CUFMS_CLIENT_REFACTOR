@@ -38,6 +38,7 @@ import {
 } from 'src/app/Models/report-common.model';
 import { ReportCommonService } from 'src/app/services/report-common.service';
 import { ChequeBookCounterModalComponent } from '../counter-cheque-book/cheque-book-counter-modal/cheque-book-counter-modal.component';
+import { ChequeIssueServiceService } from '../../services/cheque-issue-service.service';
 
 @Component({
   selector: 'app-payment-transaction-withdrawal',
@@ -77,6 +78,7 @@ export class PaymentTransactionWithdrawalComponent
     private fb: FormBuilder,
     private toaster: ToastrService,
     private pService: PaymentWithdrawalService,
+    private cService: ChequeIssueServiceService,
     private modalService: NgbModal,
     private spinner: NgxSpinnerService,
     private accService: AccountingService,
@@ -204,6 +206,7 @@ export class PaymentTransactionWithdrawalComponent
     ).setAccountType(value);
 
     var fValue = this.paymentWithdrawalForm.value;
+    this.cService.AccTypeCode = value?value:'0';
     this.pService
       .OnAccountTypeChange(fValue)
       .pipe(takeUntil(this.destroy$))
@@ -342,6 +345,10 @@ export class PaymentTransactionWithdrawalComponent
           data.AccountNo
         );
         document.getElementById(`TransactionTypeCode`).focus();
+        this.cService.AccNo = this.detailsData?.AccountNo?this.detailsData?.AccountNo:'0';
+        this.cService.OldAccNO = this.detailsData?.OldAccountNo?this.detailsData?.OldAccountNo:'0';
+        this.cService.MemType = this.detailsData?.MemType?this.detailsData?.MemType:'0';
+        this.cService.MemNo = fValue.MemberNo?fValue.MemberNo:'0';
       });
     this.TrnHistory();
   }

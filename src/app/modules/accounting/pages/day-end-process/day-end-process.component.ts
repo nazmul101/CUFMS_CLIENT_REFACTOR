@@ -57,7 +57,6 @@ export class DayEndProcessComponent implements OnInit, OnDestroy {
       .pipe(takeUntil(this.destroy$))
       .subscribe((data) => {
         this.dayEndProcessInputHelp = data;
-        this.showdiv = data?.isYearClose;
         this.dayEndProcessForm.controls['ProcessDate'].setValue(
           data.ProcessDate
         );
@@ -80,39 +79,12 @@ export class DayEndProcessComponent implements OnInit, OnDestroy {
       .subscribe((data: any) => {
         this.spinner.hide();
         if (data.Success) {
-          if (data.isYearClose) {
-            this.showdiv = true;
-            alert('Today is June 30, You can close the year');
-            return;
-          } else {
-            alert(data.Message);
-            this.router.navigate(['/sign-in']);
-          }
+          alert(data.Message);
+          this.router.navigate(['/sign-in']);
         } else {
           alert(data.Message);
         }
       });
   }
 
-  YearEnd(): void {
-    if (!this.dayEndProcessForm.value.EndYear) {
-      alert('Your Year End Date Not Found!');
-      return;
-    }
-    if (confirm('Are You Sure Want To End Year?')) {
-      this.spinner.show();
-      var fValue = this.dayEndProcessForm.value.EndYear;
-      this.pService
-        .YearEnd(fValue)
-        .pipe(takeUntil(this.destroy$))
-        .subscribe((data) => {
-          this.spinner.hide();
-          if (data.Success) {
-            alert(data.Message);
-          } else {
-            alert(data.Message);
-          }
-        });
-    }
-  }
 }
