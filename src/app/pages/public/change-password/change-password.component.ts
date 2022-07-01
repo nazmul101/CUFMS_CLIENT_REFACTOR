@@ -11,6 +11,7 @@ import { AuthenticationService } from '../../../services/authentication.service'
   styleUrls: ['./change-password.component.css']
 })
 export class ChangePasswordComponent implements OnInit {
+  returnUrl: string;
 
   constructor(private route: ActivatedRoute,
     private router: Router,
@@ -23,6 +24,7 @@ export class ChangePasswordComponent implements OnInit {
     ConfirmPassword:string ="";
 
   ngOnInit(): void {
+    this.returnUrl = this.route.snapshot.queryParams['returnUrl'] || '/';
   }
 
   onSubmit():void{
@@ -35,7 +37,8 @@ export class ChangePasswordComponent implements OnInit {
     this.authenticationService.ChangePassword(data.CurrentPassword,data.NewPassword,data.ConfirmPassword).subscribe((x: JsonResponseModel)=>{
       if(x.Success){
         this.toastr.success("Password changed successfully !", "Success");
-        this.router.navigate(["sign-in"]);
+        this.router.navigate([this.returnUrl]);
+        // this.router.navigate(["sign-in"]);
       }
       else{
         this.toastr.error(x.Message, "Warning");
