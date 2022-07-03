@@ -121,7 +121,6 @@ export class UserTransactionLimitAccessibilityComponent implements OnInit {
       }
     }
     console.log(this.selectedCode);
-    document.getElementById(`LIdsCashCredit`).focus();
   }
 
   // Get Infromation by UserID

@@ -602,4 +602,11 @@ export class HouseKeepingService {
       data
     );
   }
+
+
+  public GetCashReport() {
+    return this.httpClient.get(
+      createUrl(`HouseKeeping/CashReportControl/GetAll`)
+    );
+  }
 }
