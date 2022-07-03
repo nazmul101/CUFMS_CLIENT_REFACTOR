@@ -1,3 +1,4 @@
+import { DatePipe } from '@angular/common';
 import { Component, OnInit } from '@angular/core';
 import { FormControl, FormGroup } from '@angular/forms';
 import { Router } from '@angular/router';
@@ -32,7 +33,8 @@ export class ParameterMaintenanceCustomerServiceComponent implements OnInit {
     private toastr: ToastrService,
     private modalService: NgbModal,
     private slabService: SlabMaintainService,
-    private router: Router
+    private router: Router,
+    private datepipe: DatePipe,
   ) {}
 
   ngOnInit(): void {
@@ -145,10 +147,14 @@ export class ParameterMaintenanceCustomerServiceComponent implements OnInit {
 
   setSelectValues(accType: number) {
     this.CustomerServiceForm.controls['AccClosingFees'].setValue(
-      this.accTypeData.AccClosingFees
+      this.accTypeData.AccClosingFees.toLocaleString('en-US',{
+        minimumFractionDigits:2
+      })
     );
     this.CustomerServiceForm.controls['AccProcFees'].setValue(
-      this.accTypeData.AccProcFees
+      this.accTypeData.AccProcFees.toLocaleString('en-US',{
+        minimumFractionDigits:2
+      })
     );
     this.CustomerServiceForm.controls['AccProcFlag'].setValue(
       this.accTypeData.AccProcFlag
@@ -166,7 +172,9 @@ export class ParameterMaintenanceCustomerServiceComponent implements OnInit {
       this.accTypeData.AnniversaryFlag
     );
     this.CustomerServiceForm.controls['AutoDepositFees'].setValue(
-      this.accTypeData.AutoDepositFees
+      this.accTypeData.AutoDepositFees.toLocaleString('en-US',{
+        minimumFractionDigits:2,
+      })
     );
     this.CustomerServiceForm.controls['AutoDepositFlag'].setValue(
       this.accTypeData.AutoDepositFlag
@@ -196,13 +204,17 @@ export class ParameterMaintenanceCustomerServiceComponent implements OnInit {
       this.accTypeData.IntWithdrDays
     );
     this.CustomerServiceForm.controls['InterestRate'].setValue(
-      this.accTypeData.InterestRate
+      this.accTypeData.InterestRate.toLocaleString('en-US',{
+        minimumFractionDigits: 2
+      })
     );
     this.CustomerServiceForm.controls['LoanCalculationMethod'].setValue(
       this.accTypeData.LoanCalculationMethod
     );
     this.CustomerServiceForm.controls['LoanGuarantyAmtPerc'].setValue(
-      this.accTypeData.LoanGuarantyAmtPerc
+      this.accTypeData.LoanGuarantyAmtPerc.toLocaleString('en-US',{
+        minimumFractionDigits: 2
+      })
     );
     this.CustomerServiceForm.controls['LoanPenaltyAmtPerc'].setValue(
       this.accTypeData.LoanPenaltyAmtPerc
@@ -353,6 +365,7 @@ export class ParameterMaintenanceCustomerServiceComponent implements OnInit {
       if (this.CustomerServiceForm.value.AccType != '') {
         this.spinner.show();
         console.log('This is submit data', this.CustomerServiceForm.value);
+        this.CustomerServiceForm.value.ProvBegDate = this.datepipe.transform(this.CustomerServiceForm.value.ProvBegDate, 'yyyy-MM-dd');
         this.houseKeepingService
           .PerameterControlCustomerServiceUpdate(this.CustomerServiceForm.value)
           .pipe(first())
