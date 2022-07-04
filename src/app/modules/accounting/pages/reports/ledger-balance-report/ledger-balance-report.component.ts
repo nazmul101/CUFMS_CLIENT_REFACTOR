@@ -129,7 +129,7 @@ export class LedgerBalanceReportComponent implements OnInit, OnDestroy {
       OldAccNoFrom: new FormControl(''),
       OldAccNoTo: new FormControl(''),
 
-      rbOldAccNoWise: new FormControl('1'),
+      rbOldAccNoWise: new FormControl('2'),
     });
   }
   ngOnDestroy(): void {
