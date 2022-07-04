@@ -75,6 +75,7 @@ export class ChartOfAccountReportComponent implements OnInit, OnDestroy {
       MainHeadId: new FormControl('0'),
       SubHeadId: new FormControl('0'),
       BankAccountType: new FormControl('0'),
+      rbLanguage: new FormControl('0'),
     });
   }
 
@@ -126,6 +127,13 @@ export class ChartOfAccountReportComponent implements OnInit, OnDestroy {
   private setParameter(): void {
     var fValue = this.coaReportForm.value;
     this.reportModel.Values = [];
+
+    if (fValue.rbLanguage == '0') {
+      this.reportModel.ReportName = 'cculbrptGLChartOfAccountReport';
+    } else {
+      this.reportModel.ReportName = 'rptGLChartOfAccountReportB';
+    }
+
     this.reportModel.Values.push(new ReportKeyValue('Head', fValue.HeadId));
     this.reportModel.Values.push(
       new ReportKeyValue('MainHead', fValue.MainHeadId)
