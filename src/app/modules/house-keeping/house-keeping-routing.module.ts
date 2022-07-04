@@ -62,6 +62,7 @@ import { ResetUnitDayEndConfirmationComponent } from './pages/reset-unit-day-end
 import { SmsConfigurationComponent } from './pages/sms-configuration/sms-configuration.component';
 import { DesignationCodeMaintenanceComponent } from './pages/designation-code-maintenance/designation-code-maintenance.component';
 import { BankCodeMaintenanceComponent } from './pages/bank-code-maintenance/bank-code-maintenance.component';
+import { CashReportControlByACTypeComponent } from './pages/cash-report-control-by-a-c-type/cash-report-control-by-a-c-type.component';
 
 const routes: Routes = [
   { path: '', component: HouseKeepingComponent },
@@ -225,6 +226,7 @@ const routes: Routes = [
   { path: 'sms-configuration', component: SmsConfigurationComponent },
   { path: 'designation-code-maintenance', component: DesignationCodeMaintenanceComponent },
   { path: 'bank-code-maintenance', component: BankCodeMaintenanceComponent },
+  { path: 'cash-report-control-by-a-c-type', component: CashReportControlByACTypeComponent },
 ];
 
 @NgModule({

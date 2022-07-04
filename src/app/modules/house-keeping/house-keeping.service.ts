@@ -442,6 +442,16 @@ export class HouseKeepingService {
       )
     );
   }
+
+  public MutualAidServiceAccTypeChange(data: any) {
+    return this.httpClient.get(
+      createUrl(
+        `HouseKeeping/ParameterMaintenanceMutualAidService/AccTypeChange?accType=` +
+          data
+      )
+    );
+  }
+
   public MutualAidServiceSubmitData(data: any) {
     return this.httpClient.post(
       createUrl(`HouseKeeping/ParameterMaintenanceMutualAidService/SubmitData`),
@@ -590,6 +600,13 @@ export class HouseKeepingService {
     return this.httpClient.post(
       createUrl(`HouseKeeping/BankCode/Insert`),
       data
+    );
+  }
+
+
+  public GetCashReport() {
+    return this.httpClient.get(
+      createUrl(`HouseKeeping/CashReportControl/GetAll`)
     );
   }
 }

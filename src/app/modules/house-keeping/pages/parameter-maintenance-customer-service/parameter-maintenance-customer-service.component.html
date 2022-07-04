@@ -29,8 +29,8 @@
             </div>
         </div>
         <div *ngIf="accTypeData.CalculationMethodVisible" class="form-row ml-0 mt-2">
-            <label class="col-md-3" class="col-md-3">Calculation Method:</label>
-            <div class=" form-group pl-3 ml-4 col-md-6">
+            <label class="col-md-3" class="col-md-3 pl-1">Calculation Method:</label>
+            <div class=" form-group pl-2 ml-4 col-md-6">
                 <!-- (change)="selectChangeHandler($event)" -->
                 <select formControlName="CalculationMethod" class="form-control  mt-0 pt-0">
                     <option value="0" class="mt-0 pt-0">-Select-</option>
@@ -56,7 +56,7 @@
             <label class="col-md-3" for="inputDesc">Interest Rate:</label>
             <div class=" form-group pl-1 col-md-6">
                 <input formControlName="InterestRate" type="text" name="AccType"
-                    class="form-control desc-input mt-0 pt-0">
+                    class="form-control desc-input mt-0 pt-0" appOnlyNumber>
             </div>
         </div>
         <div *ngIf="accTypeData.FundRateVisible" class="form-row ml-0 mt-2">
@@ -93,7 +93,7 @@
             <label class="col-md-3" for="inputDesc">Min. Deposit Amount:</label>
             <div class=" form-group pl-1 col-md-6">
                 <input formControlName="MinDepositAmt" type="text" name="AccType"
-                    class="form-control desc-input mt-0 pt-0">
+                    class="form-control desc-input mt-0 pt-0" appOnlyNumber>
             </div>
         </div>
         <div *ngIf="accTypeData.RoundFlagVisible" class="form-row ml-0 mt-2">
@@ -110,7 +110,7 @@
         </div>
         <div *ngIf="accTypeData.IntWithdrDaysVisible" class="form-row ml-0 mt-2">
             <label class="col-md-3" for="inputDesc">Int.Withdrawal Days:</label>
-            <div class=" form-group pl-0 col-md-6">
+            <div class=" form-group pl-1 col-md-6">
                 <input formControlName="IntWithdrDays" type="text" name="AccType"
                     class="form-control desc-input mt-0 pt-0">
             </div>
@@ -119,7 +119,7 @@
             <label class="col-md-3 " for="inputDesc">Service Charge Amt.:</label>
             <div class=" form-group pl-0 col-md-6 ml-1">
                 <input formControlName="AccProcFees" type="text" name="AccType"
-                    class="form-control desc-input mt-0 pt-0">
+                    class="form-control desc-input mt-0 pt-0" appOnlyNumber>
             </div>
         </div>
         <div *ngIf="accTypeData.AccProcFlagVisible" class="form-row ml-0 mt-2">
@@ -127,8 +127,7 @@
             <div class=" form-group col-md-6">
                 <!-- (change)="selectChangeHandler($event)" -->
                 <select formControlName="AccProcFlag" class="form-control  mt-0 pt-0 desc-input">
-                    <option value="0" class="mt-0 pt-0  ">-Select-</option>
-                    <option *ngFor="let item of enumData.YesNoEnum" [value]="item.Id" class="mt-0 pt-0">
+                    <option *ngFor="let item of enumData.YesNoEnum" [value]="(item.Id-1)==0?1:0" class="mt-0 pt-0">
                         {{item.Description}}
                     </option>
                 </select>
@@ -145,14 +144,14 @@
             <label class="col-md-3" for="inputDesc">Penal Amount:</label>
             <div class=" form-group  col-md-6">
                 <input formControlName="PenalAmount" type="text" name="AccType"
-                    class="form-control desc-input mt-0 pt-0">
+                    class="form-control desc-input mt-0 pt-0" appOnlyNumber>
             </div>
         </div>
         <div *ngIf="accTypeData.MaxPenalAmountVisible" class="form-row ml-0 mt-2">
             <label class="col-md-3" for="inputDesc">Max. Penal Amount:</label>
             <div class=" form-group  col-md-6">
                 <input formControlName="MaxPenalAmount" type="text" name="AccType"
-                    class="form-control desc-input mt-0 pt-0">
+                    class="form-control desc-input mt-0 pt-0" appOnlyNumber>
             </div>
         </div>
         <div *ngIf="accTypeData.BenefitByVisible" class="form-row ml-0 mt-2">
@@ -172,14 +171,13 @@
             <div class="form-group col-md-6">
                 <!-- (change)="selectChangeHandler($event)" -->
                 <select formControlName="MandatoryDepFlag" class="form-control desc-input mt-0 pt-0">
-                    <option value="0" class="mt-0 pt-0">-Select-</option>
-                    <option *ngFor="let item of enumData.YesNoEnum" [value]="item.Id" class="mt-0 pt-0">
+                    <option *ngFor="let item of enumData.YesNoEnum" [value]="(item.Id-1)==0?1:0" class="mt-0 pt-0">
                         {{item.Description}}
                     </option>
                 </select>
             </div>
         </div>
-        <div *ngIf="accTypeData.AutoDepositFlagVisible" class="form-row  mt-2">
+        <div *ngIf="accTypeData.AutoDepositFlagVisible" class="form-row ml-0  mt-2">
             <label class="col-md-3">Auto Deposit Flag:</label>
             <div class=" form-group col-md-6">
                 <!-- (change)="selectChangeHandler($event)" -->
@@ -209,7 +207,7 @@
             <label class="col-md-3" for="inputDesc">Min. Balance Amount:</label>
             <div class=" form-group  col-md-6">
                 <input formControlName="MinBalanceAmt" type="text" name="AccType"
-                    class="form-control desc-input mt-0 pt-0">
+                    class="form-control desc-input mt-0 pt-0" appOnlyNumber>
             </div>
         </div>
         <div *ngIf="accTypeData.BenefitWByVisible" class="form-row ml-0 mt-2">

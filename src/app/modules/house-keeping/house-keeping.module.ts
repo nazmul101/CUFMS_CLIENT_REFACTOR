@@ -69,6 +69,7 @@ import { DesignationCodeMaintenanceComponent } from './pages/designation-code-ma
 import { BankCodeMaintenanceComponent } from './pages/bank-code-maintenance/bank-code-maintenance.component';
 import { OnlyNumberWithoutDecimalDirective } from './services/only-number-without-decimal.directive';
 import { OnlyNumberDirective } from './services/only-number.directive';
+import { CashReportControlByACTypeComponent } from './pages/cash-report-control-by-a-c-type/cash-report-control-by-a-c-type.component';
 
 @NgModule({
   declarations: [
@@ -134,6 +135,7 @@ import { OnlyNumberDirective } from './services/only-number.directive';
     BankCodeMaintenanceComponent,
     OnlyNumberDirective,
     OnlyNumberWithoutDecimalDirective,
+    CashReportControlByACTypeComponent,
   ],
   imports: [
     CommonModule,

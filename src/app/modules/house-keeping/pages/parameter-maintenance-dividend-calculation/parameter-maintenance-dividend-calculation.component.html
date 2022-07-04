@@ -71,7 +71,7 @@
                     <td *ngIf="!interestFixed">Interest Rate</td>
                     <td *ngIf="interestFixed">Input Fixed Rate</td>
                     <td>
-                        <input appOnlyNumber maxlength="5" type="text" (keydown)="onEnterPrmIntRateHandler($event)"  formControlName="PrmIntRate" class="form-control mt-0 pt-0">
+                        <input appOnlyNumber  type="text" (keydown)="onEnterPrmIntRateHandler($event)"  formControlName="PrmIntRate" class="form-control mt-0 pt-0">
                     </td>
                     <td></td>
                 </tr>
@@ -91,14 +91,14 @@
                 <tr *ngIf="showShare">
                     <td>Share Value</td>
                     <td>
-                        <input appOnlyNumber maxlength="3" type="text" id="PrmShareValue" (keydown)="onEnterPrmShareValueHandler($event)"  formControlName="PrmShareValue" class="form-control mt-0 pt-0">
+                        <input appOnlyNumber  type="text" id="PrmShareValue" (keydown)="onEnterPrmShareValueHandler($event)"  formControlName="PrmShareValue" class="form-control mt-0 pt-0">
                     </td>
                     <td></td>
                 </tr>
                 <tr>
                     <td>Minimum Balance for Dividend</td>
                     <td>
-                        <input appOnlyNumber maxlength="5" type="text" id="PrmMinBalForInt" (keydown)="onEnterPrmMinBalForIntHandler($event)" formControlName="PrmMinBalForInt" class="form-control mt-0 pt-0">
+                        <input appOnlyNumber  type="text" id="PrmMinBalForInt" (keydown)="onEnterPrmMinBalForIntHandler($event)" formControlName="PrmMinBalForInt" class="form-control mt-0 pt-0">
                     </td>
                     <td></td>
                 </tr>
@@ -106,7 +106,7 @@
                 <tr>
                     <td>Minimum Dividend Amount</td>
                     <td>
-                        <input appOnlyNumber maxlength="5" type="text" id="PrmMinIntAmt" (keydown)="onPrmMinIntAmtHandler($event)" formControlName="PrmMinIntAmt" class="form-control mt-0 pt-0">
+                        <input appOnlyNumber  type="text" id="PrmMinIntAmt" (keydown)="onPrmMinIntAmtHandler($event)" formControlName="PrmMinIntAmt" class="form-control mt-0 pt-0">
                     </td>
                     <td></td>
                 </tr>
@@ -158,27 +158,27 @@
                 <tr>
                     <td>Share Protection Minimum Balance</td>
                     <td>
-                        <input appOnlyNumber maxlength="6" type="text" id="ShareProtMinBalance" (keydown)="onEnterShareProtMinBalanceHandler($event)"  formControlName="ShareProtMinBalance" class="form-control mt-0 pt-0">
+                        <input appOnlyNumber  type="text" id="ShareProtMinBalance" (keydown)="onEnterShareProtMinBalanceHandler($event)"  formControlName="ShareProtMinBalance" class="form-control mt-0 pt-0">
                     </td>
                     <td></td>
                     <td>Share Protection Maximum Balance</td>
                     <td>
-                        <input appOnlyNumber maxlength="6" type="text" id="ShareProtMaxBalance" (keydown)="onEnterShareProtMaxBalanceHandler($event)" formControlName="ShareProtMaxBalance" class="form-control mt-0 pt-0">
+                        <input appOnlyNumber  type="text" id="ShareProtMaxBalance" (keydown)="onEnterShareProtMaxBalanceHandler($event)" formControlName="ShareProtMaxBalance" class="form-control mt-0 pt-0">
                     </td>
                 </tr>
                 <tr>
                     <td>Share Protection Interest Rate</td>
                     <td>
-                        <input appOnlyNumber maxlength="5" type="text" id="ShareProtIntRate" (keydown)="onEnterShareProtIntRateHandler($event)" formControlName="ShareProtIntRate" class="form-control mt-0 pt-0">
+                        <input appOnlyNumber type="text" id="ShareProtIntRate" (keydown)="onEnterShareProtIntRateHandler($event)" formControlName="ShareProtIntRate" class="form-control mt-0 pt-0">
                     </td>
                     <td></td>
                     <td>Share Protection Fixed Amount</td>
-                    <td><input appOnlyNumber maxlength="6" type="text" id="ShareProtFixedAmt" (keydown)="onEnterShareProtFixedAmtHandler($event)" formControlName="ShareProtFixedAmt" class="form-control mt-0 pt-0"></td>
+                    <td><input appOnlyNumber  type="text" id="ShareProtFixedAmt" (keydown)="onEnterShareProtFixedAmtHandler($event)" formControlName="ShareProtFixedAmt" class="form-control mt-0 pt-0"></td>
                 </tr>
                 <tr>
                     <td>Share Protection GL Code</td>
                     <td>
-                        <input appOnlyNumber maxlength="8" type="text" id="ShareProtGLCode" formControlName="ShareProtGLCode" (change)="changeShareProtectionCode()"
+                        <input appOnlyNumber  type="text" id="ShareProtGLCode" formControlName="ShareProtGLCode" (change)="changeShareProtectionCode()"
                             class="form-control mt-0 pt-0">
                     </td>
                     <td><input type="text" formControlName="ShareProtGLDesc" class="form-control mt-0 pt-0" readonly>

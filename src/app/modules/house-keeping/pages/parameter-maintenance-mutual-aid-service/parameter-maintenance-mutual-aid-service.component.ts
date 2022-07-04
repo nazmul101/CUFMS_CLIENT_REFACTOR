@@ -62,9 +62,8 @@ export class ParameterMaintenanceMutualAidServiceComponent implements OnInit {
           MutualAidMinBalance: Number(
             this.MutualAidServiceForm.value.MutualAidMinBalance
           ),
-          MutualAidMaxBalance: Number(
-            this.MutualAidServiceForm.value.MutualAidMaxBalance
-          ),
+          MutualAidMaxBalance: 
+            this.MutualAidServiceForm.value.MutualAidMaxBalance,
           MutualAidFixBalance: Number(
             this.MutualAidServiceForm.value.MutualAidFixBalance
           ),
@@ -93,12 +92,10 @@ export class ParameterMaintenanceMutualAidServiceComponent implements OnInit {
   selectChangeHandler(event: any) {
     console.log('value', event.target.value);
     this.houseKeepingService
-      .MutualAidServiceAccTypeTextChange(event.target.value)
+      .MutualAidServiceAccTypeChange(event.target.value)
       .pipe(first())
       .subscribe(
         (x: any) => {
-          console.log(x);
-          if (x.CheckData == true) {
             this.MutualAidServiceForm.controls['AccTypeCode'].setValue(
               event.target.value
             );
@@ -106,29 +103,20 @@ export class ParameterMaintenanceMutualAidServiceComponent implements OnInit {
               event.target.value
             );
             this.MutualAidServiceForm.controls['MutualAidMinBalance'].setValue(
-              x.MutualAidMinBalance
+              x.MutualAidMinBalance.toLocaleString('en-US',{
+                minimumFractionDigits:2
+              })
             );
             this.MutualAidServiceForm.controls['MutualAidMaxBalance'].setValue(
-              x.MutualAidMaxBalance
+              x.MutualAidMaxBalance.toLocaleString('en-US',{
+                minimumFractionDigits:2
+              })
             );
             this.MutualAidServiceForm.controls['MutualAidFixBalance'].setValue(
-              x.MutualAidFixBalance
+              x.MutualAidFixBalance.toLocaleString('en-US',{
+                minimumFractionDigits:2
+              })
             );
-          } else {
-            alert(x.Message);
-            this.MutualAidServiceForm.controls['AccTypeCode'].setValue('');
-            this.MutualAidServiceForm.controls['AccType'].setValue(0);
-            this.MutualAidServiceForm.controls['MutualAidMinBalance'].setValue(
-              ''
-            );
-            this.MutualAidServiceForm.controls['MutualAidMaxBalance'].setValue(
-              ''
-            );
-            this.MutualAidServiceForm.controls['MutualAidFixBalance'].setValue(
-              ''
-            );
-          }
-          this.spinner.hide();
         },
         (err) => {
           this.spinner.hide();

@@ -106,6 +106,7 @@ export class ParameterMaintenanceRebateCalculationComponent implements OnInit {
           RebateGlCrDesc:
             this.RebateCalculationForm.value.DebitGLCodeDescription,
         };
+        console.log(data);
         this.houseKeepingService
           .RebateCalculationSubmitData(data)
           .pipe(first())
