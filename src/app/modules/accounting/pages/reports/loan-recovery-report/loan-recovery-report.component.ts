@@ -98,7 +98,7 @@ export class LoanRecoveryReportComponent implements OnInit {
       LangModeRb: new FormControl('0'),
       CollectorCodeDdl: new FormControl('0'),
       CollectionRb: new FormControl('0'),
-      chbOldAccNoWise: new FormControl(''),
+      chbOldAccNoWise: new FormControl(false),
     });
     this.LoanRecoveryForm.get('CollectorCodeDdl').disable();
     this.LoanRecoveryForm.get('AllGroupDdl').disable();
@@ -326,25 +326,59 @@ export class LoanRecoveryReportComponent implements OnInit {
       new ReportKeyValue('chbOldAccNoWise', fValue.chbOldAccNoWise)
     );
 
+    this.reportModel.Values.push(
+      new ReportKeyValue('LanguageRb', fValue.LangModeRb)
+    );
+
     //report name lodgic start
 
     if (this.accTypeClassData.AccTypeClass == 1) {
       console.log('This is AccTypeMode 1 ');
-      this.reportModel.ReportName = 'CCULB_rptCSDailyLoanRecoveryReportE';
+      if(fValue.LangModeRb==0)
+      {
+        this.reportModel.ReportName = 'CCULB_rptCSDailyLoanRecoveryReportE';
+      }
+      else
+      {
+        this.reportModel.ReportName = 'rptCSDailyLoanRecoveryReport';
+      }
+    
     }
     if (this.accTypeClassData.AccTypeClass == 2) {
       console.log('This is AccTypeMode 2 ');
-      this.reportModel.ReportName = 'CCULB_rptCSWeeklyLoanRecoveryReportE';
+      if(fValue.LangModeRb==0)
+      {
+        this.reportModel.ReportName = 'CCULB_rptCSWeeklyLoanRecoveryReportE';
+      }
+      else
+      {
+        this.reportModel.ReportName = 'rptCSWeeklyLoanRecoveryReport';
+      }
+   
     }
-    if (this.accTypeClassData.AccTypeClass == 3 && fValue.chbOldAccNoWise) {
-      console.log('This is AccTypeMode 3 and oldAccNoWise');
-      this.reportModel.ReportName =
-        'CCULB_rptCSMonthlyLoanRecoveryReportE_ByOldAcc';
-    } else {
-      console.log('This is AccTypeMode 3 and not oldAccNoWise');
-      this.reportModel.ReportName = 'CCULB_rptCSMonthlyLoanRecoveryReportE';
-    }
-    //report name lodgic end
+    if (this.accTypeClassData.AccTypeClass == 3) {
+      console.log('This is AccTypeMode 3 and oldAccNoWise--->',fValue.chbOldAccNoWise);
+      if( fValue.LangModeRb==0 && fValue.chbOldAccNoWise)
+      {
+        this.reportModel.ReportName ='CCULB_rptCSMonthlyLoanRecoveryReportE_ByOldAcc';
+      }
+      else if( fValue.LangModeRb==0 && !fValue.chbOldAccNoWise)
+      {
+        this.reportModel.ReportName ='rptCSMonthlyLoanRecoveryReportE';
+        
+      }
+      else if(fValue.LangModeRb==1 && fValue.chbOldAccNoWise)
+      {
+        this.reportModel.ReportName ='rptCSMonthlyLoanRecoveryReport_ByOldAcc';
+      }
+
+      else if(fValue.LangModeRb==1 && !fValue.chbOldAccNoWise)
+      {
+        this.reportModel.ReportName ='rptCSMonthlyLoanRecoveryReport';
+      }  
+    
+    } 
+
 
     console.log(this.reportModel.Values);
   }

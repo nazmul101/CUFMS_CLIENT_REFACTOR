@@ -29,13 +29,11 @@ import { MutualAidServiceReportPageLoadModel } from '../../../models/mutual-aid-
   styleUrls: ['./detail-list-report.component.css'],
 })
 export class DetailListReportComponent implements OnInit {
-  public inputHelpData: LoanReceivedReportInputHelp =
-    new LoanReceivedReportInputHelp();
+  public inputHelpData: LoanReceivedReportInputHelp = new LoanReceivedReportInputHelp();
   UserData: UserInfo;
   public accTypeClassData: AccClassDetails = new AccClassDetails();
   private destroy$: Subject<void> = new Subject<void>();
-  public pageLoadModel: MutualAidServiceReportPageLoadModel =
-    new MutualAidServiceReportPageLoadModel();
+  public pageLoadModel: MutualAidServiceReportPageLoadModel = new MutualAidServiceReportPageLoadModel();
   private reportModel: ReportCommonModel = new ReportCommonModel();
   iFrameUrl: SafeResourceUrl;
   displayIFrame = false;
@@ -104,6 +102,7 @@ export class DetailListReportComponent implements OnInit {
       chbCloseAC: new FormControl(false),
       chbMiscAC: new FormControl(false),
       chbByOldAC: new FormControl(false),
+      rbLanguage: new FormControl('0'),
     });
 
     this.getInputHelpData();
@@ -211,12 +210,8 @@ export class DetailListReportComponent implements OnInit {
 
     // start date push
 
-    this.reportModel.Values.push(
-      new ReportKeyValue('fDate', this.storefDate)
-    );
-    this.reportModel.Values.push(
-      new ReportKeyValue('tDate', this.storetDate)
-    );
+    this.reportModel.Values.push(new ReportKeyValue('fDate', this.storefDate));
+    this.reportModel.Values.push(new ReportKeyValue('tDate', this.storetDate));
 
     // end date push
 
@@ -256,16 +251,36 @@ export class DetailListReportComponent implements OnInit {
     // report name logic start
     if (this.selectedItem.length == 1) {
       if (fValue.chbByOldAC) {
-        this.reportModel.ReportName = 'CCULB_rptCsDetailList01ByOldAccNo';
+        if (fValue.rbLanguage == '0') {
+          this.reportModel.ReportName = 'CCULB_rptCsDetailList01ByOldAccNo';
+        } else {
+          this.reportModel.ReportName = 'rptCsDetailList01ByOldAccNo_B';
+        }
       } else {
-        this.reportModel.ReportName = 'CCULB_rptCsDetailList01ByMemNo';
+        if (fValue.rbLanguage == '0') {
+          this.reportModel.ReportName = 'CCULB_rptCsDetailList01ByMemNo';
+        } else {
+          this.reportModel.ReportName = 'rptCsDetailList01ByMemNo_B';
+        }
       }
     } else if (this.selectedItem.length == 2) {
-      this.reportModel.ReportName = 'CCULB_rptCsDetailList02';
+      if (fValue.rbLanguage == '0') {
+        this.reportModel.ReportName = 'CCULB_rptCsDetailList02';
+      } else {
+        this.reportModel.ReportName = 'rptCsDetailList02_B';
+      }
     } else if (this.selectedItem.length == 3) {
-      this.reportModel.ReportName = 'CCULB_rptCsDetailList03';
+      if (fValue.rbLanguage == '0') {
+        this.reportModel.ReportName = 'CCULB_rptCsDetailList03';
+      } else {
+        this.reportModel.ReportName = 'rptCsDetailList03_B';
+      }
     } else if (this.selectedItem.length == 4) {
-      this.reportModel.ReportName = 'CCULB_rptCsDetailList04';
+      if (fValue.rbLanguage == '0') {
+        this.reportModel.ReportName = 'CCULB_rptCsDetailList04';
+      } else {
+        this.reportModel.ReportName = 'rptCsDetailList04_B';
+      }
     } else {
       this.reportModel.ReportName = 'CCULB_rptCsDetailList04';
     }
@@ -305,8 +320,8 @@ export class DetailListReportComponent implements OnInit {
   }
 
   onChangeCollectorCode(event: any) {
-    let CollectorCodeId =
-      this.DetailListReportForm.controls['CollectorCode'].value;
+    let CollectorCodeId = this.DetailListReportForm.controls['CollectorCode']
+      .value;
     console.log(CollectorCodeId);
     if (CollectorCodeId) {
       this.DetailListReportForm.patchValue({
@@ -484,25 +499,25 @@ export class DetailListReportComponent implements OnInit {
   //   console.log(this.storetDate);
   // }
 
-      // Date change event
-      applicationDateChange() {
-        var fv = this.DetailListReportForm.value;
-        var value = this.datepipe.transform(fv.IssueFromDate1, 'dd-MM-yyyy');
-        var formatedValue = this.aService.convertDateToString(value);
-        this.DetailListReportForm.value.IssueFromDate1 = formatedValue;
-        this.storefDate = formatedValue;
-        console.log(this.DetailListReportForm.value);
-        console.log("this is f date",this.storefDate);
-      }
-      applicationDateChange2() {
-        var fv = this.DetailListReportForm.value;
-        var value = this.datepipe.transform(fv.IssueToDate1, 'dd-MM-yyyy');
-        var formatedValue = this.aService.convertDateToString(value);
-        this.DetailListReportForm.value.IssueToDate1 = formatedValue;
-        this.storetDate = formatedValue;
-        console.log(this.DetailListReportForm.value);
-        console.log(this.storetDate);
-        console.log("this is t date",this.storetDate);
-        console.log("this is f date",this.storefDate);
-      }
+  // Date change event
+  applicationDateChange() {
+    var fv = this.DetailListReportForm.value;
+    var value = this.datepipe.transform(fv.IssueFromDate1, 'dd-MM-yyyy');
+    var formatedValue = this.aService.convertDateToString(value);
+    this.DetailListReportForm.value.IssueFromDate1 = formatedValue;
+    this.storefDate = formatedValue;
+    console.log(this.DetailListReportForm.value);
+    console.log('this is f date', this.storefDate);
+  }
+  applicationDateChange2() {
+    var fv = this.DetailListReportForm.value;
+    var value = this.datepipe.transform(fv.IssueToDate1, 'dd-MM-yyyy');
+    var formatedValue = this.aService.convertDateToString(value);
+    this.DetailListReportForm.value.IssueToDate1 = formatedValue;
+    this.storetDate = formatedValue;
+    console.log(this.DetailListReportForm.value);
+    console.log(this.storetDate);
+    console.log('this is t date', this.storetDate);
+    console.log('this is f date', this.storefDate);
+  }
 }
