@@ -300,8 +300,20 @@
             </div>
             <div class="form-group row">
               <div class="col-md-6 mx-auto">
-                <button id="update" type="button" class="btn btn-success" (click)="onUpdate()">
+                <button
+                  id="update"
+                  type="button"
+                  class="btn btn-success"
+                  (click)="onUpdate()"
+                >
                   Update
+                </button>
+                <button
+                  type="button"
+                  class="btn btn-info ml-2"
+                  (click)="refresh()"
+                >
+                  Refresh
                 </button>
               </div>
             </div>

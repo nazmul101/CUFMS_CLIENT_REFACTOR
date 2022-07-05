@@ -61,7 +61,7 @@ export class YeGlTrialBalanceReportComponent implements OnInit {
     this.YEGLTrialBalanceForm = new FormGroup({
       IssueFromDate: new FormControl(''),
       IssueToDate: new FormControl(''),
-      showZeroChb: new FormControl(''),
+      showZeroChb: new FormControl(false),
     });
 
     this.getInputHelpData();

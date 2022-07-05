@@ -125,6 +125,7 @@ export interface IInterestAccountDetails {
   FixedDepositAmount?: string;
   NoOfBenefit?: string;
   AvailableBenefit?: string;
+  CalPeriod?:number;
 
   AccOrgAmt?: string;
   IntRate?: string;
