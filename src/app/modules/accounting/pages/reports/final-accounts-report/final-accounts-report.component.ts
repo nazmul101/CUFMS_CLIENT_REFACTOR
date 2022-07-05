@@ -114,6 +114,8 @@ export class FinalAccountsReportComponent implements OnInit, OnDestroy {
       rbReportName: new FormControl('1'),
 
       chbShowZero: new FormControl(false),
+
+      rbLanguage: new FormControl('0'),
       // rbAccNoWise: new FormControl('1'),
     });
   }
@@ -128,6 +130,9 @@ export class FinalAccountsReportComponent implements OnInit, OnDestroy {
     var fValue = this.FinalAccountsReportForm.value;
     this.reportModel.Values = [];
 
+    this.reportModel.Values.push(
+      new ReportKeyValue('rbLanguage', fValue.rbLanguage)
+    );
     this.reportModel.Values.push(new ReportKeyValue('rbLayer', fValue.rbLayer));
 
     this.reportModel.Values.push(
@@ -148,26 +153,50 @@ export class FinalAccountsReportComponent implements OnInit, OnDestroy {
       // reports when no Grid is present
       if (fValue.rbReportName === '4') {
         // this.reportModel.ReportName = 'GLFinalAccTrialBalanceOld';
-        this.reportModel.ReportName = 'rptTrialBalanceOld';
+        if (fValue.rbLanguage == '0') {
+          this.reportModel.ReportName = 'rptTrialBalanceOld';
+        } else {
+          this.reportModel.ReportName = 'rptTrialBalanceOldB';
+        }
       } else if (fValue.rbReportName !== '4' && fValue.rbLayer === '1') {
         // this.reportModel.ReportName = 'GLFinalAccTrialBalance1st';
-        this.reportModel.ReportName = 'rptTrialBalance1st';
+        if (fValue.rbLanguage == '0') {
+          this.reportModel.ReportName = 'rptTrialBalance1st';
+        } else {
+          this.reportModel.ReportName = 'rptTrialBalance1stB';
+        }
       } else if (fValue.rbReportName !== '4' && fValue.rbLayer === '2') {
         // this.reportModel.ReportName = 'GLFinalAccTrialBalance2nd';
-        this.reportModel.ReportName = 'rptTrialBalance2nd';
+        if (fValue.rbLanguage == '0') {
+          this.reportModel.ReportName = 'rptTrialBalance2nd';
+        } else {
+          this.reportModel.ReportName = 'rptTrialBalance2ndB';
+        }
       } else if (fValue.rbReportName !== '4' && fValue.rbLayer === '3') {
         //this.reportModel.ReportName = 'GLFinalAccIncomeExpenses3rd';
-        this.reportModel.ReportName = 'rptIncomeExpenses3rd';
+        if (fValue.rbLanguage == '0') {
+          this.reportModel.ReportName = 'rptIncomeExpenses3rd';
+        } else {
+          this.reportModel.ReportName = 'rptIncomeExpenses3rdB';
+        }
       } else if (fValue.rbReportName !== '4' && fValue.rbLayer === '4') {
         // this.reportModel.ReportName = 'GLFinalAccIncomeExpenses4th';
-        this.reportModel.ReportName = 'rptIncomeExpenses4th';
+        if (fValue.rbLanguage == '0') {
+          this.reportModel.ReportName = 'rptIncomeExpenses4th';
+        } else {
+          this.reportModel.ReportName = 'rptIncomeExpenses4thB';
+        }
       }
     } else {
       // reports when there is Grid
       // first Grid start
       if (this.stage === 'stage1') {
         // this.reportModel.ReportName = 'GLFinalAccTrialBalance2nd';
-        this.reportModel.ReportName = 'rptTrialBalance2nd';
+        if (fValue.rbLanguage == '0') {
+          this.reportModel.ReportName = 'rptTrialBalance2nd';
+        } else {
+          this.reportModel.ReportName = 'rptTrialBalance2ndB';
+        }
         if (fValue.rbReportName === '1') {
           this.reportModel.Values.push(new ReportKeyValue('CommonNo1', '0'));
           this.reportModel.Values.push(
@@ -193,7 +222,11 @@ export class FinalAccountsReportComponent implements OnInit, OnDestroy {
       if (this.stage === 'stage2') {
         console.log('rbReportName', fValue.rbReportName);
         // this.reportModel.ReportName = 'GLFinalAccIncomeExpenses3rd';
-        this.reportModel.ReportName = 'rptIncomeExpenses3rd';
+        if (fValue.rbLanguage == '0') {
+          this.reportModel.ReportName = 'rptIncomeExpenses3rd';
+        } else {
+          this.reportModel.ReportName = 'rptIncomeExpenses3rdB';
+        }
 
         if (fValue.rbReportName === '1') {
           this.reportModel.Values.push(new ReportKeyValue('CommonNo1', '5'));
@@ -239,7 +272,11 @@ export class FinalAccountsReportComponent implements OnInit, OnDestroy {
       if (this.stage === 'stage3') {
         console.log('rbReportName', fValue.rbReportName);
         // this.reportModel.ReportName = 'GLFinalAccIncomeExpenses4th';
-        this.reportModel.ReportName = 'rptIncomeExpenses4th';
+        if (fValue.rbLanguage == '0') {
+          this.reportModel.ReportName = 'rptIncomeExpenses4th';
+        } else {
+          this.reportModel.ReportName = 'rptIncomeExpenses4thB';
+        }
         if (fValue.rbReportName === '1') {
           this.reportModel.Values.push(new ReportKeyValue('CommonNo1', '5'));
           this.reportModel.Values.push(
