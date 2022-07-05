@@ -78,6 +78,7 @@
           <table id="Data" class="col-md-12">
             <tr>
                 <th>SL.</th>
+                <th>AccType</th>
                 <th>Perticulars</th>
                 <th>No.(s)</th>
                 <th>Amount</th>
@@ -86,6 +87,7 @@
             </tr>
             <tr *ngFor="let item of previewSubHeadList">
                 <td class="text-center">{{item.Id}}</td>
+                <td class="text-center">{{item.AccType}}</td>
                 <td class="text-center">{{item.Perticulars}}</td>
                 <td class="text-center">{{item.Numbers}}</td>
                 <td class="text-center">{{item.Amount.toLocaleString('en-US', { minimumFractionDigits: 2 })}}</td>
