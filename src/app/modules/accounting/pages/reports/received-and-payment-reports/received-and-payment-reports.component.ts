@@ -110,7 +110,7 @@ export class ReceivedAndPaymentReportsComponent implements OnInit {
 
   public getReportToken = () => {
     this.spinner.show();
-    this.setParameter();
+    // this.setParameter();
     this.displayIFrame = true;
     console.log(this.reportModel);
     this.aService
@@ -127,55 +127,65 @@ export class ReceivedAndPaymentReportsComponent implements OnInit {
       );
     // }
   };
-  private setParameter(): void {
+   setParameter(): void {
     var fValue = this.ReceivedAndPaymentForm.value;
     this.reportModel.Values = [];
-
-    if(fValue.CashAndHandControl && fValue.LanguageModeRb==0)
+    if(fValue.CashAndHandControl && fValue.LanguageModeRb==1)
     {
-      this.reportModel.ReportName = 'CCULB_rptReceivedPayment4thByBank';
+      alert('Please UnCheck Only Cash In Hand & Bank Checkbox!!!')
+      return;
     }
-    else if(!fValue.CashAndHandControl && fValue.LanguageModeRb==0)
-    {
-      this.reportModel.ReportName = 'CCULB_rptReceivedPayment4th';
-    }
-    else if(!fValue.CashAndHandControl && fValue.LanguageModeRb==1)
-    {
-      this.reportModel.ReportName = 'CCULB_rptReceivedPayment4thB';
-    }
-    // else if(fValue.CashAndHandControl && fValue.LanguageModeRb==1)
-    // {
-    //   this.reportModel.ReportName = 'CCULB_rptReceivedPayment3rdB';
-    // }
-
-    
-
-    this.reportModel.Values.push(new ReportKeyValue('fDate', this.storefDate));
-
-    this.reportModel.Values.push(new ReportKeyValue('tDate', this.storetDate));
-
-
-    if (!fValue.CashAndHandControl) {
+    else{
+      if(fValue.CashAndHandControl && fValue.LanguageModeRb==0)
+      {
+        this.reportModel.ReportName = 'CCULB_rptReceivedPayment4thByBank';
+      }
+      else if(!fValue.CashAndHandControl && fValue.LanguageModeRb==0)
+      {
+        this.reportModel.ReportName = 'CCULB_rptReceivedPayment4th';
+      }
+      else if(!fValue.CashAndHandControl && fValue.LanguageModeRb==1)
+      {
+        this.reportModel.ReportName = 'CCULB_rptReceivedPayment4thB';
+      }
+      // else if(fValue.CashAndHandControl && fValue.LanguageModeRb==1)
+      // {
+      //   this.reportModel.ReportName = 'CCULB_rptReceivedPayment3rdB';
+      // }
+  
+      
+  
+      this.reportModel.Values.push(new ReportKeyValue('fDate', this.storefDate));
+  
+      this.reportModel.Values.push(new ReportKeyValue('tDate', this.storetDate));
+  
+  
+      if (!fValue.CashAndHandControl) {
+        this.reportModel.Values.push(
+          new ReportKeyValue('Name1', 'Receipts & Payments - Details')
+        );
+       
+      }
+      if (fValue.CashAndHandControl) {
+        this.reportModel.Values.push(
+          new ReportKeyValue('Name1', 'Receipts & Payments - Bank')
+        );
+      
+      }
+  
+  
+      this.reportModel.Values.push(new ReportKeyValue('showZero', fValue.IsZero));
+  
       this.reportModel.Values.push(
-        new ReportKeyValue('Name1', 'Receipts & Payments - Details')
+        new ReportKeyValue('IsBank', fValue.CashAndHandControl)
       );
-     
+  
+      console.log(this.reportModel.Values);
+
     }
-    if (fValue.CashAndHandControl) {
-      this.reportModel.Values.push(
-        new ReportKeyValue('Name1', 'Receipts & Payments - Bank')
-      );
-    
-    }
+    this.getReportToken();
 
-
-    this.reportModel.Values.push(new ReportKeyValue('showZero', fValue.IsZero));
-
-    this.reportModel.Values.push(
-      new ReportKeyValue('IsBank', fValue.CashAndHandControl)
-    );
-
-    console.log(this.reportModel.Values);
+   
   }
 
   private setIframe = (x: any) => {
