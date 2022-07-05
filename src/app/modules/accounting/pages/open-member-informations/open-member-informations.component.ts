@@ -10,7 +10,7 @@ import { select, Store } from '@ngrx/store';
 import { NgxSpinnerService } from 'ngx-spinner';
 import { ToastrService } from 'ngx-toastr';
 import { Subject } from 'rxjs';
-import { takeUntil } from 'rxjs/operators';
+import { first, takeUntil } from 'rxjs/operators';
 import { IApplicationCommonModel } from 'src/app/Models/Common.model';
 import { getCommonData } from 'src/app/selector/user.selectors';
 import { MemberApplicationService } from 'src/app/services/member-application.service';
@@ -21,6 +21,7 @@ import {
   MemberApplicationModel,
   OldMemberInfo,
 } from '../../models/member-application.model';
+import { AccountingService } from '../../services/accounting.service';
 import { ApproveMemberApplicationService } from '../../services/approve-member-application.service';
 import { CreateMemberDdlService } from '../../services/create-member-control-events';
 
@@ -47,7 +48,12 @@ export class OpenMemberInformationsComponent implements OnInit, OnDestroy {
   nonmem: boolean = false;
   intial: boolean = true;
   CommonData: IApplicationCommonModel;
+  tabularData: boolean = false;
+  relationInfo = [];
+  memInfoList = [];
+  allInfo = [];
   constructor(
+    private accountingService: AccountingService,
     private applicationService: MemberApplicationService,
     private openMemberInformationService: OpenMemberInformationService,
     public datepipe: DatePipe,
@@ -56,7 +62,7 @@ export class OpenMemberInformationsComponent implements OnInit, OnDestroy {
     private store: Store,
     private route: ActivatedRoute,
     private router: Router,
-    private approveMemberApplicationService: ApproveMemberApplicationService,
+    private approveMemberApplicationService: ApproveMemberApplicationService
   ) {
     this.presentVillage = { VillageCode: 0 };
     this.permanentVillage = { VillageCode: 0 };
@@ -82,6 +88,7 @@ export class OpenMemberInformationsComponent implements OnInit, OnDestroy {
     return url;
   }
   ngOnInit(): void {
+    this.tabularData = false;
     this.initializeForm();
     this.spinner.show();
     this.applicationService
@@ -118,6 +125,7 @@ export class OpenMemberInformationsComponent implements OnInit, OnDestroy {
     console.log(urlData);
     if (urlData == 'booth') this.module = '3';
     else if (urlData == 'accounting') this.module = '1';
+    this.getRelationInformation();
   }
   getModuleName(urlData: any) {
     console.log(urlData);
@@ -180,6 +188,8 @@ export class OpenMemberInformationsComponent implements OnInit, OnDestroy {
       MemFNameBang: new FormControl(''),
       MemMNameBang: new FormControl(''),
       MemSpouseNameBang: new FormControl(''),
+      RelationMemberNo: new FormControl(''),
+      MemRelationType: new FormControl('0'),
     });
     this.memberApplicationForm.controls['ApplicationDate'].setValue(
       this.inputHelpData.ApplicationDate
@@ -356,6 +366,20 @@ export class OpenMemberInformationsComponent implements OnInit, OnDestroy {
     this.spinner.show();
     var fValue = this.memberApplicationForm.value;
     fValue.MemberNo = +this.LastMemNo + 1;
+    fValue.RelaMemNo = this.memberApplicationForm.value.RelationMemberNo;
+    console.log('---', this.memInfoList);
+    fValue.RelaMemType =
+      this.memInfoList.length == 0 ? 0 : this.memInfoList[0].MemType;
+    fValue.MemRelationType = this.memberApplicationForm.value.MemRelationType;
+    let selectedCode = this.relationInfo.find(
+      (x) => x.Id == this.memberApplicationForm.value.MemRelationType
+    );
+    console.log('this is selected code', selectedCode);
+    if (selectedCode != null) {
+      fValue.MemRelDesc = selectedCode.Description;
+    } else {
+      fValue.MemRelDesc = '';
+    }
     console.log('this is fvalue', fValue);
     this.openMemberInformationService
       .Insert(fValue)
@@ -363,11 +387,11 @@ export class OpenMemberInformationsComponent implements OnInit, OnDestroy {
       .subscribe(
         (res) => {
           this.spinner.hide();
-          console.log("AllResponse Data:::--->>",res)
+          console.log('AllResponse Data:::--->>', res);
           alert('Generated New Member No ' + fValue.MemberNo);
           this.openMemberInformationService.MemNo = fValue.MemberNo;
           this.openMemberInformationService.MemType = fValue.MemTypeCode;
-          this.approveMemberApplicationService.NewMemNo =fValue.MemberNo;
+          this.approveMemberApplicationService.NewMemNo = fValue.MemberNo;
           this.approveMemberApplicationService.MemType = fValue.MemTypeCode;
           this.initializeForm();
           setTimeout(() => {
@@ -448,12 +472,11 @@ export class OpenMemberInformationsComponent implements OnInit, OnDestroy {
       this.memberApplicationForm.controls['PassportExpiryDate'].setValue(
         expLimit
       );
-   
+
       this.toogle = false;
       document.getElementById(`PassportIssuePlace`).focus();
       return;
     }
-    
   }
   // Datevalidation() {
   //   var value = new Date(this.memberApplicationForm.value.PassportExpiryDate);
@@ -580,11 +603,11 @@ export class OpenMemberInformationsComponent implements OnInit, OnDestroy {
     document.getElementById(`MemBloodGroup`).focus();
   }
 
-  onBloodGroupChange(e: KeyboardEvent){
+  onBloodGroupChange(e: KeyboardEvent) {
     if (e.keyCode != 13) return;
     document.getElementById(`dateFormatDOA`).focus();
   }
-  onBloodChange(){
+  onBloodChange() {
     document.getElementById(`dateFormatDOA`).focus();
   }
   onAnniversaryDateChange() {
@@ -593,7 +616,80 @@ export class OpenMemberInformationsComponent implements OnInit, OnDestroy {
   onNationalityChange() {
     document.getElementById(`MemEduQualification`).focus();
   }
-  OnOccupation(){
+  OnOccupation() {
     document.getElementById(`Nationality`).focus();
+  }
+
+  // Get Member Info
+  getMemInformation = () => {
+    var fValue = this.memberApplicationForm.value;
+    fValue.MemberNo = +this.LastMemNo + 1;
+    // if (
+    //   this.memberApplicationForm.value.MemberNo ==
+    //   this.memberApplicationForm.value.RelationMemberNo
+    // ) {
+    //   alert('Member Relation No and Member No Cannot be Same');
+    //   this.memberApplicationForm.controls['RelationMemberNo'].setValue('');
+    //   return;
+    // }
+    this.spinner.show();
+    this.accountingService
+      .GetMemInformation(this.memberApplicationForm.value.RelationMemberNo)
+      .pipe(first())
+      .subscribe(
+        (x: any) => {
+          this.spinner.hide();
+          console.log('This is response of x', x);
+          this.memInfoList = x;
+          this.getRelationInformation();
+          if (x[0].Message != null) {
+            alert(x[0].Message);
+            this.memberApplicationForm.controls['RelationMemberNo'].setValue(
+              ''
+            );
+          }
+        },
+        (err) => {
+          this.spinner.hide();
+        }
+      );
+  };
+
+  getRelationInformation = () => {
+    this.spinner.show();
+    this.accountingService
+      .getRelationInfo(this.memberApplicationForm.value.RelationMemberNo)
+      .pipe(first())
+      .subscribe(
+        (x: any[]) => {
+          this.relationInfo = x;
+          console.log('This is relation information', this.relationInfo);
+          this.spinner.hide();
+        },
+        (err) => {
+          this.spinner.hide();
+        }
+      );
+  };
+  getAllInformation = () => {
+    var fValue = this.memberApplicationForm.value;
+    fValue.MemberNo = +this.LastMemNo + 1;
+    this.spinner.show();
+    this.accountingService
+      .getAllInformation(this.memberApplicationForm.value.MemberNo)
+      .pipe(first())
+      .subscribe(
+        (x: any[]) => {
+          this.allInfo = x;
+          console.log('This is relation information', this.allInfo);
+          this.spinner.hide();
+        },
+        (err) => {
+          this.spinner.hide();
+        }
+      );
+  };
+  viewTable() {
+    this.tabularData = true;
   }
 }
