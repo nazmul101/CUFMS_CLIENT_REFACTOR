@@ -333,7 +333,7 @@ export class TransferDepositComponent implements OnInit, OnDestroy {
       .pipe(takeUntil(this.destroy$))
       .subscribe((data) => {
         this.VoucherNo = data.VoucherNo;
-        console.log("Voucheeeeeer:",this.VoucherNo)
+        console.log('Voucheeeeeer:', this.VoucherNo);
         this.spinner.hide();
         console.log('AllVchData::::->', data);
 
@@ -388,7 +388,7 @@ export class TransferDepositComponent implements OnInit, OnDestroy {
     this.reportModel.Values.push(
       new ReportKeyValue('MemberName', this.detailsData.MemberName)
     );
-    console.log("Testttt->",this.UserData)
+    console.log('Testttt->', this.UserData);
     if (this.UserData?.AutoVchflag) {
       this.reportModel.Values.push(new ReportKeyValue('VchNo', this.VoucherNo));
     } else {
@@ -402,4 +402,7 @@ export class TransferDepositComponent implements OnInit, OnDestroy {
     var iFramePath = environment.reportUrl + 'id=' + x.id + '&token=' + x.token;
     window.open(iFramePath, '_blank');
   };
+  refresh() {
+    location.reload();
+  }
 }

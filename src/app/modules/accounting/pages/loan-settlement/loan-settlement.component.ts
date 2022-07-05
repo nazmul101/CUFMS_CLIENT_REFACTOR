@@ -47,7 +47,7 @@ export class LoanSettlementComponent implements OnInit, OnDestroy {
   public accountDetailsData: ILoanSettlementAccountDetails;
   public DepositedAccountList: FormArray;
   displayIFrame = false;
-  VoucherNo:any;
+  VoucherNo: any;
 
   constructor(
     private fb: FormBuilder,
@@ -229,7 +229,10 @@ export class LoanSettlementComponent implements OnInit, OnDestroy {
             data.DepositTransactions[1].TrnAmount.toString();
           this.detailsData.DepositTransactions = data.DepositTransactions;
           this.ReloadRepositList(data.DepositTransactions);
-          setTimeout(() => document.getElementById(`TrnAmount${1}`).focus(), 100);
+          setTimeout(
+            () => document.getElementById(`TrnAmount${1}`).focus(),
+            100
+          );
         },
         (err) => {
           this.spinner.hide();
@@ -384,7 +387,7 @@ export class LoanSettlementComponent implements OnInit, OnDestroy {
       .pipe(takeUntil(this.destroy$))
       .subscribe((data) => {
         this.spinner.hide();
-        this.VoucherNo=data.VoucherNo
+        this.VoucherNo = data.VoucherNo;
         if (!data.Success) {
           alert(data.Message);
           return;
@@ -435,12 +438,12 @@ export class LoanSettlementComponent implements OnInit, OnDestroy {
     this.reportModel.Values.push(
       new ReportKeyValue('MemberName', this.detailsData.MemberName)
     );
-    if(this.UserData?.AutoVchflag)
-    {
+    if (this.UserData?.AutoVchflag) {
       this.reportModel.Values.push(new ReportKeyValue('VchNo', this.VoucherNo));
-    }
-    else{
-      this.reportModel.Values.push(new ReportKeyValue('VchNo', fValue.VoucherNo));
+    } else {
+      this.reportModel.Values.push(
+        new ReportKeyValue('VchNo', fValue.VoucherNo)
+      );
     }
 
     this.reportModel.Values.push(
@@ -452,4 +455,8 @@ export class LoanSettlementComponent implements OnInit, OnDestroy {
     var iFramePath = environment.reportUrl + 'id=' + x.id + '&token=' + x.token;
     window.open(iFramePath, '_blank');
   };
+
+  refresh() {
+    location.reload();
+  }
 }

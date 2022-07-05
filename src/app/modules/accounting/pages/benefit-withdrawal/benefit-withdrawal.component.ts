@@ -60,7 +60,7 @@ export class BenefitWithdrawalComponent implements OnInit, OnDestroy {
   TransactionType: any;
   PrintFlag: any;
   PrintFOptionFlag: any;
-  VoucherNo:any;
+  VoucherNo: any;
 
   constructor(
     private fb: FormBuilder,
@@ -247,7 +247,6 @@ export class BenefitWithdrawalComponent implements OnInit, OnDestroy {
     if (e.keyCode != 13) return;
     document.getElementById(`ManualAccountNo`).focus();
     return;
-    
   }
 
   onEnterManualAccHandler(e: KeyboardEvent) {
@@ -368,10 +367,16 @@ export class BenefitWithdrawalComponent implements OnInit, OnDestroy {
         this.ReloadTransactions(data.Transactions);
         this.TrnAmount = data.Transactions[0].TrnAmount;
         if (fValue.TransactionTypeCode == 48) {
-          setTimeout(() => document.getElementById(`BankChequeNo`).focus(), 100);
+          setTimeout(
+            () => document.getElementById(`BankChequeNo`).focus(),
+            100
+          );
           return;
-        }else{
-          setTimeout(() => document.getElementById(`PayTypeDes${0}`).focus(), 100);
+        } else {
+          setTimeout(
+            () => document.getElementById(`PayTypeDes${0}`).focus(),
+            100
+          );
           return;
         }
       });
@@ -385,7 +390,6 @@ export class BenefitWithdrawalComponent implements OnInit, OnDestroy {
     if (e.keyCode != 13) return;
     setTimeout(() => document.getElementById(`update`).focus(), 100);
   }
-
 
   private getFormValue(): InterestWithdrawCreateModel {
     var fValue = this.interestWithdrawalForm
@@ -461,7 +465,9 @@ export class BenefitWithdrawalComponent implements OnInit, OnDestroy {
       totalAmount += x.TrnAmount;
     });
     this.detailsData.TotalAmount = totalAmount;
-    this.interestWithdrawalForm.controls['TotalAmount'].setValue(totalAmount.toLocaleString('en-US', { minimumFractionDigits: 2 }));
+    this.interestWithdrawalForm.controls['TotalAmount'].setValue(
+      totalAmount.toLocaleString('en-US', { minimumFractionDigits: 2 })
+    );
   }
 
   private AddToTransactions(x: IInterestTransactionModel): FormGroup {
@@ -469,7 +475,9 @@ export class BenefitWithdrawalComponent implements OnInit, OnDestroy {
       GLAccNo: [x.GLAccNo],
       GLAccDesc: [x.GLAccDesc],
       PayTypeDes: [x.PayTypeDes],
-      TrnAmount: [x.TrnAmount.toLocaleString('en-US', { minimumFractionDigits: 2 })],
+      TrnAmount: [
+        x.TrnAmount.toLocaleString('en-US', { minimumFractionDigits: 2 }),
+      ],
     });
   }
 
@@ -517,7 +525,7 @@ export class BenefitWithdrawalComponent implements OnInit, OnDestroy {
       .SubmitDeposit(fValue)
       .pipe(takeUntil(this.destroy$))
       .subscribe((data) => {
-        this.VoucherNo=data.VoucherNo;
+        this.VoucherNo = data.VoucherNo;
         this.spinner.hide();
         if (!data.Success) {
           alert(data.Message);
@@ -526,9 +534,7 @@ export class BenefitWithdrawalComponent implements OnInit, OnDestroy {
         this.toaster.success(data.Message);
         if (this.PrintFlag == 1 && this.PrintFOptionFlag == 1) {
           this.getReportToken();
-        }
-        else
-        {
+        } else {
           location.reload();
         }
       });
@@ -546,6 +552,9 @@ export class BenefitWithdrawalComponent implements OnInit, OnDestroy {
       });
   }
 
+  refresh() {
+    location.reload();
+  }
   hideImageModal() {
     this.imageUrl = '';
   }
@@ -573,7 +582,8 @@ export class BenefitWithdrawalComponent implements OnInit, OnDestroy {
   private setParameter(): void {
     var fValue = this.interestWithdrawalForm.value;
     this.reportModel.Values = [];
-    this.reportModel.ReportName ='CCULB_rptCSContraTransactionVchIntWithdrawal';
+    this.reportModel.ReportName =
+      'CCULB_rptCSContraTransactionVchIntWithdrawal';
     this.reportModel.Values.push(
       new ReportKeyValue('transType', this.TransactionType)
     );
@@ -582,14 +592,13 @@ export class BenefitWithdrawalComponent implements OnInit, OnDestroy {
     this.reportModel.Values.push(
       new ReportKeyValue('memName', this.detailsData.MemberName)
     );
-    if( this.UserData.AutoVchflag)
-    {
-      this.reportModel.Values.push(new ReportKeyValue('vchNo',this.VoucherNo));
+    if (this.UserData.AutoVchflag) {
+      this.reportModel.Values.push(new ReportKeyValue('vchNo', this.VoucherNo));
+    } else {
+      this.reportModel.Values.push(
+        new ReportKeyValue('vchNo', fValue.VoucherNo)
+      );
     }
-    else{
-      this.reportModel.Values.push(new ReportKeyValue('vchNo', fValue.VoucherNo));
-    }
- 
   }
 
   private setIframe = (x: any) => {
