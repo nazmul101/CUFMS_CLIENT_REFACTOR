@@ -788,18 +788,18 @@ export class EditMemberInformationsComponent implements OnInit {
   }
 
     // show all member info
-    showAllMember() {
-      const modalRef = this.modalService.open(AllMemberInformationComponent, {
-        size: 'lg',
-        backdrop: 'static',
-        keyboard: false,
-      });
-      modalRef.result.then((data) => {
-        if (data != 0) {
-          this.editMemberInformationsForm.controls['MemberNo'].setValue(data);
-          this.getMemberInformation();
-        }
-      });
-    }
+    // showAllMember() {
+    //   const modalRef = this.modalService.open(AllMemberInformationComponent, {
+    //     size: 'lg',
+    //     backdrop: 'static',
+    //     keyboard: false,
+    //   });
+    //   modalRef.result.then((data) => {
+    //     if (data != 0) {
+    //       this.editMemberInformationsForm.controls['MemberNo'].setValue(data);
+    //       this.getMemberInformation();
+    //     }
+    //   });
+    // }
 
 }

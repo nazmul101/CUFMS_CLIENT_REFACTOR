@@ -119,6 +119,7 @@
                       appOnlyNumber
                       onfocus="this.select()"
                       (change)="onChangeDebit(i, item)"
+                      (keydown)="onEnterGLDebitAmtHandler(i,item)" 
                     />
                   </div>
                   <div class="col-md-2">

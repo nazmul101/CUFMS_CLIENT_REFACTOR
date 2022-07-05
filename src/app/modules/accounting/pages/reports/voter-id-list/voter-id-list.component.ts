@@ -260,9 +260,11 @@ export class VoterIdListComponent implements OnInit {
   private setParameter(): void {
     var fValue = this.VoterIdForm.value;
     this.reportModel.Values = [];
-    if (fValue.LanguageModeRb === 0) {
-      this.reportModel.ReportName = 'CSVoterIDList'}
-    else if(fValue.LanguageModeRb==1)
+    if (fValue.LanguageModeRb == 0)
+     {
+      this.reportModel.ReportName = 'CSVoterIDList'
+    }
+    else
     {
       this.reportModel.ReportName='rptCSVoterIDListB';
     }

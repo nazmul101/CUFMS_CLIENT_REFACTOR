@@ -31,7 +31,7 @@ export class OnlyNumberDirective {
   @HostListener('paste',['$event'])onPaste(event){
     const clipboardData = (event.originalEvent || event).clipboardData.getData('text/plain');
     if(clipboardData){
-      const regEx = new RegExp('/^[0-9]+(\.[0-9]*){0,1}$/g');
+      const regEx = new RegExp(/^[0-9,.]*$/);
       if(!regEx.test(clipboardData)){
         event.preventDefault();
       }

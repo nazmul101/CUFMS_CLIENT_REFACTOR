@@ -58,8 +58,8 @@ export class GeneralJournalTransactionComponent implements OnInit {
   private reportModel: ReportCommonModel = new ReportCommonModel();
   private destroy$: Subject<void> = new Subject<void>();
   Voucher: string = '';
-  PrintFlag:any;
-  PrintFOptFlag:any;
+  PrintFlag: any;
+  PrintFOptFlag: any;
 
   constructor(
     private generalJournalTrnService: GeneralJournalTransactionService,
@@ -119,56 +119,59 @@ export class GeneralJournalTransactionComponent implements OnInit {
     this.generalJournalTrnService
       .generalJournalTrnPageNewLoad(this.module)
       .pipe(first())
-      .subscribe((x: any) => {
-        console.log("Alll Data--->>>",x);
-        this.PrintFlag=x.PrintFlag;
-        this.PrintFOptFlag=x.PrintFOptFlag;
-        this.TransactionTypeEnum = x.TrancsactionTypeDropDown;
-        this.GLCodeDropDown = x.GLCodeDropDown;
-        this.GLBankCodeDropDown = x.GLBankCodeDropDown;
-        this.GLCashCodeDropDown = x.GLCashCodeDropDown;
-        this.CashDataAll = x.CashDataAll;
-        this.ctrlVoucherFlag = this.CashDataAll.CtrlPrmAutoVchFlag;
-        if (this.ctrlVoucherFlag == 1) {
-          this.showVoucher = false;
-        } else {
-          this.showVoucher = true;
+      .subscribe(
+        (x: any) => {
+          console.log('Alll Data--->>>', x);
+          this.PrintFlag = x.PrintFlag;
+          this.PrintFOptFlag = x.PrintFOptFlag;
+          this.TransactionTypeEnum = x.TrancsactionTypeDropDown;
+          this.GLCodeDropDown = x.GLCodeDropDown;
+          this.GLBankCodeDropDown = x.GLBankCodeDropDown;
+          this.GLCashCodeDropDown = x.GLCashCodeDropDown;
+          this.CashDataAll = x.CashDataAll;
+          this.ctrlVoucherFlag = this.CashDataAll.CtrlPrmAutoVchFlag;
+          if (this.ctrlVoucherFlag == 1) {
+            this.showVoucher = false;
+          } else {
+            this.showVoucher = true;
+          }
+          this.GvDepositTransInformation = x.GvDepositTransIformation;
+          this.grneralJournalTransactionForm.controls[
+            'GLCashCodeDesc'
+          ].setValue(this.GLCashCodeDropDown[0].GLAccDesc);
+          this.grneralJournalTransactionForm.controls['GLCashCode'].setValue(
+            this.GLCashCodeDropDown[0].GLAccNo
+          );
+          this.TransactionGridViewInfo = x.TransactionGridViewInfo;
+          x.GvDepositTransIformation.forEach((data) => {
+            this.addItem(data);
+          });
+          this.grneralJournalTransactionForm.controls['CashCode'].setValue(
+            this.CashDataAll.CashCode
+          );
+          this.grneralJournalTransactionForm.controls['CashCodeDesc'].setValue(
+            this.CashDataAll.CashCodeDesc
+          );
+          this.grneralJournalTransactionForm.controls['CtrlProcDate'].setValue(
+            this.CashDataAll.CtrlProcDate
+          );
+          this.grneralJournalTransactionForm.controls[
+            'CtrlPrmGLAutoVchCtrl'
+          ].setValue(this.CashDataAll.CtrlPrmGLAutoVchCtrl);
+          this.grneralJournalTransactionForm.controls[
+            'CtrlPrmAutoVchFlag'
+          ].setValue(this.CashDataAll.CtrlPrmAutoVchFlag);
+          this.spinner.hide();
+          setTimeout(
+            () => document.getElementById(`TransactionTypeSet`).focus(),
+            100
+          );
+        },
+        (err) => {
+          this.spinner.hide();
+          alert('Something went wrong.');
         }
-        this.GvDepositTransInformation = x.GvDepositTransIformation;
-        this.grneralJournalTransactionForm.controls['GLCashCodeDesc'].setValue(
-          this.GLCashCodeDropDown[0].GLAccDesc
-        );
-        this.grneralJournalTransactionForm.controls['GLCashCode'].setValue(
-          this.GLCashCodeDropDown[0].GLAccNo
-        );
-        this.TransactionGridViewInfo = x.TransactionGridViewInfo;
-        x.GvDepositTransIformation.forEach((data) => {
-          this.addItem(data);
-        });
-        this.grneralJournalTransactionForm.controls['CashCode'].setValue(
-          this.CashDataAll.CashCode
-        );
-        this.grneralJournalTransactionForm.controls['CashCodeDesc'].setValue(
-          this.CashDataAll.CashCodeDesc
-        );
-        this.grneralJournalTransactionForm.controls['CtrlProcDate'].setValue(
-          this.CashDataAll.CtrlProcDate
-        );
-        this.grneralJournalTransactionForm.controls[
-          'CtrlPrmGLAutoVchCtrl'
-        ].setValue(this.CashDataAll.CtrlPrmGLAutoVchCtrl);
-        this.grneralJournalTransactionForm.controls[
-          'CtrlPrmAutoVchFlag'
-        ].setValue(this.CashDataAll.CtrlPrmAutoVchFlag);
-        this.spinner.hide();
-        setTimeout(
-          () => document.getElementById(`TransactionTypeSet`).focus(),
-          100
-        );
-      },(err)=>{
-        this.spinner.hide();
-        alert('Something went wrong.')
-      });
+      );
   }
   initializeForm() {
     this.grneralJournalTransactionForm = this.fb.group({
@@ -588,6 +591,21 @@ export class GeneralJournalTransactionComponent implements OnInit {
           () => document.getElementById(`GLAccNoSet${val}`).focus(),
           1000
         );
+
+        // if (x.value.GLDebitAmt != '0') {
+        //   this.addToTempData(i, x);
+        //   // setTimeout(
+        //   //   () => document.getElementById(`GLAccNoSet${val}`).focus(),
+        //   //   1000
+        //   // );
+        // } else {
+        //   // setTimeout(
+        //   //   () => document.getElementById(`GLCreditAmtSet${i}`).focus(),
+        //   //   1000
+        //   // );
+        // }
+
+        var val = this.VoucherList.length;
       }
     } else {
       this.addToTempData(i, x);
@@ -598,6 +616,23 @@ export class GeneralJournalTransactionComponent implements OnInit {
       );
     }
   }
+
+  onEnterGLDebitAmtHandler(i: number, x: FormGroup) {
+    var val = this.VoucherList.length;
+    console.log('This is debit value', x.value.GLDebitAmt);
+    if (x.value.GLDebitAmt != '0') {
+      setTimeout(
+        () => document.getElementById(`GLAccNoSet${val}`).focus(),
+        1000
+      );
+    } else {
+      setTimeout(
+        () => document.getElementById(`GLCreditAmtSet${i}`).focus(),
+        1000
+      );
+    }
+  }
+
   onChangeCredit(i: number, x: FormGroup) {
     console.log('here', i);
     if (
@@ -665,38 +700,52 @@ export class GeneralJournalTransactionComponent implements OnInit {
     this.generalJournalTrnService
       .generalJournalTrnTempDataAdd(data)
       .pipe(first())
-      .subscribe((x: any) => {
-        this.GvDepositTransInformation = x;
-        console.log(this.GvDepositTransInformation);
-        this.VoucherList = this.grneralJournalTransactionForm.get(
-          'VoucherList'
-        ) as FormArray;
-        while (this.VoucherList.length !== 0) {
-          this.VoucherList.removeAt(0);
+      .subscribe(
+        (x: any) => {
+          this.GvDepositTransInformation = x;
+          console.log(this.GvDepositTransInformation);
+          this.VoucherList = this.grneralJournalTransactionForm.get(
+            'VoucherList'
+          ) as FormArray;
+          while (this.VoucherList.length !== 0) {
+            this.VoucherList.removeAt(0);
+          }
+          this.totalCreditAmount = 0;
+          this.totalDebitAmount = 0;
+          this.GvDepositTransInformation.forEach((data) => {
+            this.totalCreditAmount += data.GLCreditAmt;
+            this.totalDebitAmount += data.GLDebitAmt;
+            this.grneralJournalTransactionForm.controls[
+              'TotalDebitAmount'
+            ].setValue(
+              this.totalDebitAmount.toLocaleString('en-US', {
+                minimumFractionDigits: 2,
+              })
+            );
+            this.grneralJournalTransactionForm.controls[
+              'TotalCreditAmount'
+            ].setValue(
+              this.totalCreditAmount.toLocaleString('en-US', {
+                minimumFractionDigits: 2,
+              })
+            );
+            this.addItem(data);
+          });
+          console.log('total credit', this.totalCreditAmount);
+          console.log('total debit', this.totalDebitAmount);
+          console.log(
+            'type => ',
+            this.grneralJournalTransactionForm.value.TransactionType
+          );
+          this.grneralJournalTransactionForm.controls[
+            'GLCodeDropDown'
+          ].setValue('');
+        },
+        (err) => {
+          this.spinner.hide();
+          alert('Something went wrong.');
         }
-        this.totalCreditAmount = 0;
-        this.totalDebitAmount = 0;
-        this.GvDepositTransInformation.forEach((data) => {
-          this.totalCreditAmount += data.GLCreditAmt;
-          this.totalDebitAmount += data.GLDebitAmt;
-          this.grneralJournalTransactionForm.controls[
-            'TotalDebitAmount'
-          ].setValue(this.totalDebitAmount.toLocaleString('en-US', { minimumFractionDigits: 2 }));
-          this.grneralJournalTransactionForm.controls[
-            'TotalCreditAmount'
-          ].setValue(this.totalCreditAmount.toLocaleString('en-US', { minimumFractionDigits: 2 }));
-          this.addItem(data);
-        });
-        console.log("total credit", this.totalCreditAmount)
-        console.log("total debit", this.totalDebitAmount)
-        console.log("type => ", this.grneralJournalTransactionForm.value.TransactionType)
-        this.grneralJournalTransactionForm.controls['GLCodeDropDown'].setValue(
-          ''
-        );
-      },(err)=>{
-        this.spinner.hide();
-        alert('Something went wrong.')
-      });
+      );
   }
 
   changeBankCode(event: any) {
@@ -725,11 +774,12 @@ export class GeneralJournalTransactionComponent implements OnInit {
   }
 
   allUpdate() {
-
-    if(this.grneralJournalTransactionForm.value.TransactionType=='3'
-      && this.totalCreditAmount!=this.totalDebitAmount){
-        alert('Total Debit and Credit amount are not equal');
-        return;
+    if (
+      this.grneralJournalTransactionForm.value.TransactionType == '3' &&
+      this.totalCreditAmount != this.totalDebitAmount
+    ) {
+      alert('Total Debit and Credit amount are not equal');
+      return;
     }
 
     this.grneralJournalTransactionForm.controls['ModuleNo'].setValue(
@@ -740,24 +790,25 @@ export class GeneralJournalTransactionComponent implements OnInit {
     this.generalJournalTrnService
       .generalJournalFinalUpdateData(this.grneralJournalTransactionForm.value)
       .pipe(first())
-      .subscribe((x: any) => {
-        if (x.Success) {
-          this.Voucher = x.VoucherNo;
-          alert(x.Message);
-          console.log('This is update call data :', x);
-          if(this.PrintFlag==1 && this.PrintFOptFlag==1)
-          {
-            this.getReportToken();
-    
+      .subscribe(
+        (x: any) => {
+          if (x.Success) {
+            this.Voucher = x.VoucherNo;
+            alert(x.Message);
+            console.log('This is update call data :', x);
+            if (this.PrintFlag == 1 && this.PrintFOptFlag == 1) {
+              this.getReportToken();
+            }
+            this.ngOnInit();
+          } else {
+            alert('Data did not updated.');
           }
-          this.ngOnInit();
-        } else {
-          alert('Data did not updated.');
+        },
+        (err) => {
+          this.spinner.hide();
+          alert('Something went wrong.');
         }
-      },(err)=>{
-        this.spinner.hide();
-        alert('Something went wrong.')
-      });
+      );
   }
 
   checkVoucher(event: any) {
@@ -765,7 +816,7 @@ export class GeneralJournalTransactionComponent implements OnInit {
     let selectedCode = this.TransactionGridViewInfo.find(
       (x) => x.VchNo == event.target.value
     );
-    console.log(selectedCode)
+    console.log(selectedCode);
     if (selectedCode) {
       this.showEdit = true;
     } else {
@@ -793,16 +844,19 @@ export class GeneralJournalTransactionComponent implements OnInit {
         this.grneralJournalTransactionForm.value.VoucherNo
       )
       .pipe(first())
-      .subscribe((x: any) => {
-        console.log(x);
-        x.forEach((data) => {
-          this.addItem(data);
-        });
-        this.VoucherList = x;
-      },(err)=>{
-        this.spinner.hide();
-        alert('Something went wrong.')
-      });
+      .subscribe(
+        (x: any) => {
+          console.log(x);
+          x.forEach((data) => {
+            this.addItem(data);
+          });
+          this.VoucherList = x;
+        },
+        (err) => {
+          this.spinner.hide();
+          alert('Something went wrong.');
+        }
+      );
   }
   modalNo() {
     this.showEdit = false;

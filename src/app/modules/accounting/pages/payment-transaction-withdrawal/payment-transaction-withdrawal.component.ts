@@ -548,6 +548,9 @@ export class PaymentTransactionWithdrawalComponent
   hideImageModal() {
     this.imageUrl = '';
   }
+  refresh() {
+    location.reload();
+  }
 
   ViewImage() {
     console.log('This is memno', this.paymentWithdrawalForm.value.MemberNo);

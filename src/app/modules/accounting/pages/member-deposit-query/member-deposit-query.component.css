@@ -34,22 +34,10 @@
   font-weight: bold;
 }
 
-button.btn.btn-success {
-  margin-left: 0rem !important;
-  width: 5rem !important;
+.btn{
+  padding: 2px 25px !important;
 }
-button.btn.btn-primary {
-  margin-left: -6rem !important;
-  width: 5rem !important;
-}
-button.btn.btn-danger {
-  margin-left: -19rem !important;
-  width: 5rem !important;
-}
-button#printbtn {
-  margin-left: -12rem !important;
-  width: 5rem !important;
-}
+
 .card-body {
   padding-top: 2px !important;
   padding-bottom: 0px !important;

@@ -773,17 +773,21 @@ export class CashDepositComponent implements OnInit, OnDestroy {
   };
 
   // show all member info
-  showAllMember() {
-    const modalRef = this.modalService.open(AllMemberInformationComponent, {
-      size: 'lg',
-      backdrop: 'static',
-      keyboard: false,
-    });
-    modalRef.result.then((data) => {
-      if (data != 0) {
-        this.cashDepositForm.controls['MemberNo'].setValue(data);
-        this.onMemberChange();
-      }
-    });
+  // showAllMember() {
+  //   const modalRef = this.modalService.open(AllMemberInformationComponent, {
+  //     size: 'lg',
+  //     backdrop: 'static',
+  //     keyboard: false,
+  //   });
+  //   modalRef.result.then((data) => {
+  //     if (data != 0) {
+  //       this.cashDepositForm.controls['MemberNo'].setValue(data);
+  //       this.onMemberChange();
+  //     }
+  //   });
+  // }
+
+  refresh() {
+    location.reload();
   }
 }
