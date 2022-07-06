@@ -192,13 +192,10 @@ export class FinalAccountsReportComponent implements OnInit, OnDestroy {
       // first Grid start
       if (this.stage === 'stage1') {
         // this.reportModel.ReportName = 'GLFinalAccTrialBalance2nd';
-        if (fValue.rbLanguage == '0') {
-          this.reportModel.ReportName = 'rptTrialBalance2nd';
-        } else {
-          this.reportModel.ReportName = 'rptTrialBalance2ndB';
-        }
+        this.reportModel.ReportName = 'rptTrialBalance2nd';
         if (fValue.rbReportName === '1') {
           this.reportModel.Values.push(new ReportKeyValue('CommonNo1', '0'));
+
           this.reportModel.Values.push(
             new ReportKeyValue('CommonName1', 'Trial Balance - [2nd Layer]')
           );
@@ -222,11 +219,7 @@ export class FinalAccountsReportComponent implements OnInit, OnDestroy {
       if (this.stage === 'stage2') {
         console.log('rbReportName', fValue.rbReportName);
         // this.reportModel.ReportName = 'GLFinalAccIncomeExpenses3rd';
-        if (fValue.rbLanguage == '0') {
-          this.reportModel.ReportName = 'rptIncomeExpenses3rd';
-        } else {
-          this.reportModel.ReportName = 'rptIncomeExpenses3rdB';
-        }
+        this.reportModel.ReportName = 'rptIncomeExpenses3rd';
 
         if (fValue.rbReportName === '1') {
           this.reportModel.Values.push(new ReportKeyValue('CommonNo1', '5'));
@@ -272,11 +265,7 @@ export class FinalAccountsReportComponent implements OnInit, OnDestroy {
       if (this.stage === 'stage3') {
         console.log('rbReportName', fValue.rbReportName);
         // this.reportModel.ReportName = 'GLFinalAccIncomeExpenses4th';
-        if (fValue.rbLanguage == '0') {
-          this.reportModel.ReportName = 'rptIncomeExpenses4th';
-        } else {
-          this.reportModel.ReportName = 'rptIncomeExpenses4thB';
-        }
+        this.reportModel.ReportName = 'rptIncomeExpenses4th';
         if (fValue.rbReportName === '1') {
           this.reportModel.Values.push(new ReportKeyValue('CommonNo1', '5'));
           this.reportModel.Values.push(

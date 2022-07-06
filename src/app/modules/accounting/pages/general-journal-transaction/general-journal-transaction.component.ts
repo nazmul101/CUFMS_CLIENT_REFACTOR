@@ -29,6 +29,7 @@ import {
   ReportKeyValue,
 } from 'src/app/Models/report-common.model';
 import { Subject } from 'rxjs';
+import { YeGeneralJournalTransactionService } from 'src/app/services/ye-general-journal-transaction.service';
 
 @Component({
   selector: 'app-general-journal-transaction',
@@ -62,6 +63,7 @@ export class GeneralJournalTransactionComponent implements OnInit {
   PrintFOptFlag: any;
 
   constructor(
+    private yeGeneralJournalTrnService: YeGeneralJournalTransactionService,
     private generalJournalTrnService: GeneralJournalTransactionService,
     private fb: FormBuilder,
     private toaster: ToastrService,
@@ -400,6 +402,19 @@ export class GeneralJournalTransactionComponent implements OnInit {
       return;
     }
 
+    // this.yeGeneralJournalTrnService
+    //   .generalJournalGLCodeInfo(+event.target.value)
+    //   .pipe(first())
+    //   .subscribe((x: any) => {
+    //     if (!x.Success) {
+    //       alert('Invalid GL Code');
+    //       return;
+    //     }
+    //   },(err)=>{
+    //     this.spinner.hide();
+    //     alert('Something went wrong.')
+    //   });
+
     var selectedCode1 = this.GvDepositTransInformation.find(
       (x) => x.GLAccNo == event.target.value
     );
@@ -479,7 +494,16 @@ export class GeneralJournalTransactionComponent implements OnInit {
         this.showBank = false;
         this.showCash = false;
       }
-      setTimeout(() => document.getElementById(`VoucherNoSet`).focus(), 100);
+
+      if (this.showVoucher == false) {
+        var len = this.VoucherList.length;
+        setTimeout(
+          () => document.getElementById(`GLAccNoSet${0}`).focus(),
+          100
+        );
+      } else {
+        setTimeout(() => document.getElementById(`VoucherNoSet`).focus(), 100);
+      }
     } else {
       if (event.target.value != '0') {
         alert('Please enter a valid Transaction Type');
@@ -617,7 +641,8 @@ export class GeneralJournalTransactionComponent implements OnInit {
     }
   }
 
-  onEnterGLDebitAmtHandler(i: number, x: FormGroup) {
+  onEnterGLDebitAmtHandler(e: KeyboardEvent, i: number, x: FormGroup) {
+    if (e.keyCode != 13) return;
     var val = this.VoucherList.length;
     console.log('This is debit value', x.value.GLDebitAmt);
     if (x.value.GLDebitAmt != '0') {
@@ -630,6 +655,13 @@ export class GeneralJournalTransactionComponent implements OnInit {
         () => document.getElementById(`GLCreditAmtSet${i}`).focus(),
         1000
       );
+    }
+  }
+  onEnterGLAccNoHandler(e: KeyboardEvent, i: number, x: FormGroup) {
+    if (e.keyCode != 13) return;
+    if (x.value.GLAccNo != '') {
+    } else {
+      setTimeout(() => document.getElementById('btnUpdate').focus(), 1000);
     }
   }
 
@@ -779,6 +811,10 @@ export class GeneralJournalTransactionComponent implements OnInit {
       this.totalCreditAmount != this.totalDebitAmount
     ) {
       alert('Total Debit and Credit amount are not equal');
+      return;
+    }
+    if (this.grneralJournalTransactionForm.value.TransactionType == '0') {
+      alert('Please select Transaction Type');
       return;
     }
 
