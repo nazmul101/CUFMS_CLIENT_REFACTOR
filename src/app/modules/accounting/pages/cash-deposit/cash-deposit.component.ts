@@ -434,12 +434,18 @@ export class CashDepositComponent implements OnInit, OnDestroy {
   onGLCode(i: number, x: FormGroup): void {
     console.log(this.detailsData.DepositTransactions);
     var item = x.value as ICashDepositTransactionModel;
-    console.log(this.detailsData.DepositTransactions[i].GLAccNo, i, this.detailsData.DepositTransactions)
+    console.log(this.detailsData.DepositTransactions[i], i, this.detailsData.DepositTransactions, item.GLAccNo)
 
     if(this.detailsData.DepositTransactions){
       var selectedItem = this.detailsData.DepositTransactions.filter(x=>x.GLAccNo==item.GLAccNo);
-      console.log(selectedItem);
-      if(selectedItem.length>1){
+      var accListItem = this.detailsData.AccountGroupList.filter(x=>x.GLAccNo==item.GLAccNo);
+
+      console.log(selectedItem && accListItem);
+      if(selectedItem.length>0 && accListItem.length==0){
+        alert('This GL Code is already added.'); return;
+      }
+
+      if(accListItem.length>0 && selectedItem.length>0 && accListItem.length==selectedItem.length){
         alert('This GL Code is already added.'); return;
       }
     }
