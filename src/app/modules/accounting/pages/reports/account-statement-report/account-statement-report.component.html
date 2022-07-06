@@ -67,6 +67,7 @@
           id="MemNo"
           formControlName="MemNo"
           name="MemNo"
+          (keydown)="onEnterMember($event)"
         />
       </div>
 
@@ -90,7 +91,9 @@
           type="text"
           formControlName="AccNo"
           class="form-control"
+          id="accNo"
           (focusout)="onChangeAcNo($event)"
+          (keydown)="onChangeAccNo($event)"
         />
       </div>
 
@@ -111,7 +114,7 @@
       <label class="col-md-3 col-form-label">From date:</label>
       <div class="col-md-3">
         <input
-          id="dateFormat"
+          id="dateFormat1"
           type="text"
           class="form-control"
           bsDatepicker
@@ -119,6 +122,7 @@
           [bsConfig]="{ dateInputFormat: 'DD/MM/YYYY' }"
           autocomplete="off"
           (ngModelChange)="applicationDateChange()"
+          (keydown)="applicationDateChangeEnter($event)"
         />
       </div>
 
@@ -148,6 +152,7 @@
           [bsConfig]="{ dateInputFormat: 'DD/MM/YYYY' }"
           autocomplete="off"
           (ngModelChange)="applicationDateChange2()"
+          (keydown)="applicationDateEnter($event)"
         />
       </div>
 
@@ -195,8 +200,8 @@
       </div>
     </div>
 
-    <div class="buttons">
-      <button type="button" class="btn btn-success" (click)="getReportToken()">
+    <div class="form-group row col-md-6 mx-auto">
+      <button  type="button" id="preview" class="btn btn-success" (click)="getReportToken()">
         Preview/Print
       </button>
     </div>

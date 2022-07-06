@@ -422,6 +422,27 @@ export class AccountStatementReportComponent implements OnInit, OnDestroy {
     document.getElementById(`MemNo`).focus();
   }
 
+  onEnterMember(e: KeyboardEvent) {
+    if (e.keyCode != 13) return;
+    document.getElementById(`accNo`).focus();
+  }
+
+  onChangeAccNo(e: KeyboardEvent) {
+    if (e.keyCode != 13) return;
+    document.getElementById(`dateFormat1`).focus();
+  }
+  applicationDateChangeEnter(e: KeyboardEvent) {
+    if (e.keyCode != 13) return;
+    document.getElementById(`dateFormat`).focus();
+  }
+  applicationDateEnter(e: KeyboardEvent) {
+    if (e.keyCode != 13) return;
+    document.getElementById(`preview`).focus();
+  }
+
+  
+
+
   onChangeAccTypeCode(event: any) {
     let AccTypeCodeId = this.AccountStatementForm.controls['AccTypeCode'].value;
     console.log(AccTypeCodeId);
@@ -742,6 +763,7 @@ export class AccountStatementReportComponent implements OnInit, OnDestroy {
     this.storefDate = formatedValue;
     console.log(this.AccountStatementForm.value);
     console.log(this.storefDate);
+    document.getElementById(`dateFormat`).focus();
   }
   applicationDateChange2() {
     var fv = this.AccountStatementForm.value;
@@ -751,5 +773,6 @@ export class AccountStatementReportComponent implements OnInit, OnDestroy {
     this.storetDate = formatedValue;
     console.log(this.AccountStatementForm.value);
     console.log(this.storetDate);
+    document.getElementById(`preview`).focus();
   }
 }
