@@ -155,7 +155,7 @@ export class MonthlyMonitoringReportComponent implements OnInit {
   btnProcessClick(){
     this.spinner.show();
     this.accService.monthlyMonitoringBtnPreviewData(this.monthlyMonitoringReportForm.value).pipe(first()).subscribe((x:any)=>{
-      console.log(x);
+      console.log("TargetData===>",x);
       this.previewDataList = x;
       this.spinner.hide();
     })
@@ -165,7 +165,7 @@ export class MonthlyMonitoringReportComponent implements OnInit {
     this.spinner.show();
     this.monthlyMonitoringReportForm.controls['SubHeadSLNO'].setValue(slNO);
     this.accService.monthlyMonitoringSubHeadData(this.monthlyMonitoringReportForm.value).pipe(first()).subscribe((x:any)=>{
-      console.log(x);
+      console.log("LazyData------>>>",x);
       this.previewSubHeadList = x.SubList;
       this.previewDataList = x.MainList;
       this.spinner.hide();

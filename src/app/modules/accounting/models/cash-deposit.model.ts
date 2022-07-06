@@ -71,6 +71,8 @@ export interface ICashDepositTransactionModel {
 export interface IGLCodeChangeResponse {
     Success: boolean
     Message: string
+    IsMultiple:boolean
+    AccType: number
     Data: ICashDepositTransactionModel[]
 }
 
