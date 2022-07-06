@@ -475,38 +475,12 @@ export class CashDepositComponent implements OnInit, OnDestroy {
 
   onGLAccNoEnterHandler(e: KeyboardEvent, i: number, x: FormGroup): void {
     if (e.keyCode != 13) return;
+
+    if(Number(this.detailsData.DepositTransactions[i].GLAccNo)==0){
+          document.getElementById(`amount_received`).focus();
+          return;
+    }
     this.onGLCode(i,x);
-    // var item = x.value as ICashDepositTransactionModel;
-    // console.log(this.detailsData.DepositTransactions[i].GLAccNo, i, this.detailsData.DepositTransactions)
-
-    // if(this.detailsData.DepositTransactions){
-    //   var selectedItem = this.detailsData.DepositTransactions.filter(x=>x.GLAccNo==item.GLAccNo);
-    //   console.log(selectedItem);
-    //   if(selectedItem.length>1){
-    //     alert('This GL Code is already added.'); return;
-    //   }
-    // }
-
-    // this.detailsData.DepositTransactions[i].Selected = true;
-    // this.detailsData.DepositTransactions[i].GLAccNo = item.GLAccNo;
-    // this.detailsData.GLCashCode = this.inputHelpData.UserCashCode;
-    // this.spinner.show();
-    // this.pService
-    //   .GLCodeChange(this.detailsData)
-    //   .pipe(takeUntil(this.destroy$))
-    //   .subscribe((r) => {
-    //     this.spinner.hide();
-    //     if (!r.Success) {
-    //       console.log('this is message', r.Message);
-    //       alert(r.Message);
-    //       document.getElementById(`amount_received`).focus();
-    //       return;
-    //     }
-    //     this.detailsData.DepositTransactions = r.Data;
-    //     this.ReloadRepositList(r.Data);
-    //     this.getAccountDetails(this.detailsData.DepositTransactions[i].AccNo);
-    //     setTimeout(() => document.getElementById(`TrnAmount${i}`).focus(), 100);
-    //   });
   }
 
   onMemberEnterEvent(e: KeyboardEvent){
