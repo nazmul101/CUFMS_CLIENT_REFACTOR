@@ -792,6 +792,10 @@ export class GeneralJournalTransactionComponent implements OnInit {
       alert('Total Debit and Credit amount are not equal');
       return;
     }
+    if(this.grneralJournalTransactionForm.value.TransactionType == '0'){
+      alert('Please select Transaction Type');
+      return;
+    }
 
     this.grneralJournalTransactionForm.controls['ModuleNo'].setValue(
       Number(this.module)
