@@ -632,6 +632,17 @@ export class GeneralJournalTransactionComponent implements OnInit {
       );
     }
   }
+  onEnterGLAccNoHandler(i: number, x: FormGroup) {
+    if (x.value.GLAccNo != '') {
+     
+    } else {
+      setTimeout(
+        () => document.getElementById("btnUpdate").focus(),
+        1000
+      );
+    }
+
+  }
 
   onChangeCredit(i: number, x: FormGroup) {
     console.log('here', i);
