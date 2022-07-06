@@ -212,6 +212,8 @@ export class CashDepositComponent implements OnInit, OnDestroy {
         .SelectAccountFromHelp(this.detailsData)
         .pipe(takeUntil(this.destroy$))
         .subscribe((data) => {
+
+          console.log("NeedsData===>>",data)
           this.spinner.hide();
           this.atyclass1 = false;
           this.atyclass2 = false;
@@ -393,6 +395,7 @@ export class CashDepositComponent implements OnInit, OnDestroy {
       .GetDetailsByMember(fValue.MemberNo, Number(this.module))
       .pipe(takeUntil(this.destroy$))
       .subscribe((data) => {
+        console.log("AllData--->",data)
         this.spinner.hide();
         if (!data.Success) {
           alert(data.Message);
