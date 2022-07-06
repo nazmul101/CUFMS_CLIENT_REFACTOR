@@ -160,15 +160,22 @@ export class ReceivedAndPaymentReportsComponent implements OnInit {
       this.reportModel.Values.push(new ReportKeyValue('tDate', this.storetDate));
   
   
-      if (!fValue.CashAndHandControl) {
+      if (!fValue.CashAndHandControl && fValue.LanguageModeRb==0) 
+      {
         this.reportModel.Values.push(
           new ReportKeyValue('Name1', 'Receipts & Payments - Details')
         );
        
       }
-      if (fValue.CashAndHandControl) {
+      else if (fValue.CashAndHandControl && fValue.LanguageModeRb==0 ) {
         this.reportModel.Values.push(
           new ReportKeyValue('Name1', 'Receipts & Payments - Bank')
+        );
+      
+      }
+      else if (!fValue.CashAndHandControl && fValue.LanguageModeRb==1 ) {
+        this.reportModel.Values.push(
+          new ReportKeyValue('Name1', 'Av`vb Ges cÖ`vb - c~b© weeiY')
         );
       
       }
