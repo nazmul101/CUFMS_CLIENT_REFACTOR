@@ -91,6 +91,7 @@
                       formControlName="GLAccNo"
                       id="{{ 'GLAccNoSet' + i }}"
                       (change)="GlAccNoChangeHandler($event,i,item)"
+                      (keydown)="onEnterGLAccNoHandler($event,i,item)" 
                     />
                   </div>
                   <div class="col-md-4">
@@ -119,7 +120,7 @@
                       appOnlyNumber
                       onfocus="this.select()"
                       (change)="onChangeDebit(i, item)"
-                      (keydown)="onEnterGLDebitAmtHandler(i,item)" 
+                      (keydown)="onEnterGLDebitAmtHandler($event,i,item)" 
                     />
                   </div>
                   <div class="col-md-2">
@@ -141,7 +142,7 @@
         <div class="mx-auto mt-1 mt-5  col-md-10">
           <div class="d-flex ">
             <div class="col-md-2 btns">
-              <button type="button" (click)="allUpdate()"  class="btn btn_1 ml-5">Update</button>
+              <button type="button" id="btnUpdate" (click)="allUpdate()"  class="btn btn_1 ml-5">Update</button>
             </div>
             <div class="col-md-2 ml-0 pl-1">
               <button type="button" (click)="cancelPage()" class="btn ml-5">Cancel</button>

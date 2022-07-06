@@ -25,7 +25,7 @@ input {
 .btns .btn_1 {
   padding: 4px 35px !important;
   transition: 0.7s ease-in;
-  background: #28A745;
+  background: #28a745;
   color: #fff;
 }
 .btn {
@@ -38,6 +38,17 @@ input {
 .btn:focus {
   outline: none !important;
   box-shadow: none !important;
+  background: olive !important;
+  border-color: red !important;
+  border: 2;
+  border-width: 2;
+}
+
+.btnUpdate:focus {
+  background: olive !important;
+  border-color: red !important;
+  border: 2;
+  border-width: 2;
 }
 
 #Data {
