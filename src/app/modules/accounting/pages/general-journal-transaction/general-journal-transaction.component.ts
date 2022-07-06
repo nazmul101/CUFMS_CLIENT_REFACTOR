@@ -479,7 +479,16 @@ export class GeneralJournalTransactionComponent implements OnInit {
         this.showBank = false;
         this.showCash = false;
       }
-      setTimeout(() => document.getElementById(`VoucherNoSet`).focus(), 100);
+
+      if (this.showVoucher == false) {
+        var len = this.VoucherList.length;
+        setTimeout(
+          () => document.getElementById(`GLAccNoSet${0}`).focus(),
+          100
+        );
+      } else {
+        setTimeout(() => document.getElementById(`VoucherNoSet`).focus(), 100);
+      }
     } else {
       if (event.target.value != '0') {
         alert('Please enter a valid Transaction Type');
@@ -634,14 +643,9 @@ export class GeneralJournalTransactionComponent implements OnInit {
   }
   onEnterGLAccNoHandler(i: number, x: FormGroup) {
     if (x.value.GLAccNo != '') {
-     
     } else {
-      setTimeout(
-        () => document.getElementById("btnUpdate").focus(),
-        1000
-      );
+      setTimeout(() => document.getElementById('btnUpdate').focus(), 1000);
     }
-
   }
 
   onChangeCredit(i: number, x: FormGroup) {
@@ -792,7 +796,7 @@ export class GeneralJournalTransactionComponent implements OnInit {
       alert('Total Debit and Credit amount are not equal');
       return;
     }
-    if(this.grneralJournalTransactionForm.value.TransactionType == '0'){
+    if (this.grneralJournalTransactionForm.value.TransactionType == '0') {
       alert('Please select Transaction Type');
       return;
     }
