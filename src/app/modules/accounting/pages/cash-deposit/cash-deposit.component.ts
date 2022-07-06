@@ -475,6 +475,7 @@ export class CashDepositComponent implements OnInit, OnDestroy {
 
   onGLAccNoEnterHandler(e: KeyboardEvent, i: number, x: FormGroup): void {
     if (e.keyCode != 13) return;
+    this.onGLCode(i,x);
     // var item = x.value as ICashDepositTransactionModel;
     // console.log(this.detailsData.DepositTransactions[i].GLAccNo, i, this.detailsData.DepositTransactions)
 
