@@ -273,6 +273,7 @@ export class CashDepositComponent implements OnInit, OnDestroy {
     this.CalculateAmount();
   }
 
+
   private CalculateAmount(): void {
     let totalAmount = 0;
     this.detailsData.DepositTransactions.forEach((x) => {
@@ -443,12 +444,24 @@ export class CashDepositComponent implements OnInit, OnDestroy {
       var selectedItem = this.detailsData.DepositTransactions.filter(x=>x.GLAccNo==item.GLAccNo);
       var accListItem = this.detailsData.AccountGroupList.filter(x=>x.GLAccNo==item.GLAccNo);
 
-      console.log(selectedItem && accListItem);
-      if(selectedItem.length>0 && accListItem.length==0){
+      console.log(selectedItem, accListItem);
+      if(selectedItem.length>0 && accListItem.length==0 && selectedItem[selectedItem.length-1].GLAccDesc!=""){
+        this.detailsData.DepositTransactions[i].GLAccNo = 0;
+        this.ReloadRepositList(this.detailsData.DepositTransactions);
+        setTimeout(() => {
+          document.getElementById(`GLAccNo${i}`).focus();
+        },
+        100);
         alert('This GL Code is already added.'); return;
       }
 
       if(accListItem.length>0 && selectedItem.length>0 && accListItem.length==selectedItem.length){
+        this.detailsData.DepositTransactions[i].GLAccNo = 0;
+        this.ReloadRepositList(this.detailsData.DepositTransactions);
+        setTimeout(() => {
+          document.getElementById(`GLAccNo${i}`).focus();
+        },
+        100);
         alert('This GL Code is already added.'); return;
       }
     }
