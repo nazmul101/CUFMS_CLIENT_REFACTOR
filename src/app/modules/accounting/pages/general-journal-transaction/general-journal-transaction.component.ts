@@ -29,6 +29,7 @@ import {
   ReportKeyValue,
 } from 'src/app/Models/report-common.model';
 import { Subject } from 'rxjs';
+import { YeGeneralJournalTransactionService } from 'src/app/services/ye-general-journal-transaction.service';
 
 @Component({
   selector: 'app-general-journal-transaction',
@@ -62,6 +63,7 @@ export class GeneralJournalTransactionComponent implements OnInit {
   PrintFOptFlag: any;
 
   constructor(
+    private yeGeneralJournalTrnService: YeGeneralJournalTransactionService,
     private generalJournalTrnService: GeneralJournalTransactionService,
     private fb: FormBuilder,
     private toaster: ToastrService,
@@ -399,6 +401,19 @@ export class GeneralJournalTransactionComponent implements OnInit {
       if (!event.target.value) alert('Invalid GL Code!');
       return;
     }
+
+    // this.yeGeneralJournalTrnService
+    //   .generalJournalGLCodeInfo(+event.target.value)
+    //   .pipe(first())
+    //   .subscribe((x: any) => {
+    //     if (!x.Success) {
+    //       alert('Invalid GL Code');
+    //       return;
+    //     }
+    //   },(err)=>{
+    //     this.spinner.hide();
+    //     alert('Something went wrong.')
+    //   });
 
     var selectedCode1 = this.GvDepositTransInformation.find(
       (x) => x.GLAccNo == event.target.value
