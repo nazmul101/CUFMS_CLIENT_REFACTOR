@@ -256,6 +256,11 @@ export class BenefitWithdrawalComponent implements OnInit, OnDestroy {
   }
 
   onMemberChange(): void {
+    if(this.interestWithdrawalForm.value.AccountTypeCode == ''){
+      alert('Please Input Account Type');
+      this.interestWithdrawalForm.controls['MemberNo'].setValue('');
+      return;
+    }
     this.spinner.show();
     var fValue = this.interestWithdrawalForm.value;
     this.pService
