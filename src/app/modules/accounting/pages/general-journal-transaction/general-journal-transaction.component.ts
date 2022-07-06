@@ -626,7 +626,8 @@ export class GeneralJournalTransactionComponent implements OnInit {
     }
   }
 
-  onEnterGLDebitAmtHandler(i: number, x: FormGroup) {
+  onEnterGLDebitAmtHandler(e: KeyboardEvent, i: number, x: FormGroup) {
+    if (e.keyCode != 13) return;
     var val = this.VoucherList.length;
     console.log('This is debit value', x.value.GLDebitAmt);
     if (x.value.GLDebitAmt != '0') {
@@ -641,7 +642,8 @@ export class GeneralJournalTransactionComponent implements OnInit {
       );
     }
   }
-  onEnterGLAccNoHandler(i: number, x: FormGroup) {
+  onEnterGLAccNoHandler(e: KeyboardEvent, i: number, x: FormGroup) {
+    if (e.keyCode != 13) return;
     if (x.value.GLAccNo != '') {
     } else {
       setTimeout(() => document.getElementById('btnUpdate').focus(), 1000);
