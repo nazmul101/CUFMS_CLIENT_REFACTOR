@@ -213,6 +213,8 @@ export class CashDepositComponent implements OnInit, OnDestroy {
         .SelectAccountFromHelp(this.detailsData)
         .pipe(takeUntil(this.destroy$))
         .subscribe((data) => {
+
+          console.log("NeedsData===>>",data)
           this.spinner.hide();
           this.atyclass1 = false;
           this.atyclass2 = false;
@@ -270,6 +272,7 @@ export class CashDepositComponent implements OnInit, OnDestroy {
     });
     this.CalculateAmount();
   }
+
 
   private CalculateAmount(): void {
     let totalAmount = 0;
@@ -394,6 +397,7 @@ export class CashDepositComponent implements OnInit, OnDestroy {
       .GetDetailsByMember(fValue.MemberNo, Number(this.module))
       .pipe(takeUntil(this.destroy$))
       .subscribe((data) => {
+        console.log("AllData--->",data)
         this.spinner.hide();
         if (!data.Success) {
           alert(data.Message);
@@ -434,12 +438,30 @@ export class CashDepositComponent implements OnInit, OnDestroy {
   onGLCode(i: number, x: FormGroup): void {
     console.log(this.detailsData.DepositTransactions);
     var item = x.value as ICashDepositTransactionModel;
-    console.log(this.detailsData.DepositTransactions[i].GLAccNo, i, this.detailsData.DepositTransactions)
+    console.log(this.detailsData.DepositTransactions[i], i, this.detailsData.DepositTransactions, item.GLAccNo)
 
     if(this.detailsData.DepositTransactions){
       var selectedItem = this.detailsData.DepositTransactions.filter(x=>x.GLAccNo==item.GLAccNo);
-      console.log(selectedItem);
-      if(selectedItem.length>1){
+      var accListItem = this.detailsData.AccountGroupList.filter(x=>x.GLAccNo==item.GLAccNo);
+
+      console.log(selectedItem, accListItem);
+      if(selectedItem.length>0 && accListItem.length==0 && selectedItem[selectedItem.length-1].GLAccDesc!=""){
+        this.detailsData.DepositTransactions[i].GLAccNo = 0;
+        this.ReloadRepositList(this.detailsData.DepositTransactions);
+        setTimeout(() => {
+          document.getElementById(`GLAccNo${i}`).focus();
+        },
+        100);
+        alert('This GL Code is already added.'); return;
+      }
+
+      if(accListItem.length>0 && selectedItem.length>0 && accListItem.length==selectedItem.length){
+        this.detailsData.DepositTransactions[i].GLAccNo = 0;
+        this.ReloadRepositList(this.detailsData.DepositTransactions);
+        setTimeout(() => {
+          document.getElementById(`GLAccNo${i}`).focus();
+        },
+        100);
         alert('This GL Code is already added.'); return;
       }
     }
@@ -475,38 +497,12 @@ export class CashDepositComponent implements OnInit, OnDestroy {
 
   onGLAccNoEnterHandler(e: KeyboardEvent, i: number, x: FormGroup): void {
     if (e.keyCode != 13) return;
+
+    if(Number(this.detailsData.DepositTransactions[i].GLAccNo)==0){
+          document.getElementById(`amount_received`).focus();
+          return;
+    }
     this.onGLCode(i,x);
-    // var item = x.value as ICashDepositTransactionModel;
-    // console.log(this.detailsData.DepositTransactions[i].GLAccNo, i, this.detailsData.DepositTransactions)
-
-    // if(this.detailsData.DepositTransactions){
-    //   var selectedItem = this.detailsData.DepositTransactions.filter(x=>x.GLAccNo==item.GLAccNo);
-    //   console.log(selectedItem);
-    //   if(selectedItem.length>1){
-    //     alert('This GL Code is already added.'); return;
-    //   }
-    // }
-
-    // this.detailsData.DepositTransactions[i].Selected = true;
-    // this.detailsData.DepositTransactions[i].GLAccNo = item.GLAccNo;
-    // this.detailsData.GLCashCode = this.inputHelpData.UserCashCode;
-    // this.spinner.show();
-    // this.pService
-    //   .GLCodeChange(this.detailsData)
-    //   .pipe(takeUntil(this.destroy$))
-    //   .subscribe((r) => {
-    //     this.spinner.hide();
-    //     if (!r.Success) {
-    //       console.log('this is message', r.Message);
-    //       alert(r.Message);
-    //       document.getElementById(`amount_received`).focus();
-    //       return;
-    //     }
-    //     this.detailsData.DepositTransactions = r.Data;
-    //     this.ReloadRepositList(r.Data);
-    //     this.getAccountDetails(this.detailsData.DepositTransactions[i].AccNo);
-    //     setTimeout(() => document.getElementById(`TrnAmount${i}`).focus(), 100);
-    //   });
   }
 
   onMemberEnterEvent(e: KeyboardEvent){
