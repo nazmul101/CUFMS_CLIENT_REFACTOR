@@ -588,6 +588,8 @@ export class YeGeneralJournalTransactionComponent implements OnInit {
       } else {
         this.updateData();
       }
+    } else if (this.totalDebitAmount == 0 && this.totalCreditAmount == 0) {
+      alert('No Debit or Credit Added');
     } else {
       this.updateData();
     }
