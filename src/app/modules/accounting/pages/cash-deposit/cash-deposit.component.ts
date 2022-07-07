@@ -340,7 +340,7 @@ export class CashDepositComponent implements OnInit, OnDestroy {
 
   onEnterOldAccHandler(e: KeyboardEvent) {
     if (e.keyCode != 13) return;
-    document.getElementById(`ManualAccountNo`).focus();
+    document.getElementById(`MemberNo`).focus();
     return;
   }
   onOldAccNoChange(): void {
