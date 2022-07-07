@@ -29,6 +29,7 @@ import {
   ReportKeyValue,
 } from 'src/app/Models/report-common.model';
 import { Subject } from 'rxjs';
+import { YeGeneralJournalTransactionService } from 'src/app/services/ye-general-journal-transaction.service';
 
 @Component({
   selector: 'app-general-journal-transaction',
@@ -62,6 +63,7 @@ export class GeneralJournalTransactionComponent implements OnInit {
   PrintFOptFlag: any;
 
   constructor(
+    private yeGeneralJournalTrnService: YeGeneralJournalTransactionService,
     private generalJournalTrnService: GeneralJournalTransactionService,
     private fb: FormBuilder,
     private toaster: ToastrService,
@@ -400,6 +402,19 @@ export class GeneralJournalTransactionComponent implements OnInit {
       return;
     }
 
+    // this.yeGeneralJournalTrnService
+    //   .generalJournalGLCodeInfo(+event.target.value)
+    //   .pipe(first())
+    //   .subscribe((x: any) => {
+    //     if (!x.Success) {
+    //       alert('Invalid GL Code');
+    //       return;
+    //     }
+    //   },(err)=>{
+    //     this.spinner.hide();
+    //     alert('Something went wrong.')
+    //   });
+
     var selectedCode1 = this.GvDepositTransInformation.find(
       (x) => x.GLAccNo == event.target.value
     );
@@ -626,7 +641,8 @@ export class GeneralJournalTransactionComponent implements OnInit {
     }
   }
 
-  onEnterGLDebitAmtHandler(i: number, x: FormGroup) {
+  onEnterGLDebitAmtHandler(e: KeyboardEvent, i: number, x: FormGroup) {
+    if (e.keyCode != 13) return;
     var val = this.VoucherList.length;
     console.log('This is debit value', x.value.GLDebitAmt);
     if (x.value.GLDebitAmt != '0') {
@@ -641,7 +657,8 @@ export class GeneralJournalTransactionComponent implements OnInit {
       );
     }
   }
-  onEnterGLAccNoHandler(i: number, x: FormGroup) {
+  onEnterGLAccNoHandler(e: KeyboardEvent, i: number, x: FormGroup) {
+    if (e.keyCode != 13) return;
     if (x.value.GLAccNo != '') {
     } else {
       setTimeout(() => document.getElementById('btnUpdate').focus(), 1000);

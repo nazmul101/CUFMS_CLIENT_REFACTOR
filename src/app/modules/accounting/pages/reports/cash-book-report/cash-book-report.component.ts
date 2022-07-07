@@ -67,7 +67,7 @@ export class CashBookReportComponent implements OnInit, OnDestroy {
     this.CashBookReportForm = new FormGroup({
       IssueFromDate: new FormControl(''),
       IssueToDate: new FormControl(''),
-      chbWithBank: new FormControl(''),
+      chbWithBank: new FormControl(false),
       rbReportLang: new FormControl('1'),
     });
   }
@@ -138,9 +138,21 @@ export class CashBookReportComponent implements OnInit, OnDestroy {
       );
     } else {
       this.reportModel.Values.push(
-        new ReportKeyValue('Name1', 'Cash Book - Summary')
+        new ReportKeyValue('Name1', 'bM`vb ewn - c~b© weeiY')
       );
     }
+
+
+
+
+  //   if (this.rbtOptDetails.Checked && this.rbtEnglish.Checked)
+  //   SessionStore.SaveToCustomStore("@CommonName1", (object) "Daily Cash Book");
+  // else if (this.rbtOptDetails.Checked && this.rbtBangla.Checked)
+  //   SessionStore.SaveToCustomStore("@CommonName1", (object) );
+  // else if (this.rbtOptSummary.Checked && this.rbtEnglish.Checked)
+  //   SessionStore.SaveToCustomStore("@CommonName1", (object) "Cash Book - Summary");
+  // else if (this.rbtOptSummary.Checked && this.rbtBangla.Checked)
+  //   SessionStore.SaveToCustomStore("@CommonName1", (object) "bM`vb ewn - mvims‡¶c");
 
     if (this.chbIsBankypeStatus == false) {
       this.reportModel.Values.push(new ReportKeyValue('nFlag', '20'));

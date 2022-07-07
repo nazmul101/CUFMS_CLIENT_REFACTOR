@@ -364,7 +364,7 @@ export class LoanRecoveryReportComponent implements OnInit {
       }
       else if( fValue.LangModeRb==0 && !fValue.chbOldAccNoWise)
       {
-        this.reportModel.ReportName ='rptCSMonthlyLoanRecoveryReportE';
+        this.reportModel.ReportName ='CCULB_rptCSMonthlyLoanRecoveryReportE';
         
       }
       else if(fValue.LangModeRb==1 && fValue.chbOldAccNoWise)

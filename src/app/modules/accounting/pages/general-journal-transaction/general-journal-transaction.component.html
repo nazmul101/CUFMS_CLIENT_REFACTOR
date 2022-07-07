@@ -91,7 +91,7 @@
                       formControlName="GLAccNo"
                       id="{{ 'GLAccNoSet' + i }}"
                       (change)="GlAccNoChangeHandler($event,i,item)"
-                      (keydown)="onEnterGLAccNoHandler(i,item)" 
+                      (keydown)="onEnterGLAccNoHandler($event,i,item)" 
                     />
                   </div>
                   <div class="col-md-4">
@@ -120,7 +120,7 @@
                       appOnlyNumber
                       onfocus="this.select()"
                       (change)="onChangeDebit(i, item)"
-                      (keydown)="onEnterGLDebitAmtHandler(i,item)" 
+                      (keydown)="onEnterGLDebitAmtHandler($event,i,item)" 
                     />
                   </div>
                   <div class="col-md-2">
