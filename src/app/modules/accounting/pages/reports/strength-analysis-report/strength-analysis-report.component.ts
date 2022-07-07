@@ -31,10 +31,9 @@ import { StrengthAnalysisReportPageLoadModel } from '../../../models/strength-an
 @Component({
   selector: 'app-strength-analysis-report',
   templateUrl: './strength-analysis-report.component.html',
-  styleUrls: ['./strength-analysis-report.component.css']
+  styleUrls: ['./strength-analysis-report.component.css'],
 })
 export class StrengthAnalysisReportComponent implements OnInit {
-
   public inputHelpData: LoanReceivedReportInputHelp = new LoanReceivedReportInputHelp();
   public inputHelpData2: JournalReportInputHelp = new JournalReportInputHelp();
   UserData: UserInfo;
@@ -44,13 +43,11 @@ export class StrengthAnalysisReportComponent implements OnInit {
   public MemberDetailsList: MemberDetailsCode = new MemberDetailsCode();
   iFrameUrl: SafeResourceUrl;
   displayIFrame = false;
-  processDate:any;
-  selectedMonth:any;
-  selectedYear:any;
-  monthDdl:any;
-  yearDdl:any;
-
-
+  processDate: any;
+  selectedMonth: any;
+  selectedYear: any;
+  monthDdl: any;
+  yearDdl: any;
 
   StrengthAnalysisForm: FormGroup;
 
@@ -64,12 +61,12 @@ export class StrengthAnalysisReportComponent implements OnInit {
     private toastr: ToastrService,
     public datepipe: DatePipe,
     private loanInfoReportService: LoanInfoReportService,
-    private strengthAnalysisReportService:StrengthAnalysisReportService,
-    private router: Router,
+    private strengthAnalysisReportService: StrengthAnalysisReportService,
+    private router: Router
   ) {
     this.reportModel.ReportName = 'CCULB_rptMemberAnalysisReport';
     this.reportModel.Values = [];
-   }
+  }
   ngOnInit(): void {
     this.initializeForm();
     this.getInputHelpData();
@@ -80,103 +77,95 @@ export class StrengthAnalysisReportComponent implements OnInit {
     this.StrengthAnalysisForm = new FormGroup({
       MonthDDL: new FormControl('0'),
       YearDDL: new FormControl('0'),
-      rbReportName:new FormControl('1'),
-
-
-
-
+      rbReportName: new FormControl('1'),
     });
   }
-  public getInputHelpData()
-{
-  this.strengthAnalysisReportService.GetInputHelpData().pipe(first()).subscribe((data:any)=>{
-    console.log("GetInputHelpData:",data);
-    this.GetInputHelpData=data;
-    this.selectedMonth=data.AllMonthDropdown;
-    this.selectedYear=data.AllYearDropdown;
+  public getInputHelpData() {
+    this.strengthAnalysisReportService
+      .GetInputHelpData()
+      .pipe(first())
+      .subscribe((data: any) => {
+        console.log('GetInputHelpData:', data);
+        this.GetInputHelpData = data;
+        this.selectedMonth = data.AllMonthDropdown;
+        this.selectedYear = data.AllYearDropdown;
 
-    this.processDate=this.GetInputHelpData.ProcessDate;
-    let month=this.processDate[3]+''+this.processDate[4];
-    let year=this.processDate[6]+''+this.processDate[7]+''+this.processDate[8]+''+this.processDate[9];
-    console.log("Month",month);
+        this.processDate = this.GetInputHelpData.ProcessDate;
+        let month = this.processDate[3] + '' + this.processDate[4];
+        let year =
+          this.processDate[6] +
+          '' +
+          this.processDate[7] +
+          '' +
+          this.processDate[8] +
+          '' +
+          this.processDate[9];
+        console.log('Month', month);
 
+        this.monthDdl = this.selectedMonth.find((x) => x.Id == month);
+        this.yearDdl = this.selectedYear.find((x) => x.Id == year);
 
-    this.monthDdl = this.selectedMonth.find(x=>x.Id==month);
-    this.yearDdl = this.selectedYear.find(x=>x.Id==year);
+        console.log('SelectedMonth:', this.monthDdl.Description);
+        this.StrengthAnalysisForm.controls['MonthDDL'].setValue(
+          this.monthDdl.Id
+        );
+        this.StrengthAnalysisForm.controls['YearDDL'].setValue(this.yearDdl.Id);
 
+        //this.StrengthAnalysisForm.controls['IssueFromDate'].setValue( this.GetInputHelpData.);
+      });
+  }
 
-    console.log("SelectedMonth:",this.monthDdl.Description);
-    this.StrengthAnalysisForm.controls['MonthDDL'].setValue(this.monthDdl.Id);
-    this.StrengthAnalysisForm.controls['YearDDL'].setValue(this.yearDdl.Id);
-    
-    //this.StrengthAnalysisForm.controls['IssueFromDate'].setValue( this.GetInputHelpData.);
+  public RadioButtonValue(e) {}
 
+  public getReportToken = () => {
+    this.spinner.show();
+    this.setParameter();
+    this.displayIFrame = true;
+    console.log(this.reportModel);
+    this.aService
+      .getReportToken(this.reportModel)
+      .pipe(takeUntil(this.destroy$))
+      .subscribe(
+        (x) => {
+          this.setIframe(x);
+          this.spinner.hide();
+        },
+        (err) => {
+          this.spinner.hide();
+        }
+      );
+  };
+  private setParameter(): void {
+    var fValue = this.StrengthAnalysisForm.value;
+    this.reportModel.Values = [];
 
-  })
+    if (fValue.rbReportName == 1) {
+      this.reportModel.ReportName = 'CCULB_rptMemberAnalysisReport';
+    } else {
+      this.reportModel.ReportName = 'CCULB_rptLoanAnalysisReport';
+    }
 
-}
-
-
-public RadioButtonValue(e)
-{
-
-}
-
-
-public getReportToken = () => {
-  this.spinner.show();
-  this.setParameter();
-  this.displayIFrame = true;
-  console.log(this.reportModel);
-  this.aService
-    .getReportToken(this.reportModel)
-    .pipe(takeUntil(this.destroy$))
-    .subscribe(
-      (x) => {
-        this.setIframe(x);
-        this.spinner.hide();
-      },
-      (err) => {
-        this.spinner.hide();
-      }
+    this.reportModel.Values.push(
+      new ReportKeyValue('month', this.monthDdl.Description)
     );
-  
-};
-private setParameter(): void {
-  var fValue = this.StrengthAnalysisForm.value;
-  this.reportModel.Values = [];
+    this.reportModel.Values.push(
+      new ReportKeyValue('year', fValue.YearDDL.toString())
+    );
 
+    this.reportModel.Values.push(
+      new ReportKeyValue('monthID', this.monthDdl.Id)
+    );
 
-  if(fValue.rbReportName==1)
-  {
-    this.reportModel.ReportName = 'CCULB_rptMemberAnalysisReport';
-  }
-  else{
-    this.reportModel.ReportName = 'CCULB_rptLoanAnalysisReport';
+    console.log(this.reportModel.Values);
   }
 
+  private setIframe = (x: any) => {
+    var iFramePath = environment.reportUrl + 'id=' + x.id + '&token=' + x.token;
 
-  this.reportModel.Values.push(
-    new ReportKeyValue('month', this.monthDdl.Description)
-  );
-  this.reportModel.Values.push(
-    new ReportKeyValue('year', (fValue.YearDDL).toString())
-  );
+    window.open(iFramePath, '_blank');
+  };
 
-
-  console.log(this.reportModel.Values);
-}
-
-private setIframe = (x: any) => {
-
-  var iFramePath = environment.reportUrl + 'id=' + x.id + '&token=' + x.token;
-
-  window.open(iFramePath,"_blank");
-};
-
-
-exitPage(){
-  this.router.navigate(['accounting/']);
-}
-
+  exitPage() {
+    this.router.navigate(['accounting/']);
+  }
 }
