@@ -37,6 +37,7 @@ export class GroupSummaryStatementReportComponent implements OnInit, OnDestroy {
   public MemberDetailsList: MemberDetailsCode = new MemberDetailsCode();
   iFrameUrl: SafeResourceUrl;
   displayIFrame = false;
+  showOldAc: boolean = false;
 
   GroupSummaryStatementForm: FormGroup;
   constructor(
@@ -116,6 +117,9 @@ export class GroupSummaryStatementReportComponent implements OnInit, OnDestroy {
       .subscribe((data) => {
         this.inputHelpData = data;
         console.log(this.inputHelpData);
+        if (this.inputHelpData.ctrlOldAccNo == '1') {
+          this.showOldAc = true;
+        }
 
         this.spinner.hide();
       });

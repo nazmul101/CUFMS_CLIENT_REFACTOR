@@ -42,6 +42,7 @@ export class LoanReceivedReportInputHelp {
   AccountStatusList: IdDescription[];
   BranchNo: number;
   BranchDdlList: IdDescription[];
+  ctrlOldAccNo: string;
 }
 
 export class EstIntDetailsReportAccNoDetails {

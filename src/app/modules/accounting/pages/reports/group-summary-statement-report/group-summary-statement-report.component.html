@@ -2,7 +2,7 @@
   <form [formGroup]="GroupSummaryStatementForm" class="mx-auto border col-md-7">
     <p class="bg-dark title">Group Summary Statement Report</p>
 
-    <div class="form-group row">
+    <div *ngIf="showOldAc" class="form-group row">
       <label class="col-md-3 col-form-label">Old A/c No:</label>
 
       <div class="col-md-3">
