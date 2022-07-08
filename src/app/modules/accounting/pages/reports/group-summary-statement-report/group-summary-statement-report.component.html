@@ -2,6 +2,22 @@
   <form [formGroup]="GroupSummaryStatementForm" class="mx-auto border col-md-7">
     <p class="bg-dark title">Group Summary Statement Report</p>
 
+    <div *ngIf="showOldAc" class="form-group row">
+      <label class="col-md-3 col-form-label">Old A/c No:</label>
+
+      <div class="col-md-3">
+        <input
+          type="text"
+          class="form-control"
+          id="OldAcNo"
+          formControlName="OldAcNo"
+          name="OldAcNo"
+          (change)="onChangeOldAcNo($event)"
+          (keydown)="onEnterOldAcNoHandler($event)"
+        />
+      </div>
+    </div>
+
     <div class="form-group row">
       <label class="col-md-3 col-form-label"
         >Member No :<span class="text-danger">*</span></label
@@ -9,7 +25,7 @@
 
       <div class="col-md-3">
         <input
-          (focusout)="onChangeMemNo($event)"
+          (change)="onChangeMemNo($event)"
           type="text"
           class="form-control"
           id="MemNo"
@@ -43,7 +59,11 @@
     </div>
 
     <div class="buttons mb-2">
-      <button type="button" class="btn btn-success ml-5" (click)="getReportToken()">
+      <button
+        type="button"
+        class="btn btn-success ml-5"
+        (click)="getReportToken()"
+      >
         Preview/Print
       </button>
     </div>

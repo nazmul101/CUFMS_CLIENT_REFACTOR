@@ -406,10 +406,6 @@ export class EncashmentComponent implements OnInit {
         if (r.Success) {
           this.detailsData.Transactions = r.Transactions;
           this.ReloadTransactions(r.Transactions);
-          setTimeout(
-            () => document.getElementById(`TrnAmount${i}`).focus(),
-            100
-          );
         } else {
           alert(r.Message);
         }
@@ -418,7 +414,9 @@ export class EncashmentComponent implements OnInit {
 
   onItemChangeEnterHandler(e: KeyboardEvent, i: number, x: FormGroup) {
     if (e.keyCode != 13) return;
-    document.getElementById(`update`).focus();
+    if(i==2) document.getElementById(`update`).focus();
+    if(i==0) document.getElementById(`TrnAmount${i+2}`).focus();
+    if(i==1) document.getElementById(`TrnAmount${2}`).focus();
     var fValue = this.getFormValue() as EncashmentCreateModel;
     fValue.AccountDetails = this.accountDetailsData;
     var item = x.value as IEncashmentTransactionModel;
