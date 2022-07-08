@@ -52,6 +52,7 @@ export class CashDepositComponent implements OnInit, OnDestroy {
   public detailsData: CashDepositViewModel = new CashDepositViewModel();
   public accountDetailsData: ICashDepositAccountDetails;
   public DepositedAccountList: FormArray;
+  public masterAccTypeList: ICashDepositTransactionModel[] = [];
   showModal: boolean = false;
   displayIFrame = false;
   showPensionMessage: boolean = false;
@@ -208,7 +209,7 @@ export class CashDepositComponent implements OnInit, OnDestroy {
     }
     if (isDup == false) {
       this.spinner.show();
-
+      this.detailsData.AccountGroupList = this.masterAccTypeList;
       this.pService
         .SelectAccountFromHelp(this.detailsData)
         .pipe(takeUntil(this.destroy$))
@@ -405,6 +406,7 @@ export class CashDepositComponent implements OnInit, OnDestroy {
           return;
         }
         this.detailsData = data;
+        this.masterAccTypeList = this.detailsData.AccountGroupList;
         if (!this.UserData?.AutoVchflag) {
           document.getElementById(`VoucherNo`).focus();
         } else {
@@ -483,7 +485,7 @@ export class CashDepositComponent implements OnInit, OnDestroy {
         }
 
         if(r.IsMultiple){
-          this.detailsData.AccountGroupList = this.detailsData.AccountGroupList.filter(x=>x.AccType==r.AccType);
+          this.detailsData.AccountGroupList = this.masterAccTypeList.filter(x=>x.AccType==r.AccType);
           this.cashDepositForm.controls['GLCodeHelp'].setValue(1);
           return;
         }
