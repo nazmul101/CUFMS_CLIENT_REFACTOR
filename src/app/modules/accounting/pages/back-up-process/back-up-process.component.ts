@@ -4,7 +4,12 @@ import { Router } from '@angular/router';
 import { NgxSpinnerService } from 'ngx-spinner';
 import { ToastrService } from 'ngx-toastr';
 import { first } from 'rxjs/operators';
+import { IApplicationCommonModel } from 'src/app/Models/Common.model';
 import { BackupProcessService } from '../../services/backup-process.service';
+import { Store, select } from '@ngrx/store';
+import * as UserActions from '../../../../actions/user.actions';
+import * as UserSelectors from '../../../../selector/user.selectors';
+import { ApplicationCommonService } from 'src/app/services/application-common.service';
 
 @Component({
   selector: 'app-back-up-process',
@@ -14,15 +19,67 @@ import { BackupProcessService } from '../../services/backup-process.service';
 export class BackUpProcessComponent implements OnInit {
   BackUpProcessForm: FormGroup;
   toAddress: string;
+  commonData: IApplicationCommonModel;
   constructor(
     private spinner: NgxSpinnerService,
     private toastr: ToastrService,
     private router: Router,
-    private backupProcess: BackupProcessService
+    private backupProcess: BackupProcessService,
+    private store: Store,
+    private applicationCommonService: ApplicationCommonService
   ) {}
 
   ngOnInit(): void {
     this.initializeForm();
+  }
+
+  commondata() {
+    this.store
+      .pipe(select(UserSelectors.getCommonData))
+      .subscribe((cData: IApplicationCommonModel) => {
+        if (cData) {
+          this.commonData = cData;
+          var days = [
+            'Sunday',
+            'Monday',
+            'Tuesday',
+            'Wednesday',
+            'Thursday',
+            'Friday',
+            'Saturday',
+          ];
+          var d = new Date(this.commonData.FormatProcessDate);
+          var dayName = days[d.getDay()];
+          console.log('this is data', dayName);
+          if (dayName == 'Sunday') {
+            this.BackUpProcessForm.controls['radioButton'].setValue('1');
+            this.BackUpProcessForm.value.radioButton = '1'
+          } else if (dayName == 'Monday') {
+            this.BackUpProcessForm.controls['radioButton'].setValue('2');
+            this.BackUpProcessForm.value.radioButton = '2'
+          } else if (dayName == 'Tuesday') {
+            this.BackUpProcessForm.controls['radioButton'].setValue('3');
+            this.BackUpProcessForm.value.radioButton = '3'
+          } else if (dayName == 'Wednesday') {
+            this.BackUpProcessForm.controls['radioButton'].setValue('4');
+            this.BackUpProcessForm.value.radioButton = '4'
+          } else if (dayName == 'Thursday') {
+            this.BackUpProcessForm.controls['radioButton'].setValue('5');
+            this.BackUpProcessForm.value.radioButton = '5'
+          } else if (dayName == 'Friday') {
+            this.BackUpProcessForm.controls['radioButton'].setValue('6');
+            this.BackUpProcessForm.value.radioButton = '6'
+          } else if (dayName == 'Saturday') {
+            this.BackUpProcessForm.controls['radioButton'].setValue('7');
+            this.BackUpProcessForm.value.radioButton = '7'
+          }
+          setTimeout(() => {
+            this.radioBtnChange();
+          }, 100);
+        } else {
+          //this.setCommonData();
+        }
+      });
   }
 
   initializeForm() {
@@ -32,6 +89,7 @@ export class BackUpProcessComponent implements OnInit {
       FromAddress: new FormControl(''),
     });
     this.inputLoadData();
+    this.commondata();
   }
   inputLoadData() {
     this.spinner.show();
@@ -41,12 +99,12 @@ export class BackUpProcessComponent implements OnInit {
       .subscribe(
         (x: any) => {
           this.spinner.hide();
-          console.log(x);
+          console.log("this is x",x);
           this.BackUpProcessForm.controls['ToAddress'].setValue(x.ToText);
           this.toAddress = x.ToText;
-          this.BackUpProcessForm.controls['radioButton'].setValue(
-            x.RadioButtonValue
-          );
+          // this.BackUpProcessForm.controls['radioButton'].setValue(
+          //   x.RadioButtonValue
+          // );
         },
         (err) => {
           this.spinner.hide();
@@ -55,7 +113,7 @@ export class BackUpProcessComponent implements OnInit {
   }
 
   radioBtnChange() {
-    console.log(this.BackUpProcessForm.value.radioButton);
+    console.log('button value', this.BackUpProcessForm.value.radioButton);
     if (this.BackUpProcessForm.value.radioButton == 1) {
       var address = this.toAddress + 'Sun\\';
       this.BackUpProcessForm.controls['ToAddress'].setValue(address);
@@ -103,4 +161,19 @@ export class BackUpProcessComponent implements OnInit {
   exitPage() {
     this.router.navigate(['accounting/']);
   }
+
+  setCommonData = () => {
+    this.applicationCommonService
+      .getApplicationCommonData()
+      .pipe(first())
+      .subscribe(
+        (x: IApplicationCommonModel) => {
+          this.commonData = x;
+          this.store.dispatch(new UserActions.LoadCommonData());
+        },
+        (err) => {
+          console.log(err);
+        }
+      );
+  };
 }

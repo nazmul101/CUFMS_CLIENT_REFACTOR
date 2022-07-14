@@ -37,6 +37,7 @@ export class GroupSummaryStatementReportComponent implements OnInit, OnDestroy {
   public MemberDetailsList: MemberDetailsCode = new MemberDetailsCode();
   iFrameUrl: SafeResourceUrl;
   displayIFrame = false;
+  showOldAc: boolean = false;
 
   GroupSummaryStatementForm: FormGroup;
   constructor(
@@ -97,6 +98,7 @@ export class GroupSummaryStatementReportComponent implements OnInit, OnDestroy {
 
     this.GroupSummaryStatementForm = new FormGroup({
       IsOldMem: new FormControl(false),
+      OldAcNo: new FormControl(''),
       //IssueFromDate: new FormControl(''),
       // IssueToDate: new FormControl(''),
       MemNo: new FormControl(''),
@@ -115,9 +117,53 @@ export class GroupSummaryStatementReportComponent implements OnInit, OnDestroy {
       .subscribe((data) => {
         this.inputHelpData = data;
         console.log(this.inputHelpData);
+        if (this.inputHelpData.ctrlOldAccNo == '1') {
+          this.showOldAc = true;
+        }
 
         this.spinner.hide();
       });
+  }
+
+  onEnterOldAcNoHandler(e: KeyboardEvent) {
+    if (e.keyCode != 13) return;
+    document.getElementById(`MemNo`).focus();
+  }
+
+  onChangeOldAcNo(event: any) {
+    let IsOldCheck = true;
+    console.log(IsOldCheck);
+    let MemNoId = this.GroupSummaryStatementForm.controls['OldAcNo'].value;
+    console.log(MemNoId);
+    if (MemNoId) {
+      this.spinner.show();
+      this.loanInfoReportService
+        .GetMemberDetails(IsOldCheck, MemNoId)
+        .pipe(first())
+        .subscribe(
+          (x: any) => {
+            this.spinner.hide();
+            this.MemberDetailsList = x;
+            // invalid memberno
+            if (this.MemberDetailsList.MemberNo == 0) {
+              alert('Invalid Member No!');
+            }
+            if (this.MemberDetailsList.MemberName) {
+              this.GroupSummaryStatementForm.patchValue({
+                MemNo: this.MemberDetailsList.MemberNo,
+                MemName: this.MemberDetailsList.MemberName,
+              });
+            }
+            console.log(this.MemberDetailsList);
+            console.log(this.MemberDetailsList.MemberName);
+          },
+          (err) => {
+            this.spinner.hide();
+          }
+        );
+    } else {
+      this.MemberDetailsList = null;
+    }
   }
 
   onChangeMemNo(event: any) {

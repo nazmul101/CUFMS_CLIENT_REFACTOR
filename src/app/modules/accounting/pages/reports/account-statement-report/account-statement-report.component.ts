@@ -60,6 +60,7 @@ export class AccountStatementReportComponent implements OnInit, OnDestroy {
   AccountStatementForm: FormGroup;
   storefDate: any;
   storetDate: any;
+  showPenaltyText: string = 'Show Penalty';
 
   constructor(
     private spinner: NgxSpinnerService,
@@ -440,9 +441,6 @@ export class AccountStatementReportComponent implements OnInit, OnDestroy {
     document.getElementById(`preview`).focus();
   }
 
-  
-
-
   onChangeAccTypeCode(event: any) {
     let AccTypeCodeId = this.AccountStatementForm.controls['AccTypeCode'].value;
     console.log(AccTypeCodeId);
@@ -458,6 +456,27 @@ export class AccountStatementReportComponent implements OnInit, OnDestroy {
         AccNo: '',
       });
     }
+    //start get acctype class
+    this.spinner.show();
+    this.loanReceivedReportService
+      .getAccTypeClassDetails(AccTypeCodeId)
+      .pipe(takeUntil(this.destroy$))
+      .subscribe((data) => {
+        this.accTypeClassData = data;
+        this.showPenaltyText = !(this.accTypeClassData.AccTypeClass == 2)
+          ? !(this.accTypeClassData.AccTypeClass == 5)
+            ? 'Show Interest'
+            : 'Show Benifit'
+          : 'Show Penalty';
+        console.log('This is accTypeClassData=', this.accTypeClassData);
+        this.spinner.hide();
+
+        (err) => {
+          this.spinner.hide();
+        };
+      });
+
+    //end get acctype class
     document.getElementById(`OldAcNo`).focus();
   }
   public getSelectedItemIDAccType(
@@ -488,6 +507,27 @@ export class AccountStatementReportComponent implements OnInit, OnDestroy {
         AccNo: '',
       });
     }
+    //start get acctype class
+    this.spinner.show();
+    this.loanReceivedReportService
+      .getAccTypeClassDetails(AccTypeId)
+      .pipe(takeUntil(this.destroy$))
+      .subscribe((data) => {
+        this.accTypeClassData = data;
+        this.showPenaltyText = !(this.accTypeClassData.AccTypeClass == 2)
+          ? !(this.accTypeClassData.AccTypeClass == 5)
+            ? 'Show Interest'
+            : 'Show Benifit'
+          : 'Show Penalty';
+        console.log('This is accTypeClassData=', this.accTypeClassData);
+        this.spinner.hide();
+
+        (err) => {
+          this.spinner.hide();
+        };
+      });
+
+    //end get acctype class
     document.getElementById(`OldAcNo`).focus();
   }
 
