@@ -9,7 +9,7 @@ import {
 import { Subject } from 'rxjs';
 import { ToastrService } from 'ngx-toastr';
 import { NgxSpinnerService } from 'ngx-spinner';
-import { takeUntil } from 'rxjs/operators';
+import { takeUntil, first } from 'rxjs/operators';
 import { SelectListFilter } from 'src/app/filters/select-list-filter';
 import {
   FixedDepositAccountViewModel,
@@ -30,6 +30,7 @@ import {
 } from 'src/app/Models/report-common.model';
 import { ReportCommonService } from 'src/app/services/report-common.service';
 import { ActivatedRoute, Router } from '@angular/router';
+import { YeGeneralJournalTransactionService } from 'src/app/services/ye-general-journal-transaction.service';
 
 @Component({
   selector: 'app-new-fixed-deposit',
@@ -51,6 +52,7 @@ export class NewFixedDepositComponent implements OnInit, OnDestroy {
   PrintFOptionFlag: any;
   VoucherNo: any;
   constructor(
+    private yeGeneralJournalTrnService: YeGeneralJournalTransactionService,
     private fb: FormBuilder,
     private toaster: ToastrService,
     private pService: FixedDepositService,
@@ -355,6 +357,54 @@ export class NewFixedDepositComponent implements OnInit, OnDestroy {
           alert(r.Message);
         }
       });
+  }
+  onEnterTrnAmountHandler(e: KeyboardEvent, i: number, x: FormGroup) {
+    if (e.keyCode != 13) return;
+    var fValue = this.getFormValue();
+
+    this.spinner.show();
+    this.pService
+      .AddNewBlankRow(fValue)
+      .pipe(takeUntil(this.destroy$))
+      .subscribe((data) => {
+        this.spinner.hide();
+        if (!data.Success) {
+          alert(data.Message);
+          return;
+        }
+        this.detailsData.DepositTransactions = data.DepositTransactions;
+        this.ReloadRepositList(data.DepositTransactions);
+        var val = this.DepositedAccountList.length - 1;
+        setTimeout(
+          () => document.getElementById(`GLAccNoSet${val}`).focus(),
+          100
+        );
+      });
+
+    //document.getElementById(`PassportIssuePlace`).focus();
+  }
+
+  GlAccNoChangeHandler(event: any, i: number, item: FormGroup) {
+    if (!event.target.value) return;
+    this.yeGeneralJournalTrnService
+      .generalJournalGLCodeInfo(+event.target.value)
+      .pipe(first())
+      .subscribe(
+        (x: any) => {
+          if (!x.Success) {
+            alert('Invalid GL Code');
+            // this.fixedDepositForm.controls['GLAccNo'].setValue(
+            //   ''
+            // );
+            this.fixedDepositForm.value.DepositedAccountList[i].GLAccNo = '';
+            return;
+          }
+        },
+        (err) => {
+          this.spinner.hide();
+          alert('Something went wrong.');
+        }
+      );
   }
 
   onUpdate(): void {
