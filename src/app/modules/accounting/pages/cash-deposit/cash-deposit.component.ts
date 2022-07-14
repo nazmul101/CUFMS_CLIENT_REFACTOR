@@ -167,14 +167,18 @@ export class CashDepositComponent implements OnInit, OnDestroy {
         let selectedCode = this.inputHelpData.AccountTypeList.find(
           (x) => x.Id == this.token
         );
-        console.log(this.token.toString());
-        this.cashDepositForm.controls['AccountTypeCode'].setValue(
-          Number(this.token.toString())
-        );
+        console.log("token-->",this.token)
+        if(this.token)
+        {
+          this.cashDepositForm.controls['AccountTypeCode'].setValue(
+            Number(this.token.toString())
+          );
+  
+          this.cashDepositForm.controls['AccountType'].setValue(
+            Number(this.token.toString())
+          );
+        }
 
-        this.cashDepositForm.controls['AccountType'].setValue(
-          Number(this.token.toString())
-        );
         data.DepositTransactions.forEach((x) => {
           this.addItem(x);
         });

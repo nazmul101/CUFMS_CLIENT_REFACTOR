@@ -24,7 +24,9 @@ export class SignInPageComponent implements OnInit {
   LoginID: string;
   Password: string;
   ngOnInit(): void {
+
     this.authenticationService.Logout();
+    localStorage.clear();
     this.returnUrl = this.route.snapshot.queryParams['returnUrl'] || '/';
     var day = new Date();
     var hr = day.getHours();
@@ -39,6 +41,7 @@ export class SignInPageComponent implements OnInit {
     }
     const value = new Date().getFullYear();
     this.currentYear = value;
+  
       
   }
 
@@ -66,6 +69,7 @@ export class SignInPageComponent implements OnInit {
         this.authenticationService.SetTokenToStorage(x.token);
         this.toastr.success('Authentication Successful !', 'Success');
         this.router.navigate([this.returnUrl]);
+        
       },
       (err) => {
         this.toastr.error('Wrong username or password !', 'Warning');
