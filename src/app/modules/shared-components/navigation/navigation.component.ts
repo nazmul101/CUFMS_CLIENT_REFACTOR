@@ -55,6 +55,7 @@ export class NavigationComponent implements OnInit {
         } else {
           this.setCommonData();
         }
+  
       });
 
     this.store

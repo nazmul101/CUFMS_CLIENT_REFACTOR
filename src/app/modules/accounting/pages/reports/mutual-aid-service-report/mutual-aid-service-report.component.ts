@@ -57,6 +57,9 @@ export class MutualAidServiceReportComponent implements OnInit {
   MutualAidServiceForm: FormGroup;
   Grid1DataList = [];
   selectedItem: any[] = [];
+  storeADate: any;
+  storetDate: any;
+  storefDate: any;
 
   constructor(
     private spinner: NgxSpinnerService,
@@ -92,12 +95,15 @@ export class MutualAidServiceReportComponent implements OnInit {
       .pipe(first())
       .subscribe((data: any) => {
         this.pageLoadModel = data;
+        this.storeADate = this.pageLoadModel.ProcessDate;
         this.MutualAidServiceForm.controls['IssueFromDate'].setValue(
           this.pageLoadModel.ProcessDate
         );
+        this.storefDate = this.pageLoadModel.FromDate;
         this.MutualAidServiceForm.controls['IssueFromDate1'].setValue(
           this.pageLoadModel.FromDate
         );
+        this.storetDate = this.pageLoadModel.ToDate;
         this.MutualAidServiceForm.controls['IssueToDate1'].setValue(
           this.pageLoadModel.ToDate
         );
@@ -106,9 +112,11 @@ export class MutualAidServiceReportComponent implements OnInit {
 
   LoanRbSelect() {
     this.LoanAccShow = true;
+    this.storefDate = this.pageLoadModel.FromDate;
     this.MutualAidServiceForm.controls['IssueFromDate1'].setValue(
       this.pageLoadModel.FromDate
     );
+    this.storetDate = this.pageLoadModel.ToDate;
     this.MutualAidServiceForm.controls['IssueToDate1'].setValue(
       this.pageLoadModel.ToDate
     );
@@ -155,13 +163,13 @@ export class MutualAidServiceReportComponent implements OnInit {
     // start date push
     if (fValue.AccountServiceRb == '0') {
       this.reportModel.Values.push(
-        new ReportKeyValue('AsOnDate', fValue.IssueFromDate)
+        new ReportKeyValue('AsOnDate', this.storeADate)
       );
       this.reportModel.Values.push(
-        new ReportKeyValue('fDate', this.pageLoadModel.FromDate)
+        new ReportKeyValue('fDate', this.storefDate)
       );
       this.reportModel.Values.push(
-        new ReportKeyValue('tDate', this.pageLoadModel.ToDate)
+        new ReportKeyValue('tDate', this.storetDate)
       );
     } else {
       this.reportModel.Values.push(
@@ -255,5 +263,32 @@ export class MutualAidServiceReportComponent implements OnInit {
       this.selectedItem = temp;
       console.log(this.selectedItem);
     }
+  }
+
+
+  DateChange() {
+    var fv = this.MutualAidServiceForm.value;
+    var value = this.datepipe.transform(fv.IssueFromDate, 'dd-MM-yyyy');
+    var formatedValue = this.aService.convertDateToString(value);
+    this.MutualAidServiceForm.value.IssueFromDate = formatedValue;
+    this.storeADate = formatedValue;
+  }
+
+
+   // Date change event
+   fromDateChange() {
+    var fv = this.MutualAidServiceForm.value;
+    var value = this.datepipe.transform(fv.IssueFromDate1, 'dd-MM-yyyy');
+    var formatedValue = this.aService.convertDateToString(value);
+    this.MutualAidServiceForm.value.IssueFromDate1 = formatedValue;
+    this.storefDate = formatedValue;
+    console.log("f date", this.storefDate)
+  }
+    toDateChange2() {
+    var fv = this.MutualAidServiceForm.value;
+    var value = this.datepipe.transform(fv.IssueToDate1, 'dd-MM-yyyy');
+    var formatedValue = this.aService.convertDateToString(value);
+    this.MutualAidServiceForm.value.IssueToDate1 = formatedValue;
+    this.storetDate = formatedValue;
   }
 }
