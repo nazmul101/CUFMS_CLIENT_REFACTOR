@@ -226,6 +226,7 @@ export class NewFixedDepositComponent implements OnInit, OnDestroy {
       .OnTransTypeChange(fValue)
       .pipe(takeUntil(this.destroy$))
       .subscribe((data) => {
+        console.log("---->",data)
         this.spinner.hide();
         if (!data.Success) {
           alert(data.Message);
