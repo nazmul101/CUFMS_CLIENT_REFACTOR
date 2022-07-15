@@ -314,6 +314,7 @@ export class AccountStatementReportComponent implements OnInit, OnDestroy {
           (x: any) => {
             this.spinner.hide();
             this.MemberDetailsListByOldAcNo = x;
+            console.log("MyData===>",this.MemberDetailsListByOldAcNo)
             // invalid memberno
             if (this.MemberDetailsListByOldAcNo.MemNo == 0) {
               alert('Invalid Member No!');
@@ -463,10 +464,11 @@ export class AccountStatementReportComponent implements OnInit, OnDestroy {
       .pipe(takeUntil(this.destroy$))
       .subscribe((data) => {
         this.accTypeClassData = data;
+        console.log("HelloCode===>",this.accTypeClassData.AccTypeClass)
         this.showPenaltyText = !(this.accTypeClassData.AccTypeClass == 2)
-          ? !(this.accTypeClassData.AccTypeClass == 5)
+          ? (!(this.accTypeClassData.AccTypeClass == 5)
             ? 'Show Interest'
-            : 'Show Benifit'
+            : 'Show Benifit')
           : 'Show Penalty';
         console.log('This is accTypeClassData=', this.accTypeClassData);
         this.spinner.hide();
@@ -560,6 +562,10 @@ export class AccountStatementReportComponent implements OnInit, OnDestroy {
     ) {
       //this.reportModel.ReportName = 'AccountStatementIntPenalty01';
       this.reportModel.ReportName = 'rptMCSAccountStatementIntPenalty01';
+      this.reportModel.Values.push(
+        new ReportKeyValue('nFlag', '2')
+      );
+      
 
       console.log(this.reportModel.ReportName);
     } else if (
@@ -568,6 +574,9 @@ export class AccountStatementReportComponent implements OnInit, OnDestroy {
     ) {
       // this.reportModel.ReportName = 'AccountStatementIntPenalty02';
       this.reportModel.ReportName = 'rptMCSAccountStatementIntPenalty02';
+      this.reportModel.Values.push(
+        new ReportKeyValue('nFlag', '2')
+      );
 
       console.log(this.reportModel.ReportName);
     } else if (
@@ -576,6 +585,9 @@ export class AccountStatementReportComponent implements OnInit, OnDestroy {
     ) {
       //this.reportModel.ReportName = 'AccountStatementIntPenalty05';
       this.reportModel.ReportName = 'rptMCSAccountStatementIntPenalty05';
+      this.reportModel.Values.push(
+        new ReportKeyValue('nFlag', '2')
+      );
       console.log(this.reportModel.ReportName);
     } else if (
       fValue.ShowPenalty &&
@@ -583,6 +595,9 @@ export class AccountStatementReportComponent implements OnInit, OnDestroy {
     ) {
       //this.reportModel.ReportName = 'AccountStatementIntPenalty06';
       this.reportModel.ReportName = 'rptMCSAccountStatementIntPenalty06';
+      this.reportModel.Values.push(
+        new ReportKeyValue('nFlag', '2')
+      );
 
       console.log(this.reportModel.ReportName);
     } else if (
@@ -591,47 +606,74 @@ export class AccountStatementReportComponent implements OnInit, OnDestroy {
     ) {
       //this.reportModel.ReportName = 'AccountStatementIntPenalty07';
       this.reportModel.ReportName = 'rptMCSAccountStatementIntPenalty07';
+      this.reportModel.Values.push(
+        new ReportKeyValue('nFlag', '2')
+      );
 
       console.log(this.reportModel.ReportName);
     } else {
       if (this.MemberDetailsListByOldAcNo.AccAtyClass == '1') {
         // this.reportModel.ReportName = 'AccountStatement01';
         this.reportModel.ReportName = 'rptMCsAccountStatement01';
+        this.reportModel.Values.push(
+          new ReportKeyValue('nFlag', '0')
+        );
 
         console.log(this.reportModel.ReportName);
       } else if (this.MemberDetailsListByOldAcNo.AccAtyClass == '2') {
         // this.reportModel.ReportName = 'AccountStatement02';
         this.reportModel.ReportName = 'rptMCsAccountStatement02';
+        this.reportModel.Values.push(
+          new ReportKeyValue('nFlag', '0')
+        );
 
         console.log(this.reportModel.ReportName);
       } else if (this.MemberDetailsListByOldAcNo.AccAtyClass == '3') {
         // this.reportModel.ReportName = 'AccountStatement03';
         this.reportModel.ReportName = 'rptMCsAccountStatement03';
+        this.reportModel.Values.push(
+          new ReportKeyValue('nFlag', '0')
+        );
 
         console.log(this.reportModel.ReportName);
       } else if (this.MemberDetailsListByOldAcNo.AccAtyClass == '4') {
         // this.reportModel.ReportName = 'AccountStatement04';
         this.reportModel.ReportName = 'rptMCsAccountStatement04';
+        this.reportModel.Values.push(
+          new ReportKeyValue('nFlag', '0')
+        );
 
         console.log(this.reportModel.ReportName);
       } else if (this.MemberDetailsListByOldAcNo.AccAtyClass == '5') {
         //this.reportModel.ReportName = 'AccountStatement05';
         this.reportModel.ReportName = 'rptMCsAccountStatement05';
+        this.reportModel.Values.push(
+          new ReportKeyValue('nFlag', '0')
+        );
 
         console.log(this.reportModel.ReportName);
       } else if (this.MemberDetailsListByOldAcNo.AccAtyClass == '6') {
         //this.reportModel.ReportName = 'AccountStatement06';
         this.reportModel.ReportName = 'rptMCsAccountStatement06';
+        this.reportModel.Values.push(
+          new ReportKeyValue('nFlag', '0')
+        );
 
         console.log(this.reportModel.ReportName);
       } else if (this.MemberDetailsListByOldAcNo.AccAtyClass == '7') {
         // this.reportModel.ReportName = 'AccountStatement07';
         this.reportModel.ReportName = 'rptMCsAccountStatement07';
+        this.reportModel.Values.push(
+          new ReportKeyValue('nFlag', '0')
+        );
 
         console.log(this.reportModel.ReportName);
       } else if (this.MemberDetailsListByOldAcNo.AccAtyClass == '8') {
         // this.reportModel.ReportName = 'AccountStatement08';
         this.reportModel.ReportName = 'rptMCsAccountStatement08';
+        this.reportModel.Values.push(
+          new ReportKeyValue('nFlag', '999')
+        );
 
         console.log(this.reportModel.ReportName);
       }
