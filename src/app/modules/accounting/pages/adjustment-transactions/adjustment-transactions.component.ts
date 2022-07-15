@@ -243,20 +243,7 @@ export class AdjustmentTransactionsComponent implements OnInit, OnDestroy {
   }
 
   OnVoucherNoChange(): void {
-    this.spinner.show();
-    var fValue = this.adjustmentForm.value as AdjustmentDataModel;
-    this.pService
-      .OnVoucherNoChange(fValue)
-      .pipe(takeUntil(this.destroy$))
-      .subscribe((data) => {
-        this.spinner.hide();
-        if (!data.Success) {
-          alert(data.Message);
-          document.getElementById(`VoucherNo`).focus();
-          this.adjustmentForm.controls['VoucherNo'].setValue('');
-        }
-        document.getElementById(`TransactionTypeCode`).focus();
-      });
+    document.getElementById(`TransactionTypeCode`).focus();
   }
 
   onAccountTypeChange(value: number): void {

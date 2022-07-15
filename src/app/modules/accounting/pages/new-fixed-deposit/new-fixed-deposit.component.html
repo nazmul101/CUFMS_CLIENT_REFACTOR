@@ -192,7 +192,7 @@
                   let i = index
                 "
               >
-                <div class="row" [formGroupName]="i">
+                <div class="row" [formGroupName]="i" *ngIf="i==0">
                   <div class="col-md-2">
                     <input
                       class="form-control"
@@ -228,6 +228,7 @@
                       type="text"
                       formControlName="TrnAmount"
                       (change)="onAmountChange(i, item)"
+                      (keydown)="onEnterTrnAmountHandler($event,i,item)" 
                       onfocus="this.select()"
                     />
                   </div>
@@ -242,6 +243,62 @@
                       id="{{ 'TrnAmount' + i }}"
                       class="form-control"
                       disabled
+                      type="text"
+                      formControlName="TrnAmount"
+                      onfocus="this.select()"
+                    />
+                  </div>
+                </div>
+
+                <div class="row" [formGroupName]="i" *ngIf="i!=0">
+                  <div class="col-md-2">
+                    <input
+                      class="form-control"
+                      formControlName="GLAccNo"
+                      id="{{ 'GLAccNoSet' + i }}"
+                      (change)="GlAccNoChangeHandler($event,i,item)"
+                    />
+                  </div>
+                  <div class="col-md-4">
+                    <input
+                      class="form-control"
+                      formControlName="GLAccDesc"
+                    />
+                  </div>
+                  <div class="col-md-4">
+                    <input
+                      class="form-control"
+                      formControlName="PayTypeDes"
+                    />
+                  </div>
+                  <div
+                    class="col-md-2"
+                    *ngIf="
+                      fixedDepositForm.value.AccountTypeId == 315 ||
+                      fixedDepositForm.value.AccountTypeId == 424 ||
+                      fixedDepositForm.value.AccountTypeId == 425
+                    "
+                  >
+                    <input
+                      id="{{ 'TrnAmount' + i }}"
+                      class="form-control"
+                      type="text"
+                      formControlName="TrnAmount"
+                      (change)="onAmountChange(i, item)"
+                      (keydown)="onEnterTrnAmountHandler($event,i,item)" 
+                      onfocus="this.select()"
+                    />
+                  </div>
+                  <div
+                    class="col-md-2"
+                    *ngIf="
+                      fixedDepositForm.value.AccountTypeId == 522 ||
+                      fixedDepositForm.value.AccountTypeId == 545
+                    "
+                  >
+                    <input
+                      id="{{ 'TrnAmount' + i }}"
+                      class="form-control"
                       type="text"
                       formControlName="TrnAmount"
                       onfocus="this.select()"

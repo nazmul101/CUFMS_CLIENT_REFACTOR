@@ -52,6 +52,7 @@ export class CashDepositComponent implements OnInit, OnDestroy {
   public DepositedAccountList: FormArray;
   public masterAccTypeList: ICashDepositTransactionModel[] = [];
   showModal: boolean = false;
+  showUpdateModal: boolean = false;
   displayIFrame = false;
   showPensionMessage: boolean = false;
   uniq_values = [];
@@ -125,6 +126,7 @@ export class CashDepositComponent implements OnInit, OnDestroy {
     });
     this.initializeForm();
     this.getInputHelp();
+    this.showUpdateModal = false;
   }
 
   ngOnDestroy(): void {
@@ -148,6 +150,8 @@ export class CashDepositComponent implements OnInit, OnDestroy {
       TrnMode: new FormControl(0),
       DepositedAccountList: this.fb.array([]),
       ModuleNo: new FormControl(''),
+      CheckValidation: new FormControl('0'),
+      CtrlAccCloseFlag: new FormControl('1'),
     });
     // this.addItem(new MemberGroupAccount());
     document.getElementById(`AccountTypeCode`).focus();
@@ -173,7 +177,7 @@ export class CashDepositComponent implements OnInit, OnDestroy {
           this.cashDepositForm.controls['AccountTypeCode'].setValue(
             Number(this.token.toString())
           );
-  
+
           this.cashDepositForm.controls['AccountType'].setValue(
             Number(this.token.toString())
           );
@@ -405,6 +409,7 @@ export class CashDepositComponent implements OnInit, OnDestroy {
               return;
             }
             this.detailsData = data;
+            this.masterAccTypeList = this.detailsData.AccountGroupList;
           });
       });
   }
@@ -534,14 +539,22 @@ export class CashDepositComponent implements OnInit, OnDestroy {
         console.log("AfterGLCodeChanges===>",r);
 
         if (!r.Success) {
-          this.toaster.warning(r.Message);
+          alert(r.Message);
+          if(this.detailsData.DepositTransactions[i].GLAccDesc!=''){
+            this.spinner.show();
+            this.pService.InvalidGLCodeChange(this.detailsData.DepositTransactions[i].Id).pipe(takeUntil(this.destroy$)).subscribe((r)=>{
+              this.spinner.hide();
+              this.detailsData.DepositTransactions = r.Data;
+              this.ReloadRepositList(r.Data);
+              this.getAccountDetails(this.detailsData.DepositTransactions[i].AccNo);
+              setTimeout(() => document.getElementById(`GLAccNo${i}`).focus(), 100);
+            })
+          }
           return;
         }
 
-        if (r.IsMultiple) {
-          this.detailsData.AccountGroupList = this.masterAccTypeList.filter(
-            (x) => x.AccType == r.AccType
-          );
+        if(r.IsMultiple){
+          this.detailsData.AccountGroupList = this.masterAccTypeList.filter(x=>x.AccType==r.AccType);
           this.cashDepositForm.controls['GLCodeHelp'].setValue(1);
           return;
         }
@@ -691,6 +704,21 @@ export class CashDepositComponent implements OnInit, OnDestroy {
       );
   }
 
+
+  modalUpdateNo() {
+    this.showUpdateModal = false;
+    this.cashDepositForm.controls['CtrlAccCloseFlag'].setValue('1');
+    this.cashDepositForm.controls['CheckValidation'].setValue('1');
+    this.onCreate();
+  }
+
+  modalUpdateYes() {
+    this.showUpdateModal = false;
+    this.cashDepositForm.controls['CtrlAccCloseFlag'].setValue('0');
+    this.cashDepositForm.controls['CheckValidation'].setValue('1');
+    this.onCreate();
+  }
+
   private getAccountDetails(accNo: number): void {
     this.pService
       .GetAccountDetails(accNo)
@@ -728,7 +756,13 @@ export class CashDepositComponent implements OnInit, OnDestroy {
       .pipe(takeUntil(this.destroy$))
       .subscribe((data) => {
         this.spinner.hide();
-        this.VoucherNo = data.VoucherNo;
+
+        if(!data.Success && data.Validation){
+          this.showUpdateModal = true;
+          return;
+        }
+
+        this.VoucherNo=data.VoucherNo;
         if (!data.Success) {
           alert(data.Message);
           return;
