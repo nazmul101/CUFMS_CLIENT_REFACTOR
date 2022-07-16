@@ -224,17 +224,16 @@ export class CashDepositComponent implements OnInit, OnDestroy {
     var isDup = false;
     if (this.detailsData.DepositTransactions.length > 1) {
       var selectedCode = this.uniq_values.find((p) => p.AccNo == x.AccNo);
+      console.log(selectedCode)
       if (!selectedCode) {
-        this.uniq_values.push(
-          this.detailsData.DepositTransactions[
-            this.detailsData.DepositTransactions.length - 2
-          ]
-        );
+        this.uniq_values.push(x);
       } else {
         isDup = true;
         x.Selected = false;
       }
     }
+    else this.uniq_values.push(x);
+
     if (isDup == false) {
       this.spinner.show();
       this.detailsData.AccountGroupList = this.masterAccTypeList;
@@ -285,6 +284,7 @@ export class CashDepositComponent implements OnInit, OnDestroy {
       x.Selected = false;
     } else {
       alert('Duplicate Account No.');
+      this.cashDepositForm.controls['GLCodeHelp'].setValue(1);
     }
   }
 
@@ -632,7 +632,10 @@ export class CashDepositComponent implements OnInit, OnDestroy {
           this.detailsData.DepositTransactions[i].TrnAmount = 0;
           this.ReloadRepositList(this.detailsData.DepositTransactions);
           alert(r.Message);
-
+          setTimeout(
+            () => document.getElementById(`GLAccNo${i}`).focus(),
+            100
+          );
           return;
         }
       });
