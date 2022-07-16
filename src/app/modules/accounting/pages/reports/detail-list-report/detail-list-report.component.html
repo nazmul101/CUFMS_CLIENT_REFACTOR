@@ -197,7 +197,7 @@
     </div>
   </form>
   <!-- grid table start *ngIf="AccTypeGridInfo.length != 0 && gridCheck" -->
-  <div *ngIf="showAccTypeGridInfo" class="mx-auto col-md-7 set-height">
+  <div *ngIf="showAccTypeGridInfo" class="mx-auto col-md-5 set-height">
     <table id="Data">
       <tr>
         <th>Select</th>
@@ -222,7 +222,7 @@
       <tr>
         <th>Select</th>
         <th>A/c No.</th>
-        <th>A/c Title</th>
+        <th >A/c Title</th>
       </tr>
       <tr *ngFor="let item of Grid1DataList">
         <td><input type="checkbox" (change)="selectedItemList(item)" /></td>

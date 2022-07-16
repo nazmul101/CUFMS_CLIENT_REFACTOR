@@ -473,14 +473,20 @@ export class CashDepositComponent implements OnInit, OnDestroy {
   }
 
   onGLCode(i: number, x: FormGroup): void {
-    console.log(this.detailsData.DepositTransactions);
+    console.log("GLCodeChange===>",this.detailsData.DepositTransactions);
+    console.log("X Value===>",x);
     var item = x.value as ICashDepositTransactionModel;
-    console.log(
+    console.log("Item===>",item)
+    console.log("AgainCheck===>",
       this.detailsData.DepositTransactions[i],
       i,
       this.detailsData.DepositTransactions,
       item.GLAccNo
     );
+
+    console.log("this.detailsData.DepositTransactions==>",this.detailsData.DepositTransactions)
+    console.log("this.detailsData.AccountGroupList==>",  this.detailsData.AccountGroupList)
+
 
     if (this.detailsData.DepositTransactions) {
       var selectedItem = this.detailsData.DepositTransactions.filter(
@@ -490,7 +496,8 @@ export class CashDepositComponent implements OnInit, OnDestroy {
         (x) => x.GLAccNo == item.GLAccNo
       );
 
-      console.log(selectedItem, accListItem);
+      console.log("FilterValue DepositTransactions===>",selectedItem);
+      console.log("FilterValue AccountGroupList===>", accListItem);
       if (
         selectedItem.length > 0 &&
         accListItem.length == 0 &&
@@ -529,7 +536,7 @@ export class CashDepositComponent implements OnInit, OnDestroy {
       .subscribe((r) => {
         this.spinner.hide();
 
-        console.log(r);
+        console.log("AfterGLCodeChanges===>",r);
 
         if (!r.Success) {
           alert(r.Message);
