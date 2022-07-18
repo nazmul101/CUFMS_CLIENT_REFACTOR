@@ -25,6 +25,14 @@ export class LoanInfoReportService {
     );
   }
 
+  public GetMemberDetailsByOld(accType: number, oldMem: number){
+    return this.httpClient.get(
+      createUrl(
+        `Reports/LoanInfoReport/GetMemberDetailsByOld?accType=${accType}&oldMem=${oldMem}`
+      )
+    );
+  }
+
   public GetMemberDetailsByOldAccNo(cdata: any, mdata: any, idata: any) {
     return this.httpClient.get(
       createUrl(
