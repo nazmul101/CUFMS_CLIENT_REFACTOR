@@ -60,18 +60,16 @@ export class AllMemberInformationComponent implements OnInit {
 
   memberSearch() {
    let value = this.allmeminfoForm.value.searchMember;
-    console.log("this is value",value);
     if (Number(value)) {
       this.showDataList = this.dataList.filter((x) =>
         x.MemNo.toString().startsWith(value)
       );
-      console.log('this is list if', this.showDataList);
     } else {
-      value = value.toString().toLocaleLowerCase();
+      value = value.toString().toLowerCase();
       this.showDataList = this.dataList.filter((x) =>
-        x.MemName.toLocaleLowerCase().startsWith(value)
+        x.MemName.toLowerCase().includes(value.toLowerCase())
       );
-      console.log('this is list else', this.showDataList);
     }
   }
 }
+
