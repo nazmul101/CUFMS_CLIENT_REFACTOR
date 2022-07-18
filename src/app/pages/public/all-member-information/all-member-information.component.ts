@@ -59,7 +59,15 @@ export class AllMemberInformationComponent implements OnInit {
   };
 
   memberSearch() {
-   let value = this.allmeminfoForm.value.searchMember;
+    if (
+      this.allmeminfoForm.value.searchMember == '' ||
+      this.allmeminfoForm.value.searchMember == 0
+    ) {
+      alert('Please Write Something For Search..');
+      this.allmeminfoForm.controls['searchMember'].setValue('');
+      return;
+    }
+    let value = this.allmeminfoForm.value.searchMember;
     if (Number(value)) {
       this.showDataList = this.dataList.filter((x) =>
         x.MemNo.toString().startsWith(value)
@@ -72,4 +80,3 @@ export class AllMemberInformationComponent implements OnInit {
     }
   }
 }
-
