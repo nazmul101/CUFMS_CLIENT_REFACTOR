@@ -455,6 +455,14 @@
         <button class="btn btn-danger" (click)="PensionModalNo()">No</button>
       </div>
     </div>
+    <div *ngIf="showUpdateModal" class="modal_alert py-5">
+      <p class="text-center">Due Interest Remaining</p>
+      <p class="text-center">Wish to Close the Account ?</p>
+      <div class="col-md-6 mx-auto d-flex justify-content-between buttons">
+        <button class="btn btn-primary" (click)="modalUpdateYes()">Yes</button>
+        <button class="btn btn-danger" (click)="modalUpdateNo()">No</button>
+      </div>
+    </div>
 
 
   </form>

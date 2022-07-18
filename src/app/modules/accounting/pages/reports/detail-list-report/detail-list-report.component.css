@@ -64,7 +64,12 @@ input[type="radio"] {
 #Data th {
   border: 1px solid #ddd;
   padding: 8px;
-  text-align: center;
+
+}
+
+#description
+{
+  text-align: left;
 }
 
 #Data tr:nth-child(even) {

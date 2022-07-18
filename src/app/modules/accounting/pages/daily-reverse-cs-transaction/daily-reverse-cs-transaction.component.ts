@@ -117,12 +117,19 @@ export class DailyReverseCsTransactionComponent implements OnInit {
     this.DailyReverseCSTrnForm.controls['VoucherNo'].enable();
     this.ngOnInit();
   }
+  onEnterAccTypeHandler(e: KeyboardEvent) {
+    if (e.keyCode != 13) return;
+    else{
+      this.onSearch();
+    }
+  }
   onSearch() {
     console.log(this.DailyReverseCSTrnForm.value.VoucherNo);
     if (this.DailyReverseCSTrnForm.value.VoucherNo == '') {
       alert('Please input the voucher no.');
     } else {
       this.DailyReverseCSTrnForm.controls['ModuleNo'].setValue(this.module);
+      this.spinner.show();
       this.dailyReverseCSTrnService
         .FindDailyReverseCSTrnData(this.DailyReverseCSTrnForm.value)
         .pipe(first())
