@@ -221,12 +221,13 @@ export class NewFixedDepositComponent implements OnInit, OnDestroy {
     fValue.MemRegNo = this.detailsData.MemRegNo;
     fValue.MemSubRegNo = this.detailsData.MemSubRegNo;
     fValue.MemColCode = this.detailsData.MemColCode;
+    console.log('This is fvalue when TrnType change>>', fValue);
     this.spinner.show();
     this.pService
       .OnTransTypeChange(fValue)
       .pipe(takeUntil(this.destroy$))
       .subscribe((data) => {
-        console.log("---->",data)
+        console.log('---->', data);
         this.spinner.hide();
         if (!data.Success) {
           alert(data.Message);
@@ -342,9 +343,17 @@ export class NewFixedDepositComponent implements OnInit, OnDestroy {
     var item = x.value as IFixedDepositTransactionModel;
     fValue.DepositedAccountList[i].Selected = true;
     fValue.DepositedAccountList[i].TrnAmount = item.TrnAmount;
+    // newly added
+    fValue.DepositedAccountList[i].GLAccNo = item.GLAccNo;
+    fValue.DepositedAccountList[i].GLAccDesc = item.GLAccDesc;
+    fValue.DepositedAccountList[i].PayTypeDes = item.PayTypeDes;
+    fValue.AccProductGLCode = item.GLAccNo;
+    // newly added
+
     fValue.MemRegNo = this.detailsData.MemRegNo;
     fValue.MemSubRegNo = this.detailsData.MemSubRegNo;
     fValue.MemColCode = this.detailsData.MemColCode;
+    console.log('This is fvalue when Amount change>>', fValue);
     this.pService
       .onAmountChange(fValue)
       .pipe(takeUntil(this.destroy$))
@@ -397,7 +406,11 @@ export class NewFixedDepositComponent implements OnInit, OnDestroy {
             // this.fixedDepositForm.controls['GLAccNo'].setValue(
             //   ''
             // );
+
             this.fixedDepositForm.value.DepositedAccountList[i].GLAccNo = '';
+            this.ReloadRepositList(
+              this.fixedDepositForm.value.DepositedAccountList
+            );
             return;
           }
         },
@@ -406,6 +419,34 @@ export class NewFixedDepositComponent implements OnInit, OnDestroy {
           alert('Something went wrong.');
         }
       );
+
+    // update blank row with glcode
+    setTimeout(() => this.UpdateBlankRow(item, i), 1000);
+  }
+  UpdateBlankRow(x: FormGroup, i: number): void {
+    var fValue = this.getFormValue();
+    var item = x.value as IFixedDepositTransactionModel;
+    fValue.MemRegNo = this.detailsData.MemRegNo;
+    fValue.MemSubRegNo = this.detailsData.MemSubRegNo;
+    fValue.MemColCode = this.detailsData.MemColCode;
+    fValue.AccProductGLCode = item.GLAccNo;
+    fValue.DepositedAccountList[i].Selected = true;
+    console.log('This is fvalue when GLAccNo change>>', fValue);
+    this.spinner.show();
+    this.pService
+      .OnGLAccNoChange(fValue)
+      .pipe(takeUntil(this.destroy$))
+      .subscribe((data) => {
+        console.log('---->', data);
+        this.spinner.hide();
+        if (!data.Success) {
+          alert(data.Message);
+          return;
+        }
+        this.detailsData.DepositTransactions = data.DepositTransactions;
+        this.ReloadRepositList(data.DepositTransactions);
+        // setTimeout(() => document.getElementById(`TrnAmount${0}`).focus(), 100);
+      });
   }
 
   onUpdate(): void {

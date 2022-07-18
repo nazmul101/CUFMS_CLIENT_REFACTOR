@@ -75,6 +75,17 @@ export class FixedDepositService {
       .pipe(retry(1));
   }
 
+  public OnGLAccNoChange(
+    data: FixedDepositCreateModel
+  ): Observable<FixedDepositTransTypeResponseModel> {
+    return this.httpClient
+      .post<FixedDepositTransTypeResponseModel>(
+        this.apiAction + 'OnGLAccNoChange',
+        data
+      )
+      .pipe(retry(1));
+  }
+
   public AddNewBlankRow(
     data: FixedDepositCreateModel
   ): Observable<FixedDepositTransTypeResponseModel> {

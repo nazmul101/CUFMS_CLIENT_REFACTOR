@@ -222,13 +222,14 @@
                       fixedDepositForm.value.AccountTypeId == 425
                     "
                   >
+                  <!-- (keydown)="onEnterTrnAmountHandler($event,i,item)"  -->
                     <input
                       id="{{ 'TrnAmount' + i }}"
                       class="form-control"
                       type="text"
                       formControlName="TrnAmount"
                       (change)="onAmountChange(i, item)"
-                      (keydown)="onEnterTrnAmountHandler($event,i,item)" 
+                      
                       onfocus="this.select()"
                     />
                   </div>
@@ -279,13 +280,14 @@
                       fixedDepositForm.value.AccountTypeId == 425
                     "
                   >
+                  <!-- (keydown)="onEnterTrnAmountHandler($event,i,item)"  -->
                     <input
                       id="{{ 'TrnAmount' + i }}"
                       class="form-control"
                       type="text"
                       formControlName="TrnAmount"
                       (change)="onAmountChange(i, item)"
-                      (keydown)="onEnterTrnAmountHandler($event,i,item)" 
+                      
                       onfocus="this.select()"
                     />
                   </div>
