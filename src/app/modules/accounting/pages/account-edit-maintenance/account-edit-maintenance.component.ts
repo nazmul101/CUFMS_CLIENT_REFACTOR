@@ -84,6 +84,7 @@ export class AccountEditMaintenanceComponent implements OnInit {
       AnniversaryDate: new FormControl(''),
       LastRenewalDate: new FormControl(''),
       RenewalAmount: new FormControl(''),
+      BenefitsDate: new FormControl(''),
     });
   }
 
@@ -183,6 +184,7 @@ export class AccountEditMaintenanceComponent implements OnInit {
     this.accountEditForm.controls['InterestBenefits'].setValue(
       data.InterestBenefits
     );
+
     this.accountEditForm.controls['OriginalAmount'].setValue(
       data.OriginalAmount
     );
@@ -193,6 +195,7 @@ export class AccountEditMaintenanceComponent implements OnInit {
     this.accountEditForm.controls['MaturityAmount'].setValue(
       data.MaturedAmount
     );
+    this.accountEditForm.controls['BenefitsDate'].setValue(data.BenefitDate);
   }
 
   onAccountTypeChange(value: number): void {
@@ -438,11 +441,11 @@ export class AccountEditMaintenanceComponent implements OnInit {
 
   callNomineeModal(event: any) {
     this.pService
-    .DeleteTempNomi()
-    .pipe(takeUntil(this.destroy$))
-    .subscribe((data) => {
-      this.spinner.hide();
-    });
+      .DeleteTempNomi()
+      .pipe(takeUntil(this.destroy$))
+      .subscribe((data) => {
+        this.spinner.hide();
+      });
     this.pService.checkTemp = true;
     this.pService.MemNo = this.accountEditForm.value.MemberNo;
     this.pService.AccNo = this.accountEditForm.value.AccountNo;

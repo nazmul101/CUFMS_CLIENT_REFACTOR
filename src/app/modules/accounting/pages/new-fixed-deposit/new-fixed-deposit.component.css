@@ -17,6 +17,15 @@
   border: none !important;
 }
 
+.btn:focus {
+  outline: none !important;
+  box-shadow: none !important;
+  background: olive !important;
+  border-color: red !important;
+  border: 2;
+  border-width: 2;
+}
+
 .btn {
   padding: 4px 35px !important;
   transition: 0.7s ease-in;

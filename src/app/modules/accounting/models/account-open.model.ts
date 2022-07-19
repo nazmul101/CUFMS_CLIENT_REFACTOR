@@ -142,6 +142,9 @@ export class IAccountOpenViewModel {
     DisableOldAccNo?: boolean
     DisableSMSService?: boolean
 
+    ShowBenefitDate?: boolean = false
+    BenefitDate?: number
+
 }
 
 export interface IAccountOpenPeriodSlab{
