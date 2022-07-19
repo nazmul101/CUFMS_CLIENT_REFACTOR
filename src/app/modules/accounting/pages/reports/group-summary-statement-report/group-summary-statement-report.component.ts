@@ -39,6 +39,8 @@ export class GroupSummaryStatementReportComponent implements OnInit, OnDestroy {
   displayIFrame = false;
   showOldAc: boolean = false;
 
+  accTypeData: IdDescription[] = [];
+
   GroupSummaryStatementForm: FormGroup;
   constructor(
     private spinner: NgxSpinnerService,
@@ -104,6 +106,7 @@ export class GroupSummaryStatementReportComponent implements OnInit, OnDestroy {
       MemNo: new FormControl(''),
       MemName: new FormControl(''),
       AccStatus: new FormControl('1'),
+      AccType: new FormControl('0'),
       // IsActiveAcc: new FormControl(true),
       // rbAccount: new FormControl('1'),
     });
@@ -120,7 +123,7 @@ export class GroupSummaryStatementReportComponent implements OnInit, OnDestroy {
         if (this.inputHelpData.ctrlOldAccNo == '1') {
           this.showOldAc = true;
         }
-
+        this.accTypeData = data.AccTypeData;
         this.spinner.hide();
       });
   }
@@ -130,10 +133,58 @@ export class GroupSummaryStatementReportComponent implements OnInit, OnDestroy {
     document.getElementById(`MemNo`).focus();
   }
 
+  onEnterAccTypeHandler(e: KeyboardEvent){
+    if (e.keyCode != 13) return;
+    document.getElementById(`OldAcNo`).focus();
+  }
+
+  onAccTypeChange(event:any){
+    let selectedItem = this.accTypeData.find(x=>x.Id==event.target.value);
+    if(!selectedItem){
+      alert('Invalid Account Type');
+      this.GroupSummaryStatementForm.controls['AccType'].setValue('0');
+      document.getElementById(`AccType`).focus();
+      return;
+    }
+    else{
+      this.GroupSummaryStatementForm.controls['AccType'].setValue(selectedItem.Id);
+      document.getElementById(`OldAcNo`).focus();
+    }
+
+  }
+
   onChangeOldAcNo(event: any) {
     let IsOldCheck = true;
     console.log(IsOldCheck);
     let MemNoId = this.GroupSummaryStatementForm.controls['OldAcNo'].value;
+    let AccType = this.GroupSummaryStatementForm.controls['AccType'].value;
+    console.log(MemNoId);
+    if (MemNoId && AccType) {
+      this.spinner.show();
+      this.loanInfoReportService
+        .GetMemberDetailsByOld(AccType, MemNoId)
+        .pipe(first())
+        .subscribe(
+          (x: any) => {
+            this.spinner.hide();
+            if(x.data!=-1){
+              this.GroupSummaryStatementForm.controls['MemNo'].setValue(x.data);
+              this.onChangeMemNoByOld();
+            }
+          },
+          (err) => {
+            this.spinner.hide();
+          }
+        );
+    } else {
+      this.MemberDetailsList = null;
+    }
+  }
+
+  onChangeMemNo(event: any) {
+    let IsOldCheck = this.GroupSummaryStatementForm.controls['IsOldMem'].value;
+    console.log(IsOldCheck);
+    let MemNoId = this.GroupSummaryStatementForm.controls['MemNo'].value;
     console.log(MemNoId);
     if (MemNoId) {
       this.spinner.show();
@@ -150,7 +201,7 @@ export class GroupSummaryStatementReportComponent implements OnInit, OnDestroy {
             }
             if (this.MemberDetailsList.MemberName) {
               this.GroupSummaryStatementForm.patchValue({
-                MemNo: this.MemberDetailsList.MemberNo,
+                //MemNo: this.MemberDetailsList.MemberNo,
                 MemName: this.MemberDetailsList.MemberName,
               });
             }
@@ -166,7 +217,7 @@ export class GroupSummaryStatementReportComponent implements OnInit, OnDestroy {
     }
   }
 
-  onChangeMemNo(event: any) {
+  onChangeMemNoByOld() {
     let IsOldCheck = this.GroupSummaryStatementForm.controls['IsOldMem'].value;
     console.log(IsOldCheck);
     let MemNoId = this.GroupSummaryStatementForm.controls['MemNo'].value;

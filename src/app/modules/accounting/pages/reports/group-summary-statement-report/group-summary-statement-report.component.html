@@ -3,6 +3,32 @@
     <p class="bg-dark title">Group Summary Statement Report</p>
 
     <div *ngIf="showOldAc" class="form-group row">
+      <label class="col-md-3 col-form-label">A/C Type:</label>
+
+      <div class="col-md-8 d-flex">
+        <input
+          type="text"
+          class="form-control col-md-4 mr-2"
+          id="AccType"
+          formControlName="AccType"
+          name="AccType"
+          (change)="onAccTypeChange($event)"
+          (keydown)="onEnterAccTypeHandler($event)"
+          onfocus="this.select()"
+        />
+        <select class="form-control" (input)="onAccTypeChange($event)">
+          <option value="0">-Select-</option>
+          <option
+            *ngFor="let item of accTypeData"
+            [value]="item.Id"
+          >
+            {{ item.Description }}
+          </option>
+        </select>
+      </div>
+    </div>
+
+    <div *ngIf="showOldAc" class="form-group row">
       <label class="col-md-3 col-form-label">Old A/c No:</label>
 
       <div class="col-md-3">
