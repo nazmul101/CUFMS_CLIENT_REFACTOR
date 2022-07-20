@@ -546,7 +546,7 @@ export class CashDepositComponent implements OnInit, OnDestroy {
               this.spinner.hide();
               this.detailsData.DepositTransactions = r.Data;
               this.ReloadRepositList(r.Data);
-              this.getAccountDetails(this.detailsData.DepositTransactions[i].AccNo);
+              //this.getAccountDetails(this.detailsData.DepositTransactions[i].AccNo);
               setTimeout(() => document.getElementById(`GLAccNo${i}`).focus(), 100);
             })
           }
@@ -560,12 +560,30 @@ export class CashDepositComponent implements OnInit, OnDestroy {
         }
 
         this.detailsData.DepositTransactions = r.Data;
-        this.ReloadRepositList(r.Data);
-        this.getAccountDetails(this.detailsData.DepositTransactions[i].AccNo);
+        this.ReloadRepositList(r.Data);        
+        this.setAccountDetails(r.Response);
+        //this.getAccountDetails(this.detailsData.DepositTransactions[i].AccNo);
         setTimeout(() => document.getElementById(`TrnAmount${i}`).focus(), 100);
       });
   }
 
+  private setAccountDetails(accDetails: ICashDepositAccountDetails)
+  {this.accountDetailsData = accDetails;
+        
+    if (this.accountDetailsData.AccAtyClass == 1) {
+      this.atyclass1 = true;
+    } else if (this.accountDetailsData.AccAtyClass == 2) {
+      this.atyclass1 = true;
+      this.atyclass2 = true;
+    } else if (this.accountDetailsData.AccAtyClass == 6) {
+      this.atyclass1 = true;
+      this.atyclass3 = true;
+    } else if (this.accountDetailsData.AccAtyClass == 7) {
+      this.atyclass1 = true;
+      this.atyclass4 = true;
+    }
+
+  }
   onGLAccNoEnterHandler(e: KeyboardEvent, i: number, x: FormGroup): void {
     if (e.keyCode != 13) return;
 
