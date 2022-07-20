@@ -576,18 +576,27 @@ export class CashDepositComponent implements OnInit, OnDestroy {
 
   private setAccountDetails(accDetails: ICashDepositAccountDetails)
   {this.accountDetailsData = accDetails;
-        
+        console.log("AccAtyClass",this.accountDetailsData.AccAtyClass);
     if (this.accountDetailsData.AccAtyClass == 1) {
       this.atyclass1 = true;
+      this.atyclass3 = false;
+      this.atyclass4 = false;
     } else if (this.accountDetailsData.AccAtyClass == 2) {
       this.atyclass1 = true;
       this.atyclass2 = true;
+      this.atyclass3 = false;
+      this.atyclass4 = false;
     } else if (this.accountDetailsData.AccAtyClass == 6) {
       this.atyclass1 = true;
-      this.atyclass3 = true;
+      this.atyclass2 = false;
+      this.atyclass3 = true;      
+      this.atyclass4 = false;
     } else if (this.accountDetailsData.AccAtyClass == 7) {
       this.atyclass1 = true;
-      this.atyclass4 = true;
+      this.atyclass2 = false;
+      this.atyclass3 = false;  
+      this.atyclass4 = true;      
+      
     }
 
   }
