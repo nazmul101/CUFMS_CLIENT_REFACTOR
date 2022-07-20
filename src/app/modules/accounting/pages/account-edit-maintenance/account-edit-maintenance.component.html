@@ -122,7 +122,8 @@
               <div *ngIf="accountViewModel.ShowBenefitDate" class="col-md-2">
                 <input id="dateFormat" type="text" placeholder="DD/MM/YYYY" class="form-control" bsDatepicker
                   formControlName="BenefitsDate" [bsConfig]="{ dateInputFormat: 'DD/MM/YYYY' }" autocomplete="off" [bsValue]="bsValue"
-                  [maxDate]="maxDate"  (ngModelChange)="dateChecker()">
+                  [maxDate]="maxDate"  
+                   >
               </div>
             </div>
 
@@ -258,6 +259,13 @@
               <label class="col-md-3 col-form-label">Renewal Amount:</label>
               <div class="col-md-3">
                 <input type="text" class="form-control" formControlName="RenewalAmount" />
+              </div>
+            </div>
+
+            <div *ngIf="accountViewModel.ShowBenefitDate" class="form-group row">
+              <label class="col-md-3 col-form-label">No. of Benefit Paid:</label>
+              <div class="col-md-3">
+                <input type="text" class="form-control" formControlName="NoOfBenefit" />
               </div>
             </div>
 

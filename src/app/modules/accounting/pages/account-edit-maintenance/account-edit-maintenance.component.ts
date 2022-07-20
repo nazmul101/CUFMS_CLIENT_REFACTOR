@@ -85,6 +85,7 @@ export class AccountEditMaintenanceComponent implements OnInit {
       LastRenewalDate: new FormControl(''),
       RenewalAmount: new FormControl(''),
       BenefitsDate: new FormControl(''),
+      NoOfBenefit: new FormControl(''),
     });
   }
 
@@ -100,17 +101,19 @@ export class AccountEditMaintenanceComponent implements OnInit {
   }
   dateChecker() {
     var opDate = this.inputHelpData.OpenDate;
-    var proDate = '22/11/2022';
     var arrOpDate = opDate.split('/');
     var fOpDate = arrOpDate[2] + '-' + arrOpDate[1] + '-' + arrOpDate[0];
-    var arrProDate = proDate.split('/');
-    var fProDate = arrProDate[2] + '-' + arrProDate[1] + '-' + arrProDate[0];
     var arrPros = new Date(fOpDate);
-    var arrOp = new Date(fProDate);
-    var value = new Date(this.accountEditForm.value.OpenDate);
-    console.log('opdate', opDate);
-    console.log('value', value);
-    if (value > arrPros) {
+
+    var value = this.accountEditForm.value.OpenDate;
+    var valueSplit = value.split('/');
+    var valueConcat = valueSplit[2] + '-' + valueSplit[1] + '-' + valueSplit[0];
+
+    var finalValue = new Date(valueConcat);
+    console.log('initial value', value);
+    console.log('final value', finalValue);
+
+    if (finalValue > arrPros) {
       alert('Date cannot be Greater than Process date');
       this.accountEditForm.value.OpenDate = this.openDate;
       this.accountEditForm.controls['OpenDate'].setValue(this.openDate);
@@ -143,6 +146,10 @@ export class AccountEditMaintenanceComponent implements OnInit {
 
   SetEditDetails(data) {
     this.accountEditForm.controls['OpenDate'].setValue(data.OpenDate);
+    console.log(
+      'This is open date control value after set>>',
+      this.accountEditForm.controls['OpenDate']
+    );
     this.openDate = data.OpenDate;
     this.accountEditForm.controls['AccBalance'].setValue(data.AccBalance);
     this.accountEditForm.controls['AnniversaryDate'].setValue(
@@ -196,6 +203,8 @@ export class AccountEditMaintenanceComponent implements OnInit {
       data.MaturedAmount
     );
     this.accountEditForm.controls['BenefitsDate'].setValue(data.BenefitDate);
+    this.accountEditForm.controls['NoOfBenefit'].setValue(data.NoOfBenefit);
+    this.dateChecker();
   }
 
   onAccountTypeChange(value: number): void {
