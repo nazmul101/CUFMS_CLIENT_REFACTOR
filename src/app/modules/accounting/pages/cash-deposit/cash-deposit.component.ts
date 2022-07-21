@@ -547,22 +547,19 @@ export class CashDepositComponent implements OnInit, OnDestroy {
           alert(r.Message);
           if (this.detailsData.DepositTransactions[i].GLAccDesc != '') {
             this.spinner.show();
-            this.pService
-              .InvalidGLCodeChange(this.detailsData.DepositTransactions[i].Id)
-              .pipe(takeUntil(this.destroy$))
-              .subscribe((r) => {
-                this.spinner.hide();
-                this.detailsData.DepositTransactions = r.Data;
-                this.ReloadRepositList(r.Data);
-                this.getAccountDetails(
-                  this.detailsData.DepositTransactions[i].AccNo
-                );
-                setTimeout(
-                  () => document.getElementById(`GLAccNo${i}`).focus(),
-                  100
-                );
-              });
+            this.pService.InvalidGLCodeChange(this.detailsData.DepositTransactions[i].Id).pipe(takeUntil(this.destroy$)).subscribe((r)=>{
+              this.spinner.hide();
+              this.detailsData.DepositTransactions = r.Data;
+              this.ReloadRepositList(r.Data);
+              //this.getAccountDetails(this.detailsData.DepositTransactions[i].AccNo);
+              setTimeout(() => document.getElementById(`GLAccNo${i}`).focus(), 100);
+            })
           }
+          this.detailsData.DepositTransactions[i].GLAccNo = 0;
+          this.ReloadRepositList(this.detailsData.DepositTransactions);
+          setTimeout(() => {
+            document.getElementById(`GLAccNo${i}`).focus();
+          }, 100);
           return;
         }
 
@@ -575,12 +572,39 @@ export class CashDepositComponent implements OnInit, OnDestroy {
         }
 
         this.detailsData.DepositTransactions = r.Data;
-        this.ReloadRepositList(r.Data);
-        this.getAccountDetails(this.detailsData.DepositTransactions[i].AccNo);
+        this.ReloadRepositList(r.Data);        
+        this.setAccountDetails(r.Response);
+        //this.getAccountDetails(this.detailsData.DepositTransactions[i].AccNo);
         setTimeout(() => document.getElementById(`TrnAmount${i}`).focus(), 100);
       });
   }
 
+  private setAccountDetails(accDetails: ICashDepositAccountDetails)
+  {this.accountDetailsData = accDetails;
+        console.log("AccAtyClass",this.accountDetailsData.AccAtyClass);
+    if (this.accountDetailsData.AccAtyClass == 1) {
+      this.atyclass1 = true;
+      this.atyclass3 = false;
+      this.atyclass4 = false;
+    } else if (this.accountDetailsData.AccAtyClass == 2) {
+      this.atyclass1 = true;
+      this.atyclass2 = true;
+      this.atyclass3 = false;
+      this.atyclass4 = false;
+    } else if (this.accountDetailsData.AccAtyClass == 6) {
+      this.atyclass1 = true;
+      this.atyclass2 = false;
+      this.atyclass3 = true;      
+      this.atyclass4 = false;
+    } else if (this.accountDetailsData.AccAtyClass == 7) {
+      this.atyclass1 = true;
+      this.atyclass2 = false;
+      this.atyclass3 = false;  
+      this.atyclass4 = true;      
+      
+    }
+
+  }
   onGLAccNoEnterHandler(e: KeyboardEvent, i: number, x: FormGroup): void {
     if (e.keyCode != 13) return;
 
