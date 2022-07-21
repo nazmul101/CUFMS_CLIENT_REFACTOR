@@ -291,6 +291,7 @@ export class EncashmentComponent implements OnInit {
           return;
         }
         this.accountDetailsData = data.AccountDetails;
+        console.log('This is account details>>', this.accountDetailsData);
         this.EncashmentForm.controls['AccountNo'].setValue(
           data.AccountDetails.AccountNo
         );
@@ -414,9 +415,9 @@ export class EncashmentComponent implements OnInit {
 
   onItemChangeEnterHandler(e: KeyboardEvent, i: number, x: FormGroup) {
     if (e.keyCode != 13) return;
-    if(i==2) document.getElementById(`update`).focus();
-    if(i==0) document.getElementById(`TrnAmount${i+2}`).focus();
-    if(i==1) document.getElementById(`TrnAmount${2}`).focus();
+    if (i == 2) document.getElementById(`update`).focus();
+    if (i == 0) document.getElementById(`TrnAmount${i + 2}`).focus();
+    if (i == 1) document.getElementById(`TrnAmount${2}`).focus();
     var fValue = this.getFormValue() as EncashmentCreateModel;
     fValue.AccountDetails = this.accountDetailsData;
     var item = x.value as IEncashmentTransactionModel;
