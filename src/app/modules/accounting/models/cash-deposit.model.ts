@@ -74,6 +74,7 @@ export interface IGLCodeChangeResponse {
     IsMultiple:boolean
     AccType: number
     Data: ICashDepositTransactionModel[]
+    Response: ICashDepositAccountDetails
 }
 
 export interface OldMemberViewResponse {

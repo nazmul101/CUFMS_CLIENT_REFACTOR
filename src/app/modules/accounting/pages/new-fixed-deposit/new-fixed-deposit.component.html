@@ -258,6 +258,7 @@
                       formControlName="GLAccNo"
                       id="{{ 'GLAccNoSet' + i }}"
                       (change)="GlAccNoChangeHandler($event,i,item)"
+                      (keydown)="onEnterGlAccNoHandler($event,i,item)"
                     />
                   </div>
                   <div class="col-md-4">

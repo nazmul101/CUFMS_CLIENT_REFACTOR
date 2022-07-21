@@ -361,12 +361,24 @@ export class NewFixedDepositComponent implements OnInit, OnDestroy {
         if (r.Success) {
           this.detailsData.DepositTransactions = r.DepositTransactions;
           this.ReloadRepositList(r.DepositTransactions);
+          var val = this.DepositedAccountList.length - 1;
+          setTimeout(
+            () => document.getElementById(`GLAccNoSet${val}`).focus(),
+            100
+          );
         } else {
           fValue.DepositedAccountList[i].TrnAmount = 0;
           this.ReloadRepositList(fValue.DepositedAccountList);
           alert(r.Message);
         }
       });
+  }
+  onEnterGlAccNoHandler(e: KeyboardEvent, i: number, x: FormGroup) {
+    if (e.keyCode != 13) return;
+    if (x.value.GLAccNo != '') {
+    } else {
+      setTimeout(() => document.getElementById('update').focus(), 100);
+    }
   }
   onEnterTrnAmountHandler(e: KeyboardEvent, i: number, x: FormGroup) {
     if (e.keyCode != 13) return;
@@ -412,6 +424,9 @@ export class NewFixedDepositComponent implements OnInit, OnDestroy {
               this.fixedDepositForm.value.DepositedAccountList
             );
             return;
+          } else {
+            // update blank row with glcode
+            setTimeout(() => this.UpdateBlankRow(item, i), 1000);
           }
         },
         (err) => {
@@ -419,9 +434,6 @@ export class NewFixedDepositComponent implements OnInit, OnDestroy {
           alert('Something went wrong.');
         }
       );
-
-    // update blank row with glcode
-    setTimeout(() => this.UpdateBlankRow(item, i), 1000);
   }
   UpdateBlankRow(x: FormGroup, i: number): void {
     var fValue = this.getFormValue();
@@ -445,7 +457,11 @@ export class NewFixedDepositComponent implements OnInit, OnDestroy {
         }
         this.detailsData.DepositTransactions = data.DepositTransactions;
         this.ReloadRepositList(data.DepositTransactions);
-        // setTimeout(() => document.getElementById(`TrnAmount${0}`).focus(), 100);
+        var val = this.DepositedAccountList.length - 1;
+        setTimeout(
+          () => document.getElementById(`TrnAmount${val}`).focus(),
+          100
+        );
       });
   }
 
