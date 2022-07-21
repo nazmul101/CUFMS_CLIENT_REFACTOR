@@ -105,7 +105,7 @@
                 <div class="row" [formGroupName]="i">
                   <div class="col-md-2">
                     <input id="{{ 'GLAccNo' + i }}" class="form-control" formControlName="GLAccNo"
-                      (change)="onGLCode(i,item)" (keydown)="onGLAccNoEnterHandler($event,i,item)"
+                       (keydown)="onGLAccNoEnterHandler($event,i,item)"
                       onClick="this.setSelectionRange(0, this.value.length)" appOnlyNumber/>
                   </div>
                   <div class="col-md-3">

@@ -40,15 +40,15 @@ import { CashDepositInputHelp, CashDepositViewModel, ICashDepositAccountDetails,
     }
 
     public GLCodeChange(data:CashDepositViewModel): Observable<IGLCodeChangeResponse> {
-      return this.httpClient.post<IGLCodeChangeResponse>(this.apiAction+"GLCodeChange",data).pipe(retry(1));
+      return this.httpClient.post<IGLCodeChangeResponse>(this.apiAction+"GLCodeChange",data);
     }
 
     public InvalidGLCodeChange(data:number): Observable<IGLCodeChangeResponse> {
-      return this.httpClient.get<IGLCodeChangeResponse>(this.apiAction+"InvalidGLCodeChange?id="+data).pipe(retry(1));
+      return this.httpClient.get<IGLCodeChangeResponse>(this.apiAction+"InvalidGLCodeChange?id="+data);
     }
 
     public onAmountChange(data:CashDepositViewModel): Observable<IGLCodeChangeResponse> {
-      return this.httpClient.post<IGLCodeChangeResponse>(this.apiAction+"onAmountChange",data).pipe(retry(1));
+      return this.httpClient.post<IGLCodeChangeResponse>(this.apiAction+"onAmountChange",data);
     }
 
     public SubmitDeposit(data:CashDepositViewModel): Observable<ApiResponse> {
