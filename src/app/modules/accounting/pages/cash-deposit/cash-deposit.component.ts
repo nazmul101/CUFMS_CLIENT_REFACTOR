@@ -549,6 +549,11 @@ export class CashDepositComponent implements OnInit, OnDestroy {
               setTimeout(() => document.getElementById(`GLAccNo${i}`).focus(), 100);
             })
           }
+          this.detailsData.DepositTransactions[i].GLAccNo = 0;
+          this.ReloadRepositList(this.detailsData.DepositTransactions);
+          setTimeout(() => {
+            document.getElementById(`GLAccNo${i}`).focus();
+          }, 100);
           return;
         }
 

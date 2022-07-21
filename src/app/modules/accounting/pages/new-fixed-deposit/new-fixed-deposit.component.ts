@@ -168,6 +168,7 @@ export class NewFixedDepositComponent implements OnInit, OnDestroy {
     );
 
     var fValue = this.fixedDepositForm.value;
+    console.log("This is fValue while AccType change",fValue);
     this.pService
       .OnAccountTypeChange(fValue)
       .pipe(takeUntil(this.destroy$))
