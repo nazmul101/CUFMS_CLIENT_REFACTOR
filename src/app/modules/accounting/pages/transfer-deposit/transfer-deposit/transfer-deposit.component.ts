@@ -217,6 +217,8 @@ export class TransferDepositComponent implements OnInit, OnDestroy {
           this.cashDepositForm.controls['VoucherNo'].setValue('');
           return;
         }
+
+        console.log("VCHChangeeee===>>",data)
         this.detailsData.DepositTransactions = data.DepositTransactions;
         this.ReloadRepositList(data.DepositTransactions);
         setTimeout(() => document.getElementById(`TrnAmount${0}`).focus(), 100);
