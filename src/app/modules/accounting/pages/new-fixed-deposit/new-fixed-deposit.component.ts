@@ -407,10 +407,42 @@ export class NewFixedDepositComponent implements OnInit, OnDestroy {
     //document.getElementById(`PassportIssuePlace`).focus();
   }
 
+  // GlAccNoChangeHandler(event: any, i: number, item: FormGroup) {
+  //   if (!event.target.value) return;
+  //   this.yeGeneralJournalTrnService
+  //     .generalJournalGLCodeInfo(+event.target.value)
+  //     .pipe(first())
+  //     .subscribe(
+  //       (x: any) => {
+  //         if (!x.Success) {
+  //           alert('Invalid GL Code');
+  //           // this.fixedDepositForm.controls['GLAccNo'].setValue(
+  //           //   ''
+  //           // );
+
+  //           this.fixedDepositForm.value.DepositedAccountList[i].GLAccNo = '';
+  //           this.ReloadRepositList(
+  //             this.fixedDepositForm.value.DepositedAccountList
+  //           );
+  //           return;
+  //         } else {
+  //           // update blank row with glcode
+  //           setTimeout(() => this.UpdateBlankRow(item, i), 1000);
+  //         }
+  //       },
+  //       (err) => {
+  //         this.spinner.hide();
+  //         alert('Something went wrong.');
+  //       }
+  //     );
+  // }
   GlAccNoChangeHandler(event: any, i: number, item: FormGroup) {
     if (!event.target.value) return;
+    var fValue = this.getFormValue();
+    var item2 = item.value as IFixedDepositTransactionModel;
+    fValue.AccProductGLCode = item2.GLAccNo;
     this.yeGeneralJournalTrnService
-      .generalJournalGLCodeInfo(+event.target.value)
+      .newFixedDepositGLCodeInfo(fValue)
       .pipe(first())
       .subscribe(
         (x: any) => {
