@@ -1,4 +1,3 @@
-import { select } from '@ngrx/store';
 import { Component, OnInit } from '@angular/core';
 import {
   FormBuilder,
@@ -21,7 +20,6 @@ import {
 import { ApproveMemberApplicationService } from 'src/app/modules/accounting/services/approve-member-application.service';
 import { AccountOpenService } from 'src/app/services/account-open.service';
 import { MemberApplicationService } from 'src/app/services/member-application.service';
-import { Alert } from 'selenium-webdriver';
 
 @Component({
   selector: 'app-add-nominee',
@@ -44,7 +42,7 @@ export class AddNomineeComponent implements OnInit {
   submitButtonState: boolean = true;
   memNo: any;
   patchAdd: any;
-  check:any;
+  check: any;
 
   constructor(
     private route: ActivatedRoute,
@@ -73,10 +71,16 @@ export class AddNomineeComponent implements OnInit {
         console.log('this is value of line 63', data);
       });
     this.memNo = this.approveMemberApplicationService.NewMemNo;
-    this.check =this.accountOpenService.checkTemp;
-    console.log("this is check", this.check);
-    console.log("This is member no", this.approveMemberApplicationService.NewMemNo)
-    console.log("This is acc tye", this.approveMemberApplicationService.AccType)
+    this.check = this.accountOpenService.checkTemp;
+    console.log('this is check', this.check);
+    console.log(
+      'This is member no',
+      this.approveMemberApplicationService.NewMemNo
+    );
+    console.log(
+      'This is acc tye',
+      this.approveMemberApplicationService.AccType
+    );
   }
   private initializeForm() {
     this.nomineeForm = new FormGroup({
@@ -89,7 +93,7 @@ export class AddNomineeComponent implements OnInit {
       PreMobile: new FormControl(''),
       PreEmail: new FormControl(''),
       SharePer: new FormControl('', [Validators.required]),
-      Relation: new FormControl('',[Validators.required]),
+      Relation: new FormControl('', [Validators.required]),
     });
   }
 
@@ -118,7 +122,7 @@ export class AddNomineeComponent implements OnInit {
         this.saveNomineeTemp();
         return;
       }
-      console.log("This is final");
+      console.log('This is final');
       console.log('This is nominee');
       var n = new NomineeDataModel();
       n.AccNo = this.approveMemberApplicationService.nomineeAccNo;
@@ -161,11 +165,11 @@ export class AddNomineeComponent implements OnInit {
       this.getNomineeListTemp();
       return;
     } else {
-      let data ={
-        MemNo:this.approveMemberApplicationService.NewMemNo,
-        AccType:this.approveMemberApplicationService.AccType
-      }
-      console.log("this is data", data)
+      let data = {
+        MemNo: this.approveMemberApplicationService.NewMemNo,
+        AccType: this.approveMemberApplicationService.AccType,
+      };
+      console.log('this is data', data);
       this.spinner.show();
       this.approveMemberApplicationService
         .getNomineeInfo(data)
@@ -184,16 +188,16 @@ export class AddNomineeComponent implements OnInit {
   };
 
   getNomineeListTemp = () => {
-    let data ={
-      MemNo:this.accountOpenService.MemNo,
-      AccType:this.accountOpenService.AccType
-    }
+    let data = {
+      MemNo: this.accountOpenService.MemNo,
+      AccType: this.accountOpenService.AccType,
+    };
     this.spinner.show();
     this.approveMemberApplicationService
       .getNomineeInfoTemp(data)
       .pipe(first())
       .subscribe(
-        (x:any) => {
+        (x: any) => {
           this.spinner.hide();
           this.nomineeList = x;
           console.log('NomineeList', this.nomineeList);
@@ -316,6 +320,7 @@ export class AddNomineeComponent implements OnInit {
   };
 
   saveNomineeTemp = () => {
+    alert('hi');
     console.log('this is temp nominee');
     var n = new NomineeDataModel();
     n.AccNo = this.accountOpenService.AccNo;
@@ -369,7 +374,7 @@ export class AddNomineeComponent implements OnInit {
       this.deleteNomineeeeTemp();
       return;
     } else {
-      if(confirm("Are you sure to want to delete the information?")){
+      if (confirm('Are you sure to want to delete the information?')) {
         this.spinner.show();
         this.approveMemberApplicationService
           .deleteNomineeInfo(Id)
@@ -393,7 +398,7 @@ export class AddNomineeComponent implements OnInit {
   };
 
   deleteNomineeeeTemp = () => {
-    if(confirm("Are you sure to want to delete information?")){
+    if (confirm('Are you sure to want to delete information?')) {
       var Id = this.nomineeForm.value.Id;
       this.spinner.show();
       this.approveMemberApplicationService
@@ -414,7 +419,6 @@ export class AddNomineeComponent implements OnInit {
           }
         );
     }
-
   };
 
   addressPatch = () => {
