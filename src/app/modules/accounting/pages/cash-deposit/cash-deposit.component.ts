@@ -545,18 +545,8 @@ export class CashDepositComponent implements OnInit, OnDestroy {
 
         if (!r.Success) {
           alert(r.Message);
-          if (this.detailsData.DepositTransactions[i].GLAccDesc != '') {
-            this.spinner.show();
-            this.pService.InvalidGLCodeChange(this.detailsData.DepositTransactions[i].Id).pipe(takeUntil(this.destroy$)).subscribe((r)=>{
-              this.spinner.hide();
-              this.detailsData.DepositTransactions = r.Data;
-              this.ReloadRepositList(r.Data);
-              //this.getAccountDetails(this.detailsData.DepositTransactions[i].AccNo);
-              setTimeout(() => document.getElementById(`GLAccNo${i}`).focus(), 100);
-            })
-          }
-          this.detailsData.DepositTransactions[i].GLAccNo = 0;
-          this.ReloadRepositList(this.detailsData.DepositTransactions);
+          this.detailsData.DepositTransactions = r.Data;
+          this.ReloadRepositList(r.Data);
           setTimeout(() => {
             document.getElementById(`GLAccNo${i}`).focus();
           }, 100);
@@ -570,13 +560,13 @@ export class CashDepositComponent implements OnInit, OnDestroy {
           this.cashDepositForm.controls['GLCodeHelp'].setValue(1);
           return;
         }
-
         this.detailsData.DepositTransactions = r.Data;
-        this.ReloadRepositList(r.Data);        
+        this.ReloadRepositList(r.Data);
         this.setAccountDetails(r.Response);
         //this.getAccountDetails(this.detailsData.DepositTransactions[i].AccNo);
         setTimeout(() => document.getElementById(`TrnAmount${i}`).focus(), 100);
       });
+      this.detailsData.AccountGroupList = this.detailsData.AccountGroupList;
   }
 
   private setAccountDetails(accDetails: ICashDepositAccountDetails)
@@ -594,14 +584,14 @@ export class CashDepositComponent implements OnInit, OnDestroy {
     } else if (this.accountDetailsData.AccAtyClass == 6) {
       this.atyclass1 = true;
       this.atyclass2 = false;
-      this.atyclass3 = true;      
+      this.atyclass3 = true;
       this.atyclass4 = false;
     } else if (this.accountDetailsData.AccAtyClass == 7) {
       this.atyclass1 = true;
       this.atyclass2 = false;
-      this.atyclass3 = false;  
-      this.atyclass4 = true;      
-      
+      this.atyclass3 = false;
+      this.atyclass4 = true;
+
     }
 
   }
