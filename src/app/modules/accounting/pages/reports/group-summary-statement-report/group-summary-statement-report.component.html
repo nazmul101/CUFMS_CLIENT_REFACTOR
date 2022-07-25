@@ -16,7 +16,7 @@
           (keydown)="onEnterAccTypeHandler($event)"
           onfocus="this.select()"
         />
-        <select class="form-control" (input)="onAccTypeChange($event)">
+        <select class="form-control" (input)="onAccTypeChange($event)"  formControlName="AccTypeCode">
           <option value="0">-Select-</option>
           <option
             *ngFor="let item of accTypeData"
