@@ -474,14 +474,14 @@ export class CashDepositComponent implements OnInit, OnDestroy {
   onGLCode(i: number, x: FormGroup): void {
     console.log('GLCodeChange===>', this.detailsData.DepositTransactions);
     console.log('X Value===>', x);
-    
+
     var item = x.value as ICashDepositTransactionModel;
     if(item.GLAccNo ==0) {
-      document.getElementById(`amount_received`).focus();    
+      document.getElementById(`amount_received`).focus();
       return;
     }
     console.log('Item===>', item);
-    
+
     console.log(
       'this.detailsData.AccountGroupList==>',
       this.detailsData.AccountGroupList
@@ -522,7 +522,7 @@ export class CashDepositComponent implements OnInit, OnDestroy {
         alert('This GL Code is already added.');
         return;
       }
-      
+
     }
     this.detailsData.DepositTransactions[i].Selected = true;
     this.detailsData.DepositTransactions[i].GLAccNo = item.GLAccNo;
@@ -537,20 +537,9 @@ export class CashDepositComponent implements OnInit, OnDestroy {
         console.log('AfterGLCodeChanges===>', r);
 
         if (!r.Success) {
-          alert(r.Message);          
-          return;
-          if (this.detailsData.DepositTransactions[i].GLAccDesc != '') {
-            this.spinner.show();
-            this.pService.InvalidGLCodeChange(this.detailsData.DepositTransactions[i].Id).pipe(takeUntil(this.destroy$)).subscribe((r)=>{
-              this.spinner.hide();
-              this.detailsData.DepositTransactions = r.Data;
-              this.ReloadRepositList(r.Data);
-              //this.getAccountDetails(this.detailsData.DepositTransactions[i].AccNo);
-              setTimeout(() => document.getElementById(`GLAccNo${i}`).focus(), 100);
-            })
-          }
-          this.detailsData.DepositTransactions[i].GLAccNo = 0;
-          this.ReloadRepositList(this.detailsData.DepositTransactions);
+          alert(r.Message);
+          this.detailsData.DepositTransactions = r.Data;
+          this.ReloadRepositList(r.Data);
           setTimeout(() => {
             document.getElementById(`GLAccNo${i}`).focus();
           }, 100);
@@ -564,13 +553,13 @@ export class CashDepositComponent implements OnInit, OnDestroy {
           this.cashDepositForm.controls['GLCodeHelp'].setValue(1);
           return;
         }
-
         this.detailsData.DepositTransactions = r.Data;
-        this.ReloadRepositList(r.Data);        
+        this.ReloadRepositList(r.Data);
         this.setAccountDetails(r.Response);
         //this.getAccountDetails(this.detailsData.DepositTransactions[i].AccNo);
         setTimeout(() => document.getElementById(`TrnAmount${i}`).focus(), 100);
       });
+      this.detailsData.AccountGroupList = this.detailsData.AccountGroupList;
   }
 
   private setAccountDetails(accDetails: ICashDepositAccountDetails)
@@ -588,14 +577,14 @@ export class CashDepositComponent implements OnInit, OnDestroy {
     } else if (this.accountDetailsData.AccAtyClass == 6) {
       this.atyclass1 = true;
       this.atyclass2 = false;
-      this.atyclass3 = true;      
+      this.atyclass3 = true;
       this.atyclass4 = false;
     } else if (this.accountDetailsData.AccAtyClass == 7) {
       this.atyclass1 = true;
       this.atyclass2 = false;
-      this.atyclass3 = false;  
-      this.atyclass4 = true;      
-      
+      this.atyclass3 = false;
+      this.atyclass4 = true;
+
     }
 
   }
