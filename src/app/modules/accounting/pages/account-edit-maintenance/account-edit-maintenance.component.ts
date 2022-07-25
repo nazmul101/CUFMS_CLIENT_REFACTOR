@@ -151,7 +151,9 @@ export class AccountEditMaintenanceComponent implements OnInit {
       this.accountEditForm.controls['OpenDate']
     );
     this.openDate = data.OpenDate;
-    this.accountEditForm.controls['AccBalance'].setValue(data.AccBalance);
+    this.accountEditForm.controls['AccBalance'].setValue(
+      data.AccBalance.toLocaleString('en-US', { minimumFractionDigits: 2 })
+    );
     this.accountEditForm.controls['AnniversaryDate'].setValue(
       data.AnniversaryDate
     );
@@ -187,13 +189,15 @@ export class AccountEditMaintenanceComponent implements OnInit {
     );
     this.accountEditForm.controls['InterestRate'].setValue(data.InterestRate);
     this.accountEditForm.controls['MaturityDate'].setValue(data.MaturityDate);
-    this.accountEditForm.controls['FixedDeposit'].setValue(data.FixedDeposit);
+    this.accountEditForm.controls['FixedDeposit'].setValue(
+      data.FixedDeposit.toLocaleString('en-US', { minimumFractionDigits: 2 })
+    );
     this.accountEditForm.controls['InterestBenefits'].setValue(
       data.InterestBenefits
     );
 
     this.accountEditForm.controls['OriginalAmount'].setValue(
-      data.OriginalAmount
+      data.OriginalAmount.toLocaleString('en-US', { minimumFractionDigits: 2 })
     );
     this.accountEditForm.controls['PrincipalAmount'].setValue(
       data.PrincipalAmount

@@ -138,7 +138,7 @@ export class StrengthAnalysisReportComponent implements OnInit {
   private setParameter(): void {
     var fValue = this.StrengthAnalysisForm.value;
     this.reportModel.Values = [];
-
+    this.monthDdl = this.selectedMonth.find((x) => x.Id == this.StrengthAnalysisForm.value.MonthDDL);
     if (fValue.rbReportName == 1) {
       this.reportModel.ReportName = 'CCULB_rptMemberAnalysisReport';
     } else {

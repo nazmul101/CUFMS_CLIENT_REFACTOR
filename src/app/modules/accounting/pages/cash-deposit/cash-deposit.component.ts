@@ -474,20 +474,14 @@ export class CashDepositComponent implements OnInit, OnDestroy {
   onGLCode(i: number, x: FormGroup): void {
     console.log('GLCodeChange===>', this.detailsData.DepositTransactions);
     console.log('X Value===>', x);
-    var item = x.value as ICashDepositTransactionModel;
-    console.log('Item===>', item);
-    console.log(
-      'AgainCheck===>',
-      this.detailsData.DepositTransactions[i],
-      i,
-      this.detailsData.DepositTransactions,
-      item.GLAccNo
-    );
 
-    console.log(
-      'this.detailsData.DepositTransactions==>',
-      this.detailsData.DepositTransactions
-    );
+    var item = x.value as ICashDepositTransactionModel;
+    if(item.GLAccNo ==0) {
+      document.getElementById(`amount_received`).focus();
+      return;
+    }
+    console.log('Item===>', item);
+
     console.log(
       'this.detailsData.AccountGroupList==>',
       this.detailsData.AccountGroupList
@@ -501,8 +495,6 @@ export class CashDepositComponent implements OnInit, OnDestroy {
         (x) => x.GLAccNo == item.GLAccNo
       );
 
-      console.log('FilterValue DepositTransactions===>', selectedItem);
-      console.log('FilterValue AccountGroupList===>', accListItem);
       if (
         selectedItem.length > 0 &&
         accListItem.length == 0 &&
@@ -530,6 +522,7 @@ export class CashDepositComponent implements OnInit, OnDestroy {
         alert('This GL Code is already added.');
         return;
       }
+
     }
     this.detailsData.DepositTransactions[i].Selected = true;
     this.detailsData.DepositTransactions[i].GLAccNo = item.GLAccNo;
@@ -597,11 +590,10 @@ export class CashDepositComponent implements OnInit, OnDestroy {
   }
   onGLAccNoEnterHandler(e: KeyboardEvent, i: number, x: FormGroup): void {
     if (e.keyCode != 13) return;
-
-    if (Number(this.detailsData.DepositTransactions[i].GLAccNo) == 0) {
-      document.getElementById(`amount_received`).focus();
-      return;
-    }
+    // if (Number(this.detailsData.DepositTransactions[i].GLAccNo) == 0) {
+    //   document.getElementById(`amount_received`).focus();
+    //   return;
+    // }
     this.onGLCode(i, x);
   }
 
