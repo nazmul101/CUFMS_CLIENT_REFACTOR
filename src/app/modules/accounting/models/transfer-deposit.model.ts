@@ -70,6 +70,8 @@ export interface TransferDepositAccountViewModel {
   AccProductGLCode?: number;
   AccTypeClass?: number;
   AccountDetails?: ITransferDepositAccountDetails;
+  HasMultipleAccount?: boolean;
+  GroupAccounts?: ITransferDepositTransactionModel[];
 }
 
 export interface TransferDepositResponseModel {
@@ -144,4 +146,7 @@ export interface ITransferDepositAccountDetails {
   CorrAccountHoldBalanceDr?: string;
   CorrAccountHoldBalanceCr?: string;
   CorrAccountLienAmount?: string;
+
+  DueDepositAmt?: string;
+  DuePeriod?: string;
 }
