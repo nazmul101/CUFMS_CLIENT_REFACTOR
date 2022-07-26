@@ -90,7 +90,8 @@
               </div>
             </div>
 
-            <div class="row d-block topSection f-ss-14px">
+            <div class="row d-block topSection f-ss-14px"
+            *ngIf="!accountViewModel?.HasMultipleAccount">
               <div class="d-flex deposit-account-list-header">
                 <div class="col-md-2">GL Code</div>
                 <div class="col-md-4">Name of Account Head</div>
@@ -145,6 +146,35 @@
                 </div>
               </div>
             </div>
+
+            <table class="table" *ngIf="accountViewModel?.HasMultipleAccount">
+              <tr style="background-color: YellowGreen">
+                <td>A/c Type</td>
+                <td>A/c Title</td>
+                <td>A/c No.</td>
+                <td>Old A/c</td>
+                <td>Manual A/c</td>
+                <td>GL Code</td>
+                <td></td>
+              </tr>
+              <tr *ngFor="let item of accountViewModel.GroupAccounts; let i = index">
+                <td>{{ item.AccType }}</td>
+                <td>{{ item.GLAccDesc }}</td>
+                <td>{{ item.AccNo }}</td>
+                <td>{{ item.AccOldNumber }}</td>
+                <td>{{ item.AccPrevNumber }}</td>
+                <td>{{ item.GLAccNo }}</td>
+                <td
+                  class="gl-help-list-link"
+                  (click)="onAccountNoSelect(item.AccNo)"
+                >
+                  Select
+                </td>
+              </tr>
+            </table>
+
+
+
           </div>
         </div>
         <div class="card" style="margin-top: 30px">
@@ -304,6 +334,26 @@
                 </div>
               </div>
             </div>
+
+            <div
+            class="form-group row"
+            *ngIf="atyclass2 && accountDetailsData.DueDepositAmt != '00.00'"
+          >
+            <label class="col-md-6 col-form-label">Due Deposit Amt.:</label>
+            <div class="col-md-6">
+              <div class="col-form-label">{{ accountDetailsData.DueDepositAmt }}</div>
+            </div>
+          </div>
+          <div
+            class="form-group row"
+            *ngIf="atyclass2 && accountDetailsData.DueDepositAmt != '00.00'"
+          >
+            <label class="col-md-6 col-form-label">No. of Due Period :</label>
+            <div class="col-md-6">
+              <div class="col-form-label">{{ accountDetailsData.DuePeriod }}</div>
+            </div>
+          </div>
+
             <div class="form-group row" *ngIf="atyclass3 || atyclass4">
               <label class="col-md-6 col-form-label">Sanction Amount :</label>
               <div class="col-md-6">
