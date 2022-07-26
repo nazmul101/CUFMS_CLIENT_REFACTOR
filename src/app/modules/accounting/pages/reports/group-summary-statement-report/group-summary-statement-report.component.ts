@@ -107,6 +107,7 @@ export class GroupSummaryStatementReportComponent implements OnInit, OnDestroy {
       MemName: new FormControl(''),
       AccStatus: new FormControl('1'),
       AccType: new FormControl('0'),
+      AccTypeCode:new FormControl('0'),
       // IsActiveAcc: new FormControl(true),
       // rbAccount: new FormControl('1'),
     });
@@ -118,6 +119,7 @@ export class GroupSummaryStatementReportComponent implements OnInit, OnDestroy {
       .getInputHelp()
       .pipe(takeUntil(this.destroy$))
       .subscribe((data) => {
+        console.log("Dataaaaqa====>",data)
         this.inputHelpData = data;
         console.log(this.inputHelpData);
         if (this.inputHelpData.ctrlOldAccNo == '1') {
@@ -140,6 +142,7 @@ export class GroupSummaryStatementReportComponent implements OnInit, OnDestroy {
 
   onAccTypeChange(event:any){
     let selectedItem = this.accTypeData.find(x=>x.Id==event.target.value);
+    
     if(!selectedItem){
       alert('Invalid Account Type');
       this.GroupSummaryStatementForm.controls['AccType'].setValue('0');
@@ -147,7 +150,8 @@ export class GroupSummaryStatementReportComponent implements OnInit, OnDestroy {
       return;
     }
     else{
-      this.GroupSummaryStatementForm.controls['AccType'].setValue(selectedItem.Id);
+      console.log("Selectedd===>",selectedItem)
+      this.GroupSummaryStatementForm.controls['AccTypeCode'].setValue(selectedItem.Id);
       document.getElementById(`OldAcNo`).focus();
     }
 

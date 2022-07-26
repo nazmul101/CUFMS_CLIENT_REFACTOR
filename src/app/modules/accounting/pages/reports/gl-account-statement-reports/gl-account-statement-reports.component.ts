@@ -28,7 +28,8 @@ import { GLAccountStatementPageLoadModel } from '../../../models/gl-account-stat
   styleUrls: ['./gl-account-statement-reports.component.css'],
 })
 export class GlAccountStatementReportsComponent implements OnInit, OnDestroy {
-  public inputHelpData: LoanReceivedReportInputHelp = new LoanReceivedReportInputHelp();
+  public inputHelpData: LoanReceivedReportInputHelp =
+    new LoanReceivedReportInputHelp();
   public inputHelpData2: JournalReportInputHelp = new JournalReportInputHelp();
   UserData: UserInfo;
   public accTypeClassData: AccClassDetails = new AccClassDetails();
@@ -70,7 +71,8 @@ export class GlAccountStatementReportsComponent implements OnInit, OnDestroy {
 
   GLAccountStatementReportForm: FormGroup;
 
-  GetInputHelpData: GLAccountStatementPageLoadModel = new GLAccountStatementPageLoadModel();
+  GetInputHelpData: GLAccountStatementPageLoadModel =
+    new GLAccountStatementPageLoadModel();
   button1: boolean = false;
   button2: boolean = false;
   button3: boolean = false;
@@ -186,7 +188,8 @@ export class GlAccountStatementReportsComponent implements OnInit, OnDestroy {
     this.button2 = false;
     this.button3 = true;
     //this.GLAccountStatementReportForm.controls['GLAccountCode'].setValue( this.GLAccountStatementReportForm.value.GLAccount);
-    this.subHeadCodeValue = this.GLAccountStatementReportForm.value.GLSubHeadCode;
+    this.subHeadCodeValue =
+      this.GLAccountStatementReportForm.value.GLSubHeadCode;
     console.log('SubHeadCodeValue:', this.subHeadCodeValue);
     this.glAccountStatementService
       .SelectDetailsCode(this.GLAccountStatementReportForm.value.GLSubHeadCode)
@@ -221,9 +224,115 @@ export class GlAccountStatementReportsComponent implements OnInit, OnDestroy {
   }
 
   OnChangeGLCode() {
-    this.glCodeValue = this.GLAccountStatementReportForm.controls[
-      'GLDetailsCode'
-    ].setValue(this.GLAccountStatementReportForm.value.GLAccountCode);
+    this.glCodeValue =
+      this.GLAccountStatementReportForm.controls[
+        'GLAccountCode'
+      ].value.toString();
+    const pattern1 = this.glCodeValue.substring(0, 1) + '0000000';
+    const pattern2 = this.glCodeValue.substring(0, 4) + '0000';
+    const pattern3 = this.glCodeValue.substring(0, 5) + '000';
+    if (this.glCodeValue == pattern1) {
+      this.backButton += 1;
+      this.button1 = true;
+      this.button2 = false;
+      this.button3 = false;
+      this.headerCodeValue = pattern1;
+      console.log('headerCodeValue:', this.headerCodeValue);
+      this.glAccountStatementService
+        .MainHeadCode(this.headerCodeValue)
+        .pipe(first())
+        .subscribe((data: any) => {
+          this.mainHeadCode = data.MainHeadCodeDropDown;
+          console.log('mainHeadCode:', this.mainHeadCode);
+          this.showMainHeadCode = true;
+          this.showSubHeadCode = false;
+          this.showGLAccount = false;
+          this.showDetailsCode=false;
+          if (this.GLAccountStatementReportForm.value.GLAccountCode==pattern2) {
+            this.GLAccountStatementReportForm.controls['GLMainCode'].setValue(
+              '0'
+            );
+          }
+          else{
+            this.GLAccountStatementReportForm.controls['GLMainCode'].setValue(
+              this.GLAccountStatementReportForm.value.GLAccountCode
+            );
+          }
+
+
+          this.button1 = true;
+        });
+    } else if (this.glCodeValue == pattern2) {
+      this.backButton += 1;
+      this.button1 = false;
+      this.button2 = true;
+      this.button3 = false;
+      this.mainHeadCodeValue = pattern2;
+      console.log('MainCodeValue:', this.mainHeadCodeValue);
+      this.glAccountStatementService
+        .SubHeadCode(this.mainHeadCodeValue)
+        .pipe(first())
+        .subscribe((data: any) => {
+          this.subHeadCode = data.SubHeadCodeDropDown;
+          console.log('SubHeadCode:', this.subHeadCode);
+          this.showSubHeadCode = true;
+          this.showMainHeadCode = false;
+          this.showGLAccount = false;
+          this.showDetailsCode=false;
+          if (this.GLAccountStatementReportForm.value.GLAccountCode==pattern2) {
+            this.GLAccountStatementReportForm.controls[
+              'GLSubHeadCode'
+            ].setValue('0');
+          }
+          else
+          {
+            this.GLAccountStatementReportForm.controls['GLSubHeadCode'].setValue(
+              this.GLAccountStatementReportForm.value.GLAccountCode
+            );
+          }
+          this.button2 = true;
+
+        });
+    } else {
+      this.backButton += 1;
+      this.button1 = false;
+      this.button2 = false;
+      this.button3 = true;
+      //this.GLAccountStatementReportForm.controls['GLAccountCode'].setValue( this.GLAccountStatementReportForm.value.GLAccount);
+      this.subHeadCodeValue = pattern3;
+      console.log('SubHeadCodeValue:', this.subHeadCodeValue);
+      this.glAccountStatementService
+        .SelectDetailsCode(this.subHeadCodeValue)
+        .pipe(first())
+        .subscribe((data: any) => {
+          console.log('Datttaaaa===>', data);
+          this.detailsCode = data.SelectDetailsDropDown;
+          console.log('DetailsCode======>>:', this.detailsCode);
+          this.showDetailsCode = true;
+          this.showMainHeadCode = false;
+          this.showGLAccount = false;
+          this.showSubHeadCode = false;
+          if (this.GLAccountStatementReportForm.value.GLAccountCode==pattern3)
+          {
+            this.GLAccountStatementReportForm.controls[
+              'GLDetailsCode'
+            ].setValue('0');  
+          }
+          else
+          {
+            this.GLAccountStatementReportForm.controls[
+              'GLDetailsCode'
+            ].setValue(this.GLAccountStatementReportForm.value.GLAccountCode);
+          }
+
+
+          this.button3 = true;
+        });
+    }
+
+    console.log('Checkkkk1===>>', pattern1);
+    console.log('Checkkkk2===>>', pattern2);
+    console.log('Checkkkk3===>>', pattern3);
   }
 
   //  //BackButton Start
@@ -345,8 +454,8 @@ export class GlAccountStatementReportsComponent implements OnInit, OnDestroy {
   }
   //okk
   public getReportToken = () => {
-    let glAccNo = this.GLAccountStatementReportForm.controls['GLAccountCode']
-      .value;
+    let glAccNo =
+      this.GLAccountStatementReportForm.controls['GLAccountCode'].value;
     if (glAccNo == '') {
       this.toastr.error('Please Input GL Account Code!');
     } else {

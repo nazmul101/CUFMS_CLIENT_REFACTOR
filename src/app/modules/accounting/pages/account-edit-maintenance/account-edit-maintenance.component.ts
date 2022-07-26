@@ -1,18 +1,18 @@
-import { Component, OnDestroy, OnInit } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { FormBuilder, FormControl, FormGroup } from '@angular/forms';
-import { Subject } from 'rxjs';
-import { ToastrService } from 'ngx-toastr';
+import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { NgxSpinnerService } from 'ngx-spinner';
+import { ToastrService } from 'ngx-toastr';
+import { Subject } from 'rxjs';
 import { takeUntil } from 'rxjs/operators';
+import { SelectListFilter } from 'src/app/filters/select-list-filter';
+import { AccountOpenService } from 'src/app/services/account-open.service';
 import {
   AccountOpenInputHelp,
   IAccountOpenCreate,
   IAccountOpenPeriodSlab,
   IAccountOpenViewModel,
 } from '../../models/account-open.model';
-import { AccountOpenService } from 'src/app/services/account-open.service';
-import { SelectListFilter } from 'src/app/filters/select-list-filter';
-import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { AddNomineeComponent } from '../approve-member-application/auto-new-account-openning/add-nominee/add-nominee.component';
 
 @Component({
