@@ -154,7 +154,7 @@ export class AccountTransactionTransferComponent implements OnInit {
           .subscribe((x: any) => {
             console.log(x);
             if (!x.Success) {
-              this.toaster.error(x.Message);
+              alert(x.Message);
               this.accountTransferTrnForm.controls['MemberNoTo'].setValue('');
               return;
             }
@@ -213,7 +213,8 @@ export class AccountTransactionTransferComponent implements OnInit {
           );
           this.fromAccBalance = x.Balance;
           this.fromCtrlAccStatus = x.CtrlAccStatus;
-          this.fromTransactionList = x.TransactionList;
+          this.fromTransactionList = x.TransctionList;
+          console.log(this.fromTransactionList)
         } else {
           this.accountTransferTrnForm.controls['AccountNoFrom'].setValue(0);
         }
@@ -252,6 +253,7 @@ export class AccountTransactionTransferComponent implements OnInit {
   }
 
   transfer(){
+    this.spinner.show();
     if(this.accountTransferTrnForm.invalid){
       alert('Please Fill the Required field')
     }
@@ -259,7 +261,7 @@ export class AccountTransactionTransferComponent implements OnInit {
     let data = {
       FromAccNo: fvalue.AccountNoFrom,
       ToMemType: fvalue.MemberNoTo,
-      ToMemNo: this.toMemType, 
+      ToMemNo: this.toMemType,
       ToAccType: fvalue.AccountTypeTo,
       ToAccNo: fvalue.AccountNoTo,
       TransactionDate: fvalue.TransactionDate,
@@ -270,12 +272,17 @@ export class AccountTransactionTransferComponent implements OnInit {
     .Transfer(data)
     .pipe(first())
     .subscribe((x: any) => {
+      this.spinner.hide();
       if(x.Success){
         alert(x.Message)
         this.initializeForm();
+        location.reload();
       }else{
         alert("Something Went Wrong")
       }
+    }),(err=>{
+      alert("Something Went Wrong");
+      this.spinner.hide();
     });
 
   }

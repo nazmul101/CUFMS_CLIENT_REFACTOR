@@ -53,7 +53,7 @@ export class AccountBalanceTransferComponent implements OnInit, OnDestroy {
     this.reportModel.ReportName = 'rptCSContraTransactionVchForBalTrnsfer';
     this.reportModel.Values = [];
 
-    
+
   }
 
   ngOnInit(): void {
@@ -197,13 +197,16 @@ export class AccountBalanceTransferComponent implements OnInit, OnDestroy {
           {
               this.getReportToken();
           }
+          else{
+            location.reload();
+          }
         }
          else
         {
           alert(sResponse.Message);
           return;
         }
-      
+
           //location.reload();
 
       });
@@ -248,7 +251,7 @@ export class AccountBalanceTransferComponent implements OnInit, OnDestroy {
     this.reportModel.Values.push(
       new ReportKeyValue('VchNo', fValue.VoucherNo)
     );
-    
+
 
   }
 

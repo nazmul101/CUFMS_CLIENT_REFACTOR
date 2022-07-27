@@ -36,6 +36,6 @@ export class AccountTransactionTransferService {
   // }
 
   public Transfer(body){
-    return this.httpClient.post(createUrl(`Accounting/AccountTransactionTransfer/AccTrnTransferData`), body);
+    return this.httpClient.post(createUrl(`Accounting/AccountTransactionTransfer/TransferData`), body);
   }
 }

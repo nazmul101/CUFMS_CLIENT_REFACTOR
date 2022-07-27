@@ -27,6 +27,14 @@ import { TransferDepositInputHelp, TransferDepositViewModel, TransferDepositAcco
       return this.httpClient.post<TransferDepositAccountViewModel>(this.apiAction+"OnAccountTypeChange",data).pipe(retry(1));
     }
 
+  //   public GetAccountDetails(data:TransferDepositCreateModel): Observable<TransferDepositAccountViewModel> {
+  //     return this.httpClient.post<TransferDepositAccountViewModel>(this.apiAction+"GetAccountDetails",data).pipe(retry(1));
+  // }
+
+  public GetAccountDetails(data:TransferDepositViewModel): Observable<TransferDepositAccountViewModel> {
+    return this.httpClient.post<TransferDepositAccountViewModel>(this.apiAction+"GetAccountDetails",data).pipe(retry(1));
+}
+
     public OnVoucherNoChange(data:TransferDepositViewModel): Observable<TransferDepositResponseModel> {
       return this.httpClient.post<TransferDepositResponseModel>(this.apiAction+"OnVoucherNoChange",data).pipe(retry(1));
     }

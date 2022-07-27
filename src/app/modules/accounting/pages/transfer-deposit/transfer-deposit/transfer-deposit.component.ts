@@ -39,8 +39,7 @@ export class TransferDepositComponent implements OnInit, OnDestroy {
   cashDepositForm: FormGroup;
   UserData: UserInfo;
   private destroy$: Subject<void> = new Subject<void>();
-  public inputHelpData: TransferDepositInputHelp =
-    new TransferDepositInputHelp();
+  public inputHelpData: TransferDepositInputHelp = new TransferDepositInputHelp();
   public detailsData: TransferDepositViewModel = new TransferDepositViewModel();
   public accountViewModel: TransferDepositAccountViewModel;
   public accountDetailsData: ITransferDepositAccountDetails;
@@ -163,6 +162,7 @@ export class TransferDepositComponent implements OnInit, OnDestroy {
           return;
         }
         this.accountViewModel = data;
+
         this.accountDetailsData = data.AccountDetails;
         if (this.accountDetailsData.AccAtyClass == 1) {
           this.atyclass1 = true;
@@ -203,6 +203,86 @@ export class TransferDepositComponent implements OnInit, OnDestroy {
       });
   }
 
+  // newly added
+  onAccountNoSelect(value: string): void {
+    // var fValue = this.getFormValue();
+    var fValue = this.cashDepositForm.value;
+    fValue.AccountNo = value;
+    this.spinner.show();
+    this.pService
+      .GetAccountDetails(fValue)
+      .pipe(takeUntil(this.destroy$))
+      .subscribe((data) => {
+        this.spinner.hide();
+        if (!data.Success) {
+          alert(data.Message);
+          return;
+        }
+        this.accountViewModel = data;
+
+        this.accountDetailsData = data.AccountDetails;
+        if (this.accountDetailsData.AccAtyClass == 1) {
+          this.atyclass1 = true;
+          this.atyclass2 = false;
+          this.atyclass3 = false;
+          this.atyclass4 = false;
+          console.log(this.atyclass1);
+        } else if (this.accountDetailsData.AccAtyClass == 2) {
+          this.atyclass1 = true;
+          this.atyclass2 = true;
+          this.atyclass3 = false;
+          this.atyclass4 = false;
+        } else if (this.accountDetailsData.AccAtyClass == 6) {
+          this.atyclass1 = true;
+          this.atyclass3 = true;
+          this.atyclass4 = false;
+          this.atyclass2 = false;
+        } else if (this.accountDetailsData.AccAtyClass == 7) {
+          this.atyclass1 = true;
+          this.atyclass4 = true;
+          this.atyclass2 = false;
+          this.atyclass3 = false;
+        }
+        this.cashDepositForm.controls['AccountNo'].setValue(
+          data.AccountDetails.AccountNo
+        );
+        this.cashDepositForm.controls['AccProductGLCode'].setValue(
+          data.AccProductGLCode
+        );
+        this.cashDepositForm.controls['AccTypeClass'].setValue(
+          data.AccTypeClass
+        );
+        this.accountViewModel.HasMultipleAccount = false;
+        if (!this.UserData?.AutoVchflag) {
+          document.getElementById(`VoucherNo`).focus();
+        } else {
+          this.OnVoucherNoChange();
+        }
+      });
+    //   this.accountDetailsData = data.AccountDetails;
+    //   console.log('This is account details>>', this.accountDetailsData);
+    //   this.cashDepositForm.controls['AccountNo'].setValue(
+    //     data.AccountDetails.AccountNo
+    //   );
+
+    //   this.accountViewModel.HasMultipleAccount = false;
+    //   if (!this.UserData?.AutoVchflag) {
+    //     document.getElementById(`VoucherNo`).focus();
+    //   } else {
+    //     //document.getElementById(`TransactionTypeCode`).focus();
+    //   }
+    // });
+  }
+
+  private getFormValue(): TransferDepositCreateModel {
+    var fValue = this.cashDepositForm.value as TransferDepositCreateModel;
+    // fValue.AccProvisionMode = this.accountViewModel.AccProvisionMode;
+    // fValue.AccExpenseMode = this.accountViewModel.AccExpenseMode;
+    fValue.DepositedAccountList = this.detailsData.DepositTransactions;
+    fValue.AccountDetails = this.accountDetailsData;
+    return fValue;
+  }
+
   OnVoucherNoChange(): void {
     this.spinner.show();
     var fValue = this.cashDepositForm.value as TransferDepositViewModel;
@@ -218,7 +298,7 @@ export class TransferDepositComponent implements OnInit, OnDestroy {
           return;
         }
 
-        console.log("VCHChangeeee===>>",data)
+        console.log('VCHChangeeee===>>', data);
         this.detailsData.DepositTransactions = data.DepositTransactions;
         this.ReloadRepositList(data.DepositTransactions);
         setTimeout(() => document.getElementById(`TrnAmount${0}`).focus(), 100);

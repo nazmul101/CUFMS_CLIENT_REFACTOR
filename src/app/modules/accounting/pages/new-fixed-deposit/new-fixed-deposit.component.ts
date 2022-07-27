@@ -168,7 +168,7 @@ export class NewFixedDepositComponent implements OnInit, OnDestroy {
     );
 
     var fValue = this.fixedDepositForm.value;
-    console.log("This is fValue while AccType change",fValue);
+    console.log('This is fValue while AccType change', fValue);
     this.pService
       .OnAccountTypeChange(fValue)
       .pipe(takeUntil(this.destroy$))
@@ -481,21 +481,27 @@ export class NewFixedDepositComponent implements OnInit, OnDestroy {
     this.pService
       .OnGLAccNoChange(fValue)
       .pipe(takeUntil(this.destroy$))
-      .subscribe((data) => {
-        console.log('---->', data);
-        this.spinner.hide();
-        if (!data.Success) {
-          alert(data.Message);
-          return;
+      .subscribe(
+        (data) => {
+          console.log('---->', data);
+          this.spinner.hide();
+          if (!data.Success) {
+            alert(data.Message);
+            return;
+          }
+          this.detailsData.DepositTransactions = data.DepositTransactions;
+          this.ReloadRepositList(data.DepositTransactions);
+          var val = this.DepositedAccountList.length - 1;
+          setTimeout(
+            () => document.getElementById(`TrnAmount${val}`).focus(),
+            100
+          );
+        },
+        (err) => {
+          this.spinner.hide();
+          alert('Something went wrong.');
         }
-        this.detailsData.DepositTransactions = data.DepositTransactions;
-        this.ReloadRepositList(data.DepositTransactions);
-        var val = this.DepositedAccountList.length - 1;
-        setTimeout(
-          () => document.getElementById(`TrnAmount${val}`).focus(),
-          100
-        );
-      });
+      );
   }
 
   onUpdate(): void {
