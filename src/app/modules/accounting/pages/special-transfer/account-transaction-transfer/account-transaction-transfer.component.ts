@@ -253,6 +253,7 @@ export class AccountTransactionTransferComponent implements OnInit {
   }
 
   transfer(){
+    this.spinner.show();
     if(this.accountTransferTrnForm.invalid){
       alert('Please Fill the Required field')
     }
@@ -271,6 +272,7 @@ export class AccountTransactionTransferComponent implements OnInit {
     .Transfer(data)
     .pipe(first())
     .subscribe((x: any) => {
+      this.spinner.hide();
       if(x.Success){
         alert(x.Message)
         this.initializeForm();
@@ -278,6 +280,9 @@ export class AccountTransactionTransferComponent implements OnInit {
       }else{
         alert("Something Went Wrong")
       }
+    }),(err=>{
+      alert("Something Went Wrong");
+      this.spinner.hide();
     });
 
   }
