@@ -353,6 +353,8 @@ export class BenefitWithdrawalComponent implements OnInit, OnDestroy {
     this.interestWithdrawalForm.controls['TransactionTypeCode'].setValue(
       item != null ? item.Id.toString() : ''
     );
+
+    console.log("Alll Details===>",this.detailsData)
     var fValue = this.getFormValue();
     fValue.MemRegNo = this.detailsData.MemRegNo;
     fValue.MemSubRegNo = this.detailsData.MemSubRegNo;

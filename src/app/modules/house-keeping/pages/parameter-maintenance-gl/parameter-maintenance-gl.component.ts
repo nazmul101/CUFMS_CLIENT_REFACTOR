@@ -1,17 +1,15 @@
-import { Component, OnInit, OnDestroy } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
+import { FormControl, FormGroup } from '@angular/forms';
+import { NgxSpinnerService } from 'ngx-spinner';
+import { ToastrService } from 'ngx-toastr';
 import { Subject } from 'rxjs';
 import { takeUntil } from 'rxjs/operators';
-import { FormControl, FormGroup, Validators } from '@angular/forms';
-import { NgxSpinnerService } from 'ngx-spinner';
-import { first } from 'rxjs/operators';
-import { HouseKeepingService } from '../../house-keeping.service';
-import { ToastrService } from 'ngx-toastr';
 import {
   ParameterMainGLInputHelp,
   ParameterMainGLViewModel,
 } from 'src/app/interfaces/parameter-maintenance-gl';
 import { ParameterMainGLService } from 'src/app/services/parameter-maintenance-gl.service';
-import { createOfflineCompileUrlResolver } from '@angular/compiler';
+import { HouseKeepingService } from '../../house-keeping.service';
 
 @Component({
   selector: 'app-parameter-maintenance-gl',
@@ -39,6 +37,7 @@ export class ParameterMaintenanceGLComponent implements OnInit {
       .getParameter()
       .pipe(takeUntil(this.destroy$))
       .subscribe((data) => {
+        console.log('All Logg Data', data);
         this.inputHelpData = data;
 
         this.parameterMaintenanceGLControlForm.patchValue(
@@ -51,6 +50,7 @@ export class ParameterMaintenanceGLComponent implements OnInit {
       MemCollectorFlag: new FormControl('0'),
       MemGroupFlag: new FormControl('0'),
       OldAccNoFlag: new FormControl('0'),
+      ManualMemNo: new FormControl('0'),
       PrmMemApplication1: new FormControl('0'),
       PrmMemApplication2: new FormControl('0'),
       PrmLoanApplication1: new FormControl('0'),
@@ -65,6 +65,7 @@ export class ParameterMaintenanceGLComponent implements OnInit {
   }
 
   public onUpdate() {
+    console.log('YesValue==>', this.parameterMaintenanceGLControlForm.value);
     if (confirm('Are you sure you want to Update information?')) {
       this.spinner.show();
       var fValue = this.parameterMaintenanceGLControlForm.value;

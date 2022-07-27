@@ -78,6 +78,24 @@
         </select>
       </div>
     </div>
+
+    <div class="ml-1 form-row">
+      <label for="OldAccNo" class="col-sm-5 col-form-label">
+        Member No. :</label
+      >
+
+      <div class="form-group col-sm-3">
+        <select formControlName="ManualMemNo" class="form-control pt-0">
+          <option
+            *ngFor="let item of inputHelpData.YesNoList"
+            [value]="item.Id"
+          >
+            {{ item.Description }}
+          </option>
+        </select>
+      </div>
+    </div>
+
     <div class="ml-1 form-row">
       <label for="BoothMemberApp" class="col-sm-5 col-form-label"
         >Booth Member Application :</label
@@ -241,7 +259,9 @@
       </div>
     </div>
     <div class="buttons col-md-3">
-      <button type="button" class="btn btn-success" (click)="onUpdate()">Update</button>
+      <button type="button" class="btn btn-success" (click)="onUpdate()">
+        Update
+      </button>
     </div>
   </form>
 </app-house-keeping-wrapper>

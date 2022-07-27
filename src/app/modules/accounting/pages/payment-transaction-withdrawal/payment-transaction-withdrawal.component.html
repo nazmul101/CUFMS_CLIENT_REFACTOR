@@ -67,11 +67,7 @@
               <label class="col-md-3 col-form-label">Transaction Type:</label>
               <div class="col-md-2">
                 <input id="TransactionTypeCode" type="text" class="form-control pt-1"
-                  formControlName="TransactionTypeCode" (change)="
-                    onTransactionTypeChange(
-                      paymentWithdrawalForm.value.TransactionTypeCode
-                    )
-                  " />
+                  formControlName="TransactionTypeCode" (change)="onTransactionTypeChange(paymentWithdrawalForm.value.TransactionTypeCode)"/>
               </div>
               <div class="col-md-4">
                 <select class="form-control pt-0" formControlName="TransactionType" (change)="

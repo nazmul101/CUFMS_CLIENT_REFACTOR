@@ -250,6 +250,21 @@ export class PaymentTransactionWithdrawalComponent
   }
 
   onTransactionTypeChange(value: number): void {
+    console.log("I am calling")
+    var AccNo=this.detailsData.AccountNo.toString();
+    console.log("CheckkingAccNo==>",AccNo)
+
+
+    this.pService.GetCorrAccNo(AccNo).pipe().subscribe((data:any)=>
+    {
+      console.log("Checkking==>",data)
+      if(data.Message!=null)
+      {
+        alert(data.Message)
+        return;
+      }
+    })
+
     new PaymentWithdrawalEventService(
       this.paymentWithdrawalForm,
       this.viewData
