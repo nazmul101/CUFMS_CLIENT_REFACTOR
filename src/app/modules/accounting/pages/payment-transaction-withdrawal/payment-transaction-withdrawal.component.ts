@@ -69,6 +69,7 @@ export class PaymentTransactionWithdrawalComponent
   PrintFlag: any;
   PrintFOptFlag: any;
   VoucherNo: any;
+  ManualAccNoFlag:boolean=false;
 
   public Transactions: FormArray;
   imageUrl: string = '';
@@ -190,6 +191,10 @@ export class PaymentTransactionWithdrawalComponent
       .GetInputHelp()
       .pipe(takeUntil(this.destroy$))
       .subscribe((data) => {
+        if(data.ManualAccNo===1)
+        {
+          this.ManualAccNoFlag=true;
+        }
         this.viewData = data;
         console.log('Flag Value All--->', this.viewData);
         data.Transactions.forEach((x) => {

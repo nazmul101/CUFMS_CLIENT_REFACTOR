@@ -38,9 +38,9 @@
                 <input id="OldAccountNo" type="text" class="form-control" formControlName="OldAccountNo"
                   (change)="onOldAccNoChange()" (keydown)="onEnterOldAccHandler($event)" appOnlyNumber />
               </div>
-              <label class="col-md-2 col-form-label">Manual A/c No.:</label>
+              <label *ngIf="ManualAccNoFlag" class="col-md-2 col-form-label" >Manual A/c No.:</label>
               <div class="col-md-2">
-                <input id="ManualAccountNo" type="text" class="form-control" formControlName="ManualAccountNo"
+                <input *ngIf="ManualAccNoFlag" id="ManualAccountNo" type="text" class="form-control" formControlName="ManualAccountNo"
                   (keydown)="onEnterManualAccHandler($event)" appOnlyNumber />
               </div>
             </div>

@@ -52,6 +52,7 @@ export class MemberDepositQueryComponent implements OnInit, OnDestroy {
   public PrintFlag: any;
   public PrintFOptFlag: any;
   VoucherNo: any;
+  ManualAccNoFlag:boolean=false;
 
   constructor(
     private fb: FormBuilder,
@@ -106,6 +107,10 @@ export class MemberDepositQueryComponent implements OnInit, OnDestroy {
       .pipe(takeUntil(this.destroy$))
       .subscribe((data) => {
         console.log('All Data:', data);
+        if(data.ManualAccNo==1)
+        {
+          this.ManualAccNoFlag=true;
+        }
         this.inputHelpData = data;
         console.log('FlagValue', this.inputHelpData.PrintFOptFlag);
         this.spinner.hide();

@@ -21,6 +21,7 @@ export class ParameterMaintenanceGLComponent implements OnInit {
   public inputHelpData: ParameterMainGLInputHelp =
     new ParameterMainGLInputHelp();
   public detailsData: ParameterMainGLViewModel = new ParameterMainGLViewModel();
+  
 
   parameterMaintenanceGLControlForm: FormGroup;
 
@@ -50,7 +51,7 @@ export class ParameterMaintenanceGLComponent implements OnInit {
       MemCollectorFlag: new FormControl('0'),
       MemGroupFlag: new FormControl('0'),
       OldAccNoFlag: new FormControl('0'),
-      ManualMemNo: new FormControl('0'),
+      ManualAccNo: new FormControl('0'),
       PrmMemApplication1: new FormControl('0'),
       PrmMemApplication2: new FormControl('0'),
       PrmLoanApplication1: new FormControl('0'),

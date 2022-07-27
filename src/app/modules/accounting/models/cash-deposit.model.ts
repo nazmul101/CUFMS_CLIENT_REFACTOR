@@ -39,6 +39,8 @@ export class CashDepositInputHelp {
   ShowOldAccNo: boolean;
   PrintFlag: number;
   PrintFOptFlag: number;
+  ManualAccNo:number;
+
 }
 export interface CashDepositCommonoModel {
   Success: boolean;

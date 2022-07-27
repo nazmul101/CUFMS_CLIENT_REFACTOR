@@ -56,6 +56,8 @@ export class AdjustmentTransactionsComponent implements OnInit, OnDestroy {
   PrintFOptFlag: any;
   PrintFlag: any;
   VoucherNo:any;
+  ManualAccNoFlag:boolean=false;
+  
 
   constructor(
     private fb: FormBuilder,
@@ -118,6 +120,10 @@ export class AdjustmentTransactionsComponent implements OnInit, OnDestroy {
       .GetInputHelp()
       .pipe(takeUntil(this.destroy$))
       .subscribe((data) => {
+        if(data.ManualAccNo==1)
+        {
+          this.ManualAccNoFlag=true;
+        }
         this.inputHelpData = data;
         console.log('AllData:', data);
         this.transactionList = data.Transactions;

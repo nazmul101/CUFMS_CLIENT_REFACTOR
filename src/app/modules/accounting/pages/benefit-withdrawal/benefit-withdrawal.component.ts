@@ -61,6 +61,7 @@ export class BenefitWithdrawalComponent implements OnInit, OnDestroy {
   PrintFlag: any;
   PrintFOptionFlag: any;
   VoucherNo: any;
+  ManualAccNoFlag:boolean=false;
 
   constructor(
     private fb: FormBuilder,
@@ -151,6 +152,11 @@ export class BenefitWithdrawalComponent implements OnInit, OnDestroy {
       .GetInputHelp()
       .pipe(takeUntil(this.destroy$))
       .subscribe((data) => {
+        console.log("AllData===>",data)
+        if(data.ManualAccNo==1)
+        {
+          this.ManualAccNoFlag=true;
+        }
         this.inputHelpData = data;
         this.PrintFlag = this.inputHelpData.PrintFlag;
         this.PrintFOptionFlag = this.inputHelpData.PrintFOptFlag;

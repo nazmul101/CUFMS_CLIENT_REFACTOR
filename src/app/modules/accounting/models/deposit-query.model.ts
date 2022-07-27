@@ -6,6 +6,7 @@ export class DepositQueryInputHelp {
   ShowOldAccNo: boolean;
   PrintFOptFlag: any;
   PrintFlag: any;
+  ManualAccNo:number;
 }
 
 export class DepositQueryDataModel {

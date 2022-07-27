@@ -68,6 +68,7 @@ export class CashDepositComponent implements OnInit, OnDestroy {
   token: any;
   ReportDDLName: any;
   tokenDesc: any;
+  ManualAccFlag:boolean=false;
 
   constructor(
     private fb: FormBuilder,
@@ -165,6 +166,10 @@ export class CashDepositComponent implements OnInit, OnDestroy {
       .pipe(takeUntil(this.destroy$))
       .subscribe((data) => {
         console.log('AlllData:', data);
+        if(data.ManualAccNo==1)
+        {
+          this.ManualAccFlag=true;
+        }
         this.inputHelpData = data;
 
         let selectedCode = this.inputHelpData.AccountTypeList.find(

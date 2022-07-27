@@ -75,6 +75,7 @@ export class WithdrawalInputHelpViewModel extends WithdrawalViewModel {
   Transactions: IWithdrawTransactionModel[];
   PrintFlag:number;
   PrintFOptFlag:number;
+  ManualAccNo:number;
 }
 
 export interface IAccountDetails {

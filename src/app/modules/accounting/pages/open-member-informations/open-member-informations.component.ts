@@ -98,11 +98,6 @@ export class OpenMemberInformationsComponent implements OnInit, OnDestroy {
       .subscribe((data) => {
         this.inputHelpData = data;
         console.log("HelllpData--->",data)
-        this.inputHelpData = data;
-        if(data.ManualMemNo==1)
-        {
-          this.ManualFlag=true;
-        }
         this.memberApplicationForm.controls['ApplicationDate'].setValue(
           data.ApplicationDate
         );

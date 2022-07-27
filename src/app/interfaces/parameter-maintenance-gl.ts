@@ -15,6 +15,7 @@ export class ParameterMainGLInputHelp extends EnableDisableParameterMainGLField 
   CSAutoVchList: IdDescription[];
   GLAutoVchList: IdDescription[];
   InitializedAutoVchCSGLList: IdDescription[];
+  ManualAccNo:number;
 }
 
 export class ParameterMainGLViewModel extends EnableDisableParameterMainGLField {
