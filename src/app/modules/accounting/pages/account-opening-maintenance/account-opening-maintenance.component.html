@@ -74,7 +74,7 @@
             <div *ngIf="accountViewModel.ShowInterestRate" class="form-group row">
               <label class="col-md-3 col-form-label">Interest Rate:</label>
               <div class="col-md-5">
-                <input id="interestRate" type="number" class="form-control" formControlName="InterestRate" (keydown)="changeIntRtEvent($event)"/>
+                <input id="interestRate" type="text" class="form-control" formControlName="InterestRate" appOnlyNumber (keydown)="changeIntRtEvent($event)"/>
               </div>
             </div>
 
@@ -87,7 +87,7 @@
             <div *ngIf="accountViewModel.ShowMatrutiyAmount" class="form-group row">
               <label class="col-md-3 col-form-label">Maturity Amount:</label>
               <div class="col-md-5">
-                <input id="MaturityAmount" type="number" class="form-control" formControlName="MaturityAmount" (keydown)="maturityAmountchange($event)"/>
+                <input id="MaturityAmount" type="text" class="form-control" formControlName="MaturityAmount" appOnlyNumber (keydown)="maturityAmountchange($event)"/>
               </div>
             </div>
             <div *ngIf="accountViewModel.ShowFixedMthInt" class="form-group row">

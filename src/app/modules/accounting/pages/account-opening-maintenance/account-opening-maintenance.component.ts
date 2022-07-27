@@ -171,7 +171,7 @@ export class AccountOpeningMaintenanceComponent implements OnInit, OnDestroy {
         this.accountViewModel = data;
         this.AccTypeClass = this.accountViewModel.AccountClassId;
         this.accountOpenForm.controls['DepositAmount'].setValue(
-          data.DepositAmount
+          data.DepositAmount.toLocaleString('en-US', { minimumFractionDigits: 2 })
         );
         if (!data.Success) {
           this.toaster.warning(data.Message);
@@ -326,9 +326,12 @@ export class AccountOpeningMaintenanceComponent implements OnInit, OnDestroy {
             data.InterestRate
           );
           this.accountOpenForm.controls['MaturityAmount'].setValue(
-            data.MaturedAmount
+            data.MaturedAmount.toLocaleString('en-US', { minimumFractionDigits: 2 })
           );
           this.accountOpenForm.controls['Period'].setValue(data.Period);
+          this.accountOpenForm.controls['DepositAmount'].setValue(
+            this.accountOpenForm.value.DepositAmount.toLocaleString('en-US', { minimumFractionDigits: 2 })
+          );
         });
     }
     // if(this.accountViewModel.ShowWithdrawalAC){
@@ -337,6 +340,9 @@ export class AccountOpeningMaintenanceComponent implements OnInit, OnDestroy {
   };
   changeDepositAmountEnterHandler(e: KeyboardEvent) {
     if (e.keyCode != 13) return;
+    this.accountOpenForm.controls['DepositAmount'].setValue(
+      this.accountOpenForm.value.DepositAmount.toLocaleString('en-US', { minimumFractionDigits: 2 })
+    );
     if (this.accountViewModel.ShowWithdrawalAC) {
       document.getElementById(`withdrawal`).focus();
     } else if (this.accountViewModel.ShowPeriod) {
@@ -502,10 +508,10 @@ export class AccountOpeningMaintenanceComponent implements OnInit, OnDestroy {
             data.MaturityDate
           );
           this.accountOpenForm.controls['InterestRate'].setValue(
-            data.InterestRate
+            data.InterestRate.toLocaleString('en-US', { minimumFractionDigits: 2 })
           );
           this.accountOpenForm.controls['MaturityAmount'].setValue(
-            data.MaturedAmount
+            data.MaturedAmount.toLocaleString('en-US', { minimumFractionDigits: 2 })
           );
           this.accountOpenForm.controls['InterestBenefits'].setValue(
             data.InterestBenefits
