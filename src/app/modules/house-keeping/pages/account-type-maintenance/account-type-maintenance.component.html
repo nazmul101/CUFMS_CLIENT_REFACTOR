@@ -97,14 +97,14 @@
 
           </div>
           <div class="form-group row">
-            <label class="col-md-3 col-form-label" *ngIf="detailsData.ShowWeeklyDay">Payment Mode:</label>
+            <!-- <label class="col-md-3 col-form-label" *ngIf="detailsData.ShowWeeklyDay">Payment Mode:</label>
             <div class="col-md-3" *ngIf="detailsData.ShowWeeklyDay">
               <select class="form-control pt-0" formControlName="AccWeeklyDay">
                 <option value="0">-Select-</option>
                 <option *ngFor="let item of inputHelpData.PaymentModeList" [value]="item.Id">{{item.Description}}
                 </option>
               </select>
-            </div>
+            </div> -->
 
             <label class="col-md-3 col-form-label" *ngIf="detailsData.ShowDepositMode">Payment Mode:</label>
             <div class="col-md-3" *ngIf="detailsData.ShowDepositMode">
