@@ -258,6 +258,14 @@ export class AccountTransactionTransferComponent implements OnInit {
       alert('Please Fill the Required field')
     }
     var fvalue = this.accountTransferTrnForm.value;
+    console.log("coming here==> ", this.accountTransferTrnForm.value.TransactionDate.length)
+    if (this.accountTransferTrnForm.value.TransactionDate.toString().length > 10){
+      fvalue.TransactionDate = this.datepipe.transform(
+        fvalue.TransactionDate,
+        'dd/MM/yyyy'
+      );
+      console.log("coming here==> ", fvalue.TransactionDate)
+    }
     let data = {
       FromAccNo: fvalue.AccountNoFrom,
       ToMemType: fvalue.MemberNoTo,
