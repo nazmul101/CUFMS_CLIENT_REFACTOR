@@ -36,6 +36,8 @@ export class NewMemberApplicationComponent implements OnInit, OnDestroy {
   public memberName2: string;
   toogle: boolean = false;
   module:string = "1";
+  ManualMemNo:any;
+  ManualFlag:boolean=false;
   CommonData: IApplicationCommonModel;
   constructor(
     private applicationService: MemberApplicationService,
@@ -64,7 +66,12 @@ export class NewMemberApplicationComponent implements OnInit, OnDestroy {
       .getInputHelp()
       .pipe(takeUntil(this.destroy$))
       .subscribe((data) => {
+        console.log("HelllpData--->",data)
         this.inputHelpData = data;
+        if(data.ManualMemNo==1)
+        {
+          this.ManualFlag=true;
+        }
         this.memberApplicationForm.controls['ApplicationDate'].setValue(
           data.ApplicationDate
         );

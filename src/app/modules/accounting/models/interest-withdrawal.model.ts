@@ -8,6 +8,7 @@ export class InterestWithdrawInputHelp {
   ShowOldAccNo: boolean;
   PrintFlag: number;
   PrintFOptFlag: number;
+  ManualAccNo:number;
 }
 
 export class InterestWithdrawDataModel {

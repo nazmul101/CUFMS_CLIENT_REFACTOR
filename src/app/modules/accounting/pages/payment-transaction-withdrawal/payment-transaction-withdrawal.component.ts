@@ -69,6 +69,7 @@ export class PaymentTransactionWithdrawalComponent
   PrintFlag: any;
   PrintFOptFlag: any;
   VoucherNo: any;
+  ManualAccNoFlag:boolean=false;
 
   public Transactions: FormArray;
   imageUrl: string = '';
@@ -190,6 +191,10 @@ export class PaymentTransactionWithdrawalComponent
       .GetInputHelp()
       .pipe(takeUntil(this.destroy$))
       .subscribe((data) => {
+        if(data.ManualAccNo===1)
+        {
+          this.ManualAccNoFlag=true;
+        }
         this.viewData = data;
         console.log('Flag Value All--->', this.viewData);
         data.Transactions.forEach((x) => {
@@ -250,6 +255,21 @@ export class PaymentTransactionWithdrawalComponent
   }
 
   onTransactionTypeChange(value: number): void {
+    console.log("I am calling")
+    var AccNo=this.detailsData.AccountNo.toString();
+    console.log("CheckkingAccNo==>",AccNo)
+
+
+    this.pService.GetCorrAccNo(AccNo).pipe().subscribe((data:any)=>
+    {
+      console.log("Checkking==>",data)
+      if(data.Message!=null)
+      {
+        alert(data.Message)
+        return;
+      }
+    })
+
     new PaymentWithdrawalEventService(
       this.paymentWithdrawalForm,
       this.viewData

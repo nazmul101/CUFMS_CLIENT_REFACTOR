@@ -6,6 +6,7 @@ import { environment } from 'src/environments/environment';
 import { ApiResponse } from '../interfaces/api-response';
 import { InterestWithdrawDataModel } from '../modules/accounting/models/interest-withdrawal.model';
 import { IAccountDetails, IWithdrawCreate, MemberChangeMode, TransactionGridViewModel, VoucherChangeViewModel, WithdrawAccountViewModel, WithdrawalDataModel, WithdrawalInputHelpViewModel, WithdrawalViewModel, OldMemberViewModel } from '../modules/accounting/models/payment-withdrawal.model';
+import { createUrl } from '../utility/common';
 
 @Injectable({
     providedIn: 'root'
@@ -47,6 +48,12 @@ import { IAccountDetails, IWithdrawCreate, MemberChangeMode, TransactionGridView
     public TrnHistory(data:MemberChangeMode): Observable<TransactionGridViewModel> {
       return this.httpClient.post<TransactionGridViewModel>(this.apiAction+"GetTrnHistory",data).pipe(retry(1));
     }
+
+    public GetCorrAccNo(AccNo:any){
+      return this.httpClient.get(createUrl(`Accounting/PaymentWithdrawal/GetCorrAccHelpData?AccNo=`+AccNo));
+    }
+
+  
 
 
   }

@@ -10,6 +10,7 @@ export class AdjustmentInputHelp {
   ShowOldAccNo: boolean;
   PrintFOptFlag: number;
   PrintFlag: any;
+  ManualAccNo:number;
 }
 
 export interface AdjustmentAccountViewModel {

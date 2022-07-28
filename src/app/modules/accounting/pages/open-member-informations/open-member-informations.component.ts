@@ -52,6 +52,7 @@ export class OpenMemberInformationsComponent implements OnInit, OnDestroy {
   relationInfo = [];
   memInfoList = [];
   allInfo = [];
+  ManualFlag:boolean;
   constructor(
     private accountingService: AccountingService,
     private applicationService: MemberApplicationService,
@@ -96,6 +97,7 @@ export class OpenMemberInformationsComponent implements OnInit, OnDestroy {
       .pipe(takeUntil(this.destroy$))
       .subscribe((data) => {
         this.inputHelpData = data;
+        console.log("HelllpData--->",data)
         this.memberApplicationForm.controls['ApplicationDate'].setValue(
           data.ApplicationDate
         );

@@ -36,11 +36,11 @@
                 <input id="OldAccountNo" type="text" class="form-control" formControlName="OldAccountNo"
                   (change)="onOldAccNoChange()" (keydown)="onEnterOldAccHandler($event)" appOnlyNumberWithoutDecimal/>
               </div>
-              <!-- <label class="col-md-2 col-form-label">Manual A/c No.:</label>
+              <label class="col-md-2 col-form-label" *ngIf="ManualAccFlag">Manual A/c No.:</label>
               <div class="col-md-2">
-                <input id="ManualAccountNo" type="text" class="form-control" formControlName="ManualAccountNo"
+                <input  *ngIf="ManualAccFlag" id="ManualAccountNo" type="text" class="form-control" formControlName="ManualAccountNo"
                   (keydown)="onEnterManualAccHandler($event)" appOnlyNumberWithoutDecimal/>
-              </div> -->
+              </div>
             </div>
 
             <div class="form-group row" >
@@ -325,7 +325,7 @@
                 </div>
               </div>
             </div>
-            <div class="form-group row" *ngIf="atyclass2 && accountDetailsData.DueDepositAmt > 0">
+            <div class="form-group row" *ngIf="atyclass2 && accountDetailsData.DueDepositAmt != '00.00' && accountDetailsData.DueDepositAmt">
               <label class="col-md-6 col-form-label">Due Deposit Amt. :</label>
               <div class="col-md-6">
                 <div class="col-form-label">
@@ -333,11 +333,11 @@
                 </div>
               </div>
             </div>
-            <div class="form-group row" *ngIf="atyclass2 && accountDetailsData.DueDepositAmt > 0">
+            <div class="form-group row" *ngIf="atyclass2 && accountDetailsData.DueDepositAmt != '00.00' && accountDetailsData.DueDepositAmt">
               <label class="col-md-6 col-form-label">No. of Due Period :</label>
               <div class="col-md-6">
                 <div class="col-form-label">
-                  {{ accountDetailsData.DueDepositAmt/accountDetailsData.DepositAmount }}
+                  {{ accountDetailsData.DuePeriod }}
                 </div>
               </div>
             </div>
