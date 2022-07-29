@@ -39,6 +39,7 @@ export class AccountTypeMaintenanceComponent implements OnInit, OnDestroy {
       .getInputHelp()
       .pipe(takeUntil(this.destroy$))
       .subscribe((data) => {
+        console.log("PageLoad===>",data)
         this.inputHelpData = data;
       });
 
@@ -106,6 +107,7 @@ export class AccountTypeMaintenanceComponent implements OnInit, OnDestroy {
       .GetDetails(fValue.AccTypeCode)
       .pipe(takeUntil(this.destroy$))
       .subscribe((data) => {
+        console.log("Checking Value===>>",data)
         this.detailsData = data;
         this.detailsData.Details.AccTypeCode = fValue.AccTypeCode;
         this.initializeForm();
