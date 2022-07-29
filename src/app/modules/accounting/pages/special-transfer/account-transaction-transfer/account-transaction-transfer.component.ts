@@ -193,10 +193,12 @@ export class AccountTransactionTransferComponent implements OnInit {
       MemNo: this.accountTransferTrnForm.value.MemberNoFrom,
       MemberStatus: 1, // this is for a logic check on backend, as it is going through FROM Data so this value is 1.
     };
+    this.spinner.show();
     this.transferService
       .FromMemAccTypeInfo(data)
       .pipe(first())
       .subscribe((x: any) => {
+        this.spinner.hide();
         console.log(x);
         if (!x.Success) {
           alert(x.Message);
@@ -218,6 +220,8 @@ export class AccountTransactionTransferComponent implements OnInit {
         } else {
           this.accountTransferTrnForm.controls['AccountNoFrom'].setValue(0);
         }
+      }),(err=>{
+        this.spinner.hide();
       });
   }
 
@@ -268,8 +272,8 @@ export class AccountTransactionTransferComponent implements OnInit {
     }
     let data = {
       FromAccNo: fvalue.AccountNoFrom,
-      ToMemType: fvalue.MemberNoTo,
-      ToMemNo: this.toMemType,
+      ToMemType: this.toMemType,
+      ToMemNo: fvalue.MemberNoTo,
       ToAccType: fvalue.AccountTypeTo,
       ToAccNo: fvalue.AccountNoTo,
       TransactionDate: fvalue.TransactionDate,
