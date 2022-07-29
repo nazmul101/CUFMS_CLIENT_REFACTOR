@@ -53,6 +53,8 @@ export class MemberDepositQueryComponent implements OnInit, OnDestroy {
   public PrintFOptFlag: any;
   VoucherNo: any;
   ManualAccNoFlag:boolean=false;
+  CorrAccNo:any;
+  CorrAccBalance:any;
 
   constructor(
     private fb: FormBuilder,
@@ -173,6 +175,9 @@ export class MemberDepositQueryComponent implements OnInit, OnDestroy {
       .GetDetailsByMember(fValue)
       .pipe(takeUntil(this.destroy$))
       .subscribe((data) => {
+        console.log("All Data====>>>>",data)
+        this.CorrAccNo=data.CorrAccDetails.CorrAccountNo;
+        this.CorrAccBalance=data.CorrAccDetails.CorrAccountBalance;
         this.spinner.hide();
         if (!data.Success) {
           this.depositQueryForm.controls['MemberNo'].setValue('');
@@ -369,6 +374,12 @@ export class MemberDepositQueryComponent implements OnInit, OnDestroy {
   }
 
   onCreate(): void {
+
+    if(this.CorrAccNo==null || this.CorrAccBalance==null)
+    {
+      alert('Insufficent Corr. A/C Balance');
+      return;
+    }
     if (this.depositQueryForm.invalid) {
       alert('Please fill all the required field!');
       return;
@@ -380,6 +391,7 @@ export class MemberDepositQueryComponent implements OnInit, OnDestroy {
       alert('Insufficent Corr. A/C Balance');
       return;
     }
+
 
     var fValue = this.getFormValue() as DepositQueryCreateModel;
     this.spinner.show();

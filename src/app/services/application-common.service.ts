@@ -14,6 +14,11 @@ import { IApplicationCommonModel, MemberBasicInfo } from '../Models/Common.model
     
     constructor(private httpClient: HttpClient) { }
   
+    public getAccListDetails(): Observable<MemberBasicInfo> {
+      return this.httpClient.get<MemberBasicInfo>(this.apiAction+"GetAccountTypeList");
+    }
+   
+
     public getMemberDetails(memNo:number): Observable<MemberBasicInfo> {
       return this.httpClient.get<MemberBasicInfo>(this.apiAction+"GetMemberDetails?memNo="+memNo);
     }

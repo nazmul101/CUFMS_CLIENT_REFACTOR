@@ -10,7 +10,7 @@ import { IdDescription } from 'src/app/interfaces/id-description';
 import { NgxSpinnerService } from 'ngx-spinner';
 import { ToastrService } from 'ngx-toastr';
 import { SelectListFilter } from 'src/app/filters/select-list-filter';
-import { takeUntil } from 'rxjs/operators';
+import { first, takeUntil } from 'rxjs/operators';
 import { ApplicationCommonService } from 'src/app/services/application-common.service';
 import {
   TransferBalanceViewModel,
@@ -81,6 +81,19 @@ export class AccountBalanceTransferComponent implements OnInit, OnDestroy {
       FromDescription: new FormControl('', [Validators.required]),
       ToDescription: new FormControl('', [Validators.required]),
     });
+    this.pageLoad();
+  }
+
+
+  public pageLoad()
+  {
+    this.commonService.getAccListDetails().pipe(first()).subscribe((data:any)=>
+    {
+      this.fromAccountTypeList = data.AccountTyeList;
+      this.toAccountTypeList=data.AccountTyeList;
+      console.log("AccData==>",this.fromAccountTypeList)
+    })
+
   }
 
   //enter key events
@@ -107,7 +120,7 @@ export class AccountBalanceTransferComponent implements OnInit, OnDestroy {
       .pipe(takeUntil(this.destroy$))
       .subscribe((sResponse) => {
         this.fromMemberDetails.Member = sResponse;
-        this.fromAccountTypeList = sResponse.AccountTyeList;
+       // this.fromAccountTypeList = sResponse.AccountTyeList;
       });
   }
 
@@ -135,7 +148,7 @@ export class AccountBalanceTransferComponent implements OnInit, OnDestroy {
       .pipe(takeUntil(this.destroy$))
       .subscribe((sResponse) => {
         this.toMemberDetails.Member = sResponse;
-        this.toAccountTypeList = sResponse.AccountTyeList;
+        //this.toAccountTypeList = sResponse.AccountTyeList;
       });
     document.getElementById(`ToAccountTypeId`).focus();
   }
