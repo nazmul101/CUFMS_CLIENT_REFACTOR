@@ -59,10 +59,12 @@ export class AllMemberInformationComponent implements OnInit {
   };
 
   memberSearch() {
+    this.spinner.show();
     if (
       this.allmeminfoForm.value.searchMember == '' ||
       this.allmeminfoForm.value.searchMember == 0
     ) {
+      this.spinner.hide();
       alert('Please Write Something For Search..');
       this.allmeminfoForm.controls['searchMember'].setValue('');
       return;
@@ -70,13 +72,16 @@ export class AllMemberInformationComponent implements OnInit {
     let value = this.allmeminfoForm.value.searchMember;
     if (Number(value)) {
       this.showDataList = this.dataList.filter((x) =>
-        x.MemNo.toString().startsWith(value)
+        x.MemNo.toString().includes(value) || x.MobileNo.toString().includes(value)
       );
     } else {
       value = value.toString().toLowerCase();
       this.showDataList = this.dataList.filter((x) =>
         x.MemName.toLowerCase().includes(value.toLowerCase())
+        ||x.MemFName.toLowerCase().includes(value.toLowerCase())
+        ||x.MemMName.toLowerCase().includes(value.toLowerCase())
       );
     }
+    this.spinner.hide();
   }
 }
