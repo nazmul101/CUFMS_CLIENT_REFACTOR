@@ -43,6 +43,7 @@ export class AccountTypeViewModel extends ShowHideAccountTypeField{
     ExpenseMode:string;
     ProcessFeeGLCodeLabel:string;
     ErrorMessage:string;
+    WeeklyModeList:IdDescription[];
 }
 
 export class AccountTypeDetailsModel{
