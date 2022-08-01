@@ -169,6 +169,9 @@ export class AccountOpeningMaintenanceComponent implements OnInit, OnDestroy {
       .subscribe((data) => {
         this.spinner.hide();
         this.accountViewModel = data;
+        setTimeout(() => {
+          document.getElementById(`MemberNo`).focus();
+        }, 100);
         this.AccTypeClass = this.accountViewModel.AccountClassId;
         setTimeout(() => {
           document.getElementById(`MemberNo`).focus();
