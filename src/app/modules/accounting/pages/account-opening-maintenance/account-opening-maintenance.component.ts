@@ -173,6 +173,9 @@ export class AccountOpeningMaintenanceComponent implements OnInit, OnDestroy {
           document.getElementById(`MemberNo`).focus();
         }, 100);
         this.AccTypeClass = this.accountViewModel.AccountClassId;
+        setTimeout(() => {
+          document.getElementById(`MemberNo`).focus();
+        }, 100);
         this.accountOpenForm.controls['DepositAmount'].setValue(
           data.DepositAmount.toLocaleString('en-US', {
             minimumFractionDigits: 2,

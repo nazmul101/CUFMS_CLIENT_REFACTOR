@@ -69,7 +69,7 @@ export class PaymentTransactionWithdrawalComponent
   PrintFlag: any;
   PrintFOptFlag: any;
   VoucherNo: any;
-  ManualAccNoFlag:boolean=false;
+  ManualAccNoFlag: boolean = false;
 
   public Transactions: FormArray;
   imageUrl: string = '';
@@ -191,9 +191,8 @@ export class PaymentTransactionWithdrawalComponent
       .GetInputHelp()
       .pipe(takeUntil(this.destroy$))
       .subscribe((data) => {
-        if(data.ManualAccNo===1)
-        {
-          this.ManualAccNoFlag=true;
+        if (data.ManualAccNo === 1) {
+          this.ManualAccNoFlag = true;
         }
         this.viewData = data;
         console.log('Flag Value All--->', this.viewData);
@@ -211,7 +210,7 @@ export class PaymentTransactionWithdrawalComponent
     ).setAccountType(value);
 
     var fValue = this.paymentWithdrawalForm.value;
-    this.cService.AccTypeCode = value?value:'0';
+    this.cService.AccTypeCode = value ? value : '0';
     this.pService
       .OnAccountTypeChange(fValue)
       .pipe(takeUntil(this.destroy$))
@@ -255,20 +254,20 @@ export class PaymentTransactionWithdrawalComponent
   }
 
   onTransactionTypeChange(value: number): void {
-    console.log("I am calling")
-    var AccNo=this.detailsData.AccountNo.toString();
-    console.log("CheckkingAccNo==>",AccNo)
+    console.log('I am calling');
+    var AccNo = this.detailsData.AccountNo.toString();
+    console.log('CheckkingAccNo==>', AccNo);
 
-
-    this.pService.GetCorrAccNo(AccNo).pipe().subscribe((data:any)=>
-    {
-      console.log("Checkking==>",data)
-      if(data.Message!=null)
-      {
-        alert(data.Message)
-        return;
-      }
-    })
+    this.pService
+      .GetCorrAccNo(AccNo)
+      .pipe()
+      .subscribe((data: any) => {
+        console.log('Checkking==>', data);
+        if (data.Message != null) {
+          alert(data.Message);
+          return;
+        }
+      });
 
     new PaymentWithdrawalEventService(
       this.paymentWithdrawalForm,
@@ -340,23 +339,23 @@ export class PaymentTransactionWithdrawalComponent
     return;
   }
 
-  onMemberChange(): void {
+  async onMemberChange() {
     this.spinner.show();
     var fValue = this.paymentWithdrawalForm.value;
     this.viewData.AccountTypeId = fValue.AccountTypeId;
     this.viewData.MemberNo = fValue.MemberNo;
-    this.pService
+    await this.pService
       .GetDetailsByMember(this.viewData)
       .pipe(takeUntil(this.destroy$))
-      .subscribe((data) => {
-        this.spinner.hide();
+      .toPromise()
+      .then((data) => {
         if (!data.Success) {
+          this.spinner.hide();
           alert(data.Message);
           this.paymentWithdrawalForm.controls['MemberNo'].setValue('');
           return;
         }
         this.detailsData = data;
-        this.ViewImage();
         this.LoanDefaulterList = data.LoanDefaulterList ?? [];
         this.paymentWithdrawalForm.controls['OldAccountNo'].setValue(
           data.OldAccountNo
@@ -365,14 +364,21 @@ export class PaymentTransactionWithdrawalComponent
           data.AccountNo
         );
         document.getElementById(`TransactionTypeCode`).focus();
-        this.cService.AccNo = this.detailsData?.AccountNo?this.detailsData?.AccountNo:'0';
-        this.cService.OldAccNO = this.detailsData?.OldAccountNo?this.detailsData?.OldAccountNo:'0';
-        this.cService.MemType = this.detailsData?.MemType?this.detailsData?.MemType:'0';
-        this.cService.MemNo = fValue.MemberNo?fValue.MemberNo:'0';
+        this.cService.AccNo = this.detailsData?.AccountNo
+          ? this.detailsData?.AccountNo
+          : '0';
+        this.cService.OldAccNO = this.detailsData?.OldAccountNo
+          ? this.detailsData?.OldAccountNo
+          : '0';
+        this.cService.MemType = this.detailsData?.MemType
+          ? this.detailsData?.MemType
+          : '0';
+        this.cService.MemNo = fValue.MemberNo ? fValue.MemberNo : '0';
       });
-    this.TrnHistory();
+    await this.TrnHistory();
+    this.ViewImage();
   }
-  onMemberEnterChange(e: KeyboardEvent) {
+  async onMemberEnterChange(e: KeyboardEvent) {
     if (e.keyCode != 13) return;
     if (!this.paymentWithdrawalForm.value.MemberNo) {
       document.getElementById(`MemberNo`).focus();
@@ -380,7 +386,7 @@ export class PaymentTransactionWithdrawalComponent
     }
   }
 
-  TrnHistory(): void {
+  async TrnHistory() {
     this.spinner.show();
     let data = new MemberChangeMode();
     data.AccType = this.paymentWithdrawalForm.value.AccountTypeCode;
