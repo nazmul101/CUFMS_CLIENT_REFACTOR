@@ -166,6 +166,9 @@ export class MemberDepositQueryComponent implements OnInit, OnDestroy {
       document.getElementById(`MemberNo`).focus();
       return;
     }
+    else{
+      document.getElementById(`VoucherNo`).focus();
+    }
   }
   onMemberChange(): void {
     this.spinner.show();

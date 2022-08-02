@@ -233,9 +233,19 @@ export class EncashmentComponent implements OnInit {
 
   onEnterOldAccHandler(e: KeyboardEvent) {
     if (e.keyCode != 13) return;
-    document.getElementById(`ManualAccountNo`).focus();
-    return;
+    if (!this.EncashmentForm.controls['OldAccountNo'].value) {
+      document.getElementById(`MemberNo`).focus();
+      return;
+    } else {
+      document.getElementById(`VoucherNo`).focus();
+    }
   }
+
+  // onEnterOldAccHandler(e: KeyboardEvent) {
+  //   if (e.keyCode != 13) return;
+  //   document.getElementById(`ManualAccountNo`).focus();
+  //   return;
+  // }
 
   onEnterManualAccHandler(e: KeyboardEvent) {
     if (e.keyCode != 13) return;

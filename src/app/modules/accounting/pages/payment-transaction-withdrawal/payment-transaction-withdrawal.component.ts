@@ -46,14 +46,12 @@ import { ChequeIssueServiceService } from '../../services/cheque-issue-service.s
   styleUrls: ['./payment-transaction-withdrawal.component.css'],
 })
 export class PaymentTransactionWithdrawalComponent
-  implements OnInit, OnDestroy
-{
+  implements OnInit, OnDestroy {
   paymentWithdrawalForm: FormGroup;
   module: string = '1';
   private destroy$: Subject<void> = new Subject<void>();
 
-  public viewData: WithdrawalInputHelpViewModel =
-    new WithdrawalInputHelpViewModel();
+  public viewData: WithdrawalInputHelpViewModel = new WithdrawalInputHelpViewModel();
   public detailsData: IAccountDetails;
   public accountViewModel: WithdrawAccountViewModel;
   private reportModel: ReportCommonModel = new ReportCommonModel();
@@ -327,11 +325,21 @@ export class PaymentTransactionWithdrawalComponent
         this.TrnHistory();
       });
   }
+
   onEnterOldAccHandler(e: KeyboardEvent) {
     if (e.keyCode != 13) return;
-    document.getElementById(`ManualAccountNo`).focus();
-    return;
+    if (!this.paymentWithdrawalForm.controls['OldAccountNo'].value) {
+      document.getElementById(`MemberNo`).focus();
+      return;
+    } else {
+      document.getElementById(`TransactionTypeCode`).focus();
+    }
   }
+  // onEnterOldAccHandler(e: KeyboardEvent) {
+  //   if (e.keyCode != 13) return;
+  //   document.getElementById(`ManualAccountNo`).focus();
+  //   return;
+  // }
 
   onEnterManualAccHandler(e: KeyboardEvent) {
     if (e.keyCode != 13) return;

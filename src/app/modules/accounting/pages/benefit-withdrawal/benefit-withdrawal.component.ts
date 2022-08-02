@@ -45,10 +45,8 @@ export class BenefitWithdrawalComponent implements OnInit, OnDestroy {
   UserData: UserInfo;
   interestWithdrawalForm: FormGroup;
   private destroy$: Subject<void> = new Subject<void>();
-  public inputHelpData: InterestWithdrawInputHelp =
-    new InterestWithdrawInputHelp();
-  public detailsData: InterestWithdrawDataModel =
-    new InterestWithdrawDataModel();
+  public inputHelpData: InterestWithdrawInputHelp = new InterestWithdrawInputHelp();
+  public detailsData: InterestWithdrawDataModel = new InterestWithdrawDataModel();
   private reportModel: ReportCommonModel = new ReportCommonModel();
   public accountViewModel: InterestAccountViewModel;
   public accountDetailsData: IInterestAccountDetails;
@@ -61,7 +59,7 @@ export class BenefitWithdrawalComponent implements OnInit, OnDestroy {
   PrintFlag: any;
   PrintFOptionFlag: any;
   VoucherNo: any;
-  ManualAccNoFlag:boolean=false;
+  ManualAccNoFlag: boolean = false;
 
   constructor(
     private fb: FormBuilder,
@@ -152,10 +150,9 @@ export class BenefitWithdrawalComponent implements OnInit, OnDestroy {
       .GetInputHelp()
       .pipe(takeUntil(this.destroy$))
       .subscribe((data) => {
-        console.log("AllData===>",data)
-        if(data.ManualAccNo==1)
-        {
-          this.ManualAccNoFlag=true;
+        console.log('AllData===>', data);
+        if (data.ManualAccNo == 1) {
+          this.ManualAccNoFlag = true;
         }
         this.inputHelpData = data;
         this.PrintFlag = this.inputHelpData.PrintFlag;
@@ -251,9 +248,19 @@ export class BenefitWithdrawalComponent implements OnInit, OnDestroy {
 
   onEnterOldAccHandler(e: KeyboardEvent) {
     if (e.keyCode != 13) return;
-    document.getElementById(`ManualAccountNo`).focus();
-    return;
+    if (!this.interestWithdrawalForm.controls['OldAccountNo'].value) {
+      document.getElementById(`MemberNo`).focus();
+      return;
+    } else {
+      document.getElementById(`VoucherNo`).focus();
+    }
   }
+
+  // onEnterOldAccHandler(e: KeyboardEvent) {
+  //   if (e.keyCode != 13) return;
+  //   document.getElementById(`ManualAccountNo`).focus();
+  //   return;
+  // }
 
   onEnterManualAccHandler(e: KeyboardEvent) {
     if (e.keyCode != 13) return;
@@ -262,7 +269,7 @@ export class BenefitWithdrawalComponent implements OnInit, OnDestroy {
   }
 
   onMemberChange(): void {
-    if(this.interestWithdrawalForm.value.AccountTypeCode == ''){
+    if (this.interestWithdrawalForm.value.AccountTypeCode == '') {
       alert('Please Input Account Type');
       this.interestWithdrawalForm.controls['MemberNo'].setValue('');
       return;
@@ -360,7 +367,7 @@ export class BenefitWithdrawalComponent implements OnInit, OnDestroy {
       item != null ? item.Id.toString() : ''
     );
 
-    console.log("Alll Details===>",this.detailsData)
+    console.log('Alll Details===>', this.detailsData);
     var fValue = this.getFormValue();
     fValue.MemRegNo = this.detailsData.MemRegNo;
     fValue.MemSubRegNo = this.detailsData.MemSubRegNo;
