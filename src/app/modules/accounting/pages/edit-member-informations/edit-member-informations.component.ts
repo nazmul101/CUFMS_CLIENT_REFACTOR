@@ -21,6 +21,7 @@ import { getCommonData } from 'src/app/selector/user.selectors';
 import { IApplicationCommonModel } from 'src/app/Models/Common.model';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { AllMemberInformationComponent } from 'src/app/pages/public/all-member-information/all-member-information.component';
+import { ReportCommonService } from 'src/app/services/report-common.service';
 @Component({
   selector: 'app-edit-member-informations',
   templateUrl: './edit-member-informations.component.html',
@@ -43,7 +44,12 @@ export class EditMemberInformationsComponent implements OnInit {
   tabularData: boolean = false;
   toogle: boolean = false;
   memInfo: any;
+  storefDate: any;
+  storetDate: any;
   CommonData: IApplicationCommonModel;
+  applicationDate:any;
+  storeAppDate:any;
+  
   constructor(
     private accountingService: AccountingService,
     private applicationService: MemberApplicationService,
@@ -51,6 +57,7 @@ export class EditMemberInformationsComponent implements OnInit {
     public datepipe: DatePipe,
     private spinner: NgxSpinnerService,
     private toaster: ToastrService,
+    private aService: ReportCommonService,
     private editAccountService: EditLoanAccountService,
     private store: Store,
     private modalService: NgbModal
@@ -68,10 +75,13 @@ export class EditMemberInformationsComponent implements OnInit {
       .pipe(takeUntil(this.destroy$))
       .subscribe((data) => {
         this.inputHelpData = data;
+        this.applicationDate=data.ApplicationDate;
         console.log('This is InputData', this.inputHelpData);
         this.editMemberInformationsForm.controls['MemApplicationDate'].setValue(
           data.ApplicationDate
         );
+        console.log("AlllData:::->",data)
+        this.storefDate = data.ApplicationDate;
         this.spinner.hide();
       });
     this.store
@@ -813,4 +823,45 @@ export class EditMemberInformationsComponent implements OnInit {
       }
     });
   }
+
+
+  public ChangeDate()
+  {
+
+  }
+
+
+        // Date change event
+        applicationDateChange() {
+          var fv = this.editMemberInformationsForm.value;
+          var value = this.datepipe.transform(fv.MemApplicationDate, 'dd-MM-yyyy');
+          var formatedValue = this.aService.convertDateToString(value);
+          this.editMemberInformationsForm.value.MemApplicationDate = formatedValue;
+          this.storefDate = formatedValue;
+
+
+          var value2 = this.datepipe.transform(this.applicationDate, 'dd-MM-yyyy');
+          var formatedValue2 = this.aService.convertDateToString(value2);
+          this.applicationDate = formatedValue2;
+          this.storeAppDate = this.applicationDate;
+          console.log(this.editMemberInformationsForm.value);
+
+          if(this.storefDate > this.applicationDate)
+          {
+            alert("Invallid Future Date!!!")
+            this.editMemberInformationsForm.controls['MemApplicationDate'].setValue(this.applicationDate);
+          }
+          
+        }
+
+
+        // applicationDateChange2() {
+        //   var fv = this.editMemberInformationsForm.value;
+        //   var value = this.datepipe.transform(fv.IssueToDate, 'dd-MM-yyyy');
+        //   var formatedValue = this.aService.convertDateToString(value);
+        //   this.editMemberInformationsForm.value.IssueToDate = formatedValue;
+        //   this.storetDate = formatedValue;
+        //   console.log(this.editMemberInformationsForm.value);
+        //   console.log(this.storetDate);
+        // }
 }
