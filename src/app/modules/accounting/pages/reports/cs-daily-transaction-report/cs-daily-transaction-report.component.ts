@@ -1073,25 +1073,7 @@ export class CsDailyTransactionReportComponent implements OnInit, OnDestroy {
     window.open(iFramePath,"_blank");
   };
 
-    // Date change event
-    // applicationDateChange() {
-    //   var value = this.datepipe.transform(this.LoanDisbursementForm.value.IssueFromDate, 'dd-MM-yyyy');
-    //   var formatedValue = this.aService.convertDateToString(value);
-    //   this.LoanDisbursementForm.value.IssueFromDate = formatedValue;
-    //   var value = this.datepipe.transform(this.LoanDisbursementForm.value.IssueToDate, 'dd-MM-yyyy');
-    //   this.LoanDisbursementForm.value.IssueToDate = this.aService.convertDateToString(value);
-    //   console.log("this is formated from date", formatedValue)
-    //   console.log("fvalue", this.LoanDisbursementForm.value)
-    // }
-    // applicationDateChange2() {
-    //   var value = this.datepipe.transform(this.LoanDisbursementForm.value.IssueToDate, 'dd-MM-yyyy');
-    //   var formatedValue = this.aService.convertDateToString(value);
-    //   this.LoanDisbursementForm.value.IssueToDate = formatedValue;
-    //   var value = this.datepipe.transform(this.LoanDisbursementForm.value.IssueFromDate, 'dd-MM-yyyy');
-    //   this.LoanDisbursementForm.value.IssueFromDate = this.aService.convertDateToString(value);
-    //   console.log("this is formated to date", formatedValue)
-    //   console.log("fvalue", this.LoanDisbursementForm.value)
-    // }
+
 
       // Date change event
   applicationDateChange() {
