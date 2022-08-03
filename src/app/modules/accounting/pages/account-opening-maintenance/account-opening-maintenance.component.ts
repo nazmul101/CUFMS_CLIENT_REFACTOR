@@ -515,6 +515,9 @@ export class AccountOpeningMaintenanceComponent implements OnInit, OnDestroy {
         this.slabDetails = data;
         if (data.Success) {
           console.log('data', data);
+          this.accountOpenForm.controls['InterestBenefits'].setValue(
+            data.InterestBenefits
+          );
           this.accountOpenForm.controls['MaturityDate'].setValue(
             data.MaturityDate
           );
@@ -527,9 +530,6 @@ export class AccountOpeningMaintenanceComponent implements OnInit, OnDestroy {
             data.MaturedAmount.toLocaleString('en-US', {
               minimumFractionDigits: 2,
             })
-          );
-          this.accountOpenForm.controls['InterestBenefits'].setValue(
-            data.InterestBenefits
           );
         } else {
           alert(data.Message);

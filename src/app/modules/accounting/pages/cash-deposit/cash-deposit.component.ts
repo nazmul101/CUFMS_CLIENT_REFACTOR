@@ -68,7 +68,7 @@ export class CashDepositComponent implements OnInit, OnDestroy {
   token: any;
   ReportDDLName: any;
   tokenDesc: any;
-  ManualAccFlag:boolean=false;
+  ManualAccFlag: boolean = false;
 
   constructor(
     private fb: FormBuilder,
@@ -166,9 +166,8 @@ export class CashDepositComponent implements OnInit, OnDestroy {
       .pipe(takeUntil(this.destroy$))
       .subscribe((data) => {
         console.log('AlllData:', data);
-        if(data.ManualAccNo==1)
-        {
-          this.ManualAccFlag=true;
+        if (data.ManualAccNo == 1) {
+          this.ManualAccFlag = true;
         }
         this.inputHelpData = data;
 
@@ -379,9 +378,19 @@ export class CashDepositComponent implements OnInit, OnDestroy {
 
   onEnterOldAccHandler(e: KeyboardEvent) {
     if (e.keyCode != 13) return;
-    document.getElementById(`MemberNo`).focus();
-    return;
+    if (!this.cashDepositForm.controls['OldAccountNo'].value) {
+      document.getElementById(`MemberNo`).focus();
+      return;
+    } else {
+      document.getElementById(`VoucherNo`).focus();
+    }
   }
+
+  // onEnterOldAccHandler(e: KeyboardEvent) {
+  //   if (e.keyCode != 13) return;
+  //   document.getElementById(`MemberNo`).focus();
+  //   return;
+  // }
   onOldAccNoChange(): void {
     var data = {
       OldMemNo: +this.cashDepositForm.controls['OldAccountNo'].value,
@@ -481,7 +490,7 @@ export class CashDepositComponent implements OnInit, OnDestroy {
     console.log('X Value===>', x);
 
     var item = x.value as ICashDepositTransactionModel;
-    if(item.GLAccNo ==0) {
+    if (item.GLAccNo == 0) {
       document.getElementById(`amount_received`).focus();
       return;
     }
@@ -527,7 +536,6 @@ export class CashDepositComponent implements OnInit, OnDestroy {
         alert('This GL Code is already added.');
         return;
       }
-
     }
     this.detailsData.DepositTransactions[i].Selected = true;
     this.detailsData.DepositTransactions[i].GLAccNo = item.GLAccNo;
@@ -564,12 +572,12 @@ export class CashDepositComponent implements OnInit, OnDestroy {
         //this.getAccountDetails(this.detailsData.DepositTransactions[i].AccNo);
         setTimeout(() => document.getElementById(`TrnAmount${i}`).focus(), 100);
       });
-      this.detailsData.AccountGroupList = this.detailsData.AccountGroupList;
+    this.detailsData.AccountGroupList = this.detailsData.AccountGroupList;
   }
 
-  private setAccountDetails(accDetails: ICashDepositAccountDetails)
-  {this.accountDetailsData = accDetails;
-        console.log("AccAtyClass",this.accountDetailsData.AccAtyClass);
+  private setAccountDetails(accDetails: ICashDepositAccountDetails) {
+    this.accountDetailsData = accDetails;
+    console.log('AccAtyClass', this.accountDetailsData.AccAtyClass);
     if (this.accountDetailsData.AccAtyClass == 1) {
       this.atyclass1 = true;
       this.atyclass3 = false;
@@ -589,9 +597,7 @@ export class CashDepositComponent implements OnInit, OnDestroy {
       this.atyclass2 = false;
       this.atyclass3 = false;
       this.atyclass4 = true;
-
     }
-
   }
   onGLAccNoEnterHandler(e: KeyboardEvent, i: number, x: FormGroup): void {
     if (e.keyCode != 13) return;
