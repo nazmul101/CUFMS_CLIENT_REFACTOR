@@ -43,6 +43,7 @@ export class AddNomineeComponent implements OnInit {
   memNo: any;
   patchAdd: any;
   check: any;
+  sumOfPercentage:any;
 
   constructor(
     private route: ActivatedRoute,
@@ -61,14 +62,13 @@ export class AddNomineeComponent implements OnInit {
 
   ngOnInit(): void {
     this.initializeForm();
-    this.getNomineeList();
     // var NewMemNo = this.approveMemberApplicationService.NewMemNo;
     this.applicationService
       .getInputHelp()
       .pipe(takeUntil(this.destroy$))
       .subscribe((data) => {
         this.inputHelpData = data;
-        console.log('this is value of line 63', data);
+        console.log('this is value of line 63==>', data);
       });
     this.memNo = this.approveMemberApplicationService.NewMemNo;
     this.check = this.accountOpenService.checkTemp;
@@ -95,6 +95,7 @@ export class AddNomineeComponent implements OnInit {
       SharePer: new FormControl('', [Validators.required]),
       Relation: new FormControl('', [Validators.required]),
     });
+    this.getNomineeList();
   }
 
   onPreVillage(value: number): any {
@@ -178,7 +179,9 @@ export class AddNomineeComponent implements OnInit {
           (x: any) => {
             this.spinner.hide();
             this.nomineeList = x;
+            console.log('NomineeList222',x.item.SharePer);
             console.log('NomineeList', this.nomineeList);
+            
           },
           (err) => {
             this.spinner.hide();
@@ -194,13 +197,20 @@ export class AddNomineeComponent implements OnInit {
     };
     this.spinner.show();
     this.approveMemberApplicationService
-      .getNomineeInfoTemp(data)
+      .getNomineePageLoadInfoTemp(data)
       .pipe(first())
       .subscribe(
         (x: any) => {
           this.spinner.hide();
           this.nomineeList = x;
           console.log('NomineeList', this.nomineeList);
+          console.log('NomineeList222', this.nomineeList[0].SharePer);
+          let listLength=this.nomineeList.length;
+           this.sumOfPercentage=0;
+          for(let i=0;i<listLength;i++)
+          {
+            this.sumOfPercentage+=this.nomineeList[i].SharePer;
+          }
         },
         (err) => {
           this.spinner.hide();
@@ -257,6 +267,12 @@ export class AddNomineeComponent implements OnInit {
         n.Relation = this.nomineeForm.value.Relation;
         n.Id = this.nomineeForm.value.Id;
         this.spinner.show();
+        let listLength=this.nomineeList.length;
+        this.sumOfPercentage=0;
+       for(let i=0;i<listLength;i++)
+       {
+         this.sumOfPercentage+=this.nomineeList[i].SharePer;
+       }
         this.approveMemberApplicationService
           .updateNomineeInfo(n)
           .pipe(first())
@@ -280,6 +296,7 @@ export class AddNomineeComponent implements OnInit {
   };
 
   updateNomineeeeTemp = () => {
+    console.log("Hello TemUpdate Page!!!")
     if (confirm('Are you sure you want Update nominee information??')) {
       console.log('Updated');
       var n = new NomineeDataModel();
@@ -298,6 +315,12 @@ export class AddNomineeComponent implements OnInit {
       n.Relation = this.nomineeForm.value.Relation;
       n.Id = this.nomineeForm.value.Id;
       this.spinner.show();
+
+      if(this.nomineeForm.value.SharePer=='' )
+      {
+        alert("Please Fillup Share Percentage!!!")
+        return
+      }
       this.approveMemberApplicationService
         .updateNomineeInfoTemp(n)
         .pipe(first())
@@ -320,7 +343,7 @@ export class AddNomineeComponent implements OnInit {
   };
 
   saveNomineeTemp = () => {
-    alert('hi');
+    
     console.log('this is temp nominee');
     var n = new NomineeDataModel();
     n.AccNo = this.accountOpenService.AccNo;
@@ -337,6 +360,11 @@ export class AddNomineeComponent implements OnInit {
     n.SharePer = this.nomineeForm.value.SharePer;
     n.Relation = this.nomineeForm.value.Relation;
     this.spinner.show();
+    if(this.sumOfPercentage>=100)
+    {
+      alert("Share Percentage should not over 100%")
+      return
+    }
     this.approveMemberApplicationService
       .nomineeAddTemp(n)
       .pipe(first())
@@ -402,7 +430,7 @@ export class AddNomineeComponent implements OnInit {
       var Id = this.nomineeForm.value.Id;
       this.spinner.show();
       this.approveMemberApplicationService
-        .deleteNomineeInfoTemp(Id)
+        .deleteNomineeInfo(Id)
         .pipe(first())
         .subscribe(
           (x: any[]) => {
