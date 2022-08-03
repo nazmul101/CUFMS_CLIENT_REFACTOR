@@ -76,6 +76,13 @@ export class ApproveMemberApplicationService {
   public getNomineeInfoTemp(body) {
     return this.httpClient.post(createUrl(`Accounting/MemberApplicationApprove/GetNomineeListTemp`),body);
   }
+
+  public getNomineePageLoadInfoTemp(body) {
+    return this.httpClient.post(createUrl(`Accounting/MemberApplicationApprove/GetNomineeList`),body);
+  }
+
+
+  
   public updateNomineeInfo(body){
     return this.httpClient.post(createUrl(`Accounting/MemberApplicationApprove/NomineeUpdate`), body);
   }
