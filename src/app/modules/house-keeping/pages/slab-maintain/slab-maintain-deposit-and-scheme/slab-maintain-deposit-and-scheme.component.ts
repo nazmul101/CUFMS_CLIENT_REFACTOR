@@ -218,7 +218,7 @@ export class SlabMaintainDepositAndSchemeComponent implements OnInit {
       );
       this.SlabMaintainLoanForm.controls['PensionInterestRate'].enable();
 
-      this.SlabMaintainLoanForm.controls['SlabFlag'].disable();
+      this.SlabMaintainLoanForm.controls['SlabFlag'].enable();
       this.SlabMaintainLoanForm.controls['PensionRecord'].enable();
       this.SlabMaintainLoanForm.controls['PeriodMonth'].enable();
       this.SlabMaintainLoanForm.controls['BenefitAmount'].enable();
