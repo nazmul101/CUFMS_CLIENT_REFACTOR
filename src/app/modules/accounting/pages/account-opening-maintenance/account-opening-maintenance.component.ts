@@ -287,6 +287,10 @@ export class AccountOpeningMaintenanceComponent implements OnInit, OnDestroy {
   };
 
   changeDepositAmountHandler = (e) => {
+    console.log(
+      'This is AccountClassId ',
+      this.accountViewModel.AccountClassId
+    );
     if (this.accountViewModel.AccountClassId == 1) {
       let DepositValidationData = {
         AccTypeClass: this.accountViewModel.AccountClassId,
@@ -301,6 +305,7 @@ export class AccountOpeningMaintenanceComponent implements OnInit, OnDestroy {
         .OnDepositAmountChange(DepositValidationData)
         .pipe(takeUntil(this.destroy$))
         .subscribe((data) => {
+          console.log('This is data after amount change ', data);
           this.spinner.hide();
         });
     } else if (this.accountViewModel.AccountClassId != 1) {
@@ -318,6 +323,8 @@ export class AccountOpeningMaintenanceComponent implements OnInit, OnDestroy {
         .OnDepositAmountChange(DepositValidationData)
         .pipe(takeUntil(this.destroy$))
         .subscribe((data) => {
+          console.log('This is data after amount change ', data);
+
           this.spinner.hide();
           if (!data.Success) {
             alert(data.Message);
@@ -337,7 +344,7 @@ export class AccountOpeningMaintenanceComponent implements OnInit, OnDestroy {
           );
           this.accountOpenForm.controls['Period'].setValue(data.Period);
           this.accountOpenForm.controls['DepositAmount'].setValue(
-            this.accountOpenForm.value.DepositAmount.toLocaleString('en-US', {
+            data.DepositAmount.toLocaleString('en-US', {
               minimumFractionDigits: 2,
             })
           );
@@ -349,11 +356,18 @@ export class AccountOpeningMaintenanceComponent implements OnInit, OnDestroy {
   };
   changeDepositAmountEnterHandler(e: KeyboardEvent) {
     if (e.keyCode != 13) return;
-    this.accountOpenForm.controls['DepositAmount'].setValue(
-      this.accountOpenForm.value.DepositAmount.toLocaleString('en-US', {
-        minimumFractionDigits: 2,
-      })
-    );
+    // setTimeout(() => {
+    //   this.accountOpenForm.controls['DepositAmount'].setValue(
+    //     this.accountOpenForm.value.DepositAmount.toLocaleString('en-US', {
+    //       minimumFractionDigits: 2,
+    //     })
+    //   );
+    // }, 1000);
+    // this.accountOpenForm.controls['DepositAmount'].setValue(
+    //   this.accountOpenForm.value.DepositAmount.toLocaleString('en-US', {
+    //     minimumFractionDigits: 2,
+    //   })
+    // );
     if (this.accountViewModel.ShowWithdrawalAC) {
       document.getElementById(`withdrawal`).focus();
     } else if (this.accountViewModel.ShowPeriod) {
