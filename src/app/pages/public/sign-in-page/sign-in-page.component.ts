@@ -12,7 +12,7 @@ import { AuthenticationService } from '../../../services/authentication.service'
 export class SignInPageComponent implements OnInit {
   returnUrl: string;
   greetings: string;
-  currentYear:any;
+  currentYear: any;
 
   constructor(
     private route: ActivatedRoute,
@@ -24,25 +24,27 @@ export class SignInPageComponent implements OnInit {
   LoginID: string;
   Password: string;
   ngOnInit(): void {
-
     this.authenticationService.Logout();
     localStorage.clear();
     this.returnUrl = this.route.snapshot.queryParams['returnUrl'] || '/';
     var day = new Date();
     var hr = day.getHours();
     if (hr >= 0 && hr < 12) {
-        this.greetings = "Good Morning!";
+      this.greetings = 'Good Morning!';
     } else if (hr == 12) {
-      this.greetings = "Good Noon!";
+      this.greetings = 'Good Noon!';
     } else if (hr >= 12 && hr <= 17) {
-      this.greetings = "Good Afternoon!";
+      this.greetings = 'Good Afternoon!';
     } else {
-      this.greetings = "Good Evening!";
+      this.greetings = 'Good Evening!';
     }
     const value = new Date().getFullYear();
     this.currentYear = value;
-  
-      
+  }
+
+  onEnterUsernameHandler(e: KeyboardEvent) {
+    if (e.keyCode != 13) return;
+    document.getElementById(`password`).focus();
   }
 
   submitSignIn = () => {
@@ -69,7 +71,6 @@ export class SignInPageComponent implements OnInit {
         this.authenticationService.SetTokenToStorage(x.token);
         this.toastr.success('Authentication Successful !', 'Success');
         this.router.navigate([this.returnUrl]);
-        
       },
       (err) => {
         this.toastr.error('Wrong username or password !', 'Warning');

@@ -16,8 +16,10 @@
           placeholder="Username"
           name="LoginID"
           [(ngModel)]="LoginID"
+          (keydown)="onEnterUsernameHandler($event)"
         />
         <input
+          id="password"
           type="password"
           placeholder="Password"
           name="Password"

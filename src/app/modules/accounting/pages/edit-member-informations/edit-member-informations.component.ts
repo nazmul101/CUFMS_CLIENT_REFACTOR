@@ -871,6 +871,10 @@ export class EditMemberInformationsComponent implements OnInit {
           this.storeAppDate = this.applicationDate;
           console.log(this.editMemberInformationsForm.value);
 
+          console.log("This is inputed date :",this.storefDate);
+
+          console.log("This is process date :",this.applicationDate);
+
           if(this.storefDate > this.applicationDate)
           {
             alert("Invallid Future Date!!!")
