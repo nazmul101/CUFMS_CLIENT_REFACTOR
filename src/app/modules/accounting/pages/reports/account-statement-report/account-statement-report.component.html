@@ -61,7 +61,7 @@
 
       <div class="col-md-3">
         <input
-          (focusout)="onChangeMemNo($event)"
+          (change)="onChangeMemNo($event)"
           type="text"
           class="form-control"
           id="MemNo"
@@ -187,9 +187,9 @@
     </div>
 
     <div class="form-group row">
-      <label for="blankCheckbox" class="col-sm-3 col-form-label"
-        >{{showPenaltyText}}</label
-      >
+      <label for="blankCheckbox" class="col-sm-3 col-form-label">{{
+        showPenaltyText
+      }}</label>
       <div class="col-md-3">
         <input
           class="form-check-input position-static ml-1 checkbox"
@@ -201,7 +201,12 @@
     </div>
 
     <div class="form-group row col-md-6 mx-auto">
-      <button  type="button" id="preview" class="btn btn-success" (click)="getReportToken()">
+      <button
+        type="button"
+        id="preview"
+        class="btn btn-success"
+        (click)="getReportToken()"
+      >
         Preview/Print
       </button>
     </div>

@@ -431,11 +431,16 @@ export class CashDepositComponent implements OnInit, OnDestroy {
   }
   onEnterAccTypeHandler(e: KeyboardEvent) {
     if (e.keyCode != 13) return;
-    if (!this.cashDepositForm.controls['AccountTypeCode'].value) {
+    if (
+      !this.cashDepositForm.controls['AccountTypeCode'].value &&
+      this.inputHelpData.ShowOldAccNo
+    ) {
       document.getElementById(`OldAccountNo`).focus();
       return;
-    } else {
+    } else if (this.inputHelpData.ShowOldAccNo) {
       document.getElementById(`OldAccountNo`).focus();
+    } else {
+      document.getElementById(`MemberNo`).focus();
     }
   }
 
