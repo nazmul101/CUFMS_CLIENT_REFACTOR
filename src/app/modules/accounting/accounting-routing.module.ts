@@ -748,6 +748,11 @@ const routes: Routes = [
     component: AutoAccountOpenMemberInformationComponent
     ,
   },
+  {
+    path: 'member-loan-performance-report',
+    component: MemberLoanPerformanceReportComponent
+    ,
+  }, 
 
   
 ];

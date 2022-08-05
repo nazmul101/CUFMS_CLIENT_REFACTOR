@@ -261,7 +261,7 @@ export class PaymentTransactionWithdrawalComponent
       .pipe()
       .subscribe((data: any) => {
         console.log('Checkking==>', data);
-        if (data.Message != null) {
+        if (data.Message != null && value != 1 && value != 47 && value != 48) {
           alert(data.Message);
           return;
         }

@@ -1147,7 +1147,7 @@
                   (focusout)="getMemInformation()"
                 />
               </div>
-              <label *ngFor="let item of memInfoList">{{ item.MemName }}</label>
+              <label  formControlName="RelationMemberName" *ngFor="let item of memInfoList">{{ item.MemName }}</label>
               <!-- <label *ngFor="let item of memInfoList">{{ item.MemType }}</label> -->
             </div>
 

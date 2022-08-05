@@ -161,6 +161,7 @@ export class EditMemberInformationsComponent implements OnInit {
       FatherNameBang: new FormControl(''),
       MotherNameBang: new FormControl(''),
       SpouseNameBang: new FormControl(''),
+      RelationMemberName:new FormControl('')
     });
   }
 
@@ -638,6 +639,28 @@ export class EditMemberInformationsComponent implements OnInit {
       return;
     }
     this.spinner.show();
+    if(this.editMemberInformationsForm.value.RelationMemberNo=='')
+    {
+      this.editMemberInformationsForm.controls[
+        'RelationMemberNo'
+      ].setValue('');
+      this.editMemberInformationsForm.controls[
+        'RelationMemberName'
+      ].setValue('');
+      this.spinner.hide();
+      return;
+
+    }
+    if(this.editMemberInformationsForm.value.RelationMemberNo=='')
+    {
+      this.editMemberInformationsForm.controls[
+        'RelationMemberNo'
+      ].setValue('');
+      this.editMemberInformationsForm.controls[
+        'RelationMemberName'
+      ].setValue('');
+      return;
+    }
     this.accountingService
       .GetMemInformation(this.editMemberInformationsForm.value.RelationMemberNo)
       .pipe(first())
@@ -652,6 +675,8 @@ export class EditMemberInformationsComponent implements OnInit {
             this.editMemberInformationsForm.controls[
               'RelationMemberNo'
             ].setValue('');
+
+
           }
         },
         (err) => {
@@ -845,6 +870,10 @@ export class EditMemberInformationsComponent implements OnInit {
           this.applicationDate = formatedValue2;
           this.storeAppDate = this.applicationDate;
           console.log(this.editMemberInformationsForm.value);
+
+          console.log("This is inputed date :",this.storefDate);
+
+          console.log("This is process date :",this.applicationDate);
 
           if(this.storefDate > this.applicationDate)
           {
