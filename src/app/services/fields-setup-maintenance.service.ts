@@ -44,15 +44,11 @@ export class FieldsSetupMainService {
   }
 
   insert(data: any): Observable<ApiResponse> {
-    return this.httpClient
-      .post<ApiResponse>(this.apiAction + 'Insert', data)
-      .pipe(retry(1));
+    return this.httpClient.post<ApiResponse>(this.apiAction + 'Insert', data);
   }
 
   submit(data: any): Observable<ApiResponse> {
-    return this.httpClient
-      .post<ApiResponse>(this.apiAction + 'Submit', data)
-      .pipe(retry(1));
+    return this.httpClient.post<ApiResponse>(this.apiAction + 'Submit', data);
   }
 
   private handleError(err: HttpErrorResponse) {

@@ -21,8 +21,6 @@ export class ParameterMainSysService {
     );
   }
   update(data: any): Observable<ApiResponse> {
-    return this.httpClient
-      .post<ApiResponse>(this.apiAction + 'Update', data)
-      .pipe(retry(1));
+    return this.httpClient.post<ApiResponse>(this.apiAction + 'Update', data);
   }
 }
