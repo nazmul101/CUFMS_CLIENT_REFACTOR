@@ -44,9 +44,7 @@ export class LoanReceivedReportService {
 
   public Submit(data: any): Observable<ApiResponse> {
     console.log('This is Submit method data :', data);
-    return this.httpClient
-      .post<ApiResponse>(this.apiAction + 'Insert', data)
-      .pipe(retry(1));
+    return this.httpClient.post<ApiResponse>(this.apiAction + 'Insert', data);
   }
 
   public GetVchInfo(vdata: any, fdata: any, pdata: any) {

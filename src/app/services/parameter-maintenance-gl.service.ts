@@ -25,20 +25,16 @@ export class ParameterMainGLService {
   }
 
   update(data: any): Observable<ApiResponse> {
-    return this.httpClient
-      .post<ApiResponse>(this.apiAction + 'Update', data)
-      .pipe(retry(1));
+    return this.httpClient.post<ApiResponse>(this.apiAction + 'Update', data);
   }
 
   public GetIndexChangeDetails(
     data: any
   ): Observable<ParameterMainGLViewModel> {
-    return this.httpClient
-      .post<ParameterMainGLViewModel>(
-        this.apiAction + 'GetIndexChangeDetails',
-        data
-      )
-      .pipe(retry(1));
+    return this.httpClient.post<ParameterMainGLViewModel>(
+      this.apiAction + 'GetIndexChangeDetails',
+      data
+    );
   }
 
   private handleError(err: HttpErrorResponse) {

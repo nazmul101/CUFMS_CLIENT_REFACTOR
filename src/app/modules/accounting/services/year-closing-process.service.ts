@@ -69,21 +69,17 @@ export class YearClosingProcessService {
   }
 
   public PostProcess(data: ProcessPostModel): Observable<ProcessResponse> {
-    return this.httpClient
-      .post<ProcessResponse>(
-        this.apiAction + 'StandardIntProcess/PostProcess',
-        data
-      )
-      .pipe(retry(1));
+    return this.httpClient.post<ProcessResponse>(
+      this.apiAction + 'StandardIntProcess/PostProcess',
+      data
+    );
   }
 
   public ReverseProcess(data: ProcessPostModel): Observable<ProcessResponse> {
-    return this.httpClient
-      .post<ProcessResponse>(
-        this.apiAction + 'StandardIntProcess/ReverseProcess',
-        data
-      )
-      .pipe(retry(1));
+    return this.httpClient.post<ProcessResponse>(
+      this.apiAction + 'StandardIntProcess/ReverseProcess',
+      data
+    );
   }
 
   //Pension interest calculation
@@ -106,12 +102,10 @@ export class YearClosingProcessService {
   public PostPensionProcess(
     data: ProcessPostModel
   ): Observable<ProcessResponse> {
-    return this.httpClient
-      .post<ProcessResponse>(
-        this.apiAction + 'PensionIntProcess/PostProcess',
-        data
-      )
-      .pipe(retry(1));
+    return this.httpClient.post<ProcessResponse>(
+      this.apiAction + 'PensionIntProcess/PostProcess',
+      data
+    );
   }
 
   //Time deposit interest calculation
@@ -136,12 +130,10 @@ export class YearClosingProcessService {
   public PostTimeDepositProcess(
     data: ProcessPostModel
   ): Observable<ProcessResponse> {
-    return this.httpClient
-      .post<ProcessResponse>(
-        this.apiAction + 'TimeDepositIntProcess/PostProcess',
-        data
-      )
-      .pipe(retry(1));
+    return this.httpClient.post<ProcessResponse>(
+      this.apiAction + 'TimeDepositIntProcess/PostProcess',
+      data
+    );
   }
 
   //dividend interest calculation
@@ -153,30 +145,27 @@ export class YearClosingProcessService {
       .pipe(catchError(this.handleError));
   }
   public CalculateDividendProcess(data: ProcessPostModel): Observable<any> {
-    return this.httpClient
-      .post<any>(this.apiAction + 'DividendIntProcess/CalculateProcess', data)
-      .pipe(retry(1));
+    return this.httpClient.post<any>(
+      this.apiAction + 'DividendIntProcess/CalculateProcess',
+      data
+    );
   }
 
   public PostDividendProcess(
     data: ProcessPostModel
   ): Observable<ProcessResponse> {
-    return this.httpClient
-      .post<ProcessResponse>(
-        this.apiAction + 'DividendIntProcess/PostProcess',
-        data
-      )
-      .pipe(retry(1));
+    return this.httpClient.post<ProcessResponse>(
+      this.apiAction + 'DividendIntProcess/PostProcess',
+      data
+    );
   }
   public ReverseDividendPosting(
     data: ProcessPostModel
   ): Observable<ProcessResponse> {
-    return this.httpClient
-      .post<ProcessResponse>(
-        this.apiAction + 'DividendIntProcess/ReverseProcess',
-        data
-      )
-      .pipe(retry(1));
+    return this.httpClient.post<ProcessResponse>(
+      this.apiAction + 'DividendIntProcess/ReverseProcess',
+      data
+    );
   }
 
   //Share Protection interest calculation
@@ -202,22 +191,18 @@ export class YearClosingProcessService {
   public PostShareProtectionProcess(
     data: ProcessPostModel
   ): Observable<ProcessResponse> {
-    return this.httpClient
-      .post<ProcessResponse>(
-        this.apiAction + 'ShareProtectionIntProcess/PostProcess',
-        data
-      )
-      .pipe(retry(1));
+    return this.httpClient.post<ProcessResponse>(
+      this.apiAction + 'ShareProtectionIntProcess/PostProcess',
+      data
+    );
   }
   public ReverseShareProtectionPosting(
     data: ProcessPostModel
   ): Observable<ProcessResponse> {
-    return this.httpClient
-      .post<ProcessResponse>(
-        this.apiAction + 'ShareProtectionIntProcess/ReverseProcess',
-        data
-      )
-      .pipe(retry(1));
+    return this.httpClient.post<ProcessResponse>(
+      this.apiAction + 'ShareProtectionIntProcess/ReverseProcess',
+      data
+    );
   }
 
   //Rebate interest calculation
@@ -264,33 +249,27 @@ export class YearClosingProcessService {
   public PostRebateProcess(
     data: RebateProcessPostModel
   ): Observable<ProcessResponse> {
-    return this.httpClient
-      .post<ProcessResponse>(
-        this.apiAction + 'RebateIntProcess/PostProcess',
-        data
-      )
-      .pipe(retry(1));
+    return this.httpClient.post<ProcessResponse>(
+      this.apiAction + 'RebateIntProcess/PostProcess',
+      data
+    );
   }
   public ReverseRebatePosting(
     data: RebateProcessPostModel
   ): Observable<ProcessResponse> {
-    return this.httpClient
-      .post<ProcessResponse>(
-        this.apiAction + 'RebateIntProcess/ReverseProcess',
-        data
-      )
-      .pipe(retry(1));
+    return this.httpClient.post<ProcessResponse>(
+      this.apiAction + 'RebateIntProcess/ReverseProcess',
+      data
+    );
   }
 
   public VerifyRebateUpdate(
     data: DebateVerifyAccounts[]
   ): Observable<ProcessResponse> {
-    return this.httpClient
-      .post<ProcessResponse>(
-        this.apiAction + 'RebateIntProcess/VerifyRebateUpdate',
-        data
-      )
-      .pipe(retry(1));
+    return this.httpClient.post<ProcessResponse>(
+      this.apiAction + 'RebateIntProcess/VerifyRebateUpdate',
+      data
+    );
   }
 
   public UpdateRebatePostFlag(accType: number): Observable<any> {
@@ -335,22 +314,18 @@ export class YearClosingProcessService {
   public PostServiceChargeProcess(
     data: ProcessPostModel
   ): Observable<ProcessResponse> {
-    return this.httpClient
-      .post<ProcessResponse>(
-        this.apiAction + 'ServiceChargeIntProcess/PostProcess',
-        data
-      )
-      .pipe(retry(1));
+    return this.httpClient.post<ProcessResponse>(
+      this.apiAction + 'ServiceChargeIntProcess/PostProcess',
+      data
+    );
   }
   public ReverseServiceChargePosting(
     data: ProcessPostModel
   ): Observable<ProcessResponse> {
-    return this.httpClient
-      .post<ProcessResponse>(
-        this.apiAction + 'ServiceChargeIntProcess/ReverseProcess',
-        data
-      )
-      .pipe(retry(1));
+    return this.httpClient.post<ProcessResponse>(
+      this.apiAction + 'ServiceChargeIntProcess/ReverseProcess',
+      data
+    );
   }
 
   private handleError(err: HttpErrorResponse) {

@@ -31,63 +31,61 @@ export class AdjustmentService {
   public GetDetailsByOldMemberNo(
     data: OldMemberViewModel
   ): Observable<OldMemberViewModel> {
-    return this.httpClient
-      .post<OldMemberViewModel>(
-        this.apiAction + 'GetNewMemberByOldMember',
-        data
-      )
-      .pipe(retry(1));
+    return this.httpClient.post<OldMemberViewModel>(
+      this.apiAction + 'GetNewMemberByOldMember',
+      data
+    );
   }
 
   public GetDetailsByMember(
     data: AdjustmentCreateModel
   ): Observable<AdjustmentDataModel> {
-    return this.httpClient
-      .post<AdjustmentDataModel>(this.apiAction + 'GetDetailsByMember', data)
-      .pipe(retry(1));
+    return this.httpClient.post<AdjustmentDataModel>(
+      this.apiAction + 'GetDetailsByMember',
+      data
+    );
   }
 
   public OnAccountTypeChange(
     data: AdjustmentDataModel
   ): Observable<AdjustmentAccountViewModel> {
-    return this.httpClient
-      .post<AdjustmentAccountViewModel>(
-        this.apiAction + 'OnAccountTypeChange',
-        data
-      )
-      .pipe(retry(1));
+    return this.httpClient.post<AdjustmentAccountViewModel>(
+      this.apiAction + 'OnAccountTypeChange',
+      data
+    );
   }
 
   public OnVoucherNoChange(data: AdjustmentDataModel): Observable<ApiResponse> {
-    return this.httpClient
-      .post<ApiResponse>(this.apiAction + 'OnVoucherNoChange', data)
-      .pipe(retry(1));
+    return this.httpClient.post<ApiResponse>(
+      this.apiAction + 'OnVoucherNoChange',
+      data
+    );
   }
 
   public OnTransTypeChange(
     data: AdjustmentCreateModel
   ): Observable<TransResponseModel> {
-    return this.httpClient
-      .post<TransResponseModel>(this.apiAction + 'OnTransTypeChange', data)
-      .pipe(retry(1));
+    return this.httpClient.post<TransResponseModel>(
+      this.apiAction + 'OnTransTypeChange',
+      data
+    );
   }
 
   public GetAccountDetails(
     accNo: string
   ): Observable<IAdjustmentAccountDetails> {
-    return this.httpClient
-      .get<IAdjustmentAccountDetails>(
-        this.apiAction + 'GetAccountDetails?accNo=' + accNo
-      )
-      .pipe(retry(1));
+    return this.httpClient.get<IAdjustmentAccountDetails>(
+      this.apiAction + 'GetAccountDetails?accNo=' + accNo
+    );
   }
 
   public OnBankChange(
     data: AdjustmentCreateModel
   ): Observable<TransResponseModel> {
-    return this.httpClient
-      .post<TransResponseModel>(this.apiAction + 'OnBankChange', data)
-      .pipe(retry(1));
+    return this.httpClient.post<TransResponseModel>(
+      this.apiAction + 'OnBankChange',
+      data
+    );
   }
 
   public GetTrfHeadDetailCodeList(
@@ -101,20 +99,17 @@ export class AdjustmentService {
   public onItemChange(
     data: AdjustmentCreateModel
   ): Observable<TransResponseModel> {
-    return this.httpClient
-      .post<TransResponseModel>(this.apiAction + 'OnItemChange', data)
-      .pipe(retry(1));
+    return this.httpClient.post<TransResponseModel>(
+      this.apiAction + 'OnItemChange',
+      data
+    );
   }
 
   public Submit(data: AdjustmentCreateModel): Observable<any> {
-    return this.httpClient
-      .post<any>(this.apiAction + 'Submit', data)
-      .pipe(retry(1));
+    return this.httpClient.post<any>(this.apiAction + 'Submit', data);
   }
 
   public CloseAccount(data: AdjustmentCreateModel): Observable<any> {
-    return this.httpClient
-      .post<any>(this.apiAction + 'CloseAccount', data)
-      .pipe(retry(1));
+    return this.httpClient.post<any>(this.apiAction + 'CloseAccount', data);
   }
 }

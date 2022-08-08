@@ -6,29 +6,29 @@ import { environment } from 'src/environments/environment';
 import { MemberCreateResponse } from '../interfaces/api-response';
 
 @Injectable({
-  providedIn: 'root'
+  providedIn: 'root',
 })
 export class OpenMemberInformationService {
   MemNo: number;
   MemType: number;
-  
-  readonly apiAction=environment.baseUrl+"Accounting/OpenMemberMaintenance/";
 
-  constructor(private httpClient: HttpClient) { }
+  readonly apiAction =
+    environment.baseUrl + 'Accounting/OpenMemberMaintenance/';
 
+  constructor(private httpClient: HttpClient) {}
 
   public getMemNo(Memtype: any) {
-    return this.httpClient.get(this.apiAction+`MemNo?Memtype=`+Memtype).pipe(
-        catchError(this.handleError)
-      );;
+    return this.httpClient
+      .get(this.apiAction + `MemNo?Memtype=` + Memtype)
+      .pipe(catchError(this.handleError));
   }
 
-  Insert(data:any) {
-    return this.httpClient.post(this.apiAction+"Insert", data).pipe(retry(1));
+  Insert(data: any) {
+    return this.httpClient.post(this.apiAction + 'Insert', data);
   }
-  
-  public saveAccData (body:any){
-    return this.httpClient.post(this.apiAction+`SaveAccInfoData`, body);
+
+  public saveAccData(body: any) {
+    return this.httpClient.post(this.apiAction + `SaveAccInfoData`, body);
   }
 
   private handleError(err: HttpErrorResponse) {
@@ -41,5 +41,4 @@ export class OpenMemberInformationService {
     console.error(errorMessage);
     return throwError(errorMessage);
   }
-
 }

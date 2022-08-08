@@ -17,9 +17,10 @@ export class ReportCommonService {
   constructor(private httpClient: HttpClient) {}
 
   getReportToken(data: ReportCommonModel): Observable<IReportResponse> {
-    return this.httpClient
-      .post<IReportResponse>(this.apiAction + 'GetReportDetails', data)
-      .pipe(retry(1));
+    return this.httpClient.post<IReportResponse>(
+      this.apiAction + 'GetReportDetails',
+      data
+    );
   }
 
   public convertDateToString(value: any) {

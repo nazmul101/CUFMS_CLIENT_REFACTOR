@@ -72,43 +72,37 @@ export class AccountOpenService {
     AccFlag: number,
     AccType: number
   ): Observable<IAccountOpenMemberDetails> {
-    return this.httpClient
-      .get<IAccountOpenMemberDetails>(
-        this.apiAction +
-          `GetDetailsByMember?memNo=${+memNo}&&AccCorrType=${+AccCorrType}&&AccFlag=${+AccFlag}&&AccType=${AccType}`
-      )
-      .pipe(retry(1));
+    return this.httpClient.get<IAccountOpenMemberDetails>(
+      this.apiAction +
+        `GetDetailsByMember?memNo=${+memNo}&&AccCorrType=${+AccCorrType}&&AccFlag=${+AccFlag}&&AccType=${AccType}`
+    );
   }
 
   public Submit(data: IAccountOpenCreate): Observable<any> {
-    return this.httpClient
-      .post<any>(this.apiAction + 'Submit', data)
-      .pipe(retry(1));
+    return this.httpClient.post<any>(this.apiAction + 'Submit', data);
   }
 
   public Update(data: IAccountOpenCreate): Observable<ApiResponse> {
-    return this.httpClient
-      .post<ApiResponse>(this.apiAction + 'Update', data)
-      .pipe(retry(1));
+    return this.httpClient.post<ApiResponse>(this.apiAction + 'Update', data);
   }
 
   public OnDepositAmountChange(data) {
-    return this.httpClient
-      .post<any>(this.apiAction + 'OnDepositAmountChange', data)
-      .pipe(retry(1));
+    return this.httpClient.post<any>(
+      this.apiAction + 'OnDepositAmountChange',
+      data
+    );
   }
 
   public OnPeriodChange(data: any): Observable<IAccountOpenPeriodSlab> {
-    return this.httpClient
-      .post<IAccountOpenPeriodSlab>(this.apiAction + 'OnPeriodChange', data)
-      .pipe(retry(1));
+    return this.httpClient.post<IAccountOpenPeriodSlab>(
+      this.apiAction + 'OnPeriodChange',
+      data
+    );
   }
 
   //Delete Temp Nominee
 
   public DeleteTempNomi(): Observable<any> {
-    return this.httpClient
-      .get<any>(this.apiAction + `DeleteTempNominee`)
-      .pipe(retry(1));
+    return this.httpClient.get<any>(this.apiAction + `DeleteTempNominee`);
   }
 }
