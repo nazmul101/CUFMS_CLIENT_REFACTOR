@@ -22,6 +22,7 @@ export class CashDepositViewModel {
   DepositTransactions: ICashDepositTransactionModel[];
   ModuleNo?: number;
   ReadTrnLogicData?: any;
+  TrnMode: number = 0;
 }
 
 export class OldMemberViewModel {

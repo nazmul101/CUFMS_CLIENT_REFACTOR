@@ -641,6 +641,9 @@ export class CashDepositComponent implements OnInit, OnDestroy {
         this.spinner.hide();
         if (r.Success) {
           this.detailsData.DepositTransactions = r.Data;
+          if (this.detailsData.TrnMode == 1) {
+            await this.setAccountDetails(r.Response);
+          }
           await this.ReloadRepositList(r.Data);
           var val = this.DepositedAccountList.length - 1;
           setTimeout(
@@ -669,6 +672,9 @@ export class CashDepositComponent implements OnInit, OnDestroy {
         this.spinner.hide();
         if (r.Success) {
           this.detailsData.DepositTransactions = r.Data;
+          if (this.detailsData.TrnMode == 1) {
+            await this.setAccountDetails(r.Response);
+          }
           await this.ReloadRepositList(r.Data);
           setTimeout(
             () => document.getElementById(`GLAccNo${i + 1}`).focus(),
@@ -726,6 +732,7 @@ export class CashDepositComponent implements OnInit, OnDestroy {
 
   modalYes() {
     this.cashDepositForm.controls['TrnMode'].setValue(1);
+    this.detailsData.TrnMode = 1;
     var fValue = this.cashDepositForm.value;
     // fValue.DepositedAccountList = this.detailsData.DepositTransactions;
     this.pService
