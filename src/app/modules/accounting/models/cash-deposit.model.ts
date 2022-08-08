@@ -21,6 +21,7 @@ export class CashDepositViewModel {
   AccountGroupList: ICashDepositTransactionModel[];
   DepositTransactions: ICashDepositTransactionModel[];
   ModuleNo?: number;
+  ReadTrnLogicData?: any;
 }
 
 export class OldMemberViewModel {
@@ -39,8 +40,7 @@ export class CashDepositInputHelp {
   ShowOldAccNo: boolean;
   PrintFlag: number;
   PrintFOptFlag: number;
-  ManualAccNo:number;
-
+  ManualAccNo: number;
 }
 export interface CashDepositCommonoModel {
   Success: boolean;
@@ -48,6 +48,7 @@ export interface CashDepositCommonoModel {
   ShowPensionAdvanceMessage: boolean;
   DepositTransactions: ICashDepositTransactionModel[];
   AccountDetails: ICashDepositAccountDetails;
+  ReadTrnLogicData?: any;
 }
 
 export interface ICashDepositTransactionModel {
@@ -73,6 +74,7 @@ export interface IGLCodeChangeResponse {
   AccType: number;
   Data: ICashDepositTransactionModel[];
   Response: ICashDepositAccountDetails;
+  ReadTrnLogicData: any;
 }
 
 export interface OldMemberViewResponse {
