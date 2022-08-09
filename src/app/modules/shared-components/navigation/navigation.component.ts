@@ -11,6 +11,7 @@ import * as UserActions from '../../../actions/user.actions';
 import * as UserSelectors from '../../../selector/user.selectors';
 import { IApplicationCommonModel } from 'src/app/Models/Common.model';
 import { Subject } from 'rxjs';
+import { AuthenticationService } from 'src/app/services/authentication.service';
 
 @Component({
   selector: 'app-navigation',
@@ -21,7 +22,7 @@ export class NavigationComponent implements OnInit {
   private destroy$: Subject<void> = new Subject<void>();
   commonData: IApplicationCommonModel;
   dataList: UserInfo;
-  today:any;
+  today: any;
   @Input() module = '';
   moduleList: any = [
     {
@@ -42,6 +43,7 @@ export class NavigationComponent implements OnInit {
   constructor(
     private houseKeepingService: HouseKeepingService,
     private applicationCommonService: ApplicationCommonService,
+    private authenticationService: AuthenticationService,
     private router: Router,
     private store: Store
   ) {}
@@ -55,7 +57,6 @@ export class NavigationComponent implements OnInit {
         } else {
           this.setCommonData();
         }
-  
       });
 
     this.store
@@ -78,6 +79,10 @@ export class NavigationComponent implements OnInit {
         }
       });
     this.store.dispatch(new UserActions.LoadMenuLists({ data: this.module }));
+  }
+
+  removeBackendToken(): void {
+    this.authenticationService.RemoveBackendToken().subscribe((x: any) => {});
   }
 
   setMenuList = () => {
