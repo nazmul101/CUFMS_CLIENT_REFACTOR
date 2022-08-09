@@ -167,4 +167,9 @@ export class LoanApplicationEventService {
       document.getElementById(`Submit`).focus();
     }
   }
+
+public setFocusOnSubmit(): void{
+  document.getElementById(`Submit`).focus();
+}
+
 }

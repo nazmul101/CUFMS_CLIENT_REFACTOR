@@ -186,8 +186,8 @@ export class LoanApplicationInfoComponent implements OnInit, OnDestroy {
       .subscribe((data: any) => {
         console.log(data);
         this.loanInfoForm.controls['MemType'].setValue(data.MemType);
-        this.applicationService.memNo = data.MemberNo
-        this.applicationService.memType = data.MemType
+        this.applicationService.memNo = data.MemberNo;
+        this.applicationService.memType = data.MemType;
         if (!data.Success) {
           alert(data.Message);
         } else {
@@ -351,6 +351,23 @@ export class LoanApplicationInfoComponent implements OnInit, OnDestroy {
         this.spinner.hide();
       });
     document.getElementById(`LoanPurposeCode`).focus();
+  }
+
+  onEnterLoanPurposeHandler(e: KeyboardEvent) {
+    if (e.keyCode != 13) return;
+    if (!this.loanInfoForm.controls['LoanPurposeCode'].value) {
+      document.getElementById(`LoanSuretyMemNo`).focus();
+      return;
+    } else {
+      document.getElementById(`LoanSuretyMemNo`).focus();
+    }
+  }
+
+  onEnterLoanSuretyMemNoHandler(e: KeyboardEvent) {
+    if (e.keyCode != 13) return;
+    if (!this.loanInfoForm.controls['LoanSuretyMemNo'].value) {
+      this.loanAppEventService.setFocusOnSubmit();
+    }
   }
 
   public onLoanNoEvent(): void {

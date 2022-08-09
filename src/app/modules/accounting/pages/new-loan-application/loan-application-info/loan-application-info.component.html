@@ -188,6 +188,7 @@
         class="form-control"
         formControlName="LoanPurposeCode"
         (change)="onLoanPurposeChange(loanInfoForm.value.LoanPurposeCode)"
+        (keydown)="onEnterLoanPurposeHandler($event)"
       />
     </div>
     <div class="col-md-2">
@@ -248,6 +249,7 @@
         id="LoanSuretyMemNo"
         formControlName="LoanSuretyMemNo"
         (change)="onSuretyMemberNo()"
+        (keydown)="onEnterLoanSuretyMemNoHandler($event)"
       />
     </div>
     <div class="col-md-4">
