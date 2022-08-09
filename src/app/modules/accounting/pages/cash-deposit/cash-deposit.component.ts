@@ -241,7 +241,7 @@ export class CashDepositComponent implements OnInit, OnDestroy {
       this.pService
         .SelectAccountFromHelp(this.detailsData)
         .pipe(takeUntil(this.destroy$))
-        .subscribe((data) => {
+        .subscribe(async (data) => {
           console.log('NeedsData===>>', data);
           this.spinner.hide();
           this.atyclass1 = false;
@@ -253,11 +253,12 @@ export class CashDepositComponent implements OnInit, OnDestroy {
             return;
           }
           this.detailsData.DepositTransactions = data.DepositTransactions;
+          this.detailsData.ReadTrnLogicData = data.ReadTrnLogicData;
           this.showPensionMessage = data.ShowPensionAdvanceMessage
             ? true
             : false;
           // //variables for dup check
-          this.ReloadRepositList(data.DepositTransactions);
+          await this.ReloadRepositList(data.DepositTransactions);
           //this.getAccountDetails(data.AccountDetails);
           this.accountDetailsData = data.AccountDetails;
           if (this.accountDetailsData.AccAtyClass == 1) {
@@ -289,7 +290,7 @@ export class CashDepositComponent implements OnInit, OnDestroy {
     }
   }
 
-  public ReloadRepositList(data: ICashDepositTransactionModel[]): void {
+  async ReloadRepositList(data: ICashDepositTransactionModel[]) {
     this.DepositedAccountList = this.cashDepositForm.get(
       'DepositedAccountList'
     ) as FormArray;
@@ -490,7 +491,7 @@ export class CashDepositComponent implements OnInit, OnDestroy {
     }
   }
 
-  onGLCode(i: number, x: FormGroup): void {
+  async onGLCode(i: number, x: FormGroup): Promise<void> {
     console.log('GLCodeChange===>', this.detailsData.DepositTransactions);
     console.log('X Value===>', x);
 
@@ -520,7 +521,7 @@ export class CashDepositComponent implements OnInit, OnDestroy {
         selectedItem[selectedItem.length - 1].GLAccDesc != ''
       ) {
         this.detailsData.DepositTransactions[i].GLAccNo = 0;
-        this.ReloadRepositList(this.detailsData.DepositTransactions);
+        await this.ReloadRepositList(this.detailsData.DepositTransactions);
         setTimeout(() => {
           document.getElementById(`GLAccNo${i}`).focus();
         }, 100);
@@ -534,7 +535,7 @@ export class CashDepositComponent implements OnInit, OnDestroy {
         accListItem.length == selectedItem.length
       ) {
         this.detailsData.DepositTransactions[i].GLAccNo = 0;
-        this.ReloadRepositList(this.detailsData.DepositTransactions);
+        await this.ReloadRepositList(this.detailsData.DepositTransactions);
         setTimeout(() => {
           document.getElementById(`GLAccNo${i}`).focus();
         }, 100);
@@ -549,7 +550,7 @@ export class CashDepositComponent implements OnInit, OnDestroy {
     this.pService
       .GLCodeChange(this.detailsData)
       .pipe(takeUntil(this.destroy$))
-      .subscribe((r) => {
+      .subscribe(async (r) => {
         this.spinner.hide();
 
         console.log('AfterGLCodeChanges===>', r);
@@ -557,7 +558,7 @@ export class CashDepositComponent implements OnInit, OnDestroy {
         if (!r.Success) {
           alert(r.Message);
           this.detailsData.DepositTransactions = r.Data;
-          this.ReloadRepositList(r.Data);
+          await this.ReloadRepositList(r.Data);
           setTimeout(() => {
             document.getElementById(`GLAccNo${i}`).focus();
           }, 100);
@@ -572,15 +573,16 @@ export class CashDepositComponent implements OnInit, OnDestroy {
           return;
         }
         this.detailsData.DepositTransactions = r.Data;
-        this.ReloadRepositList(r.Data);
-        this.setAccountDetails(r.Response);
+        this.detailsData.ReadTrnLogicData = r.ReadTrnLogicData;
+        await this.ReloadRepositList(r.Data);
+        await this.setAccountDetails(r.Response);
         //this.getAccountDetails(this.detailsData.DepositTransactions[i].AccNo);
         setTimeout(() => document.getElementById(`TrnAmount${i}`).focus(), 100);
       });
     this.detailsData.AccountGroupList = this.detailsData.AccountGroupList;
   }
 
-  private setAccountDetails(accDetails: ICashDepositAccountDetails) {
+  async setAccountDetails(accDetails: ICashDepositAccountDetails) {
     this.accountDetailsData = accDetails;
     console.log('AccAtyClass', this.accountDetailsData.AccAtyClass);
     if (this.accountDetailsData.AccAtyClass == 1) {
@@ -625,7 +627,7 @@ export class CashDepositComponent implements OnInit, OnDestroy {
       document.getElementById(`MemberNo`).focus();
     }
   }
-  onAmountEnterHandler(e: KeyboardEvent, i: number, x: FormGroup) {
+  async onAmountEnterHandler(e: KeyboardEvent, i: number, x: FormGroup) {
     if (e.keyCode != 13) return;
     var item = x.value as ICashDepositTransactionModel;
     this.detailsData.DepositTransactions[i].Selected = true;
@@ -635,11 +637,14 @@ export class CashDepositComponent implements OnInit, OnDestroy {
     this.pService
       .onAmountChange(this.detailsData)
       .pipe(takeUntil(this.destroy$))
-      .subscribe((r) => {
+      .subscribe(async (r) => {
         this.spinner.hide();
         if (r.Success) {
           this.detailsData.DepositTransactions = r.Data;
-          this.ReloadRepositList(r.Data);
+          if (this.detailsData.TrnMode == 1) {
+            await this.setAccountDetails(r.Response);
+          }
+          await this.ReloadRepositList(r.Data);
           var val = this.DepositedAccountList.length - 1;
           setTimeout(
             () => document.getElementById(`GLAccNo${val}`).focus(),
@@ -647,15 +652,14 @@ export class CashDepositComponent implements OnInit, OnDestroy {
           );
         } else {
           this.detailsData.DepositTransactions[i].TrnAmount = 0;
-          this.ReloadRepositList(this.detailsData.DepositTransactions);
+          await this.ReloadRepositList(this.detailsData.DepositTransactions);
           alert(r.Message);
-
           return;
         }
       });
   }
 
-  onAmountChange(e: KeyboardEvent, i: number, x: FormGroup): void {
+  async onAmountChange(e: KeyboardEvent, i: number, x: FormGroup) {
     var item = x.value as ICashDepositTransactionModel;
     this.detailsData.DepositTransactions[i].Selected = true;
     this.detailsData.DepositTransactions[i].TrnAmount = item.TrnAmount;
@@ -664,18 +668,21 @@ export class CashDepositComponent implements OnInit, OnDestroy {
     this.pService
       .onAmountChange(this.detailsData)
       .pipe(takeUntil(this.destroy$))
-      .subscribe((r) => {
+      .subscribe(async (r) => {
         this.spinner.hide();
         if (r.Success) {
           this.detailsData.DepositTransactions = r.Data;
-          this.ReloadRepositList(r.Data);
+          if (this.detailsData.TrnMode == 1) {
+            await this.setAccountDetails(r.Response);
+          }
+          await this.ReloadRepositList(r.Data);
           setTimeout(
             () => document.getElementById(`GLAccNo${i + 1}`).focus(),
             100
           );
         } else {
           this.detailsData.DepositTransactions[i].TrnAmount = 0;
-          this.ReloadRepositList(this.detailsData.DepositTransactions);
+          await this.ReloadRepositList(this.detailsData.DepositTransactions);
           alert(r.Message);
           setTimeout(() => document.getElementById(`GLAccNo${i}`).focus(), 100);
           return;
@@ -725,6 +732,7 @@ export class CashDepositComponent implements OnInit, OnDestroy {
 
   modalYes() {
     this.cashDepositForm.controls['TrnMode'].setValue(1);
+    this.detailsData.TrnMode = 1;
     var fValue = this.cashDepositForm.value;
     // fValue.DepositedAccountList = this.detailsData.DepositTransactions;
     this.pService
