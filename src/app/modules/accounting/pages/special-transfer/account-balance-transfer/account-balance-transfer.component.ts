@@ -120,6 +120,12 @@ export class AccountBalanceTransferComponent implements OnInit, OnDestroy {
       .pipe(takeUntil(this.destroy$))
       .subscribe((sResponse) => {
         this.fromMemberDetails.Member = sResponse;
+        this.fromMemberDetails.AccountNo = null;
+        this.fromMemberDetails.Balance = null;
+        this.fromMemberDetails.LienAmount = null;
+        this.fromMemberDetails.LoanAmount = null;
+        this.setupForm.controls['FromAccountTypeCode'].setValue('');
+        this.setupForm.controls['FromAccountTypeId'].setValue('');
         // this.fromAccountTypeList = sResponse.AccountTyeList;
       });
   }
@@ -167,6 +173,11 @@ export class AccountBalanceTransferComponent implements OnInit, OnDestroy {
       .pipe(takeUntil(this.destroy$))
       .subscribe((sResponse) => {
         this.toMemberDetails.Member = sResponse;
+        this.toMemberDetails.AccountNo = null;
+        this.toMemberDetails.Balance = null;
+        this.toMemberDetails.LienAmount = null;
+        this.setupForm.controls['ToAccountTypeCode'].setValue('');
+        this.setupForm.controls['ToAccountTypeId'].setValue('');
         //this.toAccountTypeList = sResponse.AccountTyeList;
       });
     document.getElementById(`ToAccountTypeId`).focus();
