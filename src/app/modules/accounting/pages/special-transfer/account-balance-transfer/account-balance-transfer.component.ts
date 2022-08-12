@@ -19,7 +19,10 @@ import {
 } from '../../../models/special-account-balance-transfer.model';
 import { SpecialBalanceTransferService } from '../../../services/special-balance-transfer.service';
 import { ReportCommonService } from 'src/app/services/report-common.service';
-import { ReportCommonModel, ReportKeyValue } from 'src/app/Models/report-common.model';
+import {
+  ReportCommonModel,
+  ReportKeyValue,
+} from 'src/app/Models/report-common.model';
 import { environment } from 'src/environments/environment';
 
 @Component({
@@ -48,12 +51,10 @@ export class AccountBalanceTransferComponent implements OnInit, OnDestroy {
     private commonService: ApplicationCommonService,
     private balanceTransferService: SpecialBalanceTransferService,
     private toaster: ToastrService,
-    private aService: ReportCommonService,
+    private aService: ReportCommonService
   ) {
     this.reportModel.ReportName = 'rptCSContraTransactionVchForBalTrnsfer';
     this.reportModel.Values = [];
-
-
   }
 
   ngOnInit(): void {
@@ -84,16 +85,15 @@ export class AccountBalanceTransferComponent implements OnInit, OnDestroy {
     this.pageLoad();
   }
 
-
-  public pageLoad()
-  {
-    this.commonService.getAccListDetails().pipe(first()).subscribe((data:any)=>
-    {
-      this.fromAccountTypeList = data.AccountTyeList;
-      this.toAccountTypeList=data.AccountTyeList;
-      console.log("AccData==>",this.fromAccountTypeList)
-    })
-
+  public pageLoad() {
+    this.commonService
+      .getAccListDetails()
+      .pipe(first())
+      .subscribe((data: any) => {
+        this.fromAccountTypeList = data.AccountTyeList;
+        this.toAccountTypeList = data.AccountTyeList;
+        console.log('AccData==>', this.fromAccountTypeList);
+      });
   }
 
   //enter key events
@@ -120,11 +120,18 @@ export class AccountBalanceTransferComponent implements OnInit, OnDestroy {
       .pipe(takeUntil(this.destroy$))
       .subscribe((sResponse) => {
         this.fromMemberDetails.Member = sResponse;
-       // this.fromAccountTypeList = sResponse.AccountTyeList;
+        this.fromMemberDetails.AccountNo = null;
+        this.fromMemberDetails.Balance = null;
+        this.fromMemberDetails.LienAmount = null;
+        this.fromMemberDetails.LoanAmount = null;
+        this.setupForm.controls['FromAccountTypeCode'].setValue('');
+        this.setupForm.controls['FromAccountTypeId'].setValue('');
+        // this.fromAccountTypeList = sResponse.AccountTyeList;
       });
   }
 
   onFromTypeChange(value: number): any {
+    console.log('This is value>>', value);
     this.spinner.show();
     var item = new SelectListFilter().getItem(this.fromAccountTypeList, value);
     this.setupForm.controls['FromAccountTypeCode'].setValue(
@@ -132,13 +139,31 @@ export class AccountBalanceTransferComponent implements OnInit, OnDestroy {
     );
     var formValue = this.setupForm.value;
     this.fromMemberDetails.AccTypeId = formValue.FromAccountTypeId;
+    this.fromMemberDetails.AccountNo = null;
+    this.fromMemberDetails.Balance = null;
+
     this.balanceTransferService
       .GetFromMemberDetails({ data: this.fromMemberDetails })
       .pipe(takeUntil(this.destroy$))
-      .subscribe((sResponse) => {
-        this.fromMemberDetails = sResponse;
-        this.spinner.hide();
-      });
+      .subscribe(
+        (sResponse) => {
+          if (sResponse.AccountNo) {
+            this.fromMemberDetails = sResponse;
+            this.spinner.hide();
+          } else {
+            this.spinner.hide();
+            this.toMemberDetails = sResponse;
+            this.fromMemberDetails.AccountNo = null;
+            this.fromMemberDetails.Balance = null;
+            alert('Account Not Found!');
+          }
+        },
+        (err) => {
+          this.spinner.hide();
+          this.fromMemberDetails = null;
+          alert('Something went wrong.');
+        }
+      );
     document.getElementById(`ToMemberNo`).focus();
   }
 
@@ -148,6 +173,11 @@ export class AccountBalanceTransferComponent implements OnInit, OnDestroy {
       .pipe(takeUntil(this.destroy$))
       .subscribe((sResponse) => {
         this.toMemberDetails.Member = sResponse;
+        this.toMemberDetails.AccountNo = null;
+        this.toMemberDetails.Balance = null;
+        this.toMemberDetails.LienAmount = null;
+        this.setupForm.controls['ToAccountTypeCode'].setValue('');
+        this.setupForm.controls['ToAccountTypeId'].setValue('');
         //this.toAccountTypeList = sResponse.AccountTyeList;
       });
     document.getElementById(`ToAccountTypeId`).focus();
@@ -161,13 +191,30 @@ export class AccountBalanceTransferComponent implements OnInit, OnDestroy {
     );
     var formValue = this.setupForm.value;
     this.toMemberDetails.AccTypeId = formValue.ToAccountTypeId;
+    this.toMemberDetails.AccountNo = null;
+    this.toMemberDetails.Balance = null;
     this.balanceTransferService
       .GetToMemberDetails(this.toMemberDetails)
       .pipe(takeUntil(this.destroy$))
-      .subscribe((sResponse) => {
-        this.toMemberDetails = sResponse;
-        this.spinner.hide();
-      });
+      .subscribe(
+        (sResponse) => {
+          if (sResponse.AccountNo) {
+            this.toMemberDetails = sResponse;
+            this.spinner.hide();
+          } else {
+            this.spinner.hide();
+            this.toMemberDetails = sResponse;
+            this.toMemberDetails.AccountNo = null;
+            this.toMemberDetails.Balance = null;
+            alert('Account Not Found!');
+          }
+        },
+        (err) => {
+          this.spinner.hide();
+          this.fromMemberDetails = null;
+          alert('Something went wrong.');
+        }
+      );
     document.getElementById(`VoucherNo`).focus();
   }
 
@@ -205,27 +252,26 @@ export class AccountBalanceTransferComponent implements OnInit, OnDestroy {
         if (sResponse.Success) {
           alert('Account Transfer Successfully Done');
           this.spinner.hide();
-          console.log("this.fromMemberDetails.Member.VPrintFlag=",this.fromMemberDetails.Member.VPrintFlag)
-          if(this.fromMemberDetails.Member.VPrintFlag=="1" && this.fromMemberDetails.Member.VPrintFOptFlag=="1")
-          {
-              this.getReportToken();
-          }
-          else{
+          console.log(
+            'this.fromMemberDetails.Member.VPrintFlag=',
+            this.fromMemberDetails.Member.VPrintFlag
+          );
+          if (
+            this.fromMemberDetails.Member.VPrintFlag == '1' &&
+            this.fromMemberDetails.Member.VPrintFOptFlag == '1'
+          ) {
+            this.getReportToken();
+          } else {
             location.reload();
           }
-        }
-         else
-        {
+        } else {
           alert(sResponse.Message);
           return;
         }
 
-          //location.reload();
-
+        //location.reload();
       });
   }
-
-
 
   public getReportToken = () => {
     if (this.setupForm.controls['FromMemberNo'].value == '') {
@@ -259,13 +305,12 @@ export class AccountBalanceTransferComponent implements OnInit, OnDestroy {
       new ReportKeyValue('MemberNo', fValue.FromMemberNo)
     );
     this.reportModel.Values.push(
-      new ReportKeyValue('MemberName', this. fromMemberDetails.Member?.MemberName)
+      new ReportKeyValue(
+        'MemberName',
+        this.fromMemberDetails.Member?.MemberName
+      )
     );
-    this.reportModel.Values.push(
-      new ReportKeyValue('VchNo', fValue.VoucherNo)
-    );
-
-
+    this.reportModel.Values.push(new ReportKeyValue('VchNo', fValue.VoucherNo));
   }
 
   private setIframe = (x: any) => {

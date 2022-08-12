@@ -33,14 +33,10 @@
       </a>
       <div class="dropdown-menu dropdown-menu-right profile-dropdown">
         <!-- item-->
-        <a
-          href="javascript:void(0);"
-          [routerLink]="['/sign-in']"
-          class="dropdown-item notify-item"
-        >
+        <a href="javascript:void(0);" (click)="removeBackendToken()" [routerLink]="['/sign-in']" class="dropdown-item notify-item">
           <i class="mdi mdi-logout-variant"></i>
           <span>Logout</span>
-        </a>
+      </a>
       </div>
     </div>
   </div>
