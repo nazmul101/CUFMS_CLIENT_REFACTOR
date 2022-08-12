@@ -118,6 +118,7 @@ export class CashDepositComponent implements OnInit, OnDestroy {
   }
 
   ngOnInit(): void {
+    this.masterAccTypeList = [];
     var urlData = this.getResolvedUrl(this.route.snapshot);
     if (urlData == 'booth') this.module = '3';
     else if (urlData == 'accounting') this.module = '1';
@@ -792,6 +793,21 @@ export class CashDepositComponent implements OnInit, OnDestroy {
     }
     this.cashDepositForm.controls['ModuleNo'].setValue(this.module);
     this.spinner.show();
+
+    for (var i = 0; i < this.detailsData.DepositTransactions.length; i++) {
+      var currRow = this.detailsData.DepositTransactions[i];
+      var s = this.detailsData.DepositTransactions[i].AccNo.toString();
+      var findStr = s[7] + s[8] + s[9] + s[10] + s[11];
+      if (!findStr.includes(findStr)) {
+        var message =
+          'There is a problem on GL Code: ' +
+          currRow.GLAccNo.toString() +
+          '. Please Delete that row and input again. If it shows problem again then refresh the page and input again.';
+        alert(message);
+        return;
+      }
+    }
+
     var fValue = this.cashDepositForm.value;
     fValue.DepositedAccountList = this.detailsData.DepositTransactions;
     fValue.MemColCode = this.detailsData.MemColCode;
