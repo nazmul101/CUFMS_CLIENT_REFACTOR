@@ -792,13 +792,15 @@ export class CashDepositComponent implements OnInit, OnDestroy {
       return;
     }
     this.cashDepositForm.controls['ModuleNo'].setValue(this.module);
-    this.spinner.show();
 
     for (var i = 0; i < this.detailsData.DepositTransactions.length; i++) {
       var currRow = this.detailsData.DepositTransactions[i];
       var s = this.detailsData.DepositTransactions[i].AccNo.toString();
-      var findStr = s[7] + s[8] + s[9] + s[10] + s[11];
-      if (!findStr.includes(findStr)) {
+      var findStr = "";
+      if(s.length>0){
+        findStr = s[7].toString() + s[8].toString() + s[9].toString() + s[10].toString() + s[11].toString();
+      }
+      if (s.length>0 && !s.includes(findStr)) {
         var message =
           'There is a problem on GL Code: ' +
           currRow.GLAccNo.toString() +
@@ -808,6 +810,7 @@ export class CashDepositComponent implements OnInit, OnDestroy {
       }
     }
 
+    this.spinner.show();
     var fValue = this.cashDepositForm.value;
     fValue.DepositedAccountList = this.detailsData.DepositTransactions;
     fValue.MemColCode = this.detailsData.MemColCode;
