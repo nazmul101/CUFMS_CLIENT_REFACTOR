@@ -823,12 +823,14 @@ export class GeneralJournalTransactionComponent implements OnInit {
     );
     console.log(this.grneralJournalTransactionForm.value);
     console.log(this.module);
+    this.spinner.show();
     this.generalJournalTrnService
       .generalJournalFinalUpdateData(this.grneralJournalTransactionForm.value)
       .pipe(first())
       .subscribe(
         (x: any) => {
           if (x.Success) {
+            this.spinner.hide();
             this.Voucher = x.VoucherNo;
             alert(x.Message);
             console.log('This is update call data :', x);
@@ -837,6 +839,7 @@ export class GeneralJournalTransactionComponent implements OnInit {
             }
             this.ngOnInit();
           } else {
+            this.spinner.hide();
             alert('Data did not updated.');
           }
         },
