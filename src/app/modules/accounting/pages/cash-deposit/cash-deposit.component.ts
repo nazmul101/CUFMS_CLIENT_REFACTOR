@@ -800,7 +800,7 @@ export class CashDepositComponent implements OnInit, OnDestroy {
       if(s.length>0){
         findStr = s[7].toString() + s[8].toString() + s[9].toString() + s[10].toString() + s[11].toString();
       }
-      if (s.length>0 && !s.includes(findStr)) {
+      if (currRow.AccType!=999 && s.length>0 && !s.includes(findStr)) {
         var message =
           'There is a problem on GL Code: ' +
           currRow.GLAccNo.toString() +
@@ -809,7 +809,6 @@ export class CashDepositComponent implements OnInit, OnDestroy {
         return;
       }
     }
-
     this.spinner.show();
     var fValue = this.cashDepositForm.value;
     fValue.DepositedAccountList = this.detailsData.DepositTransactions;
