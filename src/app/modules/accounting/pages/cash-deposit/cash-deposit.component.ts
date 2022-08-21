@@ -153,7 +153,7 @@ export class CashDepositComponent implements OnInit, OnDestroy {
       DepositedAccountList: this.fb.array([]),
       ModuleNo: new FormControl(''),
       CheckValidation: new FormControl('0'),
-      CtrlAccCloseFlag: new FormControl('1'),
+      CtrlAccCloseFlag: new FormControl('0'),
     });
     // this.addItem(new MemberGroupAccount());
     document.getElementById(`AccountTypeCode`).focus();
