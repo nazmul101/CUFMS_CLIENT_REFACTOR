@@ -108,26 +108,26 @@
                 ">
                 <div class="row" [formGroupName]="i" id="{{ 'myDepositList' + i }}">
                   <div class="col-md-2">
-                    <input id="{{ 'GLAccNo' + i }}" id="{{ 'myDepositList' + i }}" class="form-control" formControlName="GLAccNo"
+                    <input id="{{ 'GLAccNo' + i }}" class="form-control" formControlName="GLAccNo"
                        (keydown)="onGLAccNoEnterHandler($event,i,item)"
                       onClick="this.setSelectionRange(0, this.value.length)" appOnlyNumber/>
                   </div>
                   <div class="col-md-3">
-                    <input id="{{ 'myDepositList' + i }}" class="form-control" readonly formControlName="GLAccDesc" />
+                    <input class="form-control" readonly formControlName="GLAccDesc" />
                   </div>
                   <div class="col-md-2">
-                    <input id="{{ 'TrnAmount' + i }}" id="{{ 'myDepositList' + i }}" class="form-control" type="text" formControlName="TrnAmount"
+                    <input id="{{ 'TrnAmount' + i }}" class="form-control" type="text" formControlName="TrnAmount"
                       (change)="onAmountChange(i, item)" (keydown)="onAmountEnterHandler($event,i,item)"
                       onClick="this.setSelectionRange(0, this.value.length);" onfocus="this.select()" appOnlyNumber/>
                   </div>
                   <div class="col-md-1">
-                    <input id="{{ 'myDepositList' + i }}" class="form-control" readonly type="text" formControlName="AccType" />
+                    <input class="form-control" readonly type="text" formControlName="AccType" />
                   </div>
                   <div class="col-md-2">
-                    <input id="{{ 'myDepositList' + i }}" class="form-control" readonly type="text" formControlName="AccNo" />
+                    <input class="form-control" readonly type="text" formControlName="AccNo" />
                   </div>
                   <div class="col-md-2">
-                    <input id="{{ 'myDepositList' + i }}" class="form-control" style="width: 80%; float: left" readonly type="text"
+                    <input class="form-control" style="width: 80%; float: left" readonly type="text"
                       formControlName="AccBalance" />
                     <i class="mdi mdi-delete-alert-outline" style="cursor: pointer" (click)="deleteItem(i, item)"></i>
                   </div>
