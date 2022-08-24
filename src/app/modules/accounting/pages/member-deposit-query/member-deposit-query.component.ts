@@ -189,6 +189,7 @@ export class MemberDepositQueryComponent implements OnInit, OnDestroy {
         }
         this.queryDataDetails = data;
         this.transactionList = data.Transactions;
+        console.log(data);
         this.depositQueryForm.controls['MemType'].setValue(data.MemType);
         this.depositQueryForm.controls['CorrAccountNo'].setValue(
           data.CorrAccDetails.CorrAccountNo
