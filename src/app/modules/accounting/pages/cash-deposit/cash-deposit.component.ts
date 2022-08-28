@@ -153,7 +153,7 @@ export class CashDepositComponent implements OnInit, OnDestroy {
       DepositedAccountList: this.fb.array([]),
       ModuleNo: new FormControl(''),
       CheckValidation: new FormControl('0'),
-      CtrlAccCloseFlag: new FormControl('1'),
+      CtrlAccCloseFlag: new FormControl('0'),
     });
     // this.addItem(new MemberGroupAccount());
     document.getElementById(`AccountTypeCode`).focus();
@@ -800,12 +800,18 @@ export class CashDepositComponent implements OnInit, OnDestroy {
       if(s.length>0){
         findStr = s[7].toString() + s[8].toString() + s[9].toString() + s[10].toString() + s[11].toString();
       }
-      if (currRow.AccType!=999 && s.length>0 && !s.includes(findStr)) {
+      console.log(findStr);
+      if (currRow.AccType!=999 && s.length>0 && !findStr.includes(this.cashDepositForm.value.MemberNo)) {
         var message =
           'There is a problem on GL Code: ' +
           currRow.GLAccNo.toString() +
           '. Please Delete that row and input again. If it shows problem again then refresh the page and input again.';
         alert(message);
+        setTimeout(() => {
+          const row = document.getElementById(`myDepositList${i}`);
+          console.log(row)
+          row.style.cssText = "background-color:yellow";
+        }, 100);
         return;
       }
     }
