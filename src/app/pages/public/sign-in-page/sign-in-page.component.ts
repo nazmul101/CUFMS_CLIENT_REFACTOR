@@ -1,4 +1,5 @@
 import { Component, OnInit } from '@angular/core';
+import { FormGroup, FormControl, Validators } from '@angular/forms';
 import { Router, ActivatedRoute } from '@angular/router';
 import { NgxSpinnerService } from 'ngx-spinner';
 import { ToastrService } from 'ngx-toastr';
@@ -14,6 +15,8 @@ export class SignInPageComponent implements OnInit {
   greetings: string;
   currentYear: any;
 
+  SignInForm : FormGroup;
+
   constructor(
     private route: ActivatedRoute,
     private router: Router,
@@ -24,6 +27,7 @@ export class SignInPageComponent implements OnInit {
   LoginID: string;
   Password: string;
   ngOnInit(): void {
+    this.initializeForm();
     this.authenticationService.Logout();
     localStorage.clear();
     this.returnUrl = this.route.snapshot.queryParams['returnUrl'] || '/';
@@ -42,17 +46,47 @@ export class SignInPageComponent implements OnInit {
     this.currentYear = value;
   }
 
+  initializeForm(){
+    this.SignInForm = new FormGroup({
+      LoginID: new FormControl('', [Validators.required]),
+      Password: new FormControl('')
+    });
+  }
+
+
   onEnterUsernameHandler(e: KeyboardEvent) {
     if (e.keyCode != 13) return;
     document.getElementById(`password`).focus();
+    //e.preventDefault();
   }
 
+  onEnterPasswordHandler(e: KeyboardEvent){
+    if( e.keyCode != 13 ) return;
+    document.getElementById(`submit`).focus();
+  }
+  
+
+  onKeyDownUsername(e: KeyboardEvent){
+    return ( 
+      (e.keyCode >= 48 && e.keyCode <= 57) 
+      || (e.keyCode == 8)
+      || (e.keyCode >= 96 && e.keyCode <= 105) );
+  }
+
+  // testButton = (e) => {
+  //   console.log("test ran!")
+  // }
+
   submitSignIn = () => {
+    this.LoginID = this.SignInForm.value.LoginID;
+    this.Password = this.SignInForm.value.Password;
+
     if (!this.LoginID) {
       this.toastr.info('Username is required field !', 'Warning');
       return;
     }
-    if (!this.Password) {
+    if (!this.Password ) {
+      //console.log("password is required! " + this.LoginID);
       this.toastr.info('Password is required field !', 'Warning');
       return;
     }
@@ -77,5 +111,9 @@ export class SignInPageComponent implements OnInit {
         this.spinner.hide();
       }
     );
+    // this.SignInForm.controls['LoginID'].setValue('');
+    // this.SignInForm.controls['Password'].setValue('');
+    // this.LoginID = '';
+    // this.Password = '';
   };
 }
