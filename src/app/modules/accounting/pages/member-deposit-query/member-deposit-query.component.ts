@@ -379,8 +379,7 @@ export class MemberDepositQueryComponent implements OnInit, OnDestroy {
 
   onCreate(): void {
 
-    if(this.CorrAccNo==null || this.CorrAccBalance==null)
-    {
+    if(!this.depositQueryForm.value.IsCashDeposit && (this.CorrAccNo==null || this.CorrAccBalance==null)){
       alert('Insufficent Corr. A/C Balance');
       return;
     }
