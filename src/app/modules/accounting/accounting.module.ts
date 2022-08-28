@@ -121,6 +121,7 @@ import { DailyReverseCsTransactionComponent } from './pages/daily-reverse-cs-tra
 import { CsLoanRescheduleComponent } from './pages/cs-loan-reschedule/cs-loan-reschedule.component';
 import { FinalAccountsReportComponent } from './pages/reports/final-accounts-report/final-accounts-report.component';
 import { DayEndProcessComponent } from './pages/day-end-process/day-end-process.component';
+import { DayEndProcessTestComponent } from './pages/day-end-process-test/day-end-process-test.component';
 import { LoanTimeAllowanceComponent } from './pages/loan-time-allowance/loan-time-allowance.component';
 import { MemberPictureAuthorizationComponent } from './pages/member-picture-authorization/member-picture-authorization.component';
 import { MemberSignatureAuthorizationComponent } from './pages/member-signature-authorization/member-signature-authorization.component';
@@ -310,6 +311,7 @@ import { ChequeBookCounterModalComponent } from './pages/counter-cheque-book/che
     CsVerifyDailyTransactionComponent,
     DailyReverseCsTransactionComponent,
     DayEndProcessComponent,
+    DayEndProcessTestComponent,
     MemberPictureAuthorizationComponent,
     MemberSignatureAuthorizationComponent,
     MemberReferancePictureAuthorizationComponent,
@@ -318,6 +320,7 @@ import { ChequeBookCounterModalComponent } from './pages/counter-cheque-book/che
     CsLoanRescheduleComponent,
     FinalAccountsReportComponent,
     DayEndProcessComponent,
+    DayEndProcessTestComponent,
     CashCollectionReportByACTypeComponent,
     LoanTimeAllowanceComponent,
     SuretyReleaseTransactionComponent,
@@ -381,6 +384,7 @@ import { ChequeBookCounterModalComponent } from './pages/counter-cheque-book/che
     OpenMemberInformationsComponent,
     AutoAccountOpenMemberInformationComponent,
     ChequeBookCounterModalComponent,
+    DayEndProcessTestComponent,
   ],
   imports: [
     CommonModule,

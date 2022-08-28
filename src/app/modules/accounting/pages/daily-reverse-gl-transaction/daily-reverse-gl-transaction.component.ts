@@ -106,6 +106,14 @@ export class DailyReverseGlTransactionComponent implements OnInit {
       })
     }
   }
+
+  onInputEnterHandler(e: KeyboardEvent){
+    if( e.keyCode != 13 ) return;
+    else{
+      this.onSearch();
+    }
+  }
+
   onDelete(){
     if(confirm("Are you you want to Delete information?")){
       this.budgetParameterService.DeleteDailyReverseGlTrnData(this.DailyReverseGlTrnForm.value.VoucherNo, Number(this.module)).pipe(first()).subscribe((x: any) => {
