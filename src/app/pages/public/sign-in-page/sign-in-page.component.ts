@@ -70,7 +70,9 @@ export class SignInPageComponent implements OnInit {
     return ( 
       (e.keyCode >= 48 && e.keyCode <= 57) 
       || (e.keyCode == 8)
-      || (e.keyCode >= 96 && e.keyCode <= 105) );
+      || (e.keyCode >= 96 && e.keyCode <= 105)
+      || (e.keyCode == 9)
+      );
   }
 
   // testButton = (e) => {
