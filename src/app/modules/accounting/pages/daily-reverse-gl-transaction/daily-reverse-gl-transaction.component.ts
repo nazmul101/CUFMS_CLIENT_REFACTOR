@@ -81,6 +81,7 @@ export class DailyReverseGlTransactionComponent implements OnInit {
     this.router.navigate(['accounting/']);
   }
   onSearch(){
+    this.DataList = [];
     this.DailyReverseGlTrnForm.controls['ModuleNo'].setValue(this.module);
     if(this.DailyReverseGlTrnForm.value.VoucherNo==""){
       alert("Please input the voucher no.");
@@ -110,7 +111,7 @@ export class DailyReverseGlTransactionComponent implements OnInit {
   onInputEnterHandler(e: KeyboardEvent){
     if( e.keyCode != 13 ) return;
     else{
-      this.onSearch();
+      this.onSearch();     
     }
   }
 
