@@ -786,13 +786,7 @@ export class CashDepositComponent implements OnInit, OnDestroy {
       });
   }
 
-  onCreate(): void {
-    if (this.cashDepositForm.invalid) {
-      alert('Please fill all the required field!');
-      return;
-    }
-    this.cashDepositForm.controls['ModuleNo'].setValue(this.module);
-
+  async validityCheck(){
     for (var i = 0; i < this.detailsData.DepositTransactions.length; i++) {
       var currRow = this.detailsData.DepositTransactions[i];
       var s = this.detailsData.DepositTransactions[i].AccNo.toString();
@@ -812,9 +806,20 @@ export class CashDepositComponent implements OnInit, OnDestroy {
           console.log(row)
           row.style.cssText = "background-color:yellow";
         }, 100);
-        return;
+        return true;
       }
     }
+    return false;
+  }
+
+   onCreate= async() =>{
+    if (this.cashDepositForm.invalid) {
+      alert('Please fill all the required field!');
+      return;
+    }
+    this.cashDepositForm.controls['ModuleNo'].setValue(this.module);
+    let validity = await this.validityCheck();
+    if(validity) return;
     this.spinner.show();
     var fValue = this.cashDepositForm.value;
     fValue.DepositedAccountList = this.detailsData.DepositTransactions;
