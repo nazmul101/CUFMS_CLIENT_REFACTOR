@@ -75,6 +75,7 @@ export interface IGLCodeChangeResponse {
   AccType: number;
   Data: ICashDepositTransactionModel[];
   Response: ICashDepositAccountDetails;
+  ShowPensionAdvanceMessage: boolean;
   ReadTrnLogicData: any;
 }
 
