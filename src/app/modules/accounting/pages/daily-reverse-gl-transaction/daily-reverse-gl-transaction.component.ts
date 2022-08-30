@@ -17,6 +17,7 @@ export class DailyReverseGlTransactionComponent implements OnInit {
   showOk: boolean = false;
   showDelete: boolean = false;
   searchBtnDis: boolean = true;
+  previousSearch: string;
   DataList:any[]=[];
   constructor(
     private budgetParameterService: BudgetParameterService,
@@ -81,6 +82,7 @@ export class DailyReverseGlTransactionComponent implements OnInit {
     this.router.navigate(['accounting/']);
   }
   onSearch(){
+    this.DataList = [];
     this.DailyReverseGlTrnForm.controls['ModuleNo'].setValue(this.module);
     if(this.DailyReverseGlTrnForm.value.VoucherNo==""){
       alert("Please input the voucher no.");
@@ -110,7 +112,10 @@ export class DailyReverseGlTransactionComponent implements OnInit {
   onInputEnterHandler(e: KeyboardEvent){
     if( e.keyCode != 13 ) return;
     else{
+      if( this.previousSearch === this.DailyReverseGlTrnForm.controls['VoucherNo'].value )
+        return;
       this.onSearch();
+      this.previousSearch = this.DailyReverseGlTrnForm.controls['VoucherNo'].value;      
     }
   }
 
