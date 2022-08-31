@@ -149,6 +149,7 @@ export class AccountTransferComponent implements OnInit {
       return;
     }
     this.spinner.show();
+    this.TransferViewModel.MemNo = this.AccountTransferForm.value.MemNo;
     this.SpecialAccountTransferService.Transfer(this.TransferViewModel)
       .pipe(takeUntil(this.destroy$))
       .subscribe((data) => {

@@ -348,6 +348,8 @@ export class MemberDepositQueryComponent implements OnInit, OnDestroy {
 
   onAmountEnterHandler(e: KeyboardEvent, i: number, x: FormGroup) {
     if (e.keyCode != 13) return;
+    if( i+1 == this.Transactions.length )
+      setTimeout(() => document.getElementById(`update`).focus(), 100);
     setTimeout(() => document.getElementById(`TrnAmount${i + 1}`).focus(), 100);
     // this.spinner.show();
     // var fValue = this.getFormValue() as DepositQueryCreateModel;
@@ -379,8 +381,7 @@ export class MemberDepositQueryComponent implements OnInit, OnDestroy {
 
   onCreate(): void {
 
-    if(this.CorrAccNo==null || this.CorrAccBalance==null)
-    {
+    if(!this.depositQueryForm.value.IsCashDeposit && (this.CorrAccNo==null || this.CorrAccBalance==null)){
       alert('Insufficent Corr. A/C Balance');
       return;
     }
@@ -496,6 +497,11 @@ export class MemberDepositQueryComponent implements OnInit, OnDestroy {
     }
 
     this.getReportToken();
+  }
+
+
+  public onEnterUpdateHandler(e: KeyboardEvent): void{
+    if( e.keyCode != 13 ) return;
   }
 
   private setIframe = (x: any) => {

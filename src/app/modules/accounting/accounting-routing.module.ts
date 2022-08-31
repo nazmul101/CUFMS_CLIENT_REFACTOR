@@ -30,6 +30,7 @@ import { CsVerifyDailyTransactionComponent } from './pages/cs-verify-daily-trans
 import { DailyReverseCsTransactionComponent } from './pages/daily-reverse-cs-transaction/daily-reverse-cs-transaction.component';
 import { DailyReverseGlTransactionComponent } from './pages/daily-reverse-gl-transaction/daily-reverse-gl-transaction.component';
 import { DayEndProcessComponent } from './pages/day-end-process/day-end-process.component';
+import { DayEndProcessTestComponent } from './pages/day-end-process-test/day-end-process-test.component';
 import { DistrictCodeMaintenanceComponent } from './pages/district-code-maintenance/district-code-maintenance.component';
 import { DivisionCodeMaintenanceComponent } from './pages/division-code-maintenance/division-code-maintenance.component';
 import { EditLoanAccountComponent } from './pages/edit-loan-account/edit-loan-account.component';
@@ -507,6 +508,10 @@ const routes: Routes = [
     component: DayEndProcessComponent,
   },
   {
+    path: 'day-end-process-test',
+    component: DayEndProcessTestComponent,
+  },
+  {
     path: 'member-picture-authorization',
     component: MemberPictureAuthorizationComponent,
   },
@@ -531,16 +536,19 @@ const routes: Routes = [
     component: FinalAccountsReportComponent,
   },
   { path: 'day-end-process', component: DayEndProcessComponent },
+  { path: 'day-end-process-test', component: DayEndProcessTestComponent },
   {
     path: 'cash-collection-report-by-a-c-type',
     component: CashCollectionReportByACTypeComponent,
   },
   { path: 'day-end-process', component: DayEndProcessComponent },
+  { path: 'day-end-process-test', component: DayEndProcessTestComponent },
   {
     path: 'loan-time-allowance-ta',
     component: LoanTimeAllowanceComponent,
   },
   { path: 'day-end-process', component: DayEndProcessComponent },
+  { path: 'day-end-process-test', component: DayEndProcessTestComponent },
   {
     path: 'loan-surety-release',
     component: SuretyReleaseTransactionComponent,
