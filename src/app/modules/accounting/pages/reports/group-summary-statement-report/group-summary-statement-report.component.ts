@@ -202,6 +202,7 @@ export class GroupSummaryStatementReportComponent implements OnInit, OnDestroy {
             // invalid memberno
             if (this.MemberDetailsList.MemberNo == 0) {
               alert('Invalid Member No!');
+              this.GroupSummaryStatementForm.controls['MemNo'].setValue(" ");
             }
             if (this.MemberDetailsList.MemberName) {
               this.GroupSummaryStatementForm.patchValue({

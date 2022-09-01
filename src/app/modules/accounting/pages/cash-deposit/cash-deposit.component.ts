@@ -507,7 +507,7 @@ export class CashDepositComponent implements OnInit, OnDestroy {
       'this.detailsData.AccountGroupList==>',
       this.detailsData.AccountGroupList
     );
-
+    console.log("Deposit Transaction===>", this.detailsData.DepositTransactions)
     if (this.detailsData.DepositTransactions) {
       var selectedItem = this.detailsData.DepositTransactions.filter(
         (x) => x.GLAccNo == item.GLAccNo
@@ -544,6 +544,7 @@ export class CashDepositComponent implements OnInit, OnDestroy {
         return;
       }
     }
+
     this.detailsData.DepositTransactions[i].Selected = true;
     this.detailsData.DepositTransactions[i].GLAccNo = item.GLAccNo;
     this.detailsData.GLCashCode = this.inputHelpData.UserCashCode;
@@ -575,6 +576,9 @@ export class CashDepositComponent implements OnInit, OnDestroy {
         }
         this.detailsData.DepositTransactions = r.Data;
         this.detailsData.ReadTrnLogicData = r.ReadTrnLogicData;
+        this.showPensionMessage = r.ShowPensionAdvanceMessage
+            ? true
+            : false;
         await this.ReloadRepositList(r.Data);
         await this.setAccountDetails(r.Response);
         //this.getAccountDetails(this.detailsData.DepositTransactions[i].AccNo);
