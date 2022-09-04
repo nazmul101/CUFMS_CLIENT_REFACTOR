@@ -16,33 +16,36 @@
           type="radio"
           value="2"
           name="rbTrnMode"
+          id="rbTrnMode2_tm"
           formControlName="rbTrnMode"
         />
       </div>
 
-      <label class="col-md-3 col-form-label">Credit</label>
+      <label class="col-md-3 col-form-label" for="rbTrnMode2_tm" >Credit</label>
 
       <div class="col-md-1">
         <input
           type="radio"
           value="1"
           name="rbTrnMode"
+          id="rbTrnMode1_tm"
           formControlName="rbTrnMode"
         />
       </div>
 
-      <label class="col-md-3 col-form-label">Debit</label>
+      <label class="col-md-3 col-form-label" for="rbTrnMode1_tm" >Debit</label>
 
       <div class="col-md-1">
         <input
           type="radio"
           value="0"
           name="rbTrnMode"
+          id="rbTrnMode0_tm"
           formControlName="rbTrnMode"
         />
       </div>
 
-      <label class="col-md-3 col-form-label">All</label>
+      <label class="col-md-3 col-form-label" for="rbTrnMode0_tm" >All</label>
     </div>
 
     <div class="form-group row">
@@ -54,33 +57,36 @@
           type="radio"
           value="1"
           name="rbReportMode"
+          id="rbReportMode1_rm"
           formControlName="rbReportMode"
         />
       </div>
 
-      <label class="col-md-3 col-form-label">Cash</label>
+      <label class="col-md-3 col-form-label" for="rbReportMode1_rm" >Cash</label>
 
       <div class="col-md-1">
         <input
           type="radio"
           value="3"
           name="rbReportMode"
+          id="rbReportMode3_rm"
           formControlName="rbReportMode"
         />
       </div>
 
-      <label class="col-md-3 col-form-label">Transfer</label>
+      <label class="col-md-3 col-form-label" for="rbReportMode3_rm" >Transfer</label>
 
       <div class="col-md-1">
         <input
           type="radio"
           value="0"
           name="rbReportMode"
+          id="rbReportMode0_rm"
           formControlName="rbReportMode"
         />
       </div>
 
-      <label class="col-md-3 col-form-label">Both</label>
+      <label class="col-md-3 col-form-label" for="rbReportMode0_rm" >Both</label>
     </div>
 
     <div class="form-group row">
@@ -99,7 +105,7 @@
         />
       </div>
       <!-- style="margin-left: 0.6rem" -->
-      <label class="col-md-3 col-form-label">All</label>
+      <label class="col-md-3 col-form-label" for="IsAllTeller" >All</label>
       <div class="col-md-3">
         <input
           appOnlyNumber
@@ -109,6 +115,7 @@
           id="TellerCode"
           formControlName="TellerCode"
           name="TellerCode"
+          [attr.disabled]="CsVchWiseTransactionReportForm.value.IsAllTeller ? '' : null"
         />
       </div>
 
@@ -148,7 +155,7 @@
         />
       </div>
       <!-- style="margin-left: 0.6rem" -->
-      <label class="col-md-3 col-form-label">All</label>
+      <label class="col-md-3 col-form-label" for="IsAllCollector" >All</label>
       <div class="col-md-3">
         <input
           appOnlyNumber
@@ -158,6 +165,7 @@
           id="CollectorCode"
           formControlName="CollectorCode"
           name="CollectorCode"
+          [attr.disabled]="CsVchWiseTransactionReportForm.value.IsAllCollector ? '' : null"
         />
       </div>
 
@@ -187,22 +195,24 @@
           type="radio"
           value="0"
           name="rbCollection"
+          id="allcollection"
           formControlName="rbCollection"
         />
       </div>
 
-      <label class="col-md-3 col-form-label">All - Collection</label>
+      <label class="col-md-3 col-form-label" for="allcollection" >All - Collection</label>
 
       <div class="col-md-1">
         <input
           type="radio"
           value="1"
           name="rbCollection"
+          id="withoutboothcollection"
           formControlName="rbCollection"
         />
       </div>
 
-      <label class="col-md-3 col-form-label">WithOut Booth Collection</label>
+      <label class="col-md-3 col-form-label" for="withoutboothcollection" >WithOut Booth Collection</label>
 
       <div class="col-md-1">
         <input
@@ -210,10 +220,11 @@
           value="3"
           name="rbCollection"
           formControlName="rbCollection"
+          id="onlyboothcollection"
         />
       </div>
 
-      <label class="col-md-3 col-form-label">Only Booth Collection</label>
+      <label class="col-md-3 col-form-label" for="onlyboothcollection" >Only Booth Collection</label>
     </div>
 
     <div class="form-group row">

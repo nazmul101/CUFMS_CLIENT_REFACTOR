@@ -44,7 +44,7 @@
         />
       </div>
 
-      <label class="col-md-3 col-form-label">All Collector Code</label>
+      <label class="col-md-3 col-form-label" for="IsAllCollector" >All Collector Code</label>
       <div class="col-md-3">
         <input
           appOnlyNumber
@@ -54,6 +54,7 @@
           id="CollectorCode"
           formControlName="CollectorCode"
           name="CollectorCode"
+          [attr.disabled]="DetailListReportForm.value.IsAllCollector ? '' : null"
         />
       </div>
 
@@ -90,7 +91,7 @@
         />
       </div>
 
-      <label class="col-md-3 col-form-label">All Group Name</label>
+      <label class="col-md-3 col-form-label" for="IsAllGroup" >All Group Name</label>
       <div class="col-md-3">
         <input
           appOnlyNumber
@@ -100,6 +101,7 @@
           id="GroupCode"
           formControlName="GroupCode"
           name="GroupCode"
+          [attr.disabled]="DetailListReportForm.value.IsAllGroup ? '' : null"
         />
       </div>
 
@@ -128,11 +130,12 @@
           class="form-check-input ml-1 checkbox"
           style="margin: 0.8rem"
           name="chbCloseAC"
+          id="chbCloseAC"
           formControlName="chbCloseAC"
         />
       </div>
 
-      <label class="col-md-4 col-form-label"
+      <label class="col-md-4 col-form-label" for="chbCloseAC"
         >With Close A/C (Financial Year)</label
       >
 
@@ -144,11 +147,12 @@
           class="form-check-input ml-1 checkbox"
           style="margin: 0.8rem"
           name="chbMiscAC"
+          id="chbMiscAC"
           formControlName="chbMiscAC"
         />
       </div>
 
-      <label class="col-md-4 col-form-label">Misc. Account Report</label>
+      <label class="col-md-4 col-form-label" for="chbMiscAC" >Misc. Account Report</label>
     </div>
 
     <div *ngIf="showByOldAC" class="form-group row">
@@ -158,11 +162,12 @@
           class="form-check-input ml-1 checkbox"
           style="margin: 0.8rem"
           name="chbByOldAC"
+          id="chbByOldAC"
           formControlName="chbByOldAC"
         />
       </div>
 
-      <label class="col-md-4 col-form-label">By Old Account No.</label>
+      <label class="col-md-4 col-form-label" for="chbByOldAC" >By Old Account No.</label>
     </div>
 
     <div class="form-group row">
@@ -172,24 +177,26 @@
           type="radio"
           value="0"
           name="rbLanguage"
+          id="rbLanguage0"
           formControlName="rbLanguage"
           
         />
       </div>
 
-      <label class="col-md-3 col-form-label">English Mode</label>
+      <label class="col-md-3 col-form-label" for="rbLanguage0" >English Mode</label>
 
       <div class="col-md-1">
         <input
           type="radio"
           value="1"
           name="rbLanguage"
+          id="rbLanguage1"
           formControlName="rbLanguage"
           
         />
       </div>
 
-      <label class="col-md-3 col-form-label">Bangla Mode</label>
+      <label class="col-md-3 col-form-label" for="rbLanguage1" >Bangla Mode</label>
     </div>
 
     <div class="buttons">

@@ -7,6 +7,10 @@
   border: 0;
 }
 
+label{
+  cursor: pointer;
+}
+
 .title {
   background: #6c757d !important;
   color: #fff;

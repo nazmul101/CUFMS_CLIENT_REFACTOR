@@ -13,6 +13,7 @@
       <div class="col-md-3">
         <input
           (focusout)="onChangeMemNo($event)"
+          (keypress)="onMemNoEnterHandler($event)"
           type="text"
           class="form-control"
           id="MemNo"
