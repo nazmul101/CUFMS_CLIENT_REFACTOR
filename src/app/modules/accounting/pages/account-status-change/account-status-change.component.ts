@@ -144,7 +144,7 @@ export class AccountStatusChangeComponent implements OnInit {
       return;
     }
     this.AccType = e.target.value;
-    this.AccountingService.GetAccountNumber(
+    this.AccountingService.GetAccountNumbers(
       Number(this.MemType),
       Number(this.MemNo),
       Number(this.AccType)
