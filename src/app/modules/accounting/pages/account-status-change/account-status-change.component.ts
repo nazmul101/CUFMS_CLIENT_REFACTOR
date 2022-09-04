@@ -21,6 +21,7 @@ export class AccountStatusChangeComponent implements OnInit {
   MemType: string = '';
   AccType: string = '';
   AccountNo: string = '';
+  AccountNos: string[] = [];
   Id: string = '';
   MemInfoList = [];
   accTypeList = [];
@@ -54,6 +55,7 @@ export class AccountStatusChangeComponent implements OnInit {
       AccountTypeId: new FormControl(''),
       SelectedAccountType: new FormControl('0'),
       AccountNo: new FormControl(''),
+      AccountNoSelectedSelectedChangeStatus: new FormControl('0'),
       CurrentStatus: new FormControl(''),
       Since: new FormControl(''),
       CurrentReference: new FormControl(''),
@@ -74,6 +76,7 @@ export class AccountStatusChangeComponent implements OnInit {
 
   onEnterAccountTypeIdHandler(e: KeyboardEvent) {
     if (e.keyCode != 13) return;
+    this.selectAccountTypeChangeHandler(e);
     document.getElementById(`SelectedChangeStatus`).focus();
   }
 
@@ -135,6 +138,7 @@ export class AccountStatusChangeComponent implements OnInit {
   };
 
   selectAccountTypeChangeHandler = (e) => {
+    this.spinner.show();
     if (!this.MemNo) {
       alert('Please Insert Member No!');
       return;
@@ -149,12 +153,14 @@ export class AccountStatusChangeComponent implements OnInit {
       .subscribe(
         (x: any) => {
           this.spinner.hide();
-          if (x.AccountNo == null) {
+          if (x[0].AccountNo == null) {
             alert('Account Not In File!');
             this.initializeForm();
             return;
           } else {
-            this.AccountNo = x.AccountNo;
+            this.AccountNo = x[0].AccountNo;
+            this.AccountNos = x;
+            this.spinner.show();
             this.AccountingService.GetAccountInfo(Number(this.AccountNo))
               .pipe(first())
               .subscribe(
@@ -170,6 +176,7 @@ export class AccountStatusChangeComponent implements OnInit {
                   this.AccountStatusChangeForm.patchValue({
                     AccountTypeId: this.AccType,
                     AccountNo: this.AccountNo,
+                    AccountNoSelectedSelectedChangeStatus: this.AccountNo,
                     Balance: (x.AccBalance).toLocaleString('en-US', { minimumFractionDigits: 2 }),
                     TotalLienAmount: x.AccLienAmt.toLocaleString('en-US', { minimumFractionDigits: 2 }),
                     CurrentReference: x.AccStatusNote,
@@ -194,6 +201,42 @@ export class AccountStatusChangeComponent implements OnInit {
     );
     document.getElementById(`SelectedChangeStatus`).focus();
   };
+
+  onAccountNoSelectedChangeStatus(e){
+    this.spinner.show();
+    let FormData = this.AccountStatusChangeForm.value;
+    console.log( FormData.AccountNoSelectedSelectedChangeStatus );
+    this.AccountingService.GetAccountInfo(Number( e.target.value ))
+              .pipe(first())
+              .subscribe(
+                (x: any) => {
+                  this.spinner.hide();
+                  this.AccInfo = x;
+                  this.Id = x.Id;
+                  let status = this.accStatusList.find(
+                    (i) => i.Id == x.AccStatus
+                  );
+                  
+                  console.log("this is value", x)
+                  this.AccountStatusChangeForm.patchValue({
+                    AccountTypeId: this.AccType,
+                    AccountNo: this.AccountNo,
+                    Balance: (x.AccBalance).toLocaleString('en-US', { minimumFractionDigits: 2 }),
+                    TotalLienAmount: x.AccLienAmt.toLocaleString('en-US', { minimumFractionDigits: 2 }),
+                    CurrentReference: x.AccStatusNote,
+                    CurrentStatus: status.Description,
+                    Since: new Date(x.AccStatusDate).toLocaleDateString(
+                      'en-GB'
+                    ),
+                  });
+                },
+                (err) => {
+                  this.spinner.hide();
+                }
+              );
+              this.spinner.hide();
+  }
+
   convertDateToString(str) {
     var date = new Date(str),
       mnth = ('0' + (date.getMonth() + 1)).slice(-2),

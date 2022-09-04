@@ -45,7 +45,7 @@
           (change)="CollectorChbChange()"
         />
       </div>
-      <label class="col-md-3 col-form-label">All Collector Code </label>
+      <label class="col-md-3 col-form-label" for="CollectorChb" >All Collector Code </label>
       <div class="col-md-2">
         <input
           type="text"
@@ -54,6 +54,7 @@
           formControlName="CollectorCodeInput"
           name="CollectorCodeInput"
           (focusout)="CollectorCodeChange()"
+          [attr.disabled]="DepositDefaultForm.value.CollectorChb ? '' : null"
         />
       </div>
       <div class="col-md-4">
@@ -85,7 +86,7 @@
           (change)="GroupDDlChb()"
         />
       </div>
-      <label class="col-md-3 col-form-label">All Group No</label>
+      <label class="col-md-3 col-form-label" for="GroupChb" >All Group No</label>
       <div class="col-md-2">
         <input
         appOnlyNumber
@@ -95,6 +96,7 @@
           formControlName="GroupNameInput"
           name="GroupNameInput"
           (focusout)="GroupInputChange()"
+          [attr.disabled]="DepositDefaultForm.value.GroupChb ? '' : null"
         />
       </div>
       <div class="col-md-4">
@@ -148,11 +150,12 @@
           type="radio"
           value="0"
           name="LoanInfoRb"
+          id="LoanInfoRb0"
           formControlName="LoanInfoRb"
         />
       </div>
 
-      <label class="col-md-3 col-form-label"
+      <label class="col-md-3 col-form-label" for="LoanInfoRb0"
         >Input Defaulter No. of Period
       </label>
       <div class="col-md-2">
@@ -182,11 +185,12 @@
           type="radio"
           value="1"
           name="LoanInfoRb"
+          id="LoanInfoRb1"
           formControlName="LoanInfoRb"
         />
       </div>
 
-      <label class="col-md-3 col-form-label">All Period </label>
+      <label class="col-md-3 col-form-label" for="LoanInfoRb1" >All Period </label>
     </div>
 
     <div class="buttons">
