@@ -45,6 +45,7 @@ export class LoanDisbursementDataModel{
     AccTypeClass?:number
     AccountNo?:string
     CorrAccountNo?:string
+    MemColCode: string;
     Transactions?: IDisbursementTransactionModel[]
 }
 
@@ -64,6 +65,8 @@ export interface LoanDisbursementCreateModel{
     TransactionTypeCode?:number
     BankChequeNo?:string
     BankCode?:number
+    MemRegNo?: number;
+    MemColCode: string;
     Transactions: IDisbursementTransactionModel[],
     AccountDetails?:IDisbursementAccountDetails
 }
@@ -115,10 +118,10 @@ export interface IDisbursementAccountDetails{
     Period?:string;
     MatruityDate?:string;
     CertNo?:string;
-    
+
 
     AccOrgAmt?:string
-    
+
     AccRenwlDate?:string
 
     SancAmount?:string

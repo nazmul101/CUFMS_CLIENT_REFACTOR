@@ -103,6 +103,8 @@ export class LoanDisbursementComponent implements OnInit, OnDestroy {
       MemType: new FormControl('0'),
       AccTypeClass: new FormControl('0'),
       AccProductGLCode: new FormControl('0'),
+      MemRegNo: new FormControl('0'),
+      MemColCode: new FormControl(''),
       Transactions: this.fb.array([]),
     });
   }
@@ -159,7 +161,7 @@ export class LoanDisbursementComponent implements OnInit, OnDestroy {
       } else {
         document.getElementById(`TransactionTypeCode`).focus();
       }
-      
+
     }
   }
 
@@ -202,6 +204,7 @@ export class LoanDisbursementComponent implements OnInit, OnDestroy {
           alert(data.Message);
           return;
         }
+        console.log("this is member data=> ",data);
         this.detailsData = data;
         this.loanDisbursementForm.controls['MemType'].setValue(data.MemType);
         document.getElementById(`AccountTypeCode`).focus();
@@ -400,6 +403,7 @@ export class LoanDisbursementComponent implements OnInit, OnDestroy {
     fValue.Transactions[i].Selected = true;
     fValue.Transactions[i].PayTypeDes = item.PayTypeDes;
     fValue.Transactions[i].TrnAmount = item.TrnAmount;
+
     this.pService
       .onItemChange(fValue)
       .pipe(takeUntil(this.destroy$))
@@ -419,6 +423,9 @@ export class LoanDisbursementComponent implements OnInit, OnDestroy {
     fValue.Transactions[i].Selected = true;
     fValue.Transactions[i].PayTypeDes = item.PayTypeDes;
     fValue.Transactions[i].TrnAmount = item.TrnAmount;
+    fValue.MemRegNo = this.detailsData.MemRegNo;
+    fValue.MemColCode = this.detailsData.MemColCode;
+    console.log(this.detailsData.MemColCode);
     this.pService
       .onItemChange(fValue)
       .pipe(takeUntil(this.destroy$))
@@ -511,7 +518,7 @@ export class LoanDisbursementComponent implements OnInit, OnDestroy {
     else{
       this.reportModel.Values.push(new ReportKeyValue('VchNo', fValue.VoucherNo));
     }
-  
+
     this.reportModel.Values.push(
       new ReportKeyValue('transactionTypeCode', fValue.TransactionTypeCode)
     );

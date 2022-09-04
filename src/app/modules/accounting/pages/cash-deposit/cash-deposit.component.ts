@@ -507,7 +507,7 @@ export class CashDepositComponent implements OnInit, OnDestroy {
       'this.detailsData.AccountGroupList==>',
       this.detailsData.AccountGroupList
     );
-
+    console.log("Deposit Transaction===>", this.detailsData.DepositTransactions)
     if (this.detailsData.DepositTransactions) {
       var selectedItem = this.detailsData.DepositTransactions.filter(
         (x) => x.GLAccNo == item.GLAccNo
