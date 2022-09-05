@@ -44,7 +44,7 @@
           (change)="ChbForCollector()"
         />
       </div>
-      <label class="col-md-3 col-form-label">All Collector Code </label>
+      <label class="col-md-3 col-form-label" for="CollectorChb" >All Collector Code </label>
       <div class="col-md-2">
         <input
           type="text"
@@ -53,6 +53,7 @@
           formControlName="AllCollectorCodeInput"
           name="AllCollectorCodeInput"
           (focusout)="CollectorCodeChange()"
+          [attr.disabled]="AccountOpenCloseForm.value.CollectorChb ? '' : null"
         />
       </div>
       <div class="col-md-5">
@@ -84,7 +85,7 @@
           (change)="ChbForGroupCode()"
         />
       </div>
-      <label class="col-md-3 col-form-label">All Group Code </label>
+      <label class="col-md-3 col-form-label" for="GroupChb" >All Group Code </label>
       <div class="col-md-2">
         <input
           appOnlyNumber
@@ -94,6 +95,7 @@
           formControlName="AllGroupCodeInput"
           name="AllGroupCodeInput"
           (focusout)="GroupCodeChange()"
+          [attr.disabled]="AccountOpenCloseForm.value.GroupChb ? '' : null"
         />
       </div>
       <div class="col-md-5">
@@ -125,7 +127,7 @@
           (change)="ChbForGender()"
         />
       </div>
-      <label class="col-md-3 col-form-label">All Gender </label>
+      <label class="col-md-3 col-form-label" for="GenderChb" >All Gender </label>
       <div class="col-md-2">
         <select
           class="form-control pt-0"
@@ -181,7 +183,7 @@
           formControlName="ByDate"
         />
       </div>
-      <label class="col-md-2 col-form-label">By Date</label>
+      <label class="col-md-2 col-form-label" for="ByDate" >By Date</label>
     </div>
 
     <div class="form-group row">
@@ -191,11 +193,12 @@
           checked
           type="radio"
           value="0"
+          id="InfoModeRb0"
           name="InfoModeRb"
           formControlName="InfoModeRb"
         />
       </div>
-      <label class="col-md-3 col-form-label">Open Information</label>
+      <label class="col-md-3 col-form-label" for="InfoModeRb0" >Open Information</label>
     </div>
 
     <div class="form-group row">
@@ -204,12 +207,13 @@
         <input
           type="radio"
           value="1"
+          id="InfoModeRb1"
           name="InfoModeRb"
           formControlName="InfoModeRb"
         />
       </div>
 
-      <label class="col-md-3 col-form-label mt-2">Close Information</label>
+      <label class="col-md-3 col-form-label mt-2" for="InfoModeRb1" >Close Information</label>
     </div>
 
     <div class="buttons mb-2">

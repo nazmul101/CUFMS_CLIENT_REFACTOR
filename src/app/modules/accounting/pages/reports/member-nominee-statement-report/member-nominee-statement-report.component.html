@@ -45,7 +45,7 @@
         />
       </div>
       <!-- style="margin-left: 0.6rem" -->
-      <label class="col-md-3 col-form-label">All - Account Type</label>
+      <label class="col-md-3 col-form-label" for="IsAllAccTypeCheckbox" >All - Account Type</label>
       <div class="col-md-3">
         <input
           appOnlyNumber
@@ -55,6 +55,7 @@
           id="CodeNumber"
           formControlName="AccTypeCode"
           name="CodeNumber"
+          [attr.disabled]="MemberNomineeStatementForm.value.IsAllAccType ? '' : null"
         />
       </div>
 

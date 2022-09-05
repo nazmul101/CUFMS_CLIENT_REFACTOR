@@ -58,7 +58,7 @@
           (change)="CollectorDDlChb()"
         />
       </div>
-      <label class="col-md-3 col-form-label">All Collector Code </label>
+      <label class="col-md-3 col-form-label" for="CollectorChb" >All Collector Code </label>
       <div class="col-md-2">
         <input
         appOnlyNumber
@@ -68,6 +68,7 @@
           formControlName="CollectorCodeInput"
           name="CollectorCodeInput"
           (focusout)="CollectorInputChange()"
+          [attr.disabled]="LoanRecoveryForm.value.CollectorChb ? '' : null"
         />
       </div>
       <div class="col-md-4">
@@ -99,7 +100,7 @@
           (change)="GroupDDlChb()"
         />
       </div>
-      <label class="col-md-3 col-form-label">All Group Name</label>
+      <label class="col-md-3 col-form-label" for="GroupChb" >All Group Name</label>
       <div class="col-md-2">
         <input
         appOnlyNumber
@@ -109,6 +110,7 @@
           formControlName="GroupNameInput"
           name="GroupNameInput"
           (focusout)="GroupInputChange()"
+          [attr.disabled]="LoanRecoveryForm.value.GroupChb ? '' : null"
         />
       </div>
       <div class="col-md-4">
@@ -135,24 +137,26 @@
           checked
           type="radio"
           value="0"
+          id="CollectionRb0"
           name="CollectionRb"
           formControlName="CollectionRb"
         />
       </div>
 
-      <label class="col-md-3 col-form-label">Collection</label>
+      <label class="col-md-3 col-form-label" for="CollectionRb0" >Collection</label>
 
       <div class="col-md-1">
         <input
           checked
           type="radio"
           value="1"
+          id="CollectionRb1"
           name="CollectionRb"
           formControlName="CollectionRb"
         />
       </div>
 
-      <label class="col-md-3 col-form-label">Non Collection</label>
+      <label class="col-md-3 col-form-label" for="CollectionRb1" >Non Collection</label>
     </div>
     <div class="form-group row">
       <div class="col-md-4"></div>
@@ -163,12 +167,13 @@
           type="checkbox"
           id="chbOldAccNoWise"
           value="0"
+          id="chbOldAccNoWise0"
           name="chbOldAccNoWise"
           formControlName="chbOldAccNoWise"
          
         />
       </div>
-      <label class="col-md-3 col-form-label">Old A/C No. Wise </label>
+      <label class="col-md-3 col-form-label" for="chbOldAccNoWise0" >Old A/C No. Wise </label>
     </div>
     <div class="form-group row">
       <div class="col-md-4"></div>
@@ -177,12 +182,13 @@
           checked
           type="radio"
           value="0"
+          id="LangModeRb0"
           name="LangModeRb"
           formControlName="LangModeRb"
         />
       </div>
 
-      <label class="col-md-3 col-form-label">English Mode</label>
+      <label class="col-md-3 col-form-label" for="LangModeRb0" >English Mode</label>
 
       <div class="col-md-1">
         <input
@@ -190,11 +196,12 @@
           type="radio"
           value="1"
           name="LangModeRb"
+          id="LangModeRb1"
           formControlName="LangModeRb"
         />
       </div>
 
-      <label class="col-md-3 col-form-label">Bangla Mode</label>
+      <label class="col-md-3 col-form-label" for="LangModeRb1" >Bangla Mode</label>
     </div>
 
     <div class="buttons mb-2">
