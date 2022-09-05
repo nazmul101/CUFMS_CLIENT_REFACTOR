@@ -646,6 +646,7 @@ export class CashDepositComponent implements OnInit, OnDestroy {
         this.spinner.hide();
         if (r.Success) {
           this.detailsData.DepositTransactions = r.Data;
+          console.log("After amount change>>>",r.Data);
           if (this.detailsData.TrnMode == 1) {
             await this.setAccountDetails(r.Response);
           }
