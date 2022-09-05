@@ -18,13 +18,14 @@
         />
       </div>
       <!-- style="margin-left: 0.6rem" -->
-      <label class="col-md-3 col-form-label"> All Unit Code:</label>
+      <label class="col-md-3 col-form-label" for="IsAllUnitCodeCheckbox" > All Unit Code:</label>
 
       <div class="col-md-6">
         <select
           disabled="IsAllUnitCodeDisabled"
           class="form-control"
           formControlName="AllUnitCode"
+          [attr.disabled]="GLAccountStatementReportForm.value.IsAllUnitCode ? '' : null"
         >
           <option value="0">-Select-</option>
           <option
@@ -179,8 +180,9 @@
           value="1"
           name="rbReportName"
           formControlName="rbReportName"
+          id="rbReportName1"
         />
-        <label class="col-md-8 col-form-label"
+        <label class="col-md-8 col-form-label" for="rbReportName1"
           >GL Account Statement Report[Details]</label
         >
       </div>
@@ -194,8 +196,9 @@
           value="2"
           name="rbReportName"
           formControlName="rbReportName"
+          id="rbReportName2"
         />
-        <label class="col-md-8 col-form-label"
+        <label class="col-md-8 col-form-label" for="rbReportName2"
           >GL Account Statement Report(Vch. Wise Consolidated)</label
         >
       </div>
@@ -209,8 +212,9 @@
           value="3"
           name="rbReportName"
           formControlName="rbReportName"
+          id="rbReportName3"
         />
-        <label class="col-md-8 col-form-label"
+        <label class="col-md-8 col-form-label" for="rbReportName3"
           >GL Account Statement Report(Day Wise Consolidated)</label
         >
       </div>

@@ -46,7 +46,7 @@
         />
       </div>
       <!-- style="margin-left: 0.6rem" -->
-      <label class="col-md-3 col-form-label">Show Zero ?</label>
+      <label class="col-md-3 col-form-label" for="IsZeroCheckbox" >Show Zero ?</label>
     </div>
 
     <div class="form-group row">
@@ -57,12 +57,13 @@
           checked
           type="radio"
           value="0"
+          id="LanguageModeRb0"
           name="LanguageModeRb"
           formControlName="LanguageModeRb"
         />
       </div>
 
-      <label class="col-md-2 col-form-label">English Mode</label>
+      <label class="col-md-2 col-form-label" for="LanguageModeRb0">English Mode</label>
 
       <div class="col-md-1">
         <input
@@ -70,10 +71,11 @@
           value="1"
           name="LanguageModeRb"
           formControlName="LanguageModeRb"
+          id="LanguageModeRb1"
         />
       </div>
 
-      <label class="col-md-2 col-form-label">Bangla Mode</label>
+      <label class="col-md-2 col-form-label" for="LanguageModeRb1" >Bangla Mode</label>
     </div>
 
     <div class="form-group row">
@@ -82,14 +84,14 @@
         <input
           class="form-check-input checkbox"
           type="checkbox"
-          id="IsZeroCheckbox"
+          id="OnlyCashInHandAndBankCheckBox"
           value="0"
           formControlName="CashAndHandControl"
           [(ngModel)]="chbIsBankypeStatus"
         />
       </div>
       <!-- style="margin-left: 0.6rem" -->
-      <label class="col-md-3 col-form-label">Only Cash In Hand & Bank</label>
+      <label class="col-md-3 col-form-label" for="OnlyCashInHandAndBankCheckBox" >Only Cash In Hand & Bank</label>
     </div>
 
     <div class="buttons">
