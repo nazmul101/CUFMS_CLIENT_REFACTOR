@@ -5,6 +5,10 @@
   padding: 2px;
 }
 
+label {
+  cursor: pointer;
+}
+
 .iframeStyle {
   height: 1500px;
   width: 100%;

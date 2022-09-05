@@ -58,32 +58,27 @@ export class MemberAdmissionFormComponent implements OnInit {
     this.initializeForm();
   }
   private initializeForm() {
-   
     this.MemberAdmissionForm = new FormGroup({
       AllMemberFrom:new FormControl('0'),
       AllMemberTo:new FormControl('0'),
       MemberFrom: new FormControl(''),
       MemberTo:new FormControl(''),
-      
-
-      
     });
-
-  
     this.getInputHelpData();
   }
   public getInputHelpData()
   {
-   this.memberAdmissionInfoReportService.GetInputHelpData().pipe(first()).subscribe((data:any)=>
-   {
-   this.pageLoadModel=data;
    this.spinner.show();
-   setTimeout(() => {
-  }, 5000);
-   this.spinner.hide();
-   console.log("All Data:",this.pageLoadModel)
-
-   });
+   this.memberAdmissionInfoReportService.GetInputHelpData()
+   .pipe(first())
+   .subscribe((data:any)=>
+    {
+      this.pageLoadModel=data;
+      // setTimeout(() => {
+      // }, 5000);
+      this.spinner.hide();
+      console.log("All Data:",this.pageLoadModel)
+    });
   }
 
  public MemberFromChange()

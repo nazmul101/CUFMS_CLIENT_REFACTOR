@@ -7,11 +7,12 @@
           type="radio"
           class="form-check-input position-static ml-1 checkbox"
           value="1"
+          id="rbReportName1"
           name="rbReportName"
           formControlName="rbReportName"
           (click)="AllMemberRb()"
         />
-        <label class="col-md-8 col-form-label">All Member</label>
+        <label class="col-md-8 col-form-label" for="rbReportName1" >All Member</label>
       </div>
     </div>
 
@@ -21,11 +22,12 @@
           type="radio"
           class="form-check-input position-static ml-1 checkbox"
           value="2"
+          id="rbReportName2"
           name="rbReportName"
           formControlName="rbReportName"
           (click)="SelectMemberMethod()"
         />
-        <label class="col-md-8 col-form-label"
+        <label class="col-md-8 col-form-label" for="rbReportName2"
           >Selective Member with QR Code</label
         >
       </div>
@@ -38,10 +40,11 @@
           class="form-check-input position-static ml-1 checkbox"
           value="3"
           name="rbReportName"
+          id="rbReportName3"
           formControlName="rbReportName"
           (click)="rangeMethod()"
         />
-        <label class="col-md-8 col-form-label"
+        <label class="col-md-8 col-form-label" for="rbReportName3"
           >Range Member with QR Code (Max. 2000 Member's)</label
         >
       </div>

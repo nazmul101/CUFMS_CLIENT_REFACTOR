@@ -15,7 +15,7 @@
         />
       </div>
       <!-- style="margin-left: 0.6rem" -->
-      <label class="col-md-3 col-form-label">All Account Type</label>
+      <label class="col-md-3 col-form-label" for="IsAllAccTypeCheckbox" >All Account Type</label>
       <div class="col-md-3">
         <input
         appOnlyNumber
@@ -25,6 +25,7 @@
           id="AccTypeCode"
           formControlName="AccTypeCode"
           name="AccTypeCode"
+          [attr.disabled]="LoanDisbursementForm.value.IsAllAccType ? '' : null"
         />
       </div>
 
@@ -59,7 +60,7 @@
         />
       </div>
       <!-- style="margin-left: 0.6rem" -->
-      <label class="col-md-3 col-form-label">All Collector Code</label>
+      <label class="col-md-3 col-form-label" for="IsAllCollector" >All Collector Code</label>
       <div class="col-md-3">
         <input
         appOnlyNumber
@@ -69,6 +70,7 @@
           id="CollectorCode"
           formControlName="CollectorCode"
           name="CollectorCode"
+          [attr.disabled]="LoanDisbursementForm.value.IsAllCollector ? '' : null"
         />
       </div>
 
@@ -103,7 +105,7 @@
         />
       </div>
       <!-- style="margin-left: 0.6rem" -->
-      <label class="col-md-3 col-form-label">All Group No</label>
+      <label class="col-md-3 col-form-label" for="IsAllGroup" >All Group No</label>
       <div class="col-md-3">
         <input
         appOnlyNumber
@@ -113,6 +115,7 @@
           id="GroupCode"
           formControlName="GroupCode"
           name="GroupCode"
+          [attr.disabled]="LoanDisbursementForm.value.IsAllGroup ? '' : null"
         />
       </div>
 
@@ -147,7 +150,7 @@
         />
       </div>
       <!-- style="margin-left: 0.6rem" -->
-      <label class="col-md-3 col-form-label">All Member No</label>
+      <label class="col-md-3 col-form-label" for="IsAllMember" >All Member No</label>
       <div class="col-md-3">
         <input
         appOnlyNumber
@@ -184,7 +187,7 @@
         />
       </div>
       <!-- style="margin-left: 0.6rem" -->
-      <label class="col-md-3 col-form-label">All Gender</label>
+      <label class="col-md-3 col-form-label" for="IsAllGenderCheckbox" >All Gender</label>
       <div class="col-md-3">
         <select
           [attr.disabled]="LoanDisbursementForm.value.IsAllGender ? '' : null"
@@ -215,7 +218,7 @@
         />
       </div>
       <!-- style="margin-left: 0.6rem" -->
-      <label class="col-md-3 col-form-label">All User Id No</label>
+      <label class="col-md-3 col-form-label" for="IsAllTeller" >All User Id No</label>
       <div class="col-md-3">
         <input
         appOnlyNumber
@@ -225,6 +228,7 @@
           id="TellerCode"
           formControlName="TellerCode"
           name="TellerCode"
+          [attr.disabled]="LoanDisbursementForm.value.IsAllTeller ? '' : null"
         />
       </div>
 
@@ -259,7 +263,7 @@
         />
       </div>
       <!-- style="margin-left: 0.6rem" -->
-      <label class="col-md-3 col-form-label">All Disburse. Type</label>
+      <label class="col-md-3 col-form-label" for="IsAllDisburse" >All Disburse. Type</label>
       <div class="col-md-3">
         <select
           [attr.disabled]="LoanDisbursementForm.value.IsAllDisburse ? '' : null"
@@ -290,7 +294,7 @@
         />
       </div>
       <!-- style="margin-left: 0.6rem" -->
-      <label class="col-md-3 col-form-label">All Loan Purpose</label>
+      <label class="col-md-3 col-form-label" for="IsAllPurpose" >All Loan Purpose</label>
       <div class="col-md-3">
         <input
         appOnlyNumber
@@ -300,6 +304,7 @@
           id="PurposeCode"
           formControlName="PurposeCode"
           name="PurposeCode"
+          [attr.disabled]="LoanDisbursementForm.value.IsAllPurpose ? '' : null"
         />
       </div>
 
@@ -322,7 +327,7 @@
     </div>
 
     <div class="form-group row">
-      <label for="blankCheckbox" class="col-sm-3 col-form-label"
+      <label for="chbSkipLoanPurpose" class="col-sm-3 col-form-label"
         >Skip Loan Purpose</label
       >
       <div class="col-md-3">
@@ -372,9 +377,10 @@
           class="form-check-input position-static ml-1 checkbox"
           value="1"
           name="rbAccNoWise"
+          id="rbAccNoWise1"
           formControlName="rbAccNoWise"
         />
-        <label class="col-md-2 col-form-label">AccNoWise</label>
+        <label class="col-md-2 col-form-label" for="rbAccNoWise1" >AccNoWise</label>
       </div>
 
       <div class="col-md-3">
@@ -382,9 +388,10 @@
           type="radio"
           value="2"
           name="rbAccNoWise"
+          id="rbAccNoWise2"
           formControlName="rbAccNoWise"
         />
-        <label class="col-md-2 col-form-label">LoanAppSrl.Wise</label>
+        <label class="col-md-2 col-form-label" for="rbAccNoWise2" >LoanAppSrl.Wise</label>
       </div>
     </div>
 

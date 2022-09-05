@@ -7,14 +7,14 @@
           class="form-check-input ml-1 checkbox"
           style="margin: 0.8rem"
           type="checkbox"
-          id="IsAllUnitCodeCheckbox"
+          id="IsAllUnitCodeCheckbox2"
           formControlName="IsAccount1Checked"
           (change)="CheckCheckBox1()"
           [(ngModel)]="acc1"
         />
       </div>
       <!-- style="margin-left: 0.6rem" -->
-      <label class="col-md-2 col-form-label">Account Type :</label>
+      <label class="col-md-2 col-form-label" for="IsAllUnitCodeCheckbox2" >Account Type :</label>
 
       <div class="col-md-2">
         <select
@@ -70,7 +70,7 @@
         />
       </div>
       <!-- style="margin-left: 0.6rem" -->
-      <label class="col-md-2 col-form-label">Account Type :</label>
+      <label class="col-md-2 col-form-label" for="IsAllUnitCodeCheckbox" >Account Type :</label>
 
       <div class="col-md-2">
         <select
@@ -164,23 +164,25 @@
           checked
           type="radio"
           value="0"
+          id="LanguageModeRb0"
           name="LanguageModeRb"
           formControlName="LanguageModeRb"
         />
       </div>
 
-      <label class="col-md-2 col-form-label">English Mode</label>
+      <label class="col-md-2 col-form-label" for="LanguageModeRb0" >English Mode</label>
 
       <div class="col-md-1">
         <input
           type="radio"
           value="1"
           name="LanguageModeRb"
+          id="LanguageModeRb1"
           formControlName="LanguageModeRb"
         />
       </div>
 
-      <label class="col-md-2 col-form-label">Bangla Mode</label>
+      <label class="col-md-2 col-form-label" for="LanguageModeRb1" >Bangla Mode</label>
     </div>
 
     <div class="buttons mb-2">
