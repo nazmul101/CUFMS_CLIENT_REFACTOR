@@ -7,22 +7,24 @@
           checked
           type="radio"
           value="1"
+          id="ImageTypeRb1"
           name="ImageTypeRb"
           formControlName="ImageTypeRb"
         />
       </div>
-      <label class="col-md-2 col-form-label">Card Image</label>
+      <label class="col-md-2 col-form-label" for="ImageTypeRb1" >Card Image</label>
 
       <div >
         <input
           type="radio"
           value="2"
           name="ImageTypeRb"
+          id="ImageTypeRb2"
           formControlName="ImageTypeRb"
         />
       </div>
 
-      <label class="col-md-2 col-form-label">Picture Image</label>
+      <label class="col-md-2 col-form-label" for="ImageTypeRb2" >Picture Image</label>
 
       <div >
         <input
@@ -30,22 +32,24 @@
           type="radio"
           value="3"
           name="ImageTypeRb"
+          id="ImageTypeRb3"
           formControlName="ImageTypeRb"
         />
       </div>
 
-      <label class="col-md-2 col-form-label">Signature Image</label>
+      <label class="col-md-2 col-form-label" for="ImageTypeRb3" >Signature Image</label>
 
       <div >
         <input
           type="radio"
           value="4"
           name="ImageTypeRb"
+          id="ImageTypeRb4"
           formControlName="ImageTypeRb"
         />
       </div>
 
-      <label class="col-md-3 col-form-label">Referance Picture Image</label>
+      <label class="col-md-3 col-form-label" for="ImageTypeRb4" >Referance Picture Image</label>
     </div>
     <div class="form-group row">
       <div >
@@ -59,7 +63,7 @@
           (change)="CheckAllMemberType()"
         />
       </div>
-      <label class="col-md-2 col-form-label ml-3">All Member Type :</label>
+      <label class="col-md-2 col-form-label ml-3" for="IsAllMemberTypeChecked" >All Member Type :</label>
       <div class="col-md-2">
         <select
           class="form-control pt-0"
@@ -89,7 +93,7 @@
           (change)="CheckAllCollectorType()"
         />
       </div>
-      <label class="col-md-2 col-form-label ml-3">All Collector :</label>
+      <label class="col-md-2 col-form-label ml-3" for="IsAllCollectorTypeChecked" >All Collector :</label>
       <div class="col-md-2">
         <select
           class="form-control pt-0"
@@ -119,7 +123,7 @@
           (change)="CheckAllGroupType()"
         />
       </div>
-      <label class="col-md-2 col-form-label ml-3">All Group :</label>
+      <label class="col-md-2 col-form-label ml-3" for="IsAllGroupChecked" >All Group :</label>
       <div class="col-md-2">
         <select
           class="form-control pt-0"
@@ -143,21 +147,23 @@
           checked
           type="radio"
           value="1"
+          id="WithImageRb1"
           name="ImageTypeRb2"
           formControlName="ImageTypeRb2"
         />
       </div>
-      <label class="col-md-2 col-form-label">With Image</label>
+      <label class="col-md-2 col-form-label" for="WithImageRb1" >With Image</label>
 
       <div >
         <input
           type="radio"
           value="2"
+          id="WithoutImageRb2"
           name="ImageTypeRb2"
           formControlName="ImageTypeRb2"
         />
       </div>
-      <label class="col-md-2 col-form-label">Without Image</label>
+      <label class="col-md-2 col-form-label" for="WithoutImageRb2" >Without Image</label>
     </div>
 
     <div class="buttons" class="col-md-12 mb-2">

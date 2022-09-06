@@ -15,7 +15,7 @@
         />
       </div>
       <!-- style="margin-left: 0.6rem" -->
-      <label class="col-md-3 col-form-label">All GL Code</label>
+      <label class="col-md-3 col-form-label" for="IsAllAccTypeCheckbox" >All GL Code</label>
       <div class="col-md-3">
         <input
         appOnlyNumber
@@ -25,6 +25,7 @@
           id="AccTypeCode"
           formControlName="AccTypeCode"
           name="AccTypeCode"
+          [attr.disabled]="LoanDisbursementForm.value.IsAllAccType ? '' : null"
         />
       </div>
 
@@ -59,7 +60,7 @@
         />
       </div>
       <!-- style="margin-left: 0.6rem" -->
-      <label class="col-md-3 col-form-label">All Trn.Type</label>
+      <label class="col-md-3 col-form-label" for="IsAllTrnType" >All Trn.Type</label>
       <div class="col-md-3">
         <input
         appOnlyNumber
@@ -69,6 +70,7 @@
           id="TrnTypeCode"
           formControlName="TrnTypeCode"
           name="TrnTypeCode"
+          [attr.disabled]="LoanDisbursementForm.value.IsAllTrnType ? '' : null"
         />
       </div>
 
@@ -103,7 +105,7 @@
         />
       </div>
       <!-- style="margin-left: 0.6rem" -->
-      <label class="col-md-3 col-form-label">All Trn.Mode</label>
+      <label class="col-md-3 col-form-label" for="IsAllTrnMode" >All Trn.Mode</label>
       <div class="col-md-3">
         <input
         appOnlyNumber
@@ -113,6 +115,7 @@
           id="TrnModeCode"
           formControlName="TrnModeCode"
           name="TrnModeCode"
+          [attr.disabled]="LoanDisbursementForm.value.IsAllTrnMode ? '' : null"
         />
       </div>
 
@@ -147,7 +150,7 @@
         />
       </div>
       <!-- style="margin-left: 0.6rem" -->
-      <label class="col-md-3 col-form-label">All Vch.No.</label>
+      <label class="col-md-3 col-form-label" for="IsAllVchNo" >All Vch.No.</label>
       <div class="col-md-3">
         <input
           [attr.disabled]="LoanDisbursementForm.value.IsAllVchNo ? '' : null"
@@ -157,6 +160,7 @@
           id="VchNo"
           formControlName="VchNo"
           name="VchNo"
+          [attr.disabled]="LoanDisbursementForm.value.IsAllVchNo ? '' : null"
         />
       </div>
 
@@ -183,7 +187,7 @@
         />
       </div>
       <!-- style="margin-left: 0.6rem" -->
-      <label class="col-md-3 col-form-label">All Transaction</label>
+      <label class="col-md-3 col-form-label" for="IsAllGenderCheckbox" >All Transaction</label>
       <div class="col-md-3">
         <select
           [attr.disabled]="LoanDisbursementForm.value.IsAllGender ? '' : null"
@@ -214,7 +218,7 @@
         />
       </div>
       <!-- style="margin-left: 0.6rem" -->
-      <label class="col-md-3 col-form-label">All User Id No</label>
+      <label class="col-md-3 col-form-label" for="IsAllTeller" >All User Id No</label>
       <div class="col-md-3">
         <input
         appOnlyNumber
@@ -224,6 +228,7 @@
           id="TellerCode"
           formControlName="TellerCode"
           name="TellerCode"
+          [attr.disabled]="LoanDisbursementForm.value.IsAllTeller ? '' : null"
         />
       </div>
 
@@ -258,7 +263,7 @@
         />
       </div>
       <!-- style="margin-left: 0.6rem" -->
-      <label class="col-md-3 col-form-label">All Normal Transaction</label>
+      <label class="col-md-3 col-form-label" for="IsAllNormalTransaction" >All Normal Transaction</label>
       <div class="col-md-3">
         <select
           [attr.disabled]="
@@ -291,7 +296,7 @@
         />
       </div>
       <!-- style="margin-left: 0.6rem" -->
-      <label class="col-md-3 col-form-label">All Transaction Amount</label>
+      <label class="col-md-3 col-form-label" for="IsAllPurpose" >All Transaction Amount</label>
       <div class="col-md-3">
         <input
           [attr.disabled]="LoanDisbursementForm.value.IsAllPurpose ? '' : null"
@@ -340,34 +345,37 @@
         <input
           type="radio"
           value="0"
+          id="rbCollection0"
           name="rbCollection"
           formControlName="rbCollection"
         />
       </div>
 
-      <label class="col-md-3 col-form-label">All - Collection</label>
+      <label class="col-md-3 col-form-label" for="rbCollection0" >All - Collection</label>
 
       <div class="col-md-1">
         <input
           type="radio"
           value="1"
           name="rbCollection"
+          id="rbCollection1"
           formControlName="rbCollection"
         />
       </div>
 
-      <label class="col-md-3 col-form-label">WithOut Booth Collection</label>
+      <label class="col-md-3 col-form-label" for="rbCollection1" >WithOut Booth Collection</label>
 
       <div class="col-md-1">
         <input
           type="radio"
           value="2"
+          id="rbCollection2"
           name="rbCollection"
           formControlName="rbCollection"
         />
       </div>
 
-      <label class="col-md-3 col-form-label">Only Booth Collection</label>
+      <label class="col-md-3 col-form-label" for="rbCollection2" >Only Booth Collection</label>
     </div>
 
     <div class="form-group row">
@@ -405,10 +413,11 @@
           type="radio"
           class="form-check-input position-static ml-1 checkbox"
           value="1"
+          id="rbReportName1"
           name="rbReportName"
           formControlName="rbReportName"
         />
-        <label class="col-md-8 col-form-label"
+        <label class="col-md-8 col-form-label" for="rbReportName1"
           >GL Detail Transaction Report</label
         >
       </div>
@@ -420,10 +429,11 @@
           type="radio"
           class="form-check-input position-static ml-1 checkbox"
           value="2"
+          id="rbReportName2"
           name="rbReportName"
           formControlName="rbReportName"
         />
-        <label class="col-md-8 col-form-label"
+        <label class="col-md-8 col-form-label" for="rbReportName2"
           >GL Summary Transacton Report</label
         >
       </div>
@@ -435,10 +445,11 @@
           type="radio"
           class="form-check-input position-static ml-1 checkbox"
           value="3"
+          id="rbReportName3"
           name="rbReportName"
           formControlName="rbReportName"
         />
-        <label class="col-md-8 col-form-label"
+        <label class="col-md-8 col-form-label" for="rbReportName3"
           >GL Transacton Consolidated Report</label
         >
       </div>
@@ -450,10 +461,11 @@
           type="radio"
           class="form-check-input position-static ml-1 checkbox"
           value="4"
+          id="rbReportName4"
           name="rbReportName"
           formControlName="rbReportName"
         />
-        <label class="col-md-8 col-form-label"
+        <label class="col-md-8 col-form-label" for="rbReportName4"
           >Voucher Wise Trans.Reports</label
         >
       </div>

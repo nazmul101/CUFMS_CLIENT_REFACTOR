@@ -4,6 +4,11 @@
   border-collapse: collapse;
   width: 100%;
 }
+
+label {
+  cursor: pointer;
+}
+
 .iframeStyle {
   height: 1500px;
   width: 100%;

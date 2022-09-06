@@ -330,6 +330,7 @@ export class GeneralJournalTransactionComponent implements OnInit {
   }
   GlAccNoChangeHandler(event: any, i: number, item: FormGroup) {
     if (!event.target.value) return;
+    if( event.keyCode == 13 ) return;
     if (this.grneralJournalTransactionForm.value.TransactionType == '0') {
       alert('Please Select Transaction Type');
       this.grneralJournalTransactionForm.controls['GLCodeDropDown'].setValue(
@@ -610,7 +611,7 @@ export class GeneralJournalTransactionComponent implements OnInit {
         this.reshapeData(i, 1);
       } else {
         this.addToTempData(i, x);
-        var val = this.VoucherList.length;
+        var val = this.VoucherList.length - 1;
         setTimeout(
           () => document.getElementById(`GLAccNoSet${val}`).focus(),
           1000
@@ -633,7 +634,7 @@ export class GeneralJournalTransactionComponent implements OnInit {
       }
     } else {
       this.addToTempData(i, x);
-      var val = this.VoucherList.length;
+      var val = this.VoucherList.length - 1;
       setTimeout(
         () => document.getElementById(`GLAccNoSet${val}`).focus(),
         1000
@@ -643,7 +644,7 @@ export class GeneralJournalTransactionComponent implements OnInit {
 
   onEnterGLDebitAmtHandler(e: KeyboardEvent, i: number, x: FormGroup) {
     if (e.keyCode != 13) return;
-    var val = this.VoucherList.length;
+    var val = this.VoucherList.length - 1;
     console.log('This is debit value', x.value.GLDebitAmt);
     if (x.value.GLDebitAmt != '0') {
       setTimeout(
@@ -660,6 +661,20 @@ export class GeneralJournalTransactionComponent implements OnInit {
   onEnterGLAccNoHandler(e: KeyboardEvent, i: number, x: FormGroup) {
     if (e.keyCode != 13) return;
     if (x.value.GLAccNo != '') {
+      let index = this.GLCodeDropDown.findIndex( a => a.GLAccNo == x.value.GLAccNo );
+      let desc = this.GLCodeDropDown[index].GLAccDesc;
+      x.controls['GLAccDesc'].setValue( desc );
+
+      let val = this.VoucherList.length-1;
+      if( i < val ){
+        this.addToTempData(i, x);
+        setTimeout(
+          () => document.getElementById(`GLAccNoSet${val}`).focus(),
+          500
+        );
+      }
+
+      
     } else {
       setTimeout(() => document.getElementById('btnUpdate').focus(), 1000);
     }
@@ -729,6 +744,7 @@ export class GeneralJournalTransactionComponent implements OnInit {
       IsUpdateSelf: i == this.VoucherList.length - 1 ? false : true,
     };
     console.log(data);
+    this.spinner.show();
     this.generalJournalTrnService
       .generalJournalTrnTempDataAdd(data)
       .pipe(first())
@@ -772,6 +788,7 @@ export class GeneralJournalTransactionComponent implements OnInit {
           this.grneralJournalTransactionForm.controls[
             'GLCodeDropDown'
           ].setValue('');
+          this.spinner.hide();
         },
         (err) => {
           this.spinner.hide();

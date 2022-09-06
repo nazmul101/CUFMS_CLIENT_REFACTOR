@@ -195,7 +195,7 @@ export class CsDailyTransactionReportComponent implements OnInit, OnDestroy {
       console.log("this i svalue",this.LoanDisbursementForm.value.AccType)
     } else {
       this.chbIsAllAccTypeStatus = false;
-      // this.LoanDisbursementForm.get('AccType').enable();
+      this.LoanDisbursementForm.get('AccType').enable();
     }
   }
 
@@ -252,6 +252,7 @@ export class CsDailyTransactionReportComponent implements OnInit, OnDestroy {
     }
   }
 
+
   onChangeCollectorCode(event: any) {
     let CollectorCodeId = this.LoanDisbursementForm.controls['CollectorCode']
       .value;
@@ -306,6 +307,7 @@ export class CsDailyTransactionReportComponent implements OnInit, OnDestroy {
       this.LoanDisbursementForm.get('Group').enable();
     }
   }
+
   onChangeGroupCode(event: any) {
     let GroupCodeId = this.LoanDisbursementForm.controls['GroupCode'].value;
     console.log(GroupCodeId);
@@ -413,6 +415,7 @@ export class CsDailyTransactionReportComponent implements OnInit, OnDestroy {
       this.LoanDisbursementForm.get('TrnMode').enable();
     }
   }
+
   onChangeTrnModeCode(event: any) {
     let GroupCodeId = this.LoanDisbursementForm.controls['TrnModeCode'].value;
     console.log(GroupCodeId);
@@ -541,6 +544,7 @@ export class CsDailyTransactionReportComponent implements OnInit, OnDestroy {
       this.LoanDisbursementForm.get('Teller').enable();
     }
   }
+
   onChangeTellerCode(event: any) {
     let TellerCodeId = this.LoanDisbursementForm.controls['TellerCode'].value;
     console.log(TellerCodeId);
@@ -594,6 +598,7 @@ export class CsDailyTransactionReportComponent implements OnInit, OnDestroy {
       this.LoanDisbursementForm.get('Purpose').enable();
     }
   }
+
   onChangePurposeCode(event: any) {
     let PurposeCodeId = this.LoanDisbursementForm.controls['PurposeCode'].value;
     console.log(PurposeCodeId);
@@ -655,7 +660,6 @@ export class CsDailyTransactionReportComponent implements OnInit, OnDestroy {
     console.log(e);
     if (e) {
       this.chbIsAllNormalTransactionStatus = true;
-
       this.IsNormalTransactionDisabled = true;
       this.LoanDisbursementForm.controls['NormalTransaction'].setValue('0');
     } else {
@@ -1094,4 +1098,16 @@ export class CsDailyTransactionReportComponent implements OnInit, OnDestroy {
     console.log(this.LoanDisbursementForm.value);
     console.log(this.storetDate);
   }
+
+
+  FromDateLabelClicked(){
+    document.getElementById(`dateFormat`).focus();
+    document.getElementById(`dateFormat`).click();
+  }
+
+  ToDateLabelClicked(){
+    document.getElementById(`toDateFormat`).focus();
+    document.getElementById(`toDateFormat`).click();
+  }
+
 }

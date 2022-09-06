@@ -18,7 +18,7 @@
         />
       </div>
 
-      <label class="col-md-3 col-form-label">All Account Type</label>
+      <label class="col-md-3 col-form-label" for="IsAllAccTypeCheckbox" >All Account Type</label>
       <div class="col-md-3">
         <input
           appOnlyNumber
@@ -28,6 +28,7 @@
           formControlName="AccTypeCode"
           name="AccTypeCode"
           (focusout)="AccCode()"
+          [attr.disabled]="CsLoanApplicationForm.value.IsAllAccType ? '' : null"
         />
       </div>
 
@@ -62,7 +63,7 @@
         />
       </div>
 
-      <label class="col-md-3 col-form-label"> All Member No</label>
+      <label class="col-md-3 col-form-label" for="IsAllMemberType" >All Member No</label>
       <div class="col-md-3">
         <input
           appOnlyNumber
@@ -72,6 +73,7 @@
           id="MemTypeCodeFrom"
           formControlName="MemTypeCodeFrom"
           name="MemTypeCodeFrom"
+          [attr.disabled]="CsLoanApplicationForm.value.IsAllMemberType ? '' : null"
         />
       </div>
 
@@ -98,10 +100,11 @@
           style="margin: 0.8rem"
           type="checkbox"
           formControlName="IsAllCollectorType"
+          id="IsAllCollectorType"
         />
       </div>
 
-      <label class="col-md-3 col-form-label">All Collector Code</label>
+      <label class="col-md-3 col-form-label" for="IsAllCollectorType" >All Collector Code</label>
       <div class="col-md-3">
         <input
           appOnlyNumber
@@ -110,6 +113,7 @@
           formControlName="CollectorTypeCode"
           name="CollectorTypeCode"
           (change)="CollectorCode()"
+          [attr.disabled]="CsLoanApplicationForm.value.IsAllCollectorType ? '' : null"
         />
       </div>
 
@@ -139,11 +143,12 @@
           class="form-check-input ml-1 checkbox"
           style="margin: 0.8rem"
           type="checkbox"
+          id="IsAllGroupType"
           formControlName="IsAllGroupType"
         />
       </div>
 
-      <label class="col-md-3 col-form-label">All Group No</label>
+      <label class="col-md-3 col-form-label" for="IsAllGroupType" >All Group No</label>
       <div class="col-md-3">
         <input
           appOnlyNumber
@@ -152,6 +157,7 @@
           formControlName="GroupTypeCode"
           name="GroupTypeCode"
           (change)="GroupCode()"
+          [attr.disabled]="CsLoanApplicationForm.value.IsAllGroupType ? '' : null"
         />
       </div>
 
@@ -182,10 +188,11 @@
           style="margin: 0.8rem"
           type="checkbox"
           formControlName="IsAllUserType"
+          id="IsAllUserType"
         />
       </div>
 
-      <label class="col-md-3 col-form-label">All User Id No</label>
+      <label class="col-md-3 col-form-label" for="IsAllUserType" >All User Id No</label>
       <div class="col-md-3">
         <input
           appOnlyNumber
@@ -194,6 +201,7 @@
           formControlName="UserTypeCode"
           name="UserTypeCode"
           (change)="UserCode()"
+          [attr.disabled]="CsLoanApplicationForm.value.IsAllUserType ? '' : null"
         />
       </div>
 
@@ -224,10 +232,11 @@
           style="margin: 0.8rem"
           type="checkbox"
           formControlName="IsAllLoanType"
+          id="IsAllLoanType"
         />
       </div>
 
-      <label class="col-md-3 col-form-label">All Loan Purpose</label>
+      <label class="col-md-3 col-form-label" for="IsAllLoanType" >All Loan Purpose</label>
       <div class="col-md-3">
         <input
           appOnlyNumber
@@ -236,6 +245,7 @@
           formControlName="LoanTypeCode"
           name="AccTypeCode"
           (change)="LoanCode()"
+          [attr.disabled]="CsLoanApplicationForm.value.IsAllLoanType ? '' : null"
         />
       </div>
 

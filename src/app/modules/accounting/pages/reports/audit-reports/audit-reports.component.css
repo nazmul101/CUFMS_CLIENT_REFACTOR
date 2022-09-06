@@ -7,6 +7,10 @@
     border: 0;
   }
   
+  label {
+    cursor: pointer;
+  }
+
   .holds-the-iframe {
     background: url(src\assets\images\loader.gif) top center no-repeat;
   }

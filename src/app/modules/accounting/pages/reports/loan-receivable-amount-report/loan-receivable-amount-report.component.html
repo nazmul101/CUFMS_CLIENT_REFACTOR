@@ -47,7 +47,7 @@
         />
       </div>
 
-      <label class="col-md-3 col-form-label">All -- Collector</label>
+      <label class="col-md-3 col-form-label" for="IsAllCollectorCheckbox" >All -- Collector</label>
       <!-- <label class="col-md-3 col-form-label">Collector :</label> -->
       <!-- (focusout)="onChangeAccTypeCode($event)" -->
       <div class="col-md-3">
@@ -58,6 +58,7 @@
           id="CollectorCode"
           formControlName="CollectorCode"
           name="CollectorCode"
+          [attr.disabled]="LoanReceivedForm.value.IsAllCollector ? '' : null"
         />
       </div>
 
@@ -92,7 +93,7 @@
         />
       </div>
 
-      <label class="col-md-3 col-form-label">All -- Group</label>
+      <label class="col-md-3 col-form-label" for="IsAllGroup" >All -- Group</label>
 
       <div class="col-md-3">
         <input
@@ -103,6 +104,7 @@
           id="GroupCode"
           formControlName="GroupCode"
           name="GroupCode"
+          [attr.disabled]="LoanReceivedForm.value.IsAllGroup ? '' : null"
         />
       </div>
       <div class="col-md-5">
@@ -131,14 +133,15 @@
           class="form-check-input position-static ml-1 checkbox"
           value="1"
           name="rbDue"
+          id="rbDue1"
           formControlName="rbDue"
         />
-        <label class="col-md-10 col-form-label">Due Receivable Amount</label>
+        <label class="col-md-10 col-form-label" for="rbDue1" >Due Receivable Amount</label>
       </div>
 
       <div class="col-md-4">
-        <input type="radio" value="0" name="rbDue" formControlName="rbDue" />
-        <label class="col-md-10 col-form-label"
+        <input type="radio" value="0"  id="rbDue0" name="rbDue" formControlName="rbDue" />
+        <label class="col-md-10 col-form-label" for="rbDue0"
           >Current Receivable Amount</label
         >
       </div>

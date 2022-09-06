@@ -18,7 +18,7 @@
         />
       </div>
       <!-- style="margin-left: 0.6rem" -->
-      <label class="col-md-3 col-form-label">All Account Type</label>
+      <label class="col-md-3 col-form-label" for="IsAllAccTypeCheckbox">All Account Type</label>
       <div class="col-md-3">
         <input
         appOnlyNumber
@@ -28,6 +28,7 @@
           id="AccTypeCode"
           formControlName="AccTypeCode"
           name="AccTypeCode"
+          [attr.disabled]="LoanDisbursementForm.value.IsAllAccType ? '' : null"
         />
       </div>
 
@@ -62,7 +63,7 @@
         />
       </div>
       <!-- style="margin-left: 0.6rem" -->
-      <label class="col-md-3 col-form-label">All Collector Code</label>
+      <label class="col-md-3 col-form-label" for="IsAllCollector" >All Collector Code</label>
       <div class="col-md-3">
         <input
           (focusout)="onChangeCollectorCode($event)"
@@ -71,6 +72,7 @@
           id="CollectorCode"
           formControlName="CollectorCode"
           name="CollectorCode"
+          [attr.disabled]="LoanDisbursementForm.value.IsAllCollector ? '' : null"
         />
       </div>
 
@@ -105,7 +107,7 @@
         />
       </div>
       <!-- style="margin-left: 0.6rem" -->
-      <label class="col-md-3 col-form-label">All Group No</label>
+      <label class="col-md-3 col-form-label" for="IsAllGroup" >All Group No</label>
       <div class="col-md-3">
         <input
         appOnlyNumber
@@ -115,6 +117,7 @@
           id="GroupCode"
           formControlName="GroupCode"
           name="GroupCode"
+          [attr.disabled]="LoanDisbursementForm.value.IsAllGroup ? '' : null"
         />
       </div>
 
@@ -149,7 +152,7 @@
         />
       </div>
       <!-- style="margin-left: 0.6rem" -->
-      <label class="col-md-3 col-form-label">All Trn.Type</label>
+      <label class="col-md-3 col-form-label" for="IsAllTrnType" >All Trn.Type</label>
       <div class="col-md-3">
         <input
         appOnlyNumber
@@ -159,6 +162,7 @@
           id="TrnTypeCode"
           formControlName="TrnTypeCode"
           name="TrnTypeCode"
+          [attr.disabled]="LoanDisbursementForm.value.IsAllTrnType ? '' : null"
         />
       </div>
 
@@ -193,7 +197,7 @@
         />
       </div>
       <!-- style="margin-left: 0.6rem" -->
-      <label class="col-md-3 col-form-label">All Trn.Mode</label>
+      <label class="col-md-3 col-form-label" for="IsAllTrnMode" >All Trn.Mode</label>
       <div class="col-md-3">
         <input
         appOnlyNumber
@@ -203,6 +207,7 @@
           id="TrnModeCode"
           formControlName="TrnModeCode"
           name="TrnModeCode"
+          [attr.disabled]="LoanDisbursementForm.value.IsAllTrnMode ? '' : null"
         />
       </div>
 
@@ -239,7 +244,7 @@
         />
       </div>
 
-      <label class="col-md-3 col-form-label">All Trn. Nature</label>
+      <label class="col-md-3 col-form-label" for="IsAllPurpose" >All Trn. Nature</label>
       <div class="col-md-3">
         <input
         appOnlyNumber
@@ -249,6 +254,7 @@
           id="PurposeCode"
           formControlName="PurposeCode"
           name="PurposeCode"
+          [attr.disabled]="LoanDisbursementForm.value.IsAllPurpose ? '' : null"
         />
       </div>
 
@@ -351,7 +357,7 @@
         />
       </div>
       <!-- style="margin-left: 0.6rem" -->
-      <label class="col-md-3 col-form-label">All User Id No</label>
+      <label class="col-md-3 col-form-label" for="IsAllTeller" >All User Id No</label>
       <div class="col-md-3">
         <input
         appOnlyNumber
@@ -361,6 +367,7 @@
           id="TellerCode"
           formControlName="TellerCode"
           name="TellerCode"
+          [attr.disabled]="LoanDisbursementForm.value.IsAllTeller ? '' : null"
         />
       </div>
 
@@ -426,7 +433,7 @@
       />
     </div>
     <!-- style="margin-left: 0.6rem" -->
-    <label class="col-md-3 col-form-label">All Vch.No.</label>
+    <label class="col-md-3 col-form-label" for="IsAllVchNo" >All Vch.No.</label>
     <div class="col-md-3">
       <input
         [attr.disabled]="LoanDisbursementForm.value.IsAllVchNo ? '' : null"
@@ -461,7 +468,7 @@
       />
     </div>
     <!-- style="margin-left: 0.6rem" -->
-    <label class="col-md-3 col-form-label">All Normal Transaction</label>
+    <label class="col-md-3 col-form-label" for="IsAllNormalTransaction" >All Normal Transaction</label>
     <div class="col-md-3">
       <select
         [attr.disabled]="LoanDisbursementForm.value.IsAllNormalTransaction ? '' : null"
@@ -485,33 +492,36 @@
         type="radio"
         value="0"
         name="rbCollection"
+        id="allcollection"
         formControlName="rbCollection"
       />
     </div>
 
-    <label class="col-md-3 col-form-label">All - Collection</label>
+    <label class="col-md-3 col-form-label" for="allcollection" >All - Collection</label>
 
     <div class="col-md-1">
       <input
         type="radio"
         value="1"
         name="rbCollection"
+        id="withoutboothcollection"
         formControlName="rbCollection"
       />
     </div>
 
-    <label class="col-md-3 col-form-label">WithOut Booth Collection</label>
+    <label class="col-md-3 col-form-label" for="withoutboothcollection" >WithOut Booth Collection</label>
 
     <div class="col-md-1">
       <input
         type="radio"
         value="2"
         name="rbCollection"
+        id="onlyboothcollection"
         formControlName="rbCollection"
       />
     </div>
 
-    <label class="col-md-3 col-form-label">Only Booth Collection</label>
+    <label class="col-md-3 col-form-label" for="onlyboothcollection" >Only Booth Collection</label>
   </div>
 
     <!-- <div class="form-group row">
@@ -529,7 +539,7 @@
     </div> -->
 
     <div class="form-group row">
-      <label class="col-md-4 col-form-label">From date:</label>
+      <label class="col-md-4 col-form-label" (click)="FromDateLabelClicked()" >From date:</label>
       <div class="col-md-3">
         <input
           id="dateFormat"
@@ -542,10 +552,10 @@
           (ngModelChange)="applicationDateChange()"
         />
       </div>
-      <label class="col-md-2 col-form-label">To date:</label>
+      <label class="col-md-2 col-form-label" (click)="ToDateLabelClicked()" >To date:</label>
       <div class="col-md-3">
         <input
-          id="dateFormat"
+          id="toDateFormat"
           type="text"
           class="form-control"
           bsDatepicker
@@ -565,9 +575,11 @@
           class="form-check-input position-static ml-1 checkbox"
           value="1"
           name="rbReportName"
+          id="rbReportName1"
           formControlName="rbReportName"
         />
         <label class="col-md-8 col-form-label"
+          for="rbReportName1"
           >Voucher Wise</label
         >
       </div>
@@ -577,9 +589,11 @@
           class="form-check-input position-static ml-1 checkbox"
           value="2"
           name="rbReportName"
+          id="rbReportName2"
           formControlName="rbReportName"
         />
         <label class="col-md-8 col-form-label"
+          for="rbReportName2"
           >Collector Wise</label
         >
       </div>
@@ -593,10 +607,12 @@
           type="radio"
           class="form-check-input position-static ml-1 checkbox"
           value="3"
+          id="rbReportName3"
           name="rbReportName"
           formControlName="rbReportName"
         />
         <label class="col-md-8 col-form-label"
+          for="rbReportName3"
           >Old A/C No. Wise</label
         >
       </div>
@@ -606,9 +622,11 @@
           class="form-check-input position-static ml-1 checkbox"
           value="4"
           name="rbReportName"
+          id="rbReportName4"
           formControlName="rbReportName"
         />
         <label class="col-md-8 col-form-label"
+        for="rbReportName4"
           >Date & Time Wise</label
         >
       </div>

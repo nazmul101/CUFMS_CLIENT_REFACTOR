@@ -207,6 +207,14 @@ export class AccountingService {
     );
   }
 
+  public GetAccountNumbers(MemType, MemId, AccType) {
+    return this.httpClient.get(
+      createUrl(
+        `Accounting/AccountStatusChange/AccountNos?MemType=${MemType}&&MemId=${MemId}&&AccType=${AccType}`
+      )
+    );
+  }
+
   public GetAccountInfo(Id) {
     return this.httpClient.get(
       createUrl(`Accounting/AccountStatusChange/AccountInfo?AccountNo=${Id}`)

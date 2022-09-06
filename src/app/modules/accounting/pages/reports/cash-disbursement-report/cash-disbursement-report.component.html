@@ -19,7 +19,7 @@
           formControlName="IsAllAccType"
         />
       </div>
-      <label class="col-md-3 col-form-label">All -- AccountType</label>
+      <label class="col-md-3 col-form-label" for="IsAllAccTypeCheckbox" >All -- AccountType</label>
       <div class="col-md-3">
         <input
           appOnlyNumber
@@ -29,6 +29,7 @@
           id="CodeNumber"
           formControlName="AccTypeCode"
           name="CodeNumber"
+          [attr.disabled]="CashDisbursementListForm.value.IsAllAccType ? '' : null"
         />
       </div>
 
@@ -64,7 +65,7 @@
           formControlName="IsAllCollector"
         />
       </div>
-      <label class="col-md-3 col-form-label">All -- Collector</label>
+      <label class="col-md-3 col-form-label" for="IsAllCollectorCheckbox" >All -- Collector</label>
 
       <div class="col-md-3">
         <input
@@ -75,6 +76,7 @@
           id="CollectorCode"
           formControlName="CollectorCode"
           name="CollectorCode"
+          [attr.disabled]="CashDisbursementListForm.value.IsAllCollector ? '' : null"
         />
       </div>
 
@@ -110,7 +112,7 @@
           formControlName="IsAllGroup"
         />
       </div>
-      <label class="col-md-3 col-form-label">All -- Group</label>
+      <label class="col-md-3 col-form-label" for="IsAllGroup" >All -- Group</label>
 
       <div class="col-md-3">
         <input
@@ -121,6 +123,7 @@
           id="GroupCode"
           formControlName="GroupCode"
           name="GroupCode"
+          [attr.disabled]="CashDisbursementListForm.value.IsAllGroup ? '' : null"
         />
       </div>
       <div class="col-md-5">
@@ -155,7 +158,7 @@
           formControlName="IsAllTeller"
         />
       </div>
-      <label class="col-md-3 col-form-label">All -- User Id.</label>
+      <label class="col-md-3 col-form-label" for="IsAllTeller" >All -- User Id.</label>
 
       <div class="col-md-3">
         <input
@@ -166,6 +169,7 @@
           id="TellerCode"
           formControlName="TellerCode"
           name="TellerCode"
+          [attr.disabled]="CashDisbursementListForm.value.IsAllTeller ? '' : null"
         />
       </div>
 
@@ -203,7 +207,7 @@
           formControlName="IsAllMember"
         />
       </div>
-      <label class="col-md-3 col-form-label">All -- Member No.</label>
+      <label class="col-md-3 col-form-label" for="IsAllMember" >All -- Member No.</label>
 
       <div class="col-md-3">
         <input
@@ -292,9 +296,10 @@
           class="form-check-input position-static ml-1 checkbox"
           value="1"
           name="rbDetails"
+          id="rbDetails1"
           formControlName="rbDetails"
         />
-        <label class="col-md-8 col-form-label">Detail Report</label>
+        <label class="col-md-8 col-form-label" for="rbDetails1" >Detail Report</label>
       </div>
 
       <div class="col-md-3">
@@ -303,8 +308,9 @@
           value="0"
           name="rbDetails"
           formControlName="rbDetails"
+          id="rbDetails0"
         />
-        <label class="col-md-8 col-form-label">Summary report</label>
+        <label class="col-md-8 col-form-label" for="rbDetails0" >Summary report</label>
       </div>
     </div>
 
@@ -316,9 +322,10 @@
           class="form-check-input position-static ml-1 checkbox"
           value="1"
           name="rbByMemNo"
+          id="rbByMemNo1"
           formControlName="rbByMemNo"
         />
-        <label class="col-md-8 col-form-label">By MemberNo</label>
+        <label class="col-md-8 col-form-label" for="rbByMemNo1" >By MemberNo</label>
       </div>
 
       <div class="col-md-3">
@@ -326,9 +333,10 @@
           type="radio"
           value="0"
           name="rbByMemNo"
+          id="rbByMemNo0"
           formControlName="rbByMemNo"
         />
-        <label class="col-md-8 col-form-label">By VchNo.</label>
+        <label class="col-md-8 col-form-label" for="rbByMemNo0" >By VchNo.</label>
       </div>
     </div>
 

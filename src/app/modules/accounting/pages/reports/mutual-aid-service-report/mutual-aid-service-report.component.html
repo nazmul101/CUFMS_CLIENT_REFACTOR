@@ -9,12 +9,13 @@
           type="radio"
           value="0"
           name="AccountServiceRb"
+          id="AccountServiceRb0"
           formControlName="AccountServiceRb"
           (click)="AccRbSelect()"
         />
       </div>
 
-      <label class="col-md-3 col-form-label">Deposit Account </label>
+      <label class="col-md-3 col-form-label" for="AccountServiceRb0" >Deposit Account </label>
 
       <div class="col-md-1">
         <input
@@ -23,10 +24,11 @@
           name="AccountServiceRb"
           formControlName="AccountServiceRb"
           (click)="LoanRbSelect()"
+          id="AccountServiceRb1"
         />
       </div>
 
-      <label class="col-md-3 col-form-label">Loan Account</label>
+      <label class="col-md-3 col-form-label" for="AccountServiceRb1" >Loan Account</label>
     </div>
 
     <div class="form-group row" *ngIf="LoanAccShow">
@@ -86,7 +88,7 @@
         <th>A/c Type</th>
         <th>A/c Title</th>
       </tr>
-      <tr *ngFor="let item of Grid1DataList">
+      <tr *ngFor="let item of Grid1DataList;">
         <td><input type="checkbox" (change)="selectedItemList(item)" /></td>
         <td>{{ item.AccType }}</td>
         <td>{{ item.Description }}</td>

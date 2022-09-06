@@ -52,7 +52,8 @@
 
       <div class="form-row">
         <label class="col-md-2 col-form-label">Account No:</label>
-        <div class="form-group col-md-4">
+        
+        <!-- <div class="form-group col-md-4">
           <input
             type="text"
             class="form-control"
@@ -60,7 +61,24 @@
             formControlName="AccountNo"
             name="AccountNo"
           />
+        </div> -->
+
+        <div class="form-group col-md-4">
+          
+          <select
+            formControlName="AccountNoSelectedSelectedChangeStatus"
+            id="AccountNoSelectedSelectedChangeStatus"
+            (change)="onAccountNoSelectedChangeStatus($event)"
+            class="form-control pt-0"
+          >
+            <option value="0">-Select-</option>
+            <option *ngFor="let item of AccountNos" [value]="item.AccountNo">
+              {{ item.AccountNo }}
+            </option>
+          </select>
+
         </div>
+
       </div>
 
       <div class="form-row">

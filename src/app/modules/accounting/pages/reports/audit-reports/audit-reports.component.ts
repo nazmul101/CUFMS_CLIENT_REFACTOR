@@ -128,6 +128,7 @@ export class AuditReportsComponent implements OnInit {
     });
   }
   public getInputHelpData() {
+    this.spinner.show();
     this.auditReportService
       .GetInputHelpData()
       .pipe(first())
@@ -142,6 +143,7 @@ export class AuditReportsComponent implements OnInit {
         );
         this.storefDate = this.GetInputHelpData.FromDate;
         this.storetDate = this.GetInputHelpData.FromDate;
+        this.spinner.hide();
       });
 
   }

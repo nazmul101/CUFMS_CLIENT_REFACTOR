@@ -48,7 +48,7 @@
           [(ngModel)]="chbIsCollectorTypeStatus"
         />
       </div>
-      <label class="col-md-3 col-form-label">All Collector Code </label>
+      <label class="col-md-3 col-form-label" for="CollectorChb" >All Collector Code </label>
       <div class="col-md-2">
         <input
           type="text"
@@ -57,6 +57,7 @@
           formControlName="CollectorCodeInput"
           name="CollectorCodeInput"
           (focusout)="CollectorCodeChange()"
+          [attr.disabled]="LoanDefaultForm.value.CollectorChb ? '' : null"
         />
       </div>
       <div class="col-md-4">
@@ -89,7 +90,7 @@
           [(ngModel)]="chbIsGroupTypeStatus"
         />
       </div>
-      <label class="col-md-3 col-form-label">All Group No.</label>
+      <label class="col-md-3 col-form-label" for="GroupChb" >All Group No.</label>
       <div class="col-md-2">
         <input
           appOnlyNumber
@@ -99,6 +100,7 @@
           formControlName="GroupNameInput"
           name="GroupNameInput"
           (focusout)="GroupInputChange()"
+          [attr.disabled]="LoanDefaultForm.value.GroupChb ? '' : null"
         />
       </div>
       <div class="col-md-4">
@@ -130,7 +132,7 @@
           formControlName="AllMemberNoChb"
         />
       </div>
-      <label class="col-md-3 col-form-label">All Member No.</label>
+      <label class="col-md-3 col-form-label" for="AllMemberNoChb" >All Member No.</label>
       <div class="col-md-2">
         <input
           appOnlyNumber
@@ -140,6 +142,7 @@
           formControlName="MemberNoInput"
           name="MemberNoInput"
           (focusout)="MemNumberInput()"
+          [attr.disabled]="LoanDefaultForm.value.AllMemberNoChb ? '' : null"
         />
       </div>
       <label class="col-md-3 col-form-label">{{ MemName.MemName }}</label>
@@ -186,7 +189,7 @@
           formControlName="SurityMemberChb"
         />
       </div>
-      <label class="col-md-3 col-form-label">With Surety Member's</label>
+      <label class="col-md-3 col-form-label" for="SurityMemberChb" >With Surety Member's</label>
     </div>
 
     <div class="form-group row">
@@ -196,12 +199,14 @@
           type="radio"
           value="0"
           name="LoanInfoRb"
+          id="LoanInfoRb0"
           formControlName="LoanInfoRb"
           (ngModelChange)="RadioButtonChange($event)"
+          [attr.disabled]="LoanDefaultForm.value.SurityMemberChb ? '' : null"
         />
       </div>
 
-      <label class="col-md-3 col-form-label"
+      <label class="col-md-3 col-form-label" for="LoanInfoRb0"
         >Input Defaulter No. of Period
       </label>
       <div class="col-md-2" *ngIf="fromFieldHide">
@@ -231,12 +236,13 @@
           type="radio"
           value="1"
           name="LoanInfoRb"
+          id="LoanInfoRb1"
           formControlName="LoanInfoRb"
           (ngModelChange)="RadioButtonChange($event)"
         />
       </div>
 
-      <label class="col-md-3 col-form-label">All Period </label>
+      <label class="col-md-3 col-form-label" for="LoanInfoRb1" >All Period </label>
     </div>
 
     <div class="buttons mb-2">

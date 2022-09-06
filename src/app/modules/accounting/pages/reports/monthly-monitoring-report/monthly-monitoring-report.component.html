@@ -19,8 +19,8 @@
             </div>
           </div>
           <div class="form-row ml-0 mt-2 col-md-12">
-              <input type="checkbox" class="ml-3 pl-5 mt-1" checked (change)="changeCheckCollector()">
-              <label class="col-md-3 pr-0">Collector Code:</label>
+              <input type="checkbox" id="CollectorCode" class="ml-3 pl-5 mt-1" checked (change)="changeCheckCollector()">
+              <label class="col-md-3 pr-0" for="CollectorCode" >Collector Code:</label>
               <div class="form-group col-md-8 d-flex mt-0 pt-0">
                   <input appOnlyNumber type="text" formControlName="CollectorCode" (change)="collectorCodeChange()"  appOnlyNumberWithoutDecimal class="form-control mt-0 pt-0">
                   <select class="form-control pt-0 ml-2 col-md-7" (change)="collectorCodeChange()"  formControlName="CollectorCode">
@@ -31,8 +31,8 @@
               </div>
           </div>
           <div class="form-row ml-0 mt-2 col-md-12">
-              <input type="checkbox" class="ml-3 pl-5 mt-1" checked (change)="changeCheckGroup()">
-              <label class="col-md-3 pr-0">Group Name:</label>
+              <input type="checkbox" id="GroupName" class="ml-3 pl-5 mt-1" checked (change)="changeCheckGroup()">
+              <label class="col-md-3 pr-0" for="GroupName" >Group Name:</label>
               <div class="form-group  col-md-8 d-flex mt-0 pt-0">
                   <input appOnlyNumber type="text" formControlName="GroupName" (change)="groupCodeChange()" appOnlyNumberWithoutDecimal class="form-control mt-0 pt-0">
                   <select class="form-control pt-0 ml-2 col-md-7" (change)="groupCodeChange()" formControlName="GroupName">

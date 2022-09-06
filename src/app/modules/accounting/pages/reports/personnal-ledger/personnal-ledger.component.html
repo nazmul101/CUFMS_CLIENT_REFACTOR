@@ -58,9 +58,10 @@
           formControlName="AccChb"
           (change)="checkBoxUpdate()"
           [(ngModel)]="CheckedOrNot"
+          id="AccChb"
         />
       </div>
-      <label class="col-md-2 col-form-label">With Close A/C</label>
+      <label class="col-md-2 col-form-label" for="AccChb" >With Close A/C</label>
     </div>
 
     <span *ngIf="!checked">

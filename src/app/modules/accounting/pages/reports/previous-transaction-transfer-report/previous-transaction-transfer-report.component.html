@@ -15,7 +15,7 @@
         />
       </div>
       <!-- style="margin-left: 0.6rem" -->
-      <label class="col-md-3 col-form-label">All - User Id.</label>
+      <label class="col-md-3 col-form-label" for="IsAllTellerCheckbox" >All - User Id.</label>
       <div class="col-md-3">
         <input
           appOnlyNumber
@@ -25,6 +25,7 @@
           id="CodeNumber"
           formControlName="TellerCode"
           name="CodeNumber"
+          [attr.disabled]="PrevTransTransferListForm.value.IsAllTeller ? '' : null"
         />
       </div>
 

@@ -36,7 +36,7 @@
           (change)="ChbForGroupCode()"
         />
       </div>
-      <label class="col-md-3 col-form-label">All Group </label>
+      <label class="col-md-3 col-form-label" for="GroupChb" >All Group </label>
       <div class="col-md-2">
         <input
           appOnlyNumber
@@ -46,6 +46,7 @@
           formControlName="AllGroupCodeInput"
           name="AllGroupCodeInput"
           (focusout)="GroupCodeChange()"
+          [attr.disabled]="LedgerBalanceReportForm.value.GroupChb ? '' : null"
         />
       </div>
       <div class="col-md-3">

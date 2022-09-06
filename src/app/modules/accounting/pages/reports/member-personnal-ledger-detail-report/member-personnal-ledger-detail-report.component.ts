@@ -388,6 +388,12 @@ export class MemberPersonnalLedgerDetailReportComponent
     this.allCheckedList = temp2;
   }
 
+  onMemNoEnterHandler(e: KeyboardEvent){
+    if ( e.keyCode != 13 ) return;
+    this.onChangeMemNo(e);
+    document.getElementById(`dateFormat`).focus();
+  }
+
   public getSelectedItemText(value: any, collection: IdDescription[]): string {
     let selected = collection.find((x) => x.Id == value);
     return selected.Description;
