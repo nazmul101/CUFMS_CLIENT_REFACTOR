@@ -115,25 +115,25 @@ export class BackUpProcessComponent implements OnInit {
   radioBtnChange() {
     console.log('button value', this.BackUpProcessForm.value.radioButton);
     if (this.BackUpProcessForm.value.radioButton == 1) {
-      var address = this.toAddress + 'Sun\\';
+      var address = this.toAddress.toString().trim()+ 'Sun\\';
       this.BackUpProcessForm.controls['ToAddress'].setValue(address);
     } else if (this.BackUpProcessForm.value.radioButton == 2) {
-      var address = this.toAddress + 'Mon\\';
+      var address = this.toAddress.toString().trim() + 'Mon\\';
       this.BackUpProcessForm.controls['ToAddress'].setValue(address);
     } else if (this.BackUpProcessForm.value.radioButton == 3) {
-      var address = this.toAddress + 'Tue\\';
+      var address = this.toAddress.toString().trim() + 'Tue\\';
       this.BackUpProcessForm.controls['ToAddress'].setValue(address);
     } else if (this.BackUpProcessForm.value.radioButton == 4) {
-      var address = this.toAddress + 'Wed\\';
+      var address = this.toAddress.toString().trim() + 'Wed\\';
       this.BackUpProcessForm.controls['ToAddress'].setValue(address);
     } else if (this.BackUpProcessForm.value.radioButton == 5) {
-      var address = this.toAddress + 'Thu\\';
+      var address = this.toAddress.toString().trim() + 'Thu\\';
       this.BackUpProcessForm.controls['ToAddress'].setValue(address);
     } else if (this.BackUpProcessForm.value.radioButton == 6) {
-      var address = this.toAddress + 'Fri\\';
+      var address = this.toAddress.toString().trim() + 'Fri\\';
       this.BackUpProcessForm.controls['ToAddress'].setValue(address);
     } else {
-      var address = this.toAddress + 'Sat\\';
+      var address = this.toAddress.toString().trim() + 'Sat\\';
       this.BackUpProcessForm.controls['ToAddress'].setValue(address);
     }
   }
