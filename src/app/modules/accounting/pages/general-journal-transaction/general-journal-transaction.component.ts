@@ -611,7 +611,7 @@ export class GeneralJournalTransactionComponent implements OnInit {
         this.reshapeData(i, 1);
       } else {
         this.addToTempData(i, x);
-        var val = this.VoucherList.length - 1;
+        var val = this.VoucherList.length;
         setTimeout(
           () => document.getElementById(`GLAccNoSet${val}`).focus(),
           1000
@@ -634,7 +634,7 @@ export class GeneralJournalTransactionComponent implements OnInit {
       }
     } else {
       this.addToTempData(i, x);
-      var val = this.VoucherList.length - 1;
+      var val = this.VoucherList.length;
       setTimeout(
         () => document.getElementById(`GLAccNoSet${val}`).focus(),
         1000
@@ -644,7 +644,7 @@ export class GeneralJournalTransactionComponent implements OnInit {
 
   onEnterGLDebitAmtHandler(e: KeyboardEvent, i: number, x: FormGroup) {
     if (e.keyCode != 13) return;
-    var val = this.VoucherList.length - 1;
+    var val = this.VoucherList.length;
     console.log('This is debit value', x.value.GLDebitAmt);
     if (x.value.GLDebitAmt != '0') {
       setTimeout(
