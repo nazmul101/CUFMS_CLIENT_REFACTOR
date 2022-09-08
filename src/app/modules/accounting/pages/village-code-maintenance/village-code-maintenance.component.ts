@@ -211,6 +211,12 @@ export class VillageCodeMaintenanceComponent implements OnInit {
       );
   };
   saveOrUpdate = () => {
+
+    if(!this.VillageCodeForm.value.VillageDescription)
+    {
+      alert("Please Add Description!!!");
+      return;
+    }
     let data = {
       VillageCode: this.VillageCodeForm.value.VillageCode,
       VillageName: this.VillageCodeForm.value.VillageDescription,
@@ -221,6 +227,7 @@ export class VillageCodeMaintenanceComponent implements OnInit {
       ThanaDescription: this.VillageCodeForm.value.ThanaName,
       VillageNameBang: this.VillageCodeForm.value.VillageDescriptionBeng,
     };
+
     this.spinner.show();
     this.accountingService
       .insertAndUpdate(data)
