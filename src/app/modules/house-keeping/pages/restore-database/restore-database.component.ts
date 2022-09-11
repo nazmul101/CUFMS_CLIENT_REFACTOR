@@ -50,31 +50,31 @@ export class RestoreDatabaseComponent implements OnInit {
   radioBtnChange(){
     console.log(this.RestoreProcessForm.value.radioButton);
     if(this.RestoreProcessForm.value.radioButton==1){
-      var address = this.frmAddress + "Sun\\";
+      var address = this.frmAddress.toString().trim() + "Sun\\";
       this.RestoreProcessForm.controls['FromAddress'].setValue(address);
     }
     else if(this.RestoreProcessForm.value.radioButton==2){
-      var address = this.frmAddress + "Mon\\";
+      var address = this.frmAddress.toString().trim() + "Mon\\";
       this.RestoreProcessForm.controls['FromAddress'].setValue(address);
     }
     else if(this.RestoreProcessForm.value.radioButton==3){
-      var address = this.frmAddress + "Tue\\";
+      var address = this.frmAddress.toString().trim() + "Tue\\";
       this.RestoreProcessForm.controls['FromAddress'].setValue(address);
     }
     else if(this.RestoreProcessForm.value.radioButton==4){
-      var address = this.frmAddress + "Wed\\";
+      var address = this.frmAddress.toString().trim() + "Wed\\";
       this.RestoreProcessForm.controls['FromAddress'].setValue(address);
     }
     else if(this.RestoreProcessForm.value.radioButton==5){
-      var address = this.frmAddress + "Thu\\";
+      var address = this.frmAddress.toString().trim() + "Thu\\";
       this.RestoreProcessForm.controls['FromAddress'].setValue(address);
     }
     else if(this.RestoreProcessForm.value.radioButton==6){
-      var address = this.frmAddress + "Fri\\";
+      var address = this.frmAddress.toString().trim() + "Fri\\";
       this.RestoreProcessForm.controls['FromAddress'].setValue(address);
     }
     else{
-      var address = this.frmAddress + "Sat\\";
+      var address = this.frmAddress.toString().trim() + "Sat\\";
       this.RestoreProcessForm.controls['FromAddress'].setValue(address);
     }
   }
