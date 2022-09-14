@@ -55,9 +55,12 @@ export class InterestWithdrawalService {
     );
   }
 
-  public GetAccountDetails(accNo: string): Observable<IInterestAccountDetails> {
-    return this.httpClient.get<IInterestAccountDetails>(
-      this.apiAction + 'GetAccountDetails?accNo=' + accNo
+  public GetAccountDetails(
+    data: InterestWithdrawCreateModel
+  ): Observable<IInterestAccountDetails> {
+    return this.httpClient.post<IInterestAccountDetails>(
+      this.apiAction + 'GetAccountDetails',
+      data
     );
   }
 

@@ -309,8 +309,13 @@ export class BenefitWithdrawalComponent implements OnInit, OnDestroy {
 
   onAccountNoSelect(value: string): void {
     this.spinner.show();
+    this.interestWithdrawalForm.controls['AccountNo'].setValue(
+      value
+    );
+    var fValue = this.interestWithdrawalForm.value;
+    
     this.pService
-      .GetAccountDetails(value)
+      .GetAccountDetails(fValue)
       .pipe(takeUntil(this.destroy$))
       .subscribe((data) => {
         this.spinner.hide();
