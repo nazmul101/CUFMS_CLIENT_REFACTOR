@@ -60,6 +60,7 @@ export class AccountOpeningMaintenanceComponent implements OnInit, OnDestroy {
   ngOnInit(): void {
     this.initializeForm();
     this.getInputHelp();
+    document.getElementById(`a/c_type`).focus();
   }
 
   ngOnDestroy(): void {
@@ -380,6 +381,8 @@ export class AccountOpeningMaintenanceComponent implements OnInit, OnDestroy {
       document.getElementById(`interestRate`).focus();
     } else if (this.accountViewModel.ShowFixedMthInt) {
       document.getElementById(`InterestBenefits`).focus();
+    }else{
+      document.getElementById(`AutoRenewalId`).focus();
     }
   }
   onWithdrawalEnterEvent() {
@@ -434,6 +437,8 @@ export class AccountOpeningMaintenanceComponent implements OnInit, OnDestroy {
     if (e.keyCode != 13) return;
     if (this.accountViewModel.ShowSMSService) {
       document.getElementById(`smsService`).focus();
+    }else{
+      document.getElementById(`submit`).focus();
     }
   }
   changeIntRtEvent(e: KeyboardEvent) {
@@ -462,6 +467,8 @@ export class AccountOpeningMaintenanceComponent implements OnInit, OnDestroy {
     if (e.keyCode != 13) return;
     if (this.accountViewModel.ShowInterestCalculation) {
       document.getElementById(`InterestCalculationId`).focus();
+    }else{
+      document.getElementById(`corrAccount`).focus();
     }
   }
   fixeddepositevent(e: KeyboardEvent) {
@@ -553,13 +560,13 @@ export class AccountOpeningMaintenanceComponent implements OnInit, OnDestroy {
   };
 
   callNomineeModal(event: any) {
-    this.pService
-      .DeleteTempNomi()
-      .pipe(takeUntil(this.destroy$))
-      .subscribe((data) => {
-        this.spinner.hide();
-      });
-
+    // this.pService
+    //   .DeleteTempNomi()
+    //   .pipe(takeUntil(this.destroy$))
+    //   .subscribe((data) => {
+    //     this.spinner.hide();
+    //   });
+    debugger
     this.pService.checkTemp = true;
     this.pService.MemNo = this.accountOpenForm.value.MemberNo;
     this.pService.AccNo = this.accountOpenForm.value.CorrAccountNo;

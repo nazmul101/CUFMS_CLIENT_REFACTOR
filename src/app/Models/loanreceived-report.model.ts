@@ -17,6 +17,8 @@ export class LoanReceivedReportInputHelp {
 
   frmDateMemStat: string;
 
+  installDate: string;
+
   grpSummaryAccountTypeList: IdDescription[];
 
   accTransferAccountTypeList: IdDescription[];
