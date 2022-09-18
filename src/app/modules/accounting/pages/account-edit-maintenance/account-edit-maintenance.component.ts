@@ -274,17 +274,32 @@ export class AccountEditMaintenanceComponent implements OnInit {
   }
 
   onUpdate(): void {
+
     if (this.accountEditForm.invalid) {
       alert('Please fill all the required field!');
       return;
     }
     this.spinner.show();
     var fValue = this.accountEditForm.value as IAccountOpenCreate;
+    console.log("AllValue----==>",fValue)
     fValue.AccCorrType = this.accountViewModel.AccCorrType;
     (fValue.OpenDate =
       typeof this.accountEditForm.value.OpenDate == 'string'
         ? this.accountEditForm.value.OpenDate
         : this.convertDateToString(this.accountEditForm.value.OpenDate)),
+
+        (fValue.BenefitDates =
+          typeof this.accountEditForm.value.BenefitsDate == 'string'
+            ? this.accountEditForm.value.BenefitsDate
+            : this.convertDateToString(this.accountEditForm.value.BenefitsDate).toString()),
+            
+    
+
+console.log("Checkin==>",fValue.BenefitDates)
+
+    
+
+        console.log("Hello Chec====>",fValue.OpenDate);
       (fValue.SlabDetails = this.slabDetails);
     this.pService
       .Update(fValue)

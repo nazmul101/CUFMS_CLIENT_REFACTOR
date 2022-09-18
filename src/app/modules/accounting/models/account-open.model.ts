@@ -32,6 +32,7 @@ export interface IAccountOpenCreate {
   InterestBenefits?: number;
   AccTypeClass?: number;
   AccCorrType?: number;
+  BenefitDates:string;
   SlabDetails: IAccountOpenPeriodSlab;
 }
 
@@ -142,8 +143,9 @@ export class IAccountOpenViewModel {
   DisableSMSService?: boolean;
 
   ShowBenefitDate?: boolean = false;
-  BenefitDate?: number;
+  BenefitDate?: string;
   NoOfBenefit?: number;
+
 }
 
 export interface IAccountOpenPeriodSlab {
