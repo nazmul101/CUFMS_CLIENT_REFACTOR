@@ -104,7 +104,10 @@ export class AddNomineeComponent implements OnInit {
       SharePer: new FormControl('', [Validators.required]),
       Relation: new FormControl('', [Validators.required]),
     });
-    this.getNomineeList();
+    if( this.accountOpenService.checkTemp )
+      this.getNomineeListTemp();
+    else
+      this.getNomineeList();
   }
 
   onPreVillage(value: number): any {
@@ -207,7 +210,6 @@ export class AddNomineeComponent implements OnInit {
       AccType: this.accountOpenService.AccType,
       AccNo: this.accountOpenService.AccNo
     };
-    debugger
     this.spinner.show();
     this.approveMemberApplicationService
       .getNomineeInfoTemp(data)
