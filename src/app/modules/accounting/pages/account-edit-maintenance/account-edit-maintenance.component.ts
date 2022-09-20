@@ -414,6 +414,12 @@ console.log("Checkin==>",fValue.BenefitDates)
     // });
   };
   convertDateToString(str) {
+    console.log("OKOKOK===>",str)
+    if(str=='' || str==null)
+    {
+      return '';
+    }
+     
     var date = new Date(str),
       mnth = ('0' + (date.getMonth() + 1)).slice(-2),
       day = ('0' + date.getDate()).slice(-2);
