@@ -6,6 +6,7 @@ import { first, takeUntil } from 'rxjs/operators';
 import { HouseKeepingService } from 'src/app/modules/house-keeping/house-keeping.service';
 import { MemberApprovedCode, MemberRejectedCode } from 'src/app/modules/Models/HoseKeepingModel';
 import { ApproveMemberApplicationService } from '../../services/approve-member-application.service';
+import { AccountOpenService } from 'src/app/services/account-open.service';
 import { ToastrService } from 'ngx-toastr';
 import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
 import { ReportCommonService } from 'src/app/services/report-common.service';
@@ -36,6 +37,7 @@ export class ApproveMemberApplicationComponent implements OnInit {
   ApplicationNoReject: any;
   constructor(private houseKeepingService: HouseKeepingService,
     private approveMemberApplicationService: ApproveMemberApplicationService,
+    private pService: AccountOpenService,
      private spinner: NgxSpinnerService,
      private toastr: ToastrService,
      private router: Router,

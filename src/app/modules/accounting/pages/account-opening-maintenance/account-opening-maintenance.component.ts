@@ -64,6 +64,12 @@ export class AccountOpeningMaintenanceComponent implements OnInit, OnDestroy {
   }
 
   ngOnDestroy(): void {
+    this.pService
+      .DeleteTempNomi()
+      .pipe(takeUntil(this.destroy$))
+      .subscribe((data) => {
+        this.spinner.hide();
+      });
     this.destroy$.next();
     this.destroy$.complete();
   }
@@ -560,16 +566,15 @@ export class AccountOpeningMaintenanceComponent implements OnInit, OnDestroy {
   };
 
   callNomineeModal(event: any) {
-    // this.pService
-    //   .DeleteTempNomi()
-    //   .pipe(takeUntil(this.destroy$))
-    //   .subscribe((data) => {
-    //     this.spinner.hide();
-    //   });
-    debugger
+    this.pService
+      .DeleteTempNomi()
+      .pipe(takeUntil(this.destroy$))
+      .subscribe((data) => {
+        this.spinner.hide();
+      });
     this.pService.checkTemp = true;
     this.pService.MemNo = this.accountOpenForm.value.MemberNo;
-    this.pService.AccNo = this.accountOpenForm.value.CorrAccountNo;
+    this.pService.AccNo = '0';
     this.pService.MemType = this.MemType;
     this.pService.AccType = this.accountOpenForm.value.AccountTypeCode;
 

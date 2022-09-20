@@ -331,8 +331,13 @@ export class AutoAccountOpenMemberInformationComponent implements OnInit {
     console.log('this is nomiee', event);
     this.approveMemberApplicationService.nomineeAccNo = event.NewAccNo;
     this.approveMemberApplicationService.AccType = event.AccType;
-    this.approveMemberApplicationService.nomineeAccNo=event.NewAccNo;
-    this.approveMemberApplicationService.AccType = event.AccType;
+    this.pService.MemNo = this.openMemberInformationService.MemNo;
+    this.pService.AccType = event.AccType;
+    this.pService.AccNo = event.NewAccNo;
+    this.pService.MemType = this.openMemberInformationService.MemType;
+    this.approveMemberApplicationService.nomineeAccNo = event.nomineeAccNo;
+    this.pService.checkTemp = false;
+
     const modalRef = this.modalService.open(AddNomineeComponent, {
       size: 'lg',
       backdrop: 'static',
