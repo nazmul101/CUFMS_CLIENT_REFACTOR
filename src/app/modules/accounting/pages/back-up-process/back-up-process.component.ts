@@ -33,7 +33,7 @@ export class BackUpProcessComponent implements OnInit {
     this.initializeForm();
   }
 
-  commondata() {
+  async commondata() {
     this.store
       .pipe(select(UserSelectors.getCommonData))
       .subscribe((cData: IApplicationCommonModel) => {
@@ -82,16 +82,16 @@ export class BackUpProcessComponent implements OnInit {
       });
   }
 
-  initializeForm() {
+  async initializeForm() {
     this.BackUpProcessForm = new FormGroup({
       radioButton: new FormControl('0'),
       ToAddress: new FormControl(''),
       FromAddress: new FormControl(''),
     });
-    this.inputLoadData();
-    this.commondata();
+    await this.inputLoadData();
+    await this.commondata();
   }
-  inputLoadData() {
+  async inputLoadData() {
     this.spinner.show();
     this.backupProcess
       .getBackupProcessPageLoad()
@@ -139,7 +139,14 @@ export class BackUpProcessComponent implements OnInit {
   }
 
   backupBtnClick() {
-    if (this.BackUpProcessForm.value.radioButton == '0') {
+    let value = this.BackUpProcessForm.value.ToAddress.toString();
+    let test = value[value.length-4] + value[value.length-3] + value[value.length-2];
+    console.log(test);
+    if(test!='Sun' && test!='Mon' && test!='Tue' && test!='Wed' && test!='Thu' && test!='Fri' && test!='Sat'){
+      this.toastr.warning('Day name short form is incorrect!!!');
+      return;
+    }
+    if (this.BackUpProcessForm.value.radioButton == '0' ) {
       this.toastr.warning('Please select the day.!');
       return;
     }
