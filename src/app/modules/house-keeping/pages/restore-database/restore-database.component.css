@@ -2,6 +2,11 @@
 .ng-invalid:not(form).form-submitted {
   border: solid 2px red;
 }
+
+label{
+  cursor: pointer;
+}
+
 .title {
   background: #6c757d !important;
   color: #fff;
