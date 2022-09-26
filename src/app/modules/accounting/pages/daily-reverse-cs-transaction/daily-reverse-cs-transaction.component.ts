@@ -79,6 +79,7 @@ export class DailyReverseCsTransactionComponent implements OnInit {
     this.showDelete = false;
     this.searchBtnDis = true;
     this.ReverseTrnList = [];
+    document.getElementById(`voucherNoInput`).focus();
   }
   initializeForm() {
     this.DailyReverseCSTrnForm = new FormGroup({
@@ -153,6 +154,9 @@ export class DailyReverseCsTransactionComponent implements OnInit {
                 this.PayType = x.PayType;
                 this.FuncOpt = x.FuncOpt;
                 this.showDelete = true;
+                setTimeout(function(){
+                  document.getElementById(`reverseButton`).focus();
+                }, 500);
               }
             }
           },
@@ -161,6 +165,10 @@ export class DailyReverseCsTransactionComponent implements OnInit {
           }
         );
     }
+  }
+  onDeleteEnterHandler(event: any){
+    if( event.keyCode != 13 ) return;
+    this.onDelete();
   }
   onDelete() {
     if (confirm('Are you you want to Delete information?')) {

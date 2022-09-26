@@ -56,6 +56,7 @@ export class SlabMaintainDepositAndSchemeComponent implements OnInit {
       BonusAmount: new FormControl('0'),
       InterestRate: new FormControl('0'),
       MonthBelow: new FormControl('0'),
+      SlabId: new FormControl('0')
     });
   }
   loadData() {
@@ -69,8 +70,10 @@ export class SlabMaintainDepositAndSchemeComponent implements OnInit {
             this.slabService.data.TypeClass == 5 &&
             this.slabService.data.BenefitBy == 2
           ) {
+            debugger
             this.dataList52 = x.GvDetails52;
           } else {
+            debugger
             this.dataList = x.GvDetails;
           }
           this.slabMaintainLoadData = x;
@@ -107,12 +110,14 @@ export class SlabMaintainDepositAndSchemeComponent implements OnInit {
         data.TypeCode = this.SlabMaintainLoanForm.value.TypeCode;
         if (this.dataList.length != 0) {
           console.log(this.dataList);
+          debugger
           var selectedCode = this.dataList.find(
             (x) =>
               x.AtyFlag == data.SlabFlag &&
               x.AtyIntRate == data.PensionInterestRate &&
               x.AtyPeriod == data.PeriodMonth &&
-              x.AtyRecords == data.PensionRecord
+              x.AtyRecords == data.PensionRecord &&
+              x.AtyMatureAmt == data.BenefitAmount
           );
           if (selectedCode) {
             this.toastr.error('This data is already in the list!', 'Error');
@@ -180,6 +185,7 @@ export class SlabMaintainDepositAndSchemeComponent implements OnInit {
       this.SlabMaintainLoanForm.controls['InterestRate'].setValue(
         data.AtyIntRate
       );
+      this.SlabMaintainLoanForm.controls['SlabId'].setValue(data.Id);
       this.SlabMaintainLoanForm.controls['MonthBelow'].setValue(data.AtyPeriod);
       this.SlabMaintainLoanForm.controls['SlabFlag'].setValue(data.AtyFlag);
 
@@ -196,6 +202,8 @@ export class SlabMaintainDepositAndSchemeComponent implements OnInit {
       this.btnUpdatePre = true;
     } else {
       console.log('This is AtyRecord>>>>>', data.AtyRecords);
+      debugger
+      this.SlabMaintainLoanForm.controls['SlabId'].setValue(data.Id);
       this.SlabMaintainLoanForm.controls['SlabFlag'].setValue(data.AtyFlag);
       this.SlabMaintainLoanForm.controls['PensionRecord'].setValue(
         data.AtyRecords
@@ -278,36 +286,60 @@ export class SlabMaintainDepositAndSchemeComponent implements OnInit {
     ) {
       this.toastr.error('Please Select Member Type!', 'Error');
     } else {
-      if (confirm('Are you you want to save information?')) {
-        var data = new SlabMaintainInsertDataModel();
-        data.BenefitAmount = this.SlabMaintainLoanForm.value.BenefitAmount;
-        data.BonusAmount = this.SlabMaintainLoanForm.value.BonusAmount;
-        data.PenalAmount = this.SlabMaintainLoanForm.value.PenalAmount;
-        data.PensionInterestRate = this.SlabMaintainLoanForm.value.PensionInterestRate;
-        data.PensionRecord = this.SlabMaintainLoanForm.value.PensionRecord;
-        data.PeriodMonth = this.SlabMaintainLoanForm.value.PeriodMonth;
-        data.SlabFlag = this.SlabMaintainLoanForm.value.SlabFlag;
-        data.TypeClass = this.SlabMaintainLoanForm.value.TypeClass;
-        data.TypeCode = this.SlabMaintainLoanForm.value.TypeCode;
-        this.houseKeepingService
-          .UpdateSlabData(data)
-          .pipe(first())
-          .subscribe(
-            (x: any) => {
-              if (x == 1) {
-                this.toastr.success('Data updated successfully!', 'Success');
-                this.loadData();
-                this.initializeForm();
-                this.btnUpdate = false;
-                this.btnUpdatePre = false;
-              } else {
-                this.toastr.error("Error Data didn't updated!", 'Error');
+      var data = new SlabMaintainInsertDataModel();
+      data.BenefitAmount = this.SlabMaintainLoanForm.value.BenefitAmount;
+      data.BonusAmount = this.SlabMaintainLoanForm.value.BonusAmount;
+      data.PenalAmount = this.SlabMaintainLoanForm.value.PenalAmount;
+      data.PensionInterestRate = this.SlabMaintainLoanForm.value.PensionInterestRate;
+      data.PensionRecord = this.SlabMaintainLoanForm.value.PensionRecord;
+      data.PeriodMonth = this.SlabMaintainLoanForm.value.PeriodMonth;
+      data.SlabFlag = this.SlabMaintainLoanForm.value.SlabFlag;
+      data.TypeClass = this.SlabMaintainLoanForm.value.TypeClass;
+      data.TypeCode = this.SlabMaintainLoanForm.value.TypeCode;
+      var selectedCode = this.dataList.find(
+        (x) =>
+          x.AtyFlag == data.SlabFlag &&
+          x.AtyIntRate == data.PensionInterestRate &&
+          x.AtyPeriod == data.PeriodMonth &&
+          x.AtyRecords == data.PensionRecord &&
+          x.AtyMatureAmt == data.BenefitAmount
+      );
+      if (selectedCode) {
+        this.toastr.error('This data is already in the list!', 'Error');
+      }else{
+        if (confirm('Are you sure, you want to update the information?')) {
+          var data = new SlabMaintainInsertDataModel();
+          debugger
+          data.Id = this.SlabMaintainLoanForm.value.SlabId;
+          data.BenefitAmount = this.SlabMaintainLoanForm.value.BenefitAmount;
+          data.BonusAmount = this.SlabMaintainLoanForm.value.BonusAmount;
+          data.PenalAmount = this.SlabMaintainLoanForm.value.PenalAmount;
+          data.PensionInterestRate = this.SlabMaintainLoanForm.value.PensionInterestRate;
+          data.PensionRecord = this.SlabMaintainLoanForm.value.PensionRecord;
+          data.PeriodMonth = this.SlabMaintainLoanForm.value.PeriodMonth;
+          data.SlabFlag = this.SlabMaintainLoanForm.value.SlabFlag;
+          data.TypeClass = this.SlabMaintainLoanForm.value.TypeClass;
+          data.TypeCode = this.SlabMaintainLoanForm.value.TypeCode;
+          this.houseKeepingService
+            .UpdateSlabData(data)
+            .pipe(first())
+            .subscribe(
+              (x: any) => {
+                if (x == 1) {
+                  this.toastr.success('Data updated successfully!', 'Success');
+                  this.loadData();
+                  this.initializeForm();
+                  this.btnUpdate = false;
+                  this.btnUpdatePre = false;
+                } else {
+                  this.toastr.error("Error Data didn't updated!", 'Error');
+                }
+              },
+              (err) => {
+                this.spinner.hide();
               }
-            },
-            (err) => {
-              this.spinner.hide();
-            }
-          );
+            );
+        }
       }
     }
   }

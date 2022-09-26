@@ -29,6 +29,9 @@
         <div *ngIf="slabMaintainLoadData.BonusAmountVisible" class="mt-2 ml-3 pl-0 pr-0 mr-0">
             <label class="h6">Bonus Amt</label>
         </div>
+        <div class="mt-2 ml-3 pl-0 pr-0 mr-0" hidden>
+            <label class="h6">Id</label>
+        </div>
     </div>
     <div class="container col-md-12 border row mb-3 pb-3 mx-auto second_part">
         <div class="col-md-2 ">
@@ -56,6 +59,11 @@
         <div *ngIf="slabMaintainLoadData.BonusAmountVisible" class="col-md-1  pl-0 mr-0 pr-0">
             <input formControlName="BonusAmount" appOnlyNumber type="text" class="form-control desc-input" >
         </div>
+        
+        <div class="col-md-1  pl-0 mr-0 pr-0" hidden>
+            <input formControlName="SlabId" appOnlyNumber type="text" class="form-control desc-input" >
+        </div>
+
         <div *ngIf="!btnUpdate" class="col-md-1 ">
             <button (click)="submitSlabData()" class="btn btn-primary">Submit</button>
         </div>
@@ -91,6 +99,7 @@
     <div *ngIf="dataList.length != 0" class="mx-auto mt-1 mt-5 col-md-12 set-height">
         <table id="Data" class="col-md-12">
             <tr>
+                <!-- <th>Id</th> -->
                 <th>A/C Type</th>
                 <th>Mem.Type</th>
                 <th>Deposit</th>
@@ -103,6 +112,7 @@
             </tr>
 
             <tr *ngFor="let item of dataList">
+                <td class="text-center" hidden>{{item.Id}}</td>
                 <td class="text-center">{{item.AtyAccType}}</td>
                 <td class="text-center">{{item.AtyFlag}}</td>
                 <td class="text-center">{{item.AtyRecords}}</td>

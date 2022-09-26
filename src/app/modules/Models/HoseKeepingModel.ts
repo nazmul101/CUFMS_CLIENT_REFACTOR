@@ -259,6 +259,7 @@ export class SlabMaintainHelpModel{
 }
 
 export class SlabGvDetailsModel{
+  Id:number;
   AtyDate: string;
   AtyAccType: number;
   AtyFlag: number;
@@ -319,6 +320,7 @@ export class SlabMaintainDepositAndSchemeLoadDataModel{
 }
 
 export class SlabMaintainInsertDataModel{
+  Id:number;
   TypeClass:number;
   TypeCode:number;
   SlabFlag:number;

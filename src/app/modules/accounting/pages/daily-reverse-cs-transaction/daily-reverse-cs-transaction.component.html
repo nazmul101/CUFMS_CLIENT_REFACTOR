@@ -12,6 +12,7 @@
           <td>
             <input
               type="text"
+              id="voucherNoInput"
               formControlName="VoucherNo"
               class="form-control mt-0 pt-0"
               (keydown)="onEnterAccTypeHandler($event)"
@@ -32,9 +33,11 @@
 
       <div class="buttons mx-auto d-flex justify-content-center mt-3 btns">
         <button
+          id="reverseButton"
           *ngIf="showDelete"
           type="button"
           (click)="onDelete()"
+          (keydown)="onDeleteEnterHandler($event)"
           class="btn btn_1"
         >
           Reverse
@@ -43,7 +46,7 @@
           *ngIf="showDelete"
           type="button"
           (click)="cancelClick()"
-          class="btn ml-5"
+          class="btn btn_1 ml-5"
         >
           Cancel
         </button>
