@@ -133,6 +133,7 @@ export class ParameterMaintenanceDividendCalculationComponent
       .subscribe((x: any) => {
         if (x.AccType == 0) {
           this.ShowSubmit = true;
+          this.spinner.hide();
           return;
         }
         this.loadData = x;
