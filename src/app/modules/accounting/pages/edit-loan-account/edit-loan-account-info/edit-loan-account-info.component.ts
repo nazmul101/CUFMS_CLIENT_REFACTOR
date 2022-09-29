@@ -219,6 +219,7 @@ export class EditLoanAccountInfoComponent implements OnInit {
     this.editLoanAccountForm.controls['LoanFirstInstlDt'].setValue(this.AccTypeData.LoanFirstInstlDt);
     this.editLoanAccountForm.controls['LoanSecondInstlDt'].setValue(this.AccTypeData.LoanSecondInstlDt);
     this.editLoanAccountForm.controls['AccCorrType'].setValue(this.AccTypeData.AccCorrType);
+    this.editLoanAccountForm.controls['OpenDate'].setValue(this.AccTypeData.OpenDate);
     this.editLoanAccountForm.controls['ProcDate'].setValue(this.EditLoanAccLoadData.ProcDate);
     this.editLoanAccountForm.controls['EffectDate'].setValue(this.AccTypeData.EffectDate);
     this.editLoanAccountForm.controls['PaidPrincAmt'].setValue(this.AccTypeData.PaidPrincAmt);
