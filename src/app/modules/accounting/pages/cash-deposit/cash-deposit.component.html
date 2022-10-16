@@ -110,6 +110,7 @@
                   <div class="col-md-2">
                     <input id="{{ 'GLAccNo' + i }}" class="form-control" formControlName="GLAccNo"
                        (keydown)="onGLAccNoEnterHandler($event,i,item)"
+                       onfocus="this.select()"
                       onClick="this.setSelectionRange(0, this.value.length)" appOnlyNumber/>
                   </div>
                   <div class="col-md-3">
