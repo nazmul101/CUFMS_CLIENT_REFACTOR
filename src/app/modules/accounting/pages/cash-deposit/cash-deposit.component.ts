@@ -547,6 +547,7 @@ export class CashDepositComponent implements OnInit, OnDestroy {
 
     this.detailsData.DepositTransactions[i].Selected = true;
     this.detailsData.DepositTransactions[i].GLAccNo = item.GLAccNo;
+    this.detailsData.VoucherNo = this.cashDepositForm.value.VoucherNo;
     this.detailsData.GLCashCode = this.inputHelpData.UserCashCode;
     this.spinner.show();
     this.pService
