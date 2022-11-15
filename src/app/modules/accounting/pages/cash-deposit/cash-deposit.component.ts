@@ -225,6 +225,51 @@ export class CashDepositComponent implements OnInit, OnDestroy {
     this.detailsData.VoucherNo = this.cashDepositForm.value.VoucherNo;
     this.detailsData.ModuleNo = Number(this.module);
     var isDup = false;
+
+    var item = {
+      GLAccNo: x.GLAccNo.toString()
+    }
+    if (this.detailsData.DepositTransactions) {
+      var selectedItem = this.detailsData.DepositTransactions.filter(
+        (x) => x.GLAccNo.toString() === item.GLAccNo
+        ||
+        x.GLAccNo.toString().substring(2) === item.GLAccNo.toString() //len: 6 GLCode Condition
+      );
+      var accListItem = this.detailsData.AccountGroupList.filter(
+        (x) => x.GLAccNo.toString() == item.GLAccNo
+        ||
+        x.GLAccNo.toString().substring(2) === item.GLAccNo.toString()
+      );
+
+      if (
+        selectedItem.length > 0 &&
+        accListItem.length == 0 &&
+        selectedItem[selectedItem.length - 1].GLAccDesc != ''
+      ) {
+        // this.detailsData.DepositTransactions[i].GLAccNo = 0;
+        // await this.ReloadRepositList(this.detailsData.DepositTransactions);
+        // setTimeout(() => {
+        //   document.getElementById(`GLAccNo${i}`).focus();
+        // }, 100);
+        alert('This GL Code is already added.');
+        return;
+      }
+
+      if (
+        accListItem.length > 0 &&
+        selectedItem.length > 0 &&
+        accListItem.length == selectedItem.length
+      ) {
+        // this.detailsData.DepositTransactions[i].GLAccNo = 0;
+        // await this.ReloadRepositList(this.detailsData.DepositTransactions);
+        // setTimeout(() => {
+        //   document.getElementById(`GLAccNo${i}`).focus();
+        // }, 100);
+        alert('This GL Code is already added.');
+        return;
+      }
+    }
+
     if (this.detailsData.DepositTransactions.length > 1) {
       var selectedCode = this.uniq_values.find((p) => p.AccNo == x.AccNo);
       console.log(selectedCode);
@@ -511,9 +556,13 @@ export class CashDepositComponent implements OnInit, OnDestroy {
     if (this.detailsData.DepositTransactions) {
       var selectedItem = this.detailsData.DepositTransactions.filter(
         (x) => x.GLAccNo == item.GLAccNo
+        ||
+        x.GLAccNo.toString().substring(2) === item.GLAccNo.toString() //len: 6 GLCode Condition
       );
       var accListItem = this.detailsData.AccountGroupList.filter(
         (x) => x.GLAccNo == item.GLAccNo
+        ||
+        x.GLAccNo.toString().substring(2) === item.GLAccNo.toString()
       );
 
       if (
