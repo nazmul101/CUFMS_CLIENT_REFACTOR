@@ -493,15 +493,15 @@ export class CashDepositComponent implements OnInit, OnDestroy {
   }
 
   async onGLCode(i: number, x: FormGroup): Promise<void> {
-    console.log('GLCodeChange===>', this.detailsData.DepositTransactions);
-    console.log('X Value===>', x);
+    console.log('GLCodeChangeOK===>', this.detailsData.DepositTransactions);
+    console.log('X ValueOKOK===>', x);
 
     var item = x.value as ICashDepositTransactionModel;
     if (item.GLAccNo == 0) {
       document.getElementById(`amount_received`).focus();
       return;
     }
-    console.log('Item===>', item);
+    console.log('ItemOKOK===>', item);
 
     console.log(
       'this.detailsData.AccountGroupList==>',

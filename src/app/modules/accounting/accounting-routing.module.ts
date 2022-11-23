@@ -163,6 +163,7 @@ import { DetailListReportComponent } from './pages/reports/detail-list-report/de
 import { StandardAccountIntReportComponent } from './pages/reports/standard-account-int-report/standard-account-int-report.component';
 import { OpenMemberInformationsComponent } from './pages/open-member-informations/open-member-informations.component';
 import { AutoAccountOpenMemberInformationComponent } from './pages/open-member-informations/auto-account-open-member-information/auto-account-open-member-information.component';
+import { GlToGlTransferComponent } from './pages/gl-to-gl-transfer/gl-to-gl-transfer.component';
 
 
 const routes: Routes = [
@@ -761,6 +762,13 @@ const routes: Routes = [
     component: MemberLoanPerformanceReportComponent
     ,
   }, 
+  {
+    path:'gl-to-gl-transfer',
+    component:GlToGlTransferComponent
+
+  },
+
+
 
   
 ];

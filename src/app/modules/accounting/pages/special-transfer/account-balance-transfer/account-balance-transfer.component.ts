@@ -119,6 +119,8 @@ export class AccountBalanceTransferComponent implements OnInit, OnDestroy {
       .getMemberDetails(value)
       .pipe(takeUntil(this.destroy$))
       .subscribe((sResponse) => {
+
+        console.log("AllMemberInfo===>",sResponse)
         this.fromMemberDetails.Member = sResponse;
         this.fromMemberDetails.AccountNo = null;
         this.fromMemberDetails.Balance = null;

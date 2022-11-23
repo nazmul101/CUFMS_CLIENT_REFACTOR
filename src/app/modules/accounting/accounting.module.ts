@@ -192,6 +192,7 @@ import { StandardAccountIntReportComponent } from './pages/reports/standard-acco
 import { OpenMemberInformationsComponent } from './pages/open-member-informations/open-member-informations.component';
 import { AutoAccountOpenMemberInformationComponent } from './pages/open-member-informations/auto-account-open-member-information/auto-account-open-member-information.component';
 import { ChequeBookCounterModalComponent } from './pages/counter-cheque-book/cheque-book-counter-modal/cheque-book-counter-modal.component';
+import { GlToGlTransferComponent } from './pages/gl-to-gl-transfer/gl-to-gl-transfer.component';
 
 @NgModule({
   declarations: [
@@ -385,6 +386,7 @@ import { ChequeBookCounterModalComponent } from './pages/counter-cheque-book/che
     AutoAccountOpenMemberInformationComponent,
     ChequeBookCounterModalComponent,
     DayEndProcessTestComponent,
+    GlToGlTransferComponent,
   ],
   imports: [
     CommonModule,
