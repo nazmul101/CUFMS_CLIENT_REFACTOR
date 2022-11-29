@@ -9,7 +9,7 @@
     
               <div class="card-body">
   
-                <div class="form-group row">
+                <!-- <div class="form-group row">
                     <div class="col-md-1">
                       <input
                         class="form-check-input ml-1 checkbox"
@@ -22,7 +22,7 @@
                     </div>
                     
                     <label class="col-md-3 col-form-label" for="IsMiscAccTypeFrom">Misc Account</label>
-                </div>
+                </div> -->
 
                 <div class="form-row ml-0 mt-2 mx-auto">
                   <label class="col-md-3">Wrong Transaction Date:<span class="text-danger">*</span></label>
@@ -56,7 +56,7 @@
                   </div>
                 </div>
                   
-                <div class="form-group row" *ngIf="!IsMiscAccTypeFromstatus">
+                <!-- <div class="form-group row" *ngIf="!IsMiscAccTypeFromstatus">
                   <label class="col-md-3 col-form-label"
                     >Member No:<span class="text-danger">*</span></label
                   >
@@ -73,9 +73,9 @@
                   <div class="col-md-3 ml-3">
                     {{ fromMemberDetails.Member?.MemberName }}
                   </div>
-                </div>
+                </div> -->
     
-                <div class="form-group row" *ngIf="!IsMiscAccTypeFromstatus">
+                <!-- <div class="form-group row" *ngIf="!IsMiscAccTypeFromstatus">
                   <label class="col-md-3 col-form-label"
                     >A/C Type:<span class="text-danger">*</span></label
                   >
@@ -106,28 +106,28 @@
                      
                     </select>
                   </div>
-                </div>
+                </div> -->
     
-                <div class="form-group row"*ngIf="!IsMiscAccTypeFromstatus">
+                <!-- <div class="form-group row"*ngIf="!IsMiscAccTypeFromstatus">
                   <label class="col-md-3 col-form-label">Account No:</label>
                   <div class="form-group col-md-5">
                     <div class="form-control mt-0 pt-0">
                       {{fromMemberDetails.AccountNo}}
                     </div>
                   </div>
-                </div>
+                </div> -->
 
 
-                <div class="form-group row" *ngIf="IsMiscAccTypeFromstatus">
+                <div class="form-group row" >
                     <label class="col-md-3 col-form-label"
                       >From GLCode:<span class="text-danger">*</span></label
                     >
-                    <div class="form-group col-md-5">
+                    <div class="form-group col-md-3">
                       <input
                         type="text"
                         class="form-control"
                         formControlName="FromGlCode"
-                        (change)="onFromGLChange(GlToGlTransferForm.value.FromGlCode)"
+
                       />
                     </div>
       
@@ -137,7 +137,7 @@
                   </div>
 
     
-                <div class="form-group row">
+                <!-- <div class="form-group row">
                   <label class="col-md-3 col-form-label">Balance:</label>
                   <div class="form-group col-md-5">
                     <div  class="form-control mt-0 pt-0">
@@ -145,8 +145,8 @@
                     </div>
                    
                   </div>
-                </div>
-
+                </div> -->
+<!-- 
                 <div class="form-group row" *ngIf="!IsMiscAccTypeFromstatus">
                   <label class="col-md-3 col-form-label"
                     >From GLCode:<span class="text-danger">**</span></label
@@ -163,7 +163,7 @@
                   <div class="col-md-3 ml-3">
                     
                   </div>
-                </div>
+                </div> -->
     
               </div>
             </div>
@@ -176,7 +176,7 @@
             </p>
             <div class="card">
               <div class="card-body">
-                <div class="form-group row">
+                <!-- <div class="form-group row">
                     <div class="col-md-1">
                       <input
                         class="form-check-input ml-1 checkbox"
@@ -189,9 +189,9 @@
                     </div>
                     
                     <label class="col-md-3 col-form-label" for="IsMiscAccTypeTo">Misc Account</label>
-                </div>
+                </div> -->
  
-  
+<!--   
                 <div class="form-group row" *ngIf="!IsMiscAccTypeTostatus">
                   <label class="col-md-3 col-form-label"
                     >Member No:<span class="text-danger">*</span></label
@@ -209,9 +209,9 @@
                     {{ toMemberDetails.Member?.MemberName }}
                     
                   </div>
-                </div>
+                </div> -->
     
-                <div class="form-group row" *ngIf="!IsMiscAccTypeTostatus">
+                <!-- <div class="form-group row" *ngIf="!IsMiscAccTypeTostatus">
                   <label class="col-md-3 col-form-label"
                     >A/C Type:<span class="text-danger">*</span></label
                   >
@@ -241,28 +241,28 @@
                     </option>
                     </select>
                   </div>
-                </div>
+                </div> -->
     
-                <div class="form-group row" *ngIf="!IsMiscAccTypeTostatus">
+                <!-- <div class="form-group row" *ngIf="!IsMiscAccTypeTostatus">
                   <label class="col-md-3 col-form-label">Account No:</label>
                   <div class="form-group col-md-5">
                     <div class="form-control mt-0 pt-0">
                       {{toMemberDetails.AccountNo}}
                     </div>
                   </div>
-                </div>
+                </div> -->
 
 
-                <div class="form-group row" *ngIf="IsMiscAccTypeTostatus" >
+                <div class="form-group row" >
                   <label class="col-md-3 col-form-label"
                     >To GLCode:<span class="text-danger">*</span></label
                   >
-                  <div class="form-group col-md-5">
+                  <div class="form-group col-md-3">
                     <input
                       type="text"
                       class="form-control"
                       formControlName="ToGlCode"
-                      (change)="ToGlCodeChange(GlToGlTransferForm.value.ToGlCode)"
+           
                       
                     />
                   </div>
@@ -272,7 +272,7 @@
                   </div>
                 </div>
 
-    
+<!--     
                 <div class="form-group row">
                   <label class="col-md-3 col-form-label">Balance:</label>
                   <div class="form-group col-md-5">
@@ -280,10 +280,10 @@
                       {{toMemberDetails.Balance}}
                     </div>
                   </div>
-                </div>
+                </div> -->
     
 
-
+<!-- 
 
 
                 <div class="form-group row" *ngIf="!IsMiscAccTypeTostatus" >
@@ -303,7 +303,7 @@
                   <div class="col-md-3 ml-3">
                     
                   </div>
-                </div>
+                </div> -->
 
   
 <!--     
