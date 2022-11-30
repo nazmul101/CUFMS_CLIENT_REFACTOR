@@ -55,14 +55,34 @@ export class SmsMassageMaintenanceControlComponent implements OnInit {
     this.text1Status = true;
     this.SmsDdlForm = new FormGroup({
       SelectedOptionCode: new FormControl('0'),
-      TextMessage1: new FormControl(''),
-      TextMessage2: new FormControl(''),
-      TextMessage3: new FormControl(''),
+      TextMessage1: new FormControl('',Validators.maxLength(51)),
+      TextMessage2: new FormControl('',Validators.maxLength(51)),
+      TextMessage3: new FormControl('',Validators.maxLength(51)),
       TextMessage4: new FormControl(''),
       TextMessage5: new FormControl(''),
-      Bangla: new FormControl(),
+      Bangla: new FormControl(''),
     });
   }
+
+
+  public getInputHelpData() {
+    this.smsMessageMaintenanceService
+      .SmsMessageMaintenancePageLoad()
+      .pipe(first())
+      .subscribe((data: any) => {
+        console.log(data);
+        console.log("CheckLang",data.LanguageFlag)
+        this.GetInputHelpData = data;
+        if (this.GetInputHelpData.LanguageFlag == 1) {
+          this.IsBangla = true;
+          this.SmsDdlForm.controls['Bangla'].setValue(1);
+        } else {
+          this.IsBangla = false;
+          this.SmsDdlForm.controls['Bangla'].setValue(0);
+        }
+      });
+  }
+
   onChangeFunctionName() {
     let funIdList = [];
     var x = this.SmsDdlForm.value.SelectedOptionCode;
@@ -128,22 +148,7 @@ export class SmsMassageMaintenanceControlComponent implements OnInit {
     document.getElementById(`textMessage1`).focus();
   }
 
-  public getInputHelpData() {
-    this.smsMessageMaintenanceService
-      .SmsMessageMaintenancePageLoad()
-      .pipe(first())
-      .subscribe((data: any) => {
-        console.log(data);
-        this.GetInputHelpData = data;
-        if (this.GetInputHelpData.LanguageFlag == 1) {
-          this.IsBangla = true;
-          this.SmsDdlForm.controls['Bangla'].setValue(1);
-        } else {
-          this.IsBangla = false;
-          this.SmsDdlForm.controls['Bangla'].setValue(0);
-        }
-      });
-  }
+
   updateData() {
     if (this.SmsDdlForm.value.SelectedOptionCode == 0) {
       alert('Please Select Function Option');

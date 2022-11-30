@@ -39,7 +39,7 @@ export class HolidayTypeComponent implements OnInit, OnDestroy {
 
   private initializeForm() {
     this.setupForm = this.fb.group({
-      HolidayTypeCode: new FormControl(''),
+      HolidayTypeCode: new FormControl('',[Validators.required]),
       HolType: new FormControl(''),
       HolTypeDescription: new FormControl('', [Validators.required]),
     });
@@ -79,10 +79,12 @@ export class HolidayTypeComponent implements OnInit, OnDestroy {
   }
 
   SaveOrUpdate(): void {
+    console.log("===>",this.setupForm.controls['HolidayTypeCode'].value)
     if (this.setupForm.invalid) {
       alert('Please fill all the required field!');
       return;
     }
+
     if (confirm('Are You Sure Want To Save Information?')) {
       this.spinner.show();
       var fValue = this.setupForm.value;

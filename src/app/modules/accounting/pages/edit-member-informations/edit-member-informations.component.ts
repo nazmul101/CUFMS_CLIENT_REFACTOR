@@ -451,11 +451,11 @@ export class EditMemberInformationsComponent implements OnInit {
 
     mem.MemberNo = this.editMemberInformationsForm.value.MemberNo;
     mem.MemType = this.editMemberInformationsForm.value.MemType;
-    mem.MemberName = this.editMemberInformationsForm.value.MemberName;
-    mem.MemberNameBang = this.editMemberInformationsForm.value.MemberNameBang;
-    mem.FatherName = this.editMemberInformationsForm.value.FatherName;
-    mem.MotherName = this.editMemberInformationsForm.value.MotherName;
-    mem.SpouseName = this.editMemberInformationsForm.value.SpouseName;
+    mem.MemberName = (this.editMemberInformationsForm.value.MemberName).trim();
+    mem.MemberNameBang = (this.editMemberInformationsForm.value.MemberNameBang).trim();
+    mem.FatherName = (this.editMemberInformationsForm.value.FatherName).trim();
+    mem.MotherName = (this.editMemberInformationsForm.value.MotherName).trim();
+    mem.SpouseName = (this.editMemberInformationsForm.value.SpouseName).trim();
     mem.Gender = this.editMemberInformationsForm.value.Gender;
     mem.Religion = this.editMemberInformationsForm.value.Religion;
     mem.MaritalStatus = this.editMemberInformationsForm.value.MaritalStatus;
@@ -464,8 +464,8 @@ export class EditMemberInformationsComponent implements OnInit {
     mem.PreVillage = this.editMemberInformationsForm.value.PreVillage;
     mem.PerAddressLine1 = this.editMemberInformationsForm.value.PerAddressLine1;
     mem.PerVillage = this.editMemberInformationsForm.value.PerVillage;
-    mem.PreTelephone = this.editMemberInformationsForm.value.PreTelephone;
-    mem.PreMobile = this.editMemberInformationsForm.value.PreMobile;
+    mem.PreTelephone = (this.editMemberInformationsForm.value.PreTelephone).trim();
+    mem.PreMobile = (this.editMemberInformationsForm.value.PreMobile).trim();
     mem.PreEmail = this.editMemberInformationsForm.value.PreEmail;
     mem.NationalIdNo = this.editMemberInformationsForm.value.NationalIdNo;
     mem.PassportNo = this.editMemberInformationsForm.value.PassportNo;
