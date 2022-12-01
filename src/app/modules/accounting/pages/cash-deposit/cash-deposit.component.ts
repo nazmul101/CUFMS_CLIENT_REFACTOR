@@ -452,6 +452,7 @@ export class CashDepositComponent implements OnInit, OnDestroy {
         this.spinner.hide();
         if (!data.Success) {
           this.cashDepositForm.controls['OldAccountNo'].setValue('');
+          document.getElementById(`OldAccountNo`).focus();
           alert(data.Message);
           return;
         }
@@ -501,6 +502,7 @@ export class CashDepositComponent implements OnInit, OnDestroy {
         console.log('AllData--->', data);
         this.spinner.hide();
         if (!data.Success) {
+          document.getElementById(`MemberNo`).focus();
           alert(data.Message);
           this.cashDepositForm.controls['MemberNo'].setValue('');
           return;

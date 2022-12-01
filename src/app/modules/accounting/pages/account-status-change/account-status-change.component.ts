@@ -153,9 +153,10 @@ export class AccountStatusChangeComponent implements OnInit {
       .subscribe(
         (x: any) => {
           this.spinner.hide();
-          if (x[0].AccountNo == null) {
+          console.log("OKOKOK",x)
+          if (Object.keys(x).length==0  ) {
             alert('Account Not In File!');
-            this.initializeForm();
+            location.reload();
             return;
           } else {
             this.AccountNo = x[0].AccountNo;

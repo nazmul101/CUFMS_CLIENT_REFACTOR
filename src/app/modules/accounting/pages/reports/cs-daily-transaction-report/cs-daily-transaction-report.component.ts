@@ -24,6 +24,7 @@ import { IdDescription } from 'src/app/interfaces/id-description';
 import { LoanInfoReportService } from 'src/app/services/loan-info-report.service';
 import { MemberDetailsCode } from 'src/app/interfaces/loan-info-report';
 import { UserModule, UserInfo } from 'src/app/Models/Common.model';
+import { setTime } from 'ngx-bootstrap/chronos/utils/date-setters';
 
 @Component({
   selector: 'app-cs-daily-transaction-report',
@@ -95,6 +96,7 @@ export class CsDailyTransactionReportComponent implements OnInit, OnDestroy {
     this.initializeForm();
     this.setDefaultOptions();
     this.setDefaultOptions2();
+
   }
 
   private initializeForm() {
@@ -177,7 +179,7 @@ export class CsDailyTransactionReportComponent implements OnInit, OnDestroy {
       IssueToDate: new FormControl(''),
 
       rbReportName: new FormControl(''),
-
+      test: new FormControl('')
       // chbSkipLoanPurpose: new FormControl('true'),
       // rbAccNoWise: new FormControl('1'),
     });
@@ -185,7 +187,9 @@ export class CsDailyTransactionReportComponent implements OnInit, OnDestroy {
 
   //events AccType
   checkIsAllAccTypeValue(e) {
-    console.log(e);
+   setTimeout(() => {
+    document.getElementById(`AccTypeCode`).focus();
+   }, 100);
     if (e) {
       this.chbIsAllAccTypeStatus = true;
       this.IsAccTypeDisabled = true;
@@ -196,6 +200,7 @@ export class CsDailyTransactionReportComponent implements OnInit, OnDestroy {
     } else {
       this.chbIsAllAccTypeStatus = false;
       this.LoanDisbursementForm.get('AccType').enable();
+     
     }
   }
 
@@ -240,7 +245,12 @@ export class CsDailyTransactionReportComponent implements OnInit, OnDestroy {
 
   // events Collector
   checkIsAllCollectorValue(e) {
-    console.log(e);
+    setTimeout(()=>
+    {
+      document.getElementById(`CollectorCode`).focus();
+    },100)
+
+
     if (e) {
       this.chbIsAllCollectorStatus = true;
       this.IsCollectorDisabled = true;
@@ -296,7 +306,12 @@ export class CsDailyTransactionReportComponent implements OnInit, OnDestroy {
 
   // events Group
   checkIsAllGroupValue(e) {
-    console.log(e);
+
+    setTimeout(()=>
+    {
+      document.getElementById(`GroupCode`).focus();
+
+    },100)
     if (e) {
       this.chbIsAllGroupStatus = true;
       this.IsGroupDisabled = true;
@@ -349,7 +364,11 @@ export class CsDailyTransactionReportComponent implements OnInit, OnDestroy {
 
   // events Trn.Type
   checkIsAllTrnTypeValue(e) {
-    console.log(e);
+    setTimeout(()=>
+    {
+      document.getElementById(`TrnTypeCode`).focus();
+
+    },100);
     if (e) {
       this.chbIsAllTrnTypeStatus = true;
       this.IsTrnTypeDisabled = true;
@@ -404,7 +423,10 @@ export class CsDailyTransactionReportComponent implements OnInit, OnDestroy {
 
   // events Trn.Mode
   checkIsAllTrnModeValue(e) {
-    console.log(e);
+    setTimeout(()=>
+    {
+       document.getElementById(`TrnModeCode`).focus();
+    },100)
     if (e) {
       this.chbIsAllTrnModeStatus = true;
       this.IsTrnModeDisabled = true;
@@ -533,7 +555,10 @@ export class CsDailyTransactionReportComponent implements OnInit, OnDestroy {
 
   // events User id/ teller
   checkIsAllTellerValue(e) {
-    console.log(e);
+    setTimeout(()=>
+    {
+        document.getElementById(`TellerCode`).focus();
+    },100)
     if (e) {
       this.chbIsAllTellerStatus = true;
       this.IsTellerDisabled = true;
@@ -587,7 +612,10 @@ export class CsDailyTransactionReportComponent implements OnInit, OnDestroy {
 
   // events Purpose//////TrnNature
   checkIsAllPurposeValue(e) {
-    console.log(e);
+   setTimeout(()=>
+   {
+     document.getElementById(`PurposeCode`).focus();
+   },100);
     if (e) {
       this.chbIsAllPurposeStatus = true;
       this.IsPurposeDisabled = true;
@@ -641,7 +669,10 @@ export class CsDailyTransactionReportComponent implements OnInit, OnDestroy {
 
   // events Vch.No.
   checkIsAllVchNoValue(e) {
-    console.log(e);
+    setTimeout(()=>
+    {
+       document.getElementById(`VchNo`).focus();
+    },100);
     if (e) {
       this.chbIsAllVchNoStatus = true;
       this.IsVchNoDisabled = true;
@@ -1108,6 +1139,15 @@ export class CsDailyTransactionReportComponent implements OnInit, OnDestroy {
   ToDateLabelClicked(){
     document.getElementById(`toDateFormat`).focus();
     document.getElementById(`toDateFormat`).click();
+  }
+
+
+  public Test(e:any)
+  {
+    document.getElementById(`AccTypeCode`).focus();
+
+
+
   }
 
 }
