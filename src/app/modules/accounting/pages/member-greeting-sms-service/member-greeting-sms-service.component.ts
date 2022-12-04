@@ -122,6 +122,8 @@ export class MemberGreetingSmsServiceComponent implements OnInit {
   }
 
   GenerateSms() {
+    this.spinner.show();
+    
     let modelData: any = {};
     if (this.isDisableCollector) {
       modelData.colCode = 0;
@@ -143,6 +145,16 @@ export class MemberGreetingSmsServiceComponent implements OnInit {
       .GenerateSMSData(modelData)
       .pipe(first())
       .subscribe((data: any) => {
+
+        console.log("GenerateData",data)
+        if(data.count==0)
+        {
+          alert("There Is No Member To Wish Today!!!");
+          this.spinner.hide();
+          location.reload();
+          return;
+        }
+        this.spinner.hide();
         this.GridData = data.SMSGenerateData;
       });
   }

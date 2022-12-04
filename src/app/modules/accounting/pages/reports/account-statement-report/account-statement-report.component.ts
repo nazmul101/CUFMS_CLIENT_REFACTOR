@@ -468,7 +468,7 @@ export class AccountStatementReportComponent implements OnInit, OnDestroy {
         this.showPenaltyText = !(this.accTypeClassData.AccTypeClass == 2)
           ? (!(this.accTypeClassData.AccTypeClass == 5)
             ? 'Show Interest'
-            : 'Show Benifit')
+            : 'Show Benefit')
           : 'Show Penalty';
         console.log('This is accTypeClassData=', this.accTypeClassData);
         this.spinner.hide();
