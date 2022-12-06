@@ -178,6 +178,7 @@ export class ParameterMaintenanceInterestCalculationComponent
         .pipe(first())
         .subscribe((x: any) => {
           this.spinner.hide();
+          console.log("AllResponse===>",x)
           if (x.AccType == 0) {
             this.ShowSubmit = true;
             return;

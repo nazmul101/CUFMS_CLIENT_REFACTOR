@@ -499,8 +499,8 @@ export class CashDepositComponent implements OnInit, OnDestroy {
       .GetDetailsByMember(fValue.MemberNo, Number(this.module))
       .pipe(takeUntil(this.destroy$))
       .subscribe((data) => {
-        console.log('AllData--->', data);
         this.spinner.hide();
+        console.log("Response From Memeber==>",data)
         if (!data.Success) {
           document.getElementById(`MemberNo`).focus();
           alert(data.Message);
@@ -618,14 +618,24 @@ export class CashDepositComponent implements OnInit, OnDestroy {
           }, 100);
           return;
         }
-
+        this.detailsData.AccountGroupList = this.detailsData.AccountGroupList;
         if (r.IsMultiple) {
           this.detailsData.AccountGroupList = this.masterAccTypeList.filter(
             (x) => x.AccType == r.AccType
           );
-          this.cashDepositForm.controls['GLCodeHelp'].setValue(1);
-          return;
+
+          if(i==0)
+          {
+            this.cashDepositForm.controls['GLCodeHelp'].setValue(1);
+            return;
+          }
+          else{
+            this.cashDepositForm.controls['GLCodeHelp'].setValue(0);
+
+          }
+
         }
+        console.log("Testing index==>",i)
         this.detailsData.DepositTransactions = r.Data;
         this.detailsData.ReadTrnLogicData = r.ReadTrnLogicData;
         this.showPensionMessage = r.ShowPensionAdvanceMessage
@@ -637,6 +647,7 @@ export class CashDepositComponent implements OnInit, OnDestroy {
         setTimeout(() => document.getElementById(`TrnAmount${i}`).focus(), 100);
       });
     this.detailsData.AccountGroupList = this.detailsData.AccountGroupList;
+    console.log("HeyHey==...>",this.detailsData.AccountGroupList)
   }
 
   async setAccountDetails(accDetails: ICashDepositAccountDetails) {
