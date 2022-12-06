@@ -199,9 +199,17 @@ export class AccountTypeMaintenanceComponent implements OnInit, OnDestroy {
       fValue.AccTypeClassDesc = selectedVal.Description;
       console.log('==========fvalue', fValue)
       this.accountTypeService.update(fValue).pipe(takeUntil(this.destroy$)).subscribe(res => {
+        console.log('==========Testinggg', res)
         if (res.Success) {
           this.spinner.hide();
           alert("Information Updated !");
+        }
+        else
+        {
+          this.spinner.hide();
+          alert("Sorry You Cannot Update Data..Please Check Weather You Are Using Duplicate GlCode!!!");
+          location.reload();
+
         }
       }, err => {
         this.spinner.hide();
