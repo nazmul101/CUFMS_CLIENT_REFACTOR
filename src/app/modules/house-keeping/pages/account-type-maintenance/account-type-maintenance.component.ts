@@ -207,7 +207,7 @@ export class AccountTypeMaintenanceComponent implements OnInit, OnDestroy {
         else
         {
           this.spinner.hide();
-          alert("Sorry You Cannot Update Data..Please Check Weather You Are Using Duplicate GlCode!!!");
+          alert("Sorry You Cannot Update Data..Please Check Wheather You Are Using Duplicate GLCode!!!");
           location.reload();
 
         }
