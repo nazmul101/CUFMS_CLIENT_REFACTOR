@@ -5,8 +5,15 @@ import { NgxSpinnerService } from 'ngx-spinner';
 import { first, takeUntil } from 'rxjs/operators';
 import { Subject } from 'rxjs';
 import { GlToGlTransferService } from 'src/app/services/gl-to-gl-transfer.service';
-import { GlToGlFromModel, GlToGlToTransModel, GlTranferDataModel } from '../../models/Gl-To-Gl-From.model';
-import { TransferFromModel, TransferToModel } from '../../models/special-account-balance-transfer.model';
+import {
+  GlToGlFromModel,
+  GlToGlToTransModel,
+  GlTranferDataModel,
+} from '../../models/Gl-To-Gl-From.model';
+import {
+  TransferFromModel,
+  TransferToModel,
+} from '../../models/special-account-balance-transfer.model';
 import { IdDescription } from 'src/app/interfaces/id-description';
 import { SelectListFilter } from 'src/app/filters/select-list-filter';
 import { DatePipe } from '@angular/common';
@@ -14,27 +21,27 @@ import { DatePipe } from '@angular/common';
 @Component({
   selector: 'app-gl-to-gl-transfer',
   templateUrl: './gl-to-gl-transfer.component.html',
-  styleUrls: ['./gl-to-gl-transfer.component.css']
+  styleUrls: ['./gl-to-gl-transfer.component.css'],
 })
 export class GlToGlTransferComponent implements OnInit {
   private destroy$: Subject<void> = new Subject<void>();
   GlToGlTransferForm: FormGroup;
-  IsMiscAccTypeFromstatus:boolean=true;
-  IsMiscAccTypeTostatus:boolean=true;
-  public glAmtFromModel :  GlToGlFromModel = new GlToGlFromModel();
-  public glToGlToTransModel:GlToGlToTransModel=new GlToGlToTransModel();
-  public transferModel:GlTranferDataModel=new GlTranferDataModel();
+  IsMiscAccTypeFromstatus: boolean = true;
+  IsMiscAccTypeTostatus: boolean = true;
+  public glAmtFromModel: GlToGlFromModel = new GlToGlFromModel();
+  public glToGlToTransModel: GlToGlToTransModel = new GlToGlToTransModel();
+  public transferModel: GlTranferDataModel = new GlTranferDataModel();
   public fromMemberDetails: TransferFromModel = new TransferFromModel();
   public toMemberDetails: TransferToModel = new TransferToModel();
   public fromAccountTypeList: IdDescription[];
   public toAccountTypeList: IdDescription[];
-  demo:any;
+  demo: any;
   constructor(
-    private glTransferService:GlToGlTransferService,
+    private glTransferService: GlToGlTransferService,
     private toaster: ToastrService,
     private spinner: NgxSpinnerService,
-    public datepipe: DatePipe,
-  ) { }
+    public datepipe: DatePipe
+  ) {}
 
   ngOnInit(): void {
     this.initializeForm();
@@ -42,22 +49,21 @@ export class GlToGlTransferComponent implements OnInit {
   private initializeForm() {
     this.GlToGlTransferForm = new FormGroup({
       FromMemberNo: new FormControl('', [Validators.required]),
-      FromGlCode : new FormControl(''),
-      ToGlCode : new FormControl(''),
-      FromAccountTypeCode:new FormControl(''),
+      FromGlCode: new FormControl(''),
+      ToGlCode: new FormControl(''),
+      FromAccountTypeCode: new FormControl(''),
       FromAccountTypeId: new FormControl(''),
-      IsMiscAccTypeFrom:new FormControl(false),
+      IsMiscAccTypeFrom: new FormControl(false),
       IsMiscAccTypeTo: new FormControl(false),
-      ToAccountTypeCode:new FormControl(''),
-      ToAccountTypeId :new FormControl(''),
-      TransactionAmount:new FormControl(''),
-      ToMemberNo:new FormControl(''),
-      TransactionDate:new FormControl(''),
-      VoucherNo:new FormControl(''),
-      ToGlCodeNotMisc:new FormControl(''),
-      FromGlCodeNon:new FormControl(''),
-
-     
+      ToAccountTypeCode: new FormControl(''),
+      ToAccountTypeId: new FormControl(''),
+      TransactionAmount: new FormControl(''),
+      ToMemberNo: new FormControl(''),
+      TransactionDate: new FormControl(''),
+      VoucherNo: new FormControl(''),
+      ToGlCodeNotMisc: new FormControl(''),
+      FromGlCodeNon: new FormControl(''),
+      ToAccNo: new FormControl(''),
     });
     this.pageLoad();
   }
@@ -68,57 +74,53 @@ export class GlToGlTransferComponent implements OnInit {
       .pipe(first())
       .subscribe((data: any) => {
         this.fromAccountTypeList = data.AccountTyeList;
-         this.toAccountTypeList = data.AccountTyeList;
+        this.toAccountTypeList = data.AccountTyeList;
         // console.log('AccData==>', this.fromAccountTypeList);
       });
   }
 
-
-
-
-  public Transfer()
-  {
-    
-    if(this.IsMiscAccTypeFromstatus && this.IsMiscAccTypeTostatus)
-    {
+  public Transfer() {
+    if (this.IsMiscAccTypeFromstatus && this.IsMiscAccTypeTostatus) {
       this.spinner.show();
-      console.log("Calling MISC To MISC")
-      this.transferModel.FromGlAccNo=this.GlToGlTransferForm.controls['FromGlCode'].value;
-      this.transferModel.ToGlAccNo=this.GlToGlTransferForm.controls['ToGlCode'].value;  
+      console.log('Calling MISC To MISC');
+      this.transferModel.FromGlAccNo = this.GlToGlTransferForm.controls[
+        'FromGlCode'
+      ].value;
+      this.transferModel.ToGlAccNo = this.GlToGlTransferForm.controls[
+        'ToGlCode'
+      ].value;
 
-      if (this.GlToGlTransferForm.value.TransactionDate.toString().length > 10){
-        var testDate=this.GlToGlTransferForm.controls['TransactionDate'].value;
+      if (
+        this.GlToGlTransferForm.value.TransactionDate.toString().length > 10
+      ) {
+        var testDate = this.GlToGlTransferForm.controls['TransactionDate']
+          .value;
         this.transferModel.TransactionDate = this.datepipe.transform(
           testDate,
           'dd/MM/yyyy'
         );
-        console.log("coming here==> ",this.transferModel.TransactionDate)
+        console.log('coming here==> ', this.transferModel.TransactionDate);
       }
-      this.transferModel.VoucherNo=this.GlToGlTransferForm.controls['VoucherNo'].value;
-      
-      
-      
-      console.log("AllData===>",this.transferModel)
-      this.glTransferService.amtTransfer(this.transferModel)
-      .pipe(takeUntil(this.destroy$))
-      .subscribe((response)=>
-      {
-        this.spinner.hide();
-        alert("Transfer Successfull!!");
-        location.reload();
-  
-     
-    
-      });
+      this.transferModel.VoucherNo = this.GlToGlTransferForm.controls[
+        'VoucherNo'
+      ].value;
 
+      this.transferModel.ToAccNo = this.GlToGlTransferForm.controls[
+        'ToAccNo'
+      ].value;
+
+      console.log('AllData===>', this.transferModel);
+      this.glTransferService
+        .amtTransfer(this.transferModel)
+        .pipe(takeUntil(this.destroy$))
+        .subscribe((response) => {
+          this.spinner.hide();
+          alert(response.Success);
+          // alert("Transfer Successfull!!");
+          location.reload();
+        });
     }
-
-
-
-
   }
-
-
 
   // public onFromGLChange(e)
   // {
@@ -132,12 +134,10 @@ export class GlToGlTransferComponent implements OnInit {
   //     console.log("Amount==>",response);
   //     this.fromMemberDetails=response;
   //     this.spinner.hide();
-   
-  
+
   //   });
 
   // }
-
 
   // public ToGlCodeChange(e)
   // {
@@ -151,16 +151,10 @@ export class GlToGlTransferComponent implements OnInit {
   //     console.log("Amount==>",response);
   //     this.toMemberDetails=response;
   //     this.spinner.hide();
-   
-  
+
   //   });
 
   // }
-
-
-
-
-
 
   // onFromMemberChange(value: number): any {
   //   this.spinner.show();
@@ -182,8 +176,6 @@ export class GlToGlTransferComponent implements OnInit {
   //     });
   // }
 
-
-
   // public onToMemberChange(value: number): any {
   //   console.log("Hello");
   //   this.spinner.show();
@@ -203,8 +195,6 @@ export class GlToGlTransferComponent implements OnInit {
   //       //this.fromAccountTypeList = sResponse.AccountTyeList;
   //     });
   // }
-
-
 
   // onFromTypeChange(value: number): any {
   //   console.log('This is value>>', value);
@@ -244,7 +234,7 @@ export class GlToGlTransferComponent implements OnInit {
   //     );
   //   //document.getElementById(`ToMemberNo`).focus();
   // }
-  
+
   // onToTypeChange(value: number): any {
   //   this.spinner.show();
   //   var item = new SelectListFilter().getItem(this.toAccountTypeList, value);
@@ -262,7 +252,6 @@ export class GlToGlTransferComponent implements OnInit {
   //     .pipe(takeUntil(this.destroy$))
   //     .subscribe(
   //       (sResponse) => {
-
 
   //         console.log("Testttss==>",sResponse)
   //         if (sResponse.AccountNo) {
@@ -282,11 +271,6 @@ export class GlToGlTransferComponent implements OnInit {
   //         alert('Something went wrong.');
   //       }
   //     );
-   
+
   // }
-
-
-
-
-
 }
