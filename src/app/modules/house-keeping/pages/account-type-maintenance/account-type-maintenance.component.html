@@ -8,7 +8,7 @@
           <div class="form-group row">
             <label class="col-md-3 col-form-label">Account Type Code:</label>
             <div class="col-md-4">
-              <input type="text" class="form-control" (change)="onGetDetails()"  formControlName="AccTypeCode">
+              <input type="text" class="form-control" (change)="onGetDetails()"  formControlName="AccTypeCode" appOnlyNumber >
               <input type="text" class="form-control" style="display:none;" formControlName="AccTypeClassDesc">
             </div>
             <div class="col-md-5">
@@ -75,7 +75,7 @@
                 formControlName="AccCertNo">
             </div>
 
-            <label for="blankCheckbox" class="col-sm-3 col-form-label">Divident A/c :</label>
+            <label for="blankCheckbox" class="col-sm-3 col-form-label">Dividend A/c :</label>
             <div class="col-md-3">
               <input class="form-check-input position-static  checkbox" type="checkbox" id="blankCheckbox"
                 formControlName="AccDivident">

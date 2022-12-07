@@ -103,6 +103,13 @@ export class AccountTypeMaintenanceComponent implements OnInit, OnDestroy {
   public onGetDetails() {
     this.spinner.show();
     var fValue = this.accountTypeForm.value;
+    if(this.accountTypeForm.value.AccTypeCode=='')
+    {
+    
+      alert("Invalid AccTypeCode!!!")
+      this.spinner.hide();
+      return;
+    }
     this.accountTypeService
       .GetDetails(fValue.AccTypeCode)
       .pipe(takeUntil(this.destroy$))

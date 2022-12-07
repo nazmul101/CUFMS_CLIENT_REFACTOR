@@ -72,7 +72,7 @@ export class NavigationComponent implements OnInit {
       .pipe(select(UserSelectors.getMenuList))
       .subscribe((menuList: UserMenu[]) => {
         if (menuList.length > 0) {
-          console.log(menuList);
+          console.log("MenueList===>",menuList);
           this.menuList = menuList;
         } else {
           this.setMenuList();

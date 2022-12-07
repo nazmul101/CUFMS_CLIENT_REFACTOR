@@ -249,12 +249,15 @@ export class LoanDefaulterReportComponent implements OnInit {
     if(fValue.AccNameInput=='')
     {
       alert("Please Select Account Type")
-      return
+      this.spinner.hide();
+      return;
     }
 
     if((fValue.LoanInfoRb==0) &&  (fValue.DefaulterInputFrom=='' && fValue.DefaulterInputTo==''))
     {
       alert('Please Fill up the Defaulter Input Field!')
+      this.spinner.hide();
+      document.getElementById(`DefaulterInputFrom`).focus();
       return;
     }
     console.log("Hello I am from GenerateReport ")
