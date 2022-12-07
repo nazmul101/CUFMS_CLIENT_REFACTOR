@@ -30,3 +30,6 @@
     padding: 25px 15px;
   }
 }
+.submenu{
+  overflow-y: scroll;
+}
