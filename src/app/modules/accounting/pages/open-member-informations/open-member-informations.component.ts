@@ -372,6 +372,22 @@ export class OpenMemberInformationsComponent implements OnInit, OnDestroy {
     console.log('---', this.memInfoList);
     fValue.RelaMemType =
       this.memInfoList.length == 0 ? 0 : this.memInfoList[0].MemType;
+
+      if(fValue.MemTypeCode==1 && fValue.Age<18)
+      {
+        alert("For Member Age Cannot Be Less Than 18");
+        this.spinner.hide();
+        document.getElementById(`dateFormat`).focus();
+        return;
+
+      }
+      else if(fValue.MemTypeCode==2 && fValue.Age>18)
+      {
+        alert("For Non Member Age Cannot Be Greater Than 18");
+        this.spinner.hide();
+        document.getElementById(`dateFormat`).focus();
+        return;
+      }
     fValue.MemRelationType = this.memberApplicationForm.value.MemRelationType;
     let selectedCode = this.relationInfo.find(
       (x) => x.Id == this.memberApplicationForm.value.MemRelationType

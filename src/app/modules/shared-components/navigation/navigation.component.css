@@ -30,6 +30,10 @@
     padding: 25px 15px;
   }
 }
-/* .submenu{
-  overflow-y: scroll;
-} */
+
+
+.hamaramurzi{
+  min-height: 30px;
+  max-height: 380px;
+  overflow-y: auto;
+}

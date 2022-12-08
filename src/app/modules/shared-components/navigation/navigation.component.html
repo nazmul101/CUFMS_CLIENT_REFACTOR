@@ -100,15 +100,19 @@
                   class="submenu"
                   [hidden]="getMenuListParentByIdGetLength(subMenu.MenuNo) < 1"
                 >
+                <div class="hamaramurzi">
                   <li
-                    *ngFor="
-                      let sub2Menu of getMenuListParentById(subMenu.MenuNo)
-                    "
-                  >
-                    <a [routerLink]="[createRouteName(sub2Menu.MenuName)]">{{
-                      sub2Menu.MenuName
-                    }}</a>
-                  </li>
+                  *ngFor="
+                    let sub2Menu of getMenuListParentById(subMenu.MenuNo)
+                  "
+              
+                >
+                  <a [routerLink]="[createRouteName(sub2Menu.MenuName)]">{{
+                    sub2Menu.MenuName
+                  }}</a>
+                </li>
+                </div>
+          
                 </ul>
               </li>
             </ul>
