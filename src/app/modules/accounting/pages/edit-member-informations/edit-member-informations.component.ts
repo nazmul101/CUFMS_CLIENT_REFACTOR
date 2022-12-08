@@ -176,6 +176,7 @@ export class EditMemberInformationsComponent implements OnInit {
           this.presentVillage.VillageCode
         );
       });
+      document.getElementById(`PreMobile`).focus();
   }
 
   onPerVillage(value: number): any {
@@ -197,18 +198,22 @@ export class EditMemberInformationsComponent implements OnInit {
       this.editMemberInformationsForm,
       this.inputHelpData
     ).setGender(value);
+    document.getElementById(`ReligionCode`).focus();
+    
   }
   onReligionChange(value: number): any {
     new CreateMemberDdlService(
       this.editMemberInformationsForm,
       this.inputHelpData
     ).setReligion(value);
+    document.getElementById(`MaritalStatusCode`).focus();
   }
   onMaritalStatusChange(value: number): any {
     new CreateMemberDdlService(
       this.editMemberInformationsForm,
       this.inputHelpData
     ).setMaritalStatus(value);
+    document.getElementById(`placeOfBirth`).focus();
   }
 
   onGroupChange(value: number): any {
@@ -409,6 +414,7 @@ export class EditMemberInformationsComponent implements OnInit {
           this.onBirthDateChange(this.memberInfo.DateOfBirth);
           this.getOldMemberInfo1(this.memberInfo.MemIntroMemNo);
           this.getOldMemberInfo2(this.memberInfo.MemIntroMemNo2);
+          document.getElementById(`MemberName`).focus();
           setTimeout(() => {
             this.getAllInformation();
           }, 100);
@@ -708,7 +714,19 @@ export class EditMemberInformationsComponent implements OnInit {
   }
   onEnterSpouseNameHandler(e: KeyboardEvent) {
     if (e.keyCode != 13) return;
-    document.getElementById(`MemRegNoCode`).focus();
+    document.getElementById(`AddmissionDate`).focus();
+  }
+  admissionDate(e:KeyboardEvent)
+  {
+    if (e.keyCode != 13) return;
+    document.getElementById(`dateFormat`).focus();
+
+  }
+  DateOfBirth(e:KeyboardEvent)
+  {
+    if (e.keyCode != 13) return;
+    document.getElementById(`GenderCode`).focus();
+
   }
   onEnterGenderCodeHandler(e: KeyboardEvent) {
     if (e.keyCode != 13) return;
@@ -720,6 +738,25 @@ export class EditMemberInformationsComponent implements OnInit {
   }
   onEnterMaritalStatusCodeHandler(e: KeyboardEvent) {
     if (e.keyCode != 13) return;
+    document.getElementById(`placeOfBirth`).focus();
+  }
+  onPOBChange() {
+    document.getElementById(`MemIntroMemNo`).focus();
+  }
+  villageHander(e:KeyboardEvent)
+  {
+    document.getElementById(`PreMobile`).focus();
+  }
+  mobileHandler(e:KeyboardEvent)
+  {
+    document.getElementById(`updateBtn`).focus();
+  }
+  MemIntro1Key(e:KeyboardEvent)
+  {
+    document.getElementById(`MemIntroMemNo2`).focus();
+  }
+  MemIntro2Key(e:KeyboardEvent)
+  {
     document.getElementById(`NationalIdNo`).focus();
   }
 
@@ -836,6 +873,7 @@ export class EditMemberInformationsComponent implements OnInit {
         this.getMemberInformation();
       }
     });
+   
   }
 
   public ChangeDate() {}

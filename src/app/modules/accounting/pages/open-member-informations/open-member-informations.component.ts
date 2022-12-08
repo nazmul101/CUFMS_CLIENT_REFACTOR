@@ -217,7 +217,7 @@ export class OpenMemberInformationsComponent implements OnInit, OnDestroy {
           this.presentVillage.VillageCode
         );
       });
-    document.getElementById(`PreTelephone`).focus();
+    document.getElementById(`PreMobile`).focus();
   }
 
   getOldMemberInfo1(value: number): any {
@@ -232,6 +232,7 @@ export class OpenMemberInformationsComponent implements OnInit, OnDestroy {
           this.memberName1 = '';
         }
       });
+      document.getElementById(`MemIntroMemNo2`).focus();
   }
 
   getOldMemberInfo2(value: number): any {
@@ -246,6 +247,7 @@ export class OpenMemberInformationsComponent implements OnInit, OnDestroy {
           this.memberName2 = '';
         }
       });
+      document.getElementById(`NationalIdNo`).focus();
   }
   getLastMemNO(value: any): any {
     this.openMemberInformationService
@@ -290,6 +292,12 @@ export class OpenMemberInformationsComponent implements OnInit, OnDestroy {
       this.intial = false;
     }
     this.getLastMemNO(value);
+    if(this.memberApplicationForm.controls['MemTypeCode'].value=='')
+    {
+      document.getElementById(`MemTypeCode`).focus();
+      return
+
+    }
     document.getElementById(`MemberName`).focus();
   }
 
@@ -314,7 +322,7 @@ export class OpenMemberInformationsComponent implements OnInit, OnDestroy {
       this.memberApplicationForm,
       this.inputHelpData
     ).setMaritalStatus(value);
-    document.getElementById(`dateFormat`).focus();
+    document.getElementById(`PlaceofBirth`).focus();
   }
 
   onGroupChange(value: number): any {
@@ -338,10 +346,10 @@ export class OpenMemberInformationsComponent implements OnInit, OnDestroy {
       this.memberApplicationForm,
       this.inputHelpData
     ).setAge(value);
-    document.getElementById(`PlaceofBirth`).focus();
+    document.getElementById(`GenderCode`).focus();
   }
   onPOBChange() {
-    document.getElementById(`MemRegNoCode`).focus();
+    document.getElementById(`MemIntroMemNo`).focus();
   }
   FillParmanentAddress(): void {
     if (!this.memberApplicationForm.controls['PreVillageCode'].value) {
@@ -441,6 +449,7 @@ export class OpenMemberInformationsComponent implements OnInit, OnDestroy {
     if (this.memberApplicationForm.controls.PreMobile.value.length < 11) {
       alert('Invalid Mobile Number !');
       this.memberApplicationForm.controls['PreMobile'].setValue('');
+      return;
     }
   }
   dateChecker(e) {
@@ -522,22 +531,46 @@ export class OpenMemberInformationsComponent implements OnInit, OnDestroy {
 
   onEnterMemNameHandler(e: KeyboardEvent) {
     if (e.keyCode != 13) return;
+    if(this.memberApplicationForm.controls['MemberName'].value=='')
+    {
+      document.getElementById(`MemberName`).focus();
+      return
+
+    }
     document.getElementById(`FatherName`).focus();
   }
 
   onEnterFNameHandler(e: KeyboardEvent) {
     if (e.keyCode != 13) return;
+    if(this.memberApplicationForm.controls['FatherName'].value=='')
+    {
+      document.getElementById(`FatherName`).focus();
+      return
+
+    }
     document.getElementById(`MotherName`).focus();
   }
 
   onEnterMNameHandler(e: KeyboardEvent) {
     if (e.keyCode != 13) return;
+    if(this.memberApplicationForm.controls['MotherName'].value=='')
+    {
+      document.getElementById(`MotherName`).focus();
+      return
+
+    }
     document.getElementById(`SpouseName`).focus();
   }
 
   onEnterSNameHandler(e: KeyboardEvent) {
     if (e.keyCode != 13) return;
-    document.getElementById(`GenderCode`).focus();
+    if(this.memberApplicationForm.controls['SpouseName'].value=='')
+    {
+      document.getElementById(`SpouseName`).focus();
+      return
+
+    }
+    document.getElementById(`dateFormat`).focus();
   }
   onEnterGenderHandler(e: KeyboardEvent) {
     if (e.keyCode != 13) return;
@@ -545,15 +578,35 @@ export class OpenMemberInformationsComponent implements OnInit, OnDestroy {
   }
   onEnterReligionHandler(e: KeyboardEvent) {
     if (e.keyCode != 13) return;
+    if(this.memberApplicationForm.controls['ReligionCode'].value=='')
+    {
+      document.getElementById(`ReligionCode`).focus();
+      return
+
+    }
     document.getElementById(`MaritalStatusCode`).focus();
   }
   onEnterMaritalHandler(e: KeyboardEvent) {
     if (e.keyCode != 13) return;
-    document.getElementById(`dateFormat`).focus();
+    if(this.memberApplicationForm.controls['MaritalStatusCode'].value=='')
+    {
+      document.getElementById(`MaritalStatusCode`).focus();
+      return
+
+    }
+    document.getElementById(`PlaceofBirth`).focus();
   }
+
   onEnterDOBHandler(e: KeyboardEvent) {
     if (e.keyCode != 13) return;
-    document.getElementById(`PlaceofBirth`).focus();
+
+    if(this.memberApplicationForm.controls['DateOfBirth'].value=='')
+    {
+      document.getElementById(`dateFormat`).focus();
+      return
+
+    }
+    document.getElementById(`GenderCode`).focus();
   }
 
   onEnterGHandler(e: KeyboardEvent) {
@@ -573,7 +626,19 @@ export class OpenMemberInformationsComponent implements OnInit, OnDestroy {
 
   onEnterPreMobileHandler(e: KeyboardEvent) {
     if (e.keyCode != 13) return;
+    if(this.memberApplicationForm.controls['PreMobile'].value=='')
+    {
+      document.getElementById(`PreMobile`).focus();
+      return
+
+    }
     document.getElementById(`PreEmail`).focus();
+  }
+  emailHandler(e:KeyboardEvent)
+  {
+    if (e.keyCode != 13) return;
+    document.getElementById(`submitBtn`).focus();
+
   }
   onEnterPerAddressLine1Handler(e: KeyboardEvent) {
     if (e.keyCode != 13) return;
@@ -593,7 +658,13 @@ export class OpenMemberInformationsComponent implements OnInit, OnDestroy {
   }
   onEnterIDNoHandler(e: KeyboardEvent) {
     if (e.keyCode != 13) return;
-    document.getElementById(`PassportNo`).focus();
+    document.getElementById(`PreAddressLine1`).focus();
+  }
+  addLine(e:KeyboardEvent)
+  {
+    if (e.keyCode != 13) return;
+    document.getElementById(`PreMobile`).focus();
+
   }
   onEnterPassHandler(e: KeyboardEvent) {
     if (e.keyCode != 13) return;
@@ -606,6 +677,20 @@ export class OpenMemberInformationsComponent implements OnInit, OnDestroy {
   onEnterTINHandler(e: KeyboardEvent) {
     if (e.keyCode != 13) return;
     document.getElementById(`dateFormatLT`).focus();
+  }
+
+
+  introduceMem1(e:KeyboardEvent)
+  {
+    if (e.keyCode != 13) return;
+    document.getElementById(`MemIntroMemNo2`).focus();
+
+  }
+  introduceMem2(e:KeyboardEvent)
+  {
+    if (e.keyCode != 13) return;
+    document.getElementById(`NationalIdNo`).focus();
+
   }
 
   onEnterEmpHandler(e: KeyboardEvent) {

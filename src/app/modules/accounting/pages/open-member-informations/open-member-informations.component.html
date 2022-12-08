@@ -38,6 +38,7 @@
                 type="text"
                 class="form-control"
                 formControlName="MemTypeCode"
+                id="MemTypeCode"
                 (change)="
                   onMemberTypeChange(memberApplicationForm.value.MemTypeCode)
                 "
@@ -372,6 +373,7 @@
                 (change)="
                   getOldMemberInfo1(memberApplicationForm.value.MemIntroMemNo)
                 "
+                (keydown)="introduceMem1($event)"
               />
             </div>
             <label class="col-md-4 col-from-label">{{ memberName1 }}</label>
@@ -390,6 +392,7 @@
                 (change)="
                   getOldMemberInfo2(memberApplicationForm.value.MemIntroMemNo2)
                 "
+                (keydown)="introduceMem2($event)"
               />
             </div>
             <label class="col-md-4 col-from-label">{{ memberName2 }}</label>
@@ -511,6 +514,7 @@
                       (change)="
                         onPreVillage(memberApplicationForm.value.PreVillageCode)
                       "
+                      (keydown)="addLine($event)"
                     />
                   </div>
                   <div class="col-md-6">
@@ -608,6 +612,7 @@
                       type="text"
                       class="form-control"
                       formControlName="PreEmail"
+                      (keydown)="emailHandler($event)"
                     />
                   </div>
                 </div>
@@ -1194,7 +1199,7 @@
       <div class="form-group row">
         <div class="col-md-8"></div>
         <div class="col-md-12 mx-auto text-center">
-          <button type="button" class="btn btn-success" (click)="onCreate()">
+          <button type="button" class="btn btn-success" id="submitBtn" (click)="onCreate()">
             Submit
           </button>
         </div>

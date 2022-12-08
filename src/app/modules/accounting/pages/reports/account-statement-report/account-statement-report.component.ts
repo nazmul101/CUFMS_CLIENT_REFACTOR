@@ -171,6 +171,7 @@ export class AccountStatementReportComponent implements OnInit, OnDestroy {
   }
 
   onChangeOldAcNo(event: any) {
+
     let accType = this.AccountStatementForm.controls['AccType'].value;
     console.log(accType);
     let OldAcNoId = this.AccountStatementForm.controls['OldAcNo'].value;
@@ -297,6 +298,14 @@ export class AccountStatementReportComponent implements OnInit, OnDestroy {
   }
 
   onChangeMemNo(event: any) {
+
+    if(this.AccountStatementForm.controls['AccTypeCode'].value=='' || this.AccountStatementForm.controls['AccTypeCode'].value==null)
+    {
+      alert("Please Select Account Type!!!")
+      this.AccountStatementForm.controls['MemNo'].setValue('');
+      document.getElementById(`CodeNumber`).focus();
+      return;
+    }
     let accType = this.AccountStatementForm.controls['AccType'].value;
     console.log(accType);
     let MemNoId = this.AccountStatementForm.controls['MemNo'].value;
@@ -318,6 +327,9 @@ export class AccountStatementReportComponent implements OnInit, OnDestroy {
             // invalid memberno
             if (this.MemberDetailsListByOldAcNo.MemNo == 0) {
               alert('Invalid Member No!');
+              this.AccountStatementForm.controls['MemNo'].setValue('');
+              document.getElementById(`MemNo`).focus();
+              return;
             }
             if (this.MemberDetailsListByOldAcNo.MemberName) {
               this.AccountStatementForm.patchValue({
@@ -417,6 +429,12 @@ export class AccountStatementReportComponent implements OnInit, OnDestroy {
   // enter key events
   onEnterAccTypeCodeHandler(e: KeyboardEvent) {
     if (e.keyCode != 13) return;
+    if(this.AccountStatementForm.controls['AccTypeCode'].value==' ' || this.AccountStatementForm.controls['AccTypeCode'].value==null)
+    {
+      document.getElementById(`CodeNumber`).focus();
+      return;
+
+    }
     document.getElementById(`OldAcNo`).focus();
   }
   onEnterOldAcNoHandler(e: KeyboardEvent) {
@@ -426,6 +444,11 @@ export class AccountStatementReportComponent implements OnInit, OnDestroy {
 
   onEnterMember(e: KeyboardEvent) {
     if (e.keyCode != 13) return;
+    if(this.AccountStatementForm.controls['MemNo'].value=='' || this.AccountStatementForm.controls['MemNo'].value==null)
+    {
+      document.getElementById(`MemNo`).focus();
+      return;
+    }
     document.getElementById(`accNo`).focus();
   }
 
@@ -479,6 +502,11 @@ export class AccountStatementReportComponent implements OnInit, OnDestroy {
       });
 
     //end get acctype class
+    if(this.AccountStatementForm.controls['AccTypeCode'].value=='' ||this.AccountStatementForm.controls[''].value==null)
+    {
+      document.getElementById(`CodeNumber`).focus();
+      return;
+    }
     document.getElementById(`OldAcNo`).focus();
   }
   public getSelectedItemIDAccType(

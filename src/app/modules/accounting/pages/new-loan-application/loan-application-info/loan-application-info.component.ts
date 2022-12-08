@@ -123,6 +123,12 @@ export class LoanApplicationInfoComponent implements OnInit, OnDestroy {
   }
   public onAccountTypeChangekeydown(e: KeyboardEvent): void {
     if (e.keyCode != 13) return;
+    if(this.loanInfoForm.controls['LoanAccountTypeCode'].value=='')
+    {
+      document.getElementById(`LoanAccountTypeCode`).focus();
+      return
+
+    }
     let value = this.loanInfoForm.value.LoanAccountTypeCode;
     this.spinner.show();
     this.loanAppEventService.setAccountType(value);
@@ -172,6 +178,10 @@ export class LoanApplicationInfoComponent implements OnInit, OnDestroy {
       alert('Please Select Loan A/C Type!');
       this.loanInfoForm.controls['LoanMemberNo'].setValue('');
       return;
+    }
+    if(this.loanInfoForm.controls['LoanMemberNo'].value==' ')
+    {
+      document.getElementById(`LoanMemberNo`).focus();
     }
 
     this.spinner.show();
@@ -234,13 +244,20 @@ export class LoanApplicationInfoComponent implements OnInit, OnDestroy {
           this.memberDetails = data;
           this.hideShowModel.ShowCorrAccNo = data.ShowCorrAccNo;
         }
+        document.getElementById(`LoanApplicationAmount`).focus();
         this.spinner.hide();
       });
-    document.getElementById(`LoanApplicationAmount`).focus();
+
   }
 
   public onMemberNoChangekeydown(e: KeyboardEvent): void {
     if (e.keyCode != 13) return;
+    console.log("HelloTest==>",this.loanInfoForm.controls['LoanMemberNo'].value)
+    if(this.loanInfoForm.controls['LoanMemberNo'].value=='' || this.loanInfoForm.controls['LoanMemberNo'].value==null )
+    {
+      document.getElementById(`LoanMemberNo`).focus();
+      return;
+    }
     var fValue = this.loanInfoForm.value;
     if (fValue.LoanAccountTypeCode.length <= 0) {
       alert('Please Select Loan A/C Type!');

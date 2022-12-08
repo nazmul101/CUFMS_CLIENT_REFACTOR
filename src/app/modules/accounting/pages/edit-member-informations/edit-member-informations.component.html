@@ -24,6 +24,7 @@
               type="button"
               class="col-md-2 btn btn-success"
               (click)="showAllMember()"
+              id="searchBtn"
             >
               Search
             </button>
@@ -134,10 +135,12 @@
             >
             <div class="col-md-3">
               <input
+                id="AddmissionDate"
                 type="text"
                 class="form-control"
                 formControlName="MemApplicationDate"
                 (change)="applicationDateChange()"
+                (keydown)="admissionDate($event)"
               />
             </div>
           </div>
@@ -156,6 +159,7 @@
                     editMemberInformationsForm.value.DateOfBirth
                   )
                 "
+                (keydown)="DateOfBirth($event)"
                 [bsConfig]="{ dateInputFormat: 'DD/MM/YYYY' }"
               />
             </div>
@@ -358,7 +362,7 @@
           <div class="form-group row">
             <label class="col-md-4 col-form-label">Place of Birth:</label>
             <div class="col-md-4">
-              <select class="form-control pt-0" formControlName="PlaceofBirth">
+              <select class="form-control pt-0" formControlName="PlaceofBirth" id="placeOfBirth" (change)="onPOBChange()">
                 <option value="0">-Select-</option>
                 <option
                   *ngFor="let item of inputHelpData.BirthPlace"
@@ -376,6 +380,7 @@
             >
             <div class="col-md-4">
               <input
+                id="MemIntroMemNo"
                 type="text"
                 class="form-control"
                 formControlName="MemIntroMemNo"
@@ -384,6 +389,7 @@
                     editMemberInformationsForm.value.MemIntroMemNo
                   )
                 "
+                (keydown)="MemIntro1Key($event)"
               />
             </div>
             <label class="col-md-4 col-from-label">{{ memberName1 }}</label>
@@ -395,6 +401,7 @@
             >
             <div class="col-md-4">
               <input
+                id="MemIntroMemNo2"
                 type="text"
                 class="form-control"
                 formControlName="MemIntroMemNo2"
@@ -403,6 +410,7 @@
                     editMemberInformationsForm.value.MemIntroMemNo2
                   )
                 "
+                (keydown)="MemIntro2Key($event)"
               />
             </div>
             <label class="col-md-4 col-from-label">{{ memberName2 }}</label>
@@ -529,6 +537,7 @@
                           editMemberInformationsForm.value.PreVillageCode
                         )
                       "
+                      (keydown)="villageHander($event)"
                     />
                   </div>
                   <div class="col-md-6">
@@ -605,6 +614,7 @@
                       type="text"
                       class="form-control"
                       formControlName="PreMobile"
+                      (keydown)="mobileHandler($event)"
                     />
                   </div>
                 </div>
@@ -1205,6 +1215,7 @@
             type="button"
             class="btn btn-success"
             (click)="updateMember()"
+            id="updateBtn"
           >
             Update
           </button>
