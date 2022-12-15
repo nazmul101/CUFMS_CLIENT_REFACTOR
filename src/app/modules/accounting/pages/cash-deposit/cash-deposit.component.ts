@@ -55,6 +55,7 @@ export class CashDepositComponent implements OnInit, OnDestroy {
   showUpdateModal: boolean = false;
   displayIFrame = false;
   showPensionMessage: boolean = false;
+  isMultipleAcc:boolean=false;
   uniq_values = [];
   orginal_data: any[] = [];
   atyclass1: boolean = false;
@@ -240,34 +241,40 @@ export class CashDepositComponent implements OnInit, OnDestroy {
         ||
         x.GLAccNo.toString().substring(2) === item.GLAccNo.toString()
       );
+      
+      if( !this.isMultipleAcc)
+      {
+        if (
+          selectedItem.length > 0 &&
+          accListItem.length == 0 &&
+          selectedItem[selectedItem.length - 1].GLAccDesc != ''
+        ) {
+          // this.detailsData.DepositTransactions[i].GLAccNo = 0;
+          // await this.ReloadRepositList(this.detailsData.DepositTransactions);
+          // setTimeout(() => {
+          //   document.getElementById(`GLAccNo${i}`).focus();
+          // }, 100);
+          alert('This GL Code is already added.');
+          return;
+        }
+  
+        if (
+          accListItem.length > 0 &&
+          selectedItem.length > 0 &&
+          accListItem.length == selectedItem.length
+        ) {
+          // this.detailsData.DepositTransactions[i].GLAccNo = 0;
+          // await this.ReloadRepositList(this.detailsData.DepositTransactions);
+          // setTimeout(() => {
+          //   document.getElementById(`GLAccNo${i}`).focus();
+          // }, 100);
+          alert('This GL Code is already added.');
+          return;
+        }
 
-      if (
-        selectedItem.length > 0 &&
-        accListItem.length == 0 &&
-        selectedItem[selectedItem.length - 1].GLAccDesc != ''
-      ) {
-        // this.detailsData.DepositTransactions[i].GLAccNo = 0;
-        // await this.ReloadRepositList(this.detailsData.DepositTransactions);
-        // setTimeout(() => {
-        //   document.getElementById(`GLAccNo${i}`).focus();
-        // }, 100);
-        alert('This GL Code is already added.');
-        return;
       }
 
-      if (
-        accListItem.length > 0 &&
-        selectedItem.length > 0 &&
-        accListItem.length == selectedItem.length
-      ) {
-        // this.detailsData.DepositTransactions[i].GLAccNo = 0;
-        // await this.ReloadRepositList(this.detailsData.DepositTransactions);
-        // setTimeout(() => {
-        //   document.getElementById(`GLAccNo${i}`).focus();
-        // }, 100);
-        alert('This GL Code is already added.');
-        return;
-      }
+      
     }
 
     if (this.detailsData.DepositTransactions.length > 1) {
@@ -567,33 +574,7 @@ export class CashDepositComponent implements OnInit, OnDestroy {
         x.GLAccNo.toString().substring(2) === item.GLAccNo.toString()
       );
 
-      if (
-        selectedItem.length > 0 &&
-        accListItem.length == 0 &&
-        selectedItem[selectedItem.length - 1].GLAccDesc != ''
-      ) {
-        this.detailsData.DepositTransactions[i].GLAccNo = 0;
-        await this.ReloadRepositList(this.detailsData.DepositTransactions);
-        setTimeout(() => {
-          document.getElementById(`GLAccNo${i}`).focus();
-        }, 100);
-        alert('This GL Code is already added.');
-        return;
-      }
 
-      if (
-        accListItem.length > 0 &&
-        selectedItem.length > 0 &&
-        accListItem.length == selectedItem.length
-      ) {
-        this.detailsData.DepositTransactions[i].GLAccNo = 0;
-        await this.ReloadRepositList(this.detailsData.DepositTransactions);
-        setTimeout(() => {
-          document.getElementById(`GLAccNo${i}`).focus();
-        }, 100);
-        alert('This GL Code is already added.');
-        return;
-      }
     }
 
     this.detailsData.DepositTransactions[i].Selected = true;
@@ -620,20 +601,47 @@ export class CashDepositComponent implements OnInit, OnDestroy {
         }
         this.detailsData.AccountGroupList = this.detailsData.AccountGroupList;
         if (r.IsMultiple) {
+          this.isMultipleAcc=true;
           this.detailsData.AccountGroupList = this.masterAccTypeList.filter(
             (x) => x.AccType == r.AccType
           );
 
-          if(i==0)
-          {
+        
             this.cashDepositForm.controls['GLCodeHelp'].setValue(1);
+         
+          
+     
+
+        }
+        else{
+          this.isMultipleAcc=false;
+          if (
+            selectedItem.length > 0 &&
+            accListItem.length == 0 &&
+            selectedItem[selectedItem.length - 1].GLAccDesc != ''
+          ) {
+            this.detailsData.DepositTransactions[i].GLAccNo = 0;
+            await this.ReloadRepositList(this.detailsData.DepositTransactions);
+            setTimeout(() => {
+              document.getElementById(`GLAccNo${i}`).focus();
+            }, 100);
+            alert('This GL Code is already added.');
             return;
           }
-          else{
-            this.cashDepositForm.controls['GLCodeHelp'].setValue(0);
-
+    
+          if (
+            accListItem.length > 0 &&
+            selectedItem.length > 0 &&
+            accListItem.length == selectedItem.length
+          ) {
+            this.detailsData.DepositTransactions[i].GLAccNo = 0;
+            await this.ReloadRepositList(this.detailsData.DepositTransactions);
+            setTimeout(() => {
+              document.getElementById(`GLAccNo${i}`).focus();
+            }, 100);
+            alert('This GL Code is already added.');
+            return;
           }
-
         }
         console.log("Testing index==>",i)
         this.detailsData.DepositTransactions = r.Data;
