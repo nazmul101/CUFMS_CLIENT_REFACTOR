@@ -223,7 +223,37 @@
                 />
               </div>
             </div>
+
             <div class="row d-block topSection f-ss-14px">
+              <table class="table" *ngIf="detailsData?.ShowGroupAccInfo">
+                <tr style="background-color: YellowGreen">
+                  <td>A/c Type</td>
+                  <td>A/c Title</td>
+                  <td>A/c No.</td>
+                  <td>Old A/c</td>
+                  <td>Manual A/c</td>
+                  <td>GL Code</td>
+                  <td></td>
+                </tr>
+                <tr *ngFor="let item of detailsData.GroupAccountList; let i = index">
+                  <td>{{ item.AccType }}</td>
+                  <td>{{ item.TrnCodeDesc }}</td>
+                  <td>{{ item.AccNo }}</td>
+                  <td>{{ item.AccOldNumber }}</td>
+                  <td>{{ item.AccPrevNumber }}</td>
+                  <td>{{ item.TrnCode }}</td>
+                  <td
+                    class="gl-help-list-link"
+                    (click)="onAccountNoSelect(item.AccNo)"
+                  >
+                    Select
+                  </td>
+                </tr>
+              </table>
+            </div>
+
+
+            <div class="row d-block topSection f-ss-14px" *ngIf="!detailsData?.ShowGroupAccInfo">
               <div class="d-flex deposit-account-list-header">
                 <div class="col-md-2">GL Code</div>
                 <div class="col-md-4">Name of Account Head</div>
@@ -530,5 +560,6 @@
         </tr>
       </table>
     </div>
+    
   </form>
 </app-main-wrapper>

@@ -247,7 +247,20 @@ export class PaymentTransactionWithdrawalComponent
         this.paymentWithdrawalForm.controls['AccountNo'].setValue(
           data.AccountNo
         );
-        this.detailsData.HasMultipleAccount = false;
+        var fValue = this.paymentWithdrawalForm.value;
+        document.getElementById(`TransactionTypeCode`).focus();
+        this.cService.AccNo = this.detailsData?.AccountNo
+          ? this.detailsData?.AccountNo
+          : '0';
+        this.cService.OldAccNO = this.detailsData?.OldAccountNo
+          ? this.detailsData?.OldAccountNo
+          : '0';
+        this.cService.MemType = this.detailsData?.MemType
+          ? this.detailsData?.MemType
+          : '0';
+        this.cService.MemNo = fValue.MemberNo ? fValue.MemberNo : '0';
+        this.detailsData = data;
+        this.detailsData.ShowGroupAccInfo = false;
       });
   }
 
@@ -364,6 +377,7 @@ export class PaymentTransactionWithdrawalComponent
           return;
         }
         this.detailsData = data;
+        console.log('this is my member change response', this.detailsData);
         this.LoanDefaulterList = data.LoanDefaulterList ?? [];
         this.paymentWithdrawalForm.controls['OldAccountNo'].setValue(
           data.OldAccountNo
@@ -382,10 +396,51 @@ export class PaymentTransactionWithdrawalComponent
           ? this.detailsData?.MemType
           : '0';
         this.cService.MemNo = fValue.MemberNo ? fValue.MemberNo : '0';
+        this.detailsData = data;
       });
     await this.TrnHistory();
     this.ViewImage();
   }
+
+  // onMemberChange(): void {
+  //   if (this.paymentWithdrawalForm.value.AccountTypeCode == '') {
+  //     alert('Please Input Account Type');
+  //     this.paymentWithdrawalForm.controls['MemberNo'].setValue('');
+  //     return;
+  //   }
+  //   this.spinner.show();
+  //   var fValue = this.paymentWithdrawalForm.value;
+  //   this.pService
+  //     .GetDetailsByMember(fValue)
+  //     .pipe(takeUntil(this.destroy$))
+  //     .subscribe((data) => {
+  //       this.spinner.hide();
+  //       if (!data.Success) {
+  //         alert(data.Message);
+  //         this.paymentWithdrawalForm.controls['MemberNo'].setValue('');
+  //         return;
+  //       }
+  //       this.detailsData = data;
+  //       console.log('this is my member change response', this.detailsData);
+  //       //this.ViewImage();
+  //       this.paymentWithdrawalForm.controls['MemType'].setValue(data.MemType);
+  //       this.paymentWithdrawalForm.controls['OldAccountNo'].setValue(
+  //         this.detailsData?.OldAccountNo
+  //       );
+
+  //       this.paymentWithdrawalForm.controls['AccountNo'].setValue(
+  //         data.AccountNo
+  //       );
+  //       if (!this.detailsData.ShowGroupAccInfo) {
+  //         if (!this.UserData?.AutoVchflag) {
+  //           document.getElementById(`VoucherNo`).focus();
+  //         } else {
+  //           document.getElementById(`TransactionTypeCode`).focus();
+  //         }
+  //       }
+  //     });
+  // }
+
   async onMemberEnterChange(e: KeyboardEvent) {
     if (e.keyCode != 13) return;
     if (!this.paymentWithdrawalForm.value.MemberNo) {
@@ -396,15 +451,15 @@ export class PaymentTransactionWithdrawalComponent
 
   async TrnHistory() {
     this.spinner.show();
-    let data = new MemberChangeMode();
-    data.AccType = this.paymentWithdrawalForm.value.AccountTypeCode;
-    data.MemNo = this.paymentWithdrawalForm.value.MemberNo;
+    let data2 = new MemberChangeMode();
+    data2.AccType = this.paymentWithdrawalForm.value.AccountTypeCode;
+    data2.MemNo = this.paymentWithdrawalForm.value.MemberNo;
     this.pService
-      .TrnHistory(data)
+      .TrnHistory(data2)
       .pipe(takeUntil(this.destroy$))
-      .subscribe((data: any) => {
-        console.log('this is member change response', data);
-        this.trnHistoryData = data;
+      .subscribe((data2: any) => {
+        console.log('this is member change response', data2);
+        this.trnHistoryData = data2;
         this.spinner.hide();
       });
   }
@@ -531,6 +586,7 @@ export class PaymentTransactionWithdrawalComponent
     fValue.MemColCode = this.detailsData.MemColCode;
     fValue.AutoVchflag = this.UserData.AutoVchflag;
     this.spinner.show();
+    console.log('This is voucher change fvalue>>', fValue);
     this.pService
       .onVoucherNoChange(fValue)
       .pipe(takeUntil(this.destroy$))
