@@ -385,7 +385,12 @@ export class PaymentTransactionWithdrawalComponent
         this.paymentWithdrawalForm.controls['AccountNo'].setValue(
           data.AccountNo
         );
-        document.getElementById(`TransactionTypeCode`).focus();
+        if (!this.detailsData.ShowGroupAccInfo) {
+          setTimeout(() => {
+            document.getElementById(`TransactionTypeCode`).focus();
+          }, 100);
+        }
+
         this.cService.AccNo = this.detailsData?.AccountNo
           ? this.detailsData?.AccountNo
           : '0';
