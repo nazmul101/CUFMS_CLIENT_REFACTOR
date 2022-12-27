@@ -203,8 +203,11 @@
         </div> -->
 
     <div class="buttons mb-2">
-      <button type="button" class="btn btn-success" (click)="getReportToken()">
-        Preview/Print
+      <button type="button" class="btn btn-info" (click)="getReportToken('CRV')">
+        Preview
+      </button>
+      <button type="button" class="btn btn-success" (click)="getReportToken('PDF')">
+        Print
       </button>
       <button
         *ngIf="showBackButton"

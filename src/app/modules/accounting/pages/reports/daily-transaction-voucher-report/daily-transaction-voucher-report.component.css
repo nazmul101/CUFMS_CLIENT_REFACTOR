@@ -43,6 +43,7 @@ input[type="radio"] {
   transition: 0.7s ease-in;
   /* background: #0069aa; */
   color: #fff;
+  width: 8rem !important;
 }
 
 .btn:focus {

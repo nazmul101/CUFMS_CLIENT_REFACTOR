@@ -202,7 +202,7 @@ export class ChartOfAccountReportComponent implements OnInit, OnDestroy {
     return selected.Description;
   }
 
-  public getReportToken = () => {
+  public getReportToken = (type: any) => {
     this.setParameter();
     this.spinner.show();
     this.displayIFrame = true;
@@ -212,7 +212,11 @@ export class ChartOfAccountReportComponent implements OnInit, OnDestroy {
       .pipe(takeUntil(this.destroy$))
       .subscribe(
         (x) => {
-          this.setIframe(x);
+          if (type === 'CRV') {
+            this.setIframeCRV(x);
+          } else {
+            this.setIframe(x);
+          }
           this.spinner.hide();
         },
         (err) => {
@@ -223,6 +227,18 @@ export class ChartOfAccountReportComponent implements OnInit, OnDestroy {
 
   private setIframe = (x: any) => {
     var iFramePath = environment.reportUrl + 'id=' + x.id + '&token=' + x.token;
+
+    window.open(iFramePath, '_blank');
+  };
+
+  private setIframeCRV = (x: any) => {
+    var iFramePath =
+      environment.reportUrl +
+      'id=' +
+      x.id +
+      '&token=' +
+      x.token +
+      '&type=crViewer';
 
     window.open(iFramePath, '_blank');
   };

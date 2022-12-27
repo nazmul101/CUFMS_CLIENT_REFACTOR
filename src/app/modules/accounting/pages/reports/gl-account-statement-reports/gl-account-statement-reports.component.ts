@@ -453,7 +453,7 @@ export class GlAccountStatementReportsComponent implements OnInit, OnDestroy {
     }
   }
   //okk
-  public getReportToken = () => {
+  public getReportToken = (type:any) => {
     let glAccNo =
       this.GLAccountStatementReportForm.controls['GLAccountCode'].value;
     if (glAccNo == '') {
@@ -470,7 +470,11 @@ export class GlAccountStatementReportsComponent implements OnInit, OnDestroy {
         .subscribe(
           (x) => {
             console.log('Value Of X:', x);
-            this.setIframe(x);
+            if (type === 'CRV') {
+              this.setIframeCRV(x);
+            } else {
+              this.setIframe(x);
+            }
             this.spinner.hide();
           },
           (err) => {
@@ -482,6 +486,17 @@ export class GlAccountStatementReportsComponent implements OnInit, OnDestroy {
 
   private setIframe = (x: any) => {
     var iFramePath = environment.reportUrl + 'id=' + x.id + '&token=' + x.token;
+
+    window.open(iFramePath, '_blank');
+  };
+  private setIframeCRV = (x: any) => {
+    var iFramePath =
+      environment.reportUrl +
+      'id=' +
+      x.id +
+      '&token=' +
+      x.token +
+      '&type=crViewer';
 
     window.open(iFramePath, '_blank');
   };

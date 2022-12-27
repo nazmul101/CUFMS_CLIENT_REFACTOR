@@ -30,8 +30,7 @@ import { Router } from '@angular/router';
   styleUrls: ['./cash-book-report.component.css'],
 })
 export class CashBookReportComponent implements OnInit, OnDestroy {
-  public inputHelpData: LoanReceivedReportInputHelp =
-    new LoanReceivedReportInputHelp();
+  public inputHelpData: LoanReceivedReportInputHelp = new LoanReceivedReportInputHelp();
   UserData: UserInfo;
   public accTypeClassData: AccClassDetails = new AccClassDetails();
   private destroy$: Subject<void> = new Subject<void>();
@@ -142,17 +141,14 @@ export class CashBookReportComponent implements OnInit, OnDestroy {
       );
     }
 
-
-
-
-  //   if (this.rbtOptDetails.Checked && this.rbtEnglish.Checked)
-  //   SessionStore.SaveToCustomStore("@CommonName1", (object) "Daily Cash Book");
-  // else if (this.rbtOptDetails.Checked && this.rbtBangla.Checked)
-  //   SessionStore.SaveToCustomStore("@CommonName1", (object) );
-  // else if (this.rbtOptSummary.Checked && this.rbtEnglish.Checked)
-  //   SessionStore.SaveToCustomStore("@CommonName1", (object) "Cash Book - Summary");
-  // else if (this.rbtOptSummary.Checked && this.rbtBangla.Checked)
-  //   SessionStore.SaveToCustomStore("@CommonName1", (object) "bM`vb ewn - mvims‡¶c");
+    //   if (this.rbtOptDetails.Checked && this.rbtEnglish.Checked)
+    //   SessionStore.SaveToCustomStore("@CommonName1", (object) "Daily Cash Book");
+    // else if (this.rbtOptDetails.Checked && this.rbtBangla.Checked)
+    //   SessionStore.SaveToCustomStore("@CommonName1", (object) );
+    // else if (this.rbtOptSummary.Checked && this.rbtEnglish.Checked)
+    //   SessionStore.SaveToCustomStore("@CommonName1", (object) "Cash Book - Summary");
+    // else if (this.rbtOptSummary.Checked && this.rbtBangla.Checked)
+    //   SessionStore.SaveToCustomStore("@CommonName1", (object) "bM`vb ewn - mvims‡¶c");
 
     if (this.chbIsBankypeStatus == false) {
       this.reportModel.Values.push(new ReportKeyValue('nFlag', '20'));
@@ -161,7 +157,7 @@ export class CashBookReportComponent implements OnInit, OnDestroy {
     }
   }
 
-  public getReportToken = () => {
+  public getReportToken = (type: any) => {
     // let mNo = this.PrevTransTransferListForm.controls['MemNo'].value;
     // console.log(mNo);
     // if (mNo === '') {
@@ -177,7 +173,11 @@ export class CashBookReportComponent implements OnInit, OnDestroy {
       .pipe(takeUntil(this.destroy$))
       .subscribe(
         (x) => {
-          this.setIframe(x);
+          if (type === 'CRV') {
+            this.setIframeCRV(x);
+          } else {
+            this.setIframe(x);
+          }
           this.spinner.hide();
         },
         (err) => {
@@ -189,6 +189,18 @@ export class CashBookReportComponent implements OnInit, OnDestroy {
 
   private setIframe = (x: any) => {
     var iFramePath = environment.reportUrl + 'id=' + x.id + '&token=' + x.token;
+
+    window.open(iFramePath, '_blank');
+  };
+
+  private setIframeCRV = (x: any) => {
+    var iFramePath =
+      environment.reportUrl +
+      'id=' +
+      x.id +
+      '&token=' +
+      x.token +
+      '&type=crViewer';
 
     window.open(iFramePath, '_blank');
   };

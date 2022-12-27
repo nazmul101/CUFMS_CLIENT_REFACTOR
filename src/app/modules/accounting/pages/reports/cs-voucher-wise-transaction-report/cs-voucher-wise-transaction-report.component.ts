@@ -29,10 +29,8 @@ import { UserModule, UserInfo } from 'src/app/Models/Common.model';
   styleUrls: ['./cs-voucher-wise-transaction-report.component.css'],
 })
 export class CsVoucherWiseTransactionReportComponent
-  implements OnInit, OnDestroy
-{
-  public inputHelpData: LoanReceivedReportInputHelp =
-    new LoanReceivedReportInputHelp();
+  implements OnInit, OnDestroy {
+  public inputHelpData: LoanReceivedReportInputHelp = new LoanReceivedReportInputHelp();
   UserData: UserInfo;
   public accTypeClassData: AccClassDetails = new AccClassDetails();
   private destroy$: Subject<void> = new Subject<void>();
@@ -172,8 +170,9 @@ export class CsVoucherWiseTransactionReportComponent
   }
 
   onChangeCollectorCode(event: any) {
-    let CollectorCodeId =
-      this.CsVchWiseTransactionReportForm.controls['CollectorCode'].value;
+    let CollectorCodeId = this.CsVchWiseTransactionReportForm.controls[
+      'CollectorCode'
+    ].value;
     console.log(CollectorCodeId);
     if (CollectorCodeId) {
       this.CsVchWiseTransactionReportForm.patchValue({
@@ -203,8 +202,8 @@ export class CsVoucherWiseTransactionReportComponent
   }
 
   onChangeCollector(event: any) {
-    let CollectorId =
-      this.CsVchWiseTransactionReportForm.controls['Collector'].value;
+    let CollectorId = this.CsVchWiseTransactionReportForm.controls['Collector']
+      .value;
     console.log(CollectorId);
     if (CollectorId) {
       this.CsVchWiseTransactionReportForm.patchValue({
@@ -227,8 +226,9 @@ export class CsVoucherWiseTransactionReportComponent
     }
   }
   onChangeTellerCode(event: any) {
-    let TellerCodeId =
-      this.CsVchWiseTransactionReportForm.controls['TellerCode'].value;
+    let TellerCodeId = this.CsVchWiseTransactionReportForm.controls[
+      'TellerCode'
+    ].value;
     console.log(TellerCodeId);
     if (TellerCodeId) {
       this.CsVchWiseTransactionReportForm.patchValue({
@@ -352,7 +352,7 @@ export class CsVoucherWiseTransactionReportComponent
     // report name end
   }
 
-  public getReportToken = () => {
+  public getReportToken = (type: any) => {
     if (
       !this.chbIsAllTellerStatus &&
       this.CsVchWiseTransactionReportForm.controls['TellerCode'].value == ''
@@ -377,7 +377,11 @@ export class CsVoucherWiseTransactionReportComponent
       .pipe(takeUntil(this.destroy$))
       .subscribe(
         (x) => {
-          this.setIframe(x);
+          if (type === 'CRV') {
+            this.setIframeCRV(x);
+          } else {
+            this.setIframe(x);
+          }
           this.spinner.hide();
         },
         (err) => {
@@ -389,6 +393,18 @@ export class CsVoucherWiseTransactionReportComponent
 
   private setIframe = (x: any) => {
     var iFramePath = environment.reportUrl + 'id=' + x.id + '&token=' + x.token;
+
+    window.open(iFramePath, '_blank');
+  };
+
+  private setIframeCRV = (x: any) => {
+    var iFramePath =
+      environment.reportUrl +
+      'id=' +
+      x.id +
+      '&token=' +
+      x.token +
+      '&type=crViewer';
 
     window.open(iFramePath, '_blank');
   };

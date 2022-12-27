@@ -18,14 +18,18 @@
         />
       </div>
       <!-- style="margin-left: 0.6rem" -->
-      <label class="col-md-3 col-form-label" for="IsAllUnitCodeCheckbox" > All Unit Code:</label>
+      <label class="col-md-3 col-form-label" for="IsAllUnitCodeCheckbox">
+        All Unit Code:</label
+      >
 
       <div class="col-md-6">
         <select
           disabled="IsAllUnitCodeDisabled"
           class="form-control"
           formControlName="AllUnitCode"
-          [attr.disabled]="GLAccountStatementReportForm.value.IsAllUnitCode ? '' : null"
+          [attr.disabled]="
+            GLAccountStatementReportForm.value.IsAllUnitCode ? '' : null
+          "
         >
           <option value="0">-Select-</option>
           <option
@@ -220,9 +224,20 @@
       </div>
     </div>
 
-    <div class="buttons2">
-      <button type="button" class="btn btn-success" (click)="getReportToken()">
-        Preview/Print
+    <div class="buttons">
+      <button
+        type="button"
+        class="btn btn-info ml-2"
+        (click)="getReportToken('CRV')"
+      >
+        Preview
+      </button>
+      <button
+        type="button"
+        class="btn btn-success ml-2"
+        (click)="getReportToken('PDF')"
+      >
+        Print
       </button>
     </div>
   </form>

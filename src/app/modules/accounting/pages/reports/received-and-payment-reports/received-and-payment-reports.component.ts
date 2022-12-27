@@ -108,9 +108,9 @@ export class ReceivedAndPaymentReportsComponent implements OnInit {
       });
   }
 
-  public getReportToken = () => {
+  public getReportToken = (type: any) => {
     this.spinner.show();
-    // this.setParameter();
+    this.setParameter();
     this.displayIFrame = true;
     console.log(this.reportModel);
     this.aService
@@ -118,7 +118,11 @@ export class ReceivedAndPaymentReportsComponent implements OnInit {
       .pipe(takeUntil(this.destroy$))
       .subscribe(
         (x) => {
-          this.setIframe(x);
+          if (type === 'CRV') {
+            this.setIframeCRV(x);
+          } else {
+            this.setIframe(x);
+          }
           this.spinner.hide();
         },
         (err) => {
@@ -127,76 +131,73 @@ export class ReceivedAndPaymentReportsComponent implements OnInit {
       );
     // }
   };
-   setParameter(): void {
+  setParameter(): void {
     var fValue = this.ReceivedAndPaymentForm.value;
     this.reportModel.Values = [];
-    if(fValue.CashAndHandControl && fValue.LanguageModeRb==1)
-    {
-      alert('Please UnCheck Only Cash In Hand & Bank Checkbox!!!')
+    if (fValue.CashAndHandControl && fValue.LanguageModeRb == 1) {
+      alert('Please UnCheck Only Cash In Hand & Bank Checkbox!!!');
       return;
-    }
-    else{
-      if(fValue.CashAndHandControl && fValue.LanguageModeRb==0)
-      {
+    } else {
+      if (fValue.CashAndHandControl && fValue.LanguageModeRb == 0) {
         this.reportModel.ReportName = 'CCULB_rptReceivedPayment4thByBank';
-      }
-      else if(!fValue.CashAndHandControl && fValue.LanguageModeRb==0)
-      {
+      } else if (!fValue.CashAndHandControl && fValue.LanguageModeRb == 0) {
         this.reportModel.ReportName = 'CCULB_rptReceivedPayment4th';
-      }
-      else if(!fValue.CashAndHandControl && fValue.LanguageModeRb==1)
-      {
+      } else if (!fValue.CashAndHandControl && fValue.LanguageModeRb == 1) {
         this.reportModel.ReportName = 'CCULB_rptReceivedPayment4thB';
       }
       // else if(fValue.CashAndHandControl && fValue.LanguageModeRb==1)
       // {
       //   this.reportModel.ReportName = 'CCULB_rptReceivedPayment3rdB';
       // }
-  
-      
-  
-      this.reportModel.Values.push(new ReportKeyValue('fDate', this.storefDate));
-  
-      this.reportModel.Values.push(new ReportKeyValue('tDate', this.storetDate));
-  
-  
-      if (!fValue.CashAndHandControl && fValue.LanguageModeRb==0) 
-      {
+
+      this.reportModel.Values.push(
+        new ReportKeyValue('fDate', this.storefDate)
+      );
+
+      this.reportModel.Values.push(
+        new ReportKeyValue('tDate', this.storetDate)
+      );
+
+      if (!fValue.CashAndHandControl && fValue.LanguageModeRb == 0) {
         this.reportModel.Values.push(
           new ReportKeyValue('Name1', 'Receipts & Payments - Details')
         );
-       
-      }
-      else if (fValue.CashAndHandControl && fValue.LanguageModeRb==0 ) {
+      } else if (fValue.CashAndHandControl && fValue.LanguageModeRb == 0) {
         this.reportModel.Values.push(
           new ReportKeyValue('Name1', 'Receipts & Payments - Bank')
         );
-      
-      }
-      else if (!fValue.CashAndHandControl && fValue.LanguageModeRb==1 ) {
+      } else if (!fValue.CashAndHandControl && fValue.LanguageModeRb == 1) {
         this.reportModel.Values.push(
           new ReportKeyValue('Name1', 'Av`vb Ges cÖ`vb - c~b© weeiY')
         );
-      
       }
-  
-  
-      this.reportModel.Values.push(new ReportKeyValue('showZero', fValue.IsZero));
-  
+
+      this.reportModel.Values.push(
+        new ReportKeyValue('showZero', fValue.IsZero)
+      );
+
       this.reportModel.Values.push(
         new ReportKeyValue('IsBank', fValue.CashAndHandControl)
       );
-  
+
       console.log(this.reportModel.Values);
-
     }
-    this.getReportToken();
-
-   
+    //this.getReportToken('PDF');
   }
 
   private setIframe = (x: any) => {
     var iFramePath = environment.reportUrl + 'id=' + x.id + '&token=' + x.token;
+
+    window.open(iFramePath, '_blank');
+  };
+  private setIframeCRV = (x: any) => {
+    var iFramePath =
+      environment.reportUrl +
+      'id=' +
+      x.id +
+      '&token=' +
+      x.token +
+      '&type=crViewer';
 
     window.open(iFramePath, '_blank');
   };

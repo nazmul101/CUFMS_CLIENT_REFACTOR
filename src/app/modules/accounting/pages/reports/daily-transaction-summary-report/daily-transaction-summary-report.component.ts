@@ -92,7 +92,7 @@ export class DailyTransactionSummaryReportComponent
     );
   }
 
-  public getReportToken = () => {
+  public getReportToken = (type: any) => {
     this.setParameter();
     this.spinner.show();
     this.displayIFrame = true;
@@ -102,7 +102,11 @@ export class DailyTransactionSummaryReportComponent
       .pipe(takeUntil(this.destroy$))
       .subscribe(
         (x) => {
-          this.setIframe(x);
+          if (type === 'CRV') {
+            this.setIframeCRV(x);
+          } else {
+            this.setIframe(x);
+          }
           this.spinner.hide();
         },
         (err) => {
@@ -113,27 +117,54 @@ export class DailyTransactionSummaryReportComponent
   private setIframe = (x: any) => {
     var iFramePath = environment.reportUrl + 'id=' + x.id + '&token=' + x.token;
 
-    window.open(iFramePath,"_blank");
+    window.open(iFramePath, '_blank');
   };
 
+  private setIframeCRV = (x: any) => {
+    var iFramePath =
+      environment.reportUrl +
+      'id=' +
+      x.id +
+      '&token=' +
+      x.token +
+      '&type=crViewer';
 
-    // Date change event
-    applicationDateChange() {
-      var value = this.datepipe.transform(this.DailyTransactionSummaryListForm.value.IssueFromDate, 'dd-MM-yyyy');
-      var formatedValue = this.aService.convertDateToString(value);
-      this.DailyTransactionSummaryListForm.value.IssueFromDate = formatedValue;
-      var value = this.datepipe.transform(this.DailyTransactionSummaryListForm.value.IssueToDate, 'dd-MM-yyyy');
-      this.DailyTransactionSummaryListForm.value.IssueToDate = this.aService.convertDateToString(value);
-      console.log("this is formated from date", formatedValue)
-      console.log("fvalue", this.DailyTransactionSummaryListForm.value)
-    }
-    applicationDateChange2() {
-      var value = this.datepipe.transform(this.DailyTransactionSummaryListForm.value.IssueToDate, 'dd-MM-yyyy');
-      var formatedValue = this.aService.convertDateToString(value);
-      this.DailyTransactionSummaryListForm.value.IssueToDate = formatedValue;
-      var value = this.datepipe.transform(this.DailyTransactionSummaryListForm.value.IssueFromDate, 'dd-MM-yyyy');
-      this.DailyTransactionSummaryListForm.value.IssueFromDate = this.aService.convertDateToString(value);
-      console.log("this is formated to date", formatedValue)
-      console.log("fvalue", this.DailyTransactionSummaryListForm.value)
-    }
+    window.open(iFramePath, '_blank');
+  };
+
+  // Date change event
+  applicationDateChange() {
+    var value = this.datepipe.transform(
+      this.DailyTransactionSummaryListForm.value.IssueFromDate,
+      'dd-MM-yyyy'
+    );
+    var formatedValue = this.aService.convertDateToString(value);
+    this.DailyTransactionSummaryListForm.value.IssueFromDate = formatedValue;
+    var value = this.datepipe.transform(
+      this.DailyTransactionSummaryListForm.value.IssueToDate,
+      'dd-MM-yyyy'
+    );
+    this.DailyTransactionSummaryListForm.value.IssueToDate = this.aService.convertDateToString(
+      value
+    );
+    console.log('this is formated from date', formatedValue);
+    console.log('fvalue', this.DailyTransactionSummaryListForm.value);
+  }
+  applicationDateChange2() {
+    var value = this.datepipe.transform(
+      this.DailyTransactionSummaryListForm.value.IssueToDate,
+      'dd-MM-yyyy'
+    );
+    var formatedValue = this.aService.convertDateToString(value);
+    this.DailyTransactionSummaryListForm.value.IssueToDate = formatedValue;
+    var value = this.datepipe.transform(
+      this.DailyTransactionSummaryListForm.value.IssueFromDate,
+      'dd-MM-yyyy'
+    );
+    this.DailyTransactionSummaryListForm.value.IssueFromDate = this.aService.convertDateToString(
+      value
+    );
+    console.log('this is formated to date', formatedValue);
+    console.log('fvalue', this.DailyTransactionSummaryListForm.value);
+  }
 }

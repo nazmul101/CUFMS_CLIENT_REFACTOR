@@ -31,8 +31,7 @@ import { UserModule, UserInfo } from 'src/app/Models/Common.model';
   styleUrls: ['./journal-report.component.css'],
 })
 export class JournalReportComponent implements OnInit, OnDestroy {
-  public inputHelpData: LoanReceivedReportInputHelp =
-    new LoanReceivedReportInputHelp();
+  public inputHelpData: LoanReceivedReportInputHelp = new LoanReceivedReportInputHelp();
   public inputHelpData2: JournalReportInputHelp = new JournalReportInputHelp();
   UserData: UserInfo;
   public accTypeClassData: AccClassDetails = new AccClassDetails();
@@ -215,8 +214,8 @@ export class JournalReportComponent implements OnInit, OnDestroy {
   }
 
   onChangeTrnTypeCode(event: any) {
-    let CollectorCodeId =
-      this.LoanDisbursementForm.controls['TrnTypeCode'].value;
+    let CollectorCodeId = this.LoanDisbursementForm.controls['TrnTypeCode']
+      .value;
     if (CollectorCodeId) {
       this.LoanDisbursementForm.patchValue({
         TrnType: this.getSelectedItemIDCollector(
@@ -657,7 +656,7 @@ export class JournalReportComponent implements OnInit, OnDestroy {
     );
   }
 
-  public getReportToken = () => {
+  public getReportToken = (type: any) => {
     if (
       !this.chbIsAllAccTypeStatus &&
       this.LoanDisbursementForm.controls['AccTypeCode'].value == ''
@@ -724,7 +723,11 @@ export class JournalReportComponent implements OnInit, OnDestroy {
       .pipe(takeUntil(this.destroy$))
       .subscribe(
         (x) => {
-          this.setIframe(x);
+          if (type === 'CRV') {
+            this.setIframeCRV(x);
+          } else {
+            this.setIframe(x);
+          }
           this.spinner.hide();
         },
         (err) => {
@@ -736,6 +739,18 @@ export class JournalReportComponent implements OnInit, OnDestroy {
 
   private setIframe = (x: any) => {
     var iFramePath = environment.reportUrl + 'id=' + x.id + '&token=' + x.token;
+    window.open(iFramePath, '_blank');
+  };
+
+  private setIframeCRV = (x: any) => {
+    var iFramePath =
+      environment.reportUrl +
+      'id=' +
+      x.id +
+      '&token=' +
+      x.token +
+      '&type=crViewer';
+
     window.open(iFramePath, '_blank');
   };
 

@@ -388,7 +388,7 @@ export class FinalAccountsReportComponent implements OnInit, OnDestroy {
     }
   };
 
-  public getReportToken = () => {
+  public getReportToken = (type: any) => {
     // let mNo = this.PrevTransTransferListForm.controls['MemNo'].value;
     // console.log(mNo);
     // if (mNo === '') {
@@ -404,7 +404,11 @@ export class FinalAccountsReportComponent implements OnInit, OnDestroy {
       .pipe(takeUntil(this.destroy$))
       .subscribe(
         (x) => {
-          this.setIframe(x);
+          if (type === 'CRV') {
+            this.setIframeCRV(x);
+          } else {
+            this.setIframe(x);
+          }
           this.spinner.hide();
         },
         (err) => {
@@ -419,6 +423,19 @@ export class FinalAccountsReportComponent implements OnInit, OnDestroy {
 
     window.open(iFramePath, '_blank');
   };
+
+  private setIframeCRV = (x: any) => {
+    var iFramePath =
+      environment.reportUrl +
+      'id=' +
+      x.id +
+      '&token=' +
+      x.token +
+      '&type=crViewer';
+
+    window.open(iFramePath, '_blank');
+  };
+
   // Back Button click
   public GoBack = () => {
     console.log('curret stage information', this.stage);
