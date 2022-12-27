@@ -44,7 +44,6 @@ export class CsDailyTransactionReportComponent implements OnInit, OnDestroy {
   storefDate: any;
   storetDate: any;
 
-
   chbIsAllAccTypeStatus: any;
   chbIsAllCollectorStatus: any;
   chbIsAllGroupStatus: any;
@@ -69,13 +68,13 @@ export class CsDailyTransactionReportComponent implements OnInit, OnDestroy {
   IsPurposeDisabled: any;
   IsVchNoDisabled: any;
   IsNormalTransactionDisabled: any;
-  
+
   //IsGenderDisabled: any;
   //IsDisburseDisabled: any;
 
   LoanDisbursementForm: FormGroup;
 
-  storeFvalue:any;
+  storeFvalue: any;
   storeTvalue: any;
 
   constructor(
@@ -96,7 +95,6 @@ export class CsDailyTransactionReportComponent implements OnInit, OnDestroy {
     this.initializeForm();
     this.setDefaultOptions();
     this.setDefaultOptions2();
-
   }
 
   private initializeForm() {
@@ -179,7 +177,7 @@ export class CsDailyTransactionReportComponent implements OnInit, OnDestroy {
       IssueToDate: new FormControl(''),
 
       rbReportName: new FormControl(''),
-      test: new FormControl('')
+      test: new FormControl(''),
       // chbSkipLoanPurpose: new FormControl('true'),
       // rbAccNoWise: new FormControl('1'),
     });
@@ -187,20 +185,19 @@ export class CsDailyTransactionReportComponent implements OnInit, OnDestroy {
 
   //events AccType
   checkIsAllAccTypeValue(e) {
-   setTimeout(() => {
-    document.getElementById(`AccTypeCode`).focus();
-   }, 100);
+    setTimeout(() => {
+      document.getElementById(`AccTypeCode`).focus();
+    }, 100);
     if (e) {
       this.chbIsAllAccTypeStatus = true;
       this.IsAccTypeDisabled = true;
       this.LoanDisbursementForm.controls['AccType'].setValue('0');
       this.LoanDisbursementForm.controls['AccTypeCode'].setValue('');
       // this.LoanDisbursementForm.value.AccType = "0";
-      console.log("this i svalue",this.LoanDisbursementForm.value.AccType)
+      console.log('this i svalue', this.LoanDisbursementForm.value.AccType);
     } else {
       this.chbIsAllAccTypeStatus = false;
       this.LoanDisbursementForm.get('AccType').enable();
-     
     }
   }
 
@@ -245,11 +242,9 @@ export class CsDailyTransactionReportComponent implements OnInit, OnDestroy {
 
   // events Collector
   checkIsAllCollectorValue(e) {
-    setTimeout(()=>
-    {
+    setTimeout(() => {
       document.getElementById(`CollectorCode`).focus();
-    },100)
-
+    }, 100);
 
     if (e) {
       this.chbIsAllCollectorStatus = true;
@@ -261,7 +256,6 @@ export class CsDailyTransactionReportComponent implements OnInit, OnDestroy {
       this.LoanDisbursementForm.get('Collector').enable();
     }
   }
-
 
   onChangeCollectorCode(event: any) {
     let CollectorCodeId = this.LoanDisbursementForm.controls['CollectorCode']
@@ -306,12 +300,9 @@ export class CsDailyTransactionReportComponent implements OnInit, OnDestroy {
 
   // events Group
   checkIsAllGroupValue(e) {
-
-    setTimeout(()=>
-    {
+    setTimeout(() => {
       document.getElementById(`GroupCode`).focus();
-
-    },100)
+    }, 100);
     if (e) {
       this.chbIsAllGroupStatus = true;
       this.IsGroupDisabled = true;
@@ -364,11 +355,9 @@ export class CsDailyTransactionReportComponent implements OnInit, OnDestroy {
 
   // events Trn.Type
   checkIsAllTrnTypeValue(e) {
-    setTimeout(()=>
-    {
+    setTimeout(() => {
       document.getElementById(`TrnTypeCode`).focus();
-
-    },100);
+    }, 100);
     if (e) {
       this.chbIsAllTrnTypeStatus = true;
       this.IsTrnTypeDisabled = true;
@@ -423,10 +412,9 @@ export class CsDailyTransactionReportComponent implements OnInit, OnDestroy {
 
   // events Trn.Mode
   checkIsAllTrnModeValue(e) {
-    setTimeout(()=>
-    {
-       document.getElementById(`TrnModeCode`).focus();
-    },100)
+    setTimeout(() => {
+      document.getElementById(`TrnModeCode`).focus();
+    }, 100);
     if (e) {
       this.chbIsAllTrnModeStatus = true;
       this.IsTrnModeDisabled = true;
@@ -555,10 +543,9 @@ export class CsDailyTransactionReportComponent implements OnInit, OnDestroy {
 
   // events User id/ teller
   checkIsAllTellerValue(e) {
-    setTimeout(()=>
-    {
-        document.getElementById(`TellerCode`).focus();
-    },100)
+    setTimeout(() => {
+      document.getElementById(`TellerCode`).focus();
+    }, 100);
     if (e) {
       this.chbIsAllTellerStatus = true;
       this.IsTellerDisabled = true;
@@ -612,10 +599,9 @@ export class CsDailyTransactionReportComponent implements OnInit, OnDestroy {
 
   // events Purpose//////TrnNature
   checkIsAllPurposeValue(e) {
-   setTimeout(()=>
-   {
-     document.getElementById(`PurposeCode`).focus();
-   },100);
+    setTimeout(() => {
+      document.getElementById(`PurposeCode`).focus();
+    }, 100);
     if (e) {
       this.chbIsAllPurposeStatus = true;
       this.IsPurposeDisabled = true;
@@ -669,10 +655,9 @@ export class CsDailyTransactionReportComponent implements OnInit, OnDestroy {
 
   // events Vch.No.
   checkIsAllVchNoValue(e) {
-    setTimeout(()=>
-    {
-       document.getElementById(`VchNo`).focus();
-    },100);
+    setTimeout(() => {
+      document.getElementById(`VchNo`).focus();
+    }, 100);
     if (e) {
       this.chbIsAllVchNoStatus = true;
       this.IsVchNoDisabled = true;
@@ -722,7 +707,6 @@ export class CsDailyTransactionReportComponent implements OnInit, OnDestroy {
         this.storefDate = data.ApplicationDate;
         this.storetDate = data.ApplicationDate;
       });
-
   }
 
   private setDefaultOptions2(): void {
@@ -785,7 +769,7 @@ export class CsDailyTransactionReportComponent implements OnInit, OnDestroy {
     this.reportModel.Values.push(
       new ReportKeyValue('rbCollection', fValue.rbCollection)
     );
-    console.log("Fvalue", fValue)
+    console.log('Fvalue', fValue);
     this.reportModel.Values.push(
       new ReportKeyValue('IssueFromDate', this.storefDate)
     );
@@ -794,7 +778,7 @@ export class CsDailyTransactionReportComponent implements OnInit, OnDestroy {
     );
 
     this.reportModel.Values.push(new ReportKeyValue('AccType', fValue.AccType));
-    console.log("this is pushed value",fValue.AccType)
+    console.log('this is pushed value', fValue.AccType);
     this.reportModel.Values.push(
       new ReportKeyValue('Collector', fValue.Collector)
     );
@@ -1018,7 +1002,7 @@ export class CsDailyTransactionReportComponent implements OnInit, OnDestroy {
     // end Normal Transaction
   }
 
-  public getReportToken = () => {
+  public getReportToken = (type: any) => {
     if (
       !this.chbIsAllAccTypeStatus &&
       this.LoanDisbursementForm.controls['AccTypeCode'].value == ''
@@ -1092,7 +1076,12 @@ export class CsDailyTransactionReportComponent implements OnInit, OnDestroy {
       .pipe(takeUntil(this.destroy$))
       .subscribe(
         (x) => {
-          this.setIframe(x);
+          if (type === 'CRV') {
+            this.setIframeCRV(x);
+          } else {
+            this.setIframe(x);
+          }
+
           this.spinner.hide();
         },
         (err) => {
@@ -1105,12 +1094,22 @@ export class CsDailyTransactionReportComponent implements OnInit, OnDestroy {
   private setIframe = (x: any) => {
     var iFramePath = environment.reportUrl + 'id=' + x.id + '&token=' + x.token;
 
-    window.open(iFramePath,"_blank");
+    window.open(iFramePath, '_blank');
   };
 
+  private setIframeCRV = (x: any) => {
+    var iFramePath =
+      environment.reportUrl +
+      'id=' +
+      x.id +
+      '&token=' +
+      x.token +
+      '&type=crViewer';
 
+    window.open(iFramePath, '_blank');
+  };
 
-      // Date change event
+  // Date change event
   applicationDateChange() {
     var fv = this.LoanDisbursementForm.value;
     var value = this.datepipe.transform(fv.IssueFromDate, 'dd-MM-yyyy');
@@ -1130,24 +1129,17 @@ export class CsDailyTransactionReportComponent implements OnInit, OnDestroy {
     console.log(this.storetDate);
   }
 
-
-  FromDateLabelClicked(){
+  FromDateLabelClicked() {
     document.getElementById(`dateFormat`).focus();
     document.getElementById(`dateFormat`).click();
   }
 
-  ToDateLabelClicked(){
+  ToDateLabelClicked() {
     document.getElementById(`toDateFormat`).focus();
     document.getElementById(`toDateFormat`).click();
   }
 
-
-  public Test(e:any)
-  {
+  public Test(e: any) {
     document.getElementById(`AccTypeCode`).focus();
-
-
-
   }
-
 }
