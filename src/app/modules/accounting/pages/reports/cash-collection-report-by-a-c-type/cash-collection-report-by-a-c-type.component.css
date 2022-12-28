@@ -49,6 +49,7 @@ input[type="radio"] {
   transition: 0.7s ease-in;
   /* background: #0069aa; */
   color: #fff;
+  width: 8rem !important;
 }
 
 .btn:focus {
@@ -99,5 +100,13 @@ input[type="radio"] {
   }
 }
 button.btn.btn-success {
-  margin-left: 10rem !important;
+  padding: 8px 23px !important;
+  margin-left: 8px !important;
+  margin-bottom: 15px !important;
+}
+
+button.btn.btn-info {
+  padding: 8px 23px !important;
+  margin-left: 100px !important;
+  margin-bottom: 15px !important;
 }

@@ -31,7 +31,7 @@ export class DepositMaturityReportComponent implements OnInit, OnDestroy {
   public MemberDetailsList: MemberDetailsCode = new MemberDetailsCode();
   iFrameUrl: SafeResourceUrl;
   displayIFrame = false;
-  storeMDate:any;
+  storeMDate: any;
 
   DepositMaturityDateForm: FormGroup;
 
@@ -152,7 +152,7 @@ export class DepositMaturityReportComponent implements OnInit, OnDestroy {
     }
   }
 
-  public getReportToken = () => {
+  public getReportToken = (type: any) => {
     let AccType = this.DepositMaturityDateForm.controls['AccType'].value;
     console.log(AccType);
     if (AccType == 0) {
@@ -167,7 +167,11 @@ export class DepositMaturityReportComponent implements OnInit, OnDestroy {
         .pipe(takeUntil(this.destroy$))
         .subscribe(
           (x) => {
-            this.setIframe(x);
+            if (type === 'CRV') {
+              this.setIframeCRV(x);
+            } else {
+              this.setIframe(x);
+            }
             this.spinner.hide();
           },
           (err) => {
@@ -180,8 +184,19 @@ export class DepositMaturityReportComponent implements OnInit, OnDestroy {
   private setIframe = (x: any) => {
     var iFramePath = environment.reportUrl + 'id=' + x.id + '&token=' + x.token;
 
-    window.open(iFramePath,"_blank");
-  }
+    window.open(iFramePath, '_blank');
+  };
+  private setIframeCRV = (x: any) => {
+    var iFramePath =
+      environment.reportUrl +
+      'id=' +
+      x.id +
+      '&token=' +
+      x.token +
+      '&type=crViewer';
+
+    window.open(iFramePath, '_blank');
+  };
 
   applicationDateChange() {
     var fv = this.DepositMaturityDateForm.value;

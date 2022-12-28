@@ -29,8 +29,7 @@ import { UserModule, UserInfo } from 'src/app/Models/Common.model';
   styleUrls: ['./ledger-balance-report.component.css'],
 })
 export class LedgerBalanceReportComponent implements OnInit, OnDestroy {
-  public inputHelpData: LoanReceivedReportInputHelp =
-    new LoanReceivedReportInputHelp();
+  public inputHelpData: LoanReceivedReportInputHelp = new LoanReceivedReportInputHelp();
   UserData: UserInfo;
   public accTypeClassData: AccClassDetails = new AccClassDetails();
   private destroy$: Subject<void> = new Subject<void>();
@@ -179,8 +178,8 @@ export class LedgerBalanceReportComponent implements OnInit, OnDestroy {
     //end get acctype class
   }
   onChangeAccTypeCode(event: any) {
-    let AccTypeCodeId =
-      this.LedgerBalanceReportForm.controls['AccTypeCode'].value;
+    let AccTypeCodeId = this.LedgerBalanceReportForm.controls['AccTypeCode']
+      .value;
     console.log(AccTypeCodeId);
     if (AccTypeCodeId) {
       this.LedgerBalanceReportForm.patchValue({
@@ -238,8 +237,8 @@ export class LedgerBalanceReportComponent implements OnInit, OnDestroy {
   }
 
   onChangeCollectorCode(event: any) {
-    let CollectorCodeId =
-      this.LedgerBalanceReportForm.controls['CollectorCode'].value;
+    let CollectorCodeId = this.LedgerBalanceReportForm.controls['CollectorCode']
+      .value;
     console.log(CollectorCodeId);
     if (CollectorCodeId) {
       this.LedgerBalanceReportForm.patchValue({
@@ -720,7 +719,7 @@ export class LedgerBalanceReportComponent implements OnInit, OnDestroy {
     }
   };
 
-  public getReportToken = () => {
+  public getReportToken = (type: any) => {
     if (this.LedgerBalanceReportForm.invalid) {
       alert('Please Input Account Type!');
       return;
@@ -765,7 +764,11 @@ export class LedgerBalanceReportComponent implements OnInit, OnDestroy {
       .pipe(takeUntil(this.destroy$))
       .subscribe(
         (x) => {
-          this.setIframe(x);
+          if (type === 'CRV') {
+            this.setIframeCRV(x);
+          } else {
+            this.setIframe(x);
+          }
           this.spinner.hide();
         },
         (err) => {
@@ -776,6 +779,17 @@ export class LedgerBalanceReportComponent implements OnInit, OnDestroy {
 
   private setIframe = (x: any) => {
     var iFramePath = environment.reportUrl + 'id=' + x.id + '&token=' + x.token;
+
+    window.open(iFramePath, '_blank');
+  };
+  private setIframeCRV = (x: any) => {
+    var iFramePath =
+      environment.reportUrl +
+      'id=' +
+      x.id +
+      '&token=' +
+      x.token +
+      '&type=crViewer';
 
     window.open(iFramePath, '_blank');
   };

@@ -252,13 +252,16 @@
       <button type="button" class="btn btn-primary" id="btn1" (click)="ViewTableData()">
         View
       </button>
-      <button type="button" class="btn btn-success ml-2" id="btn2" (click)="getReportToken()">
+      <!-- <button type="button" class="btn btn-success ml-2" id="btn2" (click)="getReportToken()">
+        Print
+      </button> -->
+      <button type="button" class="btn btn-info ml-2" (click)="getReportToken('CRV')">
+        Preview
+      </button>
+      <button type="button" class="btn btn-success ml-2" (click)="getReportToken('PDF')">
         Print
       </button>
-      <!-- 
-        <button class="btn btn-danger ml-2" id="btn3" (click)="exitPage()">
-          Exit
-        </button> -->
+      
     </div>
 
     <!-- *ngIf="checked"

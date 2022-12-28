@@ -36,10 +36,8 @@ import { CashCollectionReportByAccService } from 'src/app/services/cash-collecti
   styleUrls: ['./cash-collection-report-by-a-c-type.component.css'],
 })
 export class CashCollectionReportByACTypeComponent
-  implements OnInit, OnDestroy
-{
-  public inputHelpData: LoanReceivedReportInputHelp =
-    new LoanReceivedReportInputHelp();
+  implements OnInit, OnDestroy {
+  public inputHelpData: LoanReceivedReportInputHelp = new LoanReceivedReportInputHelp();
   public inputHelpData2: JournalReportInputHelp = new JournalReportInputHelp();
   UserData: UserInfo;
   public accTypeClassData: AccClassDetails = new AccClassDetails();
@@ -95,10 +93,8 @@ export class CashCollectionReportByACTypeComponent
 
   CashCollectionReportByAccForm: FormGroup;
 
-  GetInputHelpData: CashCollectionAccPageLoadModel =
-    new CashCollectionAccPageLoadModel();
-  MemberNoChngData: CashCollectionMemberNoChngModel =
-    new CashCollectionMemberNoChngModel();
+  GetInputHelpData: CashCollectionAccPageLoadModel = new CashCollectionAccPageLoadModel();
+  MemberNoChngData: CashCollectionMemberNoChngModel = new CashCollectionMemberNoChngModel();
   constructor(
     private spinner: NgxSpinnerService,
     private sanitizer: DomSanitizer,
@@ -408,8 +404,8 @@ export class CashCollectionReportByACTypeComponent
   //MemNo change start
 
   onChangeMemNo() {
-    let IsOldCheck =
-      this.CashCollectionReportByAccForm.controls['IsOldMem'].value;
+    let IsOldCheck = this.CashCollectionReportByAccForm.controls['IsOldMem']
+      .value;
     console.log(IsOldCheck);
     let MemNoId = this.CashCollectionReportByAccForm.controls['MemNo'].value;
     this.MemType = this.cashCollectionService
@@ -744,7 +740,7 @@ export class CashCollectionReportByACTypeComponent
     this.reportModel.Values.push(new ReportKeyValue('IdsName', this.IdsName));
   }
   //okk
-  public getReportToken = () => {
+  public getReportToken = (type: any) => {
     this.spinner.show();
     this.setParameter();
     //this.spinner.show();
@@ -755,7 +751,11 @@ export class CashCollectionReportByACTypeComponent
       .pipe(takeUntil(this.destroy$))
       .subscribe(
         (x) => {
-          this.setIframe(x);
+          if (type === 'CRV') {
+            this.setIframeCRV(x);
+          } else {
+            this.setIframe(x);
+          }
           this.spinner.hide();
         },
         (err) => {
@@ -767,6 +767,18 @@ export class CashCollectionReportByACTypeComponent
 
   private setIframe = (x: any) => {
     var iFramePath = environment.reportUrl + 'id=' + x.id + '&token=' + x.token;
+
+    window.open(iFramePath, '_blank');
+  };
+
+  private setIframeCRV = (x: any) => {
+    var iFramePath =
+      environment.reportUrl +
+      'id=' +
+      x.id +
+      '&token=' +
+      x.token +
+      '&type=crViewer';
 
     window.open(iFramePath, '_blank');
   };
@@ -805,23 +817,23 @@ export class CashCollectionReportByACTypeComponent
   //   console.log('fvalue', this.CashCollectionReportByAccForm.value);
   // }
 
-    // Date change event
-    applicationDateChange() {
-      var fv = this.CashCollectionReportByAccForm.value;
-      var value = this.datepipe.transform(fv.IssueFromDate, 'dd-MM-yyyy');
-      var formatedValue = this.aService.convertDateToString(value);
-      this.CashCollectionReportByAccForm.value.IssueFromDate = formatedValue;
-      this.storefDate = formatedValue;
-      console.log(this.CashCollectionReportByAccForm.value);
-      console.log(this.storefDate);
-    }
-    applicationDateChange2() {
-      var fv = this.CashCollectionReportByAccForm.value;
-      var value = this.datepipe.transform(fv.IssueToDate, 'dd-MM-yyyy');
-      var formatedValue = this.aService.convertDateToString(value);
-      this.CashCollectionReportByAccForm.value.IssueToDate = formatedValue;
-      this.storetDate = formatedValue;
-      console.log(this.CashCollectionReportByAccForm.value);
-      console.log(this.storetDate);
-    }
+  // Date change event
+  applicationDateChange() {
+    var fv = this.CashCollectionReportByAccForm.value;
+    var value = this.datepipe.transform(fv.IssueFromDate, 'dd-MM-yyyy');
+    var formatedValue = this.aService.convertDateToString(value);
+    this.CashCollectionReportByAccForm.value.IssueFromDate = formatedValue;
+    this.storefDate = formatedValue;
+    console.log(this.CashCollectionReportByAccForm.value);
+    console.log(this.storefDate);
+  }
+  applicationDateChange2() {
+    var fv = this.CashCollectionReportByAccForm.value;
+    var value = this.datepipe.transform(fv.IssueToDate, 'dd-MM-yyyy');
+    var formatedValue = this.aService.convertDateToString(value);
+    this.CashCollectionReportByAccForm.value.IssueToDate = formatedValue;
+    this.storetDate = formatedValue;
+    console.log(this.CashCollectionReportByAccForm.value);
+    console.log(this.storetDate);
+  }
 }

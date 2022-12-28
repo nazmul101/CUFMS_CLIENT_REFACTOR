@@ -131,7 +131,7 @@ export class MutualAidServiceReportComponent implements OnInit {
     this.getGrid1InfoDetails();
   }
 
-  public getReportToken = () => {
+  public getReportToken = (type: any) => {
     if (this.selectedItem.length < 1) {
       this.toastr.warning('No A/c Type Selected!');
       return;
@@ -145,7 +145,11 @@ export class MutualAidServiceReportComponent implements OnInit {
       .pipe(takeUntil(this.destroy$))
       .subscribe(
         (x) => {
-          this.setIframe(x);
+          if (type === 'CRV') {
+            this.setIframeCRV(x);
+          } else {
+            this.setIframe(x);
+          }
           this.spinner.hide();
         },
         (err) => {
@@ -214,6 +218,17 @@ export class MutualAidServiceReportComponent implements OnInit {
 
     window.open(iFramePath, '_blank');
   };
+  private setIframeCRV = (x: any) => {
+    var iFramePath =
+      environment.reportUrl +
+      'id=' +
+      x.id +
+      '&token=' +
+      x.token +
+      '&type=crViewer';
+
+    window.open(iFramePath, '_blank');
+  };
 
   exitPage() {
     this.router.navigate(['accounting/']);
@@ -265,7 +280,6 @@ export class MutualAidServiceReportComponent implements OnInit {
     }
   }
 
-
   DateChange() {
     var fv = this.MutualAidServiceForm.value;
     var value = this.datepipe.transform(fv.IssueFromDate, 'dd-MM-yyyy');
@@ -274,17 +288,16 @@ export class MutualAidServiceReportComponent implements OnInit {
     this.storeADate = formatedValue;
   }
 
-
-   // Date change event
-   fromDateChange() {
+  // Date change event
+  fromDateChange() {
     var fv = this.MutualAidServiceForm.value;
     var value = this.datepipe.transform(fv.IssueFromDate1, 'dd-MM-yyyy');
     var formatedValue = this.aService.convertDateToString(value);
     this.MutualAidServiceForm.value.IssueFromDate1 = formatedValue;
     this.storefDate = formatedValue;
-    console.log("f date", this.storefDate)
+    console.log('f date', this.storefDate);
   }
-    toDateChange2() {
+  toDateChange2() {
     var fv = this.MutualAidServiceForm.value;
     var value = this.datepipe.transform(fv.IssueToDate1, 'dd-MM-yyyy');
     var formatedValue = this.aService.convertDateToString(value);

@@ -28,8 +28,7 @@ import { MemberDetailsCode } from 'src/app/interfaces/loan-info-report';
   styleUrls: ['./loan-time-allotment-report.component.css'],
 })
 export class LoanTimeAllotmentReportComponent implements OnInit, OnDestroy {
-  public inputHelpData: LoanReceivedReportInputHelp =
-    new LoanReceivedReportInputHelp();
+  public inputHelpData: LoanReceivedReportInputHelp = new LoanReceivedReportInputHelp();
   public accTypeClassData: AccClassDetails = new AccClassDetails();
   private destroy$: Subject<void> = new Subject<void>();
   private reportModel: ReportCommonModel = new ReportCommonModel();
@@ -155,8 +154,8 @@ export class LoanTimeAllotmentReportComponent implements OnInit, OnDestroy {
   }
 
   onChangeAccTypeCode(event: any) {
-    let AccTypeCodeId =
-      this.LoanTimeAllotmentForm.controls['AccTypeCode'].value;
+    let AccTypeCodeId = this.LoanTimeAllotmentForm.controls['AccTypeCode']
+      .value;
     console.log(AccTypeCodeId);
     if (AccTypeCodeId) {
       this.LoanTimeAllotmentForm.patchValue({
@@ -241,7 +240,7 @@ export class LoanTimeAllotmentReportComponent implements OnInit, OnDestroy {
     // end Member
   }
 
-  public getReportToken = () => {
+  public getReportToken = (type: any) => {
     let AccType = this.LoanTimeAllotmentForm.controls['AccType'].value;
     console.log(AccType);
     if (AccType == 0) {
@@ -256,7 +255,11 @@ export class LoanTimeAllotmentReportComponent implements OnInit, OnDestroy {
         .pipe(takeUntil(this.destroy$))
         .subscribe(
           (x) => {
-            this.setIframe(x);
+            if (type === 'CRV') {
+              this.setIframeCRV(x);
+            } else {
+              this.setIframe(x);
+            }
             this.spinner.hide();
           },
           (err) => {
@@ -267,6 +270,17 @@ export class LoanTimeAllotmentReportComponent implements OnInit, OnDestroy {
   };
   private setIframe = (x: any) => {
     var iFramePath = environment.reportUrl + 'id=' + x.id + '&token=' + x.token;
+
+    window.open(iFramePath, '_blank');
+  };
+  private setIframeCRV = (x: any) => {
+    var iFramePath =
+      environment.reportUrl +
+      'id=' +
+      x.id +
+      '&token=' +
+      x.token +
+      '&type=crViewer';
 
     window.open(iFramePath, '_blank');
   };

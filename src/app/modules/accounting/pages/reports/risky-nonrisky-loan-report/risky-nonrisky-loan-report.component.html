@@ -45,7 +45,9 @@
           formControlName="IsAllCollector"
         />
       </div>
-      <label class="col-md-3 col-form-label" for="IsAllCollectorCheckbox" >All -- Collector</label>
+      <label class="col-md-3 col-form-label" for="IsAllCollectorCheckbox"
+        >All -- Collector</label
+      >
       <!-- <label class="col-md-3 col-form-label">Collector :</label> -->
       <!-- (focusout)="onChangeAccTypeCode($event)" -->
       <div class="col-md-3">
@@ -57,7 +59,9 @@
           id="CollectorCode"
           formControlName="CollectorCode"
           name="CollectorCode"
-          [attr.disabled]="RiskyAndNonRiskyLoanForm.value.IsAllCollector ? '' : null"
+          [attr.disabled]="
+            RiskyAndNonRiskyLoanForm.value.IsAllCollector ? '' : null
+          "
         />
       </div>
 
@@ -93,7 +97,9 @@
           formControlName="IsAllGroup"
         />
       </div>
-      <label class="col-md-3 col-form-label" for="IsAllGroup" >All -- Group</label>
+      <label class="col-md-3 col-form-label" for="IsAllGroup"
+        >All -- Group</label
+      >
       <!-- <label class="col-md-3 col-form-label">Group :</label> -->
 
       <div class="col-md-3">
@@ -105,7 +111,9 @@
           id="GroupCode"
           formControlName="GroupCode"
           name="GroupCode"
-          [attr.disabled]="RiskyAndNonRiskyLoanForm.value.IsAllGroup ? '' : null"
+          [attr.disabled]="
+            RiskyAndNonRiskyLoanForm.value.IsAllGroup ? '' : null
+          "
         />
       </div>
       <div class="col-md-5">
@@ -139,7 +147,9 @@
           formControlName="rbtnExpiryDate"
         />
       </div>
-      <label class="col-md-3 col-form-label" for="rbtnExpiryDate0" >By ExpiryDate</label>
+      <label class="col-md-3 col-form-label" for="rbtnExpiryDate0"
+        >By ExpiryDate</label
+      >
 
       <div class="col-md-1">
         <input
@@ -150,7 +160,9 @@
           formControlName="rbtnExpiryDate"
         />
       </div>
-      <label class="col-md-3 col-form-label" for="rbtnExpiryDate1" >By BetweenTransaction</label>
+      <label class="col-md-3 col-form-label" for="rbtnExpiryDate1"
+        >By BetweenTransaction</label
+      >
     </div>
 
     <div class="form-group row">
@@ -164,7 +176,9 @@
           formControlName="rbWRisky"
         />
       </div>
-      <label class="col-md-3 col-form-label" for="rbWRisky0" >Without Risky Loan</label>
+      <label class="col-md-3 col-form-label" for="rbWRisky0"
+        >Without Risky Loan</label
+      >
 
       <div class="col-md-1">
         <input
@@ -175,7 +189,7 @@
           formControlName="rbWRisky"
         />
       </div>
-      <label class="col-md-3 col-form-label" for="rbWRisky1" >Risky Loan</label>
+      <label class="col-md-3 col-form-label" for="rbWRisky1">Risky Loan</label>
     </div>
 
     <div class="form-group row">
@@ -208,8 +222,19 @@
     </div>
 
     <div class="buttons">
-      <button type="button" class="btn btn-success" (click)="getReportToken()">
-        Preview/Print
+      <button
+        type="button"
+        class="btn btn-info ml-2"
+        (click)="getReportToken('CRV')"
+      >
+        Preview
+      </button>
+      <button
+        type="button"
+        class="btn btn-success ml-2"
+        (click)="getReportToken('PDF')"
+      >
+        Print
       </button>
     </div>
   </form>

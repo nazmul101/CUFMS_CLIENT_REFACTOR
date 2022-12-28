@@ -1,8 +1,5 @@
 <app-main-wrapper [module]="module">
-  <form
-    [formGroup]="LoanGurantorReportForm"
-    class="mx-auto border col-md-7"
-  >
+  <form [formGroup]="LoanGurantorReportForm" class="mx-auto border col-md-7">
     <p class="bg-dark title">Loan Surety Guarantor Report</p>
 
     <div class="form-group row">
@@ -103,7 +100,9 @@
           id="rbShare1"
           formControlName="rbShare"
         />
-        <label class="col-md-8 col-form-label" for="rbShare1" >Share Guarantor</label>
+        <label class="col-md-8 col-form-label" for="rbShare1"
+          >Share Guarantor</label
+        >
       </div>
 
       <div class="col-md-3">
@@ -114,7 +113,9 @@
           id="rbShare2"
           formControlName="rbShare"
         />
-        <label class="col-md-10 col-form-label" for="rbShare2" >Other AccGuarantor</label>
+        <label class="col-md-10 col-form-label" for="rbShare2"
+          >Other AccGuarantor</label
+        >
       </div>
     </div>
 
@@ -129,7 +130,9 @@
           id="rbGiven1"
           formControlName="rbGiven"
         />
-        <label class="col-md-10 col-form-label" for="rbGiven1" >Given Guarantor</label>
+        <label class="col-md-10 col-form-label" for="rbGiven1"
+          >Given Guarantor</label
+        >
       </div>
 
       <div class="col-md-3">
@@ -140,7 +143,9 @@
           id="rbGiven0"
           formControlName="rbGiven"
         />
-        <label class="col-md-10 col-form-label" for="rbGiven0" >Taken Guarantor</label>
+        <label class="col-md-10 col-form-label" for="rbGiven0"
+          >Taken Guarantor</label
+        >
       </div>
     </div>
 
@@ -176,10 +181,20 @@
   </div> -->
 
     <div class="buttons">
-      <button type="button" class="btn btn-success" (click)="getReportToken()">
-        Preview/Print
+      <button
+        type="button"
+        class="btn btn-info ml-2"
+        (click)="getReportToken('CRV')"
+      >
+        Preview
+      </button>
+      <button
+        type="button"
+        class="btn btn-success ml-2"
+        (click)="getReportToken('PDF')"
+      >
+        Print
       </button>
     </div>
   </form>
-
 </app-main-wrapper>

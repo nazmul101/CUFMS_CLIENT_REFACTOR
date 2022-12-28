@@ -34,13 +34,11 @@ import { LoanApproveAndRejectReportPageLoadModel } from '../../../models/loan-ap
   styleUrls: ['./loan-approved-and-rejected-report.component.css'],
 })
 export class LoanApprovedAndRejectedReportComponent implements OnInit {
-  public inputHelpData: LoanReceivedReportInputHelp =
-    new LoanReceivedReportInputHelp();
+  public inputHelpData: LoanReceivedReportInputHelp = new LoanReceivedReportInputHelp();
   UserData: UserInfo;
   public accTypeClassData: AccClassDetails = new AccClassDetails();
   private destroy$: Subject<void> = new Subject<void>();
-  public pageLoadModel: LoanApproveAndRejectReportPageLoadModel =
-    new LoanApproveAndRejectReportPageLoadModel();
+  public pageLoadModel: LoanApproveAndRejectReportPageLoadModel = new LoanApproveAndRejectReportPageLoadModel();
   private reportModel: ReportCommonModel = new ReportCommonModel();
   iFrameUrl: SafeResourceUrl;
   displayIFrame = false;
@@ -170,7 +168,7 @@ export class LoanApprovedAndRejectedReportComponent implements OnInit {
     }
   }
 
-  public getReportToken = () => {
+  public getReportToken = (type: any) => {
     this.spinner.show();
     this.setParameter();
     this.displayIFrame = true;
@@ -180,7 +178,11 @@ export class LoanApprovedAndRejectedReportComponent implements OnInit {
       .pipe(takeUntil(this.destroy$))
       .subscribe(
         (x) => {
-          this.setIframe(x);
+          if (type === 'CRV') {
+            this.setIframeCRV(x);
+          } else {
+            this.setIframe(x);
+          }
           this.spinner.hide();
         },
         (err) => {
@@ -238,6 +240,17 @@ export class LoanApprovedAndRejectedReportComponent implements OnInit {
 
   private setIframe = (x: any) => {
     var iFramePath = environment.reportUrl + 'id=' + x.id + '&token=' + x.token;
+
+    window.open(iFramePath, '_blank');
+  };
+  private setIframeCRV = (x: any) => {
+    var iFramePath =
+      environment.reportUrl +
+      'id=' +
+      x.id +
+      '&token=' +
+      x.token +
+      '&type=crViewer';
 
     window.open(iFramePath, '_blank');
   };

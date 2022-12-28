@@ -34,18 +34,15 @@ import { UserModule, UserInfo } from 'src/app/Models/Common.model';
   styleUrls: ['./member-personnal-ledger-detail-report.component.css'],
 })
 export class MemberPersonnalLedgerDetailReportComponent
-  implements OnInit, OnDestroy
-{
-  public inputHelpData: LoanReceivedReportInputHelp =
-    new LoanReceivedReportInputHelp();
+  implements OnInit, OnDestroy {
+  public inputHelpData: LoanReceivedReportInputHelp = new LoanReceivedReportInputHelp();
   public inputHelpAccNoDetails: AccNoDetails = new AccNoDetails();
   UserData: UserInfo;
   public accTypeClassData: AccClassDetails = new AccClassDetails();
   private destroy$: Subject<void> = new Subject<void>();
   private reportModel: ReportCommonModel = new ReportCommonModel();
   public MemberDetailsList: MemberDetailsCode = new MemberDetailsCode();
-  public MemberDetailsListByOldAcNo: MemberDetailsCodeByOldAcNo =
-    new MemberDetailsCodeByOldAcNo();
+  public MemberDetailsListByOldAcNo: MemberDetailsCodeByOldAcNo = new MemberDetailsCodeByOldAcNo();
   iFrameUrl: SafeResourceUrl;
   displayIFrame = false;
   storefDate: any;
@@ -388,8 +385,8 @@ export class MemberPersonnalLedgerDetailReportComponent
     this.allCheckedList = temp2;
   }
 
-  onMemNoEnterHandler(e: KeyboardEvent){
-    if ( e.keyCode != 13 ) return;
+  onMemNoEnterHandler(e: KeyboardEvent) {
+    if (e.keyCode != 13) return;
     this.onChangeMemNo(e);
     document.getElementById(`dateFormat`).focus();
   }
@@ -573,7 +570,7 @@ export class MemberPersonnalLedgerDetailReportComponent
     // logic for report names end
   }
 
-  public getReportToken = () => {
+  public getReportToken = (type: any) => {
     if (this.MemberPersonnalLedgerForm.invalid) {
       alert('Please fill all the required field!');
       return;
@@ -605,7 +602,11 @@ export class MemberPersonnalLedgerDetailReportComponent
       .pipe(takeUntil(this.destroy$))
       .subscribe(
         (x) => {
-          this.setIframe(x);
+          if (type === 'CRV') {
+            this.setIframeCRV(x);
+          } else {
+            this.setIframe(x);
+          }
           this.spinner.hide();
         },
         (err) => {
@@ -722,6 +723,18 @@ export class MemberPersonnalLedgerDetailReportComponent
 
   private setIframe = (x: any) => {
     var iFramePath = environment.reportUrl + 'id=' + x.id + '&token=' + x.token;
+
+    window.open(iFramePath, '_blank');
+  };
+
+  private setIframeCRV = (x: any) => {
+    var iFramePath =
+      environment.reportUrl +
+      'id=' +
+      x.id +
+      '&token=' +
+      x.token +
+      '&type=crViewer';
 
     window.open(iFramePath, '_blank');
   };

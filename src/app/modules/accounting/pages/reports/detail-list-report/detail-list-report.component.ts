@@ -138,7 +138,7 @@ export class DetailListReportComponent implements OnInit {
       });
   }
 
-  public getReportToken = () => {
+  public getReportToken = (type: any) => {
     if (this.selectedItem.length < 1) {
       alert('No A/c Type Selected!');
       return;
@@ -155,7 +155,11 @@ export class DetailListReportComponent implements OnInit {
       .pipe(takeUntil(this.destroy$))
       .subscribe(
         (x) => {
-          this.setIframe(x);
+          if (type === 'CRV') {
+            this.setIframeCRV(x);
+          } else {
+            this.setIframe(x);
+          }
           this.spinner.hide();
         },
         (err) => {
@@ -297,6 +301,17 @@ export class DetailListReportComponent implements OnInit {
 
   private setIframe = (x: any) => {
     var iFramePath = environment.reportUrl + 'id=' + x.id + '&token=' + x.token;
+
+    window.open(iFramePath, '_blank');
+  };
+  private setIframeCRV = (x: any) => {
+    var iFramePath =
+      environment.reportUrl +
+      'id=' +
+      x.id +
+      '&token=' +
+      x.token +
+      '&type=crViewer';
 
     window.open(iFramePath, '_blank');
   };

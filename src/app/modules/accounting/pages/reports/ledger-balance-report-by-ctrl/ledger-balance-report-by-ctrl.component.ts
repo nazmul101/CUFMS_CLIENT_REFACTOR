@@ -28,13 +28,11 @@ import { LedgerBalanceReportPageLoadModel } from '../../../models/ledger-balance
   styleUrls: ['./ledger-balance-report-by-ctrl.component.css'],
 })
 export class LedgerBalanceReportByCtrlComponent implements OnInit {
-  public inputHelpData: LoanReceivedReportInputHelp =
-    new LoanReceivedReportInputHelp();
+  public inputHelpData: LoanReceivedReportInputHelp = new LoanReceivedReportInputHelp();
   UserData: UserInfo;
   public accTypeClassData: AccClassDetails = new AccClassDetails();
   private destroy$: Subject<void> = new Subject<void>();
-  public pageLoadModel: LedgerBalanceReportPageLoadModel =
-    new LedgerBalanceReportPageLoadModel();
+  public pageLoadModel: LedgerBalanceReportPageLoadModel = new LedgerBalanceReportPageLoadModel();
   private reportModel: ReportCommonModel = new ReportCommonModel();
   iFrameUrl: SafeResourceUrl;
   displayIFrame = false;
@@ -94,8 +92,9 @@ export class LedgerBalanceReportByCtrlComponent implements OnInit {
     let selectedCode = this.pageLoadModel.AllReportHeadDropdown.find(
       (x) => x.Id == this.LedgerBalanceReportForm.value.AllReportHeadDdl
     );
-    this.ReportDDLValue =
-      this.LedgerBalanceReportForm.controls['AllReportHeadDdl'].value;
+    this.ReportDDLValue = this.LedgerBalanceReportForm.controls[
+      'AllReportHeadDdl'
+    ].value;
     this.ReportDDLName = selectedCode.Description;
     console.log('ReportDDL:', this.ReportDDLValue);
     console.log('ReportDDLName:', this.ReportDDLName);
@@ -125,7 +124,7 @@ export class LedgerBalanceReportByCtrlComponent implements OnInit {
     }
   }
 
-  public getReportToken = () => {
+  public getReportToken = (type: any) => {
     console.log('FinalCheck', this.ReportDDLValue);
     if (this.ReportDDLValue == null) {
       this.toastr.warning('Plase Select Report Head!');
@@ -140,7 +139,11 @@ export class LedgerBalanceReportByCtrlComponent implements OnInit {
       .pipe(takeUntil(this.destroy$))
       .subscribe(
         (x) => {
-          this.setIframe(x);
+          if (type === 'CRV') {
+            this.setIframeCRV(x);
+          } else {
+            this.setIframe(x);
+          }
           this.spinner.hide();
         },
         (err) => {
@@ -172,6 +175,17 @@ export class LedgerBalanceReportByCtrlComponent implements OnInit {
 
   private setIframe = (x: any) => {
     var iFramePath = environment.reportUrl + 'id=' + x.id + '&token=' + x.token;
+
+    window.open(iFramePath, '_blank');
+  };
+  private setIframeCRV = (x: any) => {
+    var iFramePath =
+      environment.reportUrl +
+      'id=' +
+      x.id +
+      '&token=' +
+      x.token +
+      '&type=crViewer';
 
     window.open(iFramePath, '_blank');
   };

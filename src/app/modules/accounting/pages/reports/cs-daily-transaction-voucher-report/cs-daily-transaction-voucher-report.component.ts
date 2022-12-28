@@ -34,8 +34,7 @@ import {
   styleUrls: ['./cs-daily-transaction-voucher-report.component.css'],
 })
 export class CsDailyTransactionVoucherReportComponent implements OnInit {
-  public inputHelpData: LoanReceivedReportInputHelp =
-    new LoanReceivedReportInputHelp();
+  public inputHelpData: LoanReceivedReportInputHelp = new LoanReceivedReportInputHelp();
   UserData: UserInfo;
   public accTypeClassData: AccClassDetails = new AccClassDetails();
   private destroy$: Subject<void> = new Subject<void>();
@@ -44,8 +43,7 @@ export class CsDailyTransactionVoucherReportComponent implements OnInit {
   public VoucherDetailsList: VoucherDetailsModel = new VoucherDetailsModel();
   iFrameUrl: SafeResourceUrl;
   displayIFrame = false;
-  GetInputHelpData: DailyCsTransactionVchPageLoadModel =
-    new DailyCsTransactionVchPageLoadModel();
+  GetInputHelpData: DailyCsTransactionVchPageLoadModel = new DailyCsTransactionVchPageLoadModel();
   VoucherInfoData: VoucherInfoModel = new VoucherInfoModel();
   CSTransactionVchForm: FormGroup;
 
@@ -57,8 +55,9 @@ export class CsDailyTransactionVoucherReportComponent implements OnInit {
   ddlValue: any;
   glCashCode: any;
   vchNo: any;
-  ReportDDLValue:any;
-  ReportDDLName:any;
+  ReportDDLValue: any;
+  ReportDDLName: any;
+  boolFlag: Boolean = true;
 
   constructor(
     private spinner: NgxSpinnerService,
@@ -109,7 +108,7 @@ export class CsDailyTransactionVoucherReportComponent implements OnInit {
     return [day, mnth, date.getFullYear()].join('/');
   }
 
-  onChangeVchNo(): any {
+  async onChangeVchNo() {
     this.processDate = this.CSTransactionVchForm.controls['ProcessDate'].value;
     this.processDate =
       typeof this.CSTransactionVchForm.value.ProcessDate == 'string'
@@ -120,8 +119,9 @@ export class CsDailyTransactionVoucherReportComponent implements OnInit {
         ? this.CSTransactionVchForm.value.ProcessDate
         : this.convertDateToString(this.CSTransactionVchForm.value.ProcessDate);
     console.log('ApplicationDate:', this.applicationDate);
-    this.ddlValue =
-      this.CSTransactionVchForm.controls['ChangeFuntionType'].value;
+    this.ddlValue = this.CSTransactionVchForm.controls[
+      'ChangeFuntionType'
+    ].value;
     console.log('ddlValue:', this.ddlValue);
     if (this.ddlValue != '99') {
       if (this.ddlValue == '1') {
@@ -164,10 +164,11 @@ export class CsDailyTransactionVoucherReportComponent implements OnInit {
     };
 
     this.spinner.show();
-    this.dailyCsTransactionVoucherService
+    await this.dailyCsTransactionVoucherService
       .GetVchInfo(vchInfoModel)
-      .pipe(first())
-      .subscribe(
+      .pipe(takeUntil(this.destroy$))
+      .toPromise()
+      .then(
         (x: any) => {
           this.spinner.hide();
           this.VoucherInfoData = x;
@@ -176,23 +177,30 @@ export class CsDailyTransactionVoucherReportComponent implements OnInit {
           if (this.ddlValue == '99') {
             if (this.VoucherInfoData.VchNo == null) {
               alert('Voucher Is not Available!!!');
-              return false;
-            } else {
-              this.setParameter();
+              this.boolFlag = true;
               return true;
+            } else {
+              this.boolFlag = false;
+              this.setParameter();
+
+              return false;
             }
           } else {
             if (!this.VoucherInfoData.Success) {
               alert('Data Is Not Available To Print!!!');
-              return false;
+              this.boolFlag = true;
+              return true;
             } else {
               this.setParameter();
-              return true;
+              this.boolFlag = false;
+              return false;
             }
           }
         },
         (err) => {
           this.spinner.hide();
+          //this.boolFlag = true;
+          return true;
         }
       );
   }
@@ -200,9 +208,13 @@ export class CsDailyTransactionVoucherReportComponent implements OnInit {
   //OnchangeFuntionType
 
   onChangeFunctionType() {
-    let selectedCode = this.GetInputHelpData.AllFunctionTypeDropDown.find(x=> x.Id == this.CSTransactionVchForm.value.ChangeFuntionType);
-    this.ReportDDLValue=this.CSTransactionVchForm.controls['ChangeFuntionType'].value;
-    this.ReportDDLName=selectedCode.Description;
+    let selectedCode = this.GetInputHelpData.AllFunctionTypeDropDown.find(
+      (x) => x.Id == this.CSTransactionVchForm.value.ChangeFuntionType
+    );
+    this.ReportDDLValue = this.CSTransactionVchForm.controls[
+      'ChangeFuntionType'
+    ].value;
+    this.ReportDDLName = selectedCode.Description;
     if (this.CSTransactionVchForm.value.ChangeFuntionType == '99') {
       this.showVoucherNo = true;
     } else {
@@ -300,7 +312,7 @@ export class CsDailyTransactionVoucherReportComponent implements OnInit {
       new ReportKeyValue('memName', this.VoucherInfoData.MemName)
     );
     this.reportModel.Values.push(
-      new ReportKeyValue('funTitle',this.ReportDDLName)
+      new ReportKeyValue('funTitle', this.ReportDDLName)
     );
     this.reportModel.Values.push(
       new ReportKeyValue('trnTypeTitle', this.VoucherInfoData.TrnTypeTitle)
@@ -335,7 +347,7 @@ export class CsDailyTransactionVoucherReportComponent implements OnInit {
     this.reportModel.Values.push(new ReportKeyValue('ddlValue', this.ddlValue));
   }
 
-  public getReportToken = () => {
+  public getReportToken = (type: any) => {
     let vchNo = this.CSTransactionVchForm.controls['VoucherNo'].value;
     console.log(vchNo);
     console.log('DDLLLLL:', this.ddlValue);
@@ -351,34 +363,49 @@ export class CsDailyTransactionVoucherReportComponent implements OnInit {
       }
     }
 
-    //this.onChangeVchNo();
-    if (this.onChangeVchNo())
-    {
+    this.onChangeVchNo();
+    //this.boolFlag = false;
+    if (this.boolFlag) {
+      console.log('Voucher validation returned true');
       return;
-    } 
-    else{
-    this.spinner.show();
-    this.displayIFrame = true;
-    console.log(this.reportModel);
-    this.aService
-      .getReportToken(this.reportModel)
-      .pipe(takeUntil(this.destroy$))
-      .subscribe(
-        (x) => {
-          this.setIframe(x);
-          this.spinner.hide();
-        },
-        (err) => {
-          this.spinner.hide();
-        }
-      );
-
+    } else {
+      console.log('Voucher validation returned false');
+      this.spinner.show();
+      this.setParameter();
+      this.displayIFrame = true;
+      console.log(this.reportModel);
+      this.aService
+        .getReportToken(this.reportModel)
+        .pipe(takeUntil(this.destroy$))
+        .subscribe(
+          (x) => {
+            if (type === 'CRV') {
+              this.setIframeCRV(x);
+            } else {
+              this.setIframe(x);
+            }
+            this.spinner.hide();
+          },
+          (err) => {
+            this.spinner.hide();
+          }
+        );
     }
-
   };
 
   private setIframe = (x: any) => {
     var iFramePath = environment.reportUrl + 'id=' + x.id + '&token=' + x.token;
+
+    window.open(iFramePath, '_blank');
+  };
+  private setIframeCRV = (x: any) => {
+    var iFramePath =
+      environment.reportUrl +
+      'id=' +
+      x.id +
+      '&token=' +
+      x.token +
+      '&type=crViewer';
 
     window.open(iFramePath, '_blank');
   };

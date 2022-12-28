@@ -37,8 +37,7 @@ export class RiskyNonriskyLoanReportComponent implements OnInit, OnDestroy {
 
   RiskyAndNonRiskyLoanForm: FormGroup;
 
-  public inputHelpData: LoanReceivedReportInputHelp =
-    new LoanReceivedReportInputHelp();
+  public inputHelpData: LoanReceivedReportInputHelp = new LoanReceivedReportInputHelp();
   private destroy$: Subject<void> = new Subject<void>();
   private reportModel: ReportCommonModel = new ReportCommonModel();
 
@@ -191,8 +190,9 @@ export class RiskyNonriskyLoanReportComponent implements OnInit, OnDestroy {
     }
   }
   onChangeCollectorCode(event: any) {
-    let CollectorCodeId =
-      this.RiskyAndNonRiskyLoanForm.controls['CollectorCode'].value;
+    let CollectorCodeId = this.RiskyAndNonRiskyLoanForm.controls[
+      'CollectorCode'
+    ].value;
     console.log(CollectorCodeId);
     if (CollectorCodeId) {
       this.RiskyAndNonRiskyLoanForm.patchValue({
@@ -204,8 +204,8 @@ export class RiskyNonriskyLoanReportComponent implements OnInit, OnDestroy {
     }
   }
   onChangeAccTypeCode(event: any) {
-    let AccTypeCodeId =
-      this.RiskyAndNonRiskyLoanForm.controls['AccTypeCode'].value;
+    let AccTypeCodeId = this.RiskyAndNonRiskyLoanForm.controls['AccTypeCode']
+      .value;
     console.log(AccTypeCodeId);
     if (AccTypeCodeId) {
       this.RiskyAndNonRiskyLoanForm.patchValue({
@@ -313,7 +313,7 @@ export class RiskyNonriskyLoanReportComponent implements OnInit, OnDestroy {
     );
   }
 
-  public getReportToken = () => {
+  public getReportToken = (type: any) => {
     let AccType = this.RiskyAndNonRiskyLoanForm.controls['AccType'].value;
     console.log(AccType);
     if (AccType == 0) {
@@ -343,7 +343,11 @@ export class RiskyNonriskyLoanReportComponent implements OnInit, OnDestroy {
         .pipe(takeUntil(this.destroy$))
         .subscribe(
           (x) => {
-            this.setIframe(x);
+            if (type === 'CRV') {
+              this.setIframeCRV(x);
+            } else {
+              this.setIframe(x);
+            }
             this.spinner.hide();
           },
           (err) => {
@@ -355,6 +359,18 @@ export class RiskyNonriskyLoanReportComponent implements OnInit, OnDestroy {
 
   private setIframe = (x: any) => {
     var iFramePath = environment.reportUrl + 'id=' + x.id + '&token=' + x.token;
+
+    window.open(iFramePath, '_blank');
+  };
+
+  private setIframeCRV = (x: any) => {
+    var iFramePath =
+      environment.reportUrl +
+      'id=' +
+      x.id +
+      '&token=' +
+      x.token +
+      '&type=crViewer';
 
     window.open(iFramePath, '_blank');
   };

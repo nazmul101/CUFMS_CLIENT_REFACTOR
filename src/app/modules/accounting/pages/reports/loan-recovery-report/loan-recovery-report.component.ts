@@ -53,14 +53,13 @@ export class LoanRecoveryReportComponent implements OnInit {
   isCollectorDisable: boolean = true;
   isGroupDisable: boolean = true;
   LoanRecoveryForm: FormGroup;
-  selectedMonth:any;
-  selectedYear:any;
-  processDate:any;
-  monthDdl:any;
-  yearDdl:any;
-  storefDate:any;
-  storetDate:any;
-
+  selectedMonth: any;
+  selectedYear: any;
+  processDate: any;
+  monthDdl: any;
+  yearDdl: any;
+  storefDate: any;
+  storetDate: any;
 
   constructor(
     private spinner: NgxSpinnerService,
@@ -142,26 +141,29 @@ export class LoanRecoveryReportComponent implements OnInit {
         this.pageLoadModel = data;
         console.log('All Data:', this.pageLoadModel);
 
+        this.selectedMonth = data.AllMonthDropdown;
+        this.selectedYear = data.AllYearDropdown;
 
-        this.selectedMonth=data.AllMonthDropdown;
-        this.selectedYear=data.AllYearDropdown;
-    
-        this.processDate=this.pageLoadModel.ProcessDate;
-        let month=this.processDate[3]+''+this.processDate[4];
-        let year=this.processDate[6]+''+this.processDate[7]+''+this.processDate[8]+''+this.processDate[9];
-        console.log("Month",month);
-    
-    
-        this.monthDdl = this.selectedMonth.find(x=>x.Id==month);
-        this.yearDdl = this.selectedYear.find(x=>x.Id==year);
-    
-    
-        console.log("SelectedMonth:",this.monthDdl.Description);
-        console.log("SelectedMonth:",this.monthDdl.Id);
-        console.log("SelectedMonth:",this.yearDdl.Id);
+        this.processDate = this.pageLoadModel.ProcessDate;
+        let month = this.processDate[3] + '' + this.processDate[4];
+        let year =
+          this.processDate[6] +
+          '' +
+          this.processDate[7] +
+          '' +
+          this.processDate[8] +
+          '' +
+          this.processDate[9];
+        console.log('Month', month);
+
+        this.monthDdl = this.selectedMonth.find((x) => x.Id == month);
+        this.yearDdl = this.selectedYear.find((x) => x.Id == year);
+
+        console.log('SelectedMonth:', this.monthDdl.Description);
+        console.log('SelectedMonth:', this.monthDdl.Id);
+        console.log('SelectedMonth:', this.yearDdl.Id);
         this.LoanRecoveryForm.controls['MonthDdl'].setValue(this.monthDdl.Id);
         this.LoanRecoveryForm.controls['YearDdl'].setValue(this.yearDdl.Id);
-
       });
   }
   public CollectorDDlChb() {
@@ -209,7 +211,7 @@ export class LoanRecoveryReportComponent implements OnInit {
     );
   }
 
-  public getReportToken = () => {
+  public getReportToken = (type: any) => {
     if (this.LoanRecoveryForm.controls['AllAccDdl'].value == '0') {
       alert('Please Select Account Type!');
       return;
@@ -234,7 +236,11 @@ export class LoanRecoveryReportComponent implements OnInit {
       .pipe(takeUntil(this.destroy$))
       .subscribe(
         (x) => {
-          this.setIframe(x);
+          if (type === 'CRV') {
+            this.setIframeCRV(x);
+          } else {
+            this.setIframe(x);
+          }
           this.spinner.hide();
         },
         (err) => {
@@ -320,7 +326,9 @@ export class LoanRecoveryReportComponent implements OnInit {
       new ReportKeyValue('MonthDdl', fValue.MonthDdl.toString())
     );
 
-    this.reportModel.Values.push(new ReportKeyValue('YearDdl', fValue.YearDdl.toString()));
+    this.reportModel.Values.push(
+      new ReportKeyValue('YearDdl', fValue.YearDdl.toString())
+    );
 
     this.reportModel.Values.push(
       new ReportKeyValue('chbOldAccNoWise', fValue.chbOldAccNoWise)
@@ -334,51 +342,36 @@ export class LoanRecoveryReportComponent implements OnInit {
 
     if (this.accTypeClassData.AccTypeClass == 1) {
       console.log('This is AccTypeMode 1 ');
-      if(fValue.LangModeRb==0)
-      {
+      if (fValue.LangModeRb == 0) {
         this.reportModel.ReportName = 'CCULB_rptCSDailyLoanRecoveryReportE';
-      }
-      else
-      {
+      } else {
         this.reportModel.ReportName = 'rptCSDailyLoanRecoveryReport';
       }
-    
     }
     if (this.accTypeClassData.AccTypeClass == 2) {
       console.log('This is AccTypeMode 2 ');
-      if(fValue.LangModeRb==0)
-      {
+      if (fValue.LangModeRb == 0) {
         this.reportModel.ReportName = 'CCULB_rptCSWeeklyLoanRecoveryReportE';
-      }
-      else
-      {
+      } else {
         this.reportModel.ReportName = 'rptCSWeeklyLoanRecoveryReport';
       }
-   
     }
     if (this.accTypeClassData.AccTypeClass == 3) {
-      console.log('This is AccTypeMode 3 and oldAccNoWise--->',fValue.chbOldAccNoWise);
-      if( fValue.LangModeRb==0 && fValue.chbOldAccNoWise)
-      {
-        this.reportModel.ReportName ='CCULB_rptCSMonthlyLoanRecoveryReportE_ByOldAcc';
+      console.log(
+        'This is AccTypeMode 3 and oldAccNoWise--->',
+        fValue.chbOldAccNoWise
+      );
+      if (fValue.LangModeRb == 0 && fValue.chbOldAccNoWise) {
+        this.reportModel.ReportName =
+          'CCULB_rptCSMonthlyLoanRecoveryReportE_ByOldAcc';
+      } else if (fValue.LangModeRb == 0 && !fValue.chbOldAccNoWise) {
+        this.reportModel.ReportName = 'CCULB_rptCSMonthlyLoanRecoveryReportE';
+      } else if (fValue.LangModeRb == 1 && fValue.chbOldAccNoWise) {
+        this.reportModel.ReportName = 'rptCSMonthlyLoanRecoveryReport_ByOldAcc';
+      } else if (fValue.LangModeRb == 1 && !fValue.chbOldAccNoWise) {
+        this.reportModel.ReportName = 'rptCSMonthlyLoanRecoveryReport';
       }
-      else if( fValue.LangModeRb==0 && !fValue.chbOldAccNoWise)
-      {
-        this.reportModel.ReportName ='CCULB_rptCSMonthlyLoanRecoveryReportE';
-        
-      }
-      else if(fValue.LangModeRb==1 && fValue.chbOldAccNoWise)
-      {
-        this.reportModel.ReportName ='rptCSMonthlyLoanRecoveryReport_ByOldAcc';
-      }
-
-      else if(fValue.LangModeRb==1 && !fValue.chbOldAccNoWise)
-      {
-        this.reportModel.ReportName ='rptCSMonthlyLoanRecoveryReport';
-      }  
-    
-    } 
-
+    }
 
     console.log(this.reportModel.Values);
   }
@@ -388,7 +381,17 @@ export class LoanRecoveryReportComponent implements OnInit {
 
     window.open(iFramePath, '_blank');
   };
+  private setIframeCRV = (x: any) => {
+    var iFramePath =
+      environment.reportUrl +
+      'id=' +
+      x.id +
+      '&token=' +
+      x.token +
+      '&type=crViewer';
 
+    window.open(iFramePath, '_blank');
+  };
   exitPage() {
     this.router.navigate(['accounting/']);
   }
@@ -415,11 +418,8 @@ export class LoanRecoveryReportComponent implements OnInit {
     //end get acctype Mode
   }
 
-
-
-
-   // Date change event
-   applicationDateChange() {
+  // Date change event
+  applicationDateChange() {
     var fv = this.LoanRecoveryForm.value;
     var value = this.datepipe.transform(fv.IssueFromDate, 'dd-MM-yyyy');
     var formatedValue = this.aService.convertDateToString(value);
@@ -437,5 +437,4 @@ export class LoanRecoveryReportComponent implements OnInit {
     console.log(this.LoanRecoveryForm.value);
     console.log(this.storetDate);
   }
-
 }

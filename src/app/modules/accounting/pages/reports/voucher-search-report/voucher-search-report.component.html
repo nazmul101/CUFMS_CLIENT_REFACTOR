@@ -13,7 +13,9 @@
         />
       </div>
 
-      <label class="col-md-3 col-form-label" for="CustomerServiceRb0" >Customer Service</label>
+      <label class="col-md-3 col-form-label" for="CustomerServiceRb0"
+        >Customer Service</label
+      >
 
       <div class="col-md-1">
         <input
@@ -25,7 +27,9 @@
         />
       </div>
 
-      <label class="col-md-3 col-form-label" for="CustomerServiceRb1" >General Ledger</label>
+      <label class="col-md-3 col-form-label" for="CustomerServiceRb1"
+        >General Ledger</label
+      >
     </div>
 
     <div class="form-row">
@@ -74,10 +78,24 @@
 
     <div class="col-md-8 mx-auto mt-2">
       <div class="buttons">
-        <button type="button" class="btn btn-success" (click)="printButtonClick()">
+        <!-- <button type="button" class="btn btn-success" (click)="printButtonClick()">
+          Print
+        </button> -->
+
+        <button
+          type="button"
+          class="btn btn-info ml-2"
+          (click)="getReportToken('CRV')"
+        >
+          Preview
+        </button>
+        <button
+          type="button"
+          class="btn btn-success ml-2"
+          (click)="getReportToken('PDF')"
+        >
           Print
         </button>
-        
       </div>
     </div>
   </form>

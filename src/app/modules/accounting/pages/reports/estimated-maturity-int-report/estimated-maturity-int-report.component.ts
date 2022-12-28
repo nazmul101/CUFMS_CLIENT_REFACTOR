@@ -362,7 +362,7 @@ GroupColShow()
     }
   }
 
-  public getReportToken = () => {
+  public getReportToken = (type:any) => {
     let AccType = this.EstimatedInterestForm.controls['AccType'].value;
     console.log(AccType);
     if (AccType == 0) {
@@ -377,7 +377,11 @@ GroupColShow()
         .pipe(takeUntil(this.destroy$))
         .subscribe(
           (x) => {
-            this.setIframe(x);
+            if (type === 'CRV') {
+              this.setIframeCRV(x);
+            } else {
+              this.setIframe(x);
+            }
             this.spinner.hide();
           },
           (err) => {
@@ -391,4 +395,15 @@ GroupColShow()
 
     window.open(iFramePath,"_blank");
   }
+  private setIframeCRV = (x: any) => {
+    var iFramePath =
+      environment.reportUrl +
+      'id=' +
+      x.id +
+      '&token=' +
+      x.token +
+      '&type=crViewer';
+
+    window.open(iFramePath, '_blank');
+  };
 }

@@ -18,7 +18,9 @@
         />
       </div>
       <!-- style="margin-left: 0.6rem" -->
-      <label class="col-md-3 col-form-label" for="IsAllAccTypeCheckbox" >All - Account Type</label>
+      <label class="col-md-3 col-form-label" for="IsAllAccTypeCheckbox"
+        >All - Account Type</label
+      >
       <div class="col-md-3">
         <input
           appOnlyNumber
@@ -29,7 +31,9 @@
           id="CodeNumber"
           formControlName="AccTypeCode"
           name="CodeNumber"
-          [attr.disabled]="AccountTransferListForm.value.IsAllAccType ? '' : null"
+          [attr.disabled]="
+            AccountTransferListForm.value.IsAllAccType ? '' : null
+          "
         />
       </div>
 
@@ -83,8 +87,19 @@
     </div>
 
     <div class="buttons">
-      <button type="button" class="btn btn-success" (click)="getReportToken()">
-        Preview/Print
+      <button
+        type="button"
+        class="btn btn-info ml-2"
+        (click)="getReportToken('CRV')"
+      >
+        Preview
+      </button>
+      <button
+        type="button"
+        class="btn btn-success ml-2"
+        (click)="getReportToken('PDF')"
+      >
+        Print
       </button>
     </div>
   </form>

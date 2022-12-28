@@ -98,7 +98,7 @@ export class VoucherSearchReportComponent implements OnInit, OnDestroy {
     var fv = this.VoucherReportForm.value;
     var dataD = this.VoucherReportForm.value.VoucherDate.toString();
     console.log(dataD.length);
-    console.log("ButtonValue:",this.VoucherReportForm.value.CustomerServiceRb)
+    console.log('ButtonValue:', this.VoucherReportForm.value.CustomerServiceRb);
     if (dataD.length > 10) {
       var value = this.datepipe.transform(fv.VoucherDate, 'dd-MM-yyyy');
       this.VoucherReportForm.value.VoucherDate = this.voucherService.convertDateToString(
@@ -107,7 +107,7 @@ export class VoucherSearchReportComponent implements OnInit, OnDestroy {
       console.log(this.voucherService.convertDateToString(value));
       dataD = this.voucherService.convertDateToString(value);
     }
-    console.log("DateCheck:",dataD)
+    console.log('DateCheck:', dataD);
     this.voucherService
       .VoucherSearchButton(
         dataD,
@@ -153,7 +153,7 @@ export class VoucherSearchReportComponent implements OnInit, OnDestroy {
   //       this.spinner.hide();
   //     })
   //   }
-  public getReportToken = () => {
+  public getReportToken = (type: any) => {
     this.spinner.show();
     this.setParameter();
     this.displayIFrame = true;
@@ -163,7 +163,11 @@ export class VoucherSearchReportComponent implements OnInit, OnDestroy {
       .pipe(takeUntil(this.destroy$))
       .subscribe(
         (x) => {
-          this.setIframe(x);
+          if (type === 'CRV') {
+            this.setIframeCRV(x);
+          } else {
+            this.setIframe(x);
+          }
           this.spinner.hide();
         },
         (err) => {
@@ -195,10 +199,22 @@ export class VoucherSearchReportComponent implements OnInit, OnDestroy {
     window.open(iFramePath, '_blank');
   };
 
-  printButtonClick() {
-    this.getReportToken();
-    this.displayIFrame = true;
-  }
+  private setIframeCRV = (x: any) => {
+    var iFramePath =
+      environment.reportUrl +
+      'id=' +
+      x.id +
+      '&token=' +
+      x.token +
+      '&type=crViewer';
+
+    window.open(iFramePath, '_blank');
+  };
+
+  // printButtonClick() {
+  //   this.getReportToken();
+  //   this.displayIFrame = true;
+  // }
 
   applicationDateChange() {
     var fv = this.VoucherReportForm.value;

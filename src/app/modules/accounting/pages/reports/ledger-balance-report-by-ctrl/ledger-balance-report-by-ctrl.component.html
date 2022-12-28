@@ -36,7 +36,7 @@
           (change)="ChbForGroupCode()"
         />
       </div>
-      <label class="col-md-3 col-form-label" for="GroupChb" >All Group </label>
+      <label class="col-md-3 col-form-label" for="GroupChb">All Group </label>
       <div class="col-md-2">
         <input
           appOnlyNumber
@@ -85,7 +85,20 @@
     </div>
 
     <div class="buttons">
-      <button type="button" class="btn btn-success" (click)="getReportToken()">Print</button>
+      <button
+        type="button"
+        class="btn btn-info ml-2"
+        (click)="getReportToken('CRV')"
+      >
+        Preview
+      </button>
+      <button
+        type="button"
+        class="btn btn-success ml-2"
+        (click)="getReportToken('PDF')"
+      >
+        Print
+      </button>
     </div>
   </form>
 </app-accounting-wrapper>

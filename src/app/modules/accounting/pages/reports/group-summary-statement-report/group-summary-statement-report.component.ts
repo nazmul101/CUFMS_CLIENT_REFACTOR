@@ -107,7 +107,7 @@ export class GroupSummaryStatementReportComponent implements OnInit, OnDestroy {
       MemName: new FormControl(''),
       AccStatus: new FormControl('1'),
       AccType: new FormControl('0'),
-      AccTypeCode:new FormControl('0'),
+      AccTypeCode: new FormControl('0'),
       // IsActiveAcc: new FormControl(true),
       // rbAccount: new FormControl('1'),
     });
@@ -119,7 +119,7 @@ export class GroupSummaryStatementReportComponent implements OnInit, OnDestroy {
       .getInputHelp()
       .pipe(takeUntil(this.destroy$))
       .subscribe((data) => {
-        console.log("Dataaaaqa====>",data)
+        console.log('Dataaaaqa====>', data);
         this.inputHelpData = data;
         console.log(this.inputHelpData);
         if (this.inputHelpData.ctrlOldAccNo == '1') {
@@ -135,26 +135,26 @@ export class GroupSummaryStatementReportComponent implements OnInit, OnDestroy {
     document.getElementById(`MemNo`).focus();
   }
 
-  onEnterAccTypeHandler(e: KeyboardEvent){
+  onEnterAccTypeHandler(e: KeyboardEvent) {
     if (e.keyCode != 13) return;
     document.getElementById(`OldAcNo`).focus();
   }
 
-  onAccTypeChange(event:any){
-    let selectedItem = this.accTypeData.find(x=>x.Id==event.target.value);
-    
-    if(!selectedItem){
+  onAccTypeChange(event: any) {
+    let selectedItem = this.accTypeData.find((x) => x.Id == event.target.value);
+
+    if (!selectedItem) {
       alert('Invalid Account Type');
       this.GroupSummaryStatementForm.controls['AccType'].setValue('0');
       document.getElementById(`AccType`).focus();
       return;
-    }
-    else{
-      console.log("Selectedd===>",selectedItem)
-      this.GroupSummaryStatementForm.controls['AccTypeCode'].setValue(selectedItem.Id);
+    } else {
+      console.log('Selectedd===>', selectedItem);
+      this.GroupSummaryStatementForm.controls['AccTypeCode'].setValue(
+        selectedItem.Id
+      );
       document.getElementById(`OldAcNo`).focus();
     }
-
   }
 
   onChangeOldAcNo(event: any) {
@@ -171,7 +171,7 @@ export class GroupSummaryStatementReportComponent implements OnInit, OnDestroy {
         .subscribe(
           (x: any) => {
             this.spinner.hide();
-            if(x.data!=-1){
+            if (x.data != -1) {
               this.GroupSummaryStatementForm.controls['MemNo'].setValue(x.data);
               this.onChangeMemNoByOld();
             }
@@ -202,7 +202,7 @@ export class GroupSummaryStatementReportComponent implements OnInit, OnDestroy {
             // invalid memberno
             if (this.MemberDetailsList.MemberNo == 0) {
               alert('Invalid Member No!');
-              this.GroupSummaryStatementForm.controls['MemNo'].setValue(" ");
+              this.GroupSummaryStatementForm.controls['MemNo'].setValue(' ');
             }
             if (this.MemberDetailsList.MemberName) {
               this.GroupSummaryStatementForm.patchValue({
@@ -275,7 +275,7 @@ export class GroupSummaryStatementReportComponent implements OnInit, OnDestroy {
     );
   }
 
-  public getReportToken = () => {
+  public getReportToken = (type: any) => {
     let memNo = this.GroupSummaryStatementForm.controls['MemNo'].value;
     console.log(memNo);
     if (memNo == '') {
@@ -290,7 +290,11 @@ export class GroupSummaryStatementReportComponent implements OnInit, OnDestroy {
         .pipe(takeUntil(this.destroy$))
         .subscribe(
           (x) => {
-            this.setIframe(x);
+            if (type === 'CRV') {
+              this.setIframeCRV(x);
+            } else {
+              this.setIframe(x);
+            }
             this.spinner.hide();
           },
           (err) => {
@@ -302,6 +306,17 @@ export class GroupSummaryStatementReportComponent implements OnInit, OnDestroy {
 
   private setIframe = (x: any) => {
     var iFramePath = environment.reportUrl + 'id=' + x.id + '&token=' + x.token;
+
+    window.open(iFramePath, '_blank');
+  };
+  private setIframeCRV = (x: any) => {
+    var iFramePath =
+      environment.reportUrl +
+      'id=' +
+      x.id +
+      '&token=' +
+      x.token +
+      '&type=crViewer';
 
     window.open(iFramePath, '_blank');
   };
