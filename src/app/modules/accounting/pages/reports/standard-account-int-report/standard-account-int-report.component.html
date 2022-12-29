@@ -82,19 +82,35 @@
     <div class="buttons">
       <button
         type="button"
-        class="btn btn-primary"
+        class="btn btn-info"
         id="btn1"
-        (click)="getReportToken2()"
+        (click)="getReportToken2('CRV')"
       >
         View - Summary
       </button>
       <button
         type="button"
-        class="btn btn-success ml-2"
+        class="btn btn-success"
+        id="btn1"
+        (click)="getReportToken2('PDF')"
+      >
+        Print - Summary
+      </button>
+      <button
+        type="button"
+        class="btn btn-info ml-2"
         id="btn2"
-        (click)="getReportToken()"
+        (click)="getReportToken('CRV')"
       >
         View - Detail
+      </button>
+      <button
+        type="button"
+        class="btn btn-success ml-2"
+        id="btn2"
+        (click)="getReportToken('PDF')"
+      >
+        Print - Detail
       </button>
     </div>
   </form>

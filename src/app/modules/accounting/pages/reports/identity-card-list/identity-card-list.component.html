@@ -12,7 +12,9 @@
           formControlName="rbReportName"
           (click)="AllMemberRb()"
         />
-        <label class="col-md-8 col-form-label" for="rbReportName1" >All Member</label>
+        <label class="col-md-8 col-form-label" for="rbReportName1"
+          >All Member</label
+        >
       </div>
     </div>
 
@@ -58,7 +60,7 @@
           id="QrCode1"
           formControlName="QrCode1"
           name="QrCode1"
-          (focusout)="memberNoCheck($event,1)"
+          (focusout)="memberNoCheck($event, 1)"
         />
       </div>
       <div class="col-md-3">
@@ -68,7 +70,7 @@
           id="QrCode2"
           formControlName="QrCode2"
           name="QrCode2"
-          (focusout)="memberNoCheck($event,2)"
+          (focusout)="memberNoCheck($event, 2)"
         />
       </div>
       <div class="col-md-3">
@@ -78,7 +80,7 @@
           id="QrCode3"
           formControlName="QrCode3"
           name="QrCode3"
-          (focusout)="memberNoCheck($event,3)"
+          (focusout)="memberNoCheck($event, 3)"
         />
       </div>
       <div class="col-md-3">
@@ -88,7 +90,7 @@
           id="QrCode4"
           formControlName="QrCode4"
           name="QrCode4"
-          (focusout)="memberNoCheck($event,4)"
+          (focusout)="memberNoCheck($event, 4)"
         />
       </div>
     </div>
@@ -101,7 +103,7 @@
           id="QrCode5"
           formControlName="QrCode5"
           name="QrCode5"
-          (focusout)="memberNoCheck($event,5)"
+          (focusout)="memberNoCheck($event, 5)"
         />
       </div>
       <div class="col-md-3">
@@ -111,7 +113,7 @@
           id="QrCode6"
           formControlName="QrCode6"
           name="QrCode6"
-          (focusout)="memberNoCheck($event,6)"
+          (focusout)="memberNoCheck($event, 6)"
         />
       </div>
       <div class="col-md-3">
@@ -121,7 +123,7 @@
           id="QrCode7"
           formControlName="QrCode7"
           name="QrCode7"
-          (focusout)="memberNoCheck($event,7)"
+          (focusout)="memberNoCheck($event, 7)"
         />
       </div>
       <div class="col-md-3">
@@ -131,7 +133,7 @@
           id="QrCode8"
           formControlName="QrCode8"
           name="QrCode8"
-          (focusout)="memberNoCheck($event,8)"
+          (focusout)="memberNoCheck($event, 8)"
         />
       </div>
     </div>
@@ -163,8 +165,21 @@
         />
       </div>
     </div>
-    <div class="buttons mb-2">
-      <button type="button" class="btn btn-success" (click)="getReportToken()">Print</button>
+    <div class="buttons">
+      <button
+        type="button"
+        class="btn btn-info ml-2"
+        (click)="getReportToken('CRV')"
+      >
+        Preview
+      </button>
+      <button
+        type="button"
+        class="btn btn-success ml-2"
+        (click)="getReportToken('PDF')"
+      >
+        Print
+      </button>
     </div>
   </form>
 </app-accounting-wrapper>

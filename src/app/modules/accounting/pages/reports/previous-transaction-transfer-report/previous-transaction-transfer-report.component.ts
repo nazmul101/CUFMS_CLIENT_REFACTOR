@@ -28,18 +28,16 @@ import { MemberDetailsCode } from 'src/app/interfaces/loan-info-report';
   styleUrls: ['./previous-transaction-transfer-report.component.css'],
 })
 export class PreviousTransactionTransferReportComponent
-  implements OnInit, OnDestroy
-{
-  public inputHelpData: LoanReceivedReportInputHelp =
-    new LoanReceivedReportInputHelp();
+  implements OnInit, OnDestroy {
+  public inputHelpData: LoanReceivedReportInputHelp = new LoanReceivedReportInputHelp();
   public accTypeClassData: AccClassDetails = new AccClassDetails();
   private destroy$: Subject<void> = new Subject<void>();
   private reportModel: ReportCommonModel = new ReportCommonModel();
   public MemberDetailsList: MemberDetailsCode = new MemberDetailsCode();
   iFrameUrl: SafeResourceUrl;
   displayIFrame = false;
-  storefDate:any;
-  storetDate:any;
+  storefDate: any;
+  storetDate: any;
   // chbIsAllMemberStatus: any;
 
   // chbIsAllAccTypeStatus: any;
@@ -129,8 +127,8 @@ export class PreviousTransactionTransferReportComponent
   }
 
   onChangeTellerCode(event: any) {
-    let TellerCodeId =
-      this.PrevTransTransferListForm.controls['TellerCode'].value;
+    let TellerCodeId = this.PrevTransTransferListForm.controls['TellerCode']
+      .value;
     console.log(TellerCodeId);
     if (TellerCodeId) {
       this.PrevTransTransferListForm.patchValue({
@@ -219,7 +217,7 @@ export class PreviousTransactionTransferReportComponent
     // end Teller
   }
 
-  public getReportToken = () => {
+  public getReportToken = (type: any) => {
     // let mNo = this.PrevTransTransferListForm.controls['MemNo'].value;
     // console.log(mNo);
     // if (mNo === '') {
@@ -234,7 +232,11 @@ export class PreviousTransactionTransferReportComponent
       .pipe(takeUntil(this.destroy$))
       .subscribe(
         (x) => {
-          this.setIframe(x);
+          if (type === 'CRV') {
+            this.setIframeCRV(x);
+          } else {
+            this.setIframe(x);
+          }
           this.spinner.hide();
         },
         (err) => {
@@ -246,6 +248,18 @@ export class PreviousTransactionTransferReportComponent
 
   private setIframe = (x: any) => {
     var iFramePath = environment.reportUrl + 'id=' + x.id + '&token=' + x.token;
+
+    window.open(iFramePath, '_blank');
+  };
+
+  private setIframeCRV = (x: any) => {
+    var iFramePath =
+      environment.reportUrl +
+      'id=' +
+      x.id +
+      '&token=' +
+      x.token +
+      '&type=crViewer';
 
     window.open(iFramePath, '_blank');
   };

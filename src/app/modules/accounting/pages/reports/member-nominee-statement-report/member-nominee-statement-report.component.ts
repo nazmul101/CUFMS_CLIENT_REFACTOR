@@ -27,17 +27,15 @@ import { environment } from 'src/environments/environment';
   styleUrls: ['./member-nominee-statement-report.component.css'],
 })
 export class MemberNomineeStatementReportComponent
-  implements OnInit, OnDestroy
-{
-  public inputHelpData: LoanReceivedReportInputHelp =
-    new LoanReceivedReportInputHelp();
+  implements OnInit, OnDestroy {
+  public inputHelpData: LoanReceivedReportInputHelp = new LoanReceivedReportInputHelp();
   public accTypeClassData: AccClassDetails = new AccClassDetails();
   private destroy$: Subject<void> = new Subject<void>();
   private reportModel: ReportCommonModel = new ReportCommonModel();
   public MemberDetailsList: MemberDetailsCode = new MemberDetailsCode();
   iFrameUrl: SafeResourceUrl;
   displayIFrame = false;
-  branchNo:any;
+  branchNo: any;
 
   // chbIsAllMemberStatus: any;
 
@@ -91,9 +89,9 @@ export class MemberNomineeStatementReportComponent
       .getInputHelp()
       .pipe(takeUntil(this.destroy$))
       .subscribe((data) => {
-        console.log("AllData:",data)
+        console.log('AllData:', data);
         this.inputHelpData = data;
-        this.branchNo=this.inputHelpData.BranchNo;
+        this.branchNo = this.inputHelpData.BranchNo;
         console.log(this.inputHelpData);
         this.spinner.hide();
       });
@@ -141,8 +139,8 @@ export class MemberNomineeStatementReportComponent
   }
 
   onChangeAccTypeCode(event: any) {
-    let AccTypeCodeId =
-      this.MemberNomineeStatementForm.controls['AccTypeCode'].value;
+    let AccTypeCodeId = this.MemberNomineeStatementForm.controls['AccTypeCode']
+      .value;
     console.log(AccTypeCodeId);
     if (AccTypeCodeId) {
       this.MemberNomineeStatementForm.patchValue({
@@ -225,17 +223,16 @@ export class MemberNomineeStatementReportComponent
     this.reportModel.Values.push(new ReportKeyValue('MemberDesc', mName));
     if (fValue.AccTypeCode == '') {
       this.reportModel.Values.push(new ReportKeyValue('AccNo', '0'));
-    }
-    else
-    {
-      this.reportModel.Values.push(new ReportKeyValue('AccNo', fValue.AccTypeCode));
+    } else {
+      this.reportModel.Values.push(
+        new ReportKeyValue('AccNo', fValue.AccTypeCode)
+      );
     }
 
-    this.reportModel.Values.push(new ReportKeyValue('BranchNo',  this.branchNo));
-   
+    this.reportModel.Values.push(new ReportKeyValue('BranchNo', this.branchNo));
   }
 
-  public getReportToken = () => {
+  public getReportToken = (type: any) => {
     let mNo = this.MemberNomineeStatementForm.controls['MemNo'].value;
     console.log(mNo);
     if (mNo === '') {
@@ -250,7 +247,11 @@ export class MemberNomineeStatementReportComponent
         .pipe(takeUntil(this.destroy$))
         .subscribe(
           (x) => {
-            this.setIframe(x);
+            if (type === 'CRV') {
+              this.setIframeCRV(x);
+            } else {
+              this.setIframe(x);
+            }
             this.spinner.hide();
           },
           (err) => {
@@ -262,6 +263,18 @@ export class MemberNomineeStatementReportComponent
 
   private setIframe = (x: any) => {
     var iFramePath = environment.reportUrl + 'id=' + x.id + '&token=' + x.token;
+
+    window.open(iFramePath, '_blank');
+  };
+
+  private setIframeCRV = (x: any) => {
+    var iFramePath =
+      environment.reportUrl +
+      'id=' +
+      x.id +
+      '&token=' +
+      x.token +
+      '&type=crViewer';
 
     window.open(iFramePath, '_blank');
   };

@@ -117,7 +117,7 @@ export class StrengthAnalysisReportComponent implements OnInit {
 
   public RadioButtonValue(e) {}
 
-  public getReportToken = () => {
+  public getReportToken = (type: any) => {
     this.spinner.show();
     this.setParameter();
     this.displayIFrame = true;
@@ -127,7 +127,11 @@ export class StrengthAnalysisReportComponent implements OnInit {
       .pipe(takeUntil(this.destroy$))
       .subscribe(
         (x) => {
-          this.setIframe(x);
+          if (type === 'CRV') {
+            this.setIframeCRV(x);
+          } else {
+            this.setIframe(x);
+          }
           this.spinner.hide();
         },
         (err) => {
@@ -138,7 +142,9 @@ export class StrengthAnalysisReportComponent implements OnInit {
   private setParameter(): void {
     var fValue = this.StrengthAnalysisForm.value;
     this.reportModel.Values = [];
-    this.monthDdl = this.selectedMonth.find((x) => x.Id == this.StrengthAnalysisForm.value.MonthDDL);
+    this.monthDdl = this.selectedMonth.find(
+      (x) => x.Id == this.StrengthAnalysisForm.value.MonthDDL
+    );
     if (fValue.rbReportName == 1) {
       this.reportModel.ReportName = 'CCULB_rptMemberAnalysisReport';
     } else {
@@ -161,6 +167,18 @@ export class StrengthAnalysisReportComponent implements OnInit {
 
   private setIframe = (x: any) => {
     var iFramePath = environment.reportUrl + 'id=' + x.id + '&token=' + x.token;
+
+    window.open(iFramePath, '_blank');
+  };
+
+  private setIframeCRV = (x: any) => {
+    var iFramePath =
+      environment.reportUrl +
+      'id=' +
+      x.id +
+      '&token=' +
+      x.token +
+      '&type=crViewer';
 
     window.open(iFramePath, '_blank');
   };

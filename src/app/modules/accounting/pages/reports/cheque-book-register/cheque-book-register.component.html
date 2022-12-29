@@ -16,7 +16,10 @@
           formControlName="IsAllMember"
         />
       </div>
-      <label for="blankCheckbox" class="col-md-3 col-form-label" for="IsAllMemberCheckbox"
+      <label
+        for="blankCheckbox"
+        class="col-md-3 col-form-label"
+        for="IsAllMemberCheckbox"
         >All Member No :</label
       >
       <div class="col-md-3">
@@ -29,14 +32,11 @@
           (focusout)="onChangeMemNo()"
         />
       </div>
-      <label class="col-md-3" >{{this.MemberName}}</label>
-
+      <label class="col-md-3">{{ this.MemberName }}</label>
     </div>
 
     <div class="form-group row">
-      <div class="col-md-1 col-form-label">
-
-      </div>
+      <div class="col-md-1 col-form-label"></div>
       <label class="col-md-3 col-form-label">Account Type:</label>
       <div class="col-md-3">
         <input
@@ -65,15 +65,8 @@
       </div>
     </div>
 
-
-
-
-
-
     <div class="form-group row" *ngIf="AccNoShow">
-      <div class="col-md-1 col-form-label">
-
-      </div>
+      <div class="col-md-1 col-form-label"></div>
       <label class="col-md-3 col-form-label">Account No:</label>
       <div class="col-md-3">
         <input
@@ -82,13 +75,9 @@
           id="AccNo"
           formControlName="AccNumber"
           name="AccNo"
-      
         />
       </div>
-
     </div>
-
-
 
     <div class="form-group row">
       <div class="col-md-1">
@@ -100,7 +89,10 @@
           formControlName="IsAllDate"
         />
       </div>
-      <label for="blankCheckbox" class="col-md-3 col-form-label" for="IsAllDateCheckbox"
+      <label
+        for="blankCheckbox"
+        class="col-md-3 col-form-label"
+        for="IsAllDateCheckbox"
         >All Issue From Date :</label
       >
       <div class="col-md-2">
@@ -116,32 +108,38 @@
         />
       </div>
 
-    <label class="col-md-3 col-form-label">Issue To date:</label>
-    <div class="col-md-2">
-      <input
-        id="dateFormat"
-        type="text"
-        class="form-control"
-        bsDatepicker
-        formControlName="IssueToDate"
-        [bsConfig]="{ dateInputFormat: 'DD/MM/YYYY' }"
-        autocomplete="off"
-        (ngModelChange)="applicationDateChange2()"
-      />
-    </div>
-
+      <label class="col-md-3 col-form-label">Issue To date:</label>
+      <div class="col-md-2">
+        <input
+          id="dateFormat"
+          type="text"
+          class="form-control"
+          bsDatepicker
+          formControlName="IssueToDate"
+          [bsConfig]="{ dateInputFormat: 'DD/MM/YYYY' }"
+          autocomplete="off"
+          (ngModelChange)="applicationDateChange2()"
+        />
+      </div>
     </div>
 
     <div class="form-group row">
-      <div class="buttons mb-2">
-        <button type="button" class="btn btn-success" (click)="getReportToken()">
-          Preview/Print
+      <div class="buttons">
+        <button
+          type="button"
+          class="btn btn-info ml-2"
+          (click)="getReportToken('CRV')"
+        >
+          Preview
+        </button>
+        <button
+          type="button"
+          class="btn btn-success ml-2"
+          (click)="getReportToken('PDF')"
+        >
+          Print
         </button>
       </div>
-
     </div>
-
-
   </form>
-  
 </app-accounting-wrapper>

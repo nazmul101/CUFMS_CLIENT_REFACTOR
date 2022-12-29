@@ -44,7 +44,7 @@ export class MemberRegisterReportByAccountComponent
   IsReligionDisabled: any;
   IsBloodGroupDisabled: any;
   IsStatusDisabled: any;
-  storefDate:any;
+  storefDate: any;
   MemberRegisterReportByAccountForm: FormGroup;
   public inputHelpData: MemRegRptByAccReportInputHelp = new MemRegRptByAccReportInputHelp();
   public inputHelpDetails: MemRegRptByAccReportAccTypeDetails = new MemRegRptByAccReportAccTypeDetails();
@@ -309,7 +309,7 @@ export class MemberRegisterReportByAccountComponent
     //end
   }
 
-  public getReportToken = () => {
+  public getReportToken = (type: any) => {
     let AccType = this.MemberRegisterReportByAccountForm.controls['AccType']
       .value;
     console.log(AccType);
@@ -325,7 +325,11 @@ export class MemberRegisterReportByAccountComponent
         .pipe(takeUntil(this.destroy$))
         .subscribe(
           (x) => {
-            this.setIframe(x);
+            if (type === 'CRV') {
+              this.setIframeCRV(x);
+            } else {
+              this.setIframe(x);
+            }
             this.spinner.hide();
           },
           (err) => {
@@ -336,10 +340,21 @@ export class MemberRegisterReportByAccountComponent
   };
 
   private setIframe = (x: any) => {
-
     var iFramePath = environment.reportUrl + 'id=' + x.id + '&token=' + x.token;
 
-    window.open(iFramePath,"_blank");
+    window.open(iFramePath, '_blank');
+  };
+
+  private setIframeCRV = (x: any) => {
+    var iFramePath =
+      environment.reportUrl +
+      'id=' +
+      x.id +
+      '&token=' +
+      x.token +
+      '&type=crViewer';
+
+    window.open(iFramePath, '_blank');
   };
 
   applicationDateChange() {

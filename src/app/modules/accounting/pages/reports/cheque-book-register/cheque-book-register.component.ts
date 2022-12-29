@@ -35,16 +35,13 @@ export class ChequeBookRegisterComponent implements OnInit, OnDestroy {
   MemberName: any;
   AccNoShow: boolean;
   AccountNum: any;
-  storefDate:any;
-  storetDate:any;
-  AccDDLName:any;
+  storefDate: any;
+  storetDate: any;
+  AccDDLName: any;
   ChequeBookReportByGroupForm: FormGroup;
-  public inputHelpData: ChequeBookReportInputHelp =
-    new ChequeBookReportInputHelp();
-  public inputHelpDetails: ChequeBookReportAccTypeDetails =
-    new ChequeBookReportAccTypeDetails();
-  public inputHelpAccNoDetails: ChequeBookReportAccNoDetails =
-    new ChequeBookReportAccNoDetails();
+  public inputHelpData: ChequeBookReportInputHelp = new ChequeBookReportInputHelp();
+  public inputHelpDetails: ChequeBookReportAccTypeDetails = new ChequeBookReportAccTypeDetails();
+  public inputHelpAccNoDetails: ChequeBookReportAccNoDetails = new ChequeBookReportAccNoDetails();
   private destroy$: Subject<void> = new Subject<void>();
   private reportModel: ReportCommonModel = new ReportCommonModel();
   constructor(
@@ -76,11 +73,11 @@ export class ChequeBookRegisterComponent implements OnInit, OnDestroy {
         this.ChequeBookReportByGroupForm.controls['IssueFromDate'].setValue(
           data.ApplicationDate
         );
-      
+
         this.ChequeBookReportByGroupForm.controls['IssueToDate'].setValue(
           data.ApplicationDate
         );
-        this.storefDate=  data.ApplicationDate;
+        this.storefDate = data.ApplicationDate;
         this.storetDate = data.ApplicationDate;
         this.spinner.hide();
       });
@@ -132,19 +129,17 @@ export class ChequeBookRegisterComponent implements OnInit, OnDestroy {
     this.destroy$.complete();
   }
 
-  
-
   public getSelectedItemText(value: any, collection: IdDescription[]): string {
     let selected = collection.find((x) => x.Id == value);
     return selected.Description;
   }
 
-  
-
   onChangeAccType(event: any) {
     let AccTypeId = this.ChequeBookReportByGroupForm.controls['AccType'].value;
-    let selectedCode = this.inputHelpData.AccountTypeList.find(x=> x.Id == this.ChequeBookReportByGroupForm.value.AccType);
-    this.AccDDLName=selectedCode.Description;
+    let selectedCode = this.inputHelpData.AccountTypeList.find(
+      (x) => x.Id == this.ChequeBookReportByGroupForm.value.AccType
+    );
+    this.AccDDLName = selectedCode.Description;
     console.log(AccTypeId);
     if (AccTypeId) {
       this.ChequeBookReportByGroupForm.patchValue({
@@ -178,10 +173,12 @@ export class ChequeBookRegisterComponent implements OnInit, OnDestroy {
   }
 
   onChangeAccTypeCode(event: any) {
-    let AccTypeCodeId =
-      this.ChequeBookReportByGroupForm.controls['AccTypeCode'].value;
-      let selectedCode = this.inputHelpData.AccountTypeList.find(x=> x.Id == this.ChequeBookReportByGroupForm.value.AccType);
-      this.AccDDLName=selectedCode.Description;
+    let AccTypeCodeId = this.ChequeBookReportByGroupForm.controls['AccTypeCode']
+      .value;
+    let selectedCode = this.inputHelpData.AccountTypeList.find(
+      (x) => x.Id == this.ChequeBookReportByGroupForm.value.AccType
+    );
+    this.AccDDLName = selectedCode.Description;
     console.log(AccTypeCodeId);
     if (AccTypeCodeId) {
       this.spinner.show();
@@ -219,8 +216,6 @@ export class ChequeBookRegisterComponent implements OnInit, OnDestroy {
             this.spinner.hide();
           };
         });
-
-      
     }
 
     let AccType = this.ChequeBookReportByGroupForm.value.AccTypeCode;
@@ -238,36 +233,29 @@ export class ChequeBookRegisterComponent implements OnInit, OnDestroy {
       });
   }
 
+  // Date change event
+  applicationDateChange() {
+    var fv = this.ChequeBookReportByGroupForm.value;
+    var value = this.datepipe.transform(fv.IssueFromDate, 'dd-MM-yyyy');
+    var formatedValue = this.aService.convertDateToString(value);
+    this.ChequeBookReportByGroupForm.value.IssueFromDate = formatedValue;
+    this.storefDate = formatedValue;
+    console.log(this.ChequeBookReportByGroupForm.value);
+    console.log(this.storefDate);
+  }
+  applicationDateChange2() {
+    var fv = this.ChequeBookReportByGroupForm.value;
+    var value = this.datepipe.transform(fv.IssueToDate, 'dd-MM-yyyy');
+    var formatedValue = this.aService.convertDateToString(value);
+    this.ChequeBookReportByGroupForm.value.IssueToDate = formatedValue;
+    this.storetDate = formatedValue;
+    console.log(this.ChequeBookReportByGroupForm.value);
+    console.log(this.storetDate);
+  }
 
-
-
- // Date change event
- applicationDateChange() {
-  var fv = this.ChequeBookReportByGroupForm.value;
-  var value = this.datepipe.transform(fv.IssueFromDate, 'dd-MM-yyyy');
-  var formatedValue = this.aService.convertDateToString(value);
-  this.ChequeBookReportByGroupForm.value.IssueFromDate = formatedValue;
-  this.storefDate = formatedValue;
-  console.log(this.ChequeBookReportByGroupForm.value);
-  console.log(this.storefDate);
-}
-applicationDateChange2() {
-  var fv = this.ChequeBookReportByGroupForm.value;
-  var value = this.datepipe.transform(fv.IssueToDate, 'dd-MM-yyyy');
-  var formatedValue = this.aService.convertDateToString(value);
-  this.ChequeBookReportByGroupForm.value.IssueToDate = formatedValue;
-  this.storetDate = formatedValue;
-  console.log(this.ChequeBookReportByGroupForm.value);
-  console.log(this.storetDate);
-}
-
-
-
-
-  public getReportToken = () => {
-    if(this.ChequeBookReportByGroupForm.value.AccTypeCode==="")
-    {
-      this.toastr.warning("Please Insert AccType!!!")
+  public getReportToken = (type: any) => {
+    if (this.ChequeBookReportByGroupForm.value.AccTypeCode === '') {
+      this.toastr.warning('Please Insert AccType!!!');
       return;
     }
     this.spinner.show();
@@ -278,8 +266,12 @@ applicationDateChange2() {
       .getReportToken(this.reportModel)
       .pipe(takeUntil(this.destroy$))
       .subscribe(
-        async(x) => {
-          await this.setIframe(x);
+        async (x) => {
+          if (type === 'CRV') {
+            await this.setIframeCRV(x);
+          } else {
+            await this.setIframe(x);
+          }
           this.spinner.hide();
           setTimeout(() => {
             location.reload();
@@ -293,31 +285,19 @@ applicationDateChange2() {
   private setParameter(): void {
     var fValue = this.ChequeBookReportByGroupForm.value;
     this.reportModel.Values = [];
-    console.log("chbIsAllMemberStatus",this.chbIsAllMemberStatus)
-    if(this.chbIsAllMemberStatus)
-    {
+    console.log('chbIsAllMemberStatus', this.chbIsAllMemberStatus);
+    if (this.chbIsAllMemberStatus) {
       this.reportModel.ReportName = 'CCULB_rptChequeBookReportByGroup';
-    }
-    else{
+    } else {
       this.reportModel.ReportName = 'CCULB_rptChequeBookReportList';
     }
 
-    this.reportModel.Values.push(
-      new ReportKeyValue('fDate',this.storefDate)
-    );
-    this.reportModel.Values.push(
-      new ReportKeyValue('tDate', this.storetDate)
-    );
-    if(this.chbIsAllDateStatus)
-    {
-      this.reportModel.Values.push(
-        new ReportKeyValue('nFlag', '0')
-      );
-    }
-    else{
-      this.reportModel.Values.push(
-        new ReportKeyValue('nFlag', '1')
-      );
+    this.reportModel.Values.push(new ReportKeyValue('fDate', this.storefDate));
+    this.reportModel.Values.push(new ReportKeyValue('tDate', this.storetDate));
+    if (this.chbIsAllDateStatus) {
+      this.reportModel.Values.push(new ReportKeyValue('nFlag', '0'));
+    } else {
+      this.reportModel.Values.push(new ReportKeyValue('nFlag', '1'));
     }
 
     this.reportModel.Values.push(
@@ -328,36 +308,34 @@ applicationDateChange2() {
       new ReportKeyValue('AccDDLName', this.AccDDLName)
     );
 
-    if(this.chbIsAllMemberStatus)
-    {
-      this.reportModel.Values.push(
-        new ReportKeyValue('memNo', '0')
-      );
+    if (this.chbIsAllMemberStatus) {
+      this.reportModel.Values.push(new ReportKeyValue('memNo', '0'));
       this.reportModel.Values.push(
         new ReportKeyValue('memName', 'All Member ')
       );
-  
-    }
-    else{
+    } else {
+      this.reportModel.Values.push(new ReportKeyValue('memNo', fValue.MemNo));
       this.reportModel.Values.push(
-        new ReportKeyValue('memNo', fValue.MemNo)
-      );
-      this.reportModel.Values.push(
-        new ReportKeyValue('memName',this.MemberName )
+        new ReportKeyValue('memName', this.MemberName)
       );
     }
 
-    this.reportModel.Values.push(
-      new ReportKeyValue('AccNo',fValue.AccNumber )
-    );
-    
-
+    this.reportModel.Values.push(new ReportKeyValue('AccNo', fValue.AccNumber));
   }
 
   private setIframe = (x: any) => {
     var iFramePath = environment.reportUrl + 'id=' + x.id + '&token=' + x.token;
     window.open(iFramePath, '_blank');
   };
+  private setIframeCRV = (x: any) => {
+    var iFramePath =
+      environment.reportUrl +
+      'id=' +
+      x.id +
+      '&token=' +
+      x.token +
+      '&type=crViewer';
 
- 
+    window.open(iFramePath, '_blank');
+  };
 }

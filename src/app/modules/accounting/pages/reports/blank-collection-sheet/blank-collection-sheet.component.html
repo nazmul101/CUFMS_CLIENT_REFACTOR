@@ -82,10 +82,14 @@
       <label class="col-md-3 col-form-label">16-31 Days</label>
     </div>
 
-    <div class="buttons mb-2">
-      <button type="button" class="btn btn-success" (click)="getReportToken()">
-        Print
-      </button>
-    </div>
+    
+<div class="buttons">
+  <button type="button" class="btn btn-info ml-2" (click)="getReportToken('CRV')">
+    Preview
+  </button>
+  <button type="button" class="btn btn-success ml-2" (click)="getReportToken('PDF')">
+    Print
+  </button>
+</div>
   </form>
 </app-accounting-wrapper>

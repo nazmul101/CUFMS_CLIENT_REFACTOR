@@ -37,13 +37,11 @@ import { AccountOpenCloseReportPageLoadModel } from '../../../models/account-ope
   styleUrls: ['./account-open-and-close-register.component.css'],
 })
 export class AccountOpenAndCloseRegisterComponent implements OnInit {
-  public inputHelpData: LoanReceivedReportInputHelp =
-    new LoanReceivedReportInputHelp();
+  public inputHelpData: LoanReceivedReportInputHelp = new LoanReceivedReportInputHelp();
   UserData: UserInfo;
   public accTypeClassData: AccClassDetails = new AccClassDetails();
   private destroy$: Subject<void> = new Subject<void>();
-  public pageLoadModel: AccountOpenCloseReportPageLoadModel =
-    new AccountOpenCloseReportPageLoadModel();
+  public pageLoadModel: AccountOpenCloseReportPageLoadModel = new AccountOpenCloseReportPageLoadModel();
   private reportModel: ReportCommonModel = new ReportCommonModel();
   iFrameUrl: SafeResourceUrl;
   displayIFrame = false;
@@ -56,8 +54,8 @@ export class AccountOpenAndCloseRegisterComponent implements OnInit {
   GenderName: any;
   GenderValue: any;
   AccountOpenCloseForm: FormGroup;
-  storefDate:any;
-  storetDate:any;
+  storefDate: any;
+  storetDate: any;
 
   constructor(
     private spinner: NgxSpinnerService,
@@ -112,7 +110,6 @@ export class AccountOpenAndCloseRegisterComponent implements OnInit {
         this.storefDate = this.pageLoadModel.FromDate;
         this.storetDate = this.pageLoadModel.ToDate;
       });
-
 
     this.AccountOpenCloseForm.get('AllCollectorDdl').disable();
     this.AccountOpenCloseForm.get('AllGroupDdl').disable();
@@ -210,7 +207,7 @@ export class AccountOpenAndCloseRegisterComponent implements OnInit {
     }
   }
 
-  public getReportToken = () => {
+  public getReportToken = (type: any) => {
     if (this.AccountOpenCloseForm.controls['AccountTypeInput'].value == '') {
       alert('Please Select Account Type!');
       return;
@@ -224,7 +221,11 @@ export class AccountOpenAndCloseRegisterComponent implements OnInit {
       .pipe(takeUntil(this.destroy$))
       .subscribe(
         (x) => {
-          this.setIframe(x);
+          if (type === 'CRV') {
+            this.setIframeCRV(x);
+          } else {
+            this.setIframe(x);
+          }
           this.spinner.hide();
         },
         (err) => {
@@ -236,12 +237,8 @@ export class AccountOpenAndCloseRegisterComponent implements OnInit {
     var fValue = this.AccountOpenCloseForm.value;
     this.reportModel.Values = [];
 
-    this.reportModel.Values.push(
-      new ReportKeyValue('fDate', this.storefDate)
-    );
-    this.reportModel.Values.push(
-      new ReportKeyValue('tDate', this.storetDate)
-    );
+    this.reportModel.Values.push(new ReportKeyValue('fDate', this.storefDate));
+    this.reportModel.Values.push(new ReportKeyValue('tDate', this.storetDate));
 
     this.reportModel.Values.push(
       new ReportKeyValue('AccType', fValue.AccountTypeInput)
@@ -326,6 +323,18 @@ export class AccountOpenAndCloseRegisterComponent implements OnInit {
 
   private setIframe = (x: any) => {
     var iFramePath = environment.reportUrl + 'id=' + x.id + '&token=' + x.token;
+
+    window.open(iFramePath, '_blank');
+  };
+
+  private setIframeCRV = (x: any) => {
+    var iFramePath =
+      environment.reportUrl +
+      'id=' +
+      x.id +
+      '&token=' +
+      x.token +
+      '&type=crViewer';
 
     window.open(iFramePath, '_blank');
   };

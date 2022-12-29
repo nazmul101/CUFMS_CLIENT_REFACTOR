@@ -48,13 +48,11 @@ import { ThisReceiver } from '@angular/compiler';
   styleUrls: ['./member-image-information-report.component.css'],
 })
 export class MemberImageInformationReportComponent implements OnInit {
-  public inputHelpData: LoanReceivedReportInputHelp =
-    new LoanReceivedReportInputHelp();
+  public inputHelpData: LoanReceivedReportInputHelp = new LoanReceivedReportInputHelp();
   UserData: UserInfo;
   public accTypeClassData: AccClassDetails = new AccClassDetails();
   private destroy$: Subject<void> = new Subject<void>();
-  public pageLoadModel: MemberImageInfoReportPageLoadModel =
-    new MemberImageInfoReportPageLoadModel();
+  public pageLoadModel: MemberImageInfoReportPageLoadModel = new MemberImageInfoReportPageLoadModel();
   private reportModel: ReportCommonModel = new ReportCommonModel();
   iFrameUrl: SafeResourceUrl;
   displayIFrame = false;
@@ -179,7 +177,7 @@ export class MemberImageInformationReportComponent implements OnInit {
     this.MemberTypeDDLValue = selectedCode;
   }
 
-  public getReportToken = () => {
+  public getReportToken = (type: any) => {
     this.spinner.show();
     this.setParameter();
     this.displayIFrame = true;
@@ -189,7 +187,11 @@ export class MemberImageInformationReportComponent implements OnInit {
       .pipe(takeUntil(this.destroy$))
       .subscribe(
         (x) => {
-          this.setIframe(x);
+          if (type === 'CRV') {
+            this.setIframeCRV(x);
+          } else {
+            this.setIframe(x);
+          }
           this.spinner.hide();
         },
         (err) => {
@@ -282,6 +284,18 @@ export class MemberImageInformationReportComponent implements OnInit {
 
   private setIframe = (x: any) => {
     var iFramePath = environment.reportUrl + 'id=' + x.id + '&token=' + x.token;
+
+    window.open(iFramePath, '_blank');
+  };
+
+  private setIframeCRV = (x: any) => {
+    var iFramePath =
+      environment.reportUrl +
+      'id=' +
+      x.id +
+      '&token=' +
+      x.token +
+      '&type=crViewer';
 
     window.open(iFramePath, '_blank');
   };

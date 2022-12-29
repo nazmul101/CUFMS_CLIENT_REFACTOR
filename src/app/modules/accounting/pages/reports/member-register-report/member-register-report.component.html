@@ -330,8 +330,11 @@
     </div>
 
     <div class="buttons">
-      <button type="button" class="btn btn-success" (click)="getReportToken()">
-        Preview/Print
+      <button type="button" class="btn btn-info ml-2" (click)="getReportToken('CRV')">
+        Preview
+      </button>
+      <button type="button" class="btn btn-success ml-2" (click)="getReportToken('PDF')">
+        Print
       </button>
     </div>
   </form>

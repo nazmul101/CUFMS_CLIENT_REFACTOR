@@ -141,7 +141,7 @@ export class StandardAccountIntReportComponent implements OnInit {
       BranchDdl: new FormControl(this.UserData?.UserBranchNo),
       AccNameInput: new FormControl(''),
       AccountDdl: new FormControl('0'),
-      
+
       PeriodInput: new FormControl(''),
     });
 
@@ -290,7 +290,7 @@ export class StandardAccountIntReportComponent implements OnInit {
     );
   }
 
-  public getReportToken = () => {
+  public getReportToken = (type: any) => {
     if (this.StandardAccountIntReportForm.controls['BranchDdl'].value == '0') {
       alert('Please Select Branch!');
       return;
@@ -314,7 +314,11 @@ export class StandardAccountIntReportComponent implements OnInit {
       .pipe(takeUntil(this.destroy$))
       .subscribe(
         (x) => {
-          this.setIframe(x);
+          if (type === 'CRV') {
+            this.setIframeCRV(x);
+          } else {
+            this.setIframe(x);
+          }
           this.spinner.hide();
         },
         (err) => {
@@ -323,7 +327,7 @@ export class StandardAccountIntReportComponent implements OnInit {
       );
   };
 
-  public getReportToken2 = () => {
+  public getReportToken2 = (type: any) => {
     if (this.StandardAccountIntReportForm.controls['BranchDdl'].value == '0') {
       alert('Please Select Branch!');
       return;
@@ -348,7 +352,11 @@ export class StandardAccountIntReportComponent implements OnInit {
       .pipe(takeUntil(this.destroy$))
       .subscribe(
         (x) => {
-          this.setIframe(x);
+          if (type === 'CRV') {
+            this.setIframeCRV(x);
+          } else {
+            this.setIframe(x);
+          }
           this.spinner.hide();
         },
         (err) => {
@@ -428,6 +436,18 @@ export class StandardAccountIntReportComponent implements OnInit {
 
   private setIframe = (x: any) => {
     var iFramePath = environment.reportUrl + 'id=' + x.id + '&token=' + x.token;
+
+    window.open(iFramePath, '_blank');
+  };
+
+  private setIframeCRV = (x: any) => {
+    var iFramePath =
+      environment.reportUrl +
+      'id=' +
+      x.id +
+      '&token=' +
+      x.token +
+      '&type=crViewer';
 
     window.open(iFramePath, '_blank');
   };

@@ -12,9 +12,11 @@
           formControlName="ImageTypeRb"
         />
       </div>
-      <label class="col-md-2 col-form-label" for="ImageTypeRb1" >Card Image</label>
+      <label class="col-md-2 col-form-label" for="ImageTypeRb1"
+        >Card Image</label
+      >
 
-      <div >
+      <div>
         <input
           type="radio"
           value="2"
@@ -24,9 +26,11 @@
         />
       </div>
 
-      <label class="col-md-2 col-form-label" for="ImageTypeRb2" >Picture Image</label>
+      <label class="col-md-2 col-form-label" for="ImageTypeRb2"
+        >Picture Image</label
+      >
 
-      <div >
+      <div>
         <input
           checked
           type="radio"
@@ -37,9 +41,11 @@
         />
       </div>
 
-      <label class="col-md-2 col-form-label" for="ImageTypeRb3" >Signature Image</label>
+      <label class="col-md-2 col-form-label" for="ImageTypeRb3"
+        >Signature Image</label
+      >
 
-      <div >
+      <div>
         <input
           type="radio"
           value="4"
@@ -49,10 +55,12 @@
         />
       </div>
 
-      <label class="col-md-3 col-form-label" for="ImageTypeRb4" >Referance Picture Image</label>
+      <label class="col-md-3 col-form-label" for="ImageTypeRb4"
+        >Referance Picture Image</label
+      >
     </div>
     <div class="form-group row">
-      <div >
+      <div>
         <input
           class="form-check-input ml-1 checkbox"
           style="margin: 0.8rem"
@@ -63,7 +71,9 @@
           (change)="CheckAllMemberType()"
         />
       </div>
-      <label class="col-md-2 col-form-label ml-3" for="IsAllMemberTypeChecked" >All Member Type :</label>
+      <label class="col-md-2 col-form-label ml-3" for="IsAllMemberTypeChecked"
+        >All Member Type :</label
+      >
       <div class="col-md-2">
         <select
           class="form-control pt-0"
@@ -82,7 +92,7 @@
     </div>
 
     <div class="form-group row">
-      <div >
+      <div>
         <input
           class="form-check-input ml-1 checkbox"
           style="margin: 0.8rem"
@@ -93,7 +103,11 @@
           (change)="CheckAllCollectorType()"
         />
       </div>
-      <label class="col-md-2 col-form-label ml-3" for="IsAllCollectorTypeChecked" >All Collector :</label>
+      <label
+        class="col-md-2 col-form-label ml-3"
+        for="IsAllCollectorTypeChecked"
+        >All Collector :</label
+      >
       <div class="col-md-2">
         <select
           class="form-control pt-0"
@@ -112,7 +126,7 @@
     </div>
 
     <div class="form-group row">
-      <div >
+      <div>
         <input
           class="form-check-input ml-1 checkbox"
           style="margin: 0.8rem"
@@ -123,7 +137,9 @@
           (change)="CheckAllGroupType()"
         />
       </div>
-      <label class="col-md-2 col-form-label ml-3" for="IsAllGroupChecked" >All Group :</label>
+      <label class="col-md-2 col-form-label ml-3" for="IsAllGroupChecked"
+        >All Group :</label
+      >
       <div class="col-md-2">
         <select
           class="form-control pt-0"
@@ -152,9 +168,11 @@
           formControlName="ImageTypeRb2"
         />
       </div>
-      <label class="col-md-2 col-form-label" for="WithImageRb1" >With Image</label>
+      <label class="col-md-2 col-form-label" for="WithImageRb1"
+        >With Image</label
+      >
 
-      <div >
+      <div>
         <input
           type="radio"
           value="2"
@@ -163,15 +181,26 @@
           formControlName="ImageTypeRb2"
         />
       </div>
-      <label class="col-md-2 col-form-label" for="WithoutImageRb2" >Without Image</label>
+      <label class="col-md-2 col-form-label" for="WithoutImageRb2"
+        >Without Image</label
+      >
     </div>
 
-    <div class="buttons" class="col-md-12 mb-2">
-      <button type="button" class="btn btn-success" (click)="getReportToken()">
-        Preview/Print
+    <div class="buttons">
+      <button
+        type="button"
+        class="btn btn-info ml-2"
+        (click)="getReportToken('CRV')"
+      >
+        Preview
       </button>
-      <!-- 
-        <button class="btn btn-danger" (click)="exitPage()">Exit</button> -->
+      <button
+        type="button"
+        class="btn btn-success ml-2"
+        (click)="getReportToken('PDF')"
+      >
+        Print
+      </button>
     </div>
   </form>
 </app-accounting-wrapper>
