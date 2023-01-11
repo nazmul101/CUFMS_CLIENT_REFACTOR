@@ -389,13 +389,13 @@ export class OpenMemberInformationsComponent implements OnInit, OnDestroy {
         return;
 
       }
-      else if(fValue.MemTypeCode==2 && fValue.Age>18)
-      {
-        alert("For Non Member Age Cannot Be Greater Than 18");
-        this.spinner.hide();
-        document.getElementById(`dateFormat`).focus();
-        return;
-      }
+      // else if(fValue.MemTypeCode==2 && fValue.Age>18)
+      // {
+      //   alert("For Non Member Age Cannot Be Greater Than 18");
+      //   this.spinner.hide();
+      //   document.getElementById(`dateFormat`).focus();
+      //   return;
+      // }
     fValue.MemRelationType = this.memberApplicationForm.value.MemRelationType;
     let selectedCode = this.relationInfo.find(
       (x) => x.Id == this.memberApplicationForm.value.MemRelationType

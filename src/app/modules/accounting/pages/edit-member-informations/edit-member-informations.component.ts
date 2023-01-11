@@ -749,6 +749,7 @@ export class EditMemberInformationsComponent implements OnInit {
   }
   mobileHandler(e:KeyboardEvent)
   {
+    if (e.keyCode != 13) return;
     document.getElementById(`updateBtn`).focus();
   }
   MemIntro1Key(e:KeyboardEvent)
