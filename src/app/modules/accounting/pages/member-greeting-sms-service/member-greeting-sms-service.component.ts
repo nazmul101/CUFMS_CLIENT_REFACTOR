@@ -26,8 +26,7 @@ export class MemberGreetingSmsServiceComponent implements OnInit {
   count: number = 0;
   PhoneNumArr: any[] = [];
 
-  public pageLoadData: GreetingsSMSPageLoadModel =
-    new GreetingsSMSPageLoadModel();
+  public pageLoadData: GreetingsSMSPageLoadModel = new GreetingsSMSPageLoadModel();
 
   constructor(
     private mobileSmsService: MobileSmsService,
@@ -47,8 +46,8 @@ export class MemberGreetingSmsServiceComponent implements OnInit {
       CollectorCodeDDL: new FormControl('0'),
       GroupName: new FormControl(''),
       GroupNameDDL: new FormControl('0'),
-      GreetingSMS:new FormControl(''),
-      GreetingsRb:new FormControl('0'),
+      GreetingSMS: new FormControl(''),
+      GreetingsRb: new FormControl('0'),
     });
     this.greetingSMSForm.controls['CollectorCode'].disable();
     this.greetingSMSForm.controls['GroupName'].disable();
@@ -123,7 +122,7 @@ export class MemberGreetingSmsServiceComponent implements OnInit {
 
   GenerateSms() {
     this.spinner.show();
-    
+
     let modelData: any = {};
     if (this.isDisableCollector) {
       modelData.colCode = 0;
@@ -145,11 +144,9 @@ export class MemberGreetingSmsServiceComponent implements OnInit {
       .GenerateSMSData(modelData)
       .pipe(first())
       .subscribe((data: any) => {
-
-        console.log("GenerateData",data)
-        if(data.count==0)
-        {
-          alert("There Is No Member To Wish Today!!!");
+        console.log('GenerateData', data);
+        if (data.count == 0) {
+          alert('There Is No Member To Wish Today!!!');
           this.spinner.hide();
           location.reload();
           return;
@@ -191,33 +188,30 @@ export class MemberGreetingSmsServiceComponent implements OnInit {
     AllNumber += this.PhoneNumArr[this.PhoneNumArr.length - 1];
 
     console.log('String Number::->', AllNumber);
-    var fValue=this.greetingSMSForm.value.GreetingSMS;
+    var fValue = this.greetingSMSForm.value.GreetingSMS;
     var message;
-    if(fValue=='')
-    {
-      message="";
+    if (fValue == '') {
+      message = '';
+    } else {
+      message = fValue;
     }
-    else{
-      message=fValue;
-    }
-
 
     let modelData: any = {};
-    modelData.Message=message;
-    modelData.AllNumber=AllNumber;
-    this.greetingSMSInfoService.SendGreetingSMS(modelData).pipe(first()).subscribe((data:any)=>
-    {
-      if(data.Success)
-      {
-        console.log(data.SuccessMessage)
-      }
-      else
-      {
-        console.log(data.SuccessMessage)
-      }
+    modelData.Message = message;
+    modelData.AllNumber = AllNumber;
+    console.log('This is data =>>', modelData);
 
-    });
-
-
+    this.greetingSMSInfoService
+      .SendGreetingSMS(modelData)
+      .pipe(first())
+      .subscribe((data: any) => {
+        if (data.Success) {
+          console.log(data.SuccessMessage);
+          alert('SMS Send Done');
+        } else {
+          console.log(data.SuccessMessage);
+          alert('Something wrong!');
+        }
+      });
   }
 }
