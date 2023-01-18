@@ -30,8 +30,7 @@ export class EditMemberInformationsComponent implements OnInit {
 
   editMemberInformationsForm: FormGroup;
   private destroy$: Subject<void> = new Subject<void>();
-  public inputHelpData: MemberApplicationInputHelp =
-    new MemberApplicationInputHelp();
+  public inputHelpData: MemberApplicationInputHelp = new MemberApplicationInputHelp();
   public presentVillage: IVillageDetails;
   public permanentVillage: IVillageDetails;
   public memberName1: string;
@@ -176,7 +175,7 @@ export class EditMemberInformationsComponent implements OnInit {
           this.presentVillage.VillageCode
         );
       });
-      document.getElementById(`PreMobile`).focus();
+    document.getElementById(`PreMobile`).focus();
   }
 
   onPerVillage(value: number): any {
@@ -199,7 +198,6 @@ export class EditMemberInformationsComponent implements OnInit {
       this.inputHelpData
     ).setGender(value);
     document.getElementById(`ReligionCode`).focus();
-    
   }
   onReligionChange(value: number): any {
     new CreateMemberDdlService(
@@ -457,11 +455,11 @@ export class EditMemberInformationsComponent implements OnInit {
 
     mem.MemberNo = this.editMemberInformationsForm.value.MemberNo;
     mem.MemType = this.editMemberInformationsForm.value.MemType;
-    mem.MemberName = (this.editMemberInformationsForm.value.MemberName).trim();
-    mem.MemberNameBang = (this.editMemberInformationsForm.value.MemberNameBang).trim();
-    mem.FatherName = (this.editMemberInformationsForm.value.FatherName).trim();
-    mem.MotherName = (this.editMemberInformationsForm.value.MotherName).trim();
-    mem.SpouseName = (this.editMemberInformationsForm.value.SpouseName).trim();
+    mem.MemberName = this.editMemberInformationsForm.value.MemberName.trim();
+    mem.MemberNameBang = this.editMemberInformationsForm.value.MemberNameBang.trim();
+    mem.FatherName = this.editMemberInformationsForm.value.FatherName.trim();
+    mem.MotherName = this.editMemberInformationsForm.value.MotherName.trim();
+    mem.SpouseName = this.editMemberInformationsForm.value.SpouseName.trim();
     mem.Gender = this.editMemberInformationsForm.value.Gender;
     mem.Religion = this.editMemberInformationsForm.value.Religion;
     mem.MaritalStatus = this.editMemberInformationsForm.value.MaritalStatus;
@@ -470,13 +468,12 @@ export class EditMemberInformationsComponent implements OnInit {
     mem.PreVillage = this.editMemberInformationsForm.value.PreVillage;
     mem.PerAddressLine1 = this.editMemberInformationsForm.value.PerAddressLine1;
     mem.PerVillage = this.editMemberInformationsForm.value.PerVillage;
-    mem.PreTelephone = (this.editMemberInformationsForm.value.PreTelephone).trim();
-    mem.PreMobile = (this.editMemberInformationsForm.value.PreMobile).trim();
+    mem.PreTelephone = this.editMemberInformationsForm.value.PreTelephone.trim();
+    mem.PreMobile = this.editMemberInformationsForm.value.PreMobile.trim();
     mem.PreEmail = this.editMemberInformationsForm.value.PreEmail;
     mem.NationalIdNo = this.editMemberInformationsForm.value.NationalIdNo;
     mem.PassportNo = this.editMemberInformationsForm.value.PassportNo;
-    mem.PassportIssuePlace =
-      this.editMemberInformationsForm.value.PassportIssuePlace;
+    mem.PassportIssuePlace = this.editMemberInformationsForm.value.PassportIssuePlace;
     mem.TIN = this.editMemberInformationsForm.value.TIN;
     mem.MemBloodGroup = this.editMemberInformationsForm.value.MemBloodGroup;
     mem.Nature = this.editMemberInformationsForm.value.Nature;
@@ -504,8 +501,7 @@ export class EditMemberInformationsComponent implements OnInit {
         )
       );
     else
-      mem.PassportIssueDate =
-        this.editMemberInformationsForm.value.PassportIssueDate;
+      mem.PassportIssueDate = this.editMemberInformationsForm.value.PassportIssueDate;
 
     if (
       this.editMemberInformationsForm.value.PassportExpiryDate.toString()
@@ -518,8 +514,7 @@ export class EditMemberInformationsComponent implements OnInit {
         )
       );
     else
-      mem.PassportExpiryDate =
-        this.editMemberInformationsForm.value.PassportExpiryDate;
+      mem.PassportExpiryDate = this.editMemberInformationsForm.value.PassportExpiryDate;
 
     if (
       this.editMemberInformationsForm.value.LastTaxPayDate.toString().length >
@@ -545,8 +540,7 @@ export class EditMemberInformationsComponent implements OnInit {
         )
       );
     else
-      mem.MemAnniversaryDate =
-        this.editMemberInformationsForm.value.MemAnniversaryDate;
+      mem.MemAnniversaryDate = this.editMemberInformationsForm.value.MemAnniversaryDate;
 
     mem.EmployerName = this.editMemberInformationsForm.value.EmployerName;
     mem.EmployerAddress = this.editMemberInformationsForm.value.EmployerAddress;
@@ -555,8 +549,7 @@ export class EditMemberInformationsComponent implements OnInit {
     mem.MemRegNo = this.editMemberInformationsForm.value.MemRegNo;
     mem.MemIntroMemNo = this.editMemberInformationsForm.value.MemIntroMemNo;
     mem.MemIntroMemNo2 = this.editMemberInformationsForm.value.MemIntroMemNo2;
-    mem.MemEduQualification =
-      this.editMemberInformationsForm.value.MemEduQualification;
+    mem.MemEduQualification = this.editMemberInformationsForm.value.MemEduQualification;
 
     mem.RelaMemNo = this.editMemberInformationsForm.value.RelationMemberNo;
     console.log('---', this.memInfoList);
@@ -716,17 +709,13 @@ export class EditMemberInformationsComponent implements OnInit {
     if (e.keyCode != 13) return;
     document.getElementById(`AddmissionDate`).focus();
   }
-  admissionDate(e:KeyboardEvent)
-  {
+  admissionDate(e: KeyboardEvent) {
     if (e.keyCode != 13) return;
     document.getElementById(`dateFormat`).focus();
-
   }
-  DateOfBirth(e:KeyboardEvent)
-  {
+  DateOfBirth(e: KeyboardEvent) {
     if (e.keyCode != 13) return;
     document.getElementById(`GenderCode`).focus();
-
   }
   onEnterGenderCodeHandler(e: KeyboardEvent) {
     if (e.keyCode != 13) return;
@@ -743,21 +732,19 @@ export class EditMemberInformationsComponent implements OnInit {
   onPOBChange() {
     document.getElementById(`MemIntroMemNo`).focus();
   }
-  villageHander(e:KeyboardEvent)
-  {
+  villageHander(e: KeyboardEvent) {
     document.getElementById(`PreMobile`).focus();
   }
-  mobileHandler(e:KeyboardEvent)
-  {
+  mobileHandler(e: KeyboardEvent) {
     if (e.keyCode != 13) return;
     document.getElementById(`updateBtn`).focus();
   }
-  MemIntro1Key(e:KeyboardEvent)
-  {
+  MemIntro1Key(e: KeyboardEvent) {
+    if (e.keyCode != 13) return;
     document.getElementById(`MemIntroMemNo2`).focus();
   }
-  MemIntro2Key(e:KeyboardEvent)
-  {
+  MemIntro2Key(e: KeyboardEvent) {
+    if (e.keyCode != 13) return;
     document.getElementById(`NationalIdNo`).focus();
   }
 
@@ -874,7 +861,6 @@ export class EditMemberInformationsComponent implements OnInit {
         this.getMemberInformation();
       }
     });
-   
   }
 
   public ChangeDate() {}
