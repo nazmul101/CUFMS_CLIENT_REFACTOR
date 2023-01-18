@@ -26,6 +26,9 @@ export class MemberGreetingSmsServiceComponent implements OnInit {
   count: number = 0;
   PhoneNumArr: any[] = [];
 
+  AllNumber: string = '';
+  modelDataSMS: any = {};
+
   public pageLoadData: GreetingsSMSPageLoadModel = new GreetingsSMSPageLoadModel();
 
   constructor(
@@ -157,6 +160,9 @@ export class MemberGreetingSmsServiceComponent implements OnInit {
   }
 
   public CheckMethod(data: any) {
+    //new start
+    this.AllNumber = '';
+
     if (data.TrackFlag == 0) {
       data.TrackFlag = 1;
       this.PhoneNumArr.push(data.MobileNo);
@@ -181,13 +187,15 @@ export class MemberGreetingSmsServiceComponent implements OnInit {
   }
 
   public SendSMS() {
-    var AllNumber = '';
-    for (let i = 0; i < this.PhoneNumArr.length - 1; i++) {
-      AllNumber += this.PhoneNumArr + ',';
+    this.spinner.show();
+    this.AllNumber = '';
+    //new start
+    for (let i = 0; i < this.PhoneNumArr.length; i++) {
+      this.AllNumber += this.PhoneNumArr[i] + ',';
     }
-    AllNumber += this.PhoneNumArr[this.PhoneNumArr.length - 1];
+    //new end
 
-    console.log('String Number::->', AllNumber);
+    console.log('String Number::->', this.AllNumber);
     var fValue = this.greetingSMSForm.value.GreetingSMS;
     var message;
     if (fValue == '') {
@@ -196,21 +204,27 @@ export class MemberGreetingSmsServiceComponent implements OnInit {
       message = fValue;
     }
 
-    let modelData: any = {};
-    modelData.Message = message;
-    modelData.AllNumber = AllNumber;
-    console.log('This is data =>>', modelData);
+    this.modelDataSMS = {};
+    this.modelDataSMS.Message = message;
+    this.modelDataSMS.AllNumber = this.AllNumber;
+    console.log('This is data =>>', this.modelDataSMS);
 
     this.greetingSMSInfoService
-      .SendGreetingSMS(modelData)
+      .SendGreetingSMS(this.modelDataSMS)
       .pipe(first())
       .subscribe((data: any) => {
         if (data.Success) {
+          this.spinner.hide();
+          this.AllNumber = '';
+          this.modelDataSMS.AllNumber = '';
           console.log(data.SuccessMessage);
-          alert('SMS Send Done');
+          alert(data.SuccessMessage);
         } else {
+          this.spinner.hide();
+          this.AllNumber = '';
+          this.modelDataSMS.AllNumber = '';
           console.log(data.SuccessMessage);
-          alert('Something wrong!');
+          alert(data.SuccessMessage);
         }
       });
   }
