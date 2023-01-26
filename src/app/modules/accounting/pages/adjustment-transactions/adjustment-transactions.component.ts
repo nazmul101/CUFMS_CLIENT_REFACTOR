@@ -57,6 +57,8 @@ export class AdjustmentTransactionsComponent implements OnInit, OnDestroy {
   PrintFlag: any;
   VoucherNo: any;
   ManualAccNoFlag: boolean = false;
+  imageUrl: string = '';
+  sigUrl : string='';
 
   constructor(
     private fb: FormBuilder,
@@ -205,6 +207,7 @@ export class AdjustmentTransactionsComponent implements OnInit, OnDestroy {
       .subscribe((data) => {
         this.spinner.hide();
         this.detailsData = data;
+        this.ViewImage();
         this.accountDetailsData = data.AccountDetails;
         this.adjustmentForm.controls['MemType'].setValue(data.MemType);
         this.adjustmentForm.controls['AccountNo'].setValue(
@@ -223,6 +226,26 @@ export class AdjustmentTransactionsComponent implements OnInit, OnDestroy {
           this.adjustmentForm.controls['MemberNo'].setValue('');
           document.getElementById(`MemberNo`).focus();
         }
+      });
+  }
+  hideImageModal() {
+    this.imageUrl = '';
+  }
+  hideSigModal(){
+    this.sigUrl='';
+  }
+  ViewImage() {
+    console.log('This is memno', this.adjustmentForm.value.MemberNo);
+    this.spinner.show();
+    var fValue = this.getFormValue();
+    console.log('This is details data', this.detailsData);
+    this.imageService
+      .GetMemberImages(Number(fValue.MemberNo), this.detailsData.MemType)
+      .pipe(takeUntil(this.destroy$))
+      .subscribe((data) => {
+        this.spinner.hide();
+        this.imageUrl = data.ImagePicture;
+        this.sigUrl = data.ImageSignature;
       });
   }
   onMemberEnterEvent(e: KeyboardEvent) {

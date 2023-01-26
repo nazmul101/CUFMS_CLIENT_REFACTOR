@@ -499,6 +499,11 @@
       <img height="216" width="250" src="{{ imageUrl }}" />
     </div>
 
+    <div class="imageSig-popup text-center col-md-3" *ngIf="sigUrl != ''">
+      <span class="popup-cross" (click)="hideSigModal()">X</span>
+      <img height="216" width="250" src="{{ sigUrl }}" />
+    </div>
+
     <div class="popup col-md-5 text-center py-4" *ngIf="showModal">
       <p>Cheque No. Not Available</p>
       <p>Do You Want To Issue New Chq. Book ?</p>

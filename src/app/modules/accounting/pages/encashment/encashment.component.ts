@@ -48,6 +48,7 @@ export class EncashmentComponent implements OnInit {
   displayIFrame = false;
   public Transactions: FormArray;
   imageUrl: string = '';
+  sigUrl : string='';
   VoucherNo: any;
 
   constructor(
@@ -485,11 +486,15 @@ export class EncashmentComponent implements OnInit {
       .subscribe((data) => {
         this.spinner.hide();
         this.imageUrl = data.ImagePicture;
+        this.sigUrl = data.ImageSignature;
       });
   }
 
   hideImageModal() {
     this.imageUrl = '';
+  }
+  hideSigModal(){
+    this.sigUrl='';
   }
 
   public getReportToken = () => {

@@ -54,6 +54,7 @@ export class BenefitWithdrawalComponent implements OnInit, OnDestroy {
   displayIFrame = false;
   public Transactions: FormArray;
   imageUrl: string = '';
+  sigUrl : string='';
   TrnAmount: number = 0;
   TransactionType: any;
   PrintFlag: any;
@@ -574,6 +575,7 @@ export class BenefitWithdrawalComponent implements OnInit, OnDestroy {
       .subscribe((data) => {
         this.spinner.hide();
         this.imageUrl = data.ImagePicture;
+        this.sigUrl = data.ImageSignature;
       });
   }
 
@@ -582,6 +584,9 @@ export class BenefitWithdrawalComponent implements OnInit, OnDestroy {
   }
   hideImageModal() {
     this.imageUrl = '';
+  }
+  hideSigModal(){
+    this.sigUrl='';
   }
 
   //
