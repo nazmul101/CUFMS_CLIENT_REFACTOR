@@ -48,7 +48,7 @@ export class EncashmentComponent implements OnInit {
   displayIFrame = false;
   public Transactions: FormArray;
   imageUrl: string = '';
-  sigUrl : string='';
+  sigUrl: string = '';
   VoucherNo: any;
 
   constructor(
@@ -486,15 +486,21 @@ export class EncashmentComponent implements OnInit {
       .subscribe((data) => {
         this.spinner.hide();
         this.imageUrl = data.ImagePicture;
-        this.sigUrl = data.ImageSignature;
+        if (data.ImageSignature == null) {
+          this.sigUrl = '';
+        } else {
+          this.sigUrl = data.ImageSignature;
+        }
+
+        console.log('This is image data >', data);
       });
   }
 
   hideImageModal() {
     this.imageUrl = '';
   }
-  hideSigModal(){
-    this.sigUrl='';
+  hideSigModal() {
+    this.sigUrl = '';
   }
 
   public getReportToken = () => {

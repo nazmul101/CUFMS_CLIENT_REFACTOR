@@ -245,7 +245,11 @@ export class AdjustmentTransactionsComponent implements OnInit, OnDestroy {
       .subscribe((data) => {
         this.spinner.hide();
         this.imageUrl = data.ImagePicture;
-        this.sigUrl = data.ImageSignature;
+        if (data.ImageSignature == null) {
+          this.sigUrl = '';
+        } else {
+          this.sigUrl = data.ImageSignature;
+        }
       });
   }
   onMemberEnterEvent(e: KeyboardEvent) {

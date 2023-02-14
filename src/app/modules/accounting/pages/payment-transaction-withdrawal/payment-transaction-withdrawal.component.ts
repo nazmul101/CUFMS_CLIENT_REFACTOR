@@ -71,7 +71,7 @@ export class PaymentTransactionWithdrawalComponent
 
   public Transactions: FormArray;
   imageUrl: string = '';
-  sigUrl : string='';
+  sigUrl: string = '';
 
   public withdrawalViewModel = new WithdrawalViewModel();
   constructor(
@@ -644,8 +644,8 @@ export class PaymentTransactionWithdrawalComponent
   hideImageModal() {
     this.imageUrl = '';
   }
-  hideSigModal(){
-    this.sigUrl='';
+  hideSigModal() {
+    this.sigUrl = '';
   }
   refresh() {
     location.reload();
@@ -662,10 +662,13 @@ export class PaymentTransactionWithdrawalComponent
       .subscribe((data) => {
         this.spinner.hide();
         this.imageUrl = data.ImagePicture;
-        this.sigUrl = data.ImageSignature;
+        if (data.ImageSignature == null) {
+          this.sigUrl = '';
+        } else {
+          this.sigUrl = data.ImageSignature;
+        }
       });
   }
- 
 
   public getReportToken = () => {
     if (this.paymentWithdrawalForm.controls['MemberNo'].value == '') {

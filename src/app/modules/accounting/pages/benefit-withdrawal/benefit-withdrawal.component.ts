@@ -54,7 +54,7 @@ export class BenefitWithdrawalComponent implements OnInit, OnDestroy {
   displayIFrame = false;
   public Transactions: FormArray;
   imageUrl: string = '';
-  sigUrl : string='';
+  sigUrl: string = '';
   TrnAmount: number = 0;
   TransactionType: any;
   PrintFlag: any;
@@ -310,11 +310,9 @@ export class BenefitWithdrawalComponent implements OnInit, OnDestroy {
 
   onAccountNoSelect(value: string): void {
     this.spinner.show();
-    this.interestWithdrawalForm.controls['AccountNo'].setValue(
-      value
-    );
+    this.interestWithdrawalForm.controls['AccountNo'].setValue(value);
     var fValue = this.interestWithdrawalForm.value;
-    
+
     this.pService
       .GetAccountDetails(fValue)
       .pipe(takeUntil(this.destroy$))
@@ -575,7 +573,11 @@ export class BenefitWithdrawalComponent implements OnInit, OnDestroy {
       .subscribe((data) => {
         this.spinner.hide();
         this.imageUrl = data.ImagePicture;
-        this.sigUrl = data.ImageSignature;
+        if (data.ImageSignature == null) {
+          this.sigUrl = '';
+        } else {
+          this.sigUrl = data.ImageSignature;
+        }
       });
   }
 
@@ -585,8 +587,8 @@ export class BenefitWithdrawalComponent implements OnInit, OnDestroy {
   hideImageModal() {
     this.imageUrl = '';
   }
-  hideSigModal(){
-    this.sigUrl='';
+  hideSigModal() {
+    this.sigUrl = '';
   }
 
   //
