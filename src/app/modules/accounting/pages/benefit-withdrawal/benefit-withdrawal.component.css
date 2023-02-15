@@ -40,8 +40,12 @@
   border: none !important;
 }
 .btn_1 {
-  padding: 4px 35px !important;
+  padding: 4px 31px !important;
   transition: 0.7s ease-in;
   /* background: #6dad4f; */
   color: #fff;
+}
+
+.btn {
+  padding: 4px 31px !important;
 }
