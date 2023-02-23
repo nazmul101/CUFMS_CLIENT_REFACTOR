@@ -74,6 +74,8 @@ export class AccountBalanceTransferComponent implements OnInit, OnDestroy {
       ToMemberNo: new FormControl('', [Validators.required]),
       ToAccountTypeCode: new FormControl('', [Validators.required]),
       ToAccountTypeId: new FormControl(''),
+      FromAccountNo: new FormControl(''),
+      ToAccountNo: new FormControl(''),
 
       VoucherNo: new FormControl('', [Validators.required]),
       InterestAmount: new FormControl(''),
@@ -119,8 +121,7 @@ export class AccountBalanceTransferComponent implements OnInit, OnDestroy {
       .getMemberDetails(value)
       .pipe(takeUntil(this.destroy$))
       .subscribe((sResponse) => {
-
-        console.log("AllMemberInfo===>",sResponse)
+        console.log('AllMemberInfo===>', sResponse);
         this.fromMemberDetails.Member = sResponse;
         this.fromMemberDetails.AccountNo = null;
         this.fromMemberDetails.Balance = null;
@@ -150,7 +151,15 @@ export class AccountBalanceTransferComponent implements OnInit, OnDestroy {
       .subscribe(
         (sResponse) => {
           if (sResponse.AccountNo) {
+            console.log('This from member details >>', sResponse);
             this.fromMemberDetails = sResponse;
+            if (this.fromMemberDetails.AccList.length === 1) {
+              this.setupForm.controls['FromAccountNo'].setValue(
+                this.fromMemberDetails.AccList[0]
+              );
+            } else {
+              this.setupForm.controls['FromAccountNo'].setValue(0);
+            }
             this.spinner.hide();
           } else {
             this.spinner.hide();
@@ -168,6 +177,42 @@ export class AccountBalanceTransferComponent implements OnInit, OnDestroy {
       );
     document.getElementById(`ToMemberNo`).focus();
   }
+
+  AccountNoChangeHandler = (e) => {
+    this.fromMemberDetails.AccountNo = +e.target.value;
+    this.spinner.show();
+    this.balanceTransferService
+      .GetFromMemberDetails({ data: this.fromMemberDetails })
+      .pipe(takeUntil(this.destroy$))
+      .subscribe(
+        (sResponse) => {
+          if (sResponse.AccountNo) {
+            console.log('This from member details by AccNo >>', sResponse);
+            this.fromMemberDetails = sResponse;
+            if (this.fromMemberDetails.AccList.length === 1) {
+              this.setupForm.controls['FromAccountNo'].setValue(
+                this.fromMemberDetails.AccList[0]
+              );
+            } else {
+              this.setupForm.controls['FromAccountNo'].setValue(0);
+            }
+            this.spinner.hide();
+          } else {
+            this.spinner.hide();
+            this.toMemberDetails = sResponse;
+            this.fromMemberDetails.AccountNo = null;
+            this.fromMemberDetails.Balance = null;
+            alert('Account Not Found!');
+          }
+        },
+        (err) => {
+          this.spinner.hide();
+          this.fromMemberDetails = null;
+          alert('Something went wrong.');
+        }
+      );
+    document.getElementById(`ToMemberNo`).focus();
+  };
 
   onToMemberChange(value: number): any {
     this.commonService
@@ -201,7 +246,15 @@ export class AccountBalanceTransferComponent implements OnInit, OnDestroy {
       .subscribe(
         (sResponse) => {
           if (sResponse.AccountNo) {
+            console.log('This To member details >>', sResponse);
             this.toMemberDetails = sResponse;
+            if (this.toMemberDetails.AccList.length === 1) {
+              this.setupForm.controls['ToAccountNo'].setValue(
+                this.toMemberDetails.AccList[0]
+              );
+            } else {
+              this.setupForm.controls['ToAccountNo'].setValue(0);
+            }
             this.spinner.hide();
           } else {
             this.spinner.hide();
@@ -219,6 +272,42 @@ export class AccountBalanceTransferComponent implements OnInit, OnDestroy {
       );
     document.getElementById(`VoucherNo`).focus();
   }
+
+  ToAccountNoChangeHandler = (e) => {
+    this.toMemberDetails.AccountNo = +e.target.value;
+    this.spinner.show();
+    this.balanceTransferService
+      .GetToMemberDetails(this.toMemberDetails)
+      .pipe(takeUntil(this.destroy$))
+      .subscribe(
+        (sResponse) => {
+          if (sResponse.AccountNo) {
+            console.log('This To member details >>', sResponse);
+            this.toMemberDetails = sResponse;
+            if (this.toMemberDetails.AccList.length === 1) {
+              this.setupForm.controls['ToAccountNo'].setValue(
+                this.toMemberDetails.AccList[0]
+              );
+            } else {
+              this.setupForm.controls['ToAccountNo'].setValue(0);
+            }
+            this.spinner.hide();
+          } else {
+            this.spinner.hide();
+            this.toMemberDetails = sResponse;
+            this.toMemberDetails.AccountNo = null;
+            this.toMemberDetails.Balance = null;
+            alert('Account Not Found!');
+          }
+        },
+        (err) => {
+          this.spinner.hide();
+          this.fromMemberDetails = null;
+          alert('Something went wrong.');
+        }
+      );
+    document.getElementById(`VoucherNo`).focus();
+  };
 
   calculateTransAmount(intAmount: string, pAmount: string) {
     let total =

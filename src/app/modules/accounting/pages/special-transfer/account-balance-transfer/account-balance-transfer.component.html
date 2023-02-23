@@ -6,7 +6,6 @@
           Account Balance Transfer From..........
         </p>
         <div class="card">
-
           <div class="card-body">
             <div class="form-group row">
               <label class="col-md-3 col-form-label"
@@ -57,12 +56,48 @@
               </div>
             </div>
 
-            <div class="form-group row">
+            <!-- <div class="form-group row">
               <label class="col-md-3 col-form-label">Account No:</label>
               <div class="form-group col-md-5">
                 <div class="form-control mt-0 pt-0">
                   {{ fromMemberDetails.AccountNo }}
                 </div>
+              </div>
+            </div> -->
+
+            <div class="form-group row">
+              <label class="col-md-3 col-form-label">Account No:</label>
+              <div
+                *ngIf="fromMemberDetails?.AccList?.length <= 1"
+                class="form-group col-md-5"
+              >
+                <input
+                  type="text"
+                  class="form-control"
+                  id="FromAccountNo"
+                  formControlName="FromAccountNo"
+                  name="FromAccountNo"
+                  disabled
+                />
+              </div>
+
+              <div
+                *ngIf="fromMemberDetails?.AccList?.length > 1"
+                class="form-group col-md-5"
+              >
+                <select
+                  formControlName="FromAccountNo"
+                  class="form-control"
+                  (change)="AccountNoChangeHandler($event)"
+                >
+                  <option value="0">-Select-</option>
+                  <option
+                    *ngFor="let item of fromMemberDetails.AccList"
+                    [value]="item"
+                  >
+                    {{ item }}
+                  </option>
+                </select>
               </div>
             </div>
 
@@ -182,12 +217,48 @@
               </div>
             </div>
 
-            <div class="form-group row">
+            <!-- <div class="form-group row">
               <label class="col-md-3 col-form-label">Account No:</label>
               <div class="form-group col-md-5">
                 <div class="form-control mt-0 pt-0">
                   {{ toMemberDetails.AccountNo }}
                 </div>
+              </div>
+            </div> -->
+
+            <div class="form-group row">
+              <label class="col-md-3 col-form-label">Account No:</label>
+              <div
+                *ngIf="toMemberDetails?.AccList?.length <= 1"
+                class="form-group col-md-5"
+              >
+                <input
+                  type="text"
+                  class="form-control"
+                  id="ToAccountNo"
+                  formControlName="ToAccountNo"
+                  name="ToAccountNo"
+                  disabled
+                />
+              </div>
+
+              <div
+                *ngIf="toMemberDetails?.AccList?.length > 1"
+                class="form-group col-md-5"
+              >
+                <select
+                  formControlName="ToAccountNo"
+                  class="form-control"
+                  (change)="ToAccountNoChangeHandler($event)"
+                >
+                  <option value="0">-Select-</option>
+                  <option
+                    *ngFor="let item of toMemberDetails.AccList"
+                    [value]="item"
+                  >
+                    {{ item }}
+                  </option>
+                </select>
               </div>
             </div>
 
@@ -219,7 +290,7 @@
               <label class="col-md-3 col-form-label">Interest Amount:</label>
               <div class="form-group col-md-5">
                 <input
-                appOnlyNumber
+                  appOnlyNumber
                   type="text"
                   class="form-control"
                   (change)="
@@ -237,7 +308,7 @@
               <label class="col-md-3 col-form-label">Principal Amount :</label>
               <div class="form-group col-md-5">
                 <input
-                appOnlyNumber
+                  appOnlyNumber
                   type="text"
                   class="form-control"
                   (change)="
@@ -257,7 +328,7 @@
               >
               <div class="form-group col-md-5">
                 <input
-                appOnlyNumber
+                  appOnlyNumber
                   type="text"
                   class="form-control"
                   formControlName="TransactionAmount"
