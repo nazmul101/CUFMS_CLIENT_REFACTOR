@@ -123,11 +123,9 @@ export class LoanApplicationInfoComponent implements OnInit, OnDestroy {
   }
   public onAccountTypeChangekeydown(e: KeyboardEvent): void {
     if (e.keyCode != 13) return;
-    if(this.loanInfoForm.controls['LoanAccountTypeCode'].value=='')
-    {
+    if (this.loanInfoForm.controls['LoanAccountTypeCode'].value == '') {
       document.getElementById(`LoanAccountTypeCode`).focus();
-      return
-
+      return;
     }
     let value = this.loanInfoForm.value.LoanAccountTypeCode;
     this.spinner.show();
@@ -179,8 +177,7 @@ export class LoanApplicationInfoComponent implements OnInit, OnDestroy {
       this.loanInfoForm.controls['LoanMemberNo'].setValue('');
       return;
     }
-    if(this.loanInfoForm.controls['LoanMemberNo'].value==' ')
-    {
+    if (this.loanInfoForm.controls['LoanMemberNo'].value == ' ') {
       document.getElementById(`LoanMemberNo`).focus();
     }
 
@@ -202,18 +199,24 @@ export class LoanApplicationInfoComponent implements OnInit, OnDestroy {
           alert(data.Message);
         } else {
           console.log('here is coming');
+          // if (data.ShareGuarantorData[0] === null) {
+          //   console.log('logic working');
+          // } else
           if (
-            data.ShareGuarantorData != null &&
-            data.ShareGuarantorData != undefined
+            data.ShareGuarantorData[0] != null &&
+            data.ShareGuarantorData[0] != undefined
           ) {
+            console.log('here is ShareGuarantorData');
             console.log(data.ShareGuarantorData);
             if (
               data.ShareGuarantorData.length > 0 &&
               data.ShareGuarantorData[0].Success == true
             ) {
+              console.log('here is calling changeLoanMemberNo');
               this.applicationService.changeLoanMemberNo(
                 data.ShareGuarantorData
               );
+              console.log('here is calculating');
               var tot = 0;
               for (var i = 0; i < data.ShareGuarantorData.length; i++) {
                 tot += Number(data.ShareGuarantorData[i].ShareAmount);
@@ -247,14 +250,18 @@ export class LoanApplicationInfoComponent implements OnInit, OnDestroy {
         document.getElementById(`LoanApplicationAmount`).focus();
         this.spinner.hide();
       });
-
   }
 
   public onMemberNoChangekeydown(e: KeyboardEvent): void {
     if (e.keyCode != 13) return;
-    console.log("HelloTest==>",this.loanInfoForm.controls['LoanMemberNo'].value)
-    if(this.loanInfoForm.controls['LoanMemberNo'].value=='' || this.loanInfoForm.controls['LoanMemberNo'].value==null )
-    {
+    console.log(
+      'HelloTest==>',
+      this.loanInfoForm.controls['LoanMemberNo'].value
+    );
+    if (
+      this.loanInfoForm.controls['LoanMemberNo'].value == '' ||
+      this.loanInfoForm.controls['LoanMemberNo'].value == null
+    ) {
       document.getElementById(`LoanMemberNo`).focus();
       return;
     }
