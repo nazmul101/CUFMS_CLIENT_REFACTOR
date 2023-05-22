@@ -198,10 +198,7 @@ export class LoanApplicationInfoComponent implements OnInit, OnDestroy {
         if (!data.Success) {
           alert(data.Message);
         } else {
-          console.log('here is coming');
-          // if (data.ShareGuarantorData[0] === null) {
-          //   console.log('logic working');
-          // } else
+          console.log('here is coming');        
           if (
             data.ShareGuarantorData[0] != null &&
             data.ShareGuarantorData[0] != undefined

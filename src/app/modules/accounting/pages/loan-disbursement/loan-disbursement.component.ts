@@ -40,10 +40,8 @@ export class LoanDisbursementComponent implements OnInit, OnDestroy {
   UserData: UserInfo;
   loanDisbursementForm: FormGroup;
   private destroy$: Subject<void> = new Subject<void>();
-  public inputHelpData: LoanDisbursementInputHelp =
-    new LoanDisbursementInputHelp();
-  public detailsData: LoanDisbursementDataModel =
-    new LoanDisbursementDataModel();
+  public inputHelpData: LoanDisbursementInputHelp = new LoanDisbursementInputHelp();
+  public detailsData: LoanDisbursementDataModel = new LoanDisbursementDataModel();
   private reportModel: ReportCommonModel = new ReportCommonModel();
   displayIFrame = false;
   public accountViewModel: DisbursementAccountViewModel;
@@ -53,7 +51,7 @@ export class LoanDisbursementComponent implements OnInit, OnDestroy {
   public isDisabled: boolean = false;
   public PrintFOptFlag: any;
   public PrintFlag: any;
-  VoucherNo:any;
+  VoucherNo: any;
 
   constructor(
     private fb: FormBuilder,
@@ -73,7 +71,7 @@ export class LoanDisbursementComponent implements OnInit, OnDestroy {
   ngOnInit(): void {
     this.store.pipe(select(getUserInfo)).subscribe((userInfo: UserInfo) => {
       this.UserData = userInfo;
-      console.log("All Store Data--->>>", this.UserData)
+      console.log('All Store Data--->>>', this.UserData);
     });
     this.initializeForm();
     this.getInputHelp();
@@ -151,17 +149,16 @@ export class LoanDisbursementComponent implements OnInit, OnDestroy {
       });
   }
 
-  onApplicationNoEvent(e:KeyboardEvent) {
+  onApplicationNoEvent(e: KeyboardEvent) {
     if (e.keyCode != 13) return;
-    if(!this.loanDisbursementForm.value.ApplicationNo){
+    if (!this.loanDisbursementForm.value.ApplicationNo) {
       document.getElementById(`MemberNo`).focus();
-    }else{
+    } else {
       if (!this.UserData?.AutoVchflag) {
         document.getElementById(`VoucherNo`).focus();
       } else {
         document.getElementById(`TransactionTypeCode`).focus();
       }
-
     }
   }
 
@@ -204,7 +201,7 @@ export class LoanDisbursementComponent implements OnInit, OnDestroy {
           alert(data.Message);
           return;
         }
-        console.log("this is member data=> ",data);
+        console.log('this is member data=> ', data);
         this.detailsData = data;
         this.loanDisbursementForm.controls['MemType'].setValue(data.MemType);
         document.getElementById(`AccountTypeCode`).focus();
@@ -447,16 +444,21 @@ export class LoanDisbursementComponent implements OnInit, OnDestroy {
       alert('Please fill all the required field!');
       return;
     }
-    this.spinner.show();
     var fValue = this.getFormValue() as LoanDisbursementCreateModel;
+    if (fValue.AccountTypeCode == '670') {
+      alert('Please disburse OD loan from Withdraw page!');
+      return;
+    }
+    this.spinner.show();
+
     fValue.AutoVchflag = this.UserData.AutoVchflag;
     this.pService
       .Submit(fValue)
       .pipe(takeUntil(this.destroy$))
       .subscribe((data) => {
         this.spinner.hide();
-        this.VoucherNo=data.VoucherNo;
-        console.log("data---->",data)
+        this.VoucherNo = data.VoucherNo;
+        console.log('data---->', data);
         if (!data.Success) {
           alert(data.Message);
           return;
@@ -511,12 +513,12 @@ export class LoanDisbursementComponent implements OnInit, OnDestroy {
     this.reportModel.Values.push(
       new ReportKeyValue('MemberName', this.detailsData.MemberName)
     );
-    if( this.UserData.AutoVchflag)
-    {
+    if (this.UserData.AutoVchflag) {
       this.reportModel.Values.push(new ReportKeyValue('VchNo', this.VoucherNo));
-    }
-    else{
-      this.reportModel.Values.push(new ReportKeyValue('VchNo', fValue.VoucherNo));
+    } else {
+      this.reportModel.Values.push(
+        new ReportKeyValue('VchNo', fValue.VoucherNo)
+      );
     }
 
     this.reportModel.Values.push(
