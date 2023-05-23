@@ -278,7 +278,7 @@ export class LoanDefaulterReportComponent implements OnInit {
     if (this.chbIsMemberTypeStatus == true) {
       this.MemNo = 0;
     } else {
-      this.colValue = this.LoanDefaultForm.value.MemberNoInput;
+      this.MemNo = this.LoanDefaultForm.value.MemberNoInput;
     }
 
     if (this.chbIsGroupTypeStatus == true) {
@@ -342,7 +342,7 @@ export class LoanDefaulterReportComponent implements OnInit {
       });
   }
 
-  public getReportToken = (type:any) => {
+  public getReportToken = (type: any) => {
     var fValue = this.LoanDefaultForm.value;
     if (
       fValue.LoanInfoRb == 0 &&
