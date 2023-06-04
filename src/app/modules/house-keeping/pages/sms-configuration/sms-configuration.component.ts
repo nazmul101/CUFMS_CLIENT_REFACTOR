@@ -30,6 +30,7 @@ export class SmsConfigurationComponent implements OnInit {
       senderID: new FormControl('', [Validators.required]),
       apiKey: new FormControl('', [Validators.required]),
       secretKey: new FormControl('', [Validators.required]),
+      smsTime: new FormControl('', [Validators.required]),
     });
   }
 
@@ -75,6 +76,9 @@ export class SmsConfigurationComponent implements OnInit {
           this.SMSConfigurationForm.controls['secretKey'].setValue(
             this.dataList[0].Secretkey
           );
+          this.SMSConfigurationForm.controls['smsTime'].setValue(
+            this.dataList[0].SMSTime
+          );
           console.log('this is page load data', this.dataList);
         },
         (err) => {
@@ -94,6 +98,7 @@ export class SmsConfigurationComponent implements OnInit {
         Senderid: this.SMSConfigurationForm.value.senderID,
         Apikey: this.SMSConfigurationForm.value.apiKey,
         Secretkey: this.SMSConfigurationForm.value.secretKey,
+        SMSTime: this.SMSConfigurationForm.value.smsTime,
       };
 
       this.houseKeepingService
@@ -124,6 +129,7 @@ export class SmsConfigurationComponent implements OnInit {
         Senderid: this.SMSConfigurationForm.value.senderID,
         Apikey: this.SMSConfigurationForm.value.apiKey,
         Secretkey: this.SMSConfigurationForm.value.secretKey,
+        SMSTime: this.SMSConfigurationForm.value.smsTime,
       };
 
       this.houseKeepingService
