@@ -237,6 +237,7 @@ export class StandardProcessComponent implements OnInit, OnDestroy {
     }
 
     this.getReportToken();
+    window.location.reload();
   }
 
   public setParameter2(): void {
@@ -274,6 +275,7 @@ export class StandardProcessComponent implements OnInit, OnDestroy {
     }
 
     this.getReportToken();
+    window.location.reload();
   }
 
   public getReportToken = () => {
@@ -286,6 +288,7 @@ export class StandardProcessComponent implements OnInit, OnDestroy {
       .subscribe(
         (x) => {
           this.setIframe(x);
+
           this.spinner.hide();
         },
         (err) => {

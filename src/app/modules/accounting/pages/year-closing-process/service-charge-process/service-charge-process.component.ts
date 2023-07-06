@@ -209,7 +209,14 @@ export class ServiceChargeProcessComponent implements OnInit, OnDestroy {
       return;
     }
     this.spinner.show();
-    this.setParameter();
+    if (this.setupForm.value.AccountTypeCode == '0') {
+      console.log('AccountTypeCode is 0');
+      this.setParameterSMSCharge();
+    }
+    else{
+      this.setParameter();
+    }
+    
     this.displayIFrame = true;
     console.log(this.reportModel);
     this.aService
@@ -236,6 +243,20 @@ export class ServiceChargeProcessComponent implements OnInit, OnDestroy {
 
     this.reportModel.Values.push(
       new ReportKeyValue('AccNo', fValue.AccountTypeCode)
+    );
+  }
+
+  private setParameterSMSCharge(): void {
+    var fValue = this.setupForm.value;
+    this.reportModel.Values = [];
+    this.reportModel.ReportName = 'CCULB_rptCsServiceChargeReport';
+
+    this.reportModel.Values.push(
+      new ReportKeyValue('AccTypeName', 'SMS Service Charge')
+    );
+
+    this.reportModel.Values.push(
+      new ReportKeyValue('AccNo', '112')
     );
   }
 
