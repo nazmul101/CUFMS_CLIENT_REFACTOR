@@ -56,7 +56,7 @@ export class SlabMaintainDepositAndSchemeComponent implements OnInit {
       BonusAmount: new FormControl('0'),
       InterestRate: new FormControl('0'),
       MonthBelow: new FormControl('0'),
-      SlabId: new FormControl('0')
+      SlabId: new FormControl('0'),
     });
   }
   loadData() {
@@ -70,10 +70,10 @@ export class SlabMaintainDepositAndSchemeComponent implements OnInit {
             this.slabService.data.TypeClass == 5 &&
             this.slabService.data.BenefitBy == 2
           ) {
-            debugger
+            debugger;
             this.dataList52 = x.GvDetails52;
           } else {
-            debugger
+            debugger;
             this.dataList = x.GvDetails;
           }
           this.slabMaintainLoadData = x;
@@ -110,14 +110,14 @@ export class SlabMaintainDepositAndSchemeComponent implements OnInit {
         data.TypeCode = this.SlabMaintainLoanForm.value.TypeCode;
         if (this.dataList.length != 0) {
           console.log(this.dataList);
-          debugger
+          debugger;
           var selectedCode = this.dataList.find(
             (x) =>
               x.AtyFlag == data.SlabFlag &&
-              x.AtyIntRate == data.PensionInterestRate &&
+              //x.AtyIntRate == data.PensionInterestRate &&
+              //x.AtyMatureAmt == data.BenefitAmount &&
               x.AtyPeriod == data.PeriodMonth &&
-              x.AtyRecords == data.PensionRecord &&
-              x.AtyMatureAmt == data.BenefitAmount
+              x.AtyRecords == data.PensionRecord
           );
           if (selectedCode) {
             this.toastr.error('This data is already in the list!', 'Error');
@@ -202,7 +202,7 @@ export class SlabMaintainDepositAndSchemeComponent implements OnInit {
       this.btnUpdatePre = true;
     } else {
       console.log('This is AtyRecord>>>>>', data.AtyRecords);
-      debugger
+      debugger;
       this.SlabMaintainLoanForm.controls['SlabId'].setValue(data.Id);
       this.SlabMaintainLoanForm.controls['SlabFlag'].setValue(data.AtyFlag);
       this.SlabMaintainLoanForm.controls['PensionRecord'].setValue(
@@ -306,10 +306,10 @@ export class SlabMaintainDepositAndSchemeComponent implements OnInit {
       );
       if (selectedCode) {
         this.toastr.error('This data is already in the list!', 'Error');
-      }else{
+      } else {
         if (confirm('Are you sure, you want to update the information?')) {
           var data = new SlabMaintainInsertDataModel();
-          debugger
+          debugger;
           data.Id = this.SlabMaintainLoanForm.value.SlabId;
           data.BenefitAmount = this.SlabMaintainLoanForm.value.BenefitAmount;
           data.BonusAmount = this.SlabMaintainLoanForm.value.BonusAmount;
