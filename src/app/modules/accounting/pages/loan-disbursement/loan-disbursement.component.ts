@@ -230,6 +230,14 @@ export class LoanDisbursementComponent implements OnInit, OnDestroy {
       this.inputHelpData.AccountTypeList,
       value
     );
+    if (value == 670) {
+      this.spinner.hide();
+      alert('For OD loan please disburse from Withdraw page');
+      this.loanDisbursementForm.controls['AccountTypeId'].setValue(0);
+      this.loanDisbursementForm.controls['AccountTypeCode'].setValue('');
+      return;
+    }
+
     this.loanDisbursementForm.controls['AccountTypeId'].setValue(
       item != null ? item.Id : 0
     );
@@ -238,6 +246,7 @@ export class LoanDisbursementComponent implements OnInit, OnDestroy {
     );
 
     var fValue = this.loanDisbursementForm.value;
+
     this.pService
       .OnAccountTypeChange(fValue)
       .pipe(takeUntil(this.destroy$))
