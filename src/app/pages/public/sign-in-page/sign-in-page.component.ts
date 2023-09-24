@@ -14,8 +14,9 @@ export class SignInPageComponent implements OnInit {
   returnUrl: string;
   greetings: string;
   currentYear: any;
+  currentVersion: any;
 
-  SignInForm : FormGroup;
+  SignInForm: FormGroup;
 
   constructor(
     private route: ActivatedRoute,
@@ -44,15 +45,15 @@ export class SignInPageComponent implements OnInit {
     }
     const value = new Date().getFullYear();
     this.currentYear = value;
+    this.currentVersion = 'V1.11';
   }
 
-  initializeForm(){
+  initializeForm() {
     this.SignInForm = new FormGroup({
       LoginID: new FormControl('', [Validators.required]),
-      Password: new FormControl('')
+      Password: new FormControl(''),
     });
   }
-
 
   onEnterUsernameHandler(e: KeyboardEvent) {
     if (e.keyCode != 13) return;
@@ -60,19 +61,18 @@ export class SignInPageComponent implements OnInit {
     //e.preventDefault();
   }
 
-  onEnterPasswordHandler(e: KeyboardEvent){
-    if( e.keyCode != 13 ) return;
+  onEnterPasswordHandler(e: KeyboardEvent) {
+    if (e.keyCode != 13) return;
     document.getElementById(`submit`).focus();
   }
-  
 
-  onKeyDownUsername(e: KeyboardEvent){
-    return ( 
-      (e.keyCode >= 48 && e.keyCode <= 57) 
-      || (e.keyCode == 8)
-      || (e.keyCode >= 96 && e.keyCode <= 105)
-      || (e.keyCode == 9)
-      );
+  onKeyDownUsername(e: KeyboardEvent) {
+    return (
+      (e.keyCode >= 48 && e.keyCode <= 57) ||
+      e.keyCode == 8 ||
+      (e.keyCode >= 96 && e.keyCode <= 105) ||
+      e.keyCode == 9
+    );
   }
 
   // testButton = (e) => {
@@ -87,7 +87,7 @@ export class SignInPageComponent implements OnInit {
       this.toastr.info('Username is required field !', 'Warning');
       return;
     }
-    if (!this.Password ) {
+    if (!this.Password) {
       //console.log("password is required! " + this.LoginID);
       this.toastr.info('Password is required field !', 'Warning');
       return;
