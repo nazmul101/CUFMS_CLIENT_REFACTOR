@@ -45,7 +45,7 @@ export class SignInPageComponent implements OnInit {
     }
     const value = new Date().getFullYear();
     this.currentYear = value;
-    this.currentVersion = 'V1.11';
+    this.currentVersion = 'V1.0011';
   }
 
   initializeForm() {
