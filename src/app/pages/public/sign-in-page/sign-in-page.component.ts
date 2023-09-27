@@ -1,22 +1,25 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, OnDestroy } from '@angular/core';
 import { FormGroup, FormControl, Validators } from '@angular/forms';
 import { Router, ActivatedRoute } from '@angular/router';
 import { NgxSpinnerService } from 'ngx-spinner';
 import { ToastrService } from 'ngx-toastr';
 import { AuthenticationService } from '../../../services/authentication.service';
+import { Subject } from 'rxjs';
+import { takeUntil } from 'rxjs/operators';
 
 @Component({
   selector: 'app-sign-in-page',
   templateUrl: './sign-in-page.component.html',
   styleUrls: ['./sign-in-page.component.css'],
 })
-export class SignInPageComponent implements OnInit {
+export class SignInPageComponent implements OnInit, OnDestroy {
   returnUrl: string;
   greetings: string;
   currentYear: any;
   currentVersion: any;
 
   SignInForm: FormGroup;
+  private destroy$: Subject<void> = new Subject<void>();
 
   constructor(
     private route: ActivatedRoute,
@@ -45,7 +48,19 @@ export class SignInPageComponent implements OnInit {
     }
     const value = new Date().getFullYear();
     this.currentYear = value;
-    this.currentVersion = 'V1.0011';
+
+    // get currentVersion
+    this.authenticationService
+      .GetVersion()
+      .pipe(takeUntil(this.destroy$))
+      .subscribe((data) => {
+        console.log('This is currentVersion', data);
+        this.currentVersion = data.versionString;
+      });
+  }
+  ngOnDestroy(): void {
+    this.destroy$.next();
+    this.destroy$.complete();
   }
 
   initializeForm() {
