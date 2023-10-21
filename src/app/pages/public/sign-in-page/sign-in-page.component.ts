@@ -1,21 +1,25 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, OnDestroy } from '@angular/core';
 import { FormGroup, FormControl, Validators } from '@angular/forms';
 import { Router, ActivatedRoute } from '@angular/router';
 import { NgxSpinnerService } from 'ngx-spinner';
 import { ToastrService } from 'ngx-toastr';
 import { AuthenticationService } from '../../../services/authentication.service';
+import { Subject } from 'rxjs';
+import { takeUntil } from 'rxjs/operators';
 
 @Component({
   selector: 'app-sign-in-page',
   templateUrl: './sign-in-page.component.html',
   styleUrls: ['./sign-in-page.component.css'],
 })
-export class SignInPageComponent implements OnInit {
+export class SignInPageComponent implements OnInit, OnDestroy {
   returnUrl: string;
   greetings: string;
   currentYear: any;
+  currentVersion: any;
 
-  SignInForm : FormGroup;
+  SignInForm: FormGroup;
+  private destroy$: Subject<void> = new Subject<void>();
 
   constructor(
     private route: ActivatedRoute,
@@ -44,15 +48,27 @@ export class SignInPageComponent implements OnInit {
     }
     const value = new Date().getFullYear();
     this.currentYear = value;
+
+    // get currentVersion
+    this.authenticationService
+      .GetVersion()
+      .pipe(takeUntil(this.destroy$))
+      .subscribe((data) => {
+        console.log('This is currentVersion', data);
+        this.currentVersion = data.versionString;
+      });
+  }
+  ngOnDestroy(): void {
+    this.destroy$.next();
+    this.destroy$.complete();
   }
 
-  initializeForm(){
+  initializeForm() {
     this.SignInForm = new FormGroup({
       LoginID: new FormControl('', [Validators.required]),
-      Password: new FormControl('')
+      Password: new FormControl(''),
     });
   }
-
 
   onEnterUsernameHandler(e: KeyboardEvent) {
     if (e.keyCode != 13) return;
@@ -60,19 +76,18 @@ export class SignInPageComponent implements OnInit {
     //e.preventDefault();
   }
 
-  onEnterPasswordHandler(e: KeyboardEvent){
-    if( e.keyCode != 13 ) return;
+  onEnterPasswordHandler(e: KeyboardEvent) {
+    if (e.keyCode != 13) return;
     document.getElementById(`submit`).focus();
   }
-  
 
-  onKeyDownUsername(e: KeyboardEvent){
-    return ( 
-      (e.keyCode >= 48 && e.keyCode <= 57) 
-      || (e.keyCode == 8)
-      || (e.keyCode >= 96 && e.keyCode <= 105)
-      || (e.keyCode == 9)
-      );
+  onKeyDownUsername(e: KeyboardEvent) {
+    return (
+      (e.keyCode >= 48 && e.keyCode <= 57) ||
+      e.keyCode == 8 ||
+      (e.keyCode >= 96 && e.keyCode <= 105) ||
+      e.keyCode == 9
+    );
   }
 
   // testButton = (e) => {
@@ -87,7 +102,7 @@ export class SignInPageComponent implements OnInit {
       this.toastr.info('Username is required field !', 'Warning');
       return;
     }
-    if (!this.Password ) {
+    if (!this.Password) {
       //console.log("password is required! " + this.LoginID);
       this.toastr.info('Password is required field !', 'Warning');
       return;

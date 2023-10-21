@@ -17,6 +17,13 @@ export class AuthenticationService {
   };
   constructor(private httpClient: HttpClient) {}
 
+  // GetVersion
+  public GetVersion() {
+    return this.httpClient.get<getVersionModel>(
+      createUrl('Account/GetVersion')
+    );
+  }
+
   //authentications
   LoginService(data): Observable<any> {
     return this.httpClient.post<any>(createUrl('Account/login'), data);
@@ -54,4 +61,8 @@ export class AuthenticationService {
     }
     return false;
   }
+}
+
+export class getVersionModel {
+  versionString: string;
 }
