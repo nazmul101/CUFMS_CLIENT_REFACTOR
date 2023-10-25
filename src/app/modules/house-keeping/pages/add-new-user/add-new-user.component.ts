@@ -98,6 +98,11 @@ export class AddNewUserComponent implements OnInit {
           this.spinner.hide();
           this.userlist = x;
           console.log(this.userlist);
+          var maxIndex = this.userlist.length - 1;
+          this.AddNewUserForm.controls['IdsNo'].setValue(
+            this.userlist[maxIndex].IdsNo + 1
+          );
+          console.log(this.userlist[maxIndex].IdsNo + 1);
         },
         (err) => {
           this.spinner.hide();
