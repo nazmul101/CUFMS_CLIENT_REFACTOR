@@ -733,6 +733,7 @@ export class EditMemberInformationsComponent implements OnInit {
     document.getElementById(`MemIntroMemNo`).focus();
   }
   villageHander(e: KeyboardEvent) {
+    if (e.keyCode != 13) return;
     document.getElementById(`PreMobile`).focus();
   }
   mobileHandler(e: KeyboardEvent) {
