@@ -48,9 +48,32 @@
             >
               {{ item.Description }}
             </option>
+
+            <option
+              *ngFor="let item of inputHelpData2.accTransferAccountTypeList"
+              [value]="item.Id"
+            >
+              {{ item.Description }}
+            </option>
           </select>
         </div>
       </div>
+
+      <div *ngIf="inputHelpData.ShowOldAccNo" class="form-row">
+        <label class="col-md-2 col-form-label">Old A/c No.:</label>
+        <div class="form-group col-md-4">
+          <input
+            id="OldAccountNo"
+            type="text"
+            class="form-control"
+            formControlName="OldAccountNo"
+            (change)="onOldAccNoChange()"
+            (keydown)="onEnterOldAccHandler($event)"
+            appOnlyNumberWithoutDecimal
+          />
+        </div>
+      </div>
+
       <div class="form-row">
         <label class="col-md-2 col-form-label">Account No :</label>
         <div
