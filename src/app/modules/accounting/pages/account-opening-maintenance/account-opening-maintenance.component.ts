@@ -80,6 +80,7 @@ export class AccountOpeningMaintenanceComponent implements OnInit, OnDestroy {
       AccountTypeId: new FormControl('0'),
       MemberNo: new FormControl(''),
       MemberName: new FormControl(''),
+      Age: new FormControl(null),
       OpenDate: new FormControl(''),
       DepositAmount: new FormControl(''),
       FixedDeposit: new FormControl(''),
@@ -144,6 +145,7 @@ export class AccountOpeningMaintenanceComponent implements OnInit, OnDestroy {
           this.showNomiBtn = false;
         } else {
           this.accountOpenForm.controls['MemberName'].setValue(data.MemberName);
+          this.accountOpenForm.controls['Age'].setValue(data.MemAge);
           this.accountOpenForm.controls['CorrAccountNo'].setValue(
             data.CorrAccountNo
           );
@@ -227,34 +229,69 @@ export class AccountOpeningMaintenanceComponent implements OnInit, OnDestroy {
       alert('Please fill all the required field!');
       return;
     }
-    var fValue = this.accountOpenForm.value as IAccountOpenCreate;
-    (fValue.OpenDate =
-      typeof this.accountOpenForm.value.OpenDate == 'string'
-        ? this.accountOpenForm.value.OpenDate
-        : this.convertDateToString(this.accountOpenForm.value.OpenDate)),
-      console.log(fValue);
-    fValue.AccTypeClass = this.AccTypeClass;
-    fValue.SlabDetails = this.slabDetails;
-    fValue.AccCorrType = this.accountViewModel.AccCorrType;
-    this.spinner.show();
-    this.pService
-      .Submit(fValue)
-      .pipe(takeUntil(this.destroy$))
-      .subscribe((data) => {
-        this.spinner.hide();
-        if (data.Success) {
-          if (this.inputHelpData.PrintFlag == 1) {
-            this.getReportToken(data.AccNo);
-            return;
-          }
-          alert(data.Message);
-          location.reload();
-        } else {
-          alert(data.Message);
-        }
-      });
+    if (this.AccTypeClass == 2) {
+      if (
+        confirm('Are you sure Member Age is ok to create this type account?')
+      ) {
+        var fValue = this.accountOpenForm.value as IAccountOpenCreate;
+        (fValue.OpenDate =
+          typeof this.accountOpenForm.value.OpenDate == 'string'
+            ? this.accountOpenForm.value.OpenDate
+            : this.convertDateToString(this.accountOpenForm.value.OpenDate)),
+          console.log(fValue);
+        fValue.AccTypeClass = this.AccTypeClass;
+        fValue.SlabDetails = this.slabDetails;
+        fValue.AccCorrType = this.accountViewModel.AccCorrType;
+        this.spinner.show();
+        this.pService
+          .Submit(fValue)
+          .pipe(takeUntil(this.destroy$))
+          .subscribe((data) => {
+            this.spinner.hide();
+            if (data.Success) {
+              if (this.inputHelpData.PrintFlag == 1) {
+                this.getReportToken(data.AccNo);
+                return;
+              }
+              alert(data.Message);
+              location.reload();
+            } else {
+              alert(data.Message);
+            }
+          });
 
-    console.log('this.printFlag', this.printFlag);
+        console.log('this.printFlag', this.printFlag);
+      }
+    } else {
+      var fValue = this.accountOpenForm.value as IAccountOpenCreate;
+      (fValue.OpenDate =
+        typeof this.accountOpenForm.value.OpenDate == 'string'
+          ? this.accountOpenForm.value.OpenDate
+          : this.convertDateToString(this.accountOpenForm.value.OpenDate)),
+        console.log(fValue);
+      fValue.AccTypeClass = this.AccTypeClass;
+      fValue.SlabDetails = this.slabDetails;
+      fValue.AccCorrType = this.accountViewModel.AccCorrType;
+      this.spinner.show();
+      this.pService
+        .Submit(fValue)
+        .pipe(takeUntil(this.destroy$))
+        .subscribe((data) => {
+          this.spinner.hide();
+          if (data.Success) {
+            if (this.inputHelpData.PrintFlag == 1) {
+              this.getReportToken(data.AccNo);
+              return;
+            }
+            alert(data.Message);
+            location.reload();
+          } else {
+            alert(data.Message);
+          }
+        });
+
+      console.log('this.printFlag', this.printFlag);
+    }
   }
   keyPress(event: any) {
     const pattern = /[0-9\+\-\, ]/;
@@ -387,7 +424,7 @@ export class AccountOpeningMaintenanceComponent implements OnInit, OnDestroy {
       document.getElementById(`interestRate`).focus();
     } else if (this.accountViewModel.ShowFixedMthInt) {
       document.getElementById(`InterestBenefits`).focus();
-    }else{
+    } else {
       document.getElementById(`AutoRenewalId`).focus();
     }
   }
@@ -443,7 +480,7 @@ export class AccountOpeningMaintenanceComponent implements OnInit, OnDestroy {
     if (e.keyCode != 13) return;
     if (this.accountViewModel.ShowSMSService) {
       document.getElementById(`smsService`).focus();
-    }else{
+    } else {
       document.getElementById(`submit`).focus();
     }
   }
@@ -473,7 +510,7 @@ export class AccountOpeningMaintenanceComponent implements OnInit, OnDestroy {
     if (e.keyCode != 13) return;
     if (this.accountViewModel.ShowInterestCalculation) {
       document.getElementById(`InterestCalculationId`).focus();
-    }else{
+    } else {
       document.getElementById(`corrAccount`).focus();
     }
   }

@@ -47,6 +47,7 @@ export interface IAccountOpenMemberDetails {
   MemColCode?: number;
   CorrAccountNo?: string;
   CorrAccountDescriptipn?: string;
+  MemAge?: string;
 }
 
 export class IAccountOpenViewModel {

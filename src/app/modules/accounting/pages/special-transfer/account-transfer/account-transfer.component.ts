@@ -11,16 +11,11 @@ import { SpecialAccountTransferService } from '../../../services/special-account
 import { Subject, throwError } from 'rxjs';
 import {
   CashDepositInputHelp,
-  CashDepositViewModel,
-  ICashDepositAccountDetails,
-  ICashDepositTransactionModel,
   OldMemberViewModel,
 } from '../../../models/cash-deposit.model';
 import { CashDepositService } from 'src/app/services/cash-deposit.service';
 import {
   LoanReceivedReportInputHelp,
-  AccClassDetails,
-  AccNoDetails,
 } from 'src/app/Models/loanreceived-report.model';
 import { LoanReceivedReportService } from 'src/app/services/loanreceived-report.service';
 
@@ -113,40 +108,7 @@ export class AccountTransferComponent implements OnInit {
     }
   }
 
-  // onOldAccNoChange(): void {
-  //   var data = {
-  //     OldMemNo: +this.AccountTransferForm.controls['OldAccountNo'].value,
-  //     AccType: +this.AccountTransferForm.controls['AccountType'].value,
-  //   };
-  //   var fValue = data as OldMemberViewModel;
-  //   this.spinner.show();
-  //   this.pService
-  //     .GetDetailsByOldMemberNo(data as OldMemberViewModel)
-  //     .pipe(takeUntil(this.destroy$))
-  //     .subscribe((data) => {
-  //       this.spinner.hide();
-  //       if (!data.Success) {
-  //         this.AccountTransferForm.controls['OldAccountNo'].setValue('');
-  //         document.getElementById(`OldAccountNo`).focus();
-  //         alert(data.Message);
-  //         return;
-  //       }
-  //       this.AccountTransferForm.controls['MemberNo'].setValue(data.MemNo);
-  //       this.spinner.show();
-  //       this.SpecialAccountTransferService.GetMemberAndAccTypeInfo(data.MemNo)
-  //         .pipe(takeUntil(this.destroy$))
-  //         .subscribe((data) => {
-  //           this.spinner.hide();
-  //           if (!data.Success) {
-  //             this.AccountTransferForm.controls['MemNo'].setValue('');
-  //             this.MemAndAccTypeInfo = null;
-  //             alert(data.Message);
-  //             return;
-  //           }
-  //           this.MemAndAccTypeInfo = data;
-  //         });
-  //     });
-  // }
+  
 
   onOldAccNoChange(): void {
     const data = {

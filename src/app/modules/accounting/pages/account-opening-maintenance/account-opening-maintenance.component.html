@@ -31,6 +31,15 @@
               <div class="col-md-3">
                 <input type="text" class="form-control" disabled formControlName="MemberName" />
               </div>
+              <label class="col-md-1 col-form-label">Age:</label>
+            <div class="col-md-2">
+              <input
+                type="text"
+                class="form-control"
+                formControlName="Age"
+                disabled
+              />
+            </div>
             </div>
 
             <div *ngIf="accountViewModel.ShowOpenDate" class="form-group row">
