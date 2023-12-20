@@ -1,3 +1,4 @@
+import { DatePipe } from '@angular/common';
 import { Component, OnInit } from '@angular/core';
 import { FormBuilder, FormControl, FormGroup } from '@angular/forms';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
@@ -32,6 +33,7 @@ export class AccountEditMaintenanceComponent implements OnInit {
   public slabDetails: IAccountOpenPeriodSlab;
   showNomiBtn: boolean = false;
   constructor(
+    public datepipe: DatePipe,
     private fb: FormBuilder,
     private toaster: ToastrService,
     private modalService: NgbModal,
@@ -103,11 +105,34 @@ export class AccountEditMaintenanceComponent implements OnInit {
     var opDate = this.inputHelpData.OpenDate;
     var arrOpDate = opDate.split('/');
     var fOpDate = arrOpDate[2] + '-' + arrOpDate[1] + '-' + arrOpDate[0];
-    var arrPros = new Date(fOpDate);
 
     var value = this.accountEditForm.value.OpenDate;
+    var opChangedDate = this.accountEditForm.controls['OpenDate'].value;
+
+    if (opChangedDate.toString().length > 10) {
+      value = this.datepipe.transform(opChangedDate, 'dd/MM/yyyy');
+
+      var valueSplit = value.split('/');
+      var valueConcat =
+        valueSplit[2] + '-' + valueSplit[1] + '-' + valueSplit[0];
+    }
+
+    if (this.accountViewModel.AccountClassId == 2) {
+      var yearAdd = this.accountEditForm.value.Period / 12;
+      var yearAfterAdd = +valueSplit[2] + yearAdd;
+      var strdateMatFinal =
+        yearAfterAdd + '-' + valueSplit[1] + '-' + valueSplit[0];
+
+      var dateMatFinal = new Date(strdateMatFinal);
+
+      var dateMatFinalstr = this.datepipe.transform(dateMatFinal, 'dd/MM/yyyy');
+      this.accountEditForm.controls['MaturityDate'].setValue(dateMatFinalstr);
+    }
+
     var valueSplit = value.split('/');
     var valueConcat = valueSplit[2] + '-' + valueSplit[1] + '-' + valueSplit[0];
+
+    var arrPros = new Date(fOpDate);
 
     var finalValue = new Date(valueConcat);
     console.log('initial value', value);
@@ -274,33 +299,28 @@ export class AccountEditMaintenanceComponent implements OnInit {
   }
 
   onUpdate(): void {
-
     if (this.accountEditForm.invalid) {
       alert('Please fill all the required field!');
       return;
     }
     this.spinner.show();
     var fValue = this.accountEditForm.value as IAccountOpenCreate;
-    console.log("AllValue----==>",fValue)
+    console.log('AllValue----==>', fValue);
     fValue.AccCorrType = this.accountViewModel.AccCorrType;
     (fValue.OpenDate =
       typeof this.accountEditForm.value.OpenDate == 'string'
         ? this.accountEditForm.value.OpenDate
         : this.convertDateToString(this.accountEditForm.value.OpenDate)),
+      (fValue.BenefitDates =
+        typeof this.accountEditForm.value.BenefitsDate == 'string'
+          ? this.accountEditForm.value.BenefitsDate
+          : this.convertDateToString(
+              this.accountEditForm.value.BenefitsDate
+            ).toString()),
+      console.log('Checkin==>', fValue.BenefitDates);
 
-        (fValue.BenefitDates =
-          typeof this.accountEditForm.value.BenefitsDate == 'string'
-            ? this.accountEditForm.value.BenefitsDate
-            : this.convertDateToString(this.accountEditForm.value.BenefitsDate).toString()),
-            
-    
-
-console.log("Checkin==>",fValue.BenefitDates)
-
-    
-
-        console.log("Hello Chec====>",fValue.OpenDate);
-      (fValue.SlabDetails = this.slabDetails);
+    console.log('Hello Chec====>', fValue.OpenDate);
+    fValue.SlabDetails = this.slabDetails;
     this.pService
       .Update(fValue)
       .pipe(takeUntil(this.destroy$))
@@ -414,12 +434,11 @@ console.log("Checkin==>",fValue.BenefitDates)
     // });
   };
   convertDateToString(str) {
-    console.log("OKOKOK===>",str)
-    if(str=='' || str==null)
-    {
+    console.log('OKOKOK===>', str);
+    if (str == '' || str == null) {
       return '';
     }
-     
+
     var date = new Date(str),
       mnth = ('0' + (date.getMonth() + 1)).slice(-2),
       day = ('0' + date.getDate()).slice(-2);
