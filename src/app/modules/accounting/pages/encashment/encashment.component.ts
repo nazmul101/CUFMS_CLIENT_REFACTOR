@@ -111,17 +111,31 @@ export class EncashmentComponent implements OnInit {
         this.spinner.hide();
       });
   }
-  public addItem(x: IEncashmentTransactionModel): void {
-    this.Transactions = this.EncashmentForm.get('Transactions') as FormArray;
+  // public addItem(x: IEncashmentTransactionModel): void {
+  //   this.Transactions = this.EncashmentForm.get('Transactions') as FormArray;
+  //   this.Transactions.push(this.AddToTransactions(x));
+  // }
+
+  public addItem(
+    x: IEncashmentTransactionModel,
+    Transactions: FormArray
+  ): void {
+    this.Transactions = Transactions;
     this.Transactions.push(this.AddToTransactions(x));
   }
+
   public ReloadTransactions(data: IEncashmentTransactionModel[]): void {
     this.Transactions = this.EncashmentForm.get('Transactions') as FormArray;
-    while (this.Transactions.length !== 0) {
-      this.Transactions.removeAt(0);
-    }
+    // while (this.Transactions.length !== 0) {
+    //   this.Transactions.removeAt(0);
+    // }
+
+    // Clear existing form array items
+    console.log('This is data from ReloadTransactions>>', data);
+    this.Transactions.clear();
+
     data.forEach((x) => {
-      this.addItem(x);
+      this.addItem(x, this.Transactions);
     });
     this.CalculateAmount();
   }
@@ -130,12 +144,21 @@ export class EncashmentComponent implements OnInit {
     totalAmount =
       this.detailsData.Transactions[3].TrnAmount +
       this.detailsData.Transactions[4].TrnAmount;
+
+    if (this.detailsData.Transactions.length > 5) {
+      totalAmount =
+        this.detailsData.Transactions[3].TrnAmount +
+        this.detailsData.Transactions[4].TrnAmount +
+        this.detailsData.Transactions[5].TrnAmount;
+    }
+
     this.detailsData.TotalAmount = totalAmount;
     this.EncashmentForm.controls['TotalAmount'].setValue(
       totalAmount.toLocaleString('en-US', { minimumFractionDigits: 2 })
     );
   }
   private AddToTransactions(x: IEncashmentTransactionModel): FormGroup {
+    console.log('I am in AddToTransactions');
     return this.fb.group({
       GLAccNo: [x.GLAccNo],
       GLAccDesc: [x.GLAccDesc],
@@ -367,6 +390,7 @@ export class EncashmentComponent implements OnInit {
         this.accountDetailsData = data.AccountDetails;
         this.detailsData.Transactions = data.Transactions;
         this.ReloadTransactions(data.Transactions);
+        console.log('This is data after TransType change>>', data.Transactions);
         setTimeout(() => document.getElementById(`TrnAmount${2}`).focus(), 100);
       });
   }
@@ -441,6 +465,7 @@ export class EncashmentComponent implements OnInit {
         if (r.Success) {
           this.detailsData.Transactions = r.Transactions;
           this.ReloadTransactions(r.Transactions);
+          console.log('This are data after amount change>>', r.Transactions);
         } else {
           alert(r.Message);
         }
