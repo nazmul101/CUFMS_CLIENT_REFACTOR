@@ -147,7 +147,7 @@ export class OpenMemberInformationsComponent implements OnInit, OnDestroy {
       MemberNameBang: new FormControl(''),
       FatherName: new FormControl('', [Validators.required]),
       MotherName: new FormControl('', [Validators.required]),
-      SpouseName: new FormControl('', [Validators.required]),
+      SpouseName: new FormControl(''),
       DateOfBirth: new FormControl(''),
       Age: new FormControl(null),
       MemColCode: new FormControl('0'),
@@ -564,12 +564,12 @@ export class OpenMemberInformationsComponent implements OnInit, OnDestroy {
 
   onEnterSNameHandler(e: KeyboardEvent) {
     if (e.keyCode != 13) return;
-    if(this.memberApplicationForm.controls['SpouseName'].value=='')
-    {
-      document.getElementById(`SpouseName`).focus();
-      return
+    // if(this.memberApplicationForm.controls['SpouseName'].value=='')
+    //  {
+    //    document.getElementById(`SpouseName`).focus();
+    //    return
 
-    }
+    //  }
     document.getElementById(`dateFormat`).focus();
   }
   onEnterGenderHandler(e: KeyboardEvent) {
@@ -664,7 +664,6 @@ export class OpenMemberInformationsComponent implements OnInit, OnDestroy {
   {
     if (e.keyCode != 13) return;
     document.getElementById(`PreMobile`).focus();
-
   }
   onEnterPassHandler(e: KeyboardEvent) {
     if (e.keyCode != 13) return;

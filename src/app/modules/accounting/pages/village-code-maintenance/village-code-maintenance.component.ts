@@ -15,6 +15,8 @@ import { AccountingService } from '../../services/accounting.service';
   templateUrl: './village-code-maintenance.component.html',
   styleUrls: ['./village-code-maintenance.component.css'],
 })
+
+
 export class VillageCodeMaintenanceComponent implements OnInit {
   private destroy$: Subject<void> = new Subject<void>();
   public currentChange: IVillageDetails;
@@ -49,15 +51,15 @@ export class VillageCodeMaintenanceComponent implements OnInit {
   private initializeForm() {
     this.submitButtonText = 'Submit';
     this.VillageCodeForm = new FormGroup({
-      VillageCode: new FormControl('', [Validators.required]),
+      VillageCode: new FormControl(''),
       Village: new FormControl('0'),
-      VillageDescription: new FormControl(''),
+      VillageDescription: new FormControl('', [Validators.required]),
       VillageDescriptionBeng: new FormControl(''),
       PostOfficeName: new FormControl('0'),
       ThanaName: new FormControl('0'),
-      UpzilaDescription: new FormControl('0'),
-      DistDescription: new FormControl('0'),
-      DivisionDescription: new FormControl('0'),
+      UpzilaDescription: new FormControl('0'),   
+      DistDescription: new FormControl('0', [Validators.required]),
+      DivisionDescription: new FormControl('0', [Validators.required]),
     });
   }
 
@@ -217,17 +219,26 @@ export class VillageCodeMaintenanceComponent implements OnInit {
       alert("Please Add Description!!!");
       return;
     }
+    if (this.isDefaultSelected()) {
+      alert('Please select valid options from dropdown.');
+      return;
+    }
+    // if (this.VillageCodeForm.invalid) {
+    //   const invalidFields = Object.values(this.VillageCodeForm.controls).filter(control => !control.valid);
+    //   const errorMessage = invalidFields.map(control => control.errors.notDefault?.message).join('\n');
+    //   alert(errorMessage || 'Please fill all required fields');
+    // }
     let data = {
       VillageCode: this.VillageCodeForm.value.VillageCode,
       VillageName: this.VillageCodeForm.value.VillageDescription,
-      PostOfficeCode: this.VillageCodeForm.value.PostOfficeName,
       DivisionDescription: this.VillageCodeForm.value.DivisionDescription,
       DistDescription: this.VillageCodeForm.value.DistDescription,
       UpzilaDescription: this.VillageCodeForm.value.UpzilaDescription,
       ThanaDescription: this.VillageCodeForm.value.ThanaName,
+      PostOfficeCode: this.VillageCodeForm.value.PostOfficeName,
       VillageNameBang: this.VillageCodeForm.value.VillageDescriptionBeng,
     };
-
+    console.log('this is data', data);
     this.spinner.show();
     this.accountingService
       .insertAndUpdate(data)
@@ -244,6 +255,7 @@ export class VillageCodeMaintenanceComponent implements OnInit {
           this.spinner.hide();
         }
       );
+      
   };
 
   public getTableReportData() {
@@ -259,6 +271,7 @@ export class VillageCodeMaintenanceComponent implements OnInit {
           this.spinner.hide();
           this.distList = x;
           console.log('this is dist list ', x);
+          this.VillageCodeForm.get('DistDescription')?.setValue('0');
         },
         (err) => {
           this.spinner.hide();
@@ -275,6 +288,7 @@ export class VillageCodeMaintenanceComponent implements OnInit {
           this.spinner.hide();
           this.upzilaList = x;
           console.log('this is Upz list ', x);
+          this.VillageCodeForm.get('UpzilaDescription')?.setValue('0');
         },
         (err) => {
           this.spinner.hide();
@@ -291,11 +305,29 @@ export class VillageCodeMaintenanceComponent implements OnInit {
           this.spinner.hide();
           this.thanaList = x;
           console.log('this is thana list ', x);
+          this.VillageCodeForm.get('ThanaName')?.setValue('0');
         },
         (err) => {
           this.spinner.hide();
         }
       );
   }
-
+  isDefaultSelected(): boolean {
+    const divisionValue = this.VillageCodeForm.get('DivisionDescription')?.value;
+    const distValue = this.VillageCodeForm.get('DistDescription')?.value;
+    const upzilaValue = this.VillageCodeForm.get('UpzilaDescription')?.value;
+    const ThanaValue = this.VillageCodeForm.get('ThanaName')?.value;
+    const PostOfficeCodeValue = this.VillageCodeForm.get('PostOfficeName')?.value;
+  
+    return ( divisionValue === '0' ||
+      distValue === '0' || upzilaValue === '0' || ThanaValue === '0' || PostOfficeCodeValue === '0');
+  }
 }
+
+// const notDefaultValidator = (control: FormControl): { [key: string]: any } | null => {
+//   const invalidValues = ["0", '0', 0];
+//   if (invalidValues.includes(control.value)) {
+//     return { notDefault: true };
+//   }
+//   return null;
+// };

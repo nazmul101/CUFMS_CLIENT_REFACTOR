@@ -25,13 +25,13 @@
     text-align: center;
   }
 
-  .update__btn {
+  .update_done__btn {
     background: #6DAD4F;
     color: white;
     padding: 4px 30px !important;
   }
   
-  .update__btn:focus {
+  .update_done__btn:focus {
     outline: none !important;
     box-shadow: none !important;
   }

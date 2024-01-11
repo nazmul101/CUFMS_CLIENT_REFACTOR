@@ -123,11 +123,17 @@
       <button
         *ngIf="accTypeDataList.length != 0"
         (click)="postAllMeminfo()"
-        class="btn my-3 ml-3 update__btn"
+        class="btn my-3 ml-3 update_done__btn"
         [disabled]="newAccTypeMemberInfo.length != 0 && updateCLick"
       >
         Update
       </button>
+      <button
+      (click)="onClickDoneButton()"
+      class="btn my-3 ml-3 update_done__btn"
+      >
+        Done
+    </button>
     </div>
   
     <!-- Modal -->

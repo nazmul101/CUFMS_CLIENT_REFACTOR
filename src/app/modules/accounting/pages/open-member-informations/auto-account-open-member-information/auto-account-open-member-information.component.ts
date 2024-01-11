@@ -345,4 +345,8 @@ export class AutoAccountOpenMemberInformationComponent implements OnInit {
       windowClass: 'my-modal',
     });
   }
+
+  onClickDoneButton() {
+    this.router.navigate(['/accounting']);
+  }
 }

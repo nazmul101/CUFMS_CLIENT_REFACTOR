@@ -111,7 +111,7 @@ export class EditMemberInformationsComponent implements OnInit {
       MemberNameBang: new FormControl(''),
       FatherName: new FormControl('', [Validators.required]),
       MotherName: new FormControl('', [Validators.required]),
-      SpouseName: new FormControl('', [Validators.required]),
+      SpouseName: new FormControl(''),
       MemApplicationDate: new FormControl(''),
       DateOfBirth: new FormControl(''),
       Age: new FormControl(null),

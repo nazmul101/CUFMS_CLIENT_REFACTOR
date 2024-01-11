@@ -113,7 +113,9 @@
 
           <div class="form-group row">
             <label class="col-md-3 col-form-label"
-              >Spouse's Name:<span class="text-danger">*</span></label
+              >Spouse's Name:
+              <!--<span class="text-danger">*</span> -->
+              </label
             >
             <div class="col-md-8">
               <input
@@ -121,12 +123,12 @@
                 type="text"
                 class="form-control"
                 formControlName="SpouseName"
-                required
+                
                 (keydown)="onEnterSNameHandler($event)"
               />
             </div>
           </div>
-
+          <!-- deleted "required" -->
           <div class="form-group row">
             <label class="col-md-3 col-form-label">Date of Birth:</label>
             <div class="col-md-3">
