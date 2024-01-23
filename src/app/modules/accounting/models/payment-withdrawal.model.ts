@@ -164,6 +164,7 @@ export interface IWithdrawCreate {
   CheckTrnWithDrawalValidity?: boolean;
   AutoVchflag?: Boolean;
   ModuleNo?: number;
+  closingFlag?: Boolean;
 }
 
 export interface IWithdrawTransactionModel {

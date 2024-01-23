@@ -34,27 +34,45 @@
       <div class="form-row mt-2">
         <label class="col-md-5">Header :</label>
         <div class="form-group col-md-4">
-          <select formControlName="header" class="form-control mt-0 pt-0"  (change)="selectChangeHandler()">
+          <select
+            formControlName="header"
+            class="form-control mt-0 pt-0"
+            (change)="selectChangeHandler()"
+          >
             <option value="0">-Select-</option>
-            <option *ngFor="let item of dataList" [value]="item.GLHead">{{item.Description}}</option>
+            <option *ngFor="let item of dataList" [value]="item.GLHead">
+              {{ item.Description }}
+            </option>
           </select>
         </div>
       </div>
       <div class="form-row">
         <label class="col-md-5">Main Head :</label>
         <div class="form-group col-md-4">
-          <select formControlName="mainHeader" class="form-control mt-0 pt-0" (change)="selectHeaderChangeHandler()">
+          <select
+            formControlName="mainHeader"
+            class="form-control mt-0 pt-0"
+            (change)="selectHeaderChangeHandler()"
+          >
             <option value="0">-Select-</option>
-            <option *ngFor="let item of mainHeadList" [value]="item.GLHead">{{item.Description}}</option>
+            <option *ngFor="let item of mainHeadList" [value]="item.GLHead">
+              {{ item.Description }}
+            </option>
           </select>
         </div>
       </div>
       <div class="form-row">
         <label class="col-md-5">Sub Head :</label>
         <div class="form-group col-md-4">
-          <select formControlName="subHeader" class="form-control mt-0 pt-0" (change)="patchValue($event)">
+          <select
+            formControlName="subHeader"
+            class="form-control mt-0 pt-0"
+            (change)="patchValue($event)"
+          >
             <option value="0">-Select-</option>
-            <option *ngFor="let item of subHeadList" [value]="item.GLHead">{{item.Description}}</option>
+            <option *ngFor="let item of subHeadList" [value]="item.GLHead">
+              {{ item.Description }}
+            </option>
           </select>
         </div>
       </div>
@@ -84,18 +102,25 @@
           <input
             type="text"
             formControlName="newdetails"
+            disabled
             class="form-control"
           />
         </div>
       </div>
-      <div class="form-row" *ngIf="showHeader || showMainHeader || showSubHeader">
+      <div
+        class="form-row"
+        *ngIf="showHeader || showMainHeader || showSubHeader"
+      >
         <label class="col-md-5">Description - English :</label>
         <div class="form-group col-md-4">
           <input type="text" formControlName="desc" class="form-control" />
         </div>
       </div>
-      <div class="form-row" *ngIf="showHeader || showMainHeader || showSubHeader">
-        <label class="col-md-5" >Description - Bangla :</label>
+      <div
+        class="form-row"
+        *ngIf="showHeader || showMainHeader || showSubHeader"
+      >
+        <label class="col-md-5">Description - Bangla :</label>
         <div class="form-group col-md-4">
           <input type="text" formControlName="descBeng" class="form-control" />
         </div>
@@ -130,7 +155,14 @@
         </div>
       </div>
       <div class="mt-4">
-        <button type="button" *ngIf="showHeader || showSubHeader || showMainHeader" class="btn btn-success" (click)="submit()">Add</button>
+        <button
+          type="button"
+          *ngIf="showHeader || showSubHeader || showMainHeader"
+          class="btn btn-success"
+          (click)="submit()"
+        >
+          Add
+        </button>
       </div>
     </div>
   </form>

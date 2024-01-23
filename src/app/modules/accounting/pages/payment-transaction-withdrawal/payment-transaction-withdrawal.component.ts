@@ -57,6 +57,7 @@ export class PaymentTransactionWithdrawalComponent
   private reportModel: ReportCommonModel = new ReportCommonModel();
   hideDiv: boolean = false;
   showModal: boolean = false;
+  showModal2: boolean = false;
   displayIFrame = false;
   trnHistoryData = [];
   LoanDefaulterList = [];
@@ -527,6 +528,12 @@ export class PaymentTransactionWithdrawalComponent
           this.paymentWithdrawalForm.controls['TotalAmount'].setValue(
             x.TrnAmount.toLocaleString('en-US', { minimumFractionDigits: 2 })
           );
+          console.log(
+            'This is total>>',
+            this.paymentWithdrawalForm.get('TotalAmount').value
+          );
+          console.log('This is total ledger>>', this.detailsData.AvailLimit);
+
           var temp = '';
           for (var i = 0; i < this.detailsData.LienAmt.length; i++) {
             if (this.detailsData.LienAmt[i] != ',') {
@@ -552,6 +559,13 @@ export class PaymentTransactionWithdrawalComponent
 
   onUpdate(): void {
     if (
+      this.paymentWithdrawalForm.get('TotalAmount').value ==
+      this.detailsData.AvailLimit
+    ) {
+      this.showModal2 = true;     
+      return;
+    }
+    if (
       this.paymentWithdrawalForm.get('VoucherOrChqNo').value == '' &&
       !this.UserData.AutoVchflag
     ) {
@@ -564,6 +578,7 @@ export class PaymentTransactionWithdrawalComponent
     }
     this.spinner.show();
     var fValue = this.getFormValue();
+    fValue.closingFlag = false;
     this.pService
       .Submit(fValue)
       .pipe(takeUntil(this.destroy$))
@@ -636,10 +651,82 @@ export class PaymentTransactionWithdrawalComponent
     });
   }
 
+  updateAndClose(){
+    this.showModal2 = false;
+    if (
+      this.paymentWithdrawalForm.get('VoucherOrChqNo').value == '' &&
+      !this.UserData.AutoVchflag
+    ) {
+      alert('Please fill Voucher!');
+      return;
+    }
+    if (this.paymentWithdrawalForm.invalid) {
+      alert('Please fill all the required field!');
+      return;
+    }
+    this.spinner.show();
+    var fValue = this.getFormValue();
+    fValue.closingFlag = true;
+    this.pService
+      .Submit(fValue)
+      .pipe(takeUntil(this.destroy$))
+      .subscribe((data) => {
+        this.spinner.hide();
+        this.VoucherNo = data.VoucherNo;
+        if (!data.Success) {
+          alert(data.Message);
+          return;
+        }
+        alert(data.Message);
+        if (this.viewData.PrintFlag == 1 && this.viewData.PrintFOptFlag == 1) {
+          this.getReportToken();
+        } else {
+          location.reload();
+        }
+      });
+  }
+
+  updateWithoutClose(){
+    this.showModal2 = false;
+    if (
+      this.paymentWithdrawalForm.get('VoucherOrChqNo').value == '' &&
+      !this.UserData.AutoVchflag
+    ) {
+      alert('Please fill Voucher!');
+      return;
+    }
+    if (this.paymentWithdrawalForm.invalid) {
+      alert('Please fill all the required field!');
+      return;
+    }
+    this.spinner.show();
+    var fValue = this.getFormValue();
+    fValue.closingFlag = false;
+    this.pService
+      .Submit(fValue)
+      .pipe(takeUntil(this.destroy$))
+      .subscribe((data) => {
+        this.spinner.hide();
+        this.VoucherNo = data.VoucherNo;
+        if (!data.Success) {
+          alert(data.Message);
+          return;
+        }
+        alert(data.Message);
+        if (this.viewData.PrintFlag == 1 && this.viewData.PrintFOptFlag == 1) {
+          this.getReportToken();
+        } else {
+          location.reload();
+        }
+      });
+  }
+
   hideModal() {
     this.showModal = false;
     this.paymentWithdrawalForm.controls['VoucherOrChqNo'].setValue('');
   }
+
+ 
 
   hideImageModal() {
     this.imageUrl = '';
