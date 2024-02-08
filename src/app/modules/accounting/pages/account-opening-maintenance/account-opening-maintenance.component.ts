@@ -225,6 +225,8 @@ export class AccountOpeningMaintenanceComponent implements OnInit, OnDestroy {
     }
   }
   onCreate(): void {
+    if(this.accountViewModel.ShowFixedMthInt && this.accountOpenForm.value.InterestBenefits==0){alert('Interest Benefits can not be 0!');
+    return;}
     if (this.accountOpenForm.invalid) {
       alert('Please fill all the required field!');
       return;
