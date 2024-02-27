@@ -55,7 +55,7 @@ export class CashDepositComponent implements OnInit, OnDestroy {
   showUpdateModal: boolean = false;
   displayIFrame = false;
   showPensionMessage: boolean = false;
-  isMultipleAcc:boolean=false;
+  isMultipleAcc: boolean = false;
   uniq_values = [];
   orginal_data: any[] = [];
   atyclass1: boolean = false;
@@ -228,22 +228,21 @@ export class CashDepositComponent implements OnInit, OnDestroy {
     var isDup = false;
 
     var item = {
-      GLAccNo: x.GLAccNo.toString()
-    }
+      GLAccNo: x.GLAccNo.toString(),
+    };
     if (this.detailsData.DepositTransactions) {
       var selectedItem = this.detailsData.DepositTransactions.filter(
-        (x) => x.GLAccNo.toString() === item.GLAccNo
-        ||
-        x.GLAccNo.toString().substring(2) === item.GLAccNo.toString() //len: 6 GLCode Condition
+        (x) =>
+          x.GLAccNo.toString() === item.GLAccNo ||
+          x.GLAccNo.toString().substring(2) === item.GLAccNo.toString() //len: 6 GLCode Condition
       );
       var accListItem = this.detailsData.AccountGroupList.filter(
-        (x) => x.GLAccNo.toString() == item.GLAccNo
-        ||
-        x.GLAccNo.toString().substring(2) === item.GLAccNo.toString()
+        (x) =>
+          x.GLAccNo.toString() == item.GLAccNo ||
+          x.GLAccNo.toString().substring(2) === item.GLAccNo.toString()
       );
-      
-      if( !this.isMultipleAcc)
-      {
+
+      if (!this.isMultipleAcc) {
         if (
           selectedItem.length > 0 &&
           accListItem.length == 0 &&
@@ -257,7 +256,7 @@ export class CashDepositComponent implements OnInit, OnDestroy {
           alert('This GL Code is already added.');
           return;
         }
-  
+
         if (
           accListItem.length > 0 &&
           selectedItem.length > 0 &&
@@ -271,13 +270,13 @@ export class CashDepositComponent implements OnInit, OnDestroy {
           alert('This GL Code is already added.');
           return;
         }
-
       }
-
-      
     }
 
-    if (this.detailsData.DepositTransactions.length > 1) {
+    if (
+      this.detailsData.DepositTransactions.length > 1 &&
+      !this.isMultipleAcc
+    ) {
       var selectedCode = this.uniq_values.find((p) => p.AccNo == x.AccNo);
       console.log(selectedCode);
       if (!selectedCode) {
@@ -507,7 +506,7 @@ export class CashDepositComponent implements OnInit, OnDestroy {
       .pipe(takeUntil(this.destroy$))
       .subscribe((data) => {
         this.spinner.hide();
-        console.log("Response From Memeber==>",data)
+        console.log('Response From Memeber==>', data);
         if (!data.Success) {
           document.getElementById(`MemberNo`).focus();
           alert(data.Message);
@@ -561,20 +560,21 @@ export class CashDepositComponent implements OnInit, OnDestroy {
       'this.detailsData.AccountGroupList==>',
       this.detailsData.AccountGroupList
     );
-    console.log("Deposit Transaction===>", this.detailsData.DepositTransactions)
+    console.log(
+      'Deposit Transaction===>',
+      this.detailsData.DepositTransactions
+    );
     if (this.detailsData.DepositTransactions) {
       var selectedItem = this.detailsData.DepositTransactions.filter(
-        (x) => x.GLAccNo == item.GLAccNo
-        ||
-        x.GLAccNo.toString().substring(2) === item.GLAccNo.toString() //len: 6 GLCode Condition
+        (x) =>
+          x.GLAccNo == item.GLAccNo ||
+          x.GLAccNo.toString().substring(2) === item.GLAccNo.toString() //len: 6 GLCode Condition
       );
       var accListItem = this.detailsData.AccountGroupList.filter(
-        (x) => x.GLAccNo == item.GLAccNo
-        ||
-        x.GLAccNo.toString().substring(2) === item.GLAccNo.toString()
+        (x) =>
+          x.GLAccNo == item.GLAccNo ||
+          x.GLAccNo.toString().substring(2) === item.GLAccNo.toString()
       );
-
-
     }
 
     this.detailsData.DepositTransactions[i].Selected = true;
@@ -601,20 +601,21 @@ export class CashDepositComponent implements OnInit, OnDestroy {
         }
         this.detailsData.AccountGroupList = this.detailsData.AccountGroupList;
         if (r.IsMultiple) {
-          this.isMultipleAcc=true;
+          console.log('this is r >>', r);
+          this.isMultipleAcc = true;
           this.detailsData.AccountGroupList = this.masterAccTypeList.filter(
             (x) => x.AccType == r.AccType
           );
 
-        
-            this.cashDepositForm.controls['GLCodeHelp'].setValue(1);
-         
-          
-     
+          this.detailsData.AccountGroupList.forEach((item, index) => {
+            // Your logic for each item goes here
+            item.GLAccNo = r.Data[r.Data.length - 1].GLAccNo;
+            console.log(`Item at index ${index}:`, item);
+          });
 
-        }
-        else{
-          this.isMultipleAcc=false;
+          this.cashDepositForm.controls['GLCodeHelp'].setValue(1);
+        } else {
+          this.isMultipleAcc = false;
           if (
             selectedItem.length > 0 &&
             accListItem.length == 0 &&
@@ -628,7 +629,7 @@ export class CashDepositComponent implements OnInit, OnDestroy {
             alert('This GL Code is already added.');
             return;
           }
-    
+
           if (
             accListItem.length > 0 &&
             selectedItem.length > 0 &&
@@ -643,19 +644,17 @@ export class CashDepositComponent implements OnInit, OnDestroy {
             return;
           }
         }
-        console.log("Testing index==>",i)
+        console.log('Testing index==>', i);
         this.detailsData.DepositTransactions = r.Data;
         this.detailsData.ReadTrnLogicData = r.ReadTrnLogicData;
-        this.showPensionMessage = r.ShowPensionAdvanceMessage
-            ? true
-            : false;
+        this.showPensionMessage = r.ShowPensionAdvanceMessage ? true : false;
         await this.ReloadRepositList(r.Data);
         await this.setAccountDetails(r.Response);
         //this.getAccountDetails(this.detailsData.DepositTransactions[i].AccNo);
         setTimeout(() => document.getElementById(`TrnAmount${i}`).focus(), 100);
       });
     this.detailsData.AccountGroupList = this.detailsData.AccountGroupList;
-    console.log("HeyHey==...>",this.detailsData.AccountGroupList)
+    console.log('HeyHey==...>', this.detailsData.AccountGroupList);
   }
 
   async setAccountDetails(accDetails: ICashDepositAccountDetails) {
@@ -717,7 +716,7 @@ export class CashDepositComponent implements OnInit, OnDestroy {
         this.spinner.hide();
         if (r.Success) {
           this.detailsData.DepositTransactions = r.Data;
-          console.log("After amount change>>>",r.Data);
+          console.log('After amount change>>>', r.Data);
           if (this.detailsData.TrnMode == 1) {
             await this.setAccountDetails(r.Response);
           }
@@ -862,16 +861,25 @@ export class CashDepositComponent implements OnInit, OnDestroy {
       });
   }
 
-  async validityCheck(){
+  async validityCheck() {
     for (var i = 0; i < this.detailsData.DepositTransactions.length; i++) {
       var currRow = this.detailsData.DepositTransactions[i];
       var s = this.detailsData.DepositTransactions[i].AccNo.toString();
-      var findStr = "";
-      if(s.length>0){
-        findStr = s[7].toString() + s[8].toString() + s[9].toString() + s[10].toString() + s[11].toString();
+      var findStr = '';
+      if (s.length > 0) {
+        findStr =
+          s[7].toString() +
+          s[8].toString() +
+          s[9].toString() +
+          s[10].toString() +
+          s[11].toString();
       }
       console.log(findStr);
-      if (currRow.AccType!=999 && s.length>0 && !findStr.includes(this.cashDepositForm.value.MemberNo)) {
+      if (
+        currRow.AccType != 999 &&
+        s.length > 0 &&
+        !findStr.includes(this.cashDepositForm.value.MemberNo)
+      ) {
         var message =
           'There is a problem on GL Code: ' +
           currRow.GLAccNo.toString() +
@@ -879,8 +887,8 @@ export class CashDepositComponent implements OnInit, OnDestroy {
         alert(message);
         setTimeout(() => {
           const row = document.getElementById(`myDepositList${i}`);
-          console.log(row)
-          row.style.cssText = "background-color:yellow";
+          console.log(row);
+          row.style.cssText = 'background-color:yellow';
         }, 100);
         return true;
       }
@@ -888,14 +896,14 @@ export class CashDepositComponent implements OnInit, OnDestroy {
     return false;
   }
 
-   onCreate= async() =>{
+  onCreate = async () => {
     if (this.cashDepositForm.invalid) {
       alert('Please fill all the required field!');
       return;
     }
     this.cashDepositForm.controls['ModuleNo'].setValue(this.module);
     let validity = await this.validityCheck();
-    if(validity) return;
+    if (validity) return;
     this.spinner.show();
     var fValue = this.cashDepositForm.value;
     fValue.DepositedAccountList = this.detailsData.DepositTransactions;
@@ -927,7 +935,7 @@ export class CashDepositComponent implements OnInit, OnDestroy {
           location.reload();
         }
       });
-  }
+  };
 
   viewTransaction() {}
 
