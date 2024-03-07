@@ -31,6 +31,11 @@ export class SmsConfigurationComponent implements OnInit {
       apiKey: new FormControl('', [Validators.required]),
       secretKey: new FormControl('', [Validators.required]),
       smsTime: new FormControl('', [Validators.required]),
+      //Sms Config field 
+
+      intSms: new FormControl(false),
+      otherSms: new FormControl(false),
+      showBalance: new FormControl(false),
     });
   }
 
@@ -79,6 +84,21 @@ export class SmsConfigurationComponent implements OnInit {
           this.SMSConfigurationForm.controls['smsTime'].setValue(
             this.dataList[0].SMSTime
           );
+
+
+          
+          //Sms Config field added for shwing current result
+
+          this.SMSConfigurationForm.controls['intSms'].setValue(
+            this.dataList[0].IntSms
+          );
+          this.SMSConfigurationForm.controls['otherSms'].setValue(
+            this.dataList[0].OtherSms
+          );
+          this.SMSConfigurationForm.controls['showBalance'].setValue(
+            this.dataList[0].ShowBalance
+          );
+
           console.log('this is page load data', this.dataList);
         },
         (err) => {
@@ -99,6 +119,9 @@ export class SmsConfigurationComponent implements OnInit {
         Apikey: this.SMSConfigurationForm.value.apiKey,
         Secretkey: this.SMSConfigurationForm.value.secretKey,
         SMSTime: this.SMSConfigurationForm.value.smsTime,
+        intSms: this.SMSConfigurationForm.value.intSms,
+        otherSms: this.SMSConfigurationForm.value.otherSms,
+        showBalance: this.SMSConfigurationForm.value.showBalance,
       };
 
       this.houseKeepingService
@@ -130,6 +153,9 @@ export class SmsConfigurationComponent implements OnInit {
         Apikey: this.SMSConfigurationForm.value.apiKey,
         Secretkey: this.SMSConfigurationForm.value.secretKey,
         SMSTime: this.SMSConfigurationForm.value.smsTime,
+        intSms: this.SMSConfigurationForm.value.intSms,
+        otherSms: this.SMSConfigurationForm.value.otherSms,
+        showBalance: this.SMSConfigurationForm.value.showBalance,
       };
 
       this.houseKeepingService
