@@ -237,7 +237,10 @@ export class StandardProcessComponent implements OnInit, OnDestroy {
     }
 
     this.getReportToken();
-    window.location.reload();
+    setTimeout(() => {
+      window.location.reload();
+    }, 1000); // 1000 milliseconds = 1 second
+    //window.location.reload();
   }
 
   public setParameter2(): void {
@@ -275,7 +278,10 @@ export class StandardProcessComponent implements OnInit, OnDestroy {
     }
 
     this.getReportToken();
-    window.location.reload();
+    setTimeout(() => {
+      window.location.reload();
+    }, 1000); // 1000 milliseconds = 1 second
+    //window.location.reload();
   }
 
   public getReportToken = () => {

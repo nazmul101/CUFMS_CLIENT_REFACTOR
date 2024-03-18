@@ -18,7 +18,6 @@
                 <input
                   type="text"
                   class="form-control"
-                  disabled
                   formControlName="BranchCode"
                 />
               </div>
@@ -41,7 +40,6 @@
                 <input
                   type="text"
                   class="form-control"
-                  disabled
                   formControlName="AccountTypeCode"
                 />
               </div>
@@ -63,7 +61,7 @@
             </div>
             <div class="form-row">
               <label class="col-md-2 col-form-label"></label>
-              <div class=" cal-period form-control col-md-7  pt-0">
+              <div class="cal-period form-control col-md-7 pt-0">
                 Int. {{ interestDetailsData.CalculationPeriod }}
               </div>
             </div>
@@ -128,7 +126,9 @@
               <div class="col-md-2"></div>
               <div class="col-md-1"></div>
               <div class="col-md-2">GL Debit Code :</div>
-              <div class="col-md-1  pt-0 disabled">{{ interestDetailsData.GlDebitCode }}</div>
+              <div class="col-md-1 pt-0 disabled">
+                {{ interestDetailsData.GlDebitCode }}
+              </div>
               <div class="col-md-2">
                 {{ interestDetailsData.GlDebitCodeDesc }}
               </div>
@@ -141,7 +141,9 @@
               <div class="col-md-2"></div>
               <div class="col-md-1"></div>
               <div class="col-md-2">GL Credit Code :</div>
-              <div class="col-md-1  pt-0 disabled">{{ interestDetailsData.GlCreditCode }}</div>
+              <div class="col-md-1 pt-0 disabled">
+                {{ interestDetailsData.GlCreditCode }}
+              </div>
               <div class="col-md-2">
                 {{ interestDetailsData.GlCreditCodeDesc }}
               </div>
@@ -154,9 +156,9 @@
               <div class="col-md-2"></div>
               <div class="col-md-1"></div>
               <div class="col-md-2 text-danger">Input Voucher No. :</div>
-              <div class="col-md-1" style="padding: 0px !important;">
+              <div class="col-md-1" style="padding: 0px !important">
                 <input
-                maxlength="10"
+                  maxlength="10"
                   type="text"
                   formControlName="VoucherNo"
                   class="form-control"
