@@ -52,9 +52,9 @@ export class MemberDepositQueryComponent implements OnInit, OnDestroy {
   public PrintFlag: any;
   public PrintFOptFlag: any;
   VoucherNo: any;
-  ManualAccNoFlag:boolean=false;
-  CorrAccNo:any;
-  CorrAccBalance:any;
+  ManualAccNoFlag: boolean = false;
+  CorrAccNo: any;
+  CorrAccBalance: any;
 
   constructor(
     private fb: FormBuilder,
@@ -109,9 +109,8 @@ export class MemberDepositQueryComponent implements OnInit, OnDestroy {
       .pipe(takeUntil(this.destroy$))
       .subscribe((data) => {
         console.log('All Data:', data);
-        if(data.ManualAccNo==1)
-        {
-          this.ManualAccNoFlag=true;
+        if (data.ManualAccNo == 1) {
+          this.ManualAccNoFlag = true;
         }
         this.inputHelpData = data;
         console.log('FlagValue', this.inputHelpData.PrintFOptFlag);
@@ -165,8 +164,7 @@ export class MemberDepositQueryComponent implements OnInit, OnDestroy {
     if (!this.depositQueryForm.controls['OldAccountNo'].value) {
       document.getElementById(`MemberNo`).focus();
       return;
-    }
-    else{
+    } else {
       document.getElementById(`VoucherNo`).focus();
     }
   }
@@ -178,9 +176,9 @@ export class MemberDepositQueryComponent implements OnInit, OnDestroy {
       .GetDetailsByMember(fValue)
       .pipe(takeUntil(this.destroy$))
       .subscribe((data) => {
-        console.log("All Data====>>>>",data)
-        this.CorrAccNo=data.CorrAccDetails.CorrAccountNo;
-        this.CorrAccBalance=data.CorrAccDetails.CorrAccountBalance;
+        console.log('All Data====>>>>', data);
+        this.CorrAccNo = data.CorrAccDetails.CorrAccountNo;
+        this.CorrAccBalance = data.CorrAccDetails.CorrAccountBalance;
         this.spinner.hide();
         if (!data.Success) {
           this.depositQueryForm.controls['MemberNo'].setValue('');
@@ -348,7 +346,7 @@ export class MemberDepositQueryComponent implements OnInit, OnDestroy {
 
   onAmountEnterHandler(e: KeyboardEvent, i: number, x: FormGroup) {
     if (e.keyCode != 13) return;
-    if( i+1 == this.Transactions.length )
+    if (i + 1 == this.Transactions.length)
       setTimeout(() => document.getElementById(`update`).focus(), 100);
     setTimeout(() => document.getElementById(`TrnAmount${i + 1}`).focus(), 100);
     // this.spinner.show();
@@ -380,8 +378,10 @@ export class MemberDepositQueryComponent implements OnInit, OnDestroy {
   }
 
   onCreate(): void {
-
-    if(!this.depositQueryForm.value.IsCashDeposit && (this.CorrAccNo==null || this.CorrAccBalance==null)){
+    if (
+      !this.depositQueryForm.value.IsCashDeposit &&
+      (this.CorrAccNo == null || this.CorrAccBalance == null)
+    ) {
       alert('Insufficent Corr. A/C Balance');
       return;
     }
@@ -396,7 +396,6 @@ export class MemberDepositQueryComponent implements OnInit, OnDestroy {
       alert('Insufficent Corr. A/C Balance');
       return;
     }
-
 
     var fValue = this.getFormValue() as DepositQueryCreateModel;
     this.spinner.show();
@@ -447,7 +446,7 @@ export class MemberDepositQueryComponent implements OnInit, OnDestroy {
         (x) => {
           this.setIframe(x);
           this.spinner.hide();
-          location.reload();
+          //location.reload();
         },
         (err) => {
           this.spinner.hide();
@@ -499,9 +498,8 @@ export class MemberDepositQueryComponent implements OnInit, OnDestroy {
     this.getReportToken();
   }
 
-
-  public onEnterUpdateHandler(e: KeyboardEvent): void{
-    if( e.keyCode != 13 ) return;
+  public onEnterUpdateHandler(e: KeyboardEvent): void {
+    if (e.keyCode != 13) return;
   }
 
   private setIframe = (x: any) => {
