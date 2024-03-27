@@ -115,5 +115,24 @@
         </span>
       </div>
     </div>
+
+    <!-- Modal for Day End -->
+
+    <ng-template #myModalContent let-modal>
+      <div class="modal-header">
+        <h3 class="modal-title text-success fw-bold">Checkout the following list for a successful day end.</h3>
+        <button type="button" class="close" aria-label="Close" (click)="modal.dismiss('Cross click')">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body">
+        <p><a (click)="openInNewTab('/accounting/cash-book-report', $event)" class="text-primary" style="cursor: pointer;">Daily Cash Book Report : </a>Make sure your cash in hand is correct</p>
+        <p><a (click)="openInNewTab('/accounting/final-accounts-reports', $event)" class="text-primary" style="cursor: pointer;">Final Account Report : </a>Make sure the total amount is correct of Asset,Liablity,Income and Expense</p>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" (click)="setModal()">Done</button>
+      </div>
+    </ng-template>
+
   </form>
 </app-accounting-wrapper>

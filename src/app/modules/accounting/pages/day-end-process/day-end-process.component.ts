@@ -1,4 +1,4 @@
-import { Component, OnDestroy, OnInit } from '@angular/core';
+import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import {
   FormBuilder,
   FormControl,
@@ -16,6 +16,7 @@ import {
   ApiResponse,
   WrongAccountModel,
 } from 'src/app/interfaces/api-response';
+import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 
 @Component({
   selector: 'app-day-end-process',
@@ -28,14 +29,17 @@ export class DayEndProcessComponent implements OnInit, OnDestroy {
   showdiv: boolean = false;
   public dayEndProcessInputHelp = new IDayEndProcessInputHelp();
   public showModal: boolean = false;
+  public setModalinfo: boolean = false;
   public wrongAccountNo: WrongAccountModel[];
+  @ViewChild('myModalContent') myModalContent: any;
 
   constructor(
     private fb: FormBuilder,
     private toaster: ToastrService,
     private pService: DayEndProcessService,
     private spinner: NgxSpinnerService,
-    private router: Router
+    private router: Router,
+    private modalService: NgbModal
   ) {}
 
   ngOnInit(): void {
@@ -73,13 +77,31 @@ export class DayEndProcessComponent implements OnInit, OnDestroy {
       });
   }
 
+  // modal condtion apply
+  setModal() {
+    console.log("paise");
+    this.setModalinfo = true;
+    this.modalService.dismissAll(); // Close the modal
+    this.executeRestOfCode(); // Execute rest of the code
+  }
+
+
+  // change to execute after done button clicked!
   onSubmit(): void {
     if (this.dayEndProcessForm.invalid) {
-      alert('Please fill all the required field!');
+      window.alert('Please fill all the required fields!');
       return;
     }
-    this.spinner.show();
+    this.openModal();
 
+    if (this.setModalinfo) {
+      this.executeRestOfCode();
+
+    }
+  }
+  // Execute rest of the submit button code
+  executeRestOfCode() {
+    this.spinner.show();
     var fValue = this.dayEndProcessForm.value;
     this.pService
       .Submit(fValue)
@@ -89,7 +111,10 @@ export class DayEndProcessComponent implements OnInit, OnDestroy {
         if (data.Success) {
           alert(data.Message);
           this.router.navigate(['/sign-in']);
-        } else if (data.WrongAccount != null && data.WrongAccount.length > 0) {
+        } else if (
+          data.WrongAccount != null &&
+          data.WrongAccount.length > 0
+        ) {
           this.showModal = true;
           this.wrongAccountNo = data.WrongAccount;
         } else {
@@ -97,9 +122,16 @@ export class DayEndProcessComponent implements OnInit, OnDestroy {
         }
       });
   }
-
+  openModal() {
+    this.modalService.open(this.myModalContent, { centered: false });
+  }
   clickOk() {
     this.showModal = false;
     this.wrongAccountNo = [];
   }
+  openInNewTab(route: string, event: MouseEvent): void {
+    event.preventDefault(); // Prevent the default behavior of the click event
+    window.open(this.router.serializeUrl(this.router.createUrlTree([route])), '_blank');
+  }
+
 }
