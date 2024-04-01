@@ -909,6 +909,9 @@ export class CashDepositComponent implements OnInit, OnDestroy {
     fValue.DepositedAccountList = this.detailsData.DepositTransactions;
     fValue.MemColCode = this.detailsData.MemColCode;
     fValue.AutoVchflag = this.UserData.AutoVchflag;
+
+    console.log(fValue);
+    
     this.pService
       .SubmitDeposit(fValue)
       .pipe(takeUntil(this.destroy$))

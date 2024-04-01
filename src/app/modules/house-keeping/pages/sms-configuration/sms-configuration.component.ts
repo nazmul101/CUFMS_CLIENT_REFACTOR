@@ -36,6 +36,8 @@ export class SmsConfigurationComponent implements OnInit {
       intSms: new FormControl(false),
       otherSms: new FormControl(false),
       showBalance: new FormControl(false),
+      // new SMS config field
+      vchTotal: new FormControl(false)
     });
   }
 
@@ -98,6 +100,7 @@ export class SmsConfigurationComponent implements OnInit {
           this.SMSConfigurationForm.controls['showBalance'].setValue(
             this.dataList[0].ShowBalance
           );
+          this.SMSConfigurationForm.controls['vchTotal'].setValue(this.dataList[0].VchTotal)
 
           console.log('this is page load data', this.dataList);
         },
@@ -122,6 +125,8 @@ export class SmsConfigurationComponent implements OnInit {
         intSms: this.SMSConfigurationForm.value.intSms,
         otherSms: this.SMSConfigurationForm.value.otherSms,
         showBalance: this.SMSConfigurationForm.value.showBalance,
+        // added new field
+        vchTotal: this.SMSConfigurationForm.value.vchTotal
       };
 
       this.houseKeepingService
@@ -130,7 +135,7 @@ export class SmsConfigurationComponent implements OnInit {
         .subscribe(
           (x: any) => {
             this.getDataList();
-            alert('Data Saved SUccessfully');
+            alert('Data Saved Successfully');
             this.initializeForm();
             this.spinner.hide();
           },
@@ -156,6 +161,8 @@ export class SmsConfigurationComponent implements OnInit {
         intSms: this.SMSConfigurationForm.value.intSms,
         otherSms: this.SMSConfigurationForm.value.otherSms,
         showBalance: this.SMSConfigurationForm.value.showBalance,
+        // added new field
+        vchTotal: this.SMSConfigurationForm.value.vchTotal
       };
 
       this.houseKeepingService
@@ -172,6 +179,9 @@ export class SmsConfigurationComponent implements OnInit {
             this.spinner.hide();
           }
         );
+
+      console.log("From Update: ",formValue);
+      
     }
   };
 }
