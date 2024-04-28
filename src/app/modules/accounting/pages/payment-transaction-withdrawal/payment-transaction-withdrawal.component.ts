@@ -558,9 +558,12 @@ export class PaymentTransactionWithdrawalComponent
   }
 
   onUpdate(): void {
+    const accountTypeCode = this.paymentWithdrawalForm.get('AccountTypeCode').value;
+    // 17 April 24 check for accounttype 670 
+     
     if (
       this.paymentWithdrawalForm.get('TotalAmount').value ==
-      this.detailsData.AvailLimit
+      this.detailsData.AvailLimit && accountTypeCode != 670
     ) {
       this.showModal2 = true;     
       return;

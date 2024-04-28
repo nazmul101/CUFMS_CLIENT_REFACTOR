@@ -27,6 +27,7 @@ export class SmsConfigurationComponent implements OnInit {
   private initializeForm() {
     this.SMSConfigurationForm = new FormGroup({
       gatewayURL: new FormControl('', [Validators.required]),
+      bulkURL: new FormControl(null),
       senderID: new FormControl('', [Validators.required]),
       apiKey: new FormControl('', [Validators.required]),
       secretKey: new FormControl('', [Validators.required]),
@@ -43,6 +44,10 @@ export class SmsConfigurationComponent implements OnInit {
 
   // enter key events
   onEntergatewayURLHandler(e: KeyboardEvent) {
+    if (e.keyCode != 13) return;
+    document.getElementById(`bulkURL`).focus(); // 17 April 24 New field added for bulkURL
+  }
+  onEnterbulkURLHandler(e: KeyboardEvent) {
     if (e.keyCode != 13) return;
     document.getElementById(`senderID`).focus();
   }
@@ -74,6 +79,9 @@ export class SmsConfigurationComponent implements OnInit {
           this.SMSConfigurationForm.controls['gatewayURL'].setValue(
             this.dataList[0].URL
           );
+          this.SMSConfigurationForm.controls['bulkURL'].setValue(
+            this.dataList[0].BulkURL 
+          )// 17 April 24 new field added for bulkURL
           this.SMSConfigurationForm.controls['senderID'].setValue(
             this.dataList[0].Senderid
           );
@@ -118,6 +126,7 @@ export class SmsConfigurationComponent implements OnInit {
 
       let formValue = {
         URL: this.SMSConfigurationForm.value.gatewayURL,
+        BulkURL: this.SMSConfigurationForm.value.bulkURL, // 14 April 24 new field added for bulkURL
         Senderid: this.SMSConfigurationForm.value.senderID,
         Apikey: this.SMSConfigurationForm.value.apiKey,
         Secretkey: this.SMSConfigurationForm.value.secretKey,
@@ -129,6 +138,8 @@ export class SmsConfigurationComponent implements OnInit {
         vchTotal: this.SMSConfigurationForm.value.vchTotal
       };
 
+      console.log(formValue);
+      
       this.houseKeepingService
         .InsertSMSInfo(formValue)
         .pipe(first())
@@ -154,6 +165,7 @@ export class SmsConfigurationComponent implements OnInit {
 
       let formValue = {
         URL: this.SMSConfigurationForm.value.gatewayURL,
+        BulkURL: this.SMSConfigurationForm.value.bulkURL, // 21 April 24 new field added for bulkURL
         Senderid: this.SMSConfigurationForm.value.senderID,
         Apikey: this.SMSConfigurationForm.value.apiKey,
         Secretkey: this.SMSConfigurationForm.value.secretKey,
