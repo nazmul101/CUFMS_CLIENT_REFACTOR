@@ -79,7 +79,6 @@ export class DayEndProcessComponent implements OnInit, OnDestroy {
 
   // modal condtion apply
   setModal() {
-    console.log("paise");
     this.setModalinfo = true;
     this.modalService.dismissAll(); // Close the modal
     this.executeRestOfCode(); // Execute rest of the code
