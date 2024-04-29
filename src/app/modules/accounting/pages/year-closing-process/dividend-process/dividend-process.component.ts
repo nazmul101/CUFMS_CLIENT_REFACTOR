@@ -171,7 +171,7 @@ export class DividendProcessComponent implements OnInit, OnDestroy {
             if (res.Success) {
               alert('Posting Done');
             } else {
-              alert('Voucher Already Exists');
+              alert(res.Message);
             }
 
             this.spinner.hide();
