@@ -71,6 +71,8 @@ export class AutoProvisionProcessComponent implements OnInit {
         (x: any) => {
           this.spinner.hide();
           this.accTypeList = x;
+          // console.log('come from account',this.accInfoList);
+          
         },
         (err) => {
           this.spinner.hide();
@@ -90,6 +92,11 @@ export class AutoProvisionProcessComponent implements OnInit {
           console.log('GetAccountInfoForAutoRenewal=====', x);
           if (!x.Success) {
             alert(x.Message);
+            // 30 April 24 if dibitcode and provisioncode not found the clear the field
+            this.AutoProvisionProcessForm.patchValue({
+              DebitCode: '',
+              ProvisionCode: '',
+            })
             return;
           }
           this.accInfoList = x;
