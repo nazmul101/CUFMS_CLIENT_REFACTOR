@@ -25,6 +25,7 @@ export class MemberGreetingSmsServiceComponent implements OnInit {
   GridData: any[] = [];
   count: number = 0;
   PhoneNumArr: any[] = [];
+  selectAllCheckboxState: boolean = false; // 2 May 24 Declare for Select all functionality
 
   AllNumber: string = '';
   modelDataSMS: any = {};
@@ -159,20 +160,70 @@ export class MemberGreetingSmsServiceComponent implements OnInit {
       });
   }
 
-  public CheckMethod(data: any) {
-    //new start
-    this.AllNumber = '';
+  // public CheckMethod(data: any) {
+  //   //new start
+  //   this.AllNumber = '';
 
-    if (data.TrackFlag == 0) {
-      data.TrackFlag = 1;
+  //   if (data.TrackFlag == 0) {
+  //     data.TrackFlag = 1;
+  //     this.PhoneNumArr.push(data.MobileNo);
+  //   } else {
+  //     data.TrackFlag = 0;
+  //     this.PhoneNumArr = this.PhoneNumArr.filter((x) => x != data.MobileNo);
+  //     console.log('PhoneNumber------', this.PhoneNumArr);
+      
+  //   }
+
+  //   console.log('data------', data);
+  //   console.log('PhoneNumber------', this.PhoneNumArr);
+  // }
+
+
+// 3 May 24 Modified for select all
+  public CheckMethod(data: any) {
+    // Toggle TrackFlag
+    data.TrackFlag = data.TrackFlag === 0 ? 1 : 0;
+  
+    if (data.TrackFlag === 1) {
+      // 3 May 24 If the checkbox is checked, add the phone number to PhoneNumArr
       this.PhoneNumArr.push(data.MobileNo);
     } else {
-      data.TrackFlag = 0;
-      this.PhoneNumArr = this.PhoneNumArr.filter((x) => x != data.MobileNo);
+      // 3 May 24 If the checkbox is unchecked, remove the phone number from PhoneNumArr
+      const index = this.PhoneNumArr.indexOf(data.MobileNo);
+      if (index !== -1) {
+        this.PhoneNumArr.splice(index, 1);
+      }
     }
-
+  
     console.log('data------', data);
     console.log('PhoneNumber------', this.PhoneNumArr);
+  }
+  
+  // 2 May 24 Added for select all check boxes
+  selectAllCheckboxes(event: any) {
+    const isChecked = event.target.checked;
+    if (isChecked) {
+      // Select all checkboxes
+      this.PhoneNumArr = this.GridData.map(item => item.MobileNo);
+      console.log('phonenumber', this.PhoneNumArr); 
+    } else {
+      // Unselect all checkboxes
+      this.GridData.forEach(item => {
+        if (item.SelectFlag === 1) {
+          const index = this.PhoneNumArr.indexOf(item.MobileNo);
+          if (index !== -1) {
+            this.PhoneNumArr.splice(index, 1);
+            console.log('phonenumber', this.PhoneNumArr);
+          }
+        }
+      });
+    }
+    this.selectAllCheckboxState = isChecked;
+    // Update SelectFlag and TrackFlag of each item in GridData
+    this.GridData.forEach(item => {
+      item.SelectFlag = isChecked ? 1 : 0;
+      item.TrackFlag = isChecked ? 1 : 0; // Update TrackFlag accordingly
+    });
   }
 
   public SaveSMS() {

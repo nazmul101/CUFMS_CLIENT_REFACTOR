@@ -148,6 +148,8 @@
     <div class="mx-auto mt-1 col-md-7 set-height">
       <table id="data">
         <tr>
+          <th>Select All : <input type="checkbox" (change)="selectAllCheckboxes($event)" />
+          </th>
           <th>Contact Information</th>
           <th>Total Member :<span>{{GridData.length}}</span></th>
           <th>Mark Member : <span>{{PhoneNumArr.length}}</span></th>
@@ -165,7 +167,7 @@
         <tr *ngFor="let item of GridData; let i = index">
           <td class="text-center">
             <input type="checkbox" 
-              [checked] = "item.SelectFlag"
+            [checked]="selectAllCheckboxState"
             (change)="CheckMethod(item)"
             />
           </td>

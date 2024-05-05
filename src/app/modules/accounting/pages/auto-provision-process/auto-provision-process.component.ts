@@ -92,7 +92,7 @@ export class AutoProvisionProcessComponent implements OnInit {
           console.log('GetAccountInfoForAutoRenewal=====', x);
           if (!x.Success) {
             alert(x.Message);
-            // 30 April 24 if dibitcode and provisioncode not found the clear the field
+            // 30 April 24 if dibitcode and provisioncode not found then clear the field
             this.AutoProvisionProcessForm.patchValue({
               DebitCode: '',
               ProvisionCode: '',
@@ -132,6 +132,11 @@ export class AutoProvisionProcessComponent implements OnInit {
           this.spinner.hide();
           this.ProvisionList = x;
           console.log('========', x);
+          // 30 April 24 Added for check if any data found or not
+          if (x.length === 0) {
+            alert('No Data Found');
+            return;
+          }
         },
         (err) => {
           this.spinner.hide();
