@@ -22,6 +22,8 @@ export class EditUserIdComponent implements OnInit {
   csVoucherStatus: boolean = true;
   glVoucherStatus: boolean = true;
   smsStatus: boolean = true;
+  selectedOptionValue: string = '';  // 5 May 24 Added for select option 
+ 
 
   constructor(
     private houseKeepingService: HouseKeepingService,
@@ -122,6 +124,14 @@ export class EditUserIdComponent implements OnInit {
 
   changeIdsLevel() {
     document.getElementById(`IdsName`).focus();
+  }
+
+  // 5 May 24 new method for changing value of gl dropdwon
+
+  onUserGlChange(selectedValue: string) {
+    this.selectedOptionValue = selectedValue;
+    this.EditUserForm.controls['GLCashCodeDescription'].setValue(selectedValue); // 5 May 24 for set the GLCashCodeDescription 
+    this.EditUserForm.controls['GLCashCode'].setValue(selectedValue); // 5 May 24 for set the GLCashCode
   }
 
   // Get Infromation by UserID
@@ -241,6 +251,8 @@ export class EditUserIdComponent implements OnInit {
       alert('Please Input the Ids no first');
     } else {
       var formValue = this.EditUserForm.value;
+      console.log(formValue.GLCashCodeDescription);
+      
       this.houseKeepingService
         .UserInfoUpdate('UserMaintenance', formValue)
         .pipe(first())

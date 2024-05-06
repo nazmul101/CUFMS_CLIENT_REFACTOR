@@ -67,6 +67,7 @@
           />
         </div>
       </div>
+      <!-- 5 May 24 Modified for onchange option to display the gl code on this input -->
       <div class="form-row">
         <label for="glcashcode" class="col-sm-5 col-form-label"
           >GL Cash Code :</label
@@ -78,6 +79,7 @@
             id="glcashcode"
             formControlName="GLCashCode"
             name="glcashcodeId"
+            [value]="selectedOptionValue"
             (keydown)="onEnterGLCashCodeHandler($event)"
           />
         </div>
@@ -86,6 +88,7 @@
             formControlName="GLCashCodeDescription"
             id="select"
             class="form-control pt-0"
+            (change)="onUserGlChange($event.target.value)" 
           >
             <option value="0">-Select-</option>
             <option *ngFor="let item of glcashcodelist" [value]="item.Id">

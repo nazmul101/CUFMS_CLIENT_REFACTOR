@@ -73,11 +73,25 @@ export class ModifyChartOfAccountComponent implements OnInit {
       if (!x.Success) {
         alert(x.Message);
         this.initializeForm()
+        // console.log(this.ModifyChartOfAccount);
+        
       }
     }, err => {
       this.spinner.hide();
     });
   }
+
+  // 5 May method of enter kew event
+
+  onEnterKeySubmit(event: KeyboardEvent) {
+    if (event.key === 'Enter') {
+      // Prevent default form submission
+      event.preventDefault();
+      // Call the onGlCodeChange for rest of the code
+      this.onGLCodeChange(event);
+    }
+  }
+  
 
   ModifyHandler = () => {
     this.spinner.show();

@@ -5,7 +5,8 @@
             <div class="form-group row">
                 <label class="col-md-3 col-form-label">GL Code:<span class="text-danger">*</span></label>
                 <div class="col-md-2">
-                  <input type="text" class="form-control" formControlName="GLCodeId" (focusout)="onGLCodeChange($event)"/>
+                  <!-- 5 May 24 Modified for Enter Event -->
+                  <input type="text" class="form-control" formControlName="GLCodeId" (focusout)="onGLCodeChange($event)" (keydown.enter)="onEnterKeySubmit($event)"/> 
                 </div>
                 <div class="col-md-4">
                   <select class="form-control pt-0" formControlName="GLCodeDescription" (change)="onGLCodeChange($event)">
