@@ -124,7 +124,7 @@ export class SignInPageComponent implements OnInit, OnDestroy {
         this.router.navigate([this.returnUrl]);
       },
       (err) => {
-        this.toastr.error('Wrong username or password !', 'Warning');
+        this.toastr.error('Could Not Connect To Database', 'Warning');
         this.spinner.hide();
       }
     );
