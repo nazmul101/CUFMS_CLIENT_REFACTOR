@@ -124,7 +124,9 @@ export class SignInPageComponent implements OnInit, OnDestroy {
         this.router.navigate([this.returnUrl]);
       },
       (err) => {
-        this.toastr.error('Could Not Connect To Database', 'Warning');
+        console.log('from error :',err);
+        
+        this.toastr.error(`${err}`, 'Warning');
         this.spinner.hide();
       }
     );
