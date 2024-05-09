@@ -45,19 +45,30 @@ export class ExcelCollectionSheetService {
     );
   }
 
+  // 9 May Modified for coditioning for date range
   public ExportToExcel(
     isCheckOldMemNo: boolean,
-    optionId: number
+    optionId: number,
+    fromDate: Date,
+    toDate: Date
   ): Observable<any> {
+    // Format fromDate and toDate as strings
+    const formattedFromDate = fromDate.toISOString();
+    const formattedToDate = toDate.toISOString();
+  
     return this.httpClient.get(
-      this.apiAction +
-        'ExportToExcel?isCheckOldMemNo=' +
-        isCheckOldMemNo +
-        '&optionId=' +
-        optionId,
+      `${this.apiAction}ExportToExcel`,
       {
-        responseType: 'blob',
+        params: {
+          isCheckOldMemNo: isCheckOldMemNo.toString(),
+          optionId: optionId.toString(),
+          fromDate: formattedFromDate,
+          toDate: formattedToDate
+        },
+        responseType: 'blob' as 'json', // Ensure responseType is set correctly
       }
     );
   }
+  
+  
 }
