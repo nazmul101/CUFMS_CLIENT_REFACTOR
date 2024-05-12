@@ -58,6 +58,7 @@ export class ExcelCollectionSheetComponent implements OnInit, OnDestroy {
       .GetDefaultData()
       .pipe(takeUntil(this.destroy$))
       .subscribe((data) => {
+        console.log('from data: ',data)
         this.excelCollectionSheetModel = data;
         this.excelCollectionForm.controls['FromDate'].setValue(
           data.ProcessDate
@@ -115,11 +116,15 @@ export class ExcelCollectionSheetComponent implements OnInit, OnDestroy {
   onVerifyColumn(): void {
     var fValue = this.excelCollectionForm
       .value as ExcelSheetCollectionVerifyParam;
+      // console.log(fValue);
+      
     this.spinner.show();
     this.pService
       .Verify(fValue)
       .pipe(takeUntil(this.destroy$))
       .subscribe((data) => {
+        // console.log('log from varify : ', data);
+        
         this.spinner.hide();
         this.dataList = data.Data;
         if (!data.Success) {
