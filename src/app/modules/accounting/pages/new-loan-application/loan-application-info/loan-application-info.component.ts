@@ -98,6 +98,11 @@ export class LoanApplicationInfoComponent implements OnInit, OnDestroy {
         this.spinner.hide();
         this.accountTypeDetails = data;
         console.log('loan acc type details', data);
+        this.loanInfoForm.controls['LoanInterestCalMethodCode'].setValue(
+          data.LoanCalculationMethod
+        );
+        this.loanAppEventService.setLoanCalMethod(data.LoanCalculationMethod);
+
         var accountTypeTitle = this.inputHelpData.AccountTypeList.filter(
           (item) => item.Id == value
         );
@@ -198,7 +203,7 @@ export class LoanApplicationInfoComponent implements OnInit, OnDestroy {
         if (!data.Success) {
           alert(data.Message);
         } else {
-          console.log('here is coming');        
+          console.log('here is coming');
           if (
             data.ShareGuarantorData[0] != null &&
             data.ShareGuarantorData[0] != undefined
