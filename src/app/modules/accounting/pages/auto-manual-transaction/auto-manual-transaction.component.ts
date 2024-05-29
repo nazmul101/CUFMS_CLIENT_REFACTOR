@@ -137,7 +137,7 @@ export class AutoManualTransactionComponent implements OnInit {
     this.AutoManualTransferForm.controls['AccountTypeCode'].setValue(
       item != null ? item.Id.toString() : ''
     );
-    this.spinner.show();
+    // this.spinner.show();
     this.pService
       .GetGlCode(value)
       .pipe(takeUntil(this.destroy$))
@@ -145,9 +145,10 @@ export class AutoManualTransactionComponent implements OnInit {
         this.AutoManualTransferForm.controls['GLCode'].setValue(
           data.Description
         );
-        this.spinner.hide();
+        // this.spinner.hide();
       });
     document.getElementById(`MemberNo`).focus();
+    this.getCurrentList();
   }
 
   onMemberChange(e: any) {
@@ -235,6 +236,31 @@ export class AutoManualTransactionComponent implements OnInit {
         this.spinner.hide();
       });
   }
+
+  getCurrentList() {
+    console.log('getCurrentList');
+    if (!this.validate(1)) return;
+    var data = new ManualInsertModel();
+    data.AccType = this.AutoManualTransferForm.get('AccountTypeId').value;
+    data.TransactionId = this.AutoManualTransferForm.get('TransactionId').value;
+    data.Deduct = this.AutoManualTransferForm.get('Deduct').value;
+    data.OpenDate =
+      typeof this.AutoManualTransferForm.value.OpenDate == 'string'
+        ? this.AutoManualTransferForm.value.OpenDate
+        : this.convertDateToString(this.AutoManualTransferForm.value.OpenDate);
+    data.AmountTypeId = this.AutoManualTransferForm.get('AmountTypeId').value;
+    data.AccNo = this.AutoManualTransferForm.get('AccountNo').value;
+    data.TrnAmount = this.AutoManualTransferForm.get('TrnAmount').value;
+    this.spinner.show();
+    this.pService
+      .GetCurrentList(data)
+      .pipe(takeUntil(this.destroy$))
+      .subscribe((data) => {
+        this.manualMemberData = data;
+        this.spinner.hide();
+      });
+  }
+
   AddAllMember() {
     if (!this.validate(1)) return;
     var data = new ManualInsertModel();

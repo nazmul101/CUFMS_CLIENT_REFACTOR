@@ -48,6 +48,14 @@ export class AutoManualService {
       data
     );
   }
+  public GetCurrentList(
+    data: ManualInsertModel
+  ): Observable<ManualInsertModel> {
+    return this.httpClient.post<ManualInsertModel>(
+      this.apiAction + 'GetCurrentList',
+      data
+    );
+  }
   public UpdateAccount(data: ManualMemberDataModel[]): Observable<any> {
     return this.httpClient.post<any>(this.apiAction + 'UpdateAccount', data);
   }
