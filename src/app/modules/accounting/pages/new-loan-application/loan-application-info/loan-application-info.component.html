@@ -49,6 +49,16 @@
     </div>
   </div>
 
+  <div class="form-group row" *ngIf="accountTypeDetails.AccDepositMode == 2">
+    <label class="col-md-3 col-form-label">Weekly</label>
+    <div class="col-md-3">
+      <select class="form-control pt-0" formControlName="WeeklyDay">
+        <option value="1">One</option>
+        <option value="2">Two</option>
+      </select>
+    </div>
+  </div>
+
   <div class="form-group row">
     <label class="col-md-3 col-form-label"
       >Member No.:<span class="text-danger">*</span></label

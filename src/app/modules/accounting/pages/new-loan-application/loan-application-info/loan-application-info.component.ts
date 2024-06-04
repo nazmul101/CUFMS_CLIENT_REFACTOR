@@ -101,6 +101,7 @@ export class LoanApplicationInfoComponent implements OnInit, OnDestroy {
         this.loanInfoForm.controls['LoanInterestCalMethodCode'].setValue(
           data.LoanCalculationMethod
         );
+
         this.loanAppEventService.setLoanCalMethod(data.LoanCalculationMethod);
 
         var accountTypeTitle = this.inputHelpData.AccountTypeList.filter(

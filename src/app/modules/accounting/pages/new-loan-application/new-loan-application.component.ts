@@ -52,8 +52,7 @@ export class NewLoanApplicationComponent implements OnInit, AfterViewChecked {
     private newLoanApplicationService: NewLoanApplicationService,
     private route: ActivatedRoute,
     private router: Router,
-    private imageService: ImageProcessingService,
-    
+    private imageService: ImageProcessingService
   ) {}
 
   ngAfterViewChecked(): void {
@@ -101,10 +100,10 @@ export class NewLoanApplicationComponent implements OnInit, AfterViewChecked {
     this.loanApplicationForm = this.fb.group({
       TotalGaurantyAmount: new FormControl(''),
       LoanModule: new FormControl(''),
-      
+
       loanInfo: this.fb.group({
         ApplicationDate: new FormControl(''),
-        AccAtyClass:new FormControl(''),
+        AccAtyClass: new FormControl(''),
         MemType: new FormControl('0'),
         LoanAccountTypeCode: new FormControl('', [Validators.required]),
         LoanAccountType: new FormControl('0'),
@@ -141,6 +140,7 @@ export class NewLoanApplicationComponent implements OnInit, AfterViewChecked {
         DepositMode: new FormControl(''),
         LoanCalculationMethod: new FormControl(''),
         PrmLoanGuarantyAmtPerc: new FormControl(''),
+        WeeklyDay: new FormControl('1'),
       }),
       shareGuarantorInfo: this.fb.group({
         DataShareList: [],
@@ -202,8 +202,9 @@ export class NewLoanApplicationComponent implements OnInit, AfterViewChecked {
     console.log('this is module', this.module);
     var fv = this.loanApplicationForm.value;
     console.log('this is fv value', fv);
-    this.newLoanApplication =
-      this.newLoanApplicationService.setNewLoanApplication(fv);
+    this.newLoanApplication = this.newLoanApplicationService.setNewLoanApplication(
+      fv
+    );
     console.log(this.newLoanApplication);
     if (confirm('Are you you want to submit information?')) {
       if (this.applicationService.HoLoadApplication == '1') {
@@ -304,10 +305,17 @@ export class NewLoanApplicationComponent implements OnInit, AfterViewChecked {
   }
 
   ViewImage() {
-    console.log('This is memno', this.applicationService.memType,this.applicationService.memNo);
+    console.log(
+      'This is memno',
+      this.applicationService.memType,
+      this.applicationService.memNo
+    );
     this.spinner.show();
     this.imageService
-      .GetMemberImages(this.applicationService.memNo, this.applicationService.memType)
+      .GetMemberImages(
+        this.applicationService.memNo,
+        this.applicationService.memType
+      )
       .pipe(takeUntil(this.destroy$))
       .subscribe((data) => {
         this.spinner.hide();
