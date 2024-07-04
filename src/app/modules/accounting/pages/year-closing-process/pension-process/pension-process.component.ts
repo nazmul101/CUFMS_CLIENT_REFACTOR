@@ -76,6 +76,8 @@ export class PensionProcessComponent implements OnInit, OnDestroy {
       .pipe(takeUntil(this.destroy$))
       .subscribe((data) => {
         this.accountTypeList = data;
+        console.log(data);
+        
       });
   }
 
