@@ -4,7 +4,7 @@ import { Directive, HostListener, Input, ElementRef } from '@angular/core';
   selector: '[appOnlyNumber]',
 })
 export class OnlyNumberDirective {
-  private regex: RegExp = new RegExp(/^[0-9]*$/);
+  private regex: RegExp = new RegExp(/^[0-9,.,v,V]*$/);
   private specialKeys: Array<string> = [
     'Backspace',
     'ArrowLeft',
@@ -41,7 +41,7 @@ export class OnlyNumberDirective {
       'text/plain'
     );
     if (clipboardData) {
-      const regEx = new RegExp(/^[0-9]*$/);
+      const regEx = new RegExp(/^[0-9,.,v,V]*$/);
       if (!regEx.test(clipboardData)) {
         event.preventDefault();
       }

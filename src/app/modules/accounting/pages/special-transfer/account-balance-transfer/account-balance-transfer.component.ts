@@ -24,6 +24,7 @@ import {
   ReportKeyValue,
 } from 'src/app/Models/report-common.model';
 import { environment } from 'src/environments/environment';
+import { CashDepositService } from 'src/app/services/cash-deposit.service';
 
 @Component({
   selector: 'app-account-balance-transfer',
@@ -38,12 +39,14 @@ export class AccountBalanceTransferComponent implements OnInit, OnDestroy {
   public toMemberDetails: TransferToModel = new TransferToModel();
   public fromAccountTypeList: IdDescription[];
   public toAccountTypeList: IdDescription[];
-  public balanceViewModel: TransferBalanceViewModel = new TransferBalanceViewModel();
+  public balanceViewModel: TransferBalanceViewModel =
+    new TransferBalanceViewModel();
   private reportModel: ReportCommonModel = new ReportCommonModel();
   PrintFOptFlag: any;
   PrintFlag: any;
   displayIFrame = false;
   VoucherNo: any;
+  showModal: boolean = false;
 
   constructor(
     private fb: FormBuilder,
@@ -51,7 +54,8 @@ export class AccountBalanceTransferComponent implements OnInit, OnDestroy {
     private commonService: ApplicationCommonService,
     private balanceTransferService: SpecialBalanceTransferService,
     private toaster: ToastrService,
-    private aService: ReportCommonService
+    private aService: ReportCommonService,
+    private pService: CashDepositService
   ) {
     this.reportModel.ReportName = 'rptCSContraTransactionVchForBalTrnsfer';
     this.reportModel.Values = [];
@@ -106,6 +110,32 @@ export class AccountBalanceTransferComponent implements OnInit, OnDestroy {
   onEnterVoucherNoHandler(e: KeyboardEvent) {
     if (e.keyCode != 13) return;
     document.getElementById(`TransactionAmount`).focus();
+  }
+  onVchNoChange() {
+    if (
+      this.setupForm.value.FromMemberNo == '' &&
+      this.setupForm.value.ToMemberNo == ''
+    ) {
+      alert('Please Enter the Member No');
+      this.setupForm.controls['VoucherNo'].setValue('');
+    } else {
+      var fValue = this.setupForm.value;
+      this.pService
+        .CheckVchNo(fValue)
+        .pipe(takeUntil(this.destroy$))
+        .subscribe((r: any) => {
+          console.log(r);
+          
+          if (r != 0 && this.setupForm.value.FromMemberNo == r && this.setupForm.value.ToMemberNo == r) {
+            alert('Voucher already used for this members once');
+          } else if (this.setupForm.value.FromMemberNo != r && r != 0) {
+            alert('Voucher Already Used by Member No. :' + r);
+            this.setupForm.controls['VoucherNo'].setValue('');
+          } else {
+            document.getElementById(`TransactionAmount`).focus();
+          }
+        });
+    }
   }
   onEnterTransactionAmountHandler(e: KeyboardEvent) {
     if (e.keyCode != 13) return;
