@@ -144,30 +144,38 @@ export class StandardProcessComponent implements OnInit, OnDestroy {
   onPost(): void {
     if (confirm('Are you sure?')) {
       var formValue = this.setupForm.value as ProcessPostModel;
-      if (formValue.VoucherNo == '') {
-        alert('Please enter voucher no.');
+      
+      
+      if (
+        formValue.VoucherNo == '' ||
+        formValue.BranchCode == 0 ||
+        formValue.BranchId == 0
+      ) {
+        alert('Please select Branch, AccType And Voucher No!');
+        console.log(formValue);
         return;
-      }
-      this.spinner.show();
-      formValue.InterestParam = this.interestDetailsData;
-      this.pService
-        .PostProcess(formValue)
-        .pipe(takeUntil(this.destroy$))
-        .subscribe(
-          (res) => {
-            this.calculationStatusList = res.Data;
-            if (res.Success) {
-              alert('Posting Done');
-            } else {
-              alert('Voucher Already Exists');
-            }
+      } else {
+        this.spinner.show();
+        formValue.InterestParam = this.interestDetailsData;
+        this.pService
+          .PostProcess(formValue)
+          .pipe(takeUntil(this.destroy$))
+          .subscribe(
+            (res) => {
+              this.calculationStatusList = res.Data;
+              if (res.Success) {
+                alert('Posting Done');
+              } else {
+                alert('Voucher Already Exists');
+              }
 
-            this.spinner.hide();
-          },
-          (err) => {
-            this.spinner.hide();
-          }
-        );
+              this.spinner.hide();
+            },
+            (err) => {
+              this.spinner.hide();
+            }
+          );
+      }
     }
   }
 
@@ -175,7 +183,7 @@ export class StandardProcessComponent implements OnInit, OnDestroy {
     if (confirm('Are you sure?')) {
       var formValue = this.setupForm.value as ProcessPostModel;
       if (formValue.VoucherNo == '') {
-        alert('Please enter voucher no.');
+        alert('Please select the values!');
         return;
       }
       this.spinner.show();
