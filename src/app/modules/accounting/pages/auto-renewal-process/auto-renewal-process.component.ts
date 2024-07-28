@@ -117,14 +117,14 @@ export class AutoRenewalProcessComponent implements OnInit {
           }
           x.AccProvisionMode == 0
             ? (this.GlCode = x.AccExpenseGLCode)
-            : x.AccProvisionGLCode;
+            : (this.GlCode = x.AccProvisionGLCode);
           this.AutoRenewalProcessForm.patchValue({
             AccountType: x.AccTypeCode,
             GLDebitCodeType: x.AccProvisionMode == 0 ? 'Expense' : 'Provision',
             GLDebitCode:
               x.AccTypeCode == 522 || x.AccTypeCode == 545
                 ? x.AccExpenseGLCode
-                : x.AccProvisionGLCode,
+                : this.GlCode,
           });
         },
         (err) => {
