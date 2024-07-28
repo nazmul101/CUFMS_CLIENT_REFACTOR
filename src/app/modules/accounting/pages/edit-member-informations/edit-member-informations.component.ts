@@ -178,6 +178,14 @@ export class EditMemberInformationsComponent implements OnInit {
     document.getElementById(`PreMobile`).focus();
   }
 
+  validation() {
+    if (this.editMemberInformationsForm.controls.PreMobile.value.length < 11) {
+      alert('Invalid Mobile Number !');
+      this.editMemberInformationsForm.controls['PreMobile'].setValue('');
+      return;
+    }
+  }
+
   onPerVillage(value: number): any {
     this.applicationService
       .GetVillageDetails(value)

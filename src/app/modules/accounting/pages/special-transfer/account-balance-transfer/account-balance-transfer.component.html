@@ -3,7 +3,7 @@
     <div class="row">
       <div class="col-xl-8 col-md-8 mx-auto">
         <p class="bg-primary text-center text-light bg-secondary title">
-          Account Balance Transfer From..........
+          Account Balance Transfer From
         </p>
         <div class="card">
           <div class="card-body">
@@ -160,7 +160,7 @@
       </div>
       <div class="col-xl-8 col-md-8 mx-auto">
         <p class="bg-primary text-center text-light bg-secondary title">
-          Account Balance Transfer To..............
+          Account Balance Transfer To
         </p>
         <div class="card">
           <!-- <div class="card-header bg-primary">
@@ -281,7 +281,7 @@
                   class="form-control"
                   formControlName="VoucherNo"
                   id="VoucherNo"
-                  (keydown)="onEnterVoucherNoHandler($event)"
+                  (change)="onVchNoChange()"
                 />
               </div>
             </div>
