@@ -38,7 +38,7 @@ export class DailyReverseCsTransactionComponent implements OnInit {
     private toastr: ToastrService,
     private router: Router,
     private route: ActivatedRoute
-  ) {}
+  ) { }
 
   getResolvedUrl(route: ActivatedRouteSnapshot): string {
     let url = route.pathFromRoot
@@ -120,7 +120,7 @@ export class DailyReverseCsTransactionComponent implements OnInit {
   }
   onEnterAccTypeHandler(e: KeyboardEvent) {
     if (e.keyCode != 13) return;
-    else{
+    else {
       this.onSearch();
     }
   }
@@ -147,14 +147,17 @@ export class DailyReverseCsTransactionComponent implements OnInit {
             } else {
               this.VoucherNo = this.DailyReverseCSTrnForm.value.VoucherNo;
               this.DailyReverseCSTrnForm.controls['VoucherNo'].disable();
-              this.ReverseTrnList = x.ReverseTrnList;
+              this.ReverseTrnList = x.ReverseTrnList ? x.ReverseTrnList : x.ReverseTrnAccList;
               if (this.ReverseTrnList.length > 0) {
                 this.TrnID = this.ReverseTrnList[0].TrnID;
                 this.AccNo = x.AccountNo;
                 this.PayType = x.PayType;
                 this.FuncOpt = x.FuncOpt;
                 this.showDelete = true;
-                setTimeout(function(){
+                if (x.ReverseTrnAccList) {
+                  this.ReverseTrnList[0].AccType = x.AccType;
+                }
+                setTimeout(function () {
                   document.getElementById(`reverseButton`).focus();
                 }, 500);
               }
@@ -166,8 +169,8 @@ export class DailyReverseCsTransactionComponent implements OnInit {
         );
     }
   }
-  onDeleteEnterHandler(event: any){
-    if( event.keyCode != 13 ) return;
+  onDeleteEnterHandler(event: any) {
+    if (event.keyCode != 13) return;
     this.onDelete();
   }
   onDelete() {
