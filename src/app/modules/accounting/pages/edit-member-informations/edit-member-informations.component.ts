@@ -103,6 +103,7 @@ export class EditMemberInformationsComponent implements OnInit {
     this.getRelationInformation();
   }
 
+
   private initializeForm() {
     this.editMemberInformationsForm = new FormGroup({
       MemberNo: new FormControl(''),
@@ -184,6 +185,28 @@ export class EditMemberInformationsComponent implements OnInit {
       this.editMemberInformationsForm.controls['PreMobile'].setValue('');
       return;
     }
+  }
+
+  // Keypress event that only accept number not string
+
+  keyPress1(event: any) {
+    const pattern = /[0-9\, ]/;
+    
+    
+    let inputChar = String.fromCharCode(event.charCode);
+    if (event.keyCode != 8 && !pattern.test(inputChar)) {
+      event.preventDefault();
+    }
+  }
+  onEnterPreMobileHandler(e: KeyboardEvent) {
+    if (e.keyCode != 13) return;
+    if(this.editMemberInformationsForm.controls['PreMobile'].value=='')
+    {
+      document.getElementById(`PreMobile`).focus();
+      return
+
+    }
+    document.getElementById(`PreEmail`).focus();
   }
 
   onPerVillage(value: number): any {
@@ -748,6 +771,7 @@ export class EditMemberInformationsComponent implements OnInit {
     if (e.keyCode != 13) return;
     document.getElementById(`updateBtn`).focus();
   }
+
   MemIntro1Key(e: KeyboardEvent) {
     if (e.keyCode != 13) return;
     document.getElementById(`MemIntroMemNo2`).focus();

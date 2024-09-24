@@ -613,9 +613,10 @@
                       type="text"
                       class="form-control"
                       formControlName="PreMobile"
+                      (keypress)="keyPress1($event)"
                       (focusout)="validation()"
                       maxlength="11"
-                      (keydown)="mobileHandler($event)"
+                      (keydown)="onEnterPreMobileHandler($event)"
                       appOnlyNumber
                     />
                   </div>
