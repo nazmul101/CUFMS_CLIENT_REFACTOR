@@ -6,6 +6,7 @@ import { ToastrService } from 'ngx-toastr';
 import { AuthenticationService } from '../../../services/authentication.service';
 import { Subject } from 'rxjs';
 import { takeUntil } from 'rxjs/operators';
+import { IpService } from '../../../services/ip.service';
 
 @Component({
   selector: 'app-sign-in-page',
@@ -17,6 +18,8 @@ export class SignInPageComponent implements OnInit, OnDestroy {
   greetings: string;
   currentYear: any;
   currentVersion: any;
+  ipv4Address: string;
+  terminalNo: any;
 
   SignInForm: FormGroup;
   private destroy$: Subject<void> = new Subject<void>();
@@ -26,11 +29,45 @@ export class SignInPageComponent implements OnInit, OnDestroy {
     private router: Router,
     private authenticationService: AuthenticationService,
     private spinner: NgxSpinnerService,
-    private toastr: ToastrService
-  ) {}
+    private toastr: ToastrService,
+    private ipService: IpService
+  ) { }
   LoginID: string;
   Password: string;
   ngOnInit(): void {
+    // log public ip 
+    // this.ipService.getIpv4Address().subscribe(address => {
+    //   this.ipv4Address = address;
+    //   console.log('IPv4 Address:', this.ipv4Address);
+    // });
+
+    // log private ip 
+    // this.ipService.getPrivateIP().then(ips => {
+    //   console.log('Private IP addresses: ', ips);
+    //   this.ipv4Address = ips[0];
+    //   console.log('Private IP address: ', this.ipv4Address);
+    // }).catch(error => {
+    //   console.error('Error fetching private IP:', error);
+    // });
+
+
+    // log query string value
+    // this.route.queryParams.subscribe(params => {
+    //   this.terminalNo = params['ab']; // Access the 'ab' parameter
+
+
+    //   if (this.terminalNo === undefined) {
+    //     // Display message to the user if 'ab' is missing
+    //     this.toastr.error('Improper System Run', 'Error');
+    //   } else {
+    //     console.log('terminalNo:', this.terminalNo); // Check if 'ab' is preserved
+    //   }
+
+    // });
+
+
+
+
     this.initializeForm();
     this.authenticationService.Logout();
     localStorage.clear();
@@ -49,14 +86,16 @@ export class SignInPageComponent implements OnInit, OnDestroy {
     const value = new Date().getFullYear();
     this.currentYear = value;
 
+    // commented out for query string issue
     // get currentVersion
-    this.authenticationService
-      .GetVersion()
-      .pipe(takeUntil(this.destroy$))
-      .subscribe((data) => {
-        console.log('This is currentVersion', data);
-        this.currentVersion = data.versionString;
-      });
+    // this.authenticationService
+    //   .GetVersion()
+    //   .pipe(takeUntil(this.destroy$))
+    //   .subscribe((data) => {
+    //     console.log('This is currentVersion', data);
+    //     this.currentVersion = data.versionString;
+    //   });
+
   }
   ngOnDestroy(): void {
     this.destroy$.next();
@@ -94,23 +133,56 @@ export class SignInPageComponent implements OnInit, OnDestroy {
   //   console.log("test ran!")
   // }
 
-  submitSignIn = () => {
+  // Method to check terminal number, returning a Promise
+  checkTerminal(): Promise<boolean> {
+    return new Promise((resolve) => {
+      // check query string value
+      this.route.queryParams.subscribe(params => {
+        this.terminalNo = params['ab']; // Access the 'ab' parameter
+
+      });
+
+      if (this.terminalNo === undefined) {
+        this.toastr.error('Please use Terminal shortcut or call support!', 'Error');
+        resolve(false);  // Ensure Promise resolves as false if check fails
+      } else {
+        console.log('terminalNo:', this.terminalNo);
+        resolve(true);  // Resolve as true if check passes
+      }
+    });
+  }
+
+  submitSignIn = async () => {
+    // Wait for terminal check to complete
+    const terminalCheckPassed = await this.checkTerminal();
+
+    // Stop if terminal check fails
+    if (!terminalCheckPassed) {
+      return;
+    }
+
+
+
     this.LoginID = this.SignInForm.value.LoginID;
     this.Password = this.SignInForm.value.Password;
 
     if (!this.LoginID) {
-      this.toastr.info('Username is required field !', 'Warning');
+      this.toastr.info('Username is a required field!', 'Warning');
       return;
     }
     if (!this.Password) {
-      //console.log("password is required! " + this.LoginID);
-      this.toastr.info('Password is required field !', 'Warning');
+      this.toastr.info('Password is a required field!', 'Warning');
       return;
     }
-    let data = {
+
+    const data = {
       LoginID: this.LoginID,
       Password: this.Password,
+      // PrivateIP: this.ipv4Address,
+      TerminalNo: this.terminalNo
     };
+
+    // Show spinner and call login service only after terminal check
     this.spinner.show();
     this.authenticationService.LoginService(data).subscribe(
       (x: any) => {
@@ -120,19 +192,15 @@ export class SignInPageComponent implements OnInit, OnDestroy {
           return;
         }
         this.authenticationService.SetTokenToStorage(x.token);
-        this.toastr.success('Authentication Successful !', 'Success');
+        this.toastr.success('Authentication Successful!', 'Success');
         this.router.navigate([this.returnUrl]);
+
       },
       (err) => {
-        console.log('from error :',err);
-        
+        console.log('from error:', err);
         this.toastr.error(`${err}`, 'Warning');
         this.spinner.hide();
       }
     );
-    // this.SignInForm.controls['LoginID'].setValue('');
-    // this.SignInForm.controls['Password'].setValue('');
-    // this.LoginID = '';
-    // this.Password = '';
   };
 }
