@@ -1,6 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { UserInfo, MenuList, IApplicationCommonModel } from '../../Models/Common.model';
-
+import { Router } from '@angular/router';
 //ngrx
 import { Store, select } from '@ngrx/store';
 import * as UserActions from '../../actions/user.actions';
@@ -20,7 +20,8 @@ export class NavigationComponent implements OnInit {
   commonData : IApplicationCommonModel;
   constructor(
     private store: Store,
-    private authenticationService:AuthenticationService
+    private authenticationService:AuthenticationService,
+    private router: Router
     ) {}
 
   ngOnInit(): void {
@@ -36,9 +37,22 @@ export class NavigationComponent implements OnInit {
   }
 
   removeBackendToken():void{
-    this.authenticationService.RemoveBackendToken().subscribe((x: any)=>{
-      
-    });
+    const url = localStorage.getItem("pageUrl");
+    
+    const addingUrl = url.substring(url.indexOf("?") + 1);
+    const params = addingUrl
+    .split('&')
+    .map(param => param.split('='))
+    .reduce((acc, [key, value]) => {
+      acc[key] = value;
+      return acc;
+    }, {} as { [key: string]: string });
+
+
+    this.router.navigate(['/sign-in'], { queryParams: params });
+  
+    this.authenticationService.RemoveBackendToken().subscribe((x: any)=>{});
+    
   }
 
 }

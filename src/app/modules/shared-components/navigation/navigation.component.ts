@@ -82,6 +82,19 @@ export class NavigationComponent implements OnInit {
   }
 
   removeBackendToken(): void {
+    const url = localStorage.getItem("pageUrl");
+    
+    const addingUrl = url.substring(url.indexOf("?") + 1);
+    const params = addingUrl
+    .split('&')
+    .map(param => param.split('='))
+    .reduce((acc, [key, value]) => {
+      acc[key] = value;
+      return acc;
+    }, {} as { [key: string]: string });
+
+
+    this.router.navigate(['/sign-in'], { queryParams: params });
     this.authenticationService.RemoveBackendToken().subscribe((x: any) => {});
   }
 

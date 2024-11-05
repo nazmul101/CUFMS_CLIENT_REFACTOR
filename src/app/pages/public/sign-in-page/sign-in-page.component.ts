@@ -147,6 +147,10 @@ export class SignInPageComponent implements OnInit, OnDestroy {
         resolve(false);  // Ensure Promise resolves as false if check fails
       } else {
         console.log('terminalNo:', this.terminalNo);
+        const currentURL = window.location.href;
+        localStorage.setItem('pageUrl',currentURL);
+        console.log(currentURL);
+        
         resolve(true);  // Resolve as true if check passes
       }
     });
