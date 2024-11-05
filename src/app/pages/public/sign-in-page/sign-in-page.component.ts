@@ -70,7 +70,9 @@ export class SignInPageComponent implements OnInit, OnDestroy {
 
     this.initializeForm();
     this.authenticationService.Logout();
-    localStorage.clear();
+    const currentURL = window.location.href;
+    localStorage.setItem('pageUrl',currentURL);
+    
     this.returnUrl = this.route.snapshot.queryParams['returnUrl'] || '/';
     var day = new Date();
     var hr = day.getHours();
@@ -146,11 +148,6 @@ export class SignInPageComponent implements OnInit, OnDestroy {
         this.toastr.error('Please use Terminal shortcut or call support!', 'Error');
         resolve(false);  // Ensure Promise resolves as false if check fails
       } else {
-        //console.log('terminalNo:', this.terminalNo);
-        const currentURL = window.location.href;
-        localStorage.setItem('pageUrl',currentURL);
-        //console.log(currentURL);
-        
         resolve(true);  // Resolve as true if check passes
       }
     });
@@ -194,6 +191,16 @@ export class SignInPageComponent implements OnInit, OnDestroy {
       (x: any) => {
         this.spinner.hide();
         if (!x.Success) {
+          const url = localStorage.getItem("pageUrl");
+          const addingUrl = url.substring(url.indexOf("?") + 1);
+          const params = addingUrl.split('&').map(param => param.split('=')).reduce((acc, [key, value]) => { 
+              acc[key] = value;
+              return acc;
+            }, {} as { [key: string]: string });
+
+
+          this.router.navigate(['/sign-in'], { queryParams: params });
+          
           this.toastr.error(x.Message, 'Warning');
           return;
         }
