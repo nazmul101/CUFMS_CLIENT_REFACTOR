@@ -31,7 +31,7 @@ import {
   OldMemberViewModel,
 } from '../../models/cash-deposit.model';
 import { CashDepositEventService } from '../../services/cash-deposit-event-service';
-
+import { Router } from '@angular/router';
 @Component({
   selector: 'app-cash-deposit',
   templateUrl: './cash-deposit.component.html',
@@ -80,7 +80,8 @@ export class CashDepositComponent implements OnInit, OnDestroy {
     private sanitizer: DomSanitizer,
     private aService: ReportCommonService,
     private route: ActivatedRoute,
-    private modalService: NgbModal
+    private modalService: NgbModal,
+    private router: Router
   ) {
     this.accountDetailsData = {
       Success: true,
@@ -125,7 +126,7 @@ export class CashDepositComponent implements OnInit, OnDestroy {
     else if (urlData == 'accounting') this.module = '1';
     this.store.pipe(select(getUserInfo)).subscribe((userInfo: UserInfo) => {
       this.UserData = userInfo;
-      console.log('UserInFoooo---->', this.UserData);
+      //console.log('UserInFoooo---->', this.UserData);
     });
     this.initializeForm();
     this.getInputHelp();
@@ -167,7 +168,7 @@ export class CashDepositComponent implements OnInit, OnDestroy {
       .GetInputHelp()
       .pipe(takeUntil(this.destroy$))
       .subscribe((data) => {
-        console.log('AlllData:', data);
+       // console.log('AlllData:', data);
         if (data.ManualAccNo == 1) {
           this.ManualAccFlag = true;
         }
@@ -176,7 +177,7 @@ export class CashDepositComponent implements OnInit, OnDestroy {
         let selectedCode = this.inputHelpData.AccountTypeList.find(
           (x) => x.Id == this.token
         );
-        console.log('token-->', this.token);
+        //console.log('token-->', this.token);
         if (this.token) {
           this.cashDepositForm.controls['AccountTypeCode'].setValue(
             Number(this.token.toString())
@@ -199,7 +200,7 @@ export class CashDepositComponent implements OnInit, OnDestroy {
       this.cashDepositForm,
       this.inputHelpData
     ).setAccountType(value);
-    console.log('====>', value);
+   // console.log('====>', value);
     let selectedCode = this.inputHelpData.AccountTypeList.find(
       (x) => x.Id == value
     );
@@ -219,7 +220,7 @@ export class CashDepositComponent implements OnInit, OnDestroy {
   }
 
   public setFromGlHelp(x: ICashDepositTransactionModel): void {
-    console.log(x);
+    //console.log(x);
     x.Selected = true;
     this.cashDepositForm.controls['GLCodeHelp'].setValue(false);
     this.detailsData.GLCashCode = this.inputHelpData.UserCashCode;
@@ -278,7 +279,7 @@ export class CashDepositComponent implements OnInit, OnDestroy {
       !this.isMultipleAcc
     ) {
       var selectedCode = this.uniq_values.find((p) => p.AccNo == x.AccNo);
-      console.log(selectedCode);
+      //console.log(selectedCode);
       if (!selectedCode) {
         this.uniq_values.push(x);
       } else {
@@ -294,7 +295,7 @@ export class CashDepositComponent implements OnInit, OnDestroy {
         .SelectAccountFromHelp(this.detailsData)
         .pipe(takeUntil(this.destroy$))
         .subscribe(async (data) => {
-          console.log('NeedsData===>>', data);
+          //console.log('NeedsData===>>', data);
           this.spinner.hide();
           this.atyclass1 = false;
           this.atyclass2 = false;
@@ -375,9 +376,9 @@ export class CashDepositComponent implements OnInit, OnDestroy {
     var num = fValue.AmountReceived.replace(/,/g, '');
     var num1 = fValue.TotalAmount.replace(/,/g, '');
     let refundAmount = parseInt(num) - parseInt(num1);
-    console.log('this is amount rev', num);
-    console.log('this is total', num1);
-    console.log('this is refund amount', refundAmount);
+   // console.log('this is amount rev', num);
+   // console.log('this is total', num1);
+   // console.log('this is refund amount', refundAmount);
     if (refundAmount < 0) {
       alert('Invalid Amount Input');
       this.cashDepositForm.controls['AmountReceived'].setValue('');
@@ -397,7 +398,7 @@ export class CashDepositComponent implements OnInit, OnDestroy {
       .DeleteTran(id)
       .pipe(takeUntil(this.destroy$))
       .subscribe((r) => {
-        console.log('This is after delete data', r);
+       // console.log('This is after delete data', r);
         this.detailsData.DepositTransactions = r.Data;
         this.ReloadRepositList(r.Data);
       });
@@ -506,7 +507,7 @@ export class CashDepositComponent implements OnInit, OnDestroy {
       .pipe(takeUntil(this.destroy$))
       .subscribe((data) => {
         this.spinner.hide();
-        console.log('Response From Memeber==>', data);
+        //console.log('Response From Memeber==>', data);
         if (!data.Success) {
           document.getElementById(`MemberNo`).focus();
           alert(data.Message);
@@ -546,24 +547,18 @@ export class CashDepositComponent implements OnInit, OnDestroy {
   }
 
   async onGLCode(i: number, x: FormGroup): Promise<void> {
-    console.log('GLCodeChangeOK===>', this.detailsData.DepositTransactions);
-    console.log('X ValueOKOK===>', x);
+    //('GLCodeChangeOK===>', this.detailsData.DepositTransactions);
+   // console.log('X ValueOKOK===>', x);
 
     var item = x.value as ICashDepositTransactionModel;
     if (item.GLAccNo == 0) {
       document.getElementById(`amount_received`).focus();
       return;
     }
-    console.log('ItemOKOK===>', item);
+   // console.log('ItemOKOK===>', item);
 
-    console.log(
-      'this.detailsData.AccountGroupList==>',
-      this.detailsData.AccountGroupList
-    );
-    console.log(
-      'Deposit Transaction===>',
-      this.detailsData.DepositTransactions
-    );
+   // console.log('this.detailsData.AccountGroupList==>',this.detailsData.AccountGroupList);
+   // console.log('Deposit Transaction===>',this.detailsData.DepositTransactions);
     if (this.detailsData.DepositTransactions) {
       var selectedItem = this.detailsData.DepositTransactions.filter(
         (x) =>
@@ -588,7 +583,7 @@ export class CashDepositComponent implements OnInit, OnDestroy {
       .subscribe(async (r) => {
         this.spinner.hide();
 
-        console.log('AfterGLCodeChanges===>', r);
+       // console.log('AfterGLCodeChanges===>', r);
 
         if (!r.Success) {
           alert(r.Message);
@@ -601,7 +596,7 @@ export class CashDepositComponent implements OnInit, OnDestroy {
         }
         this.detailsData.AccountGroupList = this.detailsData.AccountGroupList;
         if (r.IsMultiple) {
-          console.log('this is r >>', r);
+         // console.log('this is r >>', r);
           this.isMultipleAcc = true;
           this.detailsData.AccountGroupList = this.masterAccTypeList.filter(
             (x) => x.AccType == r.AccType
@@ -610,7 +605,7 @@ export class CashDepositComponent implements OnInit, OnDestroy {
           this.detailsData.AccountGroupList.forEach((item, index) => {
             // Your logic for each item goes here
             item.GLAccNo = r.Data[r.Data.length - 1].GLAccNo;
-            console.log(`Item at index ${index}:`, item);
+            //console.log(`Item at index ${index}:`, item);
           });
 
           this.cashDepositForm.controls['GLCodeHelp'].setValue(1);
@@ -644,7 +639,7 @@ export class CashDepositComponent implements OnInit, OnDestroy {
             return;
           }
         }
-        console.log('Testing index==>', i);
+       // console.log('Testing index==>', i);
         this.detailsData.DepositTransactions = r.Data;
         this.detailsData.ReadTrnLogicData = r.ReadTrnLogicData;
         this.showPensionMessage = r.ShowPensionAdvanceMessage ? true : false;
@@ -654,12 +649,12 @@ export class CashDepositComponent implements OnInit, OnDestroy {
         setTimeout(() => document.getElementById(`TrnAmount${i}`).focus(), 100);
       });
     this.detailsData.AccountGroupList = this.detailsData.AccountGroupList;
-    console.log('HeyHey==...>', this.detailsData.AccountGroupList);
+    //console.log('HeyHey==...>', this.detailsData.AccountGroupList);
   }
 
   async setAccountDetails(accDetails: ICashDepositAccountDetails) {
     this.accountDetailsData = accDetails;
-    console.log('AccAtyClass', this.accountDetailsData.AccAtyClass);
+   // console.log('AccAtyClass', this.accountDetailsData.AccAtyClass);
     if (this.accountDetailsData.AccAtyClass == 1) {
       this.atyclass1 = true;
       this.atyclass3 = false;
@@ -716,7 +711,7 @@ export class CashDepositComponent implements OnInit, OnDestroy {
         this.spinner.hide();
         if (r.Success) {
           this.detailsData.DepositTransactions = r.Data;
-          console.log('After amount change>>>', r.Data);
+         // console.log('After amount change>>>', r.Data);
           if (this.detailsData.TrnMode == 1) {
             await this.setAccountDetails(r.Response);
           }
@@ -874,7 +869,7 @@ export class CashDepositComponent implements OnInit, OnDestroy {
           s[10].toString() +
           s[11].toString();
       }
-      console.log(findStr);
+      //console.log(findStr);
       if (
         currRow.AccType != 999 &&
         s.length > 0 &&
@@ -887,7 +882,7 @@ export class CashDepositComponent implements OnInit, OnDestroy {
         alert(message);
         setTimeout(() => {
           const row = document.getElementById(`myDepositList${i}`);
-          console.log(row);
+         // console.log(row);
           row.style.cssText = 'background-color:yellow';
         }, 100);
         return true;
@@ -897,6 +892,7 @@ export class CashDepositComponent implements OnInit, OnDestroy {
   }
 
   onCreate = async () => {
+    
     if (this.cashDepositForm.invalid) {
       alert('Please fill all the required field!');
       return;
@@ -910,14 +906,15 @@ export class CashDepositComponent implements OnInit, OnDestroy {
     fValue.MemColCode = this.detailsData.MemColCode;
     fValue.AutoVchflag = this.UserData.AutoVchflag;
 
-    console.log(fValue);
+    console.log('from cash deposite function onCreate',fValue);
     
     this.pService
       .SubmitDeposit(fValue)
       .pipe(takeUntil(this.destroy$))
       .subscribe((data) => {
         this.spinner.hide();
-
+        //console.log('afterupdate',data);
+        
         if (!data.Success && data.Validation) {
           this.showUpdateModal = true;
           return;
@@ -933,7 +930,23 @@ export class CashDepositComponent implements OnInit, OnDestroy {
           this.inputHelpData.PrintFlag == 1 &&
           this.inputHelpData.PrintFOptFlag == 1
         ) {
+          console.log('if enable',data);
+         
+          //for main report
           this.getReportToken1();
+         
+          // for pos machine terminal
+          
+          // Store fValue in sessionStorage
+          sessionStorage.setItem('fValue', JSON.stringify(fValue));
+
+          // Generate the route URL
+          const routeUrl = this.router.createUrlTree(['/accounting/app-pos-terminal-layout']);
+          const fullUrl = this.router.serializeUrl(routeUrl);
+
+          // Open the route in a new tab
+          window.open(fullUrl, '_blank');
+          
         } else {
           location.reload();
         }
@@ -950,12 +963,14 @@ export class CashDepositComponent implements OnInit, OnDestroy {
     this.spinner.show();
     this.setParameter();
     this.displayIFrame = true;
-    console.log(this.reportModel);
+   // console.log(this.reportModel);
     this.aService
       .getReportToken(this.reportModel)
       .pipe(takeUntil(this.destroy$))
       .subscribe(
         (x) => {
+          console.log('from token',x);
+          
           this.setIframe(x);
           this.spinner.hide();
           //.location.reload();
@@ -974,12 +989,14 @@ export class CashDepositComponent implements OnInit, OnDestroy {
     this.spinner.show();
     this.setParameter();
     this.displayIFrame = true;
-    console.log(this.reportModel);
+    //console.log(this.reportModel);
     this.aService
       .getReportToken(this.reportModel)
       .pipe(takeUntil(this.destroy$))
       .subscribe(
         (x) => {
+          console.log('if check button for report on', x);
+          
           this.setIframe(x);
           this.spinner.hide();
           location.reload();
@@ -997,7 +1014,7 @@ export class CashDepositComponent implements OnInit, OnDestroy {
     } else {
       this.reportModel.ReportName = 'rptMCsGenerateVchWiseTransaction02';
     }
-    console.log('PushedVaalue:', fValue.MemberNo);
+    //console.log('PushedVaalue:', fValue.MemberNo);
     this.reportModel.Values.push(
       new ReportKeyValue('MemberNo', fValue.MemberNo)
     );

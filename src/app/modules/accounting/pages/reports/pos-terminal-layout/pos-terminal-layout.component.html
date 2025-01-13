@@ -1,0 +1,73 @@
+<div class="body">
+    <div style="display: flex; gap: 15px;">
+        <button style=" border: .5px solid;" (click)="posPrint()">Print</button>
+        <button style=" border: .5px solid;" (click)="pdfDownload()">Download PDF</button>
+    </div>
+    <div class="container">
+        <div class="header">
+            <h5 style="font-weight: 700;">BARISAL SADAR UPAZILA SHIKHOK KARMACHARI CO-OPERATIVE CREDIT UNION LTD.</h5>
+            <p style="font-size: small;">Ka-53/B, Nadda, Dhaka 1212<br>
+                Email: pmsslbdgmail.com<br>
+                Phone: 01312889381</p>
+        </div>
+        <div class="info">
+            <h5>Collection</h5>
+            <p style="font-size: small;">Receipt No: C48801<br>
+                A/C Name: Seba Rani Das<br>
+                Member ID: 1429 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Date: 03/12/2024</p>
+        </div>
+        <table class="table" style="font-size: small;">
+            <thead>
+                <tr>
+                    <th>A/C No</th>
+                    <th>Particulars</th>
+                    <th>Taka</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>1429</td>
+                    <td>Credit Deposit</td>
+                    <td>157.00</td>
+                </tr>
+                <tr>
+                    <td></td>
+                    <td>Fine on Credit</td>
+                    <td>5.00</td>
+                </tr>
+                <tr>
+                    <td></td>
+                    <td>Loan Refund</td>
+                    <td>1,100.00</td>
+                </tr>
+                <tr>
+                    <td></td>
+                    <td>Interest on Loan</td>
+                    <td>990.00</td>
+                </tr>
+                <tr>
+                    <td></td>
+                    <td>Loan Interest Fine</td>
+                    <td>248.00</td>
+                </tr>
+                <tr>
+                    <td>PDPS-441</td>
+                    <td>Scheme Installment</td>
+                    <td>500.00</td>
+                </tr>
+            </tbody>
+            <tfoot>
+                <tr>
+                    <td colspan="2" class="total">Total Amount:</td>
+                    <td>{{fValue.TotalAmount}}</td>
+                </tr>
+            </tfoot>
+        </table>
+        <p style="font-size: small;">In Words: Three Thousand Only</p>
+        <div style="font-size: smaller; text-align: center;">
+            <p>Mitu<br>Received By</p>
+            <p>"Please check the receipt's amount<br>before leaving the counter, Thank you."</p>
+        </div>
+    </div>
+    
+</div>

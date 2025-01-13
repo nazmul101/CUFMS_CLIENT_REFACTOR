@@ -164,6 +164,7 @@ import { StandardAccountIntReportComponent } from './pages/reports/standard-acco
 import { OpenMemberInformationsComponent } from './pages/open-member-informations/open-member-informations.component';
 import { AutoAccountOpenMemberInformationComponent } from './pages/open-member-informations/auto-account-open-member-information/auto-account-open-member-information.component';
 import { GlToGlTransferComponent } from './pages/gl-to-gl-transfer/gl-to-gl-transfer.component';
+import { PosTerminalLayoutComponent } from './pages/reports/pos-terminal-layout/pos-terminal-layout.component';
 
 
 const routes: Routes = [
@@ -765,6 +766,11 @@ const routes: Routes = [
   {
     path:'gl-to-gl-transfer',
     component:GlToGlTransferComponent
+
+  },
+  {
+    path:'app-pos-terminal-layout',
+    component:PosTerminalLayoutComponent
 
   },
 
