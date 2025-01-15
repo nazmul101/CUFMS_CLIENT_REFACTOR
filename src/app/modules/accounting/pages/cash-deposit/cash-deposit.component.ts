@@ -940,8 +940,15 @@ export class CashDepositComponent implements OnInit, OnDestroy {
           // Store fValue in sessionStorage
           sessionStorage.setItem('fValue', JSON.stringify(fValue));
 
-          // Generate the route URL
-          const routeUrl = this.router.createUrlTree(['/accounting/app-pos-terminal-layout']);
+           // Generate the route URL with query parameters
+          const routeUrl = this.router.createUrlTree(
+          ['/accounting/app-pos-terminal-layout'], 
+          {
+            queryParams: { 
+              MemberName : this.detailsData.MemberName 
+            }
+          }
+        );
           const fullUrl = this.router.serializeUrl(routeUrl);
 
           // Open the route in a new tab

@@ -1,6 +1,8 @@
 import { Component, OnInit } from '@angular/core';
+import { ActivatedRoute } from '@angular/router';
 import jsPDF from 'jspdf';
 import html2canvas from 'html2canvas';
+import { ApplicationCommonService } from 'src/app/services/application-common.service';
 @Component({
   selector: 'app-pos-terminal-layout',
   templateUrl: './pos-terminal-layout.component.html',
@@ -9,18 +11,47 @@ import html2canvas from 'html2canvas';
 export class PosTerminalLayoutComponent implements OnInit {
 
   fValue: any;
-  constructor() { }
+  currentDate: string;
+  memName: string | null = null;
+  commonData : any; 
+  constructor(private route: ActivatedRoute,
+    private appCommonService: ApplicationCommonService)
+   {
+    this.currentDate = '';
+   }
 
   ngOnInit(): void {
+    // Retrieve data from url params
+    this.route.queryParams.subscribe((params) => {
+      this.memName = params['MemberName'] || null;
+
+      //console.log('memname', this.memName);
+    });
+
+    this.appCommonService.getApplicationCommonData().subscribe(x => {
+      
+      this.commonData = x;
+      console.log('from common data',this.commonData);
+    })
     // Retrieve fValue from sessionStorage
     const fValueString = sessionStorage.getItem('fValue');
     if (fValueString) {
       this.fValue = JSON.parse(fValueString);
-      console.log('Retrieved fValue:', this.fValue);
+      //console.log('Retrieved fValue:', this.fValue);
     } else {
       console.log('No data found in sessionStorage.');
-    }
+    };
+
+    this.getCurrentDate();
   
+  }
+
+  getCurrentDate(): void {
+    const now = new Date();
+    const year = now.getFullYear();
+    const month = (now.getMonth() + 1).toString().padStart(2, '0'); // Months are 0-based
+    const day = now.getDate().toString().padStart(2, '0');
+    this.currentDate = `${day}-${month}-${year}`; // Format: YYYY-MM-DD
   }
 
   posPrint() {
