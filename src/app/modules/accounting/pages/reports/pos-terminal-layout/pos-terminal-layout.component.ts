@@ -37,7 +37,7 @@ export class PosTerminalLayoutComponent implements OnInit {
     const fValueString = sessionStorage.getItem('fValue');
     if (fValueString) {
       this.fValue = JSON.parse(fValueString);
-      //console.log('Retrieved fValue:', this.fValue);
+      console.log('Retrieved fValue:', this.fValue);
     } else {
       console.log('No data found in sessionStorage.');
     };
