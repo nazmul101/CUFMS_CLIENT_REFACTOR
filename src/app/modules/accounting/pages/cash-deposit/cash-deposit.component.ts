@@ -930,7 +930,7 @@ export class CashDepositComponent implements OnInit, OnDestroy {
           this.inputHelpData.PrintFlag == 1 &&
           this.inputHelpData.PrintFOptFlag == 1
         ) {
-          console.log('if enable',data);
+          //console.log('if enable',data);
          
           //for main report
           this.getReportToken1();

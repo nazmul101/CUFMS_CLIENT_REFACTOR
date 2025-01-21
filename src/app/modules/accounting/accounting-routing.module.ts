@@ -165,6 +165,7 @@ import { OpenMemberInformationsComponent } from './pages/open-member-information
 import { AutoAccountOpenMemberInformationComponent } from './pages/open-member-informations/auto-account-open-member-information/auto-account-open-member-information.component';
 import { GlToGlTransferComponent } from './pages/gl-to-gl-transfer/gl-to-gl-transfer.component';
 import { PosTerminalLayoutComponent } from './pages/reports/pos-terminal-layout/pos-terminal-layout.component';
+import { ChequeBookPrintComponent } from './pages/reports/cheque-book-print/cheque-book-print.component';
 
 
 const routes: Routes = [
@@ -771,8 +772,11 @@ const routes: Routes = [
   {
     path:'app-pos-terminal-layout',
     component:PosTerminalLayoutComponent
-
   },
+  {
+    path:'app-cheque-book-print',
+    component:ChequeBookPrintComponent
+  }
 
 
 

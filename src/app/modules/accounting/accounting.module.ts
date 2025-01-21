@@ -194,6 +194,7 @@ import { AutoAccountOpenMemberInformationComponent } from './pages/open-member-i
 import { ChequeBookCounterModalComponent } from './pages/counter-cheque-book/cheque-book-counter-modal/cheque-book-counter-modal.component';
 import { GlToGlTransferComponent } from './pages/gl-to-gl-transfer/gl-to-gl-transfer.component';
 import { PosTerminalLayoutComponent } from './pages/reports/pos-terminal-layout/pos-terminal-layout.component';
+import { ChequeBookPrintComponent } from './pages/reports/cheque-book-print/cheque-book-print.component';
 
 @NgModule({
   declarations: [
@@ -389,6 +390,7 @@ import { PosTerminalLayoutComponent } from './pages/reports/pos-terminal-layout/
     DayEndProcessTestComponent,
     GlToGlTransferComponent,
     PosTerminalLayoutComponent,
+    ChequeBookPrintComponent,
   ],
   imports: [
     CommonModule,
