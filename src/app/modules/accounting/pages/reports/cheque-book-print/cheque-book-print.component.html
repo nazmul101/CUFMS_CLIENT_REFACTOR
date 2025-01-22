@@ -1,6 +1,5 @@
 <div class="container" style="display: flex; flex-direction: column; gap: 10px;">
-    <div style="display: flex; gap: 10px; border: none;">
-        <button>Print</button>
+    <div>
         <button (click)="downloadPDF()">Download PDF</button>
     </div>
     <div id="main" *ngFor="let value of chequeValue">
