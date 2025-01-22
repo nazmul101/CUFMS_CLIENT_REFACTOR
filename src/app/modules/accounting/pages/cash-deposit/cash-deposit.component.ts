@@ -930,10 +930,9 @@ export class CashDepositComponent implements OnInit, OnDestroy {
           this.inputHelpData.PrintFlag == 1 &&
           this.inputHelpData.PrintFOptFlag == 1
         ) {
-          //console.log('if enable',data);
-         
           //for main report
           this.getReportToken1();
+          //console.log('if enable',data);
          
           // for pos machine terminal
           
@@ -951,8 +950,13 @@ export class CashDepositComponent implements OnInit, OnDestroy {
         );
           const fullUrl = this.router.serializeUrl(routeUrl);
 
+          
           // Open the route in a new tab
           window.open(fullUrl, '_blank');
+
+          
+         
+          
           
         } else {
           location.reload();
