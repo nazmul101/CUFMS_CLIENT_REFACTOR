@@ -11,6 +11,7 @@ import {
   MemberApplicationInputHelp,
 } from '../../models/member-application.model';
 import { AccountingService } from '../../services/accounting.service';
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-cheque-book-issue',
@@ -36,7 +37,8 @@ export class ChequeBookIssueComponent implements OnInit {
     private accountingService: AccountingService,
     private applicationService: MemberApplicationService,
     private spinner: NgxSpinnerService,
-    private route: ActivatedRoute
+    private route: ActivatedRoute,
+    private router: Router
   ) {}
 
   getResolvedUrl(route: ActivatedRouteSnapshot): string {
@@ -438,4 +440,21 @@ export class ChequeBookIssueComponent implements OnInit {
         }
       );
   };
+  printChequeBook = () => {
+    console.log("from print",this.chequeInfo);
+    sessionStorage.setItem('chequeInfo', JSON.stringify(this.chequeInfo));
+    const routeUrl = this.router.createUrlTree(
+      ['/accounting/app-cheque-book-print'],{
+        queryParams: { 
+          MemberName : this.memInfoList[0].MemName,
+          MemNum : this.memInfoList[0].MemNum,
+        }
+      }
+      );
+    const fullUrl = this.router.serializeUrl(routeUrl);
+
+    // Open the route in a new tab
+    window.open(fullUrl, '_blank');
+
+  }
 }

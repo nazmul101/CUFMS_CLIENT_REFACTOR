@@ -1,1 +1,18 @@
-<p>cheque-book-print works!</p>
+<div class="container" style="display: flex; flex-direction: column; gap: 10px;">
+    <div id="main" *ngFor="let value of chequeValue">
+        <div class="check">
+            <div class="top-right">
+            {{value.ChqeFx}} {{value.ChqSlNo}}
+        </div>
+         <div class="middle-left">
+            {{value.ChqeFx}} {{value.ChqSlNo}}<br>
+            {{memName}}<br>
+            {{memNum}}<br>
+        </div>
+        <div class="main-info">
+             {{memName}}<br>
+            {{memNum}}<br>
+        </div>
+        </div>
+    </div>
+</div>

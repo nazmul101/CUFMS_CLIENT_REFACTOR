@@ -144,10 +144,18 @@
       <button
         type="button"
         *ngIf="showViewbtn"
-        class="btn mt-3 ml-5"
+        class="btn mt-3 ml-2"
         (click)="chequeInformation()"
       >
         View
+      </button>
+      <button
+        type="button"
+        *ngIf="showViewbtn"
+        class="btn btn_1 mt-3 ml-2"
+        (click)="printChequeBook()"
+      >
+        Print Cheque
       </button>
     </div>
   </form>
