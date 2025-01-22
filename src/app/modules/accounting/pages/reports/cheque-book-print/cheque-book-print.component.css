@@ -30,3 +30,11 @@
     left: 30%;
     font-size: smaller
 }
+#main {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: auto;
+    box-sizing: border-box; /* Ensures padding and borders are included in the element's width and height */
+  }
+  
