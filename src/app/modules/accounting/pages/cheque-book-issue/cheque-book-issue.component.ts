@@ -26,7 +26,7 @@ export class ChequeBookIssueComponent implements OnInit {
   AccNo: CheckBookModel[] = [];
   chequeInfo = [];
   memInfo = [];
-
+  memAccNo: number;
   selectedCode: any = null;
   displayTabularData: boolean = false;
   showViewbtn: boolean = false;
@@ -427,8 +427,9 @@ export class ChequeBookIssueComponent implements OnInit {
           this.AccNo = x;
           console.log('This is x', x);
           if (x.AccNo != null) {
+            this.memAccNo = x.AccNo;
             this.ChequeBookIssueForm.controls['AccNo'].setValue(x.AccNo);
-            console.log('This is if block');
+            console.log('This is if block',this.memAccNo);
           } else {
             console.log('This is else');
             this.ChequeBookIssueForm.controls['AccNo'].setValue('');
@@ -448,6 +449,7 @@ export class ChequeBookIssueComponent implements OnInit {
         queryParams: { 
           MemberName : this.memInfoList[0].MemName,
           MemNum : this.memInfoList[0].MemNum,
+          AccNo : this.memAccNo,
         }
       }
       );

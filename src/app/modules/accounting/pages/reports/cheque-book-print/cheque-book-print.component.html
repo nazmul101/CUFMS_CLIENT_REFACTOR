@@ -1,7 +1,7 @@
 <div class="container" style="display: flex; flex-direction: column; gap: 10px;">
     <div style="display: flex; gap: 10px; border: none;">
         <button>Print</button>
-        <button>Download PDF</button>
+        <button (click)="downloadPDF()">Download PDF</button>
     </div>
     <div id="main" *ngFor="let value of chequeValue">
         <div class="check">
@@ -11,11 +11,12 @@
          <div class="middle-left">
             {{value.ChqeFx}} {{value.ChqSlNo}}<br>
             {{memName}}<br>
-            {{memNum}}<br>
+            {{accNo}}<br>
         </div>
         <div class="main-info">
             {{memName}}<br>
-            {{memNum}}<br>
+            {{accNo}}<br>
+            {{memNum}}
         </div>
         </div>
     </div>
