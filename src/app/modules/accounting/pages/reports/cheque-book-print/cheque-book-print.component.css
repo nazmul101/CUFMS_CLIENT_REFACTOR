@@ -4,7 +4,7 @@
 }
 .check {
     width: 8.75in;  /* default cheque size */
-    height: 3.66in; /* default cheque size */
+    height: 3.8in; /* default cheque size */
     border: 1px solid #000;
     padding: 10px;
     box-sizing: border-box;

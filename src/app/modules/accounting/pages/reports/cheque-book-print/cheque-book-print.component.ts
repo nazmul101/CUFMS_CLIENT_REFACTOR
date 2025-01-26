@@ -41,7 +41,7 @@ export class ChequeBookPrintComponent implements OnInit {
     const pageHeight = 89; // 3.5 inches
     const doc = new jsPDF('l', 'mm', [pageWidth, pageHeight]); // Landscape orientation, custom size
 
-    const elements = document.querySelectorAll('#main');
+    const elements = document.querySelectorAll('.check');
 
     for (let i = 0; i < elements.length; i++) {
       const element = elements[i] as HTMLElement;
