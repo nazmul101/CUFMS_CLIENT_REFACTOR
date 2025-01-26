@@ -37,8 +37,8 @@ export class ChequeBookPrintComponent implements OnInit {
 
   async downloadPDF(): Promise<void> {
     // Custom dimensions for cheque book (8 x 3.5 inches in mm)
-    const pageWidth = 204; // 8 inches
-    const pageHeight = 89; // 3.5 inches
+    const pageWidth = 202; // 7.9 inches in mm
+    const pageHeight = 63.5; // 2.5 inches in mm
     const doc = new jsPDF('l', 'mm', [pageWidth, pageHeight]); // Landscape orientation, custom size
 
     const elements = document.querySelectorAll('.check');
