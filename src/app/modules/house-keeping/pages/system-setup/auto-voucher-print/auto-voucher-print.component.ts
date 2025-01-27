@@ -57,6 +57,8 @@ export class AutoVoucherPrintComponent implements OnInit,OnDestroy {
     this.spinner.show();
     this.pService.GetFuncOptList().pipe(takeUntil(this.destroy$)).subscribe((data) => {
         this.dataList = data;
+       // console.log(this.dataList);
+        
         data.forEach(x => {
           this.addItem(x);
         });

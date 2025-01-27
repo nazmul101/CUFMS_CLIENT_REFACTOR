@@ -32,6 +32,8 @@ import {
 } from '../../models/cash-deposit.model';
 import { CashDepositEventService } from '../../services/cash-deposit-event-service';
 import { Router } from '@angular/router';
+import { SystemSetupService } from 'src/app/modules/house-keeping/services/system-setup.service';
+import { IAutoVoucherModel } from 'src/app/modules/house-keeping/models/system-setup-model';
 @Component({
   selector: 'app-cash-deposit',
   templateUrl: './cash-deposit.component.html',
@@ -70,11 +72,14 @@ export class CashDepositComponent implements OnInit, OnDestroy {
   ReportDDLName: any;
   tokenDesc: any;
   ManualAccFlag: boolean = false;
+  PosFlag: boolean = false
+  public dataList: IAutoVoucherModel[]=[];
 
   constructor(
     private fb: FormBuilder,
     private toaster: ToastrService,
     private pService: CashDepositService,
+    private posService: SystemSetupService,
     private spinner: NgxSpinnerService,
     private store: Store,
     private sanitizer: DomSanitizer,
@@ -91,7 +96,6 @@ export class CashDepositComponent implements OnInit, OnDestroy {
       this.reportModel.Values = [];
     }
   }
-
   getResolvedUrl(route: ActivatedRouteSnapshot): string {
     let url = route.pathFromRoot
       .map((v) => v.url.map((segment) => segment.toString()).join('/'))
@@ -128,6 +132,7 @@ export class CashDepositComponent implements OnInit, OnDestroy {
       this.UserData = userInfo;
       //console.log('UserInFoooo---->', this.UserData);
     });
+    this.getDataList();
     this.initializeForm();
     this.getInputHelp();
     this.showUpdateModal = false;
@@ -161,14 +166,25 @@ export class CashDepositComponent implements OnInit, OnDestroy {
     document.getElementById(`AccountTypeCode`).focus();
     this.token = localStorage.getItem('accountTypeCode');
   }
-
+  private getDataList(): void {
+    this.spinner.show();
+    this.posService.GetFuncOptList().pipe(takeUntil(this.destroy$)).subscribe((data) => {
+        this.dataList = data;
+       // console.log(this.dataList);
+        var forPos = this.dataList.find(item => item.FuncOpt === 999);
+        
+        this.PosFlag = forPos.IsChecked;
+        //console.log('from pos',this.PosFlag);
+        this.spinner.hide();
+      });
+  }
   private getInputHelp(): void {
     this.spinner.show();
     this.pService
       .GetInputHelp()
       .pipe(takeUntil(this.destroy$))
       .subscribe((data) => {
-       // console.log('AlllData:', data);
+        //console.log('AlllData:', data);
         if (data.ManualAccNo == 1) {
           this.ManualAccFlag = true;
         }
@@ -906,7 +922,7 @@ export class CashDepositComponent implements OnInit, OnDestroy {
     fValue.MemColCode = this.detailsData.MemColCode;
     fValue.AutoVchflag = this.UserData.AutoVchflag;
 
-    console.log('from cash deposite function onCreate',fValue);
+    //console.log('from cash deposite function onCreate',fValue);
     
     this.pService
       .SubmitDeposit(fValue)
@@ -926,15 +942,8 @@ export class CashDepositComponent implements OnInit, OnDestroy {
           return;
         }
         alert(data.Message);
-        if (
-          this.inputHelpData.PrintFlag == 1 &&
-          this.inputHelpData.PrintFOptFlag == 1
-        ) {
-          //for main report
-          this.getReportToken1();
-          //console.log('if enable',data);
-         
-          // for pos machine terminal
+        if (this.PosFlag == true) {
+           // for pos machine terminal
           
           // Store fValue in sessionStorage
           sessionStorage.setItem('fValue', JSON.stringify(fValue));
@@ -953,11 +962,14 @@ export class CashDepositComponent implements OnInit, OnDestroy {
           
           // Open the route in a new tab
           window.open(fullUrl, '_blank');
-
-          
-         
-          
-          
+        }
+        if (
+          this.inputHelpData.PrintFlag == 1 &&
+          this.inputHelpData.PrintFOptFlag == 1
+        ) {
+          //for main report
+          this.getReportToken1();
+          //console.log('if enable',data);
         } else {
           location.reload();
         }
@@ -980,7 +992,7 @@ export class CashDepositComponent implements OnInit, OnDestroy {
       .pipe(takeUntil(this.destroy$))
       .subscribe(
         (x) => {
-          console.log('from token',x);
+          //console.log('from token',x);
           
           this.setIframe(x);
           this.spinner.hide();
@@ -1006,7 +1018,7 @@ export class CashDepositComponent implements OnInit, OnDestroy {
       .pipe(takeUntil(this.destroy$))
       .subscribe(
         (x) => {
-          console.log('if check button for report on', x);
+         // console.log('if check button for report on', x);
           
           this.setIframe(x);
           this.spinner.hide();
