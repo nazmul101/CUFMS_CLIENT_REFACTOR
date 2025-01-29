@@ -483,7 +483,7 @@ export class PaymentTransactionWithdrawalComponent
     this.paymentWithdrawalForm.controls['BankCode'].setValue(
       item != null ? item.Id.toString() : ''
     );
-    if (this.UserData.AutoVchflag) this.onVoucherChange();
+    if (this.UserData.AutoVchflag && this.paymentWithdrawalForm.value.BankCode != 10101001) this.onVoucherChange();
     document.getElementById(`VoucherOrChqNo`).focus();
   }
 
@@ -560,12 +560,12 @@ export class PaymentTransactionWithdrawalComponent
   onUpdate(): void {
     const accountTypeCode = this.paymentWithdrawalForm.get('AccountTypeCode').value;
     // 17 April 24 check for accounttype 670 
-     
+
     if (
       this.paymentWithdrawalForm.get('TotalAmount').value ==
       this.detailsData.AvailLimit && accountTypeCode != 670
     ) {
-      this.showModal2 = true;     
+      this.showModal2 = true;
       return;
     }
     if (
@@ -654,7 +654,7 @@ export class PaymentTransactionWithdrawalComponent
     });
   }
 
-  updateAndClose(){
+  updateAndClose() {
     this.showModal2 = false;
     if (
       this.paymentWithdrawalForm.get('VoucherOrChqNo').value == '' &&
@@ -689,7 +689,7 @@ export class PaymentTransactionWithdrawalComponent
       });
   }
 
-  updateWithoutClose(){
+  updateWithoutClose() {
     this.showModal2 = false;
     if (
       this.paymentWithdrawalForm.get('VoucherOrChqNo').value == '' &&
@@ -729,7 +729,7 @@ export class PaymentTransactionWithdrawalComponent
     this.paymentWithdrawalForm.controls['VoucherOrChqNo'].setValue('');
   }
 
- 
+
 
   hideImageModal() {
     this.imageUrl = '';

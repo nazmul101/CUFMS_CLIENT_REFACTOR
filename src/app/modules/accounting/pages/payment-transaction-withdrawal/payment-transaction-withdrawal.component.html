@@ -148,7 +148,7 @@
               class="form-group row"
               *ngIf="
                 paymentWithdrawalForm.value.TransactionType == 48 ||
-                paymentWithdrawalForm.value.BankCode
+                paymentWithdrawalForm.value.BankCode && paymentWithdrawalForm.value.BankCode != 10101001
               "
             >
               <label class="col-md-3 col-form-label">Bank Chq. No. :</label>
@@ -197,7 +197,7 @@
               </div>
             </div>
 
-            <div *ngIf="!UserData?.AutoVchflag" class="form-group row">
+            <div *ngIf="!UserData?.AutoVchflag || paymentWithdrawalForm.value.TransactionType == 47" class="form-group row">
               <label class="col-md-3 col-form-label">Vch./Chq. Number :</label>
               <div class="col-md-2">
                 <input
