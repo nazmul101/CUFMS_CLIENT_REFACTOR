@@ -9,12 +9,12 @@
     padding: 10px;
     box-sizing: border-box;
     position: relative;
-    font-weight: bold;
+    
 }
 .top-right {
     position: absolute;
-    top: 10px;
-    right: 50px;
+    top: 15px;
+    right: 100px;
     font-size: 9px;
 
 }

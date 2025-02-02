@@ -95,6 +95,8 @@ export class AddNomineeComponent implements OnInit {
     this.nomineeForm = new FormGroup({
       Id: new FormControl(''),
       NomineeName: new FormControl(''),
+      NomineeNID: new FormControl(''),
+      NomineeImg: new FormControl(''),
       PreAddressLine1: new FormControl(''),
       PreVillage: new FormControl('0', [Validators.required]),
       PreVillageCode: new FormControl(''),
@@ -144,6 +146,8 @@ export class AddNomineeComponent implements OnInit {
       n.AccType = this.accountOpenService.AccType;
       n.MemType = this.accountOpenService.MemType;
       n.NomineeName = this.nomineeForm.value.NomineeName;
+      n.NomineeNID = this.nomineeForm.value.NomineeNID;
+      n.NomineeImg = this.nomineeForm.value.NomineeImg;
       n.PreAddressLine1 = this.nomineeForm.value.PreAddressLine1;
       n.PreVillage = this.nomineeForm.value.PreVillage;
       n.PreVillageCode = this.nomineeForm.value.PreVillageCode;

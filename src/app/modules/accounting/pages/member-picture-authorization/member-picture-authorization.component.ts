@@ -44,35 +44,111 @@ export class MemberPictureAuthorizationComponent implements OnInit {
 
   pageLoad(){
     this.accountingService.MemberPictureLoadData().pipe(first()).subscribe((x:any)=>{
-      console.log(x);
+      //console.log(x);
       this.MemberPictureAuthorizationForm.controls['FolderPath'].setValue(x.data);
     })
   }
  
+  // old select 22/12/24
+  // selectFile(event: any) {
+  //   console.log('from select',event);
+    
+  //   if (!event.target.files[0] || event.target.files[0].length == 0) {
+  //     this.msg = 'You must select an image';
+  //     alert(this.msg)
+  //     return;
+  //   }
+  //   var mimeType = event.target.files[0].type;
+  //   if (mimeType.match(/image\/*/) == null) {
+  //     this.msg = 'Only images are supported';
+  //     alert(this.msg)
+  //     return;
+  //   }
+  //   var reader = new FileReader();
+  //   reader.readAsDataURL(event.target.files[0]);
+  //   reader.onload = (_event) => {
+  //     this.msg = '';
+  //     this.url = reader.result;
+  //   };
+  //   this.fileToUpload = event.target.files[0];
+  //   this.fileHere = true;
+  // }
+
+
+
+// modified to reduce image (new selectFile method)
+selectFile(event: any) {
+  if (!event.target.files[0] || event.target.files[0].length == 0) {
+    this.msg = 'You must select an image';
+    alert(this.msg);
+    return;
+  }
+
+  const file = event.target.files[0];
+  const mimeType = file.type;
+  if (mimeType.match(/image\/*/) == null) {
+    this.msg = 'Only images are supported';
+    alert(this.msg);
+    return;
+  }
+  console.log('Original image size:', file.size / 1024 / 1024, 'MB');
   
-  selectFile(event: any) {
-    if (!event.target.files[0] || event.target.files[0].length == 0) {
-      this.msg = 'You must select an image';
-      alert(this.msg)
-      return;
-    }
-    var mimeType = event.target.files[0].type;
-    if (mimeType.match(/image\/*/) == null) {
-      this.msg = 'Only images are supported';
-      alert(this.msg)
-      return;
-    }
-    var reader = new FileReader();
-    reader.readAsDataURL(event.target.files[0]);
+
+  // Check file size and resize if necessary (zahid)
+  if (file.size > 5 * 1024 * 1024) { // 5MB limit
+    const img = new Image();
+    const reader = new FileReader();
+    reader.onload = (e: any) => {
+      img.src = e.target.result;
+    };
+    img.onload = () => {
+      const canvas = document.createElement('canvas');
+      const ctx = canvas.getContext('2d')!;
+      
+      // Set canvas dimensions to match the image (zahid)
+      canvas.width = 1080;
+      canvas.height = 1080;
+
+      // Draw the image onto the canvas (zahid)
+      ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+
+      // Convert canvas to data URL with reduced quality (zahid)
+      canvas.toBlob(
+        (blob) => {
+          if (blob) {
+            // Update fileToUpload with resized image (zahid)
+            console.log('Resized image size:', blob.size / 1024 / 1024, 'MB');
+            this.fileToUpload = new File([blob], file.name, { type: mimeType });
+            this.fileHere = true;
+
+            // Display the resized image preview (zahid)
+            const resizedReader = new FileReader();
+            resizedReader.readAsDataURL(this.fileToUpload);
+            resizedReader.onload = (_event) => {
+              this.msg = '';
+              this.url = resizedReader.result;
+            };
+          }
+        },
+        mimeType,
+        0.5, // Adjust quality (0.1 to 1, lower values mean more compression)
+        
+        
+      );
+    };
+    reader.readAsDataURL(file);
+  } else {
+    // If the file is already below 5MB, no resizing needed
+    const reader = new FileReader();
+    reader.readAsDataURL(file);
     reader.onload = (_event) => {
       this.msg = '';
       this.url = reader.result;
     };
-    this.fileToUpload = event.target.files[0];
+    this.fileToUpload = file;
     this.fileHere = true;
   }
-
-
+}
   // Get Member Info
   GetMemInformation = () => {
     this.spinner.show();
@@ -82,9 +158,9 @@ export class MemberPictureAuthorizationComponent implements OnInit {
       .subscribe(
         (x: any) => {
           this.spinner.hide();
-          console.log('This is response of x', x);
+          //console.log('This is response of x', x);
           this.memInfo = x;
-          console.log('This is response of meminfo', this.memInfo);
+         // console.log('This is response of meminfo', this.memInfo);
           if (x[0].Message != null) {
             alert(x[0].Message);
             this.MemberPictureAuthorizationForm.controls['MemNo'].setValue('');
@@ -125,8 +201,8 @@ export class MemberPictureAuthorizationComponent implements OnInit {
     formData.append('File', this.fileToUpload);
     formData.append('MemType', this.memInfo[0].MemType);
     formData.append('MemberNo', this.MemberPictureAuthorizationForm.value.MemNo);
-    console.log(formData);
-    console.log(this.fileToUpload);
+    //console.log(formData);
+    //console.log(this.fileToUpload);
     this.accountingService.MemberPictureSubmitData(formData).pipe(first()).subscribe((x:any)=>{
       if(x==1){
         alert('Image uploaded successfully.');
@@ -149,8 +225,8 @@ export class MemberPictureAuthorizationComponent implements OnInit {
     formData.append('File', this.fileToUpload);
     formData.append('MemType', this.memInfo[0].MemType);
     formData.append('MemberNo', this.MemberPictureAuthorizationForm.value.MemNo);
-    console.log(formData);
-    console.log(this.fileToUpload);
+    //console.log(formData);
+    //console.log(this.fileToUpload);
     this.accountingService.MemberPictureUpdateData(formData).pipe(first()).subscribe((x:any)=>{
       if(x==1){
         alert('Image uploaded successfully.');
