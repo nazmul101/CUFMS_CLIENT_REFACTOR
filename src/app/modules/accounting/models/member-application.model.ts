@@ -133,6 +133,8 @@ export class GenerateNewAccountModel {
 
 export class NomineeDataModel {
   NomineeName: string;
+  NomineeNID: string;
+  NomineeImg: any;
   PreAddressLine1: string;
   PreVillage: string;
   PreVillageCode: number;

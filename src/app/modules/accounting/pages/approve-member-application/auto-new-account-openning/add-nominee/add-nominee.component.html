@@ -29,6 +29,28 @@
                 />
               </div>
             </div>
+            <div class="form-group row">
+              <label class="col-md-3 col-form-label">Nominee NID:</label>
+              <div class="col-md-9">
+                <input
+                  type="text"
+                  class="form-control"
+                  formControlName="NomineeNID"
+                />
+              </div>
+            </div>
+            <div class="form-group row">
+              <label class="col-md-3 col-form-label">Upload Image:</label>
+              <div class="col-md-9">
+                <input
+                  style="border: none; padding: 2px;"
+                  type="file"
+                  class="form-control"
+                  (change)="selectFile($event)"
+                  accept="image/*"
+                />
+              </div>
+            </div>
             
             <div class="form-group row">
               <label class="col-md-3 col-form-label">Address Line1:</label>
