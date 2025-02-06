@@ -151,7 +151,7 @@ export class AddNomineeComponent implements OnInit {
     
   
     // Check file size and resize if necessary (zahid)
-    if (file.size > 10 * 1024 * 1024) { // 10MB limit
+    if (file.size > 5 * 1024 * 1024) { // 5MB limit
       const img = new Image();
       const reader = new FileReader();
       reader.onload = (e: any) => {
