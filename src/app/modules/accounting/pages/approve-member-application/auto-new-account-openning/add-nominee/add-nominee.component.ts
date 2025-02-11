@@ -31,6 +31,7 @@ export class AddNomineeComponent implements OnInit {
     new MemberApplicationInputHelp();
 
   nomineeList = [];
+  nomineeIMGString: string;
   accTypeNonMemberInfo: GenerateNewAccountModel[] = [];
   newAccTypeMemberInfo: GenerateNewAccountModel[] = [];
   selectedNominee: any;
@@ -134,7 +135,7 @@ export class AddNomineeComponent implements OnInit {
 
   // to save image in database convert into base64
   selectFile(event: any) {
-    if (!event.target.files[0] || event.target.files[0].length == 0) {
+    if (!event.target.files.length) {
       this.msg = 'You must select an image';
       alert(this.msg);
       return;
@@ -142,69 +143,67 @@ export class AddNomineeComponent implements OnInit {
   
     const file = event.target.files[0];
     const mimeType = file.type;
-    if (mimeType.match(/image\/*/) == null) {
+  
+    if (!mimeType.match(/image\/*/)) {
       this.msg = 'Only images are supported';
       alert(this.msg);
       return;
     }
+  
     console.log('Original image size:', file.size / 1024 / 1024, 'MB');
-    
   
-    // Check file size and resize if necessary (zahid)
-    if (file.size > 5 * 1024 * 1024) { // 5MB limit
-      const img = new Image();
-      const reader = new FileReader();
-      reader.onload = (e: any) => {
-        img.src = e.target.result;
-      };
-      img.onload = () => {
-        const canvas = document.createElement('canvas');
-        const ctx = canvas.getContext('2d')!;
-        
-        // Set canvas dimensions to match the image (zahid)
-        canvas.width = 1080;
-        canvas.height = 1080;
+    const img = new Image();
+    const objectUrl = URL.createObjectURL(file);
+    img.src = objectUrl;
   
-        // Draw the image onto the canvas (zahid)
-        ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+    img.onload = () => {
+      URL.revokeObjectURL(objectUrl); // Clean up object URL
   
-        // Convert canvas to data URL with reduced quality (zahid)
-        canvas.toBlob(
-          (blob) => {
-            if (blob) {
-              // Update fileToUpload with resized image (zahid)
-              console.log('Resized image size:', blob.size / 1024 / 1024, 'MB');
-              this.fileToUpload = new File([blob], file.name, { type: mimeType });
-              this.fileHere = true;
+      const maxWidth = 1080;
+      const maxHeight = 1080;
+      let { width, height } = img;
   
-              // Display the resized image preview (zahid)
-              const resizedReader = new FileReader();
-              resizedReader.readAsDataURL(this.fileToUpload);
-              resizedReader.onload = (_event) => {
-                this.msg = '';
-                this.url = resizedReader.result;
-              };
-            }
-          },
-          mimeType,
-          0.5, // Adjust quality (0.1 to 1, lower values mean more compression)
-          
-          
-        );
-      };
-      reader.readAsDataURL(file);
-    } else {
-      // If the file is already below 5MB, no resizing needed
-      const reader = new FileReader();
-      reader.readAsDataURL(file);
-      reader.onload = (_event) => {
-        this.msg = '';
-        this.url = reader.result;
-      };
-      this.fileToUpload = file;
-      this.fileHere = true;
-    }
+      // Maintain Aspect Ratio
+      if (width > maxWidth || height > maxHeight) {
+        const aspectRatio = width / height;
+        if (width > height) {
+          width = maxWidth;
+          height = maxWidth / aspectRatio;
+        } else {
+          height = maxHeight;
+          width = maxHeight * aspectRatio;
+        }
+      }
+  
+      const canvas = document.createElement('canvas');
+      canvas.width = width;
+      canvas.height = height;
+      const ctx = canvas.getContext('2d')!;
+      ctx.drawImage(img, 0, 0, width, height);
+  
+      canvas.toBlob(
+        (blob) => {
+          if (blob) {
+            console.log('Resized image size:', blob.size / 1024 / 1024, 'MB');
+            this.fileToUpload = new File([blob], file.name, { type: mimeType });
+            this.fileHere = true;
+  
+            // Convert Blob to Base64 for immediate use
+            const reader = new FileReader();
+            reader.onload = (e) => {
+              this.msg = '';
+              this.url = e.target?.result as string; // Store Base64 for later use
+            };
+            reader.readAsDataURL(this.fileToUpload);
+          }
+        },
+        mimeType,
+        0.5 // Compression quality
+      );
+    };
   }
+  
+  // Updated saveNominee() to use the already stored Base64 image
   saveNominee() {
     if (this.nomineeForm.invalid) {
       alert('You Must Fill Required Fields!');
@@ -218,7 +217,7 @@ export class AddNomineeComponent implements OnInit {
       MemType: this.accountOpenService.MemType,
       NomineeName: this.nomineeForm.value.NomineeName,
       NomineeNID: this.nomineeForm.value.NomineeNID,
-      NomineeImg: null, // Set this later if image is selected
+      NomineeImg: this.url ? this.url.split(',')[1] : null, // Use stored Base64 directly
       PreAddressLine1: this.nomineeForm.value.PreAddressLine1,
       PreVillage: this.nomineeForm.value.PreVillage,
       PreVillageCode: this.nomineeForm.value.PreVillageCode,
@@ -227,20 +226,11 @@ export class AddNomineeComponent implements OnInit {
       PreEmail: this.nomineeForm.value.PreEmail,
       SharePer: this.nomineeForm.value.SharePer,
       Relation: this.nomineeForm.value.Relation
-      
     };
   
-    if (this.fileToUpload) {
-      const reader = new FileReader();
-      reader.readAsDataURL(this.fileToUpload);
-      reader.onload = () => {
-        nomineeData.NomineeImg = (reader.result as string).split(',')[1]; // Extract base64 part
-        this.sendNomineeData(nomineeData);
-      };
-    } else {
-      this.sendNomineeData(nomineeData);
-    }
+    this.sendNomineeData(nomineeData);
   }
+  
   
   sendNomineeData(nomineeData: any) {
     this.spinner.show();
@@ -284,6 +274,8 @@ export class AddNomineeComponent implements OnInit {
         .pipe(first())
         .subscribe(
           (x: any) => {
+            console.log('from nominee list',x);
+            
             this.spinner.hide();
             this.nomineeList = x;
            // console.log('NomineeList222',x.item.SharePer);
@@ -311,7 +303,7 @@ export class AddNomineeComponent implements OnInit {
         (x: any) => {
           this.spinner.hide();
           this.nomineeList = x;
-          //console.log('NomineeList', this.nomineeList);
+          console.log('NomineeListTamp', this.nomineeList);
           //console.log('NomineeList222', this.nomineeList[0].SharePer);
           let listLength=this.nomineeList.length;
            this.sumOfPercentage=0;
@@ -329,13 +321,20 @@ export class AddNomineeComponent implements OnInit {
   // patch value
   patchNomineeValue = (item) => {
     let selectedValue = this.nomineeList.find((x) => x.Id == item.Id);
+    //console.log('from patchNomineeValue',selectedValue);
+    this.nomineeIMGString = selectedValue.NomineeImg;
     this.selectedNominee = selectedValue;
     this.onPreVillage(selectedValue.PreVillageCode);
-
+    //console.log(this.nomineeIMGString);
+    
     this.nomineeForm.controls['Id'].setValue(selectedValue.Id);
     this.nomineeForm.controls['NomineeName'].setValue(
       selectedValue.NomineeName
     );
+    this.nomineeForm.controls['NomineeNID'].setValue(
+      selectedValue.NomineeNID
+    );
+    
     this.nomineeForm.controls['PreAddressLine1'].setValue(
       selectedValue.PreAddressLine1
     );
@@ -353,20 +352,23 @@ export class AddNomineeComponent implements OnInit {
     this.submitButtonState = false;
   };
 
+  // update nominee info
+
   updateNomineeee = () => {
     this.selectedNominee = null;
     if (this.accountOpenService.checkTemp) {
       this.updateNomineeeeTemp();
       return;
     } else {
-      if (confirm('Are you sure you want Update nominee information??')) {
-        //console.log('Updated');
+      if (confirm('Are you sure you want to update nominee information?')) {
         var n = new NomineeDataModel();
         n.AccNo = this.approveMemberApplicationService.nomineeAccNo;
         n.MemNo = this.approveMemberApplicationService.NewMemNo;
         n.AccType = this.approveMemberApplicationService.AccType;
         n.MemType = this.approveMemberApplicationService.MemType;
         n.NomineeName = this.nomineeForm.value.NomineeName;
+        n.NomineeNID = this.nomineeForm.value.NomineeNID; // Added NomineeNID
+        n.NomineeImg = null; // Placeholder for NomineeImg
         n.PreAddressLine1 = this.nomineeForm.value.PreAddressLine1;
         n.PreVillage = this.nomineeForm.value.PreVillage;
         n.PreVillageCode = this.nomineeForm.value.PreVillageCode;
@@ -376,34 +378,52 @@ export class AddNomineeComponent implements OnInit {
         n.SharePer = this.nomineeForm.value.SharePer;
         n.Relation = this.nomineeForm.value.Relation;
         n.Id = this.nomineeForm.value.Id;
+        
         this.spinner.show();
-        let listLength=this.nomineeList.length;
-        this.sumOfPercentage=0;
-       for(let i=0;i<listLength;i++)
-       {
-         this.sumOfPercentage+=this.nomineeList[i].SharePer;
-       }
-        this.approveMemberApplicationService
-          .updateNomineeInfo(n)
-          .pipe(first())
-          .subscribe(
-            (x: any[]) => {
-              this.initializeForm();
-              this.nomineeVillage = { VillageCode: 0 };
-              this.getNomineeList();
-              this.updateButtonState = false;
-              this.submitButtonState = true;
-              this.spinner.hide();
-              alert('Nominee Information Updated !');
-            },
-            (err) => {
-              this.spinner.hide();
-              this.toastr.error('Something Went Wrong !', 'Error');
-            }
-          );
+        let listLength = this.nomineeList.length;
+        this.sumOfPercentage = 0;
+        for (let i = 0; i < listLength; i++) {
+          this.sumOfPercentage += this.nomineeList[i].SharePer;
+        }
+  
+        if (this.fileToUpload) {
+          const reader = new FileReader();
+          reader.readAsDataURL(this.fileToUpload);
+          reader.onload = () => {
+            n.NomineeImg = (reader.result as string).split(',')[1]; // Extract base64 part
+            this.sendUpdatedNomineeData(n);
+            console.log('from update nominee',n);
+            
+          };
+        } else {
+          n.NomineeImg = this.nomineeIMGString;
+          this.sendUpdatedNomineeData(n);
+        }
       }
     }
   };
+  
+  sendUpdatedNomineeData(nomineeData: any) {
+    this.approveMemberApplicationService
+      .updateNomineeInfo(nomineeData)
+      .pipe(first())
+      .subscribe(
+        (x: any[]) => {
+          this.initializeForm();
+          this.nomineeVillage = { VillageCode: 0 };
+          this.getNomineeList();
+          this.updateButtonState = false;
+          this.submitButtonState = true;
+          this.spinner.hide();
+          alert('Nominee Information Updated!');
+        },
+        (err) => {
+          this.spinner.hide();
+          this.toastr.error('Something Went Wrong!', 'Error');
+        }
+      );
+  }
+  
 
   updateNomineeeeTemp = () => {
     this.selectedNominee = null;
