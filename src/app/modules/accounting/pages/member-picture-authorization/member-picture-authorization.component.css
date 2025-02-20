@@ -18,3 +18,42 @@
   width: 200px;
   line-height: 1.4em;
 }
+.btn-danger {
+  padding: 4px 35px !important;
+  transition: 0.7s ease-in;
+  background: red;
+  color: #fff;
+  width: 200px;
+  line-height: 1.4em;
+}
+.animated-image {
+  transition: transform 0.4s  ease-out; 
+  width: 200px; 
+  height: auto; 
+}
+
+.animated-image:hover {
+  transform: scale(1.2); 
+  
+  cursor: pointer; 
+}
+
+
+.animated-image.animated { 
+  animation: pulse 1s infinite alternate; 
+}
+
+@keyframes pulse {
+  0% {
+    transform: scale(1);
+    opacity: 0.8;
+  }
+  50% {
+    transform: scale(1.2);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 0.8;
+  }
+}

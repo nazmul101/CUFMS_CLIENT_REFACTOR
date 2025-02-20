@@ -27,7 +27,7 @@
           </button>
         </div>
       </div>
-      <div class="img__show"><img [src]="url" *ngIf="url" /></div>
+      <div class="img__show"><img class="animated-image" [src]="url" *ngIf="url" /></div>
     </div>
     <div class="mx-auto mt-3 border col-md-7 pb-3">
       <div class="form-row">
@@ -46,9 +46,12 @@
             />
           </div>
         </div>
-        <div class="col-md-6 mx-auto mt-2">
+        <div class="col-md-12 mx-auto mt-2">
           <button type="button" class="btn" (click)="submitBtnClick()">
             Update All Picture
+          </button>
+          <button type="button" class="btn" style="background-color: red; margin-left: 5px;" (click)="deleteBtnClick()">
+            Delete Picture
           </button>
         </div>
     </div>

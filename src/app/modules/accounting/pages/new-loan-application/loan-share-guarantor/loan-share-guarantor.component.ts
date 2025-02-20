@@ -50,13 +50,13 @@ export class LoanShareGuarantorComponent implements OnInit {
   }
 
   public onMemberNoChange():void{
-    console.log(this.dataList);
+    console.log('from member',this.dataList);
     var fValue = this.shareGuarantorInfoForm.value;
     this.accountTypeDetails = this.applicationService.getShareData();
     if(this.accountTypeDetails){
       this.applicationService.GetShareGuarantorDetails(this.accountTypeDetails,fValue.MemberNo).pipe(takeUntil(this.destroy$)).subscribe(data=>{
         this.memberDetails = data;
-        console.log(data);
+        console.log('from meminfo',data);
         if(this.memberDetails.Success==false){
           this.toaster.warning(data.Message);
           this.loanShareGuarantorService.setShareGuarantorDetails(data);

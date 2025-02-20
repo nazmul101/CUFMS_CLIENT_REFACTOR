@@ -23,6 +23,7 @@ import {
   ActivatedRouteSnapshot,
   Router,
 } from '@angular/router';
+import { ImageProcessingService } from 'src/app/services/image-processing.service';
 
 @Component({
   selector: 'app-group-summary-statement-report',
@@ -38,7 +39,9 @@ export class GroupSummaryStatementReportComponent implements OnInit, OnDestroy {
   iFrameUrl: SafeResourceUrl;
   displayIFrame = false;
   showOldAc: boolean = false;
-
+  imageUrl: string = '';
+  memNo: number;
+  memType: number;
   accTypeData: IdDescription[] = [];
 
   GroupSummaryStatementForm: FormGroup;
@@ -47,6 +50,7 @@ export class GroupSummaryStatementReportComponent implements OnInit, OnDestroy {
     private sanitizer: DomSanitizer,
     private loanReceivedReportService: LoanReceivedReportService,
     private aService: ReportCommonService,
+    private imageService: ImageProcessingService,
     private toastr: ToastrService,
     public datepipe: DatePipe,
     private loanInfoReportService: LoanInfoReportService,
@@ -199,6 +203,10 @@ export class GroupSummaryStatementReportComponent implements OnInit, OnDestroy {
           (x: any) => {
             this.spinner.hide();
             this.MemberDetailsList = x;
+            this.memNo = Number(this.MemberDetailsList.MemberNo);
+            this.memType = Number(this.MemberDetailsList.MemType);
+            console.log('member details',x, this.memNo,this.memType);
+            
             // invalid memberno
             if (this.MemberDetailsList.MemberNo == 0) {
               alert('Invalid Member No!');
@@ -210,8 +218,9 @@ export class GroupSummaryStatementReportComponent implements OnInit, OnDestroy {
                 MemName: this.MemberDetailsList.MemberName,
               });
             }
-            console.log(this.MemberDetailsList);
-            console.log(this.MemberDetailsList.MemberName);
+            //console.log(this.MemberDetailsList);
+            //console.log(this.MemberDetailsList.MemberName);
+            this.ViewImage();
           },
           (err) => {
             this.spinner.hide();
@@ -309,6 +318,20 @@ export class GroupSummaryStatementReportComponent implements OnInit, OnDestroy {
 
     window.open(iFramePath, '_blank');
   };
+  ViewImage() {
+    
+    this.spinner.show();
+    
+    this.imageService
+      .GetMemberImages(this.memNo, this.memType)
+      .pipe(takeUntil(this.destroy$))
+      .subscribe((data) => {
+        this.spinner.hide();
+        this.imageUrl = data.ImagePicture;
+        
+      });
+  }
+
   private setIframeCRV = (x: any) => {
     var iFramePath =
       environment.reportUrl +

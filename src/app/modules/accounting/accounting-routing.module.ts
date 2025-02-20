@@ -166,6 +166,7 @@ import { AutoAccountOpenMemberInformationComponent } from './pages/open-member-i
 import { GlToGlTransferComponent } from './pages/gl-to-gl-transfer/gl-to-gl-transfer.component';
 import { PosTerminalLayoutComponent } from './pages/reports/pos-terminal-layout/pos-terminal-layout.component';
 import { ChequeBookPrintComponent } from './pages/reports/cheque-book-print/cheque-book-print.component';
+import { LoanGranterVerificationComponent } from './pages/loan-granter-verification/loan-granter-verification.component';
 
 
 const routes: Routes = [
@@ -776,10 +777,11 @@ const routes: Routes = [
   {
     path:'app-cheque-book-print',
     component:ChequeBookPrintComponent
+  },
+  {
+    path:"loan-guarantor-verification",
+    component:LoanGranterVerificationComponent
   }
-
-
-
   
 ];
 

@@ -128,6 +128,7 @@ selectFile(event: any) {
               this.msg = '';
               this.url = resizedReader.result;
             };
+            
           }
         },
         mimeType,
@@ -158,7 +159,7 @@ selectFile(event: any) {
       .subscribe(
         (x: any) => {
           this.spinner.hide();
-          //console.log('This is response of x', x);
+          
           this.memInfo = x;
          // console.log('This is response of meminfo', this.memInfo);
           if (x[0].Message != null) {
@@ -167,7 +168,8 @@ selectFile(event: any) {
           }
           else{
             this.accountingService.GetMemberImages(this.MemberPictureAuthorizationForm.value.MemNo,this.memInfo[0].MemType).pipe(first()).subscribe((x:any)=>{
-              console.log(x);
+              console.log('from getting image',x);
+
               if(x){
                 if(x.ImagePicture!=null){
                   console.log(x);
@@ -191,29 +193,61 @@ selectFile(event: any) {
   };
 
   submitBtnClick(){
+    if (this.fileToUpload) {
+      let data = {
+        File: this.fileToUpload,
+        MemType: this.memInfo[0].MemType,
+        MemberNo: this.MemberPictureAuthorizationForm.value.MemNo
+      }
+      this.MemberPictureAuthorizationForm.value.MemNo = Number(this.MemberPictureAuthorizationForm.value.MemNo);
+      const formData = new FormData();
+      formData.append('File', this.fileToUpload);
+      formData.append('MemType', this.memInfo[0].MemType);
+      formData.append('MemberNo', this.MemberPictureAuthorizationForm.value.MemNo);
+      //console.log(formData);
+      //console.log(this.fileToUpload);
+      this.accountingService.MemberPictureSubmitData(formData).pipe(first()).subscribe((x:any)=>{
+        console.log('from upload and delete image',x);
+        
+        if(x==1){
+          alert('Image uploaded successfully.');
+          this.ngOnInit();
+        }
+        else{
+          alert(x.Message);
+        }
+      })
+    }else{
+      alert('Please select an image')
+    }
+  }
+
+  deleteBtnClick(){
     let data = {
-      File: this.fileToUpload,
+      File: null,
       MemType: this.memInfo[0].MemType,
       MemberNo: this.MemberPictureAuthorizationForm.value.MemNo
     }
     this.MemberPictureAuthorizationForm.value.MemNo = Number(this.MemberPictureAuthorizationForm.value.MemNo);
     const formData = new FormData();
-    formData.append('File', this.fileToUpload);
+    formData.append('File', null);
     formData.append('MemType', this.memInfo[0].MemType);
     formData.append('MemberNo', this.MemberPictureAuthorizationForm.value.MemNo);
     //console.log(formData);
     //console.log(this.fileToUpload);
     this.accountingService.MemberPictureSubmitData(formData).pipe(first()).subscribe((x:any)=>{
+      console.log('from upload and delete image',x);
+      
       if(x==1){
         alert('Image uploaded successfully.');
         this.ngOnInit();
       }
       else{
-        alert('Image didn\'t upload, something went wrong.');
+        alert(x.Message);
+        this.ngOnInit();
       }
     })
   }
-
   updateBtnClick(){
     let data = {
       File: this.fileToUpload,

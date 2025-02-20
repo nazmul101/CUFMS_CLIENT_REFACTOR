@@ -106,6 +106,8 @@ export class NavigationComponent implements OnInit {
         (menu: UserMenu[]) => {
           new UserActions.LoadMenuListsSuccess({ data: menu });
           this.menuList = menu;
+          //console.log('from menu',this.menuList);
+          
         },
         (err) => {
           console.log(err);

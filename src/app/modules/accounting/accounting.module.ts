@@ -195,6 +195,7 @@ import { ChequeBookCounterModalComponent } from './pages/counter-cheque-book/che
 import { GlToGlTransferComponent } from './pages/gl-to-gl-transfer/gl-to-gl-transfer.component';
 import { PosTerminalLayoutComponent } from './pages/reports/pos-terminal-layout/pos-terminal-layout.component';
 import { ChequeBookPrintComponent } from './pages/reports/cheque-book-print/cheque-book-print.component';
+import { LoanGranterVerificationComponent } from './pages/loan-granter-verification/loan-granter-verification.component';
 
 @NgModule({
   declarations: [
@@ -391,6 +392,7 @@ import { ChequeBookPrintComponent } from './pages/reports/cheque-book-print/cheq
     GlToGlTransferComponent,
     PosTerminalLayoutComponent,
     ChequeBookPrintComponent,
+    LoanGranterVerificationComponent,
   ],
   imports: [
     CommonModule,

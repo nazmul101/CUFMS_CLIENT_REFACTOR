@@ -102,4 +102,13 @@
       </button>
     </div>
   </form>
+  
+  <div class="" *ngIf="imageUrl">
+    <br>
+    <hr>
+    <br>
+    <div style="display: flex; justify-content: center;">
+      <img height="360" width="290" src="{{ imageUrl }}" />
+    </div>
+  </div>
 </app-main-wrapper>
