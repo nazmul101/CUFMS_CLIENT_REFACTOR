@@ -233,7 +233,7 @@ export class AccountStatementReportComponent implements OnInit, OnDestroy {
 
   onChangeAcNo(event: any) {
     let accType = this.AccountStatementForm.controls['AccType'].value;
-    console.log(accType);
+    console.log("acctype", accType);
     let AcNoId = this.AccountStatementForm.controls['AccNo'].value;
     console.log(AcNoId);
     let isActive = this.AccountStatementForm.controls['IsActiveAcc'].value
@@ -250,7 +250,7 @@ export class AccountStatementReportComponent implements OnInit, OnDestroy {
             this.spinner.hide();
             this.MemberDetailsListByOldAcNo = x;
             // invalid memberno
-            if (this.MemberDetailsListByOldAcNo.MemNo == 0) {
+            if (this.MemberDetailsListByOldAcNo.MemNo == 0 && parseInt(this.MemberDetailsListByOldAcNo.AccAtyClass) > 0) {
               alert('Invalid Account Type or Account No!');
             }
             if (this.MemberDetailsListByOldAcNo.MemberName) {
@@ -299,8 +299,7 @@ export class AccountStatementReportComponent implements OnInit, OnDestroy {
 
   onChangeMemNo(event: any) {
 
-    if(this.AccountStatementForm.controls['AccTypeCode'].value=='' || this.AccountStatementForm.controls['AccTypeCode'].value==null)
-    {
+    if (this.AccountStatementForm.controls['AccTypeCode'].value == '' || this.AccountStatementForm.controls['AccTypeCode'].value == null) {
       alert("Please Select Account Type!!!")
       this.AccountStatementForm.controls['MemNo'].setValue('');
       document.getElementById(`CodeNumber`).focus();
@@ -323,7 +322,7 @@ export class AccountStatementReportComponent implements OnInit, OnDestroy {
           (x: any) => {
             this.spinner.hide();
             this.MemberDetailsListByOldAcNo = x;
-            console.log("MyData===>",this.MemberDetailsListByOldAcNo)
+            console.log("MyData===>", this.MemberDetailsListByOldAcNo)
             // invalid memberno
             if (this.MemberDetailsListByOldAcNo.MemNo == 0) {
               alert('Invalid Member No!');
@@ -429,8 +428,7 @@ export class AccountStatementReportComponent implements OnInit, OnDestroy {
   // enter key events
   onEnterAccTypeCodeHandler(e: KeyboardEvent) {
     if (e.keyCode != 13) return;
-    if(this.AccountStatementForm.controls['AccTypeCode'].value==' ' || this.AccountStatementForm.controls['AccTypeCode'].value==null)
-    {
+    if (this.AccountStatementForm.controls['AccTypeCode'].value == ' ' || this.AccountStatementForm.controls['AccTypeCode'].value == null) {
       document.getElementById(`CodeNumber`).focus();
       return;
 
@@ -444,8 +442,7 @@ export class AccountStatementReportComponent implements OnInit, OnDestroy {
 
   onEnterMember(e: KeyboardEvent) {
     if (e.keyCode != 13) return;
-    if(this.AccountStatementForm.controls['MemNo'].value=='' || this.AccountStatementForm.controls['MemNo'].value==null)
-    {
+    if (this.AccountStatementForm.controls['MemNo'].value == '' || this.AccountStatementForm.controls['MemNo'].value == null) {
       document.getElementById(`MemNo`).focus();
       return;
     }
@@ -487,7 +484,7 @@ export class AccountStatementReportComponent implements OnInit, OnDestroy {
       .pipe(takeUntil(this.destroy$))
       .subscribe((data) => {
         this.accTypeClassData = data;
-        console.log("HelloCode===>",this.accTypeClassData.AccTypeClass)
+        console.log("HelloCode===>", this.accTypeClassData.AccTypeClass)
         this.showPenaltyText = !(this.accTypeClassData.AccTypeClass == 2)
           ? (!(this.accTypeClassData.AccTypeClass == 5)
             ? 'Show Interest'
@@ -502,8 +499,7 @@ export class AccountStatementReportComponent implements OnInit, OnDestroy {
       });
 
     //end get acctype class
-    if(this.AccountStatementForm.controls['AccTypeCode'].value=='' ||this.AccountStatementForm.controls[''].value==null)
-    {
+    if (this.AccountStatementForm.controls['AccTypeCode'].value == '' || this.AccountStatementForm.controls[''].value == null) {
       document.getElementById(`CodeNumber`).focus();
       return;
     }
@@ -593,7 +589,7 @@ export class AccountStatementReportComponent implements OnInit, OnDestroy {
       this.reportModel.Values.push(
         new ReportKeyValue('nFlag', '2')
       );
-      
+
 
       console.log(this.reportModel.ReportName);
     } else if (
@@ -696,11 +692,11 @@ export class AccountStatementReportComponent implements OnInit, OnDestroy {
         );
 
         console.log(this.reportModel.ReportName);
-      } else if (this.MemberDetailsListByOldAcNo.AccAtyClass == '8') {
+      } else if (this.MemberDetailsListByOldAcNo.AccAtyClass == '8' || fValue.AccType == '999') {
         // this.reportModel.ReportName = 'AccountStatement08';
         this.reportModel.ReportName = 'rptMCsAccountStatement08';
         this.reportModel.Values.push(
-          new ReportKeyValue('nFlag', '999')
+          new ReportKeyValue('nFlag', '8')
         );
 
         console.log(this.reportModel.ReportName);
@@ -739,7 +735,7 @@ export class AccountStatementReportComponent implements OnInit, OnDestroy {
     this.reportModel.Values.push(new ReportKeyValue('AcStatus', fValue.Status));
   }
 
-  public getReportToken = (type:any) => {
+  public getReportToken = (type: any) => {
     if (this.AccountStatementForm.invalid) {
       alert('Please fill all the required field!');
       return;
@@ -819,7 +815,7 @@ export class AccountStatementReportComponent implements OnInit, OnDestroy {
             this.spinner.hide();
             this.MemberDetailsListByOldAcNo = x;
             // invalid memberno
-            if (this.MemberDetailsListByOldAcNo.MemNo == 0) {
+            if (this.MemberDetailsListByOldAcNo.MemNo == 0 && parseInt(this.MemberDetailsListByOldAcNo.AccAtyClass) > 0) {
               alert('Invalid Account Type or Account No!');
             }
             if (this.MemberDetailsListByOldAcNo.MemberName) {

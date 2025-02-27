@@ -36,7 +36,7 @@ export class VillageCodeMaintenanceComponent implements OnInit {
     private accountingService: AccountingService,
     private spinner: NgxSpinnerService,
     private toastr: ToastrService
-  ) {}
+  ) { }
 
   ngOnInit(): void {
     this.initializeForm();
@@ -57,7 +57,7 @@ export class VillageCodeMaintenanceComponent implements OnInit {
       VillageDescriptionBeng: new FormControl(''),
       PostOfficeName: new FormControl('0'),
       ThanaName: new FormControl('0'),
-      UpzilaDescription: new FormControl('0'),   
+      UpzilaDescription: new FormControl('0'),
       DistDescription: new FormControl('0', [Validators.required]),
       DivisionDescription: new FormControl('0', [Validators.required]),
     });
@@ -214,8 +214,7 @@ export class VillageCodeMaintenanceComponent implements OnInit {
   };
   saveOrUpdate = () => {
 
-    if(!this.VillageCodeForm.value.VillageDescription)
-    {
+    if (!this.VillageCodeForm.value.VillageDescription) {
       alert("Please Add Description!!!");
       return;
     }
@@ -255,7 +254,7 @@ export class VillageCodeMaintenanceComponent implements OnInit {
           this.spinner.hide();
         }
       );
-      
+
   };
 
   public getTableReportData() {
@@ -318,8 +317,9 @@ export class VillageCodeMaintenanceComponent implements OnInit {
     const upzilaValue = this.VillageCodeForm.get('UpzilaDescription')?.value;
     const ThanaValue = this.VillageCodeForm.get('ThanaName')?.value;
     const PostOfficeCodeValue = this.VillageCodeForm.get('PostOfficeName')?.value;
-  
-    return ( divisionValue === '0' ||
+    console.log(divisionValue, distValue, upzilaValue, ThanaValue, PostOfficeCodeValue);
+
+    return (divisionValue === '0' ||
       distValue === '0' || upzilaValue === '0' || ThanaValue === '0' || PostOfficeCodeValue === '0');
   }
 }
