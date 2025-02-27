@@ -3,6 +3,7 @@ import { AbstractClassPart } from '@angular/compiler/src/output/output_ast';
 import { NgbPaginationNumber } from '@ng-bootstrap/ng-bootstrap';
 import { IdDescription } from '../../../interfaces/id-description';
 
+
 export class MemberApplicationInputHelp {
   LastApplicationNo: number = 0;
   ApplicationDate: string;
@@ -132,6 +133,8 @@ export class GenerateNewAccountModel {
 
 export class NomineeDataModel {
   NomineeName: string;
+  NomineeNID: string;
+  NomineeImg: any;
   PreAddressLine1: string;
   PreVillage: string;
   PreVillageCode: number;

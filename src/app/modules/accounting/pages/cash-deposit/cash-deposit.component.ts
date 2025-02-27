@@ -942,7 +942,8 @@ export class CashDepositComponent implements OnInit, OnDestroy {
           return;
         }
         alert(data.Message);
-        if (this.PosFlag == true) {
+        if (this.inputHelpData.PrintFlag == 1 &&
+          this.inputHelpData.PrintFOptFlag == 1 && this.PosFlag == true) {
            // for pos machine terminal
           
           // Store fValue in sessionStorage
@@ -965,7 +966,7 @@ export class CashDepositComponent implements OnInit, OnDestroy {
         }
         if (
           this.inputHelpData.PrintFlag == 1 &&
-          this.inputHelpData.PrintFOptFlag == 1
+          this.inputHelpData.PrintFOptFlag == 1 && this.PosFlag == false
         ) {
           //for main report
           this.getReportToken1();

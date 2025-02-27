@@ -31,6 +31,7 @@ export class AddNomineeComponent implements OnInit {
     new MemberApplicationInputHelp();
 
   nomineeList = [];
+  nomineeIMGString: string;
   accTypeNonMemberInfo: GenerateNewAccountModel[] = [];
   newAccTypeMemberInfo: GenerateNewAccountModel[] = [];
   selectedNominee: any;
@@ -45,6 +46,10 @@ export class AddNomineeComponent implements OnInit {
   patchAdd: any;
   check: any;
   sumOfPercentage:any;
+  url: any;
+  msg = '';
+  fileToUpload:any;
+  fileHere: boolean = false;
 
   constructor(
     private route: ActivatedRoute,
@@ -69,19 +74,19 @@ export class AddNomineeComponent implements OnInit {
       .pipe(takeUntil(this.destroy$))
       .subscribe((data) => {
         this.inputHelpData = data;
-        console.log('this is value of line 63==>', data);
+       // console.log('this is value of line 63==>', data);
       });
     this.memNo = this.approveMemberApplicationService.NewMemNo;
     this.check = this.accountOpenService.checkTemp;
-    console.log('this is check', this.check);
-    console.log(
-      'This is member no',
-      this.approveMemberApplicationService.NewMemNo
-    );
-    console.log(
-      'This is acc tye',
-      this.approveMemberApplicationService.AccType
-    );
+   // console.log('this is check', this.check);
+    // console.log(
+    //   'This is member no',
+    //   this.approveMemberApplicationService.NewMemNo
+    // );
+    // console.log(
+    //   'This is acc tye',
+    //   this.approveMemberApplicationService.AccType
+    // );
     this.selectedNominee = null;
   }
 
@@ -95,6 +100,8 @@ export class AddNomineeComponent implements OnInit {
     this.nomineeForm = new FormGroup({
       Id: new FormControl(''),
       NomineeName: new FormControl(''),
+      NomineeNID: new FormControl(''),
+      NomineeImg: new FormControl(''),
       PreAddressLine1: new FormControl(''),
       PreVillage: new FormControl('0', [Validators.required]),
       PreVillageCode: new FormControl(''),
@@ -116,7 +123,7 @@ export class AddNomineeComponent implements OnInit {
       .pipe(takeUntil(this.destroy$))
       .subscribe((res) => {
         this.nomineeVillage = res;
-        console.log('This is line number 248', this.nomineeVillage);
+       // console.log('This is line number 248', this.nomineeVillage);
         this.nomineeForm.controls['PreVillageCode'].setValue(
           this.nomineeVillage.VillageCode
         );
@@ -126,53 +133,123 @@ export class AddNomineeComponent implements OnInit {
       });
   }
 
-  saveNominee = () => {
-    this.selectedNominee = null;
-    if (this.nomineeForm.invalid) {
-      alert('You Must Fillup Required Field !');
+  // to save image in database convert into base64
+  selectFile(event: any) {
+    if (!event.target.files.length) {
+      this.msg = 'You must select an image';
+      alert(this.msg);
       return;
-    } else {
-      if (this.accountOpenService.checkTemp) {
-        this.saveNomineeTemp();
-        return;
-      }
-      console.log('This is final');
-      console.log('This is nominee');
-      var n = new NomineeDataModel();
-      n.AccNo = this.accountOpenService.AccNo;
-      n.MemNo = this.accountOpenService.MemNo;
-      n.AccType = this.accountOpenService.AccType;
-      n.MemType = this.accountOpenService.MemType;
-      n.NomineeName = this.nomineeForm.value.NomineeName;
-      n.PreAddressLine1 = this.nomineeForm.value.PreAddressLine1;
-      n.PreVillage = this.nomineeForm.value.PreVillage;
-      n.PreVillageCode = this.nomineeForm.value.PreVillageCode;
-      n.PreTelephone = this.nomineeForm.value.PreTelephone;
-      n.PreMobile = this.nomineeForm.value.PreMobile;
-      n.PreEmail = this.nomineeForm.value.PreEmail;
-      n.SharePer = this.nomineeForm.value.SharePer;
-      n.Relation = this.nomineeForm.value.Relation;
-      this.spinner.show();
-      console.log('This is n', n);
-      this.approveMemberApplicationService
-        .nomineeAdd(n)
-        .pipe(first())
-        .subscribe(
-          (x: any[]) => {
-            this.initializeForm();
-            this.nomineeVillage = { VillageCode: 0 };
-            this.getNomineeList();
-            this.spinner.hide();
-            alert('Nominee Information Saved !');
-          },
-          (err) => {
-            this.spinner.hide();
-            this.toastr.error('Something Went Wrong !', 'Error');
-          }
-        );
     }
-  };
+  
+    const file = event.target.files[0];
+    const mimeType = file.type;
+  
+    if (!mimeType.match(/image\/*/)) {
+      this.msg = 'Only images are supported';
+      alert(this.msg);
+      return;
+    }
+  
+    console.log('Original image size:', file.size / 1024 / 1024, 'MB');
+  
+    const img = new Image();
+    const objectUrl = URL.createObjectURL(file);
+    img.src = objectUrl;
+  
+    img.onload = () => {
+      URL.revokeObjectURL(objectUrl); // Clean up memory
+  
+      const maxWidth = 600;
+      const maxHeight = 600;
+      let { width, height } = img;
+  
+      // Maintain aspect ratio
+      if (width > maxWidth || height > maxHeight) {
+        const aspectRatio = width / height;
+        if (width > height) {
+          width = maxWidth;
+          height = maxWidth / aspectRatio;
+        } else {
+          height = maxHeight;
+          width = maxHeight * aspectRatio;
+        }
+      }
+  
+      const canvas = document.createElement('canvas');
+      canvas.width = width;
+      canvas.height = height;
+      const ctx = canvas.getContext('2d')!;
+      ctx.drawImage(img, 0, 0, width, height);
+  
+      // Convert canvas to Base64 and update the preview
+      this.url = canvas.toDataURL(mimeType, 0.8); // Compression quality 80%
+     // console.log(this.url);
+      
+      canvas.toBlob((blob) => {
+        if (blob) {
+          console.log('Resized image size:', blob.size / 1024 / 1024, 'MB');
+          this.fileToUpload = new File([blob], file.name, { type: mimeType });
+          this.fileHere = true;
+        }
+      }, mimeType, 0.8);
+    };
+  }
+  
+  
+  
+  // Updated saveNominee() to use the already stored Base64 image
+  saveNominee() {
+    if (this.nomineeForm.invalid) {
+      alert('You Must Fill Required Fields!');
+      return;
+    }
+  
+    const nomineeData: any = {
+      AccNo: this.accountOpenService.AccNo,
+      MemNo: this.accountOpenService.MemNo,
+      AccType: this.accountOpenService.AccType,
+      MemType: this.accountOpenService.MemType,
+      NomineeName: this.nomineeForm.value.NomineeName,
+      NomineeNID: this.nomineeForm.value.NomineeNID,
+      NomineeImg: this.url ? this.url.split(',')[1] : null, // Use stored Base64 directly
+      PreAddressLine1: this.nomineeForm.value.PreAddressLine1,
+      PreVillage: this.nomineeForm.value.PreVillage,
+      PreVillageCode: this.nomineeForm.value.PreVillageCode,
+      PreTelephone: this.nomineeForm.value.PreTelephone,
+      PreMobile: this.nomineeForm.value.PreMobile,
+      PreEmail: this.nomineeForm.value.PreEmail,
+      SharePer: this.nomineeForm.value.SharePer,
+      Relation: this.nomineeForm.value.Relation
+    };
+  
+    this.sendNomineeData(nomineeData);
+  }
+  
+  
+  sendNomineeData(nomineeData: any) {
+    this.spinner.show();
+    this.approveMemberApplicationService
+      .nomineeAdd(nomineeData)
+      .pipe(first())
+      .subscribe(
+        (x: any) => {
+          this.initializeForm();
+          this.nomineeVillage = { VillageCode: 0 };
+          this.getNomineeList();
+          this.spinner.hide();
+          alert('Nominee Information Saved!');
+        },
+        (err) => {
+          this.spinner.hide();
+          this.toastr.error('Something Went Wrong!', 'Error');
+        }
+      );
+  }
+  
+  
 
+  
+  
   // Get Nominee List
   getNomineeList = () => {
     if (this.accountOpenService.checkTemp) {
@@ -184,17 +261,19 @@ export class AddNomineeComponent implements OnInit {
         AccType: this.accountOpenService.AccType,
         AccNo: this.accountOpenService.AccNo
       };
-      console.log('this is data', data);
+     // console.log('this is data', data);
       this.spinner.show();
       this.approveMemberApplicationService
         .getNomineeInfo(data)
         .pipe(first())
         .subscribe(
           (x: any) => {
+            //console.log('from nominee list',x);
+            
             this.spinner.hide();
             this.nomineeList = x;
-            console.log('NomineeList222',x.item.SharePer);
-            console.log('NomineeList', this.nomineeList);
+           // console.log('NomineeList222',x.item.SharePer);
+           // console.log('NomineeList', this.nomineeList);
             
           },
           (err) => {
@@ -218,8 +297,8 @@ export class AddNomineeComponent implements OnInit {
         (x: any) => {
           this.spinner.hide();
           this.nomineeList = x;
-          console.log('NomineeList', this.nomineeList);
-          console.log('NomineeList222', this.nomineeList[0].SharePer);
+          //console.log('NomineeListTamp', this.nomineeList);
+          //console.log('NomineeList222', this.nomineeList[0].SharePer);
           let listLength=this.nomineeList.length;
            this.sumOfPercentage=0;
           for(let i=0;i<listLength;i++)
@@ -236,29 +315,36 @@ export class AddNomineeComponent implements OnInit {
   // patch value
   patchNomineeValue = (item) => {
     let selectedValue = this.nomineeList.find((x) => x.Id == item.Id);
+    this.nomineeIMGString = selectedValue.NomineeImg;
     this.selectedNominee = selectedValue;
     this.onPreVillage(selectedValue.PreVillageCode);
-
+  
+    //console.log('Base64 String:', this.nomineeIMGString);
+  
+    // Ensure proper Base64 format
+    if (this.nomineeIMGString) {
+      this.url = `data:image/png;base64,${this.nomineeIMGString}`;
+    } else {
+      this.url = ''; // Fallback if no image
+    }
+  
     this.nomineeForm.controls['Id'].setValue(selectedValue.Id);
-    this.nomineeForm.controls['NomineeName'].setValue(
-      selectedValue.NomineeName
-    );
-    this.nomineeForm.controls['PreAddressLine1'].setValue(
-      selectedValue.PreAddressLine1
-    );
-    this.nomineeForm.controls['PreTelephone'].setValue(
-      selectedValue.PreTelephone
-    );
+    this.nomineeForm.controls['NomineeName'].setValue(selectedValue.NomineeName);
+    this.nomineeForm.controls['NomineeNID'].setValue(selectedValue.NomineeNID);
+    this.nomineeForm.controls['PreAddressLine1'].setValue(selectedValue.PreAddressLine1);
+    this.nomineeForm.controls['PreTelephone'].setValue(selectedValue.PreTelephone);
     this.nomineeForm.controls['PreMobile'].setValue(selectedValue.PreMobile);
     this.nomineeForm.controls['PreEmail'].setValue(selectedValue.PreEmail);
     this.nomineeForm.controls['Relation'].setValue(selectedValue.Relation);
     this.nomineeForm.controls['SharePer'].setValue(selectedValue.SharePer);
-    this.nomineeForm.controls['PreVillage'].setValue(
-      selectedValue.PreVillageCode
-    );
+    this.nomineeForm.controls['PreVillage'].setValue(selectedValue.PreVillageCode);
+    
     this.updateButtonState = true;
     this.submitButtonState = false;
   };
+  
+
+  // update nominee info
 
   updateNomineeee = () => {
     this.selectedNominee = null;
@@ -266,14 +352,15 @@ export class AddNomineeComponent implements OnInit {
       this.updateNomineeeeTemp();
       return;
     } else {
-      if (confirm('Are you sure you want Update nominee information??')) {
-        console.log('Updated');
+      if (confirm('Are you sure you want to update nominee information?')) {
         var n = new NomineeDataModel();
         n.AccNo = this.approveMemberApplicationService.nomineeAccNo;
         n.MemNo = this.approveMemberApplicationService.NewMemNo;
         n.AccType = this.approveMemberApplicationService.AccType;
         n.MemType = this.approveMemberApplicationService.MemType;
         n.NomineeName = this.nomineeForm.value.NomineeName;
+        n.NomineeNID = this.nomineeForm.value.NomineeNID; // Added NomineeNID
+        n.NomineeImg = null; // Placeholder for NomineeImg
         n.PreAddressLine1 = this.nomineeForm.value.PreAddressLine1;
         n.PreVillage = this.nomineeForm.value.PreVillage;
         n.PreVillageCode = this.nomineeForm.value.PreVillageCode;
@@ -283,40 +370,58 @@ export class AddNomineeComponent implements OnInit {
         n.SharePer = this.nomineeForm.value.SharePer;
         n.Relation = this.nomineeForm.value.Relation;
         n.Id = this.nomineeForm.value.Id;
+        
         this.spinner.show();
-        let listLength=this.nomineeList.length;
-        this.sumOfPercentage=0;
-       for(let i=0;i<listLength;i++)
-       {
-         this.sumOfPercentage+=this.nomineeList[i].SharePer;
-       }
-        this.approveMemberApplicationService
-          .updateNomineeInfo(n)
-          .pipe(first())
-          .subscribe(
-            (x: any[]) => {
-              this.initializeForm();
-              this.nomineeVillage = { VillageCode: 0 };
-              this.getNomineeList();
-              this.updateButtonState = false;
-              this.submitButtonState = true;
-              this.spinner.hide();
-              alert('Nominee Information Updated !');
-            },
-            (err) => {
-              this.spinner.hide();
-              this.toastr.error('Something Went Wrong !', 'Error');
-            }
-          );
+        let listLength = this.nomineeList.length;
+        this.sumOfPercentage = 0;
+        for (let i = 0; i < listLength; i++) {
+          this.sumOfPercentage += this.nomineeList[i].SharePer;
+        }
+  
+        if (this.fileToUpload) {
+          const reader = new FileReader();
+          reader.readAsDataURL(this.fileToUpload);
+          reader.onload = () => {
+            n.NomineeImg = (reader.result as string).split(',')[1]; // Extract base64 part
+            this.sendUpdatedNomineeData(n);
+           // console.log('from update nominee',n);
+            
+          };
+        } else {
+          n.NomineeImg = this.nomineeIMGString;
+          this.sendUpdatedNomineeData(n);
+        }
       }
     }
   };
+  
+  sendUpdatedNomineeData(nomineeData: any) {
+    this.approveMemberApplicationService
+      .updateNomineeInfo(nomineeData)
+      .pipe(first())
+      .subscribe(
+        (x: any[]) => {
+          this.initializeForm();
+          this.nomineeVillage = { VillageCode: 0 };
+          this.getNomineeList();
+          this.updateButtonState = false;
+          this.submitButtonState = true;
+          this.spinner.hide();
+          alert('Nominee Information Updated!');
+        },
+        (err) => {
+          this.spinner.hide();
+          this.toastr.error('Something Went Wrong!', 'Error');
+        }
+      );
+  }
+  
 
   updateNomineeeeTemp = () => {
     this.selectedNominee = null;
-    console.log("Hello TemUpdate Page!!!")
+   // console.log("Hello TemUpdate Page!!!")
     if (confirm('Are you sure you want Update nominee information??')) {
-      console.log('Updated');
+    // console.log('Updated');
       var n = new NomineeDataModel();
       n.AccNo = this.accountOpenService.AccNo;
       n.MemNo = this.accountOpenService.MemNo;
@@ -362,7 +467,7 @@ export class AddNomineeComponent implements OnInit {
 
   saveNomineeTemp = () => {
     this.selectedNominee = null;
-    console.log('this is temp nominee');
+    //console.log('this is temp nominee');
     var n = new NomineeDataModel();
     n.AccNo = this.accountOpenService.AccNo;
     n.MemNo = this.accountOpenService.MemNo;
@@ -478,7 +583,7 @@ export class AddNomineeComponent implements OnInit {
       .subscribe(
         (x: any) => {
           this.spinner.hide();
-          console.log('Addreess', x);
+          //('Addreess', x);
           this.onPreVillage(x.MemPreVillage);
 
           this.nomineeForm.controls['PreAddressLine1'].setValue(x.MemPreAdd1);

@@ -174,7 +174,7 @@ export class DailyReverseCsTransactionComponent implements OnInit {
     this.onDelete();
   }
   onDelete() {
-    if (confirm('Are you you want to Delete information?')) {
+    if (confirm('Do you want to reverse this information?')) {
       let data = {
         VoucherNo: this.VoucherNo,
         ReverseTrnList: this.ReverseTrnList,
