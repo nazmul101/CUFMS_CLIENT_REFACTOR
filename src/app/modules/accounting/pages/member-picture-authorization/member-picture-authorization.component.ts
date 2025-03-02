@@ -223,30 +223,33 @@ selectFile(event: any) {
   }
 
   deleteBtnClick(){
-    let data = {
-      File: null,
-      MemType: this.memInfo[0].MemType,
-      MemberNo: this.MemberPictureAuthorizationForm.value.MemNo
-    }
-    this.MemberPictureAuthorizationForm.value.MemNo = Number(this.MemberPictureAuthorizationForm.value.MemNo);
-    const formData = new FormData();
-    formData.append('File', null);
-    formData.append('MemType', this.memInfo[0].MemType);
-    formData.append('MemberNo', this.MemberPictureAuthorizationForm.value.MemNo);
-    //console.log(formData);
-    //console.log(this.fileToUpload);
-    this.accountingService.MemberPictureSubmitData(formData).pipe(first()).subscribe((x:any)=>{
-      console.log('from upload and delete image',x);
-      
-      if(x==1){
-        alert('Image uploaded successfully.');
-        this.ngOnInit();
+      let picDelete = confirm('Are you sure want to delete the picture ?');
+      if (picDelete == true) {
+        let data = {
+          File: null,
+          MemType: this.memInfo[0].MemType,
+          MemberNo: this.MemberPictureAuthorizationForm.value.MemNo
+        }
+        this.MemberPictureAuthorizationForm.value.MemNo = Number(this.MemberPictureAuthorizationForm.value.MemNo);
+        const formData = new FormData();
+        formData.append('File', null);
+        formData.append('MemType', this.memInfo[0].MemType);
+        formData.append('MemberNo', this.MemberPictureAuthorizationForm.value.MemNo);
+        //console.log(formData);
+        //console.log(this.fileToUpload);
+        this.accountingService.MemberPictureSubmitData(formData).pipe(first()).subscribe((x:any)=>{
+          console.log('from upload and delete image',x);
+          
+          if(x==1){
+            alert('Image uploaded successfully.');
+            this.ngOnInit();
+          }
+          else{
+            alert(x.Message);
+            this.ngOnInit();
+          }
+        })
       }
-      else{
-        alert(x.Message);
-        this.ngOnInit();
-      }
-    })
   }
   updateBtnClick(){
     let data = {

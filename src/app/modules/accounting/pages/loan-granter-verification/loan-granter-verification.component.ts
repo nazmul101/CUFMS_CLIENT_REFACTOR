@@ -15,7 +15,8 @@ export class LoanGranterVerificationComponent implements OnInit {
   // Define the form group
   loanGuarantorForm: FormGroup;
   isGrantorFound: boolean = false;
-
+  guarantarDetailsList = [];
+  filtredGraunterList = [];
   public inputHelpData: LoanApplicationInputHelp = new LoanApplicationInputHelp();
 
   // Inject the FormBuilder service
@@ -35,6 +36,10 @@ export class LoanGranterVerificationComponent implements OnInit {
       MemberName: [{ value: '', disabled: true }], // MemberName is disabled
       LoanTypeCode: ['', [Validators.required, Validators.pattern(/^[0-9]*$/)]], // LoanTypeCode is required and must be a number
       LoanTypeName: ['0', Validators.required], // LoanTypeName is required and defaults to '0'
+      GuarantorType: ['', Validators.required],
+      TakenGuarantorFlag: ['0', Validators.required], // Default value 0
+      GivenGuarantorFlag: ['0', Validators.required], // Default value 0
+      MinimumDueInstallment: [1, [Validators.required, Validators.min(1)]], // Default 1, minimum 1
     });
   }
 
@@ -42,7 +47,7 @@ export class LoanGranterVerificationComponent implements OnInit {
     this.spinner.show();
     this.applicationService.GetInputHelp().subscribe((data) => {
       this.inputHelpData = data;
-      console.log('input help', data);
+     // console.log('input help', data);
       this.applicationService.HoLoadApplication = data.HOLoan;
       this.applicationService.HOLoanABooth = data.HOLoanBooth;
       this.spinner.hide();
@@ -58,30 +63,70 @@ export class LoanGranterVerificationComponent implements OnInit {
     }
   }
 
+  // guarantor change
+
+  onGuarantorTypeChange(event: any) {
+    const selectedValue = event.target.value;
+  
+    if (selectedValue === 'TakenGuarantor') {
+      this.loanGuarantorForm.patchValue({
+        TakenGuarantorFlag: 1,
+        GivenGuarantorFlag: 0
+      }); 
+      console.log('fvalue',this.loanGuarantorForm.value);
+
+      this.applicationService.GetGraunterDetails(this.loanGuarantorForm.value.MemberNo,this.loanGuarantorForm.value.TakenGuarantorFlag,this.loanGuarantorForm.value.GivenGuarantorFlag,this.loanGuarantorForm.value.MinimumDueInstallment).subscribe((data) => {
+        this.guarantarDetailsList = data;
+        console.log('from graunter api',this.guarantarDetailsList);
+      })
+      
+    } else if (selectedValue === 'GivenGuarantor') {
+      this.loanGuarantorForm.patchValue({
+        TakenGuarantorFlag: 0,
+        GivenGuarantorFlag: 1
+      });
+      console.log('fvalue',this.loanGuarantorForm.value);
+      this.applicationService.GetGraunterDetails(this.loanGuarantorForm.value.MemberNo,this.loanGuarantorForm.value.TakenGuarantorFlag,this.loanGuarantorForm.value.GivenGuarantorFlag,this.loanGuarantorForm.value.MinimumDueInstallment).subscribe((data) => {
+        this.guarantarDetailsList = data;
+        console.log('from graunter api',this.guarantarDetailsList);
+      })
+    } else {
+      this.loanGuarantorForm.patchValue({
+        TakenGuarantorFlag: 0,
+        GivenGuarantorFlag: 0
+      });
+    }
+    
+  }
+
+  // handle member change
+
   // Handle MemberNo change event
   onMemberChange(value: number): void {
-      this.spinner.show();
-      var fValue = this.loanGuarantorForm.value;
-      this.pService
-        .GetDetailsByMember(
-          fValue.MemberNo,
-          null,
-          null,
-          null
-        )
-        .pipe()
-        .subscribe((data) => {
-          this.spinner.hide();
-          this.loanGuarantorForm.controls['MemberName'].setValue(data.MemberName);
-          console.log('from member',data);
-          if (!data.Success) {
-            alert(data.Message);
-          }
-          setTimeout(() => {
-            document.getElementById(`AccountTypeCode`).focus();
-          }, 100);
-        });
-    }
+    this.spinner.show();
+    var fValue = this.loanGuarantorForm.value;
+    this.pService
+      .GetDetailsByMember(
+        fValue.MemberNo,
+        null,
+        null,
+        null
+      )
+      .pipe()
+      .subscribe((data) => {
+        this.spinner.hide();
+        this.loanGuarantorForm.controls['MemberName'].setValue(data.MemberName);
+        console.log('from member',data);
+        if (!data.Success) {
+          alert(data.Message);
+        }
+        setTimeout(() => {
+          document.getElementById(`AccountTypeCode`).focus();
+        }, 100);
+      });
+  }
+
+  
 
   // Handle LoanTypeName dropdown change event
   onLoanTypeNameChange(event: Event): void {
@@ -95,7 +140,10 @@ export class LoanGranterVerificationComponent implements OnInit {
     if (selectedItem) {
       // Update the LoanTypeCode input field with the selected Id
       this.loanGuarantorForm.controls['LoanTypeCode'].setValue(selectedItem.Id);
+      this.filtredGraunterList = this.guarantarDetailsList.filter(x => x.LoanAcctype == selectedItem.Id)
       this.isGrantorFound = true;
+      console.log('filterd list',this.filtredGraunterList);
+      
       
     } else {
       // Reset the LoanTypeCode field if no valid selection is made
