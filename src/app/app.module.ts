@@ -28,6 +28,7 @@ import { DatePipe } from '@angular/common';
 import { BsLocaleService } from 'ngx-bootstrap/datepicker';
 import { AllMemberInformationComponent } from './pages/public/all-member-information/all-member-information.component';
 
+
 @NgModule({
   declarations: [
     AppComponent,

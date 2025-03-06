@@ -1,0 +1,110 @@
+.containers {
+  display: flex;
+  justify-content: space-between;
+  padding: 40px;
+  background-color: #e1e1e1;
+  border-radius: 10px;
+  margin: auto;
+  width: 90%;
+  box-shadow: 2px 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+.left-section {
+  width: 60%;
+}
+
+.right-section {
+  width: 35%;
+  text-align: right;
+  position: relative;
+}
+
+h1 {
+  font-size: 46px;
+  font-weight: bold;
+  margin-bottom: 20px;
+}
+
+.version-number {
+  color: #007bff;
+  font-size: 18px;
+  font-weight: bold;
+}
+
+hr {
+  margin: 10px 0;
+  border: 2px solid #ccc;
+}
+
+.copyright {
+  font-weight: bold;
+}
+
+.organization {
+  font-size: 16px;
+  font-weight: bold;
+  color: #007bff;
+}
+
+.info {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 10px;
+}
+
+.info div {
+  width: 30%;
+}
+
+.info-title {
+  font-weight: bold;
+  margin-bottom: 5px;
+}
+
+.logo {
+  width: 250px;
+  height: 200px;
+  position: absolute;
+  top: 0;
+  right: 0;
+}
+.right-info {
+  position: absolute;
+  bottom: 0;
+  right: 0;
+}
+.developed-by {
+  font-weight: bold;
+}
+
+.company-name {
+  color: #007bff;
+  font-weight: bold;
+}
+
+p {
+  margin: 5px 0;
+  font-size: 14px;
+}
+
+@media screen and (max-width: 768px) {
+  .container {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .left-section,
+  .right-section {
+    width: 100%;
+  }
+
+  .info {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .info div {
+    width: 100%;
+    margin-bottom: 10px;
+  }
+}
