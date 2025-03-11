@@ -157,6 +157,7 @@ export class GroupSummaryStatementReportComponent implements OnInit, OnDestroy {
       this.GroupSummaryStatementForm.controls['AccTypeCode'].setValue(
         selectedItem.Id
       );
+      this.GroupSummaryStatementForm.controls['AccType'].setValue(selectedItem.Id)
       document.getElementById(`OldAcNo`).focus();
     }
   }
@@ -178,6 +179,9 @@ export class GroupSummaryStatementReportComponent implements OnInit, OnDestroy {
             if (x.data != -1) {
               this.GroupSummaryStatementForm.controls['MemNo'].setValue(x.data);
               this.onChangeMemNoByOld();
+              
+              
+              
             }
           },
           (err) => {
@@ -255,8 +259,13 @@ export class GroupSummaryStatementReportComponent implements OnInit, OnDestroy {
                 MemName: this.MemberDetailsList.MemberName,
               });
             }
-            console.log(this.MemberDetailsList);
-            console.log(this.MemberDetailsList.MemberName);
+            this.memNo = this.MemberDetailsList.MemberNo.valueOf();
+            this.memType = this.MemberDetailsList.MemType.valueOf();
+            console.log('from old acc',this.MemberDetailsList);
+            console.log('from old acc',this.memNo,this.memType);
+            //console.log('from old acc', this.memNo,this.memType);
+            this.ViewImage();
+            
           },
           (err) => {
             this.spinner.hide();
