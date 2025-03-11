@@ -29,7 +29,7 @@ export class ExcelCollectionSheetComponent implements OnInit, OnDestroy {
     private toaster: ToastrService,
     private pService: ExcelCollectionSheetService,
     private spinner: NgxSpinnerService
-  ) {}
+  ) { }
 
   ngOnInit(): void {
     this.initializeForm();
@@ -58,7 +58,7 @@ export class ExcelCollectionSheetComponent implements OnInit, OnDestroy {
       .GetDefaultData()
       .pipe(takeUntil(this.destroy$))
       .subscribe((data) => {
-        console.log('from data: ',data)
+        console.log('from data: ', data)
         this.excelCollectionSheetModel = data;
         this.excelCollectionForm.controls['FromDate'].setValue(
           data.ProcessDate
@@ -116,15 +116,15 @@ export class ExcelCollectionSheetComponent implements OnInit, OnDestroy {
   onVerifyColumn(): void {
     var fValue = this.excelCollectionForm
       .value as ExcelSheetCollectionVerifyParam;
-      // console.log(fValue);
-      
+    // console.log(fValue);
+
     this.spinner.show();
     this.pService
       .Verify(fValue)
       .pipe(takeUntil(this.destroy$))
       .subscribe((data) => {
         // console.log('log from varify : ', data);
-        
+
         this.spinner.hide();
         this.dataList = data.Data;
         if (!data.Success) {
@@ -137,45 +137,71 @@ export class ExcelCollectionSheetComponent implements OnInit, OnDestroy {
       });
   }
 
-  
-// 5 May 24 Modified for pickup data according to date range
-onExportToExcel(): void {
-  this.spinner.show();
-  var fValue = this.excelCollectionForm.value as ExcelSheetCollectionVerifyParam;
-  
-  // Parse fromDate and toDate strings into Date objects
-  const fromDate: Date = new Date(fValue.FromDate);
-  const toDate: Date = new Date(fValue.ToDate);
-  
-  // Check if parsing was successful
-  if (isNaN(fromDate.getTime()) || isNaN(toDate.getTime())) {
-    console.error('Invalid date format');
-    return;
+
+  // 5 May 24 Modified for pickup data according to date range
+  onExportToExcel(): void {
+    this.spinner.show();
+    var fValue = this.excelCollectionForm.value as ExcelSheetCollectionVerifyParam;
+
+    // manually convert date strings
+    const fromDateStr = fValue.FromDate;
+    if (typeof fromDateStr !== 'string') {
+      console.log('fromDateStr is not a string:', fValue.FromDate);
+      const fromDateObj = new Date(fValue.FromDate);
+      fValue.FromDate = `${fromDateObj.getDate()}/${fromDateObj.getMonth() + 1}/${fromDateObj.getFullYear()}`;
+
+    }
+    const [day, month, year] = fValue.FromDate.split("/").map(Number);
+    const fromDate = new Date(year, month - 1, day); // Month is 0-based
+
+    console.log('fromDate after conversion :', fromDate);
+
+    const toDateStr = fValue.ToDate;
+    if (typeof toDateStr !== 'string') {
+      console.log('toDateStr is not a string:', fValue.ToDate);
+      const toDateObj = new Date(fValue.ToDate);
+      fValue.ToDate = `${toDateObj.getDate()}/${toDateObj.getMonth() + 1}/${toDateObj.getFullYear()}`;
+
+    }
+    const [day2, month2, year2] = fValue.ToDate.split("/").map(Number);
+    const toDate = new Date(year2, month2 - 1, day2); // Month is 0-based
+
+    console.log('toDate after conversion :', toDate);
+
+
+    // Parse fromDate and toDate strings into Date objects
+    //const fromDate: Date = new Date(fValue.FromDate);
+    //const toDate: Date = new Date(fValue.ToDate);
+
+    // Check if parsing was successful
+    if (isNaN(fromDate.getTime()) || isNaN(toDate.getTime())) {
+      console.error('Invalid date format');
+      return;
+    }
+
+    this.pService
+      .ExportToExcel(false, fValue.OptionId, fromDate, toDate)
+      .pipe(takeUntil(this.destroy$))
+      .subscribe((data) => {
+        let link = document.createElement('a');
+        console.log(data);
+
+        if (link.download !== undefined) {
+          let url = URL.createObjectURL(data);
+          link.setAttribute('href', url);
+          link.setAttribute(
+            'download',
+            fValue.OptionId == 1
+              ? 'depositCollection'
+              : 'disbursementCollection'
+          );
+          document.body.appendChild(link);
+          link.click();
+          document.body.removeChild(link);
+        }
+
+        this.spinner.hide();
+      });
   }
 
-  this.pService
-    .ExportToExcel(false, fValue.OptionId, fromDate, toDate)
-    .pipe(takeUntil(this.destroy$))
-    .subscribe((data) => {
-      let link = document.createElement('a');
-      console.log(data);
-
-      if (link.download !== undefined) {
-        let url = URL.createObjectURL(data);
-        link.setAttribute('href', url);
-        link.setAttribute(
-          'download',
-          fValue.OptionId == 1
-            ? 'depositCollection'
-            : 'disbursementCollection'
-        );
-        document.body.appendChild(link);
-        link.click();
-        document.body.removeChild(link);
-      }
-
-      this.spinner.hide();
-    });
-}
-  
 }
