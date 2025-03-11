@@ -197,6 +197,18 @@ export class LoanApplicationService {
     );
   }
 
+  public GetGraunterDetails(
+    memberNo: number,
+    takenGuarantorFlag: number,
+    givenGuarantorFlag: number,
+    minimumDueInstallment: number
+  ) {
+    return this.httpClient.get<any>(
+      `${this.apiAction}GetGuarantorDetails?memNo=${memberNo}&takenGuarantorFlag=${takenGuarantorFlag}&givenGuarantorFlag=${givenGuarantorFlag}&minimumDueInstallment=${minimumDueInstallment}`
+    );
+  }
+  
+
   public GetDepositAccountAll(
     BranchNo: number,
     MemNo: number,

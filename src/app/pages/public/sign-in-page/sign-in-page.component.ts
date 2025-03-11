@@ -197,7 +197,8 @@ export class SignInPageComponent implements OnInit, OnDestroy {
               acc[key] = value;
               return acc;
             }, {} as { [key: string]: string });
-
+            console.log(url);
+            
 
           this.router.navigate(['/sign-in'], { queryParams: params });
           
@@ -210,6 +211,16 @@ export class SignInPageComponent implements OnInit, OnDestroy {
 
       },
       (err) => {
+        const url = localStorage.getItem("pageUrl");
+        const addingUrl = url.substring(url.indexOf("?") + 1);
+        const params = addingUrl.split('&').map(param => param.split('=')).reduce((acc, [key, value]) => { 
+            acc[key] = value;
+            return acc;
+          }, {} as { [key: string]: string });
+          console.log(url);
+          
+
+        this.router.navigate(['/sign-in'], { queryParams: params });
         console.log('from error:', err);
         this.toastr.error(`${err}`, 'Warning');
         this.spinner.hide();

@@ -17,6 +17,7 @@ export class MemberGreetingSmsServiceComponent implements OnInit {
   accTypeList: any;
   collectorCodeList: any;
   groupNameList: any;
+  warningMessage: string = '';
   processDate: any;
   greetingSMSForm: FormGroup;
   isDisableCollector: boolean = true;
@@ -160,6 +161,17 @@ export class MemberGreetingSmsServiceComponent implements OnInit {
       });
   }
 
+  checkLenfth(){
+    const text = this.greetingSMSForm.get('GreetingSMS')?.value || '';
+    if (text.length >= 160) {
+      //console.log('from length',text.length);
+      
+      this.warningMessage = '⚠️ Warning: Character limit exceeded (160 characters max).';
+    } else {
+      //console.log('from length',text.length);
+      this.warningMessage = '';
+    }
+  }
   // public CheckMethod(data: any) {
   //   //new start
   //   this.AllNumber = '';

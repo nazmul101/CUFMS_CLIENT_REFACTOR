@@ -167,6 +167,7 @@ import { GlToGlTransferComponent } from './pages/gl-to-gl-transfer/gl-to-gl-tran
 import { PosTerminalLayoutComponent } from './pages/reports/pos-terminal-layout/pos-terminal-layout.component';
 import { ChequeBookPrintComponent } from './pages/reports/cheque-book-print/cheque-book-print.component';
 import { LoanGranterVerificationComponent } from './pages/loan-granter-verification/loan-granter-verification.component';
+import { AboutComponent } from './pages/about/about.component';
 
 
 const routes: Routes = [
@@ -781,6 +782,10 @@ const routes: Routes = [
   {
     path:"loan-guarantor-verification",
     component:LoanGranterVerificationComponent
+  },
+  {
+    path:"about-page",
+    component:AboutComponent
   }
   
 ];
