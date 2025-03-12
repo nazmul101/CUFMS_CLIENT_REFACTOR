@@ -942,9 +942,10 @@ export class CashDepositComponent implements OnInit, OnDestroy {
           return;
         }
         alert(data.Message);
+        // for pos machine terminal
         if (this.inputHelpData.PrintFlag == 1 &&
           this.inputHelpData.PrintFOptFlag == 1 && this.PosFlag == true) {
-           // for pos machine terminal
+           
           
           // Store fValue in sessionStorage
           sessionStorage.setItem('fValue', JSON.stringify(fValue));
