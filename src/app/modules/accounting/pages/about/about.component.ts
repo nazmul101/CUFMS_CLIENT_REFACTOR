@@ -1,5 +1,6 @@
 import { Component } from '@angular/core';
 import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
+import { AuthenticationService } from 'src/app/services/authentication.service';
 
 @Component({
   selector: 'app-about',
@@ -7,8 +8,19 @@ import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
   styleUrls: ['./about.component.css'],
 })
 export class AboutComponent {
-  constructor(public activeModal: NgbActiveModal) {}
+  currentVersion: any;
+  constructor(public activeModal: NgbActiveModal,private authenticationService: AuthenticationService) {}
 
+  ngOnInit(): void {
+    this.authenticationService
+          .GetVersion()
+          .subscribe((data) => {
+            console.log('This is currentVersion', data);
+            this.currentVersion = data.versionString;
+            console.log("current Version",this.currentVersion);
+            
+          });
+  }
   close() {
     this.activeModal.close();
   }
