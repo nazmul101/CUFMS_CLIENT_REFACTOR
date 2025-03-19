@@ -1,22 +1,32 @@
-.footer p{
-    float: left;
-    font-size: 14px;
-    word-spacing: 2px;
-    text-transform: capitalize;
- }
- .footer p a{
-   color:#44bae8;
-   font-size: 16px;
-   text-decoration: none;
- }
- .footer span{
-     text-transform: uppercase;
-     opacity: .4;
-     font-weight: 200;
- }
+.footer p {
+  float: left;
+  font-size: 14px;
+  word-spacing: 2px;
+  text-transform: capitalize;
+}
+.footer p a {
+  color: #44bae8;
+  font-size: 16px;
+  text-decoration: none;
+}
+.footer span {
+  text-transform: uppercase;
+  opacity: 0.4;
+  font-weight: 200;
+}
 
- .footer-menu{
-    float: right;
-    color: auto;
-  }
-  
+.footer-menu {
+  float: right;
+  color: auto;
+}
+.unstyled-button {
+  background: none;
+  border: none;
+  padding: 0;
+  font: inherit;
+  color: #44bae8;
+  cursor: pointer;
+  text-align: left;
+  text-decoration: none;
+  display: inline-block;
+}

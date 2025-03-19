@@ -1,7 +1,9 @@
 import { Component, OnInit, OnDestroy } from '@angular/core';
+import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { AuthenticationService } from '../../services/authentication.service';
 import { Subject } from 'rxjs';
 import { takeUntil } from 'rxjs/operators';
+import { AboutComponent } from 'src/app/modules/accounting/pages/about/about.component';
 
 @Component({
   selector: 'app-footer',
@@ -13,7 +15,7 @@ export class FooterComponent implements OnInit, OnDestroy {
   currentVersion: any;
   private destroy$: Subject<void> = new Subject<void>();
 
-  constructor(private authenticationService: AuthenticationService) {}
+  constructor(private authenticationService: AuthenticationService,private modalService: NgbModal) {}
 
   ngOnInit(): void {
     const value = new Date().getFullYear();
@@ -32,5 +34,8 @@ export class FooterComponent implements OnInit, OnDestroy {
   ngOnDestroy(): void {
     this.destroy$.next();
     this.destroy$.complete();
+  }
+  openModal() {
+    this.modalService.open(AboutComponent, { size: 'lg', backdrop: 'static' });
   }
 }
