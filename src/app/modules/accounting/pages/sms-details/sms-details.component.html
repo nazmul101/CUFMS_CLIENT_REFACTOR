@@ -1,0 +1,28 @@
+<app-accounting-wrapper>
+  <div class="" style="width: 80%; margin: 0 auto">
+    <p class="bg-primary text-center text-light bg-secondary title">
+      SMS - DETAILS
+    </p>
+    <table id="Data">
+      <tr>
+        <th>Member No</th>
+        <th>Voucher No</th>
+        <th>Mobile No</th>
+        <th>SMS Sent</th>
+      </tr>
+      <tr *ngFor="let sms of allSMS">
+        <td>{{ sms.MemNo }}</td>
+        <td>{{ sms.VoucherNo }}</td>
+        <td>{{ sms.MobileNo }}</td>
+        <td>
+          <i
+            *ngIf="sms.SmsSent"
+            class="fas fa-check-circle"
+            style="color: green"
+          ></i>
+          <i *ngIf="!sms.SmsSent" class="fas fa-times" style="color: red"></i>
+        </td>
+      </tr>
+    </table>
+  </div>
+</app-accounting-wrapper>

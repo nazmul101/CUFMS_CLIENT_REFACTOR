@@ -9,17 +9,17 @@ import { AuthenticationService } from 'src/app/services/authentication.service';
 })
 export class AboutComponent {
   currentVersion: any;
-  constructor(public activeModal: NgbActiveModal,private authenticationService: AuthenticationService) {}
+  constructor(
+    public activeModal: NgbActiveModal,
+    private authenticationService: AuthenticationService
+  ) {}
 
   ngOnInit(): void {
-    this.authenticationService
-          .GetVersion()
-          .subscribe((data) => {
-            console.log('This is currentVersion', data);
-            this.currentVersion = data.versionString;
-            console.log("current Version",this.currentVersion);
-            
-          });
+    this.authenticationService.GetVersion().subscribe((data) => {
+      console.log('This is currentVersion', data);
+      this.currentVersion = data.versionString;
+      console.log('current Version', this.currentVersion);
+    });
   }
   close() {
     this.activeModal.close();

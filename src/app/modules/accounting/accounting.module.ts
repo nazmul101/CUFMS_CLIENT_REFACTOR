@@ -197,6 +197,7 @@ import { PosTerminalLayoutComponent } from './pages/reports/pos-terminal-layout/
 import { ChequeBookPrintComponent } from './pages/reports/cheque-book-print/cheque-book-print.component';
 import { LoanGranterVerificationComponent } from './pages/loan-granter-verification/loan-granter-verification.component';
 import { AboutComponent } from './pages/about/about.component';
+import { SmsDetailsComponent } from './pages/sms-details/sms-details.component';
 
 @NgModule({
   declarations: [
@@ -395,6 +396,7 @@ import { AboutComponent } from './pages/about/about.component';
     ChequeBookPrintComponent,
     LoanGranterVerificationComponent,
     AboutComponent,
+    SmsDetailsComponent,
   ],
   imports: [
     CommonModule,

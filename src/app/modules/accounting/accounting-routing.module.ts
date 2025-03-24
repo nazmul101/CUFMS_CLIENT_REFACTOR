@@ -168,6 +168,7 @@ import { PosTerminalLayoutComponent } from './pages/reports/pos-terminal-layout/
 import { ChequeBookPrintComponent } from './pages/reports/cheque-book-print/cheque-book-print.component';
 import { LoanGranterVerificationComponent } from './pages/loan-granter-verification/loan-granter-verification.component';
 import { AboutComponent } from './pages/about/about.component';
+import { SmsDetailsComponent } from './pages/sms-details/sms-details.component';
 
 
 const routes: Routes = [
@@ -786,6 +787,10 @@ const routes: Routes = [
   {
     path:"about-page",
     component:AboutComponent
+  },
+  {
+    path:"sms-details",
+    component:SmsDetailsComponent
   }
   
 ];

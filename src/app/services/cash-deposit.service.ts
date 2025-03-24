@@ -64,6 +64,10 @@ export class CashDepositService {
     );
   }
 
+  public GetSmsDetails() {
+    return this.httpClient.get(this.apiAction + 'GetSmsDetails');
+  }
+
   public SelectAccountFromHelp(
     data: CashDepositViewModel
   ): Observable<CashDepositCommonoModel> {
