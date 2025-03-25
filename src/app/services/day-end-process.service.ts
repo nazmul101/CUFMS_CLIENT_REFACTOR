@@ -26,6 +26,9 @@ export class DayEndProcessService {
       data
     );
   }
+  public ClearSMSDetails(){
+    return this.httpClient.get(this.apiAction + 'ClearSMSDetails');
+  }
 
   public YearEnd(year: any) {
     return this.httpClient.get<any>(this.apiAction + 'YearEnd?year=' + year);

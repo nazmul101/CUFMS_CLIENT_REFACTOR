@@ -93,42 +93,15 @@ export class DayEndProcessComponent implements OnInit, OnDestroy {
       return;
     }
     this.openModal();
-
     if (this.setModalinfo) {
       this.executeRestOfCode();
 
     }
   }
   
-  // Execute rest of the submit button code
-  // executeRestOfCode() {
-  //   this.spinner.show();
-  //   var fValue = this.dayEndProcessForm.value;
-  //   this.pService
-  //     .Submit(fValue)
-  //     .pipe(takeUntil(this.destroy$))
-  //     .subscribe((data: ApiResponse) => {
-  //       this.spinner.hide();
-  //       if (data.Success) {
-  //         alert(data.Message);
-  //         console.log('from navigate',this.url);
-          
-  //         this.router.navigate(['/sign-in']);
-  //         //this.router.navigate(['/sign-in']);
-  //       } else if (
-  //         data.WrongAccount != null &&
-  //         data.WrongAccount.length > 0
-  //       ) {
-  //         this.showModal = true;
-  //         this.wrongAccountNo = data.WrongAccount;
-  //       } else {
-  //         alert(data.Message);
-  //       }
-  //     });
-  // }
-
   executeRestOfCode() {
     this.spinner.show();
+    
     var fValue = this.dayEndProcessForm.value;
     this.pService
       .Submit(fValue)
@@ -137,7 +110,9 @@ export class DayEndProcessComponent implements OnInit, OnDestroy {
         this.spinner.hide();
         if (data.Success) {
           alert(data.Message);
-  
+          this.pService.ClearSMSDetails().subscribe(data => {
+            console.log('from dayend',data);
+          });
           const fullUrl = localStorage.getItem('pageUrl');
           let abValue: string | null = null;
           if(fullUrl){
