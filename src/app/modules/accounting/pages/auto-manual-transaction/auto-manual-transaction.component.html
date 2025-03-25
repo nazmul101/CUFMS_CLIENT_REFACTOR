@@ -1,7 +1,7 @@
 <app-accounting-wrapper>
   <form [formGroup]="AutoManualTransferForm">
     <div class="mx-auto border col-md-9">
-      <p class="bg-dark title">Manual Auto Transaction</p>
+      <p class="bg-primary text-center text-light bg-secondary title">Manual Auto Transaction</p>
       <div class="form-row">
         <label class="col-md-1 col-form-label">Branch:</label>
         <div class="col-md-2">
@@ -24,7 +24,7 @@
           </select>
         </div>
         <div class="form-group col-md-2">
-          <button type="button" class="rbtn">Refresh Data</button>
+          <button type="button" class="rbtn" (click)="onRefresh()">Refresh Data</button>
         </div>
       </div>
 

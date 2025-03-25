@@ -87,6 +87,9 @@ export class AutoManualTransactionComponent implements OnInit {
       TrnDescription: new FormControl(''),
     });
   }
+  public onRefresh() {
+    location.reload();
+  }
 
   private getInputHelp(): void {
     this.spinner.show();
