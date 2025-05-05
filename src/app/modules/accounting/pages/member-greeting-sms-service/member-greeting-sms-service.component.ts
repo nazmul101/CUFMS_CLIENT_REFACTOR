@@ -27,7 +27,8 @@ export class MemberGreetingSmsServiceComponent implements OnInit {
   count: number = 0;
   PhoneNumArr: any[] = [];
   selectAllCheckboxState: boolean = false; // 2 May 24 Declare for Select all functionality
-
+  AllMemberNoArr: any[] = [];
+  AllMemberNo: string = '';
   AllNumber: string = '';
   modelDataSMS: any = {};
 
@@ -199,6 +200,7 @@ export class MemberGreetingSmsServiceComponent implements OnInit {
     if (data.TrackFlag === 1) {
       // 3 May 24 If the checkbox is checked, add the phone number to PhoneNumArr
       this.PhoneNumArr.push(data.MobileNo);
+      this.AllMemberNoArr.push(data.MemberNo);
     } else {
       // 3 May 24 If the checkbox is unchecked, remove the phone number from PhoneNumArr
       const index = this.PhoneNumArr.indexOf(data.MobileNo);
@@ -209,6 +211,8 @@ export class MemberGreetingSmsServiceComponent implements OnInit {
   
     console.log('data------', data);
     console.log('PhoneNumber------', this.PhoneNumArr);
+    console.log('MemberNo-------',this.AllMemberNoArr);
+    
   }
   
   // 2 May 24 Added for select all check boxes
@@ -257,7 +261,9 @@ export class MemberGreetingSmsServiceComponent implements OnInit {
       this.AllNumber += this.PhoneNumArr[i] + ',';
     }
     //new end
-
+    // 29/4/25 join memberNo ar string
+    this.AllMemberNo = this.AllMemberNoArr.join(',');
+    
     console.log('String Number::->', this.AllNumber);
     var fValue = this.greetingSMSForm.value.GreetingSMS;
     var message;
@@ -270,6 +276,7 @@ export class MemberGreetingSmsServiceComponent implements OnInit {
     this.modelDataSMS = {};
     this.modelDataSMS.Message = message;
     this.modelDataSMS.AllNumber = this.AllNumber;
+    this.modelDataSMS.AllMemberNo = this.AllMemberNo;
     console.log('This is data =>>', this.modelDataSMS);
 
     this.greetingSMSInfoService

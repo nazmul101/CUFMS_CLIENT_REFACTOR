@@ -8,12 +8,15 @@
         <th>Member No</th>
         <th>Voucher No</th>
         <th>Mobile No</th>
+        <th>SMS</th>
         <th>SMS Sent</th>
       </tr>
       <tr *ngFor="let sms of allSMS">
         <td>{{ sms.MemNo }}</td>
         <td>{{ sms.VoucherNo }}</td>
         <td>{{ sms.MobileNo }}</td>
+        <!-- condition to replace sms codes / texts -->
+        <td>{{ sms?.Sms?.replaceAll('+', ' ').replaceAll('%2c',',').replaceAll('%2f','').replaceAll('%3a','=').replaceAll('%3d','=').replaceAll('%3d','=').replaceAll('%23',' - ').replaceAll('%0a','.')}}</td>
         <td>
           <i
             *ngIf="sms.SmsSent"
