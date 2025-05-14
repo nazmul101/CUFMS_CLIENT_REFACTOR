@@ -164,10 +164,10 @@ export class MemberGreetingSmsServiceComponent implements OnInit {
 
   checkLenfth(){
     const text = this.greetingSMSForm.get('GreetingSMS')?.value || '';
-    if (text.length >= 160) {
+    if (text.length >= 300) {
       //console.log('from length',text.length);
       
-      this.warningMessage = '⚠️ Warning: Character limit exceeded (160 characters max).';
+      this.warningMessage = '⚠️ Warning: Character limit exceeded (300 characters max).';
     } else {
       //console.log('from length',text.length);
       this.warningMessage = '';

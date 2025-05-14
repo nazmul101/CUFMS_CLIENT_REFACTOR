@@ -3,7 +3,7 @@
     <div class="mx-auto border col-md-7">
       <p class="bg-dark title">Member's Greeting SMS Service</p>
       <div>
-        <label>Compose Sms: [Valid Max. 160 Character's]</label>
+        <label>Compose Sms: [Valid Max. 300 Character's]</label>
       </div>
       <div>
         <label>Sms Port :</label>
@@ -113,7 +113,7 @@
           
         </div>
         <div class="col-md-8">
-          <textarea id="boxarea" formControlName="GreetingSMS" (input)="checkLenfth()" maxlength="160" style="border-radius: 3px;"></textarea>
+          <textarea id="boxarea" formControlName="GreetingSMS" (input)="checkLenfth()" maxlength="300" style="border-radius: 3px;"></textarea>
         </div>
       </div>
       <div *ngIf="warningMessage" class="alert alert-danger mt-2" role="alert">
