@@ -3,6 +3,16 @@
     <p class="bg-primary text-center text-light bg-secondary title">
       SMS - DETAILS
     </p>
+    <div class="mb-3 d-flex font-weight-bold">
+      <div class="px-2 py-2" style="border: 1px solid; border-color: green; border-radius: 5px; color: green">
+        Successful SMS = {{ succeddSMSCount }}
+      </div>
+
+      <div class="px-2 py-2 ml-3" style="border: 1px solid; border-color: red; border-radius: 5px; color: red">
+        Failed SMS = {{ failedSMSCount }}
+      </div>
+    </div>
+
     <table id="Data">
       <tr>
         <th>Member No</th>
@@ -16,7 +26,18 @@
         <td>{{ sms.VoucherNo }}</td>
         <td>{{ sms.MobileNo }}</td>
         <!-- condition to replace sms codes / texts -->
-        <td>{{ sms?.Sms?.replaceAll('+', ' ').replaceAll('%2c',',').replaceAll('%2f','').replaceAll('%3a','=').replaceAll('%3d','=').replaceAll('%3d','=').replaceAll('%23',' - ').replaceAll('%0a','.')}}</td>
+        <td>
+          {{
+            sms?.Sms?.replaceAll("+", " ")
+              .replaceAll("%2c", ",")
+              .replaceAll("%2f", "")
+              .replaceAll("%3a", "=")
+              .replaceAll("%3d", "=")
+              .replaceAll("%3d", "=")
+              .replaceAll("%23", " - ")
+              .replaceAll("%0a", ".")
+          }}
+        </td>
         <td>
           <i
             *ngIf="sms.SmsSent"

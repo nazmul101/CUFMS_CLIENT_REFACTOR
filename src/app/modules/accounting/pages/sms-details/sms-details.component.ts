@@ -8,12 +8,23 @@ import { CashDepositService } from 'src/app/services/cash-deposit.service';
 })
 export class SmsDetailsComponent implements OnInit {
   allSMS: any = [];
+  failedSMSCount : number = 0;
+  succeddSMSCount : number = 0;
   constructor(private pService: CashDepositService) {}
 
   ngOnInit(): void {
     this.pService.GetSmsDetails().subscribe((data) => {
       this.allSMS = data;
-      console.log('From SMS Details Page', this.allSMS);
+      // this.countSMS = this.allSMS.length();
+      console.log('From SMS Details Page', this.allSMS,'sms count:',this.failedSMSCount);
+      this.countSMS();
     });
+  }
+
+  countSMS(){
+   this.succeddSMSCount = this.allSMS.filter(x => x.SmsSent == true).length;
+   this.failedSMSCount = this.allSMS.filter(x => x.SmsSent == false).length;
+
+   console.log(this.succeddSMSCount,this.failedSMSCount)
   }
 }
