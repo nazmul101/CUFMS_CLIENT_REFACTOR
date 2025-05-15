@@ -163,7 +163,7 @@ export class CashDepositComponent implements OnInit, OnDestroy {
       CtrlAccCloseFlag: new FormControl('0'),
     });
     // this.addItem(new MemberGroupAccount());
-    document.getElementById(`AccountTypeCode`).focus();
+    //document.getElementById(`AccountTypeCode`).focus();
     this.token = localStorage.getItem('accountTypeCode');
   }
   private getDataList(): void {
@@ -174,7 +174,7 @@ export class CashDepositComponent implements OnInit, OnDestroy {
         var forPos = this.dataList.find(item => item.FuncOpt === 999);
         
         this.PosFlag = forPos.IsChecked;
-        //console.log('from pos',this.PosFlag);
+        // console.log('from pos',this.dataList);
         this.spinner.hide();
       });
   }
@@ -189,6 +189,8 @@ export class CashDepositComponent implements OnInit, OnDestroy {
           this.ManualAccFlag = true;
         }
         this.inputHelpData = data;
+        console.log('from input help data',this.inputHelpData);
+        
 
         let selectedCode = this.inputHelpData.AccountTypeList.find(
           (x) => x.Id == this.token
