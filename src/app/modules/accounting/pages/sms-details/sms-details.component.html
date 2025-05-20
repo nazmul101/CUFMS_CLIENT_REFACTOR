@@ -24,7 +24,7 @@
       <tr *ngFor="let sms of allSMS">
         <td>{{ sms.MemNo }}</td>
         <td>{{ sms.VoucherNo }}</td>
-        <td>{{ sms.MobileNo }}</td>
+        <td>{{ sms.MobileNo.replaceAll("+"," ") }}</td>
         <!-- condition to replace sms codes / texts -->
         <td>
           {{
