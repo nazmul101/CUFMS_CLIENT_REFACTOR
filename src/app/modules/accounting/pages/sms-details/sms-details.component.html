@@ -4,11 +4,27 @@
       SMS - DETAILS
     </p>
     <div class="mb-3 d-flex font-weight-bold">
-      <div class="px-2 py-2" style="border: 1px solid; border-color: green; border-radius: 5px; color: green">
+      <div
+        class="px-2 py-2"
+        style="
+          border: 1px solid;
+          border-color: green;
+          border-radius: 5px;
+          color: green;
+        "
+      >
         Successful SMS = {{ succeddSMSCount }}
       </div>
 
-      <div class="px-2 py-2 ml-3" style="border: 1px solid; border-color: red; border-radius: 5px; color: red">
+      <div
+        class="px-2 py-2 ml-3"
+        style="
+          border: 1px solid;
+          border-color: red;
+          border-radius: 5px;
+          color: red;
+        "
+      >
         Failed SMS = {{ failedSMSCount }}
       </div>
     </div>
@@ -24,20 +40,38 @@
       <tr *ngFor="let sms of allSMS">
         <td>{{ sms.MemNo }}</td>
         <td>{{ sms.VoucherNo }}</td>
-        <td>{{ sms.MobileNo.replaceAll("+"," ") }}</td>
+        <td>{{ sms.MobileNo.replaceAll("+", " ") }}</td>
         <!-- condition to replace sms codes / texts -->
-        <td>
-          {{
-            sms?.Sms?.replaceAll("+", " ")
-              .replaceAll("%2c", ",")
-              .replaceAll("%2f", "")
-              .replaceAll("%3a", "=")
-              .replaceAll("%3d", "=")
-              .replaceAll("%3d", "=")
-              .replaceAll("%23", " - ")
-              .replaceAll("%0a", ".")
-          }}
+        <td (click)="toggleSmsDisplay()" style="cursor: pointer">
+          <ng-container *ngIf="sms?.Sms">
+            <span
+              *ngIf="showFullSms || sms.Sms.length <= 15; else truncatedView"
+            >
+              {{
+                sms.Sms.replaceAll("+", " ")
+                  .replaceAll("%2c", ",")
+                  .replaceAll("%2f", "")
+                  .replaceAll("%3a", "=")
+                  .replaceAll("%3d", "=")
+                  .replaceAll("%23", " - ")
+                  .replaceAll("%0a", ".")
+              }}
+            </span>
+
+            <ng-template #truncatedView>
+              {{
+                sms.Sms.replaceAll("+", " ")
+                  .replaceAll("%2c", ",")
+                  .replaceAll("%2f", "")
+                  .replaceAll("%3a", "=")
+                  .replaceAll("%3d", "=")
+                  .replaceAll("%23", " - ")
+                  .replaceAll("%0a", ".") | slice : 0 : 15
+              }}...
+            </ng-template>
+          </ng-container>
         </td>
+
         <td>
           <i
             *ngIf="sms.SmsSent"

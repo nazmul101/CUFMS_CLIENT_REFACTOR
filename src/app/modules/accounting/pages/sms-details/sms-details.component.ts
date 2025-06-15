@@ -10,6 +10,7 @@ export class SmsDetailsComponent implements OnInit {
   allSMS: any = [];
   failedSMSCount : number = 0;
   succeddSMSCount : number = 0;
+  showFullSms: boolean = false;
   constructor(private pService: CashDepositService) {}
 
   ngOnInit(): void {
@@ -21,6 +22,9 @@ export class SmsDetailsComponent implements OnInit {
     });
   }
 
+  toggleSmsDisplay(): void {
+    this.showFullSms = !this.showFullSms; // Toggle on click
+  }
   countSMS(){
    this.succeddSMSCount = this.allSMS.filter(x => x.SmsSent == true).length;
    this.failedSMSCount = this.allSMS.filter(x => x.SmsSent == false).length;
