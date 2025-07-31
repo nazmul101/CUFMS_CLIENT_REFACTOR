@@ -14,7 +14,7 @@ import {
   MemberDetailsDataModel,
   ManualPostTranModel,
 } from '../../models/auto-manual-transaction.model';
-import { takeUntil } from 'rxjs/operators';
+import { takeUntil, first } from 'rxjs/operators';
 import { AutoManualService } from 'src/app/services/auto-manual-transaction.service';
 import { SelectListFilter } from 'src/app/filters/select-list-filter';
 import { IApplicationCommonModel } from 'src/app/Models/Common.model';
@@ -27,6 +27,7 @@ import {
 import { getCommonData } from 'src/app/selector/user.selectors';
 import { ReportCommonService } from 'src/app/services/report-common.service';
 import { environment } from 'src/environments/environment';
+import { AccountingService } from './../../services/accounting.service';
 
 @Component({
   selector: 'app-auto-manual-transaction',
@@ -48,8 +49,9 @@ export class AutoManualTransactionComponent implements OnInit {
     private pService: AutoManualService,
     private store: Store,
     private sanitizer: DomSanitizer,
-    private aService: ReportCommonService
-  ) {}
+    private aService: ReportCommonService,
+    private AccountingService: AccountingService
+  ) { }
 
   ngOnInit(): void {
     this.initializeForm();
@@ -195,6 +197,27 @@ export class AutoManualTransactionComponent implements OnInit {
     document.getElementById(`TrnAmount`).focus();
   }
 
+  //31 JULY 25
+  onGLCodeChange = (e) => {
+    if (!e.target.value) return;
+    this.spinner.show();
+    this.AccountingService.getGlCodeDetails(+e.target.value).pipe(first()).subscribe((x: any) => {
+      this.spinner.hide();
+      console.log('get result===', x)
+
+      if (!x.Success) {
+        alert(x.Message);
+        //this.initializeForm()
+        this.AutoManualTransferForm.controls['DCCode'].setValue('');
+        document.getElementById(`DCCode`).focus();
+
+      }
+    }, err => {
+      this.spinner.hide();
+    });
+  }
+
+
   // enter key events
   onEnterTrnAmountHandler(e: KeyboardEvent) {
     if (e.keyCode != 13) return;
@@ -202,6 +225,7 @@ export class AutoManualTransactionComponent implements OnInit {
   }
   onEnterDCCodeHandler(e: KeyboardEvent) {
     if (e.keyCode != 13) return;
+    this.onGLCodeChange(event);
     document.getElementById(`VoucherNo`).focus();
   }
   onEnterVoucherNoHandler(e: KeyboardEvent) {

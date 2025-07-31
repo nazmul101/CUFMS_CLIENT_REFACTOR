@@ -206,6 +206,7 @@
             (keydown)="onEnterDCCodeHandler($event)"
             id="DCCode"
             formControlName="DCCode"
+            (focusout)="onGLCodeChange($event)"
           />
         </div>
         <label class="col-md-4 col-form-label"
