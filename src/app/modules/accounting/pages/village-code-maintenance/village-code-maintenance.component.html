@@ -1,10 +1,6 @@
 <app-accounting-wrapper>
-  <form
-    [formGroup]="VillageCodeForm"
-    class="mx-auto  border col-md-6 pb-3"
-  >
+  <form [formGroup]="VillageCodeForm" class="mx-auto border col-md-6 pb-3">
     <p class="bg-dark title">Village/Area Code Maintenance</p>
-
 
     <div class="form-row">
       <label class="col-md-3">Village/Area Code:</label>
@@ -20,7 +16,11 @@
       </div>
 
       <div class="form-group col-md-4">
-        <select formControlName="Village" class="form-control" (change)="sentVillageCode($event)">
+        <select
+          formControlName="Village"
+          class="form-control"
+          (change)="sentVillageCode($event)"
+        >
           <option value="0">Select</option>
           <option *ngFor="let item of villageList" [value]="item.VillageCode">
             {{ item.VillageName }}
@@ -47,29 +47,43 @@
         <input
           type="text"
           formControlName="VillageDescriptionBeng"
-          class="form-control"
+          class="form-control bijoy-text"
           id="inputDesc"
         />
+      </div>
+      <div class="col-md-3">
+        <label class="bijoy-waring">Ctrl+Alt+b</label>
       </div>
     </div>
 
     <div class="form-row">
       <label class="col-md-3">Division Code:</label>
       <div class="form-group col-md-6">
-        <select formControlName="DivisionDescription" class="form-control pt-0" (change)="getDist($event)">
-          <option *ngFor="let item of divisionList" [value]="item.DivisionOrgCode">
+        <select
+          formControlName="DivisionDescription"
+          class="form-control pt-0"
+          (change)="getDist($event)"
+        >
+          <option
+            *ngFor="let item of divisionList"
+            [value]="item.DivisionOrgCode"
+          >
             {{ item.DivisionDescription }}
           </option>
         </select>
       </div>
     </div>
-  
+
     <div class="form-row">
       <label class="col-md-3">District Code:</label>
       <div class="form-group col-md-6">
-        <select formControlName="DistDescription" class="form-control pt-0" (change)="getUpz($event)">
+        <select
+          formControlName="DistDescription"
+          class="form-control pt-0"
+          (change)="getUpz($event)"
+        >
           <option value="0">Select</option>
-          <option *ngFor="let item of distList" [value]="item.DistOrgCode" >
+          <option *ngFor="let item of distList" [value]="item.DistOrgCode">
             {{ item.DistDescription }}
           </option>
         </select>
@@ -79,7 +93,11 @@
     <div class="form-row">
       <label class="col-md-3">Upzila Code:</label>
       <div class="form-group col-md-6">
-        <select formControlName="UpzilaDescription" class="form-control pt-0" (change)="getThana($event)">
+        <select
+          formControlName="UpzilaDescription"
+          class="form-control pt-0"
+          (change)="getThana($event)"
+        >
           <option value="0">Select</option>
           <option *ngFor="let item of upzilaList" [value]="item.UpzilaOrgCode">
             {{ item.UpzilaDescription }}
@@ -91,7 +109,7 @@
     <div class="form-row">
       <label class="col-md-3">Thana Code:</label>
       <div class="form-group col-md-6">
-        <select formControlName="ThanaName" class="form-control pt-0" >
+        <select formControlName="ThanaName" class="form-control pt-0">
           <option value="0">Select</option>
           <option *ngFor="let item of thanaList" [value]="item.ThanaOrgCode">
             {{ item.ThanaDescription }}
@@ -115,9 +133,10 @@
       </div>
     </div>
 
-    
     <div class="buttons col-md-7 mx-auto d-flex">
-      <button type="button" class="btn_1 btn  ml-4" (click)="saveOrUpdate()">{{submitButtonText}}</button>
+      <button type="button" class="btn_1 btn ml-4" (click)="saveOrUpdate()">
+        {{ submitButtonText }}
+      </button>
       <button class="ml-5 btn" (click)="getTableReportData()">View</button>
     </div>
   </form>
@@ -134,7 +153,7 @@
       <tr *ngFor="let item of villageList">
         <td class="text-center">{{ item.VillageCode }}</td>
         <td>{{ item.VillageName }}</td>
-        <td>{{ item.VillageNameBang }}</td>
+        <td class="bijoy-text">{{ item.VillageNameBang }}</td>
       </tr>
     </table>
   </div>

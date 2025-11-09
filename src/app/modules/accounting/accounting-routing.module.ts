@@ -688,7 +688,7 @@ const routes: Routes = [
   {
     path: 'profit-and-loss-appropriation-transaction',
     // component: ProfitAndLossAppropriationTransactionComponent,
-    component:ProfitLossAppropriationComponent,
+    component: ProfitLossAppropriationComponent,
   },
 
   {
@@ -766,40 +766,40 @@ const routes: Routes = [
     path: 'member-loan-performance-report',
     component: MemberLoanPerformanceReportComponent
     ,
-  }, 
+  },
   {
-    path:'gl-to-gl-transfer',
-    component:GlToGlTransferComponent
+    path: 'gl-to-gl-transfer',
+    component: GlToGlTransferComponent
 
   },
   {
-    path:'app-pos-terminal-layout',
-    component:PosTerminalLayoutComponent
+    path: 'app-pos-terminal-layout',
+    component: PosTerminalLayoutComponent
   },
   {
-    path:'app-cheque-book-print',
-    component:ChequeBookPrintComponent
+    path: 'app-cheque-book-print',
+    component: ChequeBookPrintComponent
   },
   {
-    path:"loan-guarantor-verification",
-    component:LoanGranterVerificationComponent
+    path: "loan-guarantor-verification",
+    component: LoanGranterVerificationComponent
   },
   {
-    path:"about-page",
-    component:AboutComponent
+    path: "about-page",
+    component: AboutComponent
   },
   {
-    path:"sms-details",
-    component:SmsDetailsComponent
+    path: "sms-details",
+    component: SmsDetailsComponent
   }
-  
+
 ];
 
 @NgModule({
   imports: [RouterModule.forChild(routes)],
   exports: [RouterModule],
 })
-export class AccountingRoutingModule {}
+export class AccountingRoutingModule { }
 export const routingComponents = [
   ChartOfAccountReportComponent,
   LoanReturnScheduleComponent,

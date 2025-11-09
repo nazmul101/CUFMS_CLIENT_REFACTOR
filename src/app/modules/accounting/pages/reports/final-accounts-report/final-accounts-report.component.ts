@@ -187,6 +187,24 @@ export class FinalAccountsReportComponent implements OnInit, OnDestroy {
           this.reportModel.ReportName = 'rptIncomeExpenses4thB';
         }
       }
+
+      if (fValue.rbReportName == '5') {
+        // this.reportModel.ReportName = 'GLFinalAccIncomeExpenses4th';
+        if (fValue.rbLanguage == '0') {
+          this.reportModel.ReportName = 'rptProfitAndLoseE';
+        } else {
+          this.reportModel.ReportName = 'rptProfitAndLoseB';
+        }
+      }
+
+      if (fValue.rbReportName == '6') {
+        // this.reportModel.ReportName = 'GLFinalAccIncomeExpenses4th';
+        if (fValue.rbLanguage == '0') {
+          this.reportModel.ReportName = 'rptTrialBalanceNew_Potrait';
+        } else {
+          this.reportModel.ReportName = 'rptTrialBalanceNewB_Potrait';
+        }
+      }
     } else {
       // reports when there is Grid
       // first Grid start

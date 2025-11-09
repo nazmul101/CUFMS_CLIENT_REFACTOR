@@ -43,7 +43,7 @@
         />
       </div>
 
-      <label class="col-md-2 col-form-label" for="rbLayer1" >1st Layer</label>
+      <label class="col-md-2 col-form-label" for="rbLayer1">1st Layer</label>
 
       <div class="col-md-1">
         <input
@@ -56,7 +56,7 @@
         />
       </div>
 
-      <label class="col-md-2 col-form-label" for="rbLayer2" >2nd Layer</label>
+      <label class="col-md-2 col-form-label" for="rbLayer2">2nd Layer</label>
 
       <div class="col-md-1">
         <input
@@ -69,7 +69,7 @@
         />
       </div>
 
-      <label class="col-md-2 col-form-label" for="rbLayer3" >3rd Layer</label>
+      <label class="col-md-2 col-form-label" for="rbLayer3">3rd Layer</label>
 
       <div class="col-md-1">
         <input
@@ -82,7 +82,7 @@
         />
       </div>
 
-      <label class="col-md-2 col-form-label" for="rbLayer4" >4th Layer</label>
+      <label class="col-md-2 col-form-label" for="rbLayer4">4th Layer</label>
     </div>
 
     <div class="form-group row">
@@ -97,7 +97,9 @@
         />
       </div>
 
-      <label class="col-md-3 col-form-label" for="rbLanguage0" >English Mode</label>
+      <label class="col-md-3 col-form-label" for="rbLanguage0"
+        >English Mode</label
+      >
 
       <div class="col-md-1">
         <input
@@ -109,7 +111,9 @@
         />
       </div>
 
-      <label class="col-md-3 col-form-label" for="rbLanguage1" >Bangla Mode</label>
+      <label class="col-md-3 col-form-label" for="rbLanguage1"
+        >Bangla Mode</label
+      >
     </div>
 
     <div class="form-group row">
@@ -136,7 +140,9 @@
           name="rbReportName"
           formControlName="rbReportName"
         />
-        <label class="col-md-8 col-form-label" for="rbReportName1" >Trial Balance</label>
+        <label class="col-md-8 col-form-label" for="rbReportName1"
+          >Trial Balance</label
+        >
       </div>
     </div>
 
@@ -150,7 +156,9 @@
           name="rbReportName"
           formControlName="rbReportName"
         />
-        <label class="col-md-8 col-form-label" for="rbReportName2" > Income and Expenditure</label>
+        <label class="col-md-8 col-form-label" for="rbReportName2">
+          Income and Expenditure</label
+        >
       </div>
     </div>
 
@@ -164,7 +172,9 @@
           name="rbReportName"
           formControlName="rbReportName"
         />
-        <label class="col-md-8 col-form-label" for="rbReportName3" >Balance Sheet</label>
+        <label class="col-md-8 col-form-label" for="rbReportName3"
+          >Balance Sheet</label
+        >
       </div>
     </div>
 
@@ -180,6 +190,38 @@
         />
         <label class="col-md-8 col-form-label" for="rbReportName4"
           >Trial Balance (Without Layer)</label
+        >
+      </div>
+    </div>
+
+    <div class="form-group row">
+      <div class="col-md-12">
+        <input
+          type="radio"
+          class="form-check-input position-static ml-1 checkbox"
+          value="5"
+          id="rbReportName5"
+          name="rbReportName"
+          formControlName="rbReportName"
+        />
+        <label class="col-md-8 col-form-label" for="rbReportName5"
+          >Profit & Loss (Audit)</label
+        >
+      </div>
+    </div>
+
+    <div class="form-group row">
+      <div class="col-md-12">
+        <input
+          type="radio"
+          class="form-check-input position-static ml-1 checkbox"
+          value="6"
+          id="rbReportName6"
+          name="rbReportName"
+          formControlName="rbReportName"
+        />
+        <label class="col-md-8 col-form-label" for="rbReportName6"
+          >Balance Sheet (Audit)</label
         >
       </div>
     </div>
@@ -203,10 +245,18 @@
         </div> -->
 
     <div class="buttons mb-2">
-      <button type="button" class="btn btn-info" (click)="getReportToken('CRV')">
+      <button
+        type="button"
+        class="btn btn-info"
+        (click)="getReportToken('CRV')"
+      >
         Preview
       </button>
-      <button type="button" class="btn btn-success" (click)="getReportToken('PDF')">
+      <button
+        type="button"
+        class="btn btn-success"
+        (click)="getReportToken('PDF')"
+      >
         Print
       </button>
       <button
