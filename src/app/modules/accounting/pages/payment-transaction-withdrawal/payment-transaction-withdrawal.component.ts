@@ -30,7 +30,6 @@ import { UserInfo } from 'src/app/Models/Common.model';
 import { Store, select } from '@ngrx/store';
 import { getUserInfo } from 'src/app/selector/user.selectors';
 import { ActivatedRoute, ActivatedRouteSnapshot } from '@angular/router';
-import { promise } from 'protractor';
 import { environment } from 'src/environments/environment';
 import {
   ReportCommonModel,
