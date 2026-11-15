@@ -1,5 +1,5 @@
 import { NgModule, CUSTOM_ELEMENTS_SCHEMA } from '@angular/core';
-import { HttpClientModule, HTTP_INTERCEPTORS } from '@angular/common/http';
+import { HTTP_INTERCEPTORS, provideHttpClient, withInterceptorsFromDi } from '@angular/common/http';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import { BrowserModule } from '@angular/platform-browser';
@@ -29,39 +29,33 @@ import { BsLocaleService } from 'ngx-bootstrap/datepicker';
 import { AllMemberInformationComponent } from './pages/public/all-member-information/all-member-information.component';
 
 
-@NgModule({
-  declarations: [
-    AppComponent,
-    routingComponents,
-    NavigationComponent,
-    FooterComponent,
-    MainWrapperComponent,
-    DayStartProcessComponent,
-    ChangePasswordComponent,
-    AllMemberInformationComponent,
-  ],
-  imports: [
-    BrowserModule,
-    AppRoutingModule,
-    NgxSpinnerModule,
-    ToastrModule.forRoot(),
-    NgbModule,
-    HttpClientModule,
-    FormsModule,
-    ReactiveFormsModule,
-    BrowserAnimationsModule,
-    StoreModule.forRoot(reducers, { metaReducers }),
-    !environment.production ? StoreDevtoolsModule.instrument() : [],
-    EffectsModule.forRoot([UserEffects]),
-  ],
-  providers: [
-    AuthGuard,
-    { provide: HTTP_INTERCEPTORS, useClass: JwtInterceptor, multi: true },
-    { provide: HTTP_INTERCEPTORS, useClass: ErrorInterceptor, multi: true },
-    DatePipe,
-    BsLocaleService
-  ],
-  bootstrap: [AppComponent],
-  schemas: [CUSTOM_ELEMENTS_SCHEMA],
-})
+@NgModule({ declarations: [
+        AppComponent,
+        routingComponents,
+        NavigationComponent,
+        FooterComponent,
+        MainWrapperComponent,
+        DayStartProcessComponent,
+        ChangePasswordComponent,
+        AllMemberInformationComponent,
+    ],
+    bootstrap: [AppComponent],
+    schemas: [CUSTOM_ELEMENTS_SCHEMA], imports: [BrowserModule,
+        AppRoutingModule,
+        NgxSpinnerModule,
+        ToastrModule.forRoot(),
+        NgbModule,
+        FormsModule,
+        ReactiveFormsModule,
+        BrowserAnimationsModule,
+        StoreModule.forRoot(reducers, { metaReducers }),
+        !environment.production ? StoreDevtoolsModule.instrument() : [],
+        EffectsModule.forRoot([UserEffects])], providers: [
+        AuthGuard,
+        { provide: HTTP_INTERCEPTORS, useClass: JwtInterceptor, multi: true },
+        { provide: HTTP_INTERCEPTORS, useClass: ErrorInterceptor, multi: true },
+        DatePipe,
+        BsLocaleService,
+        provideHttpClient(withInterceptorsFromDi())
+    ] })
 export class AppModule {}
