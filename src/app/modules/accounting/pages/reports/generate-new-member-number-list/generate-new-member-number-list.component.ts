@@ -11,7 +11,7 @@ import {
   ReportKeyValue,
 } from 'src/app/Models/report-common.model';
 import { ReportEnum } from 'src/app/enums/report-enum';
-import { FormGroup, FormControl } from '@angular/forms';
+import { UntypedFormGroup, UntypedFormControl } from '@angular/forms';
 import { GMemNoReportService } from 'src/app/services/gmemno-report.service';
 import { MemberDetailsCode } from 'src/app/interfaces/loan-info-report';
 import { MemberNumberGenerateReportInputHelp } from 'src/app/Models/generate-new-memberno-report.model';
@@ -26,7 +26,7 @@ export class GenerateNewMemberNumberListComponent implements OnInit, OnDestroy {
   module: string = '1';
   iFrameUrl: SafeResourceUrl;
   displayIFrame = false;
-  MemberNumberGenerateReportForm: FormGroup;
+  MemberNumberGenerateReportForm: UntypedFormGroup;
   public inputHelpData: MemberNumberGenerateReportInputHelp = new MemberNumberGenerateReportInputHelp();
   private destroy$: Subject<void> = new Subject<void>();
   private reportModel: ReportCommonModel = new ReportCommonModel();
@@ -57,12 +57,12 @@ export class GenerateNewMemberNumberListComponent implements OnInit, OnDestroy {
   }
 
   private initializeForm() {
-    this.MemberNumberGenerateReportForm = new FormGroup({
-      MemberType: new FormControl('0'),
-      Code: new FormControl(''),
-      MemberNoFrom: new FormControl(''),
-      MemberNoTo: new FormControl(''),
-      IsOnlyNewMember: new FormControl(false),
+    this.MemberNumberGenerateReportForm = new UntypedFormGroup({
+      MemberType: new UntypedFormControl('0'),
+      Code: new UntypedFormControl(''),
+      MemberNoFrom: new UntypedFormControl(''),
+      MemberNoTo: new UntypedFormControl(''),
+      IsOnlyNewMember: new UntypedFormControl(false),
     });
   }
 

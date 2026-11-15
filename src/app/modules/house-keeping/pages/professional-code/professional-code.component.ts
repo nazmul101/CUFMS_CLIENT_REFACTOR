@@ -1,5 +1,5 @@
 import { Component, HostListener, OnInit } from '@angular/core';
-import { FormControl, FormGroup, Validators } from '@angular/forms';
+import { UntypedFormControl, UntypedFormGroup, Validators } from '@angular/forms';
 import { first } from 'rxjs/operators';
 import { HouseKeepingService } from '../../house-keeping.service';
 import { NgxSpinnerService } from 'ngx-spinner';
@@ -19,7 +19,7 @@ export class ProfessionalCodeComponent implements OnInit {
   submitButtonState: boolean = false;
   displayTabularData: boolean = false;
   selectedCode: any = null;
-  ProfessionCodeForm: FormGroup;
+  ProfessionCodeForm: UntypedFormGroup;
   professionCodeFormBody: updateDescriptionBody;
 
   constructor(
@@ -36,10 +36,10 @@ export class ProfessionalCodeComponent implements OnInit {
 
   private initializeForm() {
     this.submitButtonText = 'Submit';
-    this.ProfessionCodeForm = new FormGroup({
-      ProfessionCode: new FormControl(''),
-      selectedOptionCode: new FormControl('0'),
-      ProfessionDescription: new FormControl('', [Validators.required]),
+    this.ProfessionCodeForm = new UntypedFormGroup({
+      ProfessionCode: new UntypedFormControl(''),
+      selectedOptionCode: new UntypedFormControl('0'),
+      ProfessionDescription: new UntypedFormControl('', [Validators.required]),
     });
   }
 

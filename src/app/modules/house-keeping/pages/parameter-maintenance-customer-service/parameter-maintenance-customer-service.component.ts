@@ -1,6 +1,6 @@
 import { DatePipe } from '@angular/common';
 import { Component, OnInit } from '@angular/core';
-import { FormControl, FormGroup } from '@angular/forms';
+import { UntypedFormControl, UntypedFormGroup } from '@angular/forms';
 import { Router } from '@angular/router';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { NgxSpinnerService } from 'ngx-spinner';
@@ -24,7 +24,7 @@ import { SlabMaintainLoanComponent } from '../slab-maintain/slab-maintain-loan/s
 export class ParameterMaintenanceCustomerServiceComponent implements OnInit {
   dataList: ParameterMaintenanceCustomerServiceDataTypeModel[] = [];
   accTypeData: ParameterMaintenanceCustomerServiceGetDataTypeModel = new ParameterMaintenanceCustomerServiceGetDataTypeModel();
-  CustomerServiceForm: FormGroup;
+  CustomerServiceForm: UntypedFormGroup;
   enumData: ParameterMaintenanceCustomerServiceEnumModel = new ParameterMaintenanceCustomerServiceEnumModel();
 
   constructor(
@@ -44,56 +44,56 @@ export class ParameterMaintenanceCustomerServiceComponent implements OnInit {
     this.initializeForm();
   }
   initializeForm() {
-    this.CustomerServiceForm = new FormGroup({
-      AccClosingFees: new FormControl(''),
-      AccProcFees: new FormControl(''),
-      AccProcFlag: new FormControl(''),
-      AccType: new FormControl('0'),
-      AccTypeClass: new FormControl(''),
-      AccTypeCode: new FormControl(''),
-      AnniversaryFlag: new FormControl(''),
-      AutoDepositFees: new FormControl(''),
-      AutoDepositFlag: new FormControl(''),
-      BenefitBy: new FormControl(''),
-      BenefitWBy: new FormControl(''),
-      CalculationMethod: new FormControl(''),
-      CalculationPeriod: new FormControl(''),
-      FundRate: new FormControl(''),
-      GraceFlag: new FormControl(''),
-      GraceMonth: new FormControl(''),
-      IntWithdrDays: new FormControl(''),
-      InterestRate: new FormControl(''),
-      LoanCalculationMethod: new FormControl(''),
-      LoanGuarantyAmtPerc: new FormControl(''),
-      LoanPenaltyAmtPerc: new FormControl(''),
-      MandatoryDepFlag: new FormControl(''),
-      MaxAgeLoanGuarantee: new FormControl(''),
-      MaxAgeLoanOpen: new FormControl(''),
-      MaxPenalAmount: new FormControl(''),
-      MinAgeLoanGuarantee: new FormControl(''),
-      MinAgeLoanOpen: new FormControl(''),
-      MinBalanceAmt: new FormControl(''),
-      MinDepositAmt: new FormControl(''),
-      NoDouble: new FormControl(''),
-      PenalAmount: new FormControl(''),
-      Period: new FormControl(''),
-      PeriodSlab: new FormControl(''),
-      PrmLoanGuarantyAmtPerc: new FormControl(''),
-      PrmLoanPenaltyAmtPerc: new FormControl(''),
-      PrmMutualAidFixedAmt: new FormControl(''),
-      PrmMutualAidMaxBalance: new FormControl(''),
-      PrmMutualAidMinBalance: new FormControl(''),
-      ProductCondition: new FormControl(''),
-      ProductInterestType: new FormControl(''),
-      ProvBegDate: new FormControl(''),
-      ProvBegNullDate: new FormControl(''),
-      ProvisionFlag: new FormControl(''),
-      RecordFlag: new FormControl(''),
-      RenewalFlag: new FormControl(''),
-      RoundFlag: new FormControl(''),
-      ShareGuaranteeMonth: new FormControl(''),
-      ShareGuaranteeNo: new FormControl(''),
-      SurityPictureFrom: new FormControl(''),
+    this.CustomerServiceForm = new UntypedFormGroup({
+      AccClosingFees: new UntypedFormControl(''),
+      AccProcFees: new UntypedFormControl(''),
+      AccProcFlag: new UntypedFormControl(''),
+      AccType: new UntypedFormControl('0'),
+      AccTypeClass: new UntypedFormControl(''),
+      AccTypeCode: new UntypedFormControl(''),
+      AnniversaryFlag: new UntypedFormControl(''),
+      AutoDepositFees: new UntypedFormControl(''),
+      AutoDepositFlag: new UntypedFormControl(''),
+      BenefitBy: new UntypedFormControl(''),
+      BenefitWBy: new UntypedFormControl(''),
+      CalculationMethod: new UntypedFormControl(''),
+      CalculationPeriod: new UntypedFormControl(''),
+      FundRate: new UntypedFormControl(''),
+      GraceFlag: new UntypedFormControl(''),
+      GraceMonth: new UntypedFormControl(''),
+      IntWithdrDays: new UntypedFormControl(''),
+      InterestRate: new UntypedFormControl(''),
+      LoanCalculationMethod: new UntypedFormControl(''),
+      LoanGuarantyAmtPerc: new UntypedFormControl(''),
+      LoanPenaltyAmtPerc: new UntypedFormControl(''),
+      MandatoryDepFlag: new UntypedFormControl(''),
+      MaxAgeLoanGuarantee: new UntypedFormControl(''),
+      MaxAgeLoanOpen: new UntypedFormControl(''),
+      MaxPenalAmount: new UntypedFormControl(''),
+      MinAgeLoanGuarantee: new UntypedFormControl(''),
+      MinAgeLoanOpen: new UntypedFormControl(''),
+      MinBalanceAmt: new UntypedFormControl(''),
+      MinDepositAmt: new UntypedFormControl(''),
+      NoDouble: new UntypedFormControl(''),
+      PenalAmount: new UntypedFormControl(''),
+      Period: new UntypedFormControl(''),
+      PeriodSlab: new UntypedFormControl(''),
+      PrmLoanGuarantyAmtPerc: new UntypedFormControl(''),
+      PrmLoanPenaltyAmtPerc: new UntypedFormControl(''),
+      PrmMutualAidFixedAmt: new UntypedFormControl(''),
+      PrmMutualAidMaxBalance: new UntypedFormControl(''),
+      PrmMutualAidMinBalance: new UntypedFormControl(''),
+      ProductCondition: new UntypedFormControl(''),
+      ProductInterestType: new UntypedFormControl(''),
+      ProvBegDate: new UntypedFormControl(''),
+      ProvBegNullDate: new UntypedFormControl(''),
+      ProvisionFlag: new UntypedFormControl(''),
+      RecordFlag: new UntypedFormControl(''),
+      RenewalFlag: new UntypedFormControl(''),
+      RoundFlag: new UntypedFormControl(''),
+      ShareGuaranteeMonth: new UntypedFormControl(''),
+      ShareGuaranteeNo: new UntypedFormControl(''),
+      SurityPictureFrom: new UntypedFormControl(''),
     });
   }
   getInputHelpData() {

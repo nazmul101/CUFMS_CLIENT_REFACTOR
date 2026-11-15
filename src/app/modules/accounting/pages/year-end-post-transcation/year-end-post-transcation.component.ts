@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { FormControl, FormGroup } from '@angular/forms';
+import { UntypedFormControl, UntypedFormGroup } from '@angular/forms';
 import { Router } from '@angular/router';
 import { NgxSpinnerService } from 'ngx-spinner';
 import { ToastrService } from 'ngx-toastr';
@@ -13,7 +13,7 @@ import { YearEndService } from '../../services/year-end.service';
 })
 export class YearEndPostTranscationComponent implements OnInit {
   DataList: any[] = [];
-  YEPostTrnForm: FormGroup;
+  YEPostTrnForm: UntypedFormGroup;
 
   constructor(
     private yearEndService: YearEndService,
@@ -28,8 +28,8 @@ export class YearEndPostTranscationComponent implements OnInit {
   }
 
   initializeForm() {
-    this.YEPostTrnForm = new FormGroup({
-      CtrlTrnDate: new FormControl(''),
+    this.YEPostTrnForm = new UntypedFormGroup({
+      CtrlTrnDate: new UntypedFormControl(''),
     });
     this.inputLoadData();
   }

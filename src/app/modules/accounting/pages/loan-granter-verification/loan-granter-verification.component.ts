@@ -1,5 +1,5 @@
 import { Component, OnInit, OnDestroy } from '@angular/core';
-import { FormBuilder, FormGroup, Validators } from '@angular/forms';
+import { UntypedFormBuilder, UntypedFormGroup, Validators } from '@angular/forms';
 import { AccountOpenService } from 'src/app/services/account-open.service';
 import { LoanApplicationInputHelp } from '../../models/loan-application.model';
 import { NgxSpinnerService } from 'ngx-spinner';
@@ -13,7 +13,7 @@ import { takeUntil } from 'rxjs/operators';
 })
 export class LoanGranterVerificationComponent implements OnInit {
   // Define the form group
-  loanGuarantorForm: FormGroup;
+  loanGuarantorForm: UntypedFormGroup;
   isGrantorFound: boolean = false;
   guarantarDetailsList = [];
   filtredGraunterList = [];
@@ -21,7 +21,7 @@ export class LoanGranterVerificationComponent implements OnInit {
 
   // Inject the FormBuilder service
   constructor(
-    private fb: FormBuilder,
+    private fb: UntypedFormBuilder,
     private pService: AccountOpenService,
     private spinner: NgxSpinnerService,
     private applicationService: LoanApplicationService

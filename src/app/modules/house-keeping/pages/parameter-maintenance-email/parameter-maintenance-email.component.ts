@@ -1,6 +1,6 @@
 import { Component, OnInit, OnDestroy } from '@angular/core';
 import { Subject } from 'rxjs';
-import { FormControl, FormGroup, Validators } from '@angular/forms';
+import { UntypedFormControl, UntypedFormGroup, Validators } from '@angular/forms';
 import { NgxSpinnerService } from 'ngx-spinner';
 import { first } from 'rxjs/operators';
 import { HouseKeepingService } from '../../house-keeping.service';
@@ -17,8 +17,8 @@ export class ParameterMaintenanceEmailComponent implements OnInit {
   private destroy$: Subject<void> = new Subject<void>();
   public inputHelpData: ParameterMainGLedgerInputHelp =
     new ParameterMainGLedgerInputHelp();
-  parameterMaintenanceEmailControlForm1: FormGroup;
-  parameterMaintenanceEmailControlForm2: FormGroup;
+  parameterMaintenanceEmailControlForm1: UntypedFormGroup;
+  parameterMaintenanceEmailControlForm2: UntypedFormGroup;
   dataList: EmailControlDataListModel[] = [];
   emailMessage1: string = '';
   emailMessage2: string = '';
@@ -53,13 +53,13 @@ export class ParameterMaintenanceEmailComponent implements OnInit {
       );
   }
   initializeForm() {
-    this.parameterMaintenanceEmailControlForm1 = new FormGroup({
-      Email: new FormControl('', Validators.email),
-      Password: new FormControl(''),
+    this.parameterMaintenanceEmailControlForm1 = new UntypedFormGroup({
+      Email: new UntypedFormControl('', Validators.email),
+      Password: new UntypedFormControl(''),
     });
-    this.parameterMaintenanceEmailControlForm2 = new FormGroup({
-      Name: new FormControl(''),
-      Email: new FormControl('', Validators.email),
+    this.parameterMaintenanceEmailControlForm2 = new UntypedFormGroup({
+      Name: new UntypedFormControl(''),
+      Email: new UntypedFormControl('', Validators.email),
     });
   }
   insertData() {

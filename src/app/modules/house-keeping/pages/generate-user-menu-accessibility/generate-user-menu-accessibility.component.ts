@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { FormControl, FormGroup, Validators } from '@angular/forms';
+import { UntypedFormControl, UntypedFormGroup, Validators } from '@angular/forms';
 import { NgxSpinnerService } from 'ngx-spinner';
 import { first } from 'rxjs/operators';
 import { HouseKeepingService } from '../../house-keeping.service';
@@ -18,7 +18,7 @@ export class GenerateUserMenuAccessibilityComponent implements OnInit {
   selectedMenuList = [];
   selectedCode: any = null;
   selectedModule: any = null;
-  MenuAccessibilityControlForm: FormGroup;
+  MenuAccessibilityControlForm: UntypedFormGroup;
   submitButtonText: string = 'Save';
 
   constructor(
@@ -32,10 +32,10 @@ export class GenerateUserMenuAccessibilityComponent implements OnInit {
     this.initializeForm();
   }
   private initializeForm() {
-    this.MenuAccessibilityControlForm = new FormGroup({
-      IdsNo: new FormControl('', [Validators.required]),
-      selectedOptionCode: new FormControl('0'),
-      selectedModule: new FormControl('0'),
+    this.MenuAccessibilityControlForm = new UntypedFormGroup({
+      IdsNo: new UntypedFormControl('', [Validators.required]),
+      selectedOptionCode: new UntypedFormControl('0'),
+      selectedModule: new UntypedFormControl('0'),
     });
   }
 

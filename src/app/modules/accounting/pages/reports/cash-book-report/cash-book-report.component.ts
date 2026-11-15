@@ -10,7 +10,7 @@ import {
   ReportKeyValue,
 } from 'src/app/Models/report-common.model';
 import { ReportEnum } from 'src/app/enums/report-enum';
-import { FormGroup, FormControl } from '@angular/forms';
+import { UntypedFormGroup, UntypedFormControl } from '@angular/forms';
 import { LoanReceivedReportService } from 'src/app/services/loanreceived-report.service';
 import {
   LoanReceivedReportInputHelp,
@@ -41,7 +41,7 @@ export class CashBookReportComponent implements OnInit, OnDestroy {
   storefDate: any;
   storetDate: any;
   chbIsBankypeStatus: boolean = false;
-  CashBookReportForm: FormGroup;
+  CashBookReportForm: UntypedFormGroup;
 
   constructor(
     private spinner: NgxSpinnerService,
@@ -63,11 +63,11 @@ export class CashBookReportComponent implements OnInit, OnDestroy {
   }
 
   private initializeForm() {
-    this.CashBookReportForm = new FormGroup({
-      IssueFromDate: new FormControl(''),
-      IssueToDate: new FormControl(''),
-      chbWithBank: new FormControl(false),
-      rbReportLang: new FormControl('1'),
+    this.CashBookReportForm = new UntypedFormGroup({
+      IssueFromDate: new UntypedFormControl(''),
+      IssueToDate: new UntypedFormControl(''),
+      chbWithBank: new UntypedFormControl(false),
+      rbReportLang: new UntypedFormControl('1'),
     });
   }
 

@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { FormControl, FormGroup, Validators } from '@angular/forms';
+import { UntypedFormControl, UntypedFormGroup, Validators } from '@angular/forms';
 import { NgxSpinnerService } from 'ngx-spinner';
 import { first } from 'rxjs/operators';
 import { HouseKeepingService } from '../../house-keeping.service';
@@ -10,7 +10,7 @@ import { HouseKeepingService } from '../../house-keeping.service';
   styleUrls: ['./sms-configuration.component.css'],
 })
 export class SmsConfigurationComponent implements OnInit {
-  SMSConfigurationForm: FormGroup;
+  SMSConfigurationForm: UntypedFormGroup;
   buttontextsubmit: boolean = true;
   buttontextupdate: boolean = false;
   dataList = [];
@@ -25,20 +25,20 @@ export class SmsConfigurationComponent implements OnInit {
   }
 
   private initializeForm() {
-    this.SMSConfigurationForm = new FormGroup({
-      gatewayURL: new FormControl('', [Validators.required]),
-      bulkURL: new FormControl(null),
-      senderID: new FormControl('', [Validators.required]),
-      apiKey: new FormControl('', [Validators.required]),
-      secretKey: new FormControl('', [Validators.required]),
-      smsTime: new FormControl('', [Validators.required]),
+    this.SMSConfigurationForm = new UntypedFormGroup({
+      gatewayURL: new UntypedFormControl('', [Validators.required]),
+      bulkURL: new UntypedFormControl(null),
+      senderID: new UntypedFormControl('', [Validators.required]),
+      apiKey: new UntypedFormControl('', [Validators.required]),
+      secretKey: new UntypedFormControl('', [Validators.required]),
+      smsTime: new UntypedFormControl('', [Validators.required]),
       //Sms Config field 
 
-      intSms: new FormControl(false),
-      otherSms: new FormControl(false),
-      showBalance: new FormControl(false),
+      intSms: new UntypedFormControl(false),
+      otherSms: new UntypedFormControl(false),
+      showBalance: new UntypedFormControl(false),
       // new SMS config field
-      vchTotal: new FormControl(false)
+      vchTotal: new UntypedFormControl(false)
     });
   }
 

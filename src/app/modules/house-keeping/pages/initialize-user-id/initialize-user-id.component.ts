@@ -1,5 +1,5 @@
 import { Component, OnDestroy, OnInit } from '@angular/core';
-import { FormControl, FormGroup, Validators } from '@angular/forms';
+import { UntypedFormControl, UntypedFormGroup, Validators } from '@angular/forms';
 import { NgxSpinnerService } from 'ngx-spinner';
 import { Subject } from 'rxjs';
 import { takeUntil } from 'rxjs/operators';
@@ -16,7 +16,7 @@ import { ToastrService } from 'ngx-toastr';
 })
 export class InitializeUserIdComponent implements OnInit, OnDestroy {
   private destroy$: Subject<void> = new Subject<void>();
-  UserInitializeControlForm: FormGroup;
+  UserInitializeControlForm: UntypedFormGroup;
   public lockedUserList:ILockedUser[]=[];
   public userNameIdList:IdDescription[]=[];
 
@@ -31,9 +31,9 @@ export class InitializeUserIdComponent implements OnInit, OnDestroy {
   }
 
   private initializeForm(){
-    this.UserInitializeControlForm = new FormGroup({
-      IDNumber: new FormControl("", [Validators.required]),
-      selectedOptionCode: new FormControl("0"),
+    this.UserInitializeControlForm = new UntypedFormGroup({
+      IDNumber: new UntypedFormControl("", [Validators.required]),
+      selectedOptionCode: new UntypedFormControl("0"),
     });
   }
 

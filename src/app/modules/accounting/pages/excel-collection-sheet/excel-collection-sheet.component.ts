@@ -1,5 +1,5 @@
 import { Component, OnDestroy, OnInit } from '@angular/core';
-import { FormBuilder, FormControl, FormGroup } from '@angular/forms';
+import { UntypedFormBuilder, UntypedFormControl, UntypedFormGroup } from '@angular/forms';
 import { NgxSpinnerService } from 'ngx-spinner';
 import { Subject } from 'rxjs';
 import { ToastrService } from 'ngx-toastr';
@@ -19,13 +19,13 @@ import { SelectListFilter } from 'src/app/filters/select-list-filter';
 })
 export class ExcelCollectionSheetComponent implements OnInit, OnDestroy {
   dataList: ExcelSheetCollectionDataModel[] = [];
-  excelCollectionForm: FormGroup;
+  excelCollectionForm: UntypedFormGroup;
   private destroy$: Subject<void> = new Subject<void>();
   public excelCollectionSheetModel: ExcelCollectionSheetModel =
     new ExcelCollectionSheetModel();
 
   constructor(
-    private fb: FormBuilder,
+    private fb: UntypedFormBuilder,
     private toaster: ToastrService,
     private pService: ExcelCollectionSheetService,
     private spinner: NgxSpinnerService
@@ -43,12 +43,12 @@ export class ExcelCollectionSheetComponent implements OnInit, OnDestroy {
 
   private initializeForm() {
     this.excelCollectionForm = this.fb.group({
-      OptionId: new FormControl(1),
-      UserId: new FormControl(''),
-      UserCode: new FormControl(''),
-      FromDate: new FormControl(),
-      ToDate: new FormControl(),
-      ChkOldMemNo: new FormControl(false),
+      OptionId: new UntypedFormControl(1),
+      UserId: new UntypedFormControl(''),
+      UserCode: new UntypedFormControl(''),
+      FromDate: new UntypedFormControl(),
+      ToDate: new UntypedFormControl(),
+      ChkOldMemNo: new UntypedFormControl(false),
     });
   }
 

@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { FormGroup, FormControl, Validators, FormBuilder } from '@angular/forms';
+import { UntypedFormGroup, FormControl, Validators, UntypedFormBuilder } from '@angular/forms';
 import { HouseKeepingService } from '../../house-keeping.service'
 import { NgxSpinnerService } from "ngx-spinner";
 import { ToastrService } from 'ngx-toastr';
@@ -15,7 +15,7 @@ import { first } from 'rxjs/operators';
 
 export class TransactionPayTypeComponent implements OnInit {
   
-  TransactionPayTypeMaintenanceForm: FormGroup;
+  TransactionPayTypeMaintenanceForm: UntypedFormGroup;
   dataAccountTypeCode: AccountTypeClassModel[] = [];
   dataTransactionPayType: TransactionPayTypeMaintenanceModel[] = [];
   dataTransactionPayShow: TransactionPayTypeMaintenanceModel[] = [];
@@ -24,7 +24,7 @@ export class TransactionPayTypeComponent implements OnInit {
   showUpdate:boolean = false;
   displayTabularData: boolean = false;
 
-  constructor(private houseKeepingService: HouseKeepingService, private spinner: NgxSpinnerService, private toastr: ToastrService,  public fb: FormBuilder) { }
+  constructor(private houseKeepingService: HouseKeepingService, private spinner: NgxSpinnerService, private toastr: ToastrService,  public fb: UntypedFormBuilder) { }
 
   ngOnInit(): void {
     this.initializeForm();

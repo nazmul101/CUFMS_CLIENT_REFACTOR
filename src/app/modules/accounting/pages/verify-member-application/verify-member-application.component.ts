@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { FormBuilder, FormControl, FormGroup } from '@angular/forms';
+import { FormBuilder, UntypedFormControl, UntypedFormGroup } from '@angular/forms';
 import { NgxSpinnerService } from 'ngx-spinner';
 import { first, takeUntil } from 'rxjs/operators';
 import { HouseKeepingService } from 'src/app/modules/house-keeping/house-keeping.service';
@@ -20,8 +20,8 @@ import { environment } from 'src/environments/environment';
 export class VerifyMemberApplicationComponent implements OnInit {
   private destroy$: Subject<void> = new Subject<void>();
   private reportModel: ReportCommonModel=new ReportCommonModel();
-  memberVerifyForm: FormGroup;
-  memberAlldataForm: FormGroup;
+  memberVerifyForm: UntypedFormGroup;
+  memberAlldataForm: UntypedFormGroup;
   dataList: MemberVerifyCode[] = [];
   RdataList: MemberRejectedCode[] = [];
   applicationList = [];
@@ -49,9 +49,9 @@ export class VerifyMemberApplicationComponent implements OnInit {
     this.initializeForm();
   }
   private initializeForm() {
-    this.memberVerifyForm = new FormGroup({
-      selectedVerifyCode: new FormControl("0"),
-      selectedRejectCode: new FormControl("0")
+    this.memberVerifyForm = new UntypedFormGroup({
+      selectedVerifyCode: new UntypedFormControl("0"),
+      selectedRejectCode: new UntypedFormControl("0")
     });
   }
 
@@ -99,10 +99,10 @@ export class VerifyMemberApplicationComponent implements OnInit {
   }
   // Member Verify data pass
   verifyInfo() {
-    this.memberAlldataForm = new FormGroup({
-      ApplicationNoVerify: new FormControl(""),
-      MVerifyCode: new FormControl(""),
-      MVerifyDescription: new FormControl("")
+    this.memberAlldataForm = new UntypedFormGroup({
+      ApplicationNoVerify: new UntypedFormControl(""),
+      MVerifyCode: new UntypedFormControl(""),
+      MVerifyDescription: new UntypedFormControl("")
     });
     let dataCheck = this.memberAlldataForm.value;
     let verifyData = this.memberVerifyForm.value;
@@ -160,10 +160,10 @@ export class VerifyMemberApplicationComponent implements OnInit {
 
   // Member Reject data pass
   rejectInfo() {
-    this.memberAlldataForm = new FormGroup({
-      ApplicationNoReject: new FormControl(""),
-      MRejectCode: new FormControl(""),
-      MRejectDescription: new FormControl("")
+    this.memberAlldataForm = new UntypedFormGroup({
+      ApplicationNoReject: new UntypedFormControl(""),
+      MRejectCode: new UntypedFormControl(""),
+      MRejectDescription: new UntypedFormControl("")
     });
     let dataCheck = this.memberAlldataForm.value;
     let rejectData = this.memberVerifyForm.value;

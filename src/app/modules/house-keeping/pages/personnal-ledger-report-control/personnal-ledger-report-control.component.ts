@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { FormControl, FormGroup } from '@angular/forms';
+import { UntypedFormControl, UntypedFormGroup } from '@angular/forms';
 import { NgxSpinnerService } from 'ngx-spinner';
 import { ToastrService } from 'ngx-toastr';
 import { first } from 'rxjs/operators';
@@ -15,7 +15,7 @@ export class PersonnalLedgerReportControlComponent implements OnInit {
   dataList = [];
   info = [];
   checkedList = [];
-  PersonnalLedgerReportControlForm: FormGroup;
+  PersonnalLedgerReportControlForm: UntypedFormGroup;
   constructor(
     private houseKeepingService: HouseKeepingService,
     private spinner: NgxSpinnerService,
@@ -27,9 +27,9 @@ export class PersonnalLedgerReportControlComponent implements OnInit {
     this.GetPayType();
   }
   private initializeForm() {
-    this.PersonnalLedgerReportControlForm = new FormGroup({
-      columns: new FormControl('0'),
-      columnsName: new FormControl(''),
+    this.PersonnalLedgerReportControlForm = new UntypedFormGroup({
+      columns: new UntypedFormControl('0'),
+      columnsName: new UntypedFormControl(''),
     });
   }
 

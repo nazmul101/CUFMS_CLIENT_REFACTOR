@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { FormControl, FormGroup, Validators } from '@angular/forms';
+import { UntypedFormControl, UntypedFormGroup, Validators } from '@angular/forms';
 import { NgxSpinnerService } from 'ngx-spinner';
 import { ToastrService } from 'ngx-toastr';
 import { first } from 'rxjs/operators';
@@ -16,7 +16,7 @@ export class PostOfficeCodeMaintenanceComponent implements OnInit {
   submitButtonState: boolean = false;
   displayTabularData: boolean = false;
   selectedCode: any = null;
-  PostOfficeCodeForm: FormGroup;
+  PostOfficeCodeForm: UntypedFormGroup;
 
   constructor(
     private accountingService: AccountingService,
@@ -32,11 +32,11 @@ export class PostOfficeCodeMaintenanceComponent implements OnInit {
 
   private initializeForm() {
     this.submitButtonText = 'Submit';
-    this.PostOfficeCodeForm = new FormGroup({
-      PostOfficeCode: new FormControl('', [Validators.required]),
-      selectedOptionCode: new FormControl('0'),
-      PostOfficeName: new FormControl('',[Validators.required]),
-      PostOfficeNameBang: new FormControl('')
+    this.PostOfficeCodeForm = new UntypedFormGroup({
+      PostOfficeCode: new UntypedFormControl('', [Validators.required]),
+      selectedOptionCode: new UntypedFormControl('0'),
+      PostOfficeName: new UntypedFormControl('',[Validators.required]),
+      PostOfficeNameBang: new UntypedFormControl('')
     });
   }
   // Get All post office  Code Data

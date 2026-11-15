@@ -1,9 +1,9 @@
 import { Component, OnDestroy, OnInit } from '@angular/core';
 import {
-  FormArray,
-  FormBuilder,
-  FormControl,
-  FormGroup,
+  UntypedFormArray,
+  UntypedFormBuilder,
+  UntypedFormControl,
+  UntypedFormGroup,
   Validators,
 } from '@angular/forms';
 import { Subject } from 'rxjs';
@@ -38,7 +38,7 @@ import { environment } from 'src/environments/environment';
 })
 export class LoanDisbursementComponent implements OnInit, OnDestroy {
   UserData: UserInfo;
-  loanDisbursementForm: FormGroup;
+  loanDisbursementForm: UntypedFormGroup;
   private destroy$: Subject<void> = new Subject<void>();
   public inputHelpData: LoanDisbursementInputHelp = new LoanDisbursementInputHelp();
   public detailsData: LoanDisbursementDataModel = new LoanDisbursementDataModel();
@@ -46,7 +46,7 @@ export class LoanDisbursementComponent implements OnInit, OnDestroy {
   displayIFrame = false;
   public accountViewModel: DisbursementAccountViewModel;
   public accountDetailsData: IDisbursementAccountDetails;
-  public Transactions: FormArray;
+  public Transactions: UntypedFormArray;
   public transactionList: IDisbursementTransactionModel[];
   public isDisabled: boolean = false;
   public PrintFOptFlag: any;
@@ -54,7 +54,7 @@ export class LoanDisbursementComponent implements OnInit, OnDestroy {
   VoucherNo: any;
 
   constructor(
-    private fb: FormBuilder,
+    private fb: UntypedFormBuilder,
     private toaster: ToastrService,
     private pService: LoanDisbursementService,
     private spinner: NgxSpinnerService,
@@ -85,24 +85,24 @@ export class LoanDisbursementComponent implements OnInit, OnDestroy {
 
   private initializeForm() {
     this.loanDisbursementForm = this.fb.group({
-      AccountTypeCode: new FormControl('', [Validators.required]),
-      AccountTypeId: new FormControl('0'),
-      AccountNo: new FormControl(''),
-      ApplicationNo: new FormControl(''),
-      ApplicationDate: new FormControl(''),
-      MemberNo: new FormControl('', [Validators.required]),
-      VoucherNo: new FormControl(''),
-      BankChequeNo: new FormControl(),
-      BankCode: new FormControl(''),
-      BankId: new FormControl('0'),
-      TransactionTypeCode: new FormControl(''),
-      TransactionTypeId: new FormControl('0'),
-      TotalAmount: new FormControl(0),
-      MemType: new FormControl('0'),
-      AccTypeClass: new FormControl('0'),
-      AccProductGLCode: new FormControl('0'),
-      MemRegNo: new FormControl('0'),
-      MemColCode: new FormControl(''),
+      AccountTypeCode: new UntypedFormControl('', [Validators.required]),
+      AccountTypeId: new UntypedFormControl('0'),
+      AccountNo: new UntypedFormControl(''),
+      ApplicationNo: new UntypedFormControl(''),
+      ApplicationDate: new UntypedFormControl(''),
+      MemberNo: new UntypedFormControl('', [Validators.required]),
+      VoucherNo: new UntypedFormControl(''),
+      BankChequeNo: new UntypedFormControl(),
+      BankCode: new UntypedFormControl(''),
+      BankId: new UntypedFormControl('0'),
+      TransactionTypeCode: new UntypedFormControl(''),
+      TransactionTypeId: new UntypedFormControl('0'),
+      TotalAmount: new UntypedFormControl(0),
+      MemType: new UntypedFormControl('0'),
+      AccTypeClass: new UntypedFormControl('0'),
+      AccProductGLCode: new UntypedFormControl('0'),
+      MemRegNo: new UntypedFormControl('0'),
+      MemColCode: new UntypedFormControl(''),
       Transactions: this.fb.array([]),
     });
   }
@@ -364,14 +364,14 @@ export class LoanDisbursementComponent implements OnInit, OnDestroy {
   public addItem(x: IDisbursementTransactionModel): void {
     this.Transactions = this.loanDisbursementForm.get(
       'Transactions'
-    ) as FormArray;
+    ) as UntypedFormArray;
     this.Transactions.push(this.AddToTransactions(x));
   }
 
   public ReloadTransactions(data: IDisbursementTransactionModel[]): void {
     this.Transactions = this.loanDisbursementForm.get(
       'Transactions'
-    ) as FormArray;
+    ) as UntypedFormArray;
     while (this.Transactions.length !== 0) {
       this.Transactions.removeAt(0);
     }
@@ -392,7 +392,7 @@ export class LoanDisbursementComponent implements OnInit, OnDestroy {
     );
   }
 
-  private AddToTransactions(x: IDisbursementTransactionModel): FormGroup {
+  private AddToTransactions(x: IDisbursementTransactionModel): UntypedFormGroup {
     return this.fb.group({
       GLAccNo: [x.GLAccNo],
       GLAccDesc: [x.GLAccDesc],
@@ -403,7 +403,7 @@ export class LoanDisbursementComponent implements OnInit, OnDestroy {
     });
   }
 
-  onItemChange(i: number, x: FormGroup): void {
+  onItemChange(i: number, x: UntypedFormGroup): void {
     var fValue = this.getFormValue() as LoanDisbursementCreateModel;
     var item = x.value as IDisbursementTransactionModel;
     fValue.Transactions[i].Selected = true;
@@ -422,7 +422,7 @@ export class LoanDisbursementComponent implements OnInit, OnDestroy {
       });
   }
 
-  onAmountEnterHandler(e: KeyboardEvent, i: number, x: FormGroup) {
+  onAmountEnterHandler(e: KeyboardEvent, i: number, x: UntypedFormGroup) {
     if (e.keyCode != 13) return;
     var fValue = this.getFormValue() as LoanDisbursementCreateModel;
     var item = x.value as IDisbursementTransactionModel;
@@ -444,7 +444,7 @@ export class LoanDisbursementComponent implements OnInit, OnDestroy {
         document.getElementById(`update`).focus();
       });
   }
-  onItemEnterChange(e: KeyboardEvent, i: number, x: FormGroup) {
+  onItemEnterChange(e: KeyboardEvent, i: number, x: UntypedFormGroup) {
     if (e.keyCode != 13) return;
     document.getElementById(`TrnAmount`).focus();
   }

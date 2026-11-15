@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { FormControl, FormGroup } from '@angular/forms';
+import { UntypedFormControl, UntypedFormGroup } from '@angular/forms';
 import { ToastrService } from 'ngx-toastr';
 import { NgxSpinnerService } from 'ngx-spinner';
 import { first, takeUntil } from 'rxjs/operators';
@@ -22,7 +22,7 @@ import { getCommonData } from 'src/app/selector/user.selectors';
   styleUrls: ['./auto-provision-process.component.css'],
 })
 export class AutoProvisionProcessComponent implements OnInit {
-  AutoProvisionProcessForm: FormGroup;
+  AutoProvisionProcessForm: UntypedFormGroup;
   accTypeList = [];
   accInfoList: any = [];
   ProvisionList = [];
@@ -54,12 +54,12 @@ export class AutoProvisionProcessComponent implements OnInit {
   }
 
   private initializeForm() {
-    this.AutoProvisionProcessForm = new FormGroup({
-      AccountType: new FormControl(''),
-      VoucherNo: new FormControl(''),
-      SelectedAccountType: new FormControl('0'),
-      DebitCode: new FormControl(''),
-      ProvisionCode: new FormControl(''),
+    this.AutoProvisionProcessForm = new UntypedFormGroup({
+      AccountType: new UntypedFormControl(''),
+      VoucherNo: new UntypedFormControl(''),
+      SelectedAccountType: new UntypedFormControl('0'),
+      DebitCode: new UntypedFormControl(''),
+      ProvisionCode: new UntypedFormControl(''),
     });
   }
 

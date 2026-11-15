@@ -10,7 +10,7 @@ import {
   ReportKeyValue,
 } from 'src/app/Models/report-common.model';
 import { ReportEnum } from 'src/app/enums/report-enum';
-import { FormGroup, FormControl } from '@angular/forms';
+import { UntypedFormGroup, UntypedFormControl } from '@angular/forms';
 import { LoanReceivedReportService } from 'src/app/services/loanreceived-report.service';
 import { JournalReportService } from 'src/app/services/journal-report.service';
 import {
@@ -42,7 +42,7 @@ export class FinalAccountsReportComponent implements OnInit, OnDestroy {
   iFrameUrl: SafeResourceUrl;
   displayIFrame = false;
 
-  FinalAccountsReportForm: FormGroup;
+  FinalAccountsReportForm: UntypedFormGroup;
 
   storefDate: any;
   storetDate: any;
@@ -105,17 +105,17 @@ export class FinalAccountsReportComponent implements OnInit, OnDestroy {
   }
 
   private initializeForm() {
-    this.FinalAccountsReportForm = new FormGroup({
-      rbLayer: new FormControl('4'),
+    this.FinalAccountsReportForm = new UntypedFormGroup({
+      rbLayer: new UntypedFormControl('4'),
 
-      IssueFromDate: new FormControl(''),
-      IssueToDate: new FormControl(''),
+      IssueFromDate: new UntypedFormControl(''),
+      IssueToDate: new UntypedFormControl(''),
 
-      rbReportName: new FormControl('1'),
+      rbReportName: new UntypedFormControl('1'),
 
-      chbShowZero: new FormControl(false),
+      chbShowZero: new UntypedFormControl(false),
 
-      rbLanguage: new FormControl('0'),
+      rbLanguage: new UntypedFormControl('0'),
       // rbAccNoWise: new FormControl('1'),
     });
   }

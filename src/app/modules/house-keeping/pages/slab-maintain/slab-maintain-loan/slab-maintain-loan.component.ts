@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { FormControl, FormGroup } from '@angular/forms';
+import { UntypedFormControl, UntypedFormGroup } from '@angular/forms';
 import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
 import { NgxSpinnerService } from 'ngx-spinner';
 import { ToastrService } from 'ngx-toastr';
@@ -18,7 +18,7 @@ export class SlabMaintainLoanComponent implements OnInit {
   titleOftheSlab: string;
   btnUpdate:boolean =  false;
   btnDelete:boolean = false;
-  SlabMaintainLoanForm: FormGroup;
+  SlabMaintainLoanForm: UntypedFormGroup;
   memberTypeEnum:AccountTypeClassModel[]=[];
   constructor( 
     public activeModal: NgbActiveModal,
@@ -44,16 +44,16 @@ export class SlabMaintainLoanComponent implements OnInit {
     })
   }
   initializeForm(){
-    this.SlabMaintainLoanForm = new FormGroup({
-      TypeClass: new FormControl(this.slabService.data.TypeClass),
-      TypeCode: new FormControl(this.slabService.data.TypeCode),
-      SlabFlag: new FormControl("0"),
-      PensionRecord: new FormControl(""),
-      PeriodMonth: new FormControl(""),
-      BenefitAmount: new FormControl("0"),
-      PensionInterestRate: new FormControl("0"),
-      PenalAmount: new FormControl("0"),
-      BonusAmount: new FormControl("0"),
+    this.SlabMaintainLoanForm = new UntypedFormGroup({
+      TypeClass: new UntypedFormControl(this.slabService.data.TypeClass),
+      TypeCode: new UntypedFormControl(this.slabService.data.TypeCode),
+      SlabFlag: new UntypedFormControl("0"),
+      PensionRecord: new UntypedFormControl(""),
+      PeriodMonth: new UntypedFormControl(""),
+      BenefitAmount: new UntypedFormControl("0"),
+      PensionInterestRate: new UntypedFormControl("0"),
+      PenalAmount: new UntypedFormControl("0"),
+      BonusAmount: new UntypedFormControl("0"),
     });
   }
 

@@ -1,8 +1,8 @@
 import { Component, OnInit } from '@angular/core';
 import {
-  FormBuilder,
-  FormControl,
-  FormGroup,
+  UntypedFormBuilder,
+  UntypedFormControl,
+  UntypedFormGroup,
   Validators,
 } from '@angular/forms';
 import { Subject } from 'rxjs';
@@ -35,7 +35,7 @@ import { AccountingService } from './../../services/accounting.service';
   styleUrls: ['./auto-manual-transaction.component.css'],
 })
 export class AutoManualTransactionComponent implements OnInit {
-  AutoManualTransferForm: FormGroup;
+  AutoManualTransferForm: UntypedFormGroup;
   private destroy$: Subject<void> = new Subject<void>();
   public inputHelpData: AutoManualInputHelp = new AutoManualInputHelp();
   public manualMemberData: ManualInsertModel = new ManualInsertModel();
@@ -43,7 +43,7 @@ export class AutoManualTransactionComponent implements OnInit {
   commonData: IApplicationCommonModel;
   private reportModel: ReportCommonModel = new ReportCommonModel();
   constructor(
-    private fb: FormBuilder,
+    private fb: UntypedFormBuilder,
     private toaster: ToastrService,
     private spinner: NgxSpinnerService,
     private pService: AutoManualService,
@@ -70,23 +70,23 @@ export class AutoManualTransactionComponent implements OnInit {
 
   private initializeForm() {
     this.AutoManualTransferForm = this.fb.group({
-      BranchId: new FormControl(''),
-      BranchNo: new FormControl('0'),
-      AccountTypeCode: new FormControl(''),
-      AccountTypeId: new FormControl('0'),
-      OpenDate: new FormControl(''),
-      MemberNo: new FormControl(''),
-      AmountTypeId: new FormControl('0'),
-      OrderByOldAccNo: new FormControl(false),
-      AccountNo: new FormControl(''),
-      SelectedAccountNo: new FormControl('0'),
-      TrnAmount: new FormControl(''),
-      TransactionId: new FormControl(''),
-      GLCode: new FormControl(''),
-      DCCode: new FormControl(''),
-      Deduct: new FormControl(''),
-      VoucherNo: new FormControl(''),
-      TrnDescription: new FormControl(''),
+      BranchId: new UntypedFormControl(''),
+      BranchNo: new UntypedFormControl('0'),
+      AccountTypeCode: new UntypedFormControl(''),
+      AccountTypeId: new UntypedFormControl('0'),
+      OpenDate: new UntypedFormControl(''),
+      MemberNo: new UntypedFormControl(''),
+      AmountTypeId: new UntypedFormControl('0'),
+      OrderByOldAccNo: new UntypedFormControl(false),
+      AccountNo: new UntypedFormControl(''),
+      SelectedAccountNo: new UntypedFormControl('0'),
+      TrnAmount: new UntypedFormControl(''),
+      TransactionId: new UntypedFormControl(''),
+      GLCode: new UntypedFormControl(''),
+      DCCode: new UntypedFormControl(''),
+      Deduct: new UntypedFormControl(''),
+      VoucherNo: new UntypedFormControl(''),
+      TrnDescription: new UntypedFormControl(''),
     });
   }
   public onRefresh() {

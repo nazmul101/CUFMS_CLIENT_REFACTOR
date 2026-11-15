@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { FormControl, FormGroup } from '@angular/forms';
+import { UntypedFormControl, UntypedFormGroup } from '@angular/forms';
 import { NgxSpinnerService } from 'ngx-spinner';
 import { first } from 'rxjs/operators';
 import {
@@ -20,7 +20,7 @@ export class ThanaCodeMaintenanceComponent implements OnInit {
   thanaList = [];
   viewTableData = [];
   submitButtonText: string = 'Submit';
-  ThanaCodeForm: FormGroup;
+  ThanaCodeForm: UntypedFormGroup;
   selectedCode: any = null;
 
   constructor(
@@ -34,20 +34,20 @@ export class ThanaCodeMaintenanceComponent implements OnInit {
   }
 
   private initializeForm() {
-    this.ThanaCodeForm = new FormGroup({
-      DivisionCode: new FormControl(''),
-      DivisionDescription: new FormControl('0'),
-      DistrictCode: new FormControl(''),
-      DistDescription: new FormControl('0'),
-      UpzilaCode: new FormControl(''),
-      UpzilaDist: new FormControl('0'),
-      ThanaCode: new FormControl('0'),
-      ThanaDescription: new FormControl(''),
-      ThanaDescriptionBang: new FormControl(''),
-      DivisionOrgCode: new FormControl(''),
-      DistrictOrgCode: new FormControl(''),
-      UpzilaOrgCode: new FormControl(''),
-      ThanaOrgCode: new FormControl(''),
+    this.ThanaCodeForm = new UntypedFormGroup({
+      DivisionCode: new UntypedFormControl(''),
+      DivisionDescription: new UntypedFormControl('0'),
+      DistrictCode: new UntypedFormControl(''),
+      DistDescription: new UntypedFormControl('0'),
+      UpzilaCode: new UntypedFormControl(''),
+      UpzilaDist: new UntypedFormControl('0'),
+      ThanaCode: new UntypedFormControl('0'),
+      ThanaDescription: new UntypedFormControl(''),
+      ThanaDescriptionBang: new UntypedFormControl(''),
+      DivisionOrgCode: new UntypedFormControl(''),
+      DistrictOrgCode: new UntypedFormControl(''),
+      UpzilaOrgCode: new UntypedFormControl(''),
+      ThanaOrgCode: new UntypedFormControl(''),
     });
   }
   // Get All Division  Code Data

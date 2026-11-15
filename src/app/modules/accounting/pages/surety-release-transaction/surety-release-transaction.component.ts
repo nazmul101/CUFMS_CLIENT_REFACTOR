@@ -1,6 +1,6 @@
 import { DatePipe } from '@angular/common';
 import { Component, OnInit } from '@angular/core';
-import { FormGroup, FormControl } from '@angular/forms';
+import { UntypedFormGroup, UntypedFormControl } from '@angular/forms';
 import { Router } from '@angular/router';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { NgxSpinnerService } from 'ngx-spinner';
@@ -17,7 +17,7 @@ export class SuretyReleaseTransactionComponent implements OnInit {
   CtrlPrmAutoVchFlag: boolean;
   CtrlPrmCSAutoVchCtrl: string;
   CashCode: number;
-  suretyReleaseForm: FormGroup;
+  suretyReleaseForm: UntypedFormGroup;
   suretyMemberName: string;
   loanMemberName: string;
   tempCheck: number = -1;
@@ -53,28 +53,28 @@ export class SuretyReleaseTransactionComponent implements OnInit {
   }
 
   initializeForm() {
-    this.suretyReleaseForm = new FormGroup({
-      SuretyMemberNo: new FormControl(''),
-      LoanMemberNo: new FormControl(''),
-      LoanApplicationNo: new FormControl(''),
-      AccountNo: new FormControl(''),
-      OutstadingBalance: new FormControl(''),
-      SanctionAmount: new FormControl(''),
-      NoOfDefaulter: new FormControl(''),
-      InterestAmount: new FormControl(''),
-      LastPaymentDate: new FormControl(''),
-      InterestRate: new FormControl(''),
-      PenaltyAmount: new FormControl(''),
-      TotalGuaranteeAmount: new FormControl(''),
-      PenalInterestRate: new FormControl(''),
-      TotalOutstandingAmount: new FormControl(''),
-      GuarantorAmount: new FormControl(''),
-      CorrespondingAccountNo: new FormControl(''),
-      CorrespondingBalance: new FormControl(''),
-      DebitTransactionAmount: new FormControl(''),
-      InputVoucherNo: new FormControl(''),
-      SuretyMemType: new FormControl(''),
-      LoanMemType: new FormControl(''),
+    this.suretyReleaseForm = new UntypedFormGroup({
+      SuretyMemberNo: new UntypedFormControl(''),
+      LoanMemberNo: new UntypedFormControl(''),
+      LoanApplicationNo: new UntypedFormControl(''),
+      AccountNo: new UntypedFormControl(''),
+      OutstadingBalance: new UntypedFormControl(''),
+      SanctionAmount: new UntypedFormControl(''),
+      NoOfDefaulter: new UntypedFormControl(''),
+      InterestAmount: new UntypedFormControl(''),
+      LastPaymentDate: new UntypedFormControl(''),
+      InterestRate: new UntypedFormControl(''),
+      PenaltyAmount: new UntypedFormControl(''),
+      TotalGuaranteeAmount: new UntypedFormControl(''),
+      PenalInterestRate: new UntypedFormControl(''),
+      TotalOutstandingAmount: new UntypedFormControl(''),
+      GuarantorAmount: new UntypedFormControl(''),
+      CorrespondingAccountNo: new UntypedFormControl(''),
+      CorrespondingBalance: new UntypedFormControl(''),
+      DebitTransactionAmount: new UntypedFormControl(''),
+      InputVoucherNo: new UntypedFormControl(''),
+      SuretyMemType: new UntypedFormControl(''),
+      LoanMemType: new UntypedFormControl(''),
     });
     this.pageLoad();
   }

@@ -1,6 +1,6 @@
 import { select } from '@ngrx/store';
 import { Component, OnInit } from '@angular/core';
-import { FormGroup } from '@angular/forms';
+import { UntypedFormGroup } from '@angular/forms';
 import { NgxSpinnerService } from 'ngx-spinner';
 import { first } from 'rxjs/operators';
 import { AccountingService } from '../../services/accounting.service';
@@ -12,7 +12,7 @@ import { ToastrService } from 'ngx-toastr';
   styleUrls: ['./booth-gl-code-control-maintenance.component.css'],
 })
 export class BoothGlCodeControlMaintenanceComponent implements OnInit {
-  boothGlCodeForm: FormGroup;
+  boothGlCodeForm: UntypedFormGroup;
   dataList = [];
   selectedList = [];
   constructor(
@@ -28,7 +28,7 @@ export class BoothGlCodeControlMaintenanceComponent implements OnInit {
   }
 
   private initializeForm() {
-    this.boothGlCodeForm = new FormGroup({});
+    this.boothGlCodeForm = new UntypedFormGroup({});
   }
 
   changeCheck(num: any) {

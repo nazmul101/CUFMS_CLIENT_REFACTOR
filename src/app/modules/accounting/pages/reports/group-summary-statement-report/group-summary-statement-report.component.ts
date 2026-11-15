@@ -10,7 +10,7 @@ import {
   ReportKeyValue,
 } from 'src/app/Models/report-common.model';
 import { ReportEnum } from 'src/app/enums/report-enum';
-import { FormGroup, FormControl } from '@angular/forms';
+import { UntypedFormGroup, UntypedFormControl } from '@angular/forms';
 import { LoanReceivedReportService } from 'src/app/services/loanreceived-report.service';
 import { LoanReceivedReportInputHelp } from 'src/app/Models/loanreceived-report.model';
 import { ToastrService } from 'ngx-toastr';
@@ -44,7 +44,7 @@ export class GroupSummaryStatementReportComponent implements OnInit, OnDestroy {
   memType: number;
   accTypeData: IdDescription[] = [];
 
-  GroupSummaryStatementForm: FormGroup;
+  GroupSummaryStatementForm: UntypedFormGroup;
   constructor(
     private spinner: NgxSpinnerService,
     private sanitizer: DomSanitizer,
@@ -102,16 +102,16 @@ export class GroupSummaryStatementReportComponent implements OnInit, OnDestroy {
   private initializeForm() {
     this.MemberDetailsList = null;
 
-    this.GroupSummaryStatementForm = new FormGroup({
-      IsOldMem: new FormControl(false),
-      OldAcNo: new FormControl(''),
+    this.GroupSummaryStatementForm = new UntypedFormGroup({
+      IsOldMem: new UntypedFormControl(false),
+      OldAcNo: new UntypedFormControl(''),
       //IssueFromDate: new FormControl(''),
       // IssueToDate: new FormControl(''),
-      MemNo: new FormControl(''),
-      MemName: new FormControl(''),
-      AccStatus: new FormControl('1'),
-      AccType: new FormControl('0'),
-      AccTypeCode: new FormControl('0'),
+      MemNo: new UntypedFormControl(''),
+      MemName: new UntypedFormControl(''),
+      AccStatus: new UntypedFormControl('1'),
+      AccType: new UntypedFormControl('0'),
+      AccTypeCode: new UntypedFormControl('0'),
       // IsActiveAcc: new FormControl(true),
       // rbAccount: new FormControl('1'),
     });

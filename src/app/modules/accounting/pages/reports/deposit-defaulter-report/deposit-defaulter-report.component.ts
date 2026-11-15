@@ -19,7 +19,7 @@ import {
   ReportCommonModel,
   ReportKeyValue,
 } from 'src/app/Models/report-common.model';
-import { FormGroup, FormControl } from '@angular/forms';
+import { UntypedFormGroup, UntypedFormControl } from '@angular/forms';
 import { LoanReceivedReportService } from 'src/app/services/loanreceived-report.service';
 import {
   LoanReceivedReportInputHelp,
@@ -52,7 +52,7 @@ export class DepositDefaulterReportComponent implements OnInit {
   isCollectorDisable: boolean = true;
   isGroupDisable: boolean = true;
   chbForGenderDisable: boolean = true;
-  DepositDefaultForm: FormGroup;
+  DepositDefaultForm: UntypedFormGroup;
   showGrid1: boolean = false;
   showGrid2: boolean = false;
   Grid1DataList = [];
@@ -121,20 +121,20 @@ export class DepositDefaulterReportComponent implements OnInit {
   }
 
   private initializeForm() {
-    this.DepositDefaultForm = new FormGroup({
-      AccNameInput: new FormControl(''),
-      AccountDdl: new FormControl('0'),
-      CollectorChb: new FormControl('0'),
-      CollectorCodeInput: new FormControl(''),
-      CollectorCodeDdl: new FormControl('0'),
-      GroupChb: new FormControl('0'),
-      GroupNameInput: new FormControl(''),
-      AllGroupDdl: new FormControl('0'),
-      LoanInfoRb: new FormControl('0'),
-      DefaulterInputFrom: new FormControl(''),
-      DefaulterInputTo: new FormControl(''),
-      MonthDdl: new FormControl('0'),
-      YearDdl: new FormControl('0'),
+    this.DepositDefaultForm = new UntypedFormGroup({
+      AccNameInput: new UntypedFormControl(''),
+      AccountDdl: new UntypedFormControl('0'),
+      CollectorChb: new UntypedFormControl('0'),
+      CollectorCodeInput: new UntypedFormControl(''),
+      CollectorCodeDdl: new UntypedFormControl('0'),
+      GroupChb: new UntypedFormControl('0'),
+      GroupNameInput: new UntypedFormControl(''),
+      AllGroupDdl: new UntypedFormControl('0'),
+      LoanInfoRb: new UntypedFormControl('0'),
+      DefaulterInputFrom: new UntypedFormControl(''),
+      DefaulterInputTo: new UntypedFormControl(''),
+      MonthDdl: new UntypedFormControl('0'),
+      YearDdl: new UntypedFormControl('0'),
     });
 
     this.getInputHelpData();

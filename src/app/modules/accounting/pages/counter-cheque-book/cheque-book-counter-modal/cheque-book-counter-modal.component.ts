@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { FormControl, FormGroup } from '@angular/forms';
+import { UntypedFormControl, UntypedFormGroup } from '@angular/forms';
 import { NgxSpinnerService } from 'ngx-spinner';
 import { Subject } from 'rxjs';
 import { first, takeUntil } from 'rxjs/operators';
@@ -20,7 +20,7 @@ import { IApplicationCommonModel } from 'src/app/Models/Common.model';
 })
 export class ChequeBookCounterModalComponent implements OnInit {
   module: string = '1';
-  ChequeBookIssueForm: FormGroup;
+  ChequeBookIssueForm: UntypedFormGroup;
   dataList = [];
   memInfoList = [];
   AccNo: CheckBookModel[] = [];
@@ -95,12 +95,12 @@ export class ChequeBookCounterModalComponent implements OnInit {
   }
 
   private initializeForm() {
-    this.ChequeBookIssueForm = new FormGroup({
-      ChkPre: new FormControl(''),
-      NoOfPages: new FormControl(''),
-      BeginNo: new FormControl(''),
-      EndNo: new FormControl(''),
-      IssuDt: new FormControl(''),
+    this.ChequeBookIssueForm = new UntypedFormGroup({
+      ChkPre: new UntypedFormControl(''),
+      NoOfPages: new UntypedFormControl(''),
+      BeginNo: new UntypedFormControl(''),
+      EndNo: new UntypedFormControl(''),
+      IssuDt: new UntypedFormControl(''),
     });
   }
 

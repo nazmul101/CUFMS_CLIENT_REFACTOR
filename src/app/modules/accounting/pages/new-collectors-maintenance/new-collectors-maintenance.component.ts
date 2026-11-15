@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { FormControl, FormGroup } from '@angular/forms';
+import { UntypedFormControl, UntypedFormGroup } from '@angular/forms';
 import { Router } from '@angular/router';
 import { NgxSpinnerService } from 'ngx-spinner';
 import { ToastrService } from 'ngx-toastr';
@@ -25,7 +25,7 @@ export class NewCollectorsMaintenanceComponent implements OnInit {
   allInfo: CollectorsModel;
   selectedCode: any;
   submitButtonText: string = 'Submit';
-  CollectorsCodeForm: FormGroup;
+  CollectorsCodeForm: UntypedFormGroup;
   displayTabularData: boolean = false;
   constructor(
     private accountingService: AccountingService,
@@ -60,22 +60,22 @@ export class NewCollectorsMaintenanceComponent implements OnInit {
   }
 
   private initializeForm() {
-    this.CollectorsCodeForm = new FormGroup({
-      CollectorNo: new FormControl(''),
-      Collectordesc: new FormControl('0'),
-      CollectorName: new FormControl(''),
-      NationalIdNo: new FormControl('0'),
-      AddressL1: new FormControl(''),
-      AddressL2: new FormControl(''),
-      AddressL3: new FormControl(''),
-      Division: new FormControl('0'),
-      District: new FormControl('0'),
-      UpZila: new FormControl('0'),
-      Thana: new FormControl('0'),
-      TelephoneNo: new FormControl('0'),
-      MobileNo: new FormControl('0'),
-      Fax: new FormControl('0'),
-      email: new FormControl(''),
+    this.CollectorsCodeForm = new UntypedFormGroup({
+      CollectorNo: new UntypedFormControl(''),
+      Collectordesc: new UntypedFormControl('0'),
+      CollectorName: new UntypedFormControl(''),
+      NationalIdNo: new UntypedFormControl('0'),
+      AddressL1: new UntypedFormControl(''),
+      AddressL2: new UntypedFormControl(''),
+      AddressL3: new UntypedFormControl(''),
+      Division: new UntypedFormControl('0'),
+      District: new UntypedFormControl('0'),
+      UpZila: new UntypedFormControl('0'),
+      Thana: new UntypedFormControl('0'),
+      TelephoneNo: new UntypedFormControl('0'),
+      MobileNo: new UntypedFormControl('0'),
+      Fax: new UntypedFormControl('0'),
+      email: new UntypedFormControl(''),
     });
   }
 

@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { FormControl, FormGroup } from '@angular/forms';
+import { UntypedFormControl, UntypedFormGroup } from '@angular/forms';
 import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
 import { NgxSpinnerService } from 'ngx-spinner';
 import { ToastrService } from 'ngx-toastr';
@@ -18,7 +18,7 @@ import { EditLoanApplicationService } from '../../../services/edit-loan-applicat
   styleUrls: ['./loan-application-report.component.css'],
 })
 export class LoanApplicationReportComponent implements OnInit {
-  LoanApplicationReportForm: FormGroup;
+  LoanApplicationReportForm: UntypedFormGroup;
   LoanApplicationDate:any;
   LoanApplicationNo:any;
   AccType:any;
@@ -48,8 +48,8 @@ export class LoanApplicationReportComponent implements OnInit {
     this.getAcctype();
   }
   private initializeForm() {
-    this.LoanApplicationReportForm = new FormGroup({
-      loanAppNo: new FormControl(''),
+    this.LoanApplicationReportForm = new UntypedFormGroup({
+      loanAppNo: new UntypedFormControl(''),
     });
   }
 

@@ -1,6 +1,6 @@
 import { DatePipe } from '@angular/common';
 import { Component, OnInit } from '@angular/core';
-import { FormBuilder, FormControl, FormGroup } from '@angular/forms';
+import { UntypedFormBuilder, UntypedFormControl, UntypedFormGroup } from '@angular/forms';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { NgxSpinnerService } from 'ngx-spinner';
 import { ToastrService } from 'ngx-toastr';
@@ -25,7 +25,7 @@ export class AccountEditMaintenanceComponent implements OnInit {
   openDate: string;
   bsValue = new Date();
   maxDate = new Date();
-  accountEditForm: FormGroup;
+  accountEditForm: UntypedFormGroup;
   private destroy$: Subject<void> = new Subject<void>();
   public inputHelpData: AccountOpenInputHelp = new AccountOpenInputHelp();
   public accountViewModel: IAccountOpenViewModel = new IAccountOpenViewModel();
@@ -34,7 +34,7 @@ export class AccountEditMaintenanceComponent implements OnInit {
   showNomiBtn: boolean = false;
   constructor(
     public datepipe: DatePipe,
-    private fb: FormBuilder,
+    private fb: UntypedFormBuilder,
     private toaster: ToastrService,
     private modalService: NgbModal,
     private pService: AccountOpenService,
@@ -55,39 +55,39 @@ export class AccountEditMaintenanceComponent implements OnInit {
 
   private initializeForm() {
     this.accountEditForm = this.fb.group({
-      AccountTypeCode: new FormControl(''),
-      AccountTypeId: new FormControl('0'),
-      MemberNo: new FormControl(''),
-      MemberName: new FormControl(''),
-      AccountNo: new FormControl(''),
-      Status: new FormControl(''),
-      OpenDate: new FormControl(''),
-      AccBalance: new FormControl(''),
-      DepositAmount: new FormControl(''),
-      FixedDeposit: new FormControl(''),
-      Period: new FormControl(''),
-      InterestRate: new FormControl(''),
-      MaturityDate: new FormControl(''),
-      MaturityAmount: new FormControl(''),
-      InterestBenefits: new FormControl(''),
-      WithdrawalAccountTypeId: new FormControl('0'),
-      InterestCalculationId: new FormControl('1'),
-      AutoRenewalId: new FormControl('1'),
-      SpecialInstruction: new FormControl(''),
-      CorrAccountNo: new FormControl(''),
-      CorrAccountTitle: new FormControl(''),
-      IsAutoTransCorrAccount: new FormControl(false),
-      IsContractInt: new FormControl(false),
-      OldAccountNo: new FormControl(''),
-      SmsService: new FormControl('1'),
-      ShareStatusId: new FormControl('0'),
-      OriginalAmount: new FormControl(''),
-      PrincipalAmount: new FormControl(''),
-      AnniversaryDate: new FormControl(''),
-      LastRenewalDate: new FormControl(''),
-      RenewalAmount: new FormControl(''),
-      BenefitsDate: new FormControl(''),
-      NoOfBenefit: new FormControl(''),
+      AccountTypeCode: new UntypedFormControl(''),
+      AccountTypeId: new UntypedFormControl('0'),
+      MemberNo: new UntypedFormControl(''),
+      MemberName: new UntypedFormControl(''),
+      AccountNo: new UntypedFormControl(''),
+      Status: new UntypedFormControl(''),
+      OpenDate: new UntypedFormControl(''),
+      AccBalance: new UntypedFormControl(''),
+      DepositAmount: new UntypedFormControl(''),
+      FixedDeposit: new UntypedFormControl(''),
+      Period: new UntypedFormControl(''),
+      InterestRate: new UntypedFormControl(''),
+      MaturityDate: new UntypedFormControl(''),
+      MaturityAmount: new UntypedFormControl(''),
+      InterestBenefits: new UntypedFormControl(''),
+      WithdrawalAccountTypeId: new UntypedFormControl('0'),
+      InterestCalculationId: new UntypedFormControl('1'),
+      AutoRenewalId: new UntypedFormControl('1'),
+      SpecialInstruction: new UntypedFormControl(''),
+      CorrAccountNo: new UntypedFormControl(''),
+      CorrAccountTitle: new UntypedFormControl(''),
+      IsAutoTransCorrAccount: new UntypedFormControl(false),
+      IsContractInt: new UntypedFormControl(false),
+      OldAccountNo: new UntypedFormControl(''),
+      SmsService: new UntypedFormControl('1'),
+      ShareStatusId: new UntypedFormControl('0'),
+      OriginalAmount: new UntypedFormControl(''),
+      PrincipalAmount: new UntypedFormControl(''),
+      AnniversaryDate: new UntypedFormControl(''),
+      LastRenewalDate: new UntypedFormControl(''),
+      RenewalAmount: new UntypedFormControl(''),
+      BenefitsDate: new UntypedFormControl(''),
+      NoOfBenefit: new UntypedFormControl(''),
     });
   }
 

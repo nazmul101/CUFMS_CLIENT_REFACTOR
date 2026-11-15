@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { FormControl, FormGroup } from '@angular/forms';
+import { UntypedFormControl, UntypedFormGroup } from '@angular/forms';
 import { Router } from '@angular/router';
 import { NgxSpinnerService } from 'ngx-spinner';
 import { ToastrService } from 'ngx-toastr';
@@ -17,7 +17,7 @@ import { ApplicationCommonService } from 'src/app/services/application-common.se
   styleUrls: ['./back-up-process.component.css'],
 })
 export class BackUpProcessComponent implements OnInit {
-  BackUpProcessForm: FormGroup;
+  BackUpProcessForm: UntypedFormGroup;
   toAddress: string;
   commonData: IApplicationCommonModel;
   constructor(
@@ -83,10 +83,10 @@ export class BackUpProcessComponent implements OnInit {
   }
 
   async initializeForm() {
-    this.BackUpProcessForm = new FormGroup({
-      radioButton: new FormControl('0'),
-      ToAddress: new FormControl(''),
-      FromAddress: new FormControl(''),
+    this.BackUpProcessForm = new UntypedFormGroup({
+      radioButton: new UntypedFormControl('0'),
+      ToAddress: new UntypedFormControl(''),
+      FromAddress: new UntypedFormControl(''),
     });
     await this.inputLoadData();
     await this.commondata();

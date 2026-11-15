@@ -1,5 +1,5 @@
 import { Component, OnInit, HostListener } from '@angular/core';
-import { FormControl, FormGroup, Validators } from '@angular/forms';
+import { UntypedFormControl, UntypedFormGroup, Validators } from '@angular/forms';
 import { first } from 'rxjs/operators';
 import { HouseKeepingService } from '../../house-keeping.service';
 import { NgxSpinnerService } from 'ngx-spinner';
@@ -18,8 +18,8 @@ export class TransactionCodeMaintenanceComponent implements OnInit {
   submitButtonState: boolean = false;
   displayTabularData: boolean = false;
   selectedCode: any = null;
-  TransactionCodeForm: FormGroup;
-  AccTypeModeForm: FormGroup;
+  TransactionCodeForm: UntypedFormGroup;
+  AccTypeModeForm: UntypedFormGroup;
   submitOk: boolean = true;
   updateOk: boolean = false;
 
@@ -35,16 +35,16 @@ export class TransactionCodeMaintenanceComponent implements OnInit {
     this.initializeForm();
   }
   private initializeForm() {
-    this.TransactionCodeForm = new FormGroup({
-      TrnCode: new FormControl(''),
-      selectedOptionCode: new FormControl('0'),
-      TrnDescription: new FormControl('', [Validators.required]),
-      AccType: new FormControl(''),
-      AccTypeMode: new FormControl(''),
+    this.TransactionCodeForm = new UntypedFormGroup({
+      TrnCode: new UntypedFormControl(''),
+      selectedOptionCode: new UntypedFormControl('0'),
+      TrnDescription: new UntypedFormControl('', [Validators.required]),
+      AccType: new UntypedFormControl(''),
+      AccTypeMode: new UntypedFormControl(''),
     });
-    this.AccTypeModeForm = new FormGroup({
-      AccTypeCode: new FormControl(''),
-      AccTypeMode: new FormControl(''),
+    this.AccTypeModeForm = new UntypedFormGroup({
+      AccTypeCode: new UntypedFormControl(''),
+      AccTypeMode: new UntypedFormControl(''),
     });
   }
 

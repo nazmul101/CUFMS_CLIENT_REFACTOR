@@ -1,5 +1,5 @@
 import { Component, Input, OnInit, Output, EventEmitter } from '@angular/core';
-import { FormControl, FormGroup, FormGroupDirective } from '@angular/forms';
+import { UntypedFormControl, UntypedFormGroup, FormGroupDirective } from '@angular/forms';
 import { NgxSpinnerService } from 'ngx-spinner';
 import { ToastrService } from 'ngx-toastr';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
@@ -15,10 +15,10 @@ import { NewLoanApplicationService } from '../../../services/loan-application.se
 export class LoanPropertyGuarantorComponent implements OnInit {
   @Output() callParentFunction:EventEmitter<any> = new EventEmitter<any>();
   @Input() formGroupName: string;
-  propertyGuarantorInfoForm: FormGroup;
+  propertyGuarantorInfoForm: UntypedFormGroup;
   public totalProperty:number = 0;
   public dataList:PropertyGuarantorDetailsModel[] = [];
-  parentForm:FormGroup;
+  parentForm:UntypedFormGroup;
 
   constructor(private rootFormGroup: FormGroupDirective,
     private applicationService: LoanApplicationService,
@@ -28,13 +28,13 @@ export class LoanPropertyGuarantorComponent implements OnInit {
     private newLoanApplicationService: NewLoanApplicationService) { }
 
   ngOnInit(): void {
-    this.parentForm = this.rootFormGroup.control.get(this.formGroupName) as FormGroup;
-    this.propertyGuarantorInfoForm = new FormGroup({
-      SerialNo: new FormControl(''),
-      NameOfProperty: new FormControl(''),
-      FileNo: new FormControl(''),
-      Description: new FormControl(''),
-      Amount: new FormControl(''),
+    this.parentForm = this.rootFormGroup.control.get(this.formGroupName) as UntypedFormGroup;
+    this.propertyGuarantorInfoForm = new UntypedFormGroup({
+      SerialNo: new UntypedFormControl(''),
+      NameOfProperty: new UntypedFormControl(''),
+      FileNo: new UntypedFormControl(''),
+      Description: new UntypedFormControl(''),
+      Amount: new UntypedFormControl(''),
     });
   }
 

@@ -1,9 +1,9 @@
 import { Component, OnDestroy, OnInit } from '@angular/core';
 import {
-  FormArray,
-  FormBuilder,
-  FormControl,
-  FormGroup,
+  UntypedFormArray,
+  UntypedFormBuilder,
+  UntypedFormControl,
+  UntypedFormGroup,
   Validators,
 } from '@angular/forms';
 import { select, Store } from '@ngrx/store';
@@ -36,7 +36,7 @@ import {
   styleUrls: ['./transfer-deposit.component.css'],
 })
 export class TransferDepositComponent implements OnInit, OnDestroy {
-  cashDepositForm: FormGroup;
+  cashDepositForm: UntypedFormGroup;
   UserData: UserInfo;
   private destroy$: Subject<void> = new Subject<void>();
   public inputHelpData: TransferDepositInputHelp = new TransferDepositInputHelp();
@@ -44,7 +44,7 @@ export class TransferDepositComponent implements OnInit, OnDestroy {
   public accountViewModel: TransferDepositAccountViewModel;
   public accountDetailsData: ITransferDepositAccountDetails;
   private reportModel: ReportCommonModel = new ReportCommonModel();
-  public DepositedAccountList: FormArray;
+  public DepositedAccountList: UntypedFormArray;
   atyclass1: boolean = false;
   atyclass2: boolean = false;
   atyclass3: boolean = false;
@@ -55,7 +55,7 @@ export class TransferDepositComponent implements OnInit, OnDestroy {
   VoucherNo: any;
 
   constructor(
-    private fb: FormBuilder,
+    private fb: UntypedFormBuilder,
     private toaster: ToastrService,
     private pService: TransferDepositService,
     private spinner: NgxSpinnerService,
@@ -83,15 +83,15 @@ export class TransferDepositComponent implements OnInit, OnDestroy {
 
   private initializeForm() {
     this.cashDepositForm = this.fb.group({
-      AccountTypeCode: new FormControl('', [Validators.required]),
-      AccountTypeId: new FormControl('0'),
-      AccountNo: new FormControl(''),
-      MemberNo: new FormControl('', [Validators.required]),
-      VoucherNo: new FormControl(''),
-      TotalAmount: new FormControl(0),
-      MemType: new FormControl('0'),
-      AccProductGLCode: new FormControl('0'),
-      AccTypeClass: new FormControl('0'),
+      AccountTypeCode: new UntypedFormControl('', [Validators.required]),
+      AccountTypeId: new UntypedFormControl('0'),
+      AccountNo: new UntypedFormControl(''),
+      MemberNo: new UntypedFormControl('', [Validators.required]),
+      VoucherNo: new UntypedFormControl(''),
+      TotalAmount: new UntypedFormControl(0),
+      MemType: new UntypedFormControl('0'),
+      AccProductGLCode: new UntypedFormControl('0'),
+      AccTypeClass: new UntypedFormControl('0'),
       DepositedAccountList: this.fb.array([]),
     });
   }
@@ -305,7 +305,7 @@ export class TransferDepositComponent implements OnInit, OnDestroy {
       });
   }
 
-  onAmountChange(i: number, x: FormGroup): void {
+  onAmountChange(i: number, x: UntypedFormGroup): void {
     var item = x.value as ITransferDepositTransactionModel;
     this.detailsData.DepositTransactions[i].Selected = true;
     this.detailsData.DepositTransactions[i].TrnAmount = item.TrnAmount;
@@ -327,7 +327,7 @@ export class TransferDepositComponent implements OnInit, OnDestroy {
       });
   }
 
-  onAmountEnterEvent(e: KeyboardEvent, i: number, x: FormGroup): void {
+  onAmountEnterEvent(e: KeyboardEvent, i: number, x: UntypedFormGroup): void {
     if (e.keyCode != 13) return;
     var item = x.value as ITransferDepositTransactionModel;
     this.detailsData.DepositTransactions[i].Selected = true;
@@ -357,14 +357,14 @@ export class TransferDepositComponent implements OnInit, OnDestroy {
   public addItem(x: ITransferDepositTransactionModel): void {
     this.DepositedAccountList = this.cashDepositForm.get(
       'DepositedAccountList'
-    ) as FormArray;
+    ) as UntypedFormArray;
     this.DepositedAccountList.push(this.AddToDepositedAccount(x));
   }
 
   public ReloadRepositList(data: ITransferDepositTransactionModel[]): void {
     this.DepositedAccountList = this.cashDepositForm.get(
       'DepositedAccountList'
-    ) as FormArray;
+    ) as UntypedFormArray;
     while (this.DepositedAccountList.length !== 0) {
       this.DepositedAccountList.removeAt(0);
     }
@@ -387,7 +387,7 @@ export class TransferDepositComponent implements OnInit, OnDestroy {
 
   private AddToDepositedAccount(
     x: ITransferDepositTransactionModel
-  ): FormGroup {
+  ): UntypedFormGroup {
     return this.fb.group({
       GLAccNo: [x.GLAccNo],
       GLAccDesc: [x.GLAccDesc],

@@ -1,5 +1,5 @@
 import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
-import { FormGroup, FormGroupDirective, FormControl } from '@angular/forms';
+import { UntypedFormGroup, FormGroupDirective, UntypedFormControl } from '@angular/forms';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { NgxSpinnerService } from 'ngx-spinner';
 import { ToastrService } from 'ngx-toastr';
@@ -17,13 +17,13 @@ import { DepositGuarantorDisplayModel, DepositDisplayModel, DepositGuarantorDeta
 export class EditLoanAccDepositGuarantorComponent implements OnInit {
   @Output() callParentFunction:EventEmitter<any> = new EventEmitter<any>();
   @Input() formGroupName: string;
-  depositGuarantorInfoForm: FormGroup;
+  depositGuarantorInfoForm: UntypedFormGroup;
   public dataList:DepositGuarantorDisplayModel[] = [];
   public totalLien:number = 0;
   public depositAccountDetails:DepositDisplayModel[] = [];
   public depositGuarantorDetails: DepositGuarantorDetailsModel = new DepositGuarantorDetailsModel();
   private destroy$: Subject<void> = new Subject<void>();
-  parentForm: FormGroup;
+  parentForm: UntypedFormGroup;
   public depositData = [];
   constructor(
     private rootFormGroup: FormGroupDirective,
@@ -38,19 +38,19 @@ export class EditLoanAccDepositGuarantorComponent implements OnInit {
   ngOnInit(): void {
     this.applicationService.currentDeposit.subscribe(data=> this.dataList = data);
     this.applicationService.currentTotalDeposit.subscribe(data=> this.totalLien = data);
-    this.parentForm = this.rootFormGroup.control.get(this.formGroupName) as FormGroup;
+    this.parentForm = this.rootFormGroup.control.get(this.formGroupName) as UntypedFormGroup;
     this.parentForm.controls['DataDepositList'].setValue(this.dataList);
     this.parentForm.controls['TotalDepositGuarantorAmount'].setValue(this.totalLien);
-    this.depositGuarantorInfoForm = new FormGroup({
-      MemberNo: new FormControl(''),
-      MemberName: new FormControl(''),
-      AccountType: new FormControl(''),
-      AccountNo: new FormControl(''),
-      AccountTypeDescription: new FormControl(''),
-      LienAmount: new FormControl(''),
-      TotalLienAmount: new FormControl(''),
-      LedgerBalance: new FormControl(''),
-      MemberType: new FormControl(''),
+    this.depositGuarantorInfoForm = new UntypedFormGroup({
+      MemberNo: new UntypedFormControl(''),
+      MemberName: new UntypedFormControl(''),
+      AccountType: new UntypedFormControl(''),
+      AccountNo: new UntypedFormControl(''),
+      AccountTypeDescription: new UntypedFormControl(''),
+      LienAmount: new UntypedFormControl(''),
+      TotalLienAmount: new UntypedFormControl(''),
+      LedgerBalance: new UntypedFormControl(''),
+      MemberType: new UntypedFormControl(''),
     });
   }
 

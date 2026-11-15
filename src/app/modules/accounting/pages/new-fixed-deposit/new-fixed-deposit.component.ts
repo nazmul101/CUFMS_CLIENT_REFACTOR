@@ -1,9 +1,9 @@
 import { Component, OnDestroy, OnInit } from '@angular/core';
 import {
-  FormArray,
-  FormBuilder,
-  FormControl,
-  FormGroup,
+  UntypedFormArray,
+  UntypedFormBuilder,
+  UntypedFormControl,
+  UntypedFormGroup,
   Validators,
 } from '@angular/forms';
 import { Subject } from 'rxjs';
@@ -38,14 +38,14 @@ import { YeGeneralJournalTransactionService } from 'src/app/services/ye-general-
   styleUrls: ['./new-fixed-deposit.component.css'],
 })
 export class NewFixedDepositComponent implements OnInit, OnDestroy {
-  fixedDepositForm: FormGroup;
+  fixedDepositForm: UntypedFormGroup;
   UserData: UserInfo;
   private destroy$: Subject<void> = new Subject<void>();
   public inputHelpData: FixedDepositInputHelp = new FixedDepositInputHelp();
   public detailsData: FixedDepositDataModel = new FixedDepositDataModel();
   public accountViewModel: FixedDepositAccountViewModel;
   public accountDetailsData: IFixedDepositAccountDetails;
-  public DepositedAccountList: FormArray;
+  public DepositedAccountList: UntypedFormArray;
   private reportModel: ReportCommonModel = new ReportCommonModel();
   displayIFrame = false;
   PrintFlag: any;
@@ -53,7 +53,7 @@ export class NewFixedDepositComponent implements OnInit, OnDestroy {
   VoucherNo: any;
   constructor(
     private yeGeneralJournalTrnService: YeGeneralJournalTransactionService,
-    private fb: FormBuilder,
+    private fb: UntypedFormBuilder,
     private toaster: ToastrService,
     private pService: FixedDepositService,
     private spinner: NgxSpinnerService,
@@ -84,20 +84,20 @@ export class NewFixedDepositComponent implements OnInit, OnDestroy {
 
   private initializeForm() {
     this.fixedDepositForm = this.fb.group({
-      AccountTypeCode: new FormControl('', [Validators.required]),
-      AccountTypeId: new FormControl('0'),
-      AccountNo: new FormControl(''),
-      MemberNo: new FormControl('', [Validators.required]),
-      VoucherNo: new FormControl(''),
-      BankChequeNo: new FormControl(),
-      BankCode: new FormControl(''),
-      BankId: new FormControl('0'),
-      TransactionTypeCode: new FormControl(''),
-      TransactionTypeId: new FormControl('0'),
-      TotalAmount: new FormControl(0),
-      MemType: new FormControl('0'),
-      AccTypeClass: new FormControl('0'),
-      AccProductGLCode: new FormControl('0'),
+      AccountTypeCode: new UntypedFormControl('', [Validators.required]),
+      AccountTypeId: new UntypedFormControl('0'),
+      AccountNo: new UntypedFormControl(''),
+      MemberNo: new UntypedFormControl('', [Validators.required]),
+      VoucherNo: new UntypedFormControl(''),
+      BankChequeNo: new UntypedFormControl(),
+      BankCode: new UntypedFormControl(''),
+      BankId: new UntypedFormControl('0'),
+      TransactionTypeCode: new UntypedFormControl(''),
+      TransactionTypeId: new UntypedFormControl('0'),
+      TotalAmount: new UntypedFormControl(0),
+      MemType: new UntypedFormControl('0'),
+      AccTypeClass: new UntypedFormControl('0'),
+      AccProductGLCode: new UntypedFormControl('0'),
       DepositedAccountList: this.fb.array([]),
     });
   }
@@ -299,14 +299,14 @@ export class NewFixedDepositComponent implements OnInit, OnDestroy {
   public addItem(x: IFixedDepositTransactionModel): void {
     this.DepositedAccountList = this.fixedDepositForm.get(
       'DepositedAccountList'
-    ) as FormArray;
+    ) as UntypedFormArray;
     this.DepositedAccountList.push(this.AddToDepositedAccount(x));
   }
 
   public ReloadRepositList(data: IFixedDepositTransactionModel[]): void {
     this.DepositedAccountList = this.fixedDepositForm.get(
       'DepositedAccountList'
-    ) as FormArray;
+    ) as UntypedFormArray;
     while (this.DepositedAccountList.length !== 0) {
       this.DepositedAccountList.removeAt(0);
     }
@@ -327,7 +327,7 @@ export class NewFixedDepositComponent implements OnInit, OnDestroy {
     );
   }
 
-  private AddToDepositedAccount(x: IFixedDepositTransactionModel): FormGroup {
+  private AddToDepositedAccount(x: IFixedDepositTransactionModel): UntypedFormGroup {
     return this.fb.group({
       GLAccNo: [x.GLAccNo],
       GLAccDesc: [x.GLAccDesc],
@@ -338,7 +338,7 @@ export class NewFixedDepositComponent implements OnInit, OnDestroy {
     });
   }
 
-  onAmountChange(i: number, x: FormGroup): void {
+  onAmountChange(i: number, x: UntypedFormGroup): void {
     var fValue = this.getFormValue() as FixedDepositCreateModel;
     fValue.AccountDetails = this.accountDetailsData;
     var item = x.value as IFixedDepositTransactionModel;
@@ -374,14 +374,14 @@ export class NewFixedDepositComponent implements OnInit, OnDestroy {
         }
       });
   }
-  onEnterGlAccNoHandler(e: KeyboardEvent, i: number, x: FormGroup) {
+  onEnterGlAccNoHandler(e: KeyboardEvent, i: number, x: UntypedFormGroup) {
     if (e.keyCode != 13) return;
     if (x.value.GLAccNo != '') {
     } else {
       setTimeout(() => document.getElementById('update').focus(), 100);
     }
   }
-  onEnterTrnAmountHandler(e: KeyboardEvent, i: number, x: FormGroup) {
+  onEnterTrnAmountHandler(e: KeyboardEvent, i: number, x: UntypedFormGroup) {
     if (e.keyCode != 13) return;
     var fValue = this.getFormValue();
 
@@ -436,7 +436,7 @@ export class NewFixedDepositComponent implements OnInit, OnDestroy {
   //       }
   //     );
   // }
-  GlAccNoChangeHandler(event: any, i: number, item: FormGroup) {
+  GlAccNoChangeHandler(event: any, i: number, item: UntypedFormGroup) {
     if (!event.target.value) return;
     var fValue = this.getFormValue();
     var item2 = item.value as IFixedDepositTransactionModel;
@@ -468,7 +468,7 @@ export class NewFixedDepositComponent implements OnInit, OnDestroy {
         }
       );
   }
-  UpdateBlankRow(x: FormGroup, i: number): void {
+  UpdateBlankRow(x: UntypedFormGroup, i: number): void {
     var fValue = this.getFormValue();
     var item = x.value as IFixedDepositTransactionModel;
     fValue.MemRegNo = this.detailsData.MemRegNo;

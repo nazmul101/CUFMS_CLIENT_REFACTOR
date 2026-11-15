@@ -9,7 +9,7 @@ import {
   ReportCommonModel,
   ReportKeyValue,
 } from 'src/app/Models/report-common.model';
-import { FormControl, FormGroup } from '@angular/forms';
+import { UntypedFormControl, UntypedFormGroup } from '@angular/forms';
 import { CoaReportInputHelp } from 'src/app/Models/coa-report.model';
 import { CoaReportService } from 'src/app/services/coa-report.service';
 import { IdDescription } from 'src/app/interfaces/id-description';
@@ -24,7 +24,7 @@ export class ChartOfAccountReportComponent implements OnInit, OnDestroy {
   displayIFrame = false;
   private reportModel: ReportCommonModel = new ReportCommonModel();
   private destroy$: Subject<void> = new Subject<void>();
-  coaReportForm: FormGroup;
+  coaReportForm: UntypedFormGroup;
   public inputHelpData: CoaReportInputHelp = new CoaReportInputHelp();
   selectedValue: any;
 
@@ -67,15 +67,15 @@ export class ChartOfAccountReportComponent implements OnInit, OnDestroy {
     this.chbIsAllSubHeaderStatus = true;
     this.IsSubHeaderDisabled = true;
 
-    this.coaReportForm = new FormGroup({
-      IsAllHeader: new FormControl('true'),
-      IsAllMainHeader: new FormControl('true'),
-      IsAllSubHeader: new FormControl('true'),
-      HeadId: new FormControl('0'),
-      MainHeadId: new FormControl('0'),
-      SubHeadId: new FormControl('0'),
-      BankAccountType: new FormControl('0'),
-      rbLanguage: new FormControl('0'),
+    this.coaReportForm = new UntypedFormGroup({
+      IsAllHeader: new UntypedFormControl('true'),
+      IsAllMainHeader: new UntypedFormControl('true'),
+      IsAllSubHeader: new UntypedFormControl('true'),
+      HeadId: new UntypedFormControl('0'),
+      MainHeadId: new UntypedFormControl('0'),
+      SubHeadId: new UntypedFormControl('0'),
+      BankAccountType: new UntypedFormControl('0'),
+      rbLanguage: new UntypedFormControl('0'),
     });
   }
 

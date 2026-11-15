@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { FormControl, FormGroup } from '@angular/forms';
+import { UntypedFormControl, UntypedFormGroup } from '@angular/forms';
 import { ToastrService } from 'ngx-toastr';
 import { first } from 'rxjs/operators';
 import { MemberTransferService } from '../../../services/member-transfer.service';
@@ -11,7 +11,7 @@ import { MemberTransferService } from '../../../services/member-transfer.service
 })
 export class MemberTransferComponent implements OnInit {
 
-  memberTransferForm: FormGroup;
+  memberTransferForm: UntypedFormGroup;
   toMemTitle: string;
   btnProcess: boolean = false;
   transferMode: string;
@@ -28,8 +28,8 @@ export class MemberTransferComponent implements OnInit {
   }
 
   initializeForm(){
-    this.memberTransferForm = new FormGroup({
-      MemberNo: new FormControl(""),
+    this.memberTransferForm = new UntypedFormGroup({
+      MemberNo: new UntypedFormControl(""),
     });
   }
 

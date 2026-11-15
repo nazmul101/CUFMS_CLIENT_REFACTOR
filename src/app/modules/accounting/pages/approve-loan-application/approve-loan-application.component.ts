@@ -1,6 +1,6 @@
 import { DatePipe } from '@angular/common';
 import { Component, OnInit } from '@angular/core';
-import { FormControl, FormGroup } from '@angular/forms';
+import { UntypedFormControl, UntypedFormGroup } from '@angular/forms';
 import { NgxSpinnerService } from 'ngx-spinner';
 import { ToastrService } from 'ngx-toastr';
 import { first } from 'rxjs/operators';
@@ -35,7 +35,7 @@ import { IdDescription } from 'src/app/interfaces/id-description';
   styleUrls: ['./approve-loan-application.component.css'],
 })
 export class ApproveLoanApplicationComponent implements OnInit {
-  memberVerifyForm: FormGroup;
+  memberVerifyForm: UntypedFormGroup;
   dataList: MemberVerifyCode[] = [];
   RdataList: MemberRejectedCode[] = [];
   applicationList = [];
@@ -85,23 +85,23 @@ export class ApproveLoanApplicationComponent implements OnInit {
     this.displayVerifyData = false;
   }
   private initializeForm() {
-    this.memberVerifyForm = new FormGroup({
-      selectedVerifyCode: new FormControl('0'),
-      selectedRejectCode: new FormControl('0'),
-      stepOfLoan: new FormControl(''),
-      previousPerformence: new FormControl(''),
-      totalDeposit: new FormControl(''),
-      verifyAmount: new FormControl(''),
-      noOfInstallment: new FormControl(''),
-      installmentAmount: new FormControl(''),
-      lastInstallmentAmount: new FormControl(''),
-      description: new FormControl(''),
-      applicationNo: new FormControl(''),
-      accountType: new FormControl(''),
-      firstInstallmentDate: new FormControl(''),
-      secondInstallmentDate: new FormControl(''),
-      memberType: new FormControl(''),
-      memberNo: new FormControl(''),
+    this.memberVerifyForm = new UntypedFormGroup({
+      selectedVerifyCode: new UntypedFormControl('0'),
+      selectedRejectCode: new UntypedFormControl('0'),
+      stepOfLoan: new UntypedFormControl(''),
+      previousPerformence: new UntypedFormControl(''),
+      totalDeposit: new UntypedFormControl(''),
+      verifyAmount: new UntypedFormControl(''),
+      noOfInstallment: new UntypedFormControl(''),
+      installmentAmount: new UntypedFormControl(''),
+      lastInstallmentAmount: new UntypedFormControl(''),
+      description: new UntypedFormControl(''),
+      applicationNo: new UntypedFormControl(''),
+      accountType: new UntypedFormControl(''),
+      firstInstallmentDate: new UntypedFormControl(''),
+      secondInstallmentDate: new UntypedFormControl(''),
+      memberType: new UntypedFormControl(''),
+      memberNo: new UntypedFormControl(''),
     });
   }
 

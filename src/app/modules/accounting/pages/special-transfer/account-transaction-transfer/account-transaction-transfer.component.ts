@@ -1,6 +1,6 @@
 import { DatePipe } from '@angular/common';
 import { Component, OnInit } from '@angular/core';
-import { FormControl, FormGroup, Validators } from '@angular/forms';
+import { UntypedFormControl, UntypedFormGroup, Validators } from '@angular/forms';
 import { NgxSpinnerService } from 'ngx-spinner';
 import { ToastrService } from 'ngx-toastr';
 import { first } from 'rxjs/operators';
@@ -14,7 +14,7 @@ import { EditLoanAccountService } from 'src/app/services/edit-loan-account.servi
   styleUrls: ['./account-transaction-transfer.component.css'],
 })
 export class AccountTransactionTransferComponent implements OnInit {
-  accountTransferTrnForm: FormGroup;
+  accountTransferTrnForm: UntypedFormGroup;
   processDate: string;
   fromMemNoName: string;
   toMemNoName: string;
@@ -43,15 +43,15 @@ export class AccountTransactionTransferComponent implements OnInit {
   }
 
   initializeForm() {
-    this.accountTransferTrnForm = new FormGroup({
-      TransactionDate: new FormControl(''),
-      VoucherNo: new FormControl('', [Validators.required]),
-      MemberNoFrom: new FormControl('', [Validators.required]),
-      AccountTypeFrom: new FormControl(''),
-      AccountNoFrom: new FormControl('0'),
-      MemberNoTo: new FormControl('', [Validators.required]),
-      AccountTypeTo: new FormControl(''),
-      AccountNoTo: new FormControl('0'),
+    this.accountTransferTrnForm = new UntypedFormGroup({
+      TransactionDate: new UntypedFormControl(''),
+      VoucherNo: new UntypedFormControl('', [Validators.required]),
+      MemberNoFrom: new UntypedFormControl('', [Validators.required]),
+      AccountTypeFrom: new UntypedFormControl(''),
+      AccountNoFrom: new UntypedFormControl('0'),
+      MemberNoTo: new UntypedFormControl('', [Validators.required]),
+      AccountTypeTo: new UntypedFormControl(''),
+      AccountNoTo: new UntypedFormControl('0'),
     });
 
     this.appCommonService

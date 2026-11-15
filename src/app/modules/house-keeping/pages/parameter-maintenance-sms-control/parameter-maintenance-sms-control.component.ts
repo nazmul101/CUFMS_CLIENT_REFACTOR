@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { FormControl, FormGroup } from '@angular/forms';
+import { UntypedFormControl, UntypedFormGroup } from '@angular/forms';
 import { Router } from '@angular/router';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { NgxSpinnerService } from 'ngx-spinner';
@@ -16,7 +16,7 @@ import { HouseKeepingService } from '../../house-keeping.service';
 export class ParameterMaintenanceSmsControlComponent implements OnInit {
   dataList: SMSControlGridModel[] = [];
   smsPortNo: string;
-  SMSControlForm: FormGroup;
+  SMSControlForm: UntypedFormGroup;
   constructor(
     private houseKeepingService: HouseKeepingService,
     private spinner: NgxSpinnerService,
@@ -48,9 +48,9 @@ export class ParameterMaintenanceSmsControlComponent implements OnInit {
   }
   initializeForm() {
     var data = this.dataList;
-    this.SMSControlForm = new FormGroup({
-      SMSPortNo: new FormControl(''),
-      SMSControlGrid: new FormControl(),
+    this.SMSControlForm = new UntypedFormGroup({
+      SMSPortNo: new UntypedFormControl(''),
+      SMSControlGrid: new UntypedFormControl(),
     });
   }
   changeCheck(num: any) {

@@ -1,5 +1,5 @@
 import { Component, OnDestroy, OnInit } from '@angular/core';
-import { FormBuilder, FormControl, FormGroup } from '@angular/forms';
+import { UntypedFormBuilder, UntypedFormControl, UntypedFormGroup } from '@angular/forms';
 import { NgxSpinnerService } from 'ngx-spinner';
 import { ToastrService } from 'ngx-toastr';
 import { Subject } from 'rxjs';
@@ -26,7 +26,7 @@ import { YearClosingProcessService } from '../../../services/year-closing-proces
 })
 export class ShareProtectionProcessComponent implements OnInit, OnDestroy {
   public accountTypeList: IdDescription[] = [];
-  setupForm: FormGroup;
+  setupForm: UntypedFormGroup;
   private destroy$: Subject<void> = new Subject<void>();
   public interestDetailsData: InterestParamModel = new InterestParamModel();
   public calculationStatusList: CalculationStatusModel[] = [];
@@ -36,7 +36,7 @@ export class ShareProtectionProcessComponent implements OnInit, OnDestroy {
   constructor(
     private pService: YearClosingProcessService,
     private spinner: NgxSpinnerService,
-    private fb: FormBuilder,
+    private fb: UntypedFormBuilder,
     private toaster: ToastrService,
     private aService: ReportCommonService
   ) {
@@ -51,9 +51,9 @@ export class ShareProtectionProcessComponent implements OnInit, OnDestroy {
 
   private initializeForm() {
     this.setupForm = this.fb.group({
-      AccountTypeCode: new FormControl(''),
-      AccountTypeId: new FormControl(''),
-      VoucherNo: new FormControl(''),
+      AccountTypeCode: new UntypedFormControl(''),
+      AccountTypeId: new UntypedFormControl(''),
+      VoucherNo: new UntypedFormControl(''),
     });
   }
 

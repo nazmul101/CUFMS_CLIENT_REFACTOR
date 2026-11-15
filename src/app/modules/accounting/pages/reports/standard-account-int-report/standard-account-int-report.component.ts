@@ -19,7 +19,7 @@ import {
   ReportCommonModel,
   ReportKeyValue,
 } from 'src/app/Models/report-common.model';
-import { FormGroup, FormControl } from '@angular/forms';
+import { UntypedFormGroup, UntypedFormControl } from '@angular/forms';
 import { LoanReceivedReportService } from 'src/app/services/loanreceived-report.service';
 import {
   LoanReceivedReportInputHelp,
@@ -58,7 +58,7 @@ export class StandardAccountIntReportComponent implements OnInit {
   isCollectorDisable: boolean = true;
   isGroupDisable: boolean = true;
   chbForGenderDisable: boolean = true;
-  StandardAccountIntReportForm: FormGroup;
+  StandardAccountIntReportForm: UntypedFormGroup;
   showGrid1: boolean = false;
   showGrid2: boolean = false;
   Grid1DataList = [];
@@ -136,13 +136,13 @@ export class StandardAccountIntReportComponent implements OnInit {
   }
 
   private initializeForm() {
-    this.StandardAccountIntReportForm = new FormGroup({
-      BranchNameInput: new FormControl(this.UserData?.UserBranchNo),
-      BranchDdl: new FormControl(this.UserData?.UserBranchNo),
-      AccNameInput: new FormControl(''),
-      AccountDdl: new FormControl('0'),
+    this.StandardAccountIntReportForm = new UntypedFormGroup({
+      BranchNameInput: new UntypedFormControl(this.UserData?.UserBranchNo),
+      BranchDdl: new UntypedFormControl(this.UserData?.UserBranchNo),
+      AccNameInput: new UntypedFormControl(''),
+      AccountDdl: new UntypedFormControl('0'),
 
-      PeriodInput: new FormControl(''),
+      PeriodInput: new UntypedFormControl(''),
     });
 
     this.getInputHelpData();

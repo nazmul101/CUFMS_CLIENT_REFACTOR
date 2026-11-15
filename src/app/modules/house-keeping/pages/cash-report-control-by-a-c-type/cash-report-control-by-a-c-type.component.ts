@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { FormGroup } from '@angular/forms';
+import { UntypedFormGroup } from '@angular/forms';
 import { NgxSpinnerService } from 'ngx-spinner';
 import { first } from 'rxjs/operators';
 import { HouseKeepingService } from '../../house-keeping.service';
@@ -10,7 +10,7 @@ import { HouseKeepingService } from '../../house-keeping.service';
   styleUrls: ['./cash-report-control-by-a-c-type.component.css'],
 })
 export class CashReportControlByACTypeComponent implements OnInit {
-  CashReportControlForm: FormGroup;
+  CashReportControlForm: UntypedFormGroup;
   dataList: any;
   indexing:any[] = [1,2,3,4,5,6,7,8,9];
   constructor(
@@ -23,7 +23,7 @@ export class CashReportControlByACTypeComponent implements OnInit {
     this.initializeForm()
 ;  }
   private initializeForm() {
-    this.CashReportControlForm = new FormGroup({
+    this.CashReportControlForm = new UntypedFormGroup({
     });
   }
 

@@ -10,7 +10,7 @@ import {
   ReportKeyValue,
 } from 'src/app/Models/report-common.model';
 import { ReportEnum } from 'src/app/enums/report-enum';
-import { FormGroup, FormControl } from '@angular/forms';
+import { UntypedFormGroup, UntypedFormControl } from '@angular/forms';
 import { LoanReceivedReportService } from 'src/app/services/loanreceived-report.service';
 import { JournalReportService } from 'src/app/services/journal-report.service';
 import {
@@ -61,7 +61,7 @@ export class JournalReportComponent implements OnInit, OnDestroy {
   storefDate: any;
   storetDate: any;
 
-  LoanDisbursementForm: FormGroup;
+  LoanDisbursementForm: UntypedFormGroup;
 
   constructor(
     private spinner: NgxSpinnerService,
@@ -104,43 +104,43 @@ export class JournalReportComponent implements OnInit, OnDestroy {
     this.IsNormalTransactionDisabled = true;
     this.IsVchNoDisabled = true;
 
-    this.LoanDisbursementForm = new FormGroup({
-      IsOldMem: new FormControl(false),
+    this.LoanDisbursementForm = new UntypedFormGroup({
+      IsOldMem: new UntypedFormControl(false),
 
-      IsAllAccType: new FormControl('true'),
-      AccTypeCode: new FormControl(''),
-      AccType: new FormControl('0'),
-      IsAllTrnType: new FormControl('true'),
-      TrnTypeCode: new FormControl(''),
-      TrnType: new FormControl('0'),
-      IsAllTrnMode: new FormControl('true'),
-      TrnModeCode: new FormControl(''),
-      TrnMode: new FormControl('0'),
+      IsAllAccType: new UntypedFormControl('true'),
+      AccTypeCode: new UntypedFormControl(''),
+      AccType: new UntypedFormControl('0'),
+      IsAllTrnType: new UntypedFormControl('true'),
+      TrnTypeCode: new UntypedFormControl(''),
+      TrnType: new UntypedFormControl('0'),
+      IsAllTrnMode: new UntypedFormControl('true'),
+      TrnModeCode: new UntypedFormControl(''),
+      TrnMode: new UntypedFormControl('0'),
 
-      IsAllTeller: new FormControl('true'),
-      TellerCode: new FormControl(''),
-      Teller: new FormControl('0'),
+      IsAllTeller: new UntypedFormControl('true'),
+      TellerCode: new UntypedFormControl(''),
+      Teller: new UntypedFormControl('0'),
 
-      IsAllPurpose: new FormControl('true'),
-      PurposeCode: new FormControl(''),
+      IsAllPurpose: new UntypedFormControl('true'),
+      PurposeCode: new UntypedFormControl(''),
       // Purpose: new FormControl('0'),
 
-      IsAllVchNo: new FormControl('true'),
-      VchNo: new FormControl(''),
+      IsAllVchNo: new UntypedFormControl('true'),
+      VchNo: new UntypedFormControl(''),
       // MemName: new FormControl(''),
 
-      IsAllGender: new FormControl('true'),
-      Gender: new FormControl('0'),
+      IsAllGender: new UntypedFormControl('true'),
+      Gender: new UntypedFormControl('0'),
 
-      IsAllNormalTransaction: new FormControl('true'),
-      NormalTransaction: new FormControl('0'),
+      IsAllNormalTransaction: new UntypedFormControl('true'),
+      NormalTransaction: new UntypedFormControl('0'),
 
-      rbCollection: new FormControl('0'),
+      rbCollection: new UntypedFormControl('0'),
 
-      IssueFromDate: new FormControl(''),
-      IssueToDate: new FormControl(''),
+      IssueFromDate: new UntypedFormControl(''),
+      IssueToDate: new UntypedFormControl(''),
       // chbSkipLoanPurpose: new FormControl('true'),
-      rbReportName: new FormControl('1'),
+      rbReportName: new UntypedFormControl('1'),
     });
   }
 

@@ -10,7 +10,7 @@ import {
   ReportKeyValue,
 } from 'src/app/Models/report-common.model';
 import { ReportEnum } from 'src/app/enums/report-enum';
-import { FormGroup, FormControl } from '@angular/forms';
+import { UntypedFormGroup, UntypedFormControl } from '@angular/forms';
 import { VoucherSearchReportComponentService } from 'src/app/services/voucher-search-report.service';
 import { DatePipe } from '@angular/common';
 import {
@@ -30,11 +30,11 @@ export class VoucherSearchReportComponent implements OnInit, OnDestroy {
   private reportModel: ReportCommonModel = new ReportCommonModel();
   iFrameUrl: SafeResourceUrl;
   displayIFrame = false;
-  GLTransactionVchForm: FormGroup;
+  GLTransactionVchForm: UntypedFormGroup;
   memInfo = [];
   url: any;
   msg = '';
-  VoucherReportForm: FormGroup;
+  VoucherReportForm: UntypedFormGroup;
   voucherList: any[];
   storeVDate: any;
 
@@ -86,11 +86,11 @@ export class VoucherSearchReportComponent implements OnInit, OnDestroy {
     this.initializeForm();
   }
   private initializeForm() {
-    this.VoucherReportForm = new FormGroup({
-      CustomerServiceRb: new FormControl('0'),
+    this.VoucherReportForm = new UntypedFormGroup({
+      CustomerServiceRb: new UntypedFormControl('0'),
 
-      VoucherDate: new FormControl(''),
-      VoucherNo: new FormControl('0'),
+      VoucherDate: new UntypedFormControl(''),
+      VoucherNo: new UntypedFormControl('0'),
     });
     this.pageLoad();
   }

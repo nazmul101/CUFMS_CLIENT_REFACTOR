@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { FormControl, FormGroup, Validators } from '@angular/forms';
+import { UntypedFormControl, UntypedFormGroup, Validators } from '@angular/forms';
 import { NgxSpinnerService } from 'ngx-spinner';
 import { ToastrService } from 'ngx-toastr';
 import { first } from 'rxjs/operators';
@@ -15,7 +15,7 @@ export class EditUserIdComponent implements OnInit {
   modulelist = [];
   dataList = [];
   glcashcodelist = [];
-  EditUserForm: FormGroup;
+  EditUserForm: UntypedFormGroup;
   selectedCode: any = null;
   public loading: boolean = false;
   sodStatus: boolean = true;
@@ -39,23 +39,23 @@ export class EditUserIdComponent implements OnInit {
     this.GetGLCashCodeList();
   }
   private initializeForm() {
-    this.EditUserForm = new FormGroup({
-      IdsNo: new FormControl('', [Validators.required]),
-      IdsLevel: new FormControl('0', [Validators.required]),
-      selectedOptionCode: new FormControl('0'),
-      LIdsCashCredit: new FormControl(''),
-      LIdsCashDebit: new FormControl(''),
-      LIdsTrfCredit: new FormControl(''),
-      LIdsTrfDebit: new FormControl(''),
-      GLCashCode: new FormControl('', [Validators.required]),
-      IdsName: new FormControl(''),
-      SODflag: new FormControl(''),
-      CSVPrintflag: new FormControl(''),
-      GLVPrintflag: new FormControl(''),
-      AutoVchflag: new FormControl(''),
-      SMSflag: new FormControl(''),
-      GLCashCodeDescription: new FormControl('0'),
-      IdsMobileNo: new FormControl(''),
+    this.EditUserForm = new UntypedFormGroup({
+      IdsNo: new UntypedFormControl('', [Validators.required]),
+      IdsLevel: new UntypedFormControl('0', [Validators.required]),
+      selectedOptionCode: new UntypedFormControl('0'),
+      LIdsCashCredit: new UntypedFormControl(''),
+      LIdsCashDebit: new UntypedFormControl(''),
+      LIdsTrfCredit: new UntypedFormControl(''),
+      LIdsTrfDebit: new UntypedFormControl(''),
+      GLCashCode: new UntypedFormControl('', [Validators.required]),
+      IdsName: new UntypedFormControl(''),
+      SODflag: new UntypedFormControl(''),
+      CSVPrintflag: new UntypedFormControl(''),
+      GLVPrintflag: new UntypedFormControl(''),
+      AutoVchflag: new UntypedFormControl(''),
+      SMSflag: new UntypedFormControl(''),
+      GLCashCodeDescription: new UntypedFormControl('0'),
+      IdsMobileNo: new UntypedFormControl(''),
     });
   }
 

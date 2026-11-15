@@ -1,5 +1,5 @@
 import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
-import { FormGroup, FormGroupDirective, FormControl } from '@angular/forms';
+import { UntypedFormGroup, FormGroupDirective, UntypedFormControl } from '@angular/forms';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { NgxSpinnerService } from 'ngx-spinner';
 import { ToastrService } from 'ngx-toastr';
@@ -19,8 +19,8 @@ import { LoanShareGuarantorEventServiceService } from '../../../services/loan-sh
 export class EditLoanAccShareGuarantorComponent implements OnInit {
   @Output() callParentFunction:EventEmitter<any> = new EventEmitter<any>();
   @Input() formGroupName: string;
-  shareGuarantorInfoForm: FormGroup;
-  parentForm: FormGroup;
+  shareGuarantorInfoForm: UntypedFormGroup;
+  parentForm: UntypedFormGroup;
   private loanShareGuarantorService: LoanShareGuarantorEventServiceService;
   private destroy$: Subject<void> = new Subject<void>();
   public memberDetails: ShareGuarantorDetailsModel=new ShareGuarantorDetailsModel();
@@ -41,7 +41,7 @@ export class EditLoanAccShareGuarantorComponent implements OnInit {
   ngOnInit(): void {
     this.applicationService.currentLoanMemberNo.subscribe(data=> this.dataList = data);
     this.applicationService.currentTotalShare.subscribe(data=> this.totalShare = data);
-    this.parentForm = this.rootFormGroup.control.get(this.formGroupName) as FormGroup;
+    this.parentForm = this.rootFormGroup.control.get(this.formGroupName) as UntypedFormGroup;
     this.parentForm.controls['DataShareList'].setValue(this.dataList);
     this.parentForm.controls['TotalShareGuarantorAmount'].setValue(this.totalShare);
     this.initializeForm();
@@ -49,14 +49,14 @@ export class EditLoanAccShareGuarantorComponent implements OnInit {
     this.loanShareGuarantorService=new LoanShareGuarantorEventServiceService(this.shareGuarantorInfoForm);
   }
   initializeForm(){
-    this.shareGuarantorInfoForm = new FormGroup({
-      MemberNo: new FormControl(''),
-      MemberName: new FormControl(''),
-      NoOfGuarantor: new FormControl(''),
-      MemberType: new FormControl(''),
-      AccountNo: new FormControl(''),
-      ShareAmount: new FormControl(''),
-      LoanApplicationNo: new FormControl(''),
+    this.shareGuarantorInfoForm = new UntypedFormGroup({
+      MemberNo: new UntypedFormControl(''),
+      MemberName: new UntypedFormControl(''),
+      NoOfGuarantor: new UntypedFormControl(''),
+      MemberType: new UntypedFormControl(''),
+      AccountNo: new UntypedFormControl(''),
+      ShareAmount: new UntypedFormControl(''),
+      LoanApplicationNo: new UntypedFormControl(''),
     });
   }
 

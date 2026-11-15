@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { FormControl, FormGroup } from '@angular/forms';
+import { UntypedFormControl, UntypedFormGroup } from '@angular/forms';
 import { Router } from '@angular/router';
 import { NgxSpinnerService } from 'ngx-spinner';
 import { ToastrService } from 'ngx-toastr';
@@ -14,7 +14,7 @@ import { RestoreProcessService } from '../../services/restore-process.service';
 })
 
 export class RestoreDatabaseComponent implements OnInit {
-  RestoreProcessForm: FormGroup;
+  RestoreProcessForm: UntypedFormGroup;
   frmAddress: string;
   constructor(
     private spinner: NgxSpinnerService,
@@ -28,10 +28,10 @@ export class RestoreDatabaseComponent implements OnInit {
   }
 
   initializeForm(){
-    this.RestoreProcessForm = new FormGroup({
-      radioButton: new FormControl("0"),
-      FromAddress: new FormControl(""),
-      ToAddress: new FormControl(""),
+    this.RestoreProcessForm = new UntypedFormGroup({
+      radioButton: new UntypedFormControl("0"),
+      FromAddress: new UntypedFormControl(""),
+      ToAddress: new UntypedFormControl(""),
     });
     this.inputLoadData();
   }

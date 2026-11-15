@@ -3,7 +3,7 @@ import { DayEndProcessTestService } from 'src/app/services/day-end-process-test.
 import { takeUntil } from 'rxjs/operators';
 import { Subject } from 'rxjs';
 import { IDayEndProcessWrongAccount } from '../../models/day-end-process-test.model';
-import { FormControl, FormGroup } from '@angular/forms';
+import { UntypedFormControl, UntypedFormGroup } from '@angular/forms';
 import { WrongAccounts } from '../../models/day-end-process-test.model';
 import {
   ApiResponse,
@@ -32,7 +32,7 @@ export class DayEndProcessTestComponent implements OnInit {
   public updateAccountActiveSelected : boolean = false;
   public deleteAccountActiveSelected : boolean = false;
 
-  public WrongAccountForm : FormGroup;
+  public WrongAccountForm : UntypedFormGroup;
 
   constructor(
     private pService: DayEndProcessTestService
@@ -125,9 +125,9 @@ export class DayEndProcessTestComponent implements OnInit {
   // }
 
   private initializeForm() {
-    this.WrongAccountForm = new FormGroup({
-      UserId: new FormControl(''),
-      VoucherNo: new FormControl(''),
+    this.WrongAccountForm = new UntypedFormGroup({
+      UserId: new UntypedFormControl(''),
+      VoucherNo: new UntypedFormControl(''),
     });
   }
 

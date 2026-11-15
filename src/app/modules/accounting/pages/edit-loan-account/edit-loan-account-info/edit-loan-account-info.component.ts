@@ -1,5 +1,5 @@
 import { Component, EventEmitter, Input, OnDestroy, OnInit, Output } from '@angular/core';
-import { FormGroup, FormGroupDirective } from '@angular/forms';
+import { UntypedFormGroup, FormGroupDirective } from '@angular/forms';
 import { NgxSpinnerService } from 'ngx-spinner';
 import { ToastrService } from 'ngx-toastr';
 import { Subject } from 'rxjs';
@@ -24,7 +24,7 @@ export class EditLoanAccountInfoComponent implements OnInit {
   @Output() parentFunctionShare:EventEmitter<any> = new EventEmitter<any>();
   @Input() formGroupName: string;
   public inputHelpData:LoanApplicationInputHelp=new LoanApplicationInputHelp();
-  editLoanAccountForm: FormGroup;
+  editLoanAccountForm: UntypedFormGroup;
   private loanAppEventService: LoanApplicationEventService;
   private destroy$: Subject<void> = new Subject<void>();
   public hideShowModel={ShowCorrAccNo:false,ShowInstallment:false,ShowLoanGraceMonth:false,ShowPeriod:true};
@@ -57,7 +57,7 @@ export class EditLoanAccountInfoComponent implements OnInit {
   ) { }
 
   ngOnInit(): void {
-    this.editLoanAccountForm = this.rootFormGroup.control.get(this.formGroupName) as FormGroup;
+    this.editLoanAccountForm = this.rootFormGroup.control.get(this.formGroupName) as UntypedFormGroup;
     this.pageLoadData();
   }
 

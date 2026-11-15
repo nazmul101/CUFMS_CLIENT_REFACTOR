@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { FormControl, FormGroup, Validators } from '@angular/forms';
+import { UntypedFormControl, UntypedFormGroup, Validators } from '@angular/forms';
 import { NgxSpinnerService } from 'ngx-spinner';
 import { ToastrService } from 'ngx-toastr';
 import { first } from 'rxjs/operators';
@@ -17,7 +17,7 @@ export class SectionCodeComponent implements OnInit {
   submitButtonTextSubmit: boolean = false;
   displayTabularData: boolean = false;
   selectedCode: any = null;
-  SectionCodeForm: FormGroup;
+  SectionCodeForm: UntypedFormGroup;
 
   constructor(
     private houseKeepingService: HouseKeepingService,
@@ -32,10 +32,10 @@ export class SectionCodeComponent implements OnInit {
 
   private initializeForm() {
     this.submitButtonTextSubmit = true;
-    this.SectionCodeForm = new FormGroup({
-      SectionCode: new FormControl(''),
-      selectedOptionCode: new FormControl('0'),
-      SectionName: new FormControl(''),
+    this.SectionCodeForm = new UntypedFormGroup({
+      SectionCode: new UntypedFormControl(''),
+      selectedOptionCode: new UntypedFormControl('0'),
+      SectionName: new UntypedFormControl(''),
     });
   }
 

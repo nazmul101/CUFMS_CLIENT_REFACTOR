@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { FormControl, FormGroup, Validators } from '@angular/forms';
+import { UntypedFormControl, UntypedFormGroup, Validators } from '@angular/forms';
 import { NgxSpinnerService } from 'ngx-spinner';
 import { first } from 'rxjs/operators';
 import { HouseKeepingService } from '../../house-keeping.service';
@@ -18,7 +18,7 @@ export class TransactionTypeComponent implements OnInit {
   submitButtonState: boolean = false;
   displayTabularData: boolean = false;
   selectedCode: any = null;
-  TransactionTypeForm: FormGroup;
+  TransactionTypeForm: UntypedFormGroup;
   submitOk: boolean = true;
   updateOk: boolean = false;
 
@@ -35,10 +35,10 @@ export class TransactionTypeComponent implements OnInit {
   }
 
   private initializeForm() {
-    this.TransactionTypeForm = new FormGroup({
-      TrnTypeCode: new FormControl(''),
-      selectedOptionCode: new FormControl('0'),
-      TrnTypeDescription: new FormControl('', [Validators.required]),
+    this.TransactionTypeForm = new UntypedFormGroup({
+      TrnTypeCode: new UntypedFormControl(''),
+      selectedOptionCode: new UntypedFormControl('0'),
+      TrnTypeDescription: new UntypedFormControl('', [Validators.required]),
     });
   }
 

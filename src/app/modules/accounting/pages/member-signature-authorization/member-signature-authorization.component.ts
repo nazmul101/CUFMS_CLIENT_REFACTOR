@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { FormControl, FormGroup } from '@angular/forms';
+import { UntypedFormControl, UntypedFormGroup } from '@angular/forms';
 import { NgxSpinnerService } from 'ngx-spinner';
 import { ToastrService } from 'ngx-toastr';
 import { first } from 'rxjs/operators';
@@ -11,7 +11,7 @@ import { AccountingService } from '../../services/accounting.service';
   styleUrls: ['./member-signature-authorization.component.css'],
 })
 export class MemberSignatureAuthorizationComponent implements OnInit {
-  MemberSignatureAuthorizationForm: FormGroup;
+  MemberSignatureAuthorizationForm: UntypedFormGroup;
   memInfo = [];
   url: any;
   msg = '';
@@ -34,9 +34,9 @@ export class MemberSignatureAuthorizationComponent implements OnInit {
     this.fileHere = false;
   }
   private initializeForm() {
-    this.MemberSignatureAuthorizationForm = new FormGroup({
-      MemNo: new FormControl(''),
-      FolderPath: new FormControl(''),
+    this.MemberSignatureAuthorizationForm = new UntypedFormGroup({
+      MemNo: new UntypedFormControl(''),
+      FolderPath: new UntypedFormControl(''),
     });
     this.pageLoad();
   }

@@ -11,7 +11,7 @@ import {
   ReportKeyValue,
 } from 'src/app/Models/report-common.model';
 import { ReportEnum } from 'src/app/enums/report-enum';
-import { FormGroup, FormControl } from '@angular/forms';
+import { UntypedFormGroup, UntypedFormControl } from '@angular/forms';
 import { LoanInfoReportService } from 'src/app/services/loan-info-report.service';
 import { MemberDetailsCode } from 'src/app/interfaces/loan-info-report';
 import { ToastrService } from 'ngx-toastr';
@@ -25,7 +25,7 @@ export class GuarantorSurityReportComponent implements OnInit, OnDestroy {
   module: string = '1';
   iFrameUrl: SafeResourceUrl;
   displayIFrame = false;
-  LoanGurantorReportForm: FormGroup;
+  LoanGurantorReportForm: UntypedFormGroup;
   private destroy$: Subject<void> = new Subject<void>();
   private reportModel: ReportCommonModel = new ReportCommonModel();
   public MemberDetailsList: MemberDetailsCode = new MemberDetailsCode();
@@ -45,14 +45,14 @@ export class GuarantorSurityReportComponent implements OnInit, OnDestroy {
   }
 
   private initializeForm() {
-    this.LoanGurantorReportForm = new FormGroup({
-      MemNo: new FormControl(''),
-      MemName: new FormControl(''),
-      IsOldMem: new FormControl(false),
-      IsClosedAcc: new FormControl(false),
-      BranchNo: new FormControl('0'),
-      rbShare: new FormControl('1'),
-      rbGiven: new FormControl('1'),
+    this.LoanGurantorReportForm = new UntypedFormGroup({
+      MemNo: new UntypedFormControl(''),
+      MemName: new UntypedFormControl(''),
+      IsOldMem: new UntypedFormControl(false),
+      IsClosedAcc: new UntypedFormControl(false),
+      BranchNo: new UntypedFormControl('0'),
+      rbShare: new UntypedFormControl('1'),
+      rbGiven: new UntypedFormControl('1'),
     });
   }
 

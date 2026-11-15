@@ -14,7 +14,7 @@ import {
   ReportCommonModel,
   ReportKeyValue,
 } from 'src/app/Models/report-common.model';
-import { FormGroup, FormControl } from '@angular/forms';
+import { UntypedFormGroup, UntypedFormControl } from '@angular/forms';
 import { LoanReceivedReportService } from 'src/app/services/loanreceived-report.service';
 import {
   LoanReceivedReportInputHelp,
@@ -53,7 +53,7 @@ export class InoperativeOperativeAccountReportComponent implements OnInit {
   GroupDDlName: any;
   storefDate: any;
   storetDate: any;
-  InoperativeOperativeForm: FormGroup;
+  InoperativeOperativeForm: UntypedFormGroup;
 
   constructor(
     private spinner: NgxSpinnerService,
@@ -73,20 +73,20 @@ export class InoperativeOperativeAccountReportComponent implements OnInit {
     this.initializeForm();
   }
   private initializeForm() {
-    this.InoperativeOperativeForm = new FormGroup({
-      InoperativeRb: new FormControl('1'),
-      AccNameInput: new FormControl(''),
-      AccountDdl: new FormControl('0'),
-      CollectorChb: new FormControl('0'),
-      CollectorCodeInput: new FormControl(''),
-      CollectorCodeDdl: new FormControl('0'),
-      GroupChb: new FormControl('0'),
+    this.InoperativeOperativeForm = new UntypedFormGroup({
+      InoperativeRb: new UntypedFormControl('1'),
+      AccNameInput: new UntypedFormControl(''),
+      AccountDdl: new UntypedFormControl('0'),
+      CollectorChb: new UntypedFormControl('0'),
+      CollectorCodeInput: new UntypedFormControl(''),
+      CollectorCodeDdl: new UntypedFormControl('0'),
+      GroupChb: new UntypedFormControl('0'),
 
-      GroupNameInput: new FormControl(''),
-      AllGroupDdl: new FormControl('0'),
-      IssueFromDate: new FormControl(''),
-      IssueToDate: new FormControl(''),
-      OldAcWiseChb: new FormControl(''),
+      GroupNameInput: new UntypedFormControl(''),
+      AllGroupDdl: new UntypedFormControl('0'),
+      IssueFromDate: new UntypedFormControl(''),
+      IssueToDate: new UntypedFormControl(''),
+      OldAcWiseChb: new UntypedFormControl(''),
     });
 
     this.getInputHelpData();

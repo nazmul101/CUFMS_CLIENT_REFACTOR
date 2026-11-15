@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { FormControl, FormGroup } from '@angular/forms';
+import { UntypedFormControl, UntypedFormGroup } from '@angular/forms';
 import { Router } from '@angular/router';
 import { NgxSpinnerService } from 'ngx-spinner';
 import { ToastrService } from 'ngx-toastr';
@@ -14,7 +14,7 @@ import { BudgetParameterService } from '../../services/accounting module/budget-
 })
 export class BudgetParameterMaintenanceComponent implements OnInit {
   loadData: BudgetInputLoadModel = new BudgetInputLoadModel();
-  BudgetParameterForm: FormGroup;
+  BudgetParameterForm: UntypedFormGroup;
   submitBtn: boolean = false;
   updateBtn: boolean = false;
   constructor(
@@ -28,35 +28,35 @@ export class BudgetParameterMaintenanceComponent implements OnInit {
     this.initializeForm();
   }
   initializeForm() {
-    this.BudgetParameterForm = new FormGroup({
-      GlCode: new FormControl(''),
-      GlCodeDesc: new FormControl('0'),
-      JulyCr: new FormControl(''),
-      AugustCr: new FormControl(''),
-      SeptemberCr: new FormControl(''),
-      OctoberCr: new FormControl(''),
-      NovemberCr: new FormControl(''),
-      DecemberCr: new FormControl(''),
-      JanuaryCr: new FormControl(''),
-      FebruaryCr: new FormControl(''),
-      MarchCr: new FormControl(''),
-      AprilCr: new FormControl(''),
-      MayCr: new FormControl(''),
-      JuneCr: new FormControl(''),
-      JulyDr: new FormControl(''),
-      AugustDr: new FormControl(''),
-      SeptemberDr: new FormControl(''),
-      OctoberDr: new FormControl(''),
-      NovemberDr: new FormControl(''),
-      DecemberDr: new FormControl(''),
-      JanuaryDr: new FormControl(''),
-      FebruaryDr: new FormControl(''),
-      MarchDr: new FormControl(''),
-      AprilDr: new FormControl(''),
-      MayDr: new FormControl(''),
-      JuneDr: new FormControl(''),
-      BgtAmtCr: new FormControl(''),
-      BgtAmtDr: new FormControl(''),
+    this.BudgetParameterForm = new UntypedFormGroup({
+      GlCode: new UntypedFormControl(''),
+      GlCodeDesc: new UntypedFormControl('0'),
+      JulyCr: new UntypedFormControl(''),
+      AugustCr: new UntypedFormControl(''),
+      SeptemberCr: new UntypedFormControl(''),
+      OctoberCr: new UntypedFormControl(''),
+      NovemberCr: new UntypedFormControl(''),
+      DecemberCr: new UntypedFormControl(''),
+      JanuaryCr: new UntypedFormControl(''),
+      FebruaryCr: new UntypedFormControl(''),
+      MarchCr: new UntypedFormControl(''),
+      AprilCr: new UntypedFormControl(''),
+      MayCr: new UntypedFormControl(''),
+      JuneCr: new UntypedFormControl(''),
+      JulyDr: new UntypedFormControl(''),
+      AugustDr: new UntypedFormControl(''),
+      SeptemberDr: new UntypedFormControl(''),
+      OctoberDr: new UntypedFormControl(''),
+      NovemberDr: new UntypedFormControl(''),
+      DecemberDr: new UntypedFormControl(''),
+      JanuaryDr: new UntypedFormControl(''),
+      FebruaryDr: new UntypedFormControl(''),
+      MarchDr: new UntypedFormControl(''),
+      AprilDr: new UntypedFormControl(''),
+      MayDr: new UntypedFormControl(''),
+      JuneDr: new UntypedFormControl(''),
+      BgtAmtCr: new UntypedFormControl(''),
+      BgtAmtDr: new UntypedFormControl(''),
     });
     this.inputLoadData();
   }

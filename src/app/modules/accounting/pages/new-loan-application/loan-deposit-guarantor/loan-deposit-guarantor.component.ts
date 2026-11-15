@@ -1,5 +1,5 @@
 import { Component, Input, OnInit, Output, EventEmitter } from '@angular/core';
-import { FormControl, FormGroup, FormGroupDirective } from '@angular/forms';
+import { UntypedFormControl, UntypedFormGroup, FormGroupDirective } from '@angular/forms';
 import { NgxSpinnerService } from 'ngx-spinner';
 import { ToastrService } from 'ngx-toastr';
 import { Subject } from 'rxjs';
@@ -20,13 +20,13 @@ import {
 export class LoanDepositGuarantorComponent implements OnInit {
   @Output() callParentFunction: EventEmitter<any> = new EventEmitter<any>();
   @Input() formGroupName: string;
-  depositGuarantorInfoForm: FormGroup;
+  depositGuarantorInfoForm: UntypedFormGroup;
   public dataList: DepositGuarantorDisplayModel[] = [];
   public totalLien: number = 0;
   public depositAccountDetails: DepositDisplayModel[] = [];
   public depositGuarantorDetails: DepositGuarantorDetailsModel = new DepositGuarantorDetailsModel();
   private destroy$: Subject<void> = new Subject<void>();
-  parentForm: FormGroup;
+  parentForm: UntypedFormGroup;
   public depositData = [];
   constructor(
     private rootFormGroup: FormGroupDirective,
@@ -39,17 +39,17 @@ export class LoanDepositGuarantorComponent implements OnInit {
   ngOnInit(): void {
     this.parentForm = this.rootFormGroup.control.get(
       this.formGroupName
-    ) as FormGroup;
-    this.depositGuarantorInfoForm = new FormGroup({
-      MemberNo: new FormControl(''),
-      MemberName: new FormControl(''),
-      AccountType: new FormControl(''),
-      AccountNo: new FormControl(''),
-      AccountTypeDescription: new FormControl(''),
-      LienAmount: new FormControl(''),
-      TotalLienAmount: new FormControl(''),
-      LedgerBalance: new FormControl(''),
-      MemberType: new FormControl(''),
+    ) as UntypedFormGroup;
+    this.depositGuarantorInfoForm = new UntypedFormGroup({
+      MemberNo: new UntypedFormControl(''),
+      MemberName: new UntypedFormControl(''),
+      AccountType: new UntypedFormControl(''),
+      AccountNo: new UntypedFormControl(''),
+      AccountTypeDescription: new UntypedFormControl(''),
+      LienAmount: new UntypedFormControl(''),
+      TotalLienAmount: new UntypedFormControl(''),
+      LedgerBalance: new UntypedFormControl(''),
+      MemberType: new UntypedFormControl(''),
     });
   }
 

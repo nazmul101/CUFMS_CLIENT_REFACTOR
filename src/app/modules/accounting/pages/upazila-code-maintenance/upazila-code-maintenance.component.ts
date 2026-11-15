@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { FormControl, FormGroup } from '@angular/forms';
+import { UntypedFormControl, UntypedFormGroup } from '@angular/forms';
 import { NgxSpinnerService } from 'ngx-spinner';
 import { first } from 'rxjs/operators';
 import { UpizilaDataRecModel } from '../../models/member-application.model';
@@ -17,7 +17,7 @@ export class UpazilaCodeMaintenanceComponent implements OnInit {
   upzilaList = [];
   viewTableData = [];
   selectedCode: any = null;
-  UpzilaCodeForm: FormGroup;
+  UpzilaCodeForm: UntypedFormGroup;
 
   constructor(
     private accountingService: AccountingService,
@@ -31,17 +31,17 @@ export class UpazilaCodeMaintenanceComponent implements OnInit {
 
   private initializeForm() {
     this.submitButtonText = 'Submit';
-    this.UpzilaCodeForm = new FormGroup({
-      DistrictCode: new FormControl(''),
-      DivisionCode: new FormControl(''),
-      UpzilaDescription: new FormControl(''),
-      UpzilaDescriptionBang: new FormControl(''),
-      DistDescription: new FormControl('0'),
-      DivisionDescription: new FormControl('0'),
-      UpzilaCode: new FormControl('0'),
-      DivisionOrgCode: new FormControl(''),
-      DistrictOrgCode: new FormControl(''),
-      UpzilaOrgCode: new FormControl(''),
+    this.UpzilaCodeForm = new UntypedFormGroup({
+      DistrictCode: new UntypedFormControl(''),
+      DivisionCode: new UntypedFormControl(''),
+      UpzilaDescription: new UntypedFormControl(''),
+      UpzilaDescriptionBang: new UntypedFormControl(''),
+      DistDescription: new UntypedFormControl('0'),
+      DivisionDescription: new UntypedFormControl('0'),
+      UpzilaCode: new UntypedFormControl('0'),
+      DivisionOrgCode: new UntypedFormControl(''),
+      DistrictOrgCode: new UntypedFormControl(''),
+      UpzilaOrgCode: new UntypedFormControl(''),
     });
   }
 

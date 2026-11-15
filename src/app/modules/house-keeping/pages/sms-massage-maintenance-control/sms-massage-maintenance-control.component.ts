@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { FormControl, FormGroup, Validators } from '@angular/forms';
+import { UntypedFormControl, UntypedFormGroup, Validators } from '@angular/forms';
 import { Router } from '@angular/router';
 import { NgxSpinnerService } from 'ngx-spinner';
 import { ToastrService } from 'ngx-toastr';
@@ -24,7 +24,7 @@ import { HouseKeepingService } from '../../house-keeping.service';
 export class SmsMassageMaintenanceControlComponent implements OnInit {
   private destroy$: Subject<void> = new Subject<void>();
   dataList = [];
-  SmsDdlForm: FormGroup;
+  SmsDdlForm: UntypedFormGroup;
   GetInputHelpData: SmsMessageMaintenancePageLoadModel = new SmsMessageMaintenancePageLoadModel();
   GetTextBoxData: SmsMessageMaintenanceTextDataModel = new SmsMessageMaintenanceTextDataModel();
   selectedCode: any = null;
@@ -53,14 +53,14 @@ export class SmsMassageMaintenanceControlComponent implements OnInit {
   }
   private initializeForm() {
     this.text1Status = true;
-    this.SmsDdlForm = new FormGroup({
-      SelectedOptionCode: new FormControl('0'),
-      TextMessage1: new FormControl('',Validators.maxLength(51)),
-      TextMessage2: new FormControl('',Validators.maxLength(51)),
-      TextMessage3: new FormControl('',Validators.maxLength(51)),
-      TextMessage4: new FormControl(''),
-      TextMessage5: new FormControl(''),
-      Bangla: new FormControl(''),
+    this.SmsDdlForm = new UntypedFormGroup({
+      SelectedOptionCode: new UntypedFormControl('0'),
+      TextMessage1: new UntypedFormControl('',Validators.maxLength(51)),
+      TextMessage2: new UntypedFormControl('',Validators.maxLength(51)),
+      TextMessage3: new UntypedFormControl('',Validators.maxLength(51)),
+      TextMessage4: new UntypedFormControl(''),
+      TextMessage5: new UntypedFormControl(''),
+      Bangla: new UntypedFormControl(''),
     });
   }
 

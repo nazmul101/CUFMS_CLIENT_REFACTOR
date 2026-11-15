@@ -1,5 +1,5 @@
 import { Component, OnDestroy, OnInit } from '@angular/core';
-import { FormArray, FormBuilder, FormGroup } from '@angular/forms';
+import { UntypedFormArray, UntypedFormBuilder, UntypedFormGroup } from '@angular/forms';
 import { NgxSpinnerService } from 'ngx-spinner';
 import { ToastrService } from 'ngx-toastr';
 import { Subject } from 'rxjs';
@@ -14,14 +14,14 @@ import { SystemSetupService } from '../../../services/system-setup.service';
   styleUrls: ['./auto-voucher-print.component.css']
 })
 export class AutoVoucherPrintComponent implements OnInit,OnDestroy {
-  setupForm: FormGroup;
+  setupForm: UntypedFormGroup;
   private destroy$: Subject<void> = new Subject<void>();
   public dataList: IAutoVoucherModel[]=[];
-  selectedItems: FormArray
+  selectedItems: UntypedFormArray
 
   constructor(private pService: SystemSetupService, 
     private spinner: NgxSpinnerService,
-    private fb: FormBuilder,
+    private fb: UntypedFormBuilder,
     private toaster: ToastrService) {
      
      }
@@ -34,12 +34,12 @@ export class AutoVoucherPrintComponent implements OnInit,OnDestroy {
   }
 
   public addItem(x: IAutoVoucherModel): void {
-    this.selectedItems = this.setupForm.get('selectedItems') as FormArray;
+    this.selectedItems = this.setupForm.get('selectedItems') as UntypedFormArray;
     this.selectedItems.push(this.AddToItems(x));
   }
 
   
-  private AddToItems(x: IAutoVoucherModel): FormGroup {
+  private AddToItems(x: IAutoVoucherModel): UntypedFormGroup {
     return this.fb.group({
       Id: [x.Id],
       FuncOpt: [x.FuncOpt],
@@ -67,7 +67,7 @@ export class AutoVoucherPrintComponent implements OnInit,OnDestroy {
   }
 
   SetMark(sValue:boolean):void{
-    this.selectedItems = this.setupForm.get('selectedItems') as FormArray;
+    this.selectedItems = this.setupForm.get('selectedItems') as UntypedFormArray;
     this.selectedItems.controls.map(value => value.get('IsChecked').setValue(sValue));
   }
 

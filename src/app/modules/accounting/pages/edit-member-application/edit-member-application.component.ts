@@ -1,7 +1,7 @@
 import { Component, OnInit, OnDestroy } from '@angular/core';
 import { Subject } from 'rxjs';
 import { takeUntil } from 'rxjs/operators';
-import { FormControl, FormGroup, Validators } from '@angular/forms';
+import { UntypedFormControl, UntypedFormGroup, Validators } from '@angular/forms';
 import { MemberApplicationService } from 'src/app/services/member-application.service';
 import { NgxSpinnerService } from 'ngx-spinner';
 import { ToastrService } from 'ngx-toastr';
@@ -27,7 +27,7 @@ export class EditMemberApplicationComponent implements OnInit, OnDestroy {
   public inputHelpData: MemberApplicationInputHelp =
     new MemberApplicationInputHelp();
   public detailsData: MemberApplicationModel = new MemberApplicationModel();
-  memberApplicationForm: FormGroup;
+  memberApplicationForm: UntypedFormGroup;
   public presentVillage: IVillageDetails;
   public permanentVillage: IVillageDetails;
   public memberName1: string;
@@ -103,58 +103,58 @@ export class EditMemberApplicationComponent implements OnInit, OnDestroy {
   }
 
   private initializeForm() {
-    this.memberApplicationForm = new FormGroup({
-      ApplicationNo: new FormControl(''),
-      MemApplicationDate: new FormControl(''),
-      MemType: new FormControl('0'),
-      MemTypeCode: new FormControl(''),
-      MemberName: new FormControl('', [Validators.required]),
-      MemberNameBang: new FormControl(''),
-      FatherName: new FormControl('', [Validators.required]),
-      MotherName: new FormControl('', [Validators.required]),
-      SpouseName: new FormControl('', [Validators.required]),
-      DateOfBirth: new FormControl(''),
-      Age: new FormControl(null),
-      MemColCode: new FormControl('0'),
-      MemColNo: new FormControl(''),
-      MemRegNo: new FormControl('0'),
-      MemRegNoCode: new FormControl(''),
-      Gender: new FormControl('0', [Validators.required]),
-      GenderCode: new FormControl(''),
-      Religion: new FormControl('0', [Validators.required]),
-      ReligionCode: new FormControl(''),
-      MaritalStatus: new FormControl('0', [Validators.required]),
-      MaritalStatusCode: new FormControl(''),
-      PlaceofBirth: new FormControl('0'),
-      MemIntroMemNo: new FormControl(''),
-      MemIntroMemNo2: new FormControl(''),
-      PreAddressLine1: new FormControl(''),
-      PreVillage: new FormControl('0'),
-      PreVillageCode: new FormControl(''),
-      PreTelephone: new FormControl(''),
-      PreMobile: new FormControl('', [Validators.required]),
-      PreEmail: new FormControl(null),
-      PerAddressLine1: new FormControl(''),
-      PerVillage: new FormControl('0'),
-      PerVillageCode: new FormControl(''),
-      NationalIdNo: new FormControl(''),
-      PassportNo: new FormControl(''),
-      PassportIssuePlace: new FormControl(''),
-      TIN: new FormControl(''),
-      MemBloodGroup: new FormControl('0'),
-      IDIssueDt: new FormControl(''),
-      PassportIssueDate: new FormControl(''),
-      PassportExpiryDate: new FormControl(''),
-      LastTaxPayDate: new FormControl(''),
-      MemAnniversaryDate: new FormControl(''),
-      EmployerName: new FormControl(''),
-      EmployerAddress: new FormControl(''),
-      Occupation: new FormControl('0'),
-      Nationality: new FormControl('0'),
-      MemEduQualification: new FormControl(''),
-      MemFNameBang: new FormControl(''),
-      MemMNameBang: new FormControl(''),
-      MemSpouseNameBang: new FormControl(''),
+    this.memberApplicationForm = new UntypedFormGroup({
+      ApplicationNo: new UntypedFormControl(''),
+      MemApplicationDate: new UntypedFormControl(''),
+      MemType: new UntypedFormControl('0'),
+      MemTypeCode: new UntypedFormControl(''),
+      MemberName: new UntypedFormControl('', [Validators.required]),
+      MemberNameBang: new UntypedFormControl(''),
+      FatherName: new UntypedFormControl('', [Validators.required]),
+      MotherName: new UntypedFormControl('', [Validators.required]),
+      SpouseName: new UntypedFormControl('', [Validators.required]),
+      DateOfBirth: new UntypedFormControl(''),
+      Age: new UntypedFormControl(null),
+      MemColCode: new UntypedFormControl('0'),
+      MemColNo: new UntypedFormControl(''),
+      MemRegNo: new UntypedFormControl('0'),
+      MemRegNoCode: new UntypedFormControl(''),
+      Gender: new UntypedFormControl('0', [Validators.required]),
+      GenderCode: new UntypedFormControl(''),
+      Religion: new UntypedFormControl('0', [Validators.required]),
+      ReligionCode: new UntypedFormControl(''),
+      MaritalStatus: new UntypedFormControl('0', [Validators.required]),
+      MaritalStatusCode: new UntypedFormControl(''),
+      PlaceofBirth: new UntypedFormControl('0'),
+      MemIntroMemNo: new UntypedFormControl(''),
+      MemIntroMemNo2: new UntypedFormControl(''),
+      PreAddressLine1: new UntypedFormControl(''),
+      PreVillage: new UntypedFormControl('0'),
+      PreVillageCode: new UntypedFormControl(''),
+      PreTelephone: new UntypedFormControl(''),
+      PreMobile: new UntypedFormControl('', [Validators.required]),
+      PreEmail: new UntypedFormControl(null),
+      PerAddressLine1: new UntypedFormControl(''),
+      PerVillage: new UntypedFormControl('0'),
+      PerVillageCode: new UntypedFormControl(''),
+      NationalIdNo: new UntypedFormControl(''),
+      PassportNo: new UntypedFormControl(''),
+      PassportIssuePlace: new UntypedFormControl(''),
+      TIN: new UntypedFormControl(''),
+      MemBloodGroup: new UntypedFormControl('0'),
+      IDIssueDt: new UntypedFormControl(''),
+      PassportIssueDate: new UntypedFormControl(''),
+      PassportExpiryDate: new UntypedFormControl(''),
+      LastTaxPayDate: new UntypedFormControl(''),
+      MemAnniversaryDate: new UntypedFormControl(''),
+      EmployerName: new UntypedFormControl(''),
+      EmployerAddress: new UntypedFormControl(''),
+      Occupation: new UntypedFormControl('0'),
+      Nationality: new UntypedFormControl('0'),
+      MemEduQualification: new UntypedFormControl(''),
+      MemFNameBang: new UntypedFormControl(''),
+      MemMNameBang: new UntypedFormControl(''),
+      MemSpouseNameBang: new UntypedFormControl(''),
     });
   }
   FillParmanentAddress(): void {

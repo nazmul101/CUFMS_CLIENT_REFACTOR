@@ -10,7 +10,7 @@ import {
   ReportKeyValue,
 } from 'src/app/Models/report-common.model';
 import { ReportEnum } from 'src/app/enums/report-enum';
-import { FormGroup, FormControl } from '@angular/forms';
+import { UntypedFormGroup, UntypedFormControl } from '@angular/forms';
 import { LoanReceivedReportService } from 'src/app/services/loanreceived-report.service';
 import {
   LoanReceivedReportInputHelp,
@@ -59,7 +59,7 @@ export class LoanDisbursementReportComponent implements OnInit, OnDestroy {
   storeFvalue: any;
   storeTvalue: any;
 
-  LoanDisbursementForm: FormGroup;
+  LoanDisbursementForm: UntypedFormGroup;
 
   constructor(
     private spinner: NgxSpinnerService,
@@ -99,41 +99,41 @@ export class LoanDisbursementReportComponent implements OnInit, OnDestroy {
     this.IsGenderDisabled = true;
     this.IsDisburseDisabled = true;
 
-    this.LoanDisbursementForm = new FormGroup({
-      IsOldMem: new FormControl(false),
+    this.LoanDisbursementForm = new UntypedFormGroup({
+      IsOldMem: new UntypedFormControl(false),
 
-      IsAllAccType: new FormControl('true'),
-      AccTypeCode: new FormControl(''),
-      AccType: new FormControl('0'),
-      IsAllCollector: new FormControl('true'),
-      CollectorCode: new FormControl(''),
-      Collector: new FormControl('0'),
-      IsAllGroup: new FormControl('true'),
-      GroupCode: new FormControl(''),
-      Group: new FormControl('0'),
+      IsAllAccType: new UntypedFormControl('true'),
+      AccTypeCode: new UntypedFormControl(''),
+      AccType: new UntypedFormControl('0'),
+      IsAllCollector: new UntypedFormControl('true'),
+      CollectorCode: new UntypedFormControl(''),
+      Collector: new UntypedFormControl('0'),
+      IsAllGroup: new UntypedFormControl('true'),
+      GroupCode: new UntypedFormControl(''),
+      Group: new UntypedFormControl('0'),
 
-      IsAllTeller: new FormControl('true'),
-      TellerCode: new FormControl(''),
-      Teller: new FormControl('0'),
+      IsAllTeller: new UntypedFormControl('true'),
+      TellerCode: new UntypedFormControl(''),
+      Teller: new UntypedFormControl('0'),
 
-      IsAllPurpose: new FormControl('true'),
-      PurposeCode: new FormControl(''),
-      Purpose: new FormControl('0'),
+      IsAllPurpose: new UntypedFormControl('true'),
+      PurposeCode: new UntypedFormControl(''),
+      Purpose: new UntypedFormControl('0'),
 
-      IsAllMember: new FormControl('true'),
-      MemNo: new FormControl(''),
-      MemName: new FormControl(''),
+      IsAllMember: new UntypedFormControl('true'),
+      MemNo: new UntypedFormControl(''),
+      MemName: new UntypedFormControl(''),
 
-      IsAllGender: new FormControl('true'),
-      Gender: new FormControl('0'),
+      IsAllGender: new UntypedFormControl('true'),
+      Gender: new UntypedFormControl('0'),
 
-      IsAllDisburse: new FormControl('true'),
-      Disburse: new FormControl('0'),
+      IsAllDisburse: new UntypedFormControl('true'),
+      Disburse: new UntypedFormControl('0'),
 
-      IssueFromDate: new FormControl(''),
-      IssueToDate: new FormControl(''),
-      chbSkipLoanPurpose: new FormControl('true'),
-      rbAccNoWise: new FormControl('1'),
+      IssueFromDate: new UntypedFormControl(''),
+      IssueToDate: new UntypedFormControl(''),
+      chbSkipLoanPurpose: new UntypedFormControl('true'),
+      rbAccNoWise: new UntypedFormControl('1'),
     });
   }
 

@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { FormControl, FormGroup } from '@angular/forms';
+import { UntypedFormControl, UntypedFormGroup } from '@angular/forms';
 import { Router } from '@angular/router';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { NgxSpinnerService } from 'ngx-spinner';
@@ -17,7 +17,7 @@ import { HouseKeepingService } from '../../house-keeping.service';
   styleUrls: ['./parameter-maintenance-loan-surety.component.css'],
 })
 export class ParameterMaintenanceLoanSuretyComponent implements OnInit {
-  LoanSuretyForm: FormGroup;
+  LoanSuretyForm: UntypedFormGroup;
   rbtMethod = 1;
   suretyAccDataTypeList: ParameterMaintenanceCustomerServiceDataTypeModel[] = [];
   corrAccDataTypeList: ParameterMaintenanceCustomerServiceDataTypeModel[] = [];
@@ -76,13 +76,13 @@ export class ParameterMaintenanceLoanSuretyComponent implements OnInit {
   }
   initializeFrom() {
     this.spinner.show();
-    this.LoanSuretyForm = new FormGroup({
-      rbtMethod1: new FormControl('1'),
-      InterestCalculation: new FormControl('0'),
-      InterestRate: new FormControl('0'),
-      Penalty: new FormControl('0'),
-      SuretyAccType: new FormControl('0'),
-      CorrAccType: new FormControl('0'),
+    this.LoanSuretyForm = new UntypedFormGroup({
+      rbtMethod1: new UntypedFormControl('1'),
+      InterestCalculation: new UntypedFormControl('0'),
+      InterestRate: new UntypedFormControl('0'),
+      Penalty: new UntypedFormControl('0'),
+      SuretyAccType: new UntypedFormControl('0'),
+      CorrAccType: new UntypedFormControl('0'),
     });
     this.loadHelpData();
   }

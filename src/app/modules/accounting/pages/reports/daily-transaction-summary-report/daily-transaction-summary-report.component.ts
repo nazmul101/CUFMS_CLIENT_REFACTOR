@@ -10,7 +10,7 @@ import {
   ReportKeyValue,
 } from 'src/app/Models/report-common.model';
 import { ReportEnum } from 'src/app/enums/report-enum';
-import { FormGroup, FormControl } from '@angular/forms';
+import { UntypedFormGroup, UntypedFormControl } from '@angular/forms';
 import { LoanReceivedReportService } from 'src/app/services/loanreceived-report.service';
 import { LoanReceivedReportInputHelp } from 'src/app/Models/loanreceived-report.model';
 import { ToastrService } from 'ngx-toastr';
@@ -31,7 +31,7 @@ export class DailyTransactionSummaryReportComponent
   iFrameUrl: SafeResourceUrl;
   displayIFrame = false;
 
-  DailyTransactionSummaryListForm: FormGroup;
+  DailyTransactionSummaryListForm: UntypedFormGroup;
 
   constructor(
     private spinner: NgxSpinnerService,
@@ -51,9 +51,9 @@ export class DailyTransactionSummaryReportComponent
   }
 
   private initializeForm() {
-    this.DailyTransactionSummaryListForm = new FormGroup({
-      IssueFromDate: new FormControl(''),
-      IssueToDate: new FormControl(''),
+    this.DailyTransactionSummaryListForm = new UntypedFormGroup({
+      IssueFromDate: new UntypedFormControl(''),
+      IssueToDate: new UntypedFormControl(''),
     });
   }
 

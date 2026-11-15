@@ -1,10 +1,10 @@
 import { IWithdrawCreate } from './../../models/payment-withdrawal.model';
 import { Component, OnDestroy, OnInit } from '@angular/core';
 import {
-  FormArray,
-  FormBuilder,
-  FormControl,
-  FormGroup,
+  UntypedFormArray,
+  UntypedFormBuilder,
+  UntypedFormControl,
+  UntypedFormGroup,
   Validators,
 } from '@angular/forms';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
@@ -47,7 +47,7 @@ import { ChequeIssueServiceService } from '../../services/cheque-issue-service.s
 })
 export class PaymentTransactionWithdrawalComponent
   implements OnInit, OnDestroy {
-  paymentWithdrawalForm: FormGroup;
+  paymentWithdrawalForm: UntypedFormGroup;
   module: string = '1';
   private destroy$: Subject<void> = new Subject<void>();
 
@@ -70,13 +70,13 @@ export class PaymentTransactionWithdrawalComponent
   VoucherNo: any;
   ManualAccNoFlag: boolean = false;
 
-  public Transactions: FormArray;
+  public Transactions: UntypedFormArray;
   imageUrl: string = '';
   sigUrl: string = '';
 
   public withdrawalViewModel = new WithdrawalViewModel();
   constructor(
-    private fb: FormBuilder,
+    private fb: UntypedFormBuilder,
     private toaster: ToastrService,
     private pService: PaymentWithdrawalService,
     private cService: ChequeIssueServiceService,
@@ -143,37 +143,37 @@ export class PaymentTransactionWithdrawalComponent
 
   private initializeForm() {
     this.paymentWithdrawalForm = this.fb.group({
-      AccountTypeCode: new FormControl('', [Validators.required]),
-      AccountTypeId: new FormControl('0'),
-      OldAccountNo: new FormControl(''),
-      ManualAccountNo: new FormControl(''),
-      AccountNo: new FormControl(''),
-      MemberNo: new FormControl(''),
-      TransactionTypeCode: new FormControl(''),
-      TransactionType: new FormControl('0'),
-      VoucherOrChqNo: new FormControl(''),
-      BankChequeNo: new FormControl(''),
-      BankCode: new FormControl(''),
-      BankId: new FormControl('0'),
-      SpInstruction: new FormControl(''),
-      TotalAmount: new FormControl(0),
-      MemType: new FormControl('0'),
-      AccTypeClass: new FormControl('0'),
-      AccProductGLCode: new FormControl('0'),
-      VoucherNo: new FormControl(''),
+      AccountTypeCode: new UntypedFormControl('', [Validators.required]),
+      AccountTypeId: new UntypedFormControl('0'),
+      OldAccountNo: new UntypedFormControl(''),
+      ManualAccountNo: new UntypedFormControl(''),
+      AccountNo: new UntypedFormControl(''),
+      MemberNo: new UntypedFormControl(''),
+      TransactionTypeCode: new UntypedFormControl(''),
+      TransactionType: new UntypedFormControl('0'),
+      VoucherOrChqNo: new UntypedFormControl(''),
+      BankChequeNo: new UntypedFormControl(''),
+      BankCode: new UntypedFormControl(''),
+      BankId: new UntypedFormControl('0'),
+      SpInstruction: new UntypedFormControl(''),
+      TotalAmount: new UntypedFormControl(0),
+      MemType: new UntypedFormControl('0'),
+      AccTypeClass: new UntypedFormControl('0'),
+      AccProductGLCode: new UntypedFormControl('0'),
+      VoucherNo: new UntypedFormControl(''),
       Transactions: this.fb.array([]),
-      ModuleNo: new FormControl(''),
+      ModuleNo: new UntypedFormControl(''),
     });
   }
   public addItem(x: IWithdrawTransactionModel): void {
     this.Transactions = this.paymentWithdrawalForm.get(
       'Transactions'
-    ) as FormArray;
+    ) as UntypedFormArray;
     this.Transactions.push(this.AddToDepositedAccount(x));
     //this.getAccountDetails(x.AccNo);
   }
 
-  private AddToDepositedAccount(x: IWithdrawTransactionModel): FormGroup {
+  private AddToDepositedAccount(x: IWithdrawTransactionModel): UntypedFormGroup {
     return this.fb.group({
       GLAccNo: [x.GLAccNo],
       GLAccDesc: [x.GLAccDesc],
@@ -493,11 +493,11 @@ export class PaymentTransactionWithdrawalComponent
     fValue.ModuleNo = Number(this.module);
     return fValue;
   }
-  onPayTypeDesEnterHandler(e: KeyboardEvent, i: number, item: FormGroup) {
+  onPayTypeDesEnterHandler(e: KeyboardEvent, i: number, item: UntypedFormGroup) {
     if (e.keyCode != 13) return;
     setTimeout(() => document.getElementById(`TrnAmount${0}`).focus(), 100);
   }
-  onAmoutEnterHandler(e: KeyboardEvent, i: number, item: FormGroup) {
+  onAmoutEnterHandler(e: KeyboardEvent, i: number, item: UntypedFormGroup) {
     if (e.keyCode != 13) return;
     setTimeout(() => document.getElementById(`update`).focus(), 100);
   }

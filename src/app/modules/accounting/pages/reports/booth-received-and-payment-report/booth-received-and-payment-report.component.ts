@@ -10,7 +10,7 @@ import {
   ReportKeyValue,
 } from 'src/app/Models/report-common.model';
 import { ReportEnum } from 'src/app/enums/report-enum';
-import { FormGroup, FormControl } from '@angular/forms';
+import { UntypedFormGroup, FormControl } from '@angular/forms';
 import { LoanReceivedReportService } from 'src/app/services/loanreceived-report.service';
 import {
   LoanReceivedReportInputHelp,
@@ -45,7 +45,7 @@ export class BoothReceivedAndPaymentReportComponent
   iFrameUrl: SafeResourceUrl;
   displayIFrame = false;
 
-  CsVchWiseTransactionReportForm: FormGroup;
+  CsVchWiseTransactionReportForm: UntypedFormGroup;
 
   constructor(
     private spinner: NgxSpinnerService,
@@ -68,7 +68,7 @@ export class BoothReceivedAndPaymentReportComponent
   }
 
   private initializeForm() {
-    this.CsVchWiseTransactionReportForm = new FormGroup({});
+    this.CsVchWiseTransactionReportForm = new UntypedFormGroup({});
   }
 
   ngOnDestroy(): void {

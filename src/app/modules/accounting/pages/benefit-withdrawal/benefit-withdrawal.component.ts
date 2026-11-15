@@ -1,9 +1,9 @@
 import { Component, OnDestroy, OnInit } from '@angular/core';
 import {
-  FormArray,
-  FormBuilder,
-  FormControl,
-  FormGroup,
+  UntypedFormArray,
+  UntypedFormBuilder,
+  UntypedFormControl,
+  UntypedFormGroup,
   Validators,
 } from '@angular/forms';
 import { SafeResourceUrl } from '@angular/platform-browser';
@@ -43,7 +43,7 @@ import { ActivatedRoute, ActivatedRouteSnapshot } from '@angular/router';
 export class BenefitWithdrawalComponent implements OnInit, OnDestroy {
   module: string = '1';
   UserData: UserInfo;
-  interestWithdrawalForm: FormGroup;
+  interestWithdrawalForm: UntypedFormGroup;
   private destroy$: Subject<void> = new Subject<void>();
   public inputHelpData: InterestWithdrawInputHelp = new InterestWithdrawInputHelp();
   public detailsData: InterestWithdrawDataModel = new InterestWithdrawDataModel();
@@ -52,7 +52,7 @@ export class BenefitWithdrawalComponent implements OnInit, OnDestroy {
   public accountDetailsData: IInterestAccountDetails;
   iFrameUrl: SafeResourceUrl;
   displayIFrame = false;
-  public Transactions: FormArray;
+  public Transactions: UntypedFormArray;
   imageUrl: string = '';
   sigUrl: string = '';
   TrnAmount: number = 0;
@@ -63,7 +63,7 @@ export class BenefitWithdrawalComponent implements OnInit, OnDestroy {
   ManualAccNoFlag: boolean = false;
 
   constructor(
-    private fb: FormBuilder,
+    private fb: UntypedFormBuilder,
     private toaster: ToastrService,
     private pService: InterestWithdrawalService,
     private imageService: ImageProcessingService,
@@ -125,22 +125,22 @@ export class BenefitWithdrawalComponent implements OnInit, OnDestroy {
 
   private initializeForm() {
     this.interestWithdrawalForm = this.fb.group({
-      AccountTypeCode: new FormControl('', [Validators.required]),
-      AccountTypeId: new FormControl('0'),
-      AccountNo: new FormControl(''),
-      OldAccountNo: new FormControl(''),
-      ManualAccountNo: new FormControl(''),
-      MemberNo: new FormControl('', [Validators.required]),
-      VoucherNo: new FormControl(''),
-      BankChequeNo: new FormControl(),
-      BankCode: new FormControl(''),
-      BankId: new FormControl('0'),
-      TransactionTypeCode: new FormControl(''),
-      TransactionTypeId: new FormControl('0'),
-      TotalAmount: new FormControl(0),
-      MemType: new FormControl('0'),
-      AccTypeClass: new FormControl('0'),
-      AccProductGLCode: new FormControl('0'),
+      AccountTypeCode: new UntypedFormControl('', [Validators.required]),
+      AccountTypeId: new UntypedFormControl('0'),
+      AccountNo: new UntypedFormControl(''),
+      OldAccountNo: new UntypedFormControl(''),
+      ManualAccountNo: new UntypedFormControl(''),
+      MemberNo: new UntypedFormControl('', [Validators.required]),
+      VoucherNo: new UntypedFormControl(''),
+      BankChequeNo: new UntypedFormControl(),
+      BankCode: new UntypedFormControl(''),
+      BankId: new UntypedFormControl('0'),
+      TransactionTypeCode: new UntypedFormControl(''),
+      TransactionTypeId: new UntypedFormControl('0'),
+      TotalAmount: new UntypedFormControl(0),
+      MemType: new UntypedFormControl('0'),
+      AccTypeClass: new UntypedFormControl('0'),
+      AccProductGLCode: new UntypedFormControl('0'),
       Transactions: this.fb.array([]),
     });
   }
@@ -406,11 +406,11 @@ export class BenefitWithdrawalComponent implements OnInit, OnDestroy {
       });
   }
 
-  onPayTypeDesEnterHandler(e: KeyboardEvent, i: number, item: FormGroup) {
+  onPayTypeDesEnterHandler(e: KeyboardEvent, i: number, item: UntypedFormGroup) {
     if (e.keyCode != 13) return;
     setTimeout(() => document.getElementById(`TrnAmount${0}`).focus(), 100);
   }
-  onAmountEnterHandler(e: KeyboardEvent, i: number, item: FormGroup) {
+  onAmountEnterHandler(e: KeyboardEvent, i: number, item: UntypedFormGroup) {
     if (e.keyCode != 13) return;
     setTimeout(() => document.getElementById(`update`).focus(), 100);
   }
@@ -466,14 +466,14 @@ export class BenefitWithdrawalComponent implements OnInit, OnDestroy {
   public addItem(x: IInterestTransactionModel): void {
     this.Transactions = this.interestWithdrawalForm.get(
       'Transactions'
-    ) as FormArray;
+    ) as UntypedFormArray;
     this.Transactions.push(this.AddToTransactions(x));
   }
 
   public ReloadTransactions(data: IInterestTransactionModel[]): void {
     this.Transactions = this.interestWithdrawalForm.get(
       'Transactions'
-    ) as FormArray;
+    ) as UntypedFormArray;
     while (this.Transactions.length !== 0) {
       this.Transactions.removeAt(0);
     }
@@ -494,7 +494,7 @@ export class BenefitWithdrawalComponent implements OnInit, OnDestroy {
     );
   }
 
-  private AddToTransactions(x: IInterestTransactionModel): FormGroup {
+  private AddToTransactions(x: IInterestTransactionModel): UntypedFormGroup {
     return this.fb.group({
       GLAccNo: [x.GLAccNo],
       GLAccDesc: [x.GLAccDesc],
@@ -505,7 +505,7 @@ export class BenefitWithdrawalComponent implements OnInit, OnDestroy {
     });
   }
 
-  onItemChange(i: number, x: FormGroup): void {
+  onItemChange(i: number, x: UntypedFormGroup): void {
     var fValue = this.getFormValue() as InterestWithdrawCreateModel;
     fValue.AccountDetails = this.accountDetailsData;
     var item = x.value as IInterestTransactionModel;

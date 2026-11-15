@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { FormControl, FormGroup, Validators } from '@angular/forms';
+import { UntypedFormControl, UntypedFormGroup, Validators } from '@angular/forms';
 import { ToastrService } from 'ngx-toastr';
 import { NgxSpinnerService } from 'ngx-spinner';
 import { takeUntil, switchMap } from 'rxjs/operators';
@@ -26,7 +26,7 @@ import { LoanReceivedReportService } from 'src/app/services/loanreceived-report.
 })
 export class AccountTransferComponent implements OnInit {
   private destroy$: Subject<void> = new Subject<void>();
-  AccountTransferForm: FormGroup;
+  AccountTransferForm: UntypedFormGroup;
   public MemAndAccTypeInfo: MemInfoAccountList = new MemInfoAccountList();
   public TransferViewModel: AccountTransferViewModel = new AccountTransferViewModel();
   public inputHelpData: CashDepositInputHelp = new CashDepositInputHelp();
@@ -78,14 +78,14 @@ export class AccountTransferComponent implements OnInit {
   }
 
   private initializeForm() {
-    this.AccountTransferForm = new FormGroup({
-      MemNo: new FormControl('', [Validators.required]),
-      AccountType: new FormControl(''),
-      SelectedAccountType: new FormControl('0'),
-      AccountNo: new FormControl(''),
-      LedgerBalance: new FormControl(''),
-      TrnMemNo: new FormControl('', [Validators.required]),
-      OldAccountNo: new FormControl(''),
+    this.AccountTransferForm = new UntypedFormGroup({
+      MemNo: new UntypedFormControl('', [Validators.required]),
+      AccountType: new UntypedFormControl(''),
+      SelectedAccountType: new UntypedFormControl('0'),
+      AccountNo: new UntypedFormControl(''),
+      LedgerBalance: new UntypedFormControl(''),
+      TrnMemNo: new UntypedFormControl('', [Validators.required]),
+      OldAccountNo: new UntypedFormControl(''),
     });
   }
 

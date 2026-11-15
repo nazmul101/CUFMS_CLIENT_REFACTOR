@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { FormControl, FormGroup, Validators } from '@angular/forms';
+import { UntypedFormControl, UntypedFormGroup, Validators } from '@angular/forms';
 import { ToastrService } from 'ngx-toastr';
 import { NgxSpinnerService } from 'ngx-spinner';
 import { first, takeUntil } from 'rxjs/operators';
@@ -25,7 +25,7 @@ import { DatePipe } from '@angular/common';
 })
 export class GlToGlTransferComponent implements OnInit {
   private destroy$: Subject<void> = new Subject<void>();
-  GlToGlTransferForm: FormGroup;
+  GlToGlTransferForm: UntypedFormGroup;
   IsMiscAccTypeFromstatus: boolean = true;
   IsMiscAccTypeTostatus: boolean = true;
   public glAmtFromModel: GlToGlFromModel = new GlToGlFromModel();
@@ -47,23 +47,23 @@ export class GlToGlTransferComponent implements OnInit {
     this.initializeForm();
   }
   private initializeForm() {
-    this.GlToGlTransferForm = new FormGroup({
-      FromMemberNo: new FormControl('', [Validators.required]),
-      FromGlCode: new FormControl(''),
-      ToGlCode: new FormControl(''),
-      FromAccountTypeCode: new FormControl(''),
-      FromAccountTypeId: new FormControl(''),
-      IsMiscAccTypeFrom: new FormControl(false),
-      IsMiscAccTypeTo: new FormControl(false),
-      ToAccountTypeCode: new FormControl(''),
-      ToAccountTypeId: new FormControl(''),
-      TransactionAmount: new FormControl(''),
-      ToMemberNo: new FormControl(''),
-      TransactionDate: new FormControl(''),
-      VoucherNo: new FormControl(''),
-      ToGlCodeNotMisc: new FormControl(''),
-      FromGlCodeNon: new FormControl(''),
-      ToAccNo: new FormControl(''),
+    this.GlToGlTransferForm = new UntypedFormGroup({
+      FromMemberNo: new UntypedFormControl('', [Validators.required]),
+      FromGlCode: new UntypedFormControl(''),
+      ToGlCode: new UntypedFormControl(''),
+      FromAccountTypeCode: new UntypedFormControl(''),
+      FromAccountTypeId: new UntypedFormControl(''),
+      IsMiscAccTypeFrom: new UntypedFormControl(false),
+      IsMiscAccTypeTo: new UntypedFormControl(false),
+      ToAccountTypeCode: new UntypedFormControl(''),
+      ToAccountTypeId: new UntypedFormControl(''),
+      TransactionAmount: new UntypedFormControl(''),
+      ToMemberNo: new UntypedFormControl(''),
+      TransactionDate: new UntypedFormControl(''),
+      VoucherNo: new UntypedFormControl(''),
+      ToGlCodeNotMisc: new UntypedFormControl(''),
+      FromGlCodeNon: new UntypedFormControl(''),
+      ToAccNo: new UntypedFormControl(''),
     });
     this.pageLoad();
   }

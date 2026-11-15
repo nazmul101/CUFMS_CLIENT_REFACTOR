@@ -1,4 +1,4 @@
-import { FormControl, FormGroup, Validators } from '@angular/forms';
+import { UntypedFormControl, UntypedFormGroup, Validators } from '@angular/forms';
 import { select } from '@ngrx/store';
 import {
   Component,
@@ -22,7 +22,7 @@ import { AllMemberInformationService } from 'src/app/services/all-member-informa
 export class AllMemberInformationComponent implements OnInit {
   dataList: AllMemInfoModel[] = [];
   showDataList: AllMemInfoModel[] = [];
-  allmeminfoForm: FormGroup;
+  allmeminfoForm: UntypedFormGroup;
 
   constructor(
     private memInformationService: AllMemberInformationService,
@@ -36,8 +36,8 @@ export class AllMemberInformationComponent implements OnInit {
   }
 
   private initializeForm() {
-    this.allmeminfoForm = new FormGroup({
-      searchMember: new FormControl('', [Validators.required]),
+    this.allmeminfoForm = new UntypedFormGroup({
+      searchMember: new UntypedFormControl('', [Validators.required]),
     });
   }
   getDataList = () => {

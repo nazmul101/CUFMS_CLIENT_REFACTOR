@@ -1,4 +1,4 @@
-import { FormGroup } from '@angular/forms';
+import { UntypedFormGroup } from '@angular/forms';
 import { SelectListFilter } from 'src/app/filters/select-list-filter';
 import { IdDescription } from 'src/app/interfaces/id-description';
 import {
@@ -11,12 +11,12 @@ import {
 
 export class LoanApplicationEventService {
   private readonly inputHelpData: LoanApplicationInputHelp;
-  loanApplicationForm: FormGroup;
+  loanApplicationForm: UntypedFormGroup;
   inputFieldValue: string = '';
   ddlValue: number = 0;
 
   constructor(
-    _loanApplicationForm: FormGroup,
+    _loanApplicationForm: UntypedFormGroup,
     _inputHelp: LoanApplicationInputHelp
   ) {
     this.inputHelpData = _inputHelp;

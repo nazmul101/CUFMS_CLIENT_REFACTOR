@@ -10,7 +10,7 @@ import {
   ReportKeyValue,
 } from 'src/app/Models/report-common.model';
 import { ReportEnum } from 'src/app/enums/report-enum';
-import { FormGroup, FormControl } from '@angular/forms';
+import { UntypedFormGroup, UntypedFormControl } from '@angular/forms';
 import { MemRegRptByAccService } from 'src/app/services/memRegRptByAcc-report.service';
 import {
   MemRegRptByAccReportInputHelp,
@@ -45,7 +45,7 @@ export class MemberRegisterReportByAccountComponent
   IsBloodGroupDisabled: any;
   IsStatusDisabled: any;
   storefDate: any;
-  MemberRegisterReportByAccountForm: FormGroup;
+  MemberRegisterReportByAccountForm: UntypedFormGroup;
   public inputHelpData: MemRegRptByAccReportInputHelp = new MemRegRptByAccReportInputHelp();
   public inputHelpDetails: MemRegRptByAccReportAccTypeDetails = new MemRegRptByAccReportAccTypeDetails();
   private destroy$: Subject<void> = new Subject<void>();
@@ -83,25 +83,25 @@ export class MemberRegisterReportByAccountComponent
     this.IsReligionDisabled = true;
     this.IsBloodGroupDisabled = true;
     this.IsStatusDisabled = true;
-    this.MemberRegisterReportByAccountForm = new FormGroup({
-      AccType: new FormControl('0'),
-      IsAllCollector: new FormControl('true'),
-      Collector: new FormControl('0'),
-      IsAllGroup: new FormControl('true'),
-      Group: new FormControl('0'),
-      IsAllGender: new FormControl('true'),
-      Gender: new FormControl('0'),
-      IsAllReligion: new FormControl('true'),
-      Religion: new FormControl('0'),
-      IsAllBloodGroup: new FormControl('true'),
-      BloodGroup: new FormControl('0'),
-      IsAllStatus: new FormControl('true'),
-      Status: new FormControl('0'),
-      IsAllDate: new FormControl('true'),
-      FormOpenDate: new FormControl(''),
-      IsAllAge: new FormControl('true'),
-      Age: new FormControl(''),
-      AgeEqual: new FormControl('0'),
+    this.MemberRegisterReportByAccountForm = new UntypedFormGroup({
+      AccType: new UntypedFormControl('0'),
+      IsAllCollector: new UntypedFormControl('true'),
+      Collector: new UntypedFormControl('0'),
+      IsAllGroup: new UntypedFormControl('true'),
+      Group: new UntypedFormControl('0'),
+      IsAllGender: new UntypedFormControl('true'),
+      Gender: new UntypedFormControl('0'),
+      IsAllReligion: new UntypedFormControl('true'),
+      Religion: new UntypedFormControl('0'),
+      IsAllBloodGroup: new UntypedFormControl('true'),
+      BloodGroup: new UntypedFormControl('0'),
+      IsAllStatus: new UntypedFormControl('true'),
+      Status: new UntypedFormControl('0'),
+      IsAllDate: new UntypedFormControl('true'),
+      FormOpenDate: new UntypedFormControl(''),
+      IsAllAge: new UntypedFormControl('true'),
+      Age: new UntypedFormControl(''),
+      AgeEqual: new UntypedFormControl('0'),
     });
   }
 

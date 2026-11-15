@@ -1,6 +1,6 @@
 import { DatePipe } from '@angular/common';
 import { Component, OnInit } from '@angular/core';
-import { FormControl, FormGroup } from '@angular/forms';
+import { UntypedFormControl, UntypedFormGroup } from '@angular/forms';
 import { SafeResourceUrl } from '@angular/platform-browser';
 import { Router } from '@angular/router';
 import { NgxSpinnerService } from 'ngx-spinner';
@@ -28,7 +28,7 @@ export class ProfitLossAppropriationComponent implements OnInit {
 UserData: UserInfo;
 public accTypeClassData: AccClassDetails = new AccClassDetails();
 private destroy$: Subject<void> = new Subject<void>();
-  ProfitLossAppropriationForm: FormGroup;
+  ProfitLossAppropriationForm: UntypedFormGroup;
   showPost: boolean = false;
   dataList: ProfitLossGridModel[] = [];
   public pageLoadModel: ProfitLoassAppropriationReportPageLoadModel =
@@ -57,10 +57,10 @@ private destroy$: Subject<void> = new Subject<void>();
     this.initializeForm();
   }
   initializeForm() {
-    this.ProfitLossAppropriationForm = new FormGroup({
-      Date: new FormControl(''),
-      VchNo: new FormControl(''),
-      CashCode: new FormControl(''),
+    this.ProfitLossAppropriationForm = new UntypedFormGroup({
+      Date: new UntypedFormControl(''),
+      VchNo: new UntypedFormControl(''),
+      CashCode: new UntypedFormControl(''),
     });
     this.inputLoadData();
     this.getInputHelpData();

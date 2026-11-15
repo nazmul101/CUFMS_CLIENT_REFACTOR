@@ -1,9 +1,9 @@
 import { Component, OnInit } from '@angular/core';
 import {
-  FormArray,
-  FormBuilder,
-  FormControl,
-  FormGroup,
+  UntypedFormArray,
+  UntypedFormBuilder,
+  UntypedFormControl,
+  UntypedFormGroup,
   Validators,
 } from '@angular/forms';
 import {
@@ -42,7 +42,7 @@ export class GeneralJournalTransactionComponent implements OnInit {
   GLCodeDropDown: GLCodeDropDownModel[] = [];
   GLBankCodeDropDown: GLCodeDropDownModel[] = [];
   GLCashCodeDropDown: GLCodeDropDownModel[] = [];
-  grneralJournalTransactionForm: FormGroup;
+  grneralJournalTransactionForm: UntypedFormGroup;
   GvDepositTransInformation: GvDepositTrnInfoModel[] = [];
   TransactionGridViewInfo: TransactionGridViewInfoModel[] = [];
   showCash: boolean = false;
@@ -52,7 +52,7 @@ export class GeneralJournalTransactionComponent implements OnInit {
   totalDebitAmount: number = 0;
   totalCreditAmount: number = 0;
   isDuplicate: boolean = false;
-  public VoucherList: FormArray;
+  public VoucherList: UntypedFormArray;
   showVoucher: boolean = false;
   ctrlVoucherFlag: number;
   showEdit = false;
@@ -65,7 +65,7 @@ export class GeneralJournalTransactionComponent implements OnInit {
   constructor(
     private yeGeneralJournalTrnService: YeGeneralJournalTransactionService,
     private generalJournalTrnService: GeneralJournalTransactionService,
-    private fb: FormBuilder,
+    private fb: UntypedFormBuilder,
     private toaster: ToastrService,
     private spinner: NgxSpinnerService,
     private router: Router,
@@ -177,24 +177,24 @@ export class GeneralJournalTransactionComponent implements OnInit {
   }
   initializeForm() {
     this.grneralJournalTransactionForm = this.fb.group({
-      TrnMode: new FormControl('0'),
-      CashCode: new FormControl(''),
-      CashCodeDesc: new FormControl(''),
-      CtrlProcDate: new FormControl(''),
-      CtrlPrmGLAutoVchCtrl: new FormControl(''),
-      CtrlPrmAutoVchFlag: new FormControl(''),
-      TransactionType: new FormControl('0'),
-      BankType: new FormControl('0'),
-      ChequeNo: new FormControl(''),
-      ChequeDescription: new FormControl(''),
-      VoucherNo: new FormControl('', [Validators.required]),
-      GLCodeDropDown: new FormControl(''),
-      GLCashCode: new FormControl(''),
-      GLCashCodeDesc: new FormControl(''),
-      TotalDebitAmount: new FormControl(''),
-      TotalCreditAmount: new FormControl(''),
+      TrnMode: new UntypedFormControl('0'),
+      CashCode: new UntypedFormControl(''),
+      CashCodeDesc: new UntypedFormControl(''),
+      CtrlProcDate: new UntypedFormControl(''),
+      CtrlPrmGLAutoVchCtrl: new UntypedFormControl(''),
+      CtrlPrmAutoVchFlag: new UntypedFormControl(''),
+      TransactionType: new UntypedFormControl('0'),
+      BankType: new UntypedFormControl('0'),
+      ChequeNo: new UntypedFormControl(''),
+      ChequeDescription: new UntypedFormControl(''),
+      VoucherNo: new UntypedFormControl('', [Validators.required]),
+      GLCodeDropDown: new UntypedFormControl(''),
+      GLCashCode: new UntypedFormControl(''),
+      GLCashCodeDesc: new UntypedFormControl(''),
+      TotalDebitAmount: new UntypedFormControl(''),
+      TotalCreditAmount: new UntypedFormControl(''),
       VoucherList: this.fb.array([]),
-      ModuleNo: new FormControl(''),
+      ModuleNo: new UntypedFormControl(''),
     });
     this.onPageLoad();
   }
@@ -202,12 +202,12 @@ export class GeneralJournalTransactionComponent implements OnInit {
   public addItem(x: any): void {
     this.VoucherList = this.grneralJournalTransactionForm.get(
       'VoucherList'
-    ) as FormArray;
+    ) as UntypedFormArray;
     this.VoucherList.push(this.AddToDepositedAccount(x));
     //this.getAccountDetails(x.AccNo);
   }
 
-  private AddToDepositedAccount(x: GvDepositTrnInfoModel): FormGroup {
+  private AddToDepositedAccount(x: GvDepositTrnInfoModel): UntypedFormGroup {
     return this.fb.group({
       GLAccNo: [x.GLAccNo == 0 ? '' : x.GLAccNo],
       GLAccDesc: [x.GLAccDesc],
@@ -328,7 +328,7 @@ export class GeneralJournalTransactionComponent implements OnInit {
       }
     }
   }
-  GlAccNoChangeHandler(event: any, i: number, item: FormGroup) {
+  GlAccNoChangeHandler(event: any, i: number, item: UntypedFormGroup) {
     if (!event.target.value) return;
     if( event.keyCode == 13 ) return;
     if (this.grneralJournalTransactionForm.value.TransactionType == '0') {
@@ -432,7 +432,7 @@ export class GeneralJournalTransactionComponent implements OnInit {
 
     this.VoucherList = this.grneralJournalTransactionForm.get(
       'VoucherList'
-    ) as FormArray;
+    ) as UntypedFormArray;
     var temp = this.VoucherList.value[this.VoucherList.length - 1];
     this.VoucherList.removeAt(this.VoucherList.length - 1);
 
@@ -456,7 +456,7 @@ export class GeneralJournalTransactionComponent implements OnInit {
     );
     this.VoucherList = this.grneralJournalTransactionForm.get(
       'VoucherList'
-    ) as FormArray;
+    ) as UntypedFormArray;
     var temp = this.VoucherList.value[this.VoucherList.length - 1];
     this.VoucherList.removeAt(this.VoucherList.length - 1);
 
@@ -518,7 +518,7 @@ export class GeneralJournalTransactionComponent implements OnInit {
     }
   }
 
-  onChangeDesc(i: number, x: FormGroup) {
+  onChangeDesc(i: number, x: UntypedFormGroup) {
     if (x.value.TrnDesc == '') {
       alert('Please give the description');
     } else {
@@ -589,7 +589,7 @@ export class GeneralJournalTransactionComponent implements OnInit {
     }
   }
 
-  onChangeDebit(i: number, x: FormGroup) {
+  onChangeDebit(i: number, x: UntypedFormGroup) {
     var item = x.value as GvDepositTrnInfoModel;
     if (
       this.grneralJournalTransactionForm.value.VoucherList[i].GLCreditAmt != '0'
@@ -642,7 +642,7 @@ export class GeneralJournalTransactionComponent implements OnInit {
     }
   }
 
-  onEnterGLDebitAmtHandler(e: KeyboardEvent, i: number, x: FormGroup) {
+  onEnterGLDebitAmtHandler(e: KeyboardEvent, i: number, x: UntypedFormGroup) {
     if (e.keyCode != 13) return;
     var val = this.VoucherList.length;
     console.log('This is debit value', x.value.GLDebitAmt);
@@ -658,7 +658,7 @@ export class GeneralJournalTransactionComponent implements OnInit {
       );
     }
   }
-  onEnterGLAccNoHandler(e: KeyboardEvent, i: number, x: FormGroup) {
+  onEnterGLAccNoHandler(e: KeyboardEvent, i: number, x: UntypedFormGroup) {
     if (e.keyCode != 13) return;
     if (x.value.GLAccNo != '') {
       let index = this.GLCodeDropDown.findIndex( a => a.GLAccNo == x.value.GLAccNo );
@@ -680,7 +680,7 @@ export class GeneralJournalTransactionComponent implements OnInit {
     }
   }
 
-  onChangeCredit(i: number, x: FormGroup) {
+  onChangeCredit(i: number, x: UntypedFormGroup) {
     console.log('here', i);
     if (
       this.grneralJournalTransactionForm.value.VoucherList[i].GLDebitAmt != '0'
@@ -722,7 +722,7 @@ export class GeneralJournalTransactionComponent implements OnInit {
       );
     }
   }
-  addToTempData(i: number, x: FormGroup) {
+  addToTempData(i: number, x: UntypedFormGroup) {
     var item = x.value as GvDepositTrnInfoModel;
     var data = {
       Id: this.grneralJournalTransactionForm.value.VoucherList[i].Id,
@@ -754,7 +754,7 @@ export class GeneralJournalTransactionComponent implements OnInit {
           console.log(this.GvDepositTransInformation);
           this.VoucherList = this.grneralJournalTransactionForm.get(
             'VoucherList'
-          ) as FormArray;
+          ) as UntypedFormArray;
           while (this.VoucherList.length !== 0) {
             this.VoucherList.removeAt(0);
           }
@@ -890,7 +890,7 @@ export class GeneralJournalTransactionComponent implements OnInit {
     console.log('coming here');
     this.VoucherList = this.grneralJournalTransactionForm.get(
       'VoucherList'
-    ) as FormArray;
+    ) as UntypedFormArray;
     while (this.VoucherList.length !== 0) {
       this.VoucherList.removeAt(0);
     }

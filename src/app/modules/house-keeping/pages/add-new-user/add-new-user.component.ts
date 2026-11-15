@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { FormControl, FormGroup, Validators } from '@angular/forms';
+import { UntypedFormControl, UntypedFormGroup, Validators } from '@angular/forms';
 import { NgxSpinnerService } from 'ngx-spinner';
 import { ToastrService } from 'ngx-toastr';
 import { first } from 'rxjs/operators';
@@ -14,7 +14,7 @@ export class AddNewUserComponent implements OnInit {
   dataList = [];
   glcashcodelist = [];
   userlist = [];
-  AddNewUserForm: FormGroup;
+  AddNewUserForm: UntypedFormGroup;
   selectedCode: any = null;
   tabularData: boolean = false;
 
@@ -32,22 +32,22 @@ export class AddNewUserComponent implements OnInit {
   }
 
   private initializeForm() {
-    this.AddNewUserForm = new FormGroup({
-      IdsNo: new FormControl('', [Validators.required]),
-      IdsLevel: new FormControl('10', [Validators.required]),
-      selectedOptionCode: new FormControl('0'),
-      IdsName: new FormControl(''),
-      IdsMobileNo: new FormControl(''),
-      GLCashCode: new FormControl('', [Validators.required]),
-      SODflag: new FormControl(''),
-      CSVPrintflag: new FormControl(''),
-      GLVPrintflag: new FormControl(''),
-      AutoVchflag: new FormControl(''),
-      SMSflag: new FormControl(''),
-      LIdsCashCredit: new FormControl('', [Validators.required]),
-      LIdsCashDebit: new FormControl('', [Validators.required]),
-      LIdsTrfCredit: new FormControl('', [Validators.required]),
-      LIdsTrfDebit: new FormControl('', [Validators.required]),
+    this.AddNewUserForm = new UntypedFormGroup({
+      IdsNo: new UntypedFormControl('', [Validators.required]),
+      IdsLevel: new UntypedFormControl('10', [Validators.required]),
+      selectedOptionCode: new UntypedFormControl('0'),
+      IdsName: new UntypedFormControl(''),
+      IdsMobileNo: new UntypedFormControl(''),
+      GLCashCode: new UntypedFormControl('', [Validators.required]),
+      SODflag: new UntypedFormControl(''),
+      CSVPrintflag: new UntypedFormControl(''),
+      GLVPrintflag: new UntypedFormControl(''),
+      AutoVchflag: new UntypedFormControl(''),
+      SMSflag: new UntypedFormControl(''),
+      LIdsCashCredit: new UntypedFormControl('', [Validators.required]),
+      LIdsCashDebit: new UntypedFormControl('', [Validators.required]),
+      LIdsTrfCredit: new UntypedFormControl('', [Validators.required]),
+      LIdsTrfDebit: new UntypedFormControl('', [Validators.required]),
     });
   }
 

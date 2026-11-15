@@ -10,7 +10,7 @@ import {
   ReportKeyValue,
 } from 'src/app/Models/report-common.model';
 import { ReportEnum } from 'src/app/enums/report-enum';
-import { FormGroup, FormControl } from '@angular/forms';
+import { UntypedFormGroup, UntypedFormControl } from '@angular/forms';
 import { LoanReceivedReportService } from 'src/app/services/loanreceived-report.service';
 import { LoanReceivedReportInputHelp } from 'src/app/Models/loanreceived-report.model';
 import { ToastrService } from 'ngx-toastr';
@@ -34,7 +34,7 @@ export class MemberRelationInformationReportComponent
   iFrameUrl: SafeResourceUrl;
   displayIFrame = false;
 
-  MemberRelationReportForm: FormGroup;
+  MemberRelationReportForm: UntypedFormGroup;
   constructor(
     private spinner: NgxSpinnerService,
     private sanitizer: DomSanitizer,
@@ -62,12 +62,12 @@ export class MemberRelationInformationReportComponent
   private initializeForm() {
     this.MemberDetailsList = null;
 
-    this.MemberRelationReportForm = new FormGroup({
-      IsOldMem: new FormControl(false),
+    this.MemberRelationReportForm = new UntypedFormGroup({
+      IsOldMem: new UntypedFormControl(false),
       // IssueFromDate: new FormControl(''),
       // IssueToDate: new FormControl(''),
-      MemNo: new FormControl(''),
-      MemName: new FormControl(''),
+      MemNo: new UntypedFormControl(''),
+      MemName: new UntypedFormControl(''),
       //  IsActiveAcc: new FormControl(true),
       //rbAccount: new FormControl('1'),
     });

@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { FormControl, FormGroup } from '@angular/forms';
+import { UntypedFormControl, UntypedFormGroup } from '@angular/forms';
 import { ToastrService } from 'ngx-toastr';
 import { NgxSpinnerService } from 'ngx-spinner';
 import { first, takeUntil } from 'rxjs/operators';
@@ -25,7 +25,7 @@ import { environment } from 'src/environments/environment';
 })
 export class AutoBenefitTransferComponent implements OnInit {
   private destroy$: Subject<void> = new Subject<void>();
-  AutoBenefitTransferForm: FormGroup;
+  AutoBenefitTransferForm: UntypedFormGroup;
   accTypeList = [];
   accInfoList: any = [];
   RevAccList: any = [];
@@ -56,11 +56,11 @@ export class AutoBenefitTransferComponent implements OnInit {
   }
 
   private initializeForm() {
-    this.AutoBenefitTransferForm = new FormGroup({
-      SelectedAccountType: new FormControl('0'),
-      GLDebitCodeType: new FormControl(''),
-      GLDebitCode: new FormControl(''),
-      VoucherNo: new FormControl(''),
+    this.AutoBenefitTransferForm = new UntypedFormGroup({
+      SelectedAccountType: new UntypedFormControl('0'),
+      GLDebitCodeType: new UntypedFormControl(''),
+      GLDebitCode: new UntypedFormControl(''),
+      VoucherNo: new UntypedFormControl(''),
     });
   }
 

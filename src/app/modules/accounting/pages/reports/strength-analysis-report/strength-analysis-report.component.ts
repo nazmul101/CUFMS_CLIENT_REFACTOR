@@ -8,7 +8,7 @@ import {
   ReportCommonModel,
   ReportKeyValue,
 } from 'src/app/Models/report-common.model';
-import { FormGroup, FormControl } from '@angular/forms';
+import { UntypedFormGroup, UntypedFormControl } from '@angular/forms';
 import { LoanReceivedReportService } from 'src/app/services/loanreceived-report.service';
 import { JournalReportService } from 'src/app/services/journal-report.service';
 import {
@@ -49,7 +49,7 @@ export class StrengthAnalysisReportComponent implements OnInit {
   monthDdl: any;
   yearDdl: any;
 
-  StrengthAnalysisForm: FormGroup;
+  StrengthAnalysisForm: UntypedFormGroup;
 
   GetInputHelpData: StrengthAnalysisReportPageLoadModel = new StrengthAnalysisReportPageLoadModel();
   constructor(
@@ -74,10 +74,10 @@ export class StrengthAnalysisReportComponent implements OnInit {
   private initializeForm() {
     this.MemberDetailsList = null;
 
-    this.StrengthAnalysisForm = new FormGroup({
-      MonthDDL: new FormControl('0'),
-      YearDDL: new FormControl('0'),
-      rbReportName: new FormControl('1'),
+    this.StrengthAnalysisForm = new UntypedFormGroup({
+      MonthDDL: new UntypedFormControl('0'),
+      YearDDL: new UntypedFormControl('0'),
+      rbReportName: new UntypedFormControl('1'),
     });
   }
   public getInputHelpData() {

@@ -1,5 +1,5 @@
 import { Component, OnDestroy, OnInit } from '@angular/core';
-import { FormBuilder, FormControl, FormGroup } from '@angular/forms';
+import { UntypedFormBuilder, UntypedFormControl, UntypedFormGroup } from '@angular/forms';
 import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
 import { Store } from '@ngrx/store';
 import { NgxSpinnerService } from 'ngx-spinner';
@@ -29,7 +29,7 @@ import { YearClosingProcessService } from '../../../services/year-closing-proces
 })
 export class DividendProcessComponent implements OnInit, OnDestroy {
   public accountTypeList: IdDescription[] = [];
-  setupForm: FormGroup;
+  setupForm: UntypedFormGroup;
   private destroy$: Subject<void> = new Subject<void>();
   public interestDetailsData: InterestParamModel = new InterestParamModel();
   public calculationStatusList: CalculationStatusModel[] = [];
@@ -44,7 +44,7 @@ export class DividendProcessComponent implements OnInit, OnDestroy {
   constructor(
     private pService: YearClosingProcessService,
     private spinner: NgxSpinnerService,
-    private fb: FormBuilder,
+    private fb: UntypedFormBuilder,
     private toaster: ToastrService,
     private store: Store,
     private sanitizer: DomSanitizer,
@@ -58,12 +58,12 @@ export class DividendProcessComponent implements OnInit, OnDestroy {
 
   private initializeForm() {
     this.setupForm = this.fb.group({
-      AccountTypeCode: new FormControl(''),
-      AccountTypeId: new FormControl(''),
-      VoucherNo: new FormControl(''),
-      DividendTypeId: new FormControl('1'),
-      ModalId: new FormControl('1'),
-      BranchCode: new FormControl(''),
+      AccountTypeCode: new UntypedFormControl(''),
+      AccountTypeId: new UntypedFormControl(''),
+      VoucherNo: new UntypedFormControl(''),
+      DividendTypeId: new UntypedFormControl('1'),
+      ModalId: new UntypedFormControl('1'),
+      BranchCode: new UntypedFormControl(''),
     });
   }
 

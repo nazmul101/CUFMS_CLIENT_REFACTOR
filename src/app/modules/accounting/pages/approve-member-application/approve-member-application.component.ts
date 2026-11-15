@@ -1,6 +1,6 @@
 import { Component, OnInit, Output } from '@angular/core';
 import { Router } from '@angular/router'
-import { FormControl, FormGroup } from '@angular/forms';
+import { UntypedFormControl, UntypedFormGroup } from '@angular/forms';
 import { NgxSpinnerService } from 'ngx-spinner';
 import { first, takeUntil } from 'rxjs/operators';
 import { HouseKeepingService } from 'src/app/modules/house-keeping/house-keeping.service';
@@ -24,8 +24,8 @@ export class ApproveMemberApplicationComponent implements OnInit {
   private reportModel: ReportCommonModel=new ReportCommonModel();
   iFrameUrl: SafeResourceUrl;
   displayIFrame = false;
-  memberApproveForm: FormGroup;
-  memberAlldataForm: FormGroup;
+  memberApproveForm: UntypedFormGroup;
+  memberAlldataForm: UntypedFormGroup;
   applicationList = [];
   dataList = [];
   RdataList = [];
@@ -55,9 +55,9 @@ export class ApproveMemberApplicationComponent implements OnInit {
   }
 
   private initializeForm() {
-    this.memberApproveForm = new FormGroup({
-      selectedApproveCode: new FormControl("0"),
-      selectedRejectCode: new FormControl("0")
+    this.memberApproveForm = new UntypedFormGroup({
+      selectedApproveCode: new UntypedFormControl("0"),
+      selectedRejectCode: new UntypedFormControl("0")
     });
   }
 
@@ -104,10 +104,10 @@ export class ApproveMemberApplicationComponent implements OnInit {
 
   // Member Approve data pass
   approveInfo() {
-    this.memberAlldataForm = new FormGroup({
-      ApplicationNoApprove: new FormControl(""),
-      MApproveCode: new FormControl(""),
-      MApproveDescription: new FormControl("")
+    this.memberAlldataForm = new UntypedFormGroup({
+      ApplicationNoApprove: new UntypedFormControl(""),
+      MApproveCode: new UntypedFormControl(""),
+      MApproveDescription: new UntypedFormControl("")
     });
     let dataCheck = this.memberAlldataForm.value;
     let approveData = this.memberApproveForm.value;
@@ -179,10 +179,10 @@ export class ApproveMemberApplicationComponent implements OnInit {
   }
   // Member Reject data pass
   rejectInfo() {
-    this.memberAlldataForm = new FormGroup({
-      ApplicationNoReject: new FormControl(""),
-      MRejectCode: new FormControl(""),
-      MRejectDescription: new FormControl("")
+    this.memberAlldataForm = new UntypedFormGroup({
+      ApplicationNoReject: new UntypedFormControl(""),
+      MRejectCode: new UntypedFormControl(""),
+      MRejectDescription: new UntypedFormControl("")
     });
     let dataCheck = this.memberAlldataForm.value;
     let rejectData = this.memberApproveForm.value;

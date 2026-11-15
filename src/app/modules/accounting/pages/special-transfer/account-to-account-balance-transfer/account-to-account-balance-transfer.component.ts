@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { FormControl, FormGroup } from '@angular/forms';
+import { UntypedFormControl, UntypedFormGroup } from '@angular/forms';
 import { ToastrService } from 'ngx-toastr';
 import { NgxSpinnerService } from 'ngx-spinner';
 import { first, takeUntil } from 'rxjs/operators';
@@ -24,7 +24,7 @@ import { environment } from 'src/environments/environment';
   styleUrls: ['./account-to-account-balance-transfer.component.css'],
 })
 export class AccountToAccountBalanceTransferComponent implements OnInit {
-  AccountBalanceTransfer: FormGroup;
+  AccountBalanceTransfer: UntypedFormGroup;
   accTypeList = [];
   FromAccType: string = '';
   ToAccType: string = '';
@@ -53,18 +53,18 @@ export class AccountToAccountBalanceTransferComponent implements OnInit {
   }
 
   private initializeForm() {
-    this.AccountBalanceTransfer = new FormGroup({
-      FromAccountTypeId: new FormControl(''),
-      SelectedFromAccountType: new FormControl('0'),
-      ToAccountTypeId: new FormControl(''),
-      SelectedToAccountType: new FormControl('0'),
-      FromLastOpenDate: new FormControl(''),
-      ToLastOpenDate: new FormControl(''),
-      TransferAmount: new FormControl(''),
-      GLDebitCode: new FormControl(''),
-      GLCreditCode: new FormControl(''),
-      VoucherNo: new FormControl(''),
-      Description: new FormControl(''),
+    this.AccountBalanceTransfer = new UntypedFormGroup({
+      FromAccountTypeId: new UntypedFormControl(''),
+      SelectedFromAccountType: new UntypedFormControl('0'),
+      ToAccountTypeId: new UntypedFormControl(''),
+      SelectedToAccountType: new UntypedFormControl('0'),
+      FromLastOpenDate: new UntypedFormControl(''),
+      ToLastOpenDate: new UntypedFormControl(''),
+      TransferAmount: new UntypedFormControl(''),
+      GLDebitCode: new UntypedFormControl(''),
+      GLCreditCode: new UntypedFormControl(''),
+      VoucherNo: new UntypedFormControl(''),
+      Description: new UntypedFormControl(''),
     });
     this.store
       .pipe(select(getCommonData))

@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { FormControl, FormGroup } from '@angular/forms';
+import { UntypedFormControl, UntypedFormGroup } from '@angular/forms';
 import { NgxSpinnerService } from 'ngx-spinner';
 import { ToastrService } from 'ngx-toastr';
 import { first } from 'rxjs/operators';
@@ -11,7 +11,7 @@ import { HouseKeepingService } from '../../house-keeping.service';
   styleUrls: ['./parameter-control-maintenance.component.css'],
 })
 export class ParameterControlMaintenanceComponent implements OnInit {
-  PerameterControlForm: FormGroup;
+  PerameterControlForm: UntypedFormGroup;
   dataList = [];
   infoList = [];
   selectedCode: any = [];
@@ -30,9 +30,9 @@ export class ParameterControlMaintenanceComponent implements OnInit {
   }
 
   private initializeForm() {
-    this.PerameterControlForm = new FormGroup({
-      AccountTypeClass: new FormControl(''),
-      selectedOptionCode: new FormControl('0'),
+    this.PerameterControlForm = new UntypedFormGroup({
+      AccountTypeClass: new UntypedFormControl(''),
+      selectedOptionCode: new UntypedFormControl('0'),
     });
   }
 

@@ -1,4 +1,4 @@
-import { FormGroup } from "@angular/forms";
+import { UntypedFormGroup } from "@angular/forms";
 import { SelectListFilter } from "src/app/filters/select-list-filter";
 import { IdDescription } from "src/app/interfaces/id-description";
 import { MemberApplicationInputHelp, MemberApplicationModel } from "../models/member-application.model";
@@ -10,11 +10,11 @@ export interface IMemberDdlSelectionService{
 
 export class CreateMemberDdlService implements IMemberDdlSelectionService{
     private readonly inputHelpData:MemberApplicationInputHelp;
-    memberApplicationForm: FormGroup;
+    memberApplicationForm: UntypedFormGroup;
     inputFieldValue:string='';
     ddlValue:number=0;
 
-    constructor(_memberApplicationForm: FormGroup,_inputHelp:MemberApplicationInputHelp,){
+    constructor(_memberApplicationForm: UntypedFormGroup,_inputHelp:MemberApplicationInputHelp,){
         this.inputHelpData=_inputHelp;
         this.memberApplicationForm=_memberApplicationForm;
     }

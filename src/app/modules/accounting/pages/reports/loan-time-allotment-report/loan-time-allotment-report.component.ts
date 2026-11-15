@@ -10,7 +10,7 @@ import {
   ReportKeyValue,
 } from 'src/app/Models/report-common.model';
 import { ReportEnum } from 'src/app/enums/report-enum';
-import { FormGroup, FormControl } from '@angular/forms';
+import { UntypedFormGroup, UntypedFormControl } from '@angular/forms';
 import { LoanReceivedReportService } from 'src/app/services/loanreceived-report.service';
 import {
   LoanReceivedReportInputHelp,
@@ -41,7 +41,7 @@ export class LoanTimeAllotmentReportComponent implements OnInit, OnDestroy {
 
   chbIsAllMemberStatus: any;
 
-  LoanTimeAllotmentForm: FormGroup;
+  LoanTimeAllotmentForm: UntypedFormGroup;
 
   constructor(
     private spinner: NgxSpinnerService,
@@ -65,18 +65,18 @@ export class LoanTimeAllotmentReportComponent implements OnInit, OnDestroy {
     this.MemberDetailsList = null;
 
     this.chbIsAllMemberStatus = true;
-    this.LoanTimeAllotmentForm = new FormGroup({
+    this.LoanTimeAllotmentForm = new UntypedFormGroup({
       //IsAllAccType: new FormControl('true'),
 
-      IsOldMem: new FormControl(false),
-      AccTypeCode: new FormControl(''),
-      AccType: new FormControl('0'),
-      IssueFromDate: new FormControl(''),
-      IssueToDate: new FormControl(''),
+      IsOldMem: new UntypedFormControl(false),
+      AccTypeCode: new UntypedFormControl(''),
+      AccType: new UntypedFormControl('0'),
+      IssueFromDate: new UntypedFormControl(''),
+      IssueToDate: new UntypedFormControl(''),
 
-      IsAllMember: new FormControl('true'),
-      MemNo: new FormControl(''),
-      MemName: new FormControl(''),
+      IsAllMember: new UntypedFormControl('true'),
+      MemNo: new UntypedFormControl(''),
+      MemName: new UntypedFormControl(''),
     });
   }
 

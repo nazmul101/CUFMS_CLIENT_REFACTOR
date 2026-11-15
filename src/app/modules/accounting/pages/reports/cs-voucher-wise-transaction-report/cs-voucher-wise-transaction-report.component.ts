@@ -10,7 +10,7 @@ import {
   ReportKeyValue,
 } from 'src/app/Models/report-common.model';
 import { ReportEnum } from 'src/app/enums/report-enum';
-import { FormGroup, FormControl } from '@angular/forms';
+import { UntypedFormGroup, UntypedFormControl } from '@angular/forms';
 import { LoanReceivedReportService } from 'src/app/services/loanreceived-report.service';
 import {
   LoanReceivedReportInputHelp,
@@ -45,7 +45,7 @@ export class CsVoucherWiseTransactionReportComponent
   IsCollectorDisabled: any;
   IsTellerDisabled: any;
 
-  CsVchWiseTransactionReportForm: FormGroup;
+  CsVchWiseTransactionReportForm: UntypedFormGroup;
   storefDate: any;
   storetDate: any;
 
@@ -87,22 +87,22 @@ export class CsVoucherWiseTransactionReportComponent
     // this.IsGenderDisabled = true;
     // this.IsDisburseDisabled = true;
 
-    this.CsVchWiseTransactionReportForm = new FormGroup({
+    this.CsVchWiseTransactionReportForm = new UntypedFormGroup({
       // IsOldMem: new FormControl(false),
 
       // IsAllAccType: new FormControl('true'),
       // AccTypeCode: new FormControl(''),
       // AccType: new FormControl('0'),
-      IsAllCollector: new FormControl('true'),
-      CollectorCode: new FormControl(''),
-      Collector: new FormControl('0'),
+      IsAllCollector: new UntypedFormControl('true'),
+      CollectorCode: new UntypedFormControl(''),
+      Collector: new UntypedFormControl('0'),
       // IsAllGroup: new FormControl('true'),
       // GroupCode: new FormControl(''),
       // Group: new FormControl('0'),
 
-      IsAllTeller: new FormControl('true'),
-      TellerCode: new FormControl(''),
-      Teller: new FormControl('0'),
+      IsAllTeller: new UntypedFormControl('true'),
+      TellerCode: new UntypedFormControl(''),
+      Teller: new UntypedFormControl('0'),
 
       // IsAllPurpose: new FormControl('true'),
       // PurposeCode: new FormControl(''),
@@ -118,11 +118,11 @@ export class CsVoucherWiseTransactionReportComponent
       // IsAllDisburse: new FormControl('true'),
       // Disburse: new FormControl('0'),
 
-      rbTrnMode: new FormControl('2'),
-      rbReportMode: new FormControl('1'),
-      rbCollection: new FormControl('0'),
-      IssueFromDate: new FormControl(''),
-      IssueToDate: new FormControl(''),
+      rbTrnMode: new UntypedFormControl('2'),
+      rbReportMode: new UntypedFormControl('1'),
+      rbCollection: new UntypedFormControl('0'),
+      IssueFromDate: new UntypedFormControl(''),
+      IssueToDate: new UntypedFormControl(''),
       // chbSkipLoanPurpose: new FormControl('true'),
       // rbAccNoWise: new FormControl('1'),
     });

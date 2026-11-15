@@ -1,5 +1,5 @@
 import { Component, OnDestroy, OnInit } from '@angular/core';
-import { FormControl, FormGroup, Validators } from '@angular/forms';
+import { UntypedFormControl, UntypedFormGroup, Validators } from '@angular/forms';
 import { NgxSpinnerService } from 'ngx-spinner';
 import { ToastrService } from 'ngx-toastr';
 import { Subject } from 'rxjs';
@@ -27,7 +27,7 @@ export class VillageCodeMaintenanceComponent implements OnInit {
   upzilaList = [];
   thanaList: any[] = [];
   response: VillageCodeModel;
-  VillageCodeForm: FormGroup;
+  VillageCodeForm: UntypedFormGroup;
   applicationService: any;
   inputHelpData: any;
   submitButtonText: string = 'Submit';
@@ -50,16 +50,16 @@ export class VillageCodeMaintenanceComponent implements OnInit {
 
   private initializeForm() {
     this.submitButtonText = 'Submit';
-    this.VillageCodeForm = new FormGroup({
-      VillageCode: new FormControl(''),
-      Village: new FormControl('0'),
-      VillageDescription: new FormControl('', [Validators.required]),
-      VillageDescriptionBeng: new FormControl(''),
-      PostOfficeName: new FormControl('0'),
-      ThanaName: new FormControl('0'),
-      UpzilaDescription: new FormControl('0'),
-      DistDescription: new FormControl('0', [Validators.required]),
-      DivisionDescription: new FormControl('0', [Validators.required]),
+    this.VillageCodeForm = new UntypedFormGroup({
+      VillageCode: new UntypedFormControl(''),
+      Village: new UntypedFormControl('0'),
+      VillageDescription: new UntypedFormControl('', [Validators.required]),
+      VillageDescriptionBeng: new UntypedFormControl(''),
+      PostOfficeName: new UntypedFormControl('0'),
+      ThanaName: new UntypedFormControl('0'),
+      UpzilaDescription: new UntypedFormControl('0'),
+      DistDescription: new UntypedFormControl('0', [Validators.required]),
+      DivisionDescription: new UntypedFormControl('0', [Validators.required]),
     });
   }
 

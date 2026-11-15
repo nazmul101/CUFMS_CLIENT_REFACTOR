@@ -10,7 +10,7 @@ import {
   ReportKeyValue,
 } from 'src/app/Models/report-common.model';
 import { ReportEnum } from 'src/app/enums/report-enum';
-import { FormGroup, FormControl } from '@angular/forms';
+import { UntypedFormGroup, UntypedFormControl } from '@angular/forms';
 import { LoanReceivedReportService } from 'src/app/services/loanreceived-report.service';
 import { JournalReportService } from 'src/app/services/journal-report.service';
 import {
@@ -60,7 +60,7 @@ export class LoanApplicationReport2Component implements OnInit {
   storeFvalue: any;
   storeTvalue: any;
 
-  CsLoanApplicationForm: FormGroup;
+  CsLoanApplicationForm: UntypedFormGroup;
 
   GetInputHelpData: csLoanApplicationReportPageLoadModel =
     new csLoanApplicationReportPageLoadModel();
@@ -89,33 +89,33 @@ export class LoanApplicationReport2Component implements OnInit {
 
     this.chbIsAllAccTypeStatus = true;
 
-    this.CsLoanApplicationForm = new FormGroup({
-      IsAllAccType: new FormControl(true),
-      AccTypeCode: new FormControl(''),
-      AccDDL: new FormControl('0'),
+    this.CsLoanApplicationForm = new UntypedFormGroup({
+      IsAllAccType: new UntypedFormControl(true),
+      AccTypeCode: new UntypedFormControl(''),
+      AccDDL: new UntypedFormControl('0'),
 
-      IsAllMemberType: new FormControl(true),
-      MemTypeCodeFrom: new FormControl(''),
-      MemTypeCodeTo: new FormControl(''),
+      IsAllMemberType: new UntypedFormControl(true),
+      MemTypeCodeFrom: new UntypedFormControl(''),
+      MemTypeCodeTo: new UntypedFormControl(''),
 
-      IsAllCollectorType: new FormControl(true),
-      CollectorTypeCode: new FormControl(''),
-      CollectorDDL: new FormControl('0'),
+      IsAllCollectorType: new UntypedFormControl(true),
+      CollectorTypeCode: new UntypedFormControl(''),
+      CollectorDDL: new UntypedFormControl('0'),
 
-      IsAllGroupType: new FormControl(true),
-      GroupTypeCode: new FormControl(''),
-      GroupDDL: new FormControl('0'),
+      IsAllGroupType: new UntypedFormControl(true),
+      GroupTypeCode: new UntypedFormControl(''),
+      GroupDDL: new UntypedFormControl('0'),
 
-      IsAllUserType: new FormControl(true),
-      UserTypeCode: new FormControl(''),
-      UserDDL: new FormControl('0'),
+      IsAllUserType: new UntypedFormControl(true),
+      UserTypeCode: new UntypedFormControl(''),
+      UserDDL: new UntypedFormControl('0'),
 
-      IsAllLoanType: new FormControl(true),
-      LoanTypeCode: new FormControl(''),
-      IsLoanTypeDisabled: new FormControl('true'),
-      LoanDDL: new FormControl('0'),
-      IssueFromDate: new FormControl(''),
-      IssueToDate: new FormControl(''),
+      IsAllLoanType: new UntypedFormControl(true),
+      LoanTypeCode: new UntypedFormControl(''),
+      IsLoanTypeDisabled: new UntypedFormControl('true'),
+      LoanDDL: new UntypedFormControl('0'),
+      IssueFromDate: new UntypedFormControl(''),
+      IssueToDate: new UntypedFormControl(''),
     });
   }
   public getInputHelpData() {

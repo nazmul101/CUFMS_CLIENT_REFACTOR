@@ -1,8 +1,8 @@
 import { Component, OnDestroy, OnInit } from '@angular/core';
 import {
   FormBuilder,
-  FormControl,
-  FormGroup,
+  UntypedFormControl,
+  UntypedFormGroup,
   Validators,
 } from '@angular/forms';
 
@@ -32,7 +32,7 @@ import { IdDescription } from 'src/app/interfaces/id-description';
 export class ResetUnitDayEndConfirmationComponent implements OnInit {
   dataList = [];
 
-  ResetUnitDayEndForm: FormGroup;
+  ResetUnitDayEndForm: UntypedFormGroup;
   iFrameUrl: SafeResourceUrl;
   displayIFrame = false;
 
@@ -56,8 +56,8 @@ export class ResetUnitDayEndConfirmationComponent implements OnInit {
     this.setDefaultOptions();
   }
   private initializeForm() {
-    this.ResetUnitDayEndForm = new FormGroup({
-      BranchDdl: new FormControl('0'),
+    this.ResetUnitDayEndForm = new UntypedFormGroup({
+      BranchDdl: new UntypedFormControl('0'),
     });
   }
   private setDefaultOptions(): void {

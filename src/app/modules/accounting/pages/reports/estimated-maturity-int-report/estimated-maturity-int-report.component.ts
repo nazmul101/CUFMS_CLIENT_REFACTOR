@@ -10,7 +10,7 @@ import {
   ReportKeyValue,
 } from 'src/app/Models/report-common.model';
 import { ReportEnum } from 'src/app/enums/report-enum';
-import { FormGroup, FormControl } from '@angular/forms';
+import { UntypedFormGroup, UntypedFormControl } from '@angular/forms';
 import { LoanReceivedReportService } from 'src/app/services/loanreceived-report.service';
 import {
   LoanReceivedReportInputHelp,
@@ -41,7 +41,7 @@ export class EstimatedMaturityIntReportComponent implements OnInit, OnDestroy {
   AccNoShowHide:boolean=false;
   MemberNoShowHide:boolean=false;
 
-  EstimatedInterestForm: FormGroup;
+  EstimatedInterestForm: UntypedFormGroup;
 
   public inputHelpData: LoanReceivedReportInputHelp = new LoanReceivedReportInputHelp();
   public inputHelpAccNoDetails: EstIntDetailsReportAccNoDetails = new EstIntDetailsReportAccNoDetails();
@@ -72,18 +72,18 @@ export class EstimatedMaturityIntReportComponent implements OnInit, OnDestroy {
     this.IsCollectorDisabled = true;
     this.IsGroupDisabled = true;
 
-    this.EstimatedInterestForm = new FormGroup({
-      AccTypeCode: new FormControl(''),
-      AccType: new FormControl('0'),
-      IsAllCollector: new FormControl('true'),
-      CollectorCode: new FormControl(''),
-      Collector: new FormControl('0'),
-      IsAllGroup: new FormControl('true'),
-      GroupCode: new FormControl(''),
-      Group: new FormControl('0'),
-      rbDue: new FormControl('0'),
-      MemNo: new FormControl(''),
-      AccNo: new FormControl('0'),
+    this.EstimatedInterestForm = new UntypedFormGroup({
+      AccTypeCode: new UntypedFormControl(''),
+      AccType: new UntypedFormControl('0'),
+      IsAllCollector: new UntypedFormControl('true'),
+      CollectorCode: new UntypedFormControl(''),
+      Collector: new UntypedFormControl('0'),
+      IsAllGroup: new UntypedFormControl('true'),
+      GroupCode: new UntypedFormControl(''),
+      Group: new UntypedFormControl('0'),
+      rbDue: new UntypedFormControl('0'),
+      MemNo: new UntypedFormControl(''),
+      AccNo: new UntypedFormControl('0'),
     });
     this.CollectorShowHide=true;
     this.GroupShowHide=true;

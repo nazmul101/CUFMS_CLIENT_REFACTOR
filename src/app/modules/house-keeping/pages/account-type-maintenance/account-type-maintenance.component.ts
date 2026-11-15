@@ -1,7 +1,7 @@
 import { Component, OnInit, OnDestroy } from '@angular/core';
 import { Subject } from 'rxjs';
 import { takeUntil } from 'rxjs/operators';
-import { FormControl, FormGroup, Validators } from '@angular/forms';
+import { UntypedFormControl, UntypedFormGroup, Validators } from '@angular/forms';
 import {
   AccountTypeDisplayModel,
   AccountTypeGLDetailsModel,
@@ -23,7 +23,7 @@ export class AccountTypeMaintenanceComponent implements OnInit, OnDestroy {
   public inputHelpData: AccountTypeInputHelp = new AccountTypeInputHelp();
   public dataList: AccountTypeDisplayModel[] = [];
   public detailsData: AccountTypeViewModel = new AccountTypeViewModel();
-  accountTypeForm: FormGroup;
+  accountTypeForm: UntypedFormGroup;
   public hasData: boolean = false;
 
   constructor(
@@ -50,45 +50,45 @@ export class AccountTypeMaintenanceComponent implements OnInit, OnDestroy {
     if (this.detailsData.Details.AccTypeDescription != null) this.hasData = true;
     else this.hasData = false;
     console.log(this.detailsData.Details.AccTypeDescription)
-    this.accountTypeForm = new FormGroup({
-      AccTypeCode: new FormControl(data.Details.AccTypeCode, [
+    this.accountTypeForm = new UntypedFormGroup({
+      AccTypeCode: new UntypedFormControl(data.Details.AccTypeCode, [
         Validators.required,
       ]),
-      AccTypeDescription: new FormControl(data.Details.AccTypeDescription),
-      AccTypeShortDescription: new FormControl(
+      AccTypeDescription: new UntypedFormControl(data.Details.AccTypeDescription),
+      AccTypeShortDescription: new UntypedFormControl(
         data.Details.AccTypeShortDescription
       ),
-      AccTypeClass: new FormControl(data.Details.AccTypeClass),
-      AccTypeClassDesc: new FormControl(data.Details.AccTypeClassDesc),
-      AccFlag: new FormControl(data.Details.AccFlag),
-      AccTypeMode: new FormControl(data.Details.AccTypeMode),
-      AccCorrType: new FormControl(data.Details.AccCorrType),
-      AccDepRoundingBy: new FormControl(data.Details.AccDepRoundingBy),
-      AccProvisionMode: new FormControl(data.Details.AccProvisionMode),
-      AccDepositMode: new FormControl(data.Details.AccDepositMode),
-      AccExpenseMode: new FormControl(data.Details.AccExpenseMode),
-      AccWeeklyDay: new FormControl(data.Details.AccWeeklyDay),
-      AccFineMode: new FormControl(data.Details.AccFineMode),
-      AccCertNo: new FormControl(data.Details.AccCertNo == 1 ? true : false),
-      AccDivident: new FormControl(
+      AccTypeClass: new UntypedFormControl(data.Details.AccTypeClass),
+      AccTypeClassDesc: new UntypedFormControl(data.Details.AccTypeClassDesc),
+      AccFlag: new UntypedFormControl(data.Details.AccFlag),
+      AccTypeMode: new UntypedFormControl(data.Details.AccTypeMode),
+      AccCorrType: new UntypedFormControl(data.Details.AccCorrType),
+      AccDepRoundingBy: new UntypedFormControl(data.Details.AccDepRoundingBy),
+      AccProvisionMode: new UntypedFormControl(data.Details.AccProvisionMode),
+      AccDepositMode: new UntypedFormControl(data.Details.AccDepositMode),
+      AccExpenseMode: new UntypedFormControl(data.Details.AccExpenseMode),
+      AccWeeklyDay: new UntypedFormControl(data.Details.AccWeeklyDay),
+      AccFineMode: new UntypedFormControl(data.Details.AccFineMode),
+      AccCertNo: new UntypedFormControl(data.Details.AccCertNo == 1 ? true : false),
+      AccDivident: new UntypedFormControl(
         data.Details.AccDivident == 1 ? true : false
       ),
-      AccessT1: new FormControl(data.Details.AccessT1 == 1 ? true : false),
-      AccessT2: new FormControl(data.Details.AccessT2 == 1 ? true : false),
+      AccessT1: new UntypedFormControl(data.Details.AccessT1 == 1 ? true : false),
+      AccessT2: new UntypedFormControl(data.Details.AccessT2 == 1 ? true : false),
 
-      AccProductGLCode: new FormControl(data.Details.AccProductGLCode),
-      AccProvisionGLCode: new FormControl(data.Details.AccProvisionGLCode),
-      AccInterestGLCode: new FormControl(data.Details.AccInterestGLCode),
-      AccExcessIntGLCode: new FormControl(data.Details.AccExcessIntGLCode),
-      AccExpenseGLCode: new FormControl(data.Details.AccExpenseGLCode),
-      AccSuretyGLCode: new FormControl(data.Details.AccSuretyGLCode),
-      AccSuretyIntGLCode: new FormControl(data.Details.AccSuretyIntGLCode),
-      AccBonusGLCode: new FormControl(data.Details.AccBonusGLCode),
-      AccFineGLCode: new FormControl(data.Details.AccFineGLCode),
-      AccClosingFeeGLCode: new FormControl(data.Details.AccClosingFeeGLCode),
-      AccServiceChargeGLCode: new FormControl(data.Details.AccServiceChargeGLCode),
-      AccProcessFeeGLCode: new FormControl(data.Details.AccProcessFeeGLCode),
-      AccDepositFeeGLCode: new FormControl(data.Details.AccDepositFeeGLCode),
+      AccProductGLCode: new UntypedFormControl(data.Details.AccProductGLCode),
+      AccProvisionGLCode: new UntypedFormControl(data.Details.AccProvisionGLCode),
+      AccInterestGLCode: new UntypedFormControl(data.Details.AccInterestGLCode),
+      AccExcessIntGLCode: new UntypedFormControl(data.Details.AccExcessIntGLCode),
+      AccExpenseGLCode: new UntypedFormControl(data.Details.AccExpenseGLCode),
+      AccSuretyGLCode: new UntypedFormControl(data.Details.AccSuretyGLCode),
+      AccSuretyIntGLCode: new UntypedFormControl(data.Details.AccSuretyIntGLCode),
+      AccBonusGLCode: new UntypedFormControl(data.Details.AccBonusGLCode),
+      AccFineGLCode: new UntypedFormControl(data.Details.AccFineGLCode),
+      AccClosingFeeGLCode: new UntypedFormControl(data.Details.AccClosingFeeGLCode),
+      AccServiceChargeGLCode: new UntypedFormControl(data.Details.AccServiceChargeGLCode),
+      AccProcessFeeGLCode: new UntypedFormControl(data.Details.AccProcessFeeGLCode),
+      AccDepositFeeGLCode: new UntypedFormControl(data.Details.AccDepositFeeGLCode),
     });
   }
 

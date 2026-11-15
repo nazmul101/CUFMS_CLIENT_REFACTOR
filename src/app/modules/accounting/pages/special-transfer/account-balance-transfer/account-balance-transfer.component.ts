@@ -1,8 +1,8 @@
 import { Component, OnDestroy, OnInit } from '@angular/core';
 import {
-  FormBuilder,
-  FormControl,
-  FormGroup,
+  UntypedFormBuilder,
+  UntypedFormControl,
+  UntypedFormGroup,
   Validators,
 } from '@angular/forms';
 import { Subject } from 'rxjs';
@@ -33,7 +33,7 @@ import { CashDepositService } from 'src/app/services/cash-deposit.service';
 })
 export class AccountBalanceTransferComponent implements OnInit, OnDestroy {
   public accountTypeList: IdDescription[] = [];
-  setupForm: FormGroup;
+  setupForm: UntypedFormGroup;
   private destroy$: Subject<void> = new Subject<void>();
   public fromMemberDetails: TransferFromModel = new TransferFromModel();
   public toMemberDetails: TransferToModel = new TransferToModel();
@@ -49,7 +49,7 @@ export class AccountBalanceTransferComponent implements OnInit, OnDestroy {
   showModal: boolean = false;
 
   constructor(
-    private fb: FormBuilder,
+    private fb: UntypedFormBuilder,
     private spinner: NgxSpinnerService,
     private commonService: ApplicationCommonService,
     private balanceTransferService: SpecialBalanceTransferService,
@@ -72,21 +72,21 @@ export class AccountBalanceTransferComponent implements OnInit, OnDestroy {
 
   private initializeForm() {
     this.setupForm = this.fb.group({
-      FromMemberNo: new FormControl('', [Validators.required]),
-      FromAccountTypeCode: new FormControl('', [Validators.required]),
-      FromAccountTypeId: new FormControl(''),
-      ToMemberNo: new FormControl('', [Validators.required]),
-      ToAccountTypeCode: new FormControl('', [Validators.required]),
-      ToAccountTypeId: new FormControl(''),
-      FromAccountNo: new FormControl(''),
-      ToAccountNo: new FormControl(''),
+      FromMemberNo: new UntypedFormControl('', [Validators.required]),
+      FromAccountTypeCode: new UntypedFormControl('', [Validators.required]),
+      FromAccountTypeId: new UntypedFormControl(''),
+      ToMemberNo: new UntypedFormControl('', [Validators.required]),
+      ToAccountTypeCode: new UntypedFormControl('', [Validators.required]),
+      ToAccountTypeId: new UntypedFormControl(''),
+      FromAccountNo: new UntypedFormControl(''),
+      ToAccountNo: new UntypedFormControl(''),
 
-      VoucherNo: new FormControl('', [Validators.required]),
-      InterestAmount: new FormControl(''),
-      PrincipleAmount: new FormControl(''),
-      TransactionAmount: new FormControl('', [Validators.required]),
-      FromDescription: new FormControl('', [Validators.required]),
-      ToDescription: new FormControl('', [Validators.required]),
+      VoucherNo: new UntypedFormControl('', [Validators.required]),
+      InterestAmount: new UntypedFormControl(''),
+      PrincipleAmount: new UntypedFormControl(''),
+      TransactionAmount: new UntypedFormControl('', [Validators.required]),
+      FromDescription: new UntypedFormControl('', [Validators.required]),
+      ToDescription: new UntypedFormControl('', [Validators.required]),
     });
     this.pageLoad();
   }

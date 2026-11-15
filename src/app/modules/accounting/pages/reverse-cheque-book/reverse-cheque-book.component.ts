@@ -1,6 +1,6 @@
 import { select } from '@ngrx/store';
 import { Component, OnInit } from '@angular/core';
-import { FormControl, FormGroup } from '@angular/forms';
+import { UntypedFormControl, UntypedFormGroup } from '@angular/forms';
 import { NgxSpinnerService } from 'ngx-spinner';
 import { first } from 'rxjs/operators';
 import { MemberApplicationService } from 'src/app/services/member-application.service';
@@ -14,7 +14,7 @@ import { ToastrService } from 'ngx-toastr';
   styleUrls: ['./reverse-cheque-book.component.css'],
 })
 export class ReverseChequeBookComponent implements OnInit {
-  ChequeBookReverseForm: FormGroup;
+  ChequeBookReverseForm: UntypedFormGroup;
   dataList = [];
   memInfo = [];
   AccNo: CheckBookModel[] = [];
@@ -38,11 +38,11 @@ export class ReverseChequeBookComponent implements OnInit {
   }
 
   private initializeForm() {
-    this.ChequeBookReverseForm = new FormGroup({
-      AccType: new FormControl(''),
-      selectedOptionCode: new FormControl('0'),
-      MemNo: new FormControl(''),
-      AccNo: new FormControl(''),
+    this.ChequeBookReverseForm = new UntypedFormGroup({
+      AccType: new UntypedFormControl(''),
+      selectedOptionCode: new UntypedFormControl('0'),
+      MemNo: new UntypedFormControl(''),
+      AccNo: new UntypedFormControl(''),
     });
   }
 

@@ -1,6 +1,6 @@
 import { DatePipe } from '@angular/common';
 import { Component, OnInit } from '@angular/core';
-import { FormControl, FormGroup } from '@angular/forms';
+import { UntypedFormControl, UntypedFormGroup } from '@angular/forms';
 import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
 import { NgxSpinnerService } from 'ngx-spinner';
 import { ToastrService } from 'ngx-toastr';
@@ -45,7 +45,7 @@ export class CsDailyTransactionVoucherReportComponent implements OnInit {
   displayIFrame = false;
   GetInputHelpData: DailyCsTransactionVchPageLoadModel = new DailyCsTransactionVchPageLoadModel();
   VoucherInfoData: VoucherInfoModel = new VoucherInfoModel();
-  CSTransactionVchForm: FormGroup;
+  CSTransactionVchForm: UntypedFormGroup;
 
   defaultDateData: any;
   showVoucherNo: boolean = false;
@@ -79,10 +79,10 @@ export class CsDailyTransactionVoucherReportComponent implements OnInit {
     //this.setDefaultOptions();
   }
   private initializeForm() {
-    this.CSTransactionVchForm = new FormGroup({
-      ProcessDate: new FormControl(''),
-      VoucherNo: new FormControl(''),
-      ChangeFuntionType: new FormControl('0'),
+    this.CSTransactionVchForm = new UntypedFormGroup({
+      ProcessDate: new UntypedFormControl(''),
+      VoucherNo: new UntypedFormControl(''),
+      ChangeFuntionType: new UntypedFormControl('0'),
     });
     this.getInputHelpData();
   }

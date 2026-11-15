@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { FormControl, FormGroup } from '@angular/forms';
+import { UntypedFormControl, UntypedFormGroup } from '@angular/forms';
 import { Router } from '@angular/router';
 import { NgxSpinnerService } from 'ngx-spinner';
 import { ToastrService } from 'ngx-toastr';
@@ -19,7 +19,7 @@ export class MemberGreetingSmsServiceComponent implements OnInit {
   groupNameList: any;
   warningMessage: string = '';
   processDate: any;
-  greetingSMSForm: FormGroup;
+  greetingSMSForm: UntypedFormGroup;
   isDisableCollector: boolean = true;
   isDisableGroup: boolean = true;
   SHowGrid: boolean = false;
@@ -47,13 +47,13 @@ export class MemberGreetingSmsServiceComponent implements OnInit {
   }
 
   initializeForm() {
-    this.greetingSMSForm = new FormGroup({
-      CollectorCode: new FormControl(''),
-      CollectorCodeDDL: new FormControl('0'),
-      GroupName: new FormControl(''),
-      GroupNameDDL: new FormControl('0'),
-      GreetingSMS: new FormControl(''),
-      GreetingsRb: new FormControl('0'),
+    this.greetingSMSForm = new UntypedFormGroup({
+      CollectorCode: new UntypedFormControl(''),
+      CollectorCodeDDL: new UntypedFormControl('0'),
+      GroupName: new UntypedFormControl(''),
+      GroupNameDDL: new UntypedFormControl('0'),
+      GreetingSMS: new UntypedFormControl(''),
+      GreetingsRb: new UntypedFormControl('0'),
     });
     this.greetingSMSForm.controls['CollectorCode'].disable();
     this.greetingSMSForm.controls['GroupName'].disable();

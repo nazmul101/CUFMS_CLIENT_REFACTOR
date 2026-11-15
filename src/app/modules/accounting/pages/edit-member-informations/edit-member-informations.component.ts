@@ -1,6 +1,6 @@
 import { DatePipe } from '@angular/common';
 import { Component, OnInit } from '@angular/core';
-import { FormControl, FormGroup, Validators } from '@angular/forms';
+import { UntypedFormControl, UntypedFormGroup, Validators } from '@angular/forms';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { select, Store } from '@ngrx/store';
 import { NgxSpinnerService } from 'ngx-spinner';
@@ -28,7 +28,7 @@ import { CreateMemberDdlService } from '../../services/create-member-control-eve
 export class EditMemberInformationsComponent implements OnInit {
   memberInfo: EditMemberInformationModel;
 
-  editMemberInformationsForm: FormGroup;
+  editMemberInformationsForm: UntypedFormGroup;
   private destroy$: Subject<void> = new Subject<void>();
   public inputHelpData: MemberApplicationInputHelp = new MemberApplicationInputHelp();
   public presentVillage: IVillageDetails;
@@ -105,61 +105,61 @@ export class EditMemberInformationsComponent implements OnInit {
 
 
   private initializeForm() {
-    this.editMemberInformationsForm = new FormGroup({
-      MemberNo: new FormControl(''),
-      MemType: new FormControl('0'),
-      MemberName: new FormControl('', [Validators.required]),
-      MemberNameBang: new FormControl(''),
-      FatherName: new FormControl('', [Validators.required]),
-      MotherName: new FormControl('', [Validators.required]),
-      SpouseName: new FormControl(''),
-      MemApplicationDate: new FormControl(''),
-      DateOfBirth: new FormControl(''),
-      Age: new FormControl(null),
-      MemColCode: new FormControl('0'),
-      MemColNo: new FormControl(''),
-      MemRegNo: new FormControl('0'),
-      MemRegNoCode: new FormControl(''),
-      Gender: new FormControl('0', [Validators.required]),
-      GenderCode: new FormControl(''),
-      Religion: new FormControl('0', [Validators.required]),
-      ReligionCode: new FormControl(''),
-      MaritalStatus: new FormControl('0', [Validators.required]),
-      MaritalStatusCode: new FormControl(''),
-      PlaceofBirth: new FormControl('0'),
-      MemIntroMemNo: new FormControl(''),
-      MemIntroMemNo2: new FormControl(''),
-      PreAddressLine1: new FormControl(''),
-      PreVillage: new FormControl('0'),
-      PreVillageCode: new FormControl(''),
-      PreTelephone: new FormControl(''),
-      PreMobile: new FormControl('', [Validators.required]),
-      PreEmail: new FormControl(null),
-      PerAddressLine1: new FormControl(''),
-      PerVillage: new FormControl('0'),
-      PerVillageCode: new FormControl(''),
-      NationalIdNo: new FormControl(''),
-      PassportNo: new FormControl(''),
-      PassportIssuePlace: new FormControl(''),
-      TIN: new FormControl(''),
-      MemBloodGroup: new FormControl('0'),
-      IDIssueDt: new FormControl(''),
-      PassportIssueDate: new FormControl(''),
-      PassportExpiryDate: new FormControl(''),
-      LastTaxPayDate: new FormControl(''),
-      MemAnniversaryDate: new FormControl(''),
-      EmployerName: new FormControl(''),
-      EmployerAddress: new FormControl(''),
-      Occupation: new FormControl('0'),
-      Nationality: new FormControl('0'),
-      MemEduQualification: new FormControl(''),
-      MemRelationType: new FormControl('0'),
-      Nature: new FormControl('0'),
-      RelationMemberNo: new FormControl(''),
-      FatherNameBang: new FormControl(''),
-      MotherNameBang: new FormControl(''),
-      SpouseNameBang: new FormControl(''),
-      RelationMemberName: new FormControl(''),
+    this.editMemberInformationsForm = new UntypedFormGroup({
+      MemberNo: new UntypedFormControl(''),
+      MemType: new UntypedFormControl('0'),
+      MemberName: new UntypedFormControl('', [Validators.required]),
+      MemberNameBang: new UntypedFormControl(''),
+      FatherName: new UntypedFormControl('', [Validators.required]),
+      MotherName: new UntypedFormControl('', [Validators.required]),
+      SpouseName: new UntypedFormControl(''),
+      MemApplicationDate: new UntypedFormControl(''),
+      DateOfBirth: new UntypedFormControl(''),
+      Age: new UntypedFormControl(null),
+      MemColCode: new UntypedFormControl('0'),
+      MemColNo: new UntypedFormControl(''),
+      MemRegNo: new UntypedFormControl('0'),
+      MemRegNoCode: new UntypedFormControl(''),
+      Gender: new UntypedFormControl('0', [Validators.required]),
+      GenderCode: new UntypedFormControl(''),
+      Religion: new UntypedFormControl('0', [Validators.required]),
+      ReligionCode: new UntypedFormControl(''),
+      MaritalStatus: new UntypedFormControl('0', [Validators.required]),
+      MaritalStatusCode: new UntypedFormControl(''),
+      PlaceofBirth: new UntypedFormControl('0'),
+      MemIntroMemNo: new UntypedFormControl(''),
+      MemIntroMemNo2: new UntypedFormControl(''),
+      PreAddressLine1: new UntypedFormControl(''),
+      PreVillage: new UntypedFormControl('0'),
+      PreVillageCode: new UntypedFormControl(''),
+      PreTelephone: new UntypedFormControl(''),
+      PreMobile: new UntypedFormControl('', [Validators.required]),
+      PreEmail: new UntypedFormControl(null),
+      PerAddressLine1: new UntypedFormControl(''),
+      PerVillage: new UntypedFormControl('0'),
+      PerVillageCode: new UntypedFormControl(''),
+      NationalIdNo: new UntypedFormControl(''),
+      PassportNo: new UntypedFormControl(''),
+      PassportIssuePlace: new UntypedFormControl(''),
+      TIN: new UntypedFormControl(''),
+      MemBloodGroup: new UntypedFormControl('0'),
+      IDIssueDt: new UntypedFormControl(''),
+      PassportIssueDate: new UntypedFormControl(''),
+      PassportExpiryDate: new UntypedFormControl(''),
+      LastTaxPayDate: new UntypedFormControl(''),
+      MemAnniversaryDate: new UntypedFormControl(''),
+      EmployerName: new UntypedFormControl(''),
+      EmployerAddress: new UntypedFormControl(''),
+      Occupation: new UntypedFormControl('0'),
+      Nationality: new UntypedFormControl('0'),
+      MemEduQualification: new UntypedFormControl(''),
+      MemRelationType: new UntypedFormControl('0'),
+      Nature: new UntypedFormControl('0'),
+      RelationMemberNo: new UntypedFormControl(''),
+      FatherNameBang: new UntypedFormControl(''),
+      MotherNameBang: new UntypedFormControl(''),
+      SpouseNameBang: new UntypedFormControl(''),
+      RelationMemberName: new UntypedFormControl(''),
     });
   }
 

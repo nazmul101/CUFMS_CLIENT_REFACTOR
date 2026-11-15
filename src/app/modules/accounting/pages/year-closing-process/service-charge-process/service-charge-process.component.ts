@@ -1,9 +1,9 @@
 import { DatePipe } from '@angular/common';
 import { Component, OnDestroy, OnInit } from '@angular/core';
 import {
-  FormBuilder,
-  FormControl,
-  FormGroup,
+  UntypedFormBuilder,
+  UntypedFormControl,
+  UntypedFormGroup,
   Validators,
 } from '@angular/forms';
 import { Router } from '@angular/router';
@@ -33,7 +33,7 @@ import { YearClosingProcessService } from '../../../services/year-closing-proces
 })
 export class ServiceChargeProcessComponent implements OnInit, OnDestroy {
   public accountTypeList: IdDescription[] = [];
-  setupForm: FormGroup;
+  setupForm: UntypedFormGroup;
   private destroy$: Subject<void> = new Subject<void>();
   public interestDetailsData: InterestParamModel = new InterestParamModel();
   public calculationStatusList: CalculationStatusModel[] = [];
@@ -47,7 +47,7 @@ export class ServiceChargeProcessComponent implements OnInit, OnDestroy {
   constructor(
     private pService: YearClosingProcessService,
     private spinner: NgxSpinnerService,
-    private fb: FormBuilder,
+    private fb: UntypedFormBuilder,
     private toaster: ToastrService,
     private aService: ReportCommonService,
     private toastr: ToastrService,
@@ -65,9 +65,9 @@ export class ServiceChargeProcessComponent implements OnInit, OnDestroy {
 
   private initializeForm() {
     this.setupForm = this.fb.group({
-      AccountTypeCode: new FormControl(''),
-      AccountTypeId: new FormControl(''),
-      VoucherNo: new FormControl(''),
+      AccountTypeCode: new UntypedFormControl(''),
+      AccountTypeId: new UntypedFormControl(''),
+      VoucherNo: new UntypedFormControl(''),
     });
   }
 

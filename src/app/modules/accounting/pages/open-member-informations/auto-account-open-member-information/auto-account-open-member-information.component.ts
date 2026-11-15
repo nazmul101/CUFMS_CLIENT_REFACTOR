@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { FormBuilder, FormControl, FormGroup } from '@angular/forms';
+import { UntypedFormBuilder, UntypedFormControl, UntypedFormGroup } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { NgxSpinnerService } from 'ngx-spinner';
@@ -31,7 +31,7 @@ export class AutoAccountOpenMemberInformationComponent implements OnInit {
     new MemberApplicationInputHelp();
   updateCLick: boolean = false;
   showUpdateBtn: boolean = false;
-  autoAccForm: FormGroup;
+  autoAccForm: UntypedFormGroup;
   applicationNo: any;
   applicationList = [];
   approveMemberInfo: any;
@@ -44,7 +44,7 @@ export class AutoAccountOpenMemberInformationComponent implements OnInit {
   smsServiceInfo = [];
   getMemInfo: any;
   newAccType: any;
-  nomineeForm: FormGroup;
+  nomineeForm: UntypedFormGroup;
   accTypeDataList: AccountOpeningModel[] = [];
   sentInfoData: MemberInfoForAccountOpeningModel =
     new MemberInfoForAccountOpeningModel();
@@ -65,7 +65,7 @@ export class AutoAccountOpenMemberInformationComponent implements OnInit {
     private modalService: NgbModal,
     private applicationService: MemberApplicationService,
     private toastr: ToastrService,
-    private fb: FormBuilder,
+    private fb: UntypedFormBuilder,
     private openMemberInformationService: OpenMemberInformationService
   ) {
     this.nomineeVillage = { VillageCode: 0 };
@@ -91,10 +91,10 @@ export class AutoAccountOpenMemberInformationComponent implements OnInit {
   }
 
   private initializeForm() {
-    this.autoAccForm = new FormGroup({
-      oldAcc: new FormControl(''),
-      intFlag: new FormControl('1'),
-      smsFlag: new FormControl('0'),
+    this.autoAccForm = new UntypedFormGroup({
+      oldAcc: new UntypedFormControl(''),
+      intFlag: new UntypedFormControl('1'),
+      smsFlag: new UntypedFormControl('0'),
     });
   }
   // Prevent for reload and close screen

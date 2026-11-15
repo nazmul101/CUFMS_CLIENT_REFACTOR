@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { FormControl, FormGroup } from '@angular/forms';
+import { UntypedFormControl, UntypedFormGroup } from '@angular/forms';
 import { Router } from '@angular/router';
 import { NgxSpinnerService } from 'ngx-spinner';
 import { ToastrService } from 'ngx-toastr';
@@ -13,7 +13,7 @@ import { BudgetParameterService } from '../../services/accounting module/budget-
   styleUrls: ['./gl-verify-daily-transaction.component.css']
 })
 export class GlVerifyDailyTransactionComponent implements OnInit {
-  GLVerifyDailyTrnForm: FormGroup;
+  GLVerifyDailyTrnForm: UntypedFormGroup;
   dataList:GridDataModel[] = [];
   showOther: boolean = true;
   cashCode: number;
@@ -38,8 +38,8 @@ export class GlVerifyDailyTransactionComponent implements OnInit {
   }
 
   initializeForm(){
-    this.GLVerifyDailyTrnForm = new FormGroup({
-      VoucherNo: new FormControl(""),
+    this.GLVerifyDailyTrnForm = new UntypedFormGroup({
+      VoucherNo: new UntypedFormControl(""),
     });
   }
   onSearch(){

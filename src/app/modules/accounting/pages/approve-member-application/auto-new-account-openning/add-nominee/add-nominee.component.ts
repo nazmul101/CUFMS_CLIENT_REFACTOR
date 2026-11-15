@@ -1,8 +1,8 @@
 import { Component, OnInit } from '@angular/core';
 import {
-  FormBuilder,
-  FormControl,
-  FormGroup,
+  UntypedFormBuilder,
+  UntypedFormControl,
+  UntypedFormGroup,
   Validators,
 } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
@@ -37,7 +37,7 @@ export class AddNomineeComponent implements OnInit {
   selectedNominee: any;
   getMemInfo: any;
   newAccType: any;
-  nomineeForm: FormGroup;
+  nomineeForm: UntypedFormGroup;
   private destroy$: Subject<void> = new Subject<void>();
   public nomineeVillage: IVillageDetails;
   updateButtonState: boolean = false;
@@ -59,7 +59,7 @@ export class AddNomineeComponent implements OnInit {
     private router: Router,
     private applicationService: MemberApplicationService,
     private toastr: ToastrService,
-    private fb: FormBuilder,
+    private fb: UntypedFormBuilder,
     public activeModal: NgbActiveModal,
     private toaster: ToastrService
   ) {
@@ -97,19 +97,19 @@ export class AddNomineeComponent implements OnInit {
   }
 
   private initializeForm() {
-    this.nomineeForm = new FormGroup({
-      Id: new FormControl(''),
-      NomineeName: new FormControl(''),
-      NomineeNID: new FormControl(''),
-      NomineeImg: new FormControl(''),
-      PreAddressLine1: new FormControl(''),
-      PreVillage: new FormControl('0', [Validators.required]),
-      PreVillageCode: new FormControl(''),
-      PreTelephone: new FormControl(''),
-      PreMobile: new FormControl(''),
-      PreEmail: new FormControl(''),
-      SharePer: new FormControl('', [Validators.required]),
-      Relation: new FormControl('', [Validators.required]),
+    this.nomineeForm = new UntypedFormGroup({
+      Id: new UntypedFormControl(''),
+      NomineeName: new UntypedFormControl(''),
+      NomineeNID: new UntypedFormControl(''),
+      NomineeImg: new UntypedFormControl(''),
+      PreAddressLine1: new UntypedFormControl(''),
+      PreVillage: new UntypedFormControl('0', [Validators.required]),
+      PreVillageCode: new UntypedFormControl(''),
+      PreTelephone: new UntypedFormControl(''),
+      PreMobile: new UntypedFormControl(''),
+      PreEmail: new UntypedFormControl(''),
+      SharePer: new UntypedFormControl('', [Validators.required]),
+      Relation: new UntypedFormControl('', [Validators.required]),
     });
     if( this.accountOpenService.checkTemp )
       this.getNomineeListTemp();

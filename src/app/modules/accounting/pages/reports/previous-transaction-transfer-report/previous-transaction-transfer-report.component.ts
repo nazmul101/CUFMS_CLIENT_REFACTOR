@@ -10,7 +10,7 @@ import {
   ReportKeyValue,
 } from 'src/app/Models/report-common.model';
 import { ReportEnum } from 'src/app/enums/report-enum';
-import { FormGroup, FormControl } from '@angular/forms';
+import { UntypedFormGroup, UntypedFormControl } from '@angular/forms';
 import { LoanReceivedReportService } from 'src/app/services/loanreceived-report.service';
 import {
   LoanReceivedReportInputHelp,
@@ -46,7 +46,7 @@ export class PreviousTransactionTransferReportComponent
   IsTellerDisabled: any;
   //chbShowZeroBalance: any;
 
-  PrevTransTransferListForm: FormGroup;
+  PrevTransTransferListForm: UntypedFormGroup;
 
   constructor(
     private spinner: NgxSpinnerService,
@@ -77,17 +77,17 @@ export class PreviousTransactionTransferReportComponent
     this.IsTellerDisabled = true;
     // this.chbShowZeroBalance = false;
 
-    this.PrevTransTransferListForm = new FormGroup({
+    this.PrevTransTransferListForm = new UntypedFormGroup({
       // IsAllAccType: new FormControl('true'),
-      IsAllTeller: new FormControl('true'),
+      IsAllTeller: new UntypedFormControl('true'),
 
       //  IsOldMem: new FormControl(false),
       // AccTypeCode: new FormControl(''),
-      TellerCode: new FormControl(''),
+      TellerCode: new UntypedFormControl(''),
       //  AccType: new FormControl('0'),
-      Teller: new FormControl('0'),
-      IssueFromDate: new FormControl(''),
-      IssueToDate: new FormControl(''),
+      Teller: new UntypedFormControl('0'),
+      IssueFromDate: new UntypedFormControl(''),
+      IssueToDate: new UntypedFormControl(''),
 
       //  IsAllMember: new FormControl('true'),
       //  MemNo: new FormControl(''),

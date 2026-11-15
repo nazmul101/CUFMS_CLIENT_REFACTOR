@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { FormControl, FormGroup } from '@angular/forms';
+import { UntypedFormControl, UntypedFormGroup } from '@angular/forms';
 import { Router } from '@angular/router';
 import { NgxSpinnerService } from 'ngx-spinner';
 import { ToastrService } from 'ngx-toastr';
@@ -12,7 +12,7 @@ import { AccountingService } from '../../services/accounting.service';
   styleUrls: ['./verify-member-signature-card.component.css'],
 })
 export class VerifyMemberSignatureCardComponent implements OnInit {
-  VerifyMemberSignatureCardForm: FormGroup;
+  VerifyMemberSignatureCardForm: UntypedFormGroup;
   memInfo = [];
   url: any;
   msg = '';
@@ -39,10 +39,10 @@ export class VerifyMemberSignatureCardComponent implements OnInit {
     this.showOld = false;
   }
   private initializeForm() {
-    this.VerifyMemberSignatureCardForm = new FormGroup({
-      MemNo: new FormControl(''),
-      OldAccountNo: new FormControl(''),
-      AccountType: new FormControl('0'),
+    this.VerifyMemberSignatureCardForm = new UntypedFormGroup({
+      MemNo: new UntypedFormControl(''),
+      OldAccountNo: new UntypedFormControl(''),
+      AccountType: new UntypedFormControl('0'),
     });
     this.pageLoad();
   }

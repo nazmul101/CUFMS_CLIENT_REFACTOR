@@ -10,7 +10,7 @@ import {
   ReportKeyValue,
 } from 'src/app/Models/report-common.model';
 import { ReportEnum } from 'src/app/enums/report-enum';
-import { FormGroup, FormControl } from '@angular/forms';
+import { UntypedFormGroup, UntypedFormControl } from '@angular/forms';
 import { LoanReceivedReportService } from 'src/app/services/loanreceived-report.service';
 import { LoanReceivedReportInputHelp } from 'src/app/Models/loanreceived-report.model';
 import { ToastrService } from 'ngx-toastr';
@@ -33,7 +33,7 @@ export class DepositMaturityReportComponent implements OnInit, OnDestroy {
   displayIFrame = false;
   storeMDate: any;
 
-  DepositMaturityDateForm: FormGroup;
+  DepositMaturityDateForm: UntypedFormGroup;
 
   constructor(
     private spinner: NgxSpinnerService,
@@ -56,10 +56,10 @@ export class DepositMaturityReportComponent implements OnInit, OnDestroy {
   private initializeForm() {
     this.MemberDetailsList = null;
 
-    this.DepositMaturityDateForm = new FormGroup({
-      MaturityDate: new FormControl(''),
-      AccTypeCode: new FormControl(''),
-      AccType: new FormControl('0'),
+    this.DepositMaturityDateForm = new UntypedFormGroup({
+      MaturityDate: new UntypedFormControl(''),
+      AccTypeCode: new UntypedFormControl(''),
+      AccType: new UntypedFormControl('0'),
       //AccStatus: new FormControl('1'),
     });
   }

@@ -10,7 +10,7 @@ import {
   ReportKeyValue,
 } from 'src/app/Models/report-common.model';
 import { ReportEnum } from 'src/app/enums/report-enum';
-import { FormGroup, FormControl } from '@angular/forms';
+import { UntypedFormGroup, UntypedFormControl } from '@angular/forms';
 import { LoanReceivedReportService } from 'src/app/services/loanreceived-report.service';
 import {
   LoanReceivedReportInputHelp,
@@ -60,7 +60,7 @@ export class CashCollectionReportComponent implements OnInit, OnDestroy {
 
   showSrlWiseOpt: boolean = true;
 
-  CashCollectionReportForm: FormGroup;
+  CashCollectionReportForm: UntypedFormGroup;
 
   constructor(
     private spinner: NgxSpinnerService,
@@ -94,33 +94,33 @@ export class CashCollectionReportComponent implements OnInit, OnDestroy {
     this.IsGroupDisabled = true;
     this.IsTellerDisabled = true;
 
-    this.CashCollectionReportForm = new FormGroup({
-      IsOldMem: new FormControl(false),
+    this.CashCollectionReportForm = new UntypedFormGroup({
+      IsOldMem: new UntypedFormControl(false),
 
-      IsAllAccType: new FormControl('true'),
-      AccTypeCode: new FormControl(''),
-      AccType: new FormControl('0'),
-      IsAllCollector: new FormControl('true'),
-      CollectorCode: new FormControl(''),
-      Collector: new FormControl('0'),
-      IsAllGroup: new FormControl('true'),
-      GroupCode: new FormControl(''),
-      Group: new FormControl('0'),
+      IsAllAccType: new UntypedFormControl('true'),
+      AccTypeCode: new UntypedFormControl(''),
+      AccType: new UntypedFormControl('0'),
+      IsAllCollector: new UntypedFormControl('true'),
+      CollectorCode: new UntypedFormControl(''),
+      Collector: new UntypedFormControl('0'),
+      IsAllGroup: new UntypedFormControl('true'),
+      GroupCode: new UntypedFormControl(''),
+      Group: new UntypedFormControl('0'),
 
-      IsAllTeller: new FormControl('true'),
-      TellerCode: new FormControl(''),
-      Teller: new FormControl('0'),
+      IsAllTeller: new UntypedFormControl('true'),
+      TellerCode: new UntypedFormControl(''),
+      Teller: new UntypedFormControl('0'),
 
-      IsAllMember: new FormControl('true'),
-      MemNo: new FormControl(''),
-      MemName: new FormControl(''),
+      IsAllMember: new UntypedFormControl('true'),
+      MemNo: new UntypedFormControl(''),
+      MemName: new UntypedFormControl(''),
 
-      IssueFromDate: new FormControl(''),
-      IssueToDate: new FormControl(''),
-      chbSkipLoanPurpose: new FormControl('true'),
+      IssueFromDate: new UntypedFormControl(''),
+      IssueToDate: new UntypedFormControl(''),
+      chbSkipLoanPurpose: new UntypedFormControl('true'),
 
-      rbRptOption: new FormControl('1'),
-      rbSrlNoWise: new FormControl('1'),
+      rbRptOption: new UntypedFormControl('1'),
+      rbSrlNoWise: new UntypedFormControl('1'),
     });
   }
 

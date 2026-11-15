@@ -14,7 +14,7 @@ import {
   ReportCommonModel,
   ReportKeyValue,
 } from 'src/app/Models/report-common.model';
-import { FormGroup, FormControl } from '@angular/forms';
+import { UntypedFormGroup, UntypedFormControl } from '@angular/forms';
 import { LoanReceivedReportService } from 'src/app/services/loanreceived-report.service';
 import {
   LoanReceivedReportInputHelp,
@@ -47,7 +47,7 @@ export class LoanApprovedAndRejectedReportComponent implements OnInit {
   CollectorName: any;
   GroupName: any;
   rbShowHide: boolean = false;
-  LoanApprovedRejectForm: FormGroup;
+  LoanApprovedRejectForm: UntypedFormGroup;
 
   storeFvalue: any;
   storeTvalue: any;
@@ -71,17 +71,17 @@ export class LoanApprovedAndRejectedReportComponent implements OnInit {
     this.initializeForm();
   }
   private initializeForm() {
-    this.LoanApprovedRejectForm = new FormGroup({
-      CollectorChb: new FormControl('0'),
-      CollectorCodeInput: new FormControl(''),
-      CollectorCodeDdl: new FormControl('0'),
-      GroupChb: new FormControl('0'),
-      GroupNameInput: new FormControl(''),
-      AllGroupDdl: new FormControl('0'),
-      IssueFromDate: new FormControl(''),
-      IssueToDate: new FormControl(''),
-      LoanInfoeRb: new FormControl('0'),
-      LoanApprovedRb: new FormControl('1'),
+    this.LoanApprovedRejectForm = new UntypedFormGroup({
+      CollectorChb: new UntypedFormControl('0'),
+      CollectorCodeInput: new UntypedFormControl(''),
+      CollectorCodeDdl: new UntypedFormControl('0'),
+      GroupChb: new UntypedFormControl('0'),
+      GroupNameInput: new UntypedFormControl(''),
+      AllGroupDdl: new UntypedFormControl('0'),
+      IssueFromDate: new UntypedFormControl(''),
+      IssueToDate: new UntypedFormControl(''),
+      LoanInfoeRb: new UntypedFormControl('0'),
+      LoanApprovedRb: new UntypedFormControl('1'),
     });
     this.LoanApprovedRejectForm.get('CollectorCodeDdl').disable();
     this.LoanApprovedRejectForm.get('AllGroupDdl').disable();

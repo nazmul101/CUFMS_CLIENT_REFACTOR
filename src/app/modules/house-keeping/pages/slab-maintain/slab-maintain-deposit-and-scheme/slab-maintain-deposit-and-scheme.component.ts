@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { FormControl, FormGroup } from '@angular/forms';
+import { UntypedFormControl, UntypedFormGroup } from '@angular/forms';
 import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
 import { NgxSpinnerService } from 'ngx-spinner';
 import { ToastrService } from 'ngx-toastr';
@@ -27,7 +27,7 @@ export class SlabMaintainDepositAndSchemeComponent implements OnInit {
   btnUpdate: boolean = false;
   btnUpdatePre: boolean = false;
   btnDelete: boolean = false;
-  SlabMaintainLoanForm: FormGroup;
+  SlabMaintainLoanForm: UntypedFormGroup;
   memberTypeEnum: AccountTypeClassModel[] = [];
   slabMaintainLoadData: SlabMaintainDepositAndSchemeLoadDataModel = new SlabMaintainDepositAndSchemeLoadDataModel();
   constructor(
@@ -44,19 +44,19 @@ export class SlabMaintainDepositAndSchemeComponent implements OnInit {
     this.loadData();
   }
   initializeForm() {
-    this.SlabMaintainLoanForm = new FormGroup({
-      TypeClass: new FormControl(this.slabService.data.TypeClass),
-      TypeCode: new FormControl(this.slabService.data.TypeCode),
-      SlabFlag: new FormControl('0'),
-      PensionRecord: new FormControl('0'),
-      PeriodMonth: new FormControl('0'),
-      BenefitAmount: new FormControl('0'),
-      PensionInterestRate: new FormControl('0'),
-      PenalAmount: new FormControl('0'),
-      BonusAmount: new FormControl('0'),
-      InterestRate: new FormControl('0'),
-      MonthBelow: new FormControl('0'),
-      SlabId: new FormControl('0'),
+    this.SlabMaintainLoanForm = new UntypedFormGroup({
+      TypeClass: new UntypedFormControl(this.slabService.data.TypeClass),
+      TypeCode: new UntypedFormControl(this.slabService.data.TypeCode),
+      SlabFlag: new UntypedFormControl('0'),
+      PensionRecord: new UntypedFormControl('0'),
+      PeriodMonth: new UntypedFormControl('0'),
+      BenefitAmount: new UntypedFormControl('0'),
+      PensionInterestRate: new UntypedFormControl('0'),
+      PenalAmount: new UntypedFormControl('0'),
+      BonusAmount: new UntypedFormControl('0'),
+      InterestRate: new UntypedFormControl('0'),
+      MonthBelow: new UntypedFormControl('0'),
+      SlabId: new UntypedFormControl('0'),
     });
   }
   loadData() {

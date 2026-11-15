@@ -1,9 +1,9 @@
 import { Component, OnDestroy, OnInit } from '@angular/core';
 import {
-  FormArray,
-  FormBuilder,
-  FormControl,
-  FormGroup,
+  UntypedFormArray,
+  UntypedFormBuilder,
+  UntypedFormControl,
+  UntypedFormGroup,
   Validators,
 } from '@angular/forms';
 import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
@@ -41,7 +41,7 @@ import { IAutoVoucherModel } from 'src/app/modules/house-keeping/models/system-s
 })
 export class CashDepositComponent implements OnInit, OnDestroy {
   module: string = '1';
-  cashDepositForm: FormGroup;
+  cashDepositForm: UntypedFormGroup;
   commonData: IApplicationCommonModel;
   UserData: UserInfo;
   private reportModel: ReportCommonModel = new ReportCommonModel();
@@ -51,7 +51,7 @@ export class CashDepositComponent implements OnInit, OnDestroy {
   public inputHelpData: CashDepositInputHelp = new CashDepositInputHelp();
   public detailsData: CashDepositViewModel = new CashDepositViewModel();
   public accountDetailsData: ICashDepositAccountDetails;
-  public DepositedAccountList: FormArray;
+  public DepositedAccountList: UntypedFormArray;
   public masterAccTypeList: ICashDepositTransactionModel[] = [];
   showModal: boolean = false;
   showUpdateModal: boolean = false;
@@ -76,7 +76,7 @@ export class CashDepositComponent implements OnInit, OnDestroy {
   public dataList: IAutoVoucherModel[]=[];
 
   constructor(
-    private fb: FormBuilder,
+    private fb: UntypedFormBuilder,
     private toaster: ToastrService,
     private pService: CashDepositService,
     private posService: SystemSetupService,
@@ -145,22 +145,22 @@ export class CashDepositComponent implements OnInit, OnDestroy {
 
   private initializeForm() {
     this.cashDepositForm = this.fb.group({
-      AccountTypeCode: new FormControl(''),
-      AccountType: new FormControl('0'),
-      OldAccountNo: new FormControl(''),
-      ManualAccountNo: new FormControl(''),
-      MemberNo: new FormControl('', [Validators.required]),
-      VoucherNo: new FormControl(''),
-      SpecialInstruction: new FormControl(''),
-      GLCodeHelp: new FormControl(false),
-      TotalAmount: new FormControl(0),
-      AmountReceived: new FormControl(0),
-      RefundAmount: new FormControl(0),
-      TrnMode: new FormControl(0),
+      AccountTypeCode: new UntypedFormControl(''),
+      AccountType: new UntypedFormControl('0'),
+      OldAccountNo: new UntypedFormControl(''),
+      ManualAccountNo: new UntypedFormControl(''),
+      MemberNo: new UntypedFormControl('', [Validators.required]),
+      VoucherNo: new UntypedFormControl(''),
+      SpecialInstruction: new UntypedFormControl(''),
+      GLCodeHelp: new UntypedFormControl(false),
+      TotalAmount: new UntypedFormControl(0),
+      AmountReceived: new UntypedFormControl(0),
+      RefundAmount: new UntypedFormControl(0),
+      TrnMode: new UntypedFormControl(0),
       DepositedAccountList: this.fb.array([]),
-      ModuleNo: new FormControl(''),
-      CheckValidation: new FormControl('0'),
-      CtrlAccCloseFlag: new FormControl('0'),
+      ModuleNo: new UntypedFormControl(''),
+      CheckValidation: new UntypedFormControl('0'),
+      CtrlAccCloseFlag: new UntypedFormControl('0'),
     });
     // this.addItem(new MemberGroupAccount());
     //document.getElementById(`AccountTypeCode`).focus();
@@ -233,7 +233,7 @@ export class CashDepositComponent implements OnInit, OnDestroy {
   public addItem(x: ICashDepositTransactionModel): void {
     this.DepositedAccountList = this.cashDepositForm.get(
       'DepositedAccountList'
-    ) as FormArray;
+    ) as UntypedFormArray;
     this.DepositedAccountList.push(this.AddToDepositedAccount(x));
   }
 
@@ -364,7 +364,7 @@ export class CashDepositComponent implements OnInit, OnDestroy {
   async ReloadRepositList(data: ICashDepositTransactionModel[]) {
     this.DepositedAccountList = this.cashDepositForm.get(
       'DepositedAccountList'
-    ) as FormArray;
+    ) as UntypedFormArray;
     while (this.DepositedAccountList.length !== 0) {
       this.DepositedAccountList.removeAt(0);
     }
@@ -409,7 +409,7 @@ export class CashDepositComponent implements OnInit, OnDestroy {
     }
   }
 
-  public deleteItem(i: number, x: FormGroup) {
+  public deleteItem(i: number, x: UntypedFormGroup) {
     //var item = x.value as ICashDepositTransactionModel;
     var id = this.detailsData.DepositTransactions[i].Id;
     this.pService
@@ -422,7 +422,7 @@ export class CashDepositComponent implements OnInit, OnDestroy {
       });
   }
 
-  private AddToDepositedAccount(x: ICashDepositTransactionModel): FormGroup {
+  private AddToDepositedAccount(x: ICashDepositTransactionModel): UntypedFormGroup {
     return this.fb.group({
       GLAccNo: [x.GLAccNo],
       GLAccDesc: [x.GLAccDesc],
@@ -564,7 +564,7 @@ export class CashDepositComponent implements OnInit, OnDestroy {
     }
   }
 
-  async onGLCode(i: number, x: FormGroup): Promise<void> {
+  async onGLCode(i: number, x: UntypedFormGroup): Promise<void> {
     //('GLCodeChangeOK===>', this.detailsData.DepositTransactions);
    // console.log('X ValueOKOK===>', x);
 
@@ -694,7 +694,7 @@ export class CashDepositComponent implements OnInit, OnDestroy {
       this.atyclass4 = true;
     }
   }
-  onGLAccNoEnterHandler(e: KeyboardEvent, i: number, x: FormGroup): void {
+  onGLAccNoEnterHandler(e: KeyboardEvent, i: number, x: UntypedFormGroup): void {
     if (e.keyCode != 13) return;
     // if (Number(this.detailsData.DepositTransactions[i].GLAccNo) == 0) {
     //   document.getElementById(`amount_received`).focus();
@@ -715,7 +715,7 @@ export class CashDepositComponent implements OnInit, OnDestroy {
       document.getElementById(`MemberNo`).focus();
     }
   }
-  async onAmountEnterHandler(e: KeyboardEvent, i: number, x: FormGroup) {
+  async onAmountEnterHandler(e: KeyboardEvent, i: number, x: UntypedFormGroup) {
     if (e.keyCode != 13) return;
     var item = x.value as ICashDepositTransactionModel;
     this.detailsData.DepositTransactions[i].Selected = true;
@@ -748,7 +748,7 @@ export class CashDepositComponent implements OnInit, OnDestroy {
       });
   }
 
-  async onAmountChange(e: KeyboardEvent, i: number, x: FormGroup) {
+  async onAmountChange(e: KeyboardEvent, i: number, x: UntypedFormGroup) {
     var item = x.value as ICashDepositTransactionModel;
     this.detailsData.DepositTransactions[i].Selected = true;
     this.detailsData.DepositTransactions[i].TrnAmount = item.TrnAmount;

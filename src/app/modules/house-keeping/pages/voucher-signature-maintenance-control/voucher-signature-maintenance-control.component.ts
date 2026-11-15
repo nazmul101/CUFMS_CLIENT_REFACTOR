@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { FormControl, FormGroup, Validators } from '@angular/forms';
+import { UntypedFormControl, UntypedFormGroup, Validators } from '@angular/forms';
 import { Router } from '@angular/router';
 import { NgxSpinnerService } from 'ngx-spinner';
 import { ToastrService } from 'ngx-toastr';
@@ -20,7 +20,7 @@ import { HouseKeepingService } from '../../house-keeping.service';
 export class VoucherSignatureMaintenanceControlComponent implements OnInit {
   private destroy$: Subject<void> = new Subject<void>();
   dataList = [];
-  SmsDdlForm: FormGroup;
+  SmsDdlForm: UntypedFormGroup;
   GetInputHelpData: VoucherSignatureMaintenancePageLoadModel = new VoucherSignatureMaintenancePageLoadModel();
   GetTextBoxData:VoucherSignatureMaintenanceTextDataModel=new VoucherSignatureMaintenanceTextDataModel();
   selectedCode: any = null;
@@ -51,12 +51,12 @@ export class VoucherSignatureMaintenanceControlComponent implements OnInit {
   }
   private initializeForm() {
     this.text1Status=true;
-    this.SmsDdlForm = new FormGroup({
-      SelectedOptionCode: new FormControl('0'),
-      Signature1: new FormControl(''),
-      Signature2: new FormControl(''),
-      Signature3: new FormControl(''),
-      Signature4: new FormControl(''),
+    this.SmsDdlForm = new UntypedFormGroup({
+      SelectedOptionCode: new UntypedFormControl('0'),
+      Signature1: new UntypedFormControl(''),
+      Signature2: new UntypedFormControl(''),
+      Signature3: new UntypedFormControl(''),
+      Signature4: new UntypedFormControl(''),
       //Signature5: new FormControl(''),
       
     });

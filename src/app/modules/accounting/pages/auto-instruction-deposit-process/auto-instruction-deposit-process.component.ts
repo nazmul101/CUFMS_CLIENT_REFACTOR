@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { FormControl, FormGroup } from '@angular/forms';
+import { UntypedFormControl, UntypedFormGroup } from '@angular/forms';
 import { ToastrService } from 'ngx-toastr';
 import { NgxSpinnerService } from 'ngx-spinner';
 import { first, takeUntil } from 'rxjs/operators';
@@ -21,7 +21,7 @@ import { getCommonData } from 'src/app/selector/user.selectors';
   styleUrls: ['./auto-instruction-deposit-process.component.css'],
 })
 export class AutoInstructionDepositProcessComponent implements OnInit {
-  AutoInstructionDepositProcessForm: FormGroup;
+  AutoInstructionDepositProcessForm: UntypedFormGroup;
   accTypeList = [];
   accInfoList: any = [];
   InstructionDepositList = [];
@@ -50,9 +50,9 @@ export class AutoInstructionDepositProcessComponent implements OnInit {
   }
 
   private initializeForm() {
-    this.AutoInstructionDepositProcessForm = new FormGroup({
-      SelectedAccountType: new FormControl('0'),
-      VoucherNo: new FormControl(''),
+    this.AutoInstructionDepositProcessForm = new UntypedFormGroup({
+      SelectedAccountType: new UntypedFormControl('0'),
+      VoucherNo: new UntypedFormControl(''),
     });
   }
 

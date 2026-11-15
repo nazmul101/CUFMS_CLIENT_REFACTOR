@@ -1,6 +1,6 @@
 import { DatePipe } from '@angular/common';
 import { Component, OnDestroy, OnInit } from '@angular/core';
-import { FormControl, FormGroup } from '@angular/forms';
+import { UntypedFormControl, UntypedFormGroup } from '@angular/forms';
 import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
 import { NgxSpinnerService } from 'ngx-spinner';
 import { ToastrService } from 'ngx-toastr';
@@ -43,7 +43,7 @@ export class MemberNomineeStatementReportComponent
   IsAccTypeDisabled: any;
   //chbShowZeroBalance: any;
 
-  MemberNomineeStatementForm: FormGroup;
+  MemberNomineeStatementForm: UntypedFormGroup;
 
   constructor(
     private spinner: NgxSpinnerService,
@@ -72,14 +72,14 @@ export class MemberNomineeStatementReportComponent
     this.IsAccTypeDisabled = true;
     // this.chbShowZeroBalance = false;
 
-    this.MemberNomineeStatementForm = new FormGroup({
-      IsAllAccType: new FormControl('true'),
+    this.MemberNomineeStatementForm = new UntypedFormGroup({
+      IsAllAccType: new UntypedFormControl('true'),
 
-      IsOldMem: new FormControl(false),
-      AccTypeCode: new FormControl(''),
-      AccType: new FormControl('0'),
-      MemNo: new FormControl(''),
-      MemName: new FormControl(''),
+      IsOldMem: new UntypedFormControl(false),
+      AccTypeCode: new UntypedFormControl(''),
+      AccType: new UntypedFormControl('0'),
+      MemNo: new UntypedFormControl(''),
+      MemName: new UntypedFormControl(''),
     });
   }
 

@@ -10,7 +10,7 @@ import {
   ReportKeyValue,
 } from 'src/app/Models/report-common.model';
 import { ReportEnum } from 'src/app/enums/report-enum';
-import { FormGroup, FormControl } from '@angular/forms';
+import { UntypedFormGroup, UntypedFormControl } from '@angular/forms';
 import { LoanReceivedReportService } from 'src/app/services/loanreceived-report.service';
 import { JournalReportService } from 'src/app/services/journal-report.service';
 import {
@@ -53,7 +53,7 @@ export class VoterIdListComponent implements OnInit {
   iFrameUrl: SafeResourceUrl;
   displayIFrame = false;
   acc1: boolean = false;
-  VoterIdForm: FormGroup;
+  VoterIdForm: UntypedFormGroup;
 
   vchNo: any;
   chbIsAccountType: boolean = false;
@@ -101,18 +101,18 @@ export class VoterIdListComponent implements OnInit {
     this.VoterIdForm.get('AccountType2').disable();
   }
   private initializeForm() {
-    this.VoterIdForm = new FormGroup({
-      IsAccount1Checked: new FormControl(''),
-      IsAccount2Checked: new FormControl(''),
-      AccountType1: new FormControl('0'),
-      AccountType2: new FormControl('0'),
-      LanguageModeRb: new FormControl('0'),
-      PictureControl: new FormControl('1'),
-      GenderControl: new FormControl('0'),
-      IssueFromDate1: new FormControl(''),
-      IssueToDate1: new FormControl(''),
-      IssueFromDate2: new FormControl(''),
-      IssueToDate2: new FormControl(''),
+    this.VoterIdForm = new UntypedFormGroup({
+      IsAccount1Checked: new UntypedFormControl(''),
+      IsAccount2Checked: new UntypedFormControl(''),
+      AccountType1: new UntypedFormControl('0'),
+      AccountType2: new UntypedFormControl('0'),
+      LanguageModeRb: new UntypedFormControl('0'),
+      PictureControl: new UntypedFormControl('1'),
+      GenderControl: new UntypedFormControl('0'),
+      IssueFromDate1: new UntypedFormControl(''),
+      IssueToDate1: new UntypedFormControl(''),
+      IssueFromDate2: new UntypedFormControl(''),
+      IssueToDate2: new UntypedFormControl(''),
     });
     this.pictureValue = this.VoterIdForm.value.PictureControl;
     this.genderValue = this.VoterIdForm.value.GenderControl;

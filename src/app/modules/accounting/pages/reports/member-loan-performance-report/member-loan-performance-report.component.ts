@@ -10,7 +10,7 @@ import {
   ReportKeyValue,
 } from 'src/app/Models/report-common.model';
 import { ReportEnum } from 'src/app/enums/report-enum';
-import { FormGroup, FormControl, Validators } from '@angular/forms';
+import { UntypedFormGroup, UntypedFormControl, Validators } from '@angular/forms';
 import { LoanReceivedReportService } from 'src/app/services/loanreceived-report.service';
 import {
   LoanReceivedReportInputHelp,
@@ -43,7 +43,7 @@ export class MemberLoanPerformanceReportComponent implements OnInit, OnDestroy {
   iFrameUrl: SafeResourceUrl;
   displayIFrame = false;
   module: string = '1';
-  LoanPerformanceReportForm: FormGroup;
+  LoanPerformanceReportForm: UntypedFormGroup;
 
   constructor(
     private spinner: NgxSpinnerService,
@@ -99,10 +99,10 @@ export class MemberLoanPerformanceReportComponent implements OnInit, OnDestroy {
     this.destroy$.complete();
   }
   private initializeForm() {
-    this.LoanPerformanceReportForm = new FormGroup({
-      IsOldMem: new FormControl(false),
-      MemberNo: new FormControl('', [Validators.required]),
-      MemName: new FormControl(''),
+    this.LoanPerformanceReportForm = new UntypedFormGroup({
+      IsOldMem: new UntypedFormControl(false),
+      MemberNo: new UntypedFormControl('', [Validators.required]),
+      MemName: new UntypedFormControl(''),
     });
   }
 

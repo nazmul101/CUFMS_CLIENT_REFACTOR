@@ -1,9 +1,9 @@
 import { Component, OnDestroy, OnInit } from '@angular/core';
 import {
-  FormArray,
-  FormBuilder,
-  FormControl,
-  FormGroup,
+  UntypedFormArray,
+  UntypedFormBuilder,
+  UntypedFormControl,
+  UntypedFormGroup,
   Validators,
 } from '@angular/forms';
 import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
@@ -37,7 +37,7 @@ import {
   styleUrls: ['./member-deposit-query.component.css'],
 })
 export class MemberDepositQueryComponent implements OnInit, OnDestroy {
-  depositQueryForm: FormGroup;
+  depositQueryForm: UntypedFormGroup;
   UserData: UserInfo;
   private reportModel: ReportCommonModel = new ReportCommonModel();
   ApplicationNoReject: any;
@@ -46,7 +46,7 @@ export class MemberDepositQueryComponent implements OnInit, OnDestroy {
   private destroy$: Subject<void> = new Subject<void>();
   public inputHelpData: DepositQueryInputHelp = new DepositQueryInputHelp();
   public queryDataDetails: DepositQueryDataModel = new DepositQueryDataModel();
-  public Transactions: FormArray;
+  public Transactions: UntypedFormArray;
   public transactionList: IDepositQueryTransactionModel[];
   public isDisabled: boolean = false;
   public PrintFlag: any;
@@ -57,7 +57,7 @@ export class MemberDepositQueryComponent implements OnInit, OnDestroy {
   CorrAccBalance: any;
 
   constructor(
-    private fb: FormBuilder,
+    private fb: UntypedFormBuilder,
     private toaster: ToastrService,
     private pService: DepositQueryService,
     private spinner: NgxSpinnerService,
@@ -86,18 +86,18 @@ export class MemberDepositQueryComponent implements OnInit, OnDestroy {
 
   private initializeForm() {
     this.depositQueryForm = this.fb.group({
-      IsCashDeposit: new FormControl('true'),
-      AccountTypeCode: new FormControl(''),
-      AccountTypeId: new FormControl('0'),
-      MemberName: new FormControl(''),
-      OldAccountNo: new FormControl(''),
-      ManualAccountNo: new FormControl(''),
-      CorrAccountNo: new FormControl(''),
-      CorrAccountBalance: new FormControl('0'),
-      MemberNo: new FormControl('', [Validators.required]),
-      VoucherNo: new FormControl(''),
-      MemType: new FormControl(''),
-      TotalAmount: new FormControl(0),
+      IsCashDeposit: new UntypedFormControl('true'),
+      AccountTypeCode: new UntypedFormControl(''),
+      AccountTypeId: new UntypedFormControl('0'),
+      MemberName: new UntypedFormControl(''),
+      OldAccountNo: new UntypedFormControl(''),
+      ManualAccountNo: new UntypedFormControl(''),
+      CorrAccountNo: new UntypedFormControl(''),
+      CorrAccountBalance: new UntypedFormControl('0'),
+      MemberNo: new UntypedFormControl('', [Validators.required]),
+      VoucherNo: new UntypedFormControl(''),
+      MemType: new UntypedFormControl(''),
+      TotalAmount: new UntypedFormControl(0),
       Transactions: this.fb.array([]),
     });
   }
@@ -260,12 +260,12 @@ export class MemberDepositQueryComponent implements OnInit, OnDestroy {
   }
 
   public addItem(x: IDepositQueryTransactionModel): void {
-    this.Transactions = this.depositQueryForm.get('Transactions') as FormArray;
+    this.Transactions = this.depositQueryForm.get('Transactions') as UntypedFormArray;
     this.Transactions.push(this.AddToTransactions(x));
   }
 
   public ReloadTransactions(data: IDepositQueryTransactionModel[]): void {
-    this.Transactions = this.depositQueryForm.get('Transactions') as FormArray;
+    this.Transactions = this.depositQueryForm.get('Transactions') as UntypedFormArray;
     while (this.Transactions.length !== 0) {
       this.Transactions.removeAt(0);
     }
@@ -285,7 +285,7 @@ export class MemberDepositQueryComponent implements OnInit, OnDestroy {
     );
   }
 
-  private AddToTransactions(x: IDepositQueryTransactionModel): FormGroup {
+  private AddToTransactions(x: IDepositQueryTransactionModel): UntypedFormGroup {
     console.log(x);
     return this.fb.group({
       GLAccNo: [x.GLAccNo],
@@ -301,7 +301,7 @@ export class MemberDepositQueryComponent implements OnInit, OnDestroy {
     });
   }
 
-  onItemChange(i: number, x: FormGroup): void {
+  onItemChange(i: number, x: UntypedFormGroup): void {
     this.spinner.show();
     var fValue = this.getFormValue() as DepositQueryCreateModel;
     var item = x.value as IDepositQueryTransactionModel;
@@ -344,7 +344,7 @@ export class MemberDepositQueryComponent implements OnInit, OnDestroy {
       });
   }
 
-  onAmountEnterHandler(e: KeyboardEvent, i: number, x: FormGroup) {
+  onAmountEnterHandler(e: KeyboardEvent, i: number, x: UntypedFormGroup) {
     if (e.keyCode != 13) return;
     if (i + 1 == this.Transactions.length)
       setTimeout(() => document.getElementById(`update`).focus(), 100);

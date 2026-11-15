@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { FormControl, FormGroup } from '@angular/forms';
+import { UntypedFormControl, UntypedFormGroup } from '@angular/forms';
 import { Router } from '@angular/router';
 import { NgxSpinnerService } from 'ngx-spinner';
 import { ToastrService } from 'ngx-toastr';
@@ -17,7 +17,7 @@ export class AccountLedgerBalanceSmsServiceComponent implements OnInit {
   collectorCodeList: any;
   groupNameList: any;
   processDate: any;
-  accLedgerBalanceSMSForm: FormGroup;
+  accLedgerBalanceSMSForm: UntypedFormGroup;
   isDisableCollector: boolean = true;
   isDisableGroup: boolean = true;
   selectedAccTypeList: any[] = [];
@@ -43,9 +43,9 @@ export class AccountLedgerBalanceSmsServiceComponent implements OnInit {
   }
 
   initializeForm() {
-    this.accLedgerBalanceSMSForm = new FormGroup({
-      CollectorCode: new FormControl('0'),
-      GroupName: new FormControl('0'),
+    this.accLedgerBalanceSMSForm = new UntypedFormGroup({
+      CollectorCode: new UntypedFormControl('0'),
+      GroupName: new UntypedFormControl('0'),
     });
     this.accLedgerBalanceSMSForm.controls['CollectorCode'].disable();
     this.accLedgerBalanceSMSForm.controls['GroupName'].disable();

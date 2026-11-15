@@ -14,7 +14,7 @@ import {
   ReportCommonModel,
   ReportKeyValue,
 } from 'src/app/Models/report-common.model';
-import { FormGroup, FormControl } from '@angular/forms';
+import { UntypedFormGroup, UntypedFormControl } from '@angular/forms';
 import { LoanReceivedReportService } from 'src/app/services/loanreceived-report.service';
 import {
   LoanReceivedReportInputHelp,
@@ -45,7 +45,7 @@ export class MemberAdmissionFormComponent implements OnInit {
   private reportModel: ReportCommonModel = new ReportCommonModel();
   iFrameUrl: SafeResourceUrl;
   displayIFrame = false;
-  MemberAdmissionForm: FormGroup;
+  MemberAdmissionForm: UntypedFormGroup;
 
   constructor(
     private spinner: NgxSpinnerService,
@@ -66,11 +66,11 @@ export class MemberAdmissionFormComponent implements OnInit {
     this.initializeForm();
   }
   private initializeForm() {
-    this.MemberAdmissionForm = new FormGroup({
-      AllMemberFrom: new FormControl('0'),
-      AllMemberTo: new FormControl('0'),
-      MemberFrom: new FormControl(''),
-      MemberTo: new FormControl(''),
+    this.MemberAdmissionForm = new UntypedFormGroup({
+      AllMemberFrom: new UntypedFormControl('0'),
+      AllMemberTo: new UntypedFormControl('0'),
+      MemberFrom: new UntypedFormControl(''),
+      MemberTo: new UntypedFormControl(''),
     });
     this.getInputHelpData();
   }

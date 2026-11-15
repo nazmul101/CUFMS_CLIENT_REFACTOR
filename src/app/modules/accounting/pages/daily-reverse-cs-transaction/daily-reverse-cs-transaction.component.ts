@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { FormGroup, FormControl } from '@angular/forms';
+import { UntypedFormGroup, UntypedFormControl } from '@angular/forms';
 import {
   ActivatedRoute,
   ActivatedRouteSnapshot,
@@ -18,7 +18,7 @@ import { BudgetParameterService } from '../../services/accounting module/budget-
 })
 export class DailyReverseCsTransactionComponent implements OnInit {
   module: string = '1';
-  DailyReverseCSTrnForm: FormGroup;
+  DailyReverseCSTrnForm: UntypedFormGroup;
   showOk: boolean = false;
   showDelete: boolean = false;
   searchBtnDis: boolean = true;
@@ -81,11 +81,11 @@ export class DailyReverseCsTransactionComponent implements OnInit {
     document.getElementById(`voucherNoInput`).focus();
   }
   initializeForm() {
-    this.DailyReverseCSTrnForm = new FormGroup({
-      VoucherNo: new FormControl(''),
-      TransactionDate: new FormControl(''),
-      UserLevel: new FormControl(''),
-      ModuleNo: new FormControl(''),
+    this.DailyReverseCSTrnForm = new UntypedFormGroup({
+      VoucherNo: new UntypedFormControl(''),
+      TransactionDate: new UntypedFormControl(''),
+      UserLevel: new UntypedFormControl(''),
+      ModuleNo: new UntypedFormControl(''),
     });
     this.inputLoadData();
   }

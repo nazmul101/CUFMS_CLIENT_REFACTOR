@@ -1,6 +1,6 @@
 import { IdDescription } from 'src/app/interfaces/id-description';
 import { Component, OnInit } from '@angular/core';
-import { FormControl, FormGroup, Validators } from '@angular/forms';
+import { UntypedFormControl, UntypedFormGroup, Validators } from '@angular/forms';
 import { ToastrService } from 'ngx-toastr';
 import { NgxSpinnerService } from 'ngx-spinner';
 import { first } from 'rxjs/operators';
@@ -14,7 +14,7 @@ import { MemberStatusModel } from '../../models/member-application.model';
   styleUrls: ['./member-status-change.component.css'],
 })
 export class MemberStatusChangeComponent implements OnInit {
-  MemberStatusChangeForm: FormGroup;
+  MemberStatusChangeForm: UntypedFormGroup;
   updateButtonText: string = 'Update';
   MemNo: string = '';
   MemType: string = '';
@@ -34,12 +34,12 @@ export class MemberStatusChangeComponent implements OnInit {
   }
 
   private initializeForm() {
-    this.MemberStatusChangeForm = new FormGroup({
-      MemberNo: new FormControl(''),
-      Since: new FormControl(''),
-      CurrentStatus: new FormControl(''),
-      SelectedChangeStatus: new FormControl('0'),
-      StatusDate: new FormControl(''),
+    this.MemberStatusChangeForm = new UntypedFormGroup({
+      MemberNo: new UntypedFormControl(''),
+      Since: new UntypedFormControl(''),
+      CurrentStatus: new UntypedFormControl(''),
+      SelectedChangeStatus: new UntypedFormControl('0'),
+      StatusDate: new UntypedFormControl(''),
     });
   }
 

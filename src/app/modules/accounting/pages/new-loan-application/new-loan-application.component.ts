@@ -6,9 +6,9 @@ import {
   Directive,
 } from '@angular/core';
 import {
-  FormBuilder,
-  FormControl,
-  FormGroup,
+  UntypedFormBuilder,
+  UntypedFormControl,
+  UntypedFormGroup,
   Validators,
 } from '@angular/forms';
 import { ToastrService } from 'ngx-toastr';
@@ -36,7 +36,7 @@ import { ImageProcessingService } from 'src/app/services/image-processing.servic
 })
 export class NewLoanApplicationComponent implements OnInit, AfterViewChecked {
   module: string = '1';
-  loanApplicationForm: FormGroup;
+  loanApplicationForm: UntypedFormGroup;
   totalGuaranty: number = 0;
   newLoanApplication: LoanApplicationCreateModel;
   showModal: boolean = false;
@@ -44,7 +44,7 @@ export class NewLoanApplicationComponent implements OnInit, AfterViewChecked {
   imageUrl: string = '';
   private destroy$: Subject<void> = new Subject<void>();
   constructor(
-    private fb: FormBuilder,
+    private fb: UntypedFormBuilder,
     private toaster: ToastrService,
     private spinner: NgxSpinnerService,
     private readonly changeDetectorRef: ChangeDetectorRef,
@@ -98,61 +98,61 @@ export class NewLoanApplicationComponent implements OnInit, AfterViewChecked {
 
   private initializeForm() {
     this.loanApplicationForm = this.fb.group({
-      TotalGaurantyAmount: new FormControl(''),
-      LoanModule: new FormControl(''),
+      TotalGaurantyAmount: new UntypedFormControl(''),
+      LoanModule: new UntypedFormControl(''),
 
       loanInfo: this.fb.group({
-        ApplicationDate: new FormControl(''),
-        AccAtyClass: new FormControl(''),
-        MemType: new FormControl('0'),
-        LoanAccountTypeCode: new FormControl('', [Validators.required]),
-        LoanAccountType: new FormControl('0'),
-        LoanAccCorrType: new FormControl(null), //as a hidden for correct account type get
-        CorrAccountNo: new FormControl(''),
-        CorrAccountTitle: new FormControl(''),
-        IsAutoTrfCorrAccount: new FormControl(false),
-        LoanMemberNo: new FormControl('', [Validators.required]),
-        LoanMemberName: new FormControl('', [Validators.required]),
-        LoanApplicationAmount: new FormControl('', [Validators.required]),
-        LoanInterestRate: new FormControl(''),
-        LoanCategoryCode: new FormControl('1'),
-        LoanCategory: new FormControl('1'),
-        LoanExpDate: new FormControl(''),
-        LoanPurposeCode: new FormControl(''),
-        LoanPurpose: new FormControl('0'),
-        LoanInterestCalMethodCode: new FormControl('1'),
-        LoanInterestCalMethod: new FormControl('1'),
-        LoanSuretyMemNo: new FormControl(''),
-        LoanSuretyMemName: new FormControl(''),
-        AccPeriod: new FormControl(''),
-        StepsOfLoan: new FormControl(''),
-        LoanPerformance: new FormControl(''),
-        TotalDepAmount: new FormControl(''),
+        ApplicationDate: new UntypedFormControl(''),
+        AccAtyClass: new UntypedFormControl(''),
+        MemType: new UntypedFormControl('0'),
+        LoanAccountTypeCode: new UntypedFormControl('', [Validators.required]),
+        LoanAccountType: new UntypedFormControl('0'),
+        LoanAccCorrType: new UntypedFormControl(null), //as a hidden for correct account type get
+        CorrAccountNo: new UntypedFormControl(''),
+        CorrAccountTitle: new UntypedFormControl(''),
+        IsAutoTrfCorrAccount: new UntypedFormControl(false),
+        LoanMemberNo: new UntypedFormControl('', [Validators.required]),
+        LoanMemberName: new UntypedFormControl('', [Validators.required]),
+        LoanApplicationAmount: new UntypedFormControl('', [Validators.required]),
+        LoanInterestRate: new UntypedFormControl(''),
+        LoanCategoryCode: new UntypedFormControl('1'),
+        LoanCategory: new UntypedFormControl('1'),
+        LoanExpDate: new UntypedFormControl(''),
+        LoanPurposeCode: new UntypedFormControl(''),
+        LoanPurpose: new UntypedFormControl('0'),
+        LoanInterestCalMethodCode: new UntypedFormControl('1'),
+        LoanInterestCalMethod: new UntypedFormControl('1'),
+        LoanSuretyMemNo: new UntypedFormControl(''),
+        LoanSuretyMemName: new UntypedFormControl(''),
+        AccPeriod: new UntypedFormControl(''),
+        StepsOfLoan: new UntypedFormControl(''),
+        LoanPerformance: new UntypedFormControl(''),
+        TotalDepAmount: new UntypedFormControl(''),
 
-        LoanNoInstallment: new FormControl(''),
-        LoanInstallmentAmount: new FormControl(''),
-        LoanLastInstallmentAmount: new FormControl(''),
-        LoanFirstInstallmentdate: new FormControl(''),
-        LoanGracePeriod: new FormControl(''),
-        AccTypeMode: new FormControl(''),
-        LoanSecondInstallmentdate: new FormControl(''),
-        LoanSuretyMemType: new FormControl(''),
-        DepositMode: new FormControl(''),
-        LoanCalculationMethod: new FormControl(''),
-        PrmLoanGuarantyAmtPerc: new FormControl(''),
-        WeeklyDay: new FormControl('1'),
+        LoanNoInstallment: new UntypedFormControl(''),
+        LoanInstallmentAmount: new UntypedFormControl(''),
+        LoanLastInstallmentAmount: new UntypedFormControl(''),
+        LoanFirstInstallmentdate: new UntypedFormControl(''),
+        LoanGracePeriod: new UntypedFormControl(''),
+        AccTypeMode: new UntypedFormControl(''),
+        LoanSecondInstallmentdate: new UntypedFormControl(''),
+        LoanSuretyMemType: new UntypedFormControl(''),
+        DepositMode: new UntypedFormControl(''),
+        LoanCalculationMethod: new UntypedFormControl(''),
+        PrmLoanGuarantyAmtPerc: new UntypedFormControl(''),
+        WeeklyDay: new UntypedFormControl('1'),
       }),
       shareGuarantorInfo: this.fb.group({
         DataShareList: [],
-        TotalShareGuarantorAmount: new FormControl(''),
+        TotalShareGuarantorAmount: new UntypedFormControl(''),
       }),
       depositGuarantorInfo: this.fb.group({
         DataDepositList: [],
-        TotalDepositGuarantorAmount: new FormControl(''),
+        TotalDepositGuarantorAmount: new UntypedFormControl(''),
       }),
       propertyGuarantorInfo: this.fb.group({
         DataPropertyList: [],
-        TotalPropertyGuarantorAmount: new FormControl(''),
+        TotalPropertyGuarantorAmount: new UntypedFormControl(''),
       }),
     });
   }

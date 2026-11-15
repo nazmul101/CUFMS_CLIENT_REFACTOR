@@ -10,7 +10,7 @@ import {
   ReportKeyValue,
 } from 'src/app/Models/report-common.model';
 import { ReportEnum } from 'src/app/enums/report-enum';
-import { FormGroup, FormControl } from '@angular/forms';
+import { UntypedFormGroup, UntypedFormControl } from '@angular/forms';
 import { LoanReceivedReportService } from 'src/app/services/loanreceived-report.service';
 import { LoanReceivedReportInputHelp } from 'src/app/Models/loanreceived-report.model';
 import { ToastrService } from 'ngx-toastr';
@@ -34,7 +34,7 @@ export class IdentityCardListComponent implements OnInit {
   iFrameUrl: SafeResourceUrl;
   displayIFrame = false;
 
-  IdentityCardReportForm: FormGroup;
+  IdentityCardReportForm: UntypedFormGroup;
   InputRowOne: boolean = false;
   InputRowTwo: boolean = false;
   FromToMember: boolean = false;
@@ -61,20 +61,20 @@ export class IdentityCardListComponent implements OnInit {
     this.initializeForm();
   }
   private initializeForm() {
-    this.IdentityCardReportForm = new FormGroup({
-      MonthControl: new FormControl('0'),
-      YearControl: new FormControl(''),
-      rbReportName: new FormControl('1'),
-      QrCode1: new FormControl(''),
-      QrCode2: new FormControl(''),
-      QrCode3: new FormControl(''),
-      QrCode4: new FormControl(''),
-      QrCode5: new FormControl(''),
-      QrCode6: new FormControl(''),
-      QrCode7: new FormControl(''),
-      QrCode8: new FormControl(''),
-      fromMemberNo: new FormControl(''),
-      toMemberNo: new FormControl(''),
+    this.IdentityCardReportForm = new UntypedFormGroup({
+      MonthControl: new UntypedFormControl('0'),
+      YearControl: new UntypedFormControl(''),
+      rbReportName: new UntypedFormControl('1'),
+      QrCode1: new UntypedFormControl(''),
+      QrCode2: new UntypedFormControl(''),
+      QrCode3: new UntypedFormControl(''),
+      QrCode4: new UntypedFormControl(''),
+      QrCode5: new UntypedFormControl(''),
+      QrCode6: new UntypedFormControl(''),
+      QrCode7: new UntypedFormControl(''),
+      QrCode8: new UntypedFormControl(''),
+      fromMemberNo: new UntypedFormControl(''),
+      toMemberNo: new UntypedFormControl(''),
     });
     this.getInputHelpData();
   }

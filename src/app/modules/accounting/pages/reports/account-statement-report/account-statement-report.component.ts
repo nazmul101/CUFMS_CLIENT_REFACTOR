@@ -10,7 +10,7 @@ import {
   ReportKeyValue,
 } from 'src/app/Models/report-common.model';
 import { ReportEnum } from 'src/app/enums/report-enum';
-import { FormGroup, FormControl, Validators } from '@angular/forms';
+import { UntypedFormGroup, UntypedFormControl, Validators } from '@angular/forms';
 import { LoanReceivedReportService } from 'src/app/services/loanreceived-report.service';
 import {
   LoanReceivedReportInputHelp,
@@ -57,7 +57,7 @@ export class AccountStatementReportComponent implements OnInit, OnDestroy {
   IsActiveOrClosedText: any;
   chbIsActiveAccStatus: boolean;
 
-  AccountStatementForm: FormGroup;
+  AccountStatementForm: UntypedFormGroup;
   storefDate: any;
   storetDate: any;
   showPenaltyText: string = 'Show Penalty';
@@ -134,20 +134,20 @@ export class AccountStatementReportComponent implements OnInit, OnDestroy {
     this.IsActiveOrClosedText = 'Active A/c';
     this.chbIsActiveAccStatus = true;
 
-    this.AccountStatementForm = new FormGroup({
-      IsOldMem: new FormControl(false),
-      AccTypeCode: new FormControl('', Validators.required),
-      AccType: new FormControl('0'),
-      OldAcNo: new FormControl(''),
-      MemNo: new FormControl('', Validators.required),
-      MemName: new FormControl(''),
-      AccNo: new FormControl('', Validators.required),
-      IssueFromDate: new FormControl(''),
-      IssueToDate: new FormControl(''),
-      Balance: new FormControl(''),
-      Status: new FormControl(''),
-      IsActiveAcc: new FormControl(true),
-      ShowPenalty: new FormControl(false),
+    this.AccountStatementForm = new UntypedFormGroup({
+      IsOldMem: new UntypedFormControl(false),
+      AccTypeCode: new UntypedFormControl('', Validators.required),
+      AccType: new UntypedFormControl('0'),
+      OldAcNo: new UntypedFormControl(''),
+      MemNo: new UntypedFormControl('', Validators.required),
+      MemName: new UntypedFormControl(''),
+      AccNo: new UntypedFormControl('', Validators.required),
+      IssueFromDate: new UntypedFormControl(''),
+      IssueToDate: new UntypedFormControl(''),
+      Balance: new UntypedFormControl(''),
+      Status: new UntypedFormControl(''),
+      IsActiveAcc: new UntypedFormControl(true),
+      ShowPenalty: new UntypedFormControl(false),
     });
   }
   private setDefaultOptions(): void {

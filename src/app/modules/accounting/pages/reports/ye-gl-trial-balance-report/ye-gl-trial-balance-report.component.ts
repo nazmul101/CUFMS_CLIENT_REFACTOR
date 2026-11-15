@@ -9,7 +9,7 @@ import {
   ReportCommonModel,
   ReportKeyValue,
 } from 'src/app/Models/report-common.model';
-import { FormGroup, FormControl } from '@angular/forms';
+import { UntypedFormGroup, UntypedFormControl } from '@angular/forms';
 import { LoanReceivedReportService } from 'src/app/services/loanreceived-report.service';
 import {
   LoanReceivedReportInputHelp,
@@ -39,7 +39,7 @@ export class YeGlTrialBalanceReportComponent implements OnInit {
   PageLoadData: any[] = [];
   storefDate: any;
   storetDate: any;
-  YEGLTrialBalanceForm: FormGroup;
+  YEGLTrialBalanceForm: UntypedFormGroup;
 
   constructor(
     private spinner: NgxSpinnerService,
@@ -58,10 +58,10 @@ export class YeGlTrialBalanceReportComponent implements OnInit {
     this.initializeForm();
   }
   private initializeForm() {
-    this.YEGLTrialBalanceForm = new FormGroup({
-      IssueFromDate: new FormControl(''),
-      IssueToDate: new FormControl(''),
-      showZeroChb: new FormControl(false),
+    this.YEGLTrialBalanceForm = new UntypedFormGroup({
+      IssueFromDate: new UntypedFormControl(''),
+      IssueToDate: new UntypedFormControl(''),
+      showZeroChb: new UntypedFormControl(false),
     });
 
     this.getInputHelpData();

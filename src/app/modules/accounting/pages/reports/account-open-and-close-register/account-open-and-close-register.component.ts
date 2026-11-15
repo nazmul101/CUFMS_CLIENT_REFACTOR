@@ -14,7 +14,7 @@ import {
   ReportCommonModel,
   ReportKeyValue,
 } from 'src/app/Models/report-common.model';
-import { FormGroup, FormControl } from '@angular/forms';
+import { UntypedFormGroup, UntypedFormControl } from '@angular/forms';
 import { LoanReceivedReportService } from 'src/app/services/loanreceived-report.service';
 import {
   LoanReceivedReportInputHelp,
@@ -53,7 +53,7 @@ export class AccountOpenAndCloseRegisterComponent implements OnInit {
   GroupDDLName: any;
   GenderName: any;
   GenderValue: any;
-  AccountOpenCloseForm: FormGroup;
+  AccountOpenCloseForm: UntypedFormGroup;
   storefDate: any;
   storetDate: any;
 
@@ -76,21 +76,21 @@ export class AccountOpenAndCloseRegisterComponent implements OnInit {
     this.initializeForm();
   }
   private initializeForm() {
-    this.AccountOpenCloseForm = new FormGroup({
-      CollectorChb: new FormControl('0'),
-      GroupChb: new FormControl('0'),
-      GenderChb: new FormControl('0'),
-      AllAccDdl: new FormControl('0'),
-      AllGenderDdl: new FormControl('0'),
-      AllGroupDdl: new FormControl('0'),
-      AllCollectorDdl: new FormControl('0'),
-      AllCollectorCodeInput: new FormControl(''),
-      AllGroupCodeInput: new FormControl(''),
-      InfoModeRb: new FormControl('0'),
-      IssueFromDate: new FormControl(''),
-      IssueToDate: new FormControl(''),
-      AccountTypeInput: new FormControl(''),
-      ByDate: new FormControl(''),
+    this.AccountOpenCloseForm = new UntypedFormGroup({
+      CollectorChb: new UntypedFormControl('0'),
+      GroupChb: new UntypedFormControl('0'),
+      GenderChb: new UntypedFormControl('0'),
+      AllAccDdl: new UntypedFormControl('0'),
+      AllGenderDdl: new UntypedFormControl('0'),
+      AllGroupDdl: new UntypedFormControl('0'),
+      AllCollectorDdl: new UntypedFormControl('0'),
+      AllCollectorCodeInput: new UntypedFormControl(''),
+      AllGroupCodeInput: new UntypedFormControl(''),
+      InfoModeRb: new UntypedFormControl('0'),
+      IssueFromDate: new UntypedFormControl(''),
+      IssueToDate: new UntypedFormControl(''),
+      AccountTypeInput: new UntypedFormControl(''),
+      ByDate: new UntypedFormControl(''),
     });
 
     this.getInputHelpData();

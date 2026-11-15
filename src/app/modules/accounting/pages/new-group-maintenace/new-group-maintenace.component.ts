@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { FormControl, FormGroup, Validators } from '@angular/forms';
+import { UntypedFormControl, UntypedFormGroup, Validators } from '@angular/forms';
 import { Router } from '@angular/router';
 import { NgxSpinnerService } from 'ngx-spinner';
 import { ToastrService } from 'ngx-toastr';
@@ -27,7 +27,7 @@ export class NewGroupMaintenaceComponent implements OnInit {
   DataList = [];
   groupInfo: GroupModel;
   selectedCode: any;
-  GroupCodeForm: FormGroup;
+  GroupCodeForm: UntypedFormGroup;
   btnUpdate: boolean = false;
   btnSubmit: boolean = true;
   Show: boolean = true;
@@ -67,17 +67,17 @@ export class NewGroupMaintenaceComponent implements OnInit {
   }
 
   private initializeForm() {
-    this.GroupCodeForm = new FormGroup({
-      Division: new FormControl('0'),
-      District: new FormControl('0'),
-      UpZila: new FormControl('0'),
-      Thana: new FormControl('0'),
-      AddressL1: new FormControl(''),
-      AddressL2: new FormControl(''),
-      AddressL3: new FormControl(''),
-      RegNo: new FormControl('', [Validators.required]),
-      Regdesc: new FormControl('0'),
-      RegName: new FormControl(''),
+    this.GroupCodeForm = new UntypedFormGroup({
+      Division: new UntypedFormControl('0'),
+      District: new UntypedFormControl('0'),
+      UpZila: new UntypedFormControl('0'),
+      Thana: new UntypedFormControl('0'),
+      AddressL1: new UntypedFormControl(''),
+      AddressL2: new UntypedFormControl(''),
+      AddressL3: new UntypedFormControl(''),
+      RegNo: new UntypedFormControl('', [Validators.required]),
+      Regdesc: new UntypedFormControl('0'),
+      RegName: new UntypedFormControl(''),
     });
     this.btnUpdate = false;
     this.btnSubmit = true;

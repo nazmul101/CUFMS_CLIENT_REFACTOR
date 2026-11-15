@@ -10,7 +10,7 @@ import {
   ReportKeyValue,
 } from 'src/app/Models/report-common.model';
 import { ReportEnum } from 'src/app/enums/report-enum';
-import { FormGroup, FormControl, Validators } from '@angular/forms';
+import { UntypedFormGroup, UntypedFormControl, Validators } from '@angular/forms';
 import { LoanReceivedReportService } from 'src/app/services/loanreceived-report.service';
 import {
   LoanReceivedReportInputHelp,
@@ -72,7 +72,7 @@ export class MemberPersonnalLedgerDetailReportComponent
   // ShowWhenUserlvl40: any;
   // ShowWhenUserlvlNot40: any;
 
-  MemberPersonnalLedgerForm: FormGroup;
+  MemberPersonnalLedgerForm: UntypedFormGroup;
 
   constructor(
     private spinner: NgxSpinnerService,
@@ -115,7 +115,7 @@ export class MemberPersonnalLedgerDetailReportComponent
     // this.ShowWhenUserlvl40 = false;
     // this.ShowWhenUserlvlNot40 = true;
 
-    this.MemberPersonnalLedgerForm = new FormGroup({
+    this.MemberPersonnalLedgerForm = new UntypedFormGroup({
       // IsAllAccType: new FormControl('true'),
       // IsAllTeller: new FormControl('true'),
       // IsAllBranch: new FormControl('true'),
@@ -130,19 +130,19 @@ export class MemberPersonnalLedgerDetailReportComponent
       // Teller: new FormControl('0'),
       // Branch: new FormControl('0'),
       // Trn: new FormControl('0'),
-      IsOldMem: new FormControl(false),
+      IsOldMem: new UntypedFormControl(false),
       //  AccTypeCode: new FormControl('', Validators.required),
       // AccType: new FormControl('0'),
       // OldAcNo: new FormControl(''),
-      MemNo: new FormControl('', Validators.required),
-      MemName: new FormControl(''),
+      MemNo: new UntypedFormControl('', Validators.required),
+      MemName: new UntypedFormControl(''),
       //AccNo: new FormControl('', Validators.required),
-      IssueFromDate: new FormControl(''),
-      IssueToDate: new FormControl(''),
+      IssueFromDate: new UntypedFormControl(''),
+      IssueToDate: new UntypedFormControl(''),
       // Balance: new FormControl(''),
       // Status: new FormControl(''),
       // IsActiveAcc: new FormControl(true),
-      WithCloseAc: new FormControl(false),
+      WithCloseAc: new UntypedFormControl(false),
       // rbConsolidated: new FormControl('1'),
       // rbOptConsolidated: new FormControl('1'),
 

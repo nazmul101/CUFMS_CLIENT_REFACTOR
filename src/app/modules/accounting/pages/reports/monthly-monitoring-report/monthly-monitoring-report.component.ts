@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { FormControl, FormGroup } from '@angular/forms';
+import { UntypedFormControl, UntypedFormGroup } from '@angular/forms';
 import { Router } from '@angular/router';
 import { NgxSpinnerService } from 'ngx-spinner';
 import { ToastrService } from 'ngx-toastr';
@@ -23,7 +23,7 @@ export class MonthlyMonitoringReportComponent implements OnInit {
   collectorCodeList: any;
   groupNameList: any;
   processDate: any;
-  monthlyMonitoringReportForm: FormGroup;
+  monthlyMonitoringReportForm: UntypedFormGroup;
   isDisableCollector: boolean = true;
   isDisableGroup: boolean = true;
   selectedAccTypeList: any[]=[];
@@ -64,16 +64,16 @@ export class MonthlyMonitoringReportComponent implements OnInit {
   }
 
   initializeForm(){
-    this.monthlyMonitoringReportForm = new FormGroup({
-      CollectorCode: new FormControl('0'),
-      GroupName: new FormControl('0'),
-      Month: new FormControl(''),
-      Year: new FormControl(''),
-      SubHeadSLNO: new FormControl('0'),
-      FullHeadSLNO: new FormControl('0'),
-      AccType: new FormControl('0'),
-      SortFlag: new FormControl('0'),
-      CSGLFlag: new FormControl(''),
+    this.monthlyMonitoringReportForm = new UntypedFormGroup({
+      CollectorCode: new UntypedFormControl('0'),
+      GroupName: new UntypedFormControl('0'),
+      Month: new UntypedFormControl(''),
+      Year: new UntypedFormControl(''),
+      SubHeadSLNO: new UntypedFormControl('0'),
+      FullHeadSLNO: new UntypedFormControl('0'),
+      AccType: new UntypedFormControl('0'),
+      SortFlag: new UntypedFormControl('0'),
+      CSGLFlag: new UntypedFormControl(''),
     });
     this.monthlyMonitoringReportForm.controls['CollectorCode'].disable();
     this.monthlyMonitoringReportForm.controls['GroupName'].disable();

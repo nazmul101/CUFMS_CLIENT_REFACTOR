@@ -1,5 +1,5 @@
 import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
-import { FormGroup, FormGroupDirective, FormControl } from '@angular/forms';
+import { UntypedFormGroup, FormGroupDirective, UntypedFormControl } from '@angular/forms';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { NgxSpinnerService } from 'ngx-spinner';
 import { ToastrService } from 'ngx-toastr';
@@ -18,10 +18,10 @@ import { NewLoanApplicationService } from '../../../services/loan-application.se
 export class EditLoanAccPropertyGuarantorComponent implements OnInit {
   @Output() callParentFunction:EventEmitter<any> = new EventEmitter<any>();
   @Input() formGroupName: string;
-  propertyGuarantorInfoForm: FormGroup;
+  propertyGuarantorInfoForm: UntypedFormGroup;
   public totalProperty:number = 0;
   public dataList:PropertyGuarantorDetailsModel[] = [];
-  parentForm:FormGroup;
+  parentForm:UntypedFormGroup;
   private destroy$: Subject<void> = new Subject<void>();
 
   constructor(
@@ -37,15 +37,15 @@ export class EditLoanAccPropertyGuarantorComponent implements OnInit {
   ngOnInit(): void {
     this.applicationService.currentProperty.subscribe(data=> this.dataList = data);
     this.applicationService.currentTotalProperty.subscribe(data=> this.totalProperty = data);
-    this.parentForm = this.rootFormGroup.control.get(this.formGroupName) as FormGroup;
+    this.parentForm = this.rootFormGroup.control.get(this.formGroupName) as UntypedFormGroup;
     this.parentForm.controls['DataPropertyList'].setValue(this.dataList);
     this.parentForm.controls['TotalPropertyGuarantorAmount'].setValue(this.totalProperty);
-    this.propertyGuarantorInfoForm = new FormGroup({
-      SerialNo: new FormControl(''),
-      NameOfProperty: new FormControl(''),
-      FileNo: new FormControl(''),
-      Description: new FormControl(''),
-      Amount: new FormControl(''),
+    this.propertyGuarantorInfoForm = new UntypedFormGroup({
+      SerialNo: new UntypedFormControl(''),
+      NameOfProperty: new UntypedFormControl(''),
+      FileNo: new UntypedFormControl(''),
+      Description: new UntypedFormControl(''),
+      Amount: new UntypedFormControl(''),
     });
   }
 

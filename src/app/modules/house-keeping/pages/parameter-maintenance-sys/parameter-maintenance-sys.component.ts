@@ -1,7 +1,7 @@
 import { Component, OnInit, OnDestroy } from '@angular/core';
 import { Subject } from 'rxjs';
 import { takeUntil } from 'rxjs/operators';
-import { FormControl, FormGroup, Validators } from '@angular/forms';
+import { UntypedFormControl, UntypedFormGroup, Validators } from '@angular/forms';
 import { NgxSpinnerService } from 'ngx-spinner';
 import { first } from 'rxjs/operators';
 import { HouseKeepingService } from '../../house-keeping.service';
@@ -17,7 +17,7 @@ import { ParameterMainSysService } from 'src/app/services/parameter-maintenance-
 export class ParameterMaintenanceSysComponent implements OnInit {
   private destroy$: Subject<void> = new Subject<void>();
   public inputHelpData: ParameterMainSysInputHelp = new ParameterMainSysInputHelp();
-  parameterMaintenanceSysControlForm: FormGroup;
+  parameterMaintenanceSysControlForm: UntypedFormGroup;
   constructor(
     private parameterMainSysService: ParameterMainSysService,
     private houseKeepingService: HouseKeepingService,
@@ -37,21 +37,21 @@ export class ParameterMaintenanceSysComponent implements OnInit {
   }
 
   private initializeForm() {
-    this.parameterMaintenanceSysControlForm = new FormGroup({
-      PrmUnitName: new FormControl(''),
-      PrmUnitShortName: new FormControl(''),
-      PrmUnitAdd1: new FormControl(''),
-      PrmUnitAdd2: new FormControl(''),
-      PrmUnitAdd3: new FormControl(''),
-      PrmUnitPhone: new FormControl(''),
-      PrmSystemPath: new FormControl(''),
-      PrmBackUpPath: new FormControl(''),
-      PrmDataPath: new FormControl(''),
-      PrmEmailDataPath: new FormControl(''),
-      PrmOutDataPath: new FormControl(''),
-      PrmInDataPath: new FormControl(''),
-      PrmPicturePath: new FormControl(''),
-      PrmTimeOut: new FormControl(''),
+    this.parameterMaintenanceSysControlForm = new UntypedFormGroup({
+      PrmUnitName: new UntypedFormControl(''),
+      PrmUnitShortName: new UntypedFormControl(''),
+      PrmUnitAdd1: new UntypedFormControl(''),
+      PrmUnitAdd2: new UntypedFormControl(''),
+      PrmUnitAdd3: new UntypedFormControl(''),
+      PrmUnitPhone: new UntypedFormControl(''),
+      PrmSystemPath: new UntypedFormControl(''),
+      PrmBackUpPath: new UntypedFormControl(''),
+      PrmDataPath: new UntypedFormControl(''),
+      PrmEmailDataPath: new UntypedFormControl(''),
+      PrmOutDataPath: new UntypedFormControl(''),
+      PrmInDataPath: new UntypedFormControl(''),
+      PrmPicturePath: new UntypedFormControl(''),
+      PrmTimeOut: new UntypedFormControl(''),
     });
   }
   public onUpdate() {

@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { FormGroup, FormControl } from '@angular/forms';
+import { UntypedFormGroup, UntypedFormControl } from '@angular/forms';
 import { Router } from '@angular/router';
 import { NgxSpinnerService } from 'ngx-spinner';
 import { ToastrService } from 'ngx-toastr';
@@ -13,7 +13,7 @@ import { AccountingService } from '../../services/accounting.service';
   styleUrls: ['./collector-transfer.component.css'],
 })
 export class CollectorTransferComponent implements OnInit {
-  CollectorTransferForm: FormGroup;
+  CollectorTransferForm: UntypedFormGroup;
   fromCollectorCode: any[] = [];
   fromGroupName: any[] = [];
   toCollectorCode: any[] = [];
@@ -30,11 +30,11 @@ export class CollectorTransferComponent implements OnInit {
   }
 
   initializeForm() {
-    this.CollectorTransferForm = new FormGroup({
-      FromCollectorCode: new FormControl('0'),
-      FromGroupCode: new FormControl('0'),
-      ToCollectorCode: new FormControl('0'),
-      ToGroupCode: new FormControl('0'),
+    this.CollectorTransferForm = new UntypedFormGroup({
+      FromCollectorCode: new UntypedFormControl('0'),
+      FromGroupCode: new UntypedFormControl('0'),
+      ToCollectorCode: new UntypedFormControl('0'),
+      ToGroupCode: new UntypedFormControl('0'),
     });
     this.pageLoad();
   }

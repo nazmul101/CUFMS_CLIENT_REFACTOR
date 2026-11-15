@@ -1,9 +1,9 @@
 import { Component, OnDestroy, OnInit } from '@angular/core';
 import {
-  FormArray,
-  FormBuilder,
-  FormControl,
-  FormGroup,
+  UntypedFormArray,
+  UntypedFormBuilder,
+  UntypedFormControl,
+  UntypedFormGroup,
   Validators,
 } from '@angular/forms';
 import { Subject } from 'rxjs';
@@ -37,7 +37,7 @@ import { ReportCommonService } from 'src/app/services/report-common.service';
   styleUrls: ['./loan-settlement.component.css'],
 })
 export class LoanSettlementComponent implements OnInit, OnDestroy {
-  loanSettlementForm: FormGroup;
+  loanSettlementForm: UntypedFormGroup;
   UserData: UserInfo;
   private destroy$: Subject<void> = new Subject<void>();
   public inputHelpData: LoanSettlementInputHelp = new LoanSettlementInputHelp();
@@ -45,12 +45,12 @@ export class LoanSettlementComponent implements OnInit, OnDestroy {
   public accountViewModel: LoanSettlementAccountViewModel;
   private reportModel: ReportCommonModel = new ReportCommonModel();
   public accountDetailsData: ILoanSettlementAccountDetails;
-  public DepositedAccountList: FormArray;
+  public DepositedAccountList: UntypedFormArray;
   displayIFrame = false;
   VoucherNo: any;
 
   constructor(
-    private fb: FormBuilder,
+    private fb: UntypedFormBuilder,
     private toaster: ToastrService,
     private pService: LoanSettlementService,
     private spinner: NgxSpinnerService,
@@ -77,20 +77,20 @@ export class LoanSettlementComponent implements OnInit, OnDestroy {
 
   private initializeForm() {
     this.loanSettlementForm = this.fb.group({
-      AccountTypeCode: new FormControl('', [Validators.required]),
-      AccountTypeId: new FormControl('0'),
-      AccountNo: new FormControl(''),
-      MemberNo: new FormControl('', [Validators.required]),
-      VoucherNo: new FormControl(''),
-      BankChequeNo: new FormControl(),
-      BankCode: new FormControl(''),
-      BankId: new FormControl('0'),
-      TransactionTypeCode: new FormControl(''),
-      TransactionTypeId: new FormControl('0'),
-      TotalAmount: new FormControl(0),
-      MemType: new FormControl('0'),
-      AccTypeClass: new FormControl('0'),
-      AccProductGLCode: new FormControl('0'),
+      AccountTypeCode: new UntypedFormControl('', [Validators.required]),
+      AccountTypeId: new UntypedFormControl('0'),
+      AccountNo: new UntypedFormControl(''),
+      MemberNo: new UntypedFormControl('', [Validators.required]),
+      VoucherNo: new UntypedFormControl(''),
+      BankChequeNo: new UntypedFormControl(),
+      BankCode: new UntypedFormControl(''),
+      BankId: new UntypedFormControl('0'),
+      TransactionTypeCode: new UntypedFormControl(''),
+      TransactionTypeId: new UntypedFormControl('0'),
+      TotalAmount: new UntypedFormControl(0),
+      MemType: new UntypedFormControl('0'),
+      AccTypeClass: new UntypedFormControl('0'),
+      AccProductGLCode: new UntypedFormControl('0'),
       DepositedAccountList: this.fb.array([]),
     });
   }
@@ -264,14 +264,14 @@ export class LoanSettlementComponent implements OnInit, OnDestroy {
   public addItem(x: ILoanSettlementTransactionModel): void {
     this.DepositedAccountList = this.loanSettlementForm.get(
       'DepositedAccountList'
-    ) as FormArray;
+    ) as UntypedFormArray;
     this.DepositedAccountList.push(this.AddToDepositedAccount(x));
   }
 
   public ReloadRepositList(data: ILoanSettlementTransactionModel[]): void {
     this.DepositedAccountList = this.loanSettlementForm.get(
       'DepositedAccountList'
-    ) as FormArray;
+    ) as UntypedFormArray;
     while (this.DepositedAccountList.length !== 0) {
       this.DepositedAccountList.removeAt(0);
     }
@@ -292,7 +292,7 @@ export class LoanSettlementComponent implements OnInit, OnDestroy {
     );
   }
 
-  private AddToDepositedAccount(x: ILoanSettlementTransactionModel): FormGroup {
+  private AddToDepositedAccount(x: ILoanSettlementTransactionModel): UntypedFormGroup {
     return this.fb.group({
       GLAccNo: [x.GLAccNo],
       GLAccDesc: [x.GLAccDesc],
@@ -303,7 +303,7 @@ export class LoanSettlementComponent implements OnInit, OnDestroy {
     });
   }
 
-  onAmountChange(i: number, x: FormGroup): void {
+  onAmountChange(i: number, x: UntypedFormGroup): void {
     console.log('this is I', i);
     var fValue = this.getFormValue() as LoanSettlementCreateModel;
     fValue.AccountDetails = this.accountDetailsData;
@@ -333,7 +333,7 @@ export class LoanSettlementComponent implements OnInit, OnDestroy {
       });
   }
 
-  onAmountEnterHandler(e: KeyboardEvent, i: number, x: FormGroup) {
+  onAmountEnterHandler(e: KeyboardEvent, i: number, x: UntypedFormGroup) {
     if (e.keyCode != 13) return;
     console.log('this is I', i);
     var fValue = this.getFormValue() as LoanSettlementCreateModel;

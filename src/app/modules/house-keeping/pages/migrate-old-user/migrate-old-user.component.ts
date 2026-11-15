@@ -1,5 +1,5 @@
 import { Component, OnDestroy, OnInit } from '@angular/core';
-import { FormGroup } from '@angular/forms';
+import { UntypedFormGroup } from '@angular/forms';
 import { NgxSpinnerService } from 'ngx-spinner';
 import { ToastrService } from 'ngx-toastr';
 import { Subject } from 'rxjs';
@@ -13,7 +13,7 @@ import { HouseKeepingService } from '../../house-keeping.service';
 })
 export class MigrateOldUserComponent implements OnInit,OnDestroy {
   private destroy$: Subject<void> = new Subject<void>();
-  userMigrationForm: FormGroup;
+  userMigrationForm: UntypedFormGroup;
 
   constructor(private houseKeepingService: HouseKeepingService,
      private spinner: NgxSpinnerService,

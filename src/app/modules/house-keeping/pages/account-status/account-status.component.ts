@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { FormControl, FormGroup, Validators } from '@angular/forms';
+import { UntypedFormControl, UntypedFormGroup, Validators } from '@angular/forms';
 import { NgxSpinnerService } from 'ngx-spinner';
 import { first } from 'rxjs/operators';
 import { HouseKeepingService } from '../../house-keeping.service';
@@ -19,7 +19,7 @@ export class AccountStatusComponent implements OnInit {
   submitButtonTextSubmit: boolean = false;
   displayTabularData: boolean = false;
   selectedCode: any = null;
-  AccountStatusCodeForm: FormGroup;
+  AccountStatusCodeForm: UntypedFormGroup;
 
   constructor(
     private houseKeepingService: HouseKeepingService,
@@ -34,10 +34,10 @@ export class AccountStatusComponent implements OnInit {
   }
 
   private initializeForm() {
-    this.AccountStatusCodeForm = new FormGroup({
-      AccStatusCode: new FormControl(''),
-      selectedOptionCode: new FormControl('0'),
-      AccStatusDescription: new FormControl('', [Validators.required]),
+    this.AccountStatusCodeForm = new UntypedFormGroup({
+      AccStatusCode: new UntypedFormControl(''),
+      selectedOptionCode: new UntypedFormControl('0'),
+      AccStatusDescription: new UntypedFormControl('', [Validators.required]),
     });
   }
 

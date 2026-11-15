@@ -1,7 +1,7 @@
 import { Component, OnDestroy, OnInit } from '@angular/core';
 import { IProcessStartDateModel } from 'src/app/Models/Common.model';
 import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
-import { FormBuilder, FormGroup, Validators } from '@angular/forms';
+import { UntypedFormBuilder, UntypedFormGroup, Validators } from '@angular/forms';
 import { Subject } from 'rxjs';
 import { ToastrService } from 'ngx-toastr';
 import { NgxSpinnerService } from 'ngx-spinner';
@@ -17,7 +17,7 @@ import { DayStartProcessService } from 'src/app/services/day-start-process.servi
 export class DayStartProcessComponent implements OnInit, OnDestroy {
   private destroy$: Subject<void> = new Subject<void>();
   public itemOb: IProcessStartDateModel;
-  dayStartForm: FormGroup;
+  dayStartForm: UntypedFormGroup;
   public HolidayTypeList: IdDescription[];
   public isChangeDate: boolean = false;
 
@@ -26,7 +26,7 @@ export class DayStartProcessComponent implements OnInit, OnDestroy {
     private toaster: ToastrService,
     private spinner: NgxSpinnerService,
     private dayStartService: DayStartProcessService,
-    public fb: FormBuilder
+    public fb: UntypedFormBuilder
   ) {}
 
   ngOnInit(): void {

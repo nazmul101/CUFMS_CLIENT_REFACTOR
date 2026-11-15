@@ -10,7 +10,7 @@ import {
   ReportKeyValue,
 } from 'src/app/Models/report-common.model';
 import { ReportEnum } from 'src/app/enums/report-enum';
-import { FormGroup, FormControl, Validators } from '@angular/forms';
+import { UntypedFormGroup, UntypedFormControl, Validators } from '@angular/forms';
 import { LoanReceivedReportService } from 'src/app/services/loanreceived-report.service';
 import {
   LoanReceivedReportInputHelp,
@@ -62,7 +62,7 @@ export class LedgerBalanceReportComponent implements OnInit, OnDestroy {
   toggle: boolean = true;
   storeBDate: any;
 
-  LedgerBalanceReportForm: FormGroup;
+  LedgerBalanceReportForm: UntypedFormGroup;
 
   constructor(
     private spinner: NgxSpinnerService,
@@ -103,32 +103,32 @@ export class LedgerBalanceReportComponent implements OnInit, OnDestroy {
     this.IsOldAccNoFromDisabled = true;
     this.IsOldAccNoToDisabled = true;
 
-    this.LedgerBalanceReportForm = new FormGroup({
-      BalanceDate: new FormControl(''),
+    this.LedgerBalanceReportForm = new UntypedFormGroup({
+      BalanceDate: new UntypedFormControl(''),
 
-      AccTypeCode: new FormControl('', [Validators.required]),
-      AccType: new FormControl('0'),
-      IsAllCollector: new FormControl('true'),
-      CollectorCode: new FormControl(''),
-      Collector: new FormControl('0'),
-      IsAllGroup: new FormControl('true'),
-      GroupCode: new FormControl(''),
-      Group: new FormControl('0'),
-      IsAllAccStatus: new FormControl('true'),
-      AccStatus: new FormControl('0'),
-      IsAllMemberStatus: new FormControl('true'),
-      MemberStatus: new FormControl('0'),
-      IsAllGender: new FormControl('true'),
-      Gender: new FormControl('0'),
-      IsAllBalance: new FormControl('true'),
-      Balance: new FormControl('0'),
-      FromBalance: new FormControl('1.00'),
-      TillBalance: new FormControl('99,999,999,999.00'),
-      IsAllOldAccNo: new FormControl('true'),
-      OldAccNoFrom: new FormControl(''),
-      OldAccNoTo: new FormControl(''),
+      AccTypeCode: new UntypedFormControl('', [Validators.required]),
+      AccType: new UntypedFormControl('0'),
+      IsAllCollector: new UntypedFormControl('true'),
+      CollectorCode: new UntypedFormControl(''),
+      Collector: new UntypedFormControl('0'),
+      IsAllGroup: new UntypedFormControl('true'),
+      GroupCode: new UntypedFormControl(''),
+      Group: new UntypedFormControl('0'),
+      IsAllAccStatus: new UntypedFormControl('true'),
+      AccStatus: new UntypedFormControl('0'),
+      IsAllMemberStatus: new UntypedFormControl('true'),
+      MemberStatus: new UntypedFormControl('0'),
+      IsAllGender: new UntypedFormControl('true'),
+      Gender: new UntypedFormControl('0'),
+      IsAllBalance: new UntypedFormControl('true'),
+      Balance: new UntypedFormControl('0'),
+      FromBalance: new UntypedFormControl('1.00'),
+      TillBalance: new UntypedFormControl('99,999,999,999.00'),
+      IsAllOldAccNo: new UntypedFormControl('true'),
+      OldAccNoFrom: new UntypedFormControl(''),
+      OldAccNoTo: new UntypedFormControl(''),
 
-      rbOldAccNoWise: new FormControl('2'),
+      rbOldAccNoWise: new UntypedFormControl('2'),
     });
   }
   ngOnDestroy(): void {

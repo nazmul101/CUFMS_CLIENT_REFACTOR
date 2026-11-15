@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { FormControl, FormGroup, Validators } from '@angular/forms';
+import { UntypedFormControl, UntypedFormGroup, Validators } from '@angular/forms';
 import { NgxSpinnerService } from 'ngx-spinner';
 import { first } from 'rxjs/operators';
 import { HouseKeepingService } from '../../house-keeping.service';
@@ -12,7 +12,7 @@ import { ToastrService } from 'ngx-toastr';
 })
 export class UserTransactionLimitAccessibilityComponent implements OnInit {
   userlist = [];
-  transactionControlForm: FormGroup;
+  transactionControlForm: UntypedFormGroup;
   selectedCode: any = null;
   transaction: any = null;
   submitButtonText: string = 'Submit';
@@ -31,13 +31,13 @@ export class UserTransactionLimitAccessibilityComponent implements OnInit {
   }
   private initializeForm() {
     this.submitButtonText = 'Submit';
-    this.transactionControlForm = new FormGroup({
-      IdsNo: new FormControl('', [Validators.required]),
-      selectedOptionCode: new FormControl('0'),
-      LIdsCashCredit: new FormControl(''),
-      LIdsCashDebit: new FormControl(''),
-      LIdsTrfCredit: new FormControl(''),
-      LIdsTrfDebit: new FormControl(''),
+    this.transactionControlForm = new UntypedFormGroup({
+      IdsNo: new UntypedFormControl('', [Validators.required]),
+      selectedOptionCode: new UntypedFormControl('0'),
+      LIdsCashCredit: new UntypedFormControl(''),
+      LIdsCashDebit: new UntypedFormControl(''),
+      LIdsTrfCredit: new UntypedFormControl(''),
+      LIdsTrfDebit: new UntypedFormControl(''),
     });
   }
 

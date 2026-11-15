@@ -14,7 +14,7 @@ import {
   ReportCommonModel,
   ReportKeyValue,
 } from 'src/app/Models/report-common.model';
-import { FormGroup, FormControl } from '@angular/forms';
+import { UntypedFormGroup, UntypedFormControl } from '@angular/forms';
 import { LoanReceivedReportService } from 'src/app/services/loanreceived-report.service';
 import {
   LoanReceivedReportInputHelp,
@@ -43,7 +43,7 @@ export class BlankCollectionSheetComponent implements OnInit {
   iFrameUrl: SafeResourceUrl;
   displayIFrame = false;
   RbButtonshow: boolean = false;
-  BlankCollectionForm: FormGroup;
+  BlankCollectionForm: UntypedFormGroup;
 
   constructor(
     private spinner: NgxSpinnerService,
@@ -64,11 +64,11 @@ export class BlankCollectionSheetComponent implements OnInit {
     this.initializeForm();
   }
   private initializeForm() {
-    this.BlankCollectionForm = new FormGroup({
-      AllAccDdl: new FormControl('0'),
-      GroupTypeInput: new FormControl(''),
-      GroupDdl: new FormControl('0'),
-      CustomerServiceRb: new FormControl('1'),
+    this.BlankCollectionForm = new UntypedFormGroup({
+      AllAccDdl: new UntypedFormControl('0'),
+      GroupTypeInput: new UntypedFormControl(''),
+      GroupDdl: new UntypedFormControl('0'),
+      CustomerServiceRb: new UntypedFormControl('1'),
     });
 
     this.getInputHelpData();

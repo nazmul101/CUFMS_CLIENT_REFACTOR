@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { FormControl, FormGroup, Validators } from '@angular/forms';
+import { UntypedFormControl, UntypedFormGroup, Validators } from '@angular/forms';
 import { NgxSpinnerService } from 'ngx-spinner';
 import { ToastrService } from 'ngx-toastr';
 import { first } from 'rxjs/operators';
@@ -16,7 +16,7 @@ export class DivisionCodeMaintenanceComponent implements OnInit {
   submitButtonState: boolean = false;
   displayTabularData: boolean = false;
   selectedCode: any = null;
-  DivisionCodeForm: FormGroup;
+  DivisionCodeForm: UntypedFormGroup;
 
   constructor(
     private accountingService: AccountingService,
@@ -32,12 +32,12 @@ export class DivisionCodeMaintenanceComponent implements OnInit {
 
   private initializeForm() {
     this.submitButtonText = 'Submit';
-    this.DivisionCodeForm = new FormGroup({
-      DivisionCode: new FormControl(''),
-      selectedOptionCode: new FormControl('0'),
-      DivisionDescription: new FormControl('' , [Validators.required]),
-      DiviDescriptionBang: new FormControl(''),
-      DivisionOrgCode: new FormControl(''),
+    this.DivisionCodeForm = new UntypedFormGroup({
+      DivisionCode: new UntypedFormControl(''),
+      selectedOptionCode: new UntypedFormControl('0'),
+      DivisionDescription: new UntypedFormControl('' , [Validators.required]),
+      DiviDescriptionBang: new UntypedFormControl(''),
+      DivisionOrgCode: new UntypedFormControl(''),
     });
   }
 

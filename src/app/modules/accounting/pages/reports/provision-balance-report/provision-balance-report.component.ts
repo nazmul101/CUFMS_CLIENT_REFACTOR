@@ -10,7 +10,7 @@ import {
   ReportKeyValue,
 } from 'src/app/Models/report-common.model';
 import { ReportEnum } from 'src/app/enums/report-enum';
-import { FormGroup, FormControl } from '@angular/forms';
+import { UntypedFormGroup, UntypedFormControl } from '@angular/forms';
 import { LoanReceivedReportService } from 'src/app/services/loanreceived-report.service';
 import { LoanReceivedReportInputHelp } from 'src/app/Models/loanreceived-report.model';
 import { ToastrService } from 'ngx-toastr';
@@ -36,7 +36,7 @@ export class ProvisionBalanceReportComponent implements OnInit, OnDestroy {
   //IsAccTypeDisabled: any;
   chbShowZeroBalance: any;
 
-  ProvisionBalanceForm: FormGroup;
+  ProvisionBalanceForm: UntypedFormGroup;
 
   constructor(
     private spinner: NgxSpinnerService,
@@ -62,11 +62,11 @@ export class ProvisionBalanceReportComponent implements OnInit, OnDestroy {
     // this.IsAccTypeDisabled = true;
     this.chbShowZeroBalance = false;
 
-    this.ProvisionBalanceForm = new FormGroup({
+    this.ProvisionBalanceForm = new UntypedFormGroup({
       //IsAllAccType: new FormControl('true'),
-      AccTypeCode: new FormControl(''),
-      AccType: new FormControl('0'),
-      ShowZeroBalance: new FormControl('False'),
+      AccTypeCode: new UntypedFormControl(''),
+      AccType: new UntypedFormControl('0'),
+      ShowZeroBalance: new UntypedFormControl('False'),
       // IssueFromDate: new FormControl(''),
       // IssueToDate: new FormControl(''),
 

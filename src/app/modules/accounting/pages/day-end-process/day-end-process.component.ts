@@ -1,8 +1,8 @@
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import {
-  FormBuilder,
-  FormControl,
-  FormGroup,
+  UntypedFormBuilder,
+  UntypedFormControl,
+  UntypedFormGroup,
   Validators,
 } from '@angular/forms';
 import { ToastrService } from 'ngx-toastr';
@@ -25,7 +25,7 @@ import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 })
 export class DayEndProcessComponent implements OnInit, OnDestroy {
   private destroy$: Subject<void> = new Subject<void>();
-  dayEndProcessForm: FormGroup;
+  dayEndProcessForm: UntypedFormGroup;
   showdiv: boolean = false;
   url:string = '';
   public dayEndProcessInputHelp = new IDayEndProcessInputHelp();
@@ -35,7 +35,7 @@ export class DayEndProcessComponent implements OnInit, OnDestroy {
   @ViewChild('myModalContent') myModalContent: any;
 
   constructor(
-    private fb: FormBuilder,
+    private fb: UntypedFormBuilder,
     private toaster: ToastrService,
     private pService: DayEndProcessService,
     private spinner: NgxSpinnerService,
@@ -56,11 +56,11 @@ export class DayEndProcessComponent implements OnInit, OnDestroy {
   }
 
   private initializeForm() {
-    this.dayEndProcessForm = new FormGroup({
-      ProcessDate: new FormControl('', [Validators.required]),
-      EndOfDay: new FormControl('', [Validators.required]),
-      BegYear: new FormControl(''),
-      EndYear: new FormControl(''),
+    this.dayEndProcessForm = new UntypedFormGroup({
+      ProcessDate: new UntypedFormControl('', [Validators.required]),
+      EndOfDay: new UntypedFormControl('', [Validators.required]),
+      BegYear: new UntypedFormControl(''),
+      EndYear: new UntypedFormControl(''),
     });
   }
  

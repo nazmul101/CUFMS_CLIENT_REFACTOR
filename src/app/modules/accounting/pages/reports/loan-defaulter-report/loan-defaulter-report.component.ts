@@ -14,7 +14,7 @@ import {
   ReportCommonModel,
   ReportKeyValue,
 } from 'src/app/Models/report-common.model';
-import { FormGroup, FormControl } from '@angular/forms';
+import { UntypedFormGroup, UntypedFormControl } from '@angular/forms';
 import { LoanReceivedReportService } from 'src/app/services/loanreceived-report.service';
 import {
   LoanReceivedReportInputHelp,
@@ -74,7 +74,7 @@ export class LoanDefaulterReportComponent implements OnInit {
   checked: boolean = false;
   groupValue: any;
 
-  LoanDefaultForm: FormGroup;
+  LoanDefaultForm: UntypedFormGroup;
 
   constructor(
     private spinner: NgxSpinnerService,
@@ -94,27 +94,27 @@ export class LoanDefaulterReportComponent implements OnInit {
     this.initializeForm();
   }
   private initializeForm() {
-    this.LoanDefaultForm = new FormGroup({
-      AccNameInput: new FormControl(''),
-      AccountDdl: new FormControl('0'),
-      CollectorChb: new FormControl('0'),
-      CollectorCodeInput: new FormControl(''),
-      CollectorCodeDdl: new FormControl('0'),
-      GroupChb: new FormControl('0'),
-      MemberNoInput: new FormControl(''),
-      AllMemberNoChb: new FormControl('0'),
-      SurityMemberChb: new FormControl(''),
-      GroupNameInput: new FormControl(''),
-      AllGroupDdl: new FormControl('0'),
-      LoanInfoRb: new FormControl('0'),
-      DefaulterInputFrom: new FormControl(''),
-      DefaulterInputTo: new FormControl(''),
-      IssueFromDate: new FormControl(''),
-      IssueToDate: new FormControl(''),
-      AccountTypeInput: new FormControl(''),
-      AllMonthDdl: new FormControl('0'),
-      AllYearDdl: new FormControl('0'),
-      detailsBtn: new FormControl(''),
+    this.LoanDefaultForm = new UntypedFormGroup({
+      AccNameInput: new UntypedFormControl(''),
+      AccountDdl: new UntypedFormControl('0'),
+      CollectorChb: new UntypedFormControl('0'),
+      CollectorCodeInput: new UntypedFormControl(''),
+      CollectorCodeDdl: new UntypedFormControl('0'),
+      GroupChb: new UntypedFormControl('0'),
+      MemberNoInput: new UntypedFormControl(''),
+      AllMemberNoChb: new UntypedFormControl('0'),
+      SurityMemberChb: new UntypedFormControl(''),
+      GroupNameInput: new UntypedFormControl(''),
+      AllGroupDdl: new UntypedFormControl('0'),
+      LoanInfoRb: new UntypedFormControl('0'),
+      DefaulterInputFrom: new UntypedFormControl(''),
+      DefaulterInputTo: new UntypedFormControl(''),
+      IssueFromDate: new UntypedFormControl(''),
+      IssueToDate: new UntypedFormControl(''),
+      AccountTypeInput: new UntypedFormControl(''),
+      AllMonthDdl: new UntypedFormControl('0'),
+      AllYearDdl: new UntypedFormControl('0'),
+      detailsBtn: new UntypedFormControl(''),
     });
 
     this.getInputHelpData();

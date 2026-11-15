@@ -10,7 +10,7 @@ import {
   ReportKeyValue,
 } from 'src/app/Models/report-common.model';
 import { ReportEnum } from 'src/app/enums/report-enum';
-import { FormGroup, FormControl } from '@angular/forms';
+import { UntypedFormGroup, UntypedFormControl } from '@angular/forms';
 import { LoanReceivedReportService } from 'src/app/services/loanreceived-report.service';
 import { JournalReportService } from 'src/app/services/journal-report.service';
 import {
@@ -52,7 +52,7 @@ export class ReceivedAndPaymentReportsComponent implements OnInit {
   private reportModel: ReportCommonModel = new ReportCommonModel();
   iFrameUrl: SafeResourceUrl;
   displayIFrame = false;
-  ReceivedAndPaymentForm: FormGroup;
+  ReceivedAndPaymentForm: UntypedFormGroup;
   chbIsZeroStatus: boolean = false;
   chbIsBankStatus: boolean = false;
   chbIsBankypeStatus: boolean = false;
@@ -79,12 +79,12 @@ export class ReceivedAndPaymentReportsComponent implements OnInit {
   }
 
   private initializeForm() {
-    this.ReceivedAndPaymentForm = new FormGroup({
-      IsZero: new FormControl(''),
-      IssueFromDate: new FormControl(''),
-      IssueToDate: new FormControl(''),
-      LanguageModeRb: new FormControl('0'),
-      CashAndHandControl: new FormControl(false),
+    this.ReceivedAndPaymentForm = new UntypedFormGroup({
+      IsZero: new UntypedFormControl(''),
+      IssueFromDate: new UntypedFormControl(''),
+      IssueToDate: new UntypedFormControl(''),
+      LanguageModeRb: new UntypedFormControl('0'),
+      CashAndHandControl: new UntypedFormControl(false),
     });
 
     this.getInputHelpData();

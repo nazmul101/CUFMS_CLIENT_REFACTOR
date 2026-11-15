@@ -1,6 +1,6 @@
 import { DatePipe, Location } from '@angular/common';
 import { Component, OnDestroy, OnInit } from '@angular/core';
-import { FormControl, FormGroup } from '@angular/forms';
+import { UntypedFormControl, UntypedFormGroup } from '@angular/forms';
 import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
 import { NgxSpinnerService } from 'ngx-spinner';
 import { ToastrService } from 'ngx-toastr';
@@ -69,7 +69,7 @@ export class GlAccountStatementReportsComponent implements OnInit, OnDestroy {
 
   IsAllUnitCodeDisabled: any;
 
-  GLAccountStatementReportForm: FormGroup;
+  GLAccountStatementReportForm: UntypedFormGroup;
 
   GetInputHelpData: GLAccountStatementPageLoadModel =
     new GLAccountStatementPageLoadModel();
@@ -104,17 +104,17 @@ export class GlAccountStatementReportsComponent implements OnInit, OnDestroy {
   private initializeForm() {
     this.chbIsAllUnitCodeStatus = true;
     this.IsAllUnitCodeDisabled = true;
-    this.GLAccountStatementReportForm = new FormGroup({
-      IsAllUnitCode: new FormControl('true'),
-      AllUnitCode: new FormControl('0'),
-      GLAccountCode: new FormControl(''),
-      GLAccount: new FormControl('0'),
-      GLMainCode: new FormControl('0'),
-      GLSubHeadCode: new FormControl('0'),
-      GLDetailsCode: new FormControl('0'),
-      IssueFromDate: new FormControl(''),
-      IssueToDate: new FormControl(''),
-      rbReportName: new FormControl('1'),
+    this.GLAccountStatementReportForm = new UntypedFormGroup({
+      IsAllUnitCode: new UntypedFormControl('true'),
+      AllUnitCode: new UntypedFormControl('0'),
+      GLAccountCode: new UntypedFormControl(''),
+      GLAccount: new UntypedFormControl('0'),
+      GLMainCode: new UntypedFormControl('0'),
+      GLSubHeadCode: new UntypedFormControl('0'),
+      GLDetailsCode: new UntypedFormControl('0'),
+      IssueFromDate: new UntypedFormControl(''),
+      IssueToDate: new UntypedFormControl(''),
+      rbReportName: new UntypedFormControl('1'),
     });
     this.getInputHelpData();
   }

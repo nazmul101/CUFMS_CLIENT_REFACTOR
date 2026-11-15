@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { FormControl, FormGroup, Validators } from '@angular/forms';
+import { UntypedFormControl, UntypedFormGroup, Validators } from '@angular/forms';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { select, Store } from '@ngrx/store';
 import { NgxSpinnerService } from 'ngx-spinner';
@@ -16,7 +16,7 @@ import { SevenDaysWithdrwalNoticeService } from 'src/app/services/seven-days-wit
   styleUrls: ['./saven-days-withdrawal-notice.component.css'],
 })
 export class SavenDaysWithdrawalNoticeComponent implements OnInit {
-  SevenDaysWithdrawalForm: FormGroup;
+  SevenDaysWithdrawalForm: UntypedFormGroup;
   commonData: IApplicationCommonModel;
   MemberData: any = {};
   CurrentAccount: any = {};
@@ -52,14 +52,14 @@ export class SavenDaysWithdrawalNoticeComponent implements OnInit {
   }
 
   private initializeForm() {
-    this.SevenDaysWithdrawalForm = new FormGroup({
-      MemberNo: new FormControl(''),
-      WithdrawalAmount: new FormControl(''),
-      NoticeDate: new FormControl(''),
-      WithdrawalDate: new FormControl(''),
-      Note: new FormControl(''),
-      NoticeStatus: new FormControl(''),
-      StatusDate: new FormControl(''),
+    this.SevenDaysWithdrawalForm = new UntypedFormGroup({
+      MemberNo: new UntypedFormControl(''),
+      WithdrawalAmount: new UntypedFormControl(''),
+      NoticeDate: new UntypedFormControl(''),
+      WithdrawalDate: new UntypedFormControl(''),
+      Note: new UntypedFormControl(''),
+      NoticeStatus: new UntypedFormControl(''),
+      StatusDate: new UntypedFormControl(''),
     });
   }
 

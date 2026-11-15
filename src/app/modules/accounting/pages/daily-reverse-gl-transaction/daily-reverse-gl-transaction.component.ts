@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { FormControl, FormGroup } from '@angular/forms';
+import { UntypedFormControl, UntypedFormGroup } from '@angular/forms';
 import { ActivatedRoute, ActivatedRouteSnapshot, Router } from '@angular/router';
 import { NgxSpinnerService } from 'ngx-spinner';
 import { ToastrService } from 'ngx-toastr';
@@ -13,7 +13,7 @@ import { BudgetParameterService } from '../../services/accounting module/budget-
 })
 export class DailyReverseGlTransactionComponent implements OnInit {
   module:string = "1";
-  DailyReverseGlTrnForm: FormGroup;
+  DailyReverseGlTrnForm: UntypedFormGroup;
   showOk: boolean = false;
   showDelete: boolean = false;
   searchBtnDis: boolean = true;
@@ -54,11 +54,11 @@ export class DailyReverseGlTransactionComponent implements OnInit {
     this.DataList=[];
   }
   initializeForm(){
-    this.DailyReverseGlTrnForm = new FormGroup({
-      VoucherNo: new FormControl(""),
-      ModuleNo: new FormControl(""),
-      UserLevel: new FormControl(""),
-      CashCode: new FormControl(""),
+    this.DailyReverseGlTrnForm = new UntypedFormGroup({
+      VoucherNo: new UntypedFormControl(""),
+      ModuleNo: new UntypedFormControl(""),
+      UserLevel: new UntypedFormControl(""),
+      CashCode: new UntypedFormControl(""),
     });
     this.inputLoadData();
   }

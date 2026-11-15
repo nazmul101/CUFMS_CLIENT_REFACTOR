@@ -1,9 +1,9 @@
 import { Component, OnDestroy, OnInit } from '@angular/core';
 import {
-  FormArray,
-  FormBuilder,
-  FormControl,
-  FormGroup,
+  UntypedFormArray,
+  UntypedFormBuilder,
+  UntypedFormControl,
+  UntypedFormGroup,
   Validators,
 } from '@angular/forms';
 import { ActivatedRoute } from '@angular/router';
@@ -40,7 +40,7 @@ import {
 })
 export class AdjustmentTransactionsComponent implements OnInit, OnDestroy {
   UserData: UserInfo;
-  adjustmentForm: FormGroup;
+  adjustmentForm: UntypedFormGroup;
   private destroy$: Subject<void> = new Subject<void>();
   public inputHelpData: AdjustmentInputHelp = new AdjustmentInputHelp();
   private reportModel: ReportCommonModel = new ReportCommonModel();
@@ -48,7 +48,7 @@ export class AdjustmentTransactionsComponent implements OnInit, OnDestroy {
   public detailsData: AdjustmentDataModel = new AdjustmentDataModel();
   public accountViewModel: AdjustmentAccountViewModel;
   public accountDetailsData: IAdjustmentAccountDetails;
-  public Transactions: FormArray;
+  public Transactions: UntypedFormArray;
   public transactionList: IAdjustmentTransactionModel[];
   public isDisabled: boolean = false;
   public ShowCloseDiv: boolean = false;
@@ -61,7 +61,7 @@ export class AdjustmentTransactionsComponent implements OnInit, OnDestroy {
   sigUrl : string='';
 
   constructor(
-    private fb: FormBuilder,
+    private fb: UntypedFormBuilder,
     private toaster: ToastrService,
     private pService: AdjustmentService,
     private spinner: NgxSpinnerService,
@@ -91,27 +91,27 @@ export class AdjustmentTransactionsComponent implements OnInit, OnDestroy {
 
   private initializeForm() {
     this.adjustmentForm = this.fb.group({
-      AccountTypeCode: new FormControl('', [Validators.required]),
-      AccountTypeId: new FormControl('0'),
-      AccountNo: new FormControl(''),
-      OldAccountNo: new FormControl(''),
-      ManualAccountNo: new FormControl(''),
-      MemberNo: new FormControl('', [Validators.required]),
-      VoucherNo: new FormControl(''),
-      BankChequeNo: new FormControl(),
-      BankCode: new FormControl(''),
-      BankId: new FormControl('0'),
-      AccountHeadId: new FormControl('0'),
-      TransactionTypeCode: new FormControl(''),
-      TransactionTypeId: new FormControl('0'),
-      TotalDrAmount: new FormControl(0),
-      TotalCrAmount: new FormControl(0),
-      MemType: new FormControl('0'),
-      AccTypeClass: new FormControl('0'),
-      AccProductGLCode: new FormControl('0'),
+      AccountTypeCode: new UntypedFormControl('', [Validators.required]),
+      AccountTypeId: new UntypedFormControl('0'),
+      AccountNo: new UntypedFormControl(''),
+      OldAccountNo: new UntypedFormControl(''),
+      ManualAccountNo: new UntypedFormControl(''),
+      MemberNo: new UntypedFormControl('', [Validators.required]),
+      VoucherNo: new UntypedFormControl(''),
+      BankChequeNo: new UntypedFormControl(),
+      BankCode: new UntypedFormControl(''),
+      BankId: new UntypedFormControl('0'),
+      AccountHeadId: new UntypedFormControl('0'),
+      TransactionTypeCode: new UntypedFormControl(''),
+      TransactionTypeId: new UntypedFormControl('0'),
+      TotalDrAmount: new UntypedFormControl(0),
+      TotalCrAmount: new UntypedFormControl(0),
+      MemType: new UntypedFormControl('0'),
+      AccTypeClass: new UntypedFormControl('0'),
+      AccProductGLCode: new UntypedFormControl('0'),
       Transactions: this.fb.array([]),
-      DebitAmount: new FormControl('0'),
-      CreditAmount: new FormControl('0'),
+      DebitAmount: new UntypedFormControl('0'),
+      CreditAmount: new UntypedFormControl('0'),
     });
   }
 
@@ -385,16 +385,16 @@ export class AdjustmentTransactionsComponent implements OnInit, OnDestroy {
       });
   }
 
-  onPayTypeDesEnterHandler(e: KeyboardEvent, i: number, item: FormGroup) {
+  onPayTypeDesEnterHandler(e: KeyboardEvent, i: number, item: UntypedFormGroup) {
     if (e.keyCode != 13) return;
     setTimeout(() => document.getElementById(`DebitAmount${0}`).focus(), 100);
   }
 
-  onDebitAmountEnterHandler(e: KeyboardEvent, i: number, item: FormGroup) {
+  onDebitAmountEnterHandler(e: KeyboardEvent, i: number, item: UntypedFormGroup) {
     if (e.keyCode != 13) return;
     setTimeout(() => document.getElementById(`CreditAmount${0}`).focus(), 100);
   }
-  onCreditAmountEnterHandler(e: KeyboardEvent, i: number, item: FormGroup) {
+  onCreditAmountEnterHandler(e: KeyboardEvent, i: number, item: UntypedFormGroup) {
     if (e.keyCode != 13) return;
     document.getElementById(`update`).focus();
     return;
@@ -445,12 +445,12 @@ export class AdjustmentTransactionsComponent implements OnInit, OnDestroy {
   }
 
   public addItem(x: IAdjustmentTransactionModel): void {
-    this.Transactions = this.adjustmentForm.get('Transactions') as FormArray;
+    this.Transactions = this.adjustmentForm.get('Transactions') as UntypedFormArray;
     this.Transactions.push(this.AddToTransactions(x));
   }
 
   public ReloadTransactions(data: IAdjustmentTransactionModel[]): void {
-    this.Transactions = this.adjustmentForm.get('Transactions') as FormArray;
+    this.Transactions = this.adjustmentForm.get('Transactions') as UntypedFormArray;
     while (this.Transactions.length !== 0) {
       this.Transactions.removeAt(0);
     }
@@ -469,7 +469,7 @@ export class AdjustmentTransactionsComponent implements OnInit, OnDestroy {
   //   this.adjustmentForm.controls['TotalDrAmount'].setValue(totalAmount);
   // }
 
-  private AddToTransactions(x: IAdjustmentTransactionModel): FormGroup {
+  private AddToTransactions(x: IAdjustmentTransactionModel): UntypedFormGroup {
     console.log(x);
     return this.fb.group({
       GLAccNo: [x.GLAccNo],
@@ -496,7 +496,7 @@ export class AdjustmentTransactionsComponent implements OnInit, OnDestroy {
       });
   }
 
-  onItemChange(i: number, x: FormGroup): void {
+  onItemChange(i: number, x: UntypedFormGroup): void {
     var fValue = this.getFormValue() as AdjustmentCreateModel;
     var item = x.value as IAdjustmentTransactionModel;
     fValue.Transactions[i].Selected = true;

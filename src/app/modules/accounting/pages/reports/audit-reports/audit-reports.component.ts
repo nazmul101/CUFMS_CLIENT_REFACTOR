@@ -10,7 +10,7 @@ import {
   ReportKeyValue,
 } from 'src/app/Models/report-common.model';
 import { ReportEnum } from 'src/app/enums/report-enum';
-import { FormGroup, FormControl } from '@angular/forms';
+import { UntypedFormGroup, UntypedFormControl } from '@angular/forms';
 import { LoanReceivedReportService } from 'src/app/services/loanreceived-report.service';
 import { JournalReportService } from 'src/app/services/journal-report.service';
 import {
@@ -84,7 +84,7 @@ export class AuditReportsComponent implements OnInit {
   storefDate:any;
   storetDate:any;
 
-  AuditReportsForm: FormGroup;
+  AuditReportsForm: UntypedFormGroup;
 
   GetInputHelpData: AuditReportPageLoadModel = new AuditReportPageLoadModel();
   constructor(
@@ -109,22 +109,22 @@ export class AuditReportsComponent implements OnInit {
   private initializeForm() {
     this.MemberDetailsList = null;
 
-    this.AuditReportsForm = new FormGroup({
-      rbReportName1: new FormControl('1'),
-      rbReportName2: new FormControl('1'),
-      IssueFromDate: new FormControl(''),
-      IssueToDate: new FormControl(''),
-      IsAllUser: new FormControl('0'),
-      AllUserTypeDDL: new FormControl('0'),
-      AllUserTypeCode: new FormControl(''),
-      IsAllFieldTypeChb: new FormControl('0'),
-      FieldTypeDDL: new FormControl('0'),
-      IsAllMemberTypeChb: new FormControl('0'),
-      AllMemberTypeDDL: new FormControl('0'),
-      AllMemberCode: new FormControl(''),
-      IsAllAccTypeChb: new FormControl('0'),
-      AccTypeCode: new FormControl(''),
-      AccType: new FormControl('0'),
+    this.AuditReportsForm = new UntypedFormGroup({
+      rbReportName1: new UntypedFormControl('1'),
+      rbReportName2: new UntypedFormControl('1'),
+      IssueFromDate: new UntypedFormControl(''),
+      IssueToDate: new UntypedFormControl(''),
+      IsAllUser: new UntypedFormControl('0'),
+      AllUserTypeDDL: new UntypedFormControl('0'),
+      AllUserTypeCode: new UntypedFormControl(''),
+      IsAllFieldTypeChb: new UntypedFormControl('0'),
+      FieldTypeDDL: new UntypedFormControl('0'),
+      IsAllMemberTypeChb: new UntypedFormControl('0'),
+      AllMemberTypeDDL: new UntypedFormControl('0'),
+      AllMemberCode: new UntypedFormControl(''),
+      IsAllAccTypeChb: new UntypedFormControl('0'),
+      AccTypeCode: new UntypedFormControl(''),
+      AccType: new UntypedFormControl('0'),
     });
   }
   public getInputHelpData() {

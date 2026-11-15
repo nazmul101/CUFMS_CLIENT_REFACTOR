@@ -14,7 +14,7 @@ import {
   ReportCommonModel,
   ReportKeyValue,
 } from 'src/app/Models/report-common.model';
-import { FormGroup, FormControl } from '@angular/forms';
+import { UntypedFormGroup, UntypedFormControl } from '@angular/forms';
 import { LoanReceivedReportService } from 'src/app/services/loanreceived-report.service';
 import {
   LoanReceivedReportInputHelp,
@@ -52,7 +52,7 @@ export class LoanRecoveryReportComponent implements OnInit {
   displayIFrame = false;
   isCollectorDisable: boolean = true;
   isGroupDisable: boolean = true;
-  LoanRecoveryForm: FormGroup;
+  LoanRecoveryForm: UntypedFormGroup;
   selectedMonth: any;
   selectedYear: any;
   processDate: any;
@@ -85,19 +85,19 @@ export class LoanRecoveryReportComponent implements OnInit {
     this.initializeForm();
   }
   private initializeForm() {
-    this.LoanRecoveryForm = new FormGroup({
-      AllAccDdl: new FormControl('0'),
-      MonthDdl: new FormControl('0'),
-      YearDdl: new FormControl('0'),
-      CollectorChb: new FormControl('0'),
-      CollectorCodeInput: new FormControl(''),
-      GroupChb: new FormControl('0'),
-      GroupNameInput: new FormControl(''),
-      AllGroupDdl: new FormControl('0'),
-      LangModeRb: new FormControl('0'),
-      CollectorCodeDdl: new FormControl('0'),
-      CollectionRb: new FormControl('0'),
-      chbOldAccNoWise: new FormControl(false),
+    this.LoanRecoveryForm = new UntypedFormGroup({
+      AllAccDdl: new UntypedFormControl('0'),
+      MonthDdl: new UntypedFormControl('0'),
+      YearDdl: new UntypedFormControl('0'),
+      CollectorChb: new UntypedFormControl('0'),
+      CollectorCodeInput: new UntypedFormControl(''),
+      GroupChb: new UntypedFormControl('0'),
+      GroupNameInput: new UntypedFormControl(''),
+      AllGroupDdl: new UntypedFormControl('0'),
+      LangModeRb: new UntypedFormControl('0'),
+      CollectorCodeDdl: new UntypedFormControl('0'),
+      CollectionRb: new UntypedFormControl('0'),
+      chbOldAccNoWise: new UntypedFormControl(false),
     });
     this.LoanRecoveryForm.get('CollectorCodeDdl').disable();
     this.LoanRecoveryForm.get('AllGroupDdl').disable();

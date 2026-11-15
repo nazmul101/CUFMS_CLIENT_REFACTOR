@@ -1,9 +1,9 @@
 import { Component, OnInit } from '@angular/core';
 import {
-  FormArray,
-  FormBuilder,
-  FormControl,
-  FormGroup,
+  UntypedFormArray,
+  UntypedFormBuilder,
+  UntypedFormControl,
+  UntypedFormGroup,
   Validators,
 } from '@angular/forms';
 import { select, Store } from '@ngrx/store';
@@ -37,7 +37,7 @@ import {
   styleUrls: ['./encashment.component.css'],
 })
 export class EncashmentComponent implements OnInit {
-  EncashmentForm: FormGroup;
+  EncashmentForm: UntypedFormGroup;
   UserData: UserInfo;
   private destroy$: Subject<void> = new Subject<void>();
   public inputHelpData: EncashmentInputHelp = new EncashmentInputHelp();
@@ -46,13 +46,13 @@ export class EncashmentComponent implements OnInit {
   public accountDetailsData: IEncashmentAccountDetails;
   private reportModel: ReportCommonModel = new ReportCommonModel();
   displayIFrame = false;
-  public Transactions: FormArray;
+  public Transactions: UntypedFormArray;
   imageUrl: string = '';
   sigUrl: string = '';
   VoucherNo: any;
 
   constructor(
-    private fb: FormBuilder,
+    private fb: UntypedFormBuilder,
     private toaster: ToastrService,
     private pService: EncashmentService,
     private imageService: ImageProcessingService,
@@ -81,22 +81,22 @@ export class EncashmentComponent implements OnInit {
 
   private initializeForm() {
     this.EncashmentForm = this.fb.group({
-      AccountTypeCode: new FormControl('', [Validators.required]),
-      AccountTypeId: new FormControl('0'),
-      AccountNo: new FormControl(''),
-      OldAccountNo: new FormControl(''),
-      ManualAccountNo: new FormControl(''),
-      MemberNo: new FormControl('', [Validators.required]),
-      VoucherNo: new FormControl(''),
-      BankChequeNo: new FormControl(),
-      BankCode: new FormControl(''),
-      BankId: new FormControl('0'),
-      TransactionTypeCode: new FormControl(''),
-      TransactionTypeId: new FormControl('0'),
-      TotalAmount: new FormControl(0),
-      MemType: new FormControl('0'),
-      AccTypeClass: new FormControl('0'),
-      AccProductGLCode: new FormControl('0'),
+      AccountTypeCode: new UntypedFormControl('', [Validators.required]),
+      AccountTypeId: new UntypedFormControl('0'),
+      AccountNo: new UntypedFormControl(''),
+      OldAccountNo: new UntypedFormControl(''),
+      ManualAccountNo: new UntypedFormControl(''),
+      MemberNo: new UntypedFormControl('', [Validators.required]),
+      VoucherNo: new UntypedFormControl(''),
+      BankChequeNo: new UntypedFormControl(),
+      BankCode: new UntypedFormControl(''),
+      BankId: new UntypedFormControl('0'),
+      TransactionTypeCode: new UntypedFormControl(''),
+      TransactionTypeId: new UntypedFormControl('0'),
+      TotalAmount: new UntypedFormControl(0),
+      MemType: new UntypedFormControl('0'),
+      AccTypeClass: new UntypedFormControl('0'),
+      AccProductGLCode: new UntypedFormControl('0'),
       Transactions: this.fb.array([]),
     });
   }
@@ -118,14 +118,14 @@ export class EncashmentComponent implements OnInit {
 
   public addItem(
     x: IEncashmentTransactionModel,
-    Transactions: FormArray
+    Transactions: UntypedFormArray
   ): void {
     this.Transactions = Transactions;
     this.Transactions.push(this.AddToTransactions(x));
   }
 
   public ReloadTransactions(data: IEncashmentTransactionModel[]): void {
-    this.Transactions = this.EncashmentForm.get('Transactions') as FormArray;
+    this.Transactions = this.EncashmentForm.get('Transactions') as UntypedFormArray;
     // while (this.Transactions.length !== 0) {
     //   this.Transactions.removeAt(0);
     // }
@@ -158,7 +158,7 @@ export class EncashmentComponent implements OnInit {
       totalAmount.toLocaleString('en-US', { minimumFractionDigits: 2 })
     );
   }
-  private AddToTransactions(x: IEncashmentTransactionModel): FormGroup {
+  private AddToTransactions(x: IEncashmentTransactionModel): UntypedFormGroup {
     console.log('I am in AddToTransactions');
     return this.fb.group({
       GLAccNo: [x.GLAccNo],
@@ -430,7 +430,7 @@ export class EncashmentComponent implements OnInit {
       });
   }
 
-  onItemChange(i: number, x: FormGroup): void {
+  onItemChange(i: number, x: UntypedFormGroup): void {
     var fValue = this.getFormValue() as EncashmentCreateModel;
     fValue.AccountDetails = this.accountDetailsData;
     var item = x.value as IEncashmentTransactionModel;
@@ -449,7 +449,7 @@ export class EncashmentComponent implements OnInit {
       });
   }
 
-  onItemChangeEnterHandler(e: KeyboardEvent, i: number, x: FormGroup) {
+  onItemChangeEnterHandler(e: KeyboardEvent, i: number, x: UntypedFormGroup) {
     if (e.keyCode != 13) return;
     // if (i == 2) document.getElementById(`update`).focus();
     if (i == 2) document.getElementById(`TrnAmount${i + 1}`).focus();

@@ -10,7 +10,7 @@ import {
   ReportKeyValue,
 } from 'src/app/Models/report-common.model';
 import { ReportEnum } from 'src/app/enums/report-enum';
-import { FormGroup, FormControl } from '@angular/forms';
+import { UntypedFormGroup, UntypedFormControl } from '@angular/forms';
 import { LoanReceivedReportService } from 'src/app/services/loanreceived-report.service';
 import {
   LoanReceivedReportInputHelp,
@@ -41,7 +41,7 @@ export class LoanExpiryReportComponent implements OnInit, OnDestroy {
   //IsAccTypeDisabled: any;
   //chbShowZeroBalance: any;
 
-  LoanExpiryDateForm: FormGroup;
+  LoanExpiryDateForm: UntypedFormGroup;
 
   constructor(
     private spinner: NgxSpinnerService,
@@ -67,11 +67,11 @@ export class LoanExpiryReportComponent implements OnInit, OnDestroy {
     // this.IsAccTypeDisabled = true;
     // this.chbShowZeroBalance = false;
 
-    this.LoanExpiryDateForm = new FormGroup({
+    this.LoanExpiryDateForm = new UntypedFormGroup({
       //IsAllAccType: new FormControl('true'),
-      ExpiryDate: new FormControl(''),
-      AccTypeCode: new FormControl(''),
-      AccType: new FormControl('0'),
+      ExpiryDate: new UntypedFormControl(''),
+      AccTypeCode: new UntypedFormControl(''),
+      AccType: new UntypedFormControl('0'),
       // ShowZeroBalance: new FormControl('False'),
       // IssueFromDate: new FormControl(''),
       // IssueToDate: new FormControl(''),

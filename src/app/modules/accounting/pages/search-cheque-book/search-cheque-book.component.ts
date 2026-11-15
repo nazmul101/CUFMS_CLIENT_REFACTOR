@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { FormControl, FormGroup } from '@angular/forms';
+import { UntypedFormControl, UntypedFormGroup } from '@angular/forms';
 import { NgxSpinnerService } from 'ngx-spinner';
 import { first } from 'rxjs/operators';
 import { AccountingService } from '../../services/accounting.service';
@@ -11,7 +11,7 @@ import { ToastrService } from 'ngx-toastr';
   styleUrls: ['./search-cheque-book.component.css'],
 })
 export class SearchChequeBookComponent implements OnInit {
-  SearchChequeNumber: FormGroup;
+  SearchChequeNumber: UntypedFormGroup;
   info = [];
 
   constructor(
@@ -24,15 +24,15 @@ export class SearchChequeBookComponent implements OnInit {
     this.initializeForm();
   }
   private initializeForm() {
-    this.SearchChequeNumber = new FormGroup({
-      Chequefx: new FormControl(''),
-      ChequeNo: new FormControl(''),
-      MemNo: new FormControl(''),
-      MemName: new FormControl(''),
-      AccNo: new FormControl(''),
-      AccType: new FormControl(''),
-      ChqSt: new FormControl(''),
-      Chqdt: new FormControl(''),
+    this.SearchChequeNumber = new UntypedFormGroup({
+      Chequefx: new UntypedFormControl(''),
+      ChequeNo: new UntypedFormControl(''),
+      MemNo: new UntypedFormControl(''),
+      MemName: new UntypedFormControl(''),
+      AccNo: new UntypedFormControl(''),
+      AccType: new UntypedFormControl(''),
+      ChqSt: new UntypedFormControl(''),
+      Chqdt: new UntypedFormControl(''),
     });
   }
 

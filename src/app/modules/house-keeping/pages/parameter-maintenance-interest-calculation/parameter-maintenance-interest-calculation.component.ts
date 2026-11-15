@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { FormBuilder, FormControl, FormGroup } from '@angular/forms';
+import { FormBuilder, UntypedFormControl, UntypedFormGroup } from '@angular/forms';
 import { Router } from '@angular/router';
 import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
 import { NgxSpinnerService } from 'ngx-spinner';
@@ -23,7 +23,7 @@ export class ParameterMaintenanceInterestCalculationComponent
   targetDataList: ParameterMaintenanceCustomerServiceDataTypeModel[] = [];
   loadData: InterestCalculationLoadDataModel = new InterestCalculationLoadDataModel();
   inputData: InterestCalculationInputDataModel = new InterestCalculationInputDataModel();
-  InterestCalculationForm: FormGroup;
+  InterestCalculationForm: UntypedFormGroup;
   showAll: boolean = false;
   showSeven: boolean = false;
   showOver25: boolean = false;
@@ -60,36 +60,36 @@ export class ParameterMaintenanceInterestCalculationComponent
       );
   }
   initializeForm() {
-    this.InterestCalculationForm = new FormGroup({
-      AccTypeCode: new FormControl(''),
-      PrmCalStartDay: new FormControl(''),
-      PrmCalEndDay: new FormControl(''),
-      PrmNoticeAmt: new FormControl(''),
-      PrmSpeIntRate1: new FormControl(''),
-      PrmSpeIntRate2: new FormControl(''),
-      PrmMinBalForInt: new FormControl(''),
-      PrmMaxBalForInt: new FormControl(''),
-      PrmMinIntAmt: new FormControl(''),
-      PrmMaxIntAmt: new FormControl(''),
-      IntRateJul: new FormControl(''),
-      IntRateAug: new FormControl(''),
-      IntRateSep: new FormControl(''),
-      IntRateOct: new FormControl(''),
-      IntRateNov: new FormControl(''),
-      IntRateDec: new FormControl(''),
-      IntRateJan: new FormControl(''),
-      IntRateFeb: new FormControl(''),
-      IntRateMar: new FormControl(''),
-      IntRateApr: new FormControl(''),
-      IntRateMay: new FormControl(''),
-      IntRateJun: new FormControl(''),
-      TargetAccType: new FormControl(''),
-      rbIntCalPeriod: new FormControl(''), // radio button starts form here
-      rbIntCalMethod: new FormControl(''),
-      rbConWithdraw: new FormControl(''),
-      rbSevenDay: new FormControl(''),
-      rbSpeInt: new FormControl(''),
-      rbGiveInt: new FormControl(''),
+    this.InterestCalculationForm = new UntypedFormGroup({
+      AccTypeCode: new UntypedFormControl(''),
+      PrmCalStartDay: new UntypedFormControl(''),
+      PrmCalEndDay: new UntypedFormControl(''),
+      PrmNoticeAmt: new UntypedFormControl(''),
+      PrmSpeIntRate1: new UntypedFormControl(''),
+      PrmSpeIntRate2: new UntypedFormControl(''),
+      PrmMinBalForInt: new UntypedFormControl(''),
+      PrmMaxBalForInt: new UntypedFormControl(''),
+      PrmMinIntAmt: new UntypedFormControl(''),
+      PrmMaxIntAmt: new UntypedFormControl(''),
+      IntRateJul: new UntypedFormControl(''),
+      IntRateAug: new UntypedFormControl(''),
+      IntRateSep: new UntypedFormControl(''),
+      IntRateOct: new UntypedFormControl(''),
+      IntRateNov: new UntypedFormControl(''),
+      IntRateDec: new UntypedFormControl(''),
+      IntRateJan: new UntypedFormControl(''),
+      IntRateFeb: new UntypedFormControl(''),
+      IntRateMar: new UntypedFormControl(''),
+      IntRateApr: new UntypedFormControl(''),
+      IntRateMay: new UntypedFormControl(''),
+      IntRateJun: new UntypedFormControl(''),
+      TargetAccType: new UntypedFormControl(''),
+      rbIntCalPeriod: new UntypedFormControl(''), // radio button starts form here
+      rbIntCalMethod: new UntypedFormControl(''),
+      rbConWithdraw: new UntypedFormControl(''),
+      rbSevenDay: new UntypedFormControl(''),
+      rbSpeInt: new UntypedFormControl(''),
+      rbGiveInt: new UntypedFormControl(''),
     });
     this.inputLoadData();
   }

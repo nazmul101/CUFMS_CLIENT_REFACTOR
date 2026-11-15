@@ -10,7 +10,7 @@ import {
   ReportKeyValue,
 } from 'src/app/Models/report-common.model';
 import { ReportEnum } from 'src/app/enums/report-enum';
-import { FormGroup, FormControl } from '@angular/forms';
+import { UntypedFormGroup, UntypedFormControl } from '@angular/forms';
 import { LoanReceivedReportService } from 'src/app/services/loanreceived-report.service';
 import { JournalReportService } from 'src/app/services/journal-report.service';
 import {
@@ -54,7 +54,7 @@ export class MemberImageInformationReportComponent implements OnInit {
   private reportModel: ReportCommonModel = new ReportCommonModel();
   iFrameUrl: SafeResourceUrl;
   displayIFrame = false;
-  MemberImageInfoForm: FormGroup;
+  MemberImageInfoForm: UntypedFormGroup;
   chbIsZeroStatus: boolean = true;
   IsAllMemberTypeDisabled: boolean = true;
   IsAllCollectorTypeDisabled: boolean = true;
@@ -90,15 +90,15 @@ export class MemberImageInformationReportComponent implements OnInit {
     this.initializeForm();
   }
   private initializeForm() {
-    this.MemberImageInfoForm = new FormGroup({
-      ImageTypeRb: new FormControl('1'),
-      ImageTypeRb2: new FormControl('1'),
-      AllMemberType: new FormControl('0'),
-      AllCollectorType: new FormControl('0'),
-      AllGroupType: new FormControl('0'),
-      IsAllMemberTypeChecked: new FormControl('0'),
-      IsAllCollectorTypeChecked: new FormControl('0'),
-      IsAllGroupChecked: new FormControl('0'),
+    this.MemberImageInfoForm = new UntypedFormGroup({
+      ImageTypeRb: new UntypedFormControl('1'),
+      ImageTypeRb2: new UntypedFormControl('1'),
+      AllMemberType: new UntypedFormControl('0'),
+      AllCollectorType: new UntypedFormControl('0'),
+      AllGroupType: new UntypedFormControl('0'),
+      IsAllMemberTypeChecked: new UntypedFormControl('0'),
+      IsAllCollectorTypeChecked: new UntypedFormControl('0'),
+      IsAllGroupChecked: new UntypedFormControl('0'),
     });
 
     this.getInputHelpData();

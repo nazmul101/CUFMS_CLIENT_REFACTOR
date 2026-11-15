@@ -1,6 +1,6 @@
 import { DatePipe } from '@angular/common';
 import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
-import { FormGroup, FormGroupDirective } from '@angular/forms';
+import { UntypedFormGroup, FormGroupDirective } from '@angular/forms';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { NgxSpinnerService } from 'ngx-spinner';
 import { ToastrService } from 'ngx-toastr';
@@ -37,7 +37,7 @@ export class EditLoanApplicationInfoComponent implements OnInit {
   @Output() parentFunctionShare: EventEmitter<any> = new EventEmitter<any>();
   @Input() formGroupName: string;
   public inputHelpData: LoanApplicationInputHelp = new LoanApplicationInputHelp();
-  loanInfoForm: FormGroup;
+  loanInfoForm: UntypedFormGroup;
   private loanAppEventService: LoanApplicationEventService;
   private destroy$: Subject<void> = new Subject<void>();
   public hideShowModel = {
@@ -70,7 +70,7 @@ export class EditLoanApplicationInfoComponent implements OnInit {
   ngOnInit(): void {
     this.loanInfoForm = this.rootFormGroup.control.get(
       this.formGroupName
-    ) as FormGroup;
+    ) as UntypedFormGroup;
     this.setDefaultOptions();
   }
 

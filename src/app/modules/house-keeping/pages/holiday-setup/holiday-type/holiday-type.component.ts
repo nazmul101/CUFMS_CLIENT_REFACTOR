@@ -1,8 +1,8 @@
 import { Component, OnDestroy, OnInit } from '@angular/core';
 import {
-  FormBuilder,
-  FormControl,
-  FormGroup,
+  UntypedFormBuilder,
+  UntypedFormControl,
+  UntypedFormGroup,
   Validators,
 } from '@angular/forms';
 import { NgxSpinnerService } from 'ngx-spinner';
@@ -20,7 +20,7 @@ import { HolidaySetupService } from '../../../services/holiday-setup.service';
 })
 export class HolidayTypeComponent implements OnInit, OnDestroy {
   public dataList: IdDescription[] = [];
-  setupForm: FormGroup;
+  setupForm: UntypedFormGroup;
   private destroy$: Subject<void> = new Subject<void>();
   ShowList: boolean = false;
   submitButtonText: string = 'Submit';
@@ -28,7 +28,7 @@ export class HolidayTypeComponent implements OnInit, OnDestroy {
   constructor(
     private pService: HolidaySetupService,
     private spinner: NgxSpinnerService,
-    private fb: FormBuilder,
+    private fb: UntypedFormBuilder,
     private toaster: ToastrService
   ) {}
 
@@ -39,9 +39,9 @@ export class HolidayTypeComponent implements OnInit, OnDestroy {
 
   private initializeForm() {
     this.setupForm = this.fb.group({
-      HolidayTypeCode: new FormControl('',[Validators.required]),
-      HolType: new FormControl(''),
-      HolTypeDescription: new FormControl('', [Validators.required]),
+      HolidayTypeCode: new UntypedFormControl('',[Validators.required]),
+      HolType: new UntypedFormControl(''),
+      HolTypeDescription: new UntypedFormControl('', [Validators.required]),
     });
   }
 

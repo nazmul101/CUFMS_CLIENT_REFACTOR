@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { FormControl, FormGroup, Validators } from '@angular/forms';
+import { UntypedFormControl, UntypedFormGroup, Validators } from '@angular/forms';
 import { ToastrService } from 'ngx-toastr';
 import { NgxSpinnerService } from 'ngx-spinner';
 import { first, takeUntil } from 'rxjs/operators';
@@ -24,7 +24,7 @@ import { AutoAnniversaryService } from 'src/app/services/auto-anniversary.servic
 })
 export class AutoAnniversaryProcessingComponent implements OnInit {
   private destroy$: Subject<void> = new Subject<void>();
-  AutoAnniversaryProcessForm: FormGroup;
+  AutoAnniversaryProcessForm: UntypedFormGroup;
   private reportModel: ReportCommonModel = new ReportCommonModel();
   iFrameUrl: SafeResourceUrl;
   displayIFrame = false;
@@ -56,9 +56,9 @@ export class AutoAnniversaryProcessingComponent implements OnInit {
   }
 
   private initializeForm() {
-    this.AutoAnniversaryProcessForm = new FormGroup({
-      SelectedAccountType: new FormControl('0', [Validators.required]),
-      VoucherNo: new FormControl(''),
+    this.AutoAnniversaryProcessForm = new UntypedFormGroup({
+      SelectedAccountType: new UntypedFormControl('0', [Validators.required]),
+      VoucherNo: new UntypedFormControl(''),
     });
     this.CalculateBtnShow = false;
     this.PrintBtnShow = false;

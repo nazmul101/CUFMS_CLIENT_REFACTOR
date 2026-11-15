@@ -1,9 +1,9 @@
 import { Component, OnDestroy, OnInit } from '@angular/core';
 import {
-  FormArray,
-  FormBuilder,
-  FormControl,
-  FormGroup,
+  UntypedFormArray,
+  UntypedFormBuilder,
+  UntypedFormControl,
+  UntypedFormGroup,
   Validators,
 } from '@angular/forms';
 import { NgxSpinnerService } from 'ngx-spinner';
@@ -20,16 +20,16 @@ import { TransactionControlSetupService } from '../../../services/transaction-co
   styleUrls: ['./master-transaction-control.component.css'],
 })
 export class MasterTransactionControlComponent implements OnInit, OnDestroy {
-  setupForm: FormGroup;
+  setupForm: UntypedFormGroup;
   private destroy$: Subject<void> = new Subject<void>();
   public accountClassList: IdDescription[] = [];
   public transactionFlagList: IdDescription[] = [];
-  AccountItems: FormArray;
+  AccountItems: UntypedFormArray;
 
   constructor(
     private pService: TransactionControlSetupService,
     private spinner: NgxSpinnerService,
-    private fb: FormBuilder,
+    private fb: UntypedFormBuilder,
     private toaster: ToastrService
   ) {}
 
@@ -41,7 +41,7 @@ export class MasterTransactionControlComponent implements OnInit, OnDestroy {
 
   private initializeForm() {
     this.setupForm = this.fb.group({
-      AccountClassId: new FormControl('0', [Validators.required]),
+      AccountClassId: new UntypedFormControl('0', [Validators.required]),
       AccountItems: this.fb.array([]),
     });
   }
@@ -73,7 +73,7 @@ export class MasterTransactionControlComponent implements OnInit, OnDestroy {
 
   onAccountClassChange(id: number): void {
     this.spinner.show();
-    this.AccountItems = this.setupForm.get('AccountItems') as FormArray;
+    this.AccountItems = this.setupForm.get('AccountItems') as UntypedFormArray;
     while (this.AccountItems.length !== 0) {
       this.AccountItems.removeAt(0);
     }
@@ -89,11 +89,11 @@ export class MasterTransactionControlComponent implements OnInit, OnDestroy {
   }
 
   public addItem(x: ITransactionControl): void {
-    this.AccountItems = this.setupForm.get('AccountItems') as FormArray;
+    this.AccountItems = this.setupForm.get('AccountItems') as UntypedFormArray;
     this.AccountItems.push(this.AddToItems(x));
   }
 
-  private AddToItems(x: ITransactionControl): FormGroup {
+  private AddToItems(x: ITransactionControl): UntypedFormGroup {
     return this.fb.group({
       AccTypeClass: [x.AccTypeClass],
       FuncOpt: [x.FuncOpt],

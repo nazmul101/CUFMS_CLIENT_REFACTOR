@@ -1,13 +1,13 @@
-import { FormGroup } from "@angular/forms";
+import { UntypedFormGroup } from "@angular/forms";
 import { MemberApplicationInputHelp, MemberApplicationModel } from "../models/member-application.model";
 import { CreateMemberDdlService } from "./create-member-control-events";
 
 
 export class EditMemberApplicationService{
     private readonly inputHelpData:MemberApplicationInputHelp;
-    memberApplicationForm: FormGroup;
+    memberApplicationForm: UntypedFormGroup;
     createMemberDdlService:any;
-    constructor(_memberApplicationForm: FormGroup,_inputHelp:MemberApplicationInputHelp){
+    constructor(_memberApplicationForm: UntypedFormGroup,_inputHelp:MemberApplicationInputHelp){
         this.inputHelpData=_inputHelp;
         this.memberApplicationForm=_memberApplicationForm;
         this.createMemberDdlService=new CreateMemberDdlService(this.memberApplicationForm,this.inputHelpData)

@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { FormControl, FormGroup } from '@angular/forms';
+import { UntypedFormControl, UntypedFormGroup } from '@angular/forms';
 import { NgxSpinnerService } from 'ngx-spinner';
 import { first } from 'rxjs/operators';
 import { HouseKeepingService } from '../../house-keeping.service';
@@ -13,7 +13,7 @@ export class RecordsControlMaintenanceComponent implements OnInit {
   glcashcodelist = [];
   dataList = [];
   displayTabularData: boolean = false;
-  RecordsControlForm: FormGroup;
+  RecordsControlForm: UntypedFormGroup;
   selectedCode: any = null;
   selectedRec: any = null;
   toastr: any;
@@ -29,11 +29,11 @@ export class RecordsControlMaintenanceComponent implements OnInit {
   }
 
   private initializeForm() {
-    this.RecordsControlForm = new FormGroup({
-      GLCashCode: new FormControl(''),
-      selectedOptionCode: new FormControl('0'),
-      RecType: new FormControl(''),
-      RecLastNo: new FormControl(''),
+    this.RecordsControlForm = new UntypedFormGroup({
+      GLCashCode: new UntypedFormControl(''),
+      selectedOptionCode: new UntypedFormControl('0'),
+      RecType: new UntypedFormControl(''),
+      RecLastNo: new UntypedFormControl(''),
     });
   }
 

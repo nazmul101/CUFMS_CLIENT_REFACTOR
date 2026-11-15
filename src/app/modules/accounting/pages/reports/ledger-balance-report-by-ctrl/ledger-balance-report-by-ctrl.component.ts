@@ -1,6 +1,6 @@
 import { DatePipe } from '@angular/common';
 import { Component, OnInit } from '@angular/core';
-import { FormControl, FormGroup } from '@angular/forms';
+import { UntypedFormControl, UntypedFormGroup } from '@angular/forms';
 import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
 import { Router } from '@angular/router';
 import { NgxSpinnerService } from 'ngx-spinner';
@@ -39,7 +39,7 @@ export class LedgerBalanceReportByCtrlComponent implements OnInit {
   chbForGroupDisable: boolean = true;
   ReportDDLValue: any;
   ReportDDLName: any;
-  LedgerBalanceReportForm: FormGroup;
+  LedgerBalanceReportForm: UntypedFormGroup;
   storeFDate: any;
 
   constructor(
@@ -60,14 +60,14 @@ export class LedgerBalanceReportByCtrlComponent implements OnInit {
     this.initializeForm();
   }
   private initializeForm() {
-    this.LedgerBalanceReportForm = new FormGroup({
-      GroupChb: new FormControl('0'),
-      AllReportHeadDdl: new FormControl('0'),
-      AllGroupDdl: new FormControl('0'),
-      AllCollectorCodeInput: new FormControl(''),
-      AllGroupCodeInput: new FormControl(''),
-      IssueFromDate: new FormControl(''),
-      ReportHeadInput: new FormControl(''),
+    this.LedgerBalanceReportForm = new UntypedFormGroup({
+      GroupChb: new UntypedFormControl('0'),
+      AllReportHeadDdl: new UntypedFormControl('0'),
+      AllGroupDdl: new UntypedFormControl('0'),
+      AllCollectorCodeInput: new UntypedFormControl(''),
+      AllGroupCodeInput: new UntypedFormControl(''),
+      IssueFromDate: new UntypedFormControl(''),
+      ReportHeadInput: new UntypedFormControl(''),
     });
 
     this.getInputHelpData();

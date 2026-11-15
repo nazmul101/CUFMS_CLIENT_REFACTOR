@@ -1,6 +1,6 @@
 import { DatePipe } from '@angular/common';
 import { Component, OnInit } from '@angular/core';
-import { FormGroup, FormControl } from '@angular/forms';
+import { UntypedFormGroup, UntypedFormControl } from '@angular/forms';
 import { Router } from '@angular/router';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { NgxSpinnerService } from 'ngx-spinner';
@@ -15,7 +15,7 @@ import { TimeAllowenceService } from '../../services/time-allowence.service';
 })
 export class LoanTimeAllowanceComponent implements OnInit {
 
-  timeAllowenceForm: FormGroup;
+  timeAllowenceForm: UntypedFormGroup;
   loanCalMethodList: any[] = [];
   memberName:string;
   showListData:any[] = [];
@@ -39,29 +39,29 @@ export class LoanTimeAllowanceComponent implements OnInit {
   }
 
   initializeForm(){
-    this.timeAllowenceForm = new FormGroup({
-      MemberNo: new FormControl(""),
-      LoanDisburseDate: new FormControl("0"),
-      ActualNoOfInstallment: new FormControl(""),
-      DuePricAmt: new FormControl(""),
-      LoanExpireDate: new FormControl("0"),
-      InstallmentAmt: new FormControl(""),
-      DueInterestAmt: new FormControl(""), 
-      CurrentBalance: new FormControl(""), 
-      LastInstallmentAmt: new FormControl(""),
-      RemNoOfInstallment: new FormControl(""),
-      MonthlyInterestPaid: new FormControl("1"),
-      FromDate: new FormControl(""), 
-      TillDate: new FormControl(""), 
-      TimeAllowancePeriod: new FormControl(""), 
-      NewNoOfInstallment: new FormControl(""), 
-      NewInstallmentAmount: new FormControl(""), 
-      LoanCalMethod: new FormControl("1"), 
-      InterestRate: new FormControl(""), 
-      NewLastInstallmentAmount: new FormControl(""),
-      AccType: new FormControl(''),
-      AccNo: new FormControl(''),
-      MemType: new FormControl(''),
+    this.timeAllowenceForm = new UntypedFormGroup({
+      MemberNo: new UntypedFormControl(""),
+      LoanDisburseDate: new UntypedFormControl("0"),
+      ActualNoOfInstallment: new UntypedFormControl(""),
+      DuePricAmt: new UntypedFormControl(""),
+      LoanExpireDate: new UntypedFormControl("0"),
+      InstallmentAmt: new UntypedFormControl(""),
+      DueInterestAmt: new UntypedFormControl(""), 
+      CurrentBalance: new UntypedFormControl(""), 
+      LastInstallmentAmt: new UntypedFormControl(""),
+      RemNoOfInstallment: new UntypedFormControl(""),
+      MonthlyInterestPaid: new UntypedFormControl("1"),
+      FromDate: new UntypedFormControl(""), 
+      TillDate: new UntypedFormControl(""), 
+      TimeAllowancePeriod: new UntypedFormControl(""), 
+      NewNoOfInstallment: new UntypedFormControl(""), 
+      NewInstallmentAmount: new UntypedFormControl(""), 
+      LoanCalMethod: new UntypedFormControl("1"), 
+      InterestRate: new UntypedFormControl(""), 
+      NewLastInstallmentAmount: new UntypedFormControl(""),
+      AccType: new UntypedFormControl(''),
+      AccNo: new UntypedFormControl(''),
+      MemType: new UntypedFormControl(''),
     });
     this.pageLoad();
   }

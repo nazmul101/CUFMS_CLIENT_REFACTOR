@@ -10,7 +10,7 @@ import {
   ReportKeyValue,
 } from 'src/app/Models/report-common.model';
 import { ReportEnum } from 'src/app/enums/report-enum';
-import { FormGroup, FormControl } from '@angular/forms';
+import { UntypedFormGroup, UntypedFormControl } from '@angular/forms';
 import { LoanReceivedReportService } from 'src/app/services/loanreceived-report.service';
 import { LoanReceivedReportInputHelp } from 'src/app/Models/loanreceived-report.model';
 import { ToastrService } from 'ngx-toastr';
@@ -33,7 +33,7 @@ export class BudgetReportsComponent implements OnInit {
   iFrameUrl: SafeResourceUrl;
   displayIFrame = false;
 
-  GLBudgetReportForm: FormGroup;
+  GLBudgetReportForm: UntypedFormGroup;
 
   constructor(
     private spinner: NgxSpinnerService,
@@ -52,10 +52,10 @@ export class BudgetReportsComponent implements OnInit {
     this.initializeForm();
   }
   private initializeForm() {
-    this.GLBudgetReportForm = new FormGroup({
-      MonthControl: new FormControl('0'),
-      YearControl: new FormControl(''),
-      rbReportName: new FormControl('1'),
+    this.GLBudgetReportForm = new UntypedFormGroup({
+      MonthControl: new UntypedFormControl('0'),
+      YearControl: new UntypedFormControl(''),
+      rbReportName: new UntypedFormControl('1'),
     });
     this.getInputHelpData();
   }

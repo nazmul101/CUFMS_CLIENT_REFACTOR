@@ -1,5 +1,5 @@
 import { Component, OnDestroy, OnInit } from '@angular/core';
-import { FormGroup } from '@angular/forms';
+import { UntypedFormGroup } from '@angular/forms';
 import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
 import { Subject } from 'rxjs';
 import { takeUntil } from 'rxjs/operators';
@@ -19,7 +19,7 @@ import { ReportCommonService } from 'src/app/services/report-common.service';
 })
 export class RebateVerifyListComponent implements OnInit,OnDestroy {
   public accountList: DebateVerifyAccounts[]=[];
-  verifyForm: FormGroup;
+  verifyForm: UntypedFormGroup;
   private destroy$: Subject<void> = new Subject<void>();
   private reportModel: ReportCommonModel = new ReportCommonModel();
   public interestDetailsData: RebateParameter = new RebateParameter();

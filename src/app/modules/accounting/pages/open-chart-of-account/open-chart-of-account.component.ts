@@ -1,4 +1,4 @@
-import { FormControl, FormGroup } from '@angular/forms';
+import { UntypedFormControl, UntypedFormGroup } from '@angular/forms';
 import { Component, OnInit } from '@angular/core';
 import { NgxSpinnerService } from 'ngx-spinner';
 import { first } from 'rxjs/operators';
@@ -10,7 +10,7 @@ import { AccountingService } from '../../services/accounting.service';
   styleUrls: ['./open-chart-of-account.component.css'],
 })
 export class OpenChartOfAccountComponent implements OnInit {
-  OpenChartofAccountForm: FormGroup;
+  OpenChartofAccountForm: UntypedFormGroup;
   dataList = [];
   mainHeadList = [];
   subHeadList = [];
@@ -39,21 +39,21 @@ export class OpenChartOfAccountComponent implements OnInit {
   }
 
   initializeFrom() {
-    this.OpenChartofAccountForm = new FormGroup({
-      rbtMethod1: new FormControl(''),
-      rbtMethod2: new FormControl(''),
-      rbtMethod3: new FormControl(''),
-      header: new FormControl('0'),
-      mainHeader: new FormControl('0'),
-      subHeader: new FormControl('0'),
-      newMainHead: new FormControl(''),
-      desc: new FormControl(''),
-      descBeng: new FormControl(''),
-      newMainSubHead: new FormControl(''),
-      newdetails: new FormControl(''),
-      TrnMode: new FormControl('0'),
-      Msic: new FormControl(''),
-      OverDaft: new FormControl(''),
+    this.OpenChartofAccountForm = new UntypedFormGroup({
+      rbtMethod1: new UntypedFormControl(''),
+      rbtMethod2: new UntypedFormControl(''),
+      rbtMethod3: new UntypedFormControl(''),
+      header: new UntypedFormControl('0'),
+      mainHeader: new UntypedFormControl('0'),
+      subHeader: new UntypedFormControl('0'),
+      newMainHead: new UntypedFormControl(''),
+      desc: new UntypedFormControl(''),
+      descBeng: new UntypedFormControl(''),
+      newMainSubHead: new UntypedFormControl(''),
+      newdetails: new UntypedFormControl(''),
+      TrnMode: new UntypedFormControl('0'),
+      Msic: new UntypedFormControl(''),
+      OverDaft: new UntypedFormControl(''),
     });
   }
 

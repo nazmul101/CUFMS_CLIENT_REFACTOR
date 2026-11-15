@@ -10,7 +10,7 @@ import {
   ReportKeyValue,
 } from 'src/app/Models/report-common.model';
 import { ReportEnum } from 'src/app/enums/report-enum';
-import { FormGroup, FormControl } from '@angular/forms';
+import { UntypedFormGroup, UntypedFormControl } from '@angular/forms';
 import { LoanReceivedReportService } from 'src/app/services/loanreceived-report.service';
 import { LoanReceivedReportInputHelp } from 'src/app/Models/loanreceived-report.model';
 import { ToastrService } from 'ngx-toastr';
@@ -35,7 +35,7 @@ export class RiskyNonriskyLoanReportComponent implements OnInit, OnDestroy {
   storefDate: any;
   storetDate: any;
 
-  RiskyAndNonRiskyLoanForm: FormGroup;
+  RiskyAndNonRiskyLoanForm: UntypedFormGroup;
 
   public inputHelpData: LoanReceivedReportInputHelp = new LoanReceivedReportInputHelp();
   private destroy$: Subject<void> = new Subject<void>();
@@ -66,20 +66,20 @@ export class RiskyNonriskyLoanReportComponent implements OnInit, OnDestroy {
     this.IsCollectorDisabled = true;
     this.IsGroupDisabled = true;
 
-    this.RiskyAndNonRiskyLoanForm = new FormGroup({
-      AccTypeCode: new FormControl(''),
-      AccType: new FormControl('0'),
-      IsAllCollector: new FormControl('true'),
-      CollectorCode: new FormControl(''),
-      Collector: new FormControl('0'),
-      IsAllGroup: new FormControl('true'),
-      GroupCode: new FormControl(''),
-      Group: new FormControl('0'),
-      rbWRisky: new FormControl('0'),
-      rbtnExpiryDate: new FormControl('0'),
+    this.RiskyAndNonRiskyLoanForm = new UntypedFormGroup({
+      AccTypeCode: new UntypedFormControl(''),
+      AccType: new UntypedFormControl('0'),
+      IsAllCollector: new UntypedFormControl('true'),
+      CollectorCode: new UntypedFormControl(''),
+      Collector: new UntypedFormControl('0'),
+      IsAllGroup: new UntypedFormControl('true'),
+      GroupCode: new UntypedFormControl(''),
+      Group: new UntypedFormControl('0'),
+      rbWRisky: new UntypedFormControl('0'),
+      rbtnExpiryDate: new UntypedFormControl('0'),
 
-      IssueFromDate: new FormControl(''),
-      IssueToDate: new FormControl(''),
+      IssueFromDate: new UntypedFormControl(''),
+      IssueToDate: new UntypedFormControl(''),
     });
   }
   private setDefaultOptions(): void {

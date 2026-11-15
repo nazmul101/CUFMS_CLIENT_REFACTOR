@@ -14,7 +14,7 @@ import {
   ReportCommonModel,
   ReportKeyValue,
 } from 'src/app/Models/report-common.model';
-import { FormGroup, FormControl } from '@angular/forms';
+import { UntypedFormGroup, UntypedFormControl } from '@angular/forms';
 import { LoanReceivedReportService } from 'src/app/services/loanreceived-report.service';
 import {
   LoanReceivedReportInputHelp,
@@ -53,7 +53,7 @@ export class MutualAidServiceReportComponent implements OnInit {
   chbForCollectorDisable: boolean = true;
   chbForGroupDisable: boolean = true;
   chbForGenderDisable: boolean = true;
-  MutualAidServiceForm: FormGroup;
+  MutualAidServiceForm: UntypedFormGroup;
   Grid1DataList = [];
   selectedItem: any[] = [];
   storeADate: any;
@@ -78,11 +78,11 @@ export class MutualAidServiceReportComponent implements OnInit {
     this.initializeForm();
   }
   private initializeForm() {
-    this.MutualAidServiceForm = new FormGroup({
-      IssueFromDate: new FormControl(''),
-      IssueFromDate1: new FormControl(''),
-      IssueToDate1: new FormControl(''),
-      AccountServiceRb: new FormControl('0'),
+    this.MutualAidServiceForm = new UntypedFormGroup({
+      IssueFromDate: new UntypedFormControl(''),
+      IssueFromDate1: new UntypedFormControl(''),
+      IssueToDate1: new UntypedFormControl(''),
+      AccountServiceRb: new UntypedFormControl('0'),
     });
 
     this.getInputHelpData();

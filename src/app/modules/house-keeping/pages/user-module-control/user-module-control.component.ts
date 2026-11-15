@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { FormControl, FormGroup, Validators } from '@angular/forms';
+import { UntypedFormControl, UntypedFormGroup, Validators } from '@angular/forms';
 import { NgxSpinnerService } from 'ngx-spinner';
 import { first } from 'rxjs/operators';
 import { HouseKeepingService } from '../../house-keeping.service';
@@ -19,7 +19,7 @@ export class UserModuleControlComponent implements OnInit {
   selectedUserModule: ModuleListByUser[] = [];
   selectedUserModulePermissionList: any = [];
 
-  ModuleControlForm: FormGroup;
+  ModuleControlForm: UntypedFormGroup;
 
   constructor(
     private houseKeepingService: HouseKeepingService,
@@ -35,9 +35,9 @@ export class UserModuleControlComponent implements OnInit {
   }
 
   private initializeForm() {
-    this.ModuleControlForm = new FormGroup({
-      IDNumber: new FormControl(''),
-      selectedOptionCode: new FormControl('0'),
+    this.ModuleControlForm = new UntypedFormGroup({
+      IDNumber: new UntypedFormControl(''),
+      selectedOptionCode: new UntypedFormControl('0'),
     });
   }
 

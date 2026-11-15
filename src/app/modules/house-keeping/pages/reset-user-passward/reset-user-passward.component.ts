@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { FormControl, FormGroup, Validators } from '@angular/forms';
+import { UntypedFormControl, UntypedFormGroup, Validators } from '@angular/forms';
 import { NgxSpinnerService } from 'ngx-spinner';
 import { first } from 'rxjs/operators';
 import { HouseKeepingService } from '../../house-keeping.service';
@@ -14,7 +14,7 @@ import { JsonResponseModel } from 'src/app/Models/user-manager.model';
 export class ResetUserPasswardComponent implements OnInit {
   userlist = [];
   password = [];
-  ResetPasswordControlForm: FormGroup;
+  ResetPasswordControlForm: UntypedFormGroup;
   selectedCode: any = null;
 
   constructor(
@@ -28,9 +28,9 @@ export class ResetUserPasswardComponent implements OnInit {
   }
 
   private initializeForm() {
-    this.ResetPasswordControlForm = new FormGroup({
-      IdsNo: new FormControl('', [Validators.required]),
-      selectedOptionCode: new FormControl('0'),
+    this.ResetPasswordControlForm = new UntypedFormGroup({
+      IdsNo: new UntypedFormControl('', [Validators.required]),
+      selectedOptionCode: new UntypedFormControl('0'),
     });
   }
 

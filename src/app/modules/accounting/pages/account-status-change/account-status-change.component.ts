@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { FormControl, FormGroup } from '@angular/forms';
+import { UntypedFormControl, UntypedFormGroup } from '@angular/forms';
 import { ToastrService } from 'ngx-toastr';
 import { NgxSpinnerService } from 'ngx-spinner';
 import { first } from 'rxjs/operators';
@@ -15,7 +15,7 @@ import { getCommonData, getUserInfo } from 'src/app/selector/user.selectors';
   styleUrls: ['./account-status-change.component.css'],
 })
 export class AccountStatusChangeComponent implements OnInit {
-  AccountStatusChangeForm: FormGroup;
+  AccountStatusChangeForm: UntypedFormGroup;
   updateButtonText: string = 'Update';
   MemNo: string = '';
   MemType: string = '';
@@ -50,21 +50,21 @@ export class AccountStatusChangeComponent implements OnInit {
   }
 
   private initializeForm() {
-    this.AccountStatusChangeForm = new FormGroup({
-      MemberNo: new FormControl(''),
-      AccountTypeId: new FormControl(''),
-      SelectedAccountType: new FormControl('0'),
-      AccountNo: new FormControl(''),
-      AccountNoSelectedSelectedChangeStatus: new FormControl('0'),
-      CurrentStatus: new FormControl(''),
-      Since: new FormControl(''),
-      CurrentReference: new FormControl(''),
-      Balance: new FormControl(''),
-      TotalLienAmount: new FormControl(''),
-      LienAmount: new FormControl(''),
-      SelectedChangeStatus: new FormControl('0'),
-      StatusDate: new FormControl(this.commonData?.ProcessDate),
-      Reference: new FormControl(''),
+    this.AccountStatusChangeForm = new UntypedFormGroup({
+      MemberNo: new UntypedFormControl(''),
+      AccountTypeId: new UntypedFormControl(''),
+      SelectedAccountType: new UntypedFormControl('0'),
+      AccountNo: new UntypedFormControl(''),
+      AccountNoSelectedSelectedChangeStatus: new UntypedFormControl('0'),
+      CurrentStatus: new UntypedFormControl(''),
+      Since: new UntypedFormControl(''),
+      CurrentReference: new UntypedFormControl(''),
+      Balance: new UntypedFormControl(''),
+      TotalLienAmount: new UntypedFormControl(''),
+      LienAmount: new UntypedFormControl(''),
+      SelectedChangeStatus: new UntypedFormControl('0'),
+      StatusDate: new UntypedFormControl(this.commonData?.ProcessDate),
+      Reference: new UntypedFormControl(''),
     });
   }
 

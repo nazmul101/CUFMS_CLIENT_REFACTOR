@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { FormControl, FormGroup } from '@angular/forms';
+import { UntypedFormControl, UntypedFormGroup } from '@angular/forms';
 import { ActivatedRoute, ActivatedRouteSnapshot } from '@angular/router';
 import { NgxSpinnerService } from 'ngx-spinner';
 import { Subject } from 'rxjs';
@@ -20,7 +20,7 @@ import { Router } from '@angular/router';
 })
 export class ChequeBookIssueComponent implements OnInit {
   module: string = '1';
-  ChequeBookIssueForm: FormGroup;
+  ChequeBookIssueForm: UntypedFormGroup;
   dataList = [];
   memInfoList = [];
   AccNo: CheckBookModel[] = [];
@@ -92,17 +92,17 @@ export class ChequeBookIssueComponent implements OnInit {
   }
 
   private initializeForm() {
-    this.ChequeBookIssueForm = new FormGroup({
-      AccType: new FormControl(''),
-      selectedOptionCode: new FormControl('0'),
-      OldAccNO: new FormControl(''),
-      MemNo: new FormControl(''),
-      AccNo: new FormControl(''),
-      ChkPre: new FormControl(''),
-      NoOfPages: new FormControl(''),
-      BeginNo: new FormControl(''),
-      EndNo: new FormControl(''),
-      IssuDt: new FormControl(''),
+    this.ChequeBookIssueForm = new UntypedFormGroup({
+      AccType: new UntypedFormControl(''),
+      selectedOptionCode: new UntypedFormControl('0'),
+      OldAccNO: new UntypedFormControl(''),
+      MemNo: new UntypedFormControl(''),
+      AccNo: new UntypedFormControl(''),
+      ChkPre: new UntypedFormControl(''),
+      NoOfPages: new UntypedFormControl(''),
+      BeginNo: new UntypedFormControl(''),
+      EndNo: new UntypedFormControl(''),
+      IssuDt: new UntypedFormControl(''),
     });
   }
 

@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { FormControl, FormGroup } from '@angular/forms';
+import { UntypedFormControl, UntypedFormGroup } from '@angular/forms';
 import { Router } from '@angular/router';
 import { NgxSpinnerService } from 'ngx-spinner';
 import { ToastrService } from 'ngx-toastr';
@@ -18,7 +18,7 @@ export class ParameterMaintenanceRebateCalculationComponent implements OnInit {
     [];
   RestMonthsEnum: ParameterMaintenanceCustomerServiceDataTypeModel[] = [];
   UptoMonthEnum: ParameterMaintenanceCustomerServiceDataTypeModel[] = [];
-  RebateCalculationForm: FormGroup;
+  RebateCalculationForm: UntypedFormGroup;
   ShowSubmit: boolean = false;
   constructor(
     private houseKeepingService: HouseKeepingService,
@@ -31,27 +31,27 @@ export class ParameterMaintenanceRebateCalculationComponent implements OnInit {
     this.initializeForm();
   }
   initializeForm() {
-    this.RebateCalculationForm = new FormGroup({
-      AccType: new FormControl('0'),
-      InterestRate: new FormControl(''),
-      TAPrincipalPercent: new FormControl(''),
-      TANoOfTimes: new FormControl(''),
-      RebateFullMonthFlagTimes: new FormControl(''),
-      TargetAccType: new FormControl('0'),
-      RebateGlDrCode: new FormControl(''),
-      RebateGlDrDesc: new FormControl(''),
-      RebateCalType: new FormControl('0'),
-      UptoMthCal: new FormControl('0'),
-      RestMthCalType: new FormControl('0'),
-      DebitGLCode: new FormControl(''),
-      DebitGLCodeDescription: new FormControl(''),
-      rbCalculationFor: new FormControl('1'),
-      rbRescheduleFlag: new FormControl('1'),
-      rbTAYesNo: new FormControl('1'),
-      rbRebateFullMonthFlag: new FormControl('1'),
-      rbMultipleDepositFlag: new FormControl('1'),
-      rbTwoLoanFlag: new FormControl('1'),
-      rbRebateExpireDateFlag: new FormControl('1'),
+    this.RebateCalculationForm = new UntypedFormGroup({
+      AccType: new UntypedFormControl('0'),
+      InterestRate: new UntypedFormControl(''),
+      TAPrincipalPercent: new UntypedFormControl(''),
+      TANoOfTimes: new UntypedFormControl(''),
+      RebateFullMonthFlagTimes: new UntypedFormControl(''),
+      TargetAccType: new UntypedFormControl('0'),
+      RebateGlDrCode: new UntypedFormControl(''),
+      RebateGlDrDesc: new UntypedFormControl(''),
+      RebateCalType: new UntypedFormControl('0'),
+      UptoMthCal: new UntypedFormControl('0'),
+      RestMthCalType: new UntypedFormControl('0'),
+      DebitGLCode: new UntypedFormControl(''),
+      DebitGLCodeDescription: new UntypedFormControl(''),
+      rbCalculationFor: new UntypedFormControl('1'),
+      rbRescheduleFlag: new UntypedFormControl('1'),
+      rbTAYesNo: new UntypedFormControl('1'),
+      rbRebateFullMonthFlag: new UntypedFormControl('1'),
+      rbMultipleDepositFlag: new UntypedFormControl('1'),
+      rbTwoLoanFlag: new UntypedFormControl('1'),
+      rbRebateExpireDateFlag: new UntypedFormControl('1'),
     });
     this.inputLoadData();
   }

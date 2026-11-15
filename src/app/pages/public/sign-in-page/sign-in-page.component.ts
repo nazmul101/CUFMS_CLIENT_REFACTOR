@@ -1,5 +1,5 @@
 import { Component, OnInit, OnDestroy } from '@angular/core';
-import { FormGroup, FormControl, Validators } from '@angular/forms';
+import { UntypedFormGroup, UntypedFormControl, Validators } from '@angular/forms';
 import { Router, ActivatedRoute } from '@angular/router';
 import { NgxSpinnerService } from 'ngx-spinner';
 import { ToastrService } from 'ngx-toastr';
@@ -21,7 +21,7 @@ export class SignInPageComponent implements OnInit, OnDestroy {
   ipv4Address: string;
   terminalNo: any;
 
-  SignInForm: FormGroup;
+  SignInForm: UntypedFormGroup;
   private destroy$: Subject<void> = new Subject<void>();
 
   constructor(
@@ -105,9 +105,9 @@ export class SignInPageComponent implements OnInit, OnDestroy {
   }
 
   initializeForm() {
-    this.SignInForm = new FormGroup({
-      LoginID: new FormControl('', [Validators.required]),
-      Password: new FormControl(''),
+    this.SignInForm = new UntypedFormGroup({
+      LoginID: new UntypedFormControl('', [Validators.required]),
+      Password: new UntypedFormControl(''),
     });
   }
 

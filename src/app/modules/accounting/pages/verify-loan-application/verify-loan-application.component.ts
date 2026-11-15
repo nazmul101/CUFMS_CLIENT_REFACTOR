@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { FormGroup, FormControl } from '@angular/forms';
+import { UntypedFormGroup, UntypedFormControl } from '@angular/forms';
 import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
 import { NgxSpinnerService } from 'ngx-spinner';
 import { ToastrService } from 'ngx-toastr';
@@ -26,7 +26,7 @@ import { VerifyNewLoanApplicationService } from '../../services/verify-new-loan-
   styleUrls: ['./verify-loan-application.component.css'],
 })
 export class VerifyLoanApplicationComponent implements OnInit {
-  memberVerifyForm: FormGroup;
+  memberVerifyForm: UntypedFormGroup;
   dataList: MemberVerifyCode[] = [];
   RdataList: MemberRejectedCode[] = [];
   applicationList = [];
@@ -68,19 +68,19 @@ export class VerifyLoanApplicationComponent implements OnInit {
     this.displayVerifyData = false;
   }
   private initializeForm() {
-    this.memberVerifyForm = new FormGroup({
-      selectedVerifyCode: new FormControl('0'),
-      selectedRejectCode: new FormControl('0'),
-      stepOfLoan: new FormControl(''),
-      previousPerformence: new FormControl(''),
-      totalDeposit: new FormControl(''),
-      verifyAmount: new FormControl(''),
-      noOfInstallment: new FormControl(''),
-      installmentAmount: new FormControl(''),
-      lastInstallmentAmount: new FormControl(''),
-      description: new FormControl(''),
-      applicationNo: new FormControl(''),
-      accountType: new FormControl(''),
+    this.memberVerifyForm = new UntypedFormGroup({
+      selectedVerifyCode: new UntypedFormControl('0'),
+      selectedRejectCode: new UntypedFormControl('0'),
+      stepOfLoan: new UntypedFormControl(''),
+      previousPerformence: new UntypedFormControl(''),
+      totalDeposit: new UntypedFormControl(''),
+      verifyAmount: new UntypedFormControl(''),
+      noOfInstallment: new UntypedFormControl(''),
+      installmentAmount: new UntypedFormControl(''),
+      lastInstallmentAmount: new UntypedFormControl(''),
+      description: new UntypedFormControl(''),
+      applicationNo: new UntypedFormControl(''),
+      accountType: new UntypedFormControl(''),
     });
   }
 

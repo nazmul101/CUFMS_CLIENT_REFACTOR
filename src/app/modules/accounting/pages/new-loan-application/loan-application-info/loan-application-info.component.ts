@@ -6,7 +6,7 @@ import {
   OnInit,
   Output,
 } from '@angular/core';
-import { FormGroup, FormGroupDirective } from '@angular/forms';
+import { UntypedFormGroup, FormGroupDirective } from '@angular/forms';
 import { NgxSpinnerService } from 'ngx-spinner';
 import { ToastrService } from 'ngx-toastr';
 import { Subject } from 'rxjs';
@@ -32,7 +32,7 @@ export class LoanApplicationInfoComponent implements OnInit, OnDestroy {
   @Output() parentFunctionShare: EventEmitter<any> = new EventEmitter<any>();
   @Input() formGroupName: string;
   public inputHelpData: LoanApplicationInputHelp = new LoanApplicationInputHelp();
-  loanInfoForm: FormGroup;
+  loanInfoForm: UntypedFormGroup;
   private loanAppEventService: LoanApplicationEventService;
   private destroy$: Subject<void> = new Subject<void>();
   public hideShowModel = {
@@ -58,7 +58,7 @@ export class LoanApplicationInfoComponent implements OnInit, OnDestroy {
   ngOnInit(): void {
     this.loanInfoForm = this.rootFormGroup.control.get(
       this.formGroupName
-    ) as FormGroup;
+    ) as UntypedFormGroup;
     this.setDefaultOptions();
   }
 

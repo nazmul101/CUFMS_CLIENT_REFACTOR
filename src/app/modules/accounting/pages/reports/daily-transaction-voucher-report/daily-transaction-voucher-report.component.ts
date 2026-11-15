@@ -1,6 +1,6 @@
 import { DatePipe } from '@angular/common';
 import { Component, OnInit } from '@angular/core';
-import { FormControl, FormGroup } from '@angular/forms';
+import { UntypedFormControl, UntypedFormGroup } from '@angular/forms';
 import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
 import { NgxSpinnerService } from 'ngx-spinner';
 import { ToastrService } from 'ngx-toastr';
@@ -48,7 +48,7 @@ export class DailyTransactionVoucherReportComponent implements OnInit {
   voucherNo: any;
   VchNo: any;
 
-  GLTransactionVchForm: FormGroup;
+  GLTransactionVchForm: UntypedFormGroup;
 
   GetInputHelpData: DailyGLTransactionVchReportPageLoadModel = new DailyGLTransactionVchReportPageLoadModel();
   VchInfo: DailyGLTransactionVchReportVchInfoModel = new DailyGLTransactionVchReportVchInfoModel();
@@ -72,11 +72,11 @@ export class DailyTransactionVoucherReportComponent implements OnInit {
     this.getInputHelpData();
   }
   private initializeForm() {
-    this.GLTransactionVchForm = new FormGroup({
-      IsOldMem: new FormControl(false),
+    this.GLTransactionVchForm = new UntypedFormGroup({
+      IsOldMem: new UntypedFormControl(false),
 
-      ProcessDate: new FormControl(' '),
-      VoucherNo: new FormControl(''),
+      ProcessDate: new UntypedFormControl(' '),
+      VoucherNo: new UntypedFormControl(''),
     });
   }
   public getInputHelpData() {

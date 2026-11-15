@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { FormControl, FormGroup } from '@angular/forms';
+import { UntypedFormControl, UntypedFormGroup } from '@angular/forms';
 // import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
 import { NgxSpinnerService } from 'ngx-spinner';
 import { Subject } from 'rxjs';
@@ -18,7 +18,7 @@ import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
 export class ChequeBookCounterComponent implements OnInit {
   showHide: boolean = true;
   showDiv: boolean = false;
-  ChequeCounterForm: FormGroup;
+  ChequeCounterForm: UntypedFormGroup;
   private destroy$: Subject<void> = new Subject<void>();
   chequeDetails = [];
   displayTabularData: boolean = false;
@@ -52,12 +52,12 @@ export class ChequeBookCounterComponent implements OnInit {
     this.getChequeBookDetails();
   }
   private initializeForm() {
-    this.ChequeCounterForm = new FormGroup({
-      ChqeFx: new FormControl(''),
-      ChqbPage: new FormControl(''),
-      BeginNo: new FormControl(''),
-      EndNo: new FormControl(''),
-      ChqBIssDt: new FormControl(''),
+    this.ChequeCounterForm = new UntypedFormGroup({
+      ChqeFx: new UntypedFormControl(''),
+      ChqbPage: new UntypedFormControl(''),
+      BeginNo: new UntypedFormControl(''),
+      EndNo: new UntypedFormControl(''),
+      ChqBIssDt: new UntypedFormControl(''),
     });
   }
 

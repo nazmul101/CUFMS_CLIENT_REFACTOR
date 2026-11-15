@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { FormControl, FormGroup } from '@angular/forms';
+import { UntypedFormControl, UntypedFormGroup } from '@angular/forms';
 import { NgxSpinnerService } from 'ngx-spinner';
 import { ToastrService } from 'ngx-toastr';
 import { Subject } from 'rxjs';
@@ -23,7 +23,7 @@ export class ParameterMaintenanceGLComponent implements OnInit {
   public detailsData: ParameterMainGLViewModel = new ParameterMainGLViewModel();
   
 
-  parameterMaintenanceGLControlForm: FormGroup;
+  parameterMaintenanceGLControlForm: UntypedFormGroup;
 
   constructor(
     private parameterMainGLService: ParameterMainGLService,
@@ -47,21 +47,21 @@ export class ParameterMaintenanceGLComponent implements OnInit {
       });
   }
   private initializeForm() {
-    this.parameterMaintenanceGLControlForm = new FormGroup({
-      MemCollectorFlag: new FormControl('0'),
-      MemGroupFlag: new FormControl('0'),
-      OldAccNoFlag: new FormControl('0'),
-      ManualAccNo: new FormControl('0'),
-      PrmMemApplication1: new FormControl('0'),
-      PrmMemApplication2: new FormControl('0'),
-      PrmLoanApplication1: new FormControl('0'),
-      PrmLoanApplication2: new FormControl('0'),
-      PrmCorrAccType: new FormControl('112'),
-      PrmSMSFont: new FormControl('0'),
-      PrmCSAutoVchCtrl: new FormControl('0'),
-      PrmGLAutoVchCtrl: new FormControl('0'),
-      PrmAutoVchInitializedCS: new FormControl('0'),
-      PrmAutoVchInitializedGL: new FormControl('0'),
+    this.parameterMaintenanceGLControlForm = new UntypedFormGroup({
+      MemCollectorFlag: new UntypedFormControl('0'),
+      MemGroupFlag: new UntypedFormControl('0'),
+      OldAccNoFlag: new UntypedFormControl('0'),
+      ManualAccNo: new UntypedFormControl('0'),
+      PrmMemApplication1: new UntypedFormControl('0'),
+      PrmMemApplication2: new UntypedFormControl('0'),
+      PrmLoanApplication1: new UntypedFormControl('0'),
+      PrmLoanApplication2: new UntypedFormControl('0'),
+      PrmCorrAccType: new UntypedFormControl('112'),
+      PrmSMSFont: new UntypedFormControl('0'),
+      PrmCSAutoVchCtrl: new UntypedFormControl('0'),
+      PrmGLAutoVchCtrl: new UntypedFormControl('0'),
+      PrmAutoVchInitializedCS: new UntypedFormControl('0'),
+      PrmAutoVchInitializedGL: new UntypedFormControl('0'),
     });
   }
 

@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { FormControl, FormGroup } from '@angular/forms';
+import { UntypedFormControl, UntypedFormGroup } from '@angular/forms';
 import { Router } from '@angular/router';
 import { NgxSpinnerService } from 'ngx-spinner';
 import { ToastrService } from 'ngx-toastr';
@@ -26,7 +26,7 @@ export class ParameterMaintenanceDividendCalculationComponent
     new InterestCalculationLoadDataModel();
   inputData: InterestCalculationInputDataModel =
     new InterestCalculationInputDataModel();
-  DividendCalculationForm: FormGroup;
+  DividendCalculationForm: UntypedFormGroup;
   interestFixed: boolean = false;
   showShare: boolean = false;
   ShowSubmit: boolean = false;
@@ -60,26 +60,26 @@ export class ParameterMaintenanceDividendCalculationComponent
   }
 
   initializeForm() {
-    this.DividendCalculationForm = new FormGroup({
-      PrmIntRate: new FormControl(''),
-      PrmMinBalForInt: new FormControl(''),
-      PrmMinIntAmt: new FormControl(''),
-      PrmShareValue: new FormControl(''),
-      TargetAccType: new FormControl('0'),
-      PrmLastOpenDate: new FormControl(''),
-      ShareProtDeductAccType: new FormControl('0'),
-      ShareProtGLCode: new FormControl(''),
-      ShareProtGLDesc: new FormControl(''),
-      ShareProtMinBalance: new FormControl(''),
-      ShareProtMaxBalance: new FormControl(''),
-      ShareProtIntRate: new FormControl(''),
-      ShareProtFixedAmt: new FormControl(''),
-      rbFY: new FormControl('1'),
-      rbIntCalMethod: new FormControl('3'),
-      rbInterestType: new FormControl('1'),
-      rbShareValue: new FormControl('1'),
-      rbIntCalPeriod: new FormControl(''),
-      AccType: new FormControl('0'),
+    this.DividendCalculationForm = new UntypedFormGroup({
+      PrmIntRate: new UntypedFormControl(''),
+      PrmMinBalForInt: new UntypedFormControl(''),
+      PrmMinIntAmt: new UntypedFormControl(''),
+      PrmShareValue: new UntypedFormControl(''),
+      TargetAccType: new UntypedFormControl('0'),
+      PrmLastOpenDate: new UntypedFormControl(''),
+      ShareProtDeductAccType: new UntypedFormControl('0'),
+      ShareProtGLCode: new UntypedFormControl(''),
+      ShareProtGLDesc: new UntypedFormControl(''),
+      ShareProtMinBalance: new UntypedFormControl(''),
+      ShareProtMaxBalance: new UntypedFormControl(''),
+      ShareProtIntRate: new UntypedFormControl(''),
+      ShareProtFixedAmt: new UntypedFormControl(''),
+      rbFY: new UntypedFormControl('1'),
+      rbIntCalMethod: new UntypedFormControl('3'),
+      rbInterestType: new UntypedFormControl('1'),
+      rbShareValue: new UntypedFormControl('1'),
+      rbIntCalPeriod: new UntypedFormControl(''),
+      AccType: new UntypedFormControl('0'),
     });
     this.inputLoadData();
   }

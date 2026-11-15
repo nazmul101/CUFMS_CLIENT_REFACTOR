@@ -1,6 +1,6 @@
 import { DatePipe } from '@angular/common';
 import { Component, OnInit } from '@angular/core';
-import { FormControl, FormGroup } from '@angular/forms';
+import { UntypedFormControl, UntypedFormGroup } from '@angular/forms';
 import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
 import { Router } from '@angular/router';
 import { NgxSpinnerService } from 'ngx-spinner';
@@ -42,7 +42,7 @@ export class DetailListReportComponent implements OnInit {
   chbForCollectorDisable: boolean = true;
   chbForGroupDisable: boolean = true;
   chbForGenderDisable: boolean = true;
-  DetailListReportForm: FormGroup;
+  DetailListReportForm: UntypedFormGroup;
 
   chbIsAllCollectorStatus: any;
   chbIsAllGroupStatus: any;
@@ -88,21 +88,21 @@ export class DetailListReportComponent implements OnInit {
     this.chbIsAllGroupStatus = true;
     this.IsGroupDisabled = true;
     this.showByOldAC = true;
-    this.DetailListReportForm = new FormGroup({
+    this.DetailListReportForm = new UntypedFormGroup({
       //IssueFromDate: new FormControl(''),
-      IssueFromDate1: new FormControl(''),
-      IssueToDate1: new FormControl(''),
+      IssueFromDate1: new UntypedFormControl(''),
+      IssueToDate1: new UntypedFormControl(''),
       // AccountServiceRb: new FormControl('0'),
-      IsAllCollector: new FormControl('true'),
-      CollectorCode: new FormControl(''),
-      Collector: new FormControl('0'),
-      IsAllGroup: new FormControl('true'),
-      GroupCode: new FormControl(''),
-      Group: new FormControl('0'),
-      chbCloseAC: new FormControl(false),
-      chbMiscAC: new FormControl(false),
-      chbByOldAC: new FormControl(false),
-      rbLanguage: new FormControl('0'),
+      IsAllCollector: new UntypedFormControl('true'),
+      CollectorCode: new UntypedFormControl(''),
+      Collector: new UntypedFormControl('0'),
+      IsAllGroup: new UntypedFormControl('true'),
+      GroupCode: new UntypedFormControl(''),
+      Group: new UntypedFormControl('0'),
+      chbCloseAC: new UntypedFormControl(false),
+      chbMiscAC: new UntypedFormControl(false),
+      chbByOldAC: new UntypedFormControl(false),
+      rbLanguage: new UntypedFormControl('0'),
     });
 
     this.getInputHelpData();

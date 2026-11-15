@@ -1,6 +1,6 @@
 import { DatePipe } from '@angular/common';
 import { Component, OnInit } from '@angular/core';
-import { FormControl, FormGroup } from '@angular/forms';
+import { UntypedFormControl, UntypedFormGroup } from '@angular/forms';
 import { Router } from '@angular/router';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { NgxSpinnerService } from 'ngx-spinner';
@@ -14,7 +14,7 @@ import { CsLoanRescheduleService } from '../../services/cs-loan-reschedule.servi
   styleUrls: ['./cs-loan-reschedule.component.css'],
 })
 export class CsLoanRescheduleComponent implements OnInit {
-  csLoanReScheduleForm: FormGroup;
+  csLoanReScheduleForm: UntypedFormGroup;
   accTypeList: any[] = [];
   loanCalMethodList: any[] = [];
   procDate: string;
@@ -64,28 +64,28 @@ export class CsLoanRescheduleComponent implements OnInit {
   }
 
   initializeForm() {
-    this.csLoanReScheduleForm = new FormGroup({
-      MemberNo: new FormControl(''),
-      AccType: new FormControl('0'),
-      AccountNo: new FormControl(''),
-      LoanAppNo: new FormControl(''),
-      LoanCalMethod: new FormControl('0'),
-      LoanBalanceAmount: new FormControl(''),
-      InstallmentAmount: new FormControl(''),
-      DueInterestAmount: new FormControl(''),
-      LastInstallmentAmt: new FormControl(''),
-      DuePenaltyAmount: new FormControl(''),
-      NoOfInstallment: new FormControl(''),
-      TotalReScheduleAmount: new FormControl(''),
-      InterestRate: new FormControl(''),
-      NewNoOfInstallment: new FormControl(''),
-      NewInstallmentAmt: new FormControl(''),
-      NewInterestRate: new FormControl(''),
-      NewLastInstallmentAmt: new FormControl(''),
-      ReScheduleDate: new FormControl(''),
-      LoanExpireDate: new FormControl(''),
-      FirstPayDate: new FormControl(''),
-      InputVoucherNo: new FormControl(''),
+    this.csLoanReScheduleForm = new UntypedFormGroup({
+      MemberNo: new UntypedFormControl(''),
+      AccType: new UntypedFormControl('0'),
+      AccountNo: new UntypedFormControl(''),
+      LoanAppNo: new UntypedFormControl(''),
+      LoanCalMethod: new UntypedFormControl('0'),
+      LoanBalanceAmount: new UntypedFormControl(''),
+      InstallmentAmount: new UntypedFormControl(''),
+      DueInterestAmount: new UntypedFormControl(''),
+      LastInstallmentAmt: new UntypedFormControl(''),
+      DuePenaltyAmount: new UntypedFormControl(''),
+      NoOfInstallment: new UntypedFormControl(''),
+      TotalReScheduleAmount: new UntypedFormControl(''),
+      InterestRate: new UntypedFormControl(''),
+      NewNoOfInstallment: new UntypedFormControl(''),
+      NewInstallmentAmt: new UntypedFormControl(''),
+      NewInterestRate: new UntypedFormControl(''),
+      NewLastInstallmentAmt: new UntypedFormControl(''),
+      ReScheduleDate: new UntypedFormControl(''),
+      LoanExpireDate: new UntypedFormControl(''),
+      FirstPayDate: new UntypedFormControl(''),
+      InputVoucherNo: new UntypedFormControl(''),
     });
   }
 

@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { FormControl, FormGroup, Validators } from '@angular/forms';
+import { UntypedFormControl, UntypedFormGroup, Validators } from '@angular/forms';
 import { ToastrService } from 'ngx-toastr';
 import { NgxSpinnerService } from 'ngx-spinner';
 import { first } from 'rxjs/operators';
@@ -13,7 +13,7 @@ import { GLCodeDetailsModel } from '../../models/gl-code-maintenance.model';
   styleUrls: ['./modify-chart-of-account.component.css']
 })
 export class ModifyChartOfAccountComponent implements OnInit {
-  ModifyChartOfAccount: FormGroup;
+  ModifyChartOfAccount: UntypedFormGroup;
   GlCodeList = [];
   GLMiscAcc: number;
   GLPrtPos: number;
@@ -30,15 +30,15 @@ export class ModifyChartOfAccountComponent implements OnInit {
     this.getGLCodeList()
   }
   private initializeForm() {
-    this.ModifyChartOfAccount = new FormGroup({
-      GLCodeId: new FormControl(''),
-      GLCodeDescription: new FormControl('0'),
-      GLAccDesc: new FormControl(''),
-      GLAccDescB: new FormControl(''),
-      GLAccMode: new FormControl(''),
-      OverDraft: new FormControl(false),
-      Msic: new FormControl(false),
-      Status: new FormControl(''),
+    this.ModifyChartOfAccount = new UntypedFormGroup({
+      GLCodeId: new UntypedFormControl(''),
+      GLCodeDescription: new UntypedFormControl('0'),
+      GLAccDesc: new UntypedFormControl(''),
+      GLAccDescB: new UntypedFormControl(''),
+      GLAccMode: new UntypedFormControl(''),
+      OverDraft: new UntypedFormControl(false),
+      Msic: new UntypedFormControl(false),
+      Status: new UntypedFormControl(''),
     });
   }
 

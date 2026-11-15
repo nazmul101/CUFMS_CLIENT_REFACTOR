@@ -10,7 +10,7 @@ import {
   ReportKeyValue,
 } from 'src/app/Models/report-common.model';
 import { ReportEnum } from 'src/app/enums/report-enum';
-import { FormGroup, FormControl } from '@angular/forms';
+import { UntypedFormGroup, UntypedFormControl } from '@angular/forms';
 import { LoanReceivedReportService } from 'src/app/services/loanreceived-report.service';
 import { JournalReportService } from 'src/app/services/journal-report.service';
 import {
@@ -91,7 +91,7 @@ export class CashCollectionReportByACTypeComponent
   //IsGenderDisabled: any;
   //IsDisburseDisabled: any;
 
-  CashCollectionReportByAccForm: FormGroup;
+  CashCollectionReportByAccForm: UntypedFormGroup;
 
   GetInputHelpData: CashCollectionAccPageLoadModel = new CashCollectionAccPageLoadModel();
   MemberNoChngData: CashCollectionMemberNoChngModel = new CashCollectionMemberNoChngModel();
@@ -140,49 +140,49 @@ export class CashCollectionReportByACTypeComponent
     this.IsVchNoDisabled = true;
     this.IsNormalTransactionDisabled = true;
 
-    this.CashCollectionReportByAccForm = new FormGroup({
-      IsOldMem: new FormControl(false),
+    this.CashCollectionReportByAccForm = new UntypedFormGroup({
+      IsOldMem: new UntypedFormControl(false),
 
-      IsAllAccType: new FormControl('true'),
-      AccTypeCode: new FormControl(''),
-      AccType: new FormControl('0'),
-      IsAllCollector: new FormControl('true'),
-      CollectorCode: new FormControl(''),
-      Collector: new FormControl('0'),
-      IsAllGroup: new FormControl('true'),
-      GroupCode: new FormControl(''),
-      Group: new FormControl('0'),
+      IsAllAccType: new UntypedFormControl('true'),
+      AccTypeCode: new UntypedFormControl(''),
+      AccType: new UntypedFormControl('0'),
+      IsAllCollector: new UntypedFormControl('true'),
+      CollectorCode: new UntypedFormControl(''),
+      Collector: new UntypedFormControl('0'),
+      IsAllGroup: new UntypedFormControl('true'),
+      GroupCode: new UntypedFormControl(''),
+      Group: new UntypedFormControl('0'),
 
-      IsAllTrnType: new FormControl('true'),
-      TrnTypeCode: new FormControl(''),
-      TrnType: new FormControl('0'),
+      IsAllTrnType: new UntypedFormControl('true'),
+      TrnTypeCode: new UntypedFormControl(''),
+      TrnType: new UntypedFormControl('0'),
 
-      IsAllTrnMode: new FormControl('true'),
-      TrnModeCode: new FormControl(''),
-      TrnMode: new FormControl('0'),
+      IsAllTrnMode: new UntypedFormControl('true'),
+      TrnModeCode: new UntypedFormControl(''),
+      TrnMode: new UntypedFormControl('0'),
 
-      IsAllTeller: new FormControl('true'),
-      TellerCode: new FormControl(''),
-      Teller: new FormControl('0'),
+      IsAllTeller: new UntypedFormControl('true'),
+      TellerCode: new UntypedFormControl(''),
+      Teller: new UntypedFormControl('0'),
 
-      IsAllVchNo: new FormControl('true'),
-      VchNo: new FormControl(''),
+      IsAllVchNo: new UntypedFormControl('true'),
+      VchNo: new UntypedFormControl(''),
 
-      IsAllNormalTransaction: new FormControl('true'),
-      NormalTransaction: new FormControl('0'),
+      IsAllNormalTransaction: new UntypedFormControl('true'),
+      NormalTransaction: new UntypedFormControl('0'),
 
-      IsAllPurpose: new FormControl('true'),
-      PurposeCode: new FormControl(''),
-      Purpose: new FormControl('0'),
+      IsAllPurpose: new UntypedFormControl('true'),
+      PurposeCode: new UntypedFormControl(''),
+      Purpose: new UntypedFormControl('0'),
 
-      IsAllMember: new FormControl('true'),
-      MemNo: new FormControl(''),
-      MemName: new FormControl(''),
+      IsAllMember: new UntypedFormControl('true'),
+      MemNo: new UntypedFormControl(''),
+      MemName: new UntypedFormControl(''),
 
-      IssueFromDate: new FormControl(''),
-      IssueToDate: new FormControl(''),
+      IssueFromDate: new UntypedFormControl(''),
+      IssueToDate: new UntypedFormControl(''),
 
-      rbReportName: new FormControl('1'),
+      rbReportName: new UntypedFormControl('1'),
     });
   }
   public getInputHelpData() {

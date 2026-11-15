@@ -10,7 +10,7 @@ import {
   ReportKeyValue,
 } from 'src/app/Models/report-common.model';
 import { ReportEnum } from 'src/app/enums/report-enum';
-import { FormGroup, FormControl } from '@angular/forms';
+import { UntypedFormGroup, UntypedFormControl } from '@angular/forms';
 import { LoanReceivedReportService } from 'src/app/services/loanreceived-report.service';
 import {
   LoanReceivedReportInputHelp,
@@ -57,7 +57,7 @@ export class ReceivedPaymentRegisterByidReportComponent
   ShowWhenUserlvl40: any;
   ShowWhenUserlvlNot40: any;
 
-  ReceivedPaymentRegisterByUnitForm: FormGroup;
+  ReceivedPaymentRegisterByUnitForm: UntypedFormGroup;
 
   constructor(
     private spinner: NgxSpinnerService,
@@ -96,25 +96,25 @@ export class ReceivedPaymentRegisterByidReportComponent
     this.ShowWhenUserlvl40 = false;
     this.ShowWhenUserlvlNot40 = true;
 
-    this.ReceivedPaymentRegisterByUnitForm = new FormGroup({
+    this.ReceivedPaymentRegisterByUnitForm = new UntypedFormGroup({
       // IsAllAccType: new FormControl('true'),
-      IsAllTeller: new FormControl('true'),
-      IsAllBranch: new FormControl('true'),
-      IsAllTrn: new FormControl('true'),
+      IsAllTeller: new UntypedFormControl('true'),
+      IsAllBranch: new UntypedFormControl('true'),
+      IsAllTrn: new UntypedFormControl('true'),
 
       //  IsOldMem: new FormControl(false),
       // AccTypeCode: new FormControl(''),
-      TellerCode: new FormControl(''),
-      BranchCode: new FormControl(''),
-      TrnCode: new FormControl(''),
+      TellerCode: new UntypedFormControl(''),
+      BranchCode: new UntypedFormControl(''),
+      TrnCode: new UntypedFormControl(''),
       //  AccType: new FormControl('0'),
-      Teller: new FormControl('0'),
-      Branch: new FormControl('0'),
-      Trn: new FormControl('0'),
-      IssueFromDate: new FormControl(''),
-      IssueToDate: new FormControl(''),
-      rbConsolidated: new FormControl('0'),
-      rbOptConsolidated: new FormControl('1'),
+      Teller: new UntypedFormControl('0'),
+      Branch: new UntypedFormControl('0'),
+      Trn: new UntypedFormControl('0'),
+      IssueFromDate: new UntypedFormControl(''),
+      IssueToDate: new UntypedFormControl(''),
+      rbConsolidated: new UntypedFormControl('0'),
+      rbOptConsolidated: new UntypedFormControl('1'),
 
       //  IsAllMember: new FormControl('true'),
       //  MemNo: new FormControl(''),

@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { FormArray, FormBuilder, FormControl, FormGroup } from '@angular/forms';
+import { FormArray, UntypedFormBuilder, UntypedFormControl, UntypedFormGroup } from '@angular/forms';
 import { NgxSpinnerService } from 'ngx-spinner';
 import { first } from 'rxjs/operators';
 import { MemberApplicationService } from 'src/app/services/member-application.service';
@@ -11,7 +11,7 @@ import { AccountingService } from '../../services/accounting.service';
   styleUrls: ['./cheque-status-change.component.css'],
 })
 export class ChequeStatusChangeComponent implements OnInit {
-  ChequeBookStatusForm: FormGroup;
+  ChequeBookStatusForm: UntypedFormGroup;
   dataList: any[] = [];
   memInfo = [];
   AccNo: any;
@@ -32,7 +32,7 @@ export class ChequeStatusChangeComponent implements OnInit {
     private accountingService: AccountingService,
     private applicationService: MemberApplicationService,
     private spinner: NgxSpinnerService,
-    private fb: FormBuilder
+    private fb: UntypedFormBuilder
   ) {}
 
   ngOnInit(): void {
@@ -41,15 +41,15 @@ export class ChequeStatusChangeComponent implements OnInit {
     this.PageLoad();
   }
   private initializeForm() {
-    this.ChequeBookStatusForm = new FormGroup({
-      AccType: new FormControl(''),
-      selectedOptionCode: new FormControl('0'),
-      MemNo: new FormControl(''),
-      AccNo: new FormControl(''),
-      selectedBValue: new FormControl('0'),
-      selectedPValue: new FormControl('0'),
-      ChqBStatChange: new FormControl(''),
-      ChqPStatChange: new FormControl('0'),
+    this.ChequeBookStatusForm = new UntypedFormGroup({
+      AccType: new UntypedFormControl(''),
+      selectedOptionCode: new UntypedFormControl('0'),
+      MemNo: new UntypedFormControl(''),
+      AccNo: new UntypedFormControl(''),
+      selectedBValue: new UntypedFormControl('0'),
+      selectedPValue: new UntypedFormControl('0'),
+      ChqBStatChange: new UntypedFormControl(''),
+      ChqPStatChange: new UntypedFormControl('0'),
     });
   }
 

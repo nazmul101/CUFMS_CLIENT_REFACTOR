@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { FormControl, FormGroup, Validators } from '@angular/forms';
+import { UntypedFormControl, UntypedFormGroup, Validators } from '@angular/forms';
 import { ToastrService } from 'ngx-toastr';
 import { NgxSpinnerService } from 'ngx-spinner';
 import { first, takeUntil } from 'rxjs/operators';
@@ -23,7 +23,7 @@ export class AutoRenewalProcessComponent implements OnInit {
   private reportModel: ReportCommonModel = new ReportCommonModel();
   iFrameUrl: SafeResourceUrl;
   displayIFrame = false;
-  AutoRenewalProcessForm: FormGroup;
+  AutoRenewalProcessForm: UntypedFormGroup;
   accTypeList = [];
   accInfoListTypeThree = [];
   accInfoList = [];
@@ -54,12 +54,12 @@ export class AutoRenewalProcessComponent implements OnInit {
   }
 
   private initializeForm() {
-    this.AutoRenewalProcessForm = new FormGroup({
-      AccountType: new FormControl('', [Validators.required]),
-      SelectedAccountType: new FormControl('0'),
-      GLDebitCodeType: new FormControl(''),
-      GLDebitCode: new FormControl(''),
-      VoucherNo: new FormControl(''),
+    this.AutoRenewalProcessForm = new UntypedFormGroup({
+      AccountType: new UntypedFormControl('', [Validators.required]),
+      SelectedAccountType: new UntypedFormControl('0'),
+      GLDebitCodeType: new UntypedFormControl(''),
+      GLDebitCode: new UntypedFormControl(''),
+      VoucherNo: new UntypedFormControl(''),
     });
   }
 

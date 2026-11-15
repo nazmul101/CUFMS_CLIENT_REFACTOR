@@ -1,8 +1,8 @@
 import { Component, OnDestroy, OnInit } from '@angular/core';
 import {
   FormBuilder,
-  FormControl,
-  FormGroup,
+  UntypedFormControl,
+  UntypedFormGroup,
   Validators,
 } from '@angular/forms';
 
@@ -32,7 +32,7 @@ import { IdDescription } from 'src/app/interfaces/id-description';
 export class ParameterSlabReportComponent implements OnInit {
   dataList = [];
 
-  ParameterSlabReportForm: FormGroup;
+  ParameterSlabReportForm: UntypedFormGroup;
   iFrameUrl: SafeResourceUrl;
   displayIFrame = false;
 
@@ -56,9 +56,9 @@ export class ParameterSlabReportComponent implements OnInit {
     this.setDefaultOptions();
   }
   private initializeForm() {
-    this.ParameterSlabReportForm = new FormGroup({
-      AccTypeCode: new FormControl(''),
-      AccType: new FormControl('0'),
+    this.ParameterSlabReportForm = new UntypedFormGroup({
+      AccTypeCode: new UntypedFormControl(''),
+      AccType: new UntypedFormControl('0'),
     });
   }
   private setDefaultOptions(): void {

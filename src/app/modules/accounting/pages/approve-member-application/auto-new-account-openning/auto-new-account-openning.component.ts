@@ -16,10 +16,10 @@ import {
   NomineeDataModel,
 } from '../../../models/member-application.model';
 import {
-  FormControl,
-  FormGroup,
+  UntypedFormControl,
+  UntypedFormGroup,
   Validators,
-  FormBuilder,
+  UntypedFormBuilder,
 } from '@angular/forms';
 import { MemberApplicationService } from 'src/app/services/member-application.service';
 import { Subject } from 'rxjs';
@@ -39,7 +39,7 @@ export class AutoNewAccountOpenningComponent implements OnInit {
     new MemberApplicationInputHelp();
   updateCLick: boolean = false;
   showUpdateBtn: boolean = false;
-  autoAccForm: FormGroup;
+  autoAccForm: UntypedFormGroup;
   applicationNo: any;
   applicationList = [];
   approveMemberInfo:any;
@@ -52,7 +52,7 @@ export class AutoNewAccountOpenningComponent implements OnInit {
   smsServiceInfo = [];
   getMemInfo: any;
   newAccType: any;
-  nomineeForm: FormGroup;
+  nomineeForm: UntypedFormGroup;
   accTypeDataList: AccountOpeningModel[] = [];
   sentInfoData: MemberInfoForAccountOpeningModel =
     new MemberInfoForAccountOpeningModel();
@@ -71,7 +71,7 @@ export class AutoNewAccountOpenningComponent implements OnInit {
     private modalService: NgbModal,
     private applicationService: MemberApplicationService,
     private toastr: ToastrService,
-    private fb: FormBuilder
+    private fb: UntypedFormBuilder
   ) {
     this.nomineeVillage = { VillageCode: 0 };
   }
@@ -94,10 +94,10 @@ export class AutoNewAccountOpenningComponent implements OnInit {
   }
 
   private initializeForm() {
-      (this.autoAccForm = new FormGroup({
-        oldAcc: new FormControl(''),
-        intFlag: new FormControl('1'),
-        smsFlag: new FormControl('0'),
+      (this.autoAccForm = new UntypedFormGroup({
+        oldAcc: new UntypedFormControl(''),
+        intFlag: new UntypedFormControl('1'),
+        smsFlag: new UntypedFormControl('0'),
       }));
   }
   // Prevent for reload and close screen

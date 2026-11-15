@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { FormControl, FormGroup } from '@angular/forms';
+import { UntypedFormControl, UntypedFormGroup } from '@angular/forms';
 import { Router } from '@angular/router';
 import { NgxSpinnerService } from 'ngx-spinner';
 import { ToastrService } from 'ngx-toastr';
@@ -12,7 +12,7 @@ import { YearEndService } from '../../services/year-end.service';
   styleUrls: ['./year-end-reverse-transaction.component.css'],
 })
 export class YearEndReverseTransactionComponent implements OnInit {
-  YEReverseTrnForm: FormGroup;
+  YEReverseTrnForm: UntypedFormGroup;
   showOk: boolean = false;
   showDelete: boolean = false;
   searchBtnDis: boolean = true;
@@ -33,9 +33,9 @@ export class YearEndReverseTransactionComponent implements OnInit {
   }
 
   initializeForm() {
-    this.YEReverseTrnForm = new FormGroup({
-      VoucherNo: new FormControl(''),
-      CtrlTrnDate: new FormControl(''),
+    this.YEReverseTrnForm = new UntypedFormGroup({
+      VoucherNo: new UntypedFormControl(''),
+      CtrlTrnDate: new UntypedFormControl(''),
     });
     this.inputLoadData();
   }

@@ -14,7 +14,7 @@ import {
   ReportCommonModel,
   ReportKeyValue,
 } from 'src/app/Models/report-common.model';
-import { FormGroup, FormControl } from '@angular/forms';
+import { UntypedFormGroup, UntypedFormControl } from '@angular/forms';
 import { LoanReceivedReportService } from 'src/app/services/loanreceived-report.service';
 import {
   LoanReceivedReportInputHelp,
@@ -46,7 +46,7 @@ export class ProfitAndLossAppropriationTransactionComponent implements OnInit {
   chbForCollectorDisable: boolean = true;
   chbForGroupDisable: boolean = true;
   chbForGenderDisable: boolean = true;
-  ProfitAndLoseForm: FormGroup;
+  ProfitAndLoseForm: UntypedFormGroup;
 
   constructor(
     private spinner: NgxSpinnerService,
@@ -66,9 +66,9 @@ export class ProfitAndLossAppropriationTransactionComponent implements OnInit {
     this.initializeForm();
   }
   private initializeForm() {
-    this.ProfitAndLoseForm = new FormGroup({
-      IssueFromDate: new FormControl(''),
-      VoucherCodeInput: new FormControl(''),
+    this.ProfitAndLoseForm = new UntypedFormGroup({
+      IssueFromDate: new UntypedFormControl(''),
+      VoucherCodeInput: new UntypedFormControl(''),
     });
 
     this.getInputHelpData();

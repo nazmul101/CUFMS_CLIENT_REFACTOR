@@ -9,7 +9,7 @@ import {
   ReportCommonModel,
   ReportKeyValue,
 } from 'src/app/Models/report-common.model';
-import { FormGroup, FormControl } from '@angular/forms';
+import { UntypedFormGroup, UntypedFormControl } from '@angular/forms';
 import { LoanReceivedReportService } from 'src/app/services/loanreceived-report.service';
 import {
   LoanReceivedReportInputHelp,
@@ -37,7 +37,7 @@ export class YeGlTransactionsListComponent implements OnInit {
   iFrameUrl: SafeResourceUrl;
   displayIFrame = false;
   PageLoadData: any[] = [];
-  GLYearTransactionList: FormGroup;
+  GLYearTransactionList: UntypedFormGroup;
 
   constructor(
     private spinner: NgxSpinnerService,
@@ -56,8 +56,8 @@ export class YeGlTransactionsListComponent implements OnInit {
     this.initializeForm();
   }
   private initializeForm() {
-    this.GLYearTransactionList = new FormGroup({
-      IssueFromDate: new FormControl(''),
+    this.GLYearTransactionList = new UntypedFormGroup({
+      IssueFromDate: new UntypedFormControl(''),
     });
 
     this.getInputHelpData();

@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { FormControl, FormGroup } from '@angular/forms';
+import { UntypedFormControl, UntypedFormGroup } from '@angular/forms';
 import { Router } from '@angular/router';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { NgxSpinnerService } from 'ngx-spinner';
@@ -14,7 +14,7 @@ import { HouseKeepingService } from '../../house-keeping.service';
   styleUrls: ['./parameter-maintenance-mutual-aid-service.component.css'],
 })
 export class ParameterMaintenanceMutualAidServiceComponent implements OnInit {
-  MutualAidServiceForm: FormGroup;
+  MutualAidServiceForm: UntypedFormGroup;
   dataList: ParameterMaintenanceCustomerServiceDataTypeModel[] = [];
   constructor(
     private houseKeepingService: HouseKeepingService,
@@ -29,12 +29,12 @@ export class ParameterMaintenanceMutualAidServiceComponent implements OnInit {
   }
   initializeFrom() {
     this.spinner.show();
-    this.MutualAidServiceForm = new FormGroup({
-      AccTypeCode: new FormControl(''),
-      AccType: new FormControl('0'),
-      MutualAidMinBalance: new FormControl(''),
-      MutualAidMaxBalance: new FormControl(''),
-      MutualAidFixBalance: new FormControl(''),
+    this.MutualAidServiceForm = new UntypedFormGroup({
+      AccTypeCode: new UntypedFormControl(''),
+      AccType: new UntypedFormControl('0'),
+      MutualAidMinBalance: new UntypedFormControl(''),
+      MutualAidMaxBalance: new UntypedFormControl(''),
+      MutualAidFixBalance: new UntypedFormControl(''),
     });
     this.loadHelpData();
   }

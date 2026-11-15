@@ -14,7 +14,7 @@ import {
   ReportCommonModel,
   ReportKeyValue,
 } from 'src/app/Models/report-common.model';
-import { FormGroup, FormControl } from '@angular/forms';
+import { UntypedFormGroup, UntypedFormControl } from '@angular/forms';
 import { LoanReceivedReportService } from 'src/app/services/loanreceived-report.service';
 import {
   LoanReceivedReportInputHelp,
@@ -55,7 +55,7 @@ export class LoanDisbRecoveryAnalysisReportComponent implements OnInit {
   chbForCollectorDisable: boolean = true;
   chbForGroupDisable: boolean = true;
   chbForGenderDisable: boolean = true;
-  LoanDisbRecoveryAnalysisForm: FormGroup;
+  LoanDisbRecoveryAnalysisForm: UntypedFormGroup;
 
   chbIsAllCollectorStatus: any;
   IsCollectorDisabled: any;
@@ -87,14 +87,14 @@ export class LoanDisbRecoveryAnalysisReportComponent implements OnInit {
   private initializeForm() {
     this.chbIsAllCollectorStatus = true;
     this.IsCollectorDisabled = true;
-    this.LoanDisbRecoveryAnalysisForm = new FormGroup({
-      IssueFromDate: new FormControl(''),
-      IssueFromDate1: new FormControl(''),
-      IssueToDate1: new FormControl(''),
-      AccountServiceRb: new FormControl('0'),
-      IsAllCollector: new FormControl('true'),
-      CollectorCode: new FormControl(''),
-      Collector: new FormControl('0'),
+    this.LoanDisbRecoveryAnalysisForm = new UntypedFormGroup({
+      IssueFromDate: new UntypedFormControl(''),
+      IssueFromDate1: new UntypedFormControl(''),
+      IssueToDate1: new UntypedFormControl(''),
+      AccountServiceRb: new UntypedFormControl('0'),
+      IsAllCollector: new UntypedFormControl('true'),
+      CollectorCode: new UntypedFormControl(''),
+      Collector: new UntypedFormControl('0'),
     });
 
     this.getInputHelpData();

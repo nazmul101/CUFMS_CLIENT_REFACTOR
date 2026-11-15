@@ -1,5 +1,5 @@
 import { Component, HostListener, OnInit } from '@angular/core';
-import { FormControl, FormGroup, Validators } from '@angular/forms';
+import { UntypedFormControl, UntypedFormGroup, Validators } from '@angular/forms';
 import { first, takeUntil } from 'rxjs/operators';
 import { HouseKeepingService } from '../../house-keeping.service';
 import { NgxSpinnerService } from 'ngx-spinner';
@@ -30,7 +30,7 @@ export class FieldsSetupMaintenanceComponent implements OnInit {
   displayTabularData: boolean = false;
   selectedCode: any = null;
 
-  FieldsSetupMaintenanceForm: FormGroup;
+  FieldsSetupMaintenanceForm: UntypedFormGroup;
 
   FieldsSetupMaintenanceFormBody: updateFieldsSetupDescriptionBody;
 
@@ -64,11 +64,11 @@ export class FieldsSetupMaintenanceComponent implements OnInit {
 
   private initializeForm() {
     this.submitButtonText = 'Submit';
-    this.FieldsSetupMaintenanceForm = new FormGroup({
-      Flag: new FormControl('0', [Validators.required]),
-      Code: new FormControl(''),
-      selectedOptionCode: new FormControl('0'),
-      Description: new FormControl(''),
+    this.FieldsSetupMaintenanceForm = new UntypedFormGroup({
+      Flag: new UntypedFormControl('0', [Validators.required]),
+      Code: new UntypedFormControl(''),
+      selectedOptionCode: new UntypedFormControl('0'),
+      Description: new UntypedFormControl(''),
     });
   }
 

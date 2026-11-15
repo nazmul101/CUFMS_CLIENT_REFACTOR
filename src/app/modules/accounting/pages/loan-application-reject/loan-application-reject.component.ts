@@ -1,6 +1,6 @@
 import { DatePipe } from '@angular/common';
 import { Component, OnInit } from '@angular/core';
-import { FormBuilder, FormControl, FormGroup } from '@angular/forms';
+import { UntypedFormBuilder, UntypedFormControl, UntypedFormGroup } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { NgxSpinnerService } from 'ngx-spinner';
@@ -15,13 +15,13 @@ import { RejectLoanApplicationService } from '../../services/reject-loan-applica
   styleUrls: ['./loan-application-reject.component.css'],
 })
 export class LoanApplicationRejectComponent implements OnInit {
-  editLoanAccountForm: FormGroup;
+  editLoanAccountForm: UntypedFormGroup;
   LoanCalculationEnum: IdDescription[] = [];
   YesNoEnum: IdDescription[] = [];
   RejectDropDown: IdDescription[] = [];
 
   constructor(
-    private fb: FormBuilder,
+    private fb: UntypedFormBuilder,
     private spinner: NgxSpinnerService,
     private modalService: NgbModal,
     private toaster: ToastrService,
@@ -49,38 +49,38 @@ export class LoanApplicationRejectComponent implements OnInit {
 
   initializeForm() {
     this.editLoanAccountForm = this.fb.group({
-      ApplicationNo: new FormControl(''),
-      MemberNo: new FormControl(''),
-      AccountType: new FormControl('0'),
-      AccTypeDesc: new FormControl(''),
-      AccountNo: new FormControl('0'),
-      Status: new FormControl(''),
-      OpenDate: new FormControl(''),
-      LedgerBalance: new FormControl(''),
-      SanctionDate: new FormControl(''),
-      LoanGraceMonth: new FormControl(''),
-      DisbursementDate: new FormControl(''),
-      SanctionAmount: new FormControl(''),
-      LoanExpiryDate: new FormControl(''),
-      DisburesementAmount: new FormControl(''),
-      LastTransactionDate: new FormControl(''),
-      NoOfInstallment: new FormControl(''),
-      InterestRate: new FormControl(''),
-      InstallmentAmount: new FormControl(''),
-      LoanCalMethod: new FormControl('0'),
-      LastInstallmentAmount: new FormControl(''),
-      FirstInstallmentDate: new FormControl(''),
-      SecondInstallmentDate: new FormControl(''),
-      ODPeriod: new FormControl(''),
-      LoanSuretyMemberNo: new FormControl(''),
-      SuretyMemName: new FormControl(''),
-      CorrAccountNo: new FormControl(''),
-      AutoTrfCorrAC: new FormControl(false),
-      OldAccountNo: new FormControl(''),
-      SMSService: new FormControl('0'),
-      RebatePaid: new FormControl('1'),
-      selectedRejectCode: new FormControl('0'),
-      description: new FormControl(''),
+      ApplicationNo: new UntypedFormControl(''),
+      MemberNo: new UntypedFormControl(''),
+      AccountType: new UntypedFormControl('0'),
+      AccTypeDesc: new UntypedFormControl(''),
+      AccountNo: new UntypedFormControl('0'),
+      Status: new UntypedFormControl(''),
+      OpenDate: new UntypedFormControl(''),
+      LedgerBalance: new UntypedFormControl(''),
+      SanctionDate: new UntypedFormControl(''),
+      LoanGraceMonth: new UntypedFormControl(''),
+      DisbursementDate: new UntypedFormControl(''),
+      SanctionAmount: new UntypedFormControl(''),
+      LoanExpiryDate: new UntypedFormControl(''),
+      DisburesementAmount: new UntypedFormControl(''),
+      LastTransactionDate: new UntypedFormControl(''),
+      NoOfInstallment: new UntypedFormControl(''),
+      InterestRate: new UntypedFormControl(''),
+      InstallmentAmount: new UntypedFormControl(''),
+      LoanCalMethod: new UntypedFormControl('0'),
+      LastInstallmentAmount: new UntypedFormControl(''),
+      FirstInstallmentDate: new UntypedFormControl(''),
+      SecondInstallmentDate: new UntypedFormControl(''),
+      ODPeriod: new UntypedFormControl(''),
+      LoanSuretyMemberNo: new UntypedFormControl(''),
+      SuretyMemName: new UntypedFormControl(''),
+      CorrAccountNo: new UntypedFormControl(''),
+      AutoTrfCorrAC: new UntypedFormControl(false),
+      OldAccountNo: new UntypedFormControl(''),
+      SMSService: new UntypedFormControl('0'),
+      RebatePaid: new UntypedFormControl('1'),
+      selectedRejectCode: new UntypedFormControl('0'),
+      description: new UntypedFormControl(''),
     });
   }
 

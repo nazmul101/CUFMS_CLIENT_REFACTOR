@@ -1,6 +1,6 @@
 import { DatePipe } from '@angular/common';
 import { Component, OnInit } from '@angular/core';
-import { FormGroup, FormControl } from '@angular/forms';
+import { UntypedFormGroup, UntypedFormControl } from '@angular/forms';
 import { NgxSpinnerService } from 'ngx-spinner';
 import { ToastrService } from 'ngx-toastr';
 import { first } from 'rxjs/operators';
@@ -12,7 +12,7 @@ import { SuretyReleaseTransactionService } from '../../services/surety-release-t
   styleUrls: ['./surety-refund-transaction.component.css'],
 })
 export class SuretyRefundTransactionComponent implements OnInit {
-  suretyRefundForm: FormGroup;
+  suretyRefundForm: UntypedFormGroup;
   loanMemberName: any;
   suretyMemberName: any;
   showMessage: string;
@@ -35,19 +35,19 @@ export class SuretyRefundTransactionComponent implements OnInit {
   }
 
   initializeForm() {
-    this.suretyRefundForm = new FormGroup({
-      SuretyMemberNo: new FormControl(''),
-      LoanMemberNo: new FormControl(''),
-      LoanApplicationNo: new FormControl(''),
-      OutstandingBalance: new FormControl(''),
-      SuretyReleaseAmount: new FormControl(''),
-      CorrespondingAccNo: new FormControl(''),
-      InterestAmount: new FormControl(''),
-      CorrespondingBalance: new FormControl(''),
-      TotalTransactionAmt: new FormControl(''),
-      InputVoucherNo: new FormControl(''),
-      SuretyMemType: new FormControl(''),
-      LoanMemType: new FormControl(''),
+    this.suretyRefundForm = new UntypedFormGroup({
+      SuretyMemberNo: new UntypedFormControl(''),
+      LoanMemberNo: new UntypedFormControl(''),
+      LoanApplicationNo: new UntypedFormControl(''),
+      OutstandingBalance: new UntypedFormControl(''),
+      SuretyReleaseAmount: new UntypedFormControl(''),
+      CorrespondingAccNo: new UntypedFormControl(''),
+      InterestAmount: new UntypedFormControl(''),
+      CorrespondingBalance: new UntypedFormControl(''),
+      TotalTransactionAmt: new UntypedFormControl(''),
+      InputVoucherNo: new UntypedFormControl(''),
+      SuretyMemType: new UntypedFormControl(''),
+      LoanMemType: new UntypedFormControl(''),
     });
 
     this.suretyReleaseService

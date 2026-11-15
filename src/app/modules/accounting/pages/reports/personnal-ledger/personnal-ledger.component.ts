@@ -1,6 +1,6 @@
 import { DatePipe } from '@angular/common';
 import { Component, OnInit } from '@angular/core';
-import { FormControl, FormGroup } from '@angular/forms';
+import { UntypedFormControl, UntypedFormGroup } from '@angular/forms';
 import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
 import { Router } from '@angular/router';
 import { NgxSpinnerService } from 'ngx-spinner';
@@ -39,7 +39,7 @@ export class PersonnalLedgerComponent implements OnInit {
   chbForCollectorDisable: boolean = true;
   chbForGroupDisable: boolean = true;
   chbForGenderDisable: boolean = true;
-  PersonalLedgerForm: FormGroup;
+  PersonalLedgerForm: UntypedFormGroup;
   checkDataList: any[] = [];
   notCheckDataList: any[] = [];
   MemName: any;
@@ -81,13 +81,13 @@ export class PersonnalLedgerComponent implements OnInit {
     this.checked = false;
   }
   private initializeForm() {
-    this.PersonalLedgerForm = new FormGroup({
-      IssueFromDate: new FormControl(''),
-      IssueToDate: new FormControl(''),
-      MemberNoInput: new FormControl(''),
-      AccChb: new FormControl(false),
-      checkBoxCntrl: new FormControl(false),
-      checkBoxCntrl2: new FormControl(false),
+    this.PersonalLedgerForm = new UntypedFormGroup({
+      IssueFromDate: new UntypedFormControl(''),
+      IssueToDate: new UntypedFormControl(''),
+      MemberNoInput: new UntypedFormControl(''),
+      AccChb: new UntypedFormControl(false),
+      checkBoxCntrl: new UntypedFormControl(false),
+      checkBoxCntrl2: new UntypedFormControl(false),
     });
 
     this.getInputHelpData();

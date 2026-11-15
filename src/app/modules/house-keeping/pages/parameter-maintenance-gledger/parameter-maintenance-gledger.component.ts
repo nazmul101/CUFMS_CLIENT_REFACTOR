@@ -1,7 +1,7 @@
 import { Component, OnInit, OnDestroy } from '@angular/core';
 import { Subject } from 'rxjs';
 import { takeUntil } from 'rxjs/operators';
-import { FormControl, FormGroup, Validators } from '@angular/forms';
+import { UntypedFormControl, UntypedFormGroup, Validators } from '@angular/forms';
 import { NgxSpinnerService } from 'ngx-spinner';
 import { first } from 'rxjs/operators';
 import { HouseKeepingService } from '../../house-keeping.service';
@@ -17,7 +17,7 @@ import { ParameterMainGLedgerService } from 'src/app/services/parameter-maintena
 export class ParameterMaintenanceGledgerComponent implements OnInit {
   private destroy$: Subject<void> = new Subject<void>();
   public inputHelpData: ParameterMainGLedgerInputHelp = new ParameterMainGLedgerInputHelp();
-  parameterMaintenanceGLedgerControlForm: FormGroup;
+  parameterMaintenanceGLedgerControlForm: UntypedFormGroup;
 
   constructor(
     private parameterMainGLedgerService: ParameterMainGLedgerService,
@@ -39,10 +39,10 @@ export class ParameterMaintenanceGledgerComponent implements OnInit {
       });
   }
   private initializeForm() {
-    this.parameterMaintenanceGLedgerControlForm = new FormGroup({
-      FinancialMonth: new FormControl('0'),
-      PLCode: new FormControl('0'),
-      UDPLCode: new FormControl('0'),
+    this.parameterMaintenanceGLedgerControlForm = new UntypedFormGroup({
+      FinancialMonth: new UntypedFormControl('0'),
+      PLCode: new UntypedFormControl('0'),
+      UDPLCode: new UntypedFormControl('0'),
     });
   }
 

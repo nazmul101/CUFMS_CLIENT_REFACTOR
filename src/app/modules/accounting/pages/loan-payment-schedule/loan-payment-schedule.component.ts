@@ -1,6 +1,6 @@
 import { DatePipe } from '@angular/common';
 import { Component, OnInit } from '@angular/core';
-import { FormGroup, FormControl } from '@angular/forms';
+import { UntypedFormGroup, UntypedFormControl } from '@angular/forms';
 import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
 import { Router } from '@angular/router';
 import { NgxSpinnerService } from 'ngx-spinner';
@@ -26,7 +26,7 @@ export class LoanPaymentScheduleComponent implements OnInit {
   loanCalMethodList: IdDescription[] = [];
   paymentList: IdDescription[] = [];
   paymentSubList: IdDescription[] = [];
-  LoanScheduleForm: FormGroup;
+  LoanScheduleForm: UntypedFormGroup;
   submitBtn: boolean = false;
   updateBtn: boolean = false;
   dataList: any[] = [];
@@ -51,22 +51,22 @@ export class LoanPaymentScheduleComponent implements OnInit {
     this.initializeForm();
   }
   initializeForm() {
-    this.LoanScheduleForm = new FormGroup({
-      LoanAmount: new FormControl(''),
-      NoOfInstallment: new FormControl(''),
-      InterestRate: new FormControl(''),
-      PaymentType: new FormControl('0'),
-      PaymentTypeDesc: new FormControl(''),
-      PaymentSubType: new FormControl('0'),
-      FirstInstallmentDate: new FormControl(''),
-      SecondInstallmentDate: new FormControl(''),
-      LoanCalculationMethod: new FormControl('0'),
-      InstallmentAmount: new FormControl(''),
-      LastInstallmentAmount: new FormControl(''),
-      HolWeekDayName1: new FormControl(''),
-      HolWeekDayName2: new FormControl(''),
-      TotalInterestAmount: new FormControl(''),
-      NetPayableAmount: new FormControl(''),
+    this.LoanScheduleForm = new UntypedFormGroup({
+      LoanAmount: new UntypedFormControl(''),
+      NoOfInstallment: new UntypedFormControl(''),
+      InterestRate: new UntypedFormControl(''),
+      PaymentType: new UntypedFormControl('0'),
+      PaymentTypeDesc: new UntypedFormControl(''),
+      PaymentSubType: new UntypedFormControl('0'),
+      FirstInstallmentDate: new UntypedFormControl(''),
+      SecondInstallmentDate: new UntypedFormControl(''),
+      LoanCalculationMethod: new UntypedFormControl('0'),
+      InstallmentAmount: new UntypedFormControl(''),
+      LastInstallmentAmount: new UntypedFormControl(''),
+      HolWeekDayName1: new UntypedFormControl(''),
+      HolWeekDayName2: new UntypedFormControl(''),
+      TotalInterestAmount: new UntypedFormControl(''),
+      NetPayableAmount: new UntypedFormControl(''),
     });
     this.inputLoadData();
   }

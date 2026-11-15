@@ -1,5 +1,5 @@
 import { Component, OnInit, ChangeDetectorRef } from '@angular/core';
-import { FormBuilder, FormControl, FormGroup } from '@angular/forms';
+import { UntypedFormBuilder, UntypedFormControl, UntypedFormGroup } from '@angular/forms';
 import { ToastrService } from 'ngx-toastr';
 import { NgxSpinnerService } from 'ngx-spinner';
 import { LoanApplicationService } from 'src/app/services/loan-application.service';
@@ -19,12 +19,12 @@ import { DatePipe } from '@angular/common';
 })
 export class EditLoanAccountComponent implements OnInit {
   showOtherComponent:boolean = false;
-  loanApplicationForm:FormGroup;
+  loanApplicationForm:UntypedFormGroup;
   totalGuaranty:number = 0;
   newLoanApplication: LoanApplicationCreateModel;
   private destroy$: Subject<void> = new Subject<void>();
   constructor(
-    private fb: FormBuilder,
+    private fb: UntypedFormBuilder,
     private toaster: ToastrService,
     private spinner: NgxSpinnerService,
     private readonly changeDetectorRef: ChangeDetectorRef,
@@ -46,64 +46,64 @@ export class EditLoanAccountComponent implements OnInit {
   private initializeForm() {
     this.loanApplicationForm = this.fb.group({
       editLoanAccountForm: this.fb.group({
-          MemberNo: new FormControl(''),
-          AccountType: new FormControl('0'),
-          WeeklyDay: new FormControl('0'),
-          AccountNo:new FormControl('0'),
-          Status: new FormControl(''),
-          OpenDate: new FormControl(''),
-          LedgerBalance:new FormControl(''),
-          SanctionDate:new FormControl(''),
-          LoanGraceMonth:new FormControl(''),
-          DisbursementDate: new FormControl(''),
-          SanctionAmount:new FormControl(''),
-          LoanExpiryDate: new FormControl(''),
-          DisburesementAmount: new FormControl(''),
-          LastTransactionDate: new FormControl(''),
-          NoOfInstallment: new FormControl(''),
-          InterestRate: new FormControl(''),
-          InstallmentAmount:new FormControl(''),
-          LoanCalMethod: new FormControl('0'),
-          LastInstallmentAmount:new FormControl(''),
-          FirstInstallmentDate: new FormControl(''),
-          SecondInstallmentDate: new FormControl(''),
-          CurrentEffectingDate: new FormControl(''),
-          NextEffectingDate: new FormControl(''),
-          ODIntPostDate:new FormControl(''),
-          DueODInterestAmt: new FormControl(''),
-          ODPeriod: new FormControl(''),
-          LoanSuretyMemberNo: new FormControl(''),
-          CurrPrincipalDue: new FormControl(''),
-          CurrInterestDue: new FormControl(''),
-          CorrAccountNo: new FormControl(''),
-          AutoTrfCorrAC: new FormControl(false),
-          OldAccountNo: new FormControl(''),
-          SMSService: new FormControl('0'),
-          RebatePaid:new FormControl('1'),
-          MemberType: new FormControl(''),
-          LoanFirstInstlDt: new FormControl(''),
-          LoanSecondInstlDt: new FormControl(''),
-          AccCorrType: new FormControl(''),
-          ProcDate: new FormControl(''),
-          EffectDate: new FormControl(''),
-          PaidPrincAmt: new FormControl(''),
-          PaidIntAmt: new FormControl(''),
-          ID: new FormControl(''),
-          LoanAppNo: new FormControl(''),
-          AtyClass: new FormControl(''),
-          LoanSuretyMemberType: new FormControl(''),
+          MemberNo: new UntypedFormControl(''),
+          AccountType: new UntypedFormControl('0'),
+          WeeklyDay: new UntypedFormControl('0'),
+          AccountNo:new UntypedFormControl('0'),
+          Status: new UntypedFormControl(''),
+          OpenDate: new UntypedFormControl(''),
+          LedgerBalance:new UntypedFormControl(''),
+          SanctionDate:new UntypedFormControl(''),
+          LoanGraceMonth:new UntypedFormControl(''),
+          DisbursementDate: new UntypedFormControl(''),
+          SanctionAmount:new UntypedFormControl(''),
+          LoanExpiryDate: new UntypedFormControl(''),
+          DisburesementAmount: new UntypedFormControl(''),
+          LastTransactionDate: new UntypedFormControl(''),
+          NoOfInstallment: new UntypedFormControl(''),
+          InterestRate: new UntypedFormControl(''),
+          InstallmentAmount:new UntypedFormControl(''),
+          LoanCalMethod: new UntypedFormControl('0'),
+          LastInstallmentAmount:new UntypedFormControl(''),
+          FirstInstallmentDate: new UntypedFormControl(''),
+          SecondInstallmentDate: new UntypedFormControl(''),
+          CurrentEffectingDate: new UntypedFormControl(''),
+          NextEffectingDate: new UntypedFormControl(''),
+          ODIntPostDate:new UntypedFormControl(''),
+          DueODInterestAmt: new UntypedFormControl(''),
+          ODPeriod: new UntypedFormControl(''),
+          LoanSuretyMemberNo: new UntypedFormControl(''),
+          CurrPrincipalDue: new UntypedFormControl(''),
+          CurrInterestDue: new UntypedFormControl(''),
+          CorrAccountNo: new UntypedFormControl(''),
+          AutoTrfCorrAC: new UntypedFormControl(false),
+          OldAccountNo: new UntypedFormControl(''),
+          SMSService: new UntypedFormControl('0'),
+          RebatePaid:new UntypedFormControl('1'),
+          MemberType: new UntypedFormControl(''),
+          LoanFirstInstlDt: new UntypedFormControl(''),
+          LoanSecondInstlDt: new UntypedFormControl(''),
+          AccCorrType: new UntypedFormControl(''),
+          ProcDate: new UntypedFormControl(''),
+          EffectDate: new UntypedFormControl(''),
+          PaidPrincAmt: new UntypedFormControl(''),
+          PaidIntAmt: new UntypedFormControl(''),
+          ID: new UntypedFormControl(''),
+          LoanAppNo: new UntypedFormControl(''),
+          AtyClass: new UntypedFormControl(''),
+          LoanSuretyMemberType: new UntypedFormControl(''),
         }),
       shareGuarantorInfo: this.fb.group({
         DataShareList: [],
-        TotalShareGuarantorAmount: new FormControl(''),
+        TotalShareGuarantorAmount: new UntypedFormControl(''),
       }),
       depositGuarantorInfo: this.fb.group({
         DataDepositList:[],
-        TotalDepositGuarantorAmount: new FormControl(''),
+        TotalDepositGuarantorAmount: new UntypedFormControl(''),
       }),
       propertyGuarantorInfo: this.fb.group({
         DataPropertyList:[],
-        TotalPropertyGuarantorAmount: new FormControl(''),
+        TotalPropertyGuarantorAmount: new UntypedFormControl(''),
       })
     });
   }

@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { FormControl, FormGroup } from '@angular/forms';
+import { UntypedFormControl, UntypedFormGroup } from '@angular/forms';
 import { Router } from '@angular/router';
 import { NgxSpinnerService } from 'ngx-spinner';
 import { ToastrService } from 'ngx-toastr';
@@ -21,7 +21,7 @@ import { YearEndService } from '../../services/year-end.service';
 })
 export class YeProfitLossAppropriationTransactionComponent implements OnInit {
   DataList: any[] = [];
-  YEProLossAppTrnForm: FormGroup;
+  YEProLossAppTrnForm: UntypedFormGroup;
   pageLoadMessage: string;
   yearEndDate: string;
   showVoucher: boolean = false;
@@ -44,9 +44,9 @@ export class YeProfitLossAppropriationTransactionComponent implements OnInit {
   }
 
   initializeForm() {
-    this.YEProLossAppTrnForm = new FormGroup({
-      PrmYearEndDate: new FormControl(''),
-      VoucherNo: new FormControl(''),
+    this.YEProLossAppTrnForm = new UntypedFormGroup({
+      PrmYearEndDate: new UntypedFormControl(''),
+      VoucherNo: new UntypedFormControl(''),
     });
     this.inputLoadData();
   }

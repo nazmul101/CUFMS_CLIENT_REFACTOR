@@ -1,5 +1,5 @@
 import { Injectable } from '@angular/core';
-import { FormGroup } from "@angular/forms";
+import { UntypedFormGroup } from "@angular/forms";
 import { SelectListFilter } from "src/app/filters/select-list-filter";
 import { IdDescription } from "src/app/interfaces/id-description";
 import { ShareGuarantorDetailsModel, LoanAccountTypeViewModel, LoanAmountViewModel, LoanApplicationInputHelp, LoanMemberViewModel, MemberNameModel } from "../models/loan-application.model";
@@ -9,9 +9,9 @@ import { ShareGuarantorDetailsModel, LoanAccountTypeViewModel, LoanAmountViewMod
   providedIn: 'root'
 })
 export class LoanShareGuarantorEventServiceService {
-  shareGuarantorInfoForm: FormGroup;
+  shareGuarantorInfoForm: UntypedFormGroup;
 
-  constructor(_shareGuarantorInfoForm:FormGroup) {
+  constructor(_shareGuarantorInfoForm:UntypedFormGroup) {
     this.shareGuarantorInfoForm = _shareGuarantorInfoForm;
   }
 

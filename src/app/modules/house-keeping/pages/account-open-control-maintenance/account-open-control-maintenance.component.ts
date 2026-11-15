@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { FormControl, FormGroup } from '@angular/forms';
+import { UntypedFormControl, UntypedFormGroup } from '@angular/forms';
 import { NgxSpinnerService } from 'ngx-spinner';
 import { first } from 'rxjs/operators';
 import { HouseKeepingService } from '../../house-keeping.service';
@@ -12,7 +12,7 @@ import { ToastrService } from 'ngx-toastr';
 export class AccountOpenControlMaintenanceComponent implements OnInit {
   submitButtonText: string = 'Submit';
   submitButtonState: boolean = false;
-  AccountOpenControlForm: FormGroup;
+  AccountOpenControlForm: UntypedFormGroup;
   dataList = [];
   infoList = [];
   selectedCode: any = null;
@@ -29,9 +29,9 @@ export class AccountOpenControlMaintenanceComponent implements OnInit {
   }
 
   private initializeForm() {
-    this.AccountOpenControlForm = new FormGroup({
-      AccountTypeClass: new FormControl(''),
-      selectedOptionCode: new FormControl('0'),
+    this.AccountOpenControlForm = new UntypedFormGroup({
+      AccountTypeClass: new UntypedFormControl(''),
+      selectedOptionCode: new UntypedFormControl('0'),
     });
   }
 

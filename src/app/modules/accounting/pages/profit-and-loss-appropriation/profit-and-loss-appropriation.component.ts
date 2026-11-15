@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { FormControl, FormGroup } from '@angular/forms';
+import { UntypedFormControl, UntypedFormGroup } from '@angular/forms';
 import { NgxSpinnerService } from 'ngx-spinner';
 import { ToastrService } from 'ngx-toastr';
 import { first } from 'rxjs/operators';
@@ -11,7 +11,7 @@ import { AccountingService } from '../../services/accounting.service';
   styleUrls: ['./profit-and-loss-appropriation.component.css'],
 })
 export class ProfitAndLossAppropriationComponent implements OnInit {
-  ProvAndLossForm: FormGroup;
+  ProvAndLossForm: UntypedFormGroup;
   selectedCode: any = null;
   glProvCodeList: any = [];
   glExpCodeList: any = [];
@@ -33,15 +33,15 @@ export class ProfitAndLossAppropriationComponent implements OnInit {
   }
 
   private initializeForm() {
-    this.ProvAndLossForm = new FormGroup({
-      Id: new FormControl(''),
-      ProvCode: new FormControl(''),
-      ProvCodeSelect: new FormControl('0'),
-      ProvCodeDesc: new FormControl(''),
-      ExpCode: new FormControl(''),
-      ExpCodeSelect: new FormControl('0'),
-      ExpCodeDesc: new FormControl(''),
-      Rate: new FormControl(''),
+    this.ProvAndLossForm = new UntypedFormGroup({
+      Id: new UntypedFormControl(''),
+      ProvCode: new UntypedFormControl(''),
+      ProvCodeSelect: new UntypedFormControl('0'),
+      ProvCodeDesc: new UntypedFormControl(''),
+      ExpCode: new UntypedFormControl(''),
+      ExpCodeSelect: new UntypedFormControl('0'),
+      ExpCodeDesc: new UntypedFormControl(''),
+      Rate: new UntypedFormControl(''),
     });
     this.submitBtn = true;
     this.updateBtn = false;

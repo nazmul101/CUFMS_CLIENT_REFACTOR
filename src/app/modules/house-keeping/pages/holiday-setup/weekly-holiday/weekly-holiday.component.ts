@@ -1,8 +1,8 @@
 import { Component, OnDestroy, OnInit } from '@angular/core';
 import {
-  FormBuilder,
-  FormControl,
-  FormGroup,
+  UntypedFormBuilder,
+  UntypedFormControl,
+  UntypedFormGroup,
   Validators,
 } from '@angular/forms';
 import { NgxSpinnerService } from 'ngx-spinner';
@@ -19,13 +19,13 @@ import { HolidaySetupService } from '../../../services/holiday-setup.service';
 })
 export class WeeklyHolidayComponent implements OnInit, OnDestroy {
   public dataList: IdDescription[] = [];
-  setupForm: FormGroup;
+  setupForm: UntypedFormGroup;
   private destroy$: Subject<void> = new Subject<void>();
 
   constructor(
     private pService: HolidaySetupService,
     private spinner: NgxSpinnerService,
-    private fb: FormBuilder,
+    private fb: UntypedFormBuilder,
     private toaster: ToastrService
   ) {}
 
@@ -36,8 +36,8 @@ export class WeeklyHolidayComponent implements OnInit, OnDestroy {
 
   private initializeForm() {
     this.setupForm = this.fb.group({
-      Day1: new FormControl('0'),
-      Day2: new FormControl('0'),
+      Day1: new UntypedFormControl('0'),
+      Day2: new UntypedFormControl('0'),
     });
   }
 

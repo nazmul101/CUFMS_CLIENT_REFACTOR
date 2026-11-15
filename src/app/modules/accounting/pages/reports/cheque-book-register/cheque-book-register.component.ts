@@ -1,6 +1,6 @@
 import { DatePipe } from '@angular/common';
 import { Component, OnDestroy, OnInit } from '@angular/core';
-import { FormControl, FormGroup } from '@angular/forms';
+import { UntypedFormControl, UntypedFormGroup } from '@angular/forms';
 import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
 import { NgxSpinnerService } from 'ngx-spinner';
 import { ToastrService } from 'ngx-toastr';
@@ -38,7 +38,7 @@ export class ChequeBookRegisterComponent implements OnInit, OnDestroy {
   storefDate: any;
   storetDate: any;
   AccDDLName: any;
-  ChequeBookReportByGroupForm: FormGroup;
+  ChequeBookReportByGroupForm: UntypedFormGroup;
   public inputHelpData: ChequeBookReportInputHelp = new ChequeBookReportInputHelp();
   public inputHelpDetails: ChequeBookReportAccTypeDetails = new ChequeBookReportAccTypeDetails();
   public inputHelpAccNoDetails: ChequeBookReportAccNoDetails = new ChequeBookReportAccNoDetails();
@@ -90,16 +90,16 @@ export class ChequeBookRegisterComponent implements OnInit, OnDestroy {
     this.IsAccNoDisabled = true;
     this.AccNoShow = false;
 
-    this.ChequeBookReportByGroupForm = new FormGroup({
-      IsAllMember: new FormControl('true'),
-      MemNo: new FormControl(''),
-      AccTypeCode: new FormControl(''),
-      AccType: new FormControl('0'),
-      IsAllDate: new FormControl('true'),
-      IssueFromDate: new FormControl(''),
-      IssueToDate: new FormControl(''),
-      AccNumber: new FormControl(''),
-      AccDDL: new FormControl('0'),
+    this.ChequeBookReportByGroupForm = new UntypedFormGroup({
+      IsAllMember: new UntypedFormControl('true'),
+      MemNo: new UntypedFormControl(''),
+      AccTypeCode: new UntypedFormControl(''),
+      AccType: new UntypedFormControl('0'),
+      IsAllDate: new UntypedFormControl('true'),
+      IssueFromDate: new UntypedFormControl(''),
+      IssueToDate: new UntypedFormControl(''),
+      AccNumber: new UntypedFormControl(''),
+      AccDDL: new UntypedFormControl('0'),
     });
   }
 

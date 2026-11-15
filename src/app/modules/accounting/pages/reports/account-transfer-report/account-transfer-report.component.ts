@@ -10,7 +10,7 @@ import {
   ReportKeyValue,
 } from 'src/app/Models/report-common.model';
 import { ReportEnum } from 'src/app/enums/report-enum';
-import { FormGroup, FormControl } from '@angular/forms';
+import { UntypedFormGroup, UntypedFormControl } from '@angular/forms';
 import { LoanReceivedReportService } from 'src/app/services/loanreceived-report.service';
 import { LoanReceivedReportInputHelp } from 'src/app/Models/loanreceived-report.model';
 import { ToastrService } from 'ngx-toastr';
@@ -37,7 +37,7 @@ export class AccountTransferReportComponent implements OnInit, OnDestroy {
   chbIsAllAccTypeStatus: any;
   IsAccTypeDisabled: any;
 
-  AccountTransferListForm: FormGroup;
+  AccountTransferListForm: UntypedFormGroup;
 
   constructor(
     private spinner: NgxSpinnerService,
@@ -62,12 +62,12 @@ export class AccountTransferReportComponent implements OnInit, OnDestroy {
     this.chbIsAllAccTypeStatus = true;
     this.IsAccTypeDisabled = true;
 
-    this.AccountTransferListForm = new FormGroup({
-      IsAllAccType: new FormControl('true'),
-      AccTypeCode: new FormControl(''),
-      AccType: new FormControl('0'),
-      IssueFromDate: new FormControl(''),
-      IssueToDate: new FormControl(''),
+    this.AccountTransferListForm = new UntypedFormGroup({
+      IsAllAccType: new UntypedFormControl('true'),
+      AccTypeCode: new UntypedFormControl(''),
+      AccType: new UntypedFormControl('0'),
+      IssueFromDate: new UntypedFormControl(''),
+      IssueToDate: new UntypedFormControl(''),
 
       //AccStatus: new FormControl('1'),
     });

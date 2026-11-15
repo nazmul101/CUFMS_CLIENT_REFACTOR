@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { FormControl, FormGroup, Validators } from '@angular/forms';
+import { UntypedFormControl, UntypedFormGroup, Validators } from '@angular/forms';
 import { NgxSpinnerService } from 'ngx-spinner';
 import { ToastrService } from 'ngx-toastr';
 import { first } from 'rxjs/operators';
@@ -18,7 +18,7 @@ export class DistrictCodeMaintenanceComponent implements OnInit {
   districtList = [];
   viewTableData = [];
   selectedCode: any = null;
-  DistrictCodeForm: FormGroup;
+  DistrictCodeForm: UntypedFormGroup;
   constructor(
     private accountingService: AccountingService,
     private spinner: NgxSpinnerService,
@@ -33,14 +33,14 @@ export class DistrictCodeMaintenanceComponent implements OnInit {
 
   private initializeForm() {
     this.submitButtonText = 'Submit';
-    this.DistrictCodeForm = new FormGroup({
-      DivisionCode: new FormControl(''),
-      DistrictDescription: new FormControl('', [Validators.required]),
-      DivisionDescription: new FormControl('0'),
-      DistrictCode: new FormControl('0'),
-      DistDescriptionBang: new FormControl(''),
-      DivisionOrgCode: new FormControl(''),
-      DistrictOrgCode: new FormControl(''),
+    this.DistrictCodeForm = new UntypedFormGroup({
+      DivisionCode: new UntypedFormControl(''),
+      DistrictDescription: new UntypedFormControl('', [Validators.required]),
+      DivisionDescription: new UntypedFormControl('0'),
+      DistrictCode: new UntypedFormControl('0'),
+      DistDescriptionBang: new UntypedFormControl(''),
+      DivisionOrgCode: new UntypedFormControl(''),
+      DistrictOrgCode: new UntypedFormControl(''),
     });
   }
 

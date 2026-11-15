@@ -1,5 +1,5 @@
 import { Component, OnDestroy, OnInit } from '@angular/core';
-import { FormBuilder, FormControl, FormGroup, Validators } from '@angular/forms';
+import { UntypedFormBuilder, UntypedFormControl, UntypedFormGroup, Validators } from '@angular/forms';
 import { NgxSpinnerService } from 'ngx-spinner';
 import { ToastrService } from 'ngx-toastr';
 import { Subject } from 'rxjs';
@@ -20,7 +20,7 @@ export class NationalHolidayComponent implements OnInit, OnDestroy {
   bsValue = new Date();
   public typeList: IdDescription[] = [];
   public holidayList: INationalHolidayViewModel[] = [];
-  setupForm: FormGroup;
+  setupForm: UntypedFormGroup;
   private destroy$: Subject<void> = new Subject<void>();
   ShowList: boolean = false;
   submitButtonText: string = "Submit";
@@ -30,7 +30,7 @@ export class NationalHolidayComponent implements OnInit, OnDestroy {
   constructor(private pService: HolidaySetupService,
     private spinner: NgxSpinnerService,
     private applicationService: MemberApplicationService,
-    private fb: FormBuilder,
+    private fb: UntypedFormBuilder,
     private toaster: ToastrService) {
   }
 
@@ -53,10 +53,10 @@ export class NationalHolidayComponent implements OnInit, OnDestroy {
 
   private initializeForm() {
     this.setupForm = this.fb.group({
-      HolType: new FormControl(''),
-      HolNote: new FormControl(''),
-      HolidayDate: new FormControl(''),
-      HolTypeDesc: new FormControl(''),
+      HolType: new UntypedFormControl(''),
+      HolNote: new UntypedFormControl(''),
+      HolidayDate: new UntypedFormControl(''),
+      HolTypeDesc: new UntypedFormControl(''),
     });
   }
 

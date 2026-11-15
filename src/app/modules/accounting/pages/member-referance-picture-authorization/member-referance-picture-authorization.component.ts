@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { FormControl, FormGroup } from '@angular/forms';
+import { UntypedFormControl, UntypedFormGroup } from '@angular/forms';
 import { NgxSpinnerService } from 'ngx-spinner';
 import { ToastrService } from 'ngx-toastr';
 import { first } from 'rxjs/operators';
@@ -11,7 +11,7 @@ import { AccountingService } from '../../services/accounting.service';
   styleUrls: ['./member-referance-picture-authorization.component.css'],
 })
 export class MemberReferancePictureAuthorizationComponent implements OnInit {
-  MemberReferancePictureAuthorizationForm: FormGroup;
+  MemberReferancePictureAuthorizationForm: UntypedFormGroup;
   memInfo = [];
   refMemInfo = [];
   refMemName: string;
@@ -40,11 +40,11 @@ export class MemberReferancePictureAuthorizationComponent implements OnInit {
     this.fileHere = false;
   }
   private initializeForm() {
-    this.MemberReferancePictureAuthorizationForm = new FormGroup({
-      MemNo: new FormControl(''),
-      RefMemNo: new FormControl(''),
-      Relation: new FormControl(''),
-      FolderPath: new FormControl(''),
+    this.MemberReferancePictureAuthorizationForm = new UntypedFormGroup({
+      MemNo: new UntypedFormControl(''),
+      RefMemNo: new UntypedFormControl(''),
+      Relation: new UntypedFormControl(''),
+      FolderPath: new UntypedFormControl(''),
     });
     this.pageLoad();
   }
