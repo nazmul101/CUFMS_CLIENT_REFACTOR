@@ -1,5 +1,5 @@
 import { Injectable } from '@angular/core';
-import { Actions, Effect, ofType } from '@ngrx/effects';
+import { Actions, createEffect, ofType } from '@ngrx/effects';
 import { Observable, of } from 'rxjs';
 import { mergeMap, map, catchError } from 'rxjs/operators';
 import { Action } from '@ngrx/store';
@@ -18,8 +18,7 @@ export class UserEffects {
     private applicationCommonService : ApplicationCommonService
     ){}
 
-  @Effect()
-  loadUser$: Observable<Action> = this.actions$.pipe(
+  loadUser$: Observable<Action> = createEffect(() => this.actions$.pipe(
     ofType(UserActions.UserActionTypes.LoadUsers),
     mergeMap((action) =>
       this.service.getUserInformation().pipe(
@@ -29,8 +28,10 @@ export class UserEffects {
         )
       )
     )
-  );
+  ));
 
+  // NOTE: never registered as an effect (no @Effect() in the original code), so it
+  // has never run. Left unregistered to preserve behaviour; review before enabling.
   loadMenuList$:Observable<Action> = this.actions$.pipe(
     ofType(UserActions.UserActionTypes.LoadMenuLists),
     mergeMap((action) =>
@@ -42,8 +43,7 @@ export class UserEffects {
       )
     )
   );
-  @Effect()   
-  loadCommonData$: Observable<Action> = this.actions$.pipe(
+  loadCommonData$: Observable<Action> = createEffect(() => this.actions$.pipe(
     ofType(UserActions.UserActionTypes.LoadCommonData),
     mergeMap((action) =>
       this.applicationCommonService.getApplicationCommonData().pipe(
@@ -53,5 +53,5 @@ export class UserEffects {
         )
       )
     )
-  );
+  ));
 }
