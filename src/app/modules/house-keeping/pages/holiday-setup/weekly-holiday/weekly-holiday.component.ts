@@ -13,9 +13,10 @@ import { IdDescription } from 'src/app/interfaces/id-description';
 import { HolidaySetupService } from '../../../services/holiday-setup.service';
 
 @Component({
-  selector: 'app-weekly-holiday',
-  templateUrl: './weekly-holiday.component.html',
-  styleUrls: ['./weekly-holiday.component.css'],
+    selector: 'app-weekly-holiday',
+    templateUrl: './weekly-holiday.component.html',
+    styleUrls: ['./weekly-holiday.component.css'],
+    standalone: false
 })
 export class WeeklyHolidayComponent implements OnInit, OnDestroy {
   public dataList: IdDescription[] = [];

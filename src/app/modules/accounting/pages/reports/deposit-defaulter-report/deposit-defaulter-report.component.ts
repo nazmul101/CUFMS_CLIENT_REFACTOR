@@ -35,9 +35,10 @@ import { IdDescription } from 'src/app/interfaces/id-description';
 import { LoanRecoveryReportService } from 'src/app/services/loan-recovery-report.service';
 
 @Component({
-  selector: 'app-deposit-defaulter-report',
-  templateUrl: './deposit-defaulter-report.component.html',
-  styleUrls: ['./deposit-defaulter-report.component.css'],
+    selector: 'app-deposit-defaulter-report',
+    templateUrl: './deposit-defaulter-report.component.html',
+    styleUrls: ['./deposit-defaulter-report.component.css'],
+    standalone: false
 })
 export class DepositDefaulterReportComponent implements OnInit {
   module: string = '1';

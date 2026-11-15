@@ -6,9 +6,10 @@ import { AccountingService } from '../../services/accounting.service';
 import { ToastrService } from 'ngx-toastr';
 
 @Component({
-  selector: 'app-search-cheque-book',
-  templateUrl: './search-cheque-book.component.html',
-  styleUrls: ['./search-cheque-book.component.css'],
+    selector: 'app-search-cheque-book',
+    templateUrl: './search-cheque-book.component.html',
+    styleUrls: ['./search-cheque-book.component.css'],
+    standalone: false
 })
 export class SearchChequeBookComponent implements OnInit {
   SearchChequeNumber: UntypedFormGroup;

@@ -24,9 +24,10 @@ import {
 import { YearClosingProcessService } from '../../../services/year-closing-process.service';
 
 @Component({
-  selector: 'app-standard-process',
-  templateUrl: './standard-process.component.html',
-  styleUrls: ['./standard-process.component.css'],
+    selector: 'app-standard-process',
+    templateUrl: './standard-process.component.html',
+    styleUrls: ['./standard-process.component.css'],
+    standalone: false
 })
 export class StandardProcessComponent implements OnInit, OnDestroy {
   public branchList: IdDescription[] = [];

@@ -29,9 +29,10 @@ import { StrengthAnalysisReportService } from 'src/app/services/strength-analysi
 import { StrengthAnalysisReportPageLoadModel } from '../../../models/strength-analysis-report.model';
 
 @Component({
-  selector: 'app-strength-analysis-report',
-  templateUrl: './strength-analysis-report.component.html',
-  styleUrls: ['./strength-analysis-report.component.css'],
+    selector: 'app-strength-analysis-report',
+    templateUrl: './strength-analysis-report.component.html',
+    styleUrls: ['./strength-analysis-report.component.css'],
+    standalone: false
 })
 export class StrengthAnalysisReportComponent implements OnInit {
   public inputHelpData: LoanReceivedReportInputHelp = new LoanReceivedReportInputHelp();

@@ -9,9 +9,10 @@ import { takeUntil } from 'rxjs/operators';
 import { IpService } from '../../../services/ip.service';
 
 @Component({
-  selector: 'app-sign-in-page',
-  templateUrl: './sign-in-page.component.html',
-  styleUrls: ['./sign-in-page.component.css'],
+    selector: 'app-sign-in-page',
+    templateUrl: './sign-in-page.component.html',
+    styleUrls: ['./sign-in-page.component.css'],
+    standalone: false
 })
 export class SignInPageComponent implements OnInit, OnDestroy {
   returnUrl: string;

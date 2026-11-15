@@ -10,9 +10,10 @@ import {
 } from 'src/app/interfaces/api-response';
 
 @Component({
-  selector: 'app-day-end-process-test',
-  templateUrl: './day-end-process-test.component.html',
-  styleUrls: ['./day-end-process-test.component.css']
+    selector: 'app-day-end-process-test',
+    templateUrl: './day-end-process-test.component.html',
+    styleUrls: ['./day-end-process-test.component.css'],
+    standalone: false
 })
 
 export class DayEndProcessTestComponent implements OnInit {

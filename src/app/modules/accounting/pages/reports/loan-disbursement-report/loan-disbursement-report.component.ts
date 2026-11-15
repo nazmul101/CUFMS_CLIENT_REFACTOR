@@ -24,9 +24,10 @@ import { MemberDetailsCode } from 'src/app/interfaces/loan-info-report';
 import { UserModule, UserInfo } from 'src/app/Models/Common.model';
 
 @Component({
-  selector: 'app-loan-disbursement-report',
-  templateUrl: './loan-disbursement-report.component.html',
-  styleUrls: ['./loan-disbursement-report.component.css'],
+    selector: 'app-loan-disbursement-report',
+    templateUrl: './loan-disbursement-report.component.html',
+    styleUrls: ['./loan-disbursement-report.component.css'],
+    standalone: false
 })
 export class LoanDisbursementReportComponent implements OnInit, OnDestroy {
   public inputHelpData: LoanReceivedReportInputHelp =

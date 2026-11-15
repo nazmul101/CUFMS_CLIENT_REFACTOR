@@ -12,9 +12,10 @@ import { ShareGuarantorDetailsModel, LoanAccountTypeViewModel } from '../../../m
 import { LoanShareGuarantorEventServiceService } from '../../../services/loan-share-guarantor-event-service.service';
 
 @Component({
-  selector: 'app-edit-loan-acc-share-guarantor',
-  templateUrl: './edit-loan-acc-share-guarantor.component.html',
-  styleUrls: ['./edit-loan-acc-share-guarantor.component.css']
+    selector: 'app-edit-loan-acc-share-guarantor',
+    templateUrl: './edit-loan-acc-share-guarantor.component.html',
+    styleUrls: ['./edit-loan-acc-share-guarantor.component.css'],
+    standalone: false
 })
 export class EditLoanAccShareGuarantorComponent implements OnInit {
   @Output() callParentFunction:EventEmitter<any> = new EventEmitter<any>();

@@ -23,9 +23,10 @@ import { LoanApplicationEventService } from '../../../services/loan-application-
 import { DepositAccountListComponent } from '../deposit-account-list/deposit-account-list.component';
 
 @Component({
-  selector: 'app-loan-application-info',
-  templateUrl: './loan-application-info.component.html',
-  styleUrls: ['./loan-application-info.component.css'],
+    selector: 'app-loan-application-info',
+    templateUrl: './loan-application-info.component.html',
+    styleUrls: ['./loan-application-info.component.css'],
+    standalone: false
 })
 export class LoanApplicationInfoComponent implements OnInit, OnDestroy {
   @Output() callParentFunction: EventEmitter<any> = new EventEmitter<any>();

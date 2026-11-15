@@ -13,9 +13,10 @@ import {
 import { HouseKeepingService } from '../../house-keeping.service';
 
 @Component({
-  selector: 'app-parameter-maintenance-dividend-calculation',
-  templateUrl: './parameter-maintenance-dividend-calculation.component.html',
-  styleUrls: ['./parameter-maintenance-dividend-calculation.component.css'],
+    selector: 'app-parameter-maintenance-dividend-calculation',
+    templateUrl: './parameter-maintenance-dividend-calculation.component.html',
+    styleUrls: ['./parameter-maintenance-dividend-calculation.component.css'],
+    standalone: false
 })
 export class ParameterMaintenanceDividendCalculationComponent
   implements OnInit

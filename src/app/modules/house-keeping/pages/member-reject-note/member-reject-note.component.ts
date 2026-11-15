@@ -9,9 +9,10 @@ import { MemberRejectedCode } from '../../../Models/HoseKeepingModel';
 import { ToastrService } from 'ngx-toastr';
 
 @Component({
-  selector: 'app-member-reject-note',
-  templateUrl: './member-reject-note.component.html',
-  styleUrls: ['./member-reject-note.component.css'],
+    selector: 'app-member-reject-note',
+    templateUrl: './member-reject-note.component.html',
+    styleUrls: ['./member-reject-note.component.css'],
+    standalone: false
 })
 export class MemberRejectNoteComponent implements OnInit {
   dataList: MemberRejectedCode[] = [];

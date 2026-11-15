@@ -9,9 +9,10 @@ import { MemberVerifyCode } from '../../../Models/HoseKeepingModel';
 import { ToastrService } from 'ngx-toastr';
 
 @Component({
-  selector: 'app-member-verify-note',
-  templateUrl: './member-verify-note.component.html',
-  styleUrls: ['./member-verify-note.component.css'],
+    selector: 'app-member-verify-note',
+    templateUrl: './member-verify-note.component.html',
+    styleUrls: ['./member-verify-note.component.css'],
+    standalone: false
 })
 export class MemberVerifyNoteComponent implements OnInit {
   dataList: MemberVerifyCode[] = [];

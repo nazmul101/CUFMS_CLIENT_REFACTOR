@@ -3,9 +3,10 @@ import { first } from 'rxjs/operators';
 import { HouseKeepingService } from '../house-keeping.service'
 
 @Component({
-  selector: 'app-house-keeping',
-  templateUrl: './house-keeping.component.html',
-  styleUrls: ['./house-keeping.component.css']
+    selector: 'app-house-keeping',
+    templateUrl: './house-keeping.component.html',
+    styleUrls: ['./house-keeping.component.css'],
+    standalone: false
 })
 export class HouseKeepingComponent implements OnInit {
   module:string = "2"

@@ -6,9 +6,10 @@ import { first } from 'rxjs/operators';
 import { AccountingService } from '../../services/accounting.service';
 
 @Component({
-  selector: 'app-district-code-maintenance',
-  templateUrl: './district-code-maintenance.component.html',
-  styleUrls: ['./district-code-maintenance.component.css'],
+    selector: 'app-district-code-maintenance',
+    templateUrl: './district-code-maintenance.component.html',
+    styleUrls: ['./district-code-maintenance.component.css'],
+    standalone: false
 })
 export class DistrictCodeMaintenanceComponent implements OnInit {
   module: string = '1';

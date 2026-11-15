@@ -36,9 +36,10 @@ import { MutualAidServiceReportService } from 'src/app/services/mutual-aid-servi
 import { MutualAidServiceReportPageLoadModel } from '../../../models/mutual-aid-service-report.model';
 
 @Component({
-  selector: 'app-mutual-aid-service-report',
-  templateUrl: './mutual-aid-service-report.component.html',
-  styleUrls: ['./mutual-aid-service-report.component.css'],
+    selector: 'app-mutual-aid-service-report',
+    templateUrl: './mutual-aid-service-report.component.html',
+    styleUrls: ['./mutual-aid-service-report.component.css'],
+    standalone: false
 })
 export class MutualAidServiceReportComponent implements OnInit {
   public inputHelpData: LoanReceivedReportInputHelp = new LoanReceivedReportInputHelp();

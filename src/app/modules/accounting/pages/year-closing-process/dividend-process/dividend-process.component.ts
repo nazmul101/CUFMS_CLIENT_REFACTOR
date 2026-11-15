@@ -23,9 +23,10 @@ import {
 import { YearClosingProcessService } from '../../../services/year-closing-process.service';
 
 @Component({
-  selector: 'app-dividend-process',
-  templateUrl: './dividend-process.component.html',
-  styleUrls: ['./dividend-process.component.css'],
+    selector: 'app-dividend-process',
+    templateUrl: './dividend-process.component.html',
+    styleUrls: ['./dividend-process.component.css'],
+    standalone: false
 })
 export class DividendProcessComponent implements OnInit, OnDestroy {
   public accountTypeList: IdDescription[] = [];

@@ -12,9 +12,10 @@ import { DailyReverseCsTransactionService } from 'src/app/services/daily-reverse
 import { BudgetParameterService } from '../../services/accounting module/budget-parameter.service';
 
 @Component({
-  selector: 'app-daily-reverse-cs-transaction',
-  templateUrl: './daily-reverse-cs-transaction.component.html',
-  styleUrls: ['./daily-reverse-cs-transaction.component.css'],
+    selector: 'app-daily-reverse-cs-transaction',
+    templateUrl: './daily-reverse-cs-transaction.component.html',
+    styleUrls: ['./daily-reverse-cs-transaction.component.css'],
+    standalone: false
 })
 export class DailyReverseCsTransactionComponent implements OnInit {
   module: string = '1';

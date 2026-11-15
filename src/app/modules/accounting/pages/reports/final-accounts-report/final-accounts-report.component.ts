@@ -27,9 +27,10 @@ import { UserModule, UserInfo } from 'src/app/Models/Common.model';
 import { FinalAccountsReportService } from 'src/app/services/final-accounts-report.service';
 
 @Component({
-  selector: 'app-final-accounts-report',
-  templateUrl: './final-accounts-report.component.html',
-  styleUrls: ['./final-accounts-report.component.css'],
+    selector: 'app-final-accounts-report',
+    templateUrl: './final-accounts-report.component.html',
+    styleUrls: ['./final-accounts-report.component.css'],
+    standalone: false
 })
 export class FinalAccountsReportComponent implements OnInit, OnDestroy {
   public inputHelpData: LoanReceivedReportInputHelp = new LoanReceivedReportInputHelp();

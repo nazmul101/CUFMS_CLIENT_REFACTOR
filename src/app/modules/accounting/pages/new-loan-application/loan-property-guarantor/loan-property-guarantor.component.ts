@@ -8,9 +8,10 @@ import { PropertyGuarantorDetailsModel } from '../../../models/loan-application.
 import { NewLoanApplicationService } from '../../../services/loan-application.service';
 
 @Component({
-  selector: 'app-loan-property-guarantor',
-  templateUrl: './loan-property-guarantor.component.html',
-  styleUrls: ['./loan-property-guarantor.component.css']
+    selector: 'app-loan-property-guarantor',
+    templateUrl: './loan-property-guarantor.component.html',
+    styleUrls: ['./loan-property-guarantor.component.css'],
+    standalone: false
 })
 export class LoanPropertyGuarantorComponent implements OnInit {
   @Output() callParentFunction:EventEmitter<any> = new EventEmitter<any>();

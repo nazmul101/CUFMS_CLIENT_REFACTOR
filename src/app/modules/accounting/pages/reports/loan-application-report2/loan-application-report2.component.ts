@@ -34,9 +34,10 @@ import { CSLoanApplicationReportService } from 'src/app/services/cs-loan-applica
 import { csLoanApplicationReportPageLoadModel } from '../../../models/cs-loan-application-report.model';
 
 @Component({
-  selector: 'app-loan-application-report2',
-  templateUrl: './loan-application-report2.component.html',
-  styleUrls: ['./loan-application-report2.component.css'],
+    selector: 'app-loan-application-report2',
+    templateUrl: './loan-application-report2.component.html',
+    styleUrls: ['./loan-application-report2.component.css'],
+    standalone: false
 })
 export class LoanApplicationReport2Component implements OnInit {
   public inputHelpData: LoanReceivedReportInputHelp =

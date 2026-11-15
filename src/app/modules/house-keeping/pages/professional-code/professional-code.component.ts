@@ -9,9 +9,10 @@ import { updateDescriptionBody } from './viewmodel/IprofessioncodeDescription';
 import { ProfessionalCode } from '../../../Models/HoseKeepingModel';
 import { ToastrService } from 'ngx-toastr';
 @Component({
-  selector: 'app-professional-code',
-  templateUrl: './professional-code.component.html',
-  styleUrls: ['./professional-code.component.css'],
+    selector: 'app-professional-code',
+    templateUrl: './professional-code.component.html',
+    styleUrls: ['./professional-code.component.css'],
+    standalone: false
 })
 export class ProfessionalCodeComponent implements OnInit {
   dataList: ProfessionalCode[] = [];

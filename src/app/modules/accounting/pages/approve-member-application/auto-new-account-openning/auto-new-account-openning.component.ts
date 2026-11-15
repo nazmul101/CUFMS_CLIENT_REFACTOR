@@ -29,9 +29,10 @@ import { AddNomineeComponent } from './add-nominee/add-nominee.component';
 import { AccountOpenService } from 'src/app/services/account-open.service';
 
 @Component({
-  selector: 'app-auto-new-account-openning',
-  templateUrl: './auto-new-account-openning.component.html',
-  styleUrls: ['./auto-new-account-openning.component.css'],
+    selector: 'app-auto-new-account-openning',
+    templateUrl: './auto-new-account-openning.component.html',
+    styleUrls: ['./auto-new-account-openning.component.css'],
+    standalone: false
 })
 export class AutoNewAccountOpenningComponent implements OnInit {
   module: string = '1';

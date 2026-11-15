@@ -7,9 +7,10 @@ import { MemberApprovedCode } from '../../../Models/HoseKeepingModel';
 import { HouseKeepingService } from '../../house-keeping.service';
 
 @Component({
-  selector: 'app-member-approved-note',
-  templateUrl: './member-approved-note.component.html',
-  styleUrls: ['./member-approved-note.component.css'],
+    selector: 'app-member-approved-note',
+    templateUrl: './member-approved-note.component.html',
+    styleUrls: ['./member-approved-note.component.css'],
+    standalone: false
 })
 export class MemberApprovedNoteComponent implements OnInit {
   dataList: MemberApprovedCode[] = [];

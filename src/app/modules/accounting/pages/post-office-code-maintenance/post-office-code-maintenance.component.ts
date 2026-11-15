@@ -6,9 +6,10 @@ import { first } from 'rxjs/operators';
 import { AccountingService } from '../../services/accounting.service';
 
 @Component({
-  selector: 'app-post-office-code-maintenance',
-  templateUrl: './post-office-code-maintenance.component.html',
-  styleUrls: ['./post-office-code-maintenance.component.css'],
+    selector: 'app-post-office-code-maintenance',
+    templateUrl: './post-office-code-maintenance.component.html',
+    styleUrls: ['./post-office-code-maintenance.component.css'],
+    standalone: false
 })
 export class PostOfficeCodeMaintenanceComponent implements OnInit {
   dataList = [];

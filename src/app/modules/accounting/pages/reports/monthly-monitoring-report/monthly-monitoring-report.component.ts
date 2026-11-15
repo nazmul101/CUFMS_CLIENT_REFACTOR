@@ -13,9 +13,10 @@ import { AccountingService } from '../../../services/accounting.service';
 import { MobileSmsService } from '../../../services/mobile-sms.service';
 
 @Component({
-  selector: 'app-monthly-monitoring-report',
-  templateUrl: './monthly-monitoring-report.component.html',
-  styleUrls: ['./monthly-monitoring-report.component.css']
+    selector: 'app-monthly-monitoring-report',
+    templateUrl: './monthly-monitoring-report.component.html',
+    styleUrls: ['./monthly-monitoring-report.component.css'],
+    standalone: false
 })
 export class MonthlyMonitoringReportComponent implements OnInit {
 

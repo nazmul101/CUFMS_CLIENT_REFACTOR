@@ -8,9 +8,10 @@ import { ParameterMaintenanceCustomerServiceDataTypeModel } from '../../../Model
 import { HouseKeepingService } from '../../house-keeping.service';
 
 @Component({
-  selector: 'app-parameter-maintenance-rebate-calculation',
-  templateUrl: './parameter-maintenance-rebate-calculation.component.html',
-  styleUrls: ['./parameter-maintenance-rebate-calculation.component.css'],
+    selector: 'app-parameter-maintenance-rebate-calculation',
+    templateUrl: './parameter-maintenance-rebate-calculation.component.html',
+    styleUrls: ['./parameter-maintenance-rebate-calculation.component.css'],
+    standalone: false
 })
 export class ParameterMaintenanceRebateCalculationComponent implements OnInit {
   AccountTypeData: ParameterMaintenanceCustomerServiceDataTypeModel[] = [];

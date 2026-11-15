@@ -35,9 +35,10 @@ import { Router } from '@angular/router';
 import { SystemSetupService } from 'src/app/modules/house-keeping/services/system-setup.service';
 import { IAutoVoucherModel } from 'src/app/modules/house-keeping/models/system-setup-model';
 @Component({
-  selector: 'app-cash-deposit',
-  templateUrl: './cash-deposit.component.html',
-  styleUrls: ['./cash-deposit.component.css'],
+    selector: 'app-cash-deposit',
+    templateUrl: './cash-deposit.component.html',
+    styleUrls: ['./cash-deposit.component.css'],
+    standalone: false
 })
 export class CashDepositComponent implements OnInit, OnDestroy {
   module: string = '1';

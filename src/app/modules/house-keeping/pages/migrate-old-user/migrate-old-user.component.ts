@@ -7,9 +7,10 @@ import { first } from 'rxjs/operators';
 import { HouseKeepingService } from '../../house-keeping.service';
 
 @Component({
-  selector: 'app-migrate-old-user',
-  templateUrl: './migrate-old-user.component.html',
-  styleUrls: ['./migrate-old-user.component.css']
+    selector: 'app-migrate-old-user',
+    templateUrl: './migrate-old-user.component.html',
+    styleUrls: ['./migrate-old-user.component.css'],
+    standalone: false
 })
 export class MigrateOldUserComponent implements OnInit,OnDestroy {
   private destroy$: Subject<void> = new Subject<void>();

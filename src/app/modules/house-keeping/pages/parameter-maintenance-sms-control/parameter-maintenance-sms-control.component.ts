@@ -9,9 +9,10 @@ import { SMSControlGridModel } from '../../../Models/HoseKeepingModel';
 import { HouseKeepingService } from '../../house-keeping.service';
 
 @Component({
-  selector: 'app-parameter-maintenance-sms-control',
-  templateUrl: './parameter-maintenance-sms-control.component.html',
-  styleUrls: ['./parameter-maintenance-sms-control.component.css'],
+    selector: 'app-parameter-maintenance-sms-control',
+    templateUrl: './parameter-maintenance-sms-control.component.html',
+    styleUrls: ['./parameter-maintenance-sms-control.component.css'],
+    standalone: false
 })
 export class ParameterMaintenanceSmsControlComponent implements OnInit {
   dataList: SMSControlGridModel[] = [];

@@ -20,9 +20,10 @@ import {
 import { YearClosingProcessService } from '../../../services/year-closing-process.service';
 
 @Component({
-  selector: 'app-share-protection-process',
-  templateUrl: './share-protection-process.component.html',
-  styleUrls: ['./share-protection-process.component.css'],
+    selector: 'app-share-protection-process',
+    templateUrl: './share-protection-process.component.html',
+    styleUrls: ['./share-protection-process.component.css'],
+    standalone: false
 })
 export class ShareProtectionProcessComponent implements OnInit, OnDestroy {
   public accountTypeList: IdDescription[] = [];

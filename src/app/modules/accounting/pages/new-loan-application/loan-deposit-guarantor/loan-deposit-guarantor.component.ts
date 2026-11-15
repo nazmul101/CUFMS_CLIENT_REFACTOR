@@ -13,9 +13,10 @@ import {
 } from '../../../models/loan-application.model';
 
 @Component({
-  selector: 'app-loan-deposit-guarantor',
-  templateUrl: './loan-deposit-guarantor.component.html',
-  styleUrls: ['./loan-deposit-guarantor.component.css'],
+    selector: 'app-loan-deposit-guarantor',
+    templateUrl: './loan-deposit-guarantor.component.html',
+    styleUrls: ['./loan-deposit-guarantor.component.css'],
+    standalone: false
 })
 export class LoanDepositGuarantorComponent implements OnInit {
   @Output() callParentFunction: EventEmitter<any> = new EventEmitter<any>();

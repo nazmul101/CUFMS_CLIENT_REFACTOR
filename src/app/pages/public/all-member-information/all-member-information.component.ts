@@ -15,9 +15,10 @@ import { AllMemInfoModel } from 'src/app/modules/accounting/models/member-applic
 import { AllMemberInformationService } from 'src/app/services/all-member-information.service';
 
 @Component({
-  selector: 'app-all-member-information',
-  templateUrl: './all-member-information.component.html',
-  styleUrls: ['./all-member-information.component.css'],
+    selector: 'app-all-member-information',
+    templateUrl: './all-member-information.component.html',
+    styleUrls: ['./all-member-information.component.css'],
+    standalone: false
 })
 export class AllMemberInformationComponent implements OnInit {
   dataList: AllMemInfoModel[] = [];

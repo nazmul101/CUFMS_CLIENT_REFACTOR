@@ -29,9 +29,10 @@ import { LoanApproveAndRejectReportService } from 'src/app/services/loan-approve
 import { LoanApproveAndRejectReportPageLoadModel } from '../../../models/loan-approve-and-reject-report.model';
 
 @Component({
-  selector: 'app-loan-approved-and-rejected-report',
-  templateUrl: './loan-approved-and-rejected-report.component.html',
-  styleUrls: ['./loan-approved-and-rejected-report.component.css'],
+    selector: 'app-loan-approved-and-rejected-report',
+    templateUrl: './loan-approved-and-rejected-report.component.html',
+    styleUrls: ['./loan-approved-and-rejected-report.component.css'],
+    standalone: false
 })
 export class LoanApprovedAndRejectedReportComponent implements OnInit {
   public inputHelpData: LoanReceivedReportInputHelp = new LoanReceivedReportInputHelp();

@@ -6,9 +6,10 @@ import { first } from 'rxjs/operators';
 import { AccountingService } from '../../services/accounting.service';
 
 @Component({
-  selector: 'app-member-card-authorization',
-  templateUrl: './member-card-authorization.component.html',
-  styleUrls: ['./member-card-authorization.component.css'],
+    selector: 'app-member-card-authorization',
+    templateUrl: './member-card-authorization.component.html',
+    styleUrls: ['./member-card-authorization.component.css'],
+    standalone: false
 })
 export class MemberCardAuthorizationComponent implements OnInit {
   MemberCardForm: UntypedFormGroup;

@@ -24,9 +24,10 @@ import { environment } from 'src/environments/environment';
 import { MutualAidServiceReportPageLoadModel } from '../../../models/mutual-aid-service-report.model';
 
 @Component({
-  selector: 'app-detail-list-report',
-  templateUrl: './detail-list-report.component.html',
-  styleUrls: ['./detail-list-report.component.css'],
+    selector: 'app-detail-list-report',
+    templateUrl: './detail-list-report.component.html',
+    styleUrls: ['./detail-list-report.component.css'],
+    standalone: false
 })
 export class DetailListReportComponent implements OnInit {
   public inputHelpData: LoanReceivedReportInputHelp = new LoanReceivedReportInputHelp();

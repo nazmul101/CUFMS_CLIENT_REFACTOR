@@ -7,9 +7,10 @@ import { SectionCode } from '../../../Models/HoseKeepingModel';
 import { HouseKeepingService } from '../../house-keeping.service';
 
 @Component({
-  selector: 'app-section-code',
-  templateUrl: './section-code.component.html',
-  styleUrls: ['./section-code.component.css'],
+    selector: 'app-section-code',
+    templateUrl: './section-code.component.html',
+    styleUrls: ['./section-code.component.css'],
+    standalone: false
 })
 export class SectionCodeComponent implements OnInit {
   dataList: SectionCode[] = [];

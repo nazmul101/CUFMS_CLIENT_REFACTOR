@@ -18,9 +18,10 @@ import { environment } from 'src/environments/environment';
 import { AutoAnniversaryService } from 'src/app/services/auto-anniversary.service';
 
 @Component({
-  selector: 'app-auto-anniversary-processing',
-  templateUrl: './auto-anniversary-processing.component.html',
-  styleUrls: ['./auto-anniversary-processing.component.css'],
+    selector: 'app-auto-anniversary-processing',
+    templateUrl: './auto-anniversary-processing.component.html',
+    styleUrls: ['./auto-anniversary-processing.component.css'],
+    standalone: false
 })
 export class AutoAnniversaryProcessingComponent implements OnInit {
   private destroy$: Subject<void> = new Subject<void>();

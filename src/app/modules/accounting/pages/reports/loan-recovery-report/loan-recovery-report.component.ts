@@ -36,9 +36,10 @@ import {
 } from '@angular/router';
 
 @Component({
-  selector: 'app-loan-recovery-report',
-  templateUrl: './loan-recovery-report.component.html',
-  styleUrls: ['./loan-recovery-report.component.css'],
+    selector: 'app-loan-recovery-report',
+    templateUrl: './loan-recovery-report.component.html',
+    styleUrls: ['./loan-recovery-report.component.css'],
+    standalone: false
 })
 export class LoanRecoveryReportComponent implements OnInit {
   public inputHelpData: LoanReceivedReportInputHelp = new LoanReceivedReportInputHelp();

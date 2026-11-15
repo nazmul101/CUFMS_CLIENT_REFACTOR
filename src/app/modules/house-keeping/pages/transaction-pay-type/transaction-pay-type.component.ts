@@ -8,9 +8,10 @@ import { AccountTypeClassModel, TransactionPayTypeMaintenanceModel } from '../..
 import { first } from 'rxjs/operators';
 
 @Component({
-  selector: 'app-transaction-pay-type',
-  templateUrl: './transaction-pay-type.component.html',
-  styleUrls: ['./transaction-pay-type.component.css']
+    selector: 'app-transaction-pay-type',
+    templateUrl: './transaction-pay-type.component.html',
+    styleUrls: ['./transaction-pay-type.component.css'],
+    standalone: false
 })
 
 export class TransactionPayTypeComponent implements OnInit {

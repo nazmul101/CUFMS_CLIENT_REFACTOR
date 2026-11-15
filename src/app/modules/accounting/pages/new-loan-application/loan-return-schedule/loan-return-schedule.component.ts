@@ -35,9 +35,10 @@ import { MemberDetailsCode } from 'src/app/interfaces/loan-info-report';
 import { UserModule, UserInfo } from 'src/app/Models/Common.model';
 
 @Component({
-  selector: 'app-loan-return-schedule',
-  templateUrl: './loan-return-schedule.component.html',
-  styleUrls: ['./loan-return-schedule.component.css'],
+    selector: 'app-loan-return-schedule',
+    templateUrl: './loan-return-schedule.component.html',
+    styleUrls: ['./loan-return-schedule.component.css'],
+    standalone: false
 })
 export class LoanReturnScheduleComponent implements OnInit {
   module: string = '1';

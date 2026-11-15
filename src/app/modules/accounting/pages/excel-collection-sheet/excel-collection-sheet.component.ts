@@ -13,9 +13,10 @@ import { takeUntil } from 'rxjs/operators';
 import { SelectListFilter } from 'src/app/filters/select-list-filter';
 
 @Component({
-  selector: 'app-excel-collection-sheet',
-  templateUrl: './excel-collection-sheet.component.html',
-  styleUrls: ['./excel-collection-sheet.component.css'],
+    selector: 'app-excel-collection-sheet',
+    templateUrl: './excel-collection-sheet.component.html',
+    styleUrls: ['./excel-collection-sheet.component.css'],
+    standalone: false
 })
 export class ExcelCollectionSheetComponent implements OnInit, OnDestroy {
   dataList: ExcelSheetCollectionDataModel[] = [];

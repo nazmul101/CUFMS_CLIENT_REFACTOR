@@ -11,9 +11,10 @@ import { HouseKeepingService } from '../../house-keeping.service';
 import { cashCollection } from '../../models/holiday-setup-model';
 
 @Component({
-  selector: 'app-others-a-c-cash-collection-report-control',
-  templateUrl: './others-a-c-cash-collection-report-control.component.html',
-  styleUrls: ['./others-a-c-cash-collection-report-control.component.css'],
+    selector: 'app-others-a-c-cash-collection-report-control',
+    templateUrl: './others-a-c-cash-collection-report-control.component.html',
+    styleUrls: ['./others-a-c-cash-collection-report-control.component.css'],
+    standalone: false
 })
 export class OthersACCashCollectionReportControlComponent implements OnInit {
   dataList = [];

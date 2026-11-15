@@ -22,9 +22,10 @@ import { DatePipe } from '@angular/common';
 import { IdDescription } from 'src/app/interfaces/id-description';
 
 @Component({
-  selector: 'app-estimated-maturity-int-report',
-  templateUrl: './estimated-maturity-int-report.component.html',
-  styleUrls: ['./estimated-maturity-int-report.component.css'],
+    selector: 'app-estimated-maturity-int-report',
+    templateUrl: './estimated-maturity-int-report.component.html',
+    styleUrls: ['./estimated-maturity-int-report.component.css'],
+    standalone: false
 })
 export class EstimatedMaturityIntReportComponent implements OnInit, OnDestroy {
   module: string = '1';

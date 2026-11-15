@@ -9,9 +9,10 @@ import { LoanApproveCode } from '../../../Models/HoseKeepingModel';
 import { ToastrService } from 'ngx-toastr';
 
 @Component({
-  selector: 'app-loan-approved-note',
-  templateUrl: './loan-approved-note.component.html',
-  styleUrls: ['./loan-approved-note.component.css'],
+    selector: 'app-loan-approved-note',
+    templateUrl: './loan-approved-note.component.html',
+    styleUrls: ['./loan-approved-note.component.css'],
+    standalone: false
 })
 export class LoanApprovedNoteComponent implements OnInit {
   dataList: LoanApproveCode[] = [];

@@ -7,9 +7,10 @@ import { first } from 'rxjs/operators';
 import { YearEndService } from '../../services/year-end.service';
 
 @Component({
-  selector: 'app-year-end-reverse-transaction',
-  templateUrl: './year-end-reverse-transaction.component.html',
-  styleUrls: ['./year-end-reverse-transaction.component.css'],
+    selector: 'app-year-end-reverse-transaction',
+    templateUrl: './year-end-reverse-transaction.component.html',
+    styleUrls: ['./year-end-reverse-transaction.component.css'],
+    standalone: false
 })
 export class YearEndReverseTransactionComponent implements OnInit {
   YEReverseTrnForm: UntypedFormGroup;

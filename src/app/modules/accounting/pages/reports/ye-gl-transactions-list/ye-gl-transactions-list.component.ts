@@ -22,9 +22,10 @@ import { Router } from '@angular/router';
 import { GLYearTransactionListReportService } from 'src/app/services/gl-year-transaction.service';
 
 @Component({
-  selector: 'app-ye-gl-transactions-list',
-  templateUrl: './ye-gl-transactions-list.component.html',
-  styleUrls: ['./ye-gl-transactions-list.component.css'],
+    selector: 'app-ye-gl-transactions-list',
+    templateUrl: './ye-gl-transactions-list.component.html',
+    styleUrls: ['./ye-gl-transactions-list.component.css'],
+    standalone: false
 })
 export class YeGlTransactionsListComponent implements OnInit {
   public inputHelpData: LoanReceivedReportInputHelp =

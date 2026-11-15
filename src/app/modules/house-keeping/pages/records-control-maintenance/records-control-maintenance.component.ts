@@ -5,9 +5,10 @@ import { first } from 'rxjs/operators';
 import { HouseKeepingService } from '../../house-keeping.service';
 
 @Component({
-  selector: 'app-records-control-maintenance',
-  templateUrl: './records-control-maintenance.component.html',
-  styleUrls: ['./records-control-maintenance.component.css'],
+    selector: 'app-records-control-maintenance',
+    templateUrl: './records-control-maintenance.component.html',
+    styleUrls: ['./records-control-maintenance.component.css'],
+    standalone: false
 })
 export class RecordsControlMaintenanceComponent implements OnInit {
   glcashcodelist = [];

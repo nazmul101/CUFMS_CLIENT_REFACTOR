@@ -30,9 +30,10 @@ import { InoperativeOperativeReportService } from 'src/app/services/inoperative-
 import { InoperativeOperativeReportPageLoadModel } from '../../../models/inoperative-operative-report.model';
 
 @Component({
-  selector: 'app-inoperative-operative-account-report',
-  templateUrl: './inoperative-operative-account-report.component.html',
-  styleUrls: ['./inoperative-operative-account-report.component.css'],
+    selector: 'app-inoperative-operative-account-report',
+    templateUrl: './inoperative-operative-account-report.component.html',
+    styleUrls: ['./inoperative-operative-account-report.component.css'],
+    standalone: false
 })
 export class InoperativeOperativeAccountReportComponent implements OnInit {
   public inputHelpData: LoanReceivedReportInputHelp =

@@ -29,9 +29,10 @@ import {
 import { UserModule, UserInfo } from 'src/app/Models/Common.model';
 
 @Component({
-  selector: 'app-member-personnal-ledger-detail-report',
-  templateUrl: './member-personnal-ledger-detail-report.component.html',
-  styleUrls: ['./member-personnal-ledger-detail-report.component.css'],
+    selector: 'app-member-personnal-ledger-detail-report',
+    templateUrl: './member-personnal-ledger-detail-report.component.html',
+    styleUrls: ['./member-personnal-ledger-detail-report.component.css'],
+    standalone: false
 })
 export class MemberPersonnalLedgerDetailReportComponent
   implements OnInit, OnDestroy {

@@ -7,9 +7,10 @@ import { AccountingService } from '../../services/accounting.service';
 import { ToastrService } from 'ngx-toastr';
 
 @Component({
-  selector: 'app-booth-gl-code-control-maintenance',
-  templateUrl: './booth-gl-code-control-maintenance.component.html',
-  styleUrls: ['./booth-gl-code-control-maintenance.component.css'],
+    selector: 'app-booth-gl-code-control-maintenance',
+    templateUrl: './booth-gl-code-control-maintenance.component.html',
+    styleUrls: ['./booth-gl-code-control-maintenance.component.css'],
+    standalone: false
 })
 export class BoothGlCodeControlMaintenanceComponent implements OnInit {
   boothGlCodeForm: UntypedFormGroup;

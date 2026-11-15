@@ -41,9 +41,10 @@ import { MemberImageInfoReportService } from 'src/app/services/member-image-info
 import { MemberImageInfoReportPageLoadModel } from '../../../models/member-image-info-report.model';
 
 @Component({
-  selector: 'app-member-image-information-report',
-  templateUrl: './member-image-information-report.component.html',
-  styleUrls: ['./member-image-information-report.component.css'],
+    selector: 'app-member-image-information-report',
+    templateUrl: './member-image-information-report.component.html',
+    styleUrls: ['./member-image-information-report.component.css'],
+    standalone: false
 })
 export class MemberImageInformationReportComponent implements OnInit {
   public inputHelpData: LoanReceivedReportInputHelp = new LoanReceivedReportInputHelp();

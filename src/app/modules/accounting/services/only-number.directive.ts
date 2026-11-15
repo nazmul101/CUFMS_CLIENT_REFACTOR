@@ -1,7 +1,8 @@
 import { Directive, HostListener, Input, ElementRef } from '@angular/core';
 
 @Directive({
-  selector: '[appOnlyNumber]',
+    selector: '[appOnlyNumber]',
+    standalone: false
 })
 export class OnlyNumberDirective {
   private regex: RegExp = new RegExp(/^[0-9,.,v,V]*$/);

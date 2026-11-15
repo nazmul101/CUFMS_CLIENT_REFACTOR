@@ -8,9 +8,10 @@ import { BudgetInputLoadModel } from '../../models/accounting-input-budget.model
 import { BudgetParameterService } from '../../services/accounting module/budget-parameter.service';
 
 @Component({
-  selector: 'app-budget-parameter-maintenance',
-  templateUrl: './budget-parameter-maintenance.component.html',
-  styleUrls: ['./budget-parameter-maintenance.component.css'],
+    selector: 'app-budget-parameter-maintenance',
+    templateUrl: './budget-parameter-maintenance.component.html',
+    styleUrls: ['./budget-parameter-maintenance.component.css'],
+    standalone: false
 })
 export class BudgetParameterMaintenanceComponent implements OnInit {
   loadData: BudgetInputLoadModel = new BudgetInputLoadModel();

@@ -22,9 +22,10 @@ import { AccountOpenService } from 'src/app/services/account-open.service';
 import { MemberApplicationService } from 'src/app/services/member-application.service';
 
 @Component({
-  selector: 'app-add-nominee',
-  templateUrl: './add-nominee.component.html',
-  styleUrls: ['./add-nominee.component.css'],
+    selector: 'app-add-nominee',
+    templateUrl: './add-nominee.component.html',
+    styleUrls: ['./add-nominee.component.css'],
+    standalone: false
 })
 export class AddNomineeComponent implements OnInit {
   public inputHelpData: MemberApplicationInputHelp =

@@ -20,9 +20,10 @@ import { LoanInfoReportService } from 'src/app/services/loan-info-report.service
 import { MemberDetailsCode } from 'src/app/interfaces/loan-info-report';
 
 @Component({
-  selector: 'app-provision-balance-report',
-  templateUrl: './provision-balance-report.component.html',
-  styleUrls: ['./provision-balance-report.component.css'],
+    selector: 'app-provision-balance-report',
+    templateUrl: './provision-balance-report.component.html',
+    styleUrls: ['./provision-balance-report.component.css'],
+    standalone: false
 })
 export class ProvisionBalanceReportComponent implements OnInit, OnDestroy {
   public inputHelpData: LoanReceivedReportInputHelp = new LoanReceivedReportInputHelp();

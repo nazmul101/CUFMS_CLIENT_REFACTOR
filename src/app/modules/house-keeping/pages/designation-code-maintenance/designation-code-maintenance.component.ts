@@ -7,9 +7,10 @@ import { DesignationCode } from 'src/app/modules/Models/HoseKeepingModel';
 import { HouseKeepingService } from '../../house-keeping.service';
 
 @Component({
-  selector: 'app-designation-code-maintenance',
-  templateUrl: './designation-code-maintenance.component.html',
-  styleUrls: ['./designation-code-maintenance.component.css'],
+    selector: 'app-designation-code-maintenance',
+    templateUrl: './designation-code-maintenance.component.html',
+    styleUrls: ['./designation-code-maintenance.component.css'],
+    standalone: false
 })
 export class DesignationCodeMaintenanceComponent implements OnInit {
   dataList: DesignationCode[] = [];

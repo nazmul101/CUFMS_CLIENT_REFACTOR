@@ -31,9 +31,10 @@ import {
 import { CashCollectionReportByAccService } from 'src/app/services/cash-collection-report-by-acc.service';
 
 @Component({
-  selector: 'app-cash-collection-report-by-a-c-type',
-  templateUrl: './cash-collection-report-by-a-c-type.component.html',
-  styleUrls: ['./cash-collection-report-by-a-c-type.component.css'],
+    selector: 'app-cash-collection-report-by-a-c-type',
+    templateUrl: './cash-collection-report-by-a-c-type.component.html',
+    styleUrls: ['./cash-collection-report-by-a-c-type.component.css'],
+    standalone: false
 })
 export class CashCollectionReportByACTypeComponent
   implements OnInit, OnDestroy {

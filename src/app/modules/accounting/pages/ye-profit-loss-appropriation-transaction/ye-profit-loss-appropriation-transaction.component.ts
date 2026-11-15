@@ -15,9 +15,10 @@ import { environment } from 'src/environments/environment';
 import { YearEndService } from '../../services/year-end.service';
 
 @Component({
-  selector: 'app-ye-profit-loss-appropriation-transaction',
-  templateUrl: './ye-profit-loss-appropriation-transaction.component.html',
-  styleUrls: ['./ye-profit-loss-appropriation-transaction.component.css'],
+    selector: 'app-ye-profit-loss-appropriation-transaction',
+    templateUrl: './ye-profit-loss-appropriation-transaction.component.html',
+    styleUrls: ['./ye-profit-loss-appropriation-transaction.component.css'],
+    standalone: false
 })
 export class YeProfitLossAppropriationTransactionComponent implements OnInit {
   DataList: any[] = [];

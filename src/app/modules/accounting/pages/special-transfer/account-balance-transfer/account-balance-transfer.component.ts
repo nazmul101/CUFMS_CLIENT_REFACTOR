@@ -27,9 +27,10 @@ import { environment } from 'src/environments/environment';
 import { CashDepositService } from 'src/app/services/cash-deposit.service';
 
 @Component({
-  selector: 'app-account-balance-transfer',
-  templateUrl: './account-balance-transfer.component.html',
-  styleUrls: ['./account-balance-transfer.component.css'],
+    selector: 'app-account-balance-transfer',
+    templateUrl: './account-balance-transfer.component.html',
+    styleUrls: ['./account-balance-transfer.component.css'],
+    standalone: false
 })
 export class AccountBalanceTransferComponent implements OnInit, OnDestroy {
   public accountTypeList: IdDescription[] = [];

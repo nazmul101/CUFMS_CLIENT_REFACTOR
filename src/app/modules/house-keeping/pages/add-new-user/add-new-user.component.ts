@@ -6,9 +6,10 @@ import { first } from 'rxjs/operators';
 import { HouseKeepingService } from '../../house-keeping.service';
 
 @Component({
-  selector: 'app-add-new-user',
-  templateUrl: './add-new-user.component.html',
-  styleUrls: ['./add-new-user.component.css'],
+    selector: 'app-add-new-user',
+    templateUrl: './add-new-user.component.html',
+    styleUrls: ['./add-new-user.component.css'],
+    standalone: false
 })
 export class AddNewUserComponent implements OnInit {
   dataList = [];

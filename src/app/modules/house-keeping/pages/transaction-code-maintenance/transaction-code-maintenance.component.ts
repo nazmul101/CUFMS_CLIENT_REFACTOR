@@ -8,9 +8,10 @@ import { ToastrService } from 'ngx-toastr';
 import { TransactionCode, AccType } from '../../../Models/HoseKeepingModel';
 
 @Component({
-  selector: 'app-transaction-code-maintenance',
-  templateUrl: './transaction-code-maintenance.component.html',
-  styleUrls: ['./transaction-code-maintenance.component.css'],
+    selector: 'app-transaction-code-maintenance',
+    templateUrl: './transaction-code-maintenance.component.html',
+    styleUrls: ['./transaction-code-maintenance.component.css'],
+    standalone: false
 })
 export class TransactionCodeMaintenanceComponent implements OnInit {
   dataList: TransactionCode[] = [];

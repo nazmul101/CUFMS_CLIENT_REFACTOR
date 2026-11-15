@@ -9,9 +9,10 @@ import { AccountStatusCode } from '../../../Models/HoseKeepingModel';
 import { ToastrService } from 'ngx-toastr';
 
 @Component({
-  selector: 'app-account-status',
-  templateUrl: './account-status.component.html',
-  styleUrls: ['./account-status.component.css'],
+    selector: 'app-account-status',
+    templateUrl: './account-status.component.html',
+    styleUrls: ['./account-status.component.css'],
+    standalone: false
 })
 export class AccountStatusComponent implements OnInit {
   dataList: AccountStatusCode[] = [];

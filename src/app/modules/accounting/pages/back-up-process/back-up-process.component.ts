@@ -12,9 +12,10 @@ import * as UserSelectors from '../../../../selector/user.selectors';
 import { ApplicationCommonService } from 'src/app/services/application-common.service';
 
 @Component({
-  selector: 'app-back-up-process',
-  templateUrl: './back-up-process.component.html',
-  styleUrls: ['./back-up-process.component.css'],
+    selector: 'app-back-up-process',
+    templateUrl: './back-up-process.component.html',
+    styleUrls: ['./back-up-process.component.css'],
+    standalone: false
 })
 export class BackUpProcessComponent implements OnInit {
   BackUpProcessForm: UntypedFormGroup;

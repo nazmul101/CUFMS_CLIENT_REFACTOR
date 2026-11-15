@@ -5,9 +5,10 @@ import { first } from 'rxjs/operators';
 import { MemberTransferService } from '../../../services/member-transfer.service';
 
 @Component({
-  selector: 'app-member-transfer',
-  templateUrl: './member-transfer.component.html',
-  styleUrls: ['./member-transfer.component.css']
+    selector: 'app-member-transfer',
+    templateUrl: './member-transfer.component.html',
+    styleUrls: ['./member-transfer.component.css'],
+    standalone: false
 })
 export class MemberTransferComponent implements OnInit {
 

@@ -24,9 +24,10 @@ import { MemberDetailsCode } from 'src/app/interfaces/loan-info-report';
 import { UserModule, UserInfo } from 'src/app/Models/Common.model';
 
 @Component({
-  selector: 'app-cs-voucher-wise-transaction-report',
-  templateUrl: './cs-voucher-wise-transaction-report.component.html',
-  styleUrls: ['./cs-voucher-wise-transaction-report.component.css'],
+    selector: 'app-cs-voucher-wise-transaction-report',
+    templateUrl: './cs-voucher-wise-transaction-report.component.html',
+    styleUrls: ['./cs-voucher-wise-transaction-report.component.css'],
+    standalone: false
 })
 export class CsVoucherWiseTransactionReportComponent
   implements OnInit, OnDestroy {

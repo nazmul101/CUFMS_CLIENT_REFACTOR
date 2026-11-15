@@ -20,9 +20,10 @@ import { LoanInfoReportService } from 'src/app/services/loan-info-report.service
 import { MemberDetailsCode } from 'src/app/interfaces/loan-info-report';
 
 @Component({
-  selector: 'app-member-relation-information-report',
-  templateUrl: './member-relation-information-report.component.html',
-  styleUrls: ['./member-relation-information-report.component.css'],
+    selector: 'app-member-relation-information-report',
+    templateUrl: './member-relation-information-report.component.html',
+    styleUrls: ['./member-relation-information-report.component.css'],
+    standalone: false
 })
 export class MemberRelationInformationReportComponent
   implements OnInit, OnDestroy {

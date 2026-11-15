@@ -16,9 +16,10 @@ import { Subject } from 'rxjs';
 import { getCommonData } from 'src/app/selector/user.selectors';
 
 @Component({
-  selector: 'app-auto-instruction-deposit-process',
-  templateUrl: './auto-instruction-deposit-process.component.html',
-  styleUrls: ['./auto-instruction-deposit-process.component.css'],
+    selector: 'app-auto-instruction-deposit-process',
+    templateUrl: './auto-instruction-deposit-process.component.html',
+    styleUrls: ['./auto-instruction-deposit-process.component.css'],
+    standalone: false
 })
 export class AutoInstructionDepositProcessComponent implements OnInit {
   AutoInstructionDepositProcessForm: UntypedFormGroup;

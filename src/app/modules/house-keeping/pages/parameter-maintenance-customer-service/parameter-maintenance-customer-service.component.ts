@@ -17,9 +17,10 @@ import { SlabMaintainDepositAndSchemeComponent } from '../slab-maintain/slab-mai
 import { SlabMaintainLoanComponent } from '../slab-maintain/slab-maintain-loan/slab-maintain-loan.component';
 
 @Component({
-  selector: 'app-parameter-maintenance-customer-service',
-  templateUrl: './parameter-maintenance-customer-service.component.html',
-  styleUrls: ['./parameter-maintenance-customer-service.component.css'],
+    selector: 'app-parameter-maintenance-customer-service',
+    templateUrl: './parameter-maintenance-customer-service.component.html',
+    styleUrls: ['./parameter-maintenance-customer-service.component.css'],
+    standalone: false
 })
 export class ParameterMaintenanceCustomerServiceComponent implements OnInit {
   dataList: ParameterMaintenanceCustomerServiceDataTypeModel[] = [];

@@ -32,9 +32,10 @@ import {
 } from '../../models/deposit-query.model';
 
 @Component({
-  selector: 'app-member-deposit-query',
-  templateUrl: './member-deposit-query.component.html',
-  styleUrls: ['./member-deposit-query.component.css'],
+    selector: 'app-member-deposit-query',
+    templateUrl: './member-deposit-query.component.html',
+    styleUrls: ['./member-deposit-query.component.css'],
+    standalone: false
 })
 export class MemberDepositQueryComponent implements OnInit, OnDestroy {
   depositQueryForm: UntypedFormGroup;

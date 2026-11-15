@@ -9,9 +9,10 @@ import { formatDate } from '@angular/common';
 import { MemberStatusModel } from '../../models/member-application.model';
 
 @Component({
-  selector: 'app-member-status-change',
-  templateUrl: './member-status-change.component.html',
-  styleUrls: ['./member-status-change.component.css'],
+    selector: 'app-member-status-change',
+    templateUrl: './member-status-change.component.html',
+    styleUrls: ['./member-status-change.component.css'],
+    standalone: false
 })
 export class MemberStatusChangeComponent implements OnInit {
   MemberStatusChangeForm: UntypedFormGroup;

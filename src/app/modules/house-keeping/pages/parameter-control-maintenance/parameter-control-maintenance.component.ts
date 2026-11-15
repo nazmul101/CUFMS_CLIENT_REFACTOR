@@ -6,9 +6,10 @@ import { first } from 'rxjs/operators';
 import { HouseKeepingService } from '../../house-keeping.service';
 
 @Component({
-  selector: 'app-parameter-control-maintenance',
-  templateUrl: './parameter-control-maintenance.component.html',
-  styleUrls: ['./parameter-control-maintenance.component.css'],
+    selector: 'app-parameter-control-maintenance',
+    templateUrl: './parameter-control-maintenance.component.html',
+    styleUrls: ['./parameter-control-maintenance.component.css'],
+    standalone: false
 })
 export class ParameterControlMaintenanceComponent implements OnInit {
   PerameterControlForm: UntypedFormGroup;

@@ -5,9 +5,10 @@ import { first } from 'rxjs/operators';
 import { HouseKeepingService } from '../../house-keeping.service';
 
 @Component({
-  selector: 'app-cash-report-control-by-a-c-type',
-  templateUrl: './cash-report-control-by-a-c-type.component.html',
-  styleUrls: ['./cash-report-control-by-a-c-type.component.css'],
+    selector: 'app-cash-report-control-by-a-c-type',
+    templateUrl: './cash-report-control-by-a-c-type.component.html',
+    styleUrls: ['./cash-report-control-by-a-c-type.component.css'],
+    standalone: false
 })
 export class CashReportControlByACTypeComponent implements OnInit {
   CashReportControlForm: UntypedFormGroup;

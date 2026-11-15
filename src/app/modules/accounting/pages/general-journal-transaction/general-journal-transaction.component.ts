@@ -32,9 +32,10 @@ import { Subject } from 'rxjs';
 import { YeGeneralJournalTransactionService } from 'src/app/services/ye-general-journal-transaction.service';
 
 @Component({
-  selector: 'app-general-journal-transaction',
-  templateUrl: './general-journal-transaction.component.html',
-  styleUrls: ['./general-journal-transaction.component.css'],
+    selector: 'app-general-journal-transaction',
+    templateUrl: './general-journal-transaction.component.html',
+    styleUrls: ['./general-journal-transaction.component.css'],
+    standalone: false
 })
 export class GeneralJournalTransactionComponent implements OnInit {
   module: string = '1';

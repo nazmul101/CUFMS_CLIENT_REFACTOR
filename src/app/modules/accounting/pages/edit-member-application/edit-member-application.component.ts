@@ -18,9 +18,10 @@ import { Store, select } from '@ngrx/store';
 import { getCommonData } from 'src/app/selector/user.selectors';
 import { ActivatedRoute, ActivatedRouteSnapshot } from '@angular/router';
 @Component({
-  selector: 'app-edit-member-application',
-  templateUrl: './edit-member-application.component.html',
-  styleUrls: ['./edit-member-application.component.css'],
+    selector: 'app-edit-member-application',
+    templateUrl: './edit-member-application.component.html',
+    styleUrls: ['./edit-member-application.component.css'],
+    standalone: false
 })
 export class EditMemberApplicationComponent implements OnInit, OnDestroy {
   private destroy$: Subject<void> = new Subject<void>();

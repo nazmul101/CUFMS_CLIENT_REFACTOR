@@ -10,9 +10,10 @@ import { ParameterMainGLedgerInputHelp } from 'src/app/interfaces/parameter-main
 import { ParameterMainGLedgerService } from 'src/app/services/parameter-maintenance-gledger.service';
 
 @Component({
-  selector: 'app-parameter-maintenance-gledger',
-  templateUrl: './parameter-maintenance-gledger.component.html',
-  styleUrls: ['./parameter-maintenance-gledger.component.css'],
+    selector: 'app-parameter-maintenance-gledger',
+    templateUrl: './parameter-maintenance-gledger.component.html',
+    styleUrls: ['./parameter-maintenance-gledger.component.css'],
+    standalone: false
 })
 export class ParameterMaintenanceGledgerComponent implements OnInit {
   private destroy$: Subject<void> = new Subject<void>();

@@ -19,9 +19,10 @@ import { ReportCommonService } from 'src/app/services/report-common.service';
 import { environment } from 'src/environments/environment';
 
 @Component({
-  selector: 'app-account-to-account-balance-transfer',
-  templateUrl: './account-to-account-balance-transfer.component.html',
-  styleUrls: ['./account-to-account-balance-transfer.component.css'],
+    selector: 'app-account-to-account-balance-transfer',
+    templateUrl: './account-to-account-balance-transfer.component.html',
+    styleUrls: ['./account-to-account-balance-transfer.component.css'],
+    standalone: false
 })
 export class AccountToAccountBalanceTransferComponent implements OnInit {
   AccountBalanceTransfer: UntypedFormGroup;

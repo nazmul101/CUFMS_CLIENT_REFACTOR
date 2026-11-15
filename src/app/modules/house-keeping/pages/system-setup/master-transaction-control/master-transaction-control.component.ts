@@ -15,9 +15,10 @@ import { ITransactionControl } from '../../../models/transaction-control-setup.m
 import { TransactionControlSetupService } from '../../../services/transaction-control-setup.service';
 
 @Component({
-  selector: 'app-master-transaction-control',
-  templateUrl: './master-transaction-control.component.html',
-  styleUrls: ['./master-transaction-control.component.css'],
+    selector: 'app-master-transaction-control',
+    templateUrl: './master-transaction-control.component.html',
+    styleUrls: ['./master-transaction-control.component.css'],
+    standalone: false
 })
 export class MasterTransactionControlComponent implements OnInit, OnDestroy {
   setupForm: UntypedFormGroup;

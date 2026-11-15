@@ -23,9 +23,10 @@ import { GLYearTransactionListReportService } from 'src/app/services/gl-year-tra
 import { GLTrialBalanceReportService } from 'src/app/services/gl-trial-balance-report.service';
 
 @Component({
-  selector: 'app-ye-gl-trial-balance-report',
-  templateUrl: './ye-gl-trial-balance-report.component.html',
-  styleUrls: ['./ye-gl-trial-balance-report.component.css'],
+    selector: 'app-ye-gl-trial-balance-report',
+    templateUrl: './ye-gl-trial-balance-report.component.html',
+    styleUrls: ['./ye-gl-trial-balance-report.component.css'],
+    standalone: false
 })
 export class YeGlTrialBalanceReportComponent implements OnInit {
   public inputHelpData: LoanReceivedReportInputHelp = new LoanReceivedReportInputHelp();

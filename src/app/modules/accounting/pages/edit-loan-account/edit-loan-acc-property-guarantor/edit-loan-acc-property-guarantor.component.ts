@@ -11,9 +11,10 @@ import { PropertyGuarantorDetailsModel } from '../../../models/loan-application.
 import { NewLoanApplicationService } from '../../../services/loan-application.service';
 
 @Component({
-  selector: 'app-edit-loan-acc-property-guarantor',
-  templateUrl: './edit-loan-acc-property-guarantor.component.html',
-  styleUrls: ['./edit-loan-acc-property-guarantor.component.css']
+    selector: 'app-edit-loan-acc-property-guarantor',
+    templateUrl: './edit-loan-acc-property-guarantor.component.html',
+    styleUrls: ['./edit-loan-acc-property-guarantor.component.css'],
+    standalone: false
 })
 export class EditLoanAccPropertyGuarantorComponent implements OnInit {
   @Output() callParentFunction:EventEmitter<any> = new EventEmitter<any>();

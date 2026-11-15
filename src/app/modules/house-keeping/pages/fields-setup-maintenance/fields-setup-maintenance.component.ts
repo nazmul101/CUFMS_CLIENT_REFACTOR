@@ -18,9 +18,10 @@ import { ToastrService } from 'ngx-toastr';
 import { FieldsSetupMainService } from 'src/app/services/fields-setup-maintenance.service';
 
 @Component({
-  selector: 'app-fields-setup-maintenance',
-  templateUrl: './fields-setup-maintenance.component.html',
-  styleUrls: ['./fields-setup-maintenance.component.css'],
+    selector: 'app-fields-setup-maintenance',
+    templateUrl: './fields-setup-maintenance.component.html',
+    styleUrls: ['./fields-setup-maintenance.component.css'],
+    standalone: false
 })
 export class FieldsSetupMaintenanceComponent implements OnInit {
   dataList: FieldsSetupCode[] = [];

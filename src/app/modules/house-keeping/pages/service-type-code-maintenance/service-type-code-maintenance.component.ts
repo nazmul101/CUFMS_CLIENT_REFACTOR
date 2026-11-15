@@ -6,9 +6,10 @@ import { first } from 'rxjs/operators';
 import { HouseKeepingService } from '../../house-keeping.service';
 
 @Component({
-  selector: 'app-service-type-code-maintenance',
-  templateUrl: './service-type-code-maintenance.component.html',
-  styleUrls: ['./service-type-code-maintenance.component.css'],
+    selector: 'app-service-type-code-maintenance',
+    templateUrl: './service-type-code-maintenance.component.html',
+    styleUrls: ['./service-type-code-maintenance.component.css'],
+    standalone: false
 })
 export class ServiceTypeCodeMaintenanceComponent implements OnInit {
   dataList: any[] = [];

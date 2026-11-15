@@ -26,9 +26,10 @@ import {
 import { ImageProcessingService } from 'src/app/services/image-processing.service';
 
 @Component({
-  selector: 'app-group-summary-statement-report',
-  templateUrl: './group-summary-statement-report.component.html',
-  styleUrls: ['./group-summary-statement-report.component.css'],
+    selector: 'app-group-summary-statement-report',
+    templateUrl: './group-summary-statement-report.component.html',
+    styleUrls: ['./group-summary-statement-report.component.css'],
+    standalone: false
 })
 export class GroupSummaryStatementReportComponent implements OnInit, OnDestroy {
   module: string = '1';

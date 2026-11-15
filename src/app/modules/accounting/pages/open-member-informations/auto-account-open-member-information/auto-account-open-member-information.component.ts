@@ -21,9 +21,10 @@ import { ApproveMemberApplicationService } from '../../../services/approve-membe
 import { AddNomineeComponent } from '../../approve-member-application/auto-new-account-openning/add-nominee/add-nominee.component';
 
 @Component({
-  selector: 'app-auto-account-open-member-information',
-  templateUrl: './auto-account-open-member-information.component.html',
-  styleUrls: ['./auto-account-open-member-information.component.css'],
+    selector: 'app-auto-account-open-member-information',
+    templateUrl: './auto-account-open-member-information.component.html',
+    styleUrls: ['./auto-account-open-member-information.component.css'],
+    standalone: false
 })
 export class AutoAccountOpenMemberInformationComponent implements OnInit {
   module: string = '1';

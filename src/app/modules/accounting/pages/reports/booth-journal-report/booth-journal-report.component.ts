@@ -29,9 +29,10 @@ import {
 } from '@angular/router';
 
 @Component({
-  selector: 'app-booth-journal-report',
-  templateUrl: './booth-journal-report.component.html',
-  styleUrls: ['./booth-journal-report.component.css'],
+    selector: 'app-booth-journal-report',
+    templateUrl: './booth-journal-report.component.html',
+    styleUrls: ['./booth-journal-report.component.css'],
+    standalone: false
 })
 export class BoothJournalReportComponent implements OnInit, OnDestroy {
   module: string = '3';

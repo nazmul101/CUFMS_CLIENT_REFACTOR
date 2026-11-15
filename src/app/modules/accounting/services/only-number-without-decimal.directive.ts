@@ -1,7 +1,8 @@
 import { Directive, HostListener, Input, ElementRef  } from '@angular/core';
 
 @Directive({
-  selector: '[appOnlyNumberWithoutDecimal]'
+    selector: '[appOnlyNumberWithoutDecimal]',
+    standalone: false
 })
 export class OnlyNumberWithoutDecimalDirective {
 

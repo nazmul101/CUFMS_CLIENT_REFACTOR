@@ -19,9 +19,10 @@ import { ReportCommonService } from 'src/app/services/report-common.service';
 import { environment } from 'src/environments/environment';
 
 @Component({
-  selector: 'app-auto-benefit-transfer',
-  templateUrl: './auto-benefit-transfer.component.html',
-  styleUrls: ['./auto-benefit-transfer.component.css'],
+    selector: 'app-auto-benefit-transfer',
+    templateUrl: './auto-benefit-transfer.component.html',
+    styleUrls: ['./auto-benefit-transfer.component.css'],
+    standalone: false
 })
 export class AutoBenefitTransferComponent implements OnInit {
   private destroy$: Subject<void> = new Subject<void>();

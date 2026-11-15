@@ -7,9 +7,10 @@ import { HouseKeepingService } from '../../house-keeping.service';
 import { cashCollection } from '../../models/holiday-setup-model';
 
 @Component({
-  selector: 'app-personnal-ledger-report-control',
-  templateUrl: './personnal-ledger-report-control.component.html',
-  styleUrls: ['./personnal-ledger-report-control.component.css'],
+    selector: 'app-personnal-ledger-report-control',
+    templateUrl: './personnal-ledger-report-control.component.html',
+    styleUrls: ['./personnal-ledger-report-control.component.css'],
+    standalone: false
 })
 export class PersonnalLedgerReportControlComponent implements OnInit {
   dataList = [];

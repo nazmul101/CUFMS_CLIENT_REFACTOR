@@ -20,9 +20,10 @@ import { LoanInfoReportService } from 'src/app/services/loan-info-report.service
 import { MemberDetailsCode } from 'src/app/interfaces/loan-info-report';
 
 @Component({
-  selector: 'app-cash-disbursement-report',
-  templateUrl: './cash-disbursement-report.component.html',
-  styleUrls: ['./cash-disbursement-report.component.css'],
+    selector: 'app-cash-disbursement-report',
+    templateUrl: './cash-disbursement-report.component.html',
+    styleUrls: ['./cash-disbursement-report.component.css'],
+    standalone: false
 })
 export class CashDisbursementReportComponent implements OnInit, OnDestroy {
   //module:string = "1";

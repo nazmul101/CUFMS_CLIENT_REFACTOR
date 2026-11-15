@@ -36,9 +36,10 @@ import { getUserInfo } from 'src/app/selector/user.selectors';
 import { ActivatedRoute, ActivatedRouteSnapshot } from '@angular/router';
 
 @Component({
-  selector: 'app-benefit-withdrawal',
-  templateUrl: './benefit-withdrawal.component.html',
-  styleUrls: ['./benefit-withdrawal.component.css'],
+    selector: 'app-benefit-withdrawal',
+    templateUrl: './benefit-withdrawal.component.html',
+    styleUrls: ['./benefit-withdrawal.component.css'],
+    standalone: false
 })
 export class BenefitWithdrawalComponent implements OnInit, OnDestroy {
   module: string = '1';

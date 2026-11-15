@@ -8,9 +8,10 @@ import { HouseKeepingService } from '../../house-keeping.service';
 import { NationalityCode } from '../../../Models/HoseKeepingModel';
 import { ToastrService } from 'ngx-toastr';
 @Component({
-  selector: 'app-nationality-code',
-  templateUrl: './nationality-code.component.html',
-  styleUrls: ['./nationality-code.component.css'],
+    selector: 'app-nationality-code',
+    templateUrl: './nationality-code.component.html',
+    styleUrls: ['./nationality-code.component.css'],
+    standalone: false
 })
 export class NationalityCodeComponent implements OnInit {
   dataList: NationalityCode[] = [];

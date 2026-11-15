@@ -6,9 +6,10 @@ import { first } from 'rxjs/operators';
 import { AccountingService } from '../../services/accounting.service';
 
 @Component({
-  selector: 'app-profit-and-loss-appropriation',
-  templateUrl: './profit-and-loss-appropriation.component.html',
-  styleUrls: ['./profit-and-loss-appropriation.component.css'],
+    selector: 'app-profit-and-loss-appropriation',
+    templateUrl: './profit-and-loss-appropriation.component.html',
+    styleUrls: ['./profit-and-loss-appropriation.component.css'],
+    standalone: false
 })
 export class ProfitAndLossAppropriationComponent implements OnInit {
   ProvAndLossForm: UntypedFormGroup;

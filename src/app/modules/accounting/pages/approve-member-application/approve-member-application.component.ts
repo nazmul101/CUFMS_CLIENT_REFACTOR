@@ -15,9 +15,10 @@ import { ReportCommonModel, ReportKeyValue } from 'src/app/Models/report-common.
 import { environment } from 'src/environments/environment';
 
 @Component({
-  selector: 'app-approve-member-application',
-  templateUrl: './approve-member-application.component.html',
-  styleUrls: ['./approve-member-application.component.css']
+    selector: 'app-approve-member-application',
+    templateUrl: './approve-member-application.component.html',
+    styleUrls: ['./approve-member-application.component.css'],
+    standalone: false
 })
 export class ApproveMemberApplicationComponent implements OnInit {
   private destroy$: Subject<void> = new Subject<void>();

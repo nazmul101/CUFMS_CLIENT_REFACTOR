@@ -8,9 +8,10 @@ import { RestoreProcessService } from '../../services/restore-process.service';
 
 
 @Component({
-  selector: 'app-restore-database',
-  templateUrl: './restore-database.component.html',
-  styleUrls: ['./restore-database.component.css']
+    selector: 'app-restore-database',
+    templateUrl: './restore-database.component.html',
+    styleUrls: ['./restore-database.component.css'],
+    standalone: false
 })
 
 export class RestoreDatabaseComponent implements OnInit {

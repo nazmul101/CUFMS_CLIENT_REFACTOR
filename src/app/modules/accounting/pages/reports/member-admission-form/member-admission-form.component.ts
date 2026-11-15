@@ -32,9 +32,10 @@ import { MemberAdmissionInfoReportService } from 'src/app/services/member-admiss
 import { MemberAdmissionFormReportPageLoadModel } from '../../../models/member-admission-info-report.model';
 
 @Component({
-  selector: 'app-member-admission-form',
-  templateUrl: './member-admission-form.component.html',
-  styleUrls: ['./member-admission-form.component.css'],
+    selector: 'app-member-admission-form',
+    templateUrl: './member-admission-form.component.html',
+    styleUrls: ['./member-admission-form.component.css'],
+    standalone: false
 })
 export class MemberAdmissionFormComponent implements OnInit {
   public inputHelpData: LoanReceivedReportInputHelp = new LoanReceivedReportInputHelp();

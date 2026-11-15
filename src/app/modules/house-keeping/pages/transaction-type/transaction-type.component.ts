@@ -9,9 +9,10 @@ import { TransactionType } from '../../../Models/HoseKeepingModel';
 import { ToastrService } from 'ngx-toastr';
 
 @Component({
-  selector: 'app-transaction-type',
-  templateUrl: './transaction-type.component.html',
-  styleUrls: ['./transaction-type.component.css'],
+    selector: 'app-transaction-type',
+    templateUrl: './transaction-type.component.html',
+    styleUrls: ['./transaction-type.component.css'],
+    standalone: false
 })
 export class TransactionTypeComponent implements OnInit {
   dataList: TransactionType[] = [];

@@ -6,9 +6,10 @@ import { HouseKeepingService } from '../../house-keeping.service';
 import { ToastrService } from 'ngx-toastr';
 
 @Component({
-  selector: 'app-user-transaction-limit-accessibility',
-  templateUrl: './user-transaction-limit-accessibility.component.html',
-  styleUrls: ['./user-transaction-limit-accessibility.component.css'],
+    selector: 'app-user-transaction-limit-accessibility',
+    templateUrl: './user-transaction-limit-accessibility.component.html',
+    styleUrls: ['./user-transaction-limit-accessibility.component.css'],
+    standalone: false
 })
 export class UserTransactionLimitAccessibilityComponent implements OnInit {
   userlist = [];

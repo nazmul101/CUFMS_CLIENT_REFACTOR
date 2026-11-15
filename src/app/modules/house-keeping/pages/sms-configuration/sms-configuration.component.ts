@@ -5,9 +5,10 @@ import { first } from 'rxjs/operators';
 import { HouseKeepingService } from '../../house-keeping.service';
 
 @Component({
-  selector: 'app-sms-configuration',
-  templateUrl: './sms-configuration.component.html',
-  styleUrls: ['./sms-configuration.component.css'],
+    selector: 'app-sms-configuration',
+    templateUrl: './sms-configuration.component.html',
+    styleUrls: ['./sms-configuration.component.css'],
+    standalone: false
 })
 export class SmsConfigurationComponent implements OnInit {
   SMSConfigurationForm: UntypedFormGroup;

@@ -4,9 +4,10 @@ import jsPDF from 'jspdf';
 import html2canvas from 'html2canvas';
 import { ApplicationCommonService } from 'src/app/services/application-common.service';
 @Component({
-  selector: 'app-pos-terminal-layout',
-  templateUrl: './pos-terminal-layout.component.html',
-  styleUrls: ['./pos-terminal-layout.component.css']
+    selector: 'app-pos-terminal-layout',
+    templateUrl: './pos-terminal-layout.component.html',
+    styleUrls: ['./pos-terminal-layout.component.css'],
+    standalone: false
 })
 export class PosTerminalLayoutComponent implements OnInit {
 

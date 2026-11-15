@@ -32,9 +32,10 @@ import {
 import { ReportCommonService } from 'src/app/services/report-common.service';
 
 @Component({
-  selector: 'app-loan-settlement',
-  templateUrl: './loan-settlement.component.html',
-  styleUrls: ['./loan-settlement.component.css'],
+    selector: 'app-loan-settlement',
+    templateUrl: './loan-settlement.component.html',
+    styleUrls: ['./loan-settlement.component.css'],
+    standalone: false
 })
 export class LoanSettlementComponent implements OnInit, OnDestroy {
   loanSettlementForm: UntypedFormGroup;

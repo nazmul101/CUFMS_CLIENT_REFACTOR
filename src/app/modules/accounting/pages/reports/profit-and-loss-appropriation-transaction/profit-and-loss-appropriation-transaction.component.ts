@@ -28,9 +28,10 @@ import { ProitLoassAppropriationReportService } from 'src/app/services/profit-lo
 import { ProfitLoassAppropriationReportPageLoadModel } from '../../../models/profit-loss-appropriation.model';
 
 @Component({
-  selector: 'app-profit-and-loss-appropriation-transaction',
-  templateUrl: './profit-and-loss-appropriation-transaction.component.html',
-  styleUrls: ['./profit-and-loss-appropriation-transaction.component.css'],
+    selector: 'app-profit-and-loss-appropriation-transaction',
+    templateUrl: './profit-and-loss-appropriation-transaction.component.html',
+    styleUrls: ['./profit-and-loss-appropriation-transaction.component.css'],
+    standalone: false
 })
 export class ProfitAndLossAppropriationTransactionComponent implements OnInit {
   public inputHelpData: LoanReceivedReportInputHelp =

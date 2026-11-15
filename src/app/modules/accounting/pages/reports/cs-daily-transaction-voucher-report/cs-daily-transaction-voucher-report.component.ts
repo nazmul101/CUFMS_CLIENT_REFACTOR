@@ -29,9 +29,10 @@ import {
 } from '../../../models/daily-cs-transaction-vch.model';
 
 @Component({
-  selector: 'app-cs-daily-transaction-voucher-report',
-  templateUrl: './cs-daily-transaction-voucher-report.component.html',
-  styleUrls: ['./cs-daily-transaction-voucher-report.component.css'],
+    selector: 'app-cs-daily-transaction-voucher-report',
+    templateUrl: './cs-daily-transaction-voucher-report.component.html',
+    styleUrls: ['./cs-daily-transaction-voucher-report.component.css'],
+    standalone: false
 })
 export class CsDailyTransactionVoucherReportComponent implements OnInit {
   public inputHelpData: LoanReceivedReportInputHelp = new LoanReceivedReportInputHelp();

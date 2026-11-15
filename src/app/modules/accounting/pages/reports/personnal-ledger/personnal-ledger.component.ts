@@ -23,9 +23,10 @@ import { environment } from 'src/environments/environment';
 import { GeneralLedgerReportPageLoadModel } from '../../../models/general-ledger-report.model';
 
 @Component({
-  selector: 'app-personnal-ledger',
-  templateUrl: './personnal-ledger.component.html',
-  styleUrls: ['./personnal-ledger.component.css'],
+    selector: 'app-personnal-ledger',
+    templateUrl: './personnal-ledger.component.html',
+    styleUrls: ['./personnal-ledger.component.css'],
+    standalone: false
 })
 export class PersonnalLedgerComponent implements OnInit {
   public inputHelpData: LoanReceivedReportInputHelp = new LoanReceivedReportInputHelp();

@@ -23,9 +23,10 @@ import {
 import { YearClosingProcessService } from '../../../services/year-closing-process.service';
 
 @Component({
-  selector: 'app-time-deposit-process',
-  templateUrl: './time-deposit-process.component.html',
-  styleUrls: ['./time-deposit-process.component.css'],
+    selector: 'app-time-deposit-process',
+    templateUrl: './time-deposit-process.component.html',
+    styleUrls: ['./time-deposit-process.component.css'],
+    standalone: false
 })
 export class TimeDepositProcessComponent implements OnInit, OnDestroy {
   public branchList: IdDescription[] = [];

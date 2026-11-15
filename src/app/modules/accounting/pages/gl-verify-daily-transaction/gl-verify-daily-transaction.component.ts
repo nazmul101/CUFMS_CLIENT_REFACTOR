@@ -8,9 +8,10 @@ import { GridDataModel } from '../../models/gl-verify-daily-transaction.model';
 import { BudgetParameterService } from '../../services/accounting module/budget-parameter.service';
 
 @Component({
-  selector: 'app-gl-verify-daily-transaction',
-  templateUrl: './gl-verify-daily-transaction.component.html',
-  styleUrls: ['./gl-verify-daily-transaction.component.css']
+    selector: 'app-gl-verify-daily-transaction',
+    templateUrl: './gl-verify-daily-transaction.component.html',
+    styleUrls: ['./gl-verify-daily-transaction.component.css'],
+    standalone: false
 })
 export class GlVerifyDailyTransactionComponent implements OnInit {
   GLVerifyDailyTrnForm: UntypedFormGroup;

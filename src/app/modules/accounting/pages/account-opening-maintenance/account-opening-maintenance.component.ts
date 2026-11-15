@@ -24,9 +24,10 @@ import {
 import { AddNomineeComponent } from '../approve-member-application/auto-new-account-openning/add-nominee/add-nominee.component';
 
 @Component({
-  selector: 'app-account-opening-maintenance',
-  templateUrl: './account-opening-maintenance.component.html',
-  styleUrls: ['./account-opening-maintenance.component.css'],
+    selector: 'app-account-opening-maintenance',
+    templateUrl: './account-opening-maintenance.component.html',
+    styleUrls: ['./account-opening-maintenance.component.css'],
+    standalone: false
 })
 export class AccountOpeningMaintenanceComponent implements OnInit, OnDestroy {
   accountOpenForm: UntypedFormGroup;

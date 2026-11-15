@@ -9,9 +9,10 @@ import { BudgetParameterService } from '../../services/accounting module/budget-
 import { CsVerifyDailyTransactionService } from '../../services/cs-verify-daily-transaction.service';
 
 @Component({
-  selector: 'app-cs-verify-daily-transaction',
-  templateUrl: './cs-verify-daily-transaction.component.html',
-  styleUrls: ['./cs-verify-daily-transaction.component.css']
+    selector: 'app-cs-verify-daily-transaction',
+    templateUrl: './cs-verify-daily-transaction.component.html',
+    styleUrls: ['./cs-verify-daily-transaction.component.css'],
+    standalone: false
 })
 export class CsVerifyDailyTransactionComponent implements OnInit {
   dataList:any[] = [];

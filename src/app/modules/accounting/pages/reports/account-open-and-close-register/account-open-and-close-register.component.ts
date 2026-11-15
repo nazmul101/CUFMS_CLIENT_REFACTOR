@@ -32,9 +32,10 @@ import { AccountOpenCloseReportService } from 'src/app/services/account-open-clo
 import { AccountOpenCloseReportPageLoadModel } from '../../../models/account-open-close-report.model';
 
 @Component({
-  selector: 'app-account-open-and-close-register',
-  templateUrl: './account-open-and-close-register.component.html',
-  styleUrls: ['./account-open-and-close-register.component.css'],
+    selector: 'app-account-open-and-close-register',
+    templateUrl: './account-open-and-close-register.component.html',
+    styleUrls: ['./account-open-and-close-register.component.css'],
+    standalone: false
 })
 export class AccountOpenAndCloseRegisterComponent implements OnInit {
   public inputHelpData: LoanReceivedReportInputHelp = new LoanReceivedReportInputHelp();

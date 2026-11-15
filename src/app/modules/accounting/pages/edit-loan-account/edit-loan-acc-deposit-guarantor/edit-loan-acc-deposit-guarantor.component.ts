@@ -10,9 +10,10 @@ import { LoanApplicationService } from 'src/app/services/loan-application.servic
 import { DepositGuarantorDisplayModel, DepositDisplayModel, DepositGuarantorDetailsModel } from '../../../models/loan-application.model';
 
 @Component({
-  selector: 'app-edit-loan-acc-deposit-guarantor',
-  templateUrl: './edit-loan-acc-deposit-guarantor.component.html',
-  styleUrls: ['./edit-loan-acc-deposit-guarantor.component.css']
+    selector: 'app-edit-loan-acc-deposit-guarantor',
+    templateUrl: './edit-loan-acc-deposit-guarantor.component.html',
+    styleUrls: ['./edit-loan-acc-deposit-guarantor.component.css'],
+    standalone: false
 })
 export class EditLoanAccDepositGuarantorComponent implements OnInit {
   @Output() callParentFunction:EventEmitter<any> = new EventEmitter<any>();

@@ -20,9 +20,10 @@ import { LoanInfoReportService } from 'src/app/services/loan-info-report.service
 import { MemberDetailsCode } from 'src/app/interfaces/loan-info-report';
 
 @Component({
-  selector: 'app-member-statement-report',
-  templateUrl: './member-statement-report.component.html',
-  styleUrls: ['./member-statement-report.component.css'],
+    selector: 'app-member-statement-report',
+    templateUrl: './member-statement-report.component.html',
+    styleUrls: ['./member-statement-report.component.css'],
+    standalone: false
 })
 export class MemberStatementReportComponent implements OnInit, OnDestroy {
   public inputHelpData: LoanReceivedReportInputHelp = new LoanReceivedReportInputHelp();

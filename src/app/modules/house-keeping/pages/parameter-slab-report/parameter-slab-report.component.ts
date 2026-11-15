@@ -25,9 +25,10 @@ import { ToastrService } from 'ngx-toastr';
 import { IdDescription } from 'src/app/interfaces/id-description';
 
 @Component({
-  selector: 'app-parameter-slab-report',
-  templateUrl: './parameter-slab-report.component.html',
-  styleUrls: ['./parameter-slab-report.component.css'],
+    selector: 'app-parameter-slab-report',
+    templateUrl: './parameter-slab-report.component.html',
+    styleUrls: ['./parameter-slab-report.component.css'],
+    standalone: false
 })
 export class ParameterSlabReportComponent implements OnInit {
   dataList = [];

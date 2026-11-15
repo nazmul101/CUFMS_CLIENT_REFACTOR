@@ -5,9 +5,10 @@ import { Subject } from 'rxjs';
 import { takeUntil } from 'rxjs/operators';
 
 @Component({
-  selector: 'app-deposit-account-list',
-  templateUrl: './deposit-account-list.component.html',
-  styleUrls: ['./deposit-account-list.component.css']
+    selector: 'app-deposit-account-list',
+    templateUrl: './deposit-account-list.component.html',
+    styleUrls: ['./deposit-account-list.component.css'],
+    standalone: false
 })
 export class DepositAccountListComponent implements OnInit, OnDestroy {
   private destroy$: Subject<void> = new Subject<void>();

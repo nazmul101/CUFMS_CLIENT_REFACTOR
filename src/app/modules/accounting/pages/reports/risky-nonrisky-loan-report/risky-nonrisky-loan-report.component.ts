@@ -18,9 +18,10 @@ import { DatePipe } from '@angular/common';
 import { IdDescription } from 'src/app/interfaces/id-description';
 
 @Component({
-  selector: 'app-risky-nonrisky-loan-report',
-  templateUrl: './risky-nonrisky-loan-report.component.html',
-  styleUrls: ['./risky-nonrisky-loan-report.component.css'],
+    selector: 'app-risky-nonrisky-loan-report',
+    templateUrl: './risky-nonrisky-loan-report.component.html',
+    styleUrls: ['./risky-nonrisky-loan-report.component.css'],
+    standalone: false
 })
 export class RiskyNonriskyLoanReportComponent implements OnInit, OnDestroy {
   module: string = '1';

@@ -29,9 +29,10 @@ import {
 } from '@angular/router';
 
 @Component({
-  selector: 'app-member-loan-performance-report',
-  templateUrl: './member-loan-performance-report.component.html',
-  styleUrls: ['./member-loan-performance-report.component.css'],
+    selector: 'app-member-loan-performance-report',
+    templateUrl: './member-loan-performance-report.component.html',
+    styleUrls: ['./member-loan-performance-report.component.css'],
+    standalone: false
 })
 export class MemberLoanPerformanceReportComponent implements OnInit, OnDestroy {
   public inputHelpData: LoanReceivedReportInputHelp = new LoanReceivedReportInputHelp();

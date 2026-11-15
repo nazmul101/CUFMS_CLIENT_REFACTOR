@@ -32,9 +32,10 @@ import { ReportCommonService } from 'src/app/services/report-common.service';
 import { environment } from 'src/environments/environment';
 
 @Component({
-  selector: 'app-rebate-process',
-  templateUrl: './rebate-process.component.html',
-  styleUrls: ['./rebate-process.component.css'],
+    selector: 'app-rebate-process',
+    templateUrl: './rebate-process.component.html',
+    styleUrls: ['./rebate-process.component.css'],
+    standalone: false
 })
 export class RebateProcessComponent implements OnInit, OnDestroy {
   public branchList: IdDescription[] = [];

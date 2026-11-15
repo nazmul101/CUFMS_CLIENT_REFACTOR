@@ -8,9 +8,10 @@ import { HouseKeepingService } from '../../house-keeping.service';
 import { LoanRejectedCode } from '../../../Models/HoseKeepingModel';
 import { ToastrService } from 'ngx-toastr';
 @Component({
-  selector: 'app-loan-rejected-note',
-  templateUrl: './loan-rejected-note.component.html',
-  styleUrls: ['./loan-rejected-note.component.css'],
+    selector: 'app-loan-rejected-note',
+    templateUrl: './loan-rejected-note.component.html',
+    styleUrls: ['./loan-rejected-note.component.css'],
+    standalone: false
 })
 export class LoanRejectedNoteComponent implements OnInit {
   dataList: LoanRejectedCode[] = [];

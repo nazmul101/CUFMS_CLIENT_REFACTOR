@@ -12,9 +12,10 @@ import { ParameterMainGLService } from 'src/app/services/parameter-maintenance-g
 import { HouseKeepingService } from '../../house-keeping.service';
 
 @Component({
-  selector: 'app-parameter-maintenance-gl',
-  templateUrl: './parameter-maintenance-gl.component.html',
-  styleUrls: ['./parameter-maintenance-gl.component.css'],
+    selector: 'app-parameter-maintenance-gl',
+    templateUrl: './parameter-maintenance-gl.component.html',
+    styleUrls: ['./parameter-maintenance-gl.component.css'],
+    standalone: false
 })
 export class ParameterMaintenanceGLComponent implements OnInit {
   private destroy$: Subject<void> = new Subject<void>();

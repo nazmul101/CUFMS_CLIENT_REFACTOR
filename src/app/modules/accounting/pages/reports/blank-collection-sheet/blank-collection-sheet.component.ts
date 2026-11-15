@@ -29,9 +29,10 @@ import { CSBlankSheetReportPageLoadModel } from '../../../models/cs-blank-sheet-
 import { FinalAccountsReportService } from 'src/app/services/final-accounts-report.service';
 
 @Component({
-  selector: 'app-blank-collection-sheet',
-  templateUrl: './blank-collection-sheet.component.html',
-  styleUrls: ['./blank-collection-sheet.component.css'],
+    selector: 'app-blank-collection-sheet',
+    templateUrl: './blank-collection-sheet.component.html',
+    styleUrls: ['./blank-collection-sheet.component.css'],
+    standalone: false
 })
 export class BlankCollectionSheetComponent implements OnInit {
   public inputHelpData: LoanReceivedReportInputHelp = new LoanReceivedReportInputHelp();

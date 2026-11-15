@@ -6,9 +6,10 @@ import { JsonResponseModel } from 'src/app/Models/user-manager.model';
 import { AuthenticationService } from '../../../services/authentication.service'
 
 @Component({
-  selector: 'app-change-password',
-  templateUrl: './change-password.component.html',
-  styleUrls: ['./change-password.component.css']
+    selector: 'app-change-password',
+    templateUrl: './change-password.component.html',
+    styleUrls: ['./change-password.component.css'],
+    standalone: false
 })
 export class ChangePasswordComponent implements OnInit {
   returnUrl: string;

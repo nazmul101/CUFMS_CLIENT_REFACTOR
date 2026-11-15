@@ -10,9 +10,10 @@ import { IdDescription } from 'src/app/interfaces/id-description';
 import { DayStartProcessService } from 'src/app/services/day-start-process.service';
 
 @Component({
-  selector: 'app-day-start-process',
-  templateUrl: './day-start-process.component.html',
-  styleUrls: ['./day-start-process.component.css'],
+    selector: 'app-day-start-process',
+    templateUrl: './day-start-process.component.html',
+    styleUrls: ['./day-start-process.component.css'],
+    standalone: false
 })
 export class DayStartProcessComponent implements OnInit, OnDestroy {
   private destroy$: Subject<void> = new Subject<void>();

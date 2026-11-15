@@ -9,9 +9,10 @@ import { ParameterMainGLedgerInputHelp } from 'src/app/interfaces/parameter-main
 import { ParameterMainGLedgerService } from 'src/app/services/parameter-maintenance-gledger.service';
 import { EmailControlDataListModel } from '../../../Models/HoseKeepingModel';
 @Component({
-  selector: 'app-parameter-maintenance-email',
-  templateUrl: './parameter-maintenance-email.component.html',
-  styleUrls: ['./parameter-maintenance-email.component.css'],
+    selector: 'app-parameter-maintenance-email',
+    templateUrl: './parameter-maintenance-email.component.html',
+    styleUrls: ['./parameter-maintenance-email.component.css'],
+    standalone: false
 })
 export class ParameterMaintenanceEmailComponent implements OnInit {
   private destroy$: Subject<void> = new Subject<void>();
@@ -127,8 +128,9 @@ export class ParameterMaintenanceEmailComponent implements OnInit {
       } else {
         this.spinner.show();
         if (
+          // BUG (pre-existing, kept as-is during upgrade): this ASSIGNS Name = (Password == '')
+          // instead of comparing. Original code was `Name = '' || Password == ''`, which is identical.
           (this.parameterMaintenanceEmailControlForm1.value.Name =
-            '' ||
             this.parameterMaintenanceEmailControlForm1.value.Password == '')
         ) {
           alert('Pleaser Provide all data in Email to Address');

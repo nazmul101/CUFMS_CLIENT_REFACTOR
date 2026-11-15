@@ -13,9 +13,10 @@ import {
 import { AccountingService } from '../../services/accounting.service';
 
 @Component({
-  selector: 'app-new-group-maintenace',
-  templateUrl: './new-group-maintenace.component.html',
-  styleUrls: ['./new-group-maintenace.component.css'],
+    selector: 'app-new-group-maintenace',
+    templateUrl: './new-group-maintenace.component.html',
+    styleUrls: ['./new-group-maintenace.component.css'],
+    standalone: false
 })
 export class NewGroupMaintenaceComponent implements OnInit {
   divisionList = [];

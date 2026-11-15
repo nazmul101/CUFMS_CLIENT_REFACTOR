@@ -9,9 +9,10 @@ import { SystemSetupService } from '../../../services/system-setup.service';
 
 
 @Component({
-  selector: 'app-auto-voucher-print',
-  templateUrl: './auto-voucher-print.component.html',
-  styleUrls: ['./auto-voucher-print.component.css']
+    selector: 'app-auto-voucher-print',
+    templateUrl: './auto-voucher-print.component.html',
+    styleUrls: ['./auto-voucher-print.component.css'],
+    standalone: false
 })
 export class AutoVoucherPrintComponent implements OnInit,OnDestroy {
   setupForm: UntypedFormGroup;

@@ -13,9 +13,10 @@ import { Subject } from 'rxjs';
 import { environment } from 'src/environments/environment';
 
 @Component({
-  selector: 'app-verify-member-application',
-  templateUrl: './verify-member-application.component.html',
-  styleUrls: ['./verify-member-application.component.css']
+    selector: 'app-verify-member-application',
+    templateUrl: './verify-member-application.component.html',
+    styleUrls: ['./verify-member-application.component.css'],
+    standalone: false
 })
 export class VerifyMemberApplicationComponent implements OnInit {
   private destroy$: Subject<void> = new Subject<void>();

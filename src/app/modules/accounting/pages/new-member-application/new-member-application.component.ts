@@ -19,9 +19,10 @@ import { IApplicationCommonModel } from 'src/app/Models/Common.model';
 import { ActivatedRoute, ActivatedRouteSnapshot } from '@angular/router';
 
 @Component({
-  selector: 'app-new-member-application',
-  templateUrl: './new-member-application.component.html',
-  styleUrls: ['./new-member-application.component.css'],
+    selector: 'app-new-member-application',
+    templateUrl: './new-member-application.component.html',
+    styleUrls: ['./new-member-application.component.css'],
+    standalone: false
 })
 export class NewMemberApplicationComponent implements OnInit, OnDestroy {
   private destroy$: Subject<void> = new Subject<void>();

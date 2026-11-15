@@ -13,9 +13,10 @@ import { LoanApplicationCreateModel } from '../../models/loan-application.model'
 import { EditLoanApplicationService } from '../../services/edit-loan-application.service';
 
 @Component({
-  selector: 'app-edit-loan-application',
-  templateUrl: './edit-loan-application.component.html',
-  styleUrls: ['./edit-loan-application.component.css']
+    selector: 'app-edit-loan-application',
+    templateUrl: './edit-loan-application.component.html',
+    styleUrls: ['./edit-loan-application.component.css'],
+    standalone: false
 })
 export class EditLoanApplicationComponent implements OnInit {
   module:string = "1";

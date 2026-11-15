@@ -17,9 +17,10 @@ import { SmsMessageMaintenanceService } from 'src/app/services/sms-message-maint
 import { HouseKeepingService } from '../../house-keeping.service';
 
 @Component({
-  selector: 'app-sms-massage-maintenance-control',
-  templateUrl: './sms-massage-maintenance-control.component.html',
-  styleUrls: ['./sms-massage-maintenance-control.component.css'],
+    selector: 'app-sms-massage-maintenance-control',
+    templateUrl: './sms-massage-maintenance-control.component.html',
+    styleUrls: ['./sms-massage-maintenance-control.component.css'],
+    standalone: false
 })
 export class SmsMassageMaintenanceControlComponent implements OnInit {
   private destroy$: Subject<void> = new Subject<void>();

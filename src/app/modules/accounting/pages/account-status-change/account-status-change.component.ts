@@ -10,9 +10,10 @@ import { Store, select } from '@ngrx/store';
 import { getCommonData, getUserInfo } from 'src/app/selector/user.selectors';
 
 @Component({
-  selector: 'app-account-status-change',
-  templateUrl: './account-status-change.component.html',
-  styleUrls: ['./account-status-change.component.css'],
+    selector: 'app-account-status-change',
+    templateUrl: './account-status-change.component.html',
+    styleUrls: ['./account-status-change.component.css'],
+    standalone: false
 })
 export class AccountStatusChangeComponent implements OnInit {
   AccountStatusChangeForm: UntypedFormGroup;

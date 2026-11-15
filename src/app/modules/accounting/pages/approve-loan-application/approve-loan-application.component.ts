@@ -30,9 +30,10 @@ import { ReportEnum } from 'src/app/enums/report-enum';
 import { IdDescription } from 'src/app/interfaces/id-description';
 
 @Component({
-  selector: 'app-approve-loan-application',
-  templateUrl: './approve-loan-application.component.html',
-  styleUrls: ['./approve-loan-application.component.css'],
+    selector: 'app-approve-loan-application',
+    templateUrl: './approve-loan-application.component.html',
+    styleUrls: ['./approve-loan-application.component.css'],
+    standalone: false
 })
 export class ApproveLoanApplicationComponent implements OnInit {
   memberVerifyForm: UntypedFormGroup;

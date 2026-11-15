@@ -30,9 +30,10 @@ import { getModuleNo } from 'src/app/selector/user.selectors';
 import { select, Store } from '@ngrx/store';
 import { ImageProcessingService } from 'src/app/services/image-processing.service';
 @Component({
-  selector: 'app-new-loan-application',
-  templateUrl: './new-loan-application.component.html',
-  styleUrls: ['./new-loan-application.component.css'],
+    selector: 'app-new-loan-application',
+    templateUrl: './new-loan-application.component.html',
+    styleUrls: ['./new-loan-application.component.css'],
+    standalone: false
 })
 export class NewLoanApplicationComponent implements OnInit, AfterViewChecked {
   module: string = '1';

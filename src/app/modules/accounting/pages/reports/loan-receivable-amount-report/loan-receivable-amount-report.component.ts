@@ -18,9 +18,10 @@ import { DatePipe } from '@angular/common';
 import { IdDescription } from 'src/app/interfaces/id-description';
 
 @Component({
-  selector: 'app-loan-receivable-amount-report',
-  templateUrl: './loan-receivable-amount-report.component.html',
-  styleUrls: ['./loan-receivable-amount-report.component.css'],
+    selector: 'app-loan-receivable-amount-report',
+    templateUrl: './loan-receivable-amount-report.component.html',
+    styleUrls: ['./loan-receivable-amount-report.component.css'],
+    standalone: false
 })
 export class LoanReceivableAmountReportComponent implements OnInit, OnDestroy {
   module: string = '1';

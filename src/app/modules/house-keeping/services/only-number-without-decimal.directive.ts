@@ -1,7 +1,8 @@
 import { Directive, HostListener, Input, ElementRef } from '@angular/core';
 
 @Directive({
-  selector: '[appOnlyNumberWithoutDecimal]',
+    selector: '[appOnlyNumberWithoutDecimal]',
+    standalone: false
 })
 export class OnlyNumberWithoutDecimalDirective {
   private regex: RegExp = new RegExp('^[0-9]*$');

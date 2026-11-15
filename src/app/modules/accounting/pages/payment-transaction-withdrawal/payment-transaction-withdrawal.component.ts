@@ -41,9 +41,10 @@ import { ChequeBookCounterModalComponent } from '../counter-cheque-book/cheque-b
 import { ChequeIssueServiceService } from '../../services/cheque-issue-service.service';
 
 @Component({
-  selector: 'app-payment-transaction-withdrawal',
-  templateUrl: './payment-transaction-withdrawal.component.html',
-  styleUrls: ['./payment-transaction-withdrawal.component.css'],
+    selector: 'app-payment-transaction-withdrawal',
+    templateUrl: './payment-transaction-withdrawal.component.html',
+    styleUrls: ['./payment-transaction-withdrawal.component.css'],
+    standalone: false
 })
 export class PaymentTransactionWithdrawalComponent
   implements OnInit, OnDestroy {

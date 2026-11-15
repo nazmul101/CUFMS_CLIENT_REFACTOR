@@ -29,9 +29,10 @@ import {
 } from '@angular/router';
 
 @Component({
-  selector: 'app-booth-received-and-payment-report',
-  templateUrl: './booth-received-and-payment-report.component.html',
-  styleUrls: ['./booth-received-and-payment-report.component.css'],
+    selector: 'app-booth-received-and-payment-report',
+    templateUrl: './booth-received-and-payment-report.component.html',
+    styleUrls: ['./booth-received-and-payment-report.component.css'],
+    standalone: false
 })
 export class BoothReceivedAndPaymentReportComponent
   implements OnInit, OnDestroy {

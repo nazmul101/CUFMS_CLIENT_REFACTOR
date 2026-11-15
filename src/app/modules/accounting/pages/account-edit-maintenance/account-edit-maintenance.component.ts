@@ -17,9 +17,10 @@ import {
 import { AddNomineeComponent } from '../approve-member-application/auto-new-account-openning/add-nominee/add-nominee.component';
 
 @Component({
-  selector: 'app-account-edit-maintenance',
-  templateUrl: './account-edit-maintenance.component.html',
-  styleUrls: ['./account-edit-maintenance.component.css'],
+    selector: 'app-account-edit-maintenance',
+    templateUrl: './account-edit-maintenance.component.html',
+    styleUrls: ['./account-edit-maintenance.component.css'],
+    standalone: false
 })
 export class AccountEditMaintenanceComponent implements OnInit {
   openDate: string;

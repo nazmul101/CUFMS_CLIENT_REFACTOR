@@ -8,9 +8,10 @@ import { AccountLedgerBalanceReport } from '../../models/ledger-balance-report.m
 import { MobileSmsService } from '../../services/mobile-sms.service';
 
 @Component({
-  selector: 'app-account-ledger-balance-sms-service',
-  templateUrl: './account-ledger-balance-sms-service.component.html',
-  styleUrls: ['./account-ledger-balance-sms-service.component.css'],
+    selector: 'app-account-ledger-balance-sms-service',
+    templateUrl: './account-ledger-balance-sms-service.component.html',
+    styleUrls: ['./account-ledger-balance-sms-service.component.css'],
+    standalone: false
 })
 export class AccountLedgerBalanceSmsServiceComponent implements OnInit {
   accTypeList: any;

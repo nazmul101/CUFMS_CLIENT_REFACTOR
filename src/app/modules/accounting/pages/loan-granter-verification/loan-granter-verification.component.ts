@@ -7,9 +7,10 @@ import { LoanApplicationService } from 'src/app/services/loan-application.servic
 import { takeUntil } from 'rxjs/operators';
 
 @Component({
-  selector: 'app-loan-granter-verification',
-  templateUrl: './loan-granter-verification.component.html',
-  styleUrls: ['./loan-granter-verification.component.css'],
+    selector: 'app-loan-granter-verification',
+    templateUrl: './loan-granter-verification.component.html',
+    styleUrls: ['./loan-granter-verification.component.css'],
+    standalone: false
 })
 export class LoanGranterVerificationComponent implements OnInit {
   // Define the form group

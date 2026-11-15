@@ -32,9 +32,10 @@ import {
   OldMemberViewModel,
 } from '../../models/encashment.model';
 @Component({
-  selector: 'app-encashment',
-  templateUrl: './encashment.component.html',
-  styleUrls: ['./encashment.component.css'],
+    selector: 'app-encashment',
+    templateUrl: './encashment.component.html',
+    styleUrls: ['./encashment.component.css'],
+    standalone: false
 })
 export class EncashmentComponent implements OnInit {
   EncashmentForm: UntypedFormGroup;

@@ -4,9 +4,10 @@ import jsPDF from 'jspdf';
 import html2canvas from 'html2canvas';
 
 @Component({
-  selector: 'app-cheque-book-print',
-  templateUrl: './cheque-book-print.component.html',
-  styleUrls: ['./cheque-book-print.component.css']
+    selector: 'app-cheque-book-print',
+    templateUrl: './cheque-book-print.component.html',
+    styleUrls: ['./cheque-book-print.component.css'],
+    standalone: false
 })
 export class ChequeBookPrintComponent implements OnInit {
 

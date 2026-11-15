@@ -13,9 +13,10 @@ import {
 import { HouseKeepingService } from '../../house-keeping.service';
 
 @Component({
-  selector: 'app-parameter-maintenance-interest-calculation',
-  templateUrl: './parameter-maintenance-interest-calculation.component.html',
-  styleUrls: ['./parameter-maintenance-interest-calculation.component.css'],
+    selector: 'app-parameter-maintenance-interest-calculation',
+    templateUrl: './parameter-maintenance-interest-calculation.component.html',
+    styleUrls: ['./parameter-maintenance-interest-calculation.component.css'],
+    standalone: false
 })
 export class ParameterMaintenanceInterestCalculationComponent
   implements OnInit {
@@ -405,8 +406,8 @@ export class ParameterMaintenanceInterestCalculationComponent
         .PrmMinIntAmt;
       this.inputData.PrmNoticeAmt = +this.InterestCalculationForm.value
         .PrmNoticeAmt;
-      this.inputData.PrmShareValue = +this.loadData.PrmShareValue ?? 0;
-      this.inputData.PrmShareValueFlag = +this.loadData.PrmShareValueFlag ?? 0;
+      this.inputData.PrmShareValue = +this.loadData.PrmShareValue; // BUG (pre-existing): `?? 0` was dead code (unary + never yields null); NaN if missing
+      this.inputData.PrmShareValueFlag = +this.loadData.PrmShareValueFlag; // BUG (pre-existing): `?? 0` was dead code (unary + never yields null); NaN if missing
       this.inputData.PrmSpeIntFlag = Number(
         this.InterestCalculationForm.value.rbSpeInt
       );
@@ -415,14 +416,14 @@ export class ParameterMaintenanceInterestCalculationComponent
       this.inputData.PrmSpeIntRate2 = +this.InterestCalculationForm.value
         .PrmSpeIntRate2;
       this.inputData.ShareProtDeductAccType =
-        +this.loadData.ShareProtDeductAccType ?? 0;
-      this.inputData.ShareProtFixedAmt = +this.loadData.ShareProtFixedAmt ?? 0;
-      this.inputData.ShareProtGLCode = +this.loadData.ShareProtGLCode ?? 0;
-      this.inputData.ShareProtIntRate = +this.loadData.ShareProtIntRate ?? 0;
+        +this.loadData.ShareProtDeductAccType; // BUG (pre-existing): `?? 0` was dead code (unary + never yields null); NaN if missing
+      this.inputData.ShareProtFixedAmt = +this.loadData.ShareProtFixedAmt; // BUG (pre-existing): `?? 0` was dead code (unary + never yields null); NaN if missing
+      this.inputData.ShareProtGLCode = +this.loadData.ShareProtGLCode; // BUG (pre-existing): `?? 0` was dead code (unary + never yields null); NaN if missing
+      this.inputData.ShareProtIntRate = +this.loadData.ShareProtIntRate; // BUG (pre-existing): `?? 0` was dead code (unary + never yields null); NaN if missing
       this.inputData.ShareProtMaxBalance =
-        +this.loadData.ShareProtMaxBalance ?? 0;
+        +this.loadData.ShareProtMaxBalance; // BUG (pre-existing): `?? 0` was dead code (unary + never yields null); NaN if missing
       this.inputData.ShareProtMinBalance =
-        +this.loadData.ShareProtMinBalance ?? 0;
+        +this.loadData.ShareProtMinBalance; // BUG (pre-existing): `?? 0` was dead code (unary + never yields null); NaN if missing
       this.inputData.TargetAccType = +this.InterestCalculationForm.value
         .TargetAccType;
       this.houseKeepingService

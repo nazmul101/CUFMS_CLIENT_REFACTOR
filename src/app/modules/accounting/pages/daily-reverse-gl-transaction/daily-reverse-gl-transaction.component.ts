@@ -7,9 +7,10 @@ import { first } from 'rxjs/operators';
 import { BudgetParameterService } from '../../services/accounting module/budget-parameter.service';
 
 @Component({
-  selector: 'app-daily-reverse-gl-transaction',
-  templateUrl: './daily-reverse-gl-transaction.component.html',
-  styleUrls: ['./daily-reverse-gl-transaction.component.css']
+    selector: 'app-daily-reverse-gl-transaction',
+    templateUrl: './daily-reverse-gl-transaction.component.html',
+    styleUrls: ['./daily-reverse-gl-transaction.component.css'],
+    standalone: false
 })
 export class DailyReverseGlTransactionComponent implements OnInit {
   module:string = "1";

@@ -6,9 +6,10 @@ import { first } from 'rxjs/operators';
 import { AccountingService } from '../../services/accounting.service';
 
 @Component({
-  selector: 'app-division-code-maintenance',
-  templateUrl: './division-code-maintenance.component.html',
-  styleUrls: ['./division-code-maintenance.component.css'],
+    selector: 'app-division-code-maintenance',
+    templateUrl: './division-code-maintenance.component.html',
+    styleUrls: ['./division-code-maintenance.component.css'],
+    standalone: false
 })
 export class DivisionCodeMaintenanceComponent implements OnInit {
   dataList = [];

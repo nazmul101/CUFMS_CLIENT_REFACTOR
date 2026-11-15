@@ -8,9 +8,10 @@ import { first } from 'rxjs/operators';
 import { AccountingService } from '../../services/accounting.service';
 
 @Component({
-  selector: 'app-collector-transfer',
-  templateUrl: './collector-transfer.component.html',
-  styleUrls: ['./collector-transfer.component.css'],
+    selector: 'app-collector-transfer',
+    templateUrl: './collector-transfer.component.html',
+    styleUrls: ['./collector-transfer.component.css'],
+    standalone: false
 })
 export class CollectorTransferComponent implements OnInit {
   CollectorTransferForm: UntypedFormGroup;

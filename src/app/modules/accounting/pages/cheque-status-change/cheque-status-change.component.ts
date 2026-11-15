@@ -6,9 +6,10 @@ import { MemberApplicationService } from 'src/app/services/member-application.se
 import { AccountingService } from '../../services/accounting.service';
 
 @Component({
-  selector: 'app-cheque-status-change',
-  templateUrl: './cheque-status-change.component.html',
-  styleUrls: ['./cheque-status-change.component.css'],
+    selector: 'app-cheque-status-change',
+    templateUrl: './cheque-status-change.component.html',
+    styleUrls: ['./cheque-status-change.component.css'],
+    standalone: false
 })
 export class ChequeStatusChangeComponent implements OnInit {
   ChequeBookStatusForm: UntypedFormGroup;

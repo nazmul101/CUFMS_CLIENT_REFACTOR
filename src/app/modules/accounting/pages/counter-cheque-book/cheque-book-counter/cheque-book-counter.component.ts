@@ -11,9 +11,10 @@ import { ToastrService } from 'ngx-toastr';
 import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
 
 @Component({
-  selector: 'app-cheque-book-counter',
-  templateUrl: './cheque-book-counter.component.html',
-  styleUrls: ['./cheque-book-counter.component.css'],
+    selector: 'app-cheque-book-counter',
+    templateUrl: './cheque-book-counter.component.html',
+    styleUrls: ['./cheque-book-counter.component.css'],
+    standalone: false
 })
 export class ChequeBookCounterComponent implements OnInit {
   showHide: boolean = true;

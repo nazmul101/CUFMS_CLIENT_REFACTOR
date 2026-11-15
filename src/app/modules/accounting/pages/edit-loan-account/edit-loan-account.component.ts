@@ -13,9 +13,10 @@ import { DatePipe } from '@angular/common';
 
 
 @Component({
-  selector: 'app-edit-loan-account',
-  templateUrl: './edit-loan-account.component.html',
-  styleUrls: ['./edit-loan-account.component.css']
+    selector: 'app-edit-loan-account',
+    templateUrl: './edit-loan-account.component.html',
+    styleUrls: ['./edit-loan-account.component.css'],
+    standalone: false
 })
 export class EditLoanAccountComponent implements OnInit {
   showOtherComponent:boolean = false;

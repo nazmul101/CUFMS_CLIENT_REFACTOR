@@ -24,9 +24,10 @@ import { MemberDetailsCode } from 'src/app/interfaces/loan-info-report';
 import { UserModule, UserInfo } from 'src/app/Models/Common.model';
 
 @Component({
-  selector: 'app-ledger-balance-report',
-  templateUrl: './ledger-balance-report.component.html',
-  styleUrls: ['./ledger-balance-report.component.css'],
+    selector: 'app-ledger-balance-report',
+    templateUrl: './ledger-balance-report.component.html',
+    styleUrls: ['./ledger-balance-report.component.css'],
+    standalone: false
 })
 export class LedgerBalanceReportComponent implements OnInit, OnDestroy {
   public inputHelpData: LoanReceivedReportInputHelp = new LoanReceivedReportInputHelp();

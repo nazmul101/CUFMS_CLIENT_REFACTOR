@@ -19,9 +19,10 @@ import {
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 
 @Component({
-  selector: 'app-day-end-process',
-  templateUrl: './day-end-process.component.html',
-  styleUrls: ['./day-end-process.component.css'],
+    selector: 'app-day-end-process',
+    templateUrl: './day-end-process.component.html',
+    styleUrls: ['./day-end-process.component.css'],
+    standalone: false
 })
 export class DayEndProcessComponent implements OnInit, OnDestroy {
   private destroy$: Subject<void> = new Subject<void>();

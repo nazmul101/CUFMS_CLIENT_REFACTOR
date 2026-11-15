@@ -34,9 +34,10 @@ import { AuditReportPageLoadModel } from '../../../models/audit-reports.model';
 import { Router } from '@angular/router';
 
 @Component({
-  selector: 'app-audit-reports',
-  templateUrl: './audit-reports.component.html',
-  styleUrls: ['./audit-reports.component.css'],
+    selector: 'app-audit-reports',
+    templateUrl: './audit-reports.component.html',
+    styleUrls: ['./audit-reports.component.css'],
+    standalone: false
 })
 export class AuditReportsComponent implements OnInit {
   public inputHelpData: LoanReceivedReportInputHelp =

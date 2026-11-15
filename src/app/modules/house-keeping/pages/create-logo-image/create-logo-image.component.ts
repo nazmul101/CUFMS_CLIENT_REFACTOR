@@ -6,9 +6,10 @@ import { first } from 'rxjs/operators';
 import { HouseKeepingService } from '../../house-keeping.service';
 
 @Component({
-  selector: 'app-create-logo-image',
-  templateUrl: './create-logo-image.component.html',
-  styleUrls: ['./create-logo-image.component.css']
+    selector: 'app-create-logo-image',
+    templateUrl: './create-logo-image.component.html',
+    styleUrls: ['./create-logo-image.component.css'],
+    standalone: false
 })
 export class CreateLogoImageComponent implements OnInit {
 

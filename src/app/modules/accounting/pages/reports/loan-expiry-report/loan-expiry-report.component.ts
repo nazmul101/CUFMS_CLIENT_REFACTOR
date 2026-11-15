@@ -23,9 +23,10 @@ import { LoanInfoReportService } from 'src/app/services/loan-info-report.service
 import { MemberDetailsCode } from 'src/app/interfaces/loan-info-report';
 
 @Component({
-  selector: 'app-loan-expiry-report',
-  templateUrl: './loan-expiry-report.component.html',
-  styleUrls: ['./loan-expiry-report.component.css'],
+    selector: 'app-loan-expiry-report',
+    templateUrl: './loan-expiry-report.component.html',
+    styleUrls: ['./loan-expiry-report.component.css'],
+    standalone: false
 })
 export class LoanExpiryReportComponent implements OnInit, OnDestroy {
   public inputHelpData: LoanReceivedReportInputHelp = new LoanReceivedReportInputHelp();

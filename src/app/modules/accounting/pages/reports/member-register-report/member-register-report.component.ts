@@ -18,9 +18,10 @@ import { DatePipe } from '@angular/common';
 import { IdDescription } from 'src/app/interfaces/id-description';
 
 @Component({
-  selector: 'app-member-register-report',
-  templateUrl: './member-register-report.component.html',
-  styleUrls: ['./member-register-report.component.css'],
+    selector: 'app-member-register-report',
+    templateUrl: './member-register-report.component.html',
+    styleUrls: ['./member-register-report.component.css'],
+    standalone: false
 })
 export class MemberRegisterReportComponent implements OnInit, OnDestroy {
   module: string = '1';

@@ -30,9 +30,10 @@ import { environment } from 'src/environments/environment';
 import { AccountingService } from './../../services/accounting.service';
 
 @Component({
-  selector: 'app-auto-manual-transaction',
-  templateUrl: './auto-manual-transaction.component.html',
-  styleUrls: ['./auto-manual-transaction.component.css'],
+    selector: 'app-auto-manual-transaction',
+    templateUrl: './auto-manual-transaction.component.html',
+    styleUrls: ['./auto-manual-transaction.component.css'],
+    standalone: false
 })
 export class AutoManualTransactionComponent implements OnInit {
   AutoManualTransferForm: UntypedFormGroup;

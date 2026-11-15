@@ -13,9 +13,10 @@ import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
 import { ReportCommonService } from 'src/app/services/report-common.service';
 
 @Component({
-  selector: 'app-rebate-verify-list',
-  templateUrl: './rebate-verify-list.component.html',
-  styleUrls: ['./rebate-verify-list.component.css']
+    selector: 'app-rebate-verify-list',
+    templateUrl: './rebate-verify-list.component.html',
+    styleUrls: ['./rebate-verify-list.component.css'],
+    standalone: false
 })
 export class RebateVerifyListComponent implements OnInit,OnDestroy {
   public accountList: DebateVerifyAccounts[]=[];

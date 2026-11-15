@@ -9,9 +9,10 @@ import {
 import { AccountingService } from '../../services/accounting.service';
 
 @Component({
-  selector: 'app-thana-code-maintenance',
-  templateUrl: './thana-code-maintenance.component.html',
-  styleUrls: ['./thana-code-maintenance.component.css'],
+    selector: 'app-thana-code-maintenance',
+    templateUrl: './thana-code-maintenance.component.html',
+    styleUrls: ['./thana-code-maintenance.component.css'],
+    standalone: false
 })
 export class ThanaCodeMaintenanceComponent implements OnInit {
   divisionList = [];

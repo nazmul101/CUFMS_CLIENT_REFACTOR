@@ -20,9 +20,10 @@ import { LoanInfoReportService } from 'src/app/services/loan-info-report.service
 import { MemberDetailsCode } from 'src/app/interfaces/loan-info-report';
 
 @Component({
-  selector: 'app-account-transfer-report',
-  templateUrl: './account-transfer-report.component.html',
-  styleUrls: ['./account-transfer-report.component.css'],
+    selector: 'app-account-transfer-report',
+    templateUrl: './account-transfer-report.component.html',
+    styleUrls: ['./account-transfer-report.component.css'],
+    standalone: false
 })
 export class AccountTransferReportComponent implements OnInit, OnDestroy {
   public inputHelpData: LoanReceivedReportInputHelp = new LoanReceivedReportInputHelp();

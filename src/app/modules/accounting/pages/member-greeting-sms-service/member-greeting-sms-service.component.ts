@@ -9,9 +9,10 @@ import { GreetingsSMSPageLoadModel } from '../../models/greetings-sms.model';
 import { MobileSmsService } from '../../services/mobile-sms.service';
 
 @Component({
-  selector: 'app-member-greeting-sms-service',
-  templateUrl: './member-greeting-sms-service.component.html',
-  styleUrls: ['./member-greeting-sms-service.component.css'],
+    selector: 'app-member-greeting-sms-service',
+    templateUrl: './member-greeting-sms-service.component.html',
+    styleUrls: ['./member-greeting-sms-service.component.css'],
+    standalone: false
 })
 export class MemberGreetingSmsServiceComponent implements OnInit {
   accTypeList: any;

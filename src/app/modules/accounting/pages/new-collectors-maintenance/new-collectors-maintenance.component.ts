@@ -12,9 +12,10 @@ import {
 import { AccountingService } from '../../services/accounting.service';
 
 @Component({
-  selector: 'app-new-collectors-maintenance',
-  templateUrl: './new-collectors-maintenance.component.html',
-  styleUrls: ['./new-collectors-maintenance.component.css'],
+    selector: 'app-new-collectors-maintenance',
+    templateUrl: './new-collectors-maintenance.component.html',
+    styleUrls: ['./new-collectors-maintenance.component.css'],
+    standalone: false
 })
 export class NewCollectorsMaintenanceComponent implements OnInit {
   collectorList = [];

@@ -9,9 +9,10 @@ import { ParameterMaintenanceCustomerServiceDataTypeModel } from '../../../Model
 import { HouseKeepingService } from '../../house-keeping.service';
 
 @Component({
-  selector: 'app-parameter-maintenance-mutual-aid-service',
-  templateUrl: './parameter-maintenance-mutual-aid-service.component.html',
-  styleUrls: ['./parameter-maintenance-mutual-aid-service.component.css'],
+    selector: 'app-parameter-maintenance-mutual-aid-service',
+    templateUrl: './parameter-maintenance-mutual-aid-service.component.html',
+    styleUrls: ['./parameter-maintenance-mutual-aid-service.component.css'],
+    standalone: false
 })
 export class ParameterMaintenanceMutualAidServiceComponent implements OnInit {
   MutualAidServiceForm: UntypedFormGroup;

@@ -6,9 +6,10 @@ import { takeUntil } from 'rxjs/operators';
 import { AboutComponent } from 'src/app/modules/accounting/pages/about/about.component';
 
 @Component({
-  selector: 'app-footer',
-  templateUrl: './footer.component.html',
-  styleUrls: ['./footer.component.css'],
+    selector: 'app-footer',
+    templateUrl: './footer.component.html',
+    styleUrls: ['./footer.component.css'],
+    standalone: false
 })
 export class FooterComponent implements OnInit, OnDestroy {
   currentYear: any;

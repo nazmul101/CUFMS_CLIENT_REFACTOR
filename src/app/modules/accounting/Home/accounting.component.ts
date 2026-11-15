@@ -1,9 +1,10 @@
 import { Component, OnInit } from '@angular/core';
 
 @Component({
-  selector: 'app-accounting',
-  templateUrl: './accounting.component.html',
-  styleUrls: ['./accounting.component.css']
+    selector: 'app-accounting',
+    templateUrl: './accounting.component.html',
+    styleUrls: ['./accounting.component.css'],
+    standalone: false
 })
 export class AccountingComponent implements OnInit {
   module:string = "1"

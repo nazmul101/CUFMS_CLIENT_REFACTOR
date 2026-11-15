@@ -7,9 +7,10 @@ import { ToastrService } from 'ngx-toastr';
 import { JsonResponseModel } from 'src/app/Models/user-manager.model';
 
 @Component({
-  selector: 'app-reset-user-passward',
-  templateUrl: './reset-user-passward.component.html',
-  styleUrls: ['./reset-user-passward.component.css'],
+    selector: 'app-reset-user-passward',
+    templateUrl: './reset-user-passward.component.html',
+    styleUrls: ['./reset-user-passward.component.css'],
+    standalone: false
 })
 export class ResetUserPasswardComponent implements OnInit {
   userlist = [];

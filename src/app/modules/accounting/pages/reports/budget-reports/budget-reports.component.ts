@@ -20,9 +20,10 @@ import { GLBudgetReportService } from 'src/app/services/gl-budget-report.service
 import { GLBudgetReportPageLoadModel } from '../../../models/gl-budget-report.model';
 
 @Component({
-  selector: 'app-budget-reports',
-  templateUrl: './budget-reports.component.html',
-  styleUrls: ['./budget-reports.component.css'],
+    selector: 'app-budget-reports',
+    templateUrl: './budget-reports.component.html',
+    styleUrls: ['./budget-reports.component.css'],
+    standalone: false
 })
 export class BudgetReportsComponent implements OnInit {
   public inputHelpData: LoanReceivedReportInputHelp = new LoanReceivedReportInputHelp();

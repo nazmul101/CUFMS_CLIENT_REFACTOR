@@ -7,9 +7,10 @@ import { first } from 'rxjs/operators';
 import { AccountingService } from '../../services/accounting.service';
 
 @Component({
-  selector: 'app-verify-member-signature-card',
-  templateUrl: './verify-member-signature-card.component.html',
-  styleUrls: ['./verify-member-signature-card.component.css'],
+    selector: 'app-verify-member-signature-card',
+    templateUrl: './verify-member-signature-card.component.html',
+    styleUrls: ['./verify-member-signature-card.component.css'],
+    standalone: false
 })
 export class VerifyMemberSignatureCardComponent implements OnInit {
   VerifyMemberSignatureCardForm: UntypedFormGroup;

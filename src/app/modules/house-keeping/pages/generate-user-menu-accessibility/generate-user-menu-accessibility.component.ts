@@ -6,9 +6,10 @@ import { HouseKeepingService } from '../../house-keeping.service';
 import { ToastrService } from 'ngx-toastr';
 
 @Component({
-  selector: 'app-generate-user-menu-accessibility',
-  templateUrl: './generate-user-menu-accessibility.component.html',
-  styleUrls: ['./generate-user-menu-accessibility.component.css'],
+    selector: 'app-generate-user-menu-accessibility',
+    templateUrl: './generate-user-menu-accessibility.component.html',
+    styleUrls: ['./generate-user-menu-accessibility.component.css'],
+    standalone: false
 })
 export class GenerateUserMenuAccessibilityComponent implements OnInit {
   allMenuList: any = [];

@@ -21,9 +21,10 @@ import { GLBudgetReportPageLoadModel } from '../../../models/gl-budget-report.mo
 import { IdentityCardReportService } from 'src/app/services/identity-card-report.service';
 
 @Component({
-  selector: 'app-identity-card-list',
-  templateUrl: './identity-card-list.component.html',
-  styleUrls: ['./identity-card-list.component.css'],
+    selector: 'app-identity-card-list',
+    templateUrl: './identity-card-list.component.html',
+    styleUrls: ['./identity-card-list.component.css'],
+    standalone: false
 })
 export class IdentityCardListComponent implements OnInit {
   public inputHelpData: LoanReceivedReportInputHelp = new LoanReceivedReportInputHelp();

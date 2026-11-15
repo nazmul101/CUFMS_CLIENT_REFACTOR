@@ -17,9 +17,10 @@ import { MemberDetailsCode } from 'src/app/interfaces/loan-info-report';
 import { ToastrService } from 'ngx-toastr';
 
 @Component({
-  selector: 'app-guarantor-surity-report',
-  templateUrl: './guarantor-surity-report.component.html',
-  styleUrls: ['./guarantor-surity-report.component.css'],
+    selector: 'app-guarantor-surity-report',
+    templateUrl: './guarantor-surity-report.component.html',
+    styleUrls: ['./guarantor-surity-report.component.css'],
+    standalone: false
 })
 export class GuarantorSurityReportComponent implements OnInit, OnDestroy {
   module: string = '1';

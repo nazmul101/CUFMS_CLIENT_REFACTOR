@@ -8,9 +8,10 @@ import { ToastrService } from 'ngx-toastr';
 import { ModuleListByUser, Module } from '../../../Models/HoseKeepingModel';
 
 @Component({
-  selector: 'app-user-module-control',
-  templateUrl: './user-module-control.component.html',
-  styleUrls: ['./user-module-control.component.css'],
+    selector: 'app-user-module-control',
+    templateUrl: './user-module-control.component.html',
+    styleUrls: ['./user-module-control.component.css'],
+    standalone: false
 })
 export class UserModuleControlComponent implements OnInit {
   allModuleList: Module[] = [];

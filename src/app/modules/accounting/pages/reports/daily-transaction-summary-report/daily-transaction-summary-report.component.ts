@@ -18,9 +18,10 @@ import { DatePipe } from '@angular/common';
 import { IdDescription } from 'src/app/interfaces/id-description';
 
 @Component({
-  selector: 'app-daily-transaction-summary-report',
-  templateUrl: './daily-transaction-summary-report.component.html',
-  styleUrls: ['./daily-transaction-summary-report.component.css'],
+    selector: 'app-daily-transaction-summary-report',
+    templateUrl: './daily-transaction-summary-report.component.html',
+    styleUrls: ['./daily-transaction-summary-report.component.css'],
+    standalone: false
 })
 export class DailyTransactionSummaryReportComponent
   implements OnInit, OnDestroy {

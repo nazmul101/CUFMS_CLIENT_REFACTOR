@@ -8,9 +8,10 @@ import { GLCodeDetailsModel } from '../../models/gl-code-maintenance.model';
 
 
 @Component({
-  selector: 'app-modify-chart-of-account',
-  templateUrl: './modify-chart-of-account.component.html',
-  styleUrls: ['./modify-chart-of-account.component.css']
+    selector: 'app-modify-chart-of-account',
+    templateUrl: './modify-chart-of-account.component.html',
+    styleUrls: ['./modify-chart-of-account.component.css'],
+    standalone: false
 })
 export class ModifyChartOfAccountComponent implements OnInit {
   ModifyChartOfAccount: UntypedFormGroup;

@@ -14,9 +14,10 @@ import { NgxSpinnerService } from 'ngx-spinner';
 import { ToastrService } from 'ngx-toastr';
 
 @Component({
-  selector: 'app-account-type-maintenance',
-  templateUrl: './account-type-maintenance.component.html',
-  styleUrls: ['./account-type-maintenance.component.css'],
+    selector: 'app-account-type-maintenance',
+    templateUrl: './account-type-maintenance.component.html',
+    styleUrls: ['./account-type-maintenance.component.css'],
+    standalone: false
 })
 export class AccountTypeMaintenanceComponent implements OnInit, OnDestroy {
   private destroy$: Subject<void> = new Subject<void>();

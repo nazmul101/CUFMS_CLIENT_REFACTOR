@@ -23,9 +23,10 @@ import {
 import { YearClosingProcessService } from '../../../services/year-closing-process.service';
 
 @Component({
-  selector: 'app-pension-process',
-  templateUrl: './pension-process.component.html',
-  styleUrls: ['./pension-process.component.css'],
+    selector: 'app-pension-process',
+    templateUrl: './pension-process.component.html',
+    styleUrls: ['./pension-process.component.css'],
+    standalone: false
 })
 export class PensionProcessComponent implements OnInit, OnDestroy {
   public branchList: IdDescription[] = [];

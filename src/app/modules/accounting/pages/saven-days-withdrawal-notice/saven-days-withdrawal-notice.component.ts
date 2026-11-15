@@ -11,9 +11,10 @@ import { getCommonData } from 'src/app/selector/user.selectors';
 import { SevenDaysWithdrwalNoticeService } from 'src/app/services/seven-days-withdrawal-notice.service';
 
 @Component({
-  selector: 'app-saven-days-withdrawal-notice',
-  templateUrl: './saven-days-withdrawal-notice.component.html',
-  styleUrls: ['./saven-days-withdrawal-notice.component.css'],
+    selector: 'app-saven-days-withdrawal-notice',
+    templateUrl: './saven-days-withdrawal-notice.component.html',
+    styleUrls: ['./saven-days-withdrawal-notice.component.css'],
+    standalone: false
 })
 export class SavenDaysWithdrawalNoticeComponent implements OnInit {
   SevenDaysWithdrawalForm: UntypedFormGroup;

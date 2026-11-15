@@ -5,9 +5,10 @@ import { first } from 'rxjs/operators';
 import { AccountingService } from '../../services/accounting.service';
 
 @Component({
-  selector: 'app-open-chart-of-account',
-  templateUrl: './open-chart-of-account.component.html',
-  styleUrls: ['./open-chart-of-account.component.css'],
+    selector: 'app-open-chart-of-account',
+    templateUrl: './open-chart-of-account.component.html',
+    styleUrls: ['./open-chart-of-account.component.css'],
+    standalone: false
 })
 export class OpenChartOfAccountComponent implements OnInit {
   OpenChartofAccountForm: UntypedFormGroup;

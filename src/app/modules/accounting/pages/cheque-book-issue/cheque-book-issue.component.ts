@@ -14,9 +14,10 @@ import { AccountingService } from '../../services/accounting.service';
 import { Router } from '@angular/router';
 
 @Component({
-  selector: 'app-cheque-book-issue',
-  templateUrl: './cheque-book-issue.component.html',
-  styleUrls: ['./cheque-book-issue.component.css'],
+    selector: 'app-cheque-book-issue',
+    templateUrl: './cheque-book-issue.component.html',
+    styleUrls: ['./cheque-book-issue.component.css'],
+    standalone: false
 })
 export class ChequeBookIssueComponent implements OnInit {
   module: string = '1';

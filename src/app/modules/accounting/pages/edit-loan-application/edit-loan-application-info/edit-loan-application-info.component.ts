@@ -28,9 +28,10 @@ import { EditLoanApplicationService } from '../../../services/edit-loan-applicat
 import { LoanApplicationEventService } from '../../../services/loan-application-event-service';
 
 @Component({
-  selector: 'app-edit-loan-application-info',
-  templateUrl: './edit-loan-application-info.component.html',
-  styleUrls: ['./edit-loan-application-info.component.css'],
+    selector: 'app-edit-loan-application-info',
+    templateUrl: './edit-loan-application-info.component.html',
+    styleUrls: ['./edit-loan-application-info.component.css'],
+    standalone: false
 })
 export class EditLoanApplicationInfoComponent implements OnInit {
   @Output() callParentFunction: EventEmitter<any> = new EventEmitter<any>();

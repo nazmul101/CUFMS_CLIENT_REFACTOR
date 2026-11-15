@@ -9,9 +9,10 @@ import { NatureCode } from '../../../Models/HoseKeepingModel';
 import { ToastrService } from 'ngx-toastr';
 
 @Component({
-  selector: 'app-nature-code',
-  templateUrl: './nature-code.component.html',
-  styleUrls: ['./nature-code.component.css'],
+    selector: 'app-nature-code',
+    templateUrl: './nature-code.component.html',
+    styleUrls: ['./nature-code.component.css'],
+    standalone: false
 })
 export class NatureCodeComponent implements OnInit {
   dataList: NatureCode[] = [];

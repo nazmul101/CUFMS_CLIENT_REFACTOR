@@ -15,9 +15,10 @@ import { DatePipe } from '@angular/common';
 
 
 @Component({
-  selector: 'app-edit-loan-account-info',
-  templateUrl: './edit-loan-account-info.component.html',
-  styleUrls: ['./edit-loan-account-info.component.css']
+    selector: 'app-edit-loan-account-info',
+    templateUrl: './edit-loan-account-info.component.html',
+    styleUrls: ['./edit-loan-account-info.component.css'],
+    standalone: false
 })
 export class EditLoanAccountInfoComponent implements OnInit {
   @Output() callParentFunction:EventEmitter<any> = new EventEmitter<any>();

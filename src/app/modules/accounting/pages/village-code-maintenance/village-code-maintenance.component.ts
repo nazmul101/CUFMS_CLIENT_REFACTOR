@@ -11,9 +11,10 @@ import {
 import { AccountingService } from '../../services/accounting.service';
 
 @Component({
-  selector: 'app-village-code-maintenance',
-  templateUrl: './village-code-maintenance.component.html',
-  styleUrls: ['./village-code-maintenance.component.css'],
+    selector: 'app-village-code-maintenance',
+    templateUrl: './village-code-maintenance.component.html',
+    styleUrls: ['./village-code-maintenance.component.css'],
+    standalone: false
 })
 
 

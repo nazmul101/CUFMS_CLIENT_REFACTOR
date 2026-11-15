@@ -40,9 +40,10 @@ import { Store, select } from '@ngrx/store';
 import { getCommonData, getUserInfo } from 'src/app/selector/user.selectors';
 
 @Component({
-  selector: 'app-standard-account-int-report',
-  templateUrl: './standard-account-int-report.component.html',
-  styleUrls: ['./standard-account-int-report.component.css'],
+    selector: 'app-standard-account-int-report',
+    templateUrl: './standard-account-int-report.component.html',
+    styleUrls: ['./standard-account-int-report.component.css'],
+    standalone: false
 })
 export class StandardAccountIntReportComponent implements OnInit {
   module: string = '1';

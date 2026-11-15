@@ -10,9 +10,10 @@ import { HouseKeepingService } from '../../house-keeping.service';
 import { ToastrService } from 'ngx-toastr';
 
 @Component({
-  selector: 'app-initialize-user-id',
-  templateUrl: './initialize-user-id.component.html',
-  styleUrls: ['./initialize-user-id.component.css']
+    selector: 'app-initialize-user-id',
+    templateUrl: './initialize-user-id.component.html',
+    styleUrls: ['./initialize-user-id.component.css'],
+    standalone: false
 })
 export class InitializeUserIdComponent implements OnInit, OnDestroy {
   private destroy$: Subject<void> = new Subject<void>();

@@ -33,9 +33,10 @@ import { ActivatedRoute, Router } from '@angular/router';
 import { YeGeneralJournalTransactionService } from 'src/app/services/ye-general-journal-transaction.service';
 
 @Component({
-  selector: 'app-new-fixed-deposit',
-  templateUrl: './new-fixed-deposit.component.html',
-  styleUrls: ['./new-fixed-deposit.component.css'],
+    selector: 'app-new-fixed-deposit',
+    templateUrl: './new-fixed-deposit.component.html',
+    styleUrls: ['./new-fixed-deposit.component.css'],
+    standalone: false
 })
 export class NewFixedDepositComponent implements OnInit, OnDestroy {
   fixedDepositForm: UntypedFormGroup;

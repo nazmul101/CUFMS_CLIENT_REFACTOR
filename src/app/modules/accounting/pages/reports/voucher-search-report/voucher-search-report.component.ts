@@ -20,9 +20,10 @@ import {
 } from '@angular/router';
 
 @Component({
-  selector: 'app-voucher-search-report',
-  templateUrl: './voucher-search-report.component.html',
-  styleUrls: ['./voucher-search-report.component.css'],
+    selector: 'app-voucher-search-report',
+    templateUrl: './voucher-search-report.component.html',
+    styleUrls: ['./voucher-search-report.component.css'],
+    standalone: false
 })
 export class VoucherSearchReportComponent implements OnInit, OnDestroy {
   module: string = '1';

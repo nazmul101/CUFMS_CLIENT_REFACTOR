@@ -23,9 +23,10 @@ import { ReportCommonService } from 'src/app/services/report-common.service';
 import { environment } from 'src/environments/environment';
 import { GLAccountStatementPageLoadModel } from '../../../models/gl-account-statement-report.model';
 @Component({
-  selector: 'app-gl-account-statement-reports',
-  templateUrl: './gl-account-statement-reports.component.html',
-  styleUrls: ['./gl-account-statement-reports.component.css'],
+    selector: 'app-gl-account-statement-reports',
+    templateUrl: './gl-account-statement-reports.component.html',
+    styleUrls: ['./gl-account-statement-reports.component.css'],
+    standalone: false
 })
 export class GlAccountStatementReportsComponent implements OnInit, OnDestroy {
   public inputHelpData: LoanReceivedReportInputHelp =

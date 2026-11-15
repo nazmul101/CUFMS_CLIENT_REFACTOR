@@ -26,9 +26,10 @@ import { ApproveMemberApplicationService } from '../../services/approve-member-a
 import { CreateMemberDdlService } from '../../services/create-member-control-events';
 
 @Component({
-  selector: 'app-open-member-informations',
-  templateUrl: './open-member-informations.component.html',
-  styleUrls: ['./open-member-informations.component.css'],
+    selector: 'app-open-member-informations',
+    templateUrl: './open-member-informations.component.html',
+    styleUrls: ['./open-member-informations.component.css'],
+    standalone: false
 })
 export class OpenMemberInformationsComponent implements OnInit, OnDestroy {
   private destroy$: Subject<void> = new Subject<void>();

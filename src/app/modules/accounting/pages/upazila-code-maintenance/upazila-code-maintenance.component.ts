@@ -6,9 +6,10 @@ import { UpizilaDataRecModel } from '../../models/member-application.model';
 import { AccountingService } from '../../services/accounting.service';
 
 @Component({
-  selector: 'app-upazila-code-maintenance',
-  templateUrl: './upazila-code-maintenance.component.html',
-  styleUrls: ['./upazila-code-maintenance.component.css'],
+    selector: 'app-upazila-code-maintenance',
+    templateUrl: './upazila-code-maintenance.component.html',
+    styleUrls: ['./upazila-code-maintenance.component.css'],
+    standalone: false
 })
 export class UpazilaCodeMaintenanceComponent implements OnInit {
   submitButtonText: string = 'Submit';

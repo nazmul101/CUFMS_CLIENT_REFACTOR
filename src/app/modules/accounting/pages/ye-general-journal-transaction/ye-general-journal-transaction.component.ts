@@ -31,9 +31,10 @@ import {
 import { UserInfo } from 'src/app/Models/Common.model';
 
 @Component({
-  selector: 'app-ye-general-journal-transaction',
-  templateUrl: './ye-general-journal-transaction.component.html',
-  styleUrls: ['./ye-general-journal-transaction.component.css'],
+    selector: 'app-ye-general-journal-transaction',
+    templateUrl: './ye-general-journal-transaction.component.html',
+    styleUrls: ['./ye-general-journal-transaction.component.css'],
+    standalone: false
 })
 export class YeGeneralJournalTransactionComponent implements OnInit {
   private destroy$: Subject<void> = new Subject<void>();

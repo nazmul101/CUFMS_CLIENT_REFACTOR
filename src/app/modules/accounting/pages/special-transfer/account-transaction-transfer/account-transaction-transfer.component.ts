@@ -9,9 +9,10 @@ import { ApplicationCommonService } from 'src/app/services/application-common.se
 import { EditLoanAccountService } from 'src/app/services/edit-loan-account.service';
 
 @Component({
-  selector: 'app-account-transaction-transfer',
-  templateUrl: './account-transaction-transfer.component.html',
-  styleUrls: ['./account-transaction-transfer.component.css'],
+    selector: 'app-account-transaction-transfer',
+    templateUrl: './account-transaction-transfer.component.html',
+    styleUrls: ['./account-transaction-transfer.component.css'],
+    standalone: false
 })
 export class AccountTransactionTransferComponent implements OnInit {
   accountTransferTrnForm: UntypedFormGroup;

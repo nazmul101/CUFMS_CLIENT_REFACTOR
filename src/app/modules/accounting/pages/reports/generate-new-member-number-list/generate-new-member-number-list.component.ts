@@ -18,9 +18,10 @@ import { MemberNumberGenerateReportInputHelp } from 'src/app/Models/generate-new
 import { ToastrService } from 'ngx-toastr';
 
 @Component({
-  selector: 'app-generate-new-member-number-list',
-  templateUrl: './generate-new-member-number-list.component.html',
-  styleUrls: ['./generate-new-member-number-list.component.css'],
+    selector: 'app-generate-new-member-number-list',
+    templateUrl: './generate-new-member-number-list.component.html',
+    styleUrls: ['./generate-new-member-number-list.component.css'],
+    standalone: false
 })
 export class GenerateNewMemberNumberListComponent implements OnInit, OnDestroy {
   module: string = '1';

@@ -24,9 +24,10 @@ import { MemberDetailsCode } from 'src/app/interfaces/loan-info-report';
 import { UserModule, UserInfo } from 'src/app/Models/Common.model';
 
 @Component({
-  selector: 'app-cash-collection-report',
-  templateUrl: './cash-collection-report.component.html',
-  styleUrls: ['./cash-collection-report.component.css'],
+    selector: 'app-cash-collection-report',
+    templateUrl: './cash-collection-report.component.html',
+    styleUrls: ['./cash-collection-report.component.css'],
+    standalone: false
 })
 export class CashCollectionReportComponent implements OnInit, OnDestroy {
   public inputHelpData: LoanReceivedReportInputHelp = new LoanReceivedReportInputHelp();

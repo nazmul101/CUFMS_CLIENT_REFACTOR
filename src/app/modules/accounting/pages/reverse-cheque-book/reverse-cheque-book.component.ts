@@ -9,9 +9,10 @@ import { AccountingService } from '../../services/accounting.service';
 import { ToastrService } from 'ngx-toastr';
 
 @Component({
-  selector: 'app-reverse-cheque-book',
-  templateUrl: './reverse-cheque-book.component.html',
-  styleUrls: ['./reverse-cheque-book.component.css'],
+    selector: 'app-reverse-cheque-book',
+    templateUrl: './reverse-cheque-book.component.html',
+    styleUrls: ['./reverse-cheque-book.component.css'],
+    standalone: false
 })
 export class ReverseChequeBookComponent implements OnInit {
   ChequeBookReverseForm: UntypedFormGroup;

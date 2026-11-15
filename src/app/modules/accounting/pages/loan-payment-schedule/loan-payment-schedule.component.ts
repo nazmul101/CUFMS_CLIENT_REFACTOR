@@ -18,9 +18,10 @@ import { BudgetInputLoadModel } from '../../models/accounting-input-budget.model
 import { LoanPaymentScheduleService } from '../../services/loan-payment-schedule.service';
 
 @Component({
-  selector: 'app-loan-payment-schedule',
-  templateUrl: './loan-payment-schedule.component.html',
-  styleUrls: ['./loan-payment-schedule.component.css'],
+    selector: 'app-loan-payment-schedule',
+    templateUrl: './loan-payment-schedule.component.html',
+    styleUrls: ['./loan-payment-schedule.component.css'],
+    standalone: false
 })
 export class LoanPaymentScheduleComponent implements OnInit {
   loanCalMethodList: IdDescription[] = [];

@@ -9,9 +9,10 @@ import { first } from 'rxjs/operators';
 import { CsLoanRescheduleService } from '../../services/cs-loan-reschedule.service';
 
 @Component({
-  selector: 'app-cs-loan-reschedule',
-  templateUrl: './cs-loan-reschedule.component.html',
-  styleUrls: ['./cs-loan-reschedule.component.css'],
+    selector: 'app-cs-loan-reschedule',
+    templateUrl: './cs-loan-reschedule.component.html',
+    styleUrls: ['./cs-loan-reschedule.component.css'],
+    standalone: false
 })
 export class CsLoanRescheduleComponent implements OnInit {
   csLoanReScheduleForm: UntypedFormGroup;

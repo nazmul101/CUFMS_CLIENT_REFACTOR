@@ -13,9 +13,10 @@ import { AccTypeModel } from '../../../models/member-application.model';
 import { EditLoanApplicationService } from '../../../services/edit-loan-application.service';
 
 @Component({
-  selector: 'app-loan-application-report',
-  templateUrl: './loan-application-report.component.html',
-  styleUrls: ['./loan-application-report.component.css'],
+    selector: 'app-loan-application-report',
+    templateUrl: './loan-application-report.component.html',
+    styleUrls: ['./loan-application-report.component.css'],
+    standalone: false
 })
 export class LoanApplicationReportComponent implements OnInit {
   LoanApplicationReportForm: UntypedFormGroup;

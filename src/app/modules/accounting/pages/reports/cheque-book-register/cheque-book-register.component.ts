@@ -21,9 +21,10 @@ import { ReportCommonService } from 'src/app/services/report-common.service';
 import { environment } from 'src/environments/environment';
 
 @Component({
-  selector: 'app-cheque-book-register',
-  templateUrl: './cheque-book-register.component.html',
-  styleUrls: ['./cheque-book-register.component.css'],
+    selector: 'app-cheque-book-register',
+    templateUrl: './cheque-book-register.component.html',
+    styleUrls: ['./cheque-book-register.component.css'],
+    standalone: false
 })
 export class ChequeBookRegisterComponent implements OnInit, OnDestroy {
   iFrameUrl: SafeResourceUrl;

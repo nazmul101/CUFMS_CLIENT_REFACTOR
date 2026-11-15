@@ -21,9 +21,10 @@ import { VerifyMemberApplicationService } from '../../services/verify-member-app
 import { VerifyNewLoanApplicationService } from '../../services/verify-new-loan-application.service';
 
 @Component({
-  selector: 'app-verify-loan-application',
-  templateUrl: './verify-loan-application.component.html',
-  styleUrls: ['./verify-loan-application.component.css'],
+    selector: 'app-verify-loan-application',
+    templateUrl: './verify-loan-application.component.html',
+    styleUrls: ['./verify-loan-application.component.css'],
+    standalone: false
 })
 export class VerifyLoanApplicationComponent implements OnInit {
   memberVerifyForm: UntypedFormGroup;

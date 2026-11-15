@@ -16,9 +16,10 @@ import { MemberDetailsCode } from 'src/app/interfaces/loan-info-report';
 import { ToastrService } from 'ngx-toastr';
 
 @Component({
-  selector: 'app-loan-information-report',
-  templateUrl: './loan-information-report.component.html',
-  styleUrls: ['./loan-information-report.component.css'],
+    selector: 'app-loan-information-report',
+    templateUrl: './loan-information-report.component.html',
+    styleUrls: ['./loan-information-report.component.css'],
+    standalone: false
 })
 export class LoanInformationReportComponent implements OnInit, OnDestroy {
   module: string = '1';

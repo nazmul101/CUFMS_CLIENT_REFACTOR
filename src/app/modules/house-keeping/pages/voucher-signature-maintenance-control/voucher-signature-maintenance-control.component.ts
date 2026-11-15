@@ -13,9 +13,10 @@ import { VoucherSignatureMaintenanceService } from 'src/app/services/voucher-sig
 import { HouseKeepingService } from '../../house-keeping.service';
 
 @Component({
-  selector: 'app-voucher-signature-maintenance-control',
-  templateUrl: './voucher-signature-maintenance-control.component.html',
-  styleUrls: ['./voucher-signature-maintenance-control.component.css']
+    selector: 'app-voucher-signature-maintenance-control',
+    templateUrl: './voucher-signature-maintenance-control.component.html',
+    styleUrls: ['./voucher-signature-maintenance-control.component.css'],
+    standalone: false
 })
 export class VoucherSignatureMaintenanceControlComponent implements OnInit {
   private destroy$: Subject<void> = new Subject<void>();

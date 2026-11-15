@@ -14,9 +14,10 @@ import { IdDescription } from 'src/app/interfaces/id-description';
 import { HolidaySetupService } from '../../../services/holiday-setup.service';
 
 @Component({
-  selector: 'app-holiday-type',
-  templateUrl: './holiday-type.component.html',
-  styleUrls: ['./holiday-type.component.css'],
+    selector: 'app-holiday-type',
+    templateUrl: './holiday-type.component.html',
+    styleUrls: ['./holiday-type.component.css'],
+    standalone: false
 })
 export class HolidayTypeComponent implements OnInit, OnDestroy {
   public dataList: IdDescription[] = [];

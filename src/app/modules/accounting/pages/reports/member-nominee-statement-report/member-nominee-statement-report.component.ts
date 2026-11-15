@@ -22,9 +22,10 @@ import { ReportCommonService } from 'src/app/services/report-common.service';
 import { environment } from 'src/environments/environment';
 
 @Component({
-  selector: 'app-member-nominee-statement-report',
-  templateUrl: './member-nominee-statement-report.component.html',
-  styleUrls: ['./member-nominee-statement-report.component.css'],
+    selector: 'app-member-nominee-statement-report',
+    templateUrl: './member-nominee-statement-report.component.html',
+    styleUrls: ['./member-nominee-statement-report.component.css'],
+    standalone: false
 })
 export class MemberNomineeStatementReportComponent
   implements OnInit, OnDestroy {

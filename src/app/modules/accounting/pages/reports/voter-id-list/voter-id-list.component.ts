@@ -38,9 +38,10 @@ import { Router } from '@angular/router';
 //import { Console } from 'console';
 
 @Component({
-  selector: 'app-voter-id-list',
-  templateUrl: './voter-id-list.component.html',
-  styleUrls: ['./voter-id-list.component.css'],
+    selector: 'app-voter-id-list',
+    templateUrl: './voter-id-list.component.html',
+    styleUrls: ['./voter-id-list.component.css'],
+    standalone: false
 })
 export class VoterIdListComponent implements OnInit {
   public inputHelpData: LoanReceivedReportInputHelp = new LoanReceivedReportInputHelp();

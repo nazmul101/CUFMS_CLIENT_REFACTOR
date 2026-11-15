@@ -5,9 +5,10 @@ import { first } from 'rxjs/operators';
 import { HouseKeepingService } from '../../house-keeping.service';
 import { ToastrService } from 'ngx-toastr';
 @Component({
-  selector: 'app-account-open-control-maintenance',
-  templateUrl: './account-open-control-maintenance.component.html',
-  styleUrls: ['./account-open-control-maintenance.component.css'],
+    selector: 'app-account-open-control-maintenance',
+    templateUrl: './account-open-control-maintenance.component.html',
+    styleUrls: ['./account-open-control-maintenance.component.css'],
+    standalone: false
 })
 export class AccountOpenControlMaintenanceComponent implements OnInit {
   submitButtonText: string = 'Submit';

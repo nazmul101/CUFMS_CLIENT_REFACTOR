@@ -29,9 +29,10 @@ import {
 } from '@angular/router';
 
 @Component({
-  selector: 'app-booth-cs-voucher-wise-transaction-report',
-  templateUrl: './booth-cs-voucher-wise-transaction-report.component.html',
-  styleUrls: ['./booth-cs-voucher-wise-transaction-report.component.css'],
+    selector: 'app-booth-cs-voucher-wise-transaction-report',
+    templateUrl: './booth-cs-voucher-wise-transaction-report.component.html',
+    styleUrls: ['./booth-cs-voucher-wise-transaction-report.component.css'],
+    standalone: false
 })
 export class BoothCsVoucherWiseTransactionReportComponent
   implements OnInit, OnDestroy {

@@ -18,9 +18,10 @@ import { DayStartProcessComponent } from '../day-start-process/day-start-process
 import { DayStartProcessService } from 'src/app/services/day-start-process.service';
 
 @Component({
-  selector: 'app-home-page',
-  templateUrl: './home-page.component.html',
-  styleUrls: ['./home-page.component.css']
+    selector: 'app-home-page',
+    templateUrl: './home-page.component.html',
+    styleUrls: ['./home-page.component.css'],
+    standalone: false
 })
 export class HomePageComponent implements OnInit,OnDestroy {
   dataList:UserModule[] = [];

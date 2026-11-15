@@ -34,9 +34,10 @@ import {
 } from '@angular/router';
 
 @Component({
-  selector: 'app-account-statement-report',
-  templateUrl: './account-statement-report.component.html',
-  styleUrls: ['./account-statement-report.component.css'],
+    selector: 'app-account-statement-report',
+    templateUrl: './account-statement-report.component.html',
+    styleUrls: ['./account-statement-report.component.css'],
+    standalone: false
 })
 export class AccountStatementReportComponent implements OnInit, OnDestroy {
   module: string = '1';

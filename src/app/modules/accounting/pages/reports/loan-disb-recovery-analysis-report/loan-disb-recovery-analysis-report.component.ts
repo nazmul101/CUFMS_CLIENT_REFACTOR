@@ -37,9 +37,10 @@ import { MutualAidServiceReportPageLoadModel } from '../../../models/mutual-aid-
 import { IdDescription } from 'src/app/interfaces/id-description';
 
 @Component({
-  selector: 'app-loan-disb-recovery-analysis-report',
-  templateUrl: './loan-disb-recovery-analysis-report.component.html',
-  styleUrls: ['./loan-disb-recovery-analysis-report.component.css'],
+    selector: 'app-loan-disb-recovery-analysis-report',
+    templateUrl: './loan-disb-recovery-analysis-report.component.html',
+    styleUrls: ['./loan-disb-recovery-analysis-report.component.css'],
+    standalone: false
 })
 export class LoanDisbRecoveryAnalysisReportComponent implements OnInit {
   public inputHelpData: LoanReceivedReportInputHelp = new LoanReceivedReportInputHelp();

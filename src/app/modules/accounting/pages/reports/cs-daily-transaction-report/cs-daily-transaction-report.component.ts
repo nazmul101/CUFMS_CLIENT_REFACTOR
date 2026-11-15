@@ -26,9 +26,10 @@ import { MemberDetailsCode } from 'src/app/interfaces/loan-info-report';
 import { UserModule, UserInfo } from 'src/app/Models/Common.model';
 
 @Component({
-  selector: 'app-cs-daily-transaction-report',
-  templateUrl: './cs-daily-transaction-report.component.html',
-  styleUrls: ['./cs-daily-transaction-report.component.css'],
+    selector: 'app-cs-daily-transaction-report',
+    templateUrl: './cs-daily-transaction-report.component.html',
+    styleUrls: ['./cs-daily-transaction-report.component.css'],
+    standalone: false
 })
 export class CsDailyTransactionReportComponent implements OnInit, OnDestroy {
   public inputHelpData: LoanReceivedReportInputHelp = new LoanReceivedReportInputHelp();

@@ -14,9 +14,10 @@ import { Store, select } from '@ngrx/store';
 import { IApplicationCommonModel } from 'src/app/Models/Common.model';
 
 @Component({
-  selector: 'app-cheque-book-counter-modal',
-  templateUrl: './cheque-book-counter-modal.component.html',
-  styleUrls: ['./cheque-book-counter-modal.component.css']
+    selector: 'app-cheque-book-counter-modal',
+    templateUrl: './cheque-book-counter-modal.component.html',
+    styleUrls: ['./cheque-book-counter-modal.component.css'],
+    standalone: false
 })
 export class ChequeBookCounterModalComponent implements OnInit {
   module: string = '1';

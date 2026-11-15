@@ -9,9 +9,10 @@ import { first } from 'rxjs/operators';
 import { TimeAllowenceService } from '../../services/time-allowence.service';
 
 @Component({
-  selector: 'app-loan-time-allowance',
-  templateUrl: './loan-time-allowance.component.html',
-  styleUrls: ['./loan-time-allowance.component.css']
+    selector: 'app-loan-time-allowance',
+    templateUrl: './loan-time-allowance.component.html',
+    styleUrls: ['./loan-time-allowance.component.css'],
+    standalone: false
 })
 export class LoanTimeAllowanceComponent implements OnInit {
 

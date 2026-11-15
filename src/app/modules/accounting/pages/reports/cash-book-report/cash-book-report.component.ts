@@ -25,9 +25,10 @@ import { UserModule, UserInfo } from 'src/app/Models/Common.model';
 import { Router } from '@angular/router';
 
 @Component({
-  selector: 'app-cash-book-report',
-  templateUrl: './cash-book-report.component.html',
-  styleUrls: ['./cash-book-report.component.css'],
+    selector: 'app-cash-book-report',
+    templateUrl: './cash-book-report.component.html',
+    styleUrls: ['./cash-book-report.component.css'],
+    standalone: false
 })
 export class CashBookReportComponent implements OnInit, OnDestroy {
   public inputHelpData: LoanReceivedReportInputHelp = new LoanReceivedReportInputHelp();

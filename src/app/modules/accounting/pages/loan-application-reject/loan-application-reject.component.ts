@@ -10,9 +10,10 @@ import { IdDescription } from 'src/app/interfaces/id-description';
 import { RejectLoanApplicationService } from '../../services/reject-loan-application.service';
 
 @Component({
-  selector: 'app-loan-application-reject',
-  templateUrl: './loan-application-reject.component.html',
-  styleUrls: ['./loan-application-reject.component.css'],
+    selector: 'app-loan-application-reject',
+    templateUrl: './loan-application-reject.component.html',
+    styleUrls: ['./loan-application-reject.component.css'],
+    standalone: false
 })
 export class LoanApplicationRejectComponent implements OnInit {
   editLoanAccountForm: UntypedFormGroup;

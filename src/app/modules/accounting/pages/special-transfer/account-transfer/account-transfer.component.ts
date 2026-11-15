@@ -20,9 +20,10 @@ import {
 import { LoanReceivedReportService } from 'src/app/services/loanreceived-report.service';
 
 @Component({
-  selector: 'app-account-transfer',
-  templateUrl: './account-transfer.component.html',
-  styleUrls: ['./account-transfer.component.css'],
+    selector: 'app-account-transfer',
+    templateUrl: './account-transfer.component.html',
+    styleUrls: ['./account-transfer.component.css'],
+    standalone: false
 })
 export class AccountTransferComponent implements OnInit {
   private destroy$: Subject<void> = new Subject<void>();

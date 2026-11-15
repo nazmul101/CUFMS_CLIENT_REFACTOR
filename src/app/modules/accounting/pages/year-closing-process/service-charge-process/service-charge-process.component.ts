@@ -27,9 +27,10 @@ import {
 import { YearClosingProcessService } from '../../../services/year-closing-process.service';
 
 @Component({
-  selector: 'app-service-charge-process',
-  templateUrl: './service-charge-process.component.html',
-  styleUrls: ['./service-charge-process.component.css'],
+    selector: 'app-service-charge-process',
+    templateUrl: './service-charge-process.component.html',
+    styleUrls: ['./service-charge-process.component.css'],
+    standalone: false
 })
 export class ServiceChargeProcessComponent implements OnInit, OnDestroy {
   public accountTypeList: IdDescription[] = [];

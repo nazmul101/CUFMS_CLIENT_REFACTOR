@@ -26,9 +26,10 @@ import { MemberDetailsCode } from 'src/app/interfaces/loan-info-report';
 import { UserModule, UserInfo } from 'src/app/Models/Common.model';
 
 @Component({
-  selector: 'app-journal-report',
-  templateUrl: './journal-report.component.html',
-  styleUrls: ['./journal-report.component.css'],
+    selector: 'app-journal-report',
+    templateUrl: './journal-report.component.html',
+    styleUrls: ['./journal-report.component.css'],
+    standalone: false
 })
 export class JournalReportComponent implements OnInit, OnDestroy {
   public inputHelpData: LoanReceivedReportInputHelp = new LoanReceivedReportInputHelp();

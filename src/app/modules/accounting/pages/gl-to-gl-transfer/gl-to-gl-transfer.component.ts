@@ -19,9 +19,10 @@ import { SelectListFilter } from 'src/app/filters/select-list-filter';
 import { DatePipe } from '@angular/common';
 
 @Component({
-  selector: 'app-gl-to-gl-transfer',
-  templateUrl: './gl-to-gl-transfer.component.html',
-  styleUrls: ['./gl-to-gl-transfer.component.css'],
+    selector: 'app-gl-to-gl-transfer',
+    templateUrl: './gl-to-gl-transfer.component.html',
+    styleUrls: ['./gl-to-gl-transfer.component.css'],
+    standalone: false
 })
 export class GlToGlTransferComponent implements OnInit {
   private destroy$: Subject<void> = new Subject<void>();

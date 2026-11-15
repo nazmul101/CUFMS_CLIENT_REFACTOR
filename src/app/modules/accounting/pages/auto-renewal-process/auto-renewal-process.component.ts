@@ -14,9 +14,10 @@ import { environment } from 'src/environments/environment';
 import { ReportCommonService } from 'src/app/services/report-common.service';
 
 @Component({
-  selector: 'app-auto-renewal-process',
-  templateUrl: './auto-renewal-process.component.html',
-  styleUrls: ['./auto-renewal-process.component.css'],
+    selector: 'app-auto-renewal-process',
+    templateUrl: './auto-renewal-process.component.html',
+    styleUrls: ['./auto-renewal-process.component.css'],
+    standalone: false
 })
 export class AutoRenewalProcessComponent implements OnInit {
   private destroy$: Subject<void> = new Subject<void>();

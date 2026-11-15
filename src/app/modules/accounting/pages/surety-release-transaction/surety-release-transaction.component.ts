@@ -9,9 +9,10 @@ import { first } from 'rxjs/operators';
 import { SuretyReleaseTransactionService } from '../../services/surety-release-transaction.service';
 
 @Component({
-  selector: 'app-surety-release-transaction',
-  templateUrl: './surety-release-transaction.component.html',
-  styleUrls: ['./surety-release-transaction.component.css'],
+    selector: 'app-surety-release-transaction',
+    templateUrl: './surety-release-transaction.component.html',
+    styleUrls: ['./surety-release-transaction.component.css'],
+    standalone: false
 })
 export class SuretyReleaseTransactionComponent implements OnInit {
   CtrlPrmAutoVchFlag: boolean;

@@ -10,9 +10,10 @@ import { ParameterMainSysInputHelp } from 'src/app/interfaces/parameter-maintena
 import { ParameterMainSysService } from 'src/app/services/parameter-maintenance-sys.service';
 
 @Component({
-  selector: 'app-parameter-maintenance-sys',
-  templateUrl: './parameter-maintenance-sys.component.html',
-  styleUrls: ['./parameter-maintenance-sys.component.css'],
+    selector: 'app-parameter-maintenance-sys',
+    templateUrl: './parameter-maintenance-sys.component.html',
+    styleUrls: ['./parameter-maintenance-sys.component.css'],
+    standalone: false
 })
 export class ParameterMaintenanceSysComponent implements OnInit {
   private destroy$: Subject<void> = new Subject<void>();

@@ -7,9 +7,10 @@ import { first } from 'rxjs/operators';
 import { SuretyReleaseTransactionService } from '../../services/surety-release-transaction.service';
 
 @Component({
-  selector: 'app-surety-refund-transaction',
-  templateUrl: './surety-refund-transaction.component.html',
-  styleUrls: ['./surety-refund-transaction.component.css'],
+    selector: 'app-surety-refund-transaction',
+    templateUrl: './surety-refund-transaction.component.html',
+    styleUrls: ['./surety-refund-transaction.component.css'],
+    standalone: false
 })
 export class SuretyRefundTransactionComponent implements OnInit {
   suretyRefundForm: UntypedFormGroup;

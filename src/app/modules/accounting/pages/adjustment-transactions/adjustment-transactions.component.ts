@@ -34,9 +34,10 @@ import {
 } from '../../models/adjustment-transaction.model';
 
 @Component({
-  selector: 'app-adjustment-transactions',
-  templateUrl: './adjustment-transactions.component.html',
-  styleUrls: ['./adjustment-transactions.component.css'],
+    selector: 'app-adjustment-transactions',
+    templateUrl: './adjustment-transactions.component.html',
+    styleUrls: ['./adjustment-transactions.component.css'],
+    standalone: false
 })
 export class AdjustmentTransactionsComponent implements OnInit, OnDestroy {
   UserData: UserInfo;

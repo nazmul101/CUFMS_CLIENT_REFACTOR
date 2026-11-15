@@ -34,9 +34,10 @@ import {
 } from '../../../models/loan-defaulter-report.model';
 
 @Component({
-  selector: 'app-loan-defaulter-report',
-  templateUrl: './loan-defaulter-report.component.html',
-  styleUrls: ['./loan-defaulter-report.component.css'],
+    selector: 'app-loan-defaulter-report',
+    templateUrl: './loan-defaulter-report.component.html',
+    styleUrls: ['./loan-defaulter-report.component.css'],
+    standalone: false
 })
 export class LoanDefaulterReportComponent implements OnInit {
   public inputHelpData: LoanReceivedReportInputHelp = new LoanReceivedReportInputHelp();

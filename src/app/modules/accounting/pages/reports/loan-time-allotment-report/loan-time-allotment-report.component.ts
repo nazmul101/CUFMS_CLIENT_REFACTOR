@@ -23,9 +23,10 @@ import { LoanInfoReportService } from 'src/app/services/loan-info-report.service
 import { MemberDetailsCode } from 'src/app/interfaces/loan-info-report';
 
 @Component({
-  selector: 'app-loan-time-allotment-report',
-  templateUrl: './loan-time-allotment-report.component.html',
-  styleUrls: ['./loan-time-allotment-report.component.css'],
+    selector: 'app-loan-time-allotment-report',
+    templateUrl: './loan-time-allotment-report.component.html',
+    styleUrls: ['./loan-time-allotment-report.component.css'],
+    standalone: false
 })
 export class LoanTimeAllotmentReportComponent implements OnInit, OnDestroy {
   public inputHelpData: LoanReceivedReportInputHelp = new LoanReceivedReportInputHelp();

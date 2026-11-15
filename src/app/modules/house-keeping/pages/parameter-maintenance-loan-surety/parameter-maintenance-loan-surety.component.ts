@@ -12,9 +12,10 @@ import {
 import { HouseKeepingService } from '../../house-keeping.service';
 
 @Component({
-  selector: 'app-parameter-maintenance-loan-surety',
-  templateUrl: './parameter-maintenance-loan-surety.component.html',
-  styleUrls: ['./parameter-maintenance-loan-surety.component.css'],
+    selector: 'app-parameter-maintenance-loan-surety',
+    templateUrl: './parameter-maintenance-loan-surety.component.html',
+    styleUrls: ['./parameter-maintenance-loan-surety.component.css'],
+    standalone: false
 })
 export class ParameterMaintenanceLoanSuretyComponent implements OnInit {
   LoanSuretyForm: UntypedFormGroup;

@@ -23,9 +23,10 @@ import { environment } from 'src/environments/environment';
 import { LedgerBalanceReportPageLoadModel } from '../../../models/ledger-balance-report.model';
 
 @Component({
-  selector: 'app-ledger-balance-report-by-ctrl',
-  templateUrl: './ledger-balance-report-by-ctrl.component.html',
-  styleUrls: ['./ledger-balance-report-by-ctrl.component.css'],
+    selector: 'app-ledger-balance-report-by-ctrl',
+    templateUrl: './ledger-balance-report-by-ctrl.component.html',
+    styleUrls: ['./ledger-balance-report-by-ctrl.component.css'],
+    standalone: false
 })
 export class LedgerBalanceReportByCtrlComponent implements OnInit {
   public inputHelpData: LoanReceivedReportInputHelp = new LoanReceivedReportInputHelp();

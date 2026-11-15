@@ -8,9 +8,10 @@ import { MemberApplicationInputHelp } from '../../models/member-application.mode
 import { AccountingService } from '../../services/accounting.service';
 
 @Component({
-  selector: 'app-counter-cheque-book',
-  templateUrl: './counter-cheque-book.component.html',
-  styleUrls: ['./counter-cheque-book.component.css'],
+    selector: 'app-counter-cheque-book',
+    templateUrl: './counter-cheque-book.component.html',
+    styleUrls: ['./counter-cheque-book.component.css'],
+    standalone: false
 })
 export class CounterChequeBookComponent implements OnInit {
   // ChequeCounterForm: FormGroup;

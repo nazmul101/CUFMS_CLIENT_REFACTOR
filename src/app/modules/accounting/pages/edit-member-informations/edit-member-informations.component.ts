@@ -21,9 +21,10 @@ import {
 import { AccountingService } from '../../services/accounting.service';
 import { CreateMemberDdlService } from '../../services/create-member-control-events';
 @Component({
-  selector: 'app-edit-member-informations',
-  templateUrl: './edit-member-informations.component.html',
-  styleUrls: ['./edit-member-informations.component.css'],
+    selector: 'app-edit-member-informations',
+    templateUrl: './edit-member-informations.component.html',
+    styleUrls: ['./edit-member-informations.component.css'],
+    standalone: false
 })
 export class EditMemberInformationsComponent implements OnInit {
   memberInfo: EditMemberInformationModel;

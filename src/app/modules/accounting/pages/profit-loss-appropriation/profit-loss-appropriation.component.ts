@@ -18,9 +18,10 @@ import { Subject } from 'rxjs';
 import { environment } from 'src/environments/environment';
 
 @Component({
-  selector: 'app-profit-loss-appropriation',
-  templateUrl: './profit-loss-appropriation.component.html',
-  styleUrls: ['./profit-loss-appropriation.component.css'],
+    selector: 'app-profit-loss-appropriation',
+    templateUrl: './profit-loss-appropriation.component.html',
+    styleUrls: ['./profit-loss-appropriation.component.css'],
+    standalone: false
 })
 export class ProfitLossAppropriationComponent implements OnInit {
   public inputHelpData: LoanReceivedReportInputHelp =

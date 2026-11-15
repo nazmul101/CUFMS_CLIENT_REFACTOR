@@ -15,9 +15,10 @@ import { CoaReportService } from 'src/app/services/coa-report.service';
 import { IdDescription } from 'src/app/interfaces/id-description';
 
 @Component({
-  selector: 'app-chart-of-account-report',
-  templateUrl: './chart-of-account-report.component.html',
-  styleUrls: ['./chart-of-account-report.component.css'],
+    selector: 'app-chart-of-account-report',
+    templateUrl: './chart-of-account-report.component.html',
+    styleUrls: ['./chart-of-account-report.component.css'],
+    standalone: false
 })
 export class ChartOfAccountReportComponent implements OnInit, OnDestroy {
   iFrameUrl: SafeResourceUrl;

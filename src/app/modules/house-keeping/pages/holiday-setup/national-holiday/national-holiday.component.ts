@@ -12,9 +12,10 @@ import { INationalHolidayViewModel } from '../../../models/holiday-setup-model';
 import { HolidaySetupService } from '../../../services/holiday-setup.service';
 
 @Component({
-  selector: 'app-national-holiday',
-  templateUrl: './national-holiday.component.html',
-  styleUrls: ['./national-holiday.component.css']
+    selector: 'app-national-holiday',
+    templateUrl: './national-holiday.component.html',
+    styleUrls: ['./national-holiday.component.css'],
+    standalone: false
 })
 export class NationalHolidayComponent implements OnInit, OnDestroy {
   bsValue = new Date();

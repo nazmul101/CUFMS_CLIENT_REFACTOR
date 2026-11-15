@@ -7,9 +7,10 @@ import { BankCodeModel } from 'src/app/modules/Models/HoseKeepingModel';
 import { HouseKeepingService } from '../../house-keeping.service';
 
 @Component({
-  selector: 'app-bank-code-maintenance',
-  templateUrl: './bank-code-maintenance.component.html',
-  styleUrls: ['./bank-code-maintenance.component.css'],
+    selector: 'app-bank-code-maintenance',
+    templateUrl: './bank-code-maintenance.component.html',
+    styleUrls: ['./bank-code-maintenance.component.css'],
+    standalone: false
 })
 export class BankCodeMaintenanceComponent implements OnInit {
   dataList: BankCodeModel[] = [];

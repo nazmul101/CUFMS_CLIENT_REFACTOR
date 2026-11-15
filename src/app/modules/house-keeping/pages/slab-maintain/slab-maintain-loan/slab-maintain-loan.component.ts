@@ -9,9 +9,10 @@ import { HouseKeepingService } from '../../../house-keeping.service';
 import { SlabMaintainService } from '../../../services/slab-maintain.service';
 
 @Component({
-  selector: 'app-slab-maintain-loan',
-  templateUrl: './slab-maintain-loan.component.html',
-  styleUrls: ['./slab-maintain-loan.component.css']
+    selector: 'app-slab-maintain-loan',
+    templateUrl: './slab-maintain-loan.component.html',
+    styleUrls: ['./slab-maintain-loan.component.css'],
+    standalone: false
 })
 export class SlabMaintainLoanComponent implements OnInit {
   dataList:SlabGvDetails7Model[] =[];

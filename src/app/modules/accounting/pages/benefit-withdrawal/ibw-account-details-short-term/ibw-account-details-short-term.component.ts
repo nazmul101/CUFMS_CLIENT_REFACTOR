@@ -2,9 +2,10 @@ import { Component, Input, OnInit } from '@angular/core';
 import { IInterestAccountDetails } from '../../../models/interest-withdrawal.model';
 
 @Component({
-  selector: 'app-ibw-account-details-short-term',
-  templateUrl: './ibw-account-details-short-term.component.html',
-  styleUrls: ['./ibw-account-details-short-term.component.css']
+    selector: 'app-ibw-account-details-short-term',
+    templateUrl: './ibw-account-details-short-term.component.html',
+    styleUrls: ['./ibw-account-details-short-term.component.css'],
+    standalone: false
 })
 export class IbwAccountDetailsShortTermComponent implements OnInit {
 

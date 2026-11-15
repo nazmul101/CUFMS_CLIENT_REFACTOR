@@ -39,9 +39,10 @@ import { ReceivedAndPaymentReportService } from 'src/app/services/receive-and-pa
 import { Router } from '@angular/router';
 
 @Component({
-  selector: 'app-received-and-payment-reports',
-  templateUrl: './received-and-payment-reports.component.html',
-  styleUrls: ['./received-and-payment-reports.component.css'],
+    selector: 'app-received-and-payment-reports',
+    templateUrl: './received-and-payment-reports.component.html',
+    styleUrls: ['./received-and-payment-reports.component.css'],
+    standalone: false
 })
 export class ReceivedAndPaymentReportsComponent implements OnInit {
   public inputHelpData: LoanReceivedReportInputHelp = new LoanReceivedReportInputHelp();

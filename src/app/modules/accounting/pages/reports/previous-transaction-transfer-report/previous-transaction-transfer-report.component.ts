@@ -23,9 +23,10 @@ import { LoanInfoReportService } from 'src/app/services/loan-info-report.service
 import { MemberDetailsCode } from 'src/app/interfaces/loan-info-report';
 
 @Component({
-  selector: 'app-previous-transaction-transfer-report',
-  templateUrl: './previous-transaction-transfer-report.component.html',
-  styleUrls: ['./previous-transaction-transfer-report.component.css'],
+    selector: 'app-previous-transaction-transfer-report',
+    templateUrl: './previous-transaction-transfer-report.component.html',
+    styleUrls: ['./previous-transaction-transfer-report.component.css'],
+    standalone: false
 })
 export class PreviousTransactionTransferReportComponent
   implements OnInit, OnDestroy {

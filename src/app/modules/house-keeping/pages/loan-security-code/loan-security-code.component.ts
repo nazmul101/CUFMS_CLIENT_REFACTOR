@@ -9,9 +9,10 @@ import { LoanSecurityCode } from '../../../Models/HoseKeepingModel';
 import { ToastrService } from 'ngx-toastr';
 
 @Component({
-  selector: 'app-loan-security-code',
-  templateUrl: './loan-security-code.component.html',
-  styleUrls: ['./loan-security-code.component.css'],
+    selector: 'app-loan-security-code',
+    templateUrl: './loan-security-code.component.html',
+    styleUrls: ['./loan-security-code.component.css'],
+    standalone: false
 })
 export class LoanSecurityCodeComponent implements OnInit {
   dataList: LoanSecurityCode[] = [];

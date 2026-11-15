@@ -31,9 +31,10 @@ import {
 } from '../../../models/transfer-deposit.model';
 
 @Component({
-  selector: 'app-transfer-deposit',
-  templateUrl: './transfer-deposit.component.html',
-  styleUrls: ['./transfer-deposit.component.css'],
+    selector: 'app-transfer-deposit',
+    templateUrl: './transfer-deposit.component.html',
+    styleUrls: ['./transfer-deposit.component.css'],
+    standalone: false
 })
 export class TransferDepositComponent implements OnInit, OnDestroy {
   cashDepositForm: UntypedFormGroup;

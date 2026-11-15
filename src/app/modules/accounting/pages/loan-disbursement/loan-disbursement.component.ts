@@ -32,9 +32,10 @@ import { ImageProcessingService } from 'src/app/services/image-processing.servic
 import { ActivatedRoute } from '@angular/router';
 import { environment } from 'src/environments/environment';
 @Component({
-  selector: 'app-loan-disbursement',
-  templateUrl: './loan-disbursement.component.html',
-  styleUrls: ['./loan-disbursement.component.css'],
+    selector: 'app-loan-disbursement',
+    templateUrl: './loan-disbursement.component.html',
+    styleUrls: ['./loan-disbursement.component.css'],
+    standalone: false
 })
 export class LoanDisbursementComponent implements OnInit, OnDestroy {
   UserData: UserInfo;
