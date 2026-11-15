@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { UntypedFormGroup, UntypedFormControl } from '@angular/forms';
 import {
   ActivatedRoute,
@@ -15,6 +15,7 @@ import { BudgetParameterService } from '../../services/accounting module/budget-
     selector: 'app-daily-reverse-cs-transaction',
     templateUrl: './daily-reverse-cs-transaction.component.html',
     styleUrls: ['./daily-reverse-cs-transaction.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class DailyReverseCsTransactionComponent implements OnInit {

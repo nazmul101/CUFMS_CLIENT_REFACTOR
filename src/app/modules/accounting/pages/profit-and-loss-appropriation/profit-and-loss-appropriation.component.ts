@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { UntypedFormControl, UntypedFormGroup } from '@angular/forms';
 import { NgxSpinnerService } from 'ngx-spinner';
 import { ToastrService } from 'ngx-toastr';
@@ -9,6 +9,7 @@ import { AccountingService } from '../../services/accounting.service';
     selector: 'app-profit-and-loss-appropriation',
     templateUrl: './profit-and-loss-appropriation.component.html',
     styleUrls: ['./profit-and-loss-appropriation.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class ProfitAndLossAppropriationComponent implements OnInit {

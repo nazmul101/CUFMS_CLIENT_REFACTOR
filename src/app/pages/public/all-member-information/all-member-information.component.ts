@@ -6,6 +6,7 @@ import {
   OnDestroy,
   OnInit,
   Output,
+  ChangeDetectionStrategy
 } from '@angular/core';
 import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
 import { NgxSpinnerService } from 'ngx-spinner';
@@ -18,6 +19,7 @@ import { AllMemberInformationService } from 'src/app/services/all-member-informa
     selector: 'app-all-member-information',
     templateUrl: './all-member-information.component.html',
     styleUrls: ['./all-member-information.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class AllMemberInformationComponent implements OnInit {

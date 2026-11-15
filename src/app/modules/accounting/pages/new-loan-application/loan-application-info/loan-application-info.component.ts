@@ -5,6 +5,7 @@ import {
   OnDestroy,
   OnInit,
   Output,
+  ChangeDetectionStrategy
 } from '@angular/core';
 import { UntypedFormGroup, FormGroupDirective } from '@angular/forms';
 import { NgxSpinnerService } from 'ngx-spinner';
@@ -26,6 +27,7 @@ import { DepositAccountListComponent } from '../deposit-account-list/deposit-acc
     selector: 'app-loan-application-info',
     templateUrl: './loan-application-info.component.html',
     styleUrls: ['./loan-application-info.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class LoanApplicationInfoComponent implements OnInit, OnDestroy {

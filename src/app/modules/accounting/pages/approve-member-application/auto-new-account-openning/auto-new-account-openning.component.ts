@@ -1,5 +1,5 @@
 import { AccType } from './../../../../Models/HoseKeepingModel';
-import { Component, HostListener, OnInit } from '@angular/core';
+import { Component, HostListener, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { Router } from '@angular/router';
 import { NgxSpinnerService } from 'ngx-spinner';
@@ -32,6 +32,7 @@ import { AccountOpenService } from 'src/app/services/account-open.service';
     selector: 'app-auto-new-account-openning',
     templateUrl: './auto-new-account-openning.component.html',
     styleUrls: ['./auto-new-account-openning.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class AutoNewAccountOpenningComponent implements OnInit {

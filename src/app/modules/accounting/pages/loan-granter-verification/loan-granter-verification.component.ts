@@ -1,4 +1,4 @@
-import { Component, OnInit, OnDestroy } from '@angular/core';
+import { Component, OnInit, OnDestroy, ChangeDetectionStrategy } from '@angular/core';
 import { UntypedFormBuilder, UntypedFormGroup, Validators } from '@angular/forms';
 import { AccountOpenService } from 'src/app/services/account-open.service';
 import { LoanApplicationInputHelp } from '../../models/loan-application.model';
@@ -10,6 +10,7 @@ import { takeUntil } from 'rxjs/operators';
     selector: 'app-loan-granter-verification',
     templateUrl: './loan-granter-verification.component.html',
     styleUrls: ['./loan-granter-verification.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class LoanGranterVerificationComponent implements OnInit {

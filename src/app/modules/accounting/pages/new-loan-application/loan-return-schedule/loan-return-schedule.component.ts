@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import {
   LoanApplicationCreateModel,
   ReturnScheduleHelpDataModel,
@@ -38,6 +38,7 @@ import { UserModule, UserInfo } from 'src/app/Models/Common.model';
     selector: 'app-loan-return-schedule',
     templateUrl: './loan-return-schedule.component.html',
     styleUrls: ['./loan-return-schedule.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class LoanReturnScheduleComponent implements OnInit {

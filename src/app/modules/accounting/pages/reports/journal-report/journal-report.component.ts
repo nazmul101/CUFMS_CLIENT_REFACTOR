@@ -1,4 +1,4 @@
-import { Component, OnDestroy, OnInit } from '@angular/core';
+import { Component, OnDestroy, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { NgxSpinnerService } from 'ngx-spinner';
 import { first, takeUntil } from 'rxjs/operators';
 import { SafeResourceUrl, DomSanitizer } from '@angular/platform-browser';
@@ -29,6 +29,7 @@ import { UserModule, UserInfo } from 'src/app/Models/Common.model';
     selector: 'app-journal-report',
     templateUrl: './journal-report.component.html',
     styleUrls: ['./journal-report.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class JournalReportComponent implements OnInit, OnDestroy {

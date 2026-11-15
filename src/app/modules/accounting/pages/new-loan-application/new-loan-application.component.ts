@@ -4,6 +4,7 @@ import {
   AfterViewChecked,
   ChangeDetectorRef,
   Directive,
+  ChangeDetectionStrategy
 } from '@angular/core';
 import {
   UntypedFormBuilder,
@@ -33,6 +34,7 @@ import { ImageProcessingService } from 'src/app/services/image-processing.servic
     selector: 'app-new-loan-application',
     templateUrl: './new-loan-application.component.html',
     styleUrls: ['./new-loan-application.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class NewLoanApplicationComponent implements OnInit, AfterViewChecked {

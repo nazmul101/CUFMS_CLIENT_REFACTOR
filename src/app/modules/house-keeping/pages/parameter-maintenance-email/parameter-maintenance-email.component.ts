@@ -1,4 +1,4 @@
-import { Component, OnInit, OnDestroy } from '@angular/core';
+import { Component, OnInit, OnDestroy, ChangeDetectionStrategy } from '@angular/core';
 import { Subject } from 'rxjs';
 import { UntypedFormControl, UntypedFormGroup, Validators } from '@angular/forms';
 import { NgxSpinnerService } from 'ngx-spinner';
@@ -12,6 +12,7 @@ import { EmailControlDataListModel } from '../../../Models/HoseKeepingModel';
     selector: 'app-parameter-maintenance-email',
     templateUrl: './parameter-maintenance-email.component.html',
     styleUrls: ['./parameter-maintenance-email.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class ParameterMaintenanceEmailComponent implements OnInit {

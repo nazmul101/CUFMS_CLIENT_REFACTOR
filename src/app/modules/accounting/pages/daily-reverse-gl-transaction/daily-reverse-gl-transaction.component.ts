@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { UntypedFormControl, UntypedFormGroup } from '@angular/forms';
 import { ActivatedRoute, ActivatedRouteSnapshot, Router } from '@angular/router';
 import { NgxSpinnerService } from 'ngx-spinner';
@@ -10,6 +10,7 @@ import { BudgetParameterService } from '../../services/accounting module/budget-
     selector: 'app-daily-reverse-gl-transaction',
     templateUrl: './daily-reverse-gl-transaction.component.html',
     styleUrls: ['./daily-reverse-gl-transaction.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class DailyReverseGlTransactionComponent implements OnInit {

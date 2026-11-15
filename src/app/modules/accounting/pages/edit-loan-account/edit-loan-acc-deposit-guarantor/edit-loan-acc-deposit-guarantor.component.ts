@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
+import { Component, EventEmitter, Input, OnInit, Output, ChangeDetectionStrategy } from '@angular/core';
 import { UntypedFormGroup, FormGroupDirective, UntypedFormControl } from '@angular/forms';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { NgxSpinnerService } from 'ngx-spinner';
@@ -13,6 +13,7 @@ import { DepositGuarantorDisplayModel, DepositDisplayModel, DepositGuarantorDeta
     selector: 'app-edit-loan-acc-deposit-guarantor',
     templateUrl: './edit-loan-acc-deposit-guarantor.component.html',
     styleUrls: ['./edit-loan-acc-deposit-guarantor.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class EditLoanAccDepositGuarantorComponent implements OnInit {

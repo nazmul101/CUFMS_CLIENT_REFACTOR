@@ -1,4 +1,4 @@
-import { Component, HostListener, OnInit } from '@angular/core';
+import { Component, HostListener, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { UntypedFormControl, UntypedFormGroup, Validators } from '@angular/forms';
 import { first } from 'rxjs/operators';
 import { HouseKeepingService } from '../../house-keeping.service';
@@ -12,6 +12,7 @@ import { ToastrService } from 'ngx-toastr';
     selector: 'app-professional-code',
     templateUrl: './professional-code.component.html',
     styleUrls: ['./professional-code.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class ProfessionalCodeComponent implements OnInit {

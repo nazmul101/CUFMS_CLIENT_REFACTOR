@@ -1,4 +1,4 @@
-import { Component, OnInit, OnDestroy } from '@angular/core';
+import { Component, OnInit, OnDestroy, ChangeDetectionStrategy } from '@angular/core';
 import { Subject } from 'rxjs';
 import { takeUntil } from 'rxjs/operators';
 import { UntypedFormControl, UntypedFormGroup, Validators } from '@angular/forms';
@@ -22,6 +22,7 @@ import { ActivatedRoute, ActivatedRouteSnapshot } from '@angular/router';
     selector: 'app-new-member-application',
     templateUrl: './new-member-application.component.html',
     styleUrls: ['./new-member-application.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class NewMemberApplicationComponent implements OnInit, OnDestroy {

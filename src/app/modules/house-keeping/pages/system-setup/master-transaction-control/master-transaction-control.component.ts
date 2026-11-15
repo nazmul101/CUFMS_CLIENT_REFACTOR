@@ -1,4 +1,4 @@
-import { Component, OnDestroy, OnInit } from '@angular/core';
+import { Component, OnDestroy, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import {
   UntypedFormArray,
   UntypedFormBuilder,
@@ -18,6 +18,7 @@ import { TransactionControlSetupService } from '../../../services/transaction-co
     selector: 'app-master-transaction-control',
     templateUrl: './master-transaction-control.component.html',
     styleUrls: ['./master-transaction-control.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class MasterTransactionControlComponent implements OnInit, OnDestroy {

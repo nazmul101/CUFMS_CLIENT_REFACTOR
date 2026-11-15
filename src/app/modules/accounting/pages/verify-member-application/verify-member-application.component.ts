@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { FormBuilder, UntypedFormControl, UntypedFormGroup } from '@angular/forms';
 import { NgxSpinnerService } from 'ngx-spinner';
 import { first, takeUntil } from 'rxjs/operators';
@@ -16,6 +16,7 @@ import { environment } from 'src/environments/environment';
     selector: 'app-verify-member-application',
     templateUrl: './verify-member-application.component.html',
     styleUrls: ['./verify-member-application.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class VerifyMemberApplicationComponent implements OnInit {

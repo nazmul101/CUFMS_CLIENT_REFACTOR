@@ -1,4 +1,4 @@
-import { Component, OnInit, HostListener } from '@angular/core';
+import { Component, OnInit, HostListener, ChangeDetectionStrategy } from '@angular/core';
 import { UntypedFormControl, UntypedFormGroup, Validators } from '@angular/forms';
 import { first } from 'rxjs/operators';
 import { HouseKeepingService } from '../../house-keeping.service';
@@ -11,6 +11,7 @@ import { TransactionCode, AccType } from '../../../Models/HoseKeepingModel';
     selector: 'app-transaction-code-maintenance',
     templateUrl: './transaction-code-maintenance.component.html',
     styleUrls: ['./transaction-code-maintenance.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class TransactionCodeMaintenanceComponent implements OnInit {

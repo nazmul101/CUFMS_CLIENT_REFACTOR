@@ -1,5 +1,5 @@
 import { DatePipe } from '@angular/common';
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { UntypedFormControl, UntypedFormGroup, Validators } from '@angular/forms';
 import { NgxSpinnerService } from 'ngx-spinner';
 import { ToastrService } from 'ngx-toastr';
@@ -12,6 +12,7 @@ import { EditLoanAccountService } from 'src/app/services/edit-loan-account.servi
     selector: 'app-account-transaction-transfer',
     templateUrl: './account-transaction-transfer.component.html',
     styleUrls: ['./account-transaction-transfer.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class AccountTransactionTransferComponent implements OnInit {

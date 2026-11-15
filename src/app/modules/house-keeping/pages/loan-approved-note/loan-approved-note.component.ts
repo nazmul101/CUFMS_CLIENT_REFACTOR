@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { UntypedFormControl, UntypedFormGroup, Validators } from '@angular/forms';
 import { NgxSpinnerService } from 'ngx-spinner';
 import { first } from 'rxjs/operators';
@@ -12,6 +12,7 @@ import { ToastrService } from 'ngx-toastr';
     selector: 'app-loan-approved-note',
     templateUrl: './loan-approved-note.component.html',
     styleUrls: ['./loan-approved-note.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class LoanApprovedNoteComponent implements OnInit {

@@ -1,4 +1,4 @@
-import { Component, OnDestroy, OnInit } from '@angular/core';
+import { Component, OnDestroy, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { NgxSpinnerService } from 'ngx-spinner';
 import { first, takeUntil } from 'rxjs/operators';
 import { SafeResourceUrl, DomSanitizer } from '@angular/platform-browser';
@@ -19,6 +19,7 @@ import { ToastrService } from 'ngx-toastr';
     selector: 'app-loan-information-report',
     templateUrl: './loan-information-report.component.html',
     styleUrls: ['./loan-information-report.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class LoanInformationReportComponent implements OnInit, OnDestroy {

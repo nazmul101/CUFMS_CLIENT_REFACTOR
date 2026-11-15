@@ -1,4 +1,4 @@
-import { Component, OnDestroy, OnInit } from '@angular/core';
+import { Component, OnDestroy, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { NgxSpinnerService } from 'ngx-spinner';
 import { first, takeUntil } from 'rxjs/operators';
 import { SafeResourceUrl, DomSanitizer } from '@angular/platform-browser';
@@ -32,6 +32,7 @@ import { UserModule, UserInfo } from 'src/app/Models/Common.model';
     selector: 'app-member-personnal-ledger-detail-report',
     templateUrl: './member-personnal-ledger-detail-report.component.html',
     styleUrls: ['./member-personnal-ledger-detail-report.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class MemberPersonnalLedgerDetailReportComponent

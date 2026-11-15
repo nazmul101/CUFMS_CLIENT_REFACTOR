@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { UntypedFormControl, UntypedFormGroup } from '@angular/forms';
 import { Router } from '@angular/router';
 import { NgxSpinnerService } from 'ngx-spinner';
@@ -11,6 +11,7 @@ import { BudgetParameterService } from '../../services/accounting module/budget-
     selector: 'app-gl-verify-daily-transaction',
     templateUrl: './gl-verify-daily-transaction.component.html',
     styleUrls: ['./gl-verify-daily-transaction.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class GlVerifyDailyTransactionComponent implements OnInit {

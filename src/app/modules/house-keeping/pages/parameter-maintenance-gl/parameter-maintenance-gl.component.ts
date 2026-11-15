@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { UntypedFormControl, UntypedFormGroup } from '@angular/forms';
 import { NgxSpinnerService } from 'ngx-spinner';
 import { ToastrService } from 'ngx-toastr';
@@ -15,6 +15,7 @@ import { HouseKeepingService } from '../../house-keeping.service';
     selector: 'app-parameter-maintenance-gl',
     templateUrl: './parameter-maintenance-gl.component.html',
     styleUrls: ['./parameter-maintenance-gl.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class ParameterMaintenanceGLComponent implements OnInit {

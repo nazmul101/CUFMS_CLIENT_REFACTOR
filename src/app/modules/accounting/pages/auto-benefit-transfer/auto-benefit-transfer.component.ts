@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { UntypedFormControl, UntypedFormGroup } from '@angular/forms';
 import { ToastrService } from 'ngx-toastr';
 import { NgxSpinnerService } from 'ngx-spinner';
@@ -22,6 +22,7 @@ import { environment } from 'src/environments/environment';
     selector: 'app-auto-benefit-transfer',
     templateUrl: './auto-benefit-transfer.component.html',
     styleUrls: ['./auto-benefit-transfer.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class AutoBenefitTransferComponent implements OnInit {

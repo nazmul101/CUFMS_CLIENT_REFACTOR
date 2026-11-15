@@ -1,4 +1,4 @@
-import { Component, OnInit, OnDestroy } from '@angular/core';
+import { Component, OnInit, OnDestroy, ChangeDetectionStrategy } from '@angular/core';
 import { Subject } from 'rxjs';
 import { takeUntil } from 'rxjs/operators';
 import { UntypedFormControl, UntypedFormGroup, Validators } from '@angular/forms';
@@ -13,6 +13,7 @@ import { ParameterMainGLedgerService } from 'src/app/services/parameter-maintena
     selector: 'app-parameter-maintenance-gledger',
     templateUrl: './parameter-maintenance-gledger.component.html',
     styleUrls: ['./parameter-maintenance-gledger.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class ParameterMaintenanceGledgerComponent implements OnInit {

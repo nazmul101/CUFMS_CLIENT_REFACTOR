@@ -1,5 +1,5 @@
 import { DatePipe } from '@angular/common';
-import { Component, OnDestroy, OnInit } from '@angular/core';
+import { Component, OnDestroy, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { UntypedFormBuilder, UntypedFormControl, UntypedFormGroup } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
@@ -27,6 +27,7 @@ import { AddNomineeComponent } from '../approve-member-application/auto-new-acco
     selector: 'app-account-opening-maintenance',
     templateUrl: './account-opening-maintenance.component.html',
     styleUrls: ['./account-opening-maintenance.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class AccountOpeningMaintenanceComponent implements OnInit, OnDestroy {

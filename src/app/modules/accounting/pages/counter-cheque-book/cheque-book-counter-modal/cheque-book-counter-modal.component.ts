@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { UntypedFormControl, UntypedFormGroup } from '@angular/forms';
 import { NgxSpinnerService } from 'ngx-spinner';
 import { Subject } from 'rxjs';
@@ -17,6 +17,7 @@ import { IApplicationCommonModel } from 'src/app/Models/Common.model';
     selector: 'app-cheque-book-counter-modal',
     templateUrl: './cheque-book-counter-modal.component.html',
     styleUrls: ['./cheque-book-counter-modal.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class ChequeBookCounterModalComponent implements OnInit {

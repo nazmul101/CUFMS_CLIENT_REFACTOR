@@ -1,10 +1,11 @@
-import { Component, Input, OnInit } from '@angular/core';
+import { Component, Input, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { IDisbursementAccountDetails } from '../../../models/loan-disbursement.model';
 
 @Component({
     selector: 'app-loan-disbursement-account-details',
     templateUrl: './loan-disbursement-account-details.component.html',
     styleUrls: ['./loan-disbursement-account-details.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class LoanDisbursementAccountDetailsComponent implements OnInit {

@@ -1,4 +1,4 @@
-import { Component, OnDestroy, OnInit } from '@angular/core';
+import { Component, OnDestroy, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { NgxSpinnerService } from 'ngx-spinner';
 import { first, takeUntil } from 'rxjs/operators';
 import { SafeResourceUrl, DomSanitizer } from '@angular/platform-browser';
@@ -26,6 +26,7 @@ import { GLTrialBalanceReportService } from 'src/app/services/gl-trial-balance-r
     selector: 'app-ye-gl-trial-balance-report',
     templateUrl: './ye-gl-trial-balance-report.component.html',
     styleUrls: ['./ye-gl-trial-balance-report.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class YeGlTrialBalanceReportComponent implements OnInit {

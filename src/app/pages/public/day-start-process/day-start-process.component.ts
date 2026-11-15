@@ -1,4 +1,4 @@
-import { Component, OnDestroy, OnInit } from '@angular/core';
+import { Component, OnDestroy, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { IProcessStartDateModel } from 'src/app/Models/Common.model';
 import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
 import { UntypedFormBuilder, UntypedFormGroup, Validators } from '@angular/forms';
@@ -13,6 +13,7 @@ import { DayStartProcessService } from 'src/app/services/day-start-process.servi
     selector: 'app-day-start-process',
     templateUrl: './day-start-process.component.html',
     styleUrls: ['./day-start-process.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class DayStartProcessComponent implements OnInit, OnDestroy {

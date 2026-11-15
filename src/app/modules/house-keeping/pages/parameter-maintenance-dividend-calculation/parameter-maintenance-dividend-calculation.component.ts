@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { UntypedFormControl, UntypedFormGroup } from '@angular/forms';
 import { Router } from '@angular/router';
 import { NgxSpinnerService } from 'ngx-spinner';
@@ -16,6 +16,7 @@ import { HouseKeepingService } from '../../house-keeping.service';
     selector: 'app-parameter-maintenance-dividend-calculation',
     templateUrl: './parameter-maintenance-dividend-calculation.component.html',
     styleUrls: ['./parameter-maintenance-dividend-calculation.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class ParameterMaintenanceDividendCalculationComponent

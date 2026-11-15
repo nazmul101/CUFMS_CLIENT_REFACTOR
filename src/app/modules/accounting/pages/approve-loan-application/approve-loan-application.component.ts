@@ -1,5 +1,5 @@
 import { DatePipe } from '@angular/common';
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { UntypedFormControl, UntypedFormGroup } from '@angular/forms';
 import { NgxSpinnerService } from 'ngx-spinner';
 import { ToastrService } from 'ngx-toastr';
@@ -33,6 +33,7 @@ import { IdDescription } from 'src/app/interfaces/id-description';
     selector: 'app-approve-loan-application',
     templateUrl: './approve-loan-application.component.html',
     styleUrls: ['./approve-loan-application.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class ApproveLoanApplicationComponent implements OnInit {

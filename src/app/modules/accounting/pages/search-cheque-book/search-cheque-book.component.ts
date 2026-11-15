@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { UntypedFormControl, UntypedFormGroup } from '@angular/forms';
 import { NgxSpinnerService } from 'ngx-spinner';
 import { first } from 'rxjs/operators';
@@ -9,6 +9,7 @@ import { ToastrService } from 'ngx-toastr';
     selector: 'app-search-cheque-book',
     templateUrl: './search-cheque-book.component.html',
     styleUrls: ['./search-cheque-book.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class SearchChequeBookComponent implements OnInit {

@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { UntypedFormControl, UntypedFormGroup, Validators } from '@angular/forms';
 import { ToastrService } from 'ngx-toastr';
 import { NgxSpinnerService } from 'ngx-spinner';
@@ -11,6 +11,7 @@ import { GLCodeDetailsModel } from '../../models/gl-code-maintenance.model';
     selector: 'app-modify-chart-of-account',
     templateUrl: './modify-chart-of-account.component.html',
     styleUrls: ['./modify-chart-of-account.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class ModifyChartOfAccountComponent implements OnInit {

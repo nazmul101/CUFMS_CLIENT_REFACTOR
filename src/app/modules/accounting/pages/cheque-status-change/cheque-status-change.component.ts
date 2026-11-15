@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { FormArray, UntypedFormBuilder, UntypedFormControl, UntypedFormGroup } from '@angular/forms';
 import { NgxSpinnerService } from 'ngx-spinner';
 import { first } from 'rxjs/operators';
@@ -9,6 +9,7 @@ import { AccountingService } from '../../services/accounting.service';
     selector: 'app-cheque-status-change',
     templateUrl: './cheque-status-change.component.html',
     styleUrls: ['./cheque-status-change.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class ChequeStatusChangeComponent implements OnInit {

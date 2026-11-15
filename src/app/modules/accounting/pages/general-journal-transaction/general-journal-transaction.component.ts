@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import {
   UntypedFormArray,
   UntypedFormBuilder,
@@ -35,6 +35,7 @@ import { YeGeneralJournalTransactionService } from 'src/app/services/ye-general-
     selector: 'app-general-journal-transaction',
     templateUrl: './general-journal-transaction.component.html',
     styleUrls: ['./general-journal-transaction.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class GeneralJournalTransactionComponent implements OnInit {

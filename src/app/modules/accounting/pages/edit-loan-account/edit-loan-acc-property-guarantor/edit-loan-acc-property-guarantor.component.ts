@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
+import { Component, EventEmitter, Input, OnInit, Output, ChangeDetectionStrategy } from '@angular/core';
 import { UntypedFormGroup, FormGroupDirective, UntypedFormControl } from '@angular/forms';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { NgxSpinnerService } from 'ngx-spinner';
@@ -14,6 +14,7 @@ import { NewLoanApplicationService } from '../../../services/loan-application.se
     selector: 'app-edit-loan-acc-property-guarantor',
     templateUrl: './edit-loan-acc-property-guarantor.component.html',
     styleUrls: ['./edit-loan-acc-property-guarantor.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class EditLoanAccPropertyGuarantorComponent implements OnInit {

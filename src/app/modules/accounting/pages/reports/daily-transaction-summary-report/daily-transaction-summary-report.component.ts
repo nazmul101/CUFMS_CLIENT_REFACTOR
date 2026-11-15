@@ -1,4 +1,4 @@
-import { Component, OnDestroy, OnInit } from '@angular/core';
+import { Component, OnDestroy, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { NgxSpinnerService } from 'ngx-spinner';
 import { first, takeUntil } from 'rxjs/operators';
 import { SafeResourceUrl, DomSanitizer } from '@angular/platform-browser';
@@ -21,6 +21,7 @@ import { IdDescription } from 'src/app/interfaces/id-description';
     selector: 'app-daily-transaction-summary-report',
     templateUrl: './daily-transaction-summary-report.component.html',
     styleUrls: ['./daily-transaction-summary-report.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class DailyTransactionSummaryReportComponent

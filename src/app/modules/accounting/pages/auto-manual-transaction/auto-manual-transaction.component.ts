@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import {
   UntypedFormBuilder,
   UntypedFormControl,
@@ -33,6 +33,7 @@ import { AccountingService } from './../../services/accounting.service';
     selector: 'app-auto-manual-transaction',
     templateUrl: './auto-manual-transaction.component.html',
     styleUrls: ['./auto-manual-transaction.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class AutoManualTransactionComponent implements OnInit {

@@ -1,4 +1,4 @@
-import { Component, OnDestroy, OnInit } from '@angular/core';
+import { Component, OnDestroy, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { UntypedFormBuilder, UntypedFormControl, UntypedFormGroup } from '@angular/forms';
 import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
 import { Store } from '@ngrx/store';
@@ -26,6 +26,7 @@ import { YearClosingProcessService } from '../../../services/year-closing-proces
     selector: 'app-pension-process',
     templateUrl: './pension-process.component.html',
     styleUrls: ['./pension-process.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class PensionProcessComponent implements OnInit, OnDestroy {

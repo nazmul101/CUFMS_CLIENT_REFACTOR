@@ -1,5 +1,5 @@
 import { DatePipe } from '@angular/common';
-import { Component, OnDestroy, OnInit } from '@angular/core';
+import { Component, OnDestroy, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { UntypedFormControl, UntypedFormGroup } from '@angular/forms';
 import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
 import { NgxSpinnerService } from 'ngx-spinner';
@@ -24,6 +24,7 @@ import { environment } from 'src/environments/environment';
     selector: 'app-cheque-book-register',
     templateUrl: './cheque-book-register.component.html',
     styleUrls: ['./cheque-book-register.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class ChequeBookRegisterComponent implements OnInit, OnDestroy {

@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { FormControl, FormGroup } from '@angular/forms';
 import { NgxSpinnerService } from 'ngx-spinner';
 import { Subject } from 'rxjs';
@@ -11,6 +11,7 @@ import { AccountingService } from '../../services/accounting.service';
     selector: 'app-counter-cheque-book',
     templateUrl: './counter-cheque-book.component.html',
     styleUrls: ['./counter-cheque-book.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class CounterChequeBookComponent implements OnInit {

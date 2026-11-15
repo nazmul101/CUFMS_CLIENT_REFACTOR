@@ -1,4 +1,4 @@
-import { Component, OnDestroy, OnInit } from '@angular/core';
+import { Component, OnDestroy, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { NgxSpinnerService } from 'ngx-spinner';
 import { first, takeUntil } from 'rxjs/operators';
 import { SafeResourceUrl, DomSanitizer } from '@angular/platform-browser';
@@ -24,6 +24,7 @@ import { IdentityCardReportService } from 'src/app/services/identity-card-report
     selector: 'app-identity-card-list',
     templateUrl: './identity-card-list.component.html',
     styleUrls: ['./identity-card-list.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class IdentityCardListComponent implements OnInit {

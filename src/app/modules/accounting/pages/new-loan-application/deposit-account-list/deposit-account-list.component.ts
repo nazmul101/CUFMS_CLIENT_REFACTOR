@@ -1,4 +1,4 @@
-import { Component, OnDestroy, OnInit } from '@angular/core';
+import { Component, OnDestroy, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
 import { LoanApplicationService } from 'src/app/services/loan-application.service';
 import { Subject } from 'rxjs';
@@ -8,6 +8,7 @@ import { takeUntil } from 'rxjs/operators';
     selector: 'app-deposit-account-list',
     templateUrl: './deposit-account-list.component.html',
     styleUrls: ['./deposit-account-list.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class DepositAccountListComponent implements OnInit, OnDestroy {

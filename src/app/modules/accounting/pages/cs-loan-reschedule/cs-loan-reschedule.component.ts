@@ -1,5 +1,5 @@
 import { DatePipe } from '@angular/common';
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { UntypedFormControl, UntypedFormGroup } from '@angular/forms';
 import { Router } from '@angular/router';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
@@ -12,6 +12,7 @@ import { CsLoanRescheduleService } from '../../services/cs-loan-reschedule.servi
     selector: 'app-cs-loan-reschedule',
     templateUrl: './cs-loan-reschedule.component.html',
     styleUrls: ['./cs-loan-reschedule.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class CsLoanRescheduleComponent implements OnInit {

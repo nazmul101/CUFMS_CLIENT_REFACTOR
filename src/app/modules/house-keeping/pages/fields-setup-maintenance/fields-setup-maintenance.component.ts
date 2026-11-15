@@ -1,4 +1,4 @@
-import { Component, HostListener, OnInit } from '@angular/core';
+import { Component, HostListener, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { UntypedFormControl, UntypedFormGroup, Validators } from '@angular/forms';
 import { first, takeUntil } from 'rxjs/operators';
 import { HouseKeepingService } from '../../house-keeping.service';
@@ -21,6 +21,7 @@ import { FieldsSetupMainService } from 'src/app/services/fields-setup-maintenanc
     selector: 'app-fields-setup-maintenance',
     templateUrl: './fields-setup-maintenance.component.html',
     styleUrls: ['./fields-setup-maintenance.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class FieldsSetupMaintenanceComponent implements OnInit {

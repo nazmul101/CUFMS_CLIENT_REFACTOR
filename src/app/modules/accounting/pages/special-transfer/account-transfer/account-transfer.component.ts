@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { UntypedFormControl, UntypedFormGroup, Validators } from '@angular/forms';
 import { ToastrService } from 'ngx-toastr';
 import { NgxSpinnerService } from 'ngx-spinner';
@@ -23,6 +23,7 @@ import { LoanReceivedReportService } from 'src/app/services/loanreceived-report.
     selector: 'app-account-transfer',
     templateUrl: './account-transfer.component.html',
     styleUrls: ['./account-transfer.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class AccountTransferComponent implements OnInit {

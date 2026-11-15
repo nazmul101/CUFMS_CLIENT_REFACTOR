@@ -1,4 +1,4 @@
-import { Component, OnDestroy, OnInit } from '@angular/core';
+import { Component, OnDestroy, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { NgxSpinnerService } from 'ngx-spinner';
 import { first, takeUntil } from 'rxjs/operators';
 import { SafeResourceUrl, DomSanitizer } from '@angular/platform-browser';
@@ -29,6 +29,7 @@ import { ImageProcessingService } from 'src/app/services/image-processing.servic
     selector: 'app-group-summary-statement-report',
     templateUrl: './group-summary-statement-report.component.html',
     styleUrls: ['./group-summary-statement-report.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class GroupSummaryStatementReportComponent implements OnInit, OnDestroy {

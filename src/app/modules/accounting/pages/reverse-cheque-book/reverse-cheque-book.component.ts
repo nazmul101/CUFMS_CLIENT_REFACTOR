@@ -1,5 +1,5 @@
 import { select } from '@ngrx/store';
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { UntypedFormControl, UntypedFormGroup } from '@angular/forms';
 import { NgxSpinnerService } from 'ngx-spinner';
 import { first } from 'rxjs/operators';
@@ -12,6 +12,7 @@ import { ToastrService } from 'ngx-toastr';
     selector: 'app-reverse-cheque-book',
     templateUrl: './reverse-cheque-book.component.html',
     styleUrls: ['./reverse-cheque-book.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class ReverseChequeBookComponent implements OnInit {

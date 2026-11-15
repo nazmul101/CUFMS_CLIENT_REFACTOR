@@ -1,4 +1,4 @@
-import { Component, OnDestroy, OnInit } from '@angular/core';
+import { Component, OnDestroy, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import {
   UntypedFormBuilder,
   UntypedFormControl,
@@ -35,6 +35,7 @@ import { environment } from 'src/environments/environment';
     selector: 'app-rebate-process',
     templateUrl: './rebate-process.component.html',
     styleUrls: ['./rebate-process.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class RebateProcessComponent implements OnInit, OnDestroy {

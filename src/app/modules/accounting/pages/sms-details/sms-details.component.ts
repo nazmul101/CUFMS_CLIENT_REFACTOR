@@ -1,10 +1,11 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { CashDepositService } from 'src/app/services/cash-deposit.service';
 
 @Component({
     selector: 'app-sms-details',
     templateUrl: './sms-details.component.html',
     styleUrls: ['./sms-details.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class SmsDetailsComponent implements OnInit {

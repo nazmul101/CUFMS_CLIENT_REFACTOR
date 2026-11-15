@@ -1,8 +1,8 @@
 import {
   Component,
-  ComponentFactoryResolver,
   OnDestroy,
   OnInit,
+  ChangeDetectionStrategy
 } from '@angular/core';
 import { NgxSpinnerService } from 'ngx-spinner';
 import { first, takeUntil } from 'rxjs/operators';
@@ -31,6 +31,7 @@ import { ProfitLoassAppropriationReportPageLoadModel } from '../../../models/pro
     selector: 'app-profit-and-loss-appropriation-transaction',
     templateUrl: './profit-and-loss-appropriation-transaction.component.html',
     styleUrls: ['./profit-and-loss-appropriation-transaction.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class ProfitAndLossAppropriationTransactionComponent implements OnInit {

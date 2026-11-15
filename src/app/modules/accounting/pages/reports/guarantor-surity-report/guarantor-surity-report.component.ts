@@ -1,4 +1,4 @@
-import { Component, OnDestroy, OnInit } from '@angular/core';
+import { Component, OnDestroy, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { NgxSpinnerService } from 'ngx-spinner';
 import { first, takeUntil } from 'rxjs/operators';
 import { SafeResourceUrl, DomSanitizer } from '@angular/platform-browser';
@@ -20,6 +20,7 @@ import { ToastrService } from 'ngx-toastr';
     selector: 'app-guarantor-surity-report',
     templateUrl: './guarantor-surity-report.component.html',
     styleUrls: ['./guarantor-surity-report.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class GuarantorSurityReportComponent implements OnInit, OnDestroy {

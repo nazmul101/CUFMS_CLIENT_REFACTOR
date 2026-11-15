@@ -1,5 +1,5 @@
 import { UntypedFormControl, UntypedFormGroup } from '@angular/forms';
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { NgxSpinnerService } from 'ngx-spinner';
 import { first } from 'rxjs/operators';
 import { AccountingService } from '../../services/accounting.service';
@@ -8,6 +8,7 @@ import { AccountingService } from '../../services/accounting.service';
     selector: 'app-open-chart-of-account',
     templateUrl: './open-chart-of-account.component.html',
     styleUrls: ['./open-chart-of-account.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class OpenChartOfAccountComponent implements OnInit {

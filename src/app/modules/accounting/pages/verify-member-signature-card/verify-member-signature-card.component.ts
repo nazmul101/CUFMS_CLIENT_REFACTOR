@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { UntypedFormControl, UntypedFormGroup } from '@angular/forms';
 import { Router } from '@angular/router';
 import { NgxSpinnerService } from 'ngx-spinner';
@@ -10,6 +10,7 @@ import { AccountingService } from '../../services/accounting.service';
     selector: 'app-verify-member-signature-card',
     templateUrl: './verify-member-signature-card.component.html',
     styleUrls: ['./verify-member-signature-card.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class VerifyMemberSignatureCardComponent implements OnInit {

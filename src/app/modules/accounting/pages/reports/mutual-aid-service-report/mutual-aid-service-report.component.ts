@@ -1,8 +1,8 @@
 import {
   Component,
-  ComponentFactoryResolver,
   OnDestroy,
   OnInit,
+  ChangeDetectionStrategy
 } from '@angular/core';
 import { NgxSpinnerService } from 'ngx-spinner';
 import { first, takeUntil } from 'rxjs/operators';
@@ -39,6 +39,7 @@ import { MutualAidServiceReportPageLoadModel } from '../../../models/mutual-aid-
     selector: 'app-mutual-aid-service-report',
     templateUrl: './mutual-aid-service-report.component.html',
     styleUrls: ['./mutual-aid-service-report.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class MutualAidServiceReportComponent implements OnInit {

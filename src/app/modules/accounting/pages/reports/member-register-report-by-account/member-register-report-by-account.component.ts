@@ -1,4 +1,4 @@
-import { Component, OnDestroy, OnInit } from '@angular/core';
+import { Component, OnDestroy, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { NgxSpinnerService } from 'ngx-spinner';
 import { first, takeUntil } from 'rxjs/operators';
 import { SafeResourceUrl, DomSanitizer } from '@angular/platform-browser';
@@ -24,6 +24,7 @@ import { IdDescription } from 'src/app/interfaces/id-description';
     selector: 'app-member-register-report-by-account',
     templateUrl: './member-register-report-by-account.component.html',
     styleUrls: ['./member-register-report-by-account.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class MemberRegisterReportByAccountComponent

@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import {
   UntypedFormArray,
   UntypedFormBuilder,
@@ -35,6 +35,7 @@ import {
     selector: 'app-encashment',
     templateUrl: './encashment.component.html',
     styleUrls: ['./encashment.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class EncashmentComponent implements OnInit {

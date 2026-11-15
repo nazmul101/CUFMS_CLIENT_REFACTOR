@@ -1,5 +1,5 @@
 import { IdDescription } from 'src/app/interfaces/id-description';
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { UntypedFormControl, UntypedFormGroup, Validators } from '@angular/forms';
 import { ToastrService } from 'ngx-toastr';
 import { NgxSpinnerService } from 'ngx-spinner';
@@ -12,6 +12,7 @@ import { MemberStatusModel } from '../../models/member-application.model';
     selector: 'app-member-status-change',
     templateUrl: './member-status-change.component.html',
     styleUrls: ['./member-status-change.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class MemberStatusChangeComponent implements OnInit {

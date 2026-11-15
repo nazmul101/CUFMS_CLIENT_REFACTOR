@@ -1,4 +1,4 @@
-import { Component, Input, OnInit, Output, EventEmitter,Directive } from '@angular/core';
+import { Component, Input, OnInit, Output, EventEmitter, Directive, ChangeDetectionStrategy } from '@angular/core';
 import { UntypedFormControl, UntypedFormGroup, FormGroupDirective } from '@angular/forms';
 import { NgxSpinnerService } from 'ngx-spinner';
 import { ToastrService } from 'ngx-toastr';
@@ -12,6 +12,7 @@ import { LoanShareGuarantorEventServiceService } from '../../../services/loan-sh
     selector: 'app-loan-share-guarantor',
     templateUrl: './loan-share-guarantor.component.html',
     styleUrls: ['./loan-share-guarantor.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class LoanShareGuarantorComponent implements OnInit {

@@ -1,5 +1,5 @@
 import { select } from '@ngrx/store';
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { UntypedFormGroup } from '@angular/forms';
 import { NgxSpinnerService } from 'ngx-spinner';
 import { first } from 'rxjs/operators';
@@ -10,6 +10,7 @@ import { ToastrService } from 'ngx-toastr';
     selector: 'app-booth-gl-code-control-maintenance',
     templateUrl: './booth-gl-code-control-maintenance.component.html',
     styleUrls: ['./booth-gl-code-control-maintenance.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class BoothGlCodeControlMaintenanceComponent implements OnInit {

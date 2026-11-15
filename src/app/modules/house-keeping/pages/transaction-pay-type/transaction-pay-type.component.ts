@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { UntypedFormGroup, FormControl, Validators, UntypedFormBuilder } from '@angular/forms';
 import { HouseKeepingService } from '../../house-keeping.service'
 import { NgxSpinnerService } from "ngx-spinner";
@@ -11,6 +11,7 @@ import { first } from 'rxjs/operators';
     selector: 'app-transaction-pay-type',
     templateUrl: './transaction-pay-type.component.html',
     styleUrls: ['./transaction-pay-type.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 

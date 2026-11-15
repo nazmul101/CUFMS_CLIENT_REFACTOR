@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { UntypedFormControl, UntypedFormGroup, Validators } from '@angular/forms';
 import { NgxSpinnerService } from 'ngx-spinner';
 import { ToastrService } from 'ngx-toastr';
@@ -10,6 +10,7 @@ import { HouseKeepingService } from '../../house-keeping.service';
     selector: 'app-section-code',
     templateUrl: './section-code.component.html',
     styleUrls: ['./section-code.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class SectionCodeComponent implements OnInit {

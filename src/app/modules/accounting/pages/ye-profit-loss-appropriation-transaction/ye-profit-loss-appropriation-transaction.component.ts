@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { UntypedFormControl, UntypedFormGroup } from '@angular/forms';
 import { Router } from '@angular/router';
 import { NgxSpinnerService } from 'ngx-spinner';
@@ -18,6 +18,7 @@ import { YearEndService } from '../../services/year-end.service';
     selector: 'app-ye-profit-loss-appropriation-transaction',
     templateUrl: './ye-profit-loss-appropriation-transaction.component.html',
     styleUrls: ['./ye-profit-loss-appropriation-transaction.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class YeProfitLossAppropriationTransactionComponent implements OnInit {

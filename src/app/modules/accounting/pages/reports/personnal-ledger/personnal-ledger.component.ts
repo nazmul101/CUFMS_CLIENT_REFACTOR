@@ -1,5 +1,5 @@
 import { DatePipe } from '@angular/common';
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { UntypedFormControl, UntypedFormGroup } from '@angular/forms';
 import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
 import { Router } from '@angular/router';
@@ -26,6 +26,7 @@ import { GeneralLedgerReportPageLoadModel } from '../../../models/general-ledger
     selector: 'app-personnal-ledger',
     templateUrl: './personnal-ledger.component.html',
     styleUrls: ['./personnal-ledger.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class PersonnalLedgerComponent implements OnInit {

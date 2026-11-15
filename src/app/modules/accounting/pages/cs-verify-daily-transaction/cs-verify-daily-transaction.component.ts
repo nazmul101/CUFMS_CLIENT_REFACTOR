@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { FormGroup, FormControl } from '@angular/forms';
 import { Router } from '@angular/router';
 import { NgxSpinnerService } from 'ngx-spinner';
@@ -12,6 +12,7 @@ import { CsVerifyDailyTransactionService } from '../../services/cs-verify-daily-
     selector: 'app-cs-verify-daily-transaction',
     templateUrl: './cs-verify-daily-transaction.component.html',
     styleUrls: ['./cs-verify-daily-transaction.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class CsVerifyDailyTransactionComponent implements OnInit {

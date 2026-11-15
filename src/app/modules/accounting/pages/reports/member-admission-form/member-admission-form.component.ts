@@ -1,8 +1,8 @@
 import {
   Component,
-  ComponentFactoryResolver,
   OnDestroy,
   OnInit,
+  ChangeDetectionStrategy
 } from '@angular/core';
 import { NgxSpinnerService } from 'ngx-spinner';
 import { first, takeUntil } from 'rxjs/operators';
@@ -35,6 +35,7 @@ import { MemberAdmissionFormReportPageLoadModel } from '../../../models/member-a
     selector: 'app-member-admission-form',
     templateUrl: './member-admission-form.component.html',
     styleUrls: ['./member-admission-form.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class MemberAdmissionFormComponent implements OnInit {

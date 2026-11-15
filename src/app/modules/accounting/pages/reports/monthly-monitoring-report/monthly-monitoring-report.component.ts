@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { UntypedFormControl, UntypedFormGroup } from '@angular/forms';
 import { Router } from '@angular/router';
 import { NgxSpinnerService } from 'ngx-spinner';
@@ -16,6 +16,7 @@ import { MobileSmsService } from '../../../services/mobile-sms.service';
     selector: 'app-monthly-monitoring-report',
     templateUrl: './monthly-monitoring-report.component.html',
     styleUrls: ['./monthly-monitoring-report.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class MonthlyMonitoringReportComponent implements OnInit {

@@ -1,5 +1,5 @@
 import { DatePipe } from '@angular/common';
-import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
+import { Component, EventEmitter, Input, OnInit, Output, ChangeDetectionStrategy } from '@angular/core';
 import { UntypedFormGroup, FormGroupDirective } from '@angular/forms';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { NgxSpinnerService } from 'ngx-spinner';
@@ -31,6 +31,7 @@ import { LoanApplicationEventService } from '../../../services/loan-application-
     selector: 'app-edit-loan-application-info',
     templateUrl: './edit-loan-application-info.component.html',
     styleUrls: ['./edit-loan-application-info.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class EditLoanApplicationInfoComponent implements OnInit {

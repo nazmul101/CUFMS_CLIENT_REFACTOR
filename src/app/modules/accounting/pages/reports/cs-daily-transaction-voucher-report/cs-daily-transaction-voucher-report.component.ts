@@ -1,5 +1,5 @@
 import { DatePipe } from '@angular/common';
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { UntypedFormControl, UntypedFormGroup } from '@angular/forms';
 import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
 import { NgxSpinnerService } from 'ngx-spinner';
@@ -32,6 +32,7 @@ import {
     selector: 'app-cs-daily-transaction-voucher-report',
     templateUrl: './cs-daily-transaction-voucher-report.component.html',
     styleUrls: ['./cs-daily-transaction-voucher-report.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class CsDailyTransactionVoucherReportComponent implements OnInit {

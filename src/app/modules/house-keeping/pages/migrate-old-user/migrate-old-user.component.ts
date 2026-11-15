@@ -1,4 +1,4 @@
-import { Component, OnDestroy, OnInit } from '@angular/core';
+import { Component, OnDestroy, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { UntypedFormGroup } from '@angular/forms';
 import { NgxSpinnerService } from 'ngx-spinner';
 import { ToastrService } from 'ngx-toastr';
@@ -10,6 +10,7 @@ import { HouseKeepingService } from '../../house-keeping.service';
     selector: 'app-migrate-old-user',
     templateUrl: './migrate-old-user.component.html',
     styleUrls: ['./migrate-old-user.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class MigrateOldUserComponent implements OnInit,OnDestroy {

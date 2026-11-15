@@ -1,5 +1,5 @@
 import { DatePipe } from '@angular/common';
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { UntypedFormControl, UntypedFormGroup } from '@angular/forms';
 import { Router } from '@angular/router';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
@@ -20,6 +20,7 @@ import { SlabMaintainLoanComponent } from '../slab-maintain/slab-maintain-loan/s
     selector: 'app-parameter-maintenance-customer-service',
     templateUrl: './parameter-maintenance-customer-service.component.html',
     styleUrls: ['./parameter-maintenance-customer-service.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class ParameterMaintenanceCustomerServiceComponent implements OnInit {

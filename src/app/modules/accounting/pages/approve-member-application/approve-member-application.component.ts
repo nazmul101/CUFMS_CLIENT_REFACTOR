@@ -1,4 +1,4 @@
-import { Component, OnInit, Output } from '@angular/core';
+import { Component, OnInit, Output, ChangeDetectionStrategy } from '@angular/core';
 import { Router } from '@angular/router'
 import { UntypedFormControl, UntypedFormGroup } from '@angular/forms';
 import { NgxSpinnerService } from 'ngx-spinner';
@@ -18,6 +18,7 @@ import { environment } from 'src/environments/environment';
     selector: 'app-approve-member-application',
     templateUrl: './approve-member-application.component.html',
     styleUrls: ['./approve-member-application.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class ApproveMemberApplicationComponent implements OnInit {

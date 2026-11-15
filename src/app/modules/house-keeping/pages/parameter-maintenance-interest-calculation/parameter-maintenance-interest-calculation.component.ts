@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { FormBuilder, UntypedFormControl, UntypedFormGroup } from '@angular/forms';
 import { Router } from '@angular/router';
 import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
@@ -16,6 +16,7 @@ import { HouseKeepingService } from '../../house-keeping.service';
     selector: 'app-parameter-maintenance-interest-calculation',
     templateUrl: './parameter-maintenance-interest-calculation.component.html',
     styleUrls: ['./parameter-maintenance-interest-calculation.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class ParameterMaintenanceInterestCalculationComponent

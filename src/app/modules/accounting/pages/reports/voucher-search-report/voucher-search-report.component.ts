@@ -1,4 +1,4 @@
-import { Component, OnDestroy, OnInit } from '@angular/core';
+import { Component, OnDestroy, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { NgxSpinnerService } from 'ngx-spinner';
 import { first, takeUntil } from 'rxjs/operators';
 import { SafeResourceUrl, DomSanitizer } from '@angular/platform-browser';
@@ -23,6 +23,7 @@ import {
     selector: 'app-voucher-search-report',
     templateUrl: './voucher-search-report.component.html',
     styleUrls: ['./voucher-search-report.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class VoucherSearchReportComponent implements OnInit, OnDestroy {

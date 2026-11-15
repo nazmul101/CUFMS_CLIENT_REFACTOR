@@ -1,4 +1,4 @@
-import { Component, OnInit, Input } from '@angular/core';
+import { Component, OnInit, Input, ChangeDetectionStrategy } from '@angular/core';
 import { first, takeUntil } from 'rxjs/operators';
 
 import { HouseKeepingService } from '../../house-keeping/house-keeping.service';
@@ -17,6 +17,7 @@ import { AuthenticationService } from 'src/app/services/authentication.service';
     selector: 'app-navigation',
     templateUrl: './navigation.component.html',
     styleUrls: ['./navigation.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class NavigationComponent implements OnInit {

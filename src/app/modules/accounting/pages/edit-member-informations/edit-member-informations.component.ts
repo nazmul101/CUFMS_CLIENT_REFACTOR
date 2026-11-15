@@ -1,5 +1,5 @@
 import { DatePipe } from '@angular/common';
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { UntypedFormControl, UntypedFormGroup, Validators } from '@angular/forms';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { select, Store } from '@ngrx/store';
@@ -24,6 +24,7 @@ import { CreateMemberDdlService } from '../../services/create-member-control-eve
     selector: 'app-edit-member-informations',
     templateUrl: './edit-member-informations.component.html',
     styleUrls: ['./edit-member-informations.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class EditMemberInformationsComponent implements OnInit {

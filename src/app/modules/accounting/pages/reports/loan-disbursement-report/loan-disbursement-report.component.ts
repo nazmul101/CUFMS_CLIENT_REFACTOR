@@ -1,4 +1,4 @@
-import { Component, OnDestroy, OnInit } from '@angular/core';
+import { Component, OnDestroy, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { NgxSpinnerService } from 'ngx-spinner';
 import { first, takeUntil } from 'rxjs/operators';
 import { SafeResourceUrl, DomSanitizer } from '@angular/platform-browser';
@@ -27,6 +27,7 @@ import { UserModule, UserInfo } from 'src/app/Models/Common.model';
     selector: 'app-loan-disbursement-report',
     templateUrl: './loan-disbursement-report.component.html',
     styleUrls: ['./loan-disbursement-report.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class LoanDisbursementReportComponent implements OnInit, OnDestroy {

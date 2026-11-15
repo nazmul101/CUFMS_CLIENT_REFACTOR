@@ -1,8 +1,8 @@
 import {
   Component,
-  ComponentFactoryResolver,
   OnDestroy,
   OnInit,
+  ChangeDetectionStrategy
 } from '@angular/core';
 import { NgxSpinnerService } from 'ngx-spinner';
 import { first, takeUntil } from 'rxjs/operators';
@@ -39,6 +39,7 @@ import {
     selector: 'app-loan-recovery-report',
     templateUrl: './loan-recovery-report.component.html',
     styleUrls: ['./loan-recovery-report.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class LoanRecoveryReportComponent implements OnInit {

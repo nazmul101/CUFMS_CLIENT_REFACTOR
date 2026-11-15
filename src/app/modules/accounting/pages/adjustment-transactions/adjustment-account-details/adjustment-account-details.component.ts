@@ -1,10 +1,11 @@
-import { Component, Input, OnInit } from '@angular/core';
+import { Component, Input, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { IAdjustmentAccountDetails, AdjustmentAccountViewModel } from '../../../models/adjustment-transaction.model';
 
 @Component({
     selector: 'app-adjustment-account-details',
     templateUrl: './adjustment-account-details.component.html',
     styleUrls: ['./adjustment-account-details.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class AdjustmentAccountDetailsComponent implements OnInit {

@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { UntypedFormControl, UntypedFormGroup, Validators } from '@angular/forms';
 import { ToastrService } from 'ngx-toastr';
 import { NgxSpinnerService } from 'ngx-spinner';
@@ -21,6 +21,7 @@ import { AutoAnniversaryService } from 'src/app/services/auto-anniversary.servic
     selector: 'app-auto-anniversary-processing',
     templateUrl: './auto-anniversary-processing.component.html',
     styleUrls: ['./auto-anniversary-processing.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class AutoAnniversaryProcessingComponent implements OnInit {

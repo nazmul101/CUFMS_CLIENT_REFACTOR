@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { UntypedFormControl, UntypedFormGroup, Validators } from '@angular/forms';
 import { NgxSpinnerService } from 'ngx-spinner';
 import { ToastrService } from 'ngx-toastr';
@@ -14,6 +14,7 @@ import { cashCollection } from '../../models/holiday-setup-model';
     selector: 'app-others-a-c-cash-collection-report-control',
     templateUrl: './others-a-c-cash-collection-report-control.component.html',
     styleUrls: ['./others-a-c-cash-collection-report-control.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class OthersACCashCollectionReportControlComponent implements OnInit {

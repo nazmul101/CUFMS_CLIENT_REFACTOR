@@ -1,4 +1,4 @@
-import { Component, OnDestroy, OnInit } from '@angular/core';
+import { Component, OnDestroy, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { NgxSpinnerService } from 'ngx-spinner';
 import { first, takeUntil } from 'rxjs/operators';
 import { SafeResourceUrl, DomSanitizer } from '@angular/platform-browser';
@@ -44,6 +44,7 @@ import { MemberImageInfoReportPageLoadModel } from '../../../models/member-image
     selector: 'app-member-image-information-report',
     templateUrl: './member-image-information-report.component.html',
     styleUrls: ['./member-image-information-report.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class MemberImageInformationReportComponent implements OnInit {

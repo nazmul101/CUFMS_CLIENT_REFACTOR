@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import jsPDF from 'jspdf';
 import html2canvas from 'html2canvas';
@@ -7,6 +7,7 @@ import html2canvas from 'html2canvas';
     selector: 'app-cheque-book-print',
     templateUrl: './cheque-book-print.component.html',
     styleUrls: ['./cheque-book-print.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class ChequeBookPrintComponent implements OnInit {

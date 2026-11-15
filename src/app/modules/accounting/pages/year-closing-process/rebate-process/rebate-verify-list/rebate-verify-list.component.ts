@@ -1,4 +1,4 @@
-import { Component, OnDestroy, OnInit } from '@angular/core';
+import { Component, OnDestroy, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { UntypedFormGroup } from '@angular/forms';
 import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
 import { Subject } from 'rxjs';
@@ -16,6 +16,7 @@ import { ReportCommonService } from 'src/app/services/report-common.service';
     selector: 'app-rebate-verify-list',
     templateUrl: './rebate-verify-list.component.html',
     styleUrls: ['./rebate-verify-list.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class RebateVerifyListComponent implements OnInit,OnDestroy {

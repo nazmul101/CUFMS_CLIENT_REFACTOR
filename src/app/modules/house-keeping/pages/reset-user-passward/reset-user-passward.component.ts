@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { UntypedFormControl, UntypedFormGroup, Validators } from '@angular/forms';
 import { NgxSpinnerService } from 'ngx-spinner';
 import { first } from 'rxjs/operators';
@@ -10,6 +10,7 @@ import { JsonResponseModel } from 'src/app/Models/user-manager.model';
     selector: 'app-reset-user-passward',
     templateUrl: './reset-user-passward.component.html',
     styleUrls: ['./reset-user-passward.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class ResetUserPasswardComponent implements OnInit {

@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { DayEndProcessTestService } from 'src/app/services/day-end-process-test.service';
 import { takeUntil } from 'rxjs/operators';
 import { Subject } from 'rxjs';
@@ -13,6 +13,7 @@ import {
     selector: 'app-day-end-process-test',
     templateUrl: './day-end-process-test.component.html',
     styleUrls: ['./day-end-process-test.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 

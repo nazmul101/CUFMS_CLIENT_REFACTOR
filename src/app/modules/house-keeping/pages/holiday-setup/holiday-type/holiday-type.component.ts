@@ -1,4 +1,4 @@
-import { Component, OnDestroy, OnInit } from '@angular/core';
+import { Component, OnDestroy, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import {
   UntypedFormBuilder,
   UntypedFormControl,
@@ -17,6 +17,7 @@ import { HolidaySetupService } from '../../../services/holiday-setup.service';
     selector: 'app-holiday-type',
     templateUrl: './holiday-type.component.html',
     styleUrls: ['./holiday-type.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class HolidayTypeComponent implements OnInit, OnDestroy {

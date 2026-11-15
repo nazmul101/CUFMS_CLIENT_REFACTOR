@@ -1,4 +1,4 @@
-import { Component, OnDestroy, OnInit } from '@angular/core';
+import { Component, OnDestroy, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import {
   FormBuilder,
   UntypedFormControl,
@@ -28,6 +28,7 @@ import { IdDescription } from 'src/app/interfaces/id-description';
     selector: 'app-reset-unit-day-end-confirmation',
     templateUrl: './reset-unit-day-end-confirmation.component.html',
     styleUrls: ['./reset-unit-day-end-confirmation.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class ResetUnitDayEndConfirmationComponent implements OnInit {

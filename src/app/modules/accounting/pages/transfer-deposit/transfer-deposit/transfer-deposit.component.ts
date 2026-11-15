@@ -1,4 +1,4 @@
-import { Component, OnDestroy, OnInit } from '@angular/core';
+import { Component, OnDestroy, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import {
   UntypedFormArray,
   UntypedFormBuilder,
@@ -34,6 +34,7 @@ import {
     selector: 'app-transfer-deposit',
     templateUrl: './transfer-deposit.component.html',
     styleUrls: ['./transfer-deposit.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class TransferDepositComponent implements OnInit, OnDestroy {

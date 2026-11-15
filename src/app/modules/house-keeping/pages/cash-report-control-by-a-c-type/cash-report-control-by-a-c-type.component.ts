@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { UntypedFormGroup } from '@angular/forms';
 import { NgxSpinnerService } from 'ngx-spinner';
 import { first } from 'rxjs/operators';
@@ -8,6 +8,7 @@ import { HouseKeepingService } from '../../house-keeping.service';
     selector: 'app-cash-report-control-by-a-c-type',
     templateUrl: './cash-report-control-by-a-c-type.component.html',
     styleUrls: ['./cash-report-control-by-a-c-type.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class CashReportControlByACTypeComponent implements OnInit {

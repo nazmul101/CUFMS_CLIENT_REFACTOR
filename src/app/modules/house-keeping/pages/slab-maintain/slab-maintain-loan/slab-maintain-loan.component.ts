@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { UntypedFormControl, UntypedFormGroup } from '@angular/forms';
 import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
 import { NgxSpinnerService } from 'ngx-spinner';
@@ -12,6 +12,7 @@ import { SlabMaintainService } from '../../../services/slab-maintain.service';
     selector: 'app-slab-maintain-loan',
     templateUrl: './slab-maintain-loan.component.html',
     styleUrls: ['./slab-maintain-loan.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class SlabMaintainLoanComponent implements OnInit {

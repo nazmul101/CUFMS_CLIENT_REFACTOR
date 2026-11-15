@@ -1,4 +1,4 @@
-import { Component, OnDestroy, OnInit } from '@angular/core';
+import { Component, OnDestroy, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { UntypedFormBuilder, UntypedFormControl, UntypedFormGroup } from '@angular/forms';
 import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
 import { select, Store } from '@ngrx/store';
@@ -27,6 +27,7 @@ import { YearClosingProcessService } from '../../../services/year-closing-proces
     selector: 'app-standard-process',
     templateUrl: './standard-process.component.html',
     styleUrls: ['./standard-process.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class StandardProcessComponent implements OnInit, OnDestroy {

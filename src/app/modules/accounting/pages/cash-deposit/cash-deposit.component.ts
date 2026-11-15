@@ -1,4 +1,4 @@
-import { Component, OnDestroy, OnInit } from '@angular/core';
+import { Component, OnDestroy, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import {
   UntypedFormArray,
   UntypedFormBuilder,
@@ -38,6 +38,7 @@ import { IAutoVoucherModel } from 'src/app/modules/house-keeping/models/system-s
     selector: 'app-cash-deposit',
     templateUrl: './cash-deposit.component.html',
     styleUrls: ['./cash-deposit.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class CashDepositComponent implements OnInit, OnDestroy {

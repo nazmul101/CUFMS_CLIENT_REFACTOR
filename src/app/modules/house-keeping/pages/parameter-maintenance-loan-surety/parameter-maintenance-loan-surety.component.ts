@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { UntypedFormControl, UntypedFormGroup } from '@angular/forms';
 import { Router } from '@angular/router';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
@@ -15,6 +15,7 @@ import { HouseKeepingService } from '../../house-keeping.service';
     selector: 'app-parameter-maintenance-loan-surety',
     templateUrl: './parameter-maintenance-loan-surety.component.html',
     styleUrls: ['./parameter-maintenance-loan-surety.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class ParameterMaintenanceLoanSuretyComponent implements OnInit {

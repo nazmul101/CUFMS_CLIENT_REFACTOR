@@ -1,4 +1,4 @@
-import { Component, OnDestroy, OnInit } from '@angular/core';
+import { Component, OnDestroy, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { UntypedFormBuilder, UntypedFormControl, UntypedFormGroup } from '@angular/forms';
 import { NgxSpinnerService } from 'ngx-spinner';
 import { ToastrService } from 'ngx-toastr';
@@ -23,6 +23,7 @@ import { YearClosingProcessService } from '../../../services/year-closing-proces
     selector: 'app-share-protection-process',
     templateUrl: './share-protection-process.component.html',
     styleUrls: ['./share-protection-process.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class ShareProtectionProcessComponent implements OnInit, OnDestroy {

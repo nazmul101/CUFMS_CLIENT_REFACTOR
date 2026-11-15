@@ -1,4 +1,4 @@
-import { Component, OnDestroy, OnInit } from '@angular/core';
+import { Component, OnDestroy, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { NgxSpinnerService } from 'ngx-spinner';
 import { first, takeUntil } from 'rxjs/operators';
 import { SafeResourceUrl, DomSanitizer } from '@angular/platform-browser';
@@ -25,6 +25,7 @@ import { GLYearTransactionListReportService } from 'src/app/services/gl-year-tra
     selector: 'app-ye-gl-transactions-list',
     templateUrl: './ye-gl-transactions-list.component.html',
     styleUrls: ['./ye-gl-transactions-list.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class YeGlTransactionsListComponent implements OnInit {

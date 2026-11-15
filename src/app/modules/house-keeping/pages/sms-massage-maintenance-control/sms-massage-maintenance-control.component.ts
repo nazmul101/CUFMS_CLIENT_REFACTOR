@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { UntypedFormControl, UntypedFormGroup, Validators } from '@angular/forms';
 import { Router } from '@angular/router';
 import { NgxSpinnerService } from 'ngx-spinner';
@@ -20,6 +20,7 @@ import { HouseKeepingService } from '../../house-keeping.service';
     selector: 'app-sms-massage-maintenance-control',
     templateUrl: './sms-massage-maintenance-control.component.html',
     styleUrls: ['./sms-massage-maintenance-control.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class SmsMassageMaintenanceControlComponent implements OnInit {

@@ -1,4 +1,4 @@
-import { Component, OnDestroy, OnInit } from '@angular/core';
+import { Component, OnDestroy, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import {
   UntypedFormArray,
   UntypedFormBuilder,
@@ -37,6 +37,7 @@ import {
     selector: 'app-adjustment-transactions',
     templateUrl: './adjustment-transactions.component.html',
     styleUrls: ['./adjustment-transactions.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class AdjustmentTransactionsComponent implements OnInit, OnDestroy {

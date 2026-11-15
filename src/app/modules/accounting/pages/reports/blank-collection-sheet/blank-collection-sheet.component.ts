@@ -1,8 +1,8 @@
 import {
   Component,
-  ComponentFactoryResolver,
   OnDestroy,
   OnInit,
+  ChangeDetectionStrategy
 } from '@angular/core';
 import { NgxSpinnerService } from 'ngx-spinner';
 import { first, takeUntil } from 'rxjs/operators';
@@ -32,6 +32,7 @@ import { FinalAccountsReportService } from 'src/app/services/final-accounts-repo
     selector: 'app-blank-collection-sheet',
     templateUrl: './blank-collection-sheet.component.html',
     styleUrls: ['./blank-collection-sheet.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class BlankCollectionSheetComponent implements OnInit {

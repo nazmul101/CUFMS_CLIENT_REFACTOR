@@ -1,5 +1,5 @@
 import { DatePipe } from '@angular/common';
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { UntypedFormGroup, UntypedFormControl } from '@angular/forms';
 import { Router } from '@angular/router';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
@@ -12,6 +12,7 @@ import { TimeAllowenceService } from '../../services/time-allowence.service';
     selector: 'app-loan-time-allowance',
     templateUrl: './loan-time-allowance.component.html',
     styleUrls: ['./loan-time-allowance.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class LoanTimeAllowanceComponent implements OnInit {

@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { UntypedFormControl, UntypedFormGroup, Validators } from '@angular/forms';
 import { Router } from '@angular/router';
 import { NgxSpinnerService } from 'ngx-spinner';
@@ -16,6 +16,7 @@ import { AccountingService } from '../../services/accounting.service';
     selector: 'app-new-group-maintenace',
     templateUrl: './new-group-maintenace.component.html',
     styleUrls: ['./new-group-maintenace.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class NewGroupMaintenaceComponent implements OnInit {

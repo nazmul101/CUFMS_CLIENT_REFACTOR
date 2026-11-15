@@ -1,4 +1,4 @@
-import { Component, OnDestroy, OnInit } from '@angular/core';
+import { Component, OnDestroy, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { NgxSpinnerService } from 'ngx-spinner';
 import { first, takeUntil } from 'rxjs/operators';
 import { SafeResourceUrl, DomSanitizer } from '@angular/platform-browser';
@@ -34,6 +34,7 @@ import { CashCollectionReportByAccService } from 'src/app/services/cash-collecti
     selector: 'app-cash-collection-report-by-a-c-type',
     templateUrl: './cash-collection-report-by-a-c-type.component.html',
     styleUrls: ['./cash-collection-report-by-a-c-type.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class CashCollectionReportByACTypeComponent

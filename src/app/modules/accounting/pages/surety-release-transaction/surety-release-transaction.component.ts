@@ -1,5 +1,5 @@
 import { DatePipe } from '@angular/common';
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { UntypedFormGroup, UntypedFormControl } from '@angular/forms';
 import { Router } from '@angular/router';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
@@ -12,6 +12,7 @@ import { SuretyReleaseTransactionService } from '../../services/surety-release-t
     selector: 'app-surety-release-transaction',
     templateUrl: './surety-release-transaction.component.html',
     styleUrls: ['./surety-release-transaction.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class SuretyReleaseTransactionComponent implements OnInit {

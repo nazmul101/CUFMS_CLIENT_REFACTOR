@@ -1,4 +1,4 @@
-import { Component, OnDestroy, OnInit } from '@angular/core';
+import { Component, OnDestroy, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { NgxSpinnerService } from 'ngx-spinner';
 import { first, takeUntil } from 'rxjs/operators';
 import { SafeResourceUrl, DomSanitizer } from '@angular/platform-browser';
@@ -32,6 +32,7 @@ import { StrengthAnalysisReportPageLoadModel } from '../../../models/strength-an
     selector: 'app-strength-analysis-report',
     templateUrl: './strength-analysis-report.component.html',
     styleUrls: ['./strength-analysis-report.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class StrengthAnalysisReportComponent implements OnInit {

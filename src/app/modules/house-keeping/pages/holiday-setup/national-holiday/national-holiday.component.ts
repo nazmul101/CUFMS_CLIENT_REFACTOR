@@ -1,4 +1,4 @@
-import { Component, OnDestroy, OnInit } from '@angular/core';
+import { Component, OnDestroy, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { UntypedFormBuilder, UntypedFormControl, UntypedFormGroup, Validators } from '@angular/forms';
 import { NgxSpinnerService } from 'ngx-spinner';
 import { ToastrService } from 'ngx-toastr';
@@ -15,6 +15,7 @@ import { HolidaySetupService } from '../../../services/holiday-setup.service';
     selector: 'app-national-holiday',
     templateUrl: './national-holiday.component.html',
     styleUrls: ['./national-holiday.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class NationalHolidayComponent implements OnInit, OnDestroy {

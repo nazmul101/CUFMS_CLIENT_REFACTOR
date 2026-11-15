@@ -1,5 +1,5 @@
 import { DatePipe } from '@angular/common';
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { UntypedFormGroup, UntypedFormControl } from '@angular/forms';
 import { NgxSpinnerService } from 'ngx-spinner';
 import { ToastrService } from 'ngx-toastr';
@@ -10,6 +10,7 @@ import { SuretyReleaseTransactionService } from '../../services/surety-release-t
     selector: 'app-surety-refund-transaction',
     templateUrl: './surety-refund-transaction.component.html',
     styleUrls: ['./surety-refund-transaction.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class SuretyRefundTransactionComponent implements OnInit {

@@ -1,5 +1,5 @@
 import { DatePipe } from '@angular/common';
-import { Component, OnDestroy, OnInit } from '@angular/core';
+import { Component, OnDestroy, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { UntypedFormControl, UntypedFormGroup } from '@angular/forms';
 import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
 import { NgxSpinnerService } from 'ngx-spinner';
@@ -25,6 +25,7 @@ import { environment } from 'src/environments/environment';
     selector: 'app-member-nominee-statement-report',
     templateUrl: './member-nominee-statement-report.component.html',
     styleUrls: ['./member-nominee-statement-report.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class MemberNomineeStatementReportComponent

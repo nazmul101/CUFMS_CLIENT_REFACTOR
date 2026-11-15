@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { UntypedFormGroup, UntypedFormControl } from '@angular/forms';
 import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
 import { NgxSpinnerService } from 'ngx-spinner';
@@ -24,6 +24,7 @@ import { VerifyNewLoanApplicationService } from '../../services/verify-new-loan-
     selector: 'app-verify-loan-application',
     templateUrl: './verify-loan-application.component.html',
     styleUrls: ['./verify-loan-application.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class VerifyLoanApplicationComponent implements OnInit {

@@ -1,5 +1,5 @@
 import { DatePipe } from '@angular/common';
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { UntypedFormGroup, UntypedFormControl } from '@angular/forms';
 import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
 import { Router } from '@angular/router';
@@ -21,6 +21,7 @@ import { LoanPaymentScheduleService } from '../../services/loan-payment-schedule
     selector: 'app-loan-payment-schedule',
     templateUrl: './loan-payment-schedule.component.html',
     styleUrls: ['./loan-payment-schedule.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class LoanPaymentScheduleComponent implements OnInit {

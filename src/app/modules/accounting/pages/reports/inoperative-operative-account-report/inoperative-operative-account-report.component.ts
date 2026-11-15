@@ -1,8 +1,8 @@
 import {
   Component,
-  ComponentFactoryResolver,
   OnDestroy,
   OnInit,
+  ChangeDetectionStrategy
 } from '@angular/core';
 import { NgxSpinnerService } from 'ngx-spinner';
 import { first, takeUntil } from 'rxjs/operators';
@@ -33,6 +33,7 @@ import { InoperativeOperativeReportPageLoadModel } from '../../../models/inopera
     selector: 'app-inoperative-operative-account-report',
     templateUrl: './inoperative-operative-account-report.component.html',
     styleUrls: ['./inoperative-operative-account-report.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class InoperativeOperativeAccountReportComponent implements OnInit {

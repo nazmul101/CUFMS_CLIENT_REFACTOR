@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { UntypedFormControl, UntypedFormGroup, Validators } from '@angular/forms';
 import { NgxSpinnerService } from 'ngx-spinner';
 import { first } from 'rxjs/operators';
@@ -11,6 +11,7 @@ import { ToastrService } from 'ngx-toastr';
     selector: 'app-nationality-code',
     templateUrl: './nationality-code.component.html',
     styleUrls: ['./nationality-code.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class NationalityCodeComponent implements OnInit {

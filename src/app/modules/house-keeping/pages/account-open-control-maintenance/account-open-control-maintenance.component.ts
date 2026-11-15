@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { UntypedFormControl, UntypedFormGroup } from '@angular/forms';
 import { NgxSpinnerService } from 'ngx-spinner';
 import { first } from 'rxjs/operators';
@@ -8,6 +8,7 @@ import { ToastrService } from 'ngx-toastr';
     selector: 'app-account-open-control-maintenance',
     templateUrl: './account-open-control-maintenance.component.html',
     styleUrls: ['./account-open-control-maintenance.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class AccountOpenControlMaintenanceComponent implements OnInit {

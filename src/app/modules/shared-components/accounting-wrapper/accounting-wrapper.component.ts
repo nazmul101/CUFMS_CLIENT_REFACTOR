@@ -1,9 +1,10 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 
 @Component({
     selector: 'app-accounting-wrapper',
     templateUrl: './accounting-wrapper.component.html',
     styleUrls: ['./accounting-wrapper.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class AccountingWrapperComponent implements OnInit {

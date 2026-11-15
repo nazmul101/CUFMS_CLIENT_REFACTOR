@@ -1,4 +1,4 @@
-import { Component, OnDestroy, OnInit } from '@angular/core';
+import { Component, OnDestroy, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import {
   FormBuilder,
   UntypedFormControl,
@@ -28,6 +28,7 @@ import { IdDescription } from 'src/app/interfaces/id-description';
     selector: 'app-parameter-slab-report',
     templateUrl: './parameter-slab-report.component.html',
     styleUrls: ['./parameter-slab-report.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class ParameterSlabReportComponent implements OnInit {

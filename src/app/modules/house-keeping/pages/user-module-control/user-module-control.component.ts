@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { UntypedFormControl, UntypedFormGroup, Validators } from '@angular/forms';
 import { NgxSpinnerService } from 'ngx-spinner';
 import { first } from 'rxjs/operators';
@@ -11,6 +11,7 @@ import { ModuleListByUser, Module } from '../../../Models/HoseKeepingModel';
     selector: 'app-user-module-control',
     templateUrl: './user-module-control.component.html',
     styleUrls: ['./user-module-control.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class UserModuleControlComponent implements OnInit {

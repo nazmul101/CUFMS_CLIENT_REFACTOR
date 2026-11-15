@@ -1,5 +1,5 @@
 import { DatePipe } from '@angular/common';
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { UntypedFormControl, UntypedFormGroup } from '@angular/forms';
 import { SafeResourceUrl } from '@angular/platform-browser';
 import { Router } from '@angular/router';
@@ -21,6 +21,7 @@ import { environment } from 'src/environments/environment';
     selector: 'app-profit-loss-appropriation',
     templateUrl: './profit-loss-appropriation.component.html',
     styleUrls: ['./profit-loss-appropriation.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class ProfitLossAppropriationComponent implements OnInit {

@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { UntypedFormControl, UntypedFormGroup, Validators } from '@angular/forms';
 import { NgxSpinnerService } from 'ngx-spinner';
 import { first } from 'rxjs/operators';
@@ -12,6 +12,7 @@ import { ToastrService } from 'ngx-toastr';
     selector: 'app-nature-code',
     templateUrl: './nature-code.component.html',
     styleUrls: ['./nature-code.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class NatureCodeComponent implements OnInit {

@@ -1,5 +1,5 @@
 import { DatePipe } from '@angular/common';
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { UntypedFormControl, UntypedFormGroup } from '@angular/forms';
 import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
 import { Router } from '@angular/router';
@@ -27,6 +27,7 @@ import { MutualAidServiceReportPageLoadModel } from '../../../models/mutual-aid-
     selector: 'app-detail-list-report',
     templateUrl: './detail-list-report.component.html',
     styleUrls: ['./detail-list-report.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class DetailListReportComponent implements OnInit {

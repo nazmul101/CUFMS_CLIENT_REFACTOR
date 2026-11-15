@@ -1,8 +1,8 @@
 import {
   Component,
-  ComponentFactoryResolver,
   OnDestroy,
   OnInit,
+  ChangeDetectionStrategy
 } from '@angular/core';
 import {
   ActivatedRoute,
@@ -38,6 +38,7 @@ import { LoanRecoveryReportService } from 'src/app/services/loan-recovery-report
     selector: 'app-deposit-defaulter-report',
     templateUrl: './deposit-defaulter-report.component.html',
     styleUrls: ['./deposit-defaulter-report.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class DepositDefaulterReportComponent implements OnInit {

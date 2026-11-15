@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { UntypedFormControl, UntypedFormGroup } from '@angular/forms';
 import { Router } from '@angular/router';
 import { NgxSpinnerService } from 'ngx-spinner';
@@ -12,6 +12,7 @@ import { MobileSmsService } from '../../services/mobile-sms.service';
     selector: 'app-member-greeting-sms-service',
     templateUrl: './member-greeting-sms-service.component.html',
     styleUrls: ['./member-greeting-sms-service.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class MemberGreetingSmsServiceComponent implements OnInit {

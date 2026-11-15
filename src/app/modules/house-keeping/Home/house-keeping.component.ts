@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { first } from 'rxjs/operators';
 import { HouseKeepingService } from '../house-keeping.service'
 
@@ -6,6 +6,7 @@ import { HouseKeepingService } from '../house-keeping.service'
     selector: 'app-house-keeping',
     templateUrl: './house-keeping.component.html',
     styleUrls: ['./house-keeping.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class HouseKeepingComponent implements OnInit {

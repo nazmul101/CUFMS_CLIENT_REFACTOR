@@ -1,8 +1,8 @@
 import {
   Component,
-  ComponentFactoryResolver,
   OnDestroy,
   OnInit,
+  ChangeDetectionStrategy
 } from '@angular/core';
 import { NgxSpinnerService } from 'ngx-spinner';
 import { first, takeUntil } from 'rxjs/operators';
@@ -35,6 +35,7 @@ import { AccountOpenCloseReportPageLoadModel } from '../../../models/account-ope
     selector: 'app-account-open-and-close-register',
     templateUrl: './account-open-and-close-register.component.html',
     styleUrls: ['./account-open-and-close-register.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class AccountOpenAndCloseRegisterComponent implements OnInit {

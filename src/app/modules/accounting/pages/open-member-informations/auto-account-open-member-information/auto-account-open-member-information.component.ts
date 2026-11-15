@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { UntypedFormBuilder, UntypedFormControl, UntypedFormGroup } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
@@ -24,6 +24,7 @@ import { AddNomineeComponent } from '../../approve-member-application/auto-new-a
     selector: 'app-auto-account-open-member-information',
     templateUrl: './auto-account-open-member-information.component.html',
     styleUrls: ['./auto-account-open-member-information.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class AutoAccountOpenMemberInformationComponent implements OnInit {

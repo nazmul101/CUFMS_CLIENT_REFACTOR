@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { UntypedFormControl, UntypedFormGroup, Validators } from '@angular/forms';
 import { NgxSpinnerService } from 'ngx-spinner';
 import { first } from 'rxjs/operators';
@@ -9,6 +9,7 @@ import { ToastrService } from 'ngx-toastr';
     selector: 'app-generate-user-menu-accessibility',
     templateUrl: './generate-user-menu-accessibility.component.html',
     styleUrls: ['./generate-user-menu-accessibility.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class GenerateUserMenuAccessibilityComponent implements OnInit {

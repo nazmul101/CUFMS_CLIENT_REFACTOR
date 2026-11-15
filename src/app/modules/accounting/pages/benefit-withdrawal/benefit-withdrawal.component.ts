@@ -1,4 +1,4 @@
-import { Component, OnDestroy, OnInit } from '@angular/core';
+import { Component, OnDestroy, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import {
   UntypedFormArray,
   UntypedFormBuilder,
@@ -39,6 +39,7 @@ import { ActivatedRoute, ActivatedRouteSnapshot } from '@angular/router';
     selector: 'app-benefit-withdrawal',
     templateUrl: './benefit-withdrawal.component.html',
     styleUrls: ['./benefit-withdrawal.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class BenefitWithdrawalComponent implements OnInit, OnDestroy {

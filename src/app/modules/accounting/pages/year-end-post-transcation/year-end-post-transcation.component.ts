@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { UntypedFormControl, UntypedFormGroup } from '@angular/forms';
 import { Router } from '@angular/router';
 import { NgxSpinnerService } from 'ngx-spinner';
@@ -10,6 +10,7 @@ import { YearEndService } from '../../services/year-end.service';
     selector: 'app-year-end-post-transcation',
     templateUrl: './year-end-post-transcation.component.html',
     styleUrls: ['./year-end-post-transcation.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class YearEndPostTranscationComponent implements OnInit {

@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { UntypedFormControl, UntypedFormGroup } from '@angular/forms';
 import { NgxSpinnerService } from 'ngx-spinner';
 import { ToastrService } from 'ngx-toastr';
@@ -9,6 +9,7 @@ import { AccountingService } from '../../services/accounting.service';
     selector: 'app-member-picture-authorization',
     templateUrl: './member-picture-authorization.component.html',
     styleUrls: ['./member-picture-authorization.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class MemberPictureAuthorizationComponent implements OnInit {

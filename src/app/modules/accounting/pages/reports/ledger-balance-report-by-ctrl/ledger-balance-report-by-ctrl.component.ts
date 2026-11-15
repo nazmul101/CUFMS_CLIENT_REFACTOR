@@ -1,5 +1,5 @@
 import { DatePipe } from '@angular/common';
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { UntypedFormControl, UntypedFormGroup } from '@angular/forms';
 import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
 import { Router } from '@angular/router';
@@ -26,6 +26,7 @@ import { LedgerBalanceReportPageLoadModel } from '../../../models/ledger-balance
     selector: 'app-ledger-balance-report-by-ctrl',
     templateUrl: './ledger-balance-report-by-ctrl.component.html',
     styleUrls: ['./ledger-balance-report-by-ctrl.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class LedgerBalanceReportByCtrlComponent implements OnInit {

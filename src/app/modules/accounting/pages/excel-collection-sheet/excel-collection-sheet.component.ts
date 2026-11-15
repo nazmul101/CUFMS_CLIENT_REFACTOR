@@ -1,4 +1,4 @@
-import { Component, OnDestroy, OnInit } from '@angular/core';
+import { Component, OnDestroy, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { UntypedFormBuilder, UntypedFormControl, UntypedFormGroup } from '@angular/forms';
 import { NgxSpinnerService } from 'ngx-spinner';
 import { Subject } from 'rxjs';
@@ -16,6 +16,7 @@ import { SelectListFilter } from 'src/app/filters/select-list-filter';
     selector: 'app-excel-collection-sheet',
     templateUrl: './excel-collection-sheet.component.html',
     styleUrls: ['./excel-collection-sheet.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class ExcelCollectionSheetComponent implements OnInit, OnDestroy {

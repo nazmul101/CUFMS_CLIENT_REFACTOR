@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { UntypedFormControl, UntypedFormGroup } from '@angular/forms';
 import { NgxSpinnerService } from 'ngx-spinner';
 import { ToastrService } from 'ngx-toastr';
@@ -10,6 +10,7 @@ import { cashCollection } from '../../models/holiday-setup-model';
     selector: 'app-personnal-ledger-report-control',
     templateUrl: './personnal-ledger-report-control.component.html',
     styleUrls: ['./personnal-ledger-report-control.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class PersonnalLedgerReportControlComponent implements OnInit {

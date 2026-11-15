@@ -1,4 +1,4 @@
-import { Component, OnDestroy, OnInit } from '@angular/core';
+import { Component, OnDestroy, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import {
   UntypedFormArray,
   UntypedFormBuilder,
@@ -35,6 +35,7 @@ import {
     selector: 'app-member-deposit-query',
     templateUrl: './member-deposit-query.component.html',
     styleUrls: ['./member-deposit-query.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class MemberDepositQueryComponent implements OnInit, OnDestroy {

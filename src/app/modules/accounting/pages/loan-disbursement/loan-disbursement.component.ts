@@ -1,4 +1,4 @@
-import { Component, OnDestroy, OnInit } from '@angular/core';
+import { Component, OnDestroy, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import {
   UntypedFormArray,
   UntypedFormBuilder,
@@ -35,6 +35,7 @@ import { environment } from 'src/environments/environment';
     selector: 'app-loan-disbursement',
     templateUrl: './loan-disbursement.component.html',
     styleUrls: ['./loan-disbursement.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class LoanDisbursementComponent implements OnInit, OnDestroy {

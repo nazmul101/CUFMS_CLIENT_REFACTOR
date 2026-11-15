@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { UntypedFormControl, UntypedFormGroup } from '@angular/forms';
 import { ToastrService } from 'ngx-toastr';
 import { first } from 'rxjs/operators';
@@ -8,6 +8,7 @@ import { MemberTransferService } from '../../../services/member-transfer.service
     selector: 'app-member-transfer',
     templateUrl: './member-transfer.component.html',
     styleUrls: ['./member-transfer.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class MemberTransferComponent implements OnInit {

@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { UntypedFormControl, UntypedFormGroup, Validators } from '@angular/forms';
 import { ToastrService } from 'ngx-toastr';
 import { NgxSpinnerService } from 'ngx-spinner';
@@ -22,6 +22,7 @@ import { DatePipe } from '@angular/common';
     selector: 'app-gl-to-gl-transfer',
     templateUrl: './gl-to-gl-transfer.component.html',
     styleUrls: ['./gl-to-gl-transfer.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class GlToGlTransferComponent implements OnInit {

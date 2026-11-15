@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { UntypedFormControl, UntypedFormGroup, Validators } from '@angular/forms';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { select, Store } from '@ngrx/store';
@@ -14,6 +14,7 @@ import { SevenDaysWithdrwalNoticeService } from 'src/app/services/seven-days-wit
     selector: 'app-saven-days-withdrawal-notice',
     templateUrl: './saven-days-withdrawal-notice.component.html',
     styleUrls: ['./saven-days-withdrawal-notice.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class SavenDaysWithdrawalNoticeComponent implements OnInit {

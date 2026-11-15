@@ -1,5 +1,5 @@
 import { DatePipe } from '@angular/common';
-import { Component, OnDestroy, OnInit } from '@angular/core';
+import { Component, OnDestroy, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { UntypedFormControl, UntypedFormGroup, Validators } from '@angular/forms';
 import {
   ActivatedRoute,
@@ -29,6 +29,7 @@ import { CreateMemberDdlService } from '../../services/create-member-control-eve
     selector: 'app-open-member-informations',
     templateUrl: './open-member-informations.component.html',
     styleUrls: ['./open-member-informations.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class OpenMemberInformationsComponent implements OnInit, OnDestroy {

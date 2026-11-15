@@ -1,5 +1,5 @@
 import { IWithdrawCreate } from './../../models/payment-withdrawal.model';
-import { Component, OnDestroy, OnInit } from '@angular/core';
+import { Component, OnDestroy, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import {
   UntypedFormArray,
   UntypedFormBuilder,
@@ -43,6 +43,7 @@ import { ChequeIssueServiceService } from '../../services/cheque-issue-service.s
     selector: 'app-payment-transaction-withdrawal',
     templateUrl: './payment-transaction-withdrawal.component.html',
     styleUrls: ['./payment-transaction-withdrawal.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class PaymentTransactionWithdrawalComponent

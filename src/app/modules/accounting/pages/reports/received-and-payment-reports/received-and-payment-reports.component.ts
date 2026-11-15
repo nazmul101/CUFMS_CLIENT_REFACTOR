@@ -1,4 +1,4 @@
-import { Component, OnDestroy, OnInit } from '@angular/core';
+import { Component, OnDestroy, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { NgxSpinnerService } from 'ngx-spinner';
 import { first, takeUntil } from 'rxjs/operators';
 import { SafeResourceUrl, DomSanitizer } from '@angular/platform-browser';
@@ -42,6 +42,7 @@ import { Router } from '@angular/router';
     selector: 'app-received-and-payment-reports',
     templateUrl: './received-and-payment-reports.component.html',
     styleUrls: ['./received-and-payment-reports.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class ReceivedAndPaymentReportsComponent implements OnInit {

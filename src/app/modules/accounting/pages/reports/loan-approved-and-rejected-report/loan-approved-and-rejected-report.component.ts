@@ -1,8 +1,8 @@
 import {
   Component,
-  ComponentFactoryResolver,
   OnDestroy,
   OnInit,
+  ChangeDetectionStrategy
 } from '@angular/core';
 import { NgxSpinnerService } from 'ngx-spinner';
 import { first, takeUntil } from 'rxjs/operators';
@@ -32,6 +32,7 @@ import { LoanApproveAndRejectReportPageLoadModel } from '../../../models/loan-ap
     selector: 'app-loan-approved-and-rejected-report',
     templateUrl: './loan-approved-and-rejected-report.component.html',
     styleUrls: ['./loan-approved-and-rejected-report.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class LoanApprovedAndRejectedReportComponent implements OnInit {

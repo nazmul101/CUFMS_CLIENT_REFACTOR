@@ -1,5 +1,5 @@
 import { DatePipe, Location } from '@angular/common';
-import { Component, OnDestroy, OnInit } from '@angular/core';
+import { Component, OnDestroy, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { UntypedFormControl, UntypedFormGroup } from '@angular/forms';
 import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
 import { NgxSpinnerService } from 'ngx-spinner';
@@ -26,6 +26,7 @@ import { GLAccountStatementPageLoadModel } from '../../../models/gl-account-stat
     selector: 'app-gl-account-statement-reports',
     templateUrl: './gl-account-statement-reports.component.html',
     styleUrls: ['./gl-account-statement-reports.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class GlAccountStatementReportsComponent implements OnInit, OnDestroy {

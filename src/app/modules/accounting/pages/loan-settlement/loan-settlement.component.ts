@@ -1,4 +1,4 @@
-import { Component, OnDestroy, OnInit } from '@angular/core';
+import { Component, OnDestroy, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import {
   UntypedFormArray,
   UntypedFormBuilder,
@@ -35,6 +35,7 @@ import { ReportCommonService } from 'src/app/services/report-common.service';
     selector: 'app-loan-settlement',
     templateUrl: './loan-settlement.component.html',
     styleUrls: ['./loan-settlement.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class LoanSettlementComponent implements OnInit, OnDestroy {

@@ -1,4 +1,4 @@
-import { Component, OnDestroy, OnInit } from '@angular/core';
+import { Component, OnDestroy, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { NgxSpinnerService } from 'ngx-spinner';
 import { first, takeUntil } from 'rxjs/operators';
 import { SafeResourceUrl, DomSanitizer } from '@angular/platform-browser';
@@ -23,6 +23,7 @@ import { GLBudgetReportPageLoadModel } from '../../../models/gl-budget-report.mo
     selector: 'app-budget-reports',
     templateUrl: './budget-reports.component.html',
     styleUrls: ['./budget-reports.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class BudgetReportsComponent implements OnInit {

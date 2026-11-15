@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { UntypedFormControl, UntypedFormGroup } from '@angular/forms';
 import { NgxSpinnerService } from 'ngx-spinner';
 import { first } from 'rxjs/operators';
@@ -8,6 +8,7 @@ import { HouseKeepingService } from '../../house-keeping.service';
     selector: 'app-records-control-maintenance',
     templateUrl: './records-control-maintenance.component.html',
     styleUrls: ['./records-control-maintenance.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class RecordsControlMaintenanceComponent implements OnInit {

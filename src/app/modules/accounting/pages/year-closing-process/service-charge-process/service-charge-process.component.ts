@@ -1,5 +1,5 @@
 import { DatePipe } from '@angular/common';
-import { Component, OnDestroy, OnInit } from '@angular/core';
+import { Component, OnDestroy, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import {
   UntypedFormBuilder,
   UntypedFormControl,
@@ -30,6 +30,7 @@ import { YearClosingProcessService } from '../../../services/year-closing-proces
     selector: 'app-service-charge-process',
     templateUrl: './service-charge-process.component.html',
     styleUrls: ['./service-charge-process.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class ServiceChargeProcessComponent implements OnInit, OnDestroy {

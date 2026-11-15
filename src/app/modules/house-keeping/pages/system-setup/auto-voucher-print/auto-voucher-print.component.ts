@@ -1,4 +1,4 @@
-import { Component, OnDestroy, OnInit } from '@angular/core';
+import { Component, OnDestroy, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { UntypedFormArray, UntypedFormBuilder, UntypedFormGroup } from '@angular/forms';
 import { NgxSpinnerService } from 'ngx-spinner';
 import { ToastrService } from 'ngx-toastr';
@@ -12,6 +12,7 @@ import { SystemSetupService } from '../../../services/system-setup.service';
     selector: 'app-auto-voucher-print',
     templateUrl: './auto-voucher-print.component.html',
     styleUrls: ['./auto-voucher-print.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class AutoVoucherPrintComponent implements OnInit,OnDestroy {

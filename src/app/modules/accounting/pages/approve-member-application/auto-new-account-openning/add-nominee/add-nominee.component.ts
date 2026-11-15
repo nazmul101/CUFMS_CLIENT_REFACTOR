@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import {
   UntypedFormBuilder,
   UntypedFormControl,
@@ -25,6 +25,7 @@ import { MemberApplicationService } from 'src/app/services/member-application.se
     selector: 'app-add-nominee',
     templateUrl: './add-nominee.component.html',
     styleUrls: ['./add-nominee.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class AddNomineeComponent implements OnInit {

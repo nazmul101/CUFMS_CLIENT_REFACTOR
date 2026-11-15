@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { UntypedFormControl, UntypedFormGroup } from '@angular/forms';
 import { ToastrService } from 'ngx-toastr';
 import { NgxSpinnerService } from 'ngx-spinner';
@@ -20,6 +20,7 @@ import { getCommonData } from 'src/app/selector/user.selectors';
     selector: 'app-auto-provision-process',
     templateUrl: './auto-provision-process.component.html',
     styleUrls: ['./auto-provision-process.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class AutoProvisionProcessComponent implements OnInit {

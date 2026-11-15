@@ -1,4 +1,4 @@
-import { Component, OnDestroy, OnInit } from '@angular/core';
+import { Component, OnDestroy, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import {
   UntypedFormBuilder,
   UntypedFormControl,
@@ -30,6 +30,7 @@ import { CashDepositService } from 'src/app/services/cash-deposit.service';
     selector: 'app-account-balance-transfer',
     templateUrl: './account-balance-transfer.component.html',
     styleUrls: ['./account-balance-transfer.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class AccountBalanceTransferComponent implements OnInit, OnDestroy {

@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { UserInfo, MenuList, IApplicationCommonModel } from '../../Models/Common.model';
 import { Router } from '@angular/router';
 //ngrx
@@ -12,6 +12,7 @@ import { AuthenticationService } from 'src/app/services/authentication.service';
     selector: 'app-navigation',
     templateUrl: './navigation.component.html',
     styleUrls: ['./navigation.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class NavigationComponent implements OnInit {

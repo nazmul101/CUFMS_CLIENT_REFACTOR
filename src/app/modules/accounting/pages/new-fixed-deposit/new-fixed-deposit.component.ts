@@ -1,4 +1,4 @@
-import { Component, OnDestroy, OnInit } from '@angular/core';
+import { Component, OnDestroy, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import {
   UntypedFormArray,
   UntypedFormBuilder,
@@ -36,6 +36,7 @@ import { YeGeneralJournalTransactionService } from 'src/app/services/ye-general-
     selector: 'app-new-fixed-deposit',
     templateUrl: './new-fixed-deposit.component.html',
     styleUrls: ['./new-fixed-deposit.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class NewFixedDepositComponent implements OnInit, OnDestroy {

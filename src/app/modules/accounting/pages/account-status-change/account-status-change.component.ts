@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { UntypedFormControl, UntypedFormGroup } from '@angular/forms';
 import { ToastrService } from 'ngx-toastr';
 import { NgxSpinnerService } from 'ngx-spinner';
@@ -13,6 +13,7 @@ import { getCommonData, getUserInfo } from 'src/app/selector/user.selectors';
     selector: 'app-account-status-change',
     templateUrl: './account-status-change.component.html',
     styleUrls: ['./account-status-change.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class AccountStatusChangeComponent implements OnInit {

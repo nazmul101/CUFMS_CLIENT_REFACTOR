@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { UntypedFormControl, UntypedFormGroup } from '@angular/forms';
 import { NgxSpinnerService } from 'ngx-spinner';
 import { first } from 'rxjs/operators';
@@ -12,6 +12,7 @@ import { AccountingService } from '../../services/accounting.service';
     selector: 'app-thana-code-maintenance',
     templateUrl: './thana-code-maintenance.component.html',
     styleUrls: ['./thana-code-maintenance.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class ThanaCodeMaintenanceComponent implements OnInit {

@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { UntypedFormControl, UntypedFormGroup, Validators } from '@angular/forms';
 import { ToastrService } from 'ngx-toastr';
 import { NgxSpinnerService } from 'ngx-spinner';
@@ -17,6 +17,7 @@ import { ReportCommonService } from 'src/app/services/report-common.service';
     selector: 'app-auto-renewal-process',
     templateUrl: './auto-renewal-process.component.html',
     styleUrls: ['./auto-renewal-process.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class AutoRenewalProcessComponent implements OnInit {

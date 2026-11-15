@@ -1,4 +1,4 @@
-import { Component, OnDestroy, OnInit } from '@angular/core';
+import { Component, OnDestroy, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { UntypedFormControl, UntypedFormGroup, Validators } from '@angular/forms';
 import { NgxSpinnerService } from 'ngx-spinner';
 import { Subject } from 'rxjs';
@@ -13,6 +13,7 @@ import { ToastrService } from 'ngx-toastr';
     selector: 'app-initialize-user-id',
     templateUrl: './initialize-user-id.component.html',
     styleUrls: ['./initialize-user-id.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class InitializeUserIdComponent implements OnInit, OnDestroy {
