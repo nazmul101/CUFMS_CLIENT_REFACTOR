@@ -134,5 +134,5 @@
   }
   
   .holds-the-iframe {
-    background: url(src\assets\images\loader.gif) top center no-repeat;
+    background: url("/assets/images/loader.gif") top center no-repeat;
   }

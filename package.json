@@ -4,7 +4,7 @@
   "scripts": {
     "ng": "ng",
     "start": "ng serve",
-    "build": "set NODE_ENV=production&& ng build --configuration production --build-optimizer --aot --stats-json",
+    "build": "ng build --configuration production --stats-json",
     "test": "ng test"
   },
   "private": true,
@@ -37,7 +37,7 @@
     "zone.js": "~0.15.1"
   },
   "devDependencies": {
-    "@angular-devkit/build-angular": "^22.2.7",
+    "@angular/build": "^22.2.7",
     "@angular/cli": "^22.2.7",
     "@angular/compiler-cli": "^22.2.6",
     "@ngrx/schematics": "^22.0.1",
