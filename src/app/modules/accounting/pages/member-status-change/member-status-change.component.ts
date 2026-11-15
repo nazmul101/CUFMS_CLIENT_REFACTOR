@@ -7,7 +7,6 @@ import { first } from 'rxjs/operators';
 import { AccountingService } from './../../services/accounting.service';
 import { formatDate } from '@angular/common';
 import { MemberStatusModel } from '../../models/member-application.model';
-import { ThrowStmt } from '@angular/compiler';
 
 @Component({
   selector: 'app-member-status-change',

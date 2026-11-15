@@ -39,8 +39,6 @@ import { ReceivedAndPaymentReportService } from 'src/app/services/receive-and-pa
 import { Router } from '@angular/router';
 import { MemberImageInfoReportService } from 'src/app/services/member-image-info-report.service';
 import { MemberImageInfoReportPageLoadModel } from '../../../models/member-image-info-report.model';
-import { TouchSequence } from 'selenium-webdriver';
-import { ThisReceiver } from '@angular/compiler';
 
 @Component({
   selector: 'app-member-image-information-report',

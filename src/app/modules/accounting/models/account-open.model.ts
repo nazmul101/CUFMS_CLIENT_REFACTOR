@@ -1,5 +1,4 @@
 import { IdDescription } from 'src/app/interfaces/id-description';
-import * as internal from 'stream';
 
 export class AccountOpenInputHelp {
   OpenDate: string;

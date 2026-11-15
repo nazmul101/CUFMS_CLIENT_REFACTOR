@@ -1,7 +1,6 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { createUrl } from '../utility/common';
-import { analyzeAndValidateNgModules } from '@angular/compiler';
 import { Observable } from 'rxjs';
 import { periodStringDetails } from 'src/app/modules/accounting/models/standerd-account-int-report.model';
 

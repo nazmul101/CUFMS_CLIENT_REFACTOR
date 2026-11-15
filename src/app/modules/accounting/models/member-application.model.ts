@@ -1,5 +1,4 @@
 import { AccType } from './../../Models/HoseKeepingModel';
-import { AbstractClassPart } from '@angular/compiler/src/output/output_ast';
 import { NgbPaginationNumber } from '@ng-bootstrap/ng-bootstrap';
 import { IdDescription } from '../../../interfaces/id-description';
 

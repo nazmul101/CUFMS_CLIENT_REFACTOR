@@ -13,7 +13,6 @@ import { Subject } from 'rxjs';
 import { first } from 'rxjs/operators';
 import { AllMemInfoModel } from 'src/app/modules/accounting/models/member-application.model';
 import { AllMemberInformationService } from 'src/app/services/all-member-information.service';
-import { isNumber } from '@ng-bootstrap/ng-bootstrap/util/util';
 
 @Component({
   selector: 'app-all-member-information',

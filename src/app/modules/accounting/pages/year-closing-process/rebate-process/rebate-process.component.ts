@@ -30,7 +30,6 @@ import {
 import { getCommonData } from 'src/app/selector/user.selectors';
 import { ReportCommonService } from 'src/app/services/report-common.service';
 import { environment } from 'src/environments/environment';
-import { Console } from 'console';
 
 @Component({
   selector: 'app-rebate-process',
