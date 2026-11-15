@@ -404,7 +404,7 @@ import { SmsDetailsComponent } from './pages/sms-details/sms-details.component';
     FormsModule,
     ReactiveFormsModule,
     SharedComponentsModule,
-    BsDatepickerModule.forRoot(),
+    BsDatepickerModule,
   ],
   providers: [DatePipe],
   bootstrap: [NewMemberApplicationComponent],

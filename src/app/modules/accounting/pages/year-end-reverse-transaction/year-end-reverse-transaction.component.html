@@ -11,62 +11,68 @@
               formControlName="CtrlTrnDate"
               class="form-control mt-0 pt-0"
               readonly
-            />
-          </td>
-        </tr>
-        <tr>
-          <td class="ml-2 pl-4">Voucher No:</td>
-          <td>
-            <input
-              type="text"
-              formControlName="VoucherNo"
-              class="form-control mt-0 pt-0"
-            />
-          </td>
-        </tr>
-        <tr>
-          <td></td>
-          <td>
-            <button
-              type="button"
-              (click)="onSearch()"
-              *ngIf="!showDelete"
-              [disabled]="!searchBtnDis"
-              class="btn btn-success"
-            >
-              Search
-            </button>
-            <button
-              type="button"
-              (click)="onDelete()"
-              *ngIf="showDelete"
-              class="btn btn-danger"
-            >
-              Reverse
-            </button>
-          </td>
-        </tr>
-      </table>
-    </div>
-  </form>
-  <div *ngIf="DataList.length != 0" class="mx-auto col-md-7 set-height">
-    <table id="Data" class="col-md-12">
-      <tr>
-        <th>Vch. No</th>
-        <th>GL Code</th>
-        <th>GL Code Name</th>
-        <th>Description</th>
-        <th>Debit</th>
-        <th>Credit</th>
-      </tr>
-      <tr *ngFor="let item of DataList">
-        <td class="text-center">{{ item.VchNo }}</td>
-        <td class="text-center">{{ item.GLAccNo }}</td>
-        <td class="text-center">{{ item.GLAccDesc }}</td>
-        <td class="text-center">{{ item.TrnDesc }}</td>
-        <td class="text-center">{{ item.GLDebitAmt }}</td>
-        <td class="text-center">{{ item.GLCreditAmt }}</td>
-      </tr>
-    </table>
-  </div>
-</app-accounting-wrapper>
+              />
+            </td>
+          </tr>
+          <tr>
+            <td class="ml-2 pl-4">Voucher No:</td>
+            <td>
+              <input
+                type="text"
+                formControlName="VoucherNo"
+                class="form-control mt-0 pt-0"
+                />
+              </td>
+            </tr>
+            <tr>
+              <td></td>
+              <td>
+                @if (!showDelete) {
+                  <button
+                    type="button"
+                    (click)="onSearch()"
+                    [disabled]="!searchBtnDis"
+                    class="btn btn-success"
+                    >
+                    Search
+                  </button>
+                }
+                @if (showDelete) {
+                  <button
+                    type="button"
+                    (click)="onDelete()"
+                    class="btn btn-danger"
+                    >
+                    Reverse
+                  </button>
+                }
+              </td>
+            </tr>
+          </table>
+        </div>
+      </form>
+      @if (DataList.length != 0) {
+        <div class="mx-auto col-md-7 set-height">
+          <table id="Data" class="col-md-12">
+            <tr>
+              <th>Vch. No</th>
+              <th>GL Code</th>
+              <th>GL Code Name</th>
+              <th>Description</th>
+              <th>Debit</th>
+              <th>Credit</th>
+            </tr>
+            @for (item of DataList; track item) {
+              <tr>
+                <td class="text-center">{{ item.VchNo }}</td>
+                <td class="text-center">{{ item.GLAccNo }}</td>
+                <td class="text-center">{{ item.GLAccDesc }}</td>
+                <td class="text-center">{{ item.TrnDesc }}</td>
+                <td class="text-center">{{ item.GLDebitAmt }}</td>
+                <td class="text-center">{{ item.GLCreditAmt }}</td>
+              </tr>
+            }
+          </table>
+        </div>
+      }
+    </app-accounting-wrapper>

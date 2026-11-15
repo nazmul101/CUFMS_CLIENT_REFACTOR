@@ -12,7 +12,7 @@
           border-radius: 5px;
           color: green;
         "
-      >
+        >
         Successful SMS = {{ succeddSMSCount }}
       </div>
 
@@ -24,7 +24,7 @@
           border-radius: 5px;
           color: red;
         "
-      >
+        >
         Failed SMS = {{ failedSMSCount }}
       </div>
     </div>
@@ -37,50 +37,53 @@
         <th>SMS</th>
         <th>SMS Sent</th>
       </tr>
-      <tr *ngFor="let sms of allSMS">
-        <td>{{ sms.MemNo }}</td>
-        <td>{{ sms.VoucherNo }}</td>
-        <td>{{ sms.MobileNo.replaceAll("+", " ") }}</td>
-        <!-- condition to replace sms codes / texts -->
-        <td (click)="toggleSmsDisplay()" style="cursor: pointer">
-          <ng-container *ngIf="sms?.Sms">
-            <span
-              *ngIf="showFullSms || sms.Sms.length <= 15; else truncatedView"
-            >
-              {{
-                sms.Sms.replaceAll("+", " ")
+      @for (sms of allSMS; track sms) {
+        <tr>
+          <td>{{ sms.MemNo }}</td>
+          <td>{{ sms.VoucherNo }}</td>
+          <td>{{ sms.MobileNo.replaceAll("+", " ") }}</td>
+          <!-- condition to replace sms codes / texts -->
+          <td (click)="toggleSmsDisplay()" style="cursor: pointer">
+            @if (sms?.Sms) {
+              @if (showFullSms || sms.Sms.length <= 15) {
+                <span
+                  >
+                  {{
+                  sms.Sms.replaceAll("+", " ")
                   .replaceAll("%2c", ",")
                   .replaceAll("%2f", "")
                   .replaceAll("%3a", "=")
                   .replaceAll("%3d", "=")
                   .replaceAll("%23", " - ")
                   .replaceAll("%0a", ".")
-              }}
-            </span>
-
-            <ng-template #truncatedView>
-              {{
+                  }}
+                </span>
+              } @else {
+                {{
                 sms.Sms.replaceAll("+", " ")
-                  .replaceAll("%2c", ",")
-                  .replaceAll("%2f", "")
+                .replaceAll("%2c", ",")
+                .replaceAll("%2f", "")
                   .replaceAll("%3a", "=")
                   .replaceAll("%3d", "=")
                   .replaceAll("%23", " - ")
-                  .replaceAll("%0a", ".") | slice : 0 : 15
-              }}...
-            </ng-template>
-          </ng-container>
-        </td>
-
-        <td>
-          <i
-            *ngIf="sms.SmsSent"
-            class="fas fa-check-circle"
-            style="color: green"
-          ></i>
-          <i *ngIf="!sms.SmsSent" class="fas fa-times" style="color: red"></i>
-        </td>
-      </tr>
+                .replaceAll("%0a", ".") | slice : 0 : 15
+                }}...
+              }
+            }
+          </td>
+          <td>
+            @if (sms.SmsSent) {
+              <i
+                class="fas fa-check-circle"
+                style="color: green"
+              ></i>
+            }
+            @if (!sms.SmsSent) {
+              <i class="fas fa-times" style="color: red"></i>
+            }
+          </td>
+        </tr>
+      }
     </table>
   </div>
 </app-accounting-wrapper>

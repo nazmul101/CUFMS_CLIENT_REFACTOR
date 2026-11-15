@@ -3,163 +3,165 @@
     [formGroup]="SMSConfigurationForm"
     novalidate
     class="mx-auto border col-md-8 main-container pb-2"
-  >
+    >
     <p class="bg-dark title">SMS Configuration Maintenance</p>
     <div class="form-row">
       <label for="inputProCode" class="col-md-2"
         >SMS Gateway URL:<span class="text-danger">*</span></label
-      >
-      <div class="form-group col-md-7">
-        <input
-          type="text"
-          class="form-control"
-          id="gatewayURL"
-          formControlName="gatewayURL"
-          name="gatewayURL"
-          required
-          (keydown)="onEntergatewayURLHandler($event)"
-        />
-      </div>
-    </div>
-    <!-- 21 April 24  Bulk Url Field Added -->
-    <div class="form-row">
-      <label for="inputProCode" class="col-md-2"
-        >SMS Bulk URL:</label
-      >
-      <div class="form-group col-md-7">
-        <input
-          type="text"
-          class="form-control"
-          id="bulkURL"
-          formControlName="bulkURL"
-          (keydown)="onEnterbulkURLHandler($event)"
-        />
-      </div>
-    </div>
-    <div class="form-row">
-      <label for="inputDesc" class="col-md-2"
-        >Sender ID:<span class="text-danger">*</span></label
-      >
-      <div class="form-group col-md-7">
-        <input
-          type="text"
-          formControlName="senderID"
-          class="form-control"
-          id="senderID"
-          required
-          (keydown)="onEntersenderIDHandler($event)"
-        />
-      </div>
-    </div>
-    <div class="form-row">
-      <label for="inputDesc" class="col-md-2"
-        >API Key:<span class="text-danger">*</span></label
-      >
-      <div class="form-group col-md-7">
-        <input
-          type="text"
-          formControlName="apiKey"
-          class="form-control"
-          id="apiKey"
-          required
-          (keydown)="onEnterapiKeyIDHandler($event)"
-        />
-      </div>
-    </div>
-    <div class="form-row">
-      <label for="inputDesc" class="col-md-2"
-        >Secret Key:<span class="text-danger">*</span></label
-      >
-      <div class="form-group col-md-7">
-        <input
-          type="text"
-          formControlName="secretKey"
-          class="form-control"
-          id="secretKey"
-          required
-        />
-      </div>
-    </div>
-    <div class="form-row">
-      <label for="select" class="col-md-2"
-        >SMS Time:<span class="text-danger">*</span></label
-      >
-      <div class="form-group col-md-7">
-        <select
-          formControlName="smsTime"
-          id="smsTime"
-          class="form-control pt-0"
         >
-          <option value="0">Instant</option>
-          <option value="1">Day End</option>
-        </select>
-      </div>
-    </div>
+        <div class="form-group col-md-7">
+          <input
+            type="text"
+            class="form-control"
+            id="gatewayURL"
+            formControlName="gatewayURL"
+            name="gatewayURL"
+            required
+            (keydown)="onEntergatewayURLHandler($event)"
+            />
+          </div>
+        </div>
+        <!-- 21 April 24  Bulk Url Field Added -->
+        <div class="form-row">
+          <label for="inputProCode" class="col-md-2"
+            >SMS Bulk URL:</label
+            >
+            <div class="form-group col-md-7">
+              <input
+                type="text"
+                class="form-control"
+                id="bulkURL"
+                formControlName="bulkURL"
+                (keydown)="onEnterbulkURLHandler($event)"
+                />
+              </div>
+            </div>
+            <div class="form-row">
+              <label for="inputDesc" class="col-md-2"
+                >Sender ID:<span class="text-danger">*</span></label
+                >
+                <div class="form-group col-md-7">
+                  <input
+                    type="text"
+                    formControlName="senderID"
+                    class="form-control"
+                    id="senderID"
+                    required
+                    (keydown)="onEntersenderIDHandler($event)"
+                    />
+                  </div>
+                </div>
+                <div class="form-row">
+                  <label for="inputDesc" class="col-md-2"
+                    >API Key:<span class="text-danger">*</span></label
+                    >
+                    <div class="form-group col-md-7">
+                      <input
+                        type="text"
+                        formControlName="apiKey"
+                        class="form-control"
+                        id="apiKey"
+                        required
+                        (keydown)="onEnterapiKeyIDHandler($event)"
+                        />
+                      </div>
+                    </div>
+                    <div class="form-row">
+                      <label for="inputDesc" class="col-md-2"
+                        >Secret Key:<span class="text-danger">*</span></label
+                        >
+                        <div class="form-group col-md-7">
+                          <input
+                            type="text"
+                            formControlName="secretKey"
+                            class="form-control"
+                            id="secretKey"
+                            required
+                            />
+                          </div>
+                        </div>
+                        <div class="form-row">
+                          <label for="select" class="col-md-2"
+                            >SMS Time:<span class="text-danger">*</span></label
+                            >
+                            <div class="form-group col-md-7">
+                              <select
+                                formControlName="smsTime"
+                                id="smsTime"
+                                class="form-control pt-0"
+                                >
+                                <option value="0">Instant</option>
+                                <option value="1">Day End</option>
+                              </select>
+                            </div>
+                          </div>
 
 
-    <!-- checkboxes -->
-    <div class="form-row">
-      <label for="inputDesc" class="col-md-2">SMS Section:</label>
-      <div class="form-group col-md-7">
-        <div class="form-check form-check-inline">
-          <input
-            class="form-check-input"
-            type="checkbox"
-            id="checkboxOption1"
-            formControlName="intSms"
-          />
-          <label class="form-check-label" for="checkboxOption1">Interest</label>
-        </div>
-        <div class="form-check form-check-inline">
-          <input
-            class="form-check-input"
-            type="checkbox"
-            id="checkboxOption2"
-            formControlName="otherSms"
-          />
-          <label class="form-check-label" for="checkboxOption2">Others</label>
-        </div>
-        <div class="form-check form-check-inline">
-          <input
-            class="form-check-input"
-            type="checkbox"
-            id="checkboxOption3"
-            formControlName="showBalance"
-          />
-          <label class="form-check-label" for="checkboxOption3"
-            >ACC Balance</label
-          >
-        </div>
-        <!-- New Field Added -->
-        <div class="form-check form-check-inline">
-          <input
-            class="form-check-input"
-            type="checkbox"
-            id="checkboxOption4"
-            formControlName="vchTotal"
-          />
-          <label class="form-check-label" for="checkboxOption4">VCH Total</label>
-        </div>
-      </div>
-    </div>
+                          <!-- checkboxes -->
+                          <div class="form-row">
+                            <label for="inputDesc" class="col-md-2">SMS Section:</label>
+                            <div class="form-group col-md-7">
+                              <div class="form-check form-check-inline">
+                                <input
+                                  class="form-check-input"
+                                  type="checkbox"
+                                  id="checkboxOption1"
+                                  formControlName="intSms"
+                                  />
+                                  <label class="form-check-label" for="checkboxOption1">Interest</label>
+                                </div>
+                                <div class="form-check form-check-inline">
+                                  <input
+                                    class="form-check-input"
+                                    type="checkbox"
+                                    id="checkboxOption2"
+                                    formControlName="otherSms"
+                                    />
+                                    <label class="form-check-label" for="checkboxOption2">Others</label>
+                                  </div>
+                                  <div class="form-check form-check-inline">
+                                    <input
+                                      class="form-check-input"
+                                      type="checkbox"
+                                      id="checkboxOption3"
+                                      formControlName="showBalance"
+                                      />
+                                      <label class="form-check-label" for="checkboxOption3"
+                                        >ACC Balance</label
+                                        >
+                                      </div>
+                                      <!-- New Field Added -->
+                                      <div class="form-check form-check-inline">
+                                        <input
+                                          class="form-check-input"
+                                          type="checkbox"
+                                          id="checkboxOption4"
+                                          formControlName="vchTotal"
+                                          />
+                                          <label class="form-check-label" for="checkboxOption4">VCH Total</label>
+                                        </div>
+                                      </div>
+                                    </div>
 
-    <div class="buttons">
-      <button
-        type="button"
-        class="btn btn-success"
-        (click)="save()"
-        *ngIf="buttontextsubmit"
-      >
-        Submit
-      </button>
-      <button
-        type="button"
-        class="btn btn-success"
-        (click)="update()"
-        *ngIf="buttontextupdate"
-      >
-        Update
-      </button>
-    </div>
-  </form>
-</app-house-keeping-wrapper>
+                                    <div class="buttons">
+                                      @if (buttontextsubmit) {
+                                        <button
+                                          type="button"
+                                          class="btn btn-success"
+                                          (click)="save()"
+                                          >
+                                          Submit
+                                        </button>
+                                      }
+                                      @if (buttontextupdate) {
+                                        <button
+                                          type="button"
+                                          class="btn btn-success"
+                                          (click)="update()"
+                                          >
+                                          Update
+                                        </button>
+                                      }
+                                    </div>
+                                  </form>
+                                </app-house-keeping-wrapper>

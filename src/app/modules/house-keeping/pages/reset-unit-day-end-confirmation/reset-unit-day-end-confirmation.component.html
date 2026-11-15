@@ -2,7 +2,7 @@
   <form
     [formGroup]="ResetUnitDayEndForm"
     class="mx-auto border col-md-6 main-container pb-3"
-  >
+    >
     <p class="bg-dark title">Reset Unit Day End Confirmation</p>
     <!-- (change)="onChangeBranch($event)" -->
 
@@ -12,12 +12,13 @@
       <div class="col-md-10">
         <select class="form-control pt-0" formControlName="BranchDdl">
           <option value="0">-Select-</option>
-          <option
-            *ngFor="let item of inputHelpData.BranchDdlList"
-            [value]="item.Id"
-          >
-            {{ item.Description }}
-          </option>
+          @for (item of inputHelpData.BranchDdlList; track item) {
+            <option
+              [value]="item.Id"
+              >
+              {{ item.Description }}
+            </option>
+          }
         </select>
       </div>
     </div>

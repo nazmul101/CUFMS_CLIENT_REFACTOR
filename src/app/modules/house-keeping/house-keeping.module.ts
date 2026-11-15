@@ -143,7 +143,7 @@ import { CashReportControlByACTypeComponent } from './pages/cash-report-control-
     FormsModule,
     ReactiveFormsModule,
     SharedComponentsModule,
-    BsDatepickerModule.forRoot(),
+    BsDatepickerModule,
   ],
 })
 export class HouseKeepingModule {}

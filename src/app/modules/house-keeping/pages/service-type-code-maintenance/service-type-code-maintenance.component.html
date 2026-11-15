@@ -3,7 +3,7 @@
     [formGroup]="ServiceTypeCodeForm"
     novalidate
     class="mx-auto mt-3 border col-md-6 main-container"
-  >
+    >
     <p class="mt-1 bg-dark title">Service Type Code Maintenance</p>
     <div class="form-row">
       <label for="inputProCode">Service Type Code:</label>
@@ -15,69 +15,75 @@
           id="ServiceType"
           formControlName="ServiceType"
           name="ServiceType"
-        />
-      </div>
-      <div class="form-group col-md-4">
-        <select
-          formControlName="selectedOptionCode"
-          (change)="selectChangeHandler($event)"
-          class="form-control pt-0"
-        >
-          <option value="0">-Select-</option>
-          <option *ngFor="let item of dataList" [value]="item.ServiceType">
-            {{ item.ServiceName }}
-          </option>
-        </select>
-      </div>
-    </div>
-    <div class="form-row">
-      <label for="inputDesc">Description:</label
-      ><span class="text-danger">*</span>
-      <div class="form-group col-md-8">
-        <input
-          type="text"
-          formControlName="ServiceName"
-          class="form-control desc-input"
-          id="ServiceName"
-        />
-        <div
-          *ngIf="
-            ServiceTypeCodeForm.controls['ServiceName'].invalid &&
-            ServiceTypeCodeForm.controls['ServiceName'].touched
-          "
-          class="text-danger ml-4"
-        >
-          Required*
+          />
+        </div>
+        <div class="form-group col-md-4">
+          <select
+            formControlName="selectedOptionCode"
+            (change)="selectChangeHandler($event)"
+            class="form-control pt-0"
+            >
+            <option value="0">-Select-</option>
+            @for (item of dataList; track item) {
+              <option [value]="item.ServiceType">
+                {{ item.ServiceName }}
+              </option>
+            }
+          </select>
         </div>
       </div>
-    </div>
-    <div class="buttons mb-2">
-      <button type="button" (click)="saveOrUpdate()" class="btn btn-success">
-        {{ submitButtonText }}
-      </button>
-      <button
-        type="button"
-        (click)="getTableReportData()"
-        class="ml-5 btn btn_1"
-      >
-        View
-      </button>
-    </div>
-  </form>
+      <div class="form-row">
+        <label for="inputDesc">Description:</label
+          ><span class="text-danger">*</span>
+          <div class="form-group col-md-8">
+            <input
+              type="text"
+              formControlName="ServiceName"
+              class="form-control desc-input"
+              id="ServiceName"
+              />
+              @if (
+                ServiceTypeCodeForm.controls['ServiceName'].invalid &&
+                ServiceTypeCodeForm.controls['ServiceName'].touched
+                ) {
+                <div
+                  class="text-danger ml-4"
+                  >
+                  Required*
+                </div>
+              }
+            </div>
+          </div>
+          <div class="buttons mb-2">
+            <button type="button" (click)="saveOrUpdate()" class="btn btn-success">
+              {{ submitButtonText }}
+            </button>
+            <button
+              type="button"
+              (click)="getTableReportData()"
+              class="ml-5 btn btn_1"
+              >
+              View
+            </button>
+          </div>
+        </form>
 
-  <div
-    *ngIf="dataList.length != 0 && displayTabularData"
-    class="mx-auto set-height col-md-6"
-  >
-    <table id="Data">
-      <tr>
-        <th>Code</th>
-        <th>Description</th>
-      </tr>
-      <tr *ngFor="let item of dataList">
-        <td class="text-center">{{ item.ServiceType }}</td>
-        <td>{{ item.ServiceName }}</td>
-      </tr>
-    </table>
-  </div>
-</app-house-keeping-wrapper>
+        @if (dataList.length != 0 && displayTabularData) {
+          <div
+            class="mx-auto set-height col-md-6"
+            >
+            <table id="Data">
+              <tr>
+                <th>Code</th>
+                <th>Description</th>
+              </tr>
+              @for (item of dataList; track item) {
+                <tr>
+                  <td class="text-center">{{ item.ServiceType }}</td>
+                  <td>{{ item.ServiceName }}</td>
+                </tr>
+              }
+            </table>
+          </div>
+        }
+      </app-house-keeping-wrapper>

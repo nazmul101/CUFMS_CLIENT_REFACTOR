@@ -9,18 +9,22 @@
             type="text"
             formControlName="MemberNo"
             class="form-control"
-          />
+            />
+          </div>
+          <div class="form-group col-md-3">
+            <button class="btn btn-success" (click)="btnSearchClick()">Search</button>
+          </div>
         </div>
-        <div class="form-group col-md-3">
-          <button class="btn btn-success" (click)="btnSearchClick()">Search</button>
-        </div>
+        @if (btnProcess) {
+          <div class="form-row ml-0 mt-2 mx-auto">
+            <label class="col-md-8">{{ transferMode }}</label>
+          </div>
+        }
+        @if (btnProcess) {
+          <div class="form-row ml-0 mt-2 mx-auto">
+            <button class="btn btn-info" (click)="btnTransferClick()">Transfer</button>
+          </div>
+        }
       </div>
-      <div class="form-row ml-0 mt-2 mx-auto" *ngIf="btnProcess">
-        <label class="col-md-8">{{ transferMode }}</label>
-      </div>
-      <div class="form-row ml-0 mt-2 mx-auto" *ngIf="btnProcess">
-        <button class="btn btn-info" (click)="btnTransferClick()">Transfer</button>
-      </div>
-    </div>
-  </form>
-</app-accounting-wrapper>
+    </form>
+  </app-accounting-wrapper>

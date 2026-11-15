@@ -9,28 +9,30 @@
           class="px-3"
           style="color: white; font-weight: 600; cursor: pointer"
           (click)="downloadPDF()"
-        >
+          >
           <i class="mdi mdi-printer me-2"></i> Download PDF
         </div>
       </div>
     </div>
   </div>
-  <div id="main" class="container mx-auto" *ngFor="let value of chequeValue">
-    <div class="check">
-      <div class="top-right" style="padding-top: 10px">
-        {{ value.ChqeFx }} - {{ value.ChqSlNo }}
-      </div>
-      <div class="middle-left" style="padding-top: 20px">
-        {{ value.ChqeFx }} {{ value.ChqSlNo }}<br />
-        {{ memName }}<br />
-        {{ accNo }}<br />
-        {{ memNum }}
-      </div>
-      <div class="main-info" style="padding-top: 10px">
-        {{ memName }}<br />
-        {{ accNo }}<br />
-        {{ memNum }}
+  @for (value of chequeValue; track value) {
+    <div id="main" class="container mx-auto">
+      <div class="check">
+        <div class="top-right" style="padding-top: 10px">
+          {{ value.ChqeFx }} - {{ value.ChqSlNo }}
+        </div>
+        <div class="middle-left" style="padding-top: 20px">
+          {{ value.ChqeFx }} {{ value.ChqSlNo }}<br />
+          {{ memName }}<br />
+          {{ accNo }}<br />
+          {{ memNum }}
+        </div>
+        <div class="main-info" style="padding-top: 10px">
+          {{ memName }}<br />
+          {{ accNo }}<br />
+          {{ memNum }}
+        </div>
       </div>
     </div>
-  </div>
+  }
 </div>

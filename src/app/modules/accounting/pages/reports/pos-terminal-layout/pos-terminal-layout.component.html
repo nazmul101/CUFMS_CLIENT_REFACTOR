@@ -1,21 +1,21 @@
 <div class="body">
   <div class="d-flex justify-content-between bg-dark mb-5 py-4">
     <div style="color: white;" class="ml-2">
-        Print or download your voucher from here!
+      Print or download your voucher from here!
     </div>
     <div class="d-flex gap-2 justify-content-end">
       <div
         class="px-3"
         style="color: white; font-weight: 600; cursor: pointer;"
         (click)="posPrint()"
-      >
+        >
         <i class="mdi mdi-printer me-2"></i> Print
       </div>
       <div
         class="px-3"
         style="color: white; font-weight: 600; cursor: pointer;"
         (click)="pdfDownload()"
-      >
+        >
         <i class="mdi mdi-download me-2"></i> Download PDF
       </div>
     </div>
@@ -24,49 +24,51 @@
     <div class="header">
       <h5 style="font-weight: 700">{{ commonData.BranchName }}</h5>
       <!-- <p style="font-size: small;">Ka-53/B, Nadda, Dhaka 1212<br>
-                Email: pmsslbdgmail.com<br>
-                Phone: 01312889381</p> -->
-    </div>
-    <div class="info">
-      <h5>Collection</h5>
-      <p style="font-size: small">
-        A/C Name: <span style="font-weight: 700">{{ memName }}</span> <br />
-        Member Id: {{ fValue.MemberNo }} <br />
-        Voucher No: {{ fValue.VoucherNo }} <br />
-        Date: {{ currentDate }}
-      </p>
-    </div>
-    <table class="table" style="font-size: small">
-      <thead>
-        <tr>
-          <th>A/C No</th>
-          <th>Particulars</th>
-          <th>Taka</th>
-        </tr>
-      </thead>
-      <tbody *ngFor="let item of fValue.DepositedAccountList">
+      Email: pmsslbdgmail.com<br>
+    Phone: 01312889381</p> -->
+  </div>
+  <div class="info">
+    <h5>Collection</h5>
+    <p style="font-size: small">
+      A/C Name: <span style="font-weight: 700">{{ memName }}</span> <br />
+      Member Id: {{ fValue.MemberNo }} <br />
+      Voucher No: {{ fValue.VoucherNo }} <br />
+      Date: {{ currentDate }}
+    </p>
+  </div>
+  <table class="table" style="font-size: small">
+    <thead>
+      <tr>
+        <th>A/C No</th>
+        <th>Particulars</th>
+        <th>Taka</th>
+      </tr>
+    </thead>
+    @for (item of fValue.DepositedAccountList; track item) {
+      <tbody>
         <tr>
           <td style="font-size: smaller">{{ item.AccNo }}</td>
           <td style="font-size: smaller">{{ item.GLAccDesc }}</td>
           <td style="font-size: smaller">{{ item.TrnAmount }}</td>
         </tr>
       </tbody>
-      <tfoot>
-        <tr>
-          <td colspan="2" class="total" style="font-size: smaller">
-            Total Amount:
-          </td>
-          <td style="font-size: smaller">{{ fValue.TotalAmount }}</td>
-        </tr>
-      </tfoot>
-    </table>
-    <!-- <p style="font-size: small;">In Words: Three Thousand Only</p> -->
-    <div style="font-size: smaller; text-align: center">
-      <p><br /><br />Received By</p>
-      <p>
-        "Please check the receipt's amount<br />before leaving the counter,
-        Thank you."
-      </p>
-    </div>
+    }
+    <tfoot>
+      <tr>
+        <td colspan="2" class="total" style="font-size: smaller">
+          Total Amount:
+        </td>
+        <td style="font-size: smaller">{{ fValue.TotalAmount }}</td>
+      </tr>
+    </tfoot>
+  </table>
+  <!-- <p style="font-size: small;">In Words: Three Thousand Only</p> -->
+  <div style="font-size: smaller; text-align: center">
+    <p><br /><br />Received By</p>
+    <p>
+      "Please check the receipt's amount<br />before leaving the counter,
+      Thank you."
+    </p>
   </div>
+</div>
 </div>

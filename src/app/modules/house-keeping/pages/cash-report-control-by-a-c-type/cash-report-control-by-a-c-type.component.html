@@ -3,7 +3,7 @@
     [formGroup]="CashReportControlForm"
     novalidate
     class="mx-auto border col-md-8"
-  >
+    >
     <p class="bg-dark title">Cash Reports Control Maintenance</p>
     <div class="form-group row col-md-8 mx-auto">
       <div class="ml-2 mt-2">
@@ -26,21 +26,25 @@
           <th>PayType</th>
           <th>PayTypeDes</th>
         </tr>
-        <tr *ngFor="let items of indexing">
-          <td>{{items}}</td>
-          <td><input type="text" class="form-control" /></td>
-          <td>
-            <select>
-              <option value="0">-Select-</option>
-              <option *ngFor="let item of dataList" [value]="item.AccTypeCode">
-                {{ item.AccTypeDescription }}
-              </option>
-            </select>
-          </td>
-          <td><input type="radio" /></td>
-          <td><input type="radio" /></td>
-          <td><input type="radio" /></td>
-        </tr>
+        @for (items of indexing; track items) {
+          <tr>
+            <td>{{items}}</td>
+            <td><input type="text" class="form-control" /></td>
+            <td>
+              <select>
+                <option value="0">-Select-</option>
+                @for (item of dataList; track item) {
+                  <option [value]="item.AccTypeCode">
+                    {{ item.AccTypeDescription }}
+                  </option>
+                }
+              </select>
+            </td>
+            <td><input type="radio" /></td>
+            <td><input type="radio" /></td>
+            <td><input type="radio" /></td>
+          </tr>
+        }
       </table>
       <button class="btn btn-success mt-2 mb-2">Update</button>
     </div>
