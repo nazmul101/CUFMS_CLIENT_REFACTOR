@@ -9,6 +9,7 @@ import { AuthenticationService } from 'src/app/services/authentication.service';
 })
 export class AboutComponent {
   currentVersion: any;
+  currentYear: number = new Date().getFullYear();
   constructor(
     public activeModal: NgbActiveModal,
     private authenticationService: AuthenticationService

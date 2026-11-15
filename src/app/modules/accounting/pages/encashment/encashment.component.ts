@@ -147,9 +147,10 @@ export class EncashmentComponent implements OnInit {
 
     if (this.detailsData.Transactions.length > 5) {
       totalAmount =
-        this.detailsData.Transactions[3].TrnAmount +
-        this.detailsData.Transactions[4].TrnAmount +
-        this.detailsData.Transactions[5].TrnAmount;
+        // this.detailsData.Transactions[3].TrnAmount +
+        // this.detailsData.Transactions[4].TrnAmount +
+        this.detailsData.Transactions[5].TrnAmount + this.detailsData.Transactions[4].TrnAmount;
+      console.log('This is totalAmount when Transactions.length > 5 >>', totalAmount);
     }
 
     this.detailsData.TotalAmount = totalAmount;
@@ -450,7 +451,8 @@ export class EncashmentComponent implements OnInit {
 
   onItemChangeEnterHandler(e: KeyboardEvent, i: number, x: FormGroup) {
     if (e.keyCode != 13) return;
-    if (i == 2) document.getElementById(`update`).focus();
+    // if (i == 2) document.getElementById(`update`).focus();
+    if (i == 2) document.getElementById(`TrnAmount${i + 1}`).focus();
     if (i == 0) document.getElementById(`TrnAmount${i + 2}`).focus();
     if (i == 1) document.getElementById(`TrnAmount${2}`).focus();
     var fValue = this.getFormValue() as EncashmentCreateModel;

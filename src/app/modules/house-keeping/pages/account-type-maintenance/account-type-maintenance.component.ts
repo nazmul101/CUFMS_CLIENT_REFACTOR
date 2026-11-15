@@ -30,7 +30,7 @@ export class AccountTypeMaintenanceComponent implements OnInit, OnDestroy {
     private accountTypeService: AccountTypeService,
     private spinner: NgxSpinnerService,
     private toaster: ToastrService
-  ) {}
+  ) { }
 
   ngOnInit(): void {
     this.initializeForm();
@@ -39,7 +39,7 @@ export class AccountTypeMaintenanceComponent implements OnInit, OnDestroy {
       .getInputHelp()
       .pipe(takeUntil(this.destroy$))
       .subscribe((data) => {
-        console.log("PageLoad===>",data)
+        console.log("PageLoad===>", data)
         this.inputHelpData = data;
       });
 
@@ -47,7 +47,7 @@ export class AccountTypeMaintenanceComponent implements OnInit, OnDestroy {
 
   private initializeForm() {
     var data = this.detailsData;
-    if(this.detailsData.Details.AccTypeDescription!=null) this.hasData = true;
+    if (this.detailsData.Details.AccTypeDescription != null) this.hasData = true;
     else this.hasData = false;
     console.log(this.detailsData.Details.AccTypeDescription)
     this.accountTypeForm = new FormGroup({
@@ -86,6 +86,7 @@ export class AccountTypeMaintenanceComponent implements OnInit, OnDestroy {
       AccBonusGLCode: new FormControl(data.Details.AccBonusGLCode),
       AccFineGLCode: new FormControl(data.Details.AccFineGLCode),
       AccClosingFeeGLCode: new FormControl(data.Details.AccClosingFeeGLCode),
+      AccServiceChargeGLCode: new FormControl(data.Details.AccServiceChargeGLCode),
       AccProcessFeeGLCode: new FormControl(data.Details.AccProcessFeeGLCode),
       AccDepositFeeGLCode: new FormControl(data.Details.AccDepositFeeGLCode),
     });
@@ -103,9 +104,8 @@ export class AccountTypeMaintenanceComponent implements OnInit, OnDestroy {
   public onGetDetails() {
     this.spinner.show();
     var fValue = this.accountTypeForm.value;
-    if(this.accountTypeForm.value.AccTypeCode=='')
-    {
-    
+    if (this.accountTypeForm.value.AccTypeCode == '') {
+
       alert("Invalid AccTypeCode!!!")
       this.spinner.hide();
       return;
@@ -114,7 +114,7 @@ export class AccountTypeMaintenanceComponent implements OnInit, OnDestroy {
       .GetDetails(fValue.AccTypeCode)
       .pipe(takeUntil(this.destroy$))
       .subscribe((data) => {
-        console.log("Checking Value===>>",data)
+        console.log("Checking Value===>>", data)
         this.detailsData = data;
         this.detailsData.Details.AccTypeCode = fValue.AccTypeCode;
         this.initializeForm();
@@ -191,6 +191,10 @@ export class AccountTypeMaintenanceComponent implements OnInit, OnDestroy {
         this.accountTypeForm.controls['AccDepositFeeGLCode'].setValue(data.Id);
         this.detailsData.AccDepositFeeGLDesc = data.Description;
         break;
+      case AccountTypeGLType.ServiceChargeGLCode:
+        this.accountTypeForm.controls['AccServiceChargeGLCode'].setValue(data.Id);
+        this.detailsData.AccServiceChargeGLDesc = data.Description;
+        break;
     }
   }
 
@@ -198,11 +202,11 @@ export class AccountTypeMaintenanceComponent implements OnInit, OnDestroy {
     if (confirm('Are you sure you want to Update information?')) {
       this.spinner.show();
       var fValue = this.accountTypeForm.value;
-      fValue.AccCertNo=fValue.AccCertNo?1:0;
-      fValue.AccDivident=fValue.AccDivident?1:0;
-      fValue.AccessT1=fValue.AccessT1?1:0;
-      fValue.AccessT2=fValue.AccessT2?1:0;
-      let selectedVal = this.inputHelpData.AccountClassList.find(x=>x.Id==fValue.AccTypeClass);
+      fValue.AccCertNo = fValue.AccCertNo ? 1 : 0;
+      fValue.AccDivident = fValue.AccDivident ? 1 : 0;
+      fValue.AccessT1 = fValue.AccessT1 ? 1 : 0;
+      fValue.AccessT2 = fValue.AccessT2 ? 1 : 0;
+      let selectedVal = this.inputHelpData.AccountClassList.find(x => x.Id == fValue.AccTypeClass);
       fValue.AccTypeClassDesc = selectedVal.Description;
       console.log('==========fvalue', fValue)
       this.accountTypeService.update(fValue).pipe(takeUntil(this.destroy$)).subscribe(res => {
@@ -211,8 +215,7 @@ export class AccountTypeMaintenanceComponent implements OnInit, OnDestroy {
           this.spinner.hide();
           alert("Information Updated !");
         }
-        else
-        {
+        else {
           this.spinner.hide();
           alert("Sorry You Cannot Update Data..Please Check Wheather You Are Using Duplicate GLCode!!!");
           location.reload();
@@ -228,15 +231,15 @@ export class AccountTypeMaintenanceComponent implements OnInit, OnDestroy {
   public onSubmit() {
     if (confirm('Are you sure you want to Submit information?')) {
       var fValue = this.accountTypeForm.value;
-      if(fValue.AccTypeCode.toString().length!=3){
+      if (fValue.AccTypeCode.toString().length != 3) {
         alert('Account Type Code should be 3 digit.'); return;
       }
       this.spinner.show();
-      fValue.AccCertNo=fValue.AccCertNo?1:0;
-      fValue.AccDivident=fValue.AccDivident?1:0;
-      fValue.AccessT1=fValue.AccessT1?1:0;
-      fValue.AccessT2=fValue.AccessT2?1:0;
-      let selectedVal = this.inputHelpData.AccountClassList.find(x=>x.Id==fValue.AccTypeClass);
+      fValue.AccCertNo = fValue.AccCertNo ? 1 : 0;
+      fValue.AccDivident = fValue.AccDivident ? 1 : 0;
+      fValue.AccessT1 = fValue.AccessT1 ? 1 : 0;
+      fValue.AccessT2 = fValue.AccessT2 ? 1 : 0;
+      let selectedVal = this.inputHelpData.AccountClassList.find(x => x.Id == fValue.AccTypeClass);
       fValue.AccTypeClassDesc = selectedVal.Description;
       console.log('==========fvalue', fValue)
       this.accountTypeService.submit(fValue).pipe(takeUntil(this.destroy$)).subscribe(res => {
