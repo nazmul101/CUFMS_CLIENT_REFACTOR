@@ -73,7 +73,7 @@ export class DetailListReportComponent implements OnInit {
     private router: Router,
     private mutualAidServiceReportService: MutualAidServiceReportService
   ) {
-    this.reportModel.ReportName = 'CCULB_rptLoanRecoveredByCollectorWise2';
+    this.reportModel.ReportName = 'CUFMS_rptLoanRecoveredByCollectorWise2';
     this.reportModel.Values = [];
   }
 
@@ -258,37 +258,37 @@ export class DetailListReportComponent implements OnInit {
     if (this.selectedItem.length == 1) {
       if (fValue.chbByOldAC) {
         if (fValue.rbLanguage == '0') {
-          this.reportModel.ReportName = 'CCULB_rptCsDetailList01ByOldAccNo';
+          this.reportModel.ReportName = 'CUFMS_rptCsDetailList01ByOldAccNo';
         } else {
           this.reportModel.ReportName = 'rptCsDetailList01ByOldAccNo_B';
         }
       } else {
         if (fValue.rbLanguage == '0') {
-          this.reportModel.ReportName = 'CCULB_rptCsDetailList01ByMemNo';
+          this.reportModel.ReportName = 'CUFMS_rptCsDetailList01ByMemNo';
         } else {
           this.reportModel.ReportName = 'rptCsDetailList01ByMemNo_B';
         }
       }
     } else if (this.selectedItem.length == 2) {
       if (fValue.rbLanguage == '0') {
-        this.reportModel.ReportName = 'CCULB_rptCsDetailList02';
+        this.reportModel.ReportName = 'CUFMS_rptCsDetailList02';
       } else {
         this.reportModel.ReportName = 'rptCsDetailList02_B';
       }
     } else if (this.selectedItem.length == 3) {
       if (fValue.rbLanguage == '0') {
-        this.reportModel.ReportName = 'CCULB_rptCsDetailList03';
+        this.reportModel.ReportName = 'CUFMS_rptCsDetailList03';
       } else {
         this.reportModel.ReportName = 'rptCsDetailList03_B';
       }
     } else if (this.selectedItem.length == 4) {
       if (fValue.rbLanguage == '0') {
-        this.reportModel.ReportName = 'CCULB_rptCsDetailList04';
+        this.reportModel.ReportName = 'CUFMS_rptCsDetailList04';
       } else {
         this.reportModel.ReportName = 'rptCsDetailList04_B';
       }
     } else {
-      this.reportModel.ReportName = 'CCULB_rptCsDetailList04';
+      this.reportModel.ReportName = 'CUFMS_rptCsDetailList04';
     }
 
     // report name logic end

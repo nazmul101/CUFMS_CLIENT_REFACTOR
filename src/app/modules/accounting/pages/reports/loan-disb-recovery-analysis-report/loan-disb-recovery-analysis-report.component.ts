@@ -79,7 +79,7 @@ export class LoanDisbRecoveryAnalysisReportComponent implements OnInit {
     private router: Router,
     private mutualAidServiceReportService: MutualAidServiceReportService
   ) {
-    this.reportModel.ReportName = 'CCULB_rptLoanRecoveredByCollectorWise2';
+    this.reportModel.ReportName = 'CUFMS_rptLoanRecoveredByCollectorWise2';
     this.reportModel.Values = [];
   }
 
@@ -279,19 +279,19 @@ export class LoanDisbRecoveryAnalysisReportComponent implements OnInit {
 
     // report name logic start
     if (this.selectedItem.length == 1) {
-      this.reportModel.ReportName = 'CCULB_rptLoanRecoveredByCollectorWise1';
+      this.reportModel.ReportName = 'CUFMS_rptLoanRecoveredByCollectorWise1';
     } else if (this.selectedItem.length == 2) {
-      this.reportModel.ReportName = 'CCULB_rptLoanRecoveredByCollectorWise2';
+      this.reportModel.ReportName = 'CUFMS_rptLoanRecoveredByCollectorWise2';
     } else if (this.selectedItem.length == 3) {
-      this.reportModel.ReportName = 'CCULB_rptLoanRecoveredByCollectorWise3';
+      this.reportModel.ReportName = 'CUFMS_rptLoanRecoveredByCollectorWise3';
     } else if (this.selectedItem.length == 4) {
-      this.reportModel.ReportName = 'CCULB_rptLoanRecoveredByCollectorWise4';
+      this.reportModel.ReportName = 'CUFMS_rptLoanRecoveredByCollectorWise4';
     } else {
-      this.reportModel.ReportName = 'CCULB_rptLoanRecoveredByCollectorWise5';
+      this.reportModel.ReportName = 'CUFMS_rptLoanRecoveredByCollectorWise5';
     }
     if (fValue.AccountServiceRb == '1') {
       this.reportModel.ReportName =
-        'CCULB_rptWeeklylLoanDisburseAndRecoveredByCollector';
+        'CUFMS_rptWeeklylLoanDisburseAndRecoveredByCollector';
     }
     // report name logic end
 

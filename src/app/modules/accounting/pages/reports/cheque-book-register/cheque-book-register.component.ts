@@ -289,9 +289,9 @@ export class ChequeBookRegisterComponent implements OnInit, OnDestroy {
     this.reportModel.Values = [];
     console.log('chbIsAllMemberStatus', this.chbIsAllMemberStatus);
     if (this.chbIsAllMemberStatus) {
-      this.reportModel.ReportName = 'CCULB_rptChequeBookReportByGroup';
+      this.reportModel.ReportName = 'CUFMS_rptChequeBookReportByGroup';
     } else {
-      this.reportModel.ReportName = 'CCULB_rptChequeBookReportList';
+      this.reportModel.ReportName = 'CUFMS_rptChequeBookReportList';
     }
 
     this.reportModel.Values.push(new ReportKeyValue('fDate', this.storefDate));

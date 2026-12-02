@@ -77,7 +77,7 @@ export class BenefitWithdrawalComponent implements OnInit, OnDestroy {
   ) {
     this.accountDetailsData = { Success: true };
     this.reportModel.ReportName =
-      'CCULB_rptCSContraTransactionVchIntWithdrawal';
+      'CUFMS_rptCSContraTransactionVchIntWithdrawal';
     this.reportModel.Values = [];
   }
 
@@ -617,7 +617,7 @@ export class BenefitWithdrawalComponent implements OnInit, OnDestroy {
     var fValue = this.interestWithdrawalForm.value;
     this.reportModel.Values = [];
     this.reportModel.ReportName =
-      'CCULB_rptCSContraTransactionVchIntWithdrawal';
+      'CUFMS_rptCSContraTransactionVchIntWithdrawal';
     this.reportModel.Values.push(
       new ReportKeyValue('transType', this.TransactionType)
     );

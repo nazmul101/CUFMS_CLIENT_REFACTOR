@@ -141,15 +141,15 @@ export class ReceivedAndPaymentReportsComponent implements OnInit {
       return;
     } else {
       if (fValue.CashAndHandControl && fValue.LanguageModeRb == 0) {
-        this.reportModel.ReportName = 'CCULB_rptReceivedPayment4thByBank';
+        this.reportModel.ReportName = 'CUFMS_rptReceivedPayment4thByBank';
       } else if (!fValue.CashAndHandControl && fValue.LanguageModeRb == 0) {
-        this.reportModel.ReportName = 'CCULB_rptReceivedPayment4th';
+        this.reportModel.ReportName = 'CUFMS_rptReceivedPayment4th';
       } else if (!fValue.CashAndHandControl && fValue.LanguageModeRb == 1) {
-        this.reportModel.ReportName = 'CCULB_rptReceivedPayment4thB';
+        this.reportModel.ReportName = 'CUFMS_rptReceivedPayment4thB';
       }
       // else if(fValue.CashAndHandControl && fValue.LanguageModeRb==1)
       // {
-      //   this.reportModel.ReportName = 'CCULB_rptReceivedPayment3rdB';
+      //   this.reportModel.ReportName = 'CUFMS_rptReceivedPayment3rdB';
       // }
 
       this.reportModel.Values.push(

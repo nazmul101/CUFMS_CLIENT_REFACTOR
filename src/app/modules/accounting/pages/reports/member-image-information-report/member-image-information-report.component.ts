@@ -80,7 +80,7 @@ export class MemberImageInformationReportComponent implements OnInit {
     private memberImageInfoReportService: MemberImageInfoReportService
   ) {
     //this.reportModel.ReportName = 'rptMCsGenerateMemberImageList';
-    this.reportModel.ReportName = 'CCULB_rptMCsGenerateMemberImageList';
+    this.reportModel.ReportName = 'CUFMS_rptMCsGenerateMemberImageList';
 
     this.reportModel.Values = [];
   }

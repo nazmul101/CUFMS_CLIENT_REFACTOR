@@ -56,7 +56,7 @@ export class ServiceChargeProcessComponent implements OnInit, OnDestroy {
     public datepipe: DatePipe,
     private router: Router
   ) {
-    this.reportModel.ReportName = 'CCULB_rptCsServiceChargeReport';
+    this.reportModel.ReportName = 'CUFMS_rptCsServiceChargeReport';
     this.reportModel.Values = [];
   }
 
@@ -237,7 +237,7 @@ export class ServiceChargeProcessComponent implements OnInit, OnDestroy {
   private setParameter(): void {
     var fValue = this.setupForm.value;
     this.reportModel.Values = [];
-    this.reportModel.ReportName = 'CCULB_rptCsServiceChargeReport';
+    this.reportModel.ReportName = 'CUFMS_rptCsServiceChargeReport';
 
     this.reportModel.Values.push(
       new ReportKeyValue('AccTypeName', this.AccDDLName)
@@ -251,7 +251,7 @@ export class ServiceChargeProcessComponent implements OnInit, OnDestroy {
   private setParameterSMSCharge(): void {
     var fValue = this.setupForm.value;
     this.reportModel.Values = [];
-    this.reportModel.ReportName = 'CCULB_rptCsServiceChargeReport';
+    this.reportModel.ReportName = 'CUFMS_rptCsServiceChargeReport';
 
     this.reportModel.Values.push(
       new ReportKeyValue('AccTypeName', 'SMS Service Charge')

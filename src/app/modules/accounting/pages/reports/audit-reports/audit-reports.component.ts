@@ -101,7 +101,7 @@ export class AuditReportsComponent implements OnInit {
     private auditReportService: AuditReportService,
     private router: Router
   ) {
-    this.reportModel.ReportName = 'CCULB_rptAuditReport';
+    this.reportModel.ReportName = 'CUFMS_rptAuditReport';
     this.reportModel.Values = [];
   }
   ngOnInit(): void {
@@ -392,7 +392,7 @@ export class AuditReportsComponent implements OnInit {
     var fValue = this.AuditReportsForm.value;
     this.reportModel.Values = [];
 
-    this.reportModel.ReportName = 'CCULB_rptAuditReport';
+    this.reportModel.ReportName = 'CUFMS_rptAuditReport';
 
     this.reportModel.Values.push(
       new ReportKeyValue('fDate', this.storefDate)

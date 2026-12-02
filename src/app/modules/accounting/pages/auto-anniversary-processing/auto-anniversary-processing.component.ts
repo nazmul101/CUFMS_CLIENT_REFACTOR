@@ -48,7 +48,7 @@ export class AutoAnniversaryProcessingComponent implements OnInit {
     public datepipe: DatePipe,
     private toaster: ToastrService
   ) {
-    this.reportModel.ReportName = 'CCULB_rptAutoAnniversary03';
+    this.reportModel.ReportName = 'CUFMS_rptAutoAnniversary03';
     this.reportModel.Values = [];
   }
 
@@ -127,9 +127,9 @@ export class AutoAnniversaryProcessingComponent implements OnInit {
     let number = fValue.SelectedAccountType;
     let firstDigit = String(number)[0];
     if (firstDigit == '3') {
-      this.reportModel.ReportName = 'CCULB_rptAutoAnniversary03';
+      this.reportModel.ReportName = 'CUFMS_rptAutoAnniversary03';
     } else if (firstDigit == '4') {
-      this.reportModel.ReportName = 'CCULB_rptAutoAnniversary04';
+      this.reportModel.ReportName = 'CUFMS_rptAutoAnniversary04';
     }
 
     this.reportModel.Values.push(

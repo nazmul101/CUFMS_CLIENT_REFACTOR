@@ -72,7 +72,7 @@ export class CsDailyTransactionVoucherReportComponent implements OnInit {
     private editAccountService: EditLoanAccountService,
     private dailyCsTransactionVoucherService: DailyCsTransactionVchRptService
   ) {
-    this.reportModel.ReportName = 'CCULB_rptCSContraEncashmentTransactionVch';
+    this.reportModel.ReportName = 'CUFMS_rptCSContraEncashmentTransactionVch';
     this.reportModel.Values = [];
   }
 
@@ -236,9 +236,9 @@ export class CsDailyTransactionVoucherReportComponent implements OnInit {
     //
 
     if (this.ddlValue == '9') {
-      this.reportModel.ReportName = 'CCULB_rptCSSumTransactionVch';
+      this.reportModel.ReportName = 'CUFMS_rptCSSumTransactionVch';
     } else {
-      this.reportModel.ReportName = 'CCULB_rptGLTransactionVch2';
+      this.reportModel.ReportName = 'CUFMS_rptGLTransactionVch2';
     }
     if (
       this.VoucherDetailsList.FuncOpt == '5' ||
@@ -263,9 +263,9 @@ export class CsDailyTransactionVoucherReportComponent implements OnInit {
         this.VoucherDetailsList.FuncOpt == '17'
       ) {
         this.reportModel.ReportName =
-          'CCULB_rptCSContraEncashmentTransactionVch';
+          'CUFMS_rptCSContraEncashmentTransactionVch';
       } else {
-        this.reportModel.ReportName = 'CCULB_rptCSContraTransactionVch';
+        this.reportModel.ReportName = 'CUFMS_rptCSContraTransactionVch';
       }
     } else if (
       this.VoucherDetailsList.FuncOpt == '10' ||
@@ -273,21 +273,21 @@ export class CsDailyTransactionVoucherReportComponent implements OnInit {
       this.VoucherDetailsList.FuncOpt == '27' ||
       this.VoucherDetailsList.FuncOpt == '29'
     ) {
-      this.reportModel.ReportName = 'CCULB_rptCSTrfTransactionVch';
+      this.reportModel.ReportName = 'CUFMS_rptCSTrfTransactionVch';
     } else if (
       this.VoucherDetailsList.FuncOpt == '23' ||
       this.VoucherDetailsList.FuncOpt == '24' ||
       this.VoucherDetailsList.FuncOpt == '35'
     ) {
-      this.reportModel.ReportName = 'CCULB_rptCSSumTransactionVch';
+      this.reportModel.ReportName = 'CUFMS_rptCSSumTransactionVch';
     } else if (
       this.VoucherDetailsList.FuncOpt == '15' ||
       this.VoucherDetailsList.FuncOpt == '16' ||
       this.VoucherDetailsList.FuncOpt == '17'
     ) {
-      this.reportModel.ReportName = 'CCULB_rptCSEcashmentTransactionVch';
+      this.reportModel.ReportName = 'CUFMS_rptCSEcashmentTransactionVch';
     } else {
-      this.reportModel.ReportName = 'CCULB_rptCSTransactionVch';
+      this.reportModel.ReportName = 'CUFMS_rptCSTransactionVch';
     }
 
     //

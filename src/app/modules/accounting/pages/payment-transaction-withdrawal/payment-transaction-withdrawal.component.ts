@@ -93,7 +93,7 @@ export class PaymentTransactionWithdrawalComponent
       Success: true,
     };
     this.reportModel.ReportName =
-      'CCULB_rptCSContraTransactionVchForWithdrawal';
+      'CUFMS_rptCSContraTransactionVchForWithdrawal';
     this.reportModel.Values = [];
   }
 
@@ -788,7 +788,7 @@ export class PaymentTransactionWithdrawalComponent
     var fValue = this.paymentWithdrawalForm.value;
     this.reportModel.Values = [];
     this.reportModel.ReportName =
-      'CCULB_rptCSContraTransactionVchForWithdrawal';
+      'CUFMS_rptCSContraTransactionVchForWithdrawal';
     console.log('PushedVaalue:', fValue.MemberNo);
     this.reportModel.Values.push(
       new ReportKeyValue('MemberNo', fValue.MemberNo)

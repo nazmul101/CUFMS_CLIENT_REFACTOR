@@ -64,7 +64,7 @@ export class EncashmentComponent implements OnInit {
   ) {
     this.accountDetailsData = { Success: true };
     this.reportModel.ReportName =
-      'CCULB_rptCSContraEncashmentTransactionVchForEncashment';
+      'CUFMS_rptCSContraEncashmentTransactionVchForEncashment';
     this.reportModel.Values = [];
   }
 
@@ -559,7 +559,7 @@ export class EncashmentComponent implements OnInit {
     var fValue = this.EncashmentForm.value;
     this.reportModel.Values = [];
     this.reportModel.ReportName =
-      'CCULB_rptCSContraEncashmentTransactionVchForEncashment';
+      'CUFMS_rptCSContraEncashmentTransactionVchForEncashment';
     console.log('PushedVaalue:', fValue.MemberNo);
     this.reportModel.Values.push(
       new ReportKeyValue('MemberNo', fValue.MemberNo)

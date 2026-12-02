@@ -78,7 +78,7 @@ export class LoanApplicationReport2Component implements OnInit {
     private loanInfoReportService: LoanInfoReportService,
     private csLoanApplicationReportService: CSLoanApplicationReportService
   ) {
-    this.reportModel.ReportName = 'CCULB_rptLoanApplicationReport';
+    this.reportModel.ReportName = 'CUFMS_rptLoanApplicationReport';
     this.reportModel.Values = [];
   }
 
@@ -248,7 +248,7 @@ export class LoanApplicationReport2Component implements OnInit {
     var fValue = this.CsLoanApplicationForm.value;
     this.reportModel.Values = [];
 
-    this.reportModel.ReportName = 'CCULB_rptLoanApplicationReport';
+    this.reportModel.ReportName = 'CUFMS_rptLoanApplicationReport';
 
     this.reportModel.Values.push(
       new ReportKeyValue('IssueFromDate', this.storeFvalue)

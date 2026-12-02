@@ -250,7 +250,7 @@ export class DividendProcessComponent implements OnInit, OnDestroy {
       this.reportModel.Values.push(
         new ReportKeyValue('BranchValue', fValue.BranchCode)
       );
-      this.reportModel.ReportName = 'CCULB_rptCsShareInterestReport';
+      this.reportModel.ReportName = 'CUFMS_rptCsShareInterestReport';
     }
 
     this.getReportToken();
@@ -287,7 +287,7 @@ export class DividendProcessComponent implements OnInit, OnDestroy {
 
     if (fValue.BranchCode == '') {
       this.reportModel.Values.push(new ReportKeyValue('BranchValue', '0'));
-      this.reportModel.ReportName = 'CCULB_rptCsShareInterestDetailReportAll';
+      this.reportModel.ReportName = 'CUFMS_rptCsShareInterestDetailReportAll';
     } else {
       this.reportModel.Values.push(new ReportKeyValue('BranchValue', '0'));
       this.reportModel.ReportName = 'rptCsShareInterestDetailReport';

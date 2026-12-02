@@ -88,7 +88,7 @@ export class LoanDefaulterReportComponent implements OnInit {
     private router: Router,
     private loanDefaulterReportService: LoanDefaulterReportService
   ) {
-    this.reportModel.ReportName = 'CCULB_rptCSLoanDefaulterReport';
+    this.reportModel.ReportName = 'CUFMS_rptCSLoanDefaulterReport';
     this.reportModel.Values = [];
   }
 

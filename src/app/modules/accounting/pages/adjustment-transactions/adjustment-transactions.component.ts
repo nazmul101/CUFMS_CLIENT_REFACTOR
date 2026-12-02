@@ -74,7 +74,7 @@ export class AdjustmentTransactionsComponent implements OnInit, OnDestroy {
   ) {
     this.accountDetailsData = { Success: true };
     this.reportModel.ReportName =
-      'CCULB_rptCSContraTransactionVchForAdjustment';
+      'CUFMS_rptCSContraTransactionVchForAdjustment';
     this.reportModel.Values = [];
   }
 
@@ -648,7 +648,7 @@ export class AdjustmentTransactionsComponent implements OnInit, OnDestroy {
     var fValue = this.adjustmentForm.value;
     this.reportModel.Values = [];
     this.reportModel.ReportName =
-      'CCULB_rptCSContraTransactionVchForAdjustment';
+      'CUFMS_rptCSContraTransactionVchForAdjustment';
     console.log('PushedVaalue:', fValue.MemberNo);
     this.reportModel.Values.push(
       new ReportKeyValue('MemberNo', fValue.MemberNo)

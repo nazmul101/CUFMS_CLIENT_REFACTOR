@@ -55,7 +55,7 @@ export class CashBookReportComponent implements OnInit, OnDestroy {
     private router: Router,
     private loanInfoReportService: LoanInfoReportService
   ) {
-    this.reportModel.ReportName = 'CCULB_rptMGLCashBookByAccCodeWithBank';
+    this.reportModel.ReportName = 'CUFMS_rptMGLCashBookByAccCodeWithBank';
     this.reportModel.Values = [];
   }
 
@@ -113,15 +113,15 @@ export class CashBookReportComponent implements OnInit, OnDestroy {
 
     if (fValue.rbReportLang == 1) {
       if (this.chbIsBankypeStatus) {
-        this.reportModel.ReportName = 'CCULB_rptMGLCashBookByAccCodeWithBank';
+        this.reportModel.ReportName = 'CUFMS_rptMGLCashBookByAccCodeWithBank';
       } else {
-        this.reportModel.ReportName = 'CCULB_rptMGLCashBookByAccCode';
+        this.reportModel.ReportName = 'CUFMS_rptMGLCashBookByAccCode';
       }
     } else if (fValue.rbReportLang == 2) {
       if (this.chbIsBankypeStatus) {
-        this.reportModel.ReportName = 'CCULB_rptMGLCashBookByAccCodeBWithBank';
+        this.reportModel.ReportName = 'CUFMS_rptMGLCashBookByAccCodeBWithBank';
       } else {
-        this.reportModel.ReportName = 'CCULB_rptMGLCashBookByAccCodeB';
+        this.reportModel.ReportName = 'CUFMS_rptMGLCashBookByAccCodeB';
       }
     }
     // report Name

@@ -46,7 +46,7 @@ export class ChartOfAccountReportComponent implements OnInit, OnDestroy {
     private aService: ReportCommonService
   ) {
     //this.reportModel.ReportName = 'ChartOfAccount';
-    this.reportModel.ReportName = 'cculbrptGLChartOfAccountReport';
+    this.reportModel.ReportName = 'cufmsrptGLChartOfAccountReport';
   }
 
   ngOnInit(): void {
@@ -131,7 +131,7 @@ export class ChartOfAccountReportComponent implements OnInit, OnDestroy {
     this.reportModel.Values = [];
 
     if (fValue.rbLanguage == '0') {
-      this.reportModel.ReportName = 'cculbrptGLChartOfAccountReport';
+      this.reportModel.ReportName = 'cufmsrptGLChartOfAccountReport';
     } else {
       this.reportModel.ReportName = 'rptGLChartOfAccountReportB';
     }

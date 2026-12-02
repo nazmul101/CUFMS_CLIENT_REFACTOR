@@ -65,7 +65,7 @@ export class DailyTransactionVoucherReportComponent implements OnInit {
     private loanInfoReportService: LoanInfoReportService,
     private dailyGLTransactionVchReportService: DailyGLTransactionVchReportService
   ) {
-    this.reportModel.ReportName = 'CCULB_rptGLTransactionVch';
+    this.reportModel.ReportName = 'CUFMS_rptGLTransactionVch';
     this.reportModel.Values = [];
   }
 

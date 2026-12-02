@@ -53,7 +53,7 @@ export class YeGlTrialBalanceReportComponent implements OnInit {
     private router: Router,
     private gLTrialBalanceReportService: GLTrialBalanceReportService
   ) {
-    this.reportModel.ReportName = 'CCULB_rptYETrialBalanceOld';
+    this.reportModel.ReportName = 'CUFMS_rptYETrialBalanceOld';
     this.reportModel.Values = [];
   }
   ngOnInit(): void {

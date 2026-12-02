@@ -76,7 +76,7 @@ export class LoanRecoveryReportComponent implements OnInit {
 
     private route: ActivatedRoute
   ) {
-    this.reportModel.ReportName = 'CCULB_rptCSDailyLoanRecoveryReportE';
+    this.reportModel.ReportName = 'CUFMS_rptCSDailyLoanRecoveryReportE';
     this.reportModel.Values = [];
   }
 
@@ -345,7 +345,7 @@ export class LoanRecoveryReportComponent implements OnInit {
     if (this.accTypeClassData.AccTypeClass == 1) {
       console.log('This is AccTypeMode 1 ');
       if (fValue.LangModeRb == 0) {
-        this.reportModel.ReportName = 'CCULB_rptCSDailyLoanRecoveryReportE';
+        this.reportModel.ReportName = 'CUFMS_rptCSDailyLoanRecoveryReportE';
       } else {
         this.reportModel.ReportName = 'rptCSDailyLoanRecoveryReport';
       }
@@ -353,7 +353,7 @@ export class LoanRecoveryReportComponent implements OnInit {
     if (this.accTypeClassData.AccTypeClass == 2) {
       console.log('This is AccTypeMode 2 ');
       if (fValue.LangModeRb == 0) {
-        this.reportModel.ReportName = 'CCULB_rptCSWeeklyLoanRecoveryReportE';
+        this.reportModel.ReportName = 'CUFMS_rptCSWeeklyLoanRecoveryReportE';
       } else {
         this.reportModel.ReportName = 'rptCSWeeklyLoanRecoveryReport';
       }
@@ -365,9 +365,9 @@ export class LoanRecoveryReportComponent implements OnInit {
       );
       if (fValue.LangModeRb == 0 && fValue.chbOldAccNoWise) {
         this.reportModel.ReportName =
-          'CCULB_rptCSMonthlyLoanRecoveryReportE_ByOldAcc';
+          'CUFMS_rptCSMonthlyLoanRecoveryReportE_ByOldAcc';
       } else if (fValue.LangModeRb == 0 && !fValue.chbOldAccNoWise) {
-        this.reportModel.ReportName = 'CCULB_rptCSMonthlyLoanRecoveryReportE';
+        this.reportModel.ReportName = 'CUFMS_rptCSMonthlyLoanRecoveryReportE';
       } else if (fValue.LangModeRb == 1 && fValue.chbOldAccNoWise) {
         this.reportModel.ReportName = 'rptCSMonthlyLoanRecoveryReport_ByOldAcc';
       } else if (fValue.LangModeRb == 1 && !fValue.chbOldAccNoWise) {

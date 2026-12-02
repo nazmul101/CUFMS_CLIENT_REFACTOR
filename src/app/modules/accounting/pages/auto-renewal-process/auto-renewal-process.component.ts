@@ -46,7 +46,7 @@ export class AutoRenewalProcessComponent implements OnInit {
     private spinner: NgxSpinnerService,
     private toastr: ToastrService
   ) {
-    this.reportModel.ReportName = 'CCULB_rptAutoRenewal03';
+    this.reportModel.ReportName = 'CUFMS_rptAutoRenewal03';
     this.reportModel.Values = [];
   }
 
@@ -305,11 +305,11 @@ export class AutoRenewalProcessComponent implements OnInit {
     let number = fValue.SelectedAccountType;
     let firstDigit = String(number)[0];
     if (firstDigit == '3') {
-      this.reportModel.ReportName = 'CCULB_rptAutoRenewal03';
+      this.reportModel.ReportName = 'CUFMS_rptAutoRenewal03';
     } else if (firstDigit == '4') {
-      this.reportModel.ReportName = 'CCULB_rptAutoRenewal04';
+      this.reportModel.ReportName = 'CUFMS_rptAutoRenewal04';
     } else if (firstDigit == '5') {
-      this.reportModel.ReportName = 'CCULB_rptAutoRenewal05';
+      this.reportModel.ReportName = 'CUFMS_rptAutoRenewal05';
     }
     this.reportModel.Values.push(
       new ReportKeyValue('AccSelectValue', fValue.AccountType)

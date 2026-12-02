@@ -83,7 +83,7 @@ export class DepositDefaulterReportComponent implements OnInit {
     private depositDefaulterReportService: DepositDefaulterReportService,
     private loanRecoveryReportService: LoanRecoveryReportService
   ) {
-    this.reportModel.ReportName = 'CCULB_rptCSPensionDefaulterReport';
+    this.reportModel.ReportName = 'CUFMS_rptCSPensionDefaulterReport';
     this.reportModel.Values = [];
   }
 

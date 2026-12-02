@@ -65,7 +65,7 @@ export class NewFixedDepositComponent implements OnInit, OnDestroy {
     private route: ActivatedRoute
   ) {
     this.accountDetailsData = { Success: true };
-    this.reportModel.ReportName = 'CCULB_FixedDepositCSTransactionVch';
+    this.reportModel.ReportName = 'CUFMS_FixedDepositCSTransactionVch';
     this.reportModel.Values = [];
   }
 
@@ -564,7 +564,7 @@ export class NewFixedDepositComponent implements OnInit, OnDestroy {
   private setParameter(): void {
     var fValue = this.fixedDepositForm.value;
     this.reportModel.Values = [];
-    this.reportModel.ReportName = 'CCULB_FixedDepositCSTransactionVch';
+    this.reportModel.ReportName = 'CUFMS_FixedDepositCSTransactionVch';
 
     this.reportModel.Values.push(
       new ReportKeyValue('memberNo', fValue.MemberNo)

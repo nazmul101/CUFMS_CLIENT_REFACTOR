@@ -60,7 +60,7 @@ export class LoanSettlementComponent implements OnInit, OnDestroy {
     private aService: ReportCommonService
   ) {
     this.accountDetailsData = { Success: true };
-    this.reportModel.ReportName = 'CCULB_rptCSTransactionVchLoanSettlement';
+    this.reportModel.ReportName = 'CUFMS_rptCSTransactionVchLoanSettlement';
     this.reportModel.Values = [];
   }
 
@@ -432,7 +432,7 @@ export class LoanSettlementComponent implements OnInit, OnDestroy {
   private setParameter(): void {
     var fValue = this.loanSettlementForm.value;
     this.reportModel.Values = [];
-    this.reportModel.ReportName = 'CCULB_rptCSTransactionVchLoanSettlement';
+    this.reportModel.ReportName = 'CUFMS_rptCSTransactionVchLoanSettlement';
     console.log('PushedVaalue:', fValue.MemberNo);
     this.reportModel.Values.push(
       new ReportKeyValue('MemberNo', fValue.MemberNo)

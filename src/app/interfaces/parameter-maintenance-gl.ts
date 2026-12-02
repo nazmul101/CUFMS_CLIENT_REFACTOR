@@ -8,7 +8,7 @@ export class EnableDisableParameterMainGLField {
 }
 
 export class ParameterMainGLInputHelp extends EnableDisableParameterMainGLField {
-  cculbcsparamdto: ParameterMainGLViewModel;
+  cufmscsparamdto: ParameterMainGLViewModel;
   CorrAccountTypeList: IdDescription[];
   SMSFontTypeList: IdDescription[];
   YesNoList: IdDescription[];

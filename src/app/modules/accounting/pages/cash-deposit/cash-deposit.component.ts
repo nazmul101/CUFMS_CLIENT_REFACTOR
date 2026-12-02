@@ -1039,7 +1039,7 @@ export class CashDepositComponent implements OnInit, OnDestroy {
     var fValue = this.cashDepositForm.value;
     this.reportModel.Values = [];
     if (this.inputHelpData.PrintFlag && this.inputHelpData.PrintFOptFlag == 1) {
-      this.reportModel.ReportName = 'CCULB_rptCSTransactionVchForCashDeposit';
+      this.reportModel.ReportName = 'CUFMS_rptCSTransactionVchForCashDeposit';
     } else {
       this.reportModel.ReportName = 'rptMCsGenerateVchWiseTransaction02';
     }

@@ -55,7 +55,7 @@ export class AccountOpeningMaintenanceComponent implements OnInit, OnDestroy {
     private router: Router,
     private route: ActivatedRoute
   ) {
-    this.reportModel.ReportName = 'CCULB_rptCSNewAccountSlip';
+    this.reportModel.ReportName = 'CUFMS_rptCSNewAccountSlip';
     this.reportModel.Values = [];
   }
 
@@ -649,7 +649,7 @@ export class AccountOpeningMaintenanceComponent implements OnInit, OnDestroy {
   private setParameter(data): void {
     var fValue = this.accountOpenForm.value;
     this.reportModel.Values = [];
-    this.reportModel.ReportName = 'CCULB_rptCSNewAccountSlip';
+    this.reportModel.ReportName = 'CUFMS_rptCSNewAccountSlip';
     console.log('this is my data', data);
     this.reportModel.Values.push(
       new ReportKeyValue('memberNo', fValue.MemberNo)

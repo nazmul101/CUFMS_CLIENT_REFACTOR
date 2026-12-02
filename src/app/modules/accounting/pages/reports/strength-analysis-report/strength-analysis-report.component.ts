@@ -66,7 +66,7 @@ export class StrengthAnalysisReportComponent implements OnInit {
     private strengthAnalysisReportService: StrengthAnalysisReportService,
     private router: Router
   ) {
-    this.reportModel.ReportName = 'CCULB_rptMemberAnalysisReport';
+    this.reportModel.ReportName = 'CUFMS_rptMemberAnalysisReport';
     this.reportModel.Values = [];
   }
   ngOnInit(): void {
@@ -148,9 +148,9 @@ export class StrengthAnalysisReportComponent implements OnInit {
       (x) => x.Id == this.StrengthAnalysisForm.value.MonthDDL
     );
     if (fValue.rbReportName == 1) {
-      this.reportModel.ReportName = 'CCULB_rptMemberAnalysisReport';
+      this.reportModel.ReportName = 'CUFMS_rptMemberAnalysisReport';
     } else {
-      this.reportModel.ReportName = 'CCULB_rptLoanAnalysisReport';
+      this.reportModel.ReportName = 'CUFMS_rptLoanAnalysisReport';
     }
 
     this.reportModel.Values.push(

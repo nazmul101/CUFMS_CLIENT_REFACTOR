@@ -458,7 +458,7 @@ export class MemberDepositQueryComponent implements OnInit, OnDestroy {
   public setParameter(): void {
     var fValue = this.depositQueryForm.value;
     this.reportModel.Values = [];
-    this.reportModel.ReportName = 'CCULB_rptCSTransactionVchForDepositQuery';
+    this.reportModel.ReportName = 'CUFMS_rptCSTransactionVchForDepositQuery';
     console.log('PushedVaalue:', fValue.MemberNo);
     this.reportModel.Values.push(
       new ReportKeyValue('MemberNo', fValue.MemberNo)

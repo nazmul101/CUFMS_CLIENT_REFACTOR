@@ -66,7 +66,7 @@ export class LoanDisbursementComponent implements OnInit, OnDestroy {
     private route: ActivatedRoute
   ) {
     this.accountDetailsData = { Success: true };
-    this.reportModel.ReportName = 'CCULB_rptCSContraTransactionVchLoanDisburse';
+    this.reportModel.ReportName = 'CUFMS_rptCSContraTransactionVchLoanDisburse';
     this.reportModel.Values = [];
   }
 
@@ -516,7 +516,7 @@ export class LoanDisbursementComponent implements OnInit, OnDestroy {
   private setParameter(): void {
     var fValue = this.loanDisbursementForm.value;
     this.reportModel.Values = [];
-    this.reportModel.ReportName = 'CCULB_rptCSContraTransactionVchLoanDisburse';
+    this.reportModel.ReportName = 'CUFMS_rptCSContraTransactionVchLoanDisburse';
     console.log('PushedVaalue:', fValue.MemberNo);
     this.reportModel.Values.push(
       new ReportKeyValue('MemberNo', fValue.MemberNo)

@@ -1,0 +1,13 @@
+# Paths that may still contain the old product code after the S20 rename (CCULB -> CUFMS).
+# Checked by tools/naming/check_legacy_names.py (same script as in CUFMS_CORE). fnmatch globs; `*` also matches `/`.
+
+# --- this check itself
+tools/naming/*
+
+# --- local development settings with the owner's uncommitted changes (not part of the S20 commit);
+# --- the old names there are commented-out Azure host names of the old dev deployment
+src/environments/environment.ts
+# --- commented-out Azure host names of the old dev deployment (external resources; owner decision, S20 report)
+src/environments/environment.uat.ts
+src/environments/environment.uat2.ts
+src/environments/environment.uat3.ts

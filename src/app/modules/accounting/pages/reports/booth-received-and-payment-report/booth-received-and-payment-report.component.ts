@@ -61,7 +61,7 @@ export class BoothReceivedAndPaymentReportComponent
     private router: Router
   ) {
     this.reportModel.ReportName =
-      'CCULB_BoothrptMGLReceivedPaymentRegisterByUnit';
+      'CUFMS_BoothrptMGLReceivedPaymentRegisterByUnit';
     this.reportModel.Values = [];
   }
 
@@ -86,13 +86,13 @@ export class BoothReceivedAndPaymentReportComponent
     // if (fValue.rbTrnMode === '2') {
     //   //this.reportModel.ReportName = 'CsGenerateVchWiseTransaction01';
     //   this.reportModel.ReportName =
-    //     'CCULB_BoothrptMCsGenerateVchWiseTransaction01';
+    //     'CUFMS_BoothrptMCsGenerateVchWiseTransaction01';
 
     //   this.reportModel.Values.push(new ReportKeyValue('nFlag', '0'));
     // } else {
     //   //this.reportModel.ReportName = 'CsGenerateVchWiseTransaction';
     //   this.reportModel.ReportName =
-    //     'CCULB_BoothrptMCsGenerateVchWiseTransaction';
+    //     'CUFMS_BoothrptMCsGenerateVchWiseTransaction';
 
     //   this.reportModel.Values.push(new ReportKeyValue('nFlag', '1'));
     // }

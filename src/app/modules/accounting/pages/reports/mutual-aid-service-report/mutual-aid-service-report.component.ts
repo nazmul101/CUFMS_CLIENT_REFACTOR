@@ -72,7 +72,7 @@ export class MutualAidServiceReportComponent implements OnInit {
     private router: Router,
     private mutualAidServiceReportService: MutualAidServiceReportService
   ) {
-    this.reportModel.ReportName = 'CCULB_rptCSMutualAidServiceReport';
+    this.reportModel.ReportName = 'CUFMS_rptCSMutualAidServiceReport';
     this.reportModel.Values = [];
   }
 

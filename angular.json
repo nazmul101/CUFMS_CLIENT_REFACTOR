@@ -9,7 +9,7 @@
   "version": 1,
   "newProjectRoot": "projects",
   "projects": {
-    "cculb-web": {
+    "cufms-web": {
       "projectType": "application",
       "schematics": {},
       "root": "",
@@ -20,7 +20,7 @@
           "builder": "@angular/build:application",
           "options": {
             "outputPath": {
-              "base": "dist/cculb-web",
+              "base": "dist/cufms-web",
               "browser": ""
             },
             "index": "src/index.html",
@@ -114,18 +114,18 @@
         "serve": {
           "builder": "@angular/build:dev-server",
           "options": {
-            "buildTarget": "cculb-web:build"
+            "buildTarget": "cufms-web:build"
           },
           "configurations": {
             "production": {
-              "buildTarget": "cculb-web:build:production"
+              "buildTarget": "cufms-web:build:production"
             }
           }
         },
         "extract-i18n": {
           "builder": "@angular/build:extract-i18n",
           "options": {
-            "buildTarget": "cculb-web:build"
+            "buildTarget": "cufms-web:build"
           }
         },
         "test": {

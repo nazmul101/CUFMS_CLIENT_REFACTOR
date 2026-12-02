@@ -488,13 +488,13 @@ export class JournalReportComponent implements OnInit, OnDestroy {
       this.reportModel.ReportName = 'rptMGLTransactionDetailList';
     } else if (fValue.rbReportName === '2') {
       //this.reportModel.ReportName = 'GLTransactionSummaryList';
-      this.reportModel.ReportName = 'cculbrptMGLTransactionSummaryList';
+      this.reportModel.ReportName = 'cufmsrptMGLTransactionSummaryList';
     } else if (fValue.rbReportName === '3') {
       // this.reportModel.ReportName = 'GLTransactionSummaryListByGLCode';
-      this.reportModel.ReportName = 'cculbrptMGLTransactionSummaryListByGLCode';
+      this.reportModel.ReportName = 'cufmsrptMGLTransactionSummaryListByGLCode';
     } else {
       //this.reportModel.ReportName = 'GLTransactionDetailListByVch';
-      this.reportModel.ReportName = 'cculbrptMGLTransactionDetailListByVch';
+      this.reportModel.ReportName = 'cufmsrptMGLTransactionDetailListByVch';
     }
     // report Name
 

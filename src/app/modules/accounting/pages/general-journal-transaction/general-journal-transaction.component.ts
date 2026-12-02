@@ -74,7 +74,7 @@ export class GeneralJournalTransactionComponent implements OnInit {
     private route: ActivatedRoute,
     private aService: ReportCommonService
   ) {
-    this.reportModel.ReportName = 'CCULB_rptGLTransactionVch3';
+    this.reportModel.ReportName = 'CUFMS_rptGLTransactionVch3';
     this.reportModel.Values = [];
   }
 
