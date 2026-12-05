@@ -1,0 +1,125 @@
+{
+  "route": "/accounting/account-opening-maintenance",
+  "start": "[id=\"a/c_type\"]",
+  "module": "Accounts Service",
+  "recordedFrom": "http://localhost:4451",
+  "recordedAt": "2026-12-05T10:08:23.156Z",
+  "startFocus": {
+    "tag": "input",
+    "formcontrolname": "AccountTypeCode",
+    "id": "a/c_type",
+    "name": null,
+    "type": "text",
+    "text": null
+  },
+  "steps": [
+    {
+      "step": 1,
+      "input": {
+        "fill": "511",
+        "key": "Enter"
+      },
+      "focus": {
+        "tag": "input",
+        "formcontrolname": "MemberNo",
+        "id": "MemberNo",
+        "name": null,
+        "type": "number",
+        "text": null
+      },
+      "focusKey": "MemberNo",
+      "dialogs": [],
+      "toasts": []
+    },
+    {
+      "step": 2,
+      "input": {
+        "fill": "7",
+        "key": "Enter"
+      },
+      "focus": {
+        "tag": "input",
+        "formcontrolname": "OpenDate",
+        "id": "dateFormat",
+        "name": null,
+        "type": "text",
+        "text": null
+      },
+      "focusKey": "OpenDate#dateFormat",
+      "dialogs": [],
+      "toasts": []
+    },
+    {
+      "step": 3,
+      "input": {
+        "key": "Enter"
+      },
+      "focus": {
+        "tag": "input",
+        "formcontrolname": "FixedDeposit",
+        "id": "FixedDeposit",
+        "name": null,
+        "type": "number",
+        "text": null
+      },
+      "focusKey": "FixedDeposit",
+      "dialogs": [],
+      "toasts": []
+    },
+    {
+      "step": 4,
+      "input": {
+        "fill": "50000",
+        "key": "Enter"
+      },
+      "focus": {
+        "tag": "input",
+        "formcontrolname": "Period",
+        "id": "Period",
+        "name": null,
+        "type": "number",
+        "text": null
+      },
+      "focusKey": "Period",
+      "dialogs": [],
+      "toasts": []
+    },
+    {
+      "step": 5,
+      "input": {
+        "fill": "12",
+        "key": "Enter"
+      },
+      "focus": {
+        "tag": "input",
+        "formcontrolname": "InterestRate",
+        "id": "interestRate",
+        "name": null,
+        "type": "text",
+        "text": null
+      },
+      "focusKey": "InterestRate#interestRate",
+      "dialogs": [
+        "alert: null"
+      ],
+      "toasts": []
+    },
+    {
+      "step": 6,
+      "input": {
+        "key": "Enter"
+      },
+      "focus": {
+        "tag": "input",
+        "formcontrolname": "InterestRate",
+        "id": "interestRate",
+        "name": null,
+        "type": "text",
+        "text": null
+      },
+      "focusKey": "InterestRate#interestRate",
+      "dialogs": [],
+      "toasts": []
+    }
+  ]
+}

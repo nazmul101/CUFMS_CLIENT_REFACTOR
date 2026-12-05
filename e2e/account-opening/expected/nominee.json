@@ -1,0 +1,121 @@
+{
+  "opened": {
+    "title": "AddNominee",
+    "labels": [
+      "NomineeName:",
+      "MobileNo:",
+      "NomineeNID:",
+      "E-mail:",
+      "Relation:*",
+      "Telephone:",
+      "UploadImage:",
+      "AddressLine1:",
+      "Village/Native:*",
+      "Division:",
+      "PostOffice:",
+      "District:",
+      "Upzila:",
+      "Thana:",
+      "SharePercentage:*"
+    ],
+    "controls": [
+      "NomineeName",
+      "PreMobile",
+      "NomineeNID",
+      "PreEmail",
+      "Relation",
+      "PreTelephone",
+      "PreAddressLine1",
+      "PreVillageCode",
+      "PreVillage",
+      "SharePer"
+    ],
+    "fileInputs": 1,
+    "buttons": [
+      "×",
+      "Submit"
+    ]
+  },
+  "filled": {
+    "title": "AddNominee",
+    "labels": [
+      "NomineeName:",
+      "MobileNo:",
+      "NomineeNID:",
+      "E-mail:",
+      "Relation:*",
+      "Telephone:",
+      "UploadImage:",
+      "AddressLine1:",
+      "Village/Native:*",
+      "Division:",
+      "PostOffice:",
+      "District:",
+      "Upzila:",
+      "Thana:",
+      "SharePercentage:*"
+    ],
+    "controls": [
+      "NomineeName",
+      "PreMobile",
+      "NomineeNID",
+      "PreEmail",
+      "Relation",
+      "PreTelephone",
+      "PreAddressLine1",
+      "PreVillageCode",
+      "PreVillage",
+      "SharePer"
+    ],
+    "fileInputs": 1,
+    "buttons": [
+      "×",
+      "Submit"
+    ],
+    "tableHead": [],
+    "hasRows": false
+  },
+  "afterSubmit": {
+    "dialogs": [
+      "alert: Nominee Information Saved!"
+    ],
+    "title": "AddNominee",
+    "labels": [
+      "NomineeName:",
+      "MobileNo:",
+      "NomineeNID:",
+      "E-mail:",
+      "Relation:*",
+      "Telephone:",
+      "UploadImage:",
+      "AddressLine1:",
+      "Village/Native:*",
+      "Division:",
+      "PostOffice:",
+      "District:",
+      "Upzila:",
+      "Thana:",
+      "SharePercentage:*"
+    ],
+    "controls": [
+      "NomineeName",
+      "PreMobile",
+      "NomineeNID",
+      "PreEmail",
+      "Relation",
+      "PreTelephone",
+      "PreAddressLine1",
+      "PreVillageCode",
+      "PreVillage",
+      "SharePer"
+    ],
+    "fileInputs": 1,
+    "buttons": [
+      "×",
+      "Submit"
+    ],
+    "tableHead": [],
+    "hasRows": false
+  },
+  "afterSelect": "no Select button (list empty after Submit)"
+}

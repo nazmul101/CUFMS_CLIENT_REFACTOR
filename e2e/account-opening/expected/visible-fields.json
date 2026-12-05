@@ -1,0 +1,524 @@
+{
+  "111": {
+    "afterType": {
+      "labels": [
+        "A/CType:*",
+        "MemberNo:*",
+        "Age:",
+        "OpenDate:",
+        "DepositAmount:",
+        "WithdrawalA/C:",
+        "InterestCalculation:",
+        "SpecialInstruction:",
+        "Corr.AccountNo.:",
+        "OldAccountNo:",
+        "ShareStatus"
+      ],
+      "controls": [
+        "AccountTypeCode",
+        "AccountTypeId",
+        "MemberNo",
+        "MemberName(disabled)",
+        "Age(disabled)",
+        "OpenDate",
+        "DepositAmount",
+        "WithdrawalAccountTypeId",
+        "InterestCalculationId",
+        "SpecialInstruction",
+        "CorrAccountNo",
+        "CorrAccountDescriptipn(disabled)",
+        "OldAccountNo",
+        "ShareStatusId"
+      ],
+      "buttons": [
+        "Submit"
+      ]
+    },
+    "afterMember": {
+      "labels": [
+        "A/CType:*",
+        "MemberNo:*",
+        "Age:",
+        "OpenDate:",
+        "DepositAmount:",
+        "WithdrawalA/C:",
+        "InterestCalculation:",
+        "SpecialInstruction:",
+        "Corr.AccountNo.:",
+        "OldAccountNo:",
+        "ShareStatus"
+      ],
+      "controls": [
+        "AccountTypeCode",
+        "AccountTypeId",
+        "MemberNo",
+        "MemberName(disabled)",
+        "Age(disabled)",
+        "OpenDate",
+        "DepositAmount",
+        "WithdrawalAccountTypeId",
+        "InterestCalculationId",
+        "SpecialInstruction",
+        "CorrAccountNo",
+        "CorrAccountDescriptipn(disabled)",
+        "OldAccountNo",
+        "ShareStatusId"
+      ],
+      "buttons": [
+        "Submit"
+      ]
+    },
+    "dialogs": [
+      "alert: Account Exists."
+    ]
+  },
+  "112": {
+    "afterType": {
+      "labels": [
+        "A/CType:*",
+        "MemberNo:*",
+        "Age:",
+        "OpenDate:",
+        "DepositAmount:",
+        "WithdrawalA/C:",
+        "InterestCalculation:",
+        "SpecialInstruction:",
+        "Corr.AccountNo.:",
+        "OldAccountNo:"
+      ],
+      "controls": [
+        "AccountTypeCode",
+        "AccountTypeId",
+        "MemberNo",
+        "MemberName(disabled)",
+        "Age(disabled)",
+        "OpenDate",
+        "DepositAmount",
+        "WithdrawalAccountTypeId",
+        "InterestCalculationId",
+        "SpecialInstruction",
+        "CorrAccountNo",
+        "CorrAccountDescriptipn(disabled)",
+        "OldAccountNo"
+      ],
+      "buttons": [
+        "Submit"
+      ]
+    },
+    "afterMember": {
+      "labels": [
+        "A/CType:*",
+        "MemberNo:*",
+        "Age:",
+        "OpenDate:",
+        "DepositAmount:",
+        "WithdrawalA/C:",
+        "InterestCalculation:",
+        "SpecialInstruction:",
+        "Corr.AccountNo.:",
+        "OldAccountNo:"
+      ],
+      "controls": [
+        "AccountTypeCode",
+        "AccountTypeId",
+        "MemberNo",
+        "MemberName(disabled)",
+        "Age(disabled)",
+        "OpenDate",
+        "DepositAmount",
+        "WithdrawalAccountTypeId",
+        "InterestCalculationId",
+        "SpecialInstruction",
+        "CorrAccountNo",
+        "CorrAccountDescriptipn(disabled)",
+        "OldAccountNo"
+      ],
+      "buttons": [
+        "Submit"
+      ]
+    },
+    "dialogs": [
+      "alert: Account Exists."
+    ]
+  },
+  "113": {
+    "afterType": {
+      "labels": [
+        "A/CType:*",
+        "MemberNo:*",
+        "Age:",
+        "OpenDate:",
+        "DepositAmount:",
+        "WithdrawalA/C:",
+        "InterestCalculation:",
+        "SpecialInstruction:",
+        "Corr.AccountNo.:",
+        "OldAccountNo:"
+      ],
+      "controls": [
+        "AccountTypeCode",
+        "AccountTypeId",
+        "MemberNo",
+        "MemberName(disabled)",
+        "Age(disabled)",
+        "OpenDate",
+        "DepositAmount",
+        "WithdrawalAccountTypeId",
+        "InterestCalculationId",
+        "SpecialInstruction",
+        "CorrAccountNo",
+        "CorrAccountDescriptipn(disabled)",
+        "OldAccountNo"
+      ],
+      "buttons": [
+        "Submit"
+      ]
+    },
+    "afterMember": {
+      "labels": [
+        "A/CType:*",
+        "MemberNo:*",
+        "Age:",
+        "OpenDate:",
+        "DepositAmount:",
+        "WithdrawalA/C:",
+        "InterestCalculation:",
+        "SpecialInstruction:",
+        "Corr.AccountNo.:",
+        "OldAccountNo:"
+      ],
+      "controls": [
+        "AccountTypeCode",
+        "AccountTypeId",
+        "MemberNo",
+        "MemberName(disabled)",
+        "Age(disabled)",
+        "OpenDate",
+        "DepositAmount",
+        "WithdrawalAccountTypeId",
+        "InterestCalculationId",
+        "SpecialInstruction",
+        "CorrAccountNo",
+        "CorrAccountDescriptipn(disabled)",
+        "OldAccountNo"
+      ],
+      "buttons": [
+        "Submit",
+        "Nominee"
+      ]
+    },
+    "dialogs": []
+  },
+  "214": {
+    "afterType": {
+      "labels": [
+        "A/CType:*",
+        "MemberNo:*",
+        "Age:",
+        "OpenDate:",
+        "DepositAmount:",
+        "Period(Month):*",
+        "InterestRate:",
+        "MaturityDate:",
+        "MaturityAmount:",
+        "Corr.AccountNo.:",
+        "AutoTrf.Corr.A/c:",
+        "OldAccountNo:",
+        "SMSService:"
+      ],
+      "controls": [
+        "AccountTypeCode",
+        "AccountTypeId",
+        "MemberNo",
+        "MemberName(disabled)",
+        "Age(disabled)",
+        "OpenDate",
+        "DepositAmount",
+        "Period",
+        "InterestRate",
+        "MaturityDate(readonly)",
+        "MaturityAmount",
+        "CorrAccountNo",
+        "CorrAccountDescriptipn(disabled)",
+        "IsAutoTransCorrAccount",
+        "OldAccountNo",
+        "SmsService"
+      ],
+      "buttons": [
+        "Submit"
+      ]
+    },
+    "afterMember": {
+      "labels": [
+        "A/CType:*",
+        "MemberNo:*",
+        "Age:",
+        "OpenDate:",
+        "DepositAmount:",
+        "Period(Month):*",
+        "InterestRate:",
+        "MaturityDate:",
+        "MaturityAmount:",
+        "Corr.AccountNo.:",
+        "AutoTrf.Corr.A/c:",
+        "OldAccountNo:",
+        "SMSService:"
+      ],
+      "controls": [
+        "AccountTypeCode",
+        "AccountTypeId",
+        "MemberNo",
+        "MemberName(disabled)",
+        "Age(disabled)",
+        "OpenDate",
+        "DepositAmount",
+        "Period",
+        "InterestRate",
+        "MaturityDate(readonly)",
+        "MaturityAmount",
+        "CorrAccountNo",
+        "CorrAccountDescriptipn(disabled)",
+        "IsAutoTransCorrAccount",
+        "OldAccountNo",
+        "SmsService"
+      ],
+      "buttons": [
+        "Submit",
+        "Nominee"
+      ]
+    },
+    "dialogs": []
+  },
+  "311": {
+    "afterType": {
+      "labels": [
+        "A/CType:*",
+        "MemberNo:*",
+        "Age:",
+        "OpenDate:",
+        "Period(Month):*",
+        "InterestRate:",
+        "MaturityDate:",
+        "AutoRenewal:",
+        "Corr.AccountNo.:",
+        "OldAccountNo:"
+      ],
+      "controls": [
+        "AccountTypeCode",
+        "AccountTypeId",
+        "MemberNo",
+        "MemberName(disabled)",
+        "Age(disabled)",
+        "OpenDate",
+        "Period",
+        "InterestRate",
+        "MaturityDate(readonly)",
+        "AutoRenewalId",
+        "CorrAccountNo",
+        "CorrAccountDescriptipn(disabled)",
+        "OldAccountNo"
+      ],
+      "buttons": [
+        "Submit"
+      ]
+    },
+    "afterMember": {
+      "labels": [
+        "A/CType:*",
+        "MemberNo:*",
+        "Age:",
+        "OpenDate:",
+        "Period(Month):*",
+        "InterestRate:",
+        "MaturityDate:",
+        "AutoRenewal:",
+        "Corr.AccountNo.:",
+        "OldAccountNo:"
+      ],
+      "controls": [
+        "AccountTypeCode",
+        "AccountTypeId",
+        "MemberNo",
+        "MemberName(disabled)",
+        "Age(disabled)",
+        "OpenDate",
+        "Period",
+        "InterestRate",
+        "MaturityDate(readonly)",
+        "AutoRenewalId",
+        "CorrAccountNo",
+        "CorrAccountDescriptipn(disabled)",
+        "OldAccountNo"
+      ],
+      "buttons": [
+        "Submit",
+        "Nominee"
+      ]
+    },
+    "dialogs": []
+  },
+  "411": {
+    "afterType": {
+      "labels": [
+        "A/CType:*",
+        "MemberNo:*",
+        "Age:",
+        "OpenDate:",
+        "Period(Month):*",
+        "MaturityDate:",
+        "AutoRenewal:",
+        "Corr.AccountNo.:",
+        "AutoTrf.Corr.A/c:",
+        "OldAccountNo:"
+      ],
+      "controls": [
+        "AccountTypeCode",
+        "AccountTypeId",
+        "MemberNo",
+        "MemberName(disabled)",
+        "Age(disabled)",
+        "OpenDate",
+        "Period",
+        "MaturityDate(readonly)",
+        "AutoRenewalId",
+        "CorrAccountNo",
+        "CorrAccountDescriptipn(disabled)",
+        "IsAutoTransCorrAccount",
+        "OldAccountNo"
+      ],
+      "buttons": [
+        "Submit"
+      ]
+    },
+    "afterMember": {
+      "labels": [
+        "A/CType:*",
+        "MemberNo:*",
+        "Age:",
+        "OpenDate:",
+        "Period(Month):*",
+        "MaturityDate:",
+        "AutoRenewal:",
+        "Corr.AccountNo.:",
+        "AutoTrf.Corr.A/c:",
+        "OldAccountNo:"
+      ],
+      "controls": [
+        "AccountTypeCode",
+        "AccountTypeId",
+        "MemberNo",
+        "MemberName(disabled)",
+        "Age(disabled)",
+        "OpenDate",
+        "Period",
+        "MaturityDate(readonly)",
+        "AutoRenewalId",
+        "CorrAccountNo",
+        "CorrAccountDescriptipn(disabled)",
+        "IsAutoTransCorrAccount",
+        "OldAccountNo"
+      ],
+      "buttons": [
+        "Submit",
+        "Nominee"
+      ]
+    },
+    "dialogs": []
+  },
+  "511": {
+    "afterType": {
+      "labels": [
+        "A/CType:*",
+        "MemberNo:*",
+        "Age:",
+        "OpenDate:",
+        "FixedDeposit:*",
+        "Period(Month):*",
+        "InterestRate:",
+        "MaturityDate:",
+        "InterestBenefits:",
+        "ContractInt:",
+        "Corr.AccountNo.:",
+        "AutoTrf.Corr.A/c:",
+        "OldAccountNo:",
+        "SMSService:"
+      ],
+      "controls": [
+        "AccountTypeCode",
+        "AccountTypeId",
+        "MemberNo",
+        "MemberName(disabled)",
+        "Age(disabled)",
+        "OpenDate",
+        "FixedDeposit",
+        "Period",
+        "InterestRate",
+        "MaturityDate(readonly)",
+        "InterestBenefits",
+        "IsContractInt",
+        "CorrAccountNo",
+        "CorrAccountDescriptipn(disabled)",
+        "IsAutoTransCorrAccount",
+        "OldAccountNo",
+        "SmsService"
+      ],
+      "buttons": [
+        "Submit"
+      ]
+    },
+    "afterMember": {
+      "labels": [
+        "A/CType:*",
+        "MemberNo:*",
+        "Age:",
+        "OpenDate:",
+        "FixedDeposit:*",
+        "Period(Month):*",
+        "InterestRate:",
+        "MaturityDate:",
+        "InterestBenefits:",
+        "ContractInt:",
+        "Corr.AccountNo.:",
+        "AutoTrf.Corr.A/c:",
+        "OldAccountNo:",
+        "SMSService:"
+      ],
+      "controls": [
+        "AccountTypeCode",
+        "AccountTypeId",
+        "MemberNo",
+        "MemberName(disabled)",
+        "Age(disabled)",
+        "OpenDate",
+        "FixedDeposit",
+        "Period",
+        "InterestRate",
+        "MaturityDate(readonly)",
+        "InterestBenefits",
+        "IsContractInt",
+        "CorrAccountNo",
+        "CorrAccountDescriptipn(disabled)",
+        "IsAutoTransCorrAccount",
+        "OldAccountNo",
+        "SmsService"
+      ],
+      "buttons": [
+        "Submit",
+        "Nominee"
+      ]
+    },
+    "dialogs": []
+  },
+  "(page)": {
+    "labels": [
+      "A/CType:*"
+    ],
+    "controls": [
+      "AccountTypeCode",
+      "AccountTypeId"
+    ],
+    "buttons": [
+      "Submit"
+    ]
+  }
+}

@@ -1,4 +1,4 @@
-import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy, ElementRef, QueryList, ViewChildren } from '@angular/core';
 import {
   UntypedFormBuilder,
   UntypedFormControl,
@@ -9,8 +9,8 @@ import { ActivatedRoute, Router } from '@angular/router';
 import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
 import { NgxSpinnerService } from 'ngx-spinner';
 import { ToastrService } from 'ngx-toastr';
-import { Subject } from 'rxjs';
-import { first, takeUntil } from 'rxjs/operators';
+import { forkJoin, Observable, of, Subject } from 'rxjs';
+import { catchError, first, map, switchMap, takeUntil } from 'rxjs/operators';
 import {
   GenerateNewAccountModel,
   IVillageDetails,
@@ -20,6 +20,23 @@ import {
 import { ApproveMemberApplicationService } from 'src/app/modules/accounting/services/approve-member-application.service';
 import { AccountOpenService } from 'src/app/services/account-open.service';
 import { MemberApplicationService } from 'src/app/services/member-application.service';
+import {
+  AccountMemberImagesService,
+  MemberDocType,
+  NomineeRef,
+} from 'src/app/modules/accounting/services/account-member-images.service';
+
+/** Nominee NID image chosen in the pop-up (REFACTOR Phase 4.2, new item), or the one already stored. */
+interface NidSlot {
+  file: Blob | null;
+  fileName: string;
+  preview: string | null;
+  docId: number | null;
+}
+type NidDocType = Extract<MemberDocType, 'nid_front' | 'nid_back'>;
+type PendingNid = { docType: NidDocType; file: Blob; fileName: string };
+const NID_TYPES: NidDocType[] = ['nid_front', 'nid_back'];
+const emptyNid = (): NidSlot => ({ file: null, fileName: '', preview: null, docId: null });
 
 @Component({
     selector: 'app-add-nominee',
@@ -52,6 +69,15 @@ export class AddNomineeComponent implements OnInit {
   msg = '';
   fileToUpload:any;
   fileHere: boolean = false;
+  /** NID front / back images (stored in imagecufms.member_document, not in accnom). */
+  nid: Record<NidDocType, NidSlot> = { nid_front: emptyNid(), nid_back: emptyNid() };
+  @ViewChildren('nidInput') private nidInputs?: QueryList<ElementRef<HTMLInputElement>>;
+  readonly nidSides: { type: NidDocType; label: string }[] = [
+    { type: 'nid_front', label: 'NID image (front):' },
+    { type: 'nid_back', label: 'NID image (back):' },
+  ];
+  private nidAfterSave: { pending: PendingNid[]; name: string } | null = null;
+  private nidAfterUpdate: { pending: PendingNid[]; id: number } | null = null;
 
   constructor(
     private route: ActivatedRoute,
@@ -63,7 +89,8 @@ export class AddNomineeComponent implements OnInit {
     private toastr: ToastrService,
     private fb: UntypedFormBuilder,
     public activeModal: NgbActiveModal,
-    private toaster: ToastrService
+    private toaster: ToastrService,
+    private memberImages: AccountMemberImagesService
   ) {
     this.nomineeVillage = { VillageCode: 0 };
   }
@@ -96,9 +123,11 @@ export class AddNomineeComponent implements OnInit {
     //Called once, before the instance is destroyed.
     //Add 'implements OnDestroy' to the class.
     this.selectedNominee = null;
+    this.resetNid();
   }
 
   private initializeForm() {
+    this.resetNid();
     this.nomineeForm = new UntypedFormGroup({
       Id: new UntypedFormControl(''),
       NomineeName: new UntypedFormControl(''),
@@ -224,6 +253,7 @@ export class AddNomineeComponent implements OnInit {
       Relation: this.nomineeForm.value.Relation
     };
   
+    this.nidAfterSave = { pending: this.takePendingNid(), name: nomineeData.NomineeName };
     this.sendNomineeData(nomineeData);
   }
   
@@ -240,6 +270,7 @@ export class AddNomineeComponent implements OnInit {
           this.getNomineeList();
           this.spinner.hide();
           alert('Nominee Information Saved!');
+          this.finishNidAfterSave();
         },
         (err) => {
           this.spinner.hide();
@@ -343,6 +374,7 @@ export class AddNomineeComponent implements OnInit {
     
     this.updateButtonState = true;
     this.submitButtonState = false;
+    this.loadNid(selectedValue.Id);
   };
   
 
@@ -372,6 +404,7 @@ export class AddNomineeComponent implements OnInit {
         n.SharePer = this.nomineeForm.value.SharePer;
         n.Relation = this.nomineeForm.value.Relation;
         n.Id = this.nomineeForm.value.Id;
+        this.nidAfterUpdate = { pending: this.takePendingNid(), id: Number(n.Id) };
         
         this.spinner.show();
         let listLength = this.nomineeList.length;
@@ -410,6 +443,7 @@ export class AddNomineeComponent implements OnInit {
           this.submitButtonState = true;
           this.spinner.hide();
           alert('Nominee Information Updated!');
+          this.finishNidAfterUpdate();
         },
         (err) => {
           this.spinner.hide();
@@ -535,6 +569,7 @@ export class AddNomineeComponent implements OnInit {
           .pipe(first())
           .subscribe(
             (x: any[]) => {
+              this.deleteNidDocs(Number(Id));
               this.getNomineeList();
               this.initializeForm();
               this.nomineeVillage = { VillageCode: 0 };
@@ -609,5 +644,154 @@ export class AddNomineeComponent implements OnInit {
       this.nomineeForm.controls['SharePer'].setValue('');
       return;
     }
+  }
+  // ---- Nominee NID front / back images (REFACTOR Phase 4.2, new item) --------------------------------
+  // Stored through the member-documents API (imagecufms.member_document) with the nominee reference
+  // AccType / AccNo = the values this pop-up saves the nominee with, and NomNo = the nominee's accnom Id
+  // (accnom.nomno is never set by this pop-up). Uploaded after the nominee itself was saved or updated.
+
+  /** NID images can be added on Submit, and on Update of a saved nominee (not of a temporary row). */
+  get nidEnabled(): boolean {
+    return this.submitButtonState || !this.accountOpenService.checkTemp;
+  }
+
+  selectNid(event: any, docType: NidDocType) {
+    const input = event.target as HTMLInputElement;
+    const file = input.files && input.files[0];
+    if (!file) return;
+    if (!/^image\/(jpeg|png)$/.test(file.type)) {
+      alert('Only JPEG or PNG images are supported');
+      input.value = '';
+      return;
+    }
+    if (file.size > 10 * 1024 * 1024) {
+      alert('Image is too large (max 10 MB)');
+      input.value = '';
+      return;
+    }
+    const slot = this.nid[docType];
+    if (slot.preview) URL.revokeObjectURL(slot.preview);
+    this.nid[docType] = { file, fileName: file.name, preview: URL.createObjectURL(file), docId: slot.docId };
+  }
+
+  private resetNid() {
+    if (this.nid) {
+      for (const t of NID_TYPES) {
+        const p = this.nid[t] && this.nid[t].preview;
+        if (p) URL.revokeObjectURL(p);
+      }
+    }
+    this.nid = { nid_front: emptyNid(), nid_back: emptyNid() };
+    this.nidInputs?.forEach((el) => (el.nativeElement.value = ''));
+  }
+
+  private takePendingNid(): PendingNid[] {
+    return NID_TYPES.filter((t) => !!this.nid[t].file).map((t) => ({
+      docType: t,
+      file: this.nid[t].file as Blob,
+      fileName: this.nid[t].fileName || `${t}.jpg`,
+    }));
+  }
+
+  private nidOwner(nomNo: number): { memType: number; memNo: number; ref: NomineeRef } {
+    return {
+      memType: Number(this.accountOpenService.MemType) || 1,
+      memNo: Number(this.accountOpenService.MemNo),
+      ref: {
+        AccType: Number(this.accountOpenService.AccType) || 0,
+        AccNo: Number(this.accountOpenService.AccNo) || 0,
+        NomNo: nomNo,
+      },
+    };
+  }
+
+  private uploadNid(pending: PendingNid[], nomNo: number) {
+    if (!pending.length) return;
+    const o = this.nidOwner(nomNo);
+    forkJoin(pending.map((p) => this.memberImages.uploadDocument(o.memType, o.memNo, p.docType, o.ref, p.file, p.fileName)))
+      .pipe(first())
+      .subscribe(
+        () => this.toastr.success('NID image saved'),
+        (err) => this.toastr.error('NID image was not saved. ' + (typeof err === 'string' ? err : ''), 'Error')
+      );
+  }
+
+  /** After Submit: find the accnom row just saved (the save call returns no Id), then upload. */
+  private finishNidAfterSave() {
+    const job = this.nidAfterSave;
+    this.nidAfterSave = null;
+    if (!job || !job.pending.length) return;
+    const data = {
+      MemNo: this.accountOpenService.MemNo,
+      AccType: this.accountOpenService.AccType,
+      AccNo: this.accountOpenService.AccNo,
+    };
+    this.approveMemberApplicationService
+      .getNomineeInfo(data)
+      .pipe(first())
+      .subscribe(
+        (rows: any) => {
+          const ids: number[] = (rows || [])
+            .filter((r: any) => (r.NomineeName || '') === (job.name || ''))
+            .map((r: any) => Number(r.Id));
+          if (!ids.length) {
+            this.toastr.error('NID image was not saved. Nominee not found.', 'Error');
+            return;
+          }
+          this.uploadNid(job.pending, Math.max(...ids));
+        },
+        () => this.toastr.error('NID image was not saved.', 'Error')
+      );
+  }
+
+  private finishNidAfterUpdate() {
+    const job = this.nidAfterUpdate;
+    this.nidAfterUpdate = null;
+    if (job && job.id > 0) this.uploadNid(job.pending, job.id);
+  }
+
+  /** On Select of a saved nominee: show its stored NID images. */
+  private loadNid(nomineeId: number) {
+    this.resetNid();
+    if (this.accountOpenService.checkTemp || !(Number(nomineeId) > 0)) return;
+    const o = this.nidOwner(Number(nomineeId));
+    for (const t of NID_TYPES) {
+      this.memberImages
+        .listDocuments(o.memType, o.memNo, t, o.ref)
+        .pipe(
+          first(),
+          switchMap((docs) =>
+            docs && docs.length
+              ? this.memberImages.getDocumentContent(docs[0].Id).pipe(map((blob) => ({ id: docs[0].Id, blob })))
+              : of(null)
+          ),
+          catchError(() => of(null))
+        )
+        .subscribe((r) => {
+          if (!r || !this.selectedNominee || Number(this.selectedNominee.Id) !== Number(nomineeId)) return;
+          const slot = this.nid[t];
+          if (slot.file) return; // a new image was chosen meanwhile
+          if (slot.preview) URL.revokeObjectURL(slot.preview);
+          this.nid[t] = { file: null, fileName: '', preview: URL.createObjectURL(r.blob), docId: r.id };
+        });
+    }
+  }
+
+  /** After Delete of a saved nominee: remove its NID images too. */
+  private deleteNidDocs(nomineeId: number) {
+    if (!(nomineeId > 0)) return;
+    const o = this.nidOwner(nomineeId);
+    const lists: Observable<any[]>[] = NID_TYPES.map((t) =>
+      this.memberImages.listDocuments(o.memType, o.memNo, t, o.ref).pipe(catchError(() => of([])))
+    );
+    forkJoin(lists)
+      .pipe(
+        first(),
+        switchMap((all) => {
+          const ids = ([] as any[]).concat(...all).map((d) => d.Id);
+          return ids.length ? forkJoin(ids.map((id) => this.memberImages.deleteDocument(id).pipe(catchError(() => of(null))))) : of([]);
+        })
+      )
+      .subscribe();
   }
 }

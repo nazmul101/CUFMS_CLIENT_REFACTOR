@@ -1,0 +1,160 @@
+{
+  "route": "/accounting/account-opening-maintenance",
+  "start": "[id=\"a/c_type\"]",
+  "module": "Accounts Service",
+  "recordedFrom": "http://localhost:4451",
+  "recordedAt": "2026-12-05T10:08:13.081Z",
+  "startFocus": {
+    "tag": "input",
+    "formcontrolname": "AccountTypeCode",
+    "id": "a/c_type",
+    "name": null,
+    "type": "text",
+    "text": null
+  },
+  "steps": [
+    {
+      "step": 1,
+      "input": {
+        "fill": "411",
+        "key": "Enter"
+      },
+      "focus": {
+        "tag": "input",
+        "formcontrolname": "MemberNo",
+        "id": "MemberNo",
+        "name": null,
+        "type": "number",
+        "text": null
+      },
+      "focusKey": "MemberNo",
+      "dialogs": [],
+      "toasts": []
+    },
+    {
+      "step": 2,
+      "input": {
+        "fill": "7",
+        "key": "Enter"
+      },
+      "focus": {
+        "tag": "input",
+        "formcontrolname": "OpenDate",
+        "id": "dateFormat",
+        "name": null,
+        "type": "text",
+        "text": null
+      },
+      "focusKey": "OpenDate#dateFormat",
+      "dialogs": [],
+      "toasts": []
+    },
+    {
+      "step": 3,
+      "input": {
+        "key": "Enter"
+      },
+      "focus": {
+        "tag": "input",
+        "formcontrolname": "Period",
+        "id": "Period",
+        "name": null,
+        "type": "number",
+        "text": null
+      },
+      "focusKey": "Period",
+      "dialogs": [],
+      "toasts": []
+    },
+    {
+      "step": 4,
+      "input": {
+        "fill": "12",
+        "key": "Enter"
+      },
+      "focus": {
+        "tag": "select",
+        "formcontrolname": "AutoRenewalId",
+        "id": "AutoRenewalId",
+        "name": null,
+        "type": null,
+        "text": null
+      },
+      "focusKey": "AutoRenewalId",
+      "dialogs": [
+        "alert: Period not Assign in Parameter"
+      ],
+      "toasts": []
+    },
+    {
+      "step": 5,
+      "input": {
+        "key": "Enter"
+      },
+      "focus": {
+        "tag": "input",
+        "formcontrolname": "CorrAccountNo",
+        "id": "corrAccount",
+        "name": null,
+        "type": "text",
+        "text": null
+      },
+      "focusKey": "CorrAccountNo#corrAccount",
+      "dialogs": [],
+      "toasts": []
+    },
+    {
+      "step": 6,
+      "input": {
+        "key": "Enter"
+      },
+      "focus": {
+        "tag": "input",
+        "formcontrolname": "IsAutoTransCorrAccount",
+        "id": "autotrf",
+        "name": null,
+        "type": "checkbox",
+        "text": null
+      },
+      "focusKey": "IsAutoTransCorrAccount#autotrf",
+      "dialogs": [],
+      "toasts": []
+    },
+    {
+      "step": 7,
+      "input": {
+        "key": "Enter"
+      },
+      "focus": {
+        "tag": "input",
+        "formcontrolname": "OldAccountNo",
+        "id": "oldaccno",
+        "name": null,
+        "type": "text",
+        "text": null
+      },
+      "focusKey": "OldAccountNo#oldaccno",
+      "dialogs": [],
+      "toasts": []
+    },
+    {
+      "step": 8,
+      "input": {
+        "key": "Enter"
+      },
+      "focus": {
+        "tag": "button",
+        "formcontrolname": null,
+        "id": "submit",
+        "name": null,
+        "type": "button",
+        "text": "Submit"
+      },
+      "focusKey": "submit",
+      "dialogs": [
+        "alert: E2E: Submit not sent"
+      ],
+      "toasts": []
+    }
+  ]
+}

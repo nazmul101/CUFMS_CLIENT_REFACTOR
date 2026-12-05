@@ -71,3 +71,10 @@
   font-size: 20px;
   color: red;
 }
+
+/* ng-bootstrap 21 puts its backdrop at z-index 1055 (Bootstrap 5 value); Bootstrap 4.6 puts .modal at 1050,
+   so the backdrop covered the dialog and nothing could be clicked. Keep the dialog above its backdrop.
+   (Same rule as the owner's local fix in CUFMS_CLIENT src/styles.css, not yet committed there.) */
+ngb-modal-window.modal {
+  z-index: 1060;
+}

@@ -29,6 +29,7 @@ import { AutoNewAccountOpenningComponent } from './pages/approve-member-applicat
 import { DepositAccountListComponent } from './pages/new-loan-application/deposit-account-list/deposit-account-list.component';
 import { OnlyNumberDirective } from './services/only-number.directive';
 import { AddNomineeComponent } from './pages/approve-member-application/auto-new-account-openning/add-nominee/add-nominee.component';
+import { MemberSummaryCardComponent } from './pages/account-opening-maintenance/member-summary-card/member-summary-card.component';
 import { PostOfficeCodeMaintenanceComponent } from './pages/post-office-code-maintenance/post-office-code-maintenance.component';
 import { EditMemberInformationsComponent } from './pages/edit-member-informations/edit-member-informations.component';
 import { DivisionCodeMaintenanceComponent } from './pages/division-code-maintenance/division-code-maintenance.component';
@@ -406,6 +407,7 @@ import { SmsDetailsComponent } from './pages/sms-details/sms-details.component';
     ReactiveFormsModule.withConfig({ callSetDisabledState: 'whenDisabledForLegacyCode' }),
     SharedComponentsModule,
     BsDatepickerModule,
+    MemberSummaryCardComponent,
   ],
   providers: [DatePipe],
   bootstrap: [NewMemberApplicationComponent],
