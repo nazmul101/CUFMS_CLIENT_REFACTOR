@@ -1,250 +1,213 @@
-<div class="modal-header">
+<!--
+  Nominee pop-up restyle (REFACTOR Phase 4.2, design AccountNominee.dc.html). Same controls, labels, handlers,
+  element order, list and Submit / Update / Delete as before.
+-->
+<div class="nm cu-ui">
+<div class="modal-header nm-head">
   <h4 class="modal-title">Add Nominee</h4>
-  <button type="button" class="close" (click)="activeModal.dismiss()" aria-label="Close">
+  <button type="button" class="close nm-close" (click)="activeModal.dismiss()" aria-label="Close">
     <span aria-hidden="true">&times;</span>
   </button>
 </div>
 <form [formGroup]="nomineeForm">
-  <div
-    class="mx-auto  mt-1 mb-5 pb-5 col-md-12 main-container"
-    >
-    <div class="col-md-12">
-      <div class="form-group row" style="display: none;">
-        <label class="col-md-3 col-form-label">Id:</label>
-        <div class="col-md-9">
-          <input
-            type="text"
-            class="form-control"
-            formControlName="Id"
-            />
-          </div>
-        </div>
-        <div class="form-group row">
-          <label class="col-md-3 col-form-label">Nominee Name:</label>
-          <div class="col-md-3">
-            <input
-              type="text"
-              class="form-control"
-              formControlName="NomineeName"
-              />
-            </div>
-            <label class="col-md-2 col-form-label">Mobile No:</label>
-            <div class="col-md-4">
-              <input
-                type="number"
-                class="form-control"
-                formControlName="PreMobile"
-                (keypress)="keyPress($event)"
-                (focusout)="validation()"
-                maxlength="11"
-                />
-              </div>
-            </div>
-            <div class="form-group row">
-              <label class="col-md-3 col-form-label">Nominee NID:</label>
-              <div class="col-md-3">
+  <div class="nm-grid">
+    <div class="cu-field nm-s2" style="display: none;">
+      <label class="cu-label">Id:</label>
+      <input
+        type="text"
+        class="cu-input cu-mono"
+        formControlName="Id"
+        />
+    </div>
+    <div class="cu-field nm-s6">
+      <label class="cu-label">Nominee Name:</label>
+      <input
+        type="text"
+        class="cu-input"
+        formControlName="NomineeName"
+        />
+    </div>
+    <div class="cu-field nm-s6">
+      <label class="cu-label">Mobile No:</label>
+      <input
+        type="number"
+        class="cu-input cu-mono"
+        formControlName="PreMobile"
+        (keypress)="keyPress($event)"
+        (focusout)="validation()"
+        maxlength="11"
+        />
+    </div>
+    <div class="cu-field nm-s4">
+      <label class="cu-label">Nominee NID:</label>
+      <input
+        type="text"
+        class="cu-input cu-mono"
+        formControlName="NomineeNID"
+        />
+    </div>
+    <div class="cu-field nm-s4">
+      <label class="cu-label">E-mail:</label>
+      <input
+        type="email"
+        class="cu-input"
+        formControlName="PreEmail"
+        />
+    </div>
+    <div class="cu-field nm-s4">
+      <label class="cu-label">Relation:<span class="cu-req">*</span></label>
+      <input
+        type="text"
+        class="cu-input"
+        formControlName="Relation"
+        required
+        />
+    </div>
+    <div class="cu-field nm-s4">
+      <label class="cu-label">Telephone:</label>
+      <input
+        type="number"
+        class="cu-input cu-mono"
+        formControlName="PreTelephone"
+        />
+    </div>
 
-                <input
-                  type="text"
-                  class="form-control"
-                  formControlName="NomineeNID"
-                  />
+    <div class="cu-field nm-s8">
+      <label class="cu-label">Upload Image:</label>
+      <input
+        type="file"
+        class="nm-file"
+        (change)="selectFile($event)"
+        accept="image/*"
+        />
+    </div>
 
-                </div>
-                <label class="col-md-2 col-form-label">E-mail:</label>
-                <div class="col-md-4">
-                  <input
-                    type="email"
-                    class="form-control"
-                    formControlName="PreEmail"
-                    />
-                  </div>
-                </div>
-                <div class="form-group row">
-                  <label class="col-md-3 col-form-label">Relation:<span class="text-danger">*</span></label>
-                  <div class="col-md-3">
+    @if (url) {
+      <div class="nm-s12 nm-photo animated-image"><img [src]="url" alt="Nominee photo" /></div>
+    }
 
-                    <input
-                      type="text"
-                      class="form-control"
-                      formControlName="Relation"
-                      required
-                      />
+    <div class="nm-sep"></div>
 
-                    </div>
-                    <label class="col-md-2 col-form-label">Telephone:</label>
-                    <div class="col-md-4">
-                      <input
-                        type="number"
-                        class="form-control"
-                        formControlName="PreTelephone"
-                        />
-                      </div>
-                    </div>
+    <div class="cu-field nm-s12">
+      <label class="cu-label">Address Line1:</label>
+      <input
+        type="text"
+        class="cu-input"
+        formControlName="Address"
+        formControlName="PreAddressLine1"
+        />
+    </div>
+    <div class="cu-field nm-s6">
+      <label class="cu-label">Village/Native:<span class="cu-req">*</span></label>
+      <div class="cu-codelist nm-codelist">
+        <input
+          type="text"
+          class="cu-input cu-mono"
+          formControlName="PreVillageCode"
+          (change)="onPreVillage(nomineeForm.value.PreVillageCode)"
+          required
+          />
+        <select
+          class="cu-input cu-select"
+          formControlName="PreVillage"
+          (change)="onPreVillage(nomineeForm.value.PreVillage)"
+          >
+          <option value="0">-Select-</option>
+          @for (item of inputHelpData.VillageList; track item) {
+            <option
+              [value]="item.Id"
+              >
+              {{ item.Description }}
+            </option>
+          }
+        </select>
+      </div>
+    </div>
+    <div class="cu-field nm-s3">
+      <label class="cu-label">Division:</label>
+      <div class="cu-input cu-ro nm-ro">{{ nomineeVillage.DivisionName }}</div>
+    </div>
+    <div class="cu-field nm-s3">
+      <label class="cu-label">Post Office:</label>
+      <div class="cu-input cu-ro nm-ro">{{ nomineeVillage.PostOfficeName }}</div>
+    </div>
+    <div class="cu-field nm-s4">
+      <label class="cu-label">District:</label>
+      <div class="cu-input cu-ro nm-ro">{{ nomineeVillage.DistrictName }}</div>
+    </div>
+    <div class="cu-field nm-s4">
+      <label class="cu-label">Upzila:</label>
+      <div class="cu-input cu-ro nm-ro">{{ nomineeVillage.UpzilaName }}</div>
+    </div>
+    <div class="cu-field nm-s4">
+      <label class="cu-label">Thana:</label>
+      <div class="cu-input cu-ro nm-ro">{{ nomineeVillage.ThanaName }}</div>
+    </div>
+    <div class="cu-field nm-s3">
+      <label class="cu-label">Share Percentage: <span class="cu-req">*</span></label>
+      <input
+        type="text"
+        class="cu-input cu-mono nm-num"
+        formControlName="SharePer"
+        (focusout)="sharePercentageCalculate($event)"
+        />
+    </div>
+  </div>
 
-                    <div class="form-group row">
-                      <label class="col-md-3 col-form-label">Upload Image:</label>
-                      <div class="col-md-9">
-                        <input
-                          style="border: none; padding: 2px;"
-                          type="file"
-                          class="form-control"
-                          (change)="selectFile($event)"
-                          accept="image/*"
-                          />
-                        </div>
-                      </div>
-
-                      @if (url) {
-                        <div class="img__show animated-image"><br><br><img [src]="url" /><br></div>
-                      }
-
-                      <br><hr><br>
-                      <div class="form-group row">
-                        <label class="col-md-3 col-form-label">Address Line1:</label>
-                        <div class="col-md-9">
-                          <input
-                            type="text"
-                            class="form-control"
-                            formControlName="Address"
-                            formControlName="PreAddressLine1"
-                            />
-                          </div>
-                        </div>
-                        <div class="form-group row">
-                          <label class="col-md-3 col-form-label">Village/Native:<span class="text-danger">*</span></label>
-                          <div class="col-md-4">
-                            <input
-                              type="text"
-                              class="form-control"
-                              formControlName="PreVillageCode"
-                              (change)="onPreVillage(nomineeForm.value.PreVillageCode)"
-                              required
-                              />
-                            </div>
-                            <div class="col-md-5">
-                              <select
-                                class="form-control pt-1"
-                                formControlName="PreVillage"
-                                (change)="onPreVillage(nomineeForm.value.PreVillage)"
-                                >
-                                <option value="0">-Select-</option>
-                                @for (item of inputHelpData.VillageList; track item) {
-                                  <option
-                                    [value]="item.Id"
-                                    >
-                                    {{ item.Description }}
-                                  </option>
-                                }
-                              </select>
-                            </div>
-                          </div>
-
-                          <div class="form-group row">
-                            <label class="col-md-3 col-form-label">Division:</label>
-                            <div class="col-md-3">
-                              <div class="form-control pt-0">
-                                {{ nomineeVillage.DivisionName }}
-                              </div>
-                            </div>
-                            <label class="col-md-2 col-form-label">Post Office:</label>
-                            <div class="col-md-4">
-                              <div class="form-control pt-0">
-                                {{ nomineeVillage.PostOfficeName }}
-                              </div>
-                            </div>
-                          </div>
-                          <div class="form-group row">
-                            <label class="col-md-3 col-form-label">District:</label>
-                            <div class="col-md-3">
-                              <div class="form-control pt-0">
-                                {{ nomineeVillage.DistrictName }}
-                              </div>
-                            </div>
-                            <label class="col-md-2 col-form-label">Upzila:</label>
-                            <div class="col-md-4">
-                              <div class="form-control pt-0">
-                                {{ nomineeVillage.UpzilaName }}
-                              </div>
-                            </div>
-                          </div>
-
-                          <div class="form-group row">
-                            <label class="col-md-3 col-form-label">Thana:</label>
-                            <div class="col-md-3">
-                              <div class="form-control pt-0">
-                                {{ nomineeVillage.ThanaName }}
-                              </div>
-                            </div>
-                            <label class="col-md-2 col-form-label">Share Percentage: <span class="text-danger">*</span></label>
-                            <div class="col-md-4">
-                              <input
-                                type="text"
-                                class="form-control"
-                                formControlName="SharePer"
-                                (focusout)="sharePercentageCalculate($event)"
-                                />
-                              </div>
-                            </div>
-                          </div>
-
-
-                          @if (nomineeList.length != 0) {
-                            <div class="border" style="width: 100%">
-                              <table id="Data">
-                                <tr>
-                                  <th>Nominee Name</th>
-                                  <th>Address1</th>
-                                  <th>Tele. No.</th>
-                                  <th>Mobile</th>
-                                  <th>Relation</th>
-                                  <th>Share(%)</th>
-                                  <th>Action</th>
-                                </tr>
-                                @for (item of nomineeList; track item) {
-                                  <tr>
-                                    <td style="width: 100%;">{{ item.NomineeName }}</td>
-                                    <td style="width: 100%;">{{ item.PreAddressLine1 }}</td>
-                                    <td style="width: 100%;">{{ item.PreTelephone }}</td>
-                                    <td style="width: 100%;">{{ item.PreMobile }}</td>
-                                    <td style="width: 100%;">{{ item.Relation }}</td>
-                                    <td style="width: 100%;">{{ item.SharePer }}</td>
-                                    <td style="width: 100%;"><button (click)="patchNomineeValue(item)"  class="btn nominee__btn">Select</button></td>
-                                  </tr>
-                                }
-                              </table>
-                            </div>
-                          }
-                          <div class="modal-footer">
-                            @if (updateButtonState) {
-                              <button
-                                type="button"
-                                class="btn btn-primary"
-                                (click)="deleteNomineeee()"
-                                >
-                                Delete
-                              </button>
-                            }
-                            @if (updateButtonState) {
-                              <button
-                                type="button"
-                                class="btn btn-primary"
-                                (click)="updateNomineeee()"
-                                >
-                                Update
-                              </button>
-                            }
-                            @if (submitButtonState) {
-                              <button
-                                type="button"
-                                class="btn btn-primary"
-                                (click)="saveNominee()"
-                                >
-                                Submit
-                              </button>
-                            }
-                          </div>
-
-
-                        </div>
-                      </form>
+  @if (nomineeList.length != 0) {
+    <div class="nm-list">
+      <table id="Data" class="cu-table">
+        <tr>
+          <th>Nominee Name</th>
+          <th>Address1</th>
+          <th>Tele. No.</th>
+          <th>Mobile</th>
+          <th>Relation</th>
+          <th class="cu-num">Share(%)</th>
+          <th>Action</th>
+        </tr>
+        @for (item of nomineeList; track item) {
+          <tr [class.cu-selected]="selectedNominee && selectedNominee.Id == item.Id">
+            <td>{{ item.NomineeName }}</td>
+            <td>{{ item.PreAddressLine1 }}</td>
+            <td class="cu-mono">{{ item.PreTelephone }}</td>
+            <td class="cu-mono">{{ item.PreMobile }}</td>
+            <td>{{ item.Relation }}</td>
+            <td class="cu-num">{{ item.SharePer }}</td>
+            <td><button (click)="patchNomineeValue(item)" class="nm-link">Select</button></td>
+          </tr>
+        }
+      </table>
+    </div>
+  }
+  <div class="modal-footer nm-foot">
+    @if (updateButtonState) {
+      <button
+        type="button"
+        class="cu-btn cu-btn--danger"
+        (click)="deleteNomineeee()"
+        >
+        Delete
+      </button>
+    }
+    @if (updateButtonState) {
+      <button
+        type="button"
+        class="cu-btn cu-btn--primary"
+        (click)="updateNomineeee()"
+        >
+        Update
+      </button>
+    }
+    @if (submitButtonState) {
+      <button
+        type="button"
+        class="cu-btn cu-btn--primary"
+        (click)="saveNominee()"
+        >
+        Submit
+      </button>
+    }
+  </div>
+</form>
+</div>
