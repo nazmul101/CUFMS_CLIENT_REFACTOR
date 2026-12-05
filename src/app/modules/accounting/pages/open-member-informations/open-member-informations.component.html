@@ -1,1267 +1,883 @@
 <app-main-wrapper [module]="module">
-  <form [formGroup]="memberApplicationForm" class="form-horizontal">
-    <p class="bg-primary text-center text-light bg-secondary title">
-      Open Member Maintenance
-    </p>
-    <div class="card">
-      <div class="row card-body">
-        <div class="col-xl-6 col-md-7 pr-0 mr-0">
-          <div class="form-group row">
-            <label class="col-md-3 col-form-label"
-              >Application Date:<span class="text-danger">*</span></label
-              >
-              <div class="col-md-3">
+  <!--
+    Restyle (REFACTOR Phase 3.3, docs/design/project/MemberCreation.dc.html). Same fields, labels, ids,
+    formControlNames, (keydown)/(change) handlers and element order as before, so the Enter-key order and the
+    pop-ups are unchanged. New (approved, "নতুন"): the Photo / Signature / Member card panel on the right.
+  -->
+  <form [formGroup]="memberApplicationForm" class="cu-ui om-page">
+    <div class="om-top">
+      <div>
+        <div class="cu-crumb">Maintenance › Member Maintenance › Open Member Information</div>
+        <h1 class="cu-page-title">Open Member Maintenance</h1>
+      </div>
+      <div class="om-chip">
+        @if (intial) {
+          <small>Last Member No.:</small>
+        }
+        @if (mem) {
+          <small>Last Member No.:</small><span class="cu-mono">{{ LastMemNo }}</span>
+        }
+        @if (nonmem) {
+          <small>Last Associate Member No.:</small><span class="cu-mono">{{ LastMemNo }}</span>
+        }
+      </div>
+    </div>
+
+    <div class="om-cols">
+      <div class="om-main">
+        <!-- ===================== Member ===================== -->
+        <section class="cu-card">
+          <div class="cu-card__head">
+            <b>Member</b><span class="cu-muted om-hint">Enter moves to the next field</span>
+          </div>
+          <div class="cu-card__body om-grid">
+            <div class="cu-field om-s3">
+              <label class="cu-label">Application Date:<span class="cu-req">*</span></label>
+              <input type="text" class="cu-input cu-mono" formControlName="ApplicationDate" readonly />
+            </div>
+
+            <div class="cu-field om-s3">
+              <label class="cu-label">Member Type:<span class="cu-req">*</span></label>
+              <div class="cu-codelist">
                 <input
                   type="text"
-                  class="form-control"
-                  formControlName="ApplicationDate"
-                  readonly
+                  class="cu-input cu-mono"
+                  formControlName="MemTypeCode"
+                  id="MemTypeCode"
+                  (change)="onMemberTypeChange(memberApplicationForm.value.MemTypeCode)"
+                />
+                <select
+                  class="cu-input cu-select"
+                  formControlName="MemType"
+                  (change)="onMemberTypeChange(memberApplicationForm.value.MemType)"
+                >
+                  <option value="0">-Select-</option>
+                  @for (item of inputHelpData.MemberType; track item) {
+                    <option [value]="item.Id">{{ item.Description }}</option>
+                  }
+                </select>
+              </div>
+            </div>
+
+            <div class="cu-field om-s6">
+              <label class="cu-label">Member Name:<span class="cu-req">*</span></label>
+              <input
+                id="MemberName"
+                type="text"
+                class="cu-input"
+                formControlName="MemberName"
+                required
+                (keydown)="onEnterMemNameHandler($event)"
+              />
+            </div>
+
+            <div class="cu-field om-s4">
+              <label class="cu-label">Father's Name:<span class="cu-req">*</span></label>
+              <input
+                id="FatherName"
+                type="text"
+                class="cu-input"
+                formControlName="FatherName"
+                required
+                (keydown)="onEnterFNameHandler($event)"
+              />
+            </div>
+
+            <div class="cu-field om-s4">
+              <label class="cu-label">Mother's Name:<span class="cu-req">*</span></label>
+              <input
+                id="MotherName"
+                type="text"
+                class="cu-input"
+                formControlName="MotherName"
+                required
+                (keydown)="onEnterMNameHandler($event)"
+              />
+            </div>
+
+            <div class="cu-field om-s4">
+              <label class="cu-label">Spouse's Name:</label>
+              <input
+                id="SpouseName"
+                type="text"
+                class="cu-input"
+                formControlName="SpouseName"
+                (keydown)="onEnterSNameHandler($event)"
+              />
+            </div>
+
+            <div class="cu-field om-s3">
+              <label class="cu-label">Date of Birth:</label>
+              <input
+                id="dateFormat"
+                type="text"
+                placeholder="DD/MM/YYYY"
+                class="cu-input cu-mono"
+                bsDatepicker
+                formControlName="DateOfBirth"
+                [bsConfig]="{ dateInputFormat: 'DD/MM/YYYY' }"
+                autocomplete="off"
+                (ngModelChange)="onBirthDateChange(memberApplicationForm.value.DateOfBirth)"
+                (keydown)="onEnterDOBHandler($event)"
+              />
+            </div>
+            <div class="cu-field om-s2">
+              <label class="cu-label">Age:</label>
+              <input
+                type="text"
+                class="cu-input cu-mono"
+                formControlName="Age"
+                (change)="onBirthDateChange(memberApplicationForm.value.Age)"
+                disabled
+              />
+            </div>
+
+            @if (CommonData?.MemCollectorFlag) {
+              <div class="cu-field om-s7">
+                <label class="cu-label">Collector:<span class="cu-req">*</span></label>
+                <div class="cu-codelist">
+                  <input
+                    appOnlyNumber
+                    id="MemColNo"
+                    type="text"
+                    class="cu-input cu-mono"
+                    formControlName="MemColNo"
+                    (change)="onCollectorChange(memberApplicationForm.value.MemColNo)"
+                    required
+                    (keydown)="onEnterGHandler($event)"
+                  />
+                  <select
+                    class="cu-input cu-select"
+                    formControlName="MemColCode"
+                    (change)="onCollectorChange(memberApplicationForm.value.MemColCode)"
+                  >
+                    <option value="0">-Select-</option>
+                    @for (item of inputHelpData.Collector; track item) {
+                      <option [value]="item.CollectorNo">{{ item.CollectorName }}</option>
+                    }
+                  </select>
+                </div>
+              </div>
+            }
+
+            @if (CommonData?.MemGroupFlag) {
+              <div class="cu-field om-s6">
+                <label class="cu-label">Group:<span class="cu-req">*</span></label>
+                <div class="cu-codelist">
+                  <input
+                    appOnlyNumber
+                    id="MemRegNoCode"
+                    type="text"
+                    class="cu-input cu-mono"
+                    formControlName="MemRegNoCode"
+                    (change)="onGroupChange(memberApplicationForm.value.MemRegNoCode)"
+                    required
+                    (keydown)="onEnterGHandler($event)"
+                  />
+                  <select
+                    class="cu-input cu-select"
+                    formControlName="MemRegNo"
+                    (change)="onGroupChange(memberApplicationForm.value.MemRegNo)"
+                  >
+                    <option value="0">-Select-</option>
+                    @for (item of inputHelpData.Regions; track item) {
+                      <option [value]="item.Id">{{ item.Description }}</option>
+                    }
+                  </select>
+                </div>
+              </div>
+            }
+
+            <div class="cu-field om-s4 om-row-start">
+              <label class="cu-label">Gender:<span class="cu-req">*</span></label>
+              <div class="cu-codelist">
+                <input
+                  id="GenderCode"
+                  type="text"
+                  class="cu-input cu-mono"
+                  formControlName="GenderCode"
+                  (change)="onGenderChange(memberApplicationForm.value.GenderCode)"
+                  required
+                  (keydown)="onEnterGenderHandler($event)"
+                />
+                <select
+                  class="cu-input cu-select"
+                  formControlName="Gender"
+                  (change)="onGenderChange(memberApplicationForm.value.Gender)"
+                >
+                  <option value="0">-Select-</option>
+                  @for (item of inputHelpData.Gender; track item) {
+                    <option [value]="item.Id">{{ item.Description }}</option>
+                  }
+                </select>
+              </div>
+            </div>
+
+            <div class="cu-field om-s4">
+              <label class="cu-label">Religion:<span class="cu-req">*</span></label>
+              <div class="cu-codelist">
+                <input
+                  id="ReligionCode"
+                  type="text"
+                  class="cu-input cu-mono"
+                  formControlName="ReligionCode"
+                  (change)="onReligionChange(memberApplicationForm.value.ReligionCode)"
+                  required
+                  (keydown)="onEnterReligionHandler($event)"
+                />
+                <select
+                  class="cu-input cu-select"
+                  formControlName="Religion"
+                  (change)="onReligionChange(memberApplicationForm.value.Religion)"
+                >
+                  @for (item of inputHelpData.Religion; track item) {
+                    <option [value]="item.Id">{{ item.Description }}</option>
+                  }
+                </select>
+              </div>
+            </div>
+
+            <div class="cu-field om-s4">
+              <label class="cu-label">Marital Status:<span class="cu-req">*</span></label>
+              <div class="cu-codelist">
+                <input
+                  id="MaritalStatusCode"
+                  type="text"
+                  class="cu-input cu-mono"
+                  formControlName="MaritalStatusCode"
+                  (change)="onMaritalStatusChange(memberApplicationForm.value.MaritalStatusCode)"
+                  required
+                  (keydown)="onEnterMaritalHandler($event)"
+                />
+                <select
+                  class="cu-input cu-select"
+                  formControlName="MaritalStatus"
+                  (change)="onMaritalStatusChange(memberApplicationForm.value.MaritalStatus)"
+                >
+                  <option value="0">-Select-</option>
+                  @for (item of inputHelpData.MaritalStatus; track item) {
+                    <option [value]="item.Id">{{ item.Description }}</option>
+                  }
+                </select>
+              </div>
+            </div>
+
+            <div class="cu-field om-s4">
+              <label class="cu-label">Place of Birth:</label>
+              <select
+                id="PlaceofBirth"
+                class="cu-input cu-select"
+                formControlName="PlaceofBirth"
+                (change)="onPOBChange()"
+              >
+                <option value="0">-Select-</option>
+                @for (item of inputHelpData.BirthPlace; track item) {
+                  <option [value]="item.Id">{{ item.Description }}</option>
+                }
+              </select>
+            </div>
+
+            <div class="cu-field om-s4">
+              <label class="cu-label">Introduce Mem. No. - 1:</label>
+              <input
+                id="MemIntroMemNo"
+                type="text"
+                class="cu-input cu-mono"
+                formControlName="MemIntroMemNo"
+                (change)="getOldMemberInfo1(memberApplicationForm.value.MemIntroMemNo)"
+                (keydown)="introduceMem1($event)"
+              />
+              <span class="om-name">{{ memberName1 }}</span>
+            </div>
+
+            <div class="cu-field om-s4">
+              <label class="cu-label">Introduce Mem. No. - 2:</label>
+              <input
+                id="MemIntroMemNo2"
+                type="text"
+                class="cu-input cu-mono"
+                formControlName="MemIntroMemNo2"
+                (change)="getOldMemberInfo2(memberApplicationForm.value.MemIntroMemNo2)"
+                (keydown)="introduceMem2($event)"
+              />
+              <span class="om-name">{{ memberName2 }}</span>
+            </div>
+
+            <div class="cu-field om-s12">
+              <label class="cu-label">National Id No / Birth Cert. No:</label>
+              <input
+                id="NationalIdNo"
+                type="text"
+                class="cu-input cu-mono"
+                formControlName="NationalIdNo"
+                (keydown)="onEnterIDNoHandler($event)"
+                maxlength="14"
+              />
+            </div>
+          </div>
+        </section>
+
+        <!-- ===================== Tabs ===================== -->
+        <section class="cu-card om-tabs-card">
+          <div class="om-tabs" role="tablist">
+            <button type="button" role="tab" class="om-tab" [class.om-tab--on]="activeTab === 'present'" (click)="activeTab = 'present'">Present Address</button>
+            <button type="button" role="tab" class="om-tab" [class.om-tab--on]="activeTab === 'permanent'" (click)="activeTab = 'permanent'">Permanent Address</button>
+            <button type="button" role="tab" class="om-tab" [class.om-tab--on]="activeTab === 'other'" (click)="activeTab = 'other'">Other Information</button>
+            <button type="button" role="tab" class="om-tab" [class.om-tab--on]="activeTab === 'bangla'" (click)="activeTab = 'bangla'">Bangla Information</button>
+            @if (memberApplicationForm.value.Gender != 0) {
+              <button type="button" role="tab" class="om-tab" [class.om-tab--on]="activeTab === 'relation'" (click)="activeTab = 'relation'">Relation Information</button>
+            }
+          </div>
+
+          <div class="cu-card__body">
+            <!-- Present Address -->
+            <div class="om-grid" id="present-address-b1" [hidden]="activeTab !== 'present'">
+              <div class="cu-field om-s8">
+                <label class="cu-label">Address Line:</label>
+                <input
+                  id="PreAddressLine1"
+                  type="text"
+                  class="cu-input"
+                  formControlName="PreAddressLine1"
+                  (keydown)="onEnterPreAddressLinelHandler($event)"
+                />
+              </div>
+              <div class="cu-field om-s4">
+                <label class="cu-label">Village/Native:</label>
+                <div class="cu-codelist">
+                  <input
+                    id="PreVillageCode"
+                    type="text"
+                    class="cu-input cu-mono"
+                    formControlName="PreVillageCode"
+                    (change)="onPreVillage(memberApplicationForm.value.PreVillageCode)"
+                    (keydown)="addLine($event)"
+                  />
+                  <select
+                    class="cu-input cu-select"
+                    formControlName="PreVillage"
+                    (change)="onPreVillage(memberApplicationForm.value.PreVillage)"
+                  >
+                    <option value="0">-Select-</option>
+                    @for (item of inputHelpData.VillageList; track item) {
+                      <option [value]="item.Id">{{ item.Description }}</option>
+                    }
+                  </select>
+                </div>
+              </div>
+
+              <div class="cu-field om-s3">
+                <label class="cu-label">Post Office:</label>
+                <div class="cu-input cu-ro om-ro">{{ presentVillage.PostOfficeName }}</div>
+              </div>
+              <div class="cu-field om-s3">
+                <label class="cu-label">Division:</label>
+                <div class="cu-input cu-ro om-ro">{{ presentVillage.DivisionName }}</div>
+              </div>
+              <div class="cu-field om-s3">
+                <label class="cu-label">District:</label>
+                <div class="cu-input cu-ro om-ro">{{ presentVillage.DistrictName }}</div>
+              </div>
+              <div class="cu-field om-s3">
+                <label class="cu-label">Upazila:</label>
+                <div class="cu-input cu-ro om-ro">{{ presentVillage.UpzilaName }}</div>
+              </div>
+              <div class="cu-field om-s3">
+                <label class="cu-label">Thana:</label>
+                <div class="cu-input cu-ro om-ro">{{ presentVillage.ThanaName }}</div>
+              </div>
+              <div class="cu-field om-s3">
+                <label class="cu-label">Telephone:</label>
+                <input
+                  id="PreTelephone"
+                  type="text"
+                  class="cu-input cu-mono"
+                  formControlName="PreTelephone"
+                  (keypress)="keyPress($event)"
+                  (keydown)="onEnterPreTelephoneHandler($event)"
+                />
+              </div>
+              <div class="cu-field om-s3">
+                <label class="cu-label">Mobile No: <span class="cu-req">*</span></label>
+                <input
+                  id="PreMobile"
+                  type="text"
+                  class="cu-input cu-mono"
+                  formControlName="PreMobile"
+                  (keypress)="keyPress($event)"
+                  (focusout)="validation()"
+                  maxlength="11"
+                  (keydown)="onEnterPreMobileHandler($event)"
+                  appOnlyNumber
+                />
+              </div>
+              <div class="cu-field om-s3">
+                <label class="cu-label">Email:</label>
+                <input
+                  id="PreEmail"
+                  type="text"
+                  class="cu-input"
+                  formControlName="PreEmail"
+                  (keydown)="emailHandler($event)"
+                />
+              </div>
+
+              <div class="om-sec">Bangla Address : -</div>
+              <div class="cu-field om-s2">
+                <label class="cu-label">Village/Native:</label>
+                <div class="cu-input cu-ro om-ro bijoy-text">{{ presentVillage.VillageNameBang }}</div>
+              </div>
+              <div class="cu-field om-s2">
+                <label class="cu-label">Post Office:</label>
+                <div class="cu-input cu-ro om-ro bijoy-text">{{ presentVillage.PostOfficeNameBang }}</div>
+              </div>
+              <div class="cu-field om-s2">
+                <label class="cu-label">Division:</label>
+                <div class="cu-input cu-ro om-ro bijoy-text">{{ presentVillage.DiviDescriptionBang }}</div>
+              </div>
+              <div class="cu-field om-s2">
+                <label class="cu-label">District:</label>
+                <div class="cu-input cu-ro om-ro bijoy-text">{{ presentVillage.DistDescriptionBang }}</div>
+              </div>
+              <div class="cu-field om-s2">
+                <label class="cu-label">Upazila:</label>
+                <div class="cu-input cu-ro om-ro bijoy-text">{{ presentVillage.UpzilaDescriptionBang }}</div>
+              </div>
+              <div class="cu-field om-s2">
+                <label class="cu-label">Thana:</label>
+                <div class="cu-input cu-ro om-ro bijoy-text">{{ presentVillage.ThanaDescriptionBang }}</div>
+              </div>
+            </div>
+
+            <!-- Bangla Information -->
+            <div class="om-grid" id="bangla-information" [hidden]="activeTab !== 'bangla'">
+              <div class="cu-field om-s6">
+                <label class="cu-label">Member Name:</label>
+                <input
+                  id="MemberNameBang"
+                  type="text"
+                  class="cu-input"
+                  formControlName="MemberNameBang"
+                  (keydown)="onEnterMemberNameBangHandler($event)"
+                />
+              </div>
+              <div class="cu-field om-s6">
+                <label class="cu-label">Father's Name:</label>
+                <input
+                  id="MemFNameBang"
+                  type="text"
+                  class="cu-input bijoy-text"
+                  formControlName="MemFNameBang"
+                  (keydown)="onEnterMemFNameBangHandler($event)"
+                />
+              </div>
+              <div class="cu-field om-s6">
+                <label class="cu-label">Monther's Name:</label>
+                <input
+                  id="MemMNameBang"
+                  type="text"
+                  class="cu-input bijoy-text"
+                  formControlName="MemMNameBang"
+                  (keydown)="onEnterMemMNameBangHandler($event)"
+                />
+              </div>
+              <div class="cu-field om-s6">
+                <label class="cu-label">Spouse's Name</label>
+                <input
+                  id="MemSpouseNameBang"
+                  type="text"
+                  class="cu-input bijoy-text"
+                  formControlName="MemSpouseNameBang"
+                />
+              </div>
+            </div>
+
+            <!-- Permanent Address -->
+            <div class="om-grid" id="permanent-address-b1" [hidden]="activeTab !== 'permanent'">
+              <div class="cu-field om-s8">
+                <label class="cu-label">Address Line:</label>
+                <input
+                  type="text"
+                  class="cu-input"
+                  formControlName="PerAddressLine1"
+                  (keydown)="onEnterPerAddressLine1Handler($event)"
+                />
+              </div>
+              <div class="cu-field om-s4">
+                <label class="cu-label">Village/Native:</label>
+                <div class="cu-codelist">
+                  <input
+                    id="PerVillageCode"
+                    type="text"
+                    class="cu-input cu-mono"
+                    formControlName="PerVillageCode"
+                    (change)="onPerVillage(memberApplicationForm.value.PerVillageCode)"
+                  />
+                  <select
+                    class="cu-input cu-select"
+                    formControlName="PerVillage"
+                    (change)="onPerVillage(memberApplicationForm.value.PerVillage)"
+                  >
+                    <option value="0">-Select-</option>
+                    @for (item of inputHelpData.VillageList; track item) {
+                      <option [value]="item.Id">{{ item.Description }}</option>
+                    }
+                  </select>
+                </div>
+              </div>
+
+              <div class="cu-field om-s3">
+                <label class="cu-label">Post Office:</label>
+                <div class="cu-input cu-ro om-ro">{{ permanentVillage.PostOfficeName }}</div>
+              </div>
+              <div class="cu-field om-s3">
+                <label class="cu-label">Division:</label>
+                <div class="cu-input cu-ro om-ro">{{ permanentVillage.DivisionName }}</div>
+              </div>
+              <div class="om-s6 om-same">
+                <button type="button" class="cu-btn cu-btn--danger" (click)="FillParmanentAddress()">
+                  Same as Present Address
+                </button>
+              </div>
+              <div class="cu-field om-s3">
+                <label class="cu-label">District:</label>
+                <div class="cu-input cu-ro om-ro">{{ permanentVillage.DistrictName }}</div>
+              </div>
+              <div class="cu-field om-s3">
+                <label class="cu-label">Upazila:</label>
+                <div class="cu-input cu-ro om-ro">{{ permanentVillage.UpzilaName }}</div>
+              </div>
+              <div class="cu-field om-s3">
+                <label class="cu-label">Thana:</label>
+                <div class="cu-input cu-ro om-ro">{{ permanentVillage.ThanaName }}</div>
+              </div>
+
+              <div class="om-sec">Bangla Address : -</div>
+              <div class="cu-field om-s2">
+                <label class="cu-label">Village/Native:</label>
+                <div class="cu-input cu-ro om-ro bijoy-text">{{ permanentVillage.VillageNameBang }}</div>
+              </div>
+              <div class="cu-field om-s2">
+                <label class="cu-label">Post Office:</label>
+                <div class="cu-input cu-ro om-ro bijoy-text">{{ permanentVillage.PostOfficeNameBang }}</div>
+              </div>
+              <div class="cu-field om-s2">
+                <label class="cu-label">Division:</label>
+                <div class="cu-input cu-ro om-ro bijoy-text">{{ permanentVillage.DiviDescriptionBang }}</div>
+              </div>
+              <div class="cu-field om-s2">
+                <label class="cu-label">District:</label>
+                <div class="cu-input cu-ro om-ro bijoy-text">{{ permanentVillage.DistDescriptionBang }}</div>
+              </div>
+              <div class="cu-field om-s2">
+                <label class="cu-label">Upazila:</label>
+                <div class="cu-input cu-ro om-ro bijoy-text">{{ permanentVillage.UpzilaDescriptionBang }}</div>
+              </div>
+              <div class="cu-field om-s2">
+                <label class="cu-label">Thana:</label>
+                <div class="cu-input cu-ro om-ro bijoy-text">{{ permanentVillage.ThanaDescriptionBang }}</div>
+              </div>
+            </div>
+
+            <!-- Other Information -->
+            <div class="om-other" id="other-information-b1" [hidden]="activeTab !== 'other'">
+              <div class="om-stack">
+                <div class="cu-field">
+                  <label class="cu-label">Passport No:</label>
+                  <input
+                    id="PassportNo"
+                    type="text"
+                    class="cu-input cu-mono"
+                    formControlName="PassportNo"
+                    (keydown)="onEnterPassHandler($event)"
                   />
                 </div>
-                @if (intial) {
-                  <label class="col-md-4 col-form-label"
-                    >Last Member No.:
-                  </label>
-                }
-                @if (mem) {
-                  <label class="col-md-4 col-form-label"
-                    >Last Member No.: {{ LastMemNo }}</label
-                    >
-                }
-                @if (nonmem) {
-                  <label class="col-md-4 col-form-label"
-                    >Last Associate Member No.: {{ LastMemNo }}</label
-                    >
+                <div class="cu-field">
+                  <label class="cu-label">Passport Issue Place:</label>
+                  <input
+                    id="PassportIssuePlace"
+                    type="text"
+                    class="cu-input"
+                    formControlName="PassportIssuePlace"
+                    (keydown)="onEnterPassIssPHandler($event)"
+                  />
+                </div>
+                <div class="cu-field">
+                  <label class="cu-label">TIN:</label>
+                  <input
+                    id="TIN"
+                    type="text"
+                    class="cu-input cu-mono"
+                    formControlName="TIN"
+                    (keydown)="onEnterTINHandler($event)"
+                  />
+                </div>
+                <div class="cu-field">
+                  <label class="cu-label">Blood Group:</label>
+                  <select
+                    id="MemBloodGroup"
+                    class="cu-input cu-select"
+                    formControlName="MemBloodGroup"
+                    (change)="onBloodChange()"
+                    (keydown)="onBloodGroupChange($event)"
+                  >
+                    <option value="0">-Select-</option>
+                    @for (item of inputHelpData.BloodGroup; track item) {
+                      <option [value]="item.Id">{{ item.Description }}</option>
+                    }
+                  </select>
+                </div>
+              </div>
+
+              <div class="om-stack">
+                <div class="cu-field">
+                  <label class="cu-label">ID Card Issue Date:</label>
+                  <input
+                    id="dateFormat"
+                    type="text"
+                    placeholder="DD/MM/YYYY"
+                    class="cu-input cu-mono"
+                    bsDatepicker
+                    formControlName="IDIssueDt"
+                    autocomplete="off"
+                    [bsConfig]="{ dateInputFormat: 'DD/MM/YYYY' }"
+                  />
+                </div>
+                <div class="cu-field">
+                  <label class="cu-label">Passport Issue Date:</label>
+                  <input
+                    id="dateFormatP"
+                    type="text"
+                    placeholder="DD/MM/YYYY"
+                    class="cu-input cu-mono"
+                    bsDatepicker
+                    formControlName="PassportIssueDate"
+                    autocomplete="off"
+                    [bsConfig]="{ dateInputFormat: 'DD/MM/YYYY' }"
+                    (ngModelChange)="dateChecker($event)"
+                  />
+                </div>
+                <div class="cu-field">
+                  <label class="cu-label">Passport Exp.Date:</label>
+                  <input
+                    id="dateFormat"
+                    type="text"
+                    placeholder="DD/MM/YYYY"
+                    class="cu-input cu-mono"
+                    bsDatepicker
+                    formControlName="PassportExpiryDate"
+                    autocomplete="off"
+                    [bsConfig]="{ dateInputFormat: 'DD/MM/YYYY' }"
+                    disabled
+                  />
+                </div>
+                <div class="cu-field">
+                  <label class="cu-label">Last Tax Pay Date:</label>
+                  <input
+                    id="dateFormatLT"
+                    type="text"
+                    placeholder="DD/MM/YYYY"
+                    class="cu-input cu-mono"
+                    bsDatepicker
+                    formControlName="LastTaxPayDate"
+                    autocomplete="off"
+                    [bsConfig]="{ dateInputFormat: 'DD/MM/YYYY' }"
+                    (ngModelChange)="onTaxDateChange()"
+                  />
+                </div>
+                <div class="cu-field">
+                  <label class="cu-label">Date of Anniversary:</label>
+                  <input
+                    id="dateFormatDOA"
+                    type="text"
+                    placeholder="DD/MM/YYYY"
+                    class="cu-input cu-mono"
+                    bsDatepicker
+                    formControlName="MemAnniversaryDate"
+                    autocomplete="off"
+                    [bsConfig]="{ dateInputFormat: 'DD/MM/YYYY' }"
+                    (ngModelChange)="onAnniversaryDateChange()"
+                  />
+                </div>
+              </div>
+
+              <div class="om-stack">
+                <div class="cu-field">
+                  <label class="cu-label">Employer:</label>
+                  <input
+                    id="EmployerName"
+                    type="text"
+                    class="cu-input"
+                    formControlName="EmployerName"
+                    (keydown)="onEnterEmpHandler($event)"
+                  />
+                </div>
+                <div class="cu-field">
+                  <label class="cu-label">Address:</label>
+                  <input
+                    id="EmployerAddress"
+                    type="text"
+                    class="cu-input"
+                    formControlName="EmployerAddress"
+                    (keydown)="onEnterEmpAddHandler($event)"
+                  />
+                </div>
+                <div class="cu-field">
+                  <label class="cu-label">Occupation:</label>
+                  <select id="Occupation" class="cu-input cu-select" formControlName="Occupation" (change)="OnOccupation()">
+                    @for (item of inputHelpData.Occupation; track item) {
+                      <option [value]="item.Id">{{ item.Description }}</option>
+                    }
+                  </select>
+                </div>
+                <div class="cu-field">
+                  <label class="cu-label">Nationality:</label>
+                  <select id="Nationality" class="cu-input cu-select" formControlName="Nationality" (change)="onNationalityChange()">
+                    @for (item of inputHelpData.Nationality; track item) {
+                      <option [value]="item.Id">{{ item.Description }}</option>
+                    }
+                  </select>
+                </div>
+                <div class="cu-field">
+                  <label class="cu-label">Educational Qualification:</label>
+                  <input id="MemEduQualification" type="text" class="cu-input" formControlName="MemEduQualification" />
+                </div>
+              </div>
+            </div>
+
+            <!-- Relation Information -->
+            <div id="relation-information-b1" [hidden]="activeTab !== 'relation'">
+              <div class="om-grid">
+                <div class="cu-field om-s6">
+                  <label class="cu-label">Relation Member No.:</label>
+                  <input
+                    type="text"
+                    class="cu-input cu-mono"
+                    formControlName="RelationMemberNo"
+                    (focusout)="getMemInformation()"
+                  />
+                  @for (item of memInfoList; track item) {
+                    <span class="om-name">{{ item.MemName }}</span>
                   }
                 </div>
+                <div class="cu-field om-s4">
+                  <label class="cu-label">Relation :</label>
+                  <select class="cu-input cu-select" formControlName="MemRelationType">
+                    <option value="0">-Select-</option>
+                    @for (item of relationInfo; track item) {
+                      <option [value]="item.Id">{{ item.Description }}</option>
+                    }
+                  </select>
+                </div>
+                <div class="om-s2 om-same">
+                  <!-- no type attribute, as before (it stays the form's default button) -->
+                  <button class="cu-btn" (click)="viewTable()">View Relation</button>
+                </div>
+              </div>
+            </div>
 
-                <div class="form-group row">
-                  <label class="col-md-3 col-form-label"
-                    >Member Type:<span class="text-danger">*</span></label
-                    >
-                    <div class="col-md-3">
-                      <input
-                        type="text"
-                        class="form-control"
-                        formControlName="MemTypeCode"
-                        id="MemTypeCode"
-                (change)="
-                  onMemberTypeChange(memberApplicationForm.value.MemTypeCode)
-                "
-                        />
-                      </div>
-                      <div class="col-md-5">
-                        <select
-                          class="form-control pt-0"
-                          formControlName="MemType"
-                (change)="
-                  onMemberTypeChange(memberApplicationForm.value.MemType)
-                "
-                          >
-                          <option value="0">-Select-</option>
-                          @for (item of inputHelpData.MemberType; track item) {
-                            <option
-                              [value]="item.Id"
-                              >
-                              {{ item.Description }}
-                            </option>
-                          }
-                        </select>
-                      </div>
-                    </div>
+            @if (allInfo.length != 0 && tabularData) {
+              <div class="om-relations">
+                <table id="Data" class="cu-table cu-table--framed">
+                  <tr>
+                    <th>Member No.</th>
+                    <th>Member Name</th>
+                    <th>Relation</th>
+                    <th>Open Date</th>
+                    <th>DOB</th>
+                    <th>Anniversary</th>
+                    <th>Mobile #</th>
+                    <th>NID #</th>
+                  </tr>
+                  @for (item of allInfo; track item) {
+                    <tr>
+                      <td>{{ item.MemNo }}</td>
+                      <td>{{ item.MemName }}</td>
+                      <td>{{ item.Relation }}</td>
+                      <td>{{ item.MemOpenDate }}</td>
+                      <td>{{ item.MemDOB }}</td>
+                      <td>{{ item.MemAnniversaryDate }}</td>
+                      <td>{{ item.MemPreMobile }}</td>
+                      <td>{{ item.MemNationalId }}</td>
+                    </tr>
+                  }
+                </table>
+              </div>
+            }
+          </div>
 
-                    <div class="form-group row">
-                      <label class="col-md-3 col-form-label"
-                        >Member Name:<span class="text-danger">*</span></label
-                        >
-                        <div class="col-md-8">
-                          <input
-                            id="MemberName"
-                            type="text"
-                            class="form-control"
-                            formControlName="MemberName"
-                            required
-                            (keydown)="onEnterMemNameHandler($event)"
-                            />
-                          </div>
-                        </div>
+          <div class="cu-actions om-foot">
+            <button type="button" class="cu-btn cu-btn--primary" id="submitBtn" (click)="onCreate()">Submit</button>
+          </div>
+        </section>
+      </div>
 
-                        <div class="form-group row">
-                          <label class="col-md-3 col-form-label"
-                            >Father's Name:<span class="text-danger">*</span></label
-                            >
-                            <div class="col-md-8">
-                              <input
-                                id="FatherName"
-                                type="text"
-                                class="form-control"
-                                formControlName="FatherName"
-                                required
-                                (keydown)="onEnterFNameHandler($event)"
-                                />
-                              </div>
-                            </div>
+      <!-- ===================== Photo / Signature / Card (new) ===================== -->
+      <aside class="cu-card om-images" aria-label="Member images">
+        @for (slot of imageSlots; track slot.kind) {
+          <div class="om-images__head">
+            <b>{{ slot.title }}</b><span class="om-new">নতুন</span>
+          </div>
+          <div
+            class="om-drop"
+            [class.om-drop--photo]="slot.kind === 'photo'"
+            [class.om-drop--sig]="slot.kind === 'signature'"
+            [class.om-drop--card]="slot.kind === 'card'"
+            [class.om-drop--over]="dragOver === slot.kind"
+            [class.om-drop--filled]="!!images[slot.kind]"
+            role="button"
+            tabindex="-1"
+            [attr.aria-label]="slot.prompt"
+            (click)="fileInput.click()"
+            (dragover)="onImageDragOver($event, slot.kind)"
+            (dragleave)="dragOver = null"
+            (drop)="onImageDrop($event, slot.kind)"
+          >
+            @if (images[slot.kind]; as img) {
+              <img [src]="img.url" [alt]="slot.title + ' preview'" />
+            } @else {
+              @if (slot.kind === 'photo') {
+                <svg width="48" height="48" viewBox="0 0 64 64" aria-hidden="true">
+                  <circle cx="32" cy="24" r="12" fill="currentColor" opacity=".35" />
+                  <path d="M10 58c2-12 11-18 22-18s20 6 22 18" fill="currentColor" opacity=".35" />
+                </svg>
+              }
+              <span>{{ slot.prompt }}</span>
+            }
+          </div>
+          <input
+            #fileInput
+            type="file"
+            accept="image/jpeg,image/png"
+            hidden
+            tabindex="-1"
+            (change)="onImageChosen($event, slot.kind)"
+          />
+          @if (images[slot.kind]; as img) {
+            <div class="om-file">
+              <span class="om-file__name" [title]="img.file.name">{{ img.file.name }} · {{ img.file.size / 1024 | number: '1.0-0' }} KB</span>
+              <button type="button" class="om-link" tabindex="-1" (click)="clearImage(slot.kind)">Remove</button>
+            </div>
+          }
+          @if (imageErrors[slot.kind]) {
+            <div class="om-error">{{ imageErrors[slot.kind] }}</div>
+          }
+        }
+        <div class="cu-muted om-note">
+          Submit-এর সাথেই ছবি save হবে। ছবি upload-এর সময় ছোট করা হবে (≈১২০০px / ২০০ KB)। আগের uploadimg table-এ যাবে,
+          তাই Picture/Signature Authorization আর ID Card report আগের মতো চলবে।
+        </div>
+      </aside>
+    </div>
 
-                            <div class="form-group row">
-                              <label class="col-md-3 col-form-label"
-                                >Mother's Name:<span class="text-danger">*</span></label
-                                >
-                                <div class="col-md-8">
-                                  <input
-                                    id="MotherName"
-                                    type="text"
-                                    class="form-control"
-                                    formControlName="MotherName"
-                                    required
-                                    (keydown)="onEnterMNameHandler($event)"
-                                    />
-                                  </div>
-                                </div>
-
-                                <div class="form-group row">
-                                  <label class="col-md-3 col-form-label"
-                                    >Spouse's Name:
-                                    <!--<span class="text-danger">*</span> -->
-                                    </label
-                                    >
-                                    <div class="col-md-8">
-                                      <input
-                                        id="SpouseName"
-                                        type="text"
-                                        class="form-control"
-                                        formControlName="SpouseName"
-
-                                        (keydown)="onEnterSNameHandler($event)"
-                                        />
-                                      </div>
-                                    </div>
-                                    <!-- deleted "required" -->
-                                    <div class="form-group row">
-                                      <label class="col-md-3 col-form-label">Date of Birth:</label>
-                                      <div class="col-md-3">
-                                        <input
-                                          id="dateFormat"
-                                          type="text"
-                                          placeholder="DD/MM/YYYY"
-                                          class="form-control"
-                                          bsDatepicker
-                                          formControlName="DateOfBirth"
-                                          [bsConfig]="{ dateInputFormat: 'DD/MM/YYYY' }"
-                                          autocomplete="off"
-                (ngModelChange)="
-                  onBirthDateChange(memberApplicationForm.value.DateOfBirth)
-                "
-                                          (keydown)="onEnterDOBHandler($event)"
-                                          />
-                                        </div>
-                                        <label class="col-md-2 col-form-label">Age:</label>
-                                        <div class="col-md-3">
-                                          <input
-                                            type="text"
-                                            class="form-control"
-                                            formControlName="Age"
-                                            (change)="onBirthDateChange(memberApplicationForm.value.Age)"
-                                            disabled
-                                            />
-                                          </div>
-                                        </div>
-
-                                        @if (CommonData?.MemCollectorFlag) {
-                                          <div class="form-group row">
-                                            <label class="col-md-3 col-form-label"
-                                              >Collector:<span class="text-danger">*</span></label
-                                              >
-                                              <div class="col-md-3">
-                                                <input
-                                                  appOnlyNumber
-                                                  id="MemColNo"
-                                                  type="text"
-                                                  class="form-control"
-                                                  formControlName="MemColNo"
-                (change)="
-                  onCollectorChange(memberApplicationForm.value.MemColNo)
-                "
-                                                  required
-                                                  (keydown)="onEnterGHandler($event)"
-                                                  />
-                                                </div>
-                                                <div class="col-md-5">
-                                                  <select
-                                                    class="form-control pt-0"
-                                                    formControlName="MemColCode"
-                (change)="
-                  onCollectorChange(memberApplicationForm.value.MemColCode)
-                "
-                                                    >
-                                                    <option value="0">-Select-</option>
-                                                    @for (item of inputHelpData.Collector; track item) {
-                                                      <option
-                                                        [value]="item.CollectorNo"
-                                                        >
-                                                        {{ item.CollectorName }}
-                                                      </option>
-                                                    }
-                                                  </select>
-                                                </div>
-                                              </div>
-                                            }
-
-                                            @if (CommonData?.MemGroupFlag) {
-                                              <div class="form-group row">
-                                                <label class="col-md-3 col-form-label"
-                                                  >Group:<span class="text-danger">*</span></label
-                                                  >
-                                                  <div class="col-md-3">
-                                                    <input
-                                                      appOnlyNumber
-                                                      id="MemRegNoCode"
-                                                      type="text"
-                                                      class="form-control"
-                                                      formControlName="MemRegNoCode"
-                (change)="
-                  onGroupChange(memberApplicationForm.value.MemRegNoCode)
-                "
-                                                      required
-                                                      (keydown)="onEnterGHandler($event)"
-                                                      />
-                                                    </div>
-                                                    <div class="col-md-5">
-                                                      <select
-                                                        class="form-control pt-0"
-                                                        formControlName="MemRegNo"
-                                                        (change)="onGroupChange(memberApplicationForm.value.MemRegNo)"
-                                                        >
-                                                        <option value="0">-Select-</option>
-                                                        @for (item of inputHelpData.Regions; track item) {
-                                                          <option
-                                                            [value]="item.Id"
-                                                            >
-                                                            {{ item.Description }}
-                                                          </option>
-                                                        }
-                                                      </select>
-                                                    </div>
-                                                  </div>
-                                                }
-                                              </div>
-
-                                              <div class="col-xl-6 col-md-5">
-                                                <div class="form-group row">
-                                                  <label class="col-md-4 col-form-label"
-                                                    >Gender:<span class="text-danger">*</span></label
-                                                    >
-                                                    <div class="col-md-4">
-                                                      <input
-                                                        id="GenderCode"
-                                                        type="text"
-                                                        class="form-control"
-                                                        formControlName="GenderCode"
-                (change)="
-                  onGenderChange(memberApplicationForm.value.GenderCode)
-                "
-                                                        required
-                                                        (keydown)="onEnterGenderHandler($event)"
-                                                        />
-                                                      </div>
-                                                      <div class="col-md-3 pl-0 pr-1">
-                                                        <select
-                                                          class="form-control pt-0"
-                                                          formControlName="Gender"
-                                                          (change)="onGenderChange(memberApplicationForm.value.Gender)"
-                                                          >
-                                                          <option value="0">-Select-</option>
-                                                          @for (item of inputHelpData.Gender; track item) {
-                                                            <option
-                                                              [value]="item.Id"
-                                                              >
-                                                              {{ item.Description }}
-                                                            </option>
-                                                          }
-                                                        </select>
-                                                      </div>
-                                                    </div>
-
-                                                    <div class="form-group row">
-                                                      <label class="col-md-4 col-form-label"
-                                                        >Religion:<span class="text-danger">*</span></label
-                                                        >
-                                                        <div class="col-md-4">
-                                                          <input
-                                                            id="ReligionCode"
-                                                            type="text"
-                                                            class="form-control"
-                                                            formControlName="ReligionCode"
-                (change)="
-                  onReligionChange(memberApplicationForm.value.ReligionCode)
-                "
-                                                            required
-                                                            (keydown)="onEnterReligionHandler($event)"
-                                                            />
-                                                          </div>
-                                                          <div class="col-md-3 pl-0 pr-1">
-                                                            <select
-                                                              class="form-control pt-0"
-                                                              formControlName="Religion"
-                (change)="
-                  onReligionChange(memberApplicationForm.value.Religion)
-                "
-                                                              >
-                                                              @for (item of inputHelpData.Religion; track item) {
-                                                                <option
-                                                                  [value]="item.Id"
-                                                                  >
-                                                                  {{ item.Description }}
-                                                                </option>
-                                                              }
-                                                            </select>
-                                                          </div>
-                                                        </div>
-
-                                                        <div class="form-group row">
-                                                          <label class="col-md-4 col-form-label"
-                                                            >Marital Status:<span class="text-danger">*</span></label
-                                                            >
-                                                            <div class="col-md-4">
-                                                              <input
-                                                                id="MaritalStatusCode"
-                                                                type="text"
-                                                                class="form-control"
-                                                                formControlName="MaritalStatusCode"
-                (change)="
-                  onMaritalStatusChange(
-                    memberApplicationForm.value.MaritalStatusCode
-                  )
-                "
-                                                                required
-                                                                (keydown)="onEnterMaritalHandler($event)"
-                                                                />
-                                                              </div>
-                                                              <div class="col-md-3 pl-0 pr-1">
-                                                                <select
-                                                                  class="form-control pt-0"
-                                                                  formControlName="MaritalStatus"
-                (change)="
-                  onMaritalStatusChange(
-                    memberApplicationForm.value.MaritalStatus
-                  )
-                "
-                                                                  >
-                                                                  <option value="0">-Select-</option>
-                                                                  @for (item of inputHelpData.MaritalStatus; track item) {
-                                                                    <option
-                                                                      [value]="item.Id"
-                                                                      >
-                                                                      {{ item.Description }}
-                                                                    </option>
-                                                                  }
-                                                                </select>
-                                                              </div>
-                                                            </div>
-
-                                                            <div class="form-group row">
-                                                              <label class="col-md-4 col-form-label">Place of Birth:</label>
-                                                              <div class="col-md-4">
-                                                                <select
-                                                                  id="PlaceofBirth"
-                                                                  class="form-control pt-0"
-                                                                  formControlName="PlaceofBirth"
-                                                                  (change)="onPOBChange()"
-                                                                  >
-                                                                  <option value="0">-Select-</option>
-                                                                  @for (item of inputHelpData.BirthPlace; track item) {
-                                                                    <option
-                                                                      [value]="item.Id"
-                                                                      >
-                                                                      {{ item.Description }}
-                                                                    </option>
-                                                                  }
-                                                                </select>
-                                                              </div>
-                                                            </div>
-
-                                                            <div class="form-group row">
-                                                              <label class="col-md-4 col-form-label">
-                                                                Introduce Mem. No. - 1:</label
-                                                                >
-                                                                <div class="col-md-4">
-                                                                  <input
-                                                                    id="MemIntroMemNo"
-                                                                    type="text"
-                                                                    class="form-control"
-                                                                    formControlName="MemIntroMemNo"
-                (change)="
-                  getOldMemberInfo1(memberApplicationForm.value.MemIntroMemNo)
-                "
-                                                                    (keydown)="introduceMem1($event)"
-                                                                    />
-                                                                  </div>
-                                                                  <label class="col-md-4 col-from-label">{{ memberName1 }}</label>
-                                                                </div>
-
-                                                                <div class="form-group row">
-                                                                  <label class="col-md-4 col-form-label"
-                                                                    >Introduce Mem. No. - 2:</label
-                                                                    >
-                                                                    <div class="col-md-4">
-                                                                      <input
-                                                                        id="MemIntroMemNo2"
-                                                                        type="text"
-                                                                        class="form-control"
-                                                                        formControlName="MemIntroMemNo2"
-                (change)="
-                  getOldMemberInfo2(memberApplicationForm.value.MemIntroMemNo2)
-                "
-                                                                        (keydown)="introduceMem2($event)"
-                                                                        />
-                                                                      </div>
-                                                                      <label class="col-md-4 col-from-label">{{ memberName2 }}</label>
-                                                                    </div>
-                                                                    <div class="form-group row">
-                                                                      <label class="col-md-4 col-form-label"
-                                                                        >National Id No / Birth Cert. No:</label
-                                                                        >
-                                                                        <div class="col-md-4">
-                                                                          <input
-                                                                            id="NationalIdNo"
-                                                                            type="text"
-                                                                            class="form-control"
-                                                                            formControlName="NationalIdNo"
-                                                                            (keydown)="onEnterIDNoHandler($event)"
-                                                                            maxlength="14"
-                                                                            />
-                                                                          </div>
-                                                                        </div>
-                                                                      </div>
-                                                                    </div>
-                                                                  </div>
-
-                                                                  <div class="col-xl-11">
-                                                                    <div class="card-body">
-                                                                      <ul class="nav nav-pills navtab-bg nav-justified">
-                                                                        <li class="nav-item">
-                                                                          <a
-                                                                            href="#present-address-b1"
-                                                                            data-toggle="tab"
-                                                                            aria-expanded="false"
-                                                                            class="nav-link active"
-                                                                            >
-                                                                            <span class="d-block d-sm-none"
-                                                                              ><i class="mdi mdi-home-variant-outline font-18"></i
-                                                                            ></span>
-                                                                            <span class="d-none d-sm-block">Present Address</span>
-                                                                          </a>
-                                                                        </li>
-                                                                        <li class="nav-item">
-                                                                          <a
-                                                                            href="#permanent-address-b1"
-                                                                            data-toggle="tab"
-                                                                            aria-expanded="true"
-                                                                            class="nav-link"
-                                                                            >
-                                                                            <span class="d-block d-sm-none"
-                                                                              ><i class="mdi mdi-account-outline font-18"></i
-                                                                            ></span>
-                                                                            <span class="d-none d-sm-block">Permanent Address</span>
-                                                                          </a>
-                                                                        </li>
-                                                                        <li class="nav-item">
-                                                                          <a
-                                                                            href="#other-information-b1"
-                                                                            data-toggle="tab"
-                                                                            aria-expanded="false"
-                                                                            class="nav-link"
-                                                                            >
-                                                                            <span class="d-block d-sm-none"
-                                                                              ><i class="mdi mdi-email-outline font-18"></i
-                                                                            ></span>
-                                                                            <span class="d-none d-sm-block">Other Information</span>
-                                                                          </a>
-                                                                        </li>
-                                                                        <li class="nav-item">
-                                                                          <a
-                                                                            href="#bangla-information"
-                                                                            data-toggle="tab"
-                                                                            aria-expanded="false"
-                                                                            >
-                                                                            <span class="d-block d-sm-none"
-                                                                              ><i class="mdi mdi-email-outline font-18"></i
-                                                                            ></span>
-                                                                            <span class="d-none d-sm-block">Bangla Information</span>
-                                                                          </a>
-                                                                        </li>
-                                                                        @if (memberApplicationForm.value.Gender != 0) {
-                                                                          <li class="nav-item">
-                                                                            <a
-                                                                              href="#relation-information-b1"
-                                                                              data-toggle="tab"
-                                                                              aria-expanded="false"
-                                                                              class="nav-link"
-                                                                              >
-                                                                              <span class="d-block d-sm-none"
-                                                                                ><i class="mdi mdi-email-outline font-18"></i
-                                                                              ></span>
-                                                                              <span class="d-none d-sm-block">Relation Information</span>
-                                                                            </a>
-                                                                          </li>
-                                                                        }
-                                                                      </ul>
-
-                                                                      <!-- hello -->
-                                                                      <div class="tab-content" style="margin-top: 20px">
-                                                                        <div class="tab-pane active" id="present-address-b1">
-                                                                          <div class="col-md-12 row">
-                                                                            <div class="form-group col-md-6">
-                                                                              <div class="form-group row">
-                                                                                <label class="col-md-3 col-form-label">Address Line:</label>
-                                                                                <div class="col-md-8">
-                                                                                  <input
-                                                                                    id="PreAddressLine1"
-                                                                                    type="text"
-                                                                                    class="form-control"
-                                                                                    formControlName="PreAddressLine1"
-                                                                                    (keydown)="onEnterPreAddressLinelHandler($event)"
-                                                                                    />
-                                                                                  </div>
-                                                                                </div>
-
-                                                                                <div class="form-group row">
-                                                                                  <label class="col-md-3 col-form-label">Village/Native:</label>
-                                                                                  <div class="col-md-2">
-                                                                                    <input
-                                                                                      id="PreVillageCode"
-                                                                                      type="text"
-                                                                                      class="form-control"
-                                                                                      formControlName="PreVillageCode"
-                      (change)="
-                        onPreVillage(memberApplicationForm.value.PreVillageCode)
-                      "
-                                                                                      (keydown)="addLine($event)"
-                                                                                      />
-                                                                                    </div>
-                                                                                    <div class="col-md-6">
-                                                                                      <select
-                                                                                        class="form-control pt-0"
-                                                                                        formControlName="PreVillage"
-                      (change)="
-                        onPreVillage(memberApplicationForm.value.PreVillage)
-                      "
-                                                                                        >
-                                                                                        <option value="0">-Select-</option>
-                                                                                        @for (item of inputHelpData.VillageList; track item) {
-                                                                                          <option
-                                                                                            [value]="item.Id"
-                                                                                            >
-                                                                                            {{ item.Description }}
-                                                                                          </option>
-                                                                                        }
-                                                                                      </select>
-                                                                                    </div>
-                                                                                  </div>
-
-                                                                                  <div class="form-group row">
-                                                                                    <label class="col-md-3 col-form-label">Post Office:</label>
-                                                                                    <div class="col-md-8">
-                                                                                      <div class="form-control pt-0">
-                                                                                        {{ presentVillage.PostOfficeName }}
-                                                                                      </div>
-                                                                                    </div>
-                                                                                  </div>
-
-                                                                                  <div class="form-group row">
-                                                                                    <label class="col-md-3 col-form-label">Division:</label>
-                                                                                    <div class="col-md-8">
-                                                                                      <div class="form-control pt-0">
-                                                                                        {{ presentVillage.DivisionName }}
-                                                                                      </div>
-                                                                                    </div>
-                                                                                  </div>
-
-                                                                                  <div class="form-group row">
-                                                                                    <label class="col-md-3 col-form-label">District:</label>
-                                                                                    <div class="col-md-3">
-                                                                                      <div class="form-control pt-0">
-                                                                                        {{ presentVillage.DistrictName }}
-                                                                                      </div>
-                                                                                    </div>
-                                                                                    <label class="col-md-2 col-form-label">Telephone:</label>
-                                                                                    <div class="col-md-3">
-                                                                                      <input
-                                                                                        id="PreTelephone"
-                                                                                        type="text"
-                                                                                        class="form-control"
-                                                                                        formControlName="PreTelephone"
-                                                                                        (keypress)="keyPress($event)"
-                                                                                        (keydown)="onEnterPreTelephoneHandler($event)"
-                                                                                        />
-                                                                                      </div>
-                                                                                    </div>
-
-                                                                                    <div class="form-group row">
-                                                                                      <label class="col-md-3 col-form-label">Upazila:</label>
-                                                                                      <div class="col-md-3">
-                                                                                        <div class="form-control pt-0">
-                                                                                          {{ presentVillage.UpzilaName }}
-                                                                                        </div>
-                                                                                      </div>
-                                                                                      <label class="col-md-2 col-form-label"
-                                                                                        >Mobile No: <span class="text-danger">*</span></label
-                                                                                        >
-                                                                                        <div class="col-md-3">
-                                                                                          <input
-                                                                                            id="PreMobile"
-                                                                                            type="text"
-                                                                                            class="form-control"
-                                                                                            formControlName="PreMobile"
-                                                                                            (keypress)="keyPress($event)"
-                                                                                            (focusout)="validation()"
-                                                                                            maxlength="11"
-                                                                                            (keydown)="onEnterPreMobileHandler($event)"
-                                                                                            appOnlyNumber
-                                                                                            />
-                                                                                          </div>
-                                                                                        </div>
-
-                                                                                        <div class="form-group row">
-                                                                                          <label class="col-md-3 col-form-label">Thana:</label>
-                                                                                          <div class="col-md-3">
-                                                                                            <div class="form-control pt-0">
-                                                                                              {{ presentVillage.ThanaName }}
-                                                                                            </div>
-                                                                                          </div>
-                                                                                          <label class="col-md-2 col-form-label">Email:</label>
-                                                                                          <div class="col-md-3">
-                                                                                            <input
-                                                                                              id="PreEmail"
-                                                                                              type="text"
-                                                                                              class="form-control"
-                                                                                              formControlName="PreEmail"
-                                                                                              (keydown)="emailHandler($event)"
-                                                                                              />
-                                                                                            </div>
-                                                                                          </div>
-                                                                                        </div>
-                                                                                        <!-- Right Side start -->
-                                                                                        <div class="col-md-6">
-                                                                                          <p class="text-danger">Bangla Address : -</p>
-                                                                                          <div class="form-group row">
-                                                                                            <label class="col-md-3 col-form-label">Village/Native:</label>
-                                                                                            <div class="col-md-8">
-                                                                                              <div class="form-control pt-0 bijoy-text">
-                                                                                                {{ presentVillage.VillageNameBang }}
-                                                                                              </div>
-                                                                                            </div>
-                                                                                          </div>
-                                                                                          <div class="form-group row">
-                                                                                            <label class="col-md-3 col-form-label">Post Office:</label>
-                                                                                            <div class="col-md-8">
-                                                                                              <div class="form-control pt-0 bijoy-text">
-                                                                                                {{ presentVillage.PostOfficeNameBang }}
-                                                                                              </div>
-                                                                                            </div>
-                                                                                          </div>
-                                                                                          <div class="form-group row">
-                                                                                            <label class="col-md-3 col-form-label">Division:</label>
-                                                                                            <div class="col-md-8">
-                                                                                              <div class="form-control pt-0 bijoy-text">
-                                                                                                {{ presentVillage.DiviDescriptionBang }}
-                                                                                              </div>
-                                                                                            </div>
-                                                                                          </div>
-                                                                                          <div class="form-group row">
-                                                                                            <label class="col-md-3 col-form-label">District:</label>
-                                                                                            <div class="col-md-8">
-                                                                                              <div class="form-control pt-0 bijoy-text">
-                                                                                                {{ presentVillage.DistDescriptionBang }}
-                                                                                              </div>
-                                                                                            </div>
-                                                                                          </div>
-                                                                                          <div class="form-group row">
-                                                                                            <label class="col-md-3 col-form-label">Upazila:</label>
-                                                                                            <div class="col-md-8">
-                                                                                              <div class="form-control pt-0 bijoy-text">
-                                                                                                {{ presentVillage.UpzilaDescriptionBang }}
-                                                                                              </div>
-                                                                                            </div>
-                                                                                          </div>
-                                                                                          <div class="form-group row">
-                                                                                            <label class="col-md-3 col-form-label">Thana:</label>
-                                                                                            <div class="col-md-8">
-                                                                                              <div class="form-control pt-0 bijoy-text">
-                                                                                                {{ presentVillage.ThanaDescriptionBang }}
-                                                                                              </div>
-                                                                                            </div>
-                                                                                          </div>
-                                                                                        </div>
-                                                                                        <!-- Right Side End -->
-                                                                                      </div>
-                                                                                    </div>
-                                                                                    <!-- Bangla -->
-                                                                                    <div class="tab-pane" id="bangla-information">
-                                                                                      <div class="form-group row">
-                                                                                        <label class="col-md-2 col-form-label">Member Name:</label>
-                                                                                        <div class="col-md-6">
-                                                                                          <input
-                                                                                            id="MemberNameBang"
-                                                                                            type="text"
-                                                                                            class="form-control"
-                                                                                            formControlName="MemberNameBang"
-                                                                                            (keydown)="onEnterMemberNameBangHandler($event)"
-                                                                                            />
-                                                                                          </div>
-                                                                                        </div>
-
-                                                                                        <div class="form-group row">
-                                                                                          <label class="col-md-2 col-form-label">Father's Name:</label>
-                                                                                          <div class="col-md-6">
-                                                                                            <input
-                                                                                              id="MemFNameBang"
-                                                                                              type="text"
-                                                                                              class="form-control bijoy-text"
-                                                                                              formControlName="MemFNameBang"
-                                                                                              (keydown)="onEnterMemFNameBangHandler($event)"
-                                                                                              />
-                                                                                            </div>
-                                                                                          </div>
-
-                                                                                          <div class="form-group row">
-                                                                                            <label class="col-md-2 col-form-label">Monther's Name:</label>
-                                                                                            <div class="col-md-6">
-                                                                                              <input
-                                                                                                id="MemMNameBang"
-                                                                                                type="text"
-                                                                                                class="form-control bijoy-text"
-                                                                                                formControlName="MemMNameBang"
-                                                                                                (keydown)="onEnterMemMNameBangHandler($event)"
-                                                                                                />
-                                                                                              </div>
-                                                                                            </div>
-
-                                                                                            <div class="form-group row">
-                                                                                              <label class="col-md-2 col-form-label">Spouse's Name</label>
-                                                                                              <div class="col-md-6">
-                                                                                                <input
-                                                                                                  id="MemSpouseNameBang"
-                                                                                                  type="text"
-                                                                                                  class="form-control bijoy-text"
-                                                                                                  formControlName="MemSpouseNameBang"
-                                                                                                  />
-                                                                                                </div>
-                                                                                              </div>
-                                                                                            </div>
-                                                                                            <!-- bangla -->
-                                                                                            <!-- Permanent Address -->
-                                                                                            <div class="tab-pane" id="permanent-address-b1">
-                                                                                              <div class="col-md-12 row">
-                                                                                                <div class="col-md-6">
-                                                                                                  <div class="form-group row">
-                                                                                                    <label class="col-md-3 col-form-label">Address Line:</label>
-                                                                                                    <div class="col-md-8">
-                                                                                                      <input
-                                                                                                        type="text"
-                                                                                                        class="form-control"
-                                                                                                        formControlName="PerAddressLine1"
-                                                                                                        (keydown)="onEnterPerAddressLine1Handler($event)"
-                                                                                                        />
-                                                                                                      </div>
-                                                                                                    </div>
-
-                                                                                                    <div class="form-group row">
-                                                                                                      <label class="col-md-3 col-form-label">Village/Native:</label>
-                                                                                                      <div class="col-md-2">
-                                                                                                        <input
-                                                                                                          id="PerVillageCode"
-                                                                                                          type="text"
-                                                                                                          class="form-control"
-                                                                                                          formControlName="PerVillageCode"
-                      (change)="
-                        onPerVillage(memberApplicationForm.value.PerVillageCode)
-                      "
-                                                                                                          />
-                                                                                                        </div>
-                                                                                                        <div class="col-md-6">
-                                                                                                          <select
-                                                                                                            class="form-control pt-0"
-                                                                                                            formControlName="PerVillage"
-                      (change)="
-                        onPerVillage(memberApplicationForm.value.PerVillage)
-                      "
-                                                                                                            >
-                                                                                                            <option value="0">-Select-</option>
-                                                                                                            @for (item of inputHelpData.VillageList; track item) {
-                                                                                                              <option
-                                                                                                                [value]="item.Id"
-                                                                                                                >
-                                                                                                                {{ item.Description }}
-                                                                                                              </option>
-                                                                                                            }
-                                                                                                          </select>
-                                                                                                        </div>
-                                                                                                      </div>
-
-                                                                                                      <div class="form-group row">
-                                                                                                        <label class="col-md-3 col-form-label">Post Office:</label>
-                                                                                                        <div class="col-md-5">
-                                                                                                          <div class="form-control pt-0">
-                                                                                                            {{ permanentVillage.PostOfficeName }}
-                                                                                                          </div>
-                                                                                                        </div>
-                                                                                                      </div>
-
-                                                                                                      <div class="form-group row">
-                                                                                                        <label class="col-md-3 col-form-label">Division:</label>
-                                                                                                        <div class="col-md-5">
-                                                                                                          <div class="form-control pt-0">
-                                                                                                            {{ permanentVillage.DivisionName }}
-                                                                                                          </div>
-                                                                                                        </div>
-
-                                                                                                        <div class="col-md-4">
-                                                                                                          <button
-                                                                                                            type="button"
-                                                                                                            class="btn btn-danger"
-                                                                                                            (click)="FillParmanentAddress()"
-                                                                                                            >
-                                                                                                            Same as Present Address
-                                                                                                          </button>
-                                                                                                        </div>
-                                                                                                      </div>
-
-                                                                                                      <div class="form-group row">
-                                                                                                        <label class="col-md-3 col-form-label">District:</label>
-                                                                                                        <div class="col-md-5">
-                                                                                                          <div class="form-control pt-0">
-                                                                                                            {{ permanentVillage.DistrictName }}
-                                                                                                          </div>
-                                                                                                        </div>
-                                                                                                      </div>
-
-                                                                                                      <div class="form-group row">
-                                                                                                        <label class="col-md-3 col-form-label">Upazila:</label>
-                                                                                                        <div class="col-md-5">
-                                                                                                          <div class="form-control pt-0">
-                                                                                                            {{ permanentVillage.UpzilaName }}
-                                                                                                          </div>
-                                                                                                        </div>
-                                                                                                      </div>
-
-                                                                                                      <div class="form-group row">
-                                                                                                        <label class="col-md-3 col-form-label">Thana:</label>
-                                                                                                        <div class="col-md-5">
-                                                                                                          <div class="form-control pt-0">
-                                                                                                            {{ permanentVillage.ThanaName }}
-                                                                                                          </div>
-                                                                                                        </div>
-                                                                                                      </div>
-                                                                                                    </div>
-
-                                                                                                    <!-- right side start -->
-                                                                                                    <div class="col-md-6">
-                                                                                                      <p class="text-danger">Bangla Address : -</p>
-                                                                                                      <div class="form-group row">
-                                                                                                        <label class="col-md-3 col-form-label">Village/Native:</label>
-                                                                                                        <div class="col-md-8">
-                                                                                                          <div class="form-control pt-0 bijoy-text">
-                                                                                                            {{ permanentVillage.VillageNameBang }}
-                                                                                                          </div>
-                                                                                                        </div>
-                                                                                                      </div>
-                                                                                                      <div class="form-group row">
-                                                                                                        <label class="col-md-3 col-form-label">Post Office:</label>
-                                                                                                        <div class="col-md-8">
-                                                                                                          <div class="form-control pt-0 bijoy-text">
-                                                                                                            {{ permanentVillage.PostOfficeNameBang }}
-                                                                                                          </div>
-                                                                                                        </div>
-                                                                                                      </div>
-                                                                                                      <div class="form-group row">
-                                                                                                        <label class="col-md-3 col-form-label">Division:</label>
-                                                                                                        <div class="col-md-8">
-                                                                                                          <div class="form-control pt-0 bijoy-text">
-                                                                                                            {{ permanentVillage.DiviDescriptionBang }}
-                                                                                                          </div>
-                                                                                                        </div>
-                                                                                                      </div>
-
-                                                                                                      <div class="form-group row">
-                                                                                                        <label class="col-md-3 col-form-label">District:</label>
-                                                                                                        <div class="col-md-8">
-                                                                                                          <div class="form-control pt-0 bijoy-text">
-                                                                                                            {{ permanentVillage.DistDescriptionBang }}
-                                                                                                          </div>
-                                                                                                        </div>
-                                                                                                      </div>
-                                                                                                      <div class="form-group row">
-                                                                                                        <label class="col-md-3 col-form-label">Upazila:</label>
-                                                                                                        <div class="col-md-8">
-                                                                                                          <div class="form-control pt-0 bijoy-text">
-                                                                                                            {{ permanentVillage.UpzilaDescriptionBang }}
-                                                                                                          </div>
-                                                                                                        </div>
-                                                                                                      </div>
-                                                                                                      <div class="form-group row">
-                                                                                                        <label class="col-md-3 col-form-label">Thana:</label>
-                                                                                                        <div class="col-md-8">
-                                                                                                          <div class="form-control pt-0 bijoy-text">
-                                                                                                            {{ permanentVillage.ThanaDescriptionBang }}
-                                                                                                          </div>
-                                                                                                        </div>
-                                                                                                      </div>
-                                                                                                    </div>
-                                                                                                    <!-- right side end -->
-                                                                                                  </div>
-                                                                                                </div>
-                                                                                                <!-- hello -->
-                                                                                                <div class="tab-pane" id="other-information-b1">
-                                                                                                  <div class="row">
-                                                                                                    <div class="col-xl-4">
-                                                                                                      <!-- <div class="form-group row">
-                                                                                                      <label class="col-md-5 col-form-label">National Id No:</label>
-                                                                                                      <div class="col-md-7">
-                                                                                                        <input id="NationalIdNo" type="text" class="form-control" formControlName="NationalIdNo"
-                                                                                                          (keydown)="onEnterIDNoHandler($event)" />
-                                                                                                        </div>
-                                                                                                      </div> -->
-
-                                                                                                      <div class="form-group row">
-                                                                                                        <label class="col-md-5 col-form-label">Passport No:</label>
-                                                                                                        <div class="col-md-7">
-                                                                                                          <input
-                                                                                                            id="PassportNo"
-                                                                                                            type="text"
-                                                                                                            class="form-control"
-                                                                                                            formControlName="PassportNo"
-                                                                                                            (keydown)="onEnterPassHandler($event)"
-                                                                                                            />
-                                                                                                          </div>
-                                                                                                        </div>
-
-                                                                                                        <div class="form-group row">
-                                                                                                          <label class="col-md-5 col-form-label"
-                                                                                                            >Passport Issue Place:</label
-                                                                                                            >
-                                                                                                            <div class="col-md-7">
-                                                                                                              <input
-                                                                                                                id="PassportIssuePlace"
-                                                                                                                type="text"
-                                                                                                                class="form-control"
-                                                                                                                formControlName="PassportIssuePlace"
-                                                                                                                (keydown)="onEnterPassIssPHandler($event)"
-                                                                                                                />
-                                                                                                              </div>
-                                                                                                            </div>
-
-                                                                                                            <div class="form-group row">
-                                                                                                              <label class="col-md-5 col-form-label">TIN:</label>
-                                                                                                              <div class="col-md-7">
-                                                                                                                <input
-                                                                                                                  id="TIN"
-                                                                                                                  type="text"
-                                                                                                                  class="form-control"
-                                                                                                                  formControlName="TIN"
-                                                                                                                  (keydown)="onEnterTINHandler($event)"
-                                                                                                                  />
-                                                                                                                </div>
-                                                                                                              </div>
-
-                                                                                                              <div class="form-group row">
-                                                                                                                <label class="col-md-5 col-form-label">Blood Group:</label>
-                                                                                                                <div class="col-md-7">
-                                                                                                                  <select
-                                                                                                                    id="MemBloodGroup"
-                                                                                                                    class="form-control pt-0"
-                                                                                                                    formControlName="MemBloodGroup"
-                                                                                                                    (change)="onBloodChange()"
-                                                                                                                    (keydown)="onBloodGroupChange($event)"
-                                                                                                                    >
-                                                                                                                    <option value="0">-Select-</option>
-                                                                                                                    @for (item of inputHelpData.BloodGroup; track item) {
-                                                                                                                      <option
-                                                                                                                        [value]="item.Id"
-                                                                                                                        >
-                                                                                                                        {{ item.Description }}
-                                                                                                                      </option>
-                                                                                                                    }
-                                                                                                                  </select>
-                                                                                                                </div>
-                                                                                                              </div>
-                                                                                                            </div>
-                                                                                                            <div class="col-xl-4">
-                                                                                                              <div class="form-group row">
-                                                                                                                <label class="col-md-5 col-form-label"
-                                                                                                                  >ID Card Issue Date:</label
-                                                                                                                  >
-                                                                                                                  <div class="col-md-7">
-                                                                                                                    <input
-                                                                                                                      id="dateFormat"
-                                                                                                                      type="text"
-                                                                                                                      placeholder="DD/MM/YYYY"
-                                                                                                                      class="form-control"
-                                                                                                                      bsDatepicker
-                                                                                                                      formControlName="IDIssueDt"
-                                                                                                                      autocomplete="off"
-                                                                                                                      [bsConfig]="{ dateInputFormat: 'DD/MM/YYYY' }"
-                                                                                                                      />
-                                                                                                                    </div>
-                                                                                                                  </div>
-
-                                                                                                                  <div class="form-group row">
-                                                                                                                    <label class="col-md-5 col-form-label"
-                                                                                                                      >Passport Issue Date:</label
-                                                                                                                      >
-                                                                                                                      <div class="col-md-7">
-                                                                                                                        <input
-                                                                                                                          id="dateFormatP"
-                                                                                                                          type="text"
-                                                                                                                          placeholder="DD/MM/YYYY"
-                                                                                                                          class="form-control"
-                                                                                                                          bsDatepicker
-                                                                                                                          formControlName="PassportIssueDate"
-                                                                                                                          autocomplete="off"
-                                                                                                                          [bsConfig]="{ dateInputFormat: 'DD/MM/YYYY' }"
-                                                                                                                          (ngModelChange)="dateChecker($event)"
-                                                                                                                          />
-                                                                                                                        </div>
-                                                                                                                      </div>
-
-                                                                                                                      <div class="form-group row">
-                                                                                                                        <label class="col-md-5 col-form-label"
-                                                                                                                          >Passport Exp.Date:</label
-                                                                                                                          >
-                                                                                                                          <div class="col-md-7">
-                                                                                                                            <input
-                                                                                                                              id="dateFormat"
-                                                                                                                              type="text"
-                                                                                                                              placeholder="DD/MM/YYYY"
-                                                                                                                              class="form-control"
-                                                                                                                              bsDatepicker
-                                                                                                                              formControlName="PassportExpiryDate"
-                                                                                                                              autocomplete="off"
-                                                                                                                              [bsConfig]="{ dateInputFormat: 'DD/MM/YYYY' }"
-                                                                                                                              disabled
-                                                                                                                              />
-                                                                                                                            </div>
-                                                                                                                          </div>
-
-                                                                                                                          <div class="form-group row">
-                                                                                                                            <label class="col-md-5 col-form-label"
-                                                                                                                              >Last Tax Pay Date:</label
-                                                                                                                              >
-                                                                                                                              <div class="col-md-7">
-                                                                                                                                <input
-                                                                                                                                  id="dateFormatLT"
-                                                                                                                                  type="text"
-                                                                                                                                  placeholder="DD/MM/YYYY"
-                                                                                                                                  class="form-control"
-                                                                                                                                  bsDatepicker
-                                                                                                                                  formControlName="LastTaxPayDate"
-                                                                                                                                  autocomplete="off"
-                                                                                                                                  [bsConfig]="{ dateInputFormat: 'DD/MM/YYYY' }"
-                                                                                                                                  (ngModelChange)="onTaxDateChange()"
-                                                                                                                                  />
-                                                                                                                                </div>
-                                                                                                                              </div>
-
-                                                                                                                              <div class="form-group row">
-                                                                                                                                <label class="col-md-5 col-form-label">
-                                                                                                                                  Date of Anniversary:</label
-                                                                                                                                  >
-                                                                                                                                  <div class="col-md-7">
-                                                                                                                                    <input
-                                                                                                                                      id="dateFormatDOA"
-                                                                                                                                      type="text"
-                                                                                                                                      placeholder="DD/MM/YYYY"
-                                                                                                                                      class="form-control"
-                                                                                                                                      bsDatepicker
-                                                                                                                                      formControlName="MemAnniversaryDate"
-                                                                                                                                      autocomplete="off"
-                                                                                                                                      [bsConfig]="{ dateInputFormat: 'DD/MM/YYYY' }"
-                                                                                                                                      (ngModelChange)="onAnniversaryDateChange()"
-                                                                                                                                      />
-                                                                                                                                    </div>
-                                                                                                                                  </div>
-                                                                                                                                </div>
-                                                                                                                                <div class="col-xl-4">
-                                                                                                                                  <div class="form-group row">
-                                                                                                                                    <label class="col-md-5 col-form-label">Employer:</label>
-                                                                                                                                    <div class="col-md-7">
-                                                                                                                                      <input
-                                                                                                                                        id="EmployerName"
-                                                                                                                                        type="text"
-                                                                                                                                        class="form-control"
-                                                                                                                                        formControlName="EmployerName"
-                                                                                                                                        (keydown)="onEnterEmpHandler($event)"
-                                                                                                                                        />
-                                                                                                                                      </div>
-                                                                                                                                    </div>
-
-                                                                                                                                    <div class="form-group row">
-                                                                                                                                      <label class="col-md-5 col-form-label">Address:</label>
-                                                                                                                                      <div class="col-md-7">
-                                                                                                                                        <input
-                                                                                                                                          id="EmployerAddress"
-                                                                                                                                          type="text"
-                                                                                                                                          class="form-control"
-                                                                                                                                          formControlName="EmployerAddress"
-                                                                                                                                          (keydown)="onEnterEmpAddHandler($event)"
-                                                                                                                                          />
-                                                                                                                                        </div>
-                                                                                                                                      </div>
-
-                                                                                                                                      <div class="form-group row">
-                                                                                                                                        <label class="col-md-5 col-form-label">Occupation:</label>
-                                                                                                                                        <div class="col-md-7">
-                                                                                                                                          <select
-                                                                                                                                            id="Occupation"
-                                                                                                                                            class="form-control pt-0"
-                                                                                                                                            formControlName="Occupation"
-                                                                                                                                            (change)="OnOccupation()"
-                                                                                                                                            >
-                                                                                                                                            @for (item of inputHelpData.Occupation; track item) {
-                                                                                                                                              <option
-                                                                                                                                                [value]="item.Id"
-                                                                                                                                                >
-                                                                                                                                                {{ item.Description }}
-                                                                                                                                              </option>
-                                                                                                                                            }
-                                                                                                                                          </select>
-                                                                                                                                        </div>
-                                                                                                                                      </div>
-
-                                                                                                                                      <div class="form-group row">
-                                                                                                                                        <label class="col-md-5 col-form-label">Nationality:</label>
-                                                                                                                                        <div class="col-md-7">
-                                                                                                                                          <select
-                                                                                                                                            id="Nationality"
-                                                                                                                                            class="form-control pt-0"
-                                                                                                                                            formControlName="Nationality"
-                                                                                                                                            (change)="onNationalityChange()"
-                                                                                                                                            >
-                                                                                                                                            @for (item of inputHelpData.Nationality; track item) {
-                                                                                                                                              <option
-                                                                                                                                                [value]="item.Id"
-                                                                                                                                                >
-                                                                                                                                                {{ item.Description }}
-                                                                                                                                              </option>
-                                                                                                                                            }
-                                                                                                                                          </select>
-                                                                                                                                        </div>
-                                                                                                                                      </div>
-
-                                                                                                                                      <div class="form-group row">
-                                                                                                                                        <label class="col-md-5 col-form-label"
-                                                                                                                                          >Educational Qualification:</label
-                                                                                                                                          >
-                                                                                                                                          <div class="col-md-7">
-                                                                                                                                            <input
-                                                                                                                                              id="MemEduQualification"
-                                                                                                                                              type="text"
-                                                                                                                                              class="form-control"
-                                                                                                                                              formControlName="MemEduQualification"
-                                                                                                                                              />
-                                                                                                                                            </div>
-                                                                                                                                          </div>
-                                                                                                                                        </div>
-                                                                                                                                      </div>
-                                                                                                                                    </div>
-                                                                                                                                    <div class="tab-pane" id="relation-information-b1">
-                                                                                                                                      <div class="form-group row">
-                                                                                                                                        <label class="col-md-2 col-form-label">Relation Member No.:</label>
-                                                                                                                                        <div class="col-md-6">
-                                                                                                                                          <input
-                                                                                                                                            type="text"
-                                                                                                                                            class="form-control"
-                                                                                                                                            formControlName="RelationMemberNo"
-                                                                                                                                            (focusout)="getMemInformation()"
-                                                                                                                                            />
-                                                                                                                                          </div>
-                                                                                                                                          @for (item of memInfoList; track item) {
-                                                                                                                                            <label>{{ item.MemName }}</label>
-                                                                                                                                          }
-                                                                                                                                          <!-- <label *ngFor="let item of memInfoList">{{ item.MemType }}</label> -->
-                                                                                                                                        </div>
-
-
-                                                                                                                                        <div class="form-group row">
-                                                                                                                                          <label class="col-md-2 col-form-label">Relation :</label>
-                                                                                                                                          <div class="col-md-4">
-                                                                                                                                            <select class="form-control pt-0" formControlName="MemRelationType">
-                                                                                                                                              <option value="0">-Select-</option>
-                                                                                                                                              @for (item of relationInfo; track item) {
-                                                                                                                                                <option [value]="item.Id">{{item.Description}}
-                                                                                                                                                </option>
-                                                                                                                                              }
-                                                                                                                                            </select>
-                                                                                                                                          </div>
-                                                                                                                                          <button (click)="viewTable()">View Relation</button>
-                                                                                                                                        </div>
-
-
-                                                                                                                                      </div>
-                                                                                                                                    </div>
-
-                                                                                                                                    <!-- hello -->
-                                                                                                                                  </div>
-                                                                                                                                  @if (allInfo.length != 0 && tabularData) {
-                                                                                                                                    <div class="mx-auto mt-1 mt-5 col-md-12 set-height">
-                                                                                                                                      <table id="Data">
-                                                                                                                                        <tr>
-                                                                                                                                          <th>Member No.</th>
-                                                                                                                                          <th>Member Name</th>
-                                                                                                                                          <th>Relation</th>
-                                                                                                                                          <th>Open Date	</th>
-                                                                                                                                          <th>DOB</th>
-                                                                                                                                          <th>Anniversary</th>
-                                                                                                                                          <th>Mobile #</th>
-                                                                                                                                          <th>NID #</th>
-                                                                                                                                        </tr>
-                                                                                                                                        @for (item of allInfo; track item) {
-                                                                                                                                          <tr>
-                                                                                                                                            <td>{{item.MemNo}}</td>
-                                                                                                                                            <td>{{item.MemName}}</td>
-                                                                                                                                            <td >{{item.Relation}}</td>
-                                                                                                                                            <td>{{item.MemOpenDate}}</td>
-                                                                                                                                            <td >{{item.MemDOB}}</td>
-                                                                                                                                            <td>
-                                                                                                                                            {{item.MemAnniversaryDate}}</td>
-                                                                                                                                            <td >{{item.MemPreMobile}}</td>
-                                                                                                                                            <td>{{item.MemNationalId}}</td>
-                                                                                                                                          </tr>
-                                                                                                                                        }
-                                                                                                                                      </table>
-                                                                                                                                    </div>
-                                                                                                                                  }
-
-                                                                                                                                  <div class="form-group row">
-                                                                                                                                    <div class="col-md-8"></div>
-                                                                                                                                    <div class="col-md-12 mx-auto text-center">
-                                                                                                                                      <button type="button" class="btn btn-success" id="submitBtn" (click)="onCreate()">
-                                                                                                                                        Submit
-                                                                                                                                      </button>
-                                                                                                                                    </div>
-                                                                                                                                  </div>
-                                                                                                                                  @if (toogle) {
-                                                                                                                                    <div class="col-md-3 modal_toogle">
-                                                                                                                                      <p class="text-center pt-4 pb-2">Your Passport Expired Year Limit?</p>
-                                                                                                                                      <div class="ml-5">
-                                                                                                                                        <input
-                                                                                                                                          type="radio"
-                                                                                                                                          id="f_years"
-                                                                                                                                          name="limit"
-                                                                                                                                          value="5"
-                                                                                                                                          (click)="dateChecker($event)"
-                                                                                                                                          />
-                                                                                                                                          <label for="f_years"> 5 Years </label><br />
-                                                                                                                                          <input
-                                                                                                                                            type="radio"
-                                                                                                                                            id="t_years"
-                                                                                                                                            name="limit"
-                                                                                                                                            value="10"
-                                                                                                                                            (click)="dateChecker($event)"
-                                                                                                                                            />
-                                                                                                                                            <label for="t_years">10 Years </label><br />
-                                                                                                                                          </div>
-                                                                                                                                        </div>
-                                                                                                                                      }
-                                                                                                                                    </div>
-                                                                                                                                  </form>
-                                                                                                                                </app-main-wrapper>
+    @if (toogle) {
+      <div class="om-popup" role="dialog" aria-label="Passport expiry">
+        <p class="om-popup__title">Your Passport Expired Year Limit?</p>
+        <div class="om-popup__choices">
+          <label for="f_years"><input type="radio" id="f_years" name="limit" value="5" (click)="dateChecker($event)" /> 5 Years</label>
+          <label for="t_years"><input type="radio" id="t_years" name="limit" value="10" (click)="dateChecker($event)" /> 10 Years</label>
+        </div>
+      </div>
+    }
+  </form>
+</app-main-wrapper>

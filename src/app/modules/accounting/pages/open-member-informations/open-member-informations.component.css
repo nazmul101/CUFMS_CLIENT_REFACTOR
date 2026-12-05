@@ -1,40 +1,279 @@
-.card-body {
-  padding-top: 2px !important;
-  padding-bottom: 0px !important;
-}
-.card {
-  border: none !important;
-}
-.btn {
-  padding: 6px 40px !important;
-  /* background: #0069aa; */
-  color: #fff;
+/* Open Member Information, REFACTOR restyle (docs/design/project/MemberCreation.dc.html). Page-only styles. */
+
+.om-page {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 16px 6px 20px;
 }
 
-.btn:focus {
-  outline: none !important;
-  box-shadow: none !important;
+.om-top {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+}
+.om-top .cu-page-title {
+  margin: 2px 0 0;
+}
+.om-chip {
+  background: var(--cu-surface);
+  border: 1px solid var(--cu-border);
+  border-radius: 8px;
+  padding: 3px 10px;
+  line-height: 1.2;
+  min-width: 120px;
+  min-height: 36px;
+}
+.om-chip small {
+  display: block;
+  font-size: 10px;
+  color: var(--cu-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
 }
 
-.title {
-  margin: 0 !important;
+.om-cols {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 300px;
+  gap: 14px;
+  align-items: start;
 }
-.modal_toogle {
-  background: #dfdfe4;
-  height: 160px;
-  position: absolute;
-  bottom: 70%;
-  left: 41%;
-  animation: zoom-in-zoom-out 1s ease;
+.om-main {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
 }
-@keyframes zoom-in-zoom-out {
-  0% {
-    transform: scale(1, 1);
-  }
-  50% {
-    transform: scale(1.5, 1.5);
-  }
-  100% {
-    transform: scale(1, 1);
-  }
+.om-hint {
+  font-size: 12px;
+}
+
+/* 12-column field grid */
+.om-grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 10px 14px;
+  align-items: start;
+}
+.om-s2 { grid-column: span 2; }
+.om-s3 { grid-column: span 3; }
+.om-s4 { grid-column: span 4; }
+.om-s6 { grid-column: span 6; }
+.om-s7 { grid-column: span 7; }
+.om-s8 { grid-column: span 8; }
+.om-s12 { grid-column: span 12; }
+.om-s4.om-row-start { grid-column: 1 / span 4; }
+.om-grid .cu-field { min-width: 0; }
+
+.om-name {
+  font-size: 12px;
+  color: var(--cu-success);
+  font-weight: 500;
+}
+.om-name:empty { display: none; }
+
+/* read-only values shown as grey boxes (Post Office, Division ...) */
+.om-ro {
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.om-ro.bijoy-text {
+  font-size: 16px;
+}
+
+.om-sec {
+  grid-column: span 12;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--cu-danger);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  padding-top: 8px;
+  border-top: 1px solid var(--cu-divider);
+}
+.om-same {
+  display: flex;
+  align-items: flex-end;
+  align-self: end;
+}
+
+/* tabs */
+.om-tabs {
+  display: flex;
+  gap: 2px;
+  border-bottom: 1px solid var(--cu-divider);
+  padding: 0 12px;
+  overflow-x: auto;
+}
+.om-tab {
+  appearance: none;
+  background: none;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  padding: 10px 14px;
+  font: 500 13px var(--cu-font-sans);
+  color: var(--cu-muted);
+  cursor: pointer;
+  white-space: nowrap;
+}
+.om-tab:hover { color: var(--cu-text); }
+.om-tab--on {
+  color: var(--cu-primary);
+  border-bottom-color: var(--cu-primary);
+  font-weight: 600;
+}
+.om-tab:focus-visible {
+  outline: 3px solid var(--cu-focus-ring);
+  outline-offset: -3px;
+}
+[hidden] { display: none !important; }
+
+.om-other {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+.om-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.om-relations {
+  margin-top: 14px;
+  max-height: 300px;
+  overflow: auto;
+}
+
+.om-foot {
+  padding: 12px 16px;
+  border-top: 1px solid var(--cu-divider);
+}
+
+/* new: photo / signature / card panel */
+.om-images {
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  position: sticky;
+  top: 12px;
+}
+.om-images__head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.om-images__head b { font-size: 14px; }
+.om-new {
+  font-size: 10.5px;
+  font-weight: 700;
+  border-radius: 999px;
+  padding: 2px 8px;
+  background: var(--cu-warning-soft);
+  color: var(--cu-warning);
+}
+.om-drop {
+  border: 1.5px dashed var(--cu-dashed);
+  border-radius: 8px;
+  background: var(--cu-readonly);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  color: var(--cu-muted);
+  font-size: 12px;
+  text-align: center;
+  cursor: pointer;
+  overflow: hidden;
+}
+.om-drop--photo { height: 170px; color: var(--cu-primary); }
+.om-drop--photo span { color: var(--cu-muted); }
+.om-drop--sig { height: 70px; }
+.om-drop--card { height: 90px; }
+.om-drop--over {
+  border-color: var(--cu-primary);
+  background: var(--cu-primary-soft);
+}
+.om-drop--filled {
+  border-style: solid;
+  background: var(--cu-surface);
+}
+.om-drop img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+}
+.om-file {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 11.5px;
+  color: var(--cu-muted);
+  margin-top: -4px;
+}
+.om-file__name {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.om-link {
+  background: none;
+  border: 0;
+  padding: 0;
+  color: var(--cu-danger);
+  font: 600 11.5px var(--cu-font-sans);
+  cursor: pointer;
+}
+.om-error {
+  font-size: 11.5px;
+  color: var(--cu-danger);
+  margin-top: -4px;
+}
+.om-note {
+  font-size: 11.5px;
+  line-height: 1.5;
+  font-family: var(--cu-font-bangla);
+}
+
+/* passport expiry pop-up (same question and choices as before) */
+.om-popup {
+  position: fixed;
+  top: 40%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 1050;
+  min-width: 280px;
+  background: var(--cu-surface);
+  border: 1px solid var(--cu-border);
+  border-radius: 10px;
+  box-shadow: var(--cu-shadow-pop);
+  padding: 16px 20px;
+}
+.om-popup__title {
+  margin: 0 0 10px;
+  font-weight: 600;
+  text-align: center;
+}
+.om-popup__choices {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding-left: 30px;
+}
+.om-popup__choices label {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  margin: 0;
+}
+
+@media (max-width: 1100px) {
+  .om-cols { grid-template-columns: minmax(0, 1fr); }
+  .om-images { position: static; }
 }
