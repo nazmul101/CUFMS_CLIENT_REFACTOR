@@ -12,8 +12,9 @@
 @import "tailwindcss/utilities.css" prefix(tw);
 @source "./app";
 
-/* CUFMS design tokens */
+/* CUFMS design tokens, shared building blocks and the app shell */
 @import "./styles/cufms-tokens.css";
+@import "./styles/cufms-components.css";
 
 /* Design tokens as Tailwind theme values: tw:bg-primary, tw:text-muted, tw:font-mono, tw:rounded-field ... */
 @theme inline {

@@ -1,0 +1,426 @@
+/*
+ * CUFMS shared building blocks (Phase 1.2), from docs/design/project/Components.dc.html.
+ *
+ * Styling only: put these classes on the elements a template already has. They never
+ * change formControlName, (keydown) / Enter handlers, ids, labels or element order, so a
+ * page can be restyled without changing its behaviour.
+ *
+ *   Button ............ <button class="cu-btn cu-btn--primary">Submit</button>  (--danger, plain = secondary)
+ *   Field ............. <div class="cu-field"><label class="cu-label">Member No. <span class="cu-req">*</span></label>
+ *                         <input class="cu-input cu-mono" formControlName="MemberNo" (keydown)="..."></div>
+ *   Code + list ....... <div class="cu-codelist"><input class="cu-input cu-mono" ...><select class="cu-input cu-select" ...></select></div>
+ *   Read-only field ... <input class="cu-input" formControlName="MemberName" disabled>  (or [readonly]; both get the grey look)
+ *   Check text ........ <span class="cu-check">&#10003; Test Member 07</span>
+ *   Table ............. <table class="cu-table"> ... <td class="cu-num">500.00</td> ... <tr class="cu-selected">
+ *   Badge ............. <span class="cu-badge cu-badge--ok">Active</span>  (--warn, --bad, --info)
+ *   Card .............. <div class="cu-card"><div class="cu-card__head"><b>Title</b></div><div class="cu-card__body">..</div></div>
+ *   Tabs .............. <div class="cu-tabs"><a class="cu-tab cu-tab--on">Personal</a>...</div>
+ *   Inline message .... <div class="cu-msg cu-msg--ok">Data saved successfully.</div>  (--bad)
+ *   Yes / No pop-up ... <div class="cu-confirm"><b class="cu-confirm__title">Voucher Already Exist</b>
+ *                         <span class="cu-confirm__text">Wish to Edit Voucher Information ?</span>
+ *                         <div class="cu-confirm__actions"><button class="cu-btn cu-btn--primary">Yes</button>
+ *                         <button class="cu-btn cu-btn--danger">No</button></div></div>
+ *   Loading box ....... <div class="cu-loading"><span class="cu-spin"></span>Restoring database… please don't click again.</div>
+ *
+ * Toasts (ngx-toastr) and the global loading overlay (ngx-spinner) are themed globally below;
+ * nothing has to change in the templates for those.
+ *
+ * Note for page sessions: remove Bootstrap's "form-control" when adding "cu-input"; src/styles.css
+ * forces .form-control height with !important.
+ */
+
+.cu-ui {
+  font-family: var(--cu-font-sans);
+  font-size: var(--cu-fs-body);
+  color: var(--cu-text);
+}
+
+.cu-bn,
+.cu-ui :lang(bn) {
+  font-family: var(--cu-font-bangla);
+}
+
+.cu-mono {
+  font-family: var(--cu-font-mono);
+  font-weight: 500;
+}
+
+.cu-muted {
+  color: var(--cu-muted);
+}
+
+/* ---------- Buttons ---------- */
+.cu-btn {
+  font: 600 13px var(--cu-font-sans);
+  height: var(--cu-button-h);
+  padding: 0 16px;
+  border-radius: var(--cu-radius-button);
+  border: 1px solid var(--cu-border);
+  background: var(--cu-surface);
+  color: var(--cu-text);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  cursor: pointer;
+  line-height: 1;
+  white-space: nowrap;
+  text-decoration: none;
+}
+.cu-btn:hover {
+  background: var(--cu-readonly);
+  color: var(--cu-text);
+}
+.cu-btn:focus-visible {
+  outline: 3px solid var(--cu-focus-ring);
+  outline-offset: 0;
+  border-color: var(--cu-primary);
+}
+.cu-btn--primary {
+  background: var(--cu-primary);
+  border-color: var(--cu-primary);
+  color: #fff;
+}
+.cu-btn--primary:hover {
+  background: var(--cu-primary-dark);
+  border-color: var(--cu-primary-dark);
+  color: #fff;
+}
+.cu-btn--danger {
+  background: var(--cu-surface);
+  border-color: var(--cu-danger-border);
+  color: var(--cu-danger);
+}
+.cu-btn--danger:hover {
+  background: var(--cu-danger-soft);
+  color: var(--cu-danger);
+}
+.cu-btn:disabled,
+.cu-btn[aria-disabled='true'] {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+.cu-btn .cu-kbd {
+  border: 0;
+  background: none;
+  padding: 0;
+  color: inherit;
+  opacity: 0.75;
+}
+.cu-actions {
+  display: flex;
+  gap: 8px;
+  justify-content: flex-end;
+}
+
+.cu-kbd {
+  font: 500 11px var(--cu-font-mono);
+  border: 1px solid var(--cu-border);
+  border-radius: 4px;
+  padding: 1px 5px;
+  background: var(--cu-surface);
+  color: var(--cu-muted);
+}
+
+/* ---------- Fields ---------- */
+.cu-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+.cu-label,
+.cu-field > label {
+  font-family: var(--cu-font-sans);
+  font-size: var(--cu-fs-label);
+  font-weight: 500;
+  color: var(--cu-muted);
+  margin: 0;
+}
+.cu-req {
+  color: var(--cu-danger);
+}
+
+.cu-input {
+  font: 13px var(--cu-font-sans);
+  height: var(--cu-field-h);
+  box-sizing: border-box;
+  padding: 0 10px;
+  border: 1px solid var(--cu-border);
+  border-radius: var(--cu-radius-field);
+  background: var(--cu-surface);
+  color: var(--cu-text);
+  width: 100%;
+  min-width: 0;
+}
+textarea.cu-input {
+  height: auto;
+  min-height: var(--cu-field-h);
+  padding: 7px 10px;
+}
+.cu-input.cu-mono {
+  font-family: var(--cu-font-mono);
+  font-weight: 500;
+}
+.cu-input.cu-bn {
+  font-family: var(--cu-font-bangla);
+  font-size: 14px;
+}
+.cu-input:focus {
+  border-color: var(--cu-primary);
+  outline: 3px solid var(--cu-focus-ring);
+  outline-offset: 0;
+}
+/* Read-only: grey = cannot be typed in, as in the original app (pairs with the F1 fix). */
+.cu-input[readonly],
+.cu-input:disabled,
+.cu-input.cu-ro {
+  background: var(--cu-readonly);
+  color: var(--cu-text);
+  opacity: 1;
+  cursor: default;
+}
+.cu-select,
+select.cu-input {
+  appearance: none;
+  -webkit-appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12'%3E%3Cpath d='m3 4.5 3 3 3-3' stroke='%235f6b7c' stroke-width='1.5' fill='none'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 8px center;
+  padding-right: 26px;
+}
+/* Code + list: short code box next to the list it selects from */
+.cu-codelist {
+  display: grid;
+  grid-template-columns: 72px minmax(0, 1fr);
+  gap: 6px;
+}
+.cu-check {
+  color: var(--cu-success);
+  font-weight: 600;
+  font-size: 13px;
+}
+
+/* ---------- Table ---------- */
+.cu-table {
+  border-collapse: collapse;
+  width: 100%;
+  font-family: var(--cu-font-sans);
+  font-size: 13px;
+  color: var(--cu-text);
+  background: var(--cu-surface);
+}
+.cu-table th {
+  background: var(--cu-readonly);
+  color: var(--cu-muted);
+  font-size: 11px;
+  text-align: left;
+  font-weight: 600;
+  padding: 7px 12px;
+  border: 0;
+}
+.cu-table td {
+  padding: 7px 12px;
+  border: 0;
+  border-top: 1px solid var(--cu-divider);
+}
+.cu-table .cu-num,
+.cu-table th.cu-num {
+  text-align: right;
+}
+.cu-table td.cu-num {
+  font-family: var(--cu-font-mono);
+  font-weight: 500;
+}
+.cu-table tr.cu-selected > td {
+  background: var(--cu-primary-soft);
+}
+.cu-table .cu-neg {
+  color: var(--cu-danger);
+}
+.cu-table--framed {
+  border: 1px solid var(--cu-divider);
+}
+
+/* ---------- Badges ---------- */
+.cu-badge {
+  font-size: 12px;
+  font-weight: 600;
+  border-radius: var(--cu-radius-badge);
+  padding: 3px 10px;
+  display: inline-block;
+  line-height: 1.3;
+}
+.cu-badge--ok { background: var(--cu-success-soft); color: var(--cu-success); }
+.cu-badge--bad { background: var(--cu-danger-soft); color: var(--cu-danger); }
+.cu-badge--warn { background: var(--cu-warning-soft); color: var(--cu-warning); }
+.cu-badge--info { background: var(--cu-primary-soft); color: var(--cu-primary); }
+
+/* ---------- Card ---------- */
+.cu-card {
+  background: var(--cu-surface);
+  border: 1px solid var(--cu-border);
+  border-radius: var(--cu-radius-panel);
+}
+.cu-card__head {
+  padding: 10px 16px;
+  border-bottom: 1px solid var(--cu-divider);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: var(--cu-fs-card-title);
+  font-weight: 600;
+}
+.cu-card__body {
+  padding: 14px 16px;
+}
+.cu-page-title {
+  margin: 2px 0 0;
+  font-size: var(--cu-fs-page-title);
+  font-weight: 650;
+}
+.cu-crumb {
+  font-size: 12px;
+  color: var(--cu-muted);
+}
+
+/* ---------- Tabs ---------- */
+.cu-tabs {
+  display: flex;
+  gap: 2px;
+  border-bottom: 1px solid var(--cu-divider);
+  padding: 0 12px;
+}
+.cu-tab {
+  padding: 10px 14px;
+  font-weight: 500;
+  color: var(--cu-muted);
+  border-bottom: 2px solid transparent;
+  background: none;
+  cursor: pointer;
+}
+.cu-tab--on {
+  color: var(--cu-primary);
+  border-bottom-color: var(--cu-primary);
+  font-weight: 600;
+}
+
+/* ---------- Inline message ---------- */
+.cu-msg {
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+  border-radius: var(--cu-radius-button);
+  padding: 10px 12px;
+  font-size: 12.5px;
+}
+.cu-msg--ok { background: var(--cu-success-soft); color: var(--cu-success); }
+.cu-msg--bad { background: var(--cu-danger-soft); color: var(--cu-danger); }
+.cu-msg--warn { background: var(--cu-warning-soft); color: var(--cu-warning); }
+.cu-msg--info { background: var(--cu-primary-soft); color: var(--cu-primary); }
+
+/* ---------- Yes / No pop-up ---------- */
+.cu-confirm {
+  background: var(--cu-surface);
+  border: 1px solid var(--cu-border);
+  border-radius: var(--cu-radius-panel);
+  box-shadow: var(--cu-shadow-pop);
+  padding: 16px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-family: var(--cu-font-sans);
+  color: var(--cu-text);
+}
+.cu-confirm__title {
+  font-weight: 700;
+  font-size: 13px;
+}
+.cu-confirm__text {
+  color: var(--cu-muted);
+  font-size: 12.5px;
+}
+.cu-confirm__actions {
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+  margin-top: 8px;
+}
+
+/* ---------- Loading box (design "Loading") ---------- */
+.cu-loading {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  background: var(--cu-primary-dark);
+  color: #fff;
+  border-radius: var(--cu-radius-card);
+  padding: 12px 14px;
+  font: 12.5px var(--cu-font-sans);
+}
+.cu-spin {
+  width: 26px;
+  height: 26px;
+  flex: none;
+  border-radius: 50%;
+  border: 4px solid #ffffff40;
+  border-top-color: #fff;
+  animation: cu-spin 0.8s linear infinite;
+  box-sizing: border-box;
+}
+@keyframes cu-spin {
+  to { transform: rotate(360deg); }
+}
+
+/* ---------- Toasts: ngx-toastr theme (same messages, same corner; new colours) ---------- */
+.toast-container .ngx-toastr {
+  font-family: var(--cu-font-sans);
+  font-size: 12.5px;
+  line-height: 1.4;
+  border-radius: var(--cu-radius-button);
+  padding: 10px 14px 10px 36px;
+  background-position: 12px 12px;
+  background-size: 15px 15px;
+  box-shadow: var(--cu-shadow-pop);
+  opacity: 1;
+}
+.toast-container .ngx-toastr:hover {
+  box-shadow: 0 12px 34px #16253a40;
+}
+.toast-container .ngx-toastr .toast-title {
+  font-weight: 600;
+}
+.toast-container .ngx-toastr .toast-close-button {
+  color: inherit;
+  text-shadow: none;
+  opacity: 0.6;
+}
+.toast-container .ngx-toastr.toast-success {
+  background-color: var(--cu-success-soft);
+  color: var(--cu-success);
+  border: 1px solid #bfe1cd;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16'%3E%3Cpath d='m3.5 8.5 3 3 6-7' stroke='%231f7a4d' stroke-width='1.8' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+}
+.toast-container .ngx-toastr.toast-error {
+  background-color: var(--cu-danger-soft);
+  color: var(--cu-danger);
+  border: 1px solid var(--cu-danger-border);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='8' r='6.5' stroke='%23b42318' stroke-width='1.5' fill='none'/%3E%3Cpath d='M8 4.5v4M8 11v.5' stroke='%23b42318' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E");
+}
+.toast-container .ngx-toastr.toast-info {
+  background-color: var(--cu-primary-soft);
+  color: var(--cu-primary);
+  border: 1px solid #c4d9ee;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='8' r='6.5' stroke='%231d5c8f' stroke-width='1.5' fill='none'/%3E%3Cpath d='M8 7.5v4M8 4.5v.5' stroke='%231d5c8f' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E");
+}
+.toast-container .ngx-toastr.toast-warning {
+  background-color: var(--cu-warning-soft);
+  color: var(--cu-warning);
+  border: 1px solid #f0d899;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16'%3E%3Cpath d='M8 2 14.5 13.5h-13Z' stroke='%238a5a00' stroke-width='1.4' fill='none' stroke-linejoin='round'/%3E%3Cpath d='M8 6.5v3.2M8 11.5v.3' stroke='%238a5a00' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E");
+}
+.toast-container .ngx-toastr .toast-progress {
+  background-color: currentColor;
+  opacity: 0.25;
+}
