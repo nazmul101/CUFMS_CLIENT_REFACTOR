@@ -1,0 +1,82 @@
+/*
+ * CUFMS design tokens.
+ * Source: CUFMS_CORE_REFACTOR docs/design/project/Main.dc.html (Foundations) and
+ * Components.dc.html / Sidebar.dc.html (the concrete component values).
+ *
+ * Plain CSS custom properties (--cu-*) so they work in plain CSS, component CSS and
+ * Tailwind (see the @theme block in src/styles.css, which maps them to tw: utilities
+ * such as tw:bg-primary, tw:text-muted, tw:font-mono, tw:rounded-field).
+ */
+:root {
+  /* Colour: brand blue for actions and the menu; green / red / amber only for status */
+  --cu-primary: #1d5c8f;
+  --cu-primary-dark: #163f63;
+  --cu-primary-soft: #e4eef8;
+  --cu-text: #172233;
+  --cu-muted: #5f6b7c;
+  --cu-success: #1f7a4d;
+  --cu-success-soft: #e1f3e9;
+  --cu-danger: #b42318;
+  --cu-danger-soft: #fdecea;
+  --cu-danger-border: #f0c4bf;
+  --cu-warning: #8a5a00;
+  --cu-warning-soft: #fff4d6;
+  --cu-page: #eef2f7;
+  --cu-surface: #ffffff;
+  --cu-readonly: #f4f6fa;
+  --cu-border: #dbe2ec;
+  --cu-divider: #e9edf3;
+  --cu-focus-ring: #d2e3f3;
+  --cu-dashed: #c3cfdd;
+  --cu-shadow-pop: 0 10px 30px #16253a22;
+
+  /* Dark left menu */
+  --cu-nav-bg: #163f63;
+  --cu-nav-text: #cfe0f0;
+  --cu-nav-muted: #8fb0cf;
+  --cu-nav-active: #1d5c8f;
+  --cu-nav-hover: #ffffff14;
+  --cu-nav-current: #ffffff1f;
+  --cu-nav-line: #ffffff2e;
+
+  /* Type: Inter for English and numbers, Hind Siliguri for Bangla, mono for account numbers and money */
+  --cu-font-sans: Inter, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --cu-font-bangla: 'Hind Siliguri', Inter, sans-serif;
+  --cu-font-mono: 'JetBrains Mono', ui-monospace, Consolas, monospace;
+  --cu-fs-page-title: 20px;   /* weight 650 */
+  --cu-fs-card-title: 14px;   /* weight 600 */
+  --cu-fs-body: 13px;         /* weight 400 */
+  --cu-fs-label: 12px;        /* weight 500, muted */
+  --cu-fs-bangla: 15px;       /* weight 500 */
+  --cu-fs-money: 14px;        /* mono 500 */
+
+  /* Spacing scale */
+  --cu-space-1: 4px;
+  --cu-space-2: 8px;
+  --cu-space-3: 12px;
+  --cu-space-4: 16px;
+  --cu-space-5: 24px;
+  --cu-space-6: 32px;
+
+  /* Corners */
+  --cu-radius-field: 5px;
+  --cu-radius-button: 6px;
+  --cu-radius-card: 8px;
+  --cu-radius-panel: 10px;
+  --cu-radius-badge: 999px;
+
+  /* Sizes ("dense by design") */
+  --cu-field-h: 34px;
+  --cu-button-h: 36px;
+  --cu-header-h: 56px;
+  --cu-sidebar-w: 260px;
+  --cu-rail-w: 60px;
+}
+
+/* Dark theme values from Foundations; not switched on anywhere yet. */
+[data-cu-theme='dark'] {
+  --cu-page: #0d1219;
+  --cu-surface: #161d27;
+  --cu-primary: #6aaee6;
+  --cu-text: #e5ebf3;
+}

@@ -1,6 +1,48 @@
 /* You can add global styles to this file, and also import other style files */
 @import "ngx-toastr/toastr";
 
+/*
+ * Tailwind CSS v4 with the tw: prefix (CLAUDE.md §8), coexisting with Bootstrap 4.
+ * Only the theme and the utilities are imported: Tailwind's preflight (CSS reset) is left
+ * out on purpose so the Bootstrap / Coderthemes pages keep their exact look.
+ * The utilities are not put in a cascade layer: unlayered Bootstrap rules would otherwise
+ * always win over tw: classes, whatever their specificity.
+ */
+@import "tailwindcss/theme.css" layer(theme) prefix(tw);
+@import "tailwindcss/utilities.css" prefix(tw);
+@source "./app";
+
+/* CUFMS design tokens */
+@import "./styles/cufms-tokens.css";
+
+/* Design tokens as Tailwind theme values: tw:bg-primary, tw:text-muted, tw:font-mono, tw:rounded-field ... */
+@theme inline {
+  --color-primary: var(--cu-primary);
+  --color-primary-dark: var(--cu-primary-dark);
+  --color-primary-soft: var(--cu-primary-soft);
+  --color-ink: var(--cu-text);
+  --color-muted: var(--cu-muted);
+  --color-success: var(--cu-success);
+  --color-success-soft: var(--cu-success-soft);
+  --color-danger: var(--cu-danger);
+  --color-danger-soft: var(--cu-danger-soft);
+  --color-warning: var(--cu-warning);
+  --color-warning-soft: var(--cu-warning-soft);
+  --color-page: var(--cu-page);
+  --color-surface: var(--cu-surface);
+  --color-readonly: var(--cu-readonly);
+  --color-line: var(--cu-border);
+  --color-divider: var(--cu-divider);
+  --color-nav: var(--cu-nav-bg);
+  --font-sans: var(--cu-font-sans);
+  --font-bangla: var(--cu-font-bangla);
+  --font-mono: var(--cu-font-mono);
+  --radius-field: var(--cu-radius-field);
+  --radius-button: var(--cu-radius-button);
+  --radius-card: var(--cu-radius-card);
+  --radius-panel: var(--cu-radius-panel);
+}
+
 .navbar-custom {
   background-color: #007bff !important;
   height: 20px !important;
