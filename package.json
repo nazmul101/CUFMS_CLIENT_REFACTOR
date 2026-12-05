@@ -4,6 +4,7 @@
   "scripts": {
     "ng": "ng",
     "start": "ng serve",
+    "start:refactor": "ng serve --configuration refactor-dev",
     "build": "ng build --configuration production --stats-json",
     "test": "ng test"
   },

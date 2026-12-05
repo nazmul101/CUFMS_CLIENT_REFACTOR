@@ -107,6 +107,18 @@
                   "with": "src/environments/environment.uat3.ts"
                 }
               ]
+            },
+            "refactor-dev": {
+              "optimization": false,
+              "sourceMap": true,
+              "extractLicenses": false,
+              "namedChunks": true,
+              "fileReplacements": [
+                {
+                  "replace": "src/environments/environment.ts",
+                  "with": "src/environments/environment.refactor-dev.ts"
+                }
+              ]
             }
           },
           "defaultConfiguration": ""
@@ -119,6 +131,10 @@
           "configurations": {
             "production": {
               "buildTarget": "cufms-web:build:production"
+            },
+            "refactor-dev": {
+              "buildTarget": "cufms-web:build:refactor-dev",
+              "port": 4400
             }
           }
         },
