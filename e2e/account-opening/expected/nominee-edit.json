@@ -1,0 +1,45 @@
+{
+  "submit": {
+    "dialogs": [
+      "alert: Nominee Information Saved!"
+    ],
+    "addedRows": 1,
+    "listed": 1,
+    "buttons": [
+      "×",
+      "Submit"
+    ]
+  },
+  "select": {
+    "name": "E2E Nominee N",
+    "relation": "Wife",
+    "share": "1",
+    "buttons": [
+      "×",
+      "Delete",
+      "Update"
+    ]
+  },
+  "update": {
+    "dialogs": [
+      "confirm: Are you sure you want to update nominee information?",
+      "alert: Nominee Information Updated!"
+    ],
+    "relationInList": true,
+    "buttons": [
+      "×",
+      "Submit"
+    ]
+  },
+  "delete": {
+    "dialogs": [
+      "confirm: Are you sure to want to delete the information?"
+    ],
+    "listed": 0,
+    "rowsBack": true,
+    "buttons": [
+      "×",
+      "Submit"
+    ]
+  }
+}

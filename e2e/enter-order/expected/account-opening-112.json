@@ -1,0 +1,55 @@
+{
+  "route": "/accounting/account-opening-maintenance",
+  "start": "[id=\"a/c_type\"]",
+  "module": "Accounts Service",
+  "recordedFrom": "http://localhost:4451",
+  "recordedAt": "2026-12-05T10:07:18.079Z",
+  "startFocus": {
+    "tag": "input",
+    "formcontrolname": "AccountTypeCode",
+    "id": "a/c_type",
+    "name": null,
+    "type": "text",
+    "text": null
+  },
+  "steps": [
+    {
+      "step": 1,
+      "input": {
+        "fill": "112",
+        "key": "Enter"
+      },
+      "focus": {
+        "tag": "input",
+        "formcontrolname": "MemberNo",
+        "id": "MemberNo",
+        "name": null,
+        "type": "number",
+        "text": null
+      },
+      "focusKey": "MemberNo",
+      "dialogs": [],
+      "toasts": []
+    },
+    {
+      "step": 2,
+      "input": {
+        "fill": "7",
+        "key": "Enter"
+      },
+      "focus": {
+        "tag": "input",
+        "formcontrolname": "MemberNo",
+        "id": "MemberNo",
+        "name": null,
+        "type": "number",
+        "text": null
+      },
+      "focusKey": "MemberNo",
+      "dialogs": [
+        "alert: Account Exists."
+      ],
+      "toasts": []
+    }
+  ]
+}
