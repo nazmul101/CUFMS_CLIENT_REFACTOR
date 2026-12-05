@@ -1,0 +1,65 @@
+{
+  "route": "/sign-in",
+  "start": "#username",
+  "recordedFrom": "http://localhost:4431",
+  "recordedAt": "2026-12-05T10:01:59.698Z",
+  "startFocus": {
+    "tag": "input",
+    "formcontrolname": "LoginID",
+    "id": "username",
+    "name": null,
+    "type": "text",
+    "text": null
+  },
+  "steps": [
+    {
+      "step": 1,
+      "input": {
+        "fill": "1"
+      },
+      "focus": {
+        "tag": "input",
+        "formcontrolname": "Password",
+        "id": "password",
+        "name": null,
+        "type": "password",
+        "text": null
+      },
+      "focusKey": "Password#password",
+      "dialogs": [],
+      "toasts": []
+    },
+    {
+      "step": 2,
+      "input": {
+        "fill": "<password>"
+      },
+      "focus": {
+        "tag": "body",
+        "formcontrolname": null,
+        "id": null,
+        "name": null,
+        "type": null,
+        "text": null
+      },
+      "focusKey": "body:",
+      "dialogs": [],
+      "toasts": []
+    },
+    {
+      "step": 3,
+      "input": {},
+      "focus": {
+        "tag": "page",
+        "formcontrolname": null,
+        "id": null,
+        "name": null,
+        "type": null,
+        "text": null
+      },
+      "focusKey": "left-sign-in",
+      "dialogs": [],
+      "toasts": []
+    }
+  ]
+}
