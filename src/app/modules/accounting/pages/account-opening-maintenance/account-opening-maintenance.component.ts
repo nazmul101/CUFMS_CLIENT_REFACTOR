@@ -59,6 +59,20 @@ export class AccountOpeningMaintenanceComponent implements OnInit, OnDestroy {
     this.reportModel.Values = [];
   }
 
+  /** Layout only (design groups "Deposit" / "Other"): true when one of the group's fields is shown. */
+  get showDepositGroup(): boolean {
+    const v = this.accountViewModel;
+    return !!(v.ShowOpenDate || v.ShowDepositAmount || v.ShowFixedDepositAmount || v.ShowPeriod ||
+      v.ShowInterestRate || v.ShowMatrutiyDate || v.ShowMatrutiyAmount || v.ShowFixedMthInt ||
+      v.ShowWithdrawalAC || v.ShowInterestCalculation || v.ShowAutoRenewal);
+  }
+
+  get showOtherGroup(): boolean {
+    const v = this.accountViewModel;
+    return !!(v.ShowSpInstruction || v.ShowContraInt || v.ShowCorrAccount || v.ShowAutoTrfCorrAcc ||
+      v.ShowOldAccNo || v.ShowSMSService || v.ShowShareStatus);
+  }
+
   ngOnInit(): void {
     this.initializeForm();
     this.getInputHelp();

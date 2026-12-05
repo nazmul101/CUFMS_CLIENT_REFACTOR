@@ -1,275 +1,252 @@
 <app-accounting-wrapper>
-  <form [formGroup]="accountOpenForm">
-    <div class="col-md-8 mx-auto">
-      <p class="bg-primary text-center text-light bg-secondary title">Account Opening maintenance</p>
-      <div class="card ">
-        <div class="card-body">
-          <div class="form-group row">
-            <label class="col-md-3 col-form-label">A/C Type:<span class="text-danger">*</span></label>
-            <div class="col-md-2">
-                <input id="a/c_type" type="text" class="form-control" formControlName="AccountTypeCode" (change)="
-                      onAccountTypeChange(accountOpenForm.value.AccountTypeCode)
-                    "  />
-              </div>
-              <div class="col-md-3">
-                <select class="form-control pt-0" formControlName="AccountTypeId" (change)="
-                      onAccountTypeChange(accountOpenForm.value.AccountTypeId)
-                    ">
-                  <option value="0">-Select-</option>
-                  @for (item of inputHelpData.AccountTypeList; track item) {
-                    <option [value]="item.Id">
-                      {{ item.Description }}
-                    </option>
-                  }
-                </select>
-              </div>
+  <!--
+    Restyle (REFACTOR Phase 4.1, design AccountCreation.dc.html). Same controls, ids, labels, handlers and
+    element order as before; the A/C-type field rules still come from the API (accountViewModel.Show*).
+  -->
+  <form [formGroup]="accountOpenForm" class="ao cu-ui">
+    <div class="ao-top">
+      <div class="cu-crumb">Maintenance › Account Maintenance › Account Opening Maintenance</div>
+      <h1 class="cu-page-title">Account Opening maintenance</h1>
+    </div>
+
+    <div class="ao-cols">
+      <section class="cu-card ao-main">
+        <div class="cu-card__head">
+          <b>Account</b>
+          <span class="cu-muted ao-hint">Fields below change with the A/C Type</span>
+        </div>
+
+        <div class="cu-card__body ao-grid">
+          <div class="cu-field ao-s6">
+            <label class="cu-label">A/C Type:<span class="cu-req">*</span></label>
+            <div class="cu-codelist">
+              <input id="a/c_type" type="text" class="cu-input cu-mono" formControlName="AccountTypeCode" (change)="
+                    onAccountTypeChange(accountOpenForm.value.AccountTypeCode)
+                  "  />
+              <select class="cu-input cu-select" formControlName="AccountTypeId" (change)="
+                    onAccountTypeChange(accountOpenForm.value.AccountTypeId)
+                  ">
+                <option value="0">-Select-</option>
+                @for (item of inputHelpData.AccountTypeList; track item) {
+                  <option [value]="item.Id">
+                    {{ item.Description }}
+                  </option>
+                }
+              </select>
             </div>
+          </div>
+          <div class="ao-s6"></div>
 
-            @if (accountViewModel.ShowMemberNo) {
-              <div class="form-group row">
-                <label class="col-md-3 col-form-label">Member No:<span class="text-danger">*</span></label>
-                <div class="col-md-2">
-                  <input id="MemberNo" type="number" class="form-control" formControlName="MemberNo"  (change)="onMemberChange(accountOpenForm.value.MemberNo)"/>
-                </div>
-                <div class="col-md-3">
-                  <input type="text" class="form-control" disabled formControlName="MemberName" />
-                </div>
-                <label class="col-md-1 col-form-label">Age:</label>
-                <div class="col-md-2">
-                  <input
-                    type="text"
-                    class="form-control"
-                    formControlName="Age"
-                    disabled
-                    />
-                  </div>
-                </div>
-              }
-
-              @if (accountViewModel.ShowOpenDate) {
-                <div class="form-group row">
-                  <label class="col-md-3 col-form-label">Open Date:</label>
-                  <!-- <input type="text" class="form-control" disabled formControlName="OpenDate" /> -->
-                  <div class="col-md-5">
-                    <input id="dateFormat" type="text"
-                      placeholder="DD/MM/YYYY"
-                      class="form-control"
-                      bsDatepicker
-                      formControlName="OpenDate"
-                      [bsConfig]="{ dateInputFormat: 'DD/MM/YYYY' }"
-                      autocomplete="off"
-                      (ngModelChange)="OnOpenDateHandler()"
-                      (keydown)="OnOpenDateEnterHandler($event)"
-                      >
-                    </div>
-                  </div>
-                }
-
-                @if (accountViewModel.ShowDepositAmount) {
-                  <div class="form-group row">
-                    <label class="col-md-3 col-form-label">Deposit Amount:</label>
-                    <div class="col-md-5">
-                      <input id="DepositAmount" type="number" class="form-control" formControlName="DepositAmount" (change)="changeDepositAmountHandler($event)" (keydown)="changeDepositAmountEnterHandler($event)"/>
-                    </div>
-                  </div>
-                }
-
-                @if (accountViewModel.ShowFixedDepositAmount) {
-                  <div class="form-group row">
-                    <label class="col-md-3 col-form-label">Fixed Deposit:<span class="text-danger">*</span></label>
-                    <div class="col-md-5">
-                      <input id="FixedDeposit" type="number" class="form-control" formControlName="FixedDeposit" (focusout)="changeFixedDepositAmountHandler($event)" (keydown)="fixeddepositevent($event)"/>
-                    </div>
-                  </div>
-                }
-
-                @if (accountViewModel.ShowPeriod) {
-                  <div class="form-group row">
-                    <label class="col-md-3 col-form-label">Period(Month):<span class="text-danger">*</span></label>
-                    <div class="col-md-5">
-                      <input id="Period" type="number" class="form-control" formControlName="Period" (focusout)="changePeriodHandler($event)" (keydown)="changePeriodEnterHandler($event)"/>
-                    </div>
-                  </div>
-                }
-
-                @if (accountViewModel.ShowInterestRate) {
-                  <div class="form-group row">
-                    <label class="col-md-3 col-form-label">Interest Rate:</label>
-                    <div class="col-md-5">
-                      <input id="interestRate" type="text" class="form-control" formControlName="InterestRate" appOnlyNumber (keydown)="changeIntRtEvent($event)"/>
-                    </div>
-                  </div>
-                }
-
-                @if (accountViewModel.ShowMatrutiyDate) {
-                  <div class="form-group row">
-                    <label class="col-md-3 col-form-label">Maturity Date:</label>
-                    <div class="col-md-5">
-                      <input type="text" class="form-control" formControlName="MaturityDate" readonly/>
-                    </div>
-                  </div>
-                }
-                @if (accountViewModel.ShowMatrutiyAmount) {
-                  <div class="form-group row">
-                    <label class="col-md-3 col-form-label">Maturity Amount:</label>
-                    <div class="col-md-5">
-                      <input id="MaturityAmount" type="text" class="form-control" formControlName="MaturityAmount" appOnlyNumber (keydown)="maturityAmountchange($event)"/>
-                    </div>
-                  </div>
-                }
-                @if (accountViewModel.ShowFixedMthInt) {
-                  <div class="form-group row">
-                    <label class="col-md-3 col-form-label">Interest Benefits:</label>
-                    <div class="col-md-5">
-                      <input id="InterestBenefits" type="number" class="form-control" formControlName="InterestBenefits" (keydown)="intbenifitevent($event)"/>
-                    </div>
-                  </div>
-                }
-
-                @if (accountViewModel.ShowWithdrawalAC) {
-                  <div class="form-group row">
-                    <label class="col-md-3 col-form-label">WithdrawalA/C:</label>
-                    <div class="col-md-5">
-                      <select id="withdrawal" class="form-control pt-0" formControlName="WithdrawalAccountTypeId" (change)="onWithdrawalEnterEvent()" >
-                        <option value="0">-Select-</option>
-                        @for (item of inputHelpData.WithdrawalAccountTypeList; track item) {
-                          <option [value]="item.Id">
-                            {{ item.Description }}
-                          </option>
-                        }
-                      </select>
-                    </div>
-                  </div>
-                }
-
-                @if (accountViewModel.ShowInterestCalculation) {
-                  <div class="form-group row">
-                    <label class="col-md-3 col-form-label">Interest Calculation:</label>
-                    <div class="col-md-5">
-                      <select id="InterestCalculationId" class="form-control pt-0" formControlName="InterestCalculationId" (keydown)="onInterestEnterEvent($event)" (change)="onInterestEnterEvent($event)">
-                        @for (item of inputHelpData.InterestCalculationTypeList; track item) {
-                          <option [value]="item.Id">
-                            {{ item.Description }}
-                          </option>
-                        }
-                      </select>
-                    </div>
-                  </div>
-                }
-
-                @if (accountViewModel.ShowAutoRenewal) {
-                  <div class="form-group row">
-                    <label class="col-md-3 col-form-label">Auto Renewal:</label>
-                    <div class="col-md-5">
-                      <select id="AutoRenewalId" class="form-control pt-0" formControlName="AutoRenewalId" (change)="renewalEvent($event) " (keydown)="renewalEvent($event)">
-                        <option value="0">-Select-</option>
-                        @for (item of inputHelpData.AutoRenewalTypeList; track item) {
-                          <option [value]="item.Id">
-                            {{ item.Description }}
-                          </option>
-                        }
-                      </select>
-                    </div>
-                  </div>
-                }
-
-
-                @if (accountViewModel.ShowSpInstruction) {
-                  <div class="form-group row">
-                    <label class="col-md-3 col-form-label">Special Instruction:</label>
-                    <div class="col-md-5">
-                      <input type="text" class="form-control" formControlName="SpecialInstruction" id="SpecialInstruction" (keydown)="onSpecialInsEnterEvent($event)"/>
-                    </div>
-                  </div>
-                }
-
-                @if (accountViewModel.ShowContraInt) {
-                  <div class="form-group row">
-                    <label class="col-md-3 col-form-label">Contract Int:</label>
-                    <div class="col-md-5">
-                      <input id="contractInt" type="checkbox" class="form-control" formControlName="IsContractInt" (keydown)="contrintevent($event)"/>
-                    </div>
-                  </div>
-                }
-
-
-                @if (accountViewModel.ShowCorrAccount) {
-                  <div class="form-group row">
-                    <label class="col-md-3 col-form-label">Corr. Account No.:</label>
-                    <div class="col-md-2">
-                      <input id="corrAccount" type="text" class="form-control" formControlName="CorrAccountNo" (focusout)="CorrAccChangeHandler($event)" (keypress)="keyPress($event)" (keydown)="onCorrAccEnterEvent($event)"/>
-                    </div>
-                    <div class="col-md-3">
-                      <input type="text" class="form-control" disabled formControlName="CorrAccountDescriptipn" />
-                    </div>
-                  </div>
-                }
-
-                @if (accountViewModel.ShowAutoTrfCorrAcc) {
-                  <div class="form-group row">
-                    <label class="col-md-3 col-form-label">Auto Trf. Corr. A/c:</label>
-                    <div class="col-md-4">
-                      <input id="autotrf" type="checkbox" class="form-control" formControlName="IsAutoTransCorrAccount" (keydown)="autotrafEnterEvent()"/>
-                    </div>
-                  </div>
-                }
-
-                @if (accountViewModel.ShowOldAccNo) {
-                  <div class="form-group row">
-                    <label class="col-md-3 col-form-label">Old Account No:</label>
-                    <div class="col-md-5">
-                      <input id="oldaccno" type="text" class="form-control" formControlName="OldAccountNo" (keydown)="onOldAccEvent($event)"/>
-                    </div>
-                  </div>
-                }
-
-                @if (accountViewModel.ShowSMSService) {
-                  <div class="form-group row">
-                    <label class="col-md-3 col-form-label">SMS Service:</label>
-                    <div class="col-md-5">
-                      <select id="smsService" class="form-control pt-0" formControlName="SmsService" (keydown)="smsserviceEnterEvent($event)" (change)="smsserviceEnterEvent($event)">
-                        @for (item of inputHelpData.SmsServiceList; track item) {
-                          <option [value]="item.Id">
-                            {{ item.Description }}
-                          </option>
-                        }
-                      </select>
-                    </div>
-                  </div>
-                }
-
-                @if (accountViewModel.ShowShareStatus) {
-                  <div class="form-group row">
-                    <label class="col-md-3 col-form-label">Share Status</label>
-                    <div class="col-md-5">
-                      <select class="form-control pt-0" formControlName="ShareStatusId" id="shareStatus" (keydown)="shareStatusevent($event)" (change)="shareStatusevent($event)">
-                        @for (item of inputHelpData.ShareStatusList; track item) {
-                          <option [value]="item.Id" >
-                            {{ item.Description }}
-                          </option>
-                        }
-                      </select>
-                    </div>
-                  </div>
-                }
-
-                <div class="form-group row">
-                  <div class="col-md-6 mx-auto">
-                    <button id="submit" type="button" class="btn btn-success" (click)="onCreate()">Submit</button>
-                    @if (showNomiBtn) {
-                      <button type="button" class="btn btn-primary ml-3" (click)="callNomineeModal($event)">Nominee</button>
-                    }
-                  </div>
-                </div>
-
-              </div>
+          @if (accountViewModel.ShowMemberNo) {
+            <div class="cu-field ao-s3">
+              <label class="cu-label">Member No:<span class="cu-req">*</span></label>
+              <input id="MemberNo" type="number" class="cu-input cu-mono" formControlName="MemberNo"  (change)="onMemberChange(accountOpenForm.value.MemberNo)"/>
             </div>
+            <div class="cu-field ao-s7">
+              <span class="cu-label" aria-hidden="true">&nbsp;</span>
+              <input type="text" class="cu-input" disabled formControlName="MemberName" />
+            </div>
+            <div class="cu-field ao-s2">
+              <label class="cu-label">Age:</label>
+              <input
+                type="text"
+                class="cu-input cu-mono"
+                formControlName="Age"
+                disabled
+                />
+            </div>
+          }
 
-          </div>
-          <div class="col-xl-4 col-md-4">
+          @if (showDepositGroup) {
+            <div class="ao-sec">Deposit</div>
+          }
 
-          </div>
+          @if (accountViewModel.ShowOpenDate) {
+            <div class="cu-field ao-s3">
+              <label class="cu-label">Open Date:</label>
+              <input id="dateFormat" type="text"
+                placeholder="DD/MM/YYYY"
+                class="cu-input cu-mono"
+                bsDatepicker
+                formControlName="OpenDate"
+                [bsConfig]="{ dateInputFormat: 'DD/MM/YYYY' }"
+                autocomplete="off"
+                (ngModelChange)="OnOpenDateHandler()"
+                (keydown)="OnOpenDateEnterHandler($event)"
+                >
+            </div>
+          }
 
+          @if (accountViewModel.ShowDepositAmount) {
+            <div class="cu-field ao-s3">
+              <label class="cu-label">Deposit Amount:</label>
+              <input id="DepositAmount" type="number" class="cu-input cu-mono ao-num" formControlName="DepositAmount" (change)="changeDepositAmountHandler($event)" (keydown)="changeDepositAmountEnterHandler($event)"/>
+            </div>
+          }
 
-        </form>
-      </app-accounting-wrapper>
+          @if (accountViewModel.ShowFixedDepositAmount) {
+            <div class="cu-field ao-s3">
+              <label class="cu-label">Fixed Deposit:<span class="cu-req">*</span></label>
+              <input id="FixedDeposit" type="number" class="cu-input cu-mono ao-num" formControlName="FixedDeposit" (focusout)="changeFixedDepositAmountHandler($event)" (keydown)="fixeddepositevent($event)"/>
+            </div>
+          }
+
+          @if (accountViewModel.ShowPeriod) {
+            <div class="cu-field ao-s3">
+              <label class="cu-label">Period(Month):<span class="cu-req">*</span></label>
+              <input id="Period" type="number" class="cu-input cu-mono" formControlName="Period" (focusout)="changePeriodHandler($event)" (keydown)="changePeriodEnterHandler($event)"/>
+            </div>
+          }
+
+          @if (accountViewModel.ShowInterestRate) {
+            <div class="cu-field ao-s3">
+              <label class="cu-label">Interest Rate:</label>
+              <input id="interestRate" type="text" class="cu-input cu-mono ao-num" formControlName="InterestRate" appOnlyNumber (keydown)="changeIntRtEvent($event)"/>
+            </div>
+          }
+
+          @if (accountViewModel.ShowMatrutiyDate) {
+            <div class="cu-field ao-s3">
+              <label class="cu-label">Maturity Date:</label>
+              <input type="text" class="cu-input cu-mono" formControlName="MaturityDate" readonly/>
+            </div>
+          }
+
+          @if (accountViewModel.ShowMatrutiyAmount) {
+            <div class="cu-field ao-s3">
+              <label class="cu-label">Maturity Amount:</label>
+              <input id="MaturityAmount" type="text" class="cu-input cu-mono ao-num" formControlName="MaturityAmount" appOnlyNumber (keydown)="maturityAmountchange($event)"/>
+            </div>
+          }
+
+          @if (accountViewModel.ShowFixedMthInt) {
+            <div class="cu-field ao-s3">
+              <label class="cu-label">Interest Benefits:</label>
+              <input id="InterestBenefits" type="number" class="cu-input cu-mono ao-num" formControlName="InterestBenefits" (keydown)="intbenifitevent($event)"/>
+            </div>
+          }
+
+          @if (accountViewModel.ShowWithdrawalAC) {
+            <div class="cu-field ao-s3">
+              <label class="cu-label">WithdrawalA/C:</label>
+              <select id="withdrawal" class="cu-input cu-select" formControlName="WithdrawalAccountTypeId" (change)="onWithdrawalEnterEvent()" >
+                <option value="0">-Select-</option>
+                @for (item of inputHelpData.WithdrawalAccountTypeList; track item) {
+                  <option [value]="item.Id">
+                    {{ item.Description }}
+                  </option>
+                }
+              </select>
+            </div>
+          }
+
+          @if (accountViewModel.ShowInterestCalculation) {
+            <div class="cu-field ao-s3">
+              <label class="cu-label">Interest Calculation:</label>
+              <select id="InterestCalculationId" class="cu-input cu-select" formControlName="InterestCalculationId" (keydown)="onInterestEnterEvent($event)" (change)="onInterestEnterEvent($event)">
+                @for (item of inputHelpData.InterestCalculationTypeList; track item) {
+                  <option [value]="item.Id">
+                    {{ item.Description }}
+                  </option>
+                }
+              </select>
+            </div>
+          }
+
+          @if (accountViewModel.ShowAutoRenewal) {
+            <div class="cu-field ao-s3">
+              <label class="cu-label">Auto Renewal:</label>
+              <select id="AutoRenewalId" class="cu-input cu-select" formControlName="AutoRenewalId" (change)="renewalEvent($event) " (keydown)="renewalEvent($event)">
+                <option value="0">-Select-</option>
+                @for (item of inputHelpData.AutoRenewalTypeList; track item) {
+                  <option [value]="item.Id">
+                    {{ item.Description }}
+                  </option>
+                }
+              </select>
+            </div>
+          }
+
+          @if (showOtherGroup) {
+            <div class="ao-sec">Other</div>
+          }
+
+          @if (accountViewModel.ShowSpInstruction) {
+            <div class="cu-field ao-s12">
+              <label class="cu-label">Special Instruction:</label>
+              <input type="text" class="cu-input" formControlName="SpecialInstruction" id="SpecialInstruction" (keydown)="onSpecialInsEnterEvent($event)"/>
+            </div>
+          }
+
+          @if (accountViewModel.ShowContraInt) {
+            <div class="ao-check ao-s3">
+              <input id="contractInt" type="checkbox" formControlName="IsContractInt" (keydown)="contrintevent($event)"/>
+              <label class="cu-label">Contract Int:</label>
+            </div>
+          }
+
+          @if (accountViewModel.ShowCorrAccount) {
+            <div class="cu-field ao-s4">
+              <label class="cu-label">Corr. Account No.:</label>
+              <input id="corrAccount" type="text" class="cu-input cu-mono" formControlName="CorrAccountNo" (focusout)="CorrAccChangeHandler($event)" (keypress)="keyPress($event)" (keydown)="onCorrAccEnterEvent($event)"/>
+            </div>
+            <div class="cu-field ao-s5">
+              <span class="cu-label" aria-hidden="true">&nbsp;</span>
+              <input type="text" class="cu-input" disabled formControlName="CorrAccountDescriptipn" />
+            </div>
+          }
+
+          @if (accountViewModel.ShowAutoTrfCorrAcc) {
+            <div class="ao-check ao-s3">
+              <input id="autotrf" type="checkbox" formControlName="IsAutoTransCorrAccount" (keydown)="autotrafEnterEvent()"/>
+              <label class="cu-label">Auto Trf. Corr. A/c:</label>
+            </div>
+          }
+
+          @if (accountViewModel.ShowOldAccNo) {
+            <div class="cu-field ao-s4">
+              <label class="cu-label">Old Account No:</label>
+              <input id="oldaccno" type="text" class="cu-input cu-mono" formControlName="OldAccountNo" (keydown)="onOldAccEvent($event)"/>
+            </div>
+          }
+
+          @if (accountViewModel.ShowSMSService) {
+            <div class="cu-field ao-s4">
+              <label class="cu-label">SMS Service:</label>
+              <select id="smsService" class="cu-input cu-select" formControlName="SmsService" (keydown)="smsserviceEnterEvent($event)" (change)="smsserviceEnterEvent($event)">
+                @for (item of inputHelpData.SmsServiceList; track item) {
+                  <option [value]="item.Id">
+                    {{ item.Description }}
+                  </option>
+                }
+              </select>
+            </div>
+          }
+
+          @if (accountViewModel.ShowShareStatus) {
+            <div class="cu-field ao-s4">
+              <label class="cu-label">Share Status</label>
+              <select class="cu-input cu-select" formControlName="ShareStatusId" id="shareStatus" (keydown)="shareStatusevent($event)" (change)="shareStatusevent($event)">
+                @for (item of inputHelpData.ShareStatusList; track item) {
+                  <option [value]="item.Id" >
+                    {{ item.Description }}
+                  </option>
+                }
+              </select>
+            </div>
+          }
+        </div>
+
+        <!-- Submit stays first in the DOM (same Tab order as before); the row is drawn right-to-left
+             so it looks like the design: Nominee, then Submit on the right. -->
+        <div class="ao-foot">
+          <button id="submit" type="button" class="cu-btn cu-btn--primary" (click)="onCreate()">Submit</button>
+          @if (showNomiBtn) {
+            <button type="button" class="cu-btn" (click)="callNomineeModal($event)">Nominee</button>
+          }
+        </div>
+      </section>
+
+    </div>
+  </form>
+</app-accounting-wrapper>
