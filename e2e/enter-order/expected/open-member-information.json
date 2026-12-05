@@ -1,0 +1,286 @@
+{
+  "route": "/accounting/open-member-information",
+  "start": "#MemTypeCode",
+  "recordedFrom": "http://localhost:4441",
+  "recordedAt": "2026-12-05T10:13:41.302Z",
+  "startFocus": {
+    "tag": "input",
+    "formcontrolname": "MemTypeCode",
+    "id": "MemTypeCode",
+    "name": null,
+    "type": "text",
+    "text": null
+  },
+  "steps": [
+    {
+      "step": 1,
+      "input": {
+        "fill": "1",
+        "note": "Member Type code"
+      },
+      "focus": {
+        "tag": "input",
+        "formcontrolname": "MemberName",
+        "id": "MemberName",
+        "name": null,
+        "type": "text",
+        "text": null
+      },
+      "focusKey": "MemberName",
+      "dialogs": [],
+      "toasts": []
+    },
+    {
+      "step": 2,
+      "input": {
+        "fill": "ENTER ORDER TEST",
+        "note": "Member Name"
+      },
+      "focus": {
+        "tag": "input",
+        "formcontrolname": "FatherName",
+        "id": "FatherName",
+        "name": null,
+        "type": "text",
+        "text": null
+      },
+      "focusKey": "FatherName",
+      "dialogs": [],
+      "toasts": []
+    },
+    {
+      "step": 3,
+      "input": {
+        "fill": "FATHER TEST",
+        "note": "Father's Name"
+      },
+      "focus": {
+        "tag": "input",
+        "formcontrolname": "MotherName",
+        "id": "MotherName",
+        "name": null,
+        "type": "text",
+        "text": null
+      },
+      "focusKey": "MotherName",
+      "dialogs": [],
+      "toasts": []
+    },
+    {
+      "step": 4,
+      "input": {
+        "fill": "MOTHER TEST",
+        "note": "Mother's Name"
+      },
+      "focus": {
+        "tag": "input",
+        "formcontrolname": "SpouseName",
+        "id": "SpouseName",
+        "name": null,
+        "type": "text",
+        "text": null
+      },
+      "focusKey": "SpouseName",
+      "dialogs": [],
+      "toasts": []
+    },
+    {
+      "step": 5,
+      "input": {
+        "fill": "",
+        "note": "Spouse's Name (optional)"
+      },
+      "focus": {
+        "tag": "input",
+        "formcontrolname": "DateOfBirth",
+        "id": "dateFormat",
+        "name": null,
+        "type": "text",
+        "text": null
+      },
+      "focusKey": "DateOfBirth#dateFormat",
+      "dialogs": [],
+      "toasts": []
+    },
+    {
+      "step": 6,
+      "input": {
+        "fill": "01/01/1990",
+        "note": "Date of Birth"
+      },
+      "focus": {
+        "tag": "input",
+        "formcontrolname": "GenderCode",
+        "id": "GenderCode",
+        "name": null,
+        "type": "text",
+        "text": null
+      },
+      "focusKey": "GenderCode",
+      "dialogs": [],
+      "toasts": []
+    },
+    {
+      "step": 7,
+      "input": {
+        "fill": "1",
+        "note": "Gender code"
+      },
+      "focus": {
+        "tag": "input",
+        "formcontrolname": "ReligionCode",
+        "id": "ReligionCode",
+        "name": null,
+        "type": "text",
+        "text": null
+      },
+      "focusKey": "ReligionCode",
+      "dialogs": [],
+      "toasts": []
+    },
+    {
+      "step": 8,
+      "input": {
+        "fill": "1",
+        "note": "Religion code"
+      },
+      "focus": {
+        "tag": "input",
+        "formcontrolname": "MaritalStatusCode",
+        "id": "MaritalStatusCode",
+        "name": null,
+        "type": "text",
+        "text": null
+      },
+      "focusKey": "MaritalStatusCode",
+      "dialogs": [],
+      "toasts": []
+    },
+    {
+      "step": 9,
+      "input": {
+        "fill": "1",
+        "note": "Marital Status code"
+      },
+      "focus": {
+        "tag": "select",
+        "formcontrolname": "PlaceofBirth",
+        "id": "PlaceofBirth",
+        "name": null,
+        "type": null,
+        "text": null
+      },
+      "focusKey": "PlaceofBirth",
+      "dialogs": [],
+      "toasts": []
+    },
+    {
+      "step": 10,
+      "input": {
+        "fill": "1",
+        "note": "Place of Birth (list): change moves focus to Introduce 1, the Enter then to Introduce 2"
+      },
+      "focus": {
+        "tag": "input",
+        "formcontrolname": "MemIntroMemNo2",
+        "id": "MemIntroMemNo2",
+        "name": null,
+        "type": "text",
+        "text": null
+      },
+      "focusKey": "MemIntroMemNo2",
+      "dialogs": [],
+      "toasts": []
+    },
+    {
+      "step": 11,
+      "input": {
+        "fill": "",
+        "note": "Introduce Mem. No. - 2"
+      },
+      "focus": {
+        "tag": "input",
+        "formcontrolname": "NationalIdNo",
+        "id": "NationalIdNo",
+        "name": null,
+        "type": "text",
+        "text": null
+      },
+      "focusKey": "NationalIdNo",
+      "dialogs": [],
+      "toasts": []
+    },
+    {
+      "step": 12,
+      "input": {
+        "fill": "19901234567",
+        "note": "National Id No"
+      },
+      "focus": {
+        "tag": "input",
+        "formcontrolname": "PreAddressLine1",
+        "id": "PreAddressLine1",
+        "name": null,
+        "type": "text",
+        "text": null
+      },
+      "focusKey": "PreAddressLine1",
+      "dialogs": [],
+      "toasts": []
+    },
+    {
+      "step": 13,
+      "input": {
+        "fill": "ROAD 1",
+        "note": "Present Address Line"
+      },
+      "focus": {
+        "tag": "input",
+        "formcontrolname": "PreVillageCode",
+        "id": "PreVillageCode",
+        "name": null,
+        "type": "text",
+        "text": null
+      },
+      "focusKey": "PreVillageCode",
+      "dialogs": [],
+      "toasts": []
+    },
+    {
+      "step": 14,
+      "input": {
+        "fill": "",
+        "note": "Village code (no villages in the sim DB)"
+      },
+      "focus": {
+        "tag": "input",
+        "formcontrolname": "PreMobile",
+        "id": "PreMobile",
+        "name": null,
+        "type": "text",
+        "text": null
+      },
+      "focusKey": "PreMobile",
+      "dialogs": [],
+      "toasts": []
+    },
+    {
+      "step": 15,
+      "input": {
+        "fill": "01700000000",
+        "note": "Mobile No"
+      },
+      "focus": {
+        "tag": "input",
+        "formcontrolname": "PreEmail",
+        "id": "PreEmail",
+        "name": null,
+        "type": "text",
+        "text": null
+      },
+      "focusKey": "PreEmail",
+      "dialogs": [],
+      "toasts": []
+    }
+  ]
+}
