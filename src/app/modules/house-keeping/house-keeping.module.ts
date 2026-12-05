@@ -141,7 +141,8 @@ import { CashReportControlByACTypeComponent } from './pages/cash-report-control-
     CommonModule,
     HouseKeepingRoutingModule,
     FormsModule,
-    ReactiveFormsModule,
+    // F1: keep Angular 11 behaviour for inputs with a static 'disabled' attribute (read-only again)
+    ReactiveFormsModule.withConfig({ callSetDisabledState: 'whenDisabledForLegacyCode' }),
     SharedComponentsModule,
     BsDatepickerModule,
   ],

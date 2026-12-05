@@ -402,7 +402,8 @@ import { SmsDetailsComponent } from './pages/sms-details/sms-details.component';
     CommonModule,
     AccountingRoutingModule,
     FormsModule,
-    ReactiveFormsModule,
+    // F1: keep Angular 11 behaviour for inputs with a static 'disabled' attribute (read-only again)
+    ReactiveFormsModule.withConfig({ callSetDisabledState: 'whenDisabledForLegacyCode' }),
     SharedComponentsModule,
     BsDatepickerModule,
   ],

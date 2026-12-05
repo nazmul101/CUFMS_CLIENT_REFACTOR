@@ -39,6 +39,7 @@
               "src/assets/css/icons.min.css",
               "src/assets/css/app.min.css",
               "node_modules/ngx-toastr/toastr.css",
+              "node_modules/ngx-spinner/animations/ball-scale-multiple.css",
               "node_modules/@fontsource/inter/latin-400.css",
               "node_modules/@fontsource/inter/latin-500.css",
               "node_modules/@fontsource/inter/latin-600.css",

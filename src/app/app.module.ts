@@ -46,7 +46,8 @@ import { AllMemberInformationComponent } from './pages/public/all-member-informa
         ToastrModule.forRoot(),
         NgbModule,
         FormsModule,
-        ReactiveFormsModule,
+        // F1: keep Angular 11 behaviour for inputs with a static 'disabled' attribute (read-only again)
+        ReactiveFormsModule.withConfig({ callSetDisabledState: 'whenDisabledForLegacyCode' }),
         BrowserAnimationsModule,
         StoreModule.forRoot(reducers, { metaReducers }),
         !environment.production ? StoreDevtoolsModule.instrument() : [],
