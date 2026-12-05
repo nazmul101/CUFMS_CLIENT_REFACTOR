@@ -29,7 +29,7 @@
   display: grid;
   grid-template-columns: repeat(12, minmax(0, 1fr));
   gap: 10px 14px;
-  align-items: end;
+  align-items: start;
   padding: 16px 20px;
 }
 .nm-s2 { grid-column: span 2; }
@@ -108,4 +108,22 @@
 }
 .nm-foot > * {
   margin: 0;
+}
+
+/* New (Phase 4.2): NID front / back */
+.nm-nid {
+  align-self: start;
+}
+.nm-file:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+.nm-nid-thumb {
+  margin-top: 6px;
+  max-width: 100%;
+  max-height: 110px;
+  border-radius: var(--cu-radius-field);
+  border: 1px solid var(--cu-border);
+  object-fit: contain;
+  background: var(--cu-readonly);
 }

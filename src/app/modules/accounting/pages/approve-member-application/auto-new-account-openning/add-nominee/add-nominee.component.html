@@ -152,6 +152,26 @@
         (focusout)="sharePercentageCalculate($event)"
         />
     </div>
+
+    <!-- New (Phase 4.2): nominee NID front / back images, saved to member documents after Submit / Update -->
+    @for (side of nidSides; track side.type) {
+      <div class="cu-field nm-s3 nm-nid" data-new-item>
+        <label class="cu-label" [attr.for]="'nm-' + side.type">{{ side.label }}</label>
+        <input
+          #nidInput
+          [id]="'nm-' + side.type"
+          type="file"
+          class="nm-file"
+          accept="image/jpeg,image/png"
+          [disabled]="!nidEnabled"
+          [title]="nidEnabled ? '' : 'Save the nominee first'"
+          (change)="selectNid($event, side.type)"
+          />
+        @if (nid[side.type].preview) {
+          <img class="nm-nid-thumb" [src]="nid[side.type].preview" [alt]="side.label" />
+        }
+      </div>
+    }
   </div>
 
   @if (nomineeList.length != 0) {
