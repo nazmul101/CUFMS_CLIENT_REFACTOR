@@ -1,29 +1,31 @@
 <app-main-wrapper [module]="module">
-  <form [formGroup]="cashDepositForm" class="form-horizontal" >
-    <div class="row">
-      <div class="col-xl-8 col-md-8">
-        <p class="bg-primary text-center text-light bg-secondary title">
-          Cash Transaction - DEPOSIT
-        </p>
-        <div class="card first__part">
-          <!-- <div class="card-header bg-primary">
-          <h4 class="card-title text-white mb-0">
-            Cash Transaction - DEPOSIT
-          </h4>
-        </div> -->
-        <div class="card-body">
-          @if (inputHelpData.ShowOldAccNo) {
-            <div class="form-group row">
-              <label class="col-md-3 col-form-label">A/C Type:</label>
-              <div class="col-md-2">
-                <input id="AccountTypeCode" type="text" class="form-control"  formControlName="AccountTypeCode" (change)="
-                    onAccountTypeChange(cashDepositForm.value.AccountTypeCode)
-                  " appOnlyNumber  (keydown)="onEnterAccTypeHandler($event)"/>
-                </div>
-                <div class="col-md-4">
-                <select class="form-control pt-0" formControlName="AccountType" (change)="
-                    onAccountTypeChange(cashDepositForm.value.AccountType)
-                  ">
+  <form [formGroup]="cashDepositForm" class="cd cu-ui">
+    <!-- Page title -->
+    <div class="cd-top">
+      <div>
+        @if (module === '1') {
+          <div class="cu-crumb">CS Transaction › Collection Transactions › Cash Deposit</div>
+        }
+        <h1 class="cu-page-title">Cash Transaction - DEPOSIT</h1>
+      </div>
+      <span class="cd-chip">User Cash Code :<b class="cu-mono">{{ inputHelpData.UserCashCode }}</b></span>
+    </div>
+
+    <div class="cd-cols">
+      <div class="cd-main">
+        <!-- Entry card: [A/C Type → Old A/c No. → Manual A/c No.] → Member No. → Voucher No. -->
+        <section class="cu-card">
+          <div class="cd-grid">
+            @if (inputHelpData.ShowOldAccNo) {
+              <div class="cu-field cd-s6">
+                <label class="cu-label" for="AccountTypeCode">A/C Type:</label>
+                <div class="cu-codelist">
+                  <input id="AccountTypeCode" type="text" class="cu-input cu-mono" formControlName="AccountTypeCode" (change)="
+                      onAccountTypeChange(cashDepositForm.value.AccountTypeCode)
+                    " appOnlyNumber (keydown)="onEnterAccTypeHandler($event)"/>
+                  <select class="cu-input cu-select" formControlName="AccountType" (change)="
+                      onAccountTypeChange(cashDepositForm.value.AccountType)
+                    ">
                     <option value="0">-Select-</option>
                     @for (item of inputHelpData.AccountTypeList; track item) {
                       <option [value]="item.Id">
@@ -35,512 +37,296 @@
               </div>
             }
             @if (inputHelpData.ShowOldAccNo) {
-              <div class="form-group row">
-                <label class="col-md-3 col-form-label">Old A/c No.:</label>
-                <div class="col-md-2">
-                  <input id="OldAccountNo" type="text" class="form-control" formControlName="OldAccountNo"
-                    (change)="onOldAccNoChange()" (keydown)="onEnterOldAccHandler($event)" appOnlyNumberWithoutDecimal/>
-                  </div>
-                </div>
-              }
-              @if (ManualAccFlag) {
-                <div class="form-group row" >
-                  <label class="col-md-3 col-form-label">Manual A/c No.:</label>
-                  <div class="col-md-2">
-                    <input id="ManualAccountNo" type="text" class="form-control" formControlName="ManualAccountNo"
-                      (keydown)="onEnterManualAccHandler($event)" appOnlyNumberWithoutDecimal/>
-                    </div>
-                  </div>
-                }
-
-
-
-                <div class="form-group row" >
-                  <label class="col-md-3 col-form-label">Member No. :<span class="text-danger">*</span></label>
-                  <div class="col-md-2">
-                    <input id="MemberNo" type="text" class="form-control" formControlName="MemberNo"
-                      (change)="onMemberChange()" appOnlyNumber  (keydown)="onMemberEnterEvent($event)" />
-                    </div>
-                    <label class="col-md-4 col-form-label">{{
-                      detailsData.MemberName
-                    }}</label>
-                    <div>
-                      <!-- <button class="btn btn-success mr-2" type="button" (click)="showAllMember()">
-                      Search
-                    </button> -->
-                    <button class="btn btn-success" type="button" (click)="getReportToken()">
-                      View Transactions
-                    </button>
-                  </div>
-
-                </div>
-
-                <!-- <div class="form-group row">
-                <div>
-                  <button class="btn btn-success" (click)="getReportToken()">
-                    View Transactions
-                  </button>
-                </div>
-              </div> -->
-
-              <div class="form-group row">
-                @if (!UserData?.AutoVchflag) {
-                  <label class="col-md-3 col-form-label">Voucher No. :<span
-                  class="text-danger">*</span></label>
-                }
-                @if (!UserData?.AutoVchflag) {
-                  <div class="col-md-2">
-                    <input id="VoucherNo" type="text" class="form-control" formControlName="VoucherNo"
-                      (change)="onVchNoChange()" />
-                    </div>
-                  }
-                  <div class="checkbox">
-                    <input id="checkbox0" type="checkbox" formControlName="GLCodeHelp" />
-                    <label for="checkbox0"> GL Code Help </label>
-                  </div>
-
-                  <label class="col-md-3 col-form-label">User Cash Code :{{ inputHelpData.UserCashCode }}</label>
-                </div>
-
-                @if (!cashDepositForm.value.GLCodeHelp) {
-                  <div class="row d-block topSection f-ss-14px">
-                    <div class="d-flex deposit-account-list-header">
-                      <div class="col-md-2">GL Code</div>
-                      <div class="col-md-3">Description</div>
-                      <div class="col-md-2">Amount</div>
-                      <div class="col-md-1">A/c Type</div>
-                      <div class="col-md-2">A/C No.</div>
-                      <div class="col-md-2">A/C Balance</div>
-                    </div>
-                    @for (
-                      item of cashDepositForm.get('DepositedAccountList')[
-                      'controls'
-                      ]; track
-                      item; let i = $index) {
-                      <div style="margin-bottom: 10px" formArrayName="DepositedAccountList">
-                        <div class="row" [formGroupName]="i" id="{{ 'myDepositList' + i }}">
-                          <div class="col-md-2">
-                            <input id="{{ 'GLAccNo' + i }}" class="form-control" formControlName="GLAccNo"
-                              (keydown)="onGLAccNoEnterHandler($event,i,item)"
-                              onfocus="this.select()"
-                              onClick="this.setSelectionRange(0, this.value.length)" appOnlyNumber/>
-                            </div>
-                            <div class="col-md-3">
-                              <input class="form-control" readonly formControlName="GLAccDesc" />
-                            </div>
-                            <div class="col-md-2">
-                              <input id="{{ 'TrnAmount' + i }}" class="form-control" type="text" formControlName="TrnAmount"
-                                (change)="onAmountChange(i, item)" (keydown)="onAmountEnterHandler($event,i,item)"
-                                onClick="this.setSelectionRange(0, this.value.length);" onfocus="this.select()" appOnlyNumber/>
-                              </div>
-                              <div class="col-md-1">
-                                <input class="form-control" readonly type="text" formControlName="AccType" />
-                              </div>
-                              <div class="col-md-2">
-                                <input class="form-control" readonly type="text" formControlName="AccNo" />
-                              </div>
-                              <div class="col-md-2">
-                                <input class="form-control" style="width: 80%; float: left" readonly type="text"
-                                  formControlName="AccBalance" />
-                                  <i class="mdi mdi-delete-alert-outline" style="cursor: pointer" (click)="deleteItem(i, item)"></i>
-                                </div>
-                              </div>
-                            </div>
-                          }
-                        </div>
-                      }
-
-                      @if (cashDepositForm.value.GLCodeHelp) {
-                        <table class="table">
-                          <tr style="background-color: YellowGreen">
-                            <td>A/c Type</td>
-                            <td>A/c Title</td>
-                            <td>A/c No.</td>
-                            <td>Old A/c</td>
-                            <td>Manual A/c</td>
-                            <td>GL Code</td>
-                            <td></td>
-                          </tr>
-                          @for (item of detailsData.AccountGroupList; track item; let i = $index) {
-                            <tr>
-                              <td>{{ item.AccType }}</td>
-                              <td>{{ item.GLAccDesc }}</td>
-                              <td>{{ item.AccNo }}</td>
-                              <td>{{ item.AccOldNumber }}</td>
-                              <td>{{ item.AccPrevNumber }}</td>
-                              <td>{{ item.GLAccNo }}</td>
-                              <td class="gl-help-list-link" (click)="setFromGlHelp(item)">
-                                Select
-                              </td>
-                            </tr>
-                          }
-                        </table>
-                      }
-                    </div>
-                  </div>
-                  <div class="card" style="margin-top: 30px">
-                    <div class="card-body">
-                      <div class="form-group row">
-                        <label class="col-md-3 col-form-label">Special Instruction :</label>
-                        <div class="col-md-8">
-                          <div class="col-form-label">
-                            <input type="text" class="form-control" formControlName="SpecialInstruction" />
-                          </div>
-                        </div>
-                      </div>
-                      <div class="form-group row">
-                        <label class="col-md-3 col-form-label">Total Amount :</label>
-                        <div class="col-md-2">
-                          <div class="col-form-label">
-                            <input type="text" class="form-control" disabled formControlName="TotalAmount" />
-                          </div>
-                        </div>
-                      </div>
-                      <div class="form-group row">
-                        <label class="col-md-3 col-form-label">Amount Received :</label>
-                        <div class="col-md-2">
-                          <div class="col-form-label">
-                            <input type="text" class="form-control" formControlName="AmountReceived"
-                              (change)="onAmountReceived()" (keydown)="onAmountReceivedEnterHandler($event)" onfocus="this.select()" id="amount_received" appOnlyNumber/>
-                            </div>
-                          </div>
-                          <label class="col-md-2 col-form-label">Refund :</label>
-                          <div class="col-md-2">
-                            <div class="col-form-label">
-                              <input type="text" class="form-control" disabled formControlName="RefundAmount" />
-                            </div>
-                          </div>
-
-                        </div>
-                        <div class="col-md-6 mx-auto mb-2">
-                          <button id ="update" type="button" class="btn btn-success btn_1" (click)="onCreate()">
-                            Update
-                          </button>
-                          <button
-                            type="button"
-                            class="btn btn-info ml-2"
-                            (click)="refresh()"
-                            >
-                            Refresh
-                          </button>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                  <div class="col-xl-4 col-md-4">
-                    <p class="bg-primary text-center text-light bg-secondary title">
-                      A/C Information
-                    </p>
-                    <div class="card">
-                      <!-- <div class="card-header bg-primary">
-                      <h4 class="card-title text-white mb-0">A/C Information</h4>
-                    </div> -->
-                    <div class="card-body">
-                      <div class="form-group row">
-                        <label class="col-md-6 col-form-label">Account No. :</label>
-                        <div class="col-md-6">
-                          <div class="col-form-label">
-                            {{ accountDetailsData.AccountNo }}
-                          </div>
-                        </div>
-                      </div>
-                      @if (atyclass1) {
-                        <div class="form-group row">
-                          <label class="col-md-6 col-form-label">Ledger Balance :</label>
-                          <div class="col-md-6">
-                            <div class="col-form-label">
-                              {{ accountDetailsData.LadgerBalance.toLocaleString('en-US', { minimumFractionDigits: 2 }) }}
-                            </div>
-                          </div>
-                        </div>
-                      }
-                      <div class="form-group row">
-                        @if (atyclass1) {
-                          <label class="col-md-6 col-form-label">Hold Balance Dr. :</label>
-                        }
-                        <div class="col-md-6">
-                          <div class="col-form-label">
-                            {{ accountDetailsData.HoldBalanceDr }}
-                          </div>
-                        </div>
-                      </div>
-                      <div class="form-group row">
-                        @if (atyclass1) {
-                          <label class="col-md-6 col-form-label">Hold Balance Cr. :</label>
-                        }
-                        <div class="col-md-6">
-                          <div class="col-form-label">
-                            {{ accountDetailsData.HoldBalanceCr }}
-                          </div>
-                        </div>
-                      </div>
-                      <div class="form-group row">
-                        @if (atyclass1) {
-                          <label class="col-md-6 col-form-label">Open Date :</label>
-                        }
-                        <div class="col-md-6">
-                          <div class="col-form-label">
-                            {{ accountDetailsData.OpenDate }}
-                          </div>
-                        </div>
-                      </div>
-                      @if (atyclass3 || atyclass4) {
-                        <div class="form-group row">
-                          <label class="col-md-6 col-form-label">Loan Expiry Date : </label>
-                          <div class="col-md-6">
-                            <div class="col-form-label">
-                              {{ accountDetailsData.AccLoanExpiryDate }}
-                            </div>
-                          </div>
-                        </div>
-                      }
-                      @if (atyclass1) {
-                        <div class="form-group row">
-                          <label class="col-md-6 col-form-label">Last Transaction Date :</label>
-                          <div class="col-md-6">
-                            <div class="col-form-label">
-                              {{ accountDetailsData.LastTrnDate }}
-                            </div>
-                          </div>
-                        </div>
-                      }
-                      <!-- <div class="form-group row" >
-                      <label class="col-md-6 col-form-label">Lien Amount :</label>
-                      <div class="col-md-6">
-                        <div class="col-form-label">
-                          {{ accountDetailsData.LienAmt }}
-                        </div>
-                      </div>
-                    </div> -->
-                    @if (atyclass2) {
-                      <div class="form-group row">
-                        <label class="col-md-6 col-form-label">Maturity Date :</label>
-                        <div class="col-md-6">
-                          <div class="col-form-label">
-                            {{ accountDetailsData.MatruityDate }}
-                          </div>
-                        </div>
-                      </div>
-                    }
-                    @if (atyclass2) {
-                      <div class="form-group row">
-                        <label class="col-md-6 col-form-label">Period(Month) :</label>
-                        <div class="col-md-6">
-                          <div class="col-form-label">
-                            {{ accountDetailsData.Period }}
-                          </div>
-                        </div>
-                      </div>
-                    }
-                    @if (atyclass2) {
-                      <div class="form-group row">
-                        <label class="col-md-6 col-form-label">Deposit Amt. :</label>
-                        <div class="col-md-6">
-                          <div class="col-form-label">
-                            {{ accountDetailsData.DepositAmount.toLocaleString('en-US', { minimumFractionDigits: 2 }) }}
-                          </div>
-                        </div>
-                      </div>
-                    }
-                    @if (atyclass2) {
-                      <div class="form-group row">
-                        <label class="col-md-6 col-form-label">Total Deposit Amt. :</label>
-                        <div class="col-md-6">
-                          <div class="col-form-label">
-                            {{ accountDetailsData.TotalDeposit.toLocaleString('en-US', { minimumFractionDigits: 2 }) }}
-                          </div>
-                        </div>
-                      </div>
-                    }
-                    @if (atyclass2) {
-                      <div class="form-group row">
-                        <label class="col-md-6 col-form-label">Upto Deposit Date :</label>
-                        <div class="col-md-6">
-                          <div class="col-form-label">
-                            {{ accountDetailsData.UptoDepositDate }}
-                          </div>
-                        </div>
-                      </div>
-                    }
-                    @if (atyclass2) {
-                      <div class="form-group row">
-                        <label class="col-md-6 col-form-label">Upto Deposit Period :</label>
-                        <div class="col-md-6">
-                          <div class="col-form-label">
-                            {{ accountDetailsData.UptoDepositPeriod }}
-                          </div>
-                        </div>
-                      </div>
-                    }
-                    @if (atyclass2 && accountDetailsData.DueDepositAmt != '00.00' && accountDetailsData.DueDepositAmt) {
-                      <div class="form-group row">
-                        <label class="col-md-6 col-form-label">Due Deposit Amt. :</label>
-                        <div class="col-md-6">
-                          <div class="col-form-label">
-                            {{ accountDetailsData.DueDepositAmt.toLocaleString('en-US', { minimumFractionDigits: 2 }) }}
-                          </div>
-                        </div>
-                      </div>
-                    }
-                    @if (atyclass2 && accountDetailsData.DueDepositAmt != '00.00' && accountDetailsData.DueDepositAmt) {
-                      <div class="form-group row">
-                        <label class="col-md-6 col-form-label">No. of Due Period :</label>
-                        <div class="col-md-6">
-                          <div class="col-form-label">
-                            {{ accountDetailsData.DuePeriod }}
-                          </div>
-                        </div>
-                      </div>
-                    }
-                    @if (atyclass3 || atyclass4) {
-                      <div class="form-group row">
-                        <label class="col-md-6 col-form-label">Sanction Amount :</label>
-                        <div class="col-md-6">
-                          <div class="col-form-label">
-                            {{ accountDetailsData.SancAmount.toLocaleString('en-US', { minimumFractionDigits: 2 }) }}
-                          </div>
-                        </div>
-                      </div>
-                    }
-                    @if (atyclass4) {
-                      <div class="form-group row">
-                        <label class="col-md-6 col-form-label">Disbursement Amount :</label>
-                        <div class="col-md-6">
-                          <div class="col-form-label">
-                            {{ accountDetailsData.DisbAmt.toLocaleString('en-US', { minimumFractionDigits: 2 }) }}
-                          </div>
-                        </div>
-                      </div>
-                    }
-                    @if (atyclass3 || atyclass4) {
-                      <div class="form-group row">
-                        <label class="col-md-6 col-form-label">Interest Rate :</label>
-                        <div class="col-md-6">
-                          <div class="col-form-label">
-                            {{ accountDetailsData.IntRate }}
-                          </div>
-                        </div>
-                      </div>
-                    }
-                    @if (atyclass3) {
-                      <div class="form-group row">
-                        <label class="col-md-6 col-form-label">Last Int. Post Date :</label>
-                        <div class="col-md-6">
-                          <div class="col-form-label">
-                            {{accountDetailsData.LastIntDate}}
-                          </div>
-                        </div>
-                      </div>
-                    }
-                    @if (atyclass4) {
-                      <div class="form-group row">
-                        <label class="col-md-6 col-form-label">Installment Amt. :</label>
-                        <div class="col-md-6">
-                          <div class="col-form-label">
-                            {{ accountDetailsData.InstlAmt.toLocaleString('en-US', { minimumFractionDigits: 2 }) }}
-                          </div>
-                        </div>
-                      </div>
-                    }
-                    @if (atyclass4) {
-                      <div class="form-group row">
-                        <label class="col-md-6 col-form-label">No. of Installment :</label>
-                        <div class="col-md-6">
-                          <div class="col-form-label">
-                            {{ accountDetailsData.NoInstl }}
-                          </div>
-                        </div>
-                      </div>
-                    }
-                    @if (atyclass4) {
-                      <div class="form-group row">
-                        <label class="col-md-6 col-form-label">Due Principal Amt. :</label>
-                        <div class="col-md-6">
-                          <div class="col-form-label">
-                            {{ accountDetailsData.DuePrincAmt.toLocaleString('en-US', { minimumFractionDigits: 2 }) }}
-                          </div>
-                        </div>
-                      </div>
-                    }
-                    @if (atyclass3) {
-                      <div class="form-group row">
-                        <label class="col-md-6 col-form-label">Curr.Interest Amt. :</label>
-                        <div class="col-md-6">
-                          <div class="col-form-label">
-                            {{ accountDetailsData.DueIntAmt.toLocaleString('en-US', { minimumFractionDigits: 2 }) }}
-                          </div>
-                        </div>
-                      </div>
-                    }
-                    @if (atyclass3 || atyclass4) {
-                      <div class="form-group row">
-                        <label class="col-md-6 col-form-label">Due Interest Amt. :</label>
-                        <div class="col-md-6">
-                          <div class="col-form-label">
-                            {{ accountDetailsData.DueIntAmt.toLocaleString('en-US', { minimumFractionDigits: 2 }) }}
-                          </div>
-                        </div>
-                      </div>
-                    }
-                    @if (atyclass4) {
-                      <div class="form-group row">
-                        <label class="col-md-6 col-form-label">No. of Defaulter Period :</label>
-                        <div class="col-md-6">
-                          <div class="col-form-label">
-                            {{ accountDetailsData.CtrlDuePeriod }}
-                          </div>
-                        </div>
-                      </div>
-                    }
-
-
-                    <div class="form-group row">
-                      <label class="col-md-6 col-form-label">&nbsp;</label>
-                      <div class="col-md-6">
-                        <div class="col-form-label"></div>
-                      </div>
-                    </div>
-                    <div class="form-group row">
-                      <label class="col-md-6 col-form-label">&nbsp;</label>
-                      <div class="col-md-6">
-                        <div class="col-form-label"></div>
-                      </div>
-                    </div>
-                  </div>
-                </div>
+              <div class="cu-field cd-s3">
+                <label class="cu-label" for="OldAccountNo">Old A/c No.:</label>
+                <input id="OldAccountNo" type="text" class="cu-input cu-mono" formControlName="OldAccountNo"
+                  (change)="onOldAccNoChange()" (keydown)="onEnterOldAccHandler($event)" appOnlyNumberWithoutDecimal/>
               </div>
+            }
+            @if (ManualAccFlag) {
+              <div class="cu-field cd-s3">
+                <label class="cu-label" for="ManualAccountNo">Manual A/c No.:</label>
+                <input id="ManualAccountNo" type="text" class="cu-input cu-mono" formControlName="ManualAccountNo"
+                  (keydown)="onEnterManualAccHandler($event)" appOnlyNumberWithoutDecimal/>
+              </div>
+            }
+            @if (inputHelpData.ShowOldAccNo || ManualAccFlag) {
+              <div class="cd-break"></div>
+            }
+
+            <div class="cu-field cd-s3">
+              <label class="cu-label" for="MemberNo">Member No. :<span class="cu-req">*</span></label>
+              <input id="MemberNo" type="text" class="cu-input cu-mono" formControlName="MemberNo"
+                (change)="onMemberChange()" appOnlyNumber (keydown)="onMemberEnterEvent($event)" />
             </div>
-            @if (showModal) {
-              <div class="modal_alert py-5">
-                <p class="text-center">Voucher Already Exist</p>
-                <p class="text-center">Wish to Edit Voucher Information ?</p>
-                <div class="col-md-6 mx-auto d-flex justify-content-between buttons">
-                  <button class="btn btn-primary" (click)="modalYes()">Yes</button>
-                  <button class="btn btn-danger" (click)="modalNo()">No</button>
-                </div>
-              </div>
-            }
-            @if (showPensionMessage) {
-              <div class="modal_alert py-5">
-                <p class="text-center">Current Month Deposit Posted</p>
-                <p class="text-center">Wish to Advance Deposit ?</p>
-                <div class="col-md-6 mx-auto d-flex justify-content-between buttons">
-                  <button class="btn btn-primary" (click)="PensionModalYes()">Yes</button>
-                  <button class="btn btn-danger" (click)="PensionModalNo()">No</button>
-                </div>
-              </div>
-            }
-            @if (showUpdateModal) {
-              <div class="modal_alert py-5">
-                <p class="text-center">Due Interest Remaining</p>
-                <p class="text-center">Wish to Close the Account ?</p>
-                <div class="col-md-6 mx-auto d-flex justify-content-between buttons">
-                  <button class="btn btn-primary" (click)="modalUpdateYes()">Yes</button>
-                  <button class="btn btn-danger" (click)="modalUpdateNo()">No</button>
-                </div>
-              </div>
-            }
+            <div class="cd-s6 cd-member">
+              @if (detailsData.MemberName) {
+                <span class="cd-avatar" aria-hidden="true">
+                  <svg width="15" height="15" viewBox="0 0 16 16"><circle cx="8" cy="5.5" r="2.8" stroke="currentColor" stroke-width="1.5" fill="none"/><path d="M2.5 14c0-3 2.4-4.5 5.5-4.5s5.5 1.5 5.5 4.5" stroke="currentColor" stroke-width="1.5" fill="none"/></svg>
+                </span>
+              }
+              <span class="cd-member__name">{{ detailsData.MemberName }}</span>
+            </div>
+            <div class="cd-s3 cd-right">
+              <button class="cu-btn" type="button" (click)="getReportToken()">
+                View Transactions
+              </button>
+            </div>
 
+            @if (!UserData?.AutoVchflag) {
+              <div class="cu-field cd-s3">
+                <label class="cu-label" for="VoucherNo">Voucher No. :<span class="cu-req">*</span></label>
+                <input id="VoucherNo" type="text" class="cu-input cu-mono" formControlName="VoucherNo"
+                  (change)="onVchNoChange()" />
+              </div>
+            }
+            <div class="cd-s4 cd-check">
+              <input id="checkbox0" type="checkbox" formControlName="GLCodeHelp" />
+              <label for="checkbox0">GL Code Help</label>
+            </div>
+          </div>
+        </section>
 
-          </form>
-        </app-main-wrapper>
+        <!-- Deposit lines (or the GL Code Help list) -->
+        <section class="cu-card cd-lines">
+          @if (!cashDepositForm.value.GLCodeHelp) {
+            <table class="cd-table">
+              <colgroup>
+                <col class="cd-c-gl"><col><col class="cd-c-amt"><col class="cd-c-type"><col class="cd-c-acno"><col class="cd-c-bal"><col class="cd-c-del">
+              </colgroup>
+              <thead>
+                <tr>
+                  <th>GL Code</th>
+                  <th>Description</th>
+                  <th class="cu-num">Amount</th>
+                  <th>A/c Type</th>
+                  <th>A/C No.</th>
+                  <th class="cu-num">A/C Balance</th>
+                  <th></th>
+                </tr>
+              </thead>
+              <tbody formArrayName="DepositedAccountList">
+                @for (
+                  item of cashDepositForm.get('DepositedAccountList')[
+                  'controls'
+                  ]; track
+                  item; let i = $index) {
+                  <tr [formGroupName]="i" id="{{ 'myDepositList' + i }}">
+                    <td>
+                      <input id="{{ 'GLAccNo' + i }}" class="cu-input cu-mono" formControlName="GLAccNo"
+                        (keydown)="onGLAccNoEnterHandler($event,i,item)"
+                        onfocus="this.select()"
+                        onClick="this.setSelectionRange(0, this.value.length)" appOnlyNumber/>
+                    </td>
+                    <td>
+                      <input class="cu-input" readonly formControlName="GLAccDesc" />
+                    </td>
+                    <td>
+                      <input id="{{ 'TrnAmount' + i }}" class="cu-input cu-mono cd-num" type="text" formControlName="TrnAmount"
+                        (change)="onAmountChange(i, item)" (keydown)="onAmountEnterHandler($event,i,item)"
+                        onClick="this.setSelectionRange(0, this.value.length);" onfocus="this.select()" appOnlyNumber/>
+                    </td>
+                    <td>
+                      <input class="cu-input cu-mono" readonly type="text" formControlName="AccType" />
+                    </td>
+                    <td>
+                      <input class="cu-input cu-mono" readonly type="text" formControlName="AccNo" />
+                    </td>
+                    <td>
+                      <input class="cu-input cu-mono cd-num" readonly type="text" formControlName="AccBalance" />
+                    </td>
+                    <td class="cd-del">
+                      <i class="mdi mdi-delete-alert-outline" title="Delete" (click)="deleteItem(i, item)"></i>
+                    </td>
+                  </tr>
+                }
+              </tbody>
+            </table>
+          }
+
+          @if (cashDepositForm.value.GLCodeHelp) {
+            <table class="cu-table cd-help">
+              <tr>
+                <th>A/c Type</th>
+                <th>A/c Title</th>
+                <th>A/c No.</th>
+                <th>Old A/c</th>
+                <th>Manual A/c</th>
+                <th>GL Code</th>
+                <th></th>
+              </tr>
+              @for (item of detailsData.AccountGroupList; track item; let i = $index) {
+                <tr>
+                  <td class="cu-mono">{{ item.AccType }}</td>
+                  <td>{{ item.GLAccDesc }}</td>
+                  <td class="cu-mono">{{ item.AccNo }}</td>
+                  <td class="cu-mono">{{ item.AccOldNumber }}</td>
+                  <td class="cu-mono">{{ item.AccPrevNumber }}</td>
+                  <td class="cu-mono">{{ item.GLAccNo }}</td>
+                  <td class="gl-help-list-link" (click)="setFromGlHelp(item)">
+                    Select
+                  </td>
+                </tr>
+              }
+            </table>
+          }
+        </section>
+
+        <!-- Totals -->
+        <section class="cu-card">
+          <div class="cd-grid">
+            <div class="cu-field cd-s12">
+              <label class="cu-label">Special Instruction :</label>
+              <input type="text" class="cu-input" formControlName="SpecialInstruction" />
+            </div>
+            <div class="cu-field cd-s4">
+              <label class="cu-label">Total Amount :</label>
+              <input type="text" class="cu-input cu-mono cd-total" disabled formControlName="TotalAmount" />
+            </div>
+            <div class="cu-field cd-s4">
+              <label class="cu-label" for="amount_received">Amount Received :</label>
+              <input type="text" class="cu-input cu-mono cd-total" formControlName="AmountReceived"
+                (change)="onAmountReceived()" (keydown)="onAmountReceivedEnterHandler($event)" onfocus="this.select()" id="amount_received" appOnlyNumber/>
+            </div>
+            <div class="cu-field cd-s4">
+              <label class="cu-label">Refund :</label>
+              <input type="text" class="cu-input cu-mono cd-total" [class.cd-refund]="+cashDepositForm.getRawValue().RefundAmount > 0"
+                disabled formControlName="RefundAmount" />
+            </div>
+          </div>
+          <div class="cd-actions">
+            <button id="update" type="button" class="cu-btn cu-btn--primary cd-btn-wide" (click)="onCreate()">
+              Update
+            </button>
+            <button type="button" class="cu-btn" (click)="refresh()">
+              Refresh
+            </button>
+          </div>
+        </section>
+      </div>
+
+      <!-- A/C Information (rows change with the account type class, exactly as before) -->
+      <aside class="cu-card cd-info">
+        <div class="cd-info__head">
+          <div class="cd-info__title">A/C Information</div>
+          <div class="cd-info__row">
+            <span>Account No. :</span>
+            <span class="cu-mono cd-info__acno">{{ accountDetailsData.AccountNo }}</span>
+          </div>
+          @if (atyclass1) {
+            <div class="cd-info__row cd-info__row--bal">
+              <span>Ledger Balance :</span>
+              <span class="cu-mono cd-info__bal">{{ accountDetailsData.LadgerBalance.toLocaleString('en-US', { minimumFractionDigits: 2 }) }}</span>
+            </div>
+          }
+        </div>
+        <div class="cd-info__body">
+          <div class="cd-irow">
+            <span>@if (atyclass1) {Hold Balance Dr. :}</span>
+            <span>{{ accountDetailsData.HoldBalanceDr }}</span>
+          </div>
+          <div class="cd-irow">
+            <span>@if (atyclass1) {Hold Balance Cr. :}</span>
+            <span>{{ accountDetailsData.HoldBalanceCr }}</span>
+          </div>
+          <div class="cd-irow">
+            <span>@if (atyclass1) {Open Date :}</span>
+            <span>{{ accountDetailsData.OpenDate }}</span>
+          </div>
+          @if (atyclass3 || atyclass4) {
+            <div class="cd-irow"><span>Loan Expiry Date : </span><span>{{ accountDetailsData.AccLoanExpiryDate }}</span></div>
+          }
+          @if (atyclass1) {
+            <div class="cd-irow"><span>Last Transaction Date :</span><span>{{ accountDetailsData.LastTrnDate }}</span></div>
+          }
+          @if (atyclass2) {
+            <div class="cd-irow"><span>Maturity Date :</span><span>{{ accountDetailsData.MatruityDate }}</span></div>
+          }
+          @if (atyclass2) {
+            <div class="cd-irow"><span>Period(Month) :</span><span>{{ accountDetailsData.Period }}</span></div>
+          }
+          @if (atyclass2) {
+            <div class="cd-irow"><span>Deposit Amt. :</span><span>{{ accountDetailsData.DepositAmount.toLocaleString('en-US', { minimumFractionDigits: 2 }) }}</span></div>
+          }
+          @if (atyclass2) {
+            <div class="cd-irow"><span>Total Deposit Amt. :</span><span>{{ accountDetailsData.TotalDeposit.toLocaleString('en-US', { minimumFractionDigits: 2 }) }}</span></div>
+          }
+          @if (atyclass2) {
+            <div class="cd-irow"><span>Upto Deposit Date :</span><span>{{ accountDetailsData.UptoDepositDate }}</span></div>
+          }
+          @if (atyclass2) {
+            <div class="cd-irow"><span>Upto Deposit Period :</span><span>{{ accountDetailsData.UptoDepositPeriod }}</span></div>
+          }
+          @if (atyclass2 && accountDetailsData.DueDepositAmt != '00.00' && accountDetailsData.DueDepositAmt) {
+            <div class="cd-irow cd-irow--due"><span>Due Deposit Amt. :</span><span>{{ accountDetailsData.DueDepositAmt.toLocaleString('en-US', { minimumFractionDigits: 2 }) }}</span></div>
+          }
+          @if (atyclass2 && accountDetailsData.DueDepositAmt != '00.00' && accountDetailsData.DueDepositAmt) {
+            <div class="cd-irow cd-irow--due"><span>No. of Due Period :</span><span>{{ accountDetailsData.DuePeriod }}</span></div>
+          }
+          @if (atyclass3 || atyclass4) {
+            <div class="cd-irow"><span>Sanction Amount :</span><span>{{ accountDetailsData.SancAmount.toLocaleString('en-US', { minimumFractionDigits: 2 }) }}</span></div>
+          }
+          @if (atyclass4) {
+            <div class="cd-irow"><span>Disbursement Amount :</span><span>{{ accountDetailsData.DisbAmt.toLocaleString('en-US', { minimumFractionDigits: 2 }) }}</span></div>
+          }
+          @if (atyclass3 || atyclass4) {
+            <div class="cd-irow"><span>Interest Rate :</span><span>{{ accountDetailsData.IntRate }}</span></div>
+          }
+          @if (atyclass3) {
+            <div class="cd-irow"><span>Last Int. Post Date :</span><span>{{accountDetailsData.LastIntDate}}</span></div>
+          }
+          @if (atyclass4) {
+            <div class="cd-irow"><span>Installment Amt. :</span><span>{{ accountDetailsData.InstlAmt.toLocaleString('en-US', { minimumFractionDigits: 2 }) }}</span></div>
+          }
+          @if (atyclass4) {
+            <div class="cd-irow"><span>No. of Installment :</span><span>{{ accountDetailsData.NoInstl }}</span></div>
+          }
+          @if (atyclass4) {
+            <div class="cd-irow"><span>Due Principal Amt. :</span><span>{{ accountDetailsData.DuePrincAmt.toLocaleString('en-US', { minimumFractionDigits: 2 }) }}</span></div>
+          }
+          @if (atyclass3) {
+            <div class="cd-irow"><span>Curr.Interest Amt. :</span><span>{{ accountDetailsData.DueIntAmt.toLocaleString('en-US', { minimumFractionDigits: 2 }) }}</span></div>
+          }
+          @if (atyclass3 || atyclass4) {
+            <div class="cd-irow"><span>Due Interest Amt. :</span><span>{{ accountDetailsData.DueIntAmt.toLocaleString('en-US', { minimumFractionDigits: 2 }) }}</span></div>
+          }
+          @if (atyclass4) {
+            <div class="cd-irow"><span>No. of Defaulter Period :</span><span>{{ accountDetailsData.CtrlDuePeriod }}</span></div>
+          }
+        </div>
+      </aside>
+    </div>
+
+    <!-- Yes / No pop-ups (same texts and handlers; buttons keep their default type as before) -->
+    @if (showModal) {
+      <div class="cu-confirm modal_alert">
+        <b class="cu-confirm__title">Voucher Already Exist</b>
+        <span class="cu-confirm__text">Wish to Edit Voucher Information ?</span>
+        <div class="cu-confirm__actions">
+          <button class="cu-btn cu-btn--primary" (click)="modalYes()">Yes</button>
+          <button class="cu-btn cu-btn--danger" (click)="modalNo()">No</button>
+        </div>
+      </div>
+    }
+    @if (showPensionMessage) {
+      <div class="cu-confirm modal_alert">
+        <b class="cu-confirm__title">Current Month Deposit Posted</b>
+        <span class="cu-confirm__text">Wish to Advance Deposit ?</span>
+        <div class="cu-confirm__actions">
+          <button class="cu-btn cu-btn--primary" (click)="PensionModalYes()">Yes</button>
+          <button class="cu-btn cu-btn--danger" (click)="PensionModalNo()">No</button>
+        </div>
+      </div>
+    }
+    @if (showUpdateModal) {
+      <div class="cu-confirm modal_alert">
+        <b class="cu-confirm__title">Due Interest Remaining</b>
+        <span class="cu-confirm__text">Wish to Close the Account ?</span>
+        <div class="cu-confirm__actions">
+          <button class="cu-btn cu-btn--primary" (click)="modalUpdateYes()">Yes</button>
+          <button class="cu-btn cu-btn--danger" (click)="modalUpdateNo()">No</button>
+        </div>
+      </div>
+    }
+  </form>
+</app-main-wrapper>

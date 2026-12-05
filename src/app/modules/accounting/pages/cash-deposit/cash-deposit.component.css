@@ -1,68 +1,274 @@
-@import url("https://fonts.googleapis.com/css2?family=Passion+One&display=swap");
-.card-body {
-  padding-top: 2px !important;
-  padding-bottom: 0px !important;
-}
-.card-body {
-  padding-top: 2px !important;
-  padding-bottom: 0px !important;
-}
-.first__part {
-  border: none !important;
+/*
+ * Cash Deposit, new UI (design-v1 Foundations / Components; page layout from the
+ * CashDeposit mockup). Styling only: ids, formControlNames and Enter handlers are unchanged.
+ * Shared look comes from src/styles/cufms-components.css (cu-*); page layout is cd-*.
+ */
+.cd {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 18px 10px 24px;
 }
 
-.btn .btn_1 {
-  padding: 4px 40px !important;
-  transition: 0.7s ease-in;
-  /* background: #6dad4f; */
-  color: #fff;
+/* ---------- Title row ---------- */
+.cd-top {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
 }
-#Data {
-  font-family: Arial, Helvetica, sans-serif;
+.cd-chip {
+  font-size: 12px;
+  color: var(--cu-muted);
+  background: var(--cu-surface);
+  border: 1px solid var(--cu-border);
+  border-radius: var(--cu-radius-card);
+  padding: 6px 10px;
+  display: inline-flex;
+  gap: 6px;
+  align-items: baseline;
+  white-space: nowrap;
+}
+.cd-chip b {
+  color: var(--cu-text);
+}
+
+/* ---------- Two columns: entry + A/C information ---------- */
+.cd-cols {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 330px;
+  gap: 16px;
+  align-items: start;
+}
+.cd-main {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+}
+@media (max-width: 1100px) {
+  .cd-cols {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* ---------- 12-column form grid ---------- */
+.cd-grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 12px 14px;
+  align-items: end;
+  padding: 14px 16px;
+}
+.cd-s3 { grid-column: span 3; }
+.cd-s4 { grid-column: span 4; }
+.cd-s6 { grid-column: span 6; }
+.cd-s12 { grid-column: span 12; }
+.cd-break { grid-column: 1 / -1; height: 0; border-top: 1px solid #f0f3f7; }
+.cd-right { text-align: right; }
+
+.cd-member {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: var(--cu-field-h);
+  min-width: 0;
+}
+.cd-avatar {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: var(--cu-primary-soft);
+  color: var(--cu-primary);
+  display: grid;
+  place-items: center;
+  flex: none;
+}
+.cd-member__name {
+  font-size: 15px;
+  font-weight: 700;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.cd-check {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: var(--cu-field-h);
+}
+.cd-check input {
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  accent-color: var(--cu-primary);
+}
+.cd-check label {
+  margin: 0;
+  font-size: 13px;
+  color: var(--cu-text);
+  cursor: pointer;
+}
+
+/* ---------- Deposit lines ---------- */
+.cd-lines {
+  overflow: hidden;
+}
+.cd-table {
   border-collapse: collapse;
   width: 100%;
+  table-layout: fixed;
+  font-size: 13px;
 }
-.iframeStyle {
-  height: 1500px;
-  width: 100%;
-  z-index: 20;
-  position: relative;
-  margin-top: 50px;
-  border: 0;
+.cd-table th {
+  background: var(--cu-readonly);
+  color: var(--cu-muted);
+  font-size: 11px;
+  font-weight: 600;
+  text-align: left;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  padding: 8px 10px;
+}
+.cd-table td {
+  padding: 5px 6px;
+  border-top: 1px solid var(--cu-divider);
+}
+.cd-table .cu-input {
+  height: 32px;
+}
+.cd-table .cu-num,
+.cd-num {
+  text-align: right;
+}
+.cd-c-gl { width: 112px; }
+.cd-c-amt { width: 130px; }
+.cd-c-type { width: 76px; }
+.cd-c-acno { width: 160px; }
+.cd-c-bal { width: 120px; }
+.cd-c-del { width: 40px; }
+.cd-del {
+  text-align: center;
+}
+.cd-del .mdi {
+  color: var(--cu-danger);
+  font-size: 18px;
+  cursor: pointer;
 }
 
-.holds-the-iframe {
-  background: url("/assets/images/loader.gif") top center no-repeat;
-}
-
-.deposit-account-list-header {
-  color: White;
-  background-color: #000084;
-  font-weight: bold;
-  margin-bottom: 10px;
+/* GL Code Help list */
+.cd-help th,
+.cd-help td {
+  padding: 7px 12px;
 }
 .gl-help-list-link {
-  color: blue;
+  color: var(--cu-primary);
+  font-weight: 600;
   text-decoration: underline;
   cursor: pointer;
 }
 
+/* ---------- Totals ---------- */
+.cu-input.cd-total {
+  text-align: right;
+  height: 42px;
+  font-size: 17px;
+  font-weight: 600;
+}
+.cu-input.cd-refund {
+  background: var(--cu-success-soft);
+  border-color: var(--cu-success);
+  color: var(--cu-success);
+}
+.cd-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  padding: 12px 16px;
+  border-top: 1px solid var(--cu-divider);
+}
+.cu-btn.cd-btn-wide {
+  padding: 0 24px;
+}
+
+/* ---------- A/C Information ---------- */
+.cd-info {
+  overflow: hidden;
+}
+.cd-info__head {
+  background: linear-gradient(135deg, var(--cu-primary), var(--cu-primary-dark));
+  color: #fff;
+  padding: 14px 16px;
+}
+.cd-info__title {
+  font-size: 12px;
+  opacity: 0.8;
+}
+.cd-info__row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 10px;
+  margin-top: 6px;
+}
+.cd-info__row > span:first-child {
+  font-size: 12px;
+  opacity: 0.8;
+}
+.cd-info__acno {
+  font-size: 15px;
+}
+.cd-info__row--bal {
+  margin-top: 10px;
+}
+.cd-info__bal {
+  font-size: 22px;
+}
+.cd-info__body {
+  padding: 6px 16px 12px;
+  min-height: 60px;
+}
+.cd-irow {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 7px 0;
+  border-bottom: 1px solid #f0f3f7;
+  font-size: 12.5px;
+  min-height: 33px;
+  box-sizing: border-box;
+}
+.cd-irow > span:first-child {
+  color: var(--cu-muted);
+}
+.cd-irow > span:last-child {
+  font-family: var(--cu-font-mono);
+  font-weight: 500;
+  font-size: 13px;
+  text-align: right;
+}
+.cd-irow--due > span:last-child {
+  color: var(--cu-danger);
+}
+
+/* ---------- Yes / No pop-ups (cu-confirm look; shown over the page as before, no backdrop) ---------- */
 .modal_alert {
-  background-color: #e9e9e9;
-  height: 200px;
-  width: 500px;
-  position: absolute;
-  top: 20%;
-  left: 20%;
+  position: fixed;
+  top: 28%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 420px;
+  max-width: calc(100vw - 32px);
+  z-index: 1050;
+  padding: 22px 20px 18px;
 }
-
-.buttons button {
-  padding: 3px 25px;
+.modal_alert .cu-confirm__title {
+  font-size: 15px;
 }
-.checkbox {
-  margin-left: 30px;
+.modal_alert .cu-confirm__text {
+  font-size: 13px;
 }
-
-/* button.btn.btn-success {
-  margin-left: 41rem !important;
-} */
+.modal_alert .cu-btn {
+  min-width: 84px;
+}
