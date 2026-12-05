@@ -1,0 +1,126 @@
+{
+  "route": "/accounting/cash-deposit",
+  "start": "#MemberNo",
+  "recordedFrom": "http://localhost:4420",
+  "recordedAt": "2026-12-05T08:55:39.252Z",
+  "startFocus": {
+    "tag": "input",
+    "formcontrolname": "MemberNo",
+    "id": "MemberNo",
+    "name": null,
+    "type": "text",
+    "text": null
+  },
+  "steps": [
+    {
+      "step": 1,
+      "input": {
+        "fill": "7",
+        "note": "Member No."
+      },
+      "focus": {
+        "tag": "input",
+        "formcontrolname": "VoucherNo",
+        "id": "VoucherNo",
+        "name": null,
+        "type": "text",
+        "text": null
+      },
+      "focusKey": "VoucherNo",
+      "dialogs": [],
+      "toasts": []
+    },
+    {
+      "step": 2,
+      "input": {
+        "fill": "9837779",
+        "note": "Voucher No."
+      },
+      "focus": {
+        "tag": "input",
+        "formcontrolname": "GLAccNo",
+        "id": "GLAccNo0",
+        "name": null,
+        "type": null,
+        "text": null
+      },
+      "focusKey": "GLAccNo#GLAccNo0",
+      "dialogs": [],
+      "toasts": []
+    },
+    {
+      "step": 3,
+      "input": {
+        "fill": "20211001",
+        "note": "GL Code (savings)"
+      },
+      "focus": {
+        "tag": "input",
+        "formcontrolname": "TrnAmount",
+        "id": "TrnAmount0",
+        "name": null,
+        "type": "text",
+        "text": null
+      },
+      "focusKey": "TrnAmount#TrnAmount0",
+      "dialogs": [],
+      "toasts": []
+    },
+    {
+      "step": 4,
+      "input": {
+        "fill": "100",
+        "note": "Amount"
+      },
+      "focus": {
+        "tag": "input",
+        "formcontrolname": "GLAccNo",
+        "id": "GLAccNo1",
+        "name": null,
+        "type": null,
+        "text": null
+      },
+      "focusKey": "GLAccNo#GLAccNo1",
+      "dialogs": [],
+      "toasts": []
+    },
+    {
+      "step": 5,
+      "input": {
+        "fill": "",
+        "note": "empty GL Code on the next row ends the list"
+      },
+      "focus": {
+        "tag": "input",
+        "formcontrolname": "AmountReceived",
+        "id": "amount_received",
+        "name": null,
+        "type": "text",
+        "text": null
+      },
+      "focusKey": "AmountReceived#amount_received",
+      "dialogs": [],
+      "toasts": []
+    },
+    {
+      "step": 6,
+      "input": {
+        "fill": "100",
+        "note": "Amount Received, then Enter = Update (posts)"
+      },
+      "focus": {
+        "tag": "body",
+        "formcontrolname": null,
+        "id": null,
+        "name": null,
+        "type": null,
+        "text": null
+      },
+      "focusKey": "body:",
+      "dialogs": [
+        "alert: TRANSACTION SUCESSFULLY DONE"
+      ],
+      "toasts": []
+    }
+  ]
+}

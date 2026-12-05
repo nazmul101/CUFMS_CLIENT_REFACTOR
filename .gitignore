@@ -51,3 +51,8 @@ Thumbs.db
 .vs/
 *.suo
 *.user
+
+# Playwright (e2e/) outputs
+/e2e/test-results
+/e2e/enter-order/results
+/playwright-report
