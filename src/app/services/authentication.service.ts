@@ -1,5 +1,5 @@
 import { Injectable } from '@angular/core';
-import { HttpClient, HttpHeaders } from '@angular/common/http';
+import { HttpBackend, HttpClient, HttpHeaders } from '@angular/common/http';
 import { Observable, throwError } from 'rxjs';
 import { retry, catchError } from 'rxjs/operators';
 
@@ -15,12 +15,23 @@ export class AuthenticationService {
       'Content-Type': 'application/json',
     },
   };
-  constructor(private httpClient: HttpClient) {}
+  /** Plain client without interceptors: the JWT interceptor sends a token-less request to /sign-in (dropping ?ab=). */
+  private rawClient: HttpClient;
+  constructor(private httpClient: HttpClient, httpBackend: HttpBackend) {
+    this.rawClient = new HttpClient(httpBackend);
+  }
 
   // GetVersion
   public GetVersion() {
     return this.httpClient.get<getVersionModel>(
       createUrl('Account/GetVersion')
+    );
+  }
+
+  // Cooperative display name for the login page (anonymous endpoint, nothing else is returned)
+  public GetCooperativeName() {
+    return this.rawClient.get<{ CooperativeName: string }>(
+      createUrl('ApplicationCommon/GetCooperativeName')
     );
   }
 

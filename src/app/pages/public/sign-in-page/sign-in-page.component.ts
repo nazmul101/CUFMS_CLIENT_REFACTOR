@@ -22,6 +22,11 @@ export class SignInPageComponent implements OnInit, OnDestroy {
   currentVersion: any;
   ipv4Address: string;
   terminalNo: any;
+  /** Display only: terminal number from the ?ab= link (the sign-in logic still reads it in checkTerminal). */
+  terminalFromLink: string = '';
+  /** Cooperative name shown before login (anonymous endpoint). */
+  cooperativeName: string = '';
+  showPassword = false;
 
   SignInForm: UntypedFormGroup;
   private destroy$: Subject<void> = new Subject<void>();
@@ -90,6 +95,15 @@ export class SignInPageComponent implements OnInit, OnDestroy {
     const value = new Date().getFullYear();
     this.currentYear = value;
 
+    this.terminalFromLink = this.route.snapshot.queryParams['ab'] ?? '';
+    this.authenticationService
+      .GetCooperativeName()
+      .pipe(takeUntil(this.destroy$))
+      .subscribe(
+        (d) => (this.cooperativeName = d?.CooperativeName ?? ''),
+        () => (this.cooperativeName = '')
+      );
+
     // commented out for query string issue
     // get currentVersion
     // this.authenticationService
@@ -111,6 +125,10 @@ export class SignInPageComponent implements OnInit, OnDestroy {
       LoginID: new UntypedFormControl('', [Validators.required]),
       Password: new UntypedFormControl(''),
     });
+  }
+
+  togglePassword() {
+    this.showPassword = !this.showPassword;
   }
 
   onEnterUsernameHandler(e: KeyboardEvent) {

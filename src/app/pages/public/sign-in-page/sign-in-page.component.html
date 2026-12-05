@@ -1,68 +1,86 @@
-<div class="auth-page">
-  <header class="auth-head">
-    <img
-      src="../../../../assets/images/implevista_logo.png"
-      alt="implevista_logo"
-      class="brand-logo"
-    />
-    <h1 class="title">Cooperative Union Banking Information System</h1>
-    <span class="title-rule"></span>
-  </header>
-
-  <div class="auth-card">
-    <aside class="auth-aside">
-      <div class="aside-body">
-        <h2 class="greet">{{ greetings }}</h2>
-        <p class="greet-sub">Enter appropriate credential details to login</p>
+<!-- Login, design: docs/design/project/Login.dc.html. Ids, handlers, maxlength and element order are unchanged. -->
+<div class="lg-page cu-ui">
+  <section class="lg-brand">
+    <div class="lg-brand__top">
+      <div class="lg-mark">CU</div>
+      <div>
+        <div class="lg-name">CUFMS</div>
+        <div class="lg-full">Cooperative Union Financial Management System</div>
       </div>
-    </aside>
+    </div>
+    <div class="lg-brand__mid">
+      @if (cooperativeName) {
+        <h1 class="lg-coop" id="cooperative-name">{{ cooperativeName }}</h1>
+      }
+      <p class="lg-tag cu-bn" lang="bn">সমিতির দৈনন্দিন লেনদেন, হিসাব ও রিপোর্ট — এক জায়গায়।</p>
+    </div>
+    @if (terminalFromLink) {
+      <div class="lg-facts">
+        <div class="lg-fact">
+          <div class="lg-fact__label">Terminal</div>
+          <div class="lg-fact__value cu-mono">{{ terminalFromLink }}</div>
+        </div>
+      </div>
+    }
+    <div class="lg-copy">
+      Copyright &copy; {{ currentYear }}
+      <a href="https://implevista.com/" target="_blank">ImpleVista</a> {{ currentVersion }}
+    </div>
+  </section>
 
-    <section class="auth-pane">
-      <form [formGroup]="SignInForm">
-        <h2 class="pane-title">Sign in</h2>
-        <p class="pane-sub">Use your assigned credentials to continue</p>
+  <section class="lg-side">
+    <form class="lg-form" [formGroup]="SignInForm">
+      <div>
+        <div class="cu-muted lg-greet">{{ greetings }}</div>
+        <h2 class="lg-title">Sign in</h2>
+        <p class="lg-sub">Use your assigned credentials to continue</p>
+      </div>
 
-        <label class="field">
-          <span class="field-label">User ID</span>
-          <input
-            appOnlyNumberWithoutDecimal
-            id="username"
-            type="text"
-            autocomplete="off"
-            placeholder="Enter your User ID"
-            formControlName="LoginID"
-            (keydown)="onKeyDownUsername($event)"
-            (keydown)="onEnterUsernameHandler($event)"
-          />
-        </label>
+      <div class="cu-field">
+        <label class="cu-label" for="username">User ID</label>
+        <input
+          appOnlyNumberWithoutDecimal
+          id="username"
+          class="cu-input lg-input"
+          type="text"
+          autocomplete="off"
+          placeholder="Enter your User ID"
+          formControlName="LoginID"
+          (keydown)="onKeyDownUsername($event)"
+          (keydown)="onEnterUsernameHandler($event)"
+        />
+      </div>
 
-        <label class="field">
-          <span class="field-label">Password</span>
+      <div class="cu-field">
+        <label class="cu-label" for="password">Password</label>
+        <div class="lg-pw">
           <input
             id="password"
-            type="password"
+            class="cu-input lg-input"
+            [type]="showPassword ? 'text' : 'password'"
             placeholder="Enter your password"
             formControlName="Password"
             maxlength="8"
             (keydown)="onEnterPasswordHandler($event)"
           />
-        </label>
+          <button
+            type="button"
+            class="lg-show"
+            tabindex="-1"
+            [attr.aria-pressed]="showPassword"
+            (click)="togglePassword()"
+          >
+            {{ showPassword ? 'Hide' : 'Show' }}
+          </button>
+        </div>
+      </div>
 
-        <button type="button" id="submit" (click)="submitSignIn()">
-          Sign In
-        </button>
-      </form>
-    </section>
-  </div>
-
-  <footer class="footer_main">
-    <p>
-      Copyright &copy; {{ currentYear }}
-      <a class="implevista" href="https://implevista.com/" target="_blank"
-        >ImpleVista</a
-      >
-      <span class="dot">&middot;</span> Management &amp; IT Consulting
-      {{ currentVersion }}
-    </p>
-  </footer>
+      <button type="button" id="submit" class="cu-btn cu-btn--primary lg-submit" (click)="submitSignIn()">
+        Sign In
+      </button>
+      @if (terminalFromLink) {
+        <div class="lg-term">Terminal no. from link: <b class="cu-mono">{{ terminalFromLink }}</b></div>
+      }
+    </form>
+  </section>
 </div>

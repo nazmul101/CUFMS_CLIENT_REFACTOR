@@ -1,16 +1,133 @@
+<!-- Dashboard, design: docs/design/project/Dashboard.dc.html. Module cards use the same modules API and the same click handler as before. -->
+<ng-template #ico let-k let-size="size">
+  <svg [attr.width]="size" [attr.height]="size" viewBox="0 0 16 16" aria-hidden="true">
+    @switch (k) {
+      @case ('cash') {
+        <rect x="1.5" y="4" width="13" height="8.5" rx="1.5" stroke="currentColor" stroke-width="1.5" fill="none" /><circle cx="8" cy="8.2" r="1.8" fill="currentColor" />
+      }
+      @case ('person') {
+        <circle cx="8" cy="5.5" r="2.8" stroke="currentColor" stroke-width="1.5" fill="none" /><path d="M2.5 14c0-3 2.4-4.5 5.5-4.5s5.5 1.5 5.5 4.5" stroke="currentColor" stroke-width="1.5" fill="none" />
+      }
+      @case ('ledger') {
+        <path d="M3 2.5h10v11H3zM5.5 6h5M5.5 9h5" stroke="currentColor" stroke-width="1.5" fill="none" />
+      }
+      @case ('reports') {
+        <path d="M2.5 13.5h11M4.5 11V7M8 11V4M11.5 11V8.5" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round" />
+      }
+      @case ('gear') {
+        <circle cx="8" cy="8" r="2.2" stroke="currentColor" stroke-width="1.5" fill="none" /><path d="M8 1.5v2M8 12.5v2M1.5 8h2M12.5 8h2M3.4 3.4l1.4 1.4M11.2 11.2l1.4 1.4M3.4 12.6l1.4-1.4M11.2 4.8l1.4-1.4" stroke="currentColor" stroke-width="1.4" />
+      }
+      @case ('star') {
+        <path d="M8 1.5 9.8 6l4.7.3-3.6 3 1.2 4.6L8 11.3l-4.1 2.6L5.1 9.3l-3.6-3L6.2 6Z" stroke="currentColor" stroke-width="1.3" fill="none" />
+      }
+      @case ('home') {
+        <path d="M2 7.5 8 2.5l6 5V14H2Z" stroke="currentColor" stroke-width="1.5" fill="none" />
+      }
+      @case ('check') {
+        <path d="m3.5 8.5 3 3 6-7" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" />
+      }
+    }
+  </svg>
+</ng-template>
+
 <app-main-wrapper>
-  <div class="row flex-column menu">
-    @for (item of dataList; track item) {
-      <div class="col-md-4 mx-auto border mt-5 menuList">
-        <!-- <a href="javascript:void(0);" [routerLink]="item.ModuleNo === 1 ? ['/accounting'] : (item.ModuleNo === 3?  ['/booth']:['/housekeeping'])"  class="dropdown-item notify-item text-center">
-        <p class="p-3">{{item.ModuleName}}</p>
-      </a> -->
-      <a (click)="checkProcessStartDate(item)"  class="dropdown-item notify-item text-center">
-        <p class="p-3">{{item.ModuleName}}</p>
-      </a>
+  <div class="db cu-ui">
+    <div class="db-top">
+      <div>
+        <div class="db-crumb">Home</div>
+        <h1 class="db-title">{{ greeting }}@if (userInfo?.IdsName) {, {{ userInfo.IdsName }}}</h1>
+      </div>
+      @if (todayBangla) {
+        <span lang="bn" class="db-date cu-bn">{{ todayBangla }}</span>
+      }
     </div>
-  }
-</div>
+
+    <div class="db-main">
+      <div class="db-col">
+        <div class="db-stats">
+          <div class="db-stat">
+            <span class="db-stat__ico db-ico--blue"><ng-container *ngTemplateOutlet="ico; context: { $implicit: 'home', size: 18 }"></ng-container></span>
+            <div class="db-stat__body">
+              <div class="db-stat__label">Process date</div>
+              <div class="db-stat__value cu-mono db-c--blue">{{ commonData?.ProcessDate || '-' }}</div>
+            </div>
+          </div>
+          <div class="db-stat">
+            <span class="db-stat__ico db-ico--amber"><ng-container *ngTemplateOutlet="ico; context: { $implicit: 'ledger', size: 18 }"></ng-container></span>
+            <div class="db-stat__body">
+              <div class="db-stat__label">Branch · Terminal</div>
+              <div class="db-stat__value cu-mono db-c--amber">{{ userInfo?.UserBranchNo ?? '-' }} · {{ terminalNo || '-' }}</div>
+            </div>
+          </div>
+          <div class="db-stat">
+            <span class="db-stat__ico db-ico--navy"><ng-container *ngTemplateOutlet="ico; context: { $implicit: 'cash', size: 18 }"></ng-container></span>
+            <div class="db-stat__body">
+              <div class="db-stat__label">Your cash code</div>
+              <div class="db-stat__value cu-mono db-c--navy">{{ commonData?.UserCashCode ?? '-' }}</div>
+            </div>
+          </div>
+          <div class="db-stat">
+            <span class="db-stat__ico db-ico--green"><ng-container *ngTemplateOutlet="ico; context: { $implicit: 'person', size: 18 }"></ng-container></span>
+            <div class="db-stat__body">
+              <div class="db-stat__label">Signed in as</div>
+              <div class="db-stat__value db-c--green">{{ userInfo?.IdsName || '-' }}</div>
+            </div>
+          </div>
+        </div>
+
+        @if (hasModule(1)) {
+          <section class="cu-card">
+            <div class="cu-card__head"><b>Quick actions</b><span class="db-hint">Opens the same screen as the menu</span></div>
+            <div class="db-actions">
+              @for (a of quickActions; track a.route) {
+                <a href="javascript:void(0);" class="db-action" (click)="openScreen(a.route)">
+                  <span class="db-action__ico"><ng-container *ngTemplateOutlet="ico; context: { $implicit: a.icon, size: 17 }"></ng-container></span>
+                  <span class="db-action__text"><b>{{ a.name }}</b><span lang="bn" class="cu-bn">{{ a.bn }}</span></span>
+                </a>
+              }
+            </div>
+          </section>
+        }
+
+        <section class="cu-card">
+          <div class="cu-card__head"><b>Modules</b></div>
+          <div class="db-modules">
+            @for (item of dataList; track item) {
+              <a (click)="checkProcessStartDate(item)" href="javascript:void(0);" class="db-module menuList">
+                <ng-container *ngTemplateOutlet="ico; context: { $implicit: initialModuleIcon(item.ModuleNo), size: 18 }"></ng-container>
+                <b>{{ item.ModuleName }}</b>
+              </a>
+            }
+          </div>
+        </section>
+      </div>
+
+      <div class="db-col">
+        @if (hasModule(1)) {
+          <section class="cu-card">
+            <div class="cu-card__head"><b>Before day end</b></div>
+            <div class="db-check">
+              @for (c of dayEndChecklist; track c.title; let i = $index) {
+                <a href="javascript:void(0);" class="db-check__row" (click)="openScreen(c.route)">
+                  <span class="db-check__no">{{ i + 1 }}</span>
+                  <span><b>{{ c.title }}</b><span class="db-check__text">{{ c.text }}</span></span>
+                </a>
+              }
+            </div>
+          </section>
+        }
+
+        <section class="cu-card">
+          <div class="cu-card__head"><b>Recently opened</b></div>
+          <div class="db-recent">
+            @for (r of recent; track r.route) {
+              <a href="javascript:void(0);" class="db-recent__row" (click)="openScreen(r.route)">{{ r.name }}<span class="cu-mono">{{ formatTime(r.time) }}</span></a>
+            } @empty {
+              <div class="db-recent__empty">Screens you open will be listed here.</div>
+            }
+          </div>
+        </section>
+      </div>
+    </div>
+  </div>
 </app-main-wrapper>
-
-
