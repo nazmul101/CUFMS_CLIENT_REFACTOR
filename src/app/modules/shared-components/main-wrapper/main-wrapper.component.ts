@@ -1,4 +1,5 @@
 import { Component, OnInit, Input, ChangeDetectionStrategy } from '@angular/core';
+import { ShellStateService } from 'src/app/services/shell-state.service';
 
 @Component({
     selector: 'app-main-wrapper',
@@ -10,7 +11,7 @@ import { Component, OnInit, Input, ChangeDetectionStrategy } from '@angular/core
 export class MainWrapperComponent implements OnInit {
   @Input() module = '';
 
-  constructor() {}
+  constructor(public shell: ShellStateService) {}
 
   ngOnInit(): void {
     window.scrollTo(0, 0);

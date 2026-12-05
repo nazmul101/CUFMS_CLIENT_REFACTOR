@@ -1,12 +1,30 @@
+/* Footer restyled with the CUFMS tokens (same text, link and About button as before). */
+.footer {
+  position: static;
+  left: auto;
+  right: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 12px 20px;
+  border-top: 1px solid var(--cu-border);
+  background: transparent;
+  color: var(--cu-muted);
+  font-family: var(--cu-font-sans);
+  font-size: 12px;
+  text-align: left;
+}
 .footer p {
-  float: left;
-  font-size: 14px;
-  word-spacing: 2px;
+  margin: 0;
+  font-size: 12px;
+  word-spacing: 1px;
   text-transform: capitalize;
 }
 .footer p a {
-  color: #44bae8;
-  font-size: 16px;
+  color: var(--cu-primary);
+  font-size: 12px;
+  font-weight: 600;
   text-decoration: none;
 }
 .footer span {
@@ -16,17 +34,21 @@
 }
 
 .footer-menu {
-  float: right;
-  color: auto;
+  color: var(--cu-muted);
+  font-family: var(--cu-font-mono);
 }
 .unstyled-button {
   background: none;
   border: none;
   padding: 0;
-  font: inherit;
-  color: #44bae8;
+  font: 600 12px var(--cu-font-sans);
+  color: var(--cu-primary);
   cursor: pointer;
   text-align: left;
   text-decoration: none;
   display: inline-block;
+}
+.unstyled-button:hover {
+  color: var(--cu-primary-dark);
+  text-decoration: underline;
 }

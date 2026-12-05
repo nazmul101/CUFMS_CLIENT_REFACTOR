@@ -1,9 +1,9 @@
-<div id="wrapper">
+<div id="wrapper" class="cu-shell" [class.cu-shell--collapsed]="shell.collapsed()">
   <app-navigation [module]="module"></app-navigation>
   <div class="content-page">
-    <div class="" style="padding-bottom: 90px;">
+    <div class="cu-shell__body">
       <!-- Start container-fluid -->
-      <div class="">
+      <div class="cu-shell__content">
         <ng-content></ng-content>
       </div>
       <app-footer></app-footer>

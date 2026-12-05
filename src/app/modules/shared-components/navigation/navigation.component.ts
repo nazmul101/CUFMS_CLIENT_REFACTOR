@@ -1,10 +1,10 @@
-import { Component, OnInit, Input, ChangeDetectionStrategy } from '@angular/core';
-import { first, takeUntil } from 'rxjs/operators';
+import { Component, OnInit, OnDestroy, AfterViewChecked, Input, ChangeDetectionStrategy, ElementRef, HostListener, ViewChild } from '@angular/core';
+import { first, takeUntil, filter } from 'rxjs/operators';
 
 import { HouseKeepingService } from '../../house-keeping/house-keeping.service';
 import { ApplicationCommonService } from '../../../services/application-common.service';
 import { UserMenu, UserInfo } from '../../Models/commonModels';
-import { Router, ActivatedRoute } from '@angular/router';
+import { Router, ActivatedRoute, NavigationEnd } from '@angular/router';
 //ngrx
 import { Store, select } from '@ngrx/store';
 import * as UserActions from '../../../actions/user.actions';
@@ -12,7 +12,24 @@ import * as UserSelectors from '../../../selector/user.selectors';
 import { IApplicationCommonModel } from 'src/app/Models/Common.model';
 import { Subject } from 'rxjs';
 import { AuthenticationService } from 'src/app/services/authentication.service';
+import { ShellStateService } from 'src/app/services/shell-state.service';
 
+/** One entry of the header search (Ctrl K): a menu item that opens a screen. */
+interface MenuSearchHit {
+  name: string;
+  path: string;
+  route: string;
+}
+
+/**
+ * App shell for the module pages: header (logo, menu search, process date, branch, user /
+ * Logout) and the dark left menu.
+ *
+ * The menu is the same data as before: SystemControl/Menu/GetUserMenuList?module=<module>,
+ * the same parent/child filter (getMenuListParentById, keeps the API order), the same three
+ * levels and the same routes (createRouteName, unchanged). Only the presentation changed:
+ * the old horizontal top bar became a left sidebar.
+ */
 @Component({
     selector: 'app-navigation',
     templateUrl: './navigation.component.html',
@@ -20,7 +37,7 @@ import { AuthenticationService } from 'src/app/services/authentication.service';
     changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
-export class NavigationComponent implements OnInit {
+export class NavigationComponent implements OnInit, OnDestroy, AfterViewChecked {
   private destroy$: Subject<void> = new Subject<void>();
   commonData: IApplicationCommonModel;
   dataList: UserInfo;
@@ -42,12 +59,28 @@ export class NavigationComponent implements OnInit {
   ];
   menuList: UserMenu[] = [];
 
+  // ---- shell UI state (presentation only) ----
+  /** MenuNo of the expanded level-1 / level-2 groups. */
+  openMenus = new Set<any>();
+  /** MenuNo of the current page's item and its parents. */
+  activeMenus = new Set<any>();
+  userMenuOpen = false;
+  searchText = '';
+  searchOpen = false;
+  searchIndex = 0;
+  searchHits: MenuSearchHit[] = [];
+  private scrollRestored = false;
+  @ViewChild('searchInput') searchInput: ElementRef<HTMLInputElement>;
+  @ViewChild('sidebar') sidebar: ElementRef<HTMLElement>;
+
   constructor(
     private houseKeepingService: HouseKeepingService,
     private applicationCommonService: ApplicationCommonService,
     private authenticationService: AuthenticationService,
     private router: Router,
-    private store: Store
+    private store: Store,
+    public shell: ShellStateService,
+    private elementRef: ElementRef<HTMLElement>
   ) {}
 
   ngOnInit(): void {
@@ -76,16 +109,35 @@ export class NavigationComponent implements OnInit {
         if (menuList.length > 0) {
           console.log("MenueList===>",menuList);
           this.menuList = menuList;
+          this.openActiveBranch();
         } else {
           this.setMenuList();
         }
       });
     this.store.dispatch(new UserActions.LoadMenuLists({ data: this.module }));
+
+    this.router.events
+      .pipe(filter((e) => e instanceof NavigationEnd), takeUntil(this.destroy$))
+      .subscribe(() => this.openActiveBranch());
+  }
+
+  ngAfterViewChecked(): void {
+    // Each page builds a new menu; put the menu back where the user had scrolled it.
+    if (!this.scrollRestored && this.sidebar && this.menuList.length > 0) {
+      this.scrollRestored = true;
+      this.sidebar.nativeElement.scrollTop = this.shell.sidebarScrollTop;
+    }
+  }
+
+  ngOnDestroy(): void {
+    this.destroy$.next();
+    this.destroy$.complete();
   }
 
   removeBackendToken(): void {
+    this.shell.clearMenuCache();
     const url = localStorage.getItem("pageUrl");
-    
+
     const addingUrl = url.substring(url.indexOf("?") + 1);
     const params = addingUrl
     .split('&')
@@ -108,14 +160,18 @@ export class NavigationComponent implements OnInit {
         (menu: UserMenu[]) => {
           new UserActions.LoadMenuListsSuccess({ data: menu });
           this.menuList = menu;
+          this.shell.cacheMenu(this.module, menu);
+          this.openActiveBranch();
           //console.log('from menu',this.menuList);
-          
+
         },
         (err) => {
           console.log(err);
         }
       );
-    this.menuList = [];
+    // Show the last menu of this module (same login) until the request above answers.
+    this.menuList = this.shell.cachedMenu<UserMenu>(this.module);
+    this.openActiveBranch();
   };
 
   getMenuListParentById = (id) => {
@@ -171,4 +227,175 @@ export class NavigationComponent implements OnInit {
         }
       );
   };
+
+  // ------------------------------------------------------------------
+  // Sidebar (presentation only)
+  // ------------------------------------------------------------------
+
+  hasChildren(menu: UserMenu): boolean {
+    return this.getMenuListParentByIdGetLength(menu.MenuNo) > 0;
+  }
+
+  isOpen(menu: UserMenu): boolean {
+    return this.openMenus.has(menu.MenuNo);
+  }
+
+  /** A menu item with sub-items opens / closes its group; items without sub-items are links. */
+  toggleMenu(menu: UserMenu): void {
+    if (this.shell.collapsed()) {
+      // Clicking an icon of the narrow rail opens the full menu at that group.
+      this.shell.setCollapsed(false);
+      this.openMenus.add(menu.MenuNo);
+      return;
+    }
+    if (this.openMenus.has(menu.MenuNo)) {
+      this.openMenus.delete(menu.MenuNo);
+    } else {
+      this.openMenus.add(menu.MenuNo);
+    }
+  }
+
+  /** True when the current page is this item or one of its sub-items. */
+  isActiveBranch(menu: UserMenu): boolean {
+    return this.activeMenus.has(menu.MenuNo);
+  }
+
+  onSidebarScroll(event: Event): void {
+    this.shell.sidebarScrollTop = (event.target as HTMLElement).scrollTop;
+  }
+
+  /** Icon for a level-1 group (design: Sidebar.dc.html); unknown names get a generic icon. */
+  iconFor(name: any): string {
+    const key = String(name ?? '').trim().toLowerCase();
+    if (key.includes('report')) return 'reports';
+    if (key.includes('maintenance')) return 'person';
+    if (key.includes('transaction')) return 'cash';
+    if (key.includes('accounting')) return 'ledger';
+    if (key.includes('special')) return 'star';
+    if (key.includes('database')) return 'database';
+    if (key.includes('process') || key.includes('control') || key.includes('setup')) return 'gear';
+    return 'folder';
+  }
+
+  initials(name: any): string {
+    const parts = String(name ?? '').trim().split(/\s+/).filter((p) => p.length > 0);
+    if (parts.length === 0) return '';
+    if (parts.length === 1) return parts[0].substring(0, 2).toUpperCase();
+    return (parts[0][0] + parts[1][0]).toUpperCase();
+  }
+
+  private currentPath(): string {
+    return decodeURIComponent(this.router.url.split(/[?#;]/)[0]);
+  }
+
+  /** Mark the items that lead to the current page and expand their groups. */
+  private openActiveBranch(): void {
+    const current = this.currentPath();
+    const byNo = new Map<any, UserMenu>();
+    for (const m of this.menuList) byNo.set(m.MenuNo, m);
+    const active = new Set<any>();
+    for (const m of this.menuList) {
+      if (this.createRouteName(m.MenuName) === current) {
+        let item: UserMenu | undefined = m;
+        let depth = 0;
+        while (item && depth++ < 10) {
+          active.add(item.MenuNo);
+          item = item.MenuParentNo ? byNo.get(item.MenuParentNo) : undefined;
+        }
+      }
+    }
+    this.activeMenus = active;
+    for (const no of active) {
+      if (this.getMenuListParentByIdGetLength(no) > 0) this.openMenus.add(no);
+    }
+  }
+
+  // ------------------------------------------------------------------
+  // Header search (Ctrl K): filters the same menu items and opens their route.
+  // ------------------------------------------------------------------
+
+  @HostListener('document:keydown', ['$event'])
+  onDocumentKeydown(event: KeyboardEvent): void {
+    if ((event.ctrlKey || event.metaKey) && !event.altKey && !event.shiftKey && event.key && event.key.toLowerCase() === 'k') {
+      event.preventDefault();
+      this.searchInput?.nativeElement.focus();
+      this.searchInput?.nativeElement.select();
+      this.updateSearch();
+    }
+  }
+
+  @HostListener('document:click', ['$event'])
+  onDocumentClick(event: MouseEvent): void {
+    const target = event.target as Node;
+    const host = this.elementRef.nativeElement;
+    const userBox = host.querySelector('.cu-user');
+    if (this.userMenuOpen && userBox && !userBox.contains(target)) {
+      this.userMenuOpen = false;
+    }
+    const searchBox = host.querySelector('.cu-search');
+    if (this.searchOpen && searchBox && !searchBox.contains(target)) {
+      this.searchOpen = false;
+    }
+  }
+
+  toggleUserMenu(): void {
+    this.userMenuOpen = !this.userMenuOpen;
+  }
+
+  updateSearch(): void {
+    const q = this.searchText.trim().toLowerCase();
+    this.searchIndex = 0;
+    if (!q) {
+      this.searchHits = [];
+      this.searchOpen = false;
+      return;
+    }
+    const hits: MenuSearchHit[] = [];
+    for (const top of this.getMenuListParentById(0)) {
+      this.collectHits(top, [], q, hits);
+    }
+    this.searchHits = hits.slice(0, 12);
+    this.searchOpen = true;
+  }
+
+  private collectHits(menu: UserMenu, trail: string[], q: string, hits: MenuSearchHit[]): void {
+    const name = String(menu.MenuName ?? '');
+    const children = this.getMenuListParentById(menu.MenuNo);
+    if (children.length === 0) {
+      if (name.toLowerCase().includes(q)) {
+        hits.push({ name, path: trail.join(' › '), route: this.createRouteName(menu.MenuName) });
+      }
+      return;
+    }
+    for (const child of children) {
+      this.collectHits(child, [...trail, name], q, hits);
+    }
+  }
+
+  onSearchKeydown(event: KeyboardEvent): void {
+    if (event.key === 'ArrowDown') {
+      event.preventDefault();
+      if (this.searchHits.length) this.searchIndex = (this.searchIndex + 1) % this.searchHits.length;
+    } else if (event.key === 'ArrowUp') {
+      event.preventDefault();
+      if (this.searchHits.length) this.searchIndex = (this.searchIndex - 1 + this.searchHits.length) % this.searchHits.length;
+    } else if (event.key === 'Enter') {
+      event.preventDefault();
+      const hit = this.searchHits[this.searchIndex];
+      if (hit) this.openHit(hit);
+    } else if (event.key === 'Escape') {
+      this.searchText = '';
+      this.searchHits = [];
+      this.searchOpen = false;
+      this.searchInput?.nativeElement.blur();
+    }
+  }
+
+  openHit(hit: MenuSearchHit): void {
+    this.searchText = '';
+    this.searchHits = [];
+    this.searchOpen = false;
+    this.searchInput?.nativeElement.blur();
+    this.router.navigate([hit.route]);
+  }
 }

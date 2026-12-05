@@ -1,4 +1,4 @@
-import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy, ElementRef, HostListener } from '@angular/core';
 import { UserInfo, MenuList, IApplicationCommonModel } from '../../Models/Common.model';
 import { Router } from '@angular/router';
 //ngrx
@@ -7,6 +7,7 @@ import * as UserActions from '../../actions/user.actions';
 import * as UserSelectors from '../../selector/user.selectors';
 import { Subject } from 'rxjs';
 import { AuthenticationService } from 'src/app/services/authentication.service';
+import { ShellStateService } from 'src/app/services/shell-state.service';
 
 @Component({
     selector: 'app-navigation',
@@ -20,10 +21,13 @@ export class NavigationComponent implements OnInit {
   UserData: UserInfo;
   menuList : MenuList[];
   commonData : IApplicationCommonModel;
+  userMenuOpen = false;
   constructor(
     private store: Store,
     private authenticationService:AuthenticationService,
-    private router: Router
+    private router: Router,
+    private shell: ShellStateService,
+    private elementRef: ElementRef<HTMLElement>
     ) {}
 
   ngOnInit(): void {
@@ -39,6 +43,7 @@ export class NavigationComponent implements OnInit {
   }
 
   removeBackendToken():void{
+    this.shell.clearMenuCache();
     const url = localStorage.getItem("pageUrl");
     
     const addingUrl = url.substring(url.indexOf("?") + 1);
@@ -57,4 +62,22 @@ export class NavigationComponent implements OnInit {
     
   }
 
+  toggleUserMenu(): void {
+    this.userMenuOpen = !this.userMenuOpen;
+  }
+
+  @HostListener('document:click', ['$event'])
+  onDocumentClick(event: MouseEvent): void {
+    const userBox = this.elementRef.nativeElement.querySelector('.cu-user');
+    if (this.userMenuOpen && userBox && !userBox.contains(event.target as Node)) {
+      this.userMenuOpen = false;
+    }
+  }
+
+  initials(name: any): string {
+    const parts = String(name ?? '').trim().split(/\s+/).filter((p) => p.length > 0);
+    if (parts.length === 0) return '';
+    if (parts.length === 1) return parts[0].substring(0, 2).toUpperCase();
+    return (parts[0][0] + parts[1][0]).toUpperCase();
+  }
 }

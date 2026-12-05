@@ -15,6 +15,7 @@
 /* CUFMS design tokens, shared building blocks and the app shell */
 @import "./styles/cufms-tokens.css";
 @import "./styles/cufms-components.css";
+@import "./styles/cufms-shell.css";
 
 /* Design tokens as Tailwind theme values: tw:bg-primary, tw:text-muted, tw:font-mono, tw:rounded-field ... */
 @theme inline {
@@ -44,22 +45,7 @@
   --radius-panel: var(--cu-radius-panel);
 }
 
-.navbar-custom {
-  background-color: #007bff !important;
-  height: 20px !important;
-}
-.navigation-menu > li > a {
-  color: #fff !important;
-  padding: 10px 10px !important;
-  margin: 0px 0px;
-}
-#topnav {
-  background: #007bff !important;
-  position: fixed;
-  left: 0;
-  right: 0;
-  z-index: 1001;
-}
+/* The old blue top bar rules (.navbar-custom, .navigation-menu, #topnav) were removed with the top bar (see cufms-shell.css). */
 
 .card-body {
   font-size: 14px !important;
