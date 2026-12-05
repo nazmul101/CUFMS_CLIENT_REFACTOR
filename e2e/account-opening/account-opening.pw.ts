@@ -437,3 +437,114 @@ test('Nominee pop-up via Account Edit: Submit, Select, Update, Delete', async ({
   }
   saveOrAssertJson('nominee-edit', JSON.parse(JSON.stringify(result).replace(/E2E Nominee \d+/g, 'E2E Nominee N')));
 });
+
+/**
+ * New item (Phase 4.2): nominee NID front / back upload into member documents (Session D's API,
+ * docs/api/member-images.md). New app only; skipped when the pop-up has no NID inputs (old app).
+ * Through Account Edit: Submit with both images -> 2 documents for (member, AccType, AccNo, NomNo = accnom Id);
+ * Select shows them; Delete removes the nominee and its documents. Images: AO_NID_FRONT / AO_NID_BACK (JPEG/PNG).
+ * Also on Account Opening: Submit with a front image stores it with AccNo 0 (the pop-up's AccNo there).
+ */
+test('Nominee NID front/back upload (new item)', async ({ page }) => {
+  const front = process.env.AO_NID_FRONT;
+  const back = process.env.AO_NID_BACK;
+  test.skip(!front || !back, 'AO_NID_FRONT / AO_NID_BACK not set');
+  const api = (process.env.CUFMS_API_URL ?? 'http://localhost:5600/').replace(/\/?$/, '/');
+  const d = collectDialogs(page);
+  const docs = async (q: string) => {
+    const token = await page.evaluate(() => localStorage.getItem('token'));
+    const r = await page.request.get(`${api}Member/Documents/1/${MEMBER}?${q}`, { headers: { Authorization: `Bearer ${token}` } });
+    expect(r.ok(), `GET documents ${q}`).toBe(true);
+    return (await r.json()) as { Id: number; DocType: string; AccType: number; AccNo: number; NomNo: number }[];
+  };
+  try {
+    await login(page, 'Accounts Service');
+    // ---- Account Edit (saved nominee: Select / Delete available)
+    await openRoute(page, '/accounting/account-edit-maintenance');
+    const memberNo = page.locator('input[formcontrolname="MemberNo"]').first();
+    await memberNo.waitFor({ state: 'visible' });
+    await page.waitForFunction(() => {
+      const sel = document.querySelector('select[formcontrolname="AccountTypeId"]') as HTMLSelectElement | null;
+      return !!sel && sel.options.length > 1;
+    }, undefined, { timeout: 30000 });
+    await idle(page, 800);
+    await memberNo.fill(MEMBER);
+    await memberNo.press('Tab');
+    await idle(page, 800);
+    await page.locator('#AccountTypeCode').fill(process.env.AO_NOMINEE_TYPE ?? '214');
+    await page.locator('#AccountTypeCode').press('Tab');
+    await page.waitForTimeout(400);
+    await idle(page, 800);
+    const accNo = await page.locator('[formcontrolname="AccountNo"]').first().inputValue();
+    await page.getByRole('button', { name: 'Nominee', exact: true }).click();
+    const modal = page.locator('ngb-modal-window');
+    await modal.waitFor({ state: 'visible' });
+    await idle(page, 800);
+    const nidInputs = modal.locator('[data-new-item] input[type=file]');
+    test.skip((await nidInputs.count()) === 0, 'no NID inputs (old app)');
+
+    const ctl = (n: string) => modal.locator(`[formcontrolname="${n}"]`).first();
+    const name = `E2E NID ${Date.now() % 100000}`;
+    await ctl('NomineeName').fill(name);
+    await ctl('Relation').fill('Wife');
+    await ctl('PreVillageCode').fill(VILLAGE);
+    await ctl('PreVillageCode').press('Tab');
+    await idle(page, 600);
+    await ctl('SharePer').fill('1');
+    await ctl('SharePer').press('Tab');
+    await modal.locator('#nm-nid_front').setInputFiles(front!);
+    await modal.locator('#nm-nid_back').setInputFiles(back!);
+    await expect(modal.locator('.nm-nid-thumb')).toHaveCount(2);
+    await shot(page, 'nominee-nid-chosen');
+    await modal.getByRole('button', { name: 'Submit', exact: true }).click();
+    await expect(page.locator('.toast-message', { hasText: 'NID image saved' })).toBeVisible({ timeout: 20000 });
+    expect(d.list).toContain('alert: Nominee Information Saved!');
+
+    const row = modal.locator('table tr', { hasText: name });
+    await row.getByRole('button', { name: 'Select', exact: true }).click();
+    await idle(page, 800);
+    await expect(modal.locator('.nm-nid-thumb')).toHaveCount(2, { timeout: 15000 });
+    await shot(page, 'nominee-nid-selected');
+    const id = Number(await ctl('Id').inputValue());
+    const ref = `accType=${process.env.AO_NOMINEE_TYPE ?? '214'}&accNo=${accNo}&nomNo=${id}`;
+    const stored = await docs(ref);
+    expect(stored.map((x) => x.DocType).sort()).toEqual(['nid_back', 'nid_front']);
+
+    await modal.getByRole('button', { name: 'Delete', exact: true }).click();
+    await idle(page, 800);
+    await expect(row).toHaveCount(0);
+    await expect.poll(async () => (await docs(ref)).length, { timeout: 15000 }).toBe(0);
+    await modal.locator('button[aria-label="Close"]').click();
+
+    // ---- Account Opening (AccNo 0, nominee listed nowhere afterwards: existing behaviour)
+    await openRoute(page, '/accounting');
+    await openRoute(page, ROUTE);
+    await pageReady(page);
+    await chooseType(page, process.env.AO_NOMINEE_TYPE ?? '214', d.list);
+    await page.locator('#MemberNo').focus();
+    await page.keyboard.type(MEMBER, { delay: 20 });
+    await page.keyboard.press('Enter');
+    await page.waitForTimeout(400);
+    await idle(page);
+    await page.getByRole('button', { name: 'Nominee', exact: true }).click();
+    await modal.waitFor({ state: 'visible' });
+    await idle(page, 800);
+    const before = (await docs(`docType=nid_front&accType=${process.env.AO_NOMINEE_TYPE ?? '214'}`)).filter((x) => x.AccNo === 0).length;
+    await ctl('NomineeName').fill(`${name} O`);
+    await ctl('Relation').fill('Son');
+    await ctl('PreVillageCode').fill(VILLAGE);
+    await ctl('PreVillageCode').press('Tab');
+    await idle(page, 600);
+    await ctl('SharePer').fill('1');
+    await ctl('SharePer').press('Tab');
+    await modal.locator('#nm-nid_front').setInputFiles(front!);
+    await modal.getByRole('button', { name: 'Submit', exact: true }).click();
+    await expect(page.locator('.toast-message', { hasText: 'NID image saved' }).last()).toBeVisible({ timeout: 20000 });
+    await expect
+      .poll(async () => (await docs(`docType=nid_front&accType=${process.env.AO_NOMINEE_TYPE ?? '214'}`)).filter((x) => x.AccNo === 0).length, { timeout: 15000 })
+      .toBe(before + 1);
+  } finally {
+    d.stop();
+    await logoff(page);
+  }
+});
