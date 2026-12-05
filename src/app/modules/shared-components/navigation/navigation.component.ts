@@ -13,6 +13,7 @@ import { IApplicationCommonModel } from 'src/app/Models/Common.model';
 import { Subject } from 'rxjs';
 import { AuthenticationService } from 'src/app/services/authentication.service';
 import { ShellStateService } from 'src/app/services/shell-state.service';
+import { RecentScreensService } from 'src/app/services/recent-screens.service';
 
 /** One entry of the header search (Ctrl K): a menu item that opens a screen. */
 interface MenuSearchHit {
@@ -80,6 +81,7 @@ export class NavigationComponent implements OnInit, OnDestroy, AfterViewChecked 
     private router: Router,
     private store: Store,
     public shell: ShellStateService,
+    private recentScreens: RecentScreensService,
     private elementRef: ElementRef<HTMLElement>
   ) {}
 
@@ -296,6 +298,7 @@ export class NavigationComponent implements OnInit, OnDestroy, AfterViewChecked 
     const active = new Set<any>();
     for (const m of this.menuList) {
       if (this.createRouteName(m.MenuName) === current) {
+        if (this.getMenuListParentByIdGetLength(m.MenuNo) === 0) this.recentScreens.record(String(m.MenuName), current);
         let item: UserMenu | undefined = m;
         let depth = 0;
         while (item && depth++ < 10) {
