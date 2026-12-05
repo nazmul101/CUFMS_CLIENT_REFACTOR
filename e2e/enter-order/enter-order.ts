@@ -150,12 +150,19 @@ export async function login(page: Page, module?: string): Promise<void> {
   await page.goto(`${base.replace(/\/$/, '')}/sign-in?ab=${encodeURIComponent(terminal)}`);
   await page.locator('#username').fill(env('CUFMS_E2E_USER'));
   await page.locator('#password').fill(env('CUFMS_E2E_PASSWORD'));
+  const loginResponse = page
+    .waitForResponse((r) => /\/Account\/login$/i.test(new URL(r.url()).pathname), { timeout: 15000 })
+    .then((r) => r.json())
+    .catch(() => null);
   await page.locator('#submit').click();
   try {
     await page.waitForURL((u) => !u.pathname.includes('sign-in'), { timeout: 15000 });
   } catch {
-    const toast = await page.locator('.toast-message').allTextContents().catch(() => []);
-    throw new Error(`Login failed: ${toast.join(' / ') || 'still on the sign-in page'}`);
+    const body = await loginResponse;
+    const msg = body && body.Message ? body.Message : 'still on the sign-in page';
+    // "This user already logged in!" = the user's login flag is set (another session, or a run that
+    // did not log off). On a throw-away DB: update btcufms.sysids set idsloginflag=0 where idsno=<user>.
+    throw new Error(`Login failed: ${msg}`);
   }
   if (module) {
     await page.getByText(module, { exact: true }).first().click();
