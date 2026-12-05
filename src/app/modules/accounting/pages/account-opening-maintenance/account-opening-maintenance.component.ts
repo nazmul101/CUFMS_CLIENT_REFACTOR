@@ -40,6 +40,8 @@ export class AccountOpeningMaintenanceComponent implements OnInit, OnDestroy {
   MemType: any = '';
   AccTypeClass: number;
   showNomiBtn: boolean = false;
+  /** Member shown in the read-only member card (Phase 4.3); set only after a successful member lookup. */
+  summaryMemberNo: number | null = null;
   public slabDetails: IAccountOpenPeriodSlab;
   openDate: string;
 
@@ -159,6 +161,7 @@ export class AccountOpeningMaintenanceComponent implements OnInit, OnDestroy {
           alert(data.Message);
           this.accountOpenForm.controls['MemberNo'].setValue('');
           this.showNomiBtn = false;
+          this.summaryMemberNo = null;
         } else {
           this.accountOpenForm.controls['MemberName'].setValue(data.MemberName);
           this.accountOpenForm.controls['Age'].setValue(data.MemAge);
@@ -171,6 +174,7 @@ export class AccountOpeningMaintenanceComponent implements OnInit, OnDestroy {
           this.MemType = data.MemType;
           document.getElementById(`dateFormat`).focus();
           this.showNomiBtn = true;
+          this.summaryMemberNo = fValue.MemberNo;
         }
       });
   }

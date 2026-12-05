@@ -2,6 +2,7 @@
   <!--
     Restyle (REFACTOR Phase 4.1, design AccountCreation.dc.html). Same controls, ids, labels, handlers and
     element order as before; the A/C-type field rules still come from the API (accountViewModel.Show*).
+    The only new part is the read-only member card on the right (Phase 4.3).
   -->
   <form [formGroup]="accountOpenForm" class="ao cu-ui">
     <div class="ao-top">
@@ -247,6 +248,14 @@
         </div>
       </section>
 
+      <aside class="ao-side">
+        <app-member-summary-card
+          [memberNo]="summaryMemberNo"
+          [memType]="MemType"
+          [memberName]="summaryMemberNo ? accountOpenForm.getRawValue().MemberName : null"
+          [age]="summaryMemberNo ? accountOpenForm.getRawValue().Age : null">
+        </app-member-summary-card>
+      </aside>
     </div>
   </form>
 </app-accounting-wrapper>
