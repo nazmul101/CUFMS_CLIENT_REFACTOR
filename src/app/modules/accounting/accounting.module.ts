@@ -201,9 +201,11 @@ import { LoanGranterVerificationComponent } from './pages/loan-granter-verificat
 import { AboutComponent } from './pages/about/about.component';
 import { SmsDetailsComponent } from './pages/sms-details/sms-details.component';
 
+import { SpecialFunctionOverviewComponent } from './pages/special-function-overview/special-function-overview.component';
 @NgModule({
   declarations: [
     AccountingComponent,
+    SpecialFunctionOverviewComponent,
     ChartOfAccountReportComponent,
     NewMemberApplicationComponent,
     EditMemberApplicationComponent,

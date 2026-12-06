@@ -1,6 +1,7 @@
 import { NgModule } from '@angular/core';
 import { RouterModule, Routes } from '@angular/router';
 import { AccountingComponent } from './Home/accounting.component';
+import { SpecialFunctionOverviewComponent } from './pages/special-function-overview/special-function-overview.component';
 import { AccountEditMaintenanceComponent } from './pages/account-edit-maintenance/account-edit-maintenance.component';
 import { AccountLedgerBalanceSmsServiceComponent } from './pages/account-ledger-balance-sms-service/account-ledger-balance-sms-service.component';
 import { AccountOpeningMaintenanceComponent } from './pages/account-opening-maintenance/account-opening-maintenance.component';
@@ -173,6 +174,7 @@ import { SmsDetailsComponent } from './pages/sms-details/sms-details.component';
 
 const routes: Routes = [
   { path: '', component: AccountingComponent },
+  { path: 'special-function', component: SpecialFunctionOverviewComponent },
   { path: 'chart-of-account-report', component: ChartOfAccountReportComponent },
   { path: 'new-member-application', component: NewMemberApplicationComponent },
   {

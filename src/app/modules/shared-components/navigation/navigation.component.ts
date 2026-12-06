@@ -14,6 +14,7 @@ import { Subject } from 'rxjs';
 import { AuthenticationService } from 'src/app/services/authentication.service';
 import { ShellStateService } from 'src/app/services/shell-state.service';
 import { RecentScreensService } from 'src/app/services/recent-screens.service';
+import { hasOverviewPage, MENU_MODULES, menuRouteName } from './menu-route';
 
 /** One entry of the header search (Ctrl K): a menu item that opens a screen. */
 interface MenuSearchHit {
@@ -44,20 +45,7 @@ export class NavigationComponent implements OnInit, OnDestroy, AfterViewChecked 
   dataList: UserInfo;
   today: any;
   @Input() module = '';
-  moduleList: any = [
-    {
-      id: '1',
-      name: 'accounting',
-    },
-    {
-      id: '3',
-      name: 'booth',
-    },
-    {
-      id: '2',
-      name: 'housekeeping',
-    },
-  ];
+  moduleList: any = MENU_MODULES;
   menuList: UserMenu[] = [];
 
   // ---- shell UI state (presentation only) ----
@@ -185,22 +173,7 @@ export class NavigationComponent implements OnInit, OnDestroy, AfterViewChecked 
     let returnData = list.filter((x) => x.MenuParentNo == id);
     return returnData.length;
   };
-  createRouteName = (nameString) => {
-    let moduleName = this.moduleList.find((x) => x.id == this.module);
-    if (nameString) {
-      let routeString = nameString.replace(/\s+/g, '-').toLowerCase();
-      let newrouteString = routeString
-        .toString()
-        .replace("user's", 'user')
-        .replaceAll('/', '-')
-        .replaceAll('&', 'and')
-        .replaceAll('[', '')
-        .replaceAll(']', '');
-      return `/${moduleName.name}/` + newrouteString;
-    } else {
-      return '';
-    }
-  };
+  createRouteName = (nameString) => menuRouteName(this.module, nameString);
   getUserInfo = () => {
     this.houseKeepingService
       .getUserInfo('GetUserDetails')
@@ -240,6 +213,17 @@ export class NavigationComponent implements OnInit, OnDestroy, AfterViewChecked 
 
   isOpen(menu: UserMenu): boolean {
     return this.openMenus.has(menu.MenuNo);
+  }
+
+  /**
+   * Level-1 group with an overview page (Special Function): the click opens / closes the
+   * group as before and also opens the overview page (same route as createRouteName).
+   */
+  onTopGroupClick(menu: UserMenu): void {
+    this.toggleMenu(menu);
+    if (hasOverviewPage(this.module, menu.MenuName)) {
+      this.router.navigate([this.createRouteName(menu.MenuName)]);
+    }
   }
 
   /** A menu item with sub-items opens / closes its group; items without sub-items are links. */

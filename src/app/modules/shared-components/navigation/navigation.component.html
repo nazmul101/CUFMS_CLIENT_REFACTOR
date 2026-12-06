@@ -153,7 +153,7 @@
           [class.is-open]="isOpen(menu)"
           [attr.aria-expanded]="isOpen(menu)"
           [title]="menu.MenuName"
-          (click)="toggleMenu(menu)"
+          (click)="onTopGroupClick(menu)"
         >
           <ng-container [ngTemplateOutlet]="icon"></ng-container>
           <span class="cu-nav-label">{{ menu.MenuName }}</span>
