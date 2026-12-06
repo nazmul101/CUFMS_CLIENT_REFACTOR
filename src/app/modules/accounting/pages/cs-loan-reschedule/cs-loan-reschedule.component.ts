@@ -11,7 +11,7 @@ import { CsLoanRescheduleService } from '../../services/cs-loan-reschedule.servi
 @Component({
     selector: 'app-cs-loan-reschedule',
     templateUrl: './cs-loan-reschedule.component.html',
-    styleUrls: ['./cs-loan-reschedule.component.css'],
+    styleUrls: ['./cs-loan-reschedule.component.css', '../_special-function.css'],
     changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })

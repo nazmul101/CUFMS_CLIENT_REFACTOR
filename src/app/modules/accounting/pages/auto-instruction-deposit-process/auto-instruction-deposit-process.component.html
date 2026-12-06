@@ -1,91 +1,88 @@
 <app-accounting-wrapper>
-  <form [formGroup]="AutoInstructionDepositProcessForm">
-    <div class="mx-auto border col-md-7">
-      <p class="bg-dark title">Auto Instruction Deposit Processing</p>
-      <div class="form-row">
-        <label class="col-md-2 col-form-label">Account Type:</label>
-        <div class="form-group col-md-7">
-          <select formControlName="SelectedAccountType" (change)="selectAccountTypeChangeHandler($event)"
-            class="form-control pt-0">
+  <form [formGroup]="AutoInstructionDepositProcessForm" class="cu-page sfx cu-ui">
+    <div class="sf-top">
+      <div>
+        <div class="cu-crumb">Special Function &rsaquo; Auto Transfer Transaction &rsaquo; Auto Instruction Deposit Process</div>
+        <h1 class="cu-page-title">Auto Instruction Deposit Processing</h1>
+      </div>
+    </div>
+
+    <section class="cu-card">
+      <div class="cu-card__head"><b>Select</b><span class="sf-sub">Account Type, then Calculate</span></div>
+      <div class="cu-card__body cu-form-grid">
+        <div class="cu-field cu-span-6">
+          <label class="cu-label">Account Type:</label>
+          <select formControlName="SelectedAccountType" (change)="selectAccountTypeChangeHandler($event)" class="cu-input cu-select">
             <option value="0">-Select-</option>
             @for (item of accTypeList; track item) {
-              <option [value]="item.Id">
-                {{ item.Description }}
-              </option>
+              <option [value]="item.Id">{{ item.Description }}</option>
             }
           </select>
         </div>
-      </div>
-
-      <div class="form-row">
-        <label class="col-md-2 col-form-label">Voucher No:</label>
-        <div class="form-group col-md-7">
-          <input type="text" class="form-control" id="VoucherNo" formControlName="VoucherNo" name="VoucherNo"/>
+        <div class="cu-field cu-span-6">
+          <label class="cu-label">Voucher No:</label>
+          <input type="text" class="cu-input cu-mono" id="VoucherNo" formControlName="VoucherNo" name="VoucherNo" />
         </div>
       </div>
-
-
-      <div class="buttons col-md-11">
+      <div class="sf-bar">
         @if (accInfoList.ShowCalculateButton) {
-          <button type="button" class="btn btn-success" (click)="CalculateInstructionDepositList()">Calculate</button>
+          <button type="button" class="cu-btn" (click)="CalculateInstructionDepositList()">Calculate</button>
         }
-        <button type="button" class="btn btn-info" (click)="VerifyCalculateInstructionDepositList()">Verify Calculation</button>
-        @if (InstructionDepositList.length != 0 ) {
-          <button type="button" class="btn btn-primary" (click)="PostDepositList()">Post</button>
+        <button type="button" class="cu-btn" (click)="VerifyCalculateInstructionDepositList()">Verify Calculation</button>
+        @if (InstructionDepositList.length != 0) {
+          <button type="button" class="cu-btn cu-btn--primary" (click)="PostDepositList()">Post</button>
         }
         @if (accInfoList.ShowReverseButton) {
-          <button type="button" class="btn btn-danger" (click)="ReverseDepositList()">Reverse</button>
+          <button type="button" class="cu-btn cu-btn--danger" (click)="ReverseDepositList()">Reverse</button>
         }
-        <button type="button" class="btn btn-primary" (click)="setParameter2()">Print</button>
-
+        <button type="button" class="cu-btn" (click)="setParameter2()">Print</button>
       </div>
-    </div>
-
-
-
+    </section>
   </form>
 
-  @if (InstructionDepositList.length != 0 ) {
-    <div class="mx-auto mt-1 col-md-7 set-height">
-      <p class="mt-1 bg-dark title">Verify - Auto Instruction Claculation Sheet</p>
-      <table id="Data">
-        <tr>
-          <th>Member</th>
-          <th>A/c No.</th>
-          <th>Deposit Amt.</th>
-          <th>Penalty</th>
-          <th>Net Amount</th>
-          <th>Corr. A/c</th>
-          <th>Corr.A/c Bal.</th>
-          <th>Action</th>
-        </tr>
-        @for (item of InstructionDepositList; track item) {
-          <tr>
-            <td>{{item.MemNumber}}</td>
-            <td>{{item.AccNo}}</td>
-            <td>
-              <input type="number" class="form-control"  [(ngModel)]="item.AccTransDepAmt" />
-            </td>
-            <td>
-              <input type="number" class="form-control"  [(ngModel)]="item.AccTransPenaltyAmt" />
-            </td>
-            <td>{{item.AccNetTransAmt}}</td>
-            <td>{{item.AccCorrAccNo}}</td>
-            @if (item.AccCorrAccBalance < 1) {
-              <td style="color: red;">{{item.AccCorrAccBalance}}</td>
-            }
-            @if (item.AccCorrAccBalance >= 1) {
-              <td>{{item.AccCorrAccBalance}}</td>
-            }
-            <td>
-              <span class="mdi mdi-pencil-box-outline action" (click)="UpdateItem(item)"></span>
-              <span class="mdi mdi-delete action" (click)="DeleteInstructionDepositAccount(item.Id)"></span>
-            </td>
-          </tr>
-        }
-      </table>
+  @if (InstructionDepositList.length != 0) {
+    <div class="cu-page sfx cu-ui">
+      <section class="cu-card">
+        <div class="cu-card__head"><b>Verify - Auto Instruction Claculation Sheet</b></div>
+        <div class="sf-scroll">
+          <table id="Data" class="cu-table">
+            <thead>
+              <tr>
+                <th>Member</th>
+                <th>A/c No.</th>
+                <th class="cu-num">Deposit Amt.</th>
+                <th class="cu-num">Penalty</th>
+                <th class="cu-num">Net Amount</th>
+                <th>Corr. A/c</th>
+                <th class="cu-num">Corr.A/c Bal.</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody>
+              @for (item of InstructionDepositList; track item) {
+                <tr>
+                  <td class="cu-mono">{{ item.MemNumber }}</td>
+                  <td class="cu-mono">{{ item.AccNo }}</td>
+                  <td class="cu-num"><input type="number" class="cu-input cu-num" [(ngModel)]="item.AccTransDepAmt" /></td>
+                  <td class="cu-num"><input type="number" class="cu-input cu-num" [(ngModel)]="item.AccTransPenaltyAmt" /></td>
+                  <td class="cu-num">{{ item.AccNetTransAmt }}</td>
+                  <td class="cu-mono">{{ item.AccCorrAccNo }}</td>
+                  @if (item.AccCorrAccBalance < 1) {
+                    <td class="cu-num sf-neg">{{ item.AccCorrAccBalance }}</td>
+                  }
+                  @if (item.AccCorrAccBalance >= 1) {
+                    <td class="cu-num">{{ item.AccCorrAccBalance }}</td>
+                  }
+                  <td>
+                    <span class="mdi mdi-pencil-box-outline action" (click)="UpdateItem(item)"></span>
+                    <span class="mdi mdi-delete action" (click)="DeleteInstructionDepositAccount(item.Id)"></span>
+                  </td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+      </section>
     </div>
   }
-
-
 </app-accounting-wrapper>

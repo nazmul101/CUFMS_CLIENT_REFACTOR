@@ -1,0 +1,34 @@
+{
+  "fields": [
+    "label: Member No:*",
+    "label: Current Status:",
+    "label: Since:",
+    "label: Change Status:",
+    "label: Status Date:",
+    "--",
+    "input[text]: MemberNo readonly=false disabled=false",
+    "input[text]: CurrentStatus readonly=false disabled=true",
+    "input[text]: Since readonly=false disabled=true",
+    "select: SelectedChangeStatus ro=false opts=true",
+    "input[text]: StatusDate readonly=false disabled=true",
+    "--",
+    "button: Update",
+    "button: About",
+    "--"
+  ],
+  "enter": [
+    "start: MemberNo",
+    "MemberNo",
+    "MemberNo",
+    "MemberNo",
+    "MemberNo",
+    "MemberNo",
+    "MemberNo",
+    "MemberNo",
+    "MemberNo",
+    "MemberNo",
+    "MemberNo",
+    "MemberNo",
+    "MemberNo"
+  ]
+}

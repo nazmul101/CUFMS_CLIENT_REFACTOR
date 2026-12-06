@@ -21,7 +21,7 @@ import { environment } from 'src/environments/environment';
 @Component({
     selector: 'app-auto-benefit-transfer',
     templateUrl: './auto-benefit-transfer.component.html',
-    styleUrls: ['./auto-benefit-transfer.component.css'],
+    styleUrls: ['./auto-benefit-transfer.component.css', '../_special-function.css'],
     changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })

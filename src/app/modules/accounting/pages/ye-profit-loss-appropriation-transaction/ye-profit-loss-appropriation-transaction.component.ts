@@ -17,7 +17,7 @@ import { YearEndService } from '../../services/year-end.service';
 @Component({
     selector: 'app-ye-profit-loss-appropriation-transaction',
     templateUrl: './ye-profit-loss-appropriation-transaction.component.html',
-    styleUrls: ['./ye-profit-loss-appropriation-transaction.component.css'],
+    styleUrls: ['./ye-profit-loss-appropriation-transaction.component.css', '../_special-function.css'],
     changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })

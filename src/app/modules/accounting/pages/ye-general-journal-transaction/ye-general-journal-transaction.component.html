@@ -1,286 +1,281 @@
 <app-accounting-wrapper>
-  <form [formGroup]='yeGrneralJournalTransactionForm'>
-    <div class="mx-auto border col-md-10 main-container">
-      <!-- <div class="mt-1 bg-dark title row-md-12 d-flex">
-      <div class="col-md-9 ml-0 pl-0">Year End General Journal Transaction</div>
-    </div> -->
-    <p class="bg-dark title"> Year End General Journal Transaction</p>
-
-    <div class="form-row ml-2 mt-2">
-      <label class="col-md-2">Transaction Type:</label>
-      <div class="form-group col-md-2 ml-2 mt-0 pt-0">
-        <input type="text" formControlName="TransactionType" id="TransactionTypeSet" onClick="this.setSelectionRange(0, this.value.length)" onfocus="this.select()"  (change)="changeTrnType($event)" class="form-control mt-0 pt-0" required>
+  <form [formGroup]='yeGrneralJournalTransactionForm' class="cu-page sfx cu-ui">
+    <div class="sf-top">
+      <div>
+        <div class="cu-crumb">Special Function &rsaquo; Year End Transaction &rsaquo; YE General Journal Transactions</div>
+        <h1 class="cu-page-title">Year End General Journal Transaction</h1>
       </div>
-      <div class="form-group col-md-3">
-        <select formControlName="TransactionTypeDDL" (change)="changeTrnType($event)"  class="form-control  mt-0 pt-0">
-          <option value="0" class="mt-0 pt-0">-Select-</option>
-          @for (item of TransactionTypeEnum; track item) {
-            <option  [value]="item.Id" class="mt-0 pt-0">{{item.Description}}
-            </option>
-          }
-        </select>
-      </div>
-      @if (!UserData?.AutoVchflag) {
-        <div  class="form-group d-flex col-md-4 ml-2 mt-0 pt-0">
-          <label class="col-md-4">Voucher Date:</label>
-          <input type="text" formControlName="VoucherDate"  class="form-control mt-0 pt-0 col-md-5" readonly>
-        </div>
-      }
     </div>
 
-    @if (showBank) {
-      <div >
-        <div class="form-row ml-2 mt-2">
-          <label class="col-md-2">Bank Type:</label>
-          <div class="form-group col-md-2 ml-2 mt-0 pt-0">
-            <input (change)="changeBankCode($event)"   type="text" formControlName="BankType" class="form-control mt-0 pt-0">
-          </div>
-          <div class="form-group col-md-3">
-            <select (change)="changeBankCode($event)"  formControlName="BankType"  class="form-control  mt-0 pt-0">
-              <option value="0" class="mt-0 pt-0">-Select-</option>
-              @for (item of BankCodeList; track item) {
-                <option  [value]="item.Id" class="mt-0 pt-0">{{item.Description}}
+    <section class="cu-card">
+      <div class="cu-card__head"><b>Voucher</b><span class="sf-sub">Transaction type, voucher and GL lines</span></div>
+      <div class="cu-card__body cu-form-grid">
+        <div class="cu-field cu-span-6 cu-row-start">
+          <label class="cu-label">Transaction Type:</label>
+          <div class="cu-codelist">
+            <input type="text" formControlName="TransactionType" id="TransactionTypeSet" onClick="this.setSelectionRange(0, this.value.length)" onfocus="this.select()" (change)="changeTrnType($event)" class="cu-input cu-mono" required>
+            <select formControlName="TransactionTypeDDL" (change)="changeTrnType($event)" class="cu-input cu-select">
+              <option value="0">-Select-</option>
+              @for (item of TransactionTypeEnum; track item) {
+                <option [value]="item.Id">{{item.Description}}
                 </option>
               }
             </select>
           </div>
         </div>
-        <div class="form-row ml-2 mt-2">
-          <label class="col-md-2">Cheque No:</label>
-          <div class="form-group col-md-2 ml-2 mt-0 pt-0">
-            <input type="text" formControlName="ChequeNo" class="form-control mt-0 pt-0">
+        @if (!UserData?.AutoVchflag) {
+          <div class="cu-field cu-span-3">
+            <label class="cu-label">Voucher Date:</label>
+            <input type="text" formControlName="VoucherDate" class="cu-input cu-mono" readonly>
           </div>
-          <label class="ml-3">Description:</label>
-          <div class="form-group col-md-2 ml-2 mt-0 pt-0">
-            <input type="text" formControlName="ChequeDescription" class="form-control mt-0 pt-0">
+        }
+
+        @if (showBank) {
+          <div class="cu-field cu-span-6 cu-row-start">
+            <label class="cu-label">Bank Type:</label>
+            <div class="cu-codelist">
+              <input (change)="changeBankCode($event)" type="text" formControlName="BankType" class="cu-input cu-mono">
+              <select (change)="changeBankCode($event)" formControlName="BankType" class="cu-input cu-select">
+                <option value="0">-Select-</option>
+                @for (item of BankCodeList; track item) {
+                  <option [value]="item.Id">{{item.Description}}
+                  </option>
+                }
+              </select>
+            </div>
           </div>
+          <div class="cu-field cu-span-3 cu-row-start">
+            <label class="cu-label">Cheque No:</label>
+            <input type="text" formControlName="ChequeNo" class="cu-input cu-mono">
+          </div>
+          <div class="cu-field cu-span-6">
+            <label class="cu-label">Description:</label>
+            <input type="text" formControlName="ChequeDescription" class="cu-input">
+          </div>
+        }
+
+        @if (!UserData?.AutoVchflag) {
+          <label class="cu-label cu-span-3 cu-row-start">Voucher No:</label>
+        }
+        @if (!UserData?.AutoVchflag) {
+          <div class="cu-field cu-span-3">
+            <input type="text" id="VoucherNoSet" formControlName="VoucherNo" (change)="checkVoucher($event)" class="cu-input cu-mono" required>
+          </div>
+        }
+        <!-- (change)="duplicateChange()" -->
+        <div class="cu-field cu-span-12 cu-row-start sf-bar">
+          @if (showForm) {
+            <input (change)="showGLCodePress()" type="checkbox">
+          }
+          @if (showForm) {
+            <label class="cu-label">Help GL Code</label>
+          }
+
+          @if (showGLCatagory) {
+            <input (change)="backGLCodePress()" type="checkbox">
+          }
+          @if (showGLCatagory) {
+            <label class="cu-label">Back GL Code</label>
+          }
+
+          @if (showGLCode) {
+            <input (change)="backGLCodePress()" type="checkbox">
+          }
+          @if (showGLCode) {
+            <label class="cu-label">Back GL Code</label>
+          }
         </div>
       </div>
-    }
-
-    <div class="form-row ml-2 mt-2">
-      @if (!UserData?.AutoVchflag) {
-        <label class="col-md-2">Voucher No:</label>
-      }
-      @if (!UserData?.AutoVchflag) {
-        <div class="form-group col-md-2 ml-2 mt-0 pt-0">
-          <input type="text" id="VoucherNoSet" formControlName="VoucherNo" (change)="checkVoucher($event)" class="form-control mt-0 pt-0" required>
-        </div>
-      }
-      <!-- (change)="duplicateChange()" -->
-      @if (showForm) {
-        <input (change)="showGLCodePress()" type="checkbox"  class="ml-3 mt-2 pt-3">
-      }
-      @if (showForm) {
-        <label class="pt-1 ml-2">Help GL Code</label>
-      }
-
-      @if (showGLCatagory) {
-        <input (change)="backGLCodePress()" type="checkbox"  class="ml-3 mt-2 pt-3">
-      }
-      @if (showGLCatagory) {
-        <label class="pt-1 ml-2">Back GL Code</label>
-      }
-
-      @if (showGLCode) {
-        <input (change)="backGLCodePress()" type="checkbox"  class="ml-3 mt-2 pt-3">
-      }
-      @if (showGLCode) {
-        <label class="pt-1 ml-2">Back GL Code</label>
-      }
-    </div>
+    </section>
 
     @if (GLCatagory.length != 0 && showGLCatagory) {
-      <div class="mx-auto mt-1 mt-5 col-md-10 set-height">
-        <table id="Data">
-          <tr>
-            <th>GL Code</th>
-            <th>Name of Account Head</th>
-            <th>Action</th>
-          </tr>
-          @for (item of GLCatagory; track item) {
+      <section class="cu-card">
+        <div class="cu-card__head"><b>GL Category</b></div>
+        <div class="sf-scroll">
+          <table id="Data" class="cu-table">
             <tr>
-              <td class="text-center">{{item.GLAccNo}}</td>
-              <td class="text-left">{{item.GLAccDesc}}</td>
-              <td><button (click)="slectedCatagory(item.GLAccNo)">Select</button></td>
+              <th>GL Code</th>
+              <th>Name of Account Head</th>
+              <th>Action</th>
             </tr>
-          }
-        </table>
-      </div>
+            @for (item of GLCatagory; track item) {
+              <tr>
+                <td class="cu-mono">{{item.GLAccNo}}</td>
+                <td>{{item.GLAccDesc}}</td>
+                <td><button class="cu-btn" (click)="slectedCatagory(item.GLAccNo)">Select</button></td>
+              </tr>
+            }
+          </table>
+        </div>
+      </section>
     }
 
     @if (GLCodeList.length != 0 && showGLCode) {
-      <div class="mx-auto mt-1 mt-5 col-md-10 set-height">
-        <table id="Data">
-          <tr>
-            <th>GL Code</th>
-            <th>Name of Account Head</th>
-            <th>Action</th>
-          </tr>
-          @for (item of GLCodeList; track item) {
+      <section class="cu-card">
+        <div class="cu-card__head"><b>GL Codes</b></div>
+        <div class="sf-scroll">
+          <table id="Data" class="cu-table">
             <tr>
-              <td class="text-center">{{item.GLAccNo}}</td>
-              <td class="text-left">{{item.GLAccDesc}}</td>
-              <td><button (click)="addToDepositTemp(item)">Select</button></td>
+              <th>GL Code</th>
+              <th>Name of Account Head</th>
+              <th>Action</th>
             </tr>
+            @for (item of GLCodeList; track item) {
+              <tr>
+                <td class="cu-mono">{{item.GLAccNo}}</td>
+                <td>{{item.GLAccDesc}}</td>
+                <td><button class="cu-btn" (click)="addToDepositTemp(item)">Select</button></td>
+              </tr>
+            }
+          </table>
+        </div>
+      </section>
+    }
+
+    <section class="cu-card">
+      @if (showForm) {
+        <div class="cu-card__head"><b>Journal Lines</b></div>
+        <div class="cu-card__body cu-form-grid">
+          <div class="cu-label cu-span-2 cu-row-start">GL Code</div>
+          <div class="cu-label cu-span-4">Name Of Account Head</div>
+          <div class="cu-label cu-span-2">Description</div>
+          <div class="cu-label cu-span-2">Debit</div>
+          <div class="cu-label cu-span-2">Credit</div>
+          @for (
+            item of yeGrneralJournalTransactionForm.get('DepositTransactions')[
+            'controls'
+            ]; track
+            item; let i = $index) {
+            <div class="cu-span-12 cu-form-grid" formArrayName="DepositTransactions">
+              <div class="cu-span-12 cu-form-grid" [formGroupName]="i">
+                <div class="cu-field cu-span-2 cu-row-start">
+                  <input
+                    class="cu-input cu-mono"
+                    formControlName="GLAccNo"
+                    id="{{ 'GLAccNoSet' + i }}"
+                    (change)="GlAccNoChangeHandler($event,i,item)"
+                    (keydown)="onEnterGLAccNoHandler($event,i,item)"
+                  />
+                </div>
+                <div class="cu-field cu-span-4">
+                  <input
+                    class="cu-input"
+                    readonly
+                    formControlName="GLAccDesc"
+                  />
+                </div>
+                <div class="cu-field cu-span-2">
+                  <input
+                    class="cu-input"
+                    type="text"
+                    formControlName="TrnDesc"
+                    id="{{ 'TrnDescSet' + i }}"
+                    (change)="onChangeDesc(i, item)"
+                  />
+                </div>
+                <div class="cu-field cu-span-2">
+                  <input
+                    class="cu-input cu-mono"
+                    type="text"
+                    id="{{ 'GLDebitAmtSet' + i }}"
+                    formControlName="GLDebitAmt"
+                    onClick="this.setSelectionRange(0, this.value.length)"
+                    onfocus="this.select()"
+                    (change)="onChangeDebit(i, item)"
+                    (keydown)="onEnterGLDebitAmtHandler($event,i,item)"
+                    appOnlyNumber
+                  />
+                </div>
+                <div class="cu-field cu-span-2">
+                  <input
+                    class="cu-input cu-mono"
+                    type="text"
+                    id="{{ 'GLCreditAmtSet' + i }}"
+                    formControlName="GLCreditAmt"
+                    onClick="this.setSelectionRange(0, this.value.length)"
+                    onfocus="this.select()"
+                    value="item.GLCreditAmt"
+                    (change)="onChangeCredit(i, item)"
+                    appOnlyNumber
+                  />
+                </div>
+              </div>
+            </div>
           }
-        </table>
+        </div>
+      }
+      <div class="sf-bar">
+        <button id="btnUpdate" type="button" (click)="updateVerify()" class="cu-btn cu-btn--primary">Update</button>
+        <button type="button" (click)="cancelPage()" class="cu-btn cu-btn--danger">Cancel</button>
+        <!-- <div class="col-md-2 ml-0 pl-1">
+        <button type="button" (click)="exitPage()" class="btn ml-5">Exit</button>
+      </div> -->
+        <span class="sf-sp"></span>
+        <div class="cu-label">Total Amount: </div>
+        <div class="cu-field">
+          @if (yeGrneralJournalTransactionForm.value.TransactionType!=3 && yeGrneralJournalTransactionForm.value.TotalDebitAmount!=0) {
+            <input type="text" formControlName="TotalDebitAmount" class="cu-input cu-mono" required>
+          }
+          @if (yeGrneralJournalTransactionForm.value.TransactionType!=3 && yeGrneralJournalTransactionForm.value.TotalCreditAmount!=0) {
+            <input type="text" formControlName="TotalCreditAmount" class="cu-input cu-mono" required>
+          }
+          @if (yeGrneralJournalTransactionForm.value.TransactionType==3) {
+            <input type="text" formControlName="TotalDebitAmount" class="cu-input cu-mono" required>
+          }
+        </div>
+        <div class="cu-field">
+          @if (yeGrneralJournalTransactionForm.value.TransactionType!=3 && yeGrneralJournalTransactionForm.value.TotalDebitAmount!=0) {
+            <input type="text" formControlName="TotalDebitAmount" class="cu-input cu-mono" required>
+          }
+          @if (yeGrneralJournalTransactionForm.value.TransactionType!=3 && yeGrneralJournalTransactionForm.value.TotalCreditAmount!=0) {
+            <input type="text" formControlName="TotalCreditAmount" class="cu-input cu-mono" required>
+          }
+          @if (yeGrneralJournalTransactionForm.value.TransactionType==3) {
+            <input type="text" formControlName="TotalCreditAmount" class="cu-input cu-mono" required>
+          }
+        </div>
+      </div>
+    </section>
+
+    @if (showEdit) {
+      <div class="modal_alert py-5">
+        <p class="text-center">Voucher Already Exist</p>
+        <p class="text-center">Wish to Edit Voucher Information ?</p>
+        <div class="sf-bar">
+          <button (click)="modalYes()" class="cu-btn cu-btn--primary">Yes</button>
+          <button (click)="modalNo()" class="cu-btn cu-btn--danger">No</button>
+        </div>
       </div>
     }
 
-    @if (showForm) {
-      <div>
-        <div class="d-flex deposit-account-list-header">
-          <div class="col-md-2">GL Code</div>
-          <div class="col-md-4 ml-0 pl-1">Name Of Account Head</div>
-          <div class="col-md-2">Description</div>
-          <div class="col-md-2 ml-1">Debit</div>
-          <div class="col-md-2 ml-2">Credit</div>
+    @if (SavedTransactions.length != 0) {
+      <section class="cu-card">
+        <div class="cu-card__head"><b>Saved Transactions</b></div>
+        <div class="sf-scroll">
+          <table id="Data" class="cu-table">
+            <tr>
+              <th>Vch.No.</th>
+              <th>GL Code</th>
+              <th>Name of Account Head</th>
+              <th>Description</th>
+              <th class="cu-num">Debit</th>
+              <th class="cu-num">Credit</th>
+              <th>Trn.Type</th>
+            </tr>
+            @for (item of SavedTransactions; track item) {
+              <tr>
+                <td class="cu-mono">{{item.VchNo}}</td>
+                <td class="cu-mono">{{item.GLAccNo}}</td>
+                <td>{{item.GLAccDesc}}</td>
+                <td>{{item.TrnDesc}}</td>
+                <td class="cu-num">{{item.GLDebitAmt.toLocaleString('en-US', { minimumFractionDigits: 2 })}}</td>
+                <td class="cu-num">{{item.GLCreditAmt.toLocaleString('en-US', { minimumFractionDigits: 2 })}}</td>
+                <td>{{item.TrnTypeDes}}</td>
+              </tr>
+            }
+          </table>
         </div>
-        @for (
-          item of yeGrneralJournalTransactionForm.get('DepositTransactions')[
-          'controls'
-          ]; track
-          item; let i = $index) {
-          <div
-            style="margin-bottom: 10px"
-            formArrayName="DepositTransactions"
-            >
-            <div class="row" [formGroupName]="i">
-              <div class="col-md-2">
-                <input
-                  class="form-control"
-                  formControlName="GLAccNo"
-                  id="{{ 'GLAccNoSet' + i }}"
-                  (change)="GlAccNoChangeHandler($event,i,item)"
-                  (keydown)="onEnterGLAccNoHandler($event,i,item)"
-                  />
-                </div>
-                <div class="col-md-4">
-                  <input
-                    class="form-control"
-                    readonly
-                    formControlName="GLAccDesc"
-                    />
-                  </div>
-                  <div class="col-md-2">
-                    <input
-                      class="form-control"
-                      type="text"
-                      formControlName="TrnDesc"
-                      id="{{ 'TrnDescSet' + i }}"
-                      (change)="onChangeDesc(i, item)"
-                      />
-                    </div>
-                    <div class="col-md-2">
-                      <input
-                        class="form-control"
-                        type="text"
-                        id="{{ 'GLDebitAmtSet' + i }}"
-                        formControlName="GLDebitAmt"
-                        onClick="this.setSelectionRange(0, this.value.length)"
-                        onfocus="this.select()"
-                        (change)="onChangeDebit(i, item)"
-                        (keydown)="onEnterGLDebitAmtHandler($event,i,item)"
-                        appOnlyNumber
-                        />
-                      </div>
-                      <div class="col-md-2">
-                        <input
-                          class="form-control"
-                          type="text"
-                          id="{{ 'GLCreditAmtSet' + i }}"
-                          formControlName="GLCreditAmt"
-                          onClick="this.setSelectionRange(0, this.value.length)"
-                          onfocus="this.select()"
-                          value="item.GLCreditAmt"
-                          (change)="onChangeCredit(i, item)"
-                          appOnlyNumber
-                          />
-                        </div>
-                      </div>
-                    </div>
-                  }
-                </div>
-              }
-            </div>
-            <div class="mx-auto mt-5 col-md-11">
-              <div class="d-flex ">
-                <div class="col-md-2">
-                  <button id="btnUpdate" type="button" (click)="updateVerify()"  class="btn btn_1 ml-5">Update</button>
-                </div>
-                <div class="col-md-2 ml-0 pl-1">
-                  <button type="button" (click)="cancelPage()" class="btn ml-5">Cancel</button>
-                </div>
-                <!-- <div class="col-md-2 ml-0 pl-1">
-                <button type="button" (click)="exitPage()" class="btn ml-5">Exit</button>
-              </div> -->
-              <div class="col-md-2 mt-2">Total Amount: </div>
-              <div class="col-md-2">
-                @if (yeGrneralJournalTransactionForm.value.TransactionType!=3 && yeGrneralJournalTransactionForm.value.TotalDebitAmount!=0) {
-                  <input type="text" formControlName="TotalDebitAmount" class="form-control mt-1 pt-0" required>
-                }
-                @if (yeGrneralJournalTransactionForm.value.TransactionType!=3 && yeGrneralJournalTransactionForm.value.TotalCreditAmount!=0) {
-                  <input type="text" formControlName="TotalCreditAmount" class="form-control mt-1 pt-0" required>
-                }
-                @if (yeGrneralJournalTransactionForm.value.TransactionType==3) {
-                  <input type="text" formControlName="TotalDebitAmount" class="form-control mt-1 pt-0" required>
-                }
-              </div>
-              <div class="col-md-2">
-                @if (yeGrneralJournalTransactionForm.value.TransactionType!=3 && yeGrneralJournalTransactionForm.value.TotalDebitAmount!=0) {
-                  <input type="text" formControlName="TotalDebitAmount" class="form-control mt-1 pt-0" required>
-                }
-                @if (yeGrneralJournalTransactionForm.value.TransactionType!=3 && yeGrneralJournalTransactionForm.value.TotalCreditAmount!=0) {
-                  <input type="text" formControlName="TotalCreditAmount" class="form-control mt-1 pt-0" required>
-                }
-                @if (yeGrneralJournalTransactionForm.value.TransactionType==3) {
-                  <input type="text" formControlName="TotalCreditAmount" class="form-control mt-1 pt-0" required>
-                }
-              </div>
-            </div>
-          </div>
-
-          @if (showEdit) {
-            <div class="modal_alert py-5">
-              <p class="text-center">Voucher Already Exist</p>
-              <p class="text-center">Wish to Edit Voucher Information ?</p>
-              <div class="col-md-6 mx-auto d-flex justify-content-between buttons">
-                <button (click)="modalYes()" class="btn btn-primary" >Yes</button>
-                <button (click)="modalNo()" class="btn btn-danger" >No</button>
-              </div>
-            </div>
-          }
-
-
-          @if (SavedTransactions.length != 0) {
-            <div class="mx-auto mt-1 mt-5 col-md-10 set-height">
-              <table id="Data">
-                <tr>
-                  <th>Vch.No.</th>
-                  <th>GL Code</th>
-                  <th class="text-left">Name of Account Head</th>
-                  <th class="text-left">Description</th>
-                  <th class="text-right">Debit</th>
-                  <th class="text-right">Credit</th>
-                  <th>Trn.Type</th>
-                </tr>
-                @for (item of SavedTransactions; track item) {
-                  <tr>
-                    <td class="text-center">{{item.VchNo}}</td>
-                    <td class="text-center">{{item.GLAccNo}}</td>
-                    <td>{{item.GLAccDesc}}</td>
-                    <td>{{item.TrnDesc}}</td>
-                    <td class="text-right">{{item.GLDebitAmt.toLocaleString('en-US', { minimumFractionDigits: 2 })}}</td>
-                    <td class="text-right">{{item.GLCreditAmt.toLocaleString('en-US', { minimumFractionDigits: 2 })}}</td>
-                    <td class="text-center">{{item.TrnTypeDes}}</td>
-                  </tr>
-                }
-              </table>
-            </div>
-          }
-
-        </form>
-
-
-      </app-accounting-wrapper>
+      </section>
+    }
+  </form>
+</app-accounting-wrapper>

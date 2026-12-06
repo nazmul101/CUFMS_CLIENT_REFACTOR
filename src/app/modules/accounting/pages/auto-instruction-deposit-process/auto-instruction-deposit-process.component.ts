@@ -18,7 +18,7 @@ import { getCommonData } from 'src/app/selector/user.selectors';
 @Component({
     selector: 'app-auto-instruction-deposit-process',
     templateUrl: './auto-instruction-deposit-process.component.html',
-    styleUrls: ['./auto-instruction-deposit-process.component.css'],
+    styleUrls: ['./auto-instruction-deposit-process.component.css', '../_special-function.css'],
     changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })

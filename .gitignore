@@ -56,3 +56,6 @@ Thumbs.db
 /e2e/test-results
 /e2e/enter-order/results
 /playwright-report
+
+/e2e/special-function/results/
+/e2e/test-results/

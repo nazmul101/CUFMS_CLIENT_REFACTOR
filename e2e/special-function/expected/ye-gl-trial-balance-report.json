@@ -1,0 +1,19 @@
+{
+  "fields": [
+    "label: From Date",
+    "label: To Date",
+    "label: Show Zero ?",
+    "--",
+    "input[text]: IssueFromDate readonly=false disabled=false",
+    "input[text]: IssueToDate readonly=false disabled=false",
+    "input[checkbox]: showZeroChb readonly=false disabled=false",
+    "--",
+    "button: Print",
+    "button: About",
+    "--"
+  ],
+  "enter": [
+    "start: IssueFromDate#dateFormat",
+    "body:"
+  ]
+}

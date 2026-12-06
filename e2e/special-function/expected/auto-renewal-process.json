@@ -1,0 +1,34 @@
+{
+  "fields": [
+    "label: Account Type:*",
+    "label: GL Debit Code:",
+    "--",
+    "input[text]: AccountType readonly=false disabled=false",
+    "select: SelectedAccountType ro=false opts=true",
+    "input[text]: GLDebitCodeType readonly=false disabled=true",
+    "input[text]: GLDebitCode readonly=false disabled=true",
+    "--",
+    "button: Calculate",
+    "button: Print",
+    "button: Post",
+    "button: All Mark",
+    "button: All Un-Mark",
+    "button: About",
+    "--"
+  ],
+  "enter": [
+    "start: AccountType",
+    "AccountType",
+    "AccountType",
+    "AccountType",
+    "AccountType",
+    "AccountType",
+    "AccountType",
+    "AccountType",
+    "AccountType",
+    "AccountType",
+    "AccountType",
+    "AccountType",
+    "AccountType"
+  ]
+}

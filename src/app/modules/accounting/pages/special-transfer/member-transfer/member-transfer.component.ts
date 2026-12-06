@@ -7,7 +7,7 @@ import { MemberTransferService } from '../../../services/member-transfer.service
 @Component({
     selector: 'app-member-transfer',
     templateUrl: './member-transfer.component.html',
-    styleUrls: ['./member-transfer.component.css'],
+    styleUrls: ['./member-transfer.component.css', '../../_special-function.css'],
     changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })

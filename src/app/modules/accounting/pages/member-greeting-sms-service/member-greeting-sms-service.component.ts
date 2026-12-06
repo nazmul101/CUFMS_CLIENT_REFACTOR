@@ -11,7 +11,7 @@ import { MobileSmsService } from '../../services/mobile-sms.service';
 @Component({
     selector: 'app-member-greeting-sms-service',
     templateUrl: './member-greeting-sms-service.component.html',
-    styleUrls: ['./member-greeting-sms-service.component.css'],
+    styleUrls: ['./member-greeting-sms-service.component.css', '../_special-function.css'],
     changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })

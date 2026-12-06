@@ -25,7 +25,7 @@ import { YearClosingProcessService } from '../../../services/year-closing-proces
 @Component({
     selector: 'app-dividend-process',
     templateUrl: './dividend-process.component.html',
-    styleUrls: ['./dividend-process.component.css'],
+    styleUrls: ['./dividend-process.component.css', '../../_special-function.css'],
     changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })

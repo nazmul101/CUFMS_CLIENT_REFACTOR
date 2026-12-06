@@ -25,7 +25,7 @@ import { YearClosingProcessService } from '../../../services/year-closing-proces
 @Component({
     selector: 'app-time-deposit-process',
     templateUrl: './time-deposit-process.component.html',
-    styleUrls: ['./time-deposit-process.component.css'],
+    styleUrls: ['./time-deposit-process.component.css', '../../_special-function.css'],
     changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })

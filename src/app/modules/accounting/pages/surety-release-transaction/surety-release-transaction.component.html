@@ -1,203 +1,195 @@
 <app-accounting-wrapper>
-
-  <form [formGroup]="suretyReleaseForm">
-    <div class="mx-auto border col-md-11">
-      <p class="bg-dark title">
-      Surety Release Transaction</p>
-      <div class="form-row ml-0 mt-2 mx-auto">
-        <span class="col-md-2"></span>
-        <label class="col-md-2 ml-3 pl-5 pr-0">Surety Member:<span class="text-danger">*</span></label>
-        <div class="form-group ml-3 pl-3 col-md-3 mt-0 pt-0">
-          <input type="text" formControlName="SuretyMemberNo" (change)="suretyMemberNoChange()"  class="form-control mt-0 pt-0">
+  <form [formGroup]="suretyReleaseForm" class="cu-page sfx cu-ui">
+    <div class="sf-top">
+      <div>
+        <div class="cu-crumb">Special Function &rsaquo; Loan Special Function &rsaquo; Loan Surety Release</div>
+        <h1 class="cu-page-title">Loan Surety Release</h1>
+      </div>
+    </div>
+    <section class="cu-card">
+      <div class="cu-card__head"><b>Surety Release Transaction</b></div>
+      <div class="cu-card__body cu-form-grid">
+        <div class="cu-field cu-span-4">
+          <label class="cu-label">Surety Member:<span class="cu-req">*</span></label>
+          <input type="text" formControlName="SuretyMemberNo" (change)="suretyMemberNoChange()" class="cu-input cu-mono" />
         </div>
-        <div class="form-group col-md-4">
-          <label > {{suretyMemberName}} </label>
+        <div class="cu-field cu-span-8">
+          <label class="cu-label"> {{suretyMemberName}} </label>
+        </div>
+        <div class="cu-field cu-span-4 cu-row-start">
+          <label class="cu-label">Loan Member:<span class="cu-req">*</span></label>
+          <input
+            type="text"
+            id="LoanMemberNo"
+            formControlName="LoanMemberNo"
+            (change)="loanMemberNoChange()"
+            class="cu-input cu-mono"
+          />
+        </div>
+        <div class="cu-field cu-span-8">
+          <label class="cu-label"> {{loanMemberName}} </label>
         </div>
       </div>
-      <div class="form-row ml-0 mt-2 mx-auto">
-        <span class="col-md-2"></span>
-        <label class="col-md-2 ml-3 pl-5 pr-0">Loan Member:<span class="text-danger">*</span></label>
-        <div class="form-group ml-3 pl-3 col-md-3 mt-0 pt-0">
-          <input type="text" id="LoanMemberNo" formControlName="LoanMemberNo" (change)="loanMemberNoChange()"   class="form-control mt-0 pt-0">
-        </div>
-        <div class="form-group col-md-4">
-          <label > {{loanMemberName}} </label>
-        </div>
-      </div>
-      <div class="buttons mt-3 mb-2">
-        <button type="button" class="btn" (click)="submitBtnClick()" [disabled]="GuaranteeAccountInfo.length>0">Submit</button>
+      <div class="sf-bar">
+        <button type="button" class="cu-btn" (click)="submitBtnClick()" [disabled]="GuaranteeAccountInfo.length>0">Submit</button>
         <!-- <button type="button"  class="btn ml-5">Exit</button> -->
       </div>
-    </div>
-    <div class="mx-auto mt-2 border col-md-11 main-container">
-      <p class="mt-1 bg-dark title">
-      Loan Member Information</p>
-      <table id="Data" class="mt-2">
-        <tr>
-          <td>Loan Application No:</td>
-          <td>
-            <input type="text" formControlName="LoanApplicationNo" readonly class="form-control mt-0 pt-0">
-          </td>
-          <td>Account No:</td>
-          <td>
-            <input type="text" formControlName="AccountNo" readonly class="form-control mt-0 pt-0">
-          </td>
-          <td></td>
-          <td></td>
-        </tr>
-        <tr>
-          <td>Outstanding Balance:</td>
-          <td>
-            <input type="text" formControlName="OutstadingBalance" readonly class="form-control mt-0 pt-0">
-          </td>
-          <td>Sanction Amount:</td>
-          <td>
-            <input type="text" formControlName="SanctionAmount" readonly class="form-control mt-0 pt-0">
-          </td>
-          <td>No. of Defaulter:</td>
-          <td>
-            <input type="text" formControlName="NoOfDefaulter" readonly class="form-control mt-0 pt-0">
-          </td>
-        </tr>
-        <tr>
-          <td>Interest Amount:</td>
-          <td>
-            <input type="text" formControlName="InterestAmount" readonly class="form-control mt-0 pt-0">
-          </td>
-          <td>Last Payment Date:</td>
-          <td>
-            <input type="text" formControlName="LastPaymentDate" readonly  class="form-control mt-0 pt-0">
-          </td>
-          <td>Interest Rate:</td>
-          <td>
-            <input type="text" formControlName="InterestRate"  class="form-control mt-0 pt-0">
-          </td>
-        </tr>
-        <tr>
-          <td>Penalty Amount:</td>
-          <td>
-            <input type="text" formControlName="PenaltyAmount"  class="form-control mt-0 pt-0">
-          </td>
-          <td>Total Guarantee Amount:</td>
-          <td>
-            <input type="text" formControlName="TotalGuaranteeAmount" readonly class="form-control mt-0 pt-0">
-          </td>
-          <td>Penal Interest Rate:</td>
-          <td>
-            <input type="text" formControlName="PenalInterestRate" readonly class="form-control mt-0 pt-0">
-          </td>
-        </tr>
-        <tr>
-          <td>Total Outstanding Amount:</td>
-          <td>
-            <input type="text" formControlName="TotalOutstandingAmount" readonly class="form-control mt-0 pt-0">
-          </td>
-          <td></td>
-          <td></td>
-          <td></td>
-          <td></td>
-        </tr>
-      </table>
+    </section>
 
-      <div class="mx-auto mt-0 col-md-11 m-0 p-0">
-        <table id="Data" class="col-md-12 mx-auto mt-0">
-          @if (GuaranteeAccountInfo.length>0) {
-            <tr>
-              <th>Select</th>
-              <th>Account Type</th>
-              <th>Account No</th>
-              <th>Guarantee Amount</th>
-              <th>Mem No</th>
-              <th>Acc Type</th>
-              <th>ID</th>
-            </tr>
-          }
-          @for (item of GuaranteeAccountInfo; track item) {
-            <tr>
-              <td class="text-center">
-                <button class="btn-verify" (click)="btnSelectClick(item.Id)">Select</button>
-              </td>
-              <td class="text-center">{{item.AccTypeDescription}}</td>
-              <td class="text-center">{{item.AccNo}}</td>
-              <td class="text-center">{{item.AccAmount}}</td>
-              <td class="text-center">{{item.MemNo}}</td>
-              <td class="text-center">{{item.AccType}}</td>
-              <td class="text-center">{{item.Id}}</td>
-            </tr>
-          }
-        </table>
-
-      </div>
-
-      <p class="mt-1 bg-dark title">
-      Surety Member Information</p>
-
-      <table id="Data" class="mt-0">
-        <tr>
-          <td>Guarantor Amount:</td>
-          <td>
-            <input type="text" formControlName="GuarantorAmount" readonly class="form-control mt-0 pt-0">
-          </td>
-          <td>Corresponding Account No.:</td>
-          <td>
-            <input type="text" formControlName="CorrespondingAccountNo" readonly class="form-control mt-0 pt-0">
-          </td>
-          <td>Corresponding Balance</td>
-          <td>
-            <input type="text" formControlName="CorrespondingBalance" readonly class="form-control mt-0 pt-0">
-          </td>
-        </tr>
-        <tr>
-          <td>Debit Transaction Amount:</td>
-          <td>
-            <input type="text" formControlName="DebitTransactionAmount" readonly class="form-control mt-0 pt-0">
-          </td>
-          <td>Input Voucher No.:</td>
-          <td>
-            <input type="text" formControlName="InputVoucherNo" class="form-control mt-0 pt-0">
-          </td>
-          <td>
-            @if (showUpdate) {
-              <button type="button" (click)="btnUpdateClick()" class="btn ml-5" >Update</button>
-            }
-          </td>
-        </tr>
-
-      </table>
-      @if (showMessageBox) {
-        <div class="mx-auto mt-5 col-md-7 m-0 p-0 border">
-          <table id="Data" class="col-md-12 mx-auto mt-0">
-            <tr>
-              <td class="text-center">
-                {{showMessage}}
-              </td>
-            </tr>
-          </table>
+    <section class="cu-card">
+      <div class="cu-card__head"><b>Loan Member Information</b></div>
+      <div class="cu-card__body cu-form-grid">
+        <div class="cu-field cu-span-4">
+          <div class="cu-label">Loan Application No:</div>
+          <input type="text" formControlName="LoanApplicationNo" readonly class="cu-input cu-mono" />
         </div>
-      }
-      @if (LoanGuarantorAccountInfo.length>0) {
-        <div class="mx-auto mt-5 col-md-7 m-0 p-0">
-          <table id="Data" class="col-md-12 mx-auto mt-0">
-            <tr>
-              <th>Account Type</th>
-              <th>Account No.</th>
-              <th>Guarantee Amount</th>
-              <th>MemNo</th>
-            </tr>
-            @for (item of LoanGuarantorAccountInfo; track item) {
+        <div class="cu-field cu-span-4">
+          <div class="cu-label">Account No:</div>
+          <input type="text" formControlName="AccountNo" readonly class="cu-input cu-mono" />
+        </div>
+        <div class="cu-field cu-span-4">
+          <div class="cu-label">Outstanding Balance:</div>
+          <input type="text" formControlName="OutstadingBalance" readonly class="cu-input cu-mono" />
+        </div>
+        <div class="cu-field cu-span-4">
+          <div class="cu-label">Sanction Amount:</div>
+          <input type="text" formControlName="SanctionAmount" readonly class="cu-input cu-mono" />
+        </div>
+        <div class="cu-field cu-span-4">
+          <div class="cu-label">No. of Defaulter:</div>
+          <input type="text" formControlName="NoOfDefaulter" readonly class="cu-input cu-mono" />
+        </div>
+        <div class="cu-field cu-span-4">
+          <div class="cu-label">Interest Amount:</div>
+          <input type="text" formControlName="InterestAmount" readonly class="cu-input cu-mono" />
+        </div>
+        <div class="cu-field cu-span-4">
+          <div class="cu-label">Last Payment Date:</div>
+          <input type="text" formControlName="LastPaymentDate" readonly class="cu-input cu-mono" />
+        </div>
+        <div class="cu-field cu-span-4">
+          <div class="cu-label">Interest Rate:</div>
+          <input type="text" formControlName="InterestRate"  class="cu-input cu-mono" />
+        </div>
+        <div class="cu-field cu-span-4">
+          <div class="cu-label">Penalty Amount:</div>
+          <input type="text" formControlName="PenaltyAmount"  class="cu-input cu-mono" />
+        </div>
+        <div class="cu-field cu-span-4">
+          <div class="cu-label">Total Guarantee Amount:</div>
+          <input type="text" formControlName="TotalGuaranteeAmount" readonly class="cu-input cu-mono" />
+        </div>
+        <div class="cu-field cu-span-4">
+          <div class="cu-label">Penal Interest Rate:</div>
+          <input type="text" formControlName="PenalInterestRate" readonly class="cu-input cu-mono" />
+        </div>
+        <div class="cu-field cu-span-4">
+          <div class="cu-label">Total Outstanding Amount:</div>
+          <input type="text" formControlName="TotalOutstandingAmount" readonly class="cu-input cu-mono" />
+        </div>
+      </div>
+    </section>
+
+    <section class="cu-card">
+      <div class="cu-card__head"><b>Guarantee Accounts</b></div>
+      <div class="sf-scroll">
+        <table id="Data" class="cu-table">
+          <thead>
+            @if (GuaranteeAccountInfo.length>0) {
               <tr>
-                <td class="text-center">{{item.AccTypeDescription}}</td>
-                <td class="text-center">{{item.AccNo}}</td>
-                <td class="text-center">{{item.AccAmount}}</td>
-                <td class="text-center">{{item.MemNo}}</td>
+                <th>Select</th>
+                <th>Account Type</th>
+                <th>Account No</th>
+                <th>Guarantee Amount</th>
+                <th>Mem No</th>
+                <th>Acc Type</th>
+                <th>ID</th>
               </tr>
             }
+          </thead>
+          <tbody>
+            @for (item of GuaranteeAccountInfo; track item) {
+              <tr>
+                <td>
+                  <button class="cu-btn" (click)="btnSelectClick(item.Id)">Select</button>
+                </td>
+                <td>{{item.AccTypeDescription}}</td>
+                <td>{{item.AccNo}}</td>
+                <td class="cu-num">{{item.AccAmount}}</td>
+                <td>{{item.MemNo}}</td>
+                <td>{{item.AccType}}</td>
+                <td>{{item.Id}}</td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="cu-card">
+      <div class="cu-card__head"><b>Surety Member Information</b></div>
+      <div class="cu-card__body cu-form-grid">
+        <div class="cu-field cu-span-4">
+          <div class="cu-label">Guarantor Amount:</div>
+          <input type="text" formControlName="GuarantorAmount" readonly class="cu-input cu-mono" />
+        </div>
+        <div class="cu-field cu-span-4">
+          <div class="cu-label">Corresponding Account No.:</div>
+          <input type="text" formControlName="CorrespondingAccountNo" readonly class="cu-input cu-mono" />
+        </div>
+        <div class="cu-field cu-span-4">
+          <div class="cu-label">Corresponding Balance</div>
+          <input type="text" formControlName="CorrespondingBalance" readonly class="cu-input cu-mono" />
+        </div>
+        <div class="cu-field cu-span-4">
+          <div class="cu-label">Debit Transaction Amount:</div>
+          <input type="text" formControlName="DebitTransactionAmount" readonly class="cu-input cu-mono" />
+        </div>
+        <div class="cu-field cu-span-4">
+          <div class="cu-label">Input Voucher No.:</div>
+          <input type="text" formControlName="InputVoucherNo"  class="cu-input cu-mono" />
+        </div>
+      </div>
+      <div class="sf-bar">
+        @if (showUpdate) {
+          <button type="button" (click)="btnUpdateClick()" class="cu-btn cu-btn--primary">Update</button>
+        }
+      </div>
+    </section>
+
+    @if (showMessageBox) {
+      <section class="cu-card">
+        <div class="cu-card__body">
+          <p class="sf-note">{{showMessage}}</p>
+        </div>
+      </section>
+    }
+    @if (LoanGuarantorAccountInfo.length>0) {
+      <section class="cu-card">
+        <div class="cu-card__head"><b>Guarantor Accounts</b></div>
+        <div class="sf-scroll">
+          <table id="Data" class="cu-table">
+            <thead>
+              <tr>
+                <th>Account Type</th>
+                <th>Account No.</th>
+                <th>Guarantee Amount</th>
+                <th>MemNo</th>
+              </tr>
+            </thead>
+            <tbody>
+              @for (item of LoanGuarantorAccountInfo; track item) {
+                <tr>
+                  <td>{{item.AccTypeDescription}}</td>
+                  <td>{{item.AccNo}}</td>
+                  <td class="cu-num">{{item.AccAmount}}</td>
+                  <td>{{item.MemNo}}</td>
+                </tr>
+              }
+            </tbody>
           </table>
         </div>
-      }
-    </div>
-
-
-
+      </section>
+    }
   </form>
 </app-accounting-wrapper>

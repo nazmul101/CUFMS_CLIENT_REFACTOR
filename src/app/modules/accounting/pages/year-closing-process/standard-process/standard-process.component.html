@@ -1,221 +1,110 @@
 <app-accounting-wrapper>
-  <form [formGroup]="setupForm" novalidate class="form-horizontal">
-    <div class="row">
-      <div class="col-xl-8 col-md-8 mx-auto">
-        <p class="bg-primary text-center text-light bg-secondary title">
-          Standard Account - Interest Calculation
-        </p>
-        <div class="card">
-          <!-- <div class="card-header bg-primary">
-          <h4 class="card-title text-white mb-0">
-            Standard Account - Interest Calculation
-          </h4>
-        </div> -->
-        <div class="card-body">
-          <div class="form-group row">
-            <label class="col-md-2 col-form-label">Branch:</label>
-            <div class="form-group col-md-2">
-              <input
-                type="text"
-                class="form-control"
-                disabled
-                formControlName="BranchCode"
-                />
-              </div>
-              <div class="col-md-5">
-                <select
-                  formControlName="BranchId"
-                  class="form-control pt-0"
-                  (change)="onBranchChange(setupForm.value.BranchId)"
-                  >
-                  <option value="">All</option>
-                  @for (item of branchList; track item) {
-                    <option [value]="item.Id">
-                      {{ item.Description }}
-                    </option>
-                  }
-                </select>
-              </div>
-            </div>
-            <div class="form-group row">
-              <label class="col-md-2 col-form-label">A/C Type:</label>
-              <div class="form-group col-md-2">
-                <input
-                  type="text"
-                  class="form-control"
-                  disabled
-                  formControlName="AccountTypeCode"
-                  />
-                </div>
-                <div class="col-md-5">
-                  <select
-                    formControlName="AccountTypeId"
-                    class="form-control pt-0"
-                    (change)="onTypeChange(setupForm.value.AccountTypeId)"
-                    >
-                    <option value="">-Select-</option>
-                    @for (item of accountTypeList; track item) {
-                      <option
-                        [value]="item.Id"
-                        >
-                        {{ item.Description }}
-                      </option>
-                    }
-                  </select>
-                </div>
-              </div>
-              <div class="form-row">
-                <label class="col-md-2 col-form-label"></label>
-                <div class="cal-period form-control col-md-7 pt-0">
-                  Int. {{ interestDetailsData.CalculationPeriod }}
-                </div>
-              </div>
-            </div>
+  <form [formGroup]="setupForm" novalidate class="form-horizontal cu-page sfx cu-ui">
+    <div class="sf-top">
+      <div>
+        <div class="cu-crumb">Special Function &rsaquo; Year Closing Process &rsaquo; Standerd Int. Process</div>
+        <h1 class="cu-page-title">Standard Account - Interest Calculation</h1>
+      </div>
+    </div>
+
+    <section class="cu-card">
+      <div class="cu-card__head"><b>Select</b><span class="sf-sub">Branch and A/C Type, then Calculation</span></div>
+      <div class="cu-card__body cu-form-grid">
+        <div class="cu-field cu-span-6">
+          <label class="cu-label">Branch:</label>
+          <div class="cu-codelist">
+            <input type="text" class="cu-input cu-mono" disabled formControlName="BranchCode" />
+            <select formControlName="BranchId" class="cu-input cu-select" (change)="onBranchChange(setupForm.value.BranchId)">
+              <option value="">All</option>
+              @for (item of branchList; track item) {
+                <option [value]="item.Id">{{ item.Description }}</option>
+              }
+            </select>
           </div>
         </div>
-        <div class="col-xl-4 col-md-4">
-          <table id="Data">
+        <div class="cu-field cu-span-6">
+          <label class="cu-label">A/C Type:</label>
+          <div class="cu-codelist">
+            <input type="text" class="cu-input cu-mono" disabled formControlName="AccountTypeCode" />
+            <select formControlName="AccountTypeId" class="cu-input cu-select" (change)="onTypeChange(setupForm.value.AccountTypeId)">
+              <option value="">-Select-</option>
+              @for (item of accountTypeList; track item) {
+                <option [value]="item.Id">{{ item.Description }}</option>
+              }
+            </select>
+          </div>
+        </div>
+        <div class="cu-span-12 sf-note">Int. <b class="cu-mono">{{ interestDetailsData.CalculationPeriod }}</b></div>
+      </div>
+    </section>
+
+    <div class="sf-split">
+      <section class="cu-card">
+        <div class="cu-card__head"><b>Calculation Status</b></div>
+        <table class="cu-table">
+          <thead>
             <tr>
               <th>Branch</th>
               <th>Calculation Status</th>
             </tr>
+          </thead>
+          <tbody>
             @for (n of calculationStatusList; track n) {
               <tr>
-                <td>{{ n.BranchNo }}</td>
+                <td class="cu-mono">{{ n.BranchNo }}</td>
                 <td>{{ n.CalStatus }}</td>
               </tr>
             }
-          </table>
-        </div>
-        <div class="col-xl-12 col-md-12">
-          <p class="bg-primary text-center text-light bg-secondary title">
-            Interest Rate
-          </p>
-          <div class="card">
-            <!-- <div class="card-header bg-primary">
-            <h6 class="card-title text-white mb-0">
-              Interest Rate
-            </h6>
-          </div> -->
-          <div class="card-body">
-            <div class="row item-line">
-              <div class="col-md-2">July :</div>
-              <div class="col-md-1">{{ interestDetailsData.IntRateJul }}</div>
-              <div class="col-md-2">October :</div>
-              <div class="col-md-1">{{ interestDetailsData.IntRateOct }}</div>
-              <div class="col-md-2">January :</div>
-              <div class="col-md-1">{{ interestDetailsData.IntRateFeb }}</div>
-              <div class="col-md-2">April :</div>
-              <div class="col-md-1">{{ interestDetailsData.IntRateApr }}</div>
-            </div>
-            <div class="row item-line">
-              <div class="col-md-2">August :</div>
-              <div class="col-md-1">{{ interestDetailsData.IntRateAug }}</div>
-              <div class="col-md-2">November :</div>
-              <div class="col-md-1">{{ interestDetailsData.IntRateNov }}</div>
-              <div class="col-md-2">February :</div>
-              <div class="col-md-1">{{ interestDetailsData.IntRateFeb }}</div>
-              <div class="col-md-2">May :</div>
-              <div class="col-md-1">{{ interestDetailsData.IntRateMay }}</div>
-            </div>
-            <div class="row item-line">
-              <div class="col-md-2">September :</div>
-              <div class="col-md-1">{{ interestDetailsData.IntRateSep }}</div>
-              <div class="col-md-2">December :</div>
-              <div class="col-md-1">{{ interestDetailsData.IntRateDec }}</div>
-              <div class="col-md-2">March :</div>
-              <div class="col-md-1">{{ interestDetailsData.IntRateMar }}</div>
-              <div class="col-md-2">June :</div>
-              <div class="col-md-1">{{ interestDetailsData.IntRateJun }}</div>
-            </div>
+          </tbody>
+        </table>
+      </section>
 
-            <div class="row mt-3">
-              <div class="col-md-2"></div>
-              <div class="col-md-1"></div>
-              <div class="col-md-2">GL Debit Code :</div>
-              <div class="col-md-1 pt-0 disabled">
-                {{ interestDetailsData.GlDebitCode }}
-              </div>
-              <div class="col-md-2">
-                {{ interestDetailsData.GlDebitCodeDesc }}
-              </div>
-              <div class="col-md-1"></div>
-              <div class="col-md-2"></div>
-              <div class="col-md-1"></div>
+      <section class="cu-card">
+        <div class="cu-card__head"><b>Interest Rate</b></div>
+        <div class="cu-card__body">
+          <div class="sf-kv sf-kv--4">
+            <div><small>July :</small><b>{{ interestDetailsData.IntRateJul }}</b></div>
+            <div><small>October :</small><b>{{ interestDetailsData.IntRateOct }}</b></div>
+            <div><small>January :</small><b>{{ interestDetailsData.IntRateFeb }}</b></div>
+            <div><small>April :</small><b>{{ interestDetailsData.IntRateApr }}</b></div>
+            <div><small>August :</small><b>{{ interestDetailsData.IntRateAug }}</b></div>
+            <div><small>November :</small><b>{{ interestDetailsData.IntRateNov }}</b></div>
+            <div><small>February :</small><b>{{ interestDetailsData.IntRateFeb }}</b></div>
+            <div><small>May :</small><b>{{ interestDetailsData.IntRateMay }}</b></div>
+            <div><small>September :</small><b>{{ interestDetailsData.IntRateSep }}</b></div>
+            <div><small>December :</small><b>{{ interestDetailsData.IntRateDec }}</b></div>
+            <div><small>March :</small><b>{{ interestDetailsData.IntRateMar }}</b></div>
+            <div><small>June :</small><b>{{ interestDetailsData.IntRateJun }}</b></div>
+          </div>
+          <div class="sf-kv sf-kv--2 sf-kv--sep">
+            <div>
+              <small>GL Debit Code :</small><b>{{ interestDetailsData.GlDebitCode }}</b>
+              <span>{{ interestDetailsData.GlDebitCodeDesc }}</span>
             </div>
-
-            <div class="row mt-3">
-              <div class="col-md-2"></div>
-              <div class="col-md-1"></div>
-              <div class="col-md-2">GL Credit Code :</div>
-              <div class="col-md-1 pt-0 disabled">
-                {{ interestDetailsData.GlCreditCode }}
-              </div>
-              <div class="col-md-2">
-                {{ interestDetailsData.GlCreditCodeDesc }}
-              </div>
-              <div class="col-md-1"></div>
-              <div class="col-md-2"></div>
-              <div class="col-md-1"></div>
-            </div>
-
-            <div class="row mt-2">
-              <div class="col-md-2"></div>
-              <div class="col-md-1"></div>
-              <div class="col-md-2 text-danger">Input Voucher No. :</div>
-              <div class="col-md-1" style="padding: 0px !important">
-                <input
-                  maxlength="10"
-                  type="text"
-                  formControlName="VoucherNo"
-                  class="form-control"
-                  />
-                </div>
-                <div class="col-md-1"></div>
-                <div class="col-md-2"></div>
-                <div class="col-md-1"></div>
-              </div>
+            <div>
+              <small>GL Credit Code :</small><b>{{ interestDetailsData.GlCreditCode }}</b>
+              <span>{{ interestDetailsData.GlCreditCodeDesc }}</span>
             </div>
           </div>
         </div>
-      </div>
+      </section>
+    </div>
 
-      <div class="buttons">
-        <button type="button" (click)="onCalculation()" class="btn btn-primary">
-          Calculation
-        </button>
-        <button
-          type="button"
-          (click)="setParameter1()"
-          class="btn btn-success"
-          style="margin-left: 20px"
-          >
-          View - Summary
-        </button>
-        <button
-          type="button"
-          (click)="setParameter2()"
-          class="btn btn-primary"
-          style="margin-left: 20px"
-          >
-          View - Detail
-        </button>
-        <button
-          type="button"
-          (click)="onPost()"
-          class="btn btn-info"
-          style="margin-left: 20px"
-          >
-          Post
-        </button>
-        <button
-          type="button"
-          (click)="onReversePost()"
-          class="btn btn-danger"
-          style="margin-left: 20px"
-          >
-          Post - Reverse
-        </button>
+    <section class="cu-card">
+      <div class="cu-card__body cu-form-grid">
+        <div class="cu-field cu-span-4">
+          <div class="cu-label">Input Voucher No. :</div>
+          <input maxlength="10" type="text" formControlName="VoucherNo" class="cu-input cu-mono" />
+        </div>
       </div>
-    </form>
-  </app-accounting-wrapper>
+      <div class="sf-bar">
+        <button type="button" (click)="onCalculation()" class="cu-btn">Calculation</button>
+        <button type="button" (click)="setParameter1()" class="cu-btn">View - Summary</button>
+        <button type="button" (click)="setParameter2()" class="cu-btn">View - Detail</button>
+        <span class="sf-sp"></span>
+        <button type="button" (click)="onPost()" class="cu-btn cu-btn--primary">Post</button>
+        <button type="button" (click)="onReversePost()" class="cu-btn cu-btn--danger">Post - Reverse</button>
+      </div>
+    </section>
+  </form>
+</app-accounting-wrapper>

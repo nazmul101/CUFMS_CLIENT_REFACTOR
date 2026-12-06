@@ -32,7 +32,7 @@ import { AccountingService } from './../../services/accounting.service';
 @Component({
     selector: 'app-auto-manual-transaction',
     templateUrl: './auto-manual-transaction.component.html',
-    styleUrls: ['./auto-manual-transaction.component.css'],
+    styleUrls: ['./auto-manual-transaction.component.css', '../_special-function.css'],
     changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })

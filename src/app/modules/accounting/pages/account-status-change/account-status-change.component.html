@@ -1,232 +1,133 @@
 <app-accounting-wrapper>
-  <form [formGroup]="AccountStatusChangeForm">
-    <div class="mx-auto border col-md-7">
-      <p class="bg-dark title">Account Status Change</p>
-      <div class="form-row">
-        <label class="col-md-2 col-form-label"
-          >Member No:<span class="text-danger">*</span></label
-          >
-          <div class="form-group col-md-4">
+  <form [formGroup]="AccountStatusChangeForm" class="cu-page sfx cu-ui">
+    <div class="sf-top">
+      <div>
+        <div class="cu-crumb">Special Function &rsaquo; Account Status Change</div>
+        <h1 class="cu-page-title">Account Status Change</h1>
+      </div>
+    </div>
+
+    <div class="sf-split sf-split--even">
+      <section class="cu-card">
+        <div class="cu-card__head"><b>Current</b><span class="sf-sub">Member and account</span></div>
+        <div class="cu-card__body cu-form-grid">
+          <div class="cu-field cu-span-6">
+            <label class="cu-label">Member No:<span class="cu-req">*</span></label>
             <input
               (focusout)="changeMemberInfoHandler($event)"
               (keydown)="onEnterMemberNoHandler($event)"
               type="text"
-              class="form-control"
+              class="cu-input cu-mono"
               id="MemberNo"
               formControlName="MemberNo"
               name="MemberNo"
-              />
-            </div>
-            @if (MemInfoList.length != 0) {
-              <div class="form-group col-md-4">
-                <p>{{ MemInfoList.MemberName }}</p>
-              </div>
-            }
+            />
           </div>
+          @if (MemInfoList.length != 0) {
+            <div class="cu-span-6 sf-kv sf-kv--2"><div><small>Member</small><span>{{ MemInfoList.MemberName }}</span></div></div>
+          }
+          <div class="cu-field cu-span-12">
+            <label class="cu-label" for="accountType">Account Type:</label>
+            <div class="cu-codelist">
+              <input
+                type="text"
+                formControlName="AccountTypeId"
+                (change)="selectAccountTypeChangeHandler($event)"
+                (keydown)="onEnterAccountTypeIdHandler($event)"
+                class="cu-input cu-mono"
+                id="accountType"
+              />
+              <select formControlName="SelectedAccountType" (change)="selectAccountTypeChangeHandler($event)" class="cu-input cu-select">
+                <option value="0">-Select-</option>
+                @for (item of accTypeList; track item) {
+                  <option [value]="item.Id">{{ item.Description }}</option>
+                }
+              </select>
+            </div>
+          </div>
+          <div class="cu-field cu-span-12">
+            <label class="cu-label">Account No:</label>
+            <select
+              formControlName="AccountNoSelectedSelectedChangeStatus"
+              id="AccountNoSelectedSelectedChangeStatus"
+              (change)="onAccountNoSelectedChangeStatus($event)"
+              class="cu-input cu-select"
+            >
+              <option value="0">-Select-</option>
+              @for (item of AccountNos; track item) {
+                <option [value]="item.AccountNo">{{ item.AccountNo }}</option>
+              }
+            </select>
+          </div>
+          <div class="cu-field cu-span-6">
+            <label class="cu-label" for="CurrentStatus">Current Status:</label>
+            <input type="text" formControlName="CurrentStatus" class="cu-input" id="CurrentStatus" disabled />
+          </div>
+          <div class="cu-field cu-span-6">
+            <label class="cu-label" for="since">Since:</label>
+            <input type="text" formControlName="Since" class="cu-input" id="since" disabled />
+          </div>
+          <div class="cu-field cu-span-6">
+            <label class="cu-label" for="CurrentReference">Current Reference:</label>
+            <input type="text" formControlName="CurrentReference" class="cu-input" id="CurrentReference" disabled />
+          </div>
+          <div class="cu-field cu-span-6">
+            <label class="cu-label" for="Balance">Balance:</label>
+            <input type="text" formControlName="Balance" class="cu-input cu-mono" id="Balance" disabled />
+          </div>
+          <div class="cu-field cu-span-6">
+            <label class="cu-label" for="TotalLienAmount">Total Lien Amt.:</label>
+            <input type="text" formControlName="TotalLienAmount" class="cu-input cu-mono" id="TotalLienAmount" disabled />
+          </div>
+        </div>
+      </section>
 
-          <div class="form-row">
-            <label class="col-md-2 col-form-label" for="accountType"
-              >Account Type:</label
-              >
-              <div class="form-group col-md-4">
-                <input
-                  type="text"
-                  formControlName="AccountTypeId"
-                  (change)="selectAccountTypeChangeHandler($event)"
-                  (keydown)="onEnterAccountTypeIdHandler($event)"
-                  class="form-control"
-                  id="accountType"
-                  />
-                </div>
-                <div class="form-group col-md-4">
-                  <select
-                    formControlName="SelectedAccountType"
-                    (change)="selectAccountTypeChangeHandler($event)"
-                    class="form-control pt-0"
-                    >
-                    <option value="0">-Select-</option>
-                    @for (item of accTypeList; track item) {
-                      <option [value]="item.Id">
-                        {{ item.Description }}
-                      </option>
-                    }
-                  </select>
-                </div>
-              </div>
-
-              <div class="form-row">
-                <label class="col-md-2 col-form-label">Account No:</label>
-
-                <!-- <div class="form-group col-md-4">
-                <input
-                  type="text"
-                  class="form-control"
-                  id="AccountNo"
-                  formControlName="AccountNo"
-                  name="AccountNo"
-                  />
-                </div> -->
-
-                <div class="form-group col-md-4">
-
-                  <select
-                    formControlName="AccountNoSelectedSelectedChangeStatus"
-                    id="AccountNoSelectedSelectedChangeStatus"
-                    (change)="onAccountNoSelectedChangeStatus($event)"
-                    class="form-control pt-0"
-                    >
-                    <option value="0">-Select-</option>
-                    @for (item of AccountNos; track item) {
-                      <option [value]="item.AccountNo">
-                        {{ item.AccountNo }}
-                      </option>
-                    }
-                  </select>
-
-                </div>
-
-              </div>
-
-              <div class="form-row">
-                <label class="col-md-2 col-form-label" for="CurrentStatus"
-                  >Current Status:</label
-                  >
-                  <div class="form-group col-md-4">
-                    <input
-                      type="text"
-                      formControlName="CurrentStatus"
-                      class="form-control"
-                      id="CurrentStatus"
-                      disabled
-                      />
-                    </div>
-                    <label class="col-md-1 col-form-label" for="since">Since:</label>
-                    <div class="form-group col-md-3">
-                      <input
-                        type="text"
-                        formControlName="Since"
-                        class="form-control"
-                        id="since"
-                        disabled
-                        />
-                      </div>
-                    </div>
-
-                    <div class="form-row">
-                      <label class="col-md-2 col-form-label" for="CurrentReference"
-                        >Current Reference:</label
-                        >
-                        <div class="form-group col-md-4">
-                          <input
-                            type="text"
-                            formControlName="CurrentReference"
-                            class="form-control"
-                            id="CurrentReference"
-                            disabled
-                            />
-                          </div>
-                          <label class="col-md-1 col-form-label" for="Balance">Balance:</label>
-                          <div class="form-group col-md-3">
-                            <input
-                              type="text"
-                              formControlName="Balance"
-                              class="form-control"
-                              id="Balance"
-                              disabled
-                              />
-                            </div>
-                          </div>
-
-                          <div class="form-row">
-                            <label class="col-md-2 col-form-label" for="TotalLienAmount"
-                              >Total Lien Amt.:</label
-                              >
-                              <div class="form-group col-md-4">
-                                <input
-                                  type="text"
-                                  formControlName="TotalLienAmount"
-                                  class="form-control"
-                                  id="TotalLienAmount"
-                                  disabled
-                                  />
-                                </div>
-                              </div>
-                            </div>
-                            <div class="mx-auto mt-5 border col-md-7 pt-2 pb-2">
-                              <div class="form-row">
-                                <label class="col-md-2 col-form-label" for="ChangeStatus"
-                                  >Change Status:</label
-                                  >
-                                  <div class="form-group col-md-6">
-                                    <select
-                                      formControlName="SelectedChangeStatus"
-                                      id="SelectedChangeStatus"
-                                      (change)="onChangeSelectedChangeStatus()"
-                                      class="form-control pt-0"
-                                      >
-                                      <option value="0">-Select-</option>
-                                      @for (item of accStatusList; track item) {
-                                        <option [value]="item.Id">
-                                          {{ item.Description }}
-                                        </option>
-                                      }
-                                    </select>
-                                  </div>
-                                </div>
-                                @if (AccountStatusChangeForm.value.SelectedChangeStatus == 50) {
-                                  <div
-                                    class="form-row"
-                                    >
-                                    <label class="col-md-2 col-form-label" for="LienAmount"
-                                      >Total Lien Amt.:</label
-                                      >
-                                      <div class="form-group col-md-4">
-                                        <input
-                                          type="number"
-                                          formControlName="LienAmount"
-                                          class="form-control"
-                                          id="LienAmount"
-                                          />
-                                        </div>
-                                      </div>
-                                    }
-                                    <div class="form-row">
-                                      <label class="col-md-2 col-form-label" for="CurrentStatus"
-                                        >Status Date:</label
-                                        >
-                                        <div class="col-md-6">
-                                          <input
-                                            id="dateFormat"
-                                            type="text"
-                                            placeholder="DD/MM/YYYY"
-                                            class="form-control"
-                                            bsDatepicker
-                                            formControlName="StatusDate"
-                                            [bsConfig]="{ dateInputFormat: 'DD/MM/YYYY' }"
-                                            autocomplete="off"
-                                            />
-                                          </div>
-                                        </div>
-
-                                        <div class="form-row mt-1">
-                                          <label class="col-md-2 col-form-label" for="Reference"
-                                            >Reference:</label
-                                            >
-                                            <div class="form-group col-md-6">
-                                              <input
-                                                type="text"
-                                                formControlName="Reference"
-                                                class="form-control"
-                                                id="Reference"
-                                                />
-                                              </div>
-                                            </div>
-
-                                            <div class="buttons">
-                                              <button type="button" class="btn" (click)="UpdateAccountStatus()">
-                                                {{ updateButtonText }}
-                                              </button>
-                                            </div>
-                                          </div>
-                                        </form>
-                                      </app-accounting-wrapper>
+      <section class="cu-card">
+        <div class="cu-card__head"><b>New</b><span class="sf-sub">Change the status</span></div>
+        <div class="cu-card__body cu-form-grid">
+          <div class="cu-field cu-span-12">
+            <label class="cu-label" for="ChangeStatus">Change Status:</label>
+            <select
+              formControlName="SelectedChangeStatus"
+              id="SelectedChangeStatus"
+              (change)="onChangeSelectedChangeStatus()"
+              class="cu-input cu-select"
+            >
+              <option value="0">-Select-</option>
+              @for (item of accStatusList; track item) {
+                <option [value]="item.Id">{{ item.Description }}</option>
+              }
+            </select>
+          </div>
+          @if (AccountStatusChangeForm.value.SelectedChangeStatus == 50) {
+            <div class="cu-field cu-span-12">
+              <label class="cu-label" for="LienAmount">Total Lien Amt.:</label>
+              <input type="number" formControlName="LienAmount" class="cu-input cu-mono" id="LienAmount" />
+            </div>
+          }
+          <div class="cu-field cu-span-6">
+            <label class="cu-label" for="CurrentStatus">Status Date:</label>
+            <input
+              id="dateFormat"
+              type="text"
+              placeholder="DD/MM/YYYY"
+              class="cu-input cu-mono"
+              bsDatepicker
+              formControlName="StatusDate"
+              [bsConfig]="{ dateInputFormat: 'DD/MM/YYYY' }"
+              autocomplete="off"
+            />
+          </div>
+          <div class="cu-field cu-span-12">
+            <label class="cu-label" for="Reference">Reference:</label>
+            <input type="text" formControlName="Reference" class="cu-input" id="Reference" />
+          </div>
+        </div>
+        <div class="sf-bar">
+          <span class="sf-sp"></span>
+          <button type="button" class="cu-btn cu-btn--primary" (click)="UpdateAccountStatus()">{{ updateButtonText }}</button>
+        </div>
+      </section>
+    </div>
+  </form>
+</app-accounting-wrapper>

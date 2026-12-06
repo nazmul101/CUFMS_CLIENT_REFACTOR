@@ -21,7 +21,7 @@ import { environment } from 'src/environments/environment';
 @Component({
     selector: 'app-account-to-account-balance-transfer',
     templateUrl: './account-to-account-balance-transfer.component.html',
-    styleUrls: ['./account-to-account-balance-transfer.component.css'],
+    styleUrls: ['./account-to-account-balance-transfer.component.css', '../../_special-function.css'],
     changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })

@@ -16,7 +16,7 @@ import { ReportCommonService } from 'src/app/services/report-common.service';
 @Component({
     selector: 'app-auto-renewal-process',
     templateUrl: './auto-renewal-process.component.html',
-    styleUrls: ['./auto-renewal-process.component.css'],
+    styleUrls: ['./auto-renewal-process.component.css', '../_special-function.css'],
     changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })

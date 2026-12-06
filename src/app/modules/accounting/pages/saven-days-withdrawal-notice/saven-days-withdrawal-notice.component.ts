@@ -13,7 +13,7 @@ import { SevenDaysWithdrwalNoticeService } from 'src/app/services/seven-days-wit
 @Component({
     selector: 'app-saven-days-withdrawal-notice',
     templateUrl: './saven-days-withdrawal-notice.component.html',
-    styleUrls: ['./saven-days-withdrawal-notice.component.css'],
+    styleUrls: ['./saven-days-withdrawal-notice.component.css', '../_special-function.css'],
     changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })

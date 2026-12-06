@@ -1,0 +1,31 @@
+{
+  "fields": [
+    "label: Transaction Date:",
+    "label: Vch.No.: *",
+    "label: Member No:*",
+    "label: Account Type:",
+    "label: Account No.:",
+    "label: Balance Tk.",
+    "label: Member No:*",
+    "label: Account Type:",
+    "label: Account No.:",
+    "label: Balance Tk.",
+    "--",
+    "input[text]: TransactionDate readonly=false disabled=false",
+    "input[text]: VoucherNo readonly=false disabled=false",
+    "input[text]: MemberNoFrom readonly=false disabled=false",
+    "input[text]: AccountTypeFrom readonly=false disabled=false",
+    "select: AccountNoFrom ro=false opts=true",
+    "input[text]: MemberNoTo readonly=false disabled=false",
+    "input[text]: AccountTypeTo readonly=true disabled=false",
+    "select: AccountNoTo ro=false opts=true",
+    "--",
+    "button: Transfer",
+    "button: About",
+    "--"
+  ],
+  "enter": [
+    "start: TransactionDate#dateFormat",
+    "body:"
+  ]
+}

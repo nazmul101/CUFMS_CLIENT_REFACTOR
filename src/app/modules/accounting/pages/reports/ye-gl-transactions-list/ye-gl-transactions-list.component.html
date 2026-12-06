@@ -1,25 +1,30 @@
 <app-accounting-wrapper>
-  <form [formGroup]="GLYearTransactionList" class="mx-auto border col-md-6">
-    <p class="bg-dark title">GL Year End Transaction List</p>
-
-    <div class="form-group row">
-      <label class="col-md-3 col-form-label">Transaction Date </label>
-      <div class="col-md-6">
-        <input
-          id="dateFormat"
-          type="text"
-          class="form-control"
-          bsDatepicker
-          formControlName="IssueFromDate"
-          [bsConfig]="{ dateInputFormat: 'DD/MM/YYYY' }"
-          autocomplete="off"
-        />
+  <form [formGroup]="GLYearTransactionList" class="cu-page sfx cu-ui">
+    <div class="sf-top">
+      <div>
+        <div class="cu-crumb">Special Function &rsaquo; Year End Transaction &rsaquo; YE GL Transactions List</div>
+        <h1 class="cu-page-title">GL Year End Transaction List</h1>
       </div>
     </div>
-
-    <div class="buttons mb-2">
-      <button type="button" class="btn btn-success" (click)="getReportToken()">Print</button>
-      
-    </div>
+    <section class="cu-card">
+      <div class="cu-card__head"><b>Report Parameters</b></div>
+      <div class="cu-card__body cu-form-grid">
+        <div class="cu-field cu-span-4">
+          <label class="cu-label">Transaction Date </label>
+          <input
+            id="dateFormat"
+            type="text"
+            class="cu-input cu-mono"
+            bsDatepicker
+            formControlName="IssueFromDate"
+            [bsConfig]="{ dateInputFormat: 'DD/MM/YYYY' }"
+            autocomplete="off"
+          />
+        </div>
+      </div>
+      <div class="sf-bar">
+        <button type="button" class="cu-btn cu-btn--primary" (click)="getReportToken()">Print</button>
+      </div>
+    </section>
   </form>
 </app-accounting-wrapper>

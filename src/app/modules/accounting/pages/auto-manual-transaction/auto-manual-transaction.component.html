@@ -1,304 +1,218 @@
 <app-accounting-wrapper>
-  <form [formGroup]="AutoManualTransferForm">
-    <div class="mx-auto border col-md-9">
-      <p class="bg-primary text-center text-light bg-secondary title">Manual Auto Transaction</p>
-      <div class="form-row">
-        <label class="col-md-1 col-form-label">Branch:</label>
-        <div class="col-md-2">
-          <input
-            type="text"
-            class="form-control"
-            formControlName="BranchId"
-            disabled
-            />
-          </div>
-          <div class="form-group col-md-7">
-            <select formControlName="BranchNo" class="form-control pt-0" disabled>
+  <form [formGroup]="AutoManualTransferForm" class="cu-page sfx cu-ui">
+    <div class="sf-top">
+      <div>
+        <div class="cu-crumb">Special Function &rsaquo; Auto Transfer Transaction &rsaquo; Auto Manual Transaction</div>
+        <h1 class="cu-page-title">Manual Auto Transaction</h1>
+      </div>
+    </div>
+
+    <section class="cu-card">
+      <div class="cu-card__head"><b>Select</b><span class="sf-sub">Branch, account type and member</span></div>
+      <div class="cu-card__body cu-form-grid">
+        <div class="cu-field cu-span-6">
+          <label class="cu-label">Branch:</label>
+          <div class="cu-codelist">
+            <input type="text" class="cu-input cu-mono" formControlName="BranchId" disabled />
+            <select formControlName="BranchNo" class="cu-input cu-select" disabled>
               <option value="0">-Select-</option>
               @for (item of inputHelpData.BranchList; track item) {
-                <option
-                  [value]="item.Id"
-                  >
-                  {{ item.Description }}
-                </option>
+                <option [value]="item.Id">{{ item.Description }}</option>
               }
             </select>
           </div>
-          <div class="form-group col-md-2">
-            <button type="button" class="rbtn" (click)="onRefresh()">Refresh Data</button>
+        </div>
+        <div class="cu-field cu-span-3">
+          <button type="button" class="cu-btn" (click)="onRefresh()">Refresh Data</button>
+        </div>
+
+        <div class="cu-field cu-span-6 cu-row-start">
+          <label class="cu-label">Account Type:</label>
+          <div class="cu-codelist">
+            <input type="text" class="cu-input cu-mono" formControlName="AccountTypeCode" disabled />
+            <select
+              formControlName="AccountTypeId"
+              class="cu-input cu-select"
+              (change)="onAccountTypeChange(AutoManualTransferForm.value.AccountTypeId)"
+            >
+              <option value="0">-Select-</option>
+              @for (item of inputHelpData.AccountTypeList; track item) {
+                <option [value]="item.Id">{{ item.Description }}</option>
+              }
+            </select>
+          </div>
+        </div>
+        <div class="cu-field cu-span-3">
+          <label class="cu-label">Upto Open Date:</label>
+          <input
+            id="dateFormat"
+            type="text"
+            placeholder="DD/MM/YYYY"
+            class="cu-input cu-mono"
+            bsDatepicker
+            formControlName="OpenDate"
+            [bsConfig]="{ dateInputFormat: 'DD/MM/YYYY' }"
+            autocomplete="off"
+          />
+        </div>
+
+        <div class="cu-field cu-span-3 cu-row-start">
+          <label class="cu-label">Member:</label>
+          <input
+            maxlength="6"
+            type="text"
+            class="cu-input cu-mono"
+            formControlName="MemberNo"
+            id="MemberNo"
+            (change)="onMemberChange($event)"
+          />
+        </div>
+        <div class="cu-field cu-span-3">
+          <div class="cu-label">{{ MemberDetails?.MemName }}</div>
+        </div>
+        <div class="cu-field cu-span-3">
+          <label class="cu-label">Amount Type:</label>
+          <select formControlName="AmountTypeId" class="cu-input cu-select">
+            @for (item of inputHelpData.AmountTypeList; track item) {
+              <option [value]="item.Id">{{ item.Description }}</option>
+            }
+          </select>
+        </div>
+        <div class="cu-field cu-span-3">
+          <div class="cu-check">
+            <input id="checkbox0" type="checkbox" formControlName="OrderByOldAccNo" />
+            <label for="checkbox0">Order by Old A/C No.</label>
           </div>
         </div>
 
-        <div class="form-row">
-          <label class="col-md-1 col-form-label">Account Type:</label>
-          <div class="col-md-2">
-            <input
-              type="text"
-              class="form-control"
-              formControlName="AccountTypeCode"
-              disabled
-              />
-            </div>
-            <div class="form-group col-md-3">
-              <select
-                formControlName="AccountTypeId"
-                class="form-control pt-0"
-            (change)="
-              onAccountTypeChange(AutoManualTransferForm.value.AccountTypeId)
-            "
-                >
-                <option value="0">-Select-</option>
-                @for (item of inputHelpData.AccountTypeList; track item) {
-                  <option
-                    [value]="item.Id"
-                    >
-                    {{ item.Description }}
-                  </option>
-                }
-              </select>
-            </div>
-            <label class="col-md-2 col-form-label">Upto Open Date:</label>
-            <div class="col-md-2">
-              <input
-                id="dateFormat"
-                type="text"
-                placeholder="DD/MM/YYYY"
-                class="form-control"
-                bsDatepicker
-                formControlName="OpenDate"
-                [bsConfig]="{ dateInputFormat: 'DD/MM/YYYY' }"
-                autocomplete="off"
-                />
-              </div>
-            </div>
+        <div class="cu-field cu-span-6 cu-row-start">
+          <label class="cu-label">Account No:</label>
+          <div class="cu-codelist">
+            <input type="text" class="cu-input cu-mono" formControlName="AccountNo" disabled />
+            <select
+              id="SelectedAccountNo"
+              formControlName="SelectedAccountNo"
+              class="cu-input cu-select"
+              (change)="onAccountNoChange(AutoManualTransferForm.value.SelectedAccountNo)"
+            >
+              <option value="0">-Select-</option>
+              @for (item of MemberDetails.AccList; track item) {
+                <option [value]="item.Description">{{ item.Description }}</option>
+              }
+            </select>
+          </div>
+        </div>
+        <div class="cu-field cu-span-3">
+          <label class="cu-label">Trn. Amount:</label>
+          <input
+            type="text"
+            class="cu-input cu-mono"
+            (keydown)="onEnterTrnAmountHandler($event)"
+            id="TrnAmount"
+            formControlName="TrnAmount"
+          />
+        </div>
+      </div>
+      <div class="sf-bar">
+        <button type="button" class="cu-btn" (click)="Add()">Add</button>
+        <button type="button" class="cu-btn" (click)="AddAllMember()">Add All Member</button>
+        <button type="button" class="cu-btn" (click)="Preview()">Preview</button>
+        <button type="button" class="cu-btn cu-btn--primary" (click)="UpdateMemberList()">Update</button>
+      </div>
+    </section>
 
-            <div class="form-row">
-              <label class="col-md-1 col-form-label">Member:</label>
-              <div class="col-md-2">
-                <input
-                  maxlength="6"
-                  type="text"
-                  class="form-control"
-                  formControlName="MemberNo"
-                  id="MemberNo"
-                  (change)="onMemberChange($event)"
-                  />
-                </div>
-                <div class="form-group col-md-3">
-                  {{ MemberDetails?.MemName }}
-                </div>
-                <label class="col-md-2 col-form-label">Amount Type:</label>
-                <div class="col-md-2">
-                  <select formControlName="AmountTypeId" class="form-control pt-0">
-                    @for (item of inputHelpData.AmountTypeList; track item) {
-                      <option
-                        [value]="item.Id"
-                        >
-                        {{ item.Description }}
-                      </option>
-                    }
-                  </select>
-                </div>
-                <div class="checkbox">
-                  <input
-                    id="checkbox0"
-                    type="checkbox"
-                    formControlName="OrderByOldAccNo"
-                    />
-                    <label for="checkbox0">Order by Old A/C No.</label>
-                  </div>
-                </div>
+    <section class="cu-card">
+      <div class="cu-card__head"><b>Transaction</b><span class="sf-sub">GL code, voucher and description</span></div>
+      <div class="cu-card__body cu-form-grid">
+        <div class="cu-field cu-span-6">
+          <label class="cu-label">Transaction:</label>
+          <select formControlName="TransactionId" class="cu-input cu-select">
+            @for (item of inputHelpData.DebitCreditList; track item) {
+              <option [value]="item.Id">{{ item.Description }}</option>
+            }
+          </select>
+        </div>
+        <div class="cu-field cu-span-3">
+          <label class="cu-label">GL Code:</label>
+          <input type="text" class="cu-input cu-mono" formControlName="GLCode" />
+        </div>
 
-                <div class="form-row">
-                  <label class="col-md-1 col-form-label">Account No:</label>
-                  <div class="col-md-2">
-                    <input
-                      type="text"
-                      class="form-control"
-                      formControlName="AccountNo"
-                      disabled
-                      />
-                    </div>
-                    <div class="form-group col-md-3">
-                      <select
-                        id="SelectedAccountNo"
-                        formControlName="SelectedAccountNo"
-                        class="form-control pt-0"
-            (change)="
-              onAccountNoChange(AutoManualTransferForm.value.SelectedAccountNo)
-            "
-                        >
-                        <option value="0">-Select-</option>
-                        @for (item of MemberDetails.AccList; track item) {
-                          <option
-                            [value]="item.Description"
-                            >
-                            {{ item.Description }}
-                          </option>
-                        }
-                      </select>
-                    </div>
-                  </div>
+        <div class="cu-field cu-span-4 cu-row-start">
+          <label class="cu-label">{{
+            AutoManualTransferForm?.value?.TransactionId == 1 ? "Debit GL Code" : "Credit GL Code"
+          }}:</label>
+          <input
+            type="text"
+            class="cu-input cu-mono"
+            (keydown)="onEnterDCCodeHandler($event)"
+            id="DCCode"
+            formControlName="DCCode"
+            (focusout)="onGLCodeChange($event)"
+          />
+        </div>
+        <div class="cu-field cu-span-5">
+          <label class="cu-label">Deduct Account Balance < Trn.Amount:</label>
+          <select formControlName="Deduct" class="cu-input cu-select">
+            @for (item of inputHelpData.ManualYesNoList; track item) {
+              <option [value]="item.Id">{{ item.Description }}</option>
+            }
+          </select>
+        </div>
 
-                  <div class="form-row">
-                    <label class="col-md-1 col-form-label">Trn. Amount:</label>
-                    <div class="col-md-2">
-                      <input
-                        type="text"
-                        class="form-control"
-                        (keydown)="onEnterTrnAmountHandler($event)"
-                        id="TrnAmount"
-                        formControlName="TrnAmount"
-                        />
-                      </div>
-                    </div>
+        <div class="cu-field cu-span-4 cu-row-start">
+          <label class="cu-label">Input Voucher No:</label>
+          <input
+            maxlength="10"
+            type="text"
+            class="cu-input cu-mono"
+            (keydown)="onEnterVoucherNoHandler($event)"
+            id="VoucherNo"
+            formControlName="VoucherNo"
+          />
+        </div>
+        <div class="cu-field cu-span-5">
+          <label class="cu-label">Trn. Description:</label>
+          <input type="text" class="cu-input" formControlName="TrnDescription" id="TrnDescription" />
+        </div>
+      </div>
+      <div class="sf-bar">
+        <button type="button" class="cu-btn cu-btn--primary" (click)="Post()">Post Transaction</button>
+        <button type="button" class="cu-btn cu-btn--danger" (click)="Reverse()">Post - Reverse</button>
+      </div>
+    </section>
+  </form>
 
-                    <div class="buttons col-md-11">
-                      <button type="button" class="btn btn-success" (click)="Add()">
-                        Add
-                      </button>
-                      <button
-                        type="button"
-                        class="btn btn-info ml-2"
-                        (click)="AddAllMember()"
-                        >
-                        Add All Member
-                      </button>
-                      <button type="button" class="btn btn-info ml-2" (click)="Preview()">
-                        Preview
-                      </button>
-                      <button
-                        type="button"
-                        class="btn btn-success ml-2"
-                        (click)="UpdateMemberList()"
-                        >
-                        Update
-                      </button>
-                    </div>
-                  </div>
-                  <div class="mx-auto mt-1 border col-md-9 pt-1">
-                    <div class="form-row">
-                      <label class="col-md-2 col-form-label">Transaction:</label>
-                      <div class="form-group col-md-6">
-                        <select formControlName="TransactionId" class="form-control pt-0">
-                          @for (item of inputHelpData.DebitCreditList; track item) {
-                            <option
-                              [value]="item.Id"
-                              >
-                              {{ item.Description }}
-                            </option>
-                          }
-                        </select>
-                      </div>
-                      <label class="col-md-1 col-form-label">GL Code:</label>
-                      <div class="col-md-2">
-                        <input type="text" class="form-control" formControlName="GLCode" />
-                      </div>
-                    </div>
-
-                    <div class="form-row">
-                      <label class="col-md-2 col-form-label"
-                        >{{
-                        AutoManualTransferForm?.value?.TransactionId == 1
-                        ? "Debit GL Code"
-                        : "Credit GL Code"
-                        }}:</label
-                        >
-                        <div class="col-md-3">
-                          <input
-                            type="text"
-                            class="form-control"
-                            (keydown)="onEnterDCCodeHandler($event)"
-                            id="DCCode"
-                            formControlName="DCCode"
-                            (focusout)="onGLCodeChange($event)"
-                            />
-                          </div>
-                          <label class="col-md-4 col-form-label"
-                            >Deduct Account Balance < Trn.Amount:</label
-                            >
-                            <div class="col-md-2">
-                              <select formControlName="Deduct" class="form-control pt-0">
-                                @for (item of inputHelpData.ManualYesNoList; track item) {
-                                  <option
-                                    [value]="item.Id"
-                                    >
-                                    {{ item.Description }}
-                                  </option>
-                                }
-                              </select>
-                            </div>
-                          </div>
-
-                          <div class="form-row">
-                            <label class="col-md-2 col-form-label">Input Voucher No:</label>
-                            <div class="col-md-3">
-                              <input
-                                maxlength="10"
-                                type="text"
-                                class="form-control"
-                                (keydown)="onEnterVoucherNoHandler($event)"
-                                id="VoucherNo"
-                                formControlName="VoucherNo"
-                                />
-                              </div>
-                              <label class="col-md-4 col-form-label">Trn. Description:</label>
-                              <div class="col-md-2">
-                                <input
-                                  type="text"
-                                  class="form-control"
-                                  formControlName="TrnDescription"
-                                  id="TrnDescription"
-                                  />
-                                </div>
-                              </div>
-
-                              <div class="buttons col-md-11">
-                                <button type="button" class="btn btn-primary" (click)="Post()">
-                                  Post Transaction
-                                </button>
-                                <button type="button" class="btn btn-danger ml-2" (click)="Reverse()">
-                                  Post - Reverse
-                                </button>
-                              </div>
-                            </div>
-                          </form>
-
-                          @if (manualMemberData?.MemberList?.length > 0) {
-                            <div
-                              class="mx-auto mt-1 col-md-9 set-height"
-                              >
-                              <table id="Data">
-                                <tr>
-                                  <th>Option</th>
-                                  <th>Member No</th>
-                                  <th>Member Name</th>
-                                  <th>Old Account No</th>
-                                  <th>Account No</th>
-                                  <th>Trn Amount</th>
-                                </tr>
-                                @for (item of manualMemberData.MemberList; track item) {
-                                  <tr>
-                                    <td>
-                                      <span
-                                        class="mdi mdi-delete"
-                                        (click)="DeleteMemberAccount(item.AccNo)"
-                                      ></span>
-                                    </td>
-                                    <td>{{ item.MemNo }}</td>
-                                    <td>{{ item.MemName }}</td>
-                                    <td>{{ item.OldAccNo }}</td>
-                                    <td>{{ item.AccNo }}</td>
-                                    <td>
-                                      <input
-                                        type="number"
-                                        class="form-control"
-                                        [(ngModel)]="item.TrnAmount"
-                                        />
-                                      </td>
-                                    </tr>
-                                  }
-                                </table>
-                              </div>
-                            }
-                          </app-accounting-wrapper>
+  @if (manualMemberData?.MemberList?.length > 0) {
+    <div class="cu-page sfx cu-ui">
+      <section class="cu-card">
+        <div class="cu-card__head"><b>Member List</b></div>
+        <div class="sf-scroll">
+          <table id="Data" class="cu-table">
+            <thead>
+              <tr>
+                <th>Option</th>
+                <th>Member No</th>
+                <th>Member Name</th>
+                <th>Old Account No</th>
+                <th>Account No</th>
+                <th class="cu-num">Trn Amount</th>
+              </tr>
+            </thead>
+            <tbody>
+              @for (item of manualMemberData.MemberList; track item) {
+                <tr>
+                  <td><span class="mdi mdi-delete" (click)="DeleteMemberAccount(item.AccNo)"></span></td>
+                  <td class="cu-mono">{{ item.MemNo }}</td>
+                  <td>{{ item.MemName }}</td>
+                  <td class="cu-mono">{{ item.OldAccNo }}</td>
+                  <td class="cu-mono">{{ item.AccNo }}</td>
+                  <td class="cu-num"><input type="number" class="cu-input cu-num" [(ngModel)]="item.TrnAmount" /></td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+  }
+</app-accounting-wrapper>

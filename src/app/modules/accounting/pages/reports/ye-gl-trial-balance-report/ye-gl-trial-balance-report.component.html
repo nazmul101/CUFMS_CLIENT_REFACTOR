@@ -1,55 +1,48 @@
 <app-accounting-wrapper>
-  <form [formGroup]="YEGLTrialBalanceForm" class="mx-auto border col-md-6">
-    <p class="bg-dark title">YE GL Trial Balance Report</p>
-
-    <div class="form-group row">
-      <label class="col-md-2 col-form-label">From Date </label>
-      <div class="col-md-7">
-        <input
-          id="dateFormat"
-          type="text"
-          class="form-control"
-          bsDatepicker
-          formControlName="IssueFromDate"
-          [bsConfig]="{ dateInputFormat: 'DD/MM/YYYY' }"
-          autocomplete="off"
-          (ngModelChange)="applicationDateChange()"
-        />
+  <form [formGroup]="YEGLTrialBalanceForm" class="cu-page sfx cu-ui">
+    <div class="sf-top">
+      <div>
+        <div class="cu-crumb">Special Function &rsaquo; Year End Transaction &rsaquo; YE GL Trial Balance Report</div>
+        <h1 class="cu-page-title">YE GL Trial Balance Report</h1>
       </div>
     </div>
-    <div class="form-group row">
-      <label class="col-md-2 col-form-label">To Date </label>
-      <div class="col-md-7">
-        <input
-          id="dateFormat"
-          type="text"
-          class="form-control"
-          bsDatepicker
-          formControlName="IssueToDate"
-          [bsConfig]="{ dateInputFormat: 'DD/MM/YYYY' }"
-          autocomplete="off"
-          (ngModelChange)="applicationDateChange2()"
-        />
+    <section class="cu-card">
+      <div class="cu-card__head"><b>Report Parameters</b></div>
+      <div class="cu-card__body cu-form-grid">
+        <div class="cu-field cu-span-4">
+          <label class="cu-label">From Date </label>
+          <input
+            id="dateFormat"
+            type="text"
+            class="cu-input cu-mono"
+            bsDatepicker
+            formControlName="IssueFromDate"
+            [bsConfig]="{ dateInputFormat: 'DD/MM/YYYY' }"
+            autocomplete="off"
+            (ngModelChange)="applicationDateChange()"
+          />
+        </div>
+        <div class="cu-field cu-span-4">
+          <label class="cu-label">To Date </label>
+          <input
+            id="dateFormat"
+            type="text"
+            class="cu-input cu-mono"
+            bsDatepicker
+            formControlName="IssueToDate"
+            [bsConfig]="{ dateInputFormat: 'DD/MM/YYYY' }"
+            autocomplete="off"
+            (ngModelChange)="applicationDateChange2()"
+          />
+        </div>
+        <div class="cu-field cu-span-4 cu-row-start sf-bar">
+          <input type="checkbox" id="showZeroChb" formControlName="showZeroChb" />
+          <label class="cu-label">Show Zero ?</label>
+        </div>
       </div>
-    </div>
-
-    <div class="form-group row">
-      <div class="col-md-2">
-        <input
-          class="form-check-input ml-1 checkbox"
-          style="margin: 0.8rem"
-          type="checkbox"
-          id="showZeroChb"
-          formControlName="showZeroChb"
-        />
+      <div class="sf-bar">
+        <button type="button" class="cu-btn cu-btn--primary" (click)="getReportToken()">Print</button>
       </div>
-      <label class="col-md-3 col-form-label">Show Zero ?</label>
-    </div>
-
-    <div class="buttons mb-2">
-      <button type="button" class="btn btn-success" (click)="getReportToken()">
-        Print
-      </button>
-    </div>
+    </section>
   </form>
 </app-accounting-wrapper>

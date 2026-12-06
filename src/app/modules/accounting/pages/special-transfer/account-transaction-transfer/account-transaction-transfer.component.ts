@@ -11,7 +11,7 @@ import { EditLoanAccountService } from 'src/app/services/edit-loan-account.servi
 @Component({
     selector: 'app-account-transaction-transfer',
     templateUrl: './account-transaction-transfer.component.html',
-    styleUrls: ['./account-transaction-transfer.component.css'],
+    styleUrls: ['./account-transaction-transfer.component.css', '../../_special-function.css'],
     changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })

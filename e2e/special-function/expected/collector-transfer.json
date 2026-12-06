@@ -1,0 +1,36 @@
+{
+  "fields": [
+    "label: Collector Code * :",
+    "label: Group Name * :",
+    "label: Collector Code * :",
+    "label: Group Name * :",
+    "--",
+    "input[text]: FromCollectorCode readonly=false disabled=false",
+    "select: FromCollectorCode ro=false opts=true",
+    "input[text]: FromGroupCode readonly=false disabled=false",
+    "select: FromGroupCode ro=false opts=true",
+    "input[text]: ToCollectorCode readonly=false disabled=false",
+    "select: ToCollectorCode ro=false opts=true",
+    "input[text]: ToGroupCode readonly=false disabled=false",
+    "select: ToGroupCode ro=false opts=true",
+    "--",
+    "button: Transfer",
+    "button: About",
+    "--"
+  ],
+  "enter": [
+    "start: FromCollectorCode",
+    "FromCollectorCode",
+    "FromCollectorCode",
+    "FromCollectorCode",
+    "FromCollectorCode",
+    "FromCollectorCode",
+    "FromCollectorCode",
+    "FromCollectorCode",
+    "FromCollectorCode",
+    "FromCollectorCode",
+    "FromCollectorCode",
+    "FromCollectorCode",
+    "FromCollectorCode"
+  ]
+}

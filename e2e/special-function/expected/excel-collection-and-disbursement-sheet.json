@@ -1,0 +1,37 @@
+{
+  "fields": [
+    "label: Select Excel For:*",
+    "label: All User Id:",
+    "label: From Date:",
+    "label: To Date:",
+    "label: With Member Old No.",
+    "--",
+    "select: OptionId ro=false opts=true",
+    "input[checkbox]: null readonly=false disabled=false",
+    "input[text]: UserCode readonly=false disabled=false",
+    "select: UserId ro=false opts=true",
+    "input[text]: FromDate readonly=false disabled=false",
+    "input[text]: ToDate readonly=false disabled=false",
+    "input[checkbox]: ChkOldMemNo readonly=false disabled=false",
+    "--",
+    "button: Load GL List",
+    "button: Verify Column",
+    "button: About",
+    "--"
+  ],
+  "enter": [
+    "start: OptionId",
+    "OptionId",
+    "OptionId",
+    "OptionId",
+    "OptionId",
+    "OptionId",
+    "OptionId",
+    "OptionId",
+    "OptionId",
+    "OptionId",
+    "OptionId",
+    "OptionId",
+    "OptionId"
+  ]
+}

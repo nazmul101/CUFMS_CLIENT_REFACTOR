@@ -1,0 +1,42 @@
+{
+  "fields": [
+    "label: Member No:*",
+    "label: Notice:",
+    "label: Withdrawal Amount :",
+    "label: Withdrawal Date:",
+    "label: Note :",
+    "label: Notice Status :",
+    "label: Status Date :",
+    "--",
+    "input[text]: MemberNo readonly=false disabled=false",
+    "input[text]: NoticeDate readonly=false disabled=false",
+    "input[text]: WithdrawalAmount readonly=false disabled=false",
+    "input[text]: WithdrawalDate readonly=false disabled=false",
+    "input[text]: Note readonly=false disabled=false",
+    "input[text]: NoticeStatus readonly=false disabled=true",
+    "input[text]: StatusDate readonly=false disabled=true",
+    "--",
+    "button: Submit",
+    "button: Search Member",
+    "button: Add Notice",
+    "button: Edit Notice",
+    "button: Cancel Notice",
+    "button: About",
+    "--"
+  ],
+  "enter": [
+    "start: MemberNo",
+    "MemberNo",
+    "MemberNo",
+    "MemberNo",
+    "MemberNo",
+    "MemberNo",
+    "MemberNo",
+    "MemberNo",
+    "MemberNo",
+    "MemberNo",
+    "MemberNo",
+    "MemberNo",
+    "MemberNo"
+  ]
+}

@@ -1,68 +1,69 @@
 <app-accounting-wrapper>
 
-  <form [formGroup]='YEProLossAppTrnForm'>
-    <div class="mx-auto border col-md-7">
-      <div class="bg-dark title row-md-12 ml-0 pl-0 d-flex">
-        <div class="col-md-9 ml-0 pl-0">Year End Profit Loss Appropriation Transaction</div>
+  <form [formGroup]='YEProLossAppTrnForm' class="cu-page sfx cu-ui">
+    <div class="sf-top">
+      <div>
+        <div class="cu-crumb">Special Function &rsaquo; Year End Transaction &rsaquo; YE Profit &amp; Loss Appropriation Transaction</div>
+        <h1 class="cu-page-title">Year End Profit Loss Appropriation Transaction</h1>
       </div>
-
-      <table id="Data2" class="mt-3">
-        <tr>
-          <td class="ml-2 pl-2">Date:</td>
-          <td>
-            <input type="text" formControlName="PrmYearEndDate" class="form-control mt-0 pt-1 col-md-7" readonly>
-          </td>
-        </tr>
-        @if (showVoucher) {
-          <tr>
-            <td class="ml-2 pl-2">Voucher:</td>
-            <td>
-              <input type="text" formControlName="VoucherNo" class="form-control mt-0 pt-1 col-md-7">
-            </td>
-          </tr>
-        }
-        <tr>
-          <td></td>
-          <td>
-            @if (!showVoucher) {
-              <button type="button" (click)="processBtnClick()"  class="btn btn-success">Process</button>
-            }
-            @if (showVoucher) {
-              <button  type="button" (click)="setParameter1()"  class="btn btn-primary ml-3">Preview / Print</button>
-            }
-            @if (showVoucher) {
-              <button  type="button" (click)="postBtnClick()"  class="btn btn-info ml-3">Post</button>
-            }
-
-            <!-- <button type="button"  (click)="exitPage()" class="btn ml-5" >Exit</button> -->
-          </td>
-        </tr>
-      </table>
     </div>
+    <section class="cu-card">
+      <div class="cu-card__head"><b>Appropriation</b><span class="sf-sub">Process, preview, then Post</span></div>
+      <div class="cu-card__body cu-form-grid">
+        <div class="cu-field cu-span-4">
+          <div class="cu-label">Date:</div>
+          <input type="text" formControlName="PrmYearEndDate" class="cu-input cu-mono" readonly>
+        </div>
+        @if (showVoucher) {
+          <div class="cu-field cu-span-4">
+            <div class="cu-label">Voucher:</div>
+            <input type="text" formControlName="VoucherNo" class="cu-input cu-mono">
+          </div>
+        }
+      </div>
+      <div class="sf-bar">
+        @if (!showVoucher) {
+          <button type="button" (click)="processBtnClick()" class="cu-btn">Process</button>
+        }
+        @if (showVoucher) {
+          <button type="button" (click)="setParameter1()" class="cu-btn">Preview / Print</button>
+        }
+        @if (showVoucher) {
+          <button type="button" (click)="postBtnClick()" class="cu-btn cu-btn--primary">Post</button>
+        }
+
+        <!-- <button type="button"  (click)="exitPage()" class="btn ml-5" >Exit</button> -->
+      </div>
+    </section>
   </form>
 
   @if (DataList.length>0) {
-    <div class="mx-auto mt-1 col-md-7 set-height">
-      <table id="Data" class="col-md-12">
-        <tr>
-          <th>Prov Code</th>
-          <th>Description</th>
-          <th>Exp Code</th>
-          <th>Description</th>
-          <th>Rate</th>
-          <th>Amount</th>
-        </tr>
-        @for (item of DataList; track item) {
-          <tr>
-            <td class="text-center">{{item.ProvCode}}</td>
-            <td class="text-center">{{item.ProvCodeDesc}}</td>
-            <td class="text-center">{{item.ExpCode}}</td>
-            <td class="text-center">{{item.ExpCodeDesc}}</td>
-            <td class="text-center">{{item.Rate.toLocaleString('en-US', { minimumFractionDigits: 2 })}}</td>
-            <td class="text-center">{{item.Amount.toLocaleString('en-US', { minimumFractionDigits: 2 })}}</td>
-          </tr>
-        }
-      </table>
+    <div class="cu-page sfx cu-ui">
+      <section class="cu-card">
+        <div class="cu-card__head"><b>Appropriation Details</b></div>
+        <div class="sf-scroll">
+          <table id="Data" class="cu-table">
+            <tr>
+              <th>Prov Code</th>
+              <th>Description</th>
+              <th>Exp Code</th>
+              <th>Description</th>
+              <th class="cu-num">Rate</th>
+              <th class="cu-num">Amount</th>
+            </tr>
+            @for (item of DataList; track item) {
+              <tr>
+                <td class="cu-mono">{{item.ProvCode}}</td>
+                <td>{{item.ProvCodeDesc}}</td>
+                <td class="cu-mono">{{item.ExpCode}}</td>
+                <td>{{item.ExpCodeDesc}}</td>
+                <td class="cu-num">{{item.Rate.toLocaleString('en-US', { minimumFractionDigits: 2 })}}</td>
+                <td class="cu-num">{{item.Amount.toLocaleString('en-US', { minimumFractionDigits: 2 })}}</td>
+              </tr>
+            }
+          </table>
+        </div>
+      </section>
     </div>
   }
 </app-accounting-wrapper>

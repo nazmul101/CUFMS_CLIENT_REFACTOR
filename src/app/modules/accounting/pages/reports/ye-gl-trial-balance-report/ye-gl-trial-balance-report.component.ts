@@ -25,7 +25,7 @@ import { GLTrialBalanceReportService } from 'src/app/services/gl-trial-balance-r
 @Component({
     selector: 'app-ye-gl-trial-balance-report',
     templateUrl: './ye-gl-trial-balance-report.component.html',
-    styleUrls: ['./ye-gl-trial-balance-report.component.css'],
+    styleUrls: ['./ye-gl-trial-balance-report.component.css', '../../_special-function.css'],
     changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })

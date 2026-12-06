@@ -1,0 +1,40 @@
+{
+  "fields": [
+    "label: Collector Code:",
+    "label: Group Name:",
+    "--",
+    "input[checkbox]: null readonly=false disabled=false",
+    "input[text]: CollectorCode readonly=false disabled=true",
+    "select: CollectorCode ro=true opts=true",
+    "input[checkbox]: null readonly=false disabled=false",
+    "input[text]: GroupName readonly=false disabled=true",
+    "select: GroupName ro=true opts=true",
+    "input[checkbox]: null readonly=false disabled=false",
+    "input[checkbox]: null readonly=false disabled=false",
+    "input[checkbox]: null readonly=false disabled=false",
+    "input[checkbox]: null readonly=false disabled=false",
+    "input[checkbox]: null readonly=false disabled=false",
+    "--",
+    "button: Generate SMS",
+    "button: About",
+    "--",
+    "th: Select",
+    "th: A/C Type",
+    "th: A/C Title"
+  ],
+  "enter": [
+    "start: input:",
+    "input:",
+    "input:",
+    "input:",
+    "input:",
+    "input:",
+    "input:",
+    "input:",
+    "input:",
+    "input:",
+    "input:",
+    "input:",
+    "input:"
+  ]
+}

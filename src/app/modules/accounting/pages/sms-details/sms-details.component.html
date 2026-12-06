@@ -1,89 +1,75 @@
 <app-accounting-wrapper>
-  <div class="" style="width: 80%; margin: 0 auto">
-    <p class="bg-primary text-center text-light bg-secondary title">
-      SMS - DETAILS
-    </p>
-    <div class="mb-3 d-flex font-weight-bold">
-      <div
-        class="px-2 py-2"
-        style="
-          border: 1px solid;
-          border-color: green;
-          border-radius: 5px;
-          color: green;
-        "
-        >
-        Successful SMS = {{ succeddSMSCount }}
+  <div class="cu-page sfx cu-ui">
+    <div class="sf-top">
+      <div>
+        <div class="cu-crumb">Special Function &rsaquo; SMS Details</div>
+        <h1 class="cu-page-title">SMS - DETAILS</h1>
       </div>
-
-      <div
-        class="px-2 py-2 ml-3"
-        style="
-          border: 1px solid;
-          border-color: red;
-          border-radius: 5px;
-          color: red;
-        "
-        >
-        Failed SMS = {{ failedSMSCount }}
+      <div class="sf-bar sf-stats">
+        <span class="cu-badge cu-badge--ok">Successful SMS = {{ succeddSMSCount }}</span>
+        <span class="cu-badge cu-badge--bad">Failed SMS = {{ failedSMSCount }}</span>
       </div>
     </div>
 
-    <table id="Data">
-      <tr>
-        <th>Member No</th>
-        <th>Voucher No</th>
-        <th>Mobile No</th>
-        <th>SMS</th>
-        <th>SMS Sent</th>
-      </tr>
-      @for (sms of allSMS; track sms) {
-        <tr>
-          <td>{{ sms.MemNo }}</td>
-          <td>{{ sms.VoucherNo }}</td>
-          <td>{{ sms.MobileNo.replaceAll("+", " ") }}</td>
-          <!-- condition to replace sms codes / texts -->
-          <td (click)="toggleSmsDisplay()" style="cursor: pointer">
-            @if (sms?.Sms) {
-              @if (showFullSms || sms.Sms.length <= 15) {
-                <span
-                  >
-                  {{
-                  sms.Sms.replaceAll("+", " ")
-                  .replaceAll("%2c", ",")
-                  .replaceAll("%2f", "")
-                  .replaceAll("%3a", "=")
-                  .replaceAll("%3d", "=")
-                  .replaceAll("%23", " - ")
-                  .replaceAll("%0a", ".")
-                  }}
-                </span>
-              } @else {
-                {{
-                sms.Sms.replaceAll("+", " ")
-                .replaceAll("%2c", ",")
-                .replaceAll("%2f", "")
-                  .replaceAll("%3a", "=")
-                  .replaceAll("%3d", "=")
-                  .replaceAll("%23", " - ")
-                .replaceAll("%0a", ".") | slice : 0 : 15
-                }}...
-              }
+    <section class="cu-card">
+      <div class="sf-scroll">
+        <table id="Data" class="cu-table">
+          <thead>
+            <tr>
+              <th>Member No</th>
+              <th>Voucher No</th>
+              <th>Mobile No</th>
+              <th>SMS</th>
+              <th>SMS Sent</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (sms of allSMS; track sms) {
+              <tr>
+                <td class="cu-mono">{{ sms.MemNo }}</td>
+                <td class="cu-mono">{{ sms.VoucherNo }}</td>
+                <td class="cu-mono">{{ sms.MobileNo.replaceAll("+", " ") }}</td>
+                <!-- condition to replace sms codes / texts -->
+                <td (click)="toggleSmsDisplay()" class="sf-click">
+                  @if (sms?.Sms) {
+                    @if (showFullSms || sms.Sms.length <= 15) {
+                      <span>
+                        {{
+                          sms.Sms.replaceAll("+", " ")
+                            .replaceAll("%2c", ",")
+                            .replaceAll("%2f", "")
+                            .replaceAll("%3a", "=")
+                            .replaceAll("%3d", "=")
+                            .replaceAll("%23", " - ")
+                            .replaceAll("%0a", ".")
+                        }}
+                      </span>
+                    } @else {
+                      {{
+                        sms.Sms.replaceAll("+", " ")
+                          .replaceAll("%2c", ",")
+                          .replaceAll("%2f", "")
+                          .replaceAll("%3a", "=")
+                          .replaceAll("%3d", "=")
+                          .replaceAll("%23", " - ")
+                          .replaceAll("%0a", ".") | slice : 0 : 15
+                      }}...
+                    }
+                  }
+                </td>
+                <td>
+                  @if (sms.SmsSent) {
+                    <i class="fas fa-check-circle sf-ok"></i>
+                  }
+                  @if (!sms.SmsSent) {
+                    <i class="fas fa-times sf-neg"></i>
+                  }
+                </td>
+              </tr>
             }
-          </td>
-          <td>
-            @if (sms.SmsSent) {
-              <i
-                class="fas fa-check-circle"
-                style="color: green"
-              ></i>
-            }
-            @if (!sms.SmsSent) {
-              <i class="fas fa-times" style="color: red"></i>
-            }
-          </td>
-        </tr>
-      }
-    </table>
+          </tbody>
+        </table>
+      </div>
+    </section>
   </div>
 </app-accounting-wrapper>

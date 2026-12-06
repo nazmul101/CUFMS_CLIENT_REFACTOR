@@ -1,203 +1,123 @@
 <app-accounting-wrapper>
-  <form [formGroup]="greetingSMSForm">
-    <div class="mx-auto border col-md-7">
-      <p class="bg-dark title">Member's Greeting SMS Service</p>
+  <form [formGroup]="greetingSMSForm" class="cu-page sfx cu-ui">
+    <div class="sf-top">
       <div>
-        <label>Compose Sms: [Valid Max. 300 Character's]</label>
+        <div class="cu-crumb">Special Function &rsaquo; Mobile SMS Service &rsaquo; SMS Greetings Service</div>
+        <h1 class="cu-page-title">Member's Greeting SMS Service</h1>
       </div>
-      <div>
-        <label>Sms Port :</label>
-      </div>
-      <div class="form-row ml-0 mt-2 col-md-11">
-        <input
-          type="checkbox"
-          class="ml-3 pl-5 mt-1"
-          checked
-          (change)="changeCheckCollector()"
-          />
-          <label class="col-md-3 pr-0">Collector Code:</label>
-          <div class="form-group col-md-8 d-flex mt-0 pt-0">
+    </div>
+    <section class="cu-card">
+      <div class="cu-card__head"><b>Compose Greeting</b><span class="sf-sub">Choose recipients, type, then Generate</span></div>
+      <div class="cu-card__body cu-form-grid">
+        <div class="cu-field cu-span-6">
+          <label class="cu-label">Compose Sms: [Valid Max. 300 Character's]</label>
+        </div>
+        <div class="cu-field cu-span-6">
+          <label class="cu-label">Sms Port :</label>
+        </div>
+        <div class="cu-field cu-span-6 cu-row-start">
+          <input type="checkbox" checked (change)="changeCheckCollector()" />
+          <label class="cu-label">Collector Code:</label>
+          <div class="cu-codelist">
             <input
               type="text"
               formControlName="CollectorCode"
               appOnlyNumberWithoutDecimal
-              class="form-control mt-0 pt-0"
+              class="cu-input cu-mono"
               (focusout)="CollectorCodeChange()"
-              />
-              <select
-                class="form-control pt-0 ml-2 col-md-7"
-                formControlName="CollectorCodeDDL"
-                (change)="CollectorCodeDDLChange()"
-                >
-                <option value="0">-Select-</option>
-                @for (item of pageLoadData.CollectorList; track item) {
-                  <option
-                    [value]="item.Id"
-                    >
-                    {{ item.Description }}
-                  </option>
-                }
-              </select>
-            </div>
+            />
+            <select class="cu-input cu-select" formControlName="CollectorCodeDDL" (change)="CollectorCodeDDLChange()">
+              <option value="0">-Select-</option>
+              @for (item of pageLoadData.CollectorList; track item) {
+                <option [value]="item.Id">
+                  {{ item.Description }}
+                </option>
+              }
+            </select>
           </div>
-
-          <div class="form-row ml-0 mt-2 col-md-11">
+        </div>
+        <div class="cu-field cu-span-6">
+          <input type="checkbox" checked (change)="changeCheckGroup()" />
+          <label class="cu-label">Group Name:</label>
+          <div class="cu-codelist">
             <input
-              type="checkbox"
-              class="ml-3 pl-5 mt-1"
-              checked
-              (change)="changeCheckGroup()"
-              />
-              <label class="col-md-3 pr-0">Group Name:</label>
-              <div class="form-group col-md-8 d-flex mt-0 pt-0">
-                <input
-                  type="text"
-                  formControlName="GroupName"
-                  appOnlyNumberWithoutDecimal
-                  class="form-control mt-0 pt-0"
-                  (focusout)="GroupCodeChange()"
-                  />
-                  <select
-                    class="form-control pt-0 ml-2 col-md-7"
-                    formControlName="GroupNameDDL"
-                    (change)="GroupCodeDDLChange()"
-                    >
-                    <option value="0">-Select-</option>
-                    @for (item of pageLoadData.GroupNameList; track item) {
-                      <option
-                        [value]="item.Id"
-                        >
-                        {{ item.Description }}
-                      </option>
-                    }
-                  </select>
-                </div>
-              </div>
+              type="text"
+              formControlName="GroupName"
+              appOnlyNumberWithoutDecimal
+              class="cu-input cu-mono"
+              (focusout)="GroupCodeChange()"
+            />
+            <select class="cu-input cu-select" formControlName="GroupNameDDL" (change)="GroupCodeDDLChange()">
+              <option value="0">-Select-</option>
+              @for (item of pageLoadData.GroupNameList; track item) {
+                <option [value]="item.Id">
+                  {{ item.Description }}
+                </option>
+              }
+            </select>
+          </div>
+        </div>
+        <div class="cu-field cu-span-12 cu-row-start sf-bar">
+          <input checked type="radio" value="0" name="GreetingsRb" formControlName="GreetingsRb" />
+          <label class="cu-label">General Greetings</label>
+          <input type="radio" value="1" name="GreetingsRb" formControlName="GreetingsRb" />
+          <label class="cu-label">BirthDay Greetings</label>
+          <input type="radio" value="2" name="GreetingsRb" formControlName="GreetingsRb" />
+          <label class="cu-label">Anniversary Greetings</label>
+        </div>
+        <div class="cu-field cu-span-12 cu-row-start">
+          <textarea id="boxarea" class="cu-input" formControlName="GreetingSMS" (input)="checkLenfth()" maxlength="300"></textarea>
+        </div>
+        @if (warningMessage) {
+          <div class="cu-field cu-span-12 cu-row-start alert alert-danger" role="alert">
+            {{ warningMessage }}
+          </div>
+        }
+      </div>
+      <div class="sf-bar">
+        <button type="button" class="cu-btn" (click)="GenerateSms()">Generate SMS</button>
+        <button type="button" class="cu-btn cu-btn--primary" (click)="SaveSMS()">Save SMS</button>
+        <button type="button" class="cu-btn cu-btn--primary" (click)="SendSMS()">Send SMS</button>
+      </div>
+    </section>
+  </form>
 
-              <div class="form-row ml-0 mt-2 col-md-12">
-                <div class="col-md-1 mt-2">
-                  <input
-                    checked
-                    type="radio"
-                    value="0"
-                    name="GreetingsRb"
-                    formControlName="GreetingsRb"
-                    />
-                  </div>
-
-                  <label class="col-md-3 col-form-label">General Greetings</label>
-
-                  <div class="col-md-1 mt-2">
-                    <input
-                      type="radio"
-                      value="1"
-                      name="GreetingsRb"
-                      formControlName="GreetingsRb"
-                      />
-                    </div>
-
-                    <label class="col-md-3 col-form-label">BirthDay Greetings</label>
-
-                    <div class="col-md-1 mt-2">
-                      <input
-                        type="radio"
-                        value="2"
-                        name="GreetingsRb"
-                        formControlName="GreetingsRb"
-                        />
-                      </div>
-
-                      <label class="col-md-3 col-form-label">Anniversary Greetings</label>
-                    </div>
-
-                    <div class="form-row ml-0 mt-2 col-md-12">
-                      <div class="col-md-3">
-
-                      </div>
-                      <div class="col-md-8">
-                        <textarea id="boxarea" formControlName="GreetingSMS" (input)="checkLenfth()" maxlength="300" style="border-radius: 3px;"></textarea>
-                      </div>
-                    </div>
-                    @if (warningMessage) {
-                      <div class="alert alert-danger mt-2" role="alert">
-                        {{ warningMessage }}
-                      </div>
-                    }
-
-                    <div class="buttons mt-3 mb-2">
-                      <button
-                        type="button"
-                        class="btn btn-success"
-                        style="margin-left: 230px"
-                        (click)="GenerateSms()"
-                        >
-                        Generate SMS
-                      </button>
-                      <button
-                        type="button"
-                        class="btn btn-info"
-                        style="margin-left: 20px"
-                        (click)="SaveSMS()"
-                        >
-                        Save SMS
-                      </button>
-                      <button
-                        type="button"
-                        class="btn btn-success"
-                        style="margin-left: 20px"
-                        (click)="SendSMS()"
-                        >
-                        Send SMS
-                      </button>
-                    </div>
-                  </div>
-                </form>
-
-                @if (GridData?.length > 0) {
-                  <span>
-                    <div class="mx-auto mt-1 col-md-7 set-height">
-                      <table id="data">
-                        <tr>
-                          <th>Select All : <input type="checkbox" (change)="selectAllCheckboxes($event)" />
-                          </th>
-                          <th>Contact Information</th>
-                          <th>Total Member :<span>{{GridData.length}}</span></th>
-                          <th>Mark Member : <span>{{PhoneNumArr.length}}</span></th>
-                        </tr>
-                        <tr></tr>
-                      </table>
-                      <table id="Data">
-                        <tr>
-                          <th>Select</th>
-                          <th>MemberNo</th>
-                          <th>MemberName</th>
-                          <th>MobileNo</th>
-                          <th>SelectFlag</th>
-                        </tr>
-                        @for (item of GridData; track item; let i = $index) {
-                          <tr>
-                            <td class="text-center">
-                              <input type="checkbox"
-                                [checked]="selectAllCheckboxState"
-                                (change)="CheckMethod(item)"
-                                />
-                              </td>
-                              <td>
-                                {{ item.MemberNo }}
-                              </td>
-                              <td>
-                                {{ item.MemberName }}
-                              </td>
-                              <td>
-                                {{ item.MobileNo }}
-                              </td>
-                              <td>
-                                {{ item.SelectFlag }}
-                              </td>
-                            </tr>
-                          }
-                        </table>
-                      </div>
-                    </span>
-                  }
-                </app-accounting-wrapper>
+  @if (GridData?.length > 0) {
+    <div class="cu-page sfx cu-ui">
+      <section class="cu-card">
+        <div class="cu-card__head"><b>Recipients</b></div>
+        <div class="sf-scroll">
+          <table id="data" class="cu-table">
+            <tr>
+              <th>Select All : <input type="checkbox" (change)="selectAllCheckboxes($event)" />
+              </th>
+              <th>Contact Information</th>
+              <th>Total Member :<span>{{GridData.length}}</span></th>
+              <th>Mark Member : <span>{{PhoneNumArr.length}}</span></th>
+            </tr>
+          </table>
+          <table id="Data" class="cu-table">
+            <tr>
+              <th>Select</th>
+              <th>MemberNo</th>
+              <th>MemberName</th>
+              <th>MobileNo</th>
+              <th>SelectFlag</th>
+            </tr>
+            @for (item of GridData; track item; let i = $index) {
+              <tr>
+                <td>
+                  <input type="checkbox" [checked]="selectAllCheckboxState" (change)="CheckMethod(item)" />
+                </td>
+                <td class="cu-mono">{{ item.MemberNo }}</td>
+                <td>{{ item.MemberName }}</td>
+                <td class="cu-mono">{{ item.MobileNo }}</td>
+                <td>{{ item.SelectFlag }}</td>
+              </tr>
+            }
+          </table>
+        </div>
+      </section>
+    </div>
+  }
+</app-accounting-wrapper>

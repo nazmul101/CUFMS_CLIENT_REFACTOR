@@ -24,7 +24,7 @@ import { GLYearTransactionListReportService } from 'src/app/services/gl-year-tra
 @Component({
     selector: 'app-ye-gl-transactions-list',
     templateUrl: './ye-gl-transactions-list.component.html',
-    styleUrls: ['./ye-gl-transactions-list.component.css'],
+    styleUrls: ['./ye-gl-transactions-list.component.css', '../../_special-function.css'],
     changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })

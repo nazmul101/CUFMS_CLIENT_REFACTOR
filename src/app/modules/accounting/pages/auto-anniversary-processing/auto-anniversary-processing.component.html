@@ -1,112 +1,83 @@
 <app-accounting-wrapper>
-  <form [formGroup]="AutoAnniversaryProcessForm">
-    <div class="mx-auto border col-md-6">
-      <p class="mt-1 bg-dark title">Auto Anniversary Processing</p>
-      <div class="form-row">
-        <label class="col-md-2 col-form-label"
-          >Account Type:<span class="text-danger">*</span></label
-          >
-          <div class="form-group col-md-7">
-            <select
-              formControlName="SelectedAccountType"
-              (change)="selectAccountTypeChangeHandler($event)"
-              class="form-control pt-0"
-              >
-              <option value="0">-Select-</option>
-              @for (item of accTypeList; track item) {
-                <option [value]="item.Id">
-                  {{ item.Description }}
-                </option>
-              }
-            </select>
-          </div>
-        </div>
+  <form [formGroup]="AutoAnniversaryProcessForm" class="cu-page sfx cu-ui">
+    <div class="sf-top">
+      <div>
+        <div class="cu-crumb">Special Function &rsaquo; Auto Processing &rsaquo; Auto Anniversary Process</div>
+        <h1 class="cu-page-title">Auto Anniversary Processing</h1>
+      </div>
+    </div>
 
-        <div class="form-row">
-          <label class="col-md-2 col-form-label">Voucher No:</label>
-          <div class="form-group col-md-7">
-            <input
-              type="text"
-              class="form-control"
-              id="VoucherNo"
-              formControlName="VoucherNo"
-              name="VoucherNo"
-              />
-            </div>
-          </div>
-
-          <div class="buttons col-md-11">
-            @if (accInfoList.ShowCalculateBtn) {
-              <button
-                type="button"
-                class="btn btn-success"
-                id="btn1"
-                (click)="Calculate()"
-                >
-                Calculate
-              </button>
-            }
-            @if (accInfoList.ShowPostBtn) {
-              <button
-                type="button"
-                class="btn btn-info"
-                id="btn1"
-                (click)="Post()"
-                >
-                Post
-              </button>
-            }
-            @if (accInfoList.ShowReverseBtn) {
-              <button
-                type="button"
-                class="btn btn-danger"
-                id="btn1"
-                (click)="Reverse()"
-                >
-                Reverse
-              </button>
-            }
-            @if (accInfoList.ShowPrintBtn) {
-              <button
-                type="button"
-                class="btn btn-primary"
-                id="btn2"
-                (click)="getReportToken()"
-                >
-                Print
-              </button>
-            }
-          </div>
-        </div>
-      </form>
-      @if (accInfoList?.MemberList?.length > 0) {
-        <div
-          class="mx-auto mt-1 col-md-8 set-height"
+    <section class="cu-card">
+      <div class="cu-card__head"><b>Select</b><span class="sf-sub">Account Type, then Calculate</span></div>
+      <div class="cu-card__body cu-form-grid">
+        <div class="cu-field cu-span-6">
+          <label class="cu-label">Account Type:<span class="cu-req">*</span></label>
+          <select
+            formControlName="SelectedAccountType"
+            (change)="selectAccountTypeChangeHandler($event)"
+            class="cu-input cu-select"
           >
-          <table id="Data">
-            <tr>
-              <th>Memno</th>
-              <th>Name</th>
-              <th>AccType</th>
-              <th>AccNo</th>
-              <th>FD Amount</th>
-              <th>Rate</th>
-              <th>Days</th>
-              <th>Interest</th>
-            </tr>
-            @for (item of accInfoList?.MemberList; track item) {
+            <option value="0">-Select-</option>
+            @for (item of accTypeList; track item) {
+              <option [value]="item.Id">{{ item.Description }}</option>
+            }
+          </select>
+        </div>
+        <div class="cu-field cu-span-6">
+          <label class="cu-label">Voucher No:</label>
+          <input type="text" class="cu-input cu-mono" id="VoucherNo" formControlName="VoucherNo" name="VoucherNo" />
+        </div>
+      </div>
+      <div class="sf-bar">
+        @if (accInfoList.ShowCalculateBtn) {
+          <button type="button" class="cu-btn" id="btn1" (click)="Calculate()">Calculate</button>
+        }
+        @if (accInfoList.ShowPostBtn) {
+          <button type="button" class="cu-btn cu-btn--primary" id="btn1" (click)="Post()">Post</button>
+        }
+        @if (accInfoList.ShowReverseBtn) {
+          <button type="button" class="cu-btn cu-btn--danger" id="btn1" (click)="Reverse()">Reverse</button>
+        }
+        @if (accInfoList.ShowPrintBtn) {
+          <button type="button" class="cu-btn" id="btn2" (click)="getReportToken()">Print</button>
+        }
+      </div>
+    </section>
+
+    @if (accInfoList?.MemberList?.length > 0) {
+      <section class="cu-card">
+        <div class="cu-card__head"><b>Anniversary Interest</b></div>
+        <div class="sf-scroll">
+          <table id="Data" class="cu-table">
+            <thead>
               <tr>
-                <td>{{ item.MemNo }}</td>
-                <td>{{ item.MemName }}</td>
-                <td>{{ item.AccType }}</td>
-                <td>{{ item.AccNo }}</td>
-                <td>{{ item.FDAmount }}</td>
-                <td>{{ item.AccIntRate }}</td>
-                <td>{{ item.NoDays }}</td>
-                <td>{{ item.CalInterest }}</td>
+                <th>Memno</th>
+                <th>Name</th>
+                <th>AccType</th>
+                <th>AccNo</th>
+                <th class="cu-num">FD Amount</th>
+                <th class="cu-num">Rate</th>
+                <th class="cu-num">Days</th>
+                <th class="cu-num">Interest</th>
               </tr>
-            }
+            </thead>
+            <tbody>
+              @for (item of accInfoList?.MemberList; track item) {
+                <tr>
+                  <td class="cu-mono">{{ item.MemNo }}</td>
+                  <td>{{ item.MemName }}</td>
+                  <td>{{ item.AccType }}</td>
+                  <td class="cu-mono">{{ item.AccNo }}</td>
+                  <td class="cu-num">{{ item.FDAmount }}</td>
+                  <td class="cu-num">{{ item.AccIntRate }}</td>
+                  <td class="cu-num">{{ item.NoDays }}</td>
+                  <td class="cu-num">{{ item.CalInterest }}</td>
+                </tr>
+              }
+            </tbody>
           </table>
         </div>
-      }
-    </app-accounting-wrapper>
+      </section>
+    }
+  </form>
+</app-accounting-wrapper>

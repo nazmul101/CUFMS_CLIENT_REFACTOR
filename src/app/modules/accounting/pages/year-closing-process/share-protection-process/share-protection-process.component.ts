@@ -22,7 +22,7 @@ import { YearClosingProcessService } from '../../../services/year-closing-proces
 @Component({
     selector: 'app-share-protection-process',
     templateUrl: './share-protection-process.component.html',
-    styleUrls: ['./share-protection-process.component.css'],
+    styleUrls: ['./share-protection-process.component.css', '../../_special-function.css'],
     changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })

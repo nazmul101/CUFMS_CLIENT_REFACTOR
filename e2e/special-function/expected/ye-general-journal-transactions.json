@@ -1,0 +1,39 @@
+{
+  "fields": [
+    "label: Transaction Type:",
+    "label: Voucher Date:",
+    "label: Voucher No:",
+    "label: Help GL Code",
+    "--",
+    "input[text]: TransactionType readonly=false disabled=false",
+    "select: TransactionTypeDDL ro=false opts=true",
+    "input[text]: VoucherDate readonly=true disabled=false",
+    "input[text]: VoucherNo readonly=false disabled=false",
+    "input[checkbox]: null readonly=false disabled=false",
+    "input[text]: GLAccNo readonly=false disabled=false",
+    "input[text]: GLAccDesc readonly=true disabled=false",
+    "input[text]: TrnDesc readonly=false disabled=false",
+    "input[text]: GLDebitAmt readonly=false disabled=false",
+    "input[text]: GLCreditAmt readonly=false disabled=false",
+    "--",
+    "button: Update",
+    "button: Cancel",
+    "button: About",
+    "--"
+  ],
+  "enter": [
+    "start: TransactionType#TransactionTypeSet",
+    "TransactionType#TransactionTypeSet",
+    "TransactionType#TransactionTypeSet",
+    "TransactionType#TransactionTypeSet",
+    "TransactionType#TransactionTypeSet",
+    "TransactionType#TransactionTypeSet",
+    "TransactionType#TransactionTypeSet",
+    "TransactionType#TransactionTypeSet",
+    "TransactionType#TransactionTypeSet",
+    "TransactionType#TransactionTypeSet",
+    "TransactionType#TransactionTypeSet",
+    "TransactionType#TransactionTypeSet",
+    "TransactionType#TransactionTypeSet"
+  ]
+}

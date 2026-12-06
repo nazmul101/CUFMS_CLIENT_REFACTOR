@@ -22,7 +22,7 @@ import { LoanReceivedReportService } from 'src/app/services/loanreceived-report.
 @Component({
     selector: 'app-account-transfer',
     templateUrl: './account-transfer.component.html',
-    styleUrls: ['./account-transfer.component.css'],
+    styleUrls: ['./account-transfer.component.css', '../../_special-function.css'],
     changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })

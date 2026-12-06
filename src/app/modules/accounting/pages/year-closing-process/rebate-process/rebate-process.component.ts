@@ -34,7 +34,7 @@ import { environment } from 'src/environments/environment';
 @Component({
     selector: 'app-rebate-process',
     templateUrl: './rebate-process.component.html',
-    styleUrls: ['./rebate-process.component.css'],
+    styleUrls: ['./rebate-process.component.css', '../../_special-function.css'],
     changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })

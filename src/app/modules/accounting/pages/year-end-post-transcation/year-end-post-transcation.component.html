@@ -1,49 +1,50 @@
 <app-accounting-wrapper>
-  <form [formGroup]="YEPostTrnForm">
-    <div class="mx-auto border col-md-7">
-      <div class="bg-dark title">GL Year End Post Transaction</div>
-
-      <table id="Data" class="mt-3">
-        <tr>
-          <td class="ml-2 pl-4">Transaction Date:</td>
-          <td>
-            <input
-              type="text"
-              formControlName="CtrlTrnDate"
-              class="form-control mt-0 pt-0"
-              readonly
-              />
-            </td>
-          </tr>
-        </table>
-        <div class="buttons">
-          <button type="button" (click)="finalPostBtn()" class="btn btn-success">
-            Final Post
-          </button>
+  <form [formGroup]="YEPostTrnForm" class="cu-page sfx cu-ui">
+    <div class="sf-top">
+      <div>
+        <div class="cu-crumb">Special Function &rsaquo; Year End Transaction &rsaquo; Post YE GL Transactions</div>
+        <h1 class="cu-page-title">GL Year End Post Transaction</h1>
+      </div>
+    </div>
+    <section class="cu-card">
+      <div class="cu-card__head"><b>Final Post</b></div>
+      <div class="cu-card__body cu-form-grid">
+        <div class="cu-field cu-span-4">
+          <div class="cu-label">Transaction Date:</div>
+          <input type="text" formControlName="CtrlTrnDate" class="cu-input cu-mono" readonly />
         </div>
       </div>
-    </form>
+      <div class="sf-bar">
+        <button type="button" (click)="finalPostBtn()" class="cu-btn cu-btn--primary">Final Post</button>
+      </div>
+    </section>
+  </form>
 
-    <div class="mx-auto col-md-7 set-height">
-      <table id="Data" class="col-md-12">
-        <tr>
-          <th>Vch. No</th>
-          <th>GL Code</th>
-          <th>GL Code Name</th>
-          <th>Description</th>
-          <th>Debit</th>
-          <th>Credit</th>
-        </tr>
-        @for (item of DataList; track item) {
+  <div class="cu-page sfx cu-ui">
+    <section class="cu-card">
+      <div class="cu-card__head"><b>Voucher Lines</b></div>
+      <div class="sf-scroll">
+        <table id="Data" class="cu-table">
           <tr>
-            <td class="text-center">{{ item.VchNo }}</td>
-            <td class="text-center">{{ item.GLAccNo }}</td>
-            <td class="text-center">{{ item.GLAccDesc }}</td>
-            <td class="text-center">{{ item.TrnDesc }}</td>
-            <td class="text-center">{{ item.GLDebitAmt }}</td>
-            <td class="text-center">{{ item.GLCreditAmt }}</td>
+            <th>Vch. No</th>
+            <th>GL Code</th>
+            <th>GL Code Name</th>
+            <th>Description</th>
+            <th class="cu-num">Debit</th>
+            <th class="cu-num">Credit</th>
           </tr>
-        }
-      </table>
-    </div>
-  </app-accounting-wrapper>
+          @for (item of DataList; track item) {
+            <tr>
+              <td class="cu-mono">{{ item.VchNo }}</td>
+              <td class="cu-mono">{{ item.GLAccNo }}</td>
+              <td>{{ item.GLAccDesc }}</td>
+              <td>{{ item.TrnDesc }}</td>
+              <td class="cu-num">{{ item.GLDebitAmt }}</td>
+              <td class="cu-num">{{ item.GLCreditAmt }}</td>
+            </tr>
+          }
+        </table>
+      </div>
+    </section>
+  </div>
+</app-accounting-wrapper>

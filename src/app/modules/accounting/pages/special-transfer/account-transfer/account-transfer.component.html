@@ -1,158 +1,129 @@
 <app-accounting-wrapper>
-  <form [formGroup]="AccountTransferForm">
-    <div class="mx-auto border col-md-7">
-      <p class="bg-dark title">Account Transfer From</p>
-      <div class="form-row">
-        <label class="col-md-2 col-form-label"
-          >Member No :<span class="text-danger">*</span></label
-          >
-          <div class="form-group col-md-4">
+  <form [formGroup]="AccountTransferForm" class="cu-page sfx cu-ui">
+    <div class="sf-top">
+      <div>
+        <div class="cu-crumb">Special Function &rsaquo; Transfer Function &rsaquo; Account Transfer</div>
+        <h1 class="cu-page-title">Account Transfer</h1>
+      </div>
+    </div>
+    <div class="sf-split sf-split--even">
+    <section class="cu-card">
+      <div class="cu-card__head"><b>Account Transfer From</b></div>
+      <div class="cu-card__body cu-form-grid">
+        <div class="cu-field cu-span-6">
+          <label class="cu-label">Member No :<span class="cu-req">*</span></label>
+          <input
+            (change)="changeMemberNoHandler($event)"
+            (keydown)="onEnterMemNoHandler($event)"
+            type="text"
+            class="cu-input cu-mono"
+            id="MemberNo"
+            formControlName="MemNo"
+            name="MemberNo"
+            required
+          />
+        </div>
+        <div class="cu-field cu-span-6">
+          <p class="sf-note">{{ MemAndAccTypeInfo?.MemberName }}</p>
+        </div>
+        <div class="cu-field cu-span-12">
+          <label class="cu-label">Account Type :</label>
+          <div class="cu-codelist">
             <input
-              (change)="changeMemberNoHandler($event)"
-              (keydown)="onEnterMemNoHandler($event)"
+              (change)="AccountTypeChangeHandler($event)"
+              (keydown)="onEnterAccountTypeHandler($event)"
               type="text"
-              class="form-control"
-              id="MemberNo"
-              formControlName="MemNo"
-              name="MemberNo"
-              required
-              />
-            </div>
-            <div class="form-group col-md-4">
-              <p>{{ MemAndAccTypeInfo?.MemberName }}</p>
-            </div>
-          </div>
-          <div class="form-row">
-            <label class="col-md-2 col-form-label">Account Type :</label>
-            <div class="form-group col-md-4">
-              <input
-                (change)="AccountTypeChangeHandler($event)"
-                (keydown)="onEnterAccountTypeHandler($event)"
-                type="text"
-                class="form-control"
-                id="AccountType"
-                formControlName="AccountType"
-                name="AccountType"
-                />
-              </div>
-              <div class="form-group col-md-6">
-                <select
-                  formControlName="SelectedAccountType"
-                  (change)="AccountTypeChangeHandler($event)"
-                  class="form-control pt-0"
-                  >
-                  <option value="0">-Select-</option>
-                  @for (item of MemAndAccTypeInfo?.AccountTypeList; track item) {
-                    <option
-                      [value]="item.Id"
-                      >
-                      {{ item.Description }}
-                    </option>
-                  }
-
-                  @for (item of inputHelpData2.accTransferAccountTypeList; track item) {
-                    <option
-                      [value]="item.Id"
-                      >
-                      {{ item.Description }}
-                    </option>
-                  }
-                </select>
-              </div>
-            </div>
-
-            @if (inputHelpData.ShowOldAccNo) {
-              <div class="form-row">
-                <label class="col-md-2 col-form-label">Old A/c No.:</label>
-                <div class="form-group col-md-4">
-                  <input
-                    id="OldAccountNo"
-                    type="text"
-                    class="form-control"
-                    formControlName="OldAccountNo"
-                    (change)="onOldAccNoChange()"
-                    (keydown)="onEnterOldAccHandler($event)"
-                    appOnlyNumberWithoutDecimal
-                    />
-                  </div>
-                </div>
+              class="cu-input cu-mono"
+              id="AccountType"
+              formControlName="AccountType"
+              name="AccountType"
+            />
+            <select
+              formControlName="SelectedAccountType"
+              (change)="AccountTypeChangeHandler($event)"
+              class="cu-input cu-select"
+            >
+              <option value="0">-Select-</option>
+              @for (item of MemAndAccTypeInfo?.AccountTypeList; track item) {
+                <option [value]="item.Id">{{ item.Description }}</option>
               }
+              @for (item of inputHelpData2.accTransferAccountTypeList; track item) {
+                <option [value]="item.Id">{{ item.Description }}</option>
+              }
+            </select>
+          </div>
+        </div>
+        @if (inputHelpData.ShowOldAccNo) {
+          <div class="cu-field cu-span-6">
+            <label class="cu-label">Old A/c No.:</label>
+            <input
+              id="OldAccountNo"
+              type="text"
+              class="cu-input cu-mono"
+              formControlName="OldAccountNo"
+              (change)="onOldAccNoChange()"
+              (keydown)="onEnterOldAccHandler($event)"
+              appOnlyNumberWithoutDecimal
+            />
+          </div>
+        }
+        <div class="cu-field cu-span-6 cu-row-start">
+          <label class="cu-label">Account No :</label>
+          @if (TransferViewModel?.AccList?.length <= 1) {
+            <input
+              type="text"
+              class="cu-input cu-mono"
+              id="AccountNo"
+              formControlName="AccountNo"
+              name="AccountNo"
+              disabled
+            />
+          }
+          @if (TransferViewModel?.AccList?.length > 1) {
+            <select formControlName="AccountNo" (change)="AccountNoChangeHandler($event)" class="cu-input cu-select">
+              <option value="0">-Select-</option>
+              @for (item of TransferViewModel.AccList; track item) {
+                <option [value]="item">{{ item }}</option>
+              }
+            </select>
+          }
+        </div>
+        <div class="cu-field cu-span-6">
+          <label class="cu-label">Ledger Balance :</label>
+          <input
+            type="text"
+            class="cu-input cu-mono"
+            id="LedgerBalance"
+            formControlName="LedgerBalance"
+            name="LedgerBalance"
+            disabled
+          />
+        </div>
+      </div>
+    </section>
 
-              <div class="form-row">
-                <label class="col-md-2 col-form-label">Account No :</label>
-                @if (TransferViewModel?.AccList?.length <= 1) {
-                  <div
-                    class="form-group col-md-4"
-                    >
-                    <input
-                      type="text"
-                      class="form-control"
-                      id="AccountNo"
-                      formControlName="AccountNo"
-                      name="AccountNo"
-                      disabled
-                      />
-                    </div>
-                  }
-                  @if (TransferViewModel?.AccList?.length > 1) {
-                    <div
-                      class="form-group col-md-4"
-                      >
-                      <select
-                        formControlName="AccountNo"
-                        (change)="AccountNoChangeHandler($event)"
-                        class="form-control"
-                        >
-                        <option value="0">-Select-</option>
-                        @for (item of TransferViewModel.AccList; track item) {
-                          <option
-                            [value]="item"
-                            >
-                            {{ item }}
-                          </option>
-                        }
-                      </select>
-                    </div>
-                  }
-                  <label class="col-md-2 col-form-label">Ledger Balance :</label>
-                  <div class="form-group col-md-4">
-                    <input
-                      type="text"
-                      class="form-control"
-                      id="LedgerBalance"
-                      formControlName="LedgerBalance"
-                      name="LedgerBalance"
-                      disabled
-                      />
-                    </div>
-                  </div>
-                </div>
-
-                <div class="mx-auto mt-1 border col-md-7">
-                  <p class="bg-dark title">Account Transfer To</p>
-                  <div class="form-row">
-                    <label class="col-md-2 col-form-label"
-                      >Member No :<span class="text-danger">*</span></label
-                      >
-                      <div class="form-group col-md-4">
-                        <input
-                          (change)="TrnMemChangeHandler($event)"
-                          type="text"
-                          class="form-control"
-                          id="TrnMemberNo"
-                          formControlName="TrnMemNo"
-                          name="TrnMemberNo"
-                          />
-                        </div>
-                        <div class="form-group col-md-4">
-                          <p>{{ TransferViewModel?.TrnMemberName }}</p>
-                        </div>
-                      </div>
-                      <div class="buttons col-md-11">
-                        <button type="button" class="btn btn-success" (click)="Transfer()">
-                          Transfer
-                        </button>
-                      </div>
-                    </div>
-                  </form>
-                </app-accounting-wrapper>
+    <section class="cu-card">
+      <div class="cu-card__head"><b>Account Transfer To</b></div>
+      <div class="cu-card__body cu-form-grid">
+        <div class="cu-field cu-span-6">
+          <label class="cu-label">Member No :<span class="cu-req">*</span></label>
+          <input
+            (change)="TrnMemChangeHandler($event)"
+            type="text"
+            class="cu-input cu-mono"
+            id="TrnMemberNo"
+            formControlName="TrnMemNo"
+            name="TrnMemberNo"
+          />
+        </div>
+        <div class="cu-field cu-span-6">
+          <p class="sf-note">{{ TransferViewModel?.TrnMemberName }}</p>
+        </div>
+      </div>
+      <div class="sf-bar">
+        <button type="button" class="cu-btn cu-btn--primary" (click)="Transfer()">Transfer</button>
+      </div>
+    </section>
+    </div>
+  </form>
+</app-accounting-wrapper>
