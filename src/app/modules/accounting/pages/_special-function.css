@@ -319,3 +319,86 @@
   width: 16px;
   height: 16px;
 }
+
+/* ---------- Checkboxes / radios: control inline, left of its label ---------- */
+.sfx input[type='checkbox'],
+.sfx input[type='radio'] {
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  flex: none;
+  accent-color: var(--cu-primary);
+}
+.sfx .cu-field:has(> input[type='checkbox']),
+.sfx .cu-field:has(> input[type='radio']) {
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 8px;
+}
+.sfx .cu-field:has(> input[type='checkbox']) > .cu-codelist {
+  flex: 1 0 100%;
+}
+.sfx .cu-field > input[type='radio'] ~ input[type='radio'],
+.sfx .cu-field > label ~ input[type='radio'] {
+  margin-left: 16px;
+}
+/* radio group = one left-aligned row of options (no action-bar chrome) */
+.sfx .cu-field.sf-bar:has(> input[type='radio']),
+.sfx .cu-field.sf-bar:has(> input[type='checkbox']) {
+  background: none;
+  border-top: 0;
+  padding: 0;
+  gap: 6px 8px;
+}
+.sfx .sf-bar:has(> input[type='radio']):not(.cu-field) {
+  justify-content: flex-start;
+  background: none;
+  border-top: 0;
+  padding: 0;
+  gap: 6px 8px;
+}
+.sfx .sf-bar > input[type='radio'] ~ input[type='radio'],
+.sfx .sf-bar > label ~ input[type='radio'] {
+  margin-left: 16px;
+}
+.sfx .sf-bar > label,
+.sfx .cu-check > label {
+  display: inline-flex;
+  align-items: center;
+}
+.sfx .cu-check {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+/* checkbox kept in its own grid cell (DOM order fixed): overlay it on the row of the label that follows */
+.sfx .cu-field.sf-chk {
+  grid-column: 1 / span 1;
+  height: 16px;
+  z-index: 1;
+}
+.sfx .sf-chk + .cu-field {
+  grid-column: 1 / span 8;
+  margin-top: calc(-16px - 12px * var(--cu-scale, 1));
+}
+.sfx .sf-chk + .cu-field > label {
+  padding-left: 24px;
+}
+/* checkbox + label pair sitting in a form grid: align with the input row, neutral label style */
+.sfx .cu-field:has(> .cu-check) {
+  align-self: end;
+}
+.sfx .cu-field > .cu-check {
+  min-height: var(--cu-field-h);
+}
+.sfx .cu-check,
+.sfx .cu-check > label {
+  color: var(--cu-muted);
+  font-size: var(--cu-fs-label);
+  font-weight: 500;
+}
+/* bare label directly in a form grid (label cell followed by its input cell) */
+.sfx .cu-form-grid > label.cu-label {
+  align-self: center;
+}
