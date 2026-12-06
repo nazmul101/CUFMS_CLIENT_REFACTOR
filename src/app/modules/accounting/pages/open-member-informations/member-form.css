@@ -1,0 +1,179 @@
+/*
+ * Member form pages: Open Member Information and Edit Member Informations share this file, so both pages look the
+ * same (REFACTOR, design docs/design/project/MemberCreation.dc.html). Page frame, field grid and fields come from
+ * the shared cu-* classes (src/styles/cufms-components.css: cu-page, cu-form-grid, cu-span-*); only what is
+ * particular to the member pages is here. Sizes use the --cu-scale tokens so the page grows on big screens.
+ */
+
+.om-chip {
+  background: var(--cu-surface);
+  border: 1px solid var(--cu-border);
+  border-radius: var(--cu-radius-card);
+  padding: calc(3px * var(--cu-scale)) calc(10px * var(--cu-scale));
+  line-height: 1.2;
+  min-width: calc(120px * var(--cu-scale));
+  min-height: calc(36px * var(--cu-scale));
+  box-sizing: border-box;
+}
+.om-chip small {
+  display: block;
+  font-size: var(--cu-fs-xs);
+  color: var(--cu-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+.om-chip .cu-mono {
+  font-size: var(--cu-fs-money);
+}
+.om-hint {
+  font-size: var(--cu-fs-label);
+  font-weight: 400;
+}
+
+/* Edit Member: Member No. with the Search button next to it */
+.om-inline {
+  display: flex;
+  gap: var(--cu-space-2);
+}
+.om-inline .cu-input {
+  flex: 1;
+}
+
+/* name shown under an introducer / relation member number */
+.om-name {
+  font-size: var(--cu-fs-label);
+  color: var(--cu-success);
+  font-weight: 500;
+}
+.om-name:empty {
+  display: none;
+}
+
+/* read-only values shown as grey boxes (Post Office, Division ...) */
+.om-ro {
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.om-ro.bijoy-text,
+.cu-input.bijoy-text {
+  font-size: var(--cu-fs-bijoy);
+}
+
+/* Address section: Present on top, Permanent below */
+.om-addr + .om-addr {
+  margin-top: var(--cu-space-4);
+  padding-top: var(--cu-space-4);
+  border-top: 1px solid var(--cu-divider);
+}
+.om-sec {
+  color: var(--cu-danger);
+  padding-top: var(--cu-space-1);
+}
+
+/* tabs (Other / Bangla / Relation) */
+.om-tabs {
+  display: flex;
+  gap: 2px;
+  border-bottom: 1px solid var(--cu-divider);
+  padding: 0 calc(12px * var(--cu-scale));
+  overflow-x: auto;
+}
+.om-tab {
+  appearance: none;
+  background: none;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  padding: calc(10px * var(--cu-scale)) calc(14px * var(--cu-scale));
+  font: 500 var(--cu-fs-body) var(--cu-font-sans);
+  color: var(--cu-muted);
+  cursor: pointer;
+  white-space: nowrap;
+}
+.om-tab:hover {
+  color: var(--cu-text);
+}
+.om-tab--on {
+  color: var(--cu-primary);
+  border-bottom-color: var(--cu-primary);
+  font-weight: 600;
+}
+.om-tab:focus-visible {
+  outline: 3px solid var(--cu-focus-ring);
+  outline-offset: -3px;
+}
+[hidden] {
+  display: none !important;
+}
+
+/* Other Information: three columns (documents | dates | work and nationality) */
+.om-other {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: calc(12px * var(--cu-scale)) var(--cu-space-4);
+}
+.om-stack {
+  display: flex;
+  flex-direction: column;
+  gap: calc(12px * var(--cu-scale));
+  min-width: 0;
+}
+@container (max-width: 620px) {
+  .om-other {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@container (max-width: 400px) {
+  .om-other {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.om-relations {
+  margin-top: var(--cu-space-4);
+  max-height: calc(300px * var(--cu-scale));
+  overflow: auto;
+}
+
+.om-foot {
+  padding: calc(12px * var(--cu-scale)) var(--cu-space-4);
+  border-top: 1px solid var(--cu-divider);
+}
+
+/* passport expiry pop-up (same question and choices as before) */
+.om-popup {
+  position: fixed;
+  top: 40%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 1050;
+  min-width: calc(280px * var(--cu-scale));
+  background: var(--cu-surface);
+  border: 1px solid var(--cu-border);
+  border-radius: var(--cu-radius-panel);
+  box-shadow: var(--cu-shadow-pop);
+  padding: var(--cu-space-4) calc(20px * var(--cu-scale));
+  font-size: var(--cu-fs-body);
+}
+.om-popup__title {
+  margin: 0 0 10px;
+  font-weight: 600;
+  text-align: center;
+}
+.om-popup__choices {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding-left: 30px;
+}
+.om-popup__choices label {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  margin: 0;
+}
+.om-inline .cu-btn {
+  height: var(--cu-field-h);
+}

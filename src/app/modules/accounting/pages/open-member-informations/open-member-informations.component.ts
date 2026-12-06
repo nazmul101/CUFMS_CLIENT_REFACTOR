@@ -1,5 +1,5 @@
 import { DatePipe } from '@angular/common';
-import { Component, OnDestroy, OnInit, ChangeDetectionStrategy } from '@angular/core';
+import { Component, OnDestroy, OnInit, ChangeDetectionStrategy, ViewChild } from '@angular/core';
 import { UntypedFormControl, UntypedFormGroup, Validators } from '@angular/forms';
 import {
   ActivatedRoute,
@@ -9,7 +9,7 @@ import {
 import { select, Store } from '@ngrx/store';
 import { NgxSpinnerService } from 'ngx-spinner';
 import { ToastrService } from 'ngx-toastr';
-import { firstValueFrom, Subject } from 'rxjs';
+import { Subject } from 'rxjs';
 import { first, takeUntil } from 'rxjs/operators';
 import { IApplicationCommonModel } from 'src/app/Models/Common.model';
 import { getCommonData } from 'src/app/selector/user.selectors';
@@ -24,18 +24,12 @@ import {
 import { AccountingService } from '../../services/accounting.service';
 import { ApproveMemberApplicationService } from '../../services/approve-member-application.service';
 import { CreateMemberDdlService } from '../../services/create-member-control-events';
-import { MemberImageKind, MemberImagesService } from 'src/app/services/member-images.service';
-
-/** A photo / signature / card chosen in the new image panel, uploaded after a successful Submit. */
-interface PendingImage {
-  file: File;
-  url: string;
-}
+import { MemberImagePanelComponent } from './member-image-panel/member-image-panel.component';
 
 @Component({
     selector: 'app-open-member-informations',
     templateUrl: './open-member-informations.component.html',
-    styleUrls: ['./open-member-informations.component.css'],
+    styleUrls: ['./member-form.css'],
     changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
@@ -62,22 +56,14 @@ export class OpenMemberInformationsComponent implements OnInit, OnDestroy {
   memInfoList = [];
   allInfo = [];
   ManualFlag:boolean;
-  /** Visible tab (replaces the old Bootstrap data-toggle tabs; same 5 tabs, same panes). */
-  activeTab: 'present' | 'permanent' | 'other' | 'bangla' | 'relation' = 'present';
+  /** Visible tab (replaces the old Bootstrap data-toggle tabs). Present and Permanent Address are one stacked
+   *  "Address" section now; the other panes stay tabs, same panes and fields. */
+  activeTab: 'other' | 'bangla' | 'relation' = 'other';
 
-  // ---- new (Phase 3): photo / signature / card panel
-  readonly imageSlots: { kind: MemberImageKind; title: string; prompt: string }[] = [
-    { kind: 'photo', title: 'Photo', prompt: 'Drop photo or click to choose' },
-    { kind: 'signature', title: 'Signature', prompt: 'Drop signature image' },
-    { kind: 'card', title: 'Member card', prompt: 'Drop card image (front)' },
-  ];
-  images: { [K in MemberImageKind]?: PendingImage } = {};
-  imageErrors: { [K in MemberImageKind]?: string } = {};
-  dragOver: MemberImageKind | null = null;
-  static readonly maxImageBytes = 10 * 1024 * 1024; // API request limit (docs/api/member-images.md)
+  /** new (Phase 3): photo / signature / card panel, uploaded after a successful Submit */
+  @ViewChild(MemberImagePanelComponent) imagePanel: MemberImagePanelComponent;
 
   constructor(
-    private memberImagesService: MemberImagesService,
     private accountingService: AccountingService,
     private applicationService: MemberApplicationService,
     private openMemberInformationService: OpenMemberInformationService,
@@ -224,7 +210,6 @@ export class OpenMemberInformationsComponent implements OnInit, OnDestroy {
   }
 
   ngOnDestroy(): void {
-    this.clearAllImages();
     this.destroy$.next();
     this.destroy$.complete();
   }
@@ -441,7 +426,7 @@ export class OpenMemberInformationsComponent implements OnInit, OnDestroy {
           console.log('AllResponse Data:::--->>', res);
           // new (Phase 3): upload the chosen images for the member just created; starts before the
           // (blocking) alert so the requests run while it is open
-          const uploads = this.uploadPendingImages(+(fValue.MemType || fValue.MemTypeCode), fValue.MemberNo);
+          const uploads = this.imagePanel.uploadPending(+(fValue.MemType || fValue.MemTypeCode), fValue.MemberNo);
           alert('Generated New Member No ' + fValue.MemberNo);
           this.openMemberInformationService.MemNo = fValue.MemberNo;
           this.openMemberInformationService.MemType = fValue.MemTypeCode;
@@ -823,75 +808,5 @@ export class OpenMemberInformationsComponent implements OnInit, OnDestroy {
   };
   viewTable() {
     this.tabularData = true;
-  }
-
-  // ---- new (Phase 3): photo / signature / card panel
-
-  onImageChosen(event: Event, kind: MemberImageKind): void {
-    const input = event.target as HTMLInputElement;
-    const file = input.files && input.files[0];
-    input.value = ''; // choosing the same file again fires change again
-    if (file) this.setImage(kind, file);
-  }
-
-  onImageDragOver(event: DragEvent, kind: MemberImageKind): void {
-    event.preventDefault();
-    this.dragOver = kind;
-  }
-
-  onImageDrop(event: DragEvent, kind: MemberImageKind): void {
-    event.preventDefault();
-    this.dragOver = null;
-    const file = event.dataTransfer?.files && event.dataTransfer.files[0];
-    if (file) this.setImage(kind, file);
-  }
-
-  /** Preview only; nothing is sent until Submit succeeds. The server checks and resizes again. */
-  setImage(kind: MemberImageKind, file: File): void {
-    this.imageErrors[kind] = undefined;
-    if (file.type !== 'image/jpeg' && file.type !== 'image/png') {
-      this.imageErrors[kind] = 'Only JPEG or PNG images.';
-      return;
-    }
-    if (file.size > OpenMemberInformationsComponent.maxImageBytes) {
-      this.imageErrors[kind] = 'The file is larger than 10 MB.';
-      return;
-    }
-    this.clearImage(kind);
-    this.images[kind] = { file, url: URL.createObjectURL(file) };
-  }
-
-  clearImage(kind: MemberImageKind): void {
-    const img = this.images[kind];
-    if (img) URL.revokeObjectURL(img.url);
-    this.images[kind] = undefined;
-  }
-
-  private clearAllImages(): void {
-    this.imageSlots.forEach((s) => this.clearImage(s.kind));
-    this.imageErrors = {};
-  }
-
-  /** Uploads the chosen images one after the other; resolves when all are done (errors are reported, not thrown). */
-  private async uploadPendingImages(memType: number, memNo: number): Promise<void> {
-    const pending = this.imageSlots.filter((s) => this.images[s.kind]).map((s) => ({ slot: s, img: this.images[s.kind] }));
-    if (!pending.length || !memType || !memNo) {
-      this.clearAllImages();
-      return;
-    }
-    this.spinner.show();
-    const failed: string[] = [];
-    for (const p of pending) {
-      try {
-        await firstValueFrom(this.memberImagesService.uploadImage(memType, memNo, p.slot.kind, p.img.file, p.img.file.name));
-      } catch {
-        failed.push(p.slot.title);
-      }
-    }
-    this.spinner.hide();
-    this.clearAllImages();
-    if (failed.length) {
-      this.toaster.error(`Member ${memNo} saved, but ${failed.join(', ')} could not be uploaded.`, 'Error');
-    }
   }
 }
