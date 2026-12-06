@@ -4,10 +4,8 @@
  * Shared look comes from src/styles/cufms-components.css (cu-*); page layout is cd-*.
  */
 .cd {
-  display: flex;
-  flex-direction: column;
+  /* page frame (centred column, padding, max width) comes from the shared cu-page class */
   gap: 14px;
-  padding: 18px 10px 24px;
 }
 
 /* ---------- Title row ---------- */

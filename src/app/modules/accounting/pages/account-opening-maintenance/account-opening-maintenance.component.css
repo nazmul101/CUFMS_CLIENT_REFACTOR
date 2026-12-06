@@ -1,10 +1,7 @@
 /* Account Opening Maintenance, design AccountCreation.dc.html (REFACTOR Phase 4.1). Styling only. */
 .ao {
-  display: flex;
-  flex-direction: column;
+  /* page frame (centred column, padding, max width) comes from the shared cu-page class */
   gap: 14px;
-  padding: 18px 22px;
-  max-width: 1180px;
 }
 .ao-top {
   display: flex;
