@@ -39,6 +39,15 @@
   flex: 1;
 }
 
+/* a long label that wraps (National Id No / Birth Cert. No) takes the extra height, so the boxes of one row
+   still line up at the bottom */
+.om-page .cu-form-grid {
+  align-items: stretch;
+}
+.om-page .cu-form-grid > .cu-field > .cu-label {
+  flex-grow: 1;
+}
+
 /* name shown under an introducer / relation member number */
 .om-name {
   font-size: var(--cu-fs-label);
@@ -49,7 +58,7 @@
   display: none;
 }
 
-/* read-only values shown as grey boxes (Post Office, Division ...) */
+/* read-only values (Post Office, Division ..., Bangla address, Age): light box, no heavy border, a little lower */
 .om-ro {
   display: flex;
   align-items: center;
@@ -57,20 +66,68 @@
   white-space: nowrap;
   text-overflow: ellipsis;
 }
+.om-page .cu-input.cu-ro,
+.om-page .cu-input:disabled,
+.om-page .cu-input[disabled] {
+  border-color: transparent;
+  background: var(--cu-readonly);
+  height: calc(30px * var(--cu-scale));
+}
 .om-ro.bijoy-text,
 .cu-input.bijoy-text {
   font-size: var(--cu-fs-bijoy);
 }
 
-/* Address section: Present on top, Permanent below */
-.om-addr + .om-addr {
-  margin-top: var(--cu-space-4);
-  padding-top: var(--cu-space-4);
-  border-top: 1px solid var(--cu-divider);
+/* Member card, wide: Date of Birth and Age sit on the first row (grid placement only; DOM / Enter order unchanged) */
+@container (min-width: 621px) {
+  .cu-form-grid > .om-top-3 { grid-row: 1; grid-column: 7 / span 3; }
+  .cu-form-grid > .om-top-4 { grid-row: 1; grid-column: 10 / span 3; }
 }
-.om-sec {
-  color: var(--cu-danger);
-  padding-top: var(--cu-space-1);
+
+/* Address card: Present on the left, Permanent on the right; one column on narrow screens.
+   DOM order stays Present then Permanent, so the Enter order is unchanged. */
+.om-addr-cols {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--cu-space-4) 0;
+  align-items: start;
+}
+.om-addr-cols > .om-addr:first-child {
+  padding-right: var(--cu-space-5);
+}
+.om-addr-cols > .om-addr + .om-addr {
+  border-left: 1px solid var(--cu-divider);
+  padding-left: var(--cu-space-5);
+}
+@container (max-width: 640px) {
+  .om-addr-cols {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .om-addr-cols > .om-addr:first-child {
+    padding-right: 0;
+  }
+  .om-addr-cols > .om-addr + .om-addr {
+    border-left: 0;
+    padding-left: 0;
+    border-top: 1px solid var(--cu-divider);
+    padding-top: var(--cu-space-4);
+  }
+}
+.om-same {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--cu-space-2);
+  margin: 0;
+  font-size: var(--cu-fs-body);
+  font-weight: 500;
+  color: var(--cu-text);
+  cursor: pointer;
+}
+.om-same input {
+  width: calc(15px * var(--cu-scale));
+  height: calc(15px * var(--cu-scale));
+  margin: 0;
+  accent-color: var(--cu-primary);
 }
 
 /* tabs (Other / Bangla / Relation) */
@@ -137,9 +194,16 @@
   overflow: auto;
 }
 
+/* action bar: sticks to the bottom of the screen while the form scrolls, so Submit / Update is always visible */
 .om-foot {
-  padding: calc(12px * var(--cu-scale)) var(--cu-space-4);
-  border-top: 1px solid var(--cu-divider);
+  position: sticky;
+  bottom: 0;
+  z-index: 5;
+  padding: calc(10px * var(--cu-scale)) var(--cu-space-4);
+  background: var(--cu-surface);
+  border: 1px solid var(--cu-border);
+  border-radius: var(--cu-radius-panel);
+  box-shadow: 0 -4px 14px #16253a14;
 }
 
 /* passport expiry pop-up (same question and choices as before) */

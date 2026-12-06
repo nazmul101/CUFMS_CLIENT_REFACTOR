@@ -6,8 +6,6 @@
         <span class="mip__tag">Current</span>
       } @else if (stored[slot.kind] && images[slot.kind]) {
         <span class="mip__tag mip__tag--new">Replaces current</span>
-      } @else {
-        <span class="mip__new">নতুন</span>
       }
     </div>
     <div
@@ -55,8 +53,5 @@
       <div class="mip__error">{{ imageErrors[slot.kind] }}</div>
     }
   }
-  <div class="cu-muted mip__note">
-    {{ saveLabel }}-এর সাথেই ছবি save হবে। ছবি upload-এর সময় ছোট করা হবে (≈১২০০px / ২০০ KB)। আগের uploadimg table-এ যাবে,
-    তাই Picture/Signature Authorization আর ID Card report আগের মতো চলবে।
-  </div>
+  <div class="cu-muted mip__note">JPG or PNG · saved after {{ saveLabel }}</div>
 </aside>

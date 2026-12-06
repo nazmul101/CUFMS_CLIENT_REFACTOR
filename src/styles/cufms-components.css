@@ -198,10 +198,10 @@ select.cu-input {
   background-position: right 8px center;
   padding-right: 26px;
 }
-/* Code + list: short code box next to the list it selects from */
+/* Code + list: short code box (placeholder "Code") next to the list; the pair is as wide as one field */
 .cu-codelist {
   display: grid;
-  grid-template-columns: calc(72px * var(--cu-scale)) minmax(0, 1fr);
+  grid-template-columns: calc(64px * var(--cu-scale)) minmax(0, 1fr);
   gap: 6px;
 }
 .cu-check {
@@ -337,6 +337,11 @@ select.cu-input {
 /* the area around the cards: soft page colour (restyled pages only) */
 .cu-shell .content-page:has(.cu-page) {
   background: var(--cu-page);
+}
+/* the theme's #wrapper has overflow: hidden, which stops position: sticky (action bars) from following the page
+   scroll; clip looks the same but is not a scroll container */
+#wrapper.cu-shell:has(.cu-page) {
+  overflow: clip;
 }
 
 /* ---------- Field grid ---------- */

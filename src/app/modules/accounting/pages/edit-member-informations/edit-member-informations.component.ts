@@ -233,6 +233,23 @@ export class EditMemberInformationsComponent implements OnInit {
         );
       });
   }
+  /** "Same as Present Address" (new, owner-approved): same logic as Open Member's FillParmanentAddress. */
+  FillParmanentAddress(): void {
+    if (!this.editMemberInformationsForm.controls['PreVillageCode'].value) {
+      this.toaster.warning('Please fill Present Address First!');
+      return;
+    }
+    this.permanentVillage = this.presentVillage;
+    this.editMemberInformationsForm.controls['PerVillageCode'].setValue(
+      this.presentVillage.VillageCode
+    );
+    this.editMemberInformationsForm.controls['PerVillage'].setValue(
+      this.presentVillage.VillageCode
+    );
+    this.editMemberInformationsForm.controls['PerAddressLine1'].setValue(
+      this.editMemberInformationsForm.controls['PreAddressLine1'].value ?? ''
+    );
+  }
   onGenderChange(value: number): any {
     new CreateMemberDdlService(
       this.editMemberInformationsForm,
