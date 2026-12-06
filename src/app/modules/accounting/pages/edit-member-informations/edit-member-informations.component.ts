@@ -1,5 +1,5 @@
 import { DatePipe } from '@angular/common';
-import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy, ViewChild } from '@angular/core';
 import { UntypedFormControl, UntypedFormGroup, Validators } from '@angular/forms';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { select, Store } from '@ngrx/store';
@@ -20,10 +20,11 @@ import {
 } from '../../models/member-application.model';
 import { AccountingService } from '../../services/accounting.service';
 import { CreateMemberDdlService } from '../../services/create-member-control-events';
+import { MemberImagePanelComponent } from '../open-member-informations/member-image-panel/member-image-panel.component';
 @Component({
     selector: 'app-edit-member-informations',
     templateUrl: './edit-member-informations.component.html',
-    styleUrls: ['./edit-member-informations.component.css'],
+    styleUrls: ['../open-member-informations/member-form.css'],
     changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
@@ -48,6 +49,13 @@ export class EditMemberInformationsComponent implements OnInit {
   CommonData: IApplicationCommonModel;
   applicationDate: any;
   storeAppDate: any;
+  /** Visible tab (replaces the old Bootstrap data-toggle tabs). Present and Permanent Address are one stacked
+   *  "Address" section, as on Open Member Information; the other panes stay tabs. */
+  activeTab: 'other' | 'bangla' | 'relation' = 'other';
+
+  /** new (approved item, same as Open Member): photo / signature / card panel; current images are shown when a
+   *  member is loaded, replacements are uploaded after a successful Update. */
+  @ViewChild(MemberImagePanelComponent) imagePanel: MemberImagePanelComponent;
 
   constructor(
     private accountingService: AccountingService,
@@ -282,6 +290,7 @@ export class EditMemberInformationsComponent implements OnInit {
           console.log('This is member info', this.memberInfo);
           if (x.MemberNo == 0 || x.MemberNo == null) {
             alert('Member not found');
+            this.imagePanel?.clear();
             this.spinner.hide();
             this.editMemberInformationsForm.controls['MemberNo'].setValue('');
             this.initializeForm();
@@ -446,6 +455,8 @@ export class EditMemberInformationsComponent implements OnInit {
           this.getOldMemberInfo1(this.memberInfo.MemIntroMemNo);
           this.getOldMemberInfo2(this.memberInfo.MemIntroMemNo2);
           document.getElementById(`MemberName`).focus();
+          // new: show the member's current photo / signature / card (fetched on demand, takes no focus)
+          this.imagePanel?.load(+this.memberInfo.MemType, +this.memberInfo.MemberNo);
           setTimeout(() => {
             this.getAllInformation();
           }, 100);
@@ -609,14 +620,23 @@ export class EditMemberInformationsComponent implements OnInit {
       .pipe(first())
       .subscribe(
         (x: any[]) => {
+          // new: upload replaced images for this member; starts before the (blocking) alert so the requests run
+          // while it is open, and the page reloads (as before) once they are done
+          const hasImages = !!this.imagePanel?.hasPending;
+          const uploads = hasImages ? this.imagePanel.uploadPending(+mem.MemType, +mem.MemberNo) : Promise.resolve([]);
           alert('Information Updated !');
           this.presentVillage = { VillageCode: 0 };
           this.permanentVillage = { VillageCode: 0 };
           this.memberName1 = '';
           this.memberName2 = '';
           this.initializeForm();
-          location.reload();
-          this.spinner.hide();
+          if (!hasImages) {
+            location.reload();
+          } else {
+            // keep an upload error toast readable for a moment before the reload
+            uploads.then((failed) => setTimeout(() => location.reload(), failed.length ? 3000 : 0));
+          }
+          if (!hasImages) this.spinner.hide();
         },
         (err) => {
           this.spinner.hide();
