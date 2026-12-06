@@ -95,11 +95,18 @@
 @media (min-width: 1600px) {
   :root { --cu-scale: 1.08; }
 }
+/* >= 1920: labels about 15 px, fields about 42 px; form pages up to about 1560 px wide (less empty gutter) */
 @media (min-width: 1920px) {
-  :root { --cu-scale: 1.16; }
+  :root {
+    --cu-scale: 1.25;
+    --cu-page-max: calc(1250px * var(--cu-scale));
+  }
 }
 @media (min-width: 2560px) {
-  :root { --cu-scale: 1.4; }
+  :root {
+    --cu-scale: 1.4;
+    --cu-page-max: calc(1250px * var(--cu-scale));
+  }
 }
 
 /* Dark theme values from Foundations; not switched on anywhere yet. */
