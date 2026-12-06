@@ -1,99 +1,63 @@
 <app-accounting-wrapper>
-  <form [formGroup]="MemberStatusChangeForm" class="cu-page sf cu-ui">
+  <form [formGroup]="MemberStatusChangeForm" class="cu-page sfx cu-ui">
     <div class="sf-top">
       <div>
         <div class="cu-crumb">Special Function &rsaquo; Member Status Change</div>
         <h1 class="cu-page-title">Member Status Change</h1>
       </div>
     </div>
-    <div class="mx-auto border col-md-7">
-      <p class="bg-dark title">Member Status Change</p>
-      <div class="form-row">
-        <label class="col-md-2 col-form-label"
-          >Member No:<span class="text-danger">*</span></label
-          >
-          <div class="form-group col-md-7">
-            <input
-              (change)="changeMemberInfoHandler($event)"
-              type="text"
-              class="form-control"
-              id="MemberNo"
-              formControlName="MemberNo"
-              name="MemberNo"
-              />
-            </div>
+
+    <div class="sf-split sf-split--even">
+      <section class="cu-card">
+        <div class="cu-card__head"><b>Current</b></div>
+        <div class="cu-card__body cu-form-grid">
+          <div class="cu-field cu-span-12">
+            <label class="cu-label">Member No:<span class="cu-req">*</span></label>
+            <input (change)="changeMemberInfoHandler($event)" type="text" class="cu-input cu-mono" id="MemberNo" formControlName="MemberNo" name="MemberNo" />
           </div>
+          <div class="cu-field cu-span-6">
+            <label class="cu-label" for="CurrentStatus">Current Status:</label>
+            <input type="text" formControlName="CurrentStatus" class="cu-input" id="CurrentStatus" disabled />
+          </div>
+          <div class="cu-field cu-span-6">
+            <label class="cu-label" for="since">Since:</label>
+            <input type="text" formControlName="Since" class="cu-input" id="since" disabled />
+          </div>
+        </div>
+      </section>
 
-          <div class="form-row">
-            <label class="col-md-2 col-form-label" for="CurrentStatus"
-              >Current Status:</label
-              >
-              <div class="form-group col-md-3">
-                <input
-                  type="text"
-                  formControlName="CurrentStatus"
-                  class="form-control"
-                  id="CurrentStatus"
-                  disabled
-                  />
-                </div>
-                <label class="col-md-1 col-form-label" for="since">Since:</label>
-                <div class="form-group col-md-3">
-                  <input
-                    type="text"
-                    formControlName="Since"
-                    class="form-control"
-                    id="since"
-                    disabled
-                    />
-                  </div>
-                </div>
-              </div>
-              <div class="mx-auto mt-3 border col-md-7 pt-2 pb-2">
-                <div class="form-row">
-                  <label class="col-md-2 col-form-label" for="ChangeStatus"
-                    >Change Status:</label
-                    >
-                    <div class="form-group col-md-7">
-                      <select
-                        formControlName="SelectedChangeStatus"
-                        class="form-control pt-0"
-                        (change)="statusChangeValidation()"
-                        >
-                        <option value="0">-Select-</option>
-                        @for (item of memStatusList; track item) {
-                          <option [value]="item.Id">
-                            {{ item.Description }}
-                          </option>
-                        }
-                      </select>
-                    </div>
-                  </div>
-
-                  <div class="form-row">
-                    <label class="col-md-2 col-form-label" for="CurrentStatus"
-                      >Status Date:</label
-                      >
-                      <div class="col-md-7">
-                        <input
-                          id="dateFormat"
-                          type="text"
-                          placeholder="DD/MM/YYYY"
-                          class="form-control"
-                          bsDatepicker
-                          formControlName="StatusDate"
-                          [bsConfig]="{ dateInputFormat: 'DD/MM/YYYY' }"
-                          autocomplete="off"
-                          disabled
-                          />
-                        </div>
-                      </div>
-
-                      <div class="buttons">
-                        <button type="button" class="btn ml-5" (click)="UpdateMemberStatus()">
-                          {{ updateButtonText }}
-                        </button>
-                      </div>
-                    </div>
-                  </form>
-                </app-accounting-wrapper>
+      <section class="cu-card">
+        <div class="cu-card__head"><b>New</b></div>
+        <div class="cu-card__body cu-form-grid">
+          <div class="cu-field cu-span-12">
+            <label class="cu-label" for="ChangeStatus">Change Status:</label>
+            <select formControlName="SelectedChangeStatus" class="cu-input cu-select" (change)="statusChangeValidation()">
+              <option value="0">-Select-</option>
+              @for (item of memStatusList; track item) {
+                <option [value]="item.Id">{{ item.Description }}</option>
+              }
+            </select>
+          </div>
+          <div class="cu-field cu-span-12">
+            <label class="cu-label" for="CurrentStatus">Status Date:</label>
+            <input
+              id="dateFormat"
+              type="text"
+              placeholder="DD/MM/YYYY"
+              class="cu-input cu-mono"
+              bsDatepicker
+              formControlName="StatusDate"
+              [bsConfig]="{ dateInputFormat: 'DD/MM/YYYY' }"
+              autocomplete="off"
+              disabled
+            />
+          </div>
+        </div>
+        <div class="sf-bar">
+          <span class="sf-sp"></span>
+          <button type="button" class="cu-btn cu-btn--primary" (click)="UpdateMemberStatus()">{{ updateButtonText }}</button>
+        </div>
+      </section>
+    </div>
+  </form>
+</app-accounting-wrapper>

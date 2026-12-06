@@ -1,27 +1,14 @@
-#Data {
-  font-family: Arial, Helvetica, sans-serif;
-  border-collapse: collapse;
-  width: 100%;
+.sfx .sf-click {
+  cursor: pointer;
 }
-
-#Data td,
-#Data th {
-  border: 1px solid #ddd;
-  padding: 5px;
-  text-align: center;
+.sfx .sf-stats {
+  border: 0;
+  background: transparent;
+  padding: 0;
 }
-
-#Data tr:nth-child(even) {
-  background-color: #f2f2f2;
+.sfx .sf-ok {
+  color: #1a7f37;
 }
-
-#Data tr:hover {
-  background-color: #ddd;
-}
-
-#Data th {
-  text-align: center;
-  background-color: #0069aa;
-  color: white;
-  text-align: center;
+.sfx .sf-neg {
+  color: #b42318;
 }

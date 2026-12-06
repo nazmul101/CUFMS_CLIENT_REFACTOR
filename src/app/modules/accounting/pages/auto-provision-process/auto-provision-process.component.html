@@ -1,166 +1,111 @@
 <app-accounting-wrapper>
-  <form [formGroup]="AutoProvisionProcessForm" class="cu-page sf cu-ui">
+  <form [formGroup]="AutoProvisionProcessForm" class="cu-page sfx cu-ui">
     <div class="sf-top">
       <div>
         <div class="cu-crumb">Special Function &rsaquo; Auto Processing &rsaquo; Auto Provision Process</div>
-        <h1 class="cu-page-title">Auto Provision Process</h1>
+        <h1 class="cu-page-title">Auto Provision Processing</h1>
       </div>
     </div>
-    <div class="mx-auto border col-md-7">
-      <p class="bg-dark title">Auto Provision Processing</p>
-      <div class="form-row">
-        <label class="col-md-2 col-form-label"
-          >Account Type:<span class="text-danger">*</span></label
-          >
-          <div class="form-group col-md-4">
+
+    <section class="cu-card">
+      <div class="cu-card__head"><b>Select</b><span class="sf-sub">Account Type, then Calculate</span></div>
+      <div class="cu-card__body cu-form-grid">
+        <div class="cu-field cu-span-6">
+          <label class="cu-label">Account Type:<span class="cu-req">*</span></label>
+          <div class="cu-codelist">
             <input
               (change)="selectAccountTypeChangeHandler($event)"
               type="text"
-              class="form-control"
+              class="cu-input cu-mono"
               id="AccountType"
               formControlName="AccountType"
               name="AccountType"
-              />
-            </div>
-            <div class="form-group col-md-6">
-              <select
-                formControlName="SelectedAccountType"
-                (change)="selectAccountTypeChangeHandler($event)"
-                class="form-control pt-0"
-                >
-                <option value="0">-Select-</option>
-                @for (item of accTypeList; track item) {
-                  <option [value]="item.Id">
-                    {{ item.Description }}
-                  </option>
-                }
-              </select>
-            </div>
+            />
+            <select
+              formControlName="SelectedAccountType"
+              (change)="selectAccountTypeChangeHandler($event)"
+              class="cu-input cu-select"
+            >
+              <option value="0">-Select-</option>
+              @for (item of accTypeList; track item) {
+                <option [value]="item.Id">{{ item.Description }}</option>
+              }
+            </select>
           </div>
+        </div>
+        <div class="cu-field cu-span-6">
+          <label class="cu-label">Voucher No:</label>
+          <input type="text" class="cu-input cu-mono" id="VoucherNo" formControlName="VoucherNo" name="VoucherNo" />
+        </div>
+        <div class="cu-field cu-span-6 cu-row-start">
+          <label class="cu-label">Provision Debit Code:</label>
+          <input type="text" class="cu-input cu-mono" id="AccountType" formControlName="DebitCode" name="AccountType" />
+          @if (accInfoList.length != 0) {
+            <p class="sf-note">Int.Paid On {{ accInfoList.AccTypeDescription }}</p>
+          }
+        </div>
+        <div class="cu-field cu-span-6">
+          <label class="cu-label">Provision Credit Code:</label>
+          <input type="text" class="cu-input cu-mono" id="AccountType" formControlName="ProvisionCode" name=" " />
+          @if (accInfoList.length != 0) {
+            <p class="sf-note">Int.Payable On {{ accInfoList.AccTypeDescription }}</p>
+          }
+        </div>
+      </div>
+      <div class="sf-bar">
+        @if (accInfoList.ShowCalculateButton) {
+          <button type="button" class="cu-btn" (click)="CalculateAndProvisionListHandler()">Calculate</button>
+        }
+        @if (ProvisionList.length != 0) {
+          <button type="button" class="cu-btn cu-btn--primary" (click)="PostProvision()">Post</button>
+        }
+        @if (accInfoList.ShowReverseButton) {
+          <button type="button" class="cu-btn cu-btn--danger" (click)="ReverseProvision()">Reverse</button>
+        }
+        <button type="button" class="cu-btn" (click)="getReportToken()">Print</button>
+      </div>
+    </section>
 
-          <div class="form-row">
-            <label class="col-md-2 col-form-label">Voucher No:</label>
-            <div class="form-group col-md-4">
-              <input
-                type="text"
-                class="form-control"
-                id="VoucherNo"
-                formControlName="VoucherNo"
-                name="VoucherNo"
-                />
-              </div>
-            </div>
-
-            <div class="buttons col-md-11">
-              @if (accInfoList.ShowCalculateButton) {
-                <button
-                  type="button"
-                  class="btn btn-success ml-3"
-                  (click)="CalculateAndProvisionListHandler()"
-                  >
-                  Calculate
-                </button>
+    @if (ProvisionList.length != 0) {
+      <section class="cu-card">
+        <div class="cu-card__head"><b>Provision List</b></div>
+        <div class="sf-scroll">
+          <table id="Data" class="cu-table">
+            <thead>
+              <tr>
+                <th>Member</th>
+                <th>Name</th>
+                <th>Account No.</th>
+                <th class="cu-num">Balance</th>
+                <th>Cal.Date</th>
+                <th class="cu-num">Days</th>
+                <th class="cu-num">Rate</th>
+                <th class="cu-num">UPTO Last Month</th>
+                <th class="cu-num">Current Month</th>
+                <th class="cu-num">During the Year</th>
+                <th class="cu-num">UPTO Date</th>
+              </tr>
+            </thead>
+            <tbody>
+              @for (item of ProvisionList; track item) {
+                <tr>
+                  <td class="cu-mono">{{ item.MemNumber }}</td>
+                  <td>{{ item.MemName }}</td>
+                  <td class="cu-mono">{{ item.AccNo }}</td>
+                  <td class="cu-num">{{ item.AccBalance }}</td>
+                  <td>{{ item.CalFromDate }}</td>
+                  <td class="cu-num">{{ item.NoDays }}</td>
+                  <td class="cu-num">{{ item.AccIntRate }}</td>
+                  <td class="cu-num">{{ item.UptoLastMthProvision }}</td>
+                  <td class="cu-num">{{ item.CurrMthProvision }}</td>
+                  <td class="cu-num">{{ item.CalFYProvision }}</td>
+                  <td class="cu-num">{{ item.UptoMthProvision }}</td>
+                </tr>
               }
-              @if (ProvisionList.length != 0) {
-                <button
-                  type="button"
-                  class="btn ml-2 btn-info sf-primary"
-                  (click)="PostProvision()"
-                  >
-                  Post
-                </button>
-              }
-              @if (accInfoList.ShowReverseButton) {
-                <button
-                  type="button"
-                  class="btn ml-3 btn-danger sf-danger"
-                  (click)="ReverseProvision()"
-                  >
-                  Reverse
-                </button>
-              }
-              <button
-                type="button"
-                class="btn ml-3 btn-primary"
-                (click)="getReportToken()"
-                >
-                Print
-              </button>
-            </div>
-          </div>
-
-          <div class="mx-auto mt-1 col-md-7">
-            <div class="form-row">
-              <label class="col-md-3 col-form-label">Provision Debit Code:</label>
-              <div class="form-group col-md-4">
-                <input
-                  type="text"
-                  class="form-control"
-                  id="AccountType"
-                  formControlName="DebitCode"
-                  name="AccountType"
-                  />
-                </div>
-                @if (accInfoList.length != 0) {
-                  <div class="form-group col-md-5">
-                    <p>Int.Paid On {{ accInfoList.AccTypeDescription }}</p>
-                  </div>
-                }
-              </div>
-              <div class="form-row">
-                <label class="col-md-3 col-form-label">Provision Credit Code:</label>
-                <div class="form-group col-md-4">
-                  <input
-                    type="text"
-                    class="form-control"
-                    id="AccountType"
-                    formControlName="ProvisionCode"
-                    name=" "
-                    />
-                  </div>
-                  @if (accInfoList.length != 0) {
-                    <div class="form-group col-md-5">
-                      <p>Int.Payable On {{ accInfoList.AccTypeDescription }}</p>
-                    </div>
-                  }
-                </div>
-              </div>
-            </form>
-            @if (ProvisionList.length != 0) {
-              <div
-                class="mx-auto mt-2 col-md-7 set-height"
-                >
-                <!-- <p class="mt-1 bg-dark title">Verify - Auto Instruction Claculation Sheet</p> -->
-                <table id="Data">
-                  <tr>
-                    <th>Member</th>
-                    <th>Name</th>
-                    <th>Account No.</th>
-                    <th>Balance</th>
-                    <th>Cal.Date</th>
-                    <th>Days</th>
-                    <th>Rate</th>
-                    <th>UPTO Last Month</th>
-                    <th>Current Month</th>
-                    <th>During the Year</th>
-                    <th>UPTO Date</th>
-                  </tr>
-                  @for (item of ProvisionList; track item) {
-                    <tr>
-                      <td>{{ item.MemNumber }}</td>
-                      <td>{{ item.MemName }}</td>
-                      <td>{{ item.AccNo }}</td>
-                      <td>{{ item.AccBalance }}</td>
-                      <td>{{ item.CalFromDate }}</td>
-                      <td>{{ item.NoDays }}</td>
-                      <td>{{ item.AccIntRate }}</td>
-                      <td>{{ item.UptoLastMthProvision }}</td>
-                      <td>{{ item.CurrMthProvision }}</td>
-                      <td>{{ item.CalFYProvision }}</td>
-                      <td>{{ item.UptoMthProvision }}</td>
-                    </tr>
-                  }
-                </table>
-              </div>
-            }
-          </app-accounting-wrapper>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    }
+  </form>
+</app-accounting-wrapper>

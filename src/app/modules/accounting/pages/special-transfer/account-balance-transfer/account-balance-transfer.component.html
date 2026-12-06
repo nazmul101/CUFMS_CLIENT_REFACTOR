@@ -1,406 +1,235 @@
 <app-accounting-wrapper>
-  <form [formGroup]="setupForm" novalidate class="form-horizontal cu-page sf cu-ui">
+  <form [formGroup]="setupForm" novalidate class="cu-page sfx cu-ui">
     <div class="sf-top">
       <div>
         <div class="cu-crumb">Special Function &rsaquo; Transfer Function &rsaquo; Account Balance Transfer</div>
         <h1 class="cu-page-title">Account Balance Transfer</h1>
       </div>
     </div>
-    <div class="row">
-      <div class="col-xl-8 col-md-8 mx-auto">
-        <p class="bg-primary text-center text-light bg-secondary title">
-          Account Balance Transfer From
-        </p>
-        <div class="card">
-          <div class="card-body">
-            <div class="form-group row">
-              <label class="col-md-3 col-form-label"
-                >Member No:<span class="text-danger">*</span></label
-                >
-                <div class="form-group col-md-2">
-                  <input
-                    type="text"
-                    class="form-control"
-                    (change)="onFromMemberChange(setupForm.value.FromMemberNo)"
-                    (keydown)="onEnterFromMemberNoHandler($event)"
-                    formControlName="FromMemberNo"
-                    />
-                  </div>
+    <div class="sf-split sf-split--even">
+      <section class="cu-card">
+        <div class="cu-card__head"><b>Account Balance Transfer From</b></div>
+        <div class="cu-card__body cu-form-grid">
+          <div class="cu-field cu-span-5">
+            <label class="cu-label">Member No:<span class="cu-req">*</span></label>
+            <input
+              type="text"
+              class="cu-input cu-mono"
+              (change)="onFromMemberChange(setupForm.value.FromMemberNo)"
+              (keydown)="onEnterFromMemberNoHandler($event)"
+              formControlName="FromMemberNo"
+            />
+          </div>
+          <div class="cu-field cu-span-7">
+            <div class="cu-label">{{ fromMemberDetails.Member?.MemberName }}</div>
+          </div>
+          <div class="cu-field cu-span-12 cu-row-start">
+            <label class="cu-label">A/C Type:<span class="cu-req">*</span></label>
+            <div class="cu-codelist">
+              <input type="text" class="cu-input cu-mono" disabled formControlName="FromAccountTypeCode" />
+              <select
+                id="FromAccountTypeId"
+                formControlName="FromAccountTypeId"
+                class="cu-input cu-select"
+                (change)="onFromTypeChange(setupForm.value.FromAccountTypeId)"
+              >
+                <option value="">-Select-</option>
+                @for (item of fromAccountTypeList; track item) {
+                  <option [value]="item.Id">{{ item.Description }}</option>
+                }
+              </select>
+            </div>
+          </div>
+          <!-- <div class="form-group row">
+          <label class="col-md-3 col-form-label">Account No:</label>
+          <div class="form-group col-md-5">
+            <div class="form-control mt-0 pt-0">
+              {{ fromMemberDetails.AccountNo }}
+            </div>
+          </div>
+        </div> -->
+          <div class="cu-field cu-span-6">
+            <label class="cu-label">Account No:</label>
+            @if (fromMemberDetails?.AccList?.length <= 1) {
+              <input
+                type="text"
+                class="cu-input cu-mono"
+                id="FromAccountNo"
+                formControlName="FromAccountNo"
+                name="FromAccountNo"
+                disabled
+              />
+            }
+            @if (fromMemberDetails?.AccList?.length > 1) {
+              <select formControlName="FromAccountNo" class="cu-input cu-select" (change)="AccountNoChangeHandler($event)">
+                <option value="0">-Select-</option>
+                @for (item of fromMemberDetails.AccList; track item) {
+                  <option [value]="item">{{ item }}</option>
+                }
+              </select>
+            }
+          </div>
+          <div class="cu-field cu-span-6">
+            <label class="cu-label">Balance:</label>
+            <div class="cu-input cu-mono">{{ fromMemberDetails.Balance }}</div>
+          </div>
+          @if (fromMemberDetails.AccHoldBalanceDr > 0) {
+            <div class="cu-field cu-span-6">
+              <label class="cu-label">Hold Balance Dr.:</label>
+              <div class="cu-input cu-mono">{{ fromMemberDetails.AccHoldBalanceDr }}</div>
+            </div>
+          }
+          @if (fromMemberDetails.AccHoldBalanceCr > 0) {
+            <div class="cu-field cu-span-6">
+              <label class="cu-label">Hold Balance Cr.:</label>
+              <div class="cu-input cu-mono">{{ fromMemberDetails.AccHoldBalanceCr }}</div>
+            </div>
+          }
+          @if (fromMemberDetails.LienAmount > 0) {
+            <div class="cu-field cu-span-6">
+              <label class="cu-label">Lien Amount:</label>
+              <div class="cu-input cu-mono">{{ fromMemberDetails.LienAmount }}</div>
+            </div>
+          }
+          @if (fromMemberDetails.LimitAmount > 0) {
+            <div class="cu-field cu-span-6">
+              <label class="cu-label">Limit Balance:</label>
+              <div class="cu-input cu-mono">{{ fromMemberDetails.LimitAmount }}</div>
+            </div>
+          }
+        </div>
+      </section>
 
-                  <div class="col-md-3 ml-3">
-                    {{ fromMemberDetails.Member?.MemberName }}
-                  </div>
-                </div>
-
-                <div class="form-group row">
-                  <label class="col-md-3 col-form-label"
-                    >A/C Type:<span class="text-danger">*</span></label
-                    >
-                    <div class="form-group col-md-2">
-                      <input
-                        type="text"
-                        class="form-control"
-                        disabled
-                        formControlName="FromAccountTypeCode"
-                        />
-                      </div>
-                      <div class="col-md-3">
-                        <select
-                          id="FromAccountTypeId"
-                          formControlName="FromAccountTypeId"
-                          class="form-control pt-0"
-                          (change)="onFromTypeChange(setupForm.value.FromAccountTypeId)"
-                          >
-                          <option value="">-Select-</option>
-                          @for (item of fromAccountTypeList; track item) {
-                            <option
-                              [value]="item.Id"
-                              >
-                              {{ item.Description }}
-                            </option>
-                          }
-                        </select>
-                      </div>
-                    </div>
-
-                    <!-- <div class="form-group row">
-                    <label class="col-md-3 col-form-label">Account No:</label>
-                    <div class="form-group col-md-5">
-                      <div class="form-control mt-0 pt-0">
-                        {{ fromMemberDetails.AccountNo }}
-                      </div>
-                    </div>
-                  </div> -->
-
-                  <div class="form-group row">
-                    <label class="col-md-3 col-form-label">Account No:</label>
-                    @if (fromMemberDetails?.AccList?.length <= 1) {
-                      <div
-                        class="form-group col-md-5"
-                        >
-                        <input
-                          type="text"
-                          class="form-control"
-                          id="FromAccountNo"
-                          formControlName="FromAccountNo"
-                          name="FromAccountNo"
-                          disabled
-                          />
-                        </div>
-                      }
-
-                      @if (fromMemberDetails?.AccList?.length > 1) {
-                        <div
-                          class="form-group col-md-5"
-                          >
-                          <select
-                            formControlName="FromAccountNo"
-                            class="form-control"
-                            (change)="AccountNoChangeHandler($event)"
-                            >
-                            <option value="0">-Select-</option>
-                            @for (item of fromMemberDetails.AccList; track item) {
-                              <option
-                                [value]="item"
-                                >
-                                {{ item }}
-                              </option>
-                            }
-                          </select>
-                        </div>
-                      }
-                    </div>
-
-                    <div class="form-group row">
-                      <label class="col-md-3 col-form-label">Balance:</label>
-                      <div class="form-group col-md-5">
-                        <div class="form-control mt-0 pt-0">
-                          {{ fromMemberDetails.Balance }}
-                        </div>
-                      </div>
-                    </div>
-
-                    @if (fromMemberDetails.AccHoldBalanceDr > 0) {
-                      <div
-                        class="form-group row"
-                        >
-                        <label class="col-md-3 col-form-label">Hold Balance Dr.:</label>
-                        <div class="form-group col-md-5">
-                          <div class="form-control mt-0 pt-0">
-                            {{ fromMemberDetails.AccHoldBalanceDr }}
-                          </div>
-                        </div>
-                      </div>
-                    }
-                    @if (fromMemberDetails.AccHoldBalanceCr > 0) {
-                      <div
-                        class="form-group row"
-                        >
-                        <label class="col-md-3 col-form-label">Hold Balance Cr.:</label>
-                        <div class="form-group col-md-5">
-                          <div class="form-control mt-0 pt-0">
-                            {{ fromMemberDetails.AccHoldBalanceCr }}
-                          </div>
-                        </div>
-                      </div>
-                    }
-                    @if (fromMemberDetails.LienAmount > 0) {
-                      <div
-                        class="form-group row"
-                        >
-                        <label class="col-md-3 col-form-label">Lien Amount:</label>
-                        <div class="form-group col-md-5">
-                          <div class="form-control mt-0 pt-0">
-                            {{ fromMemberDetails.LienAmount }}
-                          </div>
-                        </div>
-                      </div>
-                    }
-
-                    @if (fromMemberDetails.LimitAmount > 0) {
-                      <div
-                        class="form-group row"
-                        >
-                        <label class="col-md-3 col-form-label">Limit Balance:</label>
-                        <div class="form-group col-md-5">
-                          <div class="form-control mt-0 pt-0">
-                            {{ fromMemberDetails.LimitAmount }}
-                          </div>
-                        </div>
-                      </div>
-                    }
-                  </div>
-                </div>
-              </div>
-              <div class="col-xl-8 col-md-8 mx-auto">
-                <p class="bg-primary text-center text-light bg-secondary title">
-                  Account Balance Transfer To
-                </p>
-                <div class="card">
-                  <!-- <div class="card-header bg-primary">
-                  <h6 class="card-title text-white mb-0">
-                    Account Balance Transfer To..............
-                  </h6>
-                </div> -->
-                <div class="card-body">
-                  <div class="form-group row">
-                    <label class="col-md-3 col-form-label"
-                      >Member No:<span class="text-danger">*</span></label
-                      >
-                      <div class="form-group col-md-2">
-                        <input
-                          type="text"
-                          class="form-control"
-                          (change)="onToMemberChange(setupForm.value.ToMemberNo)"
-                          formControlName="ToMemberNo"
-                          id="ToMemberNo"
-                          />
-                        </div>
-                        <div class="col-md-3 mt-0 pt-0">
-                          {{ toMemberDetails.Member?.MemberName }}
-                        </div>
-                      </div>
-
-                      <div class="form-group row">
-                        <label class="col-md-3 col-form-label"
-                          >A/C Type:<span class="text-danger">*</span></label
-                          >
-                          <div class="form-group col-md-2">
-                            <input
-                              type="text"
-                              class="form-control"
-                              disabled
-                              formControlName="ToAccountTypeCode"
-                              />
-                            </div>
-                            <div class="col-md-3">
-                              <select
-                                formControlName="ToAccountTypeId"
-                                id="ToAccountTypeId"
-                                class="form-control pt-0"
-                                (change)="onToTypeChange(setupForm.value.ToAccountTypeId)"
-                                >
-                                <option value="">-Select-</option>
-                                @for (item of toAccountTypeList; track item) {
-                                  <option
-                                    [value]="item.Id"
-                                    >
-                                    {{ item.Description }}
-                                  </option>
-                                }
-                              </select>
-                            </div>
-                          </div>
-
-                          <!-- <div class="form-group row">
-                          <label class="col-md-3 col-form-label">Account No:</label>
-                          <div class="form-group col-md-5">
-                            <div class="form-control mt-0 pt-0">
-                              {{ toMemberDetails.AccountNo }}
-                            </div>
-                          </div>
-                        </div> -->
-
-                        <div class="form-group row">
-                          <label class="col-md-3 col-form-label">Account No:</label>
-                          @if (toMemberDetails?.AccList?.length <= 1) {
-                            <div
-                              class="form-group col-md-5"
-                              >
-                              <input
-                                type="text"
-                                class="form-control"
-                                id="ToAccountNo"
-                                formControlName="ToAccountNo"
-                                name="ToAccountNo"
-                                disabled
-                                />
-                              </div>
-                            }
-
-                            @if (toMemberDetails?.AccList?.length > 1) {
-                              <div
-                                class="form-group col-md-5"
-                                >
-                                <select
-                                  formControlName="ToAccountNo"
-                                  class="form-control"
-                                  (change)="ToAccountNoChangeHandler($event)"
-                                  >
-                                  <option value="0">-Select-</option>
-                                  @for (item of toMemberDetails.AccList; track item) {
-                                    <option
-                                      [value]="item"
-                                      >
-                                      {{ item }}
-                                    </option>
-                                  }
-                                </select>
-                              </div>
-                            }
-                          </div>
-
-                          <div class="form-group row">
-                            <label class="col-md-3 col-form-label">Balance:</label>
-                            <div class="form-group col-md-5">
-                              <div class="form-control mt-0 pt-0">
-                                {{ toMemberDetails.Balance }}
-                              </div>
-                            </div>
-                          </div>
-
-                          <div class="form-group row">
-                            <label class="col-md-3 col-form-label"
-                              >Vch. No.: <span class="text-danger">*</span></label
-                              >
-                              <div class="form-group col-md-5">
-                                <input
-                                  type="text"
-                                  class="form-control"
-                                  formControlName="VoucherNo"
-                                  id="VoucherNo"
-                                  (change)="onVchNoChange()"
-                                  />
-                                </div>
-                              </div>
-
-                              @if (toMemberDetails.ShowLoanPanel) {
-                                <div class="form-group row">
-                                  <label class="col-md-3 col-form-label">Interest Amount:</label>
-                                  <div class="form-group col-md-5">
-                                    <input
-                                      appOnlyNumber
-                                      type="text"
-                                      class="form-control"
-                  (change)="
-                    calculateTransAmount(
-                      setupForm.value.InterestAmount,
-                      setupForm.value.PrincipleAmount
-                    )
-                  "
-                                      formControlName="InterestAmount"
-                                      />
-                                    </div>
-                                  </div>
-                                }
-
-                                @if (toMemberDetails.ShowLoanPanel) {
-                                  <div class="form-group row">
-                                    <label class="col-md-3 col-form-label">Principal Amount :</label>
-                                    <div class="form-group col-md-5">
-                                      <input
-                                        appOnlyNumber
-                                        type="text"
-                                        class="form-control"
-                  (change)="
-                    calculateTransAmount(
-                      setupForm.value.InterestAmount,
-                      setupForm.value.PrincipleAmount
-                    )
-                  "
-                                        formControlName="PrincipleAmount"
-                                        />
-                                      </div>
-                                    </div>
-                                  }
-
-                                  <div class="form-group row">
-                                    <label class="col-md-3 col-form-label"
-                                      >Transaction Amount :<span class="text-danger">*</span></label
-                                      >
-                                      <div class="form-group col-md-5">
-                                        <input
-                                          appOnlyNumber
-                                          type="text"
-                                          class="form-control"
-                                          formControlName="TransactionAmount"
-                                          id="TransactionAmount"
-                                          (keydown)="onEnterTransactionAmountHandler($event)"
-                                          />
-                                        </div>
-                                      </div>
-
-                                      <div class="form-group row">
-                                        <label class="col-md-3 col-form-label"
-                                          >From Description :<span class="text-danger">*</span></label
-                                          >
-                                          <div class="form-group col-md-5">
-                                            <input
-                                              type="text"
-                                              class="form-control"
-                                              formControlName="FromDescription"
-                                              id="FromDescription"
-                                              (keydown)="onEnterFromDescriptionHandler($event)"
-                                              />
-                                            </div>
-                                          </div>
-
-                                          <div class="form-group row">
-                                            <label class="col-md-3 col-form-label"
-                                              >To Description :<span class="text-danger">*</span></label
-                                              >
-                                              <div class="form-group col-md-5">
-                                                <input
-                                                  type="text"
-                                                  class="form-control"
-                                                  formControlName="ToDescription"
-                                                  id="ToDescription"
-                                                  />
-                                                </div>
-                                              </div>
-
-                                              <div class="col-md-6 mx-auto">
-                                                <button
-                                                  type="button"
-                                                  (click)="onSubmit()"
-                                                  class="btn btn-success sf-primary"
-                                                  >
-                                                  Transfer
-                                                </button>
-                                              </div>
-                                            </div>
-                                          </div>
-                                        </div>
-                                      </div>
-                                    </form>
-                                  </app-accounting-wrapper>
+      <section class="cu-card">
+        <div class="cu-card__head"><b>Account Balance Transfer To</b></div>
+        <div class="cu-card__body cu-form-grid">
+          <div class="cu-field cu-span-5">
+            <label class="cu-label">Member No:<span class="cu-req">*</span></label>
+            <input
+              type="text"
+              class="cu-input cu-mono"
+              (change)="onToMemberChange(setupForm.value.ToMemberNo)"
+              formControlName="ToMemberNo"
+              id="ToMemberNo"
+            />
+          </div>
+          <div class="cu-field cu-span-7">
+            <div class="cu-label">{{ toMemberDetails.Member?.MemberName }}</div>
+          </div>
+          <div class="cu-field cu-span-12 cu-row-start">
+            <label class="cu-label">A/C Type:<span class="cu-req">*</span></label>
+            <div class="cu-codelist">
+              <input type="text" class="cu-input cu-mono" disabled formControlName="ToAccountTypeCode" />
+              <select
+                formControlName="ToAccountTypeId"
+                id="ToAccountTypeId"
+                class="cu-input cu-select"
+                (change)="onToTypeChange(setupForm.value.ToAccountTypeId)"
+              >
+                <option value="">-Select-</option>
+                @for (item of toAccountTypeList; track item) {
+                  <option [value]="item.Id">{{ item.Description }}</option>
+                }
+              </select>
+            </div>
+          </div>
+          <!-- <div class="form-group row">
+          <label class="col-md-3 col-form-label">Account No:</label>
+          <div class="form-group col-md-5">
+            <div class="form-control mt-0 pt-0">
+              {{ toMemberDetails.AccountNo }}
+            </div>
+          </div>
+        </div> -->
+          <div class="cu-field cu-span-6">
+            <label class="cu-label">Account No:</label>
+            @if (toMemberDetails?.AccList?.length <= 1) {
+              <input
+                type="text"
+                class="cu-input cu-mono"
+                id="ToAccountNo"
+                formControlName="ToAccountNo"
+                name="ToAccountNo"
+                disabled
+              />
+            }
+            @if (toMemberDetails?.AccList?.length > 1) {
+              <select formControlName="ToAccountNo" class="cu-input cu-select" (change)="ToAccountNoChangeHandler($event)">
+                <option value="0">-Select-</option>
+                @for (item of toMemberDetails.AccList; track item) {
+                  <option [value]="item">{{ item }}</option>
+                }
+              </select>
+            }
+          </div>
+          <div class="cu-field cu-span-6">
+            <label class="cu-label">Balance:</label>
+            <div class="cu-input cu-mono">{{ toMemberDetails.Balance }}</div>
+          </div>
+          <div class="cu-field cu-span-6">
+            <label class="cu-label">Vch. No.: <span class="cu-req">*</span></label>
+            <input
+              type="text"
+              class="cu-input cu-mono"
+              formControlName="VoucherNo"
+              id="VoucherNo"
+              (change)="onVchNoChange()"
+            />
+          </div>
+          @if (toMemberDetails.ShowLoanPanel) {
+            <div class="cu-field cu-span-6 cu-row-start">
+              <label class="cu-label">Interest Amount:</label>
+              <input
+                appOnlyNumber
+                type="text"
+                class="cu-input cu-mono"
+                (change)="calculateTransAmount(setupForm.value.InterestAmount, setupForm.value.PrincipleAmount)"
+                formControlName="InterestAmount"
+              />
+            </div>
+          }
+          @if (toMemberDetails.ShowLoanPanel) {
+            <div class="cu-field cu-span-6">
+              <label class="cu-label">Principal Amount :</label>
+              <input
+                appOnlyNumber
+                type="text"
+                class="cu-input cu-mono"
+                (change)="calculateTransAmount(setupForm.value.InterestAmount, setupForm.value.PrincipleAmount)"
+                formControlName="PrincipleAmount"
+              />
+            </div>
+          }
+          <div class="cu-field cu-span-6 cu-row-start">
+            <label class="cu-label">Transaction Amount :<span class="cu-req">*</span></label>
+            <input
+              appOnlyNumber
+              type="text"
+              class="cu-input cu-mono"
+              formControlName="TransactionAmount"
+              id="TransactionAmount"
+              (keydown)="onEnterTransactionAmountHandler($event)"
+            />
+          </div>
+          <div class="cu-field cu-span-12 cu-row-start">
+            <label class="cu-label">From Description :<span class="cu-req">*</span></label>
+            <input
+              type="text"
+              class="cu-input"
+              formControlName="FromDescription"
+              id="FromDescription"
+              (keydown)="onEnterFromDescriptionHandler($event)"
+            />
+          </div>
+          <div class="cu-field cu-span-12">
+            <label class="cu-label">To Description :<span class="cu-req">*</span></label>
+            <input type="text" class="cu-input" formControlName="ToDescription" id="ToDescription" />
+          </div>
+        </div>
+        <div class="sf-bar">
+          <button type="button" (click)="onSubmit()" class="cu-btn cu-btn--primary">Transfer</button>
+        </div>
+      </section>
+    </div>
+  </form>
+</app-accounting-wrapper>

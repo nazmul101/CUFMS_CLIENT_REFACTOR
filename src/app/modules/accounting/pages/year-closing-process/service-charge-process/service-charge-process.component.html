@@ -1,188 +1,92 @@
 <app-accounting-wrapper>
-  <form [formGroup]="setupForm" novalidate class="form-horizontal cu-page sf cu-ui">
+  <form [formGroup]="setupForm" novalidate class="form-horizontal cu-page sfx cu-ui">
     <div class="sf-top">
       <div>
         <div class="cu-crumb">Special Function &rsaquo; Year Closing Process &rsaquo; Service Charge Process</div>
-        <h1 class="cu-page-title">Service Charge Process</h1>
+        <h1 class="cu-page-title">Service Charge</h1>
       </div>
     </div>
-    <div class="row">
-      <div class="col-xl-8 col-md-8">
-        <p class="bg-primary text-center text-light bg-secondary title">
-          Service Charge
-        </p>
-        <div class="card">
-          <div class="card-body">
-            <div class="form-group row">
-              <label class="col-md-3 col-form-label">A/C Type:</label>
-              <div class="form-group col-md-2">
-                <input
-                  type="text"
-                  class="form-control"
-                  disabled
-                  formControlName="AccountTypeCode"
-                  />
-                </div>
-                <div class="col-md-5">
-                  <select
-                    formControlName="AccountTypeId"
-                    class="form-control pt-0"
-                    (change)="onTypeChange(setupForm.value.AccountTypeId)"
-                    >
-                    <option value="">-Select-</option>
-                    <option value="0">SMS Service Charge</option>
-                    @for (item of accountTypeList; track item) {
-                      <option
-                        [value]="item.Id"
-                        >
-                        {{ item.Description }}
-                      </option>
-                    }
-                  </select>
-                </div>
-              </div>
 
-              <div class="form-group row">
-                <label class="col-md-3 col-form-label"
-                  >Service Charge Amount:</label
-                  >
-                  <div class="form-group col-md-2">
-                    <div class="mt-0 pt-0 form-control">
-                      {{ interestDetailsData.PrmAccProcFees }}
-                    </div>
-                  </div>
-                </div>
+    <section class="cu-card">
+      <div class="cu-card__head"><b>Select</b><span class="sf-sub">A/C Type, then Calculation</span></div>
+      <div class="cu-card__body cu-form-grid">
+        <div class="cu-field cu-span-6">
+          <label class="cu-label">A/C Type:</label>
+          <div class="cu-codelist">
+            <input type="text" class="cu-input cu-mono" disabled formControlName="AccountTypeCode" />
+            <select formControlName="AccountTypeId" class="cu-input cu-select" (change)="onTypeChange(setupForm.value.AccountTypeId)">
+              <option value="">-Select-</option>
+              <option value="0">SMS Service Charge</option>
+              @for (item of accountTypeList; track item) {
+                <option [value]="item.Id">{{ item.Description }}</option>
+              }
+            </select>
+          </div>
+        </div>
+      </div>
+    </section>
 
-                <div class="form-group row">
-                  <label class="col-md-3 col-form-label">GL Debit Code:</label>
-                  <div class="form-group col-md-2">
-                    <div class="mt-0 pt-0 form-control">
-                      {{ interestDetailsData.SCGlDebitCode }}
-                    </div>
-                  </div>
-                  <div class="form-group col-md-5">
-                    <div class="mt-0 pt-0 form-control">
-                      {{ interestDetailsData.SCGlDebitCodeDesc }}
-                    </div>
-                  </div>
-                </div>
+    <div class="sf-split">
+      <section class="cu-card">
+        <div class="cu-card__head"><b>Calculation Status</b></div>
+        <table class="cu-table">
+          <thead>
+            <tr>
+              <th>Branch</th>
+              <th>Cal Status</th>
+              <th>Date</th>
+              <th>IntPostFlag</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (n of calculationStatusList; track n) {
+              <tr>
+                <td class="cu-mono">{{ n.BranchNo }}</td>
+                <td>{{ n.CalStatus }}</td>
+                <td>{{ n.CalculationDate }}</td>
+                <td>{{ n.IntPostFlag }}</td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </section>
 
-                <div class="form-group row">
-                  <label class="col-md-3 col-form-label">GL Credit Code:</label>
-                  <div class="form-group col-md-2">
-                    <div class="mt-0 pt-0 form-control">
-                      {{ interestDetailsData.SCGlCreditCode }}
-                    </div>
-                  </div>
-                  <div class="form-group col-md-5">
-                    <div class="mt-0 pt-0 form-control">
-                      {{ interestDetailsData.SCGlCreditCodeDesc }}
-                    </div>
-                  </div>
-                </div>
-
-                <div class="form-group row">
-                  <label class="col-md-3 col-form-label">Input Voucher No.:</label>
-                  <div class="form-group col-md-7">
-                    <input
-                      maxlength="10"
-                      type="text"
-                      formControlName="VoucherNo"
-                      class="form-control mt-0 pt-0"
-                      />
-                    </div>
-                  </div>
-
-                  <!-- <div class="form-group row">
-                  <label class="col-md-3 col-form-label">GL Debit Code:</label>
-                  <div class="form-group col-md-2">
-                    <div class="mt-0 pt-0">
-                      {{ interestDetailsData.SCGlDebitCode }}
-                    </div>
-                  </div>
-                  <div class="form-group col-md-6">
-                    <div class="mt-0 pt-0">
-                      {{ interestDetailsData.SCGlDebitCodeDesc }}
-                    </div>
-                  </div>
-                </div>
-
-                <div class="form-group row">
-                  <label class="col-md-3 col-form-label">GL Credit Code:</label>
-                  <div class="form-group col-md-2">
-                    <div class="mt-0 pt-0">
-                      {{ interestDetailsData.SCGlCreditCode }}
-                    </div>
-                  </div>
-                  <div class="form-group col-md-6">
-                    <div class="mt-0 pt-0">
-                      {{ interestDetailsData.SCGlCreditCodeDesc }}
-                    </div>
-                  </div>
-                </div>
-
-                <div class="form-group row">
-                  <label class="col-md-3 col-form-label">Input Voucher No.:</label>
-                  <div class="form-group col-md-7">
-                    <input
-                      maxlength="10"
-                      type="text"
-                      formControlName="VoucherNo"
-                      class="form-control mt-0 pt-0"
-                      />
-                    </div>
-                  </div> -->
-                </div>
-              </div>
-            </div>
-            <div class="col-xl-4 col-md-4">
-              <table id="Data">
-                <tr>
-                  <th>Branch</th>
-                  <th>Cal Status</th>
-                  <th>Date</th>
-                  <th>IntPostFlag</th>
-                </tr>
-                @for (n of calculationStatusList; track n) {
-                  <tr>
-                    <td>{{ n.BranchNo }}</td>
-                    <td>{{ n.CalStatus }}</td>
-                    <td>{{ n.CalculationDate }}</td>
-                    <td>{{ n.IntPostFlag }}</td>
-                  </tr>
-                }
-              </table>
+      <section class="cu-card">
+        <div class="cu-card__head"><b>Service Charge</b></div>
+        <div class="cu-card__body">
+          <div class="sf-kv sf-kv--2">
+            <div>
+              <label class="cu-label">Service Charge Amount:</label><b>{{ interestDetailsData.PrmAccProcFees }}</b>
             </div>
           </div>
-
-          <div class="buttons mt-2">
-            <button type="button" (click)="onCalculation()" class="btn btn-success">
-              Calculation
-            </button>
-            <button
-              type="button"
-              (click)="getReportToken()"
-              class="btn btn-info"
-              style="margin-left: 20px"
-              >
-              View
-            </button>
-            <button
-              type="button"
-              (click)="onPost()"
-              class="btn btn-info sf-primary"
-              style="margin-left: 20px"
-              >
-              Post
-            </button>
-            <button
-              type="button"
-              (click)="onReversePost()"
-              class="btn btn-danger sf-danger"
-              style="margin-left: 20px"
-              >
-              Post - Reverse
-            </button>
+          <div class="sf-kv sf-kv--2 sf-kv--sep">
+            <div>
+              <label class="cu-label">GL Debit Code:</label><b>{{ interestDetailsData.SCGlDebitCode }}</b>
+              <span>{{ interestDetailsData.SCGlDebitCodeDesc }}</span>
+            </div>
+            <div>
+              <label class="cu-label">GL Credit Code:</label><b>{{ interestDetailsData.SCGlCreditCode }}</b>
+              <span>{{ interestDetailsData.SCGlCreditCodeDesc }}</span>
+            </div>
           </div>
-        </form>
-      </app-accounting-wrapper>
+        </div>
+      </section>
+    </div>
+
+    <section class="cu-card">
+      <div class="cu-card__body cu-form-grid">
+        <div class="cu-field cu-span-4">
+          <label class="cu-label">Input Voucher No.:</label>
+          <input maxlength="10" type="text" formControlName="VoucherNo" class="cu-input cu-mono" />
+        </div>
+      </div>
+      <div class="sf-bar">
+        <button type="button" (click)="onCalculation()" class="cu-btn">Calculation</button>
+        <button type="button" (click)="getReportToken()" class="cu-btn">View</button>
+        <span class="sf-sp"></span>
+        <button type="button" (click)="onPost()" class="cu-btn cu-btn--primary">Post</button>
+        <button type="button" (click)="onReversePost()" class="cu-btn cu-btn--danger">Post - Reverse</button>
+      </div>
+    </section>
+  </form>
+</app-accounting-wrapper>

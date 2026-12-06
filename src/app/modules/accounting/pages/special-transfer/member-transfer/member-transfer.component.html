@@ -1,36 +1,34 @@
 <app-accounting-wrapper>
-  <form [formGroup]="memberTransferForm" class="cu-page sf cu-ui">
+  <form [formGroup]="memberTransferForm" class="cu-page sfx cu-ui">
     <div class="sf-top">
       <div>
         <div class="cu-crumb">Special Function &rsaquo; Transfer Function &rsaquo; Member Transfer</div>
-        <h1 class="cu-page-title">Member Transfer</h1>
+        <h1 class="cu-page-title">Transfer Member No.</h1>
       </div>
     </div>
-    <div class="mx-auto border col-md-7">
-      <p class="bg-dark title">Transfer Member No.</p>
-      <div class="form-row  mx-auto">
-        <label class="col-md-2">Member No:<span class="text-danger">*</span></label>
-        <div class="form-group col-md-6">
-          <input
-            type="text"
-            formControlName="MemberNo"
-            class="form-control"
-            />
-          </div>
-          <div class="form-group col-md-3">
-            <button class="btn btn-success" (click)="btnSearchClick()">Search</button>
-          </div>
+
+    <section class="cu-card">
+      <div class="cu-card__head"><b>Member</b><span class="sf-sub">Search the member, then Transfer</span></div>
+      <div class="cu-card__body cu-form-grid">
+        <div class="cu-field cu-span-4">
+          <label class="cu-label">Member No:<span class="cu-req">*</span></label>
+          <input type="text" formControlName="MemberNo" class="cu-input cu-mono" />
+        </div>
+        <div class="cu-field-btn cu-span-3">
+          <button class="cu-btn" (click)="btnSearchClick()">Search</button>
         </div>
         @if (btnProcess) {
-          <div class="form-row ml-0 mt-2 mx-auto">
-            <label class="col-md-8">{{ transferMode }}</label>
-          </div>
-        }
-        @if (btnProcess) {
-          <div class="form-row ml-0 mt-2 mx-auto">
-            <button class="btn btn-info sf-primary" (click)="btnTransferClick()">Transfer</button>
+          <div class="cu-field cu-span-12">
+            <label class="cu-label">{{ transferMode }}</label>
           </div>
         }
       </div>
-    </form>
-  </app-accounting-wrapper>
+      @if (btnProcess) {
+        <div class="sf-bar">
+          <span class="sf-sp"></span>
+          <button class="cu-btn cu-btn--primary" (click)="btnTransferClick()">Transfer</button>
+        </div>
+      }
+    </section>
+  </form>
+</app-accounting-wrapper>

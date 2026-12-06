@@ -35,27 +35,29 @@ const snapshotFn = () => {
     const s = getComputedStyle(el as HTMLElement);
     return r.width > 0 && r.height > 0 && s.visibility !== 'hidden';
   };
-  const out: string[] = [];
+  const labels: string[] = [], controls: string[] = [], buttons: string[] = [], ths: string[] = [];
   document.querySelectorAll('label, input, select, textarea, button, th, h1, h2, h3, h4, h5, h6, [role=tab]').forEach((el) => {
     if (el.closest(skip) || !vis(el)) return;
     const tag = el.tagName.toLowerCase();
     const t = (el.textContent || '').trim().replace(/\s+/g, ' ');
     if (/^h\d$/.test(tag)) return; // headings move into a new title row
-    if (tag === 'label') out.push(`label: ${t}`);
-    else if (tag === 'th') out.push(`th: ${t}`);
+    if (tag === 'label') {
+      if (t) labels.push(`label: ${t}`); // empty labels carry no text
+    } else if (tag === 'th') ths.push(`th: ${t}`);
     else if (tag === 'button' || (tag === 'input' && ['button', 'submit'].includes((el as HTMLInputElement).type)))
-      out.push(`button: ${t || (el as HTMLInputElement).value}`);
+      buttons.push(`button: ${t || (el as HTMLInputElement).value}`);
     else if (tag === 'select') {
       const o = Array.from((el as HTMLSelectElement).options).length;
-      out.push(`select: ${el.getAttribute('formcontrolname') || el.id || el.getAttribute('name')} ro=${(el as HTMLSelectElement).disabled} opts=${o > 0}`);
+      controls.push(`select: ${el.getAttribute('formcontrolname') || el.id || el.getAttribute('name')} ro=${(el as HTMLSelectElement).disabled} opts=${o > 0}`);
     } else {
       const i = el as HTMLInputElement;
-      out.push(
+      controls.push(
         `${tag}[${i.type || ''}]: ${el.getAttribute('formcontrolname') || el.id || el.getAttribute('name')} readonly=${i.readOnly} disabled=${i.disabled}`
       );
     }
   });
-  return out;
+  // each kind is compared in its own DOM order (cards/tables may move relative to fields in the new layout)
+  return [...labels, '--', ...controls, '--', ...buttons, '--', ...ths];
 };
 
 test('Special Function pages keep the same fields and Enter order', async ({ page }) => {

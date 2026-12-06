@@ -1,35 +1,41 @@
 <app-accounting-wrapper>
-
-  <form [formGroup]="timeAllowenceForm" class="cu-page sf cu-ui">
+  <form [formGroup]="timeAllowenceForm" class="cu-page sfx cu-ui">
     <div class="sf-top">
       <div>
         <div class="cu-crumb">Special Function &rsaquo; Loan Special Function &rsaquo; Loan Time Allowance [TA]</div>
         <h1 class="cu-page-title">Loan Time Allowance [TA]</h1>
       </div>
     </div>
-    <div class="mx-auto border col-md-8">
-      <p class="mt-1 bg-dark title">
-      Time Allotment</p>
-      <div class="form-row ml-0 mt-2 mx-auto">
-        <span class="col-md-2"></span>
-        <label class="col-md-2 ml-3 pl-5 pr-0">Member No:<span class="text-danger">*</span></label>
-        <div class="form-group ml-3 pl-3 col-md-3 mt-0 pt-0">
-          <input type="text" formControlName="MemberNo"  class="form-control mt-0 pt-0" id="TrnCode" (change)="memberNoChange()"
-            name="TrnCode">
-          </div>
-          <div class="form-group col-md-4">
-            <label > {{memberName}} </label>
-          </div>
+    <section class="cu-card">
+      <div class="cu-card__head"><b>Time Allotment</b></div>
+      <div class="cu-card__body cu-form-grid">
+        <div class="cu-field cu-span-4">
+          <label class="cu-label">Member No:<span class="cu-req">*</span></label>
+          <input
+            type="text"
+            formControlName="MemberNo"
+            class="cu-input cu-mono"
+            id="TrnCode"
+            (change)="memberNoChange()"
+            name="TrnCode"
+          />
         </div>
-        <div class="buttons col-md-3 mt-3 mx-auto mb-2">
-          <!-- (click)="submitData()" -->
-          <button type="button" class="btn btn_1 sf-primary" (click)="submitButtonClick()">Submit</button>
-          <!-- <button type="button"  class="btn ml-5">Exit</button> -->
+        <div class="cu-field cu-span-8">
+          <label class="cu-label"> {{memberName}} </label>
         </div>
       </div>
-      <div class="mx-auto mt-2 border col-md-11 main-container">
-        <div class="mx-auto mt-0 col-md-12 m-0 p-0">
-          <table id="Data" class="col-md-12 mx-auto mt-0">
+      <div class="sf-bar">
+        <!-- (click)="submitData()" -->
+        <button type="button" class="cu-btn cu-btn--primary" (click)="submitButtonClick()">Submit</button>
+        <!-- <button type="button"  class="btn ml-5">Exit</button> -->
+      </div>
+    </section>
+
+    <section class="cu-card">
+      <div class="cu-card__head"><b>Loan Accounts</b></div>
+      <div class="sf-scroll">
+        <table id="Data" class="cu-table">
+          <thead>
             @if (showListData.length>0) {
               <tr>
                 <th>Select</th>
@@ -41,176 +47,162 @@
                 <th>ID</th>
               </tr>
             }
+          </thead>
+          <tbody>
             @for (item of showListData; track item) {
               <tr>
-                <td class="text-center">
-                  <button class="btn-verify" (click)="accountInfoGet(item.AccNo)">Select</button>
+                <td>
+                  <button class="cu-btn" (click)="accountInfoGet(item.AccNo)">Select</button>
                 </td>
-                <td class="text-center">{{item.AccTypeDescription}}</td>
-                <td class="text-center">{{item.AccNo}}</td>
-                <td class="text-center">{{item.AccBalance}}</td>
-                <td class="text-center">{{item.MemNo}}</td>
-                <td class="text-center">{{item.AccType}}</td>
-                <td class="text-center">{{item.Id}}</td>
+                <td>{{item.AccTypeDescription}}</td>
+                <td>{{item.AccNo}}</td>
+                <td class="cu-num">{{item.AccBalance}}</td>
+                <td>{{item.MemNo}}</td>
+                <td>{{item.AccType}}</td>
+                <td>{{item.Id}}</td>
               </tr>
             }
             @if (showListData.length==0) {
               <tr>
-                <td class="text-center">
-                  No loan account found for this member.
-                </td>
+                <td>No loan account found for this member.</td>
               </tr>
             }
-          </table>
+          </tbody>
+        </table>
+      </div>
+    </section>
 
+    <section class="cu-card">
+      <div class="cu-card__head"><b>Time Allowance Details</b></div>
+      <div class="cu-card__body cu-form-grid">
+        <div class="cu-field cu-span-4">
+          <div class="cu-label">Loan Disburse Date:</div>
+          <input type="text" formControlName="LoanDisburseDate" readonly class="cu-input cu-mono" />
         </div>
-        <table id="Data" class="mt-2">
-          <tr>
-            <td>Loan Disburse Date:</td>
-            <td>
-              <input type="text" formControlName="LoanDisburseDate" readonly class="form-control mt-0 pt-0">
-            </td>
-            <td>Actual No. of Installment:</td>
-            <td>
-              <input type="text" formControlName="ActualNoOfInstallment" readonly class="form-control mt-0 pt-0">
-            </td>
-            <td>Due Principal Amount:</td>
-            <td>
-              <input type="text" formControlName="DuePricAmt" readonly class="form-control mt-0 pt-0">
-            </td>
-          </tr>
-          <tr>
-            <td>Loan Expire Date:</td>
-            <td>
-              <input type="text" formControlName="LoanExpireDate" readonly class="form-control mt-0 pt-0">
-            </td>
-            <td>Installment Amount:</td>
-            <td>
-              <input type="text" formControlName="InstallmentAmt" readonly class="form-control mt-0 pt-0">
-            </td>
-            <td>Due Interest Amount:</td>
-            <td>
-              <input type="text" formControlName="DueInterestAmt" readonly class="form-control mt-0 pt-0">
-            </td>
-          </tr>
-          <tr>
-            <td>Current Balance:</td>
-            <td>
-              <input type="text" formControlName="CurrentBalance" readonly class="form-control mt-0 pt-0">
-            </td>
-            <td>Last Installment Amount:</td>
-            <td>
-              <input type="text" formControlName="LastInstallmentAmt" readonly  class="form-control mt-0 pt-0">
-            </td>
-            <td>Remaining No. of Installment:</td>
-            <td>
-              <input type="text" formControlName="RemNoOfInstallment" readonly class="form-control mt-0 pt-0">
-            </td>
-          </tr>
-          <tr>
-            <td>Monthly Interest Paid?</td>
-            <td>
-              <input type="radio"  value="1" name="MonthlyInterestPaid" Checked="true" formControlName="MonthlyInterestPaid" >
-              <label class="ml-2">Yes</label>
-            </td>
-            <td>
-              <input type="radio" value="0" name="MonthlyInterestPaid" formControlName="MonthlyInterestPaid" >
-              <label class="ml-2">No</label><br>
-            </td>
-            <td></td>
-            <td></td>
-            <td></td>
-          </tr>
-          <tr>
-            <td>From:</td>
-            <td>
-              <input type="text" formControlName="FromDate" readonly class="form-control mt-0 pt-0">
-            </td>
-            <td>Till:</td>
-            <td>
-              <input
-                id="dateFormat"
-                type="text"
-                placeholder="DD/MM/YYYY"
-                class="form-control"
-                bsDatepicker
-                formControlName="TillDate"
-                [bsConfig]="{ dateInputFormat: 'DD/MM/YYYY' }"
-                autocomplete="off"
-                (ngModelChange)="tillDateChange()"
-                />
-              </td>
-              <td>Time Allowance Period:</td>
-              <td>
-                <input type="text" formControlName="TimeAllowancePeriod" readonly class="form-control mt-0 pt-0">
-              </td>
-            </tr>
-            <tr>
-              <td>New No. of Installment:</td>
-              <td>
-                <input type="text" formControlName="NewNoOfInstallment" readonly class="form-control mt-0 pt-0">
-              </td>
-              <td>New Installment Amount:</td>
-              <td>
-                <input type="text" formControlName="NewInstallmentAmount" readonly class="form-control mt-0 pt-0">
-              </td>
-              <td>Loan Calculation Method:</td>
-              <td>
-                <select formControlName="LoanCalMethod" disabled class="form-control  mt-0 pt-0">
-                  <option value="0" class="mt-0 pt-0">-Select-</option>
-                  @for (item of loanCalMethodList; track item) {
-                    <option [value]="item.Id"  class="mt-0 pt-0"> {{item.Description}}
-                    </option>
-                  }
-                </select>
-              </td>
-            </tr>
-            <tr>
-              <td>Interest Rate:</td>
-              <td>
-                <input type="text" formControlName="InterestRate" readonly class="form-control mt-0 pt-0">
-              </td>
-              <td>New Last Installment Amount:</td>
-              <td>
-                <input type="text" formControlName="NewLastInstallmentAmount" readonly class="form-control mt-0 pt-0">
-              </td>
-              <td></td>
-              <td></td>
-            </tr>
-
-          </table>
-          <div class="buttons col-md-4 mt-3 mx-auto">
-            <!-- (click)="submitData()" -->
-            <button type="button" class="btn btn_1 ml-5 sf-primary" (click)="updateData()">Update</button>
-            <button type="button" class="btn ml-5">Return Schedule</button>
+        <div class="cu-field cu-span-4">
+          <div class="cu-label">Actual No. of Installment:</div>
+          <input type="text" formControlName="ActualNoOfInstallment" readonly class="cu-input cu-mono" />
+        </div>
+        <div class="cu-field cu-span-4">
+          <div class="cu-label">Due Principal Amount:</div>
+          <input type="text" formControlName="DuePricAmt" readonly class="cu-input cu-mono" />
+        </div>
+        <div class="cu-field cu-span-4">
+          <div class="cu-label">Loan Expire Date:</div>
+          <input type="text" formControlName="LoanExpireDate" readonly class="cu-input cu-mono" />
+        </div>
+        <div class="cu-field cu-span-4">
+          <div class="cu-label">Installment Amount:</div>
+          <input type="text" formControlName="InstallmentAmt" readonly class="cu-input cu-mono" />
+        </div>
+        <div class="cu-field cu-span-4">
+          <div class="cu-label">Due Interest Amount:</div>
+          <input type="text" formControlName="DueInterestAmt" readonly class="cu-input cu-mono" />
+        </div>
+        <div class="cu-field cu-span-4">
+          <div class="cu-label">Current Balance:</div>
+          <input type="text" formControlName="CurrentBalance" readonly class="cu-input cu-mono" />
+        </div>
+        <div class="cu-field cu-span-4">
+          <div class="cu-label">Last Installment Amount:</div>
+          <input type="text" formControlName="LastInstallmentAmt" readonly class="cu-input cu-mono" />
+        </div>
+        <div class="cu-field cu-span-4">
+          <div class="cu-label">Remaining No. of Installment:</div>
+          <input type="text" formControlName="RemNoOfInstallment" readonly class="cu-input cu-mono" />
+        </div>
+        <div class="cu-field cu-span-12">
+          <div class="cu-label">Monthly Interest Paid?</div>
+          <div class="sf-bar">
+            <input type="radio"  value="1" name="MonthlyInterestPaid" Checked="true" formControlName="MonthlyInterestPaid" >
+            <label>Yes</label>
+            <input type="radio" value="0" name="MonthlyInterestPaid" formControlName="MonthlyInterestPaid" >
+            <label>No</label>
           </div>
+        </div>
+        <div class="cu-field cu-span-4">
+          <div class="cu-label">From:</div>
+          <input type="text" formControlName="FromDate" readonly class="cu-input cu-mono" />
+        </div>
+        <div class="cu-field cu-span-4">
+          <div class="cu-label">Till:</div>
+          <input
+            id="dateFormat"
+            type="text"
+            placeholder="DD/MM/YYYY"
+            class="cu-input"
+            bsDatepicker
+            formControlName="TillDate"
+            [bsConfig]="{ dateInputFormat: 'DD/MM/YYYY' }"
+            autocomplete="off"
+            (ngModelChange)="tillDateChange()"
+          />
+        </div>
+        <div class="cu-field cu-span-4">
+          <div class="cu-label">Time Allowance Period:</div>
+          <input type="text" formControlName="TimeAllowancePeriod" readonly class="cu-input cu-mono" />
+        </div>
+        <div class="cu-field cu-span-4">
+          <div class="cu-label">New No. of Installment:</div>
+          <input type="text" formControlName="NewNoOfInstallment" readonly class="cu-input cu-mono" />
+        </div>
+        <div class="cu-field cu-span-4">
+          <div class="cu-label">New Installment Amount:</div>
+          <input type="text" formControlName="NewInstallmentAmount" readonly class="cu-input cu-mono" />
+        </div>
+        <div class="cu-field cu-span-4">
+          <div class="cu-label">Loan Calculation Method:</div>
+          <select formControlName="LoanCalMethod" disabled class="cu-input cu-select">
+            <option value="0">-Select-</option>
+            @for (item of loanCalMethodList; track item) {
+              <option [value]="item.Id"> {{item.Description}} </option>
+            }
+          </select>
+        </div>
+        <div class="cu-field cu-span-4">
+          <div class="cu-label">Interest Rate:</div>
+          <input type="text" formControlName="InterestRate" readonly class="cu-input cu-mono" />
+        </div>
+        <div class="cu-field cu-span-4">
+          <div class="cu-label">New Last Installment Amount:</div>
+          <input type="text" formControlName="NewLastInstallmentAmount" readonly class="cu-input cu-mono" />
+        </div>
+      </div>
+      <div class="sf-bar">
+        <!-- (click)="submitData()" -->
+        <button type="button" class="cu-btn cu-btn--primary" (click)="updateData()">Update</button>
+        <button type="button" class="cu-btn">Return Schedule</button>
+      </div>
+    </section>
 
-          <div class="mx-auto mt-5 col-md-12 m-0 p-0">
-            <table id="Data" class="col-md-12 mx-auto mt-0">
+    <section class="cu-card">
+      <div class="cu-card__head"><b>Previous Time Allowance</b></div>
+      <div class="sf-scroll">
+        <table id="Data" class="cu-table">
+          <thead>
+            <tr>
+              <th>Srl#</th>
+              <th>From Date</th>
+              <th>To Date</th>
+              <th>No. of Month</th>
+              <th>No. of Installment</th>
+              <th>Installment Amount</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (item of prevTimeAllowenceList; track item; let i = $index) {
               <tr>
-                <th>Srl#</th>
-                <th>From Date</th>
-                <th>To Date</th>
-                <th>No. of Month</th>
-                <th>No. of Installment</th>
-                <th>Installment Amount</th>
+                <td>{{i + 1}}</td>
+                <td>{{item.FromDate}}</td>
+                <td>{{item.ToDate}}</td>
+                <td class="cu-num">{{item.NoOfMonth}}</td>
+                <td class="cu-num">{{item.NoOfInstl}}</td>
+                <td class="cu-num">{{item.InstlAmt}}</td>
               </tr>
-              @for (item of prevTimeAllowenceList; track item; let i = $index) {
-                <tr>
-                  <td class="text-center">{{i + 1}}</td>
-                  <td class="text-center">{{item.FromDate}}</td>
-                  <td class="text-center">{{item.ToDate}}</td>
-                  <td class="text-center">{{item.NoOfMonth}}</td>
-                  <td class="text-center">{{item.NoOfInstl}}</td>
-                  <td class="text-center">{{item.InstlAmt}}</td>
-                </tr>
-              }
-            </table>
-
-          </div>
-        </div>
-
-
-
-      </form>
-    </app-accounting-wrapper>
+            }
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </form>
+</app-accounting-wrapper>

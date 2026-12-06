@@ -223,3 +223,99 @@
 .sf .cal-period {
   font-size: var(--cu-fs-body);
 }
+
+/* ======================================================================
+ * Rebuilt pages (class `sfx`): cu-page + cu-form-grid + cu-card markup, no Bootstrap layout.
+ * ====================================================================== */
+.sfx .sf-top {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+}
+.sfx .sf-top .cu-page-title {
+  margin-top: 2px;
+}
+.sfx .sf-sub {
+  font-weight: 400;
+  font-size: var(--cu-fs-label);
+  color: var(--cu-muted);
+}
+.sfx .sf-split {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: 14px;
+  align-items: start;
+}
+.sfx .sf-split--even {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+}
+@media (max-width: 1000px) {
+  .sfx .sf-split,
+  .sfx .sf-split--even {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+.sfx .sf-kv {
+  display: grid;
+  grid-template-columns: repeat(var(--sf-cols, 3), minmax(0, 1fr));
+  gap: 10px 16px;
+}
+.sfx .sf-kv--4 {
+  --sf-cols: 4;
+}
+.sfx .sf-kv--2 {
+  --sf-cols: 2;
+}
+.sfx .sf-kv--sep {
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid var(--cu-divider);
+}
+.sfx .sf-kv small {
+  display: block;
+  font-size: 11px;
+  color: var(--cu-muted);
+}
+.sfx .sf-kv b {
+  font: 500 14px var(--cu-font-mono);
+  color: var(--cu-text);
+}
+.sfx .sf-kv span {
+  font-size: var(--cu-fs-label);
+  color: var(--cu-muted);
+}
+.sfx .sf-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  padding: 12px 16px;
+  border-top: 1px solid var(--cu-divider);
+  background: #fafbfd;
+  border-radius: 0 0 var(--cu-radius-panel) var(--cu-radius-panel);
+}
+.sfx .sf-bar .sf-sp {
+  flex: 1;
+}
+.sfx .cu-card {
+  overflow: hidden;
+}
+.sfx .cu-card__body.cu-form-grid {
+  padding: 14px 16px;
+}
+.sfx .sf-note {
+  font-size: var(--cu-fs-label);
+  color: var(--cu-muted);
+}
+.sfx .cu-table {
+  width: 100%;
+}
+.sfx .sf-scroll {
+  max-height: 420px;
+  overflow: auto;
+}
+.sfx .checkBtnSize {
+  width: 16px;
+  height: 16px;
+}

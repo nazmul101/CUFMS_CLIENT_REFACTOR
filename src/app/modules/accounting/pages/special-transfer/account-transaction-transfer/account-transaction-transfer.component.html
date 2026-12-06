@@ -1,208 +1,179 @@
 <app-accounting-wrapper>
-  <form [formGroup]="accountTransferTrnForm" class="cu-page sf cu-ui">
+  <form [formGroup]="accountTransferTrnForm" class="cu-page sfx cu-ui">
     <div class="sf-top">
       <div>
         <div class="cu-crumb">Special Function &rsaquo; Transfer Function &rsaquo; Account Transaction Transfer</div>
         <h1 class="cu-page-title">Account Transaction Transfer</h1>
       </div>
     </div>
-    <div class="mx-auto border col-md-6">
-      <p class="bg-dark title">Account Transaction Transfer</p>
-      <div class="form-row ml-0 mt-2 mx-auto">
-        <label class="col-md-3">Transaction Date:</label>
-        <div class="form-group ml-3 pl-3 col-md-4 mt-0 pt-0">
-          <!-- (change)="suretyMemberNoChange()" -->
+    <section class="cu-card">
+      <div class="cu-card__head"><b>Account Transaction Transfer</b></div>
+      <div class="cu-card__body cu-form-grid">
+        <div class="cu-field cu-span-4">
+          <label class="cu-label">Transaction Date:</label>
           <input
             id="dateFormat"
             type="text"
             placeholder="DD/MM/YYYY"
-            class="form-control"
+            class="cu-input"
             bsDatepicker
             formControlName="TransactionDate"
             [bsConfig]="{ dateInputFormat: 'DD/MM/YYYY' }"
             autocomplete="off"
             (ngModelChange)="transactionDateChange()"
-            />
-          </div>
+          />
         </div>
-        <div class="form-row ml-0 mt-2 mx-auto">
-          <label class="col-md-3"
-            >Vch.No.: <span class="text-danger">*</span></label
-            >
-            <div class="form-group ml-3 pl-3 col-md-4 mt-0 pt-0">
-              <!-- (change)="loanMemberNoChange()" -->
-              <input
-                type="text"
-                formControlName="VoucherNo"
-                (keydown)="onEnterVoucherNoHandler($event)"
-                class="form-control mt-0 pt-0"
-                required
-                />
-              </div>
-            </div>
-          </div>
+        <div class="cu-field cu-span-4">
+          <label class="cu-label">Vch.No.: <span class="cu-req">*</span></label>
+          <input
+            type="text"
+            formControlName="VoucherNo"
+            (keydown)="onEnterVoucherNoHandler($event)"
+            class="cu-input cu-mono"
+            required
+          />
+        </div>
+      </div>
+    </section>
 
-          <div class="mx-auto border col-md-6">
-            <p class="bg-dark title">Transfer From</p>
-            <div class="form-row ml-0 mt-2 mx-auto">
-              <label class="col-md-3"
-                >Member No:<span class="text-danger">*</span></label
-                >
-                <div class="form-group ml-3 pl-3 col-md-4 mt-0 pt-0">
-                  <!-- (change)="suretyMemberNoChange()" -->
-                  <input
-                    type="text"
-                    id="MemberNoFrom"
-                    formControlName="MemberNoFrom"
-                    (change)="fromMemNoChange()"
-                    (keydown)="onEnterMemberNoFromHandler($event)"
-                    appOnlyNumberWithoutDecimal
-                    class="form-control mt-0 pt-0"
-                    required
-                    />
-                  </div>
-                  <label class="col-md-3 ml-2 pl-2">{{ fromMemNoName }}</label>
-                </div>
-                <div class="form-row ml-0 mt-2 mx-auto">
-                  <label class="col-md-3">Account Type:</label>
-                  <div class="form-group ml-3 pl-3 col-md-4 mt-0 pt-0">
-                    <!-- (change)="suretyMemberNoChange()" -->
-                    <input
-                      type="text"
-                      id="AccountTypeFrom"
-                      formControlName="AccountTypeFrom"
-                      (change)="fromAccTypeChange()"
-                      appOnlyNumberWithoutDecimal
-                      class="form-control mt-0 pt-0"
-                      />
-                    </div>
-                    @if (fromAccBalance != -1) {
-                      <label>{{ accTypeName }}</label>
-                    }
-                  </div>
+    <section class="cu-card">
+      <div class="cu-card__head"><b>Transfer From</b></div>
+      <div class="cu-card__body cu-form-grid">
+        <div class="cu-field cu-span-4">
+          <label class="cu-label">Member No:<span class="cu-req">*</span></label>
+          <input
+            type="text"
+            id="MemberNoFrom"
+            formControlName="MemberNoFrom"
+            (change)="fromMemNoChange()"
+            (keydown)="onEnterMemberNoFromHandler($event)"
+            appOnlyNumberWithoutDecimal
+            class="cu-input cu-mono"
+            required
+          />
+        </div>
+        <div class="cu-field cu-span-8">
+          <label class="cu-label">{{ fromMemNoName }}</label>
+        </div>
+        <div class="cu-field cu-span-4 cu-row-start">
+          <label class="cu-label">Account Type:</label>
+          <input
+            type="text"
+            id="AccountTypeFrom"
+            formControlName="AccountTypeFrom"
+            (change)="fromAccTypeChange()"
+            appOnlyNumberWithoutDecimal
+            class="cu-input cu-mono"
+          />
+        </div>
+        <div class="cu-field cu-span-8">
+          @if (fromAccBalance != -1) {
+            <label class="cu-label">{{ accTypeName }}</label>
+          }
+        </div>
+        <div class="cu-field cu-span-4 cu-row-start">
+          <label class="cu-label">Account No.:</label>
+          <select formControlName="AccountNoFrom" (change)="fromAccNoChange()" class="cu-input cu-select">
+            <option value="0">-Select-</option>
+            @for (item of fromAccNoList; track item) {
+              <option [value]="item">{{ item }}</option>
+            }
+          </select>
+        </div>
+        <div class="cu-field cu-span-8">
+          <label class="cu-label"
+            >Balance Tk.
+            @if (fromAccBalance != -1) {
+              <span>
+                {{ fromAccBalance }}
+              </span>
+            }</label
+          >
+        </div>
+      </div>
+    </section>
 
-                  <div class="form-row ml-0 mt-2 mx-auto">
-                    <label class="col-md-3">Account No.:</label>
-                    <div class="form-group ml-3 pl-3 col-md-4 mt-0 pt-0">
-                      <!-- (change)="loanMemberNoChange()" -->
-                      <select
-                        formControlName="AccountNoFrom"
-                        (change)="fromAccNoChange()"
-                        class="form-control pt-0 mt-0"
-                        >
-                        <option value="0">-Select-</option>
-                        @for (item of fromAccNoList; track item) {
-                          <option [value]="item">
-                            {{ item }}
-                          </option>
-                        }
-                      </select>
-                    </div>
-                    <label
-                      >Balance Tk.
-                      @if (fromAccBalance != -1) {
-                        <span>
-                          {{ fromAccBalance }}
-                        </span>
-                        }</label
-                        >
-                      </div>
+    @if (accountTransferTrnForm.value.AccountNoFrom != 0) {
+      <section class="cu-card">
+        <div class="cu-card__head"><b>Transactions</b></div>
+        <div class="sf-scroll">
+          <table id="Data" class="cu-table">
+            <thead>
+              <tr>
+                <th>TrnType</th>
+                <th>Trn Desc.</th>
+                <th>Debit</th>
+                <th>Credit</th>
+              </tr>
+            </thead>
+            <tbody>
+              @for (item of fromTransactionList; track item) {
+                <tr>
+                  <td>{{ item.TrnType }}</td>
+                  <td>{{ item.TrnDesc }}</td>
+                  <td class="cu-num">{{ item.TrnDebit }}</td>
+                  <td class="cu-num">{{ item.TrnCredit }}</td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+      </section>
+    }
 
-                      @if (accountTransferTrnForm.value.AccountNoFrom != 0) {
-                        <div
-                          class="mx-auto col-md-6 set-height"
-                          >
-                          <table id="Data">
-                            <tr>
-                              <th>TrnType</th>
-                              <th>Trn Desc.</th>
-                              <th>Debit</th>
-                              <th>Credit</th>
-                            </tr>
-                            @for (item of fromTransactionList; track item) {
-                              <tr>
-                                <td class="text-left">{{ item.TrnType }}</td>
-                                <td class="text-left">{{ item.TrnDesc }}</td>
-                                <td class="text-left">{{ item.TrnDebit }}</td>
-                                <td class="text-left">{{ item.TrnCredit }}</td>
-                              </tr>
-                            }
-                          </table>
-                        </div>
-                      }
-                    </div>
-
-                    <div class="mx-auto border col-md-6 main-container">
-                      <p class="mt-1 bg-dark title">Transfer To</p>
-                      <div class="form-row ml-0 mt-2 mx-auto">
-                        <label class="col-md-3"
-                          >Member No:<span class="text-danger">*</span></label
-                          >
-                          <div class="form-group ml-3 pl-3 col-md-4 mt-0 pt-0">
-                            <!-- (change)="suretyMemberNoChange()" -->
-                            <input
-                              type="text"
-                              formControlName="MemberNoTo"
-                              (change)="toMemNoChange()"
-                              appOnlyNumberWithoutDecimal
-                              class="form-control mt-0 pt-0"
-                              required
-                              />
-                            </div>
-                            <label class="col-md-3 ml-2 pl-2">{{ toMemNoName }}</label>
-                          </div>
-                          <div class="form-row ml-0 mt-2 mx-auto">
-                            <label class="col-md-3">Account Type:</label>
-                            <div class="form-group ml-3 pl-3 col-md-4 mt-0 pt-0">
-                              <!-- (change)="suretyMemberNoChange()" -->
-                              <input
-                                type="text"
-                                formControlName="AccountTypeTo"
-                                readonly
-                                appOnlyNumberWithoutDecimal
-                                class="form-control mt-0 pt-0"
-                                />
-                              </div>
-                              @if (accountTransferTrnForm.value.MemberNoTo != '') {
-                                <label>{{
-                                  accTypeName
-                                }}</label>
-                              }
-                            </div>
-
-                            <div class="form-row ml-0 mt-2 mx-auto">
-                              <label class="col-md-3">Account No.:</label>
-                              <div class="form-group ml-3 pl-3 col-md-4 mt-0 pt-0">
-                                <!-- (change)="loanMemberNoChange()" -->
-                                <select
-                                  formControlName="AccountNoTo"
-                                  (change)="toAccNoChange()"
-                                  class="form-control pt-0 mt-0"
-                                  >
-                                  <option value="0">-Select-</option>
-                                  @for (item of toAccNoList; track item) {
-                                    <option [value]="item">
-                                      {{ item }}
-                                    </option>
-                                  }
-                                </select>
-                              </div>
-                              <label
-                                >Balance Tk.
-                                @if (toAccBalance != -1) {
-                                  <span> {{ toAccBalance }} </span>
-                                  }</label
-                                  >
-                                </div>
-                              </div>
-
-                              <div>
-                                <div class="mx-auto col-md-8 main-container">
-                                  <div class="buttons col-md-4 mt-3 mx-auto">
-                                    <!-- (click)="btnUpdateClick()" -->
-                                    <button type="button" class="btn ml-5 sf-primary" (click)="transfer()">Transfer</button>
-                                  </div>
-                                </div>
-                              </div>
-                            </form>
-                          </app-accounting-wrapper>
+    <section class="cu-card">
+      <div class="cu-card__head"><b>Transfer To</b></div>
+      <div class="cu-card__body cu-form-grid">
+        <div class="cu-field cu-span-4">
+          <label class="cu-label">Member No:<span class="cu-req">*</span></label>
+          <input
+            type="text"
+            formControlName="MemberNoTo"
+            (change)="toMemNoChange()"
+            appOnlyNumberWithoutDecimal
+            class="cu-input cu-mono"
+            required
+          />
+        </div>
+        <div class="cu-field cu-span-8">
+          <label class="cu-label">{{ toMemNoName }}</label>
+        </div>
+        <div class="cu-field cu-span-4 cu-row-start">
+          <label class="cu-label">Account Type:</label>
+          <input
+            type="text"
+            formControlName="AccountTypeTo"
+            readonly
+            appOnlyNumberWithoutDecimal
+            class="cu-input cu-mono"
+          />
+        </div>
+        <div class="cu-field cu-span-8">
+          @if (accountTransferTrnForm.value.MemberNoTo != '') {
+            <label class="cu-label">{{ accTypeName }}</label>
+          }
+        </div>
+        <div class="cu-field cu-span-4 cu-row-start">
+          <label class="cu-label">Account No.:</label>
+          <select formControlName="AccountNoTo" (change)="toAccNoChange()" class="cu-input cu-select">
+            <option value="0">-Select-</option>
+            @for (item of toAccNoList; track item) {
+              <option [value]="item">{{ item }}</option>
+            }
+          </select>
+        </div>
+        <div class="cu-field cu-span-8">
+          <label class="cu-label"
+            >Balance Tk.
+            @if (toAccBalance != -1) {
+              <span> {{ toAccBalance }} </span>
+            }</label
+          >
+        </div>
+      </div>
+      <div class="sf-bar">
+        <button type="button" class="cu-btn cu-btn--primary" (click)="transfer()">Transfer</button>
+      </div>
+    </section>
+  </form>
+</app-accounting-wrapper>
