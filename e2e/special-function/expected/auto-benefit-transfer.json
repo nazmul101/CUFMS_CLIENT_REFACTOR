@@ -1,13 +1,16 @@
 {
   "fields": [
     "label: Account Type:",
-    "select: SelectedAccountType ro=false opts=true",
     "label: GL Debit Code:",
+    "--",
+    "select: SelectedAccountType ro=false opts=true",
     "input[text]: GLDebitCodeType readonly=false disabled=true",
     "input[text]: GLDebitCode readonly=false disabled=true",
+    "--",
     "button: Search Reverse",
     "button: Reverse",
-    "button: About"
+    "button: About",
+    "--"
   ],
   "enter": [
     "start: SelectedAccountType",

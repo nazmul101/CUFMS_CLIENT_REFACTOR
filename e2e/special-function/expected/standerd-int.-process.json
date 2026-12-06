@@ -1,21 +1,23 @@
 {
   "fields": [
     "label: Branch:",
+    "label: A/C Type:",
+    "--",
     "input[text]: BranchCode readonly=false disabled=true",
     "select: BranchId ro=false opts=true",
-    "label: A/C Type:",
     "input[text]: AccountTypeCode readonly=false disabled=true",
     "select: AccountTypeId ro=false opts=true",
-    "label: ",
-    "th: Branch",
-    "th: Calculation Status",
     "input[text]: VoucherNo readonly=false disabled=false",
+    "--",
     "button: Calculation",
     "button: View - Summary",
     "button: View - Detail",
     "button: Post",
     "button: Post - Reverse",
-    "button: About"
+    "button: About",
+    "--",
+    "th: Branch",
+    "th: Calculation Status"
   ],
   "enter": [
     "start: BranchId",

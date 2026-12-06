@@ -1,10 +1,13 @@
 {
   "fields": [
     "label: Account Type:*",
-    "select: SelectedAccountType ro=false opts=true",
     "label: Voucher No:",
+    "--",
+    "select: SelectedAccountType ro=false opts=true",
     "input[text]: VoucherNo readonly=false disabled=false",
-    "button: About"
+    "--",
+    "button: About",
+    "--"
   ],
   "enter": [
     "start: SelectedAccountType",

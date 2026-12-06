@@ -1,22 +1,25 @@
 {
   "fields": [
     "label: A/C Type:",
-    "input[text]: AccountTypeCode readonly=false disabled=true",
-    "select: AccountTypeId ro=false opts=true",
     "label: Service Charge Amount:",
     "label: GL Debit Code:",
     "label: GL Credit Code:",
     "label: Input Voucher No.:",
+    "--",
+    "input[text]: AccountTypeCode readonly=false disabled=true",
+    "select: AccountTypeId ro=false opts=true",
     "input[text]: VoucherNo readonly=false disabled=false",
-    "th: Branch",
-    "th: Cal Status",
-    "th: Date",
-    "th: IntPostFlag",
+    "--",
     "button: Calculation",
     "button: View",
     "button: Post",
     "button: Post - Reverse",
-    "button: About"
+    "button: About",
+    "--",
+    "th: Branch",
+    "th: Cal Status",
+    "th: Date",
+    "th: IntPostFlag"
   ],
   "enter": [
     "start: AccountTypeId",

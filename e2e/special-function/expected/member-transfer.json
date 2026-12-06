@@ -1,9 +1,12 @@
 {
   "fields": [
     "label: Member No:*",
+    "--",
     "input[text]: MemberNo readonly=false disabled=false",
+    "--",
     "button: Search",
-    "button: About"
+    "button: About",
+    "--"
   ],
   "enter": [
     "start: MemberNo",

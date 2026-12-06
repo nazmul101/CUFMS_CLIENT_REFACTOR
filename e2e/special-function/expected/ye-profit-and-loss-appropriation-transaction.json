@@ -1,8 +1,11 @@
 {
   "fields": [
+    "--",
     "input[text]: PrmYearEndDate readonly=true disabled=false",
+    "--",
     "button: Process",
-    "button: About"
+    "button: About",
+    "--"
   ],
   "enter": [
     "(no focusable input)"

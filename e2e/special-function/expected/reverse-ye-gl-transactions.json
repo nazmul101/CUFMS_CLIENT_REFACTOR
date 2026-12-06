@@ -1,9 +1,12 @@
 {
   "fields": [
+    "--",
     "input[text]: CtrlTrnDate readonly=true disabled=false",
     "input[text]: VoucherNo readonly=false disabled=false",
+    "--",
     "button: Search",
-    "button: About"
+    "button: About",
+    "--"
   ],
   "enter": [
     "start: VoucherNo",

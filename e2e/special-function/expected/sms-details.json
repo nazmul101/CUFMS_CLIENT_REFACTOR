@@ -1,11 +1,14 @@
 {
   "fields": [
+    "--",
+    "--",
+    "button: About",
+    "--",
     "th: Member No",
     "th: Voucher No",
     "th: Mobile No",
     "th: SMS",
-    "th: SMS Sent",
-    "button: About"
+    "th: SMS Sent"
   ],
   "enter": [
     "(no focusable input)"
