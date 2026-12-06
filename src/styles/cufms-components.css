@@ -21,6 +21,15 @@
  *                         <div class="cu-confirm__actions"><button class="cu-btn cu-btn--primary">Yes</button>
  *                         <button class="cu-btn cu-btn--danger">No</button></div></div>
  *   Loading box ....... <div class="cu-loading"><span class="cu-spin"></span>Restoring database… please don't click again.</div>
+ *   Form page ......... <form class="cu-page"> <div class="cu-page__top">crumb + title | chip</div>
+ *                         <div class="cu-page__cols"><div class="cu-page__main">cards</div><aside>side panel</aside></div></form>
+ *                       (centred column, max width --cu-page-max, soft page background around the cards;
+ *                        cu-page__cols is optional: without a side panel put the cards straight in cu-page)
+ *   Field grid ........ <div class="cu-form-grid"><div class="cu-field cu-span-4">..</div>..</div>
+ *                       12 columns. Widths by field type: code / short number / date cu-span-3, code + list
+ *                       cu-span-4, name cu-span-6, long text cu-span-8, full row cu-span-12. Narrow cards drop to
+ *                       2 columns, then 1 (container query on cu-page__main / cu-cq).
+ *   Section title ..... <div class="cu-subhead">Present Address</div> inside a cu-form-grid or card body
  *
  * Toasts (ngx-toastr) and the global loading overlay (ngx-spinner) are themed globally below;
  * nothing has to change in the templates for those.
@@ -51,9 +60,9 @@
 
 /* ---------- Buttons ---------- */
 .cu-btn {
-  font: 600 13px var(--cu-font-sans);
+  font: 600 var(--cu-fs-body) var(--cu-font-sans);
   height: var(--cu-button-h);
-  padding: 0 16px;
+  padding: 0 calc(16px * var(--cu-scale));
   border-radius: var(--cu-radius-button);
   border: 1px solid var(--cu-border);
   background: var(--cu-surface);
@@ -114,7 +123,7 @@
 }
 
 .cu-kbd {
-  font: 500 11px var(--cu-font-mono);
+  font: 500 var(--cu-fs-xs) var(--cu-font-mono);
   border: 1px solid var(--cu-border);
   border-radius: 4px;
   padding: 1px 5px;
@@ -126,7 +135,7 @@
 .cu-field {
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: var(--cu-space-1);
   min-width: 0;
 }
 .cu-label,
@@ -142,10 +151,10 @@
 }
 
 .cu-input {
-  font: 13px var(--cu-font-sans);
+  font: var(--cu-fs-body) var(--cu-font-sans);
   height: var(--cu-field-h);
   box-sizing: border-box;
-  padding: 0 10px;
+  padding: 0 calc(10px * var(--cu-scale));
   border: 1px solid var(--cu-border);
   border-radius: var(--cu-radius-field);
   background: var(--cu-surface);
@@ -164,7 +173,7 @@ textarea.cu-input {
 }
 .cu-input.cu-bn {
   font-family: var(--cu-font-bangla);
-  font-size: 14px;
+  font-size: var(--cu-fs-money);
 }
 .cu-input:focus {
   border-color: var(--cu-primary);
@@ -192,13 +201,13 @@ select.cu-input {
 /* Code + list: short code box next to the list it selects from */
 .cu-codelist {
   display: grid;
-  grid-template-columns: 72px minmax(0, 1fr);
+  grid-template-columns: calc(72px * var(--cu-scale)) minmax(0, 1fr);
   gap: 6px;
 }
 .cu-check {
   color: var(--cu-success);
   font-weight: 600;
-  font-size: 13px;
+  font-size: var(--cu-fs-body);
 }
 
 /* ---------- Table ---------- */
@@ -206,14 +215,14 @@ select.cu-input {
   border-collapse: collapse;
   width: 100%;
   font-family: var(--cu-font-sans);
-  font-size: 13px;
+  font-size: var(--cu-fs-body);
   color: var(--cu-text);
   background: var(--cu-surface);
 }
 .cu-table th {
   background: var(--cu-readonly);
   color: var(--cu-muted);
-  font-size: 11px;
+  font-size: var(--cu-fs-xs);
   text-align: left;
   font-weight: 600;
   padding: 7px 12px;
@@ -244,7 +253,7 @@ select.cu-input {
 
 /* ---------- Badges ---------- */
 .cu-badge {
-  font-size: 12px;
+  font-size: var(--cu-fs-label);
   font-weight: 600;
   border-radius: var(--cu-radius-badge);
   padding: 3px 10px;
@@ -263,7 +272,7 @@ select.cu-input {
   border-radius: var(--cu-radius-panel);
 }
 .cu-card__head {
-  padding: 10px 16px;
+  padding: calc(10px * var(--cu-scale)) var(--cu-space-4);
   border-bottom: 1px solid var(--cu-divider);
   display: flex;
   justify-content: space-between;
@@ -272,7 +281,7 @@ select.cu-input {
   font-weight: 600;
 }
 .cu-card__body {
-  padding: 14px 16px;
+  padding: calc(14px * var(--cu-scale)) var(--cu-space-4);
 }
 .cu-page-title {
   margin: 2px 0 0;
@@ -280,8 +289,114 @@ select.cu-input {
   font-weight: 650;
 }
 .cu-crumb {
-  font-size: 12px;
+  font-size: var(--cu-fs-label);
   color: var(--cu-muted);
+}
+
+/* ---------- Form page: centred column, breathing space left and right ---------- */
+.cu-page {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: calc(var(--cu-page-max) + 2 * var(--cu-page-pad-x));
+  margin: 0 auto;
+  padding: var(--cu-space-4) var(--cu-page-pad-x) var(--cu-space-5);
+  display: flex;
+  flex-direction: column;
+  gap: var(--cu-space-3);
+  font-family: var(--cu-font-sans);
+  font-size: var(--cu-fs-body);
+  color: var(--cu-text);
+}
+.cu-page__top {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--cu-space-3);
+}
+.cu-page__cols {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) var(--cu-side-panel-w);
+  gap: var(--cu-space-4);
+  align-items: start;
+}
+.cu-page__main {
+  display: flex;
+  flex-direction: column;
+  gap: var(--cu-space-3);
+  min-width: 0;
+  container-type: inline-size;
+}
+.cu-cq {
+  container-type: inline-size;
+}
+@media (max-width: 1100px) {
+  .cu-page__cols {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+/* the area around the cards: soft page colour (restyled pages only) */
+.cu-shell .content-page:has(.cu-page) {
+  background: var(--cu-page);
+}
+
+/* ---------- Field grid ---------- */
+.cu-form-grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: calc(12px * var(--cu-scale)) var(--cu-space-4);
+  align-items: start;
+}
+.cu-span-2 { grid-column: span 2; }
+.cu-span-3 { grid-column: span 3; }
+.cu-span-4 { grid-column: span 4; }
+.cu-span-5 { grid-column: span 5; }
+.cu-span-6 { grid-column: span 6; }
+.cu-span-8 { grid-column: span 8; }
+.cu-span-9 { grid-column: span 9; }
+.cu-span-12 { grid-column: span 12; }
+/* start a new row: "1 / span N" (grid-column-start alone would reset the span to 1) */
+.cu-form-grid > .cu-row-start.cu-span-2 { grid-column: 1 / span 2; }
+.cu-form-grid > .cu-row-start.cu-span-3 { grid-column: 1 / span 3; }
+.cu-form-grid > .cu-row-start.cu-span-4 { grid-column: 1 / span 4; }
+.cu-form-grid > .cu-row-start.cu-span-5 { grid-column: 1 / span 5; }
+.cu-form-grid > .cu-row-start.cu-span-6 { grid-column: 1 / span 6; }
+.cu-form-grid > .cu-row-start.cu-span-8 { grid-column: 1 / span 8; }
+.cu-form-grid > .cu-row-start.cu-span-9 { grid-column: 1 / span 9; }
+.cu-form-grid > .cu-row-start.cu-span-12 { grid-column: 1 / span 12; }
+/* a button placed in a field cell, lined up with the inputs next to it */
+.cu-field-btn {
+  display: flex;
+  align-items: flex-end;
+  align-self: end;
+  gap: var(--cu-space-2);
+}
+.cu-subhead {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--cu-space-3);
+  font-size: var(--cu-fs-card-title);
+  font-weight: 600;
+  color: var(--cu-text);
+  margin: 0;
+}
+.cu-subhead--minor {
+  font-size: var(--cu-fs-xs);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--cu-muted);
+}
+/* Narrow cards: 2 columns, then 1 */
+@container (max-width: 620px) {
+  .cu-form-grid > [class*='cu-span-'] { grid-column: span 6; }
+  .cu-form-grid > :is(.cu-span-8, .cu-span-9, .cu-span-12) { grid-column: 1 / -1; }
+  .cu-form-grid > .cu-row-start[class*='cu-span-'] { grid-column: 1 / span 6; }
+  .cu-form-grid > .cu-row-start:is(.cu-span-8, .cu-span-9, .cu-span-12) { grid-column: 1 / -1; }
+}
+@container (max-width: 400px) {
+  .cu-form-grid > [class*='cu-span-'] { grid-column: 1 / -1; }
 }
 
 /* ---------- Tabs ---------- */
@@ -292,7 +407,7 @@ select.cu-input {
   padding: 0 12px;
 }
 .cu-tab {
-  padding: 10px 14px;
+  padding: calc(10px * var(--cu-scale)) calc(14px * var(--cu-scale));
   font-weight: 500;
   color: var(--cu-muted);
   border-bottom: 2px solid transparent;
@@ -311,8 +426,8 @@ select.cu-input {
   gap: 8px;
   align-items: flex-start;
   border-radius: var(--cu-radius-button);
-  padding: 10px 12px;
-  font-size: 12.5px;
+  padding: calc(10px * var(--cu-scale)) calc(12px * var(--cu-scale));
+  font-size: var(--cu-fs-label);
 }
 .cu-msg--ok { background: var(--cu-success-soft); color: var(--cu-success); }
 .cu-msg--bad { background: var(--cu-danger-soft); color: var(--cu-danger); }
@@ -335,11 +450,11 @@ select.cu-input {
 }
 .cu-confirm__title {
   font-weight: 700;
-  font-size: 13px;
+  font-size: var(--cu-fs-body);
 }
 .cu-confirm__text {
   color: var(--cu-muted);
-  font-size: 12.5px;
+  font-size: var(--cu-fs-label);
 }
 .cu-confirm__actions {
   display: flex;
@@ -357,7 +472,7 @@ select.cu-input {
   color: #fff;
   border-radius: var(--cu-radius-card);
   padding: 12px 14px;
-  font: 12.5px var(--cu-font-sans);
+  font: var(--cu-fs-label) var(--cu-font-sans);
 }
 .cu-spin {
   width: 26px;
@@ -376,7 +491,7 @@ select.cu-input {
 /* ---------- Toasts: ngx-toastr theme (same messages, same corner; new colours) ---------- */
 .toast-container .ngx-toastr {
   font-family: var(--cu-font-sans);
-  font-size: 12.5px;
+  font-size: var(--cu-fs-label);
   line-height: 1.4;
   border-radius: var(--cu-radius-button);
   padding: 10px 14px 10px 36px;

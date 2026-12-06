@@ -16,25 +16,25 @@
   border-bottom: 1px solid var(--cu-border);
   display: flex;
   align-items: center;
-  gap: 16px;
-  padding: 0 20px 0 12px;
+  gap: calc(16px * var(--cu-scale));
+  padding: 0 calc(20px * var(--cu-scale)) 0 calc(12px * var(--cu-scale));
   box-sizing: border-box;
 }
 .cu-header__brand {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: calc(8px * var(--cu-scale));
   width: calc(var(--cu-sidebar-w) - 12px);
   flex: none;
   min-width: 0;
 }
 .cu-header--plain .cu-header__brand {
   width: auto;
-  padding-left: 8px;
+  padding-left: calc(8px * var(--cu-scale));
 }
 .cu-icon-btn {
-  width: 34px;
-  height: 34px;
+  width: calc(34px * var(--cu-scale));
+  height: calc(34px * var(--cu-scale));
   flex: none;
   border: 0;
   border-radius: var(--cu-radius-card);
@@ -55,7 +55,7 @@
 .cu-brand {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: calc(10px * var(--cu-scale));
   min-width: 0;
   color: var(--cu-text);
   text-decoration: none;
@@ -66,8 +66,8 @@
   text-decoration: none;
 }
 .cu-brand__mark {
-  width: 30px;
-  height: 30px;
+  width: calc(30px * var(--cu-scale));
+  height: calc(30px * var(--cu-scale));
   flex: none;
   border-radius: var(--cu-radius-card);
   background: var(--cu-primary);
@@ -75,7 +75,7 @@
   display: grid;
   place-items: center;
   font-weight: 700;
-  font-size: 13px;
+  font-size: calc(13px * var(--cu-scale));
 }
 .cu-brand__text {
   display: flex;
@@ -85,36 +85,36 @@
 }
 .cu-brand__name {
   font-weight: 700;
-  font-size: 14px;
+  font-size: calc(14px * var(--cu-scale));
 }
 .cu-brand__sub {
-  font-size: 11px;
+  font-size: calc(11px * var(--cu-scale));
   color: var(--cu-muted);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
-  max-width: 180px;
+  max-width: calc(180px * var(--cu-scale));
 }
 
 /* Search (Ctrl K) */
 .cu-search {
   position: relative;
   flex: 1;
-  max-width: 460px;
-  min-width: 160px;
+  max-width: calc(460px * var(--cu-scale));
+  min-width: calc(160px * var(--cu-scale));
 }
 .cu-search__box {
   display: flex;
   align-items: center;
-  gap: 8px;
-  height: 34px;
+  gap: calc(8px * var(--cu-scale));
+  height: calc(34px * var(--cu-scale));
   margin: 0;
   border: 1px solid var(--cu-border);
   border-radius: var(--cu-radius-card);
-  padding: 0 10px;
+  padding: 0 calc(10px * var(--cu-scale));
   background: var(--cu-readonly);
   color: var(--cu-muted);
-  font-size: 13px;
+  font-size: calc(13px * var(--cu-scale));
   font-weight: 400;
   cursor: text;
 }
@@ -126,7 +126,7 @@
 .cu-search__input {
   border: 0;
   background: transparent;
-  font: 13px var(--cu-font-sans);
+  font: calc(13px * var(--cu-scale)) var(--cu-font-sans);
   flex: 1;
   min-width: 0;
   height: 100%;
@@ -136,25 +136,25 @@
 }
 .cu-search__list {
   position: absolute;
-  top: 40px;
+  top: calc(40px * var(--cu-scale));
   left: 0;
   right: 0;
   z-index: 1002;
   margin: 0;
-  padding: 4px;
+  padding: calc(4px * var(--cu-scale));
   list-style: none;
   background: var(--cu-surface);
   border: 1px solid var(--cu-border);
   border-radius: var(--cu-radius-card);
   box-shadow: var(--cu-shadow-pop);
-  max-height: 380px;
+  max-height: calc(380px * var(--cu-scale));
   overflow-y: auto;
 }
 .cu-search__hit {
   display: flex;
   flex-direction: column;
   gap: 1px;
-  padding: 7px 10px;
+  padding: calc(7px * var(--cu-scale)) calc(10px * var(--cu-scale));
   border-radius: var(--cu-radius-button);
   cursor: pointer;
 }
@@ -166,11 +166,11 @@
   color: var(--cu-text);
 }
 .cu-search__path {
-  font-size: 11px;
+  font-size: calc(11px * var(--cu-scale));
   color: var(--cu-muted);
 }
 .cu-search__empty {
-  padding: 8px 10px;
+  padding: calc(8px * var(--cu-scale)) calc(10px * var(--cu-scale));
   color: var(--cu-muted);
 }
 
@@ -179,25 +179,25 @@
   margin-left: auto;
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: calc(10px * var(--cu-scale));
   flex: none;
 }
 .cu-chip {
   border: 1px solid var(--cu-border);
   border-radius: var(--cu-radius-card);
-  padding: 3px 10px;
+  padding: calc(3px * var(--cu-scale)) calc(10px * var(--cu-scale));
   line-height: 1.2;
   white-space: nowrap;
 }
 .cu-chip small {
   display: block;
-  font-size: 10px;
+  font-size: calc(10px * var(--cu-scale));
   color: var(--cu-muted);
   text-transform: uppercase;
   letter-spacing: 0.06em;
 }
 .cu-chip__val {
-  font: 500 13px var(--cu-font-mono);
+  font: 500 calc(13px * var(--cu-scale)) var(--cu-font-mono);
   color: var(--cu-text);
 }
 .cu-user {
@@ -206,13 +206,13 @@
 .cu-user__btn {
   display: flex;
   align-items: center;
-  gap: 8px;
-  height: 38px;
+  gap: calc(8px * var(--cu-scale));
+  height: calc(38px * var(--cu-scale));
   border: 1px solid var(--cu-border);
   background: var(--cu-surface);
   border-radius: var(--cu-radius-card);
-  padding: 0 10px;
-  font: 600 13px var(--cu-font-sans);
+  padding: 0 calc(10px * var(--cu-scale));
+  font: 600 calc(13px * var(--cu-scale)) var(--cu-font-sans);
   color: var(--cu-text);
   cursor: pointer;
 }
@@ -220,32 +220,32 @@
   background: var(--cu-readonly);
 }
 .cu-avatar {
-  width: 24px;
-  height: 24px;
+  width: calc(24px * var(--cu-scale));
+  height: calc(24px * var(--cu-scale));
   border-radius: 50%;
   background: var(--cu-primary-soft);
   color: var(--cu-primary);
   display: grid;
   place-items: center;
-  font-size: 11px;
+  font-size: calc(11px * var(--cu-scale));
 }
 .cu-user__menu {
   position: absolute;
   right: 0;
-  top: 44px;
-  min-width: 170px;
+  top: calc(44px * var(--cu-scale));
+  min-width: calc(170px * var(--cu-scale));
   z-index: 1002;
   background: var(--cu-surface);
   border: 1px solid var(--cu-border);
   border-radius: var(--cu-radius-card);
   box-shadow: var(--cu-shadow-pop);
-  padding: 4px;
+  padding: calc(4px * var(--cu-scale));
 }
 .cu-user__item {
   display: flex;
   align-items: center;
-  gap: 8px;
-  padding: 8px 10px;
+  gap: calc(8px * var(--cu-scale));
+  padding: calc(8px * var(--cu-scale)) calc(10px * var(--cu-scale));
   border-radius: var(--cu-radius-button);
   color: var(--cu-text);
   text-decoration: none;
@@ -267,11 +267,11 @@
   z-index: 1000;
   background: var(--cu-nav-bg);
   color: var(--cu-nav-text);
-  padding: 14px 10px;
+  padding: calc(14px * var(--cu-scale)) calc(10px * var(--cu-scale));
   box-sizing: border-box;
   overflow-y: auto;
   overflow-x: hidden;
-  font-size: 13px;
+  font-size: calc(13px * var(--cu-scale));
   line-height: 1.35;
   scrollbar-width: thin;
   scrollbar-color: #ffffff40 transparent;
@@ -313,8 +313,8 @@
   outline-offset: -2px;
 }
 .cu-nav-1 {
-  gap: 10px;
-  padding: 8px 10px;
+  gap: calc(10px * var(--cu-scale));
+  padding: calc(8px * var(--cu-scale)) calc(10px * var(--cu-scale));
   border-radius: var(--cu-radius-button);
 }
 .cu-nav-1.is-active,
@@ -342,12 +342,12 @@
 .cu-nav-sub {
   display: flex;
   flex-direction: column;
-  padding: 4px 0 6px 26px;
+  padding: calc(4px * var(--cu-scale)) 0 calc(6px * var(--cu-scale)) calc(26px * var(--cu-scale));
   gap: 1px;
 }
 .cu-nav-2 {
-  gap: 6px;
-  padding: 6px 10px;
+  gap: calc(6px * var(--cu-scale));
+  padding: calc(6px * var(--cu-scale)) calc(10px * var(--cu-scale));
   border-radius: var(--cu-radius-field);
 }
 .cu-nav-2.is-active,
@@ -361,14 +361,14 @@
 .cu-nav-leaves {
   display: flex;
   flex-direction: column;
-  margin: 2px 0 4px 10px;
-  padding-left: 10px;
+  margin: 2px 0 calc(4px * var(--cu-scale)) calc(10px * var(--cu-scale));
+  padding-left: calc(10px * var(--cu-scale));
   border-left: 1px solid var(--cu-nav-line);
   gap: 1px;
 }
 .cu-nav-3 {
   display: block;
-  padding: 5px 10px;
+  padding: calc(5px * var(--cu-scale)) calc(10px * var(--cu-scale));
   border-radius: var(--cu-radius-field);
 }
 .cu-nav-3.is-current {
@@ -384,7 +384,7 @@
 }
 .cu-sidebar.is-collapsed .cu-nav-1 {
   justify-content: center;
-  padding: 12px 0;
+  padding: calc(12px * var(--cu-scale)) 0;
 }
 
 /* ---------- Content area next to the menu ---------- */
@@ -409,8 +409,14 @@ body[data-layout='horizontal'] .cu-shell.cu-shell--no-sidebar .content-page,
 }
 .cu-shell__content {
   flex: 1 0 auto;
-  padding-bottom: 24px;
+  padding-bottom: calc(24px * var(--cu-scale));
 }
+
+/* Icons grow with the big-screen scale (the SVG width/height attributes are the scale-1 size) */
+:is(.cu-header, .cu-sidebar) svg[width='18'] { width: calc(18px * var(--cu-scale)); height: calc(18px * var(--cu-scale)); }
+:is(.cu-header, .cu-sidebar) svg[width='16'] { width: calc(16px * var(--cu-scale)); height: calc(16px * var(--cu-scale)); }
+:is(.cu-header, .cu-sidebar) svg[width='15'] { width: calc(15px * var(--cu-scale)); height: calc(15px * var(--cu-scale)); }
+:is(.cu-header, .cu-sidebar) svg[width='12'] { width: calc(12px * var(--cu-scale)); height: calc(12px * var(--cu-scale)); }
 
 @media print {
   .cu-header,
