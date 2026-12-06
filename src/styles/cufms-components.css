@@ -338,6 +338,11 @@ select.cu-input {
 .cu-shell .content-page:has(.cu-page) {
   background: var(--cu-page);
 }
+/* the theme's #wrapper has overflow: hidden, which stops position: sticky (action bars) from following the page
+   scroll; clip looks the same but is not a scroll container */
+#wrapper.cu-shell:has(.cu-page) {
+  overflow: clip;
+}
 
 /* ---------- Field grid ---------- */
 .cu-form-grid {
