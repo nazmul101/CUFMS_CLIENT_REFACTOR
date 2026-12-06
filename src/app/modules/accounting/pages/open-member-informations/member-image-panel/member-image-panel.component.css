@@ -1,0 +1,119 @@
+/* Photo / Signature / Member card panel (shared by Open Member and Edit Member). Sizes follow the --cu-scale tokens. */
+:host {
+  display: block;
+  position: sticky;
+  top: var(--cu-space-3);
+}
+
+.mip {
+  padding: calc(14px * var(--cu-scale)) var(--cu-space-4);
+  display: flex;
+  flex-direction: column;
+  gap: calc(10px * var(--cu-scale));
+}
+.mip__head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.mip__head b {
+  font-size: var(--cu-fs-card-title);
+}
+.mip__new,
+.mip__tag {
+  font-size: var(--cu-fs-xs);
+  font-weight: 700;
+  border-radius: 999px;
+  padding: 2px 8px;
+  background: var(--cu-warning-soft);
+  color: var(--cu-warning);
+}
+.mip__tag {
+  background: var(--cu-success-soft);
+  color: var(--cu-success);
+}
+.mip__tag--new {
+  background: var(--cu-primary-soft);
+  color: var(--cu-primary);
+}
+.mip__drop {
+  border: 1.5px dashed var(--cu-dashed);
+  border-radius: var(--cu-radius-card);
+  background: var(--cu-readonly);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  color: var(--cu-muted);
+  font-size: var(--cu-fs-label);
+  text-align: center;
+  cursor: pointer;
+  overflow: hidden;
+}
+.mip__drop--photo {
+  height: calc(170px * var(--cu-scale));
+  color: var(--cu-primary);
+}
+.mip__drop--photo span {
+  color: var(--cu-muted);
+}
+.mip__drop--sig {
+  height: calc(70px * var(--cu-scale));
+}
+.mip__drop--card {
+  height: calc(90px * var(--cu-scale));
+}
+.mip__drop--over {
+  border-color: var(--cu-primary);
+  background: var(--cu-primary-soft);
+}
+.mip__drop--filled {
+  border-style: solid;
+  background: var(--cu-surface);
+}
+.mip__drop img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+}
+.mip__file {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: var(--cu-fs-small);
+  color: var(--cu-muted);
+  margin-top: -4px;
+}
+.mip__name {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.mip__link {
+  background: none;
+  border: 0;
+  padding: 0;
+  color: var(--cu-danger);
+  font: 600 var(--cu-fs-small) var(--cu-font-sans);
+  cursor: pointer;
+}
+.mip__link--plain {
+  color: var(--cu-primary);
+}
+.mip__error {
+  font-size: var(--cu-fs-small);
+  color: var(--cu-danger);
+  margin-top: -4px;
+}
+.mip__note {
+  font-size: var(--cu-fs-small);
+  line-height: 1.5;
+  font-family: var(--cu-font-bangla);
+}
+
+@media (max-width: 1100px) {
+  :host {
+    position: static;
+  }
+}

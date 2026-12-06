@@ -1,11 +1,14 @@
 <app-main-wrapper [module]="module">
   <!--
-    Restyle (REFACTOR Phase 3.3, docs/design/project/MemberCreation.dc.html). Same fields, labels, ids,
-    formControlNames, (keydown)/(change) handlers and element order as before, so the Enter-key order and the
-    pop-ups are unchanged. New (approved, "নতুন"): the Photo / Signature / Member card panel on the right.
+    Restyle (REFACTOR Phase 3.3 + member-layout, docs/design/project/MemberCreation.dc.html). Same fields, labels,
+    ids, formControlNames, (keydown)/(change) handlers as before; the Enter-key order is set by the handlers (focus by
+    id), so it is unchanged. Present and Permanent Address are one stacked "Address" section (owner, 2026-12-06);
+    Other / Bangla / Relation stay tabs. View Relation is still the only button without type="button" (the form's
+    default button). New (approved, "নতুন"): the Photo / Signature / Member card panel on the right.
+    Layout shared with Edit Member Informations (member-form.css).
   -->
-  <form [formGroup]="memberApplicationForm" class="cu-ui om-page">
-    <div class="om-top">
+  <form [formGroup]="memberApplicationForm" class="cu-ui cu-page om-page">
+    <div class="cu-page__top">
       <div>
         <div class="cu-crumb">Maintenance › Member Maintenance › Open Member Information</div>
         <h1 class="cu-page-title">Open Member Maintenance</h1>
@@ -23,20 +26,20 @@
       </div>
     </div>
 
-    <div class="om-cols">
-      <div class="om-main">
+    <div class="cu-page__cols">
+      <div class="cu-page__main">
         <!-- ===================== Member ===================== -->
         <section class="cu-card">
           <div class="cu-card__head">
             <b>Member</b><span class="cu-muted om-hint">Enter moves to the next field</span>
           </div>
-          <div class="cu-card__body om-grid">
-            <div class="cu-field om-s3">
+          <div class="cu-card__body cu-form-grid">
+            <div class="cu-field cu-span-3">
               <label class="cu-label">Application Date:<span class="cu-req">*</span></label>
               <input type="text" class="cu-input cu-mono" formControlName="ApplicationDate" readonly />
             </div>
 
-            <div class="cu-field om-s3">
+            <div class="cu-field cu-span-4">
               <label class="cu-label">Member Type:<span class="cu-req">*</span></label>
               <div class="cu-codelist">
                 <input
@@ -59,7 +62,7 @@
               </div>
             </div>
 
-            <div class="cu-field om-s6">
+            <div class="cu-field cu-span-6">
               <label class="cu-label">Member Name:<span class="cu-req">*</span></label>
               <input
                 id="MemberName"
@@ -71,7 +74,7 @@
               />
             </div>
 
-            <div class="cu-field om-s4">
+            <div class="cu-field cu-span-6">
               <label class="cu-label">Father's Name:<span class="cu-req">*</span></label>
               <input
                 id="FatherName"
@@ -83,7 +86,7 @@
               />
             </div>
 
-            <div class="cu-field om-s4">
+            <div class="cu-field cu-span-6">
               <label class="cu-label">Mother's Name:<span class="cu-req">*</span></label>
               <input
                 id="MotherName"
@@ -95,7 +98,7 @@
               />
             </div>
 
-            <div class="cu-field om-s4">
+            <div class="cu-field cu-span-6">
               <label class="cu-label">Spouse's Name:</label>
               <input
                 id="SpouseName"
@@ -106,7 +109,7 @@
               />
             </div>
 
-            <div class="cu-field om-s3">
+            <div class="cu-field cu-span-3">
               <label class="cu-label">Date of Birth:</label>
               <input
                 id="dateFormat"
@@ -121,7 +124,7 @@
                 (keydown)="onEnterDOBHandler($event)"
               />
             </div>
-            <div class="cu-field om-s2">
+            <div class="cu-field cu-span-2">
               <label class="cu-label">Age:</label>
               <input
                 type="text"
@@ -133,7 +136,7 @@
             </div>
 
             @if (CommonData?.MemCollectorFlag) {
-              <div class="cu-field om-s7">
+              <div class="cu-field cu-span-7">
                 <label class="cu-label">Collector:<span class="cu-req">*</span></label>
                 <div class="cu-codelist">
                   <input
@@ -161,7 +164,7 @@
             }
 
             @if (CommonData?.MemGroupFlag) {
-              <div class="cu-field om-s6">
+              <div class="cu-field cu-span-7">
                 <label class="cu-label">Group:<span class="cu-req">*</span></label>
                 <div class="cu-codelist">
                   <input
@@ -188,7 +191,7 @@
               </div>
             }
 
-            <div class="cu-field om-s4 om-row-start">
+            <div class="cu-field cu-span-4 cu-row-start">
               <label class="cu-label">Gender:<span class="cu-req">*</span></label>
               <div class="cu-codelist">
                 <input
@@ -213,7 +216,7 @@
               </div>
             </div>
 
-            <div class="cu-field om-s4">
+            <div class="cu-field cu-span-4">
               <label class="cu-label">Religion:<span class="cu-req">*</span></label>
               <div class="cu-codelist">
                 <input
@@ -237,7 +240,7 @@
               </div>
             </div>
 
-            <div class="cu-field om-s4">
+            <div class="cu-field cu-span-4">
               <label class="cu-label">Marital Status:<span class="cu-req">*</span></label>
               <div class="cu-codelist">
                 <input
@@ -262,7 +265,7 @@
               </div>
             </div>
 
-            <div class="cu-field om-s4">
+            <div class="cu-field cu-span-4">
               <label class="cu-label">Place of Birth:</label>
               <select
                 id="PlaceofBirth"
@@ -277,7 +280,7 @@
               </select>
             </div>
 
-            <div class="cu-field om-s4">
+            <div class="cu-field cu-span-4">
               <label class="cu-label">Introduce Mem. No. - 1:</label>
               <input
                 id="MemIntroMemNo"
@@ -290,7 +293,7 @@
               <span class="om-name">{{ memberName1 }}</span>
             </div>
 
-            <div class="cu-field om-s4">
+            <div class="cu-field cu-span-4">
               <label class="cu-label">Introduce Mem. No. - 2:</label>
               <input
                 id="MemIntroMemNo2"
@@ -303,7 +306,7 @@
               <span class="om-name">{{ memberName2 }}</span>
             </div>
 
-            <div class="cu-field om-s12">
+            <div class="cu-field cu-span-4">
               <label class="cu-label">National Id No / Birth Cert. No:</label>
               <input
                 id="NationalIdNo"
@@ -317,22 +320,13 @@
           </div>
         </section>
 
-        <!-- ===================== Tabs ===================== -->
-        <section class="cu-card om-tabs-card">
-          <div class="om-tabs" role="tablist">
-            <button type="button" role="tab" class="om-tab" [class.om-tab--on]="activeTab === 'present'" (click)="activeTab = 'present'">Present Address</button>
-            <button type="button" role="tab" class="om-tab" [class.om-tab--on]="activeTab === 'permanent'" (click)="activeTab = 'permanent'">Permanent Address</button>
-            <button type="button" role="tab" class="om-tab" [class.om-tab--on]="activeTab === 'other'" (click)="activeTab = 'other'">Other Information</button>
-            <button type="button" role="tab" class="om-tab" [class.om-tab--on]="activeTab === 'bangla'" (click)="activeTab = 'bangla'">Bangla Information</button>
-            @if (memberApplicationForm.value.Gender != 0) {
-              <button type="button" role="tab" class="om-tab" [class.om-tab--on]="activeTab === 'relation'" (click)="activeTab = 'relation'">Relation Information</button>
-            }
-          </div>
-
+        <!-- ===================== Address: Present, then Permanent ===================== -->
+        <section class="cu-card">
+          <div class="cu-card__head"><b>Address</b></div>
           <div class="cu-card__body">
-            <!-- Present Address -->
-            <div class="om-grid" id="present-address-b1" [hidden]="activeTab !== 'present'">
-              <div class="cu-field om-s8">
+            <div class="cu-form-grid om-addr" id="present-address-b1">
+              <div class="cu-subhead">Present Address</div>
+              <div class="cu-field cu-span-8">
                 <label class="cu-label">Address Line:</label>
                 <input
                   id="PreAddressLine1"
@@ -342,7 +336,7 @@
                   (keydown)="onEnterPreAddressLinelHandler($event)"
                 />
               </div>
-              <div class="cu-field om-s4">
+              <div class="cu-field cu-span-4">
                 <label class="cu-label">Village/Native:</label>
                 <div class="cu-codelist">
                   <input
@@ -366,27 +360,27 @@
                 </div>
               </div>
 
-              <div class="cu-field om-s3">
+              <div class="cu-field cu-span-3">
                 <label class="cu-label">Post Office:</label>
                 <div class="cu-input cu-ro om-ro">{{ presentVillage.PostOfficeName }}</div>
               </div>
-              <div class="cu-field om-s3">
+              <div class="cu-field cu-span-3">
                 <label class="cu-label">Division:</label>
                 <div class="cu-input cu-ro om-ro">{{ presentVillage.DivisionName }}</div>
               </div>
-              <div class="cu-field om-s3">
+              <div class="cu-field cu-span-3">
                 <label class="cu-label">District:</label>
                 <div class="cu-input cu-ro om-ro">{{ presentVillage.DistrictName }}</div>
               </div>
-              <div class="cu-field om-s3">
+              <div class="cu-field cu-span-3">
                 <label class="cu-label">Upazila:</label>
                 <div class="cu-input cu-ro om-ro">{{ presentVillage.UpzilaName }}</div>
               </div>
-              <div class="cu-field om-s3">
+              <div class="cu-field cu-span-3">
                 <label class="cu-label">Thana:</label>
                 <div class="cu-input cu-ro om-ro">{{ presentVillage.ThanaName }}</div>
               </div>
-              <div class="cu-field om-s3">
+              <div class="cu-field cu-span-3">
                 <label class="cu-label">Telephone:</label>
                 <input
                   id="PreTelephone"
@@ -397,7 +391,7 @@
                   (keydown)="onEnterPreTelephoneHandler($event)"
                 />
               </div>
-              <div class="cu-field om-s3">
+              <div class="cu-field cu-span-3">
                 <label class="cu-label">Mobile No: <span class="cu-req">*</span></label>
                 <input
                   id="PreMobile"
@@ -411,7 +405,7 @@
                   appOnlyNumber
                 />
               </div>
-              <div class="cu-field om-s3">
+              <div class="cu-field cu-span-3">
                 <label class="cu-label">Email:</label>
                 <input
                   id="PreEmail"
@@ -422,79 +416,41 @@
                 />
               </div>
 
-              <div class="om-sec">Bangla Address : -</div>
-              <div class="cu-field om-s2">
+              <div class="cu-subhead cu-subhead--minor om-sec">Bangla Address : -</div>
+              <div class="cu-field cu-span-4">
                 <label class="cu-label">Village/Native:</label>
                 <div class="cu-input cu-ro om-ro bijoy-text">{{ presentVillage.VillageNameBang }}</div>
               </div>
-              <div class="cu-field om-s2">
+              <div class="cu-field cu-span-4">
                 <label class="cu-label">Post Office:</label>
                 <div class="cu-input cu-ro om-ro bijoy-text">{{ presentVillage.PostOfficeNameBang }}</div>
               </div>
-              <div class="cu-field om-s2">
+              <div class="cu-field cu-span-4">
                 <label class="cu-label">Division:</label>
                 <div class="cu-input cu-ro om-ro bijoy-text">{{ presentVillage.DiviDescriptionBang }}</div>
               </div>
-              <div class="cu-field om-s2">
+              <div class="cu-field cu-span-4">
                 <label class="cu-label">District:</label>
                 <div class="cu-input cu-ro om-ro bijoy-text">{{ presentVillage.DistDescriptionBang }}</div>
               </div>
-              <div class="cu-field om-s2">
+              <div class="cu-field cu-span-4">
                 <label class="cu-label">Upazila:</label>
                 <div class="cu-input cu-ro om-ro bijoy-text">{{ presentVillage.UpzilaDescriptionBang }}</div>
               </div>
-              <div class="cu-field om-s2">
+              <div class="cu-field cu-span-4">
                 <label class="cu-label">Thana:</label>
                 <div class="cu-input cu-ro om-ro bijoy-text">{{ presentVillage.ThanaDescriptionBang }}</div>
               </div>
             </div>
 
-            <!-- Bangla Information -->
-            <div class="om-grid" id="bangla-information" [hidden]="activeTab !== 'bangla'">
-              <div class="cu-field om-s6">
-                <label class="cu-label">Member Name:</label>
-                <input
-                  id="MemberNameBang"
-                  type="text"
-                  class="cu-input"
-                  formControlName="MemberNameBang"
-                  (keydown)="onEnterMemberNameBangHandler($event)"
-                />
+            <div class="cu-form-grid om-addr" id="permanent-address-b1">
+              <div class="cu-subhead">
+                Permanent Address
+                <button type="button" class="cu-btn cu-btn--danger" (click)="FillParmanentAddress()">
+                  Same as Present Address
+                </button>
               </div>
-              <div class="cu-field om-s6">
-                <label class="cu-label">Father's Name:</label>
-                <input
-                  id="MemFNameBang"
-                  type="text"
-                  class="cu-input bijoy-text"
-                  formControlName="MemFNameBang"
-                  (keydown)="onEnterMemFNameBangHandler($event)"
-                />
-              </div>
-              <div class="cu-field om-s6">
-                <label class="cu-label">Monther's Name:</label>
-                <input
-                  id="MemMNameBang"
-                  type="text"
-                  class="cu-input bijoy-text"
-                  formControlName="MemMNameBang"
-                  (keydown)="onEnterMemMNameBangHandler($event)"
-                />
-              </div>
-              <div class="cu-field om-s6">
-                <label class="cu-label">Spouse's Name</label>
-                <input
-                  id="MemSpouseNameBang"
-                  type="text"
-                  class="cu-input bijoy-text"
-                  formControlName="MemSpouseNameBang"
-                />
-              </div>
-            </div>
-
-            <!-- Permanent Address -->
-            <div class="om-grid" id="permanent-address-b1" [hidden]="activeTab !== 'permanent'">
-              <div class="cu-field om-s8">
+              <div class="cu-field cu-span-8">
                 <label class="cu-label">Address Line:</label>
                 <input
                   type="text"
@@ -503,7 +459,7 @@
                   (keydown)="onEnterPerAddressLine1Handler($event)"
                 />
               </div>
-              <div class="cu-field om-s4">
+              <div class="cu-field cu-span-4">
                 <label class="cu-label">Village/Native:</label>
                 <div class="cu-codelist">
                   <input
@@ -526,60 +482,67 @@
                 </div>
               </div>
 
-              <div class="cu-field om-s3">
+              <div class="cu-field cu-span-3">
                 <label class="cu-label">Post Office:</label>
                 <div class="cu-input cu-ro om-ro">{{ permanentVillage.PostOfficeName }}</div>
               </div>
-              <div class="cu-field om-s3">
+              <div class="cu-field cu-span-3">
                 <label class="cu-label">Division:</label>
                 <div class="cu-input cu-ro om-ro">{{ permanentVillage.DivisionName }}</div>
               </div>
-              <div class="om-s6 om-same">
-                <button type="button" class="cu-btn cu-btn--danger" (click)="FillParmanentAddress()">
-                  Same as Present Address
-                </button>
-              </div>
-              <div class="cu-field om-s3">
+              <div class="cu-field cu-span-3">
                 <label class="cu-label">District:</label>
                 <div class="cu-input cu-ro om-ro">{{ permanentVillage.DistrictName }}</div>
               </div>
-              <div class="cu-field om-s3">
+              <div class="cu-field cu-span-3">
                 <label class="cu-label">Upazila:</label>
                 <div class="cu-input cu-ro om-ro">{{ permanentVillage.UpzilaName }}</div>
               </div>
-              <div class="cu-field om-s3">
+              <div class="cu-field cu-span-3">
                 <label class="cu-label">Thana:</label>
                 <div class="cu-input cu-ro om-ro">{{ permanentVillage.ThanaName }}</div>
               </div>
 
-              <div class="om-sec">Bangla Address : -</div>
-              <div class="cu-field om-s2">
+              <div class="cu-subhead cu-subhead--minor om-sec">Bangla Address : -</div>
+              <div class="cu-field cu-span-4">
                 <label class="cu-label">Village/Native:</label>
                 <div class="cu-input cu-ro om-ro bijoy-text">{{ permanentVillage.VillageNameBang }}</div>
               </div>
-              <div class="cu-field om-s2">
+              <div class="cu-field cu-span-4">
                 <label class="cu-label">Post Office:</label>
                 <div class="cu-input cu-ro om-ro bijoy-text">{{ permanentVillage.PostOfficeNameBang }}</div>
               </div>
-              <div class="cu-field om-s2">
+              <div class="cu-field cu-span-4">
                 <label class="cu-label">Division:</label>
                 <div class="cu-input cu-ro om-ro bijoy-text">{{ permanentVillage.DiviDescriptionBang }}</div>
               </div>
-              <div class="cu-field om-s2">
+              <div class="cu-field cu-span-4">
                 <label class="cu-label">District:</label>
                 <div class="cu-input cu-ro om-ro bijoy-text">{{ permanentVillage.DistDescriptionBang }}</div>
               </div>
-              <div class="cu-field om-s2">
+              <div class="cu-field cu-span-4">
                 <label class="cu-label">Upazila:</label>
                 <div class="cu-input cu-ro om-ro bijoy-text">{{ permanentVillage.UpzilaDescriptionBang }}</div>
               </div>
-              <div class="cu-field om-s2">
+              <div class="cu-field cu-span-4">
                 <label class="cu-label">Thana:</label>
                 <div class="cu-input cu-ro om-ro bijoy-text">{{ permanentVillage.ThanaDescriptionBang }}</div>
               </div>
             </div>
+          </div>
+        </section>
 
-            <!-- Other Information -->
+        <!-- ===================== Other / Bangla / Relation ===================== -->
+        <section class="cu-card om-tabs-card">
+          <div class="om-tabs" role="tablist">
+            <button type="button" role="tab" class="om-tab" [class.om-tab--on]="activeTab === 'other'" (click)="activeTab = 'other'">Other Information</button>
+            <button type="button" role="tab" class="om-tab" [class.om-tab--on]="activeTab === 'bangla'" (click)="activeTab = 'bangla'">Bangla Information</button>
+            @if (memberApplicationForm.value.Gender != 0) {
+              <button type="button" role="tab" class="om-tab" [class.om-tab--on]="activeTab === 'relation'" (click)="activeTab = 'relation'">Relation Information</button>
+            }
+          </div>
+
+          <div class="cu-card__body">
             <div class="om-other" id="other-information-b1" [hidden]="activeTab !== 'other'">
               <div class="om-stack">
                 <div class="cu-field">
@@ -745,10 +708,51 @@
               </div>
             </div>
 
-            <!-- Relation Information -->
+            <div class="cu-form-grid" id="bangla-information" [hidden]="activeTab !== 'bangla'">
+              <div class="cu-field cu-span-6">
+                <label class="cu-label">Member Name:</label>
+                <input
+                  id="MemberNameBang"
+                  type="text"
+                  class="cu-input"
+                  formControlName="MemberNameBang"
+                  (keydown)="onEnterMemberNameBangHandler($event)"
+                />
+              </div>
+              <div class="cu-field cu-span-6">
+                <label class="cu-label">Father's Name:</label>
+                <input
+                  id="MemFNameBang"
+                  type="text"
+                  class="cu-input bijoy-text"
+                  formControlName="MemFNameBang"
+                  (keydown)="onEnterMemFNameBangHandler($event)"
+                />
+              </div>
+              <div class="cu-field cu-span-6">
+                <label class="cu-label">Monther's Name:</label>
+                <input
+                  id="MemMNameBang"
+                  type="text"
+                  class="cu-input bijoy-text"
+                  formControlName="MemMNameBang"
+                  (keydown)="onEnterMemMNameBangHandler($event)"
+                />
+              </div>
+              <div class="cu-field cu-span-6">
+                <label class="cu-label">Spouse's Name</label>
+                <input
+                  id="MemSpouseNameBang"
+                  type="text"
+                  class="cu-input bijoy-text"
+                  formControlName="MemSpouseNameBang"
+                />
+              </div>
+            </div>
+
             <div id="relation-information-b1" [hidden]="activeTab !== 'relation'">
-              <div class="om-grid">
-                <div class="cu-field om-s6">
+              <div class="cu-form-grid">
+                <div class="cu-field cu-span-5">
                   <label class="cu-label">Relation Member No.:</label>
                   <input
                     type="text"
@@ -760,7 +764,7 @@
                     <span class="om-name">{{ item.MemName }}</span>
                   }
                 </div>
-                <div class="cu-field om-s4">
+                <div class="cu-field cu-span-4">
                   <label class="cu-label">Relation :</label>
                   <select class="cu-input cu-select" formControlName="MemRelationType">
                     <option value="0">-Select-</option>
@@ -769,7 +773,7 @@
                     }
                   </select>
                 </div>
-                <div class="om-s2 om-same">
+                <div class="cu-span-3 cu-field-btn">
                   <!-- no type attribute, as before (it stays the form's default button) -->
                   <button class="cu-btn" (click)="viewTable()">View Relation</button>
                 </div>
@@ -813,61 +817,7 @@
       </div>
 
       <!-- ===================== Photo / Signature / Card (new) ===================== -->
-      <aside class="cu-card om-images" aria-label="Member images">
-        @for (slot of imageSlots; track slot.kind) {
-          <div class="om-images__head">
-            <b>{{ slot.title }}</b><span class="om-new">নতুন</span>
-          </div>
-          <div
-            class="om-drop"
-            [class.om-drop--photo]="slot.kind === 'photo'"
-            [class.om-drop--sig]="slot.kind === 'signature'"
-            [class.om-drop--card]="slot.kind === 'card'"
-            [class.om-drop--over]="dragOver === slot.kind"
-            [class.om-drop--filled]="!!images[slot.kind]"
-            role="button"
-            tabindex="-1"
-            [attr.aria-label]="slot.prompt"
-            (click)="fileInput.click()"
-            (dragover)="onImageDragOver($event, slot.kind)"
-            (dragleave)="dragOver = null"
-            (drop)="onImageDrop($event, slot.kind)"
-          >
-            @if (images[slot.kind]; as img) {
-              <img [src]="img.url" [alt]="slot.title + ' preview'" />
-            } @else {
-              @if (slot.kind === 'photo') {
-                <svg width="48" height="48" viewBox="0 0 64 64" aria-hidden="true">
-                  <circle cx="32" cy="24" r="12" fill="currentColor" opacity=".35" />
-                  <path d="M10 58c2-12 11-18 22-18s20 6 22 18" fill="currentColor" opacity=".35" />
-                </svg>
-              }
-              <span>{{ slot.prompt }}</span>
-            }
-          </div>
-          <input
-            #fileInput
-            type="file"
-            accept="image/jpeg,image/png"
-            hidden
-            tabindex="-1"
-            (change)="onImageChosen($event, slot.kind)"
-          />
-          @if (images[slot.kind]; as img) {
-            <div class="om-file">
-              <span class="om-file__name" [title]="img.file.name">{{ img.file.name }} · {{ img.file.size / 1024 | number: '1.0-0' }} KB</span>
-              <button type="button" class="om-link" tabindex="-1" (click)="clearImage(slot.kind)">Remove</button>
-            </div>
-          }
-          @if (imageErrors[slot.kind]) {
-            <div class="om-error">{{ imageErrors[slot.kind] }}</div>
-          }
-        }
-        <div class="cu-muted om-note">
-          Submit-এর সাথেই ছবি save হবে। ছবি upload-এর সময় ছোট করা হবে (≈১২০০px / ২০০ KB)। আগের uploadimg table-এ যাবে,
-          তাই Picture/Signature Authorization আর ID Card report আগের মতো চলবে।
-        </div>
-      </aside>
+      <app-member-image-panel saveLabel="Submit"></app-member-image-panel>
     </div>
 
     @if (toogle) {

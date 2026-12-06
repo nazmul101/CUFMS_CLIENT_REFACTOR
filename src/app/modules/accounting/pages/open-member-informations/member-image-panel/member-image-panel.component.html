@@ -1,0 +1,62 @@
+<aside class="cu-card mip" aria-label="Member images">
+  @for (slot of imageSlots; track slot.kind) {
+    <div class="mip__head">
+      <b>{{ slot.title }}</b>
+      @if (stored[slot.kind] && !images[slot.kind]) {
+        <span class="mip__tag">Current</span>
+      } @else if (stored[slot.kind] && images[slot.kind]) {
+        <span class="mip__tag mip__tag--new">Replaces current</span>
+      } @else {
+        <span class="mip__new">নতুন</span>
+      }
+    </div>
+    <div
+      class="mip__drop"
+      [class.mip__drop--photo]="slot.kind === 'photo'"
+      [class.mip__drop--sig]="slot.kind === 'signature'"
+      [class.mip__drop--card]="slot.kind === 'card'"
+      [class.mip__drop--over]="dragOver === slot.kind"
+      [class.mip__drop--filled]="!!images[slot.kind] || !!stored[slot.kind]"
+      role="button"
+      tabindex="-1"
+      [attr.aria-label]="stored[slot.kind] ? slot.title + ': click or drop a file to replace' : slot.prompt"
+      (click)="fileInput.click()"
+      (dragover)="onImageDragOver($event, slot.kind)"
+      (dragleave)="dragOver = null"
+      (drop)="onImageDrop($event, slot.kind)"
+    >
+      @if (images[slot.kind]; as img) {
+        <img [src]="img.url" [alt]="slot.title + ' preview'" />
+      } @else if (stored[slot.kind]; as cur) {
+        <img [src]="cur.url" [alt]="slot.title + ' (current)'" />
+      } @else {
+        @if (slot.kind === 'photo') {
+          <svg width="48" height="48" viewBox="0 0 64 64" aria-hidden="true">
+            <circle cx="32" cy="24" r="12" fill="currentColor" opacity=".35" />
+            <path d="M10 58c2-12 11-18 22-18s20 6 22 18" fill="currentColor" opacity=".35" />
+          </svg>
+        }
+        <span>{{ loading ? 'Loading…' : slot.prompt }}</span>
+      }
+    </div>
+    <input #fileInput type="file" accept="image/jpeg,image/png" hidden tabindex="-1" (change)="onImageChosen($event, slot.kind)" />
+    @if (images[slot.kind]; as img) {
+      <div class="mip__file">
+        <span class="mip__name" [title]="img.file.name">{{ img.file.name }} · {{ img.file.size / 1024 | number: '1.0-0' }} KB</span>
+        <button type="button" class="mip__link" tabindex="-1" (click)="clearImage(slot.kind)">Remove</button>
+      </div>
+    } @else if (stored[slot.kind]; as cur) {
+      <div class="mip__file">
+        <span class="mip__name">Saved · {{ cur.bytes / 1024 | number: '1.0-0' }} KB</span>
+        <button type="button" class="mip__link mip__link--plain" tabindex="-1" (click)="fileInput.click()">Replace</button>
+      </div>
+    }
+    @if (imageErrors[slot.kind]) {
+      <div class="mip__error">{{ imageErrors[slot.kind] }}</div>
+    }
+  }
+  <div class="cu-muted mip__note">
+    {{ saveLabel }}-এর সাথেই ছবি save হবে। ছবি upload-এর সময় ছোট করা হবে (≈১২০০px / ২০০ KB)। আগের uploadimg table-এ যাবে,
+    তাই Picture/Signature Authorization আর ID Card report আগের মতো চলবে।
+  </div>
+</aside>
