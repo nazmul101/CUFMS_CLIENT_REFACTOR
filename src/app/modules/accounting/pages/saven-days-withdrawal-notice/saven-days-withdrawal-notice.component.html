@@ -1,5 +1,11 @@
 <app-accounting-wrapper>
-  <form [formGroup]="SevenDaysWithdrawalForm">
+  <form [formGroup]="SevenDaysWithdrawalForm" class="cu-page sf cu-ui">
+    <div class="sf-top">
+      <div>
+        <div class="cu-crumb">Special Function &rsaquo; Deposit Special Function &rsaquo; Saven Days Withdrawal Notice</div>
+        <h1 class="cu-page-title">Saven Days Withdrawal Notice</h1>
+      </div>
+    </div>
     <div class="mx-auto border col-md-7">
       <p class="bg-dark title">Standard Account Seven Day Notice</p>
       <div class="form-row">
@@ -24,7 +30,7 @@
           <div class="buttons mb-2">
             <button
               type="button"
-              class="btn btn-success ml-5"
+              class="btn btn-success ml-5 sf-primary"
               (click)="SubmitHandler()"
               >
               Submit
@@ -168,7 +174,7 @@
                               </button>
                               <button
                                 type="button"
-                                class="btn btn-info ml-5"
+                                class="btn btn-info ml-5 sf-danger"
                                 (click)="AddEditCancelNotice(2)"
                                 >
                                 Cancel Notice

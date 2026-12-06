@@ -1,0 +1,40 @@
+{
+  "fields": [
+    "label: Compose Sms: [Valid Max. 300 Character's]",
+    "label: Sms Port :",
+    "input[checkbox]: null readonly=false disabled=false",
+    "label: Collector Code:",
+    "input[text]: CollectorCode readonly=false disabled=true",
+    "select: CollectorCodeDDL ro=true opts=true",
+    "input[checkbox]: null readonly=false disabled=false",
+    "label: Group Name:",
+    "input[text]: GroupName readonly=false disabled=true",
+    "select: GroupNameDDL ro=true opts=true",
+    "input[radio]: GreetingsRb readonly=false disabled=false",
+    "label: General Greetings",
+    "input[radio]: GreetingsRb readonly=false disabled=false",
+    "label: BirthDay Greetings",
+    "input[radio]: GreetingsRb readonly=false disabled=false",
+    "label: Anniversary Greetings",
+    "textarea[textarea]: GreetingSMS readonly=false disabled=false",
+    "button: Generate SMS",
+    "button: Save SMS",
+    "button: Send SMS",
+    "button: About"
+  ],
+  "enter": [
+    "start: input:",
+    "input:",
+    "input:",
+    "input:",
+    "input:",
+    "input:",
+    "input:",
+    "input:",
+    "input:",
+    "input:",
+    "input:",
+    "input:",
+    "input:"
+  ]
+}

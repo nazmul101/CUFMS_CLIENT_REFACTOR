@@ -1,5 +1,11 @@
 <app-accounting-wrapper>
-  <form [formGroup]="memberTransferForm">
+  <form [formGroup]="memberTransferForm" class="cu-page sf cu-ui">
+    <div class="sf-top">
+      <div>
+        <div class="cu-crumb">Special Function &rsaquo; Transfer Function &rsaquo; Member Transfer</div>
+        <h1 class="cu-page-title">Member Transfer</h1>
+      </div>
+    </div>
     <div class="mx-auto border col-md-7">
       <p class="bg-dark title">Transfer Member No.</p>
       <div class="form-row  mx-auto">
@@ -22,7 +28,7 @@
         }
         @if (btnProcess) {
           <div class="form-row ml-0 mt-2 mx-auto">
-            <button class="btn btn-info" (click)="btnTransferClick()">Transfer</button>
+            <button class="btn btn-info sf-primary" (click)="btnTransferClick()">Transfer</button>
           </div>
         }
       </div>

@@ -1,6 +1,12 @@
 <app-accounting-wrapper>
 
-  <form [formGroup]="timeAllowenceForm">
+  <form [formGroup]="timeAllowenceForm" class="cu-page sf cu-ui">
+    <div class="sf-top">
+      <div>
+        <div class="cu-crumb">Special Function &rsaquo; Loan Special Function &rsaquo; Loan Time Allowance [TA]</div>
+        <h1 class="cu-page-title">Loan Time Allowance [TA]</h1>
+      </div>
+    </div>
     <div class="mx-auto border col-md-8">
       <p class="mt-1 bg-dark title">
       Time Allotment</p>
@@ -17,7 +23,7 @@
         </div>
         <div class="buttons col-md-3 mt-3 mx-auto mb-2">
           <!-- (click)="submitData()" -->
-          <button type="button" class="btn btn_1" (click)="submitButtonClick()">Submit</button>
+          <button type="button" class="btn btn_1 sf-primary" (click)="submitButtonClick()">Submit</button>
           <!-- <button type="button"  class="btn ml-5">Exit</button> -->
         </div>
       </div>
@@ -175,7 +181,7 @@
           </table>
           <div class="buttons col-md-4 mt-3 mx-auto">
             <!-- (click)="submitData()" -->
-            <button type="button" class="btn btn_1 ml-5" (click)="updateData()">Update</button>
+            <button type="button" class="btn btn_1 ml-5 sf-primary" (click)="updateData()">Update</button>
             <button type="button" class="btn ml-5">Return Schedule</button>
           </div>
 

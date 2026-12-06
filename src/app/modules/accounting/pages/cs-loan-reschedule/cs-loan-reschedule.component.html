@@ -1,8 +1,14 @@
 <app-accounting-wrapper>
   <form
     [formGroup]="csLoanReScheduleForm"
-    class="d-flex ml-0 pl-0"
+    class="d-flex ml-0 pl-0 cu-page sf cu-ui"
     >
+    <div class="sf-top">
+      <div>
+        <div class="cu-crumb">Special Function &rsaquo; Loan Special Function &rsaquo; Loan Re-Schedule</div>
+        <h1 class="cu-page-title">Loan Re-Schedule</h1>
+      </div>
+    </div>
     <div class="mx-auto border col-md-9">
       <div class="bg-dark title row-md-12 d-flex m-0 p-0">
         <div class="col-md-9 ml-0 pl-0">Loan Schedule Transaction</div>
@@ -328,7 +334,7 @@
                                                                 </button>
                                                                 <button
                                                                   type="button"
-                                                                  class="btn button btn-primary mr-4 col-md-2 pr-2"
+                                                                  class="btn button btn-primary mr-4 col-md-2 pr-2 sf-danger"
                                                                   (click)="ngOnInit()"
                                                                   >
                                                                   Cancel

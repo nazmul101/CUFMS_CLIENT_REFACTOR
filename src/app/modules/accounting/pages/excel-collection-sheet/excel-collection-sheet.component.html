@@ -2,8 +2,14 @@
   <form
     [formGroup]="excelCollectionForm"
     novalidate
-    class="mx-auto border col-md-6 main-container pb-3"
+    class="mx-auto border col-md-6 main-container pb-3 cu-page sf cu-ui"
     >
+    <div class="sf-top">
+      <div>
+        <div class="cu-crumb">Special Function &rsaquo; Data Export To Excel &rsaquo; Excel Collection &amp; Disbursement Sheet</div>
+        <h1 class="cu-page-title">Excel Collection &amp; Disbursement Sheet</h1>
+      </div>
+    </div>
     <p class="bg-dark title">Excel Sheet Collection</p>
     <div class="form-row">
       <label class="col-md-2"
@@ -109,7 +115,7 @@
                     type="button"
                     (click)="onSave()"
                     style="float: right; background-color: #28a745"
-                    class="btn ml-2 btn-success"
+                    class="btn ml-2 btn-success sf-primary"
                     >
                     Save
                   </button>

@@ -1,0 +1,31 @@
+{
+  "fields": [
+    "label: Member No :*",
+    "input[text]: MemNo readonly=false disabled=false",
+    "label: Account Type :",
+    "input[text]: AccountType readonly=false disabled=false",
+    "select: SelectedAccountType ro=false opts=true",
+    "label: Account No :",
+    "label: Ledger Balance :",
+    "input[text]: LedgerBalance readonly=false disabled=true",
+    "label: Member No :*",
+    "input[text]: TrnMemNo readonly=false disabled=false",
+    "button: Transfer",
+    "button: About"
+  ],
+  "enter": [
+    "start: MemNo#MemberNo",
+    "AccountType",
+    "TrnMemNo#TrnMemberNo",
+    "TrnMemNo#TrnMemberNo",
+    "TrnMemNo#TrnMemberNo",
+    "TrnMemNo#TrnMemberNo",
+    "TrnMemNo#TrnMemberNo",
+    "TrnMemNo#TrnMemberNo",
+    "TrnMemNo#TrnMemberNo",
+    "TrnMemNo#TrnMemberNo",
+    "TrnMemNo#TrnMemberNo",
+    "TrnMemNo#TrnMemberNo",
+    "TrnMemNo#TrnMemberNo"
+  ]
+}

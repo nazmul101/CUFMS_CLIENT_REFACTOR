@@ -10,7 +10,7 @@ import { AccountingService } from '../../services/accounting.service';
 @Component({
     selector: 'app-collector-transfer',
     templateUrl: './collector-transfer.component.html',
-    styleUrls: ['./collector-transfer.component.css'],
+    styleUrls: ['./collector-transfer.component.css', '../_special-function.css'],
     changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })

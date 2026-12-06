@@ -15,7 +15,7 @@ import { SelectListFilter } from 'src/app/filters/select-list-filter';
 @Component({
     selector: 'app-excel-collection-sheet',
     templateUrl: './excel-collection-sheet.component.html',
-    styleUrls: ['./excel-collection-sheet.component.css'],
+    styleUrls: ['./excel-collection-sheet.component.css', '../_special-function.css'],
     changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })

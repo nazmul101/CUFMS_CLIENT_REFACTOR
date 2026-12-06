@@ -1,5 +1,11 @@
 <app-accounting-wrapper>
-  <form [formGroup]="AutoAnniversaryProcessForm">
+  <form [formGroup]="AutoAnniversaryProcessForm" class="cu-page sf cu-ui">
+    <div class="sf-top">
+      <div>
+        <div class="cu-crumb">Special Function &rsaquo; Auto Processing &rsaquo; Auto Anniversary Process</div>
+        <h1 class="cu-page-title">Auto Anniversary Process</h1>
+      </div>
+    </div>
     <div class="mx-auto border col-md-6">
       <p class="mt-1 bg-dark title">Auto Anniversary Processing</p>
       <div class="form-row">
@@ -49,7 +55,7 @@
             @if (accInfoList.ShowPostBtn) {
               <button
                 type="button"
-                class="btn btn-info"
+                class="btn btn-info sf-primary"
                 id="btn1"
                 (click)="Post()"
                 >
@@ -59,7 +65,7 @@
             @if (accInfoList.ShowReverseBtn) {
               <button
                 type="button"
-                class="btn btn-danger"
+                class="btn btn-danger sf-danger"
                 id="btn1"
                 (click)="Reverse()"
                 >

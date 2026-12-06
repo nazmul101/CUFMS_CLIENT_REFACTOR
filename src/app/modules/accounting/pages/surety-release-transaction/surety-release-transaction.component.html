@@ -1,6 +1,12 @@
 <app-accounting-wrapper>
 
-  <form [formGroup]="suretyReleaseForm">
+  <form [formGroup]="suretyReleaseForm" class="cu-page sf cu-ui">
+    <div class="sf-top">
+      <div>
+        <div class="cu-crumb">Special Function &rsaquo; Loan Special Function &rsaquo; Loan Surety Release</div>
+        <h1 class="cu-page-title">Loan Surety Release</h1>
+      </div>
+    </div>
     <div class="mx-auto border col-md-11">
       <p class="bg-dark title">
       Surety Release Transaction</p>
@@ -158,7 +164,7 @@
           </td>
           <td>
             @if (showUpdate) {
-              <button type="button" (click)="btnUpdateClick()" class="btn ml-5" >Update</button>
+              <button type="button" (click)="btnUpdateClick()" class="btn ml-5 sf-primary" >Update</button>
             }
           </td>
         </tr>

@@ -1,5 +1,11 @@
 <app-accounting-wrapper>
-  <form [formGroup]="AccountTransferForm">
+  <form [formGroup]="AccountTransferForm" class="cu-page sf cu-ui">
+    <div class="sf-top">
+      <div>
+        <div class="cu-crumb">Special Function &rsaquo; Transfer Function &rsaquo; Account Transfer</div>
+        <h1 class="cu-page-title">Account Transfer</h1>
+      </div>
+    </div>
     <div class="mx-auto border col-md-7">
       <p class="bg-dark title">Account Transfer From</p>
       <div class="form-row">
@@ -149,7 +155,7 @@
                         </div>
                       </div>
                       <div class="buttons col-md-11">
-                        <button type="button" class="btn btn-success" (click)="Transfer()">
+                        <button type="button" class="btn btn-success sf-primary" (click)="Transfer()">
                           Transfer
                         </button>
                       </div>

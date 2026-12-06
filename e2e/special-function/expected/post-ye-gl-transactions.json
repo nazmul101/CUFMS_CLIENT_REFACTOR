@@ -1,0 +1,16 @@
+{
+  "fields": [
+    "input[text]: CtrlTrnDate readonly=true disabled=false",
+    "button: Final Post",
+    "th: Vch. No",
+    "th: GL Code",
+    "th: GL Code Name",
+    "th: Description",
+    "th: Debit",
+    "th: Credit",
+    "button: About"
+  ],
+  "enter": [
+    "(no focusable input)"
+  ]
+}

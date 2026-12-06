@@ -1,5 +1,11 @@
 <app-accounting-wrapper>
-  <form [formGroup]="AccountBalanceTransfer">
+  <form [formGroup]="AccountBalanceTransfer" class="cu-page sf cu-ui">
+    <div class="sf-top">
+      <div>
+        <div class="cu-crumb">Special Function &rsaquo; Transfer Function &rsaquo; A/c To A/c Balance Transfer</div>
+        <h1 class="cu-page-title">A/c To A/c Balance Transfer</h1>
+      </div>
+    </div>
     <div class="mx-auto border col-md-7">
       <p class="bg-dark title">A/c To A/c Balance Transfer</p>
       <div class="form-row">
@@ -174,10 +180,10 @@
                                             >
                                             Process
                                           </button>
-                                          <button type="button" class="btn btn-info" (click)="PostHandler()">
+                                          <button type="button" class="btn btn-info sf-primary" (click)="PostHandler()">
                                             Post
                                           </button>
-                                          <button type="button" class="btn btn-danger" (click)="ReverseHandler()">
+                                          <button type="button" class="btn btn-danger sf-danger" (click)="ReverseHandler()">
                                             Reverse
                                           </button>
                                           <button

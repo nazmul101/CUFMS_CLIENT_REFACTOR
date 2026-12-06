@@ -11,7 +11,7 @@ import { MemberStatusModel } from '../../models/member-application.model';
 @Component({
     selector: 'app-member-status-change',
     templateUrl: './member-status-change.component.html',
-    styleUrls: ['./member-status-change.component.css'],
+    styleUrls: ['./member-status-change.component.css', '../_special-function.css'],
     changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })

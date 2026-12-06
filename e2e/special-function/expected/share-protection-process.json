@@ -1,0 +1,35 @@
+{
+  "fields": [
+    "label: A/C Type:",
+    "input[text]: AccountTypeCode readonly=false disabled=true",
+    "select: AccountTypeId ro=false opts=true",
+    "label: GL Debit Code:",
+    "label: GL Credit Code:",
+    "label: Deduct Account Type:",
+    "label: Rate:",
+    "label: Input Voucher No.:",
+    "input[text]: VoucherNo readonly=false disabled=false",
+    "th: Branch",
+    "th: Calculation Status",
+    "button: Calculation",
+    "button: View - Details",
+    "button: Post",
+    "button: Post - Reverse",
+    "button: About"
+  ],
+  "enter": [
+    "start: AccountTypeId",
+    "AccountTypeId",
+    "AccountTypeId",
+    "AccountTypeId",
+    "AccountTypeId",
+    "AccountTypeId",
+    "AccountTypeId",
+    "AccountTypeId",
+    "AccountTypeId",
+    "AccountTypeId",
+    "AccountTypeId",
+    "AccountTypeId",
+    "AccountTypeId"
+  ]
+}

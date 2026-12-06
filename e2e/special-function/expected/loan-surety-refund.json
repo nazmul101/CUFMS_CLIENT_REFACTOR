@@ -1,0 +1,34 @@
+{
+  "fields": [
+    "label: Surety Member:*",
+    "input[text]: SuretyMemberNo readonly=false disabled=false",
+    "label: Loan Member:*",
+    "input[text]: LoanMemberNo readonly=false disabled=false",
+    "button: Submit",
+    "input[text]: LoanApplicationNo readonly=true disabled=false",
+    "input[text]: OutstandingBalance readonly=true disabled=false",
+    "input[text]: SuretyReleaseAmount readonly=true disabled=false",
+    "input[text]: CorrespondingAccNo readonly=true disabled=false",
+    "input[text]: InterestAmount readonly=false disabled=false",
+    "input[text]: CorrespondingBalance readonly=true disabled=false",
+    "input[text]: TotalTransactionAmt readonly=true disabled=false",
+    "input[text]: InputVoucherNo readonly=false disabled=false",
+    "button: Update",
+    "button: About"
+  ],
+  "enter": [
+    "start: SuretyMemberNo",
+    "LoanMemberNo",
+    "InterestAmount",
+    "InputVoucherNo",
+    "InputVoucherNo",
+    "InputVoucherNo",
+    "InputVoucherNo",
+    "InputVoucherNo",
+    "InputVoucherNo",
+    "InputVoucherNo",
+    "InputVoucherNo",
+    "InputVoucherNo",
+    "InputVoucherNo"
+  ]
+}

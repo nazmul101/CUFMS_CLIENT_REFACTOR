@@ -1,6 +1,12 @@
 <app-accounting-wrapper>
 
-  <form [formGroup]='YEProLossAppTrnForm'>
+  <form [formGroup]='YEProLossAppTrnForm' class="cu-page sf cu-ui">
+    <div class="sf-top">
+      <div>
+        <div class="cu-crumb">Special Function &rsaquo; Year End Transaction &rsaquo; YE Profit &amp; Loss Appropriation Transaction</div>
+        <h1 class="cu-page-title">YE Profit &amp; Loss Appropriation Transaction</h1>
+      </div>
+    </div>
     <div class="mx-auto border col-md-7">
       <div class="bg-dark title row-md-12 ml-0 pl-0 d-flex">
         <div class="col-md-9 ml-0 pl-0">Year End Profit Loss Appropriation Transaction</div>
@@ -31,7 +37,7 @@
               <button  type="button" (click)="setParameter1()"  class="btn btn-primary ml-3">Preview / Print</button>
             }
             @if (showVoucher) {
-              <button  type="button" (click)="postBtnClick()"  class="btn btn-info ml-3">Post</button>
+              <button  type="button" (click)="postBtnClick()"  class="btn btn-info ml-3 sf-primary">Post</button>
             }
 
             <!-- <button type="button"  (click)="exitPage()" class="btn ml-5" >Exit</button> -->

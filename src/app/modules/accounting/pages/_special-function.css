@@ -1,0 +1,225 @@
+/*
+ * Special Function pages, new UI. Page-level styles shared by the pages under Special Function
+ * (imported through each component's styleUrls). Styling only: the templates keep their ids,
+ * formControlNames, handlers, labels and element order; the legacy Bootstrap markup inside
+ * `.cu-page.sf` is re-skinned here with the cu-* tokens (design boards SFStandardProcess,
+ * SFAutoRenewal, SFStatusChange).
+ */
+.sf.cu-page {
+  font-family: var(--cu-font-sans);
+  font-size: var(--cu-fs-body);
+  color: var(--cu-text);
+}
+.sf .sf-top {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+.sf .sf-top .cu-page-title {
+  margin-top: 2px;
+}
+
+/* ---------- Cards ---------- */
+.sf .card {
+  background: var(--cu-surface, #fff);
+  border: 1px solid var(--cu-border);
+  border-radius: var(--cu-radius-panel);
+  box-shadow: none;
+  margin-bottom: 14px;
+}
+.sf .card-body {
+  padding: 14px 16px;
+}
+.sf p.title,
+.sf .title {
+  background: var(--cu-surface, #fff) !important;
+  color: var(--cu-text) !important;
+  border: 1px solid var(--cu-border);
+  border-bottom: 0;
+  border-radius: var(--cu-radius-panel) var(--cu-radius-panel) 0 0;
+  padding: 10px 16px !important;
+  margin: 0 !important;
+  text-align: left !important;
+  font-size: var(--cu-fs-card-title) !important;
+  font-weight: 600 !important;
+}
+.sf p.title + .card,
+.sf .title + .card {
+  border-radius: 0 0 var(--cu-radius-panel) var(--cu-radius-panel);
+}
+.sf p.title + .card {
+  border-top: 1px solid var(--cu-divider);
+}
+
+/* ---------- Grid ---------- */
+.sf .row {
+  margin-left: -7px;
+  margin-right: -7px;
+  align-items: center;
+}
+.sf .row > [class*='col-'] {
+  padding-left: 7px;
+  padding-right: 7px;
+}
+.sf .form-group {
+  margin-bottom: 10px;
+}
+.sf .col-form-label,
+.sf label {
+  font-size: var(--cu-fs-label);
+  font-weight: 500;
+  color: var(--cu-muted);
+}
+
+/* ---------- Fields ---------- */
+.sf .form-control,
+.sf input[type='text'],
+.sf input[type='number'],
+.sf input[type='date'],
+.sf select,
+.sf textarea {
+  font: var(--cu-fs-body) var(--cu-font-sans);
+  height: var(--cu-field-h);
+  box-sizing: border-box;
+  padding: 0 10px !important;
+  border: 1px solid var(--cu-border);
+  border-radius: var(--cu-radius-field);
+  background-color: var(--cu-surface, #fff);
+  color: var(--cu-text);
+  box-shadow: none !important;
+}
+.sf textarea {
+  height: auto;
+  padding: 6px 10px !important;
+}
+.sf .form-control:focus,
+.sf input:focus,
+.sf select:focus,
+.sf textarea:focus {
+  border-color: var(--cu-primary);
+  outline: 3px solid var(--cu-focus-ring);
+}
+.sf .form-control:disabled,
+.sf .form-control[readonly],
+.sf input:disabled,
+.sf input[readonly],
+.sf select:disabled,
+.sf textarea:disabled {
+  background-color: var(--cu-readonly);
+  color: var(--cu-text);
+}
+.sf input[type='checkbox'],
+.sf input[type='radio'] {
+  height: auto;
+  box-shadow: none;
+}
+
+/* ---------- Buttons / action bar ---------- */
+.sf .btn,
+.sf .btn_1,
+.sf .btn-verify,
+.sf .btn-reject,
+.sf .btn-print {
+  font: 600 13px var(--cu-font-sans);
+  height: var(--cu-button-h);
+  padding: 0 16px !important;
+  border-radius: var(--cu-radius-button) !important;
+  border: 1px solid var(--cu-border);
+  background: var(--cu-surface, #fff);
+  color: var(--cu-text);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+  margin-top: 4px;
+  margin-bottom: 4px;
+}
+.sf .btn:disabled {
+  opacity: 0.55;
+}
+.sf .btn-success,
+.sf .btn-primary,
+.sf .btn-verify {
+  background: var(--cu-surface, #fff);
+  border-color: var(--cu-border);
+  color: var(--cu-text);
+}
+.sf .btn.sf-primary,
+.sf .sf-primary {
+  background: var(--cu-primary);
+  border-color: var(--cu-primary);
+  color: #fff;
+}
+.sf .btn.sf-danger,
+.sf .sf-danger,
+.sf .btn-danger,
+.sf .btn-reject {
+  background: var(--cu-surface, #fff);
+  border-color: var(--cu-danger-border);
+  color: var(--cu-danger);
+}
+.sf .btn-info,
+.sf .btn-secondary {
+  background: var(--cu-surface, #fff);
+  border-color: var(--cu-border);
+  color: var(--cu-text);
+}
+.sf .buttons {
+  margin: 12px 0 0 !important;
+  padding: 12px 16px;
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  border: 1px solid var(--cu-border);
+  border-radius: var(--cu-radius-panel);
+  background: #fafbfd;
+}
+.sf .buttons .btn {
+  margin: 0 !important;
+}
+
+/* ---------- Tables ---------- */
+.sf table {
+  border-collapse: collapse;
+  width: 100%;
+  font-size: var(--cu-fs-body);
+  background: var(--cu-surface, #fff);
+}
+.sf table th,
+.sf #Data th {
+  background: var(--cu-readonly) !important;
+  color: var(--cu-muted) !important;
+  font-size: 11px;
+  font-weight: 600;
+  text-align: left;
+  padding: 7px 12px !important;
+  border: 0 !important;
+  border-bottom: 1px solid var(--cu-divider) !important;
+}
+.sf table td,
+.sf #Data td {
+  padding: 7px 12px !important;
+  border: 0 !important;
+  border-top: 1px solid var(--cu-divider) !important;
+}
+.sf table tr:nth-child(even) {
+  background-color: transparent !important;
+}
+.sf #Data,
+.sf .table-responsive,
+.sf .set-height {
+  border: 1px solid var(--cu-border);
+  border-radius: var(--cu-radius-panel);
+  overflow: auto;
+}
+.sf .item-line {
+  border-bottom: 1px solid var(--cu-divider);
+  padding: 6px 4px;
+  font-size: var(--cu-fs-body);
+}
+.sf .cal-period {
+  font-size: var(--cu-fs-body);
+}

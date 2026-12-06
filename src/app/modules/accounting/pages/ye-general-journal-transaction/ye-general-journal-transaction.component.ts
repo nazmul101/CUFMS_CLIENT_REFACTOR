@@ -33,7 +33,7 @@ import { UserInfo } from 'src/app/Models/Common.model';
 @Component({
     selector: 'app-ye-general-journal-transaction',
     templateUrl: './ye-general-journal-transaction.component.html',
-    styleUrls: ['./ye-general-journal-transaction.component.css'],
+    styleUrls: ['./ye-general-journal-transaction.component.css', '../_special-function.css'],
     changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })

@@ -20,7 +20,7 @@ import { AutoAnniversaryService } from 'src/app/services/auto-anniversary.servic
 @Component({
     selector: 'app-auto-anniversary-processing',
     templateUrl: './auto-anniversary-processing.component.html',
-    styleUrls: ['./auto-anniversary-processing.component.css'],
+    styleUrls: ['./auto-anniversary-processing.component.css', '../_special-function.css'],
     changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })

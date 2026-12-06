@@ -1,5 +1,11 @@
 <app-accounting-wrapper>
-  <form [formGroup]='yeGrneralJournalTransactionForm'>
+  <form [formGroup]='yeGrneralJournalTransactionForm' class="cu-page sf cu-ui">
+    <div class="sf-top">
+      <div>
+        <div class="cu-crumb">Special Function &rsaquo; Year End Transaction &rsaquo; YE General Journal Transactions</div>
+        <h1 class="cu-page-title">YE General Journal Transactions</h1>
+      </div>
+    </div>
     <div class="mx-auto border col-md-10 main-container">
       <!-- <div class="mt-1 bg-dark title row-md-12 d-flex">
       <div class="col-md-9 ml-0 pl-0">Year End General Journal Transaction</div>
@@ -207,10 +213,10 @@
             <div class="mx-auto mt-5 col-md-11">
               <div class="d-flex ">
                 <div class="col-md-2">
-                  <button id="btnUpdate" type="button" (click)="updateVerify()"  class="btn btn_1 ml-5">Update</button>
+                  <button id="btnUpdate" type="button" (click)="updateVerify()"  class="btn btn_1 ml-5 sf-primary">Update</button>
                 </div>
                 <div class="col-md-2 ml-0 pl-1">
-                  <button type="button" (click)="cancelPage()" class="btn ml-5">Cancel</button>
+                  <button type="button" (click)="cancelPage()" class="btn ml-5 sf-danger">Cancel</button>
                 </div>
                 <!-- <div class="col-md-2 ml-0 pl-1">
                 <button type="button" (click)="exitPage()" class="btn ml-5">Exit</button>

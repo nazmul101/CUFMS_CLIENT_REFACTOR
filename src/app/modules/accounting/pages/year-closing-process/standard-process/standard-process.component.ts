@@ -26,7 +26,7 @@ import { YearClosingProcessService } from '../../../services/year-closing-proces
 @Component({
     selector: 'app-standard-process',
     templateUrl: './standard-process.component.html',
-    styleUrls: ['./standard-process.component.css'],
+    styleUrls: ['./standard-process.component.css', '../../_special-function.css'],
     changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })

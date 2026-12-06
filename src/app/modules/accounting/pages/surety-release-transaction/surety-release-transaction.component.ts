@@ -11,7 +11,7 @@ import { SuretyReleaseTransactionService } from '../../services/surety-release-t
 @Component({
     selector: 'app-surety-release-transaction',
     templateUrl: './surety-release-transaction.component.html',
-    styleUrls: ['./surety-release-transaction.component.css'],
+    styleUrls: ['./surety-release-transaction.component.css', '../_special-function.css'],
     changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })

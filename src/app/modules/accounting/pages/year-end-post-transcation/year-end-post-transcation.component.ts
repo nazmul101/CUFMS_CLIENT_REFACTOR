@@ -9,7 +9,7 @@ import { YearEndService } from '../../services/year-end.service';
 @Component({
     selector: 'app-year-end-post-transcation',
     templateUrl: './year-end-post-transcation.component.html',
-    styleUrls: ['./year-end-post-transcation.component.css'],
+    styleUrls: ['./year-end-post-transcation.component.css', '../_special-function.css'],
     changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })

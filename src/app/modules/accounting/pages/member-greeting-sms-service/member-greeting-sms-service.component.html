@@ -1,5 +1,11 @@
 <app-accounting-wrapper>
-  <form [formGroup]="greetingSMSForm">
+  <form [formGroup]="greetingSMSForm" class="cu-page sf cu-ui">
+    <div class="sf-top">
+      <div>
+        <div class="cu-crumb">Special Function &rsaquo; Mobile SMS Service &rsaquo; SMS Greetings Service</div>
+        <h1 class="cu-page-title">SMS Greetings Service</h1>
+      </div>
+    </div>
     <div class="mx-auto border col-md-7">
       <p class="bg-dark title">Member's Greeting SMS Service</p>
       <div>
@@ -135,7 +141,7 @@
                       </button>
                       <button
                         type="button"
-                        class="btn btn-info"
+                        class="btn btn-info sf-primary"
                         style="margin-left: 20px"
                         (click)="SaveSMS()"
                         >
@@ -143,7 +149,7 @@
                       </button>
                       <button
                         type="button"
-                        class="btn btn-success"
+                        class="btn btn-success sf-primary"
                         style="margin-left: 20px"
                         (click)="SendSMS()"
                         >

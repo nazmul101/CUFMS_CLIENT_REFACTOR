@@ -4,7 +4,7 @@ import { CashDepositService } from 'src/app/services/cash-deposit.service';
 @Component({
     selector: 'app-sms-details',
     templateUrl: './sms-details.component.html',
-    styleUrls: ['./sms-details.component.css'],
+    styleUrls: ['./sms-details.component.css', '../_special-function.css'],
     changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })

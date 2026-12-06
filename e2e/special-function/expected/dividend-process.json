@@ -1,0 +1,39 @@
+{
+  "fields": [
+    "label: A/C Type:",
+    "input[text]: AccountTypeCode readonly=false disabled=true",
+    "select: AccountTypeId ro=false opts=true",
+    "input[radio]: DividendTypeId readonly=false disabled=false",
+    "input[radio]: DividendTypeId readonly=false disabled=false",
+    "input[radio]: DividendTypeId readonly=false disabled=false",
+    "label: GL Debit Code:",
+    "label: GL Credit Code:",
+    "label: Target Account Type:",
+    "label: Rate:",
+    "label: Input Voucher No.:",
+    "input[text]: VoucherNo readonly=false disabled=false",
+    "th: Branch",
+    "th: Calculation Status",
+    "button: Calculation",
+    "button: View - Summary",
+    "button: View - Detail",
+    "button: Post",
+    "button: Post - Reverse",
+    "button: About"
+  ],
+  "enter": [
+    "start: AccountTypeId",
+    "AccountTypeId",
+    "AccountTypeId",
+    "AccountTypeId",
+    "AccountTypeId",
+    "AccountTypeId",
+    "AccountTypeId",
+    "AccountTypeId",
+    "AccountTypeId",
+    "AccountTypeId",
+    "AccountTypeId",
+    "AccountTypeId",
+    "AccountTypeId"
+  ]
+}

@@ -9,7 +9,7 @@ import { SuretyReleaseTransactionService } from '../../services/surety-release-t
 @Component({
     selector: 'app-surety-refund-transaction',
     templateUrl: './surety-refund-transaction.component.html',
-    styleUrls: ['./surety-refund-transaction.component.css'],
+    styleUrls: ['./surety-refund-transaction.component.css', '../_special-function.css'],
     changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })

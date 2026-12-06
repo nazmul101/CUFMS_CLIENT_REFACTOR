@@ -1,5 +1,11 @@
 <app-accounting-wrapper>
-  <form [formGroup]="AutoBenefitTransferForm">
+  <form [formGroup]="AutoBenefitTransferForm" class="cu-page sf cu-ui">
+    <div class="sf-top">
+      <div>
+        <div class="cu-crumb">Special Function &rsaquo; Auto Transfer Transaction &rsaquo; Auto Benefit Transfer</div>
+        <h1 class="cu-page-title">Auto Benefit Transfer</h1>
+      </div>
+    </div>
     <div class="mx-auto border col-md-8">
       <p class="bg-dark title">Auto Benefit Processing</p>
       <div class="form-row">
@@ -46,11 +52,11 @@
           <button type="button" class="btn btn_1" (click)="Calculate()">Calculate</button>
         }
         @if (accInfoList.ShowPostBtn) {
-          <button type="button" class="btn" (click)="Post()">Post</button>
+          <button type="button" class="btn sf-primary" (click)="Post()">Post</button>
         }
-        <button type="button" class="btn" (click)="SearchReverse()">Search
+        <button type="button" class="btn sf-danger" (click)="SearchReverse()">Search
         Reverse</button>
-        <button type="button" class="btn btn_2" (click)="Reverse()">Reverse</button>
+        <button type="button" class="btn btn_2 sf-danger" (click)="Reverse()">Reverse</button>
       </div>
     </div>
   </form>

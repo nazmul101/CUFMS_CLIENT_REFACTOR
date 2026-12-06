@@ -11,7 +11,7 @@ import { TimeAllowenceService } from '../../services/time-allowence.service';
 @Component({
     selector: 'app-loan-time-allowance',
     templateUrl: './loan-time-allowance.component.html',
-    styleUrls: ['./loan-time-allowance.component.css'],
+    styleUrls: ['./loan-time-allowance.component.css', '../_special-function.css'],
     changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })

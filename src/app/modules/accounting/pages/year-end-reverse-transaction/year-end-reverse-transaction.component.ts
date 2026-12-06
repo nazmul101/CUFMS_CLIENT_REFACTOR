@@ -9,7 +9,7 @@ import { YearEndService } from '../../services/year-end.service';
 @Component({
     selector: 'app-year-end-reverse-transaction',
     templateUrl: './year-end-reverse-transaction.component.html',
-    styleUrls: ['./year-end-reverse-transaction.component.css'],
+    styleUrls: ['./year-end-reverse-transaction.component.css', '../_special-function.css'],
     changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })

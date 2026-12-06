@@ -1,5 +1,11 @@
 <app-accounting-wrapper>
-  <form [formGroup]="AutoInstructionDepositProcessForm">
+  <form [formGroup]="AutoInstructionDepositProcessForm" class="cu-page sf cu-ui">
+    <div class="sf-top">
+      <div>
+        <div class="cu-crumb">Special Function &rsaquo; Auto Transfer Transaction &rsaquo; Auto Instruction Deposit Process</div>
+        <h1 class="cu-page-title">Auto Instruction Deposit Process</h1>
+      </div>
+    </div>
     <div class="mx-auto border col-md-7">
       <p class="bg-dark title">Auto Instruction Deposit Processing</p>
       <div class="form-row">
@@ -31,10 +37,10 @@
         }
         <button type="button" class="btn btn-info" (click)="VerifyCalculateInstructionDepositList()">Verify Calculation</button>
         @if (InstructionDepositList.length != 0 ) {
-          <button type="button" class="btn btn-primary" (click)="PostDepositList()">Post</button>
+          <button type="button" class="btn btn-primary sf-primary" (click)="PostDepositList()">Post</button>
         }
         @if (accInfoList.ShowReverseButton) {
-          <button type="button" class="btn btn-danger" (click)="ReverseDepositList()">Reverse</button>
+          <button type="button" class="btn btn-danger sf-danger" (click)="ReverseDepositList()">Reverse</button>
         }
         <button type="button" class="btn btn-primary" (click)="setParameter2()">Print</button>
 

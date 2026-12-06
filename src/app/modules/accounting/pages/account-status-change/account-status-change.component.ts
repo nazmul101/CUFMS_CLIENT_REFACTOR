@@ -12,7 +12,7 @@ import { getCommonData, getUserInfo } from 'src/app/selector/user.selectors';
 @Component({
     selector: 'app-account-status-change',
     templateUrl: './account-status-change.component.html',
-    styleUrls: ['./account-status-change.component.css'],
+    styleUrls: ['./account-status-change.component.css', '../_special-function.css'],
     changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })

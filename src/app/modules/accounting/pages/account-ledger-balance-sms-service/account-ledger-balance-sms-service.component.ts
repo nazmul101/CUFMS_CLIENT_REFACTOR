@@ -10,7 +10,7 @@ import { MobileSmsService } from '../../services/mobile-sms.service';
 @Component({
     selector: 'app-account-ledger-balance-sms-service',
     templateUrl: './account-ledger-balance-sms-service.component.html',
-    styleUrls: ['./account-ledger-balance-sms-service.component.css'],
+    styleUrls: ['./account-ledger-balance-sms-service.component.css', '../_special-function.css'],
     changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })

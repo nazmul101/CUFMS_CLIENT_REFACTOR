@@ -29,7 +29,7 @@ import { CashDepositService } from 'src/app/services/cash-deposit.service';
 @Component({
     selector: 'app-account-balance-transfer',
     templateUrl: './account-balance-transfer.component.html',
-    styleUrls: ['./account-balance-transfer.component.css'],
+    styleUrls: ['./account-balance-transfer.component.css', '../../_special-function.css'],
     changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })

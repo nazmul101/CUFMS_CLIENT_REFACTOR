@@ -1,5 +1,11 @@
 <app-accounting-wrapper>
-  <form [formGroup]="setupForm" novalidate class="form-horizontal">
+  <form [formGroup]="setupForm" novalidate class="form-horizontal cu-page sf cu-ui">
+    <div class="sf-top">
+      <div>
+        <div class="cu-crumb">Special Function &rsaquo; Transfer Function &rsaquo; Account Balance Transfer</div>
+        <h1 class="cu-page-title">Account Balance Transfer</h1>
+      </div>
+    </div>
     <div class="row">
       <div class="col-xl-8 col-md-8 mx-auto">
         <p class="bg-primary text-center text-light bg-secondary title">
@@ -387,7 +393,7 @@
                                                 <button
                                                   type="button"
                                                   (click)="onSubmit()"
-                                                  class="btn btn-success"
+                                                  class="btn btn-success sf-primary"
                                                   >
                                                   Transfer
                                                 </button>

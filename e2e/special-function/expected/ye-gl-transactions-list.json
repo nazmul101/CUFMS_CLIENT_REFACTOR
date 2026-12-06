@@ -1,0 +1,12 @@
+{
+  "fields": [
+    "label: Transaction Date",
+    "input[text]: IssueFromDate readonly=false disabled=false",
+    "button: Print",
+    "button: About"
+  ],
+  "enter": [
+    "start: IssueFromDate#dateFormat",
+    "body:"
+  ]
+}

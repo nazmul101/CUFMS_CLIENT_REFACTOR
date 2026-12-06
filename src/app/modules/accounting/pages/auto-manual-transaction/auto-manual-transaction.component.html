@@ -1,5 +1,11 @@
 <app-accounting-wrapper>
-  <form [formGroup]="AutoManualTransferForm">
+  <form [formGroup]="AutoManualTransferForm" class="cu-page sf cu-ui">
+    <div class="sf-top">
+      <div>
+        <div class="cu-crumb">Special Function &rsaquo; Auto Transfer Transaction &rsaquo; Auto Manual Transaction</div>
+        <h1 class="cu-page-title">Auto Manual Transaction</h1>
+      </div>
+    </div>
     <div class="mx-auto border col-md-9">
       <p class="bg-primary text-center text-light bg-secondary title">Manual Auto Transaction</p>
       <div class="form-row">
@@ -169,7 +175,7 @@
                       </button>
                       <button
                         type="button"
-                        class="btn btn-success ml-2"
+                        class="btn btn-success ml-2 sf-primary"
                         (click)="UpdateMemberList()"
                         >
                         Update
@@ -254,10 +260,10 @@
                               </div>
 
                               <div class="buttons col-md-11">
-                                <button type="button" class="btn btn-primary" (click)="Post()">
+                                <button type="button" class="btn btn-primary sf-primary" (click)="Post()">
                                   Post Transaction
                                 </button>
-                                <button type="button" class="btn btn-danger ml-2" (click)="Reverse()">
+                                <button type="button" class="btn btn-danger ml-2 sf-danger" (click)="Reverse()">
                                   Post - Reverse
                                 </button>
                               </div>

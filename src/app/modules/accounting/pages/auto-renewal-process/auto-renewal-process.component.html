@@ -1,5 +1,11 @@
 <app-accounting-wrapper>
-  <form [formGroup]="AutoRenewalProcessForm">
+  <form [formGroup]="AutoRenewalProcessForm" class="cu-page sf cu-ui">
+    <div class="sf-top">
+      <div>
+        <div class="cu-crumb">Special Function &rsaquo; Auto Processing &rsaquo; Auto Renewal Process</div>
+        <h1 class="cu-page-title">Auto Renewal Process</h1>
+      </div>
+    </div>
     <div class="mx-auto border col-md-8">
       <p class="bg-dark title">Auto Renewal Processing</p>
       <div class="form-row">
@@ -83,7 +89,7 @@
                     <button type="button" class="btn btn-secondary" (click)="getReportToken()">
                       Print
                     </button>
-                    <button type="button" class="btn btn-success" (click)="PostHandler()">Post</button>
+                    <button type="button" class="btn btn-success sf-primary" (click)="PostHandler()">Post</button>
                     <button type="button" class="btn btn-info" (click)="AllMarkHandler()">
                       All Mark
                     </button>

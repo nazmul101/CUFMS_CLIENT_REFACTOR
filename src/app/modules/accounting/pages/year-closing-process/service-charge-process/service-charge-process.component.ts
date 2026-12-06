@@ -29,7 +29,7 @@ import { YearClosingProcessService } from '../../../services/year-closing-proces
 @Component({
     selector: 'app-service-charge-process',
     templateUrl: './service-charge-process.component.html',
-    styleUrls: ['./service-charge-process.component.css'],
+    styleUrls: ['./service-charge-process.component.css', '../../_special-function.css'],
     changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })

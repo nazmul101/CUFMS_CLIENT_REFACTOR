@@ -1,5 +1,11 @@
 <app-accounting-wrapper>
-  <form [formGroup]="AutoProvisionProcessForm">
+  <form [formGroup]="AutoProvisionProcessForm" class="cu-page sf cu-ui">
+    <div class="sf-top">
+      <div>
+        <div class="cu-crumb">Special Function &rsaquo; Auto Processing &rsaquo; Auto Provision Process</div>
+        <h1 class="cu-page-title">Auto Provision Process</h1>
+      </div>
+    </div>
     <div class="mx-auto border col-md-7">
       <p class="bg-dark title">Auto Provision Processing</p>
       <div class="form-row">
@@ -58,7 +64,7 @@
               @if (ProvisionList.length != 0) {
                 <button
                   type="button"
-                  class="btn ml-2 btn-info"
+                  class="btn ml-2 btn-info sf-primary"
                   (click)="PostProvision()"
                   >
                   Post
@@ -67,7 +73,7 @@
               @if (accInfoList.ShowReverseButton) {
                 <button
                   type="button"
-                  class="btn ml-3 btn-danger"
+                  class="btn ml-3 btn-danger sf-danger"
                   (click)="ReverseProvision()"
                   >
                   Reverse

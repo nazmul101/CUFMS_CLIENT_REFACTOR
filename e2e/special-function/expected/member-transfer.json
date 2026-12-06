@@ -1,0 +1,23 @@
+{
+  "fields": [
+    "label: Member No:*",
+    "input[text]: MemberNo readonly=false disabled=false",
+    "button: Search",
+    "button: About"
+  ],
+  "enter": [
+    "start: MemberNo",
+    "MemberNo [dialog alert: Please Enter the Member No.]",
+    "MemberNo [dialog alert: Please Enter the Member No.]",
+    "MemberNo [dialog alert: Please Enter the Member No.]",
+    "MemberNo [dialog alert: Please Enter the Member No.]",
+    "MemberNo [dialog alert: Please Enter the Member No.]",
+    "MemberNo [dialog alert: Please Enter the Member No.]",
+    "MemberNo [dialog alert: Please Enter the Member No.]",
+    "MemberNo [dialog alert: Please Enter the Member No.]",
+    "MemberNo [dialog alert: Please Enter the Member No.]",
+    "MemberNo [dialog alert: Please Enter the Member No.]",
+    "MemberNo [dialog alert: Please Enter the Member No.]",
+    "MemberNo [dialog alert: Please Enter the Member No.]"
+  ]
+}

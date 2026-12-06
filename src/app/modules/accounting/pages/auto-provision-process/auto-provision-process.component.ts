@@ -19,7 +19,7 @@ import { getCommonData } from 'src/app/selector/user.selectors';
 @Component({
     selector: 'app-auto-provision-process',
     templateUrl: './auto-provision-process.component.html',
-    styleUrls: ['./auto-provision-process.component.css'],
+    styleUrls: ['./auto-provision-process.component.css', '../_special-function.css'],
     changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
