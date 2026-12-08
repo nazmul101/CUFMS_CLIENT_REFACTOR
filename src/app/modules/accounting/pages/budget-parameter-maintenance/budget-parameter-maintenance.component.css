@@ -1,82 +1,150 @@
-.ng-invalid.ng-dirty:not(form), .ng-invalid:not(form).form-submitted {
-    border: solid 2px red;
+/* Input Budget (Budget Parameter Maintenance). Look comes from ../_cs-transaction.css (ctx-*) and ../_gl-transaction.css (glx-*). */
+.ng-invalid.ng-dirty:not(form),
+.ng-invalid:not(form).form-submitted {
+  border: solid 2px red;
+}
+.ctx.cu-ui.cu-page {
+  max-width: calc(1320px * var(--cu-scale) + 2 * var(--cu-page-pad-x));
+}
+
+/* DOM: title, GL Code, [amounts, forecast, buttons]. Wide screens: entry column left, forecast right. */
+.glx-bgrid {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  grid-template-rows: auto auto auto auto 1fr;
+  gap: var(--cu-space-4) calc(18px * var(--cu-scale));
+  align-items: start;
+}
+.glx-b-rows {
+  display: contents;
+}
+.glx-b-top { grid-column: 1 / -1; grid-row: 1; }
+.glx-b-gl { grid-column: 1; grid-row: 2; }
+.glx-b-amt { grid-column: 1; grid-row: 3; }
+.glx-b-act { grid-column: 1; grid-row: 4; }
+.glx-b-fc { grid-column: 2; grid-row: 2 / span 4; }
+
+.ctx .cu-field .glx-codelist {
+  grid-template-columns: calc(130px * var(--cu-scale)) minmax(0, 1fr);
+}
+
+/* Budget amounts: two big entry boxes */
+.glx-b-amt {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: calc(18px * var(--cu-scale)) calc(20px * var(--cu-scale));
+}
+.glx-amt {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  border: 1px solid #e6ebf2;
+  background: #fafbfd;
+  border-radius: 12px;
+  padding: calc(12px * var(--cu-scale)) 16px;
+}
+.glx-amt:focus-within {
+  background: var(--cu-surface);
+  border-color: var(--cu-primary);
+  box-shadow: 0 0 0 4px #1d5c8f1a;
+}
+.glx-amt__cap {
+  font-size: var(--cu-fs-label);
+  color: #7a8698;
+  font-weight: 500;
+}
+.ctx .glx-amt .glx-amt__in {
+  border: 0;
+  background: transparent;
+  padding: 0;
+  height: auto;
+  box-shadow: none;
+  outline: 0;
+  font: 700 calc(26px * var(--cu-scale)) var(--cu-font-num, var(--cu-font-sans));
+  font-variant-numeric: tabular-nums;
+  color: #0f2a44;
+  text-align: right;
+  width: 100%;
+}
+
+/* Yearly forecast: month / Debit / Credit rows */
+.glx-b-fc {
+  padding-bottom: 6px;
+}
+.glx-fc {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr) minmax(0, 1.3fr);
+  gap: 10px;
+  align-items: center;
+  padding: calc(5px * var(--cu-scale)) calc(18px * var(--cu-scale));
+  border-bottom: 1px solid #f0f3f7;
+}
+.glx-fc:last-child {
+  border-bottom: 0;
+}
+.glx-fc > div {
+  font-size: calc(13.5px * var(--cu-scale));
+  color: var(--cu-text);
+  font-weight: 500;
+}
+.glx-fc--head {
+  background: #f7f9fc;
+  border-bottom: 1px solid #e6ebf2;
+  padding-top: 10px;
+  padding-bottom: 10px;
+}
+.glx-fc--head > div {
+  font-size: calc(11px * var(--cu-scale));
+  font-weight: 700;
+  color: #7a8698;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+.glx-fc--head > .r {
+  text-align: right;
+}
+.ctx .glx-fc .cu-input,
+.ctx .glx-fc .cu-input[readonly] {
+  height: calc(34px * var(--cu-scale));
+  background: transparent;
+  border-color: transparent;
+  text-align: right;
+  font: 600 calc(14px * var(--cu-scale)) var(--cu-font-num, var(--cu-font-sans));
+  font-variant-numeric: tabular-nums;
+  color: var(--cu-text);
+  padding: 0 4px;
+}
+.glx-fc:not(.glx-fc--head):hover {
+  background: #f7fafd;
+}
+
+.glx-b-act {
+  display: flex;
+  gap: 12px;
+  padding: calc(14px * var(--cu-scale)) calc(20px * var(--cu-scale));
+}
+.glx-b-act:not(:has(button)) {
+  display: none;
+}
+.ctx .glx-b-act .cu-btn {
+  height: calc(44px * var(--cu-scale));
+  min-width: calc(130px * var(--cu-scale));
+  justify-content: center;
+  font-size: calc(15px * var(--cu-scale));
+}
+
+@media (max-width: 1100px) {
+  .glx-bgrid {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: none;
   }
-  .title {
-    background: #6c757d !important;
-    color: #fff;
-    font-weight: 600;
-    padding: 2px;
+  .glx-b-top,
+  .glx-b-gl,
+  .glx-b-amt,
+  .glx-b-fc,
+  .glx-b-act {
+    grid-column: 1;
+    grid-row: auto;
   }
-    
-    input {
-      box-shadow: none !important;
-    }
-    
-    
-    .desc-input {
-      margin-left: 30px !important;
-    }
-    
-    .buttons {
-      margin-top: 15px;
-      margin-left: 250px;
-    }
-    
-    .btn {
-      padding: 4px 35px !important;
-      transition: 0.7s ease-in;
-      background: #28A745;
-      color: #fff;
-    }
-    
-    .btn:focus {
-      outline: none !important;
-      box-shadow: none !important;
-    }
-    
-    #Data {
-      font-family: Arial, Helvetica, sans-serif;
-      border-collapse: collapse;
-      width: 100%;
-    }
-    .fix-height{
-      height: 550px;
-      overflow-x: auto;
-    }
-    
-    .set-height{
-      height: 310px;
-      overflow-x: auto;
-      padding: 0px !important;
-    }
-    
-    #Data td, #Data th {
-      border: 1px solid #ddd;
-      padding: 8px;
-    }
-    
-    #Data tr:nth-child(even) {
-      background-color: #f2f2f2;
-    }
-    
-    #Data tr:hover {
-      background-color: #ddd;
-    }
-    
-    #Data th {
-      padding-top: 12px;
-      padding-bottom: 12px;
-      text-align: left;
-      background-color: #0069AA;
-      color: white;
-      text-align: center;
-    }
-    
-    @media screen and (max-width: 762px) {
-      .desc-input {
-        margin-left: 0px !important;
-      }
-      .buttons {
-        margin-left: 0px;
-      }
-    }
+}

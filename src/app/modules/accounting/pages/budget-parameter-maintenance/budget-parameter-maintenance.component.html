@@ -1,199 +1,150 @@
 <app-accounting-wrapper>
-  <form [formGroup]='BudgetParameterForm'>
-    <div class="mx-auto border col-md-7">
-      <div class="bg-dark title row-md-12 d-flex">
-        <div class="col-md-9">Budget Parameter Maintenance</div>
-        <div class="col-md-3 d-flex">Budget Year: {{loadData.BudgetYear}}</div>
-      </div>
-      <div class="form-row ml-4  mt-2">
-        <label class="col-md-3" class="col-md-1">GL Code:</label>
-        <div class="form-group ml-3 pl-3 col-md-2 mt-0 pt-0">
-          <input appOnlyNumberWithoutDecimal type="text" formControlName="GlCode" (change)="selectChangeHandler($event)" (keydown)="onEnterGlCodeHandler($event)"  class="form-control mt-0 pt-0">
+  <!--
+    New look (Accounting family). Styling only: DOM order = the original order (GL Code, Budget Amount DR / CR,
+    the twelve forecast rows, Submit / Update); ids, formControlNames, handlers and @if conditions are unchanged.
+    The old table rows became grid rows; CSS grid places the forecast on the right on wide screens.
+  -->
+  <div class="ctx cu-ui cu-page">
+    <form [formGroup]='BudgetParameterForm' class="glx-bgrid">
+      <div class="ctx-top glx-b-top">
+        <div>
+          <div class="cu-crumb">Accounting › Input Budget</div>
+          <p class="cu-page-title">Budget Parameter Maintenance</p>
         </div>
-        <div class="form-group col-md-8">
-          <select class="form-control  mt-0 pt-0" formControlName="GlCodeDesc" (change)="selectChangeHandler($event)" >
-            <option value="0" class="mt-0 pt-0">-Select-</option>
-            @for (item of loadData.AccTypeList; track item) {
-              <option [value]="item.AccTypeCode"  class="mt-0 pt-0"> {{item.AccTypeDescription}}
-              </option>
+        <span class="ctx-chip glx-top-chip">Budget Year: <b>{{loadData.BudgetYear}}</b></span>
+      </div>
+
+      <section class="ctx-card glx-b-gl">
+        <div class="ctx-grid">
+          <div class="cu-field ctx-s12">
+            <label class="cu-label">GL Code:</label>
+            <div class="cu-codelist glx-codelist">
+              <input appOnlyNumberWithoutDecimal type="text" formControlName="GlCode" (change)="selectChangeHandler($event)" (keydown)="onEnterGlCodeHandler($event)" class="cu-input cu-mono">
+              <select class="cu-input cu-select" formControlName="GlCodeDesc" (change)="selectChangeHandler($event)" >
+                <option value="0">-Select-</option>
+                @for (item of loadData.AccTypeList; track item) {
+                  <option [value]="item.AccTypeCode"> {{item.AccTypeDescription}}
+                  </option>
+                }
+              </select>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div id="Data" class="glx-b-rows">
+        <section class="ctx-card glx-b-amt">
+          <div class="glx-amt">
+            <span class="glx-amt__cap">Budget Amount[DR.]</span>
+            <input appOnlyNumber type="text" class="cu-input glx-amt__in" (change)="changeBgtAmtDr()" (keydown)="onEnterBgtAmtDrHandler($event)" id="BgtAmtDr" formControlName="BgtAmtDr">
+          </div>
+          <div class="glx-amt">
+            <span class="glx-amt__cap">Budget Amount[CR.]</span>
+            <input appOnlyNumber type="text" class="cu-input glx-amt__in" (change)="changeBgtAmtCr()" id="BgtAmtCr" formControlName="BgtAmtCr">
+          </div>
+        </section>
+
+        <section class="ctx-card glx-b-fc">
+          <div class="glx-fc glx-fc--head">
+            <div>Yearly Forecast</div>
+            <div class="r">Debit</div>
+            <div class="r">Credit</div>
+          </div>
+          <div class="glx-fc">
+            <div>{{loadData.July}}</div>
+            <input type="text" class="cu-input" readonly formControlName="JulyDr">
+            <input type="text" class="cu-input" readonly formControlName="JulyCr">
+          </div>
+          <div class="glx-fc">
+            <div>{{loadData.August}}</div>
+            <input type="text" class="cu-input" readonly formControlName="AugustDr">
+            <input type="text" class="cu-input" readonly formControlName="AugustCr">
+          </div>
+          <div class="glx-fc">
+            <div>{{loadData.September}}</div>
+            <input type="text" class="cu-input" readonly formControlName="SeptemberDr">
+            <input type="text" class="cu-input" readonly formControlName="SeptemberCr">
+          </div>
+          <div class="glx-fc">
+            <div>{{loadData.October}}</div>
+            <input type="text" class="cu-input" readonly formControlName="OctoberDr">
+            <input type="text" class="cu-input" readonly formControlName="OctoberCr">
+          </div>
+          <div class="glx-fc">
+            <div>{{loadData.November}}</div>
+            <input type="text" class="cu-input" readonly formControlName="NovemberDr">
+            <input type="text" class="cu-input" readonly formControlName="NovemberCr">
+          </div>
+          <div class="glx-fc">
+            <div>{{loadData.December}}</div>
+            <input type="text" class="cu-input" readonly formControlName="DecemberDr">
+            <input type="text" class="cu-input" readonly formControlName="DecemberCr">
+          </div>
+          <div class="glx-fc">
+            <div>{{loadData.January}}</div>
+            <input type="text" class="cu-input" readonly formControlName="JanuaryDr">
+            <input type="text" class="cu-input" readonly formControlName="JanuaryCr">
+          </div>
+          <div class="glx-fc">
+            <div>{{loadData.February}}</div>
+            <input type="text" class="cu-input" readonly formControlName="FebruaryDr">
+            <input type="text" class="cu-input" readonly formControlName="FebruaryCr">
+          </div>
+          <div class="glx-fc">
+            <div>{{loadData.March}}</div>
+            <input type="text" class="cu-input" readonly formControlName="MarchDr">
+            <input type="text" class="cu-input" readonly formControlName="MarchCr">
+          </div>
+          <div class="glx-fc">
+            <div>{{loadData.April}}</div>
+            <input type="text" class="cu-input" readonly formControlName="AprilDr">
+            <input type="text" class="cu-input" readonly formControlName="AprilCr">
+          </div>
+          <div class="glx-fc">
+            <div>{{loadData.May}}</div>
+            <input type="text" class="cu-input" readonly formControlName="MayDr">
+            <input type="text" class="cu-input" readonly formControlName="MayCr">
+          </div>
+          <div class="glx-fc">
+            <div>{{loadData.June}}</div>
+            <input type="text" class="cu-input" readonly formControlName="JuneDr">
+            <input type="text" class="cu-input" readonly formControlName="JuneCr">
+          </div>
+        </section>
+
+        <section class="ctx-card glx-b-act">
+          @if (submitBtn) {
+            <button type="button" (click)="submitData()" class="cu-btn cu-btn--primary ctx-btn-wide">Submit</button>
+          }
+          @if (updateBtn) {
+            <button type="button" (click)="submitData()" class="cu-btn cu-btn--primary ctx-btn-wide">Update</button>
+          }
+          <!-- <button type="button" (click)="exitPage()" class="btn ml-5">Exit</button> -->
+        </section>
+      </div>
+    </form>
+    @if (loadData.DataList.length != 0) {
+      <section class="ctx-card">
+        <p class="ctx-card__head">Budget entries <span class="glx-count">{{ loadData.DataList.length }} lines</span></p>
+        <div class="glx-scroll">
+          <table id="Data" class="ctx-table">
+            <tr>
+              <th>Year</th>
+              <th>GL Code</th>
+              <th class="r">Amount</th>
+              <th>For</th>
+            </tr>
+            @for (item of loadData.DataList; track item) {
+              <tr>
+                <td class="m">{{item.BudgetYear}}</td>
+                <td class="m">{{item.GLCode}}</td>
+                <td class="r">{{item.Amount.toLocaleString('en-US', { minimumFractionDigits: 2 })}}</td>
+                <td>{{item.For}}</td>
+              </tr>
             }
-          </select>
+          </table>
         </div>
-      </div>
-    </div>
-    <div class="mx-auto mt-1 border col-md-7 p-0 fix-height">
-      <table id="Data">
-        <tr>
-          <td>Budget Amount[DR.]</td>
-          <td>
-            <input appOnlyNumber type="text" class="form-control mt-0 pt-0" (change)="changeBgtAmtDr()" (keydown)="onEnterBgtAmtDrHandler($event)"  id="BgtAmtDr" formControlName="BgtAmtDr">
-          </td>
-          <td></td>
-        </tr>
-        <tr>
-          <td>Budget Amount[CR.]</td>
-          <td>
-            <input appOnlyNumber type="text" class="form-control mt-0 pt-0" (change)="changeBgtAmtCr()" id="BgtAmtCr" formControlName="BgtAmtCr">
-          </td>
-          <td></td>
-        </tr>
-        <tr>
-          <td>Yearly Forecast</td>
-          <td>Debit</td>
-          <td>Credit</td>
-        </tr>
-        <tr>
-          <td>{{loadData.July}}</td>
-          <td>
-            <input type="text" class="form-control mt-0 pt-0" readonly formControlName="JulyDr">
-          </td>
-          <td>
-            <input type="text" class="form-control mt-0 pt-0" readonly formControlName="JulyCr">
-          </td>
-        </tr>
-
-        <tr>
-          <td>{{loadData.August}}</td>
-          <td>
-            <input type="text" class="form-control mt-0 pt-0" readonly formControlName="AugustDr">
-          </td>
-          <td>
-            <input type="text" class="form-control mt-0 pt-0" readonly formControlName="AugustCr">
-          </td>
-        </tr>
-
-        <tr>
-          <td>{{loadData.September}}</td>
-          <td>
-            <input type="text" class="form-control mt-0 pt-0" readonly formControlName="SeptemberDr">
-          </td>
-          <td>
-            <input type="text" class="form-control mt-0 pt-0" readonly formControlName="SeptemberCr">
-          </td>
-        </tr>
-
-        <tr>
-          <td>{{loadData.October}}</td>
-          <td>
-            <input type="text" class="form-control mt-0 pt-0" readonly formControlName="OctoberDr">
-          </td>
-          <td>
-            <input type="text" class="form-control mt-0 pt-0" readonly formControlName="OctoberCr">
-          </td>
-        </tr>
-
-        <tr>
-          <td>{{loadData.November}}</td>
-          <td>
-            <input type="text" class="form-control mt-0 pt-0" readonly formControlName="NovemberDr">
-          </td>
-          <td>
-            <input type="text" class="form-control mt-0 pt-0" readonly formControlName="NovemberCr">
-          </td>
-        </tr>
-
-        <tr>
-          <td>{{loadData.December}}</td>
-          <td>
-            <input type="text" class="form-control mt-0 pt-0" readonly formControlName="DecemberDr">
-          </td>
-          <td>
-            <input type="text" class="form-control mt-0 pt-0" readonly formControlName="DecemberCr">
-          </td>
-        </tr>
-
-        <tr>
-          <td>{{loadData.January}}</td>
-          <td>
-            <input type="text" class="form-control mt-0 pt-0" readonly formControlName="JanuaryDr">
-          </td>
-          <td>
-            <input type="text" class="form-control mt-0 pt-0" readonly formControlName="JanuaryCr">
-          </td>
-        </tr>
-
-        <tr>
-          <td>{{loadData.February}}</td>
-          <td>
-            <input type="text" class="form-control mt-0 pt-0" readonly formControlName="FebruaryDr">
-          </td>
-          <td>
-            <input type="text" class="form-control mt-0 pt-0" readonly formControlName="FebruaryCr">
-          </td>
-        </tr>
-
-        <tr>
-          <td>{{loadData.March}}</td>
-          <td>
-            <input type="text" class="form-control mt-0 pt-0" readonly formControlName="MarchDr">
-          </td>
-          <td>
-            <input type="text" class="form-control mt-0 pt-0" readonly formControlName="MarchCr">
-          </td>
-        </tr>
-
-        <tr>
-          <td>{{loadData.April}}</td>
-          <td>
-            <input type="text" class="form-control mt-0 pt-0" readonly formControlName="AprilDr">
-          </td>
-          <td>
-            <input type="text" class="form-control mt-0 pt-0" readonly formControlName="AprilCr">
-          </td>
-        </tr>
-
-        <tr>
-          <td>{{loadData.May}}</td>
-          <td>
-            <input type="text" class="form-control mt-0 pt-0" readonly formControlName="MayDr">
-          </td>
-          <td>
-            <input type="text" class="form-control mt-0 pt-0" readonly formControlName="MayCr">
-          </td>
-        </tr>
-
-        <tr>
-          <td>{{loadData.June}}</td>
-          <td>
-            <input type="text" class="form-control mt-0 pt-0" readonly formControlName="JuneDr">
-          </td>
-          <td>
-            <input type="text" class="form-control mt-0 pt-0" readonly formControlName="JuneCr">
-          </td>
-        </tr>
-
-
-      </table>
-
-      <div class="buttons mb-2">
-        @if (submitBtn) {
-          <button type="button" (click)="submitData()" class="btn">Submit</button>
-        }
-        @if (updateBtn) {
-          <button type="button" (click)="submitData()" class="btn ml-5">Update</button>
-        }
-        <!-- <button type="button" (click)="exitPage()" class="btn ml-5">Exit</button> -->
-      </div>
-    </div>
-  </form>
-  @if (loadData.DataList.length != 0) {
-    <div class="mx-auto  col-md-7 set-height">
-      <table id="Data" class="col-md-12">
-        <tr>
-          <th>Year</th>
-          <th>GL Code</th>
-          <th>Amount</th>
-          <th>For</th>
-        </tr>
-        @for (item of loadData.DataList; track item) {
-          <tr>
-            <td class="text-center">{{item.BudgetYear}}</td>
-            <td class="text-center">{{item.GLCode}}</td>
-            <td class="text-center">{{item.Amount.toLocaleString('en-US', { minimumFractionDigits: 2 })}}</td>
-            <td class="text-center">{{item.For}}</td>
-          </tr>
-        }
-      </table>
-    </div>
-  }
+      </section>
+    }
+  </div>
 </app-accounting-wrapper>
