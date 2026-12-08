@@ -1,101 +1,114 @@
-.ng-invalid.ng-dirty:not(form),
-.ng-invalid:not(form).form-submitted {
-  border: solid 2px red;
+/* Verify Daily CS Transactions (design board CSVerifyDaily). Shared rules: ../_cs-transaction.css */
+.ctx-vcols {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--cu-space-4);
+  max-width: calc(980px * var(--cu-scale));
 }
-
-.title {
-  background: #6c757d !important;
-  color: #fff;
-  font-weight: 600;
-  padding: 2px;
+.ctx-count {
+  font-size: var(--cu-fs-small);
+  color: var(--cu-muted);
+  font-weight: 400;
 }
-
-input {
-  box-shadow: none !important;
+.ctx-table .cu-btn {
+  height: calc(30px * var(--cu-scale));
+  padding: 0 14px;
 }
-
-.desc-input {
-  margin-left: 30px !important;
-}
-
-.buttons {
-  margin-top: 15px;
-  margin-left: 145px;
-}
-
-.btn {
-  padding: 4px 35px !important;
-  transition: 0.7s ease-in;
-  background: #0069aa;
-  color: #fff;
-}
-
-
-.btn:focus {
-  outline: none !important;
-  box-shadow: none !important;
-}
-
-#Data {
-  font-family: Arial, Helvetica, sans-serif;
-  border-collapse: collapse;
-  width: 100%;
-}
-
 .set-height {
-  height: 310px;
-  overflow-x: auto;
-  padding: 0px !important;
+  max-height: calc(520px * var(--cu-scale));
+  overflow: auto;
 }
-
-#Data td,
-#Data th {
-  border: 0px solid #ddd;
-  padding: 8px;
-}
-
-#Data tr:nth-child(even) {
-  background-color: #f2f2f2;
-}
-
-#Data tr:hover {
-  background-color: #ddd;
-}
-
-#Data th {
-  padding-top: 12px;
-  padding-bottom: 12px;
-  text-align: left;
-  background-color: #0069aa;
-  color: white;
+/* all verified */
+.ctx-done {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: calc(26px * var(--cu-scale));
   text-align: center;
 }
-
-#Data2 {
-  font-family: Arial, Helvetica, sans-serif;
-  border-collapse: collapse;
+.ctx-done__ic {
+  width: 44px;
+  height: 44px;
+  border-radius: 14px;
+  background: var(--cu-success-soft);
+  color: var(--cu-success);
+  display: grid;
+  place-items: center;
+  font-size: 20px;
+}
+.ctx-done h2 {
+  margin: 0;
+  font-size: var(--cu-fs-body);
+  font-weight: 700;
+  color: var(--cu-text);
+}
+.ctx-done h3 {
+  margin: 0;
+  font-size: var(--cu-fs-label);
+  font-weight: 400;
+  color: var(--cu-muted);
+}
+/* Bootstrap modal (opened by data-toggle as before) restyled as a card */
+.ctx-mdl .modal-content {
+  border: 0;
+  border-radius: 14px;
+  box-shadow: 0 20px 50px #16253a33, 0 2px 6px #16253a1f;
+  overflow: hidden;
+  font-family: var(--cu-font-sans);
+  color: var(--cu-text);
+}
+.ctx-mdl .modal-header {
+  padding: 14px 18px;
+  border-bottom: 1px solid #eef1f5;
+  align-items: center;
+}
+.ctx-mdl .modal-title {
+  font-size: calc(15px * var(--cu-scale));
+  font-weight: 700;
+  margin: 0;
+}
+.ctx-mdl .modal-body {
+  padding: 0;
+}
+.ctx-mdl .modal-footer {
+  padding: 12px 18px;
+  border-top: 1px solid #eef1f5;
+  background: #fafbfd;
+}
+.ctx-kv {
   width: 100%;
+  border-collapse: collapse;
+  margin: 12px 0;
 }
-
-#Data2 th {
-  padding-top: 12px;
-  padding-bottom: 12px;
-  text-align: left;
-  background-color: #0069aa;
-  color: white;
-  text-align: center;
+.ctx-kv td {
+  padding: 4px 18px;
+  font-size: var(--cu-fs-body);
+  vertical-align: baseline;
 }
-#Data2 td,
-#Data2 th {
-  border: 0px;
-  padding: 8px;
+.ctx-kv td:first-child {
+  color: #7a8698;
+  font-size: var(--cu-fs-label);
+  width: 34%;
 }
-
-@media screen and (max-width: 762px) {
-  .desc-input {
-    margin-left: 0px !important;
-  }
-  .buttons {
-    margin-left: 0px;
-  }
+.ctx-kv td:not(:first-child) {
+  font-family: var(--cu-font-mono);
+  font-weight: 500;
+}
+.ctx-mtot {
+  display: flex;
+  gap: 10px;
+  align-items: baseline;
+  padding: 12px 18px;
+  border-top: 1px solid #eef1f5;
+}
+.ctx-mtot label {
+  margin: 0;
+  font-size: var(--cu-fs-label);
+  color: var(--cu-muted);
+}
+.ctx-mtot label + label {
+  font: 600 var(--cu-fs-body) var(--cu-font-num, var(--cu-font-sans));
+  font-variant-numeric: tabular-nums;
+  color: var(--cu-text);
 }
