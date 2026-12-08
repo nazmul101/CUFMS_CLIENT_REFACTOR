@@ -1,0 +1,11 @@
+{
+  "fields": [
+    "--",
+    "--",
+    "button: About",
+    "--"
+  ],
+  "enter": [
+    "(no focusable input)"
+  ]
+}

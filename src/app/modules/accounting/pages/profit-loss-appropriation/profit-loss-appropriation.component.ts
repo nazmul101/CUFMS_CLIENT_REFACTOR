@@ -20,7 +20,7 @@ import { environment } from 'src/environments/environment';
 @Component({
     selector: 'app-profit-loss-appropriation',
     templateUrl: './profit-loss-appropriation.component.html',
-    styleUrls: ['./profit-loss-appropriation.component.css'],
+    styleUrls: ['./profit-loss-appropriation.component.css', '../_cs-transaction.css', '../_gl-transaction.css'],
     changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })

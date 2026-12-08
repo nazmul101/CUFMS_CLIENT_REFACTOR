@@ -1,95 +1,102 @@
 <app-main-wrapper [module]="module">
-  <form [formGroup]="DailyReverseGlTrnForm">
-    <div class="mx-auto border col-md-7">
-      <div class="bg-dark title row-md-12 d-flex">
-        <div class="col-md-9">GL Daily Reverse Transaction</div>
+  <!--
+    New look (sibling of Daily Reverse CS Transaction). Styling only: same Voucher No input, Search / Reverse /
+    Ok buttons, handlers, conditions and result table as before.
+  -->
+  <div class="ctx cu-ui cu-page">
+    <form [formGroup]="DailyReverseGlTrnForm" class="glx-form">
+      <div class="ctx-top">
+        <div>
+          <div class="cu-crumb">Accounting › Daily Reverse GL Transactions</div>
+          <p class="cu-page-title">GL Daily Reverse Transaction</p>
+        </div>
       </div>
 
-      <table id="Data" class="mt-3">
-        <tr>
-          <td class="ml-2 pl-4">Voucher No:</td>
-          <td>
-            <input
-              type="text"
-              formControlName="VoucherNo"
-              class="form-control mt-0 pt-0"
-              (keypress)="onInputEnterHandler($event)"
-              />
-            </td>
-            <td>
+      <section class="ctx-card">
+        <div class="ctx-card__body glx-bar">
+          <div class="glx-field">
+            <span class="cu-label">Voucher No:</span>
+            <div class="glx-search">
+              <input
+                type="text"
+                formControlName="VoucherNo"
+                class="cu-input cu-mono"
+                (keypress)="onInputEnterHandler($event)"
+                />
               <button
                 type="button"
                 (click)="onSearch()"
                 [disabled]="!searchBtnDis"
-                class="btn btn-success"
+                class="cu-btn cu-btn--primary"
                 >
                 Search
               </button>
-            </td>
-          </tr>
-        </table>
-
-        <div class="buttons mx-auto d-flex justify-content-center mt-3">
-          @if (showDelete) {
-            <button
-              type="button"
-              (click)="onDelete()"
-              class="btn"
-              >
-              Reverse
-            </button>
-          }
-          <!-- <button type="button" (click)="exitPage()" class="btn ml-5" >Exit</button> -->
-        </div>
-
-        @if (showOk) {
-          <div class="mt-3 pt-3">
-            <div
-              class="border col-md-7 buttons justify-content-center mt-3 mx-auto d-flex"
-              >
-              <p class="mt-3">Day End Confirmation Done</p>
-              <button type="button" (click)="exitPage()" class="btn ml-5 mt-2 mb-2">
-                Ok
-              </button>
             </div>
           </div>
-        }
-      </div>
+
+          <div class="glx-acts">
+            @if (showDelete) {
+              <button
+                type="button"
+                (click)="onDelete()"
+                class="cu-btn glx-btn-danger"
+                >
+                Reverse
+              </button>
+            }
+            <!-- <button type="button" (click)="exitPage()" class="btn ml-5" >Exit</button> -->
+          </div>
+        </div>
+      </section>
+
+      @if (showOk) {
+        <section class="ctx-card glx-done glx-done--card">
+          <div class="glx-done__ic" aria-hidden="true">✓</div>
+          <p>Day End Confirmation Done</p>
+          <button type="button" (click)="exitPage()" class="cu-btn cu-btn--primary">
+            Ok
+          </button>
+        </section>
+      }
     </form>
     @if (DataList.length != 0) {
-      <div class="mx-auto mt-1 col-md-7 set-height">
-        <table id="Data" class="col-md-12">
-          <tr>
-            <th>Vch. No</th>
-            <th>GL Code</th>
-            <th>GL Code Name</th>
-            <th>Description</th>
-            <th>Debit</th>
-            <th>Credit</th>
-          </tr>
-          @for (item of DataList; track item) {
+      <section class="ctx-card">
+        <p class="ctx-card__head">Voucher lines <span class="glx-count">{{ DataList.length }} lines</span></p>
+        <div class="glx-scroll">
+          <table id="Data" class="ctx-table">
             <tr>
-              <td class="text-center">{{ item.VchNo }}</td>
-              <td class="text-center">{{ item.GLAccNo }}</td>
-              <td class="text-center">{{ item.GlAccDesc }}</td>
-              <td class="text-center">{{ item.TrnDesc }}</td>
-              <td class="text-center">
-                {{
-                item.GLDebitAmt.toLocaleString("en-US", {
-                minimumFractionDigits: 2
-                })
-                }}
-              </td>
-              <td class="text-center">
-                {{
-                item.GLCreditAmt.toLocaleString("en-US", {
-                minimumFractionDigits: 2
-                })
-                }}
-              </td>
+              <th>Vch. No</th>
+              <th>GL Code</th>
+              <th>GL Code Name</th>
+              <th>Description</th>
+              <th class="r">Debit</th>
+              <th class="r">Credit</th>
             </tr>
-          }
-        </table>
-      </div>
+            @for (item of DataList; track item) {
+              <tr>
+                <td class="m">{{ item.VchNo }}</td>
+                <td class="m">{{ item.GLAccNo }}</td>
+                <td>{{ item.GlAccDesc }}</td>
+                <td class="glx-desc">{{ item.TrnDesc }}</td>
+                <td class="r glx-dr">
+                  {{
+                  item.GLDebitAmt.toLocaleString("en-US", {
+                  minimumFractionDigits: 2
+                  })
+                  }}
+                </td>
+                <td class="r glx-cr">
+                  {{
+                  item.GLCreditAmt.toLocaleString("en-US", {
+                  minimumFractionDigits: 2
+                  })
+                  }}
+                </td>
+              </tr>
+            }
+          </table>
+        </div>
+      </section>
     }
-  </app-main-wrapper>
+  </div>
+</app-main-wrapper>

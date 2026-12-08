@@ -1,235 +1,246 @@
 <app-main-wrapper [module]="module">
-  <form [formGroup]='grneralJournalTransactionForm'>
-    <div class="mx-auto border col-md-10 ">
-      <div class="bg-dark title row-md-12 d-flex">
-        <div class="col-md-9 ml-0 pl-0">General Journal Transaction</div>
+  <!--
+    New look (sibling of Cash Deposit v2 / Adjustment Transactions: header fields, GL lines, totals).
+    Styling only: DOM order = the original order (labels, inputs, buttons, Enter order); ids, formControlNames,
+    inline onClick / onfocus, handlers and @if conditions are unchanged. In the totals strip the buttons come
+    first in the DOM, as before; CSS `order` shows them after the totals.
+  -->
+  <form [formGroup]='grneralJournalTransactionForm' class="ctx cu-ui cu-page">
+    <div class="ctx-top">
+      <div>
+        <div class="cu-crumb">Accounting › General Journal Transactions</div>
+        <p class="cu-page-title">General Journal Transaction</p>
       </div>
+    </div>
 
-      <div class="form-row ml-2 mt-2">
-        <label class="col-md-2">Transaction Type:</label>
-        <div class="form-group col-md-2 ml-2 mt-0 pt-0">
-          <input type="text" formControlName="TransactionType" id="TransactionTypeSet" onClick="this.setSelectionRange(0, this.value.length)" onfocus="this.select()" (change)="changeTrnType($event)" class="form-control mt-0 pt-0" required>
-        </div>
-        <div class="form-group col-md-4">
-          <select formControlName="TransactionType" (change)="changeTrnType($event)" class="form-control  mt-0 pt-0">
-            <option value="0" class="mt-0 pt-0">-Select-</option>
-            @for (item of TransactionTypeEnum; track item) {
-              <option  [value]="item.Id" class="mt-0 pt-0">{{item.Description}}
-              </option>
-            }
-          </select>
-        </div>
-        @if (showCash) {
-          <div class="form-group col-md-3 ml-2 mt-0 pt-0">
-            <input type="text" formControlName="GLCashCodeDesc"  class="form-control mt-0 pt-0" readonly>
-          </div>
-        }
-        @if (ctrlVoucherFlag==1 && module=='1') {
-          <div class="col-md-3">
-            <button type="button" (click)="voucherTransactionChange()"  class="btn ml-5 mb-2">Edit Vch. Transaction</button>
-          </div>
-        }
-      </div>
-
-      @if (showBank) {
-        <div class="form-row ml-2 mt-2">
-          <label class="col-md-2">Bank Type:</label>
-          <div class="form-group col-md-2 ml-2 mt-0 pt-0">
-            <input (change)="changeBankCode($event)" type="text" formControlName="BankType" class="form-control mt-0 pt-0">
-          </div>
-          <div class="form-group col-md-4">
-            <select (change)="changeBankCode($event)" formControlName="BankType"  class="form-control  mt-0 pt-0">
-              <option value="0" class="mt-0 pt-0">-Select-</option>
-              @for (item of GLBankCodeDropDown; track item) {
-                <option  [value]="item.GLAccNo" class="mt-0 pt-0">{{item.GLAccDesc}}
+    <section class="ctx-card">
+      <div class="ctx-grid">
+        <div class="cu-field ctx-s6">
+          <label>Transaction Type:</label>
+          <div class="cu-codelist">
+            <input type="text" formControlName="TransactionType" id="TransactionTypeSet" onClick="this.setSelectionRange(0, this.value.length)" onfocus="this.select()" (change)="changeTrnType($event)" class="cu-input cu-mono" required>
+            <select formControlName="TransactionType" (change)="changeTrnType($event)" class="cu-input cu-select">
+              <option value="0">-Select-</option>
+              @for (item of TransactionTypeEnum; track item) {
+                <option [value]="item.Id">{{item.Description}}
                 </option>
               }
             </select>
           </div>
         </div>
-      }
-      @if (showBank) {
-        <div class="form-row ml-2 mt-2">
-          <label class="col-md-2">Cheque No:</label>
-          <div class="form-group col-md-2 ml-2 mt-0 pt-0">
-            <input type="text" formControlName="ChequeNo" class="form-control mt-0 pt-0">
+        @if (showCash) {
+          <div class="cu-field ctx-s3 glx-nolabel">
+            <input type="text" formControlName="GLCashCodeDesc" class="cu-input" readonly>
           </div>
-          <label class="ml-2">Description:</label>
-          <div class="form-group col-md-3 ml-3 mt-0 pt-0">
-            <input type="text" formControlName="ChequeDescription" class="form-control mt-0 pt-0 ml-1">
+        }
+        @if (ctrlVoucherFlag==1 && module=='1') {
+          <div class="ctx-s3 glx-endcell">
+            <button type="button" (click)="voucherTransactionChange()" class="cu-btn">Edit Vch. Transaction</button>
           </div>
-        </div>
-      }
+        }
 
-      <div class="form-row ml-2 mt-2">
-        @if (showVoucher) {
-          <label class="col-md-2">Voucher No:</label>
-        }
-        @if (showVoucher) {
-          <div class="form-group col-md-2 ml-2 mt-0 pt-0">
-            <input type="text" id="VoucherNoSet" formControlName="VoucherNo" (change)="checkVoucher($event)" class="form-control mt-0 pt-0" required>
+        @if (showBank) {
+          <div class="cu-field ctx-s6 ctx-row">
+            <label>Bank Type:</label>
+            <div class="cu-codelist">
+              <input (change)="changeBankCode($event)" type="text" formControlName="BankType" class="cu-input cu-mono">
+              <select (change)="changeBankCode($event)" formControlName="BankType" class="cu-input cu-select">
+                <option value="0">-Select-</option>
+                @for (item of GLBankCodeDropDown; track item) {
+                  <option [value]="item.GLAccNo">{{item.GLAccDesc}}
+                  </option>
+                }
+              </select>
+            </div>
           </div>
         }
-        <div class="form-group col-md-4">
-          <input list="glDropDown" name="GlDropDown" id="GlDropDown"  formControlName="GLCodeDropDown" placeholder="-Select-" class="form-control  mt-0 pt-0 scroll" (change)="selectChangeHandler($event)"/>
-          <datalist  id="glDropDown">
+        @if (showBank) {
+          <div class="cu-field ctx-s3 ctx-row">
+            <label>Cheque No:</label>
+            <input type="text" formControlName="ChequeNo" class="cu-input cu-mono">
+          </div>
+          <div class="cu-field ctx-s5">
+            <label>Description:</label>
+            <input type="text" formControlName="ChequeDescription" class="cu-input">
+          </div>
+        }
+
+        <div class="ctx-break"></div>
+        @if (showVoucher) {
+          <div class="cu-field ctx-s3">
+            <label>Voucher No:</label>
+            <input type="text" id="VoucherNoSet" formControlName="VoucherNo" (change)="checkVoucher($event)" class="cu-input cu-mono" required>
+          </div>
+        }
+        <div class="cu-field ctx-s6 glx-nolabel">
+          <input list="glDropDown" name="GlDropDown" id="GlDropDown" formControlName="GLCodeDropDown" placeholder="-Select-" class="cu-input" (change)="selectChangeHandler($event)"/>
+          <datalist id="glDropDown">
             @for (item of GLCodeDropDown; track item) {
-              <option   class="mt-0 pt-0 form-control">{{item.GLAccDescAll}}
+              <option>{{item.GLAccDescAll}}
               </option>
             }
           </datalist>
         </div>
-        <input type="checkbox" (change)="duplicateChange()" class="ml-3 mt-2 pt-3">
-        <label class="pt-1 ml-2">Duplicate GL Code</label>
+        <div class="ctx-check ctx-s3">
+          <input type="checkbox" (change)="duplicateChange()">
+          <label>Duplicate GL Code</label>
+        </div>
       </div>
+    </section>
 
-      <div class="d-flex deposit-account-list-header">
-        <div class="col-md-2">GL Code</div>
-        <div class="col-md-4 ml-0 pl-1">Name Of Account Head</div>
-        <div class="col-md-2">Description</div>
-        <div class="col-md-2">Debit</div>
-        <div class="col-md-2">Credit</div>
-      </div>
+    <section class="ctx-card ctx-lcard">
+      <p class="ctx-card__head">Transaction lines</p>
+      <div class="ctx-lines" style="--ctx-lcols: minmax(0, 0.9fr) minmax(0, 1.6fr) minmax(0, 1.3fr) minmax(0, 1fr) minmax(0, 1fr)">
+        <div class="ctx-lhead">
+          <div></div>
+          <div>GL Code</div>
+          <div>Name Of Account Head</div>
+          <div>Description</div>
+          <div class="r">Debit</div>
+          <div class="r">Credit</div>
+        </div>
 
-      @for (
-        item of grneralJournalTransactionForm.get('VoucherList')[
-        'controls'
-        ]; track
-        item; let i = $index) {
-        <div
-          style="margin-bottom: 10px"
-          formArrayName="VoucherList"
-          >
-          <div class="row" [formGroupName]="i">
-            <div class="col-md-2">
-              <input
-                class="form-control"
-                formControlName="GLAccNo"
-                id="{{ 'GLAccNoSet' + i }}"
-                (change)="GlAccNoChangeHandler($event,i,item)"
-                (keydown)="onEnterGLAccNoHandler($event,i,item)"
-                />
-              </div>
-              <div class="col-md-4">
+        @for (
+          item of grneralJournalTransactionForm.get('VoucherList')[
+          'controls'
+          ]; track
+          item; let i = $index) {
+          <div formArrayName="VoucherList">
+            <div class="ctx-lrow" [formGroupName]="i">
+              <span class="ctx-lno">{{ i + 1 }}</span>
+              <div>
                 <input
-                  class="form-control"
+                  class="cu-input cu-mono"
+                  formControlName="GLAccNo"
+                  id="{{ 'GLAccNoSet' + i }}"
+                  (change)="GlAccNoChangeHandler($event,i,item)"
+                  (keydown)="onEnterGLAccNoHandler($event,i,item)"
+                  />
+              </div>
+              <div>
+                <input
+                  class="cu-input"
                   readonly
                   formControlName="GLAccDesc"
                   />
-                </div>
-                <div class="col-md-2">
-                  <input
-                    class="form-control"
-                    type="text"
-                    id="{{ 'TrnDescSet' + i }}"
-                    formControlName="TrnDesc"
-                    (change)="onChangeDesc(i, item)"
-                    />
-                  </div>
-                  <div class="col-md-2">
-                    <input
-                      class="form-control"
-                      type="text"
-                      id="{{ 'GLDebitAmtSet' + i }}"
-                      formControlName="GLDebitAmt"
-                      onClick="this.setSelectionRange(0, this.value.length)"
-                      appOnlyNumber
-                      onfocus="this.select()"
-                      (change)="onChangeDebit(i, item)"
-                      (keydown)="onEnterGLDebitAmtHandler($event,i,item)"
-                      />
-                    </div>
-                    <div class="col-md-2">
-                      <input
-                        class="form-control"
-                        type="text"
-                        id="{{ 'GLCreditAmtSet' + i }}"
-                        formControlName="GLCreditAmt"
-                        onClick="this.setSelectionRange(0, this.value.length)"
-                        appOnlyNumber
-                        onfocus="this.select()"
-                        (change)="onChangeCredit(i, item)"
-                        />
-                      </div>
-                    </div>
-                  </div>
-                }
               </div>
-              <div class="mx-auto mt-1 mt-5  col-md-10">
-                <div class="d-flex ">
-                  <div class="col-md-2 btns">
-                    <button type="button" id="btnUpdate" (click)="allUpdate()"  class="btn btn_1 ml-5">Update</button>
-                  </div>
-                  <div class="col-md-2 ml-0 pl-1">
-                    <button type="button" (click)="cancelPage()" class="btn ml-5">Cancel</button>
-                  </div>
-                  <div class="col-md-2 ml-0 pl-1">
-                    <!-- <button type="button" (click)="exitPage()" class="btn ml-5">Exit</button> -->
-                  </div>
-                  <div class="col-md-2 mt-2">Total Amount: </div>
-                  <div class="col-md-2">
-                    @if (grneralJournalTransactionForm.value.TransactionType!=3 && grneralJournalTransactionForm.value.TotalDebitAmount!=0) {
-                      <input type="text" formControlName="TotalDebitAmount" class="form-control mt-1 pt-0" required readonly>
-                    }
-                    @if (grneralJournalTransactionForm.value.TransactionType!=3 && grneralJournalTransactionForm.value.TotalCreditAmount!=0) {
-                      <input type="text" formControlName="TotalCreditAmount" class="form-control mt-1 pt-0" required readonly>
-                    }
-                    @if (grneralJournalTransactionForm.value.TransactionType==3) {
-                      <input type="text" formControlName="TotalDebitAmount" class="form-control mt-1 pt-0" required readonly>
-                    }
-                  </div>
-                  <div class="col-md-2">
-                    @if (grneralJournalTransactionForm.value.TransactionType!=3 && grneralJournalTransactionForm.value.TotalDebitAmount!=0) {
-                      <input type="text" formControlName="TotalDebitAmount" class="form-control mt-1 pt-0" required readonly>
-                    }
-                    @if (grneralJournalTransactionForm.value.TransactionType!=3 && grneralJournalTransactionForm.value.TotalCreditAmount!=0) {
-                      <input type="text" formControlName="TotalCreditAmount" class="form-control mt-1 pt-0" required readonly>
-                    }
-                    @if (grneralJournalTransactionForm.value.TransactionType==3) {
-                      <input type="text" formControlName="TotalCreditAmount" class="form-control mt-1 pt-0" required readonly>
-                    }
-                  </div>
-                </div>
+              <div>
+                <input
+                  class="cu-input"
+                  type="text"
+                  id="{{ 'TrnDescSet' + i }}"
+                  formControlName="TrnDesc"
+                  (change)="onChangeDesc(i, item)"
+                  />
               </div>
+              <div>
+                <input
+                  class="cu-input ctx-amt"
+                  type="text"
+                  id="{{ 'GLDebitAmtSet' + i }}"
+                  formControlName="GLDebitAmt"
+                  onClick="this.setSelectionRange(0, this.value.length)"
+                  appOnlyNumber
+                  onfocus="this.select()"
+                  (change)="onChangeDebit(i, item)"
+                  (keydown)="onEnterGLDebitAmtHandler($event,i,item)"
+                  />
+              </div>
+              <div>
+                <input
+                  class="cu-input ctx-amt"
+                  type="text"
+                  id="{{ 'GLCreditAmtSet' + i }}"
+                  formControlName="GLCreditAmt"
+                  onClick="this.setSelectionRange(0, this.value.length)"
+                  appOnlyNumber
+                  onfocus="this.select()"
+                  (change)="onChangeCredit(i, item)"
+                  />
+              </div>
+            </div>
+          </div>
+        }
+      </div>
+    </section>
 
-              @if (showEdit) {
-                <div class="modal_alert py-5">
-                  <p class="text-center">Voucher Already Exist</p>
-                  <p class="text-center">Wish to Edit Voucher Information ?</p>
-                  <div class="col-md-6 mx-auto d-flex justify-content-between buttons">
-                    <button class="btn btn-primary" (click)="modalYes()">Yes</button>
-                    <button class="btn btn-danger" (click)="modalNo()">No</button>
-                  </div>
-                </div>
-              }
+    <section class="ctx-card">
+      <div class="ctx-cash glx-cash" style="--ctx-boxes: 2">
+        <div class="ctx-acts ctx-acts--row">
+          <button type="button" id="btnUpdate" (click)="allUpdate()" class="cu-btn cu-btn--primary ctx-btn-wide">Update</button>
+          <button type="button" (click)="cancelPage()" class="cu-btn">Cancel</button>
+          <!-- <button type="button" (click)="exitPage()" class="btn ml-5">Exit</button> -->
+        </div>
+        <div class="glx-cash__cap">Total Amount: </div>
+        <div class="ctx-box">
+          @if (grneralJournalTransactionForm.value.TransactionType!=3 && grneralJournalTransactionForm.value.TotalDebitAmount!=0) {
+            <input type="text" formControlName="TotalDebitAmount" class="cu-input" required readonly>
+          }
+          @if (grneralJournalTransactionForm.value.TransactionType!=3 && grneralJournalTransactionForm.value.TotalCreditAmount!=0) {
+            <input type="text" formControlName="TotalCreditAmount" class="cu-input" required readonly>
+          }
+          @if (grneralJournalTransactionForm.value.TransactionType==3) {
+            <input type="text" formControlName="TotalDebitAmount" class="cu-input" required readonly>
+          }
+        </div>
+        <div class="ctx-box">
+          @if (grneralJournalTransactionForm.value.TransactionType!=3 && grneralJournalTransactionForm.value.TotalDebitAmount!=0) {
+            <input type="text" formControlName="TotalDebitAmount" class="cu-input" required readonly>
+          }
+          @if (grneralJournalTransactionForm.value.TransactionType!=3 && grneralJournalTransactionForm.value.TotalCreditAmount!=0) {
+            <input type="text" formControlName="TotalCreditAmount" class="cu-input" required readonly>
+          }
+          @if (grneralJournalTransactionForm.value.TransactionType==3) {
+            <input type="text" formControlName="TotalCreditAmount" class="cu-input" required readonly>
+          }
+        </div>
+      </div>
+    </section>
 
-              @if (TransactionGridViewInfo.length != 0) {
-                <div class="mx-auto mt-1 mt-5 col-md-10 set-height">
-                  <table id="Data">
-                    <tr>
-                      <th>Vch.No.</th>
-                      <th>GL Code</th>
-                      <th class="text-left">Name of Account Head</th>
-                      <th class="text-left">Description</th>
-                      <th class="text-right">Debit</th>
-                      <th class="text-right">Credit</th>
-                      <th>Trn.Type</th>
-                    </tr>
-                    @for (item of TransactionGridViewInfo; track item) {
-                      <tr>
-                        <td class="text-center">{{item.VchNo}}</td>
-                        <td class="text-center">{{item.GLAccNo}}</td>
-                        <td>{{item.GLAccDesc}}</td>
-                        <td>{{item.TrnDesc}}</td>
-                        <td class="text-right">{{item.GLDebitAmt.toLocaleString('en-US', { minimumFractionDigits: 2 })}}</td>
-                        <td class="text-right">{{item.GLCreditAmt.toLocaleString('en-US', { minimumFractionDigits: 2 })}}</td>
-                        <td class="text-center">{{item.TrnTypeDes}}</td>
-                      </tr>
-                    }
-                  </table>
-                </div>
-              }
+    @if (showEdit) {
+      <div class="ctx-cf modal_alert">
+        <span class="ctx-cf__q" aria-hidden="true">?</span>
+        <div>
+          <p class="ctx-cf__title">Voucher Already Exist</p>
+          <p class="ctx-cf__text">Wish to Edit Voucher Information ?</p>
+          <div class="ctx-cf__acts">
+            <button class="cu-btn cu-btn--primary" (click)="modalYes()">Yes</button>
+            <button class="cu-btn" (click)="modalNo()">No</button>
+          </div>
+        </div>
+      </div>
+    }
 
-            </form>
+    @if (TransactionGridViewInfo.length != 0) {
+      <section class="ctx-card">
+        <p class="ctx-card__head">Transactions <span class="glx-count">{{ TransactionGridViewInfo.length }} lines</span></p>
+        <div class="glx-scroll">
+          <table id="Data" class="ctx-table">
+            <tr>
+              <th>Vch.No.</th>
+              <th>GL Code</th>
+              <th>Name of Account Head</th>
+              <th>Description</th>
+              <th class="r">Debit</th>
+              <th class="r">Credit</th>
+              <th>Trn.Type</th>
+            </tr>
+            @for (item of TransactionGridViewInfo; track item) {
+              <tr>
+                <td class="m">{{item.VchNo}}</td>
+                <td class="m">{{item.GLAccNo}}</td>
+                <td>{{item.GLAccDesc}}</td>
+                <td class="glx-desc">{{item.TrnDesc}}</td>
+                <td class="r glx-dr">{{item.GLDebitAmt.toLocaleString('en-US', { minimumFractionDigits: 2 })}}</td>
+                <td class="r glx-cr">{{item.GLCreditAmt.toLocaleString('en-US', { minimumFractionDigits: 2 })}}</td>
+                <td>{{item.TrnTypeDes}}</td>
+              </tr>
+            }
+          </table>
+        </div>
+      </section>
+    }
 
-          </app-main-wrapper>
+  </form>
+
+</app-main-wrapper>

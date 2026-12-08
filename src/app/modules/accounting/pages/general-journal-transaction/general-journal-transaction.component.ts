@@ -34,7 +34,7 @@ import { YeGeneralJournalTransactionService } from 'src/app/services/ye-general-
 @Component({
     selector: 'app-general-journal-transaction',
     templateUrl: './general-journal-transaction.component.html',
-    styleUrls: ['./general-journal-transaction.component.css'],
+    styleUrls: ['./general-journal-transaction.component.css', '../_cs-transaction.css', '../_gl-transaction.css'],
     changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })

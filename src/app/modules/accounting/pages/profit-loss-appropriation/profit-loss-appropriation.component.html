@@ -1,63 +1,76 @@
 <app-accounting-wrapper>
-  <form [formGroup]='ProfitLossAppropriationForm'>
-    <div class="mx-auto border col-md-5">
-      <p class="bg-dark title">Profit Loss Appropriation Maintenance</p>
+  <!--
+    New look (Accounting family). Styling only: same Date / Voucher No inputs, Process / Preview/Print / Post
+    buttons, handlers, conditions and appropriation table as before.
+  -->
+  <div class="ctx cu-ui cu-page">
+    <form [formGroup]='ProfitLossAppropriationForm' class="glx-form">
+      <div class="ctx-top">
+        <div>
+          <div class="cu-crumb">Accounting › Profit &amp; Loss Appropriation Transaction</div>
+          <p class="cu-page-title">Profit Loss Appropriation Maintenance</p>
+        </div>
+      </div>
       <!-- <div class="mt-1 bg-dark title row-md-12 d-flex">
       <p class="bg-dark title">Profit Loss Appropriation Transaction</p>
     </div> -->
-    <div class="form-row">
-      <label class="col-md-3" class="col-md-2">Date:</label>
-      <div class="form-group ml-3 pl-3 col-md-8 mt-0 pt-0">
-        <input  type="text" formControlName="Date" readonly class="form-control mt-0 pt-0">
-      </div>
-    </div>
-    @if (showPost) {
-      <div class="form-row">
-        <label class="col-md-3" class="col-md-2">Voucher No:</label>
-        <div class="form-group ml-3 pl-3 col-md-8 mt-0 pt-0">
-          <input  type="text" formControlName="VchNo" class="form-control mt-0 pt-0">
+
+      <section class="ctx-card">
+        <div class="ctx-card__body glx-bar">
+          <div class="glx-bar__fields">
+            <div class="glx-field">
+              <label>Date:</label>
+              <input type="text" formControlName="Date" readonly class="cu-input cu-mono">
+            </div>
+            @if (showPost) {
+              <div class="glx-field">
+                <label>Voucher No:</label>
+                <input type="text" formControlName="VchNo" class="cu-input cu-mono">
+              </div>
+            }
+          </div>
+
+          <div class="glx-acts">
+            @if (!showPost) {
+              <button type="button" (click)="processClick()" class="cu-btn cu-btn--primary ctx-btn-wide">Process</button>
+            }
+            @if (showPost) {
+              <button type="button" (click)="getReportToken()" class="cu-btn">Preview/Print</button>
+            }
+            @if (showPost) {
+              <button type="button" (click)="postData()" class="cu-btn cu-btn--primary ctx-btn-wide">Post</button>
+            }
+            <!-- <button type="button" (click)="exitPage()" class="btn ml-5">Exit</button> -->
+          </div>
         </div>
-      </div>
+      </section>
+    </form>
+    @if (dataList.length != 0) {
+      <section class="ctx-card">
+        <p class="ctx-card__head">Appropriation <span class="glx-count">{{ dataList.length }} lines</span></p>
+        <div class="glx-scroll">
+          <table id="Data" class="ctx-table">
+            <tr>
+              <th>Prov Code</th>
+              <th>Description</th>
+              <th>Exp Code</th>
+              <th>Description</th>
+              <th class="r">Rate</th>
+              <th class="r">Amount</th>
+            </tr>
+            @for (item of dataList; track item) {
+              <tr>
+                <td class="m">{{item.ProvCode}}</td>
+                <td>{{item.ProvCodeDesc}}</td>
+                <td class="m">{{item.ExpCode}}</td>
+                <td>{{item.ExpCodeDesc}}</td>
+                <td class="r">{{item.Rate}}</td>
+                <td class="r glx-dr">{{item.Amount}}</td>
+              </tr>
+            }
+          </table>
+        </div>
+      </section>
     }
   </div>
-
-  <div>
-    <div class="buttons mx-auto d-flex justify-content-center mt-3">
-      @if (!showPost) {
-        <button  type="button" (click)="processClick()"  class="btn btn-success">Process</button>
-      }
-      @if (showPost) {
-        <button type="button" (click)="getReportToken()" class="btn btn-success ml-5">Preview/Print</button>
-      }
-      @if (showPost) {
-        <button type="button" (click)="postData()" class="btn btn-info ml-5">Post</button>
-      }
-      <!-- <button type="button" (click)="exitPage()" class="btn ml-5">Exit</button> -->
-    </div>
-  </div>
-</form>
-@if (dataList.length != 0) {
-  <div class="mx-auto mt-1 mt-5 col-md-7 set-height">
-    <table id="Data">
-      <tr>
-        <th>Prov Code</th>
-        <th>Description</th>
-        <th>Exp Code</th>
-        <th>Description</th>
-        <th>Rate</th>
-        <th>Amount</th>
-      </tr>
-      @for (item of dataList; track item) {
-        <tr>
-          <td class="text-center">{{item.ProvCode}}</td>
-          <td class="text-center">{{item.ProvCodeDesc}}</td>
-          <td class="text-center">{{item.ExpCode}}</td>
-          <td class="text-center">{{item.ExpCodeDesc}}</td>
-          <td class="text-center">{{item.Rate}}</td>
-          <td class="text-center">{{item.Amount}}</td>
-        </tr>
-      }
-    </table>
-  </div>
-}
 </app-accounting-wrapper>

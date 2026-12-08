@@ -1,0 +1,14 @@
+{
+  "fields": [
+    "label: Date:",
+    "--",
+    "input[text]: Date readonly=true disabled=false",
+    "--",
+    "button: Process",
+    "button: About",
+    "--"
+  ],
+  "enter": [
+    "(no focusable input)"
+  ]
+}

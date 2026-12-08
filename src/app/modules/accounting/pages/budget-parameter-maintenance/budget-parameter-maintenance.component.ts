@@ -10,7 +10,7 @@ import { BudgetParameterService } from '../../services/accounting module/budget-
 @Component({
     selector: 'app-budget-parameter-maintenance',
     templateUrl: './budget-parameter-maintenance.component.html',
-    styleUrls: ['./budget-parameter-maintenance.component.css'],
+    styleUrls: ['./budget-parameter-maintenance.component.css', '../_cs-transaction.css', '../_gl-transaction.css'],
     changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
