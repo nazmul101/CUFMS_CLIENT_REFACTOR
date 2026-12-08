@@ -1,5 +1,8 @@
 <!-- Menu group overview (same layout as the Special Function overview) -->
 <app-main-wrapper [module]="module">
+  @if (hubLayout) {
+  <app-reports-hub [title]="title" [layout]="hubLayout" [groups]="hubGroups" [loaded]="loaded" />
+  } @else {
   <div class="sf cu-ui cu-page">
     <div class="cu-page__top">
       <div>
@@ -93,4 +96,5 @@
       <div class="cu-card sf-empty">{{ query.trim() ? 'No screen found' : 'No screens in this menu' }}</div>
     }
   </div>
+  }
 </app-main-wrapper>

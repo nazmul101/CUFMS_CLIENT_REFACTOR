@@ -9,6 +9,7 @@ import { FooterComponent } from '../shared-components/footer/footer.component';
 import { HouseKeepingWrapperComponent } from './house-keeping-wrapper/house-keeping-wrapper.component';
 import { AccountingWrapperComponent } from './accounting-wrapper/accounting-wrapper.component';
 import { MenuOverviewComponent } from './menu-overview/menu-overview.component';
+import { ReportsHubComponent } from './menu-overview/reports-hub/reports-hub.component';
 
 
 
@@ -20,6 +21,7 @@ import { MenuOverviewComponent } from './menu-overview/menu-overview.component';
     HouseKeepingWrapperComponent,
     AccountingWrapperComponent,
     MenuOverviewComponent,
+    ReportsHubComponent,
   ],
   imports: [
     CommonModule,
