@@ -1,154 +1,172 @@
 <app-accounting-wrapper>
-  <form [formGroup]="PersonalLedgerForm" class="mx-auto border col-md-7 pb-2">
-    <p class="bg-primary text-center text-light bg-secondary title">Personal Ledger Report</p>
-    <div class="form-group row">
-      <label class="col-md-2 col-form-label"
-        >Member No:<span class="text-danger">*</span>
-      </label>
-      <div class="col-md-6">
-        <input
-          type="text"
-          class="form-control"
-          id="MemberNoInput"
-          formControlName="MemberNoInput"
-          name="MemberNoInput"
-          (focusout)="MemberNoChange()"
-          (keydown)="onEnterMemberNoInputHandler($event)"
-          />
+  <div class="rpt cu-page">
+    <div class="rpt-top">
+      <div class="rpt-tl">
+        <span class="rpt-ki rpt-ki--member"></span>
+        <div>
+          <div class="rpt-crumb">CS Reports › Periodical Reports › Personnal Ledger</div>
+          <h1 class="rpt-title">Personal Ledger Report</h1>
         </div>
-        <label class="col-md-4 col-form-label">{{ this.MemName }}</label>
       </div>
+    </div>
 
-      <div class="form-group row">
-        <label class="col-md-2 col-form-label">From Date : </label>
-        <div class="col-md-2">
-          <input
-            id="IssueFromDate"
-            type="text"
-            class="form-control"
-            bsDatepicker
-            formControlName="IssueFromDate"
-            [bsConfig]="{ dateInputFormat: 'DD/MM/YYYY' }"
-            autocomplete="off"
-            (ngModelChange)="applicationDateChange()"
-            />
+    <div class="rpt-cols">
+      <div class="rpt-stack">
+        <form [formGroup]="PersonalLedgerForm" class="rpt-card">
+          <div class="rpt-card__head">
+            <b>Report parameters</b><small class="rpt-enter">Enter moves to the next box</small>
           </div>
-          <label class="col-md-2 col-form-label">To Date : </label>
-          <div class="col-md-2">
-            <input
-              id="dateFormat"
-              type="text"
-              class="form-control"
-              bsDatepicker
-              formControlName="IssueToDate"
-              [bsConfig]="{ dateInputFormat: 'DD/MM/YYYY' }"
-              autocomplete="off"
-              (ngModelChange)="applicationDateChange2()"
-              />
-            </div>
-          </div>
-
-          <div class="form-group row">
-            <div class="col-md-2"></div>
-            <div class="col-md-1 col-form-label">
-              <input
-                class="form-check-input ml-1 checkbox"
-                style="margin: 0.8rem"
-                type="checkbox"
-                formControlName="AccChb"
-                (change)="checkBoxUpdate()"
-                [(ngModel)]="CheckedOrNot"
-                id="AccChb"
+          <div class="rpt-card__body">
+            <div class="rpt-grid">
+              <div class="rpt-sh">Member</div>
+              <div class="rpt-f rpt-s4">
+                <label>Member No:<span class="text-danger">*</span> </label>
+                <input
+                  #svMemNo
+                  type="text"
+                  class="rpt-in rpt-mono"
+                  id="MemberNoInput"
+                  formControlName="MemberNoInput"
+                  name="MemberNoInput"
+                  (focusout)="MemberNoChange()"
+                  (keydown)="onEnterMemberNoInputHandler($event)"
                 />
               </div>
-              <label class="col-md-2 col-form-label" for="AccChb">With Close A/C</label>
+              <div class="rpt-s8 rpt-who">
+                <label style="margin: 0">{{ this.MemName }}</label>
+              </div>
+
+              <div class="rpt-sh">Period</div>
+              <div class="rpt-f rpt-s4">
+                <label>From Date : </label>
+                <input
+                  #svFromDate
+                  id="IssueFromDate"
+                  type="text"
+                  class="rpt-in"
+                  bsDatepicker
+                  formControlName="IssueFromDate"
+                  [bsConfig]="{ dateInputFormat: 'DD/MM/YYYY' }"
+                  autocomplete="off"
+                  (ngModelChange)="applicationDateChange()"
+                />
+              </div>
+              <div class="rpt-f rpt-s4">
+                <label>To Date : </label>
+                <input
+                  #svToDate
+                  id="dateFormat"
+                  type="text"
+                  class="rpt-in"
+                  bsDatepicker
+                  formControlName="IssueToDate"
+                  [bsConfig]="{ dateInputFormat: 'DD/MM/YYYY' }"
+                  autocomplete="off"
+                  (ngModelChange)="applicationDateChange2()"
+                />
+              </div>
+              <div class="rpt-ck rpt-s4 rpt-row">
+                <input
+                  type="checkbox"
+                  formControlName="AccChb"
+                  (change)="checkBoxUpdate()"
+                  [(ngModel)]="CheckedOrNot"
+                  id="AccChb"
+                />
+                <label for="AccChb">With Close A/C</label>
+              </div>
             </div>
 
             @if (!checked) {
-              <span>
+              <div>
                 @if (notCheckDataList.length != 0) {
-                  <div
-                    class="mx-auto mt-1 col-md-12 set-height"
-                    >
-                    <table id="Data">
-                      <tr>
-                        <th>Select</th>
-                        <th>A/c Type</th>
-                        <th>A/c Title</th>
-                        <th>A/c No.</th>
-                        <th>Balance</th>
-                      </tr>
-                      @for (item of notCheckDataList; track item; let i = $index) {
+                  <section class="rpt-tc">
+                    <div class="rpt-scroll">
+                      <table id="Data" class="rpt-table">
                         <tr>
-                          <td class="text-center">
-                            <input type="checkbox" (change)="unCheckMethod(i, item)" />
-                          </td>
-                          <td>
-                            {{ item.AccType }}
-                          </td>
-                          <td>
-                            {{ item.AccTitle }}
-                          </td>
-                          <td>
-                            {{ item.AccNo }}
-                          </td>
-                          <td>
-                            {{ item.Balance }}
-                          </td>
+                          <th>Select</th>
+                          <th>A/c Type</th>
+                          <th>A/c Title</th>
+                          <th>A/c No.</th>
+                          <th class="rpt-r">Balance</th>
                         </tr>
-                      }
-                    </table>
-                  </div>
+                        @for (item of notCheckDataList; track item; let i = $index) {
+                          <tr>
+                            <td>
+                              <input type="checkbox" (change)="unCheckMethod(i, item)" />
+                            </td>
+                            <td class="rpt-mono">{{ item.AccType }}</td>
+                            <td>{{ item.AccTitle }}</td>
+                            <td class="rpt-mono">{{ item.AccNo }}</td>
+                            <td class="rpt-num">{{ item.Balance }}</td>
+                          </tr>
+                        }
+                      </table>
+                    </div>
+                  </section>
                 }
-              </span>
+              </div>
             }
-
             @if (checked) {
-              <span>
+              <div>
                 @if (checkDataList.length != 0) {
-                  <div
-                    class="mx-auto mt-1 col-md-12 set-height"
-                    >
-                    <table id="Data">
-                      <tr>
-                        <th>Select</th>
-                        <th>A/c Type</th>
-                        <th>A/c Title</th>
-                        <th>A/c No.</th>
-                        <th>Balance</th>
-                      </tr>
-                      @for (item of checkDataList; track item; let i = $index) {
+                  <section class="rpt-tc">
+                    <div class="rpt-scroll">
+                      <table id="Data" class="rpt-table">
                         <tr>
-                          <td class="text-center">
-                            <input type="checkbox" (change)="checkMethod(i, item)" />
-                          </td>
-                          <td>{{ item.AccType }}</td>
-                          <td>{{ item.AccTitle }}</td>
-                          <td>{{ item.AccNo }}</td>
-                          <td>{{ item.Balance }}</td>
+                          <th>Select</th>
+                          <th>A/c Type</th>
+                          <th>A/c Title</th>
+                          <th>A/c No.</th>
+                          <th class="rpt-r">Balance</th>
                         </tr>
-                      }
-                    </table>
-                  </div>
+                        @for (item of checkDataList; track item; let i = $index) {
+                          <tr>
+                            <td>
+                              <input type="checkbox" (change)="checkMethod(i, item)" />
+                            </td>
+                            <td class="rpt-mono">{{ item.AccType }}</td>
+                            <td>{{ item.AccTitle }}</td>
+                            <td class="rpt-mono">{{ item.AccNo }}</td>
+                            <td class="rpt-num">{{ item.Balance }}</td>
+                          </tr>
+                        }
+                      </table>
+                    </div>
+                  </section>
                 }
-              </span>
+              </div>
             }
+          </div>
 
-            <div class="buttons">
-              <button
-                type="button"
-                class="btn btn-info ml-2"
-                (click)="getReportToken('CRV')"
-                >
-                Preview
-              </button>
-              <button
-                type="button"
-                class="btn btn-success ml-2"
-                (click)="getReportToken('PDF')"
-                >
-                Print
-              </button>
+          <div class="rpt-actions">
+            <span class="rpt-hint">Preview / Print — report opens in a new tab, as today</span>
+            <span class="rpt-sp"></span>
+            <div class="rpt-bgp">
+              <button type="button" class="rpt-btn rpt-btn--preview" (click)="getReportToken('CRV')">Preview</button>
+              <button type="button" class="rpt-btn rpt-btn--print" (click)="getReportToken('PDF')">Print</button>
             </div>
-          </form>
-        </app-accounting-wrapper>
+          </div>
+        </form>
+      </div>
+
+      <aside class="rpt-sum" aria-hidden="true">
+        <div class="rpt-sum__h">
+          <small>Selected parameters</small>
+          <b>{{ this.MemName || 'Personal Ledger Report' }}</b>
+          <div class="rpt-sum__per2 rpt-mono">Member No. {{ svMemNo.value || '—' }}</div>
+          <div class="rpt-sum__per">{{ svFromDate.value }} <i>→</i> {{ svToDate.value }}</div>
+        </div>
+        <div class="rpt-sum__r">
+          <span>With Close A/C</span>
+          <b><span class="rpt-pl" [class.rpt-pl--b]="PersonalLedgerForm.value.AccChb">{{ PersonalLedgerForm.value.AccChb ? 'Yes' : 'No' }}</span></b>
+        </div>
+        <div class="rpt-sum__r">
+          <span>Accounts listed</span>
+          <b><span class="rpt-pl rpt-pl--b">{{ checked ? checkDataList.length : notCheckDataList.length }}</span></b>
+        </div>
+        <div class="rpt-sum__f">Change a box on the left and this list follows it.</div>
+      </aside>
+    </div>
+  </div>
+</app-accounting-wrapper>

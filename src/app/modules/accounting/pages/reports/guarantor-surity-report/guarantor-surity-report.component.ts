@@ -19,7 +19,7 @@ import { ToastrService } from 'ngx-toastr';
 @Component({
     selector: 'app-guarantor-surity-report',
     templateUrl: './guarantor-surity-report.component.html',
-    styleUrls: ['./guarantor-surity-report.component.css'],
+    styleUrls: ['./guarantor-surity-report.component.css', '../_report-page.css'],
     changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })

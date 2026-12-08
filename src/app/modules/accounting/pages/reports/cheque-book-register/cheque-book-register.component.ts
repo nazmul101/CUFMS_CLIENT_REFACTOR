@@ -23,7 +23,7 @@ import { environment } from 'src/environments/environment';
 @Component({
     selector: 'app-cheque-book-register',
     templateUrl: './cheque-book-register.component.html',
-    styleUrls: ['./cheque-book-register.component.css'],
+    styleUrls: ['./cheque-book-register.component.css', '../_report-page.css'],
     changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })

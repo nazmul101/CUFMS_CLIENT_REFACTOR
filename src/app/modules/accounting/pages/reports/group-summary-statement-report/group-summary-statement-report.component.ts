@@ -28,7 +28,7 @@ import { ImageProcessingService } from 'src/app/services/image-processing.servic
 @Component({
     selector: 'app-group-summary-statement-report',
     templateUrl: './group-summary-statement-report.component.html',
-    styleUrls: ['./group-summary-statement-report.component.css'],
+    styleUrls: ['./group-summary-statement-report.component.css', '../_report-page.css'],
     changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })

@@ -25,7 +25,7 @@ import { MemberDetailsCode } from 'src/app/interfaces/loan-info-report';
 @Component({
     selector: 'app-loan-time-allotment-report',
     templateUrl: './loan-time-allotment-report.component.html',
-    styleUrls: ['./loan-time-allotment-report.component.css'],
+    styleUrls: ['./loan-time-allotment-report.component.css', '../_report-page.css'],
     changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })

@@ -22,7 +22,7 @@ import { MemberDetailsCode } from 'src/app/interfaces/loan-info-report';
 @Component({
     selector: 'app-member-relation-information-report',
     templateUrl: './member-relation-information-report.component.html',
-    styleUrls: ['./member-relation-information-report.component.css'],
+    styleUrls: ['./member-relation-information-report.component.css', '../_report-page.css'],
     changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })

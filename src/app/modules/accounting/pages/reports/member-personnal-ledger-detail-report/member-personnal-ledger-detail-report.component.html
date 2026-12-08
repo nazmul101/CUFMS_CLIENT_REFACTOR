@@ -1,148 +1,149 @@
 <app-accounting-wrapper>
-  <form
-    [formGroup]="MemberPersonnalLedgerForm"
-    class="mx-auto border col-md-7 pb-2"
-    >
-    <p class="bg-primary text-center text-light bg-secondary title">Member Personal Ledger Report</p>
+  <div class="rpt cu-page">
+    <div class="rpt-top">
+      <div class="rpt-tl">
+        <span class="rpt-ki rpt-ki--member"></span>
+        <div>
+          <div class="rpt-crumb">CS Reports › Periodical Reports › Member Personnal Ledger Detail</div>
+          <h1 class="rpt-title">Member Personal Ledger Report</h1>
+        </div>
+      </div>
+    </div>
 
-    <div class="form-group row">
-      <label class="col-md-3 col-form-label"
-        >Member No:<span class="text-danger">*</span></label
-        >
-
-        <div class="col-md-3">
-          <input
-            (focusout)="onChangeMemNo($event)"
-            (keypress)="onMemNoEnterHandler($event)"
-            type="text"
-            class="form-control"
-            id="MemNo"
-            formControlName="MemNo"
-            name="MemNo"
-            />
+    <div class="rpt-cols">
+      <div class="rpt-stack">
+        <form [formGroup]="MemberPersonnalLedgerForm" class="rpt-card">
+          <div class="rpt-card__head">
+            <b>Report parameters</b><small class="rpt-enter">Enter moves to the next box</small>
           </div>
-
-          <div class="col-md-6">
-            <input
-              type="text"
-              formControlName="MemName"
-              class="form-control"
-              disabled="true"
-              />
-            </div>
-          </div>
-
-          <!-- <div class="form-group row">
-          <label for="blankCheckbox" class="col-sm-3 col-form-label">{{
-            IsActiveOrClosedText
-          }}</label>
-          <div class="col-md-3">
-            <input
-              [(ngModel)]="chbIsActiveAccStatus"
-              (ngModelChange)="isActiveAccClick($event)"
-              class="form-check-input position-static ml-1 checkbox"
-              type="checkbox"
-              id="blankCheckbox"
-              formControlName="IsActiveAcc"
-              />
-            </div>
-          </div>-->
-          <div class="form-group row">
-            <label class="col-md-3 col-form-label">From date:</label>
-            <div class="col-md-3">
-              <input
-                id="dateFormat"
-                type="text"
-                class="form-control"
-                bsDatepicker
-                formControlName="IssueFromDate"
-                [bsConfig]="{ dateInputFormat: 'DD/MM/YYYY' }"
-                autocomplete="off"
-                (ngModelChange)="applicationDateChange()"
+          <div class="rpt-card__body">
+            <div class="rpt-grid">
+              <div class="rpt-sh">Member</div>
+              <div class="rpt-f rpt-s3">
+                <label>Member No:<span class="text-danger">*</span></label>
+                <input
+                  #svMemNo
+                  (focusout)="onChangeMemNo($event)"
+                  (keypress)="onMemNoEnterHandler($event)"
+                  type="text"
+                  class="rpt-in rpt-mono"
+                  id="MemNo"
+                  formControlName="MemNo"
+                  name="MemNo"
                 />
               </div>
-              <label class="col-md-3 col-form-label">To date:</label>
-              <div class="col-md-3">
+              <div class="rpt-s9 rpt-who">
+                <input type="text" formControlName="MemName" class="rpt-in" disabled="true" />
+              </div>
+              <!--
+              <div class="form-group row"> <label for="blankCheckbox" class="col-sm-3 col-form-label">{{ IsActiveOrClosedText }}</label> <div class="col-md-3"> <input [(ngModel)]="chbIsActiveAccStatus" (ngModelChange)="isActiveAccClick($event)" class="form-check-input position-static ml-1 checkbox" type="checkbox" id="blankCheckbox" formControlName="IsActiveAcc" /> </div> </div>-->
+
+              <div class="rpt-sh">Period</div>
+              <div class="rpt-f rpt-s4">
+                <label>From date:</label>
                 <input
+                  #svFromDate
                   id="dateFormat"
                   type="text"
-                  class="form-control"
+                  class="rpt-in"
+                  bsDatepicker
+                  formControlName="IssueFromDate"
+                  [bsConfig]="{ dateInputFormat: 'DD/MM/YYYY' }"
+                  autocomplete="off"
+                  (ngModelChange)="applicationDateChange()"
+                />
+              </div>
+              <div class="rpt-f rpt-s4">
+                <label>To date:</label>
+                <input
+                  #svToDate
+                  id="dateFormat"
+                  type="text"
+                  class="rpt-in"
                   bsDatepicker
                   formControlName="IssueToDate"
                   [bsConfig]="{ dateInputFormat: 'DD/MM/YYYY' }"
                   autocomplete="off"
                   (ngModelChange)="applicationDateChange2()"
-                  />
-                </div>
+                />
               </div>
+              <div class="rpt-ck rpt-ck--rev rpt-s4 rpt-row">
+                <label for="blankCheckbox">With Close A/C</label>
+                <input
+                  [(ngModel)]="chbIsActiveAccStatus"
+                  (ngModelChange)="isActiveAccClick($event)"
+                  type="checkbox"
+                  id="blankCheckbox"
+                  formControlName="WithCloseAc"
+                />
+              </div>
+            </div>
+          </div>
 
-              <div class="form-group row">
-                <label for="blankCheckbox" class="col-sm-3 col-form-label"
-                  >With Close A/C</label
-                  >
-                  <div class="col-md-3">
-                    <input
-                      [(ngModel)]="chbIsActiveAccStatus"
-                      (ngModelChange)="isActiveAccClick($event)"
-                      class="form-check-input position-static ml-1 checkbox"
-                      type="checkbox"
-                      id="blankCheckbox"
-                      formControlName="WithCloseAc"
-                      />
-                    </div>
-                  </div>
+          <div class="rpt-actions">
+            <span class="rpt-hint">Preview / Print — report opens in a new tab, as today</span>
+            <span class="rpt-sp"></span>
+            <div class="rpt-bgp">
+              <button type="button" class="rpt-btn rpt-btn--preview" (click)="getReportToken('CRV')">Preview</button>
+              <button type="button" class="rpt-btn rpt-btn--print" (click)="getReportToken('PDF')">Print</button>
+            </div>
+          </div>
+        </form>
 
-                  <div class="buttons">
-                    <button
-                      type="button"
-                      class="btn btn-info ml-2"
-                      (click)="getReportToken('CRV')"
-                      >
-                      Preview
-                    </button>
-                    <button
-                      type="button"
-                      class="btn btn-success ml-2"
-                      (click)="getReportToken('PDF')"
-                      >
-                      Print
-                    </button>
-                  </div>
-                </form>
-
-                @if (accInfoDetails.length != 0 && displayTabularData) {
-                  <div
-                    class="mx-auto col-md-7 set-height"
-                    >
-                    <table id="Data">
-                      <tr>
-                        <th>Select</th>
-                        <th>Acc Type</th>
-                        <th>Acc Title</th>
-                        <th>A/c No.</th>
-                        <th>Status</th>
-                        <th>Balance</th>
-                      </tr>
-                      @for (item of accInfoDetails; track item) {
-                        <tr>
-                          <td>
-                            <Input
-                            type="checkbox"
-                            class="checkBtnSize"
-                            (change)="checkHandler(item)"
-                            />
-                          </td>
-                          <td>{{ item.AccType }}</td>
-                          <td>{{ item.AccTypeDescription }}</td>
-                          <td>{{ item.AccNo }}</td>
-                          <td>{{ item.AccStatusDescription }}</td>
-                          <td>{{ item.AccBalance }}</td>
-                        </tr>
-                      }
-                    </table>
-                  </div>
+        @if (accInfoDetails.length != 0 && displayTabularData) {
+          <section class="rpt-tc">
+            <div class="rpt-tc__head">
+              <b>Accounts of this member</b><small>tick the accounts to print</small>
+            </div>
+            <div class="rpt-scroll">
+              <table id="Data" class="rpt-table">
+                <tr>
+                  <th>Select</th>
+                  <th>Acc Type</th>
+                  <th>Acc Title</th>
+                  <th>A/c No.</th>
+                  <th>Status</th>
+                  <th class="rpt-r">Balance</th>
+                </tr>
+                @for (item of accInfoDetails; track item) {
+                  <tr>
+                    <td>
+                      <input type="checkbox" (change)="checkHandler(item)" />
+                    </td>
+                    <td class="rpt-mono">{{ item.AccType }}</td>
+                    <td>{{ item.AccTypeDescription }}</td>
+                    <td class="rpt-mono">{{ item.AccNo }}</td>
+                    <td>{{ item.AccStatusDescription }}</td>
+                    <td class="rpt-num">{{ item.AccBalance }}</td>
+                  </tr>
                 }
+              </table>
+            </div>
+          </section>
+        }
+        <!-- <div class="holds-the-iframe">
+        </div> -->
+      </div>
 
-                <!-- <div class="holds-the-iframe">
-              </div> -->
-            </app-accounting-wrapper>
+      <aside class="rpt-sum" aria-hidden="true">
+        <div class="rpt-sum__h">
+          <small>Selected parameters</small>
+          <b>{{ MemberPersonnalLedgerForm.get('MemName')?.value || 'Member Personal Ledger Report' }}</b>
+          <div class="rpt-sum__per2 rpt-mono">Member No. {{ svMemNo.value || '—' }}</div>
+          <div class="rpt-sum__per">{{ svFromDate.value }} <i>→</i> {{ svToDate.value }}</div>
+        </div>
+        <div class="rpt-sum__r">
+          <span>With Close A/C</span>
+          <b><span class="rpt-pl" [class.rpt-pl--b]="MemberPersonnalLedgerForm.value.WithCloseAc">{{ MemberPersonnalLedgerForm.value.WithCloseAc ? 'Yes' : 'No' }}</span></b>
+        </div>
+        @if (accInfoDetails.length != 0 && displayTabularData) {
+          <div class="rpt-sum__r">
+            <span>Accounts listed</span>
+            <b><span class="rpt-pl rpt-pl--b">{{ accInfoDetails.length }}</span></b>
+          </div>
+        }
+        <div class="rpt-sum__f">Change a box on the left and this list follows it.</div>
+      </aside>
+    </div>
+  </div>
+</app-accounting-wrapper>

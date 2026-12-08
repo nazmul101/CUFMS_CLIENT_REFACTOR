@@ -24,7 +24,7 @@ import { environment } from 'src/environments/environment';
 @Component({
     selector: 'app-member-nominee-statement-report',
     templateUrl: './member-nominee-statement-report.component.html',
-    styleUrls: ['./member-nominee-statement-report.component.css'],
+    styleUrls: ['./member-nominee-statement-report.component.css', '../_report-page.css'],
     changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })

@@ -31,7 +31,7 @@ import { UserModule, UserInfo } from 'src/app/Models/Common.model';
 @Component({
     selector: 'app-member-personnal-ledger-detail-report',
     templateUrl: './member-personnal-ledger-detail-report.component.html',
-    styleUrls: ['./member-personnal-ledger-detail-report.component.css'],
+    styleUrls: ['./member-personnal-ledger-detail-report.component.css', '../_report-page.css'],
     changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })

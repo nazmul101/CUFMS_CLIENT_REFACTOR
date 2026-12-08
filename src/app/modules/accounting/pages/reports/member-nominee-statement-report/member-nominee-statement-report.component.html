@@ -1,105 +1,106 @@
 <app-accounting-wrapper>
-  <form
-    [formGroup]="MemberNomineeStatementForm"
-    class="mx-auto border col-md-7"
-    >
-    <p class="bg-dark title">Member Nominee Information Report</p>
+  <div class="rpt cu-page">
+    <div class="rpt-top">
+      <div class="rpt-tl">
+        <span class="rpt-ki rpt-ki--member"></span>
+        <div>
+          <div class="rpt-crumb">CS Reports › General Reports › Member Wise Nominee Information Report</div>
+          <h1 class="rpt-title">Member Nominee Information Report</h1>
+        </div>
+      </div>
+    </div>
 
-    <div class="form-group row">
-      <div class="col-md-1"></div>
-      <label class="col-md-3 col-form-label"
-        >Member No:<span class="text-danger">*</span></label
-        >
-
-        <div class="col-md-3">
-          <input
-            (change)="onChangeMemNo($event)"
-            type="text"
-            class="form-control"
-            id="MemNo"
-            formControlName="MemNo"
-            name="MemNo"
-            />
+    <div class="rpt-cols">
+      <div class="rpt-stack">
+        <form [formGroup]="MemberNomineeStatementForm" class="rpt-card">
+          <div class="rpt-card__head">
+            <b>Report parameters</b><small class="rpt-enter">Enter moves to the next box</small>
           </div>
+          <div class="rpt-card__body">
+            <div class="rpt-grid">
+              <div class="rpt-sh">Member</div>
+              <div class="rpt-f rpt-s3">
+                <label>Member No:<span class="text-danger">*</span></label>
+                <input
+                  #svMemNo
+                  (change)="onChangeMemNo($event)"
+                  type="text"
+                  class="rpt-in rpt-mono"
+                  id="MemNo"
+                  formControlName="MemNo"
+                  name="MemNo"
+                />
+              </div>
+              <div class="rpt-s9 rpt-who">
+                <input type="text" formControlName="MemName" class="rpt-in" disabled="true" />
+              </div>
+              <div class="rpt-sh">Account</div>
+            </div>
 
-          <div class="col-md-5">
-            <input
-              type="text"
-              formControlName="MemName"
-              class="form-control"
-              disabled="true"
-              />
+            <div class="rpt-fl rpt-fl--1">
+              <div class="rpt-fr">
+                <div class="rpt-ck">
+                  <input
+                    [(ngModel)]="chbIsAllAccTypeStatus"
+                    (ngModelChange)="checkIsAllAccTypeValue($event)"
+                    type="checkbox"
+                    id="IsAllAccTypeCheckbox"
+                    formControlName="IsAllAccType"
+                  />
+                  <!-- style="margin-left: 0.6rem" -->
+                  <label for="IsAllAccTypeCheckbox">All - Account Type</label>
+                </div>
+                <input
+                  #svAccTypeCode
+                  appOnlyNumber
+                  (change)="onChangeAccTypeCode($event)"
+                  type="text"
+                  class="rpt-in rpt-mono"
+                  id="CodeNumber"
+                  formControlName="AccTypeCode"
+                  name="CodeNumber"
+                  [attr.disabled]="MemberNomineeStatementForm.value.IsAllAccType ? '' : null"
+                />
+                <select
+                  #svAccType
+                  [attr.disabled]="MemberNomineeStatementForm.value.IsAllAccType ? '' : null"
+                  disabled="IsAccTypeDisabled"
+                  class="rpt-in"
+                  formControlName="AccType"
+                  (change)="onChangeAccType($event)"
+                >
+                  <option value="0">-Select-</option>
+                  @for (item of inputHelpData.accTransferAccountTypeList; track item) {
+                    <option [value]="item.Id">{{ item.Description }}</option>
+                  }
+                </select>
+              </div>
             </div>
           </div>
 
-          <div class="form-group row">
-            <div class="col-md-1">
-              <input
-                [(ngModel)]="chbIsAllAccTypeStatus"
-                (ngModelChange)="checkIsAllAccTypeValue($event)"
-                class="form-check-input ml-1 checkbox"
-                style="margin: 0.8rem"
-                type="checkbox"
-                id="IsAllAccTypeCheckbox"
-                formControlName="IsAllAccType"
-                />
-              </div>
-              <!-- style="margin-left: 0.6rem" -->
-              <label class="col-md-3 col-form-label" for="IsAllAccTypeCheckbox"
-                >All - Account Type</label
-                >
-                <div class="col-md-3">
-                  <input
-                    appOnlyNumber
-                    (change)="onChangeAccTypeCode($event)"
-                    type="text"
-                    class="form-control"
-                    id="CodeNumber"
-                    formControlName="AccTypeCode"
-                    name="CodeNumber"
-          [attr.disabled]="
-            MemberNomineeStatementForm.value.IsAllAccType ? '' : null
-          "
-                    />
-                  </div>
+          <div class="rpt-actions">
+            <span class="rpt-hint">Preview / Print — report opens in a new tab, as today</span>
+            <span class="rpt-sp"></span>
+            <div class="rpt-bgp">
+              <button type="button" class="rpt-btn rpt-btn--preview" (click)="getReportToken('CRV')">Preview</button>
+              <button type="button" class="rpt-btn rpt-btn--print" (click)="getReportToken('PDF')">Print</button>
+            </div>
+          </div>
+        </form>
+      </div>
 
-                  <div class="col-md-5">
-                    <select
-          [attr.disabled]="
-            MemberNomineeStatementForm.value.IsAllAccType ? '' : null
-          "
-                      disabled="IsAccTypeDisabled"
-                      class="form-control pt-0"
-                      formControlName="AccType"
-                      (change)="onChangeAccType($event)"
-                      >
-                      <option value="0">-Select-</option>
-                      @for (item of inputHelpData.accTransferAccountTypeList; track item) {
-                        <option
-                          [value]="item.Id"
-                          >
-                          {{ item.Description }}
-                        </option>
-                      }
-                    </select>
-                  </div>
-                </div>
-
-                <div class="buttons">
-                  <button
-                    type="button"
-                    class="btn btn-info ml-2"
-                    (click)="getReportToken('CRV')"
-                    >
-                    Preview
-                  </button>
-                  <button
-                    type="button"
-                    class="btn btn-success ml-2"
-                    (click)="getReportToken('PDF')"
-                    >
-                    Print
-                  </button>
-                </div>
-              </form>
-            </app-accounting-wrapper>
+      <aside class="rpt-sum" aria-hidden="true">
+        <div class="rpt-sum__h">
+          <small>Selected parameters</small>
+          <b>{{ MemberNomineeStatementForm.get('MemName')?.value || 'Member Nominee Information Report' }}</b>
+          <div class="rpt-sum__per2 rpt-mono">Member No. {{ svMemNo.value || '—' }}</div>
+        </div>
+        <div class="rpt-sum__r">
+          <span>Account Type</span>
+          <b>@if (MemberNomineeStatementForm.value.IsAllAccType) { <span class="rpt-pl">All</span> } @else { <span class="rpt-pl rpt-pl--b">{{ svAccTypeCode.value }} · {{ svAccType.selectedOptions[0]?.text }}</span> }</b>
+        </div>
+        <div class="rpt-sum__f">Change a box on the left and this list follows it.</div>
+      </aside>
+    </div>
+  </div>
+</app-accounting-wrapper>

@@ -31,7 +31,7 @@ import {
 @Component({
     selector: 'app-member-loan-performance-report',
     templateUrl: './member-loan-performance-report.component.html',
-    styleUrls: ['./member-loan-performance-report.component.css'],
+    styleUrls: ['./member-loan-performance-report.component.css', '../_report-page.css'],
     changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
