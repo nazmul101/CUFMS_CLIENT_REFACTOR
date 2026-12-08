@@ -1,276 +1,93 @@
-<div class="card-body">
-  <div class="form-group row">
-    <label class="col-md-6 col-form-label">Ledger Balance :</label>
-    <div class="col-md-6">
-      <div class="col-form-label">{{ accInfo.LadgerBalance }}</div>
-    </div>
+<!-- A/C Information rows for Encashment; look from ../../_cs-transaction.css, labels, conditions and order unchanged -->
+<div class="ctx-info-rows">
+  <div class="ctx-info__bal">
+    <label>Ledger Balance :</label>
+    <span class="ctx-v">{{ accInfo.LadgerBalance }}</span>
   </div>
   @if (!accInfo.AccRenwlDate) {
-    <div class="form-group row">
-      <label class="col-md-6 col-form-label">Open Date :</label>
-      <div class="col-md-6">
-        <div class="col-form-label">{{ accInfo.OpenDate }}</div>
-      </div>
-    </div>
+    <div class="ctx-ir"><label>Open Date :</label><span class="ctx-v">{{ accInfo.OpenDate }}</span></div>
   }
   @if (accInfo.AccRenwlDate) {
-    <div class="form-group row">
-      <label class="col-md-6 col-form-label">Renewal Date :</label>
-      <div class="col-md-6">
-        <div class="col-form-label">{{ accInfo.AccRenwlDate }}</div>
-      </div>
-    </div>
+    <div class="ctx-ir"><label>Renewal Date :</label><span class="ctx-v">{{ accInfo.AccRenwlDate }}</span></div>
   }
   @if (accView?.AccTypeClass == 2) {
-    <div class="form-group row">
-      <label class="col-md-6 col-form-label">Last Transaction Date :</label>
-      <div class="col-md-6">
-        <div class="col-form-label">{{ accInfo.LastTrnDate }}</div>
-      </div>
-    </div>
+    <div class="ctx-ir"><label>Last Transaction Date :</label><span class="ctx-v">{{ accInfo.LastTrnDate }}</span></div>
   }
-  <div class="form-group row">
-    <label class="col-md-6 col-form-label">Maturity Date :</label>
-    <div class="col-md-6">
-      <div class="col-form-label">{{ accInfo.MatruityDate }}</div>
-    </div>
-  </div>
+  <div class="ctx-ir"><label>Maturity Date :</label><span class="ctx-v">{{ accInfo.MatruityDate }}</span></div>
 
   @if (accView?.AccTypeClass == 2) {
-    <div class="form-group row">
-      <label class="col-md-6 col-form-label">Maturity Amt :</label>
-      <div class="col-md-6">
-        <div class="col-form-label">{{ accInfo.MatruityAmount }}</div>
-      </div>
-    </div>
+    <div class="ctx-ir"><label>Maturity Amt :</label><span class="ctx-v">{{ accInfo.MatruityAmount }}</span></div>
   }
   @if (accView?.AccTypeClass == 5) {
-    <div class="form-group row">
-      <label class="col-md-6 col-form-label">Benefit Date :</label>
-      <div class="col-md-6">
-        <div class="col-form-label">{{ accInfo.AccBenefitDate }}</div>
-      </div>
-    </div>
+    <div class="ctx-ir"><label>Benefit Date :</label><span class="ctx-v">{{ accInfo.AccBenefitDate }}</span></div>
   }
   @if (accView?.AccTypeClass != 5) {
-    <div class="form-group row">
-      <label class="col-md-6 col-form-label">Period(Month) :</label>
-      <div class="col-md-6">
-        <div class="col-form-label">{{ accInfo.Period }}</div>
-      </div>
-    </div>
+    <div class="ctx-ir"><label>Period(Month) :</label><span class="ctx-v">{{ accInfo.Period }}</span></div>
   }
   @if (accView?.AccTypeClass == 2) {
-    <div class="form-group row">
-      <label class="col-md-6 col-form-label">Deposit Amt. :</label>
-      <div class="col-md-6">
-        <div class="col-form-label">{{ accInfo.DepositAmount }}</div>
-      </div>
-    </div>
+    <div class="ctx-ir"><label>Deposit Amt. :</label><span class="ctx-v">{{ accInfo.DepositAmount }}</span></div>
   }
   @if (accView?.AccTypeClass == 2) {
-    <div class="form-group row">
-      <label class="col-md-6 col-form-label">Total Deposit Amt. :</label>
-      <div class="col-md-6">
-        <div class="col-form-label">{{ accInfo.TotalDeposit }}</div>
-      </div>
-    </div>
+    <div class="ctx-ir"><label>Total Deposit Amt. :</label><span class="ctx-v">{{ accInfo.TotalDeposit }}</span></div>
   }
   @if (accView?.AccTypeClass == 2) {
-    <div class="form-group row">
-      <label class="col-md-6 col-form-label">Upto Deposit Date :</label>
-      <div class="col-md-6">
-        <div class="col-form-label">{{ accInfo.UptoDate }}</div>
-      </div>
-    </div>
+    <div class="ctx-ir"><label>Upto Deposit Date :</label><span class="ctx-v">{{ accInfo.UptoDate }}</span></div>
   }
   @if (accView?.AccTypeClass == 2) {
-    <div class="form-group row">
-      <label class="col-md-6 col-form-label">Upto Deposit Period :</label>
-      <div class="col-md-6">
-        <div class="col-form-label">{{ accInfo.UptoPaidNo }}</div>
-      </div>
-    </div>
+    <div class="ctx-ir"><label>Upto Deposit Period :</label><span class="ctx-v">{{ accInfo.UptoPaidNo }}</span></div>
   }
   @if (accView?.AccTypeClass == 2 && accInfo.DueDepositAmt != '00.00') {
-    <div
-      class="form-group row"
-      >
-      <label class="col-md-6 col-form-label">Due Deposit Amt.:</label>
-      <div class="col-md-6">
-        <div class="col-form-label">{{ accInfo.DueDepositAmt }}</div>
-      </div>
-    </div>
+    <div class="ctx-ir ctx-ir--due"><label>Due Deposit Amt.:</label><span class="ctx-v">{{ accInfo.DueDepositAmt }}</span></div>
   }
   @if (accView?.AccTypeClass == 2 && accInfo.DueDepositAmt != '00.00') {
-    <div
-      class="form-group row"
-      >
-      <label class="col-md-6 col-form-label">No. of Due Period :</label>
-      <div class="col-md-6">
-        <div class="col-form-label">{{ accInfo.DuePeriod }}</div>
-      </div>
-    </div>
+    <div class="ctx-ir ctx-ir--due"><label>No. of Due Period :</label><span class="ctx-v">{{ accInfo.DuePeriod }}</span></div>
   }
   @if (accView?.AccTypeClass == 3 || accView?.AccTypeClass == 4) {
-    <div
-      class="form-group row"
-      >
-      <label class="col-md-6 col-form-label">Orginal Amount :</label>
-      <div class="col-md-6">
-        <div class="col-form-label">{{ accInfo.AccOrgAmt }}</div>
-      </div>
-    </div>
+    <div class="ctx-ir"><label>Orginal Amount :</label><span class="ctx-v">{{ accInfo.AccOrgAmt }}</span></div>
   }
   @if (accView?.AccTypeClass == 3 || accView?.AccTypeClass == 4) {
-    <div
-      class="form-group row"
-      >
-      <label class="col-md-6 col-form-label">Orginal Int. Rate :</label>
-      <div class="col-md-6">
-        <div class="col-form-label">{{ accInfo.IntRate }}</div>
-      </div>
-    </div>
+    <div class="ctx-ir"><label>Orginal Int. Rate :</label><span class="ctx-v">{{ accInfo.IntRate }}</span></div>
   }
   @if (accView?.AccTypeClass == 3 || accView?.AccTypeClass == 4) {
-    <div
-      class="form-group row"
-      >
-      <label class="col-md-6 col-form-label">Certificate No. :</label>
-      <div class="col-md-6">
-        <div class="col-form-label">{{ accInfo.CertNo }}</div>
-      </div>
-    </div>
+    <div class="ctx-ir"><label>Certificate No. :</label><span class="ctx-v">{{ accInfo.CertNo }}</span></div>
   }
   @if (accView?.AccTypeClass == 3 || accView?.AccTypeClass == 4) {
-    <div
-      class="form-group row"
-      >
-      <label class="col-md-6 col-form-label">Cal.FD Amount :</label>
-      <div class="col-md-6">
-        <div class="col-form-label">{{ accInfo.CalFDAmount }}</div>
-      </div>
-    </div>
+    <div class="ctx-ir"><label>Cal.FD Amount :</label><span class="ctx-v">{{ accInfo.CalFDAmount }}</span></div>
   }
   @if (accView?.AccTypeClass == 3 || accView?.AccTypeClass == 4) {
-    <div
-      class="form-group row"
-      >
-      <label class="col-md-6 col-form-label">Cal.Int.Rate :</label>
-      <div class="col-md-6">
-        <div class="col-form-label">{{ accInfo.CalIntRate }}</div>
-      </div>
-    </div>
+    <div class="ctx-ir"><label>Cal.Int.Rate :</label><span class="ctx-v">{{ accInfo.CalIntRate }}</span></div>
   }
   @if (accView?.AccTypeClass == 3 || accView?.AccTypeClass == 4) {
-    <div
-      class="form-group row"
-      >
-      <label class="col-md-6 col-form-label">Cal.Int.Amount :</label>
-      <div class="col-md-6">
-        <div class="col-form-label">{{ accInfo.CalOrgInt }}</div>
-      </div>
-    </div>
+    <div class="ctx-ir"><label>Cal.Int.Amount :</label><span class="ctx-v">{{ accInfo.CalOrgInt }}</span></div>
   }
   @if (accView?.AccTypeClass == 3 || accView?.AccTypeClass == 4) {
-    <div
-      class="form-group row"
-      >
-      <label class="col-md-6 col-form-label">Cal.From Date :</label>
-      <div class="col-md-6">
-        <div class="col-form-label">{{ accInfo.CalFromDate }}</div>
-      </div>
-    </div>
+    <div class="ctx-ir"><label>Cal.From Date :</label><span class="ctx-v">{{ accInfo.CalFromDate }}</span></div>
   }
   @if (accView?.AccTypeClass == 3 || accView?.AccTypeClass == 4) {
-    <div
-      class="form-group row"
-      >
-      <label class="col-md-6 col-form-label">Cal.Period(Month) :</label>
-      <div class="col-md-6">
-        <div class="col-form-label">{{ accInfo.CalPeriod }}</div>
-      </div>
-    </div>
+    <div class="ctx-ir"><label>Cal.Period(Month) :</label><span class="ctx-v">{{ accInfo.CalPeriod }}</span></div>
   }
   @if (accView?.AccTypeClass == 5) {
-    <div class="form-group row">
-      <label class="col-md-6 col-form-label">Fixed Deposit Amount :</label>
-      <div class="col-md-6">
-        <div class="col-form-label">{{ accInfo.FixedDepositAmount }}</div>
-      </div>
-    </div>
+    <div class="ctx-ir"><label>Fixed Deposit Amount :</label><span class="ctx-v">{{ accInfo.FixedDepositAmount }}</span></div>
   }
 
   @if (accView?.AccTypeClass == 5) {
-    <div class="form-group row">
-      <label class="col-md-6 col-form-label">Monthly Benefit :</label>
-      <div class="col-md-6">
-        <div class="col-form-label">{{ accInfo.MonthlyBenefit }}</div>
-      </div>
-    </div>
+    <div class="ctx-ir"><label>Monthly Benefit :</label><span class="ctx-v">{{ accInfo.MonthlyBenefit }}</span></div>
   }
   @if (accView?.AccTypeClass == 5) {
-    <div class="form-group row">
-      <label class="col-md-6 col-form-label">Calculated Benefit :</label>
-      <div class="col-md-6">
-        <div class="col-form-label">{{ accInfo.CalOrgInt }}</div>
-      </div>
-    </div>
+    <div class="ctx-ir"><label>Calculated Benefit :</label><span class="ctx-v">{{ accInfo.CalOrgInt }}</span></div>
   }
   @if (accView?.AccTypeClass == 5) {
-    <div class="form-group row">
-      <label class="col-md-6 col-form-label">Paid Benefit :</label>
-      <div class="col-md-6">
-        <div class="col-form-label">{{ accInfo.CalPaidInt }}</div>
-      </div>
-    </div>
+    <div class="ctx-ir"><label>Paid Benefit :</label><span class="ctx-v">{{ accInfo.CalPaidInt }}</span></div>
   }
   @if (accView?.AccTypeClass == 5) {
-    <div class="form-group row">
-      <label class="col-md-6 col-form-label">Available Benefit :</label>
-      <div class="col-md-6">
-        <div class="col-form-label">{{ accInfo.AvailBenefit }}</div>
-      </div>
-    </div>
+    <div class="ctx-ir"><label>Available Benefit :</label><span class="ctx-v">{{ accInfo.AvailBenefit }}</span></div>
   }
   @if (accView?.AccTypeClass == 5) {
-    <div class="form-group row">
-      <label class="col-md-6 col-form-label">Available Prov.Benefit :</label>
-      <div class="col-md-6">
-        <div class="col-form-label">{{ accInfo.AvailableBenefit }}</div>
-      </div>
-    </div>
+    <div class="ctx-ir"><label>Available Prov.Benefit :</label><span class="ctx-v">{{ accInfo.AvailableBenefit }}</span></div>
   }
   @if (accView?.AccTypeClass == 5) {
-    <div class="form-group row">
-      <label class="col-md-6 col-form-label">Adj.Prov.Benefit :</label>
-      <div class="col-md-6">
-        <div class="col-form-label">{{ accInfo.AvailableBenefit }}</div>
-      </div>
-    </div>
+    <div class="ctx-ir"><label>Adj.Prov.Benefit :</label><span class="ctx-v">{{ accInfo.AvailableBenefit }}</span></div>
   }
-  <div class="form-group row">
-    <label class="col-md-6 col-form-label">Corr. Account No. :</label>
-    <div class="col-md-6">
-      <div class="col-form-label">{{ accInfo.CorrAccountNo }}</div>
-    </div>
-  </div>
-  <div class="form-group row">
-    <label class="col-md-6 col-form-label">Corr. Account Balance :</label>
-    <div class="col-md-6">
-      <div class="col-form-label">{{ accInfo.CorrAccountBalance }}</div>
-    </div>
-  </div>
-  <div class="form-group row">
-    <label class="col-md-6 col-form-label">&nbsp;</label>
-    <div class="col-md-6">
-      <div class="col-form-label"></div>
-    </div>
-  </div>
-  <div class="form-group row">
-    <label class="col-md-6 col-form-label">&nbsp;</label>
-    <div class="col-md-6">
-      <div class="col-form-label"></div>
-    </div>
-  </div>
+  <div class="ctx-ir"><label>Corr. Account No. :</label><span class="ctx-v">{{ accInfo.CorrAccountNo }}</span></div>
+  <div class="ctx-ir"><label>Corr. Account Balance :</label><span class="ctx-v">{{ accInfo.CorrAccountBalance }}</span></div>
 </div>

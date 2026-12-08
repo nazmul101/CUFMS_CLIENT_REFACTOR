@@ -4,7 +4,7 @@ import {IEncashmentAccountDetails, EncashmentAccountViewModel} from "./../../../
 @Component({
     selector: 'app-encashment-account-info',
     templateUrl: './encashment-account-info.component.html',
-    styleUrls: ['./encashment-account-info.component.css'],
+    styleUrls: ['./encashment-account-info.component.css', '../../_cs-transaction.css'],
     changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })

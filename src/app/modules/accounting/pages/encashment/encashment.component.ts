@@ -34,7 +34,7 @@ import {
 @Component({
     selector: 'app-encashment',
     templateUrl: './encashment.component.html',
-    styleUrls: ['./encashment.component.css'],
+    styleUrls: ['./encashment.component.css', '../_cs-transaction.css'],
     changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
