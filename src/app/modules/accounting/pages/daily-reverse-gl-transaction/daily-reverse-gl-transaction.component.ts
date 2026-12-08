@@ -9,7 +9,7 @@ import { BudgetParameterService } from '../../services/accounting module/budget-
 @Component({
     selector: 'app-daily-reverse-gl-transaction',
     templateUrl: './daily-reverse-gl-transaction.component.html',
-    styleUrls: ['./daily-reverse-gl-transaction.component.css'],
+    styleUrls: ['./daily-reverse-gl-transaction.component.css', '../_cs-transaction.css', '../_gl-transaction.css'],
     changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
