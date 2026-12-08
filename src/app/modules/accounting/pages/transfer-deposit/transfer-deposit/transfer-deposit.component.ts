@@ -33,7 +33,7 @@ import {
 @Component({
     selector: 'app-transfer-deposit',
     templateUrl: './transfer-deposit.component.html',
-    styleUrls: ['./transfer-deposit.component.css'],
+    styleUrls: ['./transfer-deposit.component.css', '../../_cs-transaction.css'],
     changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
