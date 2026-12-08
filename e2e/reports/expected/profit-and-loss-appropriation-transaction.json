@@ -1,0 +1,14 @@
+{
+  "fields": [
+    "label: Date:",
+    "input[text]: id=- fcn=Date name=- readonly=true disabled=false",
+    "button: Process id=- fcn=- name=- disabled=false",
+    "button: About id=- fcn=- name=- disabled=false"
+  ],
+  "enter": [
+    "(no focusable input)"
+  ],
+  "enterMap": [
+    "Date -> Date"
+  ]
+}

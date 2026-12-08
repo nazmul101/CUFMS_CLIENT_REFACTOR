@@ -1,457 +1,333 @@
 <app-accounting-wrapper>
-  <form
-    [formGroup]="CashCollectionReportForm"
-    class="mx-auto border col-md-7 pb-2"
-    >
-    <p class="bg-dark title">Cash Collection Report</p>
-    <div class="form-group row">
-      <div class="col-md-1">
-        <input
-          [(ngModel)]="chbIsAllAccTypeStatus"
-          (ngModelChange)="checkIsAllAccTypeValue($event)"
-          class="form-check-input ml-1 checkbox"
-          style="margin: 0.8rem"
-          type="checkbox"
-          id="IsAllAccTypeCheckbox"
-          formControlName="IsAllAccType"
-          />
+  <div class="rpt cu-page">
+    <div class="rpt-top">
+      <div class="rpt-tl">
+        <span class="rpt-ki rpt-ki--filter"></span>
+        <div>
+          <div class="rpt-crumb">CS Reports › Daily Reports › Cash Collection Report</div>
+          <h1 class="rpt-title">Cash Collection Report</h1>
         </div>
-        <!-- style="margin-left: 0.6rem" -->
-        <label class="col-md-3 col-form-label" for="IsAllAccTypeCheckbox" >All Account Type</label>
-        <div class="col-md-3">
-          <input
-            appOnlyNumber
-            (focusout)="onChangeAccTypeCode($event)"
-            type="text"
-            class="form-control"
-            id="AccTypeCode"
-            formControlName="AccTypeCode"
-            name="AccTypeCode"
-            [attr.disabled]="CashCollectionReportForm.value.IsAllAccType ? '' : null"
-            />
-          </div>
+      </div>
+    </div>
 
-          <div class="col-md-5">
-            <select
-          [attr.disabled]="
-            CashCollectionReportForm.value.IsAllAccType ? '' : null
-          "
-              class="form-control pt-0"
-              formControlName="AccType"
-              (change)="onChangeAccType($event)"
-              >
-              <option value="0">-Select-</option>
-              @for (item of inputHelpData.cashDisbAccountTypeList; track item) {
-                <option
-                  [value]="item.Id"
-                  >
-                  {{ item.Description }}
-                </option>
-              }
-            </select>
+    <div class="rpt-cols">
+      <div class="rpt-stack">
+        <form [formGroup]="CashCollectionReportForm" class="rpt-card">
+          <div class="rpt-card__head">
+            <b>Report parameters</b><small class="rpt-enter">Tick "All …" or untick to pick one · Enter moves on</small>
           </div>
-        </div>
-
-        <div class="form-group row">
-          <div class="col-md-1">
-            <input
-              [(ngModel)]="chbIsAllCollectorStatus"
-              (ngModelChange)="checkIsAllCollectorValue($event)"
-              class="form-check-input ml-1 checkbox"
-              style="margin: 0.8rem"
-              type="checkbox"
-              id="IsAllCollector"
-              formControlName="IsAllCollector"
-              />
-            </div>
-            <!-- style="margin-left: 0.6rem" -->
-            <label class="col-md-3 col-form-label" for="IsAllCollector" >All Collector Code</label>
-            <div class="col-md-3">
-              <input
-                appOnlyNumber
-                (focusout)="onChangeCollectorCode($event)"
-                type="text"
-                class="form-control"
-                id="CollectorCode"
-                formControlName="CollectorCode"
-                name="CollectorCode"
-                [attr.disabled]="CashCollectionReportForm.value.IsAllCollector ? '' : null"
+          <div class="rpt-card__body">
+            <div class="rpt-sh">Filters</div>
+            <div class="rpt-fl">
+              <div class="rpt-fr">
+                <div class="rpt-ck">
+                  <input
+                    [(ngModel)]="chbIsAllAccTypeStatus"
+                    (ngModelChange)="checkIsAllAccTypeValue($event)"
+                    type="checkbox"
+                    id="IsAllAccTypeCheckbox"
+                    formControlName="IsAllAccType"
+                  />
+                  <label for="IsAllAccTypeCheckbox">All Account Type</label>
+                </div>
+                <input
+                  #svAccTypeCode
+                  appOnlyNumber
+                  (focusout)="onChangeAccTypeCode($event)"
+                  type="text"
+                  class="rpt-in rpt-mono"
+                  id="AccTypeCode"
+                  formControlName="AccTypeCode"
+                  name="AccTypeCode"
+                  [attr.disabled]="CashCollectionReportForm.value.IsAllAccType ? '' : null"
                 />
+                <select
+                  #svAccType
+                  [attr.disabled]="CashCollectionReportForm.value.IsAllAccType ? '' : null"
+                  class="rpt-in"
+                  formControlName="AccType"
+                  (change)="onChangeAccType($event)"
+                >
+                  <option value="0">-Select-</option>
+                  @for (item of inputHelpData.cashDisbAccountTypeList; track item) {
+                    <option [value]="item.Id">{{ item.Description }}</option>
+                  }
+                </select>
               </div>
 
-              <div class="col-md-5">
+              <div class="rpt-fr">
+                <div class="rpt-ck">
+                  <input
+                    [(ngModel)]="chbIsAllCollectorStatus"
+                    (ngModelChange)="checkIsAllCollectorValue($event)"
+                    type="checkbox"
+                    id="IsAllCollector"
+                    formControlName="IsAllCollector"
+                  />
+                  <label for="IsAllCollector">All Collector Code</label>
+                </div>
+                <input
+                  #svCollectorCode
+                  appOnlyNumber
+                  (focusout)="onChangeCollectorCode($event)"
+                  type="text"
+                  class="rpt-in rpt-mono"
+                  id="CollectorCode"
+                  formControlName="CollectorCode"
+                  name="CollectorCode"
+                  [attr.disabled]="CashCollectionReportForm.value.IsAllCollector ? '' : null"
+                />
                 <select
-          [attr.disabled]="
-            CashCollectionReportForm.value.IsAllCollector ? '' : null
-          "
-                  class="form-control pt-0"
+                  #svCollector
+                  [attr.disabled]="CashCollectionReportForm.value.IsAllCollector ? '' : null"
+                  class="rpt-in"
                   formControlName="Collector"
                   (change)="onChangeCollector($event)"
-                  >
+                >
                   <option value="0">-Select-</option>
                   @for (item of inputHelpData.CollectorList; track item) {
-                    <option
-                      [value]="item.Id"
-                      >
-                      {{ item.Description }}
-                    </option>
+                    <option [value]="item.Id">{{ item.Description }}</option>
+                  }
+                </select>
+              </div>
+
+              <div class="rpt-fr">
+                <div class="rpt-ck">
+                  <input
+                    [(ngModel)]="chbIsAllGroupStatus"
+                    (ngModelChange)="checkIsAllGroupValue($event)"
+                    type="checkbox"
+                    id="IsAllGroup"
+                    formControlName="IsAllGroup"
+                  />
+                  <label for="IsAllGroup">All Group No</label>
+                </div>
+                <input
+                  #svGroupCode
+                  appOnlyNumber
+                  (focusout)="onChangeGroupCode($event)"
+                  type="text"
+                  class="rpt-in rpt-mono"
+                  id="GroupCode"
+                  formControlName="GroupCode"
+                  name="GroupCode"
+                  [attr.disabled]="CashCollectionReportForm.value.IsAllGroup ? '' : null"
+                />
+                <select
+                  #svGroup
+                  [attr.disabled]="CashCollectionReportForm.value.IsAllGroup ? '' : null"
+                  class="rpt-in"
+                  formControlName="Group"
+                  (change)="onChangeGroup($event)"
+                >
+                  <option value="0">-Select-</option>
+                  @for (item of inputHelpData.GroupList; track item) {
+                    <option [value]="item.Id">{{ item.Description }}</option>
+                  }
+                </select>
+              </div>
+
+              <div class="rpt-fr">
+                <div class="rpt-ck">
+                  <input
+                    [(ngModel)]="chbIsAllMemberStatus"
+                    (ngModelChange)="checkIsAllMemberValue($event)"
+                    type="checkbox"
+                    id="IsAllMember"
+                    formControlName="IsAllMember"
+                  />
+                  <label for="IsAllMember">All Member No</label>
+                </div>
+                <input
+                  #svMemNo
+                  appOnlyNumber
+                  (focusout)="onChangeMemNo($event)"
+                  type="text"
+                  class="rpt-in rpt-mono"
+                  id="MemNo"
+                  formControlName="MemNo"
+                  name="MemNo"
+                  [attr.disabled]="CashCollectionReportForm.value.IsAllMember ? '' : null"
+                />
+                <input type="text" formControlName="MemName" class="rpt-in" disabled="true" />
+              </div>
+
+              <div class="rpt-fr">
+                <div class="rpt-ck">
+                  <input
+                    [(ngModel)]="chbIsAllTellerStatus"
+                    (ngModelChange)="checkIsAllTellerValue($event)"
+                    type="checkbox"
+                    id="IsAllTeller"
+                    formControlName="IsAllTeller"
+                  />
+                  <label for="IsAllTeller">All User Id No</label>
+                </div>
+                <input
+                  #svTellerCode
+                  appOnlyNumber
+                  (focusout)="onChangeTellerCode($event)"
+                  type="text"
+                  class="rpt-in rpt-mono"
+                  id="TellerCode"
+                  formControlName="TellerCode"
+                  name="TellerCode"
+                  [attr.disabled]="CashCollectionReportForm.value.IsAllTeller ? '' : null"
+                />
+                <select
+                  #svTeller
+                  class="rpt-in"
+                  formControlName="Teller"
+                  [attr.disabled]="CashCollectionReportForm.value.IsAllTeller ? '' : null"
+                  (change)="onChangeTeller($event)"
+                >
+                  <option value="0">-Select-</option>
+                  @for (item of inputHelpData.cashDisbTellerList; track item) {
+                    <option [value]="item.Id">{{ item.Description }}</option>
                   }
                 </select>
               </div>
             </div>
 
-            <div class="form-group row">
-              <div class="col-md-1">
+            <div class="rpt-grid">
+              <div class="rpt-sh">Period</div>
+              <div class="rpt-f rpt-s3">
+                <label>From date:</label>
                 <input
-                  [(ngModel)]="chbIsAllGroupStatus"
-                  (ngModelChange)="checkIsAllGroupValue($event)"
-                  class="form-check-input ml-1 checkbox"
-                  style="margin: 0.8rem"
-                  type="checkbox"
-                  id="IsAllGroup"
-                  formControlName="IsAllGroup"
-                  />
+                  #svFromDate
+                  id="dateFormat"
+                  type="text"
+                  class="rpt-in"
+                  (ngModelChange)="applicationDateChange()"
+                  bsDatepicker
+                  formControlName="IssueFromDate"
+                  [bsConfig]="{ dateInputFormat: 'DD/MM/YYYY' }"
+                  autocomplete="off"
+                />
+              </div>
+              <div class="rpt-f rpt-s3">
+                <label>To date:</label>
+                <input
+                  #svToDate
+                  id="dateFormat"
+                  type="text"
+                  class="rpt-in"
+                  (ngModelChange)="applicationDateChange2()"
+                  bsDatepicker
+                  formControlName="IssueToDate"
+                  [bsConfig]="{ dateInputFormat: 'DD/MM/YYYY' }"
+                  autocomplete="off"
+                />
+              </div>
+            </div>
+
+            <!-- Report Option (left) and Serial Wise Option (right): same DOM order as before, two columns on screen -->
+            <div class="rpt-grid">
+              <label class="rpt-rg__t rpt-s6 rpt-row">Report Option</label>
+              @if (showSrlWiseOpt) {
+                <label class="rpt-rg__t rpt-s6">Serial Wise Option</label>
+              }
+              <div class="rpt-ck rpt-s6 rpt-row">
+                <input type="radio" value="1" name="rbRptOption" id="rbRptOption1" formControlName="rbRptOption" (change)="onChangeRptOption($event)" />
+                <label for="rbRptOption1">Detail Report</label>
+              </div>
+              @if (showSrlWiseOpt) {
+                <div class="rpt-ck rpt-s6">
+                  <input type="radio" value="1" name="rbSrlNoWise" id="rbSrlNoWise1" formControlName="rbSrlNoWise" />
+                  <label for="rbSrlNoWise1">By. Member No. wise serial No.</label>
                 </div>
-                <!-- style="margin-left: 0.6rem" -->
-                <label class="col-md-3 col-form-label" for="IsAllGroup" >All Group No</label>
-                <div class="col-md-3">
-                  <input
-                    appOnlyNumber
-                    (focusout)="onChangeGroupCode($event)"
-                    type="text"
-                    class="form-control"
-                    id="GroupCode"
-                    formControlName="GroupCode"
-                    name="GroupCode"
-                    [attr.disabled]="CashCollectionReportForm.value.IsAllGroup ? '' : null"
-                    />
-                  </div>
-
-                  <div class="col-md-5">
-                    <select
-          [attr.disabled]="
-            CashCollectionReportForm.value.IsAllGroup ? '' : null
-          "
-                      class="form-control pt-0"
-                      formControlName="Group"
-                      (change)="onChangeGroup($event)"
-                      >
-                      <option value="0">-Select-</option>
-                      @for (item of inputHelpData.GroupList; track item) {
-                        <option
-                          [value]="item.Id"
-                          >
-                          {{ item.Description }}
-                        </option>
-                      }
-                    </select>
-                  </div>
+              }
+              <div class="rpt-ck rpt-s6 rpt-row">
+                <input type="radio" value="2" name="rbRptOption" id="rbRptOption2" formControlName="rbRptOption" (change)="onChangeRptOption($event)" />
+                <label for="rbRptOption2">Summary report [A/C Type]</label>
+              </div>
+              @if (showSrlWiseOpt) {
+                <div class="rpt-ck rpt-s6">
+                  <input type="radio" value="2" name="rbSrlNoWise" id="rbSrlNoWise2" formControlName="rbSrlNoWise" />
+                  <label for="rbSrlNoWise2">By. ID No. wise serial No.</label>
                 </div>
+              }
+              <div class="rpt-ck rpt-s6 rpt-row">
+                <input type="radio" value="3" name="rbRptOption" id="rbRptOption3" formControlName="rbRptOption" (change)="onChangeRptOption($event)" />
+                <label for="rbRptOption3">Summary Report [A/C Type With Collector]</label>
+              </div>
+              @if (showSrlWiseOpt) {
+                <div class="rpt-ck rpt-s6">
+                  <input type="radio" value="3" name="rbSrlNoWise" id="rbSrlNoWise3" formControlName="rbSrlNoWise" />
+                  <label for="rbSrlNoWise3">By.A/C No. wise serial No.</label>
+                </div>
+              }
+              <div class="rpt-ck rpt-s6 rpt-row">
+                <input type="radio" value="4" name="rbRptOption" id="rbRptOption4" formControlName="rbRptOption" (change)="onChangeRptOption($event)" />
+                <label for="rbRptOption4">Summary Report [Collector]</label>
+              </div>
+              @if (showSrlWiseOpt) {
+                <div class="rpt-ck rpt-s6">
+                  <input type="radio" value="4" name="rbSrlNoWise" id="rbSrlNoWise4" formControlName="rbSrlNoWise" />
+                  <label for="rbSrlNoWise4">By. Vch.No wise serial No.</label>
+                </div>
+              }
+              <div class="rpt-ck rpt-s6 rpt-row">
+                <input type="radio" value="5" name="rbRptOption" id="rbRptOption5" formControlName="rbRptOption" (change)="onChangeRptOption($event)" />
+                <label for="rbRptOption5">Summary Report [ID No.]</label>
+              </div>
+              @if (showSrlWiseOpt) {
+                <div class="rpt-ck rpt-s6">
+                  <input type="radio" value="5" name="rbSrlNoWise" id="rbSrlNoWise5" formControlName="rbSrlNoWise" />
+                  <label for="rbSrlNoWise5">By. Date wise serial No.</label>
+                </div>
+              }
+            </div>
+          </div>
 
-                <div class="form-group row">
-                  <div class="col-md-1">
-                    <input
-                      [(ngModel)]="chbIsAllMemberStatus"
-                      (ngModelChange)="checkIsAllMemberValue($event)"
-                      class="form-check-input ml-1 checkbox"
-                      style="margin: 0.8rem"
-                      type="checkbox"
-                      id="IsAllMember"
-                      formControlName="IsAllMember"
-                      />
-                    </div>
-                    <!-- style="margin-left: 0.6rem" -->
-                    <label class="col-md-3 col-form-label" for="IsAllMember" >All Member No</label>
-                    <div class="col-md-3">
-                      <input
-                        appOnlyNumber
-                        (focusout)="onChangeMemNo($event)"
-                        type="text"
-                        class="form-control"
-                        id="MemNo"
-                        formControlName="MemNo"
-                        name="MemNo"
-                        [attr.disabled]="CashCollectionReportForm.value.IsAllMember ? '' : null"
-                        />
-                      </div>
+          <div class="rpt-actions">
+            <span class="rpt-hint">Preview / Print — report opens in a new tab, as today</span>
+            <span class="rpt-sp"></span>
+            <div class="rpt-bgp">
+              <button type="button" class="rpt-btn rpt-btn--preview" (click)="getReportToken('CRV')">Preview</button>
+              <button type="button" class="rpt-btn rpt-btn--print" (click)="getReportToken('PDF')">Print</button>
+            </div>
+          </div>
+        </form>
+      </div>
 
-                      <div class="col-md-5">
-                        <input
-                          type="text"
-                          formControlName="MemName"
-                          class="form-control"
-                          disabled="true"
-                          />
-                        </div>
-                      </div>
-
-                      <div class="form-group row">
-                        <div class="col-md-1">
-                          <input
-                            [(ngModel)]="chbIsAllTellerStatus"
-                            (ngModelChange)="checkIsAllTellerValue($event)"
-                            class="form-check-input ml-1 checkbox"
-                            style="margin: 0.8rem"
-                            type="checkbox"
-                            id="IsAllTeller"
-                            formControlName="IsAllTeller"
-                            />
-                          </div>
-
-                          <label class="col-md-3 col-form-label" for="IsAllTeller" >All User Id No</label>
-                          <div class="col-md-3">
-                            <input
-                              appOnlyNumber
-                              (focusout)="onChangeTellerCode($event)"
-                              type="text"
-                              class="form-control"
-                              id="TellerCode"
-                              formControlName="TellerCode"
-                              name="TellerCode"
-                              [attr.disabled]="CashCollectionReportForm.value.IsAllTeller ? '' : null"
-                              />
-                            </div>
-
-                            <div class="col-md-5">
-                              <select
-                                class="form-control pt-0"
-                                formControlName="Teller"
-          [attr.disabled]="
-            CashCollectionReportForm.value.IsAllTeller ? '' : null
-          "
-                                (change)="onChangeTeller($event)"
-                                >
-                                <option value="0">-Select-</option>
-                                @for (item of inputHelpData.cashDisbTellerList; track item) {
-                                  <option
-                                    [value]="item.Id"
-                                    >
-                                    {{ item.Description }}
-                                  </option>
-                                }
-                              </select>
-                            </div>
-                          </div>
-
-                          <div class="form-group row">
-                            <label class="col-md-4 col-form-label">From date:</label>
-                            <div class="col-md-3">
-                              <input
-                                id="dateFormat"
-                                type="text"
-                                class="form-control"
-                                (ngModelChange)="applicationDateChange()"
-                                bsDatepicker
-                                formControlName="IssueFromDate"
-                                [bsConfig]="{ dateInputFormat: 'DD/MM/YYYY' }"
-                                autocomplete="off"
-                                />
-                              </div>
-                              <label class="col-md-2 col-form-label">To date:</label>
-                              <div class="col-md-3">
-                                <input
-                                  id="dateFormat"
-                                  type="text"
-                                  class="form-control"
-                                  (ngModelChange)="applicationDateChange2()"
-                                  bsDatepicker
-                                  formControlName="IssueToDate"
-                                  [bsConfig]="{ dateInputFormat: 'DD/MM/YYYY' }"
-                                  autocomplete="off"
-                                  />
-                                </div>
-                              </div>
-
-                              <div class="form-group row">
-                                <label
-                                  class="col-md-3 col-form-label"
-                                  style="margin-left: 3.5rem; color: #237bd3"
-                                  >Report Option</label
-                                  >
-                                  @if (showSrlWiseOpt) {
-                                    <label
-                                      class="col-md-3 col-form-label"
-                                      style="margin-left: 10rem; color: #237bd3"
-                                      >Serial Wise Option</label
-                                      >
-                                  }
-                                </div>
-
-                                <div class="form-group row">
-                                  <div class="col-md-1">
-                                    <input
-                                      type="radio"
-                                      class="form-check-input ml-1 checkbox"
-                                      value="1"
-                                      name="rbRptOption"
-                                      id="rbRptOption1"
-                                      formControlName="rbRptOption"
-                                      (change)="onChangeRptOption($event)"
-                                      />
-                                    </div>
-                                    <label class="col-md-5 col-form-label" for="rbRptOption1" >Detail Report</label>
-
-                                    @if (showSrlWiseOpt) {
-                                      <div class="col-md-1">
-                                        <input
-                                          type="radio"
-                                          class="form-check-input ml-1 checkbox"
-                                          value="1"
-                                          name="rbSrlNoWise"
-                                          id="rbSrlNoWise1"
-                                          formControlName="rbSrlNoWise"
-                                          />
-                                        </div>
-                                      }
-                                      @if (showSrlWiseOpt) {
-                                        <label class="col-md-5 col-form-label" for="rbSrlNoWise1"
-                                          >By. Member No. wise serial No.</label
-                                          >
-                                      }
-                                    </div>
-
-                                    <div class="form-group row">
-                                      <div class="col-md-1">
-                                        <input
-                                          type="radio"
-                                          class="form-check-input ml-1 checkbox"
-                                          value="2"
-                                          name="rbRptOption"
-                                          id="rbRptOption2"
-                                          formControlName="rbRptOption"
-                                          (change)="onChangeRptOption($event)"
-                                          />
-                                        </div>
-                                        <label class="col-md-5 col-form-label" for="rbRptOption2" >Summary report [A/C Type]</label>
-
-                                        @if (showSrlWiseOpt) {
-                                          <div class="col-md-1">
-                                            <input
-                                              type="radio"
-                                              class="form-check-input ml-1 checkbox"
-                                              value="2"
-                                              name="rbSrlNoWise"
-                                              id="rbSrlNoWise2"
-                                              formControlName="rbSrlNoWise"
-                                              />
-                                            </div>
-                                          }
-                                          @if (showSrlWiseOpt) {
-                                            <label class="col-md-5 col-form-label" for="rbSrlNoWise2"
-                                              >By. ID No. wise serial No.</label
-                                              >
-                                          }
-                                        </div>
-
-                                        <div class="form-group row">
-                                          <div class="col-md-1">
-                                            <input
-                                              type="radio"
-                                              class="form-check-input ml-1 checkbox"
-                                              value="3"
-                                              name="rbRptOption"
-                                              id="rbRptOption3"
-                                              formControlName="rbRptOption"
-                                              (change)="onChangeRptOption($event)"
-                                              />
-                                            </div>
-                                            <label class="col-md-5 col-form-label" for="rbRptOption3"
-                                              >Summary Report [A/C Type With Collector]</label
-                                              >
-
-                                              @if (showSrlWiseOpt) {
-                                                <div class="col-md-1">
-                                                  <input
-                                                    type="radio"
-                                                    class="form-check-input ml-1 checkbox"
-                                                    value="3"
-                                                    name="rbSrlNoWise"
-                                                    id="rbSrlNoWise3"
-                                                    formControlName="rbSrlNoWise"
-                                                    />
-                                                  </div>
-                                                }
-                                                @if (showSrlWiseOpt) {
-                                                  <label class="col-md-5 col-form-label" for="rbSrlNoWise3"
-                                                    >By.A/C No. wise serial No.</label
-                                                    >
-                                                }
-                                              </div>
-
-                                              <div class="form-group row">
-                                                <div class="col-md-1">
-                                                  <input
-                                                    type="radio"
-                                                    class="form-check-input ml-1 checkbox"
-                                                    value="4"
-                                                    name="rbRptOption"
-                                                    id="rbRptOption4"
-                                                    formControlName="rbRptOption"
-                                                    (change)="onChangeRptOption($event)"
-                                                    />
-                                                  </div>
-                                                  <label class="col-md-5 col-form-label" for="rbRptOption4" >Summary Report [Collector]</label>
-
-                                                  @if (showSrlWiseOpt) {
-                                                    <div class="col-md-1">
-                                                      <input
-                                                        type="radio"
-                                                        class="form-check-input ml-1 checkbox"
-                                                        value="4"
-                                                        name="rbSrlNoWise"
-                                                        id="rbSrlNoWise4"
-                                                        formControlName="rbSrlNoWise"
-                                                        />
-                                                      </div>
-                                                    }
-                                                    @if (showSrlWiseOpt) {
-                                                      <label class="col-md-5 col-form-label" for="rbSrlNoWise4"
-                                                        >By. Vch.No wise serial No.</label
-                                                        >
-                                                    }
-                                                  </div>
-
-                                                  <div class="form-group row">
-                                                    <div class="col-md-1">
-                                                      <input
-                                                        type="radio"
-                                                        class="form-check-input ml-1 checkbox"
-                                                        value="5"
-                                                        name="rbRptOption"
-                                                        id="rbRptOption5"
-                                                        formControlName="rbRptOption"
-                                                        (change)="onChangeRptOption($event)"
-                                                        />
-                                                      </div>
-                                                      <label class="col-md-5 col-form-label" for="rbRptOption5" >Summary Report [ID No.]</label>
-
-                                                      @if (showSrlWiseOpt) {
-                                                        <div class="col-md-1">
-                                                          <input
-                                                            type="radio"
-                                                            class="form-check-input ml-1 checkbox"
-                                                            value="5"
-                                                            name="rbSrlNoWise"
-                                                            id="rbSrlNoWise5"
-                                                            formControlName="rbSrlNoWise"
-                                                            />
-                                                          </div>
-                                                        }
-                                                        @if (showSrlWiseOpt) {
-                                                          <label class="col-md-5 col-form-label" for="rbSrlNoWise5"
-                                                            >By. Date wise serial No.</label
-                                                            >
-                                                        }
-                                                      </div>
-
-                                                      <div class="buttons">
-                                                        <button type="button" class="btn btn-info ml-2" (click)="getReportToken('CRV')">
-                                                          Preview
-                                                        </button>
-                                                        <button type="button" class="btn btn-success ml-2" (click)="getReportToken('PDF')">
-                                                          Print
-                                                        </button>
-                                                      </div>
-                                                    </form>
-                                                    <!-- class="holds-the-iframe" -->
-                                                  </app-accounting-wrapper>
+      <aside class="rpt-sum" aria-hidden="true">
+        <div class="rpt-sum__h">
+          <small>Selected parameters</small>
+          <b>Cash Collection Report</b>
+          <div class="rpt-sum__per">{{ svFromDate.value }} <i>→</i> {{ svToDate.value }}</div>
+          <div class="rpt-sum__per2">
+            {{ CashCollectionReportForm.value.rbRptOption == 2 ? 'Summary report [A/C Type]' : CashCollectionReportForm.value.rbRptOption == 3 ? 'Summary Report [A/C Type With Collector]' : CashCollectionReportForm.value.rbRptOption == 4 ? 'Summary Report [Collector]' : CashCollectionReportForm.value.rbRptOption == 5 ? 'Summary Report [ID No.]' : 'Detail Report' }}
+          </div>
+        </div>
+        <div class="rpt-sum__r">
+          <span>Account Type</span>
+          <b>@if (CashCollectionReportForm.value.IsAllAccType) { <span class="rpt-pl">All</span> } @else { <span class="rpt-pl rpt-pl--b">{{ svAccTypeCode.value }} · {{ svAccType.selectedOptions[0]?.text }}</span> }</b>
+        </div>
+        <div class="rpt-sum__r">
+          <span>Collector Code</span>
+          <b>@if (CashCollectionReportForm.value.IsAllCollector) { <span class="rpt-pl">All</span> } @else { <span class="rpt-pl rpt-pl--b">{{ svCollectorCode.value }} · {{ svCollector.selectedOptions[0]?.text }}</span> }</b>
+        </div>
+        <div class="rpt-sum__r">
+          <span>Group No</span>
+          <b>@if (CashCollectionReportForm.value.IsAllGroup) { <span class="rpt-pl">All</span> } @else { <span class="rpt-pl rpt-pl--b">{{ svGroupCode.value }} · {{ svGroup.selectedOptions[0]?.text }}</span> }</b>
+        </div>
+        <div class="rpt-sum__r">
+          <span>Member No</span>
+          <b>@if (CashCollectionReportForm.value.IsAllMember) { <span class="rpt-pl">All</span> } @else { <span class="rpt-pl rpt-pl--b">{{ svMemNo.value }} · {{ CashCollectionReportForm.get('MemName')?.value }}</span> }</b>
+        </div>
+        <div class="rpt-sum__r">
+          <span>User Id No</span>
+          <b>@if (CashCollectionReportForm.value.IsAllTeller) { <span class="rpt-pl">All</span> } @else { <span class="rpt-pl rpt-pl--b">{{ svTellerCode.value }} · {{ svTeller.selectedOptions[0]?.text }}</span> }</b>
+        </div>
+        @if (showSrlWiseOpt) {
+          <div class="rpt-sum__r">
+            <span>Serial Wise Option</span>
+            <b><span class="rpt-pl rpt-pl--b">{{ CashCollectionReportForm.value.rbSrlNoWise == 2 ? 'ID No.' : CashCollectionReportForm.value.rbSrlNoWise == 3 ? 'A/C No.' : CashCollectionReportForm.value.rbSrlNoWise == 4 ? 'Vch.No' : CashCollectionReportForm.value.rbSrlNoWise == 5 ? 'Date' : 'Member No.' }}</span></b>
+          </div>
+        }
+        <div class="rpt-sum__f">Rows that are not "All" are shown in blue, so a forgotten filter is easy to see before printing.</div>
+      </aside>
+    </div>
+  </div>
+</app-accounting-wrapper>

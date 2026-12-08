@@ -1,0 +1,46 @@
+{
+  "fields": [
+    "input[checkbox]: id=IsAllUnitCodeCheckbox2 fcn=IsAccount1Checked name=- value=- checked=false readonly=false disabled=false",
+    "label: Account Type : (for IsAllUnitCodeCheckbox2)",
+    "select: id=- fcn=AccountType1 name=- disabled=true opts=true",
+    "label: Date From :",
+    "input[text]: id=dateFormat fcn=IssueFromDate1 name=- readonly=false disabled=false",
+    "label: To :",
+    "input[text]: id=dateFormat fcn=IssueToDate1 name=- readonly=false disabled=false",
+    "input[checkbox]: id=IsAllUnitCodeCheckbox fcn=IsAccount2Checked name=- value=- checked=false readonly=false disabled=false",
+    "label: Account Type : (for IsAllUnitCodeCheckbox)",
+    "select: id=- fcn=AccountType2 name=- disabled=true opts=true",
+    "label: Date From :",
+    "input[text]: id=dateFormat fcn=IssueFromDate2 name=- readonly=false disabled=false",
+    "label: To :",
+    "input[text]: id=dateFormat fcn=IssueToDate2 name=- readonly=false disabled=false",
+    "label: Male/Female :",
+    "select: id=- fcn=GenderControl name=- disabled=false opts=true",
+    "label: With/Without Picture :",
+    "select: id=- fcn=PictureControl name=- disabled=false opts=true",
+    "input[radio]: id=LanguageModeRb0 fcn=LanguageModeRb name=LanguageModeRb value=0 checked=true readonly=false disabled=false",
+    "label: English Mode (for LanguageModeRb0)",
+    "input[radio]: id=LanguageModeRb1 fcn=LanguageModeRb name=LanguageModeRb value=1 checked=false readonly=false disabled=false",
+    "label: Bangla Mode (for LanguageModeRb1)",
+    "button: Preview id=- fcn=- name=- disabled=false",
+    "button: Print id=- fcn=- name=- disabled=false",
+    "button: About id=- fcn=- name=- disabled=false"
+  ],
+  "enter": [
+    "start: IsAccount1Checked#IsAllUnitCodeCheckbox2",
+    "IsAccount1Checked#IsAllUnitCodeCheckbox2",
+    "IsAccount1Checked#IsAllUnitCodeCheckbox2"
+  ],
+  "enterMap": [
+    "IsAccount1Checked#IsAllUnitCodeCheckbox2 -> IsAccount1Checked#IsAllUnitCodeCheckbox2",
+    "IssueFromDate1#dateFormat -> body:",
+    "IssueToDate1#dateFormat -> body:",
+    "IsAccount2Checked#IsAllUnitCodeCheckbox -> IsAccount2Checked#IsAllUnitCodeCheckbox",
+    "IssueFromDate2#dateFormat -> body:",
+    "IssueToDate2#dateFormat -> body:",
+    "GenderControl -> GenderControl",
+    "PictureControl -> PictureControl",
+    "LanguageModeRb#LanguageModeRb0 -> LanguageModeRb#LanguageModeRb0",
+    "LanguageModeRb#LanguageModeRb1 -> LanguageModeRb#LanguageModeRb1"
+  ]
+}

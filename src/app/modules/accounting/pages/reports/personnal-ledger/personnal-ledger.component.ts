@@ -25,7 +25,7 @@ import { GeneralLedgerReportPageLoadModel } from '../../../models/general-ledger
 @Component({
     selector: 'app-personnal-ledger',
     templateUrl: './personnal-ledger.component.html',
-    styleUrls: ['./personnal-ledger.component.css'],
+    styleUrls: ['./personnal-ledger.component.css', '../_report-page.css'],
     changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })

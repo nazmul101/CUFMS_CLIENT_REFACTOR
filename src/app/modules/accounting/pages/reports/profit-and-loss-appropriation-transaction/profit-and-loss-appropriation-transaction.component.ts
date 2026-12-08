@@ -30,7 +30,7 @@ import { ProfitLoassAppropriationReportPageLoadModel } from '../../../models/pro
 @Component({
     selector: 'app-profit-and-loss-appropriation-transaction',
     templateUrl: './profit-and-loss-appropriation-transaction.component.html',
-    styleUrls: ['./profit-and-loss-appropriation-transaction.component.css'],
+    styleUrls: ['./profit-and-loss-appropriation-transaction.component.css', '../_report-page.css'],
     changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })

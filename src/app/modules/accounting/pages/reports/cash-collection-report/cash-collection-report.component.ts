@@ -26,7 +26,7 @@ import { UserModule, UserInfo } from 'src/app/Models/Common.model';
 @Component({
     selector: 'app-cash-collection-report',
     templateUrl: './cash-collection-report.component.html',
-    styleUrls: ['./cash-collection-report.component.css'],
+    styleUrls: ['./cash-collection-report.component.css', '../_report-page.css'],
     changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })

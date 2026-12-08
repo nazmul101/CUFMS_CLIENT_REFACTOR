@@ -1,0 +1,21 @@
+{
+  "fields": [
+    "label: Maturity Date:",
+    "input[text]: id=dateFormat fcn=MaturityDate name=- readonly=false disabled=false",
+    "label: Account Type:*",
+    "input[text]: id=CodeNumber fcn=AccTypeCode name=CodeNumber readonly=false disabled=false",
+    "select: id=- fcn=AccType name=- disabled=false opts=true",
+    "button: Preview id=- fcn=- name=- disabled=false",
+    "button: Print id=- fcn=- name=- disabled=false",
+    "button: About id=- fcn=- name=- disabled=false"
+  ],
+  "enter": [
+    "start: MaturityDate#dateFormat",
+    "body:"
+  ],
+  "enterMap": [
+    "MaturityDate#dateFormat -> body:",
+    "AccTypeCode#CodeNumber -> AccTypeCode#CodeNumber",
+    "AccType -> AccType"
+  ]
+}

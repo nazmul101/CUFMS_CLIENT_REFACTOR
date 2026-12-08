@@ -1,125 +1,137 @@
 <app-accounting-wrapper>
-  <form [formGroup]="LoanTimeAllotmentForm" class="mx-auto border col-md-7">
-    <p class="bg-dark title">Loan Time Allotment Report</p>
-
-    <div class="form-group row">
-      <label class="col-md-4 col-form-label"
-        >Account Type:<span class="text-danger">*</span></label
-        >
-        <div class="col-md-3">
-          <input
-            appOnlyNumber
-            (focusout)="onChangeAccTypeCode($event)"
-            type="text"
-            class="form-control"
-            id="CodeNumber"
-            formControlName="AccTypeCode"
-            name="CodeNumber"
-            />
-          </div>
-
-          <div class="col-md-5">
-            <select
-              class="form-control pt-0"
-              formControlName="AccType"
-              (change)="onChangeAccType($event)"
-              >
-              <option value="0">-Select-</option>
-              @for (item of inputHelpData.AccountTypeList; track item) {
-                <option
-                  [value]="item.Id"
-                  >
-                  {{ item.Description }}
-                </option>
-              }
-            </select>
-          </div>
+  <div class="rpt cu-page">
+    <div class="rpt-top">
+      <div class="rpt-tl">
+        <span class="rpt-ki rpt-ki--member"></span>
+        <div>
+          <div class="rpt-crumb">CS Reports › Loan A/cs Reports › Loan Time Allotment Report</div>
+          <h1 class="rpt-title">Loan Time Allotment Report</h1>
         </div>
+      </div>
+    </div>
 
-        <div class="form-group row">
-          <div class="col-md-1">
-            <input
-              [(ngModel)]="chbIsAllMemberStatus"
-              (ngModelChange)="checkIsAllMemberValue($event)"
-              class="form-check-input ml-1 checkbox"
-              style="margin: 0.8rem"
-              type="checkbox"
-              id="IsAllMember"
-              formControlName="IsAllMember"
-              />
+    <div class="rpt-cols">
+      <div class="rpt-stack">
+        <form [formGroup]="LoanTimeAllotmentForm" class="rpt-card">
+          <div class="rpt-card__head">
+            <b>Report parameters</b><small class="rpt-enter">Enter moves to the next box</small>
+          </div>
+          <div class="rpt-card__body">
+            <div class="rpt-grid">
+              <div class="rpt-sh">Account</div>
+              <div class="rpt-f rpt-s8">
+                <label>Account Type:<span class="text-danger">*</span></label>
+                <div class="rpt-cl">
+                  <input
+                    #svAccTypeCode
+                    appOnlyNumber
+                    (focusout)="onChangeAccTypeCode($event)"
+                    type="text"
+                    class="rpt-in rpt-mono"
+                    id="CodeNumber"
+                    formControlName="AccTypeCode"
+                    name="CodeNumber"
+                  />
+                  <select #svAccType class="rpt-in" formControlName="AccType" (change)="onChangeAccType($event)">
+                    <option value="0">-Select-</option>
+                    @for (item of inputHelpData.AccountTypeList; track item) {
+                      <option [value]="item.Id">{{ item.Description }}</option>
+                    }
+                  </select>
+                </div>
+              </div>
             </div>
 
-            <label class="col-md-3 col-form-label" for="IsAllMember"
-              >All -- Member No.</label
-              >
-
-              <div class="col-md-3">
+            <div class="rpt-fl rpt-fl--1">
+              <div class="rpt-fr">
+                <div class="rpt-ck">
+                  <input
+                    [(ngModel)]="chbIsAllMemberStatus"
+                    (ngModelChange)="checkIsAllMemberValue($event)"
+                    type="checkbox"
+                    id="IsAllMember"
+                    formControlName="IsAllMember"
+                  />
+                  <label for="IsAllMember">All -- Member No.</label>
+                </div>
                 <input
+                  #svMemNo
                   appOnlyNumber
                   (focusout)="onChangeMemNo($event)"
                   type="text"
-                  class="form-control"
+                  class="rpt-in rpt-mono"
                   id="MemNo"
                   formControlName="MemNo"
                   name="MemNo"
                   [attr.disabled]="LoanTimeAllotmentForm.value.IsAllMember ? '' : null"
-                  />
+                />
+                <div class="rpt-who">
+                  <input type="text" formControlName="MemName" class="rpt-in" disabled="true" />
                 </div>
+              </div>
+            </div>
 
-                <div class="col-md-5">
-                  <input
-                    type="text"
-                    formControlName="MemName"
-                    class="form-control"
-                    disabled="true"
-                    />
-                  </div>
-                </div>
+            <div class="rpt-grid">
+              <div class="rpt-sh">Period</div>
+              <div class="rpt-f rpt-s4">
+                <label>From date:</label>
+                <input
+                  #svFromDate
+                  id="dateFormat"
+                  type="text"
+                  class="rpt-in"
+                  bsDatepicker
+                  formControlName="IssueFromDate"
+                  [bsConfig]="{ dateInputFormat: 'DD/MM/YYYY' }"
+                  autocomplete="off"
+                  (ngModelChange)="applicationDateChange()"
+                />
+              </div>
+              <div class="rpt-f rpt-s4">
+                <label>To date:</label>
+                <input
+                  #svToDate
+                  id="dateFormat"
+                  type="text"
+                  class="rpt-in"
+                  bsDatepicker
+                  formControlName="IssueToDate"
+                  [bsConfig]="{ dateInputFormat: 'DD/MM/YYYY' }"
+                  autocomplete="off"
+                  (ngModelChange)="applicationDateChange2()"
+                />
+              </div>
+            </div>
+          </div>
 
-                <div class="form-group row">
-                  <label class="col-md-4 col-form-label">From date:</label>
-                  <div class="col-md-3">
-                    <input
-                      id="dateFormat"
-                      type="text"
-                      class="form-control"
-                      bsDatepicker
-                      formControlName="IssueFromDate"
-                      [bsConfig]="{ dateInputFormat: 'DD/MM/YYYY' }"
-                      autocomplete="off"
-                      (ngModelChange)="applicationDateChange()"
-                      />
-                    </div>
-                    <label class="col-md-2 col-form-label">To date:</label>
-                    <div class="col-md-3">
-                      <input
-                        id="dateFormat"
-                        type="text"
-                        class="form-control"
-                        bsDatepicker
-                        formControlName="IssueToDate"
-                        [bsConfig]="{ dateInputFormat: 'DD/MM/YYYY' }"
-                        autocomplete="off"
-                        (ngModelChange)="applicationDateChange2()"
-                        />
-                      </div>
-                    </div>
+          <div class="rpt-actions">
+            <span class="rpt-hint">Preview / Print — report opens in a new tab, as today</span>
+            <span class="rpt-sp"></span>
+            <div class="rpt-bgp">
+              <button type="button" class="rpt-btn rpt-btn--preview" (click)="getReportToken('CRV')">Preview</button>
+              <button type="button" class="rpt-btn rpt-btn--print" (click)="getReportToken('PDF')">Print</button>
+            </div>
+          </div>
+        </form>
+      </div>
 
-                    <div class="buttons">
-                      <button
-                        type="button"
-                        class="btn btn-info ml-2"
-                        (click)="getReportToken('CRV')"
-                        >
-                        Preview
-                      </button>
-                      <button
-                        type="button"
-                        class="btn btn-success ml-2"
-                        (click)="getReportToken('PDF')"
-                        >
-                        Print
-                      </button>
-                    </div>
-                  </form>
-                </app-accounting-wrapper>
+      <aside class="rpt-sum" aria-hidden="true">
+        <div class="rpt-sum__h">
+          <small>Selected parameters</small>
+          <b>Loan Time Allotment Report</b>
+          <div class="rpt-sum__per">{{ svFromDate.value }} <i>→</i> {{ svToDate.value }}</div>
+          <div class="rpt-sum__per2">From date → To date</div>
+        </div>
+        <div class="rpt-sum__r">
+          <span>Account Type</span>
+          <b><span class="rpt-pl rpt-pl--b">{{ svAccTypeCode.value }} · {{ svAccType.selectedOptions[0]?.text }}</span></b>
+        </div>
+        <div class="rpt-sum__r">
+          <span>Member No.</span>
+          <b>@if (LoanTimeAllotmentForm.value.IsAllMember) { <span class="rpt-pl">All</span> } @else { <span class="rpt-pl rpt-pl--b">{{ svMemNo.value }} · {{ LoanTimeAllotmentForm.get('MemName')?.value }}</span> }</b>
+        </div>
+        <div class="rpt-sum__f">Change a box on the left and this list follows it.</div>
+      </aside>
+    </div>
+  </div>
+</app-accounting-wrapper>

@@ -1,0 +1,50 @@
+{
+  "fields": [
+    "label: Account Type :",
+    "select: id=- fcn=AccType name=- disabled=false opts=true",
+    "input[checkbox]: id=IsAllCollectorCheckbox fcn=IsAllCollector name=- value=- checked=true readonly=false disabled=false",
+    "label: All -- Collector : (for IsAllCollectorCheckbox)",
+    "select: id=- fcn=Collector name=- disabled=true opts=true",
+    "input[checkbox]: id=IsAllGroup fcn=IsAllGroup name=- value=- checked=true readonly=false disabled=false",
+    "label: All -- Group : (for IsAllGroup)",
+    "select: id=- fcn=Group name=- disabled=true opts=true",
+    "input[checkbox]: id=IsAllGender fcn=IsAllGender name=- value=- checked=true readonly=false disabled=false",
+    "label: All -- Gender : (for IsAllGender)",
+    "select: id=- fcn=Gender name=- disabled=true opts=true",
+    "input[checkbox]: id=IsAllReligion fcn=IsAllReligion name=- value=- checked=true readonly=false disabled=false",
+    "label: All -- Religion : (for IsAllReligion)",
+    "select: id=- fcn=Religion name=- disabled=true opts=true",
+    "input[checkbox]: id=IsAllBloodGroup fcn=IsAllBloodGroup name=- value=- checked=true readonly=false disabled=false",
+    "label: All -- Blood Group : (for IsAllBloodGroup)",
+    "select: id=- fcn=BloodGroup name=- disabled=true opts=true",
+    "input[checkbox]: id=IsAllStatus fcn=IsAllStatus name=- value=- checked=true readonly=false disabled=false",
+    "label: All -- Status : (for IsAllStatus)",
+    "select: id=- fcn=Status name=- disabled=true opts=true",
+    "input[checkbox]: id=IsAllDate fcn=IsAllDate name=- value=- checked=true readonly=false disabled=false",
+    "label: From Open Date : (for IsAllDate)",
+    "input[text]: id=dateFormat fcn=FormOpenDate name=- readonly=true disabled=true",
+    "input[checkbox]: id=IsAllAge fcn=IsAllAge name=- value=- checked=true readonly=false disabled=false",
+    "label: All -- Age : (for IsAllAge)",
+    "input[text]: id=Age fcn=Age name=Age readonly=false disabled=true",
+    "select: id=- fcn=AgeEqual name=- disabled=true opts=true",
+    "button: Preview id=- fcn=- name=- disabled=false",
+    "button: Print id=- fcn=- name=- disabled=false",
+    "button: About id=- fcn=- name=- disabled=false"
+  ],
+  "enter": [
+    "start: AccType",
+    "AccType",
+    "AccType"
+  ],
+  "enterMap": [
+    "AccType -> AccType",
+    "IsAllCollector#IsAllCollectorCheckbox -> IsAllCollector#IsAllCollectorCheckbox",
+    "IsAllGroup -> IsAllGroup",
+    "IsAllGender -> IsAllGender",
+    "IsAllReligion -> IsAllReligion",
+    "IsAllBloodGroup -> IsAllBloodGroup",
+    "IsAllStatus -> IsAllStatus",
+    "IsAllDate -> IsAllDate",
+    "IsAllAge -> IsAllAge"
+  ]
+}

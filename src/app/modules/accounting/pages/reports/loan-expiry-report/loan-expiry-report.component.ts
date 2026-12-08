@@ -25,7 +25,7 @@ import { MemberDetailsCode } from 'src/app/interfaces/loan-info-report';
 @Component({
     selector: 'app-loan-expiry-report',
     templateUrl: './loan-expiry-report.component.html',
-    styleUrls: ['./loan-expiry-report.component.css'],
+    styleUrls: ['./loan-expiry-report.component.css', '../_report-page.css'],
     changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })

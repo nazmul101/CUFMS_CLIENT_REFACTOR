@@ -36,7 +36,7 @@ import {
 @Component({
     selector: 'app-account-statement-report',
     templateUrl: './account-statement-report.component.html',
-    styleUrls: ['./account-statement-report.component.css'],
+    styleUrls: ['./account-statement-report.component.css', '../_report-page.css'],
     changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })

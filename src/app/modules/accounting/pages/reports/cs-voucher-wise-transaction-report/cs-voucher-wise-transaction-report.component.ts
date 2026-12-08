@@ -26,7 +26,7 @@ import { UserModule, UserInfo } from 'src/app/Models/Common.model';
 @Component({
     selector: 'app-cs-voucher-wise-transaction-report',
     templateUrl: './cs-voucher-wise-transaction-report.component.html',
-    styleUrls: ['./cs-voucher-wise-transaction-report.component.css'],
+    styleUrls: ['./cs-voucher-wise-transaction-report.component.css', '../_report-page.css'],
     changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })

@@ -1,148 +1,153 @@
 <app-accounting-wrapper>
-  <form
-    [formGroup]="ChequeBookReportByGroupForm"
-    class="mx-auto border col-md-7"
-    >
-    <p class="bg-dark title">Cheque Book Register</p>
-
-    <div class="form-group row">
-      <div class="col-md-1">
-        <input
-          [(ngModel)]="chbIsAllMemberStatus"
-          (ngModelChange)="checkIsAllMemberValue($event)"
-          class="form-check-input position-static ml-1 checkbox"
-          type="checkbox"
-          id="IsAllMemberCheckbox"
-          formControlName="IsAllMember"
-          />
+  <div class="rpt cu-page">
+    <div class="rpt-top">
+      <div class="rpt-tl">
+        <span class="rpt-ki rpt-ki--member"></span>
+        <div>
+          <div class="rpt-crumb">CS Reports › Cheque Book Register</div>
+          <h1 class="rpt-title">Cheque Book Register</h1>
         </div>
-        <label
-          for="blankCheckbox"
-          class="col-md-3 col-form-label"
-          for="IsAllMemberCheckbox"
-          >All Member No :</label
-          >
-          <div class="col-md-3">
-            <input
-              type="text"
-              class="form-control"
-              id="MemNo"
-              formControlName="MemNo"
-              name="MemNo"
-              (focusout)="onChangeMemNo()"
-              />
-            </div>
-            <label class="col-md-3">{{ this.MemberName }}</label>
+      </div>
+    </div>
+
+    <div class="rpt-cols">
+      <div class="rpt-stack">
+        <form [formGroup]="ChequeBookReportByGroupForm" class="rpt-card">
+          <div class="rpt-card__head">
+            <b>Report parameters</b><small class="rpt-enter">Enter moves to the next box</small>
           </div>
-
-          <div class="form-group row">
-            <div class="col-md-1 col-form-label"></div>
-            <label class="col-md-3 col-form-label">Account Type:</label>
-            <div class="col-md-3">
-              <input
-                type="text"
-                class="form-control"
-                id="CodeNumber"
-                formControlName="AccTypeCode"
-                name="CodeNumber"
-                (focusout)="onChangeAccTypeCode($event)"
+          <div class="rpt-card__body">
+            <div class="rpt-sh">Member</div>
+            <div class="rpt-fl rpt-fl--1">
+              <div class="rpt-fr">
+                <div class="rpt-ck">
+                  <input
+                    [(ngModel)]="chbIsAllMemberStatus"
+                    (ngModelChange)="checkIsAllMemberValue($event)"
+                    type="checkbox"
+                    id="IsAllMemberCheckbox"
+                    formControlName="IsAllMember"
+                  />
+                  <label for="blankCheckbox" for="IsAllMemberCheckbox">All Member No :</label>
+                </div>
+                <input
+                  #svMemNo
+                  type="text"
+                  class="rpt-in rpt-mono"
+                  id="MemNo"
+                  formControlName="MemNo"
+                  name="MemNo"
+                  (focusout)="onChangeMemNo()"
                 />
-              </div>
-              <div class="col-md-5">
-                <select
-                  class="form-control pt-0"
-                  formControlName="AccType"
-                  (change)="onChangeAccType($event)"
-                  >
-                  <option value="0">-Select-</option>
-                  @for (item of inputHelpData.AccountTypeList; track item) {
-                    <option
-                      [value]="item.Id"
-                      >
-                      {{ item.Description }}
-                    </option>
-                  }
-                </select>
+                <div class="rpt-who">
+                  <label style="margin: 0">{{ this.MemberName }}</label>
+                </div>
               </div>
             </div>
 
-            @if (AccNoShow) {
-              <div class="form-group row">
-                <div class="col-md-1 col-form-label"></div>
-                <label class="col-md-3 col-form-label">Account No:</label>
-                <div class="col-md-3">
+            <div class="rpt-grid">
+              <div class="rpt-sh">Account</div>
+              <div class="rpt-f rpt-s8">
+                <label>Account Type:</label>
+                <div class="rpt-cl">
                   <input
+                    #svAccTypeCode
                     type="text"
-                    class="form-control"
-                    id="AccNo"
-                    formControlName="AccNumber"
-                    name="AccNo"
-                    />
-                  </div>
+                    class="rpt-in rpt-mono"
+                    id="CodeNumber"
+                    formControlName="AccTypeCode"
+                    name="CodeNumber"
+                    (focusout)="onChangeAccTypeCode($event)"
+                  />
+                  <select #svAccType class="rpt-in" formControlName="AccType" (change)="onChangeAccType($event)">
+                    <option value="0">-Select-</option>
+                    @for (item of inputHelpData.AccountTypeList; track item) {
+                      <option [value]="item.Id">{{ item.Description }}</option>
+                    }
+                  </select>
+                </div>
+              </div>
+              @if (AccNoShow) {
+                <div class="rpt-f rpt-s4">
+                  <label>Account No:</label>
+                  <input type="text" class="rpt-in rpt-mono" id="AccNo" formControlName="AccNumber" name="AccNo" />
                 </div>
               }
+              <div class="rpt-sh">Period</div>
+            </div>
 
-              <div class="form-group row">
-                <div class="col-md-1">
-                  <input
-                    [(ngModel)]="chbIsAllDateStatus"
-                    class="form-check-input position-static ml-1 checkbox"
-                    type="checkbox"
-                    id="IsAllDateCheckbox"
-                    formControlName="IsAllDate"
-                    />
-                  </div>
-                  <label
-                    for="blankCheckbox"
-                    class="col-md-3 col-form-label"
-                    for="IsAllDateCheckbox"
-                    >All Issue From Date :</label
-                    >
-                    <div class="col-md-2">
-                      <input
-                        id="dateFormat"
-                        type="text"
-                        class="form-control"
-                        bsDatepicker
-                        formControlName="IssueFromDate"
-                        [bsConfig]="{ dateInputFormat: 'DD/MM/YYYY' }"
-                        autocomplete="off"
-                        (ngModelChange)="applicationDateChange()"
-                        />
-                      </div>
+            <div class="rpt-inline">
+              <div class="rpt-ck">
+                <input
+                  [(ngModel)]="chbIsAllDateStatus"
+                  type="checkbox"
+                  id="IsAllDateCheckbox"
+                  formControlName="IsAllDate"
+                />
+                <label for="blankCheckbox" for="IsAllDateCheckbox">All Issue From Date :</label>
+              </div>
+              <input
+                #svFromDate
+                id="dateFormat"
+                type="text"
+                class="rpt-in rpt-in--sm"
+                bsDatepicker
+                formControlName="IssueFromDate"
+                [bsConfig]="{ dateInputFormat: 'DD/MM/YYYY' }"
+                autocomplete="off"
+                (ngModelChange)="applicationDateChange()"
+              />
+              <label>Issue To date:</label>
+              <input
+                #svToDate
+                id="dateFormat"
+                type="text"
+                class="rpt-in rpt-in--sm"
+                bsDatepicker
+                formControlName="IssueToDate"
+                [bsConfig]="{ dateInputFormat: 'DD/MM/YYYY' }"
+                autocomplete="off"
+                (ngModelChange)="applicationDateChange2()"
+              />
+            </div>
+          </div>
 
-                      <label class="col-md-3 col-form-label">Issue To date:</label>
-                      <div class="col-md-2">
-                        <input
-                          id="dateFormat"
-                          type="text"
-                          class="form-control"
-                          bsDatepicker
-                          formControlName="IssueToDate"
-                          [bsConfig]="{ dateInputFormat: 'DD/MM/YYYY' }"
-                          autocomplete="off"
-                          (ngModelChange)="applicationDateChange2()"
-                          />
-                        </div>
-                      </div>
+          <div class="rpt-actions">
+            <span class="rpt-hint">Preview / Print — report opens in a new tab, as today</span>
+            <span class="rpt-sp"></span>
+            <div class="rpt-bgp">
+              <button type="button" class="rpt-btn rpt-btn--preview" (click)="getReportToken('CRV')">Preview</button>
+              <button type="button" class="rpt-btn rpt-btn--print" (click)="getReportToken('PDF')">Print</button>
+            </div>
+          </div>
+        </form>
+      </div>
 
-                      <div class="form-group row">
-                        <div class="buttons">
-                          <button
-                            type="button"
-                            class="btn btn-info ml-2"
-                            (click)="getReportToken('CRV')"
-                            >
-                            Preview
-                          </button>
-                          <button
-                            type="button"
-                            class="btn btn-success ml-2"
-                            (click)="getReportToken('PDF')"
-                            >
-                            Print
-                          </button>
-                        </div>
-                      </div>
-                    </form>
-                  </app-accounting-wrapper>
+      <aside class="rpt-sum" aria-hidden="true">
+        <div class="rpt-sum__h">
+          <small>Selected parameters</small>
+          <b>{{ ChequeBookReportByGroupForm.value.IsAllMember ? 'Cheque Book Register' : this.MemberName || 'Cheque Book Register' }}</b>
+          <div class="rpt-sum__per">
+            @if (ChequeBookReportByGroupForm.value.IsAllDate) { All Issue Dates } @else { {{ svFromDate.value }} <i>→</i> {{ svToDate.value }} }
+          </div>
+          <div class="rpt-sum__per2">Issue From Date → Issue To date</div>
+        </div>
+        <div class="rpt-sum__r">
+          <span>Member No</span>
+          <b>@if (ChequeBookReportByGroupForm.value.IsAllMember) { <span class="rpt-pl">All</span> } @else { <span class="rpt-pl rpt-pl--b">{{ svMemNo.value || '—' }}</span> }</b>
+        </div>
+        <div class="rpt-sum__r">
+          <span>Account Type</span>
+          <b><span class="rpt-pl rpt-pl--b">{{ svAccTypeCode.value }} · {{ svAccType.selectedOptions[0]?.text }}</span></b>
+        </div>
+        @if (AccNoShow) {
+          <div class="rpt-sum__r">
+            <span>Account No</span>
+            <b class="rpt-mono">{{ ChequeBookReportByGroupForm.value.AccNumber || '—' }}</b>
+          </div>
+        }
+        <div class="rpt-sum__f">Change a box on the left and this list follows it.</div>
+      </aside>
+    </div>
+  </div>
+</app-accounting-wrapper>

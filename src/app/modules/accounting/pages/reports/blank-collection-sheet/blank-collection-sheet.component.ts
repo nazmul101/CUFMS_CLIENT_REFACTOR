@@ -31,7 +31,7 @@ import { FinalAccountsReportService } from 'src/app/services/final-accounts-repo
 @Component({
     selector: 'app-blank-collection-sheet',
     templateUrl: './blank-collection-sheet.component.html',
-    styleUrls: ['./blank-collection-sheet.component.css'],
+    styleUrls: ['./blank-collection-sheet.component.css', '../_report-page.css'],
     changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })

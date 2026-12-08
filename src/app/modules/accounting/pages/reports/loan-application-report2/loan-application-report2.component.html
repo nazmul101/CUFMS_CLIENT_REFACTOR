@@ -1,313 +1,278 @@
 <app-accounting-wrapper>
-  <form
-    [formGroup]="CsLoanApplicationForm"
-    class="mx-auto border col-md-7 pb-2"
-    >
-    <p class="bg-dark title">Loan Application List</p>
-
-    <div class="form-group row">
-      <div class="col-md-1">
-        <input
-          [(ngModel)]="chbIsAllAccTypeStatus"
-          (ngModelChange)="checkIsshowHideTypeValue($event)"
-          class="form-check-input ml-1 checkbox"
-          style="margin: 0.8rem"
-          type="checkbox"
-          id="IsAllAccTypeCheckbox"
-          formControlName="IsAllAccType"
-          />
+  <div class="rpt cu-page">
+    <div class="rpt-top">
+      <div class="rpt-tl">
+        <span class="rpt-ki rpt-ki--filter"></span>
+        <div>
+          <div class="rpt-crumb">CS Reports › Loan A/cs Reports › Loan Application Report2</div>
+          <h1 class="rpt-title">Loan Application List</h1>
         </div>
+      </div>
+    </div>
 
-        <label class="col-md-3 col-form-label" for="IsAllAccTypeCheckbox" >All Account Type</label>
-        <div class="col-md-3">
-          <input
-            appOnlyNumber
-            type="text"
-            class="form-control"
-            id="AccTypeCode"
-            formControlName="AccTypeCode"
-            name="AccTypeCode"
-            (focusout)="AccCode()"
-            [attr.disabled]="CsLoanApplicationForm.value.IsAllAccType ? '' : null"
-            />
+    <div class="rpt-cols">
+      <div class="rpt-stack">
+        <form [formGroup]="CsLoanApplicationForm" class="rpt-card">
+          <div class="rpt-card__head">
+            <b>Report parameters</b><small class="rpt-enter">Tick "All …" or untick to pick one · Enter moves on</small>
           </div>
-
-          <div class="col-md-5">
-            <select
-              disabled="IsAccTypeDisabled"
-              class="form-control"
-              formControlName="AccDDL"
-              (change)="AccCodeDDL()"
-              >
-              <option value="0">-Select-</option>
-              @for (item of GetInputHelpData.AllAccDropdown; track item) {
-                <option
-                  [value]="item.Id"
-                  >
-                  {{ item.Description }}
-                </option>
-              }
-            </select>
-          </div>
-        </div>
-
-        <div class="form-group row">
-          <div class="col-md-1">
-            <input
-              [(ngModel)]="chbIsAllMemberTypeStatus"
-              (ngModelChange)="checkIsshowHideTypeValue($event)"
-              class="form-check-input ml-1 checkbox"
-              style="margin: 0.8rem"
-              type="checkbox"
-              id="IsAllMemberType"
-              formControlName="IsAllMemberType"
-              />
-            </div>
-
-            <label class="col-md-3 col-form-label" for="IsAllMemberType" >All Member No</label>
-            <div class="col-md-3">
-              <input
-                appOnlyNumber
-                disabled="IsMemberTypeDisabled"
-                type="text"
-                class="form-control"
-                id="MemTypeCodeFrom"
-                formControlName="MemTypeCodeFrom"
-                name="MemTypeCodeFrom"
-                [attr.disabled]="CsLoanApplicationForm.value.IsAllMemberType ? '' : null"
+          <div class="rpt-card__body">
+            <div class="rpt-sh">Filters</div>
+            <div class="rpt-fl">
+              <div class="rpt-fr">
+                <div class="rpt-ck">
+                  <input
+                    [(ngModel)]="chbIsAllAccTypeStatus"
+                    (ngModelChange)="checkIsshowHideTypeValue($event)"
+                    type="checkbox"
+                    id="IsAllAccTypeCheckbox"
+                    formControlName="IsAllAccType"
+                  />
+                  <label for="IsAllAccTypeCheckbox">All Account Type</label>
+                </div>
+                <input
+                  appOnlyNumber
+                  type="text"
+                  class="rpt-in rpt-mono"
+                  id="AccTypeCode"
+                  formControlName="AccTypeCode"
+                  name="AccTypeCode"
+                  (focusout)="AccCode()"
+                  [attr.disabled]="CsLoanApplicationForm.value.IsAllAccType ? '' : null"
                 />
+                <select #svAcc disabled="IsAccTypeDisabled" class="rpt-in" formControlName="AccDDL" (change)="AccCodeDDL()">
+                  <option value="0">-Select-</option>
+                  @for (item of GetInputHelpData.AllAccDropdown; track item) {
+                    <option [value]="item.Id">{{ item.Description }}</option>
+                  }
+                </select>
               </div>
 
-              <label class="col-md-2 col-form-label"> To </label>
-              <div class="col-md-3">
+              <div class="rpt-fr">
+                <div class="rpt-ck">
+                  <input
+                    [(ngModel)]="chbIsAllMemberTypeStatus"
+                    (ngModelChange)="checkIsshowHideTypeValue($event)"
+                    type="checkbox"
+                    id="IsAllMemberType"
+                    formControlName="IsAllMemberType"
+                  />
+                  <label for="IsAllMemberType">All Member No</label>
+                </div>
                 <input
                   appOnlyNumber
                   disabled="IsMemberTypeDisabled"
                   type="text"
-                  class="form-control"
-                  id="MemTypeCodeTo"
-                  formControlName="MemTypeCodeTo"
-                  name="MemTypeCodeTo"
+                  class="rpt-in rpt-mono"
+                  id="MemTypeCodeFrom"
+                  formControlName="MemTypeCodeFrom"
+                  name="MemTypeCodeFrom"
+                  [attr.disabled]="CsLoanApplicationForm.value.IsAllMemberType ? '' : null"
+                />
+                <div class="rpt-inline">
+                  <label> To </label>
+                  <input
+                    appOnlyNumber
+                    disabled="IsMemberTypeDisabled"
+                    type="text"
+                    class="rpt-in rpt-mono rpt-in--sm"
+                    id="MemTypeCodeTo"
+                    formControlName="MemTypeCodeTo"
+                    name="MemTypeCodeTo"
                   />
                 </div>
               </div>
 
-              <div class="form-group row">
-                <div class="col-md-1">
+              <div class="rpt-fr">
+                <div class="rpt-ck">
                   <input
                     [(ngModel)]="chbIsAllCollectorTypeStatus"
                     (ngModelChange)="checkIsshowHideTypeValue($event)"
-                    class="form-check-input ml-1 checkbox"
-                    style="margin: 0.8rem"
                     type="checkbox"
                     formControlName="IsAllCollectorType"
                     id="IsAllCollectorType"
-                    />
-                  </div>
+                  />
+                  <label for="IsAllCollectorType">All Collector Code</label>
+                </div>
+                <input
+                  appOnlyNumber
+                  type="text"
+                  class="rpt-in rpt-mono"
+                  formControlName="CollectorTypeCode"
+                  name="CollectorTypeCode"
+                  (change)="CollectorCode()"
+                  [attr.disabled]="CsLoanApplicationForm.value.IsAllCollectorType ? '' : null"
+                />
+                <select #svCollector disabled="IsCollectorTypeDisabled" class="rpt-in" formControlName="CollectorDDL" (change)="CollectorDDL()">
+                  <option value="0">-Select-</option>
+                  @for (item of GetInputHelpData.AllCollectorDropdown; track item) {
+                    <option [value]="item.Id">{{ item.Description }}</option>
+                  }
+                </select>
+              </div>
 
-                  <label class="col-md-3 col-form-label" for="IsAllCollectorType" >All Collector Code</label>
-                  <div class="col-md-3">
-                    <input
-                      appOnlyNumber
-                      type="text"
-                      class="form-control"
-                      formControlName="CollectorTypeCode"
-                      name="CollectorTypeCode"
-                      (change)="CollectorCode()"
-                      [attr.disabled]="CsLoanApplicationForm.value.IsAllCollectorType ? '' : null"
-                      />
-                    </div>
+              <div class="rpt-fr">
+                <div class="rpt-ck">
+                  <input
+                    [(ngModel)]="chbIsAllGroupTypeStatus"
+                    (ngModelChange)="checkIsshowHideTypeValue($event)"
+                    type="checkbox"
+                    id="IsAllGroupType"
+                    formControlName="IsAllGroupType"
+                  />
+                  <label for="IsAllGroupType">All Group No</label>
+                </div>
+                <input
+                  appOnlyNumber
+                  type="text"
+                  class="rpt-in rpt-mono"
+                  formControlName="GroupTypeCode"
+                  name="GroupTypeCode"
+                  (change)="GroupCode()"
+                  [attr.disabled]="CsLoanApplicationForm.value.IsAllGroupType ? '' : null"
+                />
+                <select #svGroup disabled="IsGroupTypeDisabled" class="rpt-in" formControlName="GroupDDL" (change)="GroupCodeDDL()">
+                  <option value="0">-Select-</option>
+                  @for (item of GetInputHelpData.AllGroupDropdown; track item) {
+                    <option [value]="item.Id">{{ item.Description }}</option>
+                  }
+                </select>
+              </div>
 
-                    <div class="col-md-5">
-                      <select
-                        disabled="IsCollectorTypeDisabled"
-                        class="form-control"
-                        formControlName="CollectorDDL"
-                        (change)="CollectorDDL()"
-                        >
-                        <option value="0">-Select-</option>
-                        @for (item of GetInputHelpData.AllCollectorDropdown; track item) {
-                          <option
-                            [value]="item.Id"
-                            >
-                            {{ item.Description }}
-                          </option>
-                        }
-                      </select>
-                    </div>
-                  </div>
+              <div class="rpt-fr">
+                <div class="rpt-ck">
+                  <input
+                    [(ngModel)]="chbIsAllUserTypeStatus"
+                    (ngModelChange)="checkIsshowHideTypeValue($event)"
+                    type="checkbox"
+                    formControlName="IsAllUserType"
+                    id="IsAllUserType"
+                  />
+                  <label for="IsAllUserType">All User Id No</label>
+                </div>
+                <input
+                  appOnlyNumber
+                  type="text"
+                  class="rpt-in rpt-mono"
+                  formControlName="UserTypeCode"
+                  name="UserTypeCode"
+                  (change)="UserCode()"
+                  [attr.disabled]="CsLoanApplicationForm.value.IsAllUserType ? '' : null"
+                />
+                <select #svUser disabled="IsUserTypeDisabled" class="rpt-in" formControlName="UserDDL" (change)="UserCodeDDL()">
+                  <option value="0">-Select-</option>
+                  @for (item of GetInputHelpData.AllUserDropdown; track item) {
+                    <option [value]="item.Id">{{ item.Description }}</option>
+                  }
+                </select>
+              </div>
 
-                  <div class="form-group row">
-                    <div class="col-md-1">
-                      <input
-                        [(ngModel)]="chbIsAllGroupTypeStatus"
-                        (ngModelChange)="checkIsshowHideTypeValue($event)"
-                        class="form-check-input ml-1 checkbox"
-                        style="margin: 0.8rem"
-                        type="checkbox"
-                        id="IsAllGroupType"
-                        formControlName="IsAllGroupType"
-                        />
-                      </div>
+              <div class="rpt-fr">
+                <div class="rpt-ck">
+                  <input
+                    [(ngModel)]="chbIsAllLoanTypeStatus"
+                    (ngModelChange)="checkIsshowHideTypeValue($event)"
+                    type="checkbox"
+                    formControlName="IsAllLoanType"
+                    id="IsAllLoanType"
+                  />
+                  <label for="IsAllLoanType">All Loan Purpose</label>
+                </div>
+                <input
+                  appOnlyNumber
+                  type="text"
+                  class="rpt-in rpt-mono"
+                  formControlName="LoanTypeCode"
+                  name="AccTypeCode"
+                  (change)="LoanCode()"
+                  [attr.disabled]="CsLoanApplicationForm.value.IsAllLoanType ? '' : null"
+                />
+                <select #svLoan disabled="IsLoanTypeDisabled" class="rpt-in" formControlName="LoanDDL" (change)="LoanCodeDDL()">
+                  <option value="0">-Select-</option>
+                  @for (item of GetInputHelpData.AllLoanDropdown; track item) {
+                    <option [value]="item.Id">{{ item.Description }}</option>
+                  }
+                </select>
+              </div>
+            </div>
 
-                      <label class="col-md-3 col-form-label" for="IsAllGroupType" >All Group No</label>
-                      <div class="col-md-3">
-                        <input
-                          appOnlyNumber
-                          type="text"
-                          class="form-control"
-                          formControlName="GroupTypeCode"
-                          name="GroupTypeCode"
-                          (change)="GroupCode()"
-                          [attr.disabled]="CsLoanApplicationForm.value.IsAllGroupType ? '' : null"
-                          />
-                        </div>
+            <div class="rpt-grid">
+              <div class="rpt-sh">Period</div>
+              <div class="rpt-f rpt-s3">
+                <label>From date:</label>
+                <input
+                  #svFromDate
+                  id="dateFormat"
+                  type="text"
+                  class="rpt-in"
+                  bsDatepicker
+                  formControlName="IssueFromDate"
+                  [bsConfig]="{ dateInputFormat: 'DD/MM/YYYY' }"
+                  autocomplete="off"
+                  (ngModelChange)="applicationDateChange()"
+                />
+              </div>
+              <div class="rpt-f rpt-s3">
+                <label>To date:</label>
+                <input
+                  #svToDate
+                  id="dateFormat"
+                  type="text"
+                  class="rpt-in"
+                  bsDatepicker
+                  formControlName="IssueToDate"
+                  [bsConfig]="{ dateInputFormat: 'DD/MM/YYYY' }"
+                  autocomplete="off"
+                  (ngModelChange)="applicationDateChange2()"
+                />
+              </div>
+            </div>
+          </div>
 
-                        <div class="col-md-5">
-                          <select
-                            disabled="IsGroupTypeDisabled"
-                            class="form-control"
-                            formControlName="GroupDDL"
-                            (change)="GroupCodeDDL()"
-                            >
-                            <option value="0">-Select-</option>
-                            @for (item of GetInputHelpData.AllGroupDropdown; track item) {
-                              <option
-                                [value]="item.Id"
-                                >
-                                {{ item.Description }}
-                              </option>
-                            }
-                          </select>
-                        </div>
-                      </div>
+          <div class="rpt-actions">
+            <span class="rpt-hint">Preview / Print — report opens in a new tab, as today</span>
+            <span class="rpt-sp"></span>
+            <div class="rpt-bgp">
+              <button type="button" class="rpt-btn rpt-btn--preview" (click)="getReportToken('CRV')">Preview</button>
+              <button type="button" class="rpt-btn rpt-btn--print" (click)="getReportToken('PDF')">Print</button>
+            </div>
+          </div>
+        </form>
+      </div>
 
-                      <div class="form-group row">
-                        <div class="col-md-1">
-                          <input
-                            [(ngModel)]="chbIsAllUserTypeStatus"
-                            (ngModelChange)="checkIsshowHideTypeValue($event)"
-                            class="form-check-input ml-1 checkbox"
-                            style="margin: 0.8rem"
-                            type="checkbox"
-                            formControlName="IsAllUserType"
-                            id="IsAllUserType"
-                            />
-                          </div>
-
-                          <label class="col-md-3 col-form-label" for="IsAllUserType" >All User Id No</label>
-                          <div class="col-md-3">
-                            <input
-                              appOnlyNumber
-                              type="text"
-                              class="form-control"
-                              formControlName="UserTypeCode"
-                              name="UserTypeCode"
-                              (change)="UserCode()"
-                              [attr.disabled]="CsLoanApplicationForm.value.IsAllUserType ? '' : null"
-                              />
-                            </div>
-
-                            <div class="col-md-5">
-                              <select
-                                disabled="IsUserTypeDisabled"
-                                class="form-control"
-                                formControlName="UserDDL"
-                                (change)="UserCodeDDL()"
-                                >
-                                <option value="0">-Select-</option>
-                                @for (item of GetInputHelpData.AllUserDropdown; track item) {
-                                  <option
-                                    [value]="item.Id"
-                                    >
-                                    {{ item.Description }}
-                                  </option>
-                                }
-                              </select>
-                            </div>
-                          </div>
-
-                          <div class="form-group row">
-                            <div class="col-md-1">
-                              <input
-                                [(ngModel)]="chbIsAllLoanTypeStatus"
-                                (ngModelChange)="checkIsshowHideTypeValue($event)"
-                                class="form-check-input ml-1 checkbox"
-                                style="margin: 0.8rem"
-                                type="checkbox"
-                                formControlName="IsAllLoanType"
-                                id="IsAllLoanType"
-                                />
-                              </div>
-
-                              <label class="col-md-3 col-form-label" for="IsAllLoanType" >All Loan Purpose</label>
-                              <div class="col-md-3">
-                                <input
-                                  appOnlyNumber
-                                  type="text"
-                                  class="form-control"
-                                  formControlName="LoanTypeCode"
-                                  name="AccTypeCode"
-                                  (change)="LoanCode()"
-                                  [attr.disabled]="CsLoanApplicationForm.value.IsAllLoanType ? '' : null"
-                                  />
-                                </div>
-
-                                <div class="col-md-5">
-                                  <select
-                                    disabled="IsLoanTypeDisabled"
-                                    class="form-control"
-                                    formControlName="LoanDDL"
-                                    (change)="LoanCodeDDL()"
-                                    >
-                                    <option value="0">-Select-</option>
-                                    @for (item of GetInputHelpData.AllLoanDropdown; track item) {
-                                      <option
-                                        [value]="item.Id"
-                                        >
-                                        {{ item.Description }}
-                                      </option>
-                                    }
-                                  </select>
-                                </div>
-                              </div>
-
-                              <div class="form-group row">
-                                <label class="col-md-4 col-form-label">From date:</label>
-                                <div class="col-md-3">
-                                  <input
-                                    id="dateFormat"
-                                    type="text"
-                                    class="form-control"
-                                    bsDatepicker
-                                    formControlName="IssueFromDate"
-                                    [bsConfig]="{ dateInputFormat: 'DD/MM/YYYY' }"
-                                    autocomplete="off"
-                                    (ngModelChange)="applicationDateChange()"
-                                    />
-                                  </div>
-                                  <label class="col-md-2 col-form-label">To date:</label>
-                                  <div class="col-md-3">
-                                    <input
-                                      id="dateFormat"
-                                      type="text"
-                                      class="form-control"
-                                      bsDatepicker
-                                      formControlName="IssueToDate"
-                                      [bsConfig]="{ dateInputFormat: 'DD/MM/YYYY' }"
-                                      autocomplete="off"
-                                      (ngModelChange)="applicationDateChange2()"
-                                      />
-                                    </div>
-                                  </div>
-
-                                  <div class="buttons">
-                                    <button type="button" class="btn btn-info ml-2" (click)="getReportToken('CRV')">
-                                      Preview
-                                    </button>
-                                    <button type="button" class="btn btn-success ml-2" (click)="getReportToken('PDF')">
-                                      Print
-                                    </button>
-                                  </div>
-                                </form>
-                              </app-accounting-wrapper>
+      <aside class="rpt-sum" aria-hidden="true">
+        <div class="rpt-sum__h">
+          <small>Selected parameters</small>
+          <b>Loan Application List</b>
+          <div class="rpt-sum__per">{{ svFromDate.value }} <i>→</i> {{ svToDate.value }}</div>
+          <div class="rpt-sum__per2">From date → To date</div>
+        </div>
+        <div class="rpt-sum__r">
+          <span>Account Type</span>
+          <b>@if (CsLoanApplicationForm.value.IsAllAccType) { <span class="rpt-pl">All</span> } @else { <span class="rpt-pl rpt-pl--b">{{ CsLoanApplicationForm.value.AccTypeCode }} · {{ svAcc.selectedOptions[0]?.text }}</span> }</b>
+        </div>
+        <div class="rpt-sum__r">
+          <span>Member No</span>
+          <b>@if (CsLoanApplicationForm.value.IsAllMemberType) { <span class="rpt-pl">All</span> } @else { <span class="rpt-pl rpt-pl--b">{{ CsLoanApplicationForm.value.MemTypeCodeFrom || '…' }} To {{ CsLoanApplicationForm.value.MemTypeCodeTo || '…' }}</span> }</b>
+        </div>
+        <div class="rpt-sum__r">
+          <span>Collector Code</span>
+          <b>@if (CsLoanApplicationForm.value.IsAllCollectorType) { <span class="rpt-pl">All</span> } @else { <span class="rpt-pl rpt-pl--b">{{ CsLoanApplicationForm.value.CollectorTypeCode }} · {{ svCollector.selectedOptions[0]?.text }}</span> }</b>
+        </div>
+        <div class="rpt-sum__r">
+          <span>Group No</span>
+          <b>@if (CsLoanApplicationForm.value.IsAllGroupType) { <span class="rpt-pl">All</span> } @else { <span class="rpt-pl rpt-pl--b">{{ CsLoanApplicationForm.value.GroupTypeCode }} · {{ svGroup.selectedOptions[0]?.text }}</span> }</b>
+        </div>
+        <div class="rpt-sum__r">
+          <span>User Id No</span>
+          <b>@if (CsLoanApplicationForm.value.IsAllUserType) { <span class="rpt-pl">All</span> } @else { <span class="rpt-pl rpt-pl--b">{{ CsLoanApplicationForm.value.UserTypeCode }} · {{ svUser.selectedOptions[0]?.text }}</span> }</b>
+        </div>
+        <div class="rpt-sum__r">
+          <span>Loan Purpose</span>
+          <b>@if (CsLoanApplicationForm.value.IsAllLoanType) { <span class="rpt-pl">All</span> } @else { <span class="rpt-pl rpt-pl--b">{{ CsLoanApplicationForm.value.LoanTypeCode }} · {{ svLoan.selectedOptions[0]?.text }}</span> }</b>
+        </div>
+        <div class="rpt-sum__f">Rows that are not "All" are shown in blue, so a forgotten filter is easy to see before printing.</div>
+      </aside>
+    </div>
+  </div>
+</app-accounting-wrapper>

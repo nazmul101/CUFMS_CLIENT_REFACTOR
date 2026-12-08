@@ -17,7 +17,7 @@ import { IdDescription } from 'src/app/interfaces/id-description';
 @Component({
     selector: 'app-chart-of-account-report',
     templateUrl: './chart-of-account-report.component.html',
-    styleUrls: ['./chart-of-account-report.component.css'],
+    styleUrls: ['./chart-of-account-report.component.css', '../_report-page.css'],
     changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })

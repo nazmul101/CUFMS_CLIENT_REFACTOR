@@ -1,24 +1,49 @@
 <app-accounting-wrapper>
-  <form [formGroup]="LoanApplicationReportForm" class="cu-page lnx lnx-rep cu-ui">
-    <div class="lnx-top">
-      <div>
-        <div class="cu-crumb">Maintenance &rsaquo; Loan Account Maintenance &rsaquo; Loan Application Report</div>
-        <h1 class="cu-page-title">Loan Application Report</h1>
-      </div>
-    </div>
-    <section class="lnx-card lnx-rep__card">
-      <div class="lnx-card__body lnx-grid">
-        <div class="cu-field lnx-s6">
-          <label>Loan Application No:</label>
-          <input type="text" class="cu-input cu-mono" id="loanAppNo" name="loanAppNo" formControlName="loanAppNo" />
+  <div class="rpt cu-page">
+    <div class="rpt-top">
+      <div class="rpt-tl">
+        <span class="rpt-ki rpt-ki--options"></span>
+        <div>
+          <div class="rpt-crumb">Maintenance &rsaquo; Loan Account Maintenance &rsaquo; Loan Application Report</div>
+          <h1 class="rpt-title">Loan Application Report</h1>
         </div>
       </div>
-      <div class="lnx-bar">
-        <span class="lnx-sp"></span>
-        <button type="button" class="cu-btn cu-btn--primary" (click)="changeLoanAppNo()">
-          Preview/Print
-        </button>
+    </div>
+
+    <div class="rpt-cols">
+      <div class="rpt-stack">
+        <form [formGroup]="LoanApplicationReportForm" class="rpt-card">
+          <div class="rpt-card__head">
+            <b>Report parameters</b>
+          </div>
+          <div class="rpt-card__body">
+            <div class="rpt-grid">
+              <div class="rpt-f rpt-s6">
+                <label>Loan Application No:</label>
+                <input #svAppNo type="text" class="rpt-in rpt-mono" id="loanAppNo" name="loanAppNo" formControlName="loanAppNo" />
+              </div>
+            </div>
+          </div>
+
+          <div class="rpt-actions">
+            <span class="rpt-hint">Preview/Print — report opens in a new tab, as today</span>
+            <span class="rpt-sp"></span>
+            <div class="rpt-bgp">
+              <button type="button" class="rpt-btn rpt-btn--primary" (click)="changeLoanAppNo()">Preview/Print</button>
+            </div>
+          </div>
+        </form>
       </div>
-    </section>
-  </form>
+
+      <aside class="rpt-sum" aria-hidden="true">
+        <div class="rpt-sum__h">
+          <small>Selected parameters</small>
+          <b>Loan Application Report</b>
+          <div class="rpt-sum__per rpt-mono">{{ svAppNo.value || '—' }}</div>
+          <div class="rpt-sum__per2">Loan Application No:</div>
+        </div>
+        <div class="rpt-sum__f">Change a box on the left and this list follows it.</div>
+      </aside>
+    </div>
+  </div>
 </app-accounting-wrapper>

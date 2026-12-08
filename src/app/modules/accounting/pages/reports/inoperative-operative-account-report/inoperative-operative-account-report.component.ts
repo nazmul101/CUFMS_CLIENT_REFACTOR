@@ -32,7 +32,7 @@ import { InoperativeOperativeReportPageLoadModel } from '../../../models/inopera
 @Component({
     selector: 'app-inoperative-operative-account-report',
     templateUrl: './inoperative-operative-account-report.component.html',
-    styleUrls: ['./inoperative-operative-account-report.component.css'],
+    styleUrls: ['./inoperative-operative-account-report.component.css', '../_report-page.css'],
     changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })

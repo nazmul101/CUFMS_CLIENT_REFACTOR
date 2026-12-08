@@ -20,7 +20,7 @@ import { IdDescription } from 'src/app/interfaces/id-description';
 @Component({
     selector: 'app-loan-receivable-amount-report',
     templateUrl: './loan-receivable-amount-report.component.html',
-    styleUrls: ['./loan-receivable-amount-report.component.css'],
+    styleUrls: ['./loan-receivable-amount-report.component.css', '../_report-page.css'],
     changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })

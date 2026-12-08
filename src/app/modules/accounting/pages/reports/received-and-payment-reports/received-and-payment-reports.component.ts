@@ -41,7 +41,7 @@ import { Router } from '@angular/router';
 @Component({
     selector: 'app-received-and-payment-reports',
     templateUrl: './received-and-payment-reports.component.html',
-    styleUrls: ['./received-and-payment-reports.component.css'],
+    styleUrls: ['./received-and-payment-reports.component.css', '../_report-page.css'],
     changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })

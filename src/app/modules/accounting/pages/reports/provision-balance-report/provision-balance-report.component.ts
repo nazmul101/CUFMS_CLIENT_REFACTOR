@@ -22,7 +22,7 @@ import { MemberDetailsCode } from 'src/app/interfaces/loan-info-report';
 @Component({
     selector: 'app-provision-balance-report',
     templateUrl: './provision-balance-report.component.html',
-    styleUrls: ['./provision-balance-report.component.css'],
+    styleUrls: ['./provision-balance-report.component.css', '../_report-page.css'],
     changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })

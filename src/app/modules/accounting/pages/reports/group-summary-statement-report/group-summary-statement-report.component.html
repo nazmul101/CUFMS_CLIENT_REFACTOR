@@ -1,120 +1,131 @@
 <app-main-wrapper [module]="module">
-  <div style="display: flex; gap: 20px;">
-    <form [formGroup]="GroupSummaryStatementForm" class="mx-auto border col-md-7">
-      <p class="bg-dark title">Group Summary Statement Report</p>
+  <div class="rpt cu-page">
+    <div class="rpt-top">
+      <div class="rpt-tl">
+        <span class="rpt-ki rpt-ki--member"></span>
+        <div>
+          <div class="rpt-crumb">{{ module == '3' ? 'Booth' : 'CS Reports › Periodical Reports' }} › Group Summary Statement</div>
+          <h1 class="rpt-title">Group Summary Statement Report</h1>
+        </div>
+      </div>
+    </div>
 
-      @if (showOldAc) {
-        <div class="form-group row">
-          <label class="col-md-3 col-form-label">A/C Type:</label>
-          <div class="col-md-8 d-flex">
-            <input
-              type="text"
-              class="form-control col-md-4 mr-2"
-              id="AccType"
-              formControlName="AccType"
-              name="AccType"
-              (change)="onAccTypeChange($event)"
-              (keydown)="onEnterAccTypeHandler($event)"
-              onfocus="this.select()"
-              />
-              <select
-                class="form-control"
-                (input)="onAccTypeChange($event)"
-                formControlName="AccTypeCode"
-                >
-                <option value="0">-Select-</option>
-                @for (item of accTypeData; track item) {
-                  <option [value]="item.Id">
-                    {{ item.Description }}
-                  </option>
-                }
-              </select>
-            </div>
+    <div class="rpt-cols">
+      <div class="rpt-stack">
+        <form [formGroup]="GroupSummaryStatementForm" class="rpt-card">
+          <div class="rpt-card__head">
+            <b>Report parameters</b><small class="rpt-enter">Enter moves to the next box</small>
           </div>
-        }
-
-        @if (showOldAc) {
-          <div class="form-group row">
-            <label class="col-md-3 col-form-label">Old A/c No:</label>
-            <div class="col-md-3">
-              <input
-                type="text"
-                class="form-control"
-                id="OldAcNo"
-                formControlName="OldAcNo"
-                name="OldAcNo"
-                (change)="onChangeOldAcNo($event)"
-                (keydown)="onEnterOldAcNoHandler($event)"
-                />
-              </div>
-            </div>
-          }
-
-          <div class="form-group row">
-            <label class="col-md-3 col-form-label"
-              >Member No :<span class="text-danger">*</span></label
-              >
-
-              <div class="col-md-3">
-                <input
-                  (change)="onChangeMemNo($event)"
-                  type="text"
-                  class="form-control"
-                  id="MemNo"
-                  formControlName="MemNo"
-                  name="MemNo"
-                  />
-                </div>
-
-                <div class="col-md-6">
-                  <input
-                    type="text"
-                    formControlName="MemName"
-                    class="form-control"
-                    disabled="true"
+          <div class="rpt-card__body">
+            <div class="rpt-grid">
+              @if (showOldAc) {
+                <div class="rpt-sh">Account</div>
+              }
+              @if (showOldAc) {
+                <div class="rpt-f rpt-s7">
+                  <label>A/C Type:</label>
+                  <div class="rpt-cl">
+                    <input
+                      type="text"
+                      class="rpt-in rpt-mono"
+                      id="AccType"
+                      formControlName="AccType"
+                      name="AccType"
+                      (change)="onAccTypeChange($event)"
+                      (keydown)="onEnterAccTypeHandler($event)"
+                      onfocus="this.select()"
                     />
-                  </div>
-                </div>
-
-                <div class="form-group row">
-                  <label class="col-md-3 col-form-label">Account Status :</label>
-                  <div class="col-md-3">
-                    <select class="form-control pt-0" formControlName="AccStatus">
-                      @for (item of inputHelpData.grpSummaryAccountTypeList; track item) {
-                        <option
-                          [value]="item.Id"
-                          >
-                          {{ item.Description }}
-                        </option>
+                    <select class="rpt-in" (input)="onAccTypeChange($event)" formControlName="AccTypeCode">
+                      <option value="0">-Select-</option>
+                      @for (item of accTypeData; track item) {
+                        <option [value]="item.Id">{{ item.Description }}</option>
                       }
                     </select>
                   </div>
                 </div>
-
-                <div class="buttons">
-                  <button
-                    type="button"
-                    class="btn btn-info ml-2"
-                    (click)="getReportToken('CRV')"
-                    >
-                    Preview
-                  </button>
-                  <button
-                    type="button"
-                    class="btn btn-success ml-2"
-                    (click)="getReportToken('PDF')"
-                    >
-                    Print
-                  </button>
-                </div>
-              </form>
-
-              @if (imageUrl) {
-                <div class="">
-                  <div style="margin-right: 30px;">
-                    <img height="360" width="290" src="{{ imageUrl }}" />
-                  </div>
+              }
+              @if (showOldAc) {
+                <div class="rpt-f rpt-s5">
+                  <label>Old A/c No:</label>
+                  <input
+                    type="text"
+                    class="rpt-in rpt-mono"
+                    id="OldAcNo"
+                    formControlName="OldAcNo"
+                    name="OldAcNo"
+                    (change)="onChangeOldAcNo($event)"
+                    (keydown)="onEnterOldAcNoHandler($event)"
+                  />
                 </div>
               }
+
+              <div class="rpt-sh">Member</div>
+              <div class="rpt-f rpt-s3">
+                <label>Member No :<span class="text-danger">*</span></label>
+                <input
+                  #svMemNo
+                  (change)="onChangeMemNo($event)"
+                  type="text"
+                  class="rpt-in rpt-mono"
+                  id="MemNo"
+                  formControlName="MemNo"
+                  name="MemNo"
+                />
+              </div>
+              <div class="rpt-s9 rpt-who">
+                <input type="text" formControlName="MemName" class="rpt-in" disabled="true" />
+              </div>
+              <div class="rpt-f rpt-s4 rpt-row">
+                <label>Account Status :</label>
+                <select #svAccStatus class="rpt-in" formControlName="AccStatus">
+                  @for (item of inputHelpData.grpSummaryAccountTypeList; track item) {
+                    <option [value]="item.Id">{{ item.Description }}</option>
+                  }
+                </select>
+              </div>
             </div>
-          </app-main-wrapper>
+          </div>
+
+          <div class="rpt-actions">
+            <span class="rpt-hint">Preview / Print — report opens in a new tab, as today</span>
+            <span class="rpt-sp"></span>
+            <div class="rpt-bgp">
+              <button type="button" class="rpt-btn rpt-btn--preview" (click)="getReportToken('CRV')">Preview</button>
+              <button type="button" class="rpt-btn rpt-btn--print" (click)="getReportToken('PDF')">Print</button>
+            </div>
+          </div>
+        </form>
+      </div>
+
+      <div class="rpt-stack">
+        <aside class="rpt-sum" aria-hidden="true">
+          <div class="rpt-sum__h">
+            <small>Selected parameters</small>
+            <b>{{ GroupSummaryStatementForm.get('MemName')?.value || 'Group Summary Statement Report' }}</b>
+            <div class="rpt-sum__per2 rpt-mono">Member No. {{ svMemNo.value || '—' }}</div>
+          </div>
+          @if (showOldAc) {
+            <div class="rpt-sum__r">
+              <span>A/C Type</span>
+              <b>{{ GroupSummaryStatementForm.value.AccType }}</b>
+            </div>
+            <div class="rpt-sum__r">
+              <span>Old A/c No</span>
+              <b class="rpt-mono">{{ GroupSummaryStatementForm.value.OldAcNo || '—' }}</b>
+            </div>
+          }
+          <div class="rpt-sum__r">
+            <span>Account Status</span>
+            <b><span class="rpt-pl rpt-pl--b">{{ svAccStatus.selectedOptions[0]?.text }}</span></b>
+          </div>
+          <div class="rpt-sum__f">Change a box on the left and this list follows it.</div>
+        </aside>
+        @if (imageUrl) {
+          <section class="rpt-tc">
+            <img height="360" width="290" src="{{ imageUrl }}" style="display: block; max-width: 100%; height: auto; margin: 0 auto" />
+          </section>
+        }
+      </div>
+    </div>
+  </div>
+</app-main-wrapper>

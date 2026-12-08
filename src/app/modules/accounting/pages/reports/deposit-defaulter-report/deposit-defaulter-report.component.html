@@ -1,339 +1,306 @@
 <app-main-wrapper [module]="module">
-  <form [formGroup]="DepositDefaultForm" class="mx-auto border col-md-10 pb-2">
-    <p class="bg-dark title">Deposit Defaulter Report</p>
-
-    <div class="form-group row">
-      <div class="col-md-1 col-form-label"></div>
-      <label class="col-md-3 col-form-label">Account Type</label>
-      <div class="col-md-2">
-        <input
-          appOnlyNumber
-          type="text"
-          class="form-control"
-          id="AccNameInput"
-          formControlName="AccNameInput"
-          name="AccNameInput"
-          (focusout)="AccInput()"
-          />
-        </div>
-        <div class="col-md-4">
-          <select
-            class="form-control pt-0"
-            formControlName="AccountDdl"
-            (change)="onChangeAccType($event)"
-            >
-            <option value="0">-Select-</option>
-            @for (item of pageLoadModel.AllAccountDropdown; track item) {
-              <option
-                [value]="item.Id"
-                >
-                {{ item.Description }}
-              </option>
-            }
-          </select>
+  <div class="rpt cu-page">
+    <div class="rpt-top">
+      <div class="rpt-tl">
+        <span class="rpt-ki rpt-ki--screen"></span>
+        <div>
+          <div class="rpt-crumb">{{ module == '3' ? 'Booth' : 'CS Reports › Deposit A/cs Reports' }} › Deposit Defaulter Report</div>
+          <h1 class="rpt-title">Deposit Defaulter Report</h1>
         </div>
       </div>
+    </div>
 
-      <div class="form-group row">
-        <div class="col-md-1 col-form-label">
-          <input
-            class="form-check-input ml-1 checkbox"
-            style="margin: 0.8rem"
-            type="checkbox"
-            id="CollectorChb"
-            value="0"
-            formControlName="CollectorChb"
-            (change)="CollectorChbChange()"
-            />
+    <div class="rpt-cols">
+      <div class="rpt-stack">
+        <form [formGroup]="DepositDefaultForm" class="rpt-card">
+          <div class="rpt-card__head">
+            <b>Report parameters</b><small class="rpt-enter">View shows the list below · Preview / Print open the report</small>
           </div>
-          <label class="col-md-3 col-form-label" for="CollectorChb" >All Collector Code </label>
-          <div class="col-md-2">
-            <input
-              type="text"
-              class="form-control"
-              id="CollectorCodeInput"
-              formControlName="CollectorCodeInput"
-              name="CollectorCodeInput"
-              (focusout)="CollectorCodeChange()"
-              [attr.disabled]="DepositDefaultForm.value.CollectorChb ? '' : null"
-              />
-            </div>
-            <div class="col-md-4">
-              <select
-                class="form-control pt-0"
-                formControlName="CollectorCodeDdl"
-                (change)="CollectorCodeDDLChange()"
-                >
-                <option value="0">-Select-</option>
-                @for (item of pageLoadModel.AllCollectorDropdown; track item) {
-                  <option
-                    [value]="item.Id"
-                    >
-                    {{ item.Description }}
-                  </option>
-                }
-              </select>
-            </div>
-          </div>
-
-          <div class="form-group row">
-            <div class="col-md-1 col-form-label">
-              <input
-                class="form-check-input ml-1 checkbox"
-                style="margin: 0.8rem"
-                type="checkbox"
-                id="GroupChb"
-                value="0"
-                formControlName="GroupChb"
-                (change)="GroupDDlChb()"
-                />
+          <div class="rpt-card__body">
+            <div class="rpt-grid">
+              <div class="rpt-f rpt-s8">
+                <label>Account Type</label>
+                <div class="rpt-cl">
+                  <input
+                    #svAccCode
+                    appOnlyNumber
+                    type="text"
+                    class="rpt-in rpt-mono"
+                    id="AccNameInput"
+                    formControlName="AccNameInput"
+                    name="AccNameInput"
+                    (focusout)="AccInput()"
+                  />
+                  <select #svAcc class="rpt-in" formControlName="AccountDdl" (change)="onChangeAccType($event)">
+                    <option value="0">-Select-</option>
+                    @for (item of pageLoadModel.AllAccountDropdown; track item) {
+                      <option [value]="item.Id">{{ item.Description }}</option>
+                    }
+                  </select>
+                </div>
               </div>
-              <label class="col-md-3 col-form-label" for="GroupChb" >All Group No</label>
-              <div class="col-md-2">
+            </div>
+
+            <div class="rpt-fl rpt-fl--1">
+              <div class="rpt-fr">
+                <div class="rpt-ck">
+                  <input
+                    type="checkbox"
+                    id="CollectorChb"
+                    value="0"
+                    formControlName="CollectorChb"
+                    (change)="CollectorChbChange()"
+                  />
+                  <label for="CollectorChb">All Collector Code </label>
+                </div>
                 <input
+                  #svCollectorCode
+                  type="text"
+                  class="rpt-in rpt-mono"
+                  id="CollectorCodeInput"
+                  formControlName="CollectorCodeInput"
+                  name="CollectorCodeInput"
+                  (focusout)="CollectorCodeChange()"
+                  [attr.disabled]="DepositDefaultForm.value.CollectorChb ? '' : null"
+                />
+                <select #svCollector class="rpt-in" formControlName="CollectorCodeDdl" (change)="CollectorCodeDDLChange()">
+                  <option value="0">-Select-</option>
+                  @for (item of pageLoadModel.AllCollectorDropdown; track item) {
+                    <option [value]="item.Id">{{ item.Description }}</option>
+                  }
+                </select>
+              </div>
+              <div class="rpt-fr">
+                <div class="rpt-ck">
+                  <input type="checkbox" id="GroupChb" value="0" formControlName="GroupChb" (change)="GroupDDlChb()" />
+                  <label for="GroupChb">All Group No</label>
+                </div>
+                <input
+                  #svGroupCode
                   appOnlyNumber
                   type="text"
-                  class="form-control"
+                  class="rpt-in rpt-mono"
                   id="GroupTypeInput"
                   formControlName="GroupNameInput"
                   name="GroupNameInput"
                   (focusout)="GroupInputChange()"
                   [attr.disabled]="DepositDefaultForm.value.GroupChb ? '' : null"
-                  />
+                />
+                <select #svGroup class="rpt-in" formControlName="AllGroupDdl" (change)="GroupDDLOptChange()">
+                  <option value="0">-Select-</option>
+                  @for (item of pageLoadModel.AllGroupDropdown; track item) {
+                    <option [value]="item.Id">{{ item.Description }}</option>
+                  }
+                </select>
+              </div>
+            </div>
+
+            <div class="rpt-grid">
+              <div class="rpt-f rpt-s4">
+                <label>Month of</label>
+                <select #svMonth class="rpt-in" formControlName="MonthDdl">
+                  <option value="0">-Select-</option>
+                  @for (item of pageLoadModel.AllMonthDropdown; track item) {
+                    <option [value]="item.Id">{{ item.Description }}</option>
+                  }
+                </select>
+              </div>
+              <div class="rpt-f rpt-s3">
+                <select #svYear class="rpt-in" formControlName="YearDdl">
+                  <option value="0">-Select-</option>
+                  @for (item of pageLoadModel.AllYearDropdown; track item) {
+                    <option [value]="item.Id">{{ item.Description }}</option>
+                  }
+                </select>
+              </div>
+            </div>
+
+            <div class="rpt-rg">
+              <span class="rpt-rg__t">Period</span>
+              <div class="rpt-inline">
+                <div class="rpt-seg rpt-seg--inline">
+                  <div class="rpt-seg__o">
+                    <input checked type="radio" value="0" name="LoanInfoRb" id="LoanInfoRb0" formControlName="LoanInfoRb" />
+                    <label for="LoanInfoRb0">Input Defaulter No. of Period </label>
+                  </div>
                 </div>
-                <div class="col-md-4">
-                  <select
-                    class="form-control pt-0"
-                    formControlName="AllGroupDdl"
-                    (change)="GroupDDLOptChange()"
-                    >
-                    <option value="0">-Select-</option>
-                    @for (item of pageLoadModel.AllGroupDropdown; track item) {
-                      <option
-                        [value]="item.Id"
-                        >
-                        {{ item.Description }}
-                      </option>
-                    }
-                  </select>
+                <input
+                  #svFrom
+                  type="text"
+                  class="rpt-in rpt-num rpt-in--xs"
+                  id="DefaulterInputFrom"
+                  formControlName="DefaulterInputFrom"
+                  name="DefaulterInputFrom"
+                />
+                <label>To </label>
+                <input
+                  #svTo
+                  type="text"
+                  class="rpt-in rpt-num rpt-in--xs"
+                  id="DefaulterInputTo"
+                  formControlName="DefaulterInputTo"
+                  name="DefaulterInputTo"
+                />
+                <div class="rpt-seg rpt-seg--inline">
+                  <div class="rpt-seg__o">
+                    <input checked type="radio" value="1" name="LoanInfoRb" id="LoanInfoRb1" formControlName="LoanInfoRb" />
+                    <label for="LoanInfoRb1">All Period </label>
+                  </div>
                 </div>
               </div>
+            </div>
+          </div>
 
-              <div class="form-group row">
-                <div class="col-md-1 col-form-label"></div>
-                <label class="col-md-3 col-form-label">Month of</label>
-                <div class="col-md-2">
-                  <select class="form-control pt-0" formControlName="MonthDdl">
-                    <option value="0">-Select-</option>
-                    @for (item of pageLoadModel.AllMonthDropdown; track item) {
-                      <option
-                        [value]="item.Id"
-                        >
-                        {{ item.Description }}
-                      </option>
-                    }
-                  </select>
-                </div>
-                <div class="col-md-4">
-                  <select class="form-control" formControlName="YearDdl">
-                    <option value="0">-Select-</option>
-                    @for (item of pageLoadModel.AllYearDropdown; track item) {
-                      <option
-                        [value]="item.Id"
-                        >
-                        {{ item.Description }}
-                      </option>
-                    }
-                  </select>
-                </div>
+          <div class="rpt-actions">
+            <span class="rpt-hint">Preview / Print — report opens in a new tab, as today</span>
+            <span class="rpt-sp"></span>
+            <div class="rpt-btns">
+              <button type="button" class="rpt-btn rpt-btn--view" id="btn1" (click)="ShowGrid()">View</button>
+              <div class="rpt-bgp">
+                <button type="button" class="rpt-btn rpt-btn--preview" (click)="getReportToken('CRV')">Preview</button>
+                <button type="button" class="rpt-btn rpt-btn--print" (click)="getReportToken('PDF')">Print</button>
               </div>
+            </div>
+          </div>
+        </form>
+      </div>
 
-              <div class="form-group row">
-                <div class="col-md-1">
-                  <input
-                    checked
-                    type="radio"
-                    value="0"
-                    name="LoanInfoRb"
-                    id="LoanInfoRb0"
-                    formControlName="LoanInfoRb"
-                    />
-                  </div>
+      <aside class="rpt-sum" aria-hidden="true">
+        <div class="rpt-sum__h">
+          <small>Selected parameters</small>
+          <b>Deposit Defaulter Report</b>
+          <div class="rpt-sum__per">{{ svMonth.selectedOptions[0]?.text }} {{ svYear.selectedOptions[0]?.text }}</div>
+          <div class="rpt-sum__per2">
+            Month of ·
+            {{ DepositDefaultForm.value.LoanInfoRb == '1' ? 'All Period' : 'defaulted ' + (svFrom.value || '…') + ' to ' + (svTo.value || '…') + ' periods' }}
+          </div>
+        </div>
+        <div class="rpt-sum__r">
+          <span>Account Type</span>
+          <b><span class="rpt-pl rpt-pl--b">{{ svAccCode.value }} · {{ svAcc.selectedOptions[0]?.text }}</span></b>
+        </div>
+        <div class="rpt-sum__r">
+          <span>Collector Code</span>
+          <b>@if (DepositDefaultForm.value.CollectorChb) { <span class="rpt-pl">All</span> } @else { <span class="rpt-pl rpt-pl--b">{{ svCollectorCode.value }} · {{ svCollector.selectedOptions[0]?.text }}</span> }</b>
+        </div>
+        <div class="rpt-sum__r">
+          <span>Group No</span>
+          <b>@if (DepositDefaultForm.value.GroupChb) { <span class="rpt-pl">All</span> } @else { <span class="rpt-pl rpt-pl--b">{{ svGroupCode.value }} · {{ svGroup.selectedOptions[0]?.text }}</span> }</b>
+        </div>
+        <div class="rpt-sum__r">
+          <span>Period</span>
+          <b><span class="rpt-pl rpt-pl--b">{{ DepositDefaultForm.value.LoanInfoRb == '1' ? 'All Period' : (svFrom.value || '…') + ' To ' + (svTo.value || '…') }}</span></b>
+        </div>
+        @if (showGrid1) {
+          <div class="rpt-sum__r">
+            <span>After View</span>
+            <b><span class="rpt-pl rpt-pl--r">{{ Grid1DataList.length }} accounts</span></b>
+          </div>
+        }
+        <div class="rpt-sum__f">The count comes from the list View already loads; nothing extra is asked of the server.</div>
+      </aside>
+    </div>
 
-                  <label class="col-md-3 col-form-label" for="LoanInfoRb0"
-                    >Input Defaulter No. of Period
-                  </label>
-                  <div class="col-md-2">
-                    <input
-                      type="text"
-                      class="form-control"
-                      id="DefaulterInputFrom"
-                      formControlName="DefaulterInputFrom"
-                      name="DefaulterInputFrom"
-                      />
-                    </div>
-                    <label class="col-md-2 col-form-label">To </label>
-                    <div class="col-md-2">
-                      <input
-                        type="text"
-                        class="form-control"
-                        id="DefaulterInputTo"
-                        formControlName="DefaulterInputTo"
-                        name="DefaulterInputTo"
-                        />
-                      </div>
-                    </div>
-                    <div class="form-group row">
-                      <div class="col-md-1">
-                        <input
-                          checked
-                          type="radio"
-                          value="1"
-                          name="LoanInfoRb"
-                          id="LoanInfoRb1"
-                          formControlName="LoanInfoRb"
-                          />
-                        </div>
+    <!-- Grid Table 1 region start    -->
+    @if (Grid1DataList.length != 0 && showGrid1) {
+      <section class="rpt-tc">
+        <div class="rpt-tc__head">
+          <b>Defaulters</b><small>Detail opens the pop-up</small>
+        </div>
+        <div class="rpt-scroll">
+          <table id="Data" class="rpt-table">
+            <tr>
+              <th>Action</th>
+              <th>Mem No.</th>
+              <th>AccNo</th>
+              <th>Name</th>
+              <th class="rpt-r">Due No.</th>
+              <th class="rpt-r">Due Deposit</th>
+              <th class="rpt-r">Deposit Amt.</th>
+              <th class="rpt-r">Period</th>
+              <th class="rpt-r">Ledger Bal.</th>
+            </tr>
+            @for (item of Grid1DataList; track item) {
+              <tr>
+                <td>
+                  <button class="rpt-btn rpt-btn--sm" (click)="ShowGrid2(item)" data-toggle="modal" data-target="#exampleModal">Detail</button>
+                </td>
+                <td class="rpt-mono">{{ item.MemNumber }}</td>
+                <td class="rpt-mono">{{ item.AccNo }}</td>
+                <td>{{ item.MemName }}</td>
+                <td class="rpt-num rpt-bad">{{ item.DueNoDeposit }}</td>
+                <td class="rpt-num">{{ item.DueDepositAmt }}</td>
+                <td class="rpt-num">{{ item.AccMonthlyDeposit }}</td>
+                <td class="rpt-num">{{ item.AccPeriod }}</td>
+                <td class="rpt-num">{{ item.AccBalance }}</td>
+              </tr>
+            }
+          </table>
+        </div>
+      </section>
+    }
+    <!-- Grid Table 1 region end-->
 
-                        <label class="col-md-3 col-form-label" for="LoanInfoRb1" >All Period </label>
-                      </div>
-
-                      <div class="buttons">
-                        <button type="button" class="btn btn-primary" id="btn1" (click)="ShowGrid()">
-                          View
-                        </button>
-                        <button type="button" class="btn btn-info ml-2" (click)="getReportToken('CRV')">
-                          Preview
-                        </button>
-                        <button type="button" class="btn btn-success ml-2" (click)="getReportToken('PDF')">
-                          Print
-                        </button>
-                      </div>
-                    </form>
-
-                    <!-- Grid Table 1 region start    -->
-                    @if (Grid1DataList.length != 0 && showGrid1) {
-                      <div
-                        class="mx-auto mt-1 mt-5 col-md-10 set-height"
-                        >
-                        <table id="Data">
-                          <tr>
-                            <th>Action</th>
-                            <th>Mem No.</th>
-                            <th>AccNo</th>
-                            <th>Name</th>
-                            <th>Due No.</th>
-                            <th>Due Deposit</th>
-                            <th>Deposit Amt.</th>
-                            <th>Period</th>
-                            <th>Ledger Bal.</th>
-                          </tr>
-                          @for (item of Grid1DataList; track item) {
-                            <tr>
-                              <td>
-                                <button
-                                  (click)="ShowGrid2(item)"
-                                  data-toggle="modal"
-                                  data-target="#exampleModal"
-                                  >
-                                  Detail
-                                </button>
-                              </td>
-                              <td class="text-center">{{ item.MemNumber }}</td>
-                              <td class="text-left">{{ item.AccNo }}</td>
-                              <td class="text-left">{{ item.MemName }}</td>
-                              <td class="text-left">{{ item.DueNoDeposit }}</td>
-                              <td class="text-left">{{ item.DueDepositAmt }}</td>
-                              <td class="text-left">{{ item.AccMonthlyDeposit }}</td>
-                              <td class="text-left">{{ item.AccPeriod }}</td>
-                              <td class="text-left">{{ item.AccBalance }}</td>
-                            </tr>
-                          }
-                        </table>
-                      </div>
-                    }
-                    <!-- Grid Table 1 region end-->
-
-                    <!-- Button trigger modal -->
-                    <!-- <button type="button" class="btn btn-primary" data-toggle="modal" data-target="#exampleModal">
-                    Launch demo modal
-                  </button> -->
-
-                  <!-- Modal -->
-                  <div
-                    class="modal fade"
-                    id="exampleModal"
-                    tabindex="-1"
-                    aria-labelledby="exampleModalLabel"
-                    aria-hidden="true"
-                    >
-                    <div class="modal-dialog modal-xl">
-                      <div class="modal-content">
-                        <div class="modal-header">
-                          <h5 class="modal-title" id="exampleModalLabel">
-                            Detail Deposit Defaulter
-                          </h5>
-                          <button
-                            type="button"
-                            class="close"
-                            data-dismiss="modal"
-                            aria-label="Close"
-                            >
-                            <span aria-hidden="true">&times;</span>
-                          </button>
-                        </div>
-                        <div class="modal-body">
-                          <div>
-                            <div class="form-group row">
-                              <label class="col-md-2 col-form-label">Account Title:</label>
-                              <label class="col-md-2 col-form-label">{{ accountType }}</label>
-                              <label class="col-md-2 col-form-label">{{ accountDesc }}</label>
-                            </div>
-                            <div class="form-group row">
-                              <label class="col-md-2 col-form-label">Account No:</label>
-                              <label class="col-md-2 col-form-label">{{ accountNo }}</label>
-                            </div>
-                            <div class="form-group row">
-                              <label class="col-md-2 col-form-label">Memeber No:</label>
-                              <label class="col-md-2 col-form-label">{{ memberNo }}</label>
-                              <label class="col-md-3 col-form-label">{{ memberName }}</label>
-                            </div>
-                          </div>
-
-                          <!-- Grid Table 2 region start    -->
-                          @if (Grid2DataList.length != 0 && showGrid2) {
-                            <div
-                              class="mx-auto mt-1 mt-5 col-md-12 set-height"
-                              >
-                              <table id="Data">
-                                <tr>
-                                  <th>TrnDate</th>
-                                  <th>Curr.DepositAmt</th>
-                                  <th>PrevDueDeposit</th>
-                                  <th>PayableDeposit</th>
-                                  <th>PayablePenal</th>
-                                  <th>PaidDeposit</th>
-                                  <th>PaidPenal</th>
-                                  <th>CurrDueDeposit</th>
-                                </tr>
-                                @for (item of Grid2DataList; track item) {
-                                  <tr>
-                                    <td class="text-center">{{ item.TrnDate }}</td>
-                                    <td class="text-left">{{ item.CalDepositAmt }}</td>
-                                    <td class="text-left">{{ item.UptoDueDepositAmt }}</td>
-                                    <td class="text-left">{{ item.PayableDepositAmt }}</td>
-                                    <td class="text-left">{{ item.PayablePenalAmt }}</td>
-                                    <td class="text-left">{{ item.PaidDepositAmt }}</td>
-                                    <td class="text-left">{{ item.PaidPenalAmt }}</td>
-                                    <td class="text-left">{{ item.CurrDueDepositAmt }}</td>
-                                  </tr>
-                                }
-                              </table>
-                            </div>
-                          }
-                          <!-- Grid Table 2 region end-->
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                </app-main-wrapper>
+    <!-- Modal -->
+    <div class="modal fade rpt-mdl" id="exampleModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+      <div class="modal-dialog modal-xl">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title" id="exampleModalLabel">Detail Deposit Defaulter</h5>
+            <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+              <span aria-hidden="true">&times;</span>
+            </button>
+          </div>
+          <div class="modal-body">
+            <div class="rpt-mdl-id">
+              <div>
+                <label>Account Title:</label>
+                <label class="rpt-mono">{{ accountType }}</label>
+                <label>{{ accountDesc }}</label>
+              </div>
+              <div>
+                <label>Account No:</label>
+                <label class="rpt-mono">{{ accountNo }}</label>
+              </div>
+              <div>
+                <label>Memeber No:</label>
+                <label class="rpt-mono">{{ memberNo }}</label>
+                <label>{{ memberName }}</label>
+              </div>
+            </div>
+            <!-- Grid Table 2 region start    -->
+            @if (Grid2DataList.length != 0 && showGrid2) {
+              <div class="rpt-scroll">
+                <table id="Data" class="rpt-table">
+                  <tr>
+                    <th>TrnDate</th>
+                    <th class="rpt-r">Curr.DepositAmt</th>
+                    <th class="rpt-r">PrevDueDeposit</th>
+                    <th class="rpt-r">PayableDeposit</th>
+                    <th class="rpt-r">PayablePenal</th>
+                    <th class="rpt-r">PaidDeposit</th>
+                    <th class="rpt-r">PaidPenal</th>
+                    <th class="rpt-r">CurrDueDeposit</th>
+                  </tr>
+                  @for (item of Grid2DataList; track item) {
+                    <tr>
+                      <td class="rpt-mono">{{ item.TrnDate }}</td>
+                      <td class="rpt-num">{{ item.CalDepositAmt }}</td>
+                      <td class="rpt-num">{{ item.UptoDueDepositAmt }}</td>
+                      <td class="rpt-num">{{ item.PayableDepositAmt }}</td>
+                      <td class="rpt-num">{{ item.PayablePenalAmt }}</td>
+                      <td class="rpt-num">{{ item.PaidDepositAmt }}</td>
+                      <td class="rpt-num">{{ item.PaidPenalAmt }}</td>
+                      <td class="rpt-num rpt-bad">{{ item.CurrDueDepositAmt }}</td>
+                    </tr>
+                  }
+                </table>
+              </div>
+            }
+            <!-- Grid Table 2 region end-->
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</app-main-wrapper>

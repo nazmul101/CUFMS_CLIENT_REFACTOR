@@ -1,0 +1,36 @@
+{
+  "fields": [
+    "input[checkbox]: id=IsAllTellerCheckbox fcn=IsAllTeller name=- value=- checked=true readonly=false disabled=false",
+    "label: All - User Id. (for IsAllTellerCheckbox)",
+    "input[text]: id=CodeNumber fcn=TellerCode name=CodeNumber readonly=false disabled=true",
+    "select: id=- fcn=Teller name=- disabled=true opts=true",
+    "input[checkbox]: id=IsAllTrnCheckbox fcn=IsAllTrn name=- value=- checked=true readonly=false disabled=false",
+    "label: All - Trn.Type (for IsAllTrnCheckbox)",
+    "input[text]: id=TrnCodeNumber fcn=TrnCode name=TrnCodeNumber readonly=false disabled=true",
+    "select: id=- fcn=Trn name=- disabled=true opts=true",
+    "label: From date:",
+    "input[text]: id=dateFormat fcn=IssueFromDate name=- readonly=false disabled=false",
+    "label: To date:",
+    "input[text]: id=dateFormat fcn=IssueToDate name=- readonly=false disabled=false",
+    "input[radio]: id=rbConsolidated0 fcn=rbConsolidated name=rbConsolidated value=0 checked=true readonly=false disabled=false",
+    "label: Consolidated (for rbConsolidated0)",
+    "input[radio]: id=rbConsolidated1 fcn=rbConsolidated name=rbConsolidated value=1 checked=false readonly=false disabled=false",
+    "label: DateWise (for rbConsolidated1)",
+    "button: Preview id=- fcn=- name=- disabled=false",
+    "button: Print id=- fcn=- name=- disabled=false",
+    "button: About id=- fcn=- name=- disabled=false"
+  ],
+  "enter": [
+    "start: IsAllTeller#IsAllTellerCheckbox",
+    "IsAllTeller#IsAllTellerCheckbox",
+    "IsAllTeller#IsAllTellerCheckbox"
+  ],
+  "enterMap": [
+    "IsAllTeller#IsAllTellerCheckbox -> IsAllTeller#IsAllTellerCheckbox",
+    "IsAllTrn#IsAllTrnCheckbox -> IsAllTrn#IsAllTrnCheckbox",
+    "IssueFromDate#dateFormat -> body:",
+    "IssueToDate#dateFormat -> body:",
+    "rbConsolidated#rbConsolidated0 -> rbConsolidated#rbConsolidated0",
+    "rbConsolidated#rbConsolidated1 -> rbConsolidated#rbConsolidated1"
+  ]
+}

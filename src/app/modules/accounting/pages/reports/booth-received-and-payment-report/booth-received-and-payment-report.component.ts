@@ -31,7 +31,7 @@ import {
 @Component({
     selector: 'app-booth-received-and-payment-report',
     templateUrl: './booth-received-and-payment-report.component.html',
-    styleUrls: ['./booth-received-and-payment-report.component.css'],
+    styleUrls: ['./booth-received-and-payment-report.component.css', '../_report-page.css'],
     changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })

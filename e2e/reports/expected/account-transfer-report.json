@@ -1,0 +1,25 @@
+{
+  "fields": [
+    "input[checkbox]: id=IsAllAccTypeCheckbox fcn=IsAllAccType name=- value=- checked=true readonly=false disabled=false",
+    "label: All - Account Type (for IsAllAccTypeCheckbox)",
+    "input[text]: id=CodeNumber fcn=AccTypeCode name=CodeNumber readonly=false disabled=true",
+    "select: id=- fcn=AccType name=- disabled=true opts=true",
+    "label: From date:",
+    "input[text]: id=IssueFromDate fcn=IssueFromDate name=- readonly=false disabled=false",
+    "label: To date:",
+    "input[text]: id=dateFormat fcn=IssueToDate name=- readonly=false disabled=false",
+    "button: Preview id=- fcn=- name=- disabled=false",
+    "button: Print id=- fcn=- name=- disabled=false",
+    "button: About id=- fcn=- name=- disabled=false"
+  ],
+  "enter": [
+    "start: IsAllAccType#IsAllAccTypeCheckbox",
+    "IsAllAccType#IsAllAccTypeCheckbox",
+    "IsAllAccType#IsAllAccTypeCheckbox"
+  ],
+  "enterMap": [
+    "IsAllAccType#IsAllAccTypeCheckbox -> IsAllAccType#IsAllAccTypeCheckbox",
+    "IssueFromDate -> body:",
+    "IssueToDate#dateFormat -> body:"
+  ]
+}

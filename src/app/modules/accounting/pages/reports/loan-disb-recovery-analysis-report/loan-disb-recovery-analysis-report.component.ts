@@ -39,7 +39,7 @@ import { IdDescription } from 'src/app/interfaces/id-description';
 @Component({
     selector: 'app-loan-disb-recovery-analysis-report',
     templateUrl: './loan-disb-recovery-analysis-report.component.html',
-    styleUrls: ['./loan-disb-recovery-analysis-report.component.css'],
+    styleUrls: ['./loan-disb-recovery-analysis-report.component.css', '../_report-page.css'],
     changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })

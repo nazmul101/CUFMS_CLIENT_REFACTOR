@@ -25,7 +25,7 @@ import { GLAccountStatementPageLoadModel } from '../../../models/gl-account-stat
 @Component({
     selector: 'app-gl-account-statement-reports',
     templateUrl: './gl-account-statement-reports.component.html',
-    styleUrls: ['./gl-account-statement-reports.component.css'],
+    styleUrls: ['./gl-account-statement-reports.component.css', '../_report-page.css'],
     changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })

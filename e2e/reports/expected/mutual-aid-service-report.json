@@ -1,0 +1,23 @@
+{
+  "fields": [
+    "input[radio]: id=AccountServiceRb0 fcn=AccountServiceRb name=AccountServiceRb value=0 checked=true readonly=false disabled=false",
+    "label: Deposit Account (for AccountServiceRb0)",
+    "input[radio]: id=AccountServiceRb1 fcn=AccountServiceRb name=AccountServiceRb value=1 checked=false readonly=false disabled=false",
+    "label: Loan Account (for AccountServiceRb1)",
+    "label: As On Date",
+    "input[text]: id=dateFormat fcn=IssueFromDate name=- readonly=false disabled=false",
+    "button: Preview id=- fcn=- name=- disabled=false",
+    "button: Print id=- fcn=- name=- disabled=false",
+    "button: About id=- fcn=- name=- disabled=false"
+  ],
+  "enter": [
+    "start: AccountServiceRb#AccountServiceRb0",
+    "AccountServiceRb#AccountServiceRb0",
+    "AccountServiceRb#AccountServiceRb0"
+  ],
+  "enterMap": [
+    "AccountServiceRb#AccountServiceRb0 -> AccountServiceRb#AccountServiceRb0",
+    "AccountServiceRb#AccountServiceRb1 -> AccountServiceRb#AccountServiceRb1",
+    "IssueFromDate#dateFormat -> body:"
+  ]
+}

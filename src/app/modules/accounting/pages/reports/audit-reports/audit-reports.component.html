@@ -1,346 +1,355 @@
 <app-accounting-wrapper>
-  <form [formGroup]="AuditReportsForm" class="mx-auto border col-md-8 pb-2">
-    <p class="bg-dark title">Audit Information Reports</p>
-    <div class="form-group row">
-      <label class="col-md-4 col-form-label">From date:</label>
-      <div class="col-md-3">
-        <input
-          id="dateFormat"
-          type="text"
-          class="form-control"
-          bsDatepicker
-          formControlName="IssueFromDate"
-          [bsConfig]="{ dateInputFormat: 'DD/MM/YYYY' }"
-          autocomplete="off"
-          (ngModelChange)="applicationDateChange()"
-          />
+  <div class="rpt cu-page">
+    <div class="rpt-top">
+      <div class="rpt-tl">
+        <span class="rpt-ki rpt-ki--filter"></span>
+        <div>
+          <div class="rpt-crumb">CS Reports › Audit Reports › Audit Reports</div>
+          <h1 class="rpt-title">Audit Information Reports</h1>
         </div>
-        <label class="col-md-2 col-form-label">To date:</label>
-        <div class="col-md-3">
-          <input
-            id="dateFormat"
-            type="text"
-            class="form-control"
-            bsDatepicker
-            formControlName="IssueToDate"
-            [bsConfig]="{ dateInputFormat: 'DD/MM/YYYY' }"
-            autocomplete="off"
-            (ngModelChange)="applicationDateChange2()"
-            />
+      </div>
+    </div>
+
+    <div class="rpt-cols">
+      <div class="rpt-stack">
+        <form [formGroup]="AuditReportsForm" class="rpt-card">
+          <div class="rpt-card__head">
+            <b>Report parameters</b><small class="rpt-enter">Tick "All …" or untick to pick one · Enter moves on</small>
           </div>
-        </div>
-
-        <div class="form-group row">
-          <div class="col-md-1">
-            <input
-              type="radio"
-              class="form-check-input position-static ml-1 checkbox"
-              value="1"
-              name="rbReportName1"
-              id="rbReportName1"
-              formControlName="rbReportName1"
-              (ngModelChange)="RadioButtonValue($event)"
-              />
-            </div>
-            <label class="col-md-2 col-form-label" for="rbReportName1" >All Audit Reports</label>
-
-            <div class="col-md-1">
-              <input
-                type="radio"
-                class="form-check-input position-static ml-1 checkbox"
-                value="2"
-                id="rbReportName2"
-                name="rbReportName1"
-                formControlName="rbReportName1"
-                (ngModelChange)="RadioButtonValue($event)"
+          <div class="rpt-card__body">
+            <div class="rpt-grid">
+              <div class="rpt-sh">Period</div>
+              <div class="rpt-f rpt-s3">
+                <label>From date:</label>
+                <input
+                  #svFromDate
+                  id="dateFormat"
+                  type="text"
+                  class="rpt-in"
+                  bsDatepicker
+                  formControlName="IssueFromDate"
+                  [bsConfig]="{ dateInputFormat: 'DD/MM/YYYY' }"
+                  autocomplete="off"
+                  (ngModelChange)="applicationDateChange()"
                 />
               </div>
-              <label class="col-md-2 col-form-label" for="rbReportName2" >CS Audit Reports</label>
-
-              <div class="col-md-1">
+              <div class="rpt-f rpt-s3">
+                <label>To date:</label>
                 <input
-                  type="radio"
-                  class="form-check-input position-static ml-1 checkbox"
-                  value="3"
-                  id="rbReportName3"
-                  name="rbReportName1"
-                  formControlName="rbReportName1"
-                  (ngModelChange)="RadioButtonValue($event)"
-                  />
-                </div>
-                <label class="col-md-2 col-form-label" for="rbReportName3" >GL Audit Reports</label>
+                  #svToDate
+                  id="dateFormat"
+                  type="text"
+                  class="rpt-in"
+                  bsDatepicker
+                  formControlName="IssueToDate"
+                  [bsConfig]="{ dateInputFormat: 'DD/MM/YYYY' }"
+                  autocomplete="off"
+                  (ngModelChange)="applicationDateChange2()"
+                />
+              </div>
+            </div>
 
-                <div class="col-md-1">
+            <div class="rpt-rg">
+              <span class="rpt-rg__t">Report</span>
+              <div class="rpt-seg">
+                <div class="rpt-seg__o">
                   <input
                     type="radio"
-                    class="form-check-input position-static ml-1 checkbox"
+                    value="1"
+                    name="rbReportName1"
+                    id="rbReportName1"
+                    formControlName="rbReportName1"
+                    (ngModelChange)="RadioButtonValue($event)"
+                  />
+                  <label for="rbReportName1">All Audit Reports</label>
+                </div>
+                <div class="rpt-seg__o">
+                  <input
+                    type="radio"
+                    value="2"
+                    id="rbReportName2"
+                    name="rbReportName1"
+                    formControlName="rbReportName1"
+                    (ngModelChange)="RadioButtonValue($event)"
+                  />
+                  <label for="rbReportName2">CS Audit Reports</label>
+                </div>
+                <div class="rpt-seg__o">
+                  <input
+                    type="radio"
+                    value="3"
+                    id="rbReportName3"
+                    name="rbReportName1"
+                    formControlName="rbReportName1"
+                    (ngModelChange)="RadioButtonValue($event)"
+                  />
+                  <label for="rbReportName3">GL Audit Reports</label>
+                </div>
+                <div class="rpt-seg__o">
+                  <input
+                    type="radio"
                     value="4"
                     id="rbReportName4"
                     name="rbReportName1"
                     formControlName="rbReportName1"
                     (ngModelChange)="RadioButtonValue($event)"
-                    />
-                  </div>
-                  <label class="col-md-2 col-form-label" for="rbReportName4" >HK Audit Reports</label>
+                  />
+                  <label for="rbReportName4">HK Audit Reports</label>
                 </div>
+              </div>
+            </div>
 
-                <div class="form-group row">
+            @if (AllInfo || AllMember || AllAccountInfo || OtherInfo) {
+              <div class="rpt-rg">
+                <span class="rpt-rg__t">Information</span>
+                <div class="rpt-seg">
                   @if (AllInfo) {
-                    <div class="col-md-1">
+                    <div class="rpt-seg__o">
                       <input
                         type="radio"
-                        class="form-check-input position-static ml-1 checkbox"
                         value="1"
                         id="csAuditReportrbReportName1"
                         name="rbReportName2"
                         formControlName="rbReportName2"
                         (ngModelChange)="RadioButtonValue2($event)"
-                        />
-                      </div>
+                      />
+                      <label for="csAuditReportrbReportName1">All Informations</label>
+                    </div>
+                  }
+                  @if (AllMember) {
+                    <div class="rpt-seg__o">
+                      <input
+                        type="radio"
+                        value="2"
+                        id="csAuditReportrbReportName2"
+                        name="rbReportName2"
+                        formControlName="rbReportName2"
+                        (ngModelChange)="RadioButtonValue2($event)"
+                      />
+                      <label for="csAuditReportrbReportName2">Member Informations</label>
+                    </div>
+                  }
+                  @if (AllAccountInfo) {
+                    <div class="rpt-seg__o">
+                      <input
+                        type="radio"
+                        value="3"
+                        id="csAuditReportrbReportName3"
+                        name="rbReportName2"
+                        formControlName="rbReportName2"
+                        (ngModelChange)="RadioButtonValue2($event)"
+                      />
+                      <label for="csAuditReportrbReportName3">Account Informations</label>
+                    </div>
+                  }
+                  @if (OtherInfo) {
+                    <div class="rpt-seg__o">
+                      <input
+                        type="radio"
+                        value="4"
+                        id="csAuditReportrbReportName4"
+                        name="rbReportName2"
+                        formControlName="rbReportName2"
+                        (ngModelChange)="RadioButtonValue2($event)"
+                      />
+                      <label for="csAuditReportrbReportName4">Others Informations</label>
+                    </div>
+                  }
+                </div>
+              </div>
+            }
+
+            @if (AllUserShowHide || AllFieldShowHide || AllMemberShowHide || AllAccShowHide) {
+              <div class="rpt-sh">Filters</div>
+            }
+            <div class="rpt-fl rpt-fl--1">
+              @if (AllUserShowHide) {
+                <div class="rpt-fr">
+                  <div class="rpt-ck">
+                    <input
+                      type="checkbox"
+                      id="IsAllUser"
+                      [(ngModel)]="chbIsAllUserTypeStatus"
+                      (ngModelChange)="checkIsAllUserTypeValue($event)"
+                      value="0"
+                      formControlName="IsAllUser"
+                    />
+                    <label for="IsAllUser"> All User Id</label>
+                  </div>
+                  <input
+                    appOnlyNumber
+                    type="text"
+                    class="rpt-in rpt-mono"
+                    id="AllUserTypeCode"
+                    formControlName="AllUserTypeCode"
+                    name="AllUserTypeCode"
+                    (change)="UserCodeInputField()"
+                    [attr.disabled]="AuditReportsForm.value.IsAllUser ? '' : null"
+                  />
+                  <select
+                    disabled="IsAllUserTypeDisabled"
+                    class="rpt-in"
+                    formControlName="AllUserTypeDDL"
+                    (change)="UserCodeDropDown()"
+                  >
+                    <option value="0">-Select-</option>
+                    @for (item of GetInputHelpData.AllUserIdDropdown; track item) {
+                      <option [value]="item.Id">{{ item.Description }}</option>
                     }
-                    @if (AllInfo) {
-                      <label class="col-md-2 col-form-label" for="csAuditReportrbReportName1"
-                        >All Informations</label
-                        >
+                  </select>
+                </div>
+              }
+              @if (AllFieldShowHide) {
+                <div class="rpt-fr">
+                  <div class="rpt-ck">
+                    <input
+                      type="checkbox"
+                      id="IsAllFieldTypeChb"
+                      [(ngModel)]="chbIsAllFieldTypeStatus"
+                      (ngModelChange)="checkIsAllFieldTypeValue($event)"
+                      value="0"
+                      formControlName="IsAllFieldTypeChb"
+                    />
+                    <label for="IsAllFieldTypeChb">All Fields</label>
+                  </div>
+                  <div class="rpt-fr__wide">
+                    <select
+                      class="rpt-in"
+                      formControlName="FieldTypeDDL"
+                      disabled="IsAllFieldTypeDisabled"
+                      (change)="FieldDropDown()"
+                    >
+                      <option value="0">-Select-</option>
+                      @for (item of GetInputHelpData.AllFieldsDropdown; track item) {
+                        <option [value]="item.Id">{{ item.Description }}</option>
+                      }
+                    </select>
+                  </div>
+                </div>
+              }
+              @if (AllMemberShowHide) {
+                <div class="rpt-fr">
+                  <div class="rpt-ck">
+                    <input
+                      type="checkbox"
+                      id="IsAllMemberTypeChb"
+                      [(ngModel)]="chbIsAllMemberTypeStatus"
+                      (ngModelChange)="checkIsAllMemberTypeValue($event)"
+                      value="0"
+                      formControlName="IsAllMemberTypeChb"
+                    />
+                    <label for="IsAllMemberTypeChb">All Members</label>
+                  </div>
+                  <input
+                    type="text"
+                    class="rpt-in rpt-mono"
+                    id="AccTypeCode"
+                    formControlName="AllMemberCode"
+                    name="AllMemberCode"
+                    [attr.disabled]="AuditReportsForm.value.IsAllMemberTypeChb ? '' : null"
+                  />
+                  <select
+                    class="rpt-in"
+                    formControlName="AllMemberTypeDDL"
+                    disabled="IsAllMemberTypeDisabled"
+                    (change)="AllMemberDropDownList()"
+                  >
+                    <option value="0">-Select-</option>
+                    @for (item of GetInputHelpData.AllMemberDropdown; track item) {
+                      <option [value]="item.Id">{{ item.Description }}</option>
                     }
+                  </select>
+                </div>
+              }
+              @if (AllAccShowHide) {
+                <div class="rpt-fr">
+                  <div class="rpt-ck">
+                    <input
+                      type="checkbox"
+                      id="IsAllAccTypeCheckbox"
+                      [(ngModel)]="chbIsAllAccTypeStatus"
+                      (ngModelChange)="checkIsAllAccTypeValue($event)"
+                      value="0"
+                      formControlName="IsAllAccTypeChb"
+                    />
+                    <label for="IsAllAccTypeCheckbox">All Account Type</label>
+                  </div>
+                  <input
+                    type="text"
+                    class="rpt-in rpt-mono"
+                    id="AccTypeCode"
+                    formControlName="AccTypeCode"
+                    name="AccTypeCode"
+                    [attr.disabled]="AuditReportsForm.value.IsAllAccTypeChb ? '' : null"
+                  />
+                  <select
+                    class="rpt-in"
+                    formControlName="AccType"
+                    disabled="IsAllAccTypeDisabled"
+                    (change)="AllAccDropDownList()"
+                  >
+                    <option value="0">-Select-</option>
+                    @for (item of GetInputHelpData.AllAccTypeDropdown; track item) {
+                      <option [value]="item.Id">{{ item.Description }}</option>
+                    }
+                  </select>
+                </div>
+              }
+            </div>
+          </div>
 
-                    @if (AllMember) {
-                      <div class="col-md-1">
-                        <input
-                          type="radio"
-                          class="form-check-input position-static ml-1 checkbox"
-                          value="2"
-                          id="csAuditReportrbReportName2"
-                          name="rbReportName2"
-                          formControlName="rbReportName2"
-                          (ngModelChange)="RadioButtonValue2($event)"
-                          />
-                        </div>
-                      }
-                      @if (AllMember) {
-                        <label class="col-md-2 col-form-label" for="csAuditReportrbReportName2"
-                          >Member Informations</label
-                          >
-                      }
+          <div class="rpt-actions">
+            <span class="rpt-hint">Preview / Print — report opens in a new tab, as today</span>
+            <span class="rpt-sp"></span>
+            <div class="rpt-bgp">
+              <button type="button" class="rpt-btn rpt-btn--preview" (click)="getReportToken('CRV')">Preview</button>
+              <button type="button" class="rpt-btn rpt-btn--print" (click)="getReportToken('PDF')">Print</button>
+            </div>
+          </div>
+        </form>
+      </div>
 
-                      @if (AllAccountInfo) {
-                        <div class="col-md-1">
-                          <input
-                            type="radio"
-                            class="form-check-input position-static ml-1 checkbox"
-                            value="3"
-                            id="csAuditReportrbReportName3"
-                            name="rbReportName2"
-                            formControlName="rbReportName2"
-                            (ngModelChange)="RadioButtonValue2($event)"
-                            />
-                          </div>
-                        }
-                        @if (AllAccountInfo) {
-                          <label class="col-md-2 col-form-label" for="csAuditReportrbReportName3"
-                            >Account Informations</label
-                            >
-                        }
-
-                        @if (OtherInfo) {
-                          <div class="col-md-1">
-                            <input
-                              type="radio"
-                              class="form-check-input position-static ml-1 checkbox"
-                              value="4"
-                              id="csAuditReportrbReportName4"
-                              name="rbReportName2"
-                              formControlName="rbReportName2"
-                              (ngModelChange)="RadioButtonValue2($event)"
-                              />
-                            </div>
-                          }
-                          @if (OtherInfo) {
-                            <label class="col-md-2 col-form-label" for="csAuditReportrbReportName4"
-                              >Others Informations</label
-                              >
-                          }
-                        </div>
-
-                        @if (AllUserShowHide) {
-                          <div class="form-group row">
-                            <div class="col-md-1">
-                              <input
-                                class="form-check-input ml-1 checkbox"
-                                style="margin: 0.8rem"
-                                type="checkbox"
-                                id="IsAllUser"
-                                [(ngModel)]="chbIsAllUserTypeStatus"
-                                (ngModelChange)="checkIsAllUserTypeValue($event)"
-                                value="0"
-                                formControlName="IsAllUser"
-                                />
-                              </div>
-                              <label class="col-md-3 col-form-label" for="IsAllUser" > All User Id</label>
-                              <div class="col-md-3">
-                                <input
-                                  appOnlyNumber
-                                  type="text"
-                                  class="form-control"
-                                  id="AllUserTypeCode"
-                                  formControlName="AllUserTypeCode"
-                                  name="AllUserTypeCode"
-                                  (change)="UserCodeInputField()"
-                                  [attr.disabled]="AuditReportsForm.value.IsAllUser ? '' : null"
-                                  />
-                                </div>
-                                <div class="col-md-5">
-                                  <select
-                                    disabled="IsAllUserTypeDisabled"
-                                    class="form-control pt-0"
-                                    formControlName="AllUserTypeDDL"
-                                    (change)="UserCodeDropDown()"
-                                    >
-                                    <option value="0">-Select-</option>
-                                    @for (item of GetInputHelpData.AllUserIdDropdown; track item) {
-                                      <option
-                                        [value]="item.Id"
-                                        >
-                                        {{ item.Description }}
-                                      </option>
-                                    }
-                                  </select>
-                                </div>
-                              </div>
-                            }
-
-                            @if (AllFieldShowHide) {
-                              <div class="form-group row">
-                                <div class="col-md-1">
-                                  <input
-                                    class="form-check-input ml-1 checkbox"
-                                    style="margin: 0.8rem"
-                                    type="checkbox"
-                                    id="IsAllFieldTypeChb"
-                                    [(ngModel)]="chbIsAllFieldTypeStatus"
-                                    (ngModelChange)="checkIsAllFieldTypeValue($event)"
-                                    value="0"
-                                    formControlName="IsAllFieldTypeChb"
-                                    />
-                                  </div>
-                                  <label class="col-md-3 col-form-label" for="IsAllFieldTypeChb" >All Fields</label>
-                                  <div class="col-md-5">
-                                    <select
-                                      class="form-control"
-                                      formControlName="FieldTypeDDL"
-                                      disabled="IsAllFieldTypeDisabled"
-                                      (change)="FieldDropDown()"
-                                      >
-                                      <option value="0">-Select-</option>
-                                      @for (item of GetInputHelpData.AllFieldsDropdown; track item) {
-                                        <option
-                                          [value]="item.Id"
-                                          >
-                                          {{ item.Description }}
-                                        </option>
-                                      }
-                                    </select>
-                                  </div>
-                                </div>
-                              }
-
-                              @if (AllMemberShowHide) {
-                                <div class="form-group row">
-                                  <div class="col-md-1">
-                                    <input
-                                      class="form-check-input ml-1 checkbox"
-                                      style="margin: 0.8rem"
-                                      type="checkbox"
-                                      id="IsAllMemberTypeChb"
-                                      [(ngModel)]="chbIsAllMemberTypeStatus"
-                                      (ngModelChange)="checkIsAllMemberTypeValue($event)"
-                                      value="0"
-                                      formControlName="IsAllMemberTypeChb"
-                                      />
-                                    </div>
-                                    <label class="col-md-3 col-form-label" for="IsAllMemberTypeChb" >All Members</label>
-                                    <div class="col-md-3">
-                                      <input
-                                        type="text"
-                                        class="form-control"
-                                        id="AccTypeCode"
-                                        formControlName="AllMemberCode"
-                                        name="AllMemberCode"
-                                        [attr.disabled]="AuditReportsForm.value.IsAllMemberTypeChb ? '' : null"
-                                        />
-                                      </div>
-                                      <div class="col-md-5">
-                                        <select
-                                          class="form-control pt-0"
-                                          formControlName="AllMemberTypeDDL"
-                                          disabled="IsAllMemberTypeDisabled"
-                                          (change)="AllMemberDropDownList()"
-                                          >
-                                          <option value="0">-Select-</option>
-                                          @for (item of GetInputHelpData.AllMemberDropdown; track item) {
-                                            <option
-                                              [value]="item.Id"
-                                              >
-                                              {{ item.Description }}
-                                            </option>
-                                          }
-                                        </select>
-                                      </div>
-                                    </div>
-                                  }
-
-                                  @if (AllAccShowHide) {
-                                    <div class="form-group row">
-                                      <div class="col-md-1">
-                                        <input
-                                          class="form-check-input ml-1 checkbox"
-                                          style="margin: 0.8rem"
-                                          type="checkbox"
-                                          id="IsAllAccTypeCheckbox"
-                                          [(ngModel)]="chbIsAllAccTypeStatus"
-                                          (ngModelChange)="checkIsAllAccTypeValue($event)"
-                                          value="0"
-                                          formControlName="IsAllAccTypeChb"
-                                          />
-                                        </div>
-                                        <label class="col-md-3 col-form-label" for="IsAllAccTypeCheckbox" >All Account Type</label>
-                                        <div class="col-md-3">
-                                          <input
-                                            type="text"
-                                            class="form-control"
-                                            id="AccTypeCode"
-                                            formControlName="AccTypeCode"
-                                            name="AccTypeCode"
-                                            [attr.disabled]="AuditReportsForm.value.IsAllAccTypeChb ? '' : null"
-                                            />
-                                          </div>
-                                          <div class="col-md-5">
-                                            <select
-                                              class="form-control"
-                                              formControlName="AccType"
-                                              disabled="IsAllAccTypeDisabled"
-                                              (change)="AllAccDropDownList()"
-                                              >
-                                              <option value="0">-Select-</option>
-                                              @for (item of GetInputHelpData.AllAccTypeDropdown; track item) {
-                                                <option
-                                                  [value]="item.Id"
-                                                  >
-                                                  {{ item.Description }}
-                                                </option>
-                                              }
-                                            </select>
-                                          </div>
-                                        </div>
-                                      }
-
-                                      <div class="buttons">
-                                        <button type="button" class="btn btn-info ml-2" (click)="getReportToken('CRV')">
-                                          Preview
-                                        </button>
-                                        <button type="button" class="btn btn-success ml-2" (click)="getReportToken('PDF')">
-                                          Print
-                                        </button>
-                                      </div>
-                                    </form>
-                                  </app-accounting-wrapper>
+      <aside class="rpt-sum" aria-hidden="true">
+        <div class="rpt-sum__h">
+          <small>Selected parameters</small>
+          <b>Audit Information Reports</b>
+          <div class="rpt-sum__per">{{ svFromDate.value }} <i>→</i> {{ svToDate.value }}</div>
+          <div class="rpt-sum__per2">
+            {{ AuditReportsForm.value.rbReportName1 == 2 ? 'CS Audit Reports' : AuditReportsForm.value.rbReportName1 == 3 ? 'GL Audit Reports' : AuditReportsForm.value.rbReportName1 == 4 ? 'HK Audit Reports' : 'All Audit Reports' }}
+          </div>
+        </div>
+        @if (AllInfo || AllMember || AllAccountInfo || OtherInfo) {
+          <div class="rpt-sum__r">
+            <span>Information</span>
+            <b><span class="rpt-pl rpt-pl--b">{{ AuditReportsForm.value.rbReportName2 == 2 ? 'Member Informations' : AuditReportsForm.value.rbReportName2 == 3 ? 'Account Informations' : AuditReportsForm.value.rbReportName2 == 4 ? 'Others Informations' : 'All Informations' }}</span></b>
+          </div>
+        }
+        @if (AllUserShowHide) {
+          <div class="rpt-sum__r">
+            <span>User Id</span>
+            <b>@if (AuditReportsForm.value.IsAllUser) { <span class="rpt-pl">All</span> } @else { <span class="rpt-pl rpt-pl--b">{{ AuditReportsForm.get('AllUserTypeCode')?.value || AuditReportsForm.get('AllUserTypeDDL')?.value }}</span> }</b>
+          </div>
+        }
+        @if (AllFieldShowHide) {
+          <div class="rpt-sum__r">
+            <span>Fields</span>
+            <b>@if (AuditReportsForm.value.IsAllFieldTypeChb) { <span class="rpt-pl">All</span> } @else { <span class="rpt-pl rpt-pl--b">{{ AuditReportsForm.get('FieldTypeDDL')?.value }}</span> }</b>
+          </div>
+        }
+        @if (AllMemberShowHide) {
+          <div class="rpt-sum__r">
+            <span>Members</span>
+            <b>@if (AuditReportsForm.value.IsAllMemberTypeChb) { <span class="rpt-pl">All</span> } @else { <span class="rpt-pl rpt-pl--b">{{ AuditReportsForm.get('AllMemberCode')?.value || AuditReportsForm.get('AllMemberTypeDDL')?.value }}</span> }</b>
+          </div>
+        }
+        @if (AllAccShowHide) {
+          <div class="rpt-sum__r">
+            <span>Account Type</span>
+            <b>@if (AuditReportsForm.value.IsAllAccTypeChb) { <span class="rpt-pl">All</span> } @else { <span class="rpt-pl rpt-pl--b">{{ AuditReportsForm.get('AccTypeCode')?.value || AuditReportsForm.get('AccType')?.value }}</span> }</b>
+          </div>
+        }
+        <div class="rpt-sum__f">Rows that are not "All" are shown in blue, so a forgotten filter is easy to see before printing.</div>
+      </aside>
+    </div>
+  </div>
+</app-accounting-wrapper>

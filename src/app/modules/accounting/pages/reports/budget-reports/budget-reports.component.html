@@ -1,83 +1,77 @@
 <app-accounting-wrapper>
-  <form [formGroup]="GLBudgetReportForm" class="mx-auto border col-md-7">
-    <p class="mt-1 bg-dark title">GL Budget Report</p>
-
-    <div class="form-group row">
-      <label class="col-md-3 col-form-label">As On Month Of : </label>
-      <div class="col-md-3">
-        <select class="form-control pt-0" formControlName="MonthControl">
-          <option value="0">-Select-</option>
-          @for (item of GetInputHelpData.AllMonthDropDown; track item) {
-            <option
-              [value]="item.Id"
-              >
-              {{ item.Description }}
-            </option>
-          }
-        </select>
-      </div>
-      <span class="col-md-1"></span>
-      <label class="col-md-2 col-form-label">Year : </label>
-      <div class="col-md-3">
-        <input
-          id="dateFormat"
-          type="text"
-          class="form-control"
-          formControlName="YearControl"
-          />
+  <div class="rpt cu-page">
+    <div class="rpt-top">
+      <div class="rpt-tl">
+        <span class="rpt-ki rpt-ki--options"></span>
+        <div>
+          <div class="rpt-crumb">Accounting Reports › Periodical Reports › Budget Reports</div>
+          <h1 class="rpt-title">GL Budget Report</h1>
         </div>
       </div>
+    </div>
 
-      <div col-md-12 class="gap"></div>
-      <p class="mt-1 bg-dark title">Reports Name Option</p>
+    <div class="rpt-cols">
+      <div class="rpt-stack">
+        <form [formGroup]="GLBudgetReportForm" class="rpt-card">
+          <div class="rpt-card__head">
+            <b>Report parameters</b><small class="rpt-enter">Enter moves to the next box</small>
+          </div>
+          <div class="rpt-card__body">
+            <div class="rpt-grid">
+              <div class="rpt-f rpt-s4">
+                <label>As On Month Of : </label>
+                <select #svMonth class="rpt-in" formControlName="MonthControl">
+                  <option value="0">-Select-</option>
+                  @for (item of GetInputHelpData.AllMonthDropDown; track item) {
+                    <option [value]="item.Id">{{ item.Description }}</option>
+                  }
+                </select>
+              </div>
+              <div class="rpt-f rpt-s3">
+                <label>Year : </label>
+                <input #svYear id="dateFormat" type="text" class="rpt-in rpt-mono" formControlName="YearControl" />
+              </div>
+            </div>
 
-      <div class="form-group row">
-        <div class="col-md-12">
-          <input
-            type="radio"
-            class="form-check-input position-static ml-1 checkbox"
-            value="1"
-            id="rbReportName1"
-            name="rbReportName"
-            formControlName="rbReportName"
-            />
-            <label class="col-md-8 col-form-label" for="rbReportName1"
-              >Assets and Liabilities</label
-              >
+            <div class="rpt-rg">
+              <span class="rpt-rg__t">Reports Name Option</span>
+              <div class="rpt-seg rpt-seg--inline">
+                <div class="rpt-seg__o">
+                  <input type="radio" value="1" id="rbReportName1" name="rbReportName" formControlName="rbReportName" />
+                  <label for="rbReportName1">Assets and Liabilities</label>
+                </div>
+                <div class="rpt-seg__o">
+                  <input type="radio" value="2" id="rbReportName2" name="rbReportName" formControlName="rbReportName" />
+                  <label for="rbReportName2">IncomeAssets and Expenditure</label>
+                </div>
+              </div>
             </div>
           </div>
 
-          <div class="form-group row">
-            <div class="col-md-12">
-              <input
-                type="radio"
-                class="form-check-input position-static ml-1 checkbox"
-                value="2"
-                id="rbReportName2"
-                name="rbReportName"
-                formControlName="rbReportName"
-                />
-                <label class="col-md-8 col-form-label" for="rbReportName2"
-                  >IncomeAssets and Expenditure</label
-                  >
-                </div>
-              </div>
+          <div class="rpt-actions">
+            <span class="rpt-hint">Preview / Print — report opens in a new tab, as today</span>
+            <span class="rpt-sp"></span>
+            <div class="rpt-bgp">
+              <button type="button" class="rpt-btn rpt-btn--preview" (click)="getReportToken('CRV')">Preview</button>
+              <button type="button" class="rpt-btn rpt-btn--print" (click)="getReportToken('PDF')">Print</button>
+            </div>
+          </div>
+        </form>
+      </div>
 
-              <div class="buttons">
-                <button
-                  type="button"
-                  class="btn btn-info ml-2"
-                  (click)="getReportToken('CRV')"
-                  >
-                  Preview
-                </button>
-                <button
-                  type="button"
-                  class="btn btn-success ml-2"
-                  (click)="getReportToken('PDF')"
-                  >
-                  Print
-                </button>
-              </div>
-            </form>
-          </app-accounting-wrapper>
+      <aside class="rpt-sum" aria-hidden="true">
+        <div class="rpt-sum__h">
+          <small>Selected parameters</small>
+          <b>GL Budget Report</b>
+          <div class="rpt-sum__per">{{ svMonth.selectedOptions[0]?.text }} {{ svYear.value }}</div>
+          <div class="rpt-sum__per2">As On Month Of · Year</div>
+        </div>
+        <div class="rpt-sum__r">
+          <span>Report</span>
+          <b><span class="rpt-pl rpt-pl--b">{{ GLBudgetReportForm.value.rbReportName == 2 ? 'IncomeAssets and Expenditure' : GLBudgetReportForm.value.rbReportName == 1 ? 'Assets and Liabilities' : '—' }}</span></b>
+        </div>
+        <div class="rpt-sum__f">Change a box on the left and this list follows it.</div>
+      </aside>
+    </div>
+  </div>
+</app-accounting-wrapper>

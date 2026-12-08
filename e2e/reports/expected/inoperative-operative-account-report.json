@@ -1,0 +1,44 @@
+{
+  "fields": [
+    "input[radio]: id=InoperativeRb1 fcn=InoperativeRb name=InoperativeRb value=1 checked=true readonly=false disabled=false",
+    "label: Inoperative A/C (for InoperativeRb1)",
+    "input[radio]: id=InoperativeRb2 fcn=InoperativeRb name=InoperativeRb value=2 checked=false readonly=false disabled=false",
+    "label: Operative A/C (for InoperativeRb2)",
+    "label: Account Type",
+    "input[text]: id=AccNameInput fcn=AccNameInput name=AccNameInput readonly=false disabled=false",
+    "select: id=- fcn=AccountDdl name=- disabled=false opts=true",
+    "input[checkbox]: id=CollectorChb fcn=CollectorChb name=- value=0 checked=true readonly=false disabled=false",
+    "label: All Collector Code (for CollectorChb)",
+    "input[text]: id=CollectorCodeInput fcn=CollectorCodeInput name=CollectorCodeInput readonly=false disabled=true",
+    "select: id=- fcn=CollectorCodeDdl name=- disabled=true opts=true",
+    "input[checkbox]: id=GroupChb fcn=GroupChb name=- value=0 checked=true readonly=false disabled=false",
+    "label: All Group Name (for GroupChb)",
+    "input[text]: id=GroupTypeInput fcn=GroupNameInput name=GroupNameInput readonly=false disabled=true",
+    "select: id=- fcn=AllGroupDdl name=- disabled=true opts=true",
+    "label: From Date",
+    "input[text]: id=dateFormat fcn=IssueFromDate name=- readonly=false disabled=false",
+    "label: Till Date",
+    "input[text]: id=dateFormat fcn=IssueToDate name=- readonly=false disabled=false",
+    "input[checkbox]: id=OldAcWiseChb fcn=OldAcWiseChb name=- value=0 checked=false readonly=false disabled=false",
+    "label: Old A/c No. Wise (for OldAcWiseChb)",
+    "button: Preview id=- fcn=- name=- disabled=false",
+    "button: Print id=- fcn=- name=- disabled=false",
+    "button: About id=- fcn=- name=- disabled=false"
+  ],
+  "enter": [
+    "start: InoperativeRb#InoperativeRb1",
+    "InoperativeRb#InoperativeRb1",
+    "InoperativeRb#InoperativeRb1"
+  ],
+  "enterMap": [
+    "InoperativeRb#InoperativeRb1 -> InoperativeRb#InoperativeRb1",
+    "InoperativeRb#InoperativeRb2 -> InoperativeRb#InoperativeRb2",
+    "AccNameInput -> AccNameInput",
+    "AccountDdl -> AccountDdl",
+    "CollectorChb -> CollectorChb",
+    "GroupChb -> GroupChb",
+    "IssueFromDate#dateFormat -> body:",
+    "IssueToDate#dateFormat -> body:",
+    "OldAcWiseChb -> OldAcWiseChb"
+  ]
+}

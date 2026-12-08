@@ -1,96 +1,96 @@
 <app-accounting-wrapper>
-  <form [formGroup]="StrengthAnalysisForm" class="mx-auto border col-md-7 pb-2">
-    <p class="bg-dark title">Strength Analysis Report</p>
-
-    <div class="form-group row">
-      <label class="col-md-2 col-form-label">Month Of </label>
-      <div class="col-md-3">
-        <select class="form-control pt-0" formControlName="MonthDDL">
-          <option value="0">-Select-</option>
-          @for (item of GetInputHelpData.AllMonthDropdown; track item) {
-            <option
-              [value]="item.Id"
-              >
-              {{ item.Description }}
-            </option>
-          }
-        </select>
-      </div>
-
-      <div class="col-md-2">
-        <select class="form-control pt-0" formControlName="YearDDL">
-          <option value="0">-Select-</option>
-          @for (item of GetInputHelpData.AllYearDropdown; track item) {
-            <option
-              [value]="item.Id"
-              >
-              {{ item.Description }}
-            </option>
-          }
-        </select>
+  <div class="rpt cu-page">
+    <div class="rpt-top">
+      <div class="rpt-tl">
+        <span class="rpt-ki rpt-ki--options"></span>
+        <div>
+          <div class="rpt-crumb">CS Reports › Management Analysis Reports › Strength Analysis Report</div>
+          <h1 class="rpt-title">Strength Analysis Report</h1>
+        </div>
       </div>
     </div>
 
-    <div class="form-group row">
-      <div class="col-md-1">
-        <input
-          type="radio"
-          class="form-check-input position-static ml-1 checkbox"
-          value="1"
-          name="rbReportName"
-          id="rbReportName1"
-          formControlName="rbReportName"
-          (ngModelChange)="RadioButtonValue($event)"
-          />
-        </div>
-        <label class="col-md-3 col-form-label" for="rbReportName1"
-          >Member Analysis Report</label
-          >
-        </div>
-
-        <div class="form-group row">
-          <div class="col-md-1">
-            <input
-              type="radio"
-              class="form-check-input position-static ml-1 checkbox"
-              value="2"
-              id="rbReportName2"
-              name="rbReportName"
-              formControlName="rbReportName"
-              (ngModelChange)="RadioButtonValue($event)"
-              />
-            </div>
-            <label class="col-md-3 col-form-label" for="rbReportName2"
-              >Loan Account Analysis Report</label
-              >
+    <div class="rpt-cols">
+      <div class="rpt-stack">
+        <form [formGroup]="StrengthAnalysisForm" class="rpt-card">
+          <div class="rpt-card__head">
+            <b>Report parameters</b><small class="rpt-enter">Enter moves to the next box</small>
+          </div>
+          <div class="rpt-card__body">
+            <div class="rpt-grid">
+              <div class="rpt-f rpt-s4">
+                <label>Month Of </label>
+                <select #svMonth class="rpt-in" formControlName="MonthDDL">
+                  <option value="0">-Select-</option>
+                  @for (item of GetInputHelpData.AllMonthDropdown; track item) {
+                    <option [value]="item.Id">{{ item.Description }}</option>
+                  }
+                </select>
+              </div>
+              <div class="rpt-f rpt-s3">
+                <select #svYear class="rpt-in" formControlName="YearDDL">
+                  <option value="0">-Select-</option>
+                  @for (item of GetInputHelpData.AllYearDropdown; track item) {
+                    <option [value]="item.Id">{{ item.Description }}</option>
+                  }
+                </select>
+              </div>
             </div>
 
-            <!-- <div class="buttons" class="col-md-12">
-            <button
-              type="button"
-              class="btn btn-success"
-              id="printBtn"
-              (click)="getReportToken()"
-              >
-              Print
-            </button>
-          </div> -->
+            <div class="rpt-rg">
+              <span class="rpt-rg__t">Report</span>
+              <div class="rpt-seg rpt-seg--inline">
+                <div class="rpt-seg__o">
+                  <input
+                    type="radio"
+                    value="1"
+                    name="rbReportName"
+                    id="rbReportName1"
+                    formControlName="rbReportName"
+                    (ngModelChange)="RadioButtonValue($event)"
+                  />
+                  <label for="rbReportName1">Member Analysis Report</label>
+                </div>
+                <div class="rpt-seg__o">
+                  <input
+                    type="radio"
+                    value="2"
+                    id="rbReportName2"
+                    name="rbReportName"
+                    formControlName="rbReportName"
+                    (ngModelChange)="RadioButtonValue($event)"
+                  />
+                  <label for="rbReportName2">Loan Account Analysis Report</label>
+                </div>
+              </div>
+            </div>
+            <!-- <div class="buttons" class="col-md-12"> <button type="button" class="btn btn-success" id="printBtn" (click)="getReportToken()" > Print </button> </div> -->
+          </div>
 
-          <div class="buttons">
-            <button
-              type="button"
-              class="btn btn-info ml-2"
-              (click)="getReportToken('CRV')"
-              >
-              Preview
-            </button>
-            <button
-              type="button"
-              class="btn btn-success ml-2"
-              (click)="getReportToken('PDF')"
-              >
-              Print
-            </button>
+          <div class="rpt-actions">
+            <span class="rpt-hint">Preview / Print — report opens in a new tab, as today</span>
+            <span class="rpt-sp"></span>
+            <div class="rpt-bgp">
+              <button type="button" class="rpt-btn rpt-btn--preview" (click)="getReportToken('CRV')">Preview</button>
+              <button type="button" class="rpt-btn rpt-btn--print" (click)="getReportToken('PDF')">Print</button>
+            </div>
           </div>
         </form>
-      </app-accounting-wrapper>
+      </div>
+
+      <aside class="rpt-sum" aria-hidden="true">
+        <div class="rpt-sum__h">
+          <small>Selected parameters</small>
+          <b>Strength Analysis Report</b>
+          <div class="rpt-sum__per">{{ svMonth.selectedOptions[0]?.text }} {{ svYear.selectedOptions[0]?.text }}</div>
+          <div class="rpt-sum__per2">Month Of</div>
+        </div>
+        <div class="rpt-sum__r">
+          <span>Report</span>
+          <b><span class="rpt-pl rpt-pl--b">{{ StrengthAnalysisForm.value.rbReportName == 2 ? 'Loan Account Analysis Report' : StrengthAnalysisForm.value.rbReportName == 1 ? 'Member Analysis Report' : '—' }}</span></b>
+        </div>
+        <div class="rpt-sum__f">Change a box on the left and this list follows it.</div>
+      </aside>
+    </div>
+  </div>
+</app-accounting-wrapper>

@@ -1,0 +1,22 @@
+{
+  "fields": [
+    "label: Account Type",
+    "select: id=- fcn=AllAccDdl name=- disabled=false opts=true",
+    "label: Group",
+    "input[text]: id=GroupTypeInput fcn=GroupTypeInput name=GroupTypeInput readonly=false disabled=false",
+    "select: id=- fcn=GroupDdl name=- disabled=false opts=true",
+    "button: Preview id=- fcn=- name=- disabled=false",
+    "button: Print id=- fcn=- name=- disabled=false",
+    "button: About id=- fcn=- name=- disabled=false"
+  ],
+  "enter": [
+    "start: AllAccDdl",
+    "AllAccDdl",
+    "AllAccDdl"
+  ],
+  "enterMap": [
+    "AllAccDdl -> AllAccDdl",
+    "GroupTypeInput -> GroupTypeInput",
+    "GroupDdl -> GroupDdl"
+  ]
+}

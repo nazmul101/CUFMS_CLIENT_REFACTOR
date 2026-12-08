@@ -1,0 +1,29 @@
+{
+  "fields": [
+    "label: For Month:",
+    "select: id=- fcn=Month name=- disabled=false opts=true",
+    "label: Year:",
+    "select: id=- fcn=Year name=- disabled=false opts=true",
+    "input[checkbox]: id=CollectorCode fcn=- name=- value=- checked=true readonly=false disabled=false",
+    "label: Collector Code: (for CollectorCode)",
+    "input[text]: id=- fcn=CollectorCode name=- readonly=false disabled=true",
+    "select: id=- fcn=CollectorCode name=- disabled=true opts=true",
+    "input[checkbox]: id=GroupName fcn=- name=- value=- checked=true readonly=false disabled=false",
+    "label: Group Name: (for GroupName)",
+    "input[text]: id=- fcn=GroupName name=- readonly=false disabled=true",
+    "select: id=- fcn=GroupName name=- disabled=true opts=true",
+    "button: Process id=- fcn=- name=- disabled=false",
+    "button: About id=- fcn=- name=- disabled=false"
+  ],
+  "enter": [
+    "start: Month",
+    "Month",
+    "Month"
+  ],
+  "enterMap": [
+    "Month -> Month",
+    "Year -> Year",
+    "CollectorCode -> CollectorCode",
+    "GroupName -> GroupName"
+  ]
+}

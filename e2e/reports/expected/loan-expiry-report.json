@@ -1,0 +1,21 @@
+{
+  "fields": [
+    "label: Expiry Date:",
+    "input[text]: id=dateFormat fcn=ExpiryDate name=- readonly=false disabled=false",
+    "label: Account Type:*",
+    "input[text]: id=CodeNumber fcn=AccTypeCode name=CodeNumber readonly=false disabled=false",
+    "select: id=- fcn=AccType name=- disabled=false opts=true",
+    "button: Preview id=- fcn=- name=- disabled=false",
+    "button: Print id=- fcn=- name=- disabled=false",
+    "button: About id=- fcn=- name=- disabled=false"
+  ],
+  "enter": [
+    "start: ExpiryDate#dateFormat",
+    "body:"
+  ],
+  "enterMap": [
+    "ExpiryDate#dateFormat -> body:",
+    "AccTypeCode#CodeNumber -> AccTypeCode#CodeNumber",
+    "AccType -> AccType"
+  ]
+}

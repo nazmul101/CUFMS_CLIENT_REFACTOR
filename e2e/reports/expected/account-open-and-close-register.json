@@ -1,0 +1,48 @@
+{
+  "fields": [
+    "label: Account Type",
+    "input[text]: id=AccountTypeInput fcn=AccountTypeInput name=AccountTypeInput readonly=false disabled=false",
+    "select: id=- fcn=AllAccDdl name=- disabled=false opts=true",
+    "input[checkbox]: id=CollectorChb fcn=CollectorChb name=- value=0 checked=true readonly=false disabled=false",
+    "label: All Collector Code (for CollectorChb)",
+    "input[text]: id=AllCollectorCodeInput fcn=AllCollectorCodeInput name=AllCollectorCodeInput readonly=false disabled=true",
+    "select: id=- fcn=AllCollectorDdl name=- disabled=true opts=true",
+    "input[checkbox]: id=GroupChb fcn=GroupChb name=- value=0 checked=true readonly=false disabled=false",
+    "label: All Group Code (for GroupChb)",
+    "input[text]: id=AllGroupCodeInput fcn=AllGroupCodeInput name=AllGroupCodeInput readonly=false disabled=true",
+    "select: id=- fcn=AllGroupDdl name=- disabled=true opts=true",
+    "input[checkbox]: id=GenderChb fcn=GenderChb name=- value=0 checked=true readonly=false disabled=false",
+    "label: All Gender (for GenderChb)",
+    "select: id=- fcn=AllGenderDdl name=- disabled=true opts=true",
+    "label: From Date",
+    "input[text]: id=dateFormat fcn=IssueFromDate name=- readonly=false disabled=false",
+    "label: To Date",
+    "input[text]: id=dateFormat fcn=IssueToDate name=- readonly=false disabled=false",
+    "input[checkbox]: id=ByDate fcn=ByDate name=- value=1 checked=false readonly=false disabled=false",
+    "label: By Date (for ByDate)",
+    "input[radio]: id=InfoModeRb0 fcn=InfoModeRb name=InfoModeRb value=0 checked=true readonly=false disabled=false",
+    "label: Open Information (for InfoModeRb0)",
+    "input[radio]: id=InfoModeRb1 fcn=InfoModeRb name=InfoModeRb value=1 checked=false readonly=false disabled=false",
+    "label: Close Information (for InfoModeRb1)",
+    "button: Preview id=- fcn=- name=- disabled=false",
+    "button: Print id=- fcn=- name=- disabled=false",
+    "button: About id=- fcn=- name=- disabled=false"
+  ],
+  "enter": [
+    "start: AccountTypeInput",
+    "AccountTypeInput",
+    "AccountTypeInput"
+  ],
+  "enterMap": [
+    "AccountTypeInput -> AccountTypeInput",
+    "AllAccDdl -> AllAccDdl",
+    "CollectorChb -> CollectorChb",
+    "GroupChb -> GroupChb",
+    "GenderChb -> GenderChb",
+    "IssueFromDate#dateFormat -> body:",
+    "IssueToDate#dateFormat -> body:",
+    "ByDate -> ByDate",
+    "InfoModeRb#InfoModeRb0 -> InfoModeRb#InfoModeRb0",
+    "InfoModeRb#InfoModeRb1 -> InfoModeRb#InfoModeRb1"
+  ]
+}

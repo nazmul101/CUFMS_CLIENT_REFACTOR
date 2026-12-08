@@ -1,397 +1,324 @@
 <app-main-wrapper [module]="module">
-  <form
-    [formGroup]="MemberRegisterReportByAccountForm"
-    class="mx-auto mt-1 mt-5 border col-md-7 main-container"
-    >
-    <p class="mt-1 bg-dark title">Member Register Report by Account</p>
-
-    <div class="form-group row">
-      <div class="col-md-1"></div>
-      <label class="col-md-3 col-form-label">Account Type :</label>
-      <div class="col-md-7">
-        <select class="form-control pt-0" formControlName="AccType">
-          <option value="0">-Select-</option>
-          @for (item of inputHelpData.AccountTypeList; track item) {
-            <option
-              [value]="item.Id"
-              >
-              {{ item.Description }}
-            </option>
-          }
-        </select>
+  <div class="rpt cu-page">
+    <div class="rpt-top">
+      <div class="rpt-tl">
+        <span class="rpt-ki rpt-ki--filter"></span>
+        <div>
+          <div class="rpt-crumb">CS Reports › General Reports › Member Register Report By Account</div>
+          <h1 class="rpt-title">Member Register Report by Account</h1>
+        </div>
       </div>
     </div>
 
-    <div class="form-group row">
-      <div class="col-md-1">
-        <input
-          [(ngModel)]="chbIsAllCollectorStatus"
-          (ngModelChange)="checkIsAllCollectorValue($event)"
-          class="form-check-input ml-1 checkbox"
-          style="margin: 0.8rem"
-          type="checkbox"
-          id="IsAllCollectorCheckbox"
-          formControlName="IsAllCollector"
-          />
-        </div>
-
-        <label class="col-md-3 col-form-label" for="IsAllCollectorCheckbox" >All -- Collector :</label>
-
-        <div class="col-md-7">
-          <select
-          [attr.disabled]="
-            MemberRegisterReportByAccountForm.value.IsAllCollector ? '' : null
-          "
-            class="form-control pt-0"
-            formControlName="Collector"
-            >
-            <option value="0">-Select-</option>
-            @for (item of inputHelpData.CollectorList; track item) {
-              <option
-                [value]="item.Id"
-                >
-                {{ item.Description }}
-              </option>
-            }
-          </select>
-        </div>
-      </div>
-
-      <div class="form-group row">
-        <div class="col-md-1">
-          <input
-            [(ngModel)]="chbIsAllGroupStatus"
-            (ngModelChange)="checkIsAllGroupValue($event)"
-            class="form-check-input ml-1 checkbox"
-            style="margin: 0.8rem"
-            type="checkbox"
-            id="IsAllGroup"
-            formControlName="IsAllGroup"
-            />
+    <div class="rpt-cols">
+      <div class="rpt-stack">
+        <form [formGroup]="MemberRegisterReportByAccountForm" class="rpt-card">
+          <div class="rpt-card__head">
+            <b>Report parameters</b><small class="rpt-enter">Tick "All …" or untick to pick one · Enter moves on</small>
           </div>
-
-          <label class="col-md-3 col-form-label" for="IsAllGroup" >All -- Group :</label>
-          <div class="col-md-7">
-            <select
-          [attr.disabled]="
-            MemberRegisterReportByAccountForm.value.IsAllGroup ? '' : null
-          "
-              class="form-control pt-0"
-              formControlName="Group"
-              >
-              <option value="0">-Select-</option>
-              @for (item of inputHelpData.GroupList; track item) {
-                <option
-                  [value]="item.Id"
-                  >
-                  {{ item.Description }}
-                </option>
-              }
-            </select>
-          </div>
-        </div>
-
-        <div class="form-group row">
-          <div class="col-md-1">
-            <input
-              [(ngModel)]="chbIsAllGenderStatus"
-              (ngModelChange)="checkIsAllGenderValue($event)"
-              class="form-check-input ml-1 checkbox"
-              style="margin: 0.8rem"
-              type="checkbox"
-              id="IsAllGender"
-              formControlName="IsAllGender"
-              />
-            </div>
-
-            <label class="col-md-3 col-form-label" for="IsAllGender" >All -- Gender :</label>
-            <div class="col-md-7">
-              <select
-          [attr.disabled]="
-            MemberRegisterReportByAccountForm.value.IsAllGender ? '' : null
-          "
-                class="form-control pt-0"
-                formControlName="Gender"
-                >
-                <option value="0">-Select-</option>
-                @for (item of inputHelpData.GenderList; track item) {
-                  <option
-                    [value]="item.Id"
-                    >
-                    {{ item.Description }}
-                  </option>
-                }
-              </select>
-            </div>
-          </div>
-
-          <div class="form-group row">
-            <div class="col-md-1">
-              <input
-                [(ngModel)]="chbIsAllReligionStatus"
-                (ngModelChange)="checkIsAllReligionValue($event)"
-                class="form-check-input ml-1 checkbox"
-                style="margin: 0.8rem"
-                type="checkbox"
-                id="IsAllReligion"
-                formControlName="IsAllReligion"
-                />
-              </div>
-
-              <label class="col-md-3 col-form-label" for="IsAllReligion" >All -- Religion :</label>
-              <div class="col-md-7">
-                <select
-          [attr.disabled]="
-            MemberRegisterReportByAccountForm.value.IsAllReligion ? '' : null
-          "
-                  class="form-control pt-0"
-                  formControlName="Religion"
-                  >
+          <div class="rpt-card__body">
+            <div class="rpt-grid">
+              <div class="rpt-f rpt-s8">
+                <label>Account Type :</label>
+                <select #svAccType class="rpt-in" formControlName="AccType">
                   <option value="0">-Select-</option>
-                  @for (item of inputHelpData.ReligionList; track item) {
-                    <option
-                      [value]="item.Id"
-                      >
-                      {{ item.Description }}
-                    </option>
+                  @for (item of inputHelpData.AccountTypeList; track item) {
+                    <option [value]="item.Id">{{ item.Description }}</option>
                   }
                 </select>
               </div>
             </div>
 
-            <div class="form-group row">
-              <div class="col-md-1">
-                <input
-                  [(ngModel)]="chbIsAllBloodGroupStatus"
-                  (ngModelChange)="checkIsAllBloodGroupValue($event)"
-                  class="form-check-input ml-1 checkbox"
-                  style="margin: 0.8rem"
-                  type="checkbox"
-                  id="IsAllBloodGroup"
-                  formControlName="IsAllBloodGroup"
+            <div class="rpt-sh">Filters</div>
+            <div class="rpt-fl">
+              <div class="rpt-fr">
+                <div class="rpt-ck">
+                  <input
+                    [(ngModel)]="chbIsAllCollectorStatus"
+                    (ngModelChange)="checkIsAllCollectorValue($event)"
+                    type="checkbox"
+                    id="IsAllCollectorCheckbox"
+                    formControlName="IsAllCollector"
                   />
+                  <label for="IsAllCollectorCheckbox">All -- Collector :</label>
                 </div>
-
-                <label class="col-md-3 col-form-label" for="IsAllBloodGroup" >All -- Blood Group :</label>
-                <div class="col-md-7">
+                <div class="rpt-fr__wide">
                   <select
-          [attr.disabled]="
-            MemberRegisterReportByAccountForm.value.IsAllBloodGroup ? '' : null
-          "
-                    class="form-control pt-0"
-                    formControlName="BloodGroup"
-                    >
+                    #svCollector
+                    [attr.disabled]="MemberRegisterReportByAccountForm.value.IsAllCollector ? '' : null"
+                    class="rpt-in"
+                    formControlName="Collector"
+                  >
                     <option value="0">-Select-</option>
-                    @for (item of inputHelpData.BloodGroupList; track item) {
-                      <option
-                        [value]="item.Id"
-                        >
-                        {{ item.Description }}
-                      </option>
+                    @for (item of inputHelpData.CollectorList; track item) {
+                      <option [value]="item.Id">{{ item.Description }}</option>
                     }
                   </select>
                 </div>
               </div>
 
-              <div class="form-group row">
-                <div class="col-md-1">
+              <div class="rpt-fr">
+                <div class="rpt-ck">
+                  <input
+                    [(ngModel)]="chbIsAllGroupStatus"
+                    (ngModelChange)="checkIsAllGroupValue($event)"
+                    type="checkbox"
+                    id="IsAllGroup"
+                    formControlName="IsAllGroup"
+                  />
+                  <label for="IsAllGroup">All -- Group :</label>
+                </div>
+                <div class="rpt-fr__wide">
+                  <select
+                    #svGroup
+                    [attr.disabled]="MemberRegisterReportByAccountForm.value.IsAllGroup ? '' : null"
+                    class="rpt-in"
+                    formControlName="Group"
+                  >
+                    <option value="0">-Select-</option>
+                    @for (item of inputHelpData.GroupList; track item) {
+                      <option [value]="item.Id">{{ item.Description }}</option>
+                    }
+                  </select>
+                </div>
+              </div>
+
+              <div class="rpt-fr">
+                <div class="rpt-ck">
+                  <input
+                    [(ngModel)]="chbIsAllGenderStatus"
+                    (ngModelChange)="checkIsAllGenderValue($event)"
+                    type="checkbox"
+                    id="IsAllGender"
+                    formControlName="IsAllGender"
+                  />
+                  <label for="IsAllGender">All -- Gender :</label>
+                </div>
+                <div class="rpt-fr__wide">
+                  <select
+                    #svGender
+                    [attr.disabled]="MemberRegisterReportByAccountForm.value.IsAllGender ? '' : null"
+                    class="rpt-in"
+                    formControlName="Gender"
+                  >
+                    <option value="0">-Select-</option>
+                    @for (item of inputHelpData.GenderList; track item) {
+                      <option [value]="item.Id">{{ item.Description }}</option>
+                    }
+                  </select>
+                </div>
+              </div>
+
+              <div class="rpt-fr">
+                <div class="rpt-ck">
+                  <input
+                    [(ngModel)]="chbIsAllReligionStatus"
+                    (ngModelChange)="checkIsAllReligionValue($event)"
+                    type="checkbox"
+                    id="IsAllReligion"
+                    formControlName="IsAllReligion"
+                  />
+                  <label for="IsAllReligion">All -- Religion :</label>
+                </div>
+                <div class="rpt-fr__wide">
+                  <select
+                    #svReligion
+                    [attr.disabled]="MemberRegisterReportByAccountForm.value.IsAllReligion ? '' : null"
+                    class="rpt-in"
+                    formControlName="Religion"
+                  >
+                    <option value="0">-Select-</option>
+                    @for (item of inputHelpData.ReligionList; track item) {
+                      <option [value]="item.Id">{{ item.Description }}</option>
+                    }
+                  </select>
+                </div>
+              </div>
+
+              <div class="rpt-fr">
+                <div class="rpt-ck">
+                  <input
+                    [(ngModel)]="chbIsAllBloodGroupStatus"
+                    (ngModelChange)="checkIsAllBloodGroupValue($event)"
+                    type="checkbox"
+                    id="IsAllBloodGroup"
+                    formControlName="IsAllBloodGroup"
+                  />
+                  <label for="IsAllBloodGroup">All -- Blood Group :</label>
+                </div>
+                <div class="rpt-fr__wide">
+                  <select
+                    #svBloodGroup
+                    [attr.disabled]="MemberRegisterReportByAccountForm.value.IsAllBloodGroup ? '' : null"
+                    class="rpt-in"
+                    formControlName="BloodGroup"
+                  >
+                    <option value="0">-Select-</option>
+                    @for (item of inputHelpData.BloodGroupList; track item) {
+                      <option [value]="item.Id">{{ item.Description }}</option>
+                    }
+                  </select>
+                </div>
+              </div>
+
+              <div class="rpt-fr">
+                <div class="rpt-ck">
                   <input
                     [(ngModel)]="chbIsAllStatusStatus"
                     (ngModelChange)="checkIsAllStatusValue($event)"
-                    class="form-check-input ml-1 checkbox"
-                    style="margin: 0.8rem"
                     type="checkbox"
                     id="IsAllStatus"
                     formControlName="IsAllStatus"
-                    />
-                  </div>
-
-                  <label class="col-md-3 col-form-label" for="IsAllStatus" >All -- Status :</label>
-                  <div class="col-md-7">
-                    <select
-          [attr.disabled]="
-            MemberRegisterReportByAccountForm.value.IsAllStatus ? '' : null
-          "
-                      class="form-control pt-0"
-                      formControlName="Status"
-                      >
-                      <option value="0">-Select-</option>
-                      <option value="1">Active</option>
-                      <option value="2">Transfered</option>
-                      <option value="3">Close</option>
-                    </select>
-                  </div>
+                  />
+                  <label for="IsAllStatus">All -- Status :</label>
                 </div>
+                <div class="rpt-fr__wide">
+                  <select
+                    #svStatus
+                    [attr.disabled]="MemberRegisterReportByAccountForm.value.IsAllStatus ? '' : null"
+                    class="rpt-in"
+                    formControlName="Status"
+                  >
+                    <option value="0">-Select-</option>
+                    <option value="1">Active</option>
+                    <option value="2">Transfered</option>
+                    <option value="3">Close</option>
+                  </select>
+                </div>
+              </div>
 
-                <div class="form-group row">
-                  <div class="col-md-1">
-                    <input
-                      [(ngModel)]="chbIsAllDateStatus"
-                      (ngModelChange)="checkIsAllDateValue($event)"
-                      class="form-check-input ml-1 checkbox"
-                      style="margin: 0.8rem"
-                      type="checkbox"
-                      id="IsAllDate"
-                      formControlName="IsAllDate"
-                      />
-                    </div>
+              <div class="rpt-fr">
+                <div class="rpt-ck">
+                  <input
+                    [(ngModel)]="chbIsAllDateStatus"
+                    (ngModelChange)="checkIsAllDateValue($event)"
+                    type="checkbox"
+                    id="IsAllDate"
+                    formControlName="IsAllDate"
+                  />
+                  <label for="IsAllDate">From Open Date :</label>
+                </div>
+                <div class="rpt-fr__wide">
+                  <input
+                    #svOpenDate
+                    id="dateFormat"
+                    type="text"
+                    placeholder="DD/MM/YYYY"
+                    class="rpt-in"
+                    bsDatepicker
+                    formControlName="FormOpenDate"
+                    autocomplete="off"
+                    [bsConfig]="{ dateInputFormat: 'DD/MM/YYYY' }"
+                    (ngModelChange)="applicationDateChange()"
+                  />
+                </div>
+              </div>
 
-                    <label class="col-md-3 col-form-label" for="IsAllDate" >From Open Date :</label>
-                    <div class="col-md-7">
-                      <input
-                        id="dateFormat"
-                        type="text"
-                        placeholder="DD/MM/YYYY"
-                        class="form-control"
-                        bsDatepicker
-                        formControlName="FormOpenDate"
-                        autocomplete="off"
-                        [bsConfig]="{ dateInputFormat: 'DD/MM/YYYY' }"
-                        (ngModelChange)="applicationDateChange()"
-                        />
-                      </div>
-                    </div>
+              <div class="rpt-fr">
+                <div class="rpt-ck">
+                  <input
+                    [(ngModel)]="chbIsAllAgeStatus"
+                    (ngModelChange)="checkIsAllAgeValue($event)"
+                    type="checkbox"
+                    id="IsAllAge"
+                    formControlName="IsAllAge"
+                  />
+                  <label for="IsAllAge">All -- Age :</label>
+                </div>
+                <input #svAge type="text" class="rpt-in rpt-num" id="Age" formControlName="Age" name="Age" />
+                <select #svAgeEqual class="rpt-in" formControlName="AgeEqual">
+                  <option value="0">-Select-</option>
+                  <option value="1">Equal Age</option>
+                  <option value="2">Less Age</option>
+                  <option value="3">Greater Age</option>
+                </select>
+              </div>
+            </div>
+            <!--
+            <div class="form-group row">
+              <label for="blankCheckbox" class="col-md-3 col-form-label">All Member :</label>
+              <div class="col-md-3">
+                <input [(ngModel)]="chbIsAllMemberStatus" (ngModelChange)="checkIsAllMemberValue($event)" class="form-check-input position-static ml-1 checkbox" type="checkbox" id="IsAllMemberCheckbox" formControlName="IsAllMember" />
+              </div>
+            </div>
+            <div class="form-group row">
+              <label class="col-md-3 col-form-label">Member No :</label>
+              <div class="col-md-3"><input type="text" class="form-control" id="MemNo" formControlName="MemNo" name="MemNo" /></div>
+            </div>
+            <div class="form-group row">
+              <label class="col-md-3 col-form-label">Account Type:</label>
+              <div class="col-md-3"><input type="text" class="form-control" id="CodeNumber" formControlName="AccTypeCode" name="CodeNumber" (focusout)="onChangeAccTypeCode($event)" /></div>
+              <div class="col-md-6">
+                <select class="form-control" formControlName="AccType" (change)="onChangeAccType($event)">
+                  <option value="0">-Select-</option>
+                  <option *ngFor="let item of inputHelpData.AccountTypeList" [value]="item.Id">{{ item.Description }}</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-group row">
+              <label for="blankCheckbox" class="col-md-3 col-form-label">All Date :</label>
+              <div class="col-md-3"><input [(ngModel)]="chbIsAllDateStatus" (ngModelChange)="checkIsAllDateValue($event)" class="form-check-input position-static ml-1 checkbox" type="checkbox" id="IsAllDateCheckbox" formControlName="IsAllDate" /></div>
+            </div>
+            <div class="form-group row">
+              <label class="col-md-3 col-form-label">Issue From date:</label>
+              <div class="col-md-3"><input id="dateFormat" type="text" class="form-control" bsDatepicker formControlName="IssueFromDate" [bsConfig]="{ dateInputFormat: 'DD/MM/YYYY' }" autocomplete="off" /></div>
+              <label class="col-md-3 col-form-label">Issue To date:</label>
+              <div class="col-md-3"><input id="dateFormat" type="text" class="form-control" bsDatepicker formControlName="IssueToDate" [bsConfig]="{ dateInputFormat: 'DD/MM/YYYY' }" autocomplete="off" /></div>
+            </div> -->
+          </div>
 
-                    <div class="form-group row">
-                      <div class="col-md-1">
-                        <input
-                          [(ngModel)]="chbIsAllAgeStatus"
-                          (ngModelChange)="checkIsAllAgeValue($event)"
-                          class="form-check-input ml-1 checkbox"
-                          style="margin: 0.8rem"
-                          type="checkbox"
-                          id="IsAllAge"
-                          formControlName="IsAllAge"
-                          />
-                        </div>
+          <div class="rpt-actions">
+            <span class="rpt-hint">Preview / Print — report opens in a new tab, as today</span>
+            <span class="rpt-sp"></span>
+            <div class="rpt-bgp">
+              <button type="button" class="rpt-btn rpt-btn--preview" (click)="getReportToken('CRV')">Preview</button>
+              <button type="button" class="rpt-btn rpt-btn--print" (click)="getReportToken('PDF')">Print</button>
+            </div>
+          </div>
+        </form>
+      </div>
 
-                        <label class="col-md-3 col-form-label" for="IsAllAge" >All -- Age :</label>
-                        <div class="col-md-4">
-                          <input
-                            type="text"
-                            class="form-control"
-                            id="Age"
-                            formControlName="Age"
-                            name="Age"
-                            />
-                          </div>
-                          <div class="col-md-3">
-                            <select class="form-control pt-0" formControlName="AgeEqual">
-                              <option value="0">-Select-</option>
-                              <option value="1">Equal Age</option>
-                              <option value="2">Less Age</option>
-                              <option value="3">Greater Age</option>
-                            </select>
-                          </div>
-                        </div>
-
-                        <!-- <div class="form-group row">
-                        <label for="blankCheckbox" class="col-md-3 col-form-label"
-                          >All Member :</label
-                          >
-                          <div class="col-md-3">
-                            <input
-                              [(ngModel)]="chbIsAllMemberStatus"
-                              (ngModelChange)="checkIsAllMemberValue($event)"
-                              class="form-check-input position-static ml-1 checkbox"
-                              type="checkbox"
-                              id="IsAllMemberCheckbox"
-                              formControlName="IsAllMember"
-                              />
-                            </div>
-                          </div>
-
-                          <div class="form-group row">
-                            <label class="col-md-3 col-form-label">Member No :</label>
-                            <div class="col-md-3">
-                              <input
-                                type="text"
-                                class="form-control"
-                                id="MemNo"
-                                formControlName="MemNo"
-                                name="MemNo"
-                                />
-                              </div>
-                            </div>
-                            <div class="form-group row">
-                              <label class="col-md-3 col-form-label">Account Type:</label>
-                              <div class="col-md-3">
-                                <input
-                                  type="text"
-                                  class="form-control"
-                                  id="CodeNumber"
-                                  formControlName="AccTypeCode"
-                                  name="CodeNumber"
-                                  (focusout)="onChangeAccTypeCode($event)"
-                                  />
-                                </div>
-                                <div class="col-md-6">
-                                  <select
-                                    class="form-control"
-                                    formControlName="AccType"
-                                    (change)="onChangeAccType($event)"
-                                    >
-                                    <option value="0">-Select-</option>
-                                    <option
-                                      *ngFor="let item of inputHelpData.AccountTypeList"
-                                      [value]="item.Id"
-                                      >
-                                      {{ item.Description }}
-                                    </option>
-                                  </select>
-                                </div>
-                              </div>
-
-                              <div class="form-group row">
-                                <label for="blankCheckbox" class="col-md-3 col-form-label"
-                                  >All Date :</label
-                                  >
-                                  <div class="col-md-3">
-                                    <input
-                                      [(ngModel)]="chbIsAllDateStatus"
-                                      (ngModelChange)="checkIsAllDateValue($event)"
-                                      class="form-check-input position-static ml-1 checkbox"
-                                      type="checkbox"
-                                      id="IsAllDateCheckbox"
-                                      formControlName="IsAllDate"
-                                      />
-                                    </div>
-                                  </div>
-
-                                  <div class="form-group row">
-                                    <label class="col-md-3 col-form-label">Issue From date:</label>
-                                    <div class="col-md-3">
-                                      <input
-                                        id="dateFormat"
-                                        type="text"
-                                        class="form-control"
-                                        bsDatepicker
-                                        formControlName="IssueFromDate"
-                                        [bsConfig]="{ dateInputFormat: 'DD/MM/YYYY' }"
-                                        autocomplete="off"
-                                        />
-                                      </div>
-                                      <label class="col-md-3 col-form-label">Issue To date:</label>
-                                      <div class="col-md-3">
-                                        <input
-                                          id="dateFormat"
-                                          type="text"
-                                          class="form-control"
-                                          bsDatepicker
-                                          formControlName="IssueToDate"
-                                          [bsConfig]="{ dateInputFormat: 'DD/MM/YYYY' }"
-                                          autocomplete="off"
-                                          />
-                                        </div>
-                                      </div> -->
-
-                                      <div class="buttons">
-                                        <button type="button" class="btn btn-info ml-2" (click)="getReportToken('CRV')">
-                                          Preview
-                                        </button>
-                                        <button type="button" class="btn btn-success ml-2" (click)="getReportToken('PDF')">
-                                          Print
-                                        </button>
-                                      </div>
-                                    </form>
-                                  </app-main-wrapper>
+      <aside class="rpt-sum" aria-hidden="true">
+        <div class="rpt-sum__h">
+          <small>Selected parameters</small>
+          <b>Member Register Report by Account</b>
+          <div class="rpt-sum__per">{{ svAccType.selectedOptions[0]?.text }}</div>
+          <div class="rpt-sum__per2">Account Type</div>
+        </div>
+        <div class="rpt-sum__r">
+          <span>Collector</span>
+          <b>@if (MemberRegisterReportByAccountForm.value.IsAllCollector) { <span class="rpt-pl">All</span> } @else { <span class="rpt-pl rpt-pl--b">{{ svCollector.selectedOptions[0]?.text }}</span> }</b>
+        </div>
+        <div class="rpt-sum__r">
+          <span>Group</span>
+          <b>@if (MemberRegisterReportByAccountForm.value.IsAllGroup) { <span class="rpt-pl">All</span> } @else { <span class="rpt-pl rpt-pl--b">{{ svGroup.selectedOptions[0]?.text }}</span> }</b>
+        </div>
+        <div class="rpt-sum__r">
+          <span>Gender</span>
+          <b>@if (MemberRegisterReportByAccountForm.value.IsAllGender) { <span class="rpt-pl">All</span> } @else { <span class="rpt-pl rpt-pl--b">{{ svGender.selectedOptions[0]?.text }}</span> }</b>
+        </div>
+        <div class="rpt-sum__r">
+          <span>Religion</span>
+          <b>@if (MemberRegisterReportByAccountForm.value.IsAllReligion) { <span class="rpt-pl">All</span> } @else { <span class="rpt-pl rpt-pl--b">{{ svReligion.selectedOptions[0]?.text }}</span> }</b>
+        </div>
+        <div class="rpt-sum__r">
+          <span>Blood Group</span>
+          <b>@if (MemberRegisterReportByAccountForm.value.IsAllBloodGroup) { <span class="rpt-pl">All</span> } @else { <span class="rpt-pl rpt-pl--b">{{ svBloodGroup.selectedOptions[0]?.text }}</span> }</b>
+        </div>
+        <div class="rpt-sum__r">
+          <span>Status</span>
+          <b>@if (MemberRegisterReportByAccountForm.value.IsAllStatus) { <span class="rpt-pl">All</span> } @else { <span class="rpt-pl rpt-pl--b">{{ svStatus.selectedOptions[0]?.text }}</span> }</b>
+        </div>
+        <div class="rpt-sum__r">
+          <span>From Open Date</span>
+          <b>@if (MemberRegisterReportByAccountForm.value.IsAllDate) { <span class="rpt-pl">All</span> } @else { <span class="rpt-pl rpt-pl--b">{{ svOpenDate.value || '—' }}</span> }</b>
+        </div>
+        <div class="rpt-sum__r">
+          <span>Age</span>
+          <b>@if (MemberRegisterReportByAccountForm.value.IsAllAge) { <span class="rpt-pl">All</span> } @else { <span class="rpt-pl rpt-pl--b">{{ svAgeEqual.selectedOptions[0]?.text }} · {{ svAge.value || '—' }}</span> }</b>
+        </div>
+        <div class="rpt-sum__f">Rows that are not "All" are shown in blue, so a forgotten filter is easy to see before printing.</div>
+      </aside>
+    </div>
+  </div>
+</app-main-wrapper>

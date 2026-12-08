@@ -29,7 +29,7 @@ import { FinalAccountsReportService } from 'src/app/services/final-accounts-repo
 @Component({
     selector: 'app-final-accounts-report',
     templateUrl: './final-accounts-report.component.html',
-    styleUrls: ['./final-accounts-report.component.css'],
+    styleUrls: ['./final-accounts-report.component.css', '../_report-page.css'],
     changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })

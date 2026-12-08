@@ -23,7 +23,7 @@ import { IdentityCardReportService } from 'src/app/services/identity-card-report
 @Component({
     selector: 'app-identity-card-list',
     templateUrl: './identity-card-list.component.html',
-    styleUrls: ['./identity-card-list.component.css'],
+    styleUrls: ['./identity-card-list.component.css', '../_report-page.css'],
     changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })

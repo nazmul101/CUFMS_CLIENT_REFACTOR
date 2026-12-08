@@ -1,0 +1,27 @@
+{
+  "fields": [
+    "label: Member No:*",
+    "input[text]: id=MemNo fcn=MemNo name=MemNo readonly=false disabled=false",
+    "input[text]: id=- fcn=MemName name=- readonly=false disabled=true",
+    "label: From date:",
+    "input[text]: id=dateFormat fcn=IssueFromDate name=- readonly=false disabled=false",
+    "label: To date:",
+    "input[text]: id=dateFormat fcn=IssueToDate name=- readonly=false disabled=false",
+    "label: With Close A/C (for blankCheckbox)",
+    "input[checkbox]: id=blankCheckbox fcn=WithCloseAc name=- value=- checked=false readonly=false disabled=false",
+    "button: Preview id=- fcn=- name=- disabled=false",
+    "button: Print id=- fcn=- name=- disabled=false",
+    "button: About id=- fcn=- name=- disabled=false"
+  ],
+  "enter": [
+    "start: MemNo",
+    "IssueFromDate#dateFormat",
+    "body:"
+  ],
+  "enterMap": [
+    "MemNo -> IssueFromDate#dateFormat",
+    "IssueFromDate#dateFormat -> body:",
+    "IssueToDate#dateFormat -> body:",
+    "WithCloseAc#blankCheckbox -> WithCloseAc#blankCheckbox"
+  ]
+}

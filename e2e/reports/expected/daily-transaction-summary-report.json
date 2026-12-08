@@ -1,0 +1,19 @@
+{
+  "fields": [
+    "label: From date:",
+    "input[text]: id=dateFormat fcn=IssueFromDate name=- readonly=false disabled=false",
+    "label: To date:",
+    "input[text]: id=dateFormat fcn=IssueToDate name=- readonly=false disabled=false",
+    "button: Preview id=- fcn=- name=- disabled=false",
+    "button: Print id=- fcn=- name=- disabled=false",
+    "button: About id=- fcn=- name=- disabled=false"
+  ],
+  "enter": [
+    "start: IssueFromDate#dateFormat",
+    "body:"
+  ],
+  "enterMap": [
+    "IssueFromDate#dateFormat -> body:",
+    "IssueToDate#dateFormat -> body:"
+  ]
+}

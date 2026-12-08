@@ -1,0 +1,25 @@
+{
+  "fields": [
+    "label: Member [From ]",
+    "input[text]: id=MemberFrom fcn=MemberFrom name=MemberFrom readonly=false disabled=false",
+    "select: id=- fcn=AllMemberFrom name=- disabled=false opts=true",
+    "label: Member [To ]",
+    "input[text]: id=MemberTo fcn=MemberTo name=MemberTo readonly=false disabled=false",
+    "select: id=- fcn=AllMemberTo name=- disabled=false opts=true",
+    "button: Preview id=- fcn=- name=- disabled=false",
+    "button: Print id=- fcn=- name=- disabled=false",
+    "button: Exit id=- fcn=- name=- disabled=false",
+    "button: About id=- fcn=- name=- disabled=false"
+  ],
+  "enter": [
+    "start: MemberFrom",
+    "MemberFrom",
+    "MemberFrom"
+  ],
+  "enterMap": [
+    "MemberFrom -> MemberFrom",
+    "AllMemberFrom -> AllMemberFrom",
+    "MemberTo -> MemberTo",
+    "AllMemberTo -> AllMemberTo"
+  ]
+}

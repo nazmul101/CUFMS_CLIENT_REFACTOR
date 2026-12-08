@@ -1,102 +1,121 @@
 <app-accounting-wrapper>
-  <form [formGroup]="CashBookReportForm" class="mx-auto border col-md-7">
-    <p class="mbg-dark title">Cash Book Report</p>
-    <div class="form-group row">
-      <label class="col-md-3 col-form-label">From date:</label>
-      <div class="col-md-3">
-        <input
-          id="dateFormat"
-          type="text"
-          class="form-control"
-          bsDatepicker
-          formControlName="IssueFromDate"
-          [bsConfig]="{ dateInputFormat: 'DD/MM/YYYY' }"
-          autocomplete="off"
-          (ngModelChange)="applicationDateChange()"
-        />
-      </div>
-      <label class="col-md-2 col-form-label">To date:</label>
-      <div class="col-md-3">
-        <input
-          id="dateFormat"
-          type="text"
-          class="form-control"
-          bsDatepicker
-          formControlName="IssueToDate"
-          [bsConfig]="{ dateInputFormat: 'DD/MM/YYYY' }"
-          autocomplete="off"
-          (ngModelChange)="applicationDateChange2()"
-        />
+  <div class="rpt cu-page">
+    <div class="rpt-top">
+      <div class="rpt-tl">
+        <span class="rpt-ki rpt-ki--options"></span>
+        <div>
+          <div class="rpt-crumb">Accounting Reports › Daily Reports › Cash Book Report</div>
+          <h1 class="rpt-title">Cash Book Report</h1>
+        </div>
       </div>
     </div>
 
-    <div class="form-group row">
-      <div class="col-md-1">
-        <input
-          class="form-check-input position-static ml-1 checkbox"
-          type="checkbox"
-          id="chbWithBank"
-          [(ngModel)]="chbIsBankypeStatus"
-          (ngModelChange)="checkIsBankTypeValue($event)"
-          formControlName="chbWithBank"
-        />
+    <div class="rpt-cols">
+      <div class="rpt-stack">
+        <form [formGroup]="CashBookReportForm" class="rpt-card">
+          <div class="rpt-card__head">
+            <b>Report parameters</b><small class="rpt-enter">Enter moves to the next box</small>
+          </div>
+          <div class="rpt-card__body">
+            <div class="rpt-grid">
+              <div class="rpt-f rpt-s4">
+                <label>From date:</label>
+                <input
+                  #svFromDate
+                  id="dateFormat"
+                  type="text"
+                  class="rpt-in"
+                  bsDatepicker
+                  formControlName="IssueFromDate"
+                  [bsConfig]="{ dateInputFormat: 'DD/MM/YYYY' }"
+                  autocomplete="off"
+                  (ngModelChange)="applicationDateChange()"
+                />
+              </div>
+              <div class="rpt-f rpt-s4">
+                <label>To date:</label>
+                <input
+                  #svToDate
+                  id="dateFormat"
+                  type="text"
+                  class="rpt-in"
+                  bsDatepicker
+                  formControlName="IssueToDate"
+                  [bsConfig]="{ dateInputFormat: 'DD/MM/YYYY' }"
+                  autocomplete="off"
+                  (ngModelChange)="applicationDateChange2()"
+                />
+              </div>
+            </div>
+
+            <div class="rpt-ck">
+              <input
+                type="checkbox"
+                id="chbWithBank"
+                [(ngModel)]="chbIsBankypeStatus"
+                (ngModelChange)="checkIsBankTypeValue($event)"
+                formControlName="chbWithBank"
+              />
+              <label for="blankCheckbox" for="chbWithBank">With Bank Summary</label>
+            </div>
+
+            <div class="rpt-rg">
+              <span class="rpt-rg__t">Language</span>
+              <div class="rpt-seg rpt-seg--inline">
+                <div class="rpt-seg__o">
+                  <input
+                    type="radio"
+                    value="1"
+                    id="rbReportLang1"
+                    (ngModelChange)="RadioButtonValue($event)"
+                    name="rbReportLang"
+                    formControlName="rbReportLang"
+                  />
+                  <label for="rbReportLang1">English Mode</label>
+                </div>
+                <div class="rpt-seg__o">
+                  <input
+                    type="radio"
+                    value="2"
+                    id="rbReportLang2"
+                    (ngModelChange)="RadioButtonValue($event)"
+                    name="rbReportLang"
+                    formControlName="rbReportLang"
+                  />
+                  <label for="rbReportLang2">Bangla Mode</label>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="rpt-actions">
+            <span class="rpt-hint">Preview / Print — report opens in a new tab, as today</span>
+            <span class="rpt-sp"></span>
+            <div class="rpt-bgp">
+              <button type="button" class="rpt-btn rpt-btn--preview" (click)="getReportToken('CRV')">Preview</button>
+              <button type="button" class="rpt-btn rpt-btn--print" (click)="getReportToken('PDF')">Print</button>
+            </div>
+          </div>
+        </form>
       </div>
 
-      <label
-        for="blankCheckbox"
-        class="col-sm-4 col-form-label"
-        for="chbWithBank"
-        >With Bank Summary</label
-      >
+      <aside class="rpt-sum" aria-hidden="true">
+        <div class="rpt-sum__h">
+          <small>Selected parameters</small>
+          <b>Cash Book Report</b>
+          <div class="rpt-sum__per">{{ svFromDate.value }} <i>→</i> {{ svToDate.value }}</div>
+          <div class="rpt-sum__per2">From date → To date</div>
+        </div>
+        <div class="rpt-sum__r">
+          <span>With Bank Summary</span>
+          <b><span class="rpt-pl" [class.rpt-pl--b]="CashBookReportForm.value.chbWithBank">{{ CashBookReportForm.value.chbWithBank ? 'Yes' : 'No' }}</span></b>
+        </div>
+        <div class="rpt-sum__r">
+          <span>Language</span>
+          <b><span class="rpt-pl rpt-pl--b">{{ CashBookReportForm.value.rbReportLang == 2 ? 'Bangla Mode' : 'English Mode' }}</span></b>
+        </div>
+        <div class="rpt-sum__f">Change a box on the left and this list follows it.</div>
+      </aside>
     </div>
-
-    <div class="form-group row">
-      <div class="col-md-1">
-        <input
-          type="radio"
-          class="form-check-input position-static ml-1 checkbox"
-          value="1"
-          id="rbReportLang1"
-          (ngModelChange)="RadioButtonValue($event)"
-          name="rbReportLang"
-          formControlName="rbReportLang"
-        />
-      </div>
-      <label class="col-md-2 col-form-label" for="rbReportLang1"
-        >English Mode</label
-      >
-
-      <div class="col-md-1">
-        <input
-          type="radio"
-          class="form-check-input position-static ml-1 checkbox"
-          value="2"
-          id="rbReportLang2"
-          (ngModelChange)="RadioButtonValue($event)"
-          name="rbReportLang"
-          formControlName="rbReportLang"
-        />
-      </div>
-      <label class="col-md-2 col-form-label" for="rbReportLang2"
-        >Bangla Mode</label
-      >
-    </div>
-
-    <div class="buttons">
-      <button
-        type="button"
-        class="btn btn-info ml-2"
-        (click)="getReportToken('CRV')"
-      >
-        Preview
-      </button>
-      <button
-        type="button"
-        class="btn btn-success ml-2"
-        (click)="getReportToken('PDF')"
-      >
-        Print
-      </button>
-    </div>
-  </form>
+  </div>
 </app-accounting-wrapper>

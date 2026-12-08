@@ -1,0 +1,22 @@
+{
+  "fields": [
+    "label: Account Type:*",
+    "input[text]: id=CodeNumber fcn=AccTypeCode name=CodeNumber readonly=false disabled=false",
+    "select: id=- fcn=AccType name=- disabled=false opts=true",
+    "label: Show with Zero Balance : (for ZeroBalanceCheckbox)",
+    "input[checkbox]: id=ZeroBalanceCheckbox fcn=ShowZeroBalance name=- value=- checked=false readonly=false disabled=false",
+    "button: Preview id=- fcn=- name=- disabled=false",
+    "button: Print id=- fcn=- name=- disabled=false",
+    "button: About id=- fcn=- name=- disabled=false"
+  ],
+  "enter": [
+    "start: AccTypeCode#CodeNumber",
+    "AccTypeCode#CodeNumber",
+    "AccTypeCode#CodeNumber"
+  ],
+  "enterMap": [
+    "AccTypeCode#CodeNumber -> AccTypeCode#CodeNumber",
+    "AccType -> AccType",
+    "ShowZeroBalance#ZeroBalanceCheckbox -> ShowZeroBalance#ZeroBalanceCheckbox"
+  ]
+}

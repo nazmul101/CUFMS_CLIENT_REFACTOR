@@ -1,0 +1,25 @@
+{
+  "fields": [
+    "label: Report Head",
+    "select: id=- fcn=AllReportHeadDdl name=- disabled=false opts=true",
+    "input[checkbox]: id=GroupChb fcn=GroupChb name=- value=0 checked=true readonly=false disabled=false",
+    "label: All Group (for GroupChb)",
+    "input[text]: id=AllGroupCodeInput fcn=AllGroupCodeInput name=AllGroupCodeInput readonly=false disabled=true",
+    "select: id=- fcn=AllGroupDdl name=- disabled=true opts=true",
+    "label: As On",
+    "input[text]: id=dateFormat fcn=IssueFromDate name=- readonly=false disabled=false",
+    "button: Preview id=- fcn=- name=- disabled=false",
+    "button: Print id=- fcn=- name=- disabled=false",
+    "button: About id=- fcn=- name=- disabled=false"
+  ],
+  "enter": [
+    "start: AllReportHeadDdl",
+    "AllReportHeadDdl",
+    "AllReportHeadDdl"
+  ],
+  "enterMap": [
+    "AllReportHeadDdl -> AllReportHeadDdl",
+    "GroupChb -> GroupChb",
+    "IssueFromDate#dateFormat -> body:"
+  ]
+}

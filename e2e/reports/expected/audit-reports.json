@@ -1,0 +1,36 @@
+{
+  "fields": [
+    "label: From date:",
+    "input[text]: id=dateFormat fcn=IssueFromDate name=- readonly=false disabled=false",
+    "label: To date:",
+    "input[text]: id=dateFormat fcn=IssueToDate name=- readonly=false disabled=false",
+    "input[radio]: id=rbReportName1 fcn=rbReportName1 name=rbReportName1 value=1 checked=true readonly=false disabled=false",
+    "label: All Audit Reports (for rbReportName1)",
+    "input[radio]: id=rbReportName2 fcn=rbReportName1 name=rbReportName1 value=2 checked=false readonly=false disabled=false",
+    "label: CS Audit Reports (for rbReportName2)",
+    "input[radio]: id=rbReportName3 fcn=rbReportName1 name=rbReportName1 value=3 checked=false readonly=false disabled=false",
+    "label: GL Audit Reports (for rbReportName3)",
+    "input[radio]: id=rbReportName4 fcn=rbReportName1 name=rbReportName1 value=4 checked=false readonly=false disabled=false",
+    "label: HK Audit Reports (for rbReportName4)",
+    "input[checkbox]: id=IsAllUser fcn=IsAllUser name=- value=0 checked=true readonly=false disabled=false",
+    "label: All User Id (for IsAllUser)",
+    "input[text]: id=AllUserTypeCode fcn=AllUserTypeCode name=AllUserTypeCode readonly=false disabled=true",
+    "select: id=- fcn=AllUserTypeDDL name=- disabled=true opts=true",
+    "button: Preview id=- fcn=- name=- disabled=false",
+    "button: Print id=- fcn=- name=- disabled=false",
+    "button: About id=- fcn=- name=- disabled=false"
+  ],
+  "enter": [
+    "start: IssueFromDate#dateFormat",
+    "body:"
+  ],
+  "enterMap": [
+    "IssueFromDate#dateFormat -> body:",
+    "IssueToDate#dateFormat -> body:",
+    "rbReportName1 -> rbReportName1",
+    "rbReportName1#rbReportName2 -> rbReportName1#rbReportName2",
+    "rbReportName1#rbReportName3 -> rbReportName1#rbReportName3",
+    "rbReportName1#rbReportName4 -> rbReportName1#rbReportName4",
+    "IsAllUser -> IsAllUser"
+  ]
+}

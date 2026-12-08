@@ -1,0 +1,47 @@
+{
+  "fields": [
+    "label: Account Type",
+    "select: id=- fcn=AllAccDdl name=- disabled=false opts=true",
+    "label: Month of",
+    "select: id=- fcn=MonthDdl name=- disabled=false opts=true",
+    "select: id=- fcn=YearDdl name=- disabled=false opts=true",
+    "input[checkbox]: id=CollectorChb fcn=CollectorChb name=- value=0 checked=true readonly=false disabled=false",
+    "label: All Collector Code (for CollectorChb)",
+    "input[text]: id=CollectorCodeInput fcn=CollectorCodeInput name=CollectorCodeInput readonly=false disabled=true",
+    "select: id=- fcn=CollectorCodeDdl name=- disabled=true opts=true",
+    "input[checkbox]: id=GroupChb fcn=GroupChb name=- value=0 checked=true readonly=false disabled=false",
+    "label: All Group Name (for GroupChb)",
+    "input[text]: id=GroupTypeInput fcn=GroupNameInput name=GroupNameInput readonly=false disabled=true",
+    "select: id=- fcn=AllGroupDdl name=- disabled=true opts=true",
+    "input[radio]: id=CollectionRb0 fcn=CollectionRb name=CollectionRb value=0 checked=true readonly=false disabled=false",
+    "label: Collection (for CollectionRb0)",
+    "input[radio]: id=CollectionRb1 fcn=CollectionRb name=CollectionRb value=1 checked=false readonly=false disabled=false",
+    "label: Non Collection (for CollectionRb1)",
+    "input[checkbox]: id=chbOldAccNoWise0 fcn=chbOldAccNoWise name=chbOldAccNoWise value=0 checked=false readonly=false disabled=false",
+    "label: Old A/C No. Wise (for chbOldAccNoWise0)",
+    "input[radio]: id=LangModeRb0 fcn=LangModeRb name=LangModeRb value=0 checked=true readonly=false disabled=false",
+    "label: English Mode (for LangModeRb0)",
+    "input[radio]: id=LangModeRb1 fcn=LangModeRb name=LangModeRb value=1 checked=false readonly=false disabled=false",
+    "label: Bangla Mode (for LangModeRb1)",
+    "button: Preview id=- fcn=- name=- disabled=false",
+    "button: Print id=- fcn=- name=- disabled=false",
+    "button: About id=- fcn=- name=- disabled=false"
+  ],
+  "enter": [
+    "start: AllAccDdl",
+    "AllAccDdl",
+    "AllAccDdl"
+  ],
+  "enterMap": [
+    "AllAccDdl -> AllAccDdl",
+    "MonthDdl -> MonthDdl",
+    "YearDdl -> YearDdl",
+    "CollectorChb -> CollectorChb",
+    "GroupChb -> GroupChb",
+    "CollectionRb#CollectionRb0 -> CollectionRb#CollectionRb0",
+    "CollectionRb#CollectionRb1 -> CollectionRb#CollectionRb1",
+    "chbOldAccNoWise#chbOldAccNoWise0 -> chbOldAccNoWise#chbOldAccNoWise0",
+    "LangModeRb#LangModeRb0 -> LangModeRb#LangModeRb0",
+    "LangModeRb#LangModeRb1 -> LangModeRb#LangModeRb1"
+  ]
+}

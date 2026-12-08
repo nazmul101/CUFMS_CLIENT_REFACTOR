@@ -1,252 +1,233 @@
 <app-main-wrapper [module]="module">
-  <form [formGroup]="AccountStatementForm" class="mx-auto border col-md-7 pb-2">
-    <p class="bg-dark title">Member Account Statement</p>
-
-    <div class="form-group row">
-      <label class="col-md-3 col-form-label"
-        >Account Type:<span class="text-danger">*</span></label
-        >
-        <div class="col-md-3">
-          <input
-            appOnlyNumber
-            (change)="onChangeAccTypeCode($event)"
-            (keydown)="onEnterAccTypeCodeHandler($event)"
-            type="text"
-            class="form-control"
-            id="CodeNumber"
-            formControlName="AccTypeCode"
-            name="CodeNumber"
-            />
-          </div>
-
-          <div class="col-md-6">
-            <select
-              class="form-control pt-0"
-              formControlName="AccType"
-              (change)="onChangeAccType($event)"
-              >
-              <option value="0">-Select-</option>
-              @for (item of inputHelpData.accTransferAccountTypeList; track item) {
-                <option
-                  [value]="item.Id"
-                  >
-                  {{ item.Description }}
-                </option>
-              }
-            </select>
-          </div>
+  <div class="rpt cu-page">
+    <div class="rpt-top">
+      <div class="rpt-tl">
+        <span class="rpt-ki rpt-ki--member"></span>
+        <div>
+          <div class="rpt-crumb">{{ module == '3' ? 'Booth' : 'CS Reports › Periodical Reports' }} › Account Statement</div>
+          <h1 class="rpt-title">Member Account Statement</h1>
         </div>
+      </div>
+    </div>
 
-        <div class="form-group row">
-          <label class="col-md-3 col-form-label"
-            >Old A/c No:<span class="text-danger">*</span></label
-            >
-
-            <div class="col-md-3">
-              <input
-                type="text"
-                class="form-control"
-                id="OldAcNo"
-                formControlName="OldAcNo"
-                name="OldAcNo"
-                (focusout)="onChangeOldAcNo($event)"
-                (keydown)="onEnterOldAcNoHandler($event)"
+    <div class="rpt-cols">
+      <div class="rpt-stack">
+        <form [formGroup]="AccountStatementForm" class="rpt-card">
+          <div class="rpt-card__head">
+            <b>Report parameters</b><small class="rpt-enter">Enter moves to the next box</small>
+          </div>
+          <div class="rpt-card__body">
+            <div class="rpt-grid">
+              <div class="rpt-sh">Account</div>
+              <div class="rpt-f rpt-s7">
+                <label>Account Type:<span class="text-danger">*</span></label>
+                <div class="rpt-cl">
+                  <input
+                    #svAccTypeCode
+                    appOnlyNumber
+                    (change)="onChangeAccTypeCode($event)"
+                    (keydown)="onEnterAccTypeCodeHandler($event)"
+                    type="text"
+                    class="rpt-in rpt-mono"
+                    id="CodeNumber"
+                    formControlName="AccTypeCode"
+                    name="CodeNumber"
+                  />
+                  <select #svAccType class="rpt-in" formControlName="AccType" (change)="onChangeAccType($event)">
+                    <option value="0">-Select-</option>
+                    @for (item of inputHelpData.accTransferAccountTypeList; track item) {
+                      <option [value]="item.Id">{{ item.Description }}</option>
+                    }
+                  </select>
+                </div>
+              </div>
+              <div class="rpt-f rpt-s5">
+                <label>Old A/c No:<span class="text-danger">*</span></label>
+                <input
+                  type="text"
+                  class="rpt-in rpt-mono"
+                  id="OldAcNo"
+                  formControlName="OldAcNo"
+                  name="OldAcNo"
+                  (focusout)="onChangeOldAcNo($event)"
+                  (keydown)="onEnterOldAcNoHandler($event)"
                 />
+              </div>
+              <div class="rpt-f rpt-s3 rpt-row">
+                <label>Member No:<span class="text-danger">*</span></label>
+                <input
+                  #svMemNo
+                  (change)="onChangeMemNo($event)"
+                  type="text"
+                  class="rpt-in rpt-mono"
+                  id="MemNo"
+                  formControlName="MemNo"
+                  name="MemNo"
+                  (keydown)="onEnterMember($event)"
+                />
+              </div>
+              <div class="rpt-s9 rpt-who">
+                <input type="text" formControlName="MemName" class="rpt-in" disabled="true" />
+              </div>
+              <div class="rpt-f rpt-s7 rpt-row">
+                <label>Account No:<span class="text-danger">*</span></label>
+                <input
+                  #svAccNo
+                  type="text"
+                  formControlName="AccNo"
+                  class="rpt-in rpt-mono"
+                  id="accNo"
+                  (focusout)="onChangeAcNo($event)"
+                  (keydown)="onChangeAccNo($event)"
+                />
+                <!-- <div class="col-md-9">
+                <select class="form-control" formControlName="AccNo">
+                  <option value="0">-Select-</option>
+                  <option
+                    *ngFor="let item of inputHelpAccNoDetails.AccountNoList"
+                    [value]="item.Description"
+                    >
+                    {{ item.Description }}
+                  </option>
+                </select>
+              </div> -->
               </div>
             </div>
 
-            <div class="form-group row">
-              <label class="col-md-3 col-form-label"
-                >Member No:<span class="text-danger">*</span></label
-                >
+            <!-- DOM order as before (From date, Balance, To date, Status); on screen the two dates come first -->
+            <div class="rpt-grid">
+              <div class="rpt-sh">Period</div>
+              <div class="rpt-f rpt-s4 rpt-o1">
+                <label>From date:</label>
+                <input
+                  #svFromDate
+                  id="dateFormat1"
+                  type="text"
+                  class="rpt-in"
+                  bsDatepicker
+                  formControlName="IssueFromDate"
+                  [bsConfig]="{ dateInputFormat: 'DD/MM/YYYY' }"
+                  autocomplete="off"
+                  (ngModelChange)="applicationDateChange()"
+                  (keydown)="applicationDateChangeEnter($event)"
+                />
+              </div>
+              <div class="rpt-f rpt-s4 rpt-o3 rpt-row">
+                <label>Balance:</label>
+                <input type="text" class="rpt-in rpt-num" id="Balance" formControlName="Balance" name="Balance" disabled="true" />
+              </div>
+              <div class="rpt-f rpt-s4 rpt-o2">
+                <label>To date:</label>
+                <input
+                  #svToDate
+                  id="dateFormat"
+                  type="text"
+                  class="rpt-in"
+                  bsDatepicker
+                  formControlName="IssueToDate"
+                  [bsConfig]="{ dateInputFormat: 'DD/MM/YYYY' }"
+                  autocomplete="off"
+                  (ngModelChange)="applicationDateChange2()"
+                  (keydown)="applicationDateEnter($event)"
+                />
+              </div>
+              <div class="rpt-f rpt-s4 rpt-o4">
+                <label>Status:</label>
+                <input type="text" class="rpt-in" id="Status" formControlName="Status" name="Status" disabled="true" />
+              </div>
+              <div class="rpt-ck rpt-ck--rev rpt-s4 rpt-o5 rpt-row">
+                <label for="IsActiveOrClosedText">{{ IsActiveOrClosedText }}</label>
+                <input
+                  [(ngModel)]="chbIsActiveAccStatus"
+                  (ngModelChange)="isActiveAccClick($event)"
+                  type="checkbox"
+                  id="IsActiveOrClosedText"
+                  formControlName="IsActiveAcc"
+                />
+              </div>
+              <div class="rpt-ck rpt-ck--rev rpt-s4 rpt-o6">
+                <label for="showPenaltyText">{{ showPenaltyText }}</label>
+                <input type="checkbox" id="showPenaltyText" formControlName="ShowPenalty" />
+              </div>
+            </div>
+          </div>
 
-                <div class="col-md-3">
-                  <input
-                    (change)="onChangeMemNo($event)"
-                    type="text"
-                    class="form-control"
-                    id="MemNo"
-                    formControlName="MemNo"
-                    name="MemNo"
-                    (keydown)="onEnterMember($event)"
-                    />
-                  </div>
+          <div class="rpt-actions">
+            <span class="rpt-hint">Preview / Print — report opens in a new tab, as today</span>
+            <span class="rpt-sp"></span>
+            <div class="rpt-bgp">
+              <button type="button" class="rpt-btn rpt-btn--preview" (click)="getReportToken('CRV')">Preview</button>
+              <button type="button" class="rpt-btn rpt-btn--print" (click)="getReportToken('PDF')">Print</button>
+            </div>
+          </div>
+        </form>
 
-                  <div class="col-md-6">
-                    <input
-                      type="text"
-                      formControlName="MemName"
-                      class="form-control"
-                      disabled="true"
-                      />
-                    </div>
-                  </div>
+        @if (accInfoDetails.length > 1 && displayTabularData) {
+          <section class="rpt-tc">
+            <div class="rpt-tc__head">
+              <b>Accounts of this member</b><small>Select fills Account No.</small>
+            </div>
+            <div class="rpt-scroll">
+              <table id="Data" class="rpt-table">
+                <tr>
+                  <th>Acc Type</th>
+                  <th>Acc Title</th>
+                  <th>A/c No.</th>
+                  <th>Old A/c</th>
+                  <th>GL Code</th>
+                  <th>Status</th>
+                  <th>Date</th>
+                  <th>Select</th>
+                </tr>
+                @for (item of accInfoDetails; track item) {
+                  <tr>
+                    <td class="rpt-mono">{{ item.AccType }}</td>
+                    <td>{{ item.AccTypeDescription }}</td>
+                    <td class="rpt-mono">{{ item.AccNo }}</td>
+                    <td class="rpt-mono">{{ item.AccOldNumber }}</td>
+                    <td class="rpt-mono">{{ item.AccProductGLCode }}</td>
+                    <td>{{ item.AccStatusDescription }}</td>
+                    <td class="rpt-mono">{{ item.AccStatusDate }}</td>
+                    <td>
+                      <button class="rpt-btn rpt-btn--sm" value="{{ item.AccNo }}" (click)="bindSelectedAccNo($event)">Select</button>
+                    </td>
+                  </tr>
+                }
+              </table>
+            </div>
+          </section>
+        }
+      </div>
 
-                  <div class="form-group row">
-                    <label class="col-md-3 col-form-label"
-                      >Account No:<span class="text-danger">*</span></label
-                      >
-
-                      <div class="col-md-9">
-                        <input
-                          type="text"
-                          formControlName="AccNo"
-                          class="form-control"
-                          id="accNo"
-                          (focusout)="onChangeAcNo($event)"
-                          (keydown)="onChangeAccNo($event)"
-                          />
-                        </div>
-
-                        <!-- <div class="col-md-9">
-                        <select class="form-control" formControlName="AccNo">
-                          <option value="0">-Select-</option>
-                          <option
-                            *ngFor="let item of inputHelpAccNoDetails.AccountNoList"
-                            [value]="item.Description"
-                            >
-                            {{ item.Description }}
-                          </option>
-                        </select>
-                      </div> -->
-                    </div>
-
-                    <div class="form-group row">
-                      <label class="col-md-3 col-form-label">From date:</label>
-                      <div class="col-md-3">
-                        <input
-                          id="dateFormat1"
-                          type="text"
-                          class="form-control"
-                          bsDatepicker
-                          formControlName="IssueFromDate"
-                          [bsConfig]="{ dateInputFormat: 'DD/MM/YYYY' }"
-                          autocomplete="off"
-                          (ngModelChange)="applicationDateChange()"
-                          (keydown)="applicationDateChangeEnter($event)"
-                          />
-                        </div>
-
-                        <label class="col-md-2 col-form-label">Balance:</label>
-
-                        <div class="col-md-4">
-                          <input
-                            type="text"
-                            class="form-control"
-                            id="Balance"
-                            formControlName="Balance"
-                            name="Balance"
-                            disabled="true"
-                            />
-                          </div>
-                        </div>
-
-                        <div class="form-group row">
-                          <label class="col-md-3 col-form-label">To date:</label>
-                          <div class="col-md-3">
-                            <input
-                              id="dateFormat"
-                              type="text"
-                              class="form-control"
-                              bsDatepicker
-                              formControlName="IssueToDate"
-                              [bsConfig]="{ dateInputFormat: 'DD/MM/YYYY' }"
-                              autocomplete="off"
-                              (ngModelChange)="applicationDateChange2()"
-                              (keydown)="applicationDateEnter($event)"
-                              />
-                            </div>
-
-                            <label class="col-md-2 col-form-label">Status:</label>
-
-                            <div class="col-md-4">
-                              <input
-                                type="text"
-                                class="form-control"
-                                id="Status"
-                                formControlName="Status"
-                                name="Status"
-                                disabled="true"
-                                />
-                              </div>
-                            </div>
-
-                            <div class="form-group row">
-                              <label for="IsActiveOrClosedText" class="col-sm-3 col-form-label">{{
-                                IsActiveOrClosedText
-                              }}</label>
-                              <div class="col-md-3">
-                                <input
-                                  [(ngModel)]="chbIsActiveAccStatus"
-                                  (ngModelChange)="isActiveAccClick($event)"
-                                  class="form-check-input position-static ml-1 checkbox"
-                                  type="checkbox"
-                                  id="IsActiveOrClosedText"
-                                  formControlName="IsActiveAcc"
-                                  />
-                                </div>
-                              </div>
-
-                              <div class="form-group row">
-                                <label for="showPenaltyText" class="col-sm-3 col-form-label">{{
-                                  showPenaltyText
-                                }}</label>
-                                <div class="col-md-3">
-                                  <input
-                                    class="form-check-input position-static ml-1 checkbox"
-                                    type="checkbox"
-                                    id="showPenaltyText"
-                                    formControlName="ShowPenalty"
-                                    />
-                                  </div>
-                                </div>
-
-                                <div class="form-group row col-md-6 mx-auto">
-
-                                  <button type="button" class="btn btn-info ml-2" (click)="getReportToken('CRV')">
-                                    Preview
-                                  </button>
-                                  <button type="button" class="btn btn-success ml-2" (click)="getReportToken('PDF')">
-                                    Print
-                                  </button>
-                                </div>
-                              </form>
-
-                              @if (accInfoDetails.length > 1 && displayTabularData) {
-                                <div
-                                  class="mx-auto col-md-7 set-height"
-                                  >
-                                  <table id="Data">
-                                    <tr>
-                                      <th>Acc Type</th>
-                                      <th>Acc Title</th>
-                                      <th>A/c No.</th>
-                                      <th>Old A/c</th>
-                                      <th>GL Code</th>
-                                      <th>Status</th>
-                                      <th>Date</th>
-                                      <th>Select</th>
-                                    </tr>
-                                    @for (item of accInfoDetails; track item) {
-                                      <tr>
-                                        <td>{{ item.AccType }}</td>
-                                        <td>{{ item.AccTypeDescription }}</td>
-                                        <td>{{ item.AccNo }}</td>
-                                        <td>{{ item.AccOldNumber }}</td>
-                                        <td>{{ item.AccProductGLCode }}</td>
-                                        <td>{{ item.AccStatusDescription }}</td>
-                                        <td>{{ item.AccStatusDate }}</td>
-                                        <td>
-                                          <button value="{{ item.AccNo }}" (click)="bindSelectedAccNo($event)">
-                                            Select
-                                          </button>
-                                        </td>
-                                      </tr>
-                                    }
-                                  </table>
-                                </div>
-                              }
-
-                              <!-- <div class="holds-the-iframe">
-                            </div> -->
-                          </app-main-wrapper>
+      <aside class="rpt-sum" aria-hidden="true">
+        <div class="rpt-sum__h">
+          <small>Selected parameters</small>
+          <b>{{ AccountStatementForm.get('MemName')?.value || 'Member Account Statement' }}</b>
+          <div class="rpt-sum__per2 rpt-mono">Member No. {{ svMemNo.value || '—' }} · A/c {{ svAccNo.value || '—' }}</div>
+          <div class="rpt-sum__per">{{ svFromDate.value }} <i>→</i> {{ svToDate.value }}</div>
+        </div>
+        <div class="rpt-sum__bal">
+          <small>Balance:</small>
+          <b>{{ AccountStatementForm.get('Balance')?.value }}</b>
+        </div>
+        <div class="rpt-sum__r">
+          <span>Status:</span>
+          <b>@if (AccountStatementForm.get('Status')?.value) { <span class="rpt-pl rpt-pl--b">{{ AccountStatementForm.get('Status')?.value }}</span> }</b>
+        </div>
+        <div class="rpt-sum__r">
+          <span>Account Type</span>
+          <b>{{ svAccTypeCode.value }} · {{ svAccType.selectedOptions[0]?.text }}</b>
+        </div>
+        <div class="rpt-sum__r">
+          <span>{{ IsActiveOrClosedText }}</span>
+          <b><span class="rpt-pl" [class.rpt-pl--b]="AccountStatementForm.value.IsActiveAcc">{{ AccountStatementForm.value.IsActiveAcc ? 'Yes' : 'No' }}</span></b>
+        </div>
+        <div class="rpt-sum__r">
+          <span>{{ showPenaltyText }}</span>
+          <b><span class="rpt-pl" [class.rpt-pl--b]="AccountStatementForm.value.ShowPenalty">{{ AccountStatementForm.value.ShowPenalty ? 'Yes' : 'No' }}</span></b>
+        </div>
+        <div class="rpt-sum__f">Balance and Status are the read-only boxes of the form, shown here larger.</div>
+      </aside>
+    </div>
+  </div>
+</app-main-wrapper>

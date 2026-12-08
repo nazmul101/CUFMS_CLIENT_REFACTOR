@@ -26,7 +26,7 @@ import { UserModule, UserInfo } from 'src/app/Models/Common.model';
 @Component({
     selector: 'app-loan-disbursement-report',
     templateUrl: './loan-disbursement-report.component.html',
-    styleUrls: ['./loan-disbursement-report.component.css'],
+    styleUrls: ['./loan-disbursement-report.component.css', '../_report-page.css'],
     changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })

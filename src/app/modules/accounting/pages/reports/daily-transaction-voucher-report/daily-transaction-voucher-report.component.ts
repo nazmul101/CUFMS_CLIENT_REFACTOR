@@ -31,7 +31,7 @@ import {
 @Component({
     selector: 'app-daily-transaction-voucher-report',
     templateUrl: './daily-transaction-voucher-report.component.html',
-    styleUrls: ['./daily-transaction-voucher-report.component.css'],
+    styleUrls: ['./daily-transaction-voucher-report.component.css', '../_report-page.css'],
     changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })

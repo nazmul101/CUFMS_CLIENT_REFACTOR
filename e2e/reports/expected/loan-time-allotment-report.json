@@ -1,0 +1,30 @@
+{
+  "fields": [
+    "label: Account Type:*",
+    "input[text]: id=CodeNumber fcn=AccTypeCode name=CodeNumber readonly=false disabled=false",
+    "select: id=- fcn=AccType name=- disabled=false opts=true",
+    "input[checkbox]: id=IsAllMember fcn=IsAllMember name=- value=- checked=true readonly=false disabled=false",
+    "label: All -- Member No. (for IsAllMember)",
+    "input[text]: id=MemNo fcn=MemNo name=MemNo readonly=false disabled=true",
+    "input[text]: id=- fcn=MemName name=- readonly=false disabled=true",
+    "label: From date:",
+    "input[text]: id=dateFormat fcn=IssueFromDate name=- readonly=false disabled=false",
+    "label: To date:",
+    "input[text]: id=dateFormat fcn=IssueToDate name=- readonly=false disabled=false",
+    "button: Preview id=- fcn=- name=- disabled=false",
+    "button: Print id=- fcn=- name=- disabled=false",
+    "button: About id=- fcn=- name=- disabled=false"
+  ],
+  "enter": [
+    "start: AccTypeCode#CodeNumber",
+    "AccTypeCode#CodeNumber",
+    "AccTypeCode#CodeNumber"
+  ],
+  "enterMap": [
+    "AccTypeCode#CodeNumber -> AccTypeCode#CodeNumber",
+    "AccType -> AccType",
+    "IsAllMember -> IsAllMember",
+    "IssueFromDate#dateFormat -> body:",
+    "IssueToDate#dateFormat -> body:"
+  ]
+}

@@ -1,45 +1,66 @@
 <app-main-wrapper [module]="module">
-  <form [formGroup]="LoanPerformanceReportForm" class="mx-auto border col-md-7">
-    <p class="bg-dark title">Member Loan Performance Report</p>
-    <div class="form-group row">
-      <label class="col-md-4 col-form-label"
-        >Member No:<span class="text-danger">*</span></label
-      >
-      <div class="col-md-3">
-        <input
-          (focusout)="onChangeMemNo($event)"
-          type="text"
-          class="form-control"
-          id="MemberNo"
-          formControlName="MemberNo"
-          name="MemberNo"
-        />
-      </div>
-      <div class="col-md-5">
-        <input
-          type="text"
-          formControlName="MemName"
-          class="form-control"
-          disabled="true"
-        />
+  <div class="rpt cu-page">
+    <div class="rpt-top">
+      <div class="rpt-tl">
+        <span class="rpt-ki rpt-ki--member"></span>
+        <div>
+          <div class="rpt-crumb">{{ module == '3' ? 'Booth' : 'CS Reports › Loan A/cs Reports' }} › Member Loan Performance Report</div>
+          <h1 class="rpt-title">Member Loan Performance Report</h1>
+        </div>
       </div>
     </div>
-    <div class="buttons">
-      <button
-        type="button"
-        class="btn btn-info ml-2"
-        (click)="getReportToken('CRV')"
-      >
-        Preview
-      </button>
-      <button
-        type="button"
-        class="btn btn-success ml-2"
-        (click)="getReportToken('PDF')"
-      >
-        Print
-      </button>
+
+    <div class="rpt-cols">
+      <div class="rpt-stack">
+        <form [formGroup]="LoanPerformanceReportForm" class="rpt-card">
+          <div class="rpt-card__head">
+            <b>Report parameters</b><small class="rpt-enter">Enter moves to the next box</small>
+          </div>
+          <div class="rpt-card__body">
+            <div class="rpt-grid">
+              <div class="rpt-sh">Member</div>
+              <div class="rpt-f rpt-s3">
+                <label>Member No:<span class="text-danger">*</span></label>
+                <input
+                  #svMemNo
+                  (focusout)="onChangeMemNo($event)"
+                  type="text"
+                  class="rpt-in rpt-mono"
+                  id="MemberNo"
+                  formControlName="MemberNo"
+                  name="MemberNo"
+                />
+              </div>
+              <div class="rpt-s9 rpt-who">
+                <input type="text" formControlName="MemName" class="rpt-in" disabled="true" />
+              </div>
+            </div>
+          </div>
+
+          <div class="rpt-actions">
+            <span class="rpt-hint">Preview / Print — report opens in a new tab, as today</span>
+            <span class="rpt-sp"></span>
+            <div class="rpt-bgp">
+              <button type="button" class="rpt-btn rpt-btn--preview" (click)="getReportToken('CRV')">Preview</button>
+              <button type="button" class="rpt-btn rpt-btn--print" (click)="getReportToken('PDF')">Print</button>
+            </div>
+          </div>
+        </form>
+      </div>
+
+      <aside class="rpt-sum" aria-hidden="true">
+        <div class="rpt-sum__h">
+          <small>Selected parameters</small>
+          <b>{{ LoanPerformanceReportForm.get('MemName')?.value || 'Member Loan Performance Report' }}</b>
+          <div class="rpt-sum__per2 rpt-mono">Member No. {{ svMemNo.value || '—' }}</div>
+        </div>
+        <div class="rpt-sum__r">
+          <span>Member No</span>
+          <b class="rpt-mono">{{ svMemNo.value || '—' }}</b>
+        </div>
+        <div class="rpt-sum__f">Change a box on the left and this list follows it.</div>
+      </aside>
     </div>
-  </form>
+  </div>
   <!-- class="holds-the-iframe" -->
 </app-main-wrapper>

@@ -1,0 +1,21 @@
+{
+  "fields": [
+    "label: From Date",
+    "input[text]: id=dateFormat fcn=IssueFromDate name=- readonly=false disabled=false",
+    "label: To Date",
+    "input[text]: id=dateFormat fcn=IssueToDate name=- readonly=false disabled=false",
+    "input[checkbox]: id=showZeroChb fcn=showZeroChb name=- value=- checked=false readonly=false disabled=false",
+    "label: Show Zero ?",
+    "button: Print id=- fcn=- name=- disabled=false",
+    "button: About id=- fcn=- name=- disabled=false"
+  ],
+  "enter": [
+    "start: IssueFromDate#dateFormat",
+    "body:"
+  ],
+  "enterMap": [
+    "IssueFromDate#dateFormat -> body:",
+    "IssueToDate#dateFormat -> body:",
+    "showZeroChb -> showZeroChb"
+  ]
+}

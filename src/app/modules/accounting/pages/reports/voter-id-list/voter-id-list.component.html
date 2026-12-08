@@ -1,202 +1,182 @@
 <app-accounting-wrapper>
-  <form [formGroup]="VoterIdForm" class="mx-auto border col-md-9">
-    <p class="bg-dark title">Voter ID List</p>
-    <div class="form-group row">
-      <div class="col-md-1">
-        <input
-          class="form-check-input ml-1 checkbox"
-          style="margin: 0.8rem"
-          type="checkbox"
-          id="IsAllUnitCodeCheckbox2"
-          formControlName="IsAccount1Checked"
-          (change)="CheckCheckBox1()"
-          [(ngModel)]="acc1"
-          />
+  <div class="rpt cu-page">
+    <div class="rpt-top">
+      <div class="rpt-tl">
+        <span class="rpt-ki rpt-ki--options"></span>
+        <div>
+          <div class="rpt-crumb">CS Reports › General Reports › Voter ID List</div>
+          <h1 class="rpt-title">Voter ID List</h1>
         </div>
-        <!-- style="margin-left: 0.6rem" -->
-        <label class="col-md-2 col-form-label" for="IsAllUnitCodeCheckbox2" >Account Type :</label>
+      </div>
+    </div>
 
-        <div class="col-md-2">
-          <select
-            class="form-control pt-0"
-            formControlName="AccountType1"
-            (change)="AccountType1()"
-            >
-            <option value="0">-Select-</option>
-            @for (item of voterDataListModel.AccountType1DropDown; track item) {
-              <option
-                [value]="item.Id"
-                >
-                {{ item.Description }}
-              </option>
-            }
-          </select>
-        </div>
-
-        <label class="col-md-2 col-form-label">Date From :</label>
-        <div class="col-md-2">
-          <input
-            id="dateFormat"
-            type="text"
-            class="form-control"
-            bsDatepicker
-            formControlName="IssueFromDate1"
-            [bsConfig]="{ dateInputFormat: 'DD/MM/YYYY' }"
-            autocomplete="off"
-            />
+    <div class="rpt-cols">
+      <div class="rpt-stack">
+        <form [formGroup]="VoterIdForm" class="rpt-card">
+          <div class="rpt-card__head">
+            <b>Report parameters</b><small class="rpt-enter">Tick an account type to pick it and its dates</small>
           </div>
-          <label class="col-md-1 col-form-label">To :</label>
-          <div class="col-md-2">
-            <input
-              id="dateFormat"
-              type="text"
-              class="form-control"
-              bsDatepicker
-              formControlName="IssueToDate1"
-              [bsConfig]="{ dateInputFormat: 'DD/MM/YYYY' }"
-              autocomplete="off"
-              />
-            </div>
-          </div>
-
-          <div class="form-group row">
-            <div class="col-md-1">
-              <input
-                class="form-check-input ml-1 checkbox"
-                style="margin: 0.8rem"
-                type="checkbox"
-                id="IsAllUnitCodeCheckbox"
-                formControlName="IsAccount2Checked"
-                (change)="CheckCheckBox2()"
+          <div class="rpt-card__body">
+            <div class="rpt-grid">
+              <div class="rpt-sh">Account types</div>
+              <div class="rpt-ck rpt-s3 rpt-row">
+                <input
+                  type="checkbox"
+                  id="IsAllUnitCodeCheckbox2"
+                  formControlName="IsAccount1Checked"
+                  (change)="CheckCheckBox1()"
+                  [(ngModel)]="acc1"
                 />
+                <!-- style="margin-left: 0.6rem" -->
+                <label for="IsAllUnitCodeCheckbox2">Account Type :</label>
               </div>
-              <!-- style="margin-left: 0.6rem" -->
-              <label class="col-md-2 col-form-label" for="IsAllUnitCodeCheckbox" >Account Type :</label>
-
-              <div class="col-md-2">
-                <select
-                  class="form-control pt-0"
-                  formControlName="AccountType2"
-                  (change)="AccountType2()"
-                  >
+              <div class="rpt-s3">
+                <select #svAcc1 class="rpt-in" formControlName="AccountType1" (change)="AccountType1()">
                   <option value="0">-Select-</option>
-                  @for (item of voterDataListModel.AccountType2DropDown; track item) {
-                    <option
-                      [value]="item.Id"
-                      >
-                      {{ item.Description }}
-                    </option>
+                  @for (item of voterDataListModel.AccountType1DropDown; track item) {
+                    <option [value]="item.Id">{{ item.Description }}</option>
                   }
                 </select>
               </div>
-
-              <label class="col-md-2 col-form-label">Date From :</label>
-              <div class="col-md-2">
+              <div class="rpt-f rpt-s3">
+                <label>Date From :</label>
                 <input
+                  #svFrom1
                   id="dateFormat"
                   type="text"
-                  class="form-control"
+                  class="rpt-in"
+                  bsDatepicker
+                  formControlName="IssueFromDate1"
+                  [bsConfig]="{ dateInputFormat: 'DD/MM/YYYY' }"
+                  autocomplete="off"
+                />
+              </div>
+              <div class="rpt-f rpt-s3">
+                <label>To :</label>
+                <input
+                  #svTo1
+                  id="dateFormat"
+                  type="text"
+                  class="rpt-in"
+                  bsDatepicker
+                  formControlName="IssueToDate1"
+                  [bsConfig]="{ dateInputFormat: 'DD/MM/YYYY' }"
+                  autocomplete="off"
+                />
+              </div>
+
+              <div class="rpt-ck rpt-s3 rpt-row">
+                <input type="checkbox" id="IsAllUnitCodeCheckbox" formControlName="IsAccount2Checked" (change)="CheckCheckBox2()" />
+                <!-- style="margin-left: 0.6rem" -->
+                <label for="IsAllUnitCodeCheckbox">Account Type :</label>
+              </div>
+              <div class="rpt-s3">
+                <select #svAcc2 class="rpt-in" formControlName="AccountType2" (change)="AccountType2()">
+                  <option value="0">-Select-</option>
+                  @for (item of voterDataListModel.AccountType2DropDown; track item) {
+                    <option [value]="item.Id">{{ item.Description }}</option>
+                  }
+                </select>
+              </div>
+              <div class="rpt-f rpt-s3">
+                <label>Date From :</label>
+                <input
+                  #svFrom2
+                  id="dateFormat"
+                  type="text"
+                  class="rpt-in"
                   bsDatepicker
                   formControlName="IssueFromDate2"
                   [bsConfig]="{ dateInputFormat: 'DD/MM/YYYY' }"
                   autocomplete="off"
-                  />
+                />
+              </div>
+              <div class="rpt-f rpt-s3">
+                <label>To :</label>
+                <input
+                  #svTo2
+                  id="dateFormat"
+                  type="text"
+                  class="rpt-in"
+                  bsDatepicker
+                  formControlName="IssueToDate2"
+                  [bsConfig]="{ dateInputFormat: 'DD/MM/YYYY' }"
+                  autocomplete="off"
+                />
+              </div>
+
+              <div class="rpt-sh">Members</div>
+              <!-- style="margin-left: 0.6rem" -->
+              <div class="rpt-f rpt-s4 rpt-row">
+                <label>Male/Female :</label>
+                <select #svGender class="rpt-in" formControlName="GenderControl" (change)="GenderType()">
+                  <option value="0">-ALL-</option>
+                  @for (item of voterDataListModel.GenderDropDown; track item) {
+                    <option [value]="item.Id">{{ item.Description }}</option>
+                  }
+                </select>
+              </div>
+              <!-- style="margin-left: 0.6rem" -->
+              <div class="rpt-f rpt-s4">
+                <label>With/Without Picture :</label>
+                <select #svPic class="rpt-in" formControlName="PictureControl" (change)="PictureType()">
+                  @for (item of voterDataListModel.WithWithoutPicDropDown; track item) {
+                    <option value="0" [value]="item.Id">{{ item.Description }}</option>
+                  }
+                </select>
+              </div>
+            </div>
+
+            <div class="rpt-rg">
+              <span class="rpt-rg__t">Language</span>
+              <div class="rpt-seg rpt-seg--inline">
+                <div class="rpt-seg__o">
+                  <input checked type="radio" value="0" id="LanguageModeRb0" name="LanguageModeRb" formControlName="LanguageModeRb" />
+                  <label for="LanguageModeRb0">English Mode</label>
                 </div>
-                <label class="col-md-1 col-form-label">To :</label>
-                <div class="col-md-2">
-                  <input
-                    id="dateFormat"
-                    type="text"
-                    class="form-control"
-                    bsDatepicker
-                    formControlName="IssueToDate2"
-                    [bsConfig]="{ dateInputFormat: 'DD/MM/YYYY' }"
-                    autocomplete="off"
-                    />
-                  </div>
+                <div class="rpt-seg__o">
+                  <input type="radio" value="1" name="LanguageModeRb" id="LanguageModeRb1" formControlName="LanguageModeRb" />
+                  <label for="LanguageModeRb1">Bangla Mode</label>
                 </div>
+              </div>
+            </div>
+          </div>
 
-                <div class="form-group row">
-                  <div class="col-md-1"></div>
-                  <!-- style="margin-left: 0.6rem" -->
-                  <label class="col-md-2 col-form-label">Male/Female :</label>
+          <div class="rpt-actions">
+            <span class="rpt-hint">Preview / Print — report opens in a new tab, as today</span>
+            <span class="rpt-sp"></span>
+            <div class="rpt-bgp">
+              <button type="button" class="rpt-btn rpt-btn--preview" (click)="getReportToken('CRV')">Preview</button>
+              <button type="button" class="rpt-btn rpt-btn--print" (click)="getReportToken('PDF')">Print</button>
+            </div>
+          </div>
+        </form>
+      </div>
 
-                  <div class="col-md-2">
-                    <select
-                      class="form-control pt-0"
-                      formControlName="GenderControl"
-                      (change)="GenderType()"
-                      >
-                      <option value="0">-ALL-</option>
-                      @for (item of voterDataListModel.GenderDropDown; track item) {
-                        <option
-                          [value]="item.Id"
-                          >
-                          {{ item.Description }}
-                        </option>
-                      }
-                    </select>
-                  </div>
-                </div>
-
-                <div class="form-group row">
-                  <div class="col-md-1"></div>
-                  <!-- style="margin-left: 0.6rem" -->
-                  <label class="col-md-2 col-form-label">With/Without Picture :</label>
-
-                  <div class="col-md-2">
-                    <select
-                      class="form-control pt-0"
-                      formControlName="PictureControl"
-                      (change)="PictureType()"
-                      >
-                      @for (item of voterDataListModel.WithWithoutPicDropDown; track item) {
-                        <option
-                          value="0"
-                          [value]="item.Id"
-                          >
-                          {{ item.Description }}
-                        </option>
-                      }
-                    </select>
-                  </div>
-                </div>
-                <div class="form-group row">
-                  <div class="col-md-1"></div>
-                  <div class="col-md-1">
-                    <input
-                      checked
-                      type="radio"
-                      value="0"
-                      id="LanguageModeRb0"
-                      name="LanguageModeRb"
-                      formControlName="LanguageModeRb"
-                      />
-                    </div>
-
-                    <label class="col-md-2 col-form-label" for="LanguageModeRb0" >English Mode</label>
-
-                    <div class="col-md-1">
-                      <input
-                        type="radio"
-                        value="1"
-                        name="LanguageModeRb"
-                        id="LanguageModeRb1"
-                        formControlName="LanguageModeRb"
-                        />
-                      </div>
-
-                      <label class="col-md-2 col-form-label" for="LanguageModeRb1" >Bangla Mode</label>
-                    </div>
-
-                    <div class="buttons">
-                      <button type="button" class="btn btn-info ml-2" (click)="getReportToken('CRV')">
-                        Preview
-                      </button>
-                      <button type="button" class="btn btn-success ml-2" (click)="getReportToken('PDF')">
-                        Print
-                      </button>
-                    </div>
-                  </form>
-
-                </app-accounting-wrapper>
+      <aside class="rpt-sum" aria-hidden="true">
+        <div class="rpt-sum__h">
+          <small>Selected parameters</small>
+          <b>Voter ID List</b>
+          <div class="rpt-sum__per2">{{ VoterIdForm.value.LanguageModeRb == 1 ? 'Bangla Mode' : 'English Mode' }}</div>
+        </div>
+        <div class="rpt-sum__r">
+          <span>Account Type</span>
+          <b>@if (VoterIdForm.value.IsAccount1Checked) { <span class="rpt-pl rpt-pl--b">{{ svAcc1.selectedOptions[0]?.text }} · {{ svFrom1.value }} → {{ svTo1.value }}</span> } @else { <span class="rpt-pl">No</span> }</b>
+        </div>
+        <div class="rpt-sum__r">
+          <span>Account Type</span>
+          <b>@if (VoterIdForm.value.IsAccount2Checked) { <span class="rpt-pl rpt-pl--b">{{ svAcc2.selectedOptions[0]?.text }} · {{ svFrom2.value }} → {{ svTo2.value }}</span> } @else { <span class="rpt-pl">No</span> }</b>
+        </div>
+        <div class="rpt-sum__r">
+          <span>Male/Female</span>
+          <b>{{ svGender.selectedOptions[0]?.text }}</b>
+        </div>
+        <div class="rpt-sum__r">
+          <span>With/Without Picture</span>
+          <b>{{ svPic.selectedOptions[0]?.text }}</b>
+        </div>
+        <div class="rpt-sum__f">Change a box on the left and this list follows it.</div>
+      </aside>
+    </div>
+  </div>
+</app-accounting-wrapper>

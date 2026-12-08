@@ -1,277 +1,266 @@
 <app-accounting-wrapper>
-  <form [formGroup]="DetailListReportForm" class="mx-auto border col-md-7 pb-2">
-    <p class="bg-dark title">Detail List Report</p>
-
-    <div class="form-group row">
-      <label class="col-md-4 col-form-label">From date:</label>
-      <div class="col-md-3">
-        <input
-          id="dateFormat"
-          type="text"
-          class="form-control"
-          bsDatepicker
-          formControlName="IssueFromDate1"
-          [bsConfig]="{ dateInputFormat: 'DD/MM/YYYY' }"
-          autocomplete="off"
-          (ngModelChange)="applicationDateChange()"
-          />
+  <div class="rpt cu-page">
+    <div class="rpt-top">
+      <div class="rpt-tl">
+        <span class="rpt-ki rpt-ki--filter"></span>
+        <div>
+          <div class="rpt-crumb">CS Reports › Balance Reports › Detail List Report</div>
+          <h1 class="rpt-title">Detail List Report</h1>
         </div>
-        <label class="col-md-2 col-form-label">To date:</label>
-        <div class="col-md-3">
-          <input
-            id="dateFormat"
-            type="text"
-            class="form-control"
-            bsDatepicker
-            formControlName="IssueToDate1"
-            [bsConfig]="{ dateInputFormat: 'DD/MM/YYYY' }"
-            autocomplete="off"
-            (ngModelChange)="applicationDateChange2()"
-            />
+      </div>
+    </div>
+
+    <div class="rpt-cols">
+      <div class="rpt-stack">
+        <form [formGroup]="DetailListReportForm" class="rpt-card">
+          <div class="rpt-card__head">
+            <b>Report parameters</b><small class="rpt-enter">Enter moves to the next box</small>
           </div>
-        </div>
-
-        <div class="form-group row">
-          <div class="col-md-1">
-            <input
-              [(ngModel)]="chbIsAllCollectorStatus"
-              (ngModelChange)="checkIsAllCollectorValue($event)"
-              class="form-check-input ml-1 checkbox"
-              style="margin: 0.8rem"
-              type="checkbox"
-              id="IsAllCollector"
-              formControlName="IsAllCollector"
-              />
+          <div class="rpt-card__body">
+            <div class="rpt-grid">
+              <div class="rpt-f rpt-s4">
+                <label>From date:</label>
+                <input
+                  #svFromDate
+                  id="dateFormat"
+                  type="text"
+                  class="rpt-in"
+                  bsDatepicker
+                  formControlName="IssueFromDate1"
+                  [bsConfig]="{ dateInputFormat: 'DD/MM/YYYY' }"
+                  autocomplete="off"
+                  (ngModelChange)="applicationDateChange()"
+                />
+              </div>
+              <div class="rpt-f rpt-s4">
+                <label>To date:</label>
+                <input
+                  #svToDate
+                  id="dateFormat"
+                  type="text"
+                  class="rpt-in"
+                  bsDatepicker
+                  formControlName="IssueToDate1"
+                  [bsConfig]="{ dateInputFormat: 'DD/MM/YYYY' }"
+                  autocomplete="off"
+                  (ngModelChange)="applicationDateChange2()"
+                />
+              </div>
             </div>
 
-            <label class="col-md-3 col-form-label" for="IsAllCollector"
-              >All Collector Code</label
-              >
-              <div class="col-md-3">
+            <div class="rpt-fl rpt-fl--1">
+              <div class="rpt-fr">
+                <div class="rpt-ck">
+                  <input
+                    [(ngModel)]="chbIsAllCollectorStatus"
+                    (ngModelChange)="checkIsAllCollectorValue($event)"
+                    type="checkbox"
+                    id="IsAllCollector"
+                    formControlName="IsAllCollector"
+                  />
+                  <label for="IsAllCollector">All Collector Code</label>
+                </div>
                 <input
+                  #svCollectorCode
                   appOnlyNumber
                   (focusout)="onChangeCollectorCode($event)"
                   type="text"
-                  class="form-control"
+                  class="rpt-in rpt-mono"
                   id="CollectorCode"
                   formControlName="CollectorCode"
                   name="CollectorCode"
-          [attr.disabled]="
-            DetailListReportForm.value.IsAllCollector ? '' : null
-          "
-                  />
-                </div>
-
-                <div class="col-md-5">
-                  <select
-          [attr.disabled]="
-            DetailListReportForm.value.IsAllCollector ? '' : null
-          "
-                    class="form-control pt-0"
-                    formControlName="Collector"
-                    (change)="onChangeCollector($event)"
-                    >
-                    <option value="0">-Select-</option>
-                    @for (item of inputHelpData.CollectorList; track item) {
-                      <option
-                        [value]="item.Id"
-                        >
-                        {{ item.Description }}
-                      </option>
-                    }
-                  </select>
-                </div>
+                  [attr.disabled]="DetailListReportForm.value.IsAllCollector ? '' : null"
+                />
+                <select
+                  #svCollector
+                  [attr.disabled]="DetailListReportForm.value.IsAllCollector ? '' : null"
+                  class="rpt-in"
+                  formControlName="Collector"
+                  (change)="onChangeCollector($event)"
+                >
+                  <option value="0">-Select-</option>
+                  @for (item of inputHelpData.CollectorList; track item) {
+                    <option [value]="item.Id">{{ item.Description }}</option>
+                  }
+                </select>
               </div>
-
-              <div class="form-group row">
-                <div class="col-md-1">
+              <div class="rpt-fr">
+                <div class="rpt-ck">
                   <input
                     [(ngModel)]="chbIsAllGroupStatus"
                     (ngModelChange)="checkIsAllGroupValue($event)"
-                    class="form-check-input ml-1 checkbox"
-                    style="margin: 0.8rem"
                     type="checkbox"
                     id="IsAllGroup"
                     formControlName="IsAllGroup"
-                    />
-                  </div>
+                  />
+                  <label for="IsAllGroup">All Group Name</label>
+                </div>
+                <input
+                  #svGroupCode
+                  appOnlyNumber
+                  (focusout)="onChangeGroupCode($event)"
+                  type="text"
+                  class="rpt-in rpt-mono"
+                  id="GroupCode"
+                  formControlName="GroupCode"
+                  name="GroupCode"
+                  [attr.disabled]="DetailListReportForm.value.IsAllGroup ? '' : null"
+                />
+                <select
+                  #svGroup
+                  [attr.disabled]="DetailListReportForm.value.IsAllGroup ? '' : null"
+                  class="rpt-in"
+                  formControlName="Group"
+                  (change)="onChangeGroup($event)"
+                >
+                  <option value="0">-Select-</option>
+                  @for (item of inputHelpData.GroupList; track item) {
+                    <option [value]="item.Id">{{ item.Description }}</option>
+                  }
+                </select>
+              </div>
+            </div>
 
-                  <label class="col-md-3 col-form-label" for="IsAllGroup"
-                    >All Group Name</label
-                    >
-                    <div class="col-md-3">
-                      <input
-                        appOnlyNumber
-                        (focusout)="onChangeGroupCode($event)"
-                        type="text"
-                        class="form-control"
-                        id="GroupCode"
-                        formControlName="GroupCode"
-                        name="GroupCode"
-                        [attr.disabled]="DetailListReportForm.value.IsAllGroup ? '' : null"
-                        />
-                      </div>
+            <div class="rpt-cks">
+              <div class="rpt-ck">
+                <input type="checkbox" name="chbCloseAC" id="chbCloseAC" formControlName="chbCloseAC" />
+                <label for="chbCloseAC">With Close A/C (Financial Year)</label>
+              </div>
+              <div class="rpt-ck">
+                <input
+                  [(ngModel)]="chbIsMiscAccStatus"
+                  (ngModelChange)="isMiscAccClick($event)"
+                  type="checkbox"
+                  name="chbMiscAC"
+                  id="chbMiscAC"
+                  formControlName="chbMiscAC"
+                />
+                <label for="chbMiscAC">Misc. Account Report</label>
+              </div>
+              @if (showByOldAC) {
+                <div class="rpt-ck">
+                  <input type="checkbox" name="chbByOldAC" id="chbByOldAC" formControlName="chbByOldAC" />
+                  <label for="chbByOldAC">By Old Account No.</label>
+                </div>
+              }
+            </div>
 
-                      <div class="col-md-5">
-                        <select
-                          [attr.disabled]="DetailListReportForm.value.IsAllGroup ? '' : null"
-                          class="form-control pt-0"
-                          formControlName="Group"
-                          (change)="onChangeGroup($event)"
-                          >
-                          <option value="0">-Select-</option>
-                          @for (item of inputHelpData.GroupList; track item) {
-                            <option
-                              [value]="item.Id"
-                              >
-                              {{ item.Description }}
-                            </option>
-                          }
-                        </select>
-                      </div>
-                    </div>
+            <div class="rpt-rg">
+              <span class="rpt-rg__t">Language</span>
+              <div class="rpt-seg rpt-seg--inline">
+                <div class="rpt-seg__o">
+                  <input checked type="radio" value="0" name="rbLanguage" id="rbLanguage0" formControlName="rbLanguage" />
+                  <label for="rbLanguage0">English Mode</label>
+                </div>
+                <div class="rpt-seg__o">
+                  <input type="radio" value="1" name="rbLanguage" id="rbLanguage1" formControlName="rbLanguage" />
+                  <label for="rbLanguage1">Bangla Mode</label>
+                </div>
+              </div>
+            </div>
+          </div>
 
-                    <div class="form-group row">
-                      <div class="col-md-1">
-                        <input
-                          type="checkbox"
-                          class="form-check-input ml-1 checkbox"
-                          style="margin: 0.8rem"
-                          name="chbCloseAC"
-                          id="chbCloseAC"
-                          formControlName="chbCloseAC"
-                          />
-                        </div>
+          <div class="rpt-actions">
+            <span class="rpt-hint">Preview / Print — report opens in a new tab, as today</span>
+            <span class="rpt-sp"></span>
+            <div class="rpt-bgp">
+              <button type="button" class="rpt-btn rpt-btn--preview" (click)="getReportToken('CRV')">Preview</button>
+              <button type="button" class="rpt-btn rpt-btn--print" (click)="getReportToken('PDF')">Print</button>
+            </div>
+          </div>
+        </form>
 
-                        <label class="col-md-4 col-form-label" for="chbCloseAC"
-                          >With Close A/C (Financial Year)</label
-                          >
+        <!-- grid table start *ngIf="AccTypeGridInfo.length != 0 && gridCheck" -->
+        @if (showAccTypeGridInfo) {
+          <section class="rpt-tc">
+            <div class="rpt-tc__head">
+              <b>Select A/c Types</b><small>tick the types to print</small>
+            </div>
+            <div class="rpt-scroll">
+              <table id="Data" class="rpt-table">
+                <tr>
+                  <th>Select</th>
+                  <th>A/c Type</th>
+                  <th>A/c Title</th>
+                </tr>
+                @for (item of inputHelpData.accTransferAccountTypeList; track item) {
+                  <tr>
+                    <td><input type="checkbox" (change)="selectedItemList(item)" /></td>
+                    <td class="rpt-mono">{{ item.Id }}</td>
+                    <td>{{ item.Description }}</td>
+                  </tr>
+                }
+              </table>
+            </div>
+          </section>
+        }
+        <!-- grid table end -->
+        <!-- Misc Acc grid table start *ngIf="AccTypeGridInfo.length != 0 && gridCheck" -->
+        @if (Grid1DataList.length != 0 && showMiscAccTypeGridInfo) {
+          <section class="rpt-tc">
+            <div class="rpt-tc__head">
+              <b>Select A/c No.</b><small>tick the accounts to print</small>
+            </div>
+            <div class="rpt-scroll">
+              <table id="Data" class="rpt-table">
+                <tr>
+                  <th>Select</th>
+                  <th>A/c No.</th>
+                  <th>A/c Title</th>
+                </tr>
+                @for (item of Grid1DataList; track item) {
+                  <tr>
+                    <td><input type="checkbox" (change)="selectedItemList(item)" /></td>
+                    <td class="rpt-mono">{{ item.Id }}</td>
+                    <td>{{ item.Description }}</td>
+                  </tr>
+                }
+              </table>
+            </div>
+          </section>
+        }
+        <!--Misc Acc grid table end -->
+      </div>
 
-                          <div class="col-md-1">
-                            <input
-                              [(ngModel)]="chbIsMiscAccStatus"
-                              (ngModelChange)="isMiscAccClick($event)"
-                              type="checkbox"
-                              class="form-check-input ml-1 checkbox"
-                              style="margin: 0.8rem"
-                              name="chbMiscAC"
-                              id="chbMiscAC"
-                              formControlName="chbMiscAC"
-                              />
-                            </div>
-
-                            <label class="col-md-4 col-form-label" for="chbMiscAC"
-                              >Misc. Account Report</label
-                              >
-                            </div>
-
-                            @if (showByOldAC) {
-                              <div class="form-group row">
-                                <div class="col-md-1">
-                                  <input
-                                    type="checkbox"
-                                    class="form-check-input ml-1 checkbox"
-                                    style="margin: 0.8rem"
-                                    name="chbByOldAC"
-                                    id="chbByOldAC"
-                                    formControlName="chbByOldAC"
-                                    />
-                                  </div>
-                                  <label class="col-md-4 col-form-label" for="chbByOldAC"
-                                    >By Old Account No.</label
-                                    >
-                                  </div>
-                                }
-
-                                <div class="form-group row">
-                                  <div class="col-md-1">
-                                    <input
-                                      checked
-                                      type="radio"
-                                      value="0"
-                                      name="rbLanguage"
-                                      id="rbLanguage0"
-                                      formControlName="rbLanguage"
-                                      />
-                                    </div>
-
-                                    <label class="col-md-3 col-form-label" for="rbLanguage0"
-                                      >English Mode</label
-                                      >
-
-                                      <div class="col-md-1">
-                                        <input
-                                          type="radio"
-                                          value="1"
-                                          name="rbLanguage"
-                                          id="rbLanguage1"
-                                          formControlName="rbLanguage"
-                                          />
-                                        </div>
-
-                                        <label class="col-md-3 col-form-label" for="rbLanguage1"
-                                          >Bangla Mode</label
-                                          >
-                                        </div>
-
-                                        <div class="buttons">
-                                          <button
-                                            type="button"
-                                            class="btn btn-info ml-2"
-                                            (click)="getReportToken('CRV')"
-                                            >
-                                            Preview
-                                          </button>
-                                          <button
-                                            type="button"
-                                            class="btn btn-success ml-2"
-                                            (click)="getReportToken('PDF')"
-                                            >
-                                            Print
-                                          </button>
-                                        </div>
-                                      </form>
-                                      <!-- grid table start *ngIf="AccTypeGridInfo.length != 0 && gridCheck" -->
-                                      @if (showAccTypeGridInfo) {
-                                        <div class="mx-auto col-md-5 set-height">
-                                          <table id="Data">
-                                            <tr>
-                                              <th>Select</th>
-                                              <th>A/c Type</th>
-                                              <th>A/c Title</th>
-                                            </tr>
-                                            @for (item of inputHelpData.accTransferAccountTypeList; track item) {
-                                              <tr>
-                                                <td><input type="checkbox" (change)="selectedItemList(item)" /></td>
-                                                <td>{{ item.Id }}</td>
-                                                <td>{{ item.Description }}</td>
-                                              </tr>
-                                            }
-                                          </table>
-                                        </div>
-                                      }
-                                      <!-- grid table end -->
-
-                                      <!-- Misc Acc grid table start *ngIf="AccTypeGridInfo.length != 0 && gridCheck" -->
-                                      @if (Grid1DataList.length != 0 && showMiscAccTypeGridInfo) {
-                                        <div
-                                          class="mx-auto col-md-7 set-height"
-                                          >
-                                          <table id="Data">
-                                            <tr>
-                                              <th>Select</th>
-                                              <th>A/c No.</th>
-                                              <th>A/c Title</th>
-                                            </tr>
-                                            @for (item of Grid1DataList; track item) {
-                                              <tr>
-                                                <td><input type="checkbox" (change)="selectedItemList(item)" /></td>
-                                                <td>{{ item.Id }}</td>
-                                                <td>{{ item.Description }}</td>
-                                              </tr>
-                                            }
-                                          </table>
-                                        </div>
-                                      }
-                                      <!--Misc Acc grid table end -->
-                                    </app-accounting-wrapper>
+      <aside class="rpt-sum" aria-hidden="true">
+        <div class="rpt-sum__h">
+          <small>Selected parameters</small>
+          <b>Detail List Report</b>
+          <div class="rpt-sum__per">{{ svFromDate.value }} <i>→</i> {{ svToDate.value }}</div>
+          <div class="rpt-sum__per2">From date → To date</div>
+        </div>
+        <div class="rpt-sum__r">
+          <span>Collector Code</span>
+          <b>@if (DetailListReportForm.value.IsAllCollector) { <span class="rpt-pl">All</span> } @else { <span class="rpt-pl rpt-pl--b">{{ svCollectorCode.value }} · {{ svCollector.selectedOptions[0]?.text }}</span> }</b>
+        </div>
+        <div class="rpt-sum__r">
+          <span>Group Name</span>
+          <b>@if (DetailListReportForm.value.IsAllGroup) { <span class="rpt-pl">All</span> } @else { <span class="rpt-pl rpt-pl--b">{{ svGroupCode.value }} · {{ svGroup.selectedOptions[0]?.text }}</span> }</b>
+        </div>
+        <div class="rpt-sum__r">
+          <span>With Close A/C</span>
+          <b><span class="rpt-pl" [class.rpt-pl--b]="DetailListReportForm.value.chbCloseAC">{{ DetailListReportForm.value.chbCloseAC ? 'Yes' : 'No' }}</span></b>
+        </div>
+        <div class="rpt-sum__r">
+          <span>Misc. Account Report</span>
+          <b><span class="rpt-pl" [class.rpt-pl--b]="DetailListReportForm.value.chbMiscAC">{{ DetailListReportForm.value.chbMiscAC ? 'Yes' : 'No' }}</span></b>
+        </div>
+        @if (showByOldAC) {
+          <div class="rpt-sum__r">
+            <span>By Old Account No.</span>
+            <b><span class="rpt-pl" [class.rpt-pl--b]="DetailListReportForm.value.chbByOldAC">{{ DetailListReportForm.value.chbByOldAC ? 'Yes' : 'No' }}</span></b>
+          </div>
+        }
+        <div class="rpt-sum__r">
+          <span>Language</span>
+          <b><span class="rpt-pl rpt-pl--b">{{ DetailListReportForm.value.rbLanguage == 1 ? 'Bangla Mode' : 'English Mode' }}</span></b>
+        </div>
+        <div class="rpt-sum__r">
+          <span>{{ showMiscAccTypeGridInfo ? 'A/c No. selected' : 'A/c Types selected' }}</span>
+          <b><span class="rpt-pl" [class.rpt-pl--b]="selectedItem.length" [class.rpt-pl--r]="!selectedItem.length">{{ selectedItem.length }}@for (s of selectedItem; track $index) {<span>{{ $first ? ' · ' : ', ' }}{{ s.Id }}</span>}</span></b>
+        </div>
+        <div class="rpt-sum__f">Ticks in the list are counted here so nobody prints with nothing selected.</div>
+      </aside>
+    </div>
+  </div>
+</app-accounting-wrapper>

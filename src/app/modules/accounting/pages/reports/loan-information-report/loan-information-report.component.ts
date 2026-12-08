@@ -18,7 +18,7 @@ import { ToastrService } from 'ngx-toastr';
 @Component({
     selector: 'app-loan-information-report',
     templateUrl: './loan-information-report.component.html',
-    styleUrls: ['./loan-information-report.component.css'],
+    styleUrls: ['./loan-information-report.component.css', '../_report-page.css'],
     changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })

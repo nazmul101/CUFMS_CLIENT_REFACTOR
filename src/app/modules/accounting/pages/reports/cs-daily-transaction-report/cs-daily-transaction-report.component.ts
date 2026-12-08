@@ -28,7 +28,7 @@ import { UserModule, UserInfo } from 'src/app/Models/Common.model';
 @Component({
     selector: 'app-cs-daily-transaction-report',
     templateUrl: './cs-daily-transaction-report.component.html',
-    styleUrls: ['./cs-daily-transaction-report.component.css'],
+    styleUrls: ['./cs-daily-transaction-report.component.css', '../_report-page.css'],
     changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })

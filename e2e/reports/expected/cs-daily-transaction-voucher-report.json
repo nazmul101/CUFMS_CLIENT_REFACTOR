@@ -1,0 +1,19 @@
+{
+  "fields": [
+    "label: Process Date :",
+    "input[text]: id=dateFormat fcn=ProcessDate name=- readonly=false disabled=false",
+    "label: Function Type :",
+    "select: id=- fcn=ChangeFuntionType name=- disabled=false opts=true",
+    "button: Preview id=- fcn=- name=- disabled=false",
+    "button: Print id=- fcn=- name=- disabled=false",
+    "button: About id=- fcn=- name=- disabled=false"
+  ],
+  "enter": [
+    "start: ProcessDate#dateFormat",
+    "body:"
+  ],
+  "enterMap": [
+    "ProcessDate#dateFormat -> body:",
+    "ChangeFuntionType -> ChangeFuntionType"
+  ]
+}

@@ -1,71 +1,84 @@
 <app-accounting-wrapper>
-  <form [formGroup]="LoanExpiryDateForm" class="mx-auto border col-md-7">
-    <p class="bg-dark title">Loan A/cs Expired Date Report</p>
-
-    <div class="form-group row">
-      <label class="col-md-3 col-form-label">Expiry Date:</label>
-      <div class="col-md-7">
-        <input
-          id="dateFormat"
-          type="text"
-          class="form-control"
-          bsDatepicker
-          formControlName="ExpiryDate"
-          [bsConfig]="{ dateInputFormat: 'DD/MM/YYYY' }"
-          autocomplete="off"
-          (ngModelChange)="applicationDateChange()"
-          />
+  <div class="rpt cu-page">
+    <div class="rpt-top">
+      <div class="rpt-tl">
+        <span class="rpt-ki rpt-ki--options"></span>
+        <div>
+          <div class="rpt-crumb">CS Reports › Loan A/cs Reports › Loan Expiry Report</div>
+          <h1 class="rpt-title">Loan A/cs Expired Date Report</h1>
         </div>
       </div>
+    </div>
 
-      <div class="form-group row">
-        <label class="col-md-3 col-form-label"
-          >Account Type:<span class="text-danger">*</span></label
-          >
-          <div class="col-md-3">
-            <input
-              (focusout)="onChangeAccTypeCode($event)"
-              type="text"
-              class="form-control"
-              id="CodeNumber"
-              formControlName="AccTypeCode"
-              name="CodeNumber"
-              />
-            </div>
-
-            <div class="col-md-4">
-              <select
-                class="form-control pt-0"
-                formControlName="AccType"
-                (change)="onChangeAccType($event)"
-                >
-                <option value="0">-Select-</option>
-                @for (item of inputHelpData.loanExpAccountTypeList; track item) {
-                  <option
-                    [value]="item.Id"
-                    >
-                    {{ item.Description }}
-                  </option>
-                }
-              </select>
+    <div class="rpt-cols">
+      <div class="rpt-stack">
+        <form [formGroup]="LoanExpiryDateForm" class="rpt-card">
+          <div class="rpt-card__head">
+            <b>Report parameters</b><small class="rpt-enter">Enter moves to the next box</small>
+          </div>
+          <div class="rpt-card__body">
+            <div class="rpt-grid">
+              <div class="rpt-f rpt-s4">
+                <label>Expiry Date:</label>
+                <input
+                  #svExpiryDate
+                  id="dateFormat"
+                  type="text"
+                  class="rpt-in"
+                  bsDatepicker
+                  formControlName="ExpiryDate"
+                  [bsConfig]="{ dateInputFormat: 'DD/MM/YYYY' }"
+                  autocomplete="off"
+                  (ngModelChange)="applicationDateChange()"
+                />
+              </div>
+              <div class="rpt-f rpt-s8 rpt-row">
+                <label>Account Type:<span class="text-danger">*</span></label>
+                <div class="rpt-cl">
+                  <input
+                    #svAccTypeCode
+                    (focusout)="onChangeAccTypeCode($event)"
+                    type="text"
+                    class="rpt-in rpt-mono"
+                    id="CodeNumber"
+                    formControlName="AccTypeCode"
+                    name="CodeNumber"
+                  />
+                  <select #svAccType class="rpt-in" formControlName="AccType" (change)="onChangeAccType($event)">
+                    <option value="0">-Select-</option>
+                    @for (item of inputHelpData.loanExpAccountTypeList; track item) {
+                      <option [value]="item.Id">{{ item.Description }}</option>
+                    }
+                  </select>
+                </div>
+              </div>
             </div>
           </div>
 
-          <div class="buttons">
-            <button
-              type="button"
-              class="btn btn-info ml-2"
-              (click)="getReportToken('CRV')"
-              >
-              Preview
-            </button>
-            <button
-              type="button"
-              class="btn btn-success ml-2"
-              (click)="getReportToken('PDF')"
-              >
-              Print
-            </button>
+          <div class="rpt-actions">
+            <span class="rpt-hint">Preview / Print — report opens in a new tab, as today</span>
+            <span class="rpt-sp"></span>
+            <div class="rpt-bgp">
+              <button type="button" class="rpt-btn rpt-btn--preview" (click)="getReportToken('CRV')">Preview</button>
+              <button type="button" class="rpt-btn rpt-btn--print" (click)="getReportToken('PDF')">Print</button>
+            </div>
           </div>
         </form>
-      </app-accounting-wrapper>
+      </div>
+
+      <aside class="rpt-sum" aria-hidden="true">
+        <div class="rpt-sum__h">
+          <small>Selected parameters</small>
+          <b>Loan A/cs Expired Date Report</b>
+          <div class="rpt-sum__per">{{ svExpiryDate.value }}</div>
+          <div class="rpt-sum__per2">Expiry Date</div>
+        </div>
+        <div class="rpt-sum__r">
+          <span>Account Type</span>
+          <b><span class="rpt-pl rpt-pl--b">{{ svAccTypeCode.value }} · {{ svAccType.selectedOptions[0]?.text }}</span></b>
+        </div>
+        <div class="rpt-sum__f">Change a box on the left and this list follows it.</div>
+      </aside>
+    </div>
+  </div>
+</app-accounting-wrapper>

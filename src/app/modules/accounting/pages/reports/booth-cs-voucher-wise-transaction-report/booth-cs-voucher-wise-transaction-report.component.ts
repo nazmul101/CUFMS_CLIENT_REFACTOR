@@ -31,7 +31,7 @@ import {
 @Component({
     selector: 'app-booth-cs-voucher-wise-transaction-report',
     templateUrl: './booth-cs-voucher-wise-transaction-report.component.html',
-    styleUrls: ['./booth-cs-voucher-wise-transaction-report.component.css'],
+    styleUrls: ['./booth-cs-voucher-wise-transaction-report.component.css', '../_report-page.css'],
     changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })

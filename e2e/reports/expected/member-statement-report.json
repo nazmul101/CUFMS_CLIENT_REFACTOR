@@ -1,0 +1,33 @@
+{
+  "fields": [
+    "label: Member No:*",
+    "input[text]: id=MemNo fcn=MemNo name=MemNo readonly=false disabled=false",
+    "input[text]: id=- fcn=MemName name=- readonly=false disabled=true",
+    "label: From date:",
+    "input[text]: id=IssueFromDate fcn=IssueFromDate name=- readonly=false disabled=false",
+    "label: To date:",
+    "input[text]: id=dateFormat fcn=IssueToDate name=- readonly=false disabled=false",
+    "label: Active A/c (for blankCheckbox)",
+    "input[checkbox]: id=blankCheckbox fcn=IsActiveAcc name=- value=- checked=true readonly=false disabled=false",
+    "input[radio]: id=rbAccount1 fcn=rbAccount name=rbAccount value=1 checked=true readonly=false disabled=false",
+    "label: Acc.No.wise (for rbAccount1)",
+    "input[radio]: id=rbAccount0 fcn=rbAccount name=rbAccount value=0 checked=false readonly=false disabled=false",
+    "label: Date wise (for rbAccount0)",
+    "button: Preview id=- fcn=- name=- disabled=false",
+    "button: Print id=- fcn=- name=- disabled=false",
+    "button: About id=- fcn=- name=- disabled=false"
+  ],
+  "enter": [
+    "start: MemNo",
+    "IssueFromDate",
+    "body:"
+  ],
+  "enterMap": [
+    "MemNo -> IssueFromDate",
+    "IssueFromDate -> body:",
+    "IssueToDate#dateFormat -> body:",
+    "IsActiveAcc#blankCheckbox -> IsActiveAcc#blankCheckbox",
+    "rbAccount#rbAccount1 -> rbAccount#rbAccount1",
+    "rbAccount#rbAccount0 -> rbAccount#rbAccount0"
+  ]
+}

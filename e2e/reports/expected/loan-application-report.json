@@ -1,0 +1,16 @@
+{
+  "fields": [
+    "label: Loan Application No:",
+    "input[text]: id=loanAppNo fcn=loanAppNo name=loanAppNo readonly=false disabled=false",
+    "button: Preview/Print id=- fcn=- name=- disabled=false",
+    "button: About id=- fcn=- name=- disabled=false"
+  ],
+  "enter": [
+    "start: loanAppNo",
+    "loanAppNo",
+    "loanAppNo"
+  ],
+  "enterMap": [
+    "loanAppNo -> loanAppNo"
+  ]
+}

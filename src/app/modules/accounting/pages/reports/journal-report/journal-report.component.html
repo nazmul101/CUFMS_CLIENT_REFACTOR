@@ -1,489 +1,398 @@
 <app-accounting-wrapper>
-  <form [formGroup]="LoanDisbursementForm" class="mx-auto border col-md-7">
-    <p class="mt-1 bg-dark title">Journal Reports</p>
-
-    <div class="form-group row">
-      <div class="col-md-1">
-        <input
-          [(ngModel)]="chbIsAllAccTypeStatus"
-          (ngModelChange)="checkIsAllAccTypeValue($event)"
-          class="form-check-input ml-1 checkbox"
-          style="margin: 0.8rem"
-          type="checkbox"
-          id="IsAllAccTypeCheckbox"
-          formControlName="IsAllAccType"
-          />
+  <div class="rpt cu-page">
+    <div class="rpt-top">
+      <div class="rpt-tl">
+        <span class="rpt-ki rpt-ki--filter"></span>
+        <div>
+          <div class="rpt-crumb">Accounting Reports › Daily Reports › Journal Reports</div>
+          <h1 class="rpt-title">Journal Reports</h1>
         </div>
-        <!-- style="margin-left: 0.6rem" -->
-        <label class="col-md-3 col-form-label" for="IsAllAccTypeCheckbox" >All GL Code</label>
-        <div class="col-md-3">
-          <input
-            appOnlyNumber
-            (change)="onChangeAccTypeCode($event)"
-            type="text"
-            class="form-control"
-            id="AccTypeCode"
-            formControlName="AccTypeCode"
-            name="AccTypeCode"
-            [attr.disabled]="LoanDisbursementForm.value.IsAllAccType ? '' : null"
-            />
-          </div>
+      </div>
+    </div>
 
-          <div class="col-md-5">
-            <select
-              [attr.disabled]="LoanDisbursementForm.value.IsAllAccType ? '' : null"
-              class="form-control pt-0"
-              formControlName="AccType"
-              (change)="onChangeAccType($event)"
-              >
-              <option value="0">-Select-</option>
-              @for (item of inputHelpData2.GLcodeList; track item) {
-                <option
-                  [value]="item.Id"
-                  >
-                  {{ item.Description }}
-                </option>
-              }
-            </select>
+    <div class="rpt-cols">
+      <div class="rpt-stack">
+        <form [formGroup]="LoanDisbursementForm" class="rpt-card">
+          <div class="rpt-card__head">
+            <b>Report parameters</b><small class="rpt-enter">Tick "All …" or untick to pick one · Enter moves on</small>
           </div>
-        </div>
-
-        <div class="form-group row">
-          <div class="col-md-1">
-            <input
-              [(ngModel)]="chbIsAllTrnTypeStatus"
-              (ngModelChange)="checkIsAllTrnTypeValue($event)"
-              class="form-check-input ml-1 checkbox"
-              style="margin: 0.8rem"
-              type="checkbox"
-              id="IsAllTrnType"
-              formControlName="IsAllTrnType"
-              />
-            </div>
-            <!-- style="margin-left: 0.6rem" -->
-            <label class="col-md-3 col-form-label" for="IsAllTrnType" >All Trn.Type</label>
-            <div class="col-md-3">
-              <input
-                appOnlyNumber
-                (change)="onChangeTrnTypeCode($event)"
-                type="text"
-                class="form-control"
-                id="TrnTypeCode"
-                formControlName="TrnTypeCode"
-                name="TrnTypeCode"
-                [attr.disabled]="LoanDisbursementForm.value.IsAllTrnType ? '' : null"
+          <div class="rpt-card__body">
+            <div class="rpt-sh">Filters</div>
+            <div class="rpt-fl">
+              <div class="rpt-fr">
+                <div class="rpt-ck">
+                  <input
+                    [(ngModel)]="chbIsAllAccTypeStatus"
+                    (ngModelChange)="checkIsAllAccTypeValue($event)"
+                    type="checkbox"
+                    id="IsAllAccTypeCheckbox"
+                    formControlName="IsAllAccType"
+                  />
+                  <label for="IsAllAccTypeCheckbox">All GL Code</label>
+                </div>
+                <input
+                  #svAccTypeCode
+                  appOnlyNumber
+                  (change)="onChangeAccTypeCode($event)"
+                  type="text"
+                  class="rpt-in rpt-mono"
+                  id="AccTypeCode"
+                  formControlName="AccTypeCode"
+                  name="AccTypeCode"
+                  [attr.disabled]="LoanDisbursementForm.value.IsAllAccType ? '' : null"
                 />
-              </div>
-
-              <div class="col-md-5">
                 <select
-                  [attr.disabled]="LoanDisbursementForm.value.IsAllTrnType ? '' : null"
-                  class="form-control pt-0"
-                  formControlName="TrnType"
-                  (change)="onChangeTrnType($event)"
-                  >
+                  #svAccType
+                  [attr.disabled]="LoanDisbursementForm.value.IsAllAccType ? '' : null"
+                  class="rpt-in"
+                  formControlName="AccType"
+                  (change)="onChangeAccType($event)"
+                >
                   <option value="0">-Select-</option>
-                  @for (item of inputHelpData2.TrnTypeList; track item) {
-                    <option
-                      [value]="item.Id"
-                      >
-                      {{ item.Description }}
-                    </option>
+                  @for (item of inputHelpData2.GLcodeList; track item) {
+                    <option [value]="item.Id">{{ item.Description }}</option>
                   }
                 </select>
               </div>
-            </div>
 
-            <div class="form-group row">
-              <div class="col-md-1">
+              <div class="rpt-fr">
+                <div class="rpt-ck">
+                  <input
+                    [(ngModel)]="chbIsAllTrnTypeStatus"
+                    (ngModelChange)="checkIsAllTrnTypeValue($event)"
+                    type="checkbox"
+                    id="IsAllTrnType"
+                    formControlName="IsAllTrnType"
+                  />
+                  <label for="IsAllTrnType">All Trn.Type</label>
+                </div>
                 <input
-                  [(ngModel)]="chbIsAllTrnModeStatus"
-                  (ngModelChange)="checkIsAllTrnModeValue($event)"
-                  class="form-check-input ml-1 checkbox"
-                  style="margin: 0.8rem"
-                  type="checkbox"
-                  id="IsAllTrnMode"
-                  formControlName="IsAllTrnMode"
+                  #svTrnTypeCode
+                  appOnlyNumber
+                  (change)="onChangeTrnTypeCode($event)"
+                  type="text"
+                  class="rpt-in rpt-mono"
+                  id="TrnTypeCode"
+                  formControlName="TrnTypeCode"
+                  name="TrnTypeCode"
+                  [attr.disabled]="LoanDisbursementForm.value.IsAllTrnType ? '' : null"
+                />
+                <select
+                  #svTrnType
+                  [attr.disabled]="LoanDisbursementForm.value.IsAllTrnType ? '' : null"
+                  class="rpt-in"
+                  formControlName="TrnType"
+                  (change)="onChangeTrnType($event)"
+                >
+                  <option value="0">-Select-</option>
+                  @for (item of inputHelpData2.TrnTypeList; track item) {
+                    <option [value]="item.Id">{{ item.Description }}</option>
+                  }
+                </select>
+              </div>
+
+              <div class="rpt-fr">
+                <div class="rpt-ck">
+                  <input
+                    [(ngModel)]="chbIsAllTrnModeStatus"
+                    (ngModelChange)="checkIsAllTrnModeValue($event)"
+                    type="checkbox"
+                    id="IsAllTrnMode"
+                    formControlName="IsAllTrnMode"
+                  />
+                  <label for="IsAllTrnMode">All Trn.Mode</label>
+                </div>
+                <input
+                  #svTrnModeCode
+                  appOnlyNumber
+                  (change)="onChangeTrnModeCode($event)"
+                  type="text"
+                  class="rpt-in rpt-mono"
+                  id="TrnModeCode"
+                  formControlName="TrnModeCode"
+                  name="TrnModeCode"
+                  [attr.disabled]="LoanDisbursementForm.value.IsAllTrnMode ? '' : null"
+                />
+                <select
+                  #svTrnMode
+                  [attr.disabled]="LoanDisbursementForm.value.IsAllTrnMode ? '' : null"
+                  class="rpt-in"
+                  formControlName="TrnMode"
+                  (change)="onChangeTrnMode($event)"
+                >
+                  <option value="0">-Select-</option>
+                  @for (item of inputHelpData2.TrnModeList; track item) {
+                    <option [value]="item.Id">{{ item.Description }}</option>
+                  }
+                </select>
+              </div>
+
+              <div class="rpt-fr">
+                <div class="rpt-ck">
+                  <input
+                    [(ngModel)]="chbIsAllVchNoStatus"
+                    (ngModelChange)="checkIsAllVchNoValue($event)"
+                    type="checkbox"
+                    id="IsAllVchNo"
+                    formControlName="IsAllVchNo"
+                  />
+                  <label for="IsAllVchNo">All Vch.No.</label>
+                </div>
+                <input
+                  #svVchNo
+                  [attr.disabled]="LoanDisbursementForm.value.IsAllVchNo ? '' : null"
+                  disabled="IsVchNoDisabled"
+                  type="text"
+                  class="rpt-in rpt-mono"
+                  id="VchNo"
+                  formControlName="VchNo"
+                  name="VchNo"
+                  [attr.disabled]="LoanDisbursementForm.value.IsAllVchNo ? '' : null"
+                />
+              </div>
+
+              <div class="rpt-fr">
+                <div class="rpt-ck">
+                  <input
+                    [(ngModel)]="chbIsAllGenderStatus"
+                    (ngModelChange)="checkIsAllGenderValue($event)"
+                    type="checkbox"
+                    id="IsAllGenderCheckbox"
+                    formControlName="IsAllGender"
+                  />
+                  <label for="IsAllGenderCheckbox">All Transaction</label>
+                </div>
+                <div class="rpt-fr__wide">
+                  <select
+                    #svGender
+                    [attr.disabled]="LoanDisbursementForm.value.IsAllGender ? '' : null"
+                    class="rpt-in"
+                    formControlName="Gender"
+                  >
+                    <option value="0">-Select-</option>
+                    @for (item of inputHelpData2.TransactionTypeList; track item) {
+                      <option [value]="item.Id">{{ item.Description }}</option>
+                    }
+                  </select>
+                </div>
+              </div>
+
+              <div class="rpt-fr">
+                <div class="rpt-ck">
+                  <input
+                    [(ngModel)]="chbIsAllTellerStatus"
+                    (ngModelChange)="checkIsAllTellerValue($event)"
+                    type="checkbox"
+                    id="IsAllTeller"
+                    formControlName="IsAllTeller"
+                  />
+                  <label for="IsAllTeller">All User Id No</label>
+                </div>
+                <input
+                  #svTellerCode
+                  appOnlyNumber
+                  (change)="onChangeTellerCode($event)"
+                  type="text"
+                  class="rpt-in rpt-mono"
+                  id="TellerCode"
+                  formControlName="TellerCode"
+                  name="TellerCode"
+                  [attr.disabled]="LoanDisbursementForm.value.IsAllTeller ? '' : null"
+                />
+                <select
+                  #svTeller
+                  [attr.disabled]="LoanDisbursementForm.value.IsAllTeller ? '' : null"
+                  class="rpt-in"
+                  formControlName="Teller"
+                  (change)="onChangeTeller($event)"
+                >
+                  <option value="0">-Select-</option>
+                  @for (item of inputHelpData.cashDisbTellerList; track item) {
+                    <option [value]="item.Id">{{ item.Description }}</option>
+                  }
+                </select>
+              </div>
+
+              <div class="rpt-fr">
+                <div class="rpt-ck">
+                  <input
+                    [(ngModel)]="chbIsAllNormalTransactionStatus"
+                    (ngModelChange)="checkIsAllNormalTransactionValue($event)"
+                    type="checkbox"
+                    id="IsAllNormalTransaction"
+                    formControlName="IsAllNormalTransaction"
+                  />
+                  <label for="IsAllNormalTransaction">All Normal Transaction</label>
+                </div>
+                <div class="rpt-fr__wide">
+                  <select
+                    #svNormalTrn
+                    [attr.disabled]="LoanDisbursementForm.value.IsAllNormalTransaction ? '' : null"
+                    class="rpt-in"
+                    formControlName="NormalTransaction"
+                  >
+                    <option value="0">-Select-</option>
+                    @for (item of inputHelpData2.NormalTransactionTypeList; track item) {
+                      <option [value]="item.Id">{{ item.Description }}</option>
+                    }
+                  </select>
+                </div>
+              </div>
+
+              <div class="rpt-fr">
+                <div class="rpt-ck">
+                  <input
+                    [(ngModel)]="chbIsAllPurposeStatus"
+                    (ngModelChange)="checkIsAllPurposeValue($event)"
+                    type="checkbox"
+                    id="IsAllPurpose"
+                    formControlName="IsAllPurpose"
+                  />
+                  <label for="IsAllPurpose">All Transaction Amount</label>
+                </div>
+                <div class="rpt-fr__wide">
+                  <input
+                    #svPurposeCode
+                    [attr.disabled]="LoanDisbursementForm.value.IsAllPurpose ? '' : null"
+                    type="text"
+                    class="rpt-in rpt-num rpt-in--sm"
+                    id="PurposeCode"
+                    formControlName="PurposeCode"
+                    name="PurposeCode"
                   />
                 </div>
-                <!-- style="margin-left: 0.6rem" -->
-                <label class="col-md-3 col-form-label" for="IsAllTrnMode" >All Trn.Mode</label>
-                <div class="col-md-3">
-                  <input
-                    appOnlyNumber
-                    (change)="onChangeTrnModeCode($event)"
-                    type="text"
-                    class="form-control"
-                    id="TrnModeCode"
-                    formControlName="TrnModeCode"
-                    name="TrnModeCode"
-                    [attr.disabled]="LoanDisbursementForm.value.IsAllTrnMode ? '' : null"
-                    />
-                  </div>
+              </div>
+            </div>
 
-                  <div class="col-md-5">
-                    <select
-                      [attr.disabled]="LoanDisbursementForm.value.IsAllTrnMode ? '' : null"
-                      class="form-control pt-0"
-                      formControlName="TrnMode"
-                      (change)="onChangeTrnMode($event)"
-                      >
-                      <option value="0">-Select-</option>
-                      @for (item of inputHelpData2.TrnModeList; track item) {
-                        <option
-                          [value]="item.Id"
-                          >
-                          {{ item.Description }}
-                        </option>
-                      }
-                    </select>
-                  </div>
+            <div class="rpt-rg">
+              <span class="rpt-rg__t">Collection</span>
+              <div class="rpt-seg rpt-seg--inline">
+                <div class="rpt-seg__o">
+                  <input type="radio" value="0" id="rbCollection0" name="rbCollection" formControlName="rbCollection" />
+                  <label for="rbCollection0">All - Collection</label>
                 </div>
+                <div class="rpt-seg__o">
+                  <input type="radio" value="1" name="rbCollection" id="rbCollection1" formControlName="rbCollection" />
+                  <label for="rbCollection1">WithOut Booth Collection</label>
+                </div>
+                <div class="rpt-seg__o">
+                  <input type="radio" value="2" id="rbCollection2" name="rbCollection" formControlName="rbCollection" />
+                  <label for="rbCollection2">Only Booth Collection</label>
+                </div>
+              </div>
+            </div>
 
-                <div class="form-group row">
-                  <div class="col-md-1">
-                    <input
-                      [(ngModel)]="chbIsAllVchNoStatus"
-                      (ngModelChange)="checkIsAllVchNoValue($event)"
-                      class="form-check-input ml-1 checkbox"
-                      style="margin: 0.8rem"
-                      type="checkbox"
-                      id="IsAllVchNo"
-                      formControlName="IsAllVchNo"
-                      />
-                    </div>
-                    <!-- style="margin-left: 0.6rem" -->
-                    <label class="col-md-3 col-form-label" for="IsAllVchNo" >All Vch.No.</label>
-                    <div class="col-md-3">
-                      <input
-                        [attr.disabled]="LoanDisbursementForm.value.IsAllVchNo ? '' : null"
-                        disabled="IsVchNoDisabled"
-                        type="text"
-                        class="form-control"
-                        id="VchNo"
-                        formControlName="VchNo"
-                        name="VchNo"
-                        [attr.disabled]="LoanDisbursementForm.value.IsAllVchNo ? '' : null"
-                        />
-                      </div>
+            <div class="rpt-grid">
+              <div class="rpt-sh">Period</div>
+              <div class="rpt-f rpt-s3">
+                <label>From date:</label>
+                <input
+                  #svFromDate
+                  id="dateFormat"
+                  type="text"
+                  class="rpt-in"
+                  bsDatepicker
+                  formControlName="IssueFromDate"
+                  [bsConfig]="{ dateInputFormat: 'DD/MM/YYYY' }"
+                  autocomplete="off"
+                  (ngModelChange)="applicationDateChange()"
+                />
+              </div>
+              <div class="rpt-f rpt-s3">
+                <label>To date:</label>
+                <input
+                  #svToDate
+                  id="dateFormat"
+                  type="text"
+                  class="rpt-in"
+                  bsDatepicker
+                  formControlName="IssueToDate"
+                  [bsConfig]="{ dateInputFormat: 'DD/MM/YYYY' }"
+                  autocomplete="off"
+                  (ngModelChange)="applicationDateChange2()"
+                />
+              </div>
+            </div>
 
-                      <!-- <div class="col-md-5">
-                      <input
-                        type="text"
-                        formControlName="MemName"
-                        class="form-control"
-                        disabled="true"
-                        />
-                      </div> -->
-                    </div>
+            <div class="rpt-rg">
+              <span class="rpt-rg__t">Report</span>
+              <div class="rpt-seg">
+                <div class="rpt-seg__o">
+                  <input type="radio" value="1" id="rbReportName1" name="rbReportName" formControlName="rbReportName" />
+                  <label for="rbReportName1">GL Detail Transaction Report</label>
+                </div>
+                <div class="rpt-seg__o">
+                  <input type="radio" value="2" id="rbReportName2" name="rbReportName" formControlName="rbReportName" />
+                  <label for="rbReportName2">GL Summary Transacton Report</label>
+                </div>
+                <div class="rpt-seg__o">
+                  <input type="radio" value="3" id="rbReportName3" name="rbReportName" formControlName="rbReportName" />
+                  <label for="rbReportName3">GL Transacton Consolidated Report</label>
+                </div>
+                <div class="rpt-seg__o">
+                  <input type="radio" value="4" id="rbReportName4" name="rbReportName" formControlName="rbReportName" />
+                  <label for="rbReportName4">Voucher Wise Trans.Reports</label>
+                </div>
+              </div>
+            </div>
+          </div>
 
-                    <div class="form-group row">
-                      <div class="col-md-1">
-                        <input
-                          [(ngModel)]="chbIsAllGenderStatus"
-                          (ngModelChange)="checkIsAllGenderValue($event)"
-                          class="form-check-input ml-1 checkbox"
-                          style="margin: 0.8rem"
-                          type="checkbox"
-                          id="IsAllGenderCheckbox"
-                          formControlName="IsAllGender"
-                          />
-                        </div>
-                        <!-- style="margin-left: 0.6rem" -->
-                        <label class="col-md-3 col-form-label" for="IsAllGenderCheckbox" >All Transaction</label>
-                        <div class="col-md-3">
-                          <select
-                            [attr.disabled]="LoanDisbursementForm.value.IsAllGender ? '' : null"
-                            class="form-control pt-0"
-                            formControlName="Gender"
-                            >
-                            <option value="0">-Select-</option>
-                            @for (item of inputHelpData2.TransactionTypeList; track item) {
-                              <option
-                                [value]="item.Id"
-                                >
-                                {{ item.Description }}
-                              </option>
-                            }
-                          </select>
-                        </div>
-                      </div>
+          <div class="rpt-actions">
+            <span class="rpt-hint">Preview / Print — report opens in a new tab, as today</span>
+            <span class="rpt-sp"></span>
+            <div class="rpt-bgp">
+              <button type="button" class="rpt-btn rpt-btn--preview" (click)="getReportToken('CRV')">Preview</button>
+              <button type="button" class="rpt-btn rpt-btn--print" (click)="getReportToken('PDF')">Print</button>
+            </div>
+          </div>
+        </form>
+      </div>
 
-                      <div class="form-group row">
-                        <div class="col-md-1">
-                          <input
-                            [(ngModel)]="chbIsAllTellerStatus"
-                            (ngModelChange)="checkIsAllTellerValue($event)"
-                            class="form-check-input ml-1 checkbox"
-                            style="margin: 0.8rem"
-                            type="checkbox"
-                            id="IsAllTeller"
-                            formControlName="IsAllTeller"
-                            />
-                          </div>
-                          <!-- style="margin-left: 0.6rem" -->
-                          <label class="col-md-3 col-form-label" for="IsAllTeller" >All User Id No</label>
-                          <div class="col-md-3">
-                            <input
-                              appOnlyNumber
-                              (change)="onChangeTellerCode($event)"
-                              type="text"
-                              class="form-control"
-                              id="TellerCode"
-                              formControlName="TellerCode"
-                              name="TellerCode"
-                              [attr.disabled]="LoanDisbursementForm.value.IsAllTeller ? '' : null"
-                              />
-                            </div>
-
-                            <div class="col-md-5">
-                              <select
-                                [attr.disabled]="LoanDisbursementForm.value.IsAllTeller ? '' : null"
-                                class="form-control pt-0"
-                                formControlName="Teller"
-                                (change)="onChangeTeller($event)"
-                                >
-                                <option value="0">-Select-</option>
-                                @for (item of inputHelpData.cashDisbTellerList; track item) {
-                                  <option
-                                    [value]="item.Id"
-                                    >
-                                    {{ item.Description }}
-                                  </option>
-                                }
-                              </select>
-                            </div>
-                          </div>
-
-                          <div class="form-group row">
-                            <div class="col-md-1">
-                              <input
-                                [(ngModel)]="chbIsAllNormalTransactionStatus"
-                                (ngModelChange)="checkIsAllNormalTransactionValue($event)"
-                                class="form-check-input ml-1 checkbox"
-                                style="margin: 0.8rem"
-                                type="checkbox"
-                                id="IsAllNormalTransaction"
-                                formControlName="IsAllNormalTransaction"
-                                />
-                              </div>
-                              <!-- style="margin-left: 0.6rem" -->
-                              <label class="col-md-3 col-form-label" for="IsAllNormalTransaction" >All Normal Transaction</label>
-                              <div class="col-md-3">
-                                <select
-          [attr.disabled]="
-            LoanDisbursementForm.value.IsAllNormalTransaction ? '' : null
-          "
-                                  class="form-control pt-0"
-                                  formControlName="NormalTransaction"
-                                  >
-                                  <option value="0">-Select-</option>
-                                  @for (item of inputHelpData2.NormalTransactionTypeList; track item) {
-                                    <option
-                                      [value]="item.Id"
-                                      >
-                                      {{ item.Description }}
-                                    </option>
-                                  }
-                                </select>
-                              </div>
-                            </div>
-
-                            <div class="form-group row">
-                              <div class="col-md-1">
-                                <input
-                                  [(ngModel)]="chbIsAllPurposeStatus"
-                                  (ngModelChange)="checkIsAllPurposeValue($event)"
-                                  class="form-check-input ml-1 checkbox"
-                                  style="margin: 0.8rem"
-                                  type="checkbox"
-                                  id="IsAllPurpose"
-                                  formControlName="IsAllPurpose"
-                                  />
-                                </div>
-                                <!-- style="margin-left: 0.6rem" -->
-                                <label class="col-md-3 col-form-label" for="IsAllPurpose" >All Transaction Amount</label>
-                                <div class="col-md-3">
-                                  <input
-                                    [attr.disabled]="LoanDisbursementForm.value.IsAllPurpose ? '' : null"
-                                    type="text"
-                                    class="form-control"
-                                    id="PurposeCode"
-                                    formControlName="PurposeCode"
-                                    name="PurposeCode"
-                                    />
-                                  </div>
-
-                                  <!-- <div class="col-md-5">
-                                  <select
-                                    class="form-control"
-                                    formControlName="Purpose"
-                                    disabled="IsPurposeDisabled"
-                                    (change)="onChangePurpose($event)"
-                                    >
-                                    <option value="0">-Select-</option>
-                                    <option
-                                      *ngFor="let item of inputHelpData.LPurposeList"
-                                      [value]="item.Id"
-                                      >
-                                      {{ item.Description }}
-                                    </option>
-                                  </select>
-                                </div> -->
-                              </div>
-
-                              <!-- <div class="form-group row">
-                              <label for="blankCheckbox" class="col-sm-3 col-form-label"
-                                >Skip Loan Purpose</label
-                                >
-                                <div class="col-md-3">
-                                  <input
-                                    class="form-check-input position-static ml-1 checkbox"
-                                    type="checkbox"
-                                    id="chbSkipLoanPurpose"
-                                    formControlName="chbSkipLoanPurpose"
-                                    />
-                                  </div>
-                                </div> -->
-
-                                <div class="form-group row">
-                                  <div class="col-md-1">
-                                    <input
-                                      type="radio"
-                                      value="0"
-                                      id="rbCollection0"
-                                      name="rbCollection"
-                                      formControlName="rbCollection"
-                                      />
-                                    </div>
-
-                                    <label class="col-md-3 col-form-label" for="rbCollection0" >All - Collection</label>
-
-                                    <div class="col-md-1">
-                                      <input
-                                        type="radio"
-                                        value="1"
-                                        name="rbCollection"
-                                        id="rbCollection1"
-                                        formControlName="rbCollection"
-                                        />
-                                      </div>
-
-                                      <label class="col-md-3 col-form-label" for="rbCollection1" >WithOut Booth Collection</label>
-
-                                      <div class="col-md-1">
-                                        <input
-                                          type="radio"
-                                          value="2"
-                                          id="rbCollection2"
-                                          name="rbCollection"
-                                          formControlName="rbCollection"
-                                          />
-                                        </div>
-
-                                        <label class="col-md-3 col-form-label" for="rbCollection2" >Only Booth Collection</label>
-                                      </div>
-
-                                      <div class="form-group row">
-                                        <label class="col-md-4 col-form-label">From date:</label>
-                                        <div class="col-md-3">
-                                          <input
-                                            id="dateFormat"
-                                            type="text"
-                                            class="form-control"
-                                            bsDatepicker
-                                            formControlName="IssueFromDate"
-                                            [bsConfig]="{ dateInputFormat: 'DD/MM/YYYY' }"
-                                            autocomplete="off"
-                                            (ngModelChange)="applicationDateChange()"
-                                            />
-                                          </div>
-                                          <label class="col-md-2 col-form-label">To date:</label>
-                                          <div class="col-md-3">
-                                            <input
-                                              id="dateFormat"
-                                              type="text"
-                                              class="form-control"
-                                              bsDatepicker
-                                              formControlName="IssueToDate"
-                                              [bsConfig]="{ dateInputFormat: 'DD/MM/YYYY' }"
-                                              autocomplete="off"
-                                              (ngModelChange)="applicationDateChange2()"
-                                              />
-                                            </div>
-                                          </div>
-
-                                          <div class="form-group row">
-                                            <div class="col-md-12">
-                                              <input
-                                                type="radio"
-                                                class="form-check-input position-static ml-1 checkbox"
-                                                value="1"
-                                                id="rbReportName1"
-                                                name="rbReportName"
-                                                formControlName="rbReportName"
-                                                />
-                                                <label class="col-md-8 col-form-label" for="rbReportName1"
-                                                  >GL Detail Transaction Report</label
-                                                  >
-                                                </div>
-                                              </div>
-
-                                              <div class="form-group row">
-                                                <div class="col-md-12">
-                                                  <input
-                                                    type="radio"
-                                                    class="form-check-input position-static ml-1 checkbox"
-                                                    value="2"
-                                                    id="rbReportName2"
-                                                    name="rbReportName"
-                                                    formControlName="rbReportName"
-                                                    />
-                                                    <label class="col-md-8 col-form-label" for="rbReportName2"
-                                                      >GL Summary Transacton Report</label
-                                                      >
-                                                    </div>
-                                                  </div>
-
-                                                  <div class="form-group row">
-                                                    <div class="col-md-12">
-                                                      <input
-                                                        type="radio"
-                                                        class="form-check-input position-static ml-1 checkbox"
-                                                        value="3"
-                                                        id="rbReportName3"
-                                                        name="rbReportName"
-                                                        formControlName="rbReportName"
-                                                        />
-                                                        <label class="col-md-8 col-form-label" for="rbReportName3"
-                                                          >GL Transacton Consolidated Report</label
-                                                          >
-                                                        </div>
-                                                      </div>
-
-                                                      <div class="form-group row">
-                                                        <div class="col-md-12">
-                                                          <input
-                                                            type="radio"
-                                                            class="form-check-input position-static ml-1 checkbox"
-                                                            value="4"
-                                                            id="rbReportName4"
-                                                            name="rbReportName"
-                                                            formControlName="rbReportName"
-                                                            />
-                                                            <label class="col-md-8 col-form-label" for="rbReportName4"
-                                                              >Voucher Wise Trans.Reports</label
-                                                              >
-                                                            </div>
-                                                          </div>
-
-                                                          <div class="buttons">
-                                                            <button type="button" class="btn btn-info ml-2" (click)="getReportToken('CRV')">
-                                                              Preview
-                                                            </button>
-                                                            <button type="button" class="btn btn-success ml-2" (click)="getReportToken('PDF')">
-                                                              Print
-                                                            </button>
-                                                          </div>
-                                                        </form>
-                                                      </app-accounting-wrapper>
+      <aside class="rpt-sum" aria-hidden="true">
+        <div class="rpt-sum__h">
+          <small>Selected parameters</small>
+          <b>Journal Reports</b>
+          <div class="rpt-sum__per">{{ svFromDate.value }} <i>→</i> {{ svToDate.value }}</div>
+          <div class="rpt-sum__per2">
+            {{ LoanDisbursementForm.value.rbReportName == 2 ? 'GL Summary Transacton Report' : LoanDisbursementForm.value.rbReportName == 3 ? 'GL Transacton Consolidated Report' : LoanDisbursementForm.value.rbReportName == 4 ? 'Voucher Wise Trans.Reports' : 'GL Detail Transaction Report' }}
+            ·
+            {{ LoanDisbursementForm.value.rbCollection == 1 ? 'WithOut Booth Collection' : LoanDisbursementForm.value.rbCollection == 2 ? 'Only Booth Collection' : 'All - Collection' }}
+          </div>
+        </div>
+        <div class="rpt-sum__r">
+          <span>GL Code</span>
+          <b>@if (LoanDisbursementForm.value.IsAllAccType) { <span class="rpt-pl">All</span> } @else { <span class="rpt-pl rpt-pl--b">{{ svAccTypeCode.value }} · {{ svAccType.selectedOptions[0]?.text }}</span> }</b>
+        </div>
+        <div class="rpt-sum__r">
+          <span>Trn.Type</span>
+          <b>@if (LoanDisbursementForm.value.IsAllTrnType) { <span class="rpt-pl">All</span> } @else { <span class="rpt-pl rpt-pl--b">{{ svTrnTypeCode.value }} · {{ svTrnType.selectedOptions[0]?.text }}</span> }</b>
+        </div>
+        <div class="rpt-sum__r">
+          <span>Trn.Mode</span>
+          <b>@if (LoanDisbursementForm.value.IsAllTrnMode) { <span class="rpt-pl">All</span> } @else { <span class="rpt-pl rpt-pl--b">{{ svTrnModeCode.value }} · {{ svTrnMode.selectedOptions[0]?.text }}</span> }</b>
+        </div>
+        <div class="rpt-sum__r">
+          <span>Vch.No.</span>
+          <b>@if (LoanDisbursementForm.value.IsAllVchNo) { <span class="rpt-pl">All</span> } @else { <span class="rpt-pl rpt-pl--b">{{ svVchNo.value || '—' }}</span> }</b>
+        </div>
+        <div class="rpt-sum__r">
+          <span>Transaction</span>
+          <b>@if (LoanDisbursementForm.value.IsAllGender) { <span class="rpt-pl">All</span> } @else { <span class="rpt-pl rpt-pl--b">{{ svGender.selectedOptions[0]?.text }}</span> }</b>
+        </div>
+        <div class="rpt-sum__r">
+          <span>User Id No</span>
+          <b>@if (LoanDisbursementForm.value.IsAllTeller) { <span class="rpt-pl">All</span> } @else { <span class="rpt-pl rpt-pl--b">{{ svTellerCode.value }} · {{ svTeller.selectedOptions[0]?.text }}</span> }</b>
+        </div>
+        <div class="rpt-sum__r">
+          <span>Normal Transaction</span>
+          <b>@if (LoanDisbursementForm.value.IsAllNormalTransaction) { <span class="rpt-pl">All</span> } @else { <span class="rpt-pl rpt-pl--b">{{ svNormalTrn.selectedOptions[0]?.text }}</span> }</b>
+        </div>
+        <div class="rpt-sum__r">
+          <span>Transaction Amount</span>
+          <b>@if (LoanDisbursementForm.value.IsAllPurpose) { <span class="rpt-pl">All</span> } @else { <span class="rpt-pl rpt-pl--b">{{ svPurposeCode.value || '—' }}</span> }</b>
+        </div>
+        <div class="rpt-sum__f">Rows that are not "All" are shown in blue, so a forgotten filter is easy to see before printing.</div>
+      </aside>
+    </div>
+  </div>
+</app-accounting-wrapper>

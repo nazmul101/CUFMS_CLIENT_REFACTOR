@@ -33,7 +33,7 @@ import { CashCollectionReportByAccService } from 'src/app/services/cash-collecti
 @Component({
     selector: 'app-cash-collection-report-by-a-c-type',
     templateUrl: './cash-collection-report-by-a-c-type.component.html',
-    styleUrls: ['./cash-collection-report-by-a-c-type.component.css'],
+    styleUrls: ['./cash-collection-report-by-a-c-type.component.css', '../_report-page.css'],
     changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })

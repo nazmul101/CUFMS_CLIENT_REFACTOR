@@ -1,171 +1,175 @@
 <app-accounting-wrapper>
-  <form
-    [formGroup]="LoanDisbRecoveryAnalysisForm"
-    class="mx-auto border col-md-7 pb-2"
-    >
-    <p class="bg-dark title">Loan Disbursement & Recovery Analysis Report</p>
-
-    <div class="form-group row">
-      <div class="col-md-1">
-        <input
-          checked
-          type="radio"
-          value="0"
-          name="AccountServiceRb"
-          formControlName="AccountServiceRb"
-          (click)="AccRbSelect()"
-          />
+  <div class="rpt cu-page">
+    <div class="rpt-top">
+      <div class="rpt-tl">
+        <span class="rpt-ki rpt-ki--filter"></span>
+        <div>
+          <div class="rpt-crumb">CS Reports › Loan A/cs Reports › Loan Disb.& Recovery Analysis Report</div>
+          <h1 class="rpt-title">Loan Disbursement & Recovery Analysis Report</h1>
         </div>
-
-        <label class="col-md-3 col-form-label">Loan Recovery Report</label>
       </div>
+    </div>
 
-      <div class="form-group row">
-        <div class="col-md-1">
-          <input
-            type="radio"
-            value="1"
-            name="AccountServiceRb"
-            formControlName="AccountServiceRb"
-            (click)="LoanRbSelect()"
-            />
+    <div class="rpt-cols">
+      <div class="rpt-stack">
+        <form [formGroup]="LoanDisbRecoveryAnalysisForm" class="rpt-card">
+          <div class="rpt-card__head">
+            <b>Report parameters</b><small class="rpt-enter">Enter moves to the next box</small>
           </div>
-
-          <label class="col-md-5 col-form-label"
-            >Weekly Loan Disburse and Recovered</label
-            >
-          </div>
-
-          <div class="form-group row">
-            <div class="col-md-1">
-              <input
-                [(ngModel)]="chbIsAllCollectorStatus"
-                (ngModelChange)="checkIsAllCollectorValue($event)"
-                class="form-check-input ml-1 checkbox"
-                style="margin: 0.8rem"
-                type="checkbox"
-                id="IsAllCollector"
-                formControlName="IsAllCollector"
-                />
+          <div class="rpt-card__body">
+            <div class="rpt-rg">
+              <span class="rpt-rg__t">Report</span>
+              <div class="rpt-seg rpt-seg--inline">
+                <div class="rpt-seg__o">
+                  <input checked type="radio" value="0" name="AccountServiceRb" formControlName="AccountServiceRb" (click)="AccRbSelect()" />
+                  <label>Loan Recovery Report</label>
+                </div>
+                <div class="rpt-seg__o">
+                  <input type="radio" value="1" name="AccountServiceRb" formControlName="AccountServiceRb" (click)="LoanRbSelect()" />
+                  <label>Weekly Loan Disburse and Recovered</label>
+                </div>
               </div>
+            </div>
 
-              <label class="col-md-3 col-form-label">All Collector Code</label>
-              <div class="col-md-3">
+            <div class="rpt-fl rpt-fl--1">
+              <div class="rpt-fr">
+                <div class="rpt-ck">
+                  <input
+                    [(ngModel)]="chbIsAllCollectorStatus"
+                    (ngModelChange)="checkIsAllCollectorValue($event)"
+                    type="checkbox"
+                    id="IsAllCollector"
+                    formControlName="IsAllCollector"
+                  />
+                  <label>All Collector Code</label>
+                </div>
                 <input
+                  #svCollectorCode
                   appOnlyNumber
                   (focusout)="onChangeCollectorCode($event)"
                   type="text"
-                  class="form-control"
+                  class="rpt-in rpt-mono"
                   id="CollectorCode"
                   formControlName="CollectorCode"
                   name="CollectorCode"
+                />
+                <select
+                  #svCollector
+                  [attr.disabled]="LoanDisbRecoveryAnalysisForm.value.IsAllCollector ? '' : null"
+                  disabled="IsCollectorDisabled"
+                  class="rpt-in"
+                  formControlName="Collector"
+                  (change)="onChangeCollector($event)"
+                >
+                  <option value="0">-Select-</option>
+                  @for (item of inputHelpData.CollectorList; track item) {
+                    <option [value]="item.Id">{{ item.Description }}</option>
+                  }
+                </select>
+              </div>
+            </div>
+
+            @if (LoanAccShow) {
+              <div class="rpt-grid">
+                <div class="rpt-f rpt-s4">
+                  <label>From date:</label>
+                  <input
+                    id="dateFormat"
+                    type="text"
+                    class="rpt-in"
+                    bsDatepicker
+                    formControlName="IssueFromDate1"
+                    [bsConfig]="{ dateInputFormat: 'DD/MM/YYYY' }"
+                    autocomplete="off"
+                    (ngModelChange)="applicationDateChange()"
                   />
                 </div>
-
-                <div class="col-md-5">
-                  <select
-          [attr.disabled]="
-            LoanDisbRecoveryAnalysisForm.value.IsAllCollector ? '' : null
-          "
-                    disabled="IsCollectorDisabled"
-                    class="form-control pt-0"
-                    formControlName="Collector"
-                    (change)="onChangeCollector($event)"
-                    >
-                    <option value="0">-Select-</option>
-                    @for (item of inputHelpData.CollectorList; track item) {
-                      <option
-                        [value]="item.Id"
-                        >
-                        {{ item.Description }}
-                      </option>
-                    }
-                  </select>
+                <div class="rpt-f rpt-s4">
+                  <label>To date:</label>
+                  <input
+                    id="dateFormat"
+                    type="text"
+                    class="rpt-in"
+                    bsDatepicker
+                    formControlName="IssueToDate1"
+                    [bsConfig]="{ dateInputFormat: 'DD/MM/YYYY' }"
+                    autocomplete="off"
+                    (ngModelChange)="applicationDateChange2()"
+                  />
                 </div>
               </div>
+            }
 
-              @if (LoanAccShow) {
-                <div class="form-group row">
-                  <label class="col-md-4 col-form-label">From date:</label>
-                  <div class="col-md-3">
-                    <input
-                      id="dateFormat"
-                      type="text"
-                      class="form-control"
-                      bsDatepicker
-                      formControlName="IssueFromDate1"
-                      [bsConfig]="{ dateInputFormat: 'DD/MM/YYYY' }"
-                      autocomplete="off"
-                      (ngModelChange)="applicationDateChange()"
-                      />
-                    </div>
-                    <label class="col-md-2 col-form-label">To date:</label>
-                    <div class="col-md-3">
-                      <input
-                        id="dateFormat"
-                        type="text"
-                        class="form-control"
-                        bsDatepicker
-                        formControlName="IssueToDate1"
-                        [bsConfig]="{ dateInputFormat: 'DD/MM/YYYY' }"
-                        autocomplete="off"
-                        (ngModelChange)="applicationDateChange2()"
-                        />
-                      </div>
-                    </div>
-                  }
+            @if (LoanAccShow2) {
+              <div class="rpt-grid">
+                <div class="rpt-f rpt-s4">
+                  <label>As On Date </label>
+                  <input
+                    id="dateFormat"
+                    type="text"
+                    class="rpt-in"
+                    bsDatepicker
+                    formControlName="IssueFromDate"
+                    [bsConfig]="{ dateInputFormat: 'DD/MM/YYYY' }"
+                    autocomplete="off"
+                    (ngModelChange)="asGoOnDateChange()"
+                  />
+                </div>
+              </div>
+            }
+          </div>
 
-                  @if (LoanAccShow2) {
-                    <div class="form-group row">
-                      <label class="col-md-4 col-form-label">As On Date </label>
-                      <div class="col-md-3">
-                        <input
-                          id="dateFormat"
-                          type="text"
-                          class="form-control"
-                          bsDatepicker
-                          formControlName="IssueFromDate"
-                          [bsConfig]="{ dateInputFormat: 'DD/MM/YYYY' }"
-                          autocomplete="off"
-                          (ngModelChange)="asGoOnDateChange()"
-                          />
-                        </div>
-                      </div>
-                    }
+          <div class="rpt-actions">
+            <span class="rpt-hint">Preview / Print — report opens in a new tab, as today</span>
+            <span class="rpt-sp"></span>
+            <div class="rpt-bgp">
+              <button type="button" class="rpt-btn rpt-btn--preview" (click)="getReportToken('CRV')">Preview</button>
+              <button type="button" class="rpt-btn rpt-btn--print" (click)="getReportToken('PDF')">Print</button>
+            </div>
+          </div>
+        </form>
 
-                    <div class="buttons">
-                      <button
-                        type="button"
-                        class="btn btn-info ml-2"
-                        (click)="getReportToken('CRV')"
-                        >
-                        Preview
-                      </button>
-                      <button
-                        type="button"
-                        class="btn btn-success ml-2"
-                        (click)="getReportToken('PDF')"
-                        >
-                        Print
-                      </button>
-                    </div>
-                  </form>
-                  <!-- grid table start *ngIf="AccTypeGridInfo.length != 0 && gridCheck" -->
-                  <div class="mx-auto col-md-7 set-height">
-                    <table id="Data">
-                      <tr>
-                        <th>Select</th>
-                        <th>A/c Type</th>
-                        <th>A/c Title</th>
-                      </tr>
-                      @for (item of inputHelpData.loanDisbAccountTypeList; track item) {
-                        <tr>
-                          <td><input type="checkbox" (change)="selectedItemList(item)" /></td>
-                          <td>{{ item.Id }}</td>
-                          <td>{{ item.Description }}</td>
-                        </tr>
-                      }
-                    </table>
-                  </div>
-                  <!-- grid table end -->
-                </app-accounting-wrapper>
+        <!-- grid table start *ngIf="AccTypeGridInfo.length != 0 && gridCheck" -->
+        <section class="rpt-tc">
+          <div class="rpt-tc__head">
+            <b>Select A/c Types</b><small>tick the types to print</small>
+          </div>
+          <div class="rpt-scroll">
+            <table id="Data" class="rpt-table">
+              <tr>
+                <th>Select</th>
+                <th>A/c Type</th>
+                <th>A/c Title</th>
+              </tr>
+              @for (item of inputHelpData.loanDisbAccountTypeList; track item) {
+                <tr>
+                  <td><input type="checkbox" (change)="selectedItemList(item)" /></td>
+                  <td class="rpt-mono">{{ item.Id }}</td>
+                  <td>{{ item.Description }}</td>
+                </tr>
+              }
+            </table>
+          </div>
+        </section>
+        <!-- grid table end -->
+      </div>
+
+      <aside class="rpt-sum" aria-hidden="true">
+        <div class="rpt-sum__h">
+          <small>Selected parameters</small>
+          <b>Loan Disbursement & Recovery Analysis Report</b>
+          <div class="rpt-sum__per2">{{ LoanDisbRecoveryAnalysisForm.value.AccountServiceRb == 1 ? 'Weekly Loan Disburse and Recovered' : 'Loan Recovery Report' }}</div>
+        </div>
+        <div class="rpt-sum__r">
+          <span>Collector Code</span>
+          <b>@if (LoanDisbRecoveryAnalysisForm.value.IsAllCollector) { <span class="rpt-pl">All</span> } @else { <span class="rpt-pl rpt-pl--b">{{ svCollectorCode.value }} · {{ svCollector.selectedOptions[0]?.text }}</span> }</b>
+        </div>
+        <div class="rpt-sum__r">
+          <span>A/c Types selected</span>
+          <b><span class="rpt-pl" [class.rpt-pl--b]="selectedItem.length" [class.rpt-pl--r]="!selectedItem.length">{{ selectedItem.length }}@for (s of selectedItem; track $index) {<span>{{ $first ? ' · ' : ', ' }}{{ s.Id }}</span>}</span></b>
+        </div>
+        <div class="rpt-sum__f">Ticks in the list are counted here so nobody prints with nothing selected.</div>
+      </aside>
+    </div>
+  </div>
+</app-accounting-wrapper>

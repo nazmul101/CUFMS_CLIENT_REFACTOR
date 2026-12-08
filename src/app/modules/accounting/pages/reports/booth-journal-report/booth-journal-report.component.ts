@@ -31,7 +31,7 @@ import {
 @Component({
     selector: 'app-booth-journal-report',
     templateUrl: './booth-journal-report.component.html',
-    styleUrls: ['./booth-journal-report.component.css'],
+    styleUrls: ['./booth-journal-report.component.css', '../_report-page.css'],
     changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })

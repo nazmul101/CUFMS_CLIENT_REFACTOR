@@ -1,0 +1,39 @@
+{
+  "fields": [
+    "input[checkbox]: id=CollectorChb fcn=CollectorChb name=- value=0 checked=true readonly=false disabled=false",
+    "label: All Collector Code (for CollectorChb)",
+    "input[text]: id=CollectorCodeInput fcn=CollectorCodeInput name=CollectorCodeInput readonly=false disabled=true",
+    "select: id=- fcn=CollectorCodeDdl name=- disabled=true opts=true",
+    "input[checkbox]: id=GroupChb fcn=GroupChb name=- value=0 checked=true readonly=false disabled=false",
+    "label: All Group No (for GroupChb)",
+    "input[text]: id=GroupTypeInput fcn=GroupNameInput name=GroupNameInput readonly=false disabled=true",
+    "select: id=- fcn=AllGroupDdl name=- disabled=true opts=true",
+    "label: From Date",
+    "input[text]: id=dateFormat fcn=IssueFromDate name=- readonly=false disabled=false",
+    "label: To Date",
+    "input[text]: id=dateFormat fcn=IssueToDate name=- readonly=false disabled=false",
+    "input[radio]: id=LoanInfoeRb0 fcn=LoanInfoeRb name=LoanInfoeRb value=0 checked=true readonly=false disabled=false",
+    "label: Loan On Process (for LoanInfoeRb0)",
+    "input[radio]: id=LoanInfoeRb1 fcn=LoanInfoeRb name=LoanInfoeRb value=1 checked=false readonly=false disabled=false",
+    "label: Loan Approved (for LoanInfoeRb1)",
+    "input[radio]: id=LoanInfoeRb2 fcn=LoanInfoeRb name=LoanInfoeRb value=2 checked=false readonly=false disabled=false",
+    "label: Loan Rejected (for LoanInfoeRb2)",
+    "button: Preview id=- fcn=- name=- disabled=false",
+    "button: Print id=- fcn=- name=- disabled=false",
+    "button: About id=- fcn=- name=- disabled=false"
+  ],
+  "enter": [
+    "start: CollectorChb",
+    "CollectorChb",
+    "CollectorChb"
+  ],
+  "enterMap": [
+    "CollectorChb -> CollectorChb",
+    "GroupChb -> GroupChb",
+    "IssueFromDate#dateFormat -> body:",
+    "IssueToDate#dateFormat -> body:",
+    "LoanInfoeRb#LoanInfoeRb0 -> LoanInfoeRb#LoanInfoeRb0",
+    "LoanInfoeRb#LoanInfoeRb1 -> LoanInfoeRb#LoanInfoeRb1",
+    "LoanInfoeRb#LoanInfoeRb2 -> LoanInfoeRb#LoanInfoeRb2"
+  ]
+}
