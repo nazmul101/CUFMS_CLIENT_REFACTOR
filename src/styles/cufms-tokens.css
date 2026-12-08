@@ -39,10 +39,12 @@
   --cu-nav-current: #ffffff1f;
   --cu-nav-line: #ffffff2e;
 
-  /* Type: Inter for English and numbers, Hind Siliguri for Bangla, mono for account numbers and money */
-  --cu-font-sans: Inter, system-ui, -apple-system, 'Segoe UI', sans-serif;
-  --cu-font-bangla: 'Hind Siliguri', Inter, sans-serif;
-  --cu-font-mono: 'JetBrains Mono', ui-monospace, Consolas, monospace;
+  /* Type (owner choice 2026-12-08, option "গ"): IBM Plex Sans for English, Noto Sans Bengali for Bangla,
+     IBM Plex Mono for account numbers and codes, money in the sans font with tabular figures (--cu-font-num). */
+  --cu-font-sans: 'IBM Plex Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --cu-font-bangla: 'Noto Sans Bengali', 'IBM Plex Sans', sans-serif;
+  --cu-font-mono: 'IBM Plex Mono', ui-monospace, Consolas, monospace;
+  --cu-font-num: var(--cu-font-sans);
 
   /*
    * Big-screen scale. Every size below is "design px x --cu-scale". The design is drawn for a

@@ -217,7 +217,8 @@
   font: 600 calc(16px * var(--cu-scale)) var(--cu-font-mono);
 }
 .cd-table .cu-input.cd-amt {
-  font: 700 calc(18px * var(--cu-scale)) var(--cu-font-mono);
+  font: 700 calc(18px * var(--cu-scale)) var(--cu-font-num);
+  font-variant-numeric: tabular-nums;
   color: #0f2a44;
 }
 .cd-table .cu-input.cd-desc {
@@ -285,7 +286,8 @@
   color: var(--cu-text);
 }
 .cd-table .cd-acc__bal .cu-input {
-  font: 600 calc(12px * var(--cu-scale)) var(--cu-font-mono);
+  font: 600 calc(12px * var(--cu-scale)) var(--cu-font-num);
+  font-variant-numeric: tabular-nums;
   color: #17663a;
 }
 /* no account on this line yet: a dash instead of empty captions */
@@ -389,7 +391,8 @@
   outline: none;
   box-shadow: none;
   text-align: left;
-  font: 700 calc(24px * var(--cu-scale)) var(--cu-font-mono);
+  font: 700 calc(24px * var(--cu-scale)) var(--cu-font-num);
+  font-variant-numeric: tabular-nums;
   color: var(--cu-text);
 }
 .cd-box--rcv {
@@ -528,7 +531,8 @@
   color: #a9c4de;
 }
 .cd-info__bal {
-  font: 700 calc(34px * var(--cu-scale)) var(--cu-font-mono);
+  font: 700 calc(34px * var(--cu-scale)) var(--cu-font-num);
+  font-variant-numeric: tabular-nums;
   letter-spacing: -0.01em;
   line-height: 1.2;
   overflow-wrap: anywhere;
@@ -549,7 +553,8 @@
   color: var(--cu-muted);
 }
 .cd-irow > span:last-child {
-  font: 600 calc(14px * var(--cu-scale)) var(--cu-font-mono);
+  font: 600 calc(14px * var(--cu-scale)) var(--cu-font-num);
+  font-variant-numeric: tabular-nums;
   color: var(--cu-text);
   text-align: right;
 }
