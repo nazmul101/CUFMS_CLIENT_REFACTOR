@@ -30,14 +30,20 @@
   --cu-dashed: #c3cfdd;
   --cu-shadow-pop: 0 10px 30px #16253a22;
 
-  /* Dark left menu */
-  --cu-nav-bg: #163f63;
-  --cu-nav-text: #cfe0f0;
+  /* Left menu: light sidebar (owner choice 2026-12-08, option "খ"). --cu-nav-muted stays the old
+     light-blue: the sign-in page uses it on its dark panel. */
+  --cu-nav-bg: #ffffff;
+  --cu-nav-border: #dbe2ec;
+  --cu-nav-text: #172233;
+  --cu-nav-text-2: #4a5768;
+  --cu-nav-icon: #163f63;
   --cu-nav-muted: #8fb0cf;
-  --cu-nav-active: #1d5c8f;
-  --cu-nav-hover: #ffffff14;
-  --cu-nav-current: #ffffff1f;
-  --cu-nav-line: #ffffff2e;
+  --cu-nav-active: #f2f6fb;
+  --cu-nav-active-text: #163f63;
+  --cu-nav-hover: #f2f6fb;
+  --cu-nav-current: #e4eef8;
+  --cu-nav-current-bar: #1d5c8f;
+  --cu-nav-line: #dbe2ec;
 
   /* Type (owner choice 2026-12-08, option "গ"): IBM Plex Sans for English, Noto Sans Bengali for Bangla,
      IBM Plex Mono for account numbers and codes, money in the sans font with tabular figures (--cu-font-num). */

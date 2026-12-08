@@ -266,6 +266,7 @@
   width: var(--cu-sidebar-w);
   z-index: 1000;
   background: var(--cu-nav-bg);
+  border-right: 1px solid var(--cu-nav-border);
   color: var(--cu-nav-text);
   padding: calc(14px * var(--cu-scale)) calc(10px * var(--cu-scale));
   box-sizing: border-box;
@@ -274,7 +275,7 @@
   font-size: calc(13px * var(--cu-scale));
   line-height: 1.35;
   scrollbar-width: thin;
-  scrollbar-color: #ffffff40 transparent;
+  scrollbar-color: #c3cfdd transparent;
 }
 .cu-sidebar.is-collapsed {
   width: var(--cu-rail-w);
@@ -303,28 +304,34 @@
 .cu-nav-2:focus,
 .cu-nav-3:focus {
   background: var(--cu-nav-hover);
-  color: #fff;
+  color: var(--cu-nav-active-text);
   text-decoration: none;
 }
 .cu-nav-1:focus-visible,
 .cu-nav-2:focus-visible,
 .cu-nav-3:focus-visible {
-  outline: 2px solid #ffffff80;
+  outline: 2px solid var(--cu-nav-current-bar);
   outline-offset: -2px;
 }
 .cu-nav-1 {
   gap: calc(10px * var(--cu-scale));
   padding: calc(8px * var(--cu-scale)) calc(10px * var(--cu-scale));
   border-radius: var(--cu-radius-button);
+  font-weight: 500;
 }
 .cu-nav-1.is-active,
 .cu-nav-1.is-current {
   background: var(--cu-nav-active);
-  color: #fff;
+  color: var(--cu-nav-active-text);
   font-weight: 600;
+}
+.cu-nav-1.is-current {
+  background: var(--cu-nav-current);
+  box-shadow: inset 3px 0 0 var(--cu-nav-current-bar);
 }
 .cu-nav-icon {
   flex: none;
+  color: var(--cu-nav-icon);
 }
 .cu-nav-label {
   flex: 1;
@@ -349,14 +356,16 @@
   gap: calc(6px * var(--cu-scale));
   padding: calc(6px * var(--cu-scale)) calc(10px * var(--cu-scale));
   border-radius: var(--cu-radius-field);
+  color: var(--cu-nav-text-2);
 }
 .cu-nav-2.is-active,
 .cu-nav-2.is-current {
-  color: #fff;
+  color: var(--cu-nav-active-text);
   font-weight: 600;
 }
 .cu-nav-2.is-current {
   background: var(--cu-nav-current);
+  box-shadow: inset 3px 0 0 var(--cu-nav-current-bar);
 }
 .cu-nav-leaves {
   display: flex;
@@ -370,10 +379,12 @@
   display: block;
   padding: calc(5px * var(--cu-scale)) calc(10px * var(--cu-scale));
   border-radius: var(--cu-radius-field);
+  color: var(--cu-nav-text-2);
 }
 .cu-nav-3.is-current {
   background: var(--cu-nav-current);
-  color: #fff;
+  box-shadow: inset 3px 0 0 var(--cu-nav-current-bar);
+  color: var(--cu-nav-active-text);
   font-weight: 600;
 }
 /* Collapsed: a 60 px rail with the level-1 icons only */
