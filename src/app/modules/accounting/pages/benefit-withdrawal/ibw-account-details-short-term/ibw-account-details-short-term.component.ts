@@ -4,7 +4,7 @@ import { IInterestAccountDetails } from '../../../models/interest-withdrawal.mod
 @Component({
     selector: 'app-ibw-account-details-short-term',
     templateUrl: './ibw-account-details-short-term.component.html',
-    styleUrls: ['./ibw-account-details-short-term.component.css'],
+    styleUrls: ['./ibw-account-details-short-term.component.css', '../../_cs-transaction.css'],
     changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })

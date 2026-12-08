@@ -566,6 +566,22 @@
   color: #cfe0f0;
   margin-top: 6px;
 }
+/* balance block whose DOM starts with the Account No. line (child A/C detail components): shown below */
+.ctx-info__bal--col {
+  display: flex;
+  flex-direction: column;
+}
+.ctx-info__bal--col > .ctx-sub {
+  order: 2;
+  display: flex;
+  gap: 6px;
+  align-items: baseline;
+}
+.ctx-info__bal--col > .ctx-sub > label {
+  margin: 0;
+  font: inherit;
+  color: #a9c4de;
+}
 .ctx-ir {
   display: flex;
   justify-content: space-between;
