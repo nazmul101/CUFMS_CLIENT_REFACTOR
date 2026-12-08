@@ -1,87 +1,99 @@
 <app-accounting-wrapper>
-  <form [formGroup]="MemberAdmissionForm" class="mx-auto border col-md-7">
-    <p class="bg-dark title">Member Admission Form</p>
-    <div class="form-group row">
-      <label class="col-md-2 col-form-label">Member [From ] </label>
-      <div class="col-md-2">
-        <input
-          appOnlyNumber
-          type="text"
-          class="form-control"
-          id="MemberFrom"
-          formControlName="MemberFrom"
-          name="MemberFrom"
-          (focusout)="MemberFromCode()"
-          />
-        </div>
-        <div class="col-md-5">
-          <select
-            class="form-control pt-0"
-            formControlName="AllMemberFrom"
-            (change)="MemberFromChange()"
-            >
-            <option value="0">-Select-</option>
-            @for (item of pageLoadModel.MemberFromDropdown; track item) {
-              <option
-                [value]="item.Id"
-                >
-                {{ item.Description }}
-              </option>
-            }
-          </select>
+  <div class="rpt cu-page">
+    <div class="rpt-top">
+      <div class="rpt-tl">
+        <span class="rpt-ki rpt-ki--options"></span>
+        <div>
+          <div class="rpt-crumb">CS Reports › General Reports › Member Admission Form</div>
+          <h1 class="rpt-title">Member Admission Form</h1>
         </div>
       </div>
+    </div>
 
-      <div class="form-group row">
-        <label class="col-md-2 col-form-label">Member [To ] </label>
-        <div class="col-md-2">
-          <input
-            appOnlyNumber
-            type="text"
-            class="form-control"
-            id="MemberTo"
-            formControlName="MemberTo"
-            name="MemberTo"
-            (change)="MemberToCode()"
-            />
+    <div class="rpt-cols">
+      <div class="rpt-stack">
+        <form [formGroup]="MemberAdmissionForm" class="rpt-card">
+          <div class="rpt-card__head">
+            <b>Report parameters</b><small class="rpt-enter">Enter moves to the next box</small>
           </div>
-          <div class="col-md-5">
-            <select
-              class="form-control pt-0"
-              formControlName="AllMemberTo"
-              (change)="MemberToChange()"
-              >
-              <option value="0">-Select-</option>
-              @for (item of pageLoadModel.MemberToDropdown; track item) {
-                <option
-                  [value]="item.Id"
-                  >
-                  {{ item.Description }}
-                </option>
-              }
-            </select>
+          <div class="rpt-card__body">
+            <div class="rpt-grid">
+              <div class="rpt-f rpt-s8">
+                <label>Member [From ] </label>
+                <div class="rpt-cl">
+                  <input
+                    #svFromCode
+                    appOnlyNumber
+                    type="text"
+                    class="rpt-in rpt-mono"
+                    id="MemberFrom"
+                    formControlName="MemberFrom"
+                    name="MemberFrom"
+                    (focusout)="MemberFromCode()"
+                  />
+                  <select #svFrom class="rpt-in" formControlName="AllMemberFrom" (change)="MemberFromChange()">
+                    <option value="0">-Select-</option>
+                    @for (item of pageLoadModel.MemberFromDropdown; track item) {
+                      <option [value]="item.Id">{{ item.Description }}</option>
+                    }
+                  </select>
+                </div>
+              </div>
+              <div class="rpt-f rpt-s8 rpt-row">
+                <label>Member [To ] </label>
+                <div class="rpt-cl">
+                  <input
+                    #svToCode
+                    appOnlyNumber
+                    type="text"
+                    class="rpt-in rpt-mono"
+                    id="MemberTo"
+                    formControlName="MemberTo"
+                    name="MemberTo"
+                    (change)="MemberToCode()"
+                  />
+                  <select #svTo class="rpt-in" formControlName="AllMemberTo" (change)="MemberToChange()">
+                    <option value="0">-Select-</option>
+                    @for (item of pageLoadModel.MemberToDropdown; track item) {
+                      <option [value]="item.Id">{{ item.Description }}</option>
+                    }
+                  </select>
+                </div>
+              </div>
+            </div>
           </div>
-        </div>
 
-        <div class="buttons mb-2">
-          <button
-            type="button"
-            class="btn btn-info ml-2"
-            (click)="getReportToken('CRV')"
-            >
-            Preview
-          </button>
-          <button
-            type="button"
-            class="btn btn-success ml-2"
-            (click)="getReportToken('PDF')"
-            >
-            Print
-          </button>
+          <div class="rpt-actions">
+            <span class="rpt-hint">Preview / Print — report opens in a new tab, as today</span>
+            <span class="rpt-sp"></span>
+            <div class="rpt-btns">
+              <div class="rpt-bgp">
+                <button type="button" class="rpt-btn rpt-btn--preview" (click)="getReportToken('CRV')">Preview</button>
+                <button type="button" class="rpt-btn rpt-btn--print" (click)="getReportToken('PDF')">Print</button>
+              </div>
+              <button type="button" class="rpt-btn rpt-btn--danger" (click)="exitPage()">Exit</button>
+            </div>
+          </div>
+        </form>
+      </div>
 
-          <button type="button" class="btn btn-danger" (click)="exitPage()">
-            Exit
-          </button>
+      <aside class="rpt-sum" aria-hidden="true">
+        <div class="rpt-sum__h">
+          <small>Selected parameters</small>
+          <b>Member Admission Form</b>
+          <div class="rpt-sum__per rpt-mono">{{ svFromCode.value || '…' }} <i>→</i> {{ svToCode.value || '…' }}</div>
+          <div class="rpt-sum__per2">Member [From ] → Member [To ]</div>
         </div>
-      </form>
-    </app-accounting-wrapper>
+        <div class="rpt-sum__r">
+          <span>From</span>
+          <b>{{ svFrom.selectedOptions[0]?.text }}</b>
+        </div>
+        <div class="rpt-sum__r">
+          <span>To</span>
+          <b>{{ svTo.selectedOptions[0]?.text }}</b>
+        </div>
+        <div class="rpt-sum__f">Change a box on the left and this list follows it.</div>
+      </aside>
+    </div>
+  </div>
+</app-accounting-wrapper>

@@ -1,106 +1,106 @@
 <app-accounting-wrapper>
-  <form
-    [formGroup]="LedgerBalanceReportForm"
-    class="mx-auto border col-md-7 pb-2"
-    >
-    <p class="bg-dark title">Product Ledger Balance Report</p>
-    <div class="form-group row">
-      <div class="col-md-1 col-form-label"></div>
-      <label class="col-md-3 col-form-label"> Report Head </label>
-      <div class="col-md-5">
-        <select
-          class="form-control pt-0"
-          formControlName="AllReportHeadDdl"
-          (change)="ReportDdlChange()"
-          >
-          <option value="0">-Select-</option>
-          @for (item of pageLoadModel.AllReportHeadDropdown; track item) {
-            <option
-              [value]="item.Id"
-              >
-              {{ item.Description }}
-            </option>
-          }
-        </select>
+  <div class="rpt cu-page">
+    <div class="rpt-top">
+      <div class="rpt-tl">
+        <span class="rpt-ki rpt-ki--options"></span>
+        <div>
+          <div class="rpt-crumb">CS Reports › Balance Reports › Ledger Balance Report By Ctrl</div>
+          <h1 class="rpt-title">Product Ledger Balance Report</h1>
+        </div>
       </div>
     </div>
 
-    <div class="form-group row">
-      <div class="col-md-1 col-form-label">
-        <input
-          class="form-check-input ml-1 checkbox"
-          style="margin: 0.8rem"
-          type="checkbox"
-          id="GroupChb"
-          value="0"
-          formControlName="GroupChb"
-          (change)="ChbForGroupCode()"
-          />
-        </div>
-        <label class="col-md-3 col-form-label" for="GroupChb">All Group </label>
-        <div class="col-md-2">
-          <input
-            appOnlyNumber
-            type="text"
-            class="form-control"
-            id="AllGroupCodeInput"
-            formControlName="AllGroupCodeInput"
-            name="AllGroupCodeInput"
-            (focusout)="GroupCodeChange()"
-            [attr.disabled]="LedgerBalanceReportForm.value.GroupChb ? '' : null"
-            />
+    <div class="rpt-cols">
+      <div class="rpt-stack">
+        <form [formGroup]="LedgerBalanceReportForm" class="rpt-card">
+          <div class="rpt-card__head">
+            <b>Report parameters</b><small class="rpt-enter">Enter moves to the next box</small>
           </div>
-          <div class="col-md-3">
-            <select
-              class="form-control pt-0"
-              formControlName="AllGroupDdl"
-              (change)="GroupDdlChange()"
-              >
-              <option value="0">-Select-</option>
-              @for (item of pageLoadModel.AllGroupDropdown; track item) {
-                <option
-                  [value]="item.Id"
-                  >
-                  {{ item.Description }}
-                </option>
-              }
-            </select>
-          </div>
-        </div>
+          <div class="rpt-card__body">
+            <div class="rpt-grid">
+              <div class="rpt-f rpt-s8">
+                <label> Report Head </label>
+                <select #svHead class="rpt-in" formControlName="AllReportHeadDdl" (change)="ReportDdlChange()">
+                  <option value="0">-Select-</option>
+                  @for (item of pageLoadModel.AllReportHeadDropdown; track item) {
+                    <option [value]="item.Id">{{ item.Description }}</option>
+                  }
+                </select>
+              </div>
+            </div>
 
-        <div class="form-group row">
-          <div class="col-md-1 col-form-label"></div>
+            <div class="rpt-fl rpt-fl--1">
+              <div class="rpt-fr">
+                <div class="rpt-ck">
+                  <input type="checkbox" id="GroupChb" value="0" formControlName="GroupChb" (change)="ChbForGroupCode()" />
+                  <label for="GroupChb">All Group </label>
+                </div>
+                <input
+                  #svGroupCode
+                  appOnlyNumber
+                  type="text"
+                  class="rpt-in rpt-mono"
+                  id="AllGroupCodeInput"
+                  formControlName="AllGroupCodeInput"
+                  name="AllGroupCodeInput"
+                  (focusout)="GroupCodeChange()"
+                  [attr.disabled]="LedgerBalanceReportForm.value.GroupChb ? '' : null"
+                />
+                <select #svGroup class="rpt-in" formControlName="AllGroupDdl" (change)="GroupDdlChange()">
+                  <option value="0">-Select-</option>
+                  @for (item of pageLoadModel.AllGroupDropdown; track item) {
+                    <option [value]="item.Id">{{ item.Description }}</option>
+                  }
+                </select>
+              </div>
+            </div>
 
-          <label class="col-md-3 col-form-label">As On </label>
-          <div class="col-md-5">
-            <input
-              id="dateFormat"
-              type="text"
-              class="form-control"
-              bsDatepicker
-              formControlName="IssueFromDate"
-              [bsConfig]="{ dateInputFormat: 'DD/MM/YYYY' }"
-              autocomplete="off"
-              (ngModelChange)="applicationDateChange()"
-              />
+            <div class="rpt-grid">
+              <div class="rpt-f rpt-s4">
+                <label>As On </label>
+                <input
+                  #svAsOn
+                  id="dateFormat"
+                  type="text"
+                  class="rpt-in"
+                  bsDatepicker
+                  formControlName="IssueFromDate"
+                  [bsConfig]="{ dateInputFormat: 'DD/MM/YYYY' }"
+                  autocomplete="off"
+                  (ngModelChange)="applicationDateChange()"
+                />
+              </div>
             </div>
           </div>
 
-          <div class="buttons">
-            <button
-              type="button"
-              class="btn btn-info ml-2"
-              (click)="getReportToken('CRV')"
-              >
-              Preview
-            </button>
-            <button
-              type="button"
-              class="btn btn-success ml-2"
-              (click)="getReportToken('PDF')"
-              >
-              Print
-            </button>
+          <div class="rpt-actions">
+            <span class="rpt-hint">Preview / Print — report opens in a new tab, as today</span>
+            <span class="rpt-sp"></span>
+            <div class="rpt-bgp">
+              <button type="button" class="rpt-btn rpt-btn--preview" (click)="getReportToken('CRV')">Preview</button>
+              <button type="button" class="rpt-btn rpt-btn--print" (click)="getReportToken('PDF')">Print</button>
+            </div>
           </div>
         </form>
-      </app-accounting-wrapper>
+      </div>
+
+      <aside class="rpt-sum" aria-hidden="true">
+        <div class="rpt-sum__h">
+          <small>Selected parameters</small>
+          <b>Product Ledger Balance Report</b>
+          <div class="rpt-sum__per">{{ svAsOn.value }}</div>
+          <div class="rpt-sum__per2">As On</div>
+        </div>
+        <div class="rpt-sum__r">
+          <span>Report Head</span>
+          <b>{{ svHead.selectedOptions[0]?.text }}</b>
+        </div>
+        <div class="rpt-sum__r">
+          <span>Group</span>
+          <b>@if (LedgerBalanceReportForm.value.GroupChb) { <span class="rpt-pl">All</span> } @else { <span class="rpt-pl rpt-pl--b">{{ svGroupCode.value }} · {{ svGroup.selectedOptions[0]?.text }}</span> }</b>
+        </div>
+        <div class="rpt-sum__f">Change a box on the left and this list follows it.</div>
+      </aside>
+    </div>
+  </div>
+</app-accounting-wrapper>

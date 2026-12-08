@@ -22,7 +22,7 @@ import { MemberDetailsCode } from 'src/app/interfaces/loan-info-report';
 @Component({
     selector: 'app-deposit-maturity-report',
     templateUrl: './deposit-maturity-report.component.html',
-    styleUrls: ['./deposit-maturity-report.component.css'],
+    styleUrls: ['./deposit-maturity-report.component.css', '../_report-page.css'],
     changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })

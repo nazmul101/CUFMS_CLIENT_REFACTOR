@@ -1,93 +1,95 @@
 <app-main-wrapper [module]="module">
-  <form
-    [formGroup]="MemberNumberGenerateReportForm"
-    class="mx-auto border col-md-7"
-    >
-    <p class="bg-dark title">Generate New Member No. List</p>
-
-    <div class="form-group row">
-      <label class="col-md-3 col-form-label">Member Type :</label>
-      <div class="col-md-4">
-        <input
-          (keydown)="onEnterMemberTypeHandler($event)"
-          type="text"
-          class="form-control"
-          id="CodeNumber"
-          formControlName="Code"
-          name="CodeNumber"
-          />
-        </div>
-        <div class="col-md-5">
-          <select
-            class="form-control pt-0"
-            formControlName="MemberType"
-            (change)="onChangeMemberType($event)"
-            >
-            <option value="0">-Select-</option>
-            @for (item of inputHelpData.MemberTypeList; track item) {
-              <option
-                [value]="item.Id"
-                >
-                {{ item.Description }}
-              </option>
-            }
-          </select>
+  <div class="rpt cu-page">
+    <div class="rpt-top">
+      <div class="rpt-tl">
+        <span class="rpt-ki rpt-ki--options"></span>
+        <div>
+          <div class="rpt-crumb">{{ module == '3' ? 'Booth' : 'CS Reports › General Reports' }} › Generate New Member Number List</div>
+          <h1 class="rpt-title">Generate New Member No. List</h1>
         </div>
       </div>
+    </div>
 
-      <div class="form-group row">
-        <label class="col-md-3 col-form-label">Member No.From:</label>
-        <div class="col-md-4">
-          <input
-            (keydown)="onEnterMemberNoFromHandler($event)"
-            type="text"
-            class="form-control"
-            id="MemberNoFrom"
-            formControlName="MemberNoFrom"
-            name="MemberNoFrom"
-            />
+    <div class="rpt-cols">
+      <div class="rpt-stack">
+        <form [formGroup]="MemberNumberGenerateReportForm" class="rpt-card">
+          <div class="rpt-card__head">
+            <b>Report parameters</b><small class="rpt-enter">Enter moves to the next box</small>
           </div>
-          <label class="col-md-1 col-form-label">To :</label>
-          <div class="col-md-4">
-            <input
-              type="text"
-              class="form-control"
-              id="MemberNoTo"
-              formControlName="MemberNoTo"
-              name="MemberNoTo"
-              />
+          <div class="rpt-card__body">
+            <div class="rpt-grid">
+              <div class="rpt-f rpt-s8">
+                <label>Member Type :</label>
+                <div class="rpt-cl">
+                  <input
+                    #svCode
+                    (keydown)="onEnterMemberTypeHandler($event)"
+                    type="text"
+                    class="rpt-in rpt-mono"
+                    id="CodeNumber"
+                    formControlName="Code"
+                    name="CodeNumber"
+                  />
+                  <select #svType class="rpt-in" formControlName="MemberType" (change)="onChangeMemberType($event)">
+                    <option value="0">-Select-</option>
+                    @for (item of inputHelpData.MemberTypeList; track item) {
+                      <option [value]="item.Id">{{ item.Description }}</option>
+                    }
+                  </select>
+                </div>
+              </div>
+              <div class="rpt-f rpt-s4 rpt-row">
+                <label>Member No.From:</label>
+                <input
+                  #svFrom
+                  (keydown)="onEnterMemberNoFromHandler($event)"
+                  type="text"
+                  class="rpt-in rpt-mono"
+                  id="MemberNoFrom"
+                  formControlName="MemberNoFrom"
+                  name="MemberNoFrom"
+                />
+              </div>
+              <div class="rpt-f rpt-s4">
+                <label>To :</label>
+                <input #svTo type="text" class="rpt-in rpt-mono" id="MemberNoTo" formControlName="MemberNoTo" name="MemberNoTo" />
+              </div>
+              <!-- hidden="true" -->
+              <div class="rpt-ck rpt-ck--rev rpt-s4 rpt-row">
+                <label for="blankCheckbox">Only New Member</label>
+                <input type="checkbox" id="blankCheckbox" formControlName="IsOnlyNewMember" />
+              </div>
             </div>
           </div>
 
-          <!-- hidden="true" -->
-          <div class="form-group row">
-            <label for="blankCheckbox" class="col-sm-3 col-form-label"
-              >Only New Member</label
-              >
-              <div class="col-md-3">
-                <input
-                  class="form-check-input position-static ml-1 checkbox"
-                  type="checkbox"
-                  id="blankCheckbox"
-                  formControlName="IsOnlyNewMember"
-                  />
-                </div>
-              </div>
-              <div class="buttons">
-                <button
-                  type="button"
-                  class="btn btn-info ml-2"
-                  (click)="getReportToken('CRV')"
-                  >
-                  Preview
-                </button>
-                <button
-                  type="button"
-                  class="btn btn-success ml-2"
-                  (click)="getReportToken('PDF')"
-                  >
-                  Print
-                </button>
-              </div>
-            </form>
-          </app-main-wrapper>
+          <div class="rpt-actions">
+            <span class="rpt-hint">Preview / Print — report opens in a new tab, as today</span>
+            <span class="rpt-sp"></span>
+            <div class="rpt-bgp">
+              <button type="button" class="rpt-btn rpt-btn--preview" (click)="getReportToken('CRV')">Preview</button>
+              <button type="button" class="rpt-btn rpt-btn--print" (click)="getReportToken('PDF')">Print</button>
+            </div>
+          </div>
+        </form>
+      </div>
+
+      <aside class="rpt-sum" aria-hidden="true">
+        <div class="rpt-sum__h">
+          <small>Selected parameters</small>
+          <b>Generate New Member No. List</b>
+          <div class="rpt-sum__per rpt-mono">{{ svFrom.value || '…' }} <i>→</i> {{ svTo.value || '…' }}</div>
+          <div class="rpt-sum__per2">Member No. From → To</div>
+        </div>
+        <div class="rpt-sum__r">
+          <span>Member Type</span>
+          <b><span class="rpt-pl rpt-pl--b">{{ svCode.value }} · {{ svType.selectedOptions[0]?.text }}</span></b>
+        </div>
+        <div class="rpt-sum__r">
+          <span>Only New Member</span>
+          <b><span class="rpt-pl" [class.rpt-pl--b]="MemberNumberGenerateReportForm.value.IsOnlyNewMember">{{ MemberNumberGenerateReportForm.value.IsOnlyNewMember ? 'Yes' : 'No' }}</span></b>
+        </div>
+        <div class="rpt-sum__f">Change a box on the left and this list follows it.</div>
+      </aside>
+    </div>
+  </div>
+</app-main-wrapper>

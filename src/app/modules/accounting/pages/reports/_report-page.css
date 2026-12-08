@@ -1004,3 +1004,13 @@
   color: var(--cu-danger);
   font-weight: 700;
 }
+/* "To" + second box inside a filter row's list column */
+.rpt-fr > .rpt-inline {
+  flex-wrap: nowrap;
+  gap: var(--cu-space-2);
+}
+.rpt .rpt-fr > .rpt-inline > .rpt-in {
+  flex: 1 1 0;
+  width: auto;
+  min-width: 0;
+}

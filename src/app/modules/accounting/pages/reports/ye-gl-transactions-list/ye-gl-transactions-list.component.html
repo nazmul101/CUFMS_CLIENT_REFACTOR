@@ -1,30 +1,58 @@
 <app-accounting-wrapper>
-  <form [formGroup]="GLYearTransactionList" class="cu-page sfx cu-ui">
-    <div class="sf-top">
-      <div>
-        <div class="cu-crumb">Special Function &rsaquo; Year End Transaction &rsaquo; YE GL Transactions List</div>
-        <h1 class="cu-page-title">GL Year End Transaction List</h1>
-      </div>
-    </div>
-    <section class="cu-card">
-      <div class="cu-card__head"><b>Report Parameters</b></div>
-      <div class="cu-card__body cu-form-grid">
-        <div class="cu-field cu-span-4">
-          <label class="cu-label">Transaction Date </label>
-          <input
-            id="dateFormat"
-            type="text"
-            class="cu-input cu-mono"
-            bsDatepicker
-            formControlName="IssueFromDate"
-            [bsConfig]="{ dateInputFormat: 'DD/MM/YYYY' }"
-            autocomplete="off"
-          />
+  <div class="rpt cu-page">
+    <div class="rpt-top">
+      <div class="rpt-tl">
+        <span class="rpt-ki rpt-ki--options"></span>
+        <div>
+          <div class="rpt-crumb">Special Function › Year End Transaction › YE GL Transactions List</div>
+          <h1 class="rpt-title">GL Year End Transaction List</h1>
         </div>
       </div>
-      <div class="sf-bar">
-        <button type="button" class="cu-btn cu-btn--primary" (click)="getReportToken()">Print</button>
+    </div>
+
+    <div class="rpt-cols">
+      <div class="rpt-stack">
+        <form [formGroup]="GLYearTransactionList" class="rpt-card">
+          <div class="rpt-card__head">
+            <b>Report parameters</b><small class="rpt-enter">Enter moves to the next box</small>
+          </div>
+          <div class="rpt-card__body">
+            <div class="rpt-grid">
+              <div class="rpt-f rpt-s4">
+                <label>Transaction Date </label>
+                <input
+                  #svTrnDate
+                  id="dateFormat"
+                  type="text"
+                  class="rpt-in"
+                  bsDatepicker
+                  formControlName="IssueFromDate"
+                  [bsConfig]="{ dateInputFormat: 'DD/MM/YYYY' }"
+                  autocomplete="off"
+                />
+              </div>
+            </div>
+          </div>
+
+          <div class="rpt-actions">
+            <span class="rpt-hint">Print — report opens in a new tab, as today</span>
+            <span class="rpt-sp"></span>
+            <div class="rpt-bgp">
+              <button type="button" class="rpt-btn rpt-btn--primary" (click)="getReportToken()">Print</button>
+            </div>
+          </div>
+        </form>
       </div>
-    </section>
-  </form>
+
+      <aside class="rpt-sum" aria-hidden="true">
+        <div class="rpt-sum__h">
+          <small>Selected parameters</small>
+          <b>GL Year End Transaction List</b>
+          <div class="rpt-sum__per">{{ svTrnDate.value }}</div>
+          <div class="rpt-sum__per2">Transaction Date</div>
+        </div>
+        <div class="rpt-sum__f">Change a box on the left and this list follows it.</div>
+      </aside>
+    </div>
+  </div>
 </app-accounting-wrapper>

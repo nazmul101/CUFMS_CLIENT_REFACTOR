@@ -1,48 +1,82 @@
 <app-accounting-wrapper>
-  <form [formGroup]="YEGLTrialBalanceForm" class="cu-page sfx cu-ui">
-    <div class="sf-top">
-      <div>
-        <div class="cu-crumb">Special Function &rsaquo; Year End Transaction &rsaquo; YE GL Trial Balance Report</div>
-        <h1 class="cu-page-title">YE GL Trial Balance Report</h1>
+  <div class="rpt cu-page">
+    <div class="rpt-top">
+      <div class="rpt-tl">
+        <span class="rpt-ki rpt-ki--options"></span>
+        <div>
+          <div class="rpt-crumb">Special Function › Year End Transaction › YE GL Trial Balance Report</div>
+          <h1 class="rpt-title">YE GL Trial Balance Report</h1>
+        </div>
       </div>
     </div>
-    <section class="cu-card">
-      <div class="cu-card__head"><b>Report Parameters</b></div>
-      <div class="cu-card__body cu-form-grid">
-        <div class="cu-field cu-span-4">
-          <label class="cu-label">From Date </label>
-          <input
-            id="dateFormat"
-            type="text"
-            class="cu-input cu-mono"
-            bsDatepicker
-            formControlName="IssueFromDate"
-            [bsConfig]="{ dateInputFormat: 'DD/MM/YYYY' }"
-            autocomplete="off"
-            (ngModelChange)="applicationDateChange()"
-          />
-        </div>
-        <div class="cu-field cu-span-4">
-          <label class="cu-label">To Date </label>
-          <input
-            id="dateFormat"
-            type="text"
-            class="cu-input cu-mono"
-            bsDatepicker
-            formControlName="IssueToDate"
-            [bsConfig]="{ dateInputFormat: 'DD/MM/YYYY' }"
-            autocomplete="off"
-            (ngModelChange)="applicationDateChange2()"
-          />
-        </div>
-        <div class="cu-field cu-span-4 cu-row-start sf-bar">
-          <input type="checkbox" id="showZeroChb" formControlName="showZeroChb" />
-          <label class="cu-label">Show Zero ?</label>
-        </div>
+
+    <div class="rpt-cols">
+      <div class="rpt-stack">
+        <form [formGroup]="YEGLTrialBalanceForm" class="rpt-card">
+          <div class="rpt-card__head">
+            <b>Report parameters</b><small class="rpt-enter">Enter moves to the next box</small>
+          </div>
+          <div class="rpt-card__body">
+            <div class="rpt-grid">
+              <div class="rpt-f rpt-s4">
+                <label>From Date </label>
+                <input
+                  #svFromDate
+                  id="dateFormat"
+                  type="text"
+                  class="rpt-in"
+                  bsDatepicker
+                  formControlName="IssueFromDate"
+                  [bsConfig]="{ dateInputFormat: 'DD/MM/YYYY' }"
+                  autocomplete="off"
+                  (ngModelChange)="applicationDateChange()"
+                />
+              </div>
+              <div class="rpt-f rpt-s4">
+                <label>To Date </label>
+                <input
+                  #svToDate
+                  id="dateFormat"
+                  type="text"
+                  class="rpt-in"
+                  bsDatepicker
+                  formControlName="IssueToDate"
+                  [bsConfig]="{ dateInputFormat: 'DD/MM/YYYY' }"
+                  autocomplete="off"
+                  (ngModelChange)="applicationDateChange2()"
+                />
+              </div>
+            </div>
+
+            <div class="rpt-ck">
+              <input type="checkbox" id="showZeroChb" formControlName="showZeroChb" />
+              <label>Show Zero ?</label>
+            </div>
+          </div>
+
+          <div class="rpt-actions">
+            <span class="rpt-hint">Print — report opens in a new tab, as today</span>
+            <span class="rpt-sp"></span>
+            <div class="rpt-bgp">
+              <button type="button" class="rpt-btn rpt-btn--primary" (click)="getReportToken()">Print</button>
+            </div>
+          </div>
+        </form>
       </div>
-      <div class="sf-bar">
-        <button type="button" class="cu-btn cu-btn--primary" (click)="getReportToken()">Print</button>
-      </div>
-    </section>
-  </form>
+
+      <aside class="rpt-sum" aria-hidden="true">
+        <div class="rpt-sum__h">
+          <small>Selected parameters</small>
+          <b>YE GL Trial Balance Report</b>
+          <div class="rpt-sum__per">{{ svFromDate.value }} <i>→</i> {{ svToDate.value }}</div>
+          <div class="rpt-sum__per2">From Date → To Date</div>
+        </div>
+        <div class="rpt-sum__r">
+          <span>Show Zero ?</span>
+          <b><span class="rpt-pl" [class.rpt-pl--b]="YEGLTrialBalanceForm.value.showZeroChb">{{ YEGLTrialBalanceForm.value.showZeroChb ? 'Yes' : 'No' }}</span></b>
+        </div>
+        <div class="rpt-sum__f">Change a box on the left and this list follows it.</div>
+      </aside>
+    </div>
+  </div>
 </app-accounting-wrapper>

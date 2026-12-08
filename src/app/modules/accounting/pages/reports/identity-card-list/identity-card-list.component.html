@@ -1,189 +1,120 @@
 <app-accounting-wrapper>
-  <form [formGroup]="IdentityCardReportForm" class="mx-auto border col-md-7">
-    <p class="bg-dark title">Identity Card List</p>
-    <div class="form-group row">
-      <div class="col-md-12">
-        <input
-          type="radio"
-          class="form-check-input position-static ml-1 checkbox"
-          value="1"
-          id="rbReportName1"
-          name="rbReportName"
-          formControlName="rbReportName"
-          (click)="AllMemberRb()"
-          />
-          <label class="col-md-8 col-form-label" for="rbReportName1"
-            >All Member</label
-            >
-          </div>
+  <div class="rpt cu-page">
+    <div class="rpt-top">
+      <div class="rpt-tl">
+        <span class="rpt-ki rpt-ki--options"></span>
+        <div>
+          <div class="rpt-crumb">CS Reports › General Reports › Identity Card List</div>
+          <h1 class="rpt-title">Identity Card List</h1>
         </div>
+      </div>
+    </div>
 
-        <div class="form-group row">
-          <div class="col-md-12">
-            <input
-              type="radio"
-              class="form-check-input position-static ml-1 checkbox"
-              value="2"
-              id="rbReportName2"
-              name="rbReportName"
-              formControlName="rbReportName"
-              (click)="SelectMemberMethod()"
-              />
-              <label class="col-md-8 col-form-label" for="rbReportName2"
-                >Selective Member with QR Code</label
-                >
+    <div class="rpt-cols">
+      <div class="rpt-stack">
+        <form [formGroup]="IdentityCardReportForm" class="rpt-card">
+          <div class="rpt-card__head">
+            <b>Report parameters</b><small class="rpt-enter">Pick the members, then Preview / Print</small>
+          </div>
+          <div class="rpt-card__body">
+            <div class="rpt-rg">
+              <span class="rpt-rg__t">Members</span>
+              <div class="rpt-seg rpt-seg--inline">
+                <div class="rpt-seg__o">
+                  <input type="radio" value="1" id="rbReportName1" name="rbReportName" formControlName="rbReportName" (click)="AllMemberRb()" />
+                  <label for="rbReportName1">All Member</label>
+                </div>
+                <div class="rpt-seg__o">
+                  <input type="radio" value="2" id="rbReportName2" name="rbReportName" formControlName="rbReportName" (click)="SelectMemberMethod()" />
+                  <label for="rbReportName2">Selective Member with QR Code</label>
+                </div>
+                <div class="rpt-seg__o">
+                  <input type="radio" value="3" name="rbReportName" id="rbReportName3" formControlName="rbReportName" (click)="rangeMethod()" />
+                  <label for="rbReportName3">Range Member with QR Code (Max. 2000 Member's)</label>
+                </div>
               </div>
             </div>
-
-            <div class="form-group row">
-              <div class="col-md-12">
-                <input
-                  type="radio"
-                  class="form-check-input position-static ml-1 checkbox"
-                  value="3"
-                  name="rbReportName"
-                  id="rbReportName3"
-                  formControlName="rbReportName"
-                  (click)="rangeMethod()"
-                  />
-                  <label class="col-md-8 col-form-label" for="rbReportName3"
-                    >Range Member with QR Code (Max. 2000 Member's)</label
-                    >
-                  </div>
+            @if (InputRowOne) {
+              <div class="rpt-grid">
+                <div class="rpt-s3">
+                  <input type="text" class="rpt-in rpt-mono" id="QrCode1" formControlName="QrCode1" name="QrCode1" (focusout)="memberNoCheck($event, 1)" />
                 </div>
+                <div class="rpt-s3">
+                  <input type="text" class="rpt-in rpt-mono" id="QrCode2" formControlName="QrCode2" name="QrCode2" (focusout)="memberNoCheck($event, 2)" />
+                </div>
+                <div class="rpt-s3">
+                  <input type="text" class="rpt-in rpt-mono" id="QrCode3" formControlName="QrCode3" name="QrCode3" (focusout)="memberNoCheck($event, 3)" />
+                </div>
+                <div class="rpt-s3">
+                  <input type="text" class="rpt-in rpt-mono" id="QrCode4" formControlName="QrCode4" name="QrCode4" (focusout)="memberNoCheck($event, 4)" />
+                </div>
+              </div>
+            }
+            @if (InputRowTwo) {
+              <div class="rpt-grid">
+                <div class="rpt-s3">
+                  <input type="text" class="rpt-in rpt-mono" id="QrCode5" formControlName="QrCode5" name="QrCode5" (focusout)="memberNoCheck($event, 5)" />
+                </div>
+                <div class="rpt-s3">
+                  <input type="text" class="rpt-in rpt-mono" id="QrCode6" formControlName="QrCode6" name="QrCode6" (focusout)="memberNoCheck($event, 6)" />
+                </div>
+                <div class="rpt-s3">
+                  <input type="text" class="rpt-in rpt-mono" id="QrCode7" formControlName="QrCode7" name="QrCode7" (focusout)="memberNoCheck($event, 7)" />
+                </div>
+                <div class="rpt-s3">
+                  <input type="text" class="rpt-in rpt-mono" id="QrCode8" formControlName="QrCode8" name="QrCode8" (focusout)="memberNoCheck($event, 8)" />
+                </div>
+              </div>
+            }
+            @if (FromToMember) {
+              <div class="rpt-grid">
+                <!-- <div class="col-md-1"> </div> -->
+                <!-- style="margin-left: 0.6rem" -->
+                <div class="rpt-f rpt-s4">
+                  <label>From Member No :</label>
+                  <input type="text" class="rpt-in rpt-mono" id="fromMemberNo" formControlName="fromMemberNo" name="fromMemberNo" />
+                </div>
+                <div class="rpt-f rpt-s4">
+                  <label>To Member No :</label>
+                  <input type="text" class="rpt-in rpt-mono" id="toMemberNo" formControlName="toMemberNo" name="toMemberNo" />
+                </div>
+              </div>
+            }
+          </div>
 
-                @if (InputRowOne) {
-                  <div class="form-group row">
-                    <div class="col-md-3">
-                      <input
-                        type="text"
-                        class="form-control"
-                        id="QrCode1"
-                        formControlName="QrCode1"
-                        name="QrCode1"
-                        (focusout)="memberNoCheck($event, 1)"
-                        />
-                      </div>
-                      <div class="col-md-3">
-                        <input
-                          type="text"
-                          class="form-control"
-                          id="QrCode2"
-                          formControlName="QrCode2"
-                          name="QrCode2"
-                          (focusout)="memberNoCheck($event, 2)"
-                          />
-                        </div>
-                        <div class="col-md-3">
-                          <input
-                            type="text"
-                            class="form-control"
-                            id="QrCode3"
-                            formControlName="QrCode3"
-                            name="QrCode3"
-                            (focusout)="memberNoCheck($event, 3)"
-                            />
-                          </div>
-                          <div class="col-md-3">
-                            <input
-                              type="text"
-                              class="form-control"
-                              id="QrCode4"
-                              formControlName="QrCode4"
-                              name="QrCode4"
-                              (focusout)="memberNoCheck($event, 4)"
-                              />
-                            </div>
-                          </div>
-                        }
+          <div class="rpt-actions">
+            <span class="rpt-hint">Preview / Print — report opens in a new tab, as today</span>
+            <span class="rpt-sp"></span>
+            <div class="rpt-bgp">
+              <button type="button" class="rpt-btn rpt-btn--preview" (click)="getReportToken('CRV')">Preview</button>
+              <button type="button" class="rpt-btn rpt-btn--print" (click)="getReportToken('PDF')">Print</button>
+            </div>
+          </div>
+        </form>
+      </div>
 
-                        @if (InputRowTwo) {
-                          <div class="form-group row">
-                            <div class="col-md-3">
-                              <input
-                                type="text"
-                                class="form-control"
-                                id="QrCode5"
-                                formControlName="QrCode5"
-                                name="QrCode5"
-                                (focusout)="memberNoCheck($event, 5)"
-                                />
-                              </div>
-                              <div class="col-md-3">
-                                <input
-                                  type="text"
-                                  class="form-control"
-                                  id="QrCode6"
-                                  formControlName="QrCode6"
-                                  name="QrCode6"
-                                  (focusout)="memberNoCheck($event, 6)"
-                                  />
-                                </div>
-                                <div class="col-md-3">
-                                  <input
-                                    type="text"
-                                    class="form-control"
-                                    id="QrCode7"
-                                    formControlName="QrCode7"
-                                    name="QrCode7"
-                                    (focusout)="memberNoCheck($event, 7)"
-                                    />
-                                  </div>
-                                  <div class="col-md-3">
-                                    <input
-                                      type="text"
-                                      class="form-control"
-                                      id="QrCode8"
-                                      formControlName="QrCode8"
-                                      name="QrCode8"
-                                      (focusout)="memberNoCheck($event, 8)"
-                                      />
-                                    </div>
-                                  </div>
-                                }
-
-                                @if (FromToMember) {
-                                  <div class="form-group row">
-                                    <!-- <div class="col-md-1">
-                                  </div> -->
-                                  <!-- style="margin-left: 0.6rem" -->
-                                  <label class="col-md-3 col-form-label">From Member No :</label>
-                                  <div class="col-md-3">
-                                    <input
-                                      type="text"
-                                      class="form-control"
-                                      id="fromMemberNo"
-                                      formControlName="fromMemberNo"
-                                      name="fromMemberNo"
-                                      />
-                                    </div>
-                                    <label class="col-md-3 col-form-label">To Member No :</label>
-                                    <div class="col-md-3">
-                                      <input
-                                        type="text"
-                                        class="form-control"
-                                        id="toMemberNo"
-                                        formControlName="toMemberNo"
-                                        name="toMemberNo"
-                                        />
-                                      </div>
-                                    </div>
-                                  }
-                                  <div class="buttons">
-                                    <button
-                                      type="button"
-                                      class="btn btn-info ml-2"
-                                      (click)="getReportToken('CRV')"
-                                      >
-                                      Preview
-                                    </button>
-                                    <button
-                                      type="button"
-                                      class="btn btn-success ml-2"
-                                      (click)="getReportToken('PDF')"
-                                      >
-                                      Print
-                                    </button>
-                                  </div>
-                                </form>
-                              </app-accounting-wrapper>
+      <aside class="rpt-sum" aria-hidden="true">
+        <div class="rpt-sum__h">
+          <small>Selected parameters</small>
+          <b>Identity Card List</b>
+          @if (FromToMember) {
+            <div class="rpt-sum__per rpt-mono">{{ IdentityCardReportForm.value.fromMemberNo || '…' }} <i>→</i> {{ IdentityCardReportForm.value.toMemberNo || '…' }}</div>
+          }
+          <div class="rpt-sum__per2">
+            {{ IdentityCardReportForm.value.rbReportName == 2 ? 'Selective Member with QR Code' : IdentityCardReportForm.value.rbReportName == 3 ? "Range Member with QR Code (Max. 2000 Member's)" : 'All Member' }}
+          </div>
+        </div>
+        @if (InputRowOne || InputRowTwo) {
+          <div class="rpt-sum__r">
+            <span>Member No.</span>
+            <b class="rpt-mono">
+              {{ IdentityCardReportForm.value.QrCode1 }} {{ IdentityCardReportForm.value.QrCode2 }} {{ IdentityCardReportForm.value.QrCode3 }} {{ IdentityCardReportForm.value.QrCode4 }}
+              {{ IdentityCardReportForm.value.QrCode5 }} {{ IdentityCardReportForm.value.QrCode6 }} {{ IdentityCardReportForm.value.QrCode7 }} {{ IdentityCardReportForm.value.QrCode8 }}
+            </b>
+          </div>
+        }
+        <div class="rpt-sum__f">Change a box on the left and this list follows it.</div>
+      </aside>
+    </div>
+  </div>
+</app-accounting-wrapper>

@@ -40,7 +40,7 @@ import { Router } from '@angular/router';
 @Component({
     selector: 'app-voter-id-list',
     templateUrl: './voter-id-list.component.html',
-    styleUrls: ['./voter-id-list.component.css'],
+    styleUrls: ['./voter-id-list.component.css', '../_report-page.css'],
     changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })

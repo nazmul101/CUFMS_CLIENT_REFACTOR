@@ -22,7 +22,7 @@ import { GLBudgetReportPageLoadModel } from '../../../models/gl-budget-report.mo
 @Component({
     selector: 'app-budget-reports',
     templateUrl: './budget-reports.component.html',
-    styleUrls: ['./budget-reports.component.css'],
+    styleUrls: ['./budget-reports.component.css', '../_report-page.css'],
     changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })

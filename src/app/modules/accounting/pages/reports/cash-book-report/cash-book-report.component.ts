@@ -27,7 +27,7 @@ import { Router } from '@angular/router';
 @Component({
     selector: 'app-cash-book-report',
     templateUrl: './cash-book-report.component.html',
-    styleUrls: ['./cash-book-report.component.css'],
+    styleUrls: ['./cash-book-report.component.css', '../_report-page.css'],
     changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })

@@ -25,7 +25,7 @@ import { LedgerBalanceReportPageLoadModel } from '../../../models/ledger-balance
 @Component({
     selector: 'app-ledger-balance-report-by-ctrl',
     templateUrl: './ledger-balance-report-by-ctrl.component.html',
-    styleUrls: ['./ledger-balance-report-by-ctrl.component.css'],
+    styleUrls: ['./ledger-balance-report-by-ctrl.component.css', '../_report-page.css'],
     changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })

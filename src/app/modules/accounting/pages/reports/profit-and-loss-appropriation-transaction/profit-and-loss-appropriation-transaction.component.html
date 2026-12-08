@@ -1,34 +1,75 @@
 <app-accounting-wrapper>
-  <form [formGroup]="ProfitAndLoseForm" class="mx-auto border col-md-8">
-    <p class="bg-dark title">Profit Loss Appropriation Transaction</p>
-    <div class="form-row">
-      <label class="col-md-2 col-form-label">Date </label>
-      <input
-        id="dateFormat"
-        type="text"
-        class="form-control col-md-5"
-        bsDatepicker
-        formControlName="IssueFromDate"
-        [bsConfig]="{ dateInputFormat: 'DD/MM/YYYY' }"
-        autocomplete="off"
-      />
+  <div class="rpt cu-page">
+    <div class="rpt-top">
+      <div class="rpt-tl">
+        <span class="rpt-ki rpt-ki--options"></span>
+        <div>
+          <div class="rpt-crumb">Accounting › Profit &amp; Loss Appropriation Transaction</div>
+          <h1 class="rpt-title">Profit Loss Appropriation Transaction</h1>
+        </div>
+      </div>
     </div>
-    <div class="form-row">
-      <label class="col-md-2 col-form-label">Voucher No </label>
-      <input
-        type="text"
-        class="form-control col-md-5"
-        id="VoucherCodeInput"
-        formControlName="VoucherCodeInput"
-        name="VoucherCodeInput"
-      />
+
+    <div class="rpt-cols">
+      <div class="rpt-stack">
+        <form [formGroup]="ProfitAndLoseForm" class="rpt-card">
+          <div class="rpt-card__head">
+            <b>Report parameters</b><small class="rpt-enter">Enter moves to the next box</small>
+          </div>
+          <div class="rpt-card__body">
+            <div class="rpt-grid">
+              <div class="rpt-f rpt-s4">
+                <label>Date </label>
+                <input
+                  #svDate
+                  id="dateFormat"
+                  type="text"
+                  class="rpt-in"
+                  bsDatepicker
+                  formControlName="IssueFromDate"
+                  [bsConfig]="{ dateInputFormat: 'DD/MM/YYYY' }"
+                  autocomplete="off"
+                />
+              </div>
+              <div class="rpt-f rpt-s4">
+                <label>Voucher No </label>
+                <input
+                  #svVoucher
+                  type="text"
+                  class="rpt-in rpt-mono"
+                  id="VoucherCodeInput"
+                  formControlName="VoucherCodeInput"
+                  name="VoucherCodeInput"
+                />
+              </div>
+            </div>
+          </div>
+
+          <div class="rpt-actions">
+            <span class="rpt-hint">Preview / Print — report opens in a new tab, as today</span>
+            <span class="rpt-sp"></span>
+            <div class="rpt-btns">
+              <button type="button" class="rpt-btn rpt-btn--primary" (click)="getReportToken()">Preview/Print</button>
+              <button type="button" class="rpt-btn" (click)="exitPage()">Post</button>
+              <!-- <button class="btn btn-danger" (click)="exitPage()">Exit</button> -->
+            </div>
+          </div>
+        </form>
+      </div>
+
+      <aside class="rpt-sum" aria-hidden="true">
+        <div class="rpt-sum__h">
+          <small>Selected parameters</small>
+          <b>Profit Loss Appropriation Transaction</b>
+          <div class="rpt-sum__per">{{ svDate.value }}</div>
+          <div class="rpt-sum__per2">Date</div>
+        </div>
+        <div class="rpt-sum__r">
+          <span>Voucher No</span>
+          <b class="rpt-mono">{{ svVoucher.value || '—' }}</b>
+        </div>
+        <div class="rpt-sum__f">Change a box on the left and this list follows it.</div>
+      </aside>
     </div>
-    <div class="col-md-6 buttons">
-      <button type="button" class="btn btn-success" (click)="getReportToken()">
-        Preview/Print
-      </button>
-      <button type="button" class="btn btn-primary" (click)="exitPage()">Post</button>
-      <!-- <button class="btn btn-danger" (click)="exitPage()">Exit</button> -->
-    </div>
-  </form>
+  </div>
 </app-accounting-wrapper>

@@ -1,69 +1,80 @@
 <app-accounting-wrapper>
-  <form [formGroup]="ProvisionBalanceForm" class="mx-auto border col-md-7 pb-2">
-    <p class="bg-dark title">CS Provision Balance Report</p>
-    <div class="form-group row">
-      <label class="col-md-3 col-form-label"
-        >Account Type:<span class="text-danger">*</span></label
-        >
-        <div class="col-md-3">
-          <input
-            (focusout)="onChangeAccTypeCode($event)"
-            type="text"
-            class="form-control"
-            id="CodeNumber"
-            formControlName="AccTypeCode"
-            name="CodeNumber"
-            />
-          </div>
-
-          <div class="col-md-6">
-            <select
-              class="form-control pt-0"
-              formControlName="AccType"
-              (change)="onChangeAccType($event)"
-              >
-              <option value="0">-Select-</option>
-              @for (item of inputHelpData.pmSlabAccountTypeList; track item) {
-                <option
-                  [value]="item.Id"
-                  >
-                  {{ item.Description }}
-                </option>
-              }
-            </select>
-          </div>
+  <div class="rpt cu-page">
+    <div class="rpt-top">
+      <div class="rpt-tl">
+        <span class="rpt-ki rpt-ki--options"></span>
+        <div>
+          <div class="rpt-crumb">CS Reports › Balance Reports › Provision Balance Report</div>
+          <h1 class="rpt-title">CS Provision Balance Report</h1>
         </div>
+      </div>
+    </div>
 
-        <div class="form-group row">
-          <label for="ZeroBalanceCheckbox" class="col-md-3 col-form-label"
-            >Show with Zero Balance :</label
-            >
-            <div class="col-md-3">
-              <input
-                [(ngModel)]="chbShowZeroBalance"
-                class="form-check-input position-static ml-1 checkbox"
-                type="checkbox"
-                id="ZeroBalanceCheckbox"
-                formControlName="ShowZeroBalance"
-                />
+    <div class="rpt-cols">
+      <div class="rpt-stack">
+        <form [formGroup]="ProvisionBalanceForm" class="rpt-card">
+          <div class="rpt-card__head">
+            <b>Report parameters</b><small class="rpt-enter">Enter moves to the next box</small>
+          </div>
+          <div class="rpt-card__body">
+            <div class="rpt-grid">
+              <div class="rpt-f rpt-s8">
+                <label>Account Type:<span class="text-danger">*</span></label>
+                <div class="rpt-cl">
+                  <input
+                    #svAccTypeCode
+                    (focusout)="onChangeAccTypeCode($event)"
+                    type="text"
+                    class="rpt-in rpt-mono"
+                    id="CodeNumber"
+                    formControlName="AccTypeCode"
+                    name="CodeNumber"
+                  />
+                  <select #svAccType class="rpt-in" formControlName="AccType" (change)="onChangeAccType($event)">
+                    <option value="0">-Select-</option>
+                    @for (item of inputHelpData.pmSlabAccountTypeList; track item) {
+                      <option [value]="item.Id">{{ item.Description }}</option>
+                    }
+                  </select>
+                </div>
               </div>
             </div>
 
-            <div class="buttons">
-              <button
-                type="button"
-                class="btn btn-info ml-2"
-                (click)="getReportToken('CRV')"
-                >
-                Preview
-              </button>
-              <button
-                type="button"
-                class="btn btn-success ml-2"
-                (click)="getReportToken('PDF')"
-                >
-                Print
-              </button>
+            <div class="rpt-ck rpt-ck--rev">
+              <label for="ZeroBalanceCheckbox">Show with Zero Balance :</label>
+              <input
+                [(ngModel)]="chbShowZeroBalance"
+                type="checkbox"
+                id="ZeroBalanceCheckbox"
+                formControlName="ShowZeroBalance"
+              />
             </div>
-          </form>
-        </app-accounting-wrapper>
+          </div>
+
+          <div class="rpt-actions">
+            <span class="rpt-hint">Preview / Print — report opens in a new tab, as today</span>
+            <span class="rpt-sp"></span>
+            <div class="rpt-bgp">
+              <button type="button" class="rpt-btn rpt-btn--preview" (click)="getReportToken('CRV')">Preview</button>
+              <button type="button" class="rpt-btn rpt-btn--print" (click)="getReportToken('PDF')">Print</button>
+            </div>
+          </div>
+        </form>
+      </div>
+
+      <aside class="rpt-sum" aria-hidden="true">
+        <div class="rpt-sum__h">
+          <small>Selected parameters</small>
+          <b>CS Provision Balance Report</b>
+          <div class="rpt-sum__per">{{ svAccTypeCode.value || '—' }}</div>
+          <div class="rpt-sum__per2">{{ svAccType.selectedOptions[0]?.text }}</div>
+        </div>
+        <div class="rpt-sum__r">
+          <span>Show with Zero Balance</span>
+          <b><span class="rpt-pl" [class.rpt-pl--b]="ProvisionBalanceForm.value.ShowZeroBalance">{{ ProvisionBalanceForm.value.ShowZeroBalance ? 'Yes' : 'No' }}</span></b>
+        </div>
+        <div class="rpt-sum__f">Change a box on the left and this list follows it.</div>
+      </aside>
+    </div>
+  </div>
+</app-accounting-wrapper>

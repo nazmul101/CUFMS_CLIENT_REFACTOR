@@ -20,7 +20,7 @@ import { ToastrService } from 'ngx-toastr';
 @Component({
     selector: 'app-generate-new-member-number-list',
     templateUrl: './generate-new-member-number-list.component.html',
-    styleUrls: ['./generate-new-member-number-list.component.css'],
+    styleUrls: ['./generate-new-member-number-list.component.css', '../_report-page.css'],
     changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })

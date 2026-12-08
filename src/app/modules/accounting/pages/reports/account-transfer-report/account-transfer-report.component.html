@@ -1,107 +1,119 @@
 <app-accounting-wrapper>
-  <form
-    [formGroup]="AccountTransferListForm"
-    class="mx-auto border col-md-7 pb-2"
-    >
-    <p class="bg-dark title">Account Transfer Report</p>
-
-    <div class="form-group row">
-      <div class="col-md-1">
-        <input
-          [(ngModel)]="chbIsAllAccTypeStatus"
-          (ngModelChange)="checkIsAllAccTypeValue($event)"
-          class="form-check-input ml-1 checkbox"
-          style="margin: 0.8rem"
-          type="checkbox"
-          id="IsAllAccTypeCheckbox"
-          formControlName="IsAllAccType"
-          />
+  <div class="rpt cu-page">
+    <div class="rpt-top">
+      <div class="rpt-tl">
+        <span class="rpt-ki rpt-ki--options"></span>
+        <div>
+          <div class="rpt-crumb">CS Reports › Periodical Reports › Account Transfer Report</div>
+          <h1 class="rpt-title">Account Transfer Report</h1>
         </div>
-        <!-- style="margin-left: 0.6rem" -->
-        <label class="col-md-3 col-form-label" for="IsAllAccTypeCheckbox"
-          >All - Account Type</label
-          >
-          <div class="col-md-3">
-            <input
-              appOnlyNumber
-              (change)="onChangeAccTypeCode($event)"
-              (keydown)="onEnterAccTypeCodeHandler($event)"
-              type="text"
-              class="form-control"
-              id="CodeNumber"
-              formControlName="AccTypeCode"
-              name="CodeNumber"
-          [attr.disabled]="
-            AccountTransferListForm.value.IsAllAccType ? '' : null
-          "
-              />
-            </div>
+      </div>
+    </div>
 
-            <div class="col-md-5">
-              <select
-          [attr.disabled]="
-            AccountTransferListForm.value.IsAllAccType ? '' : null
-          "
-                class="form-control pt-0"
-                formControlName="AccType"
-                (change)="onChangeAccType($event)"
-                >
-                <option value="0">-Select-</option>
-                @for (item of inputHelpData.accTransferAccountTypeList; track item) {
-                  <option
-                    [value]="item.Id"
-                    >
-                    {{ item.Description }}
-                  </option>
-                }
-              </select>
-            </div>
+    <div class="rpt-cols">
+      <div class="rpt-stack">
+        <form [formGroup]="AccountTransferListForm" class="rpt-card">
+          <div class="rpt-card__head">
+            <b>Report parameters</b><small class="rpt-enter">Enter moves to the next box</small>
           </div>
+          <div class="rpt-card__body">
+            <div class="rpt-fl rpt-fl--1">
+              <div class="rpt-fr">
+                <div class="rpt-ck">
+                  <input
+                    [(ngModel)]="chbIsAllAccTypeStatus"
+                    (ngModelChange)="checkIsAllAccTypeValue($event)"
+                    type="checkbox"
+                    id="IsAllAccTypeCheckbox"
+                    formControlName="IsAllAccType"
+                  />
+                  <!-- style="margin-left: 0.6rem" -->
+                  <label for="IsAllAccTypeCheckbox">All - Account Type</label>
+                </div>
+                <input
+                  #svAccTypeCode
+                  appOnlyNumber
+                  (change)="onChangeAccTypeCode($event)"
+                  (keydown)="onEnterAccTypeCodeHandler($event)"
+                  type="text"
+                  class="rpt-in rpt-mono"
+                  id="CodeNumber"
+                  formControlName="AccTypeCode"
+                  name="CodeNumber"
+                  [attr.disabled]="AccountTransferListForm.value.IsAllAccType ? '' : null"
+                />
+                <select
+                  #svAccType
+                  [attr.disabled]="AccountTransferListForm.value.IsAllAccType ? '' : null"
+                  class="rpt-in"
+                  formControlName="AccType"
+                  (change)="onChangeAccType($event)"
+                >
+                  <option value="0">-Select-</option>
+                  @for (item of inputHelpData.accTransferAccountTypeList; track item) {
+                    <option [value]="item.Id">{{ item.Description }}</option>
+                  }
+                </select>
+              </div>
+            </div>
 
-          <div class="form-group row">
-            <label class="col-md-4 col-form-label">From date:</label>
-            <div class="col-md-3">
-              <input
-                id="IssueFromDate"
-                type="text"
-                class="form-control"
-                bsDatepicker
-                formControlName="IssueFromDate"
-                [bsConfig]="{ dateInputFormat: 'DD/MM/YYYY' }"
-                autocomplete="off"
-                (ngModelChange)="applicationDateChange()"
+            <div class="rpt-grid">
+              <div class="rpt-sh">Period</div>
+              <div class="rpt-f rpt-s4">
+                <label>From date:</label>
+                <input
+                  #svFromDate
+                  id="IssueFromDate"
+                  type="text"
+                  class="rpt-in"
+                  bsDatepicker
+                  formControlName="IssueFromDate"
+                  [bsConfig]="{ dateInputFormat: 'DD/MM/YYYY' }"
+                  autocomplete="off"
+                  (ngModelChange)="applicationDateChange()"
                 />
               </div>
-              <label class="col-md-2 col-form-label">To date:</label>
-              <div class="col-md-3">
+              <div class="rpt-f rpt-s4">
+                <label>To date:</label>
                 <input
+                  #svToDate
                   id="dateFormat"
                   type="text"
-                  class="form-control"
+                  class="rpt-in"
                   bsDatepicker
                   formControlName="IssueToDate"
                   [bsConfig]="{ dateInputFormat: 'DD/MM/YYYY' }"
                   autocomplete="off"
                   (ngModelChange)="applicationDateChange2()"
-                  />
-                </div>
+                />
               </div>
+            </div>
+          </div>
 
-              <div class="buttons">
-                <button
-                  type="button"
-                  class="btn btn-info ml-2"
-                  (click)="getReportToken('CRV')"
-                  >
-                  Preview
-                </button>
-                <button
-                  type="button"
-                  class="btn btn-success ml-2"
-                  (click)="getReportToken('PDF')"
-                  >
-                  Print
-                </button>
-              </div>
-            </form>
-          </app-accounting-wrapper>
+          <div class="rpt-actions">
+            <span class="rpt-hint">Preview / Print — report opens in a new tab, as today</span>
+            <span class="rpt-sp"></span>
+            <div class="rpt-bgp">
+              <button type="button" class="rpt-btn rpt-btn--preview" (click)="getReportToken('CRV')">Preview</button>
+              <button type="button" class="rpt-btn rpt-btn--print" (click)="getReportToken('PDF')">Print</button>
+            </div>
+          </div>
+        </form>
+      </div>
+
+      <aside class="rpt-sum" aria-hidden="true">
+        <div class="rpt-sum__h">
+          <small>Selected parameters</small>
+          <b>Account Transfer Report</b>
+          <div class="rpt-sum__per">{{ svFromDate.value }} <i>→</i> {{ svToDate.value }}</div>
+          <div class="rpt-sum__per2">From date → To date</div>
+        </div>
+        <div class="rpt-sum__r">
+          <span>Account Type</span>
+          <b>@if (AccountTransferListForm.value.IsAllAccType) { <span class="rpt-pl">All</span> } @else { <span class="rpt-pl rpt-pl--b">{{ svAccTypeCode.value }} · {{ svAccType.selectedOptions[0]?.text }}</span> }</b>
+        </div>
+        <div class="rpt-sum__f">Change a box on the left and this list follows it.</div>
+      </aside>
+    </div>
+  </div>
+</app-accounting-wrapper>

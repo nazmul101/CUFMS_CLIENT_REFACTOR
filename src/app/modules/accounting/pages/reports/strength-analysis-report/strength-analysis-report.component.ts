@@ -31,7 +31,7 @@ import { StrengthAnalysisReportPageLoadModel } from '../../../models/strength-an
 @Component({
     selector: 'app-strength-analysis-report',
     templateUrl: './strength-analysis-report.component.html',
-    styleUrls: ['./strength-analysis-report.component.css'],
+    styleUrls: ['./strength-analysis-report.component.css', '../_report-page.css'],
     changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })

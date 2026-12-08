@@ -22,7 +22,7 @@ import { MemberDetailsCode } from 'src/app/interfaces/loan-info-report';
 @Component({
     selector: 'app-account-transfer-report',
     templateUrl: './account-transfer-report.component.html',
-    styleUrls: ['./account-transfer-report.component.css'],
+    styleUrls: ['./account-transfer-report.component.css', '../_report-page.css'],
     changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })

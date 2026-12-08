@@ -25,7 +25,7 @@ import { MemberDetailsCode } from 'src/app/interfaces/loan-info-report';
 @Component({
     selector: 'app-previous-transaction-transfer-report',
     templateUrl: './previous-transaction-transfer-report.component.html',
-    styleUrls: ['./previous-transaction-transfer-report.component.css'],
+    styleUrls: ['./previous-transaction-transfer-report.component.css', '../_report-page.css'],
     changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })

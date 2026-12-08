@@ -34,7 +34,7 @@ import { MemberAdmissionFormReportPageLoadModel } from '../../../models/member-a
 @Component({
     selector: 'app-member-admission-form',
     templateUrl: './member-admission-form.component.html',
-    styleUrls: ['./member-admission-form.component.css'],
+    styleUrls: ['./member-admission-form.component.css', '../_report-page.css'],
     changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
