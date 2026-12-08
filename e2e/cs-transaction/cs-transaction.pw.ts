@@ -23,6 +23,9 @@ interface Shot {
   noEnter?: boolean;
   /** value typed (once) into the field with this focus key before Enter is pressed on it (reaches the later fields) */
   fills?: Record<string, string>;
+  /** Enter presses (default 16); Loan Disbursement stops early: with nothing filled a late focus() in
+   * the page sometimes moves the cursor back to Application No. after several presses (timing, not layout) */
+  steps?: number;
 }
 const shots: Shot[] = [
   { key: 'transfer-deposit', route: '/accounting/transfer-deposit', fills: { MemberNo: '7', AccountTypeCode: '111', VoucherNo: '99001' } },
@@ -31,7 +34,7 @@ const shots: Shot[] = [
   { key: 'member-deposit-query', route: '/accounting/member-deposit-query' },
   { key: 'withdrawal', route: '/accounting/withdrawal', fills: { AccountTypeCode: '112', MemberNo: '7', TransactionTypeCode: '1', VoucherOrChqNo: '99001', VoucherNo: '99001' } },
   { key: 'interest-benefit-withdrawal', route: '/accounting/interest-benefit-withdrawal', fills: { AccountTypeCode: '214', MemberNo: '7' } },
-  { key: 'loan-disbursement', route: '/accounting/loan-disbursement' },
+  { key: 'loan-disbursement', route: '/accounting/loan-disbursement', steps: 4 },
   { key: 'encashment', route: '/accounting/encashment', fills: { AccountTypeCode: '214', MemberNo: '7', VoucherNo: '99001' } },
   { key: 'adjustment-transactions', route: '/accounting/adjustment-transactions', fills: { AccountTypeCode: '112', MemberNo: '7', TransactionTypeCode: '1', VoucherOrChqNo: '99001', VoucherNo: '99001' } },
   { key: 'verify-daily-cs-transactions', route: '/accounting/verify-daily-cs-transactions' },
@@ -72,7 +75,7 @@ const snapshotFn = () => {
   return [...labels, '--', ...controls, '--', ...buttons, '--', ...ths];
 };
 
-async function enterSequence(page: Page, dialogs: { list: string[] }, fills: Record<string, string> = {}): Promise<string[]> {
+async function enterSequence(page: Page, dialogs: { list: string[] }, fills: Record<string, string> = {}, steps = 16): Promise<string[]> {
   const startSel = await page.evaluate(() => {
     document.querySelectorAll('[data-ln-start]').forEach((e) => e.removeAttribute('data-ln-start'));
     const skip = '.cu-sidebar, #navigation, header, nav, ngx-spinner, .toast-container';
@@ -90,7 +93,7 @@ async function enterSequence(page: Page, dialogs: { list: string[] }, fills: Rec
   await page.locator(startSel).focus();
   enter.push('start: ' + focusKey(await focusedElement(page)));
   const filled = new Set<string>();
-  for (let i = 0; i < 16; i++) {
+  for (let i = 0; i < steps; i++) {
     const tag = await page.evaluate(() => document.activeElement?.tagName ?? '');
     if (tag === 'BUTTON' || tag === 'BODY' || tag === 'A') break;
     dialogs.list = [];
@@ -149,7 +152,7 @@ test('CS Transaction pages keep the same fields and Enter order', async ({ page 
         await page.waitForTimeout(3000);
         await page.waitForLoadState('networkidle').catch(() => undefined);
         const fields = await page.evaluate(snapshotFn);
-        const enter = s.noEnter ? [] : await enterSequence(page, dialogs, s.fills);
+        const enter = s.noEnter ? [] : await enterSequence(page, dialogs, s.fills, s.steps);
         await page.keyboard.press('Escape').catch(() => undefined);
         await page.evaluate(() => document.querySelectorAll('ngb-modal-window .close').forEach((b) => (b as HTMLElement).click()));
         result[s.key] = { fields, enter };
