@@ -1,3 +1,4 @@
+import { MenuOverviewComponent } from '../shared-components/menu-overview/menu-overview.component';
 import { NgModule } from '@angular/core';
 import { RouterModule, Routes } from '@angular/router';
 import { AccountingComponent } from './Home/accounting.component';
@@ -174,6 +175,7 @@ import { SmsDetailsComponent } from './pages/sms-details/sms-details.component';
 
 const routes: Routes = [
   { path: '', component: AccountingComponent },
+  { path: 'menu/:group', component: MenuOverviewComponent, data: { module: '1' } },
   { path: 'special-function', component: SpecialFunctionOverviewComponent },
   { path: 'chart-of-account-report', component: ChartOfAccountReportComponent },
   { path: 'new-member-application', component: NewMemberApplicationComponent },

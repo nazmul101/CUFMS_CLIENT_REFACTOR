@@ -26,10 +26,26 @@ export function menuRouteName(module: any, nameString: any): string {
   }
 }
 
-/** Level-1 menu groups that also have an overview page (clicking the group opens it). */
-const OVERVIEW_GROUPS: { module: string; name: string }[] = [{ module: '1', name: 'special function' }];
+/** URL segment of a menu name (the same conversion as menuRouteName, without the module). */
+export function menuSlug(nameString: any): string {
+  return String(nameString ?? '')
+    .trim()
+    .replace(/\s+/g, '-')
+    .toLowerCase()
+    .replace("user's", 'user')
+    .replaceAll('/', '-')
+    .replaceAll('&', 'and')
+    .replaceAll('[', '')
+    .replaceAll(']', '');
+}
 
-export function hasOverviewPage(module: any, menuName: any): boolean {
+/**
+ * Overview page of a level-1 menu group. Special Function keeps its own designed page at its old
+ * route; every other group opens the generic overview at /<module>/menu/<group-slug>.
+ */
+export function overviewRoute(module: any, menuName: any): string {
   const key = String(menuName ?? '').trim().toLowerCase();
-  return OVERVIEW_GROUPS.some((g) => g.module == module && g.name === key);
+  if (module == '1' && key === 'special function') return menuRouteName(module, menuName);
+  const moduleName = MENU_MODULES.find((x) => x.id == module);
+  return moduleName ? `/${moduleName.name}/menu/${menuSlug(menuName)}` : '';
 }

@@ -1,3 +1,4 @@
+import { MenuOverviewComponent } from '../shared-components/menu-overview/menu-overview.component';
 import { NgModule } from '@angular/core';
 import { RouterModule, Routes } from '@angular/router';
 import { CashDepositComponent } from '../accounting/pages/cash-deposit/cash-deposit.component';
@@ -24,6 +25,7 @@ import { BenefitWithdrawalComponent } from '../accounting/pages/benefit-withdraw
 
 const routes: Routes = [
   { path: '', component: BoothComponent },
+  { path: 'menu/:group', component: MenuOverviewComponent, data: { module: '3' } },
   { path: 'new-loan-application', component: NewLoanApplicationComponent },
   { path: 'new-member-application', component: NewMemberApplicationComponent },
   {
