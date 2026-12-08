@@ -35,7 +35,7 @@ import { YeGeneralJournalTransactionService } from 'src/app/services/ye-general-
 @Component({
     selector: 'app-new-fixed-deposit',
     templateUrl: './new-fixed-deposit.component.html',
-    styleUrls: ['./new-fixed-deposit.component.css'],
+    styleUrls: ['./new-fixed-deposit.component.css', '../_cs-transaction.css'],
     changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
