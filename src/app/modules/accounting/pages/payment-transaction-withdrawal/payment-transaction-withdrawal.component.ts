@@ -42,7 +42,7 @@ import { ChequeIssueServiceService } from '../../services/cheque-issue-service.s
 @Component({
     selector: 'app-payment-transaction-withdrawal',
     templateUrl: './payment-transaction-withdrawal.component.html',
-    styleUrls: ['./payment-transaction-withdrawal.component.css'],
+    styleUrls: ['./payment-transaction-withdrawal.component.css', '../_cs-transaction.css'],
     changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })

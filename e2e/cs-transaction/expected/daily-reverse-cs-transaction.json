@@ -1,0 +1,29 @@
+{
+  "fields": [
+    "--",
+    "input[text]: VoucherNo readonly=false disabled=false",
+    "--",
+    "button: Search",
+    "button: About",
+    "--"
+  ],
+  "enter": [
+    "start: VoucherNo#voucherNoInput",
+    "VoucherNo#voucherNoInput [dialog alert: Please input the voucher no.]",
+    "VoucherNo#voucherNoInput [dialog alert: Please input the voucher no.]",
+    "VoucherNo#voucherNoInput [dialog alert: Please input the voucher no.]",
+    "VoucherNo#voucherNoInput [dialog alert: Please input the voucher no.]",
+    "VoucherNo#voucherNoInput [dialog alert: Please input the voucher no.]",
+    "VoucherNo#voucherNoInput [dialog alert: Please input the voucher no.]",
+    "VoucherNo#voucherNoInput [dialog alert: Please input the voucher no.]",
+    "VoucherNo#voucherNoInput [dialog alert: Please input the voucher no.]",
+    "VoucherNo#voucherNoInput [dialog alert: Please input the voucher no.]",
+    "VoucherNo#voucherNoInput [dialog alert: Please input the voucher no.]",
+    "VoucherNo#voucherNoInput [dialog alert: Please input the voucher no.]",
+    "VoucherNo#voucherNoInput [dialog alert: Please input the voucher no.]",
+    "VoucherNo#voucherNoInput [dialog alert: Please input the voucher no.]",
+    "VoucherNo#voucherNoInput [dialog alert: Please input the voucher no.]",
+    "VoucherNo#voucherNoInput [dialog alert: Please input the voucher no.]",
+    "VoucherNo#voucherNoInput [dialog alert: Please input the voucher no.]"
+  ]
+}

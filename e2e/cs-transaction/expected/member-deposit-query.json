@@ -1,0 +1,41 @@
+{
+  "fields": [
+    "label: A/C Type:",
+    "label: Member No. :*",
+    "label: Voucher No. :*",
+    "label: Total Amount :",
+    "--",
+    "input[radio]: IsCashDeposit readonly=false disabled=false",
+    "input[radio]: IsCashDeposit readonly=false disabled=false",
+    "input[text]: AccountTypeCode readonly=false disabled=false",
+    "select: AccountTypeId ro=false opts=true",
+    "input[text]: MemberNo readonly=false disabled=false",
+    "input[text]: VoucherNo readonly=false disabled=false",
+    "input[text]: TotalAmount readonly=false disabled=true",
+    "--",
+    "button: Update",
+    "button: Print",
+    "button: Refresh",
+    "button: About",
+    "--"
+  ],
+  "enter": [
+    "start: IsCashDeposit",
+    "IsCashDeposit",
+    "IsCashDeposit",
+    "IsCashDeposit",
+    "IsCashDeposit",
+    "IsCashDeposit",
+    "IsCashDeposit",
+    "IsCashDeposit",
+    "IsCashDeposit",
+    "IsCashDeposit",
+    "IsCashDeposit",
+    "IsCashDeposit",
+    "IsCashDeposit",
+    "IsCashDeposit",
+    "IsCashDeposit",
+    "IsCashDeposit",
+    "IsCashDeposit"
+  ]
+}
