@@ -10,7 +10,7 @@ import { NewLoanApplicationService } from '../../../services/loan-application.se
 @Component({
     selector: 'app-loan-property-guarantor',
     templateUrl: './loan-property-guarantor.component.html',
-    styleUrls: ['./loan-property-guarantor.component.css'],
+    styleUrls: ['./loan-property-guarantor.component.css', '../../_loan-maintenance.css'],
     changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })

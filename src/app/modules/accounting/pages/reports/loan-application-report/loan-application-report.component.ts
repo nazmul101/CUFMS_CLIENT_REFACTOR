@@ -15,7 +15,7 @@ import { EditLoanApplicationService } from '../../../services/edit-loan-applicat
 @Component({
     selector: 'app-loan-application-report',
     templateUrl: './loan-application-report.component.html',
-    styleUrls: ['./loan-application-report.component.css'],
+    styleUrls: ['./loan-application-report.component.css', '../../_loan-maintenance.css'],
     changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })

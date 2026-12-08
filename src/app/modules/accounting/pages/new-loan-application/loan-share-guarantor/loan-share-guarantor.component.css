@@ -1,56 +1,68 @@
-.buttons {
-    margin-left: 118px;
-}   
+/* Guarantor tab (design board LoanGuarantor). Shared rules: ../../_loan-maintenance.css */
 
-
-.btn {
-    transition: 0.7s ease-in;
-    background: #0069AA;
-    color: #fff;
-    padding: 4px 20px !important;
+/* no box of its own: the card is an item of the parent's .lnx-layout grid */
+:host {
+  display: contents;
+}
+.lnx-gcard {
+  grid-area: main;
+  border-bottom-left-radius: 0;
+  border-bottom-right-radius: 0;
+  overflow: hidden;
+}
+.lnx-gcard .lnx-card__head > b {
+  font-size: var(--cu-fs-card-title);
 }
 
-.desc-input {
-    margin-right: 30px !important;
+/* entry row above the table: fields in 3 columns, Clear + Add right-aligned */
+.lnx-entry {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: calc(10px * var(--cu-scale)) calc(10px * var(--cu-scale));
+  align-items: end;
+  padding: calc(14px * var(--cu-scale)) calc(18px * var(--cu-scale));
+  background: #f7f9fc;
+  border-bottom: 1px solid #eef1f5;
+}
+.lnx-entry > * {
+  min-width: 0;
+}
+.lnx-e-wide {
+  grid-column: span 2;
+}
+.lnx-entry__btns {
+  grid-column: auto;
+  align-self: end;
+  display: flex;
+  flex-direction: row-reverse;
+  justify-content: flex-start;
+  gap: 8px;
+  padding-top: 2px;
+}
+.lnx-entry__btns .lnx-add {
+  min-width: calc(70px * var(--cu-scale));
+}
+/* the clear button keeps its original text (snapshot); a plain cross is drawn instead of the emoji */
+.lnx-entry__btns .lnx-ibtn {
+  font-size: 0;
+}
+.lnx-entry__btns .lnx-ibtn::before {
+  content: "\2715";
+  font-size: calc(14px * var(--cu-scale));
 }
 
-.btn:focus {
-    outline: none !important;
-    box-shadow: none !important;
+.lnx-tbl {
+  max-height: calc(310px * var(--cu-scale));
 }
-
-.set-height{
-  height: 310px;
-  overflow-x: auto;
+.lnx-table th:first-child,
+.lnx-table td:first-child {
+  padding-left: calc(18px * var(--cu-scale));
 }
-
-#Data td, #Data th {
-  border: 1px solid #ddd;
-  padding: 8px;
+.lnx-table .lnx-del {
+  height: calc(28px * var(--cu-scale));
+  padding: 0 12px;
+  font-size: var(--cu-fs-body);
 }
-
-#Data tr:nth-child(even) {
-  background-color: #f2f2f2;
+.lnx-foot b {
+  font-size: var(--cu-fs-body);
 }
-
-#Data tr:hover {
-  background-color: #ddd;
-}
-
-#Data th {
-  padding-top: 12px;
-  padding-bottom: 12px;
-  text-align: left;
-  background-color: #0069AA;
-  color: white;
-  text-align: center;
-}
-
-@media screen and (max-width: 762px) {
-    .desc-input {
-      margin-left: 0px !important;
-    }
-    .buttons {
-      margin-left: 0px;
-    }
-  }

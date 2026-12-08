@@ -1,74 +1,59 @@
-<form [formGroup]='propertyGuarantorInfoForm'  class="mx-auto border col-md-11">
-  <div class="mt-3 row mx-auto">
-    <div class="col-md-2 mt-2">
-      <label class="h6">SL No</label>
+<form [formGroup]='propertyGuarantorInfoForm' class="lnx lnx-card lnx-gcard">
+  <div class="lnx-card__head"><b>Property Guarantor</b><span class="lnx-card__sub">Property pledged as guarantee</span></div>
+  <div class="lnx-entry">
+    <div class="cu-field">
+      <label>SL No</label>
+      <input appOnlyNumber type="text" class="cu-input cu-mono" formControlName="SerialNo">
     </div>
-    <div class="col-md-2 mt-2">
-      <label class="h6">Name of Property</label>
+    <div class="cu-field">
+      <label>Name of Property</label>
+      <input type="text" class="cu-input" formControlName="NameOfProperty">
     </div>
-    <div class="col-md-2 mt-2">
-      <label class="h6">File No</label>
+    <div class="cu-field">
+      <label>File No</label>
+      <input appOnlyNumber type="text" class="cu-input cu-mono" formControlName="FileNo">
     </div>
-    <div class="col-md-2 mt-2">
-      <label class="h6">Description</label>
+    <div class="cu-field">
+      <label>Description</label>
+      <input type="text" class="cu-input" formControlName="Description">
     </div>
-    <div class="col-md-2 mt-2">
-      <label class="h6">Amount</label>
+    <div class="cu-field">
+      <label>Amount</label>
+      <input appOnlyNumber type="text" class="cu-input cu-mono lnx-num" formControlName="Amount">
     </div>
-
-  </div>
-  <div class="row mb-3 pb-3 mx-auto">
-    <div class="col-md-2 mt-2">
-      <input appOnlyNumber type="text" class="form-control desc-input" formControlName="SerialNo">
-    </div>
-    <div class="col-md-2 mt-2">
-      <input type="text" class="form-control desc-input" formControlName="NameOfProperty">
-    </div>
-    <div class="col-md-2 mt-2 ml-1">
-      <input appOnlyNumber type="text" class="form-control desc-input" formControlName="FileNo">
-    </div>
-    <div class="col-md-2 mt-2 ml-1">
-      <input type="text" class="form-control desc-input" formControlName="Description">
-    </div>
-    <div class="col-md-2 mt-2 ml-1">
-      <input appOnlyNumber type="text" class="form-control desc-input" formControlName="Amount">
-    </div>
-    <div class="col-md-2 pt-0 row">
-      <button (click)="addShareData()" class="btn btn-primary pt-1">Add</button>
-      <button (click)="clearForm()"  class="ml-2">&#10060;</button>
+    <div class="lnx-entry__btns">
+      <button (click)="addShareData()" class="cu-btn cu-btn--primary lnx-add">Add</button>
+      <button (click)="clearForm()" class="lnx-ibtn" title="Clear">&#10060;</button>
     </div>
   </div>
 
   @if (dataList.length != 0) {
-    <div class="mx-auto mt-1 mt-5 col-md-10 set-height">
-      <table id="Data" class="col-md-12">
+    <div class="lnx-scroll lnx-tbl">
+      <table id="Data" class="lnx-table">
         <tr>
           <th>Srl. No</th>
           <th>Property Name</th>
           <th>File No</th>
           <th>Description</th>
-          <th>Amount</th>
+          <th class="r">Amount</th>
           <th>Action</th>
         </tr>
         @for (item of dataList; track item) {
           <tr>
-            <td class="text-center">{{item.SerialNo}}</td>
-            <td class="text-center">{{item.NameOfProperty}}</td>
-            <td class="text-center">{{item.FileNo}}</td>
-            <td class="text-center">{{item.Description}}</td>
-            <td class="text-center">{{item.Amount}}</td>
-            <td class="text-center"> <button (click)="deleteData(item)"   value="{{item.MemberNo}}"  class="btn btn-primary pt-1">Delete</button> </td>
+            <td class="m">{{item.SerialNo}}</td>
+            <td>{{item.NameOfProperty}}</td>
+            <td class="m">{{item.FileNo}}</td>
+            <td>{{item.Description}}</td>
+            <td class="r">{{item.Amount}}</td>
+            <td> <button (click)="deleteData(item)" value="{{item.MemberNo}}" class="cu-btn cu-btn--danger lnx-del">Delete</button> </td>
           </tr>
         }
       </table>
     </div>
   }
   @if (dataList.length != 0) {
-    <div class="mx-auto row">
-      <div class="col-md-4"></div>
-      <div class="col-md-8">
-        <label class="h2 ml-5 pl-4">Total Property: {{totalProperty}}</label>
-      </div>
+    <div class="lnx-foot">
+      <label>Total Property: <b>{{totalProperty}}</b></label>
     </div>
   }
 </form>

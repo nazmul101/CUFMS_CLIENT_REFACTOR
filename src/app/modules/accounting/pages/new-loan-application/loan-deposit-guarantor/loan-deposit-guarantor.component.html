@@ -1,44 +1,21 @@
-<form [formGroup]='depositGuarantorInfoForm'  class="mx-auto border col-md-11 ">
-  <div class="row">
-    <div class="col-md-1 mt-2 pr-1 mr-0 pl-0 ml-0">
-      <label class="h6">Member No</label>
+<form [formGroup]='depositGuarantorInfoForm' class="lnx lnx-card lnx-gcard">
+  <div class="lnx-card__head"><b>Deposit Guarantor</b><span class="lnx-card__sub">Lien on a member's deposit account</span></div>
+  <div class="lnx-entry lnx-entry--dep">
+    <div class="cu-field lnx-r1">
+      <label>Member No</label>
+      <input appOnlyNumber type="text" class="cu-input cu-mono" (change)="onMemberNoChange()" formControlName="MemberNo">
     </div>
-    <div class="col-md-1 mt-2 pr-1 mr-0 pl-0 ml-0">
-      <label class="h6 ml-1">A/C Type</label>
+    <div class="cu-field lnx-r1">
+      <label>A/C Type</label>
+      <input appOnlyNumber type="text" class="cu-input cu-mono" (change)="onAccountTypeChange()" formControlName="AccountType">
     </div>
-    <div class="col-md-2 mt-2 pr-1 mr-0 pl-0 ml-0">
-      <label class="h6 ml-1">A/C No</label>
-    </div>
-    <div class="col-md-2 mt-2 pr-1 mr-0 pl-0 ml-0">
-      <label class="h6 ml-1">Lien Amount</label>
-    </div>
-    <div class="col-md-2 mt-2 pr-1 mr-0 pl-0 ml-0">
-      <label class="h6 ml-1">Total Lien Amount</label>
-    </div>
-    <div class="col-md-2 mt-2 pr-1 mr-0 pl-0 ml-0">
-      <label class="h6 ml-1">Ledger Balance</label>
-    </div>
-    <div class="col-md-1 pt-0 pl-0 ml-0 pr-0 mr-0">
-
-      <button (click)="addDepositData()" value="MemberNo" class="btn btn-primary pt-1 ml-2">Add</button>
-    </div>
-    <div class="col-md-1 mt-1 pl-0 ml-0 pr-0 mr-0">
-      <button (click)="removeShareData()">&#10060;</button>
-    </div>
-  </div>
-  <div class="row mb-3 pb-3">
-    <div class="col-md-1 mt-2 pr-1 mr-0 pl-0 ml-0">
-      <input appOnlyNumber  type="text" class="form-control desc-input" (change)="onMemberNoChange()" formControlName="MemberNo">
-    </div>
-    <div class="col-md-1 mt-2 pr-1 mr-0 pl-0 ml-0">
-      <input appOnlyNumber type="text" class="form-control desc-input" (change)="onAccountTypeChange()" formControlName="AccountType">
-    </div>
-    <div class="col-md-2 mt-2 ml-1 pr-1 mr-0 pl-0 ml-0">
+    <div class="cu-field lnx-r1">
+      <label>A/C No</label>
       @if (depositData.length<=1) {
-        <input type="text" class="form-control desc-input" formControlName="AccountNo">
+        <input type="text" class="cu-input cu-mono" formControlName="AccountNo">
       }
       @if (depositData.length>1) {
-        <select appOnlyNumber class="form-control pt-0" formControlName="AccountNo"
+        <select appOnlyNumber class="cu-input cu-select cu-mono" formControlName="AccountNo"
           (change)="onAccountNoChange(depositGuarantorInfoForm.value.AccountNo)">
           <option value="0">-Select-</option>
           @for (item of depositData; track item) {
@@ -48,56 +25,56 @@
         </select>
       }
     </div>
-    <div class="col-md-2 mt-2 ml-1 pr-1 mr-0 pl-0 ml-0">
-      <input appOnlyNumber type="text" class="form-control desc-input" (change)="onLienAmountChange()" formControlName="LienAmount">
+    <div class="cu-field lnx-r3">
+      <label>Lien Amount</label>
+      <input appOnlyNumber type="text" class="cu-input cu-mono lnx-num" (change)="onLienAmountChange()" formControlName="LienAmount">
     </div>
-    <div class="col-md-2 mt-2 ml-1 pr-1 mr-0 pl-0 ml-0">
-      <input appOnlyNumber type="text" class="form-control desc-input" formControlName="TotalLienAmount">
+    <div class="cu-field lnx-r3">
+      <label>Total Lien Amount</label>
+      <input appOnlyNumber type="text" class="cu-input cu-mono lnx-num" formControlName="TotalLienAmount">
     </div>
-    <div class="col-md-2 mt-2 ml-1 pr-1 mr-0 pl-0 ml-0">
-      <input appOnlyNumber type="text" class="form-control desc-input" formControlName="LedgerBalance">
+    <div class="cu-field lnx-r3">
+      <label>Ledger Balance</label>
+      <input appOnlyNumber type="text" class="cu-input cu-mono lnx-num" formControlName="LedgerBalance">
     </div>
-  </div>
-  <div class="container row mb-2 pb-2 mx-auto">
-    <div class="col-md-2 h6 mt-1 ml-0 pl-0">Member Name:</div>
-    <div class="col-md-3 mt-0 pt-0 ml-0 pl-0">
-      <input type="text" class="form-control mt-0 pt-0"  style="width: auto;" formControlName="MemberName" readonly>
+    <div class="lnx-sub lnx-r2">
+      <span>Member Name:</span>
+      <input type="text" class="lnx-plain" formControlName="MemberName" readonly>
     </div>
-    <div class="col-md-1"></div>
-    <div class="col-md-2 h6 mt-1 ml-0 pl-0">Account Type:</div>
-    <div class="col-md-3 mt-0 pt-0 ml-0 pl-0">
-      <input type="text" class="form-control mt-0 pt-0" style="width: auto;" formControlName="AccountTypeDescription" readonly>
+    <div class="lnx-sub lnx-r2">
+      <span>Account Type:</span>
+      <input type="text" class="lnx-plain" formControlName="AccountTypeDescription" readonly>
     </div>
-    <div class="col-md-1"></div>
+    <div class="lnx-entry__btns lnx-r4">
+      <button (click)="addDepositData()" value="MemberNo" class="cu-btn cu-btn--primary lnx-add">Add</button>
+      <button (click)="removeShareData()" class="lnx-ibtn" title="Clear">&#10060;</button>
+    </div>
   </div>
   @if (dataList.length != 0) {
-    <div class="mx-auto mt-1 mt-5 col-md-10 set-height">
-      <table id="Data" class="col-md-12">
+    <div class="lnx-scroll lnx-tbl">
+      <table id="Data" class="lnx-table">
         <tr>
           <th>Member No</th>
           <th>A/C Type</th>
           <th>Acc No</th>
-          <th>Amount</th>
+          <th class="r">Amount</th>
           <th>Action</th>
         </tr>
         @for (item of dataList; track item) {
           <tr>
-            <td class="text-center">{{item.MemberNo}}</td>
-            <td class="text-center">{{item.AccountType}}</td>
-            <td class="text-center">{{item.AccountNo}}</td>
-            <td class="text-center">{{item.LienAmount}}</td>
-            <td class="text-center"> <button (click)="deleteData(item)" value="{{item.MemberNo}}" class="btn btn-primary pt-1">Delete</button> </td>
+            <td class="m">{{item.MemberNo}}</td>
+            <td class="m">{{item.AccountType}}</td>
+            <td class="m">{{item.AccountNo}}</td>
+            <td class="r">{{item.LienAmount}}</td>
+            <td> <button (click)="deleteData(item)" value="{{item.MemberNo}}" class="cu-btn cu-btn--danger lnx-del">Delete</button> </td>
           </tr>
         }
       </table>
     </div>
   }
   @if (dataList.length != 0) {
-    <div class="mx-auto row">
-      <div class="col-md-4"></div>
-      <div class="col-md-8">
-        <label class="h2 ml-5 pl-4">Total Lien: {{totalLien}}</label>
-      </div>
+    <div class="lnx-foot">
+      <label>Total Lien: <b>{{totalLien}}</b></label>
     </div>
   }
 </form>

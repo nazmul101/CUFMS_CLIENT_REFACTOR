@@ -9,7 +9,7 @@ import { takeUntil } from 'rxjs/operators';
 @Component({
     selector: 'app-loan-granter-verification',
     templateUrl: './loan-granter-verification.component.html',
-    styleUrls: ['./loan-granter-verification.component.css'],
+    styleUrls: ['./loan-granter-verification.component.css', '../_loan-maintenance.css'],
     changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })

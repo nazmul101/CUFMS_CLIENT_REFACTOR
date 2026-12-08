@@ -1,0 +1,147 @@
+/* Loan Application tab (design board LoanApplication). Shared rules: ../../_loan-maintenance.css */
+
+/* no box of its own: the main card and the member card are items of the parent's .lnx-layout grid */
+:host,
+.lnx-info {
+  display: contents;
+}
+.lnx-main {
+  grid-area: main;
+  border-bottom-left-radius: 0;
+  border-bottom-right-radius: 0;
+}
+.lnx-main > .lnx-card__body {
+  padding-bottom: calc(22px * var(--cu-scale));
+}
+
+/* visual order of the cells (DOM order is unchanged) */
+.o0 { order: 0; } .o1 { order: 1; } .o2 { order: 2; } .o3 { order: 3; } .o4 { order: 4; }
+.o5 { order: 5; } .o6 { order: 6; } .o7 { order: 7; } .o8 { order: 8; } .o9 { order: 9; }
+.o10 { order: 10; } .o11 { order: 11; } .o12 { order: 12; } .o13 { order: 13; } .o14 { order: 14; }
+.o15 { order: 15; } .o16 { order: 16; } .o17 { order: 17; } .o18 { order: 18; } .o19 { order: 19; }
+.o20 { order: 20; } .o21 { order: 21; } .o22 { order: 22; } .o23 { order: 23; } .o24 { order: 24; }
+
+.lnx-sh.o9,
+.lnx-sh.o19 {
+  margin-top: calc(10px * var(--cu-scale));
+}
+
+.lnx-lblrow {
+  position: relative;
+}
+.lnx-lblrow .lnx-mode {
+  position: absolute;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  line-height: 1.6;
+  font-size: var(--cu-fs-xs);
+  font-weight: 600;
+  color: var(--cu-primary);
+  background: var(--cu-primary-soft);
+  border-radius: 999px;
+  padding: 0 8px;
+  margin: 0;
+}
+
+/* "Last Application No." pill, top-right of the page header (the page is the positioned box) */
+.lnx-lastno {
+  position: absolute;
+  top: calc(var(--cu-space-4) + 4px);
+  right: var(--cu-page-pad-x);
+  margin: 0;
+  border: 1px solid var(--cu-border);
+  border-radius: 8px;
+  background: var(--cu-surface);
+  padding: 4px 10px;
+  line-height: 1.25;
+  min-width: calc(140px * var(--cu-scale));
+}
+.lnx-lastno span {
+  display: block;
+  font-size: calc(10px * var(--cu-scale));
+  font-weight: 500;
+  color: var(--cu-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+.lnx-lastno b {
+  font: 600 var(--cu-fs-body) var(--cu-font-mono);
+  color: var(--cu-text);
+}
+
+/* ---------- Member card ---------- */
+.lnx-member {
+  grid-area: member;
+  margin-bottom: var(--cu-space-4);
+  padding: calc(16px * var(--cu-scale));
+  display: flex;
+  flex-direction: column;
+}
+.lnx-member__who {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+}
+.lnx-ava {
+  width: calc(56px * var(--cu-scale));
+  height: calc(56px * var(--cu-scale));
+  border-radius: 14px;
+  background: linear-gradient(135deg, #e8f1fa, #d3e4f4);
+  color: #9db9d6;
+  display: grid;
+  place-items: center;
+  flex: none;
+}
+.lnx-member__name {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.lnx-member__name b {
+  font-size: calc(15px * var(--cu-scale));
+  font-weight: 600;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.lnx-member__name small {
+  font-size: var(--cu-fs-label);
+  color: var(--cu-muted);
+}
+.lnx-member__stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border-top: 1px solid #eef1f5;
+  margin: 14px 0 12px;
+}
+.lnx-member__stats .cu-field {
+  padding: 12px 4px 2px;
+  text-align: center;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2px;
+}
+.lnx-check > label {
+  margin: 0;
+}
+.lnx-member__stats .cu-field + .cu-field {
+  border-left: 1px solid #eef1f5;
+}
+.lnx-member__stats label {
+  font-size: var(--cu-fs-xs) !important;
+  color: #7a8698 !important;
+  line-height: 1.3;
+}
+.lnx-member__stats .cu-input,
+.lnx-member__stats .cu-input:disabled {
+  border: 0;
+  background: transparent;
+  height: auto;
+  padding: 0;
+  text-align: center;
+  font: 600 calc(15px * var(--cu-scale)) var(--cu-font-mono);
+  outline: 0;
+}
+.lnx-details {
+  width: 100%;
+}

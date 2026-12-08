@@ -1,32 +1,32 @@
-<div class="modal-content">
-  <div class="modal-header">
+<div class="modal-content lnx lnx-dal">
+  <div class="modal-header lnx-dal__head">
     <h4 class="modal-title">Deposit Accounts</h4>
-    <button type="button" class="close" (click)="activeModal.dismiss()" aria-label="Close">
+    <button type="button" class="close lnx-dal__x" (click)="activeModal.dismiss()" aria-label="Close">
       <span aria-hidden="true">&times;</span>
     </button>
   </div>
 
-  <div class="modal-body">
-    <div class="table-responsive table_height">
-      <table class="table">
-        <thead class="text-primary">
+  <div class="modal-body lnx-dal__body">
+    <div class="lnx-scroll table_height">
+      <table class="lnx-table">
+        <thead>
           <tr>
             <th>A/c Type</th>
             <th>A/c Title</th>
             <th>A/c No.</th>
             <th>Old A/c</th>
-            <th>Ledger Balance</th>
+            <th class="r">Ledger Balance</th>
             <th>Status</th>
           </tr>
         </thead>
         <tbody>
           @for (x of itemList; track x; let i = $index) {
             <tr>
-              <td>{{x.AccType}}</td>
+              <td class="m">{{x.AccType}}</td>
               <td>{{x.TrnCodeDesc}}</td>
-              <td>{{x.AccNo}}</td>
-              <td>{{x.AccOldNumber}}</td>
-              <td>{{x.AccBalance}}</td>
+              <td class="m">{{x.AccNo}}</td>
+              <td class="m">{{x.AccOldNumber}}</td>
+              <td class="r">{{x.AccBalance}}</td>
               <td>{{x.AccStatusDesc}}</td>
             </tr>
           }
@@ -35,7 +35,7 @@
     </div>
   </div>
 
-  <div class="modal-footer">
+  <div class="modal-footer lnx-dal__foot">
 
 
   </div>

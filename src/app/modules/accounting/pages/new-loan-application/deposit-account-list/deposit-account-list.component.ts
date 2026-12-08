@@ -7,7 +7,7 @@ import { takeUntil } from 'rxjs/operators';
 @Component({
     selector: 'app-deposit-account-list',
     templateUrl: './deposit-account-list.component.html',
-    styleUrls: ['./deposit-account-list.component.css'],
+    styleUrls: ['./deposit-account-list.component.css', '../../_loan-maintenance.css'],
     changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })

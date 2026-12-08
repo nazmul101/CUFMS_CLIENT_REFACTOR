@@ -1,85 +1,61 @@
 <app-accounting-wrapper>
-  <form class="form-horizontal" [formGroup]="loanGuarantorForm" (ngSubmit)="onSubmit()">
-    <div class="col-md-8 mx-auto">
-      <p class="bg-primary text-center text-light bg-secondary title">Loan Guarantor Verification</p>
-      <div class="card">
-        <div class="card-body">
-          <div class="form-group row">
-            <label class="col-md-3 col-form-label">Member No:<span class="text-danger">*</span></label>
-            <div class="col-md-3">
-              <input type="number" class="form-control" formControlName="MemberNo" (change)="onMemberChange(loanGuarantorForm.value.MemberNo)"/>
-            </div>
-            <div class="col-md-4 ml-5">
-              <input type="text" class="form-control" disabled formControlName="MemberName" />
-            </div>
-          </div>
+  <div class="cu-page lnx lnx-gv cu-ui">
+    <div class="lnx-top">
+      <div>
+        <div class="cu-crumb">Maintenance &rsaquo; Loan Account Maintenance &rsaquo; Loan Guarantor Verification</div>
+        <h1 class="cu-page-title">Loan Guarantor Verification</h1>
+      </div>
+    </div>
 
-
-          <div class="form-group row">
-            <label class="col-md-3 col-form-label">Minimum Due Installment:</label>
-            <div class="col-md-3">
-              <input
-                type="number"
-                class="form-control"
-                formControlName="MinimumDueInstallment"
-                min="1"
-                />
-              </div>
-            </div>
-            <div class="form-group row">
-              <label class="col-md-3 col-form-label">Guarantor Type:</label>
-              <div class="col-md-3">
-                <select
-                  style="padding: 5px; width: 100%; border: .5px solid gray; border-radius: 4px; opacity: 0.7;"
-                  formControlName="GuarantorType"
-                  (change)="onGuarantorTypeChange($event)"
-                  >
-                  <option value="" >Select Guarantor Type</option>
-                  <option value="TakenGuarantor">Taken Guarantor</option>
-                  <option value="GivenGuarantor">Given Guarantor</option>
-                </select>
-              </div>
-            </div>
-
-            <!-- Hidden inputs for TakenGuarantorFlag and GivenGuarantorFlag -->
-            <input type="hidden" formControlName="TakenGuarantorFlag" />
-            <input type="hidden" formControlName="GivenGuarantorFlag" />
-
-            <div class="form-group row">
-              <label class="col-md-3 col-form-label">Loan A/C Type:<span class="text-danger">*</span></label>
-              <div class="col-md-3">
-                <input
-                  type="number"
-                  class="form-control"
-                  id="LoanTypeCode"
-                  formControlName="LoanTypeCode"
-                  />
-                </div>
-                <div class="col-md-4 ml-5">
-                  <select
-                    class="form-control pt-0"
-                    formControlName="LoanTypeName"
-                    (change)="onLoanTypeNameChange($event)"
-                    >
-                    <option value="0">-Select-</option>
-                    @for (item of inputHelpData.AccountTypeList; track item) {
-                      <option
-                        [value]="item.Id"
-                        >
-                        {{ item.Description }}
-                      </option>
-                    }
-                  </select>
-                </div>
-              </div>
-            </div>
-          </div>
-
+    <form class="lnx-card" [formGroup]="loanGuarantorForm" (ngSubmit)="onSubmit()">
+      <div class="lnx-card__body lnx-grid">
+        <div class="cu-field lnx-s2">
+          <label>Member No:<span class="cu-req">*</span></label>
+          <input type="number" class="cu-input cu-mono" formControlName="MemberNo" (change)="onMemberChange(loanGuarantorForm.value.MemberNo)"/>
         </div>
-      </form>
-      @if (isGrantorFound) {
-        <div class="mx-auto mt-1 mt-5 col-md-10 set-height">
-          <table id="Data" class="col-md-12">
+        <div class="cu-field lnx-s3">
+          <input type="text" class="cu-input" disabled formControlName="MemberName" />
+        </div>
+
+        <div class="cu-field lnx-s2">
+          <label>Minimum Due Installment:</label>
+          <input type="number" class="cu-input cu-mono lnx-num" formControlName="MinimumDueInstallment" min="1" />
+        </div>
+        <div class="cu-field lnx-s2">
+          <label>Guarantor Type:</label>
+          <select class="cu-input cu-select" formControlName="GuarantorType" (change)="onGuarantorTypeChange($event)">
+            <option value="" >Select Guarantor Type</option>
+            <option value="TakenGuarantor">Taken Guarantor</option>
+            <option value="GivenGuarantor">Given Guarantor</option>
+          </select>
+        </div>
+
+        <!-- Hidden inputs for TakenGuarantorFlag and GivenGuarantorFlag -->
+        <input type="hidden" formControlName="TakenGuarantorFlag" />
+        <input type="hidden" formControlName="GivenGuarantorFlag" />
+
+        <div class="cu-field lnx-s3">
+          <label>Loan A/C Type:<span class="cu-req">*</span></label>
+          <div class="cu-codelist">
+            <input type="number" class="cu-input cu-mono" id="LoanTypeCode" formControlName="LoanTypeCode" />
+            <select class="cu-input cu-select" formControlName="LoanTypeName" (change)="onLoanTypeNameChange($event)">
+              <option value="0">-Select-</option>
+              @for (item of inputHelpData.AccountTypeList; track item) {
+                <option [value]="item.Id">
+                  {{ item.Description }}
+                </option>
+              }
+            </select>
+          </div>
+        </div>
+      </div>
+    </form>
+
+    @if (isGrantorFound) {
+      <section class="lnx-card lnx-gv__list">
+        <div class="lnx-card__head"><b>Guarantors</b><span class="lnx-card__sub">{{ filtredGraunterList.length }} found</span></div>
+        <div class="lnx-scroll lnx-gv__scroll">
+          <table id="Data" class="lnx-table">
             <tr>
               <th>Guarantor No</th>
               <th>Guarantor Name</th>
@@ -88,23 +64,25 @@
               <th>Guaranty Acc Type</th>
               <th>Guaranty Acc Name</th>
               <th>Guaranty Acc No</th>
-              <th>Guaranty Acc Amount</th>
+              <th class="r">Guaranty Acc Amount</th>
               <th>Defaulter</th>
             </tr>
             @for (x of filtredGraunterList; track x) {
               <tr>
-                <td class="text-center">{{x.GuarantorMemNo}}</td>
-                <td class="text-center">{{x.GuarantorMemName}}</td>
-                <td class="text-center">{{x.LoanAcctype}}</td>
-                <td class="text-center">{{x.LoanApplicationNo}}</td>
-                <td class="text-center">{{x.GuarantyAcctype}}</td>
-                <td class="text-center">{{x.GuarantyAccTypeDescription}}</td>
-                <td class="text-center">{{x.GuarantyAccNo}}</td>
-                <td class="text-center">{{x.GuarantyAccAmount}}</td>
-                <td class="text-center">No</td>
+                <td class="m">{{x.GuarantorMemNo}}</td>
+                <td>{{x.GuarantorMemName}}</td>
+                <td class="m">{{x.LoanAcctype}}</td>
+                <td class="m">{{x.LoanApplicationNo}}</td>
+                <td class="m">{{x.GuarantyAcctype}}</td>
+                <td>{{x.GuarantyAccTypeDescription}}</td>
+                <td class="m">{{x.GuarantyAccNo}}</td>
+                <td class="r">{{x.GuarantyAccAmount}}</td>
+                <td><span class="lnx-pill lnx-pill--ok">No</span></td>
               </tr>
             }
           </table>
         </div>
-      }
-    </app-accounting-wrapper>
+      </section>
+    }
+  </div>
+</app-accounting-wrapper>

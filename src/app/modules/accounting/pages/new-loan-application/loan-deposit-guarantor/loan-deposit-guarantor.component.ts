@@ -15,7 +15,7 @@ import {
 @Component({
     selector: 'app-loan-deposit-guarantor',
     templateUrl: './loan-deposit-guarantor.component.html',
-    styleUrls: ['./loan-deposit-guarantor.component.css'],
+    styleUrls: ['./loan-deposit-guarantor.component.css', '../../_loan-maintenance.css'],
     changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })

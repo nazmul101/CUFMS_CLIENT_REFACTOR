@@ -1,79 +1,21 @@
-.main-container {
-  padding: 10px;
+/* Return Schedule (opened in a new tab from New Loan Application). Shared rules: ../../_loan-maintenance.css */
+.lnx-ret__name {
+  align-self: end;
 }
-
-.iframeStyle {
-  height: 1500px;
-  width: 100%;
-  z-index: 20;
-  position: relative;
-  margin-top: 50px;
-  border: 0;
+.lnx-ret__name label {
+  font: 600 var(--cu-fs-body) var(--cu-font-sans) !important;
+  color: var(--cu-text) !important;
+  min-height: var(--cu-field-h);
+  display: flex;
+  align-items: center;
 }
-
-.holds-the-iframe {
-  background: url("/assets/images/loader.gif") top center no-repeat;
+.lnx-ret__list {
+  overflow: hidden;
 }
-
-.title{
-  margin: 0px !important;
-}
-
-.buttons {
-  margin-left: 80px;
-}
-
-.btn {
-  margin-top: 15px;
-  padding: 4px 30px;
-  transition: 0.7s ease-in;
-  background: #0069aa;
-  color: #fff;
-}
-
-.desc-input {
-  margin-right: 30px !important;
-}
-
-.btn:focus {
-  outline: none !important;
-  box-shadow: none !important;
-}
-
 .set-height {
-  height: 400px;
-  overflow-x: auto;
-  padding: 0px !important;
+  max-height: calc(420px * var(--cu-scale));
 }
-
-#Data td,
-#Data th {
-  border: 1px solid #ddd;
-  padding: 6px 0px;
-}
-
-#Data tr:nth-child(even) {
-  background-color: #f2f2f2;
-}
-
-#Data tr:hover {
-  background-color: #ddd;
-}
-
-#Data th {
-  padding-top: 5px;
-  padding-bottom: 5px;
-  text-align: left;
-  background-color: #0069aa;
-  color: white;
-  text-align: center;
-}
-
-@media screen and (max-width: 762px) {
-  .desc-input {
-    margin-left: 0px !important;
-  }
-  .buttons {
-    margin-left: 0px;
-  }
+.lnx-table th:first-child,
+.lnx-table td:first-child {
+  padding-left: calc(14px * var(--cu-scale));
 }
