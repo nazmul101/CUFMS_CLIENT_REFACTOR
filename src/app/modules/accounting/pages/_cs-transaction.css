@@ -300,7 +300,8 @@
   font: 600 calc(16px * var(--cu-scale)) var(--cu-font-mono);
 }
 .ctx-lrow .cu-input.ctx-amt {
-  font: 700 calc(18px * var(--cu-scale)) var(--cu-font-mono);
+  font: 700 calc(18px * var(--cu-scale)) var(--cu-font-num, var(--cu-font-sans));
+  font-variant-numeric: tabular-nums;
   text-align: right;
   color: #0f2a44;
 }
@@ -405,7 +406,8 @@
   background: transparent;
   padding: 0;
   height: auto;
-  font: 700 calc(24px * var(--cu-scale)) var(--cu-font-mono);
+  font: 700 calc(24px * var(--cu-scale)) var(--cu-font-num, var(--cu-font-sans));
+  font-variant-numeric: tabular-nums;
   color: var(--cu-text);
   width: 100%;
 }
@@ -551,7 +553,8 @@
 }
 .ctx-info__bal > .ctx-v {
   display: block;
-  font: 700 calc(34px * var(--cu-scale)) var(--cu-font-mono);
+  font: 700 calc(34px * var(--cu-scale)) var(--cu-font-num, var(--cu-font-sans));
+  font-variant-numeric: tabular-nums;
   letter-spacing: -0.01em;
   margin-top: 2px;
   overflow-wrap: anywhere;
@@ -598,7 +601,8 @@
   font-size: inherit;
 }
 .ctx-ir > .ctx-v {
-  font: 600 calc(14px * var(--cu-scale)) var(--cu-font-mono);
+  font: 600 calc(14px * var(--cu-scale)) var(--cu-font-num, var(--cu-font-sans));
+  font-variant-numeric: tabular-nums;
   color: var(--cu-text);
   text-align: right;
   overflow-wrap: anywhere;
@@ -688,9 +692,13 @@
 .ctx-table .r {
   text-align: right;
 }
-.ctx-table td.m,
-.ctx-table td.r {
+.ctx-table td.m {
   font-family: var(--cu-font-mono);
+  font-weight: 500;
+}
+.ctx-table td.r {
+  font-family: var(--cu-font-num, var(--cu-font-sans));
+  font-variant-numeric: tabular-nums;
   font-weight: 500;
 }
 .ctx-table tr.ctx-thr > td {
