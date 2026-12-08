@@ -1,0 +1,26 @@
+{
+  "fields": [
+    "label: As On Month Of :",
+    "select: id=- fcn=MonthControl name=- disabled=false opts=true",
+    "label: Year :",
+    "input[text]: id=dateFormat fcn=YearControl name=- readonly=false disabled=false",
+    "input[radio]: id=rbReportName1 fcn=rbReportName name=rbReportName value=1 checked=true readonly=false disabled=false",
+    "label: Assets and Liabilities (for rbReportName1)",
+    "input[radio]: id=rbReportName2 fcn=rbReportName name=rbReportName value=2 checked=false readonly=false disabled=false",
+    "label: IncomeAssets and Expenditure (for rbReportName2)",
+    "button: Preview id=- fcn=- name=- disabled=false",
+    "button: Print id=- fcn=- name=- disabled=false",
+    "button: About id=- fcn=- name=- disabled=false"
+  ],
+  "enter": [
+    "start: MonthControl",
+    "MonthControl",
+    "MonthControl"
+  ],
+  "enterMap": [
+    "MonthControl -> MonthControl",
+    "YearControl#dateFormat -> YearControl#dateFormat",
+    "rbReportName#rbReportName1 -> rbReportName#rbReportName1",
+    "rbReportName#rbReportName2 -> rbReportName#rbReportName2"
+  ]
+}

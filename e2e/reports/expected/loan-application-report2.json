@@ -1,0 +1,51 @@
+{
+  "fields": [
+    "input[checkbox]: id=IsAllAccTypeCheckbox fcn=IsAllAccType name=- value=- checked=true readonly=false disabled=false",
+    "label: All Account Type (for IsAllAccTypeCheckbox)",
+    "input[text]: id=AccTypeCode fcn=AccTypeCode name=AccTypeCode readonly=false disabled=true",
+    "select: id=- fcn=AccDDL name=- disabled=true opts=true",
+    "input[checkbox]: id=IsAllMemberType fcn=IsAllMemberType name=- value=- checked=true readonly=false disabled=false",
+    "label: All Member No (for IsAllMemberType)",
+    "input[text]: id=MemTypeCodeFrom fcn=MemTypeCodeFrom name=MemTypeCodeFrom readonly=false disabled=true",
+    "label: To",
+    "input[text]: id=MemTypeCodeTo fcn=MemTypeCodeTo name=MemTypeCodeTo readonly=false disabled=true",
+    "input[checkbox]: id=IsAllCollectorType fcn=IsAllCollectorType name=- value=- checked=true readonly=false disabled=false",
+    "label: All Collector Code (for IsAllCollectorType)",
+    "input[text]: id=- fcn=CollectorTypeCode name=CollectorTypeCode readonly=false disabled=true",
+    "select: id=- fcn=CollectorDDL name=- disabled=true opts=true",
+    "input[checkbox]: id=IsAllGroupType fcn=IsAllGroupType name=- value=- checked=true readonly=false disabled=false",
+    "label: All Group No (for IsAllGroupType)",
+    "input[text]: id=- fcn=GroupTypeCode name=GroupTypeCode readonly=false disabled=true",
+    "select: id=- fcn=GroupDDL name=- disabled=true opts=true",
+    "input[checkbox]: id=IsAllUserType fcn=IsAllUserType name=- value=- checked=true readonly=false disabled=false",
+    "label: All User Id No (for IsAllUserType)",
+    "input[text]: id=- fcn=UserTypeCode name=UserTypeCode readonly=false disabled=true",
+    "select: id=- fcn=UserDDL name=- disabled=true opts=true",
+    "input[checkbox]: id=IsAllLoanType fcn=IsAllLoanType name=- value=- checked=true readonly=false disabled=false",
+    "label: All Loan Purpose (for IsAllLoanType)",
+    "input[text]: id=- fcn=LoanTypeCode name=AccTypeCode readonly=false disabled=true",
+    "select: id=- fcn=LoanDDL name=- disabled=true opts=true",
+    "label: From date:",
+    "input[text]: id=dateFormat fcn=IssueFromDate name=- readonly=false disabled=false",
+    "label: To date:",
+    "input[text]: id=dateFormat fcn=IssueToDate name=- readonly=false disabled=false",
+    "button: Preview id=- fcn=- name=- disabled=false",
+    "button: Print id=- fcn=- name=- disabled=false",
+    "button: About id=- fcn=- name=- disabled=false"
+  ],
+  "enter": [
+    "start: IsAllAccType#IsAllAccTypeCheckbox",
+    "IsAllAccType#IsAllAccTypeCheckbox",
+    "IsAllAccType#IsAllAccTypeCheckbox"
+  ],
+  "enterMap": [
+    "IsAllAccType#IsAllAccTypeCheckbox -> IsAllAccType#IsAllAccTypeCheckbox",
+    "IsAllMemberType -> IsAllMemberType",
+    "IsAllCollectorType -> IsAllCollectorType",
+    "IsAllGroupType -> IsAllGroupType",
+    "IsAllUserType -> IsAllUserType",
+    "IsAllLoanType -> IsAllLoanType",
+    "IssueFromDate#dateFormat -> body:",
+    "IssueToDate#dateFormat -> body:"
+  ]
+}

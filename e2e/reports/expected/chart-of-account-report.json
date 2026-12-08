@@ -1,0 +1,32 @@
+{
+  "fields": [
+    "input[checkbox]: id=IsAllHeaderCheckbox fcn=IsAllHeader name=- value=- checked=true readonly=false disabled=false",
+    "label: All Header (for IsAllHeaderCheckbox)",
+    "select: id=- fcn=HeadId name=- disabled=true opts=true",
+    "input[checkbox]: id=IsAllMainHeaderCheckbox fcn=IsAllMainHeader name=- value=- checked=true readonly=false disabled=false",
+    "label: All Main Head (for IsAllMainHeaderCheckbox)",
+    "select: id=- fcn=MainHeadId name=- disabled=true opts=true",
+    "input[checkbox]: id=IsAllSubHeaderCheckbox fcn=IsAllSubHeader name=- value=- checked=true readonly=false disabled=false",
+    "label: All Sub Head (for IsAllSubHeaderCheckbox)",
+    "select: id=- fcn=SubHeadId name=- disabled=true opts=true",
+    "input[radio]: id=rbLanguage0 fcn=rbLanguage name=rbLanguage value=0 checked=true readonly=false disabled=false",
+    "label: English Mode (for rbLanguage0)",
+    "input[radio]: id=rbLanguage1 fcn=rbLanguage name=rbLanguage value=1 checked=false readonly=false disabled=false",
+    "label: Bangla Mode (for rbLanguage1)",
+    "button: Preview id=- fcn=- name=- disabled=false",
+    "button: Print id=- fcn=- name=- disabled=false",
+    "button: About id=- fcn=- name=- disabled=false"
+  ],
+  "enter": [
+    "start: IsAllHeader#IsAllHeaderCheckbox",
+    "IsAllHeader#IsAllHeaderCheckbox",
+    "IsAllHeader#IsAllHeaderCheckbox"
+  ],
+  "enterMap": [
+    "IsAllHeader#IsAllHeaderCheckbox -> IsAllHeader#IsAllHeaderCheckbox",
+    "IsAllMainHeader#IsAllMainHeaderCheckbox -> IsAllMainHeader#IsAllMainHeaderCheckbox",
+    "IsAllSubHeader#IsAllSubHeaderCheckbox -> IsAllSubHeader#IsAllSubHeaderCheckbox",
+    "rbLanguage#rbLanguage0 -> rbLanguage#rbLanguage0",
+    "rbLanguage#rbLanguage1 -> rbLanguage#rbLanguage1"
+  ]
+}

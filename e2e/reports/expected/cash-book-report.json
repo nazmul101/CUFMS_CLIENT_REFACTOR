@@ -1,0 +1,28 @@
+{
+  "fields": [
+    "label: From date:",
+    "input[text]: id=dateFormat fcn=IssueFromDate name=- readonly=false disabled=false",
+    "label: To date:",
+    "input[text]: id=dateFormat fcn=IssueToDate name=- readonly=false disabled=false",
+    "input[checkbox]: id=chbWithBank fcn=chbWithBank name=- value=- checked=false readonly=false disabled=false",
+    "label: With Bank Summary (for chbWithBank)",
+    "input[radio]: id=rbReportLang1 fcn=rbReportLang name=rbReportLang value=1 checked=true readonly=false disabled=false",
+    "label: English Mode (for rbReportLang1)",
+    "input[radio]: id=rbReportLang2 fcn=rbReportLang name=rbReportLang value=2 checked=false readonly=false disabled=false",
+    "label: Bangla Mode (for rbReportLang2)",
+    "button: Preview id=- fcn=- name=- disabled=false",
+    "button: Print id=- fcn=- name=- disabled=false",
+    "button: About id=- fcn=- name=- disabled=false"
+  ],
+  "enter": [
+    "start: IssueFromDate#dateFormat",
+    "body:"
+  ],
+  "enterMap": [
+    "IssueFromDate#dateFormat -> body:",
+    "IssueToDate#dateFormat -> body:",
+    "chbWithBank -> chbWithBank",
+    "rbReportLang#rbReportLang1 -> rbReportLang#rbReportLang1",
+    "rbReportLang#rbReportLang2 -> rbReportLang#rbReportLang2"
+  ]
+}

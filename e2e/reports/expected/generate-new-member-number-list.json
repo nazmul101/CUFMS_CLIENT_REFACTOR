@@ -1,0 +1,29 @@
+{
+  "fields": [
+    "label: Member Type :",
+    "input[text]: id=CodeNumber fcn=Code name=CodeNumber readonly=false disabled=false",
+    "select: id=- fcn=MemberType name=- disabled=false opts=true",
+    "label: Member No.From:",
+    "input[text]: id=MemberNoFrom fcn=MemberNoFrom name=MemberNoFrom readonly=false disabled=false",
+    "label: To :",
+    "input[text]: id=MemberNoTo fcn=MemberNoTo name=MemberNoTo readonly=false disabled=false",
+    "label: Only New Member (for blankCheckbox)",
+    "input[checkbox]: id=blankCheckbox fcn=IsOnlyNewMember name=- value=- checked=false readonly=false disabled=false",
+    "button: Preview id=- fcn=- name=- disabled=false",
+    "button: Print id=- fcn=- name=- disabled=false",
+    "button: About id=- fcn=- name=- disabled=false"
+  ],
+  "enter": [
+    "start: Code#CodeNumber",
+    "MemberNoFrom",
+    "MemberNoTo",
+    "MemberNoTo"
+  ],
+  "enterMap": [
+    "Code#CodeNumber -> MemberNoFrom",
+    "MemberType -> MemberType",
+    "MemberNoFrom -> MemberNoTo",
+    "MemberNoTo -> MemberNoTo",
+    "IsOnlyNewMember#blankCheckbox -> IsOnlyNewMember#blankCheckbox"
+  ]
+}

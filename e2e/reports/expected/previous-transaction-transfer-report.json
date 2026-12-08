@@ -1,0 +1,25 @@
+{
+  "fields": [
+    "input[checkbox]: id=IsAllTellerCheckbox fcn=IsAllTeller name=- value=- checked=true readonly=false disabled=false",
+    "label: All - User Id. (for IsAllTellerCheckbox)",
+    "input[text]: id=CodeNumber fcn=TellerCode name=CodeNumber readonly=false disabled=true",
+    "select: id=- fcn=Teller name=- disabled=true opts=true",
+    "label: From date:",
+    "input[text]: id=dateFormat fcn=IssueFromDate name=- readonly=false disabled=false",
+    "label: To date:",
+    "input[text]: id=dateFormat fcn=IssueToDate name=- readonly=false disabled=false",
+    "button: Preview id=- fcn=- name=- disabled=false",
+    "button: Print id=- fcn=- name=- disabled=false",
+    "button: About id=- fcn=- name=- disabled=false"
+  ],
+  "enter": [
+    "start: IsAllTeller#IsAllTellerCheckbox",
+    "IsAllTeller#IsAllTellerCheckbox",
+    "IsAllTeller#IsAllTellerCheckbox"
+  ],
+  "enterMap": [
+    "IsAllTeller#IsAllTellerCheckbox -> IsAllTeller#IsAllTellerCheckbox",
+    "IssueFromDate#dateFormat -> body:",
+    "IssueToDate#dateFormat -> body:"
+  ]
+}

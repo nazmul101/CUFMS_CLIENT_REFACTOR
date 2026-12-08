@@ -1,0 +1,25 @@
+{
+  "fields": [
+    "label: Month Of",
+    "select: id=- fcn=MonthDDL name=- disabled=false opts=true",
+    "select: id=- fcn=YearDDL name=- disabled=false opts=true",
+    "input[radio]: id=rbReportName1 fcn=rbReportName name=rbReportName value=1 checked=true readonly=false disabled=false",
+    "label: Member Analysis Report (for rbReportName1)",
+    "input[radio]: id=rbReportName2 fcn=rbReportName name=rbReportName value=2 checked=false readonly=false disabled=false",
+    "label: Loan Account Analysis Report (for rbReportName2)",
+    "button: Preview id=- fcn=- name=- disabled=false",
+    "button: Print id=- fcn=- name=- disabled=false",
+    "button: About id=- fcn=- name=- disabled=false"
+  ],
+  "enter": [
+    "start: MonthDDL",
+    "MonthDDL",
+    "MonthDDL"
+  ],
+  "enterMap": [
+    "MonthDDL -> MonthDDL",
+    "YearDDL -> YearDDL",
+    "rbReportName#rbReportName1 -> rbReportName#rbReportName1",
+    "rbReportName#rbReportName2 -> rbReportName#rbReportName2"
+  ]
+}

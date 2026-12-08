@@ -1,0 +1,23 @@
+{
+  "fields": [
+    "label: Member No:*",
+    "input[text]: id=MemNo fcn=MemNo name=MemNo readonly=false disabled=false",
+    "input[text]: id=- fcn=MemName name=- readonly=false disabled=true",
+    "input[checkbox]: id=IsAllAccTypeCheckbox fcn=IsAllAccType name=- value=- checked=true readonly=false disabled=false",
+    "label: All - Account Type (for IsAllAccTypeCheckbox)",
+    "input[text]: id=CodeNumber fcn=AccTypeCode name=CodeNumber readonly=false disabled=true",
+    "select: id=- fcn=AccType name=- disabled=true opts=true",
+    "button: Preview id=- fcn=- name=- disabled=false",
+    "button: Print id=- fcn=- name=- disabled=false",
+    "button: About id=- fcn=- name=- disabled=false"
+  ],
+  "enter": [
+    "start: MemNo",
+    "MemNo",
+    "MemNo"
+  ],
+  "enterMap": [
+    "MemNo -> MemNo",
+    "IsAllAccType#IsAllAccTypeCheckbox -> IsAllAccType#IsAllAccTypeCheckbox"
+  ]
+}

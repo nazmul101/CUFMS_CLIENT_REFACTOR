@@ -1,0 +1,23 @@
+{
+  "fields": [
+    "label: Transaction Mode ...........",
+    "input[radio]: id=- fcn=rbTrnMode name=rbTrnMode value=0 checked=true readonly=false disabled=false",
+    "label: All",
+    "input[radio]: id=- fcn=rbTrnMode name=rbTrnMode value=1 checked=false readonly=false disabled=false",
+    "label: Payment",
+    "input[radio]: id=- fcn=rbTrnMode name=rbTrnMode value=2 checked=false readonly=false disabled=false",
+    "label: Received",
+    "button: Preview/Print id=- fcn=- name=- disabled=false",
+    "button: About id=- fcn=- name=- disabled=false"
+  ],
+  "enter": [
+    "start: rbTrnMode",
+    "rbTrnMode",
+    "rbTrnMode"
+  ],
+  "enterMap": [
+    "rbTrnMode -> rbTrnMode",
+    "rbTrnMode -> rbTrnMode",
+    "rbTrnMode -> rbTrnMode"
+  ]
+}

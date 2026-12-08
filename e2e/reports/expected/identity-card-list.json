@@ -1,0 +1,23 @@
+{
+  "fields": [
+    "input[radio]: id=rbReportName1 fcn=rbReportName name=rbReportName value=1 checked=true readonly=false disabled=false",
+    "label: All Member (for rbReportName1)",
+    "input[radio]: id=rbReportName2 fcn=rbReportName name=rbReportName value=2 checked=false readonly=false disabled=false",
+    "label: Selective Member with QR Code (for rbReportName2)",
+    "input[radio]: id=rbReportName3 fcn=rbReportName name=rbReportName value=3 checked=false readonly=false disabled=false",
+    "label: Range Member with QR Code (Max. 2000 Member's) (for rbReportName3)",
+    "button: Preview id=- fcn=- name=- disabled=false",
+    "button: Print id=- fcn=- name=- disabled=false",
+    "button: About id=- fcn=- name=- disabled=false"
+  ],
+  "enter": [
+    "start: rbReportName#rbReportName1",
+    "rbReportName#rbReportName1",
+    "rbReportName#rbReportName1"
+  ],
+  "enterMap": [
+    "rbReportName#rbReportName1 -> rbReportName#rbReportName1",
+    "rbReportName#rbReportName2 -> rbReportName#rbReportName2",
+    "rbReportName#rbReportName3 -> rbReportName#rbReportName3"
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "fields": [
+    "input[radio]: id=- fcn=AccountServiceRb name=AccountServiceRb value=0 checked=true readonly=false disabled=false",
+    "label: Loan Recovery Report",
+    "input[radio]: id=- fcn=AccountServiceRb name=AccountServiceRb value=1 checked=false readonly=false disabled=false",
+    "label: Weekly Loan Disburse and Recovered",
+    "input[checkbox]: id=IsAllCollector fcn=IsAllCollector name=- value=- checked=true readonly=false disabled=false",
+    "label: All Collector Code",
+    "input[text]: id=CollectorCode fcn=CollectorCode name=CollectorCode readonly=false disabled=false",
+    "select: id=- fcn=Collector name=- disabled=true opts=true",
+    "label: As On Date",
+    "input[text]: id=dateFormat fcn=IssueFromDate name=- readonly=false disabled=false",
+    "button: Preview id=- fcn=- name=- disabled=false",
+    "button: Print id=- fcn=- name=- disabled=false",
+    "th: Select",
+    "th: A/c Type",
+    "th: A/c Title",
+    "input[checkbox]: id=- fcn=- name=- value=- checked=false readonly=false disabled=false",
+    "button: About id=- fcn=- name=- disabled=false"
+  ],
+  "enter": [
+    "start: AccountServiceRb",
+    "AccountServiceRb",
+    "AccountServiceRb"
+  ],
+  "enterMap": [
+    "AccountServiceRb -> AccountServiceRb",
+    "AccountServiceRb -> AccountServiceRb",
+    "IsAllCollector -> IsAllCollector",
+    "CollectorCode -> CollectorCode",
+    "IssueFromDate#dateFormat -> body:",
+    "input: -> input:"
+  ]
+}

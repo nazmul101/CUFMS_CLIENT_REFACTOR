@@ -1,0 +1,47 @@
+{
+  "fields": [
+    "label: Account Type:",
+    "input[text]: id=CodeNumber fcn=AccTypeCode name=CodeNumber readonly=false disabled=false",
+    "select: id=- fcn=AccType name=- disabled=false opts=true",
+    "input[checkbox]: id=IsAllCollectorCheckbox fcn=IsAllCollector name=- value=- checked=true readonly=false disabled=false",
+    "label: All -- Collector (for IsAllCollectorCheckbox)",
+    "input[text]: id=CollectorCode fcn=CollectorCode name=CollectorCode readonly=false disabled=true",
+    "select: id=- fcn=Collector name=- disabled=true opts=true",
+    "input[checkbox]: id=IsAllGroup fcn=IsAllGroup name=- value=- checked=true readonly=false disabled=false",
+    "label: All -- Group (for IsAllGroup)",
+    "input[text]: id=GroupCode fcn=GroupCode name=GroupCode readonly=false disabled=true",
+    "select: id=- fcn=Group name=- disabled=true opts=true",
+    "input[radio]: id=rbtnExpiryDate0 fcn=rbtnExpiryDate name=rbtnExpiryDate value=0 checked=true readonly=false disabled=false",
+    "label: By ExpiryDate (for rbtnExpiryDate0)",
+    "input[radio]: id=rbtnExpiryDate1 fcn=rbtnExpiryDate name=rbtnExpiryDate value=1 checked=false readonly=false disabled=false",
+    "label: By BetweenTransaction (for rbtnExpiryDate1)",
+    "input[radio]: id=rbWRisky0 fcn=rbWRisky name=rbWRisky value=0 checked=true readonly=false disabled=false",
+    "label: Without Risky Loan (for rbWRisky0)",
+    "input[radio]: id=rbWRisky1 fcn=rbWRisky name=rbWRisky value=1 checked=false readonly=false disabled=false",
+    "label: Risky Loan (for rbWRisky1)",
+    "label: From date:",
+    "input[text]: id=dateFormat fcn=IssueFromDate name=- readonly=false disabled=false",
+    "label: To date:",
+    "input[text]: id=dateFormat fcn=IssueToDate name=- readonly=false disabled=false",
+    "button: Preview id=- fcn=- name=- disabled=false",
+    "button: Print id=- fcn=- name=- disabled=false",
+    "button: About id=- fcn=- name=- disabled=false"
+  ],
+  "enter": [
+    "start: AccTypeCode#CodeNumber",
+    "AccTypeCode#CodeNumber",
+    "AccTypeCode#CodeNumber"
+  ],
+  "enterMap": [
+    "AccTypeCode#CodeNumber -> AccTypeCode#CodeNumber",
+    "AccType -> AccType",
+    "IsAllCollector#IsAllCollectorCheckbox -> IsAllCollector#IsAllCollectorCheckbox",
+    "IsAllGroup -> IsAllGroup",
+    "rbtnExpiryDate#rbtnExpiryDate0 -> rbtnExpiryDate#rbtnExpiryDate0",
+    "rbtnExpiryDate#rbtnExpiryDate1 -> rbtnExpiryDate#rbtnExpiryDate1",
+    "rbWRisky#rbWRisky0 -> rbWRisky#rbWRisky0",
+    "rbWRisky#rbWRisky1 -> rbWRisky#rbWRisky1",
+    "IssueFromDate#dateFormat -> body:",
+    "IssueToDate#dateFormat -> body:"
+  ]
+}

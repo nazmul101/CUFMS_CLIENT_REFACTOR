@@ -1,0 +1,29 @@
+{
+  "fields": [
+    "label: Branch",
+    "input[text]: id=BranchNameInput fcn=BranchNameInput name=BranchNameInput readonly=false disabled=false",
+    "select: id=- fcn=BranchDdl name=- disabled=false opts=true",
+    "label: Account Type",
+    "input[text]: id=AccNameInput fcn=AccNameInput name=AccNameInput readonly=false disabled=false",
+    "select: id=- fcn=AccountDdl name=- disabled=false opts=true",
+    "label: Period",
+    "input[text]: id=PeriodInput fcn=PeriodInput name=PeriodInput readonly=false disabled=false",
+    "button: View - Summary id=btn1 fcn=- name=- disabled=false",
+    "button: Print - Summary id=btn1 fcn=- name=- disabled=false",
+    "button: View - Detail id=btn2 fcn=- name=- disabled=false",
+    "button: Print - Detail id=btn2 fcn=- name=- disabled=false",
+    "button: About id=- fcn=- name=- disabled=false"
+  ],
+  "enter": [
+    "start: BranchNameInput",
+    "BranchNameInput",
+    "BranchNameInput"
+  ],
+  "enterMap": [
+    "BranchNameInput -> BranchNameInput",
+    "BranchDdl -> BranchDdl",
+    "AccNameInput -> AccNameInput",
+    "AccountDdl -> AccountDdl",
+    "PeriodInput -> PeriodInput"
+  ]
+}

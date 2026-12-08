@@ -1,0 +1,35 @@
+{
+  "fields": [
+    "label: Account Type",
+    "input[text]: id=CodeNumber fcn=AccTypeCode name=CodeNumber readonly=false disabled=false",
+    "select: id=- fcn=AccType name=- disabled=false opts=true",
+    "input[checkbox]: id=IsAllCollectorCheckbox fcn=IsAllCollector name=- value=- checked=true readonly=false disabled=false",
+    "label: All -- Collector (for IsAllCollectorCheckbox)",
+    "input[text]: id=CollectorCode fcn=CollectorCode name=CollectorCode readonly=false disabled=true",
+    "select: id=- fcn=Collector name=- disabled=true opts=true",
+    "input[checkbox]: id=IsAllGroup fcn=IsAllGroup name=- value=- checked=true readonly=false disabled=false",
+    "label: All -- Group (for IsAllGroup)",
+    "input[text]: id=GroupCode fcn=GroupCode name=GroupCode readonly=false disabled=true",
+    "select: id=- fcn=Group name=- disabled=true opts=true",
+    "input[radio]: id=rbDue1 fcn=rbDue name=rbDue value=0 checked=false readonly=false disabled=false",
+    "label: Due Receivable Amount (for rbDue1)",
+    "input[radio]: id=rbDue0 fcn=rbDue name=rbDue value=1 checked=true readonly=false disabled=false",
+    "label: Current Receivable Amount (for rbDue0)",
+    "button: Preview id=- fcn=- name=- disabled=false",
+    "button: Print id=- fcn=- name=- disabled=false",
+    "button: About id=- fcn=- name=- disabled=false"
+  ],
+  "enter": [
+    "start: AccTypeCode#CodeNumber",
+    "AccTypeCode#CodeNumber",
+    "AccTypeCode#CodeNumber"
+  ],
+  "enterMap": [
+    "AccTypeCode#CodeNumber -> AccTypeCode#CodeNumber",
+    "AccType -> AccType",
+    "IsAllCollector#IsAllCollectorCheckbox -> IsAllCollector#IsAllCollectorCheckbox",
+    "IsAllGroup -> IsAllGroup",
+    "rbDue#rbDue1 -> rbDue#rbDue1",
+    "rbDue#rbDue0 -> rbDue#rbDue0"
+  ]
+}

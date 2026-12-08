@@ -1,0 +1,27 @@
+{
+  "fields": [
+    "input[radio]: id=CustomerServiceRb0 fcn=CustomerServiceRb name=CustomerServiceRb value=0 checked=true readonly=false disabled=false",
+    "label: Customer Service (for CustomerServiceRb0)",
+    "input[radio]: id=CustomerServiceRb1 fcn=CustomerServiceRb name=CustomerServiceRb value=1 checked=false readonly=false disabled=false",
+    "label: General Ledger (for CustomerServiceRb1)",
+    "label: Voucher date:",
+    "input[text]: id=dateFormat fcn=VoucherDate name=- readonly=false disabled=false",
+    "button: Search id=- fcn=- name=- disabled=false",
+    "label: Voucher No: (for MemNo)",
+    "select: id=- fcn=VoucherNo name=- disabled=false opts=true",
+    "button: Preview id=- fcn=- name=- disabled=false",
+    "button: Print id=- fcn=- name=- disabled=false",
+    "button: About id=- fcn=- name=- disabled=false"
+  ],
+  "enter": [
+    "start: CustomerServiceRb#CustomerServiceRb0",
+    "CustomerServiceRb#CustomerServiceRb0",
+    "CustomerServiceRb#CustomerServiceRb0"
+  ],
+  "enterMap": [
+    "CustomerServiceRb#CustomerServiceRb0 -> CustomerServiceRb#CustomerServiceRb0",
+    "CustomerServiceRb#CustomerServiceRb1 -> CustomerServiceRb#CustomerServiceRb1",
+    "VoucherDate#dateFormat -> body:",
+    "VoucherNo -> VoucherNo"
+  ]
+}

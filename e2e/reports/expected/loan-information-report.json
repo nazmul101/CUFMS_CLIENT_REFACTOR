@@ -1,0 +1,19 @@
+{
+  "fields": [
+    "label: Member No:",
+    "input[text]: id=MemNumber fcn=MemNo name=MemNumber readonly=false disabled=false",
+    "label: Member Name:",
+    "input[text]: id=- fcn=MemName name=- readonly=false disabled=true",
+    "button: Preview id=- fcn=- name=- disabled=false",
+    "button: Print id=- fcn=- name=- disabled=false",
+    "button: About id=- fcn=- name=- disabled=false"
+  ],
+  "enter": [
+    "start: MemNo#MemNumber",
+    "MemNo#MemNumber",
+    "MemNo#MemNumber"
+  ],
+  "enterMap": [
+    "MemNo#MemNumber -> MemNo#MemNumber"
+  ]
+}

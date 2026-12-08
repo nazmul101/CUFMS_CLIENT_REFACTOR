@@ -1,0 +1,31 @@
+{
+  "fields": [
+    "input[checkbox]: id=IsAllMemberCheckbox fcn=IsAllMember name=- value=- checked=true readonly=false disabled=false",
+    "label: All Member No : (for IsAllMemberCheckbox)",
+    "input[text]: id=MemNo fcn=MemNo name=MemNo readonly=false disabled=true",
+    "label: Account Type:",
+    "input[text]: id=CodeNumber fcn=AccTypeCode name=CodeNumber readonly=false disabled=false",
+    "select: id=- fcn=AccType name=- disabled=false opts=true",
+    "input[checkbox]: id=IsAllDateCheckbox fcn=IsAllDate name=- value=- checked=true readonly=false disabled=false",
+    "label: All Issue From Date : (for IsAllDateCheckbox)",
+    "input[text]: id=dateFormat fcn=IssueFromDate name=- readonly=false disabled=false",
+    "label: Issue To date:",
+    "input[text]: id=dateFormat fcn=IssueToDate name=- readonly=false disabled=false",
+    "button: Preview id=- fcn=- name=- disabled=false",
+    "button: Print id=- fcn=- name=- disabled=false",
+    "button: About id=- fcn=- name=- disabled=false"
+  ],
+  "enter": [
+    "start: IsAllMember#IsAllMemberCheckbox",
+    "IsAllMember#IsAllMemberCheckbox",
+    "IsAllMember#IsAllMemberCheckbox"
+  ],
+  "enterMap": [
+    "IsAllMember#IsAllMemberCheckbox -> IsAllMember#IsAllMemberCheckbox",
+    "AccTypeCode#CodeNumber -> AccTypeCode#CodeNumber",
+    "AccType -> AccType",
+    "IsAllDate#IsAllDateCheckbox -> IsAllDate#IsAllDateCheckbox",
+    "IssueFromDate#dateFormat -> body:",
+    "IssueToDate#dateFormat -> body:"
+  ]
+}

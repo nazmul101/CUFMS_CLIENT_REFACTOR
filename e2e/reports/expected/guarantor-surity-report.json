@@ -1,0 +1,34 @@
+{
+  "fields": [
+    "label: Member No:",
+    "input[text]: id=MemNumber fcn=MemNo name=MemNumber readonly=false disabled=false",
+    "label: Member Name:",
+    "input[text]: id=- fcn=MemName name=- readonly=false disabled=true",
+    "label: Only Closed A/c (for blankCheckbox)",
+    "input[checkbox]: id=blankCheckbox fcn=IsClosedAcc name=- value=- checked=false readonly=false disabled=false",
+    "input[radio]: id=rbShare1 fcn=rbShare name=rbShare value=1 checked=true readonly=false disabled=false",
+    "label: Share Guarantor (for rbShare1)",
+    "input[radio]: id=rbShare2 fcn=rbShare name=rbShare value=2 checked=false readonly=false disabled=false",
+    "label: Other AccGuarantor (for rbShare2)",
+    "input[radio]: id=rbGiven1 fcn=rbGiven name=rbGiven value=1 checked=true readonly=false disabled=false",
+    "label: Given Guarantor (for rbGiven1)",
+    "input[radio]: id=rbGiven0 fcn=rbGiven name=rbGiven value=0 checked=false readonly=false disabled=false",
+    "label: Taken Guarantor (for rbGiven0)",
+    "button: Preview id=- fcn=- name=- disabled=false",
+    "button: Print id=- fcn=- name=- disabled=false",
+    "button: About id=- fcn=- name=- disabled=false"
+  ],
+  "enter": [
+    "start: MemNo#MemNumber",
+    "MemNo#MemNumber",
+    "MemNo#MemNumber"
+  ],
+  "enterMap": [
+    "MemNo#MemNumber -> MemNo#MemNumber",
+    "IsClosedAcc#blankCheckbox -> IsClosedAcc#blankCheckbox",
+    "rbShare#rbShare1 -> rbShare#rbShare1",
+    "rbShare#rbShare2 -> rbShare#rbShare2",
+    "rbGiven#rbGiven1 -> rbGiven#rbGiven1",
+    "rbGiven#rbGiven0 -> rbGiven#rbGiven0"
+  ]
+}

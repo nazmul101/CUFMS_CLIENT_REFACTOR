@@ -1,0 +1,10 @@
+{
+  "fields": [
+    "button: Preview/Print id=- fcn=- name=- disabled=false",
+    "button: About id=- fcn=- name=- disabled=false"
+  ],
+  "enter": [
+    "(no focusable input)"
+  ],
+  "enterMap": []
+}

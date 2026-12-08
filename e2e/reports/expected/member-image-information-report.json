@@ -1,0 +1,44 @@
+{
+  "fields": [
+    "input[radio]: id=ImageTypeRb1 fcn=ImageTypeRb name=ImageTypeRb value=1 checked=true readonly=false disabled=false",
+    "label: Card Image (for ImageTypeRb1)",
+    "input[radio]: id=ImageTypeRb2 fcn=ImageTypeRb name=ImageTypeRb value=2 checked=false readonly=false disabled=false",
+    "label: Picture Image (for ImageTypeRb2)",
+    "input[radio]: id=ImageTypeRb3 fcn=ImageTypeRb name=ImageTypeRb value=3 checked=false readonly=false disabled=false",
+    "label: Signature Image (for ImageTypeRb3)",
+    "input[radio]: id=ImageTypeRb4 fcn=ImageTypeRb name=ImageTypeRb value=4 checked=false readonly=false disabled=false",
+    "label: Referance Picture Image (for ImageTypeRb4)",
+    "input[checkbox]: id=IsAllMemberTypeChecked fcn=IsAllMemberTypeChecked name=- value=0 checked=true readonly=false disabled=false",
+    "label: All Member Type : (for IsAllMemberTypeChecked)",
+    "select: id=- fcn=AllMemberType name=- disabled=true opts=true",
+    "input[checkbox]: id=IsAllCollectorTypeChecked fcn=IsAllCollectorTypeChecked name=- value=0 checked=true readonly=false disabled=false",
+    "label: All Collector : (for IsAllCollectorTypeChecked)",
+    "select: id=- fcn=AllCollectorType name=- disabled=true opts=true",
+    "input[checkbox]: id=IsAllGroupChecked fcn=IsAllGroupChecked name=- value=0 checked=true readonly=false disabled=false",
+    "label: All Group : (for IsAllGroupChecked)",
+    "select: id=- fcn=AllGroupType name=- disabled=true opts=true",
+    "input[radio]: id=WithImageRb1 fcn=ImageTypeRb2 name=ImageTypeRb2 value=1 checked=true readonly=false disabled=false",
+    "label: With Image (for WithImageRb1)",
+    "input[radio]: id=WithoutImageRb2 fcn=ImageTypeRb2 name=ImageTypeRb2 value=2 checked=false readonly=false disabled=false",
+    "label: Without Image (for WithoutImageRb2)",
+    "button: Preview id=- fcn=- name=- disabled=false",
+    "button: Print id=- fcn=- name=- disabled=false",
+    "button: About id=- fcn=- name=- disabled=false"
+  ],
+  "enter": [
+    "start: ImageTypeRb#ImageTypeRb1",
+    "ImageTypeRb#ImageTypeRb1",
+    "ImageTypeRb#ImageTypeRb1"
+  ],
+  "enterMap": [
+    "ImageTypeRb#ImageTypeRb1 -> ImageTypeRb#ImageTypeRb1",
+    "ImageTypeRb#ImageTypeRb2 -> ImageTypeRb#ImageTypeRb2",
+    "ImageTypeRb#ImageTypeRb3 -> ImageTypeRb#ImageTypeRb3",
+    "ImageTypeRb#ImageTypeRb4 -> ImageTypeRb#ImageTypeRb4",
+    "IsAllMemberTypeChecked -> IsAllMemberTypeChecked",
+    "IsAllCollectorTypeChecked -> IsAllCollectorTypeChecked",
+    "IsAllGroupChecked -> IsAllGroupChecked",
+    "ImageTypeRb2#WithImageRb1 -> ImageTypeRb2#WithImageRb1",
+    "ImageTypeRb2#WithoutImageRb2 -> ImageTypeRb2#WithoutImageRb2"
+  ]
+}
