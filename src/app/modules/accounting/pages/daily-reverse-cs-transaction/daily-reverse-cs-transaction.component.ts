@@ -14,7 +14,7 @@ import { BudgetParameterService } from '../../services/accounting module/budget-
 @Component({
     selector: 'app-daily-reverse-cs-transaction',
     templateUrl: './daily-reverse-cs-transaction.component.html',
-    styleUrls: ['./daily-reverse-cs-transaction.component.css'],
+    styleUrls: ['./daily-reverse-cs-transaction.component.css', '../_cs-transaction.css'],
     changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
