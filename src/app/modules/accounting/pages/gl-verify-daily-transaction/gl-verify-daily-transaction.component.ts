@@ -10,7 +10,7 @@ import { BudgetParameterService } from '../../services/accounting module/budget-
 @Component({
     selector: 'app-gl-verify-daily-transaction',
     templateUrl: './gl-verify-daily-transaction.component.html',
-    styleUrls: ['./gl-verify-daily-transaction.component.css'],
+    styleUrls: ['./gl-verify-daily-transaction.component.css', '../_cs-transaction.css', '../_gl-transaction.css'],
     changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })

@@ -1,8 +1,15 @@
 <app-accounting-wrapper>
-  <form [formGroup]="GLVerifyDailyTrnForm">
-    <div class="mx-auto border col-md-7">
-      <div class="bg-dark title row-md-12 d-flex">
-        <div class="col-md-9">Verify GL Daily Transaction</div>
+  <!--
+    New look (sibling of Verify Daily CS Transactions). Styling only: same list, Select buttons, Bootstrap modal
+    (data-toggle), Verify button, texts and conditions as before.
+  -->
+  <div class="ctx cu-ui cu-page">
+    <form [formGroup]="GLVerifyDailyTrnForm">
+      <div class="ctx-top">
+        <div>
+          <div class="cu-crumb">Accounting › Verify Daily GL Transaction</div>
+          <p class="cu-page-title">Verify GL Daily Transaction</p>
+        </div>
       </div>
 
       <!-- <table id="Data" class="mt-3">
@@ -14,131 +21,128 @@
         <td><button  type="button" (click)="onSearch()" class="btn">Search</button></td>
       </tr>
     </table> -->
-  </div>
-</form>
-@if (!showOther) {
-  <div class="mx-auto mt-2 col-md-7 set-height">
-    <table id="Data" class="col-md-12">
-      <tr>
-        <th>Action</th>
-        <th>Voucher No</th>
-        <th>Description</th>
-        <th>Amount</th>
-      </tr>
-      @for (item of dataList; track item) {
-        <tr>
-          <td class="text-center">
-            <button
-              type="button"
-              class="btn btn-primary"
-              value="item.VchNo"
-              (click)="onSelect(item.VchNo)"
-              data-toggle="modal"
-              data-target="#exampleModal"
-              >
-              Select
-            </button>
-          </td>
-          <td class="text-center">{{ item.VchNo }}</td>
-          <td class="text-center">{{ item.TrnDesc }}</td>
-          <td class="text-center">{{ item.Amount.toLocaleString('en-US', { minimumFractionDigits: 2 }) }}</td>
-        </tr>
-      }
-    </table>
-  </div>
-}
-@if (showOther) {
-  <div class="mx-auto mt-5 col-md-7 set-height">
-    <div class="mx-auto">
-      <h2 class="text-center">All Record Verify Successfully Completed</h2>
-      <h3 class="text-center mt-2">No More Record for Verify</h3>
-    </div>
-  </div>
-}
-<!-- <div class="mx-auto col-md-7 set-height">
-<div class="buttons mx-auto d-flex justify-content-center ">
-  <button type="button" (click)="exitPage()" class="btn ml-5">Exit</button>
-</div>
-</div> -->
+    </form>
 
-<!-- Modal -->
-<div
-  class="modal fade"
-  id="exampleModal"
-  tabindex="-1"
-  role="dialog"
-  aria-labelledby="exampleModalLabel"
-  aria-hidden="true"
-  >
-  <div class="modal-dialog" role="document">
-    <div class="modal-content">
-      <div class="modal-header">
-        <h5 class="modal-title" id="exampleModalLabel">
-          Verify GL Daily Transaction
-        </h5>
-        <button
-          type="button"
-          class="close"
-          data-dismiss="modal"
-          aria-label="Close"
-          >
-          <span aria-hidden="true">&times;</span>
-        </button>
-      </div>
-      <div class="modal-body">
-        <div class="form-row ml-4 pl-3 mt-2">
-          <label>Voucher No:</label>
-          <div class="form-group col-md-2 ml-2 mt-0 pt-0">
-            <label> {{ voucherNo }} </label>
-          </div>
-        </div>
-        <div class="form-row ml-4 pl-3 mt-2">
-          <label>Transaction Date:</label>
-          <div class="form-group col-md-2 ml-2 mt-0 pt-0">
-            <label> {{ transactionDate }} </label>
-          </div>
-        </div>
-
-        @if (showVerifyDataList) {
-          <div
-            class="mx-auto mt-1 mt-5 col-md-11 set-height"
-            >
-            <table id="Data" class="col-md-12">
+    <div class="glx-vcols">
+      @if (!showOther) {
+        <section class="ctx-card">
+          <p class="ctx-card__head">Vouchers to verify <span class="glx-count">{{ dataList.length }} vouchers</span></p>
+          <div class="glx-scroll glx-scroll--tall">
+            <table id="Data" class="ctx-table">
               <tr>
-                <th>GLAccNo</th>
+                <th>Action</th>
+                <th>Voucher No</th>
                 <th>Description</th>
-                <th>Amount</th>
+                <th class="r">Amount</th>
               </tr>
-              @for (item of verifyDataList; track item) {
+              @for (item of dataList; track item) {
                 <tr>
-                  <td class="text-center">{{ item.GLAccNo }}</td>
-                  <td class="text-center">{{ item.TrnDesc }}</td>
-                  <td class="text-center">{{ item.GLAmount.toLocaleString('en-US', { minimumFractionDigits: 2 }) }}</td>
+                  <td>
+                    <button
+                      type="button"
+                      class="cu-btn"
+                      value="item.VchNo"
+                      (click)="onSelect(item.VchNo)"
+                      data-toggle="modal"
+                      data-target="#exampleModal"
+                      >
+                      Select
+                    </button>
+                  </td>
+                  <td class="m">{{ item.VchNo }}</td>
+                  <td>{{ item.TrnDesc }}</td>
+                  <td class="r">{{ item.Amount.toLocaleString('en-US', { minimumFractionDigits: 2 }) }}</td>
                 </tr>
               }
             </table>
           </div>
-        }
+        </section>
+      }
+      @if (showOther) {
+        <section class="ctx-card">
+          <div class="glx-done">
+            <span class="glx-done__ic" aria-hidden="true">&#10003;</span>
+            <h2>All Record Verify Successfully Completed</h2>
+            <h3>No More Record for Verify</h3>
+          </div>
+        </section>
+      }
+    </div>
+  </div>
+  <!-- <div class="mx-auto col-md-7 set-height">
+  <div class="buttons mx-auto d-flex justify-content-center ">
+    <button type="button" (click)="exitPage()" class="btn ml-5">Exit</button>
+  </div>
+  </div> -->
 
-        <div class="form-row ml-4 pl-3">
-          <label>Total Amount:</label>
-          <div class="form-group col-md-2 ml-2 mt-0 pt-0">
+  <!-- Modal -->
+  <div
+    class="modal fade glx-mdl"
+    id="exampleModal"
+    tabindex="-1"
+    role="dialog"
+    aria-labelledby="exampleModalLabel"
+    aria-hidden="true"
+    >
+    <div class="modal-dialog modal-lg" role="document">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="exampleModalLabel">
+            Verify GL Daily Transaction
+          </h5>
+          <button
+            type="button"
+            class="close"
+            data-dismiss="modal"
+            aria-label="Close"
+            >
+            <span aria-hidden="true">&times;</span>
+          </button>
+        </div>
+        <div class="modal-body">
+          <div class="glx-kv">
+            <label>Voucher No:</label>
+            <label> {{ voucherNo }} </label>
+            <label>Transaction Date:</label>
+            <label> {{ transactionDate }} </label>
+          </div>
+
+          @if (showVerifyDataList) {
+            <div class="glx-scroll">
+              <table id="Data" class="ctx-table">
+                <tr>
+                  <th>GLAccNo</th>
+                  <th>Description</th>
+                  <th class="r">Amount</th>
+                </tr>
+                @for (item of verifyDataList; track item) {
+                  <tr>
+                    <td class="m">{{ item.GLAccNo }}</td>
+                    <td>{{ item.TrnDesc }}</td>
+                    <td class="r">{{ item.GLAmount.toLocaleString('en-US', { minimumFractionDigits: 2 }) }}</td>
+                  </tr>
+                }
+              </table>
+            </div>
+          }
+
+          <div class="glx-mtot">
+            <label>Total Amount:</label>
             <label> {{ totalAmount.toLocaleString('en-US', { minimumFractionDigits: 2 })   }} </label>
           </div>
         </div>
-      </div>
-      <div class="modal-footer">
-        <button
-          type="button"
-          (click)="verifyData()"
-          class="btn btn-primary"
-          data-dismiss="modal"
-          >
-          Verify
-        </button>
-        <!-- <button type="button" class="btn btn-secondary" data-dismiss="modal">Exit</button> -->
+        <div class="modal-footer">
+          <button
+            type="button"
+            (click)="verifyData()"
+            class="cu-btn cu-btn--primary ctx-btn-wide"
+            data-dismiss="modal"
+            >
+            Verify
+          </button>
+          <!-- <button type="button" class="btn btn-secondary" data-dismiss="modal">Exit</button> -->
+        </div>
       </div>
     </div>
   </div>
-</div>
 </app-accounting-wrapper>
