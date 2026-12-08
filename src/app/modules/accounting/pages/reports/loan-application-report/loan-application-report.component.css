@@ -1,20 +1,7 @@
-.title {
-  background: #6C757D !important;
-  color: #fff;
-  font-weight: 600;
-  padding: 2px;
-  }
-
-  .iframeStyle {
-    height: 1500px;
-    width: 100%;
-    z-index: 20;
-    position: relative;
-    margin-top: 50px;
-    border: 0;
-  }
-  
-  .holds-the-iframe {
-    background: url("/assets/images/loader.gif") top center no-repeat;
-  }
-  
+/* Loan Application Report (a small form in the style of the Loan Account Maintenance boards). Shared rules: ../../_loan-maintenance.css */
+.lnx-rep__card {
+  max-width: calc(620px * var(--cu-scale));
+}
+.lnx-rep__card .lnx-grid > .lnx-s6 {
+  grid-column: span 12;
+}

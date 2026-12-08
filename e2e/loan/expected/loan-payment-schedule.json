@@ -1,0 +1,35 @@
+{
+  "fields": [
+    "--",
+    "input[text]: LoanAmount readonly=false disabled=false",
+    "input[text]: InstallmentAmount readonly=false disabled=false",
+    "input[text]: NoOfInstallment readonly=false disabled=false",
+    "input[text]: LastInstallmentAmount readonly=true disabled=false",
+    "input[text]: InterestRate readonly=false disabled=false",
+    "input[text]: TotalInterestAmount readonly=true disabled=false",
+    "input[text]: NetPayableAmount readonly=true disabled=false",
+    "select: PaymentType ro=false opts=true",
+    "input[text]: FirstInstallmentDate readonly=false disabled=false",
+    "select: LoanCalculationMethod ro=false opts=true",
+    "--",
+    "button: Calculate",
+    "button: Print",
+    "button: About",
+    "--"
+  ],
+  "enter": [
+    "start: LoanAmount",
+    "InstallmentAmount",
+    "NoOfInstallment",
+    "InterestRate",
+    "PaymentType",
+    "PaymentType",
+    "PaymentType",
+    "PaymentType",
+    "PaymentType",
+    "PaymentType",
+    "PaymentType",
+    "PaymentType",
+    "PaymentType"
+  ]
+}

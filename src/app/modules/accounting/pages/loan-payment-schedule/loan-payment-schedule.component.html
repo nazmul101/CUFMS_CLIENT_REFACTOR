@@ -1,204 +1,165 @@
 <app-accounting-wrapper>
-  <form [formGroup]="LoanScheduleForm">
-    <div class="mx-auto border col-md-7">
-      <p class="bg-dark title">Loan Payment Schedule</p>
-      <div class="form-row">
-        <table id="Data2">
-          <tr>
-            <td>Loan Amount: <span style="color: red">*</span></td>
-            <td>
-              <input
-                appOnlyNumber
-                type="text"
-                (keydown)="onEnterLoanAmountHandler($event)"
-                class="form-control mt-0 pt-0"
-                formControlName="LoanAmount"
-                />
-              </td>
-              <td>Installment Amount:<span style="color: red">*</span></td>
-              <td>
-                <input
-                  appOnlyNumber
-                  type="text"
-                  class="form-control mt-0 pt-0"
-                  (change)="installmentAmountChange()"
-                  (keydown)="installmentAmountChangekeydown($event)"
-                  id="InstallmentAmount"
-                  formControlName="InstallmentAmount"
-                  />
-                </td>
-              </tr>
+  <!--
+    One grid for the form card and the result tiles: the DOM keeps the original order of the inputs
+    (Tab order, snapshot); each cell is placed on screen with lnx-r* / lnx-c* (row / column).
+  -->
+  <form [formGroup]="LoanScheduleForm" class="cu-page lnx lnx-sch cu-ui">
+    <div class="lnx-top">
+      <div>
+        <div class="cu-crumb">Maintenance &rsaquo; Loan Account Maintenance &rsaquo; Loan Payment Schedule</div>
+        <h1 class="cu-page-title">Loan Payment Schedule</h1>
+      </div>
+    </div>
+
+    <div class="lnx-sgrid">
+      <div class="lnx-sbg" aria-hidden="true"></div>
+
+      <div class="cu-field lnx-r1 lnx-c1">
+        <span class="cu-label">Loan Amount: <span class="cu-req">*</span></span>
+        <input
+          appOnlyNumber
+          type="text"
+          (keydown)="onEnterLoanAmountHandler($event)"
+          class="cu-input cu-mono lnx-num"
+          formControlName="LoanAmount"
+        />
+      </div>
+      <div class="cu-field lnx-r1 lnx-c2">
+        <span class="cu-label">Installment Amount:<span class="cu-req">*</span></span>
+        <input
+          appOnlyNumber
+          type="text"
+          class="cu-input cu-mono lnx-num"
+          (change)="installmentAmountChange()"
+          (keydown)="installmentAmountChangekeydown($event)"
+          id="InstallmentAmount"
+          formControlName="InstallmentAmount"
+        />
+      </div>
+      <div class="cu-field lnx-r1 lnx-c3">
+        <span class="cu-label">No of Installment:</span>
+        <input
+          appOnlyNumber
+          type="text"
+          class="cu-input cu-mono lnx-num"
+          (change)="noOfInstallmentChange()"
+          (keydown)="noOfInstallmentChangekeydown($event)"
+          id="NoOfInstallment"
+          formControlName="NoOfInstallment"
+        />
+      </div>
+      <div class="lnx-tile lnx-r4 lnx-t1">
+        <span>Last Installment Amount:</span>
+        <input appOnlyNumber type="text" class="lnx-tile__v" readonly formControlName="LastInstallmentAmount" />
+      </div>
+      <div class="cu-field lnx-r1 lnx-c4">
+        <span class="cu-label">Interest Rate:<span class="cu-req">*</span></span>
+        <input
+          appOnlyNumber
+          type="text"
+          class="cu-input cu-mono lnx-num"
+          id="InterestRate"
+          formControlName="InterestRate"
+          (keydown)="InterestRatekeydown($event)"
+        />
+      </div>
+      <div class="lnx-tile lnx-r4 lnx-t2">
+        <span>Total Interest Amount:</span>
+        <input appOnlyNumber type="text" class="lnx-tile__v" readonly formControlName="TotalInterestAmount" />
+      </div>
+      <div class="lnx-tile lnx-tile--hi lnx-r4 lnx-t3">
+        <span>Net Payable Amount:</span>
+        <input appOnlyNumber type="text" class="lnx-tile__v" readonly formControlName="NetPayableAmount" />
+      </div>
+      <div class="cu-field lnx-r2 lnx-c1">
+        <span class="cu-label">Payment Type:<span class="cu-req">*</span></span>
+        <div class="lnx-pay" [class.lnx-pay--2]="LoanScheduleForm.value.PaymentType == 2">
+          <select id="PaymentType" formControlName="PaymentType" (change)="PaymentTypeChange()" class="cu-input cu-select">
+            <option value="0">-Select-</option>
+            @for (item of paymentList; track item) {
+              <option [value]="item.Id">
+                {{ item.Description }}
+              </option>
+            }
+          </select>
+          @if (LoanScheduleForm.value.PaymentType == 2) {
+            <select formControlName="PaymentSubType" class="cu-input cu-select">
+              <option value="0">-Select-</option>
+              @for (item of paymentSubList; track item) {
+                <option [value]="item.Id">
+                  {{ item.Description }}
+                </option>
+              }
+            </select>
+          }
+        </div>
+      </div>
+      <div class="cu-field lnx-r2 lnx-c2">
+        <span class="cu-label">1st Installment Date:</span>
+        <input
+          id="dateFormat"
+          type="text"
+          placeholder="DD/MM/YYYY"
+          class="cu-input cu-mono"
+          bsDatepicker
+          (keydown)="FirstInstallmentDateChange($event)"
+          formControlName="FirstInstallmentDate"
+          [bsConfig]="{ dateInputFormat: 'DD/MM/YYYY' }"
+          autocomplete="off"
+        />
+      </div>
+      <div class="cu-field lnx-r2 lnx-c3">
+        <span class="cu-label">Loan Cal. Method:<span class="cu-req">*</span></span>
+        <select id="LoanCalculationMethod" formControlName="LoanCalculationMethod" class="cu-input cu-select">
+          <option value="0">-Select-</option>
+          @for (item of loanCalMethodList; track item) {
+            <option [value]="item.Id">
+              {{ item.Description }}
+            </option>
+          }
+        </select>
+      </div>
+
+      <div class="lnx-tile lnx-r4 lnx-t4">
+        <span>No of Installment</span>
+        <b class="lnx-tile__v">{{ LoanScheduleForm.value.NoOfInstallment || '–' }}</b>
+      </div>
+
+      <div class="lnx-sbar lnx-r3">
+        <button type="button" (click)="calculateSchedule()" class="cu-btn cu-btn--primary lnx-calc">
+          Calculate
+        </button>
+        <button type="button" class="cu-btn" (click)="getReportToken()">
+          Print
+        </button>
+      </div>
+    </div>
+
+    @if (dataList.length != 0) {
+      <section class="lnx-card lnx-scard">
+        <div class="lnx-scroll lnx-stable">
+          <table id="Data" class="lnx-table">
+            <tr>
+              <th>Sl. No.</th>
+              <th>Date</th>
+              <th class="r">Installment Amount</th>
+              <th class="r">Loan Amount</th>
+              <th class="r">Interest Amount</th>
+              <th class="r">Loan Payable Amount</th>
+            </tr>
+            @for (item of dataList; track item) {
               <tr>
-                <td>No of Installment:</td>
-                <td>
-                  <input
-                    appOnlyNumber
-                    type="text"
-                    class="form-control mt-0 pt-0"
-                    (change)="noOfInstallmentChange()"
-                    (keydown)="noOfInstallmentChangekeydown($event)"
-                    id="NoOfInstallment"
-                    formControlName="NoOfInstallment"
-                    />
-                  </td>
-                  <td>Last Installment Amount:</td>
-                  <td>
-                    <input
-                      appOnlyNumber
-                      type="text"
-                      class="form-control mt-0 pt-0"
-                      readonly
-                      formControlName="LastInstallmentAmount"
-                      />
-                    </td>
-                  </tr>
-                  <tr>
-                    <td>Interest Rate:<span style="color: red">*</span></td>
-                    <td>
-                      <input
-                        appOnlyNumber
-                        type="text"
-                        class="form-control mt-0 pt-0"
-                        id="InterestRate"
-                        formControlName="InterestRate"
-                        (keydown)="InterestRatekeydown($event)"
-                        />
-                      </td>
-                      <td>Total Interest Amount:</td>
-                      <td>
-                        <input
-                          appOnlyNumber
-                          type="text"
-                          class="form-control mt-0 pt-0"
-                          readonly
-                          formControlName="TotalInterestAmount"
-                          />
-                        </td>
-                      </tr>
-                      <tr>
-                        <td></td>
-                        <td></td>
-                        <td>Net Payable Amount:</td>
-                        <td>
-                          <input
-                            appOnlyNumber
-                            type="text"
-                            class="form-control mt-0 pt-0"
-                            readonly
-                            formControlName="NetPayableAmount"
-                            />
-                          </td>
-                        </tr>
-                        <tr>
-                          <td>Payment Type:<span style="color: red">*</span></td>
-                          <td>
-                            <select
-                              id="PaymentType"
-                              formControlName="PaymentType"
-                              (change)="PaymentTypeChange()"
-                              class="form-control pt-0"
-                              >
-                              <option value="0">-Select-</option>
-                              @for (item of paymentList; track item) {
-                                <option [value]="item.Id">
-                                  {{ item.Description }}
-                                </option>
-                              }
-                            </select>
-                          </td>
-                          <td>
-                            @if (LoanScheduleForm.value.PaymentType == 2) {
-                              <select
-                                formControlName="PaymentSubType"
-                                class="form-control pt-0"
-                                >
-                                <option value="0">-Select-</option>
-                                @for (item of paymentSubList; track item) {
-                                  <option [value]="item.Id">
-                                    {{ item.Description }}
-                                  </option>
-                                }
-                              </select>
-                            }
-                          </td>
-                          <td></td>
-                        </tr>
-                        <tr>
-                          <td>1st Installment Date:</td>
-                          <td>
-                            <input
-                              id="dateFormat"
-                              type="text"
-                              placeholder="DD/MM/YYYY"
-                              class="form-control"
-                              bsDatepicker
-                              (keydown)="FirstInstallmentDateChange($event)"
-                              formControlName="FirstInstallmentDate"
-                              [bsConfig]="{ dateInputFormat: 'DD/MM/YYYY' }"
-                              autocomplete="off"
-                              />
-                            </td>
-
-                            <td></td>
-                            <td></td>
-                          </tr>
-                          <tr>
-                            <td>Loan Cal. Method:<span style="color: red">*</span></td>
-                            <td>
-                              <select
-                                id="LoanCalculationMethod"
-                                formControlName="LoanCalculationMethod"
-                                class="form-control pt-0"
-                                >
-                                <option value="0">-Select-</option>
-                                @for (item of loanCalMethodList; track item) {
-                                  <option
-                                    [value]="item.Id"
-                                    >
-                                    {{ item.Description }}
-                                  </option>
-                                }
-                              </select>
-                            </td>
-                            <td></td>
-                            <td></td>
-                          </tr>
-                        </table>
-
-                        <div class="buttons mt-3 mb-2">
-                          <button type="button" (click)="calculateSchedule()" class="btn btn_1">
-                            Calculate
-                          </button>
-                          <button type="button" class="btn ml-2" (click)="getReportToken()">
-                            Print
-                          </button>
-                          <!-- <button type="button" (click)="exitPage()" class="btn ml-5">Exit</button> -->
-                        </div>
-                      </div>
-                    </div>
-                  </form>
-                  @if (dataList.length != 0) {
-                    <div class="mx-auto col-md-7 set-height">
-                      <table id="Data" class="col-md-12">
-                        <tr>
-                          <th>Sl. No.</th>
-                          <th>Date</th>
-                          <th>Installment Amount</th>
-                          <th>Loan Amount</th>
-                          <th>Interest Amount</th>
-                          <th>Loan Payable Amount</th>
-                        </tr>
-                        @for (item of dataList; track item) {
-                          <tr>
-                            <td class="text-center">{{ item.LoanMth }}</td>
-                            <td class="text-center">{{ item.LoanMthDate }}</td>
-                            <td class="text-center">{{ item.InstlAmt }}</td>
-                            <td class="text-center">{{ item.LoanAmt }}</td>
-                            <td class="text-center">{{ item.IntAmt }}</td>
-                            <td class="text-center">{{ item.LoanPayable }}</td>
-                          </tr>
-                        }
-                      </table>
-                    </div>
-                  }
-                </app-accounting-wrapper>
+                <td class="m">{{ item.LoanMth }}</td>
+                <td class="m">{{ item.LoanMthDate }}</td>
+                <td class="r">{{ item.InstlAmt }}</td>
+                <td class="r">{{ item.LoanAmt }}</td>
+                <td class="r">{{ item.IntAmt }}</td>
+                <td class="r">{{ item.LoanPayable }}</td>
+              </tr>
+            }
+          </table>
+        </div>
+      </section>
+    }
+  </form>
+</app-accounting-wrapper>

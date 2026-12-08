@@ -1,0 +1,33 @@
+{
+  "fields": [
+    "label: Member No:*",
+    "label: Minimum Due Installment:",
+    "label: Guarantor Type:",
+    "label: Loan A/C Type:*",
+    "--",
+    "input[number]: MemberNo readonly=false disabled=false",
+    "input[text]: MemberName readonly=false disabled=true",
+    "input[number]: MinimumDueInstallment readonly=false disabled=false",
+    "select: GuarantorType ro=false opts=true",
+    "input[number]: LoanTypeCode readonly=false disabled=false",
+    "select: LoanTypeName ro=false opts=true",
+    "--",
+    "button: About",
+    "--"
+  ],
+  "enter": [
+    "start: MemberNo",
+    "MemberNo",
+    "MemberNo",
+    "MemberNo",
+    "MemberNo",
+    "MemberNo",
+    "MemberNo",
+    "MemberNo",
+    "MemberNo",
+    "MemberNo",
+    "MemberNo",
+    "MemberNo",
+    "MemberNo"
+  ]
+}

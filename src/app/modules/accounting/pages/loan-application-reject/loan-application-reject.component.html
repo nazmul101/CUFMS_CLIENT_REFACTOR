@@ -1,432 +1,223 @@
 <app-accounting-wrapper>
-  <form [formGroup]="editLoanAccountForm" class="form-horizontal">
-    <p class="bg-primary text-center text-light bg-secondary title">
-      Loan Account Reject
-    </p>
-    <div class="card">
-      <div class="row card-body">
-        <div class="col-xl-9 col-md-11 pr-0 mr-0">
-          <div class="form-group row">
-            <label class="col-md-3 col-form-label"
-              >Loan Application No:<span class="text-danger">*</span></label
-              >
-              <div class="col-md-4">
-                <input
-                  type="text"
-                  class="form-control"
-                  formControlName="ApplicationNo"
-                  (change)="applicationNoChange()"
-                  />
-                </div>
-                <div class="col-md-4">
-                  <label></label>
-                </div>
-              </div>
+  <!--
+    DOM order = the original order (labels, inputs, Tab order). The header card (application no + status)
+    and the details card are drawn behind one grid (lnx-rbg); the o* classes put the read-only fields
+    into the three sections of the design (Account · Sanction & disbursement · Installments).
+  -->
+  <form [formGroup]="editLoanAccountForm" class="cu-page lnx lnx-rej cu-ui">
+    <div class="lnx-top">
+      <div>
+        <div class="cu-crumb">Maintenance &rsaquo; Loan Account Maintenance &rsaquo; Loan Account Reject</div>
+        <h1 class="cu-page-title">Loan Account Reject</h1>
+      </div>
+    </div>
 
-              <div class="form-group row">
-                <label class="col-md-3 col-form-label">Member No:</label>
-                <div class="col-md-4">
-                  <input
-                    type="text"
-                    class="form-control"
-                    formControlName="MemberNo"
-                    readonly
-                    />
-                  </div>
-                  <div class="col-md-4">
-                    <label></label>
-                  </div>
-                </div>
+    <div class="lnx-rgrid">
+      <div class="lnx-rbg lnx-rbg--head" aria-hidden="true"></div>
+      <div class="lnx-rbg lnx-rbg--body" aria-hidden="true"></div>
+      <div class="lnx-rspacer" aria-hidden="true"></div>
 
-                <div class="form-group row">
-                  <label class="col-md-3 col-form-label">Account Type:</label>
-                  <div class="col-md-4">
-                    <input
-                      type="text"
-                      class="form-control"
-                      formControlName="AccountType"
-                      readonly
-                      />
-                    </div>
-                    <div class="col-md-5">
-                      <input
-                        type="text"
-                        class="form-control"
-                        formControlName="AccTypeDesc"
-                        readonly
-                        />
-                      </div>
-                    </div>
+      <div class="cu-field lnx-appno">
+        <label>Loan Application No:<span class="cu-req">*</span></label>
+        <input type="text" class="cu-input cu-mono" formControlName="ApplicationNo" (change)="applicationNoChange()" />
+      </div>
+      <div class="lnx-who">
+        <span class="lnx-ava" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="8" r="4.2" /><path d="M3.8 21c.6-4.4 4-7 8.2-7s7.6 2.6 8.2 7z" /></svg>
+        </span>
+        @if (editLoanAccountForm.value.MemberNo) {
+          <span class="cu-mono">Member No. {{ editLoanAccountForm.value.MemberNo }} · {{ editLoanAccountForm.value.AccountType }} {{ editLoanAccountForm.value.AccTypeDesc }} · {{ editLoanAccountForm.value.AccountNo }}</span>
+        }
+      </div>
 
-                    <div class="form-group row">
-                      <label class="col-md-3 col-form-label">Account No.:</label>
-                      <div class="col-md-4">
-                        <input
-                          type="text"
-                          class="form-control"
-                          formControlName="AccountNo"
-                          readonly
-                          />
-                        </div>
-                        <label class="col-md-2 d-flex col-form-label">Status:</label>
-                        <div class="col-md-3 d-flex">
-                          <input
-                            type="text"
-                            class="form-control"
-                            formControlName="Status"
-                            readonly
-                            />
-                          </div>
-                        </div>
+      <div class="lnx-sh o10">Account</div>
+      <div class="lnx-sh o20">Sanction &amp; disbursement</div>
+      <div class="lnx-sh o30">Installments</div>
 
-                        <div class="form-group row">
-                          <label class="col-md-3 col-form-label">Open Date:</label>
-                          <div class="col-md-4">
-                            <input
-                              type="text"
-                              class="form-control"
-                              formControlName="OpenDate"
-                              autocomplete="off"
-                              readonly
-                              />
-                            </div>
-                            <label class="col-md-2 col-form-label">Ledger Balance:</label>
-                            <div class="col-md-3">
-                              <input
-                                type="text"
-                                class="form-control"
-                                formControlName="LedgerBalance"
-                                readonly
-                                />
-                              </div>
-                            </div>
+      <div class="cu-field lnx-kv lnx-s3 o11">
+        <label>Member No:</label>
+        <input type="text" class="cu-input" formControlName="MemberNo" placeholder="—" readonly />
+      </div>
 
-                            <div class="form-group row">
-                              <label class="col-md-3 col-form-label">Sanction Date:</label>
-                              <div class="col-md-4">
-                                <input
-                                  id="dateFormat"
-                                  type="text"
-                                  class="form-control"
-                                  formControlName="SanctionDate"
-                                  autocomplete="off"
-                                  readonly
-                                  />
-                                </div>
-                                <label class="col-md-2 col-form-label">Loan Grace Month:</label>
-                                <div class="col-md-3">
-                                  <input
-                                    type="text"
-                                    class="form-control"
-                                    formControlName="LoanGraceMonth"
-                                    readonly
-                                    />
-                                  </div>
-                                </div>
+      <div class="cu-field lnx-kv lnx-s3 o12">
+        <label>Account Type:</label>
+        <div class="lnx-kv2">
+          <input type="text" class="cu-input lnx-kv2__code" formControlName="AccountType" placeholder="—" readonly />
+          <input type="text" class="cu-input lnx-kv2__desc" formControlName="AccTypeDesc" readonly />
+        </div>
+      </div>
 
-                                <div class="form-group row">
-                                  <label class="col-md-3 col-form-label">Disbursemnet Date:</label>
-                                  <div class="col-md-4">
-                                    <input
-                                      id="dateFormat"
-                                      type="text"
-                                      class="form-control"
-                                      formControlName="DisbursementDate"
-                                      autocomplete="off"
-                                      readonly
-                                      />
-                                    </div>
-                                    <label class="col-md-2 col-form-label">Sanction Amount:</label>
-                                    <div class="col-md-3">
-                                      <input
-                                        type="text"
-                                        class="form-control"
-                                        formControlName="SanctionAmount"
-                                        readonly
-                                        />
-                                      </div>
-                                    </div>
+      <div class="cu-field lnx-kv lnx-s3 o13">
+        <label>Account No.:</label>
+        <input type="text" class="cu-input" formControlName="AccountNo" placeholder="—" readonly />
+      </div>
+      <div class="cu-field lnx-status">
+        <label>Status:</label>
+        <input type="text" class="cu-input" formControlName="Status" placeholder="—" readonly />
+      </div>
 
-                                    <div class="form-group row">
-                                      <label class="col-md-3 col-form-label">Loan Expiry Date:</label>
-                                      <div class="col-md-4">
-                                        <input
-                                          id="dateFormat"
-                                          type="text"
-                                          class="form-control"
-                                          formControlName="LoanExpiryDate"
-                                          autocomplete="off"
-                                          readonly
-                                          />
-                                        </div>
-                                        <label class="col-md-2 col-form-label">Disbursement Amount:</label>
-                                        <div class="col-md-3">
-                                          <input
-                                            type="text"
-                                            class="form-control"
-                                            formControlName="DisburesementAmount"
-                                            readonly
-                                            />
-                                          </div>
-                                        </div>
+      <div class="cu-field lnx-kv lnx-s3 o15">
+        <label>Open Date:</label>
+        <input type="text" class="cu-input" formControlName="OpenDate" autocomplete="off" placeholder="—" readonly />
+      </div>
+      <div class="cu-field lnx-kv lnx-s3 o16">
+        <label>Ledger Balance:</label>
+        <input type="text" class="cu-input" formControlName="LedgerBalance" placeholder="—" readonly />
+      </div>
 
-                                        <div class="form-group row">
-                                          <label class="col-md-3 col-form-label"
-                                            >Last Transaction Date:</label
-                                            >
-                                            <div class="col-md-4">
-                                              <input
-                                                id="dateFormat"
-                                                type="text"
-                                                class="form-control"
-                                                formControlName="LastTransactionDate"
-                                                autocomplete="off"
-                                                readonly
-                                                />
-                                              </div>
-                                              <label class="col-md-2 col-form-label">No. Of Installment:</label>
-                                              <div class="col-md-3">
-                                                <input
-                                                  type="text"
-                                                  class="form-control"
-                                                  formControlName="NoOfInstallment"
-                                                  readonly
-                                                  />
-                                                </div>
-                                              </div>
+      <div class="cu-field lnx-kv lnx-s3 o21">
+        <label>Sanction Date:</label>
+        <input id="dateFormat" type="text" class="cu-input" formControlName="SanctionDate" autocomplete="off" placeholder="—" readonly />
+      </div>
+      <div class="cu-field lnx-kv lnx-s3 o25">
+        <label>Loan Grace Month:</label>
+        <input type="text" class="cu-input" formControlName="LoanGraceMonth" placeholder="—" readonly />
+      </div>
 
-                                              <div class="form-group row">
-                                                <label class="col-md-3 col-form-label">Interest Rate:</label>
-                                                <div class="col-md-4">
-                                                  <input
-                                                    type="text"
-                                                    class="form-control"
-                                                    formControlName="InterestRate"
-                                                    readonly
-                                                    />
-                                                  </div>
-                                                  <label class="col-md-2 col-form-label">Installment Amount:</label>
-                                                  <div class="col-md-3">
-                                                    <input
-                                                      type="text"
-                                                      class="form-control"
-                                                      formControlName="InstallmentAmount"
-                                                      readonly
-                                                      />
-                                                    </div>
-                                                  </div>
+      <div class="cu-field lnx-kv lnx-s3 o23">
+        <label>Disbursemnet Date:</label>
+        <input id="dateFormat" type="text" class="cu-input" formControlName="DisbursementDate" autocomplete="off" placeholder="—" readonly />
+      </div>
+      <div class="cu-field lnx-kv lnx-s3 o22">
+        <label>Sanction Amount:</label>
+        <input type="text" class="cu-input" formControlName="SanctionAmount" placeholder="—" readonly />
+      </div>
 
-                                                  <div class="form-group row">
-                                                    <label class="col-md-3 col-form-label">Loan Cal. Method:</label>
-                                                    <div class="col-md-4">
-                                                      <select
-                                                        class="form-control pt-0"
-                                                        formControlName="LoanCalMethod"
-                                                        disabled
-                                                        >
-                                                        <option value="0">-Select-</option>
-                                                        @for (item of LoanCalculationEnum; track item) {
-                                                          <option
-                                                            [value]="item.Id"
-                                                            >
-                                                            {{ item.Description }}
-                                                          </option>
-                                                        }
-                                                      </select>
-                                                    </div>
-                                                    <label class="col-md-2 col-form-label"
-                                                      >Last Installment Amt.:</label
-                                                      >
-                                                      <div class="col-md-3">
-                                                        <input
-                                                          type="text"
-                                                          class="form-control"
-                                                          formControlName="LastInstallmentAmount"
-                                                          readonly
-                                                          />
-                                                        </div>
-                                                      </div>
+      <div class="cu-field lnx-kv lnx-s3 o26">
+        <label>Loan Expiry Date:</label>
+        <input id="dateFormat" type="text" class="cu-input" formControlName="LoanExpiryDate" autocomplete="off" placeholder="—" readonly />
+      </div>
+      <div class="cu-field lnx-kv lnx-s3 o24">
+        <label>Disbursement Amount:</label>
+        <input type="text" class="cu-input" formControlName="DisburesementAmount" placeholder="—" readonly />
+      </div>
 
-                                                      <div class="form-group row">
-                                                        <label class="col-md-3 col-form-label"
-                                                          >First Installment Date</label
-                                                          >
-                                                          <div class="col-md-4">
-                                                            <input
-                                                              id="dateFormat"
-                                                              type="text"
-                                                              class="form-control"
-                                                              formControlName="FirstInstallmentDate"
-                                                              autocomplete="off"
-                                                              readonly
-                                                              />
-                                                            </div>
-                                                            <label class="col-md-2 col-form-label"
-                                                              >Second Installment Date</label
-                                                              >
-                                                              <div class="col-md-3">
-                                                                <input
-                                                                  id="dateFormat"
-                                                                  type="text"
-                                                                  class="form-control"
-                                                                  formControlName="SecondInstallmentDate"
-                                                                  autocomplete="off"
-                                                                  readonly
-                                                                  />
-                                                                </div>
-                                                              </div>
+      <div class="cu-field lnx-kv lnx-s3 o27">
+        <label>Last Transaction Date:</label>
+        <input id="dateFormat" type="text" class="cu-input" formControlName="LastTransactionDate" autocomplete="off" placeholder="—" readonly />
+      </div>
+      <div class="cu-field lnx-kv lnx-s3 o31">
+        <label>No. Of Installment:</label>
+        <input type="text" class="cu-input" formControlName="NoOfInstallment" placeholder="—" readonly />
+      </div>
 
-                                                              <div class="form-group row">
-                                                                <label class="col-md-3 col-form-label">OD Period:</label>
-                                                                <div class="col-md-4">
-                                                                  <input
-                                                                    type="text"
-                                                                    class="form-control"
-                                                                    formControlName="ODPeriod"
-                                                                    readonly
-                                                                    />
-                                                                  </div>
-                                                                </div>
+      <div class="cu-field lnx-kv lnx-s3 o32">
+        <label>Interest Rate:</label>
+        <input type="text" class="cu-input" formControlName="InterestRate" placeholder="—" readonly />
+      </div>
+      <div class="cu-field lnx-kv lnx-s3 o33">
+        <label>Installment Amount:</label>
+        <input type="text" class="cu-input" formControlName="InstallmentAmount" placeholder="—" readonly />
+      </div>
 
-                                                                <div class="form-group row">
-                                                                  <label class="col-md-3 col-form-label"
-                                                                    >Loan Surety Member No:</label
-                                                                    >
-                                                                    <div class="col-md-4">
-                                                                      <input
-                                                                        type="text"
-                                                                        class="form-control"
-                                                                        formControlName="LoanSuretyMemberNo"
-                                                                        readonly
-                                                                        />
-                                                                      </div>
-                                                                      @if (editLoanAccountForm.value.LoanSuretyMemberNo != 0) {
-                                                                        <div
-                                                                          class="col-md-4"
-                                                                          >
-                                                                          <input
-                                                                            type="text"
-                                                                            class="form-control"
-                                                                            formControlName="SuretyMemName"
-                                                                            readonly
-                                                                            />
-                                                                          </div>
-                                                                        }
-                                                                      </div>
+      <div class="cu-field lnx-kv lnx-s3 o38">
+        <label>Loan Cal. Method:</label>
+        <select class="cu-input" formControlName="LoanCalMethod" disabled>
+          <option value="0">-Select-</option>
+          @for (item of LoanCalculationEnum; track item) {
+            <option [value]="item.Id">
+              {{ item.Description }}
+            </option>
+          }
+        </select>
+      </div>
+      <div class="cu-field lnx-kv lnx-s3 o34">
+        <label>Last Installment Amt.:</label>
+        <input type="text" class="cu-input" formControlName="LastInstallmentAmount" placeholder="—" readonly />
+      </div>
 
-                                                                      <div class="form-group row">
-                                                                        <label class="col-md-3 col-form-label">Corr. Account No:</label>
-                                                                        <div class="col-md-4">
-                                                                          <input
-                                                                            type="text"
-                                                                            class="form-control"
-                                                                            formControlName="CorrAccountNo"
-                                                                            readonly
-                                                                            />
-                                                                          </div>
-                                                                          <label class="col-md-2 col-form-label"></label>
-                                                                        </div>
+      <div class="cu-field lnx-kv lnx-s3 o35">
+        <label>First Installment Date</label>
+        <input id="dateFormat" type="text" class="cu-input" formControlName="FirstInstallmentDate" autocomplete="off" placeholder="—" readonly />
+      </div>
+      <div class="cu-field lnx-kv lnx-s3 o36">
+        <label>Second Installment Date</label>
+        <input id="dateFormat" type="text" class="cu-input" formControlName="SecondInstallmentDate" autocomplete="off" placeholder="—" readonly />
+      </div>
 
-                                                                        <div class="form-group row">
-                                                                          <label class="col-md-3 col-form-label">Auto Trf. Corr. A/c:</label>
-                                                                          <div class="col-md-1">
-                                                                            <input
-                                                                              type="checkbox"
-                                                                              class="form-control"
-                                                                              formControlName="AutoTrfCorrAC"
-                                                                              disabled
-                                                                              />
-                                                                            </div>
-                                                                          </div>
+      <div class="cu-field lnx-kv lnx-s3 o37">
+        <label>OD Period:</label>
+        <input type="text" class="cu-input" formControlName="ODPeriod" placeholder="—" readonly />
+      </div>
 
-                                                                          <div class="form-group row">
-                                                                            <label class="col-md-3 col-form-label">Old Account No:</label>
-                                                                            <div class="col-md-4">
-                                                                              <input
-                                                                                type="text"
-                                                                                class="form-control"
-                                                                                formControlName="OldAccountNo"
-                                                                                readonly
-                                                                                />
-                                                                              </div>
-                                                                            </div>
+      <div class="cu-field lnx-kv lnx-s3 o28">
+        <label>Loan Surety Member No:</label>
+        <div class="lnx-kv2">
+          <input type="text" class="cu-input lnx-kv2__code" formControlName="LoanSuretyMemberNo" placeholder="—" readonly />
+          @if (editLoanAccountForm.value.LoanSuretyMemberNo != 0) {
+            <input type="text" class="cu-input lnx-kv2__desc" formControlName="SuretyMemName" readonly />
+          }
+        </div>
+      </div>
 
-                                                                            <div class="form-group row">
-                                                                              <label class="col-md-3 col-form-label">SMS Service:</label>
-                                                                              <div class="col-md-4">
-                                                                                <select
-                                                                                  class="form-control pt-0"
-                                                                                  formControlName="SMSService"
-                                                                                  disabled
-                                                                                  >
-                                                                                  @for (item of YesNoEnum; track item) {
-                                                                                    <option [value]="item.Id">
-                                                                                      {{ item.Description }}
-                                                                                    </option>
-                                                                                  }
-                                                                                </select>
-                                                                              </div>
-                                                                            </div>
+      <div class="cu-field lnx-kv lnx-s3 o17">
+        <label>Corr. Account No:</label>
+        <input type="text" class="cu-input" formControlName="CorrAccountNo" placeholder="—" readonly />
+      </div>
 
-                                                                            <div class="form-group row">
-                                                                              <label class="col-md-3 col-form-label">Rebate Paid:</label>
-                                                                              <div class="col-md-4">
-                                                                                <select
-                                                                                  class="form-control pt-0"
-                                                                                  formControlName="RebatePaid"
-                                                                                  disabled
-                                                                                  >
-                                                                                  @for (item of YesNoEnum; track item) {
-                                                                                    <option [value]="item.Id">
-                                                                                      {{ item.Description }}
-                                                                                    </option>
-                                                                                  }
-                                                                                </select>
-                                                                              </div>
-                                                                            </div>
+      <div class="cu-field lnx-kv lnx-s3 o18">
+        <label>Auto Trf. Corr. A/c:</label>
+        <span class="lnx-kvcheck"><input type="checkbox" formControlName="AutoTrfCorrAC" disabled /></span>
+      </div>
 
-                                                                            <div class="border border-danger mt-5">
-                                                                              <div class="form-group row mx-auto col-md-12 main-container pt-2">
-                                                                                <label for="select" class="col-md-2 col-form-label"
-                                                                                  >Reject Note :</label
-                                                                                  >
-                                                                                  <div class="col-md-9 mt-1">
-                                                                                    <select
-                                                                                      id="selectedRejectCode"
-                                                                                      formControlName="selectedRejectCode"
-                                                                                      class="form-control pt-0"
-                                                                                      (change)="onRejectCodeChange()"
-                                                                                      >
-                                                                                      <option value="0">-Select-</option>
-                                                                                      @for (item of RejectDropDown; track item) {
-                                                                                        <option [value]="item.Id">
-                                                                                          {{ item.Description }}
-                                                                                        </option>
-                                                                                      }
-                                                                                    </select>
-                                                                                  </div>
-                                                                                  <br />
-                                                                                  <div class="col-md-1"></div>
-                                                                                  <label for="select" class="col-md-2 col-form-label"
-                                                                                    >Description :</label
-                                                                                    >
-                                                                                    <div class="col-md-9 mt-1">
-                                                                                      <input
-                                                                                        id="description"
-                                                                                        type="text"
-                                                                                        formControlName="description"
-                                                                                        class="form-control"
-                                                                                        (keydown)="onDescriptionEnterPassHandler($event)"
-                                                                                        />
-                                                                                      </div>
-                                                                                    </div>
-                                                                                    <div class="col-md-6 mb-3 mx-auto buttons">
-                                                                                      <button type="button" class="btn" id="btnReject" (click)="rejectLoanAccount()">Reject</button>
+      <div class="cu-field lnx-kv lnx-s3 o14">
+        <label>Old Account No:</label>
+        <input type="text" class="cu-input" formControlName="OldAccountNo" placeholder="—" readonly />
+      </div>
 
-                                                                                    </div>
-                                                                                  </div>
-                                                                                </div>
-                                                                              </div>
-                                                                            </div>
-                                                                          </form>
-                                                                        </app-accounting-wrapper>
+      <div class="cu-field lnx-kv lnx-s3 lnx-row o39">
+        <label>SMS Service:</label>
+        <select class="cu-input" formControlName="SMSService" disabled>
+          @for (item of YesNoEnum; track item) {
+            <option [value]="item.Id">
+              {{ item.Description }}
+            </option>
+          }
+        </select>
+      </div>
+
+      <div class="cu-field lnx-kv lnx-s3 o40">
+        <label>Rebate Paid:</label>
+        <select class="cu-input" formControlName="RebatePaid" disabled>
+          @for (item of YesNoEnum; track item) {
+            <option [value]="item.Id">
+              {{ item.Description }}
+            </option>
+          }
+        </select>
+      </div>
+    </div>
+
+    <!-- Reject: its own card so it cannot be pressed by mistake -->
+    <section class="lnx-card lnx-rejcard">
+      <div class="lnx-card__head"><b>Reject</b></div>
+      <div class="lnx-card__body lnx-grid">
+        <div class="cu-field lnx-s4">
+          <label for="select">Reject Note :</label>
+          <select id="selectedRejectCode" formControlName="selectedRejectCode" class="cu-input cu-select" (change)="onRejectCodeChange()">
+            <option value="0">-Select-</option>
+            @for (item of RejectDropDown; track item) {
+              <option [value]="item.Id">
+                {{ item.Description }}
+              </option>
+            }
+          </select>
+        </div>
+        <div class="cu-field lnx-s8">
+          <label for="select">Description :</label>
+          <input
+            id="description"
+            type="text"
+            formControlName="description"
+            class="cu-input"
+            (keydown)="onDescriptionEnterPassHandler($event)"
+          />
+        </div>
+      </div>
+      <div class="lnx-bar lnx-bar--rej">
+        <span class="lnx-sp"></span>
+        <button type="button" class="cu-btn lnx-rejbtn" id="btnReject" (click)="rejectLoanAccount()">Reject</button>
+      </div>
+    </section>
+  </form>
+</app-accounting-wrapper>

@@ -1,0 +1,42 @@
+{
+  "fields": [
+    "label: Member No",
+    "label: A/C Type",
+    "label: A/C No",
+    "label: Lien Amount",
+    "label: Total Lien Amount",
+    "label: Ledger Balance",
+    "--",
+    "input[text]: MemberNo readonly=false disabled=false",
+    "input[text]: AccountType readonly=false disabled=false",
+    "input[text]: AccountNo readonly=false disabled=false",
+    "input[text]: LienAmount readonly=false disabled=false",
+    "input[text]: TotalLienAmount readonly=false disabled=false",
+    "input[text]: LedgerBalance readonly=false disabled=false",
+    "input[text]: MemberName readonly=true disabled=false",
+    "input[text]: AccountTypeDescription readonly=true disabled=false",
+    "--",
+    "button: Add",
+    "button: ❌",
+    "button: Submit",
+    "button: View Image",
+    "button: Return Schedule",
+    "button: About",
+    "--"
+  ],
+  "enter": [
+    "start: MemberNo",
+    "MemberNo",
+    "MemberNo",
+    "MemberNo",
+    "MemberNo",
+    "MemberNo",
+    "MemberNo",
+    "MemberNo",
+    "MemberNo",
+    "MemberNo",
+    "MemberNo",
+    "MemberNo",
+    "MemberNo"
+  ]
+}

@@ -1,87 +1,113 @@
 <app-main-wrapper [module]="module">
   <ng-container [formGroup]="loanApplicationForm">
-    <p class="bg-primary text-center text-light bg-secondary title">New Loan Application</p>
-    <div class="card">
-      <div class="row card-body">
-        <div class="col-md-12 col-xl-12">
+    <div class="cu-page lnx lnx-app cu-ui">
+      <div class="lnx-top">
+        <div>
+          @if (module === '1') {
+            <div class="cu-crumb">Maintenance &rsaquo; Loan Account Maintenance &rsaquo; New Loan Application</div>
+          }
+          <h1 class="cu-page-title">New Loan Application</h1>
+        </div>
+        <!-- the "Last Application No." pill (a label of the Loan Application tab) is placed here by CSS -->
+      </div>
 
-          <ul class="nav nav-pills navtab-bg nav-justified col-md-8">
-            <li class="nav-item">
-              <a href="#loan-application-b1" data-toggle="tab" aria-expanded="false" class="nav-link active">
-                <span class="d-block d-sm-none"><i class="mdi mdi-home-variant-outline font-18"></i></span>
-                <span class="d-none d-sm-block">Loan Application</span>
-              </a>
-            </li>
-            <li class="nav-item">
-              <a href="#share-guarantor-b1" data-toggle="tab" aria-expanded="true" class="nav-link">
-                <span class="d-block d-sm-none"><i class="mdi mdi-account-outline font-18"></i></span>
-                <span class="d-none d-sm-block">Share Guarantor</span>
-              </a>
-            </li>
-            <li class="nav-item">
-              <a href="#deposit-guarantor-b1" data-toggle="tab" aria-expanded="false" class="nav-link">
-                <span class="d-block d-sm-none"><i class="mdi mdi-email-outline font-18"></i></span>
-                <span class="d-none d-sm-block">Deposit Guarantor</span>
-              </a>
-            </li>
-            <li class="nav-item">
-              <a href="#property-guarantor-b1" data-toggle="tab" aria-expanded="false" class="nav-link">
-                <span class="d-block d-sm-none"><i class="mdi mdi-email-outline font-18"></i></span>
-                <span class="d-none d-sm-block">Property Guarantor</span>
-              </a>
-            </li>
-          </ul>
+      <!-- segmented tabs; Bootstrap's tab script (data-toggle) switches the panes as before -->
+      <ul class="nav lnx-seg">
+        <li class="nav-item">
+          <a href="#loan-application-b1" data-toggle="tab" aria-expanded="false" class="nav-link active">
+            <span>Loan Application</span>
+          </a>
+        </li>
+        <li class="nav-item">
+          <a href="#share-guarantor-b1" data-toggle="tab" aria-expanded="true" class="nav-link">
+            <span>Share Guarantor</span>
+            @if (shareG.dataList.length) {<i>{{ shareG.dataList.length }}</i>}
+          </a>
+        </li>
+        <li class="nav-item">
+          <a href="#deposit-guarantor-b1" data-toggle="tab" aria-expanded="false" class="nav-link">
+            <span>Deposit Guarantor</span>
+            @if (depositG.dataList.length) {<i>{{ depositG.dataList.length }}</i>}
+          </a>
+        </li>
+        <li class="nav-item">
+          <a href="#property-guarantor-b1" data-toggle="tab" aria-expanded="false" class="nav-link">
+            <span>Property Guarantor</span>
+            @if (propertyG.dataList.length) {<i>{{ propertyG.dataList.length }}</i>}
+          </a>
+        </li>
+      </ul>
 
-          <div class="tab-content" style="margin-top: 20px;">
-            <div class="tab-pane active col-md-8" id="loan-application-b1">
-              <app-loan-application-info  formGroupName="loanInfo" (callParentFunction)="parentFunction($event)"></app-loan-application-info>
-            </div>
-            <div class="tab-pane" id="share-guarantor-b1">
-              <app-loan-share-guarantor formGroupName="shareGuarantorInfo" (callParentFunction)="parentFunction($event)"></app-loan-share-guarantor>
-            </div>
-            <div class="tab-pane" id="deposit-guarantor-b1">
-              <app-loan-deposit-guarantor formGroupName = "depositGuarantorInfo" (callParentFunction)="parentFunction($event)"></app-loan-deposit-guarantor>
-            </div>
-            <div class="tab-pane" id="property-guarantor-b1">
-              <app-loan-property-guarantor formGroupName = "propertyGuarantorInfo"  (callParentFunction)="parentFunction($event)"></app-loan-property-guarantor>
-            </div>
+      <!-- one grid: the active tab's card(s) on the left, member card / guarantee cover on the right -->
+      <div class="lnx-layout">
+        <div class="tab-content">
+          <div class="tab-pane active" id="loan-application-b1">
+            <app-loan-application-info formGroupName="loanInfo" (callParentFunction)="parentFunction($event)"></app-loan-application-info>
           </div>
-          <div class="row">
-            @if (showModal) {
-              <div class="modal_alert py-5">
-                @if (module!='3') {
-                  <p class="text-center">Guaranty Amount Should Be {{totalNeed}} Amount</p>
-                }
-                @if (module=='3') {
-                  <p class="text-center">Guaranty Amount Should Be {{totalNeed}}% More Than Loan Amount</p>
-                }
-                <div class="col-md-6 mx-auto d-flex justify-content-between buttons">
-                  <button class="btn btn-primary" (click)="modalYes()">Yes</button>
-                  <button class="btn btn-danger" (click)="modalNo()">No</button>
-                </div>
-              </div>
-            }
-            <div class="col-md-8 mx-auto pt-2">
-              <button id="Submit" type="button" class="btn btn_s ml-2" (click)="checkEverything()">Submit</button>
-              <button type="button" class="btn btn_v ml-2" (click)="ViewImage()">View Image</button>
-              <button type="button" class="btn btn_s ml-2" (click)="onReturnSchedule()">Return Schedule</button>
-            </div>
+          <div class="tab-pane" id="share-guarantor-b1">
+            <app-loan-share-guarantor #shareG formGroupName="shareGuarantorInfo" (callParentFunction)="parentFunction($event)"></app-loan-share-guarantor>
           </div>
-          <div class="row m-3">
-            <div class="h3 mx-auto">
-              Total Gauranty: {{totalGuaranty}}
-            </div>
+          <div class="tab-pane" id="deposit-guarantor-b1">
+            <app-loan-deposit-guarantor #depositG formGroupName="depositGuarantorInfo" (callParentFunction)="parentFunction($event)"></app-loan-deposit-guarantor>
+          </div>
+          <div class="tab-pane" id="property-guarantor-b1">
+            <app-loan-property-guarantor #propertyG formGroupName="propertyGuarantorInfo" (callParentFunction)="parentFunction($event)"></app-loan-property-guarantor>
           </div>
         </div>
+
+        <div class="lnx-acts">
+          @if (showModal) {
+            <div class="lnx-modal-back">
+              <div class="cu-confirm lnx-modal">
+                @if (module != '3') {
+                  <p class="cu-confirm__title">Guaranty Amount Should Be {{ totalNeed }} Amount</p>
+                }
+                @if (module == '3') {
+                  <p class="cu-confirm__title">Guaranty Amount Should Be {{ totalNeed }}% More Than Loan Amount</p>
+                }
+                <div class="cu-confirm__actions">
+                  <button class="cu-btn cu-btn--primary" (click)="modalYes()">Yes</button>
+                  <button class="cu-btn cu-btn--danger" (click)="modalNo()">No</button>
+                </div>
+              </div>
+            </div>
+          }
+          <div class="lnx-bar">
+            <button id="Submit" type="button" class="cu-btn cu-btn--primary lnx-submit" (click)="checkEverything()">Submit</button>
+            <button type="button" class="cu-btn" (click)="ViewImage()">View Image</button>
+            <button type="button" class="cu-btn" (click)="onReturnSchedule()">Return Schedule</button>
+          </div>
+        </div>
+
+        <!-- Guarantee cover: display only, from the totals the guarantor tabs already keep -->
+        <aside class="lnx-card lnx-cover">
+          <div class="lnx-cover__head"><b>Guarantee cover</b></div>
+          <div class="lnx-cover__total">
+            <span class="lnx-cover__cap">Total Gauranty: </span>
+            <b>{{ fmt(totalGuaranty) }}</b>
+            @if (coverNeed > 0) {
+              <span class="lnx-cover__need">of {{ fmt(coverNeed) }} needed</span>
+            }
+          </div>
+          <div class="lnx-meter">
+            <i class="lnx-c1" [style.width.%]="coverPct(shareG.totalShare, depositG.totalLien, propertyG.totalProperty, 0)"></i>
+            <i class="lnx-c2" [style.width.%]="coverPct(shareG.totalShare, depositG.totalLien, propertyG.totalProperty, 1)"></i>
+            <i class="lnx-c3" [style.width.%]="coverPct(shareG.totalShare, depositG.totalLien, propertyG.totalProperty, 2)"></i>
+          </div>
+          <div class="lnx-leg">
+            <div><span class="lnx-dot lnx-c1"></span>Total Share<b>{{ fmt(shareG.totalShare) }}</b></div>
+            <div><span class="lnx-dot lnx-c2"></span>Total Lien<b>{{ fmt(depositG.totalLien) }}</b></div>
+            <div><span class="lnx-dot lnx-c3"></span>Total Property<b>{{ fmt(propertyG.totalProperty) }}</b></div>
+          </div>
+        </aside>
       </div>
     </div>
+
     @if (imageUrl != '') {
-      <div class="image-popup text-center col-md-3">
-        <span class="popup-cross" (click)="hideImageModal()">X</span>
+      <div class="lnx-image-popup">
+        <span class="lnx-popup-cross" (click)="hideImageModal()">&#10005;</span>
         <img height="216" width="250" src="{{ imageUrl }}" />
       </div>
     }
-
-
   </ng-container>
 </app-main-wrapper>

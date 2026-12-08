@@ -33,7 +33,7 @@ import { ImageProcessingService } from 'src/app/services/image-processing.servic
 @Component({
     selector: 'app-new-loan-application',
     templateUrl: './new-loan-application.component.html',
-    styleUrls: ['./new-loan-application.component.css'],
+    styleUrls: ['./new-loan-application.component.css', '../_loan-maintenance.css'],
     changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
@@ -327,5 +327,24 @@ export class NewLoanApplicationComponent implements OnInit, AfterViewChecked {
   }
   hideImageModal() {
     this.imageUrl = '';
+  }
+
+  // ---- presentation only (Guarantee cover card); no effect on the form or the API calls ----
+  /** amount the guarantors should cover: application amount + guaranty % (same formula as checkEverything) */
+  get coverNeed(): number {
+    const info = this.loanApplicationForm?.value?.loanInfo ?? {};
+    const amt = Number(info.LoanApplicationAmount) || 0;
+    const perc = Number(info.PrmLoanGuarantyAmtPerc) || 0;
+    return amt + (amt * perc) / 100;
+  }
+  /** width (%) of one segment of the cover bar: share, lien, property */
+  coverPct(share: number, lien: number, property: number, part: number): number {
+    const v = [Number(share) || 0, Number(lien) || 0, Number(property) || 0];
+    const base = Math.max(this.coverNeed, v[0] + v[1] + v[2], 1);
+    return (v[part] / base) * 100;
+  }
+  fmt(v: any): string {
+    const n = Number(v);
+    return isNaN(n) ? String(v ?? '') : n.toLocaleString('en-IN', { maximumFractionDigits: 2 });
   }
 }

@@ -12,7 +12,7 @@ import { RejectLoanApplicationService } from '../../services/reject-loan-applica
 @Component({
     selector: 'app-loan-application-reject',
     templateUrl: './loan-application-reject.component.html',
-    styleUrls: ['./loan-application-reject.component.css'],
+    styleUrls: ['./loan-application-reject.component.css', '../_loan-maintenance.css'],
     changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })

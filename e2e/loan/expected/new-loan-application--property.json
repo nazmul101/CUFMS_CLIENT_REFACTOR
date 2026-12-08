@@ -1,0 +1,38 @@
+{
+  "fields": [
+    "label: SL No",
+    "label: Name of Property",
+    "label: File No",
+    "label: Description",
+    "label: Amount",
+    "--",
+    "input[text]: SerialNo readonly=false disabled=false",
+    "input[text]: NameOfProperty readonly=false disabled=false",
+    "input[text]: FileNo readonly=false disabled=false",
+    "input[text]: Description readonly=false disabled=false",
+    "input[text]: Amount readonly=false disabled=false",
+    "--",
+    "button: Add",
+    "button: ❌",
+    "button: Submit",
+    "button: View Image",
+    "button: Return Schedule",
+    "button: About",
+    "--"
+  ],
+  "enter": [
+    "start: SerialNo",
+    "SerialNo [dialog alert: Please fillup the empty field!]",
+    "SerialNo [dialog alert: Please fillup the empty field!]",
+    "SerialNo [dialog alert: Please fillup the empty field!]",
+    "SerialNo [dialog alert: Please fillup the empty field!]",
+    "SerialNo [dialog alert: Please fillup the empty field!]",
+    "SerialNo [dialog alert: Please fillup the empty field!]",
+    "SerialNo [dialog alert: Please fillup the empty field!]",
+    "SerialNo [dialog alert: Please fillup the empty field!]",
+    "SerialNo [dialog alert: Please fillup the empty field!]",
+    "SerialNo [dialog alert: Please fillup the empty field!]",
+    "SerialNo [dialog alert: Please fillup the empty field!]",
+    "SerialNo [dialog alert: Please fillup the empty field!]"
+  ]
+}

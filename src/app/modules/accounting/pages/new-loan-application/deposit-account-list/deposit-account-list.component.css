@@ -1,4 +1,41 @@
-.table_height{
-    height: 550px;
-    overflow-y: auto;
+/* Deposit Accounts pop-up (Details on the Loan Application tab). Shared rules: ../../_loan-maintenance.css */
+.lnx-dal {
+  border: 1px solid var(--cu-border);
+  border-radius: calc(12px * var(--cu-scale));
+  overflow: hidden;
+}
+.lnx-dal__head {
+  padding: calc(12px * var(--cu-scale)) calc(18px * var(--cu-scale));
+  border-bottom: 1px solid #eef1f5;
+  align-items: center;
+}
+.lnx-dal__head .modal-title {
+  font: 600 var(--cu-fs-card-title) var(--cu-font-sans);
+  color: var(--cu-text);
+  margin: 0;
+}
+.lnx-dal__x {
+  font-size: 22px;
+  color: var(--cu-muted);
+  opacity: 1;
+  text-shadow: none;
+  padding: 0 4px;
+  margin: 0;
+}
+.lnx-dal__body {
+  padding: 0;
+}
+.lnx-dal__foot {
+  padding: 8px;
+  border-top: 1px solid #eef1f5;
+  background: #fafbfd;
+}
+.table_height {
+  height: calc(550px * var(--cu-scale));
+  max-height: 70vh;
+  overflow-y: auto;
+}
+.lnx-table th:first-child,
+.lnx-table td:first-child {
+  padding-left: calc(18px * var(--cu-scale));
 }

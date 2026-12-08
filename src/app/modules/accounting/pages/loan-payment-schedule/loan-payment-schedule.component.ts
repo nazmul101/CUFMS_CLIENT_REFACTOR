@@ -20,7 +20,7 @@ import { LoanPaymentScheduleService } from '../../services/loan-payment-schedule
 @Component({
     selector: 'app-loan-payment-schedule',
     templateUrl: './loan-payment-schedule.component.html',
-    styleUrls: ['./loan-payment-schedule.component.css'],
+    styleUrls: ['./loan-payment-schedule.component.css', '../_loan-maintenance.css'],
     changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })

@@ -1,104 +1,70 @@
 <!-- [formGroup]='propertyGuarantorInfoForm'
 [formGroup]="LoanReturnScheduleForm"-->
 <app-accounting-wrapper>
-  <form class="mx-auto col-md-10">
-    <div class="mx-auto border col-md-10">
-      <p class="bg-primary text-center text-light bg-secondary title">
-        Loan Payment Schedule
-      </p>
-      <div class="form-row mt-2">
-        <label class="col-md-2">Member No:</label>
-        <div class="form-group col-md-4">
-          <input
-            type="text"
-            class="form-control"
-            id="MemberNo"
-            value="{{ loanDataForHelp.LoanMemberNo }}"
-            name="MemberNo"
-            disabled
-            />
-          </div>
-          <div class="form-group col-md-4 mt-0 pl-2 ml-2">
-            <label class="pl-2 ml-2 mt-0 pt-0">{{
-              loanDataForHelp.LoanMemberName
-            }}</label>
-          </div>
+  <form class="cu-page lnx lnx-ret cu-ui">
+    <div class="lnx-top">
+      <div>
+        <div class="cu-crumb">New Loan Application &rsaquo; Return Schedule</div>
+        <h1 class="cu-page-title">Loan Payment Schedule</h1>
+      </div>
+    </div>
+    <section class="lnx-card">
+      <div class="lnx-card__body lnx-grid">
+        <div class="cu-field lnx-s3">
+          <label>Member No:</label>
+          <input type="text" class="cu-input cu-mono" id="MemberNo" value="{{ loanDataForHelp.LoanMemberNo }}" name="MemberNo" disabled />
         </div>
-        <div class="form-row">
-          <label class="col-md-2">Loan A/C Type:</label>
-          <div class="form-group col-md-4">
-            <input
-              type="text"
-              class="form-control"
-              id="LoanAccountType"
-              value="{{ loanDataForHelp.LoanAccountTypeTitle }}"
-              name="LoanAccountType"
-              disabled
-              />
-            </div>
+        <div class="cu-field lnx-s3 lnx-ret__name">
+          <label>{{ loanDataForHelp.LoanMemberName }}</label>
+        </div>
+        <div class="cu-field lnx-s3 lnx-row">
+          <label>Loan A/C Type:</label>
+          <input type="text" class="cu-input" id="LoanAccountType" value="{{ loanDataForHelp.LoanAccountTypeTitle }}" name="LoanAccountType" disabled />
+        </div>
+        <div class="cu-field lnx-s3">
+          <label>Application Date:</label>
+          <input type="text" value="{{ loanDataForHelp.LoanApplicationDate }}" class="cu-input cu-mono" id="ApplicationDate" disabled />
+        </div>
+        @if (loanDataForHelp.LoanGracePeriod) {
+          <div class="cu-field lnx-s3">
+            <label>Grace Month:</label>
+            <input type="text" value="{{ loanDataForHelp.LoanGracePeriod }}" class="cu-input cu-mono" id="ApplicationDate" disabled />
           </div>
-          <div class="form-row">
-            <label class="col-md-2">Application Date:</label>
-            <div class="form-group col-md-4">
-              <input
-                type="text"
-                value="{{ loanDataForHelp.LoanApplicationDate }}"
-                class="form-control desc-input"
-                id="ApplicationDate"
-                disabled
-                />
-              </div>
-            </div>
-            <div class="form-row">
-              @if (loanDataForHelp.LoanGracePeriod) {
-                <label class="mt-1 col-md-2"
-                  >Grace Month:</label
-                  >
-              }
-              @if (loanDataForHelp.LoanGracePeriod) {
-                <div
-                  class="form-group col-md-4"
-                  >
-                  <input
-                    type="text"
-                    value="{{ loanDataForHelp.LoanGracePeriod }}"
-                    class="form-control desc-input"
-                    id="ApplicationDate"
-                    disabled
-                    />
-                  </div>
-                }
-              </div>
-            </div>
+        }
+      </div>
+    </section>
 
-            <div class="mx-auto col-md-10 set-height border">
-              <table id="Data" class="col-md-12">
-                <tr>
-                  <th>Srl. No</th>
-                  <th>Date</th>
-                  <th>Installment Amt</th>
-                  <th>Loan Amount</th>
-                  <th>Interest Amount</th>
-                  <th>Loan Payable Amt</th>
-                </tr>
+    <section class="lnx-card lnx-ret__list">
+      <div class="lnx-scroll set-height">
+        <table id="Data" class="lnx-table">
+          <tr>
+            <th>Srl. No</th>
+            <th>Date</th>
+            <th class="r">Installment Amt</th>
+            <th class="r">Loan Amount</th>
+            <th class="r">Interest Amount</th>
+            <th class="r">Loan Payable Amt</th>
+          </tr>
 
-                @for (item of dataList; track item) {
-                  <tr>
-                    <td class="text-center">{{ item.ID }}</td>
-                    <td class="text-center">{{ item.LoanMthDate }}</td>
-                    <td class="text-center">{{ item.InstlAmt }}</td>
-                    <td class="text-center">{{ item.LoanAmt }}</td>
-                    <td class="text-center">{{ item.IntAmt }}</td>
-                    <td class="text-center">{{ item.LoanPayable }}</td>
-                  </tr>
-                }
-              </table>
-            </div>
-            <div class="buttons col-md-7">
-              <!-- <button type="button" class="btn" (click)="closeThisPage()">Exit</button> -->
-              <button type="button" class="btn ml-3" (click)="getReportToken()">
-                Print
-              </button>
-            </div>
-          </form>
-        </app-accounting-wrapper>
+          @for (item of dataList; track item) {
+            <tr>
+              <td class="m">{{ item.ID }}</td>
+              <td class="m">{{ item.LoanMthDate }}</td>
+              <td class="r">{{ item.InstlAmt }}</td>
+              <td class="r">{{ item.LoanAmt }}</td>
+              <td class="r">{{ item.IntAmt }}</td>
+              <td class="r">{{ item.LoanPayable }}</td>
+            </tr>
+          }
+        </table>
+      </div>
+      <div class="lnx-bar">
+        <span class="lnx-sp"></span>
+        <!-- <button type="button" class="btn" (click)="closeThisPage()">Exit</button> -->
+        <button type="button" class="cu-btn cu-btn--primary" (click)="getReportToken()">
+          Print
+        </button>
+      </div>
+    </section>
+  </form>
+</app-accounting-wrapper>

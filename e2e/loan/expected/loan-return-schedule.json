@@ -1,0 +1,27 @@
+{
+  "fields": [
+    "label: Member No:",
+    "label: Test Member",
+    "label: Loan A/C Type:",
+    "label: Application Date:",
+    "label: Grace Month:",
+    "--",
+    "input[text]: MemberNo readonly=false disabled=true",
+    "input[text]: LoanAccountType readonly=false disabled=true",
+    "input[text]: ApplicationDate readonly=false disabled=true",
+    "input[text]: ApplicationDate readonly=false disabled=true",
+    "--",
+    "button: Print",
+    "button: About",
+    "--",
+    "th: Srl. No",
+    "th: Date",
+    "th: Installment Amt",
+    "th: Loan Amount",
+    "th: Interest Amount",
+    "th: Loan Payable Amt"
+  ],
+  "enter": [
+    "(no focusable input)"
+  ]
+}

@@ -1,65 +1,11 @@
-.title{
-    margin: 0px !important;
+/* Loan Guarantor Verification (design board LoanGuarantorVerify). Shared rules: ../_loan-maintenance.css */
+.lnx-gv__list {
+  overflow: hidden;
 }
-
-.btn{
-    /* background: #6DAD4F; */
-    color: white;
-    padding: 4px 35px !important;
+.lnx-gv__scroll {
+  max-height: calc(460px * var(--cu-scale));
 }
-.buttons {
-    margin-left: 118px;
-}   
-
-
-.btn {
-    transition: 0.7s ease-in;
-    background: #0069AA;
-    color: #fff;
-    padding: 4px 20px !important;
+.lnx-gv__list .lnx-table th:first-child,
+.lnx-gv__list .lnx-table td:first-child {
+  padding-left: calc(14px * var(--cu-scale));
 }
-
-.desc-input {
-    margin-right: 30px !important;
-}
-
-.btn:focus {
-    outline: none !important;
-    box-shadow: none !important;
-}
-
-.set-height{
-  height: 310px;
-  overflow-x: auto;
-}
-
-#Data td, #Data th {
-  border: 1px solid #ddd;
-  padding: 8px;
-}
-
-#Data tr:nth-child(even) {
-  background-color: #f2f2f2;
-}
-
-#Data tr:hover {
-  background-color: #ddd;
-}
-
-#Data th {
-  padding-top: 12px;
-  padding-bottom: 12px;
-  text-align: left;
-  background-color: #0069AA;
-  color: white;
-  text-align: center;
-}
-
-@media screen and (max-width: 762px) {
-    .desc-input {
-      margin-left: 0px !important;
-    }
-    .buttons {
-      margin-left: 0px;
-    }
-  }

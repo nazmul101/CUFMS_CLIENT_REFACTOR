@@ -37,7 +37,7 @@ import { UserModule, UserInfo } from 'src/app/Models/Common.model';
 @Component({
     selector: 'app-loan-return-schedule',
     templateUrl: './loan-return-schedule.component.html',
-    styleUrls: ['./loan-return-schedule.component.css'],
+    styleUrls: ['./loan-return-schedule.component.css', '../../_loan-maintenance.css'],
     changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })

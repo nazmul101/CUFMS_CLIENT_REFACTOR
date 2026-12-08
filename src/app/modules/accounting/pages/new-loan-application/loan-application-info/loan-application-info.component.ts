@@ -26,7 +26,7 @@ import { DepositAccountListComponent } from '../deposit-account-list/deposit-acc
 @Component({
     selector: 'app-loan-application-info',
     templateUrl: './loan-application-info.component.html',
-    styleUrls: ['./loan-application-info.component.css'],
+    styleUrls: ['./loan-application-info.component.css', '../../_loan-maintenance.css'],
     changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
