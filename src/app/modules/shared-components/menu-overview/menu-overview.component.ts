@@ -7,6 +7,8 @@ import { HouseKeepingService } from '../../house-keeping/house-keeping.service';
 import { UserMenu } from '../../Models/commonModels';
 import { ShellStateService } from 'src/app/services/shell-state.service';
 import { menuRouteName, menuSlug } from '../navigation/menu-route';
+import { HubGroup } from './reports-hub/reports-hub.component';
+import { REPORT_HUBS } from './reports-hub/reports-hub-info';
 
 interface OvLink {
   name: string;
@@ -92,6 +94,9 @@ export class MenuOverviewComponent implements OnInit, OnDestroy {
   isProcess = false;
   visibleSteps: OvStep[] = [];
   readonly reports = PROCESS_REPORTS;
+  /** CS Reports / Accounting Reports: the Reports hub instead of cards (layout from REPORT_HUBS). */
+  hubLayout: 'sections' | 'cards' | null = null;
+  hubGroups: HubGroup[] = [];
   private destroy$ = new Subject<void>();
 
   constructor(
@@ -141,6 +146,9 @@ export class MenuOverviewComponent implements OnInit, OnDestroy {
     const top = children(0).find((m) => menuSlug(m.MenuName) === this.groupSlug);
     this.title = top ? String(top.MenuName) : '';
     this.isProcess = this.module === '1' && this.groupSlug === 'process';
+    this.hubLayout =
+      this.module === '1' && Object.prototype.hasOwnProperty.call(REPORT_HUBS, this.groupSlug) ? REPORT_HUBS[this.groupSlug] : null;
+    const hubGroups: HubGroup[] = [];
     const cards: OvCard[] = [];
     if (top) {
       // Level-2 items without sub-items are gathered in one card named after the group.
@@ -150,6 +158,12 @@ export class MenuOverviewComponent implements OnInit, OnDestroy {
       const link = (m: UserMenu): OvLink => ({ name: String(m.MenuName), route: menuRouteName(this.module, m.MenuName) });
       for (const sub of children(top.MenuNo)) {
         const leaves = leavesOf(sub.MenuNo);
+        // Reports hub: every level-2 item is a group; a report placed directly at level 2 is a group of one
+        hubGroups.push({
+          key: 'm' + sub.MenuNo,
+          title: String(sub.MenuName),
+          reports: (leaves.length ? leaves : [sub]).map(link),
+        });
         if (leaves.length) {
           const c = PALETTE[cards.length % PALETTE.length];
           cards.push({ key: 'm' + sub.MenuNo, title: String(sub.MenuName), bg: c.bg, fg: c.fg, links: leaves.map(link) });
@@ -164,6 +178,7 @@ export class MenuOverviewComponent implements OnInit, OnDestroy {
       }
     }
     this.cards = cards;
+    this.hubGroups = hubGroups;
     this.total = cards.reduce((n, c) => n + c.links.length, 0);
     this.loaded = true;
     this.applyFilter();
