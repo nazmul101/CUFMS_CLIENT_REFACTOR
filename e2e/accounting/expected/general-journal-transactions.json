@@ -1,0 +1,42 @@
+{
+  "fields": [
+    "label: Transaction Type:",
+    "label: Voucher No:",
+    "label: Duplicate GL Code",
+    "--",
+    "input[text]: TransactionType readonly=false disabled=false",
+    "select: TransactionType ro=false opts=true",
+    "input[text]: VoucherNo readonly=false disabled=false",
+    "input[text]: GLCodeDropDown readonly=false disabled=false",
+    "input[checkbox]: null readonly=false disabled=false",
+    "input[text]: GLAccNo readonly=false disabled=false",
+    "input[text]: GLAccDesc readonly=true disabled=false",
+    "input[text]: TrnDesc readonly=false disabled=false",
+    "input[text]: GLDebitAmt readonly=false disabled=false",
+    "input[text]: GLCreditAmt readonly=false disabled=false",
+    "--",
+    "button: Update",
+    "button: Cancel",
+    "button: About",
+    "--"
+  ],
+  "enter": [
+    "start: TransactionType#TransactionTypeSet",
+    "(3) VoucherNo#VoucherNoSet",
+    "(99001) GLAccNo#GLAccNoSet0",
+    "(10102001) TrnDesc#TrnDescSet0",
+    "(parity) GLDebitAmt#GLDebitAmtSet0",
+    "(100) GLDebitAmt#GLDebitAmtSet0 [dialog alert: Something went wrong.]",
+    "GLDebitAmt#GLDebitAmtSet0",
+    "GLDebitAmt#GLDebitAmtSet0",
+    "GLDebitAmt#GLDebitAmtSet0",
+    "GLDebitAmt#GLDebitAmtSet0",
+    "GLDebitAmt#GLDebitAmtSet0",
+    "GLDebitAmt#GLDebitAmtSet0",
+    "GLDebitAmt#GLDebitAmtSet0",
+    "GLDebitAmt#GLDebitAmtSet0",
+    "GLDebitAmt#GLDebitAmtSet0",
+    "GLDebitAmt#GLDebitAmtSet0",
+    "GLDebitAmt#GLDebitAmtSet0"
+  ]
+}
