@@ -13,11 +13,12 @@
 
     <div class="cd-cols">
       <div class="cd-main">
-        <!-- Entry card: [A/C Type → Old A/c No. → Manual A/c No.] → Member No. → Voucher No. -->
+        <!-- Header card, one row: [A/C Type → Old A/c No. → Manual A/c No.] → Member No. (name hint under it)
+             → Voucher No. → GL Code Help, View Transactions shown at the right end (CSS order only; DOM order unchanged) -->
         <section class="cu-card">
-          <div class="cd-grid">
+          <div class="cd-hdrow">
             @if (inputHelpData.ShowOldAccNo) {
-              <div class="cu-field cd-s6">
+              <div class="cu-field cd-f cd-f--acctype">
                 <label class="cu-label" for="AccountTypeCode">A/C Type:</label>
                 <div class="cu-codelist">
                   <input id="AccountTypeCode" type="text" class="cu-input cu-mono" formControlName="AccountTypeCode" (change)="
@@ -37,71 +38,71 @@
               </div>
             }
             @if (inputHelpData.ShowOldAccNo) {
-              <div class="cu-field cd-s3">
+              <div class="cu-field cd-f">
                 <label class="cu-label" for="OldAccountNo">Old A/c No.:</label>
                 <input id="OldAccountNo" type="text" class="cu-input cu-mono" formControlName="OldAccountNo"
                   (change)="onOldAccNoChange()" (keydown)="onEnterOldAccHandler($event)" appOnlyNumberWithoutDecimal/>
               </div>
             }
             @if (ManualAccFlag) {
-              <div class="cu-field cd-s3">
+              <div class="cu-field cd-f">
                 <label class="cu-label" for="ManualAccountNo">Manual A/c No.:</label>
                 <input id="ManualAccountNo" type="text" class="cu-input cu-mono" formControlName="ManualAccountNo"
                   (keydown)="onEnterManualAccHandler($event)" appOnlyNumberWithoutDecimal/>
               </div>
             }
-            @if (inputHelpData.ShowOldAccNo || ManualAccFlag) {
-              <div class="cd-break"></div>
-            }
 
-            <div class="cu-field cd-s3">
+            <div class="cu-field cd-f">
               <label class="cu-label" for="MemberNo">Member No. :<span class="cu-req">*</span></label>
               <input id="MemberNo" type="text" class="cu-input cu-mono" formControlName="MemberNo"
                 (change)="onMemberChange()" appOnlyNumber (keydown)="onMemberEnterEvent($event)" />
-            </div>
-            <div class="cd-s6 cd-member">
               @if (detailsData.MemberName) {
-                <span class="cd-avatar" aria-hidden="true">
-                  <svg width="15" height="15" viewBox="0 0 16 16"><circle cx="8" cy="5.5" r="2.8" stroke="currentColor" stroke-width="1.5" fill="none"/><path d="M2.5 14c0-3 2.4-4.5 5.5-4.5s5.5 1.5 5.5 4.5" stroke="currentColor" stroke-width="1.5" fill="none"/></svg>
-                </span>
+                <div class="cd-hint">
+                  <span class="cd-hint__av" aria-hidden="true">
+                    <svg width="10" height="10" viewBox="0 0 16 16"><circle cx="8" cy="5.5" r="2.8" stroke="currentColor" stroke-width="1.8" fill="none"/><path d="M2.5 14c0-3 2.4-4.5 5.5-4.5s5.5 1.5 5.5 4.5" stroke="currentColor" stroke-width="1.8" fill="none"/></svg>
+                  </span>
+                  <span class="cd-hint__name">{{ detailsData.MemberName }}</span>
+                </div>
               }
-              <span class="cd-member__name">{{ detailsData.MemberName }}</span>
             </div>
-            <div class="cd-s3 cd-right">
+            <div class="cd-vt">
               <button class="cu-btn" type="button" (click)="getReportToken()">
                 View Transactions
               </button>
             </div>
 
             @if (!UserData?.AutoVchflag) {
-              <div class="cu-field cd-s3">
+              <div class="cu-field cd-f">
                 <label class="cu-label" for="VoucherNo">Voucher No. :<span class="cu-req">*</span></label>
                 <input id="VoucherNo" type="text" class="cu-input cu-mono" formControlName="VoucherNo"
                   (change)="onVchNoChange()" />
               </div>
             }
-            <div class="cd-s4 cd-check">
+            <div class="cd-check">
               <input id="checkbox0" type="checkbox" formControlName="GLCodeHelp" />
               <label for="checkbox0">GL Code Help</label>
             </div>
           </div>
         </section>
 
-        <!-- Deposit lines (or the GL Code Help list) -->
+        <!-- Transaction lines (or the GL Code Help list) -->
         <section class="cu-card cd-lines">
+          <div class="cd-ch">
+            <b>Transaction lines</b>
+            <span>Enter on an empty GL Code ends the list</span>
+          </div>
           @if (!cashDepositForm.value.GLCodeHelp) {
             <table class="cd-table">
               <colgroup>
-                <col class="cd-c-gl"><col><col class="cd-c-amt"><col class="cd-c-type"><col class="cd-c-acno"><col class="cd-c-bal"><col class="cd-c-del">
+                <col class="cd-c-no"><col class="cd-c-gl"><col class="cd-c-desc"><col class="cd-c-amt"><col class="cd-c-acc"><col class="cd-c-del">
               </colgroup>
               <thead>
                 <tr>
+                  <th></th>
                   <th>GL Code</th>
                   <th>Description</th>
                   <th class="cu-num">Amount</th>
-                  <th>A/c Type</th>
-                  <th>A/C No.</th>
-                  <th class="cu-num">A/C Balance</th>
+                  <th class="cd-acc-h"><div class="cd-acc-h__in"><span class="cd-acc-h__type">A/c Type</span><span class="cd-acc-h__no">A/C No.</span><span class="cd-acc-h__bal">A/C Balance</span></div></th>
                   <th></th>
                 </tr>
               </thead>
@@ -112,28 +113,27 @@
                   ]; track
                   item; let i = $index) {
                   <tr [formGroupName]="i" id="{{ 'myDepositList' + i }}">
+                    <td class="cd-no">{{ i + 1 }}</td>
                     <td>
-                      <input id="{{ 'GLAccNo' + i }}" class="cu-input cu-mono" formControlName="GLAccNo"
+                      <input id="{{ 'GLAccNo' + i }}" class="cu-input cu-mono cd-gl" formControlName="GLAccNo"
                         (keydown)="onGLAccNoEnterHandler($event,i,item)"
                         onfocus="this.select()"
                         onClick="this.setSelectionRange(0, this.value.length)" appOnlyNumber/>
                     </td>
                     <td>
-                      <input class="cu-input" readonly formControlName="GLAccDesc" />
+                      <input class="cu-input cd-desc" readonly formControlName="GLAccDesc" />
                     </td>
                     <td>
-                      <input id="{{ 'TrnAmount' + i }}" class="cu-input cu-mono cd-num" type="text" formControlName="TrnAmount"
+                      <input id="{{ 'TrnAmount' + i }}" class="cu-input cu-mono cd-num cd-amt" type="text" formControlName="TrnAmount"
                         (change)="onAmountChange(i, item)" (keydown)="onAmountEnterHandler($event,i,item)"
                         onClick="this.setSelectionRange(0, this.value.length);" onfocus="this.select()" appOnlyNumber/>
                     </td>
-                    <td>
-                      <input class="cu-input cu-mono" readonly type="text" formControlName="AccType" />
-                    </td>
-                    <td>
-                      <input class="cu-input cu-mono" readonly type="text" formControlName="AccNo" />
-                    </td>
-                    <td>
-                      <input class="cu-input cu-mono cd-num" readonly type="text" formControlName="AccBalance" />
+                    <td class="cd-acc" [class.cd-acc--empty]="!item.value.AccNo">
+                      <div class="cd-acc__in">
+                        <span class="cd-acc__type"><input class="cu-input cu-mono" readonly type="text" formControlName="AccType" /></span>
+                        <span class="cd-acc__no"><input class="cu-input cu-mono" readonly type="text" formControlName="AccNo" /></span>
+                        <span class="cd-acc__bal"><input class="cu-input cu-mono" readonly type="text" formControlName="AccBalance" /></span>
+                      </div>
                     </td>
                     <td class="cd-del">
                       <i class="mdi mdi-delete-alert-outline" title="Delete" (click)="deleteItem(i, item)"></i>
@@ -172,33 +172,33 @@
           }
         </section>
 
-        <!-- Totals -->
-        <section class="cu-card">
-          <div class="cd-grid">
-            <div class="cu-field cd-s12">
+        <!-- Cash summary. DOM order kept (Special Instruction first); CSS grid shows it on its own line below. -->
+        <section class="cu-card cd-cash">
+          <div class="cd-cash__fields">
+            <div class="cu-field cd-si">
               <label class="cu-label">Special Instruction :</label>
               <input type="text" class="cu-input" formControlName="SpecialInstruction" />
             </div>
-            <div class="cu-field cd-s4">
+            <div class="cu-field cd-box cd-box--tot">
               <label class="cu-label">Total Amount :</label>
               <input type="text" class="cu-input cu-mono cd-total" disabled formControlName="TotalAmount" />
             </div>
-            <div class="cu-field cd-s4">
+            <div class="cu-field cd-box cd-box--rcv">
               <label class="cu-label" for="amount_received">Amount Received :</label>
               <input type="text" class="cu-input cu-mono cd-total" formControlName="AmountReceived"
                 (change)="onAmountReceived()" (keydown)="onAmountReceivedEnterHandler($event)" onfocus="this.select()" id="amount_received" appOnlyNumber/>
             </div>
-            <div class="cu-field cd-s4">
+            <div class="cu-field cd-box cd-box--ref">
               <label class="cu-label">Refund :</label>
               <input type="text" class="cu-input cu-mono cd-total" [class.cd-refund]="+cashDepositForm.getRawValue().RefundAmount > 0"
                 disabled formControlName="RefundAmount" />
             </div>
           </div>
           <div class="cd-actions">
-            <button id="update" type="button" class="cu-btn cu-btn--primary cd-btn-wide" (click)="onCreate()">
+            <button id="update" type="button" class="cu-btn cu-btn--primary cd-btn-update" (click)="onCreate()">
               Update
             </button>
-            <button type="button" class="cu-btn" (click)="refresh()">
+            <button type="button" class="cu-btn cd-btn-refresh" (click)="refresh()">
               Refresh
             </button>
           </div>
@@ -208,19 +208,30 @@
       <!-- A/C Information (rows change with the account type class, exactly as before) -->
       <aside class="cu-card cd-info">
         <div class="cd-info__head">
-          <div class="cd-info__title">A/C Information</div>
-          <div class="cd-info__row">
-            <span>Account No. :</span>
-            <span class="cu-mono cd-info__acno">{{ accountDetailsData.AccountNo }}</span>
+          <span class="cd-info__ph" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 16 16"><circle cx="8" cy="5.5" r="2.8" stroke="currentColor" stroke-width="1.4" fill="none"/><path d="M2.5 14c0-3 2.4-4.5 5.5-4.5s5.5 1.5 5.5 4.5" stroke="currentColor" stroke-width="1.4" fill="none"/></svg>
+          </span>
+          <div class="cd-info__who">
+            <div class="cd-info__title" [class.cd-info__title--cap]="detailsData.MemberName && (atyclass1 || accountDetailsData.AccountNo)">A/C Information</div>
+            @if (detailsData.MemberName && (atyclass1 || accountDetailsData.AccountNo)) {
+              <div class="cd-info__name">{{ detailsData.MemberName }}</div>
+            }
+            <div class="cd-info__row">
+              <span>Account No. :</span>
+              <span class="cu-mono cd-info__acno">{{ accountDetailsData.AccountNo }}</span>
+            </div>
           </div>
-          @if (atyclass1) {
+        </div>
+        @if (atyclass1) {
+          <div class="cd-info__balblock">
             <div class="cd-info__row cd-info__row--bal">
               <span>Ledger Balance :</span>
               <span class="cu-mono cd-info__bal">{{ accountDetailsData.LadgerBalance.toLocaleString('en-US', { minimumFractionDigits: 2 }) }}</span>
             </div>
-          }
-        </div>
-        <div class="cd-info__body">
+          </div>
+        }
+        @if (atyclass1 || accountDetailsData.AccountNo) {
+          <div class="cd-info__body">
           <div class="cd-irow">
             <span>@if (atyclass1) {Hold Balance Dr. :}</span>
             <span>{{ accountDetailsData.HoldBalanceDr }}</span>
@@ -294,6 +305,15 @@
             <div class="cd-irow"><span>No. of Defaulter Period :</span><span>{{ accountDetailsData.CtrlDuePeriod }}</span></div>
           }
         </div>
+        } @else {
+          <div class="cd-empty">
+            <span class="cd-empty__ic" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 16 16"><circle cx="7" cy="7" r="4.8" stroke="currentColor" stroke-width="1.6" fill="none"/><path d="m10.5 10.5 3.5 3.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+            </span>
+            <b>No account selected</b>
+            <span class="cd-empty__txt">Enter a Member No. and a GL Code — the account's balance and details appear here.</span>
+          </div>
+        }
       </aside>
     </div>
 
