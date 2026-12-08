@@ -13,18 +13,21 @@ import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { Store, select } from '@ngrx/store';
 import * as UserActions from '../../../actions/user.actions';
 import * as UserSelectors from '../../../selector/user.selectors';
-import { Subject } from 'rxjs';
+import { Subject, combineLatest } from 'rxjs';
 import { DayStartProcessComponent } from '../day-start-process/day-start-process.component';
 import { DayStartProcessService } from 'src/app/services/day-start-process.service';
 import { IApplicationCommonModel } from '../../../Models/Common.model';
 import { RecentScreen, RecentScreensService } from '../../../services/recent-screens.service';
+import { menuRouteName } from '../../../modules/shared-components/navigation/menu-route';
 
 /** A quick action: opens an existing screen of the Accounts Service module (routes from the menu). */
 export interface QuickAction {
   name: string;
   bn: string;
   route: string;
-  icon: 'cash' | 'person' | 'ledger' | 'reports' | 'gear';
+  icon: 'cash' | 'person' | 'ledger' | 'reports' | 'gear' | 'chart';
+  /** Display only: colour of the tile icon. */
+  tone: 'green' | 'red' | 'blue' | 'violet' | 'grey' | 'amber';
 }
 
 /** Module numbers used by the existing module pages (same mapping as getMenuListModule). */
@@ -47,14 +50,14 @@ export class HomePageComponent implements OnInit,OnDestroy {
   todayBangla = '';
 
   readonly quickActions: QuickAction[] = [
-    { name: 'Cash Deposit', bn: 'নগদ জমা', route: '/accounting/cash-deposit', icon: 'cash' },
-    { name: 'Withdrawal', bn: 'উত্তোলন', route: '/accounting/withdrawal', icon: 'cash' },
-    { name: 'Open Member', bn: 'নতুন সদস্য', route: '/accounting/open-member-information', icon: 'person' },
-    { name: 'Loan Disbursement', bn: 'ঋণ বিতরণ', route: '/accounting/loan-disbursement', icon: 'ledger' },
-    { name: 'General Journal', bn: 'জার্নাল', route: '/accounting/general-journal-transactions', icon: 'ledger' },
-    { name: 'Member Statement', bn: 'সদস্য বিবরণী', route: '/accounting/member-statement', icon: 'reports' },
-    { name: 'Cash Book Report', bn: 'ক্যাশ বুক', route: '/accounting/cash-book-report', icon: 'reports' },
-    { name: 'Day End Process', bn: 'দিন সমাপ্তি', route: '/accounting/day-end-process', icon: 'gear' },
+    { name: 'Cash Deposit', bn: 'নগদ জমা', route: '/accounting/cash-deposit', icon: 'cash', tone: 'green' },
+    { name: 'Withdrawal', bn: 'উত্তোলন', route: '/accounting/withdrawal', icon: 'cash', tone: 'red' },
+    { name: 'Open Member', bn: 'নতুন সদস্য', route: '/accounting/open-member-information', icon: 'person', tone: 'blue' },
+    { name: 'Loan Disbursement', bn: 'ঋণ বিতরণ', route: '/accounting/loan-disbursement', icon: 'ledger', tone: 'violet' },
+    { name: 'General Journal', bn: 'জার্নাল', route: '/accounting/general-journal-transactions', icon: 'ledger', tone: 'grey' },
+    { name: 'Member Statement', bn: 'সদস্য বিবরণী', route: '/accounting/member-statement', icon: 'reports', tone: 'blue' },
+    { name: 'Cash Book Report', bn: 'ক্যাশ বুক', route: '/accounting/cash-book-report', icon: 'chart', tone: 'amber' },
+    { name: 'Day End Process', bn: 'দিন সমাপ্তি', route: '/accounting/day-end-process', icon: 'gear', tone: 'green' },
   ];
   /** Before-day-end list: links to the existing screens only (no data is read for it). */
   readonly dayEndChecklist = [
@@ -62,6 +65,12 @@ export class HomePageComponent implements OnInit,OnDestroy {
     { title: 'Final account report', text: 'Asset, liability, income and expense totals are correct', route: '/accounting/final-accounts-reports' },
     { title: 'All other users logged out', text: 'Day end needs single-user mode', route: '/accounting/day-end-process' },
   ];
+  /**
+   * Routes of the Accounts Service menu the app already holds in the store (set when a module was
+   * opened in this session), built with the same menuRouteName as the left menu. Null when no
+   * menu is held yet: the tiles are then checked against the menu fetched on click.
+   */
+  menuRoutes: Set<string> | null = null;
   private destroy$: Subject<void> = new Subject<void>();
 
   constructor(private router: Router,
@@ -80,6 +89,11 @@ export class HomePageComponent implements OnInit,OnDestroy {
     this.recent = this.recentScreens.list();
     this.store.pipe(select(UserSelectors.getUserInfo), takeUntil(this.destroy$)).subscribe((u: UserInfo) => (this.userInfo = u));
     this.store.pipe(select(UserSelectors.getCommonData), takeUntil(this.destroy$)).subscribe((c: IApplicationCommonModel) => (this.commonData = c));
+    combineLatest([this.store.pipe(select(UserSelectors.getMenuList)), this.store.pipe(select(UserSelectors.getModuleNo))])
+      .pipe(takeUntil(this.destroy$))
+      .subscribe(([menu, moduleNo]) => {
+        this.menuRoutes = moduleNo == 1 && menu?.length ? new Set(menu.map((m: any) => menuRouteName(1, m.MenuName))) : null;
+      });
     const url = localStorage.getItem('pageUrl') ?? '';
     this.terminalNo = new URLSearchParams(url.substring(url.indexOf('?') + 1)).get('ab') ?? '';
     const now = new Date();
@@ -154,6 +168,10 @@ openProcessStartPopup(data:IProcessStartDateModel,module:any,target?: string){
   getMenuListModule=(module, target?: string)=>{
     this.houseKeepingService.getMenuList(module.ModuleNo).pipe(first()).subscribe((menu: UserMenu[]) => {
       this.spinner.hide();
+      // a quick action / checklist / recent screen opens only when it is in this user's menu, else the module home
+      if(target && !menu?.some((m) => menuRouteName(module.ModuleNo, m.MenuName) === target)){
+        target = undefined;
+      }
       if(target){
         this.router.navigate([target]);
       }else if(module.ModuleNo==1){
@@ -178,6 +196,19 @@ openProcessStartPopup(data:IProcessStartDateModel,module:any,target?: string){
     this.checkProcessStartDate(module, route);
   }
 
+  /** Quick actions shown: all of them until the menu is known, then only those in the user's menu. */
+  get visibleQuickActions(): QuickAction[] {
+    return this.menuRoutes ? this.quickActions.filter((a) => this.menuRoutes.has(a.route)) : this.quickActions;
+  }
+
+  /** Display only: month and day of the process date (dd/MM/yyyy from the common data). */
+  get processDateParts(): { month: string; day: string } | null {
+    const m = /^(\d{2})\/(\d{2})\/(\d{4})$/.exec(this.commonData?.ProcessDate ?? '');
+    if (!m) return null;
+    const months = ['JAN', 'FEB', 'MAR', 'APR', 'MAY', 'JUN', 'JUL', 'AUG', 'SEP', 'OCT', 'NOV', 'DEC'];
+    return { month: months[+m[2] - 1] ?? '', day: m[1] };
+  }
+
   hasModule(no: number): boolean {
     return this.dataList.some((m) => m.ModuleNo == no);
   }
@@ -188,6 +219,6 @@ openProcessStartPopup(data:IProcessStartDateModel,module:any,target?: string){
   }
 
   initialModuleIcon(no: any): string {
-    return no == 1 ? 'cash' : no == 3 ? 'person' : 'star';
+    return no == 1 ? 'ledger' : no == 3 ? 'person' : no == 2 ? 'gear' : 'star';
   }
 }

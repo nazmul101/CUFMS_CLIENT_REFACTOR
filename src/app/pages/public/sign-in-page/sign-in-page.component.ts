@@ -27,6 +27,8 @@ export class SignInPageComponent implements OnInit, OnDestroy {
   /** Cooperative name shown before login (anonymous endpoint). */
   cooperativeName: string = '';
   showPassword = false;
+  /** Display only: Caps Lock state read from the password field's key events. */
+  capsLockOn = false;
 
   SignInForm: UntypedFormGroup;
   private destroy$: Subject<void> = new Subject<void>();
@@ -129,6 +131,11 @@ export class SignInPageComponent implements OnInit, OnDestroy {
 
   togglePassword() {
     this.showPassword = !this.showPassword;
+  }
+
+  /** Display only: shows the "Caps Lock is on" warning under the password field. */
+  checkCapsLock(e: KeyboardEvent) {
+    this.capsLockOn = !!e.getModifierState?.('CapsLock');
   }
 
   onEnterUsernameHandler(e: KeyboardEvent) {
