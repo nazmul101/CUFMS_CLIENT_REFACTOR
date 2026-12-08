@@ -1,10 +1,12 @@
 <div id="wrapper" class="cu-shell cu-shell--no-sidebar">
   <app-navigation></app-navigation>
   <div class="content-page">
-    <div class="content" style="min-height:73vh;padding-top: 0px;">
-                          <!-- Start container-fluid -->
-      <div class="container-fluid">
-        <ng-content></ng-content>
+    <!-- same body/content/footer structure as the module shell, so the footer stays at the bottom of the screen -->
+    <div class="cu-shell__body">
+      <div class="cu-shell__content">
+        <div class="container-fluid">
+          <ng-content></ng-content>
+        </div>
       </div>
       <app-footer></app-footer>
     </div>
