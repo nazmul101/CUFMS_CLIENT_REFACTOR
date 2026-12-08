@@ -1,122 +1,141 @@
 <app-accounting-wrapper>
-  <form [formGroup]="MutualAidServiceForm" class="mx-auto border col-md-7 pb-2">
-    <p class="bg-dark title">Mutual Aid Service Report</p>
-
-    <div class="form-group row">
-      <div class="col-md-1">
-        <input
-          checked
-          type="radio"
-          value="0"
-          name="AccountServiceRb"
-          id="AccountServiceRb0"
-          formControlName="AccountServiceRb"
-          (click)="AccRbSelect()"
-          />
+  <div class="rpt cu-page">
+    <div class="rpt-top">
+      <div class="rpt-tl">
+        <span class="rpt-ki rpt-ki--filter"></span>
+        <div>
+          <div class="rpt-crumb">CS Reports › Periodical Reports › Mutual Aid Service Report</div>
+          <h1 class="rpt-title">Mutual Aid Service Report</h1>
         </div>
+      </div>
+    </div>
 
-        <label class="col-md-3 col-form-label" for="AccountServiceRb0"
-          >Deposit Account
-        </label>
-
-        <div class="col-md-1">
-          <input
-            type="radio"
-            value="1"
-            name="AccountServiceRb"
-            formControlName="AccountServiceRb"
-            (click)="LoanRbSelect()"
-            id="AccountServiceRb1"
-            />
+    <div class="rpt-cols">
+      <div class="rpt-stack">
+        <form [formGroup]="MutualAidServiceForm" class="rpt-card">
+          <div class="rpt-card__head">
+            <b>Report parameters</b><small class="rpt-enter">Enter moves to the next box</small>
           </div>
-
-          <label class="col-md-3 col-form-label" for="AccountServiceRb1"
-            >Loan Account</label
-            >
-          </div>
-
-          @if (LoanAccShow) {
-            <div class="form-group row">
-              <label class="col-md-4 col-form-label">Transaction From Date </label>
-              <div class="col-md-3">
-                <input
-                  id="dateFormat"
-                  type="text"
-                  class="form-control"
-                  bsDatepicker
-                  formControlName="IssueFromDate1"
-                  (ngModelChange)="fromDateChange()"
-                  [bsConfig]="{ dateInputFormat: 'DD/MM/YYYY' }"
-                  autocomplete="off"
-                  />
+          <div class="rpt-card__body">
+            <div class="rpt-rg">
+              <span class="rpt-rg__t">Account</span>
+              <div class="rpt-seg rpt-seg--inline">
+                <div class="rpt-seg__o">
+                  <input checked type="radio" value="0" name="AccountServiceRb" id="AccountServiceRb0" formControlName="AccountServiceRb" (click)="AccRbSelect()" />
+                  <label for="AccountServiceRb0">Deposit Account </label>
                 </div>
-                <label class="col-md-2 col-form-label">To Date</label>
-                <div class="col-md-3">
+                <div class="rpt-seg__o">
+                  <input type="radio" value="1" name="AccountServiceRb" formControlName="AccountServiceRb" (click)="LoanRbSelect()" id="AccountServiceRb1" />
+                  <label for="AccountServiceRb1">Loan Account</label>
+                </div>
+              </div>
+            </div>
+
+            @if (LoanAccShow) {
+              <div class="rpt-grid">
+                <div class="rpt-f rpt-s4">
+                  <label>Transaction From Date </label>
                   <input
                     id="dateFormat"
                     type="text"
-                    class="form-control"
+                    class="rpt-in"
+                    bsDatepicker
+                    formControlName="IssueFromDate1"
+                    (ngModelChange)="fromDateChange()"
+                    [bsConfig]="{ dateInputFormat: 'DD/MM/YYYY' }"
+                    autocomplete="off"
+                  />
+                </div>
+                <div class="rpt-f rpt-s4">
+                  <label>To Date</label>
+                  <input
+                    id="dateFormat"
+                    type="text"
+                    class="rpt-in"
                     bsDatepicker
                     formControlName="IssueToDate1"
                     (ngModelChange)="toDateChange2()"
                     [bsConfig]="{ dateInputFormat: 'DD/MM/YYYY' }"
                     autocomplete="off"
-                    />
-                  </div>
+                  />
                 </div>
-              }
+              </div>
+            }
 
-              <div class="form-group row">
-                <label class="col-md-4 col-form-label">As On Date </label>
-                <div class="col-md-3">
-                  <input
-                    id="dateFormat"
-                    type="text"
-                    class="form-control"
-                    bsDatepicker
-                    formControlName="IssueFromDate"
-                    (ngModelChange)="DateChange()"
-                    [bsConfig]="{ dateInputFormat: 'DD/MM/YYYY' }"
-                    autocomplete="off"
-                    />
-                  </div>
-                </div>
+            <div class="rpt-grid">
+              <div class="rpt-f rpt-s4">
+                <label>As On Date </label>
+                <input
+                  #svAsOn
+                  id="dateFormat"
+                  type="text"
+                  class="rpt-in"
+                  bsDatepicker
+                  formControlName="IssueFromDate"
+                  (ngModelChange)="DateChange()"
+                  [bsConfig]="{ dateInputFormat: 'DD/MM/YYYY' }"
+                  autocomplete="off"
+                />
+              </div>
+            </div>
+          </div>
 
-                <div class="buttons">
-                  <button
-                    type="button"
-                    class="btn btn-info ml-2"
-                    (click)="getReportToken('CRV')"
-                    >
-                    Preview
-                  </button>
-                  <button
-                    type="button"
-                    class="btn btn-success ml-2"
-                    (click)="getReportToken('PDF')"
-                    >
-                    Print
-                  </button>
-                </div>
-              </form>
-              <!-- grid table start *ngIf="AccTypeGridInfo.length != 0 && gridCheck" -->
-              @if (Grid1DataList.length != 0) {
-                <div class="mx-auto col-md-7 set-height">
-                  <table id="Data">
-                    <tr>
-                      <th>Select</th>
-                      <th>A/c Type</th>
-                      <th>A/c Title</th>
-                    </tr>
-                    @for (item of Grid1DataList; track item) {
-                      <tr>
-                        <td><input type="checkbox" (change)="selectedItemList(item)" /></td>
-                        <td>{{ item.AccType }}</td>
-                        <td>{{ item.Description }}</td>
-                      </tr>
-                    }
-                  </table>
-                </div>
-              }
-              <!-- grid table end -->
-            </app-accounting-wrapper>
+          <div class="rpt-actions">
+            <span class="rpt-hint">Preview / Print — report opens in a new tab, as today</span>
+            <span class="rpt-sp"></span>
+            <div class="rpt-bgp">
+              <button type="button" class="rpt-btn rpt-btn--preview" (click)="getReportToken('CRV')">Preview</button>
+              <button type="button" class="rpt-btn rpt-btn--print" (click)="getReportToken('PDF')">Print</button>
+            </div>
+          </div>
+        </form>
+
+        <!-- grid table start *ngIf="AccTypeGridInfo.length != 0 && gridCheck" -->
+        @if (Grid1DataList.length != 0) {
+          <section class="rpt-tc">
+            <div class="rpt-tc__head">
+              <b>Select A/c Types</b><small>tick the types to print</small>
+            </div>
+            <div class="rpt-scroll">
+              <table id="Data" class="rpt-table">
+                <tr>
+                  <th>Select</th>
+                  <th>A/c Type</th>
+                  <th>A/c Title</th>
+                </tr>
+                @for (item of Grid1DataList; track item) {
+                  <tr>
+                    <td><input type="checkbox" (change)="selectedItemList(item)" /></td>
+                    <td class="rpt-mono">{{ item.AccType }}</td>
+                    <td>{{ item.Description }}</td>
+                  </tr>
+                }
+              </table>
+            </div>
+          </section>
+        }
+        <!-- grid table end -->
+      </div>
+
+      <aside class="rpt-sum" aria-hidden="true">
+        <div class="rpt-sum__h">
+          <small>Selected parameters</small>
+          <b>Mutual Aid Service Report</b>
+          <div class="rpt-sum__per">{{ svAsOn.value }}</div>
+          <div class="rpt-sum__per2">As On Date · {{ MutualAidServiceForm.value.AccountServiceRb == 1 ? 'Loan Account' : 'Deposit Account' }}</div>
+        </div>
+        <div class="rpt-sum__r">
+          <span>Account</span>
+          <b><span class="rpt-pl rpt-pl--b">{{ MutualAidServiceForm.value.AccountServiceRb == 1 ? 'Loan Account' : 'Deposit Account' }}</span></b>
+        </div>
+        @if (Grid1DataList.length != 0) {
+          <div class="rpt-sum__r">
+            <span>A/c Types selected</span>
+            <b><span class="rpt-pl" [class.rpt-pl--b]="selectedItem.length" [class.rpt-pl--r]="!selectedItem.length">{{ selectedItem.length }}@for (s of selectedItem; track $index) {<span>{{ $first ? ' · ' : ', ' }}{{ s.AccType }}</span>}</span></b>
+          </div>
+        }
+        <div class="rpt-sum__f">Ticks in the list are counted here so nobody prints with nothing selected.</div>
+      </aside>
+    </div>
+  </div>
+</app-accounting-wrapper>

@@ -38,7 +38,7 @@ import { MutualAidServiceReportPageLoadModel } from '../../../models/mutual-aid-
 @Component({
     selector: 'app-mutual-aid-service-report',
     templateUrl: './mutual-aid-service-report.component.html',
-    styleUrls: ['./mutual-aid-service-report.component.css'],
+    styleUrls: ['./mutual-aid-service-report.component.css', '../_report-page.css'],
     changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
